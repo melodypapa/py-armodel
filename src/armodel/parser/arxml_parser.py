@@ -4530,6 +4530,7 @@ class ARXMLParser(AbstractARXMLParser):
         needs.setProcessingStyle(self._readEnumToken(element, "PROCESSING-STYLE", DiagnosticProcessingStyleEnum, DIAGNOSTIC_PROCESSING_STYLE_XML_MAP))
 
     def readDiagEventDebounceCounterBased(self, element: ET.Element, algorithm: DiagEventDebounceCounterBased):
+        self.readIdentifiable(element, algorithm)
         algorithm.setCounterBasedFdcThresholdStorageValue(self.getChildElementOptionalIntegerValue(element, "COUNTER-BASED-FDC-THRESHOLD-STORAGE-VALUE"))
         algorithm.setCounterDecrementStepSize(self.getChildElementOptionalIntegerValue(element, "COUNTER-DECREMENT-STEP-SIZE"))
         algorithm.setCounterFailedThreshold(self.getChildElementOptionalIntegerValue(element, "COUNTER-FAILED-THRESHOLD"))
