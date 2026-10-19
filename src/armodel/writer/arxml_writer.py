@@ -8039,7 +8039,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         needs = parent.getServiceNeeds()
         if needs is not None:
             child_element = ET.SubElement(element, "SERVICE-NEEDS")
-            if isinstance(needs, NvBlockNeeds):
+            if isinstance(needs, BswMgrNeeds):
+                self.writeBswMgrNeeds(child_element, needs)
+            elif isinstance(needs, NvBlockNeeds):
                 self.writeNvBlockNeeds(child_element, needs)
             elif isinstance(needs, DiagnosticCommunicationManagerNeeds):
                 self.writeDiagnosticCommunicationManagerNeeds(child_element, needs)

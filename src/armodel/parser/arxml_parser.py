@@ -4745,9 +4745,12 @@ class ARXMLParser(AbstractARXMLParser):
     def readSwcServiceDependencyServiceNeeds(self, element: ET.Element, parent: SwcServiceDependency):
         for child_element in self.findall(element, "SERVICE-NEEDS/*"):
             tag_name = self.getTagName(child_element)
-            if tag_name == "NV-BLOCK-NEEDS":
-                needs: ARObject = parent.createNvBlockNeeds(self.getShortName(child_element))
-                self.readNvBlockNeeds(child_element, cast(NvBlockNeeds, needs))
+            if tag_name == "BSW-MGR-NEEDS":
+                needs: ARObject = parent.createBswMgrNeeds(self.getShortName(child_element))
+                self.readBswMgrNeeds(child_element, cast(BswMgrNeeds, needs))
+            elif tag_name == "NV-BLOCK-NEEDS":
+                needs = parent.createNvBlockNeeds(self.getShortName(child_element))
+                self.readNvBlockNeeds(child_element, needs)
             elif tag_name == "DIAGNOSTIC-COMMUNICATION-MANAGER-NEEDS":
                 needs = parent.createDiagnosticCommunicationManagerNeeds(self.getShortName(child_element))
                 self.readDiagnosticCommunicationManagerNeeds(child_element, needs)

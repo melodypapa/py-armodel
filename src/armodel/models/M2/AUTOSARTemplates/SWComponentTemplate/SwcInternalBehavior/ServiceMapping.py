@@ -7,6 +7,7 @@ from __future__ import annotations
 from typing import List, Optional, cast
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import (
+    BswMgrNeeds,
     ComMgrUserNeeds,
     CryptoKeyManagementNeeds,
     CryptoServiceJobNeeds,
@@ -139,6 +140,7 @@ class SwcServiceDependency(AtpStructureElement, ServiceDependency):
     # [x] getAssignedPorts                             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] getRepresentedPortGroupRef                   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setRepresentedPortGroupRef                   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createBswMgrNeeds                            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createNvBlockNeeds                           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createDiagnosticCommunicationManagerNeeds    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createDiagnosticComponentNeeds               [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -194,6 +196,7 @@ class SwcServiceDependency(AtpStructureElement, ServiceDependency):
     # [x] createVendorSpecificServiceNeeds             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createWarningIndicatorRequestedBitNeeds      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createIdsMgrNeeds                            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getBswMgrNeeds                               [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getNvBlockNeeds                              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getDiagnosticCommunicationManagerNeeds       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getDiagnosticRoutineNeeds                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
@@ -256,6 +259,14 @@ class SwcServiceDependency(AtpStructureElement, ServiceDependency):
         if value is not None:
             self.representedPortGroupRef = value
         return self
+
+    def createBswMgrNeeds(self, short_name: str) -> BswMgrNeeds:
+        """The associated ServiceNeeds."""
+        if not self.IsReferrableElementExists(short_name, BswMgrNeeds):
+            needs = BswMgrNeeds(self, short_name)
+            self.addReferrableElement(needs)
+            self.serviceNeeds = needs
+        return cast(BswMgrNeeds, self.getReferrableElement(short_name, BswMgrNeeds))
 
     def createNvBlockNeeds(self, short_name: str) -> NvBlockNeeds:
         """The associated ServiceNeeds."""
@@ -696,6 +707,10 @@ class SwcServiceDependency(AtpStructureElement, ServiceDependency):
             self.addReferrableElement(needs)
             self.serviceNeeds = needs
         return cast(IdsMgrNeeds, self.getReferrableElement(short_name, IdsMgrNeeds))
+
+    def getBswMgrNeeds(self) -> List[BswMgrNeeds]:
+        """The associated ServiceNeeds."""
+        return sorted([c for c in self.referrableElements if isinstance(c, BswMgrNeeds)], key=lambda e: e.shortName)
 
     def getNvBlockNeeds(self) -> List[NvBlockNeeds]:
         """The associated ServiceNeeds."""

@@ -2459,6 +2459,7 @@ class TestWriterSwcServiceDependencyServiceNeeds:
             ("createV2xMUserNeeds", "V-2-X-M-USER-NEEDS"),
             ("createVendorSpecificServiceNeeds", "VENDOR-SPECIFIC-SERVICE-NEEDS"),
             ("createWarningIndicatorRequestedBitNeeds", "WARNING-INDICATOR-REQUESTED-BIT-NEEDS"),
+            ("createBswMgrNeeds", "BSW-MGR-NEEDS"),
         ]
         for index, (factory, tag) in enumerate(cases):
             behavior = _make_behavior()
@@ -2479,6 +2480,35 @@ class TestWriterSwcServiceDependencyServiceNeeds:
         parent = _parent()
         writer.writeSwcServiceDependencyServiceNeeds(parent, dep)
         assert parent.find("SERVICE-NEEDS") is None
+
+    def test_round_trip_bsw_mgr_needs_on_swc_dependency(self):
+        """A BswMgrNeeds attached to a SwcServiceDependency survives save -> load with XSD validation on."""
+        import os
+        import tempfile
+
+        from armodel.parser.arxml_parser import ARXMLParser
+
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        document = AUTOSAR.getInstance()
+        document.clear()
+        app = document.createARPackage("Pkg").createApplicationSwComponentType("App")
+        behavior = app.createSwcInternalBehavior("Behavior")
+        dependency = behavior.createSwcServiceDependency("dep1")
+        dependency.createBswMgrNeeds("bmn1")
+
+        file_path = tempfile.mktemp(suffix=".arxml")
+        try:
+            ARXMLWriter().save(file_path, document)
+            document.clear()
+            ARXMLParser().load(file_path, document)
+            package = document.getARPackages()[0]
+            app_2 = next(e for e in package.referrableElements if e.getShortName() == "App")
+            needs_2 = app_2.getInternalBehavior().getSwcServiceDependencies()[0].getBswMgrNeeds()
+            assert len(needs_2) == 1
+            assert needs_2[0].getShortName() == "bmn1"
+        finally:
+            if os.path.exists(file_path):
+                os.remove(file_path)
 
 
 class TestWriterSwcServiceDependencyRepresentedPortGroup:
