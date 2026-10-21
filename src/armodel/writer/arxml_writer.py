@@ -18424,6 +18424,13 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("SignalServiceTranslationElementProps %s" % element_props.getShortName())
         child_element = ET.SubElement(element, "SIGNAL-SERVICE-TRANSLATION-ELEMENT-PROPS")
         self.writeIdentifiable(child_element, element_props)
+        dp_ref = element_props.getElement()
+        if dp_ref is not None:
+            outer_element = ET.SubElement(child_element, "ELEMENT")
+            if isinstance(dp_ref, ImplementationDataTypeElementInPortInterfaceRef):
+                self.writeImplementationDataTypeElementInPortInterfaceRef(outer_element, dp_ref)
+            else:
+                self.writeDataPrototypeInPortInterfaceRef(outer_element, cast(DataPrototypeInPortInterfaceRef, dp_ref))
         self.setDataFilter(child_element, "FILTER", element_props.getFilter())
         self.setChildElementOptionalBooleanValue(child_element, "TRANSMISSION-TRIGGER", element_props.getTransmissionTrigger())
 

@@ -27,6 +27,21 @@ class TestSignalServiceTranslationElementProps:
         assert obj.setElement(None) is obj
         assert obj.getElement() is placeholder
 
+    def test_element_accepts_any_data_prototype_reference(self):
+        """element is typed DataPrototypeReference (Table 6.342) - both choice variants must be assignable."""
+        from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
+            DataPrototypeInPortInterfaceRef,
+            ImplementationDataTypeElementInPortInterfaceRef,
+        )
+
+        obj = SignalServiceTranslationElementProps(None, "Test")
+        port_ref = DataPrototypeInPortInterfaceRef()
+        assert obj.setElement(port_ref) is obj
+        assert obj.getElement() is port_ref
+        impl_ref = ImplementationDataTypeElementInPortInterfaceRef()
+        assert obj.setElement(impl_ref) is obj
+        assert obj.getElement() is impl_ref
+
     def test_set_filter(self):
         obj = SignalServiceTranslationElementProps(None, "Test")
         data_filter = DataFilter()

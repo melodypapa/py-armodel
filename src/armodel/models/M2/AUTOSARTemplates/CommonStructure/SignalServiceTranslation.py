@@ -10,7 +10,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import VariableDataPrototypeInSystemInstanceRef
 
 if TYPE_CHECKING:
-    from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import DataPrototypeInPortInterfaceRef
+    from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import DataPrototypeReference
 
 __all__ = [
     "SignalServiceTranslationControlEnum",
@@ -80,7 +80,7 @@ class SignalServiceTranslationElementProps(Identifiable):
         super().__init__(parent, short_name)
 
         # Reference to the leaf element the SignalServiceTranslationElementProps apply to.
-        self.element: Optional[DataPrototypeInPortInterfaceRef] = None
+        self.element: Optional[DataPrototypeReference] = None
 
         # Defines an optional filter to be applied during translation.
         self.filter: Optional[DataFilter] = None
@@ -88,13 +88,13 @@ class SignalServiceTranslationElementProps(Identifiable):
         # Defines whether the source element (which is mapped to the referenced element) triggers the sending of the respective payload.
         self.transmissionTrigger: Optional[Boolean] = None
 
-    def getElement(self) -> Optional[DataPrototypeInPortInterfaceRef]:
+    def getElement(self) -> Optional[DataPrototypeReference]:
         """
         Reference to the leaf element the SignalService TranslationElementProps apply to.
         """
         return self.element
 
-    def setElement(self, value: Optional[DataPrototypeInPortInterfaceRef]) -> SignalServiceTranslationElementProps:
+    def setElement(self, value: Optional[DataPrototypeReference]) -> SignalServiceTranslationElementProps:
         """
         Reference to the leaf element the SignalService TranslationElementProps apply to.
         A None value is a no-op and does not overwrite an existing element.

@@ -2288,3 +2288,15 @@ No deviations — both Table 4.62 literals modeled in displayed order (`RESPOND_
 - **Source:** `src/armodel/models/M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py`
 
 No deviations — the three Table 4.65 attributes in displayed order (`specificChannel` CommunicationCluster 0..1 ref → `Optional[RefType]`, `specificPhysicalChannel` EthernetPhysicalChannel 0..1 ref → `Optional[RefType]`, `subnetNumber` PositiveInteger 0..1 attr) modeled as PEP 526 fields + get/set pairs (None no-op, chaining); Base most-derived = `ARObject` (stub base already correct, kept — no-arg ctor); class Note verbatim in the docstring; attribute docstrings verbatim from the XSD group DIAGNOSTIC-COM-CONTROL-SPECIFIC-CHANNEL (AUTOSAR_00052.xsd l.32704) per family idiom (markdown attribute table carries no Note column); wire: SPECIFIC-CHANNEL-REF / SPECIFIC-PHYSICAL-CHANNEL-REF via getChildElementOptionalRefType/setChildElementOptionalRefType (DEST COMMUNICATION-CLUSTER / ETHERNET-PHYSICAL-CHANNEL), SUBNET-NUMBER via PositiveInteger helpers; not VP-capable (no VARIATION-POINT in the XSD group); aggregator `DiagnosticComControlClass.specificChannel` (Table 4.66) not modeled yet — reusable read/writeDiagnosticComControlSpecificChannel helpers verified directly (Rule 0001.7), the aggregator dispatches them when synced (no ARPackage dispatch: the class is not an ARPackage element).
+
+
+## `SignalServiceTranslationElementProps`
+- **PDF:** `AUTOSAR_CP_TPS_SystemTemplate.pdf`  | **page:** 735
+- **Package:** `M2::AUTOSARTemplates::CommonStructure::SignalServiceTranslation`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/CommonStructure/SignalServiceTranslation.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `element` | `Optional[DataPrototypeReference]` | `element` | ``DataPrototypeReference`` | aggr | — (typed to the spec Type column; the ELEMENT wire wrapper holds the choice DATA-PROTOTYPE-IN-PORT-INTERFACE-REF / IMPLEMENTATION-DATA-TYPE-ELEMENT-IN-PORT-INTERFACE-REF, both variants round-trip) |
+| `filter` | `Optional[DataFilter]` | `filter` | ``DataFilter`` | aggr | — |
+| `transmissionTrigger` | `Optional[Boolean]` | `transmissionTrigger` | ``Boolean`` | attr | — |

@@ -19299,6 +19299,19 @@ class ARXMLParser(AbstractARXMLParser):
     def readSignalServiceTranslationElementProps(self, element: ET.Element, element_props: SignalServiceTranslationElementProps):
         self.logger.debug("Read SignalServiceTranslationElementProps <%s>" % element_props.getShortName())
         self.readIdentifiable(element, element_props)
+        outer_element = self.find(element, "ELEMENT")
+        if outer_element is not None:
+            impl_element = self.find(outer_element, "IMPLEMENTATION-DATA-TYPE-ELEMENT-IN-PORT-INTERFACE-REF")
+            if impl_element is not None:
+                impl_ref = ImplementationDataTypeElementInPortInterfaceRef()
+                self.readImplementationDataTypeElementInPortInterfaceRef(impl_element, impl_ref)
+                element_props.setElement(impl_ref)
+            else:
+                dp_element = self.find(outer_element, "DATA-PROTOTYPE-IN-PORT-INTERFACE-REF")
+                if dp_element is not None:
+                    dp_ref = DataPrototypeInPortInterfaceRef()
+                    self.readDataPrototypeInPortInterfaceRef(dp_element, dp_ref)
+                    element_props.setElement(dp_ref)
         element_props.setFilter(self.getDataFilter(element, "FILTER"))
         element_props.setTransmissionTrigger(self.getChildElementOptionalBooleanValue(element, "TRANSMISSION-TRIGGER"))
 

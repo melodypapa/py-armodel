@@ -1,5 +1,7 @@
 """Round-trip writer tests for SignalServiceTranslation classes (SystemTemplate 6.339-6.343)."""
 
+import xml.etree.cElementTree as ET
+
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
@@ -70,6 +72,91 @@ def _reload(tmp_path, document):
     parser = ARXMLParser()
     parser.load(str(out_file), reloaded)
     return reloaded
+
+
+class TestSignalServiceTranslationElementPropsWriter:
+    """The ELEMENT member of SignalServiceTranslationElementProps must be serialized.
+
+    The XSD wires it as an ELEMENT wrapper holding a choice of
+    DATA-PROTOTYPE-IN-PORT-INTERFACE-REF or
+    IMPLEMENTATION-DATA-TYPE-ELEMENT-IN-PORT-INTERFACE-REF.
+    """
+
+    def _element_props(self):
+        from armodel.models.M2.AUTOSARTemplates.CommonStructure.SignalServiceTranslation import (
+            SignalServiceTranslationEventProps,
+        )
+
+        document = AUTOSAR.getInstance()
+        document.clear()
+        document.setARRelease("R23-11")
+        pkg = document.createARPackage("Translation")
+        event_props = SignalServiceTranslationEventProps(pkg, "eventProps")
+        return event_props.createSignalServiceTranslationElementProps("elementProps")
+
+    def _port_interface_ref(self):
+        from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
+            DataPrototypeInPortInterfaceRef,
+            DataPrototypeInSenderReceiverInterfaceInstanceRef,
+        )
+
+        ref = DataPrototypeInPortInterfaceRef()
+        sr_ref = DataPrototypeInSenderReceiverInterfaceInstanceRef()
+        root_ref = RefType()
+        root_ref.setValue("/pkg/RootDataPrototype")
+        sr_ref.setRootDataPrototypeInSrRef(root_ref)
+        ref.setDataPrototypeInSenderReceiverInterface(sr_ref)
+        return ref
+
+    def test_element_is_written(self):
+        element_props = self._element_props()
+        element_props.setElement(self._port_interface_ref())
+        parent = ET.Element("PARENT")
+        ARXMLWriter().writeSignalServiceTranslationElementProps(parent, element_props)
+        elem = parent.find("SIGNAL-SERVICE-TRANSLATION-ELEMENT-PROPS/ELEMENT")
+        assert elem is not None
+        assert elem.find("DATA-PROTOTYPE-IN-PORT-INTERFACE-REF") is not None
+
+    def test_element_is_read(self):
+        element_props = self._element_props()
+        source = ET.fromstring(
+            '<SIGNAL-SERVICE-TRANSLATION-ELEMENT-PROPS xmlns="http://autosar.org/schema/r4.0">'
+            "<SHORT-NAME>elementProps</SHORT-NAME>"
+            "<ELEMENT>"
+            "<DATA-PROTOTYPE-IN-PORT-INTERFACE-REF>"
+            "<DATA-PROTOTYPE-IN-SENDER-RECEIVER-INTERFACE-IREF>"
+            '<ROOT-DATA-PROTOTYPE-IN-SR-REF DEST="VARIABLE-DATA-PROTOTYPE">/pkg/RootDataPrototype</ROOT-DATA-PROTOTYPE-IN-SR-REF>'
+            "</DATA-PROTOTYPE-IN-SENDER-RECEIVER-INTERFACE-IREF>"
+            "</DATA-PROTOTYPE-IN-PORT-INTERFACE-REF>"
+            "</ELEMENT>"
+            "</SIGNAL-SERVICE-TRANSLATION-ELEMENT-PROPS>"
+        )
+        ARXMLParser().readSignalServiceTranslationElementProps(source, element_props)
+        element = element_props.getElement()
+        assert element is not None
+        sr_ref = element.getDataPrototypeInSenderReceiverInterface()
+        assert sr_ref is not None
+        assert sr_ref.getRootDataPrototypeInSrRef().getValue() == "/pkg/RootDataPrototype"
+
+    def test_element_round_trip(self):
+        element_props = self._element_props()
+        element_props.setElement(self._port_interface_ref())
+        parent = ET.Element("PARENT")
+        ARXMLWriter().writeSignalServiceTranslationElementProps(parent, element_props)
+        written = ET.tostring(parent, encoding="unicode")
+        source = ET.fromstring(
+            written.replace("<PARENT>", '<PARENT xmlns="http://autosar.org/schema/r4.0">'),
+        )
+        element_props_2 = self._element_props()
+        ARXMLParser().readSignalServiceTranslationElementProps(
+            source.find("{http://autosar.org/schema/r4.0}SIGNAL-SERVICE-TRANSLATION-ELEMENT-PROPS"),
+            element_props_2,
+        )
+        element_2 = element_props_2.getElement()
+        assert element_2 is not None
+        sr_2 = element_2.getDataPrototypeInSenderReceiverInterface()
+        assert sr_2 is not None
+        assert sr_2.getRootDataPrototypeInSrRef().getValue() == "/pkg/RootDataPrototype"
 
 
 class TestSignalServiceTranslationWriter:
