@@ -2000,6 +2000,26 @@ class TestBswDataSendPolicy:
         policy.setVariationPoint(None)
         assert policy.getVariationPoint() is variation_point
 
+    def test_checklist_rows_use_the_six_column_format(self):
+        """Every checklist row must end at the release column so audit_class.py can parse it (Rule 0002)."""
+        import inspect
+        import re
+
+        source = inspect.getsource(BswDataSendPolicy)
+        row_re = re.compile(r"^#\s*\[([ x—])\]\s+(\S+)\s+\[([ x—])\]\s*impl\s+\[([ x—])\]\s*docstring\s+\[([ x—])\]\s*test\s+\[([ x—])\]\s*reader\s+\[([ x—])\]\s*writer\s+(\S+)\s*$")
+        rows = [line.strip() for line in source.splitlines() if line.strip().startswith("# [")]
+        assert rows, "no checklist rows found"
+        for row in rows:
+            assert row_re.match(row), "row is not in the 6-column format: %s" % row
+
+    def test_obsolete_legacy_member_is_documented(self):
+        """The legacy misspelled member keeps its provenance note in the class body (Rule 0019 combine case)."""
+        import inspect
+
+        source = inspect.getsource(BswDataSendPolicy)
+        assert "PROVIEDE-DATA-REF" in source
+        assert "obsolete" in source
+
 
 class TestBswDataReceptionPolicy:
     """Test cases for BswDataReceptionPolicy class - abstract base class for BSW data reception policies."""
