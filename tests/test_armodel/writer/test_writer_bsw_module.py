@@ -2589,6 +2589,71 @@ class TestWriterBswDataSendPolicyRoundTrip:
         assert policies[0].getEnableTakeAddress() is None
 
 
+class TestWriterBswInternalBehaviorVariationPoint:
+    """VARIATION-POINT on BswSchedulerNamePrefix / BswDistinguishedPartition must survive a round-trip.
+
+    Both classes carry VARIATION-POINT in the XSD (BSW-SCHEDULER-NAME-PREFIX
+    group line 12503, BSW-DISTINGUISHED-PARTITION group line 9965) and both are
+    aggregated by BswInternalBehavior with the atpVariation stereotype.
+    """
+
+    def test_scheduler_name_prefix_variation_point_written(self, writer):
+        behavior = _make_behavior()
+        prefix = behavior.createSchedulerNamePrefix("pfx1")
+        variation_point = VariationPoint()
+        variation_point.setShortLabel(_literal("lbl"))
+        prefix.setVariationPoint(variation_point)
+        parent = _parent()
+        writer.writeBswInternalBehaviorSchedulerNamePrefixes(parent, behavior)
+        child = parent.find("SCHEDULER-NAME-PREFIXS/BSW-SCHEDULER-NAME-PREFIX")
+        assert child is not None
+        vp = child.find("VARIATION-POINT")
+        assert vp is not None
+        assert vp.find("SHORT-LABEL").text == "lbl"
+
+    def test_distinguished_partition_variation_point_written(self, writer):
+        behavior = _make_behavior()
+        partition = behavior.createDistinguishedPartition("part1")
+        variation_point = VariationPoint()
+        variation_point.setShortLabel(_literal("lbl"))
+        partition.setVariationPoint(variation_point)
+        parent = _parent()
+        writer.writeBswInternalBehaviorDistinguishedPartitions(parent, behavior)
+        child = parent.find("DISTINGUISHED-PARTITIONS/BSW-DISTINGUISHED-PARTITION")
+        assert child is not None
+        vp = child.find("VARIATION-POINT")
+        assert vp is not None
+        assert vp.find("SHORT-LABEL").text == "lbl"
+
+    def test_variation_points_round_trip(self, tmp_path):
+        document = AUTOSAR.getInstance()
+        document.clear()
+        document.setARRelease("R23-11")
+        pkg = document.createARPackage("Pkg")
+        desc = pkg.createBswModuleDescription("BswMd")
+        behavior = desc.createBswInternalBehavior("Beh")
+        prefix = behavior.createSchedulerNamePrefix("pfx1")
+        vp1 = VariationPoint()
+        vp1.setShortLabel(_literal("lbl1"))
+        prefix.setVariationPoint(vp1)
+        partition = behavior.createDistinguishedPartition("part1")
+        vp2 = VariationPoint()
+        vp2.setShortLabel(_literal("lbl2"))
+        partition.setVariationPoint(vp2)
+
+        out_file = tmp_path / "bsw_vp_out.arxml"
+        ARXMLWriter().save(str(out_file), document)
+        document.clear()
+        ARXMLParser().load(str(out_file), document)
+        behavior_2 = document.getARPackages()[0].getReferrableElements()[0].getInternalBehaviors()[0]
+        prefix_2 = behavior_2.getSchedulerNamePrefixes()[0]
+        partition_2 = behavior_2.getDistinguishedPartitions()[0]
+        assert prefix_2.getVariationPoint() is not None
+        assert prefix_2.getVariationPoint().getShortLabel().getValue() == "lbl1"
+        assert partition_2.getVariationPoint() is not None
+        assert partition_2.getVariationPoint().getShortLabel().getValue() == "lbl2"
+
+
 class TestWriterBswInternalBehaviorFullSync:
     """Writer + round-trip coverage for the BswInternalBehavior wrappers added in the 2026-09-17 full sync."""
 

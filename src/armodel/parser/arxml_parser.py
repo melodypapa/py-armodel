@@ -64,6 +64,7 @@ from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import (
     BswDataReceptionPolicy,
     BswDataSendPolicy,
     BswDirectCallPoint,
+    BswDistinguishedPartition,
     BswExclusiveAreaPolicy,
     BswExternalTriggerOccurredEvent,
     BswInternalBehavior,
@@ -85,6 +86,7 @@ from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import (
     BswPerInstanceMemoryPolicy,
     BswQueuedDataReceptionPolicy,
     BswReleasedTriggerPolicy,
+    BswSchedulerNamePrefix,
     BswSchedulableEntity,
     BswScheduleEvent,
     BswServiceDependency,
@@ -6285,11 +6287,20 @@ class ARXMLParser(AbstractARXMLParser):
     def readBswInternalBehaviorSchedulerNamePrefixes(self, element: ET.Element, behavior: BswInternalBehavior):
         for child_element in self.findall(element, "SCHEDULER-NAME-PREFIXS/BSW-SCHEDULER-NAME-PREFIX"):
             prefix = behavior.createSchedulerNamePrefix(self.getShortName(child_element))
-            self.readImplementationProps(child_element, prefix)
+            self.readBswSchedulerNamePrefix(child_element, prefix)
+
+    def readBswSchedulerNamePrefix(self, element: ET.Element, prefix: BswSchedulerNamePrefix):
+        self.readImplementationProps(element, prefix)
+        self.readVariationPointCapable(element, prefix)
 
     def readBswInternalBehaviorDistinguishedPartitions(self, element: ET.Element, behavior: BswInternalBehavior):
         for child_element in self.findall(element, "DISTINGUISHED-PARTITIONS/BSW-DISTINGUISHED-PARTITION"):
-            behavior.createDistinguishedPartition(self.getShortName(child_element))
+            partition = behavior.createDistinguishedPartition(self.getShortName(child_element))
+            self.readBswDistinguishedPartition(child_element, partition)
+
+    def readBswDistinguishedPartition(self, element: ET.Element, partition: BswDistinguishedPartition):
+        self.readReferrable(element, partition)
+        self.readVariationPointCapable(element, partition)
 
     def readBswModuleDescriptionBswInternalBehaviors(self, element: ET.Element, desc: BswModuleDescription):
         for child_element in self.findall(element, "INTERNAL-BEHAVIORS/*"):
