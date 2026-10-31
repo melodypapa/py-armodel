@@ -786,7 +786,34 @@ class TestDefItem:
 
 
 class TestDefList:
-    """Test class for DefList class."""
+    """Test class for DefList class (Table 9.15, AUTOSAR_FO_TPS_GenericStructureTemplate)."""
+
+    DEF_ITEM_NOTE = (
+        "This is one entry in the definition list. Stereotypes: atpSplitable; atpVariation "
+        "Tags: atp.Splitkey=defItem.shortName, defItem.variation Point.shortLabel vh.latestBindingTime=postBuild "
+        "xml.roleElement=true xml.roleWrapperElement=false xml.sequenceOffset=20 xml.typeElement=false xml.typeWrapperElement=false"
+    )
+
+    def test_def_list_inheritance(self):
+        """DefList shall derive from Paginateable (Table 9.15 Base row, most-derived; covers DocumentViewSelectable) and carry the VariationPointCapable mixin (XSD 00052 group DEF-LIST carries the VARIATION-POINT element, mmt.qualifiedName="DefList.variationPoint")."""
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
+        from armodel.models.M2.MSR.Documentation.BlockElements.PaginationAndView import DocumentViewSelectable, Paginateable
+
+        def_list = DefList()
+        assert isinstance(def_list, Paginateable)
+        assert isinstance(def_list, DocumentViewSelectable)
+        assert isinstance(def_list, VariationPointCapable)
+
+    def test_def_list_has_spec_note(self):
+        """The class docstring carries the Table 9.15 Note verbatim."""
+        assert (
+            cleandoc(DefList.__doc__) == "This meta-class represents the ability to express a list of definitions. "
+            "Note that a definition list might rendered similar to a labeled list but has a particular semantics to denote definitions."
+        )
+
+    def test_def_list_init_has_no_docstring(self):
+        """__init__ has no docstring (spec Notes live in inline member comments)."""
+        assert DefList.__init__.__doc__ is None
 
     def test_def_list_initialization(self):
         """Test that a DefList object can be initialized with default values."""
@@ -804,3 +831,49 @@ class TestDefList:
 
         assert def_list.createDefItem("DefItem1") is def_item
         assert len(def_list.getDefItems()) == 1
+
+    def test_def_list_create_def_item_appends_distinct_short_names(self):
+        """A second, differently-named short name appends a second entry (Rule 0004: createXxx appends when the short name is new)."""
+        def_list = DefList()
+
+        first = def_list.createDefItem("DefItem1")
+        second = def_list.createDefItem("DefItem2")
+
+        assert second is not first
+        assert def_list.getDefItems() == [first, second]
+
+    def test_def_items_annotation_is_typed_list(self):
+        """getDefItems return shall be List[DefItem] (Rule 0003, Table 9.15 Type DefItem, Mult 1..*)."""
+        import typing
+
+        getter_hints = typing.get_type_hints(DefList.getDefItems)
+        assert getter_hints["return"] == typing.List[DefItem]
+
+    def test_def_list_member_order(self):
+        """Field-to-spec cross-check: DefList adds exactly the 1 Table 9.15 attribute row over its base (defItem)."""
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
+        from armodel.models.M2.MSR.Documentation.BlockElements.PaginationAndView import Paginateable
+
+        class _ConcreteBaseDuo(Paginateable, VariationPointCapable):
+            pass
+
+        base_fields = set(vars(_ConcreteBaseDuo()).keys())
+        own_fields = [key for key in vars(DefList()).keys() if key not in base_fields]
+        assert own_fields == ["defItems"]
+
+    def test_def_list_accessor_order(self):
+        """Accessor pairs in spec row order (defItem): the aggregated pair is mutator-first (createDefItem/getDefItems, Rule 0001.11)."""
+        methods = [name for name in vars(DefList) if not name.startswith("_")]
+        assert methods == ["createDefItem", "getDefItems"]
+
+    def test_def_item_member_notes_verbatim(self):
+        """The defItem Note is verbatim (incl. the Stereotypes:/Tags: tail, Rule 0012.2.5.3) on the __init__ comment and both accessors."""
+        source = inspect.getsource(DefList.__init__)
+        assert self.DEF_ITEM_NOTE in source
+
+        # The getter docstring is the Note alone (the module's user-confirmed bar: LabeledList
+        # 2026-10-18, DefItem 2026-10-21 — Note-only getters, exact-equality tested).
+        assert DefList.getDefItems.__doc__.strip() == self.DEF_ITEM_NOTE
+        # The create* factory keeps its Args:/Returns: block (sibling convention:
+        # DocumentationBlock.createTrace / createStructuredReq, stamped 2026-10-17).
+        assert DefList.createDefItem.__doc__.strip().startswith(self.DEF_ITEM_NOTE)

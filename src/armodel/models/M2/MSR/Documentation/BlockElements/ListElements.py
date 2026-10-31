@@ -423,9 +423,6 @@ class DefList(Paginateable, VariationPointCapable):
     def getDefItems(self) -> List[DefItem]:
         """
         This is one entry in the definition list. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=defItem.shortName, defItem.variation Point.shortLabel vh.latestBindingTime=postBuild xml.roleElement=true xml.roleWrapperElement=false xml.sequenceOffset=20 xml.typeElement=false xml.typeWrapperElement=false
-
-        Returns:
-            The entries in the definition list
         """
         return self.defItems
 
