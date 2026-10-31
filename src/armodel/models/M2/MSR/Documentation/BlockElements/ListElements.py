@@ -392,6 +392,7 @@ class DefList(Paginateable, VariationPointCapable):
 
     # DefList method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.15, p.298
+    # Spec verified: R23-11 (2026-10-31, user 9b confirmation)
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] createDefItem  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
