@@ -4829,7 +4829,7 @@ pending that confirmation.
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
   - note: already-verified short-circuit 2026-09-30 (Group21 header rule) — `# Spec verified: R23-11` marker present in src; quick deviation check clean (marker + `# Spec:` line + method checklist with no open rows + importable via armodel.models; class already reviewed by its stamped pass, no drift found). 9 steps not re-run (Rule 0012.3); stamp confirmation not required — already stamped.
-- [ ] `EEnumFont` — AREnum — R23-11 FO_TPS_GenericStructureTemplate Table 9.44, p.322
+- [x] `EEnumFont` — AREnum — R23-11 FO_TPS_GenericStructureTemplate Table 9.44, p.322
   - module: M2/MSR/Documentation/TextModel/InlineAttributeEnums.py
   - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 9.44 (trailing-caption, p.322 via pdf_page.py); Enumeration
@@ -4857,8 +4857,18 @@ pending that confirmation.
       marker withheld (batch mode).
   - [x] Step 8 — Deviations
     - note (Step 8): none; XSD literals match the table (DEFAULT, MONO).
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (28 passed / 0 failed
-    test_InlineAttributeEnums.py); 9b deferred to batch confirmation (user instruction)
+  - [x] Step 9 — Verify (9a) + confirm (9b)
+    - note (Step 9, 2026-11-05 — Rule 0026 re-derivation): re-audited against markdown
+      Table 9.44 + XSD `E-ENUM-FONT--SIMPLE` (L135831, exactly DEFAULT/MONO with
+      EnumerationLiteralIndex 0/1) instead of trusting the 2026-09-30 prose; no drift
+      found. Package `M2::MSR::Documentation::TextModel::InlineAttributeEnums` →
+      TextModel/InlineAttributeEnums.py (Rule 0007); class Note and literal
+      Descriptions incl. `Tags:` tails diff-verbatim; both literal blocks blank-line
+      separated; `armodel.EEnumFont` resolves; no deviations. 9a re-run: full suite
+      **26,537 passed**; test_InlineAttributeEnums.py 31 passed; `npm run lint` clean
+      (mypy 287 files); black-check 2,930 unchanged; Rule 0022 gate 3 passed; set-based
+      checklist==methods OK; `audit_class.py EEnumFont` PASS. 9b confirmed by the user
+      2026-11-05; marker `# Spec verified: R23-11` written after the `# Spec:` line.
 - [ ] `EEnum` — AREnum — R23-11 FO_TPS_GenericStructureTemplate Table 9.45, p.322
   - module: M2/MSR/Documentation/TextModel/InlineAttributeEnums.py
   - [x] Step 1 — Sync members & description from spec
