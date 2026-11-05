@@ -4780,7 +4780,7 @@ pending that confirmation.
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
   - note: already-verified short-circuit 2026-09-30 (Group21 header rule) — `# Spec verified: R23-11` marker present in src; quick deviation check clean (marker + `# Spec:` line + method checklist with no open rows + importable via armodel.models; class already reviewed by its stamped pass, no drift found). 9 steps not re-run (Rule 0012.3); stamp confirmation not required — already stamped.
-- [x] `ExtIdClassEnum` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 9.35, p.317; also AUTOSAR_TPS_GenericStructureTemplate (R4.3.1) Table 4.57, p.92; also Table 8.36, p.282
+- [x] `ExtIdClassEnum` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 9.35, p.317; also AUTOSAR_TPS_GenericStructureTemplate (R4.3.1) Table 4.57, p.92; also Table 8.36, p.282 — commit f467b8b74
   - module: M2/MSR/Documentation/TextModel/InlineAttributeEnums.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)

@@ -874,7 +874,7 @@ Status: **29/29** completed
 
 ## Group21
 
-Status: **56/59** completed
+Status: **57/59** completed
 
 | Class Name                           | Status       | Commit ID  |
 | ------------------------------------ | ------------ | ---------- |
@@ -930,7 +930,7 @@ Status: **56/59** completed
 | `NoteTypeEnum`                       | [x] Done*    | 873fa6665f |
 | `Traceable`                          | [x] Done*    | 536f78ead2 |
 | `EmphasisText`                       | [x] Done*    | d9ae234f0a |
-| `ExtIdClassEnum`                     | [ ] Pending* | N/A        |
+| `ExtIdClassEnum`                     | [x] Done     | f467b8b746 |
 | `IndexEntry`                         | [x] Done*    | 0687fa4e1f |
 | `Superscript`                        | [x] Done*    | 4e608d93bf |
 | `Tt`                                 | [x] Done*    | d330197b1f |

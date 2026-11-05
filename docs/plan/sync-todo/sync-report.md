@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 854 | 44.6% |
+| [x] Done | 855 | 44.7% |
 | [x] Deferred | 73 | 3.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 976 | 51.0% |
+| [ ] Deferred | 975 | 50.9% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 1 | 0.1% |
 | [ ] Pending | 0 | 0.0% |
@@ -906,7 +906,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ExecutionTime`                                         | [x] Done    | N/A                                      | Group23          |
 | `ExecutionTimeConstraint`                               | [ ] Deferred| N/A                                      | Group35          |
 | `ExecutionTimeTypeEnum`                                 | [ ] Deferred| N/A                                      | Group35          |
-| `ExtIdClassEnum`                                        | [ ] Deferred| N/A                                      | Group21          |
+| `ExtIdClassEnum`                                        | [x] Done    | f467b8b746                               | Group21          |
 | `ExternalTriggerOccurredEvent`                          | [ ] Deferred| 84453723ad                               | Group28          |
 | `ExternalTriggeringPoint`                               | [ ] Deferred| 49038a9617                               | Group29          |
 | `ExternalTriggeringPointIdent`                          | [x] Done    | c04ca0f5b3                               | Group2           |
