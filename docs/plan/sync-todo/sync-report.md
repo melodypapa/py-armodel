@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 853 | 44.6% |
+| [x] Done | 854 | 44.6% |
 | [x] Deferred | 73 | 3.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 977 | 51.0% |
+| [ ] Deferred | 976 | 51.0% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 1 | 0.1% |
 | [ ] Pending | 0 | 0.0% |
@@ -476,7 +476,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DdsResourceLimits`                                     | [ ] Deferred| N/A                                      | Group32          |
 | `DdsTopicData`                                          | [ ] Deferred| N/A                                      | Group32          |
 | `DdsTransportPriority`                                  | [ ] Deferred| N/A                                      | Group32          |
-| `DefItem`                                               | [ ] Deferred| 67a4f30dc4                               | Group21          |
+| `DefItem`                                               | [x] Done    | 74fd59708d                               | Group21          |
 | `DefList`                                               | [x] Done    | 51cfa4e823                               | Group21          |
 | `DefaultValueApplicationStrategyEnum`                   | [ ] Deferred| N/A                                      | Group36          |
 | `DefaultValueElement`                                   | [x] Done    | 721cca6400                               | Group17          |

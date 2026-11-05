@@ -874,7 +874,7 @@ Status: **29/29** completed
 
 ## Group21
 
-Status: **55/59** completed
+Status: **56/59** completed
 
 | Class Name                           | Status       | Commit ID  |
 | ------------------------------------ | ------------ | ---------- |
@@ -924,7 +924,7 @@ Status: **55/59** completed
 | `IndentSample`                       | [x] Done     | 9d21690d7f |
 | `ItemLabelPosEnum`                   | [x] Done     | b207c8f910 |
 | `DefList`                            | [x] Done     | 51cfa4e823 |
-| `DefItem`                            | [ ] Pending* | 67a4f30dc4 |
+| `DefItem`                            | [x] Done     | 74fd59708d |
 | `MlFormula`                          | [x] Done*    | 03189efac9 |
 | `Note`                               | [x] Done*    | 389e49b848 |
 | `NoteTypeEnum`                       | [x] Done*    | 873fa6665f |
