@@ -8535,6 +8535,7 @@ class ARXMLParser(AbstractARXMLParser):
             formula.setVerbatim(self.getMultiLanguageVerbatim(child_element, "VERBATIM"))
             formula.setTexMath(self.getMultiLanguagePlainText(child_element, "TEX-MATH"))
             formula.setGenericMath(self.getMultiLanguagePlainText(child_element, "GENERIC-MATH"))
+            self.readVariationPointCapable(child_element, formula)
         return formula
 
     def readDocumentationBlock(self, element: ET.Element, block: DocumentationBlock):

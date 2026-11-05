@@ -420,6 +420,28 @@ class TestDocumentationBlockHandlers:
         formula = parser.getMlFormula(element, "MISSING")
         assert formula is None
 
+    def test_getMlFormula_variation_point(self, parser):
+        """Rule 0020: the R23-11 XSD group ML-FORMULA (AUTOSAR_00052.xsd L81660) carries VARIATION-POINT with mmt.qualifiedName="MlFormula.variationPoint" / xml.sequenceOffset=10000, so getMlFormula must dispatch it onto the MlFormula."""
+        element = _snip(
+            "<FORMULA>"
+            "<FORMULA-CAPTION><SHORT-NAME>cap</SHORT-NAME></FORMULA-CAPTION>"
+            "<VERBATIM><L-5 L='en'>x*x</L-5></VERBATIM>"
+            "<VARIATION-POINT><SHORT-LABEL>VP1</SHORT-LABEL></VARIATION-POINT>"
+            "</FORMULA>",
+        )
+        formula = parser.getMlFormula(element, "FORMULA")
+        assert formula is not None
+        assert formula.getVariationPoint() is not None
+        assert formula.getVariationPoint().getShortLabel().getValue() == "VP1"
+        assert formula.getVerbatim() is not None
+
+    def test_getMlFormula_without_variation_point(self, parser):
+        """VARIATION-POINT is 0..1: a FORMULA without it reads with variationPoint None."""
+        element = _snip("<FORMULA><VERBATIM><L-5 L='en'>x*x</L-5></VERBATIM></FORMULA>")
+        formula = parser.getMlFormula(element, "FORMULA")
+        assert formula is not None
+        assert formula.getVariationPoint() is None
+
     def test_getCaption(self, parser):
         element = _snip(
             "<FORMULA-CAPTION>" "<SHORT-NAME>cap</SHORT-NAME>" "<DESC><L-2 L='en'>desc</L-2></DESC>" "</FORMULA-CAPTION>",
