@@ -4829,7 +4829,7 @@ pending that confirmation.
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
   - note: already-verified short-circuit 2026-09-30 (Group21 header rule) — `# Spec verified: R23-11` marker present in src; quick deviation check clean (marker + `# Spec:` line + method checklist with no open rows + importable via armodel.models; class already reviewed by its stamped pass, no drift found). 9 steps not re-run (Rule 0012.3); stamp confirmation not required — already stamped.
-- [x] `EEnumFont` — AREnum — R23-11 FO_TPS_GenericStructureTemplate Table 9.44, p.322
+- [x] `EEnumFont` — AREnum — R23-11 FO_TPS_GenericStructureTemplate Table 9.44, p.322 — commit 5fee1c3c7
   - module: M2/MSR/Documentation/TextModel/InlineAttributeEnums.py
   - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 9.44 (trailing-caption, p.322 via pdf_page.py); Enumeration

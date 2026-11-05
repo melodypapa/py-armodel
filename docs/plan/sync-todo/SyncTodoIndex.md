@@ -874,7 +874,7 @@ Status: **29/29** completed
 
 ## Group21
 
-Status: **57/59** completed
+Status: **58/59** completed
 
 | Class Name                           | Status       | Commit ID  |
 | ------------------------------------ | ------------ | ---------- |
@@ -934,7 +934,7 @@ Status: **57/59** completed
 | `IndexEntry`                         | [x] Done*    | 0687fa4e1f |
 | `Superscript`                        | [x] Done*    | 4e608d93bf |
 | `Tt`                                 | [x] Done*    | d330197b1f |
-| `EEnumFont`                          | [ ] Pending* | N/A        |
+| `EEnumFont`                          | [x] Done     | 5fee1c3c71 |
 | `EEnum`                              | [ ] Pending* | N/A        |
 | `DocumentationContext`               | [x] Done*    | 0fc1906e6a |
 
