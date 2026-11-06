@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 856 | 44.7% |
-| [x] Deferred | 73 | 3.8% |
+| [x] Done | 857 | 44.8% |
+| [x] Deferred | 72 | 3.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 974 | 50.9% |
 | [ ] Implemented | 10 | 0.5% |
@@ -1268,7 +1268,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `MixedContentForUnitNames`                              | [x] Done    | 3d47eb65c8                               | Group8           |
 | `MixedContentForVerbatim`                               | [x] Done    | 74549e6a51                               | Group8           |
 | `MlFigure`                                              | [x] Done    | 9225ed1572                               | Group3           |
-| `MlFormula`                                             | [x] Deferred| 5a9e3d6952                               | Group21          |
+| `MlFormula`                                             | [x] Done    | 5a9e3d6952                               | Group21          |
 | `ModeAccessPoint`                                       | [x] Done    | 543d9df4e7                               | Group12          |
 | `ModeAccessPointIdent`                                  | [x] Done    | 918013a6ce                               | Group1           |
 | `ModeActivationKind`                                    | [x] Done    | 1625966930                               | Group11          |
