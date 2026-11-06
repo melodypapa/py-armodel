@@ -4940,7 +4940,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def setNote(self, element: ET.Element, note: Optional[Note]):
         if note is not None:
             child_element = ET.SubElement(element, "NOTE")
-            self.writeARObject(child_element, note)
+            self.writePaginateable(child_element, note)
             # XSD group NOTE (AUTOSAR_00052.xsd): LABEL, then the DOCUMENTATION-BLOCK
             # content INLINE via the choice (no NOTE-TEXT wrapper), then
             # VARIATION-POINT; the noteType is the NOTE-TYPE attribute.

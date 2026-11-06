@@ -11,9 +11,9 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | Status | Classes | Percent |
 | --- | --- | --- |
 | [x] Done | 857 | 44.8% |
-| [x] Deferred | 72 | 3.8% |
+| [x] Deferred | 71 | 3.7% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 974 | 50.9% |
+| [ ] Deferred | 975 | 50.9% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 1 | 0.1% |
 | [ ] Pending | 0 | 0.0% |
@@ -1334,7 +1334,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `NonqueuedReceiverComSpec`                              | [ ] Deferred| 4179558606                               | Group27          |
 | `NonqueuedSenderComSpec`                                | [ ] Deferred| f6f67d00a4                               | Group27          |
 | `NotAvailableValueSpecification`                        | [ ] Deferred| 83ab0d13f3                               | Group28          |
-| `Note`                                                  | [x] Deferred| 389e49b848                               | Group21          |
+| `Note`                                                  | [ ] Deferred| 389e49b848                               | Group21          |
 | `NoteTypeEnum`                                          | [x] Deferred| 873fa6665f                               | Group21          |
 | `NumericalOrText`                                       | [ ] Deferred| 0388290c04                               | Group28          |
 | `NumericalRuleBasedValueSpecification`                  | [ ] Deferred| 0448eee2d6                               | Group28          |

@@ -3,8 +3,8 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 
 from typing import TYPE_CHECKING, Optional
 
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import AREnum
+from armodel.models.M2.MSR.Documentation.BlockElements.PaginationAndView import Paginateable
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName
 
 if TYPE_CHECKING:
@@ -51,7 +51,7 @@ class NoteTypeEnum(AREnum):
         )
 
 
-class Note(ARObject, VariationPointCapable):
+class Note(Paginateable, VariationPointCapable):
     """
     This represents a note in a documentation, which may be used to highlight specific issues such as hints or caution notes. N.B., Documentation notes can be nested recursively, even if this is not really intended. In case of nested notes e.g. the note icon of inner notes might be omitted while rendering the note.
     """
@@ -70,30 +70,24 @@ class Note(ARObject, VariationPointCapable):
     def __init__(self):
         super().__init__()
 
-        # This label can be used to superseed the default label specified by the noteType attribute. It is in particular useful for noteType="other".
+        # This label can be used to superseed the default label specified by the noteType attribute. It is in particular useful for noteType="other". Tags: xml.sequenceOffset=20
         self.label: Optional[MultilanguageLongName] = None
 
-        # This is the text content of the note.
+        # This is the text content of the note. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.sequenceOffset=30 xml.typeElement=false xml.typeWrapperElement=false
         self.noteText: Optional[DocumentationBlock] = None
 
-        # Type of the Note. Default is "HINT"
+        # Type of the Note. Default is "HINT" Tags: xml.attribute=true
         self.noteType: Optional[NoteTypeEnum] = None
 
     def getLabel(self) -> Optional[MultilanguageLongName]:
         """
-        This label can be used to superseed the default label specified by the noteType attribute. It is in particular useful for noteType="other".
-
-        Returns:
-            The label of the note
+        This label can be used to superseed the default label specified by the noteType attribute. It is in particular useful for noteType="other". Tags: xml.sequenceOffset=20
         """
         return self.label
 
     def setLabel(self, value: Optional[MultilanguageLongName]) -> Note:
         """
-        This label can be used to superseed the default label specified by the noteType attribute. It is in particular useful for noteType="other". A None value is a no-op and does not overwrite an existing label.
-
-        Returns:
-            self for method chaining
+        This label can be used to superseed the default label specified by the noteType attribute. It is in particular useful for noteType="other". Tags: xml.sequenceOffset=20. A None value is a no-op and does not overwrite an existing label.
         """
         if value is not None:
             self.label = value
@@ -101,19 +95,13 @@ class Note(ARObject, VariationPointCapable):
 
     def getNoteText(self) -> Optional[DocumentationBlock]:
         """
-        This is the text content of the note.
-
-        Returns:
-            The text content of the note
+        This is the text content of the note. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.sequenceOffset=30 xml.typeElement=false xml.typeWrapperElement=false
         """
         return self.noteText
 
     def setNoteText(self, value: Optional[DocumentationBlock]) -> Note:
         """
-        This is the text content of the note. A None value is a no-op and does not overwrite an existing noteText.
-
-        Returns:
-            self for method chaining
+        This is the text content of the note. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.sequenceOffset=30 xml.typeElement=false xml.typeWrapperElement=false. A None value is a no-op and does not overwrite an existing noteText.
         """
         if value is not None:
             self.noteText = value
@@ -121,19 +109,13 @@ class Note(ARObject, VariationPointCapable):
 
     def getNoteType(self) -> Optional[NoteTypeEnum]:
         """
-        Type of the Note. Default is "HINT"
-
-        Returns:
-            The type of the note
+        Type of the Note. Default is "HINT" Tags: xml.attribute=true
         """
         return self.noteType
 
     def setNoteType(self, value: Optional[NoteTypeEnum]) -> Note:
         """
-        Type of the Note. Default is "HINT". A None value is a no-op and does not overwrite an existing noteType.
-
-        Returns:
-            self for method chaining
+        Type of the Note. Default is "HINT" Tags: xml.attribute=true. A None value is a no-op and does not overwrite an existing noteType.
         """
         if value is not None:
             self.noteType = value

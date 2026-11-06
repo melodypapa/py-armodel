@@ -8302,7 +8302,7 @@ class ARXMLParser(AbstractARXMLParser):
         child_element = self.find(element, key)
         if child_element is not None:
             note = Note()
-            self.readARObject(child_element, note)
+            self.readPaginateable(child_element, note)
             note.setLabel(self.getMultilanguageLongName(child_element, "LABEL"))
             # The NOTE group embeds the DOCUMENTATION-BLOCK content INLINE (no
             # NOTE-TEXT wrapper) and carries the note type as the NOTE-TYPE
