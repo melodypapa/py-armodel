@@ -4775,7 +4775,7 @@ pending that confirmation.
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - note (9b, 2026-12-01 — one-by-one review): prior "already-verified short-circuit" note was STALE — no marker in src. Re-derived from Table 9.28: class Note verbatim, 7 literals with `atp.EnumerationLiteralIndex` tails verbatim, enum order 0-6 matches XSD `NOTE-TYPE-ENUM--SIMPLE`, base `AREnum`, value-carried on `Note.noteType` (no own element); no drift found. Full suite 26,553 passed (13 integration); `audit_class.py NoteTypeEnum` PASS. 9b confirmed by the user 2026-12-01; marker written.
+  - note (9b, 2026-12-01 — one-by-one review): prior "already-verified short-circuit" note was STALE — no marker in src. Re-derived from Table 9.28: class Note verbatim, 7 literals with `atp.EnumerationLiteralIndex` tails verbatim, enum order 0-6 matches XSD `NOTE-TYPE-ENUM--SIMPLE`, base `AREnum`, value-carried on `Note.noteType` (no own element); no drift found. Full suite 26,553 passed (13 integration); `audit_class.py NoteTypeEnum` PASS. 9b confirmed by the user 2026-12-01; marker written. stamp commit: e75d23a78
 - [x] `Traceable` — MultilanguageReferrable — R23-11 FO_TPS_GenericStructureTemplate Table 9.29, p.313 — commit 536f78ead
   - module: M2/MSR/Documentation/BlockElements/RequirementsTracing.py
   - [x] Step 1 — Sync members & description from spec

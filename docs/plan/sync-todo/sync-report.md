@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 859 | 44.9% |
-| [x] Deferred | 71 | 3.7% |
+| [x] Done | 865 | 45.2% |
+| [x] Deferred | 65 | 3.4% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 973 | 50.8% |
 | [ ] Implemented | 10 | 0.5% |
@@ -776,7 +776,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DocumentElementScope`                                  | [ ] Deferred| N/A                                      | Group36          |
 | `DocumentViewSelectable`                                | [x] Done    | ba2c324b39                               | Group3           |
 | `DocumentationBlock`                                    | [x] Done    | 7edaa72c74                               | Group21          |
-| `DocumentationContext`                                  | [x] Deferred| 0fc1906e6a                               | Group21          |
+| `DocumentationContext`                                  | [x] Done    | fba7c8d5f2                               | Group21          |
 | `DtcFormatTypeEnum`                                     | [x] Done    | f376d8339f                               | Group14          |
 | `DtcKindEnum`                                           | [x] Done    | 8b62eec625                               | Group14          |
 | `DtcStatusChangeNotificationNeeds`                      | [x] Done    | 89407b6f0f                               | Group14          |
@@ -853,7 +853,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EcucValidationCondition`                               | [ ] Deferred| 401e19fd2d                               | Group27          |
 | `EcucValueCollection`                                   | [x] Done    | b65b2313a2                               | Group19          |
 | `EcucValueConfigurationClass`                           | [ ] Deferred| 6549a18aee                               | Group26          |
-| `EmphasisText`                                          | [x] Deferred| d9ae234f0a                               | Group21          |
+| `EmphasisText`                                          | [x] Done    | 065702428d                               | Group21          |
 | `EndToEndDescription`                                   | [x] Done    | d3db89bb98                               | Group10          |
 | `EndToEndProfileBehaviorEnum`                           | [ ] Deferred| N/A                                      | Group34          |
 | `EndToEndProtection`                                    | [ ] Deferred| N/A                                      | Group28          |
@@ -1110,7 +1110,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `IncludedDataTypeSet`                                   | [ ] Deferred| 7ddafb5f11                               | Group29          |
 | `IncludedModeDeclarationGroupSet`                       | [x] Done    | b9ac782d1e                               | Group2           |
 | `IndentSample`                                          | [x] Done    | 9d21690d7f                               | Group21          |
-| `IndexEntry`                                            | [x] Deferred| 0687fa4e1f                               | Group21          |
+| `IndexEntry`                                            | [x] Done    | 5ee0ae5d92                               | Group21          |
 | `IndexedArrayElement`                                   | [x] Done    | 9eb93f743f                               | Group17          |
 | `IndicatorStatusNeeds`                                  | [x] Done    | 28746ce3cc                               | Group29          |
 | `InfrastructureServices`                                | [ ] Deferred| N/A                                      | Group32          |
@@ -1335,7 +1335,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `NonqueuedSenderComSpec`                                | [ ] Deferred| f6f67d00a4                               | Group27          |
 | `NotAvailableValueSpecification`                        | [ ] Deferred| 83ab0d13f3                               | Group28          |
 | `Note`                                                  | [x] Done    | c2d39bcac1                               | Group21          |
-| `NoteTypeEnum`                                          | [x] Deferred| 873fa6665f                               | Group21          |
+| `NoteTypeEnum`                                          | [x] Done    | e75d23a787                               | Group21          |
 | `NumericalOrText`                                       | [ ] Deferred| 0388290c04                               | Group28          |
 | `NumericalRuleBasedValueSpecification`                  | [ ] Deferred| 0448eee2d6                               | Group28          |
 | `NumericalValueSpecification`                           | [x] Done    | b16a369151                               | Group9           |
@@ -1660,7 +1660,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `StructuredReq`                                         | [x] Done    | d311fc7ce0                               | Group1           |
 | `SubElementMapping`                                     | [x] Done    | 5eadca7853                               | Group1           |
 | `SubElementRef`                                         | [x] Done    | 47b3052188                               | Group1           |
-| `Superscript`                                           | [x] Deferred| 4e608d93bf                               | Group21          |
+| `Superscript`                                           | [x] Done    | b6f712bc47                               | Group21          |
 | `SupervisedEntityCheckpointNeeds`                       | [x] Done    | 67640c8035                               | Group4           |
 | `SupervisedEntityNeeds`                                 | [x] Done    | N/A                                      | Group23          |
 | `SupportBufferLockingEnum`                              | [x] Done    | 7c67628122                               | Group2           |
@@ -1832,7 +1832,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `TpConnection`                                          | [ ] Deferred| N/A                                      | Group33          |
 | `TpConnectionIdent`                                     | [x] Done    | N/A                                      | Group23          |
 | `TpPort`                                                | [x] Done    | 0f6b1c9bfd                               | Group16          |
-| `Traceable`                                             | [x] Deferred| 536f78ead2                               | Group21          |
+| `Traceable`                                             | [x] Done    | 03173d5b85                               | Group21          |
 | `TraceableTable`                                        | [x] Done    | fa79c73df5                               | Group3           |
 | `TraceableText`                                         | [x] Done    | 9e80479bda                               | Group1           |
 | `TracedFailure`                                         | [x] Done    | N/A                                      | Group23          |
