@@ -157,8 +157,8 @@ Status: **95/95** completed
 | `MimeTypeString`                       | [x] Done | 01cc23df4e |
 | `Url`                                  | [x] Done | 4b96ab8d89 |
 | `Br`                                   | [x] Done | c2a85e6f8f |
-| `Std`                                  | [x] Done | c53a240809 |
-| `Xdoc`                                 | [x] Done | 294c8aae2c |
+| `Std`                                  | [x] Done | 701ec32dc1 |
+| `Xdoc`                                 | [x] Done | 701ec32dc1 |
 | `Xfile`                                | [x] Done | 7038ce5574 |
 | `XrefTarget`                           | [x] Done | 8c9df6638a |
 | `ResolutionPolicyEnum`                 | [x] Done | f0a7460898 |
@@ -874,69 +874,69 @@ Status: **29/29** completed
 
 ## Group21
 
-Status: **58/59** completed
+Status: **59/59** completed
 
-| Class Name                           | Status       | Commit ID  |
-| ------------------------------------ | ------------ | ---------- |
-| `Identifier`                         | [x] Done     | 6336d00e15 |
-| `LLongName`                          | [x] Done     | c09bc8067d |
-| `MixedContentForLongName`            | [x] Done     | fdc7811f86 |
-| `Referrable`                         | [x] Done     | 4e60d3a344 |
-| `ReferrableSubtypesEnum`             | [x] Done     | N/A        |
-| `SdgDef`                             | [x] Done     | N/A        |
-| `SdgElementWithGid`                  | [x] Done     | f7d552948b |
-| `SdgClass`                           | [x] Done     | cfa7402dec |
-| `SdgAttribute`                       | [x] Done     | 41952ae2fd |
-| `SdgAbstractPrimitiveAttribute`      | [x] Done     | 1b8f818050 |
-| `SdgPrimitiveAttribute`              | [x] Done     | 1297ebe97b |
-| `SdgPrimitiveAttributeWithVariation` | [x] Done     | e8e6234b2d |
-| `SdgAggregationWithVariation`        | [x] Done     | 207e9e3241 |
-| `SdgReference`                       | [x] Done     | e9ff581c2c |
-| `SdgAbstractForeignReference`        | [x] Done     | 47b29adc7d |
-| `SdgForeignReference`                | [x] Done     | 13929a0060 |
-| `SdgForeignReferenceWithVariation`   | [x] Done     | b9f42c0d6e |
-| `MetaClassName`                      | [x] Done     | a8f36cd56b |
-| `AbstractValueRestriction`           | [x] Done     | 638ddf100c |
-| `AbstractVariationRestriction`       | [x] Done     | 731dacd640 |
-| `FullBindingTimeEnum`                | [x] Done     | fdd8e3841d |
-| `CIdentifier`                        | [x] Done     | 8467b508ba |
-| `CIdentifierWithIndex`               | [x] Done     | a81628868d |
-| `CategoryString`                     | [x] Done     | 0608c23528 |
-| `DateTime`                           | [x] Done     | ca33022d0b |
-| `DiagRequirementIdString`            | [x] Done     | 14d04253a4 |
-| `Ip4AddressString`                   | [x] Done     | 6262697a38 |
-| `Ip6AddressString`                   | [x] Done     | 9abf35e87e |
-| `McdIdentifier`                      | [x] Done     | 44ba9b8654 |
-| `RegularExpression`                  | [x] Done     | 50da7d5e2a |
-| `RevisionLabelString`                | [x] Done     | 2b739f4066 |
-| `StrongRevisionLabelString`          | [x] Done     | 953a92b70d |
-| `SymbolString`                       | [x] Done     | cd5f8c7ace |
-| `UriString`                          | [x] Done     | 932196e6c6 |
-| `VerbatimStringPlain`                | [x] Done     | afa307b282 |
-| `CseCodeType`                        | [x] Done     | 33e3524e31 |
-| `EvaluatedVariantSet`                | [x] Done     | 2497bb0d7f |
-| `PredefinedVariant`                  | [x] Done     | f3c6350ab5 |
-| `DocumentationBlock`                 | [x] Done     | 7edaa72c74 |
-| `MultiLanguageVerbatim`              | [x] Done     | e3087c471e |
-| `List`                               | [x] Done     | dbf3446b07 |
-| `LabeledList`                        | [x] Done     | 0a6cf6b09d |
-| `LabeledItem`                        | [x] Done     | N/A        |
-| `IndentSample`                       | [x] Done     | 9d21690d7f |
-| `ItemLabelPosEnum`                   | [x] Done     | b207c8f910 |
-| `DefList`                            | [x] Done     | 51cfa4e823 |
-| `DefItem`                            | [x] Done     | 74fd59708d |
-| `MlFormula`                          | [x] Done     | 5a9e3d6952 |
-| `Note`                               | [x] Done     | c2d39bcac1 |
-| `NoteTypeEnum`                       | [x] Done*    | 873fa6665f |
-| `Traceable`                          | [x] Done*    | 536f78ead2 |
-| `EmphasisText`                       | [x] Done*    | d9ae234f0a |
-| `ExtIdClassEnum`                     | [x] Done     | f467b8b746 |
-| `IndexEntry`                         | [x] Done*    | 0687fa4e1f |
-| `Superscript`                        | [x] Done*    | 4e608d93bf |
-| `Tt`                                 | [x] Done*    | d330197b1f |
-| `EEnumFont`                          | [x] Done     | 5fee1c3c71 |
-| `EEnum`                              | [ ] Pending* | N/A        |
-| `DocumentationContext`               | [x] Done*    | 0fc1906e6a |
+| Class Name                           | Status   | Commit ID  |
+| ------------------------------------ | -------- | ---------- |
+| `Identifier`                         | [x] Done | 6336d00e15 |
+| `LLongName`                          | [x] Done | c09bc8067d |
+| `MixedContentForLongName`            | [x] Done | fdc7811f86 |
+| `Referrable`                         | [x] Done | 4e60d3a344 |
+| `ReferrableSubtypesEnum`             | [x] Done | a097cb3d4f |
+| `SdgDef`                             | [x] Done | c7d3958065 |
+| `SdgElementWithGid`                  | [x] Done | f7d552948b |
+| `SdgClass`                           | [x] Done | cfa7402dec |
+| `SdgAttribute`                       | [x] Done | 41952ae2fd |
+| `SdgAbstractPrimitiveAttribute`      | [x] Done | 1b8f818050 |
+| `SdgPrimitiveAttribute`              | [x] Done | 1297ebe97b |
+| `SdgPrimitiveAttributeWithVariation` | [x] Done | e8e6234b2d |
+| `SdgAggregationWithVariation`        | [x] Done | 207e9e3241 |
+| `SdgReference`                       | [x] Done | e9ff581c2c |
+| `SdgAbstractForeignReference`        | [x] Done | 47b29adc7d |
+| `SdgForeignReference`                | [x] Done | 13929a0060 |
+| `SdgForeignReferenceWithVariation`   | [x] Done | b9f42c0d6e |
+| `MetaClassName`                      | [x] Done | a8f36cd56b |
+| `AbstractValueRestriction`           | [x] Done | 638ddf100c |
+| `AbstractVariationRestriction`       | [x] Done | 731dacd640 |
+| `FullBindingTimeEnum`                | [x] Done | fdd8e3841d |
+| `CIdentifier`                        | [x] Done | 8467b508ba |
+| `CIdentifierWithIndex`               | [x] Done | a81628868d |
+| `CategoryString`                     | [x] Done | 0608c23528 |
+| `DateTime`                           | [x] Done | ca33022d0b |
+| `DiagRequirementIdString`            | [x] Done | 14d04253a4 |
+| `Ip4AddressString`                   | [x] Done | 6262697a38 |
+| `Ip6AddressString`                   | [x] Done | 9abf35e87e |
+| `McdIdentifier`                      | [x] Done | 44ba9b8654 |
+| `RegularExpression`                  | [x] Done | 50da7d5e2a |
+| `RevisionLabelString`                | [x] Done | 2b739f4066 |
+| `StrongRevisionLabelString`          | [x] Done | 953a92b70d |
+| `SymbolString`                       | [x] Done | cd5f8c7ace |
+| `UriString`                          | [x] Done | 932196e6c6 |
+| `VerbatimStringPlain`                | [x] Done | afa307b282 |
+| `CseCodeType`                        | [x] Done | 33e3524e31 |
+| `EvaluatedVariantSet`                | [x] Done | 2497bb0d7f |
+| `PredefinedVariant`                  | [x] Done | f3c6350ab5 |
+| `DocumentationBlock`                 | [x] Done | 7edaa72c74 |
+| `MultiLanguageVerbatim`              | [x] Done | e3087c471e |
+| `List`                               | [x] Done | dbf3446b07 |
+| `LabeledList`                        | [x] Done | 0a6cf6b09d |
+| `LabeledItem`                        | [x] Done | N/A        |
+| `IndentSample`                       | [x] Done | 9d21690d7f |
+| `ItemLabelPosEnum`                   | [x] Done | b207c8f910 |
+| `DefList`                            | [x] Done | 2e0c250abe |
+| `DefItem`                            | [x] Done | 6305ab39b4 |
+| `MlFormula`                          | [x] Done | dfa614ebb7 |
+| `Note`                               | [x] Done | a97985b777 |
+| `NoteTypeEnum`                       | [x] Done | 056015f057 |
+| `Traceable`                          | [x] Done | 842b840835 |
+| `EmphasisText`                       | [x] Done | 9690fd4ba9 |
+| `ExtIdClassEnum`                     | [x] Done | 3e2f765316 |
+| `IndexEntry`                         | [x] Done | 5f586df14c |
+| `Superscript`                        | [x] Done | 150aff5acf |
+| `Tt`                                 | [x] Done | 8e22590f3d |
+| `EEnumFont`                          | [x] Done | ef95741467 |
+| `EEnum`                              | [x] Done | 98f5842753 |
+| `DocumentationContext`               | [x] Done | 3fb4aa869c |
 
 ## Group22
 
