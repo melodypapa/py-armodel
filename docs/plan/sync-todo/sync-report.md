@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 865 | 45.2% |
-| [x] Deferred | 65 | 3.4% |
+| [x] Done | 866 | 45.2% |
+| [x] Deferred | 64 | 3.3% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 973 | 50.8% |
 | [ ] Implemented | 10 | 0.5% |
@@ -1862,7 +1862,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `TriggerMode`                                           | [x] Done    | 2c2e102933                               | Group15          |
 | `TriggerPortAnnotation`                                 | [ ] Deferred| f2d78fca39                               | Group27          |
 | `TriggerToSignalMapping`                                | [ ] Deferred| N/A                                      | Group31          |
-| `Tt`                                                    | [x] Deferred| d330197b1f                               | Group21          |
+| `Tt`                                                    | [x] Done    | 31e6cd29e7                               | Group21          |
 | `TtcanAbsolutelyScheduledTiming`                        | [ ] Deferred| N/A                                      | Group32          |
 | `TtcanCluster`                                          | [ ] Deferred| 4c24b5ae37                               | Group29          |
 | `TtcanCommunicationConnector`                           | [ ] Deferred| 20db1869a0                               | Group29          |
