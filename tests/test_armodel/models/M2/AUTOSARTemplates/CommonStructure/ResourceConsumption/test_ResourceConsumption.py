@@ -534,11 +534,11 @@ class TestResourceConsumption:
         parent = AUTOSAR.getInstance()
         resource = ResourceConsumption(parent, "TestResource")
         resource.createMemorySection("Section2")
-        resource.createMemorySection("Section1")  # Note: different name to test sorting
+        resource.createMemorySection("Section1")  # Note: different name to test insertion order
         sections = resource.getMemorySections()
         assert len(sections) == 2
-        assert sections[0].getShortName() == "Section1"
-        assert sections[1].getShortName() == "Section2"
+        assert sections[0].getShortName() == "Section2"
+        assert sections[1].getShortName() == "Section1"
 
     def test_get_memory_section(self):
         """Test getting a specific memory section by name"""
@@ -614,11 +614,11 @@ class TestResourceConsumption:
         parent = AUTOSAR.getInstance()
         resource = ResourceConsumption(parent, "TestResource")
         resource.createMeasuredStackUsage("Stack2")
-        resource.createWorstCaseStackUsage("Stack1")  # Note: different name to test sorting
+        resource.createWorstCaseStackUsage("Stack1")  # Note: different name to test insertion order
         usages = resource.getStackUsages()
         assert len(usages) == 2
-        assert usages[0].getShortName() == "Stack1"
-        assert usages[1].getShortName() == "Stack2"
+        assert usages[0].getShortName() == "Stack2"
+        assert usages[1].getShortName() == "Stack1"
 
     def test_all_stack_usages_functionality(self):
         """Test full functionality with all stack usage types"""
@@ -946,8 +946,8 @@ class TestResourceConsumptionExtended:
         resource.createMeasuredExecutionTime("ET1")
         ets = resource.getExecutionTimes()
         assert len(ets) == 2
-        assert ets[0].getShortName() == "ET1"
-        assert ets[1].getShortName() == "ET2"
+        assert ets[0].getShortName() == "ET2"
+        assert ets[1].getShortName() == "ET1"
 
     def test_create_measured_heap_usage(self):
         """Test creating a measured heap usage"""
@@ -980,8 +980,8 @@ class TestResourceConsumptionExtended:
         resource.createWorstCaseHeapUsage("Heap1")
         heaps = resource.getHeapUsages()
         assert len(heaps) == 2
-        assert heaps[0].getShortName() == "Heap1"
-        assert heaps[1].getShortName() == "Heap2"
+        assert heaps[0].getShortName() == "Heap2"
+        assert heaps[1].getShortName() == "Heap1"
 
     def test_create_section_name_prefix(self):
         """Test creating a section name prefix"""
@@ -1000,8 +1000,8 @@ class TestResourceConsumptionExtended:
         resource.createSectionNamePrefix("Prefix1")
         prefixes = resource.getSectionNamePrefixes()
         assert len(prefixes) == 2
-        assert prefixes[0].getShortName() == "Prefix1"
-        assert prefixes[1].getShortName() == "Prefix2"
+        assert prefixes[0].getShortName() == "Prefix2"
+        assert prefixes[1].getShortName() == "Prefix1"
 
     def test_add_access_count_set(self):
         """Test adding an access count set"""

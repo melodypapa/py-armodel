@@ -189,7 +189,7 @@ class TestRoundTrip:
             # Set the release AFTER clear(): clear() resets schema_location, and the
             # release is what maps the written file to a bundled XSD for validation.
             AUTOSAR.getInstance().setARRelease(version)
-            parser = ARXMLParser()
+            parser = ARXMLParser(options={"warning": True})
 
             try:
                 parser.load(str(file_path), original_doc)
@@ -210,7 +210,7 @@ class TestRoundTrip:
             # Step 2: Write to temporary file
             print("  Step 2/4: Writing to temporary file...", end=" ", flush=True)
             step_start = time.time()
-            writer = ARXMLWriter()
+            writer = ARXMLWriter(options={"warning": True})
 
             try:
                 writer.save(str(temp_file), original_doc)
@@ -232,7 +232,7 @@ class TestRoundTrip:
             # Set the release AFTER clear(): clear() resets schema_location, and the
             # release is what maps the written file to a bundled XSD for validation.
             AUTOSAR.getInstance().setARRelease(version)
-            new_parser = ARXMLParser()
+            new_parser = ARXMLParser(options={"warning": True})
 
             try:
                 new_parser.load(str(temp_file), reparsed_doc)

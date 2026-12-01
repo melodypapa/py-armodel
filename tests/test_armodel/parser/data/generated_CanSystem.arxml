@@ -311,7 +311,7 @@
               <HW-ATTRIBUTE-DEFS>
                 <HW-ATTRIBUTE-DEF UUID="d08cec3f-576d-42df-a43d-b5dd4d78c18b">
                   <SHORT-NAME>ADCPinAttributes</SHORT-NAME>
-                  <CATEGORY>Integer</CATEGORY>
+                  <CATEGORY>INTEGER</CATEGORY>
                   <UNIT-REF DEST="UNIT">/AUTOSAR/AISpecification/Units_obsolete/Volt</UNIT-REF>
                 </HW-ATTRIBUTE-DEF>
               </HW-ATTRIBUTE-DEFS>

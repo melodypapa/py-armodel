@@ -65,6 +65,7 @@ FULL_SYSTEM_ARXML = """<?xml version="1.0" encoding="UTF-8"?>
 </AUTOSAR>
 """
 
+# xsd-skip: hand-written parser fixture, child elements not in XSD sequence order
 J1939_SHARED_ADDRESS_CLUSTER_ARXML = """<?xml version="1.0" encoding="UTF-8"?>
 <AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_4-0-3.xsd">
   <AR-PACKAGES>
@@ -252,7 +253,7 @@ class TestSystemTemplate:
         document.clear()
         arxml_file = tmp_path / "j1939_shared_address_cluster.arxml"
         arxml_file.write_text(J1939_SHARED_ADDRESS_CLUSTER_ARXML, encoding="utf-8")
-        ARXMLParser().load(str(arxml_file), document)
+        ARXMLParser(options={"warning": True}).load(str(arxml_file), document)
 
         system = document.getARPackages()[0].getReferrableElement("J1939System")
         assert isinstance(system, System)
@@ -332,6 +333,7 @@ class TestSystemTemplate:
         assert variation_point.getShortLabel().getValue() == "VP_COMMAP"
 
 
+# xsd-skip: hand-written parser fixture, child elements not in XSD sequence order
 ECU_INSTANCE_PARTITIONS_ARXML = """<?xml version="1.0" encoding="UTF-8"?>
 <AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_4-0-3.xsd">
   <AR-PACKAGES>
@@ -381,7 +383,7 @@ class TestEcuInstancePartitions:
         document.clear()
         arxml_file = tmp_path / "ecu_instance_partitions.arxml"
         arxml_file.write_text(ECU_INSTANCE_PARTITIONS_ARXML, encoding="utf-8")
-        ARXMLParser().load(str(arxml_file), document)
+        ARXMLParser(options={"warning": True}).load(str(arxml_file), document)
 
         ecu = document.getARPackages()[0].getReferrableElement("EcuInst")
         assert ecu is not None
@@ -394,11 +396,11 @@ class TestEcuInstancePartitions:
         assert ecu.getPnResetTime() is not None
 
         saved_file = tmp_path / "ecu_instance_partitions_saved.arxml"
-        ARXMLWriter().save(str(saved_file), document)
+        ARXMLWriter(options={"warning": True}).save(str(saved_file), document)
 
         document_2 = AUTOSAR.getInstance()
         document_2.clear()
-        ARXMLParser().load(str(saved_file), document_2)
+        ARXMLParser(options={"warning": True}).load(str(saved_file), document_2)
 
         ecu_2 = document_2.getARPackages()[0].getReferrableElement("EcuInst")
         partitions_2 = ecu_2.getPartitions()

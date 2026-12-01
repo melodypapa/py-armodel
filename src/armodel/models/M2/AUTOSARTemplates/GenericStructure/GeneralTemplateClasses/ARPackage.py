@@ -711,7 +711,7 @@ class ARPackage(CollectableElement, VariationPointCapable):
         """
         This represents a sub package within an ARPackage, thus allowing for an unlimited package hierarchy. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=arPackage.shortName, arPackage.variation Point.shortLabel vh.latestBindingTime=blueprintDerivationTime xml.sequenceOffset=30
         """
-        return list(sorted(self.arPackages, key=lambda a: a.shortName))
+        return list(self.arPackages)
         # return list(filter(lambda e: isinstance(e, ARPackage), self.referrableElements))
 
     def createARPackage(self, short_name: str) -> ARPackage:

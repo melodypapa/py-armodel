@@ -1017,7 +1017,7 @@ class SwcInternalBehavior(InternalBehavior, VariationPointCapable):
         """
         This is a RTEEvent specified for the particular Swc InternalBehavior. The aggregation of RTEEvent is subject to variability with the purpose to support the conditional existence of RTE events. Note: the number of RTE events might vary due to the conditional existence of PortPrototypes using Data ReceivedEvents or due to different scheduling needs of algorithms. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=event.shortName, event.variationPoint.short Label vh.latestBindingTime=preCompileTime
         """
-        return sorted(self.events, key=lambda e: e.shortName)
+        return self.events
 
     def getOperationInvokedEvents(self) -> List[OperationInvokedEvent]:
         """
@@ -1101,7 +1101,7 @@ class SwcInternalBehavior(InternalBehavior, VariationPointCapable):
         """
         Defines the requirements on AUTOSAR Services for a particular item. The aggregation of SwcServiceDependency is subject to variability with the purpose to support the conditional existence of ports as well as the conditional existence of ServiceNeeds. The SwcServiceDependency owned by an SwcInternal Behavior can be located in a different physical file in order to support that SwcServiceDependency might be provided in later development steps or even by different expert domain (e.g OBD expert for Obd related Service Needs) tools. Therefore the aggregation is <<atp Splitable>>. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=serviceDependency.shortName, service Dependency.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
         """
-        return sorted(self.serviceDependencies, key=lambda e: e.shortName)
+        return self.serviceDependencies
 
     def getEvent(self, short_name: str) -> RTEEvent:
         """
@@ -1127,7 +1127,7 @@ class SwcInternalBehavior(InternalBehavior, VariationPointCapable):
         """
         This is a RunnableEntity specified for the particular Swc InternalBehavior. The aggregation of RunnableEntity is subject to variability with the purpose to support the conditional existence of RunnableEntities. Note: the number of RunnableEntities might vary due to the conditional existence of Port Prototypes using DataReceivedEvents or due to different scheduling needs of algorithms. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=runnable.shortName, runnable.variation Point.shortLabel vh.latestBindingTime=preCompileTime
         """
-        return sorted(self.runnables, key=lambda r: r.shortName)
+        return self.runnables
 
     def getRunnableEntity(self, short_name: str) -> RunnableEntity:
         """
