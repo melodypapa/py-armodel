@@ -3449,7 +3449,7 @@ class ARXMLParser(AbstractARXMLParser):
         tt = Tt()
         self.readARObject(element, tt)
         if element.text is not None:
-            tt.setValue(String().setValue(element.text))
+            tt.setTerm(String().setValue(element.text))
         if "TYPE" in element.attrib:
             tt.setType(NameToken().setValue(element.attrib["TYPE"]))
         if "TEX-RENDER" in element.attrib:

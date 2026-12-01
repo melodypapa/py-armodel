@@ -424,7 +424,7 @@ class TestAdminDataAndReferrableHandlers:
         assert long_name is not None
         assert long_name.getMixedString() == "Engine"
         assert long_name.getTt() is not None
-        assert long_name.getTt().getValue().getValue() == "term"
+        assert long_name.getTt().getTerm().getValue() == "term"
 
     def test_getSingleLanguageLongName_parses_sup_sub(self, parser):
         element = _snip(

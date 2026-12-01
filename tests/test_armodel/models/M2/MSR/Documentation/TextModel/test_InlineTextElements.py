@@ -26,21 +26,21 @@ class TestTt:
     def test_tt_initialization(self):
         """Test that a Tt object can be initialized with default values."""
         tt = Tt()
-        assert tt.value is None
+        assert tt.term is None
         assert tt.texRender is None
         assert tt.type is None
 
-    def test_tt_value_methods(self):
+    def test_tt_term_methods(self):
         """Test the value getter and setter."""
         tt = Tt()
         value = String().setValue("MyClass")
 
-        result = tt.setValue(value)
-        assert tt.getValue() == value
+        result = tt.setTerm(value)
+        assert tt.getTerm() == value
         assert result == tt
 
-        tt.setValue(None)
-        assert tt.getValue() == value
+        tt.setTerm(None)
+        assert tt.getTerm() == value
 
     def test_tt_tex_render_methods(self):
         """Test the texRender getter and setter."""

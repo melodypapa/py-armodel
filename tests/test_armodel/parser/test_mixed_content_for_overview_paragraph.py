@@ -47,7 +47,7 @@ class TestMixedContentForOverviewParagraphParser:
         assert l2.getTraceRef().getValue() == "traceable-obj"
         assert l2.getTraceRef().getDest() == "TRACEABLE"
         assert isinstance(l2.getTt(), Tt)
-        assert l2.getTt().getValue().getValue() == "technical term"
+        assert l2.getTt().getTerm().getValue() == "technical term"
         assert isinstance(l2.getXref(), Xref)
         assert isinstance(l2.getXrefTarget(), XrefTarget)
 
@@ -82,7 +82,7 @@ class TestMixedContentForOverviewParagraphParser:
 
         assert len(l2s) == 1
         assert l2s[0].getTt() is not None
-        assert l2s[0].getTt().getValue().getValue() == "technical term"
+        assert l2s[0].getTt().getTerm().getValue() == "technical term"
 
 
 class TestReadSlOverviewParagraph:
@@ -110,7 +110,7 @@ class TestReadSlOverviewParagraph:
         assert footnote.getMixedString() == "footnote text"
         assert footnote.getL() == "DE"
         assert isinstance(footnote.getTt(), Tt)
-        assert footnote.getTt().getValue().getValue() == "term in footnote"
+        assert footnote.getTt().getTerm().getValue() == "term in footnote"
 
     def test_read_l2_without_ft_leaves_ft_none(self):
         parser = ARXMLParser()

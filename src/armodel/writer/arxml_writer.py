@@ -3226,7 +3226,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             texRender_value = tt.getTexRender()
             if texRender_value is not None:
                 child_element.attrib["TEX-RENDER"] = texRender_value.getValue()
-            child_element.text = tt.getValue().getValue() if tt.getValue() is not None else None
+            child_element.text = tt.getTerm().getValue() if tt.getTerm() is not None else None
 
     def setMultiLongName(self, element: ET.Element, key: str, long_name: Optional[MultilanguageLongName]):
         if long_name is not None:

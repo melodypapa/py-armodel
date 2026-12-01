@@ -25,7 +25,7 @@ def _build_mixed_content_l_long_name() -> LLongName:
     l4.setValue("long name text")
 
     term = Tt()
-    term.setValue(String().setValue("term"))
+    term.setTerm(String().setValue("term"))
     term.setType(NameToken().setValue("TT"))
     l4.setTt(term)
 
@@ -128,7 +128,7 @@ class TestMixedContentForLongNameWriter:
         assert result is not None
         l4 = result.getL4s()[0]
         assert isinstance(l4.getTt(), Tt)
-        assert l4.getTt().getValue().getValue() == "term"
+        assert l4.getTt().getTerm().getValue() == "term"
         assert l4.getTt().getType().getValue() == "TT"
         assert isinstance(l4.getE(), EmphasisText)
         assert l4.getE().getValue().getValue() == "emphasis"

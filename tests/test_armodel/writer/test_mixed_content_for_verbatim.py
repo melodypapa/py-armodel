@@ -16,7 +16,7 @@ def _build_l5_with_mixed_content() -> LVerbatim:
     l5.setValue("verbatim text")
     l5.setBr(Br())
     l5.setE(EmphasisText().setValue(String().setValue("emphasized verbatim")))
-    l5.setTt(Tt().setValue(String().setValue("technical term")))
+    l5.setTt(Tt().setTerm(String().setValue("technical term")))
     l5.setXref(Xref())
     return l5
 
@@ -63,5 +63,5 @@ class TestMixedContentForVerbatimWriter:
         assert reread.getValue() == "verbatim text"
         assert isinstance(reread.getBr(), Br)
         assert reread.getE().getValue().getValue() == "emphasized verbatim"
-        assert reread.getTt().getValue().getValue() == "technical term"
+        assert reread.getTt().getTerm().getValue() == "technical term"
         assert isinstance(reread.getXref(), Xref)

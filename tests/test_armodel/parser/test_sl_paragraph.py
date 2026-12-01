@@ -13,7 +13,7 @@ class TestReadSlParagraph:
         assert paragraph.getValue() == "text"
         assert paragraph.getL() == "en"
         assert paragraph.getTt() is not None
-        assert paragraph.getTt().getValue().getValue() == "term"
+        assert paragraph.getTt().getTerm().getValue() == "term"
 
     def test_reads_footnote(self, parser):
         element = ET.fromstring('<SL-PARAGRAPH xmlns="http://autosar.org/schema/r4.0">text<FT>footnote</FT></SL-PARAGRAPH>')

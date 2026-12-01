@@ -547,10 +547,11 @@ class Tt(ARObject):
 
     # Tt method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.39, p.319
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getValue     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setValue     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getTerm      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setTerm      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getTexRender [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setTexRender [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getType      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -559,38 +560,38 @@ class Tt(ARObject):
     def __init__(self):
         super().__init__()
 
-        # This is the term itself.
-        self.value: String = None
+        # This is the term itself. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.typeElement=false xml.typeWrapperElement=false
+        self.term: String = None
 
-        # This attribute holds information how the content (represented by attribute "term") of the particular technical term is rendered using LaTeX. This allows to inject specific LaTeX commands such as \sep{}. An example is to render "MyClass" as "My\sep{}Class". Default is the value of the attribute "term".
+        # This attribute holds information how the content (represented by attribute "term") of the particular technical term is rendered using LaTeX. This allows to inject specific LaTeX commands such as \sep{}. An example is to render "MyClass" as "My\sep{}Class". Default is the value of the attribute "term". Tags: xml.attribute=true
         self.texRender: Optional[String] = None
 
-        # This attribute specifies the type of the technical term. Values are such as "VARIABLE" "CALPRM". It is no longer an enum in order to support process specific extensions.
+        # This attribute specifies the type of the technical term. Values are such as "VARIABLE" "CALPRM". It is no longer an enum in order to support process specific extensions. Tags: xml.attribute=true
         self.type: Optional[NameToken] = None
 
-    def getValue(self) -> String:
+    def getTerm(self) -> String:
         """
-        This is the term itself.
+        This is the term itself. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.typeElement=false xml.typeWrapperElement=false
 
         Returns:
             The term itself
         """
-        return self.value
+        return self.term
 
-    def setValue(self, value: String) -> Tt:
+    def setTerm(self, value: String) -> Tt:
         """
-        This is the term itself. A None value is a no-op and does not overwrite an existing value.
+        This is the term itself. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.typeElement=false xml.typeWrapperElement=false. A None value is a no-op and does not overwrite an existing value.
 
         Returns:
             self for method chaining
         """
         if value is not None:
-            self.value = value
+            self.term = value
         return self
 
     def getTexRender(self) -> Optional[String]:
         r"""
-        This attribute holds information how the content (represented by attribute "term") of the particular technical term is rendered using LaTeX. This allows to inject specific LaTeX commands such as \sep{}. An example is to render "MyClass" as "My\sep{}Class". Default is the value of the attribute "term".
+        This attribute holds information how the content (represented by attribute "term") of the particular technical term is rendered using LaTeX. This allows to inject specific LaTeX commands such as \sep{}. An example is to render "MyClass" as "My\sep{}Class". Default is the value of the attribute "term". Tags: xml.attribute=true
 
         Returns:
             The LaTeX rendering information
@@ -599,7 +600,7 @@ class Tt(ARObject):
 
     def setTexRender(self, value: Optional[String]) -> Tt:
         r"""
-        This attribute holds information how the content (represented by attribute "term") of the particular technical term is rendered using LaTeX. This allows to inject specific LaTeX commands such as \sep{}. An example is to render "MyClass" as "My\sep{}Class". Default is the value of the attribute "term". A None value is a no-op and does not overwrite an existing texRender.
+        This attribute holds information how the content (represented by attribute "term") of the particular technical term is rendered using LaTeX. This allows to inject specific LaTeX commands such as \sep{}. An example is to render "MyClass" as "My\sep{}Class". Default is the value of the attribute "term". Tags: xml.attribute=true A None value is a no-op and does not overwrite an existing texRender.
 
         Returns:
             self for method chaining
@@ -610,7 +611,7 @@ class Tt(ARObject):
 
     def getType(self) -> Optional[NameToken]:
         """
-        This attribute specifies the type of the technical term. Values are such as "VARIABLE" "CALPRM". It is no longer an enum in order to support process specific extensions.
+        This attribute specifies the type of the technical term. Values are such as "VARIABLE" "CALPRM". It is no longer an enum in order to support process specific extensions. Tags: xml.attribute=true
 
         Returns:
             The type of the technical term
@@ -619,7 +620,7 @@ class Tt(ARObject):
 
     def setType(self, value: Optional[NameToken]) -> Tt:
         """
-        This attribute specifies the type of the technical term. Values are such as "VARIABLE" "CALPRM". It is no longer an enum in order to support process specific extensions. A None value is a no-op and does not overwrite an existing type.
+        This attribute specifies the type of the technical term. Values are such as "VARIABLE" "CALPRM". It is no longer an enum in order to support process specific extensions. Tags: xml.attribute=true A None value is a no-op and does not overwrite an existing type.
 
         Returns:
             self for method chaining

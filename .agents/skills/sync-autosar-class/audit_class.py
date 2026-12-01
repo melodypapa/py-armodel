@@ -508,11 +508,20 @@ def _spec_base_rows() -> Dict[Tuple[str, str, str], Optional[Tuple[str, ...]]]:
     """{(corpus, doc, table id): Base-row class names} extracted from the corpus.
 
     Page-split rendering repeats a table's caption around page-break images and
-    may split the body into several '|' blocks. Each block is attributed to the
-    NEAREST caption (the page-split layout always puts a table's body adjacent to
-    one of its own captions), and a table id's Base row is the merge of its
+    may split the body into several '|' blocks. A block is attributed to the
+    caption whose title matches the class the block declares (normalised for
+    '<<...>>' prefixes / '(abstract)'), falling back to the nearest caption when
+    the block has no declaring Class/Enumeration/Primitive row. That prevents a
+    trailing-caption table from absorbing the following table's Base row (e.g.
+    Table 9.39 Tt absorbing Xdoc's row). A table id's Base row is the merge of its
     attributed blocks' rows. Tables with no attributed Base row map to None.
     """
+
+    def norm(name: str) -> str:
+        name = re.sub(r"<<[^>]*>>", "", name)
+        name = re.sub(r"\(abstract\)", "", name, flags=re.I)
+        return re.sub(r"\s+", "", name).strip().lower()
+
     out: Dict[Tuple[str, str, str], Optional[Tuple[str, ...]]] = {}
     caption_re = re.compile(r"^#{0,3}\s*Table\s+([0-9A-Z]+\.[0-9]+):\s*(.+)$")
     for corpus in ("R23-11", "R4.3.1"):
@@ -532,17 +541,27 @@ def _spec_base_rows() -> Dict[Tuple[str, str, str], Optional[Tuple[str, ...]]]:
                     i = j
                 else:
                     i += 1
-            caps: List[Tuple[int, str]] = []
+            caps: List[Tuple[int, str, str]] = []
             for k, line in enumerate(lines):
                 m = caption_re.match(line)
                 if m:
-                    caps.append((k, m.group(1)))
+                    caps.append((k, m.group(1), m.group(2)))
+            by_title: Dict[str, List[Tuple[int, str, str]]] = {}
+            for cap in caps:
+                by_title.setdefault(norm(cap[2]), []).append(cap)
             attributed: Dict[str, List[str]] = {}
             for b_start, b_end in blocks:
                 if not caps:
                     break
                 mid = (b_start + b_end - 1) / 2
-                pos, table_id = min(caps, key=lambda c: abs(c[0] - mid))
+                declared = None
+                for line in lines[b_start:b_end]:
+                    cells = [c.strip() for c in line.strip().strip("|").split("|")]
+                    if cells and cells[0].lower() in ("class", "enumeration", "primitive") and len(cells) > 1:
+                        declared = cells[1]
+                        break
+                candidates = by_title.get(norm(declared)) if declared else None
+                pos, table_id, _ = min(candidates or caps, key=lambda c: abs(c[0] - mid))
                 for line in lines[b_start:b_end]:
                     cells = [c.strip() for c in line.strip().strip("|").split("|")]
                     if cells and cells[0].lower() == "base":
