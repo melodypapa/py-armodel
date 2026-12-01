@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, List, Optional
 from abc import ABC
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
     Identifiable,
+    MultilanguageReferrable,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, RefType, String
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
@@ -16,13 +17,14 @@ if TYPE_CHECKING:
     from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 
 
-class Traceable(Identifiable, ABC):
+class Traceable(MultilanguageReferrable, ABC):
     """
     This meta class represents the ability to be subject to tracing within an AUTOSAR model. Note that it is expected that its subclasses inherit either from MultilanguageReferrable or from Identifiable. Nevertheless it also inherits from MultilanguageReferrable in order to provide a common reference target for all Traceables.
     """
 
     # Traceable method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.29, p.313
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__         [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
     # [x] getTraceRefs     [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
@@ -33,12 +35,12 @@ class Traceable(Identifiable, ABC):
             raise TypeError("Traceable is an abstract class.")
         super().__init__(parent, short_name)
 
-        # This association represents the ability to trace to upstream requirements / constraints.
+        # This association represents the ability to trace to upstream requirements / constraints. This supports for example the bottom up tracing ProjectObjectives <- MainRequirements <- Features <- RequirementSpecs <- BSW/AI Tags: xml.sequenceOffset=20
         self.traceRefs: List[RefType] = []
 
     def getTraceRefs(self) -> List[RefType]:
         """
-        This association represents the ability to trace to upstream requirements / constraints.
+        This association represents the ability to trace to upstream requirements / constraints. This supports for example the bottom up tracing ProjectObjectives <- MainRequirements <- Features <- RequirementSpecs <- BSW/AI Tags: xml.sequenceOffset=20
 
         Returns:
             The upstream requirements / constraints references
@@ -47,7 +49,7 @@ class Traceable(Identifiable, ABC):
 
     def addTraceRef(self, value: Optional[RefType]) -> Traceable:
         """
-        This association represents the ability to trace to upstream requirements / constraints. A None value is a no-op and is not appended.
+        This association represents the ability to trace to upstream requirements / constraints. This supports for example the bottom up tracing ProjectObjectives <- MainRequirements <- Features <- RequirementSpecs <- BSW/AI Tags: xml.sequenceOffset=20 A None value is a no-op and is not appended.
 
         Returns:
             self for method chaining
@@ -57,7 +59,7 @@ class Traceable(Identifiable, ABC):
         return self
 
 
-class TraceableText(Traceable, VariationPointCapable):
+class TraceableText(Traceable, Identifiable, VariationPointCapable):
     """
     This meta-class represents the ability to denote a traceable text item such as requirements etc. The following approach applies: shortName represents the tag for tracing, longName represents the head line, category represents the kind of the tagged text (see [constr_2540])
     """
@@ -99,7 +101,7 @@ class TraceableText(Traceable, VariationPointCapable):
         return self
 
 
-class StructuredReq(Traceable, VariationPointCapable):
+class StructuredReq(Traceable, Identifiable, VariationPointCapable):
     """
     This represents a structured requirement. This is intended for a case where specific requirements for features are collected. Note that this can be rendered as a labeled list.
     """
@@ -441,7 +443,7 @@ class StructuredReq(Traceable, VariationPointCapable):
         return self
 
 
-class TraceableTable(Traceable, Paginateable):
+class TraceableTable(Traceable, Identifiable, Paginateable):
     """
     This meta-class represents the ability to denote a traceable table item such as requirements etc..
     """

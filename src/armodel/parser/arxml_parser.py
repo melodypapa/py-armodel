@@ -3205,9 +3205,7 @@ class ARXMLParser(AbstractARXMLParser):
         caption.setDesc(self.getMultiLanguageOverviewParagraph(element, "DESC"))
         return caption
 
-    def readIdentifiable(self, element: ET.Element, identifiable: Identifiable):
-        self.readMultilanguageReferrable(element, identifiable)
-
+    def readIdentifiableLevel(self, element: ET.Element, identifiable: Identifiable):
         for annotation in self.getAnnotations(element):
             identifiable.addAnnotation(annotation)
 
@@ -3235,6 +3233,10 @@ class ARXMLParser(AbstractARXMLParser):
             uuid.setValue(uuid_value)
             identifiable.setUuid(uuid)
         AUTOSAR.getInstance().addARObject(identifiable)
+
+    def readIdentifiable(self, element: ET.Element, identifiable: Identifiable):
+        self.readMultilanguageReferrable(element, identifiable)
+        self.readIdentifiableLevel(element, identifiable)
 
     def readARElement(self, element: ET.Element, ar_element: ARElement):
         self.readIdentifiable(element, ar_element)
@@ -5417,7 +5419,8 @@ class ARXMLParser(AbstractARXMLParser):
         return iref
 
     def readTimingConstraint(self, element: ET.Element, constraint: TimingConstraint):
-        self.readTraceable(element, constraint)
+        self.readIdentifiable(element, constraint)
+        self.readTraceableLevel(element, constraint)
         constraint.setTimingConditionRef(self.getChildElementOptionalRefType(element, "TIMING-CONDITION-REF"))
 
     def readSynchronizationTimingConstraint(self, element: ET.Element, constraint: SynchronizationTimingConstraint):
@@ -8315,8 +8318,7 @@ class ARXMLParser(AbstractARXMLParser):
             self.readVariationPointCapable(child_element, note)
         return note
 
-    def readTraceable(self, element: ET.Element, traceable: Traceable):
-        self.readIdentifiable(element, traceable)
+    def readTraceableLevel(self, element: ET.Element, traceable: Traceable):
         for trace_ref in self.findall(element, "TRACE-REFS/TRACE-REF"):
             ref = RefType().setValue(cast(str, trace_ref.text))
             if "BASE" in trace_ref.attrib:
@@ -8325,23 +8327,29 @@ class ARXMLParser(AbstractARXMLParser):
                 ref.setDest(trace_ref.attrib["DEST"])
             traceable.addTraceRef(ref)
 
+    def readTraceable(self, element: ET.Element, traceable: Traceable):
+        self.readMultilanguageReferrable(element, traceable)
+        self.readTraceableLevel(element, traceable)
+
     def readTraceableText(self, element: ET.Element, traceable_text: TraceableText):
         # The TRACEABLE-TEXT group embeds the DOCUMENTATION-BLOCK content
         # INLINE (no TEXT wrapper) — Rule 0027.
         text_block = DocumentationBlock()
         self.readDocumentationBlockContent(element, text_block)
         traceable_text.setText(text_block)
-        self.readTraceable(element, traceable_text)
+        self.readIdentifiable(element, traceable_text)
+        self.readTraceableLevel(element, traceable_text)
 
     def readTraceableTable(self, element: ET.Element, traceable_table: TraceableTable):
         # SI/VIEW (DOCUMENT-VIEW-SELECTABLE) and BREAK/KEEP-WITH-PREVIOUS (PAGINATEABLE) are read
         # as plain attributes: readDocumentViewSelectable/readPaginateable would re-invoke
-        # readARObject on top of the readIdentifiable inside readTraceable (rules 0013.1/0025).
+        # readARObject on top of the explicit readIdentifiable call (rules 0013.1/0025).
         if "SI" in element.attrib:
             traceable_table.setSi(NameTokens().setValue(element.attrib["SI"]))
         if "VIEW" in element.attrib:
             traceable_table.setView(ViewTokens().setValue(element.attrib["VIEW"]))
-        self.readTraceable(element, traceable_table)
+        self.readIdentifiable(element, traceable_table)
+        self.readTraceableLevel(element, traceable_table)
         if "BREAK" in element.attrib:
             traceable_table.setBreak(ChapterEnumBreak().setValue(element.attrib["BREAK"]))
         if "KEEP-WITH-PREVIOUS" in element.attrib:
@@ -8363,7 +8371,8 @@ class ARXMLParser(AbstractARXMLParser):
         return traceable_table
 
     def readStructuredReq(self, element: ET.Element, structured_req: StructuredReq):
-        self.readTraceable(element, structured_req)
+        self.readIdentifiable(element, structured_req)
+        self.readTraceableLevel(element, structured_req)
         date = self.getChildElementOptionalLiteral(element, "DATE")
         if date is not None:
             structured_req.setDate(DateTime().setValue(date.getValue()))

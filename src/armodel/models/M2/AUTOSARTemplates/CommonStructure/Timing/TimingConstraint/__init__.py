@@ -9,6 +9,9 @@ from typing import Optional
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import (
     ARObject,
 )
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
+    Identifiable,
+)
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     RefType,
 )
@@ -17,7 +20,7 @@ from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing impor
 )
 
 
-class TimingConstraint(Traceable, VariationPointCapable, ABC):
+class TimingConstraint(Traceable, Identifiable, VariationPointCapable, ABC):
     """
     The abstract parent class of different timing constraints supported by the Timing extension. A concrete timing constraint is used to bound the timing behavior of the model elements in its scope.
     """
