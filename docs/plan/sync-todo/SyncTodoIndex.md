@@ -940,7 +940,7 @@ Status: **59/59** completed
 
 ## Group22
 
-Status: **58/75** completed
+Status: **59/75** completed
 
 | Class Name                             | Status       | Commit ID  |
 | -------------------------------------- | ------------ | ---------- |
@@ -959,7 +959,7 @@ Status: **58/75** completed
 | `LanguageSpecific`                     | [x] Done*    | 4566d4d4f7 |
 | `LEnum`                                | [x] Done*    | 4566d4d4f7 |
 | `AclPermission`                        | [x] Done     | 98b8e859a6 |
-| `AclObjectSet`                         | [ ] Pending* | 11ad22dfad |
+| `AclObjectSet`                         | [x] Done     | dfa3b7fe4c |
 | `AclOperation`                         | [ ] Pending* | 0eb0409c12 |
 | `AclRole`                              | [ ] Pending* | 8d5c387889 |
 | `AclScopeEnum`                         | [ ] Pending* | dfa53c4352 |
