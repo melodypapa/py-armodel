@@ -4836,7 +4836,7 @@ pending that confirmation.
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - note (9b, 2026-12-01 — one-by-one review): prior "already-verified short-circuit" note was STALE — no marker in src, and the class Note had dropped `Tags: xml.xsd.customType=SUPSCRIPT xml.xsd.type=string`; restored verbatim. XSD confirms `SUPSCRIPT` is a string custom type carried as the text of SUP/SUB elements, so no dedicated leaf pair is needed — the `audit_class.py` BASE warning is the documented attribute/text-carried deviation (Group21 header). No members, no tracker section. Full suite 26,553 passed (13 integration); `audit_class.py Superscript` PASS. 9b confirmed by the user 2026-12-01; marker written.
+  - note (9b, 2026-12-01 — one-by-one review): prior "already-verified short-circuit" note was STALE — no marker in src, and the class Note had dropped `Tags: xml.xsd.customType=SUPSCRIPT xml.xsd.type=string`; restored verbatim. XSD confirms `SUPSCRIPT` is a string custom type carried as the text of SUP/SUB elements, so no dedicated leaf pair is needed — the `audit_class.py` BASE warning is the documented attribute/text-carried deviation (Group21 header). No members, no tracker section. Full suite 26,553 passed (13 integration); `audit_class.py Superscript` PASS. 9b confirmed by the user 2026-12-01; marker written. stamp commit: b6f712bc4
 - [x] `Tt` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 9.39, p.319 — commit d330197b1
   - module: M2/MSR/Documentation/TextModel/InlineTextElements.py
   - [x] Step 1 — Sync members & description from spec
@@ -4940,4 +4940,4 @@ pending that confirmation.
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - note: already-verified short-circuit 2026-09-30 (Group21 header rule) — `# Spec verified: R23-11` marker present in src; quick deviation check clean (marker + `# Spec:` line + method checklist with no open rows + importable via armodel.models; class already reviewed by its stamped pass, no drift found). 9 steps not re-run (Rule 0012.3); stamp confirmation not required — already stamped.
+  - note (9b, 2026-12-01 — one-by-one review): prior "already-verified short-circuit" note was STALE — no marker in src, and the `feature` Note had dropped `InstanceRef implemented by: AnyInstanceRef` (inline comment + getter + setter); restored verbatim at all three levels. Verified clean otherwise: class Note, `identifiableRef` Note, XSD `DOCUMENTATION-CONTEXT` FEATURE-IREF/IDENTIFIABLE-REF order, base chain `AR-OBJECT → REFERRABLE → MULTILANGUAGE-REFERRABLE`, reader/writer coverage incl. `AnyInstanceRef`; no tracker section. Full suite 26,553 passed (13 integration); `audit_class.py DocumentationContext` PASS. 9b confirmed by the user 2026-12-01; marker written.
