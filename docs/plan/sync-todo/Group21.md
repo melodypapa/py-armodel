@@ -4775,7 +4775,7 @@ pending that confirmation.
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - note: already-verified short-circuit 2026-09-30 (Group21 header rule) — `# Spec verified: R23-11` marker present in src; quick deviation check clean (marker + `# Spec:` line + method checklist with no open rows + importable via armodel.models; class already reviewed by its stamped pass, no drift found). 9 steps not re-run (Rule 0012.3); stamp confirmation not required — already stamped.
+  - note (9b, 2026-12-01 — one-by-one review): prior "already-verified short-circuit" note was STALE — no marker in src. Re-derived from Table 9.28: class Note verbatim, 7 literals with `atp.EnumerationLiteralIndex` tails verbatim, enum order 0-6 matches XSD `NOTE-TYPE-ENUM--SIMPLE`, base `AREnum`, value-carried on `Note.noteType` (no own element); no drift found. Full suite 26,553 passed (13 integration); `audit_class.py NoteTypeEnum` PASS. 9b confirmed by the user 2026-12-01; marker written.
 - [x] `Traceable` — MultilanguageReferrable — R23-11 FO_TPS_GenericStructureTemplate Table 9.29, p.313 — commit 536f78ead
   - module: M2/MSR/Documentation/BlockElements/RequirementsTracing.py
   - [x] Step 1 — Sync members & description from spec
@@ -4940,4 +4940,4 @@ pending that confirmation.
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - note (9b, 2026-12-01 — one-by-one review): prior "already-verified short-circuit" note was STALE — no marker in src, and the `feature` Note had dropped `InstanceRef implemented by: AnyInstanceRef` (inline comment + getter + setter); restored verbatim at all three levels. Verified clean otherwise: class Note, `identifiableRef` Note, XSD `DOCUMENTATION-CONTEXT` FEATURE-IREF/IDENTIFIABLE-REF order, base chain `AR-OBJECT → REFERRABLE → MULTILANGUAGE-REFERRABLE`, reader/writer coverage incl. `AnyInstanceRef`; no tracker section. Full suite 26,553 passed (13 integration); `audit_class.py DocumentationContext` PASS. 9b confirmed by the user 2026-12-01; marker written.
+  - note (9b, 2026-12-01 — one-by-one review): prior "already-verified short-circuit" note was STALE — no marker in src, and the `feature` Note had dropped `InstanceRef implemented by: AnyInstanceRef` (inline comment + getter + setter); restored verbatim at all three levels. Verified clean otherwise: class Note, `identifiableRef` Note, XSD `DOCUMENTATION-CONTEXT` FEATURE-IREF/IDENTIFIABLE-REF order, base chain `AR-OBJECT → REFERRABLE → MULTILANGUAGE-REFERRABLE`, reader/writer coverage incl. `AnyInstanceRef`; no tracker section. Full suite 26,553 passed (13 integration); `audit_class.py DocumentationContext` PASS. 9b confirmed by the user 2026-12-01; marker written. stamp commit: fba7c8d5f
