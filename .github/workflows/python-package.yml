@@ -12,8 +12,9 @@ on:
 jobs:
   build:
 
-    runs-on: ubuntu-latest
-    #runs-on: ubuntu-20.04
+    # setup-python has no Python 3.8/3.9 builds for Ubuntu 26.04 (ubuntu-latest);
+    # pin to 24.04 so the full 3.8-3.13 matrix can set up.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
