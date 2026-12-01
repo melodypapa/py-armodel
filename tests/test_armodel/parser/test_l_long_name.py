@@ -61,7 +61,7 @@ class TestLLongNameParser:
         assert long_name is not None
         l4 = long_name.getL4s()[0]
         assert isinstance(l4.getTt(), Tt)
-        assert l4.getTt().getValue().getValue() == "term"
+        assert l4.getTt().getTerm().getValue() == "term"
         assert l4.getTt().getType().getValue() == "TT"
         assert isinstance(l4.getE(), EmphasisText)
         assert l4.getE().getValue().getValue() == "emphasis"

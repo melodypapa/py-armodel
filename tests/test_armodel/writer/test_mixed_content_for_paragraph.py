@@ -57,7 +57,7 @@ class TestMixedContentForParagraphWriter:
     def test_write_mixed_content_for_paragraph(self):
         content = ConcreteContent()
         content.br = Br()
-        content.tt = Tt().setValue(String().setValue("term"))
+        content.tt = Tt().setTerm(String().setValue("term"))
         parent = ET.Element("P")
 
         ARXMLWriter().writeMixedContentForParagraph(parent, content)

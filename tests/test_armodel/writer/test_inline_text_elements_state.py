@@ -13,11 +13,13 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DateTime,
     String,
 )
+from armodel.models.M2.MSR.Documentation.TextModel.InlineAttributeEnums import EEnum, EEnumFont
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import (
     EmphasisText,
     IndexEntry,
     Tt,
 )
+from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
 
 
@@ -91,3 +93,34 @@ class TestTtState:
         assert written is not None
         assert "S" not in written.attrib
         assert "T" not in written.attrib
+
+
+class TestEmphasisTextFontType:
+    def test_set_emphasistext_writes_font_and_type(self):
+        emphasis = EmphasisText().setValue(String().setValue("text"))
+        emphasis.setFont(EEnumFont().setValue(EEnumFont.MONO))
+        emphasis.setType(EEnum().setValue(EEnum.ITALIC))
+
+        element = ET.Element("ROOT")
+        ARXMLWriter().setEmphasisText(element, "E", emphasis)
+
+        written = element.find("E")
+        assert written is not None
+        assert written.attrib["FONT"] == "MONO"
+        assert written.attrib["TYPE"] == "ITALIC"
+
+    def test_emphasistext_font_type_roundtrip(self):
+        emphasis = EmphasisText().setValue(String().setValue("text"))
+        emphasis.setFont(EEnumFont().setValue(EEnumFont.MONO))
+        emphasis.setType(EEnum().setValue(EEnum.ITALIC))
+
+        element = ET.Element("ROOT")
+        writer = ARXMLWriter()
+        writer.setEmphasisText(element, "E", emphasis)
+        element.find("E").set("xmlns", "http://autosar.org/schema/r4.0")
+
+        reparsed = ARXMLParser().readEmphasisText(element.find("E"))
+        assert reparsed.getFont() is not None
+        assert reparsed.getFont().getValue() == EEnumFont.MONO
+        assert reparsed.getType() is not None
+        assert reparsed.getType().getValue() == EEnum.ITALIC

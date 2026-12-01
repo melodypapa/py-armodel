@@ -1,4 +1,4 @@
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import AREnum
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import AREnum, ARLiteral
 
 
 class ResolutionPolicyEnum(AREnum):
@@ -228,6 +228,7 @@ class EEnumFont(AREnum):
 
     # EEnumFont method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.44, p.322
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # (no methods) — enum value form serialized on EmphasisText.font (FONT attribute)
     # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
@@ -249,6 +250,7 @@ class EEnum(AREnum):
 
     # EEnum method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.45, p.322
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # (no methods) — enum value form serialized on EmphasisText.type (TYPE attribute)
     # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
@@ -269,16 +271,17 @@ class EEnum(AREnum):
         super().__init__((EEnum.BOLD, EEnum.BOLDITALIC, EEnum.ITALIC, EEnum.PLAIN))
 
 
-class ExtIdClassEnum(AREnum):
+class ExtIdClassEnum(ARLiteral):
     """
     This is in fact an enumerator. The possible values are all legal XML names of identifiable objects even those of other XML files. If the schemas of all questionable files are generated from a common meta-model, this is something like an IdentifiableSubtypesEnum. Maybe a future version of the Schema generator can generate such an enum. As of now it is specified as string. Tags: xml.xsd.customType=EXT-ID-CLASS-ENUM xml.xsd.type=string
     """
 
     # ExtIdClassEnum method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.35, p.317
+    # Spec verified: R23-11 (2026-11-05, user 9b confirmation)
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # (no methods) — string-typed custom enum (EXT-ID-CLASS-ENUM--SIMPLE restricts xsd:string with no enumeration facets); enum value form serialized on consuming class attributes
+    # (no methods) — string-typed Primitive table with no Literal rows (EXT-ID-CLASS-ENUM--SIMPLE restricts xsd:string with no enumeration facets); value form serialized on consuming class attributes
     # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
     def __init__(self):
-        super().__init__(())
+        super().__init__()

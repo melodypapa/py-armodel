@@ -2923,8 +2923,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if isinstance(referrable, Referrable):
             self.setShortNameFragments(element, referrable.getShortNameFragments())
 
-    def writeTraceable(self, element: ET.Element, traceable: Traceable, write_variation_point: bool = True):
-        self.writeIdentifiable(element, traceable, write_variation_point=write_variation_point)
+    def writeTraceableLevel(self, element: ET.Element, traceable: Traceable):
         trace_refs = traceable.getTraceRefs()
         if trace_refs is not None and len(trace_refs) > 0:
             refs_tag = ET.SubElement(element, "TRACE-REFS")
@@ -2937,6 +2936,10 @@ class ARXMLWriter(AbstractARXMLWriter):
                 if dest_value is not None:
                     ref_tag.attrib["DEST"] = dest_value
                 ref_tag.text = trace_ref.getValue()
+
+    def writeTraceable(self, element: ET.Element, traceable: Traceable):
+        self.writeMultilanguageReferrable(element, traceable)
+        self.writeTraceableLevel(element, traceable)
 
     def setShortNameFragment(self, element: ET.Element, fragment: ShortNameFragment):
         if fragment is not None:
@@ -3192,6 +3195,12 @@ class ARXMLWriter(AbstractARXMLWriter):
             color_value = emphasis.getColor()
             if color_value is not None:
                 child_element.attrib["COLOR"] = color_value.getValue()
+            font_value = emphasis.getFont()
+            if font_value is not None:
+                child_element.attrib["FONT"] = font_value.getValue()
+            type_value = emphasis.getType()
+            if type_value is not None:
+                child_element.attrib["TYPE"] = type_value.getValue()
             self.setSuperscriptText(child_element, "SUP", emphasis.getSup())
             self.setSuperscriptText(child_element, "SUB", emphasis.getSub())
             child_element.text = emphasis.getValue().getValue() if emphasis.getValue() is not None else None
@@ -3217,7 +3226,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             texRender_value = tt.getTexRender()
             if texRender_value is not None:
                 child_element.attrib["TEX-RENDER"] = texRender_value.getValue()
-            child_element.text = tt.getValue().getValue() if tt.getValue() is not None else None
+            child_element.text = tt.getTerm().getValue() if tt.getTerm() is not None else None
 
     def setMultiLongName(self, element: ET.Element, key: str, long_name: Optional[MultilanguageLongName]):
         if long_name is not None:
@@ -3328,8 +3337,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 for sdg in sdgs:
                     self.setSdg(sdgs_tag, sdg)
 
-    def writeIdentifiable(self, element: ET.Element, identifiable: Identifiable, write_variation_point: bool = True):
-        self.writeMultilanguageReferrable(element, identifiable)
+    def writeIdentifiableLevel(self, element: ET.Element, identifiable: Identifiable, write_variation_point: bool = True):
         # Emitted after the S/T attributes (written by writeARObject at the
         # bottom of the chain) to keep the historical attribute order S, T, UUID.
         uuid_value = identifiable.getUuid()
@@ -3342,6 +3350,10 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setAdminData(element, identifiable.getAdminData())
         if write_variation_point and isinstance(identifiable, VariationPointCapable):
             self.writeVariationPoint(element, identifiable.getVariationPoint())
+
+    def writeIdentifiable(self, element: ET.Element, identifiable: Identifiable, write_variation_point: bool = True):
+        self.writeMultilanguageReferrable(element, identifiable)
+        self.writeIdentifiableLevel(element, identifiable, write_variation_point=write_variation_point)
 
     def writeARElement(self, parent: ET.Element, ar_element: ARElement):
         self.writeIdentifiable(parent, ar_element)
@@ -4901,6 +4913,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setMultiLanguageVerbatim(child_element, "VERBATIM", formula.getVerbatim())
             self.setMultiLanguagePlainText(child_element, "TEX-MATH", formula.getTexMath())
             self.setMultiLanguagePlainText(child_element, "GENERIC-MATH", formula.getGenericMath())
+            self.writeVariationPointCapable(child_element, formula)
 
     def setLabeledList(self, element: ET.Element, labeled_list: Optional[LabeledList]):
         if labeled_list is not None:
@@ -4939,7 +4952,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def setNote(self, element: ET.Element, note: Optional[Note]):
         if note is not None:
             child_element = ET.SubElement(element, "NOTE")
-            self.writeARObject(child_element, note)
+            self.writePaginateable(child_element, note)
             # XSD group NOTE (AUTOSAR_00052.xsd): LABEL, then the DOCUMENTATION-BLOCK
             # content INLINE via the choice (no NOTE-TEXT wrapper), then
             # VARIATION-POINT; the noteType is the NOTE-TYPE attribute.
@@ -4954,10 +4967,11 @@ class ARXMLWriter(AbstractARXMLWriter):
         if traceable_text is not None:
             child_element = ET.SubElement(element, key)
             # XSD group TRACEABLE-TEXT (AUTOSAR_00052.xsd): the class is a full
-            # Identifiable (writeIdentifiable inside writeTraceable) and the
+            # Identifiable (writeIdentifiable called explicitly below) and the
             # DOCUMENTATION-BLOCK content follows INLINE — the TEXT wrapper is a
             # fabrication, and the block's S/T have no attribute home here.
-            self.writeTraceable(child_element, traceable_text)
+            self.writeIdentifiable(child_element, traceable_text)
+            self.writeTraceableLevel(child_element, traceable_text)
             self.writeDocumentationBlockContent(child_element, traceable_text.getText(), write_ar_object=False)
 
     def setTraceableTable(self, element: ET.Element, key: str, traceable_table: Optional[TraceableTable]):
@@ -4965,14 +4979,15 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, key)
             # SI/VIEW (DOCUMENT-VIEW-SELECTABLE) and BREAK/KEEP-WITH-PREVIOUS (PAGINATEABLE) are
             # written as plain attributes: writeDocumentViewSelectable/writePaginateable would
-            # re-invoke writeARObject on top of the writeIdentifiable inside writeTraceable (Rule 0013.1).
+            # re-invoke writeARObject on top of the explicit writeIdentifiable call (Rule 0013.1).
             si_value = traceable_table.getSi()
             if si_value is not None:
                 child_element.attrib["SI"] = si_value.getValue()
             view_value = traceable_table.getView()
             if view_value is not None:
                 child_element.attrib["VIEW"] = view_value.getValue()
-            self.writeTraceable(child_element, traceable_table)
+            self.writeIdentifiable(child_element, traceable_table)
+            self.writeTraceableLevel(child_element, traceable_table)
             break_value = traceable_table.getBreak()
             if break_value is not None:
                 child_element.attrib["BREAK"] = break_value.getValue()
@@ -4987,7 +5002,8 @@ class ARXMLWriter(AbstractARXMLWriter):
     def setStructuredReq(self, element: ET.Element, structured_req: Optional[StructuredReq]):
         if structured_req is not None:
             child_element = ET.SubElement(element, "STRUCTURED-REQ")
-            self.writeTraceable(child_element, structured_req, write_variation_point=False)
+            self.writeIdentifiable(child_element, structured_req, write_variation_point=False)
+            self.writeTraceableLevel(child_element, structured_req)
             self.setChildElementOptionalLiteral(child_element, "DATE", structured_req.getDate())
             self.setChildElementOptionalLiteral(child_element, "ISSUED-BY", structured_req.getIssuedBy())
             self.setChildElementOptionalLiteral(child_element, "TYPE", structured_req.getType())
@@ -7050,7 +7066,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalRefType(element, "TARGET-DATA-PROTOTYPE-REF", iref.getTargetDataPrototypeRef())
 
     def writeTimingConstraint(self, element: ET.Element, constraint: TimingConstraint):
-        self.writeTraceable(element, constraint)
+        self.writeIdentifiable(element, constraint)
+        self.writeTraceableLevel(element, constraint)
         self.setChildElementOptionalRefType(element, "TIMING-CONDITION-REF", constraint.getTimingConditionRef())
 
     def writeSynchronizationTimingConstraint(self, element: ET.Element, constraint: SynchronizationTimingConstraint):

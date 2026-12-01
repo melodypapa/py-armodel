@@ -21,7 +21,7 @@ class TestWriteLParagraph:
     def test_writes_value_language_and_mixed_content(self, writer):
         mlp = MultiLanguageParagraph()
         l1 = LParagraph().setValue("text").setL("en")
-        l1.setTt(Tt().setValue(String().setValue("term")))
+        l1.setTt(Tt().setTerm(String().setValue("term")))
         mlp.addL1(l1)
         parent = ET.Element("P")
 

@@ -340,6 +340,7 @@ class DefItem(MultilanguageReferrable, Paginateable, VariationPointCapable):
 
     # DefItem method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.16, p.298
+    # Spec verified: R23-11 (2026-11-05, user 9b confirmation)
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getDef          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -392,6 +393,7 @@ class DefList(Paginateable, VariationPointCapable):
 
     # DefList method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.15, p.298
+    # Spec verified: R23-11 (2026-10-31, user 9b confirmation)
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] createDefItem  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -423,9 +425,6 @@ class DefList(Paginateable, VariationPointCapable):
     def getDefItems(self) -> List[DefItem]:
         """
         This is one entry in the definition list. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=defItem.shortName, defItem.variation Point.shortLabel vh.latestBindingTime=postBuild xml.roleElement=true xml.roleWrapperElement=false xml.sequenceOffset=20 xml.typeElement=false xml.typeWrapperElement=false
-
-        Returns:
-            The entries in the definition list
         """
         return self.defItems
 

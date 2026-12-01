@@ -15,7 +15,7 @@ class TestReadLParagraph:
         assert l1.getValue() == "text"
         assert l1.getL() == "en"
         assert l1.getTt() is not None
-        assert l1.getTt().getValue().getValue() == "term"
+        assert l1.getTt().getTerm().getValue() == "term"
 
     def test_reads_footnote(self, parser):
         element = ET.fromstring('<P xmlns="http://autosar.org/schema/r4.0">' "<L-1>text<FT>footnote</FT></L-1>" "</P>")

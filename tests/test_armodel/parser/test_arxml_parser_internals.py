@@ -36,6 +36,8 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
     EndToEndTransformationDescription,
 )
 from armodel.models.M2.MSR.Documentation.BlockElements import Colspec
+from armodel.models.M2.MSR.Documentation.BlockElements.Note import Note, NoteTypeEnum
+from armodel.models.M2.MSR.Documentation.BlockElements.PaginationAndView import ChapterEnumBreak, KeepWithPreviousEnum
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "http://autosar.org/schema/r4.0"
@@ -419,6 +421,69 @@ class TestDocumentationBlockHandlers:
         element = _snip("<X/>")
         formula = parser.getMlFormula(element, "MISSING")
         assert formula is None
+
+    def test_getMlFormula_variation_point(self, parser):
+        """Rule 0020: the R23-11 XSD group ML-FORMULA (AUTOSAR_00052.xsd L81660) carries VARIATION-POINT with mmt.qualifiedName="MlFormula.variationPoint" / xml.sequenceOffset=10000, so getMlFormula must dispatch it onto the MlFormula."""
+        element = _snip(
+            "<FORMULA>"
+            "<FORMULA-CAPTION><SHORT-NAME>cap</SHORT-NAME></FORMULA-CAPTION>"
+            "<VERBATIM><L-5 L='en'>x*x</L-5></VERBATIM>"
+            "<VARIATION-POINT><SHORT-LABEL>VP1</SHORT-LABEL></VARIATION-POINT>"
+            "</FORMULA>",
+        )
+        formula = parser.getMlFormula(element, "FORMULA")
+        assert formula is not None
+        assert formula.getVariationPoint() is not None
+        assert formula.getVariationPoint().getShortLabel().getValue() == "VP1"
+        assert formula.getVerbatim() is not None
+
+    def test_getMlFormula_without_variation_point(self, parser):
+        """VARIATION-POINT is 0..1: a FORMULA without it reads with variationPoint None."""
+        element = _snip("<FORMULA><VERBATIM><L-5 L='en'>x*x</L-5></VERBATIM></FORMULA>")
+        formula = parser.getMlFormula(element, "FORMULA")
+        assert formula is not None
+        assert formula.getVariationPoint() is None
+
+    def test_getNote(self, parser):
+        """Table 9.27 + XSD group NOTE: LABEL, inline DOCUMENTATION-BLOCK content (no NOTE-TEXT wrapper), NOTE-TYPE attribute, PAGINATEABLE/DOCUMENT-VIEW-SELECTABLE attributes, VARIATION-POINT at offset 10000."""
+        element = _snip(
+            "<NOTE NOTE-TYPE='HINT' SI='SI1' VIEW='Default' BREAK='NO-BREAK' KEEP-WITH-PREVIOUS='KEEP'>"
+            "<LABEL><L-4 L='EN'>the label</L-4></LABEL>"
+            "<P><L-1 L='EN'>note paragraph</L-1></P>"
+            "<VARIATION-POINT><SHORT-LABEL>VP1</SHORT-LABEL></VARIATION-POINT>"
+            "</NOTE>",
+        )
+        note = parser.getNote(element, "NOTE")
+        assert isinstance(note, Note)
+        assert note.getLabel() is not None
+        assert note.getLabel().getL4s()[0].getValue() == "the label"
+        assert note.getNoteText() is not None
+        assert note.getNoteText().getPs()[0].getL1s()[0].getValue() == "note paragraph"
+        assert note.getNoteType().getValue() == NoteTypeEnum.HINT
+        assert note.getSi().getValue() == "SI1"
+        assert note.getView().getValue() == "Default"
+        assert note.getBreak().getValue() == ChapterEnumBreak.NO_BREAK
+        assert note.getKeepWithPrevious().getValue() == KeepWithPreviousEnum.KEEP
+        assert note.getVariationPoint() is not None
+        assert note.getVariationPoint().getShortLabel().getValue() == "VP1"
+
+    def test_getNote_missing(self, parser):
+        element = _snip("<X/>")
+        assert parser.getNote(element, "NOTE") is None
+
+    def test_getNote_without_optional_members(self, parser):
+        """LABEL, NOTE-TYPE and VARIATION-POINT are 0..1: a NOTE with only inline text reads them as None."""
+        element = _snip("<NOTE><P><L-1 L='EN'>body</L-1></P></NOTE>")
+        note = parser.getNote(element, "NOTE")
+        assert note is not None
+        assert note.getLabel() is None
+        assert note.getNoteType() is None
+        assert note.getVariationPoint() is None
+        assert note.getSi() is None
+        assert note.getView() is None
+        assert note.getBreak() is None
+        assert note.getKeepWithPrevious() is None
+        assert note.getNoteText().getPs()[0].getL1s()[0].getValue() == "body"
 
     def test_getCaption(self, parser):
         element = _snip(

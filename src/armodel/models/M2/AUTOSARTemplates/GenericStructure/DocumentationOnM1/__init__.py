@@ -117,6 +117,7 @@ class DocumentationContext(MultilanguageReferrable):
 
     # DocumentationContext method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.56, p.327
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] setFeatureIRef          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -127,7 +128,7 @@ class DocumentationContext(MultilanguageReferrable):
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
 
-        # This refers to a particular feature (instance in the M0 model) to which is the context of the documentation.
+        # This refers to a particular feature (instance in the M0 model) to which is the context of the documentation. InstanceRef implemented by: AnyInstanceRef
         self.featureIRef: Optional[AnyInstanceRef] = None
 
         # This is an identifiable object which is part of the context of the documentation.
@@ -135,7 +136,7 @@ class DocumentationContext(MultilanguageReferrable):
 
     def setFeatureIRef(self, value: Optional[AnyInstanceRef]) -> DocumentationContext:
         """
-        This refers to a particular feature (instance in the M0 model) to which is the context of the documentation.
+        This refers to a particular feature (instance in the M0 model) to which is the context of the documentation. InstanceRef implemented by: AnyInstanceRef
 
         A None value is a no-op and does not overwrite an existing featureIRef.
 
@@ -148,7 +149,7 @@ class DocumentationContext(MultilanguageReferrable):
 
     def getFeatureIRef(self) -> Optional[AnyInstanceRef]:
         """
-        This refers to a particular feature (instance in the M0 model) to which is the context of the documentation.
+        This refers to a particular feature (instance in the M0 model) to which is the context of the documentation. InstanceRef implemented by: AnyInstanceRef
 
         Returns:
             The feature (instance in the M0 model) to which is the context of the documentation

@@ -1,6 +1,6 @@
 """Tests for inline attribute enumerations."""
 
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import AREnum
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import AREnum, ARLiteral
 from armodel.models.M2.MSR.Documentation.TextModel.InlineAttributeEnums import (
     EEnum,
     EEnumFont,
@@ -278,9 +278,12 @@ class TestExtIdClassEnum:
         assert enum is not None
         assert enum._value is None
 
-    def test_no_literal_facets(self):
-        assert list(ExtIdClassEnum().getEnumValues()) == []
+    def test_is_string_primitive_not_enum(self):
+        enum = ExtIdClassEnum()
+        assert isinstance(enum, ARLiteral)
+        assert not isinstance(enum, AREnum)
 
     def test_string_value_semantics(self):
-        assert ExtIdClassEnum().setValue("IDENTIFIABLE").getValue() == "IDENTIFIABLE"
-        assert ExtIdClassEnum().validateEnumValue("IDENTIFIABLE") is False
+        enum = ExtIdClassEnum()
+        assert enum.setValue("AUTOSAR_Documentation").getValue() == "AUTOSAR_Documentation"
+        assert enum.setValue(None).getValue() == "AUTOSAR_Documentation"

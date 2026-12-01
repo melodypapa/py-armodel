@@ -1437,9 +1437,7 @@ class TestAbstractServiceInstance:
             "methodActivationRoutingGroup.variationPoint.shortLabel vh.latestBindingTime=postBuild"
         )
         assert inspect.cleandoc(AbstractServiceInstance.getMethodActivationRoutingGroup.__doc__) == expected
-        assert (
-            inspect.cleandoc(AbstractServiceInstance.createMethodActivationRoutingGroup.__doc__).split("\nArgs:")[0].strip() == expected
-        )
+        assert inspect.cleandoc(AbstractServiceInstance.createMethodActivationRoutingGroup.__doc__).split("\nArgs:")[0].strip() == expected
         assert expected in inspect.getsource(AbstractServiceInstance.__init__)
 
     def test_routing_group_refs_note_verbatim(self):

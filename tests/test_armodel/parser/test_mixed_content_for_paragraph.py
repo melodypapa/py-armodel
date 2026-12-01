@@ -54,7 +54,7 @@ class TestMixedContentForParagraphParser:
         ARXMLParser().readMixedContentForParagraph(element, content)
 
         assert content.br is not None
-        assert content.tt.getValue().getValue() == "term"
+        assert content.tt.getTerm().getValue() == "term"
 
     def test_read_mixed_content_for_paragraph_std_and_xdoc_child_elements(self):
         content = ConcreteContent()

@@ -7,16 +7,17 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.DocumentationOnM1 import StandardNameEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Enumerations import XmlSpaceEnum
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, NameToken, RefType, String
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, Identifier, NameToken, NameTokens, RefType, String, ViewTokens
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 from armodel.models.M2.MSR.Documentation.BlockElements.Formula import MlFormula
 from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import DefList, LabeledItem, LabeledList
 from armodel.models.M2.MSR.Documentation.BlockElements.Note import Note, NoteTypeEnum
 from armodel.models.M2.MSR.Documentation.BlockElements.OasisExchangeTable import FloatEnum, PgwideEnum
+from armodel.models.M2.MSR.Documentation.BlockElements.PaginationAndView import ChapterEnumBreak, KeepWithPreviousEnum
 from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryArg, MsrQueryP2, MsrQueryProps
-from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LOverviewParagraph, LParagraph, LVerbatim
-from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageOverviewParagraph, MultiLanguageParagraph, MultiLanguageVerbatim
+from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LLongName, LOverviewParagraph, LParagraph, LVerbatim
+from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName, MultiLanguageOverviewParagraph, MultiLanguageParagraph, MultiLanguageVerbatim
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
 
@@ -45,6 +46,17 @@ class TestDocumentationBlockRoundTrip:
         note = Note()
         note.setNoteType(NoteTypeEnum().setValue(NoteTypeEnum.HINT))
         note.setNoteText(note_text)
+        note_label = MultilanguageLongName()
+        l4 = LLongName()
+        l4.l = "EN"
+        l4.value = "note label"
+        note_label.addL4(l4)
+        note.setLabel(note_label)
+        note.setSi(NameTokens().setValue("SI1"))
+        note.setView(ViewTokens().setValue("Default"))
+        note.setBreak(ChapterEnumBreak().setValue(ChapterEnumBreak.NO_BREAK))
+        note.setKeepWithPrevious(KeepWithPreviousEnum().setValue(KeepWithPreviousEnum.KEEP))
+        note.setVariationPoint(VariationPoint())
         intro.setNote(note)
 
         trace_text = DocumentationBlock()
@@ -133,6 +145,12 @@ class TestDocumentationBlockRoundTrip:
             assert note is not None
             assert note.getNoteType().getValue() == NoteTypeEnum.HINT
             assert note.getNoteText().getPs()[0].getL1s()[0].getValue() == "note paragraph"
+            assert note.getLabel().getL4s()[0].getValue() == "note label"
+            assert note.getSi().getValue() == "SI1"
+            assert note.getView().getValue() == "Default"
+            assert note.getBreak().getValue() == ChapterEnumBreak.NO_BREAK
+            assert note.getKeepWithPrevious().getValue() == KeepWithPreviousEnum.KEEP
+            assert note.getVariationPoint() is not None
 
             trace = intro.getTrace()
             assert trace is not None
@@ -219,3 +237,56 @@ class TestDocumentationBlockArObjectState:
         assert written is not None
         assert written.attrib["S"] == "cs-db"
         assert written.attrib["T"] == "2023-04-04T00:00:00Z"
+
+
+class TestSetNote:
+    def test_writes_full_note_in_xsd_order(self):
+        """Table 9.27 + XSD group NOTE: NOTE-TYPE/SI/VIEW/BREAK/KEEP-WITH-PREVIOUS attributes, LABEL, inline DOCUMENTATION-BLOCK content (no NOTE-TEXT wrapper), VARIATION-POINT last (offset 10000)."""
+        note = Note()
+        note.setNoteType(NoteTypeEnum().setValue(NoteTypeEnum.HINT))
+        note.setSi(NameTokens().setValue("SI1"))
+        note.setView(ViewTokens().setValue("Default"))
+        note.setBreak(ChapterEnumBreak().setValue(ChapterEnumBreak.NO_BREAK))
+        note.setKeepWithPrevious(KeepWithPreviousEnum().setValue(KeepWithPreviousEnum.KEEP))
+
+        label = MultilanguageLongName()
+        l4 = LLongName()
+        l4.l = "EN"
+        l4.value = "the label"
+        label.addL4(l4)
+        note.setLabel(label)
+
+        note_text = DocumentationBlock()
+        paragraph = MultiLanguageParagraph()
+        l1 = LParagraph()
+        l1.setL("EN")
+        l1.setValue("note paragraph")
+        paragraph.addL1(l1)
+        note_text.addP(paragraph)
+        note.setNoteText(note_text)
+
+        variation_point = VariationPoint()
+        short_label = Identifier()
+        short_label.setValue("VP1")
+        variation_point.setShortLabel(short_label)
+        note.setVariationPoint(variation_point)
+
+        parent = ET.Element("ROOT")
+        ARXMLWriter().setNote(parent, note)
+
+        written = parent[0]
+        assert written.tag == "NOTE"
+        assert written.attrib["NOTE-TYPE"] == NoteTypeEnum.HINT
+        assert written.attrib["SI"] == "SI1"
+        assert written.attrib["VIEW"] == "Default"
+        assert written.attrib["BREAK"] == ChapterEnumBreak.NO_BREAK
+        assert written.attrib["KEEP-WITH-PREVIOUS"] == KeepWithPreviousEnum.KEEP
+        assert written.find("LABEL/L-4").text == "the label"
+        assert written.find("NOTE-TEXT") is None
+        assert written.find("P/L-1").text == "note paragraph"
+        assert [child.tag for child in written] == ["LABEL", "P", "VARIATION-POINT"]
+
+    def test_none_note_writes_nothing(self):
+        parent = ET.Element("ROOT")
+        ARXMLWriter().setNote(parent, None)
+        assert len(parent) == 0

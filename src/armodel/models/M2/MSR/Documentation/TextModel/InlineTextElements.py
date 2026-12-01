@@ -6,6 +6,8 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ARLiteral, DateTime, NameToken, RefType, String
 from armodel.models.M2.MSR.Documentation.TextModel.InlineAttributeEnums import (
+    EEnum,
+    EEnumFont,
     ResolutionPolicyEnum,
     ShowContentEnum,
     ShowResourceAliasNameEnum,
@@ -525,11 +527,12 @@ class Xref(ARObject):
 
 class Superscript(ARLiteral):
     """
-    This is text which is rendered superscript or subscript depending on the role.
+    This is text which is rendered superscript or subscript depending on the role. Tags: xml.xsd.customType=SUPSCRIPT xml.xsd.type=string
     """
 
     # Superscript method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.38, p.318
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -544,10 +547,11 @@ class Tt(ARObject):
 
     # Tt method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.39, p.319
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getValue     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setValue     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getTerm      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setTerm      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getTexRender [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setTexRender [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getType      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -556,38 +560,38 @@ class Tt(ARObject):
     def __init__(self):
         super().__init__()
 
-        # This is the term itself.
-        self.value: String = None
+        # This is the term itself. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.typeElement=false xml.typeWrapperElement=false
+        self.term: String = None
 
-        # This attribute holds information how the content (represented by attribute "term") of the particular technical term is rendered using LaTeX. This allows to inject specific LaTeX commands such as \sep{}. An example is to render "MyClass" as "My\sep{}Class". Default is the value of the attribute "term".
+        # This attribute holds information how the content (represented by attribute "term") of the particular technical term is rendered using LaTeX. This allows to inject specific LaTeX commands such as \sep{}. An example is to render "MyClass" as "My\sep{}Class". Default is the value of the attribute "term". Tags: xml.attribute=true
         self.texRender: Optional[String] = None
 
-        # This attribute specifies the type of the technical term. Values are such as "VARIABLE" "CALPRM". It is no longer an enum in order to support process specific extensions.
+        # This attribute specifies the type of the technical term. Values are such as "VARIABLE" "CALPRM". It is no longer an enum in order to support process specific extensions. Tags: xml.attribute=true
         self.type: Optional[NameToken] = None
 
-    def getValue(self) -> String:
+    def getTerm(self) -> String:
         """
-        This is the term itself.
+        This is the term itself. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.typeElement=false xml.typeWrapperElement=false
 
         Returns:
             The term itself
         """
-        return self.value
+        return self.term
 
-    def setValue(self, value: String) -> Tt:
+    def setTerm(self, value: String) -> Tt:
         """
-        This is the term itself. A None value is a no-op and does not overwrite an existing value.
+        This is the term itself. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.typeElement=false xml.typeWrapperElement=false. A None value is a no-op and does not overwrite an existing value.
 
         Returns:
             self for method chaining
         """
         if value is not None:
-            self.value = value
+            self.term = value
         return self
 
     def getTexRender(self) -> Optional[String]:
         r"""
-        This attribute holds information how the content (represented by attribute "term") of the particular technical term is rendered using LaTeX. This allows to inject specific LaTeX commands such as \sep{}. An example is to render "MyClass" as "My\sep{}Class". Default is the value of the attribute "term".
+        This attribute holds information how the content (represented by attribute "term") of the particular technical term is rendered using LaTeX. This allows to inject specific LaTeX commands such as \sep{}. An example is to render "MyClass" as "My\sep{}Class". Default is the value of the attribute "term". Tags: xml.attribute=true
 
         Returns:
             The LaTeX rendering information
@@ -596,7 +600,7 @@ class Tt(ARObject):
 
     def setTexRender(self, value: Optional[String]) -> Tt:
         r"""
-        This attribute holds information how the content (represented by attribute "term") of the particular technical term is rendered using LaTeX. This allows to inject specific LaTeX commands such as \sep{}. An example is to render "MyClass" as "My\sep{}Class". Default is the value of the attribute "term". A None value is a no-op and does not overwrite an existing texRender.
+        This attribute holds information how the content (represented by attribute "term") of the particular technical term is rendered using LaTeX. This allows to inject specific LaTeX commands such as \sep{}. An example is to render "MyClass" as "My\sep{}Class". Default is the value of the attribute "term". Tags: xml.attribute=true A None value is a no-op and does not overwrite an existing texRender.
 
         Returns:
             self for method chaining
@@ -607,7 +611,7 @@ class Tt(ARObject):
 
     def getType(self) -> Optional[NameToken]:
         """
-        This attribute specifies the type of the technical term. Values are such as "VARIABLE" "CALPRM". It is no longer an enum in order to support process specific extensions.
+        This attribute specifies the type of the technical term. Values are such as "VARIABLE" "CALPRM". It is no longer an enum in order to support process specific extensions. Tags: xml.attribute=true
 
         Returns:
             The type of the technical term
@@ -616,7 +620,7 @@ class Tt(ARObject):
 
     def setType(self, value: Optional[NameToken]) -> Tt:
         """
-        This attribute specifies the type of the technical term. Values are such as "VARIABLE" "CALPRM". It is no longer an enum in order to support process specific extensions. A None value is a no-op and does not overwrite an existing type.
+        This attribute specifies the type of the technical term. Values are such as "VARIABLE" "CALPRM". It is no longer an enum in order to support process specific extensions. Tags: xml.attribute=true A None value is a no-op and does not overwrite an existing type.
 
         Returns:
             self for method chaining
@@ -633,6 +637,7 @@ class IndexEntry(ARObject):
 
     # IndexEntry method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.36, p.317
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getValue     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -648,10 +653,10 @@ class IndexEntry(ARObject):
         # The text content of the index entry.
         self.value: String = None
 
-        # This is subscript text.
+        # This is subscript text. Tags: xml.sequenceOffset=40
         self.sub: Optional[Superscript] = None
 
-        # This is superscript text.
+        # This is superscript text. Tags: xml.sequenceOffset=30
         self.sup: Optional[Superscript] = None
 
     def getValue(self) -> String:
@@ -676,7 +681,7 @@ class IndexEntry(ARObject):
 
     def getSub(self) -> Optional[Superscript]:
         """
-        This is subscript text.
+        This is subscript text. Tags: xml.sequenceOffset=40
 
         Returns:
             The subscript text
@@ -685,7 +690,7 @@ class IndexEntry(ARObject):
 
     def setSub(self, value: Optional[Superscript]) -> IndexEntry:
         """
-        This is subscript text. A None value is a no-op and does not overwrite an existing sub.
+        This is subscript text. Tags: xml.sequenceOffset=40 A None value is a no-op and does not overwrite an existing sub.
 
         Returns:
             self for method chaining
@@ -696,7 +701,7 @@ class IndexEntry(ARObject):
 
     def getSup(self) -> Optional[Superscript]:
         """
-        This is superscript text.
+        This is superscript text. Tags: xml.sequenceOffset=30
 
         Returns:
             The superscript text
@@ -705,7 +710,7 @@ class IndexEntry(ARObject):
 
     def setSup(self, value: Optional[Superscript]) -> IndexEntry:
         """
-        This is superscript text. A None value is a no-op and does not overwrite an existing sup.
+        This is superscript text. Tags: xml.sequenceOffset=30. A None value is a no-op and does not overwrite an existing sup.
 
         Returns:
             self for method chaining
@@ -722,6 +727,7 @@ class EmphasisText(ARObject):
 
     # EmphasisText method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.34, p.317
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getValue     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -745,11 +751,11 @@ class EmphasisText(ARObject):
         # The text content of the emphasized text.
         self.value: String = None
 
-        # This allows to recommend a color of the emphasis. It is specified bases on 6 digits RGB hex-code.
+        # This allows to recommend a color of the emphasis. It is specified bases on 6 digits RGB hex-code. Tags: xml.attribute=true
         self.color: Optional[String] = None
 
-        # This specifies the font style in which the emphasized text shall be rendered.
-        self.font: Optional[ARLiteral] = None
+        # This specifies the font style in which the emphasized text shall be rendered. Tags: xml.attribute=true
+        self.font: Optional[EEnumFont] = None
 
         # this is subscript text
         self.sub: Optional[Superscript] = None
@@ -757,11 +763,11 @@ class EmphasisText(ARObject):
         # This is superscript text
         self.sup: Optional[Superscript] = None
 
-        # This is a technical term.
+        # This is a technical term. Tags: xml.sequenceOffset=30
         self.tt: Optional[Tt] = None
 
-        # Indicates how the text may be emphasized. Note that this is only a proposal which can be overridden or ignored by particular formatting engines. Default is BOLD.
-        self.type: Optional[ARLiteral] = None
+        # Indicates how the text may be emphasized. Note that this is only a proposal which can be overridden or ignored by particular formatting engines. Default is BOLD. Tags: xml.attribute=true
+        self.type: Optional[EEnum] = None
 
     def getValue(self) -> String:
         """
@@ -785,7 +791,7 @@ class EmphasisText(ARObject):
 
     def getColor(self) -> Optional[String]:
         """
-        This allows to recommend a color of the emphasis. It is specified bases on 6 digits RGB hex-code.
+        This allows to recommend a color of the emphasis. It is specified bases on 6 digits RGB hex-code. Tags: xml.attribute=true
 
         Returns:
             The recommended color of the emphasis
@@ -794,7 +800,7 @@ class EmphasisText(ARObject):
 
     def setColor(self, value: Optional[String]) -> EmphasisText:
         """
-        This allows to recommend a color of the emphasis. It is specified bases on 6 digits RGB hex-code. A None value is a no-op and does not overwrite an existing color.
+        This allows to recommend a color of the emphasis. It is specified bases on 6 digits RGB hex-code. Tags: xml.attribute=true A None value is a no-op and does not overwrite an existing color.
 
         Returns:
             self for method chaining
@@ -803,18 +809,18 @@ class EmphasisText(ARObject):
             self.color = value
         return self
 
-    def getFont(self) -> Optional[ARLiteral]:
+    def getFont(self) -> Optional[EEnumFont]:
         """
-        This specifies the font style in which the emphasized text shall be rendered.
+        This specifies the font style in which the emphasized text shall be rendered. Tags: xml.attribute=true
 
         Returns:
             The font style in which the emphasized text shall be rendered
         """
         return self.font
 
-    def setFont(self, value: Optional[ARLiteral]) -> EmphasisText:
+    def setFont(self, value: Optional[EEnumFont]) -> EmphasisText:
         """
-        This specifies the font style in which the emphasized text shall be rendered. A None value is a no-op and does not overwrite an existing font.
+        This specifies the font style in which the emphasized text shall be rendered. Tags: xml.attribute=true A None value is a no-op and does not overwrite an existing font.
 
         Returns:
             self for method chaining
@@ -865,7 +871,7 @@ class EmphasisText(ARObject):
 
     def getTt(self) -> Optional[Tt]:
         """
-        This is a technical term.
+        This is a technical term. Tags: xml.sequenceOffset=30
 
         Returns:
             The technical term
@@ -874,7 +880,7 @@ class EmphasisText(ARObject):
 
     def setTt(self, value: Optional[Tt]) -> EmphasisText:
         """
-        This is a technical term. A None value is a no-op and does not overwrite an existing tt.
+        This is a technical term. Tags: xml.sequenceOffset=30 A None value is a no-op and does not overwrite an existing tt.
 
         Returns:
             self for method chaining
@@ -883,18 +889,18 @@ class EmphasisText(ARObject):
             self.tt = value
         return self
 
-    def getType(self) -> Optional[ARLiteral]:
+    def getType(self) -> Optional[EEnum]:
         """
-        Indicates how the text may be emphasized. Note that this is only a proposal which can be overridden or ignored by particular formatting engines. Default is BOLD.
+        Indicates how the text may be emphasized. Note that this is only a proposal which can be overridden or ignored by particular formatting engines. Default is BOLD. Tags: xml.attribute=true
 
         Returns:
             How the text may be emphasized
         """
         return self.type
 
-    def setType(self, value: Optional[ARLiteral]) -> EmphasisText:
+    def setType(self, value: Optional[EEnum]) -> EmphasisText:
         """
-        Indicates how the text may be emphasized. Note that this is only a proposal which can be overridden or ignored by particular formatting engines. Default is BOLD. A None value is a no-op and does not overwrite an existing type.
+        Indicates how the text may be emphasized. Note that this is only a proposal which can be overridden or ignored by particular formatting engines. Default is BOLD. Tags: xml.attribute=true A None value is a no-op and does not overwrite an existing type.
 
         Returns:
             self for method chaining

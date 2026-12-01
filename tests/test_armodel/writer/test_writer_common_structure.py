@@ -23,12 +23,14 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     ARLiteral,
     CategoryString,
     DateTime,
+    Identifier,
     NameToken,
     RefType,
     RevisionLabelString,
     String,
     VerbatimStringPlain,
 )
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import (
     ModeDeclarationMapping,
     ModeDeclarationMappingSet,
@@ -527,6 +529,44 @@ class TestSetMlFormula:
         generic_math_el = formula_el.find("GENERIC-MATH")
         assert generic_math_el is not None
         assert generic_math_el.find("L-10").text == "generic"
+
+    def test_writes_variation_point_last(self, writer):
+        """Rule 0020: the XSD group ML-FORMULA carries VARIATION-POINT at xml.sequenceOffset=10000, so setMlFormula must emit it after every attribute child (XSD order: 20, 30, 50, 60, 80, 10000)."""
+        parent = _parent()
+        formula = MlFormula()
+        formula.setFormulaCaption(Caption(None, "cap"))
+        formula.addLGraphic(LGraphic())
+        formula.setVerbatim(MultiLanguageVerbatim())
+        formula.setTexMath(MultiLanguagePlainText())
+        formula.setGenericMath(MultiLanguagePlainText())
+        variation_point = VariationPoint()
+        short_label = Identifier()
+        short_label.setValue("VP1")
+        variation_point.setShortLabel(short_label)
+        formula.setVariationPoint(variation_point)
+
+        writer.setMlFormula(parent, "FORMULA", formula)
+
+        formula_el = parent[0]
+        assert [child.tag for child in formula_el] == [
+            "FORMULA-CAPTION",
+            "L-GRAPHIC",
+            "VERBATIM",
+            "TEX-MATH",
+            "GENERIC-MATH",
+            "VARIATION-POINT",
+        ]
+        assert formula_el.find("VARIATION-POINT/SHORT-LABEL").text == "VP1"
+
+    def test_no_variation_point_when_unset(self, writer):
+        """variationPoint is unset: no VARIATION-POINT element is emitted."""
+        parent = _parent()
+        formula = MlFormula()
+        formula.setVerbatim(MultiLanguageVerbatim())
+
+        writer.setMlFormula(parent, "FORMULA", formula)
+
+        assert parent[0].find("VARIATION-POINT") is None
 
     def test_none(self, writer):
         parent = _parent()

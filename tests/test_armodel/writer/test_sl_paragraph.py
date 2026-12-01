@@ -19,7 +19,7 @@ def writer():
 class TestWriteSlParagraph:
     def test_writes_value_language_and_mixed_content(self, writer):
         paragraph = SlParagraph().setL("en").setValue("text")
-        paragraph.setTt(Tt().setValue(String().setValue("term")))
+        paragraph.setTt(Tt().setTerm(String().setValue("term")))
         parent = ET.Element("ROOT")
 
         writer.writeSlParagraph(parent, paragraph)

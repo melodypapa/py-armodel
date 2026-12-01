@@ -1,6 +1,7 @@
 """This module contains tests for the InlineTextElements module in MSR.Documentation.TextModel."""
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import NameToken, String
+from armodel.models.M2.MSR.Documentation.TextModel.InlineAttributeEnums import EEnum, EEnumFont
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import (
     EmphasisText,
     IndexEntry,
@@ -25,21 +26,21 @@ class TestTt:
     def test_tt_initialization(self):
         """Test that a Tt object can be initialized with default values."""
         tt = Tt()
-        assert tt.value is None
+        assert tt.term is None
         assert tt.texRender is None
         assert tt.type is None
 
-    def test_tt_value_methods(self):
+    def test_tt_term_methods(self):
         """Test the value getter and setter."""
         tt = Tt()
         value = String().setValue("MyClass")
 
-        result = tt.setValue(value)
-        assert tt.getValue() == value
+        result = tt.setTerm(value)
+        assert tt.getTerm() == value
         assert result == tt
 
-        tt.setValue(None)
-        assert tt.getValue() == value
+        tt.setTerm(None)
+        assert tt.getTerm() == value
 
     def test_tt_tex_render_methods(self):
         """Test the texRender getter and setter."""
@@ -154,7 +155,7 @@ class TestEmphasisText:
     def test_emphasis_text_font_methods(self):
         """Test the font getter and setter."""
         emphasis_text = EmphasisText()
-        font = String().setValue("BOLD")
+        font = EEnumFont().setValue(EEnumFont.MONO)
 
         result = emphasis_text.setFont(font)
         assert emphasis_text.getFont() == font
@@ -202,7 +203,7 @@ class TestEmphasisText:
     def test_emphasis_text_type_methods(self):
         """Test the type getter and setter."""
         emphasis_text = EmphasisText()
-        emphasis_type = String().setValue("BOLD")
+        emphasis_type = EEnum().setValue(EEnum.ITALIC)
 
         result = emphasis_text.setType(emphasis_type)
         assert emphasis_text.getType() == emphasis_type

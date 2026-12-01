@@ -20,7 +20,7 @@ def _build_l2_with_mixed_content() -> LOverviewParagraph:
     l2.setIe(IndexEntry().setValue(String().setValue("index entry")))
     l2.setSub(Superscript().setValue("sub text"))
     l2.setSup(Superscript().setValue("sup text"))
-    l2.setTt(Tt().setValue(String().setValue("technical term")))
+    l2.setTt(Tt().setTerm(String().setValue("technical term")))
     return l2
 
 
@@ -80,7 +80,7 @@ class TestMixedContentForOverviewParagraphWriter:
         assert reread.getIe().getValue().getValue() == "index entry"
         assert reread.getSub().getValue() == "sub text"
         assert reread.getSup().getValue() == "sup text"
-        assert reread.getTt().getValue().getValue() == "technical term"
+        assert reread.getTt().getTerm().getValue() == "technical term"
         assert isinstance(reread.getXref(), Xref)
         assert isinstance(reread.getXrefTarget(), XrefTarget)
         assert reread.getTraceRef().getValue() == "traceable-obj"
@@ -93,7 +93,7 @@ class TestWriteSlOverviewParagraph:
         footnote = SlOverviewParagraph()
         footnote.setL("DE")
         footnote.setMixedString("footnote text")
-        footnote.setTt(Tt().setValue(String().setValue("term in footnote")))
+        footnote.setTt(Tt().setTerm(String().setValue("term in footnote")))
         l2 = _build_l2_with_mixed_content()
         l2.setFt(footnote)
 
@@ -124,7 +124,7 @@ class TestWriteSlOverviewParagraph:
         footnote.setL("DE")
         footnote.setMixedString("footnote text")
         footnote.setBr(Br())
-        footnote.setTt(Tt().setValue(String().setValue("term in footnote")))
+        footnote.setTt(Tt().setTerm(String().setValue("term in footnote")))
         l2 = _build_l2_with_mixed_content()
         l2.setFt(footnote)
 
@@ -144,4 +144,4 @@ class TestWriteSlOverviewParagraph:
         assert reread_ft.getMixedString() == "footnote text"
         assert reread_ft.getL() == "DE"
         assert isinstance(reread_ft.getBr(), Br)
-        assert reread_ft.getTt().getValue().getValue() == "term in footnote"
+        assert reread_ft.getTt().getTerm().getValue() == "term in footnote"

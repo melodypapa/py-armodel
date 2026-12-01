@@ -64,7 +64,7 @@ class TestLanguageSpecificRoundTrip:
         index_entry.setValue(String().setValue("index"))
         l4.setIe(index_entry)
         tt = Tt()
-        tt.setValue(String().setValue("term"))
+        tt.setTerm(String().setValue("term"))
         tt.setType(NameToken().setValue("VARIABLE"))
         l4.setTt(tt)
         long_name.addL4(l4)
@@ -84,7 +84,7 @@ class TestLanguageSpecificRoundTrip:
             assert l4_2.getSup().getValue() == "true"
             assert l4_2.getE().getValue().getValue() == "emphasized"
             assert l4_2.getIe().getValue().getValue() == "index"
-            assert l4_2.getTt().getValue().getValue() == "term"
+            assert l4_2.getTt().getTerm().getValue() == "term"
             assert l4_2.getTt().getType().getValue() == "VARIABLE"
         finally:
             if os.path.exists(file_path):

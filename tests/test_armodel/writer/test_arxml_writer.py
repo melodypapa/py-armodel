@@ -522,7 +522,7 @@ class TestARXMLWriterLanguageSpecificMethods:
         name.setSub(Superscript().setValue("3"))
         name.setE(EmphasisText().setValue(String().setValue("bold")))
         name.setIe(IndexEntry().setValue(String().setValue("idx")))
-        name.setTt(Tt().setValue(String().setValue("term")))
+        name.setTt(Tt().setTerm(String().setValue("term")))
         writer.setSingleLanguageLongName(parent, "LONG-NAME-1", name)
 
         written = parent.find("LONG-NAME-1")
@@ -533,7 +533,7 @@ class TestARXMLWriterLanguageSpecificMethods:
         assert reparsed.getSub().getValue() == "3"
         assert reparsed.getE().getValue().getValue() == "bold"
         assert reparsed.getIe().getValue().getValue() == "idx"
-        assert reparsed.getTt().getValue().getValue() == "term"
+        assert reparsed.getTt().getTerm().getValue() == "term"
 
     def test_set_single_language_long_name_optional_attributes_absent(self):
         """An optional-attribute-free name serializes no inline child elements."""

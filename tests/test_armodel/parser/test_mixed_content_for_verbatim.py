@@ -33,7 +33,7 @@ class TestMixedContentForVerbatimParser:
         assert isinstance(l5.getE(), EmphasisText)
         assert l5.getE().getValue().getValue() == "emphasized verbatim"
         assert isinstance(l5.getTt(), Tt)
-        assert l5.getTt().getValue().getValue() == "technical term"
+        assert l5.getTt().getTerm().getValue() == "technical term"
         assert isinstance(l5.getXref(), Xref)
 
     def test_read_l5_without_mixed_content_children(self):
@@ -58,4 +58,4 @@ class TestMixedContentForVerbatimParser:
 
         l5 = verbatim.getL5s()[0]
         assert l5.getTt() is not None
-        assert l5.getTt().getValue().getValue() == "technical term"
+        assert l5.getTt().getTerm().getValue() == "technical term"
