@@ -255,7 +255,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
 > - Only the **spec-conformance layer** is batch-verified. Verbatim docstrings, reader/writer coverage, member order, quota shapes and checklist parity remain **per-class 9b work** — that is what `AclPermission` above was run through in full, and it passed on every check with no code change required.
 > - Remaining 17 rows keep their deferred 9b. `LifeCycleState` additionally shows STAMP "no marker, checklist incomplete — correct for an unsynced class", a real bookkeeping gap to close when its pass runs.
 
-- [ ] `AclObjectSet` — ARElement — R23-11 FO_TPS_GenericStructureTemplate Table 11.2, p.383 — sync commit: 11ad22dfa
+- [x] `AclObjectSet` — ARElement — R23-11 FO_TPS_GenericStructureTemplate Table 11.2, p.383 — sync commit: 11ad22dfa
   - module: M2/AUTOSARTemplates/GenericStructure/RolesAndRights.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -265,7 +265,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (15,092 passed / 0 failed full battery, lint clean, black-check clean on branch-touched files); 9b deferred to batch confirmation (user instruction)
+  - [x] Step 9 — Verify (9a) + confirm (9b)
+    - note (9b, 2026-12-01 — deferred batch closeout, Rule 0026): the row's "9a passed / 9b deferred" prose was a claim, not evidence; re-audited the class against source before stamping — no drift found. `audit_class.py AclObjectSet` PASS (BLOCK/ROWS/SPECLINE/CITATION/SPACING/DOC/DOCTAIL clean; BASE both direct; SPEC-BASE late-binds to `ARElement`, the spec chain's most-derived); class Note + 7 member Notes verbatim at inline + getter + setter (3/3 each); all 7 attrs modeled in displayed order with correct Kind suffixes and quota shapes; writer XML order matches XSD group `ACL-OBJECT-SET`; no tracker section. 9a: full suite 26,566 passed (13 integration), annotation gate 3 passed, lint clean (mypy 287 files), black clean, checklist 15==15. 9b confirmed by the user 2026-12-01; marker written.
 
 - [ ] `AclOperation` — ARElement — R23-11 FO_TPS_GenericStructureTemplate Table 11.4, p.384 — sync commit: 0eb0409c1
   - module: M2/AUTOSARTemplates/GenericStructure/RolesAndRights.py

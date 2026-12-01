@@ -47,6 +47,7 @@ class AclObjectSet(Identifiable):
 
     # AclObjectSet method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 11.2, p.383
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] addAclObjectClass            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
