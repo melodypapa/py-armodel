@@ -3195,6 +3195,12 @@ class ARXMLWriter(AbstractARXMLWriter):
             color_value = emphasis.getColor()
             if color_value is not None:
                 child_element.attrib["COLOR"] = color_value.getValue()
+            font_value = emphasis.getFont()
+            if font_value is not None:
+                child_element.attrib["FONT"] = font_value.getValue()
+            type_value = emphasis.getType()
+            if type_value is not None:
+                child_element.attrib["TYPE"] = type_value.getValue()
             self.setSuperscriptText(child_element, "SUP", emphasis.getSup())
             self.setSuperscriptText(child_element, "SUB", emphasis.getSub())
             child_element.text = emphasis.getValue().getValue() if emphasis.getValue() is not None else None

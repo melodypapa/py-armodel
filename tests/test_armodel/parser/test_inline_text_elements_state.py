@@ -9,6 +9,7 @@ Writer counterpart: tests/test_armodel/writer/test_inline_text_elements_state.py
 
 import xml.etree.ElementTree as ET
 
+from armodel.models.M2.MSR.Documentation.TextModel.InlineAttributeEnums import EEnum, EEnumFont
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import (
     EmphasisText,
     IndexEntry,
@@ -80,3 +81,23 @@ class TestTtState:
 
         assert tt.getChecksum() is None
         assert tt.getTimestamp() is None
+
+
+class TestEmphasisTextFontType:
+    def test_read_emphasistext_font_and_type(self):
+        element = ET.fromstring(f"""<E xmlns='{NS}' COLOR="FF0000" FONT="MONO" TYPE="ITALIC">text</E>""")
+
+        emphasis = ARXMLParser().readEmphasisText(element)
+
+        assert emphasis.getFont() is not None
+        assert emphasis.getFont().getValue() == EEnumFont.MONO
+        assert emphasis.getType() is not None
+        assert emphasis.getType().getValue() == EEnum.ITALIC
+
+    def test_read_emphasistext_without_font_and_type(self):
+        element = ET.fromstring(f"""<E xmlns='{NS}'>text</E>""")
+
+        emphasis = ARXMLParser().readEmphasisText(element)
+
+        assert emphasis.getFont() is None
+        assert emphasis.getType() is None

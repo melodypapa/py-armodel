@@ -1863,6 +1863,8 @@ from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing impor
     TraceableText,
 )
 from armodel.models.M2.MSR.Documentation.TextModel.InlineAttributeEnums import (
+    EEnum,
+    EEnumFont,
     ResolutionPolicyEnum,
     ShowContentEnum,
     ShowResourceAliasNameEnum,
@@ -3414,6 +3416,10 @@ class ARXMLParser(AbstractARXMLParser):
             emphasis.setValue(String().setValue(element.text))
         if "COLOR" in element.attrib:
             emphasis.setColor(String().setValue(element.attrib["COLOR"]))
+        if "FONT" in element.attrib:
+            emphasis.setFont(EEnumFont().setValue(element.attrib["FONT"]))
+        if "TYPE" in element.attrib:
+            emphasis.setType(EEnum().setValue(element.attrib["TYPE"]))
         sup_element = self.find(element, "SUP")
         if sup_element is not None:
             emphasis.setSup(Superscript().setValue(sup_element.text))
