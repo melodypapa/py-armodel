@@ -4824,7 +4824,7 @@ pending that confirmation.
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - note (9b, 2026-12-01 — one-by-one review): prior "already-verified short-circuit" note was STALE — no marker in src, and `Tags:` tails were dropped on `sub` / `sup` (inline comment + getter + setter); restored `xml.sequenceOffset=40` / `=30` at all three levels. Verified clean otherwise: class Note verbatim, Table 9.36 member order, XSD `INDEX-ENTRY` SUP(30)/SUB(40) element order, base `ARObject`, reader/writer coverage, quota shapes; no deviation section. Full suite 26,553 passed (13 integration), `audit_class.py IndexEntry` PASS. 9b confirmed by the user 2026-12-01; marker written.
+  - note (9b, 2026-12-01 — one-by-one review): prior "already-verified short-circuit" note was STALE — no marker in src, and `Tags:` tails were dropped on `sub` / `sup` (inline comment + getter + setter); restored `xml.sequenceOffset=40` / `=30` at all three levels. Verified clean otherwise: class Note verbatim, Table 9.36 member order, XSD `INDEX-ENTRY` SUP(30)/SUB(40) element order, base `ARObject`, reader/writer coverage, quota shapes; no deviation section. Full suite 26,553 passed (13 integration), `audit_class.py IndexEntry` PASS. 9b confirmed by the user 2026-12-01; marker written. stamp commit: 5ee0ae5d9
 - [x] `Superscript` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 9.38, p.318 — commit 4e608d93b
   - module: M2/MSR/Documentation/TextModel/InlineTextElements.py
   - [x] Step 1 — Sync members & description from spec
@@ -4836,7 +4836,7 @@ pending that confirmation.
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - note: already-verified short-circuit 2026-09-30 (Group21 header rule) — `# Spec verified: R23-11` marker present in src; quick deviation check clean (marker + `# Spec:` line + method checklist with no open rows + importable via armodel.models; class already reviewed by its stamped pass, no drift found). 9 steps not re-run (Rule 0012.3); stamp confirmation not required — already stamped.
+  - note (9b, 2026-12-01 — one-by-one review): prior "already-verified short-circuit" note was STALE — no marker in src, and the class Note had dropped `Tags: xml.xsd.customType=SUPSCRIPT xml.xsd.type=string`; restored verbatim. XSD confirms `SUPSCRIPT` is a string custom type carried as the text of SUP/SUB elements, so no dedicated leaf pair is needed — the `audit_class.py` BASE warning is the documented attribute/text-carried deviation (Group21 header). No members, no tracker section. Full suite 26,553 passed (13 integration); `audit_class.py Superscript` PASS. 9b confirmed by the user 2026-12-01; marker written.
 - [x] `Tt` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 9.39, p.319 — commit d330197b1
   - module: M2/MSR/Documentation/TextModel/InlineTextElements.py
   - [x] Step 1 — Sync members & description from spec
