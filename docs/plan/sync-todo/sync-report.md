@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 858 | 44.8% |
+| [x] Done | 859 | 44.9% |
 | [x] Deferred | 71 | 3.7% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 974 | 50.9% |
+| [ ] Deferred | 973 | 50.8% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 1 | 0.1% |
 | [ ] Pending | 0 | 0.0% |
@@ -784,7 +784,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DynamicPartAlternative`                                | [x] Done    | 206cf29517                               | Group5           |
 | `E2EProfileCompatibilityProps`                          | [ ] Deferred| N/A                                      | Group28          |
 | `ECUMapping`                                            | [x] Done    | 34bb50d75e                               | Group7           |
-| `EEnum`                                                 | [ ] Deferred| N/A                                      | Group21          |
+| `EEnum`                                                 | [x] Done    | c0e85c820c                               | Group21          |
 | `EEnumFont`                                             | [x] Done    | 5fee1c3c71                               | Group21          |
 | `EOCEventRef`                                           | [ ] Deferred| N/A                                      | Group35          |
 | `EOCExecutableEntityRef`                                | [ ] Deferred| N/A                                      | Group35          |

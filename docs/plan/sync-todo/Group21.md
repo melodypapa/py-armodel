@@ -4889,7 +4889,7 @@ pending that confirmation.
       (mypy 287 files); black-check 2,930 unchanged; Rule 0022 gate 3 passed; set-based
       checklist==methods OK; `audit_class.py EEnumFont` PASS. 9b confirmed by the user
       2026-11-05; marker `# Spec verified: R23-11` written after the `# Spec:` line.
-- [x] `EEnum` — AREnum — R23-11 FO_TPS_GenericStructureTemplate Table 9.45, p.322
+- [x] `EEnum` — AREnum — R23-11 FO_TPS_GenericStructureTemplate Table 9.45, p.322 — commit c0e85c820
   - module: M2/MSR/Documentation/TextModel/InlineAttributeEnums.py
   - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 9.45 (trailing-caption, p.322 via pdf_page.py); Enumeration
