@@ -157,8 +157,8 @@ Status: **95/95** completed
 | `MimeTypeString`                       | [x] Done | 01cc23df4e |
 | `Url`                                  | [x] Done | 4b96ab8d89 |
 | `Br`                                   | [x] Done | c2a85e6f8f |
-| `Std`                                  | [x] Done | 701ec32dc1 |
-| `Xdoc`                                 | [x] Done | 701ec32dc1 |
+| `Std`                                  | [x] Done | c53a240809 |
+| `Xdoc`                                 | [x] Done | 294c8aae2c |
 | `Xfile`                                | [x] Done | 7038ce5574 |
 | `XrefTarget`                           | [x] Done | 8c9df6638a |
 | `ResolutionPolicyEnum`                 | [x] Done | f0a7460898 |
@@ -882,8 +882,8 @@ Status: **59/59** completed
 | `LLongName`                          | [x] Done | c09bc8067d |
 | `MixedContentForLongName`            | [x] Done | fdc7811f86 |
 | `Referrable`                         | [x] Done | 4e60d3a344 |
-| `ReferrableSubtypesEnum`             | [x] Done | a097cb3d4f |
-| `SdgDef`                             | [x] Done | c7d3958065 |
+| `ReferrableSubtypesEnum`             | [x] Done | N/A        |
+| `SdgDef`                             | [x] Done | N/A        |
 | `SdgElementWithGid`                  | [x] Done | f7d552948b |
 | `SdgClass`                           | [x] Done | cfa7402dec |
 | `SdgAttribute`                       | [x] Done | 41952ae2fd |
@@ -912,13 +912,13 @@ Status: **59/59** completed
 | `StrongRevisionLabelString`          | [x] Done | 953a92b70d |
 | `SymbolString`                       | [x] Done | cd5f8c7ace |
 | `UriString`                          | [x] Done | 932196e6c6 |
-| `VerbatimStringPlain`                | [x] Done | afa307b282 |
-| `CseCodeType`                        | [x] Done | 33e3524e31 |
-| `EvaluatedVariantSet`                | [x] Done | 2497bb0d7f |
-| `PredefinedVariant`                  | [x] Done | f3c6350ab5 |
-| `DocumentationBlock`                 | [x] Done | 7edaa72c74 |
-| `MultiLanguageVerbatim`              | [x] Done | e3087c471e |
-| `List`                               | [x] Done | dbf3446b07 |
+| `VerbatimStringPlain`                | [x] Done | N/A        |
+| `CseCodeType`                        | [x] Done | N/A        |
+| `EvaluatedVariantSet`                | [x] Done | N/A        |
+| `PredefinedVariant`                  | [x] Done | N/A        |
+| `DocumentationBlock`                 | [x] Done | N/A        |
+| `MultiLanguageVerbatim`              | [x] Done | N/A        |
+| `List`                               | [x] Done | N/A        |
 | `LabeledList`                        | [x] Done | 0a6cf6b09d |
 | `LabeledItem`                        | [x] Done | N/A        |
 | `IndentSample`                       | [x] Done | 9d21690d7f |
@@ -940,7 +940,7 @@ Status: **59/59** completed
 
 ## Group22
 
-Status: **59/75** completed
+Status: **60/75** completed
 
 | Class Name                             | Status       | Commit ID  |
 | -------------------------------------- | ------------ | ---------- |
@@ -960,7 +960,7 @@ Status: **59/75** completed
 | `LEnum`                                | [x] Done*    | 4566d4d4f7 |
 | `AclPermission`                        | [x] Done     | 98b8e859a6 |
 | `AclObjectSet`                         | [x] Done     | dfa3b7fe4c |
-| `AclOperation`                         | [ ] Pending* | 0eb0409c12 |
+| `AclOperation`                         | [x] Done     | f92ac0b7e1 |
 | `AclRole`                              | [ ] Pending* | 8d5c387889 |
 | `AclScopeEnum`                         | [ ] Pending* | dfa53c4352 |
 | `LifeCycleStateDefinitionGroup`        | [ ] Pending* | 0c87fdbee4 |
