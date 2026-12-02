@@ -304,7 +304,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (15,092 passed / 0 failed full battery, lint clean, black-check clean on branch-touched files); 9b deferred to batch confirmation (user instruction)
 
-- [ ] `LifeCycleStateDefinitionGroup` — ARElement — R23-11 FO_TPS_GenericStructureTemplate Table 12.1, p.388 — sync commit: 0c87fdbee
+- [x] `LifeCycleStateDefinitionGroup` — ARElement — R23-11 FO_TPS_GenericStructureTemplate Table 12.1, p.388 — sync commit: 0c87fdbee
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -314,7 +314,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (15,092 passed / 0 failed full battery, lint clean, black-check clean on branch-touched files); 9b deferred to batch confirmation (user instruction)
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-02: `audit_class.py LifeCycleStateDefinitionGroup` PASS (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/SPACING/DOC/DOCTAIL/BASE clean; 3 rows == 3 methods in source order); 26,553 unit tests + 32/32 integration files pass; lint/mypy (287 files) + black (2931 files) clean; p.388 re-confirmed via `pdf_page.py`. Spec Table 12.1: single attr `lcState` (LifeCycleState, * aggr) → `List[LifeCycleState]` + `createLcState(short_name)`/`getLcStates`; Base `ARElement`; class Note verbatim incl. `Tags:` tail (spec typo `DefintionGroups` preserved); `lcState` Note verbatim at inline comment + getter (create* factory docstring is repo convenience shape, Rule 0012.2 covers getters/setters/comments only); reader/writer BASE direct, MEMBER reaches LifeCycleState + VariationPoint; writer XML order matches XSD group `LIFE-CYCLE-STATE-DEFINITION-GROUP` (00052 L76784, IDENTIFIABLE → LC-STATES); field-value probe confirms SHORT-NAME, `T` and 2x LifeCycleState survive. Deviations: none. 9b confirmed by user 2026-12-02 (deferred-row closeout, Rule 0026) — `# Spec verified: R23-11` written; commit `PENDING`
 
 - [ ] `LifeCycleState` — AtpBlueprint — R23-11 FO_TPS_GenericStructureTemplate Table 12.2, p.388 — sync commit: 8f363946f
   - module: M2/AUTOSARTemplates/CommonStructure/StandardizationTemplate/AbstractBlueprintStructure/__init__.py

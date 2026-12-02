@@ -12263,6 +12263,7 @@ class LifeCycleStateDefinitionGroup(ARElement):
 
     # LifeCycleStateDefinitionGroup method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 12.1, p.388
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] createLcState    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
