@@ -4573,6 +4573,7 @@ class ARXMLParser(AbstractARXMLParser):
             needs.addInhibitingSecondaryFidRef(ref)
         needs.setPrestoredFreezeframeStoredInNvm(self.getChildElementOptionalBooleanValue(element, "PRESTORED-FREEZEFRAME-STORED-IN-NVM"))
         needs.setUsesMonitorData(self.getChildElementOptionalBooleanValue(element, "USES-MONITOR-DATA"))
+        needs.setUdsDtcNumber(self.getChildElementOptionalPositiveInteger(element, "UDS-DTC-NUMBER"))
 
     def readDiagnosticEventInfoNeeds(self, element: ET.Element, needs: DiagnosticEventInfoNeeds):
         # self.logger.debug("Read DiagnosticEventInfoNeeds <%s>" % needs.getShortName())

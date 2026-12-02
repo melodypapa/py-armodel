@@ -1754,24 +1754,27 @@ class DiagnosticEventNeeds(DiagnosticCapabilityElement):
     """
 
     # DiagnosticEventNeeds method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 12.31, p.258
+    # Spec: R23-11/AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 12.31, p.258 (R23-11)
+    # Spec: R4.3.1/AUTOSAR_TPS_BSWModuleDescriptionTemplate.pdf, Table 13.32, p.257 (R4.3.1)
     # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getDeferringFidRefs         [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
     # [x] addDeferringFidRef          [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
-    # [x] getDiagEventDebounceAlgorithm[x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] createDiagEventDebounceCounterBased[x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createDiagEventDebounceMonitorInternal[x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createDiagEventDebounceTimeBased[x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getDiagEventDebounceAlgorithm [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] createDiagEventDebounceCounterBased [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createDiagEventDebounceMonitorInternal [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createDiagEventDebounceTimeBased [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getInhibitingFidRef         [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
     # [x] setInhibitingFidRef         [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
-    # [x] getInhibitingSecondaryFidRefs[x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
-    # [x] addInhibitingSecondaryFidRef[x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
-    # [x] getPrestoredFreezeframeStoredInNvm[x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
-    # [x] setPrestoredFreezeframeStoredInNvm[x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
+    # [x] getInhibitingSecondaryFidRefs [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
+    # [x] addInhibitingSecondaryFidRef [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
+    # [x] getPrestoredFreezeframeStoredInNvm [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
+    # [x] setPrestoredFreezeframeStoredInNvm [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
     # [x] getUsesMonitorData          [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
     # [x] setUsesMonitorData          [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
+    # [x] getUdsDtcNumber             [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
+    # [x] setUdsDtcNumber             [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
@@ -1793,6 +1796,9 @@ class DiagnosticEventNeeds(DiagnosticCapabilityElement):
 
         # This attribute defines whether additional monitor data shall be added to the reporting of events.
         self.usesMonitorData: Optional[Boolean] = None
+
+        # This represents a reasonable Diagnostic Trouble Code. This allows to predefine the Diagnostic Trouble Code, e.g. if the a function developer has received a particular requirement from the OEM or from a standardization body. This attribute applies for the UDS diagnostics use case.
+        self.udsDtcNumber: Optional[PositiveInteger] = None
 
     def getDeferringFidRefs(self) -> List[RefType]:
         """
@@ -1921,6 +1927,21 @@ class DiagnosticEventNeeds(DiagnosticCapabilityElement):
         """
         if value is not None:
             self.usesMonitorData = value
+        return self
+
+    def getUdsDtcNumber(self) -> Optional[PositiveInteger]:
+        """
+        This represents a reasonable Diagnostic Trouble Code. This allows to predefine the Diagnostic Trouble Code, e.g. if the a function developer has received a particular requirement from the OEM or from a standardization body. This attribute applies for the UDS diagnostics use case.
+        """
+        return self.udsDtcNumber
+
+    def setUdsDtcNumber(self, value: Optional[PositiveInteger]) -> DiagnosticEventNeeds:
+        """
+        This represents a reasonable Diagnostic Trouble Code. This allows to predefine the Diagnostic Trouble Code, e.g. if the a function developer has received a particular requirement from the OEM or from a standardization body. This attribute applies for the UDS diagnostics use case.
+        A None value is a no-op and does not overwrite an existing udsDtcNumber.
+        """
+        if value is not None:
+            self.udsDtcNumber = value
         return self
 
 

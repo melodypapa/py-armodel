@@ -1155,7 +1155,7 @@ removed upstream between 4.4.0 and R23-11, so it is treated like an
 | — *(not modeled)* | `—` | `considerPtoStatus` | `Boolean` | attr | removed upstream: present only in the stale 2018 XSD (`CONSIDER-PTO-STATUS` in AUTOSAR_00046.xsd), absent from the R23-11 PDF tables; not modeled (see Rule 1.3 release-alignment caveat) |
 | — *(not modeled)* | `—` | `obdDtcNumber` | `PositiveInteger` | attr | removed upstream: present only in the stale 2018 XSD (`OBD-DTC-NUMBER` in AUTOSAR_00046.xsd), absent from the R23-11 PDF tables; not modeled (see Rule 1.3 release-alignment caveat) |
 | — *(not modeled)* | `—` | `reportBehavior` | `ReportBehaviorEnum` | attr | removed upstream: present only in the stale 2018 XSD (`REPORT-BEHAVIOR` in AUTOSAR_00046.xsd), absent from the R23-11 PDF tables; not modeled (see Rule 1.3 release-alignment caveat) |
-| `udsDtcNumber` *(removed)* | `—` | — | — | — | removed upstream: present only in the stale 2018 XSD (`UDS-DTC-NUMBER` in AUTOSAR_00046.xsd), absent from the R23-11 PDF tables; not modeled (see Rule 1.3 release-alignment caveat) |
+| `udsDtcNumber` | `Optional[PositiveInteger]` | `udsDtcNumber` | `PositiveInteger` | attr | `legacy (R4.3.1 Table 13.32, p.257); removed in R23-11` — kept as optional member with full reader/writer coverage; R23-11 XSD AUTOSAR_00052.xsd L36539 marks `UDS-DTC-NUMBER` `atp.Status="removed"`; R4.2.2 integration fixture carries the element so removal breaks the lossless round-trip; docstring verbatim from R4.3.1 Note |
 
 ## `ErrorTracerNeeds`
 - **PDF:** `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf`  | **page:** 263
