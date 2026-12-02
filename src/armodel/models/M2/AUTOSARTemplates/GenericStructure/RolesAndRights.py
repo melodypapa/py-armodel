@@ -202,6 +202,7 @@ class AclOperation(Identifiable):
 
     # AclOperation method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 11.4, p.384
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] addImpliedOperationRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
