@@ -410,7 +410,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,751/0); 9b deferred to batch confirmation (user instruction); sync commit `d1b24784a`
   - note (Step 1): concrete Class, Base PortInterface; attrs operation (* aggr → createOperation/getOperations), possibleError (* aggr → createApplicationError/getPossibleErrors); reader/writer already symmetric (OPERATIONS → POSSIBLE-ERRORS); DEXT T5.13 row-identical (no merge); operation row atpVariation is the aggregated class’s splitkey, not the interface; no VP; no stamp (batch 9b)
 
-- [ ] `ClientServerOperation` — AtpStructureElement — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.7, p.102; also FO_TPS_AbstractPlatformSpecification Table 3.8, p.29
+- [x] `ClientServerOperation` — AtpStructureElement — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.7, p.102; also FO_TPS_AbstractPlatformSpecification Table 3.8, p.29
   - module: M2/AUTOSARTemplates/SWComponentTemplate/PortInterface/__init__.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -421,10 +421,11 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,751/0); 9b deferred to batch confirmation (user instruction); sync commit `15345a61f`
-  - note (Step 1): Class, Base AtpStructureElement + VariationPointCapable KEPT (XSD anchor "Applicable for: ClientServerInterface.operation"); attrs argument (ordered) (* aggr → arguments), diagArgIntegrity (0..1 attr), possibleError (* REF → possibleErrorRefs — ref not aggr); FO T3.8 is a restricted rendering — CP defining; accessor order corrected mutator-first; no stamp (batch 9b)
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-02: `audit_class.py ClientServerOperation` PASS (STAMP with all 7 rows, BASE/MEMBER/WRITE-ORDER/SPEC-BASE clean, zero warnings after citation canonicalization); 26,553 unit tests + 136/136 integration files pass; lint/mypy/black clean; spec Notes diffed verbatim against Table 4.7. 9b confirmed by user 2026-12-02 (batch closeout) — `# Spec verified: R23-11` written; commit `1740b4dc9`
+  - note (Step 1): Class, Base AtpStructureElement + VariationPointCapable KEPT (XSD anchor "Applicable for: ClientServerInterface.operation"); attrs argument (ordered) (* aggr → arguments), diagArgIntegrity (0..1 attr), possibleError (* REF → possibleErrorRefs — ref not aggr); FO T3.8 is a restricted rendering — CP defining; accessor order corrected mutator-first
+  - note (9b closeout 2026-12-02): empty `<ARGUMENTS/>`/`<POSSIBLE-ERROR-REFS/>` in the R23-11 BCM37w fixture are XSD-valid (AUTOSAR_00052.xsd L17385/L17451, wrapper + inner choice both minOccurs=0) and semantically identical to an absent wrapper (0..* list with zero children); no spec field for wrapper presence ⇒ no model change; integration comparison normalizes empty wrappers. No deviations.
 
-- [ ] `ArgumentDataPrototype` — AutosarDataPrototype — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.8, p.103; also FO_TPS_AbstractPlatformSpecification Table 3.10, p.29
+- [x] `ArgumentDataPrototype` — AutosarDataPrototype — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.8, p.103; also FO_TPS_AbstractPlatformSpecification Table 3.10, p.29
   - module: M2/AUTOSARTemplates/SWComponentTemplate/PortInterface/__init__.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -435,8 +436,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,751/0); 9b deferred to batch confirmation (user instruction); sync commit `6f30a1601`
-  - note (Step 1): Class, Base AutosarDataPrototype + VariationPointCapable KEPT (XSD anchor "Applicable for: ClientServerOperation.argument"); attrs direction (ArgumentDirectionEnum 0..1), serverArgumentImplPolicy (ServerArgumentImplPolicyEnum 0..1) — model already conformant; citation fixed (was re-cited from wrong BSW D.7 line); page-split table; no stamp (batch 9b)
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-02: `audit_class.py ArgumentDataPrototype` PASS (STAMP with all 5 rows, BASE/MEMBER/WRITE-ORDER/SPEC-BASE clean, zero warnings after citation canonicalization); 26,553 unit tests + 136/136 integration files pass; lint/mypy/black clean; spec Notes diffed verbatim against Table 4.8. 9b confirmed by user 2026-12-02 (batch closeout) — `# Spec verified: R23-11` written; commit `1740b4dc9`
+  - note (Step 1): Class, Base AutosarDataPrototype + VariationPointCapable KEPT (XSD anchor "Applicable for: ClientServerOperation.argument"); attrs direction (ArgumentDirectionEnum 0..1), serverArgumentImplPolicy (ServerArgumentImplPolicyEnum 0..1) — model already conformant; citation fixed (was re-cited from wrong BSW D.7 line); page-split table; no deviations
 
 - [ ] `ServerArgumentImplPolicyEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.10, p.105
   - module: M2/AUTOSARTemplates/SWComponentTemplate/PortInterface/__init__.py
@@ -452,7 +453,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,751/0); 9b deferred to batch confirmation (user instruction); sync commit `f045532a3`
   - note (Step 1): Enumeration, exactly 2 literals: USE_ARGUMENT_TYPE="useArgumentType" (idx 0), USE_VOID="useVoid" (idx 2); LONG-PENDING LITERAL ARBITRATION RESOLVED BY TABLE 4.10: innerPort/bidirectional/firstToSecond/secondToFirst belong to PortPrototype connectability / MappingDirectionEnum T4.37 — stale "pending user arbitration" comment removed; Steps 5/6 N/A (serialized as SERVER-ARGUMENT-IMPL-POLICY); no stamp (batch 9b)
 
-- [ ] `ApplicationError` — Identifiable — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.11, p.108
+- [x] `ApplicationError` — Identifiable — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.11, p.108
   - module: M2/AUTOSARTemplates/SWComponentTemplate/PortInterface/__init__.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -463,8 +464,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,751/0); 9b deferred to batch confirmation (user instruction); sync commit `10a69b524`
-  - note (Step 1): concrete Class, Base Identifiable; single attr errorCode (Integer 0..1); legacy 5-col checklist → 6-col, stale stamp removed; paraphrased getter/setter docstrings rewritten to Note verbatim; reader/writer already symmetric (APPLICATION-ERROR wrapper, ERROR-CODE); no deviations; no stamp (batch 9b)
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-02: `audit_class.py ApplicationError` PASS (STAMP with all 3 rows, BASE clean, zero warnings after citation canonicalization); 26,553 unit tests + 136/136 integration files pass; lint/mypy/black clean; spec Notes diffed verbatim against Table 4.11. 9b confirmed by user 2026-12-02 (batch closeout) — `# Spec verified: R23-11` written; commit `1740b4dc9`
+  - note (Step 1): concrete Class, Base Identifiable; single attr errorCode (Integer 0..1); legacy 5-col checklist → 6-col, stale stamp removed; paraphrased getter/setter docstrings rewritten to Note verbatim; reader/writer already symmetric (APPLICATION-ERROR wrapper, ERROR-CODE); no deviations
 
 - [ ] `ModeSwitchInterface` — PortInterface — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.16, p.113
   - module: M2/AUTOSARTemplates/SWComponentTemplate/PortInterface/__init__.py

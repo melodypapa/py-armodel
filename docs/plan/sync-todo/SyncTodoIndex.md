@@ -1350,7 +1350,7 @@ Status: **1/75** completed
 
 ## Group27
 
-Status: **0/75** completed
+Status: **3/75** completed
 
 | Class Name                                  | Status       | Commit ID  |
 | ------------------------------------------- | ------------ | ---------- |
@@ -1383,10 +1383,10 @@ Status: **0/75** completed
 | `PortInterface`                             | [ ] Pending* | ea81891ead |
 | `ServiceProviderEnum`                       | [ ] Pending* | 5935adb517 |
 | `ClientServerInterface`                     | [ ] Pending* | d1b24784a9 |
-| `ClientServerOperation`                     | [ ] Pending* | 15345a61f7 |
-| `ArgumentDataPrototype`                     | [ ] Pending* | 6f30a16016 |
+| `ClientServerOperation`                     | [x] Done     | 15345a61f7 |
+| `ArgumentDataPrototype`                     | [x] Done     | 6f30a16016 |
 | `ServerArgumentImplPolicyEnum`              | [ ] Pending* | f045532a3c |
-| `ApplicationError`                          | [ ] Pending* | 10a69b5248 |
+| `ApplicationError`                          | [x] Done     | 10a69b5248 |
 | `ModeSwitchInterface`                       | [ ] Pending* | a16d0c351f |
 | `DataPrototypeMapping`                      | [ ] Pending* | 2b08d90f5a |
 | `ModeDeclarationMapping`                    | [ ] Pending* | 9df12a627d |
