@@ -593,6 +593,8 @@ class SwcInternalBehavior(InternalBehavior, VariationPointCapable):
     # [x] createDataSendCompletedEvent                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createDataWriteCompletedEvent                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createExternalTriggerOccurredEvent           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createTransformerHardErrorEvent              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createOsTaskExecutionEvent                   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createSwcServiceDependency                   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getRteEvents                                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] getOperationInvokedEvents                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
@@ -606,9 +608,7 @@ class SwcInternalBehavior(InternalBehavior, VariationPointCapable):
     # [x] getBackgroundEvents                          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getDataSendCompletedEvents                   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getExternalTriggerOccurredEvents             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] createTransformerHardErrorEvent              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getTransformerHardErrorEvents                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] createOsTaskExecutionEvent                   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getOsTaskExecutionEvents                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getSwcServiceDependencies                    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] getEvent                                     [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11

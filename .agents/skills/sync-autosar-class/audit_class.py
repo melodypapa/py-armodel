@@ -1092,6 +1092,98 @@ def _xsd_group_declares(cls: str, element: str) -> str:
 
 
 @lru_cache(maxsize=None)
+def _writer_lines() -> Tuple[str, ...]:
+    return tuple(read(WRITER).splitlines())
+
+
+def _writer_method_body(name: str) -> List[str]:
+    lines = _writer_lines()
+    for i, line in enumerate(lines):
+        if re.match(r"\s*def %s\(" % re.escape(name), line):
+            indent = len(line) - len(line.lstrip())
+            j = i + 1
+            while j < len(lines):
+                nxt = lines[j]
+                if nxt.strip() and re.match(r"\s*def ", nxt):
+                    if len(nxt) - len(nxt.lstrip()) <= indent:
+                        break
+                j += 1
+            return list(lines[i:j])
+    return []
+
+
+def _xsd_group_sequence(cls: str) -> List[str]:
+    text = _xsd_text()
+    if not text:
+        return []
+    upper = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", cls).upper()
+    try:
+        from lxml import etree
+
+        root = etree.fromstring(text.encode("utf-8"))
+        ns = {"x": "http://www.w3.org/2001/XMLSchema"}
+        groups = root.xpath('//x:group[@name="%s"]' % upper, namespaces=ns)
+        if not groups:
+            return []
+        seq = groups[0].find("x:sequence", ns)
+        if seq is None:
+            return []
+        return [el.get("name") for el in seq.findall("x:element", ns) if el.get("name")]
+    except Exception:
+        return []
+
+
+def _emitted_tags(method: str, cls: str, depth: int = 0, seen: Optional[Set[str]] = None) -> List[str]:
+    """Literal XML tag names emitted by a writer method, in source order."""
+    if seen is None:
+        seen = set()
+    if method in seen or depth > 2:
+        return []
+    seen.add(method)
+    out: List[str] = []
+    for line in _writer_method_body(method):
+        m = re.search(r'ET\.SubElement\([^,]+,\s*"([A-Z][A-Z0-9-]*)"', line)
+        if not m:
+            m = re.search(r'self\.[A-Za-z0-9_]+\([^)]*?"([A-Z][A-Z0-9-]*)"', line)
+        if m:
+            out.append(m.group(1))
+            continue
+        m = re.search(r"self\.(write[A-Za-z0-9_]*|set[A-Za-z0-9_]*)\(", line)
+        if m and (m.group(1).startswith("write" + cls) or m.group(1).startswith("set" + cls)):
+            out.extend(_emitted_tags(m.group(1), cls, depth + 1, seen))
+    return out
+
+
+def check_write_order(rep: Report, cls: str, enum: bool) -> None:
+    """Rule 0001.11: writer XML emission order must follow the XSD group sequence."""
+    if enum:
+        rep.ok("WRITE-ORDER", "enum — serialized as an attribute value, no element order")
+        return
+    seq = _xsd_group_sequence(cls)
+    if len(seq) < 2:
+        rep.info("WRITE-ORDER", "no XSD group sequence for %s — order verified by 9b eye check" % cls)
+        return
+    entries = [name for name in ("write" + cls, "set" + cls) if _writer_method_body(name)]
+    if not entries:
+        rep.info("WRITE-ORDER", "no write%s/set%s entry point — order verified by 9b eye check" % (cls, cls))
+        return
+    tags = _emitted_tags(entries[0], cls)
+    ordered = [t for t in tags if t in seq]
+    if len(ordered) < 2:
+        rep.info("WRITE-ORDER", "fewer than 2 schema elements emitted by %s — order verified by 9b eye check" % entries[0])
+        return
+    expected = sorted(ordered, key=lambda t: seq.index(t))
+    if ordered == expected:
+        rep.ok("WRITE-ORDER", "%s emits %d schema elements in XSD group order" % (entries[0], len(ordered)))
+    else:
+        first = next((i for i, (a, b) in enumerate(zip(ordered, expected)) if a != b), 0)
+        rep.fail(
+            "WRITE-ORDER",
+            "%s emits schema elements out of XSD order at position %d: got %s, expected %s (full: %s)" % (entries[0], first + 1, ordered[first], expected[first], " -> ".join(ordered)),
+        )
+
+
+@lru_cache(maxsize=None)
 def _model_class_stored() -> Dict[str, Tuple[Tuple[str, str], ...]]:
     """(member type, attribute cap) pairs from class-level annotated defaults.
 
@@ -1548,6 +1640,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_spacing(rep, lines, start, end)
     check_doc_tail(rep, node, lines, start, end)
     check_base(rep, cls, node, enum)
+    check_write_order(rep, cls, enum)
     check_members(rep, cls, node, enum)
     check_pattern(rep, node)
     return rep

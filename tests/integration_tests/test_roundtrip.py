@@ -313,7 +313,7 @@ class TestRoundTrip:
                     i = 0
                     while i < len(lines):
                         stripped = lines[i].strip()
-                        if stripped.startswith("<AUTOSAR") and not stripped.endswith(">"):
+                        if stripped.startswith("<") and not stripped.startswith("</") and not stripped.endswith(">"):
                             joined = stripped
                             i += 1
                             while i < len(lines):
@@ -330,6 +330,11 @@ class TestRoundTrip:
                 # Apply normalization before comparison
                 original_lines = normalize_xml_declaration_and_root(normalize_xml_entities(original_lines))
                 generated_lines = normalize_xml_declaration_and_root(normalize_xml_entities(generated_lines))
+
+                # XML indentation carries no semantics and vendor files use different
+                # indentation depths than the writer; compare content, not leading spaces.
+                original_lines = [line.lstrip() for line in original_lines if line.strip()]
+                generated_lines = [line.lstrip() for line in generated_lines if line.strip()]
 
                 # Compare line by line
                 if len(original_lines) != len(generated_lines):
