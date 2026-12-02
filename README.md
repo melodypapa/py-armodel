@@ -428,6 +428,15 @@ the complete sheet and column reference.
 
 **Version 1.9.9**
 
+* Completed the Group21 sync queue against the AUTOSAR R23-11 spec: documentation text model (`Note`, `MlFormula`, `DefList`/`DefItem`, `EmphasisText`, `IndexEntry`, `Superscript`, `Tt`, `DocumentationContext`), inline attribute enums (`EEnum`, `EEnumFont`, `ExtIdClassEnum`, `NoteTypeEnum`), and the `Traceable` base corrected to `MultilanguageReferrable` (PRs #1025, #1027)
+* Split `Identifiable`/`Traceable` parser and writer helpers into level-only variants so the corrected base can be shared without `isinstance` dispatch
+* Synced `AclObjectSet` (Group22) and registered the bundled R4.0.3/R4.1.3/R4.2.2/R4.3.1/R4.4.0 XSDs with the validator (PR #1029)
+* Preserved model insertion order on round-trip for `ARPackage`, `AUTOSAR`, `ResourceConsumption` and `SwcInternalBehavior`; fixed `BswM`/`SwcInternalBehavior` writer element order to XSD sequence
+* Added Rule 0029 (`WRITE-ORDER`) to the sync skill audit, checking writer element emission against the XSD `xsd:sequence` order
+* Restored `UDS-DTC-NUMBER` on `DIAGNOSTIC-EVENT-NEEDS` for pre-R23-11 releases via a Rule 0019 legacy merge on `DiagnosticEventNeeds` (optional R4.3.1 member, dual spec citations, full parser/writer coverage)
+* Closed the Group27 deferred-9b rows: stamped `ClientServerOperation`, `ArgumentDataPrototype` and `ApplicationError`; documented that empty wrapper tags (`POSSIBLE-ERROR-REFS`, `POSSIBLE-ERRORS`, `ARGUMENTS`, `ELEMENTS`) are XSD-valid and semantically identical to absent wrappers
+* Made round-trip file comparison tolerant of formatting-only differences (BOM, XML comments, empty wrapper tags, vendor `SW-ADDRMETHOD-REF`/`OPTIONS` ordering)
+* Pinned the CI build matrix to `ubuntu-24.04` for Python 3.8/3.9
 * Bumped project version metadata to 1.9.9
 
 **Version 1.9.8**

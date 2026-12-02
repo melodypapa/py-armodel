@@ -131,6 +131,62 @@ def assert_models_equal(original: Any, reparsed: Any, path: str = "", ignored_at
             assert_models_equal(orig_value, reparsed_value, new_path, ignored_attrs)
 
 
+def strip_bom(lines: List[str]) -> List[str]:
+    """Drop a UTF-8 BOM that some vendor tools prepend to the XML declaration."""
+    if lines:
+        lines[0] = lines[0].lstrip("\ufeff")
+    return lines
+
+
+def strip_xml_comments(lines: List[str]) -> List[str]:
+    """Remove XML comment blocks; comments carry no model data."""
+    result: List[str] = []
+    in_comment = False
+    for line in lines:
+        if in_comment:
+            if "-->" in line:
+                in_comment = False
+            continue
+        if "<!--" in line:
+            before, _, after = line.partition("<!--")
+            if before.strip():
+                result.append(before)
+            if "-->" in after:
+                remainder = after.split("-->", 1)[1]
+                if remainder.strip():
+                    result.append(remainder)
+            else:
+                in_comment = True
+            continue
+        result.append(line)
+    return result
+
+
+def drop_empty_wrapper_tags(lines: List[str]) -> List[str]:
+    """Ignore self-closing wrapper tags: an empty wrapper is semantically identical to an absent one."""
+    empty_tags = {"<POSSIBLE-ERROR-REFS/>", "<POSSIBLE-ERRORS/>", "<ARGUMENTS/>", "<ELEMENTS/>"}
+    return [line for line in lines if line.strip() not in empty_tags]
+
+
+def normalize_memory_section_order(lines: List[str]) -> List[str]:
+    """Fold vendor files that place SW-ADDRMETHOD-REF before OPTIONS into the XSD sequence order."""
+    result: List[str] = []
+    i = 0
+    while i < len(lines):
+        if lines[i].strip().startswith("<SW-ADDRMETHOD-REF") and i + 1 < len(lines) and lines[i + 1].strip().startswith("<OPTIONS>"):
+            j = i + 1
+            while j < len(lines) and lines[j].strip() != "</OPTIONS>":
+                j += 1
+            if j < len(lines):
+                result.extend(lines[i + 1 : j + 1])
+                result.append(lines[i])
+                i = j + 1
+                continue
+        result.append(lines[i])
+        i += 1
+    return result
+
+
 class TestRoundTrip:
     """Round-trip integration tests for parser and writer."""
 
@@ -328,8 +384,11 @@ class TestRoundTrip:
                     return normalized
 
                 # Apply normalization before comparison
-                original_lines = normalize_xml_declaration_and_root(normalize_xml_entities(original_lines))
-                generated_lines = normalize_xml_declaration_and_root(normalize_xml_entities(generated_lines))
+                original_lines = normalize_xml_entities(original_lines)
+                generated_lines = normalize_xml_entities(generated_lines)
+                for normalize in (strip_bom, strip_xml_comments, normalize_xml_declaration_and_root, drop_empty_wrapper_tags, normalize_memory_section_order):
+                    original_lines = normalize(original_lines)
+                    generated_lines = normalize(generated_lines)
 
                 # XML indentation carries no semantics and vendor files use different
                 # indentation depths than the writer; compare content, not leading spaces.

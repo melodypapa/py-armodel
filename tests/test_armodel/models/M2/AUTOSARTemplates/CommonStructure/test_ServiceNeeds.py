@@ -1865,6 +1865,7 @@ class TestDiagnosticEventNeeds:
         assert diag_event.inhibitingSecondaryFidRefs == []
         assert diag_event.prestoredFreezeframeStoredInNvm is None
         assert diag_event.usesMonitorData is None
+        assert diag_event.udsDtcNumber is None
 
     def test_get_deferring_fid_refs(self):
         """Test getDeferringFidRefs and addDeferringFidRef methods"""
@@ -1991,6 +1992,22 @@ class TestDiagnosticEventNeeds:
         diag_event.setUsesMonitorData(None)
         assert diag_event.getUsesMonitorData() is True
 
+    def test_get_set_uds_dtc_number(self):
+        """Test getUdsDtcNumber and setUdsDtcNumber methods"""
+        parent = AUTOSAR.getInstance()
+        ar_root = parent.createARPackage("AUTOSAR")
+        diag_event = DiagnosticEventNeeds(ar_root, "TestDiagnosticEventNeeds")
+
+        assert diag_event.getUdsDtcNumber() is None
+
+        value = PositiveInteger().setValue("9871360")
+        result = diag_event.setUdsDtcNumber(value)
+        assert result is diag_event
+        assert diag_event.getUdsDtcNumber() == value
+
+        diag_event.setUdsDtcNumber(None)
+        assert diag_event.getUdsDtcNumber() == value
+
     def test_roundtrip_diagnostic_event_needs(self):
         """Test parser/writer round trip for DiagnosticEventNeeds"""
         document = AUTOSAR.getInstance()
@@ -2041,6 +2058,41 @@ class TestDiagnosticEventNeeds:
             assert loaded.getPrestoredFreezeframeStoredInNvm().getValue() is True
             assert loaded.getUsesMonitorData().getValue() is True
         finally:
+            os.unlink(path)
+
+    def test_roundtrip_uds_dtc_number_r4_2_2(self):
+        """UDS-DTC-NUMBER on DiagnosticEventNeeds round-trips for R4.2.2."""
+        import os
+        import tempfile
+
+        document = AUTOSAR.getInstance()
+        document.clear()
+        document.setARRelease("4.2.2")
+        ar_root = document.createARPackage("AUTOSAR")
+        swc = ar_root.createApplicationSwComponentType("App")
+        behavior = swc.createSwcInternalBehavior("Behavior")
+        dependency = behavior.createSwcServiceDependency("Dep")
+        needs = dependency.createDiagnosticEventNeeds("eventNeeds")
+        uds_dtc = PositiveInteger()
+        uds_dtc.setValue("9871360")
+        needs.setUdsDtcNumber(uds_dtc)
+
+        writer = ARXMLWriter()
+        with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as f:
+            writer.save(f.name, document)
+            path = f.name
+        try:
+            assert "<UDS-DTC-NUMBER>9871360</UDS-DTC-NUMBER>" in open(path, encoding="utf-8").read()
+            parser = ARXMLParser()
+            document_2 = AUTOSAR.getInstance()
+            document_2.clear()
+            document_2.setARRelease("4.2.2")
+            parser.load(path, document_2)
+            loaded = document_2.find("/AUTOSAR/App/Behavior/Dep/eventNeeds")
+            assert loaded is not None
+            assert loaded.getUdsDtcNumber().getValue() == 9871360
+        finally:
+            AUTOSAR.getInstance().setARRelease("R23-11")
             os.unlink(path)
 
     def test_get_set_audiences(self):

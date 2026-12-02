@@ -78,7 +78,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ApplicationDeferredDataType`                           | [x] Done    | abdfbf1d96                               | Group1           |
 | `ApplicationEndpoint`                                   | [ ] Deferred| N/A                                      | Group32          |
 | `ApplicationEntry`                                      | [x] Done    | 8a6c27cb1c                               | Group17          |
-| `ApplicationError`                                      | [ ] Deferred| 10a69b5248                               | Group27          |
+| `ApplicationError`                                      | [x] Done    | 10a69b5248                               | Group27          |
 | `ApplicationInterface`                                  | [ ] Deferred| N/A                                      | Group36          |
 | `ApplicationPartition`                                  | [ ] Deferred| 9241a3d9f5                               | Group30          |
 | `ApplicationPartitionToEcuPartitionMapping`             | [x] Done    | baccb40d25                               | Group18          |
@@ -94,7 +94,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `Area`                                                  | [x] Done    | c9f2464902                               | Group3           |
 | `AreaEnumNohref`                                        | [x] Done    | 1d6f8c0aa9                               | Group3           |
 | `AreaEnumShape`                                         | [x] Done    | 966320f6a7                               | Group3           |
-| `ArgumentDataPrototype`                                 | [ ] Deferred| 6f30a16016                               | Group27          |
+| `ArgumentDataPrototype`                                 | [x] Done    | 6f30a16016                               | Group27          |
 | `ArgumentDirectionEnum`                                 | [x] Deferred| 8b7ab62280                               | Group22          |
 | `ArrayImplPolicyEnum`                                   | [x] Done    | 700b032789                               | Group10          |
 | `ArraySizeHandlingEnum`                                 | [ ] Deferred| N/A                                      | Group28          |
@@ -282,7 +282,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ClientServerApplicationErrorMapping`                   | [x] Done    | bc933575fd                               | Group11          |
 | `ClientServerInterface`                                 | [ ] Deferred| d1b24784a9                               | Group27          |
 | `ClientServerInterfaceMapping`                          | [x] Done    | cae5a51c92                               | Group11          |
-| `ClientServerOperation`                                 | [ ] Deferred| 15345a61f7                               | Group27          |
+| `ClientServerOperation`                                 | [x] Done    | 15345a61f7                               | Group27          |
 | `ClientServerOperationBlueprintMapping`                 | [ ] Deferred| N/A                                      | Group36          |
 | `ClientServerOperationComProps`                         | [ ] Deferred| N/A                                      | Group34          |
 | `ClientServerOperationMapping`                          | [x] Done    | e301de1df9                               | Group11          |
