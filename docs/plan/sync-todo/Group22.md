@@ -293,7 +293,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-02: `audit_class.py AclRole` PASS (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/SPACING/DOC/DOCTAIL/BASE clean; 3 rows == 3 methods in source order); 26,553 unit tests + 32/32 integration files pass; lint/mypy (287 files) + black (2931 files) clean; spec Table 11.5 Note + `ldapUrl` Note verified verbatim at class + inline + getter + setter (incl. `Tags:` tail); Base `Identifiable`; writer XML order matches XSD group `ACL-ROLE` (00052 L1281, IDENTIFIABLE → LDAP-URL); field-value round-trip probe confirms SHORT-NAME, `T` (AR-OBJECT attribute) and LDAP-URL survive with validation on. 9b confirmed by user 2026-12-02 (deferred-row closeout, Rule 0026) — `# Spec verified: R23-11` written; commit `d6c5abb01`
 
-- [ ] `AclScopeEnum` — AREnum — R23-11 FO_TPS_GenericStructureTemplate Table 11.6, p.384 — sync commit: dfa53c435
+- [x] `AclScopeEnum` — AREnum — R23-11 FO_TPS_GenericStructureTemplate Table 11.6, p.384 — sync commit: dfa53c435
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -303,7 +303,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (15,092 passed / 0 failed full battery, lint clean, black-check clean on branch-touched files); 9b deferred to batch confirmation (user instruction)
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-02: `audit_class.py AclScopeEnum` PASS (STAMP all 1 rows, SPECLINE/CITATION clean; enum ⇒ BASE/WRITE-ORDER/MEMBER N/A); 26,553 unit tests + 32/32 integration files pass; lint/mypy (287 files) + black (2931 files) clean; p.384 re-confirmed via `pdf_page.py`. Spec Table 11.6 is an `Enumeration`: 3 literals `dependant` (idx 0), `descendant` (idx 1), `explicit` (idx 2) with exact values, class Note verbatim and all 3 literal Notes verbatim incl. `Tags: atp.EnumerationLiteralIndex=N` tails; `ACL_SCOPE_XML_MAP` covers all 3 values. Steps 5/6 N/A (standalone AREnum serialized as attribute value on consuming classes). Deviations: none. 9b confirmed by user 2026-12-02 (deferred-row closeout, Rule 0026) — `# Spec verified: R23-11` written; commit `PENDING`
 
 - [ ] `LifeCycleStateDefinitionGroup` — ARElement — R23-11 FO_TPS_GenericStructureTemplate Table 12.1, p.388 — sync commit: 0c87fdbee
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py

@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 872 | 45.6% |
+| [x] Done | 873 | 45.6% |
 | [x] Deferred | 64 | 3.3% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 967 | 50.5% |
+| [ ] Deferred | 966 | 50.5% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 1 | 0.1% |
 | [ ] Pending | 0 | 0.0% |
@@ -55,7 +55,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `AclOperation`                                          | [x] Done    | f92ac0b7e1                               | Group22          |
 | `AclPermission`                                         | [x] Done    | 98b8e859a6                               | Group22          |
 | `AclRole`                                               | [x] Done    | 8d5c387889                               | Group22          |
-| `AclScopeEnum`                                          | [ ] Deferred| dfa53c4352                               | Group22          |
+| `AclScopeEnum`                                          | [x] Done    | dfa53c4352                               | Group22          |
 | `AdditionalBindingTimeEnum`                             | [ ] Deferred| b72807df62                               | Group29          |
 | `AgeConstraint`                                         | [ ] Deferred| N/A                                      | Group35          |
 | `AggregationCondition`                                  | [ ] Deferred| N/A                                      | Group36          |
