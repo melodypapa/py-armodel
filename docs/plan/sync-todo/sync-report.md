@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 866 | 45.2% |
+| [x] Done | 867 | 45.3% |
 | [x] Deferred | 64 | 3.3% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 973 | 50.8% |
+| [ ] Deferred | 972 | 50.8% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 1 | 0.1% |
 | [ ] Pending | 0 | 0.0% |
@@ -51,7 +51,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `AbstractVariationRestriction`                          | [x] Done    | 731dacd640                               | Group21          |
 | `AccessCount`                                           | [x] Done    | e3d1262da1                               | Group22          |
 | `AccessCountSet`                                        | [x] Deferred| e3d1262da1                               | Group22          |
-| `AclObjectSet`                                          | [ ] Deferred| 11ad22dfad                               | Group22          |
+| `AclObjectSet`                                          | [x] Done    | dfa3b7fe4c                               | Group22          |
 | `AclOperation`                                          | [ ] Deferred| 0eb0409c12                               | Group22          |
 | `AclPermission`                                         | [x] Done    | 98b8e859a6                               | Group22          |
 | `AclRole`                                               | [ ] Deferred| 8d5c387889                               | Group22          |

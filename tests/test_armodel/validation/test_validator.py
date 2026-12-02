@@ -37,7 +37,7 @@ class TestDetectSchemaPath:
         assert ARXMLValidator.detect_schema_path(b'<AUTOSAR xmlns="http://autosar.org/schema/r4.0"/>') is None
 
     def test_returns_none_for_unbundled_schema(self):
-        doc = '<AUTOSAR xmlns="http://autosar.org/schema/r4.0"' ' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"' ' xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_4-0-3.xsd"/>'
+        doc = '<AUTOSAR xmlns="http://autosar.org/schema/r4.0"' ' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"' ' xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_9-9-9.xsd"/>'
         assert ARXMLValidator.detect_schema_path(doc.encode("utf-8")) is None
 
     def test_returns_none_on_undetectable_release(self):

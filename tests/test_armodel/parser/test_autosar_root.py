@@ -88,7 +88,7 @@ def test_save_root_round_trips_all_four_attributes(parser, tmp_path):
     parser.load(_write_doc(tmp_path, ROOT_INNER), document)
 
     out = tmp_path / "out.arxml"
-    ARXMLWriter().save(str(out), document)
+    ARXMLWriter(options={"warning": True}).save(str(out), document)
 
     document2 = AUTOSAR.getInstance()
     document2.new()

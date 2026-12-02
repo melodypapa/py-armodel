@@ -667,7 +667,7 @@ class TestARPackage:
 
     def test_get_ar_packages_sorted(self):
         """
-        Test getARPackages returns sub-packages sorted by short name
+        Test getARPackages returns sub-packages in insertion order
         (ARPackage.arPackage aggregation, Table 4.1).
         """
         parent = AUTOSAR.getInstance()
@@ -681,7 +681,7 @@ class TestARPackage:
         package.createARPackage("Mid")
 
         result = package.getARPackages()
-        assert [p.getShortName() for p in result] == ["Alpha", "Mid", "Zeta"]
+        assert [p.getShortName() for p in result] == ["Zeta", "Alpha", "Mid"]
 
     def test_add_reference_base_none_no_op(self):
         """

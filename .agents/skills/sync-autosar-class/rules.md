@@ -2286,3 +2286,25 @@ XSD — must declare a `PATTERN` class attribute holding that regex:
    `ARLiteral` family (e.g. `Numerical`/`ARType` numerics) are not reported, and neither is
    `Limit` (see point 4). A bare `PATTERN: <type>` annotation without an assigned value does
    not satisfy the rule.
+
+## Rule 0029 — Writer XML emission order must follow the XSD group sequence *(added after the BswInternalBehavior ordering fix, 2026-12-01)*
+
+Rule 0001.11 requires the reader/writer XML element order to match the XSD `sequenceOffset`,
+independent of the Python member order. `audit_class.py` enforces this mechanically with the
+`WRITE-ORDER` check:
+
+1. Locate the class's writer entry point (`write<Cls>` or `set<Cls>`) and collect the literal
+   XML tag names it emits, in source order, following same-class helper methods up to two
+   delegations deep.
+2. Read the release XSD group named after the class (`BswInternalBehavior` → `BSW-INTERNAL-BEHAVIOR`)
+   and take the direct `xsd:element` children of its top-level `xsd:sequence` (nested child
+   elements inside wrapper types are not part of this sequence).
+3. Compare the emitted tags that belong to that sequence against their XSD positions. An
+   out-of-order emission is a `FAIL`; a class with no matching group, fewer than two
+   schema-level emissions, or no writer entry point is `INFO` (verify by hand at 9b).
+
+A real finding: `writeBswInternalBehavior` emitted `MODE-RECEIVER-POLICYS` before
+`MODE-SENDER-POLICYS` and eight other elements out of sequence; the emitted XML was invalid
+against the bundled R23-11 XSD, but round-trip tests passed because validation was skipped or
+in warning mode. Keep XSD validation on (Rule 0027) so such defects surface, and fix the
+emission order in the writer — never silence the check by opting out of validation.

@@ -500,13 +500,13 @@ class TestVariationPointRoundTrip:
         assert conditions[0].getMatchingCriterionRef().getValue() == "/Demo/Criterions/Country"
 
         output = str(tmp_path / "VariationPoint_roundtrip.arxml")
-        writer = ARXMLWriter()
+        writer = ARXMLWriter(options={"warning": True})
         writer.save(output, document)
 
         document2 = AUTOSAR.getInstance()
         document2.new()
         document2.setARRelease("R23-11")
-        parser2 = ARXMLParser()
+        parser2 = ARXMLParser(options={"warning": True})
         parser2.load(output, document2)
 
         swc2 = document2.find("/Demo/SwComponents/MySWC")

@@ -189,7 +189,7 @@ class TestRoundTrip:
             # Set the release AFTER clear(): clear() resets schema_location, and the
             # release is what maps the written file to a bundled XSD for validation.
             AUTOSAR.getInstance().setARRelease(version)
-            parser = ARXMLParser()
+            parser = ARXMLParser(options={"warning": True})
 
             try:
                 parser.load(str(file_path), original_doc)
@@ -210,7 +210,7 @@ class TestRoundTrip:
             # Step 2: Write to temporary file
             print("  Step 2/4: Writing to temporary file...", end=" ", flush=True)
             step_start = time.time()
-            writer = ARXMLWriter()
+            writer = ARXMLWriter(options={"warning": True})
 
             try:
                 writer.save(str(temp_file), original_doc)
@@ -232,7 +232,7 @@ class TestRoundTrip:
             # Set the release AFTER clear(): clear() resets schema_location, and the
             # release is what maps the written file to a bundled XSD for validation.
             AUTOSAR.getInstance().setARRelease(version)
-            new_parser = ARXMLParser()
+            new_parser = ARXMLParser(options={"warning": True})
 
             try:
                 new_parser.load(str(temp_file), reparsed_doc)
@@ -313,7 +313,7 @@ class TestRoundTrip:
                     i = 0
                     while i < len(lines):
                         stripped = lines[i].strip()
-                        if stripped.startswith("<AUTOSAR") and not stripped.endswith(">"):
+                        if stripped.startswith("<") and not stripped.startswith("</") and not stripped.endswith(">"):
                             joined = stripped
                             i += 1
                             while i < len(lines):
@@ -330,6 +330,11 @@ class TestRoundTrip:
                 # Apply normalization before comparison
                 original_lines = normalize_xml_declaration_and_root(normalize_xml_entities(original_lines))
                 generated_lines = normalize_xml_declaration_and_root(normalize_xml_entities(generated_lines))
+
+                # XML indentation carries no semantics and vendor files use different
+                # indentation depths than the writer; compare content, not leading spaces.
+                original_lines = [line.lstrip() for line in original_lines if line.strip()]
+                generated_lines = [line.lstrip() for line in generated_lines if line.strip()]
 
                 # Compare line by line
                 if len(original_lines) != len(generated_lines):

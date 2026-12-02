@@ -186,7 +186,7 @@ class AbstractAUTOSAR(ARObject):
 
     def getARPackages(self) -> List[ARPackage]:
         """This is the top level package in an AUTOSAR model."""
-        return list(sorted(self.arPackages, key=lambda a: a.short_name))
+        return list(self.arPackages)
 
     def createARPackage(self, short_name: str) -> ARPackage:
         """This is the top level package in an AUTOSAR model."""
