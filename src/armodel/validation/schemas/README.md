@@ -13,6 +13,20 @@ enforces byte equality).
 | R4.3.1    | AUTOSAR_00044.xsd | AUTOSAR R4.3.1 XSD, mirrored at `autosar/R4.3.1/xsd/`               |
 | R3.2.3    | AUTOSAR.xsd       | AUTOSAR R3.2.3 XSD, mirrored at `autosar/R3.2.3/xsd/`               |
 
+The Classic Platform releases below were extracted from `autosar_standard/Classic_Platform/Releases/<release>/01_Standard/` and mirrored at `autosar/<release>/xsd/`. The original filename case is preserved. R3.0.1 and R3.2.3 were already bundled byte-identically; the R3.0 source file is byte-identical to the bundled R3.0.0 copy.
+
+| Directory | File        | Directory | File        | Directory | File        |
+| --------- | ----------- | --------- | ----------- | --------- | ----------- |
+| R2.0      | autosar.xsd | R2.1      | autosar.xsd | R2.1.19   | autosar.xsd |
+| R2.1.20   | autosar.xsd | R3.0.2    | AUTOSAR.xsd | R3.0.3    | AUTOSAR.xsd |
+| R3.0.4    | AUTOSAR.xsd | R3.0.5    | AUTOSAR.xsd | R3.0.6    | AUTOSAR.xsd |
+| R3.0.7    | AUTOSAR.xsd | R3.1      | AUTOSAR.xsd | R3.1.1    | autosar.xsd |
+| R3.1.2    | autosar.xsd | R3.1.3    | autosar.xsd | R3.1.4    | autosar.xsd |
+| R3.1.5    | AUTOSAR.xsd | R3.2      | AUTOSAR.xsd | R3.2.1    | AUTOSAR.xsd |
+| R3.2.2    | AUTOSAR.xsd |           |             |           |             |
+
+R3.0.4 and R3.1.2 are broken upstream: they reference `AR:REF` without defining that simple type, so lxml cannot compile them. Their byte-identical copies are still bundled, but `test_bundled_schema_compiles` excludes them via `NON_COMPILING_SCHEMAS`.
+
 `xml.xsd` is the W3C XML namespace schema imported by the R23-11/R4.4.0/R4.3.1
 schemas. A single shared copy lives at the schemas root (not inside any release
 directory); the validator's resolver falls back to the schemas root when an
