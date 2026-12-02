@@ -21608,5 +21608,10 @@ To enable different operating modes of the processing unit and the ECU it is imp
       <xsd:enumeration value="OUT" />
     </xsd:restriction>
   </xsd:simpleType>
+  <xsd:simpleType name="REF">
+    <xsd:restriction base="xsd:string">
+      <xsd:pattern value="(/[a-zA-Z][a-zA-Z0-9_]{0,31})*" />
+    </xsd:restriction>
+  </xsd:simpleType>
 </xsd:schema>
 

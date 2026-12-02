@@ -25,7 +25,7 @@ The Classic Platform releases below were extracted from `autosar_standard/Classi
 | R3.1.5    | AUTOSAR.xsd | R3.2      | AUTOSAR.xsd | R3.2.1    | AUTOSAR.xsd |
 | R3.2.2    | AUTOSAR.xsd |           |             |           |             |
 
-R3.0.4 and R3.1.2 are broken upstream: they reference `AR:REF` without defining that simple type, so lxml cannot compile them. Their byte-identical copies are still bundled, but `test_bundled_schema_compiles` excludes them via `NON_COMPILING_SCHEMAS`.
+R3.0.4 and R3.1.2 ship broken upstream: they extend `AR:REF` without defining that simple type. A `REF` definition matching the preceding release (R3.0.3 / R3.1.1) was appended to both the bundled copies and the `autosar/` mirrors; all four patched files stay byte-identical in each pair.
 
 `xml.xsd` is the W3C XML namespace schema imported by the R23-11/R4.4.0/R4.3.1
 schemas. A single shared copy lives at the schemas root (not inside any release

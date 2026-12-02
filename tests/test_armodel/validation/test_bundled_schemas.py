@@ -33,11 +33,6 @@ BUNDLED_SCHEMAS = [
     ("R3.2.2", "AUTOSAR.xsd"),
 ]
 
-NON_COMPILING_SCHEMAS = {
-    ("R3.0.4", "AUTOSAR.xsd"),
-    ("R3.1.2", "autosar.xsd"),
-}
-
 
 def _sha256(path):
     with open(path, "rb") as f:
@@ -58,7 +53,7 @@ def test_shared_xml_xsd_matches_repo_copy():
 
 
 @pytest.mark.slow
-@pytest.mark.parametrize("release,xsd_name", [entry for entry in BUNDLED_SCHEMAS if entry not in NON_COMPILING_SCHEMAS])
+@pytest.mark.parametrize("release,xsd_name", BUNDLED_SCHEMAS)
 def test_bundled_schema_compiles(release, xsd_name):
     schema = ARXMLValidator.get_schema(os.path.join(SCHEMA_DIR, release, xsd_name))
     assert schema is not None
