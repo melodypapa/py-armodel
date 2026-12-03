@@ -2299,9 +2299,11 @@ independent of the Python member order. `audit_class.py` enforces this mechanica
 `WRITE-ORDER` check:
 
 1. Locate the class's writer entry points (`write<Cls>` then `set<Cls>`) and collect the literal
-   XML tag names the first one emits, in source order, following same-class helper methods up to
-   two delegations deep. If that entry point yields fewer than two schema elements, try the next
-   entry point before falling back to a manual 9b check.
+   XML tag names emitted directly on the class element, in source order, following same-class
+   helper methods up to two delegations deep. Ignore commented-out calls, the class-element
+   creation line, and tags emitted inside nested wrappers (a parent variable other than the class
+   element). If that entry point yields fewer than two schema elements, try the next entry point
+   before falling back to a manual 9b check.
 2. Read the release XSD group named after the class (`BswInternalBehavior` → `BSW-INTERNAL-BEHAVIOR`)
    and take the direct `xsd:element` children of its top-level `xsd:sequence` (nested child
    elements inside wrapper types are not part of this sequence).

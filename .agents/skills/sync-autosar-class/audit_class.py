@@ -1153,24 +1153,58 @@ def _xsd_group_sequence(cls: str) -> List[str]:
         return []
 
 
-def _emitted_tags(method: str, cls: str, depth: int = 0, seen: Optional[Set[str]] = None) -> List[str]:
-    """Literal XML tag names emitted by a writer method, in source order."""
+def _class_element_var(body: List[str]) -> Optional[str]:
+    """Variable holding the class element created by the writer entry method."""
+    for line in body:
+        if line.lstrip().startswith("#") or "ET.SubElement(" not in line:
+            continue
+        m = re.search(r"(\w+)\s*=\s*ET\.SubElement\(", line)
+        return m.group(1) if m else None
+    return None
+
+
+def _emitted_tags(method: str, cls: str, depth: int = 0, seen: Optional[Set[str]] = None, container: Optional[str] = None) -> List[str]:
+    """Literal XML tag names emitted directly on the class element, in source order.
+
+    Tags emitted inside nested wrappers (a parent variable other than the class
+    element), commented-out calls, and the class-element creation line itself are
+    not part of the group sequence and are skipped.
+    """
     if seen is None:
         seen = set()
     if method in seen or depth > 2:
         return []
     seen.add(method)
+    body = _writer_method_body(method)
+    if not body:
+        return []
+    if container is None:
+        if depth == 0:
+            container = _class_element_var(body)
+        else:
+            m = re.match(r"\s*def \w+\(\s*self\s*,\s*(\w+)", body[0])
+            container = m.group(1) if m else None
     out: List[str] = []
-    for line in _writer_method_body(method):
-        m = re.search(r'ET\.SubElement\([^,]+,\s*"([A-Z][A-Z0-9-]*)"', line)
-        if not m:
-            m = re.search(r'self\.[A-Za-z0-9_]+\([^)]*?"([A-Z][A-Z0-9-]*)"', line)
-        if m:
-            out.append(m.group(1))
+    creation_index = -1
+    if depth == 0:
+        creation_index = next((i for i, line in enumerate(body) if re.match(r"\s*\w+\s*=\s*ET\.SubElement\(", line)), -1)
+    for i, line in enumerate(body):
+        if i == creation_index or line.lstrip().startswith("#"):
             continue
-        m = re.search(r"self\.(write[A-Za-z0-9_]*|set[A-Za-z0-9_]*)\(", line)
+        m = re.search(r'ET\.SubElement\(\s*(\w+)\s*,\s*"([A-Z][A-Z0-9-]*)"', line)
+        if m:
+            if container is None or m.group(1) == container:
+                out.append(m.group(2))
+            continue
+        m = re.search(r'self\.(\w+)\(\s*(\w+)\s*,\s*"([A-Z][A-Z0-9-]*)"', line)
+        if m:
+            if container is None or m.group(2) == container:
+                out.append(m.group(3))
+            continue
+        m = re.search(r"self\.(\w+)\(\s*(\w+)", line)
         if m and (m.group(1).startswith("write" + cls) or m.group(1).startswith("set" + cls)):
-            out.extend(_emitted_tags(m.group(1), cls, depth + 1, seen))
+            if container is None or m.group(2) == container:
+                out.extend(_emitted_tags(m.group(1), cls, depth + 1, seen))
     return out
 
 

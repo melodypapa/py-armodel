@@ -100,6 +100,49 @@ class TestCheckWriteOrder:
         assert not report.failed
         assert any(lvl == "ok" and "XSD group order" in msg for lvl, msg in _rows(report))
 
+    def test_ignores_commented_out_emissions(self, monkeypatch):
+        bodies = {
+            "writeFoo": [
+                '        child_element = ET.SubElement(element, "FOO")',
+                '        # self.setChildElementOptionalLiteral(child_element, "BETA", value)',
+                '        ET.SubElement(child_element, "ALPHA")',
+                '        ET.SubElement(child_element, "BETA")',
+            ]
+        }
+        report = _run(monkeypatch, "Foo", ["ALPHA", "BETA"], bodies)
+        assert not report.failed
+
+    def test_ignores_tags_emitted_inside_nested_wrappers(self, monkeypatch):
+        bodies = {
+            "writeFoo": [
+                '        child_element = ET.SubElement(element, "FOO")',
+                '        ET.SubElement(child_element, "ALPHA")',
+                '        wrapper = ET.SubElement(child_element, "BETA")',
+                '        cond = ET.SubElement(wrapper, "COND")',
+                '        self.setChildElementOptionalRefType(cond, "DELTA", value)',
+                '        ET.SubElement(child_element, "EPSILON")',
+            ]
+        }
+        report = _run(monkeypatch, "Foo", ["ALPHA", "DELTA", "BETA", "EPSILON"], bodies)
+        assert not report.failed
+
+    def test_ignores_nested_wrapper_tags_inside_helper(self, monkeypatch):
+        bodies = {
+            "writeFoo": [
+                '        child_element = ET.SubElement(element, "FOO")',
+                "        self.setFooBody(child_element, foo)",
+            ],
+            "setFooBody": [
+                "    def setFooBody(self, element, foo):",
+                '        ET.SubElement(element, "ALPHA")',
+                '        wrapper = ET.SubElement(element, "BETA")',
+                '        self.setChildElementOptionalRefType(wrapper, "DELTA", value)',
+                '        ET.SubElement(element, "EPSILON")',
+            ],
+        }
+        report = _run(monkeypatch, "Foo", ["ALPHA", "DELTA", "BETA", "EPSILON"], bodies)
+        assert not report.failed
+
     def test_falls_back_to_alternate_entry_point(self, monkeypatch):
         bodies = {
             "writeFoo": [
