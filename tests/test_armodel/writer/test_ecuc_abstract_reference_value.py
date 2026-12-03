@@ -67,7 +67,7 @@ def _ns_wrap(parent):
 
 class TestEcucAbstractReferenceValueReadWrite:
     def test_full_content_round_trip(self, writer, parser):
-        """DEFINITION-REF, INDEX, ANNOTATION and IS-AUTO-VALUE survive a write/read cycle in XSD order."""
+        """INDEX, DEFINITION-REF, ANNOTATION and IS-AUTO-VALUE survive a write/read cycle in XSD order."""
         ref_value = EcucReferenceValue()
         ref_value.setDefinitionRef(RefType().setValue("/EcucDefs/Os/OsOS/OsRef").setDest("ECUC-REFERENCE-DEF"))
         ref_value.setIndex(_make_index(3))
@@ -79,7 +79,7 @@ class TestEcucAbstractReferenceValueReadWrite:
         writer.writeEcucReferenceValue(parent, ref_value)
         inner = ET.tostring(parent).decode("utf-8")
         assert "<ECUC-REFERENCE-VALUE>" in inner
-        assert inner.index("<DEFINITION-REF") < inner.index("<INDEX>") < inner.index("<ANNOTATION") < inner.index("<IS-AUTO-VALUE>")
+        assert inner.index("<INDEX>") < inner.index("<DEFINITION-REF") < inner.index("<ANNOTATION") < inner.index("<IS-AUTO-VALUE>")
         assert "<VARIATION-POINT" not in inner
 
         reloaded = EcucReferenceValue()

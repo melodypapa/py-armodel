@@ -17801,8 +17801,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalPositiveInteger(element, "INDEX", value.getIndex())
 
     def writeEcucParameterValue(self, element: ET.Element, param_value: EcucParameterValue):
-        self.setChildElementOptionalRefType(element, "DEFINITION-REF", param_value.getDefinitionRef())
         self.writeEcucIndexableValue(element, param_value)
+        self.setChildElementOptionalRefType(element, "DEFINITION-REF", param_value.getDefinitionRef())
         self.setAnnotations(element, param_value.getAnnotations())
         self.setChildElementOptionalBooleanValue(element, "IS-AUTO-VALUE", param_value.getIsAutoValue())
 
@@ -17836,8 +17836,8 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.notImplemented("Unsupported EcucParameterValue <%s>" % type(param_value))
 
     def writeEcucAbstractReferenceValue(self, element: ET.Element, value: EcucAbstractReferenceValue):
-        self.setChildElementOptionalRefType(element, "DEFINITION-REF", value.getDefinitionRef())
         self.writeEcucIndexableValue(element, value)
+        self.setChildElementOptionalRefType(element, "DEFINITION-REF", value.getDefinitionRef())
         self.setAnnotations(element, value.getAnnotations())
         self.setChildElementOptionalBooleanValue(element, "IS-AUTO-VALUE", value.getIsAutoValue())
 

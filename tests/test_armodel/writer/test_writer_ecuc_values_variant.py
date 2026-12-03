@@ -271,7 +271,7 @@ class TestWriterEcucParameterValue:
         param.setIsAutoValue(Boolean().setValue(False))
         parent = _parent()
         writer.writeEcucParameterValue(parent, param)
-        assert [c.tag for c in parent] == ["DEFINITION-REF", "INDEX", "ANNOTATIONS", "IS-AUTO-VALUE"]
+        assert [c.tag for c in parent] == ["INDEX", "DEFINITION-REF", "ANNOTATIONS", "IS-AUTO-VALUE"]
         definition_ref = parent.find("DEFINITION-REF")
         assert definition_ref.text == "/d"
         index = parent.find("INDEX")
@@ -450,7 +450,7 @@ class TestWriterEcucAbstractReferenceValue:
         ref_val.setIsAutoValue(Boolean().setValue(True))
         parent = _parent()
         writer.writeEcucAbstractReferenceValue(parent, ref_val)
-        assert [child.tag for child in parent] == ["DEFINITION-REF", "INDEX", "ANNOTATIONS", "IS-AUTO-VALUE"]
+        assert [child.tag for child in parent] == ["INDEX", "DEFINITION-REF", "ANNOTATIONS", "IS-AUTO-VALUE"]
         assert parent.find("DEFINITION-REF").text == "/d"
         assert parent.find("INDEX").text == "3"
         assert parent.find("ANNOTATIONS/ANNOTATION") is not None
@@ -476,8 +476,8 @@ class TestWriterEcucReferenceValue:
         el = parent[0]
         assert el.tag == "ECUC-REFERENCE-VALUE"
         assert [child.tag for child in el] == [
-            "DEFINITION-REF",
             "INDEX",
+            "DEFINITION-REF",
             "ANNOTATIONS",
             "IS-AUTO-VALUE",
             "VALUE-REF",

@@ -67,7 +67,7 @@ def _ns_wrap(parent):
 
 class TestEcucAddInfoParamValueReadWrite:
     def test_full_content_round_trip(self, writer, parser):
-        """DEFINITION-REF, INDEX and the DocumentationBlock VALUE survive a write/read cycle."""
+        """INDEX, DEFINITION-REF and the DocumentationBlock VALUE survive a write/read cycle."""
         param_value = EcucAddInfoParamValue()
         param_value.setDefinitionRef(RefType().setValue("/EcucDefs/Dcm/DcmConfigSet/Dtc").setDest("ECUC-ADD-INFO-PARAM-DEF"))
         param_value.setIndex(_make_index(4))
