@@ -1187,20 +1187,22 @@ def check_write_order(rep: Report, cls: str, enum: bool) -> None:
     if not entries:
         rep.info("WRITE-ORDER", "no write%s/set%s entry point — order verified by 9b eye check" % (cls, cls))
         return
-    tags = _emitted_tags(entries[0], cls)
-    ordered = [t for t in tags if t in seq]
-    if len(ordered) < 2:
-        rep.info("WRITE-ORDER", "fewer than 2 schema elements emitted by %s — order verified by 9b eye check" % entries[0])
+    for entry in entries:
+        tags = _emitted_tags(entry, cls)
+        ordered = [t for t in tags if t in seq]
+        if len(ordered) < 2:
+            continue
+        expected = sorted(ordered, key=lambda t: seq.index(t))
+        if ordered == expected:
+            rep.ok("WRITE-ORDER", "%s emits %d schema elements in XSD group order" % (entry, len(ordered)))
+        else:
+            first = next((i for i, (a, b) in enumerate(zip(ordered, expected)) if a != b), 0)
+            rep.fail(
+                "WRITE-ORDER",
+                "%s emits schema elements out of XSD order at position %d: got %s, expected %s (full: %s)" % (entry, first + 1, ordered[first], expected[first], " -> ".join(ordered)),
+            )
         return
-    expected = sorted(ordered, key=lambda t: seq.index(t))
-    if ordered == expected:
-        rep.ok("WRITE-ORDER", "%s emits %d schema elements in XSD group order" % (entries[0], len(ordered)))
-    else:
-        first = next((i for i, (a, b) in enumerate(zip(ordered, expected)) if a != b), 0)
-        rep.fail(
-            "WRITE-ORDER",
-            "%s emits schema elements out of XSD order at position %d: got %s, expected %s (full: %s)" % (entries[0], first + 1, ordered[first], expected[first], " -> ".join(ordered)),
-        )
+    rep.info("WRITE-ORDER", "fewer than 2 schema elements emitted by %s — order verified by 9b eye check" % "/".join(entries))
 
 
 @lru_cache(maxsize=None)
