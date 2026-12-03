@@ -69,7 +69,7 @@ def _ns_wrap(parent):
 
 class TestEcucContainerValueReadWrite:
     def test_full_nested_content_round_trip(self, writer, parser):
-        """DEFINITION-REF, INDEX, PARAMETER-VALUES, REFERENCE-VALUES and SUB-CONTAINERS survive a write/read cycle in XSD order, with the nested content asserted one level down."""
+        """INDEX, DEFINITION-REF, PARAMETER-VALUES, REFERENCE-VALUES and SUB-CONTAINERS survive a write/read cycle in XSD order, with the nested content asserted one level down."""
         container = EcucContainerValue(None, "RteGeneration")
         container.setDefinitionRef(_make_definition_ref("/AUTOSAR/EcucDefs/Rte/RteGeneration", "ECUC-PARAM-CONF-CONTAINER-DEF"))
         container.setIndex(_make_index(2))
@@ -99,7 +99,7 @@ class TestEcucContainerValueReadWrite:
         parent = ET.Element("PARENT")
         writer.writeEcucContainValue(parent, container)
         element = parent.find("ECUC-CONTAINER-VALUE")
-        assert [elem.tag for elem in element] == ["SHORT-NAME", "DEFINITION-REF", "INDEX", "PARAMETER-VALUES", "REFERENCE-VALUES", "SUB-CONTAINERS"]
+        assert [elem.tag for elem in element] == ["SHORT-NAME", "INDEX", "DEFINITION-REF", "PARAMETER-VALUES", "REFERENCE-VALUES", "SUB-CONTAINERS"]
 
         param_values_element = element.find("PARAMETER-VALUES")
         assert [elem.tag for elem in param_values_element] == ["ECUC-NUMERICAL-PARAM-VALUE", "ECUC-TEXTUAL-PARAM-VALUE"]
