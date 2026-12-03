@@ -129,7 +129,7 @@ Run with: `python3 scripts/audit_legacy_checklists.py` (committed alongside this
 It audits every legacy class against its spec table with the checks automation can perform:
 
 - **Rule 0002 / 0001.3** — field-to-spec cross-check in both directions (spec attributes missing in the model; members not in the table → Rule 0019 legacy-combine candidates), plus the Base chain (Rule 0001.2) and enum literal sets (Rule 0002). Handles the corpus traps: trailing-caption layout, page-split table halves (unioned), wrap-mangled camelCase names, `Kind=ref/iref` → `Ref`/`IRef` suffix and `*` → plural member naming (Rule 0001.5), `(ordered)` markers, glossary-table bleed filters.
-- **Rule 0022** — member annotation shape vs the table's multiplicity column (0..1 → `Optional[T]`, 0..* → `List[T]`, 1 → `T`).
+- **Rule 0022** — member annotation shape vs the table's multiplicity column (0..1 and 1 → `Optional[T]`, 0..* → `List[T]`).
 - **Rule 0001.7** — reader/writer coverage: parser must call the member's mutator, writer its getter.
 - **Rule 0003** — trailing `# type:` member declarations (legacy form).
 - **Rule 0012** — class docstring vs the spec `Note` (whitespace-collapsed; soft flag).

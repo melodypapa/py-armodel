@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 873 | 45.6% |
+| [x] Done | 874 | 45.7% |
 | [x] Deferred | 64 | 3.3% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 966 | 50.5% |
+| [ ] Deferred | 965 | 50.4% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 1 | 0.1% |
 | [ ] Pending | 0 | 0.0% |
@@ -1189,7 +1189,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `LifeCycleInfoSet`                                      | [x] Done    | 11bd9cd848                               | Group8           |
 | `LifeCyclePeriod`                                       | [x] Done    | b572582c11                               | Group8           |
 | `LifeCycleState`                                        | [ ] Deferred| 8f363946f9                               | Group22          |
-| `LifeCycleStateDefinitionGroup`                         | [ ] Deferred| 0c87fdbee4                               | Group22          |
+| `LifeCycleStateDefinitionGroup`                         | [x] Done    | 0c87fdbee4                               | Group22          |
 | `Limit`                                                 | [ ] Deferred| 953b4ee68c                               | Group28          |
 | `LimitValueVariationPoint`                              | [x] Done    | d5c96fd954                               | Group8           |
 | `LinChecksumType`                                       | [ ] Deferred| e03844e729                               | Group31          |

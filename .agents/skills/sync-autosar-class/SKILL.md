@@ -1,6 +1,6 @@
 ---
 name: sync-autosar-class
-description: Sync or extend an AUTOSAR model class in py-armodel against its PDF spec table. Use when the user says sync a class, implement a class to spec, add reader or writer coverage, update the class checklist, sync docstrings to the PDF, or continue or resume the class sync, or works on any class under src/armodel/models/M2/AUTOSARTemplates. Phase 0 confirms the class closure before the 9-step TDD loop. Do not use for non-AUTOSAR code or refactors with no spec change.
+description: Use when syncing or extending an AUTOSAR model class in py-armodel against its PDF/XSD spec — e.g. the user says sync a class, implement a class to spec, add reader or writer coverage, update the class checklist, sync docstrings to the PDF, resume an interrupted sync, or works on any class under src/armodel/models/M2/AUTOSARTemplates. Do not use for non-AUTOSAR code or refactors with no spec change.
 author: melodypapa
 repository: https://github.com/melodypapa/py-armodel
 license: MIT
@@ -47,7 +47,7 @@ document = AUTOSAR.getInstance()
 document.setARRelease('R23-11')
 ```
 
-Detailed rules live in **`rules.md`** (*Rule 0001*–*Rule 0026*); this skill is
+Detailed rules live in **`rules.md`** (*Rule 0001*–*Rule 0029*); this skill is
 self-contained (no external rules document). Each step below points into `rules.md` for
 the detail — do not re-derive it here.
 
@@ -213,10 +213,26 @@ round-trip) certifies a class as reviewed.
 | writer test | `tests/test_armodel/writer/test_*.py` → `class Test*` (set → save → reload round-trip; Step 5) |
 | spec markdown | `grep "Table N.M: <ClassName>" autosar/R23-11/markdown/AUTOSAR_*_TPS_*.md` — **primary source for all text**: `Note` (→ docstrings), `Attribute`/`Base`, `Table N.M` id, table name (via filename). Covers **both** `CP_TPS` (Classic) and `FO_TPS` (Foundation); a class with **no** R23-11 table falls back to `grep ... autosar/R4.3.1/markdown/AUTOSAR_TPS_*.md` (pre-split naming — no `CP_`/`FO_` prefix; Rule 0016.3) |
 | spec PDF | `autosar/R23-11/pdf/AUTOSAR_*_TPS_*.pdf` (R4.3.1 fallback: `autosar/R4.3.1/pdf/AUTOSAR_TPS_*.pdf`) — **opened only to read the page number** (`p.NN`); the markdown carries no page numbers |
-| page-number script | `python .claude/skills/sync-autosar-class/pdf_page.py <ClassName>` — **the only way to get `p.NN`**. Scans every `autosar/R*/pdf/*.pdf` (R23-11, R4.3.1, R4.4.0, …) and prints one line per match: `<release>/<pdf> | Table N.M: <ClassName> | p.<page>`. `--pdf PATH` searches one PDF (any path); `--table <N.M>` searches by table id; the per-PDF index is cached (`.pdf_table_cache.json` at the repo root, keyed by the PDF's mtime) and `--refresh` rebuilds it after corpus updates. Use it in Steps 1/4 whenever the `# Spec:` line needs `p.NN` |
+| page-number script | `python .claude/skills/sync-autosar-class/pdf_page.py <ClassName>` — **the only way to get `p.NN`**; scans all `autosar/R*/pdf/*.pdf` and prints `<release>/<pdf> \| Table N.M: <ClassName> \| p.<page>`. Flags (`--pdf`, `--table`, `--refresh`) and the cached index are documented in `--help`. Use it in Steps 1/4 whenever the `# Spec:` line needs `p.NN` |
 | deviation records | the project deviation tracker (format in *Rule 0014*) |
 | XSD ground truth | per synced release: `autosar/R23-11/xsd/AUTOSAR_00052.xsd` · `autosar/R4.3.1/xsd/AUTOSAR_00044.xsd` |
-| **pre-stamp audit script** | `python .agents/skills/sync-autosar-class/audit_class.py <ClassName> [<ClassName> ...]` — **the mechanical gate for the checks a 9b reviewer cannot eyeball reliably**: `BLOCK` (checklist is one contiguous run above `__init__`, no rows scattered in the class body), `ROWS` (block rows == methods, source order, AST), `BASE` (the reader/writer entry point calls a base helper — directly or within 3 delegations — so `S`/`T`/UUID/`SHORT-NAME-FRAGMENTS` round-trip; a miss on a *confirmed* `read<Cls>`/`write<Cls>` fails, a miss on a name-matched guess only warns), `CITATION` (the `# Spec:` table id really exists in the cited document and is captioned for this class — table ids are unique only *per document*), `SPACING` (`__init__` attribute blocks blank-line separated, Rule 0008 — invisible to the AST and to every formatter), `DOCTAIL` (an `atp.`/`Stereotypes:` tail on the `__init__` comment also reaches the accessor docstrings, Rule 0012.2.5.3; dropped `xml.*` plumbing only warns), `DOC` (no `__init__` docstring), `SPECLINE` (`# Spec:` in Rule-0002 form), `SPEC-BASE` (the model class derives the most-derived base named by the cited table's Base row — an under-derived class silently drops the inherited SHORT-NAME/LONG-NAME from its XML; late-bound `__bases__` rebinding is honored; Rule 0001.2), `STAMP` (exactly one marker, present iff all rows `[x]`), `MEMBER` (the reader/writer entry point reaches every aggregated member class's helper — members derived from the model AST incl. mixin class-level members like `VariationPointCapable.variationPoint`; value-carried types and helper-less inline-emitted members are exempt/warn, Rule 0001.7), `WRITE-ORDER` (the writer emits schema elements in the XSD group's `xsd:sequence` order — same-class helper calls followed to depth 2; Rule 0029). `--all` sweeps the tree, `--file` narrows the search, `--json` is machine-readable. Exits 1 on any `FAIL`; `WARN`/`INFO` never fail the run. **Run it at Step 7 and again at 9a** (*Rules 0024–0026*) |
+| **pre-stamp audit script** | `python .agents/skills/sync-autosar-class/audit_class.py <ClassName> [<ClassName> ...]` — the mechanical 9a gate. Checks and flags are listed below. `--all` sweeps the tree, `--file` narrows the search, `--json` is machine-readable. Exits 1 on any `FAIL`; `WARN`/`INFO` never fail the run. **Run it at Step 7 and again at 9a** (*Rules 0024–0026*) |
+
+**Audit checks** (`audit_class.py`):
+
+- `BLOCK` — checklist is one contiguous run above `__init__`, no rows scattered in the class body.
+- `ROWS` — block rows == methods, in source order (AST).
+- `BASE` — the reader/writer entry point calls a base helper (directly or within 3 delegations) so `S`/`T`/UUID/`SHORT-NAME-FRAGMENTS` round-trip; a confirmed `read<Cls>`/`write<Cls>` miss fails, a name-matched guess only warns.
+- `CITATION` — the `# Spec:` table id exists in the cited document and is captioned for this class (ids are unique only *per document*).
+- `SPACING` — `__init__` attribute blocks are blank-line separated (Rule 0008).
+- `DOCTAIL` — an `atp.`/`Stereotypes:` tail on the `__init__` comment also reaches the accessor docstrings (Rule 0012.2.5.3; dropped `xml.*` plumbing only warns).
+- `DOC` — no `__init__` docstring.
+- `SPECLINE` — `# Spec:` in Rule-0002 form.
+- `SPEC-BASE` — the model derives the most-derived base named by the cited table's Base row (Rule 0001.2).
+- `STAMP` — exactly one marker, present iff all rows are `[x]`.
+- `MEMBER` — the entry point reaches every aggregated member helper, including mixin class-level members (Rule 0001.7; value-carried and inline-emitted members exempt/warn).
+- `TREF` — a Kind `tref` member or accessor named `…TRef`/`…TRefs` uses `TRefType` (`Optional[TRefType]` single, `List[TRefType]` many), never `RefType` (Rule 0001.5).
+- `WRITE-ORDER` — the writer emits schema elements in the XSD group's `xsd:sequence` order, same-class helper calls followed to depth 2 (Rule 0029).
 
 ### The 9-step workflow (TDD, per class)
 
@@ -242,11 +258,55 @@ as each step finishes (*Rule 0018*).
 
 - **1** — Extract `Note`/`Base`/`Attribute` rows in displayed order; confirm Class-vs-Enumeration header. Run `python .claude/skills/sync-autosar-class/pdf_page.py <ClassName>` for the `p.NN` page (the PDF is opened only for the page number — always via the script). *Rule 0015* arbitrates XSD-vs-PDF/markdown attribute conflicts (the PDF/markdown table wins — model nothing the PDF lacks).
 - **2** — `test_initialization` (defaults), `test_get_set_*` (round-trip + **None no-op**), `create*`/`add*` (append, duplicate returns existing). Abstract class → test `__init__` + base accessors via a concrete subclass.
-- **3** — Most-derived base from the `Base` chain; dedicated typed-list fields for `*` `aggr` (never registry filters); `createXxx(short_name)` for **every** child whose model MRO reaches `Referrable` (`issubclass(Child, Referrable)` — includes `MultilanguageReferrable`/`Identifiable`), `addXxx`/`setXxx` only for children with no short name (*0001.6*); collect referenced missing classes and report in Step 8 (don't block). Enum (`AREnum`) → literals, not accessors. Every `self.<member>` creation in `__init__`/`clear` is a PEP 526 annotated assignment carrying the quota shape — `Optional[T]` (single-valued `0..1`/`1`) / `List[T]` (`0..*`) — matching the getter return type (*0022*; exemptions: property/setter bodies, mixin class-level defaults per *0020/0021*). For constrained literal classes (docstring `xml.xsd.pattern`), declare `PATTERN` from the XSD facet (Rule 0028).
-- **4** — **Wipe first, then rewrite.** Remove **all** existing docstrings — the class docstring, every method docstring (`__init__`, getters, setters, `create*`/`add*`), and every inline `__init__` member comment — so no stale wording survives a re-sync on renamed/removed/overlooked members (*Rule 0012.2.3*); keep the code, the `# Spec:` checklist block, and placeholder comments. Then copy the spec `Note` **verbatim from the markdown** into the **class docstring** (the class-level `Note` — **not** into `__init__`, which has no docstring), inline `__init__` **comments**, and getter/setter docstrings (page number via `pdf_page.py`, above); guarded setters append the None-no-op sentence. `__init__` members are declared as **PEP 526 annotated assignments** directly under their note comment — `self.foo: Optional[T] = None` / `self.foo: List[T] = []` — **never** a trailing `# type:` comment (*Rule 0003*).
+- **3** — Most-derived base from the `Base` chain; dedicated typed-list fields for `*`
+  `aggr` (never registry filters); `createXxx(short_name)` for **every** child whose
+  model MRO reaches `Referrable` (`issubclass(Child, Referrable)` — includes
+  `MultilanguageReferrable`/`Identifiable`), `addXxx`/`setXxx` only for children with no
+  short name (*0001.6*); collect referenced missing classes and report in Step 8 (don't
+  block). Enum (`AREnum`) → literals, not accessors.
+  - Every `self.<member>` creation in `__init__`/`clear` is a PEP 526 annotated
+    assignment carrying the quota shape — `Optional[T]` (single-valued `0..1`/`1`) /
+    `List[T]` (`0..*`) — matching the getter return type (*0022*; exemptions:
+    property/setter bodies, mixin class-level defaults per *0020/0021*). For constrained
+    literal classes (docstring `xml.xsd.pattern`), declare `PATTERN` from the XSD facet
+    (Rule 0028).
+- **4** — **Wipe first, then rewrite.** Remove **all** existing docstrings — the class
+  docstring, every method docstring (`__init__`, getters, setters, `create*`/`add*`), and
+  every inline `__init__` member comment — so no stale wording survives a re-sync on
+  renamed/removed/overlooked members (*Rule 0012.2.3*); keep the code, the `# Spec:`
+  checklist block, and placeholder comments.
+  - Then copy the spec `Note` **verbatim from the markdown** into the **class docstring**
+    (the class-level `Note` — **not** into `__init__`, which has no docstring), inline
+    `__init__` **comments**, and getter/setter docstrings (page number via `pdf_page.py`,
+    above); guarded setters append the None-no-op sentence.
+  - `__init__` members are declared as **PEP 526 annotated assignments** directly under
+    their note comment — `self.foo: Optional[T] = None` / `self.foo: List[T] = []` —
+    **never** a trailing `# type:` comment (*Rule 0003*).
 - **5** — Reader/writer tests live in **their own folders** (`tests/test_armodel/parser/`, `.../writer/`, both `class Test*`), not the per-class mirror. Assert **field values**, not just `len(...) == n`; add an empty-wrapper-list case.
-- **6** — After updating parser & writer, the class's round-trip must pass with the XSD validation gates ON (writer `save` and parser `load` validate against the bundled release schema, Rule 0027) — a shape the round-trip accepts but the schema rejects is a defect, never a `validate: False` opt-out. Reader populates via mutators (`readXxx`→`set/create/addXxx`), writer reads via getters (`writeXxx`→`getXxx`); cover wrapper lists + polymorphic five-place dispatch; **no chained mutator calls**. All types form matched name pairs across layers — model `setX`/`getX`, structure `readX`/`writeX`, element `getX`/`setX`, leaf `getChildElementOptional<T>`/`setChildElementOptional<T>` (*Rule 0013.2*); a cross pair (`setX1` ↔ `getX2`) is incorrect. The entry point that builds the class must also call **one base reader/writer helper** for an ancestor, or the inherited level is silently dropped — `readARObject`/`writeARObject` for `ARObject`, `readReferrable`/`writeReferrable`, `readIdentifiable`/`writeIdentifiable` (*Rule 0025*). Rule 0013.1 forbids calling it **twice**; this is the other direction — **zero** calls is just as wrong, and it is the one that passes every test while losing `S`/`T`.
-- **7** — One row per method, source order, all `[x]`, 6-column format below (the last column is the per-row `release`). The rows live in **one contiguous block above `__init__`** — never as comments inside the constructor, where a `[x]`-everywhere file still reads as complete while proving nothing (*Rule 0024*). Writes the `# Spec:` line + method rows **only** — the `# Spec verified:` marker is added in Step 9b, never here. Finish by running `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`; `BLOCK`/`ROWS` must be clean.
+- **6** — After updating parser & writer, the class's round-trip must pass with the XSD
+  validation gates ON (writer `save` and parser `load` validate against the bundled
+  release schema, Rule 0027) — a shape the round-trip accepts but the schema rejects is
+  a defect, never a `validate: False` opt-out.
+  - Reader populates via mutators (`readXxx`→`set/create/addXxx`), writer reads via
+    getters (`writeXxx`→`getXxx`); cover wrapper lists + polymorphic five-place
+    dispatch; **no chained mutator calls**. All types form matched name pairs across
+    layers — model `setX`/`getX`, structure `readX`/`writeX`, element `getX`/`setX`,
+    leaf `getChildElementOptional<T>`/`setChildElementOptional<T>` (*Rule 0013.2*); a
+    cross pair (`setX1` ↔ `getX2`) is incorrect.
+  - The entry point that builds the class must also call **one base reader/writer
+    helper** for an ancestor, or the inherited level is silently dropped —
+    `readARObject`/`writeARObject` for `ARObject`, `readReferrable`/`writeReferrable`,
+    `readIdentifiable`/`writeIdentifiable` (*Rule 0025*). Rule 0013.1 forbids calling it
+    **twice**; this is the other direction — **zero** calls is just as wrong, and it is
+    the one that passes every test while losing `S`/`T`.
+- **7** — One row per method, source order, all `[x]`, 6-column format below (the last
+  column is the per-row `release`). The rows live in **one contiguous block above
+  `__init__`** — never as comments inside the constructor, where a `[x]`-everywhere file
+  still reads as complete while proving nothing (*Rule 0024*).
+  - Write the `# Spec:` line + method rows **only** — the `# Spec verified:` marker is
+    added in Step 9b, never here. Finish by running
+    `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`;
+    `BLOCK`/`ROWS` must be clean.
 - **8** — Record deviations; the `# Spec verified:` marker (added in 9b) is **withheld** while any placeholder/deviation remains; report the Step-3 referenced classes here.
 - **9** — **(9a automated)** `pytest` + `flake8` + `ruff check` + `black-check` + the member-annotation gate test (`uv run pytest tests/test_armodel/models/test_member_annotations.py`, *0022*) + the set-based script + `audit_class.py <ClassName>` (*0024–0026*) + a lossless integration round-trip (`npm run flake8` / `ruff-check` / `black-check` are the cross-platform forms). **Stop on any failure.**
   **(9b confirm — gate)** then present the **complete pre-stamp** rule-compliance checklist covering every check automation is blind to:
@@ -279,101 +339,11 @@ as each step finishes (*Rule 0018*).
 
 ## The 6-column checklist (Rule 0002)
 
-```
-# ClassName method parity checklist:
-# Spec: AUTOSAR_<Platform>_TPS_<Template>.pdf, Table X.Y, p.NN
-# Spec verified: <RELEASE>
-# Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-# [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-# [x] createFoo    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-# [x] getFoos      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-# [x] setBar       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-# [x] getBar       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-```
-
-The `release` column records the AUTOSAR release whose spec table supplied that row's
-text — `R23-11`, or `R4.3.1` for a fallback class:
-
-```
-# CanTpChannelModeType method parity checklist:
-# Spec: AUTOSAR_TPS_SystemTemplate.pdf (R4.3.1), Table 6.200, p.389
-# Spec verified: R4.3.1
-# Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-# [x] __init__            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1
-# [x] setAddressingFormat [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
-# [x] getAddressingFormat [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
-```
-
-Checklists stamped before the `release` column existed gain it on their next
-sync/drift pass (Rule 0012.3).
-
-**Combine case — legacy attribute from an older corpus (Rule 0019).** If the class
-**has** a target-release table but an individual attribute is absent from it while
-documented in an older verified corpus (e.g. R4.3.1), do **not** switch the class and
-do **not** remove the attribute: merge it as an optional legacy member (full
-reader/writer coverage, docstrings verbatim from the older table) with **one `# Spec:`
-line per corpus** in the unified format `# Spec: <RELEASE>/<pdf name>, Table N.M, pages
-(RELEASE)`, mixed per-row `release` values, and an accepted
-`legacy (<OLDER> Table N.M, pp.X-Y); removed in <TARGET>` deviation row — subject to
-explicit user confirmation at 9b. Never edit integration fixtures to force either
-outcome:
-
-```
-# ReferenceBase method parity checklist:
-# Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.14, p.72 (R23-11)
-# Spec: R4.3.1/AUTOSAR_TPS_GenericStructureTemplate.pdf, Table 4.5, pp.54-55 (R4.3.1)
-# Spec verified: R23-11
-# Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-# [x] getIsGlobal           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
-# [x] setIsGlobal           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
-# ...all other rows carry release R23-11...
-```
-
-**XSD-only class (no PDF/markdown table) — `# XSD verified:` variant.** Use
-`# XSD verified: <xsd-file>` (e.g. `# XSD verified: AUTOSAR_00052.xsd`) **instead of**
-`# Spec verified: <RELEASE>`. "No PDF/markdown table" means no `Class`/`Enumeration`
-table in the synced release's corpus (`autosar/R23-11` `CP_TPS`/`FO_TPS`, or
-`autosar/R4.3.1` — checked only after the R23-11 lookup fails, Rule 0016.3) — an
-Adaptive-Platform class whose upstream document is outside the corpus (e.g.
-`CAN-XL-PROPS`, upstream `AUTOSAR_AP_TPS_SystemDesign`) counts as XSD-only; name the
-upstream document in the `# Spec:` line when known (omit it for e.g. a concrete
-`<name>InstanceRef` backed only by an XSD group). In place of a PDF page (`p.NN`),
-cite the class's **XSD line number** — the `<xsd:complexType … name="…">` line (or
-the `<xsd:group …>` line for a group-only class), found with
-`grep -n 'name="<CLASS-NAME>"' autosar/<release>/xsd/<xsd-file>` (e.g.
-`autosar/R23-11/xsd/AUTOSAR_00052.xsd`). Apply it only
-when there is no PDF/markdown table for the class; cross-check every attribute against
-the XSD first, and withhold the marker if any deviation remains (Rule 0001.9):
-
-```
-# ClassName method parity checklist:
-# Spec: AUTOSAR_AP_TPS_SystemDesign (AdaptivePlatform), class CAN-XL-PROPS, AUTOSAR_00052.xsd line 16295 (XSD-only; no own table in repo corpus)
-# XSD verified: AUTOSAR_00052.xsd
-# Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-# [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-# [x] setFoo       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-# [x] getFoo       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-```
-
-The `release` column carries the release of the XSD used (`AUTOSAR_00052.xsd` →
-`R23-11`, `AUTOSAR_00044.xsd` → `R4.3.1`).
-
-**Citation source:** the `# Spec:` table name, `Table N.M` id, and `Note` text come from
-the **markdown** (`autosar/R23-11/markdown/AUTOSAR_*_TPS_*.md` — covers `CP_TPS` and `FO_TPS`;
-a class with no R23-11 table cites the R4.3.1 fallback corpus `autosar/R4.3.1/markdown/...`,
-Rule 0016.3);
-only the `p.NN` **page** is read from the **PDF** (`autosar/R23-11/pdf/...` — look it up with
-`pdf_page.py <ClassName>`) — the markdown carries no page numbers. In the `# Spec:` line,
-`<Platform>` is `CP` (Classic) or `FO` (Foundation), taken from the spec markdown filename
-(R4.3.1 filenames carry no platform segment — `AUTOSAR_TPS_<Template>.pdf`). The
-`<RELEASE>` in the marker and every row's `release` column record the corpus the text
-was actually read from — `R23-11` or `R4.3.1`, never mixed up.
-
-`reader [x]` on the **mutator** row (reader's `readXxx` calls `setXxx`/`createXxx`/
-`addXxx`); `writer [x]` on the **getter** row (writer's `writeXxx` calls `getXxx`);
-`[—]` for no-XML members (`__init__`, `atpDerived`, convenience properties). An `AREnum`
-class has `# (no methods)` and reader/writer coverage is the enum value form. Full
-detail: *Rule 0002*.
+Every method gets one row in the 6-column form (`impl / docstring / test / reader /
+writer / release`); the `release` column records the corpus the row's text came from.
+See [checklist-examples.md](checklist-examples.md) for the standard, R4.3.1-fallback,
+legacy-combine, and XSD-only stamped examples, the citation-source rules, and the
+mutator/getter row convention. Full detail: *Rule 0002*.
 
 ## Common Mistakes / Red Flags — STOP
 
@@ -531,7 +501,8 @@ detail: *Rule 0002*.
 
 ## References
 
-- **Rules (self-contained):** `rules.md` in this skill folder — *Rule 0001*–*Rule 0026*.
+- **Rules (self-contained):** `rules.md` in this skill folder — *Rule 0001*–*Rule 0029*.
+- **Checklist examples:** `checklist-examples.md` in this skill folder.
 - Coding standards: `docs/development/coding_rules.md`.
 - Spec markdown (primary — source of all text: `Note`, `Table N.M` id, table name): `autosar/R23-11/markdown/AUTOSAR_*_TPS_*.md` (`CP_TPS` + `FO_TPS`); R4.3.1 corpus: `autosar/R4.3.1/markdown/` (pre-split naming — no platform prefix; `TPS`/`RS`/`TR`).
 - Spec PDFs (opened only for the `p.NN` page number): `autosar/R23-11/pdf/AUTOSAR_*_TPS_*.pdf`; R4.3.1: `autosar/R4.3.1/pdf/`.

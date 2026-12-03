@@ -187,11 +187,15 @@ all agree; Rule 0001.3). Do not stop at the field default:
 
 ### 1.5 Naming
 
-- Kind suffix: `ref` → `Ref`/`Refs`, `tref` → `TRef`, `iref` → `IRef`/`IRefs`. An `iref`
-  attribute's element type is a concrete `<name>InstanceRef` class; the list annotation
-  is that class, **not** `RefType`. Within a `<name>InstanceRef` class, the inner
+- Kind suffix: `ref` → `Ref`/`Refs`, `tref` → `TRef`/`TRefs`, `iref` → `IRef`/`IRefs`.
+  Each Kind also fixes the element type: `ref` → `RefType`, `tref` → `TRefType`
+  (`Optional[TRefType]` for a single value, `List[TRefType]` for a many — **never**
+  `RefType`), and `iref` → a concrete `<name>InstanceRef` class (the list annotation is
+  that class, **not** `RefType`). Within a `<name>InstanceRef` class, the inner
   attributes are ordinary Kind `ref` rows → `Optional[RefType]` with the plain `Ref`
-  suffix appended to the full camelCase name.
+  suffix appended to the full camelCase name. `audit_class.py`'s `TREF` check fails a
+  `…TRef`/`…TRefs` member or accessor typed `RefType` (or any other element type) and
+  warns when the `Optional`/`List` container does not match the suffix.
 - The field **base name** comes **verbatim** from the spec `Attribute` column; the Kind
   suffix is appended to that exact base. An already-plural base keeps its plural form
   (`measurableSystemConstantValues` → `…ValuesRefs`). A name mismatch is fixed by
@@ -1928,7 +1932,8 @@ migrate them onto `AtpMixedString`; that is a separate project (Phase 2).
 Every `self.<member>` assignment that **creates** a member — in `__init__` and in
 `clear()`-style reset methods that (re)create the member set — must be a **PEP 526
 annotated assignment** carrying the member's quota shape, per Rule 0003: `Optional[T]`
-(single-valued — `0..1` and `1`), `List[T]` (`0..*`). The annotation type
+for **every** single-valued member — both `0..1` **and `1`** (a `Mult.` of `1` is
+`Optional[T]`, never bare `T`) — and `List[T]` for `0..*`. The annotation type
 must equal the getter return type. This is the mechanical, repo-wide form of Rule 0003's
 "`__init__` fields annotated" bullet; it exists because the 2026-10-01 AST survey found
 20 untyped member assignments (4 classes) hiding behind getter/setter-only coverage.
