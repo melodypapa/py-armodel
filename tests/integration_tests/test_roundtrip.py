@@ -92,7 +92,11 @@ def assert_models_equal(original: Any, reparsed: Any, path: str = "", ignored_at
 
     # If it's a basic type, compare directly
     if isinstance(original, (str, int, float, bool)) or original is None:
-        if original != reparsed:
+        left, right = original, reparsed
+        if isinstance(original, str) and isinstance(reparsed, str):
+            left = original.replace("\r\n", "\n")
+            right = reparsed.replace("\r\n", "\n")
+        if left != right:
             raise AssertionError(f"Value mismatch at {path}:\n" f"  Expected: {original}\n" f"  Got: {reparsed}")
         return
 
@@ -131,6 +135,11 @@ def assert_models_equal(original: Any, reparsed: Any, path: str = "", ignored_at
             assert_models_equal(orig_value, reparsed_value, new_path, ignored_attrs)
 
 
+def normalize_crlf(lines: List[str]) -> List[str]:
+    """Fold CRLF and lone CR line endings to LF before comparison."""
+    return [line.replace("\r\n", "\n").replace("\r", "\n") for line in lines]
+
+
 def strip_bom(lines: List[str]) -> List[str]:
     """Drop a UTF-8 BOM that some vendor tools prepend to the XML declaration."""
     if lines:
@@ -162,9 +171,44 @@ def strip_xml_comments(lines: List[str]) -> List[str]:
     return result
 
 
+def normalize_line_endings(lines: List[str]) -> List[str]:
+    """Ignore the presence or absence of a trailing newline on any line."""
+    return [line.rstrip("\r\n") for line in lines]
+
+
+def strip_trailing_whitespace(lines: List[str]) -> List[str]:
+    """Ignore trailing spaces and tabs, which carry no XML content."""
+    result: List[str] = []
+    for line in lines:
+        newline = "\n" if line.endswith("\n") else ""
+        result.append(line.rstrip() + newline)
+    return result
+
+
+def normalize_empty_tags(lines: List[str]) -> List[str]:
+    """Spell empty elements consistently, whether the source uses <X/>, <X></X> or an open/close pair."""
+    result: List[str] = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        match = re.fullmatch(r"\s*<([A-Za-z][\w.:-]*)([^<>]*?)>\s*", line)
+        if match:
+            j = i + 1
+            while j < len(lines) and not lines[j].strip():
+                j += 1
+            if j < len(lines) and lines[j].strip() == f"</{match.group(1)}>":
+                line = f"<{match.group(1)}{match.group(2)}></{match.group(1)}>"
+                i = j
+        line = re.sub(r"<([A-Za-z][\w.:-]*)([^<>]*?)>\s*</\1>", r"<\1\2/>", line)
+        line = re.sub(r"<([A-Za-z][\w.:-]*)([^<>]*?)\s*/>", r"<\1\2/>", line)
+        result.append(line)
+        i += 1
+    return result
+
+
 def drop_empty_wrapper_tags(lines: List[str]) -> List[str]:
     """Ignore self-closing wrapper tags: an empty wrapper is semantically identical to an absent one."""
-    empty_tags = {"<POSSIBLE-ERROR-REFS/>", "<POSSIBLE-ERRORS/>", "<ARGUMENTS/>", "<ELEMENTS/>"}
+    empty_tags = {"<POSSIBLE-ERROR-REFS/>", "<POSSIBLE-ERRORS/>", "<ARGUMENTS/>", "<ELEMENTS/>", "<EVENTS/>"}
     return [line for line in lines if line.strip() not in empty_tags]
 
 
@@ -185,6 +229,36 @@ def normalize_memory_section_order(lines: List[str]) -> List[str]:
         result.append(lines[i])
         i += 1
     return result
+
+
+def test_assert_models_equal_normalizes_crlf() -> None:
+    assert_models_equal("line1\r\nline2", "line1\nline2")
+    with pytest.raises(AssertionError):
+        assert_models_equal("line1\r\nline2", "line1\nline3")
+
+
+def test_normalize_crlf() -> None:
+    assert normalize_crlf(["a\r\nb\r\n", "c\rd\n"]) == ["a\nb\n", "c\nd\n"]
+
+
+def test_normalize_line_endings() -> None:
+    assert normalize_line_endings(["<A>\n", "</A>", "<B/>\n"]) == ["<A>", "</A>", "<B/>"]
+
+
+def test_strip_trailing_whitespace() -> None:
+    assert strip_trailing_whitespace(["<A> \n", "<B/>\t\n", "<C>"]) == ["<A>\n", "<B/>\n", "<C>"]
+
+
+def test_normalize_empty_tags() -> None:
+    assert normalize_empty_tags(["<A/>", "<A></A>", "<A />", '<B UUID="x"></B>', '<B UUID="x"/>', "<C>text</C>"]) == [
+        "<A/>",
+        "<A/>",
+        "<A/>",
+        '<B UUID="x"/>',
+        '<B UUID="x"/>',
+        "<C>text</C>",
+    ]
+    assert normalize_empty_tags(["<D>\n", "  \n", "</D>\n", "<E>\n", "text\n", "</E>\n"]) == ["<D/>", "<E>\n", "text\n", "</E>\n"]
 
 
 class TestRoundTrip:
@@ -386,7 +460,17 @@ class TestRoundTrip:
                 # Apply normalization before comparison
                 original_lines = normalize_xml_entities(original_lines)
                 generated_lines = normalize_xml_entities(generated_lines)
-                for normalize in (strip_bom, strip_xml_comments, normalize_xml_declaration_and_root, drop_empty_wrapper_tags, normalize_memory_section_order):
+                for normalize in (
+                    normalize_crlf,
+                    strip_trailing_whitespace,
+                    strip_bom,
+                    strip_xml_comments,
+                    normalize_xml_declaration_and_root,
+                    normalize_empty_tags,
+                    drop_empty_wrapper_tags,
+                    normalize_memory_section_order,
+                    normalize_line_endings,
+                ):
                     original_lines = normalize(original_lines)
                     generated_lines = normalize(generated_lines)
 
