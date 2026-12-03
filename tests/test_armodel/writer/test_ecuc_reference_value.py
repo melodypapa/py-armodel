@@ -62,7 +62,7 @@ class TestEcucReferenceValueReadWrite:
         parent = ET.Element("PARENT")
         writer.writeEcucReferenceValue(parent, ref_value)
         element = parent.find("ECUC-REFERENCE-VALUE")
-        assert [child.tag for child in element] == ["DEFINITION-REF", "INDEX", "ANNOTATIONS", "IS-AUTO-VALUE", "VALUE-REF"]
+        assert [child.tag for child in element] == ["INDEX", "DEFINITION-REF", "ANNOTATIONS", "IS-AUTO-VALUE", "VALUE-REF"]
         value_ref = element.find("VALUE-REF")
         assert value_ref.text == "/ECUC/myOs/myOsScheduleTable1"
         assert value_ref.attrib["DEST"] == "ECUC-CONTAINER-VALUE"

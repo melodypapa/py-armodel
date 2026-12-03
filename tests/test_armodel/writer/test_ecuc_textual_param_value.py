@@ -66,7 +66,7 @@ def _ns_wrap(parent):
 
 class TestEcucTextualParamValueReadWrite:
     def test_full_content_round_trip(self, writer, parser):
-        """DEFINITION-REF, INDEX, ANNOTATION, IS-AUTO-VALUE and the VerbatimString VALUE survive a write/read cycle."""
+        """INDEX, DEFINITION-REF, ANNOTATION, IS-AUTO-VALUE and the VerbatimString VALUE survive a write/read cycle."""
         param_value = EcucTextualParamValue()
         param_value.setDefinitionRef(RefType().setValue("/EcucDefs/Rte/RteGeneration/RteGenerationMode").setDest("ECUC-ENUMERATION-PARAM-DEF"))
         param_value.setIndex(_make_index(1))

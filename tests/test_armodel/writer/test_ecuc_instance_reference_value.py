@@ -67,7 +67,7 @@ class TestEcucInstanceReferenceValueReadWrite:
         parent = ET.Element("PARENT")
         writer.writeEcucInstanceReferenceValue(parent, ref_value)
         element = parent.find("ECUC-INSTANCE-REFERENCE-VALUE")
-        assert [child.tag for child in element] == ["DEFINITION-REF", "INDEX", "ANNOTATIONS", "IS-AUTO-VALUE", "VALUE-IREF"]
+        assert [child.tag for child in element] == ["INDEX", "DEFINITION-REF", "ANNOTATIONS", "IS-AUTO-VALUE", "VALUE-IREF"]
         value_iref = element.find("VALUE-IREF")
         assert [child.tag for child in value_iref] == ["CONTEXT-ELEMENT-REF", "TARGET-REF"]
         assert "<VARIATION-POINT" not in ET.tostring(parent).decode("utf-8")

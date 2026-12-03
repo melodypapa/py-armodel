@@ -67,7 +67,7 @@ def _ns_wrap(parent):
 
 class TestEcucNumericalParamValueReadWrite:
     def test_full_content_round_trip(self, writer, parser):
-        """DEFINITION-REF, INDEX, ANNOTATION, IS-AUTO-VALUE and the Numerical VALUE survive a write/read cycle."""
+        """INDEX, DEFINITION-REF, ANNOTATION, IS-AUTO-VALUE and the Numerical VALUE survive a write/read cycle."""
         param_value = EcucNumericalParamValue()
         param_value.setDefinitionRef(RefType().setValue("/EcucDefs/Rte/RteGeneration/RteDevErrorDetect").setDest("ECUC-BOOLEAN-PARAM-DEF"))
         param_value.setIndex(_make_index(3))

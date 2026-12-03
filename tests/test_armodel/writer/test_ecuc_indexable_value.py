@@ -91,7 +91,7 @@ class TestEcucIndexableValueReadWrite:
         inner = ET.tostring(parent).decode("utf-8")
         assert "<ECUC-CONTAINER-VALUE>" in inner
         assert "<INDEX>7</INDEX>" in inner
-        assert inner.index("<DEFINITION-REF") < inner.index("<INDEX>")
+        assert inner.index("<INDEX>") < inner.index("<DEFINITION-REF")
 
         reloaded = EcucContainerValue(None, "cv")
         parser.readEcucContainerValue(_ns_wrap(parent)[0], reloaded)

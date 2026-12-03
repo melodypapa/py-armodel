@@ -66,7 +66,7 @@ def _ns_wrap(parent):
 
 class TestEcucParameterValueReadWrite:
     def test_full_content_round_trip(self, writer, parser):
-        """DEFINITION-REF, INDEX, ANNOTATION and IS-AUTO-VALUE survive a write/read cycle in XSD order."""
+        """INDEX, DEFINITION-REF, ANNOTATION and IS-AUTO-VALUE survive a write/read cycle in XSD order."""
         param_value = EcucNumericalParamValue()
         param_value.setDefinitionRef(RefType().setValue("/EcucDefs/Os/OsOS/OsParam").setDest("ECUC-NUMERICAL-PARAM-VALUE"))
         param_value.setIndex(_make_index(2))
@@ -78,7 +78,7 @@ class TestEcucParameterValueReadWrite:
         writer.writeEcucNumericalParamValue(parent, param_value)
         inner = ET.tostring(parent).decode("utf-8")
         assert "<ECUC-NUMERICAL-PARAM-VALUE>" in inner
-        assert inner.index("<DEFINITION-REF") < inner.index("<INDEX>") < inner.index("<ANNOTATION") < inner.index("<IS-AUTO-VALUE>")
+        assert inner.index("<INDEX>") < inner.index("<DEFINITION-REF") < inner.index("<ANNOTATION") < inner.index("<IS-AUTO-VALUE>")
         assert "<VARIATION-POINT" not in inner
 
         reloaded = EcucNumericalParamValue()

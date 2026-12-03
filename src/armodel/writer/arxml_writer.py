@@ -3343,11 +3343,11 @@ class ARXMLWriter(AbstractARXMLWriter):
         uuid_value = identifiable.getUuid()
         if uuid_value is not None:
             element.attrib["UUID"] = uuid_value.getValue()
-        self.setAnnotations(element, identifiable.getAnnotations())
         self.setMultiLanguageOverviewParagraph(element, "DESC", identifiable.getDesc())
         self.setChildElementOptionalCategoryString(element, "CATEGORY", identifiable.getCategory())
-        self.writeDocumentationBlock(element, "INTRODUCTION", identifiable.getIntroduction())
         self.setAdminData(element, identifiable.getAdminData())
+        self.writeDocumentationBlock(element, "INTRODUCTION", identifiable.getIntroduction())
+        self.setAnnotations(element, identifiable.getAnnotations())
         if write_variation_point and isinstance(identifiable, VariationPointCapable):
             self.writeVariationPoint(element, identifiable.getVariationPoint())
 
@@ -10037,19 +10037,20 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("writeBswModuleDescription %s" % desc.getShortName())
         child_element = ET.SubElement(element, "BSW-MODULE-DESCRIPTION")
         self.writeIdentifiable(child_element, desc)
+        self.writeBswModuleDescriptionExpectedEntryRefs(child_element, desc)
         self.setChildElementOptionalNumericalValue(child_element, "MODULE-ID", desc.getModuleId())
+        self.writeBswModuleDescriptionBswModuleDocumentation(child_element, desc)
         self.writeBswModuleDescriptionImplementedEntryRefs(child_element, desc)
+        self.writeBswModuleDescriptionBswModuleDependencies(child_element, desc)
         self.writeBswModuleDescriptionProvidedModeGroups(child_element, desc)
         self.writeBswModuleDescriptionRequiredModeGroups(child_element, desc)
+        self.writeBswModuleDescriptionReleasedTriggers(child_element, desc)
+        self.writeBswModuleDescriptionRequiredTriggers(child_element, desc)
         self.writeBswModuleDescriptionProvidedClientServerEntries(child_element, desc)
         self.writeBswModuleDescriptionRequiredClientServerEntries(child_element, desc)
         self.writeBswModuleDescriptionProvidedDatas(child_element, desc)
         self.writeBswModuleDescriptionRequiredDatas(child_element, desc)
         self.writeBswModuleDescriptionInternalBehaviors(child_element, desc)
-        self.writeBswModuleDescriptionReleasedTriggers(child_element, desc)
-        self.writeBswModuleDescriptionExpectedEntryRefs(child_element, desc)
-        self.writeBswModuleDescriptionBswModuleDependencies(child_element, desc)
-        self.writeBswModuleDescriptionBswModuleDocumentation(child_element, desc)
 
     def writeBswModuleDescriptionExpectedEntryRefs(self, element: ET.Element, desc: BswModuleDescription):
         refs = desc.getExpectedEntryRefs()
@@ -17800,8 +17801,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalPositiveInteger(element, "INDEX", value.getIndex())
 
     def writeEcucParameterValue(self, element: ET.Element, param_value: EcucParameterValue):
-        self.setChildElementOptionalRefType(element, "DEFINITION-REF", param_value.getDefinitionRef())
         self.writeEcucIndexableValue(element, param_value)
+        self.setChildElementOptionalRefType(element, "DEFINITION-REF", param_value.getDefinitionRef())
         self.setAnnotations(element, param_value.getAnnotations())
         self.setChildElementOptionalBooleanValue(element, "IS-AUTO-VALUE", param_value.getIsAutoValue())
 
@@ -17835,8 +17836,8 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.notImplemented("Unsupported EcucParameterValue <%s>" % type(param_value))
 
     def writeEcucAbstractReferenceValue(self, element: ET.Element, value: EcucAbstractReferenceValue):
-        self.setChildElementOptionalRefType(element, "DEFINITION-REF", value.getDefinitionRef())
         self.writeEcucIndexableValue(element, value)
+        self.setChildElementOptionalRefType(element, "DEFINITION-REF", value.getDefinitionRef())
         self.setAnnotations(element, value.getAnnotations())
         self.setChildElementOptionalBooleanValue(element, "IS-AUTO-VALUE", value.getIsAutoValue())
 
@@ -17886,8 +17887,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("EcucContainerValue %s" % container_value.getShortName())
         child_element = ET.SubElement(element, "ECUC-CONTAINER-VALUE")
         self.writeIdentifiable(child_element, container_value)
-        self.setChildElementOptionalRefType(child_element, "DEFINITION-REF", container_value.getDefinitionRef())
         self.writeEcucIndexableValue(child_element, container_value)
+        self.setChildElementOptionalRefType(child_element, "DEFINITION-REF", container_value.getDefinitionRef())
         self.writeEcucContainerValueParameterValues(child_element, container_value)
         self.writeEcucContainerValueReferenceValues(child_element, container_value)
         self.writeEcucContainerValueSubContainers(child_element, container_value)
