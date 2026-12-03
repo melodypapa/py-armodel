@@ -139,7 +139,7 @@ class TestVariationPointCapableARObjectReaders:
 
         parser.readSwcInternalBehaviorInstantiationDataDefProps(element, behavior)
 
-        _assert_variation_point(behavior.getInstantiationDataDefPropss()[0])
+        _assert_variation_point(behavior.getInstantiationDataDefProps()[0])
 
     def test_instantiation_data_def_props_in_nv_block_descriptor(self, parser):
         inner = "<INSTANTIATION-DATA-DEF-PROPSS><INSTANTIATION-DATA-DEF-PROPS>" + VP_SNIPPET + "</INSTANTIATION-DATA-DEF-PROPS></INSTANTIATION-DATA-DEF-PROPSS>"
@@ -148,7 +148,7 @@ class TestVariationPointCapableARObjectReaders:
 
         parser.readNvBlockDescriptor(element, descriptor)
 
-        _assert_variation_point(descriptor.getInstantiationDataDefPropss()[0])
+        _assert_variation_point(descriptor.getInstantiationDataDefProps()[0])
 
     def test_value_specification_family(self, parser):
         element = _snip(VP_SNIPPET, root_tag="APPLICATION-VALUE-SPECIFICATION")

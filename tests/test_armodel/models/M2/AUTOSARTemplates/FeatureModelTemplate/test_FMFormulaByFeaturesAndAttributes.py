@@ -34,8 +34,8 @@ class TestFMFormulaByFeaturesAndAttributes:
         assert obj.getAttributeRef() is None
         assert obj.getFeatureRef() is None
         assert obj.getMixedString() is None
-        assert obj.getAtpReferences() == []
-        assert obj.getAtpStringReferences() == []
+        assert obj.getAtpReferenceRefs() == []
+        assert obj.getAtpStringReferenceRefs() == []
 
     def test_get_set_attribute_ref(self):
         obj = FMConditionByFeaturesAndAttributes()

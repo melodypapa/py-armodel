@@ -34,8 +34,8 @@ class TestReadFMConditionByFeaturesAndAttributes:
 
         assert isinstance(formula, FMConditionByFeaturesAndAttributes)
         assert formula.getMixedString() == "feature_a and not feature_b"
-        assert formula.getAtpReferences() == []
-        assert formula.getAtpStringReferences() == []
+        assert formula.getAtpReferenceRefs() == []
+        assert formula.getAtpStringReferenceRefs() == []
 
     def test_read_empty_element_leaves_text_none(self):
         xml = "<FM-COND xmlns='%s'/>" % NS
@@ -67,4 +67,4 @@ class TestReadFMConditionByFeaturesAndAttributes:
 
         assert formula.getMixedString() == "feature_a"
         assert formula.getFeatureRef().getValue() == "/FMFeatureModels/Model/FeatureA"
-        assert formula.getAtpReferences() == []
+        assert formula.getAtpReferenceRefs() == []

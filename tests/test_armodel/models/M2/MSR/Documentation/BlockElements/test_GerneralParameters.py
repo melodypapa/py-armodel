@@ -32,7 +32,7 @@ class TestPrms:
     def test_initialization(self):
         prms = Prms()
         assert prms.label is None
-        assert prms.prm == []
+        assert prms.prms == []
 
     def test_set_get_label(self):
         prms = Prms()

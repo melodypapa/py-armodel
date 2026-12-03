@@ -539,7 +539,7 @@ class Prms(Paginateable):
         self.label: Optional[MultilanguageLongName] = None
 
         # This represents one particular parameter in the table.
-        self.prm: List[GeneralParameter] = []
+        self.prms: List[GeneralParameter] = []
 
     def setLabel(self, value: Optional[MultilanguageLongName]) -> Prms:
         """
@@ -573,11 +573,11 @@ class Prms(Paginateable):
         Returns:
             The created particular parameter in the table
         """
-        for prm in self.prm:
+        for prm in self.prms:
             if prm.getShortName() == short_name:
                 return prm
         prm = GeneralParameter(self, short_name)
-        self.prm.append(prm)
+        self.prms.append(prm)
         return prm
 
     def getPrms(self) -> List[GeneralParameter]:
@@ -587,4 +587,4 @@ class Prms(Paginateable):
         Returns:
             The particular parameters in the table
         """
-        return self.prm
+        return self.prms

@@ -137,7 +137,7 @@ class TestWriteModeSwitchEventTriggeredActivity:
         reloaded = NvBlockDescriptor(root2, "OtherName")
         ARXMLParser().readNvBlockDescriptor(reloaded_element, reloaded)
 
-        activities = reloaded.getModeSwitchEventTriggeredActivitys()
+        activities = reloaded.getModeSwitchEventTriggeredActivities()
         assert len(activities) == 1
         assert activities[0].getRole().getValue() == "WriteBlock"
         assert activities[0].getSwcModeSwitchEventRef().getValue() == "/SwcModeSwitchEvent"

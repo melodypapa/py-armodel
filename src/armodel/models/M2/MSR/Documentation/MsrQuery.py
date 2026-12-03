@@ -415,7 +415,7 @@ class MsrQueryResultTopic1(ARObject):
         super().__init__()
 
         # This represents one particular topic in the query result. Tags: xml.roleElement=true xml.roleWrapperElement=false xml.sequenceOffset=20 xml.typeElement=false xml.typeWrapperElement=false
-        self.topic1: List[Topic1] = []
+        self.topic1s: List[Topic1] = []
 
     def createTopic1(self, short_name: str) -> Topic1:
         """
@@ -427,18 +427,18 @@ class MsrQueryResultTopic1(ARObject):
         Returns:
             The created (or existing) Topic1
         """
-        for item in self.topic1:
+        for item in self.topic1s:
             if item.getShortName() == short_name:
                 return item
         item = Topic1(self, short_name)
-        self.topic1.append(item)
+        self.topic1s.append(item)
         return item
 
     def getTopic1s(self) -> List[Topic1]:
         """
         This represents one particular topic in the query result. Tags: xml.roleElement=true xml.roleWrapperElement=false xml.sequenceOffset=20 xml.typeElement=false xml.typeWrapperElement=false
         """
-        return self.topic1
+        return self.topic1s
 
 
 # Runtime cycle-breaker (Rule 0005): Chapters imports this module at its BOTTOM, so the

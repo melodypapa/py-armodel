@@ -91,13 +91,13 @@ class DiagnosticConnection(ARElement):
         self.periodicResponseUudtRefs: List[RefType] = []
 
         # Reference to a physical request message.
-        self.physicalRequestRef: RefType = None
+        self.physicalRequestRef: Optional[RefType] = None
 
         # In the vast majority of cases a response is required. However, there are also cases where providing the response is not possible and/or not allowed.
-        self.responseRef: RefType = None
+        self.responseRef: Optional[RefType] = None
 
         # Reference to a ROE message.
-        self.responseOnEventRef: RefType = None
+        self.responseOnEventRef: Optional[RefType] = None
 
     def getFunctionalRequestRefs(self):
         """
@@ -147,7 +147,7 @@ class DiagnosticConnection(ARElement):
             self.periodicResponseUudtRefs.append(value)
         return self
 
-    def getPhysicalRequestRef(self):
+    def getPhysicalRequestRef(self) -> Optional[RefType]:
         """
         Reference to a physical request message.
 
@@ -156,7 +156,7 @@ class DiagnosticConnection(ARElement):
         """
         return self.physicalRequestRef
 
-    def setPhysicalRequestRef(self, value):
+    def setPhysicalRequestRef(self, value: Optional[RefType]):
         """
         Reference to a physical request message.
         Only sets the value if it is not None.
@@ -171,7 +171,7 @@ class DiagnosticConnection(ARElement):
             self.physicalRequestRef = value
         return self
 
-    def getResponseRef(self):
+    def getResponseRef(self) -> Optional[RefType]:
         """
         In the vast majority of cases a response is required. However, there are also cases where providing the response is not possible and/or not allowed.
 
@@ -180,7 +180,7 @@ class DiagnosticConnection(ARElement):
         """
         return self.responseRef
 
-    def setResponseRef(self, value):
+    def setResponseRef(self, value: Optional[RefType]):
         """
         In the vast majority of cases a response is required. However, there are also cases where providing the response is not possible and/or not allowed.
         Only sets the value if it is not None.
@@ -195,7 +195,7 @@ class DiagnosticConnection(ARElement):
             self.responseRef = value
         return self
 
-    def getResponseOnEventRef(self):
+    def getResponseOnEventRef(self) -> Optional[RefType]:
         """
         Reference to a ROE message.
 
@@ -204,7 +204,7 @@ class DiagnosticConnection(ARElement):
         """
         return self.responseOnEventRef
 
-    def setResponseOnEventRef(self, value):
+    def setResponseOnEventRef(self, value: Optional[RefType]):
         """
         Reference to a ROE message.
         Only sets the value if it is not None.

@@ -352,7 +352,7 @@ class DefItem(MultilanguageReferrable, Paginateable, VariationPointCapable):
         super().__init__(parent, short_name)
 
         # This represents the definition part of the DefItem. Tags: xml.sequenceOffset=20
-        self.def_doc: Optional[DocumentationBlock] = None
+        self.def_: Optional[DocumentationBlock] = None
 
         # This specifies an entry point in an online help system to be linked with the parent class. The syntax shall be defined by the applied help system respectively help system generator. Tags: xml.attribute=true
         self.helpEntry: Optional[String] = None
@@ -361,14 +361,14 @@ class DefItem(MultilanguageReferrable, Paginateable, VariationPointCapable):
         """
         This represents the definition part of the DefItem. Tags: xml.sequenceOffset=20
         """
-        return self.def_doc
+        return self.def_
 
     def setDef(self, value: Optional[DocumentationBlock]) -> DefItem:
         """
         This represents the definition part of the DefItem. Tags: xml.sequenceOffset=20. A None value is a no-op and does not overwrite an existing def.
         """
         if value is not None:
-            self.def_doc = value
+            self.def_ = value
         return self
 
     def getHelpEntry(self) -> Optional[String]:

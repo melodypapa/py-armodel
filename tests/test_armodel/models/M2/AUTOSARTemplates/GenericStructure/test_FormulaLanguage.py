@@ -26,29 +26,29 @@ class TestFormulaExpression:
 
     def test_initialization(self):
         formula = _ConcreteFormulaExpression()
-        assert formula.getAtpReferences() == []
-        assert formula.getAtpStringReferences() == []
+        assert formula.getAtpReferenceRefs() == []
+        assert formula.getAtpStringReferenceRefs() == []
 
     def test_add_atp_reference(self):
         formula = _ConcreteFormulaExpression()
         ref = _RefProbe(None, "ref")
-        assert formula.addAtpReference(ref) is formula
-        assert formula.getAtpReferences() == [ref]
-        formula.addAtpReference(None)
-        assert formula.getAtpReferences() == [ref]
+        assert formula.addAtpReferenceRef(ref) is formula
+        assert formula.getAtpReferenceRefs() == [ref]
+        formula.addAtpReferenceRef(None)
+        assert formula.getAtpReferenceRefs() == [ref]
 
     def test_add_atp_string_reference(self):
         formula = _ConcreteFormulaExpression()
         ref = _RefProbe(None, "ref")
-        assert formula.addAtpStringReference(ref) is formula
-        assert formula.getAtpStringReferences() == [ref]
-        formula.addAtpStringReference(None)
-        assert formula.getAtpStringReferences() == [ref]
+        assert formula.addAtpStringReferenceRef(ref) is formula
+        assert formula.getAtpStringReferenceRefs() == [ref]
+        formula.addAtpStringReferenceRef(None)
+        assert formula.getAtpStringReferenceRefs() == [ref]
 
     def test_multiple_references_appended(self):
         formula = _ConcreteFormulaExpression()
         ref1 = _RefProbe(None, "ref1")
         ref2 = _RefProbe(None, "ref2")
-        formula.addAtpReference(ref1).addAtpStringReference(ref2)
-        assert formula.getAtpReferences() == [ref1]
-        assert formula.getAtpStringReferences() == [ref2]
+        formula.addAtpReferenceRef(ref1).addAtpStringReferenceRef(ref2)
+        assert formula.getAtpReferenceRefs() == [ref1]
+        assert formula.getAtpStringReferenceRefs() == [ref2]

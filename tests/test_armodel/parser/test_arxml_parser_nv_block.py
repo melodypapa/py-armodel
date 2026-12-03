@@ -187,9 +187,9 @@ class TestNvBlockDescriptorHandlers:
         assert len(descriptor.getClientServerPorts()) == 1
         assert len(descriptor.getConstantValueMappingRefs()) == 1
         assert len(descriptor.getDataTypeMappingRefs()) == 1
-        assert len(descriptor.getInstantiationDataDefPropss()) == 1
-        assert len(descriptor.getModeSwitchEventTriggeredActivitys()) == 1
-        activities = descriptor.getModeSwitchEventTriggeredActivitys()
+        assert len(descriptor.getInstantiationDataDefProps()) == 1
+        assert len(descriptor.getModeSwitchEventTriggeredActivities()) == 1
+        activities = descriptor.getModeSwitchEventTriggeredActivities()
         assert activities[0].getRole().getValue() == "WriteBlock"
         assert activities[0].getSwcModeSwitchEventRef() is not None
         assert len(descriptor.getNvBlockDataMappings()) == 1
@@ -217,8 +217,8 @@ class TestNvBlockDescriptorHandlers:
         assert descriptor.getClientServerPorts() == []
         assert descriptor.getConstantValueMappingRefs() == []
         assert descriptor.getDataTypeMappingRefs() == []
-        assert descriptor.getInstantiationDataDefPropss() == []
-        assert descriptor.getModeSwitchEventTriggeredActivitys() == []
+        assert descriptor.getInstantiationDataDefProps() == []
+        assert descriptor.getModeSwitchEventTriggeredActivities() == []
         assert descriptor.getNvBlockDataMappings() == []
         assert descriptor.getNvBlockNeeds() is None
         assert descriptor.getRamBlock() is None

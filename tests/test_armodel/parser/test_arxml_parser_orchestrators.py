@@ -236,7 +236,7 @@ class TestSwcInternalBehaviorOrchestrator:
             root_tag="SWC-INTERNAL-BEHAVIOR",
         )
         parser.readSwcInternalBehavior(element, behavior)
-        props = behavior.getInstantiationDataDefPropss()
+        props = behavior.getInstantiationDataDefProps()
         assert len(props) == 1
         assert props[0].getVariableInstance() is not None
         assert props[0].getVariableInstance().getLocalVariableRef().getValue() == "/var"
@@ -248,7 +248,7 @@ class TestSwcInternalBehaviorOrchestrator:
         behavior = swc.createSwcInternalBehavior("bh")
         element = _snip("<SHORT-NAME>bh</SHORT-NAME>", root_tag="SWC-INTERNAL-BEHAVIOR")
         parser.readSwcInternalBehavior(element, behavior)
-        assert behavior.getInstantiationDataDefPropss() == []
+        assert behavior.getInstantiationDataDefProps() == []
 
     def test_readSwcInternalBehavior_with_explicit_inter_runnable_variables(self, parser):
         from armodel.models import ApplicationSwComponentType

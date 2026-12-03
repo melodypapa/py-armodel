@@ -154,7 +154,7 @@ class TestMsrQueryResultTopic1:
     def test_msr_query_result_topic1_initialization(self):
         """Test that an MsrQueryResultTopic1 object can be initialized with default values."""
         result = MsrQueryResultTopic1()
-        assert result.topic1 == []
+        assert result.topic1s == []
 
     def test_msr_query_result_topic1_add_methods(self):
         """Test creating topics with insertion order and reuse."""

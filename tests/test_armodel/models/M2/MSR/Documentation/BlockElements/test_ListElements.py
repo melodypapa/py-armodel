@@ -697,7 +697,7 @@ class TestDefItem:
         """Test that a DefItem object can be initialized with default values."""
         def_list = DefList()
         def_item = DefItem(def_list, "DefItem1")
-        assert def_item.def_doc is None
+        assert def_item.def_ is None
         assert def_item.helpEntry is None
         assert def_item.getShortName() == "DefItem1"
 
@@ -761,7 +761,7 @@ class TestDefItem:
 
         base_fields = set(vars(_ConcreteBaseTrio(DefList(), "BaseTrio")).keys())
         own_fields = [key for key in vars(DefItem(DefList(), "DefItem1")).keys() if key not in base_fields]
-        assert own_fields == ["def_doc", "helpEntry"]
+        assert own_fields == ["def_", "helpEntry"]
 
     def test_def_item_accessor_order(self):
         """Accessor pairs in spec row order (def, helpEntry), each single-valued pair getter-first (Rule 0001.11)."""

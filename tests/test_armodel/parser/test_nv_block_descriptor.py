@@ -89,8 +89,8 @@ class TestReadNvBlockDescriptor:
         assert descriptor.getClientServerPorts() == []
         assert descriptor.getConstantValueMappingRefs() == []
         assert descriptor.getDataTypeMappingRefs() == []
-        assert descriptor.getInstantiationDataDefPropss() == []
-        assert descriptor.getModeSwitchEventTriggeredActivitys() == []
+        assert descriptor.getInstantiationDataDefProps() == []
+        assert descriptor.getModeSwitchEventTriggeredActivities() == []
         assert descriptor.getNvBlockDataMappings() == []
         assert descriptor.getNvBlockNeeds() is None
         assert descriptor.getRamBlock() is None

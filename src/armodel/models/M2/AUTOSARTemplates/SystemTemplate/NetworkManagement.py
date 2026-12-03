@@ -1448,6 +1448,7 @@ class NmCluster(Identifiable, VariationPointCapable, ABC):
     # [x] setNmChannelSleepMaster     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createCanNmNode             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createUdpNmNode             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createFlexrayNmNode         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createJ1939NmNode           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getCanNmNodes               [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] getUdpNmNodes               [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -1465,8 +1466,8 @@ class NmCluster(Identifiable, VariationPointCapable, ABC):
     # [x] setNmSynchronizingNetwork   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getPncClusterVectorLength   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setPncClusterVectorLength   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getNmChannelId              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11 (legacy: removed, XSD-only; see deviation note)
-    # [x] setNmChannelId              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11 (legacy: removed, XSD-only; see deviation note)
+    # [x] getNmChannelId              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setNmChannelId              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 
     def __init__(self, parent: ARObject, short_name: str):
         if type(self) is NmCluster:
@@ -1571,6 +1572,9 @@ class NmCluster(Identifiable, VariationPointCapable, ABC):
         return [node for node in self.nmNodes if isinstance(node, J1939NmNode)]
 
     def getNmNodes(self) -> List[NmNode]:
+        """
+        Collection of NmNodes of the NmCluster. atpVariation: Derived, because NmNode can be variable. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=nmNode.shortName, nmNode.variationPoint.shortLabel vh.latestBindingTime=postBuild
+        """
         return self.nmNodes
 
     def getNmNodeDetectionEnabled(self) -> Optional[Boolean]:

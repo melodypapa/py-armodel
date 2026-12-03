@@ -104,7 +104,7 @@ class TestReadNvBlockDescriptorActivityDispatch:
 
         parser.readNvBlockDescriptor(element, descriptor)
 
-        activities = descriptor.getModeSwitchEventTriggeredActivitys()
+        activities = descriptor.getModeSwitchEventTriggeredActivities()
         assert len(activities) == 1
         assert isinstance(activities[0], ModeSwitchEventTriggeredActivity)
         assert activities[0].getRole().getValue() == "WriteBlock"
@@ -119,4 +119,4 @@ class TestReadNvBlockDescriptorActivityDispatch:
 
         parser.readNvBlockDescriptor(element, descriptor)
 
-        assert descriptor.getModeSwitchEventTriggeredActivitys() == []
+        assert descriptor.getModeSwitchEventTriggeredActivities() == []

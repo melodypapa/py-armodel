@@ -1,5 +1,5 @@
 from abc import ABC
-from typing import List, Optional, cast
+from typing import List, Optional
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.FormulaLanguage import FormulaExpression
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
@@ -36,11 +36,11 @@ class PostBuildVariantCriterion(ARElement):
         # The compuMethod specifies the possible values for the variant criterion serving as an enumerator.
         self.compuMethodRef: Optional[RefType] = None
 
-    def getCompuMethodRef(self) -> RefType:
+    def getCompuMethodRef(self) -> Optional[RefType]:
         """The compuMethod specifies the possible values for the variant criterion serving as an enumerator."""
-        return cast(RefType, self.compuMethodRef)
+        return self.compuMethodRef
 
-    def setCompuMethodRef(self, value: RefType) -> "PostBuildVariantCriterion":
+    def setCompuMethodRef(self, value: Optional[RefType]) -> "PostBuildVariantCriterion":
         """The compuMethod specifies the possible values for the variant criterion serving as an enumerator. A None value is a no-op and does not overwrite an existing compuMethodRef."""
         if value is not None:
             self.compuMethodRef = value
@@ -74,7 +74,7 @@ class PostBuildVariantCriterionValue(ARObject):
         self.value: Optional[Integer] = None
 
         # This association selects the variant criterion whose value is specified.
-        self.variantCriterionRef: RefType = None
+        self.variantCriterionRef: Optional[RefType] = None
 
     def getAnnotations(self) -> List[Annotation]:
         """This provides the ability to add information why the value is set like it is."""
@@ -96,11 +96,11 @@ class PostBuildVariantCriterionValue(ARObject):
             self.value = value
         return self
 
-    def getVariantCriterionRef(self) -> RefType:
+    def getVariantCriterionRef(self) -> Optional[RefType]:
         """This association selects the variant criterion whose value is specified."""
         return self.variantCriterionRef
 
-    def setVariantCriterionRef(self, value: RefType) -> "PostBuildVariantCriterionValue":
+    def setVariantCriterionRef(self, value: Optional[RefType]) -> "PostBuildVariantCriterionValue":
         """This association selects the variant criterion whose value is specified. A None value is a no-op and does not overwrite an existing variantCriterionRef."""
         if value is not None:
             self.variantCriterionRef = value
@@ -203,7 +203,7 @@ class SwSystemconstValue(ARObject):
         self.annotations: List[Annotation] = []
 
         # This is the system constant to which the value applies. Tags: xml.sequenceOffset=10
-        self.swSystemconstRef: RefType = None
+        self.swSystemconstRef: Optional[RefType] = None
 
         # This is the particular value of a system constant. It is specified as Numerical. Further restrictions may apply by the definition of the system constant. The value attribute defines the internal value of the SwSystemconst as it is processed in the Formula Language. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime xml.sequenceOffset=20
         self.value: Optional[Numerical] = None
@@ -218,22 +218,22 @@ class SwSystemconstValue(ARObject):
             self.annotations.append(value)
         return self
 
-    def getSwSystemconstRef(self) -> RefType:
-        """This is the system constant to which the value applies."""
+    def getSwSystemconstRef(self) -> Optional[RefType]:
+        """This is the system constant to which the value applies. Tags: xml.sequenceOffset=10"""
         return self.swSystemconstRef
 
-    def setSwSystemconstRef(self, value: RefType) -> "SwSystemconstValue":
-        """This is the system constant to which the value applies. A None value is a no-op and does not overwrite an existing swSystemconstRef."""
+    def setSwSystemconstRef(self, value: Optional[RefType]) -> "SwSystemconstValue":
+        """This is the system constant to which the value applies. Tags: xml.sequenceOffset=10 A None value is a no-op and does not overwrite an existing swSystemconstRef."""
         if value is not None:
             self.swSystemconstRef = value
         return self
 
     def getValue(self) -> Optional[Numerical]:
-        """This is the particular value of a system constant. It is specified as Numerical. Further restrictions may apply by the definition of the system constant. The value attribute defines the internal value of the SwSystemconst as it is processed in the Formula Language."""
+        """This is the particular value of a system constant. It is specified as Numerical. Further restrictions may apply by the definition of the system constant. The value attribute defines the internal value of the SwSystemconst as it is processed in the Formula Language. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime xml.sequenceOffset=20"""
         return self.value
 
     def setValue(self, value: Optional[Numerical]) -> "SwSystemconstValue":
-        """This is the particular value of a system constant. It is specified as Numerical. Further restrictions may apply by the definition of the system constant. The value attribute defines the internal value of the SwSystemconst as it is processed in the Formula Language. A None value is a no-op and does not overwrite an existing value."""
+        """This is the particular value of a system constant. It is specified as Numerical. Further restrictions may apply by the definition of the system constant. The value attribute defines the internal value of the SwSystemconst as it is processed in the Formula Language. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime xml.sequenceOffset=20 A None value is a no-op and does not overwrite an existing value."""
         if value is not None:
             self.value = value
         return self
@@ -291,27 +291,27 @@ class PostBuildVariantCondition(ARObject):
         super().__init__()
 
         # This is the criterion which needs to match the value in order to make the PostbuildVariantCondition to be true.
-        self.matchingCriterionRef: RefType = None
+        self.matchingCriterionRef: Optional[RefType] = None
 
         # This is the particular value of the post-build variant criterion. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         self.value: Optional[Integer] = None
 
-    def getMatchingCriterionRef(self) -> RefType:
+    def getMatchingCriterionRef(self) -> Optional[RefType]:
         """This is the criterion which needs to match the value in order to make the PostbuildVariantCondition to be true."""
         return self.matchingCriterionRef
 
-    def setMatchingCriterionRef(self, value: RefType) -> "PostBuildVariantCondition":
+    def setMatchingCriterionRef(self, value: Optional[RefType]) -> "PostBuildVariantCondition":
         """This is the criterion which needs to match the value in order to make the PostbuildVariantCondition to be true. A None value is a no-op and does not overwrite an existing matchingCriterionRef."""
         if value is not None:
             self.matchingCriterionRef = value
         return self
 
     def getValue(self) -> Optional[Integer]:
-        """This is the particular value of the post-build variant criterion."""
+        """This is the particular value of the post-build variant criterion. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime"""
         return self.value
 
     def setValue(self, value: Optional[Integer]) -> "PostBuildVariantCondition":
-        """This is the particular value of the post-build variant criterion. A None value is a no-op and does not overwrite an existing value."""
+        """This is the particular value of the post-build variant criterion. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime A None value is a no-op and does not overwrite an existing value."""
         if value is not None:
             self.value = value
         return self

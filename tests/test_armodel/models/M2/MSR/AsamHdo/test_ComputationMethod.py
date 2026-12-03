@@ -346,7 +346,7 @@ class TestCompuNominatorDenominator:
     def test_compu_nominator_denominator_initialization(self):
         """Test that a CompuNominatorDenominator object can be initialized with default values."""
         compu_nominator_denominator = CompuNominatorDenominator()
-        assert compu_nominator_denominator.v == []
+        assert compu_nominator_denominator.vs == []
         assert "This class represents the ability to express a polynomial either as Nominator or as Denominator." in CompuNominatorDenominator.__doc__
 
     def test_compu_nominator_denominator_v_methods(self):

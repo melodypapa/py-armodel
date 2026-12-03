@@ -286,7 +286,7 @@ class TestMixedContentForOverviewParagraph:
         assert content.getMixedString() == "overview text"
 
     def test_annotation_hints(self):
-        """PDF-typed accessors per Rule 0003; ft/traceRef carry forward references (SlOverviewParagraph queued, Traceable TYPE_CHECKING-only)."""
+        """PDF-typed accessors per Rule 0003; ft/traceRef carry forward references (SlOverviewParagraph queued)."""
         expected_hints = {
             "Br": Optional[Br],
             "E": Optional[EmphasisText],
@@ -304,7 +304,7 @@ class TestMixedContentForOverviewParagraph:
             assert setter_hints["value"] == expected, name
 
         assert MixedContentForOverviewParagraph.setFt.__annotations__["value"] == "Optional[SlOverviewParagraph]"
-        assert MixedContentForOverviewParagraph.setTraceRef.__annotations__["value"] == "Optional[Traceable]"
+        assert MixedContentForOverviewParagraph.setTraceRef.__annotations__["value"] == "Optional[RefType]"
 
 
 class TestMixedContentForParagraph:

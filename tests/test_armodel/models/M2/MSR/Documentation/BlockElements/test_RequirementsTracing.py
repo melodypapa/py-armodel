@@ -57,7 +57,7 @@ class TestStructuredReq:
         """Test that a StructuredReq object can be initialized with default values."""
         structured_req = StructuredReq(None, "StructuredReq")
         assert structured_req.date is None
-        assert structured_req.appliesTo == []
+        assert structured_req.appliesTos == []
         assert structured_req.importance is None
         assert structured_req.issuedBy is None
         assert structured_req.type is None
@@ -259,7 +259,7 @@ class TestTraceableTable:
         assert traceable_table.traceRefs == []
         assert traceable_table.si is None
         assert traceable_table.view is None
-        assert traceable_table.chapterBreak is None
+        assert traceable_table.break_ is None
         assert traceable_table.keepWithPrevious is None
 
     def test_traceable_table_table_methods(self):

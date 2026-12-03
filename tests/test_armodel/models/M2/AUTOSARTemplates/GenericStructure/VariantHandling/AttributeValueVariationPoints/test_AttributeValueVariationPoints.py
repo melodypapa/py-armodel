@@ -264,7 +264,7 @@ class TestAttributeValueVariationPointSpecContract:
 # getter/setter docstring form carries the Note text only).
 AEVP_NOTES = {
     "base": "This attribute reflects the base to be used in context of EnumerationMappingTable for this reference.",
-    "enumTableRef": "This represents the assigned enumeration table.",
+    "enumTable": "This represents the assigned enumeration table.",
 }
 
 
@@ -285,7 +285,7 @@ class TestAbstractEnumerationValueVariationPointSpecContract:
 
         instance = _Concrete()
         assert instance.getBase() is None
-        assert instance.getEnumTableRef() is None
+        assert instance.getEnumTable() is None
         assert instance.getMixedString() is None
 
     def test_base_anchoring(self):
@@ -345,12 +345,12 @@ class TestAbstractEnumerationValueVariationPointSpecContract:
 
     def test_enum_table_typed_ref(self):
         """
-        Test that enumTableRef is typed Ref per Table E.2 (getter/setter annotations).
+        Test that enumTable is typed Ref per Table E.2 (getter/setter annotations).
         """
-        getter_hints = typing.get_type_hints(AbstractEnumerationValueVariationPoint.getEnumTableRef)
+        getter_hints = typing.get_type_hints(AbstractEnumerationValueVariationPoint.getEnumTable)
         assert getter_hints.get("return") == typing.Optional[Ref]
 
-        setter_hints = typing.get_type_hints(AbstractEnumerationValueVariationPoint.setEnumTableRef)
+        setter_hints = typing.get_type_hints(AbstractEnumerationValueVariationPoint.setEnumTable)
         assert setter_hints.get("value") == typing.Optional[Ref]
         assert setter_hints.get("return") is AbstractEnumerationValueVariationPoint
 
@@ -371,23 +371,23 @@ class TestAbstractEnumerationValueVariationPointSpecContract:
         assert instance.getBase() is base
 
         enum_table = Ref().setValue("ActiveComponent/E")
-        assert instance.setEnumTableRef(enum_table) is instance
-        assert instance.getEnumTableRef() is enum_table
-        instance.setEnumTableRef(None)
-        assert instance.getEnumTableRef() is enum_table
+        assert instance.setEnumTable(enum_table) is instance
+        assert instance.getEnumTable() is enum_table
+        instance.setEnumTable(None)
+        assert instance.getEnumTable() is enum_table
 
     def test_getter_docstrings_are_notes_without_tags(self):
         """
         Test that every getter docstring is the Table E.2 Note verbatim without the Tags suffix.
         """
         assert AbstractEnumerationValueVariationPoint.getBase.__doc__.strip() == AEVP_NOTES["base"]
-        assert AbstractEnumerationValueVariationPoint.getEnumTableRef.__doc__.strip() == AEVP_NOTES["enumTableRef"]
+        assert AbstractEnumerationValueVariationPoint.getEnumTable.__doc__.strip() == AEVP_NOTES["enumTable"]
 
     def test_setter_docstrings_are_notes_with_none_noop(self):
         """
         Test that every setter docstring is the Table E.2 Note plus the None-no-op sentence.
         """
-        for attr, getter in [("base", "getBase"), ("enumTableRef", "getEnumTableRef")]:
+        for attr, getter in [("base", "getBase"), ("enumTable", "getEnumTable")]:
             setter = getattr(AbstractEnumerationValueVariationPoint, "set" + getter[3:])
             assert setter.__doc__.strip() == ("%s A None value is a no-op and does not overwrite an existing %s." % (AEVP_NOTES[attr], attr))
 

@@ -27,7 +27,7 @@ class TestMultiLanguageParagraph:
     def test_multi_language_paragraph_initialization(self):
         """Test that a MultiLanguageParagraph object can be initialized with default values."""
         multi_lang_paragraph = MultiLanguageParagraph()
-        assert multi_lang_paragraph.l1 == []
+        assert multi_lang_paragraph.l1s == []
         assert multi_lang_paragraph.getHelpEntry() is None
         assert multi_lang_paragraph.getSi() is None
         assert multi_lang_paragraph.getView() is None
@@ -106,7 +106,7 @@ class TestMultilanguageLongName:
     def test_multilanguage_long_name_initialization(self):
         """Test that a MultilanguageLongName object can be initialized with default values."""
         multilang_long_name = MultilanguageLongName()
-        assert multilang_long_name.l4 == []
+        assert multilang_long_name.l4s == []
 
     def test_multilanguage_long_name_l4_methods(self):
         """Test adding and getting LLongName objects."""

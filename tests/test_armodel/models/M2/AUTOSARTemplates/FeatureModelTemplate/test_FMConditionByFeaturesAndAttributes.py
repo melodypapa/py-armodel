@@ -21,8 +21,8 @@ class TestFMConditionByFeaturesAndAttributes:
     def test_initialization(self):
         obj = FMConditionByFeaturesAndAttributes()
         assert obj.getMixedString() is None
-        assert obj.getAtpReferences() == []
-        assert obj.getAtpStringReferences() == []
+        assert obj.getAtpReferenceRefs() == []
+        assert obj.getAtpStringReferenceRefs() == []
 
     def test_concrete_class_instantiable(self):
         obj = FMConditionByFeaturesAndAttributes()
@@ -47,11 +47,11 @@ class TestFMConditionByFeaturesAndAttributes:
         parent = AUTOSAR.getInstance()
         reference = parent.createARPackage("AUTOSAR")
         obj = FMConditionByFeaturesAndAttributes()
-        assert obj.addAtpReference(reference) is obj
-        assert obj.getAtpReferences() == [reference]
-        assert obj.addAtpReference(None) is obj
-        assert obj.getAtpReferences() == [reference]
-        assert obj.getAtpStringReferences() == []
+        assert obj.addAtpReferenceRef(reference) is obj
+        assert obj.getAtpReferenceRefs() == [reference]
+        assert obj.addAtpReferenceRef(None) is obj
+        assert obj.getAtpReferenceRefs() == [reference]
+        assert obj.getAtpStringReferenceRefs() == []
 
 
 class TestFMConditionByFeaturesAndAttributesSpecContract:
@@ -101,7 +101,7 @@ class TestFMConditionByFeaturesAndAttributesSpecContract:
         """
         Rule 0001.11: zero attribute rows — the class declares no own
         accessors (get/setMixedString come from the AtpMixedString mixin and
-        get/addAtpReference(s) from FormulaExpression).
+        get/addAtpReferenceRef(s) from FormulaExpression).
         """
         accessors = re.findall(r"def (get\w+|set\w+|create\w+|add\w+)", inspect.getsource(FMConditionByFeaturesAndAttributes))
         assert accessors == []

@@ -293,7 +293,7 @@ class TestDataConstr:
         """Test that a DataConstr object can be initialized with default values."""
         parent_obj = ARPackage(None, "parent_test")  # Using ARPackage as a concrete ARObject subclass
         data_constr = DataConstr(parent_obj, "test_name")
-        assert data_constr.data_constr_rule == []
+        assert data_constr.dataConstrRules == []
 
     def test_data_constr_rule_methods(self):
         """Test adding and getting data constraint rules."""

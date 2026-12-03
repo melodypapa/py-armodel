@@ -947,7 +947,7 @@ class TestWriteAbstractEnumerationValueVariationPoint:
     def test_write_base_and_enum_table(self):
         probe = _ProbeAbstractEnumerationValueVariationPoint()
         probe.setBase(Identifier().setValue("EnumMappingTables"))
-        probe.setEnumTableRef(Ref().setValue("ActiveComponent/E"))
+        probe.setEnumTable(Ref().setValue("ActiveComponent/E"))
 
         element = self._write(probe)
 

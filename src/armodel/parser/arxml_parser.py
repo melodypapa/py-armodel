@@ -3521,7 +3521,7 @@ class ARXMLParser(AbstractARXMLParser):
         sup_element = self.find(element, "SUP")
         if sup_element is not None:
             content.setSup(Superscript().setValue(sup_element.text))
-        content.setTraceRef(cast(Optional[Traceable], self.getChildElementOptionalRefType(element, "TRACE-REF")))
+        content.setTraceRef(self.getChildElementOptionalRefType(element, "TRACE-REF"))
         tt_element = self.find(element, "TT")
         if tt_element is not None:
             content.setTt(self.readTt(tt_element))
@@ -5019,10 +5019,11 @@ class ARXMLParser(AbstractARXMLParser):
         return avp
 
     def readAbstractEnumerationValueVariationPoint(self, element: ET.Element, obj: AbstractEnumerationValueVariationPoint) -> AbstractEnumerationValueVariationPoint:
+        self.readARObject(element, obj)
         if "BASE" in element.attrib:
             obj.setBase(Identifier().setValue(element.attrib["BASE"]))
         if "ENUM-TABLE" in element.attrib:
-            obj.setEnumTableRef(Ref().setValue(element.attrib["ENUM-TABLE"]))
+            obj.setEnumTable(Ref().setValue(element.attrib["ENUM-TABLE"]))
         return obj
 
     def readTimingDescriptionEventChain(self, element: ET.Element, chain: TimingDescriptionEventChain):
@@ -10002,7 +10003,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readSwComponentPrototype(self, element: ET.Element, prototype: SwComponentPrototype):
         self.logger.debug("Read SwComponentPrototypes <%s>" % prototype.getShortName())
         self.readIdentifiable(element, prototype)
-        prototype.setTypeTRef(self.getChildElementOptionalRefType(element, "TYPE-TREF"))
+        prototype.setTypeTRef(cast(Optional[TRefType], self.getChildElementOptionalRefType(element, "TYPE-TREF")))
 
     def readCompositionSwComponentTypeComponents(self, element: ET.Element, parent: CompositionSwComponentType):
         for child_element in self.findall(element, "COMPONENTS/*"):
@@ -10260,6 +10261,9 @@ class ARXMLParser(AbstractARXMLParser):
             parent.compuScaleContents = contents
 
     def readCompuNominatorDenominator(self, element: ET.Element, key: str, parent: CompuNominatorDenominator):
+        coeffs_element = self.find(element, key)
+        if coeffs_element is not None:
+            self.readARObject(coeffs_element, parent)
         for child_element in self.findall(element, "%s/V" % key):
             # self.logger.debug("Read CompuNominatorDenominator - %s: %s" % (key, child_element.text))
             parent.addV(Numerical().setValue(child_element.text))
@@ -12324,6 +12328,7 @@ class ARXMLParser(AbstractARXMLParser):
                 self.notImplemented("Unsupported Physical Channel <%s>" % tag_name)
 
     def readCommunicationCluster(self, element: ET.Element, cluster: CommunicationCluster):
+        self.readARObject(element, cluster)
         cluster.setBaudrate(cast(Optional[PositiveUnlimitedInteger], self.getChildElementOptionalNumericalValue(element, "BAUDRATE")))
         self.readCommunicationClusterPhysicalChannels(element, cluster)
         cluster.setProtocolName(cast(Optional[String], self.getChildElementOptionalLiteral(element, "PROTOCOL-NAME")))
@@ -16850,6 +16855,7 @@ class ARXMLParser(AbstractARXMLParser):
         system_const.setSwDataDefProps(self.getSwDataDefProps(element, "SW-DATA-DEF-PROPS"))
 
     def readSwSystemconstValue(self, element: ET.Element, value: SwSystemconstValue):
+        self.readARObject(element, value)
         value.setSwSystemconstRef(cast(RefType, self.getChildElementOptionalRefType(element, "SW-SYSTEMCONST-REF")))
         value.setValue(self.getChildElementOptionalNumerical(element, "VALUE"))
         for annotation in self.getAnnotations(element):

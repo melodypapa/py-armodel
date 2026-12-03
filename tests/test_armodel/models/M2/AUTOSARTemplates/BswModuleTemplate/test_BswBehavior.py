@@ -2943,7 +2943,7 @@ class TestBswServiceDependency:
         dependency = BswServiceDependency()
 
         assert dependency.getAssignedData() == []
-        assert dependency.getAssignedEntryRole() == []
+        assert dependency.getAssignedEntryRoles() == []
         assert dependency.getIdent() is None
         assert dependency.getServiceNeeds() is None
 
@@ -2973,7 +2973,7 @@ class TestBswServiceDependency:
         result = dependency.addAssignedEntryRole(assignment)
 
         assert result == dependency
-        assert dependency.getAssignedEntryRole() == [assignment]
+        assert dependency.getAssignedEntryRoles() == [assignment]
 
     def test_add_assigned_entry_role_none_is_noop(self):
         dependency = BswServiceDependency()
@@ -2983,7 +2983,7 @@ class TestBswServiceDependency:
         result = dependency.addAssignedEntryRole(None)
 
         assert result == dependency
-        assert dependency.getAssignedEntryRole() == [assignment]
+        assert dependency.getAssignedEntryRoles() == [assignment]
 
     def test_add_assigned_data_type_none_is_noop(self):
         dependency = BswServiceDependency()

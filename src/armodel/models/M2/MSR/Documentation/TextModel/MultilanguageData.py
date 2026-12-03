@@ -33,7 +33,7 @@ class MultiLanguageParagraph(Paginateable):
         self.helpEntry: Optional[String] = None
 
         # This is the paragraph content in one partiucular language. Tags: xml.roleElement=true xml.roleWrapperElement=false xml.sequenceOffset=20 xml.typeElement=false xml.typeWrapperElement=false
-        self.l1: List[LParagraph] = []
+        self.l1s: List[LParagraph] = []
 
     def setHelpEntry(self, value: Optional[String]) -> MultiLanguageParagraph:
         """
@@ -67,7 +67,7 @@ class MultiLanguageParagraph(Paginateable):
             self for method chaining
         """
         if value is not None:
-            self.l1.append(value)
+            self.l1s.append(value)
         return self
 
     def getL1s(self) -> List[LParagraph]:
@@ -77,7 +77,7 @@ class MultiLanguageParagraph(Paginateable):
         Returns:
             List of the paragraph content entries
         """
-        return self.l1
+        return self.l1s
 
 
 class MultiLanguageOverviewParagraph(ARObject):
@@ -130,21 +130,21 @@ class MultilanguageLongName(ARObject):
         super().__init__()
 
         # This is the long name in one particular language. Tags: xml.roleElement=true xml.roleWrapperElement=false xml.sequenceOffset=20 xml.typeElement=false xml.typeWrapperElement=false
-        self.l4: List[LLongName] = []
+        self.l4s: List[LLongName] = []
 
     def addL4(self, l4: Optional[LLongName]) -> MultilanguageLongName:
         """
         This is the long name in one particular language. Tags: xml.roleElement=true xml.roleWrapperElement=false xml.sequenceOffset=20 xml.typeElement=false xml.typeWrapperElement=false. A None value is a no-op and is not appended.
         """
         if l4 is not None:
-            self.l4.append(l4)
+            self.l4s.append(l4)
         return self
 
     def getL4s(self) -> List[LLongName]:
         """
         This is the long name in one particular language. Tags: xml.roleElement=true xml.roleWrapperElement=false xml.sequenceOffset=20 xml.typeElement=false xml.typeWrapperElement=false
         """
-        return self.l4
+        return self.l4s
 
 
 class MultiLanguagePlainText(ARObject):

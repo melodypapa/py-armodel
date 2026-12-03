@@ -2,7 +2,7 @@ from abc import ABC
 from typing import List, Optional
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Referrable
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import AtpMixedString
 
 
@@ -16,10 +16,10 @@ class FormulaExpression(ARObject, AtpMixedString, ABC):
     # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element; getMixedString/setMixedString inherited from the AtpMixedString mixin — no spec rows)
     # [x] __init__                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getAtpReferences         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addAtpReference          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getAtpStringReferences   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addAtpStringReference    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] getAtpReferenceRefs         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] addAtpReferenceRef          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] getAtpStringReferenceRefs   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] addAtpStringReferenceRef    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
     def __init__(self):
         if type(self) is FormulaExpression:
@@ -28,27 +28,27 @@ class FormulaExpression(ARObject, AtpMixedString, ABC):
         super().__init__()
 
         # The referable object shall yield a numerical / boolean value. Stereotypes: atpAbstract
-        self.atpReferences: List[Referrable] = []
+        self.atpReferenceRefs: List[RefType] = []
 
         # The referable object shall yield a string value. Stereotypes: atpAbstract
-        self.atpStringReferences: List[Referrable] = []
+        self.atpStringReferenceRefs: List[RefType] = []
 
-    def getAtpReferences(self) -> List[Referrable]:
-        """The referable object shall yield a numerical / boolean value."""
-        return self.atpReferences
+    def getAtpReferenceRefs(self) -> List[RefType]:
+        """The referable object shall yield a numerical / boolean value. Stereotypes: atpAbstract"""
+        return self.atpReferenceRefs
 
-    def addAtpReference(self, value: Optional[Referrable]) -> "FormulaExpression":
-        """The referable object shall yield a numerical / boolean value. A None value is a no-op and does not append anything."""
+    def addAtpReferenceRef(self, value: Optional[RefType]) -> "FormulaExpression":
+        """The referable object shall yield a numerical / boolean value. Stereotypes: atpAbstract A None value is a no-op and does not append anything."""
         if value is not None:
-            self.atpReferences.append(value)
+            self.atpReferenceRefs.append(value)
         return self
 
-    def getAtpStringReferences(self) -> List[Referrable]:
-        """The referable object shall yield a string value."""
-        return self.atpStringReferences
+    def getAtpStringReferenceRefs(self) -> List[RefType]:
+        """The referable object shall yield a string value. Stereotypes: atpAbstract"""
+        return self.atpStringReferenceRefs
 
-    def addAtpStringReference(self, value: Optional[Referrable]) -> "FormulaExpression":
-        """The referable object shall yield a string value. A None value is a no-op and does not append anything."""
+    def addAtpStringReferenceRef(self, value: Optional[RefType]) -> "FormulaExpression":
+        """The referable object shall yield a string value. Stereotypes: atpAbstract A None value is a no-op and does not append anything."""
         if value is not None:
-            self.atpStringReferences.append(value)
+            self.atpStringReferenceRefs.append(value)
         return self

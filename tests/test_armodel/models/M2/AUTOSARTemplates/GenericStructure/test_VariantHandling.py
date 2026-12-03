@@ -415,14 +415,14 @@ class TestPostBuildVariantCriterionValueSpecContract:
 
     def test_variant_criterion_ref_typed_ref_type(self):
         """
-        Test that variantCriterion (PostBuildVariantCriterion, 1 ref) maps to a RefType
-        accessor pair (Kind ref suffix per the matchingCriterionRef precedent).
+        Test that variantCriterion (PostBuildVariantCriterion, 1 ref) maps to an Optional[RefType]
+        accessor pair (Kind ref suffix per the matchingCriterionRef precedent; Rule 0022).
         """
         getter_hints = typing.get_type_hints(PostBuildVariantCriterionValue.getVariantCriterionRef)
-        assert getter_hints.get("return") is RefType
+        assert getter_hints.get("return") == typing.Optional[RefType]
 
         setter_hints = typing.get_type_hints(PostBuildVariantCriterionValue.setVariantCriterionRef)
-        assert setter_hints.get("value") is RefType
+        assert setter_hints.get("value") == typing.Optional[RefType]
         assert setter_hints.get("return") is PostBuildVariantCriterionValue
 
     def test_getter_docstrings_are_notes_verbatim(self):
@@ -576,14 +576,14 @@ class TestSwSystemconstValueSpecContract:
 
     def test_sw_systemconst_ref_typed_ref_type(self):
         """
-        Test that swSystemconst (SwSystemconst, 1 ref) maps to a RefType accessor pair
-        (field base name verbatim + Kind suffix per the compuMethodRef precedent).
+        Test that swSystemconst (SwSystemconst, 1 ref) maps to an Optional[RefType] accessor pair
+        (field base name verbatim + Kind suffix per the compuMethodRef precedent; Rule 0022).
         """
         getter_hints = typing.get_type_hints(SwSystemconstValue.getSwSystemconstRef)
-        assert getter_hints.get("return") is RefType
+        assert getter_hints.get("return") == typing.Optional[RefType]
 
         setter_hints = typing.get_type_hints(SwSystemconstValue.setSwSystemconstRef)
-        assert setter_hints.get("value") is RefType
+        assert setter_hints.get("value") == typing.Optional[RefType]
         assert setter_hints.get("return") is SwSystemconstValue
 
     def test_value_typed_optional_numerical(self):
@@ -598,16 +598,17 @@ class TestSwSystemconstValueSpecContract:
         assert setter_hints.get("value") == typing.Optional[Numerical]
         assert setter_hints.get("return") is SwSystemconstValue
 
-    def test_getter_docstrings_are_notes_without_tags(self):
+    def test_getter_docstrings_are_notes_with_tags(self):
         """
-        Test that getter docstrings are the Table 7.9 Notes verbatim without the Tags suffix.
+        Test that getter docstrings are the Table 7.9 Notes verbatim including the Tags suffix.
         """
         assert SwSystemconstValue.getAnnotations.__doc__.strip() == "This provides the ability to add information why the value is set like it is."
-        assert SwSystemconstValue.getSwSystemconstRef.__doc__.strip() == "This is the system constant to which the value applies."
+        assert SwSystemconstValue.getSwSystemconstRef.__doc__.strip() == "This is the system constant to which the value applies. Tags: xml.sequenceOffset=10"
         assert SwSystemconstValue.getValue.__doc__.strip() == (
             "This is the particular value of a system constant. It is specified as Numerical. "
             "Further restrictions may apply by the definition of the system constant. "
-            "The value attribute defines the internal value of the SwSystemconst as it is processed in the Formula Language."
+            "The value attribute defines the internal value of the SwSystemconst as it is processed in the Formula Language. "
+            "Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime xml.sequenceOffset=20"
         )
 
     def test_setter_docstrings_are_notes_with_none_noop(self):
@@ -616,12 +617,13 @@ class TestSwSystemconstValueSpecContract:
         """
         assert SwSystemconstValue.addAnnotation.__doc__.strip() == ("This provides the ability to add information why the value is set like it is. " "A None value is a no-op and is not appended.")
         assert SwSystemconstValue.setSwSystemconstRef.__doc__.strip() == (
-            "This is the system constant to which the value applies. " "A None value is a no-op and does not overwrite an existing swSystemconstRef."
+            "This is the system constant to which the value applies. " "Tags: xml.sequenceOffset=10 " "A None value is a no-op and does not overwrite an existing swSystemconstRef."
         )
         assert SwSystemconstValue.setValue.__doc__.strip() == (
             "This is the particular value of a system constant. It is specified as Numerical. "
             "Further restrictions may apply by the definition of the system constant. "
             "The value attribute defines the internal value of the SwSystemconst as it is processed in the Formula Language. "
+            "Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime xml.sequenceOffset=20 "
             "A None value is a no-op and does not overwrite an existing value."
         )
 
@@ -678,14 +680,14 @@ class TestPostBuildVariantConditionSpecContract:
 
     def test_matching_criterion_ref_typed_ref_type(self):
         """
-        Test that matchingCriterion (PostBuildVariantCriterion, 1 ref) maps to a RefType
-        accessor pair (Kind ref suffix per the compuMethodRef precedent).
+        Test that matchingCriterion (PostBuildVariantCriterion, 1 ref) maps to an Optional[RefType]
+        accessor pair (Kind ref suffix per the compuMethodRef precedent; Rule 0022).
         """
         getter_hints = typing.get_type_hints(PostBuildVariantCondition.getMatchingCriterionRef)
-        assert getter_hints.get("return") is RefType
+        assert getter_hints.get("return") == typing.Optional[RefType]
 
         setter_hints = typing.get_type_hints(PostBuildVariantCondition.setMatchingCriterionRef)
-        assert setter_hints.get("value") is RefType
+        assert setter_hints.get("value") == typing.Optional[RefType]
         assert setter_hints.get("return") is PostBuildVariantCondition
 
     def test_value_typed_optional_integer(self):
@@ -700,12 +702,14 @@ class TestPostBuildVariantConditionSpecContract:
         assert setter_hints.get("value") == typing.Optional[Integer]
         assert setter_hints.get("return") is PostBuildVariantCondition
 
-    def test_getter_docstrings_are_notes_verbatim(self):
+    def test_getter_docstrings_are_notes_with_tags(self):
         """
-        Test that getter docstrings are the Table 7.6 Notes verbatim without the Tags suffix.
+        Test that getter docstrings are the Table 7.6 Notes verbatim including the Tags suffix.
         """
         assert PostBuildVariantCondition.getMatchingCriterionRef.__doc__.strip() == "This is the criterion which needs to match the value in order to make the PostbuildVariantCondition to be true."
-        assert PostBuildVariantCondition.getValue.__doc__.strip() == "This is the particular value of the post-build variant criterion."
+        assert PostBuildVariantCondition.getValue.__doc__.strip() == (
+            "This is the particular value of the post-build variant criterion. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime"
+        )
 
     def test_setter_docstrings_are_notes_with_none_noop(self):
         """
@@ -716,7 +720,9 @@ class TestPostBuildVariantConditionSpecContract:
             "A None value is a no-op and does not overwrite an existing matchingCriterionRef."
         )
         assert PostBuildVariantCondition.setValue.__doc__.strip() == (
-            "This is the particular value of the post-build variant criterion. " "A None value is a no-op and does not overwrite an existing value."
+            "This is the particular value of the post-build variant criterion. "
+            "Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime "
+            "A None value is a no-op and does not overwrite an existing value."
         )
 
     def test_defaults(self):
@@ -772,14 +778,14 @@ class TestPostBuildVariantCriterionSpecContract:
 
     def test_compu_method_ref_typed_ref_type(self):
         """
-        Test that compuMethod (CompuMethod, 1 ref) maps to a RefType accessor pair
-        (Kind ref suffix per the compuMethodRef precedent).
+        Test that compuMethod (CompuMethod, 1 ref) maps to an Optional[RefType] accessor pair
+        (Kind ref suffix per the compuMethodRef precedent; Rule 0022).
         """
         getter_hints = typing.get_type_hints(PostBuildVariantCriterion.getCompuMethodRef)
-        assert getter_hints.get("return") is RefType
+        assert getter_hints.get("return") == typing.Optional[RefType]
 
         setter_hints = typing.get_type_hints(PostBuildVariantCriterion.setCompuMethodRef)
-        assert setter_hints.get("value") is RefType
+        assert setter_hints.get("value") == typing.Optional[RefType]
         assert setter_hints.get("return") is PostBuildVariantCriterion
 
     def test_getter_docstring_is_note_verbatim(self):

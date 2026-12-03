@@ -56,8 +56,6 @@ class HwAttributeValue(ARObject, VariationPointCapable):
     # [x] setV                  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getVt                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setVt                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getVariationPoint     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setVariationPoint     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 
     def __init__(self):
         super().__init__()
@@ -164,10 +162,10 @@ class HwAttributeDef(Identifiable):
     # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                  [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
-    # [x] createHwAttributeLiteral  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] addHwAttributeLiteral     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getHwAttributeLiterals    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setHwAttributeLiterals    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] createHwAttributeLiteral  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] addHwAttributeLiteral     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getIsRequired             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] setIsRequired             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] getUnitRef                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11

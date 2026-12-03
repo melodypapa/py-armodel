@@ -245,10 +245,10 @@ class TestBuildAction:
         action = BuildAction(AUTOSAR.getInstance(), "Action")
 
         assert action.getShortName() == "Action"
-        assert action.getCreatedDatas() == []
+        assert action.getCreatedData() == []
         assert action.getFollowUpActionRefs() == []
-        assert action.getInputDatas() == []
-        assert action.getModifiedDatas() == []
+        assert action.getInputData() == []
+        assert action.getModifiedData() == []
         assert action.getPredecessorActionRefs() == []
         assert action.getRequiredEnvironmentRef() is None
 
@@ -263,13 +263,13 @@ class TestBuildAction:
 
         assert action.addCreatedData(first) is action
         assert action.addCreatedData(second) is action
-        assert action.getCreatedDatas() == [first, second]
+        assert action.getCreatedData() == [first, second]
 
         assert action.addInputData(first) is action
-        assert action.getInputDatas() == [first]
+        assert action.getInputData() == [first]
 
         assert action.addModifiedData(second) is action
-        assert action.getModifiedDatas() == [second]
+        assert action.getModifiedData() == [second]
 
         assert action.addFollowUpActionRef(follow_up) is action
         assert action.getFollowUpActionRefs() == [follow_up]
@@ -281,11 +281,11 @@ class TestBuildAction:
         action = BuildAction(AUTOSAR.getInstance(), "Action")
 
         assert action.addCreatedData(None) is action
-        assert action.getCreatedDatas() == []
+        assert action.getCreatedData() == []
         assert action.addInputData(None) is action
-        assert action.getInputDatas() == []
+        assert action.getInputData() == []
         assert action.addModifiedData(None) is action
-        assert action.getModifiedDatas() == []
+        assert action.getModifiedData() == []
         assert action.addFollowUpActionRef(None) is action
         assert action.getFollowUpActionRefs() == []
         assert action.addPredecessorActionRef(None) is action
@@ -303,13 +303,13 @@ class TestBuildAction:
         assert action.getRequiredEnvironmentRef() is environment
 
     def test_accessor_docstrings_match_spec_note(self):
-        assert BuildAction.getCreatedDatas.__doc__.strip() == CREATED_DATA_NOTE
+        assert BuildAction.getCreatedData.__doc__.strip() == CREATED_DATA_NOTE
         assert BuildAction.addCreatedData.__doc__.strip() == CREATED_DATA_NOTE + NONE_NO_OP
         assert BuildAction.getFollowUpActionRefs.__doc__.strip() == FOLLOW_UP_ACTION_NOTE
         assert BuildAction.addFollowUpActionRef.__doc__.strip() == FOLLOW_UP_ACTION_NOTE + NONE_NO_OP
-        assert BuildAction.getInputDatas.__doc__.strip() == INPUT_DATA_NOTE
+        assert BuildAction.getInputData.__doc__.strip() == INPUT_DATA_NOTE
         assert BuildAction.addInputData.__doc__.strip() == INPUT_DATA_NOTE + NONE_NO_OP
-        assert BuildAction.getModifiedDatas.__doc__.strip() == MODIFIED_DATA_NOTE
+        assert BuildAction.getModifiedData.__doc__.strip() == MODIFIED_DATA_NOTE
         assert BuildAction.addModifiedData.__doc__.strip() == MODIFIED_DATA_NOTE + NONE_NO_OP
         assert BuildAction.getPredecessorActionRefs.__doc__.strip() == PREDECESSOR_ACTION_NOTE
         assert BuildAction.addPredecessorActionRef.__doc__.strip() == PREDECESSOR_ACTION_NOTE + NONE_NO_OP

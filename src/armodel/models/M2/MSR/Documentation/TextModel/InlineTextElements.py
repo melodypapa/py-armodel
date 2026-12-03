@@ -561,7 +561,7 @@ class Tt(ARObject):
         super().__init__()
 
         # This is the term itself. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.typeElement=false xml.typeWrapperElement=false
-        self.term: String = None
+        self.term: Optional[String] = None
 
         # This attribute holds information how the content (represented by attribute "term") of the particular technical term is rendered using LaTeX. This allows to inject specific LaTeX commands such as \sep{}. An example is to render "MyClass" as "My\sep{}Class". Default is the value of the attribute "term". Tags: xml.attribute=true
         self.texRender: Optional[String] = None
@@ -569,7 +569,7 @@ class Tt(ARObject):
         # This attribute specifies the type of the technical term. Values are such as "VARIABLE" "CALPRM". It is no longer an enum in order to support process specific extensions. Tags: xml.attribute=true
         self.type: Optional[NameToken] = None
 
-    def getTerm(self) -> String:
+    def getTerm(self) -> Optional[String]:
         """
         This is the term itself. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.typeElement=false xml.typeWrapperElement=false
 
@@ -578,7 +578,7 @@ class Tt(ARObject):
         """
         return self.term
 
-    def setTerm(self, value: String) -> Tt:
+    def setTerm(self, value: Optional[String]) -> Tt:
         """
         This is the term itself. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.typeElement=false xml.typeWrapperElement=false. A None value is a no-op and does not overwrite an existing value.
 

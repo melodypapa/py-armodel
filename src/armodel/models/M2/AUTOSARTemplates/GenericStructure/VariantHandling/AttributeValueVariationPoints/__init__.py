@@ -125,10 +125,10 @@ class AbstractEnumerationValueVariationPoint(AttributeValueVariationPoint, ABC):
     # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getBase        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] setBase        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getEnumTableRef  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setEnumTableRef  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getEnumTable     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setEnumTable     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # getMixedString / setMixedString provided by the AtpMixedString mixin (via FormulaExpression) — no spec row (stereotype-inherent)
-    # base/enumTableRef serialize as XML attributes (XSD attributeGroup L283) on AEVP-concrete content only;
+    # base/enumTable serialize as XML attributes (XSD attributeGroup L283) on AEVP-concrete content only;
     # readAbstractEnumerationValueVariationPoint / writeAbstractEnumerationValueVariationPoint cover them;
     # the auto-generated {Type}ValueVariationPoint concrete subclasses are not modeled in src.
 
@@ -142,7 +142,7 @@ class AbstractEnumerationValueVariationPoint(AttributeValueVariationPoint, ABC):
         self.base: Optional[Identifier] = None
 
         # This represents the assigned enumeration table. Tags: xml.attribute=true
-        self.enumTableRef: Optional[Ref] = None
+        self.enumTable: Optional[Ref] = None
 
     def getBase(self) -> Optional[Identifier]:
         """This attribute reflects the base to be used in context of EnumerationMappingTable for this reference."""
@@ -154,14 +154,14 @@ class AbstractEnumerationValueVariationPoint(AttributeValueVariationPoint, ABC):
             self.base = value
         return self
 
-    def getEnumTableRef(self) -> Optional[Ref]:
+    def getEnumTable(self) -> Optional[Ref]:
         """This represents the assigned enumeration table."""
-        return self.enumTableRef
+        return self.enumTable
 
-    def setEnumTableRef(self, value: Optional[Ref]) -> AbstractEnumerationValueVariationPoint:
-        """This represents the assigned enumeration table. A None value is a no-op and does not overwrite an existing enumTableRef."""
+    def setEnumTable(self, value: Optional[Ref]) -> AbstractEnumerationValueVariationPoint:
+        """This represents the assigned enumeration table. A None value is a no-op and does not overwrite an existing enumTable."""
         if value is not None:
-            self.enumTableRef = value
+            self.enumTable = value
         return self
 
 

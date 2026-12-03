@@ -619,7 +619,7 @@ class SwcInternalBehavior(InternalBehavior, VariationPointCapable):
     # [x] getSupportsMultipleInstantiation             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setSupportsMultipleInstantiation             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] addInstantiationDataDefProps                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getInstantiationDataDefPropss                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] getInstantiationDataDefProps                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] createVariationPointProxy                    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getVariationPointProxies                     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
 
@@ -1157,7 +1157,7 @@ class SwcInternalBehavior(InternalBehavior, VariationPointCapable):
             self.instantiationDataDefProps.append(value)
         return self
 
-    def getInstantiationDataDefPropss(self) -> List[InstantiationDataDefProps]:
+    def getInstantiationDataDefProps(self) -> List[InstantiationDataDefProps]:
         """
         The purpose of this is that within the context of a given SwComponentType some data def properties of individual instantiations can be modified. The aggregation of InstantiationDataDefProps is subject to variability with the purpose to support the conditional existence of Port Prototypes and component local memories like "per InstanceParameter" or "arTypedPerInstanceMemory". Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=instantiationDataDefProps, instantiationData DefProps.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
         """

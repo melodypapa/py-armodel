@@ -518,14 +518,14 @@ class DataConstr(AtpBlueprintable):
         super().__init__(parent, short_name)
 
         # This is one particular rule within the data constraints. Tags: xml.roleElement=true xml.roleWrapperElement=true xml.sequenceOffset=30 xml.typeElement=false xml.typeWrapperElement=false
-        self.data_constr_rule: List[DataConstrRule] = []
+        self.dataConstrRules: List[DataConstrRule] = []
 
     def addDataConstrRule(self, rule: Optional[DataConstrRule]) -> DataConstr:
         """This is one particular rule within the data constraints. Tags: xml.roleElement=true xml.roleWrapperElement=true xml.sequenceOffset=30 xml.typeElement=false xml.typeWrapperElement=false. None leaves the current list unchanged."""
         if rule is not None:
-            self.data_constr_rule.append(rule)
+            self.dataConstrRules.append(rule)
         return self
 
     def getDataConstrRules(self) -> List[DataConstrRule]:
         """This is one particular rule within the data constraints. Tags: xml.roleElement=true xml.roleWrapperElement=true xml.sequenceOffset=30 xml.typeElement=false xml.typeWrapperElement=false."""
-        return self.data_constr_rule
+        return self.dataConstrRules
