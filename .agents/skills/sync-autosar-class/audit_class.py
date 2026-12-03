@@ -42,6 +42,11 @@ eyeball these — see Rule 0024 / 0025 in rules.md):
            still use the wrong shape, so this is a fix-this-class prompt, not a
            repo-wide gate.
 
+  TREF     a Kind `tref` member is named `…TRef`/`…TRefs` and is typed
+           `TRefType` (`Optional[TRefType]` single, `List[TRefType]` many), never
+           `RefType` (Rule 0001.5). Fails on the wrong element type; warns when
+           the container shape does not match the suffix.
+
   DOC      `__init__` carries no docstring (Rule 0012.2.4). A `Tags:`/`Stereotypes:`
            tail in a class / `__init__` member / accessor docstring is **expected**
            and reported as INFO — the spec `Note` is copied verbatim including the
@@ -425,7 +430,11 @@ def check_doc_tail(rep: Report, node: ast.ClassDef, lines: Sequence[str], start:
             bucket = semantic if ("atp." in tm.group(1) or "Stereotypes" in comment) else schema
             bucket.append("%s.%s" % (node.name, n))
     if semantic:
-        rep.fail("DOCTAIL", "Rule 0012.2.5.3: the `atp.`/`Stereotypes:` tail is part of the verbatim Note and is kept on the `__init__` comment but missing from %d accessor docstring(s): %s" % (len(semantic), ", ".join(semantic[:4])))
+        rep.fail(
+            "DOCTAIL",
+            "Rule 0012.2.5.3: the `atp.`/`Stereotypes:` tail is part of the verbatim Note and is kept on the `__init__` comment but missing from %d accessor docstring(s): %s"
+            % (len(semantic), ", ".join(semantic[:4])),
+        )
     if schema:
         rep.warn("DOCTAIL", "%d accessor docstring(s) omit the `xml.*` schema tags carried by their `__init__` comment (cosmetic, not spec fidelity): %s" % (len(schema), ", ".join(schema[:4])))
     if not semantic and not schema:
@@ -498,7 +507,11 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
     for other, tables in docs.items():
         for tid, caps in tables.items():
             if any(cls.lower() == c.lower() for c in caps):
-                rep.warn("CITATION", "Table %s of %s is captioned %s, not %s — %s is defined in %s Table %s (recorded rename or cross-document reproduction; prefer the defining table)" % (table_id, doc, "/".join(captions), cls, cls, other, tid))
+                rep.warn(
+                    "CITATION",
+                    "Table %s of %s is captioned %s, not %s — %s is defined in %s Table %s (recorded rename or cross-document reproduction; prefer the defining table)"
+                    % (table_id, doc, "/".join(captions), cls, cls, other, tid),
+                )
                 return
     rep.fail("CITATION", "`# Spec:` cites %s, Table %s, captioned %s — that table does not define %s and no other table in the corpus does either" % (doc, table_id, "/".join(captions), cls))
 
@@ -683,7 +696,10 @@ def check_spec_base(rep: Report, cls: str, blk_lines: Sequence[str], enum: bool)
     if model_top == spec_top:
         rep.ok("SPEC-BASE", "derives %s — the most-derived modeled class of the Base row" % model_top)
     elif model_top in _ancestor_closure(spec_top, base_map) | {spec_top}:
-        rep.fail("SPEC-BASE", "%s derives %s but the Base row's most-derived modeled class is %s — under-derived; %s's inherited members (SHORT-NAME, UUID, …) never serialize" % (cls, model_top, spec_top, spec_top))
+        rep.fail(
+            "SPEC-BASE",
+            "%s derives %s but the Base row's most-derived modeled class is %s — under-derived; %s's inherited members (SHORT-NAME, UUID, …) never serialize" % (cls, model_top, spec_top, spec_top),
+        )
     else:
         rep.warn("SPEC-BASE", "%s derives %s, outside the Base row's modeled set %s — over-derivation or recorded deviation; verify by hand" % (cls, model_top, ", ".join(sorted(modeled))))
 
@@ -1007,7 +1023,11 @@ def check_base(rep: Report, cls: str, node: ast.ClassDef, enum: bool) -> None:
             # helper applied to some other object would also satisfy it. `TimeSynchronization`
             # is the known case: the tree reaches readARObject, yet S/T do not survive the
             # round-trip. Treat an indirect pass as a prompt to hand-verify, not a proof.
-            rep.warn("BASE", "reader entry point %s reaches %s within %d calls, but indirectly — confirm the base helper is applied to THIS instance (an indirect hit can target another object, which silently drops S/T)" % (hit, "/".join(sorted(want_r)), _REACH_DEPTH))
+            rep.warn(
+                "BASE",
+                "reader entry point %s reaches %s within %d calls, but indirectly — confirm the base helper is applied to THIS instance (an indirect hit can target another object, which silently drops S/T)"
+                % (hit, "/".join(sorted(want_r)), _REACH_DEPTH),
+            )
     elif confirmed_r:
         rep.fail(
             "BASE",
@@ -1088,7 +1108,7 @@ def _xsd_group_declares(cls: str, element: str) -> str:
     if not m:
         return "unmapped"
     end = text.find("</xsd:group>", m.end())
-    return "declares" if element in text[m.end():end] else "lacks"
+    return "declares" if element in text[m.end() : end] else "lacks"
 
 
 @lru_cache(maxsize=None)
@@ -1412,8 +1432,7 @@ def _check_create_shape(rep: Report, members: Dict[str, Set[str]], base_map: Dic
     if bad:
         rep.warn(
             "CREATE",
-            "Referrable child class(es) reached without a `createXxx(short_name)` factory — use create + get, not add/set (Rule 0001.6): %s"
-            % ", ".join(bad[:6]),
+            "Referrable child class(es) reached without a `createXxx(short_name)` factory — use create + get, not add/set (Rule 0001.6): %s" % ", ".join(bad[:6]),
         )
 
 
@@ -1611,6 +1630,54 @@ def check_pattern(rep: Report, node: ast.ClassDef) -> None:
 # --------------------------------------------------------------------------- #
 
 
+def check_tref(rep: Report, node: ast.ClassDef, text: str) -> None:
+    if is_enum(node):
+        return
+
+    def ann_text(ann: ast.expr) -> str:
+        seg = ast.get_source_segment(text, ann)
+        if seg:
+            return seg
+        unparse = getattr(ast, "unparse", None)
+        return unparse(ann) if unparse else ""
+
+    def inner(ann: ast.expr) -> Tuple[str, Optional[str]]:
+        s = ann_text(ann).strip().strip("'\"").replace("typing.", "")
+        for prefix in ("Optional[", "List["):
+            if s.startswith(prefix) and s.endswith("]"):
+                return s[len(prefix) : -1].strip().strip("'\""), prefix[:-1]
+        return s.strip("'\""), None
+
+    def inspect(member: str, ann: ast.expr, where: str) -> None:
+        if not (member.endswith("TRef") or member.endswith("TRefs")):
+            return
+        typ, container = inner(ann)
+        expected = "List" if member.endswith("TRefs") else "Optional"
+        if typ != "TRefType":
+            rep.fail(
+                "TREF",
+                "`%s` is annotated `%s`; `%s` must use `TRefType` (Kind `tref`), not `%s`" % (where, ann_text(ann), member, typ),
+            )
+        elif container != expected:
+            rep.warn(
+                "TREF",
+                "`%s` is annotated `%s`; expected `%s[TRefType]` for `%s`" % (where, ann_text(ann), expected, member),
+            )
+
+    for stmt in node.body:
+        if isinstance(stmt, ast.AnnAssign) and isinstance(stmt.target, ast.Name):
+            inspect(stmt.target.id, stmt.annotation, stmt.target.id)
+        elif isinstance(stmt, ast.FunctionDef):
+            if stmt.name in ("__init__", "clear"):
+                for n in ast.walk(stmt):
+                    if isinstance(n, ast.AnnAssign) and isinstance(n.target, ast.Attribute) and isinstance(n.target.value, ast.Name) and n.target.value.id == "self":
+                        inspect(n.target.attr, n.annotation, "self." + n.target.attr)
+            if stmt.name.startswith("get") and stmt.returns is not None:
+                inspect(stmt.name[3:4].lower() + stmt.name[4:], stmt.returns, stmt.name)
+            if stmt.name.startswith("set") and len(stmt.args.args) >= 2 and stmt.args.args[1].annotation is not None:
+                inspect(stmt.name[3:4].lower() + stmt.name[4:], stmt.args.args[1].annotation, stmt.name)
+
+
 def audit_one(cls: str, path: Path) -> Report:
     rep = Report()
     try:
@@ -1642,6 +1709,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_base(rep, cls, node, enum)
     check_write_order(rep, cls, enum)
     check_members(rep, cls, node, enum)
+    check_tref(rep, node, text)
     check_pattern(rep, node)
     return rep
 
