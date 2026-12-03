@@ -7763,6 +7763,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def setDiagEventDebounceCounterBased(self, element: ET.Element, algorithm: DiagEventDebounceCounterBased):
         child_element = ET.SubElement(element, "DIAG-EVENT-DEBOUNCE-COUNTER-BASED")
+        self.writeIdentifiable(child_element, algorithm)
         self.setChildElementOptionalIntegerValue(child_element, "COUNTER-BASED-FDC-THRESHOLD-STORAGE-VALUE", algorithm.getCounterBasedFdcThresholdStorageValue())
         self.setChildElementOptionalIntegerValue(child_element, "COUNTER-DECREMENT-STEP-SIZE", algorithm.getCounterDecrementStepSize())
         self.setChildElementOptionalIntegerValue(child_element, "COUNTER-FAILED-THRESHOLD", algorithm.getCounterFailedThreshold())
@@ -8039,7 +8040,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         needs = parent.getServiceNeeds()
         if needs is not None:
             child_element = ET.SubElement(element, "SERVICE-NEEDS")
-            if isinstance(needs, NvBlockNeeds):
+            if isinstance(needs, BswMgrNeeds):
+                self.writeBswMgrNeeds(child_element, needs)
+            elif isinstance(needs, NvBlockNeeds):
                 self.writeNvBlockNeeds(child_element, needs)
             elif isinstance(needs, DiagnosticCommunicationManagerNeeds):
                 self.writeDiagnosticCommunicationManagerNeeds(child_element, needs)
@@ -9893,9 +9896,13 @@ class ARXMLWriter(AbstractARXMLWriter):
             for prefix in prefixes:
                 if isinstance(prefix, BswSchedulerNamePrefix):
                     child = ET.SubElement(prefixes_tag, "BSW-SCHEDULER-NAME-PREFIX")
-                    self.writeImplementationProps(child, prefix)
+                    self.writeBswSchedulerNamePrefix(child, prefix)
                 else:
                     self.notImplemented("Unsupported Scheduler Name Prefix <%s>" % type(prefix))
+
+    def writeBswSchedulerNamePrefix(self, element: ET.Element, prefix: BswSchedulerNamePrefix):
+        self.writeImplementationProps(element, prefix)
+        self.writeVariationPointCapable(element, prefix)
 
     def writeBswInternalBehaviorDistinguishedPartitions(self, element: ET.Element, behavior: BswInternalBehavior):
         partitions = behavior.getDistinguishedPartitions()
@@ -9904,9 +9911,13 @@ class ARXMLWriter(AbstractARXMLWriter):
             for partition in partitions:
                 if isinstance(partition, BswDistinguishedPartition):
                     child = ET.SubElement(partitions_tag, "BSW-DISTINGUISHED-PARTITION")
-                    self.writeReferrable(child, partition)
+                    self.writeBswDistinguishedPartition(child, partition)
                 else:
                     self.notImplemented("Unsupported Distinguished Partition <%s>" % type(partition))
+
+    def writeBswDistinguishedPartition(self, element: ET.Element, partition: BswDistinguishedPartition):
+        self.writeReferrable(element, partition)
+        self.writeVariationPointCapable(element, partition)
 
     def writeBswModuleDescriptionInternalBehaviors(self, element: ET.Element, desc: BswModuleDescription):
         behaviors = desc.getInternalBehaviors()
@@ -18413,6 +18424,13 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("SignalServiceTranslationElementProps %s" % element_props.getShortName())
         child_element = ET.SubElement(element, "SIGNAL-SERVICE-TRANSLATION-ELEMENT-PROPS")
         self.writeIdentifiable(child_element, element_props)
+        dp_ref = element_props.getElement()
+        if dp_ref is not None:
+            outer_element = ET.SubElement(child_element, "ELEMENT")
+            if isinstance(dp_ref, ImplementationDataTypeElementInPortInterfaceRef):
+                self.writeImplementationDataTypeElementInPortInterfaceRef(outer_element, dp_ref)
+            else:
+                self.writeDataPrototypeInPortInterfaceRef(outer_element, cast(DataPrototypeInPortInterfaceRef, dp_ref))
         self.setDataFilter(child_element, "FILTER", element_props.getFilter())
         self.setChildElementOptionalBooleanValue(child_element, "TRANSMISSION-TRIGGER", element_props.getTransmissionTrigger())
 

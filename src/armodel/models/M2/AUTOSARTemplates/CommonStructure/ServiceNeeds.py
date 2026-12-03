@@ -1308,13 +1308,13 @@ class DiagEventDebounceCounterBased(DiagEventDebounceAlgorithm):
 
     def getCounterBasedFdcThresholdStorageValue(self) -> Optional[Integer]:
         """
-        Threshold to allocate an event memory entry and to capture the Freeze Frame.
+        Threshold to allocate an event memory entry and to capture the Freeze Frame. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         """
         return self.counterBasedFdcThresholdStorageValue
 
     def setCounterBasedFdcThresholdStorageValue(self, value: Optional[Integer]) -> DiagEventDebounceCounterBased:
         """
-        Threshold to allocate an event memory entry and to capture the Freeze Frame.
+        Threshold to allocate an event memory entry and to capture the Freeze Frame. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         A None value is a no-op and does not overwrite an existing counterBasedFdcThresholdStorageValue.
         """
         if value is not None:
@@ -1323,13 +1323,13 @@ class DiagEventDebounceCounterBased(DiagEventDebounceAlgorithm):
 
     def getCounterDecrementStepSize(self) -> Optional[Integer]:
         """
-        This value shall be taken to decrement the internal debounce counter.
+        This value shall be taken to decrement the internal debounce counter. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         """
         return self.counterDecrementStepSize
 
     def setCounterDecrementStepSize(self, value: Optional[Integer]) -> DiagEventDebounceCounterBased:
         """
-        This value shall be taken to decrement the internal debounce counter.
+        This value shall be taken to decrement the internal debounce counter. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         A None value is a no-op and does not overwrite an existing counterDecrementStepSize.
         """
         if value is not None:
@@ -1338,13 +1338,13 @@ class DiagEventDebounceCounterBased(DiagEventDebounceAlgorithm):
 
     def getCounterFailedThreshold(self) -> Optional[Integer]:
         """
-        This value defines the event-specific limit that indicates the "failed" counter status.
+        This value defines the event-specific limit that indicates the "failed" counter status. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         """
         return self.counterFailedThreshold
 
     def setCounterFailedThreshold(self, value: Optional[Integer]) -> DiagEventDebounceCounterBased:
         """
-        This value defines the event-specific limit that indicates the "failed" counter status.
+        This value defines the event-specific limit that indicates the "failed" counter status. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         A None value is a no-op and does not overwrite an existing counterFailedThreshold.
         """
         if value is not None:
@@ -1353,13 +1353,13 @@ class DiagEventDebounceCounterBased(DiagEventDebounceAlgorithm):
 
     def getCounterIncrementStepSize(self) -> Optional[Integer]:
         """
-        This value shall be taken to increment the internal debounce counter.
+        This value shall be taken to increment the internal debounce counter. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         """
         return self.counterIncrementStepSize
 
     def setCounterIncrementStepSize(self, value: Optional[Integer]) -> DiagEventDebounceCounterBased:
         """
-        This value shall be taken to increment the internal debounce counter.
+        This value shall be taken to increment the internal debounce counter. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         A None value is a no-op and does not overwrite an existing counterIncrementStepSize.
         """
         if value is not None:
@@ -1368,13 +1368,13 @@ class DiagEventDebounceCounterBased(DiagEventDebounceAlgorithm):
 
     def getCounterJumpDown(self) -> Optional[Boolean]:
         """
-        This value activates or deactivates the counter jump-down behavior.
+        This value activates or deactivates the counter jump-down behavior. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         """
         return self.counterJumpDown
 
     def setCounterJumpDown(self, value: Optional[Boolean]) -> DiagEventDebounceCounterBased:
         """
-        This value activates or deactivates the counter jump-down behavior.
+        This value activates or deactivates the counter jump-down behavior. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         A None value is a no-op and does not overwrite an existing counterJumpDown.
         """
         if value is not None:
@@ -1383,13 +1383,13 @@ class DiagEventDebounceCounterBased(DiagEventDebounceAlgorithm):
 
     def getCounterJumpDownValue(self) -> Optional[Integer]:
         """
-        This value represents the initial value of the internal debounce counter if the counting direction changes from incrementing to decrementing.
+        This value represents the initial value of the internal debounce counter if the counting direction changes from incrementing to decrementing. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         """
         return self.counterJumpDownValue
 
     def setCounterJumpDownValue(self, value: Optional[Integer]) -> DiagEventDebounceCounterBased:
         """
-        This value represents the initial value of the internal debounce counter if the counting direction changes from incrementing to decrementing.
+        This value represents the initial value of the internal debounce counter if the counting direction changes from incrementing to decrementing. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         A None value is a no-op and does not overwrite an existing counterJumpDownValue.
         """
         if value is not None:
@@ -1398,13 +1398,13 @@ class DiagEventDebounceCounterBased(DiagEventDebounceAlgorithm):
 
     def getCounterJumpUp(self) -> Optional[Boolean]:
         """
-        This value activates or deactivates the counter jump-up behavior.
+        This value activates or deactivates the counter jump-up behavior. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         """
         return self.counterJumpUp
 
     def setCounterJumpUp(self, value: Optional[Boolean]) -> DiagEventDebounceCounterBased:
         """
-        This value activates or deactivates the counter jump-up behavior.
+        This value activates or deactivates the counter jump-up behavior. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         A None value is a no-op and does not overwrite an existing counterJumpUp.
         """
         if value is not None:
@@ -1413,13 +1413,13 @@ class DiagEventDebounceCounterBased(DiagEventDebounceAlgorithm):
 
     def getCounterJumpUpValue(self) -> Optional[Integer]:
         """
-        This value represents the initial value of the internal debounce counter if the counting direction changes from decrementing to incrementing.
+        This value represents the initial value of the internal debounce counter if the counting direction changes from decrementing to incrementing. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         """
         return self.counterJumpUpValue
 
     def setCounterJumpUpValue(self, value: Optional[Integer]) -> DiagEventDebounceCounterBased:
         """
-        This value represents the initial value of the internal debounce counter if the counting direction changes from decrementing to incrementing.
+        This value represents the initial value of the internal debounce counter if the counting direction changes from decrementing to incrementing. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         A None value is a no-op and does not overwrite an existing counterJumpUpValue.
         """
         if value is not None:
@@ -1428,13 +1428,13 @@ class DiagEventDebounceCounterBased(DiagEventDebounceAlgorithm):
 
     def getCounterPassedThreshold(self) -> Optional[Integer]:
         """
-        This value defines the event-specific limit that indicates the "passed" counter status.
+        This value defines the event-specific limit that indicates the "passed" counter status. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         """
         return self.counterPassedThreshold
 
     def setCounterPassedThreshold(self, value: Optional[Integer]) -> DiagEventDebounceCounterBased:
         """
-        This value defines the event-specific limit that indicates the "passed" counter status.
+        This value defines the event-specific limit that indicates the "passed" counter status. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         A None value is a no-op and does not overwrite an existing counterPassedThreshold.
         """
         if value is not None:
@@ -1487,13 +1487,13 @@ class DiagEventDebounceTimeBased(DiagEventDebounceAlgorithm):
 
     def getTimeBasedFdcThresholdStorageValue(self) -> Optional[TimeValue]:
         """
-        Threshold to allocate an event memory entry and to capture the Freeze Frame.
+        Threshold to allocate an event memory entry and to capture the Freeze Frame. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         """
         return self.timeBasedFdcThresholdStorageValue
 
     def setTimeBasedFdcThresholdStorageValue(self, value: Optional[TimeValue]) -> DiagEventDebounceTimeBased:
         """
-        Threshold to allocate an event memory entry and to capture the Freeze Frame.
+        Threshold to allocate an event memory entry and to capture the Freeze Frame. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         A None value is a no-op and does not overwrite an existing timeBasedFdcThresholdStorageValue.
         """
         if value is not None:
@@ -1502,13 +1502,13 @@ class DiagEventDebounceTimeBased(DiagEventDebounceAlgorithm):
 
     def getTimeFailedThreshold(self) -> Optional[TimeValue]:
         """
-        This value represents the event-specific delay indicating the "failed" status.
+        This value represents the event-specific delay indicating the "failed" status. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         """
         return self.timeFailedThreshold
 
     def setTimeFailedThreshold(self, value: Optional[TimeValue]) -> DiagEventDebounceTimeBased:
         """
-        This value represents the event-specific delay indicating the "failed" status.
+        This value represents the event-specific delay indicating the "failed" status. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         A None value is a no-op and does not overwrite an existing timeFailedThreshold.
         """
         if value is not None:
@@ -1517,13 +1517,13 @@ class DiagEventDebounceTimeBased(DiagEventDebounceAlgorithm):
 
     def getTimePassedThreshold(self) -> Optional[TimeValue]:
         """
-        This value represents the event-specific delay indicating the "passed" status.
+        This value represents the event-specific delay indicating the "passed" status. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         """
         return self.timePassedThreshold
 
     def setTimePassedThreshold(self, value: Optional[TimeValue]) -> DiagEventDebounceTimeBased:
         """
-        This value represents the event-specific delay indicating the "passed" status.
+        This value represents the event-specific delay indicating the "passed" status. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         A None value is a no-op and does not overwrite an existing timePassedThreshold.
         """
         if value is not None:

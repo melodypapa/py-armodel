@@ -1754,8 +1754,10 @@ class BswDataSendPolicy(BswApiOptions, VariationPointCapable):
     # [x] __init__                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getProvidedDataRef       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setProvidedDataRef       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getProviedeDataRef       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11  (obsolete, PROVIEDE-DATA-REF)
-    # [x] setProviedeDataRef       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11  (obsolete, PROVIEDE-DATA-REF)
+    # [x] getProviedeDataRef       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setProviedeDataRef       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # note: getProviedeDataRef/setProviedeDataRef model the legacy misspelled PROVIEDE-DATA-REF
+    #       (atp.Status="obsolete" in R23-11) — accepted legacy member, see the deviation tracker.
 
     def __init__(self):
         super().__init__()

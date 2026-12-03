@@ -205,6 +205,7 @@ class TestSwcServiceDependency:
     def test_create_needs_factories_and_type_getters(self):
         """Every concrete ServiceNeeds subtype factory: create -> typed getter -> duplicate returns existing."""
         from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import (
+            BswMgrNeeds,
             ComMgrUserNeeds,
             CryptoKeyManagementNeeds,
             CryptoServiceJobNeeds,
@@ -264,6 +265,7 @@ class TestSwcServiceDependency:
         )
 
         factory_getter_type = [
+            ("createBswMgrNeeds", "getBswMgrNeeds", BswMgrNeeds),
             ("createNvBlockNeeds", "getNvBlockNeeds", NvBlockNeeds),
             ("createDiagnosticCommunicationManagerNeeds", "getDiagnosticCommunicationManagerNeeds", DiagnosticCommunicationManagerNeeds),
             ("createDiagnosticComponentNeeds", None, DiagnosticComponentNeeds),
@@ -339,7 +341,8 @@ class TestSwcServiceDependency:
                 first_needs = needs
             last_needs = needs
 
-        duplicate = service_dep.createNvBlockNeeds("Needs0")
+        first_factory = factory_getter_type[0][0]
+        duplicate = getattr(service_dep, first_factory)("Needs0")
         assert duplicate is first_needs
         assert service_dep.getServiceNeeds() is last_needs
 

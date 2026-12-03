@@ -3267,6 +3267,21 @@ class TestAdditionalOrchestratorCoverage:
             warning_parser.readSwcServiceDependencyServiceNeeds(element, dependency)
         assert any("Unsupported" in r.getMessage() for r in caplog.records)
 
+    def test_readSwcServiceDependencyServiceNeeds_BswMgrNeeds(self, parser):
+        """BSW-MGR-NEEDS is in the SWC-SERVICE-DEPENDENCY choice (XSD line 117521); the Swc-side dispatch must build it."""
+        from armodel.models import ApplicationSwComponentType
+        from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import BswMgrNeeds
+
+        swc = ApplicationSwComponentType(parent=_autosar_root(), short_name="swc")
+        behavior = swc.createSwcInternalBehavior("bh")
+        dependency = behavior.createSwcServiceDependency("dep")
+        element = _snip("<SERVICE-NEEDS><BSW-MGR-NEEDS><SHORT-NAME>bmn</SHORT-NAME></BSW-MGR-NEEDS></SERVICE-NEEDS>", root_tag="SWC-SERVICE-DEPENDENCY")
+        parser.readSwcServiceDependencyServiceNeeds(element, dependency)
+        needs = dependency.getBswMgrNeeds()
+        assert len(needs) == 1
+        assert isinstance(needs[0], BswMgrNeeds)
+        assert needs[0].getShortName() == "bmn"
+
     def test_readErrorTracerNeeds_dispatch(self, parser):
         from armodel.models import ApplicationSwComponentType
 
