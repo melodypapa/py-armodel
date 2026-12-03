@@ -338,17 +338,17 @@ class CompuNominatorDenominator(ARObject):
         super().__init__()
 
         # this is the list of polynomial factors. Note that the first vf represents the power=0. The polynomial is v[0] * xˆ0 + v[1] * xˆ1 ... Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime xml.roleElement=true xml.roleWrapperElement=false xml.sequenceOffset=20 xml.typeElement=false xml.typeWrapperElement=false
-        self.v: List[Numerical] = []
+        self.vs: List[Numerical] = []
 
     def addV(self, value: Numerical):
         """this is the list of polynomial factors. Note that the first vf represents the power=0. The polynomial is v[0] * xˆ0 + v[1] * xˆ1 ... Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime xml.roleElement=true xml.roleWrapperElement=false xml.sequenceOffset=20 xml.typeElement=false xml.typeWrapperElement=false. Does nothing if value is None."""
         if value is not None:
-            self.v.append(value)
+            self.vs.append(value)
         return self
 
     def getVs(self) -> List[Numerical]:
         """this is the list of polynomial factors. Note that the first vf represents the power=0. The polynomial is v[0] * xˆ0 + v[1] * xˆ1 ... Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime xml.roleElement=true xml.roleWrapperElement=false xml.sequenceOffset=20 xml.typeElement=false xml.typeWrapperElement=false."""
-        return self.v
+        return self.vs
 
 
 class CompuScale(ARObject, VariationPointCapable):

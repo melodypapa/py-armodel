@@ -564,9 +564,9 @@ class TestBuildActionRoundTrip:
 
         assert [ref.getValue() for ref in reloaded.getPredecessorActionRefs()] == ["/first", "/second"]
         assert [ref.getValue() for ref in reloaded.getFollowUpActionRefs()] == ["/next"]
-        assert [str(data.getRole()) for data in reloaded.getCreatedDatas()] == ["created_one", "created_two"]
-        assert [str(data.getRole()) for data in reloaded.getInputDatas()] == ["input_one"]
-        assert [str(data.getRole()) for data in reloaded.getModifiedDatas()] == ["modified_one"]
+        assert [str(data.getRole()) for data in reloaded.getCreatedData()] == ["created_one", "created_two"]
+        assert [str(data.getRole()) for data in reloaded.getInputData()] == ["input_one"]
+        assert [str(data.getRole()) for data in reloaded.getModifiedData()] == ["modified_one"]
         assert reloaded.getRequiredEnvironmentRef().getValue() == "/Environment"
 
     def test_round_trip_empty_action_omits_wrappers(self):
@@ -588,7 +588,7 @@ class TestBuildActionRoundTrip:
 
         assert reloaded.getPredecessorActionRefs() == []
         assert reloaded.getFollowUpActionRefs() == []
-        assert reloaded.getCreatedDatas() == []
-        assert reloaded.getInputDatas() == []
-        assert reloaded.getModifiedDatas() == []
+        assert reloaded.getCreatedData() == []
+        assert reloaded.getInputData() == []
+        assert reloaded.getModifiedData() == []
         assert reloaded.getRequiredEnvironmentRef() is None

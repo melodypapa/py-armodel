@@ -123,7 +123,7 @@ class Paginateable(DocumentViewSelectable, ABC):
         super().__init__()
 
         # This attributes allows to specify a forced page break. Tags: xml.attribute=true
-        self.chapterBreak: Optional[ChapterEnumBreak] = None
+        self.break_: Optional[ChapterEnumBreak] = None
 
         # This attribute denotes the pagination policy. In particular it defines if the containing text block shall be kept together with the previous block. Tags: xml.attribute=true
         self.keepWithPrevious: Optional[KeepWithPreviousEnum] = None
@@ -132,14 +132,14 @@ class Paginateable(DocumentViewSelectable, ABC):
         """
         This attributes allows to specify a forced page break. Tags: xml.attribute=true
         """
-        return self.chapterBreak
+        return self.break_
 
     def setBreak(self, value: Optional[ChapterEnumBreak]) -> "Paginateable":
         """
-        This attributes allows to specify a forced page break. Tags: xml.attribute=true. A None value is a no-op and does not overwrite an existing chapterBreak.
+        This attributes allows to specify a forced page break. Tags: xml.attribute=true. A None value is a no-op and does not overwrite an existing break_.
         """
         if value is not None:
-            self.chapterBreak = value
+            self.break_ = value
         return self
 
     def getKeepWithPrevious(self) -> Optional[KeepWithPreviousEnum]:

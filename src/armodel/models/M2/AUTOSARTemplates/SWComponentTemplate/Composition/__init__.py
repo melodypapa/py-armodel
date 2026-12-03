@@ -10,7 +10,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition.Instance
 )
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition.InstanceRefs import RPortInCompositionInstanceRef
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import SwComponentType
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, RefType, TimeValue
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, RefType, TRefType, TimeValue
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
     Identifiable as Identifiable,
@@ -34,18 +34,18 @@ class SwComponentPrototype(AtpPrototype, VariationPointCapable):
         super().__init__(parent, short_name)
 
         # Type of the instance.
-        self.typeTRef: Optional[RefType] = None
+        self.typeTRef: Optional[TRefType] = None
 
-    def getTypeTRef(self) -> Optional[RefType]:
+    def getTypeTRef(self) -> Optional[TRefType]:
         """
         Type of the instance.
 
         Returns:
-            RefType referencing the SwComponentType, or None if not set
+            TRefType referencing the SwComponentType, or None if not set
         """
         return self.typeTRef
 
-    def setTypeTRef(self, value: Optional[RefType]) -> "SwComponentPrototype":
+    def setTypeTRef(self, value: Optional[TRefType]) -> "SwComponentPrototype":
         """
         Type of the instance. A None value is a no-op and does not overwrite an existing reference.
 

@@ -4,6 +4,7 @@ from abc import ABC
 from typing import TYPE_CHECKING, Optional
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     AREnum,
+    RefType,
     String,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Enumerations import (
@@ -26,7 +27,6 @@ from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import (
 )
 
 if TYPE_CHECKING:
-    from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import Traceable
     from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Std, Xdoc, Xfile
     from armodel.models.M2.MSR.Documentation.TextModel.SingleLanguageData import SlOverviewParagraph
 
@@ -573,7 +573,7 @@ class MixedContentForOverviewParagraph(ARObject, AtpMixedString, ABC):
         self.sup: Optional[Superscript] = None
 
         # This allows to place an arbitrary reference to a traceable object in documentation.
-        self.traceRef: Optional[Traceable] = None
+        self.traceRef: Optional[RefType] = None
 
         # This is a technical term. Tags: xml.sequenceOffset=30
         self.tt: Optional[Tt] = None
@@ -668,13 +668,13 @@ class MixedContentForOverviewParagraph(ARObject, AtpMixedString, ABC):
             self.sup = value
         return self
 
-    def getTraceRef(self) -> Optional[Traceable]:
+    def getTraceRef(self) -> Optional[RefType]:
         """
         This allows to place an arbitrary reference to a traceable object in documentation.
         """
         return self.traceRef
 
-    def setTraceRef(self, value: Optional[Traceable]) -> MixedContentForOverviewParagraph:
+    def setTraceRef(self, value: Optional[RefType]) -> MixedContentForOverviewParagraph:
         """
         This allows to place an arbitrary reference to a traceable object in documentation. A None value is a no-op and does not overwrite an existing traceRef.
         """
@@ -981,6 +981,7 @@ class MixedContentForParagraph(ARObject, ABC):
     # [x] getIe  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setIe  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getStd  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] createStd  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] setStd  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getSub  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setSub  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -991,13 +992,16 @@ class MixedContentForParagraph(ARObject, ABC):
     # [x] getTt  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setTt  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getXdoc  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] createXdoc  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] setXdoc  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getXfile  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] createXfile  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] setXfile  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getXref  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setXref  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getXrefTarget  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setXrefTarget  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getXrefTarget  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] createXrefTarget  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
     def __init__(self):
         if type(self) is MixedContentForParagraph:
@@ -1027,7 +1031,7 @@ class MixedContentForParagraph(ARObject, ABC):
         self.sup: Optional[Superscript] = None
 
         # This allows to place an arbitrary reference to a traceable object in documentation.
-        self.traceRef: Optional[Traceable] = None
+        self.traceRef: Optional[RefType] = None
 
         # This is a technical term.
         self.tt: Optional[Tt] = None
@@ -1157,13 +1161,13 @@ class MixedContentForParagraph(ARObject, ABC):
             self.sup = value
         return self
 
-    def getTraceRef(self) -> Optional[Traceable]:
+    def getTraceRef(self) -> Optional[RefType]:
         """
         This allows to place an arbitrary reference to a traceable object in documentation.
         """
         return self.traceRef
 
-    def setTraceRef(self, value: Optional[Traceable]) -> MixedContentForParagraph:
+    def setTraceRef(self, value: Optional[RefType]) -> MixedContentForParagraph:
         """
         This allows to place an arbitrary reference to a traceable object in documentation. A None value is a no-op and does not overwrite an existing traceRef.
         """

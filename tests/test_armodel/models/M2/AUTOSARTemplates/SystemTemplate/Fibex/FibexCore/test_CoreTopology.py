@@ -1183,7 +1183,7 @@ class TestCanCluster:
 
     INHERITED_MEMBERS = [
         "baudrate",
-        "physicalChannel",
+        "physicalChannels",
         "protocolName",
         "protocolVersion",
         "busOffRecovery",

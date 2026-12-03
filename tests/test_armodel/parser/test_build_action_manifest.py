@@ -282,10 +282,10 @@ class TestReadBuildAction:
         # BuildAction own attributes
         assert [ref.getValue() for ref in action.getPredecessorActionRefs()] == ["/first", "/second"]
         assert [ref.getValue() for ref in action.getFollowUpActionRefs()] == ["/next"]
-        assert [str(data.getRole()) for data in action.getCreatedDatas()] == ["created_one", "created_two"]
-        assert [str(data.getRole()) for data in action.getInputDatas()] == ["input_one"]
-        assert [str(data.getRole()) for data in action.getModifiedDatas()] == ["modified_one"]
-        assert isinstance(action.getCreatedDatas()[0], BuildActionIoElement)
+        assert [str(data.getRole()) for data in action.getCreatedData()] == ["created_one", "created_two"]
+        assert [str(data.getRole()) for data in action.getInputData()] == ["input_one"]
+        assert [str(data.getRole()) for data in action.getModifiedData()] == ["modified_one"]
+        assert isinstance(action.getCreatedData()[0], BuildActionIoElement)
         assert action.getRequiredEnvironmentRef().getValue() == "/Environment"
 
     def test_read_empty_wrappers(self):
@@ -299,9 +299,9 @@ class TestReadBuildAction:
 
         assert action.getPredecessorActionRefs() == []
         assert action.getFollowUpActionRefs() == []
-        assert action.getCreatedDatas() == []
-        assert action.getInputDatas() == []
-        assert action.getModifiedDatas() == []
+        assert action.getCreatedData() == []
+        assert action.getInputData() == []
+        assert action.getModifiedData() == []
         assert action.getRequiredEnvironmentRef() is None
 
     def test_read_absent_wrappers(self):
@@ -312,9 +312,9 @@ class TestReadBuildAction:
 
         assert action.getPredecessorActionRefs() == []
         assert action.getFollowUpActionRefs() == []
-        assert action.getCreatedDatas() == []
-        assert action.getInputDatas() == []
-        assert action.getModifiedDatas() == []
+        assert action.getCreatedData() == []
+        assert action.getInputData() == []
+        assert action.getModifiedData() == []
         assert action.getRequiredEnvironmentRef() is None
         assert action.getCategory() is None
 

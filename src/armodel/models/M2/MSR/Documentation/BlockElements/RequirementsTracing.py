@@ -137,14 +137,12 @@ class StructuredReq(Traceable, Identifiable, VariationPointCapable):
     # [x] setType                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getUseCase             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setUseCase             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getVariationPoint      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11  (inherited from VariationPointCapable; XSD VARIATION-POINT)
-    # [x] setVariationPoint      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11  (inherited from VariationPointCapable; XSD VARIATION-POINT)
 
     def __init__(self, parent, short_name: str):
         super().__init__(parent, short_name)
 
         # This attribute represents the platform the requirement is assigned to.
-        self.appliesTo: List[StandardNameEnum] = []
+        self.appliesTos: List[StandardNameEnum] = []
 
         # This represents an informal specification of conflicts.
         self.conflicts: Optional[DocumentationBlock] = None
@@ -189,7 +187,7 @@ class StructuredReq(Traceable, Identifiable, VariationPointCapable):
         Returns:
             The platforms the requirement is assigned to
         """
-        return self.appliesTo
+        return self.appliesTos
 
     def addAppliesTo(self, value: Optional[StandardNameEnum]) -> StructuredReq:
         """
@@ -199,7 +197,7 @@ class StructuredReq(Traceable, Identifiable, VariationPointCapable):
             self for method chaining
         """
         if value is not None:
-            self.appliesTo.append(value)
+            self.appliesTos.append(value)
         return self
 
     def getConflicts(self) -> Optional[DocumentationBlock]:

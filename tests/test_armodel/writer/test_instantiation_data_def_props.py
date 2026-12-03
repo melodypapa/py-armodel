@@ -182,7 +182,7 @@ class TestWriteReadRoundTrip:
         reloaded_behavior = SwcInternalBehavior(AUTOSAR.getInstance().createARPackage("Pkg2"), "behavior")
         parser.readSwcInternalBehaviorInstantiationDataDefProps(element, reloaded_behavior)
 
-        props = reloaded_behavior.getInstantiationDataDefPropss()[0]
+        props = reloaded_behavior.getInstantiationDataDefProps()[0]
         parameter_instance = props.getParameterInstance()
         assert isinstance(parameter_instance, AutosarParameterRef)
         assert parameter_instance.getLocalParameterRef().getValue() == "/Swc/LocalParameter"
@@ -218,7 +218,7 @@ class TestWriteReadRoundTrip:
         reloaded_behavior = SwcInternalBehavior(AUTOSAR.getInstance().createARPackage("Pkg2"), "behavior")
         parser.readSwcInternalBehaviorInstantiationDataDefProps(element, reloaded_behavior)
 
-        reloaded = reloaded_behavior.getInstantiationDataDefPropss()[0]
+        reloaded = reloaded_behavior.getInstantiationDataDefProps()[0]
         assert reloaded.getParameterInstance() is None
         assert reloaded.getSwDataDefProps() is None
         assert reloaded.getVariableInstance() is None

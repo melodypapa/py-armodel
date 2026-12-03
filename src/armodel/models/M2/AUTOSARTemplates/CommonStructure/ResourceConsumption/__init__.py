@@ -173,24 +173,24 @@ class ResourceConsumption(Identifiable):
     # [x] __init__               [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] addAccessCountSet      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getAccessCountSets     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getExecutionTimes      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getHeapUsages          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getMemorySections      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getMemorySection       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getSectionNamePrefixes [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getStackUsages         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] createAnalyzedExecutionTime       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createMeasuredExecutionTime       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createRoughEstimateOfExecutionTime [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createSimulatedExecutionTime      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getExecutionTimes      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] createMeasuredHeapUsage            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createRoughEstimateHeapUsage       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createWorstCaseHeapUsage           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getHeapUsages          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] createMemorySection                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getMemorySections      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] getMemorySection       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] createSectionNamePrefix           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getSectionNamePrefixes [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] createMeasuredStackUsage           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createRoughEstimateStackUsage      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createWorstCaseStackUsage          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getStackUsages         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)

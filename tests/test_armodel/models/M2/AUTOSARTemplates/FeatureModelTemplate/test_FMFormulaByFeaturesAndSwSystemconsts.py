@@ -41,8 +41,8 @@ class TestFMFormulaByFeaturesAndSwSystemconsts:
         obj = _ConcreteFormula()
         assert obj.getFeatureRef() is None
         assert obj.getMixedString() is None
-        assert obj.getAtpReferences() == []
-        assert obj.getAtpStringReferences() is None or obj.getAtpStringReferences() == []
+        assert obj.getAtpReferenceRefs() == []
+        assert obj.getAtpStringReferenceRefs() is None or obj.getAtpStringReferenceRefs() == []
 
     def test_base_chain(self):
         assert issubclass(FMFormulaByFeaturesAndSwSystemconsts, SwSystemconstDependentFormula)

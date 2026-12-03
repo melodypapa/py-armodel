@@ -2453,7 +2453,7 @@ class TestBswServiceDependencyHandlers:
 
         assert dependency.getIdent().getShortName() == "ident"
         assert dependency.getAssignedData()[0].getRole().getValue() == "theRole"
-        assert dependency.getAssignedEntryRole()[0].getRole().getValue() == "errorNotification"
+        assert dependency.getAssignedEntryRoles()[0].getRole().getValue() == "errorNotification"
         assert dependency.getServiceNeeds().getShortName() == "needs"
 
     def test_readBswServiceDependency_com_mgr_needs(self, parser):
@@ -2496,7 +2496,7 @@ class TestBswServiceDependencyHandlers:
 
         assert dependency.getIdent() is None
         assert dependency.getAssignedData() == []
-        assert dependency.getAssignedEntryRole() == []
+        assert dependency.getAssignedEntryRoles() == []
         assert dependency.getServiceNeeds() is None
 
     def test_readBswServiceDependency_diagnostic_enable_condition_needs(self, parser):

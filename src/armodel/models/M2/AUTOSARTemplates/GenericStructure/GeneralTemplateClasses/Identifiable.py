@@ -434,6 +434,7 @@ class Identifiable(MultilanguageReferrable, ABC):
 
         # Element collection registry (shared infra; kept on Identifiable because some direct subclasses, e.g. Fibex PhysicalChannel, are not CollectableElement).
         self.referrableElements: List[Referrable] = []
+
         self.referrableElementMappings: Dict[str, List[Referrable]] = {}
 
     def getAdminData(self) -> Optional[AdminData]:

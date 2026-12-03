@@ -57,7 +57,7 @@ class TestReadSwcInternalBehaviorInstantiationDataDefProps:
 
         parser.readSwcInternalBehaviorInstantiationDataDefProps(element, behavior)
 
-        props_list = behavior.getInstantiationDataDefPropss()
+        props_list = behavior.getInstantiationDataDefProps()
         assert len(props_list) == 1
         props = props_list[0]
         parameter_instance = props.getParameterInstance()
@@ -80,7 +80,7 @@ class TestReadSwcInternalBehaviorInstantiationDataDefProps:
 
         parser.readSwcInternalBehaviorInstantiationDataDefProps(element, behavior)
 
-        props = behavior.getInstantiationDataDefPropss()[0]
+        props = behavior.getInstantiationDataDefProps()[0]
         assert props.getParameterInstance() is None
         assert props.getSwDataDefProps() is None
         assert props.getVariableInstance() is None
@@ -93,7 +93,7 @@ class TestReadSwcInternalBehaviorInstantiationDataDefProps:
 
         parser.readSwcInternalBehaviorInstantiationDataDefProps(element, behavior)
 
-        assert behavior.getInstantiationDataDefPropss() == []
+        assert behavior.getInstantiationDataDefProps() == []
 
     def test_dispatch_ar_object_attributes_read(self, parser):
         """Test that the ARObject base attributes (S checksum, T timestamp) are read."""
@@ -103,7 +103,7 @@ class TestReadSwcInternalBehaviorInstantiationDataDefProps:
 
         parser.readSwcInternalBehaviorInstantiationDataDefProps(element, behavior)
 
-        props = behavior.getInstantiationDataDefPropss()[0]
+        props = behavior.getInstantiationDataDefProps()[0]
         assert props.getChecksum() is not None
         assert props.getChecksum().getValue() == "ck1"
         assert props.getTimestamp() is not None
@@ -120,7 +120,7 @@ class TestReadNvBlockDescriptorInstantiationDataDefProps:
 
         parser.readNvBlockDescriptor(element, descriptor)
 
-        props_list = descriptor.getInstantiationDataDefPropss()
+        props_list = descriptor.getInstantiationDataDefProps()
         assert len(props_list) == 1
         props = props_list[0]
         assert props.getParameterInstance().getLocalParameterRef().getValue() == "/Swc/LocalParameter"
@@ -135,4 +135,4 @@ class TestReadNvBlockDescriptorInstantiationDataDefProps:
 
         parser.readNvBlockDescriptor(element, descriptor)
 
-        assert descriptor.getInstantiationDataDefPropss() == []
+        assert descriptor.getInstantiationDataDefProps() == []

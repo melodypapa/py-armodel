@@ -299,11 +299,11 @@ NBD_ATTR_NOTES = {
     ),
     "constantValueMappingRefs": "Reference to the ConstantSpecificationMapping to be applied for the particular NVRAM Block",
     "dataTypeMappingRefs": "Reference to the DataTypeMapping to be applied for the particular NVRAM Block.",
-    "instantiationDataDefPropss": (
+    "instantiationDataDefProps": (
         "The purpose of InstantiationDataDefProps are the refinement of some data def properties of individual instantiations within the context of a NvBlockSwComponentType. "
         "The aggregation of InstantiationDataDefProps is subject to variability with the purpose to support the conditional existence of ports, component internal memory objects and those attributes."
     ),
-    "modeSwitchEventTriggeredActivitys": "This represents the collection of ModeSwitchEventTriggeredActivities related to the enclosing NvBlockDescriptor.",
+    "modeSwitchEventTriggeredActivities": "This represents the collection of ModeSwitchEventTriggeredActivities related to the enclosing NvBlockDescriptor.",
     "nvBlockDataMappings": (
         "Defines the mapping between the VariableDataPrototypes in the NvBlockComponents ports and the VariableDataPrototypes of the RAM Block. "
         "The aggregation of NvBlockDataMapping is subject to variability with the purpose to support the conditional existence of nv data ports."
@@ -325,8 +325,8 @@ NBD_LIST_ACCESSORS = {
     "clientServerPorts": ("getClientServerPorts", "addClientServerPort"),
     "constantValueMappingRefs": ("getConstantValueMappingRefs", "addConstantValueMappingRef"),
     "dataTypeMappingRefs": ("getDataTypeMappingRefs", "addDataTypeMappingRef"),
-    "instantiationDataDefPropss": ("getInstantiationDataDefPropss", "addInstantiationDataDefProps"),
-    "modeSwitchEventTriggeredActivitys": ("getModeSwitchEventTriggeredActivitys", "addModeSwitchEventTriggeredActivity"),
+    "instantiationDataDefProps": ("getInstantiationDataDefProps", "addInstantiationDataDefProps"),
+    "modeSwitchEventTriggeredActivities": ("getModeSwitchEventTriggeredActivities", "addModeSwitchEventTriggeredActivity"),
     "nvBlockDataMappings": ("getNvBlockDataMappings", "addNvBlockDataMapping"),
     "writingStrategies": ("getWritingStrategies", "addWritingStrategy"),
 }
@@ -384,8 +384,8 @@ class TestNvBlockDescriptor:
             "clientServerPorts": RoleBasedPortAssignment,
             "constantValueMappingRefs": RefType,
             "dataTypeMappingRefs": RefType,
-            "instantiationDataDefPropss": InstantiationDataDefProps,
-            "modeSwitchEventTriggeredActivitys": ModeSwitchEventTriggeredActivity,
+            "instantiationDataDefProps": InstantiationDataDefProps,
+            "modeSwitchEventTriggeredActivities": ModeSwitchEventTriggeredActivity,
             "nvBlockDataMappings": NvBlockDataMapping,
             "nvBlockNeeds": NvBlockNeeds,
             "ramBlock": VariableDataPrototype,
@@ -484,35 +484,35 @@ class TestNvBlockDescriptor:
         assert descriptor.getDataTypeMappingRefs() == [ref]
 
     def test_add_get_instantiation_data_def_propss(self):
-        """Test addInstantiationDataDefProps and getInstantiationDataDefPropss methods"""
+        """Test addInstantiationDataDefProps and getInstantiationDataDefProps methods"""
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import NvBlockDescriptor
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.InstantiationDataDefProps import InstantiationDataDefProps
 
         descriptor = NvBlockDescriptor(None, "NvBlockDesc")
 
-        assert descriptor.getInstantiationDataDefPropss() == []
+        assert descriptor.getInstantiationDataDefProps() == []
         props = InstantiationDataDefProps()
         assert descriptor.addInstantiationDataDefProps(props) is descriptor
-        assert descriptor.getInstantiationDataDefPropss() == [props]
+        assert descriptor.getInstantiationDataDefProps() == [props]
         descriptor.addInstantiationDataDefProps(props)
-        assert descriptor.getInstantiationDataDefPropss() == [props]
+        assert descriptor.getInstantiationDataDefProps() == [props]
         descriptor.addInstantiationDataDefProps(None)
-        assert descriptor.getInstantiationDataDefPropss() == [props]
+        assert descriptor.getInstantiationDataDefProps() == [props]
 
     def test_add_get_mode_switch_event_triggered_activitys(self):
-        """Test addModeSwitchEventTriggeredActivity and getModeSwitchEventTriggeredActivitys methods"""
+        """Test addModeSwitchEventTriggeredActivity and getModeSwitchEventTriggeredActivities methods"""
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import ModeSwitchEventTriggeredActivity, NvBlockDescriptor
 
         descriptor = NvBlockDescriptor(None, "NvBlockDesc")
 
-        assert descriptor.getModeSwitchEventTriggeredActivitys() == []
+        assert descriptor.getModeSwitchEventTriggeredActivities() == []
         activity = ModeSwitchEventTriggeredActivity()
         assert descriptor.addModeSwitchEventTriggeredActivity(activity) is descriptor
-        assert descriptor.getModeSwitchEventTriggeredActivitys() == [activity]
+        assert descriptor.getModeSwitchEventTriggeredActivities() == [activity]
         descriptor.addModeSwitchEventTriggeredActivity(activity)
-        assert descriptor.getModeSwitchEventTriggeredActivitys() == [activity]
+        assert descriptor.getModeSwitchEventTriggeredActivities() == [activity]
         descriptor.addModeSwitchEventTriggeredActivity(None)
-        assert descriptor.getModeSwitchEventTriggeredActivitys() == [activity]
+        assert descriptor.getModeSwitchEventTriggeredActivities() == [activity]
 
     def test_add_get_nv_block_data_mappings(self):
         """Test addNvBlockDataMapping and getNvBlockDataMappings methods"""

@@ -621,9 +621,9 @@ class TestReadAbstractEnumerationValueVariationPoint:
         assert probe.getBase() is not None
         assert isinstance(probe.getBase(), Identifier)
         assert probe.getBase().getValue() == "EnumMappingTables"
-        assert probe.getEnumTableRef() is not None
-        assert isinstance(probe.getEnumTableRef(), Ref)
-        assert probe.getEnumTableRef().getValue() == "ActiveComponent/E"
+        assert probe.getEnumTable() is not None
+        assert isinstance(probe.getEnumTable(), Ref)
+        assert probe.getEnumTable().getValue() == "ActiveComponent/E"
 
     def test_read_attributes_absent_leaves_fields_none(self, parser):
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling.AttributeValueVariationPoints import (
@@ -639,7 +639,7 @@ class TestReadAbstractEnumerationValueVariationPoint:
         parser.readAbstractEnumerationValueVariationPoint(element, probe)
 
         assert probe.getBase() is None
-        assert probe.getEnumTableRef() is None
+        assert probe.getEnumTable() is None
 
     def test_read_write_roundtrip(self, parser):
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
@@ -655,7 +655,7 @@ class TestReadAbstractEnumerationValueVariationPoint:
 
         probe = _Probe()
         probe.setBase(Identifier().setValue("EnumMappingTables"))
-        probe.setEnumTableRef(Ref().setValue("ActiveComponent/E"))
+        probe.setEnumTable(Ref().setValue("ActiveComponent/E"))
 
         import xml.etree.ElementTree as ET
 
@@ -667,5 +667,5 @@ class TestReadAbstractEnumerationValueVariationPoint:
 
         assert reparsed.getBase() is not None
         assert reparsed.getBase().getValue() == "EnumMappingTables"
-        assert reparsed.getEnumTableRef() is not None
-        assert reparsed.getEnumTableRef().getValue() == "ActiveComponent/E"
+        assert reparsed.getEnumTable() is not None
+        assert reparsed.getEnumTable().getValue() == "ActiveComponent/E"

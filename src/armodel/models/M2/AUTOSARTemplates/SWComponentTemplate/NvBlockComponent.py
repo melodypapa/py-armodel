@@ -213,9 +213,9 @@ class NvBlockDescriptor(AtpStructureElement, VariationPointCapable):
     # [x] addConstantValueMappingRef                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getDataTypeMappingRefs                     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] addDataTypeMappingRef                      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getInstantiationDataDefPropss              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] getInstantiationDataDefProps               [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] addInstantiationDataDefProps               [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getModeSwitchEventTriggeredActivitys       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] getModeSwitchEventTriggeredActivities      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] addModeSwitchEventTriggeredActivity        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getNvBlockDataMappings                     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] addNvBlockDataMapping                      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -245,10 +245,10 @@ class NvBlockDescriptor(AtpStructureElement, VariationPointCapable):
         self.dataTypeMappingRefs: List[RefType] = []
 
         # The purpose of InstantiationDataDefProps are the refinement of some data def properties of individual instantiations within the context of a NvBlockSwComponentType. The aggregation of InstantiationDataDefProps is subject to variability with the purpose to support the conditional existence of ports, component internal memory objects and those attributes.
-        self.instantiationDataDefPropss: List[InstantiationDataDefProps] = []
+        self.instantiationDataDefProps: List[InstantiationDataDefProps] = []
 
         # This represents the collection of ModeSwitchEventTriggeredActivities related to the enclosing NvBlockDescriptor.
-        self.modeSwitchEventTriggeredActivitys: List[ModeSwitchEventTriggeredActivity] = []
+        self.modeSwitchEventTriggeredActivities: List[ModeSwitchEventTriggeredActivity] = []
 
         # Defines the mapping between the VariableDataPrototypes in the NvBlockComponents ports and the VariableDataPrototypes of the RAM Block. The aggregation of NvBlockDataMapping is subject to variability with the purpose to support the conditional existence of nv data ports.
         self.nvBlockDataMappings: List[NvBlockDataMapping] = []
@@ -301,24 +301,24 @@ class NvBlockDescriptor(AtpStructureElement, VariationPointCapable):
             self.dataTypeMappingRefs.append(value)
         return self
 
-    def getInstantiationDataDefPropss(self) -> List[InstantiationDataDefProps]:
+    def getInstantiationDataDefProps(self) -> List[InstantiationDataDefProps]:
         """The purpose of InstantiationDataDefProps are the refinement of some data def properties of individual instantiations within the context of a NvBlockSwComponentType. The aggregation of InstantiationDataDefProps is subject to variability with the purpose to support the conditional existence of ports, component internal memory objects and those attributes."""
-        return self.instantiationDataDefPropss
+        return self.instantiationDataDefProps
 
     def addInstantiationDataDefProps(self, value: Optional[InstantiationDataDefProps]) -> NvBlockDescriptor:
         """The purpose of InstantiationDataDefProps are the refinement of some data def properties of individual instantiations within the context of a NvBlockSwComponentType. The aggregation of InstantiationDataDefProps is subject to variability with the purpose to support the conditional existence of ports, component internal memory objects and those attributes. A None value is a no-op and does not append anything."""
-        if value is not None and value not in self.instantiationDataDefPropss:
-            self.instantiationDataDefPropss.append(value)
+        if value is not None and value not in self.instantiationDataDefProps:
+            self.instantiationDataDefProps.append(value)
         return self
 
-    def getModeSwitchEventTriggeredActivitys(self) -> List[ModeSwitchEventTriggeredActivity]:
+    def getModeSwitchEventTriggeredActivities(self) -> List[ModeSwitchEventTriggeredActivity]:
         """This represents the collection of ModeSwitchEventTriggeredActivities related to the enclosing NvBlockDescriptor."""
-        return self.modeSwitchEventTriggeredActivitys
+        return self.modeSwitchEventTriggeredActivities
 
     def addModeSwitchEventTriggeredActivity(self, value: Optional[ModeSwitchEventTriggeredActivity]) -> NvBlockDescriptor:
         """This represents the collection of ModeSwitchEventTriggeredActivities related to the enclosing NvBlockDescriptor. A None value is a no-op and does not append anything."""
-        if value is not None and value not in self.modeSwitchEventTriggeredActivitys:
-            self.modeSwitchEventTriggeredActivitys.append(value)
+        if value is not None and value not in self.modeSwitchEventTriggeredActivities:
+            self.modeSwitchEventTriggeredActivities.append(value)
         return self
 
     def getNvBlockDataMappings(self) -> List[NvBlockDataMapping]:

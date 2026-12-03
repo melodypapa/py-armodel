@@ -582,7 +582,7 @@ class TestSwcInternalBehavior:
         assert retrieved_event == init_event
 
     def test_swc_internal_behavior_instantiation_data_def_props_accessors(self):
-        """Test addInstantiationDataDefProps/getInstantiationDataDefPropss (incl. None no-op)."""
+        """Test addInstantiationDataDefProps/getInstantiationDataDefProps (incl. None no-op)."""
         document = AUTOSAR.getInstance()
         ar_root = document.createARPackage("AUTOSAR")
         behavior = SwcInternalBehavior(ar_root, "TestSwcInternalBehavior")
@@ -591,9 +591,9 @@ class TestSwcInternalBehavior:
 
         props = InstantiationDataDefProps()
         assert behavior.addInstantiationDataDefProps(props) is behavior
-        assert props in behavior.getInstantiationDataDefPropss()
+        assert props in behavior.getInstantiationDataDefProps()
         behavior.addInstantiationDataDefProps(None)
-        assert len(behavior.getInstantiationDataDefPropss()) == 1
+        assert len(behavior.getInstantiationDataDefProps()) == 1
 
     def test_swc_internal_behavior_variation_point_proxy_accessors(self):
         """Test createVariationPointProxy/getVariationPointProxies."""

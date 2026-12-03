@@ -3226,7 +3226,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             texRender_value = tt.getTexRender()
             if texRender_value is not None:
                 child_element.attrib["TEX-RENDER"] = texRender_value.getValue()
-            child_element.text = tt.getTerm().getValue() if tt.getTerm() is not None else None
+            term = tt.getTerm()
+            child_element.text = term.getValue() if term is not None else None
 
     def setMultiLongName(self, element: ET.Element, key: str, long_name: Optional[MultilanguageLongName]):
         if long_name is not None:
@@ -5372,6 +5373,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeCompuNominatorDenominator(self, element: ET.Element, key: str, parent: CompuNominatorDenominator):
         child_element = ET.SubElement(element, key)
+        self.writeARObject(child_element, parent)
         for v in parent.getVs():
             v_tag = ET.SubElement(child_element, "V")
             v_tag.text = str(v)
@@ -6063,7 +6065,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             refs_element = ET.SubElement(child_element, "DATA-TYPE-MAPPING-REFS")
             for ref in data_type_mapping_refs:
                 self.setChildElementOptionalRefType(refs_element, "DATA-TYPE-MAPPING-REF", ref)
-        props_list = descriptor.getInstantiationDataDefPropss()
+        props_list = descriptor.getInstantiationDataDefProps()
         if len(props_list) > 0:
             props_tag = ET.SubElement(child_element, "INSTANTIATION-DATA-DEF-PROPSS")
             for props in props_list:
@@ -6076,7 +6078,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.writeVariationPointCapable(props_element, props)
                 else:
                     self.notImplemented("Unsupported InstantiationDataDefProps <%s>" % type(props))
-        activities = descriptor.getModeSwitchEventTriggeredActivitys()
+        activities = descriptor.getModeSwitchEventTriggeredActivities()
         if len(activities) > 0:
             activities_element = ET.SubElement(child_element, "MODE-SWITCH-EVENT-TRIGGERED-ACTIVITYS")
             for activity in activities:
@@ -6736,10 +6738,11 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeSwSystemconstDependentFormula(element, avp)
 
     def writeAbstractEnumerationValueVariationPoint(self, element: ET.Element, obj: AbstractEnumerationValueVariationPoint):
+        self.writeARObject(element, obj)
         base = obj.getBase()
         if base is not None:
             element.attrib["BASE"] = base.getValue()
-        enum_table = obj.getEnumTableRef()
+        enum_table = obj.getEnumTable()
         if enum_table is not None:
             element.attrib["ENUM-TABLE"] = enum_table.getValue()
 
@@ -7368,7 +7371,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.notImplemented("Unsupported Assigned Data <%s>" % type(data))
 
     def writeBswServiceDependencyAssignedEntryRoles(self, element: ET.Element, dependency: BswServiceDependency):
-        assigned_entry_roles = dependency.getAssignedEntryRole()
+        assigned_entry_roles = dependency.getAssignedEntryRoles()
         if len(assigned_entry_roles) > 0:
             child_element = ET.SubElement(element, "ASSIGNED-ENTRY-ROLES")
             for assignment in assigned_entry_roles:
@@ -8221,7 +8224,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.setChildElementOptionalRefType(policy_element, "EXCLUSIVE-AREA-REF", policy.getExclusiveAreaRef())
 
     def writeSwcInternalBehaviorInstantiationDataDefProps(self, element: ET.Element, behavior: SwcInternalBehavior):
-        props_list = behavior.getInstantiationDataDefPropss()
+        props_list = behavior.getInstantiationDataDefProps()
         if len(props_list) > 0:
             props_tag = ET.SubElement(element, "INSTANTIATION-DATA-DEF-PROPSS")
             for props in props_list:
@@ -8921,17 +8924,17 @@ class ARXMLWriter(AbstractARXMLWriter):
             follow_ups_element = ET.SubElement(element, "FOLLOW-UP-ACTION-REFS")
             for ref in follow_ups:
                 self.setChildElementOptionalRefType(follow_ups_element, "FOLLOW-UP-ACTION-REF", ref)
-        created_datas = action.getCreatedDatas()
+        created_datas = action.getCreatedData()
         if created_datas:
             created_datas_element = ET.SubElement(element, "CREATED-DATAS")
             for data in created_datas:
                 self.writeBuildActionIoElement(ET.SubElement(created_datas_element, "BUILD-ACTION-IO-ELEMENT"), data)
-        input_datas = action.getInputDatas()
+        input_datas = action.getInputData()
         if input_datas:
             input_datas_element = ET.SubElement(element, "INPUT-DATAS")
             for data in input_datas:
                 self.writeBuildActionIoElement(ET.SubElement(input_datas_element, "BUILD-ACTION-IO-ELEMENT"), data)
-        modified_datas = action.getModifiedDatas()
+        modified_datas = action.getModifiedData()
         if modified_datas:
             modified_datas_element = ET.SubElement(element, "MODIFIED-DATAS")
             for data in modified_datas:
@@ -10677,20 +10680,6 @@ class ARXMLWriter(AbstractARXMLWriter):
             for condition in conditions:
                 condition_tag = ET.SubElement(conditions_tag, "TIMING-CONDITION")
                 self.writeTimingCondition(condition_tag, condition)
-        guarantees = extension.getTimingGuarantees()
-        if len(guarantees) > 0:
-            guarantees_tag = ET.SubElement(element, "TIMING-GUARANTEES")
-            for guarantee in guarantees:
-                self.writeTimingConstraintItem(guarantees_tag, guarantee)
-        requirements = extension.getTimingRequirements()
-        if len(requirements) > 0:
-            requirements_tag = ET.SubElement(element, "TIMING-REQUIREMENTS")
-            for requirement in requirements:
-                self.writeTimingConstraintItem(requirements_tag, requirement)
-        resource = extension.getTimingResource()
-        if resource is not None:
-            resource_tag = ET.SubElement(element, "TIMING-RESOURCE")
-            self.writeTimingExtensionResource(resource_tag, resource)
         descriptions = extension.getTimingDescriptions()
         if len(descriptions) > 0:
             descriptions_tag = ET.SubElement(element, "TIMING-DESCRIPTIONS")
@@ -10755,6 +10744,20 @@ class ARXMLWriter(AbstractARXMLWriter):
                 elif isinstance(description, TDEventVfb):
                     description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VFB")
                     self.writeTDEventVfb(description_tag, description)
+        guarantees = extension.getTimingGuarantees()
+        if len(guarantees) > 0:
+            guarantees_tag = ET.SubElement(element, "TIMING-GUARANTEES")
+            for guarantee in guarantees:
+                self.writeTimingConstraintItem(guarantees_tag, guarantee)
+        requirements = extension.getTimingRequirements()
+        if len(requirements) > 0:
+            requirements_tag = ET.SubElement(element, "TIMING-REQUIREMENTS")
+            for requirement in requirements:
+                self.writeTimingConstraintItem(requirements_tag, requirement)
+        resource = extension.getTimingResource()
+        if resource is not None:
+            resource_tag = ET.SubElement(element, "TIMING-RESOURCE")
+            self.writeTimingExtensionResource(resource_tag, resource)
 
     def writeSwcTiming(self, element: ET.Element, timing: SwcTiming):
         self.logger.debug("writeSWcTiming %s" % timing.getShortName())
@@ -13307,6 +13310,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.notImplemented("Unsupported Physical Channel <%s>" % type(channel))
 
     def writeCommunicationCluster(self, element: ET.Element, cluster: CommunicationCluster):
+        self.writeARObject(element, cluster)
         self.setChildElementOptionalNumericalValue(element, "BAUDRATE", cluster.getBaudrate())
         self.writeCommunicationClusterPhysicalChannels(element, cluster)
         self.setChildElementOptionalLiteral(element, "PROTOCOL-NAME", cluster.getProtocolName())
@@ -17922,6 +17926,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeSwSystemconstValue(self, element: ET.Element, value: SwSystemconstValue):
         child_element = ET.SubElement(element, "SW-SYSTEMCONST-VALUE")
+        self.writeARObject(child_element, value)
         self.setChildElementOptionalRefType(child_element, "SW-SYSTEMCONST-REF", value.getSwSystemconstRef())
         self.setChildElementOptionalNumerical(child_element, "VALUE", value.getValue())
         self.setAnnotations(child_element, value.getAnnotations())
@@ -18563,8 +18568,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeDiagnosticConnectionFunctionalRequestRefs(child_element, connection)
         self.writeDiagnosticConnectionPeriodicResponseUudtRefs(child_element, connection)
         self.setChildElementOptionalRefType(child_element, "PHYSICAL-REQUEST-REF", connection.getPhysicalRequestRef())
-        self.setChildElementOptionalRefType(child_element, "RESPONSE-REF", connection.getResponseRef())
         self.setChildElementOptionalRefType(child_element, "RESPONSE-ON-EVENT-REF", connection.getResponseOnEventRef())
+        self.setChildElementOptionalRefType(child_element, "RESPONSE-REF", connection.getResponseRef())
 
     def writeDiagnosticDebounceAlgorithmProps(self, element: ET.Element, debounce_props: DiagnosticDebounceAlgorithmProps):
         self.logger.debug("Write DiagnosticDebounceAlgorithmProps %s" % debounce_props.getShortName())

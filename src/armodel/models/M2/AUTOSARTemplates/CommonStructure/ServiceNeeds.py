@@ -2869,6 +2869,7 @@ class ErrorTracerNeeds(ServiceNeeds):
     # [x] getTracedFailures           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] createDevelopmentError      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createRuntimeError          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createTransientFault        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)

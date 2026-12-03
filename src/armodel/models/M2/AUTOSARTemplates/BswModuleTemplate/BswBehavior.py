@@ -1977,7 +1977,7 @@ class BswServiceDependency(ServiceDependency, VariationPointCapable):
     # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getAssignedData             [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
     # [x] addAssignedData             [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
-    # [x] getAssignedEntryRole        [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
+    # [x] getAssignedEntryRoles       [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
     # [x] addAssignedEntryRole        [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
     # [x] getIdent                    [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
     # [x] createIdent                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -1991,7 +1991,7 @@ class BswServiceDependency(ServiceDependency, VariationPointCapable):
         self.assignedData: List[RoleBasedDataAssignment] = []
 
         # Defines the role of an associated BswModuleEntry in the context of the ServiceNeeds element. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=assignedEntryRole, assignedEntry Role.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
-        self.assignedEntryRole: List[RoleBasedBswModuleEntryAssignment] = []
+        self.assignedEntryRoles: List[RoleBasedBswModuleEntryAssignment] = []
 
         # This adds the ability to become referrable to BswService Dependency. Stereotypes: atpIdentityContributor Tags: xml.sequenceOffset=-100
         self.ident: Optional[BswServiceDependencyIdent] = None
@@ -2014,19 +2014,19 @@ class BswServiceDependency(ServiceDependency, VariationPointCapable):
             self.assignedData.append(value)
         return self
 
-    def getAssignedEntryRole(self) -> List[RoleBasedBswModuleEntryAssignment]:
+    def getAssignedEntryRoles(self) -> List[RoleBasedBswModuleEntryAssignment]:
         """
         Defines the role of an associated BswModuleEntry in the context of the ServiceNeeds element. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=assignedEntryRole, assignedEntry Role.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
         """
-        return self.assignedEntryRole
+        return self.assignedEntryRoles
 
     def addAssignedEntryRole(self, value: Optional[RoleBasedBswModuleEntryAssignment]) -> BswServiceDependency:
         """
         Defines the role of an associated BswModuleEntry in the context of the ServiceNeeds element. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=assignedEntryRole, assignedEntry Role.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
-        A None value is a no-op and does not append to assignedEntryRole.
+        A None value is a no-op and does not append to assignedEntryRoles.
         """
         if value is not None:
-            self.assignedEntryRole.append(value)
+            self.assignedEntryRoles.append(value)
         return self
 
     def getIdent(self) -> Optional[BswServiceDependencyIdent]:

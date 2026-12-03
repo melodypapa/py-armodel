@@ -430,23 +430,24 @@ class CommunicationCluster(FibexElement, ABC):
     # CommunicationCluster method parity checklist:
     # Spec: AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 3.6, p.57
     # Spec verified: R23-11
-    # Columns: impl / docstring / test / reader / writer   ([—] = no XML element)
-    # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer
-    # [x] getBaudrate                  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer
-    # [x] setBaudrate                  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
-    # [x] getPhysicalChannels          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer
-    # [x] getCanPhysicalChannels       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer
-    # [x] getLinPhysicalChannels       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer
-    # [x] getEthernetPhysicalChannels  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer
-    # [x] createCanPhysicalChannel     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
-    # [x] createLinPhysicalChannel     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
-    # [x] createEthernetPhysicalChannel [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
-    # [x] createFlexrayPhysicalChannel [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
-    # [x] createTtcanPhysicalChannel   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
-    # [x] getProtocolName              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer
-    # [x] setProtocolName              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
-    # [x] getProtocolVersion           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer
-    # [x] setProtocolVersion           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] getBaudrate                  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setBaudrate                  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getPhysicalChannels          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] getCanPhysicalChannels       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] getLinPhysicalChannels       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] getEthernetPhysicalChannels  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] createCanPhysicalChannel     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createLinPhysicalChannel     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createEthernetPhysicalChannel [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createFlexrayPhysicalChannel [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createTtcanPhysicalChannel   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createUserDefinedPhysicalChannel [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getProtocolName              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setProtocolName              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getProtocolVersion           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setProtocolVersion           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 
     def __init__(self, parent: ARObject, short_name: str):
         if type(self) is CommunicationCluster:
@@ -458,7 +459,7 @@ class CommunicationCluster(FibexElement, ABC):
         self.baudrate: Optional[PositiveUnlimitedInteger] = None
 
         # This relationship defines which channel element belongs to which cluster. A channel shall be assigned to exactly one cluster, whereas a cluster may have one or more channels. Note: This atpSplitable property has no atp.Splitkey due to atpVariation (PropertySetPattern). Stereotypes: atpSplitable; atpVariation Tags: vh.latestBindingTime=systemDesignTime
-        self.physicalChannel: List[PhysicalChannel] = []
+        self.physicalChannels: List[PhysicalChannel] = []
 
         # The name of the protocol used.
         self.protocolName: Optional[String] = None
@@ -485,7 +486,7 @@ class CommunicationCluster(FibexElement, ABC):
         """
         This relationship defines which channel element belongs to which cluster. A channel shall be assigned to exactly one cluster, whereas a cluster may have one or more channels. Note: This atpSplitable property has no atp.Splitkey due to atpVariation (PropertySetPattern). Stereotypes: atpSplitable; atpVariation Tags: vh.latestBindingTime=systemDesignTime
         """
-        return list(sorted(self.physicalChannel, key=lambda o: o.getShortName()))
+        return list(sorted(self.physicalChannels, key=lambda o: o.getShortName()))
 
     def getCanPhysicalChannels(self) -> List[CanPhysicalChannel]:
         """
@@ -493,7 +494,7 @@ class CommunicationCluster(FibexElement, ABC):
         """
         from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopology import CanPhysicalChannel
 
-        return list(sorted([a for a in self.physicalChannel if isinstance(a, CanPhysicalChannel)], key=lambda o: o.getShortName()))
+        return list(sorted([a for a in self.physicalChannels if isinstance(a, CanPhysicalChannel)], key=lambda o: o.getShortName()))
 
     def getLinPhysicalChannels(self) -> List[LinPhysicalChannel]:
         """
@@ -501,7 +502,7 @@ class CommunicationCluster(FibexElement, ABC):
         """
         from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinTopology import LinPhysicalChannel
 
-        return list(sorted([a for a in self.physicalChannel if isinstance(a, LinPhysicalChannel)], key=lambda o: o.getShortName()))
+        return list(sorted([a for a in self.physicalChannels if isinstance(a, LinPhysicalChannel)], key=lambda o: o.getShortName()))
 
     def getEthernetPhysicalChannels(self) -> List[EthernetPhysicalChannel]:
         """
@@ -509,7 +510,7 @@ class CommunicationCluster(FibexElement, ABC):
         """
         from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import EthernetPhysicalChannel
 
-        return list(sorted([a for a in self.physicalChannel if isinstance(a, EthernetPhysicalChannel)], key=lambda o: o.getShortName()))
+        return list(sorted([a for a in self.physicalChannels if isinstance(a, EthernetPhysicalChannel)], key=lambda o: o.getShortName()))
 
     def createCanPhysicalChannel(self, short_name: str):
         """
@@ -520,7 +521,7 @@ class CommunicationCluster(FibexElement, ABC):
         if not self.IsReferrableElementExists(short_name, CanPhysicalChannel):
             channel = CanPhysicalChannel(self, short_name)
             self.addReferrableElement(channel)
-            self.physicalChannel.append(channel)
+            self.physicalChannels.append(channel)
         return self.getReferrableElement(short_name, CanPhysicalChannel)
 
     def createLinPhysicalChannel(self, short_name: str):
@@ -532,7 +533,7 @@ class CommunicationCluster(FibexElement, ABC):
         if not self.IsReferrableElementExists(short_name, LinPhysicalChannel):
             channel = LinPhysicalChannel(self, short_name)
             self.addReferrableElement(channel)
-            self.physicalChannel.append(channel)
+            self.physicalChannels.append(channel)
         return self.getReferrableElement(short_name, LinPhysicalChannel)
 
     def createEthernetPhysicalChannel(self, short_name: str):
@@ -544,7 +545,7 @@ class CommunicationCluster(FibexElement, ABC):
         if not self.IsReferrableElementExists(short_name, EthernetPhysicalChannel):
             channel = EthernetPhysicalChannel(self, short_name)
             self.addReferrableElement(channel)
-            self.physicalChannel.append(channel)
+            self.physicalChannels.append(channel)
         return self.getReferrableElement(short_name, EthernetPhysicalChannel)
 
     def createFlexrayPhysicalChannel(self, short_name: str):
@@ -556,7 +557,7 @@ class CommunicationCluster(FibexElement, ABC):
         if not self.IsReferrableElementExists(short_name, FlexrayPhysicalChannel):
             channel = FlexrayPhysicalChannel(self, short_name)
             self.addReferrableElement(channel)
-            self.physicalChannel.append(channel)
+            self.physicalChannels.append(channel)
         return self.getReferrableElement(short_name, FlexrayPhysicalChannel)
 
     def createTtcanPhysicalChannel(self, short_name: str) -> TtcanPhysicalChannel:
@@ -568,7 +569,7 @@ class CommunicationCluster(FibexElement, ABC):
         if not self.IsReferrableElementExists(short_name, TtcanPhysicalChannel):
             channel = TtcanPhysicalChannel(self, short_name)
             self.addReferrableElement(channel)
-            self.physicalChannel.append(channel)
+            self.physicalChannels.append(channel)
         return cast(TtcanPhysicalChannel, self.getReferrableElement(short_name, TtcanPhysicalChannel))
 
     def createUserDefinedPhysicalChannel(self, short_name: str) -> UserDefinedPhysicalChannel:
@@ -580,7 +581,7 @@ class CommunicationCluster(FibexElement, ABC):
         if not self.IsReferrableElementExists(short_name, UserDefinedPhysicalChannel):
             channel = UserDefinedPhysicalChannel(self, short_name)
             self.addReferrableElement(channel)
-            self.physicalChannel.append(channel)
+            self.physicalChannels.append(channel)
         return cast(UserDefinedPhysicalChannel, self.getReferrableElement(short_name, UserDefinedPhysicalChannel))
 
     def getProtocolName(self) -> Optional[String]:

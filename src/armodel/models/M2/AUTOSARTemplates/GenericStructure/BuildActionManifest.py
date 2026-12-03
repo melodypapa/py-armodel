@@ -339,13 +339,13 @@ class BuildAction(BuildActionEntity):
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] addCreatedData             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getCreatedDatas            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] getCreatedData             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] addFollowUpActionRef       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getFollowUpActionRefs      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] addInputData               [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getInputDatas              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] getInputData               [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] addModifiedData            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getModifiedDatas           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] getModifiedData            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] addPredecessorActionRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getPredecessorActionRefs   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] getRequiredEnvironmentRef  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -355,16 +355,16 @@ class BuildAction(BuildActionEntity):
         super().__init__(parent, short_name)
 
         # This represents the artifacts which are created by the processor.
-        self.createdDatas: List[BuildActionIoElement] = []
+        self.createdData: List[BuildActionIoElement] = []
 
         # This association specifies a set of follow up actions.
         self.followUpActionRefs: List[RefType] = []
 
         # This represents the artifacts which are read by the processor.
-        self.inputDatas: List[BuildActionIoElement] = []
+        self.inputData: List[BuildActionIoElement] = []
 
         # This denotes the data which are modified by the action.
-        self.modifiedDatas: List[BuildActionIoElement] = []
+        self.modifiedData: List[BuildActionIoElement] = []
 
         # This association specifies a set of predecessors. These actions shall be finished before but necessarily immediately after the given action.. These actions need to be performed in the specified order.
         self.predecessorActionRefs: List[RefType] = []
@@ -375,12 +375,12 @@ class BuildAction(BuildActionEntity):
     def addCreatedData(self, value: Optional[BuildActionIoElement]) -> "BuildAction":
         """This represents the artifacts which are created by the processor. A None value is a no-op and does not append anything."""
         if value is not None:
-            self.createdDatas.append(value)
+            self.createdData.append(value)
         return self
 
-    def getCreatedDatas(self) -> List[BuildActionIoElement]:
+    def getCreatedData(self) -> List[BuildActionIoElement]:
         """This represents the artifacts which are created by the processor."""
-        return self.createdDatas
+        return self.createdData
 
     def addFollowUpActionRef(self, value: Optional[RefType]) -> "BuildAction":
         """This association specifies a set of follow up actions. A None value is a no-op and does not append anything."""
@@ -395,22 +395,22 @@ class BuildAction(BuildActionEntity):
     def addInputData(self, value: Optional[BuildActionIoElement]) -> "BuildAction":
         """This represents the artifacts which are read by the processor. A None value is a no-op and does not append anything."""
         if value is not None:
-            self.inputDatas.append(value)
+            self.inputData.append(value)
         return self
 
-    def getInputDatas(self) -> List[BuildActionIoElement]:
+    def getInputData(self) -> List[BuildActionIoElement]:
         """This represents the artifacts which are read by the processor."""
-        return self.inputDatas
+        return self.inputData
 
     def addModifiedData(self, value: Optional[BuildActionIoElement]) -> "BuildAction":
         """This denotes the data which are modified by the action. A None value is a no-op and does not append anything."""
         if value is not None:
-            self.modifiedDatas.append(value)
+            self.modifiedData.append(value)
         return self
 
-    def getModifiedDatas(self) -> List[BuildActionIoElement]:
+    def getModifiedData(self) -> List[BuildActionIoElement]:
         """This denotes the data which are modified by the action."""
-        return self.modifiedDatas
+        return self.modifiedData
 
     def addPredecessorActionRef(self, value: Optional[RefType]) -> "BuildAction":
         """This association specifies a set of predecessors. These actions shall be finished before but necessarily immediately after the given action.. These actions need to be performed in the specified order. A None value is a no-op and does not append anything."""

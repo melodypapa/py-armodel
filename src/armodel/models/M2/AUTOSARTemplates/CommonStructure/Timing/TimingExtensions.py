@@ -29,23 +29,23 @@ class TimingExtension(ARElement, ABC):
     # TimingExtension method parity checklist:
     # Spec: AUTOSAR_CP_TPS_TimingExtensions.pdf, Table D.65, p.255
     # Spec verified: R23-11
-    # Columns: impl / docstring / test / reader / writer   ([—] = no XML element)
-    # [x] __init__                        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer
-    # [x] createTDLETZoneClock            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
-    # [x] getTimingClocks                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer
-    # [x] createTimingClockSyncAccuracy   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
-    # [x] getTimingClockSyncAccuracies    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer
-    # [x] createTimingCondition           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
-    # [x] getTimingConditions             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer
-    # [x] addTimingDescription            [x] impl  [x] docstring  [x] test  [x] reader  [x] writer
-    # [x] getTimingDescriptions           [x] impl  [x] docstring  [x] test  [x] reader  [x] writer
-    # [x] addTimingGuarantee              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
-    # [x] getTimingGuarantees             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer
-    # [x] addTimingRequirement            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
-    # [x] getTimingRequirements           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer
-    # [x] createTimingResource            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
-    # [x] getTimingResource               [x] impl  [x] docstring  [x] test  [—] reader  [x] writer
-    # [x] createExecutionOrderConstraint  [x] impl  [—] docstring  [x] test  [—] reader  [—] writer   (convenience factory appending to timingRequirements)
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__                        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] createTDLETZoneClock            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getTimingClocks                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] createTimingClockSyncAccuracy   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getTimingClockSyncAccuracies    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] createTimingCondition           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getTimingConditions             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] addTimingDescription            [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
+    # [x] getTimingDescriptions           [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
+    # [x] addTimingGuarantee              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getTimingGuarantees             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] addTimingRequirement            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getTimingRequirements           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] createTimingResource            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getTimingResource               [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] createExecutionOrderConstraint  [x] impl  [—] docstring  [x] test  [—] reader  [—] writer  R23-11
 
     __metaclass__ = ABC
 
