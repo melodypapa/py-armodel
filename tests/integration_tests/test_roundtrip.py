@@ -88,7 +88,7 @@ def assert_models_equal(original: Any, reparsed: Any, path: str = "", ignored_at
 
     # Check type
     if type(original) is not type(reparsed):
-        raise AssertionError(f"Type mismatch at {path}:\n" f"  Expected: {type(original).__name__}\n" f"  Got: {type(reparsed).__name__}")
+        raise AssertionError(f"Type mismatch at {path}:\n  Expected: {type(original).__name__}\n  Got: {type(reparsed).__name__}")
 
     # If it's a basic type, compare directly
     if isinstance(original, (str, int, float, bool)) or original is None:
@@ -97,13 +97,13 @@ def assert_models_equal(original: Any, reparsed: Any, path: str = "", ignored_at
             left = original.replace("\r\n", "\n")
             right = reparsed.replace("\r\n", "\n")
         if left != right:
-            raise AssertionError(f"Value mismatch at {path}:\n" f"  Expected: {original}\n" f"  Got: {reparsed}")
+            raise AssertionError(f"Value mismatch at {path}:\n  Expected: {original}\n  Got: {reparsed}")
         return
 
     # If it's a list, compare elements
     if isinstance(original, list):
         if len(original) != len(reparsed):
-            raise AssertionError(f"List length mismatch at {path}:\n" f"  Expected: {len(original)} elements\n" f"  Got: {len(reparsed)} elements")
+            raise AssertionError(f"List length mismatch at {path}:\n  Expected: {len(original)} elements\n  Got: {len(reparsed)} elements")
         for i, (orig_item, reparsed_item) in enumerate(zip(original, reparsed)):
             assert_models_equal(orig_item, reparsed_item, f"{path}[{i}]", ignored_attrs)
         return
@@ -129,7 +129,7 @@ def assert_models_equal(original: Any, reparsed: Any, path: str = "", ignored_at
             if orig_value is None and reparsed_value is None:
                 continue
             if orig_value is None or reparsed_value is None:
-                raise AssertionError(f"Attribute mismatch at {new_path}:\n" f"  Expected: {orig_value}\n" f"  Got: {reparsed_value}")
+                raise AssertionError(f"Attribute mismatch at {new_path}:\n  Expected: {orig_value}\n  Got: {reparsed_value}")
 
             # Recursively compare
             assert_models_equal(orig_value, reparsed_value, new_path, ignored_attrs)
@@ -383,7 +383,7 @@ class TestRoundTrip:
                 reparsed_packages = reparsed_doc.getARPackages()
 
                 if len(original_packages) != len(reparsed_packages):
-                    raise AssertionError(f"Package count mismatch: " f"{len(original_packages)} vs {len(reparsed_packages)}")
+                    raise AssertionError(f"Package count mismatch: {len(original_packages)} vs {len(reparsed_packages)}")
 
                 assert_models_equal(original_packages, reparsed_packages, path=f"RoundTrip({file_path.name})")
                 step_time = time.time() - step_start
@@ -410,18 +410,17 @@ class TestRoundTrip:
                 # Normalize XML entities for consistent comparison across environments
                 def normalize_xml_entities(lines):
                     """
-                    Normalize XML quote entities for consistent comparison.
+                    Normalize XML entities for consistent comparison.
 
-                    This ensures tests pass consistently across different Python
-                    versions and operating systems by normalizing quote entities to
-                    their character equivalents before comparison.
+                    Vendor files keep '>' and '<' literal in text while the writer
+                    escapes them as &gt; / &lt;, so fold both spellings together.
                     """
                     normalized = []
                     for line in lines:
-                        # Normalize quote entities to characters
-                        # This handles differences in XML serialization across environments
                         line = re.sub(r"&quot;", '"', line)
                         line = re.sub(r"&apos;", "'", line)
+                        line = re.sub(r"&gt;", ">", line)
+                        line = re.sub(r"&lt;", "<", line)
                         normalized.append(line)
                     return normalized
 
@@ -481,7 +480,7 @@ class TestRoundTrip:
 
                 # Compare line by line
                 if len(original_lines) != len(generated_lines):
-                    raise AssertionError(f"File length mismatch:\n" f"  Original: {len(original_lines)} lines\n" f"  Generated: {len(generated_lines)} lines")
+                    raise AssertionError(f"File length mismatch:\n  Original: {len(original_lines)} lines\n  Generated: {len(generated_lines)} lines")
 
                 # Find first differing line
                 for i, (orig_line, gen_line) in enumerate(zip(original_lines, generated_lines)):
@@ -501,9 +500,7 @@ class TestRoundTrip:
                                 gen = generated_lines[j].rstrip()
                                 diff_context.append(f"{prefix}Generated line {line_num}: {gen}")
 
-                        raise AssertionError(
-                            f"File content mismatch at line {i + 1}:\n" f"  Original: {orig_line.rstrip()}\n" f"  Generated: {gen_line.rstrip()}\n" f"  Context:\n" + "\n".join(diff_context)
-                        )
+                        raise AssertionError(f"File content mismatch at line {i + 1}:\n  Original: {orig_line.rstrip()}\n  Generated: {gen_line.rstrip()}\n  Context:\n" + "\n".join(diff_context))
 
                 step_time = time.time() - step_start
                 file_time = time.time() - file_start_time
@@ -541,4 +538,4 @@ class TestRoundTrip:
         # Fail test if there were any failures
         if results["failed"]:
             failed_count = len(results["failed"])
-            pytest.fail(f"\n{failed_count} file(s) failed round-trip testing. " f"See above for details.")
+            pytest.fail(f"\n{failed_count} file(s) failed round-trip testing. See above for details.")
