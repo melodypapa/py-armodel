@@ -3,7 +3,7 @@
 from armodel.writer.arxml_writer import ARXMLWriter
 
 
-class ARXMLWriterR2311(ARXMLWriter):
+class ARXMLWriterR23_11(ARXMLWriter):
     """Writer for AUTOSAR R23-11.
 
     The base class already implements the R23-11 behaviour; this class exists so the

@@ -6,8 +6,8 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticEventNeeds, DtcKindEnum
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.SignalServiceTranslation import SignalServiceTranslationPropsSet
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, PositiveInteger
-from armodel.writer.arxml_writer_r431 import ARXMLWriterR431
-from armodel.writer.arxml_writer_r2311 import ARXMLWriterR2311
+from armodel.writer.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
+from armodel.writer.arxml_writer_r23_11 import ARXMLWriterR23_11
 
 
 def _needs():
@@ -28,16 +28,16 @@ def _document_package():
     return document.createARPackage("Pkg")
 
 
-def test_r431_writer_emits_legacy_members_in_r431_order():
-    writer = ARXMLWriterR431(options={"validate": False})
+def test_r4_3_1_writer_emits_legacy_members_in_r4_3_1_order():
+    writer = ARXMLWriterR4_3_1(options={"validate": False})
     parent = ET.Element("PARENT")
     writer.writeDiagnosticEventNeeds(parent, _needs())
     child = parent.find("DIAGNOSTIC-EVENT-NEEDS")
     assert [element.tag for element in child if element.tag != "SHORT-NAME"] == ["CONSIDER-PTO-STATUS", "DTC-KIND", "UDS-DTC-NUMBER"]
 
 
-def test_r2311_writer_emits_new_members_in_r2311_order():
-    writer = ARXMLWriterR2311(options={"validate": False})
+def test_r23_11_writer_emits_new_members_in_r23_11_order():
+    writer = ARXMLWriterR23_11(options={"validate": False})
     parent = ET.Element("PARENT")
     writer.writeDiagnosticEventNeeds(parent, _needs())
     child = parent.find("DIAGNOSTIC-EVENT-NEEDS")
@@ -48,8 +48,8 @@ def test_r2311_writer_emits_new_members_in_r2311_order():
     ]
 
 
-def test_r431_writer_skips_signal_service_translation_props_set():
-    writer = ARXMLWriterR431(options={"validate": False})
+def test_r4_3_1_writer_skips_signal_service_translation_props_set():
+    writer = ARXMLWriterR4_3_1(options={"validate": False})
     parent = ET.Element("PARENT")
     props_set = SignalServiceTranslationPropsSet(_document_package(), "PropsSet")
     writer.writeSignalServiceTranslationPropsSet(parent, props_set)

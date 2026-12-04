@@ -10,7 +10,7 @@ from armodel.parser.arxml_parser import DTC_KIND_XML_MAP
 from armodel.writer.arxml_writer import ARXMLWriter
 
 
-class ARXMLWriterR431(ARXMLWriter):
+class ARXMLWriterR4_3_1(ARXMLWriter):
     """Writer for AUTOSAR R4.3.1."""
 
     def writeDiagnosticEventNeeds(self, element: ET.Element, needs: DiagnosticEventNeeds):

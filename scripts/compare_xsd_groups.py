@@ -41,10 +41,10 @@ def main(argv: List[str]) -> int:
     sequences = {release: group_sequence(Path(path), group_name) for release, path in RELEASE_XSDS.items()}
     for release, sequence in sequences.items():
         print("%s: %s" % (release, sequence))
-    only_r431 = [name for name in sequences["4.3.1"] if name not in sequences["R23-11"]]
-    only_r2311 = [name for name in sequences["R23-11"] if name not in sequences["4.3.1"]]
-    print("only in 4.3.1: %s" % only_r431)
-    print("only in R23-11: %s" % only_r2311)
+    only_r4_3_1 = [name for name in sequences["4.3.1"] if name not in sequences["R23-11"]]
+    only_r23_11 = [name for name in sequences["R23-11"] if name not in sequences["4.3.1"]]
+    print("only in 4.3.1: %s" % only_r4_3_1)
+    print("only in R23-11: %s" % only_r23_11)
     return 0
 
 

@@ -194,10 +194,10 @@ declares every member from every release and is never split into version subclas
 (R23-11) behaviour (Template Method). Release-specific classes override the same
 `readXxx` / `writeXxx` method for the members that differ:
 
-- `armodel.parser.arxml_parser_r2311.ARXMLParserR2311`
-- `armodel.parser.arxml_parser_r431.ARXMLParserR431`
-- `armodel.writer.arxml_writer_r2311.ARXMLWriterR2311`
-- `armodel.writer.arxml_writer_r431.ARXMLWriterR431`
+- `armodel.parser.arxml_parser_r23_11.ARXMLParserR23_11`
+- `armodel.parser.arxml_parser_r4_3_1.ARXMLParserR4_3_1`
+- `armodel.writer.arxml_writer_r23_11.ARXMLWriterR23_11`
+- `armodel.writer.arxml_writer_r4_3_1.ARXMLWriterR4_3_1`
 
 The release always comes from the ARXML document, never from a caller-supplied value.
 Use the factory or the facade:

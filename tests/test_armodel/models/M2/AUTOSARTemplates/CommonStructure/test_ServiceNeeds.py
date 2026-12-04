@@ -4053,14 +4053,14 @@ class TestNewServiceNeedsSwcRoundTrip:
         assert needs_2.getShortName() == "IdsSwcNeeds"
 
 
-def test_union_model_has_r431_and_r2311_members():
+def test_union_model_has_r4_3_1_and_r23_11_members():
     assert hasattr(DiagnosticEventNeeds, "getConsiderPtoStatus")
     assert hasattr(DiagnosticEventNeeds, "getDtcKind")
     assert hasattr(DiagnosticEventNeeds, "getPrestoredFreezeframeStoredInNvm")
     assert hasattr(DiagnosticEventNeeds, "getUsesMonitorData")
 
 
-def test_r431_members_keep_none_as_no_op():
+def test_r4_3_1_members_keep_none_as_no_op():
     parent = AUTOSAR.getInstance().createARPackage("Pkg")
     needs = DiagnosticEventNeeds(parent, "Needs")
     assert needs.getConsiderPtoStatus() is None

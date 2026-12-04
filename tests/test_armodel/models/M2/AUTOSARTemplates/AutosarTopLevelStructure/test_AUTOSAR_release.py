@@ -33,7 +33,7 @@ def test_clear_resets_release():
 
 
 def test_parser_records_release_from_document_schema_location(tmp_path):
-    path = tmp_path / "r431.arxml"
+    path = tmp_path / "r4_3_1.arxml"
     path.write_text(R4_3_1_DOC, encoding="utf-8")
     document = AUTOSAR.getInstance()
     document.clear()

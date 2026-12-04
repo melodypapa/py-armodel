@@ -4,7 +4,7 @@
 
 **Goal:** Support AUTOSAR R4.3.1 and R23-11 with version-specific reader/writer subclasses selected by a factory from the version declared inside the ARXML file itself. The model always keeps the union (maximal set) of all releases, and XSD validation stays enabled end to end.
 
-**Architecture:** The model class holds every member from every release (`DiagnosticEventNeeds` is the union). `ARXMLParser` / `ARXMLWriter` are the base classes with today's R23-11 behaviour (Template Method). `ARXMLParserR2311` / `ARXMLParserR431` and `ARXMLWriterR2311` / `ARXMLWriterR431` override the same `readXxx` / `writeXxx` method for the differences. A Simple Factory sniffs the ARXML root's `xsi:schemaLocation` (never a caller-supplied release), maps it to a release, and instantiates the matching class. `load()` / `save()` facades keep XSD validation exactly where it is today.
+**Architecture:** The model class holds every member from every release (`DiagnosticEventNeeds` is the union). `ARXMLParser` / `ARXMLWriter` are the base classes with today's R23-11 behaviour (Template Method). `ARXMLParserR23_11` / `ARXMLParserR4_3_1` and `ARXMLWriterR23_11` / `ARXMLWriterR4_3_1` override the same `readXxx` / `writeXxx` method for the differences. A Simple Factory sniffs the ARXML root's `xsi:schemaLocation` (never a caller-supplied release), maps it to a release, and instantiates the matching class. `load()` / `save()` facades keep XSD validation exactly where it is today.
 
 **Tech Stack:** Python 3.8+ (`typing.Optional`/`typing.List`, no `X | None`), `xml.etree`, pytest, uv, Black 200 cols, ruff + mypy.
 
@@ -21,7 +21,7 @@ Not used: Strategy (the differences are inheritance-shaped), Chain of Responsibi
 
 ## Why No Method Renames
 
-`readARPackage` calls `self.readDiagnosticEventNeeds(...)`, so a subclass that defines `readDiagnosticEventNeeds` is used automatically. The same holds for the writer. A `readDiagnosticEventNeedsR431` name would need a dispatch table and break that polymorphism.
+`readARPackage` calls `self.readDiagnosticEventNeeds(...)`, so a subclass that defines `readDiagnosticEventNeeds` is used automatically. The same holds for the writer. A `readDiagnosticEventNeedsR4_3_1` name would need a dispatch table and break that polymorphism.
 
 ## Scope And Non-Goals
 
@@ -59,8 +59,8 @@ Create:
 - `tests/test_scripts/test_compare_xsd_groups.py`.
 - `src/armodel/release.py` — release order, release/XSD mapping, schema-location parsing.
 - `tests/test_armodel/test_release.py`.
-- `src/armodel/parser/arxml_parser_r2311.py`, `src/armodel/parser/arxml_parser_r431.py`.
-- `src/armodel/writer/arxml_writer_r2311.py`, `src/armodel/writer/arxml_writer_r431.py`.
+- `src/armodel/parser/arxml_parser_r23_11.py`, `src/armodel/parser/arxml_parser_r4_3_1.py`.
+- `src/armodel/writer/arxml_writer_r23_11.py`, `src/armodel/writer/arxml_writer_r4_3_1.py`.
 - `src/armodel/arxml_io.py` — parser/writer factories, file sniffing, `load()`/`save()` facade.
 - `tests/test_armodel/test_arxml_io.py`.
 - `tests/test_armodel/parser/test_arxml_parser_versioning.py`.
@@ -95,17 +95,17 @@ REPO_ROOT = Path(__file__).parents[2]
 
 
 def test_pilot_group_deviations():
-    r431 = group_sequence(REPO_ROOT / RELEASE_XSDS["4.3.1"], "DIAGNOSTIC-EVENT-NEEDS")
-    r2311 = group_sequence(REPO_ROOT / RELEASE_XSDS["R23-11"], "DIAGNOSTIC-EVENT-NEEDS")
+    r4_3_1 = group_sequence(REPO_ROOT / RELEASE_XSDS["4.3.1"], "DIAGNOSTIC-EVENT-NEEDS")
+    r23_11 = group_sequence(REPO_ROOT / RELEASE_XSDS["R23-11"], "DIAGNOSTIC-EVENT-NEEDS")
 
-    assert "CONSIDER-PTO-STATUS" in r431
-    assert "CONSIDER-PTO-STATUS" not in r2311
-    assert "DTC-KIND" in r431
-    assert "DTC-KIND" not in r2311
-    assert "PRESTORED-FREEZEFRAME-STORED-IN-NVM" in r2311
-    assert "PRESTORED-FREEZEFRAME-STORED-IN-NVM" not in r431
-    assert "USES-MONITOR-DATA" in r2311
-    assert "USES-MONITOR-DATA" not in r431
+    assert "CONSIDER-PTO-STATUS" in r4_3_1
+    assert "CONSIDER-PTO-STATUS" not in r23_11
+    assert "DTC-KIND" in r4_3_1
+    assert "DTC-KIND" not in r23_11
+    assert "PRESTORED-FREEZEFRAME-STORED-IN-NVM" in r23_11
+    assert "PRESTORED-FREEZEFRAME-STORED-IN-NVM" not in r4_3_1
+    assert "USES-MONITOR-DATA" in r23_11
+    assert "USES-MONITOR-DATA" not in r4_3_1
 
 
 def test_unknown_group_returns_empty_sequence():
@@ -156,10 +156,10 @@ def main(argv: List[str]) -> int:
     sequences = {release: group_sequence(Path(path), group_name) for release, path in RELEASE_XSDS.items()}
     for release, sequence in sequences.items():
         print("%s: %s" % (release, sequence))
-    only_r431 = [name for name in sequences["4.3.1"] if name not in sequences["R23-11"]]
-    only_r2311 = [name for name in sequences["R23-11"] if name not in sequences["4.3.1"]]
-    print("only in 4.3.1: %s" % only_r431)
-    print("only in R23-11: %s" % only_r2311)
+    only_r4_3_1 = [name for name in sequences["4.3.1"] if name not in sequences["R23-11"]]
+    only_r23_11 = [name for name in sequences["R23-11"] if name not in sequences["4.3.1"]]
+    print("only in 4.3.1: %s" % only_r4_3_1)
+    print("only in R23-11: %s" % only_r23_11)
     return 0
 
 
@@ -270,7 +270,7 @@ def test_clear_resets_release():
 
 
 def test_parser_records_release_from_document_schema_location(tmp_path):
-    path = tmp_path / "r431.arxml"
+    path = tmp_path / "r4_3_1.arxml"
     path.write_text(R4_3_1_DOC, encoding="utf-8")
     document = AUTOSAR.getInstance()
     document.clear()
@@ -427,14 +427,14 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticEventNeeds, DtcKindEnum
 
 
-def test_union_model_has_r431_and_r2311_members():
+def test_union_model_has_r4_3_1_and_r23_11_members():
     assert hasattr(DiagnosticEventNeeds, "getConsiderPtoStatus")
     assert hasattr(DiagnosticEventNeeds, "getDtcKind")
     assert hasattr(DiagnosticEventNeeds, "getPrestoredFreezeframeStoredInNvm")
     assert hasattr(DiagnosticEventNeeds, "getUsesMonitorData")
 
 
-def test_r431_members_keep_none_as_no_op():
+def test_r4_3_1_members_keep_none_as_no_op():
     parent = AUTOSAR.getInstance().createARPackage("Pkg")
     needs = DiagnosticEventNeeds(parent, "Needs")
     assert needs.getConsiderPtoStatus() is None
@@ -451,7 +451,7 @@ def test_r431_members_keep_none_as_no_op():
 
 - [ ] **Step 2: Run the tests to verify they fail**
 
-Run: `uv run pytest tests/test_armodel/models/M2/AUTOSARTemplates/CommonStructure/test_ServiceNeeds.py -k "union_model or r431_members" -q`
+Run: `uv run pytest tests/test_armodel/models/M2/AUTOSARTemplates/CommonStructure/test_ServiceNeeds.py -k "union_model or r4_3_1_members" -q`
 Expected: FAIL with `AttributeError: type object 'DiagnosticEventNeeds' has no attribute 'getConsiderPtoStatus'`.
 
 - [ ] **Step 3: Add the members to the union model**
@@ -522,8 +522,8 @@ git commit -m "feat: keep DiagnosticEventNeeds as the union model with R4.3.1 me
 ### Task 4: Reader Subclasses
 
 **Files:**
-- Create: `src/armodel/parser/arxml_parser_r2311.py`
-- Create: `src/armodel/parser/arxml_parser_r431.py`
+- Create: `src/armodel/parser/arxml_parser_r23_11.py`
+- Create: `src/armodel/parser/arxml_parser_r4_3_1.py`
 - Test: `tests/test_armodel/parser/test_arxml_parser_versioning.py`
 
 - [ ] **Step 1: Write the failing tests**
@@ -538,16 +538,16 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticEventNeeds, DtcKindEnum
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.parser.arxml_parser_r431 import ARXMLParserR431
-from armodel.parser.arxml_parser_r2311 import ARXMLParserR2311
+from armodel.parser.arxml_parser_r4_3_1 import ARXMLParserR4_3_1
+from armodel.parser.arxml_parser_r23_11 import ARXMLParserR23_11
 
-R431_XML = """<DIAGNOSTIC-EVENT-NEEDS>
+R4_3_1_XML = """<DIAGNOSTIC-EVENT-NEEDS>
   <SHORT-NAME>Needs</SHORT-NAME>
   <CONSIDER-PTO-STATUS>true</CONSIDER-PTO-STATUS>
   <DTC-KIND>EMISSION-RELATED-DTC</DTC-KIND>
 </DIAGNOSTIC-EVENT-NEEDS>"""
 
-R2311_XML = """<DIAGNOSTIC-EVENT-NEEDS>
+R23_11_XML = """<DIAGNOSTIC-EVENT-NEEDS>
   <SHORT-NAME>Needs</SHORT-NAME>
   <PRESTORED-FREEZEFRAME-STORED-IN-NVM>true</PRESTORED-FREEZEFRAME-STORED-IN-NVM>
   <USES-MONITOR-DATA>false</USES-MONITOR-DATA>
@@ -560,37 +560,37 @@ def _needs():
     return DiagnosticEventNeeds(document.createARPackage("Pkg"), "Needs")
 
 
-def test_r431_parser_reads_r431_members():
-    parser = ARXMLParserR431(options={"validate": False})
+def test_r4_3_1_parser_reads_r4_3_1_members():
+    parser = ARXMLParserR4_3_1(options={"validate": False})
     needs = _needs()
-    parser.readDiagnosticEventNeeds(ET.fromstring(R431_XML), needs)
+    parser.readDiagnosticEventNeeds(ET.fromstring(R4_3_1_XML), needs)
     assert needs.getConsiderPtoStatus().getValue() is True
     assert needs.getDtcKind().getValue() == DtcKindEnum.EMISSION_RELATED_DTC
 
 
-def test_r2311_parser_reads_r2311_members():
-    parser = ARXMLParserR2311(options={"validate": False})
+def test_r23_11_parser_reads_r23_11_members():
+    parser = ARXMLParserR23_11(options={"validate": False})
     needs = _needs()
-    parser.readDiagnosticEventNeeds(ET.fromstring(R2311_XML), needs)
+    parser.readDiagnosticEventNeeds(ET.fromstring(R23_11_XML), needs)
     assert needs.getPrestoredFreezeframeStoredInNvm().getValue() is True
     assert needs.getUsesMonitorData().getValue() is False
 
 
-def test_base_parser_remains_r2311():
+def test_base_parser_remains_r23_11():
     parser = ARXMLParser(options={"validate": False})
     needs = _needs()
-    parser.readDiagnosticEventNeeds(ET.fromstring(R2311_XML), needs)
+    parser.readDiagnosticEventNeeds(ET.fromstring(R23_11_XML), needs)
     assert needs.getUsesMonitorData().getValue() is False
 ```
 
 - [ ] **Step 2: Run the tests to verify they fail**
 
 Run: `uv run pytest tests/test_armodel/parser/test_arxml_parser_versioning.py -q`
-Expected: FAIL with `ModuleNotFoundError: No module named 'armodel.parser.arxml_parser_r431'`.
+Expected: FAIL with `ModuleNotFoundError: No module named 'armodel.parser.arxml_parser_r4_3_1'`.
 
 - [ ] **Step 3: Create the two version parser classes**
 
-`src/armodel/parser/arxml_parser_r2311.py`:
+`src/armodel/parser/arxml_parser_r23_11.py`:
 
 ```python
 """AUTOSAR R23-11 reader."""
@@ -598,7 +598,7 @@ Expected: FAIL with `ModuleNotFoundError: No module named 'armodel.parser.arxml_
 from armodel.parser.arxml_parser import ARXMLParser
 
 
-class ARXMLParserR2311(ARXMLParser):
+class ARXMLParserR23_11(ARXMLParser):
     """Reader for AUTOSAR R23-11.
 
     The base class already implements the R23-11 behaviour; this class exists so the
@@ -606,7 +606,7 @@ class ARXMLParserR2311(ARXMLParser):
     """
 ```
 
-`src/armodel/parser/arxml_parser_r431.py`:
+`src/armodel/parser/arxml_parser_r4_3_1.py`:
 
 ```python
 """AUTOSAR R4.3.1 reader."""
@@ -617,7 +617,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import Diag
 from armodel.parser.arxml_parser import ARXMLParser, DTC_KIND_XML_MAP
 
 
-class ARXMLParserR431(ARXMLParser):
+class ARXMLParserR4_3_1(ARXMLParser):
     """Reader for AUTOSAR R4.3.1."""
 
     def readDiagnosticEventNeeds(self, element: ET.Element, needs: DiagnosticEventNeeds):
@@ -636,7 +636,7 @@ Expected: `3 passed`.
 - [ ] **Step 5: Commit**
 
 ```bash
-git add src/armodel/parser/arxml_parser_r2311.py src/armodel/parser/arxml_parser_r431.py tests/test_armodel/parser/test_arxml_parser_versioning.py
+git add src/armodel/parser/arxml_parser_r23_11.py src/armodel/parser/arxml_parser_r4_3_1.py tests/test_armodel/parser/test_arxml_parser_versioning.py
 git commit -m "feat: add R4.3.1 and R23-11 reader subclasses"
 ```
 
@@ -645,8 +645,8 @@ git commit -m "feat: add R4.3.1 and R23-11 reader subclasses"
 ### Task 5: Writer Subclasses
 
 **Files:**
-- Create: `src/armodel/writer/arxml_writer_r2311.py`
-- Create: `src/armodel/writer/arxml_writer_r431.py`
+- Create: `src/armodel/writer/arxml_writer_r23_11.py`
+- Create: `src/armodel/writer/arxml_writer_r4_3_1.py`
 - Test: `tests/test_armodel/writer/test_writer_versioning.py`
 
 - [ ] **Step 1: Write the failing tests**
@@ -661,8 +661,8 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticEventNeeds, DtcKindEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, PositiveInteger
-from armodel.writer.arxml_writer_r431 import ARXMLWriterR431
-from armodel.writer.arxml_writer_r2311 import ARXMLWriterR2311
+from armodel.writer.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
+from armodel.writer.arxml_writer_r23_11 import ARXMLWriterR23_11
 
 
 def _needs():
@@ -677,16 +677,16 @@ def _needs():
     return needs
 
 
-def test_r431_writer_emits_legacy_members_in_r431_order():
-    writer = ARXMLWriterR431(options={"validate": False})
+def test_r4_3_1_writer_emits_legacy_members_in_r4_3_1_order():
+    writer = ARXMLWriterR4_3_1(options={"validate": False})
     parent = ET.Element("PARENT")
     writer.writeDiagnosticEventNeeds(parent, _needs())
     child = parent.find("DIAGNOSTIC-EVENT-NEEDS")
     assert [element.tag for element in child] == ["CONSIDER-PTO-STATUS", "DTC-KIND", "UDS-DTC-NUMBER"]
 
 
-def test_r2311_writer_emits_new_members_in_r2311_order():
-    writer = ARXMLWriterR2311(options={"validate": False})
+def test_r23_11_writer_emits_new_members_in_r23_11_order():
+    writer = ARXMLWriterR23_11(options={"validate": False})
     parent = ET.Element("PARENT")
     writer.writeDiagnosticEventNeeds(parent, _needs())
     child = parent.find("DIAGNOSTIC-EVENT-NEEDS")
@@ -700,11 +700,11 @@ def test_r2311_writer_emits_new_members_in_r2311_order():
 - [ ] **Step 2: Run the tests to verify they fail**
 
 Run: `uv run pytest tests/test_armodel/writer/test_writer_versioning.py -q`
-Expected: FAIL with `ModuleNotFoundError: No module named 'armodel.writer.arxml_writer_r431'`.
+Expected: FAIL with `ModuleNotFoundError: No module named 'armodel.writer.arxml_writer_r4_3_1'`.
 
 - [ ] **Step 3: Create the two version writer classes**
 
-`src/armodel/writer/arxml_writer_r2311.py`:
+`src/armodel/writer/arxml_writer_r23_11.py`:
 
 ```python
 """AUTOSAR R23-11 writer."""
@@ -712,7 +712,7 @@ Expected: FAIL with `ModuleNotFoundError: No module named 'armodel.writer.arxml_
 from armodel.writer.arxml_writer import ARXMLWriter
 
 
-class ARXMLWriterR2311(ARXMLWriter):
+class ARXMLWriterR23_11(ARXMLWriter):
     """Writer for AUTOSAR R23-11.
 
     The base class already implements the R23-11 behaviour; this class exists so the
@@ -720,7 +720,7 @@ class ARXMLWriterR2311(ARXMLWriter):
     """
 ```
 
-`src/armodel/writer/arxml_writer_r431.py`:
+`src/armodel/writer/arxml_writer_r4_3_1.py`:
 
 ```python
 """AUTOSAR R4.3.1 writer."""
@@ -734,7 +734,7 @@ from armodel.parser.arxml_parser import DTC_KIND_XML_MAP
 from armodel.writer.arxml_writer import ARXMLWriter
 
 
-class ARXMLWriterR431(ARXMLWriter):
+class ARXMLWriterR4_3_1(ARXMLWriter):
     """Writer for AUTOSAR R4.3.1."""
 
     def writeDiagnosticEventNeeds(self, element: ET.Element, needs: DiagnosticEventNeeds):
@@ -765,7 +765,7 @@ Expected: `2 passed`.
 - [ ] **Step 5: Commit**
 
 ```bash
-git add src/armodel/writer/arxml_writer_r2311.py src/armodel/writer/arxml_writer_r431.py tests/test_armodel/writer/test_writer_versioning.py
+git add src/armodel/writer/arxml_writer_r23_11.py src/armodel/writer/arxml_writer_r4_3_1.py tests/test_armodel/writer/test_writer_versioning.py
 git commit -m "feat: add R4.3.1 and R23-11 writer subclasses"
 ```
 
@@ -787,17 +787,17 @@ import pytest
 from armodel.arxml_io import ARXMLParserFactory, ARXMLWriterFactory, load, sniff_release
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.parser.arxml_parser_r431 import ARXMLParserR431
-from armodel.parser.arxml_parser_r2311 import ARXMLParserR2311
-from armodel.writer.arxml_writer_r431 import ARXMLWriterR431
+from armodel.parser.arxml_parser_r4_3_1 import ARXMLParserR4_3_1
+from armodel.parser.arxml_parser_r23_11 import ARXMLParserR23_11
+from armodel.writer.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
 
-VALID_R431 = """<?xml version="1.0" encoding="UTF-8"?>
+VALID_R4_3_1 = """<?xml version="1.0" encoding="UTF-8"?>
 <AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00044.xsd">
   <AR-PACKAGES/>
 </AUTOSAR>
 """
 
-INVALID_R431 = """<?xml version="1.0" encoding="UTF-8"?>
+INVALID_R4_3_1 = """<?xml version="1.0" encoding="UTF-8"?>
 <AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00044.xsd">
   <AR-PACKAGES><BOGUS/></AR-PACKAGES>
 </AUTOSAR>
@@ -811,31 +811,31 @@ def _write(tmp_path, name, content):
 
 
 def test_sniff_release_reads_the_schema_location(tmp_path):
-    assert sniff_release(str(_write(tmp_path, "a.arxml", VALID_R431))) == "4.3.1"
+    assert sniff_release(str(_write(tmp_path, "a.arxml", VALID_R4_3_1))) == "4.3.1"
 
 
 def test_factory_selects_by_release_with_base_fallback():
-    assert isinstance(ARXMLParserFactory.create("4.3.1"), ARXMLParserR431)
-    assert isinstance(ARXMLParserFactory.create("R23-11"), ARXMLParserR2311)
+    assert isinstance(ARXMLParserFactory.create("4.3.1"), ARXMLParserR4_3_1)
+    assert isinstance(ARXMLParserFactory.create("R23-11"), ARXMLParserR23_11)
     assert type(ARXMLParserFactory.create(None)) is ARXMLParser
 
 
 def test_factory_selects_from_the_file(tmp_path):
-    path = str(_write(tmp_path, "a.arxml", VALID_R431))
-    assert isinstance(ARXMLParserFactory.create_from_file(path), ARXMLParserR431)
+    path = str(_write(tmp_path, "a.arxml", VALID_R4_3_1))
+    assert isinstance(ARXMLParserFactory.create_from_file(path), ARXMLParserR4_3_1)
 
 
 def test_facade_load_records_release_and_writer_matches(tmp_path):
-    path = str(_write(tmp_path, "a.arxml", VALID_R431))
+    path = str(_write(tmp_path, "a.arxml", VALID_R4_3_1))
     document = AUTOSAR.getInstance()
     document.clear()
     load(path, document)
     assert document.getARRelease() == "4.3.1"
-    assert isinstance(ARXMLWriterFactory.create_for_document(document), ARXMLWriterR431)
+    assert isinstance(ARXMLWriterFactory.create_for_document(document), ARXMLWriterR4_3_1)
 
 
 def test_load_keeps_xsd_validation(tmp_path):
-    path = str(_write(tmp_path, "bad.arxml", INVALID_R431))
+    path = str(_write(tmp_path, "bad.arxml", INVALID_R4_3_1))
     document = AUTOSAR.getInstance()
     document.clear()
     with pytest.raises(ValueError, match="failed schema validation"):
@@ -857,23 +857,23 @@ from typing import Dict, Optional, Type
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.parser.arxml_parser_r2311 import ARXMLParserR2311
-from armodel.parser.arxml_parser_r431 import ARXMLParserR431
+from armodel.parser.arxml_parser_r23_11 import ARXMLParserR23_11
+from armodel.parser.arxml_parser_r4_3_1 import ARXMLParserR4_3_1
 from armodel.release import release_from_schema_location
 from armodel.writer.arxml_writer import ARXMLWriter
-from armodel.writer.arxml_writer_r2311 import ARXMLWriterR2311
-from armodel.writer.arxml_writer_r431 import ARXMLWriterR431
+from armodel.writer.arxml_writer_r23_11 import ARXMLWriterR23_11
+from armodel.writer.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
 
 XSI_SCHEMA_LOCATION = "{http://www.w3.org/2001/XMLSchema-instance}schemaLocation"
 
 _PARSERS: Dict[str, Type[ARXMLParser]] = {
-    "4.3.1": ARXMLParserR431,
-    "R23-11": ARXMLParserR2311,
+    "4.3.1": ARXMLParserR4_3_1,
+    "R23-11": ARXMLParserR23_11,
 }
 
 _WRITERS: Dict[str, Type[ARXMLWriter]] = {
-    "4.3.1": ARXMLWriterR431,
-    "R23-11": ARXMLWriterR2311,
+    "4.3.1": ARXMLWriterR4_3_1,
+    "R23-11": ARXMLWriterR23_11,
 }
 
 
@@ -945,7 +945,7 @@ git commit -m "feat: add release-aware parser/writer factories and load/save fac
 ### Task 7: R4.3.1 Writer Skips The R23-11-Only Class
 
 **Files:**
-- Modify: `src/armodel/writer/arxml_writer_r431.py`
+- Modify: `src/armodel/writer/arxml_writer_r4_3_1.py`
 - Test: `tests/test_armodel/writer/test_writer_versioning.py`
 
 - [ ] **Step 1: Write the failing test**
@@ -956,8 +956,8 @@ Append to `tests/test_armodel/writer/test_writer_versioning.py`:
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.SignalServiceTranslation import SignalServiceTranslationPropsSet
 
 
-def test_r431_writer_skips_signal_service_translation_props_set():
-    writer = ARXMLWriterR431(options={"validate": False})
+def test_r4_3_1_writer_skips_signal_service_translation_props_set():
+    writer = ARXMLWriterR4_3_1(options={"validate": False})
     parent = ET.Element("PARENT")
     props_set = SignalServiceTranslationPropsSet(_document_package(), "PropsSet")
     writer.writeSignalServiceTranslationPropsSet(parent, props_set)
@@ -980,13 +980,13 @@ Expected: FAIL (the element is currently written by the inherited method).
 
 - [ ] **Step 3: Override the method in the R4.3.1 writer**
 
-Add the import to `src/armodel/writer/arxml_writer_r431.py`:
+Add the import to `src/armodel/writer/arxml_writer_r4_3_1.py`:
 
 ```python
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.SignalServiceTranslation import SignalServiceTranslationPropsSet
 ```
 
-Add to `ARXMLWriterR431`:
+Add to `ARXMLWriterR4_3_1`:
 
 ```python
     def writeSignalServiceTranslationPropsSet(self, element: ET.Element, props_set: SignalServiceTranslationPropsSet):
@@ -1003,7 +1003,7 @@ Expected: `3 passed`.
 - [ ] **Step 5: Commit**
 
 ```bash
-git add src/armodel/writer/arxml_writer_r431.py tests/test_armodel/writer/test_writer_versioning.py
+git add src/armodel/writer/arxml_writer_r4_3_1.py tests/test_armodel/writer/test_writer_versioning.py
 git commit -m "feat: skip R23-11-only classes in the R4.3.1 writer"
 ```
 
@@ -1028,10 +1028,10 @@ declares every member from every release and is never split into version subclas
 (R23-11) behaviour (Template Method). Release-specific classes override the same
 `readXxx` / `writeXxx` method for the members that differ:
 
-- `armodel.parser.arxml_parser_r2311.ARXMLParserR2311`
-- `armodel.parser.arxml_parser_r431.ARXMLParserR431`
-- `armodel.writer.arxml_writer_r2311.ARXMLWriterR2311`
-- `armodel.writer.arxml_writer_r431.ARXMLWriterR431`
+- `armodel.parser.arxml_parser_r23_11.ARXMLParserR23_11`
+- `armodel.parser.arxml_parser_r4_3_1.ARXMLParserR4_3_1`
+- `armodel.writer.arxml_writer_r23_11.ARXMLWriterR23_11`
+- `armodel.writer.arxml_writer_r4_3_1.ARXMLWriterR4_3_1`
 
 The release always comes from the ARXML document, never from a caller-supplied value.
 Use the factory or the facade:

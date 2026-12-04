@@ -6,7 +6,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import Diag
 from armodel.parser.arxml_parser import DTC_KIND_XML_MAP, ARXMLParser
 
 
-class ARXMLParserR431(ARXMLParser):
+class ARXMLParserR4_3_1(ARXMLParser):
     """Reader for AUTOSAR R4.3.1."""
 
     def readDiagnosticEventNeeds(self, element: ET.Element, needs: DiagnosticEventNeeds):

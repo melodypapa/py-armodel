@@ -328,7 +328,7 @@ class TestUdpNmEcu:
         ecu.setNmSynchronizationPointEnabled(None)
         assert ecu.getNmSynchronizationPointEnabled() is enabled
 
-    def test_legacy_attribute_docstring_is_r431_note_verbatim(self):
+    def test_legacy_attribute_docstring_is_r4_3_1_note_verbatim(self):
         note = "Enable/disable the NM Coordination algorithm to being able to initiate the synchronization algorithm."
         assert (UdpNmEcu.getNmSynchronizationPointEnabled.__doc__ or "").strip() == note
         setter_doc = (UdpNmEcu.setNmSynchronizationPointEnabled.__doc__ or "").strip()
