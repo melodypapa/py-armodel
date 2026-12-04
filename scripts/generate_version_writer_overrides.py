@@ -26,6 +26,11 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
+try:  # Python 3.9+
+    from ast import unparse as _unparse
+except ImportError:  # Python 3.8
+    from astunparse import unparse as _unparse  # type: ignore[import-not-found]
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BASE_WRITER = REPO_ROOT / "src/armodel/writer/arxml_writer.py"
 VERSION_WRITERS: Dict[str, Path] = {
@@ -429,7 +434,7 @@ def generate_method(class_name: str, method_name: str, class_tag: str, drops: Li
         function.body = [ast.Pass()]
     module = ast.Module(body=[function], type_ignores=[])
     ast.fix_missing_locations(module)
-    source = ast.unparse(module)
+    source = _unparse(module)
     remaining = _method_direct_tags(source, class_name, class_tag)
     leftovers = sorted(remaining & set(drops))
     if leftovers:

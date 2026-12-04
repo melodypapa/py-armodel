@@ -29,7 +29,11 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        python -m pip install flake8 pytest pyyaml ruff
+        python -m pip install flake8 pytest pyyaml ruff astunparse
+        # scripts/generate_version_writer_overrides.py formats its output with Black and
+        # tests/test_scripts/test_generate_version_writer_overrides.py asserts the checked-in
+        # overrides are current, so pin the same Black version used to generate them.
+        python -m pip install "black==24.8.0"
         python -m pip install colorama
         if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
     - name: Install package
