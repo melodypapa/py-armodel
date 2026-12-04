@@ -628,6 +628,18 @@ def build_all() -> Dict[str, str]:
     return outputs
 
 
+def _semantically_equal(generated: str, current: str) -> bool:
+    """Python 3.8 only: ``astunparse`` adds redundant parentheses around some
+    expressions (e.g. ``f(("x" % y))``), so compare the AST instead of the text.
+    On 3.9+ ``ast.unparse`` is canonical and the comparison stays byte-exact."""
+    if sys.version_info >= (3, 9):
+        return False
+    try:
+        return ast.dump(ast.parse(generated)) == ast.dump(ast.parse(current))
+    except SyntaxError:
+        return False
+
+
 def main(argv: List[str]) -> int:
     if len(argv) != 2 or argv[1] not in {"--check", "--write"}:
         print("usage: python scripts/generate_version_writer_overrides.py [--check|--write]")
@@ -636,7 +648,10 @@ def main(argv: List[str]) -> int:
     changed = False
     for release, path in VERSION_WRITERS.items():
         current = path.read_text()
-        if outputs[release] != current:
+        stale = outputs[release] != current
+        if stale and argv[1] == "--check" and _semantically_equal(outputs[release], current):
+            stale = False
+        if stale:
             changed = True
             if argv[1] == "--write":
                 path.write_text(outputs[release])
