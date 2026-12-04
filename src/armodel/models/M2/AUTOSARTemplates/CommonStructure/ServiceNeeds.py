@@ -1816,7 +1816,7 @@ class DiagnosticEventNeeds(DiagnosticCapabilityElement):
         """PTO (Power Take Off) has an impact on the respective emission-related event (OBD). This information shall be provided by SW-C description in order to consider the PTO relevance e.g. for readiness (PID $01) computation. For events with dtcKind set to 'nonEmmissionRelatedDtc' this attribute is typically false. R4.3.1 only."""
         return self.considerPtoStatus
 
-    def setConsiderPtoStatus(self, value: Optional[Boolean]) -> "DiagnosticEventNeeds":
+    def setConsiderPtoStatus(self, value: Optional[Boolean]) -> DiagnosticEventNeeds:
         """PTO (Power Take Off) has an impact on the respective emission-related event (OBD). This information shall be provided by SW-C description in order to consider the PTO relevance e.g. for readiness (PID $01) computation. For events with dtcKind set to 'nonEmmissionRelatedDtc' this attribute is typically false. R4.3.1 only."""
         if value is not None:
             self.considerPtoStatus = value
@@ -1826,7 +1826,7 @@ class DiagnosticEventNeeds(DiagnosticCapabilityElement):
         """This attribute indicates the kind of the diagnostic monitor according to the SWS Diagnostic Event Manger. This attribute applies for the UDS diagnostics use case. R4.3.1 only."""
         return self.dtcKind
 
-    def setDtcKind(self, value: Optional[DtcKindEnum]) -> "DiagnosticEventNeeds":
+    def setDtcKind(self, value: Optional[DtcKindEnum]) -> DiagnosticEventNeeds:
         """This attribute indicates the kind of the diagnostic monitor according to the SWS Diagnostic Event Manger. This attribute applies for the UDS diagnostics use case. R4.3.1 only."""
         if value is not None:
             self.dtcKind = value

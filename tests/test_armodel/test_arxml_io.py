@@ -15,6 +15,7 @@ VALID_R431 = """<?xml version="1.0" encoding="UTF-8"?>
 </AUTOSAR>
 """
 
+# xsd-skip: deliberately malformed to exercise XSD validation
 INVALID_R431 = """<?xml version="1.0" encoding="UTF-8"?>
 <AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00044.xsd">
   <AR-PACKAGES><BOGUS/></AR-PACKAGES>
