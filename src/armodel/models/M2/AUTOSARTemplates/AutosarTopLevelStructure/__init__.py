@@ -24,6 +24,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior 
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import SystemSignal, SystemSignalGroup
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import BswSchedulableEntity, BswCalledEntity
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import BswModuleEntry
+from armodel.release import RELEASE_XSD_MAPPINGS
 
 
 class FileInfoComment(ARObject):
@@ -148,26 +149,7 @@ class AbstractAUTOSAR(ARObject):
         # is reimplemented below because the root no longer derives from CollectableElement.
         super().__init__()
 
-        self.release_xsd_mappings: Dict[str, str] = {
-            "3.2.3": "autosar.xsd",
-            "4.0.3": "AUTOSAR_4-0-3.xsd",
-            "4.1.0": "AUTOSAR_4-1-0.xsd",
-            "4.1.1": "AUTOSAR_4-1-1.xsd",
-            "4.1.2": "AUTOSAR_4-1-2.xsd",
-            "4.1.3": "AUTOSAR_4-1-3.xsd",
-            "4.2.1": "AUTOSAR_4-2-1.xsd",
-            "4.2.2": "AUTOSAR_4-2-2.xsd",
-            "4.3.0": "AUTOSAR_00043.xsd",
-            "4.3.1": "AUTOSAR_00044.xsd",
-            "4.4.0": "AUTOSAR_00046.xsd",
-            "R19-11": "AUTOSAR_00048.xsd",
-            "R20-11": "AUTOSAR_00049.xsd",
-            "R21-11": "AUTOSAR_00050.xsd",
-            "R22-11": "AUTOSAR_00051.xsd",
-            "R23-11": "AUTOSAR_00052.xsd",
-            "R24-11": "AUTOSAR_00053.xsd",
-            "R25-11": "AUTOSAR_00054_COMPACT.xsd",
-        }
+        self.release_xsd_mappings: Dict[str, str] = dict(RELEASE_XSD_MAPPINGS)
 
         self.clear()
 
@@ -239,6 +221,7 @@ class AbstractAUTOSAR(ARObject):
         self.short_name: str = ""
 
         self.schema_location: Optional[str] = None
+        self.ar_release: Optional[str] = None
         self._appl_impl_type_maps: Dict[str, str] = {}
         self._impl_appl_type_maps: Dict[str, str] = {}
 
@@ -480,14 +463,33 @@ class AbstractAUTOSAR(ARObject):
     def getDuplicateUUIDs(self) -> List[str]:
         return self.uuid_mgr.getDuplicateUUIDs()
 
+    def getARRelease(self) -> Optional[str]:
+        """Returns the AUTOSAR release selected for this document, if any."""
+        return self.ar_release
+
     def setARRelease(self, release: str):
         if release not in self.release_xsd_mappings:
             raise ValueError("invalid AUTOSAR Release <%s>" % release)
+        self.ar_release = release
         if release == "3.2.3":
-            # Legacy R3.x releases use the pre-R4 namespace http://autosar.org
             self.schema_location = "http://autosar.org %s" % self.release_xsd_mappings[release]
         else:
             self.schema_location = "http://autosar.org/schema/r4.0 %s" % self.release_xsd_mappings[release]
+        return self
+
+    def setSchemaLocation(self, schema_location: Optional[str]):
+        """Stores the document schema location and derives the release from the XSD filename."""
+        self.schema_location = schema_location
+        if schema_location is None:
+            return self
+        tokens = schema_location.split()
+        if not tokens:
+            return self
+        filename = tokens[-1].lower()
+        for release, xsd in self.release_xsd_mappings.items():
+            if xsd.lower() == filename:
+                self.ar_release = release
+                break
         return self
 
 

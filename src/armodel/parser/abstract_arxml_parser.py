@@ -660,7 +660,7 @@ class AbstractARXMLParser(ABC):
     def getAUTOSARInfo(self, element: ET.Element, document: AUTOSAR):
         key = "{http://www.w3.org/2001/XMLSchema-instance}schemaLocation"
         if key in element.attrib:
-            document.schema_location = element.attrib[key]
+            document.setSchemaLocation(element.attrib[key])
 
         self.logger.debug("schemaLocation %s" % document.schema_location)
 
