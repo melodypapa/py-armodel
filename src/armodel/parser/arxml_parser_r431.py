@@ -3,7 +3,7 @@
 import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticEventNeeds, DtcKindEnum
-from armodel.parser.arxml_parser import ARXMLParser, DTC_KIND_XML_MAP
+from armodel.parser.arxml_parser import DTC_KIND_XML_MAP, ARXMLParser
 
 
 class ARXMLParserR431(ARXMLParser):

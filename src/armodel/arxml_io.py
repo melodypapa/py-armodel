@@ -5,12 +5,12 @@ from typing import Dict, Optional, Type
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.parser.arxml_parser_r2311 import ARXMLParserR2311
 from armodel.parser.arxml_parser_r431 import ARXMLParserR431
+from armodel.parser.arxml_parser_r2311 import ARXMLParserR2311
 from armodel.release import release_from_schema_location
 from armodel.writer.arxml_writer import ARXMLWriter
-from armodel.writer.arxml_writer_r2311 import ARXMLWriterR2311
 from armodel.writer.arxml_writer_r431 import ARXMLWriterR431
+from armodel.writer.arxml_writer_r2311 import ARXMLWriterR2311
 
 XSI_SCHEMA_LOCATION = "{http://www.w3.org/2001/XMLSchema-instance}schemaLocation"
 
