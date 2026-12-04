@@ -3325,8 +3325,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeARObject(child_element, admin_data)
             self.setChildElementOptionalLiteral(child_element, "LANGUAGE", admin_data.getLanguage())
             self.setMultiLanguagePlainText(child_element, "USED-LANGUAGES", admin_data.getUsedLanguages())
-            self.writeAdminDataSdgs(child_element, admin_data)
             self.writeAdminDataDocRevisions(child_element, admin_data)
+            self.writeAdminDataSdgs(child_element, admin_data)
 
     def setFileInfoComment(self, element: ET.Element, file_info_comment: Optional[FileInfoComment]):
         if file_info_comment is not None:
@@ -3573,9 +3573,9 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "SW-VALUE-CONT")
             self.writeARObject(child_element, cont)
             self.setChildElementOptionalRefType(child_element, "UNIT-REF", cont.unitRef)
+            self.setSingleLanguageUnitNames(child_element, "UNIT-DISPLAY-NAME", cont.unitDisplayName)
             self.setValueList(child_element, "SW-ARRAYSIZE", cont.swArraysize)
             self.setSwValues(child_element, "SW-VALUES-PHYS", cont.swValuesPhys)
-            self.setSingleLanguageUnitNames(child_element, "UNIT-DISPLAY-NAME", cont.unitDisplayName)
 
     def writeValueSpecification(self, element: ET.Element, value_spec: ValueSpecification):
         if value_spec is not None:
@@ -4407,8 +4407,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeSwComponentType(child_element, sw_component)
         self.writeCompositionSwComponentTypeComponents(child_element, sw_component)
         self.writeCompositionSwComponentTypeSwConnectors(child_element, sw_component)
-        self.writeCompositionSwComponentTypeDataTypeMappingSet(child_element, sw_component)
         self.writeCompositionSwComponentTypeConstantValueMappingSet(child_element, sw_component)
+        self.writeCompositionSwComponentTypeDataTypeMappingSet(child_element, sw_component)
         self.writeCompositionSwComponentTypeInstantiationRTEEventProps(child_element, sw_component)
         self.writeCompositionSwComponentTypePhysicalDimensionMapping(child_element, sw_component)
 
@@ -5109,11 +5109,11 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "SW-AXIS-INDIVIDUAL")
         self.writeARObject(child_element, props)
         self.writeSwCalprmAxisTypeProps(child_element, props)
+        self.setChildElementOptionalRefType(child_element, "INPUT-VARIABLE-TYPE-REF", props.getInputVariableTypeRef())
         if props.getSwVariableRefs():
             variables_element = ET.SubElement(child_element, "SW-VARIABLE-REFS")
             for variable in props.getSwVariableRefs():
                 self.writeSwVariableRefProxyContent(variables_element, variable)
-        self.setChildElementOptionalRefType(child_element, "INPUT-VARIABLE-TYPE-REF", props.getInputVariableTypeRef())
         self.setChildElementOptionalRefType(child_element, "COMPU-METHOD-REF", props.getCompuMethodRef())
         self.setChildElementOptionalRefType(child_element, "UNIT-REF", props.getUnitRef())
         self.setChildElementOptionalNumericalValue(child_element, "SW-MAX-AXIS-POINTS", props.getSwMaxAxisPoints())
@@ -5412,13 +5412,13 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, key)
             self.writeARObject(child_element, compu_scale)
             self.setChildElementOptionalLiteral(child_element, "A2L-DISPLAY-TEXT", compu_scale.getA2lDisplayText())
-            self.setCompuConst(child_element, "COMPU-INVERSE-VALUE", compu_scale.getCompuInverseValue())
             self.setChildElementOptionalLiteral(child_element, "SHORT-LABEL", compu_scale.getShortLabel())
             self.setChildElementOptionalLiteral(child_element, "SYMBOL", compu_scale.getSymbol())
             self.setMultiLanguageOverviewParagraph(child_element, "DESC", compu_scale.getDesc())
             self.setChildElementOptionalPositiveInteger(child_element, "MASK", cast(Integer, compu_scale.getMask()))
             self.setChildLimitElement(child_element, "LOWER-LIMIT", compu_scale.getLowerLimit())
             self.setChildLimitElement(child_element, "UPPER-LIMIT", compu_scale.getUpperLimit())
+            self.setCompuConst(child_element, "COMPU-INVERSE-VALUE", compu_scale.getCompuInverseValue())
             self.writeCompuScaleContents(child_element, compu_scale)
 
     def setCompuScales(self, element: ET.Element, compu_scales: CompuScales):
@@ -9237,8 +9237,8 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeModeDeclarationGroupPrototype(self, element: ET.Element, prototype: ModeDeclarationGroupPrototype):
         child_element = ET.SubElement(element, "MODE-DECLARATION-GROUP-PROTOTYPE")
         self.writeIdentifiable(child_element, prototype)
-        self.setChildElementOptionalRefType(child_element, "TYPE-TREF", prototype.getTypeTRef())
         self._writeEnumToken(child_element, "SW-CALIBRATION-ACCESS", prototype.getSwCalibrationAccess(), SW_CALIBRATION_ACCESS_XML_MAP)
+        self.setChildElementOptionalRefType(child_element, "TYPE-TREF", prototype.getTypeTRef())
 
     def writeBswModuleDescriptionProvidedModeGroups(self, element: ET.Element, parent: BswModuleDescription):
         mode_groups = parent.getProvidedModeGroups()
@@ -9423,12 +9423,12 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeBswModuleEntityAccessedModeGroups(element, entity)
         self.writeBswModuleEntityActivationPointRefs(element, entity)
         self.writeBswModuleEntityCallPoints(element, entity)
-        self.writeBswModuleEntityDataSendPoints(element, entity)
         self.writeBswModuleEntityDataReceivePoints(element, entity)
+        self.writeBswModuleEntityDataSendPoints(element, entity)
         self.setChildElementOptionalRefType(element, "IMPLEMENTED-ENTRY-REF", entity.implementedEntryRef)
-        self.setChildElementOptionalRefType(element, "SCHEDULER-NAME-PREFIX-REF", entity.getSchedulerNamePrefixRef())
-        self.writeBswModuleEntityManagedModeGroups(element, entity)
         self.writeBswModuleEntityIssuedTriggerRefs(element, entity)
+        self.writeBswModuleEntityManagedModeGroups(element, entity)
+        self.setChildElementOptionalRefType(element, "SCHEDULER-NAME-PREFIX-REF", entity.getSchedulerNamePrefixRef())
 
     def writeBswCalledEntity(self, element: ET.Element, entity: BswCalledEntity):
         self.logger.debug("Write BswCalledEntity <%s>" % entity.getShortName())
@@ -10115,15 +10115,15 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("writeBswModuleDescription %s" % entry.getShortName())
         child_element = ET.SubElement(element, "BSW-MODULE-ENTRY")
         self.writeIdentifiable(child_element, entry)
+        self.setChildElementOptionalLiteral(child_element, "FUNCTION-PROTOTYPE-EMITTER", entry.getFunctionPrototypeEmitter())
         self.setChildElementOptionalNumericalValue(child_element, "SERVICE-ID", entry.getServiceId())
+        self.setChildElementOptionalLiteral(child_element, "ROLE", entry.getRole())
         self.setChildElementOptionalBooleanValue(child_element, "IS-REENTRANT", entry.getIsReentrant())
         self.setChildElementOptionalBooleanValue(child_element, "IS-SYNCHRONOUS", entry.getIsSynchronous())
         self.setChildElementOptionalLiteral(child_element, "CALL-TYPE", entry.getCallType())
         self.setChildElementOptionalLiteral(child_element, "EXECUTION-CONTEXT", entry.getExecutionContext())
         self.setChildElementOptionalLiteral(child_element, "SW-SERVICE-IMPL-POLICY", entry.getSwServiceImplPolicy())
         self.setChildElementOptionalLiteral(child_element, "BSW-ENTRY-KIND", entry.getBswEntryKind())
-        self.setChildElementOptionalLiteral(child_element, "ROLE", entry.getRole())
-        self.setChildElementOptionalLiteral(child_element, "FUNCTION-PROTOTYPE-EMITTER", entry.getFunctionPrototypeEmitter())
         self.writeBswModuleEntryReturnType(child_element, entry)
         self.writeBswModuleEntryArguments(child_element, entry)
 
@@ -10428,12 +10428,12 @@ class ARXMLWriter(AbstractARXMLWriter):
         if layout_v is not None:
             child_element = ET.SubElement(element, key)
             self.setChildElementOptionalLiteral(child_element, "SHORT-LABEL", layout_v.getShortLabel())
-            self.setChildElementOptionalRefType(child_element, "BASE-TYPE-REF", layout_v.getBaseTypeRef())
             self.setMultiLanguageOverviewParagraph(child_element, "DESC", layout_v.getDesc())
-            self.setChildElementOptionalRefType(child_element, "SW-GENERIC-AXIS-PARAM-TYPE-REF", layout_v.getSwGenericAxisParamTypeRef())
+            self.setChildElementOptionalRefType(child_element, "BASE-TYPE-REF", layout_v.getBaseTypeRef())
             self.setChildElementOptionalLiteral(child_element, "SW-RECORD-LAYOUT-V-AXIS", layout_v.getSwRecordLayoutVAxis())
             self.setChildElementOptionalLiteral(child_element, "SW-RECORD-LAYOUT-V-PROP", layout_v.getSwRecordLayoutVProp())
             self.setChildElementOptionalLiteral(child_element, "SW-RECORD-LAYOUT-V-INDEX", layout_v.getSwRecordLayoutVIndex())
+            self.setChildElementOptionalRefType(child_element, "SW-GENERIC-AXIS-PARAM-TYPE-REF", layout_v.getSwGenericAxisParamTypeRef())
             self.setChildElementOptionalNumericalValue(child_element, "SW-RECORD-LAYOUT-V-FIX-VALUE", layout_v.getSwRecordLayoutVFixValue())
 
     def writeSwRecordLayoutGroupSwRecordLayoutGroupContentType(self, element: ET.Element, group: SwRecordLayoutGroup):
@@ -10452,8 +10452,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalLiteral(child_element, "SW-RECORD-LAYOUT-GROUP-INDEX", group.getSwRecordLayoutGroupIndex())
             self.setChildElementOptionalRefType(child_element, "SW-GENERIC-AXIS-PARAM-TYPE-REF", group.getSwGenericAxisParamTypeRef())
             self.setChildElementOptionalLiteral(child_element, "SW-RECORD-LAYOUT-GROUP-FROM", group.getSwRecordLayoutGroupFrom())
-            self.setChildElementOptionalIntegerValue(child_element, "SW-RECORD-LAYOUT-GROUP-STEP", group.getSwRecordLayoutGroupStep())
             self.setChildElementOptionalLiteral(child_element, "SW-RECORD-LAYOUT-GROUP-TO", group.getSwRecordLayoutGroupTo())
+            self.setChildElementOptionalIntegerValue(child_element, "SW-RECORD-LAYOUT-GROUP-STEP", group.getSwRecordLayoutGroupStep())
             self.setChildElementOptionalLiteral(child_element, "SW-RECORD-LAYOUT-COMPONENT", group.getSwRecordLayoutComponent())
             self.writeSwRecordLayoutGroupSwRecordLayoutGroupContentType(child_element, group)
 
@@ -11822,11 +11822,11 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalIntegerValue(child_element, "MAX-AS", channel.getMaxAs())
             self.setChildElementOptionalIntegerValue(child_element, "MAX-BS", channel.getMaxBs())
             self.setChildElementOptionalPositiveInteger(child_element, "MAX-FC-WAIT", channel.getMaxFcWait())
+            self.setChildElementOptionalIntegerValue(child_element, "MAX-RETRIES", channel.getMaxRetries())
             maximum_message_length = channel.getMaximumMessageLength()
             if maximum_message_length is not None:
                 maximum_message_length_element = ET.SubElement(child_element, "MAXIMUM-MESSAGE-LENGTH")
                 maximum_message_length_element.text = maximum_message_length.getValue()
-            self.setChildElementOptionalIntegerValue(child_element, "MAX-RETRIES", channel.getMaxRetries())
             self.setChildElementOptionalTimeValue(child_element, "MINIMUM-MULTICAST-SEPERATION-TIME", channel.getMinimumMulticastSeperationTime())
             self.setChildElementOptionalTimeValue(child_element, "MINIMUM-SEPARATION-TIME", channel.getMinimumSeparationTime())
             self.setChildElementOptionalBooleanValue(child_element, "MULTICAST-SEGMENTATION", channel.getMulticastSegmentation())
@@ -12697,17 +12697,17 @@ class ARXMLWriter(AbstractARXMLWriter):
     def setSocketConnection(self, element: ET.Element, connection: SocketConnection):
         if connection is not None:
             child_element = ET.SubElement(element, "SOCKET-CONNECTION")
-            self.setChildElementOptionalLiteral(child_element, "RUNTIME-PORT-CONFIGURATION", connection.getRuntimePortConfiguration())
-            self.setChildElementOptionalLiteral(child_element, "SHORT-LABEL", connection.getShortLabel())
             self.setChildElementOptionalRefType(child_element, "ALLOWED-I-PV-6-EXT-HEADERS-REF", connection.getAllowedIPv6ExtHeadersRef())
             self.setChildElementOptionalRefType(child_element, "ALLOWED-TCP-OPTIONS-REF", connection.getAllowedTcpOptionsRef())
             self.setChildElementOptionalBooleanValue(child_element, "CLIENT-IP-ADDR-FROM-CONNECTION-REQUEST", connection.getClientIpAddrFromConnectionRequest())
-            self.setChildElementOptionalRefType(child_element, "CLIENT-PORT-REF", connection.getClientPortRef())
             self.setChildElementOptionalBooleanValue(child_element, "CLIENT-PORT-FROM-CONNECTION-REQUEST", connection.getClientPortFromConnectionRequest())
+            self.setChildElementOptionalRefType(child_element, "CLIENT-PORT-REF", connection.getClientPortRef())
             self.setSocketConnectionPdus(child_element, "PDUS", connection.getPdus())
             self.setChildElementOptionalPositiveInteger(child_element, "PDU-COLLECTION-MAX-BUFFER-SIZE", cast(Integer, connection.getPduCollectionMaxBufferSize()))
             self.setChildElementOptionalTimeValue(child_element, "PDU-COLLECTION-TIMEOUT", connection.getPduCollectionTimeout())
             self.setChildElementOptionalLiteral(child_element, "RUNTIME-IP-ADDRESS-CONFIGURATION", connection.getRuntimeIpAddressConfiguration())
+            self.setChildElementOptionalLiteral(child_element, "RUNTIME-PORT-CONFIGURATION", connection.getRuntimePortConfiguration())
+            self.setChildElementOptionalLiteral(child_element, "SHORT-LABEL", connection.getShortLabel())
 
     def writeSocketConnectionBundleConnections(self, element: ET.Element, bundle: SocketConnectionBundle):
         connections = bundle.getBundledConnections()
