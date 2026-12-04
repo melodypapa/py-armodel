@@ -1759,12 +1759,16 @@ class DiagnosticEventNeeds(DiagnosticCapabilityElement):
     # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] getConsiderPtoStatus       [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
+    # [x] setConsiderPtoStatus       [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
     # [x] getDeferringFidRefs         [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
     # [x] addDeferringFidRef          [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
     # [x] getDiagEventDebounceAlgorithm [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] createDiagEventDebounceCounterBased [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createDiagEventDebounceMonitorInternal [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createDiagEventDebounceTimeBased [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getDtcKind                 [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
+    # [x] setDtcKind                 [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
     # [x] getInhibitingFidRef         [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
     # [x] setInhibitingFidRef         [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
     # [x] getInhibitingSecondaryFidRefs [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
@@ -1779,11 +1783,19 @@ class DiagnosticEventNeeds(DiagnosticCapabilityElement):
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
 
+        # PTO (Power Take Off) has an impact on the respective emission-related event (OBD). This information shall be provided by SW-C description in order to consider the PTO relevance e.g. for readiness (PID $01) computation. For events with dtcKind set to 'nonEmmissionRelatedDtc' this attribute is typically false.
+        # R4.3.1 only; not part of the R23-11 table.
+        self.considerPtoStatus: Optional[Boolean] = None
+
         # This reference contains the link to a function identifier within the FiM which is used by the monitor before delivering a result.
         self.deferringFidRefs: List[RefType] = []
 
         # Specifies the abstract need on the Debounce Algorithm applied by the Diagnostic Event Manager.
         self.diagEventDebounceAlgorithm: Optional[DiagEventDebounceAlgorithm] = None
+
+        # This attribute indicates the kind of the diagnostic monitor according to the SWS Diagnostic Event Manger. This attribute applies for the UDS diagnostics use case.
+        # R4.3.1 only; not part of the R23-11 table.
+        self.dtcKind: Optional[DtcKindEnum] = None
 
         # This represents the primary Function Inhibition Identifier used for inhibition of the diagnostic monitor. The FID might either inhibit the monitoring of a symptom or the reporting of detected faults.
         self.inhibitingFidRef: Optional[RefType] = None
@@ -1799,6 +1811,26 @@ class DiagnosticEventNeeds(DiagnosticCapabilityElement):
 
         # This represents a reasonable Diagnostic Trouble Code. This allows to predefine the Diagnostic Trouble Code, e.g. if the a function developer has received a particular requirement from the OEM or from a standardization body. This attribute applies for the UDS diagnostics use case.
         self.udsDtcNumber: Optional[PositiveInteger] = None
+
+    def getConsiderPtoStatus(self) -> Optional[Boolean]:
+        """PTO (Power Take Off) has an impact on the respective emission-related event (OBD). This information shall be provided by SW-C description in order to consider the PTO relevance e.g. for readiness (PID $01) computation. For events with dtcKind set to 'nonEmmissionRelatedDtc' this attribute is typically false. R4.3.1 only."""
+        return self.considerPtoStatus
+
+    def setConsiderPtoStatus(self, value: Optional[Boolean]) -> "DiagnosticEventNeeds":
+        """PTO (Power Take Off) has an impact on the respective emission-related event (OBD). This information shall be provided by SW-C description in order to consider the PTO relevance e.g. for readiness (PID $01) computation. For events with dtcKind set to 'nonEmmissionRelatedDtc' this attribute is typically false. R4.3.1 only."""
+        if value is not None:
+            self.considerPtoStatus = value
+        return self
+
+    def getDtcKind(self) -> Optional[DtcKindEnum]:
+        """This attribute indicates the kind of the diagnostic monitor according to the SWS Diagnostic Event Manger. This attribute applies for the UDS diagnostics use case. R4.3.1 only."""
+        return self.dtcKind
+
+    def setDtcKind(self, value: Optional[DtcKindEnum]) -> "DiagnosticEventNeeds":
+        """This attribute indicates the kind of the diagnostic monitor according to the SWS Diagnostic Event Manger. This attribute applies for the UDS diagnostics use case. R4.3.1 only."""
+        if value is not None:
+            self.dtcKind = value
+        return self
 
     def getDeferringFidRefs(self) -> List[RefType]:
         """
