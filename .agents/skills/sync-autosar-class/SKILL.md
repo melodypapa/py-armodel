@@ -47,7 +47,7 @@ document = AUTOSAR.getInstance()
 document.setARRelease('R23-11')
 ```
 
-Detailed rules live in **`rules.md`** (*Rule 0001*–*Rule 0029*); this skill is
+Detailed rules live in **`rules.md`** (*Rule 0001*–*Rule 0030*); this skill is
 self-contained (no external rules document). Each step below points into `rules.md` for
 the detail — do not re-derive it here.
 
@@ -233,6 +233,7 @@ round-trip) certifies a class as reviewed.
 - `MEMBER` — the entry point reaches every aggregated member helper, including mixin class-level members (Rule 0001.7; value-carried and inline-emitted members exempt/warn).
 - `TREF` — a Kind `tref` member or accessor named `…TRef`/`…TRefs` uses `TRefType` (`Optional[TRefType]` single, `List[TRefType]` many), never `RefType` (Rule 0001.5).
 - `WRITE-ORDER` — the writer emits schema elements in the XSD group's `xsd:sequence` order, same-class helper calls followed to depth 2 (Rule 0029).
+- `VERSION` — a class whose XSD group differs between R4.3.1 and R23-11 has the matching release parser/writer override, and the override emits only that release's tags (Rule 0030).
 
 ### The 9-step workflow (TDD, per class)
 
@@ -501,7 +502,7 @@ mutator/getter row convention. Full detail: *Rule 0002*.
 
 ## References
 
-- **Rules (self-contained):** `rules.md` in this skill folder — *Rule 0001*–*Rule 0029*.
+- **Rules (self-contained):** `rules.md` in this skill folder — *Rule 0001*–*Rule 0030*.
 - **Checklist examples:** `checklist-examples.md` in this skill folder.
 - Coding standards: `docs/development/coding_rules.md`.
 - Spec markdown (primary — source of all text: `Note`, `Table N.M` id, table name): `autosar/R23-11/markdown/AUTOSAR_*_TPS_*.md` (`CP_TPS` + `FO_TPS`); R4.3.1 corpus: `autosar/R4.3.1/markdown/` (pre-split naming — no platform prefix; `TPS`/`RS`/`TR`).

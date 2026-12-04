@@ -2317,3 +2317,68 @@ A real finding: `writeBswInternalBehavior` emitted `MODE-RECEIVER-POLICYS` befor
 against the bundled R23-11 XSD, but round-trip tests passed because validation was skipped or
 in warning mode. Keep XSD validation on (Rule 0027) so such defects surface, and fix the
 emission order in the writer — never silence the check by opting out of validation.
+
+---
+
+## Rule 0030 — Version-deviation classes override the parser/writer *(added after the multi-release reader/writer work, 2026-12-04)*
+
+A **version-deviation class** is a model class whose XSD group exists in two supported releases
+(R4.3.1 and R23-11) but whose group `xsd:sequence` differs (members added, removed, or
+reordered). The model stays the **union** of both releases; only the reader/writer diverge.
+
+### 30.1 Class layout
+
+- `src/armodel/parser/arxml_parser.py` / `src/armodel/writer/arxml_writer.py` remain the shared
+  base classes.
+- Release subclasses: `ARXMLParserR4_3_1`, `ARXMLParserR23_11`,
+  `ARXMLWriterR4_3_1`, `ARXMLWriterR23_11` in `arxml_parser_r4_3_1.py`,
+  `arxml_parser_r23_11.py`, `arxml_writer_r4_3_1.py`, `arxml_writer_r23_11.py`.
+- A version subclass **overrides the same-named `read<ClassName>` / `write<ClassName>` method**.
+  Do not add suffixed dispatch methods (`readFooR4_3_1`): the base aggregator calls
+  `self.readFoo(...)`, so inheritance is the dispatch.
+
+### 30.2 Override shape
+
+Override the **full method body** in the base style: copy the base method, remove the
+emissions that are invalid for that release, and add release-only members at their XSD
+position. Do not call `super()` for a method that would emit invalid tags, and do not add a
+shared post-processing helper that deletes an already-written subtree (e.g.
+`_write_dropping`) — the override must be readable/reviewable as the release's serialization.
+
+- Writer override required when the base writer emits a tag outside the target release's group.
+  Every tag the override emits must belong to that group.
+- Parser override required when the release has a modeled member that the base reader cannot
+  read. Reading a tag absent from the document is a no-op, so a common reader is acceptable
+  when it already covers both releases.
+- Classes that exist in only one release are **out of scope**: a document of the other release
+  does not contain them, so they stay in the base model/reader/writer unchanged.
+
+### 30.3 Generation
+
+Writer overrides are generated mechanically (never hand-copied) by
+`scripts/generate_version_writer_overrides.py`:
+
+- `--check` verifies the generated block is current; `--write` regenerates it.
+- Generated methods live between `# BEGIN GENERATED VERSION OVERRIDES` and
+  `# END GENERATED VERSION OVERRIDES` in each version writer.
+- The generator must not emit `super()` or any post-write filtering.
+
+### 30.4 Validator
+
+`audit_class.py` reports `VERSION`. For every class whose group exists in both releases and
+differs:
+
+1. Read both XSD group sequences (filtering `atp.Status="removed"`).
+2. Collect the base writer's direct child tags and the base reader's read tags. The reader
+   entry is `read<Cls>`/`get<Cls>`, else the method that constructs `Cls(...)` or receives it
+   as a typed parameter; tags read by every `self.<helper>()` reachable from those entries are
+   included (depth 2). Nested-wrapper child tags are ignored: writer tags are filtered to the
+   union of both releases' group sequences.
+3. For each release: if the base writer emits a tag outside the group, the release writer must
+   define `write<Cls>`/`set<Cls>` and every tag it emits must be in the group (`FAIL`
+   otherwise). If a group-only member the base writer emits is not read by the base reader, the
+   release parser must define the same-named `read<Cls>`/`get<Cls>` entry (`FAIL` otherwise).
+4. No finding is `ok`; a group missing from either release is `INFO`.
+
+Regression tests: `tests/test_scripts/test_audit_class_version_override.py`.
+

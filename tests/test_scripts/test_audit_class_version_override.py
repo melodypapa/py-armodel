@@ -1,0 +1,160 @@
+"""Tests for the sync-autosar-class audit `check_version_override` check (Rule 0030)."""
+
+import importlib.util
+from pathlib import Path
+from typing import Dict, List, Optional, Set
+
+SCRIPT_PATH = Path(__file__).parents[2] / ".agents" / "skills" / "sync-autosar-class" / "audit_class.py"
+SPEC = importlib.util.spec_from_file_location("audit_class_version_override", SCRIPT_PATH)
+MODULE = importlib.util.module_from_spec(SPEC)
+assert SPEC.loader is not None
+SPEC.loader.exec_module(MODULE)
+
+Report = MODULE.Report
+check_version_override = MODULE.check_version_override
+
+
+def _run(
+    monkeypatch,
+    groups: Dict[str, List[str]],
+    base_writer: List[str],
+    base_reader: Set[str],
+    writer_tags: Dict[str, Optional[List[str]]],
+    parser_present: Dict[str, bool],
+    enum: bool = False,
+):
+    monkeypatch.setattr(MODULE, "_version_group_sequence", lambda release, _cls: groups.get(release, []))
+    monkeypatch.setattr(MODULE, "_base_writer_tags", lambda _cls: base_writer)
+    monkeypatch.setattr(MODULE, "_base_reader_tags", lambda _cls: set(base_reader))
+    monkeypatch.setattr(MODULE, "_version_writer_tags", lambda release, _cls: writer_tags.get(release))
+    monkeypatch.setattr(MODULE, "_version_parser_present", lambda release, _cls: parser_present.get(release, False))
+    report = Report()
+    check_version_override(report, "Foo", enum)
+    return report
+
+
+def _rows(report):
+    return [(lvl, msg) for lvl, code, msg in report.rows if code == "VERSION"]
+
+
+class TestReaderTagExtraction:
+    SOURCE = (
+        "class Parser:\n"
+        "    def getFoo(self, element):\n"
+        '        self.setA(self.getChildElementOptionalRefType(element, "ALPHA"))\n'
+        '        self.setB(self.getChildElementOptionalRefType(element, "GAMMA/*"))\n'
+        "    def readBar(self, element, obj):\n"
+        "        self.readBarChildren(element, obj)\n"
+        "    def readBarChildren(self, element, obj):\n"
+        '        for x in self.findall(element, "BETA/*"):\n'
+        "            pass\n"
+    )
+
+    SOURCE_CONSTRUCTOR = (
+        "class Parser:\n"
+        "    def getBazList(self, element):\n"
+        "        out = []\n"
+        '        for child in self.findall(element, "BAZ-LIST/*"):\n'
+        "            item = Baz()\n"
+        '            self.setName(item, self.getChildElementOptionalLiteral(child, "NAME"))\n'
+        "            out.append(item)\n"
+        "        return out\n"
+    )
+
+    def test_get_entry_with_inline_tags(self, monkeypatch):
+        monkeypatch.setattr(MODULE, "read", lambda _path: self.SOURCE)
+        assert MODULE._base_reader_tags("Foo") == {"ALPHA", "GAMMA"}
+
+    def test_helper_delegation_reads_nested_tags(self, monkeypatch):
+        monkeypatch.setattr(MODULE, "read", lambda _path: self.SOURCE)
+        assert MODULE._base_reader_tags("Bar") == {"BETA"}
+
+    def test_constructor_site_is_a_reader_entry(self, monkeypatch):
+        monkeypatch.setattr(MODULE, "read", lambda _path: self.SOURCE_CONSTRUCTOR)
+        assert MODULE._reader_entry_names("Baz") == ["getBazList"]
+        assert "NAME" in MODULE._base_reader_tags("Baz")
+
+    def test_reader_entry_name_prefers_read_then_get(self, monkeypatch):
+        monkeypatch.setattr(MODULE, "read", lambda _path: self.SOURCE)
+        assert MODULE._reader_entry_name("Foo") == "getFoo"
+        assert MODULE._reader_entry_name("Bar") == "readBar"
+
+
+class TestCheckVersionOverride:
+    def test_identical_groups_need_no_override(self, monkeypatch):
+        report = _run(monkeypatch, {"R4.3.1": ["ALPHA"], "R23-11": ["ALPHA"]}, ["ALPHA"], {"ALPHA"}, {}, {})
+        assert not report.failed
+        assert any(lvl == "ok" and "identical" in msg for lvl, msg in _rows(report))
+
+    def test_group_absent_from_one_release_is_out_of_scope(self, monkeypatch):
+        report = _run(monkeypatch, {"R4.3.1": [], "R23-11": ["ALPHA"]}, ["ALPHA"], {"ALPHA"}, {}, {})
+        assert not report.failed
+        assert any(lvl == "INFO" and "absent from R4.3.1" in msg for lvl, msg in _rows(report))
+
+    def test_missing_writer_override_fails(self, monkeypatch):
+        report = _run(
+            monkeypatch,
+            {"R4.3.1": ["ALPHA"], "R23-11": ["ALPHA", "BETA"]},
+            ["ALPHA", "BETA"],
+            {"ALPHA", "BETA"},
+            {},
+            {},
+        )
+        assert report.failed
+        message = next(msg for lvl, msg in _rows(report) if lvl == "FAIL")
+        assert "must override writeFoo in the R4.3.1 writer" in message
+        assert "BETA" in message
+
+    def test_valid_writer_override_passes(self, monkeypatch):
+        report = _run(
+            monkeypatch,
+            {"R4.3.1": ["ALPHA"], "R23-11": ["ALPHA", "BETA"]},
+            ["ALPHA", "BETA"],
+            {"ALPHA", "BETA"},
+            {"R4.3.1": ["ALPHA"]},
+            {},
+        )
+        assert not report.failed
+
+    def test_writer_override_emitting_invalid_tag_fails(self, monkeypatch):
+        report = _run(
+            monkeypatch,
+            {"R4.3.1": ["ALPHA"], "R23-11": ["ALPHA", "BETA"]},
+            ["ALPHA", "BETA"],
+            {"ALPHA", "BETA"},
+            {"R4.3.1": ["ALPHA", "BETA"]},
+            {},
+        )
+        assert report.failed
+        message = next(msg for lvl, msg in _rows(report) if lvl == "FAIL")
+        assert "R4.3.1 writer override emits tag(s) absent" in message
+        assert "BETA" in message
+
+    def test_reader_gap_requires_parser_override(self, monkeypatch):
+        report = _run(
+            monkeypatch,
+            {"R4.3.1": ["ALPHA", "GAMMA"], "R23-11": ["ALPHA", "BETA"]},
+            ["ALPHA", "GAMMA", "BETA"],
+            {"ALPHA"},
+            {"R4.3.1": ["ALPHA", "GAMMA"], "R23-11": ["ALPHA", "BETA"]},
+            {},
+        )
+        assert report.failed
+        messages = [msg for lvl, msg in _rows(report) if lvl == "FAIL"]
+        assert any("must override readFoo in the R4.3.1 parser" in msg and "GAMMA" in msg for msg in messages)
+
+    def test_reader_gap_with_parser_override_passes(self, monkeypatch):
+        report = _run(
+            monkeypatch,
+            {"R4.3.1": ["ALPHA", "GAMMA"], "R23-11": ["ALPHA", "BETA"]},
+            ["ALPHA", "GAMMA", "BETA"],
+            {"ALPHA"},
+            {"R4.3.1": ["ALPHA", "GAMMA"], "R23-11": ["ALPHA", "BETA"]},
+            {"R4.3.1": True, "R23-11": True},
+        )
+        assert not report.failed
+
+    def test_enum_needs_no_version_override(self, monkeypatch):
+        report = _run(monkeypatch, {"R4.3.1": ["ALPHA"], "R23-11": ["BETA"]}, [], set(), {}, {}, enum=True)
+        assert not report.failed
+        assert any(lvl == "INFO" and "enum" in msg for lvl, msg in _rows(report))
