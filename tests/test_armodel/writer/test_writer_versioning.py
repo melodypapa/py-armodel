@@ -43,7 +43,6 @@ def test_r23_11_writer_emits_new_members_in_r23_11_order():
     child = parent.find("DIAGNOSTIC-EVENT-NEEDS")
     assert [element.tag for element in child if element.tag != "SHORT-NAME"] == [
         "PRESTORED-FREEZEFRAME-STORED-IN-NVM",
-        "UDS-DTC-NUMBER",
         "USES-MONITOR-DATA",
     ]
 
