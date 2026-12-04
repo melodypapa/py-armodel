@@ -170,6 +170,11 @@ def xsd_to_version_mapping() -> Dict[str, str]:
         "AUTOSAR_00052.xsd": "R23-11",
         # AUTOSAR R24-11 (CP)
         "AUTOSAR_00053.xsd": "R24-11",
+        # AUTOSAR R25-11 (CP) — COMPACT is the canonical flavor; STRICT/PRIMITIVE-TEST variants are also bundled
+        "AUTOSAR_00054_COMPACT.xsd": "R25-11",
+        "AUTOSAR_00054_PRIMITIVE_TEST.xsd": "R25-11",
+        "AUTOSAR_00054_STRICT.xsd": "R25-11",
+        "AUTOSAR_00054_STRICT_COMPACT.xsd": "R25-11",
     }
 
 

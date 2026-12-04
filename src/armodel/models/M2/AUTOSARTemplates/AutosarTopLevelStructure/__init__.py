@@ -166,6 +166,7 @@ class AbstractAUTOSAR(ARObject):
             "R22-11": "AUTOSAR_00051.xsd",
             "R23-11": "AUTOSAR_00052.xsd",
             "R24-11": "AUTOSAR_00053.xsd",
+            "R25-11": "AUTOSAR_00054_COMPACT.xsd",
         }
 
         self.clear()

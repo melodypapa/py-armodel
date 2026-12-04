@@ -57,6 +57,22 @@ class ARXMLValidator(object):
         "autosar_4-0-3_strict_compact.xsd": os.path.join(SCHEMA_DIR, "R4.0.3", "AUTOSAR_4-0-3_STRICT_COMPACT.xsd"),
         "autosar_4-1-3.xsd": os.path.join(SCHEMA_DIR, "R4.1.3", "AUTOSAR_4-1-3.xsd"),
         "autosar_4-2-2.xsd": os.path.join(SCHEMA_DIR, "R4.2.2", "AUTOSAR_4-2-2.xsd"),
+        "autosar_00048.xsd": os.path.join(SCHEMA_DIR, "R19-11", "AUTOSAR_00048.xsd"),
+        "autosar_00049.xsd": os.path.join(SCHEMA_DIR, "R20-11", "AUTOSAR_00049.xsd"),
+        "autosar_00050.xsd": os.path.join(SCHEMA_DIR, "R21-11", "AUTOSAR_00050.xsd"),
+        "autosar_00051.xsd": os.path.join(SCHEMA_DIR, "R22-11", "AUTOSAR_00051.xsd"),
+        "autosar_00053.xsd": os.path.join(SCHEMA_DIR, "R24-11", "AUTOSAR_00053.xsd"),
+        "autosar_00054_compact.xsd": os.path.join(SCHEMA_DIR, "R25-11", "AUTOSAR_00054_COMPACT.xsd"),
+        "autosar_00054_primitive_test.xsd": os.path.join(SCHEMA_DIR, "R25-11", "AUTOSAR_00054_PRIMITIVE_TEST.xsd"),
+        "autosar_00054_strict.xsd": os.path.join(SCHEMA_DIR, "R25-11", "AUTOSAR_00054_STRICT.xsd"),
+        "autosar_00054_strict_compact.xsd": os.path.join(SCHEMA_DIR, "R25-11", "AUTOSAR_00054_STRICT_COMPACT.xsd"),
+        "autosar_4-1-1.xsd": os.path.join(SCHEMA_DIR, "R4.1.1", "AUTOSAR_4-1-1.xsd"),
+        "autosar_4-1-1_compact.xsd": os.path.join(SCHEMA_DIR, "R4.1.1", "AUTOSAR_4-1-1_COMPACT.xsd"),
+        "autosar_4-1-1_strict.xsd": os.path.join(SCHEMA_DIR, "R4.1.1", "AUTOSAR_4-1-1_STRICT.xsd"),
+        "autosar_4-1-1_strict_compact.xsd": os.path.join(SCHEMA_DIR, "R4.1.1", "AUTOSAR_4-1-1_STRICT_COMPACT.xsd"),
+        "autosar_4-1-2.xsd": os.path.join(SCHEMA_DIR, "R4.1.2", "AUTOSAR_4-1-2.xsd"),
+        "autosar_4-2-1.xsd": os.path.join(SCHEMA_DIR, "R4.2.1", "AUTOSAR_4-2-1.xsd"),
+        "autosar_4-3-0.xsd": os.path.join(SCHEMA_DIR, "R4.3", "AUTOSAR_4-3-0.xsd"),
     }
     _SCHEMA_CACHE: Dict[str, etree.XMLSchema] = {}
     _SCHEMA_NS_CACHE: Dict[str, Optional[str]] = {}
