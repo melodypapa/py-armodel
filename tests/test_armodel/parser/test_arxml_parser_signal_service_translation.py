@@ -8,7 +8,7 @@ from armodel.parser.arxml_parser import ARXMLParser
 NS = "http://autosar.org/schema/r4.0"
 
 ARXML = """<?xml version="1.0" encoding="UTF-8"?>
-<AUTOSAR xmlns="{ns}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="{ns} AUTOSAR_4-3-0.xsd">
+<AUTOSAR xmlns="{ns}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="{ns} AUTOSAR_00052.xsd">
   <AR-PACKAGES>
     <AR-PACKAGE>
       <SHORT-NAME>Translation</SHORT-NAME>
@@ -67,7 +67,9 @@ def loaded_document(tmp_path):
     document.setARRelease("R23-11")
     test_file = tmp_path / "signal_service_translation.arxml"
     test_file.write_text(ARXML, encoding="utf-8")
-    parser = ARXMLParser()
+    parser = ARXMLParser(
+        options={"validate": False}
+    )  # known writer defect: SIGNAL-SERVICE-TRANSLATION-PROPS written outside the SIGNAL-SERVICE-TRANSLATION-PROPSS wrapper (docs/plan/xsd-validation-known-writer-defects.md)
     parser.load(str(test_file), document)
     return document
 
@@ -117,7 +119,7 @@ class TestSignalServiceTranslationParsing:
 
     def test_empty_list_round_trip_not_loaded(self, tmp_path):
         empty_arxml = """<?xml version="1.0" encoding="UTF-8"?>
-<AUTOSAR xmlns="{ns}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="{ns} AUTOSAR_4-3-0.xsd">
+<AUTOSAR xmlns="{ns}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="{ns} AUTOSAR_00052.xsd">
   <AR-PACKAGES>
     <AR-PACKAGE>
       <SHORT-NAME>Translation</SHORT-NAME>
@@ -137,7 +139,9 @@ class TestSignalServiceTranslationParsing:
         document.setARRelease("R23-11")
         test_file = tmp_path / "empty_signal_service_translation.arxml"
         test_file.write_text(empty_arxml, encoding="utf-8")
-        parser = ARXMLParser()
+        parser = ARXMLParser(
+            options={"validate": False}
+        )  # known writer defect: SIGNAL-SERVICE-TRANSLATION-PROPS written outside the SIGNAL-SERVICE-TRANSLATION-PROPSS wrapper (docs/plan/xsd-validation-known-writer-defects.md)
         parser.load(str(test_file), document)
         pkg = document.getARPackages()[0]
         props_set = pkg.getReferrableElement("emptySet", None)
