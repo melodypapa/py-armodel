@@ -184,3 +184,36 @@ The dedicated review `arxml_parser_code_review.md` already documents parser-side
 2. Build the static class graph from model sources; `Referrable`-reachability defines the short-name class set.
 3. For every short-name-class `read<Name>`/`write<Name>`, walk the transitive `self.read*/get*` (parser) and `self.write*/set*` (writer) call graph; element-level methods that never reach `readIdentifiable`/`readReferrable` (parser) or `writeIdentifiable`/`writeReferrable` (writer) are flagged, then manually triaged as content-level (OK) vs defect.
 4. Scan `read*` bodies for `ET.SubElement` and constructions of short-name classes lacking `getShortName`.
+
+## Version-specific reader/writer classes
+
+The model always keeps the union (maximal set) of all supported releases: a class
+declares every member from every release and is never split into version subclasses.
+
+`ARXMLParser` and `ARXMLWriter` are the base implementations and carry the default
+(R23-11) behaviour (Template Method). Release-specific classes override the same
+`readXxx` / `writeXxx` method for the members that differ:
+
+- `armodel.parser.arxml_parser_r2311.ARXMLParserR2311`
+- `armodel.parser.arxml_parser_r431.ARXMLParserR431`
+- `armodel.writer.arxml_writer_r2311.ARXMLWriterR2311`
+- `armodel.writer.arxml_writer_r431.ARXMLWriterR431`
+
+The release always comes from the ARXML document, never from a caller-supplied value.
+Use the factory or the facade:
+
+```python
+from armodel.arxml_io import load, save
+
+document = load("input.arxml")   # sniffs xsi:schemaLocation, picks the reader
+save("output.arxml", document)   # picks the writer from the document release
+```
+
+`load()` keeps XSD validation: `_validateARXML` still validates the bytes against the
+schema detected from the file. An unknown or missing release falls back to the base
+(R23-11) class.
+
+Use `scripts/compare_xsd_groups.py <GROUP-NAME>` to list the differences between the
+R4.3.1 and R23-11 group sequences before deciding which method to override. A subclass
+method must keep the base method's name and signature so polymorphic dispatch continues
+to work.
