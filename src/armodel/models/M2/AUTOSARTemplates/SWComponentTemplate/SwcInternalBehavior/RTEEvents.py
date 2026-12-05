@@ -400,6 +400,8 @@ class TimingEvent(RTEEvent):
             return None
         else:
             period_value = self.period.getValue() if hasattr(self.period, "getValue") else self.period
+            if period_value is None:
+                return None
             if period_value < 0.001:
                 return period_value * 1000
             else:

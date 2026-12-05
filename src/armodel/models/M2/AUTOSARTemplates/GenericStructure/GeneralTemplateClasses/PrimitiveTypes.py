@@ -571,12 +571,10 @@ class PositiveInteger(Numerical):
     def __init__(self) -> None:
         super().__init__()
 
-        self._value: Optional[int] = None
-
     @property
     def value(self) -> Optional[int]:
         """Optional[int]: The positive integer value."""
-        return self._value
+        return None if self._value is None else int(self._value)
 
     @value.setter
     def value(self, val: Union[int, float, str]):

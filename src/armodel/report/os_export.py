@@ -112,13 +112,13 @@ class OsConfigModelMapper(EcucConfigModelMapper[OsOs]):
             "OsScheduleTableExpiryPoint": [self.expiry_point_to_dict(point) for point in schedule_table.getOsScheduleTableExpiryPoints()],
         }
 
-    def to_dict(self, os_os: OsOs) -> Dict[str, List[Dict[str, Any]]]:
+    def to_dict(self, model: OsOs) -> Dict[str, List[Dict[str, Any]]]:
         return {
-            "OsApplication": [self.application_to_dict(application) for application in os_os.getOsApplications()],
-            "OsTask": [self.task_to_dict(task) for task in os_os.getOsTasks()],
-            "OsAlarm": [self.alarm_to_dict(alarm) for alarm in os_os.getOsAlarms()],
-            "OsIsr": [self.isr_to_dict(isr) for isr in os_os.getOsIsrs()],
-            "OsScheduleTable": [self.schedule_table_to_dict(schedule_table) for schedule_table in os_os.getOsScheduleTables()],
+            "OsApplication": [self.application_to_dict(application) for application in model.getOsApplications()],
+            "OsTask": [self.task_to_dict(task) for task in model.getOsTasks()],
+            "OsAlarm": [self.alarm_to_dict(alarm) for alarm in model.getOsAlarms()],
+            "OsIsr": [self.isr_to_dict(isr) for isr in model.getOsIsrs()],
+            "OsScheduleTable": [self.schedule_table_to_dict(schedule_table) for schedule_table in model.getOsScheduleTables()],
         }
 
     def headers(self, section: str) -> List[str]:

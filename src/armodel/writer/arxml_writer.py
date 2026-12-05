@@ -3203,7 +3203,8 @@ class ARXMLWriter(AbstractARXMLWriter):
                 child_element.attrib["TYPE"] = type_value.getValue()
             self.setSuperscriptText(child_element, "SUP", emphasis.getSup())
             self.setSuperscriptText(child_element, "SUB", emphasis.getSub())
-            child_element.text = emphasis.getValue().getValue() if emphasis.getValue() is not None else None
+            emphasis_value = emphasis.getValue()
+            child_element.text = emphasis_value.getValue() if emphasis_value is not None else None
             tt_value = emphasis.getTt()
             if tt_value is not None:
                 self.setTt(child_element, "TT", tt_value)
@@ -3214,7 +3215,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeARObject(child_element, index_entry)
             self.setSuperscriptText(child_element, "SUP", index_entry.getSup())
             self.setSuperscriptText(child_element, "SUB", index_entry.getSub())
-            child_element.text = index_entry.getValue().getValue() if index_entry.getValue() is not None else None
+            index_value = index_entry.getValue()
+            child_element.text = index_value.getValue() if index_value is not None else None
 
     def setTt(self, element: ET.Element, key: str, tt: Optional[Tt]):
         if tt is not None:
