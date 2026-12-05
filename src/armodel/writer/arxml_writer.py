@@ -1587,463 +1587,6 @@ from armodel.writer.abstract_arxml_writer import AbstractARXMLWriter
 from armodel.release import DEFAULT_RELEASE, schema_location_for_release
 from armodel.validation import ARXMLValidator
 
-#: Mapping between BindingTimeEnum camelCase values and their XML attribute tokens
-#: (AR:BINDING-TIME-ENUM--SIMPLE).
-BINDING_TIME_XML_MAP = {
-    "CODE-GENERATION-TIME": "CODE-GENERATION-TIME",
-    "LINK-TIME": "LINK-TIME",
-    "PRE-COMPILE-TIME": "PRE-COMPILE-TIME",
-    "SYSTEM-DESIGN-TIME": "SYSTEM-DESIGN-TIME",
-}
-
-#: Mapping between ModeActivationKind literal values and their XML element text
-#: (AR:MODE-ACTIVATION-KIND--SIMPLE).
-MODE_ACTIVATION_KIND_XML_MAP = {
-    "ON-ENTRY": "ON-ENTRY",
-    "ON-EXIT": "ON-EXIT",
-    "ON-TRANSITION": "ON-TRANSITION",
-}
-
-#: Mapping between IntervalTypeEnum values and their XML attribute tokens
-#: (AR:INTERVAL-TYPE-ENUM--SIMPLE).
-INTERVAL_TYPE_XML_MAP = {
-    "CLOSED": "CLOSED",
-    "OPEN": "OPEN",
-}
-
-#: Mapping between AutoCollectEnum literal values and their XML element text
-#: (AR:AUTO-COLLECT-ENUM--SIMPLE).
-AUTO_COLLECT_XML_MAP = {
-    "REF-ALL": "REF-ALL",
-    "REF-NONE": "REF-NONE",
-    "REF-NON-STANDARD": "REF-NON-STANDARD",
-}
-
-#: Mapping between DdsDestinationOrderKindEnum literal values and their XML element text
-#: (AR:DDS-DESTINATION-ORDER-KIND-ENUM--SIMPLE).
-DDS_DESTINATION_ORDER_KIND_XML_MAP = {
-    "BY-RECEPTION-TIMESTAMP": "BY-RECEPTION-TIMESTAMP",
-    "BY-SOURCE-TIMESTAMP": "BY-SOURCE-TIMESTAMP",
-}
-
-#: Mapping between DdsDurabilityKindEnum literal values and their XML element text
-#: (AR:DDS-DURABILITY-KIND-ENUM--SIMPLE).
-DDS_DURABILITY_KIND_XML_MAP = {
-    "PERSISTENT": "PERSISTENT",
-    "TRANSIENT": "TRANSIENT",
-    "TRANSIENT-LOCAL": "TRANSIENT-LOCAL",
-    "VOLATILE": "VOLATILE",
-}
-
-#: Mapping between DdsDurabilityServiceHistoryKindEnum literal values and their XML element text
-#: (AR:DDS-DURABILITY-SERVICE-HISTORY-KIND-ENUM--SIMPLE).
-DDS_DURABILITY_SERVICE_HISTORY_KIND_XML_MAP = {
-    "KEEP-ALL": "KEEP-ALL",
-    "KEEP-LAST": "KEEP-LAST",
-}
-
-#: Mapping between DdsHistoryKindEnum literal values and their XML element text
-#: (AR:DDS-HISTORY-KIND-ENUM--SIMPLE).
-DDS_HISTORY_KIND_XML_MAP = {
-    "KEEP-ALL": "KEEP-ALL",
-    "KEEP-LAST": "KEEP-LAST",
-}
-
-#: Mapping between DdsLivenessKindEnum literal values and their XML element text
-#: (AR:DDS-LIVENESS-KIND-ENUM--SIMPLE).
-DDS_LIVENESS_KIND_XML_MAP = {
-    "AUTOMATIC": "AUTOMATIC",
-    "MANUAL-BY-PARTICIPANT": "MANUAL-BY-PARTICIPANT",
-    "MANUAL-BY-TOPIC": "MANUAL-BY-TOPIC",
-}
-
-#: Mapping between DdsOwnershipKindEnum literal values and their XML element text
-#: (AR:DDS-OWNERSHIP-KIND-ENUM--SIMPLE).
-DDS_OWNERSHIP_KIND_XML_MAP = {
-    "EXCLUSIVE": "EXCLUSIVE",
-    "SHARED": "SHARED",
-}
-
-#: Mapping between DdsReliabilityKindEnum literal values and their XML element text
-#: (AR:DDS-RELIABILITY-KIND-ENUM--SIMPLE).
-DDS_RELIABILITY_KIND_XML_MAP = {
-    "BEST-EFFORT": "BEST-EFFORT",
-    "RELIABLE": "RELIABLE",
-}
-
-#: Mapping between AclScopeEnum literal values and their XML element text
-#: (AR:ACL-SCOPE-ENUM--SIMPLE).
-ACL_SCOPE_XML_MAP = {
-    "DEPENDANT": "DEPENDANT",
-    "DESCENDANT": "DESCENDANT",
-    "EXPLICIT": "EXPLICIT",
-}
-
-#: Mapping between SwImplPolicyEnum literal values and their XML element text
-#: (AR:SW-IMPL-POLICY-ENUM--SIMPLE).
-SW_IMPL_POLICY_XML_MAP = {
-    "CONST": "CONST",
-    "FIXED": "FIXED",
-    "MEASUREMENT-POINT": "MEASUREMENT-POINT",
-    "QUEUED": "QUEUED",
-    "STANDARD": "STANDARD",
-}
-
-#: Mapping between ArraySizeSemanticsEnum literal values and their XML element text
-#: (AR:ARRAY-SIZE-SEMANTICS-ENUM--SIMPLE).
-ARRAY_SIZE_SEMANTICS_XML_MAP = {
-    "FIXED-SIZE": "FIXED-SIZE",
-    "VARIABLE-SIZE": "VARIABLE-SIZE",
-}
-
-#: Mapping between DisplayPresentationEnum literal values and their XML element text
-#: (AR:DISPLAY-PRESENTATION-ENUM--SIMPLE).
-DISPLAY_PRESENTATION_XML_MAP = {
-    "PRESENTATION-CONTINUOUS": "PRESENTATION-CONTINUOUS",
-    "PRESENTATION-DISCRETE": "PRESENTATION-DISCRETE",
-}
-
-#: Mapping between ArraySizeHandlingEnum literal values and their XML element text
-#: (AR:ARRAY-SIZE-HANDLING-ENUM--SIMPLE).
-ARRAY_SIZE_HANDLING_XML_MAP = {
-    "ALL-INDICES-DIFFERENT-ARRAY-SIZE": "ALL-INDICES-DIFFERENT-ARRAY-SIZE",
-    "ALL-INDICES-SAME-ARRAY-SIZE": "ALL-INDICES-SAME-ARRAY-SIZE",
-    "INHERITED-FROM-ARRAY-ELEMENT-TYPE-SIZE": "INHERITED-FROM-ARRAY-ELEMENT-TYPE-SIZE",
-}
-
-#: Mapping between SwCalibrationAccessEnum literal values and their XML element text
-#: (AR:SW-CALIBRATION-ACCESS-ENUM--SIMPLE).
-SW_CALIBRATION_ACCESS_XML_MAP = {
-    "NOT-ACCESSIBLE": "NOT-ACCESSIBLE",
-    "READ-ONLY": "READ-ONLY",
-    "READ-WRITE": "READ-WRITE",
-}
-
-#: Mapping between CalprmAxisCategoryEnum literal values and their XML element text
-#: (AR:CALPRM-AXIS-CATEGORY-ENUM--SIMPLE).
-CALPRM_AXIS_CATEGORY_XML_MAP = {
-    "COM-AXIS": "COM_AXIS",
-    "FIX-AXIS": "FIX_AXIS",
-    "RES-AXIS": "RES_AXIS",
-    "STD-AXIS": "STD_AXIS",
-}
-
-#: Mapping between MonotonyEnum literal values and their XML element text
-#: (AR:MONOTONY-ENUM--SIMPLE).
-MONOTONY_XML_MAP = {
-    "DECREASING": "DECREASING",
-    "INCREASING": "INCREASING",
-    "MONOTONOUS": "MONOTONOUS",
-    "NO-MONOTONY": "NO-MONOTONY",
-    "STRICTLY-DECREASING": "STRICTLY-DECREASING",
-    "STRICTLY-INCREASING": "STRICTLY-INCREASING",
-    "STRICT-MONOTONOUS": "STRICT-MONOTONOUS",
-}
-
-#: Mapping between HandleTimeoutEnum literal values and their XML element text
-#: (AR:HANDLE-TIMEOUT-ENUM--SIMPLE).
-HANDLE_TIMEOUT_XML_MAP = {
-    "NONE": "NONE",
-    "REPLACE": "REPLACE",
-    "REPLACE-BY-TIMEOUT-SUBSTITUTION-VALUE": "REPLACE-BY-TIMEOUT-SUBSTITUTION-VALUE",
-}
-
-#: Mapping between HandleOutOfRangeEnum literal values and their XML element text
-#: (AR:HANDLE-OUT-OF-RANGE-ENUM--SIMPLE).
-HANDLE_OUT_OF_RANGE_XML_MAP = {
-    "DEFAULT": "DEFAULT",
-    "EXTERNAL-REPLACEMENT": "EXTERNAL-REPLACEMENT",
-    "IGNORE": "IGNORE",
-    "INVALID": "INVALID",
-    "NONE": "NONE",
-    "SATURATE": "SATURATE",
-}
-
-#: Mapping between TransmissionModeDefinitionEnum literal values and their XML element text
-#: (AR:TRANSMISSION-MODE-DEFINITION-ENUM--SIMPLE).
-TRANSMISSION_MODE_DEFINITION_XML_MAP = {
-    "CYCLIC": "CYCLIC",
-    "CYCLIC-AND-ON-CHANGE": "CYCLIC-AND-ON-CHANGE",
-    "TRIGGERED": "TRIGGERED",
-}
-
-#: Mapping between VariableAccessScopeEnum literal values and their XML element text
-#: (AR:VARIABLE-ACCESS-SCOPE-ENUM--SIMPLE).
-VARIABLE_ACCESS_SCOPE_XML_MAP = {
-    "COMMUNICATION-INTER-ECU": "COMMUNICATION-INTER-ECU",
-    "COMMUNICATION-INTRA-PARTITION": "COMMUNICATION-INTRA-PARTITION",
-    "INTER-PARTITION-INTRA-ECU": "INTER-PARTITION-INTRA-ECU",
-}
-
-BSW_INTERRUPT_CATEGORY_XML_MAP = {
-    "CAT-1": "CAT-1",
-    "CAT-2": "CAT-2",
-}
-
-BSW_ENTRY_RELATIONSHIP_XML_MAP = {
-    "DERIVED-FROM": "DERIVED-FROM",
-}
-
-DIAGNOSTIC_LOGICAL_OPERATOR_XML_MAP = {
-    "logicalAnd": "LOGICAL-AND",
-    "logicalOr": "LOGICAL-OR",
-}
-
-DIAGNOSTIC_COMPARE_TYPE_XML_MAP = {
-    "IS-EQUAL": "IS-EQUAL",
-    "IS-NOT-EQUAL": "IS-NOT-EQUAL",
-    "IS-LESS-THAN": "IS-LESS-THAN",
-    "IS-LESS-OR-EQUAL": "IS-LESS-OR-EQUAL",
-    "IS-GREATER-THAN": "IS-GREATER-THAN",
-    "IS-GREATER-OR-EQUAL": "IS-GREATER-OR-EQUAL",
-}
-
-DIAGNOSTIC_AUDIENCE_XML_MAP = {
-    "AFTERMARKET": "AFTERMARKET",
-    "AFTER-SALES": "AFTER-SALES",
-    "DEVELOPMENT": "DEVELOPMENT",
-    "MANUFACTURING": "MANUFACTURING",
-    "SUPPLIER": "SUPPLIER",
-}
-DIAGNOSTIC_SERVICE_REQUEST_CALLBACK_TYPE_XML_MAP = {
-    "REQUEST-CALLBACK-TYPE-MANUFACTURER": "REQUEST-CALLBACK-TYPE-MANUFACTURER",
-    "REQUEST-CALLBACK-TYPE-SUPPLIER": "REQUEST-CALLBACK-TYPE-SUPPLIER",
-}
-
-DIAGNOSTIC_ROUTINE_TYPE_XML_MAP = {
-    "ASYNCHRONOUS": "ASYNCHRONOUS",
-    "SYNCHRONOUS": "SYNCHRONOUS",
-}
-
-DIAGNOSTIC_VALUE_ACCESS_XML_MAP = {
-    "READ-ONLY": "READ-ONLY",
-    "READ-WRITE": "READ-WRITE",
-    "WRITE-ONLY": "WRITE-ONLY",
-}
-
-DIAGNOSTIC_PROCESSING_STYLE_XML_MAP = {
-    "PROCESSING-STYLE-ASYNCHRONOUS": "PROCESSING-STYLE-ASYNCHRONOUS",
-    "PROCESSING-STYLE-ASYNCHRONOUS-WITH-ERROR": "PROCESSING-STYLE-ASYNCHRONOUS-WITH-ERROR",
-    "PROCESSING-STYLE-SYNCHRONOUS": "PROCESSING-STYLE-SYNCHRONOUS",
-}
-
-DIAGNOSTIC_CLEAR_DTC_NOTIFICATION_XML_MAP = {
-    "START": "START",
-    "FINISH": "FINISH",
-}
-
-DIAGNOSTIC_CLEAR_DTC_LIMITATION_XML_MAP = {
-    "ALL-SUPPORTED-DTCS": "ALL-SUPPORTED-DTCS",
-    "CLEAR-ALL-DTCS": "CLEAR-ALL-DTCS",
-}
-
-DIAGNOSTIC_EVENT_DISPLACEMENT_STRATEGY_XML_MAP = {
-    "FULL": "FULL",
-    "NONE": "NONE",
-    "PRIO-OCC": "PRIO-OCC",
-}
-
-#: Mapping between DiagnosticMemoryEntryStorageTriggerEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-MEMORY-ENTRY-STORAGE-TRIGGER-ENUM--SIMPLE).
-DIAGNOSTIC_MEMORY_ENTRY_STORAGE_TRIGGER_XML_MAP = {
-    "CONFIRMED": "CONFIRMED",
-    "FDC-THRESHOLD": "FDC-THRESHOLD",
-    "TEST-FAILED": "TEST-FAILED",
-}
-
-#: Mapping between DiagnosticRecordTriggerEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-RECORD-TRIGGER-ENUM--SIMPLE).
-DIAGNOSTIC_RECORD_TRIGGER_XML_MAP = {
-    "CONFIRMED": "CONFIRMED",
-    "CUSTOM": "CUSTOM",
-    "FDC-THRESHOLD": "FDC-THRESHOLD",
-    "PENDING": "PENDING",
-    "TEST-FAILED": "TEST-FAILED",
-    "TEST-FAILED-THIS-OPERATION-CYCLE": "TEST-FAILED-THIS-OPERATION-CYCLE",
-    "TEST-PASSED": "TEST-PASSED",
-}
-
-#: Mapping between DiagnosticStatusBitHandlingTestFailedSinceLastClearEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-STATUS-BIT-HANDLING-TEST-FAILED-SINCE-LAST-CLEAR-ENUM--SIMPLE).
-DIAGNOSTIC_STATUS_BIT_HANDLING_TEST_FAILED_SINCE_LAST_CLEAR_XML_MAP = {
-    "STATUS-BIT-AGING-AND-DISPLACEMENT": "STATUS-BIT-AGING-AND-DISPLACEMENT",
-    "STATUS-BIT-NORMAL": "STATUS-BIT-NORMAL",
-}
-
-DIAGNOSTIC_TYPE_OF_DTC_SUPPORTED_XML_MAP = {
-    "ISO-11992--4": "ISO-11992--4",
-    "ISO-14229--1": "ISO-14229--1",
-    "ISO-15031--6": "ISO-15031--6",
-    "SAE-J-1939--73": "SAE-J-1939--73",
-    "SAE-J-2012--DA": "SAE-J-2012--DA",
-}
-
-#: Mapping between DiagnosticTypeOfFreezeFrameRecordNumerationEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-TYPE-OF-FREEZE-FRAME-RECORD-NUMERATION-ENUM--SIMPLE).
-DIAGNOSTIC_TYPE_OF_FREEZE_FRAME_RECORD_NUMERATION_XML_MAP = {
-    "CALCULATED": "CALCULATED",
-    "CONFIGURED": "CONFIGURED",
-}
-
-DTC_FORMAT_TYPE_XML_MAP = {
-    "J-1939": "J-1939",
-    "OBD": "OBD",
-}
-
-DTC_KIND_XML_MAP = {
-    "EMISSION-RELATED-DTC": "EMISSION-RELATED-DTC",
-    "NON-EMMISSION-RELATED-DTC": "NON-EMMISSION-RELATED-DTC",
-}
-
-#: Mapping between DiagnosticResponseToEcuResetEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-RESPONSE-TO-ECU-RESET-ENUM--SIMPLE).
-DIAGNOSTIC_RESPONSE_TO_ECU_RESET_XML_MAP = {
-    "RESPOND-AFTER-RESET": "RESPOND-AFTER-RESET",
-    "RESPOND-BEFORE-RESET": "RESPOND-BEFORE-RESET",
-}
-
-#: Mapping between DiagnosticTroubleCodeJ1939DtcKindEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-TROUBLE-CODE-J-1939-DTC-KIND-ENUM--SIMPLE).
-DIAGNOSTIC_TROUBLE_CODE_J1939_DTC_KIND_XML_MAP = {
-    "SERVICE-ONLY": "SERVICE-ONLY",
-    "STANDARD": "STANDARD",
-}
-
-#: Mapping between DiagnosticOccurrenceCounterProcessingEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-OCCURRENCE-COUNTER-PROCESSING-ENUM--SIMPLE).
-DIAGNOSTIC_OCCURRENCE_COUNTER_PROCESSING_XML_MAP = {
-    "CONFIRMED-DTC-BIT": "CONFIRMED-DTC-BIT",
-    "TEST-FAILED-BIT": "TEST-FAILED-BIT",
-}
-
-#: Mapping between ByteOrderEnum literal values and their XML element text
-#: (AR:BYTE-ORDER-ENUM--SIMPLE).
-BYTE_ORDER_XML_MAP = {
-    "MOST-SIGNIFICANT-BYTE-FIRST": "MOST-SIGNIFICANT-BYTE-FIRST",
-    "MOST-SIGNIFICANT-BYTE-LAST": "MOST-SIGNIFICANT-BYTE-LAST",
-    "OPAQUE": "OPAQUE",
-}
-
-#: Mapping between DiagnosticEventCombinationBehaviorEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-EVENT-COMBINATION-BEHAVIOR-ENUM--SIMPLE).
-DIAGNOSTIC_EVENT_COMBINATION_BEHAVIOR_XML_MAP = {
-    "EVENT-COMBINATION-ON-RETRIEVAL": "EVENT-COMBINATION-ON-RETRIEVAL",
-    "EVENT-COMBINATION-ON-STORAGE": "EVENT-COMBINATION-ON-STORAGE",
-}
-
-#: Mapping between DiagnosticEventCombinationReportingBehaviorEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-EVENT-COMBINATION-REPORTING-BEHAVIOR-ENUM--SIMPLE).
-DIAGNOSTIC_EVENT_COMBINATION_REPORTING_BEHAVIOR_XML_MAP = {
-    "REPORTING-IN-CHRONLOGICAL-ORDER-OLDEST-FIRST": "REPORTING-IN-CHRONLOGICAL-ORDER-OLDEST-FIRST",
-}
-
-#: Mapping between DiagnosticDebounceBehaviorEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-DEBOUNCE-BEHAVIOR-ENUM--SIMPLE).
-DIAGNOSTIC_DEBOUNCE_BEHAVIOR_XML_MAP = {
-    "FREEZE": "FREEZE",
-    "RESET": "RESET",
-}
-
-#: Mapping between DiagnosticHandleDDDIConfigurationEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-HANDLE-DDDI-CONFIGURATION-ENUM--SIMPLE).
-DIAGNOSTIC_HANDLE_DDDI_CONFIGURATION_XML_MAP = {
-    "NON-VOLATILE": "NON-VOLATILE",
-    "VOLATILE": "VOLATILE",
-}
-
-#: Mapping between DiagnosticDynamicallyDefineDataIdentifierSubfunctionEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-DYNAMICALLY-DEFINE-DATA-IDENTIFIER-SUBFUNCTION-ENUM--SIMPLE).
-DIAGNOSTIC_DYNAMICALLY_DEFINE_DATA_IDENTIFIER_SUBFUNCTION_XML_MAP = {
-    "CLEAR-DYNAMICALLY-DEFINE-DATA-IDENTIFIER": "CLEAR-DYNAMICALLY-DEFINE-DATA-IDENTIFIER",
-    "DEFINE-BY-IDENTIFIER": "DEFINE-BY-IDENTIFIER",
-    "DEFINE-BY-MEMORY-ADDRESS": "DEFINE-BY-MEMORY-ADDRESS",
-}
-
-#: Mapping between DiagnosticPeriodicRateCategoryEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-PERIODIC-RATE-CATEGORY-ENUM--SIMPLE).
-DIAGNOSTIC_PERIODIC_RATE_CATEGORY_XML_MAP = {
-    "PERIODIC-RATE-FAST": "PERIODIC-RATE-FAST",
-    "PERIODIC-RATE-MEDIUM": "PERIODIC-RATE-MEDIUM",
-    "PERIODIC-RATE-SLOW": "PERIODIC-RATE-SLOW",
-}
-
-#: Mapping between DiagnosticEventWindowTimeEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-EVENT-WINDOW-TIME-ENUM--SIMPLE).
-DIAGNOSTIC_EVENT_WINDOW_TIME_XML_MAP = {
-    "INFINITE-TIME-TO-RESPONSE": "INFINITE-TIME-TO-RESPONSE",
-    "POWER-WINDOW-TIME": "POWER-WINDOW-TIME",
-}
-
-#: Mapping between DiagnosticResponseOnEventActionEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-RESPONSE-ON-EVENT-ACTION-ENUM--SIMPLE).
-DIAGNOSTIC_RESPONSE_ON_EVENT_ACTION_XML_MAP = {
-    "CLEAR": "CLEAR",
-    "ON-CHANGE-OF-DATA-IDENTIFIER": "ON-CHANGE-OF-DATA-IDENTIFIER",
-    "ON-COMPARISON-OF-VALUES": "ON-COMPARISON-OF-VALUES",
-    "ON-DTC-STATUS-CHANGE": "ON-DTC-STATUS-CHANGE",
-    "REPORT": "REPORT",
-    "REPORT-DTC-RECORD-INFORMATION-ON-DTC-STATUS-CHANGE": "REPORT-DTC-RECORD-INFORMATION-ON-DTC-STATUS-CHANGE",
-    "REPORT-MOST-RECENT-DTC-ON-STATUS-CHANGE": "REPORT-MOST-RECENT-DTC-ON-STATUS-CHANGE",
-    "START": "START",
-    "STOP": "STOP",
-}
-
-#: Mapping between DiagnosticClearEventAllowedBehaviorEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-CLEAR-EVENT-ALLOWED-BEHAVIOR-ENUM--SIMPLE).
-DIAGNOSTIC_CLEAR_EVENT_ALLOWED_BEHAVIOR_XML_MAP = {
-    "NO-STATUS-BYTE-CHANGE": "NO-STATUS-BYTE-CHANGE",
-    "ONLY-THIS-CYCLE-AND-READINESS": "ONLY-THIS-CYCLE-AND-READINESS",
-}
-
-#: Mapping between DiagnosticConnectedIndicatorBehaviorEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-CONNECTED-INDICATOR-BEHAVIOR-ENUM--SIMPLE).
-DIAGNOSTIC_CONNECTED_INDICATOR_BEHAVIOR_XML_MAP = {
-    "BLINK-MODE": "BLINK-MODE",
-    "BLINK-OR-CONTINUOUS-ON-MODE": "BLINK-OR-CONTINUOUS-ON-MODE",
-    "CONTINUOUS-ON-MODE": "CONTINUOUS-ON-MODE",
-    "FAST-FLASHING-MODE": "FAST-FLASHING-MODE",
-    "SLOW-FLASHING-MODE": "SLOW-FLASHING-MODE",
-}
-
-#: Mapping between DiagnosticEventClearAllowedEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-EVENT-CLEAR-ALLOWED-ENUM--SIMPLE).
-DIAGNOSTIC_EVENT_CLEAR_ALLOWED_XML_MAP = {
-    "ALWAYS": "ALWAYS",
-    "REQUIRES-CALLBACK-EXECUTION": "REQUIRES-CALLBACK-EXECUTION",
-}
-
-#: Mapping between DiagnosticEventKindEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-EVENT-KIND-ENUM--SIMPLE).
-DIAGNOSTIC_EVENT_KIND_XML_MAP = {
-    "BSW": "BSW",
-    "SWC": "SWC",
-}
-
-#: Mapping between DiagnosticIumprKindEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-IUMPR-KIND-ENUM--SIMPLE).
-DIAGNOSTIC_IUMPR_KIND_XML_MAP = {
-    "API-BASED": "API-BASED",
-    "OBSERVER-BASED": "OBSERVER-BASED",
-}
-
-#: Mapping between DiagnosticObdSupportEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-OBD-SUPPORT-ENUM--SIMPLE).
-DIAGNOSTIC_OBD_SUPPORT_XML_MAP = {
-    "MASTER-ECU": "MASTER-ECU",
-    "NO-OBD-SUPPORT": "NO-OBD-SUPPORT",
-    "PRIMARY-ECU": "PRIMARY-ECU",
-    "SECONDARY-ECU": "SECONDARY-ECU",
-}
-
-#: Mapping between DiagnosticOperationCycleTypeEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-OPERATION-CYCLE-TYPE-ENUM--SIMPLE).
-DIAGNOSTIC_OPERATION_CYCLE_TYPE_XML_MAP = {
-    "IGNITION": "IGNITION",
-    "OBD-DRIVING-CYCLE": "OBD-DRIVING-CYCLE",
-    "OTHER": "OTHER",
-    "WARMUP": "WARMUP",
-}
-
 
 class ARXMLWriter(AbstractARXMLWriter):
     """
@@ -2152,11 +1695,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeARObject(child_element, condition)
             binding_time = condition.getBindingTime()
             if binding_time is not None:
-                token = BINDING_TIME_XML_MAP.get(binding_time.getValue())
-                if token is None:
-                    self.notImplemented("Unsupported BINDING-TIME <%s>" % binding_time.getValue())
-                else:
-                    child_element.attrib["BINDING-TIME"] = token
+                child_element.attrib["BINDING-TIME"] = binding_time.getValue()
             text = condition.getMixedString()
             if text is not None:
                 child_element.text = text
@@ -2909,11 +2448,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeARType(limit_tag, limit)
             interval_type = limit.getIntervalType()
             if interval_type is not None:
-                token = INTERVAL_TYPE_XML_MAP.get(interval_type.getValue())
-                if token is None:
-                    self.notImplemented("Unsupported INTERVAL-TYPE <%s>" % interval_type.getValue())
-                else:
-                    limit_tag.attrib["INTERVAL-TYPE"] = token
+                limit_tag.attrib["INTERVAL-TYPE"] = interval_type.getValue()
             text = limit.getValue()
             if text:
                 limit_tag.text = text
@@ -3374,7 +2909,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeARObject(child_element, props)
             self.setChildElementOptionalTimeValue(child_element, "DATA-UPDATE-PERIOD", props.getDataUpdatePeriod())
             self.setChildElementOptionalTimeValue(child_element, "MINIMUM-SEND-INTERVAL", props.getMinimumSendInterval())
-            self._writeEnumToken(child_element, "TRANSMISSION-MODE", props.getTransmissionMode(), TRANSMISSION_MODE_DEFINITION_XML_MAP)
+            self.setChildElementOptionalEnumValue(child_element, "TRANSMISSION-MODE", props.getTransmissionMode())
 
     def writeSenderComSpec(self, element: ET.Element, com_spec: SenderComSpec):
         self.writeARObject(element, com_spec)
@@ -3384,7 +2919,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             for representation in representations:
                 self.writeCompositeNetworkRepresentation(child_element, representation)
         self.setChildElementOptionalRefType(element, "DATA-ELEMENT-REF", com_spec.getDataElementRef())
-        self._writeEnumToken(element, "HANDLE-OUT-OF-RANGE", com_spec.getHandleOutOfRange(), HANDLE_OUT_OF_RANGE_XML_MAP)
+        self.setChildElementOptionalEnumValue(element, "HANDLE-OUT-OF-RANGE", com_spec.getHandleOutOfRange())
         self.setSwDataDefProps(element, "NETWORK-REPRESENTATION", com_spec.getNetworkRepresentation())
         self.writeTransmissionAcknowledgementRequest(element, com_spec.getTransmissionAcknowledge())
         self.writeTransmissionComSpecProps(element, com_spec.getTransmissionProps())
@@ -3502,7 +3037,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             for representation in representations:
                 self.writeCompositeNetworkRepresentation(child_element, representation)
         self.setChildElementOptionalRefType(element, "DATA-ELEMENT-REF", com_spec.getDataElementRef())
-        self._writeEnumToken(element, "HANDLE-OUT-OF-RANGE", com_spec.getHandleOutOfRange(), HANDLE_OUT_OF_RANGE_XML_MAP)
+        self.setChildElementOptionalEnumValue(element, "HANDLE-OUT-OF-RANGE", com_spec.getHandleOutOfRange())
         self.setChildElementOptionalLiteral(element, "HANDLE-OUT-OF-RANGE-STATUS", com_spec.getHandleOutOfRangeStatus())
         self.setChildElementOptionalPositiveInteger(element, "MAX-DELTA-COUNTER-INIT", cast(Integer, com_spec.getMaxDeltaCounterInit()))
         self.setChildElementOptionalPositiveInteger(element, "MAX-NO-NEW-OR-REPEATED-DATA", cast(Integer, com_spec.getMaxNoNewOrRepeatedData()))
@@ -3527,12 +3062,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setAutosarVariableRef(child_element, "ACCESSED-VARIABLE", access.getAccessedVariable())
             scope = access.getScope()
             if scope is not None:
-                token = VARIABLE_ACCESS_SCOPE_XML_MAP.get(scope.getValue())
-                if token is None:
-                    self.notImplemented("Unsupported SCOPE <%s>" % scope.getValue())
-                else:
-                    scope_element = ET.SubElement(child_element, "SCOPE")
-                    scope_element.text = token
+                scope_element = ET.SubElement(child_element, "SCOPE")
+                scope_element.text = scope.getValue()
 
     def setSwValues(self, element: ET.Element, key: str, sw_values: Optional[SwValues]):
         if sw_values is not None:
@@ -3698,7 +3229,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setDataFilter(child_element, "FILTER", com_spec.getFilter())
         self.setChildElementOptionalBooleanValue(child_element, "HANDLE-DATA-STATUS", com_spec.getHandleDataStatus())
         self.setChildElementOptionalBooleanValue(child_element, "HANDLE-NEVER-RECEIVED", com_spec.getHandleNeverReceived())
-        self._writeEnumToken(child_element, "HANDLE-TIMEOUT-TYPE", com_spec.getHandleTimeoutType(), HANDLE_TIMEOUT_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "HANDLE-TIMEOUT-TYPE", com_spec.getHandleTimeoutType())
         self.setChildValueSpecification(child_element, "INIT-VALUE", com_spec.getInitValue())
         self.setChildValueSpecification(child_element, "TIMEOUT-SUBSTITUTION-VALUE", com_spec.getTimeoutSubstitutionValue())
 
@@ -5106,7 +4637,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeSwCalprmAxisTypeProps(self, element: ET.Element, props: SwCalprmAxisTypeProps):
         self.setChildElementOptionalFloatValue(element, "MAX-GRADIENT", props.getMaxGradient())
-        self._writeEnumToken(element, "MONOTONY", props.getMonotony(), MONOTONY_XML_MAP)
+        self.setChildElementOptionalEnumValue(element, "MONOTONY", props.getMonotony())
 
     def setSwAxisIndividual(self, element: ET.Element, props: SwAxisIndividual):
         child_element = ET.SubElement(element, "SW-AXIS-INDIVIDUAL")
@@ -5160,7 +4691,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if axis is not None:
             child_element = ET.SubElement(element, "SW-CALPRM-AXIS")
             self.setChildElementOptionalLiteral(child_element, "SW-AXIS-INDEX", axis.getSwAxisIndex())
-            self._writeEnumToken(child_element, "CATEGORY", axis.getCategory(), CALPRM_AXIS_CATEGORY_XML_MAP)
+            self.setChildElementOptionalEnumValue(child_element, "CATEGORY", axis.getCategory())
             axis_props = axis.getSwCalprmAxisTypeProps()
             if axis_props is not None:
                 if isinstance(axis_props, SwAxisIndividual):
@@ -5169,7 +4700,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.setSwAxisGrouped(child_element, axis_props)
                 else:
                     self.notImplemented("Unsupported SwCalprmAxisTypeProps %s" % type(axis_props))
-            self._writeEnumToken(child_element, "SW-CALIBRATION-ACCESS", axis.getSwCalibrationAccess(), SW_CALIBRATION_ACCESS_XML_MAP)
+            self.setChildElementOptionalEnumValue(child_element, "SW-CALIBRATION-ACCESS", axis.getSwCalibrationAccess())
             self.setChildElementOptionalLiteral(child_element, "DISPLAY-FORMAT", axis.getDisplayFormat())
 
     def setSwCalprmAxisSet(self, element: ET.Element, key: str, set: Optional[SwCalprmAxisSet]):
@@ -5193,7 +4724,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeARObject(child_element, props)
             sw_data_def_props_variants_tag = ET.SubElement(child_element, "SW-DATA-DEF-PROPS-VARIANTS")
             conditional_tag = ET.SubElement(sw_data_def_props_variants_tag, "SW-DATA-DEF-PROPS-CONDITIONAL")
-            self._writeEnumToken(conditional_tag, "DISPLAY-PRESENTATION", props.getDisplayPresentation(), DISPLAY_PRESENTATION_XML_MAP)
+            self.setChildElementOptionalEnumValue(conditional_tag, "DISPLAY-PRESENTATION", props.getDisplayPresentation())
             self.setChildElementOptionalFloatValue(conditional_tag, "STEP-SIZE", props.getStepSize())
             self.setSwValueBlockSizeMults(conditional_tag, props.getSwValueBlockSizeMults())
             self.setAnnotations(conditional_tag, props.getAnnotations())
@@ -5201,7 +4732,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalLiteral(conditional_tag, "SW-ALIGNMENT", props.getSwAlignment())
             self.setChildElementOptionalRefType(conditional_tag, "BASE-TYPE-REF", props.getBaseTypeRef())
             self.setSwBitRepresentation(conditional_tag, props.getSwBitRepresentation())
-            self._writeEnumToken(conditional_tag, "SW-CALIBRATION-ACCESS", props.getSwCalibrationAccess(), SW_CALIBRATION_ACCESS_XML_MAP)
+            self.setChildElementOptionalEnumValue(conditional_tag, "SW-CALIBRATION-ACCESS", props.getSwCalibrationAccess())
             self.setChildElementOptionalNumericalValue(conditional_tag, "SW-VALUE-BLOCK-SIZE", props.getSwValueBlockSize())
             self.setSwCalprmAxisSet(conditional_tag, "SW-CALPRM-AXIS-SET", props.getSwCalprmAxisSet())
             self.setSwTextProps(conditional_tag, props.getSwTextProps())
@@ -5212,7 +4743,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalLiteral(conditional_tag, "DISPLAY-FORMAT", props.getDisplayFormat())
             self.setChildElementOptionalRefType(conditional_tag, "IMPLEMENTATION-DATA-TYPE-REF", props.getImplementationDataTypeRef())
             self.setSwHostVariable(conditional_tag, props.getSwHostVariable())
-            self._writeEnumToken(conditional_tag, "SW-IMPL-POLICY", props.getSwImplPolicy(), SW_IMPL_POLICY_XML_MAP)
+            self.setChildElementOptionalEnumValue(conditional_tag, "SW-IMPL-POLICY", props.getSwImplPolicy())
             self.setChildElementOptionalLiteral(conditional_tag, "ADDITIONAL-NATIVE-TYPE-QUALIFIER", props.getAdditionalNativeTypeQualifier())
             self.setChildElementOptionalNumericalValue(conditional_tag, "SW-INTENDED-RESOLUTION", props.getSwIntendedResolution())
             self.setChildElementOptionalLiteral(conditional_tag, "SW-INTERPOLATION-METHOD", props.getSwInterpolationMethod())
@@ -5292,7 +4823,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if props is not None:
             child_element = ET.SubElement(element, "SW-TEXT-PROPS")
             self.writeARObject(child_element, props)
-            self._writeEnumToken(child_element, "ARRAY-SIZE-SEMANTICS", props.getArraySizeSemantics(), ARRAY_SIZE_SEMANTICS_XML_MAP)
+            self.setChildElementOptionalEnumValue(child_element, "ARRAY-SIZE-SEMANTICS", props.getArraySizeSemantics())
             self.setChildElementOptionalIntegerValue(child_element, "SW-MAX-TEXT-SIZE", props.getSwMaxTextSize())
             self.setChildElementOptionalRefType(child_element, "BASE-TYPE-REF", props.getBaseTypeRef())
             self.setChildElementOptionalIntegerValue(child_element, "SW-FILL-CHARACTER", props.getSwFillCharacter())
@@ -5360,7 +4891,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalPositiveInteger(element, "BASE-TYPE-SIZE", cast(Integer, base_type_definition.getBaseTypeSize()))
         self.setChildElementOptionalLiteral(element, "BASE-TYPE-ENCODING", base_type_definition.getBaseTypeEncoding())
         self.setChildElementOptionalPositiveInteger(element, "MEM-ALIGNMENT", base_type_definition.getMemAlignment())
-        self._writeEnumToken(element, "BYTE-ORDER", base_type_definition.getByteOrder(), BYTE_ORDER_XML_MAP)
+        self.setChildElementOptionalEnumValue(element, "BYTE-ORDER", base_type_definition.getByteOrder())
         self.setChildElementOptionalLiteral(element, "NATIVE-DECLARATION", base_type_definition.getNativeDeclaration())
 
     def writeSwBaseType(self, element: ET.Element, base_type: SwBaseType):
@@ -5468,7 +4999,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if axis_cont is not None:
             child_element = ET.SubElement(element, "SW-AXIS-CONT")
             self.writeARObject(child_element, axis_cont)
-            self._writeEnumToken(child_element, "CATEGORY", axis_cont.getCategory(), CALPRM_AXIS_CATEGORY_XML_MAP)
+            self.setChildElementOptionalEnumValue(child_element, "CATEGORY", axis_cont.getCategory())
             self.setChildElementOptionalRefType(child_element, "UNIT-REF", axis_cont.getUnitRef())
             self.setSingleLanguageUnitNames(child_element, "UNIT-DISPLAY-NAME", axis_cont.getUnitDisplayName())
             self.setChildElementOptionalAxisIndexType(child_element, "SW-AXIS-INDEX", axis_cont.getSwAxisIndex())
@@ -5509,7 +5040,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if cont is not None:
             child_element = ET.SubElement(element, "RULE-BASED-AXIS-CONT")
             self.writeARObject(child_element, cont)
-            self._writeEnumToken(child_element, "CATEGORY", cont.getCategory(), CALPRM_AXIS_CATEGORY_XML_MAP)
+            self.setChildElementOptionalEnumValue(child_element, "CATEGORY", cont.getCategory())
             self.setChildElementOptionalRefType(child_element, "UNIT-REF", cont.getUnitRef())
             self.setValueList(child_element, "SW-ARRAYSIZE", cont.getSwArraysize())
             self.setChildElementOptionalAxisIndexType(child_element, "SW-AXIS-INDEX", cont.getSwAxisIndex())
@@ -5624,7 +5155,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.setScaleConstr(scales_element, "SCALE-CONSTR", scale_constr)
             self.setChildElementOptionalNumericalValue(constrs_tag, "MAX-GRADIENT", constrs.getMaxGradient())
             self.setChildElementOptionalNumericalValue(constrs_tag, "MAX-DIFF", constrs.getMaxDiff())
-            self._writeEnumToken(constrs_tag, "MONOTONY", constrs.getMonotony(), MONOTONY_XML_MAP)
+            self.setChildElementOptionalEnumValue(constrs_tag, "MONOTONY", constrs.getMonotony())
 
     def setScaleConstr(self, element: ET.Element, key: str, scale_constr: ScaleConstr):
         if scale_constr is not None:
@@ -5659,7 +5190,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.setScaleConstr(scales_element, "SCALE-CONSTR", scale_constr)
             self.setChildElementOptionalNumericalValue(child_element, "MAX-GRADIENT", constrs.getMaxGradient())
             self.setChildElementOptionalNumericalValue(child_element, "MAX-DIFF", constrs.getMaxDiff())
-            self._writeEnumToken(child_element, "MONOTONY", constrs.getMonotony(), MONOTONY_XML_MAP)
+            self.setChildElementOptionalEnumValue(child_element, "MONOTONY", constrs.getMonotony())
             self.setChildElementOptionalRefType(child_element, "UNIT-REF", constrs.getUnitRef())
 
     def writeDataConstrRules(self, element: ET.Element, parent: DataConstr):
@@ -5795,7 +5326,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if event is not None:
             child_element = ET.SubElement(element, "SWC-MODE-SWITCH-EVENT")
             self.writeRTEEvent(child_element, event)
-            self._writeEnumToken(child_element, "ACTIVATION", event.getActivation(), MODE_ACTIVATION_KIND_XML_MAP)
+            self.setChildElementOptionalEnumValue(child_element, "ACTIVATION", event.getActivation())
             irefs = event.getModeIRefs()
             if len(irefs) > 0:
                 mode_irefs_tag = ET.SubElement(child_element, "MODE-IREFS")
@@ -6212,12 +5743,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setAutosarVariableRef(child_element, "ACCESSED-VARIABLE", access.getAccessedVariable())
         scope = access.getScope()
         if scope is not None:
-            token = VARIABLE_ACCESS_SCOPE_XML_MAP.get(scope.getValue())
-            if token is None:
-                self.notImplemented("Unsupported SCOPE <%s>" % scope.getValue())
-            else:
-                scope_element = ET.SubElement(child_element, "SCOPE")
-                scope_element.text = token
+            scope_element = ET.SubElement(child_element, "SCOPE")
+            scope_element.text = scope.getValue()
 
     def setParameterInAtomicSWCTypeInstanceRef(self, element: ET.Element, key: str, parameter_iref: Optional[ParameterInAtomicSWCTypeInstanceRef]):
         if parameter_iref is not None:
@@ -6515,12 +6042,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeIdentifiable(child_element, point)
             policy = point.getSwImplPolicy()
             if policy is not None:
-                token = SW_IMPL_POLICY_XML_MAP.get(policy.getValue())
-                if token is None:
-                    self.notImplemented("Unsupported SW-IMPL-POLICY <%s>" % policy.getValue())
-                else:
-                    policy_element = ET.SubElement(child_element, "SW-IMPL-POLICY")
-                    policy_element.text = token
+                policy_element = ET.SubElement(child_element, "SW-IMPL-POLICY")
+                policy_element.text = policy.getValue()
 
     def writeRunnableEntityInternalTriggeringPoints(self, element: ET.Element, entity: RunnableEntity):
         points = list(entity.getInternalTriggeringPoints())
@@ -6712,11 +6235,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeARObject(element, avp)
         binding_time = avp.getBindingTime()
         if binding_time is not None:
-            token = BINDING_TIME_XML_MAP.get(binding_time.getValue())
-            if token is None:
-                self.notImplemented("Unsupported BINDING-TIME <%s>" % binding_time.getValue())
-            else:
-                element.attrib["BINDING-TIME"] = token
+            element.attrib["BINDING-TIME"] = binding_time.getValue()
         blueprint_value = avp.getBlueprintValue()
         if blueprint_value is not None:
             element.attrib["BLUEPRINT-VALUE"] = blueprint_value.getValue()
@@ -6729,11 +6248,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if isinstance(avp, LimitValueVariationPoint):
             interval_type = avp.getIntervalType()
             if interval_type is not None:
-                token = INTERVAL_TYPE_XML_MAP.get(interval_type.getValue())
-                if token is None:
-                    self.notImplemented("Unsupported INTERVAL-TYPE <%s>" % interval_type.getValue())
-                else:
-                    element.attrib["INTERVAL-TYPE"] = token
+                element.attrib["INTERVAL-TYPE"] = interval_type.getValue()
         text = avp.getMixedString()
         if text is not None:
             element.text = text
@@ -7614,30 +7129,16 @@ class ARXMLWriter(AbstractARXMLWriter):
         if len(audiences) > 0:
             audiences_tag = ET.SubElement(element, "AUDIENCES")
             for audience in audiences:
-                token = DIAGNOSTIC_AUDIENCE_XML_MAP.get(audience.getValue())
-                if token is None:
-                    self.notImplemented("Unsupported AUDIENCE <%s>" % audience.getValue())
-                else:
-                    audience_element = ET.SubElement(audiences_tag, "AUDIENCE")
-                    audience_element.text = token
+                audience_element = ET.SubElement(audiences_tag, "AUDIENCE")
+                audience_element.text = audience.getValue()
         self.setChildElementOptionalDiagRequirementIdString(element, "DIAG-REQUIREMENT", needs.getDiagRequirement())
         self.setChildElementOptionalPositiveInteger(element, "SECURITY-ACCESS-LEVEL", cast(Integer, needs.getSecurityAccessLevel()))
-
-    def _writeEnumToken(self, element: ET.Element, tag: str, value, token_map: dict):
-        if value is None:
-            return
-        token = token_map.get(value.getValue())
-        if token is None:
-            self.notImplemented("Unsupported %s <%s>" % (tag, value.getValue()))
-        else:
-            value_element = ET.SubElement(element, tag)
-            value_element.text = token
 
     def writeDiagnosticCommunicationManagerNeeds(self, element: ET.Element, needs: DiagnosticCommunicationManagerNeeds):
         child_element = ET.SubElement(element, "DIAGNOSTIC-COMMUNICATION-MANAGER-NEEDS")
         self.logger.debug("write DiagnosticCommunicationManagerNeeds %s" % needs.getShortName())
         self.writeDiagnosticCapabilityElement(child_element, needs)
-        self._writeEnumToken(child_element, "SERVICE-REQUEST-CALLBACK-TYPE", needs.getServiceRequestCallbackType(), DIAGNOSTIC_SERVICE_REQUEST_CALLBACK_TYPE_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "SERVICE-REQUEST-CALLBACK-TYPE", needs.getServiceRequestCallbackType())
 
     def writeDiagnosticComponentNeeds(self, element: ET.Element, needs: DiagnosticComponentNeeds):
         child_element = ET.SubElement(element, "DIAGNOSTIC-COMPONENT-NEEDS")
@@ -7663,7 +7164,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "DIAGNOSTIC-ROUTINE-NEEDS")
         self.logger.debug("write DiagnosticRoutineNeeds %s" % needs.getShortName())
         self.writeDiagnosticCapabilityElement(child_element, needs)
-        self._writeEnumToken(child_element, "DIAG-ROUTINE-TYPE", needs.getDiagRoutineType(), DIAGNOSTIC_ROUTINE_TYPE_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "DIAG-ROUTINE-TYPE", needs.getDiagRoutineType())
         self.setChildElementOptionalIntegerValue(child_element, "RID-NUMBER", cast(Integer, needs.getRidNumber()))
 
     def writeDiagnosticValueNeeds(self, element: ET.Element, needs: DiagnosticValueNeeds):
@@ -7671,10 +7172,10 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("write DiagnosticValueNeeds %s" % needs.getShortName())
         self.writeDiagnosticCapabilityElement(child_element, needs)
         self.setChildElementOptionalPositiveInteger(child_element, "DATA-LENGTH", cast(Integer, needs.getDataLength()))
-        self._writeEnumToken(child_element, "DIAGNOSTIC-VALUE-ACCESS", needs.getDiagnosticValueAccess(), DIAGNOSTIC_VALUE_ACCESS_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "DIAGNOSTIC-VALUE-ACCESS", needs.getDiagnosticValueAccess())
         self.setChildElementOptionalIntegerValue(child_element, "DID-NUMBER", cast(Integer, needs.getDidNumber()))
         self.setChildElementOptionalBooleanValue(child_element, "FIXED-LENGTH", needs.getFixedLength())
-        self._writeEnumToken(child_element, "PROCESSING-STYLE", needs.getProcessingStyle(), DIAGNOSTIC_PROCESSING_STYLE_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "PROCESSING-STYLE", needs.getProcessingStyle())
 
     def writeObdInfoServiceNeeds(self, element: ET.Element, needs: ObdInfoServiceNeeds):
         child_element = ET.SubElement(element, "OBD-INFO-SERVICE-NEEDS")
@@ -7828,7 +7329,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         # self.logger.debug("Write DiagnosticEventNeeds %s" % needs.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-EVENT-INFO-NEEDS")
         self.writeDiagnosticCapabilityElement(child_element, needs)
-        self._writeEnumToken(child_element, "DTC-KIND", needs.getDtcKind(), DTC_KIND_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "DTC-KIND", needs.getDtcKind())
         self.setChildElementOptionalPositiveInteger(child_element, "OBD-DTC-NUMBER", cast(Integer, needs.getObdDtcNumber()))
         self.setChildElementOptionalPositiveInteger(child_element, "UDS-DTC-NUMBER", cast(Integer, needs.getUdsDtcNumber()))
 
@@ -7934,8 +7435,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         # self.logger.debug("Write DtcStatusChangeNotificationNeeds %s" % needs.getShortName())
         child_element = ET.SubElement(element, "DTC-STATUS-CHANGE-NOTIFICATION-NEEDS")
         self.writeDiagnosticCapabilityElement(child_element, needs)
-        self._writeEnumToken(child_element, "DTC-FORMAT-TYPE", needs.getDtcFormatType(), DTC_FORMAT_TYPE_XML_MAP)
-        self._writeEnumToken(child_element, "NOTIFICATION-TIME", needs.getNotificationTime(), DIAGNOSTIC_CLEAR_DTC_NOTIFICATION_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "DTC-FORMAT-TYPE", needs.getDtcFormatType())
+        self.setChildElementOptionalEnumValue(child_element, "NOTIFICATION-TIME", needs.getNotificationTime())
 
     def writeDltUserNeeds(self, element: ET.Element, needs: DltUserNeeds):
         # self.logger.debug("Write DtcStatusChangeNotificationNeeds %s" % needs.getShortName())
@@ -9240,7 +8741,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeModeDeclarationGroupPrototype(self, element: ET.Element, prototype: ModeDeclarationGroupPrototype):
         child_element = ET.SubElement(element, "MODE-DECLARATION-GROUP-PROTOTYPE")
         self.writeIdentifiable(child_element, prototype)
-        self._writeEnumToken(child_element, "SW-CALIBRATION-ACCESS", prototype.getSwCalibrationAccess(), SW_CALIBRATION_ACCESS_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "SW-CALIBRATION-ACCESS", prototype.getSwCalibrationAccess())
         self.setChildElementOptionalRefType(child_element, "TYPE-TREF", prototype.getTypeTRef())
 
     def writeBswModuleDescriptionProvidedModeGroups(self, element: ET.Element, parent: BswModuleDescription):
@@ -9449,12 +8950,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeBswModuleEntity(child_element, entity)
         category = entity.getInterruptCategory()
         if category is not None:
-            token = BSW_INTERRUPT_CATEGORY_XML_MAP.get(category.getValue())
-            if token is None:
-                self.notImplemented("Unsupported INTERRUPT-CATEGORY <%s>" % category.getValue())
-            else:
-                category_element = ET.SubElement(child_element, "INTERRUPT-CATEGORY")
-                category_element.text = token
+            category_element = ET.SubElement(child_element, "INTERRUPT-CATEGORY")
+            category_element.text = category.getValue()
         self.setChildElementOptionalString(child_element, "INTERRUPT-SOURCE", entity.getInterruptSource())
 
     def writeBswInternalBehaviorEntities(self, element: ET.Element, parent: BswInternalBehavior):
@@ -9752,12 +9249,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeIdentifiable(child_element, point, write_variation_point=False)
         policy = point.getSwImplPolicy()
         if policy is not None:
-            token = SW_IMPL_POLICY_XML_MAP.get(policy.getValue())
-            if token is None:
-                self.notImplemented("Unsupported SW-IMPL-POLICY <%s>" % policy.getValue())
-            else:
-                policy_element = ET.SubElement(child_element, "SW-IMPL-POLICY")
-                policy_element.text = token
+            policy_element = ET.SubElement(child_element, "SW-IMPL-POLICY")
+            policy_element.text = policy.getValue()
         if isinstance(point, VariationPointCapable):
             self.writeVariationPoint(child_element, point.getVariationPoint())
 
@@ -9940,12 +9433,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeIdentifiable(child_element, trigger)
         policy = trigger.getSwImplPolicy()
         if policy is not None:
-            token = SW_IMPL_POLICY_XML_MAP.get(policy.getValue())
-            if token is None:
-                self.notImplemented("Unsupported SW-IMPL-POLICY <%s>" % policy.getValue())
-            else:
-                policy_element = ET.SubElement(child_element, "SW-IMPL-POLICY")
-                policy_element.text = token
+            policy_element = ET.SubElement(child_element, "SW-IMPL-POLICY")
+            policy_element.text = policy.getValue()
         self.setMultidimensionalTime(child_element, "TRIGGER-PERIOD", trigger.getTriggerPeriod())
 
     def writeBswModuleDescriptionReleasedTriggers(self, element: ET.Element, desc: BswModuleDescription):
@@ -10003,12 +9492,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalRefType(element, "TO-REF", relationship.getToRef())
         relationship_type = relationship.getBswEntryRelationshipType()
         if relationship_type is not None:
-            token = BSW_ENTRY_RELATIONSHIP_XML_MAP.get(relationship_type.getValue())
-            if token is None:
-                self.notImplemented("Unsupported BSW-ENTRY-RELATIONSHIP-TYPE <%s>" % relationship_type.getValue())
-            else:
-                type_element = ET.SubElement(element, "BSW-ENTRY-RELATIONSHIP-TYPE")
-                type_element.text = token
+            type_element = ET.SubElement(element, "BSW-ENTRY-RELATIONSHIP-TYPE")
+            type_element.text = relationship_type.getValue()
 
     def writeBswModuleClientServerEntry(self, element: ET.Element, entry: BswModuleClientServerEntry):
         if entry is not None:
@@ -10268,8 +9753,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeAbstractImplementationDataTypeElement(child_element, impl_data_type_element)
         self.setChildElementOptionalLiteral(child_element, "ARRAY-IMPL-POLICY", impl_data_type_element.getArrayImplPolicy())
         self.setChildElementOptionalPositiveInteger(child_element, "ARRAY-SIZE", cast(Integer, impl_data_type_element.getArraySize()))
-        self._writeEnumToken(child_element, "ARRAY-SIZE-HANDLING", impl_data_type_element.getArraySizeHandling(), ARRAY_SIZE_HANDLING_XML_MAP)
-        self._writeEnumToken(child_element, "ARRAY-SIZE-SEMANTICS", impl_data_type_element.getArraySizeSemantics(), ARRAY_SIZE_SEMANTICS_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "ARRAY-SIZE-HANDLING", impl_data_type_element.getArraySizeHandling())
+        self.setChildElementOptionalEnumValue(child_element, "ARRAY-SIZE-SEMANTICS", impl_data_type_element.getArraySizeSemantics())
         self.setChildElementOptionalBooleanValue(child_element, "IS-OPTIONAL", impl_data_type_element.getIsOptional())
         self.writeImplementationDataTypeElementSubElements(child_element, impl_data_type_element)
         self.setSwDataDefProps(child_element, "SW-DATA-DEF-PROPS", impl_data_type_element.getSwDataDefProps())
@@ -10415,8 +9900,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         if array_element is not None:
             child_element = ET.SubElement(element, "ELEMENT")
             self.writeApplicationCompositeElementDataPrototype(child_element, array_element)
-            self._writeEnumToken(child_element, "ARRAY-SIZE-HANDLING", array_element.getArraySizeHandling(), ARRAY_SIZE_HANDLING_XML_MAP)
-            self._writeEnumToken(child_element, "ARRAY-SIZE-SEMANTICS", array_element.getArraySizeSemantics(), ARRAY_SIZE_SEMANTICS_XML_MAP)
+            self.setChildElementOptionalEnumValue(child_element, "ARRAY-SIZE-HANDLING", array_element.getArraySizeHandling())
+            self.setChildElementOptionalEnumValue(child_element, "ARRAY-SIZE-SEMANTICS", array_element.getArraySizeSemantics())
             self.setChildElementOptionalRefType(child_element, "INDEX-DATA-TYPE-REF", array_element.getIndexDataTypeRef())
             self.setChildElementOptionalPositiveInteger(child_element, "MAX-NUMBER-OF-ELEMENTS", array_element.getMaxNumberOfElements())
 
@@ -10601,7 +10086,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "MODE-GROUP")
             self.writeIdentifiable(child_element, mode_group)
             self.setChildElementOptionalRefType(child_element, "TYPE-TREF", mode_group.getTypeTRef())
-            self._writeEnumToken(child_element, "SW-CALIBRATION-ACCESS", mode_group.getSwCalibrationAccess(), SW_CALIBRATION_ACCESS_XML_MAP)
+            self.setChildElementOptionalEnumValue(child_element, "SW-CALIBRATION-ACCESS", mode_group.getSwCalibrationAccess())
 
     def writeModeSwitchInterface(self, element: ET.Element, mode_interface: ModeSwitchInterface):
         self.logger.debug("writeModeSwitchInterface %s" % mode_interface.getShortName())
@@ -10931,7 +10416,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             for mapping in mappings:
                 child_element = ET.SubElement(mappings_tags, "PDU-TO-FRAME-MAPPING")
                 self.writeIdentifiable(child_element, mapping)
-                self._writeEnumToken(child_element, "PACKING-BYTE-ORDER", mapping.getPackingByteOrder(), BYTE_ORDER_XML_MAP)
+                self.setChildElementOptionalEnumValue(child_element, "PACKING-BYTE-ORDER", mapping.getPackingByteOrder())
                 self.setChildElementOptionalRefType(child_element, "PDU-REF", mapping.getPduRef())
                 self.setChildElementOptionalIntegerValue(child_element, "START-POSITION", mapping.getStartPosition())
                 self.setChildElementOptionalIntegerValue(child_element, "UPDATE-INDICATION-BIT-POSITION", mapping.getUpdateIndicationBitPosition())
@@ -11266,7 +10751,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeIdentifiable(child_element, mapping, write_variation_point=False)
             self.setChildElementOptionalRefType(child_element, "I-SIGNAL-GROUP-REF", mapping.getISignalGroupRef())
             self.setChildElementOptionalRefType(child_element, "I-SIGNAL-REF", mapping.getISignalRef())
-            self._writeEnumToken(child_element, "PACKING-BYTE-ORDER", mapping.getPackingByteOrder(), BYTE_ORDER_XML_MAP)
+            self.setChildElementOptionalEnumValue(child_element, "PACKING-BYTE-ORDER", mapping.getPackingByteOrder())
             self.setChildElementOptionalUnlimitedInteger(child_element, "START-POSITION", mapping.getStartPosition())
             self.setChildElementOptionalLiteral(child_element, "TRANSFER-PROPERTY", mapping.getTransferProperty())
             self.setChildElementOptionalUnlimitedInteger(child_element, "UPDATE-INDICATION-BIT-POSITION", mapping.getUpdateIndicationBitPosition())
@@ -17277,7 +16762,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeARElement(child_element, cast(ARElement, system))
         self.writeSystemDocumentations(child_element, system)
         self.writeSystemClientIdDefinitionSetRefs(child_element, system)
-        self._writeEnumToken(child_element, "CONTAINER-I-PDU-HEADER-BYTE-ORDER", system.getContainerIPduHeaderByteOrder(), BYTE_ORDER_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "CONTAINER-I-PDU-HEADER-BYTE-ORDER", system.getContainerIPduHeaderByteOrder())
         self.setChildElementOptionalRevisionLabelString(child_element, "ECU-EXTRACT-VERSION", system.getEcuExtractVersion())
         self.writeSystemFibexElementRefs(child_element, system)
         self.writeSystemInterpolationRoutineMappingSetRefs(child_element, system)
@@ -17627,7 +17112,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if props is not None:
             child_element = ET.SubElement(element, "I-SIGNAL-PROPS")
             self.writeARObject(child_element, props)
-            self._writeEnumToken(child_element, "HANDLE-OUT-OF-RANGE", props.getHandleOutOfRange(), HANDLE_OUT_OF_RANGE_XML_MAP)
+            self.setChildElementOptionalEnumValue(child_element, "HANDLE-OUT-OF-RANGE", props.getHandleOutOfRange())
 
     def writeISignalDataTransformation(self, element: ET.Element, signal: ISignal):
         data_transformation_ref = signal.getDataTransformationRef()
@@ -18589,7 +18074,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 self.setDiagEventDebounceTimeBased(debounce_algorithm_element, algorithm)
             else:
                 self.notImplemented("Unsupported DiagEventDebounceAlgorithm <%s>" % type(algorithm))
-        self._writeEnumToken(child_element, "DEBOUNCE-BEHAVIOR", debounce_props.getDebounceBehavior(), DIAGNOSTIC_DEBOUNCE_BEHAVIOR_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "DEBOUNCE-BEHAVIOR", debounce_props.getDebounceBehavior())
         self.setChildElementOptionalBooleanValue(child_element, "DEBOUNCE-COUNTER-STORAGE", debounce_props.getDebounceCounterStorage())
 
     def writeDiagnosticCommonProps(self, element: ET.Element, common_props: Optional[DiagnosticCommonProps]):
@@ -18605,17 +18090,17 @@ class ARXMLWriter(AbstractARXMLWriter):
                 debounce_tag = ET.SubElement(conditional_tag, "DEBOUNCE-ALGORITHM-PROPSS")
                 for item in debounce_props:
                     self.writeDiagnosticDebounceAlgorithmProps(debounce_tag, item)
-            self._writeEnumToken(conditional_tag, "DEFAULT-ENDIANNESS", common_props.getDefaultEndianness(), BYTE_ORDER_XML_MAP)
-            self._writeEnumToken(conditional_tag, "EVENT-COMBINATION-REPORTING-BEHAVIOR", common_props.getEventCombinationReportingBehavior(), DIAGNOSTIC_EVENT_COMBINATION_REPORTING_BEHAVIOR_XML_MAP)
+            self.setChildElementOptionalEnumValue(conditional_tag, "DEFAULT-ENDIANNESS", common_props.getDefaultEndianness())
+            self.setChildElementOptionalEnumValue(conditional_tag, "EVENT-COMBINATION-REPORTING-BEHAVIOR", common_props.getEventCombinationReportingBehavior())
             self.setChildElementOptionalPositiveInteger(
                 conditional_tag, "MAX-NUMBER-OF-REQUEST-CORRECTLY-RECEIVED-RESPONSE-PENDING", common_props.getMaxNumberOfRequestCorrectlyReceivedResponsePending()
             )
-            self._writeEnumToken(conditional_tag, "OCCURRENCE-COUNTER-PROCESSING", common_props.getOccurrenceCounterProcessing(), DIAGNOSTIC_OCCURRENCE_COUNTER_PROCESSING_XML_MAP)
+            self.setChildElementOptionalEnumValue(conditional_tag, "OCCURRENCE-COUNTER-PROCESSING", common_props.getOccurrenceCounterProcessing())
             self.setChildElementOptionalBooleanValue(conditional_tag, "RESET-CONFIRMED-BIT-ON-OVERFLOW", common_props.getResetConfirmedBitOnOverflow())
             self.setChildElementOptionalBooleanValue(conditional_tag, "RESET-PENDING-BIT-ON-OVERFLOW", common_props.getResetPendingBitOnOverflow())
             self.setChildElementOptionalBooleanValue(conditional_tag, "RESPONSE-ON-ALL-REQUEST-SIDS", common_props.getResponseOnAllRequestSids())
             self.setChildElementOptionalBooleanValue(conditional_tag, "RESPONSE-ON-SECOND-DECLINED-REQUEST", common_props.getResponseOnSecondDeclinedRequest())
-            self._writeEnumToken(conditional_tag, "TYPE-OF-EVENT-COMBINATION-SUPPORTED", common_props.getTypeOfEventCombinationSupported(), DIAGNOSTIC_EVENT_COMBINATION_BEHAVIOR_XML_MAP)
+            self.setChildElementOptionalEnumValue(conditional_tag, "TYPE-OF-EVENT-COMBINATION-SUPPORTED", common_props.getTypeOfEventCombinationSupported())
 
     def writeDiagnosticFimEventGroup(self, element: ET.Element, fim_event_group: DiagnosticFimEventGroup):
         self.logger.debug("Write DiagnosticFimEventGroup %s" % fim_event_group.getShortName())
@@ -18685,7 +18170,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeIdentifiable(child_element, trouble_code)
         self.setChildElementOptionalRefType(child_element, "DTC-PROPS-REF", trouble_code.getDtcPropsRef())
         self.setChildElementOptionalPositiveInteger(child_element, "FMI", cast(Integer, trouble_code.getFmi()))
-        self._writeEnumToken(child_element, "KIND", trouble_code.getKind(), DIAGNOSTIC_TROUBLE_CODE_J1939_DTC_KIND_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "KIND", trouble_code.getKind())
         self.setChildElementOptionalRefType(child_element, "NODE-REF", trouble_code.getNodeRef())
         self.setChildElementOptionalRefType(child_element, "SPN-REF", trouble_code.getSpnRef())
 
@@ -18731,7 +18216,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "DIAGNOSTIC-EVENT")
         self.writeIdentifiable(child_element, event)
         self.setChildElementOptionalPositiveInteger(child_element, "ASSOCIATED-EVENT-IDENTIFICATION", event.getAssociatedEventIdentification())
-        self._writeEnumToken(child_element, "CLEAR-EVENT-ALLOWED-BEHAVIOR", event.getClearEventAllowedBehavior(), DIAGNOSTIC_CLEAR_EVENT_ALLOWED_BEHAVIOR_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "CLEAR-EVENT-ALLOWED-BEHAVIOR", event.getClearEventAllowedBehavior())
         threshold = event.getConfirmationThreshold()
         if threshold is not None:
             threshold_element = ET.SubElement(child_element, "CONFIRMATION-THRESHOLD")
@@ -18745,8 +18230,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             indicators_element = ET.SubElement(child_element, "CONNECTED-INDICATORS")
             for indicator in indicators:
                 self.writeDiagnosticConnectedIndicator(indicators_element, indicator)
-        self._writeEnumToken(child_element, "EVENT-CLEAR-ALLOWED", event.getEventClearAllowed(), DIAGNOSTIC_EVENT_CLEAR_ALLOWED_XML_MAP)
-        self._writeEnumToken(child_element, "EVENT-KIND", event.getEventKind(), DIAGNOSTIC_EVENT_KIND_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "EVENT-CLEAR-ALLOWED", event.getEventClearAllowed())
+        self.setChildElementOptionalEnumValue(child_element, "EVENT-KIND", event.getEventKind())
         self.setChildElementOptionalBooleanValue(child_element, "PRESTORAGE-FREEZE-FRAME", event.getPrestorageFreezeFrame())
         self.setChildElementOptionalBooleanValue(child_element, "PRESTORED-FREEZEFRAME-STORED-IN-NVM", event.getPrestoredFreezeframeStoredInNvm())
         self.setChildElementOptionalBooleanValue(child_element, "RECOVERABLE-IN-SAME-OPERATION-CYCLE", event.getRecoverableInSameOperationCycle())
@@ -18762,7 +18247,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             for record_element in record_elements:
                 self.writeDiagnosticParameter(record_elements_element, record_element)
         self.setChildElementOptionalPositiveInteger(child_element, "RECORD-NUMBER", record.getRecordNumber())
-        self._writeEnumToken(child_element, "TRIGGER", record.getTrigger(), DIAGNOSTIC_RECORD_TRIGGER_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "TRIGGER", record.getTrigger())
         self.setChildElementOptionalBooleanValue(child_element, "UPDATE", record.getUpdate())
 
     def writeDiagnosticFreezeFrame(self, element: ET.Element, freeze_frame: DiagnosticFreezeFrame):
@@ -18778,7 +18263,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 avp_element.text = record_number._text
             elif record_number._value is not None:
                 avp_element.text = str(record_number._value)
-        self._writeEnumToken(child_element, "TRIGGER", freeze_frame.getTrigger(), DIAGNOSTIC_RECORD_TRIGGER_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "TRIGGER", freeze_frame.getTrigger())
         self.setChildElementOptionalBooleanValue(child_element, "UPDATE", freeze_frame.getUpdate())
 
     def writeDiagnosticFunctionIdentifier(self, element: ET.Element, identifier: DiagnosticFunctionIdentifier):
@@ -19002,7 +18487,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "DIAGNOSTIC-IUMPR")
         self.writeIdentifiable(child_element, iumpr)
         self.setChildElementOptionalRefType(child_element, "EVENT-REF", iumpr.getEventRef())
-        self._writeEnumToken(child_element, "RATIO-KIND", iumpr.getRatioKind(), DIAGNOSTIC_IUMPR_KIND_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "RATIO-KIND", iumpr.getRatioKind())
 
     def writeDiagnosticIumprDenominatorGroup(self, element: ET.Element, group: DiagnosticIumprDenominatorGroup):
         self.logger.debug("Write DiagnosticIumprDenominatorGroup %s" % group.getShortName())
@@ -19100,7 +18585,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticOperationCycle %s" % cycle.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-OPERATION-CYCLE")
         self.writeIdentifiable(child_element, cycle)
-        self._writeEnumToken(child_element, "TYPE", cycle.getType(), DIAGNOSTIC_OPERATION_CYCLE_TYPE_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "TYPE", cycle.getType())
 
     def writeDiagnosticOperationCyclePortMapping(self, element: ET.Element, mapping: DiagnosticOperationCyclePortMapping):
         self.logger.debug("Write DiagnosticOperationCyclePortMapping %s" % mapping.getShortName())
@@ -19381,7 +18866,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticDataElement %s" % data_element.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-DATA-ELEMENT")
         self.writeIdentifiable(child_element, data_element, write_variation_point=False)
-        self._writeEnumToken(child_element, "ARRAY-SIZE-SEMANTICS", data_element.getArraySizeSemantics(), ARRAY_SIZE_SEMANTICS_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "ARRAY-SIZE-SEMANTICS", data_element.getArraySizeSemantics())
         self.setChildElementOptionalPositiveInteger(child_element, "MAX-NUMBER-OF-ELEMENTS", cast(Integer, data_element.getMaxNumberOfElements()))
         self.setChildElementOptionalPositiveInteger(child_element, "SCALING-INFO-SIZE", cast(Integer, data_element.getScalingInfoSize()))
         self.setSwDataDefProps(child_element, "SW-DATA-DEF-PROPS", data_element.getSwDataDefProps())
@@ -19486,7 +18971,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "LIVELINESS")
         self.writeARObject(child_element, liveliness)
         self.setChildElementOptionalFloatValue(child_element, "LIVELINESS-LEASE-DURATION", liveliness.getLivelinessLeaseDuration())
-        self._writeEnumToken(child_element, "LIVENESS-KIND", liveliness.getLivenessKind(), DDS_LIVENESS_KIND_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "LIVENESS-KIND", liveliness.getLivenessKind())
 
     def writeDdsOwnershipStrength(self, element: ET.Element, ownership_strength: DdsOwnershipStrength):
         child_element = ET.SubElement(element, "OWNERSHIP-STRENGTH")
@@ -19496,7 +18981,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeDdsOwnership(self, element: ET.Element, ownership: DdsOwnership):
         child_element = ET.SubElement(element, "OWNERSHIP")
         self.writeARObject(child_element, ownership)
-        self._writeEnumToken(child_element, "OWNERSHIP-KIND", ownership.getOwnershipKind(), DDS_OWNERSHIP_KIND_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "OWNERSHIP-KIND", ownership.getOwnershipKind())
 
     def writeDdsLatencyBudget(self, element: ET.Element, latency_budget: DdsLatencyBudget):
         child_element = ET.SubElement(element, "LATENCY-BUDGET")
@@ -19511,14 +18996,14 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeDdsDurability(self, element: ET.Element, durability: DdsDurability):
         child_element = ET.SubElement(element, "DURABILITY")
         self.writeARObject(child_element, durability)
-        self._writeEnumToken(child_element, "DURABILITY-KIND", durability.getDurabilityKind(), DDS_DURABILITY_KIND_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "DURABILITY-KIND", durability.getDurabilityKind())
 
     def writeDdsDurabilityService(self, element: ET.Element, durability_service: DdsDurabilityService):
         child_element = ET.SubElement(element, "DURABILITY-SERVICE")
         self.writeARObject(child_element, durability_service)
         self.setChildElementOptionalFloatValue(child_element, "DURABILITY-SERVICE-CLEANUP-DELAY", durability_service.getDurabilityServiceCleanupDelay())
         self.setChildElementOptionalPositiveInteger(child_element, "DURABILITY-SERVICE-HISTORY-DEPTH", durability_service.getDurabilityServiceHistoryDepth())
-        self._writeEnumToken(child_element, "DURABILITY-SERVICE-HISTORY-KIND", durability_service.getDurabilityServiceHistoryKind(), DDS_DURABILITY_SERVICE_HISTORY_KIND_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "DURABILITY-SERVICE-HISTORY-KIND", durability_service.getDurabilityServiceHistoryKind())
         self.setChildElementOptionalPositiveInteger(child_element, "DURABILITY-SERVICE-MAX-INSTANCES", durability_service.getDurabilityServiceMaxInstances())
         self.setChildElementOptionalPositiveInteger(child_element, "DURABILITY-SERVICE-MAX-SAMPLES", durability_service.getDurabilityServiceMaxSamples())
         self.setChildElementOptionalPositiveInteger(child_element, "DURABILITY-SERVICE-MAX-SAMPLES-PER-INSTANCE", durability_service.getDurabilityServiceMaxSamplesPerInstance())
@@ -19526,7 +19011,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeDdsReliability(self, element: ET.Element, reliability: DdsReliability):
         child_element = ET.SubElement(element, "RELIABILITY")
         self.writeARObject(child_element, reliability)
-        self._writeEnumToken(child_element, "RELIABILITY-KIND", reliability.getReliabilityKind(), DDS_RELIABILITY_KIND_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "RELIABILITY-KIND", reliability.getReliabilityKind())
         self.setChildElementOptionalFloatValue(child_element, "RELIABILITY-MAX-BLOCKING-TIME", reliability.getReliabilityMaxBlockingTime())
 
     def writeDdsTransportPriority(self, element: ET.Element, transport_priority: DdsTransportPriority):
@@ -19542,12 +19027,12 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeDdsDestinationOrder(self, element: ET.Element, destination_order: DdsDestinationOrder):
         child_element = ET.SubElement(element, "DESTINATION-ORDER")
         self.writeARObject(child_element, destination_order)
-        self._writeEnumToken(child_element, "DESTINATION-ORDER-KIND", destination_order.getDestinationOrderKind(), DDS_DESTINATION_ORDER_KIND_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "DESTINATION-ORDER-KIND", destination_order.getDestinationOrderKind())
 
     def writeDdsHistory(self, element: ET.Element, history: DdsHistory):
         child_element = ET.SubElement(element, "HISTORY")
         self.writeARObject(child_element, history)
-        self._writeEnumToken(child_element, "HISTORY-KIND", history.getHistoryKind(), DDS_HISTORY_KIND_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "HISTORY-KIND", history.getHistoryKind())
         self.setChildElementOptionalPositiveInteger(child_element, "HISTORY-ORDER-DEPTH", history.getHistoryOrderDepth())
 
     def writeDdsCpPartition(self, element: ET.Element, partition: DdsCpPartition):
@@ -19711,17 +19196,13 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "DIAGNOSTIC-DYNAMICALLY-DEFINE-DATA-IDENTIFIER-CLASS")
         self.writeIdentifiable(child_element, dddi_class)
         self.setChildElementOptionalBooleanValue(child_element, "CHECK-PER-SOURCE-ID", dddi_class.getCheckPerSourceId())
-        self._writeEnumToken(child_element, "CONFIGURATION-HANDLING", dddi_class.getConfigurationHandling(), DIAGNOSTIC_HANDLE_DDDI_CONFIGURATION_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "CONFIGURATION-HANDLING", dddi_class.getConfigurationHandling())
         subfunctions = dddi_class.getSubfunctions()
         if len(subfunctions) > 0:
             subfunctions_tag = ET.SubElement(child_element, "SUBFUNCTIONS")
             for subfunction in subfunctions:
-                token = DIAGNOSTIC_DYNAMICALLY_DEFINE_DATA_IDENTIFIER_SUBFUNCTION_XML_MAP.get(subfunction.getValue())
-                if token is None:
-                    self.notImplemented("Unsupported SUBFUNCTION <%s>" % subfunction.getValue())
-                else:
-                    subfunction_element = ET.SubElement(subfunctions_tag, "SUBFUNCTION")
-                    subfunction_element.text = token
+                subfunction_element = ET.SubElement(subfunctions_tag, "SUBFUNCTION")
+                subfunction_element.text = subfunction.getValue()
 
     def writeDiagnosticEcuInstanceProps(self, element: ET.Element, props: DiagnosticEcuInstanceProps):
         self.logger.debug("Write DiagnosticEcuInstanceProps %s" % props.getShortName())
@@ -19732,7 +19213,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             refs_element = ET.SubElement(child_element, "ECU-INSTANCE-REFS")
             for ecu_instance_ref in ecu_instance_refs:
                 self.setChildElementOptionalRefType(refs_element, "ECU-INSTANCE-REF", ecu_instance_ref)
-        self._writeEnumToken(child_element, "OBD-SUPPORT", props.getObdSupport(), DIAGNOSTIC_OBD_SUPPORT_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "OBD-SUPPORT", props.getObdSupport())
 
     def writeDiagnosticEcuReset(self, element: ET.Element, ecu_reset: DiagnosticEcuReset):
         self.logger.debug("Write DiagnosticEcuReset %s" % ecu_reset.getShortName())
@@ -19756,23 +19237,21 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeDiagnosticMemoryDestination(self, element: ET.Element, destination: DiagnosticMemoryDestination):
         self.setChildElementOptionalBooleanValue(element, "AGING-REQUIRES-TESTED-CYCLE", destination.getAgingRequiresTestedCycle())
-        self._writeEnumToken(element, "CLEAR-DTC-LIMITATION", destination.getClearDtcLimitation(), DIAGNOSTIC_CLEAR_DTC_LIMITATION_XML_MAP)
+        self.setChildElementOptionalEnumValue(element, "CLEAR-DTC-LIMITATION", destination.getClearDtcLimitation())
         self.setChildElementOptionalPositiveInteger(element, "DTC-STATUS-AVAILABILITY-MASK", destination.getDtcStatusAvailabilityMask())
-        self._writeEnumToken(element, "EVENT-DISPLACEMENT-STRATEGY", destination.getEventDisplacementStrategy(), DIAGNOSTIC_EVENT_DISPLACEMENT_STRATEGY_XML_MAP)
+        self.setChildElementOptionalEnumValue(element, "EVENT-DISPLACEMENT-STRATEGY", destination.getEventDisplacementStrategy())
         self.setChildElementOptionalPositiveInteger(element, "MAX-NUMBER-OF-EVENT-ENTRIES", destination.getMaxNumberOfEventEntries())
-        self._writeEnumToken(element, "MEMORY-ENTRY-STORAGE-TRIGGER", destination.getMemoryEntryStorageTrigger(), DIAGNOSTIC_MEMORY_ENTRY_STORAGE_TRIGGER_XML_MAP)
-        self._writeEnumToken(
-            element, "STATUS-BIT-HANDLING-TEST-FAILED-SINCE-LAST-CLEAR", destination.getStatusBitHandlingTestFailedSinceLastClear(), DIAGNOSTIC_STATUS_BIT_HANDLING_TEST_FAILED_SINCE_LAST_CLEAR_XML_MAP
-        )
+        self.setChildElementOptionalEnumValue(element, "MEMORY-ENTRY-STORAGE-TRIGGER", destination.getMemoryEntryStorageTrigger())
+        self.setChildElementOptionalEnumValue(element, "STATUS-BIT-HANDLING-TEST-FAILED-SINCE-LAST-CLEAR", destination.getStatusBitHandlingTestFailedSinceLastClear())
         self.setChildElementOptionalBooleanValue(element, "STATUS-BIT-STORAGE-TEST-FAILED", destination.getStatusBitStorageTestFailed())
-        self._writeEnumToken(element, "TYPE-OF-FREEZE-FRAME-RECORD-NUMERATION", destination.getTypeOfFreezeFrameRecordNumeration(), DIAGNOSTIC_TYPE_OF_FREEZE_FRAME_RECORD_NUMERATION_XML_MAP)
+        self.setChildElementOptionalEnumValue(element, "TYPE-OF-FREEZE-FRAME-RECORD-NUMERATION", destination.getTypeOfFreezeFrameRecordNumeration())
 
     def writeDiagnosticMemoryDestinationPrimary(self, element: ET.Element, primary: DiagnosticMemoryDestinationPrimary):
         self.logger.debug("Write DiagnosticMemoryDestinationPrimary %s" % primary.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-MEMORY-DESTINATION-PRIMARY")
         self.writeIdentifiable(child_element, primary)
         self.writeDiagnosticMemoryDestination(child_element, primary)
-        self._writeEnumToken(child_element, "TYPE-OF-DTC-SUPPORTED", primary.getTypeOfDtcSupported(), DIAGNOSTIC_TYPE_OF_DTC_SUPPORTED_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "TYPE-OF-DTC-SUPPORTED", primary.getTypeOfDtcSupported())
 
     def writeDiagnosticMeasurementIdentifier(self, element: ET.Element, identifier: DiagnosticMeasurementIdentifier):
         self.logger.debug("Write DiagnosticMeasurementIdentifier %s" % identifier.getShortName())
@@ -19804,7 +19283,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeDiagnosticConnectedIndicator(self, element: ET.Element, connected_indicator: DiagnosticConnectedIndicator):
         self.logger.debug("Write DiagnosticConnectedIndicator")
         connected_indicator_element = ET.SubElement(element, "DIAGNOSTIC-CONNECTED-INDICATOR")
-        self._writeEnumToken(connected_indicator_element, "BEHAVIOR", connected_indicator.getBehavior(), DIAGNOSTIC_CONNECTED_INDICATOR_BEHAVIOR_XML_MAP)
+        self.setChildElementOptionalEnumValue(connected_indicator_element, "BEHAVIOR", connected_indicator.getBehavior())
         threshold = connected_indicator.getHealingCycleCounterThreshold()
         if threshold is not None:
             threshold_element = ET.SubElement(connected_indicator_element, "HEALING-CYCLE-COUNTER-THRESHOLD")
@@ -19879,7 +19358,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticEcuResetClass %s" % ecu_reset_class.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-ECU-RESET-CLASS")
         self.writeIdentifiable(child_element, ecu_reset_class)
-        self._writeEnumToken(child_element, "RESPOND-TO-RESET", ecu_reset_class.getRespondToReset(), DIAGNOSTIC_RESPONSE_TO_ECU_RESET_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "RESPOND-TO-RESET", ecu_reset_class.getRespondToReset())
 
     def writeDiagnosticReadDataByIdentifierClass(self, element: ET.Element, read_data_by_identifier_class: DiagnosticReadDataByIdentifierClass):
         self.logger.debug("Write DiagnosticReadDataByIdentifierClass %s" % read_data_by_identifier_class.getShortName())
@@ -19892,7 +19371,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "DIAGNOSTIC-PERIODIC-RATE")
         self.writeARObject(child_element, rate)
         self.setChildElementOptionalTimeValue(child_element, "PERIOD", rate.getPeriod())
-        self._writeEnumToken(child_element, "PERIODIC-RATE-CATEGORY", rate.getPeriodicRateCategory(), DIAGNOSTIC_PERIODIC_RATE_CATEGORY_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "PERIODIC-RATE-CATEGORY", rate.getPeriodicRateCategory())
 
     def writeDiagnosticReadDataByPeriodicID(self, element: ET.Element, read_data_by_periodic_id: DiagnosticReadDataByPeriodicID):
         self.logger.debug("Write DiagnosticReadDataByPeriodicID %s" % read_data_by_periodic_id.getShortName())
@@ -19942,7 +19421,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             event_windows_tag = ET.SubElement(child_element, "EVENT-WINDOWS")
             for event_window in event_windows:
                 self.writeDiagnosticEventWindow(event_windows_tag, event_window)
-        self._writeEnumToken(child_element, "RESPONSE-ON-EVENT-ACTION", response_on_event.getResponseOnEventAction(), DIAGNOSTIC_RESPONSE_ON_EVENT_ACTION_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "RESPONSE-ON-EVENT-ACTION", response_on_event.getResponseOnEventAction())
         self.setChildElementOptionalRefType(child_element, "RESPONSE-ON-EVENT-CLASS-REF", response_on_event.getResponseOnEventClass())
 
     def writeDiagnosticResponseOnEventClass(self, element: ET.Element, response_on_event_class: DiagnosticResponseOnEventClass):
@@ -20063,7 +19542,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeDiagnosticEnvCompareCondition(self, element: ET.Element, condition: DiagnosticEnvCompareCondition):
         self.writeARObject(element, condition)
-        self._writeEnumToken(element, "COMPARE-TYPE", condition.getCompareType(), DIAGNOSTIC_COMPARE_TYPE_XML_MAP)
+        self.setChildElementOptionalEnumValue(element, "COMPARE-TYPE", condition.getCompareType())
 
     def writeDiagnosticEnvDataCondition(self, element: ET.Element, condition: DiagnosticEnvDataCondition):
         self.logger.debug("Write DiagnosticEnvDataCondition")
@@ -20144,7 +19623,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticEventWindow")
         child_element = ET.SubElement(element, "DIAGNOSTIC-EVENT-WINDOW")
         self.writeARObject(child_element, event_window)
-        self._writeEnumToken(child_element, "EVENT-WINDOW-TIME", event_window.getEventWindowTime(), DIAGNOSTIC_EVENT_WINDOW_TIME_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "EVENT-WINDOW-TIME", event_window.getEventWindowTime())
 
     def writeDiagnosticAccessPermission(self, element: ET.Element, permission: DiagnosticAccessPermission):
         self.logger.debug("Write DiagnosticAccessPermission %s" % permission.getShortName())
@@ -20546,7 +20025,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if position is not None:
             child_element = ET.SubElement(element, "SEGMENT-POSITION")
             self.writeARObject(child_element, position)
-            self._writeEnumToken(child_element, "SEGMENT-BYTE-ORDER", position.getSegmentByteOrder(), BYTE_ORDER_XML_MAP)
+            self.setChildElementOptionalEnumValue(child_element, "SEGMENT-BYTE-ORDER", position.getSegmentByteOrder())
             self.setChildElementOptionalIntegerValue(child_element, "SEGMENT-LENGTH", position.getSegmentLength())
             self.setChildElementOptionalIntegerValue(child_element, "SEGMENT-POSITION", position.getSegmentPosition())
 
@@ -20615,7 +20094,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "MULTIPLEXED-I-PDU")
         self.writeIPdu(child_element, ipdu)
         self.writeMultiplexedIPduDynamicParts(child_element, ipdu)
-        self._writeEnumToken(child_element, "SELECTOR-FIELD-BYTE-ORDER", ipdu.getSelectorFieldByteOrder(), BYTE_ORDER_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "SELECTOR-FIELD-BYTE-ORDER", ipdu.getSelectorFieldByteOrder())
         self.setChildElementOptionalIntegerValue(child_element, "SELECTOR-FIELD-LENGTH", ipdu.getSelectorFieldLength())
         self.setChildElementOptionalIntegerValue(child_element, "SELECTOR-FIELD-START-POSITION", ipdu.getSelectorFieldStartPosition())
         self.writeMultiplexedIPduStaticParts(child_element, ipdu)
@@ -21304,7 +20783,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "SOMEIP-TRANSFORMATION-DESCRIPTION")
             self.writeTransformationDescription(child_element, desc)
             self.setChildElementOptionalPositiveInteger(child_element, "ALIGNMENT", cast(Integer, desc.getAlignment()))
-            self._writeEnumToken(child_element, "BYTE-ORDER", desc.getByteOrder(), BYTE_ORDER_XML_MAP)
+            self.setChildElementOptionalEnumValue(child_element, "BYTE-ORDER", desc.getByteOrder())
             self.setChildElementOptionalPositiveInteger(child_element, "INTERFACE-VERSION", cast(Integer, desc.getInterfaceVersion()))
 
     def writeUserDefinedTransformationDescription(self, element: ET.Element, desc: UserDefinedTransformationDescription):
@@ -22653,12 +22132,8 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.setChildElementOptionalRefType(refs_tag, "ACL-ROLE-REF", ref)
             acl_scope = acl_permission.getAclScope()
             if acl_scope is not None:
-                token = ACL_SCOPE_XML_MAP.get(acl_scope.getValue())
-                if token is None:
-                    self.notImplemented("Unsupported ACL-SCOPE <%s>" % acl_scope.getValue())
-                else:
-                    scope_tag = ET.SubElement(child_element, "ACL-SCOPE")
-                    scope_tag.text = token
+                scope_tag = ET.SubElement(child_element, "ACL-SCOPE")
+                scope_tag.text = acl_scope.getValue()
 
     def writeAclObjectSet(self, element: ET.Element, acl_object_set: AclObjectSet):
         if acl_object_set is not None:
@@ -22672,12 +22147,8 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.setChildElementOptionalLiteral(classes_tag, "ACL-OBJECT-CLASS", acl_object_class)
             acl_scope = acl_object_set.getAclScope()
             if acl_scope is not None:
-                token = ACL_SCOPE_XML_MAP.get(acl_scope.getValue())
-                if token is None:
-                    self.notImplemented("Unsupported ACL-SCOPE <%s>" % acl_scope.getValue())
-                else:
-                    scope_tag = ET.SubElement(child_element, "ACL-SCOPE")
-                    scope_tag.text = token
+                scope_tag = ET.SubElement(child_element, "ACL-SCOPE")
+                scope_tag.text = acl_scope.getValue()
             self.setChildElementOptionalRefType(child_element, "COLLECTION-REF", acl_object_set.getCollectionRef())
             blueprint_refs = acl_object_set.getDerivedFromBlueprintRefs()
             if len(blueprint_refs) > 0:
@@ -22793,12 +22264,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeIdentifiable(child_element, collection)
             auto_collect = collection.getAutoCollect()
             if auto_collect is not None:
-                token = AUTO_COLLECT_XML_MAP.get(auto_collect.getValue())
-                if token is None:
-                    self.notImplemented("Unsupported AUTO-COLLECT <%s>" % auto_collect.getValue())
-                else:
-                    auto_collect_element = ET.SubElement(child_element, "AUTO-COLLECT")
-                    auto_collect_element.text = token
+                auto_collect_element = ET.SubElement(child_element, "AUTO-COLLECT")
+                auto_collect_element.text = auto_collect.getValue()
             self.setChildElementOptionalLiteral(child_element, "COLLECTION-SEMANTICS", collection.getCollectionSemantics())
             self.setChildElementOptionalIdentifier(child_element, "ELEMENT-ROLE", collection.getElementRole())
             self.writeCollectionElementRefs(child_element, collection)

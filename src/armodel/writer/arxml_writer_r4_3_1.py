@@ -6,18 +6,7 @@ from typing import cast
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticEventNeeds
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.SignalServiceTranslation import SignalServiceTranslationPropsSet
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
-from armodel.parser.arxml_parser import DTC_KIND_XML_MAP
 from armodel.writer.arxml_writer import (
-    ARRAY_SIZE_HANDLING_XML_MAP,
-    ARRAY_SIZE_SEMANTICS_XML_MAP,
-    AUTO_COLLECT_XML_MAP,
-    BYTE_ORDER_XML_MAP,
-    DIAGNOSTIC_CONNECTED_INDICATOR_BEHAVIOR_XML_MAP,
-    DIAGNOSTIC_EVENT_CLEAR_ALLOWED_XML_MAP,
-    DIAGNOSTIC_EVENT_KIND_XML_MAP,
-    DIAGNOSTIC_RECORD_TRIGGER_XML_MAP,
-    DTC_FORMAT_TYPE_XML_MAP,
-    HANDLE_OUT_OF_RANGE_XML_MAP,
     AbstractCanCommunicationControllerAttributes,
     AbstractServiceInstance,
     ApplicationRecordElement,
@@ -194,7 +183,7 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
             for ref in refs:
                 self.setChildElementOptionalRefType(wrapper, "DEFERRING-FID-REF", ref)
         self.writeDiagEventDebounceAlgorithm(child_element, needs)
-        self._writeEnumToken(child_element, "DTC-KIND", needs.getDtcKind(), DTC_KIND_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "DTC-KIND", needs.getDtcKind())
         self.setChildElementOptionalRefType(child_element, "INHIBITING-FID-REF", needs.getInhibitingFidRef())
         refs = needs.getInhibitingSecondaryFidRefs()
         if len(refs) > 0:
@@ -365,12 +354,8 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
             self.writeIdentifiable(child_element, collection)
             auto_collect = collection.getAutoCollect()
             if auto_collect is not None:
-                token = AUTO_COLLECT_XML_MAP.get(auto_collect.getValue())
-                if token is None:
-                    self.notImplemented("Unsupported AUTO-COLLECT <%s>" % auto_collect.getValue())
-                else:
-                    auto_collect_element = ET.SubElement(child_element, "AUTO-COLLECT")
-                    auto_collect_element.text = token
+                auto_collect_element = ET.SubElement(child_element, "AUTO-COLLECT")
+                auto_collect_element.text = auto_collect.getValue()
             self.setChildElementOptionalIdentifier(child_element, "ELEMENT-ROLE", collection.getElementRole())
             self.writeCollectionElementRefs(child_element, collection)
             self.writeCollectionSourceElementRefs(child_element, collection)
@@ -610,7 +595,7 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
     def writeDiagnosticConnectedIndicator(self, element: ET.Element, connected_indicator: DiagnosticConnectedIndicator):
         self.logger.debug("Write DiagnosticConnectedIndicator")
         connected_indicator_element = ET.SubElement(element, "DIAGNOSTIC-CONNECTED-INDICATOR")
-        self._writeEnumToken(connected_indicator_element, "BEHAVIOR", connected_indicator.getBehavior(), DIAGNOSTIC_CONNECTED_INDICATOR_BEHAVIOR_XML_MAP)
+        self.setChildElementOptionalEnumValue(connected_indicator_element, "BEHAVIOR", connected_indicator.getBehavior())
         self.setChildElementOptionalRefType(connected_indicator_element, "HEALING-CYCLE-REF", connected_indicator.getHealingCycleRef())
         self.setChildElementOptionalRefType(connected_indicator_element, "INDICATOR-REF", connected_indicator.getIndicatorRef())
 
@@ -618,7 +603,7 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
         self.logger.debug("Write DiagnosticDataElement %s" % data_element.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-DATA-ELEMENT")
         self.writeIdentifiable(child_element, data_element, write_variation_point=False)
-        self._writeEnumToken(child_element, "ARRAY-SIZE-SEMANTICS", data_element.getArraySizeSemantics(), ARRAY_SIZE_SEMANTICS_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "ARRAY-SIZE-SEMANTICS", data_element.getArraySizeSemantics())
         self.setChildElementOptionalPositiveInteger(child_element, "MAX-NUMBER-OF-ELEMENTS", cast(Integer, data_element.getMaxNumberOfElements()))
         self.setSwDataDefProps(child_element, "SW-DATA-DEF-PROPS", data_element.getSwDataDefProps())
         self.writeVariationPoint(child_element, data_element.getVariationPoint())
@@ -632,8 +617,8 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
             indicators_element = ET.SubElement(child_element, "CONNECTED-INDICATORS")
             for indicator in indicators:
                 self.writeDiagnosticConnectedIndicator(indicators_element, indicator)
-        self._writeEnumToken(child_element, "EVENT-CLEAR-ALLOWED", event.getEventClearAllowed(), DIAGNOSTIC_EVENT_CLEAR_ALLOWED_XML_MAP)
-        self._writeEnumToken(child_element, "EVENT-KIND", event.getEventKind(), DIAGNOSTIC_EVENT_KIND_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "EVENT-CLEAR-ALLOWED", event.getEventClearAllowed())
+        self.setChildElementOptionalEnumValue(child_element, "EVENT-KIND", event.getEventKind())
         self.setChildElementOptionalBooleanValue(child_element, "PRESTORAGE-FREEZE-FRAME", event.getPrestorageFreezeFrame())
         self.setChildElementOptionalBooleanValue(child_element, "RECOVERABLE-IN-SAME-OPERATION-CYCLE", event.getRecoverableInSameOperationCycle())
 
@@ -647,7 +632,7 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
             for record_element in record_elements:
                 self.writeDiagnosticParameter(record_elements_element, record_element)
         self.setChildElementOptionalPositiveInteger(child_element, "RECORD-NUMBER", record.getRecordNumber())
-        self._writeEnumToken(child_element, "TRIGGER", record.getTrigger(), DIAGNOSTIC_RECORD_TRIGGER_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "TRIGGER", record.getTrigger())
         self.setChildElementOptionalBooleanValue(child_element, "UPDATE", record.getUpdate())
 
     def writeDiagnosticFreezeFrame(self, element: ET.Element, freeze_frame: DiagnosticFreezeFrame):
@@ -662,7 +647,7 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
                 avp_element.text = record_number._text
             elif record_number._value is not None:
                 avp_element.text = str(record_number._value)
-        self._writeEnumToken(child_element, "TRIGGER", freeze_frame.getTrigger(), DIAGNOSTIC_RECORD_TRIGGER_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "TRIGGER", freeze_frame.getTrigger())
         self.setChildElementOptionalBooleanValue(child_element, "UPDATE", freeze_frame.getUpdate())
 
     def writeDiagnosticIOControl(self, element: ET.Element, io_control: DiagnosticIOControl):
@@ -793,7 +778,7 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
     def writeDtcStatusChangeNotificationNeeds(self, element: ET.Element, needs: DtcStatusChangeNotificationNeeds):
         child_element = ET.SubElement(element, "DTC-STATUS-CHANGE-NOTIFICATION-NEEDS")
         self.writeDiagnosticCapabilityElement(child_element, needs)
-        self._writeEnumToken(child_element, "DTC-FORMAT-TYPE", needs.getDtcFormatType(), DTC_FORMAT_TYPE_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "DTC-FORMAT-TYPE", needs.getDtcFormatType())
 
     def writeEOCExecutableEntityRefGroup(self, element: ET.Element, group: EOCExecutableEntityRefGroup):
         child_element = ET.SubElement(element, "EOC-EXECUTABLE-ENTITY-REF-GROUP")
@@ -1023,8 +1008,8 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
         child_element = ET.SubElement(element, "IMPLEMENTATION-DATA-TYPE-ELEMENT")
         self.writeAbstractImplementationDataTypeElement(child_element, impl_data_type_element)
         self.setChildElementOptionalPositiveInteger(child_element, "ARRAY-SIZE", cast(Integer, impl_data_type_element.getArraySize()))
-        self._writeEnumToken(child_element, "ARRAY-SIZE-HANDLING", impl_data_type_element.getArraySizeHandling(), ARRAY_SIZE_HANDLING_XML_MAP)
-        self._writeEnumToken(child_element, "ARRAY-SIZE-SEMANTICS", impl_data_type_element.getArraySizeSemantics(), ARRAY_SIZE_SEMANTICS_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "ARRAY-SIZE-HANDLING", impl_data_type_element.getArraySizeHandling())
+        self.setChildElementOptionalEnumValue(child_element, "ARRAY-SIZE-SEMANTICS", impl_data_type_element.getArraySizeSemantics())
         self.writeImplementationDataTypeElementSubElements(child_element, impl_data_type_element)
         self.setSwDataDefProps(child_element, "SW-DATA-DEF-PROPS", impl_data_type_element.getSwDataDefProps())
 
@@ -1296,7 +1281,7 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
             for representation in representations:
                 self.writeCompositeNetworkRepresentation(child_element, representation)
         self.setChildElementOptionalRefType(element, "DATA-ELEMENT-REF", com_spec.getDataElementRef())
-        self._writeEnumToken(element, "HANDLE-OUT-OF-RANGE", com_spec.getHandleOutOfRange(), HANDLE_OUT_OF_RANGE_XML_MAP)
+        self.setChildElementOptionalEnumValue(element, "HANDLE-OUT-OF-RANGE", com_spec.getHandleOutOfRange())
         self.setChildElementOptionalLiteral(element, "HANDLE-OUT-OF-RANGE-STATUS", com_spec.getHandleOutOfRangeStatus())
         self.setChildElementOptionalPositiveInteger(element, "MAX-DELTA-COUNTER-INIT", cast(Integer, com_spec.getMaxDeltaCounterInit()))
         self.setChildElementOptionalPositiveInteger(element, "MAX-NO-NEW-OR-REPEATED-DATA", cast(Integer, com_spec.getMaxNoNewOrRepeatedData()))
@@ -1420,7 +1405,7 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
         self.writeARElement(child_element, cast(ARElement, system))
         self.writeSystemDocumentations(child_element, system)
         self.writeSystemClientIdDefinitionSetRefs(child_element, system)
-        self._writeEnumToken(child_element, "CONTAINER-I-PDU-HEADER-BYTE-ORDER", system.getContainerIPduHeaderByteOrder(), BYTE_ORDER_XML_MAP)
+        self.setChildElementOptionalEnumValue(child_element, "CONTAINER-I-PDU-HEADER-BYTE-ORDER", system.getContainerIPduHeaderByteOrder())
         self.setChildElementOptionalRevisionLabelString(child_element, "ECU-EXTRACT-VERSION", system.getEcuExtractVersion())
         self.writeSystemFibexElementRefs(child_element, system)
         self.writeSystemJ1939SharedAddressClusters(child_element, system)

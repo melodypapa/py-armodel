@@ -215,7 +215,7 @@ class Test_FlexrayArTpChannel:
 
     def test_get_set_maximum_message_length(self):
         channel = _channel()
-        value = MaximumMessageLengthType().setValue("MTU-40")
+        value = MaximumMessageLengthType().setValue("ISO")
         assert channel.setMaximumMessageLength(value) is channel
         assert channel.getMaximumMessageLength() is value
         channel.setMaximumMessageLength(None)

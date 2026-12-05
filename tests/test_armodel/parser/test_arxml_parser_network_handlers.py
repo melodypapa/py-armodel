@@ -236,14 +236,14 @@ class TestLinClusterHandlers:
         channel = LinPhysicalChannel(parent=cluster, short_name="ch")
         table = LinScheduleTable(parent=channel, short_name="tbl")
         element = _snip(
-            "<SHORT-NAME>tbl</SHORT-NAME>" "<RESUME-POSITION>ENABLED</RESUME-POSITION>" "<RUN-MODE>continuous</RUN-MODE>",
+            "<SHORT-NAME>tbl</SHORT-NAME>" "<RESUME-POSITION>CONTINUE-AT-IT-POSITION</RESUME-POSITION>" "<RUN-MODE>RUN-CONTINUOUS</RUN-MODE>",
             root_tag="LIN-SCHEDULE-TABLE",
         )
         parser.readLinScheduleTable(element, table)
         assert table.getResumePosition() is not None
-        assert table.getResumePosition().getValue() == "ENABLED"
+        assert table.getResumePosition().getValue() == "CONTINUE-AT-IT-POSITION"
         assert table.getRunMode() is not None
-        assert table.getRunMode().getValue() == "continuous"
+        assert table.getRunMode().getValue() == "RUN-CONTINUOUS"
 
     def test_readLinScheduleTable_sets_typed_enum_values(self, parser):
         from armodel.models import LinCluster, LinPhysicalChannel, LinScheduleTable
@@ -979,7 +979,7 @@ class TestEthernetClusterHandlers:
 
     def test_getIpv6Configuration_sets_ipv6Address(self, parser):
         element = _snip(
-            "<IPV-6-ADDRESS>fe80:0:0:0:0:0:0:1</IPV-6-ADDRESS>" "<IPV-6-ADDRESS-SOURCE>manual</IPV-6-ADDRESS-SOURCE>" "<IP-ADDRESS-PREFIX-LENGTH>64</IP-ADDRESS-PREFIX-LENGTH>",
+            "<IPV-6-ADDRESS>fe80:0:0:0:0:0:0:1</IPV-6-ADDRESS>" "<IPV-6-ADDRESS-SOURCE>FIXED</IPV-6-ADDRESS-SOURCE>" "<IP-ADDRESS-PREFIX-LENGTH>64</IP-ADDRESS-PREFIX-LENGTH>",
             root_tag="IPV-6-CONFIGURATION",
         )
         config = parser.getIpv6Configuration(element)
@@ -1018,14 +1018,14 @@ class TestEthernetClusterHandlers:
 
     def test_getDoIpEntity_sets_role(self, parser):
         element = _snip(
-            "<INFRASTRUCTURE-SERVICES>" '<DO-IP-ENTITY S="1234" T="2024-01-01T00:00:00Z">' "<DO-IP-ENTITY-ROLE>server</DO-IP-ENTITY-ROLE>" "</DO-IP-ENTITY>" "</INFRASTRUCTURE-SERVICES>",
+            "<INFRASTRUCTURE-SERVICES>" '<DO-IP-ENTITY S="1234" T="2024-01-01T00:00:00Z">' "<DO-IP-ENTITY-ROLE>GATEWAY</DO-IP-ENTITY-ROLE>" "</DO-IP-ENTITY>" "</INFRASTRUCTURE-SERVICES>",
             root_tag="ROOT",
         )
         services = parser.getInfrastructureServices(element, "INFRASTRUCTURE-SERVICES")
         assert services is not None
         assert services.getDoIpEntity() is not None
         assert services.getDoIpEntity().getDoIpEntityRole() is not None
-        assert services.getDoIpEntity().getDoIpEntityRole().getValue() == "server"
+        assert services.getDoIpEntity().getDoIpEntityRole().getValue() == "GATEWAY"
         assert services.getDoIpEntity().getChecksum().getValue() == "1234"
         assert services.getDoIpEntity().getTimestamp().getValue() == "2024-01-01T00:00:00Z"
 
@@ -2048,12 +2048,12 @@ class TestISignalAndGroupHandlers:
 
     def test_getDataFilter_sets_dataFilterType(self, parser):
         element = _snip(
-            "<DATA-FILTER>" "<DATA-FILTER-TYPE>mask</DATA-FILTER-TYPE>" "<MASK>255</MASK>" "</DATA-FILTER>",
+            "<DATA-FILTER>" "<DATA-FILTER-TYPE>MASKED-NEW-DIFFERS-MASKED-OLD</DATA-FILTER-TYPE>" "<MASK>255</MASK>" "</DATA-FILTER>",
             root_tag="ROOT",
         )
         filter = parser.getDataFilter(element, "DATA-FILTER")
         assert filter is not None
-        assert filter.getDataFilterType().getValue() == "mask"
+        assert filter.getDataFilterType().getValue() == "MASKED-NEW-DIFFERS-MASKED-OLD"
 
     def test_getTransmissionModeTiming_sets_cyclicTiming(self, parser):
         element = _snip(
@@ -3453,11 +3453,11 @@ class TestEcuInstanceHandlers:
         ctrl = EthernetCommunicationController(parent=instance, short_name="ctrl")
         port = CouplingPort(parent=ctrl, short_name="cp")
         element = _snip(
-            "<SHORT-NAME>cp</SHORT-NAME>" "<MAC-LAYER-TYPE>ethernet</MAC-LAYER-TYPE>",
+            "<SHORT-NAME>cp</SHORT-NAME>" "<MAC-LAYER-TYPE>X-MII</MAC-LAYER-TYPE>",
             root_tag="COUPLING-PORT",
         )
         parser.readCouplingPort(element, port)
-        assert port.getMacLayerType().getValue() == "ethernet"
+        assert port.getMacLayerType().getValue() == "X-MII"
 
 
 # ===========================================================================
@@ -3682,7 +3682,7 @@ class TestReadEndToEndTransformationISignalProps:
             """
             <END-TO-END-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
                 <END-TO-END-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
-                    <CS-ERROR-REACTION>autonomous</CS-ERROR-REACTION>
+                    <CS-ERROR-REACTION>AUTONOMOUS</CS-ERROR-REACTION>
                     <TRANSFORMER-REF DEST="TRANSFORMATION-TECHNOLOGY">/trans/Tech1</TRANSFORMER-REF>
                     <DATA-IDS>
                         <DATA-ID>1</DATA-ID>
@@ -3694,7 +3694,7 @@ class TestReadEndToEndTransformationISignalProps:
             root_tag="END-TO-END-TRANSFORMATION-I-SIGNAL-PROPS",
         )
         parser.readEndToEndTransformationISignalProps(element, props)
-        assert props.getCsErrorReaction().getValue() == "autonomous"
+        assert props.getCsErrorReaction().getValue() == "AUTONOMOUS"
         assert props.getTransformerRef() is not None
         assert len(props.getDataIds()) == 1
         assert props.getDataLength() is not None

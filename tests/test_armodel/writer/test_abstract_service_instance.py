@@ -193,7 +193,7 @@ class TestAbstractServiceInstanceRoundTrip:
 
 def _activation_group(group):
     literal = ARLiteral()
-    literal.setValue("deactivateAndTriggerUnicast")
+    literal.setValue("ACTIVATION-AND-TRIGGER-UNICAST")
     group.setEventGroupControlType(literal)
     ref = RefType()
     ref.setValue("/SoCon/IPduUdp9")
@@ -214,7 +214,7 @@ class TestMethodActivationRoutingGroupRoundTrip:
         entry = wrapper.find("PDU-ACTIVATION-ROUTING-GROUP")
         assert entry is not None
         assert entry.find("SHORT-NAME").text == "MARG1"
-        assert entry.find("EVENT-GROUP-CONTROL-TYPE").text == "deactivateAndTriggerUnicast"
+        assert entry.find("EVENT-GROUP-CONTROL-TYPE").text == "ACTIVATION-AND-TRIGGER-UNICAST"
 
     def test_round_trip_preserves_method_activation_routing_group(self, writer, parser, tmp_path):
         parent = _parent()
@@ -229,7 +229,7 @@ class TestMethodActivationRoutingGroupRoundTrip:
         group = recovered.getMethodActivationRoutingGroup()
         assert isinstance(group, PduActivationRoutingGroup)
         assert group.getShortName() == "MARG1"
-        assert group.getEventGroupControlType().getValue() == "deactivateAndTriggerUnicast"
+        assert group.getEventGroupControlType().getValue() == "ACTIVATION-AND-TRIGGER-UNICAST"
         assert group.getIPduIdentifierUdpRefs()[0].getValue() == "/SoCon/IPduUdp9"
 
     def test_provided_side_method_activation_routing_group_round_trip(self, writer, parser, tmp_path):

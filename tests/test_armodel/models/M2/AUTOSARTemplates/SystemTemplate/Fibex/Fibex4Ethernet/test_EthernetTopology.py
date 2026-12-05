@@ -1324,7 +1324,7 @@ class Test_Fibex4EthernetNetworkEndpoint:
 
         config = TimeSyncClientConfiguration()
         value = TimeSyncTechnologyEnum()
-        value.setValue("IEEE_802.1AS")
+        value.setValue("AVB--IEEE-802--1-AS")
         assert config.setTimeSyncTechnology(value) is config
         assert config.getTimeSyncTechnology() is value
         config.setTimeSyncTechnology(None)

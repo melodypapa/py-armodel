@@ -2417,16 +2417,16 @@ class TestDataTypeAndCompuHandlers:
         method = SwAddrMethod(parent=_autosar_root(), short_name="sam")
         element = _snip(
             "<SHORT-NAME>sam</SHORT-NAME>"
-            "<MEMORY-ALLOCATION-KEYWORD-POLICY>policy</MEMORY-ALLOCATION-KEYWORD-POLICY>"
+            "<MEMORY-ALLOCATION-KEYWORD-POLICY>ADDR-METHOD-SHORT-NAME</MEMORY-ALLOCATION-KEYWORD-POLICY>"
             "<OPTIONS>"
             "<OPTION>opt1</OPTION>"
             "</OPTIONS>"
             "<SECTION-INITIALIZATION-POLICY>init</SECTION-INITIALIZATION-POLICY>"
-            "<SECTION-TYPE>type</SECTION-TYPE>",
+            "<SECTION-TYPE>CODE</SECTION-TYPE>",
             root_tag="SW-ADDR-METHOD",
         )
         parser.readSwAddrMethod(element, method)
-        assert method.getMemoryAllocationKeywordPolicy().getValue() == "policy"
+        assert method.getMemoryAllocationKeywordPolicy().getValue() == "ADDR-METHOD-SHORT-NAME"
 
 
 # ==================== Value Specification Handlers ====================

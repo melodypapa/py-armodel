@@ -46,13 +46,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import AxisIndexType
 
-#: Mapping between IntervalTypeEnum values and their XML attribute tokens
-#: (AR:INTERVAL-TYPE-ENUM--SIMPLE).
-INTERVAL_TYPE_XML_MAP = {
-    "CLOSED": "CLOSED",
-    "OPEN": "OPEN",
-}
-
 
 class AbstractARXMLParser(ABC):
     """
@@ -583,15 +576,13 @@ class AbstractARXMLParser(ABC):
             limit = Limit()
             self.readARType(child_element, limit)
             if "INTERVAL-TYPE" in child_element.attrib:
-                interval_type = None
-                for value, token in INTERVAL_TYPE_XML_MAP.items():
-                    if token == child_element.attrib["INTERVAL-TYPE"]:
-                        interval_type = value
-                        break
-                if interval_type is not None:
-                    limit.setIntervalType(IntervalTypeEnum().setValue(interval_type))
-                else:
+                interval_type = IntervalTypeEnum()
+                try:
+                    interval_type.setValue(child_element.attrib["INTERVAL-TYPE"])
+                except ValueError:
                     self.notImplemented("Unsupported INTERVAL-TYPE <%s>" % child_element.attrib["INTERVAL-TYPE"])
+                else:
+                    limit.setIntervalType(interval_type)
             limit.setValue(child_element.text)
             return limit
         return None

@@ -38,8 +38,7 @@ class InternalConstrs(ARObject):
     # [x] setUpperLimit           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # reader = readInternalConstrs (arxml_parser.py), writer = setInternalConstrs (arxml_writer.py);
     # XML child order per the XSD group INTERNAL-CONSTRS: LOWER-LIMIT(20), UPPER-LIMIT(30),
-    # SCALE-CONSTRS(40), MAX-GRADIENT(50), MAX-DIFF(60), MONOTONY(70); MONOTONY carries the UPPERCASE
-    # XSD wire token via MONOTONY_XML_MAP + _readEnumToken/_writeEnumToken
+    # SCALE-CONSTRS(40), MAX-GRADIENT(50), MAX-DIFF(60), MONOTONY(70); MONOTONY carries the UPPERCASE XSD wire token
 
     def __init__(self):
         super().__init__()
@@ -317,8 +316,7 @@ class PhysConstrs(ARObject):
     # [x] setUpperLimit             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # reader = readPhysConstrs (arxml_parser.py), writer = setPhysConstrs (arxml_writer.py); XML child
     # order per the XSD group PHYS-CONSTRS: LOWER-LIMIT(20), UPPER-LIMIT(30), SCALE-CONSTRS(40),
-    # MAX-GRADIENT(50), MAX-DIFF(60), MONOTONY(70), UNIT-REF(80); MONOTONY carries the UPPERCASE XSD
-    # wire token via MONOTONY_XML_MAP + _readEnumToken/_writeEnumToken
+    # MAX-GRADIENT(50), MAX-DIFF(60), MONOTONY(70), UNIT-REF(80); MONOTONY carries the UPPERCASE XSD wire token
 
     def __init__(self):
         super().__init__()

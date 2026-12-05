@@ -39,7 +39,7 @@ def _new_sync():
     sync = TimeSynchronization()
     client = TimeSyncClientConfiguration()
     technology = TimeSyncTechnologyEnum()
-    technology.setValue("IEEE_802.1AS")
+    technology.setValue("AVB--IEEE-802--1-AS")
     client.setTimeSyncTechnology(technology)
 
     master1 = OrderedMaster()
@@ -74,7 +74,7 @@ class TestWriteTimeSyncClientConfiguration:
         assert server_ref.text == "/Sync/Server1"
         assert server_ref.attrib["DEST"] == "TIME-SYNC-SERVER-CONFIGURATION"
         assert masters[1].find("INDEX").text == "2"
-        assert client.find("TIME-SYNC-TECHNOLOGY").text == "IEEE_802.1AS"
+        assert client.find("TIME-SYNC-TECHNOLOGY").text == "AVB--IEEE-802--1-AS"
 
     def test_write_empty_client(self):
         sync = TimeSynchronization()
@@ -96,7 +96,7 @@ class TestWriteTimeSyncClientConfiguration:
         assert reloaded is not None
         client = reloaded.getTimeSyncClient()
         assert client is not None
-        assert client.getTimeSyncTechnology().getValue() == "IEEE_802.1AS"
+        assert client.getTimeSyncTechnology().getValue() == "AVB--IEEE-802--1-AS"
         masters = client.getOrderedMasters()
         assert len(masters) == 2
         assert masters[0].getIndex().getValue() == 1

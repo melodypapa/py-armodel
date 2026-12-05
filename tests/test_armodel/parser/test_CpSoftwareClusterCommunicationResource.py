@@ -44,7 +44,7 @@ class TestReadCpSoftwareClusterCommunicationResource:
             "<COMMUNICATION-RESOURCE-PROPS>"
             "<DATA-COM-PROPS>"
             "<DATA-CONSISTENCY-POLICY>CONSISTENCY-MECHANISM-REQUIRED</DATA-CONSISTENCY-POLICY>"
-            "<SEND-INDICATION>SEND-INDICATION-ON</SEND-INDICATION>"
+            "<SEND-INDICATION>ANY-SEND-OPERATION</SEND-INDICATION>"
             "</DATA-COM-PROPS>"
             "</COMMUNICATION-RESOURCE-PROPS>"
             "</CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE>" % NS
@@ -58,7 +58,7 @@ class TestReadCpSoftwareClusterCommunicationResource:
         props = resource.getCommunicationResourceProps()
         assert isinstance(props, DataComProps)
         assert props.getDataConsistencyPolicy().getValue() == "CONSISTENCY-MECHANISM-REQUIRED"
-        assert props.getSendIndication().getValue() == "SEND-INDICATION-ON"
+        assert props.getSendIndication().getValue() == "ANY-SEND-OPERATION"
 
     def test_read_client_server_operation_com_props(self, parser):
         """

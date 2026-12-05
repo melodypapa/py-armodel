@@ -11698,7 +11698,7 @@ class TestDiagnosticEcuInstanceProps:
         Test that a None value is a no-op and does not overwrite an existing obdSupport.
         """
         obj = self._make_obj()
-        obd_support = self._make_obd_support("primaryEcu")
+        obd_support = self._make_obd_support("PRIMARY-ECU")
         obj.setObdSupport(obd_support)
 
         result = obj.setObdSupport(None)
