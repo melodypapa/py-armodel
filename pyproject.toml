@@ -28,7 +28,7 @@ dependencies = [
 
 [project.optional-dependencies]
 pytest = ["pytest>=7.0", "pytest-cov>=4.0", "pyyaml>=6.0", "astunparse; python_version < '3.9'"]
-lint = ["ruff", "black", "mypy"]
+lint = ["ruff", "black", "ty"]
 
 [project.urls]
 Homepage = "http://github.com/melodypapa/py-armodel"
@@ -117,8 +117,11 @@ ignore = ["E501"]
 known-first-party = ["armodel"]
 force-single-line = false
 
-[tool.mypy]
-files = ["src/armodel"]
-ignore_missing_imports = true
-warn_redundant_casts = true
-warn_unused_ignores = true
+[tool.ty.environment]
+python-version = "3.8"
+
+[tool.ty.analysis]
+replace-imports-with-any = ["lxml.**"]
+
+[tool.ty.rules]
+redundant-cast = "warn"

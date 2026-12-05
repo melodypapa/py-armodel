@@ -651,7 +651,7 @@ class IndexEntry(ARObject):
         super().__init__()
 
         # The text content of the index entry.
-        self.value: String = None
+        self.value: Optional[String] = None
 
         # This is subscript text. Tags: xml.sequenceOffset=40
         self.sub: Optional[Superscript] = None
@@ -659,7 +659,7 @@ class IndexEntry(ARObject):
         # This is superscript text. Tags: xml.sequenceOffset=30
         self.sup: Optional[Superscript] = None
 
-    def getValue(self) -> String:
+    def getValue(self) -> Optional[String]:
         """
         Gets the text content of the index entry.
 
@@ -749,7 +749,7 @@ class EmphasisText(ARObject):
         super().__init__()
 
         # The text content of the emphasized text.
-        self.value: String = None
+        self.value: Optional[String] = None
 
         # This allows to recommend a color of the emphasis. It is specified bases on 6 digits RGB hex-code. Tags: xml.attribute=true
         self.color: Optional[String] = None
@@ -769,7 +769,7 @@ class EmphasisText(ARObject):
         # Indicates how the text may be emphasized. Note that this is only a proposal which can be overridden or ignored by particular formatting engines. Default is BOLD. Tags: xml.attribute=true
         self.type: Optional[EEnum] = None
 
-    def getValue(self) -> String:
+    def getValue(self) -> Optional[String]:
         """
         Gets the text content of the emphasized text.
 
