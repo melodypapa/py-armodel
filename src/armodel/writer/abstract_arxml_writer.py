@@ -63,6 +63,7 @@ class AbstractARXMLWriter(ABC):
         self.options["warning"] = False
         self.options["unescape_entities"] = False
         self.options["validate"] = True
+        self.release: Optional[str] = None
         self.logger = logging.getLogger()
 
         self._processOptions(options=options)

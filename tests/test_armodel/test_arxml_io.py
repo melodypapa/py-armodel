@@ -43,6 +43,17 @@ def test_factory_selects_by_release_with_base_fallback():
     assert type(ARXMLParserFactory.create(None)) is ARXMLParser
 
 
+def test_factory_records_the_release_on_the_instance():
+    assert ARXMLParserFactory.create("4.3.1").release == "4.3.1"
+    assert ARXMLParserFactory.create(None).release is None
+    assert ARXMLWriterFactory.create("R23-11").release == "R23-11"
+    assert ARXMLWriterFactory.create(None).release is None
+    document = AUTOSAR.getInstance()
+    document.clear()
+    document.setARRelease("R23-11")
+    assert ARXMLWriterFactory.create_for_document(document).release == "R23-11"
+
+
 def test_factory_warns_when_a_declared_release_has_no_dedicated_class(caplog):
     with caplog.at_level(logging.WARNING, logger="armodel.arxml_io"):
         assert type(ARXMLParserFactory.create("4.2.2")) is ARXMLParser

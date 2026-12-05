@@ -50,7 +50,9 @@ class ARXMLParserFactory(object):
         parser_class = _PARSERS.get(release or "", ARXMLParser)
         if release is not None and parser_class is ARXMLParser:
             logger.warning("No dedicated ARXML parser for release <%s>; using the base parser (%s behaviour)" % (release, DEFAULT_RELEASE))
-        return parser_class(options)
+        parser = parser_class(options)
+        parser.release = release
+        return parser
 
     @classmethod
     def create_from_file(cls, filename: str, options: Optional[Dict] = None) -> ARXMLParser:
@@ -65,7 +67,9 @@ class ARXMLWriterFactory(object):
         writer_class = _WRITERS.get(release or "", ARXMLWriter)
         if release is not None and writer_class is ARXMLWriter:
             logger.warning("No dedicated ARXML writer for release <%s>; using the base writer (%s behaviour)" % (release, DEFAULT_RELEASE))
-        return writer_class(options)
+        writer = writer_class(options)
+        writer.release = release
+        return writer
 
     @classmethod
     def create_for_document(cls, document: AUTOSAR, options: Optional[Dict] = None) -> ARXMLWriter:
