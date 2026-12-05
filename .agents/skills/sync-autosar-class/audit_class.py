@@ -69,6 +69,12 @@ eyeball these — see Rule 0024 / 0025 in rules.md):
            displaced marker (after `# Columns:`, after the rows, or above the
            citation) is how independent stamping passes drift apart.
 
+  VERSION  a class whose XSD group sequence differs between R4.3.1 and R23-11
+           must have the matching release-specific parser/writer override
+           (Rule 0030): the writer override must be present and emit only tags
+           in that release's group; a release-only modeled member the base
+           reader cannot read requires a parser override.
+
 Exit code 0 when no FAIL, 1 otherwise. INFO/WARN never fail the run.
 """
 
@@ -79,9 +85,10 @@ import ast
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from functools import lru_cache
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence, Set, Tuple
+from typing import Callable, Dict, List, Optional, Sequence, Set, Tuple
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 MODELS_DIR = Path("src/armodel/models")
@@ -92,6 +99,19 @@ WRITER = Path("src/armodel/writer/arxml_writer.py")
 # otherwise an `ARObject` subclass looks like it has no inherited level to call.
 ABSTRACT_PARSER = Path("src/armodel/parser/abstract_arxml_parser.py")
 ABSTRACT_WRITER = Path("src/armodel/writer/abstract_arxml_writer.py")
+VERSION_XSDS = {
+    "R4.3.1": Path("autosar/R4.3.1/xsd/AUTOSAR_00044.xsd"),
+    "R23-11": Path("autosar/R23-11/xsd/AUTOSAR_00052.xsd"),
+}
+VERSION_WRITERS = {
+    "R4.3.1": Path("src/armodel/writer/arxml_writer_r4_3_1.py"),
+    "R23-11": Path("src/armodel/writer/arxml_writer_r23_11.py"),
+}
+VERSION_PARSERS = {
+    "R4.3.1": Path("src/armodel/parser/arxml_parser_r4_3_1.py"),
+    "R23-11": Path("src/armodel/parser/arxml_parser_r23_11.py"),
+}
+XSD_NS = "{http://www.w3.org/2001/XMLSchema}"
 
 ROW_RE = re.compile(r"^#\s*\[([ x—])\]\s+(\S+)\s+\[([ x—])\]\s*impl\s+\[([ x—])\]\s*docstring\s+\[([ x—])\]\s*test\s+\[([ x—])\]\s*reader\s+\[([ x—])\]\s*writer\s+(\S+)\s*$")
 ANY_ROW_RE = re.compile(r"^#\s*\[[ x—]\]\s+(\S+)\s+\[([ x—])\]\s*impl\s+\[([ x—])\]\s*docstring\s+\[([ x—])\]\s*test\b")
@@ -1116,8 +1136,7 @@ def _writer_lines() -> Tuple[str, ...]:
     return tuple(read(WRITER).splitlines())
 
 
-def _writer_method_body(name: str) -> List[str]:
-    lines = _writer_lines()
+def _method_body_in(lines: Sequence[str], name: str) -> List[str]:
     for i, line in enumerate(lines):
         if re.match(r"\s*def %s\(" % re.escape(name), line):
             indent = len(line) - len(line.lstrip())
@@ -1130,6 +1149,10 @@ def _writer_method_body(name: str) -> List[str]:
                 j += 1
             return list(lines[i:j])
     return []
+
+
+def _writer_method_body(name: str) -> List[str]:
+    return _method_body_in(_writer_lines(), name)
 
 
 def _xsd_group_sequence(cls: str) -> List[str]:
@@ -1163,7 +1186,7 @@ def _class_element_var(body: List[str]) -> Optional[str]:
     return None
 
 
-def _emitted_tags(method: str, cls: str, depth: int = 0, seen: Optional[Set[str]] = None, container: Optional[str] = None) -> List[str]:
+def _emitted_tags(method: str, cls: str, depth: int = 0, seen: Optional[Set[str]] = None, container: Optional[str] = None, lookup: Optional[Callable[[str], List[str]]] = None) -> List[str]:
     """Literal XML tag names emitted directly on the class element, in source order.
 
     Tags emitted inside nested wrappers (a parent variable other than the class
@@ -1175,7 +1198,7 @@ def _emitted_tags(method: str, cls: str, depth: int = 0, seen: Optional[Set[str]
     if method in seen or depth > 2:
         return []
     seen.add(method)
-    body = _writer_method_body(method)
+    body = (lookup or _writer_method_body)(method)
     if not body:
         return []
     if container is None:
@@ -1204,7 +1227,7 @@ def _emitted_tags(method: str, cls: str, depth: int = 0, seen: Optional[Set[str]
         m = re.search(r"self\.(\w+)\(\s*(\w+)", line)
         if m and (m.group(1).startswith("write" + cls) or m.group(1).startswith("set" + cls)):
             if container is None or m.group(2) == container:
-                out.extend(_emitted_tags(m.group(1), cls, depth + 1, seen))
+                out.extend(_emitted_tags(m.group(1), cls, depth + 1, seen, lookup=lookup))
     return out
 
 
@@ -1237,6 +1260,144 @@ def check_write_order(rep: Report, cls: str, enum: bool) -> None:
             )
         return
     rep.info("WRITE-ORDER", "fewer than 2 schema elements emitted by %s — order verified by 9b eye check" % "/".join(entries))
+
+
+def _version_group_sequence(release: str, cls: str) -> List[str]:
+    upper = re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "-", cls).upper()
+    return list(_version_groups(release).get(upper, ()))
+
+
+@lru_cache(maxsize=None)
+def _version_groups(release: str) -> Dict[str, Tuple[str, ...]]:
+    path = _REPO_ROOT / VERSION_XSDS[release]
+    if not path.exists():
+        return {}
+    try:
+        root = ET.parse(str(path)).getroot()
+    except ET.ParseError:
+        return {}
+    groups: Dict[str, Tuple[str, ...]] = {}
+    for group in root.iter(XSD_NS + "group"):
+        seq = group.find(XSD_NS + "sequence")
+        names: List[str] = []
+        if seq is not None:
+            for element in seq.findall(XSD_NS + "element"):
+                if any('atp.Status="removed"' in (appinfo.text or "") for appinfo in element.findall(XSD_NS + "annotation/" + XSD_NS + "appinfo")):
+                    continue
+                if element.get("name"):
+                    names.append(element.get("name") or "")
+        groups[group.get("name") or ""] = tuple(names)
+    return groups
+
+
+@lru_cache(maxsize=None)
+def _version_lines(path: Path) -> Tuple[str, ...]:
+    return tuple(read(_REPO_ROOT / path).splitlines())
+
+
+def _base_writer_tags(cls: str) -> List[str]:
+    tags = _emitted_tags("write" + cls, cls)
+    return tags or _emitted_tags("set" + cls, cls)
+
+
+def _reader_entry_names(cls: str) -> List[str]:
+    lines = tuple(read(PARSER).splitlines())
+    names = [name for name in ("read" + cls, "get" + cls) if _method_body_in(lines, name)]
+    if names:
+        return names
+    ctor = re.compile(r"\b%s\(" % re.escape(cls))
+    for line in lines:
+        sig = re.match(r"\s*def (\w+)\(([^)]*)\)", line)
+        if sig and re.search(r"\b%s\b" % re.escape(cls), sig.group(2)):
+            names.append(sig.group(1))
+    for i, line in enumerate(lines):
+        if not ctor.search(line) or re.match(r"\s*def \w+\(", line):
+            continue
+        j = i
+        while j >= 0 and not re.match(r"\s*def (\w+)\(", lines[j]):
+            j -= 1
+        if j >= 0:
+            names.append(re.match(r"\s*def (\w+)\(", lines[j]).group(1))
+    return list(dict.fromkeys(names))
+
+
+def _base_reader_tags(cls: str) -> Set[str]:
+    lines = tuple(read(PARSER).splitlines())
+    entries = _reader_entry_names(cls)
+    tags: Set[str] = set()
+    seen: Set[str] = set()
+
+    def scan(method: str, depth: int) -> None:
+        if method in seen or depth > 2:
+            return
+        seen.add(method)
+        body = "\n".join(_method_body_in(lines, method))
+        tags.update(re.findall(r'"([A-Z][A-Z0-9-]{2,})(?:[/"]|$)', body))
+        for name in re.findall(r"self\.(\w+)\(", body):
+            scan(name, depth + 1)
+
+    for entry in entries:
+        scan(entry, 0)
+    return tags
+
+
+def _version_writer_tags(release: str, cls: str) -> Optional[List[str]]:
+    lines = _version_lines(VERSION_WRITERS[release])
+    for entry in ("write" + cls, "set" + cls):
+        if _method_body_in(lines, entry):
+            return _emitted_tags(entry, cls, lookup=lambda name: _method_body_in(lines, name))
+    return None
+
+
+def _reader_entry_name(cls: str) -> str:
+    names = _reader_entry_names(cls)
+    return names[0] if names else "read" + cls
+
+
+def _version_parser_present(release: str, cls: str) -> bool:
+    lines = _version_lines(VERSION_PARSERS[release])
+    return any(_method_body_in(lines, name) for name in ("read" + cls, "get" + cls))
+
+
+def check_version_override(rep: Report, cls: str, enum: bool) -> None:
+    """Rule 0030: a class whose XSD group differs between releases must have a
+    release-specific parser/writer override (the model is the union of releases)."""
+    if enum:
+        rep.info("VERSION", "enum — no version-specific parser/writer override required")
+        return
+    seq_431 = _version_group_sequence("R4.3.1", cls)
+    seq_2311 = _version_group_sequence("R23-11", cls)
+    if not seq_431 or not seq_2311:
+        missing = "R4.3.1" if not seq_431 else "R23-11"
+        rep.info("VERSION", "XSD group absent from %s — single-release class, override not required" % missing)
+        return
+    if seq_431 == seq_2311:
+        rep.ok("VERSION", "XSD group sequence identical in R4.3.1 and R23-11 — no version override required")
+        return
+    allowed = set(seq_431) | set(seq_2311)
+    base_writer = [tag for tag in _base_writer_tags(cls) if tag in allowed]
+    base_reader = _base_reader_tags(cls)
+    failures = 0
+    for release, group, other in (("R4.3.1", seq_431, seq_2311), ("R23-11", seq_2311, seq_431)):
+        invalid = sorted(set(base_writer) - set(group))
+        tags = _version_writer_tags(release, cls)
+        if tags is None:
+            if invalid:
+                rep.fail("VERSION", "%s must override write%s in the %s writer: the base writer emits %s, absent from the %s XSD group" % (cls, cls, release, ", ".join(invalid[:4]), release))
+                failures += 1
+        else:
+            bad = sorted((set(tags) & allowed) - set(group))
+            if bad:
+                rep.fail("VERSION", "%s: %s writer override emits tag(s) absent from the %s XSD group: %s" % (cls, release, release, ", ".join(bad[:4])))
+                failures += 1
+        unread = sorted((set(group) - set(other)) & set(base_writer) - base_reader)
+        if unread:
+            if not _version_parser_present(release, cls):
+                entry = _reader_entry_name(cls)
+                rep.fail("VERSION", "%s must override %s in the %s parser: the base reader does not read %s-only member(s) %s" % (cls, entry, release, release, ", ".join(unread[:4])))
+                failures += 1
+    if not failures:
+        rep.ok("VERSION", "version-specific overrides present and schema-valid for the differing groups")
 
 
 @lru_cache(maxsize=None)
@@ -1744,6 +1905,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_doc_tail(rep, node, lines, start, end)
     check_base(rep, cls, node, enum)
     check_write_order(rep, cls, enum)
+    check_version_override(rep, cls, enum)
     check_members(rep, cls, node, enum)
     check_tref(rep, node, text)
     check_pattern(rep, node)

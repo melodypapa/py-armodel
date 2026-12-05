@@ -4051,3 +4051,25 @@ class TestNewServiceNeedsSwcRoundTrip:
         needs_2 = self._round_trip(IdsMgrNeeds(None, "IdsSwcNeeds"))
         assert isinstance(needs_2, IdsMgrNeeds)
         assert needs_2.getShortName() == "IdsSwcNeeds"
+
+
+def test_union_model_has_r4_3_1_and_r23_11_members():
+    assert hasattr(DiagnosticEventNeeds, "getConsiderPtoStatus")
+    assert hasattr(DiagnosticEventNeeds, "getDtcKind")
+    assert hasattr(DiagnosticEventNeeds, "getPrestoredFreezeframeStoredInNvm")
+    assert hasattr(DiagnosticEventNeeds, "getUsesMonitorData")
+
+
+def test_r4_3_1_members_keep_none_as_no_op():
+    parent = AUTOSAR.getInstance().createARPackage("Pkg")
+    needs = DiagnosticEventNeeds(parent, "Needs")
+    assert needs.getConsiderPtoStatus() is None
+    needs.setConsiderPtoStatus(Boolean().setValue(True))
+    assert needs.getConsiderPtoStatus().getValue() is True
+    needs.setConsiderPtoStatus(None)
+    assert needs.getConsiderPtoStatus().getValue() is True
+
+    needs.setDtcKind(DtcKindEnum().setValue(DtcKindEnum.EMISSION_RELATED_DTC))
+    assert needs.getDtcKind().getValue() == DtcKindEnum.EMISSION_RELATED_DTC
+    needs.setDtcKind(None)
+    assert needs.getDtcKind().getValue() == DtcKindEnum.EMISSION_RELATED_DTC
