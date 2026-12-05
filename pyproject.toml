@@ -124,4 +124,4 @@ python-version = "3.8"
 replace-imports-with-any = ["lxml.**"]
 
 [tool.ty.rules]
-redundant-cast = "ignore"
+redundant-cast = "warn"

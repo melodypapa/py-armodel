@@ -4112,7 +4112,7 @@ class ARXMLParser(AbstractARXMLParser):
             if tag_name == "BSW-MGR-NEEDS":
                 short_name = self.getShortName(child_element)
                 needs: ARObject = BswMgrNeeds(dependency, short_name)
-                self.readBswMgrNeeds(child_element, cast(BswMgrNeeds, needs))
+                self.readBswMgrNeeds(child_element, needs)
             elif tag_name == "CRYPTO-KEY-MANAGEMENT-NEEDS":
                 short_name = self.getShortName(child_element)
                 needs = CryptoKeyManagementNeeds(dependency, short_name)
@@ -4735,7 +4735,7 @@ class ARXMLParser(AbstractARXMLParser):
             tag_name = self.getTagName(child_element)
             if tag_name == "DEVELOPMENT-ERROR":
                 failure: ARObject = needs.createDevelopmentError(self.getShortName(child_element))
-                self.readDevelopmentError(child_element, cast(DevelopmentError, failure))
+                self.readDevelopmentError(child_element, failure)
             elif tag_name == "RUNTIME-ERROR":
                 failure = needs.createRuntimeError(self.getShortName(child_element))
                 self.readRuntimeError(child_element, failure)
@@ -4750,7 +4750,7 @@ class ARXMLParser(AbstractARXMLParser):
             tag_name = self.getTagName(child_element)
             if tag_name == "BSW-MGR-NEEDS":
                 needs: ARObject = parent.createBswMgrNeeds(self.getShortName(child_element))
-                self.readBswMgrNeeds(child_element, cast(BswMgrNeeds, needs))
+                self.readBswMgrNeeds(child_element, needs)
             elif tag_name == "NV-BLOCK-NEEDS":
                 needs = parent.createNvBlockNeeds(self.getShortName(child_element))
                 self.readNvBlockNeeds(child_element, needs)
@@ -5117,7 +5117,7 @@ class ARXMLParser(AbstractARXMLParser):
             short_name = self.getShortName(child_element)
             if tag_name == "TD-EVENT-VFB-REFERENCE":
                 event: ARObject = TDEventVfbReference(extension, short_name)
-                self.readTDEventVfbReference(child_element, cast(TDEventVfbReference, event))
+                self.readTDEventVfbReference(child_element, event)
             elif tag_name == "TD-EVENT-VFB":
                 event = TDEventVfb(extension, short_name)
                 self.readTDEventVfb(child_element, event)
@@ -5967,7 +5967,7 @@ class ARXMLParser(AbstractARXMLParser):
             tag_name = self.getTagName(child_element)
             if tag_name == "BSW-MODE-SWITCH-EVENT":
                 event: ARObject = behavior.createBswModeSwitchEvent(self.getShortName(child_element))
-                self.readBswModeSwitchEvent(child_element, cast(BswModeSwitchEvent, event))
+                self.readBswModeSwitchEvent(child_element, event)
             elif tag_name == "BSW-MODE-MANAGER-ERROR-EVENT":
                 self.readBswModeManagerErrorEvent(child_element, behavior.createBswModeManagerErrorEvent(self.getShortName(child_element)))
             elif tag_name == "BSW-MODE-SWITCHED-ACK-EVENT":
@@ -6919,7 +6919,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readMcDataAccessDetails(self, element: ET.Element, details: McDataAccessDetails):
         for child_element in self.findall(element, "RTE-EVENT-IREFS/RTE-EVENT-IREF"):
             iref: ARObject = RteEventInEcuInstanceRef()
-            self.readRteEventInEcuInstanceRef(child_element, cast(RteEventInEcuInstanceRef, iref))
+            self.readRteEventInEcuInstanceRef(child_element, iref)
             details.addRteEventIRef(cast(Optional[RteEventInEcuInstanceRef], iref))
         for child_element in self.findall(element, "VARIABLE-ACCESS-IREFS/VARIABLE-ACCESS-IREF"):
             iref = VariableAccessInEcuInstanceRef()
@@ -9396,7 +9396,7 @@ class ARXMLParser(AbstractARXMLParser):
             tag_name = self.getTagName(child_element)
             if tag_name == "END-TO-END-TRANSFORMATION-COM-SPEC-PROPS":
                 props: ARObject = EndToEndTransformationComSpecProps()
-                self.readEndToEndTransformationComSpecProps(child_element, cast(EndToEndTransformationComSpecProps, props))
+                self.readEndToEndTransformationComSpecProps(child_element, props)
                 com_spec.addTransformationComSpecProps(props)
             elif tag_name == "USER-DEFINED-TRANSFORMATION-COM-SPEC-PROPS":
                 props = UserDefinedTransformationComSpecProps()
@@ -14067,7 +14067,7 @@ class ARXMLParser(AbstractARXMLParser):
             com_control_class.addAllPhysicalChannel(ref)
         for child_element in self.findall(element, "SPECIFIC-CHANNELS/DIAGNOSTIC-COM-CONTROL-SPECIFIC-CHANNEL"):
             channel: ARObject = DiagnosticComControlSpecificChannel()
-            self.readDiagnosticComControlSpecificChannel(child_element, cast(DiagnosticComControlSpecificChannel, channel))
+            self.readDiagnosticComControlSpecificChannel(child_element, channel)
             com_control_class.addSpecificChannel(cast(Optional[DiagnosticComControlSpecificChannel], channel))
         for child_element in self.findall(element, "SUB-NODE-CHANNELS/DIAGNOSTIC-COM-CONTROL-SUB-NODE-CHANNEL"):
             channel = DiagnosticComControlSubNodeChannel()
@@ -14266,7 +14266,7 @@ class ARXMLParser(AbstractARXMLParser):
                 tag_name = self.getTagName(child_element)
                 if tag_name == "DIAGNOSTIC-ENV-CONDITION-FORMULA":
                     part: ARObject = DiagnosticEnvConditionFormula()
-                    self.readDiagnosticEnvConditionFormula(child_element, cast(DiagnosticEnvConditionFormula, part))
+                    self.readDiagnosticEnvConditionFormula(child_element, part)
                     formula.addPart(cast(Optional[DiagnosticEnvConditionFormulaPart], part))
                 elif tag_name == "DIAGNOSTIC-ENV-DATA-CONDITION":
                     part = DiagnosticEnvDataCondition()
@@ -14303,7 +14303,7 @@ class ARXMLParser(AbstractARXMLParser):
                     short_name_element = self.find(child_element, "SHORT-NAME")
                     short_name = short_name_element.text if short_name_element is not None else "DIAGNOSTIC-ENV-SWC-MODE-ELEMENT"
                     mode_element: ARObject = DiagnosticEnvSwcModeElement(condition, cast(str, short_name))
-                    self.readDiagnosticEnvSwcModeElement(child_element, cast(DiagnosticEnvSwcModeElement, mode_element))
+                    self.readDiagnosticEnvSwcModeElement(child_element, mode_element)
                     condition.addModeElement(cast(Optional[DiagnosticEnvModeElement], mode_element))
                 elif tag_name == "DIAGNOSTIC-ENV-BSW-MODE-ELEMENT":
                     short_name_element = self.find(child_element, "SHORT-NAME")
@@ -15161,7 +15161,7 @@ class ARXMLParser(AbstractARXMLParser):
             tag_name = self.getTagName(child_element)
             if tag_name == "CAN-NM-NODE":
                 nm_node: ARObject = cluster.createCanNmNode(self.getShortName(child_element))
-                self.readCanNmNode(child_element, cast(CanNmNode, nm_node))
+                self.readCanNmNode(child_element, nm_node)
             elif tag_name == "UDP-NM-NODE":
                 self.readUdpNmNode(child_element, cluster.createUdpNmNode(self.getShortName(child_element)))
             elif tag_name == "FLEXRAY-NM-NODE":
@@ -16467,7 +16467,7 @@ class ARXMLParser(AbstractARXMLParser):
             tag_name = self.getTagName(child_element)
             if tag_name == "ECUC-PARAM-CONF-CONTAINER-DEF":
                 container_def: ARObject = policy.createEcucParamConfContainerDef(self.getShortName(child_element))
-                self.readEcucParamConfContainerDef(child_element, cast(EcucParamConfContainerDef, container_def))
+                self.readEcucParamConfContainerDef(child_element, container_def)
             elif tag_name == "ECUC-CHOICE-CONTAINER-DEF":
                 container_def = policy.createEcucChoiceContainerDef(self.getShortName(child_element))
                 self.readEcucChoiceContainerDef(child_element, container_def)
@@ -16479,7 +16479,7 @@ class ARXMLParser(AbstractARXMLParser):
             tag_name = self.getTagName(child_element)
             if tag_name == "ECUC-BOOLEAN-PARAM-DEF":
                 param_def: ARObject = policy.createEcucBooleanParamDef(self.getShortName(child_element))
-                self.readEcucBooleanParamDef(child_element, cast(EcucBooleanParamDef, param_def))
+                self.readEcucBooleanParamDef(child_element, param_def)
             elif tag_name == "ECUC-ADD-INFO-PARAM-DEF":
                 param_def = policy.createEcucAddInfoParamDef(self.getShortName(child_element))
                 self.readEcucAddInfoParamDef(child_element, param_def)
@@ -16512,7 +16512,7 @@ class ARXMLParser(AbstractARXMLParser):
             tag_name = self.getTagName(child_element)
             if tag_name == "ECUC-SYMBOLIC-NAME-REFERENCE-DEF":
                 ref_def: ARObject = policy.createEcucSymbolicNameReferenceDef(self.getShortName(child_element))
-                self.readEcucSymbolicNameReferenceDef(child_element, cast(EcucSymbolicNameReferenceDef, ref_def))
+                self.readEcucSymbolicNameReferenceDef(child_element, ref_def)
             elif tag_name == "ECUC-REFERENCE-DEF":
                 ref_def = policy.createEcucReferenceDef(self.getShortName(child_element))
                 self.readEcucReferenceDef(child_element, ref_def)
@@ -16953,7 +16953,7 @@ class ARXMLParser(AbstractARXMLParser):
                 short_name = self.getShortName(child_element)
                 if tag_name == "SDG-AGGREGATION-WITH-VARIATION":
                     attribute: ARObject = SdgAggregationWithVariation(sdg_class, short_name)
-                    self.readSdgAggregationWithVariation(child_element, cast(SdgAggregationWithVariation, attribute))
+                    self.readSdgAggregationWithVariation(child_element, attribute)
                 elif tag_name == "SDG-FOREIGN-REFERENCE-WITH-VARIATION":
                     attribute = SdgForeignReferenceWithVariation(sdg_class, short_name)
                     self.readSdgForeignReferenceWithVariation(child_element, attribute)
@@ -18788,7 +18788,7 @@ class ARXMLParser(AbstractARXMLParser):
             tag_name = self.getTagName(child_element)
             if tag_name == "END-TO-END-TRANSFORMATION-I-SIGNAL-PROPS":
                 props: ARObject = EndToEndTransformationISignalProps()
-                self.readEndToEndTransformationISignalProps(child_element, cast(EndToEndTransformationISignalProps, props))
+                self.readEndToEndTransformationISignalProps(child_element, props)
                 signal.addTransformationISignalProps(cast(Optional[TransformationISignalProps], props))
             elif tag_name == "SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS":
                 props = SOMEIPTransformationISignalProps()
@@ -18897,7 +18897,7 @@ class ARXMLParser(AbstractARXMLParser):
             tag_name = self.getTagName(child_element)
             if tag_name == "BOOLEAN-VALUE":
                 value: ARObject = BooleanValue()
-                self.readBooleanValue(child_element, cast(BooleanValue, value))
+                self.readBooleanValue(child_element, value)
                 container.addParameterValue(cast(ParameterValue, value))
             elif tag_name == "ENUMERATION-VALUE":
                 value = EnumerationValue()
@@ -18986,7 +18986,7 @@ class ARXMLParser(AbstractARXMLParser):
             tag_name = self.getTagName(child_element)
             if tag_name == "ECUC-TEXTUAL-PARAM-VALUE":
                 param_value: ARObject = EcucTextualParamValue()
-                self.readEcucTextualParamValue(child_element, cast(EcucTextualParamValue, param_value))
+                self.readEcucTextualParamValue(child_element, param_value)
                 container_value.addParameterValue(cast(EcucParameterValue, param_value))
             elif tag_name == "ECUC-NUMERICAL-PARAM-VALUE":
                 param_value = EcucNumericalParamValue()
@@ -19039,7 +19039,7 @@ class ARXMLParser(AbstractARXMLParser):
             tag_name = self.getTagName(child_element)
             if tag_name == "ECUC-REFERENCE-VALUE":
                 value: ARObject = EcucReferenceValue()
-                self.readEcucReferenceValue(child_element, cast(EcucReferenceValue, value))
+                self.readEcucReferenceValue(child_element, value)
                 container_value.addReferenceValue(cast(EcucAbstractReferenceValue, value))
             elif tag_name == "ECUC-INSTANCE-REFERENCE-VALUE":
                 value = EcucInstanceReferenceValue()
@@ -19237,7 +19237,7 @@ class ARXMLParser(AbstractARXMLParser):
             tag_name = self.getTagName(child_element)
             if tag_name == "END-TO-END-TRANSFORMATION-I-SIGNAL-PROPS":
                 props: ARObject = EndToEndTransformationISignalProps()
-                self.readEndToEndTransformationISignalProps(child_element, cast(EndToEndTransformationISignalProps, props))
+                self.readEndToEndTransformationISignalProps(child_element, props)
                 group.addTransformationISignalProps(cast(TransformationISignalProps, props))
             elif tag_name == "SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS":
                 props = SOMEIPTransformationISignalProps()
@@ -19642,7 +19642,7 @@ class ARXMLParser(AbstractARXMLParser):
             tag_name = self.getTagName(type_mapping_element)
             if tag_name == "SENDER-REC-ARRAY-TYPE-MAPPING":
                 type_mapping: ARObject = SenderRecArrayTypeMapping()
-                self.readSenderRecArrayTypeMapping(type_mapping_element, cast(SenderRecArrayTypeMapping, type_mapping))
+                self.readSenderRecArrayTypeMapping(type_mapping_element, type_mapping)
                 mapping.setTypeMapping(cast(Optional[SenderRecCompositeTypeMapping], type_mapping))
             elif tag_name == "SENDER-REC-RECORD-TYPE-MAPPING":
                 type_mapping = SenderRecRecordTypeMapping()
@@ -19686,7 +19686,7 @@ class ARXMLParser(AbstractARXMLParser):
                 tag_name = self.getTagName(type_mapping_element)
                 if tag_name == "SENDER-REC-ARRAY-TYPE-MAPPING":
                     type_mapping: ARObject = SenderRecArrayTypeMapping()
-                    self.readSenderRecArrayTypeMapping(type_mapping_element, cast(SenderRecArrayTypeMapping, type_mapping))
+                    self.readSenderRecArrayTypeMapping(type_mapping_element, type_mapping)
                     mapping.setComplexTypeMapping(cast(Optional[SenderRecCompositeTypeMapping], type_mapping))
                 elif tag_name == "SENDER-REC-RECORD-TYPE-MAPPING":
                     type_mapping = SenderRecRecordTypeMapping()
@@ -19718,7 +19718,7 @@ class ARXMLParser(AbstractARXMLParser):
                 tag_name = self.getTagName(type_mapping_element)
                 if tag_name == "SENDER-REC-ARRAY-TYPE-MAPPING":
                     type_mapping: ARObject = SenderRecArrayTypeMapping()
-                    self.readSenderRecArrayTypeMapping(type_mapping_element, cast(SenderRecArrayTypeMapping, type_mapping))
+                    self.readSenderRecArrayTypeMapping(type_mapping_element, type_mapping)
                     mapping.setComplexTypeMapping(cast(Optional[SenderRecCompositeTypeMapping], type_mapping))
                 elif tag_name == "SENDER-REC-RECORD-TYPE-MAPPING":
                     type_mapping = SenderRecRecordTypeMapping()
@@ -19770,7 +19770,7 @@ class ARXMLParser(AbstractARXMLParser):
             tag_name = self.getTagName(child_element)
             if tag_name == "SENDER-REC-RECORD-TYPE-MAPPING":
                 type_mapping: ARObject = SenderRecRecordTypeMapping()
-                self.readSenderRecRecordTypeMapping(child_element, cast(SenderRecRecordTypeMapping, type_mapping))
+                self.readSenderRecRecordTypeMapping(child_element, type_mapping)
                 mapping.setTypeMapping(cast(Optional[SenderRecCompositeTypeMapping], type_mapping))
             elif tag_name == "SENDER-REC-ARRAY-TYPE-MAPPING":
                 type_mapping = SenderRecArrayTypeMapping()
@@ -22224,7 +22224,7 @@ class ARXMLParser(AbstractARXMLParser):
             ipv4_rule = self.find(child, "IPV-4-RULE")
             if ipv4_rule is not None:
                 rule_obj: ARObject = Ipv4Rule()
-                self.readIpv4Rule(ipv4_rule, cast(Ipv4Rule, rule_obj))
+                self.readIpv4Rule(ipv4_rule, rule_obj)
                 rule.setNetworkLayerRule(cast(Optional[NetworkLayerRule], rule_obj))
             elif self.find(child, "IPV-6-RULE") is not None:
                 rule_obj = Ipv6Rule()
@@ -22275,7 +22275,7 @@ class ARXMLParser(AbstractARXMLParser):
                 tag_name = self.getTagName(map_element)
                 if tag_name == "BLUEPRINT-MAPPING":
                     blueprint_map: ARObject = BlueprintMapping()
-                    self.readBlueprintMapping(map_element, cast(BlueprintMapping, blueprint_map))
+                    self.readBlueprintMapping(map_element, blueprint_map)
                     blueprint_mapping_set.addBlueprintMap(cast(Optional[AtpBlueprintMapping], blueprint_map))
                 elif tag_name == "PORT-INTERFACE-BLUEPRINT-MAPPING":
                     blueprint_map = PortInterfaceBlueprintMapping()
