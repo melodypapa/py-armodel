@@ -1875,12 +1875,8 @@ class TestDiagnosticDebounceAlgorithmProps:
     def _make_obj(self) -> DiagnosticDebounceAlgorithmProps:
         return DiagnosticDebounceAlgorithmProps(AUTOSAR.getInstance(), "DebounceProps1")
 
-    def _make_behavior(self, value: str = "freeze") -> DiagnosticDebounceBehaviorEnum:
-        # DiagnosticDebounceBehaviorEnum is a stub until its Table 4.192 sync lands
-        # in this batch — construct around the not-yet-synced __init__.
-        behavior = DiagnosticDebounceBehaviorEnum.__new__(DiagnosticDebounceBehaviorEnum)
-        behavior.setValue(value)
-        return behavior
+    def _make_behavior(self, value: str = "FREEZE") -> DiagnosticDebounceBehaviorEnum:
+        return DiagnosticDebounceBehaviorEnum().setValue(value)
 
     def test_subclass_chain(self):
         """
@@ -1952,7 +1948,7 @@ class TestDiagnosticDebounceAlgorithmProps:
         """
         obj = self._make_obj()
 
-        value = self._make_behavior("freeze")
+        value = self._make_behavior()
         result = obj.setDebounceBehavior(value)
         assert result is obj  # method chaining
         assert obj.getDebounceBehavior() is value

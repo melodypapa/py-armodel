@@ -73,7 +73,7 @@ class TestInfrastructureServicesRoundTrip:
         services = InfrastructureServices()
         entity = DoIpEntity()
         role = DoIpEntityRoleEnum()
-        role.setValue("server")
+        role.setValue("GATEWAY")
         entity.setDoIpEntityRole(role)
         entity.setChecksum(String().setValue("1234"))
         entity.setTimestamp(DateTime().setValue("2024-01-01T00:00:00Z"))
@@ -88,7 +88,7 @@ class TestInfrastructureServicesRoundTrip:
         assert isinstance(parsed, InfrastructureServices)
         parsed_entity = parsed.getDoIpEntity()
         assert isinstance(parsed_entity, DoIpEntity)
-        assert parsed_entity.getDoIpEntityRole().getValue() == "server"
+        assert parsed_entity.getDoIpEntityRole().getValue() == "GATEWAY"
         assert parsed_entity.getChecksum().getValue() == "1234"
         assert parsed_entity.getTimestamp().getValue() == "2024-01-01T00:00:00Z"
         assert isinstance(parsed.getTimeSynchronization(), TimeSynchronization)

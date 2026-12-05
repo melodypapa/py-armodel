@@ -18,16 +18,16 @@ class CalprmAxisCategoryEnum(AREnum):
     # (no methods) — enum value form serialized on RuleBasedAxisCont.category, SwAxisCont.category (via RuleBasedAxisCont), SwCalprmAxis.category (R23-11)
 
     # COM_AXIS is equal to an STD_AXIS, the difference is, that a COM_AXIS is an shared axis, that means this axis can be used multiple times by different CURVEs, MAPs, CUBOIDs, CUBE_4s, and CUBE_5s. Tags: atp.EnumerationLiteralIndex=0 xml.name=COM_AXIS
-    COM_AXIS = "COM-AXIS"
+    COM_AXIS = "COM_AXIS"
 
     # FIX_AXIS means that the input axis is not stored. The axis is calculated using parameters and so on it is also not possible to modify the axis points. Tags: atp.EnumerationLiteralIndex=4 xml.name=FIX_AXIS
-    FIX_AXIS = "FIX-AXIS"
+    FIX_AXIS = "FIX_AXIS"
 
     # RES_AXIS is also an shared axis like COM_AXIS, the difference is that this kind of axis can be used for rescaling. Tags: atp.EnumerationLiteralIndex=6 xml.name=RES_AXIS
-    RES_AXIS = "RES-AXIS"
+    RES_AXIS = "RES_AXIS"
 
     # STD_AXIS means that input and output axis definition are stored within this CURVE, MAP, CUBOID, CUBE_4, and CUBE_5. There is no shared or calculated axis. Tags: atp.EnumerationLiteralIndex=8 xml.name=STD_AXIS
-    STD_AXIS = "STD-AXIS"
+    STD_AXIS = "STD_AXIS"
 
     def __init__(self):
         super().__init__([CalprmAxisCategoryEnum.COM_AXIS, CalprmAxisCategoryEnum.FIX_AXIS, CalprmAxisCategoryEnum.RES_AXIS, CalprmAxisCategoryEnum.STD_AXIS])
@@ -44,7 +44,7 @@ class SwCalprmAxisTypeProps(ARObject, ABC):
     # XML: element group SW-CALPRM-AXIS-TYPE-PROPS (AUTOSAR_00052.xsd L114844) inlined into SW-AXIS-GROUPED (L114493)
     # and SW-AXIS-INDIVIDUAL (L114607); MAX-GRADIENT then MONOTONY lead both concrete branches and are serialized
     # through the reusable readSwCalprmAxisTypeProps/writeSwCalprmAxisTypeProps helpers (Rule 0001.7); MONOTONY
-    # carries the UPPERCASE MONOTONY-ENUM--SIMPLE wire token via MONOTONY_XML_MAP
+    # carries the UPPERCASE MONOTONY-ENUM--SIMPLE wire token
     # [x] __init__        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getMaxGradient  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11  (xml.name=MAX-GRADIENT)
     # [x] setMaxGradient  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -110,7 +110,7 @@ class SwCalprmAxis(ARObject):
     # [x] setDisplayFormat            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getSwAxisIndex              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11  (xml.name=SW-AXIS-INDEX, xml.sequenceOffset=20)
     # [x] setSwAxisIndex              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSwCalibrationAccess      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11  (xml.name=SW-CALIBRATION-ACCESS, xml.sequenceOffset=90; UPPERCASE wire token via SW_CALIBRATION_ACCESS_XML_MAP)
+    # [x] getSwCalibrationAccess      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11  (xml.name=SW-CALIBRATION-ACCESS, xml.sequenceOffset=90; UPPERCASE wire token)
     # [x] setSwCalibrationAccess      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getSwCalprmAxisTypeProps    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11  (xml.name=SW-AXIS-GROUPED|SW-AXIS-INDIVIDUAL, xml.sequenceOffset=40; polymorphic choice)
     # [x] setSwCalprmAxisTypeProps    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11

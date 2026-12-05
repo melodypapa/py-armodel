@@ -321,7 +321,7 @@ class TestDocumentationBlockHandlers:
 
     def test_readDocumentationBlock_with_list(self, parser):
         element = _snip(
-            "<LIST TYPE='number'>" "<ITEM><P><L-1 L='en'>item1</L-1></P></ITEM>" "</LIST>",
+            "<LIST TYPE='NUMBER'>" "<ITEM><P><L-1 L='en'>item1</L-1></P></ITEM>" "</LIST>",
             root_tag="DOCUMENTATION-BLOCK",
         )
         block = DocumentationBlock()
@@ -500,14 +500,14 @@ class TestDocumentationBlockHandlers:
 
     def test_getListElements(self, parser):
         element = _snip(
-            "<LIST TYPE='number'>" "<ITEM><P><L-1 L='en'>item</L-1></P></ITEM>" "</LIST>",
+            "<LIST TYPE='NUMBER'>" "<ITEM><P><L-1 L='en'>item</L-1></P></ITEM>" "</LIST>",
         )
         lists = parser.getListElements(element, "LIST")
         assert len(lists) == 1
 
     def test_getListElements_paginateable_attributes(self, parser):
         element = _snip(
-            "<LIST TYPE='number' BREAK='BREAK' KEEP-WITH-PREVIOUS='KEEP'>" "<ITEM><P><L-1 L='en'>item</L-1></P></ITEM>" "</LIST>",
+            "<LIST TYPE='NUMBER' BREAK='BREAK' KEEP-WITH-PREVIOUS='KEEP'>" "<ITEM><P><L-1 L='en'>item</L-1></P></ITEM>" "</LIST>",
         )
         lists = parser.getListElements(element, "LIST")
         assert lists[0].getBreak().getValue() == "BREAK"
@@ -903,7 +903,7 @@ class TestSwDataDefPropsHandlers:
         assert set_obj is not None
         assert len(set_obj.getSwCalprmAxises()) == 2
         assert set_obj.getSwCalprmAxises()[0].getSwAxisIndex().getValue() == "0"
-        assert set_obj.getSwCalprmAxises()[1].getCategory().getValue() == "FIX-AXIS"
+        assert set_obj.getSwCalprmAxises()[1].getCategory().getValue() == "FIX_AXIS"
 
     def test_getSwCalprmAxisSet_empty(self, parser):
         element = _snip("<SW-CALPRM-AXIS-SET/>")

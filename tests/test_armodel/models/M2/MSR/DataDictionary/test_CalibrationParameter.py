@@ -33,35 +33,33 @@ class TestCalprmAxisCategoryEnum:
     def test_calprm_axis_category_enum_values(self):
         """CalprmAxisCategoryEnum shall expose the 4 spec literals in Table 5.48 order.
 
-        Member values are the camelCase mmt.qualifiedName literals; the UPPERCASE
-        XSD wire forms (CALPRM-AXIS-CATEGORY-ENUM--SIMPLE) live only in the
-        consumer-side CALPRM_AXIS_CATEGORY_XML_MAP and are not model values.
+        Member values are the UPPERCASE XSD wire forms
+        (CALPRM-AXIS-CATEGORY-ENUM--SIMPLE) so enum values serialize directly.
         """
-        assert CalprmAxisCategoryEnum.COM_AXIS == "COM-AXIS"
-        assert CalprmAxisCategoryEnum.FIX_AXIS == "FIX-AXIS"
-        assert CalprmAxisCategoryEnum.RES_AXIS == "RES-AXIS"
-        assert CalprmAxisCategoryEnum.STD_AXIS == "STD-AXIS"
-        assert CalprmAxisCategoryEnum().getEnumValues() == ["COM-AXIS", "FIX-AXIS", "RES-AXIS", "STD-AXIS"]
+        assert CalprmAxisCategoryEnum.COM_AXIS == "COM_AXIS"
+        assert CalprmAxisCategoryEnum.FIX_AXIS == "FIX_AXIS"
+        assert CalprmAxisCategoryEnum.RES_AXIS == "RES_AXIS"
+        assert CalprmAxisCategoryEnum.STD_AXIS == "STD_AXIS"
+        assert CalprmAxisCategoryEnum().getEnumValues() == ["COM_AXIS", "FIX_AXIS", "RES_AXIS", "STD_AXIS"]
 
     def test_calprm_axis_category_enum_has_spec_note(self):
         """The class docstring carries the Table 5.48 Note verbatim."""
         assert cleandoc(CalprmAxisCategoryEnum.__doc__) == "This enum specifies the possible values of the category property within SwCalprmAxis."
 
     def test_calprm_axis_category_enum_validate_enum_value(self):
-        """validateEnumValue accepts the model literal values and rejects non-wire forms.
+        """validateEnumValue accepts the model literal values and rejects removed forms.
 
         R23-11 AUTOSAR_00052.xsd CALPRM-AXIS-CATEGORY-ENUM--SIMPLE (L132080) additionally
         carries six atp.Status="removed" literals (COM-AXIS, CURVE-AXIS, CURVE_AXIS,
-        FIX-AXIS, RES-AXIS, STD-AXIS) which map to no member (Rule 0001.3); the UPPERCASE
-        wire forms (COM_AXIS, FIX_AXIS, RES_AXIS, STD_AXIS) live only in the
-        consumer-side CALPRM_AXIS_CATEGORY_XML_MAP and are not model values.
+        FIX-AXIS, RES-AXIS, STD-AXIS) which map to no member (Rule 0001.3); the member
+        values are the UPPERCASE active wire forms.
         """
         enum_obj = CalprmAxisCategoryEnum()
-        assert enum_obj.validateEnumValue("COM-AXIS") is True
-        assert enum_obj.validateEnumValue("FIX-AXIS") is True
-        assert enum_obj.validateEnumValue("RES-AXIS") is True
-        assert enum_obj.validateEnumValue("STD-AXIS") is True
-        assert enum_obj.validateEnumValue("COM_AXIS") is False
+        assert enum_obj.validateEnumValue("COM_AXIS") is True
+        assert enum_obj.validateEnumValue("FIX_AXIS") is True
+        assert enum_obj.validateEnumValue("RES_AXIS") is True
+        assert enum_obj.validateEnumValue("STD_AXIS") is True
+        assert enum_obj.validateEnumValue("COM-AXIS") is False
         assert enum_obj.validateEnumValue("comAxis") is False
         assert enum_obj.validateEnumValue("CURVE_AXIS") is False
         assert enum_obj.validateEnumValue("unknown") is False

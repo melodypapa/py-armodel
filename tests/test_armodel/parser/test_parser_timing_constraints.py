@@ -400,7 +400,7 @@ class TestReadExecutionOrderConstraint:
             f"<EXECUTION-ORDER-CONSTRAINT xmlns='{NS}'>"
             "<SHORT-NAME>Eoc1</SHORT-NAME>"
             "<BASE-COMPOSITION-REF DEST='COMPOSITION-SW-COMPONENT-TYPE'>/AUTOSAR/Composition</BASE-COMPOSITION-REF>"
-            "<EXECUTION-ORDER-CONSTRAINT-TYPE>HIERARCHICAL_EOC</EXECUTION-ORDER-CONSTRAINT-TYPE>"
+            "<EXECUTION-ORDER-CONSTRAINT-TYPE>HIERARCHICAL-EOC</EXECUTION-ORDER-CONSTRAINT-TYPE>"
             "<IGNORE-ORDER-ALLOWED>false</IGNORE-ORDER-ALLOWED>"
             "<IS-EVENT>true</IS-EVENT>"
             "<ORDERED-ELEMENTS>"
@@ -426,7 +426,7 @@ class TestReadExecutionOrderConstraint:
         assert constraint.getBaseCompositionRef().getValue() == "/AUTOSAR/Composition"
         assert constraint.getBaseCompositionRef().getDest() == "COMPOSITION-SW-COMPONENT-TYPE"
         assert constraint.getExecutionOrderConstraintType() is not None
-        assert constraint.getExecutionOrderConstraintType().getValue() == "HIERARCHICAL_EOC"
+        assert constraint.getExecutionOrderConstraintType().getValue() == "HIERARCHICAL-EOC"
         assert constraint.getIgnoreOrderAllowed().getText() == "false"
         assert constraint.getIsEvent().getText() == "true"
         elements = constraint.getOrderedElements()

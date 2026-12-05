@@ -13,7 +13,7 @@ class TestPrmsParser:
         parser = ARXMLParser()
         element = ET.fromstring(
             f"<CHAPTER-CONTENT {NS}>"
-            '<PRMS BREAK="break">'
+            '<PRMS BREAK="BREAK">'
             '<LABEL><L-4 L="EN">parameter table</L-4></LABEL>'
             "<PRM><SHORT-NAME>p1</SHORT-NAME>"
             '<PRM-CHAR><COND><P><L-1 L="EN">under condition</L-1></P></COND>'
@@ -29,7 +29,7 @@ class TestPrmsParser:
 
         prms = result.getPrms()
         assert prms is not None
-        assert prms.getBreak() is not None and prms.getBreak().getValue() == "break"
+        assert prms.getBreak() is not None and prms.getBreak().getValue() == "BREAK"
         assert prms.getLabel().getL4s()[0].getValue() == "parameter table"
         prms_list = prms.getPrms()
         assert len(prms_list) == 2

@@ -85,8 +85,8 @@ def _full_controller():
     controller = EthernetCommunicationController(MockParent(), "ECC1")
     controller.setCanXlConfigRef(_ref("/CanXL/AbstractCanCommController/CAN1"))
     port = controller.createCouplingPort("CP1")
-    port.setMacLayerType(_literal("ethernet"))
-    controller.setMacLayerType(_literal("ethernet"))
+    port.setMacLayerType(_literal("X-MII"))
+    controller.setMacLayerType(_literal("X-MII"))
     controller.setMacUnicastAddress(_mac("00:1B:44:11:3A:B7"))
     controller.setMaximumReceiveBufferLength(_int(1500))
     controller.setMaximumTransmitBufferLength(_int(1500))
@@ -104,7 +104,7 @@ class TestWriteEthernetCommunicationController:
         assert cond is not None
         assert cond.find("CAN-XL-CONFIG-REF").text == "/CanXL/AbstractCanCommController/CAN1"
         assert cond.find("COUPLING-PORTS/COUPLING-PORT/SHORT-NAME").text == "CP1"
-        assert cond.find("MAC-LAYER-TYPE").text == "ethernet"
+        assert cond.find("MAC-LAYER-TYPE").text == "X-MII"
         assert cond.find("MAC-UNICAST-ADDRESS").text == "00:1B:44:11:3A:B7"
         assert cond.find("MAXIMUM-RECEIVE-BUFFER-LENGTH").text == "1500"
         assert cond.find("MAXIMUM-TRANSMIT-BUFFER-LENGTH").text == "1500"
@@ -132,7 +132,7 @@ class TestEthernetCommunicationControllerRoundTrip:
         assert len(ports) == 1
         assert isinstance(ports[0], CouplingPort)
         assert ports[0].getShortName() == "CP1"
-        assert recovered.getMacLayerType().getValue() == "ethernet"
+        assert recovered.getMacLayerType().getValue() == "X-MII"
         assert isinstance(recovered.getMacUnicastAddress(), MacAddressString)
         assert recovered.getMacUnicastAddress().getValue() == "00:1B:44:11:3A:B7"
         assert recovered.getMaximumReceiveBufferLength().getValue() == 1500

@@ -80,13 +80,13 @@ def _new_port():
     port = CouplingPort(MockParent(), "CP1")
     port.setConnectionNegotiationBehavior(_literal("AUTO"))
     port.setCouplingPortDetails(CouplingPortDetails())
-    port.setCouplingPortRole(_literal("edge"))
+    port.setCouplingPortRole(_literal("STANDARD-PORT"))
     port.setDefaultVlanRef(_ref("/Ether/PhysicalChannel/Vlan1"))
-    port.setMacLayerType(_literal("ethernet"))
+    port.setMacLayerType(_literal("X-MII"))
     port.addMacMulticastAddressRef(_ref("/Ether/MacMulticastGroup/MMG1"))
-    port.setPhysicalLayerType(_literal("100BaseT1"))
+    port.setPhysicalLayerType(_literal("100BASE-T1"))
     port.addPncMappingRef(_ref("/System/PncMapping/PM1"))
-    port.setReceiveActivity(_literal("receiveActivityUntagged"))
+    port.setReceiveActivity(_literal("DROP-UNTAGGED"))
     port.addVlanMembership(VlanMembership())
     port.setVlanModifierRef(_ref("/Ether/PhysicalChannel/Vlan2"))
     port.setWakeupSleepOnDatalineConfigRef(_ref("/Ether/WakeupConfig/WSD1"))
@@ -147,15 +147,15 @@ class TestWriteCouplingPort:
         assert node is not None
         assert node.find("CONNECTION-NEGOTIATION-BEHAVIOR").text == "AUTO"
         assert node.find("COUPLING-PORT-DETAILS") is not None
-        assert node.find("COUPLING-PORT-ROLE").text == "edge"
+        assert node.find("COUPLING-PORT-ROLE").text == "STANDARD-PORT"
         assert node.find("DEFAULT-VLAN-REF").text == "/Ether/PhysicalChannel/Vlan1"
-        assert node.find("MAC-LAYER-TYPE").text == "ethernet"
+        assert node.find("MAC-LAYER-TYPE").text == "X-MII"
         mc_refs = node.findall("MAC-MULTICAST-ADDRESS-REFS/MAC-MULTICAST-ADDRESS-REF")
         assert len(mc_refs) == 1
         pnc_refs = node.findall("PNC-MAPPING-REFS/PNC-MAPPING-REF")
         assert len(pnc_refs) == 1
-        assert node.find("PHYSICAL-LAYER-TYPE").text == "100BaseT1"
-        assert node.find("RECEIVE-ACTIVITY").text == "receiveActivityUntagged"
+        assert node.find("PHYSICAL-LAYER-TYPE").text == "100BASE-T1"
+        assert node.find("RECEIVE-ACTIVITY").text == "DROP-UNTAGGED"
         assert node.find("VLAN-MEMBERSHIPS/VLAN-MEMBERSHIP") is not None
         assert node.find("VLAN-MODIFIER-REF").text == "/Ether/PhysicalChannel/Vlan2"
         assert node.find("WAKEUP-SLEEP-ON-DATALINE-CONFIG-REF").text == "/Ether/WakeupConfig/WSD1"
@@ -280,13 +280,13 @@ class TestCouplingPortRoundTrip:
 
         assert recovered.getConnectionNegotiationBehavior().getValue() == "AUTO"
         assert isinstance(recovered.getCouplingPortDetails(), CouplingPortDetails)
-        assert recovered.getCouplingPortRole().getValue() == "edge"
+        assert recovered.getCouplingPortRole().getValue() == "STANDARD-PORT"
         assert recovered.getDefaultVlanRef().getValue() == "/Ether/PhysicalChannel/Vlan1"
-        assert recovered.getMacLayerType().getValue() == "ethernet"
+        assert recovered.getMacLayerType().getValue() == "X-MII"
         assert recovered.getMacMulticastAddressRefs()[0].getValue() == "/Ether/MacMulticastGroup/MMG1"
         assert recovered.getPncMappingRefs()[0].getValue() == "/System/PncMapping/PM1"
-        assert recovered.getPhysicalLayerType().getValue() == "100BaseT1"
-        assert recovered.getReceiveActivity().getValue() == "receiveActivityUntagged"
+        assert recovered.getPhysicalLayerType().getValue() == "100BASE-T1"
+        assert recovered.getReceiveActivity().getValue() == "DROP-UNTAGGED"
         assert len(recovered.getVlanMemberships()) == 1
         assert recovered.getVlanModifierRef().getValue() == "/Ether/PhysicalChannel/Vlan2"
         assert recovered.getWakeupSleepOnDatalineConfigRef().getValue() == "/Ether/WakeupConfig/WSD1"

@@ -22,7 +22,7 @@ from armodel.writer.arxml_writer import ARXMLWriter
 
 
 def _build_full_prms() -> Prms:
-    prms = Prms().setBreak(ChapterEnumBreak().setValue("break"))
+    prms = Prms().setBreak(ChapterEnumBreak().setValue("BREAK"))
     label = MultilanguageLongName()
     l4 = LLongName()
     l4.setL("EN")
@@ -56,7 +56,7 @@ class TestPrmsWriter:
 
         prms_element = element.find("PRMS")
         assert prms_element is not None
-        assert prms_element.attrib["BREAK"] == "break"
+        assert prms_element.attrib["BREAK"] == "BREAK"
         assert [child.tag for child in prms_element][:2] == ["LABEL", "PRM"]
         assert prms_element.find("LABEL/L-4").text == "parameter table"
         prm_elements = prms_element.findall("PRM")
@@ -122,7 +122,7 @@ class TestPrmsWriter:
 
         prms = result.getPrms()
         assert prms is not None
-        assert prms.getBreak().getValue() == "break"
+        assert prms.getBreak().getValue() == "BREAK"
         assert prms.getLabel().getL4s()[0].getValue() == "parameter table"
         prm = prms.getPrms()[0]
         assert prm.getShortName() == "p1"

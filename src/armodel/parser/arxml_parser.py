@@ -1897,457 +1897,11 @@ from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import (
 from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryArg, MsrQueryP1, MsrQueryP2, MsrQueryProps
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName, MultiLanguageOverviewParagraph, MultiLanguageParagraph, MultiLanguagePlainText, MultiLanguageVerbatim
 from armodel.models.M2.MSR.Documentation.TextModel.SingleLanguageData import SingleLanguageLongName, SlOverviewParagraph
-from armodel.parser.abstract_arxml_parser import AbstractARXMLParser, INTERVAL_TYPE_XML_MAP
+from armodel.parser.abstract_arxml_parser import AbstractARXMLParser
 
-#: Mapping between BindingTimeEnum camelCase values and their XML attribute tokens
-#: (AR:BINDING-TIME-ENUM--SIMPLE).
-BINDING_TIME_XML_MAP = {
-    "CODE-GENERATION-TIME": "CODE-GENERATION-TIME",
-    "LINK-TIME": "LINK-TIME",
-    "PRE-COMPILE-TIME": "PRE-COMPILE-TIME",
-    "SYSTEM-DESIGN-TIME": "SYSTEM-DESIGN-TIME",
-}
-
-#: Mapping between ModeActivationKind literal values and their XML element text
-#: (AR:MODE-ACTIVATION-KIND--SIMPLE).
-MODE_ACTIVATION_KIND_XML_MAP = {
-    "ON-ENTRY": "ON-ENTRY",
-    "ON-EXIT": "ON-EXIT",
-    "ON-TRANSITION": "ON-TRANSITION",
-}
-
-#: Mapping between AutoCollectEnum literal values and their XML element text
-#: (AR:AUTO-COLLECT-ENUM--SIMPLE).
-AUTO_COLLECT_XML_MAP = {
-    "REF-ALL": "REF-ALL",
-    "REF-NONE": "REF-NONE",
-    "REF-NON-STANDARD": "REF-NON-STANDARD",
-}
-
-#: Mapping between DdsDestinationOrderKindEnum literal values and their XML element text
-#: (AR:DDS-DESTINATION-ORDER-KIND-ENUM--SIMPLE).
-DDS_DESTINATION_ORDER_KIND_XML_MAP = {
-    "BY-RECEPTION-TIMESTAMP": "BY-RECEPTION-TIMESTAMP",
-    "BY-SOURCE-TIMESTAMP": "BY-SOURCE-TIMESTAMP",
-}
-
-#: Mapping between DdsDurabilityKindEnum literal values and their XML element text
-#: (AR:DDS-DURABILITY-KIND-ENUM--SIMPLE).
-DDS_DURABILITY_KIND_XML_MAP = {
-    "PERSISTENT": "PERSISTENT",
-    "TRANSIENT": "TRANSIENT",
-    "TRANSIENT-LOCAL": "TRANSIENT-LOCAL",
-    "VOLATILE": "VOLATILE",
-}
-
-#: Mapping between DdsDurabilityServiceHistoryKindEnum literal values and their XML element text
-#: (AR:DDS-DURABILITY-SERVICE-HISTORY-KIND-ENUM--SIMPLE).
-DDS_DURABILITY_SERVICE_HISTORY_KIND_XML_MAP = {
-    "KEEP-ALL": "KEEP-ALL",
-    "KEEP-LAST": "KEEP-LAST",
-}
-
-#: Mapping between DdsHistoryKindEnum literal values and their XML element text
-#: (AR:DDS-HISTORY-KIND-ENUM--SIMPLE).
-DDS_HISTORY_KIND_XML_MAP = {
-    "KEEP-ALL": "KEEP-ALL",
-    "KEEP-LAST": "KEEP-LAST",
-}
-
-#: Mapping between DdsLivenessKindEnum literal values and their XML element text
-#: (AR:DDS-LIVENESS-KIND-ENUM--SIMPLE).
-DDS_LIVENESS_KIND_XML_MAP = {
-    "AUTOMATIC": "AUTOMATIC",
-    "MANUAL-BY-PARTICIPANT": "MANUAL-BY-PARTICIPANT",
-    "MANUAL-BY-TOPIC": "MANUAL-BY-TOPIC",
-}
-
-#: Mapping between DdsOwnershipKindEnum literal values and their XML element text
-#: (AR:DDS-OWNERSHIP-KIND-ENUM--SIMPLE).
-DDS_OWNERSHIP_KIND_XML_MAP = {
-    "EXCLUSIVE": "EXCLUSIVE",
-    "SHARED": "SHARED",
-}
-
-#: Mapping between DdsReliabilityKindEnum literal values and their XML element text
-#: (AR:DDS-RELIABILITY-KIND-ENUM--SIMPLE).
-DDS_RELIABILITY_KIND_XML_MAP = {
-    "BEST-EFFORT": "BEST-EFFORT",
-    "RELIABLE": "RELIABLE",
-}
-
-#: Mapping between AclScopeEnum literal values and their XML element text
-#: (AR:ACL-SCOPE-ENUM--SIMPLE).
-ACL_SCOPE_XML_MAP = {
-    "DEPENDANT": "DEPENDANT",
-    "DESCENDANT": "DESCENDANT",
-    "EXPLICIT": "EXPLICIT",
-}
-
-#: Mapping between SwImplPolicyEnum literal values and their XML element text
-#: (AR:SW-IMPL-POLICY-ENUM--SIMPLE).
-SW_IMPL_POLICY_XML_MAP = {
-    "CONST": "CONST",
-    "FIXED": "FIXED",
-    "MEASUREMENT-POINT": "MEASUREMENT-POINT",
-    "QUEUED": "QUEUED",
-    "STANDARD": "STANDARD",
-}
-
-#: Mapping between ArraySizeSemanticsEnum literal values and their XML element text
-#: (AR:ARRAY-SIZE-SEMANTICS-ENUM--SIMPLE).
-ARRAY_SIZE_SEMANTICS_XML_MAP = {
-    "FIXED-SIZE": "FIXED-SIZE",
-    "VARIABLE-SIZE": "VARIABLE-SIZE",
-}
-
-#: Mapping between DisplayPresentationEnum literal values and their XML element text
-#: (AR:DISPLAY-PRESENTATION-ENUM--SIMPLE).
-DISPLAY_PRESENTATION_XML_MAP = {
-    "PRESENTATION-CONTINUOUS": "PRESENTATION-CONTINUOUS",
-    "PRESENTATION-DISCRETE": "PRESENTATION-DISCRETE",
-}
-
-#: Mapping between ArraySizeHandlingEnum literal values and their XML element text
-#: (AR:ARRAY-SIZE-HANDLING-ENUM--SIMPLE).
-ARRAY_SIZE_HANDLING_XML_MAP = {
-    "ALL-INDICES-DIFFERENT-ARRAY-SIZE": "ALL-INDICES-DIFFERENT-ARRAY-SIZE",
-    "ALL-INDICES-SAME-ARRAY-SIZE": "ALL-INDICES-SAME-ARRAY-SIZE",
-    "INHERITED-FROM-ARRAY-ELEMENT-TYPE-SIZE": "INHERITED-FROM-ARRAY-ELEMENT-TYPE-SIZE",
-}
-
-#: Mapping between SwCalibrationAccessEnum literal values and their XML element text
-#: (AR:SW-CALIBRATION-ACCESS-ENUM--SIMPLE).
-SW_CALIBRATION_ACCESS_XML_MAP = {
-    "NOT-ACCESSIBLE": "NOT-ACCESSIBLE",
-    "READ-ONLY": "READ-ONLY",
-    "READ-WRITE": "READ-WRITE",
-}
-
-#: Mapping between CalprmAxisCategoryEnum literal values and their XML element text
-#: (AR:CALPRM-AXIS-CATEGORY-ENUM--SIMPLE).
-CALPRM_AXIS_CATEGORY_XML_MAP = {
-    "COM-AXIS": "COM_AXIS",
-    "FIX-AXIS": "FIX_AXIS",
-    "RES-AXIS": "RES_AXIS",
-    "STD-AXIS": "STD_AXIS",
-}
-
-#: Mapping between MonotonyEnum literal values and their XML element text
-#: (AR:MONOTONY-ENUM--SIMPLE).
-MONOTONY_XML_MAP = {
-    "DECREASING": "DECREASING",
-    "INCREASING": "INCREASING",
-    "MONOTONOUS": "MONOTONOUS",
-    "NO-MONOTONY": "NO-MONOTONY",
-    "STRICTLY-DECREASING": "STRICTLY-DECREASING",
-    "STRICTLY-INCREASING": "STRICTLY-INCREASING",
-    "STRICT-MONOTONOUS": "STRICT-MONOTONOUS",
-}
-
-#: Mapping between HandleTimeoutEnum literal values and their XML element text
-#: (AR:HANDLE-TIMEOUT-ENUM--SIMPLE).
-HANDLE_TIMEOUT_XML_MAP = {
-    "NONE": "NONE",
-    "REPLACE": "REPLACE",
-    "REPLACE-BY-TIMEOUT-SUBSTITUTION-VALUE": "REPLACE-BY-TIMEOUT-SUBSTITUTION-VALUE",
-}
-
-#: Mapping between HandleOutOfRangeEnum literal values and their XML element text
-#: (AR:HANDLE-OUT-OF-RANGE-ENUM--SIMPLE).
-HANDLE_OUT_OF_RANGE_XML_MAP = {
-    "DEFAULT": "DEFAULT",
-    "EXTERNAL-REPLACEMENT": "EXTERNAL-REPLACEMENT",
-    "IGNORE": "IGNORE",
-    "INVALID": "INVALID",
-    "NONE": "NONE",
-    "SATURATE": "SATURATE",
-}
-
-#: Mapping between TransmissionModeDefinitionEnum literal values and their XML element text
-#: (AR:TRANSMISSION-MODE-DEFINITION-ENUM--SIMPLE).
-TRANSMISSION_MODE_DEFINITION_XML_MAP = {
-    "CYCLIC": "CYCLIC",
-    "CYCLIC-AND-ON-CHANGE": "CYCLIC-AND-ON-CHANGE",
-    "TRIGGERED": "TRIGGERED",
-}
-
-#: Mapping between VariableAccessScopeEnum literal values and their XML element text
-#: (AR:VARIABLE-ACCESS-SCOPE-ENUM--SIMPLE).
-VARIABLE_ACCESS_SCOPE_XML_MAP = {
-    "COMMUNICATION-INTER-ECU": "COMMUNICATION-INTER-ECU",
-    "COMMUNICATION-INTRA-PARTITION": "COMMUNICATION-INTRA-PARTITION",
-    "INTER-PARTITION-INTRA-ECU": "INTER-PARTITION-INTRA-ECU",
-}
-
-BSW_INTERRUPT_CATEGORY_XML_MAP = {
-    "CAT-1": "CAT-1",
-    "CAT-2": "CAT-2",
-}
-
-BSW_ENTRY_RELATIONSHIP_XML_MAP = {
-    "DERIVED-FROM": "DERIVED-FROM",
-}
-
-DIAGNOSTIC_LOGICAL_OPERATOR_XML_MAP = {
-    "logicalAnd": "LOGICAL-AND",
-    "logicalOr": "LOGICAL-OR",
-}
-
-DIAGNOSTIC_COMPARE_TYPE_XML_MAP = {
-    "IS-EQUAL": "IS-EQUAL",
-    "IS-NOT-EQUAL": "IS-NOT-EQUAL",
-    "IS-LESS-THAN": "IS-LESS-THAN",
-    "IS-LESS-OR-EQUAL": "IS-LESS-OR-EQUAL",
-    "IS-GREATER-THAN": "IS-GREATER-THAN",
-    "IS-GREATER-OR-EQUAL": "IS-GREATER-OR-EQUAL",
-}
-
-DIAGNOSTIC_AUDIENCE_XML_MAP = {
-    "AFTERMARKET": "AFTERMARKET",
-    "AFTER-SALES": "AFTER-SALES",
-    "DEVELOPMENT": "DEVELOPMENT",
-    "MANUFACTURING": "MANUFACTURING",
-    "SUPPLIER": "SUPPLIER",
-}
-DIAGNOSTIC_SERVICE_REQUEST_CALLBACK_TYPE_XML_MAP = {
-    "REQUEST-CALLBACK-TYPE-MANUFACTURER": "REQUEST-CALLBACK-TYPE-MANUFACTURER",
-    "REQUEST-CALLBACK-TYPE-SUPPLIER": "REQUEST-CALLBACK-TYPE-SUPPLIER",
-}
-
-DIAGNOSTIC_ROUTINE_TYPE_XML_MAP = {
-    "ASYNCHRONOUS": "ASYNCHRONOUS",
-    "SYNCHRONOUS": "SYNCHRONOUS",
-}
-
-DIAGNOSTIC_TROUBLE_CODE_J1939_DTC_KIND_XML_MAP = {
-    "SERVICE-ONLY": "SERVICE-ONLY",
-    "STANDARD": "STANDARD",
-}
-
-DIAGNOSTIC_VALUE_ACCESS_XML_MAP = {
-    "READ-ONLY": "READ-ONLY",
-    "READ-WRITE": "READ-WRITE",
-    "WRITE-ONLY": "WRITE-ONLY",
-}
-
-DIAGNOSTIC_PROCESSING_STYLE_XML_MAP = {
-    "PROCESSING-STYLE-ASYNCHRONOUS": "PROCESSING-STYLE-ASYNCHRONOUS",
-    "PROCESSING-STYLE-ASYNCHRONOUS-WITH-ERROR": "PROCESSING-STYLE-ASYNCHRONOUS-WITH-ERROR",
-    "PROCESSING-STYLE-SYNCHRONOUS": "PROCESSING-STYLE-SYNCHRONOUS",
-}
-
-DIAGNOSTIC_CLEAR_DTC_NOTIFICATION_XML_MAP = {
-    "START": "START",
-    "FINISH": "FINISH",
-}
-
-DIAGNOSTIC_CLEAR_DTC_LIMITATION_XML_MAP = {
-    "ALL-SUPPORTED-DTCS": "ALL-SUPPORTED-DTCS",
-    "CLEAR-ALL-DTCS": "CLEAR-ALL-DTCS",
-}
-
-DIAGNOSTIC_EVENT_DISPLACEMENT_STRATEGY_XML_MAP = {
-    "FULL": "FULL",
-    "NONE": "NONE",
-    "PRIO-OCC": "PRIO-OCC",
-}
-
-#: Mapping between DiagnosticMemoryEntryStorageTriggerEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-MEMORY-ENTRY-STORAGE-TRIGGER-ENUM--SIMPLE).
-DIAGNOSTIC_MEMORY_ENTRY_STORAGE_TRIGGER_XML_MAP = {
-    "CONFIRMED": "CONFIRMED",
-    "FDC-THRESHOLD": "FDC-THRESHOLD",
-    "TEST-FAILED": "TEST-FAILED",
-}
-
-#: Mapping between DiagnosticRecordTriggerEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-RECORD-TRIGGER-ENUM--SIMPLE).
-DIAGNOSTIC_RECORD_TRIGGER_XML_MAP = {
-    "CONFIRMED": "CONFIRMED",
-    "CUSTOM": "CUSTOM",
-    "FDC-THRESHOLD": "FDC-THRESHOLD",
-    "PENDING": "PENDING",
-    "TEST-FAILED": "TEST-FAILED",
-    "TEST-FAILED-THIS-OPERATION-CYCLE": "TEST-FAILED-THIS-OPERATION-CYCLE",
-    "TEST-PASSED": "TEST-PASSED",
-}
-
-#: Mapping between DiagnosticStatusBitHandlingTestFailedSinceLastClearEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-STATUS-BIT-HANDLING-TEST-FAILED-SINCE-LAST-CLEAR-ENUM--SIMPLE).
-DIAGNOSTIC_STATUS_BIT_HANDLING_TEST_FAILED_SINCE_LAST_CLEAR_XML_MAP = {
-    "STATUS-BIT-AGING-AND-DISPLACEMENT": "STATUS-BIT-AGING-AND-DISPLACEMENT",
-    "STATUS-BIT-NORMAL": "STATUS-BIT-NORMAL",
-}
-
-DIAGNOSTIC_TYPE_OF_DTC_SUPPORTED_XML_MAP = {
-    "ISO-11992--4": "ISO-11992--4",
-    "ISO-14229--1": "ISO-14229--1",
-    "ISO-15031--6": "ISO-15031--6",
-    "SAE-J-1939--73": "SAE-J-1939--73",
-    "SAE-J-2012--DA": "SAE-J-2012--DA",
-}
-
-#: Mapping between DiagnosticTypeOfFreezeFrameRecordNumerationEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-TYPE-OF-FREEZE-FRAME-RECORD-NUMERATION-ENUM--SIMPLE).
-DIAGNOSTIC_TYPE_OF_FREEZE_FRAME_RECORD_NUMERATION_XML_MAP = {
-    "CALCULATED": "CALCULATED",
-    "CONFIGURED": "CONFIGURED",
-}
-
-DTC_FORMAT_TYPE_XML_MAP = {
-    "J-1939": "J-1939",
-    "OBD": "OBD",
-}
-
-DTC_KIND_XML_MAP = {
-    "EMISSION-RELATED-DTC": "EMISSION-RELATED-DTC",
-    "NON-EMMISSION-RELATED-DTC": "NON-EMMISSION-RELATED-DTC",
-}
-
-#: Mapping between DiagnosticResponseToEcuResetEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-RESPONSE-TO-ECU-RESET-ENUM--SIMPLE).
-DIAGNOSTIC_RESPONSE_TO_ECU_RESET_XML_MAP = {
-    "RESPOND-AFTER-RESET": "RESPOND-AFTER-RESET",
-    "RESPOND-BEFORE-RESET": "RESPOND-BEFORE-RESET",
-}
-
-#: Mapping between DiagnosticOccurrenceCounterProcessingEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-OCCURRENCE-COUNTER-PROCESSING-ENUM--SIMPLE).
-DIAGNOSTIC_OCCURRENCE_COUNTER_PROCESSING_XML_MAP = {
-    "CONFIRMED-DTC-BIT": "CONFIRMED-DTC-BIT",
-    "TEST-FAILED-BIT": "TEST-FAILED-BIT",
-}
-
-#: Mapping between ByteOrderEnum literal values and their XML element text
-#: (AR:BYTE-ORDER-ENUM--SIMPLE).
-BYTE_ORDER_XML_MAP = {
-    "MOST-SIGNIFICANT-BYTE-FIRST": "MOST-SIGNIFICANT-BYTE-FIRST",
-    "MOST-SIGNIFICANT-BYTE-LAST": "MOST-SIGNIFICANT-BYTE-LAST",
-    "OPAQUE": "OPAQUE",
-}
-
-#: Mapping between DiagnosticEventCombinationBehaviorEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-EVENT-COMBINATION-BEHAVIOR-ENUM--SIMPLE).
-DIAGNOSTIC_EVENT_COMBINATION_BEHAVIOR_XML_MAP = {
-    "EVENT-COMBINATION-ON-RETRIEVAL": "EVENT-COMBINATION-ON-RETRIEVAL",
-    "EVENT-COMBINATION-ON-STORAGE": "EVENT-COMBINATION-ON-STORAGE",
-}
-
-#: Mapping between DiagnosticEventCombinationReportingBehaviorEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-EVENT-COMBINATION-REPORTING-BEHAVIOR-ENUM--SIMPLE).
-DIAGNOSTIC_EVENT_COMBINATION_REPORTING_BEHAVIOR_XML_MAP = {
-    "REPORTING-IN-CHRONLOGICAL-ORDER-OLDEST-FIRST": "REPORTING-IN-CHRONLOGICAL-ORDER-OLDEST-FIRST",
-}
-
-#: Mapping between DiagnosticHandleDDDIConfigurationEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-HANDLE-DDDI-CONFIGURATION-ENUM--SIMPLE).
-DIAGNOSTIC_HANDLE_DDDI_CONFIGURATION_XML_MAP = {
-    "NON-VOLATILE": "NON-VOLATILE",
-    "VOLATILE": "VOLATILE",
-}
-
-#: Mapping between DiagnosticDynamicallyDefineDataIdentifierSubfunctionEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-DYNAMICALLY-DEFINE-DATA-IDENTIFIER-SUBFUNCTION-ENUM--SIMPLE).
-DIAGNOSTIC_DYNAMICALLY_DEFINE_DATA_IDENTIFIER_SUBFUNCTION_XML_MAP = {
-    "CLEAR-DYNAMICALLY-DEFINE-DATA-IDENTIFIER": "CLEAR-DYNAMICALLY-DEFINE-DATA-IDENTIFIER",
-    "DEFINE-BY-IDENTIFIER": "DEFINE-BY-IDENTIFIER",
-    "DEFINE-BY-MEMORY-ADDRESS": "DEFINE-BY-MEMORY-ADDRESS",
-}
-
-#: Mapping between DiagnosticPeriodicRateCategoryEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-PERIODIC-RATE-CATEGORY-ENUM--SIMPLE).
-DIAGNOSTIC_PERIODIC_RATE_CATEGORY_XML_MAP = {
-    "PERIODIC-RATE-FAST": "PERIODIC-RATE-FAST",
-    "PERIODIC-RATE-MEDIUM": "PERIODIC-RATE-MEDIUM",
-    "PERIODIC-RATE-SLOW": "PERIODIC-RATE-SLOW",
-}
-
-#: Mapping between DiagnosticEventWindowTimeEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-EVENT-WINDOW-TIME-ENUM--SIMPLE).
-DIAGNOSTIC_EVENT_WINDOW_TIME_XML_MAP = {
-    "INFINITE-TIME-TO-RESPONSE": "INFINITE-TIME-TO-RESPONSE",
-    "POWER-WINDOW-TIME": "POWER-WINDOW-TIME",
-}
-
-#: Mapping between DiagnosticResponseOnEventActionEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-RESPONSE-ON-EVENT-ACTION-ENUM--SIMPLE).
-DIAGNOSTIC_RESPONSE_ON_EVENT_ACTION_XML_MAP = {
-    "CLEAR": "CLEAR",
-    "ON-CHANGE-OF-DATA-IDENTIFIER": "ON-CHANGE-OF-DATA-IDENTIFIER",
-    "ON-COMPARISON-OF-VALUES": "ON-COMPARISON-OF-VALUES",
-    "ON-DTC-STATUS-CHANGE": "ON-DTC-STATUS-CHANGE",
-    "REPORT": "REPORT",
-    "REPORT-DTC-RECORD-INFORMATION-ON-DTC-STATUS-CHANGE": "REPORT-DTC-RECORD-INFORMATION-ON-DTC-STATUS-CHANGE",
-    "REPORT-MOST-RECENT-DTC-ON-STATUS-CHANGE": "REPORT-MOST-RECENT-DTC-ON-STATUS-CHANGE",
-    "START": "START",
-    "STOP": "STOP",
-}
-
-#: Mapping between DiagnosticClearEventAllowedBehaviorEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-CLEAR-EVENT-ALLOWED-BEHAVIOR-ENUM--SIMPLE).
-DIAGNOSTIC_CLEAR_EVENT_ALLOWED_BEHAVIOR_XML_MAP = {
-    "NO-STATUS-BYTE-CHANGE": "NO-STATUS-BYTE-CHANGE",
-    "ONLY-THIS-CYCLE-AND-READINESS": "ONLY-THIS-CYCLE-AND-READINESS",
-}
-
-#: Mapping between DiagnosticConnectedIndicatorBehaviorEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-CONNECTED-INDICATOR-BEHAVIOR-ENUM--SIMPLE).
-DIAGNOSTIC_CONNECTED_INDICATOR_BEHAVIOR_XML_MAP = {
-    "BLINK-MODE": "BLINK-MODE",
-    "BLINK-OR-CONTINUOUS-ON-MODE": "BLINK-OR-CONTINUOUS-ON-MODE",
-    "CONTINUOUS-ON-MODE": "CONTINUOUS-ON-MODE",
-    "FAST-FLASHING-MODE": "FAST-FLASHING-MODE",
-    "SLOW-FLASHING-MODE": "SLOW-FLASHING-MODE",
-}
-
-#: Mapping between DiagnosticDebounceBehaviorEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-DEBOUNCE-BEHAVIOR-ENUM--SIMPLE).
-DIAGNOSTIC_DEBOUNCE_BEHAVIOR_XML_MAP = {
-    "FREEZE": "FREEZE",
-    "RESET": "RESET",
-}
-
-#: Mapping between DiagnosticEventClearAllowedEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-EVENT-CLEAR-ALLOWED-ENUM--SIMPLE).
-DIAGNOSTIC_EVENT_CLEAR_ALLOWED_XML_MAP = {
-    "ALWAYS": "ALWAYS",
-    "REQUIRES-CALLBACK-EXECUTION": "REQUIRES-CALLBACK-EXECUTION",
-}
-
-#: Mapping between DiagnosticEventKindEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-EVENT-KIND-ENUM--SIMPLE).
-DIAGNOSTIC_EVENT_KIND_XML_MAP = {
-    "BSW": "BSW",
-    "SWC": "SWC",
-}
-
-#: Mapping between DiagnosticIumprKindEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-IUMPR-KIND-ENUM--SIMPLE).
-DIAGNOSTIC_IUMPR_KIND_XML_MAP = {
-    "API-BASED": "API-BASED",
-    "OBSERVER-BASED": "OBSERVER-BASED",
-}
-
-#: Mapping between DiagnosticObdSupportEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-OBD-SUPPORT-ENUM--SIMPLE).
-DIAGNOSTIC_OBD_SUPPORT_XML_MAP = {
-    "MASTER-ECU": "MASTER-ECU",
-    "NO-OBD-SUPPORT": "NO-OBD-SUPPORT",
-    "PRIMARY-ECU": "PRIMARY-ECU",
-    "SECONDARY-ECU": "SECONDARY-ECU",
-}
-
-#: Mapping between DiagnosticOperationCycleTypeEnum literal values and their XML element text
-#: (AR:DIAGNOSTIC-OPERATION-CYCLE-TYPE-ENUM--SIMPLE).
-DIAGNOSTIC_OPERATION_CYCLE_TYPE_XML_MAP = {
-    "IGNITION": "IGNITION",
-    "OBD-DRIVING-CYCLE": "OBD-DRIVING-CYCLE",
-    "OTHER": "OTHER",
-    "WARMUP": "WARMUP",
-}
 
 _ReferrableT = TypeVar("_ReferrableT", bound=Referrable)
+_EnumT = TypeVar("_EnumT", bound=ARLiteral)
 
 
 class ARXMLParser(AbstractARXMLParser):
@@ -2449,15 +2003,13 @@ class ARXMLParser(AbstractARXMLParser):
     def readConditionByFormula(self, element: ET.Element, condition: ConditionByFormula) -> ConditionByFormula:
         self.readARObject(element, condition)
         if "BINDING-TIME" in element.attrib:
-            binding_time = None
-            for camel, token in BINDING_TIME_XML_MAP.items():
-                if token == element.attrib["BINDING-TIME"]:
-                    binding_time = camel
-                    break
-            if binding_time is not None:
-                condition.setBindingTime(BindingTimeEnum().setValue(binding_time))
-            else:
+            binding_time_enum = BindingTimeEnum()
+            try:
+                binding_time_enum.setValue(element.attrib["BINDING-TIME"])
+            except ValueError:
                 self.notImplemented("Unsupported BINDING-TIME <%s>" % element.attrib["BINDING-TIME"])
+            else:
+                condition.setBindingTime(binding_time_enum)
         if element.text is not None and element.text.strip() != "":
             self.readMixedStringText(element, condition)
         if isinstance(condition, SwSystemconstDependentFormula):
@@ -3832,7 +3384,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readModeDeclarationGroupPrototype(self, element: ET.Element, prototype: ModeDeclarationGroupPrototype):
         self.readIdentifiable(element, prototype)
         prototype.setTypeTRef(cast(Optional[TRefType], self.getChildElementOptionalRefType(element, "TYPE-TREF")))
-        prototype.setSwCalibrationAccess(self._readEnumToken(element, "SW-CALIBRATION-ACCESS", SwCalibrationAccessEnum, SW_CALIBRATION_ACCESS_XML_MAP))
+        prototype.setSwCalibrationAccess(self.getChildElementOptionalEnumValue(element, "SW-CALIBRATION-ACCESS", SwCalibrationAccessEnum))
 
     def readBswModuleDescriptionProvidedModeGroups(self, element: ET.Element, parent: BswModuleDescription):
         for child_element in self.findall(element, "PROVIDED-MODE-GROUPS/*"):
@@ -4416,15 +3968,13 @@ class ARXMLParser(AbstractARXMLParser):
             return
         for audience_element in self.findall(element, "AUDIENCES/AUDIENCE"):
             token = audience_element.text
-            camel = None
-            for camel_value, map_token in DIAGNOSTIC_AUDIENCE_XML_MAP.items():
-                if map_token == token:
-                    camel = camel_value
-                    break
-            if camel is not None:
-                needs.addAudience(DiagnosticAudienceEnum().setValue(camel))
-            else:
+            camel_enum = DiagnosticAudienceEnum()
+            try:
+                camel_enum.setValue(token)
+            except ValueError:
                 self.notImplemented("Unsupported AUDIENCE <%s>" % token)
+            else:
+                needs.addAudience(camel_enum)
         needs.setDiagRequirement(self.getChildElementOptionalDiagRequirementIdString(element, "DIAG-REQUIREMENT"))
         needs.setSecurityAccessLevel(self.getChildElementOptionalPositiveInteger(element, "SECURITY-ACCESS-LEVEL"))
 
@@ -4489,20 +4039,22 @@ class ARXMLParser(AbstractARXMLParser):
         self.readServiceNeeds(element, needs)
         needs.setUseSmartSensorApi(self.getChildElementOptionalBooleanValue(element, "USE-SMART-SENSOR-API"))
 
-    def _readEnumToken(self, element: ET.Element, tag: str, enum_cls, token_map: dict):
-        literal = self.getChildElementOptionalLiteral(element, tag)
+    def getChildElementOptionalEnumValue(self, element: ET.Element, key: str, enum_cls: Type[_EnumT]) -> Optional[_EnumT]:
+        literal = self.getChildElementOptionalLiteral(element, key)
         if literal is None:
             return None
-        for camel_value, token in token_map.items():
-            if token == literal.getText():
-                return enum_cls().setValue(camel_value)
-        self.notImplemented("Unsupported %s <%s>" % (tag, literal.getText()))
-        return None
+        enum_value = enum_cls()
+        try:
+            enum_value.setValue(literal.getText())
+        except ValueError:
+            self.notImplemented("Unsupported %s <%s>" % (key, literal.getText()))
+            return None
+        return enum_value
 
     def readDiagnosticCommunicationManagerNeeds(self, element: ET.Element, needs: DiagnosticCommunicationManagerNeeds):
         # self.logger.debug("Read DiagnosticCommunicationManagerNeeds <%s>" % needs.getShortName())
         self.readDiagnosticCapabilityElement(element, needs)
-        needs.setServiceRequestCallbackType(self._readEnumToken(element, "SERVICE-REQUEST-CALLBACK-TYPE", DiagnosticServiceRequestCallbackTypeEnum, DIAGNOSTIC_SERVICE_REQUEST_CALLBACK_TYPE_XML_MAP))
+        needs.setServiceRequestCallbackType(self.getChildElementOptionalEnumValue(element, "SERVICE-REQUEST-CALLBACK-TYPE", DiagnosticServiceRequestCallbackTypeEnum))
 
     def readDiagnosticComponentNeeds(self, element: ET.Element, needs: DiagnosticComponentNeeds):
         self.readDiagnosticCapabilityElement(element, needs)
@@ -4519,17 +4071,17 @@ class ARXMLParser(AbstractARXMLParser):
     def readDiagnosticRoutineNeeds(self, element: ET.Element, needs: DiagnosticRoutineNeeds):
         # self.logger.debug("Read DiagnosticRoutineNeeds %s" % needs.getShortName())
         self.readDiagnosticCapabilityElement(element, needs)
-        needs.setDiagRoutineType(self._readEnumToken(element, "DIAG-ROUTINE-TYPE", DiagnosticRoutineTypeEnum, DIAGNOSTIC_ROUTINE_TYPE_XML_MAP))
+        needs.setDiagRoutineType(self.getChildElementOptionalEnumValue(element, "DIAG-ROUTINE-TYPE", DiagnosticRoutineTypeEnum))
         needs.setRidNumber(cast(Optional[PositiveInteger], self.getChildElementOptionalIntegerValue(element, "RID-NUMBER")))
 
     def readDiagnosticValueNeeds(self, element: ET.Element, needs: DiagnosticValueNeeds):
         # self.logger.debug("Read DiagnosticValueNeeds %s" % needs.getShortName())
         self.readDiagnosticCapabilityElement(element, needs)
         needs.setDataLength(self.getChildElementOptionalPositiveInteger(element, "DATA-LENGTH"))
-        needs.setDiagnosticValueAccess(self._readEnumToken(element, "DIAGNOSTIC-VALUE-ACCESS", DiagnosticValueAccessEnum, DIAGNOSTIC_VALUE_ACCESS_XML_MAP))
+        needs.setDiagnosticValueAccess(self.getChildElementOptionalEnumValue(element, "DIAGNOSTIC-VALUE-ACCESS", DiagnosticValueAccessEnum))
         needs.setDidNumber(cast(Optional[PositiveInteger], self.getChildElementOptionalIntegerValue(element, "DID-NUMBER")))
         needs.setFixedLength(self.getChildElementOptionalBooleanValue(element, "FIXED-LENGTH"))
-        needs.setProcessingStyle(self._readEnumToken(element, "PROCESSING-STYLE", DiagnosticProcessingStyleEnum, DIAGNOSTIC_PROCESSING_STYLE_XML_MAP))
+        needs.setProcessingStyle(self.getChildElementOptionalEnumValue(element, "PROCESSING-STYLE", DiagnosticProcessingStyleEnum))
 
     def readDiagEventDebounceCounterBased(self, element: ET.Element, algorithm: DiagEventDebounceCounterBased):
         self.readIdentifiable(element, algorithm)
@@ -4572,7 +4124,7 @@ class ARXMLParser(AbstractARXMLParser):
         for ref in self.getChildElementRefTypeList(element, "DEFERRING-FID-REFS/DEFERRING-FID-REF"):
             needs.addDeferringFidRef(ref)
         self.readDiagEventDebounceAlgorithm(element, needs)
-        needs.setDtcKind(self._readEnumToken(element, "DTC-KIND", DtcKindEnum, DTC_KIND_XML_MAP))
+        needs.setDtcKind(self.getChildElementOptionalEnumValue(element, "DTC-KIND", DtcKindEnum))
         needs.setInhibitingFidRef(self.getChildElementOptionalRefType(element, "INHIBITING-FID-REF"))
         for ref in self.getChildElementRefTypeList(element, "INHIBITING-SECONDARY-FID-REFS/INHIBITING-SECONDARY-FID-REF"):
             needs.addInhibitingSecondaryFidRef(ref)
@@ -4583,7 +4135,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readDiagnosticEventInfoNeeds(self, element: ET.Element, needs: DiagnosticEventInfoNeeds):
         # self.logger.debug("Read DiagnosticEventInfoNeeds <%s>" % needs.getShortName())
         self.readDiagnosticCapabilityElement(element, needs)
-        needs.setDtcKind(self._readEnumToken(element, "DTC-KIND", DtcKindEnum, DTC_KIND_XML_MAP))
+        needs.setDtcKind(self.getChildElementOptionalEnumValue(element, "DTC-KIND", DtcKindEnum))
         needs.setObdDtcNumber(self.getChildElementOptionalPositiveInteger(element, "OBD-DTC-NUMBER"))
         needs.setUdsDtcNumber(self.getChildElementOptionalPositiveInteger(element, "UDS-DTC-NUMBER"))
 
@@ -4662,8 +4214,8 @@ class ARXMLParser(AbstractARXMLParser):
     def readDtcStatusChangeNotificationNeeds(self, element: ET.Element, needs: DtcStatusChangeNotificationNeeds):
         # self.logger.debug("Read DtcStatusChangeNotificationNeeds %s" % needs.getShortName())
         self.readDiagnosticCapabilityElement(element, needs)
-        needs.setDtcFormatType(self._readEnumToken(element, "DTC-FORMAT-TYPE", DtcFormatTypeEnum, DTC_FORMAT_TYPE_XML_MAP))
-        needs.setNotificationTime(self._readEnumToken(element, "NOTIFICATION-TIME", DiagnosticClearDtcNotificationEnum, DIAGNOSTIC_CLEAR_DTC_NOTIFICATION_XML_MAP))
+        needs.setDtcFormatType(self.getChildElementOptionalEnumValue(element, "DTC-FORMAT-TYPE", DtcFormatTypeEnum))
+        needs.setNotificationTime(self.getChildElementOptionalEnumValue(element, "NOTIFICATION-TIME", DiagnosticClearDtcNotificationEnum))
 
     def readDltUserNeeds(self, element: ET.Element, needs: DltUserNeeds):
         # self.logger.debug("Read DltUserNeeds %s" % needs.getShortName())
@@ -4989,15 +4541,13 @@ class ARXMLParser(AbstractARXMLParser):
     def readAttributeValueVariationPoint(self, element: ET.Element, avp: AttributeValueVariationPoint) -> AttributeValueVariationPoint:
         self.readARObject(element, avp)
         if "BINDING-TIME" in element.attrib:
-            binding_time = None
-            for camel, token in BINDING_TIME_XML_MAP.items():
-                if token == element.attrib["BINDING-TIME"]:
-                    binding_time = camel
-                    break
-            if binding_time is not None:
-                avp.setBindingTime(BindingTimeEnum().setValue(binding_time))
-            else:
+            binding_time_enum = BindingTimeEnum()
+            try:
+                binding_time_enum.setValue(element.attrib["BINDING-TIME"])
+            except ValueError:
                 self.notImplemented("Unsupported BINDING-TIME <%s>" % element.attrib["BINDING-TIME"])
+            else:
+                avp.setBindingTime(binding_time_enum)
         if "BLUEPRINT-VALUE" in element.attrib:
             avp.setBlueprintValue(String().setValue(element.attrib["BLUEPRINT-VALUE"]))
         if "SD" in element.attrib:
@@ -5005,15 +4555,13 @@ class ARXMLParser(AbstractARXMLParser):
         if "SHORT-LABEL" in element.attrib:
             avp.setShortLabel(PrimitiveIdentifier().setValue(element.attrib["SHORT-LABEL"]))
         if isinstance(avp, LimitValueVariationPoint) and "INTERVAL-TYPE" in element.attrib:
-            interval_type = None
-            for value, token in INTERVAL_TYPE_XML_MAP.items():
-                if token == element.attrib["INTERVAL-TYPE"]:
-                    interval_type = value
-                    break
-            if interval_type is not None:
-                avp.setIntervalType(IntervalTypeEnum().setValue(interval_type))
-            else:
+            interval_type = IntervalTypeEnum()
+            try:
+                interval_type.setValue(element.attrib["INTERVAL-TYPE"])
+            except ValueError:
                 self.notImplemented("Unsupported INTERVAL-TYPE <%s>" % element.attrib["INTERVAL-TYPE"])
+            else:
+                avp.setIntervalType(interval_type)
         if element.text is not None and element.text.strip() != "":
             self.readMixedStringText(element, avp)
         if isinstance(avp, SwSystemconstDependentFormula):
@@ -5929,15 +5477,13 @@ class ARXMLParser(AbstractARXMLParser):
         self.readBswModuleEntity(element, entity)
         literal = self.getChildElementOptionalLiteral(element, "INTERRUPT-CATEGORY")
         if literal is not None:
-            camel = None
-            for camel_value, token in BSW_INTERRUPT_CATEGORY_XML_MAP.items():
-                if token == literal.getText():
-                    camel = camel_value
-                    break
-            if camel is not None:
-                entity.setInterruptCategory(BswInterruptCategory().setValue(camel))
-            else:
+            camel_enum = BswInterruptCategory()
+            try:
+                camel_enum.setValue(literal.getText())
+            except ValueError:
                 self.notImplemented("Unsupported INTERRUPT-CATEGORY <%s>" % literal.getText())
+            else:
+                entity.setInterruptCategory(camel_enum)
         entity.setInterruptSource(self.getChildElementOptionalString(element, "INTERRUPT-SOURCE"))
 
     def readBswInternalBehaviorEntities(self, element: ET.Element, behavior: BswInternalBehavior):
@@ -6229,15 +5775,13 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIdentifiable(element, point)
         literal = self.getChildElementOptionalLiteral(element, "SW-IMPL-POLICY")
         if literal is not None:
-            camel = None
-            for camel_value, token in SW_IMPL_POLICY_XML_MAP.items():
-                if token == literal.getText():
-                    camel = camel_value
-                    break
-            if camel is not None:
-                point.setSwImplPolicy(SwImplPolicyEnum().setValue(camel))
-            else:
+            camel_enum = SwImplPolicyEnum()
+            try:
+                camel_enum.setValue(literal.getText())
+            except ValueError:
                 self.notImplemented("Unsupported SW-IMPL-POLICY <%s>" % literal.getText())
+            else:
+                point.setSwImplPolicy(camel_enum)
 
     def readBswInternalBehaviorInternalTriggeringPoints(self, element: ET.Element, behavior: BswInternalBehavior):
         for child_element in self.findall(element, "INTERNAL-TRIGGERING-POINTS/*"):
@@ -6318,15 +5862,13 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIdentifiable(element, trigger)
         literal = self.getChildElementOptionalLiteral(element, "SW-IMPL-POLICY")
         if literal is not None:
-            camel = None
-            for camel_value, token in SW_IMPL_POLICY_XML_MAP.items():
-                if token == literal.getText():
-                    camel = camel_value
-                    break
-            if camel is not None:
-                trigger.setSwImplPolicy(SwImplPolicyEnum().setValue(camel))
-            else:
+            camel_enum = SwImplPolicyEnum()
+            try:
+                camel_enum.setValue(literal.getText())
+            except ValueError:
                 self.notImplemented("Unsupported SW-IMPL-POLICY <%s>" % literal.getText())
+            else:
+                trigger.setSwImplPolicy(camel_enum)
         period_element = self.find(element, "TRIGGER-PERIOD")
         if period_element is not None:
             period = MultidimensionalTime()
@@ -6381,15 +5923,13 @@ class ARXMLParser(AbstractARXMLParser):
         relationship.setToRef(self.getChildElementOptionalRefType(element, "TO-REF"))
         literal = self.getChildElementOptionalLiteral(element, "BSW-ENTRY-RELATIONSHIP-TYPE")
         if literal is not None:
-            camel = None
-            for camel_value, token in BSW_ENTRY_RELATIONSHIP_XML_MAP.items():
-                if token == literal.getText():
-                    camel = camel_value
-                    break
-            if camel is not None:
-                relationship.setBswEntryRelationshipType(BswEntryRelationshipEnum().setValue(camel))
-            else:
+            camel_enum = BswEntryRelationshipEnum()
+            try:
+                camel_enum.setValue(literal.getText())
+            except ValueError:
                 self.notImplemented("Unsupported BSW-ENTRY-RELATIONSHIP-TYPE <%s>" % literal.getText())
+            else:
+                relationship.setBswEntryRelationshipType(camel_enum)
 
     def readBswModuleClientServerEntry(self, element: ET.Element, entry: BswModuleClientServerEntry):
         self.readReferrable(element, entry)
@@ -7389,15 +6929,13 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIdentifiable(element, point)
         literal = self.getChildElementOptionalLiteral(element, "SW-IMPL-POLICY")
         if literal is not None:
-            camel = None
-            for camel_value, token in SW_IMPL_POLICY_XML_MAP.items():
-                if token == literal.getText():
-                    camel = camel_value
-                    break
-            if camel is not None:
-                point.setSwImplPolicy(SwImplPolicyEnum().setValue(camel))
-            else:
+            camel_enum = SwImplPolicyEnum()
+            try:
+                camel_enum.setValue(literal.getText())
+            except ValueError:
                 self.notImplemented("Unsupported SW-IMPL-POLICY <%s>" % literal.getText())
+            else:
+                point.setSwImplPolicy(camel_enum)
 
     def readRunnableEntityInternalTriggeringPoints(self, element: ET.Element, parent: RunnableEntity):
         for child_element in self.findall(element, "INTERNAL-TRIGGERING-POINTS/*"):
@@ -7784,7 +7322,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readSwcModeSwitchEvent(self, element: ET.Element, event: SwcModeSwitchEvent):
         # self.logger.debug("Read SwcModeSwitchEvent <%s>" % event.getShortName())
         self.readRTEEvent(element, event)
-        event.setActivation(self._readEnumToken(element, "ACTIVATION", ModeActivationKind, MODE_ACTIVATION_KIND_XML_MAP))
+        event.setActivation(self.getChildElementOptionalEnumValue(element, "ACTIVATION", ModeActivationKind))
         self.readRModeInAtomicSwcInstanceRef(element, event)
 
     def readSwcModeManagerErrorEvent(self, element: ET.Element, event: SwcModeManagerErrorEvent):
@@ -7922,7 +7460,7 @@ class ARXMLParser(AbstractARXMLParser):
         props = None
         if child_element is not None:
             props = SwTextProps()
-            props.setArraySizeSemantics(self._readEnumToken(child_element, "ARRAY-SIZE-SEMANTICS", ArraySizeSemanticsEnum, ARRAY_SIZE_SEMANTICS_XML_MAP))
+            props.setArraySizeSemantics(self.getChildElementOptionalEnumValue(child_element, "ARRAY-SIZE-SEMANTICS", ArraySizeSemanticsEnum))
             props.setSwMaxTextSize(self.getChildElementOptionalIntegerValue(child_element, "SW-MAX-TEXT-SIZE"))
             props.setBaseTypeRef(self.getChildElementOptionalRefType(child_element, "BASE-TYPE-REF"))
             props.setSwFillCharacter(self.getChildElementOptionalIntegerValue(child_element, "SW-FILL-CHARACTER"))
@@ -8642,7 +8180,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readSwCalprmAxisTypeProps(self, element: ET.Element, props: SwCalprmAxisTypeProps):
         props.setMaxGradient(self.getChildElementOptionalFloatValue(element, "MAX-GRADIENT"))
-        props.setMonotony(self._readEnumToken(element, "MONOTONY", MonotonyEnum, MONOTONY_XML_MAP))
+        props.setMonotony(self.getChildElementOptionalEnumValue(element, "MONOTONY", MonotonyEnum))
 
     def getSwAxisIndividual(self, element: ET.Element) -> SwAxisIndividual:
         props = SwAxisIndividual()
@@ -8704,14 +8242,14 @@ class ARXMLParser(AbstractARXMLParser):
         sw_axis_index = self.getChildElementOptionalLiteral(element, "SW-AXIS-INDEX")
         if sw_axis_index is not None:
             axis.setSwAxisIndex(AxisIndexType().setValue(sw_axis_index.getValue()))
-        axis.setCategory(self._readEnumToken(element, "CATEGORY", CalprmAxisCategoryEnum, CALPRM_AXIS_CATEGORY_XML_MAP))
+        axis.setCategory(self.getChildElementOptionalEnumValue(element, "CATEGORY", CalprmAxisCategoryEnum))
         child_element = self.find(element, "SW-AXIS-INDIVIDUAL")
         if child_element is not None:
             axis.setSwCalprmAxisTypeProps(self.getSwAxisIndividual(child_element))
         child_element = self.find(element, "SW-AXIS-GROUPED")
         if child_element is not None:
             axis.setSwCalprmAxisTypeProps(self.getSwAxisGrouped(child_element))
-        axis.setSwCalibrationAccess(self._readEnumToken(element, "SW-CALIBRATION-ACCESS", SwCalibrationAccessEnum, SW_CALIBRATION_ACCESS_XML_MAP))
+        axis.setSwCalibrationAccess(self.getChildElementOptionalEnumValue(element, "SW-CALIBRATION-ACCESS", SwCalibrationAccessEnum))
         display_format = self.getChildElementOptionalLiteral(element, "DISPLAY-FORMAT")
         if display_format is not None:
             axis.setDisplayFormat(DisplayFormatString().setValue(display_format.getValue()))
@@ -8747,13 +8285,13 @@ class ARXMLParser(AbstractARXMLParser):
                 for annotation in self.getAnnotations(conditional_tag):
                     sw_data_def_props.addAnnotation(annotation)
 
-                sw_data_def_props.setDisplayPresentation(self._readEnumToken(conditional_tag, "DISPLAY-PRESENTATION", DisplayPresentationEnum, DISPLAY_PRESENTATION_XML_MAP))
+                sw_data_def_props.setDisplayPresentation(self.getChildElementOptionalEnumValue(conditional_tag, "DISPLAY-PRESENTATION", DisplayPresentationEnum))
                 sw_data_def_props.setStepSize(self.getChildElementOptionalFloatValue(conditional_tag, "STEP-SIZE"))
                 self.readSwDataDefPropsBits(conditional_tag, sw_data_def_props)
                 sw_data_def_props.setSwAddrMethodRef(self.getChildElementOptionalRefType(conditional_tag, "SW-ADDR-METHOD-REF"))
                 sw_data_def_props.setSwAlignment(cast(Optional[AlignmentType], self.getChildElementOptionalLiteral(conditional_tag, "SW-ALIGNMENT")))
                 sw_data_def_props.setBaseTypeRef(self.getChildElementOptionalRefType(conditional_tag, "BASE-TYPE-REF"))
-                sw_data_def_props.setSwCalibrationAccess(self._readEnumToken(conditional_tag, "SW-CALIBRATION-ACCESS", SwCalibrationAccessEnum, SW_CALIBRATION_ACCESS_XML_MAP))
+                sw_data_def_props.setSwCalibrationAccess(self.getChildElementOptionalEnumValue(conditional_tag, "SW-CALIBRATION-ACCESS", SwCalibrationAccessEnum))
                 sw_data_def_props.setSwCalprmAxisSet(self.getSwCalprmAxisSet(conditional_tag, "SW-CALPRM-AXIS-SET"))
                 sw_data_def_props.setSwTextProps(self.getSwTextProps(conditional_tag, "SW-TEXT-PROPS"))
                 self.readSwComparisonVariables(conditional_tag, sw_data_def_props)
@@ -8763,7 +8301,7 @@ class ARXMLParser(AbstractARXMLParser):
                 sw_data_def_props.setDisplayFormat(cast(Optional[DisplayFormatString], self.getChildElementOptionalLiteral(conditional_tag, "DISPLAY-FORMAT")))
                 sw_data_def_props.setImplementationDataTypeRef(self.getChildElementOptionalRefType(conditional_tag, "IMPLEMENTATION-DATA-TYPE-REF"))
                 self.readSwHostVariable(conditional_tag, sw_data_def_props)
-                sw_data_def_props.setSwImplPolicy(self._readEnumToken(conditional_tag, "SW-IMPL-POLICY", SwImplPolicyEnum, SW_IMPL_POLICY_XML_MAP))
+                sw_data_def_props.setSwImplPolicy(self.getChildElementOptionalEnumValue(conditional_tag, "SW-IMPL-POLICY", SwImplPolicyEnum))
                 sw_data_def_props.setAdditionalNativeTypeQualifier(cast(Optional[NativeDeclarationString], self.getChildElementOptionalLiteral(conditional_tag, "ADDITIONAL-NATIVE-TYPE-QUALIFIER")))
                 sw_data_def_props.setSwIntendedResolution(self.getChildElementOptionalNumericalValue(conditional_tag, "SW-INTENDED-RESOLUTION"))
                 sw_data_def_props.setSwInterpolationMethod(cast(Optional[Identifier], self.getChildElementOptionalLiteral(conditional_tag, "SW-INTERPOLATION-METHOD")))
@@ -8909,8 +8447,8 @@ class ARXMLParser(AbstractARXMLParser):
         self.readAutosarDataType(element, cast(AutosarDataType, impl_data_type_element))
         impl_data_type_element.setArrayImplPolicy(cast(Optional[ArrayImplPolicyEnum], self.getChildElementOptionalLiteral(element, "ARRAY-IMPL-POLICY")))
         impl_data_type_element.setArraySize(self.getChildElementOptionalPositiveInteger(element, "ARRAY-SIZE"))
-        impl_data_type_element.setArraySizeHandling(self._readEnumToken(element, "ARRAY-SIZE-HANDLING", ArraySizeHandlingEnum, ARRAY_SIZE_HANDLING_XML_MAP))
-        impl_data_type_element.setArraySizeSemantics(self._readEnumToken(element, "ARRAY-SIZE-SEMANTICS", ArraySizeSemanticsEnum, ARRAY_SIZE_SEMANTICS_XML_MAP))
+        impl_data_type_element.setArraySizeHandling(self.getChildElementOptionalEnumValue(element, "ARRAY-SIZE-HANDLING", ArraySizeHandlingEnum))
+        impl_data_type_element.setArraySizeSemantics(self.getChildElementOptionalEnumValue(element, "ARRAY-SIZE-SEMANTICS", ArraySizeSemanticsEnum))
         impl_data_type_element.setIsOptional(self.getChildElementOptionalBooleanValue(element, "IS-OPTIONAL"))
         self.readImplementationDataTypeSubElements(element, cast(ImplementationDataType, impl_data_type_element))
 
@@ -8936,7 +8474,7 @@ class ARXMLParser(AbstractARXMLParser):
         definition.setBaseTypeSize(self.getChildElementOptionalPositiveInteger(element, "BASE-TYPE-SIZE"))
         definition.setBaseTypeEncoding(cast(Optional[BaseTypeEncodingString], self.getChildElementOptionalLiteral(element, "BASE-TYPE-ENCODING")))
         definition.setMemAlignment(self.getChildElementOptionalPositiveInteger(element, "MEM-ALIGNMENT"))
-        definition.setByteOrder(self._readEnumToken(element, "BYTE-ORDER", ByteOrderEnum, BYTE_ORDER_XML_MAP))
+        definition.setByteOrder(self.getChildElementOptionalEnumValue(element, "BYTE-ORDER", ByteOrderEnum))
         definition.setNativeDeclaration(cast(Optional[NativeDeclarationString], self.getChildElementOptionalLiteral(element, "NATIVE-DECLARATION")))
 
     def readSwBaseType(self, element: ET.Element, data_type: SwBaseType):
@@ -8968,7 +8506,7 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "COMPOSITE-NETWORK-REPRESENTATIONS/COMPOSITE-NETWORK-REPRESENTATION"):
             com_spec.addCompositeNetworkRepresentation(self.getCompositeNetworkRepresentation(child_element))
         com_spec.setDataElementRef(self.getChildElementOptionalRefType(element, "DATA-ELEMENT-REF"))
-        com_spec.setHandleOutOfRange(self._readEnumToken(element, "HANDLE-OUT-OF-RANGE", HandleOutOfRangeEnum, HANDLE_OUT_OF_RANGE_XML_MAP))
+        com_spec.setHandleOutOfRange(self.getChildElementOptionalEnumValue(element, "HANDLE-OUT-OF-RANGE", HandleOutOfRangeEnum))
         com_spec.setHandleOutOfRangeStatus(cast(Optional[HandleOutOfRangeStatusEnum], self.getChildElementOptionalLiteral(element, "HANDLE-OUT-OF-RANGE-STATUS")))
         com_spec.setMaxDeltaCounterInit(self.getChildElementOptionalPositiveInteger(element, "MAX-DELTA-COUNTER-INIT"))
         com_spec.setMaxNoNewOrRepeatedData(self.getChildElementOptionalPositiveInteger(element, "MAX-NO-NEW-OR-REPEATED-DATA"))
@@ -8999,15 +8537,13 @@ class ARXMLParser(AbstractARXMLParser):
         access.setAccessedVariable(self.getAutosarVariableRef(element, "ACCESSED-VARIABLE"))
         literal = self.getChildElementOptionalLiteral(element, "SCOPE")
         if literal is not None:
-            camel = None
-            for camel_value, token in VARIABLE_ACCESS_SCOPE_XML_MAP.items():
-                if token == literal.getText():
-                    camel = camel_value
-                    break
-            if camel is not None:
-                access.setScope(VariableAccessScopeEnum().setValue(camel))
-            else:
+            camel_enum = VariableAccessScopeEnum()
+            try:
+                camel_enum.setValue(literal.getText())
+            except ValueError:
                 self.notImplemented("Unsupported SCOPE <%s>" % literal.getText())
+            else:
+                access.setScope(camel_enum)
 
     def getTransformationComSpecProps(self, element: ET.Element) -> Optional[TransformationComSpecProps]:
         child = self.find(element, "*")
@@ -9166,7 +8702,7 @@ class ARXMLParser(AbstractARXMLParser):
         com_spec.setFilter(self.getDataFilter(element, "FILTER"))
         com_spec.setHandleDataStatus(self.getChildElementOptionalBooleanValue(element, "HANDLE-DATA-STATUS"))
         com_spec.setHandleNeverReceived(self.getChildElementOptionalBooleanValue(element, "HANDLE-NEVER-RECEIVED"))
-        com_spec.setHandleTimeoutType(self._readEnumToken(element, "HANDLE-TIMEOUT-TYPE", HandleTimeoutEnum, HANDLE_TIMEOUT_XML_MAP))
+        com_spec.setHandleTimeoutType(self.getChildElementOptionalEnumValue(element, "HANDLE-TIMEOUT-TYPE", HandleTimeoutEnum))
         com_spec.setInitValue(self.getInitValue(element))
         com_spec.setTimeoutSubstitutionValue(self.getChildValueSpecification(element, "TIMEOUT-SUBSTITUTION-VALUE"))
         return com_spec
@@ -9346,7 +8882,7 @@ class ARXMLParser(AbstractARXMLParser):
             self.readARObject(child_element, props)
             props.setDataUpdatePeriod(self.getChildElementOptionalTimeValue(child_element, "DATA-UPDATE-PERIOD"))
             props.setMinimumSendInterval(self.getChildElementOptionalTimeValue(child_element, "MINIMUM-SEND-INTERVAL"))
-            props.setTransmissionMode(self._readEnumToken(child_element, "TRANSMISSION-MODE", TransmissionModeDefinitionEnum, TRANSMISSION_MODE_DEFINITION_XML_MAP))
+            props.setTransmissionMode(self.getChildElementOptionalEnumValue(child_element, "TRANSMISSION-MODE", TransmissionModeDefinitionEnum))
             return props
         return None
 
@@ -9355,7 +8891,7 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "COMPOSITE-NETWORK-REPRESENTATIONS/COMPOSITE-NETWORK-REPRESENTATION"):
             com_spec.addCompositeNetworkRepresentation(self.getCompositeNetworkRepresentation(child_element))
         com_spec.setDataElementRef(self.getChildElementOptionalRefType(element, "DATA-ELEMENT-REF"))
-        com_spec.setHandleOutOfRange(self._readEnumToken(element, "HANDLE-OUT-OF-RANGE", HandleOutOfRangeEnum, HANDLE_OUT_OF_RANGE_XML_MAP))
+        com_spec.setHandleOutOfRange(self.getChildElementOptionalEnumValue(element, "HANDLE-OUT-OF-RANGE", HandleOutOfRangeEnum))
         com_spec.setNetworkRepresentation(self.getSwDataDefProps(element, "NETWORK-REPRESENTATION"))
         com_spec.setTransmissionAcknowledge(self.readTransmissionAcknowledgementRequest(element))
         com_spec.setTransmissionProps(self.getTransmissionComSpecProps(element, "TRANSMISSION-PROPS"))
@@ -10407,7 +9943,7 @@ class ARXMLParser(AbstractARXMLParser):
     def getSwAxisCont(self, element: ET.Element) -> SwAxisCont:
         axis_cont = SwAxisCont()
         self.readARObject(element, axis_cont)
-        axis_cont.setCategory(self._readEnumToken(element, "CATEGORY", CalprmAxisCategoryEnum, CALPRM_AXIS_CATEGORY_XML_MAP))
+        axis_cont.setCategory(self.getChildElementOptionalEnumValue(element, "CATEGORY", CalprmAxisCategoryEnum))
         axis_cont.setUnitRef(self.getChildElementOptionalRefType(element, "UNIT-REF"))
         axis_cont.setUnitDisplayName(self.getSingleLanguageUnitNames(element, "UNIT-DISPLAY-NAME"))
         axis_cont.setSwAxisIndex(self.getChildElementOptionalAxisIndexType(element, "SW-AXIS-INDEX"))
@@ -10449,7 +9985,7 @@ class ARXMLParser(AbstractARXMLParser):
     def getRuleBasedAxisCont(self, element: ET.Element) -> RuleBasedAxisCont:
         cont = RuleBasedAxisCont()
         self.readARObject(element, cont)
-        cont.setCategory(self._readEnumToken(element, "CATEGORY", CalprmAxisCategoryEnum, CALPRM_AXIS_CATEGORY_XML_MAP))
+        cont.setCategory(self.getChildElementOptionalEnumValue(element, "CATEGORY", CalprmAxisCategoryEnum))
         cont.setUnitRef(self.getChildElementOptionalRefType(element, "UNIT-REF"))
         cont.setSwArraysize(self.getValueList(element, "SW-ARRAYSIZE"))
         cont.setSwAxisIndex(self.getChildElementOptionalAxisIndexType(element, "SW-AXIS-INDEX"))
@@ -10599,7 +10135,7 @@ class ARXMLParser(AbstractARXMLParser):
                 constrs.addScaleConstr(self.readScaleConstr(sc_element))
             constrs.setMaxGradient(self.getChildElementOptionalNumericalValue(child_element, "MAX-GRADIENT"))
             constrs.setMaxDiff(self.getChildElementOptionalNumericalValue(child_element, "MAX-DIFF"))
-            constrs.setMonotony(self._readEnumToken(child_element, "MONOTONY", MonotonyEnum, MONOTONY_XML_MAP))
+            constrs.setMonotony(self.getChildElementOptionalEnumValue(child_element, "MONOTONY", MonotonyEnum))
             parent.setInternalConstrs(constrs)
 
     def readScaleConstr(self, element: ET.Element) -> ScaleConstr:
@@ -10623,7 +10159,7 @@ class ARXMLParser(AbstractARXMLParser):
             constrs.setUpperLimit(self.getChildLimitElement(child_element, "UPPER-LIMIT"))
             constrs.setMaxDiff(self.getChildElementOptionalNumericalValue(child_element, "MAX-DIFF"))
             constrs.setMaxGradient(self.getChildElementOptionalNumericalValue(child_element, "MAX-GRADIENT"))
-            constrs.setMonotony(self._readEnumToken(child_element, "MONOTONY", MonotonyEnum, MONOTONY_XML_MAP))
+            constrs.setMonotony(self.getChildElementOptionalEnumValue(child_element, "MONOTONY", MonotonyEnum))
             for sc_element in self.findall(child_element, "SCALE-CONSTRS/SCALE-CONSTR"):
                 constrs.addScaleConstr(self.readScaleConstr(sc_element))
             constrs.setUnitRef(self.getChildElementOptionalRefType(child_element, "UNIT-REF"))
@@ -10824,8 +10360,8 @@ class ARXMLParser(AbstractARXMLParser):
             self.logger.debug("Read ApplicationArrayElement %s" % short_name)
             array_element = parent.createApplicationArrayElement(short_name)
             self.readApplicationCompositeElementDataPrototype(child_element, array_element)
-            array_element.setArraySizeHandling(self._readEnumToken(child_element, "ARRAY-SIZE-HANDLING", ArraySizeHandlingEnum, ARRAY_SIZE_HANDLING_XML_MAP))
-            array_element.setArraySizeSemantics(self._readEnumToken(child_element, "ARRAY-SIZE-SEMANTICS", ArraySizeSemanticsEnum, ARRAY_SIZE_SEMANTICS_XML_MAP))
+            array_element.setArraySizeHandling(self.getChildElementOptionalEnumValue(child_element, "ARRAY-SIZE-HANDLING", ArraySizeHandlingEnum))
+            array_element.setArraySizeSemantics(self.getChildElementOptionalEnumValue(child_element, "ARRAY-SIZE-SEMANTICS", ArraySizeSemanticsEnum))
             array_element.setIndexDataTypeRef(self.getChildElementOptionalRefType(child_element, "INDEX-DATA-TYPE-REF"))
             array_element.setMaxNumberOfElements(self.getChildElementOptionalPositiveInteger(child_element, "MAX-NUMBER-OF-ELEMENTS"))
 
@@ -12961,7 +12497,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.logger.debug("Read DiagnosticEvent <%s>" % event.getShortName())
         self.readIdentifiable(element, event)
         event.setAssociatedEventIdentification(self.getChildElementOptionalPositiveInteger(element, "ASSOCIATED-EVENT-IDENTIFICATION"))
-        event.setClearEventAllowedBehavior(self._readEnumToken(element, "CLEAR-EVENT-ALLOWED-BEHAVIOR", DiagnosticClearEventAllowedBehaviorEnum, DIAGNOSTIC_CLEAR_EVENT_ALLOWED_BEHAVIOR_XML_MAP))
+        event.setClearEventAllowedBehavior(self.getChildElementOptionalEnumValue(element, "CLEAR-EVENT-ALLOWED-BEHAVIOR", DiagnosticClearEventAllowedBehaviorEnum))
         threshold_element = self.find(element, "CONFIRMATION-THRESHOLD/POSITIVE-INTEGER-VALUE-VARIATION-POINT")
         if threshold_element is not None and threshold_element.text is not None and threshold_element.text.strip() != "":
             threshold = PositiveInteger()
@@ -12971,8 +12507,8 @@ class ARXMLParser(AbstractARXMLParser):
             indicator = DiagnosticConnectedIndicator()
             self.readDiagnosticConnectedIndicator(indicator_element, indicator)
             event.addConnectedIndicator(indicator)
-        event.setEventClearAllowed(self._readEnumToken(element, "EVENT-CLEAR-ALLOWED", DiagnosticEventClearAllowedEnum, DIAGNOSTIC_EVENT_CLEAR_ALLOWED_XML_MAP))
-        event.setEventKind(self._readEnumToken(element, "EVENT-KIND", DiagnosticEventKindEnum, DIAGNOSTIC_EVENT_KIND_XML_MAP))
+        event.setEventClearAllowed(self.getChildElementOptionalEnumValue(element, "EVENT-CLEAR-ALLOWED", DiagnosticEventClearAllowedEnum))
+        event.setEventKind(self.getChildElementOptionalEnumValue(element, "EVENT-KIND", DiagnosticEventKindEnum))
         event.setPrestorageFreezeFrame(self.getChildElementOptionalBooleanValue(element, "PRESTORAGE-FREEZE-FRAME"))
         event.setPrestoredFreezeframeStoredInNvm(self.getChildElementOptionalBooleanValue(element, "PRESTORED-FREEZEFRAME-STORED-IN-NVM"))
         event.setRecoverableInSameOperationCycle(self.getChildElementOptionalBooleanValue(element, "RECOVERABLE-IN-SAME-OPERATION-CYCLE"))
@@ -12986,7 +12522,7 @@ class ARXMLParser(AbstractARXMLParser):
             self.readDiagnosticParameter(parameter_element, parameter)
             record.addRecordElement(parameter)
         record.setRecordNumber(self.getChildElementOptionalPositiveInteger(element, "RECORD-NUMBER"))
-        record.setTrigger(self._readEnumToken(element, "TRIGGER", DiagnosticRecordTriggerEnum, DIAGNOSTIC_RECORD_TRIGGER_XML_MAP))
+        record.setTrigger(self.getChildElementOptionalEnumValue(element, "TRIGGER", DiagnosticRecordTriggerEnum))
         record.setUpdate(self.getChildElementOptionalBooleanValue(element, "UPDATE"))
 
     def readDiagnosticFreezeFrame(self, element: ET.Element, freeze_frame: DiagnosticFreezeFrame):
@@ -12998,7 +12534,7 @@ class ARXMLParser(AbstractARXMLParser):
             record_number = PositiveInteger()
             record_number.setValue(record_number_element.text.strip())
             freeze_frame.setRecordNumber(record_number)
-        freeze_frame.setTrigger(self._readEnumToken(element, "TRIGGER", DiagnosticRecordTriggerEnum, DIAGNOSTIC_RECORD_TRIGGER_XML_MAP))
+        freeze_frame.setTrigger(self.getChildElementOptionalEnumValue(element, "TRIGGER", DiagnosticRecordTriggerEnum))
         freeze_frame.setUpdate(self.getChildElementOptionalBooleanValue(element, "UPDATE"))
 
     def readDiagnosticFunctionIdentifier(self, element: ET.Element, identifier: DiagnosticFunctionIdentifier):
@@ -13087,7 +12623,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readDiagnosticTroubleCode(element, trouble_code)
         trouble_code.setDtcPropsRef(self.getChildElementOptionalRefType(element, "DTC-PROPS-REF"))
         trouble_code.setFmi(self.getChildElementOptionalPositiveInteger(element, "FMI"))
-        trouble_code.setKind(self._readEnumToken(element, "KIND", DiagnosticTroubleCodeJ1939DtcKindEnum, DIAGNOSTIC_TROUBLE_CODE_J1939_DTC_KIND_XML_MAP))
+        trouble_code.setKind(self.getChildElementOptionalEnumValue(element, "KIND", DiagnosticTroubleCodeJ1939DtcKindEnum))
         trouble_code.setNodeRef(self.getChildElementOptionalRefType(element, "NODE-REF"))
         trouble_code.setSpnRef(self.getChildElementOptionalRefType(element, "SPN-REF"))
 
@@ -13287,7 +12823,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.logger.debug("Read DiagnosticIumpr <%s>" % iumpr.getShortName())
         self.readIdentifiable(element, iumpr)
         iumpr.setEventRef(self.getChildElementOptionalRefType(element, "EVENT-REF"))
-        iumpr.setRatioKind(self._readEnumToken(element, "RATIO-KIND", DiagnosticIumprKindEnum, DIAGNOSTIC_IUMPR_KIND_XML_MAP))
+        iumpr.setRatioKind(self.getChildElementOptionalEnumValue(element, "RATIO-KIND", DiagnosticIumprKindEnum))
 
     def readDiagnosticIumprDenominatorGroup(self, element: ET.Element, group: DiagnosticIumprDenominatorGroup):
         self.logger.debug("Read DiagnosticIumprDenominatorGroup <%s>" % group.getShortName())
@@ -13354,7 +12890,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readDiagnosticOperationCycle(self, element: ET.Element, cycle: DiagnosticOperationCycle):
         self.logger.debug("Read DiagnosticOperationCycle <%s>" % cycle.getShortName())
         self.readIdentifiable(element, cycle)
-        cycle.setType(self._readEnumToken(element, "TYPE", DiagnosticOperationCycleTypeEnum, DIAGNOSTIC_OPERATION_CYCLE_TYPE_XML_MAP))
+        cycle.setType(self.getChildElementOptionalEnumValue(element, "TYPE", DiagnosticOperationCycleTypeEnum))
 
     def readDiagnosticOperationCyclePortMapping(self, element: ET.Element, mapping: DiagnosticOperationCyclePortMapping):
         self.readDiagnosticMapping(element, mapping)
@@ -13516,7 +13052,7 @@ class ARXMLParser(AbstractARXMLParser):
                 self.readDiagEventDebounceTimeBased(child_element, debounce_props.createDiagEventDebounceTimeBased(self.getShortName(child_element)))
             else:
                 self.notImplemented("Unsupported DiagEventDebounceAlgorithm <%s>" % tag_name)
-        debounce_props.setDebounceBehavior(self._readEnumToken(element, "DEBOUNCE-BEHAVIOR", DiagnosticDebounceBehaviorEnum, DIAGNOSTIC_DEBOUNCE_BEHAVIOR_XML_MAP))
+        debounce_props.setDebounceBehavior(self.getChildElementOptionalEnumValue(element, "DEBOUNCE-BEHAVIOR", DiagnosticDebounceBehaviorEnum))
         debounce_props.setDebounceCounterStorage(self.getChildElementOptionalBooleanValue(element, "DEBOUNCE-COUNTER-STORAGE"))
 
     def readDiagnosticCommonProps(self, element: ET.Element, common_props: DiagnosticCommonProps):
@@ -13528,23 +13064,19 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(conditional_element, "DEBOUNCE-ALGORITHM-PROPSS/DIAGNOSTIC-DEBOUNCE-ALGORITHM-PROPS"):
             debounce_props = common_props.createDebounceAlgorithmProps(self.getShortName(child_element))
             self.readDiagnosticDebounceAlgorithmProps(child_element, debounce_props)
-        common_props.setDefaultEndianness(self._readEnumToken(conditional_element, "DEFAULT-ENDIANNESS", ByteOrderEnum, BYTE_ORDER_XML_MAP))
+        common_props.setDefaultEndianness(self.getChildElementOptionalEnumValue(conditional_element, "DEFAULT-ENDIANNESS", ByteOrderEnum))
         common_props.setEventCombinationReportingBehavior(
-            self._readEnumToken(conditional_element, "EVENT-COMBINATION-REPORTING-BEHAVIOR", DiagnosticEventCombinationReportingBehaviorEnum, DIAGNOSTIC_EVENT_COMBINATION_REPORTING_BEHAVIOR_XML_MAP)
+            self.getChildElementOptionalEnumValue(conditional_element, "EVENT-COMBINATION-REPORTING-BEHAVIOR", DiagnosticEventCombinationReportingBehaviorEnum)
         )
         common_props.setMaxNumberOfRequestCorrectlyReceivedResponsePending(
             self.getChildElementOptionalPositiveInteger(conditional_element, "MAX-NUMBER-OF-REQUEST-CORRECTLY-RECEIVED-RESPONSE-PENDING")
         )
-        common_props.setOccurrenceCounterProcessing(
-            self._readEnumToken(conditional_element, "OCCURRENCE-COUNTER-PROCESSING", DiagnosticOccurrenceCounterProcessingEnum, DIAGNOSTIC_OCCURRENCE_COUNTER_PROCESSING_XML_MAP)
-        )
+        common_props.setOccurrenceCounterProcessing(self.getChildElementOptionalEnumValue(conditional_element, "OCCURRENCE-COUNTER-PROCESSING", DiagnosticOccurrenceCounterProcessingEnum))
         common_props.setResetConfirmedBitOnOverflow(self.getChildElementOptionalBooleanValue(conditional_element, "RESET-CONFIRMED-BIT-ON-OVERFLOW"))
         common_props.setResetPendingBitOnOverflow(self.getChildElementOptionalBooleanValue(conditional_element, "RESET-PENDING-BIT-ON-OVERFLOW"))
         common_props.setResponseOnAllRequestSids(self.getChildElementOptionalBooleanValue(conditional_element, "RESPONSE-ON-ALL-REQUEST-SIDS"))
         common_props.setResponseOnSecondDeclinedRequest(self.getChildElementOptionalBooleanValue(conditional_element, "RESPONSE-ON-SECOND-DECLINED-REQUEST"))
-        common_props.setTypeOfEventCombinationSupported(
-            self._readEnumToken(conditional_element, "TYPE-OF-EVENT-COMBINATION-SUPPORTED", DiagnosticEventCombinationBehaviorEnum, DIAGNOSTIC_EVENT_COMBINATION_BEHAVIOR_XML_MAP)
-        )
+        common_props.setTypeOfEventCombinationSupported(self.getChildElementOptionalEnumValue(conditional_element, "TYPE-OF-EVENT-COMBINATION-SUPPORTED", DiagnosticEventCombinationBehaviorEnum))
 
     def readDiagnosticContributionSet(self, element: ET.Element, contribution_set: DiagnosticContributionSet):
         self.logger.debug("Read DiagnosticContributionSet <%s>" % contribution_set.getShortName())
@@ -13615,7 +13147,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readDiagnosticDataElement(self, element: ET.Element, data_element: DiagnosticDataElement):
         self.readIdentifiable(element, data_element)
-        data_element.setArraySizeSemantics(self._readEnumToken(element, "ARRAY-SIZE-SEMANTICS", ArraySizeSemanticsEnum, ARRAY_SIZE_SEMANTICS_XML_MAP))
+        data_element.setArraySizeSemantics(self.getChildElementOptionalEnumValue(element, "ARRAY-SIZE-SEMANTICS", ArraySizeSemanticsEnum))
         data_element.setMaxNumberOfElements(self.getChildElementOptionalPositiveInteger(element, "MAX-NUMBER-OF-ELEMENTS"))
         data_element.setScalingInfoSize(self.getChildElementOptionalPositiveInteger(element, "SCALING-INFO-SIZE"))
         data_element.setSwDataDefProps(self.getSwDataDefProps(element, "SW-DATA-DEF-PROPS"))
@@ -13743,7 +13275,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.logger.debug("Read DdsLiveliness")
         self.readARObject(element, liveliness)
         liveliness.setLivelinessLeaseDuration(self.getChildElementOptionalFloatValue(element, "LIVELINESS-LEASE-DURATION"))
-        liveliness.setLivenessKind(self._readEnumToken(element, "LIVENESS-KIND", DdsLivenessKindEnum, DDS_LIVENESS_KIND_XML_MAP))
+        liveliness.setLivenessKind(self.getChildElementOptionalEnumValue(element, "LIVENESS-KIND", DdsLivenessKindEnum))
 
     def readDdsOwnershipStrength(self, element: ET.Element, ownership_strength: DdsOwnershipStrength):
         self.logger.debug("Read DdsOwnershipStrength")
@@ -13753,7 +13285,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readDdsOwnership(self, element: ET.Element, ownership: DdsOwnership):
         self.logger.debug("Read DdsOwnership")
         self.readARObject(element, ownership)
-        ownership.setOwnershipKind(self._readEnumToken(element, "OWNERSHIP-KIND", DdsOwnershipKindEnum, DDS_OWNERSHIP_KIND_XML_MAP))
+        ownership.setOwnershipKind(self.getChildElementOptionalEnumValue(element, "OWNERSHIP-KIND", DdsOwnershipKindEnum))
 
     def readDdsLatencyBudget(self, element: ET.Element, latency_budget: DdsLatencyBudget):
         self.logger.debug("Read DdsLatencyBudget")
@@ -13768,16 +13300,14 @@ class ARXMLParser(AbstractARXMLParser):
     def readDdsDurability(self, element: ET.Element, durability: DdsDurability):
         self.logger.debug("Read DdsDurability")
         self.readARObject(element, durability)
-        durability.setDurabilityKind(self._readEnumToken(element, "DURABILITY-KIND", DdsDurabilityKindEnum, DDS_DURABILITY_KIND_XML_MAP))
+        durability.setDurabilityKind(self.getChildElementOptionalEnumValue(element, "DURABILITY-KIND", DdsDurabilityKindEnum))
 
     def readDdsDurabilityService(self, element: ET.Element, durability_service: DdsDurabilityService):
         self.logger.debug("Read DdsDurabilityService")
         self.readARObject(element, durability_service)
         durability_service.setDurabilityServiceCleanupDelay(self.getChildElementOptionalFloatValue(element, "DURABILITY-SERVICE-CLEANUP-DELAY"))
         durability_service.setDurabilityServiceHistoryDepth(self.getChildElementOptionalPositiveInteger(element, "DURABILITY-SERVICE-HISTORY-DEPTH"))
-        durability_service.setDurabilityServiceHistoryKind(
-            self._readEnumToken(element, "DURABILITY-SERVICE-HISTORY-KIND", DdsDurabilityServiceHistoryKindEnum, DDS_DURABILITY_SERVICE_HISTORY_KIND_XML_MAP)
-        )
+        durability_service.setDurabilityServiceHistoryKind(self.getChildElementOptionalEnumValue(element, "DURABILITY-SERVICE-HISTORY-KIND", DdsDurabilityServiceHistoryKindEnum))
         durability_service.setDurabilityServiceMaxInstances(self.getChildElementOptionalPositiveInteger(element, "DURABILITY-SERVICE-MAX-INSTANCES"))
         durability_service.setDurabilityServiceMaxSamples(self.getChildElementOptionalPositiveInteger(element, "DURABILITY-SERVICE-MAX-SAMPLES"))
         durability_service.setDurabilityServiceMaxSamplesPerInstance(self.getChildElementOptionalPositiveInteger(element, "DURABILITY-SERVICE-MAX-SAMPLES-PER-INSTANCE"))
@@ -13785,7 +13315,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readDdsReliability(self, element: ET.Element, reliability: DdsReliability):
         self.logger.debug("Read DdsReliability")
         self.readARObject(element, reliability)
-        reliability.setReliabilityKind(self._readEnumToken(element, "RELIABILITY-KIND", DdsReliabilityKindEnum, DDS_RELIABILITY_KIND_XML_MAP))
+        reliability.setReliabilityKind(self.getChildElementOptionalEnumValue(element, "RELIABILITY-KIND", DdsReliabilityKindEnum))
         reliability.setReliabilityMaxBlockingTime(self.getChildElementOptionalFloatValue(element, "RELIABILITY-MAX-BLOCKING-TIME"))
 
     def readDdsTransportPriority(self, element: ET.Element, transport_priority: DdsTransportPriority):
@@ -13801,12 +13331,12 @@ class ARXMLParser(AbstractARXMLParser):
     def readDdsDestinationOrder(self, element: ET.Element, destination_order: DdsDestinationOrder):
         self.logger.debug("Read DdsDestinationOrder")
         self.readARObject(element, destination_order)
-        destination_order.setDestinationOrderKind(self._readEnumToken(element, "DESTINATION-ORDER-KIND", DdsDestinationOrderKindEnum, DDS_DESTINATION_ORDER_KIND_XML_MAP))
+        destination_order.setDestinationOrderKind(self.getChildElementOptionalEnumValue(element, "DESTINATION-ORDER-KIND", DdsDestinationOrderKindEnum))
 
     def readDdsHistory(self, element: ET.Element, history: DdsHistory):
         self.logger.debug("Read DdsHistory")
         self.readARObject(element, history)
-        history.setHistoryKind(self._readEnumToken(element, "HISTORY-KIND", DdsHistoryKindEnum, DDS_HISTORY_KIND_XML_MAP))
+        history.setHistoryKind(self.getChildElementOptionalEnumValue(element, "HISTORY-KIND", DdsHistoryKindEnum))
         history.setHistoryOrderDepth(self.getChildElementOptionalPositiveInteger(element, "HISTORY-ORDER-DEPTH"))
 
     def readDdsCpPartition(self, element: ET.Element, partition: DdsCpPartition):
@@ -13953,25 +13483,23 @@ class ARXMLParser(AbstractARXMLParser):
         self.logger.debug("Read DiagnosticDynamicallyDefineDataIdentifierClass <%s>" % dddi_class.getShortName())
         self.readIdentifiable(element, dddi_class)
         dddi_class.setCheckPerSourceId(self.getChildElementOptionalBooleanValue(element, "CHECK-PER-SOURCE-ID"))
-        dddi_class.setConfigurationHandling(self._readEnumToken(element, "CONFIGURATION-HANDLING", DiagnosticHandleDDDIConfigurationEnum, DIAGNOSTIC_HANDLE_DDDI_CONFIGURATION_XML_MAP))
+        dddi_class.setConfigurationHandling(self.getChildElementOptionalEnumValue(element, "CONFIGURATION-HANDLING", DiagnosticHandleDDDIConfigurationEnum))
         for subfunction_element in self.findall(element, "SUBFUNCTIONS/SUBFUNCTION"):
             token = subfunction_element.text
-            camel = None
-            for camel_value, map_token in DIAGNOSTIC_DYNAMICALLY_DEFINE_DATA_IDENTIFIER_SUBFUNCTION_XML_MAP.items():
-                if map_token == token:
-                    camel = camel_value
-                    break
-            if camel is not None:
-                dddi_class.addSubfunction(DiagnosticDynamicallyDefineDataIdentifierSubfunctionEnum().setValue(camel))
-            else:
+            camel_enum = DiagnosticDynamicallyDefineDataIdentifierSubfunctionEnum()
+            try:
+                camel_enum.setValue(token)
+            except ValueError:
                 self.notImplemented("Unsupported SUBFUNCTION <%s>" % token)
+            else:
+                dddi_class.addSubfunction(camel_enum)
 
     def readDiagnosticEcuInstanceProps(self, element: ET.Element, props: DiagnosticEcuInstanceProps):
         self.logger.debug("Read DiagnosticEcuInstanceProps <%s>" % props.getShortName())
         self.readIdentifiable(element, props)
         for ref in self.getChildElementRefTypeList(element, "ECU-INSTANCE-REFS/ECU-INSTANCE-REF"):
             props.addEcuInstanceRef(ref)
-        props.setObdSupport(self._readEnumToken(element, "OBD-SUPPORT", DiagnosticObdSupportEnum, DIAGNOSTIC_OBD_SUPPORT_XML_MAP))
+        props.setObdSupport(self.getChildElementOptionalEnumValue(element, "OBD-SUPPORT", DiagnosticObdSupportEnum))
 
     def readDiagnosticEcuReset(self, element: ET.Element, ecu_reset: DiagnosticEcuReset):
         self.logger.debug("Read DiagnosticEcuReset <%s>" % ecu_reset.getShortName())
@@ -13990,34 +13518,22 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readDiagnosticMemoryDestination(self, element: ET.Element, destination: DiagnosticMemoryDestination):
         destination.setAgingRequiresTestedCycle(self.getChildElementOptionalBooleanValue(element, "AGING-REQUIRES-TESTED-CYCLE"))
-        destination.setClearDtcLimitation(self._readEnumToken(element, "CLEAR-DTC-LIMITATION", DiagnosticClearDtcLimitationEnum, DIAGNOSTIC_CLEAR_DTC_LIMITATION_XML_MAP))
+        destination.setClearDtcLimitation(self.getChildElementOptionalEnumValue(element, "CLEAR-DTC-LIMITATION", DiagnosticClearDtcLimitationEnum))
         destination.setDtcStatusAvailabilityMask(self.getChildElementOptionalPositiveInteger(element, "DTC-STATUS-AVAILABILITY-MASK"))
-        destination.setEventDisplacementStrategy(self._readEnumToken(element, "EVENT-DISPLACEMENT-STRATEGY", DiagnosticEventDisplacementStrategyEnum, DIAGNOSTIC_EVENT_DISPLACEMENT_STRATEGY_XML_MAP))
+        destination.setEventDisplacementStrategy(self.getChildElementOptionalEnumValue(element, "EVENT-DISPLACEMENT-STRATEGY", DiagnosticEventDisplacementStrategyEnum))
         destination.setMaxNumberOfEventEntries(self.getChildElementOptionalPositiveInteger(element, "MAX-NUMBER-OF-EVENT-ENTRIES"))
-        destination.setMemoryEntryStorageTrigger(self._readEnumToken(element, "MEMORY-ENTRY-STORAGE-TRIGGER", DiagnosticMemoryEntryStorageTriggerEnum, DIAGNOSTIC_MEMORY_ENTRY_STORAGE_TRIGGER_XML_MAP))
+        destination.setMemoryEntryStorageTrigger(self.getChildElementOptionalEnumValue(element, "MEMORY-ENTRY-STORAGE-TRIGGER", DiagnosticMemoryEntryStorageTriggerEnum))
         destination.setStatusBitHandlingTestFailedSinceLastClear(
-            self._readEnumToken(
-                element,
-                "STATUS-BIT-HANDLING-TEST-FAILED-SINCE-LAST-CLEAR",
-                DiagnosticStatusBitHandlingTestFailedSinceLastClearEnum,
-                DIAGNOSTIC_STATUS_BIT_HANDLING_TEST_FAILED_SINCE_LAST_CLEAR_XML_MAP,
-            )
+            self.getChildElementOptionalEnumValue(element, "STATUS-BIT-HANDLING-TEST-FAILED-SINCE-LAST-CLEAR", DiagnosticStatusBitHandlingTestFailedSinceLastClearEnum)
         )
         destination.setStatusBitStorageTestFailed(self.getChildElementOptionalBooleanValue(element, "STATUS-BIT-STORAGE-TEST-FAILED"))
-        destination.setTypeOfFreezeFrameRecordNumeration(
-            self._readEnumToken(
-                element,
-                "TYPE-OF-FREEZE-FRAME-RECORD-NUMERATION",
-                DiagnosticTypeOfFreezeFrameRecordNumerationEnum,
-                DIAGNOSTIC_TYPE_OF_FREEZE_FRAME_RECORD_NUMERATION_XML_MAP,
-            )
-        )
+        destination.setTypeOfFreezeFrameRecordNumeration(self.getChildElementOptionalEnumValue(element, "TYPE-OF-FREEZE-FRAME-RECORD-NUMERATION", DiagnosticTypeOfFreezeFrameRecordNumerationEnum))
 
     def readDiagnosticMemoryDestinationPrimary(self, element: ET.Element, primary: DiagnosticMemoryDestinationPrimary):
         self.logger.debug("Read DiagnosticMemoryDestinationPrimary <%s>" % primary.getShortName())
         self.readIdentifiable(element, primary)
         self.readDiagnosticMemoryDestination(element, primary)
-        primary.setTypeOfDtcSupported(self._readEnumToken(element, "TYPE-OF-DTC-SUPPORTED", DiagnosticTypeOfDtcSupportedEnum, DIAGNOSTIC_TYPE_OF_DTC_SUPPORTED_XML_MAP))
+        primary.setTypeOfDtcSupported(self.getChildElementOptionalEnumValue(element, "TYPE-OF-DTC-SUPPORTED", DiagnosticTypeOfDtcSupportedEnum))
 
     def readDiagnosticMeasurementIdentifier(self, element: ET.Element, identifier: DiagnosticMeasurementIdentifier):
         self.logger.debug("Read DiagnosticMeasurementIdentifier <%s>" % identifier.getShortName())
@@ -14044,7 +13560,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readDiagnosticConnectedIndicator(self, element: ET.Element, connected_indicator: DiagnosticConnectedIndicator):
         self.logger.debug("Read DiagnosticConnectedIndicator")
-        connected_indicator.setBehavior(self._readEnumToken(element, "BEHAVIOR", DiagnosticConnectedIndicatorBehaviorEnum, DIAGNOSTIC_CONNECTED_INDICATOR_BEHAVIOR_XML_MAP))
+        connected_indicator.setBehavior(self.getChildElementOptionalEnumValue(element, "BEHAVIOR", DiagnosticConnectedIndicatorBehaviorEnum))
         threshold_element = self.find(element, "HEALING-CYCLE-COUNTER-THRESHOLD/POSITIVE-INTEGER-VALUE-VARIATION-POINT")
         if threshold_element is not None and threshold_element.text is not None and threshold_element.text.strip() != "":
             threshold = PositiveInteger()
@@ -14101,7 +13617,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readDiagnosticEcuResetClass(self, element: ET.Element, ecu_reset_class: DiagnosticEcuResetClass):
         self.logger.debug("Read DiagnosticEcuResetClass <%s>" % ecu_reset_class.getShortName())
         self.readIdentifiable(element, ecu_reset_class)
-        ecu_reset_class.setRespondToReset(self._readEnumToken(element, "RESPOND-TO-RESET", DiagnosticResponseToEcuResetEnum, DIAGNOSTIC_RESPONSE_TO_ECU_RESET_XML_MAP))
+        ecu_reset_class.setRespondToReset(self.getChildElementOptionalEnumValue(element, "RESPOND-TO-RESET", DiagnosticResponseToEcuResetEnum))
 
     def readDiagnosticReadDataByIdentifierClass(self, element: ET.Element, read_data_by_identifier_class: DiagnosticReadDataByIdentifierClass):
         self.logger.debug("Read DiagnosticReadDataByIdentifierClass <%s>" % read_data_by_identifier_class.getShortName())
@@ -14112,7 +13628,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.logger.debug("Read DiagnosticPeriodicRate")
         self.readARObject(element, rate)
         rate.setPeriod(self.getChildElementOptionalTimeValue(element, "PERIOD"))
-        rate.setPeriodicRateCategory(self._readEnumToken(element, "PERIODIC-RATE-CATEGORY", DiagnosticPeriodicRateCategoryEnum, DIAGNOSTIC_PERIODIC_RATE_CATEGORY_XML_MAP))
+        rate.setPeriodicRateCategory(self.getChildElementOptionalEnumValue(element, "PERIODIC-RATE-CATEGORY", DiagnosticPeriodicRateCategoryEnum))
 
     def readDiagnosticReadDataByPeriodicID(self, element: ET.Element, read_data_by_periodic_id: DiagnosticReadDataByPeriodicID):
         self.logger.debug("Read DiagnosticReadDataByPeriodicID <%s>" % read_data_by_periodic_id.getShortName())
@@ -14153,7 +13669,7 @@ class ARXMLParser(AbstractARXMLParser):
             event_window = DiagnosticEventWindow()
             self.readDiagnosticEventWindow(child_element, event_window)
             response_on_event.addEventWindow(event_window)
-        response_on_event.setResponseOnEventAction(self._readEnumToken(element, "RESPONSE-ON-EVENT-ACTION", DiagnosticResponseOnEventActionEnum, DIAGNOSTIC_RESPONSE_ON_EVENT_ACTION_XML_MAP))
+        response_on_event.setResponseOnEventAction(self.getChildElementOptionalEnumValue(element, "RESPONSE-ON-EVENT-ACTION", DiagnosticResponseOnEventActionEnum))
         response_on_event.setResponseOnEventClass(self.getChildElementOptionalRefType(element, "RESPONSE-ON-EVENT-CLASS-REF"))
 
     def readDiagnosticResponseOnEventClass(self, element: ET.Element, response_on_event_class: DiagnosticResponseOnEventClass):
@@ -14236,7 +13752,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readDiagnosticEnvCompareCondition(self, element: ET.Element, condition: DiagnosticEnvCompareCondition):
         self.readARObject(element, condition)
-        condition.setCompareType(self._readEnumToken(element, "COMPARE-TYPE", DiagnosticCompareTypeEnum, DIAGNOSTIC_COMPARE_TYPE_XML_MAP))
+        condition.setCompareType(self.getChildElementOptionalEnumValue(element, "COMPARE-TYPE", DiagnosticCompareTypeEnum))
 
     def readDiagnosticEnvDataCondition(self, element: ET.Element, condition: DiagnosticEnvDataCondition):
         self.readDiagnosticEnvCompareCondition(element, condition)
@@ -14331,7 +13847,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readDiagnosticEventWindow(self, element: ET.Element, event_window: DiagnosticEventWindow):
         self.logger.debug("Read DiagnosticEventWindow")
         self.readARObject(element, event_window)
-        event_window.setEventWindowTime(self._readEnumToken(element, "EVENT-WINDOW-TIME", DiagnosticEventWindowTimeEnum, DIAGNOSTIC_EVENT_WINDOW_TIME_XML_MAP))
+        event_window.setEventWindowTime(self.getChildElementOptionalEnumValue(element, "EVENT-WINDOW-TIME", DiagnosticEventWindowTimeEnum))
 
     def readDiagnosticAccessPermission(self, element: ET.Element, permission: DiagnosticAccessPermission):
         self.logger.debug("Read DiagnosticAccessPermission <%s>" % permission.getShortName())
@@ -14631,7 +14147,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readSegmentPosition(self, element: ET.Element, position: SegmentPosition):
         self.readARObject(element, position)
-        position.setSegmentByteOrder(self._readEnumToken(element, "SEGMENT-BYTE-ORDER", ByteOrderEnum, BYTE_ORDER_XML_MAP))
+        position.setSegmentByteOrder(self.getChildElementOptionalEnumValue(element, "SEGMENT-BYTE-ORDER", ByteOrderEnum))
         position.setSegmentLength(self.getChildElementOptionalIntegerValue(element, "SEGMENT-LENGTH"))
         position.setSegmentPosition(self.getChildElementOptionalIntegerValue(element, "SEGMENT-POSITION"))
 
@@ -14702,7 +14218,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.logger.debug("Read MultiplexedIPdu <%s>" % ipdu.getShortName())
         self.readIPdu(element, ipdu)
         self.readMultiplexedIPduDynamicParts(element, ipdu)
-        ipdu.setSelectorFieldByteOrder(self._readEnumToken(element, "SELECTOR-FIELD-BYTE-ORDER", ByteOrderEnum, BYTE_ORDER_XML_MAP))
+        ipdu.setSelectorFieldByteOrder(self.getChildElementOptionalEnumValue(element, "SELECTOR-FIELD-BYTE-ORDER", ByteOrderEnum))
         ipdu.setSelectorFieldLength(self.getChildElementOptionalIntegerValue(element, "SELECTOR-FIELD-LENGTH"))
         ipdu.setSelectorFieldStartPosition(self.getChildElementOptionalIntegerValue(element, "SELECTOR-FIELD-START-POSITION"))
         self.readMultiplexedIPduStaticParts(element, ipdu)
@@ -14977,7 +14493,7 @@ class ARXMLParser(AbstractARXMLParser):
             self.logger.debug("readPduToFrameMapping %s" % short_name)
             mapping = parent.createPduToFrameMapping(short_name)
             self.readIdentifiable(child_element, mapping)
-            mapping.setPackingByteOrder(self._readEnumToken(child_element, "PACKING-BYTE-ORDER", ByteOrderEnum, BYTE_ORDER_XML_MAP))
+            mapping.setPackingByteOrder(self.getChildElementOptionalEnumValue(child_element, "PACKING-BYTE-ORDER", ByteOrderEnum))
             mapping.setPduRef(self.getChildElementOptionalRefType(child_element, "PDU-REF"))
             mapping.setStartPosition(self.getChildElementOptionalIntegerValue(child_element, "START-POSITION"))
             mapping.setUpdateIndicationBitPosition(self.getChildElementOptionalIntegerValue(child_element, "UPDATE-INDICATION-BIT-POSITION"))
@@ -15013,7 +14529,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIdentifiable(element, mapping)
         mapping.setISignalGroupRef(self.getChildElementOptionalRefType(element, "I-SIGNAL-GROUP-REF"))
         mapping.setISignalRef(self.getChildElementOptionalRefType(element, "I-SIGNAL-REF"))
-        mapping.setPackingByteOrder(self._readEnumToken(element, "PACKING-BYTE-ORDER", ByteOrderEnum, BYTE_ORDER_XML_MAP))
+        mapping.setPackingByteOrder(self.getChildElementOptionalEnumValue(element, "PACKING-BYTE-ORDER", ByteOrderEnum))
         mapping.setStartPosition(self.getChildElementOptionalUnlimitedInteger(element, "START-POSITION"))
         mapping.setTransferProperty(cast(Optional[TransferPropertyEnum], self.getChildElementOptionalLiteral(element, "TRANSFER-PROPERTY")))
         mapping.setUpdateIndicationBitPosition(self.getChildElementOptionalUnlimitedInteger(element, "UPDATE-INDICATION-BIT-POSITION"))
@@ -16231,7 +15747,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readSOMEIPTransformationDescription(self, element: ET.Element, desc: SOMEIPTransformationDescription):
         self.readTransformationDescription(element, desc)
         desc.setAlignment(self.getChildElementOptionalPositiveInteger(element, "ALIGNMENT"))
-        desc.setByteOrder(self._readEnumToken(element, "BYTE-ORDER", ByteOrderEnum, BYTE_ORDER_XML_MAP))
+        desc.setByteOrder(self.getChildElementOptionalEnumValue(element, "BYTE-ORDER", ByteOrderEnum))
         desc.setInterfaceVersion(self.getChildElementOptionalPositiveInteger(element, "INTERFACE-VERSION"))
 
     def readUserDefinedTransformationDescription(self, element: ET.Element, desc: UserDefinedTransformationDescription):
@@ -18782,7 +18298,7 @@ class ARXMLParser(AbstractARXMLParser):
         if props_element is not None:
             props = ISignalProps()
             self.readARObject(props_element, props)
-            props.setHandleOutOfRange(self._readEnumToken(props_element, "HANDLE-OUT-OF-RANGE", HandleOutOfRangeEnum, HANDLE_OUT_OF_RANGE_XML_MAP))
+            props.setHandleOutOfRange(self.getChildElementOptionalEnumValue(props_element, "HANDLE-OUT-OF-RANGE", HandleOutOfRangeEnum))
             signal.setISignalProps(props)
 
     def readISignalTransformationISignalProps(self, element: ET.Element, signal: ISignal):
@@ -20575,7 +20091,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIdentifiable(element, system)
         self.readSystemDocumentations(element, system)
         self.readSystemClientIdDefinitionSetRefs(element, system)
-        system.setContainerIPduHeaderByteOrder(self._readEnumToken(element, "CONTAINER-I-PDU-HEADER-BYTE-ORDER", ByteOrderEnum, BYTE_ORDER_XML_MAP))
+        system.setContainerIPduHeaderByteOrder(self.getChildElementOptionalEnumValue(element, "CONTAINER-I-PDU-HEADER-BYTE-ORDER", ByteOrderEnum))
         system.setEcuExtractVersion(self.getChildElementOptionalRevisionLabelString(element, "ECU-EXTRACT-VERSION"))
         self.readSystemFibexElementRefs(element, system)
         self.readSystemInterpolationRoutineMappingSetRefs(element, system)
@@ -22459,15 +21975,13 @@ class ARXMLParser(AbstractARXMLParser):
             acl_permission.addAclRoleRef(role_ref)
         acl_scope = self.find(element, "ACL-SCOPE")
         if acl_scope is not None:
-            literal = None
-            for literal_name, token in ACL_SCOPE_XML_MAP.items():
-                if token == acl_scope.text:
-                    literal = literal_name
-                    break
-            if literal is not None:
-                acl_permission.setAclScope(AclScopeEnum().setValue(literal))
-            else:
+            literal_enum = AclScopeEnum()
+            try:
+                literal_enum.setValue(acl_scope.text)
+            except ValueError:
                 self.notImplemented("Unsupported ACL-SCOPE <%s>" % acl_scope.text)
+            else:
+                acl_permission.setAclScope(literal_enum)
         return acl_permission
 
     def readAclObjectSet(self, element: ET.Element, acl_object_set: AclObjectSet) -> AclObjectSet:
@@ -22480,15 +21994,13 @@ class ARXMLParser(AbstractARXMLParser):
             acl_object_set.addAclObjectClass(literal)
         acl_scope = self.find(element, "ACL-SCOPE")
         if acl_scope is not None:
-            acl_literal: Optional[str] = None
-            for literal_name, token in ACL_SCOPE_XML_MAP.items():
-                if token == acl_scope.text:
-                    acl_literal = literal_name
-                    break
-            if acl_literal is not None:
-                acl_object_set.setAclScope(AclScopeEnum().setValue(acl_literal))
-            else:
+            acl_value = AclScopeEnum()
+            try:
+                acl_value.setValue(acl_scope.text)
+            except ValueError:
                 self.notImplemented("Unsupported ACL-SCOPE <%s>" % acl_scope.text)
+            else:
+                acl_object_set.setAclScope(acl_value)
         acl_object_set.setCollectionRef(self.getChildElementOptionalRefType(element, "COLLECTION-REF"))
         for blueprint_ref in self.getChildElementRefTypeList(element, "DERIVED-FROM-BLUEPRINT-REFS/DERIVED-FROM-BLUEPRINT-REF"):
             acl_object_set.addDerivedFromBlueprintRef(blueprint_ref)
@@ -22567,15 +22079,13 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIdentifiable(element, collection)
         auto_collect = self.find(element, "AUTO-COLLECT")
         if auto_collect is not None:
-            literal = None
-            for literal_name, token in AUTO_COLLECT_XML_MAP.items():
-                if token == auto_collect.text:
-                    literal = literal_name
-                    break
-            if literal is not None:
-                collection.setAutoCollect(AutoCollectEnum().setValue(literal))
-            else:
+            literal_enum = AutoCollectEnum()
+            try:
+                literal_enum.setValue(auto_collect.text)
+            except ValueError:
                 self.notImplemented("Unsupported AUTO-COLLECT <%s>" % auto_collect.text)
+            else:
+                collection.setAutoCollect(literal_enum)
         collection_semantics = self.find(element, "COLLECTION-SEMANTICS")
         if collection_semantics is not None:
             collection.setCollectionSemantics(NameToken().setValue(collection_semantics.text))

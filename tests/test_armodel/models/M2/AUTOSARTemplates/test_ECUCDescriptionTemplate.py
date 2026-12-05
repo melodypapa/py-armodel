@@ -104,7 +104,7 @@ class TestEcucModuleConfigurationValues:
 
     def test_set_implementation_config_variant(self):
         obj = _instantiate(EcucModuleConfigurationValues, "EcucModuleConfigurationValues")
-        variant = EcucConfigurationVariantEnum().setValue("VariantPreCompile")
+        variant = EcucConfigurationVariantEnum().setValue("VARIANT-PRE-COMPILE")
         result = obj.setImplementationConfigVariant(variant)
         assert result is obj
         assert obj.getImplementationConfigVariant() == variant

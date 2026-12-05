@@ -292,6 +292,7 @@ class AREnum(ARLiteral):
     # AREnum method parity checklist:
     # [ ] __init__                     [x] impl  [ ] docstring  [x] test
     # [ ] getEnumValues                [x] impl  [x] docstring  [ ] test
+    # [x] setValue                     [x] impl  [x] docstring  [x] test
     # [x] setEnumValues                [x] impl  [x] docstring  [x] test
     # [x] validateEnumValue            [x] impl  [x] docstring  [x] test
 
@@ -299,6 +300,26 @@ class AREnum(ARLiteral):
         super().__init__()
 
         self.enumValues: Sequence[str] = enum_values
+
+    def setValue(self, val: Optional[str]):
+        """
+        Sets the enumeration value if val is not None; rejects values that are
+        not part of the enumeration (empty strings are tolerated so empty XML
+        elements keep round-tripping as unset-like values).
+
+        Args:
+            val: The value to set
+
+        Returns:
+            self for method chaining
+
+        Raises:
+            ValueError: If val is not one of the enumeration values
+        """
+        if val is not None and val != "" and not self.validateEnumValue(val):
+            raise ValueError("Invalid value <%s> for enumeration <%s>; expected one of %s" % (val, type(self).__name__, list(self.enumValues)))
+        super().setValue(val)
+        return self
 
     def getEnumValues(self) -> Sequence[str]:
         """
@@ -952,8 +973,7 @@ class IntervalTypeEnum(AREnum):
     # (no methods) — enum value form serialized on Limit.intervalType, LimitValueVariationPoint.intervalType;
     # the XSD wire tokens (AR:INTERVAL-TYPE-ENUM--SIMPLE: CLOSED|INFINITE|OPEN — INFINITE carries
     # atp.Status="removed" in the XSD and is absent from the Table 5.88 Literal rows, so not modeled)
-    # differ from the camelCase spec literals and ride INTERVAL_TYPE_XML_MAP + _readEnumToken/
-    # _writeEnumToken in BOTH arxml_parser.py and arxml_writer.py (round-trip pinned on Limit)
+    # are validated by IntervalTypeEnum.setValue (round-trip pinned on Limit)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
     # The area is limited by the value given. The value itself is included. Tags: atp.EnumerationLiteralIndex=0
@@ -1455,8 +1475,7 @@ class MonotonyEnum(AREnum):
     # (no methods) — enum value form serialized on InternalConstrs.monotony, PhysConstrs.monotony,
     # SwCalprmAxisTypeProps.monotony; the XSD wire tokens (AR:MONOTONY-ENUM--SIMPLE: DECREASING,
     # INCREASING, MONOTONOUS, NO-MONOTONY, STRICT-MONOTONOUS, STRICTLY-DECREASING, STRICTLY-INCREASING)
-    # differ from the camelCase spec literals and ride MONOTONY_XML_MAP + _readEnumToken/_writeEnumToken
-    # in BOTH arxml_parser.py and arxml_writer.py (round-trip pinned on the consuming classes)
+    # are validated by MonotonyEnum.setValue (round-trip pinned on the consuming classes)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
     # This indicates that the related curve needs to be monotony decreasing. Tags: atp.EnumerationLiteralIndex=0

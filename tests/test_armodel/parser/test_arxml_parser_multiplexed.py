@@ -507,13 +507,13 @@ class TestSoAdRoutingGroupHandler:
 
         group = SoAdRoutingGroup(parent=_autosar_root(), short_name="routeGroup")
         element = _snip(
-            "<SHORT-NAME>routeGroup</SHORT-NAME>" "<EVENT-GROUP-CONTROL-TYPE>POSITIVE</EVENT-GROUP-CONTROL-TYPE>",
+            "<SHORT-NAME>routeGroup</SHORT-NAME>" "<EVENT-GROUP-CONTROL-TYPE>ACTIVATION-UNICAST</EVENT-GROUP-CONTROL-TYPE>",
             root_tag="SO-AD-ROUTING-GROUP",
         )
         parser.readSoAdRoutingGroup(element, group)
         assert group.getShortName() == "routeGroup"
         assert group.getEventGroupControlType() is not None
-        assert group.getEventGroupControlType().getValue() == "POSITIVE"
+        assert group.getEventGroupControlType().getValue() == "ACTIVATION-UNICAST"
 
     def test_readSoAdRoutingGroup_empty(self, parser):
         from armodel.models import SoAdRoutingGroup
