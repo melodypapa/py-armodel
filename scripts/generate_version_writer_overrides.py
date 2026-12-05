@@ -75,6 +75,13 @@ MANUAL_OVERRIDES: Dict[str, Set[str]] = {
     "R4.3.1": {"DiagnosticEventNeeds", "SignalServiceTranslationPropsSet"},
     "R23-11": set(),
 }
+# Class name -> XSD group holding the members emitted on the class element, for
+# classes whose content group is NOT the group sharing the class name (e.g. the
+# CommunicationController group is the VARIANTS wrapper while the members live in
+# COMMUNICATION-CONTROLLER-CONTENT).  Mapping by name alone would drop legal tags.
+CLASS_GROUP_OVERRIDES: Dict[str, str] = {
+    "CommunicationController": "COMMUNICATION-CONTROLLER-CONTENT",
+}
 
 
 def _is_removed(element: ET.Element) -> bool:
@@ -266,7 +273,7 @@ def compute_overrides() -> Dict[str, List[Tuple[str, str, str, List[str]]]]:
 
     overrides: Dict[str, List[Tuple[str, str, str, List[str]]]] = {"R4.3.1": [], "R23-11": []}
     for class_name in sorted(classes):
-        group = group_lookup.get(class_name.upper())
+        group = CLASS_GROUP_OVERRIDES.get(class_name, group_lookup.get(class_name.upper()))
         if group is None:
             continue
         if groups["R4.3.1"][group] == groups["R23-11"][group]:

@@ -7,7 +7,6 @@ from armodel.writer.arxml_writer import (
     DIAGNOSTIC_VALUE_ACCESS_XML_MAP,
     ET,
     ARXMLWriter,
-    CommunicationController,
     CompuScale,
     DataMapping,
     DiagnosticEventInfoNeeds,
@@ -36,9 +35,6 @@ class ARXMLWriterR23_11(ARXMLWriter):
     """
 
     # BEGIN GENERATED VERSION OVERRIDES
-    def writeCommunicationController(self, element: ET.Element, controller: CommunicationController):
-        pass
-
     def writeCompuScale(self, element: ET.Element, key: str, compu_scale: CompuScale):
         if compu_scale is not None:
             child_element = ET.SubElement(element, key)
