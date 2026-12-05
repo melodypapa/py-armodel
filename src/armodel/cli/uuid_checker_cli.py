@@ -4,10 +4,10 @@ import os.path
 import sys
 
 from armodel import __version__
+from armodel.arxml_io import ARXMLParserFactory
 from armodel.lib.cli_args_parser import InputFileParser
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Referrable
-from armodel.parser.arxml_parser import ARXMLParser
 
 
 def perform_uuid_duplicate_check(args):
@@ -51,10 +51,9 @@ def perform_uuid_duplicate_check(args):
         filenames = parser.parse()
 
         document = AUTOSAR().getInstance()
-        parser = ARXMLParser(options)
 
         for filename in filenames:
-            parser.load(filename, document)
+            ARXMLParserFactory.create_from_file(filename, options).load(filename, document)
 
         with open(args.OUTPUT, "w") as f_out:
             logger.info("Writing the duplicate UUIDs to <%s>", args.OUTPUT)

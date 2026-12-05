@@ -3,6 +3,7 @@ import logging
 import sys
 from typing import Optional
 
+from armodel.arxml_io import ARXMLParserFactory
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import BswInternalBehavior, BswModuleEntity
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import BswModuleEntry
@@ -16,7 +17,6 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.Datatypes i
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import ClientServerInterface, SenderReceiverInterface
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior import SwcInternalBehavior
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements import VariableAccess
-from armodel.parser import ARXMLParser
 
 
 def _ref_value(ref: Optional[RefType]) -> Optional[str]:
@@ -211,10 +211,9 @@ def cli_main():
         _usage()
 
     document = AUTOSAR().getInstance()
-    parser = ARXMLParser()
 
     for arxml_file in arxml_files:
-        parser.load(arxml_file, document)
+        ARXMLParserFactory.create_from_file(arxml_file).load(arxml_file, document)
 
     # obj = AUTOSAR.getInstance().find("/AUTOSAR_Platform/ImplementationDataTypes/uint8")
     # print(obj)

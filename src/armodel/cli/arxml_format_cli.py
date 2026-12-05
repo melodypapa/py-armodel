@@ -4,10 +4,9 @@ import os.path
 import sys
 
 from armodel import __version__
+from armodel.arxml_io import ARXMLParserFactory, ARXMLWriterFactory
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.parser.arxml_parser import ARXMLParser
 from armodel.transformer.admin_data import AdminDataTransformer
-from armodel.writer import ARXMLWriter
 
 
 def perform_format(args):
@@ -46,7 +45,7 @@ def perform_format(args):
             options["warning"] = True
 
         document = AUTOSAR().getInstance()
-        parser = ARXMLParser(options)
+        parser = ARXMLParserFactory.create_from_file(args.INPUT, options)
         parser.load(args.INPUT, document)
 
         if args.remove_admin_data:
@@ -55,7 +54,7 @@ def perform_format(args):
 
         writer_options = dict(options)
         writer_options["unescape_entities"] = args.unescape_entities
-        writer = ARXMLWriter(writer_options)
+        writer = ARXMLWriterFactory.create_for_document(document, writer_options)
         writer.save(args.OUTPUT, document)
 
     except Exception as e:

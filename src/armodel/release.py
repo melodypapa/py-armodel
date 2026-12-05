@@ -2,6 +2,13 @@
 
 from typing import Dict, Optional, Tuple
 
+R4_NAMESPACE = "http://autosar.org/schema/r4.0"
+LEGACY_NAMESPACE = "http://autosar.org"
+
+#: Release whose behaviour the base ARXMLParser/ARXMLWriter implement; documents
+#: without an explicit release fall back to it.
+DEFAULT_RELEASE = "R23-11"
+
 RELEASE_XSD_MAPPINGS: Dict[str, str] = {
     "3.2.3": "autosar.xsd",
     "4.0.3": "AUTOSAR_4-0-3.xsd",
@@ -42,3 +49,8 @@ def release_from_schema_location(schema_location: Optional[str]) -> Optional[str
     if not tokens:
         return None
     return _XSD_TO_RELEASE.get(tokens[-1].lower())
+
+
+def schema_location_for_release(release: str) -> str:
+    namespace = LEGACY_NAMESPACE if release == "3.2.3" else R4_NAMESPACE
+    return "%s %s" % (namespace, RELEASE_XSD_MAPPINGS[release])

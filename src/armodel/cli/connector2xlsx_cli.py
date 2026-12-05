@@ -3,9 +3,9 @@ import logging
 import os.path
 import sys
 
+from armodel.arxml_io import ARXMLParserFactory
 from armodel.lib import InputFileParser
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.parser import ARXMLParser
 from armodel.report import ConnectorXlsReport
 
 
@@ -55,10 +55,9 @@ def main():
             options["warning"] = True
 
         document = AUTOSAR().getInstance()
-        parser = ARXMLParser(options)
 
         for filename in filenames:
-            parser.load(filename, document)
+            ARXMLParserFactory.create_from_file(filename, options).load(filename, document)
 
         writer = ConnectorXlsReport()
         writer.import_data(document)

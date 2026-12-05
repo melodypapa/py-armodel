@@ -1584,6 +1584,7 @@ from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryArg, MsrQueryP1
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName, MultiLanguageOverviewParagraph, MultiLanguageParagraph, MultiLanguagePlainText, MultiLanguageVerbatim
 from armodel.models.M2.MSR.Documentation.TextModel.SingleLanguageData import SingleLanguageLongName, SlOverviewParagraph
 from armodel.writer.abstract_arxml_writer import AbstractARXMLWriter
+from armodel.release import DEFAULT_RELEASE, schema_location_for_release
 from armodel.validation import ARXMLValidator
 
 #: Mapping between BindingTimeEnum camelCase values and their XML attribute tokens
@@ -22997,15 +22998,13 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.info("Saving %s ..." % filename)
 
         schema_location = document.schema_location
-        if schema_location is not None:
-            ns_uri = schema_location.split(" ")[0]
-        else:
+        if schema_location is None:
             # No release was selected (document.clear() without setARRelease). Fall back to
             # the newest schema bundled with the package: naming a schema the validator does
             # not ship makes ARXMLValidator.for_document() return None, which silently skips
             # schema validation instead of reporting it.
-            ns_uri = "http://autosar.org/schema/r4.0"
-            schema_location = "http://autosar.org/schema/r4.0 AUTOSAR_00052.xsd"
+            schema_location = schema_location_for_release(DEFAULT_RELEASE)
+        ns_uri = schema_location.split(" ")[0]
 
         # Legacy R3.x releases use the pre-R4 namespace http://autosar.org
         self._legacy_namespace = ns_uri == "http://autosar.org"

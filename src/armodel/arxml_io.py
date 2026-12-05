@@ -1,5 +1,6 @@
 """Release-aware factory and facade for ARXML reading and writing."""
 
+import logging
 import xml.etree.ElementTree as ET
 from typing import Dict, Optional, Type
 
@@ -7,10 +8,12 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.parser.arxml_parser_r4_3_1 import ARXMLParserR4_3_1
 from armodel.parser.arxml_parser_r23_11 import ARXMLParserR23_11
-from armodel.release import release_from_schema_location
+from armodel.release import DEFAULT_RELEASE, release_from_schema_location
 from armodel.writer.arxml_writer import ARXMLWriter
 from armodel.writer.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
 from armodel.writer.arxml_writer_r23_11 import ARXMLWriterR23_11
+
+logger = logging.getLogger(__name__)
 
 XSI_SCHEMA_LOCATION = "{http://www.w3.org/2001/XMLSchema-instance}schemaLocation"
 
@@ -30,8 +33,12 @@ def sniff_release(filename: str) -> Optional[str]:
     for _, element in ET.iterparse(filename, events=("start",)):
         local_name = element.tag.rsplit("}", 1)[-1]
         if local_name != "AUTOSAR":
+            logger.debug("No AUTOSAR root element found in <%s>" % filename)
             break
-        return release_from_schema_location(element.get(XSI_SCHEMA_LOCATION))
+        release = release_from_schema_location(element.get(XSI_SCHEMA_LOCATION))
+        if release is None:
+            logger.debug("No known AUTOSAR release declared in <%s>" % filename)
+        return release
     return None
 
 
@@ -41,6 +48,8 @@ class ARXMLParserFactory(object):
     @classmethod
     def create(cls, release: Optional[str], options: Optional[Dict] = None) -> ARXMLParser:
         parser_class = _PARSERS.get(release or "", ARXMLParser)
+        if release is not None and parser_class is ARXMLParser:
+            logger.warning("No dedicated ARXML parser for release <%s>; using the base parser (%s behaviour)" % (release, DEFAULT_RELEASE))
         return parser_class(options)
 
     @classmethod
@@ -54,6 +63,8 @@ class ARXMLWriterFactory(object):
     @classmethod
     def create(cls, release: Optional[str], options: Optional[Dict] = None) -> ARXMLWriter:
         writer_class = _WRITERS.get(release or "", ARXMLWriter)
+        if release is not None and writer_class is ARXMLWriter:
+            logger.warning("No dedicated ARXML writer for release <%s>; using the base writer (%s behaviour)" % (release, DEFAULT_RELEASE))
         return writer_class(options)
 
     @classmethod

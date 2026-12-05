@@ -61,7 +61,6 @@ class AbstractARXMLWriter(ABC):
 
         self.options: Dict[str, Any] = {}
         self.options["warning"] = False
-        self.options["version"] = "4.2.2"
         self.options["unescape_entities"] = False
         self.options["validate"] = True
         self.logger = logging.getLogger()
