@@ -1,6 +1,6 @@
 import sys
 
-from scripts.run_tests import run_command
+from scripts.run_tests import generate_coverage_markdown, run_command
 
 
 def test_run_command_decodes_utf8_subprocess_output():
@@ -11,3 +11,13 @@ def test_run_command_decodes_utf8_subprocess_output():
 
     assert success is True
     assert output.strip() == "✓"
+
+
+def test_generate_coverage_markdown_creates_reports_dir(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+
+    generate_coverage_markdown(None, None)
+
+    report = tmp_path / "reports" / "coverage.md"
+    assert report.exists()
+    assert "Test Coverage Report" in report.read_text()
