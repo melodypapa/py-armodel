@@ -60,7 +60,6 @@ class TestARXMLWriterBasicMethods:
         writer = ARXMLWriter()
         assert writer is not None
         assert writer.options["warning"] is False
-        assert writer.options["version"] == "4.2.2"
 
     def test_initialization_with_warning_option(self):
         """Test ARXMLWriter initialization with warning option"""

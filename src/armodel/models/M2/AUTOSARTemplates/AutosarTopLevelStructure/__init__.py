@@ -24,7 +24,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior 
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import SystemSignal, SystemSignalGroup
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import BswSchedulableEntity, BswCalledEntity
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import BswModuleEntry
-from armodel.release import RELEASE_XSD_MAPPINGS
+from armodel.release import RELEASE_XSD_MAPPINGS, schema_location_for_release
 
 
 class FileInfoComment(ARObject):
@@ -471,10 +471,7 @@ class AbstractAUTOSAR(ARObject):
         if release not in self.release_xsd_mappings:
             raise ValueError("invalid AUTOSAR Release <%s>" % release)
         self.ar_release = release
-        if release == "3.2.3":
-            self.schema_location = "http://autosar.org %s" % self.release_xsd_mappings[release]
-        else:
-            self.schema_location = "http://autosar.org/schema/r4.0 %s" % self.release_xsd_mappings[release]
+        self.schema_location = schema_location_for_release(release)
         return self
 
     def setSchemaLocation(self, schema_location: Optional[str]):

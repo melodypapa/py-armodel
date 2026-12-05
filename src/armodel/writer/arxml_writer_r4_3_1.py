@@ -37,7 +37,6 @@ from armodel.writer.arxml_writer import (
     ClientServerOperation,
     Collection,
     CommunicationConnector,
-    CommunicationController,
     CompositeRuleBasedValueSpecification,
     CompositionSwComponentType,
     CompuScale,
@@ -392,9 +391,6 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
         self.setChildElementOptionalRefType(element, "COMM-CONTROLLER-REF", connector.getCommControllerRef())
         self.writeCommunicationConnectorEcuCommPortInstances(element, connector)
         self.setChildElementOptionalLiteral(element, "PNC-GATEWAY-TYPE", connector.getPncGatewayType())
-
-    def writeCommunicationController(self, element: ET.Element, controller: CommunicationController):
-        pass
 
     def writeCompositeRuleBasedValueSpecification(self, element: ET.Element, value_spec: CompositeRuleBasedValueSpecification):
         if value_spec is not None:

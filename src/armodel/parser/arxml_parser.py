@@ -2181,11 +2181,11 @@ DIAGNOSTIC_STATUS_BIT_HANDLING_TEST_FAILED_SINCE_LAST_CLEAR_XML_MAP = {
 }
 
 DIAGNOSTIC_TYPE_OF_DTC_SUPPORTED_XML_MAP = {
-    "ISO-11992--4": "ISO-11992-4",
-    "ISO-14229--1": "ISO-14229-1",
-    "ISO-15031--6": "ISO-15031-6",
-    "SAE-J-1939--73": "SAE-J-1939-73",
-    "SAE-J-2012--DA": "SAE-J-2012-DA",
+    "ISO-11992--4": "ISO-11992--4",
+    "ISO-14229--1": "ISO-14229--1",
+    "ISO-15031--6": "ISO-15031--6",
+    "SAE-J-1939--73": "SAE-J-1939--73",
+    "SAE-J-2012--DA": "SAE-J-2012--DA",
 }
 
 #: Mapping between DiagnosticTypeOfFreezeFrameRecordNumerationEnum literal values and their XML element text
@@ -4568,9 +4568,11 @@ class ARXMLParser(AbstractARXMLParser):
     def readDiagnosticEventNeeds(self, element: ET.Element, needs: DiagnosticEventNeeds):
         # self.logger.debug("Read DiagnosticEventNeeds <%s>" % needs.getShortName())
         self.readDiagnosticCapabilityElement(element, needs)
+        needs.setConsiderPtoStatus(self.getChildElementOptionalBooleanValue(element, "CONSIDER-PTO-STATUS"))
         for ref in self.getChildElementRefTypeList(element, "DEFERRING-FID-REFS/DEFERRING-FID-REF"):
             needs.addDeferringFidRef(ref)
         self.readDiagEventDebounceAlgorithm(element, needs)
+        needs.setDtcKind(self._readEnumToken(element, "DTC-KIND", DtcKindEnum, DTC_KIND_XML_MAP))
         needs.setInhibitingFidRef(self.getChildElementOptionalRefType(element, "INHIBITING-FID-REF"))
         for ref in self.getChildElementRefTypeList(element, "INHIBITING-SECONDARY-FID-REFS/INHIBITING-SECONDARY-FID-REF"):
             needs.addInhibitingSecondaryFidRef(ref)

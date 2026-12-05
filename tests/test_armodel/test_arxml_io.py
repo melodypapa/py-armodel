@@ -1,5 +1,7 @@
 """Tests for release sniffing, factories and the load/save facade."""
 
+import logging
+
 import pytest
 
 from armodel.arxml_io import ARXMLParserFactory, ARXMLWriterFactory, load, sniff_release
@@ -7,6 +9,8 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.parser.arxml_parser_r4_3_1 import ARXMLParserR4_3_1
 from armodel.parser.arxml_parser_r23_11 import ARXMLParserR23_11
+from armodel.release import release_from_schema_location, schema_location_for_release
+from armodel.writer.arxml_writer import ARXMLWriter
 from armodel.writer.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
 
 VALID_R4_3_1 = """<?xml version="1.0" encoding="UTF-8"?>
@@ -37,6 +41,41 @@ def test_factory_selects_by_release_with_base_fallback():
     assert isinstance(ARXMLParserFactory.create("4.3.1"), ARXMLParserR4_3_1)
     assert isinstance(ARXMLParserFactory.create("R23-11"), ARXMLParserR23_11)
     assert type(ARXMLParserFactory.create(None)) is ARXMLParser
+
+
+def test_factory_records_the_release_on_the_instance():
+    assert ARXMLParserFactory.create("4.3.1").release == "4.3.1"
+    assert ARXMLParserFactory.create(None).release is None
+    assert ARXMLWriterFactory.create("R23-11").release == "R23-11"
+    assert ARXMLWriterFactory.create(None).release is None
+    document = AUTOSAR.getInstance()
+    document.clear()
+    document.setARRelease("R23-11")
+    assert ARXMLWriterFactory.create_for_document(document).release == "R23-11"
+
+
+def test_factory_warns_when_a_declared_release_has_no_dedicated_class(caplog):
+    with caplog.at_level(logging.WARNING, logger="armodel.arxml_io"):
+        assert type(ARXMLParserFactory.create("4.2.2")) is ARXMLParser
+        assert type(ARXMLWriterFactory.create("4.2.2")) is ARXMLWriter
+    parser_warnings = [r for r in caplog.records if "parser" in r.message and "4.2.2" in r.message]
+    writer_warnings = [r for r in caplog.records if "writer" in r.message and "4.2.2" in r.message]
+    assert len(parser_warnings) == 1
+    assert len(writer_warnings) == 1
+
+
+def test_factory_is_silent_for_mapped_and_undeclared_releases(caplog):
+    with caplog.at_level(logging.WARNING, logger="armodel.arxml_io"):
+        ARXMLParserFactory.create("4.3.1")
+        ARXMLParserFactory.create(None)
+        ARXMLWriterFactory.create("R23-11")
+        ARXMLWriterFactory.create(None)
+    assert caplog.records == []
+
+
+def test_schema_location_for_release_round_trips_through_the_sniffer():
+    for release in ("3.2.3", "4.3.1", "R23-11"):
+        assert release_from_schema_location(schema_location_for_release(release)) == release
 
 
 def test_factory_selects_from_the_file(tmp_path):

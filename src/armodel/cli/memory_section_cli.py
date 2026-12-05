@@ -3,9 +3,9 @@ import logging
 import os.path
 import sys
 
+from armodel.arxml_io import ARXMLParserFactory
 from armodel.lib import InputFileParser, SystemSignalAnalyzer
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.parser import ARXMLParser
 
 
 def main():
@@ -50,14 +50,13 @@ def main():
         filenames = parser.parse()
 
         document = AUTOSAR().getInstance()
-        parser = ARXMLParser({"warning": True})
 
         format = "short"
         if args.format is not None and args.format.lower() == "long":
             format = "long"
 
         for filename in filenames:
-            parser.load(filename, document)
+            ARXMLParserFactory.create_from_file(filename, {"warning": True}).load(filename, document)
 
         analyzer = SystemSignalAnalyzer()
         analyzer.import_data(document)

@@ -50,14 +50,12 @@ class TestAbstractARXMLWriter:
         """Test concrete class initialization with default options"""
         writer = ConcreteARXMLWriter()
         assert writer.options["warning"] is False
-        assert writer.options["version"] == "4.2.2"
         assert writer.nsmap == {"xmlns": "http://autosar.org/schema/r4.0"}
 
     def test_concrete_class_initialization_with_warning_option(self):
         """Test concrete class initialization with warning option"""
         writer = ConcreteARXMLWriter(options={"warning": True})
         assert writer.options["warning"] is True
-        assert writer.options["version"] == "4.2.2"
 
     def test_raise_error_without_warning_mode(self):
         """Test _raiseError raises ValueError when warning mode is False"""
@@ -453,7 +451,6 @@ class TestARXMLWriterIntegration:
         """Test ARXMLWriter initialization"""
         writer = ARXMLWriter()
         assert writer.options["warning"] is False
-        assert writer.options["version"] == "4.2.2"
 
     def test_arxml_writer_with_warning_option(self):
         """Test ARXMLWriter with warning option"""

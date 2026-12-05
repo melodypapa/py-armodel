@@ -101,7 +101,7 @@ class TestWriteDiagnosticMemoryDestinationPrimary:
         assert child.find("STATUS-BIT-HANDLING-TEST-FAILED-SINCE-LAST-CLEAR").text == "STATUS-BIT-NORMAL"
         assert child.find("STATUS-BIT-STORAGE-TEST-FAILED").text == "false"
         assert child.find("TYPE-OF-FREEZE-FRAME-RECORD-NUMERATION").text == "CALCULATED"
-        assert child.find("TYPE-OF-DTC-SUPPORTED").text == "ISO-14229-1"
+        assert child.find("TYPE-OF-DTC-SUPPORTED").text == "ISO-14229--1"
 
     def test_write_unset_fields_emit_no_children(self):
         """Test that an element without own or base group values emits no attribute children (empty wrapper case)."""
@@ -129,7 +129,7 @@ class TestWriteDiagnosticMemoryDestinationPrimary:
         child = parent.find("DIAGNOSTIC-MEMORY-DESTINATION-PRIMARY")
         assert child is not None
         assert child.find("SHORT-NAME").text == "MemoryDestinationPrimary1"
-        assert child.find("TYPE-OF-DTC-SUPPORTED").text == "ISO-11992-4"
+        assert child.find("TYPE-OF-DTC-SUPPORTED").text == "ISO-11992--4"
 
     def test_round_trip_preserves_field_values(self):
         """Test the full set → save → reload → assert cycle over an ARPackage with own and inherited base field values."""
@@ -139,14 +139,10 @@ class TestWriteDiagnosticMemoryDestinationPrimary:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter(options={"validate": False}).save(
-                file_path, document
-            )  # known writer defect: writer's DiagnosticTypeOfDtcSupportedEnum token map emits ISO-14229-1 where the XSD requires ISO-14229--1 (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLWriter().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
-            ARXMLParser(options={"validate": False}).load(
-                file_path, document_2
-            )  # known writer defect: writer's DiagnosticTypeOfDtcSupportedEnum token map emits ISO-14229-1 where the XSD requires ISO-14229--1 (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLParser().load(file_path, document_2)
             package_2 = document_2.getARPackages()[0]
             primary_2 = package_2.getReferrableElement("MemoryDestinationPrimary1", DiagnosticMemoryDestinationPrimary)
             assert primary_2 is not None

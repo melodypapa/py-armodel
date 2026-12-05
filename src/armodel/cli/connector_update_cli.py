@@ -3,10 +3,9 @@ import logging
 import os.path
 import sys
 
+from armodel.arxml_io import ARXMLParserFactory, ARXMLWriterFactory
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.parser.arxml_parser import ARXMLParser
 from armodel.parser.connector_xlsx_parser import ConnectorXlsReader
-from armodel.writer.arxml_writer import ARXMLWriter
 
 
 def main():
@@ -53,14 +52,14 @@ def main():
             options["warning"] = True
 
         document = AUTOSAR().getInstance()
-        parser = ARXMLParser(options)
+        parser = ARXMLParserFactory.create_from_file(args.INPUT, options)
         parser.load(args.INPUT, document)
 
         reader = ConnectorXlsReader()
         reader.read(args.MAPPING)
         reader.update(document)
 
-        writer = ARXMLWriter()
+        writer = ARXMLWriterFactory.create_for_document(document)
         writer.save(args.OUTPUT, document)
 
     except Exception as e:

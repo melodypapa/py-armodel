@@ -38,7 +38,7 @@ class TestReadDiagnosticMemoryDestinationPrimary:
 
     def test_read_sets_type_of_dtc_supported(self, parser):
         """Test that TYPE-OF-DTC-SUPPORTED is read through the synced enum token map."""
-        primary = self._read(parser, "<TYPE-OF-DTC-SUPPORTED>ISO-14229-1</TYPE-OF-DTC-SUPPORTED>")
+        primary = self._read(parser, "<TYPE-OF-DTC-SUPPORTED>ISO-14229--1</TYPE-OF-DTC-SUPPORTED>")
         assert primary.getTypeOfDtcSupported() is not None
         assert primary.getTypeOfDtcSupported().getValue() == DiagnosticTypeOfDtcSupportedEnum.ISO14229_1
 
@@ -90,7 +90,7 @@ class TestReadDiagnosticMemoryDestinationPrimary:
             "<STATUS-BIT-HANDLING-TEST-FAILED-SINCE-LAST-CLEAR>STATUS-BIT-AGING-AND-DISPLACEMENT</STATUS-BIT-HANDLING-TEST-FAILED-SINCE-LAST-CLEAR>"
             "<STATUS-BIT-STORAGE-TEST-FAILED>true</STATUS-BIT-STORAGE-TEST-FAILED>"
             "<TYPE-OF-FREEZE-FRAME-RECORD-NUMERATION>CALCULATED</TYPE-OF-FREEZE-FRAME-RECORD-NUMERATION>"
-            "<TYPE-OF-DTC-SUPPORTED>SAE-J-1939-73</TYPE-OF-DTC-SUPPORTED>"
+            "<TYPE-OF-DTC-SUPPORTED>SAE-J-1939--73</TYPE-OF-DTC-SUPPORTED>"
         )
         primary = self._read(parser, inner)
         assert primary.getShortName() == "MemoryDestinationPrimary1"

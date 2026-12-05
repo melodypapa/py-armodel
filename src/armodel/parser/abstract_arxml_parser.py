@@ -65,6 +65,7 @@ class AbstractARXMLParser(ABC):
             raise TypeError("AbstractArxmlParser is an abstract class.")
 
         self.nsmap = {"xmlns": "http://autosar.org/schema/r4.0"}
+        self.release: Optional[str] = None
         self.options = {}
         self.options["warning"] = False
         self.options["validate"] = True
