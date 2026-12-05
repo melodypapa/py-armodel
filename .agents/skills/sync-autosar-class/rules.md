@@ -2382,3 +2382,28 @@ differs:
 
 Regression tests: `tests/test_scripts/test_audit_class_version_override.py`.
 
+
+## Rule 0031 — Enum values are XSD tokens; validation lives in `AREnum.setValue` *(added after the token-map removal, 2026-12-05)*
+
+The parser/writer token maps (`*_XML_MAP`) and their helpers (`_readEnumToken`/`_writeEnumToken`) are
+**removed**. An enum's literal values ARE its XML tokens, and acceptance is decided by the model:
+
+- `AREnum.setValue` validates via `validateEnumValue` and raises `ValueError` for values outside the
+  class literals (`None`/`""` stay tolerated as unset-like). An enum literal MUST be the wire token
+  from the spec `Enumeration` table / the XSD `--SIMPLE` enumeration — never a spec camelCase literal
+  (`VariantPreCompile` → `VARIANT-PRE-COMPILE`) and never an invented value. `CalprmAxisCategoryEnum`
+  (kebab → `COM_AXIS`/`FIX_AXIS`/`RES_AXIS`/`STD_AXIS`) is the precedent; the old kebab forms are
+  `atp.Status="removed"` in the XSD.
+- Reader: `self.getChildElementOptionalEnumValue(element, "TAG", EnumCls)` — a `ValueError` from
+  `setValue` routes through `notImplemented`, preserving the old "Unsupported <TAG> <value>" message
+  and warning-mode policy. Writer: `self.setChildElementOptionalEnumValue(element, "TAG", value)`
+  emits `getValue()` directly; add no translation or re-validation at the call site.
+- **Do not re-introduce token maps or reverse-lookup loops** for enum tokens. If a wire token is not
+  a member, fix the enum's literals (or the document) — not the call site.
+- New gate: `tests/test_armodel/test_enum_xsd_gate.py` cross-checks the literals of every `AREnum`
+  subclass against the R4.3.1 and R23-11 XSD enumerations. An enum whose literals exist only in the
+  newer release (R23-11-only feature domains: DDS_*, IPsec, IEEE1722, MACsec, TLS, newer
+  DIAGNOSTIC_*, …) must be added to `R23_11_ONLY_ENUMS` there; any other missing literal is a FAIL.
+- Checklist semantics are unchanged: the reader/writer columns for an enum-typed attribute are
+  satisfied by the two helpers above; `audit_class.py` (Rule 0001.7 MEMBER) keeps treating enums as
+  value-carried types and needs no per-member entry.

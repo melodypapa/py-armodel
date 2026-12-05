@@ -325,7 +325,10 @@ as each step finishes (*Rule 0018*).
 - **`AREnum`** — Step 2 tests member presence/values + instantiability
   (`MyEnum().setValue(MyEnum.MEMBER)`); Steps 5/6 are **N/A for a standalone enum** —
   it has no own XML element, so it is serialized as an attribute value on a *consuming*
-  class and round-tripped there (*Rules 0010–0011*).
+  class and round-tripped there (*Rules 0010–0011*). Literal values are the XSD wire
+  tokens and `AREnum.setValue` validates them; consuming readers/writers use
+  `getChildElementOptionalEnumValue`/`setChildElementOptionalEnumValue` — there are no
+  token maps (*Rule 0031*).
 - **No own spec table (XSD-only class, e.g. a concrete `<name>InstanceRef`)** — Step 1
   derives attributes from the XSD group, not a PDF table; the checklist stays all `[ ]`
   with no `# Spec verified: <RELEASE>` marker (*Rule 0002*). When fully synced from
