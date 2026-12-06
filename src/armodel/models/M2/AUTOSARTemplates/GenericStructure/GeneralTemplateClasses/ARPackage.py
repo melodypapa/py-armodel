@@ -47,7 +47,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     CalibrationParameterValue,
     FMFeatureDecomposition,
     DiagnosticCommonProps,
-    DiagnosticConnectedIndicator,
     DiagnosticControlEnableMaskBit,
     DiagnosticEventWindow,
     DiagnosticIumprGroupIdentifier,
@@ -60,6 +59,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     PhysicalDimensionMapping,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
+    DiagnosticConnectedIndicator,
     BlockState,
     DiagnosticAuthTransmitCertificateEvaluation,
     FMAttributeDef,

@@ -11,7 +11,6 @@ Burn-down is per root cause: one row group per shared cause.
 
 | Test | Root cause (one line) | Schema error (short) |
 | --- | --- | --- |
-| `tests/test_armodel/writer/test_writer_diagnostic_event.py::TestWriteDiagnosticEvent::test_round_trip_preserves_field_values` | `DIAGNOSTIC-CONNECTED-INDICATOR` written without its required `SHORT-NAME` (the C1 PIV-VP part is fixed) | `INDICATOR-REF: This element is not expected. Expected is (SHORT-NAME).` |
 | `tests/test_armodel/writer/test_writer_bsw_module.py::TestWriterBswInternalBehaviorFullSync::test_round_trip_full_sync_wrappers` | Writer writes `VARIATION-POINT-PROXYS` in the wrong position within `BSW-INTERNAL-BEHAVIOR` | `VARIATION-POINT-PROXYS: This element is not expected. Expected is one of (SCHEDULER-NAME-PREFIXS, RECEPTION-POLICYS, DISTINGUISHED-PARTITIONS).` |
 | `tests/test_armodel/writer/test_writer_signal_service_translation.py::TestSignalServiceTranslationWriter::test_round_trip_full` | Writer writes `SIGNAL-SERVICE-TRANSLATION-PROPS` in the wrong position (outside the `SIGNAL-SERVICE-TRANSLATION-PROPSS` wrapper) | `SIGNAL-SERVICE-TRANSLATION-PROPS: This element is not expected.` |
 | `tests/test_armodel/writer/test_writer_signal_service_translation.py::TestSignalServiceTranslationWriter::test_no_wrapper_when_empty` | same as above | same as above |
@@ -30,4 +29,4 @@ Shared root causes:
 - **C1 — PIV-VP group (fixed 2026-12-06):** the writer now writes the attribute value as the text of the
   owning element (e.g. `<GROUP-NUMBER>3</GROUP-NUMBER>`), whose XSD type is
   `POSITIVE-INTEGER-VALUE-VARIATION-POINT` (resp. `BOOLEAN-VALUE-VARIATION-POINT`). The six stand-alone
-  rows were removed from this register; the event row remains for its `SHORT-NAME` defect.
+  rows were removed from this register.

@@ -731,6 +731,7 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
     def writeDiagnosticConnectedIndicator(self, element: ET.Element, connected_indicator: DiagnosticConnectedIndicator):
         self.logger.debug("Write DiagnosticConnectedIndicator")
         connected_indicator_element = ET.SubElement(element, "DIAGNOSTIC-CONNECTED-INDICATOR")
+        self.writeIdentifiable(connected_indicator_element, connected_indicator)
         self.setChildElementOptionalEnumValue(connected_indicator_element, "BEHAVIOR", connected_indicator.getBehavior())
         if connected_indicator.getHealingCycleCounterThreshold() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "HEALING-CYCLE-COUNTER-THRESHOLD", "R4.3.1")
