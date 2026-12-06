@@ -2765,16 +2765,12 @@ class TestWriterBswInternalBehaviorFullSync:
         behavior.createVariationPointProxy("vpx")
 
         out_file = tmp_path / "bib_out.arxml"
-        ARXMLWriter(options={"validate": False}).save(
-            str(out_file), document
-        )  # known writer defect: VARIATION-POINT-PROXYS written in the wrong position within BSW-INTERNAL-BEHAVIOR (docs/plan/xsd-validation-known-writer-defects.md)
+        ARXMLWriter().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
         reloaded.setARRelease("R23-11")
-        ARXMLParser(options={"validate": False}).load(
-            str(out_file), reloaded
-        )  # known writer defect: VARIATION-POINT-PROXYS written in the wrong position within BSW-INTERNAL-BEHAVIOR (docs/plan/xsd-validation-known-writer-defects.md)
+        ARXMLParser().load(str(out_file), reloaded)
 
         desc_2 = reloaded.getARPackages()[0].getBswModuleDescriptions()[0]
         behavior_2 = desc_2.getInternalBehaviors()[0]
