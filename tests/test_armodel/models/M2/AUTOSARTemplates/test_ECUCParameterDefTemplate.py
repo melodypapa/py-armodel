@@ -10,6 +10,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
 from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
+    ConfigurationVariant,
     EcucAbstractConfigurationClass,
     EcucAbstractExternalReferenceDef,
     EcucAbstractInternalReferenceDef,
@@ -764,6 +765,52 @@ class TestEcucConfigurationClassEnum:
         assert "# PostBuildTime: after compilation a configuration parameter can be changed. Tags: atp.EnumerationLiteralIndex=1" in source
         assert "# PreCompile Time: after compilation a configuration parameter can not be changed any more. Tags: atp.EnumerationLiteralIndex=2" in source
         assert "# PublishedInformation is used to specify the fact that certain information is fixed even before the pre-compile stage. Tags: atp.EnumerationLiteralIndex=3" in source
+
+
+class TestConfigurationVariant:
+    CLASS_NOTE = "Specifies the possible Configuration Variants used for AUTOSAR BSW Modules."
+
+    def test_instantiation(self):
+        assert isinstance(ConfigurationVariant(), AREnum)
+
+    def test_literals_and_wire_values(self):
+        assert ConfigurationVariant.VARIANT_LINK_TIME == "VARIANT-LINK-TIME"
+        assert ConfigurationVariant.VARIANT_POST_BUILD == "VARIANT-POST-BUILD"
+        assert ConfigurationVariant.VARIANT_POST_BUILD_LOADABLE == "VARIANT-POST-BUILD-LOADABLE"
+        assert ConfigurationVariant.VARIANT_POST_BUILD_SELECTABLE == "VARIANT-POST-BUILD-SELECTABLE"
+        assert ConfigurationVariant.VARIANT_PRE_COMPILE == "VARIANT-PRE-COMPILE"
+
+        enum = ConfigurationVariant()
+        assert enum.validateEnumValue(ConfigurationVariant.VARIANT_LINK_TIME)
+        assert enum.validateEnumValue(ConfigurationVariant.VARIANT_POST_BUILD)
+        assert enum.validateEnumValue(ConfigurationVariant.VARIANT_POST_BUILD_LOADABLE)
+        assert enum.validateEnumValue(ConfigurationVariant.VARIANT_POST_BUILD_SELECTABLE)
+        assert enum.validateEnumValue(ConfigurationVariant.VARIANT_PRE_COMPILE)
+        assert enum.validateEnumValue("invalid") is False
+
+    def test_enum_values_in_display_order(self):
+        assert list(ConfigurationVariant().getEnumValues()) == [
+            ConfigurationVariant.VARIANT_LINK_TIME,
+            ConfigurationVariant.VARIANT_POST_BUILD,
+            ConfigurationVariant.VARIANT_POST_BUILD_LOADABLE,
+            ConfigurationVariant.VARIANT_POST_BUILD_SELECTABLE,
+            ConfigurationVariant.VARIANT_PRE_COMPILE,
+        ]
+
+    def test_set_value(self):
+        enum = ConfigurationVariant()
+        assert enum.setValue(ConfigurationVariant.VARIANT_POST_BUILD_SELECTABLE) is enum
+        assert enum.getValue() == ConfigurationVariant.VARIANT_POST_BUILD_SELECTABLE
+
+    def test_class_docstring_and_literal_comments_verbatim(self):
+        source = inspect.getsource(ConfigurationVariant)
+
+        assert inspect.cleandoc(ConfigurationVariant.__doc__) == self.CLASS_NOTE
+        assert "# Specifies that the BSW Module implementation may use PreCompileTime and LinkTime configuration parameters." in source
+        assert "# Specifies that the BSW Module implementation may use PreCompileTime, LinkTime and PostBuild configuration parameters (supported in the StMD)." in source
+        assert "# Specifies that the BSW Module implementation may use PreCompileTime, LinkTime and PostBuild loadable configuration parameters (supported in the VSMD)." in source
+        assert "# Specifies that the BSW Module implementation may use PreCompileTime, LinkTime and PostBuild selectable configuration parameters (supported in the VSMD)." in source
+        assert "# Specifies that the BSW Module implementation uses only PreCompileTime configuration parameters." in source
 
 
 class TestEcucConfigurationVariantEnum:

@@ -30,8 +30,10 @@ RELEASE_XSDS = {
     "R23-11": REPO_ROOT / "autosar/R23-11/xsd/AUTOSAR_00052.xsd",
 }
 
-#: Enum classes that cannot be instantiated without arguments.
-UNINSTANTIABLE_ENUMS = frozenset({"ConfigurationVariant"})
+#: Enum classes excluded from the R4.3.1/R23-11 XSD gate. ConfigurationVariant is
+#: an R3.2.3-only type (XSD simpleType CONFIGURATION-VARIANT); neither gated
+#: release declares a same-named simpleType, so it cannot be compared here.
+NON_GATE_ENUMS = frozenset({"ConfigurationVariant"})
 
 #: Enum classes whose XSD type exists in R23-11 only.
 R23_11_ONLY_ENUMS = frozenset(
@@ -151,7 +153,7 @@ def release_types():
 
 @pytest.fixture(scope="module")
 def enum_classes():
-    return [cls for cls in _enum_classes() if cls.__name__ not in UNINSTANTIABLE_ENUMS]
+    return [cls for cls in _enum_classes() if cls.__name__ not in NON_GATE_ENUMS]
 
 
 def test_every_enum_class_has_an_r23_11_type(release_types, enum_classes):

@@ -19,7 +19,9 @@ Self-contained rule reference for syncing any AUTOSAR model class in py-armodel.
   number** (`p.NN`), because the markdown carries no page numbers — look it up with the
   page-number script `python .claude/skills/sync-autosar-class/pdf_page.py <ClassName>`
   (`--pdf PATH` for a single PDF, `--table N.M` by table id, `--refresh` to rescan;
-  Rule 0012.2.1).
+  Rule 0012.2.1). The script normalizes PDF ligatures (U+FB00–U+FB06) before matching
+  captions; if it still reports no hit, run a direct pypdf caption scan before falling
+  back to a markdown-line citation (Rule 0002).
 
 **IDs:** rules carry contiguous 4-digit IDs (`Rule 0001` …). Each notes its former
 number for traceability. The 9-step workflow in `SKILL.md` references these IDs.
@@ -500,6 +502,19 @@ next sync/drift pass (Rule 0012.3), which adds it.
   per corpus** in the unified format `# Spec: <RELEASE>/<pdf name>, Table N.M, pages
   (RELEASE)` — e.g. `# Spec: R4.3.1/AUTOSAR_TPS_GenericStructureTemplate.pdf, Table 4.5,
   pp.54-55 (R4.3.1)` — in addition to the target-release line.
+- **PDF page check (mandatory before Step 7):** the `# Spec:` line carries `p.NN`
+  whenever the class's caption exists in a bundled PDF — a markdown-line citation is
+  valid **only** when the caption is genuinely absent. Run
+  `python .claude/skills/sync-autosar-class/pdf_page.py <ClassName>` (`--pdf` for a
+  single PDF, `--refresh` to rescan). The script normalizes typographic ligatures
+  (U+FB00–U+FB06) extracted by pypdf: legacy PDFs such as
+  `R3.2.3/AUTOSAR_ECU_Configuration.pdf` render `ConfigurationVariant` as
+  `ConﬁgurationVariant`, which previously truncated the caption to `Con` and hid
+  the page. If the script still reports `no spec table found`, run a direct caption
+  scan (`[l for l in page.extract_text().splitlines() if "Table N.M" in l]`) on the
+  candidate PDF before citing a markdown line. Example (R3.2.3 corpus — pre-split
+  filename, no `CP_`/`FO_` segment):
+  `# Spec: R3.2.3/AUTOSAR_ECU_Configuration.pdf, Table 3.11, p.56`.
 - **Exception — no own spec table (XSD-only class):** a class whose attributes exist
   **only** in an XSD (no PDF/markdown table — e.g. a concrete `<name>InstanceRef`, or
   an Adaptive-Platform class such as `CAN-XL-PROPS` from `AUTOSAR_00052.xsd`) carries

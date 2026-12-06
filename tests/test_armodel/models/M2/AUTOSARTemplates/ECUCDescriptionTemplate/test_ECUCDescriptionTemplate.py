@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import (
     EcucValueCollection,
     ModuleConfiguration,
 )
-from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucConfigurationVariantEnum, EcucModuleDef
+from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import ConfigurationVariant, EcucConfigurationVariantEnum, EcucModuleDef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.AnyInstanceRef import AnyInstanceRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
@@ -206,13 +206,13 @@ def test_module_configuration_get_set_implementation_config_variant():
     setImplementationConfigVariant chains, round-trips the typed enum, and None is a no-op.
 
     Test Steps:
-    1. Set an EcucConfigurationVariantEnum value via setImplementationConfigVariant
+    1. Set a ConfigurationVariant value via setImplementationConfigVariant
     2. Assert chaining returns self and the value round-trips
     3. Call setImplementationConfigVariant(None) and assert the value is preserved
     """
     parent = Limit()
     module_configuration = ModuleConfiguration(parent, "mc")
-    variant = EcucConfigurationVariantEnum().setValue(EcucConfigurationVariantEnum.VARIANT_PRE_COMPILE)
+    variant = ConfigurationVariant().setValue(ConfigurationVariant.VARIANT_PRE_COMPILE)
 
     result = module_configuration.setImplementationConfigVariant(variant)
     assert result is module_configuration
@@ -280,8 +280,8 @@ def test_module_configuration_member_annotations():
     assert typing.get_type_hints(ModuleConfiguration.getDefinitionRef)["return"] == typing.Optional[RefType]
     assert typing.get_type_hints(ModuleConfiguration.setDefinitionRef)["value"] == typing.Optional[RefType]
     assert typing.get_type_hints(ModuleConfiguration.setDefinitionRef)["return"] is ModuleConfiguration
-    assert typing.get_type_hints(ModuleConfiguration.getImplementationConfigVariant)["return"] == typing.Optional[EcucConfigurationVariantEnum]
-    assert typing.get_type_hints(ModuleConfiguration.setImplementationConfigVariant)["value"] == typing.Optional[EcucConfigurationVariantEnum]
+    assert typing.get_type_hints(ModuleConfiguration.getImplementationConfigVariant)["return"] == typing.Optional[ConfigurationVariant]
+    assert typing.get_type_hints(ModuleConfiguration.setImplementationConfigVariant)["value"] == typing.Optional[ConfigurationVariant]
     assert typing.get_type_hints(ModuleConfiguration.setImplementationConfigVariant)["return"] is ModuleConfiguration
     assert typing.get_type_hints(ModuleConfiguration.getModuleDescriptionRef)["return"] == typing.Optional[RefType]
     assert typing.get_type_hints(ModuleConfiguration.setModuleDescriptionRef)["value"] == typing.Optional[RefType]
