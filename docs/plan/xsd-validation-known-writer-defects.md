@@ -13,7 +13,6 @@ Burn-down is per root cause: one row group per shared cause.
 | --- | --- | --- |
 | `tests/test_armodel/writer/test_writer_diagnostic_event.py::TestWriteDiagnosticEvent::test_round_trip_preserves_field_values` | `DIAGNOSTIC-CONNECTED-INDICATOR` written without its required `SHORT-NAME` (the C1 PIV-VP part is fixed) | `INDICATOR-REF: This element is not expected. Expected is (SHORT-NAME).` |
 | `tests/test_armodel/writer/test_writer_bsw_module.py::TestWriterBswInternalBehaviorFullSync::test_round_trip_full_sync_wrappers` | Writer writes `VARIATION-POINT-PROXYS` in the wrong position within `BSW-INTERNAL-BEHAVIOR` | `VARIATION-POINT-PROXYS: This element is not expected. Expected is one of (SCHEDULER-NAME-PREFIXS, RECEPTION-POLICYS, DISTINGUISHED-PARTITIONS).` |
-| `tests/test_armodel/writer/test_writer_documentation.py::TestDocumentationRoundTrip::test_round_trip` | BASE-REF-position group (cause C3): writer writes `BASE-REF` inside `FEATURE-IREF` (`ANY-INSTANCE-REF`), which the R23-11 `ANY-INSTANCE-REF` group does not allow | `BASE-REF: This element is not expected. Expected is one of (CONTEXT-ELEMENT-REF, TARGET-REF, VARIATION-POINT).` |
 | `tests/test_armodel/writer/test_writer_signal_service_translation.py::TestSignalServiceTranslationWriter::test_round_trip_full` | Writer writes `SIGNAL-SERVICE-TRANSLATION-PROPS` in the wrong position (outside the `SIGNAL-SERVICE-TRANSLATION-PROPSS` wrapper) | `SIGNAL-SERVICE-TRANSLATION-PROPS: This element is not expected.` |
 | `tests/test_armodel/writer/test_writer_signal_service_translation.py::TestSignalServiceTranslationWriter::test_no_wrapper_when_empty` | same as above | same as above |
 | `tests/test_armodel/parser/test_arxml_parser_signal_service_translation.py::TestSignalServiceTranslationParsing::test_props_set_parsed` | same as above | same as above |
@@ -32,5 +31,3 @@ Shared root causes:
   owning element (e.g. `<GROUP-NUMBER>3</GROUP-NUMBER>`), whose XSD type is
   `POSITIVE-INTEGER-VALUE-VARIATION-POINT` (resp. `BOOLEAN-VALUE-VARIATION-POINT`). The six stand-alone
   rows were removed from this register; the event row remains for its `SHORT-NAME` defect.
-- **C3 — BASE-REF position (1 test):** the writer emits `BASE-REF` inside `ANY-INSTANCE-REF` instance refs;
-  the R23-11 `ATP-INSTANCE-REF` group is empty, so `BASE-REF` is not allowed there.
