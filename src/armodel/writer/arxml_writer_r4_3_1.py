@@ -2049,12 +2049,10 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
 
     def writeTopicContent(self, element: ET.Element, topic_content: Optional[TopicContent]):
         if topic_content is not None:
-            child_element = ET.SubElement(element, "TOPIC-CONTENT")
-            self.writeARObject(child_element, topic_content)
-            self.writeDocumentationBlockContent(child_element, topic_content.getBlockLevelContent(), write_ar_object=False)
+            self.writeDocumentationBlockContent(element, topic_content.getBlockLevelContent(), write_ar_object=False)
             table_value = topic_content.getTable()
             if table_value is not None:
-                table_element = ET.SubElement(child_element, "TABLE")
+                table_element = ET.SubElement(element, "TABLE")
                 self.writeTable(table_element, table_value)
             traceableTable_value = topic_content.getTraceableTable()
             if traceableTable_value is not None:

@@ -17,10 +17,11 @@ Version 1.9.10 (Unreleased)
   (PR #1054)
 * ``CalprmAxisCategoryEnum`` values are the XSD literals (``COM_AXIS``,
   ``FIX_AXIS``, ``RES_AXIS``, ``STD_AXIS``)
-* ``TOPIC-CONTENT`` documentation content and the ``CHAPTER-MODEL`` group are
-  written inline under their owning element instead of the schema-less
-  ``DOCUMENTATION-BLOCK`` / ``CHAPTER-MODEL`` wrappers, so chapters round-trip
-  against the XSD
+* ``TOPIC-CONTENT`` and ``CHAPTER-CONTENT`` contents are written and read inline
+  under their owning element (both are XSD groups, not elements), and the
+  ``CHAPTER-MODEL`` group is likewise inlined; the schema-less
+  ``TOPIC-CONTENT`` / ``CHAPTER-CONTENT`` / ``CHAPTER-MODEL`` wrappers are no
+  longer produced, so chapters and topics round-trip against the XSD
 * The A2L display text element is written and read as ``A-2-L-DISPLAY-TEXT``;
   the R4.3.1 override now drops it automatically
 * ``SwcInternalBehavior.handleTerminationAndRestart`` is typed as the new

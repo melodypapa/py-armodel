@@ -29,9 +29,8 @@ class TestTopicContent:
         root = ET.Element("ROOT")
 
         ARXMLWriter().writeTopicContent(root, topic_content)
-        element = root.find("TOPIC-CONTENT")
+        element = root
 
-        assert element is not None
         assert element.find("P/L-1").text == "cell text"
         assert element.find("P/L-1").attrib["L"] == "EN"
         assert element.find("TABLE").attrib["FRAME"] == "TOP"
@@ -43,9 +42,8 @@ class TestTopicContent:
         root = ET.Element("ROOT")
 
         ARXMLWriter().writeTopicContent(root, TopicContent())
-        element = root.find("TOPIC-CONTENT")
+        element = root
 
-        assert element is not None
         assert element.find("P") is None
         assert element.find("TABLE") is None
         assert element.find("TRACEABLE-TABLE") is None
@@ -69,8 +67,7 @@ class TestTopicContent:
 
         ARXMLWriterR4_3_1().writeTopicContent(root, topic_content)
 
-        element = root.find("TOPIC-CONTENT")
-        assert [child.tag for child in element] == ["P", "TABLE"]
+        assert [child.tag for child in root] == ["P", "TABLE"]
 
     def test_write_then_read_roundtrip(self):
         topic_content = TopicContent()
@@ -91,8 +88,8 @@ class TestTopicContent:
         root = ET.Element("ROOT")
         ARXMLWriter().writeTopicContent(root, topic_content)
 
-        wrapped = '<ROOT xmlns="http://autosar.org/schema/r4.0">' + ET.tostring(root.find("TOPIC-CONTENT"), encoding="unicode") + "</ROOT>"
-        reparsed = ARXMLParser().readTopicContent(ET.fromstring(wrapped).find("{http://autosar.org/schema/r4.0}TOPIC-CONTENT"), None)
+        root.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
+        reparsed = ARXMLParser().readTopicContent(ET.fromstring(ET.tostring(root, encoding="unicode")), None)
 
         assert reparsed.getBlockLevelContent().getPs()[0].getL1s()[0].getValue() == "cell text"
         assert reparsed.getBlockLevelContent().getPs()[0].getL1s()[0].getL() == "EN"

@@ -10,7 +10,7 @@ class TestChapterModelParser:
         """A CHAPTER-CONTENT payload (first CHAPTER-MODEL group alternative) populates chapterContent with the manual content."""
         parser = ARXMLParser()
         element = ET.fromstring(
-            '<CHAPTER xmlns="http://autosar.org/schema/r4.0">' '<CHAPTER-CONTENT><TOPIC-CONTENT><P><L-1 L="EN">chapter content</L-1></P></TOPIC-CONTENT></CHAPTER-CONTENT>' "</CHAPTER>"
+            '<CHAPTER xmlns="http://autosar.org/schema/r4.0">' '<P><L-1 L="EN">chapter content</L-1></P>' "</CHAPTER>"
         )
 
         result = parser.readChapterModel(element, None)

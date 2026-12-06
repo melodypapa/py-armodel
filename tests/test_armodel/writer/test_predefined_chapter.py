@@ -3,14 +3,24 @@
 import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
-from armodel.models.M2.MSR.Documentation.Chapters import ChapterContent, ChapterModel, PredefinedChapter
+from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
+from armodel.models.M2.MSR.Documentation.Chapters import ChapterContent, ChapterModel, PredefinedChapter, TopicContent, TopicContentOrMsrQuery
+from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LParagraph
+from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
 
 
 def _full_predefined_chapter() -> PredefinedChapter:
+    paragraph = MultiLanguageParagraph()
+    l1 = LParagraph()
+    l1.setL("EN")
+    l1.setValue("chapter content")
+    paragraph.addL1(l1)
+    block = DocumentationBlock()
+    block.addP(paragraph)
     chapter_model = ChapterModel()
-    chapter_model.setChapterContent(ChapterContent())
+    chapter_model.setChapterContent(ChapterContent().setTopicContent(TopicContentOrMsrQuery().setTopicContent(TopicContent().setBlockLevelContent(block))))
     return PredefinedChapter().setChapterModel(chapter_model)
 
 
@@ -21,7 +31,7 @@ class TestPredefinedChapterWriter:
         element = ET.Element("DOCUMENTATION-CONTENT")
         ARXMLWriter().writePredefinedChapter(element, _full_predefined_chapter())
 
-        assert [child.tag for child in element] == ["CHAPTER-CONTENT"]
+        assert [child.tag for child in element] == ["P"]
 
     def test_write_empty_predefined_chapter(self):
         """An empty PredefinedChapter writes nothing — no CHAPTER-MODEL wrapper for an unset attribute."""
@@ -53,7 +63,7 @@ class TestPredefinedChapterWriter:
     def test_incoming_chapter_model_is_read(self):
         """CHAPTER-MODEL group payload arriving on the wire populates the model, not only the write direction."""
         element = ET.Element("DOCUMENTATION-CONTENT")
-        ET.SubElement(element, "CHAPTER-CONTENT")
+        ET.SubElement(element, "P")
         element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(element, encoding="unicode"))
 

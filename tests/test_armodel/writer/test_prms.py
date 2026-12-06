@@ -115,10 +115,9 @@ class TestPrmsWriter:
         writer.writeChapterContent(element, chapter_content)
         element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(element, encoding="unicode"))
-        content_element = parsed[0]
 
         parser = ARXMLParser()
-        result = parser.readChapterContent(content_element, None)
+        result = parser.readChapterContent(parsed, None)
 
         prms = result.getPrms()
         assert prms is not None

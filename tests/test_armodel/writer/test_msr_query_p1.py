@@ -3,15 +3,25 @@
 import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
+from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 from armodel.models.M2.MSR.Documentation.Chapters import TopicContent
 from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryP1, MsrQueryProps
+from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LParagraph
+from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
 
 
 def _build_full_query() -> MsrQueryP1:
+    paragraph = MultiLanguageParagraph()
+    l1 = LParagraph()
+    l1.setL("EN")
+    l1.setValue("paragraph content")
+    paragraph.addL1(l1)
+    block = DocumentationBlock()
+    block.addP(paragraph)
     props = MsrQueryProps().setMsrQueryName(String().setValue("paragraph-query"))
-    return MsrQueryP1().setMsrQueryProps(props).setMsrQueryResultP1(TopicContent())
+    return MsrQueryP1().setMsrQueryProps(props).setMsrQueryResultP1(TopicContent().setBlockLevelContent(block))
 
 
 class TestMsrQueryP1Writer:
@@ -22,7 +32,7 @@ class TestMsrQueryP1Writer:
 
         written = element.find("MSR-QUERY-P-1")
         assert written is not None
-        assert [child.tag for child in written] == ["MSR-QUERY-PROPS", "TOPIC-CONTENT"]
+        assert [child.tag for child in written] == ["MSR-QUERY-PROPS", "P"]
         assert written.find("MSR-QUERY-PROPS/MSR-QUERY-NAME").text == "paragraph-query"
 
     def test_write_msr_query_p1_empty_omits_optional_children(self):
@@ -43,4 +53,4 @@ class TestMsrQueryP1Writer:
         result = ARXMLParser().getMsrQueryP1(parsed, "MSR-QUERY-P-1")
 
         assert result.getMsrQueryProps().getMsrQueryName().getValue() == "paragraph-query"
-        assert result.getMsrQueryResultP1() is not None
+        assert result.getMsrQueryResultP1().getBlockLevelContent().getPs()[0].getL1s()[0].getValue() == "paragraph content"

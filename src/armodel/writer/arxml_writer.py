@@ -3623,9 +3623,10 @@ class ARXMLWriter(AbstractARXMLWriter):
         return documentation
 
     def writeChapterContent(self, element: ET.Element, chapter_content: ChapterContent):
-        child_element = ET.SubElement(element, "CHAPTER-CONTENT")
-        self.writeTopicContentOrMsrQuery(child_element, chapter_content.getTopicContent())
-        self.writePrms(child_element, chapter_content.getPrms())
+        # The CHAPTER-CONTENT XSD group is inlined into CHAPTER / PREDEFINED-CHAPTER:
+        # its members are written directly under the owning element (Rule 0027).
+        self.writeTopicContentOrMsrQuery(element, chapter_content.getTopicContent())
+        self.writePrms(element, chapter_content.getPrms())
 
     def writePrms(self, element: ET.Element, prms: Optional[Prms]):
         if prms is None:
@@ -3715,17 +3716,17 @@ class ARXMLWriter(AbstractARXMLWriter):
                 self.writeTopicContent(child_element, msrQueryResultP1_value)
 
     def writeTopicContent(self, element: ET.Element, topic_content: Optional[TopicContent]):
+        # The TOPIC-CONTENT XSD group is inlined into its owning element, which already
+        # carries the AR-OBJECT attributeGroup, so there is no wrapper of its own.
         if topic_content is not None:
-            child_element = ET.SubElement(element, "TOPIC-CONTENT")
-            self.writeARObject(child_element, topic_content)
-            self.writeDocumentationBlockContent(child_element, topic_content.getBlockLevelContent(), write_ar_object=False)
+            self.writeDocumentationBlockContent(element, topic_content.getBlockLevelContent(), write_ar_object=False)
             table_value = topic_content.getTable()
             if table_value is not None:
-                table_element = ET.SubElement(child_element, "TABLE")
+                table_element = ET.SubElement(element, "TABLE")
                 self.writeTable(table_element, table_value)
             traceableTable_value = topic_content.getTraceableTable()
             if traceableTable_value is not None:
-                self.setTraceableTable(child_element, "TRACEABLE-TABLE", traceableTable_value)
+                self.setTraceableTable(element, "TRACEABLE-TABLE", traceableTable_value)
 
     def writeTopic1(self, element: ET.Element, topic1: Topic1):
         child_element = ET.SubElement(element, "TOPIC-1")

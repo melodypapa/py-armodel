@@ -26,43 +26,37 @@ def _build_full_chapter_content() -> ChapterContent:
 
 
 class TestChapterContentWriter:
-    def test_write_wraps_in_chapter_content_element(self):
-        """The chapter content is serialized under a CHAPTER-CONTENT wrapper element (XSD element CHAPTER-CONTENT)."""
+    def test_write_inlines_into_owning_element(self):
+        """The CHAPTER-CONTENT XSD group is inlined into the owning element — there is no wrapper element."""
         element = ET.Element("CHAPTER-MODEL")
 
         ARXMLWriter().writeChapterContent(element, _build_full_chapter_content())
 
-        written = element.find("CHAPTER-CONTENT")
-        assert written is not None
-        assert written.find("MSR-QUERY-P-1/MSR-QUERY-PROPS/MSR-QUERY-NAME").text == "chapter-query"
-        assert written.find("TOPIC-CONTENT/P/L-1").text == "chapter content"
+        assert element.find("CHAPTER-CONTENT") is None
+        assert element.find("MSR-QUERY-P-1/MSR-QUERY-PROPS/MSR-QUERY-NAME").text == "chapter-query"
+        assert element.find("P/L-1").text == "chapter content"
 
     def test_write_payload_element_order(self):
-        """XSD group CHAPTER-CONTENT order: the TOPIC-CONTENT-OR-MSR-QUERY payload alternatives come first (MSR-QUERY-P-1 before TOPIC-CONTENT)."""
+        """XSD group CHAPTER-CONTENT order: the TOPIC-CONTENT-OR-MSR-QUERY payload alternatives come first (MSR-QUERY-P-1 before the inlined TOPIC-CONTENT members)."""
         element = ET.Element("CHAPTER-MODEL")
 
         ARXMLWriter().writeChapterContent(element, _build_full_chapter_content())
 
-        written = element.find("CHAPTER-CONTENT")
-        assert [child.tag for child in written] == ["MSR-QUERY-P-1", "TOPIC-CONTENT"]
+        assert [child.tag for child in element] == ["MSR-QUERY-P-1", "P"]
 
     def test_write_empty_chapter_content(self):
-        """An empty ChapterContent still writes the CHAPTER-CONTENT wrapper with no payload children (round-trips as an empty wrapper)."""
+        """An empty ChapterContent writes no payload children."""
         element = ET.Element("CHAPTER-MODEL")
 
         ARXMLWriter().writeChapterContent(element, ChapterContent())
 
-        written = element.find("CHAPTER-CONTENT")
-        assert written is not None
-        assert list(written) == []
+        assert list(element) == []
 
     def test_chapter_content_write_read_roundtrip(self):
         writer_element = ET.Element("CHAPTER-MODEL")
         ARXMLWriter().writeChapterContent(writer_element, _build_full_chapter_content())
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
-        parsed = ET.fromstring(ET.tostring(writer_element, encoding="unicode"))
-        content_element = parsed[0]
-        assert content_element.tag.endswith("CHAPTER-CONTENT")
+        content_element = ET.fromstring(ET.tostring(writer_element, encoding="unicode"))
 
         result = ARXMLParser().readChapterContent(content_element, None)
 
