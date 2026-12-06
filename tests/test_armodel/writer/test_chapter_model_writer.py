@@ -9,7 +9,10 @@ import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime
+from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 from armodel.models.M2.MSR.Documentation.Chapters import ChapterContent, ChapterModel, TopicContent, TopicContentOrMsrQuery
+from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LParagraph
+from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
 
@@ -21,7 +24,14 @@ def _parent():
 def _full_model() -> ChapterModel:
     model = ChapterModel()
     model.setTimestamp(DateTime().setValue("2024-01-01T00:00:00+00:00"))
-    model.setChapterContent(ChapterContent().setTopicContent(TopicContentOrMsrQuery().setTopicContent(TopicContent())))
+    paragraph = MultiLanguageParagraph()
+    l1 = LParagraph()
+    l1.setL("EN")
+    l1.setValue("chapter content")
+    paragraph.addL1(l1)
+    block = DocumentationBlock()
+    block.addP(paragraph)
+    model.setChapterContent(ChapterContent().setTopicContent(TopicContentOrMsrQuery().setTopicContent(TopicContent().setBlockLevelContent(block))))
     return model
 
 
@@ -38,7 +48,8 @@ class TestChapterModelWriter:
         ARXMLWriter().writeChapterModel(element, _full_model())
 
         assert element.find("CHAPTER-MODEL") is None
-        assert element.find("CHAPTER-CONTENT") is not None
+        assert element.find("CHAPTER-CONTENT") is None
+        assert element.find("P/L-1").text == "chapter content"
 
     def test_write_empty_chapter_model(self):
         """An empty ChapterModel writes no children."""

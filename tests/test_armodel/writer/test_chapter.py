@@ -5,7 +5,10 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
-from armodel.models.M2.MSR.Documentation.Chapters import Chapter, ChapterContent, ChapterModel
+from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
+from armodel.models.M2.MSR.Documentation.Chapters import Chapter, ChapterContent, ChapterModel, TopicContent, TopicContentOrMsrQuery
+from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LParagraph
+from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
 
@@ -18,7 +21,14 @@ def _parent():
 def _build_full_chapter() -> Chapter:
     chapter = Chapter(_parent(), "ChapterA")
     chapter.setHelpEntry(String().setValue("chapter.help.entry"))
-    chapter.setChapterModel(ChapterModel().setChapterContent(ChapterContent()))
+    paragraph = MultiLanguageParagraph()
+    l1 = LParagraph()
+    l1.setL("EN")
+    l1.setValue("chapter content")
+    paragraph.addL1(l1)
+    block = DocumentationBlock()
+    block.addP(paragraph)
+    chapter.setChapterModel(ChapterModel().setChapterContent(ChapterContent().setTopicContent(TopicContentOrMsrQuery().setTopicContent(TopicContent().setBlockLevelContent(block)))))
     chapter.setVariationPoint(VariationPoint())
     return chapter
 
@@ -50,7 +60,7 @@ class TestChapterWriter:
         ARXMLWriter().writeChapter(element, _build_full_chapter(), "CHAPTER")
 
         written = element.find("CHAPTER")
-        assert [child.tag for child in written] == ["SHORT-NAME", "CHAPTER-CONTENT", "VARIATION-POINT"]
+        assert [child.tag for child in written] == ["SHORT-NAME", "P", "VARIATION-POINT"]
 
     def test_write_empty_chapter(self):
         """An empty Chapter still writes the wrapper with only SHORT-NAME — no chapter model payload, no VARIATION-POINT."""

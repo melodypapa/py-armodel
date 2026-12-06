@@ -61,7 +61,7 @@ class TestChapterModelWriter:
         ARXMLWriter().writeChapterModel(element, _build_full_chapter_model())
 
         assert element.find("CHAPTER-MODEL") is None
-        assert element.find("CHAPTER-CONTENT/TOPIC-CONTENT/P/L-1").text == "chapter content"
+        assert element.find("P/L-1").text == "chapter content"
         assert element.find("MSR-QUERY-TOPIC-1/MSR-QUERY-PROPS/MSR-QUERY-NAME").text == "topic-query"
         assert element.find("MSR-QUERY-CHAPTER/MSR-QUERY-PROPS/MSR-QUERY-NAME").text == "chapter-query"
 
@@ -72,7 +72,7 @@ class TestChapterModelWriter:
         ARXMLWriter().writeChapterModel(element, _build_full_chapter_model())
 
         assert [child.tag for child in element] == [
-            "CHAPTER-CONTENT",
+            "P",
             "TOPIC-1",
             "TOPIC-1",
             "MSR-QUERY-TOPIC-1",

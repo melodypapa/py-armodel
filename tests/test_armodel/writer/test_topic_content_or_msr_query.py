@@ -36,15 +36,14 @@ class TestTopicContentOrMsrQueryWriter:
         assert written is not None
         assert written.find("MSR-QUERY-PROPS/MSR-QUERY-NAME").text == "paragraph-query"
         # XSD group order: MSR-QUERY-P-1 alternative before the TOPIC-CONTENT payload
-        assert [child.tag for child in element] == ["MSR-QUERY-P-1", "TOPIC-CONTENT"]
+        assert [child.tag for child in element] == ["MSR-QUERY-P-1", "P"]
 
     def test_write_topic_content_payload(self):
         element = ET.Element("PARENT")
 
         ARXMLWriter().writeTopicContentOrMsrQuery(element, _build_full_topic_content_or_msr_query())
 
-        written = element.find("TOPIC-CONTENT")
-        assert written is not None
+        written = element
         l1 = written.find("P/L-1")
         assert l1 is not None
         assert l1.attrib["L"] == "EN"

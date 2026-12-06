@@ -9032,13 +9032,14 @@ class ARXMLParser(AbstractARXMLParser):
         help_entry = element.get("HELP-ENTRY")
         if help_entry is not None:
             chapter.setHelpEntry(String().setValue(help_entry))
-        if any(self.find(element, tag) is not None for tag in ("CHAPTER-CONTENT", "TOPIC-1", "MSR-QUERY-TOPIC-1", "CHAPTER", "MSR-QUERY-CHAPTER")):
+        if self._hasChapterContent(element):
             chapter.setChapterModel(self.readChapterModel(element, chapter))
 
     def readChapterModelChapterContent(self, element: ET.Element, parent: Chapter, chapter_model: ChapterModel):
-        chapter_content_element = self.find(element, "CHAPTER-CONTENT")
-        if chapter_content_element is not None:
-            chapter_model.setChapterContent(self.readChapterContent(chapter_content_element, parent))
+        """The CHAPTER-CONTENT XSD group is inlined under CHAPTER / PREDEFINED-CHAPTER — it has no wrapper."""
+        chapter_content = self.readChapterContent(element, parent)
+        if chapter_content.getTopicContent() is not None or chapter_content.getPrms() is not None:
+            chapter_model.setChapterContent(chapter_content)
 
     def readChapterModelTopic1(self, element: ET.Element, parent: Chapter, chapter_model: ChapterModel):
         """The TOPIC-OR-MSR-QUERY group is inlined under CHAPTER-MODEL, so there is no element of its own to
@@ -9105,7 +9106,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readPredefinedChapter(self, element: ET.Element) -> PredefinedChapter:
         predefined = PredefinedChapter()
         self.readARObject(element, predefined)
-        if any(self.find(element, tag) is not None for tag in ("CHAPTER-CONTENT", "TOPIC-1", "MSR-QUERY-TOPIC-1", "CHAPTER", "MSR-QUERY-CHAPTER")):
+        if self._hasChapterContent(element):
             predefined.setChapterModel(self.readChapterModel(element, cast(Chapter, None)))
         return predefined
 
@@ -9123,6 +9124,36 @@ class ARXMLParser(AbstractARXMLParser):
         if documentation_content_element is not None:
             documentation.setDocumentationContent(self.readPredefinedChapter(documentation_content_element))
         return documentation
+
+    _TOPIC_CONTENT_TAGS = (
+        "P",
+        "VERBATIM",
+        "LIST",
+        "DEF-LIST",
+        "LABELED-LIST",
+        "FORMULA",
+        "FIGURE",
+        "NOTE",
+        "TRACE",
+        "STRUCTURED-REQ",
+        "MSR-QUERY-P-2",
+        "TABLE",
+        "TRACEABLE-TABLE",
+    )
+
+    def _hasTopicContent(self, element: ET.Element) -> bool:
+        return any(self.find(element, tag) is not None for tag in self._TOPIC_CONTENT_TAGS)
+
+    def _hasChapterContent(self, element: ET.Element) -> bool:
+        return (
+            self._hasTopicContent(element)
+            or self.find(element, "MSR-QUERY-P-1") is not None
+            or self.find(element, "PRMS") is not None
+            or self.find(element, "TOPIC-1") is not None
+            or self.find(element, "MSR-QUERY-TOPIC-1") is not None
+            or self.find(element, "CHAPTER") is not None
+            or self.find(element, "MSR-QUERY-CHAPTER") is not None
+        )
 
     def readChapterContent(self, element: ET.Element, parent: Chapter) -> ChapterContent:
         chapter_content = ChapterContent()
@@ -9199,12 +9230,15 @@ class ARXMLParser(AbstractARXMLParser):
         result: Optional[TopicContentOrMsrQuery] = None
         msr_query_p1_element = self.find(element, "MSR-QUERY-P-1")
         topic_content_element = self.find(element, "TOPIC-CONTENT")
-        if msr_query_p1_element is not None or topic_content_element is not None:
+        has_inline_topic_content = self._hasTopicContent(element)
+        if msr_query_p1_element is not None or topic_content_element is not None or has_inline_topic_content:
             result = TopicContentOrMsrQuery()
             if msr_query_p1_element is not None:
                 result.setMsrQueryP1(self.readMsrQueryP1(msr_query_p1_element, parent))
             if topic_content_element is not None:
                 result.setTopicContent(self.readTopicContent(topic_content_element, parent))
+            elif has_inline_topic_content:
+                result.setTopicContent(self.readTopicContent(element, parent))
         return result
 
     def readMsrQueryP1(self, element: ET.Element, parent: ARObject) -> MsrQueryP1:
@@ -9216,6 +9250,8 @@ class ARXMLParser(AbstractARXMLParser):
         topic_content = self.find(element, "TOPIC-CONTENT")
         if topic_content is not None:
             msr_query_p1.setMsrQueryResultP1(self.readTopicContent(topic_content, msr_query_p1))
+        elif self._hasTopicContent(element):
+            msr_query_p1.setMsrQueryResultP1(self.readTopicContent(element, msr_query_p1))
         return msr_query_p1
 
     def getMsrQueryP1(self, element: ET.Element, key: str) -> Optional[MsrQueryP1]:

@@ -5,7 +5,10 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
+from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 from armodel.models.M2.MSR.Documentation.Chapters import Topic1, TopicContent, TopicContentOrMsrQuery
+from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LParagraph
+from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
 
@@ -17,7 +20,14 @@ def _parent():
 def _full_topic() -> Topic1:
     topic = Topic1(_parent(), "TopicA")
     topic.setHelpEntry(String().setValue("topic.help.entry"))
-    topic.setTopicContent(TopicContentOrMsrQuery().setTopicContent(TopicContent()))
+    paragraph = MultiLanguageParagraph()
+    l1 = LParagraph()
+    l1.setL("EN")
+    l1.setValue("topic content")
+    paragraph.addL1(l1)
+    block = DocumentationBlock()
+    block.addP(paragraph)
+    topic.setTopicContent(TopicContentOrMsrQuery().setTopicContent(TopicContent().setBlockLevelContent(block)))
     topic.setVariationPoint(VariationPoint())
     return topic
 
@@ -49,7 +59,7 @@ class TestTopic1Writer:
         ARXMLWriter().writeTopic1(element, _full_topic())
 
         written = element.find("TOPIC-1")
-        assert [child.tag for child in written] == ["SHORT-NAME", "TOPIC-CONTENT", "VARIATION-POINT"]
+        assert [child.tag for child in written] == ["SHORT-NAME", "P", "VARIATION-POINT"]
 
     def test_write_empty_topic(self):
         """An empty Topic1 still writes the TOPIC-1 wrapper with only SHORT-NAME — no content, no VARIATION-POINT."""
