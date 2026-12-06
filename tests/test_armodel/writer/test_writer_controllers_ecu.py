@@ -981,8 +981,11 @@ class TestWriterEcuInstance:
         ecu = parent.find("ECU-INSTANCE")
         wrapper = ecu.find("ASSOCIATED-CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUPS")
         assert wrapper is not None
-        ref = wrapper.find("CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF-CONDITIONAL")
+        conditional = wrapper.find("CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF-CONDITIONAL")
+        assert conditional is not None
+        ref = conditional.find("CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF")
         assert ref is not None and ref.text == "/g1"
+        assert ref.get("DEST") == "CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP"
         assert ecu.find("ASSOCIATED-CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REFS") is None
 
     def test_writeEcuInstance_tcp_ip_refs_use_xsd_tags(self, writer):
@@ -1016,12 +1019,8 @@ class TestWriterEcuInstance:
             assert ecu.find(tag) is None
 
     def test_ecu_instance_full_round_trip(self, tmp_path):
-        writer = ARXMLWriter(
-            options={"validate": False}
-        )  # known writer defect: CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF-CONDITIONAL written as text+DEST instead of nested REF child (docs/plan/xsd-validation-known-writer-defects.md)
-        parser = ARXMLParser(
-            options={"validate": False}
-        )  # known writer defect: CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF-CONDITIONAL written as text+DEST instead of nested REF child (docs/plan/xsd-validation-known-writer-defects.md)
+        writer = ARXMLWriter()
+        parser = ARXMLParser()
         _fill_ecu_instance(_make_ecu_instance())
 
         out_file = str(tmp_path / "ecu_instance.arxml")

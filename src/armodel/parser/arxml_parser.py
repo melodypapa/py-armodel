@@ -17928,8 +17928,10 @@ class ARXMLParser(AbstractARXMLParser):
             instance.addAssociatedComIPduGroupRef(ref)
 
     def readEcuInstanceAssociatedConsumedProvidedServiceInstanceGroupRefs(self, element: ET.Element, instance: EcuInstance):
-        for ref in self.getChildElementRefTypeList(element, "ASSOCIATED-CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUPS/CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF-CONDITIONAL"):
-            instance.addAssociatedConsumedProvidedServiceInstanceGroupRef(ref)
+        for conditional_element in self.findall(element, "ASSOCIATED-CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUPS/CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF-CONDITIONAL"):
+            ref = self.getChildElementOptionalRefType(conditional_element, "CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF")
+            if ref is not None:
+                instance.addAssociatedConsumedProvidedServiceInstanceGroupRef(ref)
 
     def readEcuInstanceAssociatedPdurIPduGroupRefs(self, element: ET.Element, instance: EcuInstance):
         for ref in self.getChildElementRefTypeList(element, "ASSOCIATED-PDUR-I-PDU-GROUP-REFS/ASSOCIATED-PDUR-I-PDU-GROUP-REF"):
