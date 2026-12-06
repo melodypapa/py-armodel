@@ -11,13 +11,6 @@ Burn-down is per root cause: one row group per shared cause.
 
 | Test | Root cause (one line) | Schema error (short) |
 | --- | --- | --- |
-| `tests/test_armodel/writer/test_writer_signal_service_translation.py::TestSignalServiceTranslationWriter::test_round_trip_full` | Writer writes `SIGNAL-SERVICE-TRANSLATION-PROPS` in the wrong position (outside the `SIGNAL-SERVICE-TRANSLATION-PROPSS` wrapper) | `SIGNAL-SERVICE-TRANSLATION-PROPS: This element is not expected.` |
-| `tests/test_armodel/writer/test_writer_signal_service_translation.py::TestSignalServiceTranslationWriter::test_no_wrapper_when_empty` | same as above | same as above |
-| `tests/test_armodel/parser/test_arxml_parser_signal_service_translation.py::TestSignalServiceTranslationParsing::test_props_set_parsed` | same as above | same as above |
-| `tests/test_armodel/parser/test_arxml_parser_signal_service_translation.py::TestSignalServiceTranslationParsing::test_props_refs_and_service_control` | same as above | same as above |
-| `tests/test_armodel/parser/test_arxml_parser_signal_service_translation.py::TestSignalServiceTranslationParsing::test_event_props` | same as above | same as above |
-| `tests/test_armodel/parser/test_arxml_parser_signal_service_translation.py::TestSignalServiceTranslationParsing::test_element_props` | same as above | same as above |
-| `tests/test_armodel/parser/test_arxml_parser_signal_service_translation.py::TestSignalServiceTranslationParsing::test_empty_list_round_trip_not_loaded` | same as above | same as above |
 | `tests/test_armodel/writer/test_writer_sw_component.py::TestSwComponentTypeDocumentationRoundTrip::test_round_trip_with_documentation` | Writer writes `SW-COMPONENT-DOCUMENTATION` in the wrong position within the SW component type | `SW-COMPONENT-DOCUMENTATION: This element is not expected.` |
 | `tests/test_armodel/writer/test_writer_sw_component.py::TestSwComponentTypeDocumentationRoundTrip::test_round_trip_with_msr_query_members` | same as above | same as above |
 | `tests/test_armodel/writer/test_writer_sw_component.py::TestSwComponentTypeDocumentationRoundTrip::test_round_trip_with_topic_content_or_msr_query` | same as above | same as above |

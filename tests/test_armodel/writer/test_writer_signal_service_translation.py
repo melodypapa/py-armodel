@@ -27,12 +27,15 @@ def _build_document():
     props = props_set.createSignalServiceTranslationProps("props")
     consumed_ref = RefType()
     consumed_ref.setValue("/pkg/ConsumedEventGroup")
+    consumed_ref.setDest("CONSUMED-EVENT-GROUP")
     props.addControlConsumedEventGroupRef(consumed_ref)
     pnc_ref = RefType()
     pnc_ref.setValue("/pkg/PncMapping")
+    pnc_ref.setDest("PNC-MAPPING-IDENT")
     props.addControlPncRef(pnc_ref)
     provided_ref = RefType()
     provided_ref.setValue("/pkg/EventHandler")
+    provided_ref.setDest("EVENT-HANDLER")
     props.addControlProvidedEventGroupRef(provided_ref)
     props.setServiceControl(ARLiteral().setValue("TRANSLATION-START"))
 
@@ -55,6 +58,7 @@ def _build_document():
     target = VariableDataPrototypeInSystemInstanceRef()
     target_ref = RefType()
     target_ref.setValue("/pkg/TargetDataPrototype")
+    target_ref.setDest("VARIABLE-DATA-PROTOTYPE")
     target.setTargetDataPrototypeRef(target_ref)
     event_props.setTranslationTarget(target)
 
@@ -163,16 +167,12 @@ class TestSignalServiceTranslationWriter:
     def test_round_trip_full(self, tmp_path):
         document = _build_document()
         out_file = tmp_path / "signal_service_translation_out.arxml"
-        ARXMLWriter(options={"validate": False}).save(
-            str(out_file), document
-        )  # known writer defect: SIGNAL-SERVICE-TRANSLATION-PROPS written outside the SIGNAL-SERVICE-TRANSLATION-PROPSS wrapper (docs/plan/xsd-validation-known-writer-defects.md)
+        ARXMLWriter().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
         reloaded.setARRelease("R23-11")
-        ARXMLParser(options={"validate": False}).load(
-            str(out_file), reloaded
-        )  # known writer defect: SIGNAL-SERVICE-TRANSLATION-PROPS written outside the SIGNAL-SERVICE-TRANSLATION-PROPSS wrapper (docs/plan/xsd-validation-known-writer-defects.md)
+        ARXMLParser().load(str(out_file), reloaded)
 
         pkg = reloaded.getARPackages()[0]
         props_set = pkg.getReferrableElement("propsSet", None)
@@ -211,9 +211,7 @@ class TestSignalServiceTranslationWriter:
     def test_no_wrapper_when_empty(self, tmp_path):
         document = _build_document()
         out_file = tmp_path / "no_wrapper.arxml"
-        ARXMLWriter(options={"validate": False}).save(
-            str(out_file), document
-        )  # known writer defect: SIGNAL-SERVICE-TRANSLATION-PROPS written outside the SIGNAL-SERVICE-TRANSLATION-PROPSS wrapper (docs/plan/xsd-validation-known-writer-defects.md)
+        ARXMLWriter().save(str(out_file), document)
         content = out_file.read_text(encoding="utf-8")
         assert "CONTROL-CONSUMED-EVENT-GROUP-REFS" in content
         assert "FILTER" in content
