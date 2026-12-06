@@ -11,9 +11,6 @@ Burn-down is per root cause: one row group per shared cause.
 
 | Test | Root cause (one line) | Schema error (short) |
 | --- | --- | --- |
-| `tests/test_armodel/writer/test_writer_sw_component.py::TestSwComponentTypeDocumentationRoundTrip::test_round_trip_with_documentation` | Writer writes `SW-COMPONENT-DOCUMENTATION` in the wrong position within the SW component type | `SW-COMPONENT-DOCUMENTATION: This element is not expected.` |
-| `tests/test_armodel/writer/test_writer_sw_component.py::TestSwComponentTypeDocumentationRoundTrip::test_round_trip_with_msr_query_members` | same as above | same as above |
-| `tests/test_armodel/writer/test_writer_sw_component.py::TestSwComponentTypeDocumentationRoundTrip::test_round_trip_with_topic_content_or_msr_query` | same as above | same as above |
 | `tests/test_armodel/writer/test_writer_controllers_ecu.py::TestWriterEcuInstance::test_ecu_instance_full_round_trip` | Writer writes `CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF-CONDITIONAL` as text + `DEST` attribute instead of a nested `CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF` child | `CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF-CONDITIONAL: attribute 'DEST' is not allowed; character content not allowed (element-only content type)` |
 
 Shared root causes:
