@@ -7,7 +7,7 @@ class TestTopicContent:
     def test_read_topic_content(self):
         element = ET.fromstring(
             '<TOPIC-CONTENT xmlns="http://autosar.org/schema/r4.0">'
-            "<DOCUMENTATION-BLOCK><P><L-1 L='EN'>cell text</L-1></P></DOCUMENTATION-BLOCK>"
+            "<P><L-1 L='EN'>cell text</L-1></P>"
             '<TABLE FRAME="TOP"><TGROUP COLS="2"><TBODY><ROW /></TBODY></TGROUP></TABLE>'
             "<TRACEABLE-TABLE><SHORT-NAME>tt</SHORT-NAME></TRACEABLE-TABLE>"
             "</TOPIC-CONTENT>"

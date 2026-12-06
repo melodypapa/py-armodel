@@ -65,7 +65,7 @@ class TestWriteDiagnosticConnectedIndicator:
         assert child is not None
         assert [c.tag for c in child] == XSD_CHILD_ORDER
         assert child.find("BEHAVIOR").text == "BLINK-MODE"
-        assert child.find("HEALING-CYCLE-COUNTER-THRESHOLD/POSITIVE-INTEGER-VALUE-VARIATION-POINT").text == "3"
+        assert child.find("HEALING-CYCLE-COUNTER-THRESHOLD").text == "3"
         assert child.find("HEALING-CYCLE-REF").text == "/Dem/DiagnosticOperationCycle"
         assert child.find("HEALING-CYCLE-REF").attrib["DEST"] == "DIAGNOSTIC-OPERATION-CYCLE"
         assert child.find("INDICATOR-FAILURE-CYCLE-COUNTER-THRESHOLD").text == "2"

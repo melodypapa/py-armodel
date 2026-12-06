@@ -1,6 +1,6 @@
 # Known Issue: Shared Mutable Class Default
 
-- Status: **Not fixed (decision pending)** — code left as-is; this file only records the finding
+- Status: **Fixed (2026-12-06)** — Option A applied: `AbstractVariationRestriction.__init__` initializes `self.validBindingTimes = []` per instance; the class-level mutable default is gone
 - Found: 2026-10-08
 - Triggered by: Group21 9b audit — `AbstractVariationRestriction` fix (commit `0147d5143`)
 - Related rules: Rule 0022 (`0..*` → `List[T]`), Rule 0004 (None guards)
@@ -117,6 +117,8 @@ assert b.getValidBindingTimes() == [], "shared mutable class default leaked"
 
 ## 7. TODO
 
-- [ ] Decide between Option A / B / C
-- [ ] If A/B: modify `ModelRestrictionTypes.py` (and possibly `SpecialDataDef.py`)
-- [ ] If A/B: re-run `audit_class.py AbstractVariationRestriction` + full `pytest`
+- [x] Decide between Option A / B / C — Option A
+- [x] If A/B: modify `ModelRestrictionTypes.py` (and possibly `SpecialDataDef.py`)
+- [x] If A/B: re-run `audit_class.py AbstractVariationRestriction` + full `pytest`
+- [x] Add a regression test asserting two instances do not share the list
+  (`tests/test_armodel/.../test_ModelRestrictionTypes.py`)

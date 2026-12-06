@@ -28,10 +28,10 @@ class TestReadDiagnosticAbstractDataIdentifier:
         return did
 
     def test_with_id(self, parser):
-        """Test that the ID element is read through the POSITIVE-INTEGER-VALUE-VARIATION-POINT wrapper."""
+        """Test that the ID element text is read into id (its type is POSITIVE-INTEGER-VALUE-VARIATION-POINT)."""
         did = self._read(
             parser,
-            "<SHORT-NAME>Di</SHORT-NAME>" "<ID><POSITIVE-INTEGER-VALUE-VARIATION-POINT>4</POSITIVE-INTEGER-VALUE-VARIATION-POINT></ID>",
+            "<SHORT-NAME>Di</SHORT-NAME>" "<ID>4</ID>",
         )
         assert did.getShortName() == "Di"
         assert did.getId() is not None

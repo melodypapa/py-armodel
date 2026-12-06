@@ -11,14 +11,7 @@ Burn-down is per root cause: one row group per shared cause.
 
 | Test | Root cause (one line) | Schema error (short) |
 | --- | --- | --- |
-| `tests/test_armodel/writer/test_writer_diagnostic_data_identifier.py::TestWriteDiagnosticDataIdentifier::test_round_trip` | PIV-VP group (cause C1): writer nests the attribute value in a `POSITIVE-INTEGER-VALUE-VARIATION-POINT` child element the schema does not allow | `POSITIVE-INTEGER-VALUE-VARIATION-POINT: This element is not expected.` |
-| `tests/test_armodel/writer/test_writer_diagnostic_dynamic_data_identifier.py::TestWriteDiagnosticDynamicDataIdentifier::test_round_trip` | PIV-VP group (cause C1) | `POSITIVE-INTEGER-VALUE-VARIATION-POINT: This element is not expected.` |
-| `tests/test_armodel/writer/test_writer_diagnostic_freeze_frame.py::TestWriteDiagnosticFreezeFrame::test_round_trip_preserves_field_values` | PIV-VP group (cause C1) | `POSITIVE-INTEGER-VALUE-VARIATION-POINT: This element is not expected.` |
-| `tests/test_armodel/writer/test_writer_diagnostic_protocol.py::TestWriteDiagnosticProtocol::test_round_trip` | PIV-VP group (cause C1), also the `BOOLEAN-VALUE-VARIATION-POINT` variant | `POSITIVE-INTEGER-VALUE-VARIATION-POINT` / `BOOLEAN-VALUE-VARIATION-POINT: This element is not expected.` |
-| `tests/test_armodel/writer/test_writer_diagnostic_routine.py::TestWriteDiagnosticRoutine::test_round_trip_preserves_field_values` | PIV-VP group (cause C1) | `POSITIVE-INTEGER-VALUE-VARIATION-POINT: This element is not expected.` |
-| `tests/test_armodel/writer/test_writer_diagnostic_trouble_code_group.py::TestWriteDiagnosticTroubleCodeGroup::test_round_trip_preserves_field_values` | PIV-VP group (cause C1) | `POSITIVE-INTEGER-VALUE-VARIATION-POINT: This element is not expected.` |
-| `tests/test_armodel/writer/test_writer_diagnostic_event.py::TestWriteDiagnosticEvent::test_round_trip_preserves_field_values` | PIV-VP group (cause C1) plus a second defect: `DIAGNOSTIC-CONNECTED-INDICATOR` written without its required `SHORT-NAME` | `POSITIVE-INTEGER-VALUE-VARIATION-POINT: This element is not expected.`; `INDICATOR-REF: This element is not expected. Expected is (SHORT-NAME).` |
-| `tests/test_armodel/writer/test_bsw_behavior.py::TestBswExclusiveAreaPolicy::test_round_trip_full` | Model's `ApiPrincipleEnum` serializes `COMMON` as lowercase `common` where the XSD requires `COMMON` | `API-PRINCIPLE: value 'common' is not an element of {'COMMON', 'PER-EXECUTABLE'}` |
+| `tests/test_armodel/writer/test_writer_diagnostic_event.py::TestWriteDiagnosticEvent::test_round_trip_preserves_field_values` | `DIAGNOSTIC-CONNECTED-INDICATOR` written without its required `SHORT-NAME` (the C1 PIV-VP part is fixed) | `INDICATOR-REF: This element is not expected. Expected is (SHORT-NAME).` |
 | `tests/test_armodel/writer/test_writer_bsw_module.py::TestWriterBswInternalBehaviorFullSync::test_round_trip_full_sync_wrappers` | Writer writes `VARIATION-POINT-PROXYS` in the wrong position within `BSW-INTERNAL-BEHAVIOR` | `VARIATION-POINT-PROXYS: This element is not expected. Expected is one of (SCHEDULER-NAME-PREFIXS, RECEPTION-POLICYS, DISTINGUISHED-PARTITIONS).` |
 | `tests/test_armodel/writer/test_writer_diagnostic_trouble_code.py::TestWriteDiagnosticTroubleCode::test_round_trip_preserves_short_name` | DIAGNOSTIC-TROUBLE-CODE-position group (cause C2): writer writes `DIAGNOSTIC-TROUBLE-CODE` as an AR-PACKAGE element where R23-11 does not allow it (not a packageable element position) | `DIAGNOSTIC-TROUBLE-CODE: This element is not expected.` |
 | `tests/test_armodel/writer/test_writer_diagnostic_trouble_code.py::TestWriteDiagnosticTroubleCode::test_round_trip_empty` | DIAGNOSTIC-TROUBLE-CODE-position group (cause C2) | `DIAGNOSTIC-TROUBLE-CODE: This element is not expected.` |
@@ -41,25 +34,13 @@ Burn-down is per root cause: one row group per shared cause.
 
 Shared root causes:
 
-- **C1 — PIV-VP group (7 tests):** the writer emits an attribute value wrapped in a
-  `POSITIVE-INTEGER-VALUE-VARIATION-POINT` (resp. `BOOLEAN-VALUE-VARIATION-POINT`) child element; the R23-11
-  XSD models these attributes as being *of* type `POSITIVE-INTEGER-VALUE-VARIATION-POINT` (mixed text
-  content), so the wrapper element itself is never valid.
+- **C1 — PIV-VP group (fixed 2026-12-06):** the writer now writes the attribute value as the text of the
+  owning element (e.g. `<GROUP-NUMBER>3</GROUP-NUMBER>`), whose XSD type is
+  `POSITIVE-INTEGER-VALUE-VARIATION-POINT` (resp. `BOOLEAN-VALUE-VARIATION-POINT`). The six stand-alone
+  rows were removed from this register; the event row remains for its `SHORT-NAME` defect.
 - **C2 — DIAGNOSTIC-TROUBLE-CODE position (2 tests):** the writer emits `DIAGNOSTIC-TROUBLE-CODE` where an
   AR-PACKAGE element is expected; R23-11 does not define it as a packageable element.
 - **C3 — BASE-REF position (1 test):** the writer emits `BASE-REF` inside `ANY-INSTANCE-REF` instance refs;
   the R23-11 `ATP-INSTANCE-REF` group is empty, so `BASE-REF` is not allowed there.
 - **C4 — SHORT-NAME position (4 tests):** the writer emits `SHORT-NAME` in the ECUC def's own element group
   position instead of (only) the Identifiable header position.
-- **C5 — schema-invalid enum token constants in models (no test rows yet — tracked proactively):** several
-  model enum classes define camelCase constant values that the R23-11/R4.4 XSD enumerations reject. Library
-  code following the documented `Enum().setValue(Enum.CONSTANT)` pattern produces schema-invalid documents and
-  now fails the writer gate. The affected constants (found by the Task 4 review; fix = correct the constant
-  values per the XSD enumeration, then re-verify the model tests that assert the old camelCase strings):
-  - `DataTransformationKindEnum.ASYMMETRIC_TO_BYTE_ARRAY = "asymmetricToByteArray"` → XSD: `ASYMMETRIC-TO-BYTE-ARRAY`
-  - `DataIdModeEnum.ALL_16_BIT = "all16Bit"` → XSD: `ALL-16-BIT`
-  - `TransformerClassEnum.SAFETY = "safety"` → XSD: `SAFETY`
-  - `ServiceProviderEnum.COM_MANAGER = "comManager"` → XSD: `COM-MANAGER`
-  - `EventGroupControlTypeEnum.ACTIVATION_AND_TRIGGER_UNICAST = "activationAndTriggerUnicast"` → XSD: `ACTIVATION-AND-TRIGGER-UNICAST`
-  - `ArrayImplPolicyEnum.PAYLOAD_AS_POINTER_TO_ARRAY = "payloadAsPointerToArray"` → XSD: `PAYLOAD-AS-POINTER-TO-ARRAY`
-  - `ApiPrincipleEnum.COMMON = "common"` → XSD: `COMMON` (row 22 above is this defect's test row)

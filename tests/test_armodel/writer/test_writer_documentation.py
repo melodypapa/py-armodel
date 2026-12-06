@@ -14,7 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     RefType,
 )
-from armodel.models.M2.MSR.Documentation.Chapters import ChapterModel, PredefinedChapter
+from armodel.models.M2.MSR.Documentation.Chapters import ChapterContent, ChapterModel, PredefinedChapter
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
 
@@ -55,7 +55,7 @@ class TestWriterPredefinedChapter:
         predefined.setChapterModel(ChapterModel())
         parent = _parent()
         writer.writePredefinedChapter(parent, predefined)
-        assert parent.find("CHAPTER-MODEL") is not None
+        assert parent.find("CHAPTER-MODEL") is None
 
     def test_without_chapter_model(self, writer):
         predefined = PredefinedChapter()
@@ -94,7 +94,7 @@ class TestWriterDocumentation:
         assert contexts[0].find("IDENTIFIABLE-REF") is not None
         content = parent[0].find("DOCUMENTATION-CONTENT")
         assert content is not None
-        assert content.find("CHAPTER-MODEL") is not None
+        assert content.find("CHAPTER-MODEL") is None
 
     def test_minimal(self, writer):
         documentation = _make_documentation()
@@ -120,6 +120,7 @@ class TestDocumentationRoundTrip:
         context.setIdentifiableRef(_ref("/id", "IDENTIFIABLE"))
         predefined = PredefinedChapter()
         chapter_model = ChapterModel()
+        chapter_model.setChapterContent(ChapterContent())
         predefined.setChapterModel(chapter_model)
         documentation.setDocumentationContent(predefined)
 

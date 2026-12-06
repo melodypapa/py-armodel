@@ -81,3 +81,33 @@ class TestARXMLValidator:
         schema = ARXMLValidator.get_schema(importing_xsd)
         assert schema is not None
         assert schema.validate(etree.fromstring('<HOST xmlns="http://example.org/host"/>'.encode("utf-8")))
+
+    def test_external_entity_is_not_expanded(self, tmp_path):
+        secret = tmp_path / "secret.txt"
+        secret.write_text("SECRET-CONTENT", encoding="utf-8")
+        payload = (
+            '<!DOCTYPE AUTOSAR [<!ENTITY xxe SYSTEM "file://%s">]>'
+            '<AUTOSAR xmlns="http://autosar.org/schema/r4.0"'
+            ' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"'
+            ' xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_TINY.xsd">&xxe;</AUTOSAR>'
+        ) % secret
+
+        errors = ARXMLValidator(TINY_XSD).validate_bytes(payload.encode("utf-8"))
+
+        assert errors
+        assert all("SECRET-CONTENT" not in error.message for error in errors)
+
+
+class TestNamespaceMismatch:
+    def test_known_schema_with_different_namespace_is_a_mismatch(self):
+        document = (
+            '<AUTOSAR xmlns="http://example.org/wrong"' ' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"' ' xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_TINY.xsd"/>'
+        )  # xsd-skip: wrong namespace deliberately mismatched
+
+        assert ARXMLValidator.schema_namespace_mismatch(document.encode("utf-8")) is True
+        assert ARXMLValidator.for_document(document.encode("utf-8")) is None
+
+    def test_unknown_schema_is_not_a_namespace_mismatch(self):
+        document = '<AUTOSAR xmlns="http://autosar.org/schema/r4.0"' ' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"' ' xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_9-9-9.xsd"/>'
+
+        assert ARXMLValidator.schema_namespace_mismatch(document.encode("utf-8")) is False

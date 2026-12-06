@@ -1025,6 +1025,9 @@ class SOMEIPMessageTypeEnum(AREnum):
     # Spec verified: R23-11
     # (no methods) — enum value form serialized on SOMEIPTransformationISignalProps.messageType
 
+    # A response containing an error. Tags: atp.EnumerationLiteralIndex=0 xml.name=ERROR
+    ERROR = "ERROR"
+
     # A request of a notification expecting no response. Tags: atp.EnumerationLiteralIndex=1 xml.name=NOTIFICATION
     NOTIFICATION = "NOTIFICATION"
 
@@ -1040,6 +1043,7 @@ class SOMEIPMessageTypeEnum(AREnum):
     def __init__(self):
         super().__init__(
             [
+                SOMEIPMessageTypeEnum.ERROR,
                 SOMEIPMessageTypeEnum.NOTIFICATION,
                 SOMEIPMessageTypeEnum.REQUEST,
                 SOMEIPMessageTypeEnum.REQUEST_NO_RETURN,

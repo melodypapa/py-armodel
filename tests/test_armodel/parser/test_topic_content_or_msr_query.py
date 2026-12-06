@@ -24,9 +24,7 @@ class TestTopicContentOrMsrQueryParser:
     def test_read_topic_content_element(self):
         """A TOPIC-CONTENT payload populates topicContent with the manual content."""
         parser = ARXMLParser()
-        element = ET.fromstring(
-            '<PARENT xmlns="http://autosar.org/schema/r4.0">' '<TOPIC-CONTENT><DOCUMENTATION-BLOCK><P><L-1 L="EN">manual content</L-1></P></DOCUMENTATION-BLOCK></TOPIC-CONTENT>' "</PARENT>"
-        )
+        element = ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0">' '<TOPIC-CONTENT><P><L-1 L="EN">manual content</L-1></P></TOPIC-CONTENT>' "</PARENT>")
 
         result = parser.readTopicContentOrMsrQuery(element, None)
 

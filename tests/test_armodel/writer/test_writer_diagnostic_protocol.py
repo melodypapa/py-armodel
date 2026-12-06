@@ -68,9 +68,9 @@ class TestWriteDiagnosticProtocol:
         connection_ref = child.find("DIAGNOSTIC-CONNECTIONS/DIAGNOSTIC-CONNECTION-REF-CONDITIONAL/DIAGNOSTIC-CONNECTION-REF")
         assert connection_ref.attrib["DEST"] == "DIAGNOSTIC-CONNECTION"
         assert connection_ref.text == "/AUTOSAR/DiagnosticConnections/Conn"
-        assert child.find("PRIORITY/POSITIVE-INTEGER-VALUE-VARIATION-POINT").text == "5"
+        assert child.find("PRIORITY").text == "5"
         assert child.find("PROTOCOL-KIND").text == "UDS"
-        assert child.find("SEND-RESP-PEND-ON-TRANS-TO-BOOT/BOOLEAN-VALUE-VARIATION-POINT").text == "true"
+        assert child.find("SEND-RESP-PEND-ON-TRANS-TO-BOOT").text == "true"
         table_ref = child.find("SERVICE-TABLES/DIAGNOSTIC-SERVICE-TABLE-REF-CONDITIONAL/DIAGNOSTIC-SERVICE-TABLE-REF")
         assert table_ref.attrib["DEST"] == "DIAGNOSTIC-SERVICE-TABLE"
         assert table_ref.text == "/AUTOSAR/DiagnosticServiceTables/Table"
@@ -128,14 +128,10 @@ class TestWriteDiagnosticProtocol:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter(options={"validate": False}).save(
-                file_path, document
-            )  # known writer defect: writer nests attribute values in POSITIVE-INTEGER-VALUE-VARIATION-POINT and BOOLEAN-VALUE-VARIATION-POINT child elements the schema does not allow (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLWriter().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
-            ARXMLParser(options={"validate": False}).load(
-                file_path, document_2
-            )  # known writer defect: writer nests attribute values in POSITIVE-INTEGER-VALUE-VARIATION-POINT and BOOLEAN-VALUE-VARIATION-POINT child elements the schema does not allow (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLParser().load(file_path, document_2)
             package_2 = document_2.getARPackages()[0]
             protocol_2 = package_2.getReferrableElement("Dp", DiagnosticProtocol)
             assert protocol_2 is not None

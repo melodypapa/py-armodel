@@ -345,7 +345,7 @@ class TestSwcInternalBehaviorOrchestrator:
         swc = ApplicationSwComponentType(parent=_autosar_root(), short_name="swc")
         behavior = swc.createSwcInternalBehavior("bh")
         element = _snip(
-            "<SHORT-NAME>BH</SHORT-NAME>" "<HANDLE-TERMINATION-AND-RESTART>support</HANDLE-TERMINATION-AND-RESTART>",
+            "<SHORT-NAME>BH</SHORT-NAME>" "<HANDLE-TERMINATION-AND-RESTART>NO-SUPPORT</HANDLE-TERMINATION-AND-RESTART>",
             root_tag="SWC-INTERNAL-BEHAVIOR",
         )
         parser.readSwcInternalBehavior(element, behavior)

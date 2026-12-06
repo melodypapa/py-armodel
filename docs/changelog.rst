@@ -10,11 +10,26 @@ Version 1.9.10 (Unreleased)
   members declared through ``xsd:choice`` and group references
 * Added release-aware ``load()``/``save()`` facades and factories that select the
   reader and writer from the release declared in the file (PR #1052)
-* ``AREnum`` values are validated in the model and the token maps are removed;
-  ``AREnum.setValue`` raises ``ValueError`` for a value outside the enumeration
+* ``AREnum`` values are validated in the ``value`` setter, so every assignment
+  path is checked; ``setValue`` raises ``ValueError`` for a value outside the
+  enumeration, and an empty value is no longer accepted. Reading an empty enum
+  element raises in strict mode and leaves the member unset in warning mode
   (PR #1054)
 * ``CalprmAxisCategoryEnum`` values are the XSD literals (``COM_AXIS``,
   ``FIX_AXIS``, ``RES_AXIS``, ``STD_AXIS``)
+* ``TOPIC-CONTENT`` documentation content and the ``CHAPTER-MODEL`` group are
+  written inline under their owning element instead of the schema-less
+  ``DOCUMENTATION-BLOCK`` / ``CHAPTER-MODEL`` wrappers, so chapters round-trip
+  against the XSD
+* The A2L display text element is written and read as ``A-2-L-DISPLAY-TEXT``;
+  the R4.3.1 override now drops it automatically
+* ``SwcInternalBehavior.handleTerminationAndRestart`` is typed as the new
+  ``HandleTerminationAndRestartEnum`` (R4.3.1-only; the R23-11 writer drops it)
+* The enum gate compares every ``AREnum`` against the R4.3.1 and R23-11 XSD
+  enumerations per type and in both directions; the model is their union
+* Validation parses untrusted XML with ``resolve_entities=False`` and
+  ``no_network=True``; a known schema with a mismatching document namespace now
+  raises in strict mode and warns in warning mode
 * The command-line tools select the writer by the document's release
 
 Version 1.9.9 (Current)

@@ -23,7 +23,7 @@ class TestReadTDEventFrame:
             "<ECU-INSTANCE-REF DEST='ECU-INSTANCE'>/AUTOSAR/Ecu1</ECU-INSTANCE-REF>"
             "<FRAME-REF DEST='FRAME'>/AUTOSAR/Frame</FRAME-REF>"
             "<PHYSICAL-CHANNEL-REF DEST='PHYSICAL-CHANNEL'>/AUTOSAR/Channel</PHYSICAL-CHANNEL-REF>"
-            "<TD-EVENT-TYPE>frameQueuedForTransmission</TD-EVENT-TYPE>"
+            "<TD-EVENT-TYPE>FRAME-QUEUED-FOR-TRANSMISSION</TD-EVENT-TYPE>"
             "</TD-EVENT-FRAME>"
         )
         ARXMLParser().readTDEventFrame(element, event)
@@ -33,7 +33,7 @@ class TestReadTDEventFrame:
         assert event.getFrameRef().getDest() == "FRAME"
         assert event.getPhysicalChannelRef().getValue() == "/AUTOSAR/Channel"
         assert event.getPhysicalChannelRef().getDest() == "PHYSICAL-CHANNEL"
-        assert event.getTdEventType().value == "frameQueuedForTransmission"
+        assert event.getTdEventType().value == "FRAME-QUEUED-FOR-TRANSMISSION"
 
     def test_read_minimal(self):
         AUTOSAR.getInstance().new()

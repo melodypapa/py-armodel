@@ -892,6 +892,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     GlobalTimeIcvSupportEnum,
     GlobalTimeIcvVerificationEnum,
     GlobalTimePortRoleEnum,
+    HandleTerminationAndRestartEnum,
     EthGlobalTimeMessageFormatEnum,
     MaximumMessageLengthType,
     DdsDurabilityServiceHistoryKindEnum,
@@ -1901,7 +1902,6 @@ from armodel.parser.abstract_arxml_parser import AbstractARXMLParser
 
 
 _ReferrableT = TypeVar("_ReferrableT", bound=Referrable)
-_EnumT = TypeVar("_EnumT", bound=ARLiteral)
 
 
 class ARXMLParser(AbstractARXMLParser):
@@ -4039,18 +4039,6 @@ class ARXMLParser(AbstractARXMLParser):
         self.readServiceNeeds(element, needs)
         needs.setUseSmartSensorApi(self.getChildElementOptionalBooleanValue(element, "USE-SMART-SENSOR-API"))
 
-    def getChildElementOptionalEnumValue(self, element: ET.Element, key: str, enum_cls: Type[_EnumT]) -> Optional[_EnumT]:
-        literal = self.getChildElementOptionalLiteral(element, key)
-        if literal is None:
-            return None
-        enum_value = enum_cls()
-        try:
-            enum_value.setValue(literal.getText())
-        except ValueError:
-            self.notImplemented("Unsupported %s <%s>" % (key, literal.getText()))
-            return None
-        return enum_value
-
     def readDiagnosticCommunicationManagerNeeds(self, element: ET.Element, needs: DiagnosticCommunicationManagerNeeds):
         # self.logger.debug("Read DiagnosticCommunicationManagerNeeds <%s>" % needs.getShortName())
         self.readDiagnosticCapabilityElement(element, needs)
@@ -4613,31 +4601,19 @@ class ARXMLParser(AbstractARXMLParser):
         self.readTDEventCom(element, event)
         event.setISignalRef(self.getChildElementOptionalRefType(element, "I-SIGNAL-REF"))
         event.setPhysicalChannelRef(self.getChildElementOptionalRefType(element, "PHYSICAL-CHANNEL-REF"))
-        type_element = self.find(element, "TD-EVENT-TYPE")
-        if type_element is not None and type_element.text is not None:
-            enum = TDEventISignalTypeEnum()
-            enum.value = type_element.text
-            event.setTdEventType(enum)
+        event.setTdEventType(self.getChildElementOptionalEnumValue(element, "TD-EVENT-TYPE", TDEventISignalTypeEnum))
 
     def readTDEventIPdu(self, element: ET.Element, event: "TDEventIPdu"):
         self.readTDEventCom(element, event)
         event.setIPduRef(self.getChildElementOptionalRefType(element, "I-PDU-REF"))
         event.setPhysicalChannelRef(self.getChildElementOptionalRefType(element, "PHYSICAL-CHANNEL-REF"))
-        type_element = self.find(element, "TD-EVENT-TYPE")
-        if type_element is not None and type_element.text is not None:
-            enum = TDEventIPduTypeEnum()
-            enum.value = type_element.text
-            event.setTdEventType(enum)
+        event.setTdEventType(self.getChildElementOptionalEnumValue(element, "TD-EVENT-TYPE", TDEventIPduTypeEnum))
 
     def readTDEventFrame(self, element: ET.Element, event: "TDEventFrame"):
         self.readTDEventCom(element, event)
         event.setFrameRef(self.getChildElementOptionalRefType(element, "FRAME-REF"))
         event.setPhysicalChannelRef(self.getChildElementOptionalRefType(element, "PHYSICAL-CHANNEL-REF"))
-        type_element = self.find(element, "TD-EVENT-TYPE")
-        if type_element is not None and type_element.text is not None:
-            enum = TDEventFrameTypeEnum()
-            enum.value = type_element.text
-            event.setTdEventType(enum)
+        event.setTdEventType(self.getChildElementOptionalEnumValue(element, "TD-EVENT-TYPE", TDEventFrameTypeEnum))
 
     def readTDHeaderIdRange(self, element: ET.Element, header_id_range: "TDHeaderIdRange"):
         self.readARObject(element, header_id_range)
@@ -4647,11 +4623,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readTDEventFrameEthernet(self, element: ET.Element, event: "TDEventFrameEthernet"):
         self.readTDEventCom(element, event)
         event.setStaticSocketConnectionRef(self.getChildElementOptionalRefType(element, "STATIC-SOCKET-CONNECTION-REF"))
-        type_element = self.find(element, "TD-EVENT-TYPE")
-        if type_element is not None and type_element.text is not None:
-            enum = TDEventFrameEthernetTypeEnum()
-            enum.value = type_element.text
-            event.setTdEventType(enum)
+        event.setTdEventType(self.getChildElementOptionalEnumValue(element, "TD-EVENT-TYPE", TDEventFrameEthernetTypeEnum))
         filters_element = self.find(element, "TD-HEADER-ID-FILTERS")
         if filters_element is not None:
             for range_element in self.findall(filters_element, "TD-HEADER-ID-RANGE"):
@@ -4750,39 +4722,23 @@ class ARXMLParser(AbstractARXMLParser):
     def readTDEventVariableDataPrototype(self, element: ET.Element, event: TDEventVariableDataPrototype):
         self.readTDEventVfbPort(element, event)
         event.setDataElementRef(self.getChildElementOptionalRefType(element, "DATA-ELEMENT-REF"))
-        type_element = self.find(element, "TD-EVENT-VARIABLE-DATA-PROTOTYPE-TYPE")
-        if type_element is not None and type_element.text is not None:
-            enum = TDEventVariableDataPrototypeTypeEnum()
-            enum.value = type_element.text
-            event.setTdEventVariableDataPrototypeType(enum)
+        event.setTdEventVariableDataPrototypeType(self.getChildElementOptionalEnumValue(element, "TD-EVENT-VARIABLE-DATA-PROTOTYPE-TYPE", TDEventVariableDataPrototypeTypeEnum))
 
     def readTDEventOperation(self, element: ET.Element, event: TDEventOperation):
         self.readTDEventVfbPort(element, event)
         event.setOperationRef(self.getChildElementOptionalRefType(element, "OPERATION-REF"))
-        type_element = self.find(element, "TD-EVENT-OPERATION-TYPE")
-        if type_element is not None and type_element.text is not None:
-            enum = TDEventOperationTypeEnum()
-            enum.value = type_element.text
-            event.setTdEventOperationType(enum)
+        event.setTdEventOperationType(self.getChildElementOptionalEnumValue(element, "TD-EVENT-OPERATION-TYPE", TDEventOperationTypeEnum))
 
     def readTDEventModeDeclaration(self, element: ET.Element, event: TDEventModeDeclaration):
         self.readTDEventVfbPort(element, event)
         event.setEntryModeDeclarationRef(self.getChildElementOptionalRefType(element, "ENTRY-MODE-DECLARATION-REF"))
         event.setExitModeDeclarationRef(self.getChildElementOptionalRefType(element, "EXIT-MODE-DECLARATION-REF"))
         event.setModeDeclarationRef(self.getChildElementOptionalRefType(element, "MODE-DECLARATION-REF"))
-        type_element = self.find(element, "TD-EVENT-MODE-DECLARATION-TYPE")
-        if type_element is not None and type_element.text is not None:
-            enum = TDEventModeDeclarationTypeEnum()
-            enum.value = type_element.text
-            event.setTdEventModeDeclarationType(enum)
+        event.setTdEventModeDeclarationType(self.getChildElementOptionalEnumValue(element, "TD-EVENT-MODE-DECLARATION-TYPE", TDEventModeDeclarationTypeEnum))
 
     def readTDEventTrigger(self, element: ET.Element, event: TDEventTrigger):
         self.readTDEventVfbPort(element, event)
-        type_element = self.find(element, "TD-EVENT-TRIGGER-TYPE")
-        if type_element is not None and type_element.text is not None:
-            enum = TDEventTriggerTypeEnum()
-            enum.value = type_element.text
-            event.setTdEventTriggerType(enum)
+        event.setTdEventTriggerType(self.getChildElementOptionalEnumValue(element, "TD-EVENT-TRIGGER-TYPE", TDEventTriggerTypeEnum))
         event.setTriggerRef(self.getChildElementOptionalRefType(element, "TRIGGER-REF"))
 
     def readTDEventSwc(self, element: ET.Element, event: TDEventSwc):
@@ -4792,21 +4748,13 @@ class ARXMLParser(AbstractARXMLParser):
     def readTDEventSwcInternalBehavior(self, element: ET.Element, event: TDEventSwcInternalBehavior):
         self.readTDEventSwc(element, event)
         event.setRunnableRef(self.getChildElementOptionalRefType(element, "RUNNABLE-REF"))
-        type_element = self.find(element, "TD-EVENT-SWC-INTERNAL-BEHAVIOR-TYPE")
-        if type_element is not None and type_element.text is not None:
-            enum = TDEventSwcInternalBehaviorTypeEnum()
-            enum.value = type_element.text
-            event.setTdEventSwcInternalBehaviorType(enum)
+        event.setTdEventSwcInternalBehaviorType(self.getChildElementOptionalEnumValue(element, "TD-EVENT-SWC-INTERNAL-BEHAVIOR-TYPE", TDEventSwcInternalBehaviorTypeEnum))
         event.setVariableAccessRef(self.getChildElementOptionalRefType(element, "VARIABLE-ACCESS-REF"))
 
     def readTDEventBswInternalBehavior(self, element: ET.Element, event: TDEventBswInternalBehavior):
         self.readTimingDescriptionEvent(element, event)
         event.setBswModuleEntityRef(self.getChildElementOptionalRefType(element, "BSW-MODULE-ENTITY-REF"))
-        type_element = self.find(element, "TD-EVENT-BSW-INTERNAL-BEHAVIOR-TYPE")
-        if type_element is not None and type_element.text is not None:
-            enum = TDEventBswInternalBehaviorTypeEnum()
-            enum.value = type_element.text
-            event.setTdEventBswInternalBehaviorType(enum)
+        event.setTdEventBswInternalBehaviorType(self.getChildElementOptionalEnumValue(element, "TD-EVENT-BSW-INTERNAL-BEHAVIOR-TYPE", TDEventBswInternalBehaviorTypeEnum))
 
     def readTDEventBsw(self, element: ET.Element, event: TDEventBsw):
         self.readTimingDescriptionEvent(element, event)
@@ -4815,22 +4763,14 @@ class ARXMLParser(AbstractARXMLParser):
     def readTDEventBswModule(self, element: ET.Element, event: TDEventBswModule):
         self.readTDEventBsw(element, event)
         event.setBswModuleEntryRef(self.getChildElementOptionalRefType(element, "BSW-MODULE-ENTRY-REF"))
-        type_element = self.find(element, "TD-EVENT-BSW-MODULE-TYPE")
-        if type_element is not None and type_element.text is not None:
-            enum = TDEventBswModuleTypeEnum()
-            enum.value = type_element.text
-            event.setTdEventBswModuleType(enum)
+        event.setTdEventBswModuleType(self.getChildElementOptionalEnumValue(element, "TD-EVENT-BSW-MODULE-TYPE", TDEventBswModuleTypeEnum))
 
     def readTDEventBswModeDeclaration(self, element: ET.Element, event: TDEventBswModeDeclaration):
         self.readTDEventBsw(element, event)
         event.setEntryModeDeclarationRef(self.getChildElementOptionalRefType(element, "ENTRY-MODE-DECLARATION-REF"))
         event.setExitModeDeclarationRef(self.getChildElementOptionalRefType(element, "EXIT-MODE-DECLARATION-REF"))
         event.setModeDeclarationRef(self.getChildElementOptionalRefType(element, "MODE-DECLARATION-REF"))
-        type_element = self.find(element, "TD-EVENT-BSW-MODE-DECLARATION-TYPE")
-        if type_element is not None and type_element.text is not None:
-            enum = TDEventBswModeDeclarationTypeEnum()
-            enum.value = type_element.text
-            event.setTdEventBswModeDeclarationType(enum)
+        event.setTdEventBswModeDeclarationType(self.getChildElementOptionalEnumValue(element, "TD-EVENT-BSW-MODE-DECLARATION-TYPE", TDEventBswModeDeclarationTypeEnum))
 
     def readTDEventComplex(self, element: ET.Element, event: TDEventComplex):
         self.readTimingDescriptionEvent(element, event)
@@ -5324,7 +5264,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readSwcInternalBehaviorExclusiveAreaPolicies(element, behavior)
         self.readSwcInternalBehaviorEvents(element, behavior)
         self.readSwcInternalBehaviorExplicitInterRunnableVariables(element, behavior)
-        behavior.setHandleTerminationAndRestart(self.getChildElementOptionalLiteral(element, "HANDLE-TERMINATION-AND-RESTART"))
+        behavior.setHandleTerminationAndRestart(self.getChildElementOptionalEnumValue(element, "HANDLE-TERMINATION-AND-RESTART", HandleTerminationAndRestartEnum))
         self.readSwcInternalBehaviorImplicitInterRunnableVariables(element, behavior)
         self.readSwcInternalBehaviorIncludedDataTypeSets(element, behavior)
         self.readSwcInternalBehaviorIncludedModeDeclarationGroupSets(element, behavior)
@@ -9092,9 +9032,8 @@ class ARXMLParser(AbstractARXMLParser):
         help_entry = element.get("HELP-ENTRY")
         if help_entry is not None:
             chapter.setHelpEntry(String().setValue(help_entry))
-        chapter_model_element = self.find(element, "CHAPTER-MODEL")
-        if chapter_model_element is not None:
-            chapter.setChapterModel(self.readChapterModel(chapter_model_element, chapter))
+        if any(self.find(element, tag) is not None for tag in ("CHAPTER-CONTENT", "TOPIC-1", "MSR-QUERY-TOPIC-1", "CHAPTER", "MSR-QUERY-CHAPTER")):
+            chapter.setChapterModel(self.readChapterModel(element, chapter))
 
     def readChapterModelChapterContent(self, element: ET.Element, parent: Chapter, chapter_model: ChapterModel):
         chapter_content_element = self.find(element, "CHAPTER-CONTENT")
@@ -9122,9 +9061,8 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readChapterModel(self, element: ET.Element, parent: Chapter) -> ChapterModel:
         chapter_model = ChapterModel()
-        # Mirror of writeChapterModel: the CHAPTER-MODEL wrapper stands for ChapterModel alone,
-        # so the ARObject level (S/T) is read onto this instance here (Rule 0025).
-        self.readARObject(element, chapter_model)
+        # The CHAPTER-MODEL XSD group is inlined into CHAPTER / PREDEFINED-CHAPTER,
+        # so there is no wrapper element carrying ARObject attributes of its own.
         # Payload order follows the XSD sequenceOffsets (30 < 170 < 200), not the displayed
         # spec row order — Rule 0001.11 keeps those two orders independent.
         self.readChapterModelChapterContent(element, parent, chapter_model)
@@ -9167,9 +9105,8 @@ class ARXMLParser(AbstractARXMLParser):
     def readPredefinedChapter(self, element: ET.Element) -> PredefinedChapter:
         predefined = PredefinedChapter()
         self.readARObject(element, predefined)
-        chapter_model_element = self.find(element, "CHAPTER-MODEL")
-        if chapter_model_element is not None:
-            predefined.setChapterModel(self.readChapterModel(chapter_model_element, cast(Chapter, None)))
+        if any(self.find(element, tag) is not None for tag in ("CHAPTER-CONTENT", "TOPIC-1", "MSR-QUERY-TOPIC-1", "CHAPTER", "MSR-QUERY-CHAPTER")):
+            predefined.setChapterModel(self.readChapterModel(element, cast(Chapter, None)))
         return predefined
 
     def readDocumentationContext(self, element: ET.Element, context: DocumentationContext) -> DocumentationContext:
@@ -9290,8 +9227,9 @@ class ARXMLParser(AbstractARXMLParser):
     def readTopicContent(self, element: ET.Element, parent: ARObject) -> TopicContent:
         topic_content = TopicContent()
         self.readARObject(element, topic_content)
-        block_level_content = self.getDocumentationBlock(element, "DOCUMENTATION-BLOCK")
-        if block_level_content is not None:
+        if any(self.find(element, tag) is not None for tag in ("P", "VERBATIM", "LIST", "DEF-LIST", "LABELED-LIST", "FORMULA", "FIGURE", "NOTE", "TRACE", "STRUCTURED-REQ", "MSR-QUERY-P-2")):
+            block_level_content = DocumentationBlock()
+            self.readDocumentationBlockContent(element, block_level_content)
             topic_content.setBlockLevelContent(block_level_content)
         table_element = self.find(element, "TABLE")
         if table_element is not None:
@@ -9824,7 +9762,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readCompuScale(self, element: ET.Element, compu_scale: CompuScale):
         self.readARObject(element, compu_scale)
-        compu_scale.setA2lDisplayText(cast(String, self.getChildElementOptionalLiteral(element, "A2L-DISPLAY-TEXT")))
+        compu_scale.setA2lDisplayText(cast(String, self.getChildElementOptionalLiteral(element, "A-2-L-DISPLAY-TEXT")))
         compu_scale.setCompuInverseValue(cast(CompuConst, self.getCompuConst(element, "COMPU-INVERSE-VALUE")))
         compu_scale.setShortLabel(cast(Identifier, self.getChildElementOptionalLiteral(element, "SHORT-LABEL")))
         compu_scale.setSymbol(cast(CIdentifier, self.getChildElementOptionalLiteral(element, "SYMBOL")))
@@ -12498,11 +12436,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIdentifiable(element, event)
         event.setAssociatedEventIdentification(self.getChildElementOptionalPositiveInteger(element, "ASSOCIATED-EVENT-IDENTIFICATION"))
         event.setClearEventAllowedBehavior(self.getChildElementOptionalEnumValue(element, "CLEAR-EVENT-ALLOWED-BEHAVIOR", DiagnosticClearEventAllowedBehaviorEnum))
-        threshold_element = self.find(element, "CONFIRMATION-THRESHOLD/POSITIVE-INTEGER-VALUE-VARIATION-POINT")
-        if threshold_element is not None and threshold_element.text is not None and threshold_element.text.strip() != "":
-            threshold = PositiveInteger()
-            threshold.setValue(threshold_element.text.strip())
-            event.setConfirmationThreshold(threshold)
+        event.setConfirmationThreshold(self.getChildElementOptionalPositiveInteger(element, "CONFIRMATION-THRESHOLD"))
         for indicator_element in self.findall(element, "CONNECTED-INDICATORS/DIAGNOSTIC-CONNECTED-INDICATOR"):
             indicator = DiagnosticConnectedIndicator()
             self.readDiagnosticConnectedIndicator(indicator_element, indicator)
@@ -12529,11 +12463,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.logger.debug("Read DiagnosticFreezeFrame <%s>" % freeze_frame.getShortName())
         self.readIdentifiable(element, freeze_frame)
         freeze_frame.setCustomTrigger(self.getChildElementOptionalString(element, "CUSTOM-TRIGGER"))
-        record_number_element = self.find(element, "RECORD-NUMBER/POSITIVE-INTEGER-VALUE-VARIATION-POINT")
-        if record_number_element is not None and record_number_element.text is not None and record_number_element.text.strip() != "":
-            record_number = PositiveInteger()
-            record_number.setValue(record_number_element.text.strip())
-            freeze_frame.setRecordNumber(record_number)
+        freeze_frame.setRecordNumber(self.getChildElementOptionalPositiveInteger(element, "RECORD-NUMBER"))
         freeze_frame.setTrigger(self.getChildElementOptionalEnumValue(element, "TRIGGER", DiagnosticRecordTriggerEnum))
         freeze_frame.setUpdate(self.getChildElementOptionalBooleanValue(element, "UPDATE"))
 
@@ -12613,11 +12543,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIdentifiable(element, trouble_code_group)
         for ref in self.getChildElementRefTypeList(element, "DTCS/DIAGNOSTIC-TROUBLE-CODE-REF-CONDITIONAL/DIAGNOSTIC-TROUBLE-CODE-REF"):  # noqa E501
             trouble_code_group.addDtcRef(ref)
-        group_number_element = self.find(element, "GROUP-NUMBER/POSITIVE-INTEGER-VALUE-VARIATION-POINT")
-        if group_number_element is not None and group_number_element.text is not None and group_number_element.text.strip() != "":
-            group_number = PositiveInteger()
-            group_number.setValue(group_number_element.text.strip())
-            trouble_code_group.setGroupNumber(group_number)
+        trouble_code_group.setGroupNumber(self.getChildElementOptionalPositiveInteger(element, "GROUP-NUMBER"))
 
     def readDiagnosticTroubleCodeJ1939(self, element: ET.Element, trouble_code: DiagnosticTroubleCodeJ1939):
         self.readDiagnosticTroubleCode(element, trouble_code)
@@ -12937,11 +12863,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readDiagnosticAbstractDataIdentifier(self, element: ET.Element, did: DiagnosticAbstractDataIdentifier):
         self.readIdentifiable(element, did)
-        id_avp_element = self.find(element, "ID/POSITIVE-INTEGER-VALUE-VARIATION-POINT")
-        if id_avp_element is not None and id_avp_element.text is not None and id_avp_element.text.strip() != "":
-            id_value = PositiveInteger()
-            id_value.setValue(id_avp_element.text.strip())
-            did.setId(id_value)
+        did.setId(self.getChildElementOptionalPositiveInteger(element, "ID"))
 
     def readDiagnosticDataByIdentifier(self, element: ET.Element, data_by_identifier: DiagnosticDataByIdentifier):
         data_by_identifier.setDataIdentifier(self.getChildElementOptionalRefType(element, "DATA-IDENTIFIER-REF"))
@@ -13009,11 +12931,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readDiagnosticRoutine(self, element: ET.Element, routine: DiagnosticRoutine):
         self.logger.debug("Read DiagnosticRoutine <%s>" % routine.getShortName())
         self.readIdentifiable(element, routine)
-        id_avp_element = self.find(element, "ID/POSITIVE-INTEGER-VALUE-VARIATION-POINT")
-        if id_avp_element is not None and id_avp_element.text is not None and id_avp_element.text.strip() != "":
-            id_value = PositiveInteger()
-            id_value.setValue(id_avp_element.text.strip())
-            routine.setId(id_value)
+        routine.setId(self.getChildElementOptionalPositiveInteger(element, "ID"))
         request_result_element = self.find(element, "REQUEST-RESULT")
         if request_result_element is not None:
             request_result = routine.createRequestResult(self.getShortName(request_result_element))
@@ -13096,17 +13014,9 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIdentifiable(element, protocol)
         for ref in self.getChildElementRefTypeList(element, "DIAGNOSTIC-CONNECTIONS/DIAGNOSTIC-CONNECTION-REF-CONDITIONAL/DIAGNOSTIC-CONNECTION-REF"):
             protocol.addDiagnosticConnectionRef(ref)
-        priority_avp_element = self.find(element, "PRIORITY/POSITIVE-INTEGER-VALUE-VARIATION-POINT")
-        if priority_avp_element is not None and priority_avp_element.text is not None and priority_avp_element.text.strip() != "":
-            priority_value = PositiveInteger()
-            priority_value.setValue(priority_avp_element.text.strip())
-            protocol.setPriority(priority_value)
+        protocol.setPriority(self.getChildElementOptionalPositiveInteger(element, "PRIORITY"))
         protocol.setProtocolKind(self.getChildElementOptionalNameToken(element, "PROTOCOL-KIND"))
-        send_resp_pend_avp_element = self.find(element, "SEND-RESP-PEND-ON-TRANS-TO-BOOT/BOOLEAN-VALUE-VARIATION-POINT")
-        if send_resp_pend_avp_element is not None and send_resp_pend_avp_element.text is not None and send_resp_pend_avp_element.text.strip() != "":
-            send_resp_pend_value = Boolean()
-            send_resp_pend_value.setValue(send_resp_pend_avp_element.text.strip())
-            protocol.setSendRespPendOnTransToBoot(send_resp_pend_value)
+        protocol.setSendRespPendOnTransToBoot(self.getChildElementOptionalBooleanValue(element, "SEND-RESP-PEND-ON-TRANS-TO-BOOT"))
         protocol.setServiceTableRef(self.getChildElementOptionalRefType(element, "SERVICE-TABLES/DIAGNOSTIC-SERVICE-TABLE-REF-CONDITIONAL/DIAGNOSTIC-SERVICE-TABLE-REF"))
 
     def readDiagnosticSupportInfoByte(self, element: ET.Element, support_info_byte: DiagnosticSupportInfoByte):
@@ -13561,11 +13471,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readDiagnosticConnectedIndicator(self, element: ET.Element, connected_indicator: DiagnosticConnectedIndicator):
         self.logger.debug("Read DiagnosticConnectedIndicator")
         connected_indicator.setBehavior(self.getChildElementOptionalEnumValue(element, "BEHAVIOR", DiagnosticConnectedIndicatorBehaviorEnum))
-        threshold_element = self.find(element, "HEALING-CYCLE-COUNTER-THRESHOLD/POSITIVE-INTEGER-VALUE-VARIATION-POINT")
-        if threshold_element is not None and threshold_element.text is not None and threshold_element.text.strip() != "":
-            threshold = PositiveInteger()
-            threshold.setValue(threshold_element.text.strip())
-            connected_indicator.setHealingCycleCounterThreshold(threshold)
+        connected_indicator.setHealingCycleCounterThreshold(self.getChildElementOptionalPositiveInteger(element, "HEALING-CYCLE-COUNTER-THRESHOLD"))
         connected_indicator.setHealingCycleRef(self.getChildElementOptionalRefType(element, "HEALING-CYCLE-REF"))
         connected_indicator.setIndicatorFailureCycleCounterThreshold(self.getChildElementOptionalPositiveInteger(element, "INDICATOR-FAILURE-CYCLE-COUNTER-THRESHOLD"))
         connected_indicator.setIndicatorRef(self.getChildElementOptionalRefType(element, "INDICATOR-REF"))
@@ -22132,7 +22038,14 @@ class ARXMLParser(AbstractARXMLParser):
             data = f.read()
         validator = ARXMLValidator.for_document(data)
         if validator is None:
-            self.logger.warning("No XSD schema found for <%s>; validation skipped" % filename)
+            if ARXMLValidator.schema_namespace_mismatch(data):
+                message = "Document namespace in <%s> does not match the schema target namespace" % filename
+                if self.options["warning"] is True:
+                    self.logger.warning(message)
+                else:
+                    raise ValueError(message)
+            else:
+                self.logger.warning("No XSD schema found for <%s>; validation skipped" % filename)
             return
         errors = validator.validate_bytes(data)
         if not errors:

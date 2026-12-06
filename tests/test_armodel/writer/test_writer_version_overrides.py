@@ -10,7 +10,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticEventInfoNeeds, DiagnosticEventNeeds, DtcKindEnum
 from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucParamConfContainerDef
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwPin
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ARLiteral, Boolean, PositiveInteger, RefType, String
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, HandleTerminationAndRestartEnum, PositiveInteger, RefType, String
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import RPortPrototype
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior import SwcInternalBehavior
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommunication import LinErrorResponse
@@ -113,7 +113,7 @@ def test_r23_11_drops_r4_3_1_only_members():
     writer.writeUdpNmEcu(parent, UdpNmEcu().setNmSynchronizationPointEnabled(Boolean().setValue(True)))
     assert _children(parent, "UDP-NM-ECU") == []
 
-    behavior = SwcInternalBehavior(_package(), "Behavior").setHandleTerminationAndRestart(ARLiteral().setValue("RESTART"))
+    behavior = SwcInternalBehavior(_package(), "Behavior").setHandleTerminationAndRestart(HandleTerminationAndRestartEnum().setValue(HandleTerminationAndRestartEnum.CAN_BE_TERMINATED_AND_RESTARTED))
     writer.writeSwcInternalBehavior(parent, behavior)
     assert "HANDLE-TERMINATION-AND-RESTART" not in _children(parent, "SWC-INTERNAL-BEHAVIOR")
 
@@ -158,4 +158,4 @@ def test_generated_overrides_cover_expected_directions():
     r4 = {class_name for class_name, _group, _method, _drops in overrides["R4.3.1"]}
     r23 = {class_name for class_name, _group, _method, _drops in overrides["R23-11"]}
     assert {"EcucContainerDef", "RPortPrototype", "CompuScale", "DiagnosticEventNeeds"} <= r4
-    assert {"DiagnosticEventNeeds", "UdpNmEcu", "SwcInternalBehavior", "DiagnosticEventInfoNeeds", "CompuScale"} <= r23
+    assert {"DiagnosticEventNeeds", "UdpNmEcu", "SwcInternalBehavior", "DiagnosticEventInfoNeeds"} <= r23

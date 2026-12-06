@@ -161,15 +161,11 @@ class TestBswExclusiveAreaPolicy:
         behavior.addExclusiveAreaPolicy(policy)
 
         out_file = tmp_path / "eap.arxml"
-        ARXMLWriter(options={"validate": False}).save(
-            str(out_file), document
-        )  # known writer defect: model's ApiPrincipleEnum serializes COMMON as lowercase 'common' where the XSD requires 'COMMON' (docs/plan/xsd-validation-known-writer-defects.md)
+        ARXMLWriter().save(str(out_file), document)
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
         reloaded.setARRelease("R23-11")
-        ARXMLParser(options={"validate": False}).load(
-            str(out_file), reloaded
-        )  # known writer defect: model's ApiPrincipleEnum serializes COMMON as lowercase 'common' where the XSD requires 'COMMON' (docs/plan/xsd-validation-known-writer-defects.md)
+        ARXMLParser().load(str(out_file), reloaded)
         behavior_2 = reloaded.getARPackages()[0].getBswModuleDescriptions()[0].getInternalBehaviors()[0]
 
         policies = behavior_2.getExclusiveAreaPolicies()

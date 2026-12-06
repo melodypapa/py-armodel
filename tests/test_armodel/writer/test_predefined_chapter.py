@@ -21,7 +21,7 @@ class TestPredefinedChapterWriter:
         element = ET.Element("DOCUMENTATION-CONTENT")
         ARXMLWriter().writePredefinedChapter(element, _full_predefined_chapter())
 
-        assert [child.tag for child in element] == ["CHAPTER-MODEL"]
+        assert [child.tag for child in element] == ["CHAPTER-CONTENT"]
 
     def test_write_empty_predefined_chapter(self):
         """An empty PredefinedChapter writes nothing — no CHAPTER-MODEL wrapper for an unset attribute."""
@@ -51,9 +51,9 @@ class TestPredefinedChapterWriter:
         assert result.getChapterModel().getTopic1() is None
 
     def test_incoming_chapter_model_is_read(self):
-        """A CHAPTER-MODEL arriving on the wire populates the model, not only the write direction."""
+        """CHAPTER-MODEL group payload arriving on the wire populates the model, not only the write direction."""
         element = ET.Element("DOCUMENTATION-CONTENT")
-        ET.SubElement(element, "CHAPTER-MODEL")
+        ET.SubElement(element, "CHAPTER-CONTENT")
         element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(element, encoding="unicode"))
 

@@ -79,7 +79,7 @@ class TestWriteDiagnosticFreezeFrame:
         assert child.find("CUSTOM-TRIGGER").text == "custom trigger description"
         record_number = child.find("RECORD-NUMBER")
         assert record_number is not None
-        assert record_number.find("POSITIVE-INTEGER-VALUE-VARIATION-POINT").text == "40"
+        assert record_number.text == "40"
         assert child.find("TRIGGER").text == "CONFIRMED"
         assert child.find("UPDATE").text == "true"
 
@@ -106,7 +106,7 @@ class TestWriteDiagnosticFreezeFrame:
         child = parent.find("DIAGNOSTIC-FREEZE-FRAME")
         assert child is not None
         assert child.find("SHORT-NAME").text == "FreezeFrame1"
-        assert child.find("RECORD-NUMBER/POSITIVE-INTEGER-VALUE-VARIATION-POINT").text == "40"
+        assert child.find("RECORD-NUMBER").text == "40"
 
     def test_round_trip_preserves_field_values(self):
         """Test the full set → save → reload → assert cycle over an ARPackage with field values."""
@@ -116,14 +116,10 @@ class TestWriteDiagnosticFreezeFrame:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter(options={"validate": False}).save(
-                file_path, document
-            )  # known writer defect: writer nests attribute value in POSITIVE-INTEGER-VALUE-VARIATION-POINT child element the schema does not allow (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLWriter().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
-            ARXMLParser(options={"validate": False}).load(
-                file_path, document_2
-            )  # known writer defect: writer nests attribute value in POSITIVE-INTEGER-VALUE-VARIATION-POINT child element the schema does not allow (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLParser().load(file_path, document_2)
             package_2 = document_2.getARPackages()[0]
             freeze_frame_2 = package_2.getReferrableElement("FreezeFrame1", DiagnosticFreezeFrame)
             assert freeze_frame_2 is not None

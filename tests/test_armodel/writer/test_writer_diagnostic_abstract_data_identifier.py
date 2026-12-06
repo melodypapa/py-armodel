@@ -42,7 +42,7 @@ class TestWriteDiagnosticAbstractDataIdentifier:
     """Tests for writeDiagnosticAbstractDataIdentifier — own element field values (Table 4.4)."""
 
     def test_write_id_in_xsd_order(self):
-        """Test that the ID element is emitted with its POSITIVE-INTEGER-VALUE-VARIATION-POINT wrapper after the IDENTIFIABLE group."""
+        """Test that the ID element is emitted with its text value after the IDENTIFIABLE group."""
         did = DiagnosticDataIdentifier(parent=MagicMock(), short_name="Di")
         did.setId(_positive_integer("4"))
 
@@ -51,9 +51,8 @@ class TestWriteDiagnosticAbstractDataIdentifier:
 
         assert [child.tag for child in parent] == ["SHORT-NAME", "ID"]
         id_element = parent.find("ID")
-        avp_element = id_element.find("POSITIVE-INTEGER-VALUE-VARIATION-POINT")
-        assert avp_element is not None
-        assert avp_element.text == "4"
+        assert id_element is not None
+        assert id_element.text == "4"
 
     def test_write_unset_id_omits_tag(self):
         """Test that an unset id emits no ID element."""

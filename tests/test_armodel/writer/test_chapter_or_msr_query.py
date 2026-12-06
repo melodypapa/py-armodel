@@ -32,49 +32,38 @@ def _full_query() -> ChapterOrMsrQuery:
 def _reparse(element: ET.Element) -> ChapterModel:
     element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
     parsed = ET.fromstring(ET.tostring(element, encoding="unicode"))
-    return ARXMLParser().readChapterModel(parsed[0], _parent())
+    return ARXMLParser().readChapterModel(parsed, _parent())
 
 
 class TestChapterOrMsrQueryWriter:
     def test_write_emits_chapters_and_msr_query_in_place(self):
         """ChapterOrMsrQuery owns no wrapper element: XSD complexType CHAPTER-OR-MSR-QUERY is an inline
-        choice, so writeChapterModel splices CHAPTER / MSR-QUERY-CHAPTER into the CHAPTER-MODEL element."""
+        choice, so writeChapterModel splices CHAPTER / MSR-QUERY-CHAPTER into the owning element."""
         element = ET.Element("CHAPTER")
         ARXMLWriter().writeChapterModel(element, ChapterModel().setChapter(_full_query()))
 
-        written = element.find("CHAPTER-MODEL")
-        assert [child.tag for child in written] == ["CHAPTER", "CHAPTER", "MSR-QUERY-CHAPTER"]
-        assert [c.find("SHORT-NAME").text for c in written.findall("CHAPTER")] == ["NestedA", "NestedB"]
+        assert [child.tag for child in element] == ["CHAPTER", "CHAPTER", "MSR-QUERY-CHAPTER"]
+        assert [c.find("SHORT-NAME").text for c in element.findall("CHAPTER")] == ["NestedA", "NestedB"]
 
     def test_write_empty_chapter_or_msr_query(self):
-        """An empty ChapterOrMsrQuery contributes no payload children to CHAPTER-MODEL."""
+        """An empty ChapterOrMsrQuery contributes no payload children."""
         element = ET.Element("CHAPTER")
         ARXMLWriter().writeChapterModel(element, ChapterModel().setChapter(ChapterOrMsrQuery()))
 
-        written = element.find("CHAPTER-MODEL")
-        assert list(written) == []
+        assert list(element) == []
 
-    def test_chapter_or_msr_query_does_not_write_arobject_onto_shared_wrapper(self):
-        """ChapterOrMsrQuery's inherited ARObject level is deliberately NOT written onto the shared
-        CHAPTER-MODEL element.
-
-        <CHAPTER-MODEL> is a repo-invented synthetic wrapper (there is no <xsd:element
-        name="CHAPTER-MODEL"> in 00052; the schema inlines <xsd:group ref="AR:CHAPTER-MODEL"> into
-        the owning element, whose attributeGroup already carries AR-OBJECT). ChapterModel,
-        TopicOrMsrQuery and ChapterOrMsrQuery therefore share ONE element, and writing ARObject
-        attributes from more than one of them silently discards the others (last writer wins).
-        """
+    def test_chapter_or_msr_query_does_not_write_arobject(self):
+        """ChapterOrMsrQuery's inherited ARObject level is deliberately NOT written: the owning
+        CHAPTER element already carries its own AR-OBJECT attributes."""
         element = ET.Element("CHAPTER")
         ARXMLWriter().writeChapterModel(element, ChapterModel().setChapter(_full_query()))
 
-        written = element.find("CHAPTER-MODEL")
-        assert written.get("T") is None
-        assert written.get("S") is None
+        assert element.get("T") is None
+        assert element.get("S") is None
 
-    def test_shared_wrapper_is_not_overwritten_by_sibling_groups(self):
-        """Regression guard for the shared-element collision: with a distinct T set on both the
-        ChapterOrMsrQuery and its sibling TopicOrMsrQuery, neither may overwrite the wrapper's
-        attributes. See the synthetic-wrapper note in Chapters.py."""
+    def test_inlined_groups_do_not_overwrite_owner_attributes(self):
+        """With a distinct T set on both the ChapterOrMsrQuery and its sibling TopicOrMsrQuery,
+        neither may overwrite the owning element's attributes."""
         query = ChapterOrMsrQuery()
         query.setTimestamp(DateTime().setValue("2024-01-01T00:00:00+00:00"))
         query.createChapter("NestedA")
@@ -85,7 +74,7 @@ class TestChapterOrMsrQueryWriter:
         element = ET.Element("CHAPTER")
         ARXMLWriter().writeChapterModel(element, ChapterModel().setChapter(query).setTopic1(topic_query))
 
-        assert element.find("CHAPTER-MODEL").get("T") is None
+        assert element.get("T") is None
 
     def test_chapter_or_msr_query_write_read_roundtrip(self):
         element = ET.Element("CHAPTER")

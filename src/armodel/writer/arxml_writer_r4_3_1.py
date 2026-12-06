@@ -162,6 +162,7 @@ from armodel.writer.arxml_writer import (
     TimingDescriptionEventChain,
     TimingEvent,
     TimingExtension,
+    TopicContent,
     TransformerHardErrorEvent,
     TriggerIPduSendCondition,
     TtcanAbsolutelyScheduledTiming,
@@ -453,7 +454,7 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
             child_element = ET.SubElement(element, key)
             self.writeARObject(child_element, compu_scale)
             if compu_scale.getA2lDisplayText() is not None:
-                self.logger.warning("%s is marked removed in %s; not written", "A2L-DISPLAY-TEXT", "R4.3.1")
+                self.logger.warning("%s is marked removed in %s; not written", "A-2-L-DISPLAY-TEXT", "R4.3.1")
             self.setChildElementOptionalLiteral(child_element, "SHORT-LABEL", compu_scale.getShortLabel())
             self.setChildElementOptionalLiteral(child_element, "SYMBOL", compu_scale.getSymbol())
             self.setMultiLanguageOverviewParagraph(child_element, "DESC", compu_scale.getDesc())
@@ -731,8 +732,7 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
         self.logger.debug("Write DiagnosticConnectedIndicator")
         connected_indicator_element = ET.SubElement(element, "DIAGNOSTIC-CONNECTED-INDICATOR")
         self.setChildElementOptionalEnumValue(connected_indicator_element, "BEHAVIOR", connected_indicator.getBehavior())
-        threshold = connected_indicator.getHealingCycleCounterThreshold()
-        if threshold is not None:
+        if connected_indicator.getHealingCycleCounterThreshold() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "HEALING-CYCLE-COUNTER-THRESHOLD", "R4.3.1")
         self.setChildElementOptionalRefType(connected_indicator_element, "HEALING-CYCLE-REF", connected_indicator.getHealingCycleRef())
         if connected_indicator.getIndicatorFailureCycleCounterThreshold() is not None:
@@ -758,8 +758,7 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
             self.logger.warning("%s is marked removed in %s; not written", "ASSOCIATED-EVENT-IDENTIFICATION", "R4.3.1")
         if event.getClearEventAllowedBehavior() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "CLEAR-EVENT-ALLOWED-BEHAVIOR", "R4.3.1")
-        threshold = event.getConfirmationThreshold()
-        if threshold is not None:
+        if event.getConfirmationThreshold() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "CONFIRMATION-THRESHOLD", "R4.3.1")
         indicators = event.getConnectedIndicators()
         if len(indicators) > 0:
@@ -794,14 +793,7 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
         self.writeIdentifiable(child_element, freeze_frame)
         if freeze_frame.getCustomTrigger() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "CUSTOM-TRIGGER", "R4.3.1")
-        record_number = freeze_frame.getRecordNumber()
-        if record_number is not None:
-            record_number_element = ET.SubElement(child_element, "RECORD-NUMBER")
-            avp_element = ET.SubElement(record_number_element, "POSITIVE-INTEGER-VALUE-VARIATION-POINT")
-            if record_number._text is not None:
-                avp_element.text = record_number._text
-            elif record_number._value is not None:
-                avp_element.text = str(record_number._value)
+        self.setChildElementOptionalPositiveInteger(child_element, "RECORD-NUMBER", freeze_frame.getRecordNumber())
         self.setChildElementOptionalEnumValue(child_element, "TRIGGER", freeze_frame.getTrigger())
         self.setChildElementOptionalBooleanValue(child_element, "UPDATE", freeze_frame.getUpdate())
 
@@ -2053,6 +2045,20 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
         if resource is not None:
             resource_tag = ET.SubElement(element, "TIMING-RESOURCE")
             self.writeTimingExtensionResource(resource_tag, resource)
+
+    def writeTopicContent(self, element: ET.Element, topic_content: Optional[TopicContent]):
+        if topic_content is not None:
+            child_element = ET.SubElement(element, "TOPIC-CONTENT")
+            self.writeARObject(child_element, topic_content)
+            self.writeDocumentationBlockContent(child_element, topic_content.getBlockLevelContent(), write_ar_object=False)
+            table_value = topic_content.getTable()
+            if table_value is not None:
+                table_element = ET.SubElement(child_element, "TABLE")
+                self.writeTable(table_element, table_value)
+            traceableTable_value = topic_content.getTraceableTable()
+            if traceableTable_value is not None:
+                if traceableTable_value is not None:
+                    self.logger.warning("%s is marked removed in %s; not written", "TRACEABLE-TABLE", "R4.3.1")
 
     def writeTransformerHardErrorEvent(self, element: ET.Element, event: TransformerHardErrorEvent):
         if event is not None:

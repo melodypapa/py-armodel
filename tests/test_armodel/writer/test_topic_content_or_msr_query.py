@@ -45,7 +45,7 @@ class TestTopicContentOrMsrQueryWriter:
 
         written = element.find("TOPIC-CONTENT")
         assert written is not None
-        l1 = written.find("DOCUMENTATION-BLOCK/P/L-1")
+        l1 = written.find("P/L-1")
         assert l1 is not None
         assert l1.attrib["L"] == "EN"
         assert l1.text == "manual content"

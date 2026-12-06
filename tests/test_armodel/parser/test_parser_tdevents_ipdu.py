@@ -23,7 +23,7 @@ class TestReadTDEventIPdu:
             "<ECU-INSTANCE-REF DEST='ECU-INSTANCE'>/AUTOSAR/Ecu1</ECU-INSTANCE-REF>"
             "<I-PDU-REF DEST='I-PDU'>/AUTOSAR/IPdu</I-PDU-REF>"
             "<PHYSICAL-CHANNEL-REF DEST='PHYSICAL-CHANNEL'>/AUTOSAR/Channel</PHYSICAL-CHANNEL-REF>"
-            "<TD-EVENT-TYPE>iPduReceivedByCom</TD-EVENT-TYPE>"
+            "<TD-EVENT-TYPE>I-PDU-RECEIVED-BY-COM</TD-EVENT-TYPE>"
             "</TD-EVENT-I-PDU>"
         )
         ARXMLParser().readTDEventIPdu(element, event)
@@ -33,7 +33,7 @@ class TestReadTDEventIPdu:
         assert event.getIPduRef().getDest() == "I-PDU"
         assert event.getPhysicalChannelRef().getValue() == "/AUTOSAR/Channel"
         assert event.getPhysicalChannelRef().getDest() == "PHYSICAL-CHANNEL"
-        assert event.getTdEventType().value == "iPduReceivedByCom"
+        assert event.getTdEventType().value == "I-PDU-RECEIVED-BY-COM"
 
     def test_read_minimal(self):
         AUTOSAR.getInstance().new()

@@ -3,7 +3,6 @@
 from armodel.writer.arxml_writer import (
     ET,
     ARXMLWriter,
-    CompuScale,
     DataMapping,
     DiagnosticEventInfoNeeds,
     DiagnosticEventNeeds,
@@ -29,21 +28,6 @@ class ARXMLWriterR23_11(ARXMLWriter):
     """
 
     # BEGIN GENERATED VERSION OVERRIDES
-    def writeCompuScale(self, element: ET.Element, key: str, compu_scale: CompuScale):
-        if compu_scale is not None:
-            child_element = ET.SubElement(element, key)
-            self.writeARObject(child_element, compu_scale)
-            if compu_scale.getA2lDisplayText() is not None:
-                self.logger.warning("%s is marked removed in %s; not written", "A2L-DISPLAY-TEXT", "R23-11")
-            self.setChildElementOptionalLiteral(child_element, "SHORT-LABEL", compu_scale.getShortLabel())
-            self.setChildElementOptionalLiteral(child_element, "SYMBOL", compu_scale.getSymbol())
-            self.setMultiLanguageOverviewParagraph(child_element, "DESC", compu_scale.getDesc())
-            self.setChildElementOptionalPositiveInteger(child_element, "MASK", cast(Integer, compu_scale.getMask()))
-            self.setChildLimitElement(child_element, "LOWER-LIMIT", compu_scale.getLowerLimit())
-            self.setChildLimitElement(child_element, "UPPER-LIMIT", compu_scale.getUpperLimit())
-            self.setCompuConst(child_element, "COMPU-INVERSE-VALUE", compu_scale.getCompuInverseValue())
-            self.writeCompuScaleContents(child_element, compu_scale)
-
     def writeDataMapping(self, element: ET.Element, mapping: DataMapping):
         self.writeARObject(element, mapping)
         if mapping.getCommunicationDirection() is not None:

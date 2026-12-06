@@ -52,7 +52,7 @@ class TestWriteDiagnosticDynamicDataIdentifier:
         child = parent.find("DIAGNOSTIC-DYNAMIC-DATA-IDENTIFIER")
         assert child is not None
         assert [c.tag for c in child] == ["SHORT-NAME", "ID"]
-        assert child.find("ID/POSITIVE-INTEGER-VALUE-VARIATION-POINT").text == "9"
+        assert child.find("ID").text == "9"
 
     def test_write_empty(self):
         """Test that an element without field values emits only the SHORT-NAME."""
@@ -77,7 +77,7 @@ class TestWriteDiagnosticDynamicDataIdentifier:
         child = parent.find("DIAGNOSTIC-DYNAMIC-DATA-IDENTIFIER")
         assert child is not None
         assert child.find("SHORT-NAME").text == "Ddi"
-        assert child.find("ID/POSITIVE-INTEGER-VALUE-VARIATION-POINT").text == "9"
+        assert child.find("ID").text == "9"
 
     def test_round_trip(self):
         """Test the full set → save → reload → assert cycle over an ARPackage with field values."""
@@ -88,14 +88,10 @@ class TestWriteDiagnosticDynamicDataIdentifier:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter(options={"validate": False}).save(
-                file_path, document
-            )  # known writer defect: writer nests attribute value in POSITIVE-INTEGER-VALUE-VARIATION-POINT child element the schema does not allow (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLWriter().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
-            ARXMLParser(options={"validate": False}).load(
-                file_path, document_2
-            )  # known writer defect: writer nests attribute value in POSITIVE-INTEGER-VALUE-VARIATION-POINT child element the schema does not allow (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLParser().load(file_path, document_2)
             package_2 = document_2.getARPackages()[0]
             did_2 = package_2.getReferrableElement("Ddi", DiagnosticDynamicDataIdentifier)
             assert did_2 is not None

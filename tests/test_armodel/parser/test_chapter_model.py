@@ -10,9 +10,7 @@ class TestChapterModelParser:
         """A CHAPTER-CONTENT payload (first CHAPTER-MODEL group alternative) populates chapterContent with the manual content."""
         parser = ARXMLParser()
         element = ET.fromstring(
-            '<CHAPTER-MODEL xmlns="http://autosar.org/schema/r4.0">'
-            '<CHAPTER-CONTENT><TOPIC-CONTENT><DOCUMENTATION-BLOCK><P><L-1 L="EN">chapter content</L-1></P></DOCUMENTATION-BLOCK></TOPIC-CONTENT></CHAPTER-CONTENT>'
-            "</CHAPTER-MODEL>"
+            '<CHAPTER xmlns="http://autosar.org/schema/r4.0">' '<CHAPTER-CONTENT><TOPIC-CONTENT><P><L-1 L="EN">chapter content</L-1></P></TOPIC-CONTENT></CHAPTER-CONTENT>' "</CHAPTER>"
         )
 
         result = parser.readChapterModel(element, None)
@@ -28,11 +26,11 @@ class TestChapterModelParser:
         """TOPIC-1 and MSR-QUERY-TOPIC-1 payloads populate topic1 (second CHAPTER-MODEL group alternative, XSD group TOPIC-OR-MSR-QUERY)."""
         parser = ARXMLParser()
         element = ET.fromstring(
-            '<CHAPTER-MODEL xmlns="http://autosar.org/schema/r4.0">'
+            '<CHAPTER xmlns="http://autosar.org/schema/r4.0">'
             "<TOPIC-1><SHORT-NAME>TopicA</SHORT-NAME></TOPIC-1>"
             "<TOPIC-1><SHORT-NAME>TopicB</SHORT-NAME></TOPIC-1>"
             "<MSR-QUERY-TOPIC-1><MSR-QUERY-PROPS><MSR-QUERY-NAME>topic-query</MSR-QUERY-NAME></MSR-QUERY-PROPS></MSR-QUERY-TOPIC-1>"
-            "</CHAPTER-MODEL>"
+            "</CHAPTER>"
         )
 
         result = parser.readChapterModel(element, None)
@@ -47,11 +45,11 @@ class TestChapterModelParser:
         """CHAPTER and MSR-QUERY-CHAPTER payloads populate chapter (third CHAPTER-MODEL group alternative, XSD group CHAPTER-OR-MSR-QUERY)."""
         parser = ARXMLParser()
         element = ET.fromstring(
-            '<CHAPTER-MODEL xmlns="http://autosar.org/schema/r4.0">'
+            '<CHAPTER xmlns="http://autosar.org/schema/r4.0">'
             "<CHAPTER><SHORT-NAME>ChapterA</SHORT-NAME></CHAPTER>"
             "<CHAPTER><SHORT-NAME>ChapterB</SHORT-NAME></CHAPTER>"
             "<MSR-QUERY-CHAPTER><MSR-QUERY-PROPS><MSR-QUERY-NAME>chapter-query</MSR-QUERY-NAME></MSR-QUERY-PROPS></MSR-QUERY-CHAPTER>"
-            "</CHAPTER-MODEL>"
+            "</CHAPTER>"
         )
 
         result = parser.readChapterModel(element, None)
@@ -65,7 +63,7 @@ class TestChapterModelParser:
     def test_read_empty_chapter_model(self):
         """No payload children — an empty ChapterModel is returned with all three attributes left unset."""
         parser = ARXMLParser()
-        element = ET.fromstring('<CHAPTER-MODEL xmlns="http://autosar.org/schema/r4.0"/>')
+        element = ET.fromstring('<CHAPTER xmlns="http://autosar.org/schema/r4.0"/>')
 
         result = parser.readChapterModel(element, None)
 

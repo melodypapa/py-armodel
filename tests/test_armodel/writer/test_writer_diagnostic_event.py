@@ -94,7 +94,7 @@ class TestWriteDiagnosticEvent:
         assert child.find("SHORT-NAME").text == "Event1"
         assert child.find("ASSOCIATED-EVENT-IDENTIFICATION").text == "3"
         assert child.find("CLEAR-EVENT-ALLOWED-BEHAVIOR").text == "NO-STATUS-BYTE-CHANGE"
-        assert child.find("CONFIRMATION-THRESHOLD/POSITIVE-INTEGER-VALUE-VARIATION-POINT").text == "2"
+        assert child.find("CONFIRMATION-THRESHOLD").text == "2"
         indicators = child.find("CONNECTED-INDICATORS")
         assert indicators is not None
         assert indicators[0].tag == "DIAGNOSTIC-CONNECTED-INDICATOR"
@@ -139,12 +139,12 @@ class TestWriteDiagnosticEvent:
         try:
             ARXMLWriter(options={"validate": False}).save(
                 file_path, document
-            )  # known writer defect: CONFIRMATION-THRESHOLD value nested in a POSITIVE-INTEGER-VALUE-VARIATION-POINT child element and DIAGNOSTIC-CONNECTED-INDICATOR written without required SHORT-NAME (docs/plan/xsd-validation-known-writer-defects.md)
+            )  # known writer defect: DIAGNOSTIC-CONNECTED-INDICATOR written without required SHORT-NAME (docs/plan/xsd-validation-known-writer-defects.md)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser(options={"validate": False}).load(
                 file_path, document_2
-            )  # known writer defect: CONFIRMATION-THRESHOLD value nested in a POSITIVE-INTEGER-VALUE-VARIATION-POINT child element and DIAGNOSTIC-CONNECTED-INDICATOR written without required SHORT-NAME (docs/plan/xsd-validation-known-writer-defects.md)
+            )  # known writer defect: DIAGNOSTIC-CONNECTED-INDICATOR written without required SHORT-NAME (docs/plan/xsd-validation-known-writer-defects.md)
             package_2 = document_2.getARPackages()[0]
             event_2 = package_2.getReferrableElement("Event1", DiagnosticEvent)
             assert event_2 is not None

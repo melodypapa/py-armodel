@@ -77,6 +77,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     GlobalTimeIcvSupportEnum,
     GlobalTimeIcvVerificationEnum,
     GlobalTimePortRoleEnum,
+    HandleTerminationAndRestartEnum,
     Identifier,
     Integer,
     IntervalTypeEnum,
@@ -435,6 +436,16 @@ class TestAREnum:
 
         # Test invalid value
         assert enum.validateEnumValue("invalid") is False
+
+    def test_value_setter_rejects_value_outside_the_enumeration(self):
+        enum_value = AREnum(["ALPHA", "BETA"]).setValue("ALPHA")
+        with pytest.raises(ValueError):
+            enum_value.value = "GAMMA"
+        assert enum_value.getValue() == "ALPHA"
+
+    def test_empty_string_is_not_an_enumeration_value(self):
+        with pytest.raises(ValueError):
+            AREnum(["ALPHA", "BETA"]).setValue("")
 
 
 class TestString:
@@ -2757,7 +2768,13 @@ class TestDiagnosticEventWindowTimeEnum:
 
         assert enum is not None
         assert isinstance(enum, AREnum)
-        assert enum.getEnumValues() == ["INFINITE-TIME-TO-RESPONSE", "POWER-WINDOW-TIME"]
+        assert enum.getEnumValues() == [
+            "EVENT-WINDOW-CURRENT-AND-FOLLOWING-CYCLE",
+            "EVENT-WINDOW-CURRENT-CYCLE",
+            "EVENT-WINDOW-INFINITE",
+            "INFINITE-TIME-TO-RESPONSE",
+            "POWER-WINDOW-TIME",
+        ]
 
     def test_enum_values(self):
         """
@@ -2765,9 +2782,15 @@ class TestDiagnosticEventWindowTimeEnum:
         """
         enum = DiagnosticEventWindowTimeEnum()
 
+        assert DiagnosticEventWindowTimeEnum.EVENT_WINDOW_CURRENT_AND_FOLLOWING_CYCLE == "EVENT-WINDOW-CURRENT-AND-FOLLOWING-CYCLE"
+        assert DiagnosticEventWindowTimeEnum.EVENT_WINDOW_CURRENT_CYCLE == "EVENT-WINDOW-CURRENT-CYCLE"
+        assert DiagnosticEventWindowTimeEnum.EVENT_WINDOW_INFINITE == "EVENT-WINDOW-INFINITE"
         assert DiagnosticEventWindowTimeEnum.INFINITE_TIME_TO_RESPONSE == "INFINITE-TIME-TO-RESPONSE"
         assert DiagnosticEventWindowTimeEnum.POWER_WINDOW_TIME == "POWER-WINDOW-TIME"
 
+        assert enum.validateEnumValue("EVENT-WINDOW-CURRENT-AND-FOLLOWING-CYCLE") is True
+        assert enum.validateEnumValue("EVENT-WINDOW-CURRENT-CYCLE") is True
+        assert enum.validateEnumValue("EVENT-WINDOW-INFINITE") is True
         assert enum.validateEnumValue("INFINITE-TIME-TO-RESPONSE") is True
         assert enum.validateEnumValue("POWER-WINDOW-TIME") is True
         assert enum.validateEnumValue("invalid") is False
@@ -3315,6 +3338,7 @@ class TestDiagnosticMemoryEntryStorageTriggerEnum:
         assert enum.getEnumValues() == [
             "CONFIRMED",
             "FDC-THRESHOLD",
+            "PENDING",
             "TEST-FAILED",
         ]
 
@@ -3326,6 +3350,7 @@ class TestDiagnosticMemoryEntryStorageTriggerEnum:
 
         assert DiagnosticMemoryEntryStorageTriggerEnum.CONFIRMED == "CONFIRMED"
         assert DiagnosticMemoryEntryStorageTriggerEnum.FDC_THRESHOLD == "FDC-THRESHOLD"
+        assert DiagnosticMemoryEntryStorageTriggerEnum.PENDING == "PENDING"
         assert DiagnosticMemoryEntryStorageTriggerEnum.TEST_FAILED == "TEST-FAILED"
 
         assert enum.validateEnumValue("CONFIRMED") is True
@@ -3411,6 +3436,8 @@ class TestDiagnosticOperationCycleTypeEnum:
             "IGNITION",
             DiagnosticOperationCycleTypeEnum.OBD_DRIVING_CYCLE,
             "OTHER",
+            "POWER",
+            "TIME",
             "WARMUP",
         ]
 
@@ -3423,11 +3450,15 @@ class TestDiagnosticOperationCycleTypeEnum:
         assert DiagnosticOperationCycleTypeEnum.IGNITION == "IGNITION"
         assert DiagnosticOperationCycleTypeEnum.OBD_DRIVING_CYCLE == "OBD-DRIVING-CYCLE"
         assert DiagnosticOperationCycleTypeEnum.OTHER == "OTHER"
+        assert DiagnosticOperationCycleTypeEnum.POWER == "POWER"
+        assert DiagnosticOperationCycleTypeEnum.TIME == "TIME"
         assert DiagnosticOperationCycleTypeEnum.WARMUP == "WARMUP"
 
         assert enum.validateEnumValue("IGNITION") is True
         assert enum.validateEnumValue("OBD-DRIVING-CYCLE") is True
         assert enum.validateEnumValue("OTHER") is True
+        assert enum.validateEnumValue("POWER") is True
+        assert enum.validateEnumValue("TIME") is True
         assert enum.validateEnumValue("WARMUP") is True
         assert enum.validateEnumValue("invalid") is False
 
@@ -4466,3 +4497,14 @@ class TestLinChecksumType:
         """Test the class docstring is the Table 6.89 Note copied verbatim."""
         expected = "Use of classic or enhanced checksum is managed by the master node and it is determined per frame identifier;"
         assert inspect.cleandoc(LinChecksumType.__doc__) == expected
+
+
+class TestHandleTerminationAndRestartEnum:
+    def test_literals(self):
+        assert HandleTerminationAndRestartEnum.CAN_BE_TERMINATED == "CAN-BE-TERMINATED"
+        assert HandleTerminationAndRestartEnum.CAN_BE_TERMINATED_AND_RESTARTED == "CAN-BE-TERMINATED-AND-RESTARTED"
+        assert HandleTerminationAndRestartEnum.NO_SUPPORT == "NO-SUPPORT"
+
+    def test_rejects_value_outside_the_enumeration(self):
+        with pytest.raises(ValueError):
+            HandleTerminationAndRestartEnum().setValue("RESTART")

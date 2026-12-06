@@ -82,9 +82,6 @@ MANUAL_OVERRIDES: Dict[str, Set[str]] = {
 CLASS_GROUP_OVERRIDES: Dict[str, str] = {
     "CommunicationController": "COMMUNICATION-CONTROLLER-CONTENT",
 }
-# Classes whose base writer does not follow the XSD group yet; the generator must
-# leave them alone until the base is corrected (Tasks 2.4 and 2.4b).
-DEFERRED_CLASSES: Set[str] = {"TopicContent", "Chapter"}
 
 
 def _is_removed(element: ET.Element) -> bool:
@@ -287,8 +284,6 @@ def compute_overrides() -> Dict[str, List[Tuple[str, str, str, List[str]]]]:
 
     overrides: Dict[str, List[Tuple[str, str, str, List[str]]]] = {"R4.3.1": [], "R23-11": []}
     for class_name in sorted(classes):
-        if class_name in DEFERRED_CLASSES:
-            continue
         group = CLASS_GROUP_OVERRIDES.get(class_name, group_lookup.get(class_name.upper()))
         if group is None:
             continue
@@ -637,10 +632,15 @@ def _import_sort_key(name: str) -> Tuple[int, str, str]:
     return group, name.lower(), name
 
 
+def _referenced_names(tree: ast.AST) -> Set[str]:
+    return {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
+
+
 def _merge_imports(text: str, needed: Set[str], path: Path) -> str:
     tree = ast.parse(text)
     bound = _module_bound_names(tree)
     extra = needed - bound
+    referenced = _referenced_names(tree)
     lines = text.splitlines()
     merge_at = None
     for index, line in enumerate(lines):
@@ -668,7 +668,7 @@ def _merge_imports(text: str, needed: Set[str], path: Path) -> str:
         end = index
     else:
         existing = [name.strip() for name in lines[merge_at].split("import", 1)[1].split(",") if name.strip()]
-    combined = sorted(set(existing) | set(extra), key=_import_sort_key)
+    combined = sorted({name for name in existing if name in referenced} | set(extra), key=_import_sort_key)
     replacement = ["from armodel.writer.arxml_writer import ("] + ["    %s," % name for name in combined] + [")"]
     return "\n".join(lines[:merge_at] + replacement + lines[end + 1 :]) + "\n"
 
