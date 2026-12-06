@@ -20912,9 +20912,6 @@ class ARXMLParser(AbstractARXMLParser):
         elif tag_name == "DIAGNOSTIC-STORAGE-CONDITION-GROUP":
             storage_condition_group = parent.createDiagnosticStorageConditionGroup(self.getShortName(child_element))
             self.readDiagnosticStorageConditionGroup(child_element, storage_condition_group)
-        elif tag_name == "DIAGNOSTIC-TROUBLE-CODE":
-            trouble_code = parent.createDiagnosticTroubleCode(self.getShortName(child_element))
-            self.readDiagnosticTroubleCode(child_element, trouble_code)
         elif tag_name == "DIAGNOSTIC-TROUBLE-CODE-GROUP":
             trouble_code_group = parent.createDiagnosticTroubleCodeGroup(self.getShortName(child_element))
             self.readDiagnosticTroubleCodeGroup(child_element, trouble_code_group)
@@ -21189,9 +21186,6 @@ class ARXMLParser(AbstractARXMLParser):
         if tag_name == "DIAGNOSTIC-TROUBLE-CODE-J-1939":
             trouble_code = parent.createDiagnosticTroubleCodeJ1939(self.getShortName(child_element))
             self.readDiagnosticTroubleCodeJ1939(child_element, trouble_code)
-            return True
-        if tag_name == "DIAGNOSTIC-TROUBLE-CODE":
-            self.readDiagnosticTroubleCode(child_element, parent.createDiagnosticTroubleCode(self.getShortName(child_element)))
             return True
         if tag_name == "DIAGNOSTIC-TROUBLE-CODE-GROUP":
             trouble_code_group = parent.createDiagnosticTroubleCodeGroup(self.getShortName(child_element))
