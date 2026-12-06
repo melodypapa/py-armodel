@@ -17871,8 +17871,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeIdentifiable(child_element, props_set)
         props_list = props_set.getSignalServiceTranslationProps()
         if len(props_list) > 0:
+            props_tag = ET.SubElement(child_element, "SIGNAL-SERVICE-TRANSLATION-PROPSS")
             for props in props_list:
-                self.writeSignalServiceTranslationProps(child_element, props)
+                self.writeSignalServiceTranslationProps(props_tag, props)
 
     def writeSignalServiceTranslationProps(self, element: ET.Element, props: SignalServiceTranslationProps):
         self.logger.debug("SignalServiceTranslationProps %s" % props.getShortName())
@@ -17896,8 +17897,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalLiteral(child_element, "SERVICE-CONTROL", props.getServiceControl())
         event_props_list = props.getSignalServiceTranslationEventProps()
         if len(event_props_list) > 0:
+            event_props_tag = ET.SubElement(child_element, "SIGNAL-SERVICE-TRANSLATION-EVENT-PROPSS")
             for event_props in event_props_list:
-                self.writeSignalServiceTranslationEventProps(child_element, event_props)
+                self.writeSignalServiceTranslationEventProps(event_props_tag, event_props)
 
     def writeSignalServiceTranslationEventProps(self, element: ET.Element, event_props: SignalServiceTranslationEventProps):
         self.logger.debug("SignalServiceTranslationEventProps %s" % event_props.getShortName())
@@ -17905,11 +17907,12 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeIdentifiable(child_element, event_props)
         element_props_list = event_props.getSignalServiceTranslationElementProps()
         if len(element_props_list) > 0:
+            element_props_tag = ET.SubElement(child_element, "ELEMENT-PROPSS")
             for element_props in element_props_list:
-                self.writeSignalServiceTranslationElementProps(child_element, element_props)
+                self.writeSignalServiceTranslationElementProps(element_props_tag, element_props)
         self.setChildElementOptionalBooleanValue(child_element, "SAFE-TRANSLATION", event_props.getSafeTranslation())
         self.setChildElementOptionalBooleanValue(child_element, "SECURE-TRANSLATION", event_props.getSecureTranslation())
-        self.setVariableDataPrototypeInSystemInstanceRef(child_element, "TRANSLATION-TARGET", event_props.getTranslationTarget())
+        self.setVariableDataPrototypeInSystemInstanceRef(child_element, "TRANSLATION-TARGET-IREF", event_props.getTranslationTarget())
 
     def writeSignalServiceTranslationElementProps(self, element: ET.Element, element_props: SignalServiceTranslationElementProps):
         self.logger.debug("SignalServiceTranslationElementProps %s" % element_props.getShortName())

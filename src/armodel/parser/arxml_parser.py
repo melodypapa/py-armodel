@@ -18698,7 +18698,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readSignalServiceTranslationPropsSet(self, element: ET.Element, props_set: SignalServiceTranslationPropsSet):
         self.logger.debug("Read SignalServiceTranslationPropsSet <%s>" % props_set.getShortName())
         self.readIdentifiable(element, props_set)
-        for child_element in self.findall(element, "SIGNAL-SERVICE-TRANSLATION-PROPS"):
+        for child_element in self.findall(element, "SIGNAL-SERVICE-TRANSLATION-PROPSS/SIGNAL-SERVICE-TRANSLATION-PROPS"):
             props = props_set.createSignalServiceTranslationProps(self.getShortName(child_element))
             self.readSignalServiceTranslationProps(child_element, props)
 
@@ -18712,19 +18712,19 @@ class ARXMLParser(AbstractARXMLParser):
         for ref_type in self.getChildElementRefTypeList(element, "CONTROL-PROVIDED-EVENT-GROUP-REFS/CONTROL-PROVIDED-EVENT-GROUP-REF"):
             props.addControlProvidedEventGroupRef(ref_type)
         props.setServiceControl(cast(Optional[SignalServiceTranslationControlEnum], self.getChildElementOptionalLiteral(element, "SERVICE-CONTROL")))
-        for child_element in self.findall(element, "SIGNAL-SERVICE-TRANSLATION-EVENT-PROPS"):
+        for child_element in self.findall(element, "SIGNAL-SERVICE-TRANSLATION-EVENT-PROPSS/SIGNAL-SERVICE-TRANSLATION-EVENT-PROPS"):
             event_props = props.createSignalServiceTranslationEventProps(self.getShortName(child_element))
             self.readSignalServiceTranslationEventProps(child_element, event_props)
 
     def readSignalServiceTranslationEventProps(self, element: ET.Element, event_props: SignalServiceTranslationEventProps):
         self.logger.debug("Read SignalServiceTranslationEventProps <%s>" % event_props.getShortName())
         self.readIdentifiable(element, event_props)
-        for child_element in self.findall(element, "SIGNAL-SERVICE-TRANSLATION-ELEMENT-PROPS"):
+        for child_element in self.findall(element, "ELEMENT-PROPSS/SIGNAL-SERVICE-TRANSLATION-ELEMENT-PROPS"):
             element_props = event_props.createSignalServiceTranslationElementProps(self.getShortName(child_element))
             self.readSignalServiceTranslationElementProps(child_element, element_props)
         event_props.setSafeTranslation(self.getChildElementOptionalBooleanValue(element, "SAFE-TRANSLATION"))
         event_props.setSecureTranslation(self.getChildElementOptionalBooleanValue(element, "SECURE-TRANSLATION"))
-        event_props.setTranslationTarget(self.getVariableDataPrototypeInSystemInstanceRef(cast(ET.Element, self.find(element, "TRANSLATION-TARGET"))))
+        event_props.setTranslationTarget(self.getVariableDataPrototypeInSystemInstanceRef(cast(ET.Element, self.find(element, "TRANSLATION-TARGET-IREF"))))
 
     def readSignalServiceTranslationElementProps(self, element: ET.Element, element_props: SignalServiceTranslationElementProps):
         self.logger.debug("Read SignalServiceTranslationElementProps <%s>" % element_props.getShortName())
