@@ -16,9 +16,8 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import pytest
 
+from armodel.arxml_io import ARXMLParserFactory, ARXMLWriterFactory
 from armodel.models import AUTOSAR
-from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
 
 # Set UTF-8 encoding for Windows console compatibility
 if sys.platform == "win32":
@@ -319,7 +318,7 @@ class TestRoundTrip:
             # Set the release AFTER clear(): clear() resets schema_location, and the
             # release is what maps the written file to a bundled XSD for validation.
             AUTOSAR.getInstance().setARRelease(version)
-            parser = ARXMLParser(options={"warning": True})
+            parser = ARXMLParserFactory.create_from_file(str(file_path))
 
             try:
                 parser.load(str(file_path), original_doc)
@@ -340,7 +339,7 @@ class TestRoundTrip:
             # Step 2: Write to temporary file
             print("  Step 2/4: Writing to temporary file...", end=" ", flush=True)
             step_start = time.time()
-            writer = ARXMLWriter(options={"warning": True})
+            writer = ARXMLWriterFactory.create_for_document(original_doc)
 
             try:
                 writer.save(str(temp_file), original_doc)
@@ -362,7 +361,7 @@ class TestRoundTrip:
             # Set the release AFTER clear(): clear() resets schema_location, and the
             # release is what maps the written file to a bundled XSD for validation.
             AUTOSAR.getInstance().setARRelease(version)
-            new_parser = ARXMLParser(options={"warning": True})
+            new_parser = ARXMLParserFactory.create_from_file(str(temp_file))
 
             try:
                 new_parser.load(str(temp_file), reparsed_doc)

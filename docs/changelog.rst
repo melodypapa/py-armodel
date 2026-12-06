@@ -1,6 +1,22 @@
 Changelog
 =========
 
+Version 1.9.10 (Unreleased)
+---------------------------
+
+* Fixed the release-specific writers (``ARXMLWriterR4_3_1`` and
+  ``ARXMLWriterR23_11``) dropping the computed contents of ``COMPU-SCALE`` and
+  the ``SDX-REF``/``SDXF`` of ``SDG``; the override generator now reads schema
+  members declared through ``xsd:choice`` and group references
+* Added release-aware ``load()``/``save()`` facades and factories that select the
+  reader and writer from the release declared in the file (PR #1052)
+* ``AREnum`` values are validated in the model and the token maps are removed;
+  ``AREnum.setValue`` raises ``ValueError`` for a value outside the enumeration
+  (PR #1054)
+* ``CalprmAxisCategoryEnum`` values are the XSD literals (``COM_AXIS``,
+  ``FIX_AXIS``, ``RES_AXIS``, ``STD_AXIS``)
+* The command-line tools select the writer by the document's release
+
 Version 1.9.9 (Current)
 -----------------------
 
