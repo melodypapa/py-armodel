@@ -11,7 +11,6 @@ Burn-down is per root cause: one row group per shared cause.
 
 | Test | Root cause (one line) | Schema error (short) |
 | --- | --- | --- |
-| `tests/test_armodel/writer/test_writer_bsw_module.py::TestWriterBswInternalBehaviorFullSync::test_round_trip_full_sync_wrappers` | Writer writes `VARIATION-POINT-PROXYS` in the wrong position within `BSW-INTERNAL-BEHAVIOR` | `VARIATION-POINT-PROXYS: This element is not expected. Expected is one of (SCHEDULER-NAME-PREFIXS, RECEPTION-POLICYS, DISTINGUISHED-PARTITIONS).` |
 | `tests/test_armodel/writer/test_writer_signal_service_translation.py::TestSignalServiceTranslationWriter::test_round_trip_full` | Writer writes `SIGNAL-SERVICE-TRANSLATION-PROPS` in the wrong position (outside the `SIGNAL-SERVICE-TRANSLATION-PROPSS` wrapper) | `SIGNAL-SERVICE-TRANSLATION-PROPS: This element is not expected.` |
 | `tests/test_armodel/writer/test_writer_signal_service_translation.py::TestSignalServiceTranslationWriter::test_no_wrapper_when_empty` | same as above | same as above |
 | `tests/test_armodel/parser/test_arxml_parser_signal_service_translation.py::TestSignalServiceTranslationParsing::test_props_set_parsed` | same as above | same as above |
