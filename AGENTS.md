@@ -25,15 +25,15 @@ The repo is uv-managed — `uv.lock` and a uv-managed `.venv` (Python 3.11) exis
 
 **Format:** `npm run black` — Black formatter at **200 char** line length (`[tool.black]` in pyproject.toml); `npm run black-check` to check only
 
-**Build:** `python -m build` (requires `pip install build`)
+**Build:** `python -m build` (requires `pip install build`). Run `rm -rf build dist` before building; a stale `build/lib` is copied into the wheel.
 **Dev install:** `pip install -e .`
 
 ## Critical: AUTOSAR Version MUST Be Set
 
 ```python
-AUTOSAR.setARRelease('R23-11')  # REQUIRED before parse or write
 document = AUTOSAR.getInstance()
-document.clear()  # or AUTOSAR.new()
+document.clear()
+document.setARRelease('R23-11')  # REQUIRED before parse or write
 parser.load('file.arxml', document)
 writer.save('output.arxml', document)
 ```

@@ -27,8 +27,8 @@ The codebase is organized according to the AUTOSAR M2 meta-model:
 ### AUTOSAR Singleton Pattern
 `AUTOSAR` class uses singleton pattern:
 - `AUTOSAR.getInstance()` - Get/create the singleton instance
-- `AUTOSAR.new()` - Clear and create fresh instance
-- `AUTOSAR.setARRelease(version)` - MUST be called before parsing/writing to select correct XML schema
+- `document.new()` - Clear and create fresh instance
+- `document.setARRelease(version)` - MUST be called before parsing/writing to select correct XML schema
 
 ### Parent-Child Object Graph
 AUTOSAR model objects maintain bi-directional references:
@@ -231,7 +231,7 @@ ARXMLParser accepts an `options` dict parameter:
 ARXMLWriter serializes the AUTOSAR model back to ARXML format, respecting the AUTOSAR version set via `setARRelease()` for schema compliance. Writer preserves UUIDs, timestamps, and other metadata.
 
 ### Type Annotations
-- Use Python 3.10+ union syntax: `str | None` instead of `Optional[str]`
+- Use Python 3.8-compatible typing: `Optional[str]` instead of `str | None`
 - Use forward references with string literals for circular dependencies: `List["MyClass"]`
 - Only reference classes that exist in the codebase to avoid F821 flake8 errors
 - Add proper imports for existing types or remove annotations for non-existent types
@@ -309,7 +309,7 @@ The project follows PEP 8 coding conventions. Key conventions include:
 - Test methods: `test_<method_name>_<scenario>` or `test_<scenario>`
 
 ### Type Annotations
-- Use Python 3.10+ union syntax: `str | None` instead of `Optional[str]`
+- Use Python 3.8-compatible typing: `Optional[str]` instead of `str | None`
 - Use forward references with string literals for circular dependencies: `List["MyClass"]`
 - Only reference classes that exist in the codebase to avoid F821 flake8 errors
 
@@ -462,11 +462,9 @@ from armodel.models import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
 
 # MUST set AUTOSAR version first
-AUTOSAR.setARRelease('R23-11')
-
-# Get singleton instance and clear
 document = AUTOSAR.getInstance()
 document.clear()
+document.setARRelease('R23-11')
 
 # Parse ARXML file
 parser = ARXMLParser()
@@ -483,11 +481,12 @@ from armodel.models import AUTOSAR
 from armodel.writer.arxml_writer import ARXMLWriter
 
 # MUST set AUTOSAR version first
-AUTOSAR.setARRelease('R23-11')
+document = AUTOSAR.getInstance()
+document.setARRelease('R23-11')
 
 # Write to ARXML file
 writer = ARXMLWriter()
-writer.save('output.arxml', AUTOSAR.getInstance())
+writer.save('output.arxml', document)
 ```
 
 ## Common Patterns
@@ -513,7 +512,8 @@ parent_pkg.addARPackage(child_pkg)
 from armodel.models import AUTOSAR
 
 # MUST call before parsing or writing
-AUTOSAR.setARRelease('R23-11')  # or '4.0.3', 'R24-11', etc.
+document = AUTOSAR.getInstance()
+document.setARRelease('R23-11')  # or '4.0.3', 'R24-11', etc.
 ```
 
 **Finding elements by short name:**
@@ -559,7 +559,7 @@ runnables = behavior.getRunnableEntities()
 ## CI/CD
 
 GitHub Actions (`.github/workflows/python-package.yml`):
-- Python versions: 3.8, 3.9, 3.10, 3.11, 3.12
+- Python versions: 3.8–3.13
 - Linting: `flake8 --select=E9,F63,F7,F82` (syntax errors) and `--max-complexity=10 --max-line-length=127` (complexity warnings)
 - Steps: Install dependencies → Lint → Test
 - All lint and test checks must pass before merge

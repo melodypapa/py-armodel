@@ -182,7 +182,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswInterruptCategory`                                  | [ ] Deferred| 87a572d24b                               | Group22          |
 | `BswInterruptEntity`                                    | [x] Done    | f19be09d07                               | Group13          |
 | `BswInterruptEvent`                                     | [x] Deferred| acf1e772ac                               | Group22          |
-| `BswMgrNeeds`                                           | [x] Done    | 73f290c310                               | Group4           |
+| `BswMgrNeeds`                                           | [x] Done    | 628464ed64                               | Group4           |
 | `BswModeManagerErrorEvent`                              | [x] Done    | 91083c1916                               | Group13          |
 | `BswModeReceiverPolicy`                                 | [ ] Deferred| 2b15f92b16                               | Group22          |
 | `BswModeSenderPolicy`                                   | [ ] Deferred| af6d69bbfa                               | Group22          |

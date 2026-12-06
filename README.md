@@ -38,8 +38,8 @@ python scripts/run_tests.py --unit
 # Run only integration tests
 python scripts/run_tests.py --integration
 
-# Run with coverage reports
-python scripts/run_tests.py --coverage
+# Disable coverage reports
+python scripts/run_tests.py --no-coverage
 
 # Verbose output
 python scripts/run_tests.py --verbose
@@ -109,12 +109,12 @@ from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
 
 # Set AUTOSAR version before parsing/writing
-AUTOSAR.setARRelease("R23-11")
+document = AUTOSAR.getInstance()
+document.clear()
+document.setARRelease("R23-11")
 
 # Parse ARXML file
 parser = ARXMLParser()
-document = AUTOSAR.getInstance()
-document.clear()
 parser.load("input.arxml", document)
 
 # Access the model
@@ -164,12 +164,14 @@ bundled logs a "No XSD schema found ... validation skipped" warning on every sav
 
 1. **Always set AUTOSAR version** before parsing or writing:
    ```python
-   AUTOSAR.setARRelease("R23-11")  # Required
+   document = AUTOSAR.getInstance()
+   document.setARRelease("R23-11")  # Required
    ```
 
 2. **Reset singleton** between operations:
    ```python
-   AUTOSAR.getInstance().clear()  # or AUTOSAR.new()
+   document = AUTOSAR.getInstance()
+   document.new()
    ```
 
 3. **Use warning mode** for development:
@@ -189,14 +191,14 @@ bundled logs a "No XSD schema found ... validation skipped" warning on every sav
 #### Load and Inspect ARXML
 
 ```python
-AUTOSAR.setARRelease("R23-11")
+document = AUTOSAR.getInstance()
+document.clear()
+document.setARRelease("R23-11")
 parser = ARXMLParser()
-doc = AUTOSAR.getInstance()
-doc.clear()
-parser.load("file.arxml", doc)
+parser.load("file.arxml", document)
 
 # List all software components
-components = doc.getAtomicSwComponentTypes()
+components = document.getAtomicSwComponentTypes()
 for comp in components:
     print(f"{comp.getShortName()}: {comp.__class__.__name__}")
 ```
@@ -205,15 +207,15 @@ for comp in components:
 
 ```python
 # Load existing file
-parser.load("input.arxml", doc)
+parser.load("input.arxml", document)
 
 # Find and modify a component
-comp = doc.findAtomicSwComponentType("MyComponent")
+comp = document.findAtomicSwComponentType("MyComponent")
 if comp:
     comp.setShortName("NewComponentName")
 
 # Save changes
-writer.save("output.arxml", doc)
+writer.save("output.arxml", document)
 ```
 
 ## 1.7. How to create a distribution and wheel

@@ -312,7 +312,9 @@ def __init__(self) -> None:
 
 **Example:**
 ```python
-def get_class(self, name: str) -> AutosarClass | None:
+from typing import Optional
+
+def get_class(self, name: str) -> Optional[AutosarClass]:
     """Get a class by name."""
     for cls in self.classes:
         if cls.name == name:
@@ -331,16 +333,17 @@ def add_subpackage(self, pkg: "AutosarPackage") -> None:
 
 **Maturity**: accept
 
-**Use Python 3.10+ syntax** with `|` for union types:
+**Use Python 3.8-compatible typing** with `Optional` for union types:
 
 ```python
-# Preferred (Python 3.10+):
-def get_class(self, name: str) -> AutosarClass | None:
+# Preferred (Python 3.8+):
+from typing import Optional
+
+def get_class(self, name: str) -> Optional[AutosarClass]:
     """Get a class by name."""
 
-# Not preferred (old style):
-# from typing import Optional
-# def get_class(self, name: str) -> Optional[AutosarClass]:
+# Not preferred (requires Python 3.10+):
+# def get_class(self, name: str) -> AutosarClass | None:
 ```
 
 ### CODING_RULE_TYPE_00003: Collection Types
@@ -374,7 +377,7 @@ class AutosarPackage:
     name: str
     subpackages: List["AutosarPackage"] = field(default_factory=list)
 
-def get_subpackage(self, name: str) -> "AutosarPackage | None":
+def get_subpackage(self, name: str) -> "Optional[AutosarPackage]":
     """Get a subpackage by name."""
 ```
 
