@@ -356,6 +356,13 @@ def _emission_value(call: ast.Call) -> Optional[ast.expr]:
     return None
 
 
+def _constant(value) -> ast.Constant:
+    """Build a Constant that Python 3.8's astunparse can serialise."""
+    node = ast.Constant(value=value)
+    node.kind = None
+    return node
+
+
 def _removed_warnings(tags: List[str], value: Optional[ast.expr], release: str) -> List[ast.stmt]:
     """Build logger warnings for members a release writer discards."""
     body: List[ast.stmt] = []
@@ -368,14 +375,14 @@ def _removed_warnings(tags: List[str], value: Optional[ast.expr], release: str) 
                         attr="warning",
                         ctx=ast.Load(),
                     ),
-                    args=[ast.Constant(value="%s is marked removed in %s; not written"), ast.Constant(value=tag), ast.Constant(value=release)],
+                    args=[_constant("%s is marked removed in %s; not written"), _constant(tag), _constant(release)],
                     keywords=[],
                 )
             )
         )
     if value is None:
         return body
-    test = ast.Compare(left=copy.deepcopy(value), ops=[ast.IsNot()], comparators=[ast.Constant(value=None)])
+    test = ast.Compare(left=copy.deepcopy(value), ops=[ast.IsNot()], comparators=[_constant(None)])
     return [ast.If(test=test, body=body, orelse=[])]
 
 
