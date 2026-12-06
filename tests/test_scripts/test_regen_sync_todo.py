@@ -141,6 +141,46 @@ def test_resolve_row_prefers_stamp_commit_over_sync_commit(monkeypatch):
     assert row["commit"] == stamp_commit
 
 
+def test_resolve_row_reads_bold_and_capitalized_commit_notes(monkeypatch):
+    """Group21 writes `Sync commit **hash**`; the note regex must accept case + markdown bold."""
+    stamp_commit = "1" * 40
+    sync_commit = "2" * 40
+    monkeypatch.setattr(MODULE, "revparse_ok", lambda tok: tok in {stamp_commit, sync_commit})
+    monkeypatch.setattr(MODULE, "short_commit", lambda tok: tok[:10])
+
+    row = MODULE.resolve_row(
+        "Group21",
+        "SharedClass",
+        "x",
+        "- [x] `SharedClass` — Paginateable — R23-11 Table 9.12, p.296",
+        f"  - note (9b): Stamp commit **{stamp_commit}** written.\n  - note: Sync commit **{sync_commit}** (branch `feature/x`).",
+        {"SharedClass"},
+        set(),
+        set(),
+        {},
+        {},
+        {"SharedClass": {"Group21"}},
+    )
+
+    assert row["commit"] == stamp_commit[:10]
+
+    row = MODULE.resolve_row(
+        "Group21",
+        "SharedClass",
+        "x",
+        "- [x] `SharedClass` — Paginateable — R23-11 Table 9.12, p.296",
+        f"  - note (9b): Sync commit **{sync_commit}** (branch `feature/x`).",
+        {"SharedClass"},
+        set(),
+        set(),
+        {},
+        {},
+        {"SharedClass": {"Group21"}},
+    )
+
+    assert row["commit"] == sync_commit[:10]
+
+
 def test_resolve_row_falls_through_to_next_tier_when_previous_hash_does_not_resolve(monkeypatch):
     """A higher-tier hash that no longer resolves must not shadow a lower-tier real one."""
     stale = "e" * 40

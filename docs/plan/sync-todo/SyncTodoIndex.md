@@ -920,8 +920,8 @@ Status: **59/59** completed
 | `MultiLanguageVerbatim`              | [x] Done | e3087c471e |
 | `List`                               | [x] Done | dbf3446b07 |
 | `LabeledList`                        | [x] Done | 0a6cf6b09d |
-| `LabeledItem`                        | [x] Done | N/A        |
-| `IndentSample`                       | [x] Done | 9d21690d7f |
+| `LabeledItem`                        | [x] Done | b414c541ec |
+| `IndentSample`                       | [x] Done | 6d7514db32 |
 | `ItemLabelPosEnum`                   | [x] Done | b207c8f910 |
 | `DefList`                            | [x] Done | 2e0c250abe |
 | `DefItem`                            | [x] Done | 6305ab39b4 |
@@ -1026,55 +1026,55 @@ Status: **49/75** completed
 
 | Class Name                                        | Status       | Commit ID  |
 | ------------------------------------------------- | ------------ | ---------- |
-| `MeasuredHeapUsage`                               | [x] Done     | N/A        |
-| `RoughEstimateHeapUsage`                          | [x] Done     | N/A        |
-| `ExecutionTime`                                   | [x] Done     | N/A        |
-| `MemorySectionLocation`                           | [x] Done     | N/A        |
-| `AnalyzedExecutionTime`                           | [x] Done     | N/A        |
-| `MeasuredExecutionTime`                           | [x] Done     | N/A        |
-| `SimulatedExecutionTime`                          | [x] Done     | N/A        |
-| `RoughEstimateOfExecutionTime`                    | [x] Done     | N/A        |
-| `McSupportData`                                   | [x] Done     | N/A        |
-| `AliasNameSet`                                    | [x] Done     | N/A        |
-| `AliasNameAssignment`                             | [x] Done     | N/A        |
-| `McDataInstance`                                  | [x] Done     | N/A        |
-| `McSwEmulationMethodSupport`                      | [x] Done     | N/A        |
-| `McParameterElementGroup`                         | [x] Done     | N/A        |
-| `ImplementationElementInParameterInstanceRef`     | [x] Done     | N/A        |
-| `McFunction`                                      | [x] Done     | N/A        |
-| `McFunctionDataRefSet`                            | [x] Done     | N/A        |
-| `McGroup`                                         | [x] Done     | N/A        |
-| `McGroupDataRefSet`                               | [x] Done     | N/A        |
-| `McDataAccessDetails`                             | [x] Done     | N/A        |
-| `RptSupportData`                                  | [x] Done     | N/A        |
-| `RptSwPrototypingAccess`                          | [x] Done     | N/A        |
-| `RptComponent`                                    | [x] Done     | N/A        |
-| `RptExecutableEntity`                             | [x] Done     | N/A        |
-| `RptExecutableEntityEvent`                        | [x] Done     | N/A        |
-| `RptImplPolicy`                                   | [x] Done     | N/A        |
-| `RptEnablerImplTypeEnum`                          | [x] Done     | N/A        |
-| `RptPreparationEnum`                              | [x] Done     | N/A        |
-| `RptExecutableEntityProperties`                   | [x] Done     | N/A        |
-| `RptExecutionControlEnum`                         | [x] Done     | N/A        |
-| `RptServicePointEnum`                             | [x] Done     | N/A        |
-| `RptExecutionContext`                             | [x] Done     | N/A        |
-| `RptAccessEnum`                                   | [x] Done     | N/A        |
-| `RptServicePoint`                                 | [x] Done     | N/A        |
-| `ServiceDependency`                               | [x] Done     | N/A        |
-| `BswServiceDependency`                            | [x] Done     | N/A        |
-| `RoleBasedBswModuleEntryAssignment`               | [x] Done     | N/A        |
-| `RoleBasedDataTypeAssignment`                     | [x] Done     | N/A        |
-| `MaxCommModeEnum`                                 | [x] Done     | N/A        |
-| `SupervisedEntityNeeds`                           | [x] Done     | N/A        |
-| `ComMgrUserNeeds`                                 | [x] Done     | N/A        |
-| `DoIpServiceNeeds`                                | [x] Done     | N/A        |
-| `DiagnosticIoControlNeeds`                        | [x] Done     | N/A        |
-| `DiagnosticEventNeeds`                            | [x] Done     | N/A        |
+| `MeasuredHeapUsage`                               | [x] Done     | dc01a58a50 |
+| `RoughEstimateHeapUsage`                          | [x] Done     | dc01a58a50 |
+| `ExecutionTime`                                   | [x] Done     | dc01a58a50 |
+| `MemorySectionLocation`                           | [x] Done     | dc01a58a50 |
+| `AnalyzedExecutionTime`                           | [x] Done     | dc01a58a50 |
+| `MeasuredExecutionTime`                           | [x] Done     | dc01a58a50 |
+| `SimulatedExecutionTime`                          | [x] Done     | dc01a58a50 |
+| `RoughEstimateOfExecutionTime`                    | [x] Done     | dc01a58a50 |
+| `McSupportData`                                   | [x] Done     | 4e4c0b8ca6 |
+| `AliasNameSet`                                    | [x] Done     | fdcd87110f |
+| `AliasNameAssignment`                             | [x] Done     | fdcd87110f |
+| `McDataInstance`                                  | [x] Done     | 4e4c0b8ca6 |
+| `McSwEmulationMethodSupport`                      | [x] Done     | 4e4c0b8ca6 |
+| `McParameterElementGroup`                         | [x] Done     | 4e4c0b8ca6 |
+| `ImplementationElementInParameterInstanceRef`     | [x] Done     | 4e4c0b8ca6 |
+| `McFunction`                                      | [x] Done     | e3b602904a |
+| `McFunctionDataRefSet`                            | [x] Done     | e3b602904a |
+| `McGroup`                                         | [x] Done     | fe2e714841 |
+| `McGroupDataRefSet`                               | [x] Done     | fe2e714841 |
+| `McDataAccessDetails`                             | [x] Done     | 12970d1222 |
+| `RptSupportData`                                  | [x] Done     | 4e4c0b8ca6 |
+| `RptSwPrototypingAccess`                          | [x] Done     | 4e4c0b8ca6 |
+| `RptComponent`                                    | [x] Done     | 4e4c0b8ca6 |
+| `RptExecutableEntity`                             | [x] Done     | 4e4c0b8ca6 |
+| `RptExecutableEntityEvent`                        | [x] Done     | 4e4c0b8ca6 |
+| `RptImplPolicy`                                   | [x] Done     | 4e4c0b8ca6 |
+| `RptEnablerImplTypeEnum`                          | [x] Done     | 4e4c0b8ca6 |
+| `RptPreparationEnum`                              | [x] Done     | 4e4c0b8ca6 |
+| `RptExecutableEntityProperties`                   | [x] Done     | 4e4c0b8ca6 |
+| `RptExecutionControlEnum`                         | [x] Done     | 4e4c0b8ca6 |
+| `RptServicePointEnum`                             | [x] Done     | 4e4c0b8ca6 |
+| `RptExecutionContext`                             | [x] Done     | 4e4c0b8ca6 |
+| `RptAccessEnum`                                   | [x] Done     | 4e4c0b8ca6 |
+| `RptServicePoint`                                 | [x] Done     | 4e4c0b8ca6 |
+| `ServiceDependency`                               | [x] Done     | 3f39ed1e47 |
+| `BswServiceDependency`                            | [x] Done     | 16ed72ebe2 |
+| `RoleBasedBswModuleEntryAssignment`               | [x] Done     | 16ed72ebe2 |
+| `RoleBasedDataTypeAssignment`                     | [x] Done     | 98ada7cb9e |
+| `MaxCommModeEnum`                                 | [x] Done     | 97bc6fa076 |
+| `SupervisedEntityNeeds`                           | [x] Done     | 97bc6fa076 |
+| `ComMgrUserNeeds`                                 | [x] Done     | 97bc6fa076 |
+| `DoIpServiceNeeds`                                | [x] Done     | ed19e28c58 |
+| `DiagnosticIoControlNeeds`                        | [x] Done     | 21bb1840e1 |
+| `DiagnosticEventNeeds`                            | [x] Done     | 30ed84fd9e |
 | `DiagEventDebounceTimeBased`                      | [ ] Pending* | eb9e198676 |
-| `ErrorTracerNeeds`                                | [x] Done     | N/A        |
-| `TracedFailure`                                   | [x] Done     | N/A        |
-| `DevelopmentError`                                | [x] Done     | N/A        |
-| `RuntimeError`                                    | [x] Done     | N/A        |
+| `ErrorTracerNeeds`                                | [x] Done     | 8d3c14f9ce |
+| `TracedFailure`                                   | [x] Done     | 8d3c14f9ce |
+| `DevelopmentError`                                | [x] Done     | 8d3c14f9ce |
+| `RuntimeError`                                    | [x] Done     | 8d3c14f9ce |
 | `DiagnosticDataIdentifier`                        | [ ] Pending* | 18cb600978 |
 | `DiagnosticDynamicDataIdentifier`                 | [ ] Pending* | 6127bd9f00 |
 | `DiagnosticAbstractDataIdentifier`                | [ ] Pending* | d32c585340 |
@@ -1085,7 +1085,7 @@ Status: **49/75** completed
 | `DiagnosticDataElement`                           | [ ] Pending* | 04e40cda05 |
 | `DiagnosticContributionSet`                       | [ ] Pending* | 4c70e34d09 |
 | `DiagnosticProtocol`                              | [ ] Pending* | 7324a51f2a |
-| `TpConnectionIdent`                               | [x] Done     | N/A        |
+| `TpConnectionIdent`                               | [x] Done     | 99f16acc57 |
 | `DiagnosticCommonProps`                           | [ ] Pending* | 0b2c7c2fa7 |
 | `DiagnosticOccurrenceCounterProcessingEnum`       | [ ] Pending* | 5d402fe9da |
 | `DiagnosticTypeOfDtcSupportedEnum`                | [ ] Pending* | 210840b945 |
@@ -1123,7 +1123,7 @@ Status: **1/75** completed
 | `DiagnosticEcuReset`                                       | [ ] Pending* | 4a568086da |
 | `DiagnosticEcuResetClass`                                  | [ ] Pending* | 092a0c7cf2 |
 | `DiagnosticResponseToEcuResetEnum`                         | [ ] Pending* | 4c37389432 |
-| `CommunicationCluster`                                     | [x] Done     | N/A        |
+| `CommunicationCluster`                                     | [x] Done     | bc4f9eded5 |
 | `DiagnosticComControl`                                     | [ ] Pending* | ed6ddee3af |
 | `DiagnosticComControlSpecificChannel`                      | [ ] Pending* | c4bee1d353 |
 | `DiagnosticComControlClass`                                | [ ] Pending* | cd8cd8c462 |
@@ -1186,7 +1186,7 @@ Status: **1/75** completed
 
 ## Group25
 
-Status: **0/75** completed
+Status: **1/75** completed
 
 | Class Name                                                | Status       | Commit ID  |
 | --------------------------------------------------------- | ------------ | ---------- |
@@ -1212,7 +1212,7 @@ Status: **0/75** completed
 | `DiagnosticRequestEmissionRelatedDTCPermanentStatusClass` | [ ] Pending* | bc59ec221e |
 | `DiagnosticEvent`                                         | [ ] Pending* | b1378989c8 |
 | `DiagnosticClearEventAllowedBehaviorEnum`                 | [ ] Pending* | 3ad75e1261 |
-| `DiagnosticConnectedIndicator`                            | [ ] Pending* | b2e6b63410 |
+| `DiagnosticConnectedIndicator`                            | [x] Done     | b2e6b63410 |
 | `DiagnosticEventClearAllowedEnum`                         | [ ] Pending* | 2bae144488 |
 | `DiagnosticEventKindEnum`                                 | [ ] Pending* | aa744716cf |
 | `DiagnosticConnectedIndicatorBehaviorEnum`                | [ ] Pending* | faf9703711 |

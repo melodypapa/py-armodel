@@ -38,10 +38,12 @@ GROUPS = sorted(
 COMMIT_ABBREV_LENGTH = 10
 
 HASH_RE = re.compile(r"[0-9a-fA-F]{7,40}")
-STAMP_COMMIT_RE = re.compile(r"stamp commit[:\s]*`?([0-9a-fA-F]{7,40})`?")
-SYNC_COMMIT_RE = re.compile(r"sync commit[:\s]*`?([0-9a-fA-F]{7,40})`?")
-PROVENANCE_COMMIT_RE = re.compile(r"checklist provenance[:\s]*`?([0-9a-fA-F]{7,40})`?")
-COMMIT_RE = re.compile(r"commit[:\s]*`?([0-9a-fA-F]{7,40})`?")
+COMMIT_MARKUP = r"[:\s]*`?\*{0,2}"
+COMMIT_HASH = r"([0-9a-fA-F]{7,40})"
+STAMP_COMMIT_RE = re.compile(r"stamp commit" + COMMIT_MARKUP + COMMIT_HASH, re.I)
+SYNC_COMMIT_RE = re.compile(r"sync commit" + COMMIT_MARKUP + COMMIT_HASH, re.I)
+PROVENANCE_COMMIT_RE = re.compile(r"checklist provenance" + COMMIT_MARKUP + COMMIT_HASH, re.I)
+COMMIT_RE = re.compile(r"commit" + COMMIT_MARKUP + COMMIT_HASH, re.I)
 ROW_RE = re.compile(r"^\s*- \[([ x])\] `([A-Za-z0-9_]+)`")
 STEP_RE = re.compile(r"^\s*- \[([ x])\] \*{0,2}Step (\d+)")
 CLASS_RE = re.compile(r"^class ([A-Za-z0-9_]+)")
