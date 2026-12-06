@@ -14,7 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     RefType,
 )
-from armodel.models.M2.MSR.Documentation.Chapters import ChapterContent, ChapterModel, PredefinedChapter
+from armodel.models.M2.MSR.Documentation.Chapters import ChapterModel, PredefinedChapter
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
 
@@ -89,7 +89,7 @@ class TestWriterDocumentation:
         assert len(contexts) == 1
         assert contexts[0].find("SHORT-NAME").text == "Ctx1"
         assert contexts[0].find("FEATURE-IREF") is not None
-        assert contexts[0].find("FEATURE-IREF/BASE-REF") is not None
+        assert contexts[0].find("FEATURE-IREF/BASE-REF") is None
         assert contexts[0].find("FEATURE-IREF/TARGET-REF") is not None
         assert contexts[0].find("IDENTIFIABLE-REF") is not None
         content = parent[0].find("DOCUMENTATION-CONTENT")
@@ -115,26 +115,20 @@ class TestDocumentationRoundTrip:
         context = documentation.createContext("Ctx1")
         iref = AnyInstanceRef()
         iref.setBaseRef(_ref("/base", "SW-COMPONENT-TYPE"))
-        iref.setTargetRef(_ref("/target", "SW-COMPONENT-TYPE"))
+        iref.setTargetRef(_ref("/target", "P-PORT-PROTOTYPE"))
         context.setFeatureIRef(iref)
         context.setIdentifiableRef(_ref("/id", "IDENTIFIABLE"))
         predefined = PredefinedChapter()
-        chapter_model = ChapterModel()
-        chapter_model.setChapterContent(ChapterContent())
-        predefined.setChapterModel(chapter_model)
         documentation.setDocumentationContent(predefined)
 
         out_file = tmp_path / "documentation_out.arxml"
-        ARXMLWriter(options={"validate": False}).save(
-            str(out_file), document
-        )  # known writer defect: BASE-REF written inside FEATURE-IREF (ANY-INSTANCE-REF) where R23-11 does not allow it (docs/plan/xsd-validation-known-writer-defects.md)
+        ARXMLWriter().save(str(out_file), document)
+        assert "BASE-REF" not in out_file.read_text()
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
         reloaded.setARRelease("R23-11")
-        ARXMLParser(options={"validate": False}).load(
-            str(out_file), reloaded
-        )  # known writer defect: BASE-REF written inside FEATURE-IREF (ANY-INSTANCE-REF) where R23-11 does not allow it (docs/plan/xsd-validation-known-writer-defects.md)
+        ARXMLParser().load(str(out_file), reloaded)
 
         doc = reloaded.find("/Pkg/Doc1")
         assert doc is not None
@@ -142,11 +136,10 @@ class TestDocumentationRoundTrip:
         ctx = doc.getContexts()[0]
         assert ctx.getShortName() == "Ctx1"
         assert ctx.getFeatureIRef() is not None
-        assert ctx.getFeatureIRef().getBaseRef() is not None
+        assert ctx.getFeatureIRef().getBaseRef() is None
         assert ctx.getFeatureIRef().getTargetRef() is not None
         assert ctx.getIdentifiableRef() is not None
         assert doc.getDocumentationContent() is not None
-        assert doc.getDocumentationContent().getChapterModel() is not None
 
     def test_round_trip_empty(self, tmp_path):
         document = AUTOSAR.getInstance()

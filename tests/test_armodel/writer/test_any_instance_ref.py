@@ -3,9 +3,8 @@
 XML element order per the XSD group (AUTOSAR_00052.xsd l.2206): CONTEXT-ELEMENT-REF*,
 TARGET-REF, then VARIATION-POINT (xml.sequenceOffset="10000", so it is always last).
 The `base` association is <<atpDerived>> and the XSD group skips it
-(`<!-- Association <<atpDerived>>base skipped -->`), so BASE-REF carries no XSD element;
-it is still read/written here to match the stamped instance-ref family precedent
-(Group5/Group7 AnyInstanceRef Table 9.57 family) and is recorded as an atpDerived deviation.
+(`<!-- Association <<atpDerived>>base skipped -->`), so BASE-REF carries no XSD element
+and is not serialized; the parser still tolerates an incoming BASE-REF.
 
 Table 9.57 has no own `variationPoint` attribute row — capability comes from the
 VariationPointCapable mixin (Rule 0020), and the reader/writer must therefore round-trip
@@ -71,13 +70,12 @@ class TestAnyInstanceRefReadWrite:
         iref_element = ET.SubElement(parent, "VALUE-IREF")
         writer.writeAnyInstanceRef(iref_element, iref)
 
-        assert [child.tag for child in iref_element] == ["BASE-REF", "CONTEXT-ELEMENT-REF", "CONTEXT-ELEMENT-REF", "TARGET-REF"]
+        assert [child.tag for child in iref_element] == ["CONTEXT-ELEMENT-REF", "CONTEXT-ELEMENT-REF", "TARGET-REF"]
 
         reloaded = AnyInstanceRef()
         parser.readAnyInstanceRef(_ns_wrap(parent), reloaded)
 
-        assert reloaded.getBaseRef().getValue() == "/Pkg/Base"
-        assert reloaded.getBaseRef().getDest() == "SW-COMPONENT-PROTOTYPE"
+        assert reloaded.getBaseRef() is None
         assert [ref.getValue() for ref in reloaded.getContextElementRefs()] == ["/Pkg/Base/Step1", "/Pkg/Base/Step2"]
         assert reloaded.getTargetRef().getValue() == "/Pkg/Target"
         assert reloaded.getTargetRef().getDest() == "R-PORT-PROTOTYPE"

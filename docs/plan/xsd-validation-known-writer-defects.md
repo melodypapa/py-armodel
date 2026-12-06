@@ -15,7 +15,6 @@ Burn-down is per root cause: one row group per shared cause.
 | `tests/test_armodel/writer/test_writer_bsw_module.py::TestWriterBswInternalBehaviorFullSync::test_round_trip_full_sync_wrappers` | Writer writes `VARIATION-POINT-PROXYS` in the wrong position within `BSW-INTERNAL-BEHAVIOR` | `VARIATION-POINT-PROXYS: This element is not expected. Expected is one of (SCHEDULER-NAME-PREFIXS, RECEPTION-POLICYS, DISTINGUISHED-PARTITIONS).` |
 | `tests/test_armodel/writer/test_writer_diagnostic_trouble_code.py::TestWriteDiagnosticTroubleCode::test_round_trip_preserves_short_name` | DIAGNOSTIC-TROUBLE-CODE-position group (cause C2): writer writes `DIAGNOSTIC-TROUBLE-CODE` as an AR-PACKAGE element where R23-11 does not allow it (not a packageable element position) | `DIAGNOSTIC-TROUBLE-CODE: This element is not expected.` |
 | `tests/test_armodel/writer/test_writer_diagnostic_trouble_code.py::TestWriteDiagnosticTroubleCode::test_round_trip_empty` | DIAGNOSTIC-TROUBLE-CODE-position group (cause C2) | `DIAGNOSTIC-TROUBLE-CODE: This element is not expected.` |
-| `tests/test_armodel/writer/test_writer_documentation.py::TestDocumentationRoundTrip::test_round_trip` | BASE-REF-position group (cause C3): writer writes `BASE-REF` inside `FEATURE-IREF` (`ANY-INSTANCE-REF`), which the R23-11 `ANY-INSTANCE-REF` group does not allow | `BASE-REF: This element is not expected. Expected is one of (CONTEXT-ELEMENT-REF, TARGET-REF, VARIATION-POINT).` |
 | `tests/test_armodel/writer/test_writer_ecuc_def.py::TestWriterEcucStringParamDef::test_round_trip_all_attrs` | SHORT-NAME-position group (cause C4): writer writes `SHORT-NAME` in the wrong position within the ECUC def element | `SHORT-NAME: This element is not expected. Expected is one of (DEFAULT-VALUE, MAX-LENGTH, MIN-LENGTH, REGULAR-EXPRESSION, VARIATION-POINT).` |
 | `tests/test_armodel/writer/test_writer_ecuc_def.py::TestWriterEcucFunctionNameDef::test_round_trip_function_name_default_value` | SHORT-NAME-position group (cause C4) | same as above |
 | `tests/test_armodel/writer/test_writer_ecuc_def.py::TestWriterEcucMultilineStringParamDef::test_round_trip_multiline_default_value` | SHORT-NAME-position group (cause C4) | same as above |
@@ -40,7 +39,5 @@ Shared root causes:
   rows were removed from this register; the event row remains for its `SHORT-NAME` defect.
 - **C2 — DIAGNOSTIC-TROUBLE-CODE position (2 tests):** the writer emits `DIAGNOSTIC-TROUBLE-CODE` where an
   AR-PACKAGE element is expected; R23-11 does not define it as a packageable element.
-- **C3 — BASE-REF position (1 test):** the writer emits `BASE-REF` inside `ANY-INSTANCE-REF` instance refs;
-  the R23-11 `ATP-INSTANCE-REF` group is empty, so `BASE-REF` is not allowed there.
 - **C4 — SHORT-NAME position (4 tests):** the writer emits `SHORT-NAME` in the ECUC def's own element group
   position instead of (only) the Identifiable header position.

@@ -17341,7 +17341,6 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeAnyInstanceRef(self, element: ET.Element, instance_ref: AnyInstanceRef) -> AnyInstanceRef:
         self.writeARObject(element, instance_ref)
-        self.setChildElementOptionalRefType(element, "BASE-REF", instance_ref.getBaseRef())
         for ref in instance_ref.getContextElementRefs():
             self.setChildElementOptionalRefType(element, "CONTEXT-ELEMENT-REF", ref)
         self.setChildElementOptionalRefType(element, "TARGET-REF", instance_ref.getTargetRef())
