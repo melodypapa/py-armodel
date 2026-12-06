@@ -517,7 +517,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticSecurityAccess,
     DiagnosticTestResult,
     DiagnosticTestRoutineIdentifier,
-    DiagnosticTroubleCode,
     DiagnosticTroubleCodeGroup,
     DiagnosticTroubleCodeJ1939,
     DiagnosticWriteMemoryByAddress,
@@ -18137,11 +18136,6 @@ class ARXMLWriter(AbstractARXMLWriter):
             for ref in spn_refs:
                 self.setChildElementOptionalRefType(refs_tag, "SPN-REF", ref)
 
-    def writeDiagnosticTroubleCode(self, element: ET.Element, trouble_code: DiagnosticTroubleCode):
-        self.logger.debug("Write DiagnosticTroubleCode %s" % trouble_code.getShortName())
-        child_element = ET.SubElement(element, "DIAGNOSTIC-TROUBLE-CODE")
-        self.writeIdentifiable(child_element, trouble_code)
-
     def writeDiagnosticTroubleCodeGroup(self, element: ET.Element, trouble_code_group: DiagnosticTroubleCodeGroup):
         self.logger.debug("Write DiagnosticTroubleCodeGroup %s" % trouble_code_group.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-TROUBLE-CODE-GROUP")
@@ -21261,8 +21255,6 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeDiagnosticStorageConditionGroup(element, ar_element)
         elif isinstance(ar_element, DiagnosticTroubleCodeJ1939):
             self.writeDiagnosticTroubleCodeJ1939(element, ar_element)
-        elif isinstance(ar_element, DiagnosticTroubleCode):
-            self.writeDiagnosticTroubleCode(element, ar_element)
         elif isinstance(ar_element, DiagnosticTroubleCodeGroup):
             self.writeDiagnosticTroubleCodeGroup(element, ar_element)
         elif isinstance(ar_element, DiagnosticProofOfOwnership):
@@ -21453,9 +21445,6 @@ class ARXMLWriter(AbstractARXMLWriter):
             return True
         if isinstance(ar_element, DiagnosticTroubleCodeJ1939):
             self.writeDiagnosticTroubleCodeJ1939(element, ar_element)
-            return True
-        if isinstance(ar_element, DiagnosticTroubleCode):
-            self.writeDiagnosticTroubleCode(element, ar_element)
             return True
         if isinstance(ar_element, DiagnosticTroubleCodeGroup):
             self.writeDiagnosticTroubleCodeGroup(element, ar_element)

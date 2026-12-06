@@ -3856,24 +3856,6 @@ class ARPackage(CollectableElement, VariationPointCapable):
             self.addReferrableElement(freeze_frame)
         return cast(DiagnosticJ1939FreezeFrame, self.getReferrableElement(short_name, DiagnosticJ1939FreezeFrame))
 
-    def createDiagnosticTroubleCode(self, short_name: str) -> DiagnosticTroubleCode:
-        """
-        Creates a new DiagnosticTroubleCode with the given short name,
-        or returns an existing one if it already exists in this package.
-
-        DiagnosticTroubleCode: A diagnostic trouble code defines a unique identifier that is shown to the diagnostic tester.
-
-        Args:
-            short_name: The short name for the new DiagnosticTroubleCode
-
-        Returns:
-            The newly created or existing DiagnosticTroubleCode instance
-        """
-        if not self.IsReferrableElementExists(short_name, DiagnosticTroubleCode):
-            trouble_code = DiagnosticTroubleCode(self, short_name)
-            self.addReferrableElement(trouble_code)
-        return cast(DiagnosticTroubleCode, self.getReferrableElement(short_name, DiagnosticTroubleCode))
-
     def createDiagnosticTroubleCodeGroup(self, short_name: str) -> DiagnosticTroubleCodeGroup:
         """
         Creates a new DiagnosticTroubleCodeGroup with the given short name,
