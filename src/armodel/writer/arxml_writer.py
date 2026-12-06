@@ -15298,7 +15298,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         if len(refs) > 0:
             child_element = ET.SubElement(element, "ASSOCIATED-CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUPS")
             for ref in refs:
-                self.setChildElementOptionalRefType(child_element, "CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF-CONDITIONAL", ref)
+                conditional_tag = ET.SubElement(child_element, "CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF-CONDITIONAL")
+                self.setChildElementOptionalRefType(conditional_tag, "CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF", ref)
 
     def writeEcuInstanceAssociatedPdurIPduGroupRefs(self, element: ET.Element, instance: EcuInstance):
         refs = instance.getAssociatedPdurIPduGroupRefs()
