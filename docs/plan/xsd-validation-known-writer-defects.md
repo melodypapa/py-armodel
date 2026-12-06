@@ -11,7 +11,6 @@ Burn-down is per root cause: one row group per shared cause.
 
 | Test | Root cause (one line) | Schema error (short) |
 | --- | --- | --- |
-| `tests/test_armodel/writer/test_writer_diagnostic_event.py::TestWriteDiagnosticEvent::test_round_trip_preserves_field_values` | `DIAGNOSTIC-CONNECTED-INDICATOR` written without its required `SHORT-NAME` (the C1 PIV-VP part is fixed) | `INDICATOR-REF: This element is not expected. Expected is (SHORT-NAME).` |
 | `tests/test_armodel/writer/test_writer_bsw_module.py::TestWriterBswInternalBehaviorFullSync::test_round_trip_full_sync_wrappers` | Writer writes `VARIATION-POINT-PROXYS` in the wrong position within `BSW-INTERNAL-BEHAVIOR` | `VARIATION-POINT-PROXYS: This element is not expected. Expected is one of (SCHEDULER-NAME-PREFIXS, RECEPTION-POLICYS, DISTINGUISHED-PARTITIONS).` |
 | `tests/test_armodel/writer/test_writer_diagnostic_trouble_code.py::TestWriteDiagnosticTroubleCode::test_round_trip_preserves_short_name` | DIAGNOSTIC-TROUBLE-CODE-position group (cause C2): writer writes `DIAGNOSTIC-TROUBLE-CODE` as an AR-PACKAGE element where R23-11 does not allow it (not a packageable element position) | `DIAGNOSTIC-TROUBLE-CODE: This element is not expected.` |
 | `tests/test_armodel/writer/test_writer_diagnostic_trouble_code.py::TestWriteDiagnosticTroubleCode::test_round_trip_empty` | DIAGNOSTIC-TROUBLE-CODE-position group (cause C2) | `DIAGNOSTIC-TROUBLE-CODE: This element is not expected.` |
@@ -37,7 +36,7 @@ Shared root causes:
 - **C1 — PIV-VP group (fixed 2026-12-06):** the writer now writes the attribute value as the text of the
   owning element (e.g. `<GROUP-NUMBER>3</GROUP-NUMBER>`), whose XSD type is
   `POSITIVE-INTEGER-VALUE-VARIATION-POINT` (resp. `BOOLEAN-VALUE-VARIATION-POINT`). The six stand-alone
-  rows were removed from this register; the event row remains for its `SHORT-NAME` defect.
+  rows were removed from this register.
 - **C2 — DIAGNOSTIC-TROUBLE-CODE position (2 tests):** the writer emits `DIAGNOSTIC-TROUBLE-CODE` where an
   AR-PACKAGE element is expected; R23-11 does not define it as a packageable element.
 - **C3 — BASE-REF position (1 test):** the writer emits `BASE-REF` inside `ANY-INSTANCE-REF` instance refs;

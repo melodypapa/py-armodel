@@ -44,7 +44,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticComControlSpecificChannel,
     DiagnosticComControlSubNodeChannel,
     DiagnosticCommonProps,
-    DiagnosticConnectedIndicator,
     DiagnosticControlEnableMaskBit,
     DiagnosticEventWindow,
     DiagnosticFunctionIdentifierInhibit,
@@ -69,7 +68,12 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     NetworkSegmentIdentification,
     PhysicalDimensionMapping,
 )
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import DiagnosticDebounceAlgorithmProps, DiagnosticFunctionInhibitSource, DiagnosticParameterElement
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
+    DiagnosticConnectedIndicator,
+    DiagnosticDebounceAlgorithmProps,
+    DiagnosticFunctionInhibitSource,
+    DiagnosticParameterElement,
+)
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Address,
     AREnum,
@@ -1146,7 +1150,7 @@ class TestDiagnosticConnectedIndicator:
     )
 
     def _create_connected_indicator(self) -> DiagnosticConnectedIndicator:
-        return DiagnosticConnectedIndicator()
+        return DiagnosticConnectedIndicator(AUTOSAR.getInstance(), "Indicator1")
 
     def test_initialization(self):
         """
@@ -1154,6 +1158,7 @@ class TestDiagnosticConnectedIndicator:
         """
         obj = self._create_connected_indicator()
 
+        assert obj.getShortName() == "Indicator1"
         assert obj.getBehavior() is None
         assert obj.getHealingCycleRef() is None
         assert obj.getHealingCycleCounterThreshold() is None
@@ -1162,7 +1167,7 @@ class TestDiagnosticConnectedIndicator:
 
     def test_is_ar_object_subclass(self):
         """
-        Test that DiagnosticConnectedIndicator derives from ARObject (confirmed queue row Base; the spec Base chain's Referrable/Identifiable is unreachable from ArObject.py).
+        Test that DiagnosticConnectedIndicator derives from ARObject through the Identifiable base chain (Table 4.152).
         """
         assert issubclass(DiagnosticConnectedIndicator, ARObject)
 

@@ -596,7 +596,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticCommonProps,
     DiagnosticComControlSpecificChannel,
     DiagnosticComControlSubNodeChannel,
-    DiagnosticConnectedIndicator,
     DiagnosticControlEnableMaskBit,
     DiagnosticEventWindow,
     DiagnosticIumprGroupIdentifier,
@@ -802,6 +801,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.EngineeringObject import AutosarEngineeringObject, EngineeringObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Enumerations import BindingTimeEnum, XmlSpaceEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
+    DiagnosticConnectedIndicator,
     BinaryManifestAddressableObject,
     BinaryManifestItem,
     BinaryManifestItemDefinition,
@@ -12438,7 +12438,7 @@ class ARXMLParser(AbstractARXMLParser):
         event.setClearEventAllowedBehavior(self.getChildElementOptionalEnumValue(element, "CLEAR-EVENT-ALLOWED-BEHAVIOR", DiagnosticClearEventAllowedBehaviorEnum))
         event.setConfirmationThreshold(self.getChildElementOptionalPositiveInteger(element, "CONFIRMATION-THRESHOLD"))
         for indicator_element in self.findall(element, "CONNECTED-INDICATORS/DIAGNOSTIC-CONNECTED-INDICATOR"):
-            indicator = DiagnosticConnectedIndicator()
+            indicator = DiagnosticConnectedIndicator(event, self.getShortName(indicator_element))
             self.readDiagnosticConnectedIndicator(indicator_element, indicator)
             event.addConnectedIndicator(indicator)
         event.setEventClearAllowed(self.getChildElementOptionalEnumValue(element, "EVENT-CLEAR-ALLOWED", DiagnosticEventClearAllowedEnum))
@@ -13469,7 +13469,8 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIdentifiable(element, clear_reset_emission_related_info_class)
 
     def readDiagnosticConnectedIndicator(self, element: ET.Element, connected_indicator: DiagnosticConnectedIndicator):
-        self.logger.debug("Read DiagnosticConnectedIndicator")
+        self.logger.debug("Read DiagnosticConnectedIndicator <%s>" % connected_indicator.getShortName())
+        self.readIdentifiable(element, connected_indicator)
         connected_indicator.setBehavior(self.getChildElementOptionalEnumValue(element, "BEHAVIOR", DiagnosticConnectedIndicatorBehaviorEnum))
         connected_indicator.setHealingCycleCounterThreshold(self.getChildElementOptionalPositiveInteger(element, "HEALING-CYCLE-COUNTER-THRESHOLD"))
         connected_indicator.setHealingCycleRef(self.getChildElementOptionalRefType(element, "HEALING-CYCLE-REF"))

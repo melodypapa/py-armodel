@@ -15,7 +15,6 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import D
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import (
     CalibrationParameterValue,
     DiagnosticCommonProps,
-    DiagnosticConnectedIndicator,
     DiagnosticControlEnableMaskBit,
     DiagnosticEventWindow,
     DiagnosticIumprGroupIdentifier,
@@ -156,6 +155,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.EngineeringObject import AutosarEngineeringObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
     DiagnosticAuthTransmitCertificateEvaluation,
+    DiagnosticConnectedIndicator,
     DiagnosticRequestRoutineResults,
     DiagnosticStartRoutine,
     DiagnosticStopRoutine,
@@ -10600,8 +10600,8 @@ class TestDiagnosticEvent:
         """
         obj = self._make_obj()
 
-        indicator1 = DiagnosticConnectedIndicator()
-        indicator2 = DiagnosticConnectedIndicator()
+        indicator1 = DiagnosticConnectedIndicator(obj, "Indicator1")
+        indicator2 = DiagnosticConnectedIndicator(obj, "Indicator2")
 
         result = obj.addConnectedIndicator(indicator1)
         assert result is obj  # method chaining
