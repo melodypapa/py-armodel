@@ -221,17 +221,18 @@ Each decision blocks the tasks named in the last column. The recommendation is w
 
 | # | Question | Options | Recommendation | Blocks |
 | --- | --- | --- | --- | --- |
-| D1 | Should enum classes carry R4.3.1 literals that R23-11 marks removed? | (a) Model the union of both releases. (b) Follow R23-11 and drop them. | (a). A library that reads and writes both releases must be able to hold what either one legally contains. Rule 0001.3 ("do not model removed members") was written for classes, not for values of a shared enum. | 2.2, 2.9 |
+| D1 | Should enum classes carry R4.3.1 literals that R23-11 marks removed? | (a) Model the union of both releases. (b) Follow R23-11 and drop them. | **(a) — confirmed 2026-12-06.** A library that reads and writes both releases must be able to hold what either one legally contains. Rule 0001.3 ("do not model removed members") was written for classes, not for values of a shared enum. | 2.2, 2.9 |
 | D2 | Keep Python 3.8 as the floor? | (a) Keep 3.8. (b) Raise to 3.10 or 3.11. | (a) for now, unless no user needs it. The cost is the quoted annotations and `typing.Optional`; the benefit of raising is cosmetic. Add 3.14 to the matrix either way. | 6.2 |
 | D3 | Which schemas ship in the wheel? | (a) All 49 (211 MB). (b) The 26 registered ones (178 MB). (c) A named set: the 1.9.9 set plus R24-11 and R25-11 COMPACT, without the STRICT flavours. (d) No schemas in the wheel; download them on demand (offline validation would need a local XSD path). | (c); consider (d) if offline validation is not required. Stop shipping the 23 unregistered files until something registers them. Decide before the next release. | 4.4, 4.5 |
 | D4 | Where should the specification corpus live? | (a) Keep in git. (b) Git LFS. (c) A separate repository or release asset. Also: confirm the redistribution in F24 is intended. | Do not rewrite history. Put future additions outside git and settle F24. | 6.1 |
-| D5 | Fix the shared mutable class default now? | (a) Fix. (b) Keep and document. | (a). It is a small change: move the default into `__init__`. | 2.8 |
+| D5 | Fix the shared mutable class default now? | (a) Fix. (b) Keep and document. | **(a) — confirmed 2026-12-06.** It is a small change: move the default into `__init__`. | 2.8 |
 | D6 | Commit `uv.lock` and pin CI tools? | (a) Commit and let CI install from the lock. (b) Keep installing unpinned. | (a). Reproducible CI and one tool version everywhere. | 4.2 |
 | D7 | How should the docs call `setARRelease`? | (a) Fix the docs to the instance form. (b) Make it a classmethod. | (a). A classmethod on `AUTOSAR` that calls `AUTOSAR.getInstance().setARRelease(...)` recurses, because the instance resolves to the same method. | 1.1 |
-| D8 | What should strict mode do when no schema matches? | (a) Keep warning and continuing. (b) Raise when the namespace does not match the schema (always a table bug), keep warning for an unknown schema name. | (b). | 2.6 |
+| D8 | What should strict mode do when no schema matches? | (a) Keep warning and continuing. (b) Raise when the namespace does not match the schema (always a table bug), keep warning for an unknown schema name. | **(b) — confirmed 2026-12-06.** | 2.6 |
 | D9 | Should a release writer report a removed member it discards? | (a) Log a warning per populated member. (b) Stay silent. (c) Keep writing removed members. | (a). Silent loss of legal content is what makes F1 hard to notice; a warning costs nothing. | 0.8 |
 | D10 | How should the 1,029 unstamped classes be confirmed? | (a) One batch per group. (b) Spot-check and accept. (c) Leave. | (a), starting with the 64 `Done*` rows. | 6.3 |
 | D11 | Where should the CLIs write their log files? | (a) Only when `--log-file` is given. (b) Next to the output file. (c) Keep the current directory. | (a). Two tools currently overwrite each other's file. This changes CLI behaviour; record it in the changelog. | 5.3 |
+| D12 | What should an empty enum element (`<DTC-KIND/>`) do? | (a) Strict mode raises; warning mode logs and treats it as unset. (b) Both modes raise. (c) Silently treat it as unset. | **(a) — confirmed 2026-12-06.** Keeps strict input strict without making existing warning-mode files unloadable. | 2.1 |
 
 ## 5. Implementation plan
 
@@ -727,7 +728,7 @@ This closes all three bypass paths in F10 and converts the 12 parser sites.
 
   In the checklist above the class, add one row and keep the `setValue` row, since the method is still available through inheritance:
   `# [x] value                        [x] impl  [x] docstring  [x] test`
-- [ ] Decide and document what an empty element (`<DTC-KIND/>`) does: strict mode raises, warning mode treats it as unset and logs. Add a test for each mode and a changelog line. `setValue(None)` keeps the previous value; state that in the setter docstring.
+- [ ] Implement D12: strict mode raises on `<DTC-KIND/>`, warning mode logs and treats it as unset. Add a test for each mode and a changelog line. `setValue(None)` keeps the previous value; state that in the setter docstring.
 - [ ] Run the whole suite. Expected: 4 failed, all `test_read_full` in `tests/test_armodel/parser/test_parser_tdevents_frame.py`, `…_frameethernet.py`, `…_ipdu.py`, `…_isignal.py`. These are the bypass sites.
 - [ ] In `src/armodel/parser/arxml_parser.py`, replace each of the 12 five-line blocks of this shape
 
