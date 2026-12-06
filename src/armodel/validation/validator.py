@@ -73,6 +73,7 @@ class ARXMLValidator(object):
         "autosar_4-1-2.xsd": os.path.join(SCHEMA_DIR, "R4.1.2", "AUTOSAR_4-1-2.xsd"),
         "autosar_4-2-1.xsd": os.path.join(SCHEMA_DIR, "R4.2.1", "AUTOSAR_4-2-1.xsd"),
         "autosar_4-3-0.xsd": os.path.join(SCHEMA_DIR, "R4.3", "AUTOSAR_4-3-0.xsd"),
+        "autosar_00043.xsd": os.path.join(SCHEMA_DIR, "R4.3", "AUTOSAR_4-3-0.xsd"),
     }
     _SCHEMA_CACHE: Dict[str, etree.XMLSchema] = {}
     _SCHEMA_NS_CACHE: Dict[str, Optional[str]] = {}

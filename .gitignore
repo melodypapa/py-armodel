@@ -84,5 +84,4 @@ uv.lock
 .codebuddy
 # pdf_page.py per-PDF table cache
 .pdf_table_cache.json
-.worktrees/
 .zcodeignore

@@ -11,6 +11,7 @@ except ImportError:
     yaml = None
 
 from armodel.models import AUTOSAR
+from armodel.release import RELEASE_XSD_MAPPINGS
 
 
 def get_test_files_dir() -> Path:
@@ -144,38 +145,15 @@ def xsd_to_version_mapping() -> Dict[str, str]:
     Returns:
         Dict mapping XSD filename to ARRelease version string
     """
-    return {
-        # AUTOSAR 3.x releases (legacy)
-        "autosar.xsd": "3.2.3",
-        # AUTOSAR 4.x releases
-        "AUTOSAR_4-0-3.xsd": "4.0.3",
-        "AUTOSAR_4-1-0.xsd": "4.1.0",
-        "AUTOSAR_4-1-1.xsd": "4.1.1",
-        "AUTOSAR_4-1-2.xsd": "4.1.2",
-        "AUTOSAR_4-1-3.xsd": "4.1.3",
-        "AUTOSAR_4-2-1.xsd": "4.2.1",
-        "AUTOSAR_4-2-2.xsd": "4.2.2",
-        "AUTOSAR_00043.xsd": "4.3.0",
-        "AUTOSAR_00044.xsd": "4.3.1",
-        "AUTOSAR_00046.xsd": "4.4.0",
-        # AUTOSAR R19-11 (CP)
-        "AUTOSAR_00048.xsd": "R19-11",
-        # AUTOSAR R20-11 (CP)
-        "AUTOSAR_00049.xsd": "R20-11",
-        # AUTOSAR R21-11 (CP)
-        "AUTOSAR_00050.xsd": "R21-11",
-        # AUTOSAR R22-11 (CP)
-        "AUTOSAR_00051.xsd": "R22-11",
-        # AUTOSAR R23-11 (CP)
-        "AUTOSAR_00052.xsd": "R23-11",
-        # AUTOSAR R24-11 (CP)
-        "AUTOSAR_00053.xsd": "R24-11",
-        # AUTOSAR R25-11 (CP) — COMPACT is the canonical flavor; STRICT/PRIMITIVE-TEST variants are also bundled
-        "AUTOSAR_00054_COMPACT.xsd": "R25-11",
-        "AUTOSAR_00054_PRIMITIVE_TEST.xsd": "R25-11",
-        "AUTOSAR_00054_STRICT.xsd": "R25-11",
-        "AUTOSAR_00054_STRICT_COMPACT.xsd": "R25-11",
-    }
+    mapping = {xsd: release for release, xsd in RELEASE_XSD_MAPPINGS.items()}
+    mapping.update(
+        {
+            "AUTOSAR_00054_PRIMITIVE_TEST.xsd": "R25-11",
+            "AUTOSAR_00054_STRICT.xsd": "R25-11",
+            "AUTOSAR_00054_STRICT_COMPACT.xsd": "R25-11",
+        }
+    )
+    return mapping
 
 
 @pytest.fixture
