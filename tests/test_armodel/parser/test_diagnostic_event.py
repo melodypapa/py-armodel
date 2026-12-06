@@ -46,8 +46,8 @@ class TestReadDiagnosticEvent:
         assert event.getClearEventAllowedBehavior().getValue() == "NO-STATUS-BYTE-CHANGE"
 
     def test_read_sets_confirmation_threshold_variation_point(self, parser):
-        """Test that the CONFIRMATION-THRESHOLD value inside the POSITIVE-INTEGER-VALUE-VARIATION-POINT wrapper is read."""
-        event = self._read(parser, "<CONFIRMATION-THRESHOLD><POSITIVE-INTEGER-VALUE-VARIATION-POINT>2</POSITIVE-INTEGER-VALUE-VARIATION-POINT></CONFIRMATION-THRESHOLD>")
+        """Test that the CONFIRMATION-THRESHOLD text is read."""
+        event = self._read(parser, "<CONFIRMATION-THRESHOLD>2</CONFIRMATION-THRESHOLD>")
         assert event.getConfirmationThreshold() is not None
         assert event.getConfirmationThreshold().value == 2
 
@@ -56,8 +56,8 @@ class TestReadDiagnosticEvent:
         event = self._read(
             parser,
             "<CONNECTED-INDICATORS>"
-            '<DIAGNOSTIC-CONNECTED-INDICATOR><INDICATOR-REF DEST="DIAGNOSTIC-INDICATOR-REF">/DiagnosticExtract/Indicator1</INDICATOR-REF></DIAGNOSTIC-CONNECTED-INDICATOR>'
-            '<DIAGNOSTIC-CONNECTED-INDICATOR><INDICATOR-REF DEST="DIAGNOSTIC-INDICATOR-REF">/DiagnosticExtract/Indicator2</INDICATOR-REF></DIAGNOSTIC-CONNECTED-INDICATOR>'
+            '<DIAGNOSTIC-CONNECTED-INDICATOR><SHORT-NAME>Indicator1</SHORT-NAME><INDICATOR-REF DEST="DIAGNOSTIC-INDICATOR">/DiagnosticExtract/Indicator1</INDICATOR-REF></DIAGNOSTIC-CONNECTED-INDICATOR>'
+            '<DIAGNOSTIC-CONNECTED-INDICATOR><SHORT-NAME>Indicator2</SHORT-NAME><INDICATOR-REF DEST="DIAGNOSTIC-INDICATOR">/DiagnosticExtract/Indicator2</INDICATOR-REF></DIAGNOSTIC-CONNECTED-INDICATOR>'
             "</CONNECTED-INDICATORS>",
         )
         indicators = event.getConnectedIndicators()

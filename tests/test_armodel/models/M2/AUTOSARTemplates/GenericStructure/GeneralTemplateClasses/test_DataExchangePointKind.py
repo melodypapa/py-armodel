@@ -10,8 +10,6 @@ class TestDataExchangePointKind:
         assert DataExchangePointKind.AGREED == "AGREED"
         assert DataExchangePointKind.CONSUMER == "CONSUMER"
         assert DataExchangePointKind.PRODUCER == "PRODUCER"
-        assert DataExchangePointKind.ALWAYS == "ALWAYS"
-        assert DataExchangePointKind.MASKED_NEW_DIFFERS_MASKED_OLD == "MASKED-NEW-DIFFERS-MASKED-OLD"
 
     def test_instantiability(self):
         obj = DataExchangePointKind()

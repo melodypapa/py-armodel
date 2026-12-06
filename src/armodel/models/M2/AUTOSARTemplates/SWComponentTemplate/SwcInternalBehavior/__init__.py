@@ -22,8 +22,8 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.ServiceMapping import SwcServiceDependency
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
-    ARLiteral,
     CIdentifier,
+    HandleTerminationAndRestartEnum,
     RefType,
     Boolean,
 )
@@ -639,7 +639,7 @@ class SwcInternalBehavior(InternalBehavior, VariationPointCapable):
         self.explicitInterRunnableVariables: List[VariableDataPrototype] = []
 
         # This attribute controls the behavior with respect to stopping and restarting. The corresponding AtomicSwComponentType may either not support stop and restart, or support only stop, or support both stop and restart.
-        self.handleTerminationAndRestart: Optional[ARLiteral] = None
+        self.handleTerminationAndRestart: Optional[HandleTerminationAndRestartEnum] = None
 
         # Implement state message semantics for establishing communication among runnables of the same component. The aggregation of implicitInterRunnable Variable is subject to variability with the purpose to support variability in the software components implementations. Typically different algorithms in the implementation are requiring different number of memory objects. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=implicitInterRunnableVariable.shortName, implicitInterRunnableVariable.variationPoint.shortLabel
         self.implicitInterRunnableVariables: List[VariableDataPrototype] = []
@@ -709,13 +709,13 @@ class SwcInternalBehavior(InternalBehavior, VariationPointCapable):
             self.explicitInterRunnableVariables.append(prototype)
         return cast(VariableDataPrototype, self.getReferrableElement(short_name, VariableDataPrototype))
 
-    def getHandleTerminationAndRestart(self) -> Optional[ARLiteral]:
+    def getHandleTerminationAndRestart(self) -> Optional[HandleTerminationAndRestartEnum]:
         """
         This attribute controls the behavior with respect to stopping and restarting. The corresponding AtomicSwComponentType may either not support stop and restart, or support only stop, or support both stop and restart.
         """
         return self.handleTerminationAndRestart
 
-    def setHandleTerminationAndRestart(self, value: Optional[ARLiteral]) -> "SwcInternalBehavior":
+    def setHandleTerminationAndRestart(self, value: Optional[HandleTerminationAndRestartEnum]) -> "SwcInternalBehavior":
         """
         This attribute controls the behavior with respect to stopping and restarting. The corresponding AtomicSwComponentType may either not support stop and restart, or support only stop, or support both stop and restart. A None value is a no-op and does not overwrite an existing value.
         """

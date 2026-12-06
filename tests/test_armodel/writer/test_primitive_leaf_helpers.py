@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DtcKindEnum
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingConstraint.AgeConstraint import (
     AgeConstraint,
 )
@@ -454,3 +455,24 @@ class TestUriStringLeaf:
         ARXMLWriter().setChildElementOptionalUriString(element, "URI", None)
 
         assert element.find("URI") is None
+
+
+class TestEnumLeaf:
+    def test_writes_value_and_t(self):
+        value = DtcKindEnum()
+        value.setValue(DtcKindEnum.EMISSION_RELATED_DTC)
+        value.timestamp = "2024-01-01T00:00:00Z"
+
+        element = ET.Element("ROOT")
+        ARXMLWriter().setChildElementOptionalEnumValue(element, "DTC-KIND", value)
+
+        written = element.find("DTC-KIND")
+        assert written is not None
+        assert written.text == "EMISSION-RELATED-DTC"
+        assert written.attrib["T"] == "2024-01-01T00:00:00Z"
+
+    def test_none_emits_nothing(self):
+        element = ET.Element("ROOT")
+        ARXMLWriter().setChildElementOptionalEnumValue(element, "DTC-KIND", None)
+
+        assert element.find("DTC-KIND") is None

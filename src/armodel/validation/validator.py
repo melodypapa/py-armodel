@@ -73,6 +73,7 @@ class ARXMLValidator(object):
         "autosar_4-1-2.xsd": os.path.join(SCHEMA_DIR, "R4.1.2", "AUTOSAR_4-1-2.xsd"),
         "autosar_4-2-1.xsd": os.path.join(SCHEMA_DIR, "R4.2.1", "AUTOSAR_4-2-1.xsd"),
         "autosar_4-3-0.xsd": os.path.join(SCHEMA_DIR, "R4.3", "AUTOSAR_4-3-0.xsd"),
+        "autosar_00043.xsd": os.path.join(SCHEMA_DIR, "R4.3", "AUTOSAR_4-3-0.xsd"),
     }
     _SCHEMA_CACHE: Dict[str, etree.XMLSchema] = {}
     _SCHEMA_NS_CACHE: Dict[str, Optional[str]] = {}
@@ -81,15 +82,24 @@ class ARXMLValidator(object):
     def __init__(self, xsd_path: str) -> None:
         self.xsd_path = xsd_path
 
+    @staticmethod
+    def _new_parser(xsd_path: str) -> etree.XMLParser:
+        parser = etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False)
+        parser.resolvers.add(_AUTOSARResolver(os.path.dirname(os.path.realpath(xsd_path)), fallback_dir=SCHEMA_DIR))
+        return parser
+
     def validate_bytes(self, data: bytes) -> List[ValidationError]:
-        parser = etree.XMLParser()
-        parser.resolvers.add(_AUTOSARResolver(os.path.dirname(os.path.realpath(self.xsd_path)), fallback_dir=SCHEMA_DIR))
+        parser = self._new_parser(self.xsd_path)
         try:
             document = etree.fromstring(data, parser)
         except etree.XMLSyntaxError as e:
             return [ValidationError(line=e.lineno, column=e.offset, message="XML syntax error: %s" % e.msg, domain="syntax")]
         schema = self.get_schema(self.xsd_path)
-        if schema.validate(document):
+        try:
+            valid = schema.validate(document)
+        except etree.XMLSchemaValidateError as e:
+            return [ValidationError(line=None, column=None, message="XML schema validation failed: %s" % e, domain="schema")]
+        if valid:
             return []
         return [ValidationError(line=error.line, column=error.column, message=error.message, domain="schema") for error in schema.error_log]
 
@@ -126,8 +136,7 @@ class ARXMLValidator(object):
         key = os.path.realpath(xsd_path)
         with cls._LOCK:
             if key not in cls._SCHEMA_CACHE:
-                parser = etree.XMLParser()
-                parser.resolvers.add(_AUTOSARResolver(os.path.dirname(key), fallback_dir=SCHEMA_DIR))
+                parser = cls._new_parser(key)
                 cls._SCHEMA_CACHE[key] = etree.XMLSchema(etree.parse(key, parser))
             return cls._SCHEMA_CACHE[key]
 
@@ -139,6 +148,21 @@ class ARXMLValidator(object):
                 root = ET.parse(key).getroot()
                 cls._SCHEMA_NS_CACHE[key] = root.attrib.get("targetNamespace")
             return cls._SCHEMA_NS_CACHE[key]
+
+    @classmethod
+    def schema_namespace_mismatch(cls, data: bytes) -> bool:
+        """True when the document names a bundled schema but its root namespace differs from the schema target namespace.
+
+        The pre-R4 legacy namespace ``http://autosar.org`` is exempt: the bundled R3.x schemas use
+        versioned target namespaces, and legacy documents are deliberately validated by namespace
+        skipping, not by a mismatching schema.
+        """
+        xsd_path, namespace = cls.detect_schema_info(data)
+        if xsd_path is None:
+            return False
+        if namespace == "http://autosar.org":
+            return False
+        return namespace != cls.get_schema_target_namespace(xsd_path)
 
     @classmethod
     def for_document(cls, data: bytes) -> Optional["ARXMLValidator"]:

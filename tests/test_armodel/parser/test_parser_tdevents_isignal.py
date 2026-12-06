@@ -23,7 +23,7 @@ class TestReadTDEventISignal:
             "<ECU-INSTANCE-REF DEST='ECU-INSTANCE'>/AUTOSAR/Ecu1</ECU-INSTANCE-REF>"
             "<I-SIGNAL-REF DEST='I-SIGNAL'>/AUTOSAR/ISig</I-SIGNAL-REF>"
             "<PHYSICAL-CHANNEL-REF DEST='PHYSICAL-CHANNEL'>/AUTOSAR/Channel</PHYSICAL-CHANNEL-REF>"
-            "<TD-EVENT-TYPE>iSignalAvailableForRte</TD-EVENT-TYPE>"
+            "<TD-EVENT-TYPE>I-SIGNAL-AVAILABLE-FOR-RTE</TD-EVENT-TYPE>"
             "</TD-EVENT-I-SIGNAL>"
         )
         ARXMLParser().readTDEventISignal(element, event)
@@ -33,7 +33,7 @@ class TestReadTDEventISignal:
         assert event.getISignalRef().getDest() == "I-SIGNAL"
         assert event.getPhysicalChannelRef().getValue() == "/AUTOSAR/Channel"
         assert event.getPhysicalChannelRef().getDest() == "PHYSICAL-CHANNEL"
-        assert event.getTdEventType().value == "iSignalAvailableForRte"
+        assert event.getTdEventType().value == "I-SIGNAL-AVAILABLE-FOR-RTE"
 
     def test_read_minimal(self):
         AUTOSAR.getInstance().new()

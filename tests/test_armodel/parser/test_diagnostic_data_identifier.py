@@ -47,7 +47,7 @@ class TestReadDiagnosticDataIdentifier:
         did = self._read(
             parser,
             "<SHORT-NAME>Di</SHORT-NAME>"
-            "<ID><POSITIVE-INTEGER-VALUE-VARIATION-POINT>4</POSITIVE-INTEGER-VALUE-VARIATION-POINT></ID>"
+            "<ID>4</ID>"
             "<DATA-ELEMENTS>"
             "<DIAGNOSTIC-PARAMETER><SHORT-NAME>De1</SHORT-NAME></DIAGNOSTIC-PARAMETER>"
             "<DIAGNOSTIC-PARAMETER><SHORT-NAME>De2</SHORT-NAME></DIAGNOSTIC-PARAMETER>"

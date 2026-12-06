@@ -2,8 +2,8 @@
 Tests for reading the DIAGNOSTIC-CONNECTED-INDICATOR element —
 DiagnosticConnectedIndicator, Table 4.152 (p.167, R23-11).
 
-DiagnosticConnectedIndicator (confirmed queue row Base = ARObject) is a nested
-container aggregated by DiagnosticEvent.connectedIndicator (XSD
+DiagnosticConnectedIndicator (Base ARObject, Identifiable, MultilanguageReferrable,
+Referrable) is a nested container aggregated by DiagnosticEvent.connectedIndicator (XSD
 CONNECTED-INDICATORS wrapper, unbounded DIAGNOSTIC-CONNECTED-INDICATOR items,
 AUTOSAR_00052.xsd l.36218). Its own group DIAGNOSTIC-CONNECTED-INDICATOR
 (AUTOSAR_00052.xsd l.33483) carries the 0..1 elements BEHAVIOR,
@@ -21,14 +21,14 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import DiagnosticConnectedIndicator
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import DiagnosticConnectedIndicator
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DiagnosticConnectedIndicatorBehaviorEnum
 
 NS = "http://autosar.org/schema/r4.0"
 
 FULL_INNER = (
     "<BEHAVIOR>BLINK-MODE</BEHAVIOR>"
-    "<HEALING-CYCLE-COUNTER-THRESHOLD><POSITIVE-INTEGER-VALUE-VARIATION-POINT>3</POSITIVE-INTEGER-VALUE-VARIATION-POINT></HEALING-CYCLE-COUNTER-THRESHOLD>"
+    "<HEALING-CYCLE-COUNTER-THRESHOLD>3</HEALING-CYCLE-COUNTER-THRESHOLD>"
     '<HEALING-CYCLE-REF DEST="DIAGNOSTIC-OPERATION-CYCLE">/Dem/DiagnosticOperationCycle</HEALING-CYCLE-REF>'
     "<INDICATOR-FAILURE-CYCLE-COUNTER-THRESHOLD>2</INDICATOR-FAILURE-CYCLE-COUNTER-THRESHOLD>"
     '<INDICATOR-REF DEST="DIAGNOSTIC-INDICATOR">/Dem/DiagnosticIndicator</INDICATOR-REF>'
@@ -51,7 +51,7 @@ class TestReadDiagnosticConnectedIndicator:
     """Tests for readDiagnosticConnectedIndicator — own element field values (Table 4.152)."""
 
     def _read(self, parser, inner):
-        connected_indicator = DiagnosticConnectedIndicator()
+        connected_indicator = DiagnosticConnectedIndicator(AUTOSAR.getInstance(), "Indicator1")
         parser.readDiagnosticConnectedIndicator(_snip(inner), connected_indicator)
         return connected_indicator
 

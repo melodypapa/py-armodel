@@ -330,13 +330,16 @@ class TestWriterEcucBooleanParamDef:
 
 
 class TestWriterEcucAbstractStringParamDef:
-    def test_writes_common_attrs(self, writer):
+    def test_writes_content_attrs_only(self, writer):
         container = _make_container()
         param = container.createEcucStringParamDef("P")
+        param.setDefaultValue(_verbatim("dv"))
         param.setOrigin(_literal("org"))
         parent = _parent()
         writer.writeEcucAbstractStringParamDef(parent, param)
-        assert parent.find("ORIGIN").text == "org"
+        assert parent.find("DEFAULT-VALUE").text == "dv"
+        assert parent.find("SHORT-NAME") is None
+        assert parent.find("ORIGIN") is None
 
 
 class TestWriterEcucStringParamDef:
@@ -379,14 +382,10 @@ class TestWriterEcucStringParamDef:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter(options={"validate": False}).save(
-                tmp_path, autosar
-            )  # known writer defect: SHORT-NAME written in the wrong position within the ECUC def element (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLWriter().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
-            ARXMLParser(options={"validate": False}).load(
-                tmp_path, AUTOSAR.getInstance()
-            )  # known writer defect: SHORT-NAME written in the wrong position within the ECUC def element (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
             reloaded_pkg = AUTOSAR.getInstance().getARPackages()[0]
             reloaded_module = reloaded_pkg.getReferrableElement("Mod", EcucModuleDef)
             reloaded_container = reloaded_module.getReferrableElement("Ct", EcucParamConfContainerDef)
@@ -657,14 +656,10 @@ class TestWriterEcucFunctionNameDef:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter(options={"validate": False}).save(
-                tmp_path, autosar
-            )  # known writer defect: SHORT-NAME written in the wrong position within the ECUC def element (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLWriter().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
-            ARXMLParser(options={"validate": False}).load(
-                tmp_path, AUTOSAR.getInstance()
-            )  # known writer defect: SHORT-NAME written in the wrong position within the ECUC def element (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
             reloaded_pkg = AUTOSAR.getInstance().getARPackages()[0]
             reloaded_module = reloaded_pkg.getReferrableElement("Mod", EcucModuleDef)
             reloaded_container = reloaded_module.getReferrableElement("Ct", EcucParamConfContainerDef)
@@ -713,14 +708,10 @@ class TestWriterEcucMultilineStringParamDef:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter(options={"validate": False}).save(
-                tmp_path, autosar
-            )  # known writer defect: SHORT-NAME written in the wrong position within the ECUC def element (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLWriter().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
-            ARXMLParser(options={"validate": False}).load(
-                tmp_path, AUTOSAR.getInstance()
-            )  # known writer defect: SHORT-NAME written in the wrong position within the ECUC def element (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
             reloaded_pkg = AUTOSAR.getInstance().getARPackages()[0]
             reloaded_module = reloaded_pkg.getReferrableElement("Mod", EcucModuleDef)
             reloaded_container = reloaded_module.getReferrableElement("Ct", EcucParamConfContainerDef)
@@ -1812,14 +1803,10 @@ class TestWriterEcucLinkerSymbolDef:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter(options={"validate": False}).save(
-                tmp_path, autosar
-            )  # known writer defect: SHORT-NAME written in the wrong position within the ECUC def element (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLWriter().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
-            ARXMLParser(options={"validate": False}).load(
-                tmp_path, AUTOSAR.getInstance()
-            )  # known writer defect: SHORT-NAME written in the wrong position within the ECUC def element (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
             reloaded_pkg = AUTOSAR.getInstance().getARPackages()[0]
             reloaded_module = reloaded_pkg.getReferrableElement("Mod", EcucModuleDef)
             reloaded_container = reloaded_module.getReferrableElement("Ct", EcucParamConfContainerDef)

@@ -528,7 +528,7 @@ class TestWriterEcucContainerValueReferenceValues:
         assert ref_el.find("INDEX").text == "3"
         iref_el = parent[0].find("ECUC-INSTANCE-REFERENCE-VALUE")
         assert iref_el.find("VALUE-IREF") is not None
-        assert iref_el.find("VALUE-IREF/BASE-REF") is not None
+        assert iref_el.find("VALUE-IREF/BASE-REF") is None
         assert iref_el.find("VALUE-IREF/TARGET-REF") is not None
 
     def test_empty(self, writer):
@@ -559,7 +559,7 @@ class TestWriterEcucContainerValueReferenceValues:
         read_val = EcucInstanceReferenceValue()
         parser.readEcucInstanceReferenceValue(wrapped[0], read_val)
         assert read_val.getValueIRef() is not None
-        assert read_val.getValueIRef().getBaseRef().getValue() == "/b"
+        assert read_val.getValueIRef().getBaseRef() is None
         assert read_val.getValueIRef().getTargetRef().getValue() == "/t"
         assert read_val.getDefinitionRef().getValue() == "/d2"
 

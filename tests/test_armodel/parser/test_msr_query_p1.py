@@ -12,7 +12,7 @@ class TestMsrQueryP1Parser:
             '<PARENT xmlns="http://autosar.org/schema/r4.0">'
             '<MSR-QUERY-P-1 S="checksum" T="2024-01-01" SI="si" VIEW="view" BREAK="BREAK" KEEP-WITH-PREVIOUS="KEEP">'
             "<MSR-QUERY-PROPS><MSR-QUERY-NAME>paragraph-query</MSR-QUERY-NAME></MSR-QUERY-PROPS>"
-            "<TOPIC-CONTENT><DOCUMENTATION-BLOCK/></TOPIC-CONTENT>"
+            "<TOPIC-CONTENT/>"
             "</MSR-QUERY-P-1></PARENT>"
         )
 

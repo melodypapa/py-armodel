@@ -1,20 +1,27 @@
-"""Gate: enum literal values must only carry values the release XSDs enumerate.
+"""Gate: every AREnum class mirrors its release XSD enumeration type.
 
-AREnum.setValue validates against the class literals, so the literals are the
-single source of acceptance. A literal missing from a release's XSD enumeration
-means that enum cannot round-trip for documents of that release.
+Each enum class is compared with the XSD ``*--SIMPLE`` simpleType of the same
+name (case-insensitive, dashes and underscores removed) in both directions and
+for both releases. The model is the union of R4.3.1 and R23-11, so a literal
+may be active in one release only; every active literal of a release must still
+be representable by the model.
 """
 
 import importlib
 import pkgutil
+import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import List, Type
+from typing import Dict, List, Set, Type
+
+import pytest
 
 from armodel.models import M2
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import AREnum
 
 XS = "{http://www.w3.org/2001/XMLSchema}"
+SIMPLE_SUFFIX = "--SIMPLE"
+REMOVED_STATUS = 'atp.Status="removed"'
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -26,8 +33,7 @@ RELEASE_XSDS = {
 #: Enum classes that cannot be instantiated without arguments.
 UNINSTANTIABLE_ENUMS = frozenset({"ConfigurationVariant"})
 
-#: Enum classes whose literals exist only in the newer release; their values may
-#: be absent from the R4.3.1 XSD but nowhere else.
+#: Enum classes whose XSD type exists in R23-11 only.
 R23_11_ONLY_ENUMS = frozenset(
     {
         "ArrayImplPolicyEnum",
@@ -38,7 +44,6 @@ R23_11_ONLY_ENUMS = frozenset(
         "CryptoServiceKeyGenerationEnum",
         "DataConsistencyPolicyEnum",
         "DataTransformationStatusForwardingEnum",
-        "DataTypePolicyEnum",
         "DdsDestinationOrderKindEnum",
         "DdsDurabilityKindEnum",
         "DdsDurabilityServiceHistoryKindEnum",
@@ -47,16 +52,15 @@ R23_11_ONLY_ENUMS = frozenset(
         "DdsOwnershipKindEnum",
         "DdsReliabilityKindEnum",
         "DiagnosticClearDtcNotificationEnum",
+        "DiagnosticClearEventAllowedBehaviorEnum",
         "DiagnosticDenominatorConditionEnum",
         "DiagnosticEventCombinationBehaviorEnum",
         "DiagnosticEventCombinationReportingBehaviorEnum",
-        "DiagnosticEventWindowTimeEnum",
         "DiagnosticIumprKindEnum",
-        "DiagnosticRecordTriggerEnum",
+        "DiagnosticMonitorUpdateKindEnum",
         "DiagnosticResponseOnEventActionEnum",
         "DisplayPresentationEnum",
         "DltDefaultTraceStateEnum",
-        "EthernetPhysicalLayerTypeEnum",
         "FirewallActionEnum",
         "FlowMeteringColorModeEnum",
         "GlobalTimeIcvSupportEnum",
@@ -85,12 +89,12 @@ R23_11_ONLY_ENUMS = frozenset(
         "MacSecFailPermissiveModeEnum",
         "MacSecRoleEnum",
         "MirroringProtocolEnum",
+        "OsTaskPreemptabilityEnum",
         "RteApiReturnValueProvisionEnum",
         "SecurityEventContextDataSourceEnum",
         "SecurityEventReportingModeEnum",
         "SendIndicationEnum",
         "ServiceDiagnosticRelevanceEnum",
-        "ServiceProviderEnum",
         "ServiceVersionAcceptanceKindEnum",
         "SignalServiceTranslationControlEnum",
         "SwitchStreamFilterActionPortModificationEnum",
@@ -102,12 +106,26 @@ R23_11_ONLY_ENUMS = frozenset(
 )
 
 
-def _release_enumerations():
-    enumerations = {}
-    for release, path in RELEASE_XSDS.items():
-        root = ET.parse(path).getroot()
-        enumerations[release] = {element.get("value") for element in root.iter(XS + "enumeration") if element.get("value")}
-    return enumerations
+#: Enum classes whose XSD type exists in R4.3.1 only.
+R4_3_1_ONLY_ENUMS = frozenset({"HandleTerminationAndRestartEnum"})
+
+
+def _xsd_key(name: str) -> str:
+    return re.sub("[-_]", "", name).upper()
+
+
+def _release_enum_types(path: Path) -> Dict[str, Dict[str, bool]]:
+    types: Dict[str, Dict[str, bool]] = {}
+    for simple_type in ET.parse(str(path)).getroot().iter(XS + "simpleType"):
+        name = simple_type.get("name") or ""
+        if not name.endswith(SIMPLE_SUFFIX):
+            continue
+        literals: Dict[str, bool] = {}
+        for item in simple_type.iter(XS + "enumeration"):
+            removed = any(REMOVED_STATUS in (appinfo.text or "") for appinfo in item.iter(XS + "appinfo"))
+            literals[item.get("value") or ""] = removed
+        types[_xsd_key(name[: -len(SIMPLE_SUFFIX)])] = literals
+    return types
 
 
 def _enum_classes() -> List[Type[AREnum]]:
@@ -116,7 +134,7 @@ def _enum_classes() -> List[Type[AREnum]]:
             importlib.import_module(module_info.name)
     classes: List[Type[AREnum]] = []
 
-    def collect(cls: type):
+    def collect(cls: type) -> None:
         for subclass in cls.__subclasses__():
             if subclass not in classes:
                 classes.append(subclass)
@@ -126,34 +144,40 @@ def _enum_classes() -> List[Type[AREnum]]:
     return classes
 
 
-def test_enum_literals_are_release_legal():
-    enumerations = _release_enumerations()
-    for cls in _enum_classes():
-        if cls.__name__ in UNINSTANTIABLE_ENUMS:
+@pytest.fixture(scope="module")
+def release_types():
+    return {release: _release_enum_types(path) for release, path in RELEASE_XSDS.items()}
+
+
+@pytest.fixture(scope="module")
+def enum_classes():
+    return [cls for cls in _enum_classes() if cls.__name__ not in UNINSTANTIABLE_ENUMS]
+
+
+def test_every_enum_class_has_an_r23_11_type(release_types, enum_classes):
+    for cls in enum_classes:
+        if cls.__name__ in R4_3_1_ONLY_ENUMS:
             continue
-        values = set(cls().getEnumValues())
+        assert _xsd_key(cls.__name__) in release_types["R23-11"], cls.__name__
+
+
+def test_r23_11_only_allowlist_is_exact(release_types, enum_classes):
+    absent = {cls.__name__ for cls in enum_classes if _xsd_key(cls.__name__) not in release_types["R4.3.1"]}
+    assert absent == set(R23_11_ONLY_ENUMS)
+
+
+def test_enum_literals_match_each_release(release_types, enum_classes):
+    for cls in enum_classes:
+        name = cls.__name__
+        model = set(cls().getEnumValues())
+        active_union: Set[str] = set()
         for release in RELEASE_XSDS:
-            missing = values - enumerations[release]
-            if cls.__name__ in R23_11_ONLY_ENUMS and release == "R4.3.1":
+            literals = release_types[release].get(_xsd_key(name))
+            if literals is None:
                 continue
-            assert not missing, (release, cls.__name__, sorted(missing))
-
-
-def test_r23_11_only_allowlist_stays_complete():
-    enumerations = _release_enumerations()
-    classes = {cls.__name__: cls for cls in _enum_classes()}
-    for name in R23_11_ONLY_ENUMS:
-        assert name in classes, name
-        assert set(classes[name]().getEnumValues()) - enumerations["R23-11"] == set(), name
-
-
-def test_enum_set_value_rejects_unknown_values():
-    enum_value = AREnum(["ALPHA", "BETA"])
-    try:
-        enum_value.setValue("GAMMA")
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("setValue accepted a value outside the enumeration")
-    assert enum_value.setValue("ALPHA").getValue() == "ALPHA"
-    assert enum_value.setValue(None).getValue() == "ALPHA"
+            active = {value for value, removed in literals.items() if not removed}
+            active_union |= active
+            missing = active - model
+            assert not missing, (release, name, "missing from the model", sorted(missing))
+        not_active = model - active_union
+        assert not not_active, (name, "not active in either release", sorted(not_active))

@@ -290,36 +290,44 @@ class AREnum(ARLiteral):
     """
 
     # AREnum method parity checklist:
-    # [ ] __init__                     [x] impl  [ ] docstring  [x] test
-    # [ ] getEnumValues                [x] impl  [x] docstring  [ ] test
-    # [x] setValue                     [x] impl  [x] docstring  [x] test
-    # [x] setEnumValues                [x] impl  [x] docstring  [x] test
-    # [x] validateEnumValue            [x] impl  [x] docstring  [x] test
+    # Spec: AUTOSAR_00052.xsd (base for all `--SIMPLE` enumeration types; no Class/Enumeration table in the R4.3.1/R23-11 corpora)
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__     [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] value        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] value        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] getEnumValues [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] setEnumValues [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] validateEnumValue [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # (setValue is inherited from ARLiteral; it delegates to the validated value setter)
 
     def __init__(self, enum_values: Sequence[str]):
         super().__init__()
 
         self.enumValues: Sequence[str] = enum_values
 
-    def setValue(self, val: Optional[str]):
+    @property
+    def value(self) -> str:
+        """str: The enumeration value (empty string if unset)."""
+        return ARLiteral.value.fget(self)
+
+    @value.setter
+    def value(self, val: str):
         """
-        Sets the enumeration value if val is not None; rejects values that are
-        not part of the enumeration (empty strings are tolerated so empty XML
-        elements keep round-tripping as unset-like values).
+        Sets the enumeration value; rejects values that are not part of the enumeration.
+        ``setValue(None)`` keeps the previous value; an empty string is not a valid
+        enumeration value.
 
         Args:
             val: The value to set
 
-        Returns:
-            self for method chaining
-
         Raises:
             ValueError: If val is not one of the enumeration values
         """
-        if val is not None and val != "" and not self.validateEnumValue(val):
+        if not isinstance(val, str):
+            raise ValueError("Unsupported Type <%s>" % type(val))
+        if not self.validateEnumValue(val):
             raise ValueError("Invalid value <%s> for enumeration <%s>; expected one of %s" % (val, type(self).__name__, list(self.enumValues)))
-        super().setValue(val)
-        return self
+        ARLiteral.value.fset(self, val)
 
     def getEnumValues(self) -> Sequence[str]:
         """
@@ -2346,7 +2354,16 @@ class DiagnosticEventWindowTimeEnum(AREnum):
     # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.104, p.133
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # (no methods)
-    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1, R23-11
+
+    # This means that the window extends to this and the following cycle. Tags: atp.EnumerationLiteralIndex=0
+    EVENT_WINDOW_CURRENT_AND_FOLLOWING_CYCLE = "EVENT-WINDOW-CURRENT-AND-FOLLOWING-CYCLE"
+
+    # This means that the window is limited to the current cycle. Tags: atp.EnumerationLiteralIndex=1
+    EVENT_WINDOW_CURRENT_CYCLE = "EVENT-WINDOW-CURRENT-CYCLE"
+
+    # This means that the window extents without a border. Tags: atp.EnumerationLiteralIndex=2
+    EVENT_WINDOW_INFINITE = "EVENT-WINDOW-INFINITE"
 
     # This value specifies that the event window shall stay active for an infinite amount of time (e.g. open window until power off). Tags: atp.EnumerationLiteralIndex=3
     INFINITE_TIME_TO_RESPONSE = "INFINITE-TIME-TO-RESPONSE"
@@ -2357,6 +2374,9 @@ class DiagnosticEventWindowTimeEnum(AREnum):
     def __init__(self):
         super().__init__(
             [
+                DiagnosticEventWindowTimeEnum.EVENT_WINDOW_CURRENT_AND_FOLLOWING_CYCLE,
+                DiagnosticEventWindowTimeEnum.EVENT_WINDOW_CURRENT_CYCLE,
+                DiagnosticEventWindowTimeEnum.EVENT_WINDOW_INFINITE,
                 DiagnosticEventWindowTimeEnum.INFINITE_TIME_TO_RESPONSE,
                 DiagnosticEventWindowTimeEnum.POWER_WINDOW_TIME,
             ]
@@ -2458,13 +2478,16 @@ class DiagnosticMemoryEntryStorageTriggerEnum(AREnum):
     # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.168, p.183
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # (no methods)
-    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1, R23-11
 
     # Status information of UDS DTC status bit 3 Tags: atp.EnumerationLiteralIndex=0
     CONFIRMED = "CONFIRMED"
 
     # Threshold to allocate an event memory entry and to capture the Freeze Frame. Tags: atp.EnumerationLiteralIndex=1
     FDC_THRESHOLD = "FDC-THRESHOLD"
+
+    # Status information of UDS DTC status bit 2. Tags: atp.EnumerationLiteralIndex=2
+    PENDING = "PENDING"
 
     # Status information of UDS DTC status bit 0. Tags: atp.EnumerationLiteralIndex=3
     TEST_FAILED = "TEST-FAILED"
@@ -2474,6 +2497,7 @@ class DiagnosticMemoryEntryStorageTriggerEnum(AREnum):
             [
                 DiagnosticMemoryEntryStorageTriggerEnum.CONFIRMED,
                 DiagnosticMemoryEntryStorageTriggerEnum.FDC_THRESHOLD,
+                DiagnosticMemoryEntryStorageTriggerEnum.PENDING,
                 DiagnosticMemoryEntryStorageTriggerEnum.TEST_FAILED,
             ]
         )
@@ -2548,7 +2572,7 @@ class DiagnosticOperationCycleTypeEnum(AREnum):
     # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.197, p.201
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # (no methods)
-    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1, R23-11
 
     # Ignition ON / OFF cycle Tags: atp.EnumerationLiteralIndex=0
     IGNITION = "IGNITION"
@@ -2559,6 +2583,12 @@ class DiagnosticOperationCycleTypeEnum(AREnum):
     # further operation cycle Tags: atp.EnumerationLiteralIndex=2
     OTHER = "OTHER"
 
+    # Power ON / OFF cycle Tags: atp.EnumerationLiteralIndex=3
+    POWER = "POWER"
+
+    # Time based operation cycle Tags: atp.EnumerationLiteralIndex=4
+    TIME = "TIME"
+
     # OBD Warm up cycle Tags: atp.EnumerationLiteralIndex=5
     WARMUP = "WARMUP"
 
@@ -2568,6 +2598,8 @@ class DiagnosticOperationCycleTypeEnum(AREnum):
                 DiagnosticOperationCycleTypeEnum.IGNITION,
                 DiagnosticOperationCycleTypeEnum.OBD_DRIVING_CYCLE,
                 DiagnosticOperationCycleTypeEnum.OTHER,
+                DiagnosticOperationCycleTypeEnum.POWER,
+                DiagnosticOperationCycleTypeEnum.TIME,
                 DiagnosticOperationCycleTypeEnum.WARMUP,
             ]
         )
@@ -3015,20 +3047,12 @@ class SeverityEnum(AREnum):
     # The severity level warning.
     WARNING = "WARNING"
 
-    # The content shall not be shown.
-    NO_SHOW_CONTENT = "NO-SHOW-CONTENT"
-
-    # The content shall be shown.
-    SHOW_CONTENT = "SHOW-CONTENT"
-
     def __init__(self):
         super().__init__(
             [
                 SeverityEnum.ERROR,
                 SeverityEnum.INFO,
                 SeverityEnum.WARNING,
-                SeverityEnum.NO_SHOW_CONTENT,
-                SeverityEnum.SHOW_CONTENT,
             ]
         )
 
@@ -3053,20 +3077,12 @@ class DataExchangePointKind(AREnum):
     # The DataExchangePoint represents the view of a producer.
     PRODUCER = "PRODUCER"
 
-    # The content is always applicable.
-    ALWAYS = "ALWAYS"
-
-    # Masked new differs masked old.
-    MASKED_NEW_DIFFERS_MASKED_OLD = "MASKED-NEW-DIFFERS-MASKED-OLD"
-
     def __init__(self):
         super().__init__(
             [
                 DataExchangePointKind.AGREED,
                 DataExchangePointKind.CONSUMER,
                 DataExchangePointKind.PRODUCER,
-                DataExchangePointKind.ALWAYS,
-                DataExchangePointKind.MASKED_NEW_DIFFERS_MASKED_OLD,
             ]
         )
 
@@ -3091,20 +3107,12 @@ class DefaultValueApplicationStrategyEnum(AREnum):
     # No default value shall be applied.
     NO_DEFAULT = "NO-DEFAULT"
 
-    # The default value shall be applied at build time.
-    BUILD = "BUILD"
-
-    # The default value shall be applied at code generation time.
-    CODEGENERATION = "CODEGENERATION"
-
     def __init__(self):
         super().__init__(
             [
                 DefaultValueApplicationStrategyEnum.DEFAULT_IF_REVISION_UPDATE,
                 DefaultValueApplicationStrategyEnum.DEFAULT_IF_UNDEFINED,
                 DefaultValueApplicationStrategyEnum.NO_DEFAULT,
-                DefaultValueApplicationStrategyEnum.BUILD,
-                DefaultValueApplicationStrategyEnum.CODEGENERATION,
             ]
         )
 
@@ -3377,6 +3385,36 @@ class GlobalTimePortRoleEnum(AREnum):
                 GlobalTimePortRoleEnum.DYNAMIC,
                 GlobalTimePortRoleEnum.TIME_MASTER,
                 GlobalTimePortRoleEnum.TIME_SLAVE,
+            ]
+        )
+
+
+class HandleTerminationAndRestartEnum(AREnum):
+    """
+    Controls whether an AtomicSwComponentType supports stopping and restarting.
+
+    # HandleTerminationAndRestartEnum method parity checklist:
+    # Spec: AUTOSAR_TPS_SoftwareComponentTemplate.pdf, Table 7.3, p.536 (R4.3.1)
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # (no methods; serialized as an enumeration literal on the consuming attribute handleTerminationAndRestart)
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1
+    """
+
+    # Supports termination. Tags: atp.EnumerationLiteralIndex=0
+    CAN_BE_TERMINATED = "CAN-BE-TERMINATED"
+
+    # Supports termination and restarting. Tags: atp.EnumerationLiteralIndex=1
+    CAN_BE_TERMINATED_AND_RESTARTED = "CAN-BE-TERMINATED-AND-RESTARTED"
+
+    # Stop and restart is not supported at all. Tags: atp.EnumerationLiteralIndex=2
+    NO_SUPPORT = "NO-SUPPORT"
+
+    def __init__(self):
+        super().__init__(
+            [
+                HandleTerminationAndRestartEnum.CAN_BE_TERMINATED,
+                HandleTerminationAndRestartEnum.CAN_BE_TERMINATED_AND_RESTARTED,
+                HandleTerminationAndRestartEnum.NO_SUPPORT,
             ]
         )
 

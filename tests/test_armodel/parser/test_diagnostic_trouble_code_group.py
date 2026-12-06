@@ -54,10 +54,10 @@ class TestReadDiagnosticTroubleCodeGroup:
         assert refs[1].getValue() == "/DiagnosticTroubleCodes/TroubleCode2"
 
     def test_read_sets_group_number(self, parser):
-        """Test that the nested POSITIVE-INTEGER-VALUE-VARIATION-POINT under GROUP-NUMBER is read into groupNumber."""
+        """Test that the GROUP-NUMBER text is read into groupNumber."""
         group = self._read(
             parser,
-            "<SHORT-NAME>TroubleCodeGroup1</SHORT-NAME>" "<GROUP-NUMBER><POSITIVE-INTEGER-VALUE-VARIATION-POINT>3</POSITIVE-INTEGER-VALUE-VARIATION-POINT></GROUP-NUMBER>",
+            "<SHORT-NAME>TroubleCodeGroup1</SHORT-NAME>" "<GROUP-NUMBER>3</GROUP-NUMBER>",
         )
         group_number = group.getGroupNumber()
         assert group_number is not None

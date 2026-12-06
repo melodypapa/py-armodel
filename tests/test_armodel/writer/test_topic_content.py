@@ -7,6 +7,7 @@ from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LPar
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
 
 
 class TestTopicContent:
@@ -31,12 +32,12 @@ class TestTopicContent:
         element = root.find("TOPIC-CONTENT")
 
         assert element is not None
-        assert element.find("DOCUMENTATION-BLOCK/P/L-1").text == "cell text"
-        assert element.find("DOCUMENTATION-BLOCK/P/L-1").attrib["L"] == "EN"
+        assert element.find("P/L-1").text == "cell text"
+        assert element.find("P/L-1").attrib["L"] == "EN"
         assert element.find("TABLE").attrib["FRAME"] == "TOP"
         assert element.find("TABLE/TGROUP") is not None
         assert element.find("TRACEABLE-TABLE/SHORT-NAME").text == "tt"
-        assert [child.tag for child in element] == ["DOCUMENTATION-BLOCK", "TABLE", "TRACEABLE-TABLE"]
+        assert [child.tag for child in element] == ["P", "TABLE", "TRACEABLE-TABLE"]
 
     def test_write_topic_content_without_optional_content(self):
         root = ET.Element("ROOT")
@@ -45,9 +46,31 @@ class TestTopicContent:
         element = root.find("TOPIC-CONTENT")
 
         assert element is not None
-        assert element.find("DOCUMENTATION-BLOCK") is None
+        assert element.find("P") is None
         assert element.find("TABLE") is None
         assert element.find("TRACEABLE-TABLE") is None
+
+    def test_r4_3_1_override_drops_traceable_table(self):
+        topic_content = TopicContent()
+        block = DocumentationBlock()
+        paragraph = MultiLanguageParagraph()
+        l1 = LParagraph()
+        l1.setL("EN")
+        l1.setValue("cell text")
+        paragraph.addL1(l1)
+        block.addP(paragraph)
+        topic_content.setBlockLevelContent(block)
+        table = Table()
+        table.setFrame(FrameEnum().setValue(FrameEnum.TOP))
+        table.addTgroup(Tgroup().setCols(Integer().setValue(2)).setTbody(Tbody().addRow(Row())))
+        topic_content.setTable(table)
+        topic_content.createTraceableTable("tt")
+        root = ET.Element("ROOT")
+
+        ARXMLWriterR4_3_1().writeTopicContent(root, topic_content)
+
+        element = root.find("TOPIC-CONTENT")
+        assert [child.tag for child in element] == ["P", "TABLE"]
 
     def test_write_then_read_roundtrip(self):
         topic_content = TopicContent()

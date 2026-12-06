@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
-from armodel.models.M2.MSR.Documentation.Chapters import Chapter, ChapterModel
+from armodel.models.M2.MSR.Documentation.Chapters import Chapter, ChapterContent, ChapterModel
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
 
@@ -18,7 +18,7 @@ def _parent():
 def _build_full_chapter() -> Chapter:
     chapter = Chapter(_parent(), "ChapterA")
     chapter.setHelpEntry(String().setValue("chapter.help.entry"))
-    chapter.setChapterModel(ChapterModel())
+    chapter.setChapterModel(ChapterModel().setChapterContent(ChapterContent()))
     chapter.setVariationPoint(VariationPoint())
     return chapter
 
@@ -44,16 +44,16 @@ class TestChapterWriter:
         assert written.get("HELP-ENTRY") == "chapter.help.entry"
 
     def test_write_payload_element_order(self):
-        """XSD group CHAPTER (00052 L16355) is <choice: CHAPTER-MODEL> then VARIATION-POINT (sequenceOffset=10000);
-        VARIATION-POINT must therefore be emitted after CHAPTER-MODEL, not at the Identifiable level."""
+        """XSD group CHAPTER (00052 L16355) inlines the CHAPTER-MODEL group then VARIATION-POINT (sequenceOffset=10000);
+        VARIATION-POINT must therefore be emitted after the inlined chapter model, not at the Identifiable level."""
         element = ET.Element("CHAPTER")
         ARXMLWriter().writeChapter(element, _build_full_chapter(), "CHAPTER")
 
         written = element.find("CHAPTER")
-        assert [child.tag for child in written] == ["SHORT-NAME", "CHAPTER-MODEL", "VARIATION-POINT"]
+        assert [child.tag for child in written] == ["SHORT-NAME", "CHAPTER-CONTENT", "VARIATION-POINT"]
 
     def test_write_empty_chapter(self):
-        """An empty Chapter still writes the wrapper with only SHORT-NAME — no CHAPTER-MODEL, no VARIATION-POINT."""
+        """An empty Chapter still writes the wrapper with only SHORT-NAME — no chapter model payload, no VARIATION-POINT."""
         element = ET.Element("CHAPTER")
         ARXMLWriter().writeChapter(element, Chapter(_parent(), "BareChapter"), "CHAPTER")
 

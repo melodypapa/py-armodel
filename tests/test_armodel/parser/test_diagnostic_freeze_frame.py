@@ -42,8 +42,8 @@ class TestReadDiagnosticFreezeFrame:
         assert freeze_frame.getCustomTrigger().getValue() == "custom trigger description"
 
     def test_read_sets_record_number(self, parser):
-        """Test that RECORD-NUMBER is read through the POSITIVE-INTEGER-VALUE-VARIATION-POINT wrapper into recordNumber."""
-        freeze_frame = self._read(parser, "<RECORD-NUMBER><POSITIVE-INTEGER-VALUE-VARIATION-POINT>40</POSITIVE-INTEGER-VALUE-VARIATION-POINT></RECORD-NUMBER>")
+        """Test that RECORD-NUMBER text is read into recordNumber."""
+        freeze_frame = self._read(parser, "<RECORD-NUMBER>40</RECORD-NUMBER>")
         assert freeze_frame.getRecordNumber() is not None
         assert freeze_frame.getRecordNumber().value == 40
 

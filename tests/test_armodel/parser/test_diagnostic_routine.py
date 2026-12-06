@@ -32,8 +32,8 @@ class TestReadDiagnosticRoutine:
         assert routine.getShortName() == "Routine1"
 
     def test_read_id_variation_point(self, parser):
-        """Test that the ID/POSITIVE-INTEGER-VALUE-VARIATION-POINT is read into id."""
-        routine = self._read(parser, "<ID><POSITIVE-INTEGER-VALUE-VARIATION-POINT>5</POSITIVE-INTEGER-VALUE-VARIATION-POINT></ID>")
+        """Test that the ID text is read into id."""
+        routine = self._read(parser, "<ID>5</ID>")
         assert routine.getId() is not None
         assert routine.getId().getValue() == 5
 

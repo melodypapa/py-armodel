@@ -10,8 +10,6 @@ class TestSeverityEnum:
         assert SeverityEnum.ERROR == "ERROR"
         assert SeverityEnum.INFO == "INFO"
         assert SeverityEnum.WARNING == "WARNING"
-        assert SeverityEnum.NO_SHOW_CONTENT == "NO-SHOW-CONTENT"
-        assert SeverityEnum.SHOW_CONTENT == "SHOW-CONTENT"
 
     def test_instantiability(self):
         obj = SeverityEnum()

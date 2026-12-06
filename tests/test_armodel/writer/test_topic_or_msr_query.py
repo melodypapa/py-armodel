@@ -32,44 +32,35 @@ def _full_query() -> TopicOrMsrQuery:
 def _reparse(element: ET.Element) -> ChapterModel:
     element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
     parsed = ET.fromstring(ET.tostring(element, encoding="unicode"))
-    return ARXMLParser().readChapterModel(parsed[0], _parent())
+    return ARXMLParser().readChapterModel(parsed, _parent())
 
 
 class TestTopicOrMsrQueryWriter:
     def test_write_emits_topics_and_msr_query_in_place(self):
         """TopicOrMsrQuery owns no wrapper element: XSD complexType TOPIC-OR-MSR-QUERY is an inline
-        choice, so writeChapterModel splices TOPIC-1 / MSR-QUERY-TOPIC-1 into the CHAPTER-MODEL element."""
+        choice, so writeChapterModel splices TOPIC-1 / MSR-QUERY-TOPIC-1 into the owning element."""
         element = ET.Element("CHAPTER")
         ARXMLWriter().writeChapterModel(element, ChapterModel().setTopic1(_full_query()))
 
-        written = element.find("CHAPTER-MODEL")
-        assert [child.tag for child in written] == ["TOPIC-1", "TOPIC-1", "MSR-QUERY-TOPIC-1"]
-        assert [t.find("SHORT-NAME").text for t in written.findall("TOPIC-1")] == ["TopicA", "TopicB"]
+        assert [child.tag for child in element] == ["TOPIC-1", "TOPIC-1", "MSR-QUERY-TOPIC-1"]
+        assert [t.find("SHORT-NAME").text for t in element.findall("TOPIC-1")] == ["TopicA", "TopicB"]
 
     def test_write_empty_topic_or_msr_query(self):
-        """An empty TopicOrMsrQuery contributes no payload children to CHAPTER-MODEL."""
+        """An empty TopicOrMsrQuery contributes no payload children."""
         element = ET.Element("CHAPTER")
         ARXMLWriter().writeChapterModel(element, ChapterModel().setTopic1(TopicOrMsrQuery()))
 
-        written = element.find("CHAPTER-MODEL")
-        assert list(written) == []
+        assert list(element) == []
 
-    def test_topic_or_msr_query_does_not_write_arobject_onto_shared_wrapper(self):
-        """TopicOrMsrQuery's inherited ARObject level is deliberately NOT written onto the shared
-        CHAPTER-MODEL element.
-
-        <CHAPTER-MODEL> is a repo-invented synthetic wrapper (there is no <xsd:element
-        name="CHAPTER-MODEL"> in 00052; the schema inlines <xsd:group ref="AR:CHAPTER-MODEL"> into
-        the owning element, whose attributeGroup already carries AR-OBJECT). ChapterModel,
-        TopicOrMsrQuery and ChapterOrMsrQuery therefore share ONE element, and writing ARObject
-        attributes from more than one of them silently discards the others (last writer wins).
-        """
+    def test_topic_or_msr_query_does_not_write_arobject(self):
+        """TopicOrMsrQuery's inherited ARObject level is deliberately NOT written: there is no
+        CHAPTER-MODEL element in either release, so the owning CHAPTER element's AR-OBJECT
+        attributes must not be overwritten by an inlined group."""
         element = ET.Element("CHAPTER")
         ARXMLWriter().writeChapterModel(element, ChapterModel().setTopic1(_full_query()))
 
-        written = element.find("CHAPTER-MODEL")
-        assert written.get("T") is None
-        assert written.get("S") is None
+        assert element.get("T") is None
+        assert element.get("S") is None
 
     def test_topic_or_msr_query_write_read_roundtrip(self):
         element = ET.Element("CHAPTER")

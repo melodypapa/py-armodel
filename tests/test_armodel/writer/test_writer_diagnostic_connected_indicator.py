@@ -2,8 +2,8 @@
 Tests for writing the DIAGNOSTIC-CONNECTED-INDICATOR element —
 DiagnosticConnectedIndicator, Table 4.152 (p.167, R23-11).
 
-DiagnosticConnectedIndicator (confirmed queue row Base = ARObject) is a nested
-container aggregated by DiagnosticEvent.connectedIndicator; the writer emits one
+DiagnosticConnectedIndicator (Base ARObject, Identifiable, MultilanguageReferrable,
+Referrable) is a nested container aggregated by DiagnosticEvent.connectedIndicator; the writer emits one
 DIAGNOSTIC-CONNECTED-INDICATOR item element per aggregation entry via the named
 reusable helper writeDiagnosticConnectedIndicator. The children follow the XSD
 group sequence (AUTOSAR_00052.xsd l.33483): BEHAVIOR,
@@ -20,14 +20,14 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import DiagnosticConnectedIndicator
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import DiagnosticConnectedIndicator
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DiagnosticConnectedIndicatorBehaviorEnum, PositiveInteger, RefType
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
 
 NS = "http://autosar.org/schema/r4.0"
 
-XSD_CHILD_ORDER = ["BEHAVIOR", "HEALING-CYCLE-COUNTER-THRESHOLD", "HEALING-CYCLE-REF", "INDICATOR-FAILURE-CYCLE-COUNTER-THRESHOLD", "INDICATOR-REF"]
+XSD_CHILD_ORDER = ["SHORT-NAME", "BEHAVIOR", "HEALING-CYCLE-COUNTER-THRESHOLD", "HEALING-CYCLE-REF", "INDICATOR-FAILURE-CYCLE-COUNTER-THRESHOLD", "INDICATOR-REF"]
 
 
 @pytest.fixture(autouse=True)
@@ -40,7 +40,7 @@ def reset_autosar():
 
 
 def _make_connected_indicator() -> DiagnosticConnectedIndicator:
-    connected_indicator = DiagnosticConnectedIndicator()
+    connected_indicator = DiagnosticConnectedIndicator(AUTOSAR.getInstance(), "Indicator1")
     connected_indicator.setBehavior(DiagnosticConnectedIndicatorBehaviorEnum().setValue(DiagnosticConnectedIndicatorBehaviorEnum.BLINK_MODE))
     connected_indicator.setHealingCycleCounterThreshold(PositiveInteger().setValue("3"))
     healing_cycle_ref = RefType().setValue("/Dem/DiagnosticOperationCycle")
@@ -64,8 +64,9 @@ class TestWriteDiagnosticConnectedIndicator:
         child = parent.find("DIAGNOSTIC-CONNECTED-INDICATOR")
         assert child is not None
         assert [c.tag for c in child] == XSD_CHILD_ORDER
+        assert child.find("SHORT-NAME").text == "Indicator1"
         assert child.find("BEHAVIOR").text == "BLINK-MODE"
-        assert child.find("HEALING-CYCLE-COUNTER-THRESHOLD/POSITIVE-INTEGER-VALUE-VARIATION-POINT").text == "3"
+        assert child.find("HEALING-CYCLE-COUNTER-THRESHOLD").text == "3"
         assert child.find("HEALING-CYCLE-REF").text == "/Dem/DiagnosticOperationCycle"
         assert child.find("HEALING-CYCLE-REF").attrib["DEST"] == "DIAGNOSTIC-OPERATION-CYCLE"
         assert child.find("INDICATOR-FAILURE-CYCLE-COUNTER-THRESHOLD").text == "2"
@@ -73,13 +74,13 @@ class TestWriteDiagnosticConnectedIndicator:
         assert child.find("INDICATOR-REF").attrib["DEST"] == "DIAGNOSTIC-INDICATOR"
 
     def test_write_unset_fields_emit_no_children(self):
-        """Test that unset fields emit the empty DIAGNOSTIC-CONNECTED-INDICATOR wrapper only."""
+        """Test that unset fields emit the required SHORT-NAME only."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticConnectedIndicator(parent, DiagnosticConnectedIndicator())
+        ARXMLWriter().writeDiagnosticConnectedIndicator(parent, DiagnosticConnectedIndicator(AUTOSAR.getInstance(), "Indicator1"))
 
         child = parent.find("DIAGNOSTIC-CONNECTED-INDICATOR")
         assert child is not None
-        assert [c.tag for c in child] == []
+        assert [c.tag for c in child] == ["SHORT-NAME"]
 
     def test_round_trip_preserves_field_values(self):
         """Test the write → serialize → re-parse → read-back cycle preserving the field values."""
@@ -87,10 +88,11 @@ class TestWriteDiagnosticConnectedIndicator:
         ARXMLWriter().writeDiagnosticConnectedIndicator(parent, _make_connected_indicator())
         xml_text = ET.tostring(parent, encoding="unicode")
 
-        reloaded = DiagnosticConnectedIndicator()
+        reloaded = DiagnosticConnectedIndicator(AUTOSAR.getInstance(), "Indicator1")
         element = ET.fromstring(xml_text).find("{%s}DIAGNOSTIC-CONNECTED-INDICATOR" % NS)
         ARXMLParser().readDiagnosticConnectedIndicator(element, reloaded)
 
+        assert reloaded.getShortName() == "Indicator1"
         assert reloaded.getBehavior() is not None
         assert isinstance(reloaded.getBehavior(), DiagnosticConnectedIndicatorBehaviorEnum)
         assert reloaded.getBehavior().getValue() == DiagnosticConnectedIndicatorBehaviorEnum.BLINK_MODE

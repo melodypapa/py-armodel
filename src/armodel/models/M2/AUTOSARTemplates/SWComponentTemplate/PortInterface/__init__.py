@@ -424,17 +424,20 @@ class ServerArgumentImplPolicyEnum(AREnum):
     # ServerArgumentImplPolicyEnum method parity checklist:
     # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.10, p.105 (R23-11)
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1, R23-11
     # (no methods) — serialized as an attribute value on the consuming class
 
     # The argument type of the RunnableEntity is derived from the AutosarDataType of the Argument Prototype. Tags: atp.EnumerationLiteralIndex=0
     USE_ARGUMENT_TYPE = "USE-ARGUMENT-TYPE"
 
+    # The argument type of the RunnableEntity is derived from the AutosarDataType of the elements of the array that corresponds to the ArgumentPrototype. This represents the base type of the array in C. Tags: atp.EnumerationLiteralIndex=1
+    USE_ARRAY_BASE_TYPE = "USE-ARRAY-BASE-TYPE"
+
     # The argument type of the RunnableEntity is void. Tags: atp.EnumerationLiteralIndex=2
     USE_VOID = "USE-VOID"
 
     def __init__(self):
-        super().__init__((ServerArgumentImplPolicyEnum.USE_ARGUMENT_TYPE, ServerArgumentImplPolicyEnum.USE_VOID))
+        super().__init__((ServerArgumentImplPolicyEnum.USE_ARGUMENT_TYPE, ServerArgumentImplPolicyEnum.USE_ARRAY_BASE_TYPE, ServerArgumentImplPolicyEnum.USE_VOID))
 
 
 class ArgumentDataPrototype(AutosarDataPrototype, VariationPointCapable):

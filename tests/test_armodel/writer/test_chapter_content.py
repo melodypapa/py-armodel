@@ -35,7 +35,7 @@ class TestChapterContentWriter:
         written = element.find("CHAPTER-CONTENT")
         assert written is not None
         assert written.find("MSR-QUERY-P-1/MSR-QUERY-PROPS/MSR-QUERY-NAME").text == "chapter-query"
-        assert written.find("TOPIC-CONTENT/DOCUMENTATION-BLOCK/P/L-1").text == "chapter content"
+        assert written.find("TOPIC-CONTENT/P/L-1").text == "chapter content"
 
     def test_write_payload_element_order(self):
         """XSD group CHAPTER-CONTENT order: the TOPIC-CONTENT-OR-MSR-QUERY payload alternatives come first (MSR-QUERY-P-1 before TOPIC-CONTENT)."""

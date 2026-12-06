@@ -247,10 +247,8 @@ class AbstractARXMLWriter(ABC):
             child_element.text = value.getText()
         return element
 
-    def setChildElementOptionalEnumValue(self, element: ET.Element, key: str, value: Optional[ARLiteral]):
-        if value is not None:
-            child_element = ET.SubElement(element, key)
-            child_element.text = value.getValue()
+    def setChildElementOptionalEnumValue(self, element: ET.Element, key: str, value: Optional[ARLiteral]) -> ET.Element:
+        return self.setChildElementOptionalLiteral(element, key, value)
 
     def setChildElementOptionalUriString(self, element: ET.Element, key: str, value: Optional[UriString]):
         if value is not None:

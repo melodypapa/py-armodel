@@ -22,7 +22,7 @@ class TestReadTDEventFrameEthernet:
             "<SHORT-NAME>Eth1</SHORT-NAME>"
             "<ECU-INSTANCE-REF DEST='ECU-INSTANCE'>/AUTOSAR/Ecu1</ECU-INSTANCE-REF>"
             "<STATIC-SOCKET-CONNECTION-REF DEST='STATIC-SOCKET-CONNECTION'>/AUTOSAR/Socket</STATIC-SOCKET-CONNECTION-REF>"
-            "<TD-EVENT-TYPE>frameEthernetQueuedForTransmission</TD-EVENT-TYPE>"
+            "<TD-EVENT-TYPE>FRAME-ETHERNET-QUEUED-FOR-TRANSMISSION</TD-EVENT-TYPE>"
             "<TD-HEADER-ID-FILTERS>"
             "<TD-HEADER-ID-RANGE><MIN-HEADER-ID>5</MIN-HEADER-ID><MAX-HEADER-ID>10</MAX-HEADER-ID></TD-HEADER-ID-RANGE>"
             "</TD-HEADER-ID-FILTERS>"
@@ -36,7 +36,7 @@ class TestReadTDEventFrameEthernet:
         assert event.getEcuInstanceRef().getValue() == "/AUTOSAR/Ecu1"
         assert event.getStaticSocketConnectionRef().getValue() == "/AUTOSAR/Socket"
         assert event.getStaticSocketConnectionRef().getDest() == "STATIC-SOCKET-CONNECTION"
-        assert event.getTdEventType().value == "frameEthernetQueuedForTransmission"
+        assert event.getTdEventType().value == "FRAME-ETHERNET-QUEUED-FOR-TRANSMISSION"
         assert len(event.getTdHeaderIdFilter()) == 1
         assert event.getTdHeaderIdFilter()[0].getMinHeaderId().getValue() == 5
         assert event.getTdHeaderIdFilter()[0].getMaxHeaderId().getValue() == 10

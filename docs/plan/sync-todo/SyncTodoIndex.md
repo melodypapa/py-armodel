@@ -267,7 +267,7 @@ Status: **29/29** completed
 | `HardwareTestNeeds`                     | [x] Done | 5c4c0963af |
 | `SupervisedEntityCheckpointNeeds`       | [x] Done | 67640c8035 |
 | `SyncTimeBaseMgrUserNeeds`              | [x] Done | 609f148a93 |
-| `BswMgrNeeds`                           | [x] Done | 73f290c310 |
+| `BswMgrNeeds`                           | [x] Done | 628464ed64 |
 | `CryptoKeyManagementNeeds`              | [x] Done | dc49a71665 |
 | `CryptoServiceJobNeeds`                 | [x] Done | 2ec474677a |
 | `DiagnosticControlNeeds`                | [x] Done | d0a1134e3b |

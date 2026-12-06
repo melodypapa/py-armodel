@@ -851,13 +851,15 @@ class Test_SOMEIPMessageTypeEnum:
         assert SOMEIPMessageTypeEnum.__init__.__doc__ is None
 
     def test_literal_values_and_indexes(self):
-        # spec literals per Table 7.13 (notification idx1, request idx2, requestNoReturn idx3, response idx4, displayed order); xml values per XSD SIMPLE type
+        # spec literals per Table 7.13 (error idx0, notification idx1, request idx2, requestNoReturn idx3, response idx4, displayed order); xml values per XSD SIMPLE type
+        assert SOMEIPMessageTypeEnum.ERROR == "ERROR"
         assert SOMEIPMessageTypeEnum.NOTIFICATION == "NOTIFICATION"
         assert SOMEIPMessageTypeEnum.REQUEST == "REQUEST"
         assert SOMEIPMessageTypeEnum.REQUEST_NO_RETURN == "REQUEST-NO-RETURN"
         assert SOMEIPMessageTypeEnum.RESPONSE == "RESPONSE"
         e = SOMEIPMessageTypeEnum()
-        assert e.getEnumValues() == ["NOTIFICATION", "REQUEST", "REQUEST-NO-RETURN", "RESPONSE"]
+        assert e.getEnumValues() == ["ERROR", "NOTIFICATION", "REQUEST", "REQUEST-NO-RETURN", "RESPONSE"]
+        assert e.validateEnumValue("ERROR") is True
         assert e.validateEnumValue("NOTIFICATION") is True
         assert e.validateEnumValue("REQUEST") is True
         assert e.validateEnumValue("REQUEST-NO-RETURN") is True

@@ -1,8 +1,14 @@
 """Tests for the version-specific writer override generator."""
 
+from pathlib import Path
+
 import pytest
 
 from scripts import generate_version_writer_overrides as generator
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+R23_11_XSD = REPO_ROOT / "autosar/R23-11/xsd/AUTOSAR_00052.xsd"
+R4_3_1_XSD = REPO_ROOT / "autosar/R4.3.1/xsd/AUTOSAR_00044.xsd"
 
 
 def _groups():
@@ -28,6 +34,39 @@ def test_drop_lists_equal_the_xsd_difference():
             emitted = generator._ast_tags(function, class_name, container, creation_statement)
             expected = sorted(emitted - set(groups[release][group]))
             assert drops == expected, (release, class_name, drops, expected)
+
+
+def test_group_definitions_follow_choice_and_group_references():
+    r23_11 = generator.load_group_definitions(R23_11_XSD)
+    r4_3_1 = generator.load_group_definitions(R4_3_1_XSD)
+    assert "COMPU-CONST" in r23_11["COMPU-SCALE"]
+    assert "COMPU-RATIONAL-COEFFS" in r23_11["COMPU-SCALE"]
+    assert "COMPU-CONST" in r4_3_1["COMPU-SCALE"]
+    assert "SDX-REF" in r23_11["SDG"]
+    assert "SDXF" in r23_11["SDG"]
+
+
+def test_group_definitions_drop_removed_members():
+    r23_11 = generator.load_group_definitions(R23_11_XSD)
+    r4_3_1 = generator.load_group_definitions(R4_3_1_XSD)
+    assert "UDS-DTC-NUMBER" not in r23_11["DIAGNOSTIC-EVENT-NEEDS"]
+    assert "UDS-DTC-NUMBER" in r4_3_1["DIAGNOSTIC-EVENT-NEEDS"]
+    assert "TRACEABLE-TABLE" in r23_11["TOPIC-CONTENT"]
+    assert "TRACEABLE-TABLE" not in r4_3_1["TOPIC-CONTENT"]
+
+
+def test_group_definitions_follow_element_references(tmp_path):
+    xsd = tmp_path / "mini.xsd"
+    xsd.write_text(
+        '<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">'
+        '<xs:element name="GLOBAL-MEMBER" type="xs:string"/>'
+        '<xs:group name="PARENT"><xs:sequence>'
+        '<xs:element name="OWN-MEMBER" type="xs:string"/>'
+        '<xs:element ref="GLOBAL-MEMBER"/>'
+        "</xs:sequence></xs:group></xs:schema>",
+        encoding="utf-8",
+    )
+    assert generator.load_group_definitions(xsd)["PARENT"] == ["OWN-MEMBER", "GLOBAL-MEMBER"]
 
 
 @pytest.mark.parametrize("release", ["R4.3.1", "R23-11"])

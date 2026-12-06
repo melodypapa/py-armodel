@@ -1297,7 +1297,7 @@ class TestWriteCompuScaleWriter:
         writer.writeCompuScale(parent, "COMPU-SCALE", scale)
 
         child = parent[0]
-        assert child.find("A2L-DISPLAY-TEXT").text == "display"
+        assert child.find("A-2-L-DISPLAY-TEXT").text == "display"
         assert child.find("COMPU-INVERSE-VALUE/VT").text == "inverse"
 
 

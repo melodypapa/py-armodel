@@ -81,7 +81,7 @@ class TestWriteDiagnosticTroubleCodeGroup:
         ref2 = conditionals[1].find("DIAGNOSTIC-TROUBLE-CODE-REF")
         assert ref2 is not None
         assert ref2.text == "/DiagnosticTroubleCodes/TroubleCode2"
-        group_number_element = child.find("GROUP-NUMBER/POSITIVE-INTEGER-VALUE-VARIATION-POINT")
+        group_number_element = child.find("GROUP-NUMBER")
         assert group_number_element is not None
         assert group_number_element.text == "3"
 
@@ -126,14 +126,10 @@ class TestWriteDiagnosticTroubleCodeGroup:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter(options={"validate": False}).save(
-                file_path, document
-            )  # known writer defect: writer nests attribute value in POSITIVE-INTEGER-VALUE-VARIATION-POINT child element the schema does not allow (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLWriter().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
-            ARXMLParser(options={"validate": False}).load(
-                file_path, document_2
-            )  # known writer defect: writer nests attribute value in POSITIVE-INTEGER-VALUE-VARIATION-POINT child element the schema does not allow (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLParser().load(file_path, document_2)
             package_2 = document_2.getARPackages()[0]
             group_2 = package_2.getReferrableElement("TroubleCodeGroup1", DiagnosticTroubleCodeGroup)
             assert group_2 is not None

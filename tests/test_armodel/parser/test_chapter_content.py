@@ -9,11 +9,7 @@ class TestChapterContentParser:
     def test_read_topic_content_payload(self):
         """A TOPIC-CONTENT payload (inlined TOPIC-CONTENT-OR-MSR-QUERY group alternative) populates topicContent with the manual content."""
         parser = ARXMLParser()
-        element = ET.fromstring(
-            '<CHAPTER-CONTENT xmlns="http://autosar.org/schema/r4.0">'
-            '<TOPIC-CONTENT><DOCUMENTATION-BLOCK><P><L-1 L="EN">chapter content</L-1></P></DOCUMENTATION-BLOCK></TOPIC-CONTENT>'
-            "</CHAPTER-CONTENT>"
-        )
+        element = ET.fromstring('<CHAPTER-CONTENT xmlns="http://autosar.org/schema/r4.0">' '<TOPIC-CONTENT><P><L-1 L="EN">chapter content</L-1></P></TOPIC-CONTENT>' "</CHAPTER-CONTENT>")
 
         result = parser.readChapterContent(element, None)
 

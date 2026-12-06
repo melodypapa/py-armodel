@@ -2,7 +2,7 @@ import logging
 import re
 import xml.etree.ElementTree as ET
 from abc import ABC
-from typing import List, Optional
+from typing import List, Optional, Type, TypeVar
 
 from colorama import Fore
 
@@ -45,6 +45,8 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     VerbatimString,
 )
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import AxisIndexType
+
+_EnumT = TypeVar("_EnumT", bound=ARLiteral)
 
 
 class AbstractARXMLParser(ABC):
@@ -198,6 +200,19 @@ class AbstractARXMLParser(ABC):
             else:
                 literal.setValue(child_element.text)
         return literal
+
+    def getChildElementOptionalEnumValue(self, element: ET.Element, key: str, enum_cls: Type[_EnumT]) -> Optional[_EnumT]:
+        literal = self.getChildElementOptionalLiteral(element, key)
+        if literal is None:
+            return None
+        enum_value = enum_cls()
+        try:
+            enum_value.setValue(literal.getText())
+        except ValueError:
+            self.notImplemented("Unsupported %s <%s>" % (key, literal.getText()))
+            return None
+        enum_value.timestamp = literal.timestamp
+        return enum_value
 
     def getChildElementOptionalAxisIndexType(self, element: ET.Element, key: str) -> Optional[AxisIndexType]:
         child_element = self.find(element, key)

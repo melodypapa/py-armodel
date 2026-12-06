@@ -160,7 +160,7 @@ class TestPortInterfaceAndCompuHandlers:
 
         scale = CompuScale()
         element = _snip(
-            "<A2L-DISPLAY-TEXT>display</A2L-DISPLAY-TEXT>" "<COMPU-INVERSE-VALUE><VT>inverse</VT></COMPU-INVERSE-VALUE>",
+            "<A-2-L-DISPLAY-TEXT>display</A-2-L-DISPLAY-TEXT>" "<COMPU-INVERSE-VALUE><VT>inverse</VT></COMPU-INVERSE-VALUE>",
             root_tag="SCALE",
         )
         parser.readCompuScale(element, scale)
@@ -1744,11 +1744,13 @@ class TestBswBehaviorOrchestratorHandlers:
         app = ApplicationSwComponentType(parent=_autosar_root(), short_name="a")
         behavior = app.createSwcInternalBehavior("ib")
         element = _snip(
-            "<SHORT-NAME>ib</SHORT-NAME>" "<HANDLE-TERMINATION-AND-RESTART>YES</HANDLE-TERMINATION-AND-RESTART>" "<SUPPORTS-MULTIPLE-INSTANTIATION>true</SUPPORTS-MULTIPLE-INSTANTIATION>",
+            "<SHORT-NAME>ib</SHORT-NAME>"
+            "<HANDLE-TERMINATION-AND-RESTART>CAN-BE-TERMINATED</HANDLE-TERMINATION-AND-RESTART>"
+            "<SUPPORTS-MULTIPLE-INSTANTIATION>true</SUPPORTS-MULTIPLE-INSTANTIATION>",
             root_tag="SWC-INTERNAL-BEHAVIOR",
         )
         warning_parser.readSwcInternalBehavior(element, behavior)
-        assert behavior.getHandleTerminationAndRestart().getValue() == "YES"
+        assert behavior.getHandleTerminationAndRestart().getValue() == "CAN-BE-TERMINATED"
         assert behavior.getSupportsMultipleInstantiation() is not None
 
     def test_readBswVariableAccess_sets_ref(self, parser):

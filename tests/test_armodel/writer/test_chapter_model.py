@@ -54,17 +54,16 @@ def _build_full_chapter_model() -> ChapterModel:
 
 
 class TestChapterModelWriter:
-    def test_write_wraps_in_chapter_model_element(self):
-        """The chapter model is serialized under a CHAPTER-MODEL wrapper element (XSD element CHAPTER-MODEL)."""
+    def test_write_inlines_into_owning_element(self):
+        """The chapter model is inlined directly under the owning CHAPTER element (XSD group CHAPTER-MODEL)."""
         element = ET.Element("CHAPTER")
 
         ARXMLWriter().writeChapterModel(element, _build_full_chapter_model())
 
-        written = element.find("CHAPTER-MODEL")
-        assert written is not None
-        assert written.find("CHAPTER-CONTENT/TOPIC-CONTENT/DOCUMENTATION-BLOCK/P/L-1").text == "chapter content"
-        assert written.find("MSR-QUERY-TOPIC-1/MSR-QUERY-PROPS/MSR-QUERY-NAME").text == "topic-query"
-        assert written.find("MSR-QUERY-CHAPTER/MSR-QUERY-PROPS/MSR-QUERY-NAME").text == "chapter-query"
+        assert element.find("CHAPTER-MODEL") is None
+        assert element.find("CHAPTER-CONTENT/TOPIC-CONTENT/P/L-1").text == "chapter content"
+        assert element.find("MSR-QUERY-TOPIC-1/MSR-QUERY-PROPS/MSR-QUERY-NAME").text == "topic-query"
+        assert element.find("MSR-QUERY-CHAPTER/MSR-QUERY-PROPS/MSR-QUERY-NAME").text == "chapter-query"
 
     def test_write_payload_element_order(self):
         """XSD group CHAPTER-MODEL order: CHAPTER-CONTENT payload first, then the TOPIC-OR-MSR-QUERY payloads (TOPIC-1, MSR-QUERY-TOPIC-1), then the CHAPTER-OR-MSR-QUERY payloads (CHAPTER, MSR-QUERY-CHAPTER)."""
@@ -72,8 +71,7 @@ class TestChapterModelWriter:
 
         ARXMLWriter().writeChapterModel(element, _build_full_chapter_model())
 
-        written = element.find("CHAPTER-MODEL")
-        assert [child.tag for child in written] == [
+        assert [child.tag for child in element] == [
             "CHAPTER-CONTENT",
             "TOPIC-1",
             "TOPIC-1",
@@ -84,24 +82,20 @@ class TestChapterModelWriter:
         ]
 
     def test_write_empty_chapter_model(self):
-        """An empty ChapterModel still writes the CHAPTER-MODEL wrapper with no payload children (round-trips as an empty wrapper)."""
+        """An empty ChapterModel writes no payload children."""
         element = ET.Element("CHAPTER")
 
         ARXMLWriter().writeChapterModel(element, ChapterModel())
 
-        written = element.find("CHAPTER-MODEL")
-        assert written is not None
-        assert list(written) == []
+        assert list(element) == []
 
     def test_chapter_model_write_read_roundtrip(self):
         writer_element = ET.Element("CHAPTER")
         ARXMLWriter().writeChapterModel(writer_element, _build_full_chapter_model())
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(writer_element, encoding="unicode"))
-        model_element = parsed[0]
-        assert model_element.tag.endswith("CHAPTER-MODEL")
 
-        result = ARXMLParser().readChapterModel(model_element, None)
+        result = ARXMLParser().readChapterModel(parsed, None)
 
         assert result.getChapterContent().getTopicContent().getTopicContent().getBlockLevelContent().getPs()[0].getL1s()[0].getValue() == "chapter content"
         topic1 = result.getTopic1()

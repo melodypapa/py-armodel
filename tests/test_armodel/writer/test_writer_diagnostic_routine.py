@@ -59,7 +59,7 @@ class TestWriteDiagnosticRoutine:
         assert child.find("STOP") is None
 
     def test_write_id_variation_point(self):
-        """Test that the ID/POSITIVE-INTEGER-VALUE-VARIATION-POINT is written from id."""
+        """Test that the ID text is written from id."""
         package = AUTOSAR.getInstance().createARPackage("DiagnosticRoutines")
         routine = package.createDiagnosticRoutine("Routine1")
         id_value = PositiveInteger()
@@ -69,9 +69,7 @@ class TestWriteDiagnosticRoutine:
         child = self._write(routine)
         id_element = child.find("ID")
         assert id_element is not None
-        avp_element = id_element.find("POSITIVE-INTEGER-VALUE-VARIATION-POINT")
-        assert avp_element is not None
-        assert avp_element.text == "5"
+        assert id_element.text == "5"
 
     def test_write_request_result(self):
         """Test that the REQUEST-RESULT aggregation is written from requestResult."""
@@ -172,14 +170,10 @@ class TestWriteDiagnosticRoutine:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter(options={"validate": False}).save(
-                file_path, document
-            )  # known writer defect: writer nests attribute value in POSITIVE-INTEGER-VALUE-VARIATION-POINT child element the schema does not allow (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLWriter().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
-            ARXMLParser(options={"validate": False}).load(
-                file_path, document_2
-            )  # known writer defect: writer nests attribute value in POSITIVE-INTEGER-VALUE-VARIATION-POINT child element the schema does not allow (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLParser().load(file_path, document_2)
             package_2 = document_2.getARPackages()[0]
             routine_2 = package_2.getReferrableElement("Routine1", DiagnosticRoutine)
             assert routine_2 is not None

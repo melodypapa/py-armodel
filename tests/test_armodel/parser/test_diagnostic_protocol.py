@@ -50,10 +50,10 @@ class TestReadDiagnosticProtocol:
         assert protocol.getDiagnosticConnectionRefs() == []
 
     def test_with_priority(self, parser):
-        """Test that PRIORITY is read through the POSITIVE-INTEGER-VALUE-VARIATION-POINT wrapper."""
+        """Test that PRIORITY text is read into priority."""
         protocol = self._read(
             parser,
-            "<SHORT-NAME>Dp</SHORT-NAME>" "<PRIORITY><POSITIVE-INTEGER-VALUE-VARIATION-POINT>5</POSITIVE-INTEGER-VALUE-VARIATION-POINT></PRIORITY>",
+            "<SHORT-NAME>Dp</SHORT-NAME>" "<PRIORITY>5</PRIORITY>",
         )
         assert protocol.getPriority() is not None
         assert protocol.getPriority().getValue() == 5
@@ -70,10 +70,10 @@ class TestReadDiagnosticProtocol:
         assert protocol.getProtocolKind().getValue() == "UDS"
 
     def test_with_send_resp_pend_on_trans_to_boot(self, parser):
-        """Test that SEND-RESP-PEND-ON-TRANS-TO-BOOT is read through the BOOLEAN-VALUE-VARIATION-POINT wrapper."""
+        """Test that SEND-RESP-PEND-ON-TRANS-TO-BOOT text is read into the boolean member."""
         protocol = self._read(
             parser,
-            "<SHORT-NAME>Dp</SHORT-NAME>" "<SEND-RESP-PEND-ON-TRANS-TO-BOOT><BOOLEAN-VALUE-VARIATION-POINT>true</BOOLEAN-VALUE-VARIATION-POINT></SEND-RESP-PEND-ON-TRANS-TO-BOOT>",
+            "<SHORT-NAME>Dp</SHORT-NAME>" "<SEND-RESP-PEND-ON-TRANS-TO-BOOT>true</SEND-RESP-PEND-ON-TRANS-TO-BOOT>",
         )
         assert protocol.getSendRespPendOnTransToBoot() is not None
         assert protocol.getSendRespPendOnTransToBoot().getValue() is True

@@ -15,6 +15,7 @@ ARXML = """<?xml version="1.0" encoding="UTF-8"?>
       <ELEMENTS>
         <SIGNAL-SERVICE-TRANSLATION-PROPS-SET>
           <SHORT-NAME>propsSet</SHORT-NAME>
+          <SIGNAL-SERVICE-TRANSLATION-PROPSS>
           <SIGNAL-SERVICE-TRANSLATION-PROPS>
             <SHORT-NAME>props</SHORT-NAME>
             <CONTROL-CONSUMED-EVENT-GROUP-REFS>
@@ -27,8 +28,10 @@ ARXML = """<?xml version="1.0" encoding="UTF-8"?>
               <CONTROL-PROVIDED-EVENT-GROUP-REF DEST="EVENT-HANDLER">/pkg/EventHandler</CONTROL-PROVIDED-EVENT-GROUP-REF>
             </CONTROL-PROVIDED-EVENT-GROUP-REFS>
             <SERVICE-CONTROL>TRANSLATION-START</SERVICE-CONTROL>
+            <SIGNAL-SERVICE-TRANSLATION-EVENT-PROPSS>
             <SIGNAL-SERVICE-TRANSLATION-EVENT-PROPS>
               <SHORT-NAME>eventProps</SHORT-NAME>
+              <ELEMENT-PROPSS>
               <SIGNAL-SERVICE-TRANSLATION-ELEMENT-PROPS>
                 <SHORT-NAME>elementProps</SHORT-NAME>
                 <FILTER>
@@ -36,13 +39,16 @@ ARXML = """<?xml version="1.0" encoding="UTF-8"?>
                 </FILTER>
                 <TRANSMISSION-TRIGGER>true</TRANSMISSION-TRIGGER>
               </SIGNAL-SERVICE-TRANSLATION-ELEMENT-PROPS>
+              </ELEMENT-PROPSS>
               <SAFE-TRANSLATION>true</SAFE-TRANSLATION>
               <SECURE-TRANSLATION>false</SECURE-TRANSLATION>
-              <TRANSLATION-TARGET>
+              <TRANSLATION-TARGET-IREF>
                 <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/pkg/TargetDataPrototype</TARGET-DATA-PROTOTYPE-REF>
-              </TRANSLATION-TARGET>
+              </TRANSLATION-TARGET-IREF>
             </SIGNAL-SERVICE-TRANSLATION-EVENT-PROPS>
+            </SIGNAL-SERVICE-TRANSLATION-EVENT-PROPSS>
           </SIGNAL-SERVICE-TRANSLATION-PROPS>
+          </SIGNAL-SERVICE-TRANSLATION-PROPSS>
         </SIGNAL-SERVICE-TRANSLATION-PROPS-SET>
       </ELEMENTS>
     </AR-PACKAGE>
@@ -67,9 +73,7 @@ def loaded_document(tmp_path):
     document.setARRelease("R23-11")
     test_file = tmp_path / "signal_service_translation.arxml"
     test_file.write_text(ARXML, encoding="utf-8")
-    parser = ARXMLParser(
-        options={"validate": False}
-    )  # known writer defect: SIGNAL-SERVICE-TRANSLATION-PROPS written outside the SIGNAL-SERVICE-TRANSLATION-PROPSS wrapper (docs/plan/xsd-validation-known-writer-defects.md)
+    parser = ARXMLParser()
     parser.load(str(test_file), document)
     return document
 
@@ -139,9 +143,7 @@ class TestSignalServiceTranslationParsing:
         document.setARRelease("R23-11")
         test_file = tmp_path / "empty_signal_service_translation.arxml"
         test_file.write_text(empty_arxml, encoding="utf-8")
-        parser = ARXMLParser(
-            options={"validate": False}
-        )  # known writer defect: SIGNAL-SERVICE-TRANSLATION-PROPS written outside the SIGNAL-SERVICE-TRANSLATION-PROPSS wrapper (docs/plan/xsd-validation-known-writer-defects.md)
+        parser = ARXMLParser()
         parser.load(str(test_file), document)
         pkg = document.getARPackages()[0]
         props_set = pkg.getReferrableElement("emptySet", None)

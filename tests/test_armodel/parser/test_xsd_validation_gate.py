@@ -70,20 +70,50 @@ def test_validate_false_skips_validation(tmp_path):
     parser.load(_write(tmp_path, "invalid.arxml", SCHEMA_INVALID_DOC), document)
 
 
-def test_no_matching_schema_logs_warning_and_continues(tmp_path):
+def test_no_matching_schema_logs_warning_and_continues(tmp_path, caplog):
     doc_without_bundled_schema = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<AUTOSAR xmlns="http://autosar.org/schema/r4.0"'
         ' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"'
-        ' xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_4-0-3.xsd"/>'
+        ' xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_9-9-9.xsd"/>'
     )
     document = AUTOSAR.getInstance()
     parser = ARXMLParser()
+    caplog.set_level(logging.WARNING)
     parser.load(_write(tmp_path, "unbundled.arxml", doc_without_bundled_schema), document)
+    assert any("No XSD schema found" in record.getMessage() for record in caplog.records)
 
 
-def test_namespace_mismatch_logs_warning_and_continues(tmp_path):
-    legacy_doc = (  # xsd-skip: legacy namespace deliberately mismatched to exercise the no-matching-schema warning branch
+def test_namespace_mismatch_raises_in_strict_mode(tmp_path):
+    mismatched_doc = (  # xsd-skip: wrong namespace deliberately mismatched to exercise the namespace mismatch branch
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<AUTOSAR xmlns="http://example.org/wrong"'
+        ' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"'
+        ' xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00044.xsd"/>'
+    )
+    document = AUTOSAR.getInstance()
+    parser = ARXMLParser()
+    with pytest.raises(ValueError) as exc_info:
+        parser.load(_write(tmp_path, "mismatched.arxml", mismatched_doc), document)
+    assert "does not match the schema target namespace" in str(exc_info.value)
+
+
+def test_namespace_mismatch_logs_warning_in_warning_mode(tmp_path, caplog):
+    mismatched_doc = (  # xsd-skip: wrong namespace deliberately mismatched to exercise the namespace mismatch branch
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<AUTOSAR xmlns="http://example.org/wrong"'
+        ' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"'
+        ' xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00044.xsd"/>'
+    )
+    document = AUTOSAR.getInstance()
+    parser = ARXMLParser(options={"warning": True})
+    caplog.set_level(logging.WARNING)
+    parser.load(_write(tmp_path, "mismatched.arxml", mismatched_doc), document)
+    assert any("does not match the schema target namespace" in record.getMessage() for record in caplog.records)
+
+
+def test_legacy_namespace_is_not_a_mismatch(tmp_path):
+    legacy_doc = (  # xsd-skip: pre-R4 namespace, validated by namespace skipping
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<AUTOSAR xmlns="http://autosar.org"'
         ' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"'

@@ -1229,21 +1229,23 @@ class TestServerArgumentImplPolicyEnumSpecSync:
     """Spec-sync pins for ServerArgumentImplPolicyEnum (CP_TPS_SoftwareComponentTemplate Table 4.10, p.105)."""
 
     def test_literals_match_spec_table_exactly(self):
-        """Table 4.10 defines exactly two literals: useArgumentType (index 0) and useVoid (index 2)"""
+        """Union of R4.3.1 and R23-11: useArgumentType (0), useArrayBaseType (1), useVoid (2)"""
         assert ServerArgumentImplPolicyEnum.USE_ARGUMENT_TYPE == "USE-ARGUMENT-TYPE"
+        assert ServerArgumentImplPolicyEnum.USE_ARRAY_BASE_TYPE == "USE-ARRAY-BASE-TYPE"
         assert ServerArgumentImplPolicyEnum.USE_VOID == "USE-VOID"
 
     def test_enum_values_in_spec_display_order(self):
         enum = ServerArgumentImplPolicyEnum()
         assert enum.getEnumValues() == (
             ServerArgumentImplPolicyEnum.USE_ARGUMENT_TYPE,
+            ServerArgumentImplPolicyEnum.USE_ARRAY_BASE_TYPE,
             ServerArgumentImplPolicyEnum.USE_VOID,
         )
-        assert enum.enumValues == (ServerArgumentImplPolicyEnum.USE_ARGUMENT_TYPE, ServerArgumentImplPolicyEnum.USE_VOID)
+        assert enum.enumValues == (ServerArgumentImplPolicyEnum.USE_ARGUMENT_TYPE, ServerArgumentImplPolicyEnum.USE_ARRAY_BASE_TYPE, ServerArgumentImplPolicyEnum.USE_VOID)
 
     def test_no_extra_members(self):
         members = {name for name, value in vars(ServerArgumentImplPolicyEnum).items() if name.isupper()}
-        assert members == {"USE_ARGUMENT_TYPE", "USE_VOID"}
+        assert members == {"USE_ARGUMENT_TYPE", "USE_ARRAY_BASE_TYPE", "USE_VOID"}
 
     def test_instantiation_set_value(self):
         enum = ServerArgumentImplPolicyEnum()
@@ -1259,6 +1261,10 @@ class TestServerArgumentImplPolicyEnumSpecSync:
 
         source = inspect.getsource(ServerArgumentImplPolicyEnum)
         assert "The argument type of the RunnableEntity is derived from the AutosarDataType of the Argument Prototype. Tags: atp.EnumerationLiteralIndex=0" in source
+        assert (
+            "The argument type of the RunnableEntity is derived from the AutosarDataType of the elements of the array that corresponds to the ArgumentPrototype. This represents the base type of the array in C. Tags: atp.EnumerationLiteralIndex=1"
+            in source
+        )
         assert "The argument type of the RunnableEntity is void. Tags: atp.EnumerationLiteralIndex=2" in source
 
 

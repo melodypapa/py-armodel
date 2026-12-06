@@ -93,19 +93,30 @@ def _is_removed(element: ET.Element) -> bool:
 
 @functools.lru_cache(maxsize=None)
 def load_group_definitions(xsd_path: Path) -> Dict[str, List[str]]:
-    """Map every XSD group name to its direct element names, dropping removed members."""
+    """Map every XSD group name to the element names reachable through nested sequences, choices and group references, dropping removed members."""
     root = ET.parse(str(xsd_path)).getroot()
-    groups: Dict[str, List[str]] = {}
-    for group in root.iter(XSD_NS + "group"):
-        name = group.get("name")
-        if not name:
-            continue
-        sequence = group.find(XSD_NS + "sequence")
-        if sequence is None:
-            groups[name] = []
-            continue
-        groups[name] = [element.get("name", "") for element in sequence.findall(XSD_NS + "element") if element.get("name") and not _is_removed(element)]
-    return groups
+    groups: Dict[str, ET.Element] = {group.get("name", ""): group for group in root.iter(XSD_NS + "group") if group.get("name")}
+
+    def collect(node: ET.Element, depth: int, seen: Set[str]) -> List[str]:
+        names: List[str] = []
+        if depth > 100:
+            raise RuntimeError("XSD group nesting deeper than 100 levels")
+        for child in node:
+            if child.tag == XSD_NS + "element":
+                if child.get("name"):
+                    if not _is_removed(child):
+                        names.append(child.get("name", ""))
+                elif child.get("ref"):
+                    names.append(child.get("ref", "").split(":")[-1])
+            elif child.tag == XSD_NS + "group" and child.get("ref"):
+                reference = child.get("ref", "").split(":")[-1]
+                if reference in groups and reference not in seen:
+                    names.extend(collect(groups[reference], depth + 1, seen | {reference}))
+            elif child.tag in (XSD_NS + "sequence", XSD_NS + "choice", XSD_NS + "all"):
+                names.extend(collect(child, depth + 1, seen))
+        return list(dict.fromkeys(names))
+
+    return {name: collect(group, 0, {name}) for name, group in groups.items()}
 
 
 def class_to_group_map(groups: Dict[str, Dict[str, List[str]]]) -> Dict[str, str]:
@@ -333,7 +344,44 @@ def _inline_helper(call: ast.Call, helper_function: ast.FunctionDef) -> List[ast
     return [substituter.visit(statement) for statement in body]
 
 
-def _filter_statements(statements: List[ast.stmt], container: Optional[str], drops: Set[str], removed: Set[str], class_name: str, inline_depth: int = 0) -> List[ast.stmt]:
+def _emission_value(call: ast.Call) -> Optional[ast.expr]:
+    """Return the value argument of an emission call, if it has one."""
+    if len(call.args) >= 3:
+        return call.args[2]
+    return None
+
+
+def _constant(value) -> ast.Constant:
+    """Build a Constant that Python 3.8's astunparse can serialise."""
+    node = ast.Constant(value=value)
+    node.kind = None
+    return node
+
+
+def _removed_warnings(tags: List[str], value: Optional[ast.expr], release: str) -> List[ast.stmt]:
+    """Build logger warnings for members a release writer discards."""
+    body: List[ast.stmt] = []
+    for tag in sorted(set(tags)):
+        body.append(
+            ast.Expr(
+                value=ast.Call(
+                    func=ast.Attribute(
+                        value=ast.Attribute(value=ast.Name(id="self", ctx=ast.Load()), attr="logger", ctx=ast.Load()),
+                        attr="warning",
+                        ctx=ast.Load(),
+                    ),
+                    args=[_constant("%s is marked removed in %s; not written"), _constant(tag), _constant(release)],
+                    keywords=[],
+                )
+            )
+        )
+    if value is None:
+        return body
+    test = ast.Compare(left=copy.deepcopy(value), ops=[ast.IsNot()], comparators=[_constant(None)])
+    return [ast.If(test=test, body=body, orelse=[])]
+
+
+def _filter_statements(statements: List[ast.stmt], container: Optional[str], drops: Set[str], removed: Set[str], class_name: str, release: str, inline_depth: int = 0) -> List[ast.stmt]:
     result: List[ast.stmt] = []
     for statement in statements:
         if isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Constant) and isinstance(statement.value.value, str) and not result:
@@ -348,6 +396,7 @@ def _filter_statements(statements: List[ast.stmt], container: Optional[str], dro
             target = _subelement_target(statement.value)
             if target is not None and target[1] in drops and target[0] == container:
                 removed.add(statement.targets[0].id)
+                result.extend(_removed_warnings([target[1]], None, release))
                 continue
         call = _statement_call(statement)
         if call is not None:
@@ -362,23 +411,25 @@ def _filter_statements(statements: List[ast.stmt], container: Optional[str], dro
                             if inline_depth >= 3:
                                 raise RuntimeError("cannot drop %s from %s without splitting %s" % (sorted(helper_tags & drops), statement, helper))
                             inlined = _inline_helper(call, helper_function)
-                            result.extend(_filter_statements(inlined, container, drops, removed, class_name, inline_depth + 1))
+                            result.extend(_filter_statements(inlined, container, drops, removed, class_name, release, inline_depth + 1))
                             continue
+                        result.extend(_removed_warnings(sorted(helper_tags & drops), None, release))
                         continue
             target = _subelement_target(call)
             if target is not None and target[1] in drops and target[0] == container:
+                result.extend(_removed_warnings([target[1]], _emission_value(call), release))
                 continue
         if isinstance(statement, (ast.If, ast.For, ast.While, ast.With)):
-            statement.body = _filter_statements(statement.body, container, drops, removed, class_name, inline_depth)
-            statement.orelse = _filter_statements(statement.orelse, container, drops, removed, class_name, inline_depth)
+            statement.body = _filter_statements(statement.body, container, drops, removed, class_name, release, inline_depth)
+            statement.orelse = _filter_statements(statement.orelse, container, drops, removed, class_name, release, inline_depth)
             if not statement.body and not statement.orelse:
                 continue
         elif isinstance(statement, ast.Try):
-            statement.body = _filter_statements(statement.body, container, drops, removed, class_name, inline_depth)
-            statement.orelse = _filter_statements(statement.orelse, container, drops, removed, class_name, inline_depth)
-            statement.finalbody = _filter_statements(statement.finalbody, container, drops, removed, class_name, inline_depth)
+            statement.body = _filter_statements(statement.body, container, drops, removed, class_name, release, inline_depth)
+            statement.orelse = _filter_statements(statement.orelse, container, drops, removed, class_name, release, inline_depth)
+            statement.finalbody = _filter_statements(statement.finalbody, container, drops, removed, class_name, release, inline_depth)
             for handler in statement.handlers:
-                handler.body = _filter_statements(handler.body, container, drops, removed, class_name, inline_depth)
+                handler.body = _filter_statements(handler.body, container, drops, removed, class_name, release, inline_depth)
             if not statement.body and not statement.orelse and not statement.finalbody:
                 continue
         result.append(statement)
@@ -427,7 +478,7 @@ def format_black(source: str) -> str:
     return black.format_str(source, mode=black.Mode(line_length=line_length))
 
 
-def generate_method(class_name: str, method_name: str, class_tag: str, drops: List[str], audit) -> str:
+def generate_method(class_name: str, method_name: str, class_tag: str, drops: List[str], audit, release: str) -> str:
     """Return the unindented replacement method source (Black runs on the whole section)."""
     function = _base_functions().get(method_name)
     if function is None:
@@ -435,7 +486,7 @@ def generate_method(class_name: str, method_name: str, class_tag: str, drops: Li
     function = copy.deepcopy(function)
     container, _ = _class_element_source(function, class_tag)
     removed: Set[str] = set()
-    function.body = _filter_statements(function.body, container, set(drops), removed, class_name)
+    function.body = _filter_statements(function.body, container, set(drops), removed, class_name, release)
     function.body = _drop_unused_assignments(function.body, container)
     if not function.body:
         function.body = [ast.Pass()]
@@ -581,10 +632,15 @@ def _import_sort_key(name: str) -> Tuple[int, str, str]:
     return group, name.lower(), name
 
 
+def _referenced_names(tree: ast.AST) -> Set[str]:
+    return {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
+
+
 def _merge_imports(text: str, needed: Set[str], path: Path) -> str:
     tree = ast.parse(text)
     bound = _module_bound_names(tree)
     extra = needed - bound
+    referenced = _referenced_names(tree)
     lines = text.splitlines()
     merge_at = None
     for index, line in enumerate(lines):
@@ -612,7 +668,7 @@ def _merge_imports(text: str, needed: Set[str], path: Path) -> str:
         end = index
     else:
         existing = [name.strip() for name in lines[merge_at].split("import", 1)[1].split(",") if name.strip()]
-    combined = sorted(set(existing) | set(extra), key=_import_sort_key)
+    combined = sorted({name for name in existing if name in referenced} | set(extra), key=_import_sort_key)
     replacement = ["from armodel.writer.arxml_writer import ("] + ["    %s," % name for name in combined] + [")"]
     return "\n".join(lines[:merge_at] + replacement + lines[end + 1 :]) + "\n"
 
@@ -625,7 +681,7 @@ def build_all() -> Dict[str, str]:
     outputs: Dict[str, str] = {}
     for release, path in VERSION_WRITERS.items():
         entries = [entry for entry in overrides[release] if entry[0] not in MANUAL_OVERRIDES[release]]
-        methods = [generate_method(class_name, method, group, drops, audit) for class_name, group, method, drops in entries]
+        methods = [generate_method(class_name, method, group, drops, audit, release) for class_name, group, method, drops in entries]
         section = _render_methods(methods)
         names: Set[str] = set()
         for source in methods:

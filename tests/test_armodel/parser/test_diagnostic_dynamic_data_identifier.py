@@ -39,7 +39,7 @@ class TestReadDiagnosticDynamicDataIdentifier:
         """Test that the inherited id is read through the base helper."""
         did = DiagnosticDynamicDataIdentifier(parent=AUTOSAR.getInstance(), short_name="Ddi")
         parser.readDiagnosticDynamicDataIdentifier(
-            _snip("<SHORT-NAME>Ddi</SHORT-NAME>" "<ID><POSITIVE-INTEGER-VALUE-VARIATION-POINT>9</POSITIVE-INTEGER-VALUE-VARIATION-POINT></ID>"),
+            _snip("<SHORT-NAME>Ddi</SHORT-NAME>" "<ID>9</ID>"),
             did,
         )
         assert did.getShortName() == "Ddi"
@@ -62,7 +62,7 @@ def test_arpackage_dispatch_reads_diagnostic_dynamic_data_identifier(parser):
         "<ELEMENTS>"
         "<DIAGNOSTIC-DYNAMIC-DATA-IDENTIFIER>"
         "<SHORT-NAME>Ddi</SHORT-NAME>"
-        "<ID><POSITIVE-INTEGER-VALUE-VARIATION-POINT>9</POSITIVE-INTEGER-VALUE-VARIATION-POINT></ID>"
+        "<ID>9</ID>"
         "</DIAGNOSTIC-DYNAMIC-DATA-IDENTIFIER>"
         "</ELEMENTS>"
         "</AR-PACKAGE>" % NS

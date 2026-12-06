@@ -84,10 +84,8 @@ from armodel.models.M2.MSR.DataDictionary.DataDefProperties import (
     ValueList,
 )
 from armodel.models.M2.MSR.Documentation.Chapters import (
-    ChapterContent,
     ChapterModel,
     ChapterOrMsrQuery,
-    TopicContent,
     TopicContentOrMsrQuery,
     TopicOrMsrQuery,
 )
@@ -1044,9 +1042,6 @@ class TestSwComponentTypeDocumentationRoundTrip:
         documentation.createSwFeatureDef("FeatureDef")
         general_chapter = documentation.createChapter("GeneralChapter")
         general_chapter.setHelpEntry(String().setValue("help.general"))
-        chapter_model = ChapterModel()
-        chapter_model.setChapterContent(ChapterContent())
-        general_chapter.setChapterModel(chapter_model)
         app.setSwComponentDocumentation(documentation)
         return app
 
@@ -1058,16 +1053,12 @@ class TestSwComponentTypeDocumentationRoundTrip:
         self._build(pkg)
 
         out_file = tmp_path / "sw_component_documentation_out.arxml"
-        ARXMLWriter(options={"validate": False}).save(
-            str(out_file), document
-        )  # known writer defect: SW-COMPONENT-DOCUMENTATION written in the wrong position within the SW component type (docs/plan/xsd-validation-known-writer-defects.md)
+        ARXMLWriter().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
         reloaded.setARRelease("R23-11")
-        ARXMLParser(options={"validate": False}).load(
-            str(out_file), reloaded
-        )  # known writer defect: SW-COMPONENT-DOCUMENTATION written in the wrong position within the SW component type (docs/plan/xsd-validation-known-writer-defects.md)
+        ARXMLParser().load(str(out_file), reloaded)
 
         swc = reloaded.find("/Swcs/App")
         assert swc is not None
@@ -1079,8 +1070,6 @@ class TestSwComponentTypeDocumentationRoundTrip:
         general_chapter = documentation.getChapters()[0]
         assert general_chapter.getShortName() == "GeneralChapter"
         assert general_chapter.getHelpEntry().getValue() == "help.general"
-        assert general_chapter.getChapterModel() is not None
-        assert general_chapter.getChapterModel().getChapterContent() is not None
 
     def test_round_trip_with_msr_query_members(self, tmp_path):
         document = AUTOSAR.getInstance()
@@ -1102,16 +1091,12 @@ class TestSwComponentTypeDocumentationRoundTrip:
         app.setSwComponentDocumentation(documentation)
 
         out_file = tmp_path / "sw_component_msr_query_out.arxml"
-        ARXMLWriter(options={"validate": False}).save(
-            str(out_file), document
-        )  # known writer defect: SW-COMPONENT-DOCUMENTATION written in the wrong position within the SW component type (docs/plan/xsd-validation-known-writer-defects.md)
+        ARXMLWriter().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
         reloaded.setARRelease("R23-11")
-        ARXMLParser(options={"validate": False}).load(
-            str(out_file), reloaded
-        )  # known writer defect: SW-COMPONENT-DOCUMENTATION written in the wrong position within the SW component type (docs/plan/xsd-validation-known-writer-defects.md)
+        ARXMLParser().load(str(out_file), reloaded)
 
         swc = reloaded.find("/Swcs/App")
         documentation = swc.getSwComponentDocumentation()
@@ -1134,37 +1119,29 @@ class TestSwComponentTypeDocumentationRoundTrip:
         documentation = SwComponentDocumentation()
         chapter = documentation.createChapter("ChapterWithTopicContent")
         chapter_model = ChapterModel()
-        chapter_content = ChapterContent()
+        topic_query = TopicOrMsrQuery()
+        topic1 = topic_query.createTopic1("TopicA")
         topic_content_query = TopicContentOrMsrQuery()
         topic_content_query.setMsrQueryP1(MsrQueryP1())
-        topic_content_query.setTopicContent(TopicContent())
-        chapter_content.setTopicContent(topic_content_query)
-        chapter_model.setChapterContent(chapter_content)
+        topic1.setTopicContent(topic_content_query)
+        chapter_model.setTopic1(topic_query)
         chapter.setChapterModel(chapter_model)
         app.setSwComponentDocumentation(documentation)
 
         out_file = tmp_path / "sw_component_topic_content_out.arxml"
-        ARXMLWriter(options={"validate": False}).save(
-            str(out_file), document
-        )  # known writer defect: SW-COMPONENT-DOCUMENTATION written in the wrong position within the SW component type (docs/plan/xsd-validation-known-writer-defects.md)
+        ARXMLWriter().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
         reloaded.setARRelease("R23-11")
-        ARXMLParser(options={"validate": False}).load(
-            str(out_file), reloaded
-        )  # known writer defect: SW-COMPONENT-DOCUMENTATION written in the wrong position within the SW component type (docs/plan/xsd-validation-known-writer-defects.md)
+        ARXMLParser().load(str(out_file), reloaded)
 
         swc = reloaded.find("/Swcs/App")
         documentation = swc.getSwComponentDocumentation()
         assert documentation is not None
         reloaded_chapter = documentation.getChapters()[0]
-        reloaded_content = reloaded_chapter.getChapterModel().getChapterContent()
-        assert reloaded_content is not None
-        reloaded_topic_content = reloaded_content.getTopicContent()
-        assert reloaded_topic_content is not None
-        assert reloaded_topic_content.getMsrQueryP1() is not None
-        assert reloaded_topic_content.getTopicContent() is not None
+        reloaded_topic1 = reloaded_chapter.getChapterModel().getTopic1().getTopic1s()[0]
+        assert reloaded_topic1.getTopicContent().getMsrQueryP1() is not None
 
     def test_round_trip_without_documentation(self, tmp_path):
         document = AUTOSAR.getInstance()

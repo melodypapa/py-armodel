@@ -269,7 +269,7 @@ class TestServerArgumentImplPolicyEnum:
         """Test ServerArgumentImplPolicyEnum initialization."""
         enum = ServerArgumentImplPolicyEnum()
 
-        assert enum.getEnumValues() == ("USE-ARGUMENT-TYPE", "USE-VOID")
+        assert enum.getEnumValues() == ("USE-ARGUMENT-TYPE", "USE-ARRAY-BASE-TYPE", "USE-VOID")
 
         arg_type_enum = ServerArgumentImplPolicyEnum()
         arg_type_enum.setValue(ServerArgumentImplPolicyEnum.USE_ARGUMENT_TYPE)

@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DtcKindEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     CategoryString,
     CseCodeType,
@@ -302,6 +303,39 @@ class TestCseCodeTypeLeaf:
         element = ET.fromstring(f"<ROOT xmlns='{NS}'/>")
 
         assert ARXMLParser().getChildElementOptionalCseCodeType(element, "CSE-CODE") is None
+
+
+class TestEnumLeaf:
+    def test_reads_enum_value(self):
+        element = ET.fromstring(f"<ROOT xmlns='{NS}'><DTC-KIND>EMISSION-RELATED-DTC</DTC-KIND></ROOT>")
+
+        value = ARXMLParser().getChildElementOptionalEnumValue(element, "DTC-KIND", DtcKindEnum)
+
+        assert isinstance(value, DtcKindEnum)
+        assert value.getValue() == "EMISSION-RELATED-DTC"
+
+    def test_reads_timestamp(self):
+        element = ET.fromstring(f"<ROOT xmlns='{NS}'><DTC-KIND T='2024-01-01T00:00:00Z'>EMISSION-RELATED-DTC</DTC-KIND></ROOT>")
+
+        value = ARXMLParser().getChildElementOptionalEnumValue(element, "DTC-KIND", DtcKindEnum)
+
+        assert value.timestamp == "2024-01-01T00:00:00Z"
+
+    def test_empty_element_raises_in_strict_mode(self):
+        element = ET.fromstring(f"<ROOT xmlns='{NS}'><DTC-KIND/></ROOT>")
+
+        with pytest.raises(NotImplementedError):
+            ARXMLParser().getChildElementOptionalEnumValue(element, "DTC-KIND", DtcKindEnum)
+
+    def test_empty_element_is_unset_in_warning_mode(self):
+        element = ET.fromstring(f"<ROOT xmlns='{NS}'><DTC-KIND/></ROOT>")
+
+        assert ARXMLParser(options={"warning": True}).getChildElementOptionalEnumValue(element, "DTC-KIND", DtcKindEnum) is None
+
+    def test_missing_returns_none(self):
+        element = ET.fromstring(f"<ROOT xmlns='{NS}'/>")
+
+        assert ARXMLParser().getChildElementOptionalEnumValue(element, "DTC-KIND", DtcKindEnum) is None
 
 
 class TestUriStringLeaf:

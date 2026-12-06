@@ -64,7 +64,7 @@ class TestWriteDiagnosticDataIdentifier:
 
         child = parent.find("DIAGNOSTIC-DATA-IDENTIFIER")
         assert child is not None
-        assert child.find("ID/POSITIVE-INTEGER-VALUE-VARIATION-POINT").text == "4"
+        assert child.find("ID").text == "4"
         data_elements = child.find("DATA-ELEMENTS")
         assert data_elements is not None
         assert [item.tag for item in data_elements] == ["DIAGNOSTIC-PARAMETER", "DIAGNOSTIC-PARAMETER"]
@@ -119,14 +119,10 @@ class TestWriteDiagnosticDataIdentifier:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter(options={"validate": False}).save(
-                file_path, document
-            )  # known writer defect: writer nests attribute value in POSITIVE-INTEGER-VALUE-VARIATION-POINT child element the schema does not allow (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLWriter().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
-            ARXMLParser(options={"validate": False}).load(
-                file_path, document_2
-            )  # known writer defect: writer nests attribute value in POSITIVE-INTEGER-VALUE-VARIATION-POINT child element the schema does not allow (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLParser().load(file_path, document_2)
             package_2 = document_2.getARPackages()[0]
             did_2 = package_2.getReferrableElement("Di", DiagnosticDataIdentifier)
             assert did_2 is not None

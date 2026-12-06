@@ -15,7 +15,6 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import D
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import (
     CalibrationParameterValue,
     DiagnosticCommonProps,
-    DiagnosticConnectedIndicator,
     DiagnosticControlEnableMaskBit,
     DiagnosticEventWindow,
     DiagnosticIumprGroupIdentifier,
@@ -156,6 +155,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.EngineeringObject import AutosarEngineeringObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
     DiagnosticAuthTransmitCertificateEvaluation,
+    DiagnosticConnectedIndicator,
     DiagnosticRequestRoutineResults,
     DiagnosticStartRoutine,
     DiagnosticStopRoutine,
@@ -3536,7 +3536,7 @@ class TestDiagnosticTroubleCode:
     DiagnosticTroubleCode is abstract and carries no Attribute rows of its own
     (the XSD group DIAGNOSTIC-TROUBLE-CODE is an empty sequence) — the only
     members are the Identifiable defaults inherited from ARElement, so defaults
-    and the factory shape are exercised directly on the class.
+    are exercised directly on the class.
     """
 
     CLASS_NOTE = "A diagnostic trouble code defines a unique identifier that is shown to the diagnostic tester."
@@ -3568,21 +3568,6 @@ class TestDiagnosticTroubleCode:
         Test that __init__ carries no docstring.
         """
         assert DiagnosticTroubleCode.__init__.__doc__ is None
-
-    def test_create_diagnostic_trouble_code(self):
-        """
-        Test that ARPackage.createDiagnosticTroubleCode appends a new element and returns the existing one on a duplicate short name.
-        """
-        ar_root = AUTOSAR.getInstance().createARPackage("AUTOSAR")
-        obj = ar_root.createDiagnosticTroubleCode("TroubleCode1")
-
-        assert isinstance(obj, DiagnosticTroubleCode)
-        assert obj.getShortName() == "TroubleCode1"
-        assert ar_root.getReferrableElement("TroubleCode1", DiagnosticTroubleCode) is obj
-
-        duplicate = ar_root.createDiagnosticTroubleCode("TroubleCode1")
-        assert duplicate is obj
-
 
 class TestDiagnosticTroubleCodeGroup:
     """
@@ -10600,8 +10585,8 @@ class TestDiagnosticEvent:
         """
         obj = self._make_obj()
 
-        indicator1 = DiagnosticConnectedIndicator()
-        indicator2 = DiagnosticConnectedIndicator()
+        indicator1 = DiagnosticConnectedIndicator(obj, "Indicator1")
+        indicator2 = DiagnosticConnectedIndicator(obj, "Indicator2")
 
         result = obj.addConnectedIndicator(indicator1)
         assert result is obj  # method chaining

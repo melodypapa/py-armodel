@@ -24,8 +24,8 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import DiagnosticConnectedIndicator
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticEvent
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import DiagnosticConnectedIndicator
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Boolean,
     DiagnosticClearEventAllowedBehaviorEnum,
@@ -60,8 +60,8 @@ class TestWriteDiagnosticEvent:
         event.setAssociatedEventIdentification(PositiveInteger().setValue(3))
         event.setClearEventAllowedBehavior(DiagnosticClearEventAllowedBehaviorEnum().setValue(DiagnosticClearEventAllowedBehaviorEnum.NO_STATUS_BYTE_CHANGE))
         event.setConfirmationThreshold(PositiveInteger().setValue(2))
-        indicator = DiagnosticConnectedIndicator()
-        indicator.setIndicatorRef(RefType().setValue("/DiagnosticExtract/Indicator1"))
+        indicator = DiagnosticConnectedIndicator(event, "Indicator1")
+        indicator.setIndicatorRef(RefType().setValue("/DiagnosticExtract/Indicator1").setDest("DIAGNOSTIC-INDICATOR"))
         event.addConnectedIndicator(indicator)
         event.setEventClearAllowed(DiagnosticEventClearAllowedEnum().setValue(DiagnosticEventClearAllowedEnum.ALWAYS))
         event.setEventKind(DiagnosticEventKindEnum().setValue(DiagnosticEventKindEnum.BSW))
@@ -94,10 +94,11 @@ class TestWriteDiagnosticEvent:
         assert child.find("SHORT-NAME").text == "Event1"
         assert child.find("ASSOCIATED-EVENT-IDENTIFICATION").text == "3"
         assert child.find("CLEAR-EVENT-ALLOWED-BEHAVIOR").text == "NO-STATUS-BYTE-CHANGE"
-        assert child.find("CONFIRMATION-THRESHOLD/POSITIVE-INTEGER-VALUE-VARIATION-POINT").text == "2"
+        assert child.find("CONFIRMATION-THRESHOLD").text == "2"
         indicators = child.find("CONNECTED-INDICATORS")
         assert indicators is not None
         assert indicators[0].tag == "DIAGNOSTIC-CONNECTED-INDICATOR"
+        assert indicators[0].find("SHORT-NAME").text == "Indicator1"
         assert indicators[0].find("INDICATOR-REF").text == "/DiagnosticExtract/Indicator1"
         assert child.find("EVENT-CLEAR-ALLOWED").text == "ALWAYS"
         assert child.find("EVENT-KIND").text == "BSW"
@@ -137,14 +138,10 @@ class TestWriteDiagnosticEvent:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter(options={"validate": False}).save(
-                file_path, document
-            )  # known writer defect: CONFIRMATION-THRESHOLD value nested in a POSITIVE-INTEGER-VALUE-VARIATION-POINT child element and DIAGNOSTIC-CONNECTED-INDICATOR written without required SHORT-NAME (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLWriter().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
-            ARXMLParser(options={"validate": False}).load(
-                file_path, document_2
-            )  # known writer defect: CONFIRMATION-THRESHOLD value nested in a POSITIVE-INTEGER-VALUE-VARIATION-POINT child element and DIAGNOSTIC-CONNECTED-INDICATOR written without required SHORT-NAME (docs/plan/xsd-validation-known-writer-defects.md)
+            ARXMLParser().load(file_path, document_2)
             package_2 = document_2.getARPackages()[0]
             event_2 = package_2.getReferrableElement("Event1", DiagnosticEvent)
             assert event_2 is not None

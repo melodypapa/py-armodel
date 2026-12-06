@@ -1,6 +1,7 @@
 """Static and runtime validation of the generated version-writer overrides."""
 
 import ast
+import logging
 import xml.etree.ElementTree as ET
 
 import pytest
@@ -9,7 +10,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticEventInfoNeeds, DiagnosticEventNeeds, DtcKindEnum
 from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucParamConfContainerDef
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwPin
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ARLiteral, Boolean, PositiveInteger, RefType, String
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, HandleTerminationAndRestartEnum, PositiveInteger, RefType, String
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import RPortPrototype
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior import SwcInternalBehavior
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommunication import LinErrorResponse
@@ -86,7 +87,7 @@ def test_r4_3_1_drops_r23_only_members():
     sdg.setSdgContentsType(contents)
     sdg.createSdgCaption("Caption")
     writer.setSdg(parent, sdg)
-    assert _children(parent, "SDG") == ["SDG-CAPTION"]
+    assert _children(parent, "SDG") == ["SDG-CAPTION", "SDX-REF", "SDXF"]
 
     writer.writeCompuScale(parent, "COMPU-SCALE", CompuScale().setA2lDisplayText(String().setValue("A2L")).setShortLabel(String().setValue("Label")))
     assert _children(parent, "COMPU-SCALE") == ["SHORT-LABEL"]
@@ -112,13 +113,33 @@ def test_r23_11_drops_r4_3_1_only_members():
     writer.writeUdpNmEcu(parent, UdpNmEcu().setNmSynchronizationPointEnabled(Boolean().setValue(True)))
     assert _children(parent, "UDP-NM-ECU") == []
 
-    behavior = SwcInternalBehavior(_package(), "Behavior").setHandleTerminationAndRestart(ARLiteral().setValue("RESTART"))
+    behavior = SwcInternalBehavior(_package(), "Behavior").setHandleTerminationAndRestart(HandleTerminationAndRestartEnum().setValue(HandleTerminationAndRestartEnum.CAN_BE_TERMINATED_AND_RESTARTED))
     writer.writeSwcInternalBehavior(parent, behavior)
     assert "HANDLE-TERMINATION-AND-RESTART" not in _children(parent, "SWC-INTERNAL-BEHAVIOR")
 
     needs = DiagnosticEventInfoNeeds(_package(), "InfoNeeds").setDtcKind(DtcKindEnum().setValue(DtcKindEnum.EMISSION_RELATED_DTC))
     writer.writeDiagnosticEventInfoNeeds(parent, needs)
     assert "DTC-KIND" not in _children(parent, "DIAGNOSTIC-EVENT-INFO-NEEDS")
+
+
+def test_r23_11_warns_when_a_removed_member_is_populated(caplog):
+    writer = ARXMLWriterR23_11(options={"validate": False})
+    parent = ET.Element("PARENT")
+
+    with caplog.at_level(logging.WARNING):
+        writer.writeDiagnosticEventNeeds(parent, _needs())
+
+    assert "UDS-DTC-NUMBER is marked removed in R23-11" in caplog.text
+
+
+def test_r23_11_does_not_warn_for_an_unpopulated_removed_member(caplog):
+    writer = ARXMLWriterR23_11(options={"validate": False})
+    parent = ET.Element("PARENT")
+
+    with caplog.at_level(logging.WARNING):
+        writer.writeDiagnosticEventNeeds(parent, DiagnosticEventNeeds(_package(), "Needs"))
+
+    assert "UDS-DTC-NUMBER is marked removed" not in caplog.text
 
 
 def test_r4_3_1_keeps_r4_only_members_from_the_base_writer():
@@ -136,5 +157,5 @@ def test_generated_overrides_cover_expected_directions():
     overrides = generator.compute_overrides()
     r4 = {class_name for class_name, _group, _method, _drops in overrides["R4.3.1"]}
     r23 = {class_name for class_name, _group, _method, _drops in overrides["R23-11"]}
-    assert {"EcucContainerDef", "RPortPrototype", "Sdg", "CompuScale", "DiagnosticEventNeeds"} <= r4
-    assert {"DiagnosticEventNeeds", "UdpNmEcu", "SwcInternalBehavior", "DiagnosticEventInfoNeeds", "Sdg", "CompuScale"} <= r23
+    assert {"EcucContainerDef", "RPortPrototype", "CompuScale", "DiagnosticEventNeeds"} <= r4
+    assert {"DiagnosticEventNeeds", "UdpNmEcu", "SwcInternalBehavior", "DiagnosticEventInfoNeeds"} <= r23
