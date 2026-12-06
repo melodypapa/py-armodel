@@ -10,12 +10,12 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 875 | 45.7% |
+| [x] Done | 876 | 45.8% |
 | [x] Deferred | 64 | 3.3% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 964 | 50.4% |
 | [ ] Implemented | 10 | 0.5% |
-| [ ] Created | 1 | 0.1% |
+| [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
 
 | Class Name                                              | Status      | Commit ID                                | Groups           |
@@ -335,7 +335,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ConditionalChangeNad`                                  | [ ] Deferred| N/A                                      | Group32          |
 | `ConfidenceInterval`                                    | [ ] Deferred| N/A                                      | Group35          |
 | `ConfigReferenceValue`                                  | [x] Done    | 7ed4c9a4a4                               | Group19          |
-| `ConfigurationVariant`                                  | [ ] Created | N/A                                      | Group19          |
+| `ConfigurationVariant`                                  | [x] Done    | 0d9b523a22                               | Group19          |
 | `ConsistencyNeeds`                                      | [ ] Deferred| N/A                                      | Group28          |
 | `ConstantReference`                                     | [x] Done    | 4853348ea0                               | Group9           |
 | `ConstantSpecification`                                 | [x] Done    | 265721a764                               | Group9           |

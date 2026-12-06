@@ -270,7 +270,7 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       mirrored test file, all 5 touched code files re-checked clean; no
       marker in batch mode.
 
-- [ ] `ConfigurationVariant` — AREnum — R3.2.3 markdown · Table 3.11, p.56
+- [x] `ConfigurationVariant` — AREnum — R3.2.3 markdown · Table 3.11, p.56 — commit 0d9b523a2 (stamped 2026-12-07, # Spec verified: R3.2.3)
   - module: M2/AUTOSARTemplates/ECUCParameterDefTemplate.py
   - note (Step 1): Table 3.11 AUTOSAR_ECU_Configuration.md l.1200; PDF caption
     confirmed on p.56 by direct pypdf scan (pdf_page.py reports no hit because the
