@@ -109,6 +109,15 @@ class TestLanguageSpecific:
         concrete_lang_spec.setValue(None)
         assert concrete_lang_spec.getValue() == value
 
+    def test_member_annotations(self):
+        """l is Optional[LEnum] and value is str, matching spec Mult. 1 (Rule 0003/0022)."""
+        import typing
+
+        assert typing.get_type_hints(LanguageSpecific.getL)["return"] == typing.Optional[LEnum]
+        assert typing.get_type_hints(LanguageSpecific.setL)["value"] == typing.Optional[LEnum]
+        assert typing.get_type_hints(LanguageSpecific.getValue)["return"] is str
+        assert typing.get_type_hints(LanguageSpecific.setValue)["value"] is str
+
 
 class TestLOverviewParagraph:
     """Test class for LOverviewParagraph class."""
