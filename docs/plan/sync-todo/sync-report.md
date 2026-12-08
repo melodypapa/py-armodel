@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 879 | 45.9% |
-| [x] Deferred | 61 | 3.2% |
+| [x] Done | 880 | 46.0% |
+| [x] Deferred | 60 | 3.1% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 963 | 50.3% |
 | [ ] Implemented | 10 | 0.5% |
@@ -1181,7 +1181,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `LVerbatim`                                             | [x] Done    | d616f3d1ef                               | Group9           |
 | `LabeledItem`                                           | [x] Done    | b414c541ec                               | Group21          |
 | `LabeledList`                                           | [x] Done    | 0a6cf6b09d                               | Group21          |
-| `LanguageSpecific`                                      | [x] Deferred| 4566d4d4f7                               | Group22          |
+| `LanguageSpecific`                                      | [x] Done    | 4566d4d4f7                               | Group22          |
 | `LatencyConstraintTypeEnum`                             | [ ] Deferred| N/A                                      | Group35          |
 | `LatencyTimingConstraint`                               | [ ] Deferred| N/A                                      | Group35          |
 | `LetDataExchangeParadigmEnum`                           | [ ] Deferred| N/A                                      | Group35          |
