@@ -84,7 +84,7 @@ class TestMultiLanguageOverviewParagraph:
     def test_multi_language_overview_paragraph_initialization(self):
         """Test that a MultiLanguageOverviewParagraph object can be initialized with default values."""
         multi_lang_overview_paragraph = MultiLanguageOverviewParagraph()
-        assert multi_lang_overview_paragraph.l2 == []
+        assert multi_lang_overview_paragraph.l2s == []
 
     def test_multi_language_overview_paragraph_l2_methods(self):
         """Test adding and getting LOverviewParagraph objects."""
@@ -98,6 +98,15 @@ class TestMultiLanguageOverviewParagraph:
 
         multi_lang_overview_paragraph.addL2(None)
         assert multi_lang_overview_paragraph.getL2s() == [l_overview_paragraph]
+
+    def test_member_annotations(self):
+        """l2 is a plural spec-* list backed by a dedicated typed field (Rule 0001.5/0003/0022)."""
+        import typing
+
+        assert typing.get_type_hints(MultiLanguageOverviewParagraph.getL2s)["return"] == typing.List[LOverviewParagraph]
+        assert typing.get_type_hints(MultiLanguageOverviewParagraph.addL2)["l2"] == typing.Optional[LOverviewParagraph]
+        paragraph = MultiLanguageOverviewParagraph()
+        assert paragraph.getL2s() is paragraph.l2s
 
 
 class TestMultilanguageLongName:
