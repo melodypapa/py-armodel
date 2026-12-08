@@ -164,6 +164,16 @@ class TestMultiLanguagePlainText:
         multi_lang_plain_text.addL10(None)
         assert multi_lang_plain_text.getL10s() == [l_plain_text]
 
+    def test_member_annotations(self):
+        """l10s is a dedicated List[LPlainText] field for Mult 1..* (Rule 0003/0022)."""
+        import typing
+
+        assert typing.get_type_hints(MultiLanguagePlainText.getL10s)["return"] == typing.List[LPlainText]
+        assert typing.get_type_hints(MultiLanguagePlainText.addL10)["value"] == typing.Optional[LPlainText]
+
+        paragraph = MultiLanguagePlainText()
+        assert paragraph.getL10s() is paragraph.l10s
+
 
 class TestMultiLanguageVerbatim:
     """Test class for MultiLanguageVerbatim class."""
