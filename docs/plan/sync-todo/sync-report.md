@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 877 | 45.8% |
-| [x] Deferred | 63 | 3.3% |
+| [x] Done | 878 | 45.9% |
+| [x] Deferred | 62 | 3.2% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 963 | 50.3% |
 | [ ] Implemented | 10 | 0.5% |
@@ -1306,7 +1306,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `MsrQueryResultChapter`                                 | [x] Done    | fb505d3551                               | Group3           |
 | `MsrQueryResultTopic1`                                  | [x] Done    | 09314bd3ad                               | Group3           |
 | `MsrQueryTopic1`                                        | [x] Done    | a09f0cdfbf                               | Group3           |
-| `MultiLanguageOverviewParagraph`                        | [x] Deferred| 8294e5eeab                               | Group22          |
+| `MultiLanguageOverviewParagraph`                        | [x] Done    | 8294e5eeab                               | Group22          |
 | `MultiLanguageParagraph`                                | [x] Done    | 77074563dc                               | Group3           |
 | `MultiLanguagePlainText`                                | [x] Deferred| 53af1b9a63                               | Group22          |
 | `MultiLanguageVerbatim`                                 | [x] Done    | e3087c471e                               | Group21          |
