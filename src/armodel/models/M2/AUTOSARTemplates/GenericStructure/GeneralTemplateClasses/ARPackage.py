@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 from abc import ABC
 
 if TYPE_CHECKING:
+    from armodel.models.M2.AUTOSARTemplates.GenericStructure.LifeCycles import LifeCycleState
     from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import (
         Baseline,
         DataFormatTailoring,
@@ -5604,7 +5605,6 @@ AclPermission.__bases__ = (ARElement,)
 AclRole.__bases__ = (ARElement,)
 ViewMapSet.__bases__ = (ARElement,)
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import RapidPrototypingScenario  # noqa: E402
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import LifeCycleState  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionManifest  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticClearDiagnosticInformationClass  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticClearResetEmissionRelatedInfoClass  # noqa: E402
@@ -12267,6 +12267,8 @@ class LifeCycleStateDefinitionGroup(ARElement):
         Returns:
             The created (or existing) LifeCycleState
         """
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.LifeCycles import LifeCycleState
+
         if not self.IsReferrableElementExists(short_name, LifeCycleState):
             state = LifeCycleState(self, short_name)
             self.addReferrableElement(state)

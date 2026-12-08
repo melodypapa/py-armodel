@@ -9,6 +9,7 @@ from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, RefType, RevisionLabelString
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprint
 
 
 class LifeCyclePeriod(ARObject):
@@ -340,3 +341,19 @@ class LifeCycleInfoSet(ARElement):
         if value is not None:
             self.usedLifeCycleStateDefinitionGroupRef = value
         return self
+
+
+class LifeCycleState(AtpBlueprint):
+    """This meta class represents one particular state in the LifeCycle."""
+
+    # LifeCycleState method parity checklist:
+    # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 12.2, p.388
+    # Spec verified: R23-11
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # (no methods — ZERO own members: Table 12.2 attribute section carries only the
+    # "-" placeholder row, so the class defines no __init__ of its own and contributes
+    # nothing beyond the AtpBlueprint base (Base row: ARObject, AtpBlueprint,
+    # AtpBlueprintable, Identifiable, MultilanguageReferrable, Referrable); the
+    # inherited blueprintPolicys aggregation keeps its reader/writer coverage on
+    # AtpBlueprint. Aggregated by LifeCycleStateDefinitionGroup.lcState; the
+    # LIFE-CYCLE-STATE XML element is covered by that aggregator's sync.)
