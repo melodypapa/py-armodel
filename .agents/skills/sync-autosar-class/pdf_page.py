@@ -31,10 +31,16 @@ _REPO_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."
 CACHE_FILE = os.path.join(_REPO_ROOT, ".pdf_table_cache.json")
 AUTOSAR_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "autosar")
 
+# pypdf extracts typographic ligatures from the PDFs (e.g. "ConﬁgurationVariant"
+# with U+FB01 in R3.2.3/AUTOSAR_ECU_Configuration.pdf). Normalize them before the
+# caption regex so a class name is not truncated to its prefix ("Con").
+_LIGATURES = str.maketrans({"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl", "\ufb05": "st", "\ufb06": "st"})
+_INDEX_VERSION = 2
+
 
 def _pypdf_text(reader, page_index):
     page = reader.pages[page_index]
-    return page.extract_text() or ""
+    return (page.extract_text() or "").translate(_LIGATURES)
 
 
 def scan_pdf(pdf_path):
@@ -74,10 +80,10 @@ def get_pdf_tables(pdf_path, refresh=False):
     index = load_cached_index()
     mtime = os.path.getmtime(pdf_path)
     entry = index.get(pdf_path)
-    if not refresh and entry is not None and entry.get("mtime") == mtime and "tables" in entry:
+    if not refresh and entry is not None and entry.get("mtime") == mtime and entry.get("version") == _INDEX_VERSION and "tables" in entry:
         return entry["tables"]
     tables = scan_pdf(pdf_path)
-    index[pdf_path] = {"mtime": mtime, "tables": tables}
+    index[pdf_path] = {"mtime": mtime, "version": _INDEX_VERSION, "tables": tables}
     save_cached_index(index)
     return tables
 

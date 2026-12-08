@@ -270,17 +270,114 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       mirrored test file, all 5 touched code files re-checked clean; no
       marker in batch mode.
 
-- [ ] `ConfigurationVariant` — AREnum — source TBC (R3.2.3 AUTOSAR_ECU_Configuration Table 3.11, p.56 — locate at Step 1)
+- [x] `ConfigurationVariant` — AREnum — R3.2.3 markdown · Table 3.11, p.56 — commit 0d9b523a2 (stamped 2026-12-07, # Spec verified: R3.2.3)
   - module: M2/AUTOSARTemplates/ECUCParameterDefTemplate.py
-  - [ ] Step 1 — Sync members & description from spec
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - note (Step 1): Table 3.11 AUTOSAR_ECU_Configuration.md l.1200; PDF caption
+    confirmed on p.56 by direct pypdf scan (pdf_page.py reports no hit because the
+    PDF extracts the title as "ConﬁgurationVariant" with the U+FB01 ligature, so
+    its `[A-Za-z0-9_\-]` regex indexes the caption as class "Con" — the page
+    number is real and is cited in `# Spec:`). Enumeration header → AREnum (Rule 0001.1); Package
+    M2::AUTOSARTemplates::ECUCParameterDefTemplate (src location matches). Note
+    "Specifies the possible Configuration Variants used for AUTOSAR BSW Modules."
+    5 literals in displayed order (space-wrapped identifiers and hyphenated
+    line-break joins normalized): VariantLinkTime, VariantPostBuild,
+    VariantPostBuildLoadable, VariantPostBuildSelectable, VariantPreCompile. Member
+    values = R3.2.3 XSD simpleType CONFIGURATION-VARIANT (AUTOSAR.xsd l.29311) facets
+    VARIANT-LINK-TIME, VARIANT-POST-BUILD, VARIANT-POST-BUILD-LOADABLE,
+    VARIANT-POST-BUILD-SELECTABLE, VARIANT-PRE-COMPILE (Rules 0010/0011/0031 —
+    wire tokens, not the camelCase spec literals); R3.2.3 XSD appinfo carries no
+    atp.EnumerationLiteralIndex tag → literal comments carry description only.
+    This class is the R3.2.3 placeholder target for
+    ModuleConfiguration.implementationConfigVariant (Table 3.9 configVariant,
+    ECUCParameterDefTemplate pkg — same file). Drift: src is an empty stub
+    (docstring only, no literals, no `__init__`, no checklist, no marker).
+    Not VP-capable (enum); no Rule 0001.10 missing referenced classes.
+  - [x] Step 1 — Sync members & description from spec
+  - [x] Step 2 — Write model class unit test (Red)
+    - note (Step 2): added TestConfigurationVariant to both mirrored
+      test_ECUCParameterDefTemplate.py copies — instantiation (isinstance AREnum),
+      wire-value constant pins, validateEnumValue over all 5 literals + invalid
+      rejection, displayed-order getEnumValues, setValue/getValue chaining, class
+      docstring + 5 literal comments verbatim (inspect.getsource). Seen Red 5
+      failed / 238 deselected — `TypeError: AREnum.__init__() missing 1 required
+      positional argument: 'enum_values'` and the literal-comment pin found only
+      the docstring stub.
+  - [x] Step 3 — Implement model class (Green)
+    - note (Step 3): field-to-spec cross-check both directions PASSES — Base AREnum
+      (Rule 0010), 5 literals 1:1 with Table 3.11 in displayed order, member names
+      spec literal → UPPER_SNAKE, values the R3.2.3 XSD `CONFIGURATION-VARIANT`
+      facets (wire tokens per Rule 0031), `__init__` passes all 5 in facet order so
+      `ConfigurationVariant()` is instantiable. No fabricated/flattened members
+      (enum has no attributes). Stub had no members to relocate. Green: mirrored
+      model suites 19 passed; `armodel.ConfigurationVariant` top-level export
+      resolves.
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+    - note (Step 4): class docstring + all 5 literal comments diffed against the
+      R3.2.3 markdown Table 3.11 (l.1205 Note, l.1207-1211 descriptions) and the
+      XSD simpleType documentation — verbatim. No `atp.EnumerationLiteralIndex`
+      tag exists in the R3.2.3 XSD appinfo or the markdown table, so no Tags tail
+      is fabricated (Rule 0001.11/0012 verbatim wins over the generic Rule 0011
+      template). `__init__` has no docstring (enum pattern). Wipe+rewrite would
+      be byte-identical.
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+    - note (Step 5): ADDED TestModuleConfigurationWrite
+      .test_round_trip_configuration_variant_wire_tokens in
+      test_writer_ecuc_values_variant.py — sets VARIANT-POST-BUILD-LOADABLE (a
+      literal only ConfigurationVariant has), save → reload through
+      MODULE-CONFIGURATION, asserts isinstance ConfigurationVariant + the value.
+      Seen Red: `isinstance(<ARLiteral object>, ConfigurationVariant)` is False —
+      readModuleConfiguration used getChildElementOptionalLiteral, so the enum
+      type was dropped on parse.
+  - [x] Step 6 — Update parser & writer (Green)
+    - note (Steps 5/6): the enum is consumed by the stamped R3.2.3
+      ModuleConfiguration.implementationConfigVariant, whose Rule 0001.10
+      placeholder was the R23-11 EcucConfigurationVariantEnum. Since this is the
+      class's own pass (tracker: "switch to the real type when that class gets its
+      own pass"), the placeholder was resolved: model field/getter/setter retyped
+      to Optional[ConfigurationVariant]; parser readModuleConfiguration switched
+      from getChildElementOptionalLiteral (bare ARLiteral) to
+      getChildElementOptionalEnumValue(..., ConfigurationVariant) (Rule 0031);
+      writer's setChildElementOptionalLiteral kept (literal helper acceptable for
+      enum values). Model annotation pins + set test + two writer tests moved to
+      the real type; the gate's excluded-enum set renamed NON_GATE_ENUMS with the
+      R3.2.3-only rationale (class is now instantiable). Green: affected model/
+      parser/writer/gate suites 11515 passed, integration 50 passed, gate 3 passed;
+      the new round-trip asserts VARIANT-POST-BUILD-LOADABLE — a literal absent
+      from the R23-11 placeholder — survives save→reload as ConfigurationVariant.
+  - [x] Step 7 — Update checklist comment
+    - note (Step 7): 6-column enum block written above `__init__` —
+      `# Spec: R3.2.3/AUTOSAR_ECU_Configuration.pdf, Table 3.11, p.56` (PDF caption
+      verified by direct pypdf scan; pdf_page.py misses it on the U+FB01 ligature),
+      `# Columns:` header, `# (no methods)` note naming the consuming class, single
+      `[x] __init__` row with release `R3.2.3`; marker deferred to 9b.
+      `audit_class.py ConfigurationVariant ModuleConfiguration` → both PASS.
+  - [x] Step 8 — Deviations
+    - note (Step 8): No deviations for ConfigurationVariant — the 5 literals are
+      1:1 with Table 3.11, values are the R3.2.3 XSD wire tokens (Rule 0031), no
+      fabricated Tags tail (R3.2.3 XSD/markdown carry no EnumerationLiteralIndex),
+      no missing referenced classes. "No deviations" section + provenance note
+      appended to docs/examples/method_deviation_by_class.md. The ModuleConfiguration
+      Rule 0001.10 type placeholder (tracker row + checklist deviation #3) was
+      RESOLVED in this pass by the real type switch (Steps 5/6). v2 tracker has no
+      ConfigurationVariant entry (nothing to reconcile).
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a green (26731 passed / 0 failed,
+    lint clean, black clean on touched files, audit PASS, validation gate 4 passed);
+    9b user-confirmed 2026-12-07, marker `# Spec verified: R3.2.3` written
+    - note (Step 9 — PDF page check): `pdf_page.py` originally reported no caption
+      for this class because pypdf extracts "ConﬁgurationVariant" (U+FB01 ligature)
+      and the script's caption regex indexes it as class "Con". Fixed the skill's
+      page-number check (`pdf_page.py`: ligature normalization + cache version bump;
+      `rules.md` Rule 0002: mandatory `p.NN` check + direct-scan fallback;
+      `SKILL.md`: same note) — `pdf_page.py ConfigurationVariant --refresh` now
+      prints `R3.2.3/AUTOSAR_ECU_Configuration.pdf | Table 3.11: ConfigurationVariant
+      | p.56`. The three skill copies are hardlinks, so one edit updated all.
+    - note (Step 9 — validation gate): added
+      tests/test_armodel/validation/test_configuration_variant_compat.py (4 tests)
+      codifying the Rule 0031 compatibility check: literals == R3.2.3 XSD facets
+      both directions, setValue accepts only facets (rejects LINK / VARIANT-LINKTIME /
+      empty / lowercase; None no-op), emitted token validates against the bundled
+      R3.2.3 XSD (bogus token rejected by the enumeration facet), parser strict
+      raises NotImplementedError / warning mode leaves the member unset. 4 passed.
 - [x] `ModuleConfiguration` — ARElement — source TBC (locate table at Step 1) — commit 5cedb145b (stamped 2026-10-06, # Spec verified: R3.2.3)
   - module: M2/AUTOSARTemplates/ECUCDescriptionTemplate.py
   - note (Step 1): R3.2.3-only class — Table 3.30 AUTOSAR_ECU_Configuration.md
