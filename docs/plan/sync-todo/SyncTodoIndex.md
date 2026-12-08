@@ -957,7 +957,7 @@ Status: **63/75** completed
 | `PgwideEnum`                           | [x] Done     | 1649678501 |
 | `MultiLanguagePlainText`               | [x] Done     | 53af1b9a63 |
 | `LanguageSpecific`                     | [x] Done     | 4566d4d4f7 |
-| `LEnum`                                | [x] Done*    | 4566d4d4f7 |
+| `LEnum`                                | [x] Done     | 4566d4d4f7 |
 | `AclPermission`                        | [x] Done     | 98b8e859a6 |
 | `AclObjectSet`                         | [x] Done     | dfa3b7fe4c |
 | `AclOperation`                         | [x] Done     | f92ac0b7e1 |

@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 880 | 46.0% |
-| [x] Deferred | 60 | 3.1% |
+| [x] Done | 881 | 46.0% |
+| [x] Deferred | 59 | 3.1% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 963 | 50.3% |
 | [ ] Implemented | 10 | 0.5% |
@@ -1172,7 +1172,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `KeepWithPreviousEnum`                                  | [x] Done    | d447cf2a51                               | Group3           |
 | `Keyword`                                               | [x] Done    | 4ed5a2fe2d                               | Group7           |
 | `KeywordSet`                                            | [x] Done    | a6a1d31ccc                               | Group7           |
-| `LEnum`                                                 | [x] Deferred| 4566d4d4f7                               | Group22          |
+| `LEnum`                                                 | [x] Done    | 4566d4d4f7                               | Group22          |
 | `LGraphic`                                              | [x] Done    | e4b1acf6c9                               | Group3           |
 | `LLongName`                                             | [x] Done    | c09bc8067d                               | Group21          |
 | `LOverviewParagraph`                                    | [x] Done    | 764ef1c589                               | Group9           |
