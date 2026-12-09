@@ -802,10 +802,12 @@ end user's explicit confirmation. When every item passes, the `# Spec verified:
   `X.py` + `X/` shadowing pair; consumers (parser, writer, tests) import it from the
   defining package via explicit imports (no new `import *`); `armodel.<ClassName>`
   resolves at runtime (top-level export chain intact); the class was not added to
-  `INTENTIONALLY_UNEXPORTED_MODULES` or `KNOWN_NAME_COLLISION_CLASSES`. The automation
-  never checks location conventions — verify by Glob/Grep plus a runtime import check
-  during 9b. (ReferenceBase, 2026-08: stamped-then-caught — the user had to request this
-  check manually, so it is now an explicit gate item.)
+  `INTENTIONALLY_UNEXPORTED_MODULES` or `KNOWN_NAME_COLLISION_CLASSES`. `audit_class.py
+  LOCATION` checks the module against the spec `Package` row mechanically (directory
+  mismatch FAILs; file-shape/tail naming warns) — at 9b confirm by eye only what the check
+  warns about, plus the runtime import. (ReferenceBase, 2026-08: stamped-then-caught — the
+  user had to request this check manually, so it is now an explicit gate item; 2026-12:
+  LifeCycleState repeated the failure and the `LOCATION` audit check closed the gap.)
 - **Rule 0014 (deviations resolved)** — every `naming`/`type`/`missing` deviation row
   is fixed and **removed**; only accepted deviations remain (`atpDerived`,
   `deprecated (atp.Status=removed)`, `added convenience property`,
@@ -881,6 +883,19 @@ subpackages:
   `__all__`) so it reaches `models/__init__.py`, and remove it from
   `INTENTIONALLY_UNEXPORTED_MODULES`. A name colliding at top level goes into
   `KNOWN_NAME_COLLISION_CLASSES`.
+- **Wrong-module remediation (the LifeCycleState move):** when the class under sync is
+  physically defined in a module other than its spec `Package` row — typical hosts:
+  batch-generated stubs and the shared mega-modules (`ARPackage.py`, `ArObject.py`,
+  `Identifiable.py`) — the move is part of this sync, not a deferred cleanup:
+  `audit_class.py LOCATION` FAILs the class at the session-entry gate, at Step 7, and at
+  9a until the move is done. Move the class **and** its mirrored test to the Rule-0007
+  module, update **every** import site (parser, writer, ARPackage aggregator, tests),
+  break aggregator cycles with `TYPE_CHECKING` + function-local imports where needed
+  (Rules 0003/0005), preserve the top-level `armodel.<ClassName>` export chain, then
+  re-run the full battery — the move surfaces latent broken imports. Never sync in place
+  on a `LOCATION` FAIL: the checklist and stamp would certify the wrong home (the
+  2026-12 LifeCycleState case — the mismatch was even written into a source comment and
+  Steps 1–8 still passed).
 
 ---
 

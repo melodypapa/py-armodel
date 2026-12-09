@@ -170,6 +170,4 @@ class AtpBlueprintMapping(ARObject, ABC):
         return self
 
 
-
-
 __all__ = ["AtpBlueprintable", "AtpBlueprint", "AtpBlueprintMapping", "BlueprintPolicy"]
