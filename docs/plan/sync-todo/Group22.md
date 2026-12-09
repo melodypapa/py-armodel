@@ -335,7 +335,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-09: full suite **26,813 passed / 1 skipped** (re-run after the package move); `audit_class.py LifeCycleState` **PASS, 3 warnings** — all expected/benign for a zero-member class at its new Rule-0007 location: no `__init__` to sit above, marker with no `[x]` rows to certify, and a SPEC-BASE warning whose claim is disproved by the audit's own base map (`spec_top = AtpBlueprint`, `_most_derived(reachable) = AtpBlueprint`, MRO confirms the chain); member-annotation gate + integration 53 passed; ruff + flake8 + ty clean; black clean on all touched files; set-based `checklist == methods` PASS 0==0; 7 class-scoped tests green. **9b confirmed by user 2026-12-09** — first conditionally ("check the package is right"), then explicitly approved the move to `LifeCycles.py`. All blind-spot checks pass: zero-own-member shape per spec, Base `AtpBlueprint` (most-derived), verbatim class docstring, direct `readIdentifiable`/`writeIdentifiable` base helpers, no failures. Marker `# Spec verified: R23-11` written (Rule 0012.1); sync commit `8f363946f`
 
-- [ ] `ViewMapSet` — ARElement — R23-11 FO_TPS_GenericStructureTemplate Table 14.1, p.401 — sync commit: f6dc7bb59
+- [x] `ViewMapSet` — ARElement — R23-11 FO_TPS_GenericStructureTemplate Table 14.1, p.401 — sync commit: f6dc7bb59
   - module: M2/AUTOSARTemplates/GenericStructure/ViewMapSet.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -345,7 +345,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (15,092 passed / 0 failed full battery, lint clean, black-check clean on branch-touched files); 9b deferred to batch confirmation (user instruction)
+  - [x] Step 9 — Verify (9a) + confirm (9b)
+    - note (9b, 2026-12-09 — deferred batch closeout, Rule 0026): the row's "9a passed / 9b deferred" prose was a claim, not evidence; re-audited the class against source before stamping — no drift found. `audit_class.py ViewMapSet` PASS (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/SPACING/DOC/DOCTAIL/BASE/LOCATION clean; MEMBER reaches ViewMap indirectly via shared helpers); class Note (incl. `Tags: atp.recommendedPackage=ViewMapSets`) + single `viewMap` Note verbatim at inline comment + getter; 1 spec attr modeled with plural `viewMaps` list + `createViewMap(short_name)` factory (ViewMap is Identifiable); most-derived base `ARElement` confirmed by runtime MRO via the `ARPackage.py:5606` late-bind; reader/writer call `readIdentifiable`/`writeIdentifiable` directly, XML order matches XSD group `VIEW-MAP-SET`; Rule 0007 package path verified (`M2::…::GenericStructure::ViewMapSet` → `GenericStructure/ViewMapSet.py`, no violation); no tracker section. 9a: full suite 26,828 passed / 1 skipped, 12 class-scoped tests + annotation gate 3 passed, lint (flake8/ruff/ty) clean, black-check clean (2960 files), checklist 3==3 in source order. 9b confirmed by the user 2026-12-09; marker written.
 
 - [ ] `ViewMap` — Identifiable — R23-11 FO_TPS_GenericStructureTemplate Table 14.2, p.401 — sync commit: b48c08bba
   - module: M2/AUTOSARTemplates/GenericStructure/ViewMapSet.py
