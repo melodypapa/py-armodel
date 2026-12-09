@@ -959,10 +959,10 @@ class TestViewMap:
         assert obj.getShortName() == "TestViewMap"
         assert isinstance(obj, Identifiable)
         assert obj.getFirstElementRefs() == []
-        assert obj.getFirstElementIRefs() == []
+        assert obj.getFirstElementInstanceIRefs() == []
         assert obj.getRole() is None
         assert obj.getSecondElementRefs() == []
-        assert obj.getSecondElementIRefs() == []
+        assert obj.getSecondElementInstanceIRefs() == []
 
     def test_get_set_role(self):
         """
@@ -999,21 +999,21 @@ class TestViewMap:
         obj.addFirstElementRef(None)
         assert obj.getFirstElementRefs() == [ref]  # None is a no-op
 
-    def test_add_get_first_element_irefs(self):
+    def test_add_get_first_element_instance_irefs(self):
         """
-        Test getFirstElementIRefs and addFirstElementIRef round-trip and None no-op.
+        Test getFirstElementInstanceIRefs and addFirstElementInstanceIRef round-trip and None no-op.
         """
         obj = self._create_view_map()
 
-        assert obj.getFirstElementIRefs() == []
+        assert obj.getFirstElementInstanceIRefs() == []
 
         iref = AnyInstanceRef()
-        result = obj.addFirstElementIRef(iref)
+        result = obj.addFirstElementInstanceIRef(iref)
         assert result is obj  # method chaining
-        assert obj.getFirstElementIRefs() == [iref]
+        assert obj.getFirstElementInstanceIRefs() == [iref]
 
-        obj.addFirstElementIRef(None)
-        assert obj.getFirstElementIRefs() == [iref]  # None is a no-op
+        obj.addFirstElementInstanceIRef(None)
+        assert obj.getFirstElementInstanceIRefs() == [iref]  # None is a no-op
 
     def test_add_get_second_element_refs(self):
         """
@@ -1032,21 +1032,21 @@ class TestViewMap:
         obj.addSecondElementRef(None)
         assert obj.getSecondElementRefs() == [ref]  # None is a no-op
 
-    def test_add_get_second_element_irefs(self):
+    def test_add_get_second_element_instance_irefs(self):
         """
-        Test getSecondElementIRefs and addSecondElementIRef round-trip and None no-op.
+        Test getSecondElementInstanceIRefs and addSecondElementInstanceIRef round-trip and None no-op.
         """
         obj = self._create_view_map()
 
-        assert obj.getSecondElementIRefs() == []
+        assert obj.getSecondElementInstanceIRefs() == []
 
         iref = AnyInstanceRef()
-        result = obj.addSecondElementIRef(iref)
+        result = obj.addSecondElementInstanceIRef(iref)
         assert result is obj  # method chaining
-        assert obj.getSecondElementIRefs() == [iref]
+        assert obj.getSecondElementInstanceIRefs() == [iref]
 
-        obj.addSecondElementIRef(None)
-        assert obj.getSecondElementIRefs() == [iref]  # None is a no-op
+        obj.addSecondElementInstanceIRef(None)
+        assert obj.getSecondElementInstanceIRefs() == [iref]  # None is a no-op
 
 
 class TestDiagnosticParameterElement:
