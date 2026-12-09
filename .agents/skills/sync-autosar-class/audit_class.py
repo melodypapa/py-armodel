@@ -47,6 +47,16 @@ eyeball these — see Rule 0024 / 0025 in rules.md):
            `RefType` (Rule 0001.5). Fails on the wrong element type; warns when
            the container shape does not match the suffix.
 
+  NAME     Rule 0001.5's other half: a member's base name must be verbatim from
+           the cited spec table's `Attribute` column, with the Kind suffix
+           appended (`ref`→Ref/Refs, `iref`→IRef/IRefs, `tref`→TRef/TRefs) and a
+           plural list for `*`. Catches a correct suffix on a truncated base name
+           (`firstElementIRefs` where the spec says `firstElementInstance`), which
+           ROWS/TREF/member-annotation gates all accept because they compare the
+           source against itself. FAILs only on a confident near-miss (a field
+           with the right suffix but a different base); ambiguous extraction,
+           `aggr`/`attr` members, and reproductions stay INFO/WARN.
+
   DOC      `__init__` carries no docstring (Rule 0012.2.4). A `Tags:`/`Stereotypes:`
            tail in a class / `__init__` member / accessor docstring is **expected**
            and reported as INFO — the spec `Note` is copied verbatim including the
@@ -742,6 +752,103 @@ def _spec_base_rows() -> Dict[Tuple[str, str, str], Optional[Tuple[str, ...]]]:
     return out
 
 
+def _norm_spec_attr(name: str) -> str:
+    """Spec `Attribute` names are PDF conversions: `firstElement Instance` is one
+    identifier wrapped across a line, and `(ordered)` is a qualifier rather than
+    part of the name. Strip both without changing case."""
+    name = re.sub(r"\([^)]*\)", "", name)
+    name = re.sub(r"\s+", "", name)
+    return name.strip().strip("|").strip()
+
+
+@lru_cache(maxsize=None)
+def _spec_attr_rows_for_doc(corpus: str, doc: str) -> Dict[str, List[Tuple[str, str, str]]]:
+    """{table id: [(name, mult, kind), ...]} for one spec document.
+
+    Parsed lazily per cited document so a single-class audit pays only for the
+    one markdown file it cites, not the whole corpus. Mirrors `_spec_base_rows`'
+    page-split attribution: a `|` block is tied to the caption naming the class
+    it declares (captions may trail the body, page breaks repeat headers and
+    captions). Only rows after an `Attribute` header are collected.
+    """
+    out: Dict[str, List[Tuple[str, str, str]]] = {}
+    path = _REPO_ROOT / "autosar" / corpus / "markdown" / (doc + ".md")
+    if not path.is_file():
+        return out
+    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    caption_re = re.compile(r"^#{0,3}\s*Table\s+([0-9A-Z]+\.[0-9]+):\s*(.+)$")
+    decl_re = re.compile(r"^\s*\|\s*(?:Class|Enumeration|Primitive)\s*\|\s*([A-Za-z0-9_]+)")
+    blocks: List[Tuple[int, int, str]] = []
+    i = 0
+    while i < len(lines):
+        if lines[i].lstrip().startswith("|"):
+            j = i
+            cls_name = ""
+            while j < len(lines) and lines[j].lstrip().startswith("|"):
+                if not cls_name:
+                    m = decl_re.match(lines[j])
+                    if m:
+                        cls_name = m.group(1)
+                j += 1
+            blocks.append((i, j, cls_name))
+            i = j
+        else:
+            i += 1
+    caps: List[Tuple[int, str, str]] = []
+    for k, line in enumerate(lines):
+        m = caption_re.match(line)
+        if m:
+            caps.append((k, m.group(1), m.group(2)))
+    for b_start, b_end, cls_name in blocks:
+        if not cls_name or not caps:
+            continue
+        candidates = [c for c in caps if _norm_caption(c[2]) == _norm_caption(cls_name)]
+        pos, table_id, _ = min(candidates or caps, key=lambda c: abs(c[0] - b_start))
+        if candidates and abs(pos - b_start) > 40:
+            continue  # page-split fragment too far from a same-name caption
+        attrs: List[Tuple[str, str, str]] = []
+        in_attrs = False
+        for line in lines[b_start:b_end]:
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if not cells:
+                continue
+            if cells[0].lower() == "attribute" and len(cells) >= 4 and cells[1].lower() == "type":
+                in_attrs = True
+                continue
+            if not in_attrs or len(cells) < 4:
+                continue
+            name = _norm_spec_attr(cells[0])
+            if not name or name.startswith("-") or name.lower() in ("attribute", "type"):
+                continue
+            attrs.append((name, cells[2], cells[3]))
+        if attrs:
+            merged = out.setdefault(table_id, [])
+            for a in attrs:
+                if a not in merged:
+                    merged.append(a)
+    return out
+
+
+_KIND_SUFFIX = {"ref": ("Ref", "Refs"), "iref": ("IRef", "IRefs"), "tref": ("TRef", "TRefs")}
+
+
+def _expected_spec_member(spec_name: str, mult: str, kind: str) -> Optional[str]:
+    """Expected Python field name for a spec Attribute row, per Rule 0001.5."""
+    base = spec_name[:1].lower() + spec_name[1:]
+    if not base:
+        return None
+    multi = "*" in mult
+    suffixes = _KIND_SUFFIX.get(kind.lower())
+    if suffixes is not None:
+        return base + (suffixes[1] if multi else suffixes[0])
+    if kind.lower() in ("aggr", "attr", ""):
+        if multi and not base.endswith("s"):
+            base += "s"
+        return base
+    return None  # unknown Kind — not mechanically judgeable
+
+
+@lru_cache(maxsize=None)
 def _late_binds() -> Dict[str, List[str]]:
     """Classes rebased at import time via `ClassName.__bases__ = (...)`.
 
@@ -1961,6 +2068,93 @@ def check_pattern(rep: Report, node: ast.ClassDef) -> None:
 # --------------------------------------------------------------------------- #
 
 
+def check_name(rep: Report, cls: str, node: ast.ClassDef, blk_lines: Sequence[str]) -> None:
+    """Rule 0001.5 (name half): the spec `Attribute` base name must survive verbatim.
+
+    `ROWS` compares the checklist against the source, `TREF` checks only the type
+    of names already ending in `TRef`, and the annotation gate checks annotation
+    *form* — so `firstElementIRefs` for spec `firstElementInstance` passes all of
+    them. This is the only check that reads the spec's `Attribute` names.
+
+    A FAIL needs a confident near-miss: a model field with the correct Kind
+    suffix whose base is a truncated form of the spec base. Everything else
+    (no readable rows, an `aggr`/`attr` plural difference, a reproduction table,
+    a missing member with no near-miss) stays INFO so already-stamped classes
+    are not broken by heuristic extraction.
+    """
+    if is_enum(node):
+        return
+    specs = [x for x in blk_lines if x.startswith("# Spec:")]
+    if not specs:
+        return
+    rows: List[Tuple[str, str, str]] = []
+    for spec in specs:
+        if "xsd" in spec:
+            continue
+        m = _CITATION_RE.search(spec)
+        if not m:
+            continue
+        platform, template, table_id = m.group(1), m.group(2), m.group(3)
+        corpus = "R4.3.1" if platform is None else "R23-11"
+        doc = f"AUTOSAR_{platform}_TPS_{template}" if platform else f"AUTOSAR_TPS_{template}"
+        captions = ((_spec_tables().get(corpus) or {}).get(doc) or {}).get(table_id) or []
+        if captions and not any(cls.lower() in c.lower() or cls.lower().endswith(c.lower()) for c in captions):
+            continue  # reproduction / recorded rename — CITATION already reports it
+        rows.extend(_spec_attr_rows_for_doc(corpus, doc).get(table_id, []))
+    if not rows:
+        rep.info("NAME", "no readable `Attribute` rows for the cited table — member names verified by 9b eye check")
+        return
+
+    fields: Set[str] = set()
+    for stmt in node.body:
+        if isinstance(stmt, ast.AnnAssign) and isinstance(stmt.target, ast.Name):
+            fields.add(stmt.target.id)
+        elif isinstance(stmt, ast.FunctionDef) and stmt.name in ("__init__", "clear"):
+            for n in ast.walk(stmt):
+                if isinstance(n, ast.AnnAssign) and isinstance(n.target, ast.Attribute) and isinstance(n.target.value, ast.Name) and n.target.value.id == "self":
+                    fields.add(n.target.attr)
+    have = {f.lower() for f in fields}
+
+    matched = 0
+    problems: List[Tuple[str, str, str, str]] = []
+    unmatched: List[str] = []
+    for name, mult, kind in rows:
+        expected = _expected_spec_member(name, mult, kind)
+        if expected is None:
+            continue
+        if expected.lower() in have:
+            matched += 1
+            continue
+        suffixes = _KIND_SUFFIX.get(kind.lower())
+        if suffixes is None:
+            continue  # aggr/attr plural form is not mechanically decidable
+        suffix = suffixes[1] if "*" in mult else suffixes[0]
+        expected_base = expected[: -len(suffix)]
+        near = [f for f in fields if f.lower().endswith(suffix.lower()) and f.lower() != expected.lower()]
+        close = []
+        for f in near:
+            base = f[: -len(suffix)]
+            b = base.lower()
+            e = expected_base.lower()
+            if len(b) >= 3 and (e.startswith(b) or e.endswith(b) or b in e):
+                close.append(f)
+        if len(close) == 1:
+            problems.append((name, kind, expected, close[0]))
+        else:
+            unmatched.append(name)
+    if problems:
+        for name, kind, expected, found in problems:
+            rep.fail(
+                "NAME",
+                "Rule 0001.5: spec `Attribute` `%s` (Kind `%s`) requires field `%s`, but the model has `%s` — the base name must be verbatim from the spec"
+                % (name, kind, expected, found),
+            )
+    elif unmatched:
+        rep.info("NAME", "%d spec member(s) have no mechanical name match (%s) — verify by hand" % (len(unmatched), ", ".join(unmatched[:5])))
+    else:
+        rep.ok("NAME", "all %d spec member names match model fields with Kind suffixes" % matched)
+
+
 def check_tref(rep: Report, node: ast.ClassDef, text: str) -> None:
     if is_enum(node):
         return
@@ -2042,6 +2236,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_write_order(rep, cls, enum)
     check_version_override(rep, cls, enum)
     check_members(rep, cls, node, enum)
+    check_name(rep, cls, node, blk_lines)
     check_tref(rep, node, text)
     check_pattern(rep, node)
     return rep
