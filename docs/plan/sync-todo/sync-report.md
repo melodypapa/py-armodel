@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 887 | 46.3% |
-| [x] Deferred | 57 | 3.0% |
+| [x] Done | 888 | 46.4% |
+| [x] Deferred | 56 | 2.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 960 | 50.2% |
 | [ ] Implemented | 10 | 0.5% |
@@ -166,7 +166,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswDataSendPolicy`                                     | [x] Done    | ccacff4a64                               | Group4           |
 | `BswDirectCallPoint`                                    | [x] Done    | 518ebf6a09                               | Group13          |
 | `BswDistinguishedPartition`                             | [x] Deferred| 80d341994f                               | Group22          |
-| `BswEntryKindEnum`                                      | [x] Deferred| 1a5b05b196                               | Group22          |
+| `BswEntryKindEnum`                                      | [x] Done    | 037ebab46a                               | Group22          |
 | `BswEntryRelationship`                                  | [x] Done    | 1872edcae1                               | Group13          |
 | `BswEntryRelationshipEnum`                              | [x] Done    | ff1903b513                               | Group13          |
 | `BswEntryRelationshipSet`                               | [x] Done    | cdbfc4ebf0                               | Group13          |
