@@ -967,7 +967,7 @@ Status: **66/75** completed
 | `LifeCycleState`                       | [x] Done     | 8f363946f9 |
 | `ViewMapSet`                           | [x] Done     | e1545de7b3 |
 | `ViewMap`                              | [x] Done     | 92ba51c0c1 |
-| `BswModuleDescription`                 | [x] Done*    | 1a5b05b196 |
+| `BswModuleDescription`                 | [x] Done     | 813d532890 |
 | `BswModuleEntry`                       | [x] Done*    | 1a5b05b196 |
 | `BswEntryKindEnum`                     | [x] Done*    | 1a5b05b196 |
 | `BswExecutionContext`                  | [x] Done*    | 1a5b05b196 |

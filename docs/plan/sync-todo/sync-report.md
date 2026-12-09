@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 885 | 46.2% |
-| [x] Deferred | 59 | 3.1% |
+| [x] Done | 886 | 46.3% |
+| [x] Deferred | 58 | 3.0% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 960 | 50.2% |
 | [ ] Implemented | 10 | 0.5% |
@@ -192,7 +192,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswModuleCallPoint`                                    | [x] Done    | 879aacf8c4                               | Group13          |
 | `BswModuleClientServerEntry`                            | [x] Done    | f57417a6a2                               | Group13          |
 | `BswModuleDependency`                                   | [x] Done    | 7686874a67                               | Group13          |
-| `BswModuleDescription`                                  | [x] Deferred| 1a5b05b196                               | Group22          |
+| `BswModuleDescription`                                  | [x] Done    | 813d532890                               | Group22          |
 | `BswModuleEntity`                                       | [x] Deferred| 88b336bfe9                               | Group22          |
 | `BswModuleEntry`                                        | [x] Deferred| 1a5b05b196                               | Group22          |
 | `BswModuleTiming`                                       | [ ] Deferred| N/A                                      | Group35          |
