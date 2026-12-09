@@ -9,7 +9,6 @@ import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticIndicatorTypeEnum
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import LifeCycleState
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticCommonElement
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticServiceInstance
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import (
@@ -184,6 +183,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     TimeValue,
     UriString,
 )
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.LifeCycles import LifeCycleState
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.RolesAndRights import (
     AclObjectSet,
     AclOperation,
@@ -3568,6 +3568,7 @@ class TestDiagnosticTroubleCode:
         Test that __init__ carries no docstring.
         """
         assert DiagnosticTroubleCode.__init__.__doc__ is None
+
 
 class TestDiagnosticTroubleCodeGroup:
     """

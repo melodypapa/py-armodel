@@ -61,6 +61,15 @@ eyeball these — see Rule 0024 / 0025 in rules.md):
            Table 9.16 ends in Referrable) silently drops the inherited
            SHORT-NAME from its XML while every checklist row reads [x].
 
+  LOCATION the defining module matches the cited spec table's `Package` row
+           (Rule 0007). A directory mismatch fails — the LifeCycleState
+           pattern: a batch stub or a shared mega-module hosts the class in
+           another package's module and every later step inherits the wrong
+           home. Same-directory file-shape/tail naming differences warn
+           (spec typo, recorded rename, `X.py` + `X/` shadowing) —
+           adjudicate at 9b. No indexed Package row or a non-PDF citation
+           stays INFO.
+
   STAMP    `# Spec verified:` / `# XSD verified:` is present iff every row is
            `[x]`. A marker over unfinished rows certifies work that was never
            done (Rule 0012.1); a finished checklist without a marker is the
@@ -485,6 +494,71 @@ def _spec_tables() -> Dict[str, Dict[str, List[str]]]:
     return out
 
 
+def _norm_caption(name: str) -> str:
+    name = re.sub(r"<<[^>]*>>", "", name)
+    name = re.sub(r"\(abstract\)", "", name, flags=re.I)
+    return re.sub(r"\s+", "", name).strip().lower()
+
+
+@lru_cache(maxsize=None)
+def _spec_package_rows() -> Dict[Tuple[str, str, str], str]:
+    """{(corpus, doc, table id): spec `Package` row} for tables declaring a class.
+
+    Same attribution stance as `_spec_base_rows`: a markdown block is tied to the
+    caption that names the class the block declares (page-split rendering repeats
+    captions and puts them after the body). Segment spellings keep the spec's
+    rendering (`Data FormatTailoring`, `Protoype`); comparison strips spaces so
+    `TimingDescription Events` maps to the repo's `TimingDescriptionEvents`.
+    """
+    out: Dict[Tuple[str, str, str], str] = {}
+    caption_re = re.compile(r"^#{0,3}\s*Table\s+([0-9A-Z]+\.[0-9]+):\s*(.+)$")
+    decl_re = re.compile(r"^\s*\|\s*(?:Class|Enumeration|Primitive)\s*\|\s*([A-Za-z0-9_]+)")
+    pkg_re = re.compile(r"^\s*\|\s*Package\s*\|\s*([^|]+)")
+    for corpus in ("R23-11", "R4.3.1"):
+        base = _REPO_ROOT / "autosar" / corpus / "markdown"
+        if not base.is_dir():
+            continue
+        for path in sorted(base.glob("*.md")):
+            lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+            blocks: List[Tuple[int, int, str, Optional[str]]] = []
+            i = 0
+            while i < len(lines):
+                if lines[i].lstrip().startswith("|"):
+                    j = i
+                    cls_name: Optional[str] = None
+                    pkg: Optional[str] = None
+                    while j < len(lines) and lines[j].lstrip().startswith("|"):
+                        if cls_name is None:
+                            m = decl_re.match(lines[j])
+                            if m:
+                                cls_name = m.group(1)
+                        m = pkg_re.match(lines[j])
+                        if m and pkg is None:
+                            pkg = m.group(1).strip()
+                        j += 1
+                    blocks.append((i, j, cls_name or "", pkg))
+                    i = j
+                else:
+                    i += 1
+            caps: List[Tuple[int, str, str]] = []
+            for k, line in enumerate(lines):
+                m = caption_re.match(line)
+                if m:
+                    caps.append((k, m.group(1), m.group(2)))
+            for b_start, b_end, cls_name, pkg in blocks:
+                if not cls_name or pkg is None:
+                    continue
+                best: Optional[Tuple[int, str, str]] = None
+                for cap in caps:
+                    if _norm_caption(cap[2]) == _norm_caption(cls_name):
+                        dist = abs(cap[0] - b_start)
+                        if best is None or dist < best[0]:
+                            best = (dist, cap[1], cap[2])
+                if best is not None:
+                    out.setdefault((corpus, path.stem, best[1]), pkg)
+    return out
+
+
 _CITATION_RE = re.compile(r"AUTOSAR_(?:(CP|FO|AP)_TPS_)?(\w+)\.pdf.*?Table\s+([0-9A-Z]+\.[0-9]+)")
 
 
@@ -534,6 +608,66 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
                 )
                 return
     rep.fail("CITATION", "`# Spec:` cites %s, Table %s, captioned %s — that table does not define %s and no other table in the corpus does either" % (doc, table_id, "/".join(captions), cls))
+
+
+def check_location(rep: Report, cls: str, blk_lines: Sequence[str], path: Path) -> None:
+    """Rule 0007: the defining module must match the cited table's spec `Package` row.
+
+    A directory mismatch fails (the LifeCycleState pattern: a batch stub or a
+    mega-module hosting the class in another package's module). Same-directory
+    differences in file shape or tail naming warn (spec typo, recorded rename,
+    `X.py` + `X/` shadowing) — they are adjudicated at 9b. No indexed Package row
+    or a non-PDF citation stays INFO: the check stays silent rather than guess.
+    """
+    specs = [x for x in blk_lines if x.startswith("# Spec:")]
+    if not specs:
+        return
+    line = specs[0]
+    if "xsd" in line:  # XSD-only class: no PDF table, hence no Package row
+        rep.info("LOCATION", "XSD-only class — no PDF Package row; confirm the module by hand (Rule 0007)")
+        return
+    m = _CITATION_RE.search(line)
+    if not m:
+        rep.info("LOCATION", "`# Spec:` line not in the `<pdf>, Table N.M` form — confirm the location by hand")
+        return
+    platform, template, table_id = m.group(1), m.group(2), m.group(3)
+    corpus = "R4.3.1" if platform is None else "R23-11"
+    doc = "AUTOSAR_%s_TPS_%s" % (platform, template) if platform else "AUTOSAR_TPS_%s" % template
+    pkg = _spec_package_rows().get((corpus, doc, table_id))
+    if pkg is None:
+        rep.info("LOCATION", "no Package row indexed for %s Table %s — confirm the module by hand (Rule 0007)" % (doc, table_id))
+        return
+    try:
+        actual = path.resolve().relative_to(MODELS_DIR.resolve())
+    except ValueError:
+        rep.info("LOCATION", "defining file %s is outside %s — confirm the location by hand" % (path, MODELS_DIR))
+        return
+    segs = tuple(s.replace(" ", "") for s in pkg.split("::") if s.strip())
+    if segs and segs[0] == "M2":
+        segs = ("M2",) + segs[1:]
+    if not segs:
+        rep.info("LOCATION", "unmappable Package row `%s` — confirm the module by hand" % pkg)
+        return
+    tail_dir = MODELS_DIR.joinpath(*segs[:-1], segs[-1])
+    if (tail_dir / "__init__.py").is_file():
+        expected = segs[:-1] + (segs[-1], "__init__.py")
+    else:
+        expected = segs[:-1] + (segs[-1] + ".py",)
+    if actual.parts == expected:
+        rep.ok("LOCATION", "module %s matches spec Package %s" % (path, pkg))
+        return
+    if actual.parts[:-1] == expected[:-1]:
+        rep.warn(
+            "LOCATION",
+            "%s sits in the spec Package %s directory but the module is named %s (spec implies %s) — spec typo, recorded rename, or Rule 0007 shadowing; confirm at 9b"
+            % (cls, pkg, actual.parts[-1], "/".join(expected)),
+        )
+        return
+    rep.fail(
+        "LOCATION",
+        "spec Package %s implies %s, but the class is defined in %s — Rule 0007 misplacement; move the class, its mirrored test, and every import site as part of this sync"
+        % (pkg, "/".join(expected), "/".join(actual.parts)),
+    )
 
 
 @lru_cache(maxsize=None)
@@ -1899,6 +2033,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_stamp(rep, blk_lines)
     check_specline(rep, cls, blk_lines)
     check_citation(rep, cls, blk_lines)
+    check_location(rep, cls, blk_lines, path)
     check_spec_base(rep, cls, blk_lines, enum)
     check_docs(rep, node, blk_lines, enum)
     check_spacing(rep, lines, start, end)

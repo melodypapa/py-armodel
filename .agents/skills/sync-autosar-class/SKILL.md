@@ -5,7 +5,7 @@ author: melodypapa
 repository: https://github.com/melodypapa/py-armodel
 license: MIT
 metadata:
-  version: "1.10.0"
+  version: "1.11.0"
   keywords:
     - AUTOSAR
     - model-class
@@ -224,6 +224,7 @@ round-trip) certifies a class as reviewed.
 - `ROWS` — block rows == methods, in source order (AST).
 - `BASE` — the reader/writer entry point calls a base helper (directly or within 3 delegations) so `S`/`T`/UUID/`SHORT-NAME-FRAGMENTS` round-trip; a confirmed `read<Cls>`/`write<Cls>` miss fails, a name-matched guess only warns.
 - `CITATION` — the `# Spec:` table id exists in the cited document and is captioned for this class (ids are unique only *per document*).
+- `LOCATION` — the defining module matches the cited spec table's `Package` row (Rule 0007): a **directory mismatch FAILs** (the LifeCycleState pattern — a pre-existing stub or a shared mega-module hosts the class in another package's module), while same-directory file-shape/tail naming differences WARN (spec typo like `Port ProtoypeBlueprint`, recorded rename, `X.py` + `X/` shadowing — adjudicate at 9b); no indexed Package row or a non-PDF citation stays INFO.
 - `SPACING` — `__init__` attribute blocks are blank-line separated (Rule 0008).
 - `DOCTAIL` — an `atp.`/`Stereotypes:` tail on the `__init__` comment also reaches the accessor docstrings (Rule 0012.2.5.3; dropped `xml.*` plumbing only warns).
 - `DOC` — no `__init__` docstring.
@@ -257,7 +258,7 @@ as each step finishes (*Rule 0018*).
 
 **Essence per step** (full detail in `rules.md`):
 
-- **1** — Extract `Note`/`Base`/`Attribute` rows in displayed order; confirm Class-vs-Enumeration header. Run `python .claude/skills/sync-autosar-class/pdf_page.py <ClassName>` for the `p.NN` page (the PDF is opened only for the page number — always via the script). *Rule 0015* arbitrates XSD-vs-PDF/markdown attribute conflicts (the PDF/markdown table wins — model nothing the PDF lacks).
+- **1** — Extract `Note`/`Base`/`Attribute` rows in displayed order; confirm Class-vs-Enumeration header. Run `python .claude/skills/sync-autosar-class/pdf_page.py <ClassName>` for the `p.NN` page (the PDF is opened only for the page number — always via the script). *Rule 0015* arbitrates XSD-vs-PDF/markdown attribute conflicts (the PDF/markdown table wins — model nothing the PDF lacks). If the entry audit's `LOCATION` check failed, the Rule 0007 wrong-module move (class + mirrored test + every import site + top-level export) happens **in this step, before any member work** — never sync in place and never defer the move to a cleanup pass.
 - **2** — `test_initialization` (defaults), `test_get_set_*` (round-trip + **None no-op**), `create*`/`add*` (append, duplicate returns existing). Abstract class → test `__init__` + base accessors via a concrete subclass.
 - **3** — Most-derived base from the `Base` chain; dedicated typed-list fields for `*`
   `aggr` (never registry filters); `createXxx(short_name)` for **every** child whose
@@ -397,6 +398,14 @@ mutator/getter row convention. Full detail: *Rule 0002*.
   base-class table* named in `Base`. Model that base class and relocate the members there;
   reduce the subclass to its own attributes (*Rule 0001.3*). A fully-`[x]` checklist + clean
   round-trip **will not** catch this — the field-to-spec cross-check is the gate.
+- **Trusting a pre-existing stub's module as the spec package** — the stub's location was
+  picked by a batch generator, not the spec. `LifeCycleState` (spec Package
+  `M2::…::GenericStructure::LifeCycles`) was hosted in
+  `CommonStructure/…/AbstractBlueprintStructure/__init__.py` with a source comment admitting
+  the mismatch — and Steps 1–8 plus a full test battery passed with it; only a user question
+  at 9b caught it. The entry audit's `LOCATION` check now FAILs the wrong package; run the
+  Rule 0007 move in Step 1 (class + mirrored test + every import site + top-level export),
+  never stamp in place (*Rule 0007* remediation).
 - **Reordering class members/checklist rows to XSD `sequenceOffset` because the markdown
   table's row order looks alphabetical** — the markdown/PDF displayed order (even a
   page-split, alphabetical-looking render) is still the class member order (*Rule
@@ -493,6 +502,8 @@ mutator/getter row convention. Full detail: *Rule 0002*.
 | "The row says steps 1-8 are done, so the batch 9b is just paperwork" | The row is a claim about a past session, not evidence about the file. 13 of Group16's 14 "done" rows had drifted. Audit every row against source first (*Rule 0026*). |
 | "The checklist block looks complete, so the class is covered" | Count the rows, not the block. Accessor rows typed inside `__init__` leave a complete-looking block covering one method (*Rule 0024*; `audit_class.py BLOCK`). |
 | "The writer covers it, so the reader does too" | They are separate call sites and they drift apart — Group16's `VlanConfig` wrote `writeIdentifiable` and never read `readIdentifiable`, losing `S`/`T` on every round-trip (*Rule 0025*; `audit_class.py BASE`). |
+| "The class already lives in `<Module>.py` — the existing location is evidence enough" | Physical location is not provenance; the spec `Package` row is (*Rule 0007*). `audit_class.py LOCATION` fails the class until the move is done. |
+| "The package move is a separate cleanup — I'll sync in place and fix the location later" | Syncing in place re-stamps a Rule 0007 violation; the marker then certifies the wrong home. The move is Step 1 work (*Rule 0007* remediation). |
 | "The class already has `# Spec verified:` stamped — I'll skip 9b" | The marker is the *output* of 9b, not a substitute; on re-sync/drift re-run the full 9b checklist — a stale marker certifies nothing (*Rule 0006.1*, *Rule 0012.3*). |
 | "I'll keep the queue in the conversation — writing a file is overhead" | The conversation dies with the session; the queue, order, roles, and Skip/XSD decisions are lost. The todo file is the queue (*Rule 0016.6*). |
 | "Session died — I'll rebuild the queue by grepping the stamps" | Stamps carry no order/roles/Skip-XSD decisions; read `docs/plan/sync-todo/<ClassName>.md` instead (*Rule 0017.4*). |

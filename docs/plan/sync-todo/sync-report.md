@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 876 | 45.8% |
-| [x] Deferred | 64 | 3.3% |
+| [x] Done | 882 | 46.1% |
+| [x] Deferred | 59 | 3.1% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 964 | 50.4% |
+| [ ] Deferred | 962 | 50.3% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -490,7 +490,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagEventDebounceAlgorithm`                            | [x] Done    | 4f246ae62d                               | Group4           |
 | `DiagEventDebounceCounterBased`                         | [x] Done    | f41b486233                               | Group14          |
 | `DiagEventDebounceMonitorInternal`                      | [x] Done    | 103cfd4316                               | Group4           |
-| `DiagEventDebounceTimeBased`                            | [ ] Deferred| eb9e198676                               | Group23          |
+| `DiagEventDebounceTimeBased`                            | [x] Done    | eb9e198676                               | Group23          |
 | `DiagPduType`                                           | [x] Deferred| de6338d747                               | Group31          |
 | `DiagRequirementIdString`                               | [x] Done    | 14d04253a4                               | Group21          |
 | `DiagnosticAbstractAliasEvent`                          | [ ] Deferred| 5ff78dec55                               | Group25          |
@@ -1172,7 +1172,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `KeepWithPreviousEnum`                                  | [x] Done    | d447cf2a51                               | Group3           |
 | `Keyword`                                               | [x] Done    | 4ed5a2fe2d                               | Group7           |
 | `KeywordSet`                                            | [x] Done    | a6a1d31ccc                               | Group7           |
-| `LEnum`                                                 | [x] Deferred| 4566d4d4f7                               | Group22          |
+| `LEnum`                                                 | [x] Done    | 4566d4d4f7                               | Group22          |
 | `LGraphic`                                              | [x] Done    | e4b1acf6c9                               | Group3           |
 | `LLongName`                                             | [x] Done    | c09bc8067d                               | Group21          |
 | `LOverviewParagraph`                                    | [x] Done    | 764ef1c589                               | Group9           |
@@ -1181,14 +1181,14 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `LVerbatim`                                             | [x] Done    | d616f3d1ef                               | Group9           |
 | `LabeledItem`                                           | [x] Done    | b414c541ec                               | Group21          |
 | `LabeledList`                                           | [x] Done    | 0a6cf6b09d                               | Group21          |
-| `LanguageSpecific`                                      | [x] Deferred| 4566d4d4f7                               | Group22          |
+| `LanguageSpecific`                                      | [x] Done    | 4566d4d4f7                               | Group22          |
 | `LatencyConstraintTypeEnum`                             | [ ] Deferred| N/A                                      | Group35          |
 | `LatencyTimingConstraint`                               | [ ] Deferred| N/A                                      | Group35          |
 | `LetDataExchangeParadigmEnum`                           | [ ] Deferred| N/A                                      | Group35          |
 | `LifeCycleInfo`                                         | [x] Done    | 5836e6eb08                               | Group8           |
 | `LifeCycleInfoSet`                                      | [x] Done    | 11bd9cd848                               | Group8           |
 | `LifeCyclePeriod`                                       | [x] Done    | b572582c11                               | Group8           |
-| `LifeCycleState`                                        | [ ] Deferred| 8f363946f9                               | Group22          |
+| `LifeCycleState`                                        | [x] Done    | 8f363946f9                               | Group22          |
 | `LifeCycleStateDefinitionGroup`                         | [x] Done    | 0c87fdbee4                               | Group22          |
 | `Limit`                                                 | [ ] Deferred| 953b4ee68c                               | Group28          |
 | `LimitValueVariationPoint`                              | [x] Done    | d5c96fd954                               | Group8           |
@@ -1299,16 +1299,16 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `Modification`                                          | [x] Done    | 008307967e                               | Group9           |
 | `ModuleConfiguration`                                   | [x] Done    | 5cedb145b9                               | Group19          |
 | `MonotonyEnum`                                          | [ ] Deferred| 2386d18780                               | Group28          |
-| `MsrQueryArg`                                           | [x] Deferred| 4566d4d4f7                               | Group22          |
+| `MsrQueryArg`                                           | [x] Done    | 4566d4d4f7                               | Group22          |
 | `MsrQueryChapter`                                       | [x] Done    | 50103018c3                               | Group3           |
 | `MsrQueryP1`                                            | [x] Done    | 8da723c461                               | Group3           |
 | `MsrQueryProps`                                         | [x] Done    | 7f2d943237                               | Group22          |
 | `MsrQueryResultChapter`                                 | [x] Done    | fb505d3551                               | Group3           |
 | `MsrQueryResultTopic1`                                  | [x] Done    | 09314bd3ad                               | Group3           |
 | `MsrQueryTopic1`                                        | [x] Done    | a09f0cdfbf                               | Group3           |
-| `MultiLanguageOverviewParagraph`                        | [x] Deferred| 8294e5eeab                               | Group22          |
+| `MultiLanguageOverviewParagraph`                        | [x] Done    | 8294e5eeab                               | Group22          |
 | `MultiLanguageParagraph`                                | [x] Done    | 77074563dc                               | Group3           |
-| `MultiLanguagePlainText`                                | [x] Deferred| 53af1b9a63                               | Group22          |
+| `MultiLanguagePlainText`                                | [x] Done    | 53af1b9a63                               | Group22          |
 | `MultiLanguageVerbatim`                                 | [x] Done    | e3087c471e                               | Group21          |
 | `MultidimensionalTime`                                  | [x] Done    | b572582c11                               | Group8           |
 | `MultilanguageLongName`                                 | [x] Done    | 87855dea47                               | Group3           |

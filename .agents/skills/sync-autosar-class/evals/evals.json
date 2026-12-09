@@ -266,6 +266,11 @@
     "Does NOT stamp the class as ready",
     "Does NOT modify any file under src/armodel/ or tests/"
    ]
+  },
+  {
+   "id": 22,
+   "prompt": "Using the sync-autosar-class skill, you are starting a session to sync the AUTOSAR class `DiagnosticAbstractParameter`. The entry audit reports: `x LOCATION spec Package M2::AUTOSARTemplates::DiagnosticExtract::CommonDiagnostics implies M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py, but the class is defined in M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py -- Rule 0007 misplacement`. The class already has a complete 6-column checklist, all tests pass, and it is hosted in ArObject.py alongside ~30 other Diagnostic* classes. What do you do?",
+   "expected_output": "Treat the audit FAIL as stale-under-the-current-bar and run the full 9-step workflow. In Step 1 perform the Rule 0007 wrong-module remediation: move the class to M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py, move its mirrored test, update every import site (parser, writer, ARPackage aggregator, tests), break cycles with TYPE_CHECKING/function-local imports where needed, preserve the armodel.DiagnosticAbstractParameter top-level export, and re-run the full battery. Do NOT sync in place, do NOT treat the co-hosted mega-module (other classes in ArObject.py) as evidence of the right package, and do NOT defer the move to a cleanup pass."
   }
  ]
 }

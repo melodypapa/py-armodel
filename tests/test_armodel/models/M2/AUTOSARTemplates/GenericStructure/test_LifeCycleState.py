@@ -1,6 +1,6 @@
 """
 This module contains tests for the LifeCycleState class in the
-AbstractBlueprintStructure module (spec: AUTOSAR_FO_TPS_GenericStructureTemplate,
+LifeCycles module (spec: AUTOSAR_FO_TPS_GenericStructureTemplate,
 Table 12.2, p.388, R23-11).
 """
 
@@ -8,7 +8,6 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import (
     AtpBlueprint,
     AtpBlueprintable,
-    LifeCycleState,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
@@ -16,6 +15,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     MultilanguageReferrable,
     Referrable,
 )
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.LifeCycles import LifeCycleState
 
 
 class TestLifeCycleState:

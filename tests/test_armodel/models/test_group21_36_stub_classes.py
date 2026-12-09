@@ -2434,9 +2434,9 @@ STUBS = [
         "IPdu",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure.__init__",
+        "armodel.models.M2.AUTOSARTemplates.GenericStructure.LifeCycles",
         "LifeCycleState",
-        "armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure.__init__",
+        "armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure",
         "AtpBlueprint",
     ),
     (

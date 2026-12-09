@@ -48,6 +48,15 @@ class TestMsrQueryArg:
         msr_query_arg.setSi(None)
         assert msr_query_arg.getSi() == si
 
+    def test_member_annotations(self):
+        """arg/si are Optional[String]/Optional[NameToken], matching spec Mult. 1 (Rule 0003/0022)."""
+        import typing
+
+        assert typing.get_type_hints(MsrQueryArg.getArg)["return"] == typing.Optional[String]
+        assert typing.get_type_hints(MsrQueryArg.setArg)["value"] == typing.Optional[String]
+        assert typing.get_type_hints(MsrQueryArg.getSi)["return"] == typing.Optional[NameToken]
+        assert typing.get_type_hints(MsrQueryArg.setSi)["value"] == typing.Optional[NameToken]
+
 
 class TestMsrQueryProps:
     """Test class for MsrQueryProps class."""

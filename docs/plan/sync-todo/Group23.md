@@ -625,7 +625,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 8 — Deviations
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `DiagEventDebounceTimeBased` — DiagEventDebounceAlgorithm — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 12.34, p.260; also CP_TPS_SoftwareComponentTemplate Table 13.21, p.758; also CP_TPS_DiagnosticExtractTemplate Table 4.190, p.198
+- [x] `DiagEventDebounceTimeBased` — DiagEventDebounceAlgorithm — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 12.34, p.260; also CP_TPS_SoftwareComponentTemplate Table 13.21, p.758; also CP_TPS_DiagnosticExtractTemplate Table 4.190, p.198
   - module: M2/AUTOSARTemplates/CommonStructure/ServiceNeeds.py
   - Note (Step 1): own table = BSWModuleDescriptionTemplate Table 12.34 (md L6643-6654), identical text in SWC TPS Table 13.21 and DEXT TPS Table 4.190; concrete Class; Base most-derived = `DiagEventDebounceAlgorithm` (already synced). Pre-existing src content was UNSTAMPED fabricated (shape 3): invented class/`__init__` docstrings, invented inline comments, bare `TimeValue` annotations, untyped accessors, no None-guard setters, stale checklist without `# Spec:` — field names matched the spec so no field add/remove needed; full docstring/typing/checklist rewrite. XSD group order: TIME-BASED-FDC-THRESHOLD-STORAGE-VALUE, TIME-FAILED-THRESHOLD, TIME-PASSED-THRESHOLD.
   - [x] Step 1 — Sync members & description from spec
@@ -636,7 +636,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (14 passed / 0 failed tests/test_armodel/models/M2/AUTOSARTemplates/CommonStructure/test_DiagEventDebounceTimeBased.py, tests/test_armodel/parser/test_diag_event_debounce_time_based.py, tests/test_armodel/writer/test_writer_diag_event_debounce_time_based.py); 9b deferred to batch confirmation (user instruction); sync commit `eb9e19867`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (14 passed / 0 failed tests/test_armodel/models/M2/AUTOSARTemplates/CommonStructure/test_DiagEventDebounceTimeBased.py, tests/test_armodel/parser/test_diag_event_debounce_time_based.py, tests/test_armodel/writer/test_writer_diag_event_debounce_time_based.py); 9b confirmed 2026-12-07 (batch confirmation, user instruction) — full blind-spot checklist clean, audit PASS (2 benign indirect BASE warnings, verified applied to same instance); stamp `# Spec verified: R23-11` written; sync commit `eb9e19867`
 
 - [x] `ErrorTracerNeeds` — ServiceNeeds — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 12.36, p.263; also CP_TPS_SoftwareComponentTemplate Table 13.73, p.832 — already verified (short-circuit 2026-10-01)
   - note: already-verified short-circuit 2026-10-01 (Group23-25 batch header rule) — `# Spec verified: R23-11` marker present in src; quick deviation check clean (marker + `# Spec:` line + method checklist with no open rows + importable via armodel.models; class already reviewed by its stamped pass, no drift found). 9 steps not re-run (Rule 0012.3); stamp confirmation not required — already stamped.

@@ -940,7 +940,7 @@ Status: **59/59** completed
 
 ## Group22
 
-Status: **63/75** completed
+Status: **64/75** completed
 
 | Class Name                             | Status       | Commit ID  |
 | -------------------------------------- | ------------ | ---------- |
@@ -952,19 +952,19 @@ Status: **63/75** completed
 | `TopicOrMsrQuery`                      | [x] Done     | 75eaee6e46 |
 | `ChapterOrMsrQuery`                    | [x] Done     | 53f6d29561 |
 | `MsrQueryProps`                        | [x] Done     | 7f2d943237 |
-| `MsrQueryArg`                          | [x] Done*    | 4566d4d4f7 |
-| `MultiLanguageOverviewParagraph`       | [x] Done*    | 8294e5eeab |
+| `MsrQueryArg`                          | [x] Done     | 4566d4d4f7 |
+| `MultiLanguageOverviewParagraph`       | [x] Done     | 8294e5eeab |
 | `PgwideEnum`                           | [x] Done     | 1649678501 |
-| `MultiLanguagePlainText`               | [x] Done*    | 53af1b9a63 |
-| `LanguageSpecific`                     | [x] Done*    | 4566d4d4f7 |
-| `LEnum`                                | [x] Done*    | 4566d4d4f7 |
+| `MultiLanguagePlainText`               | [x] Done     | 53af1b9a63 |
+| `LanguageSpecific`                     | [x] Done     | 4566d4d4f7 |
+| `LEnum`                                | [x] Done     | 4566d4d4f7 |
 | `AclPermission`                        | [x] Done     | 98b8e859a6 |
 | `AclObjectSet`                         | [x] Done     | dfa3b7fe4c |
 | `AclOperation`                         | [x] Done     | f92ac0b7e1 |
 | `AclRole`                              | [x] Done     | 8d5c387889 |
 | `AclScopeEnum`                         | [x] Done     | dfa53c4352 |
 | `LifeCycleStateDefinitionGroup`        | [x] Done     | 0c87fdbee4 |
-| `LifeCycleState`                       | [ ] Pending* | 8f363946f9 |
+| `LifeCycleState`                       | [x] Done     | 8f363946f9 |
 | `ViewMapSet`                           | [ ] Pending* | f6dc7bb594 |
 | `ViewMap`                              | [ ] Pending* | b48c08bba2 |
 | `BswModuleDescription`                 | [x] Done*    | 1a5b05b196 |
@@ -1022,7 +1022,7 @@ Status: **63/75** completed
 
 ## Group23
 
-Status: **49/75** completed
+Status: **50/75** completed
 
 | Class Name                                        | Status       | Commit ID  |
 | ------------------------------------------------- | ------------ | ---------- |
@@ -1070,7 +1070,7 @@ Status: **49/75** completed
 | `DoIpServiceNeeds`                                | [x] Done     | ed19e28c58 |
 | `DiagnosticIoControlNeeds`                        | [x] Done     | 21bb1840e1 |
 | `DiagnosticEventNeeds`                            | [x] Done     | 30ed84fd9e |
-| `DiagEventDebounceTimeBased`                      | [ ] Pending* | eb9e198676 |
+| `DiagEventDebounceTimeBased`                      | [x] Done     | eb9e198676 |
 | `ErrorTracerNeeds`                                | [x] Done     | 8d3c14f9ce |
 | `TracedFailure`                                   | [x] Done     | 8d3c14f9ce |
 | `DevelopmentError`                                | [x] Done     | 8d3c14f9ce |
