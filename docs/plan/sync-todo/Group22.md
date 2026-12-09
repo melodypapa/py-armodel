@@ -374,17 +374,18 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations — none remaining; the `requiredData` typo was a defect and is fixed in Step 4. The single audit SPEC-BASE WARN is a **false positive** (its own message lists `AtpStructureElement` in the Base row's modeled set; the class derives exactly that).
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-09 (re-run after the typo fix): full suite 26,828 passed / 1 skipped; 27 scoped tests, annotation gate 3 passed, ruff/flake8/ty clean, black-check clean (2960 files), `audit_class.py BswModuleDescription` PASS (ROWS 32==32, NAME 14/14, BASE/WRITE-ORDER/MEMBER clean). 9b confirmed by the user 2026-12-09; marker written. stamp commit: 813d53289
 
-- [x] `BswModuleEntry` — ARElement — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.1, p.33 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/BswModuleTemplate/BswInterfaces.py, `# Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.1, p.33`); quick deviation check clean** — sync commit: 1a5b05b19
+- [x] `BswModuleEntry` — ARElement — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.1, p.33 — sync commit: 1a5b05b19
   - module: M2/AUTOSARTemplates/BswModuleTemplate/BswInterfaces.py
-  - [ ] Step 1 — Sync members & description from spec
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Note: **row's "already verified (short-circuit)" claim was false (Rule 0026).** Source had only the `# Spec:` line, no `# Spec verified:` marker; `audit_class.py` STAMP reported the pre-9b state. Re-verified against source before stamping.
+  - [x] Step 1 — Sync members & description from spec — Table 4.1 re-read by hand from the page-split fragments (md l.741–769, caption at l.763 with 8 attrs before and 3 after); 11 attributes in displayed order, all modeled with correct `aggr`/`attr` names and `*`→`List`/`0..1`→`Optional` quota shapes; field↔spec clean both directions; `LOCATION` OK.
+  - [x] Step 2 — Write model class unit test (Red) — no Red needed: existing `TestBswModuleEntry` in `test_BswInterfaces.py` + parser tests already supply the Rule 0006 cases; 18 scoped tests green.
+  - [x] Step 3 — Implement model class (Green) — no model change needed; NAME check 11/11 with the fixed extractor.
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — no change needed: class Note (incl. `Tags: atp.recommendedPackage=BswModuleEntrys`) + all 11 attribute Notes verbatim at inline/getter/setter modulo systematic PDF space-wrap artifacts (`execution Context`→`executionContext`, `bswEntryKi nd`→`bswEntryKind`, `swServiceImpl Policy`→`swServiceImplPolicy`); 21 `Tags:` tails kept.
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — no Red needed; existing parser/writer tests cover all 11 attrs with XSD validation on.
+  - [x] Step 6 — Update parser & writer (Green) — no change needed; `readBswModuleEntry`/`writeBswModuleEntry` call base helpers directly, cover all 11 attrs, emit 11 XSD-ordered elements (audit BASE/MEMBER/WRITE-ORDER clean).
+  - [x] Step 7 — Update checklist comment — block already in current 6-column form, 24 rows == 24 methods in source order; marker withheld until 9b.
+  - [x] Step 8 — Deviations — none. R23-11 Table 4.1 carries no `Base` row (audit INFO); the R4.3.1 fallback Base row names `AtpBlueprintable`, which the model derives (MRO `BswModuleEntry → AtpBlueprintable → Identifiable → …`), so the base is spec-correct.
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-09: full suite 26,828 passed / 1 skipped; 18 scoped tests, annotation gate 3 passed, ruff/flake8/ty clean, black-check clean (2960 files), `audit_class.py BswModuleEntry` PASS (ROWS 24==24, NAME 11/11, BASE/WRITE-ORDER/MEMBER clean). 9b confirmed by the user 2026-12-09; marker written.
 
 - [x] `BswEntryKindEnum` — AREnum — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.2, p.34 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/BswModuleTemplate/BswInterfaces.py, `# Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.2, p.34`); quick deviation check clean** — sync commit: 1a5b05b19
   - module: M2/AUTOSARTemplates/BswModuleTemplate/BswInterfaces.py
