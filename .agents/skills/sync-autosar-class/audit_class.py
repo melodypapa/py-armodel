@@ -769,7 +769,8 @@ def _spec_attr_rows_for_doc(corpus: str, doc: str) -> Dict[str, List[Tuple[str, 
     one markdown file it cites, not the whole corpus. Mirrors `_spec_base_rows`'
     page-split attribution: a `|` block is tied to the caption naming the class
     it declares (captions may trail the body, page breaks repeat headers and
-    captions). Only rows after an `Attribute` header are collected.
+    captions). Attribute rows are recognised by their Mult/Kind columns in every
+    fragment, since the `Attribute` header is often printed only in the first one.
     """
     out: Dict[str, List[Tuple[str, str, str]]] = {}
     path = _REPO_ROOT / "autosar" / corpus / "markdown" / (doc + ".md")
@@ -777,7 +778,10 @@ def _spec_attr_rows_for_doc(corpus: str, doc: str) -> Dict[str, List[Tuple[str, 
         return out
     lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
     caption_re = re.compile(r"^#{0,3}\s*Table\s+([0-9A-Z]+\.[0-9]+):\s*(.+)$")
-    decl_re = re.compile(r"^\s*\|\s*(?:Class|Enumeration|Primitive)\s*\|\s*([A-Za-z0-9_]+)")
+    decl_re = re.compile(r"^\s*\|\s*(?:Class|Enumeration|Primitive)\s*\|\s*([^|]+)")
+    mult_re = re.compile(r"^(?:\*|0\.\.1|0\.\.\*|1\.\.\*|\d+)$")
+    kinds = {"ref", "iref", "tref", "aggr", "attr", ""}
+    header_cells = {"class", "package", "note", "base", "attribute", "aggregated by", "type", "mult.", "mult", "kind", "-"}
     blocks: List[Tuple[int, int, str]] = []
     i = 0
     while i < len(lines):
@@ -802,25 +806,28 @@ def _spec_attr_rows_for_doc(corpus: str, doc: str) -> Dict[str, List[Tuple[str, 
     for b_start, b_end, cls_name in blocks:
         if not cls_name or not caps:
             continue
-        candidates = [c for c in caps if _norm_caption(c[2]) == _norm_caption(cls_name)]
+        cls_norm = _norm_caption(cls_name)
+        candidates = [c for c in caps if _norm_caption(c[2]) == cls_norm]
         pos, table_id, _ = min(candidates or caps, key=lambda c: abs(c[0] - b_start))
-        if candidates and abs(pos - b_start) > 40:
+        if candidates and abs(pos - b_start) > 250:
             continue  # page-split fragment too far from a same-name caption
         attrs: List[Tuple[str, str, str]] = []
-        in_attrs = False
+        # Collect attribute rows from EVERY fragment of a page-split table: the
+        # `Attribute` header is often printed only in the first block while the
+        # rest repeat just the `Class` row. A row is an attribute row when its
+        # Mult column is a multiplicity and its Kind column is a known Kind —
+        # that skips header/Note/Base rows without needing the header in-block.
         for line in lines[b_start:b_end]:
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if not cells:
-                continue
-            if cells[0].lower() == "attribute" and len(cells) >= 4 and cells[1].lower() == "type":
-                in_attrs = True
-                continue
-            if not in_attrs or len(cells) < 4:
+            if len(cells) < 4:
                 continue
             name = _norm_spec_attr(cells[0])
-            if not name or name.startswith("-") or name.lower() in ("attribute", "type"):
+            mult, kind = cells[2].strip(), cells[3].strip().lower()
+            if not name or name.startswith("-") or name.lower() in header_cells:
                 continue
-            attrs.append((name, cells[2], cells[3]))
+            if not mult_re.match(mult) or kind not in kinds:
+                continue
+            attrs.append((name, mult, kind))
         if attrs:
             merged = out.setdefault(table_id, [])
             for a in attrs:
@@ -843,7 +850,10 @@ def _expected_spec_member(spec_name: str, mult: str, kind: str) -> Optional[str]
         return base + (suffixes[1] if multi else suffixes[0])
     if kind.lower() in ("aggr", "attr", ""):
         if multi and not base.endswith("s"):
-            base += "s"
+            if base.endswith("y") and len(base) > 1 and base[-2] not in "aeiou":
+                base = base[:-1] + "ies"  # Entry -> Entries, Dependency -> Dependencies
+            else:
+                base += "s"
         return base
     return None  # unknown Kind — not mechanically judgeable
 
