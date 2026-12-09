@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 888 | 46.4% |
-| [x] Deferred | 56 | 2.9% |
+| [x] Done | 889 | 46.4% |
+| [x] Deferred | 55 | 2.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 960 | 50.2% |
 | [ ] Implemented | 10 | 0.5% |
@@ -172,7 +172,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswEntryRelationshipSet`                               | [x] Done    | cdbfc4ebf0                               | Group13          |
 | `BswEvent`                                              | [x] Deferred| af5498712f                               | Group22          |
 | `BswExclusiveAreaPolicy`                                | [ ] Deferred| eb307c9898                               | Group22          |
-| `BswExecutionContext`                                   | [x] Deferred| 1a5b05b196                               | Group22          |
+| `BswExecutionContext`                                   | [x] Done    | 743569b7f6                               | Group22          |
 | `BswExternalTriggerOccurredEvent`                       | [ ] Deferred| a52b41da2c                               | Group22          |
 | `BswImplementation`                                     | [x] Deferred| 46ce237162                               | Group22          |
 | `BswInternalBehavior`                                   | [x] Done    | 89a7231799                               | Group4           |

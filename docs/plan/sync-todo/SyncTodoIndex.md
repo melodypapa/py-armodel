@@ -970,7 +970,7 @@ Status: **66/75** completed
 | `BswModuleDescription`                 | [x] Done     | 813d532890 |
 | `BswModuleEntry`                       | [x] Done     | f2031b304f |
 | `BswEntryKindEnum`                     | [x] Done     | 037ebab46a |
-| `BswExecutionContext`                  | [x] Done*    | 1a5b05b196 |
+| `BswExecutionContext`                  | [x] Done     | 743569b7f6 |
 | `BswCallType`                          | [x] Done*    | 1a5b05b196 |
 | `SwServiceImplPolicyEnum`              | [x] Done*    | 1a5b05b196 |
 | `SwServiceArg`                         | [x] Done*    | 596ec6e31e |
