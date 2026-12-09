@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     UnlimitedInteger,
     VerbatimString,
 )
-from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucConfigurationVariantEnum
+from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import ConfigurationVariant, EcucConfigurationVariantEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
 
@@ -1106,11 +1106,11 @@ class ModuleConfiguration(ARElement):
     #    integration fixture carries the refs with no DEST; reader/writer treat DEST
     #    as optional for a lossless round-trip (BASE/DEST round-trip when present).
     # 3. implementationConfigVariant type — spec type ConfigurationVariant (R3.2.3
-    #    AUTOSAR_ECU_Configuration.md Table 3.11, l.1200, ECUCParameterDefTemplate) is
-    #    class not yet implemented; placeholder R23-11 EcucConfigurationVariantEnum in
-    #    use (literal sets differ: R3.2.3 adds VARIANT-POST-BUILD-LOADABLE and
-    #    VARIANT-POST-BUILD-SELECTABLE, has no RECOMMENDED-CONFIGURATION). Switch to
-    #    the real type when that class gets its own pass (Rule 0001.10).
+    #    AUTOSAR_ECU_Configuration.md Table 3.11, l.1200, ECUCParameterDefTemplate)
+    #    RESOLVED: the real type is now implemented and used here (R3.2.3 XSD
+    #    CONFIGURATION-VARIANT has 5 literals; the R23-11
+    #    EcucConfigurationVariantEnum placeholder lacked VARIANT-POST-BUILD-LOADABLE
+    #    and VARIANT-POST-BUILD-SELECTABLE and added RECOMMENDED-CONFIGURATION).
     # Aggregated by ARPackage.element (XSD l.222) → ARPackage.createModuleConfiguration
     # factory; reader/writer dispatch branches both present.
     # XML element order (XSD sequenceOffset): DEFINITION-REF (-10) → IMPLEMENTATION-CONFIG-VARIANT (0)
@@ -1126,7 +1126,7 @@ class ModuleConfiguration(ARElement):
         self.definitionRef: Optional[RefType] = None
 
         # Specifies the ConfigurationVariant used for this ModuleConfiguration.
-        self.implementationConfigVariant: Optional[EcucConfigurationVariantEnum] = None
+        self.implementationConfigVariant: Optional[ConfigurationVariant] = None
 
         # Referencing the BSW module description, which this ModuleConfiguration is configuring. This is optional because the ModuleConfiguration is also used to configure the ECU infrastructure (memory map) or Application SW-Cs.
         self.moduleDescriptionRef: Optional[RefType] = None
@@ -1153,11 +1153,11 @@ class ModuleConfiguration(ARElement):
             self.definitionRef = value
         return self
 
-    def getImplementationConfigVariant(self) -> Optional[EcucConfigurationVariantEnum]:
+    def getImplementationConfigVariant(self) -> Optional[ConfigurationVariant]:
         """Specifies the ConfigurationVariant used for this ModuleConfiguration."""
         return self.implementationConfigVariant
 
-    def setImplementationConfigVariant(self, value: Optional[EcucConfigurationVariantEnum]) -> ModuleConfiguration:
+    def setImplementationConfigVariant(self, value: Optional[ConfigurationVariant]) -> ModuleConfiguration:
         """Specifies the ConfigurationVariant used for this ModuleConfiguration. A None value is a no-op and does not overwrite an existing configuration variant."""
         if value is not None:
             self.implementationConfigVariant = value

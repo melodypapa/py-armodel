@@ -499,6 +499,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import (
     StringValue,
 )
 from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
+    ConfigurationVariant,
     EcucAbstractConfigurationClass,
     EcucAbstractExternalReferenceDef,
     EcucAbstractInternalReferenceDef,
@@ -18412,7 +18413,7 @@ class ARXMLParser(AbstractARXMLParser):
         """Read an R3.2.3 <MODULE-CONFIGURATION> element (Table 3.30): DEFINITION-REF, IMPLEMENTATION-CONFIG-VARIANT, MODULE-DESCRIPTION-REF, CONTAINERS."""
         self.readIdentifiable(element, module_configuration)
         module_configuration.setDefinitionRef(self.getChildElementOptionalRefType(element, "DEFINITION-REF"))
-        module_configuration.setImplementationConfigVariant(cast(Optional[EcucConfigurationVariantEnum], self.getChildElementOptionalLiteral(element, "IMPLEMENTATION-CONFIG-VARIANT")))
+        module_configuration.setImplementationConfigVariant(self.getChildElementOptionalEnumValue(element, "IMPLEMENTATION-CONFIG-VARIANT", ConfigurationVariant))
         module_configuration.setModuleDescriptionRef(self.getChildElementOptionalRefType(element, "MODULE-DESCRIPTION-REF"))
         for child_element in self.findall(element, "CONTAINERS/*"):
             tag_name = self.getTagName(child_element)

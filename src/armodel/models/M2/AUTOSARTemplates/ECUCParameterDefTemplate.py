@@ -2688,6 +2688,38 @@ class EcucModuleDef(EcucDefinitionElement):
 
 
 class ConfigurationVariant(AREnum):
-    """
-    Specifies the possible Configuration Variants used for AUTOSAR BSW Modules.
-    """
+    """Specifies the possible Configuration Variants used for AUTOSAR BSW Modules."""
+
+    # ConfigurationVariant method parity checklist:
+    # Spec: R3.2.3/AUTOSAR_ECU_Configuration.pdf, Table 3.11, p.56
+    # Spec verified: R3.2.3
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # (no methods) — enum value form serialized on the consuming class
+    # (ModuleConfiguration.implementationConfigVariant; Rules 0010-0011/0031)
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R3.2.3
+
+    # Specifies that the BSW Module implementation may use PreCompileTime and LinkTime configuration parameters.
+    VARIANT_LINK_TIME = "VARIANT-LINK-TIME"
+
+    # Specifies that the BSW Module implementation may use PreCompileTime, LinkTime and PostBuild configuration parameters (supported in the StMD).
+    VARIANT_POST_BUILD = "VARIANT-POST-BUILD"
+
+    # Specifies that the BSW Module implementation may use PreCompileTime, LinkTime and PostBuild loadable configuration parameters (supported in the VSMD).
+    VARIANT_POST_BUILD_LOADABLE = "VARIANT-POST-BUILD-LOADABLE"
+
+    # Specifies that the BSW Module implementation may use PreCompileTime, LinkTime and PostBuild selectable configuration parameters (supported in the VSMD).
+    VARIANT_POST_BUILD_SELECTABLE = "VARIANT-POST-BUILD-SELECTABLE"
+
+    # Specifies that the BSW Module implementation uses only PreCompileTime configuration parameters.
+    VARIANT_PRE_COMPILE = "VARIANT-PRE-COMPILE"
+
+    def __init__(self):
+        super().__init__(
+            [
+                ConfigurationVariant.VARIANT_LINK_TIME,
+                ConfigurationVariant.VARIANT_POST_BUILD,
+                ConfigurationVariant.VARIANT_POST_BUILD_LOADABLE,
+                ConfigurationVariant.VARIANT_POST_BUILD_SELECTABLE,
+                ConfigurationVariant.VARIANT_PRE_COMPILE,
+            ]
+        )

@@ -29,7 +29,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import (
     ReferenceValue,
     StringValue,
 )
-from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucConfigurationVariantEnum
+from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import ConfigurationVariant
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.AnyInstanceRef import (  # noqa E501
     AnyInstanceRef,
 )
@@ -1396,7 +1396,7 @@ class TestModuleConfigurationWrite:
         pkg = AUTOSAR.getInstance().createARPackage("R3Pkg")
         module_configuration = ModuleConfiguration(pkg, "Os")
         module_configuration.setDefinitionRef(_ref("/TS_T19D1M6I1R0_AS403/Os"))
-        module_configuration.setImplementationConfigVariant(EcucConfigurationVariantEnum().setValue("VARIANT-PRE-COMPILE"))
+        module_configuration.setImplementationConfigVariant(ConfigurationVariant().setValue("VARIANT-PRE-COMPILE"))
         module_configuration.setModuleDescriptionRef(_ref("/Vendor/OsImplementation"))
         container = module_configuration.createContainer("OsOS")
         container.setDefinitionRef(_ref("/Os/OsOS"))
@@ -1450,7 +1450,7 @@ class TestModuleConfigurationWrite:
         pkg = document.createARPackage("Pkg")
         module_configuration = pkg.createModuleConfiguration("Os")
         module_configuration.setDefinitionRef(_ref("/TS_T19D1M6I1R0_AS403/Os", "MODULE-DEF"))
-        module_configuration.setImplementationConfigVariant(EcucConfigurationVariantEnum().setValue("VARIANT-PRE-COMPILE"))
+        module_configuration.setImplementationConfigVariant(ConfigurationVariant().setValue("VARIANT-PRE-COMPILE"))
         module_configuration.setModuleDescriptionRef(_ref("/Vendor/OsImplementation", "BSW-IMPLEMENTATION"))
         container = module_configuration.createContainer("OsOS")
         container.setDefinitionRef(_ref("/Os/OsOS"))
@@ -1484,6 +1484,33 @@ class TestModuleConfigurationWrite:
             assert containers_2[0].getShortName() == "OsOS"
             assert containers_2[0].getParameterValues()[0].getDefinitionRef().getValue() == "/Os/OsOS/OsNumberOfCores"
             assert containers_2[0].getParameterValues()[0].getValue().getValue() == 1
+        finally:
+            os.remove(file_path)
+            document.clear()
+
+    def test_round_trip_configuration_variant_wire_tokens(self):
+        """ConfigurationVariant (R3.2.3) round-trips through MODULE-CONFIGURATION,
+        including the two literals absent from the R23-11 EcucConfigurationVariantEnum."""
+        document = AUTOSAR.getInstance()
+        document.clear()
+        AUTOSAR.getInstance().setARRelease("3.2.3")
+        pkg = document.createARPackage("CvPkg")
+        module_configuration = pkg.createModuleConfiguration("Os")
+        variant = ConfigurationVariant()
+        variant.setValue(ConfigurationVariant.VARIANT_POST_BUILD_LOADABLE)
+        module_configuration.setImplementationConfigVariant(variant)
+
+        file_path = tempfile.mktemp(suffix=".arxml")
+        try:
+            ARXMLWriter().save(file_path, document)
+            document_2 = AUTOSAR.getInstance()
+            document_2.clear()
+            ARXMLParser().load(file_path, document_2)
+
+            module_2 = document_2.getARPackages()[0].getReferrableElement("Os", ModuleConfiguration)
+            parsed_variant = module_2.getImplementationConfigVariant()
+            assert isinstance(parsed_variant, ConfigurationVariant)
+            assert parsed_variant.getValue() == ConfigurationVariant.VARIANT_POST_BUILD_LOADABLE
         finally:
             os.remove(file_path)
             document.clear()
