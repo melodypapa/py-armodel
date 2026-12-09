@@ -940,7 +940,7 @@ Status: **59/59** completed
 
 ## Group22
 
-Status: **64/75** completed
+Status: **65/75** completed
 
 | Class Name                             | Status       | Commit ID  |
 | -------------------------------------- | ------------ | ---------- |
@@ -965,7 +965,7 @@ Status: **64/75** completed
 | `AclScopeEnum`                         | [x] Done     | dfa53c4352 |
 | `LifeCycleStateDefinitionGroup`        | [x] Done     | 0c87fdbee4 |
 | `LifeCycleState`                       | [x] Done     | 8f363946f9 |
-| `ViewMapSet`                           | [ ] Pending* | f6dc7bb594 |
+| `ViewMapSet`                           | [x] Done     | e1545de7b3 |
 | `ViewMap`                              | [ ] Pending* | b48c08bba2 |
 | `BswModuleDescription`                 | [x] Done*    | 1a5b05b196 |
 | `BswModuleEntry`                       | [x] Done*    | 1a5b05b196 |

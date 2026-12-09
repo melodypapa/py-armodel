@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 882 | 46.1% |
+| [x] Done | 884 | 46.2% |
 | [x] Deferred | 59 | 3.1% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 962 | 50.3% |
+| [ ] Deferred | 961 | 50.2% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -1920,7 +1920,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `VerificationStatusIndicationModeEnum`                  | [x] Done    | ed19e28c58                               | Group29          |
 | `VfbTiming`                                             | [ ] Deferred| N/A                                      | Group35          |
 | `ViewMap`                                               | [ ] Deferred| b48c08bba2                               | Group22          |
-| `ViewMapSet`                                            | [ ] Deferred| f6dc7bb594                               | Group22          |
+| `ViewMapSet`                                            | [x] Done    | e1545de7b3                               | Group22          |
 | `ViewTokens`                                            | [x] Done    | 82c86af789                               | Group3           |
 | `VlanConfig`                                            | [x] Done    | eb32bcdeea                               | Group16          |
 | `VlanMembership`                                        | [x] Done    | ed6ed2a65f                               | Group6           |
