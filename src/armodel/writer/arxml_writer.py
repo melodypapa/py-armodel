@@ -9579,10 +9579,11 @@ class ARXMLWriter(AbstractARXMLWriter):
         if arg is not None:
             self.logger.debug("Set SwServiceArg <%s>" % arg.getShortName())
             child_element = ET.SubElement(element, key)
-            self.writeIdentifiable(child_element, arg)
+            self.writeIdentifiable(child_element, arg, write_variation_point=False)
             self.setChildElementOptionalLiteral(child_element, "DIRECTION", arg.getDirection())
             self.setValueList(child_element, "SW-ARRAYSIZE", arg.getSwArraysize())
             self.setSwDataDefProps(child_element, "SW-DATA-DEF-PROPS", arg.getSwDataDefProps())
+            self.writeVariationPointCapable(child_element, arg)
 
     def writeBswModuleEntryArguments(self, element: ET.Element, entry: BswModuleEntry):
         arguments = entry.getArguments()
