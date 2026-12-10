@@ -483,17 +483,18 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations — none: standalone AREnum, no spec-table attributes; no naming/type/missing rows; no tracker section
   - [x] Step 9 — Verify (9a) + confirm (9b) — `audit_class.py` PASS (STAMP flipped from INFO to clean with the new marker); 9b confirmed by user 2026-12-11 after source review; marker `# Spec verified: R23-11` written (Rule 0012.1)
 
-- [x] `ModeDeclarationGroup` — ARElement — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.10, p.43; also CP_TPS_SoftwareComponentTemplate Table 9.2, p.629 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/CommonStructure/ModeDeclaration.py, `# Spec: AUTOSAR_FO_TPS_StandardizationTemplate.pdf, Table C.68, p.197`); quick deviation check clean** — sync commit: e3d79f89c
+- [x] `ModeDeclarationGroup` — ARElement — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.10, p.43; also CP_TPS_SoftwareComponentTemplate Table 9.2, p.629 — Done* review confirmed 2026-12-11 (marker was absent in src; review found no drift) — sync commit: e3d79f89c
   - module: M2/AUTOSARTemplates/CommonStructure/ModeDeclaration.py
-  - [ ] Step 1 — Sync members & description from spec
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Note: **Done* review (Rule 0026).** The row claimed the marker was present in src — **false**. Audited against source and confirmed by user 2026-12-11; no defect found, so this was a review-and-stamp (not a full re-sync).
+  - [x] Step 1 — Sync members & description from spec — Table C.68 (FO_TPS_StandardizationTemplate p.197) and Table 9.2 agree: class Note verbatim incl. `Tags: atp.recommendedPackage=ModeDeclarationGroups`; Base row includes `AtpType`, which the model derives (MRO `ModeDeclarationGroup → AtpType → AtpClassifier → Identifiable → …`); audit 6/6 spec member names match with Kind suffixes
+  - [x] Step 2 — Write model class unit test (Red) — existing model/parser/writer tests cover initialization, factories, get/set and None-no-op; no new test needed (no defect to pin)
+  - [x] Step 3 — Implement model class (Green) — no change: fields, plural lists, `createXxx` factories for short-name children and quota shapes verified spec-correct
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — no change: programmatic diff of all 6 spec Notes vs getter/setter docstrings verbatim, incl. the full `Stereotypes:`/`Tags:` tail on `modeDeclaration` and the spec typo `avaliable` on `modeTransition`; `create*` factory docstrings are the exempt repo convenience shape
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — existing tests cover the 6 attrs + base level; no new test needed
+  - [x] Step 6 — Update parser & writer (Green) — no change: `readModeDeclarationGroup`/`writeModeDeclarationGroup` call `readIdentifiable`/`writeIdentifiable` directly, cover all attrs, emit 6 elements in XSD order
+  - [x] Step 7 — Update checklist comment — 6-column block, 13 rows == 13 methods in source order; `audit_class.py` PASS with 1 `SPEC-BASE` warning hand-verified as a **false positive** (its own message lists `AtpType` in the spec Base row's modeled set)
+  - [x] Step 8 — Deviations — none: base `AtpType` is in the spec Base chain; no naming/type/missing rows; no tracker section
+  - [x] Step 9 — Verify (9a) + confirm (9b) — `audit_class.py` PASS (STAMP flipped from INFO to clean with the new marker); 9b confirmed by user 2026-12-11 after source review; marker `# Spec verified: R23-11` written (Rule 0012.1)
 
 - [x] `ModeDeclaration` — AtpStructureElement — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.11, p.43; also CP_TPS_SoftwareComponentTemplate Table 9.1, p.628 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/CommonStructure/ModeDeclaration.py, `# Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.11, p.43`); quick deviation check clean** — sync commit: e3d79f89c
   - module: M2/AUTOSARTemplates/CommonStructure/ModeDeclaration.py
