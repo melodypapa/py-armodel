@@ -10039,8 +10039,9 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def setModeDeclaration(self, element: ET.Element, mode_declaration: ModeDeclaration):
         child_element = ET.SubElement(element, "MODE-DECLARATION")
-        self.writeIdentifiable(child_element, mode_declaration)
+        self.writeIdentifiable(child_element, mode_declaration, write_variation_point=False)
         self.setChildElementOptionalPositiveInteger(child_element, "VALUE", cast(Integer, mode_declaration.getValue()))
+        self.writeVariationPointCapable(child_element, mode_declaration)
 
     def writeModeDeclarationGroupModeDeclaration(self, element: ET.Element, parent: ModeDeclarationGroup):
         mode_declarations = parent.getModeDeclarations()

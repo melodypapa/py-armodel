@@ -18,6 +18,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure impor
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType, TRefType
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwCalibrationAccessEnum
 
 
@@ -134,6 +135,17 @@ class TestModeDeclaration:
         result = mode_decl.setValue(None)
         assert result is mode_decl  # Method chaining
         assert mode_decl.getValue() == test_value
+
+    def test_member_annotations(self):
+        assert get_type_hints(ModeDeclaration.getValue)["return"] == Optional[PositiveInteger]
+        assert get_type_hints(ModeDeclaration.setValue)["value"] == Optional[PositiveInteger]
+
+    def test_is_variation_point_capable(self):
+        mode_decl = ModeDeclaration(AUTOSAR.getInstance().createARPackage("AUTOSAR"), "TestMode")
+        assert mode_decl.getVariationPoint() is None
+        vp = VariationPoint()
+        assert mode_decl.setVariationPoint(vp) is mode_decl
+        assert mode_decl.getVariationPoint() is vp
 
 
 class TestModeRequestTypeMap:

@@ -10427,7 +10427,7 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "MODE-DECLARATIONS/MODE-DECLARATION"):
             short_name = self.getShortName(child_element)
             declaration = parent.createModeDeclaration(short_name)
-            self.readARObject(child_element, declaration)
+            self.readIdentifiable(child_element, declaration)
             declaration.setValue(self.getChildElementOptionalPositiveInteger(child_element, "VALUE"))
 
     def readModeErrorBehavior(self, element: ET.Element) -> ModeErrorBehavior:

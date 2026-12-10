@@ -976,7 +976,7 @@ Status: **65/74** completed
 | `SwPointerTargetProps`                 | [x] Done     | c746333e24 |
 | `ArgumentDirectionEnum`                | [x] Done     | 8b7ab62280 |
 | `ModeDeclarationGroup`                 | [x] Done     | e3d79f89ca |
-| `ModeDeclaration`                      | [x] Done*    | e3d79f89ca |
+| `ModeDeclaration`                      | [x] Done     | e3d79f89ca |
 | `ModeTransition`                       | [x] Done*    | e3d79f89ca |
 | `ModeErrorBehavior`                    | [x] Done*    | e3d79f89ca |
 | `ModeErrorReactionPolicyEnum`          | [x] Done*    | e3d79f89ca |
