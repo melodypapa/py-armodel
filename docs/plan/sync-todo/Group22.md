@@ -470,17 +470,18 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 8 — Deviations
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [x] `ArgumentDirectionEnum` — AREnum — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.8, p.40; also CP_TPS_SoftwareComponentTemplate Table 4.9, p.104 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py, `# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.9, p.104`); quick deviation check clean** — sync commit: 8b7ab6228
+- [x] `ArgumentDirectionEnum` — AREnum — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.8, p.40; also CP_TPS_SoftwareComponentTemplate Table 4.9, p.104 — Done* review confirmed 2026-12-11 (marker was absent in src; review found no drift) — sync commit: 8b7ab6228
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
-  - [ ] Step 1 — Sync members & description from spec
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Note: **Done* review (Rule 0026).** The row claimed the marker was present in src — **false**: the `ArgumentDirectionEnum` block (PrimitiveTypes.py L1267–1288) carried only the `# Spec:` line and no marker. Audited against source and confirmed by user 2026-12-11; no defect found, so this was a review-and-stamp (not a full re-sync).
+  - [x] Step 1 — Sync members & description from spec — both R23-11 tables (4.8 p.40, 4.9 p.104) agree: `Enumeration` header ✓, class Note verbatim, 3 literals in/inout/out with inline Notes verbatim incl. `atp.EnumerationLiteralIndex=0/1/2`; audit CITATION/LOCATION/DOC clean
+  - [x] Step 2 — Write model class unit test (Red) — existing `TestArgumentDirectionEnum` covers representative members, `setValue` and instantiability; no new test needed (no defect to pin)
+  - [x] Step 3 — Implement model class (Green) — no change: `IN`/`INOUT`/`OUT` constants, exact XSD wire values and spec display order verified
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — no change: programmatic diff of class docstring + all 3 literal comments verbatim vs the md table
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — N/A for a standalone AREnum: serialized as a text/attribute value on consuming classes
+  - [x] Step 6 — Update parser & writer (Green) — N/A for a standalone AREnum: no own XML element; XSD `ARGUMENT-DIRECTION-ENUM--SIMPLE` wire values match all 3 constants
+  - [x] Step 7 — Update checklist comment — 6-column block, 1 row == 1 method (`__init__`), `reader`/`writer` `[—]`; `audit_class.py ArgumentDirectionEnum` PASS, 0 warnings
+  - [x] Step 8 — Deviations — none: standalone AREnum, no spec-table attributes; no naming/type/missing rows; no tracker section
+  - [x] Step 9 — Verify (9a) + confirm (9b) — `audit_class.py` PASS (STAMP flipped from INFO to clean with the new marker); 9b confirmed by user 2026-12-11 after source review; marker `# Spec verified: R23-11` written (Rule 0012.1)
 
 - [x] `ModeDeclarationGroup` — ARElement — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.10, p.43; also CP_TPS_SoftwareComponentTemplate Table 9.2, p.629 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/CommonStructure/ModeDeclaration.py, `# Spec: AUTOSAR_FO_TPS_StandardizationTemplate.pdf, Table C.68, p.197`); quick deviation check clean** — sync commit: e3d79f89c
   - module: M2/AUTOSARTemplates/CommonStructure/ModeDeclaration.py

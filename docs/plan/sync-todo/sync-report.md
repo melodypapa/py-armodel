@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 892 | 46.6% |
-| [x] Deferred | 51 | 2.7% |
+| [x] Done | 893 | 46.7% |
+| [x] Deferred | 50 | 2.6% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 960 | 50.2% |
 | [ ] Implemented | 10 | 0.5% |
@@ -95,7 +95,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `AreaEnumNohref`                                        | [x] Done    | 1d6f8c0aa9                               | Group3           |
 | `AreaEnumShape`                                         | [x] Done    | 966320f6a7                               | Group3           |
 | `ArgumentDataPrototype`                                 | [x] Done    | 6f30a16016                               | Group27          |
-| `ArgumentDirectionEnum`                                 | [x] Deferred| 8b7ab62280                               | Group22          |
+| `ArgumentDirectionEnum`                                 | [x] Done    | 8b7ab62280                               | Group22          |
 | `ArrayImplPolicyEnum`                                   | [x] Done    | 700b032789                               | Group10          |
 | `ArraySizeHandlingEnum`                                 | [ ] Deferred| N/A                                      | Group28          |
 | `ArraySizeSemanticsEnum`                                | [ ] Deferred| N/A                                      | Group28          |
