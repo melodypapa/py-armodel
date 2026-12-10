@@ -65,6 +65,12 @@ class TestBswCallType:
         enum.setValue(BswCallType.REGULAR)
         assert enum.getValue() == BswCallType.REGULAR
 
+    def test_all_literals_match_xsd_wire_values(self):
+        """All 5 BswCallType literals (Table 4.4) are present in spec display order with exact XSD wire values."""
+        expected = ("CALLBACK", "CALLOUT", "INTERRUPT", "REGULAR", "SCHEDULED")
+        assert len(expected) == 5
+        assert tuple(BswCallType().getEnumValues()) == expected
+
 
 class TestBswExecutionContext:
     """Test cases for BswExecutionContext enumeration."""
