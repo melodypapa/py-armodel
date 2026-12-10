@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 891 | 46.6% |
-| [x] Deferred | 52 | 2.7% |
+| [x] Done | 892 | 46.6% |
+| [x] Deferred | 51 | 2.7% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 960 | 50.2% |
 | [ ] Implemented | 10 | 0.5% |
@@ -1688,7 +1688,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SwGenericAxisParam`                                    | [ ] Deferred| 13be19a5bd                               | Group28          |
 | `SwGenericAxisParamType`                                | [x] Done    | 1eacd1a7a7                               | Group3           |
 | `SwImplPolicyEnum`                                      | [x] Done    | d6945a4c8a                               | Group9           |
-| `SwPointerTargetProps`                                  | [x] Deferred| c6247eb0db                               | Group22          |
+| `SwPointerTargetProps`                                  | [x] Done    | c746333e24                               | Group22          |
 | `SwRecordLayout`                                        | [x] Done    | f8149880de                               | Group3           |
 | `SwRecordLayoutGroup`                                   | [x] Done    | 2acaf7a45f                               | Group3           |
 | `SwRecordLayoutGroupContent`                            | [x] Done    | 0f19d490d3                               | Group3           |

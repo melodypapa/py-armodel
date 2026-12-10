@@ -973,7 +973,7 @@ Status: **65/74** completed
 | `BswExecutionContext`                  | [x] Done     | 743569b7f6 |
 | `BswCallType`                          | [x] Done     | 260a149c35 |
 | `SwServiceArg`                         | [x] Done     | 545a9b0622 |
-| `SwPointerTargetProps`                 | [x] Done*    | c6247eb0db |
+| `SwPointerTargetProps`                 | [x] Done     | c746333e24 |
 | `ArgumentDirectionEnum`                | [x] Done*    | 8b7ab62280 |
 | `ModeDeclarationGroup`                 | [x] Done*    | e3d79f89ca |
 | `ModeDeclaration`                      | [x] Done*    | e3d79f89ca |
