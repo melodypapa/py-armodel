@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 882 | 46.1% |
-| [x] Deferred | 59 | 3.1% |
+| [x] Done | 889 | 46.4% |
+| [x] Deferred | 55 | 2.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 962 | 50.3% |
+| [ ] Deferred | 960 | 50.2% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -166,13 +166,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswDataSendPolicy`                                     | [x] Done    | ccacff4a64                               | Group4           |
 | `BswDirectCallPoint`                                    | [x] Done    | 518ebf6a09                               | Group13          |
 | `BswDistinguishedPartition`                             | [x] Deferred| 80d341994f                               | Group22          |
-| `BswEntryKindEnum`                                      | [x] Deferred| 1a5b05b196                               | Group22          |
+| `BswEntryKindEnum`                                      | [x] Done    | 037ebab46a                               | Group22          |
 | `BswEntryRelationship`                                  | [x] Done    | 1872edcae1                               | Group13          |
 | `BswEntryRelationshipEnum`                              | [x] Done    | ff1903b513                               | Group13          |
 | `BswEntryRelationshipSet`                               | [x] Done    | cdbfc4ebf0                               | Group13          |
 | `BswEvent`                                              | [x] Deferred| af5498712f                               | Group22          |
 | `BswExclusiveAreaPolicy`                                | [ ] Deferred| eb307c9898                               | Group22          |
-| `BswExecutionContext`                                   | [x] Deferred| 1a5b05b196                               | Group22          |
+| `BswExecutionContext`                                   | [x] Done    | 743569b7f6                               | Group22          |
 | `BswExternalTriggerOccurredEvent`                       | [ ] Deferred| a52b41da2c                               | Group22          |
 | `BswImplementation`                                     | [x] Deferred| 46ce237162                               | Group22          |
 | `BswInternalBehavior`                                   | [x] Done    | 89a7231799                               | Group4           |
@@ -192,9 +192,9 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswModuleCallPoint`                                    | [x] Done    | 879aacf8c4                               | Group13          |
 | `BswModuleClientServerEntry`                            | [x] Done    | f57417a6a2                               | Group13          |
 | `BswModuleDependency`                                   | [x] Done    | 7686874a67                               | Group13          |
-| `BswModuleDescription`                                  | [x] Deferred| 1a5b05b196                               | Group22          |
+| `BswModuleDescription`                                  | [x] Done    | 813d532890                               | Group22          |
 | `BswModuleEntity`                                       | [x] Deferred| 88b336bfe9                               | Group22          |
-| `BswModuleEntry`                                        | [x] Deferred| 1a5b05b196                               | Group22          |
+| `BswModuleEntry`                                        | [x] Done    | f2031b304f                               | Group22          |
 | `BswModuleTiming`                                       | [ ] Deferred| N/A                                      | Group35          |
 | `BswOperationInvokedEvent`                              | [ ] Deferred| dc465f6b33                               | Group22          |
 | `BswOsTaskExecutionEvent`                               | [x] Deferred| 2b4b89810a                               | Group22          |
@@ -1919,8 +1919,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `VerbatimStringPlain`                                   | [x] Done    | afa307b282                               | Group21          |
 | `VerificationStatusIndicationModeEnum`                  | [x] Done    | ed19e28c58                               | Group29          |
 | `VfbTiming`                                             | [ ] Deferred| N/A                                      | Group35          |
-| `ViewMap`                                               | [ ] Deferred| b48c08bba2                               | Group22          |
-| `ViewMapSet`                                            | [ ] Deferred| f6dc7bb594                               | Group22          |
+| `ViewMap`                                               | [x] Done    | 92ba51c0c1                               | Group22          |
+| `ViewMapSet`                                            | [x] Done    | e1545de7b3                               | Group22          |
 | `ViewTokens`                                            | [x] Done    | 82c86af789                               | Group3           |
 | `VlanConfig`                                            | [x] Done    | eb32bcdeea                               | Group16          |
 | `VlanMembership`                                        | [x] Done    | ed6ed2a65f                               | Group6           |

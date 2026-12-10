@@ -25,18 +25,19 @@ class ViewMap(Identifiable):
 
     # ViewMap method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 14.2, p.401
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__               [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getFirstElementRefs    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] addFirstElementRef     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getFirstElementIRefs   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addFirstElementIRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getFirstElementInstanceIRefs   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] addFirstElementInstanceIRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getRole                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setRole                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getSecondElementRefs   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] addSecondElementRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSecondElementIRefs  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addSecondElementIRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getSecondElementInstanceIRefs  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] addSecondElementInstanceIRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
@@ -45,7 +46,7 @@ class ViewMap(Identifiable):
         self.firstElementRefs: List[RefType] = []
 
         # InstanceRefs to elements on the first "side". Tags: xml.sequenceOffset=50 InstanceRef implemented by: AnyInstanceRef
-        self.firstElementIRefs: List[AnyInstanceRef] = []
+        self.firstElementInstanceIRefs: List[AnyInstanceRef] = []
 
         # This attribute is used to describe specific mapping scenarios, e.g. the mappings: • AR_AbstractSystemDescription_SystemDescription • AR_SystemDescription_SystemExtract Tags: xml.sequenceOffset=10
         self.role: Optional[Identifier] = None
@@ -54,7 +55,7 @@ class ViewMap(Identifiable):
         self.secondElementRefs: List[RefType] = []
 
         # InstanceRefs to elements on the second "side". Tags: xml.sequenceOffset=60 InstanceRef implemented by: AnyInstanceRef
-        self.secondElementIRefs: List[AnyInstanceRef] = []
+        self.secondElementInstanceIRefs: List[AnyInstanceRef] = []
 
     def getFirstElementRefs(self) -> List[RefType]:
         """
@@ -71,19 +72,19 @@ class ViewMap(Identifiable):
             self.firstElementRefs.append(value)
         return self
 
-    def getFirstElementIRefs(self) -> List[AnyInstanceRef]:
+    def getFirstElementInstanceIRefs(self) -> List[AnyInstanceRef]:
         """
         InstanceRefs to elements on the first "side". Tags: xml.sequenceOffset=50 InstanceRef implemented by: AnyInstanceRef
         """
-        return self.firstElementIRefs
+        return self.firstElementInstanceIRefs
 
-    def addFirstElementIRef(self, value: Optional[AnyInstanceRef]) -> ViewMap:
+    def addFirstElementInstanceIRef(self, value: Optional[AnyInstanceRef]) -> ViewMap:
         """
         InstanceRefs to elements on the first "side". Tags: xml.sequenceOffset=50 InstanceRef implemented by: AnyInstanceRef
         A None value is a no-op and does not append anything.
         """
         if value is not None:
-            self.firstElementIRefs.append(value)
+            self.firstElementInstanceIRefs.append(value)
         return self
 
     def getRole(self) -> Optional[Identifier]:
@@ -116,19 +117,19 @@ class ViewMap(Identifiable):
             self.secondElementRefs.append(value)
         return self
 
-    def getSecondElementIRefs(self) -> List[AnyInstanceRef]:
+    def getSecondElementInstanceIRefs(self) -> List[AnyInstanceRef]:
         """
         InstanceRefs to elements on the second "side". Tags: xml.sequenceOffset=60 InstanceRef implemented by: AnyInstanceRef
         """
-        return self.secondElementIRefs
+        return self.secondElementInstanceIRefs
 
-    def addSecondElementIRef(self, value: Optional[AnyInstanceRef]) -> ViewMap:
+    def addSecondElementInstanceIRef(self, value: Optional[AnyInstanceRef]) -> ViewMap:
         """
         InstanceRefs to elements on the second "side". Tags: xml.sequenceOffset=60 InstanceRef implemented by: AnyInstanceRef
         A None value is a no-op and does not append anything.
         """
         if value is not None:
-            self.secondElementIRefs.append(value)
+            self.secondElementInstanceIRefs.append(value)
         return self
 
 
@@ -139,6 +140,7 @@ class ViewMapSet(Identifiable):
 
     # ViewMapSet method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 14.1, p.401
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] createViewMap    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11

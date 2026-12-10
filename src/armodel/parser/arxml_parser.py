@@ -21994,9 +21994,9 @@ class ARXMLParser(AbstractARXMLParser):
         for second_element_ref in self.getChildElementRefTypeList(element, "SECOND-ELEMENT-REFS/SECOND-ELEMENT-REF"):
             view_map.addSecondElementRef(second_element_ref)
         for child_element in self.findall(element, "FIRST-ELEMENT-INSTANCE-IREFS/FIRST-ELEMENT-INSTANCE-IREF"):
-            view_map.addFirstElementIRef(self.getAnyInstanceRefFromElement(child_element))
+            view_map.addFirstElementInstanceIRef(self.getAnyInstanceRefFromElement(child_element))
         for child_element in self.findall(element, "SECOND-ELEMENT-INSTANCE-IREFS/SECOND-ELEMENT-INSTANCE-IREF"):
-            view_map.addSecondElementIRef(self.getAnyInstanceRefFromElement(child_element))
+            view_map.addSecondElementInstanceIRef(self.getAnyInstanceRefFromElement(child_element))
         return view_map
 
     def readViewMapSetViewMaps(self, element: ET.Element, view_map_set: ViewMapSet):

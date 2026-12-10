@@ -22164,15 +22164,15 @@ class ARXMLWriter(AbstractARXMLWriter):
                 refs_tag = ET.SubElement(child_element, "SECOND-ELEMENT-REFS")
                 for ref in second_element_refs:
                     self.setChildElementOptionalRefType(refs_tag, "SECOND-ELEMENT-REF", ref)
-            first_element_irefs = view_map.getFirstElementIRefs()
-            if len(first_element_irefs) > 0:
+            first_element_instance_irefs = view_map.getFirstElementInstanceIRefs()
+            if len(first_element_instance_irefs) > 0:
                 irefs_tag = ET.SubElement(child_element, "FIRST-ELEMENT-INSTANCE-IREFS")
-                for instance_ref in first_element_irefs:
+                for instance_ref in first_element_instance_irefs:
                     self.setAnyInstanceRef(irefs_tag, "FIRST-ELEMENT-INSTANCE-IREF", instance_ref)
-            second_element_irefs = view_map.getSecondElementIRefs()
-            if len(second_element_irefs) > 0:
+            second_element_instance_irefs = view_map.getSecondElementInstanceIRefs()
+            if len(second_element_instance_irefs) > 0:
                 irefs_tag = ET.SubElement(child_element, "SECOND-ELEMENT-INSTANCE-IREFS")
-                for instance_ref in second_element_irefs:
+                for instance_ref in second_element_instance_irefs:
                     self.setAnyInstanceRef(irefs_tag, "SECOND-ELEMENT-INSTANCE-IREF", instance_ref)
 
     def writeViewMapSetViewMaps(self, element: ET.Element, view_map_set: ViewMapSet):

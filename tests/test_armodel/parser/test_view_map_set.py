@@ -166,12 +166,12 @@ class TestReadViewMap:
         second_element_refs = view_map.getSecondElementRefs()
         assert len(second_element_refs) == 1
         assert second_element_refs[0].getValue() == "/AUTOSAR/SecondColl"
-        first_irefs = view_map.getFirstElementIRefs()
+        first_irefs = view_map.getFirstElementInstanceIRefs()
         assert len(first_irefs) == 1
         assert first_irefs[0].getBaseRef().getValue() == "/AUTOSAR/Base"
         assert first_irefs[0].getContextElementRefs()[0].getValue() == "/AUTOSAR/Ctx"
         assert first_irefs[0].getTargetRef().getValue() == "/AUTOSAR/Target"
-        second_irefs = view_map.getSecondElementIRefs()
+        second_irefs = view_map.getSecondElementInstanceIRefs()
         assert len(second_irefs) == 1
         assert second_irefs[0].getTargetRef().getValue() == "/AUTOSAR/Target"
 
@@ -189,6 +189,6 @@ class TestReadViewMap:
 
         assert view_map.getRole() is None
         assert view_map.getFirstElementRefs() == []
-        assert view_map.getFirstElementIRefs() == []
+        assert view_map.getFirstElementInstanceIRefs() == []
         assert view_map.getSecondElementRefs() == []
-        assert view_map.getSecondElementIRefs() == []
+        assert view_map.getSecondElementInstanceIRefs() == []

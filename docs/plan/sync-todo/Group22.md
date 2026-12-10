@@ -335,7 +335,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-09: full suite **26,813 passed / 1 skipped** (re-run after the package move); `audit_class.py LifeCycleState` **PASS, 3 warnings** — all expected/benign for a zero-member class at its new Rule-0007 location: no `__init__` to sit above, marker with no `[x]` rows to certify, and a SPEC-BASE warning whose claim is disproved by the audit's own base map (`spec_top = AtpBlueprint`, `_most_derived(reachable) = AtpBlueprint`, MRO confirms the chain); member-annotation gate + integration 53 passed; ruff + flake8 + ty clean; black clean on all touched files; set-based `checklist == methods` PASS 0==0; 7 class-scoped tests green. **9b confirmed by user 2026-12-09** — first conditionally ("check the package is right"), then explicitly approved the move to `LifeCycles.py`. All blind-spot checks pass: zero-own-member shape per spec, Base `AtpBlueprint` (most-derived), verbatim class docstring, direct `readIdentifiable`/`writeIdentifiable` base helpers, no failures. Marker `# Spec verified: R23-11` written (Rule 0012.1); sync commit `8f363946f`
 
-- [ ] `ViewMapSet` — ARElement — R23-11 FO_TPS_GenericStructureTemplate Table 14.1, p.401 — sync commit: f6dc7bb59
+- [x] `ViewMapSet` — ARElement — R23-11 FO_TPS_GenericStructureTemplate Table 14.1, p.401 — sync commit: f6dc7bb59
   - module: M2/AUTOSARTemplates/GenericStructure/ViewMapSet.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -345,9 +345,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (15,092 passed / 0 failed full battery, lint clean, black-check clean on branch-touched files); 9b deferred to batch confirmation (user instruction)
+  - [x] Step 9 — Verify (9a) + confirm (9b)
+    - note (9b, 2026-12-09 — deferred batch closeout, Rule 0026): the row's "9a passed / 9b deferred" prose was a claim, not evidence; re-audited the class against source before stamping — no drift found. `audit_class.py ViewMapSet` PASS (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/SPACING/DOC/DOCTAIL/BASE/LOCATION clean; MEMBER reaches ViewMap indirectly via shared helpers); class Note (incl. `Tags: atp.recommendedPackage=ViewMapSets`) + single `viewMap` Note verbatim at inline comment + getter; 1 spec attr modeled with plural `viewMaps` list + `createViewMap(short_name)` factory (ViewMap is Identifiable); most-derived base `ARElement` confirmed by runtime MRO via the `ARPackage.py:5606` late-bind; reader/writer call `readIdentifiable`/`writeIdentifiable` directly, XML order matches XSD group `VIEW-MAP-SET`; Rule 0007 package path verified (`M2::…::GenericStructure::ViewMapSet` → `GenericStructure/ViewMapSet.py`, no violation); no tracker section. 9a: full suite 26,828 passed / 1 skipped, 12 class-scoped tests + annotation gate 3 passed, lint (flake8/ruff/ty) clean, black-check clean (2960 files), checklist 3==3 in source order. 9b confirmed by the user 2026-12-09; marker written. stamp commit: e1545de7b
 
-- [ ] `ViewMap` — Identifiable — R23-11 FO_TPS_GenericStructureTemplate Table 14.2, p.401 — sync commit: b48c08bba
+- [x] `ViewMap` — Identifiable — R23-11 FO_TPS_GenericStructureTemplate Table 14.2, p.401 — sync commit: b48c08bba
   - module: M2/AUTOSARTemplates/GenericStructure/ViewMapSet.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -357,55 +358,60 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (15,092 passed / 0 failed full battery, lint clean, black-check clean on branch-touched files); 9b deferred to batch confirmation (user instruction)
+  - [x] Step 9 — Verify (9a) + confirm (9b)
+    - note (9b, 2026-12-09 — deferred batch closeout, Rule 0026): the row's "9a passed / 9b deferred" prose was a claim, not evidence; re-audited the class against source before stamping. **Found and fixed a naming defect (Rule 0001.5):** spec Table 14.2 names the two `iref` attributes `firstElementInstance`/`secondElementInstance`, but the model used `firstElementIRefs`/`secondElementIRefs`, dropping "Instance" from the verbatim base name. Renamed fields/accessors to `firstElementInstanceIRefs`/`getFirstElementInstanceIRefs`/`addFirstElementInstanceIRef` and the `secondElement…` equivalents (36 sites across model/parser/writer/2 test files); Red→Green confirmed (1 `AttributeError` → 16 scoped tests pass). The earlier batch-triage note calling `ViewMap.firstElementInstance` a "false positive" was wrong about the base name. Everything else re-verified verbatim: 5/5 attrs with correct `Ref`/`IRef` suffix + `*`→`List`/`0..1`→`Optional`, base `Identifiable`, reader/writer call `readIdentifiable`/`writeIdentifiable` directly and cover all 5 attrs, XSD emission order, member/checklist order = Table 14.2 displayed order, 11/11 docstring sites verbatim incl. `Tags:` tails, Rule 0007 package path (`ViewMapSet.py`) clean, no deviations. 9a (re-run after the fix): full suite 26,828 passed / 1 skipped, 16 scoped tests, annotation gate 3 passed, ruff/flake8/ty clean, black-check clean (2960 files), `audit_class.py ViewMap` PASS (ROWS 11==11, BASE/WRITE-ORDER/MEMBER clean). 9b confirmed by the user 2026-12-09; marker written. stamp commit: 92ba51c0c
 
-- [x] `BswModuleDescription` — ARObject — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 3.1, p.29 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/BswModuleTemplate/BswOverview/__init__.py, `# Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 3.1, p.29`); quick deviation check clean** — sync commit: 1a5b05b19
+- [x] `BswModuleDescription` — ARObject — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 3.1, p.29 — sync commit: 1a5b05b19
   - module: M2/AUTOSARTemplates/BswModuleTemplate/BswOverview/__init__.py
-  - [ ] Step 1 — Sync members & description from spec
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Note: **row's "already verified (short-circuit)" claim was false (Rule 0026).** Source had only the `# Spec:` line, no `# Spec verified:` marker; `audit_class.py` STAMP reported the pre-9b state. Re-verified against source before stamping.
+  - [x] Step 1 — Sync members & description from spec — Table 3.1 re-read by hand from the page-split fragments (md l.664–713; `Attribute` header only in the first block, caption after a later block); 14 attributes in displayed order, Base row names `AtpStructureElement`, all 14 modeled with correct Kind suffixes and quota shapes; field↔spec clean both directions; Rule 0007 location OK (`BswOverview/__init__.py`).
+  - [x] Step 2 — Write model class unit test (Red) — no Red needed: existing `TestBswModuleDescription` in `test_BswOverview.py` already supplies the Rule 0006 cases for all 14 attrs; 27 scoped tests green.
+  - [x] Step 3 — Implement model class (Green) — no model change needed; field/accessor/annotation shape already spec-correct (NAME check 14/14 with the fixed extractor).
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — **one deviation fixed:** the `requiredData` Note says `in oder to` (spec typo) but all 3 sites (inline comment + `getRequiredDatas` + `createRequiredData`) said `in order to`; restored the verbatim spec spelling. All 15 spec Notes (class + 14 attrs) now match modulo systematic PDF space-wrap artifacts (`core.The`→`core. The`, `required Data`→`requiredData`, `atp Splitable`→`atpSplitable`), which prior 9b gates accept.
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — no Red needed; existing parser/writer tests plus `writeBswModuleDescription` field-value round-trip cover all 14 attrs with XSD validation on.
+  - [x] Step 6 — Update parser & writer (Green) — no change needed; `readBswModuleDescription`/`writeBswModuleDescription` call `readIdentifiable`/`writeIdentifiable` directly, cover all 14 attrs, emit 14 XSD-ordered elements (audit BASE/MEMBER/WRITE-ORDER clean).
+  - [x] Step 7 — Update checklist comment — block already in current 6-column form, 32 rows == 32 methods in source order; marker withheld until 9b.
+  - [x] Step 8 — Deviations — none remaining; the `requiredData` typo was a defect and is fixed in Step 4. The single audit SPEC-BASE WARN is a **false positive** (its own message lists `AtpStructureElement` in the Base row's modeled set; the class derives exactly that).
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-09 (re-run after the typo fix): full suite 26,828 passed / 1 skipped; 27 scoped tests, annotation gate 3 passed, ruff/flake8/ty clean, black-check clean (2960 files), `audit_class.py BswModuleDescription` PASS (ROWS 32==32, NAME 14/14, BASE/WRITE-ORDER/MEMBER clean). 9b confirmed by the user 2026-12-09; marker written. stamp commit: 813d53289
 
-- [x] `BswModuleEntry` — ARElement — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.1, p.33 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/BswModuleTemplate/BswInterfaces.py, `# Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.1, p.33`); quick deviation check clean** — sync commit: 1a5b05b19
+- [x] `BswModuleEntry` — ARElement — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.1, p.33 — sync commit: 1a5b05b19
   - module: M2/AUTOSARTemplates/BswModuleTemplate/BswInterfaces.py
-  - [ ] Step 1 — Sync members & description from spec
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Note: **row's "already verified (short-circuit)" claim was false (Rule 0026).** Source had only the `# Spec:` line, no `# Spec verified:` marker; `audit_class.py` STAMP reported the pre-9b state. Re-verified against source before stamping.
+  - [x] Step 1 — Sync members & description from spec — Table 4.1 re-read by hand from the page-split fragments (md l.741–769, caption at l.763 with 8 attrs before and 3 after); 11 attributes in displayed order, all modeled with correct `aggr`/`attr` names and `*`→`List`/`0..1`→`Optional` quota shapes; field↔spec clean both directions; `LOCATION` OK.
+  - [x] Step 2 — Write model class unit test (Red) — no Red needed: existing `TestBswModuleEntry` in `test_BswInterfaces.py` + parser tests already supply the Rule 0006 cases; 18 scoped tests green.
+  - [x] Step 3 — Implement model class (Green) — no model change needed; NAME check 11/11 with the fixed extractor.
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — no change needed: class Note (incl. `Tags: atp.recommendedPackage=BswModuleEntrys`) + all 11 attribute Notes verbatim at inline/getter/setter modulo systematic PDF space-wrap artifacts (`execution Context`→`executionContext`, `bswEntryKi nd`→`bswEntryKind`, `swServiceImpl Policy`→`swServiceImplPolicy`); 21 `Tags:` tails kept.
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — no Red needed; existing parser/writer tests cover all 11 attrs with XSD validation on.
+  - [x] Step 6 — Update parser & writer (Green) — no change needed; `readBswModuleEntry`/`writeBswModuleEntry` call base helpers directly, cover all 11 attrs, emit 11 XSD-ordered elements (audit BASE/MEMBER/WRITE-ORDER clean).
+  - [x] Step 7 — Update checklist comment — block already in current 6-column form, 24 rows == 24 methods in source order; marker withheld until 9b.
+  - [x] Step 8 — Deviations — none. R23-11 Table 4.1 carries no `Base` row (audit INFO); the R4.3.1 fallback Base row names `AtpBlueprintable`, which the model derives (MRO `BswModuleEntry → AtpBlueprintable → Identifiable → …`), so the base is spec-correct.
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-09: full suite 26,828 passed / 1 skipped; 18 scoped tests, annotation gate 3 passed, ruff/flake8/ty clean, black-check clean (2960 files), `audit_class.py BswModuleEntry` PASS (ROWS 24==24, NAME 11/11, BASE/WRITE-ORDER/MEMBER clean). 9b confirmed by the user 2026-12-09; marker written. stamp commit: f2031b304
 
-- [x] `BswEntryKindEnum` — AREnum — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.2, p.34 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/BswModuleTemplate/BswInterfaces.py, `# Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.2, p.34`); quick deviation check clean** — sync commit: 1a5b05b19
+- [x] `BswEntryKindEnum` — AREnum — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.2, p.34 — sync commit: 1a5b05b19
   - module: M2/AUTOSARTemplates/BswModuleTemplate/BswInterfaces.py
-  - [ ] Step 1 — Sync members & description from spec
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Note: **row's "already verified (short-circuit)" claim was false (Rule 0026).** Source had only the `# Spec:` line, no `# Spec verified:` marker; `audit_class.py` STAMP reported the pre-9b state. Re-verified against source before stamping.
+  - [x] Step 1 — Sync members & description from spec — Table 4.2 is an `Enumeration` (caption at l.794 with the class Note in the pre-caption header fragment at l.784); two literals `abstract` (idx 0) and `concrete` (idx 1), both modeled as `ABSTRACT = "ABSTRACT"` / `CONCRETE = "CONCRETE"` matching XSD `BSW-ENTRY-KIND-ENUM--SIMPLE` wire values and indices; `__init__` passes both in spec order. No attributes, no fabricated literals.
+  - [x] Step 2 — Write model class unit test (Red) — no Red needed: existing `TestBswEntryKindEnum` in `test_BswInterfaces.py` covers representative members, `setValue` validation and instantiability; 2 scoped tests green.
+  - [x] Step 3 — Implement model class (Green) — no model change needed; literal set/values/indices verified spec-correct in Step 1.
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — no change needed: class Note + both literal Notes (incl. `atp.EnumerationLiteralIndex=N` tails) verbatim against the markdown.
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — N/A for a standalone AREnum: serialized as an attribute value on `BswModuleEntry.bswEntryKind`, round-tripped there via the consuming class's tests.
+  - [x] Step 6 — Update parser & writer (Green) — N/A for a standalone AREnum: no `readBswEntryKindEnum`/`writeBswEntryKindEnum` entry point; consumers use `getChildElementOptionalEnumValue`/`setChildElementOptionalEnumValue` with `AREnum.setValue` validation.
+  - [x] Step 7 — Update checklist comment — block in current 6-column form, 1 row == 1 method (`__init__`), `reader`/`writer` `[—]` for enum; marker withheld until 9b.
+  - [x] Step 8 — Deviations — none. No spec-table attributes for a standalone AREnum; XSD wire tokens exact; no tracker section.
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-09: full suite 26,828 passed / 1 skipped; 2 scoped enum tests, annotation gate 3 passed, ruff/flake8/ty clean, black-check clean (2960 files), `audit_class.py BswEntryKindEnum` PASS (ROWS 1==1, enum ⇒ BASE/WRITE-ORDER/MEMBER N/A). 9b confirmed by the user 2026-12-09; marker written. stamp commit: 037ebab46
 
-- [x] `BswExecutionContext` — AREnum — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.3, p.34 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/BswModuleTemplate/BswInterfaces.py, `# Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.3, p.34`); quick deviation check clean** — sync commit: 1a5b05b19
+- [x] `BswExecutionContext` — AREnum — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.3, p.34 — sync commit: 1a5b05b19
   - module: M2/AUTOSARTemplates/BswModuleTemplate/BswInterfaces.py
-  - [ ] Step 1 — Sync members & description from spec
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Note: **row's "already verified (short-circuit)" claim was false (Rule 0026).** Source had only the `# Spec:` line, no `# Spec verified:` marker; `audit_class.py` STAMP reported the pre-9b state. Re-verified against source before stamping.
+  - [x] Step 1 — Sync members & description from spec — Table 4.3 is an `Enumeration` (caption at l.801, body l.803–813); 5 literals `hook`(0), `interruptCat1`(1), `interruptCat2`(2), `task`(3), `unspecified`(4), modeled as `HOOK`/`INTERRUPT_CAT_1`/`INTERRUPT_CAT_2`/`TASK`/`UNSPECIFIED` with exact XSD `BSW-EXECUTION-CONTEXT--SIMPLE` wire tokens and indices; `__init__` passes all 5 in spec order. No attributes, no fabricated literals.
+  - [x] Step 2 — Write model class unit test (Red) — no Red needed: existing `TestBswExecutionContext` in `test_BswInterfaces.py` covers representative members, `setValue` validation and instantiability; 2 scoped tests green.
+  - [x] Step 3 — Implement model class (Green) — no model change needed; literal set/values/indices verified spec-correct.
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — no change needed: class Note + all 5 literal Notes (incl. `atp.EnumerationLiteralIndex=N` tails) verbatim against the markdown.
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — N/A for a standalone AREnum: serialized as an attribute value on `BswModuleEntry.executionContext`.
+  - [x] Step 6 — Update parser & writer (Green) — N/A for a standalone AREnum: no own entry point; consumers use `getChildElementOptionalEnumValue`/`setChildElementOptionalEnumValue` with `AREnum.setValue` validation.
+  - [x] Step 7 — Update checklist comment — block in current 6-column form, 1 row == 1 method (`__init__`), `reader`/`writer` `[—]` for enum; marker withheld until 9b.
+  - [x] Step 8 — Deviations — none. No spec-table attributes for a standalone AREnum; XSD wire tokens exact; no tracker section.
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-09: full suite 26,828 passed / 1 skipped; 2 scoped enum tests, annotation gate 3 passed, ruff/flake8/ty clean, black-check clean (2960 files), `audit_class.py BswExecutionContext` PASS (ROWS 1==1, enum ⇒ BASE/WRITE-ORDER/MEMBER N/A). 9b confirmed by the user 2026-12-09; marker written. stamp commit: 743569b7f
 
 - [x] `BswCallType` — AREnum — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.4, p.36 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/BswModuleTemplate/BswInterfaces.py, `# Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.4, p.36`); quick deviation check clean** — sync commit: 1a5b05b19
   - module: M2/AUTOSARTemplates/BswModuleTemplate/BswInterfaces.py

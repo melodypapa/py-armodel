@@ -940,7 +940,7 @@ Status: **59/59** completed
 
 ## Group22
 
-Status: **64/75** completed
+Status: **66/75** completed
 
 | Class Name                             | Status       | Commit ID  |
 | -------------------------------------- | ------------ | ---------- |
@@ -965,12 +965,12 @@ Status: **64/75** completed
 | `AclScopeEnum`                         | [x] Done     | dfa53c4352 |
 | `LifeCycleStateDefinitionGroup`        | [x] Done     | 0c87fdbee4 |
 | `LifeCycleState`                       | [x] Done     | 8f363946f9 |
-| `ViewMapSet`                           | [ ] Pending* | f6dc7bb594 |
-| `ViewMap`                              | [ ] Pending* | b48c08bba2 |
-| `BswModuleDescription`                 | [x] Done*    | 1a5b05b196 |
-| `BswModuleEntry`                       | [x] Done*    | 1a5b05b196 |
-| `BswEntryKindEnum`                     | [x] Done*    | 1a5b05b196 |
-| `BswExecutionContext`                  | [x] Done*    | 1a5b05b196 |
+| `ViewMapSet`                           | [x] Done     | e1545de7b3 |
+| `ViewMap`                              | [x] Done     | 92ba51c0c1 |
+| `BswModuleDescription`                 | [x] Done     | 813d532890 |
+| `BswModuleEntry`                       | [x] Done     | f2031b304f |
+| `BswEntryKindEnum`                     | [x] Done     | 037ebab46a |
+| `BswExecutionContext`                  | [x] Done     | 743569b7f6 |
 | `BswCallType`                          | [x] Done*    | 1a5b05b196 |
 | `SwServiceImplPolicyEnum`              | [x] Done*    | 1a5b05b196 |
 | `SwServiceArg`                         | [x] Done*    | 596ec6e31e |
