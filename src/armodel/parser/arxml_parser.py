@@ -7382,6 +7382,7 @@ class ARXMLParser(AbstractARXMLParser):
         props = None
         if child_element is not None:
             props = SwPointerTargetProps()
+            self.readARObject(child_element, props)
             props.setTargetCategory(cast(Optional[Identifier], self.getChildElementOptionalLiteral(child_element, "TARGET-CATEGORY")))
             props.setSwDataDefProps(self.getSwDataDefProps(child_element, "SW-DATA-DEF-PROPS"))
             props.setFunctionPointerSignatureRef(self.getChildElementOptionalRefType(child_element, "FUNCTION-POINTER-SIGNATURE-REF"))
@@ -7391,6 +7392,7 @@ class ARXMLParser(AbstractARXMLParser):
         child_element = self.find(element, "SW-POINTER-TARGET-PROPS")
         if child_element is not None:
             sw_pointer_target_props = SwPointerTargetProps()
+            self.readARObject(child_element, sw_pointer_target_props)
             sw_pointer_target_props.setTargetCategory(cast(Optional[Identifier], self.getChildElementOptionalLiteral(child_element, "TARGET-CATEGORY")))
             sw_pointer_target_props.setSwDataDefProps(self.getSwDataDefProps(child_element, "SW-DATA-DEF-PROPS"))
             sw_pointer_target_props.setFunctionPointerSignatureRef(self.getChildElementOptionalRefType(child_element, "FUNCTION-POINTER-SIGNATURE-REF"))
