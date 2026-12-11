@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 920 | 48.1% |
-| [x] Deferred | 23 | 1.2% |
+| [x] Done | 921 | 48.1% |
+| [x] Deferred | 22 | 1.2% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 960 | 50.2% |
 | [ ] Implemented | 10 | 0.5% |
@@ -1664,7 +1664,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SupervisedEntityCheckpointNeeds`                       | [x] Done    | 67640c8035                               | Group4           |
 | `SupervisedEntityNeeds`                                 | [x] Done    | 97bc6fa076                               | Group23          |
 | `SupportBufferLockingEnum`                              | [x] Done    | 7c67628122                               | Group2           |
-| `SwAddrMethod`                                          | [x] Deferred| 70ce06f500                               | Group22          |
+| `SwAddrMethod`                                          | [x] Done    | 70ce06f500                               | Group22          |
 | `SwAxisCont`                                            | [ ] Deferred| ea8b13a1bf                               | Group28          |
 | `SwAxisGeneric`                                         | [ ] Deferred| N/A                                      | Group28          |
 | `SwAxisGrouped`                                         | [x] Done    | 12a2e0170b                               | Group3           |
