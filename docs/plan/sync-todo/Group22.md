@@ -699,17 +699,22 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (15,092 passed / 0 failed full battery, lint clean, black-check clean on branch-touched files); 9b deferred to batch confirmation (user instruction)
 
-- [x] `BswAsynchronousServerCallPoint` — BswModuleCallPoint — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 5.13, p.80 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/BswModuleTemplate/BswBehavior.py, `# Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.13, p.80`); quick deviation check clean** — sync commit: 80c7276bf
+- [x] `BswAsynchronousServerCallPoint` — BswModuleCallPoint — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 5.13, p.80 — Done* review confirmed 2026-12-11 (agent-verified against source; user authorized commit-if-OK for this batch) — sync commit: 80c7276bf
   - module: M2/AUTOSARTemplates/BswModuleTemplate/BswBehavior.py
-  - [ ] Step 1 — Sync members & description from spec
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Note: **Done* review (Rule 0026).** The row claimed the `# Spec verified: R23-11` marker was present in src — **false**; only the `# Spec:` line existed. Agent re-derived all 9 steps from source under the batch's commit-if-OK authorization; there was **no** individual per-class user confirmation. No real defect found — pure confirmation + stamp.
+  - Note: **Spec source.** Caption `Table 5.13: BswAsynchronousServerCallPoint` at `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.md` L1980, header `| Class | BswAsynchronousServerCallPoint |` (plain, not `(abstract)`). `pdf_page.py`: R23-11 Table 5.13 p.80 (R4.3.1 Table 6.13 p.83 is fallback only; R23-11 wins). One `Attribute` row `calledEntry : BswModuleClientServer Entry : 0..1 : ref : The entry to be called.` plus a `[constr_10277]` constraint (not a member). No `Tags:`/`Stereotypes:` tail on the Note.
+  - [x] Step 1 — Sync members & description from spec — Table 5.13 p.80; Package matches module; 1 own attr; base `BswModuleCallPoint`; Note verbatim
+  - [x] Step 2 — Write model class unit test (Red) — no change: `TestBswAsynchronousServerCallPoint` (test_BswBehavior.py:136) + `test_spec_notes` Note pin; 689 tests green
+  - [x] Step 3 — Implement model class (Green) — no change: `calledEntryRef: Optional[RefType]` (PEP 526, ref→Ref, 0..1→Optional); no fabrication/flattening
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — no change: Note verbatim in class docstring + inline comment + getter + setter; no `__init__` docstring
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — no change: parser `test_readBswAsynchronousServerCallPoint_sets_ref` (:744) + writer `test_async_call_point` (:341); 689 green
+  - [x] Step 6 — Update parser & writer (Green) — no change: reader (:5364) + writer (:8892) cover `calledEntry` and each call the base helper exactly once
+  - [x] Step 7 — Update checklist comment — 6-col block L81–87 contiguous above `__init__` (:89); 3 rows == 3 methods in source order all `[x]`; marker only in 9b
+  - [x] Step 8 — Deviations — none; no naming/type/missing rows, no tracker section; VERSION clean
+  - [x] Step 9 — Verify (9a) + confirm (9b) — audit PASS 0 failures (STAMP clean, exactly one marker); 689 tests green; lint + Black clean; marker written; 9b agent-verified 2026-12-11 under batch authorization
+  - Note: Step 1 detail: element kind Class (not abstract — plain `| Class |` header, concrete class); Base row `ARObject, BswModuleCallPoint, Referrable` → most-derived modeled base `BswModuleCallPoint` (audit SPEC-BASE; covers `Referrable`/`ARObject` and already carries `# Spec verified: R23-11`). Class Note "Represents an asynchronous procedure call point via the BSW Scheduler." matches class docstring verbatim.
+  - Note: Step 6 detail (Rule 0001.7/0025): reader `readBswAsynchronousServerCallPoint` (arxml_parser.py:5363–5365) calls `readBswModuleCallPoint` once (L5364) then `setCalledEntryRef(CALLED-ENTRY-REF)` (L5365); writer `writeBswAsynchronousServerCallPoint` (arxml_writer.py:8890–8893) emits the `BSW-ASYNCHRONOUS-SERVER-CALL-POINT` wrapper (L8891), calls `writeBswModuleCallPoint` once (L8892), then emits `CALLED-ENTRY-REF` from `getCalledEntryRef()` (L8893). `read/writeBswModuleCallPoint` → `read/writeReferrable` → `read/writeARObject` once each plus one `read/writeVariationPoint` call — no double, no zero. MEMBER reaches the `VariationPoint` member via the base helper.
+  - Note: 9b blind spots all clean: element kind Class; 1 own attr `calledEntry` → `calledEntryRef` (`ref`→`Ref`, `0..1`→`Optional[RefType]`, matching stamped siblings `BswDirectCallPoint`/`BswSynchronousServerCallPoint`), quota matches, no fabrication/flattening (`contextLimitationRefs` stays in base); most-derived `BswModuleCallPoint`; class Note verbatim; inline comment + getter + setter verbatim "The entry to be called." with no tail (spec has none) and setter's None-no-op sentence; no `__init__` docstring; blank line between `super().__init__` and the single member block (one member ⇒ inter-block spacing N/A); PEP 526 annotated member, no `# type:`; checklist 3==3 source order all `[x]` contiguous above `__init__`; reader+writer cover the sole attr and call the base helper exactly once each; XSD order `AR-OBJECT`→`REFERRABLE`→`BSW-MODULE-CALL-POINT`→`CALLED-ENTRY-REF` (AUTOSAR_00052.xsd:9424–9429) validated by 689 tests; no deviations.
 
 - [x] `BswAsynchronousServerCallResultPoint` — BswModuleCallPoint — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 5.14, p.80 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/BswModuleTemplate/BswBehavior.py, `# Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.14, p.80`); quick deviation check clean** — sync commit: e1150436c
   - module: M2/AUTOSARTemplates/BswModuleTemplate/BswBehavior.py

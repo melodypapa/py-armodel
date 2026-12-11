@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 905 | 47.3% |
-| [x] Deferred | 38 | 2.0% |
+| [x] Done | 906 | 47.4% |
+| [x] Deferred | 37 | 1.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 960 | 50.2% |
 | [ ] Implemented | 10 | 0.5% |
@@ -153,7 +153,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BooleanValueVariationPoint`                            | [x] Done    | d5c96fd954                               | Group8           |
 | `Br`                                                    | [x] Done    | c2a85e6f8f                               | Group3           |
 | `BswApiOptions`                                         | [x] Done    | 816c64f3d0                               | Group13          |
-| `BswAsynchronousServerCallPoint`                        | [x] Deferred| 80c7276bff                               | Group22          |
+| `BswAsynchronousServerCallPoint`                        | [x] Done    | 80c7276bff                               | Group22          |
 | `BswAsynchronousServerCallResultPoint`                  | [x] Deferred| e1150436c3                               | Group22          |
 | `BswAsynchronousServerCallReturnsEvent`                 | [x] Done    | f2df52d4b5                               | Group13          |
 | `BswBackgroundEvent`                                    | [x] Deferred| 584344d2e4                               | Group22          |
