@@ -1015,7 +1015,7 @@ Status: **65/74** completed
 | `SwAddrMethod`                         | [x] Done     | 70ce06f500 |
 | `MemoryAllocationKeywordPolicyType`    | [x] Done     | 70ce06f500 |
 | `SectionInitializationPolicyType`      | [x] Done     | 70ce06f500 |
-| `MemorySectionType`                    | [x] Done*    | 70ce06f500 |
+| `MemorySectionType`                    | [x] Done     | 70ce06f500 |
 | `HeapUsage`                            | [x] Done*    | a55d2092d0 |
 | `WorstCaseHeapUsage`                   | [x] Done     | a55d2092d0 |
 

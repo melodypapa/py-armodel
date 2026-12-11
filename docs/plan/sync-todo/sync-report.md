@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 923 | 48.2% |
-| [x] Deferred | 20 | 1.0% |
+| [x] Done | 924 | 48.3% |
+| [x] Deferred | 19 | 1.0% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 960 | 50.2% |
 | [ ] Implemented | 10 | 0.5% |
@@ -1255,7 +1255,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `MemoryAllocationKeywordPolicyType`                     | [x] Done    | 70ce06f500                               | Group22          |
 | `MemorySection`                                         | [x] Done    | 6d92ecd979                               | Group20          |
 | `MemorySectionLocation`                                 | [x] Done    | dc01a58a50                               | Group23          |
-| `MemorySectionType`                                     | [x] Deferred| 70ce06f500                               | Group22          |
+| `MemorySectionType`                                     | [x] Done    | 70ce06f500                               | Group22          |
 | `MetaClassName`                                         | [x] Done    | a8f36cd56b                               | Group21          |
 | `MetaDataItem`                                          | [x] Done    | e69a025254                               | Group2           |
 | `MetaDataItemSet`                                       | [x] Done    | e69a025254                               | Group2           |
