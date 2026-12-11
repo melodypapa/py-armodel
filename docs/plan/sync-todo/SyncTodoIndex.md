@@ -1007,7 +1007,7 @@ Status: **65/74** completed
 | `BswTriggerDirectImplementation`       | [ ] Pending* | 0626aec9ca |
 | `BswModeSenderPolicy`                  | [ ] Pending* | af6d69bbfa |
 | `BswModeReceiverPolicy`                | [ ] Pending* | 2b15f92b16 |
-| `ParameterDataPrototype`               | [x] Done*    | 70ce06f500 |
+| `ParameterDataPrototype`               | [x] Done     | 70ce06f500 |
 | `BswDistinguishedPartition`            | [x] Done*    | 80d341994f |
 | `BswImplementation`                    | [x] Done*    | 46ce237162 |
 | `AutosarEngineeringObject`             | [x] Done*    | e485a5bcb2 |

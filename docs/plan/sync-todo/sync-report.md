@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 916 | 47.9% |
-| [x] Deferred | 27 | 1.4% |
+| [x] Done | 917 | 47.9% |
+| [x] Deferred | 26 | 1.4% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 960 | 50.2% |
 | [ ] Implemented | 10 | 0.5% |
@@ -1377,7 +1377,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `PackageableElement`                                    | [x] Done    | bb032ddd55                               | Group1           |
 | `Paginateable`                                          | [x] Done    | 20e6ee88d0                               | Group3           |
 | `ParameterAccess`                                       | [x] Done    | 3b9f111270                               | Group12          |
-| `ParameterDataPrototype`                                | [x] Deferred| 70ce06f500                               | Group22          |
+| `ParameterDataPrototype`                                | [x] Done    | 70ce06f500                               | Group22          |
 | `ParameterInAtomicSWCTypeInstanceRef`                   | [ ] Deferred| N/A                                      | Group28          |
 | `ParameterInterface`                                    | [x] Done    | 6bf99879eb                               | Group1           |
 | `ParameterPortAnnotation`                               | [ ] Deferred| 9d56752e39                               | Group27          |
