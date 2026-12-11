@@ -346,6 +346,7 @@ class BswModuleEntity(ExecutableEntity, VariationPointCapable, ABC):
 
     # BswModuleEntity method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.4, p.72
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getAccessedModeGroupRefs                    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -440,9 +441,7 @@ class BswModuleEntity(ExecutableEntity, VariationPointCapable, ABC):
 
     def createBswAsynchronousServerCallPoint(self, short_name: str) -> BswAsynchronousServerCallPoint:
         """
-        Creates and adds a BswAsynchronousServerCallPoint to the call points
-        used in the code of this entity. Returns the existing call point if the
-        short name is already present.
+        A call point used in the code of this entity. The variability of this association is especially targeted at debug scenarios: It is possible to have one variant calling into the AUTOSAR debug module and another one which doesn't. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=callPoint.shortName, callPoint.variation Point.shortLabel vh.latestBindingTime=preCompileTime
 
         Args:
             short_name: The short name for the new call point
@@ -458,9 +457,7 @@ class BswModuleEntity(ExecutableEntity, VariationPointCapable, ABC):
 
     def createBswAsynchronousServerCallResultPoint(self, short_name: str) -> BswAsynchronousServerCallResultPoint:
         """
-        Creates and adds a BswAsynchronousServerCallResultPoint to the call
-        points used in the code of this entity. Returns the existing call point
-        if the short name is already present.
+        A call point used in the code of this entity. The variability of this association is especially targeted at debug scenarios: It is possible to have one variant calling into the AUTOSAR debug module and another one which doesn't. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=callPoint.shortName, callPoint.variation Point.shortLabel vh.latestBindingTime=preCompileTime
 
         Args:
             short_name: The short name for the new result point
@@ -476,9 +473,7 @@ class BswModuleEntity(ExecutableEntity, VariationPointCapable, ABC):
 
     def createBswSynchronousServerCallPoint(self, short_name: str) -> BswSynchronousServerCallPoint:
         """
-        Creates and adds a BswSynchronousServerCallPoint to the call points
-        used in the code of this entity. Returns the existing call point if the
-        short name is already present.
+        A call point used in the code of this entity. The variability of this association is especially targeted at debug scenarios: It is possible to have one variant calling into the AUTOSAR debug module and another one which doesn't. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=callPoint.shortName, callPoint.variation Point.shortLabel vh.latestBindingTime=preCompileTime
 
         Args:
             short_name: The short name for the new call point
@@ -494,9 +489,7 @@ class BswModuleEntity(ExecutableEntity, VariationPointCapable, ABC):
 
     def createBswDirectCallPoint(self, short_name: str) -> BswDirectCallPoint:
         """
-        Creates and adds a BswDirectCallPoint to the call points used in the
-        code of this entity. Returns the existing call point if the short name
-        is already present.
+        A call point used in the code of this entity. The variability of this association is especially targeted at debug scenarios: It is possible to have one variant calling into the AUTOSAR debug module and another one which doesn't. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=callPoint.shortName, callPoint.variation Point.shortLabel vh.latestBindingTime=preCompileTime
 
         Args:
             short_name: The short name for the new call point
@@ -518,9 +511,7 @@ class BswModuleEntity(ExecutableEntity, VariationPointCapable, ABC):
 
     def createDataReceivePoint(self, short_name: str) -> BswVariableAccess:
         """
-        Creates and adds a BswVariableAccess through which data is received via
-        the BSW Scheduler. Returns the existing access if the short name is
-        already present.
+        The data is received via the BSW Scheduler. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=dataReceivePoint.shortName, dataReceive Point.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
 
         Args:
             short_name: The short name for the new data receive point
@@ -542,9 +533,7 @@ class BswModuleEntity(ExecutableEntity, VariationPointCapable, ABC):
 
     def createDataSendPoint(self, short_name: str) -> BswVariableAccess:
         """
-        Creates and adds a BswVariableAccess through which data is sent via the
-        BSW Scheduler. Returns the existing access if the short name is already
-        present.
+        The data is sent via the BSW Scheduler. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=dataSendPoint.shortName, dataSend Point.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
 
         Args:
             short_name: The short name for the new data send point
