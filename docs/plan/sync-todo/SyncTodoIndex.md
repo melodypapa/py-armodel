@@ -1008,7 +1008,7 @@ Status: **65/74** completed
 | `BswModeSenderPolicy`                  | [ ] Pending* | af6d69bbfa |
 | `BswModeReceiverPolicy`                | [ ] Pending* | 2b15f92b16 |
 | `ParameterDataPrototype`               | [x] Done     | 70ce06f500 |
-| `BswDistinguishedPartition`            | [x] Done*    | 80d341994f |
+| `BswDistinguishedPartition`            | [x] Done     | 80d341994f |
 | `BswImplementation`                    | [x] Done*    | 46ce237162 |
 | `AutosarEngineeringObject`             | [x] Done*    | e485a5bcb2 |
 | `AlignmentType`                        | [ ] Pending* | 6133a30b31 |
