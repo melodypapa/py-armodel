@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 901 | 47.1% |
-| [x] Deferred | 42 | 2.2% |
+| [x] Done | 902 | 47.2% |
+| [x] Deferred | 41 | 2.1% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 960 | 50.2% |
 | [ ] Implemented | 10 | 0.5% |
@@ -899,7 +899,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EventTriggeringConstraint`                             | [ ] Deferred| N/A                                      | Group35          |
 | `ExclusiveArea`                                         | [x] Deferred| aae3890b67                               | Group22          |
 | `ExclusiveAreaNestingOrder`                             | [x] Deferred| af5498712f                               | Group22          |
-| `ExecutableEntity`                                      | [x] Deferred| 88b336bfe9                               | Group22          |
+| `ExecutableEntity`                                      | [x] Done    | 88b336bfe9                               | Group22          |
 | `ExecutableEntityActivationReason`                      | [ ] Deferred| 12b2493a29                               | Group28          |
 | `ExecutionOrderConstraint`                              | [ ] Deferred| N/A                                      | Group35          |
 | `ExecutionOrderConstraintTypeEnum`                      | [ ] Deferred| N/A                                      | Group35          |

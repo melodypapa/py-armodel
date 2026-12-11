@@ -984,7 +984,7 @@ Status: **65/74** completed
 | `AccessCount`                          | [x] Done     | e3d1262da1 |
 | `AbstractAccessPoint`                  | [x] Done     | e3d1262da1 |
 | `InternalBehavior`                     | [x] Done     | 68e390b39e |
-| `ExecutableEntity`                     | [x] Done*    | 88b336bfe9 |
+| `ExecutableEntity`                     | [x] Done     | 88b336bfe9 |
 | `BswModuleEntity`                      | [x] Done*    | 88b336bfe9 |
 | `BswCalledEntity`                      | [x] Done*    | bd96645681 |
 | `BswSchedulableEntity`                 | [x] Done*    | d2e2d7903d |
