@@ -940,7 +940,7 @@ Status: **59/59** completed
 
 ## Group22
 
-Status: **65/74** completed
+Status: **66/74** completed
 
 | Class Name                             | Status       | Commit ID  |
 | -------------------------------------- | ------------ | ---------- |
@@ -988,7 +988,7 @@ Status: **65/74** completed
 | `BswModuleEntity`                      | [x] Done     | 88b336bfe9 |
 | `BswCalledEntity`                      | [x] Done     | bd96645681 |
 | `BswSchedulableEntity`                 | [x] Done     | d2e2d7903d |
-| `BswInterruptCategory`                 | [ ] Pending* | 87a572d24b |
+| `BswInterruptCategory`                 | [x] Done     | 87a572d24b |
 | `BswAsynchronousServerCallPoint`       | [x] Done     | 80c7276bff |
 | `BswAsynchronousServerCallResultPoint` | [x] Done     | e1150436c3 |
 | `BswVariableAccess`                    | [ ] Pending* | d4d386b5c4 |

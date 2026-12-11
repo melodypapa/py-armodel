@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 925 | 48.4% |
+| [x] Done | 926 | 48.4% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 960 | 50.2% |
+| [ ] Deferred | 959 | 50.1% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -179,7 +179,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswInternalTriggerOccurredEvent`                       | [x] Done    | caffd21921                               | Group13          |
 | `BswInternalTriggeringPoint`                            | [x] Done    | f67e3865ef                               | Group13          |
 | `BswInternalTriggeringPointPolicy`                      | [x] Done    | 2bb8413910                               | Group4           |
-| `BswInterruptCategory`                                  | [ ] Deferred| 87a572d24b                               | Group22          |
+| `BswInterruptCategory`                                  | [x] Done    | 87a572d24b                               | Group22          |
 | `BswInterruptEntity`                                    | [x] Done    | f19be09d07                               | Group13          |
 | `BswInterruptEvent`                                     | [x] Done    | acf1e772ac                               | Group22          |
 | `BswMgrNeeds`                                           | [x] Done    | 628464ed64                               | Group4           |
