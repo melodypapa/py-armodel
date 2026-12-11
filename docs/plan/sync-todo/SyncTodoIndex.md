@@ -994,7 +994,7 @@ Status: **65/74** completed
 | `BswVariableAccess`                    | [ ] Pending* | d4d386b5c4 |
 | `ExclusiveArea`                        | [x] Done     | aae3890b67 |
 | `BswExclusiveAreaPolicy`               | [ ] Pending* | eb307c9898 |
-| `ExclusiveAreaNestingOrder`            | [x] Done*    | af5498712f |
+| `ExclusiveAreaNestingOrder`            | [x] Done     | af5498712f |
 | `BswSchedulerNamePrefix`               | [x] Done*    | 2a4f60c8c4 |
 | `BswEvent`                             | [x] Done*    | af5498712f |
 | `BswScheduleEvent`                     | [x] Done*    | 46ce237162 |

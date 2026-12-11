@@ -3576,6 +3576,7 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "EXCLUSIVE-AREA-NESTING-ORDERS/EXCLUSIVE-AREA-NESTING-ORDER"):
             short_name = self.getShortName(child_element)
             nesting_order = behavior.createExclusiveAreaNestingOrder(short_name)
+            self.readReferrable(child_element, nesting_order)
             for ref in self.getChildElementRefTypeList(child_element, "EXCLUSIVE-AREA-REFS/EXCLUSIVE-AREA-REF"):
                 nesting_order.addExclusiveAreaRef(ref)
 
