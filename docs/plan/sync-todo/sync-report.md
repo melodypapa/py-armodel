@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 926 | 48.4% |
+| [x] Done | 927 | 48.5% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 959 | 50.1% |
+| [ ] Deferred | 958 | 50.1% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -210,7 +210,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswSynchronousServerCallPoint`                         | [x] Done    | f23ec00417                               | Group13          |
 | `BswTimingEvent`                                        | [x] Done    | 361ab10d5e                               | Group13          |
 | `BswTriggerDirectImplementation`                        | [ ] Deferred| 0626aec9ca                               | Group22          |
-| `BswVariableAccess`                                     | [ ] Deferred| d4d386b5c4                               | Group22          |
+| `BswVariableAccess`                                     | [x] Done    | d4d386b5c4                               | Group22          |
 | `BufferProperties`                                      | [ ] Deferred| N/A                                      | Group28          |
 | `BuildAction`                                           | [x] Done    | 6c9ef66b40                               | Group1           |
 | `BuildActionEntity`                                     | [x] Done    | d7717e736a                               | Group1           |
