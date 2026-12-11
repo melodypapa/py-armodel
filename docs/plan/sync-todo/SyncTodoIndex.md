@@ -1014,7 +1014,7 @@ Status: **65/74** completed
 | `AlignmentType`                        | [ ] Pending* | 6133a30b31 |
 | `SwAddrMethod`                         | [x] Done     | 70ce06f500 |
 | `MemoryAllocationKeywordPolicyType`    | [x] Done     | 70ce06f500 |
-| `SectionInitializationPolicyType`      | [x] Done*    | 70ce06f500 |
+| `SectionInitializationPolicyType`      | [x] Done     | 70ce06f500 |
 | `MemorySectionType`                    | [x] Done*    | 70ce06f500 |
 | `HeapUsage`                            | [x] Done*    | a55d2092d0 |
 | `WorstCaseHeapUsage`                   | [x] Done     | a55d2092d0 |
