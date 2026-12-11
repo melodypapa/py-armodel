@@ -3560,7 +3560,8 @@ class ARXMLParser(AbstractARXMLParser):
         self.readInternalBehaviorConstantValueMappingRefs(element, behavior)
         for child_element in self.findall(element, "EXCLUSIVE-AREAS/EXCLUSIVE-AREA"):
             short_name = self.getShortName(child_element)
-            behavior.createExclusiveArea(short_name)
+            area = behavior.createExclusiveArea(short_name)
+            self.readIdentifiable(child_element, area)
         self.readExclusiveAreaNestingOrders(element, behavior)
         self.readDataTypeMappingRefs(element, behavior)
         self.readInternalBehaviorStaticMemories(element, behavior)

@@ -603,6 +603,28 @@ class TestExecutableEntityAndInternalBehaviorHandlers:
         assert len(dtm_refs) == 1
         assert dtm_refs[0].getValue() == "/m"
 
+    def test_readInternalBehavior_exclusive_area_reads_identifiable_attrs(self, parser):
+        from armodel.models import BswInternalBehavior
+
+        behavior = BswInternalBehavior(parent=_autosar_root(), short_name="bh")
+        element = _snip(
+            "<SHORT-NAME>BH</SHORT-NAME>"
+            "<EXCLUSIVE-AREAS>"
+            "<EXCLUSIVE-AREA UUID='exclusive-area-uuid-1' S='12345' T='2024-01-01T00:00:00Z'>"
+            "<SHORT-NAME>ea1</SHORT-NAME>"
+            "<CATEGORY>STANDARD</CATEGORY>"
+            "</EXCLUSIVE-AREA>"
+            "</EXCLUSIVE-AREAS>",
+            root_tag="BH",
+        )
+        parser.readInternalBehavior(element, behavior)
+        area = behavior.getExclusiveAreas()[0]
+        assert area.getShortName() == "ea1"
+        assert area.getUuid().getValue() == "exclusive-area-uuid-1"
+        assert area.getChecksum().getValue() == "12345"
+        assert area.getTimestamp() is not None
+        assert area.getCategory().getValue() == "STANDARD"
+
     def test_readInternalBehavior_exclusive_areas_empty_wrapper(self, parser):
         from armodel.models import BswInternalBehavior
 
