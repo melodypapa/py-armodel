@@ -523,17 +523,22 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations — none: the one defect found was real and fixed in Step 6; no naming/type/missing rows; no tracker section
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: `audit_class.py` PASS (STAMP clean), 69 model + 317 parser/writer tests green, flake8 + ruff + ty clean, black clean. 9b agent-verified 2026-12-11 under batch authorization: verbatim docstrings, `Optional[RefType]` quota, most-derived base, no fabrication, reader+writer cover both attrs with base helper once + correct XSD order, blank-line spacing, PEP 526, Rule 0007, no deviations. Marker `# Spec verified: R23-11` written (Rule 0012.1)
 
-- [x] `ModeErrorBehavior` — ARObject — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.13, p.44; also CP_TPS_SoftwareComponentTemplate Table 9.6, p.637 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/CommonStructure/ModeDeclaration.py, `# Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.13, p.44`); quick deviation check clean** — sync commit: e3d79f89c
+- [x] `ModeErrorBehavior` — ARObject — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.13, p.44; also CP_TPS_SoftwareComponentTemplate Table 9.6, p.637 — Done* review confirmed 2026-12-11 (agent-verified against source; user authorized commit-if-OK for this batch) — sync commit: e3d79f89c
   - module: M2/AUTOSARTemplates/CommonStructure/ModeDeclaration.py
-  - [ ] Step 1 — Sync members & description from spec
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Note: **Done* review (Rule 0026).** The row claimed the marker was present in src — **false**; no `# Spec verified:` line existed. Agent verification found one real verbatim-docstring defect (Rule 0012 / 0001.4), fixed test-first under the batch's commit-if-OK authorization — a review-and-fix pass, not a full re-sync. There was **no** individual per-class user confirmation.
+  - [x] Step 1 — Sync members & description from spec — Table 4.13 (p.44) + 9.6 (p.637) agree: class Note, Base `ARObject`, 2 attrs (`ref` + `attr`), 0..1 quotas
+  - [x] Step 2 — Write model class unit test (Red) — new `test_spec_notes` pins defaultMode Note verbatim; **Red: 1 failed**
+  - Note: The Red failure: inline `__init__` comment + both accessor docstrings rendered `ModeDeclarationGroup` (no space) instead of the spec's `Mode DeclarationGroup`. Source had followed the XSD's no-space documentation text; the PDF/markdown table is authoritative (Rule 0015).
+  - [x] Step 3 — Implement model class (Green) — no field change; **Green: 5/5** in `TestModeErrorBehavior`
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — fixed all 3 defaultMode docstring sites to the spec wording; other Notes verbatim
+  - Note: Decisive precedent — freshly-stamped sibling `ModeTransition` keeps the markdown's `Mode DeclarationGroup` (space) while its own XSD doc has no space. No `Tags:`/`Stereotypes:` tail in this table; `__init__` has no docstring.
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — no reader/writer defect; existing coverage sufficient
+  - [x] Step 6 — Update parser & writer (Green) — no change: reader `readARObject` + writer `writeARObject` once each; 318 parser/writer tests pass
+  - Note: `readModeErrorBehavior`/`writeModeErrorBehavior` cover `DEFAULT-MODE-REF` then `ERROR-REACTION-POLICY` in XSD `sequence` order; `audit_class.py` BASE + WRITE-ORDER clean.
+  - [x] Step 7 — Update checklist comment — 6-column block, 5 rows == 5 methods in source order, all `[x]`; audit PASS
+  - [x] Step 8 — Deviations — none: the one defect found was real and fixed in Step 4; no tracker section
+  - [x] Step 9 — Verify (9a) + confirm (9b) — audit PASS (STAMP clean), 70 model + 318 parser/writer tests, lint clean; marker written
+  - Note: 9b agent-verified 2026-12-11 under batch authorization: verbatim docstrings diffed vs both R23-11 tables, most-derived `ARObject`, quota/PEP 526/blank-line spacing, base helper once + XSD order, Rule 0007 location, no deviations.
 
 - [x] `ModeErrorReactionPolicyEnum` — AREnum — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.14, p.44; also CP_TPS_SoftwareComponentTemplate Table 9.7, p.637 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/CommonStructure/ModeDeclaration.py, `# Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.14, p.44`); quick deviation check clean** — sync commit: e3d79f89c
   - module: M2/AUTOSARTemplates/CommonStructure/ModeDeclaration.py

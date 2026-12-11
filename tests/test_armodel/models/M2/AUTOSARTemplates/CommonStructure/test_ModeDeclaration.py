@@ -646,6 +646,25 @@ class TestModeErrorBehavior:
         assert error_behavior.defaultModeRef is None
         assert error_behavior.errorReactionPolicy is None
 
+    def test_spec_notes(self):
+        """Table 4.13 class note and per-attribute notes verbatim from the R23-11 markdown"""
+        class_note = "This represents the ability to define the error behavior in the context of mode handling."
+        default_mode_note = "This represents the ModeDeclaration that is considered the error mode in the context of the enclosing Mode DeclarationGroup."
+        error_policy_note = "This represents the ability to define the policy in terms of which default model shall apply in case an error occurs."
+        assert ModeErrorBehavior.__doc__.strip() == class_note
+        assert ModeErrorBehavior.__init__.__doc__ is None
+        init_source = inspect.getsource(ModeErrorBehavior.__init__)
+        assert default_mode_note in init_source
+        assert error_policy_note in init_source
+        for method, note in (
+            ("getDefaultModeRef", default_mode_note),
+            ("setDefaultModeRef", default_mode_note),
+            ("getErrorReactionPolicy", error_policy_note),
+            ("setErrorReactionPolicy", error_policy_note),
+        ):
+            doc = getattr(ModeErrorBehavior, method).__doc__.strip()
+            assert note in doc, "%s docstring must carry the spec Note verbatim" % method
+
     def test_get_set_default_mode_ref(self):
         """Test getDefaultModeRef and setDefaultModeRef methods"""
         error_behavior = ModeErrorBehavior()
