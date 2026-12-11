@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 915 | 47.8% |
-| [x] Deferred | 28 | 1.5% |
+| [x] Done | 916 | 47.9% |
+| [x] Deferred | 27 | 1.4% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 960 | 50.2% |
 | [ ] Implemented | 10 | 0.5% |
@@ -187,7 +187,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswModeReceiverPolicy`                                 | [ ] Deferred| 2b15f92b16                               | Group22          |
 | `BswModeSenderPolicy`                                   | [ ] Deferred| af6d69bbfa                               | Group22          |
 | `BswModeSwitchAckRequest`                               | [x] Done    | 8d9cad6b3c                               | Group13          |
-| `BswModeSwitchEvent`                                    | [x] Deferred| af5498712f                               | Group22          |
+| `BswModeSwitchEvent`                                    | [x] Done    | af5498712f                               | Group22          |
 | `BswModeSwitchedAckEvent`                               | [x] Done    | a250dbe4b5                               | Group13          |
 | `BswModuleCallPoint`                                    | [x] Done    | 879aacf8c4                               | Group13          |
 | `BswModuleClientServerEntry`                            | [x] Done    | f57417a6a2                               | Group13          |

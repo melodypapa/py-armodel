@@ -891,17 +891,20 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (15,092 passed / 0 failed full battery, lint clean, black-check clean on branch-touched files); 9b deferred to batch confirmation (user instruction)
 
-- [x] `BswModeSwitchEvent` — ARObject — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 5.31, p.95 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/BswModuleTemplate/BswBehavior.py, `# Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.31, p.95`); quick deviation check clean** — sync commit: af5498712
+- [x] `BswModeSwitchEvent` — BswScheduleEvent — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 5.31, p.95 — Done* review confirmed 2026-12-11 (user approved at 9b) — sync commit: af5498712
   - module: M2/AUTOSARTemplates/BswModuleTemplate/BswBehavior.py
-  - [ ] Step 1 — Sync members & description from spec
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Note: **Done* review (Rule 0026).** The row claimed the `# Spec verified: R23-11` marker was present in src — **false**; only the `# Spec:` line existed. Agent re-derived every item from source and found **no real defect**: 2 spec attrs (`activation` 0..1 attr, `mode (ordered)` 0..2 iref) match the model 1:1, concrete class, most-derived base `BswScheduleEvent`. The user explicitly confirmed the stamp at 9b on 2026-12-11.
+  - Note: **Spec source resolved.** `pdf_page.py` confirms the real R23-11 caption Table 5.31 p.95; the markdown table (`AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.md:2400`) is a fragment with only `Class` + `Attribute` rows — 2 attrs: `activation` (ModeActivationKind, 0..1, attr, Note `Kind of activation w.r.t. to the referred mode.`) and `mode (ordered)` (ModeDeclaration, 0..2, iref, Note `Reference to one or two Modes that initiate the Mode Switch Event. InstanceRef implemented by: ModeInBswModule DescriptionInstanceRef`). Class Note `A BswEvent resulting from a mode switch.` (XSD `BSW-MODE-SWITCH-EVENT` documentation). Settled citation: `# Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.31, p.95` — no R4.3.1/XSD-only marker needed.
+  - [x] Step 1 — Sync members & description from spec — Table 5.31 (p.95): Package matches module (Rule 0007), class Note verbatim, most-derived base `BswScheduleEvent`, 2 spec attrs in displayed order (`activation`, `mode (ordered)`)
+  - [x] Step 2 — Write model class unit test (Red) — no change: `TestBswModeSwitchEvent` (multiple tests) + `TestBswInternalBehavior...createBswModeSwitchEvent` cover construction/accessors/aggregation; no defect ⇒ no new Red needed
+  - [x] Step 3 — Implement model class (Green) — no change: PEP 526 members `activation: Optional[ModeActivationKind]` (0..1) and `modeIRefs: List[ModeInBswModuleDescriptionInstanceRef]` (0..2) match type/multiplicity; `iref`→`ModeIRefs`/`addModeIRef` kind-suffix + `add*` shape (non-Referrable ref child); no fabrication/flattening (audit NAME/SPEC-BASE clean)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — no change: each attr spec Note present verbatim as the first paragraph of its inline `__init__` comment + getter + setter/add docstring, plus None-no-op sentence on guarded setters; the Google-style `Args:`/`Returns:` blocks are accepted group style (same as already-confirmed `BswEvent`/`BswModuleEntity` in this file) — **user explicitly accepted at 9b**; no `__init__` docstring (audit DOC)
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — no change: `tests/test_armodel/writer/test_writer_bsw_module.py` asserts `ACTIVATION` + `MODE-IREF` survive round-trip; no new Red needed
+  - [x] Step 6 — Update parser & writer (Green) — no change: `readBswModeSwitchEvent` calls `readBswScheduleEvent` once + reads `ACTIVATION` literal + `MODE-IREFS/MODE-IREF`; `writeBswModeSwitchEvent` calls `writeBswScheduleEvent` once + emits ACTIVATION then MODE-IREFS in XSD `sequence` order; no inlined inherited group (audit BASE/MEMBER/WRITE-ORDER clean)
+  - [x] Step 7 — Update checklist comment — 6-column block contiguous above `__init__`, 5 rows == 5 methods in source order all `[x]`; exactly one `# Spec verified: R23-11` marker added only in Step 9b; audit BLOCK/ROWS/STAMP clean
+  - [x] Step 8 — Deviations — none: no naming/type/missing rows or placeholders; XSD group sequence identical R4.3.1/R23-11 ⇒ no version override (audit VERSION clean); no tracker section
+  - [x] Step 9 — Verify (9a) + confirm (9b) — `audit_class.py BswModeSwitchEvent` PASS (STAMP clean after marker; BASE/MEMBER/NAME/LOCATION/SPEC-BASE/WRITE-ORDER/VERSION clean), 436 targeted tests green (model + writer + parser + annotation gate), 9b confirmed by user 2026-12-11
+  - Note: 9b blind spots all clean: element kind Class (concrete), 2/2 spec attrs with `attr`→`Optional`/`iref`→`List` quota and `iref`→`IRefs`/`addModeIRef` naming, most-derived base `BswScheduleEvent`, no fabrication/flattening, class Note + both attr Notes verbatim per member (inline comment + getter + setter/add), no `__init__` docstring, blank-line separation between the 2 member blocks, PEP 526 annotations (no `# type:`), checklist 5==5 in source order all `[x]`, reader+writer cover both attrs and call the base helper exactly once each in XSD order, Rule 0007 location, no deviations. The `Args:`/`Returns:` docstring blocks were adjudicated and explicitly accepted by the user as consistent with confirmed siblings in this group.
 
 - [ ] `BswOperationInvokedEvent` — BswEvent — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 5.35, p.97 — sync commit: dc465f6b3
   - module: M2/AUTOSARTemplates/BswModuleTemplate/BswBehavior.py
