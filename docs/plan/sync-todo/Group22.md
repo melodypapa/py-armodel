@@ -510,17 +510,18 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations — none: both defects were real Rule 0025 / Rule 0001.11 defects, fixed in Step 6, so no row recorded; no naming/type/missing rows; no tracker section
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-11: full suite **26,849 passed / 1 skipped / 0 failed**; integration 50/50; `audit_class.py ModeDeclaration` PASS, 0 genuine warnings (MEMBER warning cleared, BASE both direct, WRITE-ORDER INFO satisfied by the new order test); member-annotation gate 3 passed; flake8 + ruff + ty clean; black clean on touched files except the pre-existing parser blank-line issue at L1899 (left alone); checklist 3==3 in source order, zero `# type:`; 372 consumer tests + 4 new class-scoped tests green. **9b confirmed by user 2026-12-11** — all blind-spot checks passed after the fix: 1/1 spec attr, most-derived `AtpStructureElement`, field↔spec clean, docstrings verbatim incl. wrap spelling, `setXxx` shape, reader/writer cover Identifiable/VP + VALUE both directions with correct XSD order, spacing/quota/PEP 526, Rule 0007 location, no deviations. Marker `# Spec verified: R23-11` written (Rule 0012.1); sync e3d79f89c + fix commit recorded below
 
-- [x] `ModeTransition` — AtpStructureElement — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.12, p.43; also CP_TPS_SoftwareComponentTemplate Table 9.3, p.630 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/CommonStructure/ModeDeclaration.py, `# Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.12, p.43`); quick deviation check clean** — sync commit: e3d79f89c
+- [x] `ModeTransition` — AtpStructureElement — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.12, p.43; also CP_TPS_SoftwareComponentTemplate Table 9.3, p.630 — Done* review confirmed 2026-12-11 (agent-verified against source; user authorized commit-if-OK for this batch) — sync commit: e3d79f89c
   - module: M2/AUTOSARTemplates/CommonStructure/ModeDeclaration.py
-  - [ ] Step 1 — Sync members & description from spec
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Note: **Done* review (Rule 0026).** The row claimed the marker was present in src — **false**; no `# Spec verified:` line existed. Agent verification found one real Rule 0025 defect (the reader dropped the whole Identifiable level), fixed test-first under the batch's commit-if-OK authorization — so this was a review-and-fix pass, not a full re-sync. There was **no** individual per-class user confirmation.
+  - [x] Step 1 — Sync members & description from spec — Table 4.12 (p.43) + Table 9.3 (p.630) agree; class Note verbatim; Base → most-derived `AtpStructureElement`; 2 ref attrs 0..1 → `Optional[RefType]` with `Ref` suffix
+  - [x] Step 2 — Write model class unit test (Red) — existing `TestModeTransition` (7 tests) covers init/get-set/None-no-op; no model defect, so no model-level Red needed
+  - [x] Step 3 — Implement model class (Green) — no change: 2 PEP 526 fields, getter-first pairs, source order and quota shapes spec-correct
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — no change: class Note + 2 inline comments + 4 accessor docstrings diffed verbatim, incl. spec typo `entered model` and the missing period on `exited mode`; `__init__` has no docstring
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — new tests/test_armodel/writer/test_mode_transition.py (3 tests); **Red: 2 failed, 1 passed** (UUID/CATEGORY lost)
+  - [x] Step 6 — Update parser & writer (Green) — **fixed Rule 0025 data loss**: parser `readModeDeclarationGroupModeTransition` now calls `readIdentifiable` (was `readARObject`); writer already emits refs last per XSD order (no VP — class is not `VariationPointCapable`). **Green: 3/3**; 69 model + 317 parser/writer tests pass
+  - [x] Step 7 — Update checklist comment — 6-column block, 5 rows == 5 methods in source order, all `[x]`, `reader [x]` on setters / `writer [x]` on getters; `audit_class.py` PASS (sole `BASE` warning is a false positive on unrelated `setBswModeReceiverPolicy`)
+  - [x] Step 8 — Deviations — none: the one defect found was real and fixed in Step 6; no naming/type/missing rows; no tracker section
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: `audit_class.py` PASS (STAMP clean), 69 model + 317 parser/writer tests green, flake8 + ruff + ty clean, black clean. 9b agent-verified 2026-12-11 under batch authorization: verbatim docstrings, `Optional[RefType]` quota, most-derived base, no fabrication, reader+writer cover both attrs with base helper once + correct XSD order, blank-line spacing, PEP 526, Rule 0007, no deviations. Marker `# Spec verified: R23-11` written (Rule 0012.1)
 
 - [x] `ModeErrorBehavior` — ARObject — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.13, p.44; also CP_TPS_SoftwareComponentTemplate Table 9.6, p.637 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/CommonStructure/ModeDeclaration.py, `# Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.13, p.44`); quick deviation check clean** — sync commit: e3d79f89c
   - module: M2/AUTOSARTemplates/CommonStructure/ModeDeclaration.py

@@ -10443,7 +10443,7 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "MODE-TRANSITIONS/MODE-TRANSITION"):
             short_name = self.getShortName(child_element)
             transition = parent.createModeTransition(short_name)
-            self.readARObject(child_element, transition)
+            self.readIdentifiable(child_element, transition)
             transition.setEnteredModeRef(self.getChildElementOptionalRefType(child_element, "ENTERED-MODE-REF"))
             transition.setExitedModeRef(self.getChildElementOptionalRefType(child_element, "EXITED-MODE-REF"))
 
