@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 903 | 47.2% |
-| [x] Deferred | 40 | 2.1% |
+| [x] Done | 904 | 47.3% |
+| [x] Deferred | 39 | 2.0% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 960 | 50.2% |
 | [ ] Implemented | 10 | 0.5% |
@@ -158,7 +158,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswAsynchronousServerCallReturnsEvent`                 | [x] Done    | f2df52d4b5                               | Group13          |
 | `BswBackgroundEvent`                                    | [x] Deferred| 584344d2e4                               | Group22          |
 | `BswCallType`                                           | [x] Done    | 260a149c35                               | Group22          |
-| `BswCalledEntity`                                       | [x] Deferred| bd96645681                               | Group22          |
+| `BswCalledEntity`                                       | [x] Done    | bd96645681                               | Group22          |
 | `BswClientPolicy`                                       | [x] Done    | 3141824107                               | Group4           |
 | `BswCompositionTiming`                                  | [ ] Deferred| N/A                                      | Group35          |
 | `BswDataReceivedEvent`                                  | [x] Done    | e316f1e6ea                               | Group13          |

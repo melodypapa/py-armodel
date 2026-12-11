@@ -986,7 +986,7 @@ Status: **65/74** completed
 | `InternalBehavior`                     | [x] Done     | 68e390b39e |
 | `ExecutableEntity`                     | [x] Done     | 88b336bfe9 |
 | `BswModuleEntity`                      | [x] Done     | 88b336bfe9 |
-| `BswCalledEntity`                      | [x] Done*    | bd96645681 |
+| `BswCalledEntity`                      | [x] Done     | bd96645681 |
 | `BswSchedulableEntity`                 | [x] Done*    | d2e2d7903d |
 | `BswInterruptCategory`                 | [ ] Pending* | 87a572d24b |
 | `BswAsynchronousServerCallPoint`       | [x] Done*    | 80c7276bff |
