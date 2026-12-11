@@ -997,7 +997,7 @@ Status: **65/74** completed
 | `ExclusiveAreaNestingOrder`            | [x] Done     | af5498712f |
 | `BswSchedulerNamePrefix`               | [x] Done     | 2a4f60c8c4 |
 | `BswEvent`                             | [x] Done     | af5498712f |
-| `BswScheduleEvent`                     | [x] Done*    | 46ce237162 |
+| `BswScheduleEvent`                     | [x] Done     | 46ce237162 |
 | `BswInterruptEvent`                    | [x] Done*    | acf1e772ac |
 | `BswBackgroundEvent`                   | [x] Done*    | 584344d2e4 |
 | `BswOsTaskExecutionEvent`              | [x] Done*    | 2b4b89810a |

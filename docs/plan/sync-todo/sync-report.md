@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 911 | 47.6% |
-| [x] Deferred | 32 | 1.7% |
+| [x] Done | 912 | 47.7% |
+| [x] Deferred | 31 | 1.6% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 960 | 50.2% |
 | [ ] Implemented | 10 | 0.5% |
@@ -203,7 +203,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswQueuedDataReceptionPolicy`                          | [x] Done    | 254de705ea                               | Group13          |
 | `BswReleasedTriggerPolicy`                              | [x] Done    | 04498e5b27                               | Group4           |
 | `BswSchedulableEntity`                                  | [x] Done    | d2e2d7903d                               | Group22          |
-| `BswScheduleEvent`                                      | [x] Deferred| 46ce237162                               | Group22          |
+| `BswScheduleEvent`                                      | [x] Done    | 46ce237162                               | Group22          |
 | `BswSchedulerNamePrefix`                                | [x] Done    | 2a4f60c8c4                               | Group22          |
 | `BswServiceDependency`                                  | [x] Done    | 16ed72ebe2                               | Group23          |
 | `BswServiceDependencyIdent`                             | [x] Done    | d488a5e4a8                               | Group26          |
