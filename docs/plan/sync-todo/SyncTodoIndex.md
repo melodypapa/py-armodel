@@ -990,7 +990,7 @@ Status: **65/74** completed
 | `BswSchedulableEntity`                 | [x] Done     | d2e2d7903d |
 | `BswInterruptCategory`                 | [ ] Pending* | 87a572d24b |
 | `BswAsynchronousServerCallPoint`       | [x] Done     | 80c7276bff |
-| `BswAsynchronousServerCallResultPoint` | [x] Done*    | e1150436c3 |
+| `BswAsynchronousServerCallResultPoint` | [x] Done     | e1150436c3 |
 | `BswVariableAccess`                    | [ ] Pending* | d4d386b5c4 |
 | `ExclusiveArea`                        | [x] Done*    | aae3890b67 |
 | `BswExclusiveAreaPolicy`               | [ ] Pending* | eb307c9898 |
