@@ -980,7 +980,7 @@ Status: **65/74** completed
 | `ModeTransition`                       | [x] Done     | e3d79f89ca |
 | `ModeErrorBehavior`                    | [x] Done     | e3d79f89ca |
 | `ModeErrorReactionPolicyEnum`          | [x] Done     | e3d79f89ca |
-| `AccessCountSet`                       | [x] Done*    | e3d1262da1 |
+| `AccessCountSet`                       | [x] Done     | e3d1262da1 |
 | `AccessCount`                          | [x] Done     | e3d1262da1 |
 | `AbstractAccessPoint`                  | [x] Done*    | e3d1262da1 |
 | `InternalBehavior`                     | [x] Done*    | 68e390b39e |
