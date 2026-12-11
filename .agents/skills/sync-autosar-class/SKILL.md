@@ -216,7 +216,7 @@ round-trip) certifies a class as reviewed.
 | page-number script | `python .claude/skills/sync-autosar-class/pdf_page.py <ClassName>` — **the only way to get `p.NN`**; scans all `autosar/R*/pdf/*.pdf` and prints `<release>/<pdf> \| Table N.M: <ClassName> \| p.<page>`. Flags (`--pdf`, `--table`, `--refresh`) and the cached index are documented in `--help`. Use it in Steps 1/4 whenever the `# Spec:` line needs `p.NN`. It normalizes PDF ligatures (U+FB00–U+FB06) in extracted captions; if it still reports no hit, do a direct pypdf caption scan before citing a markdown line (Rule 0002 — a markdown-line citation is valid only when the PDF caption is genuinely absent) |
 | deviation records | the project deviation tracker (format in *Rule 0014*) |
 | XSD ground truth | per synced release: `autosar/R23-11/xsd/AUTOSAR_00052.xsd` · `autosar/R4.3.1/xsd/AUTOSAR_00044.xsd` |
-| **pre-stamp audit script** | `python .agents/skills/sync-autosar-class/audit_class.py <ClassName> [<ClassName> ...]` — the mechanical 9a gate. Checks and flags are listed below. `--all` sweeps the tree, `--file` narrows the search, `--json` is machine-readable. Exits 1 on any `FAIL`; `WARN`/`INFO` never fail the run. **Run it at Step 7 and again at 9a; for a batch/deferred 9b it is one part of the full 9a battery that re-runs over every row before the ask** (*Rules 0024–0026*) |
+| **pre-stamp audit script** | `python .agents/skills/sync-autosar-class/audit_class.py <ClassName> [<ClassName> ...]` — the mechanical 9a gate. Checks and flags are listed below. `--all` sweeps the tree, `--file` narrows the search, `--json` is machine-readable. Exits 1 on any `FAIL`; `WARN`/`INFO` never fail the run. **Run it at Step 7 and again at 9a; for a batch/deferred 9b it is one part of the class-scoped battery that re-runs over every row before the ask** (*Rules 0024–0026*) |
 
 **Audit checks** (`audit_class.py`):
 
@@ -319,7 +319,7 @@ as each step finishes (*Rule 0018*).
   - **blank line between every `__init__` attribute block** (*0008* — Black/ruff don't enforce a minimum, so glued-together fields pass every 9a check; verify by eye or AST audit)
   - **quota shape vs spec multiplicity** — every member's `Optional`/`List` annotation matches the table's multiplicity column (single-valued `0..1`/`1` → `Optional[T]`, `0..*` → `List[T]`), checked by eye since the *0022* gate test verifies form only (*0022*)
   - deviations resolved/removed (*0014*), stamp decision (*0012.1*) — and get explicit user confirmation; **when all pass, write the `# Spec verified:` marker in this step (9b)** — never in Step 4/7/8. Fix & re-present on any failure (*Rule 0006.1* has the full checklist). **Then finish the class per Rule 0017**: commit to the feature branch, flip the todo row to `[x]` with the commit hash, and stop the session (or, if all rows are `[x]`, report the sync complete).
-  - **Confirming a batch/deferred 9b?** The ask is gated on this session's own evidence: before the ask is *sent*, re-run the **complete 9a battery** — pytest (incl. the *0022* annotation-gate test), flake8/ruff, black-check, the set-based script, `audit_class.py`, the round-trip — over **every** row in the batch, not a sample; `audit_class.py` alone is not the battery. Send each row with a failing check back through the steps it implicates rather than straight to the stamp, and quote the battery's actual output (per-class audit verdicts + the pytest/lint summaries) in the ask — an ask that asserts "all checks pass" without this session's output is not a 9b ask. A row's "steps 1-8 done"/"9a passed" prose is a claim about a past session, not evidence about the file in front of you (*Rule 0026*).
+  - **Confirming a batch/deferred 9b?** The ask is gated on this session's own evidence, scoped to the batch: before the ask is *sent*, re-run the batch's checks — `audit_class.py` over **every** row, the rows' own model/parser/writer tests, the *0022* annotation-gate test, the set-based script, the integration round-trip set, and black/ruff/flake8 **on the batch's files**; `audit_class.py` alone is not the battery. The full suite and whole-tree lint stay out of the ask — an unrelated failure elsewhere must not block stamping clean classes — unless this session itself edited files, in which case run the full suite first. Send each row with a failing check back through the steps it implicates rather than straight to the stamp, and quote the actual output (per-class audit verdicts + the scoped test results) in the ask — an ask that asserts "all checks pass" without this session's output is not a 9b ask. A row's "steps 1-8 done"/"9a passed" prose is a claim about a past session, not evidence about the file in front of you (*Rule 0026*).
 
 **Workflow adaptations** (which steps still apply):
 
@@ -387,10 +387,13 @@ mutator/getter row convention. Full detail: *Rule 0002*.
   the full 9a battery over every row against source; in Group16 13 of 14 such rows had
   drifted, and the summaries concealed all of it (*Rule 0026*).
 - **Running only `audit_class.py` before a batch/deferred 9b ask** — the audit is one
-  check of the 9a battery, not the battery. Rule 0026 requires pytest (incl. the
-  annotation-gate test), lint, black-check, the set-based script, the round-trip, and
-  the audit over every batch row in the confirming session. An audit-only batch has
-  verified checklist shape and nothing else.
+  check of the battery, not the battery. Rule 0026 requires, scoped to the batch rows:
+  their own model/parser/writer tests, the annotation-gate test, the set-based script,
+  the round-trip set, black/ruff/flake8 on the batch's files, and the audit in the
+  confirming session. An audit-only batch has verified checklist shape and nothing
+  else. The inverse is also a violation: an unrelated whole-tree failure (a stray
+  unformatted file elsewhere) must not block stamping clean classes — scope the
+  formatters to the batch's files.
 - **Claiming "9a passed" from anything but this session's output** — "tests present"
   read from file existence, a prior session's summary, or the todo row's prose are not
   evidence. The ask must quote the actual command output; an ask that asserts checks

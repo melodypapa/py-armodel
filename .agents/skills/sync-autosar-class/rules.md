@@ -2180,14 +2180,24 @@ this session, before the ask leaves the session.** "The source is the evidence" 
 both ways: the row prose is not evidence, and neither is a past session's "9a passed".
 Concretely, before the first 9b ask of a batch:
 
-1. re-run **every** Step 9a check over **every** row in the batch — not a sample, not
-   from memory: `pytest` (including the *0022* member-annotation gate test), flake8 +
-   ruff (`npm run lint`), `black-check`, the set-based checklist-vs-methods script, the
-   lossless round-trip, and the mechanical audit:
+1. re-run the 9a checks **scoped to the batch** over every row — not a sample, not
+   from memory:
 
    ```bash
    python .agents/skills/sync-autosar-class/audit_class.py <Class> [<Class> ...]
    ```
+
+   plus, for the batch's classes: their own model tests, every parser/writer test file
+   that names them (`grep -rl "<Class>" tests/test_armodel/parser tests/test_armodel/writer`,
+   then run those files), the *0022* member-annotation gate test, the set-based
+   checklist-vs-methods script, `tests/integration_tests/` (the round-trip set — small
+   and cheap), and `black --check` / `ruff check` / `flake8` on the batch's source and
+   test files. The full `pytest tests/` suite and whole-tree lint/black are **not**
+   part of the batch ask: they certify code outside the batch, and an unrelated failure
+   there (a stray unformatted file somewhere else) must not block stamping clean
+   classes. They stay where change happens — the syncing session's 9a and CI. **Escape:**
+   if the confirming session itself edited files (repairs), it is a syncing session for
+   that ask — run the full suite before sending it.
 
    `audit_class.py` alone is **not** the battery: an audit-only batch has verified the
    checklist shape and nothing else, and "tests present" read from file existence is
@@ -2204,7 +2214,7 @@ Concretely, before the first 9b ask of a batch:
    written. A clean battery narrows 9b; it never replaces it;
 
 4. **the ask carries this session's output.** Quote the per-class audit verdict lines
-   and the pytest/lint summaries in the ask itself. An ask that asserts "all checks
+   and the scoped test outputs in the ask itself. An ask that asserts "all checks
    pass" — or cites a todo row's, a prior ask's, or a prior session's "9a passed" —
    without this session's output is not a 9b ask; send nothing and run the battery.
 
