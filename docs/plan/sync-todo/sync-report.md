@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 919 | 48.0% |
-| [x] Deferred | 24 | 1.3% |
+| [x] Done | 920 | 48.1% |
+| [x] Deferred | 23 | 1.2% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 960 | 50.2% |
 | [ ] Implemented | 10 | 0.5% |
@@ -122,7 +122,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `AutoCollectEnum`                                       | [x] Done    | 75f4005552                               | Group1           |
 | `AutosarDataPrototype`                                  | [ ] Deferred| N/A                                      | Group28          |
 | `AutosarDataType`                                       | [x] Done    | a5f99df464                               | Group1           |
-| `AutosarEngineeringObject`                              | [x] Deferred| e485a5bcb2                               | Group22          |
+| `AutosarEngineeringObject`                              | [x] Done    | e485a5bcb2                               | Group22          |
 | `AutosarOperationArgumentInstance`                      | [x] Done    | b8cce0057f                               | Group8           |
 | `AutosarParameterRef`                                   | [x] Done    | b530f7e446                               | Group10          |
 | `AutosarVariableInstance`                               | [ ] Deferred| N/A                                      | Group35          |
