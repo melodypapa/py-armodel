@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 912 | 47.7% |
-| [x] Deferred | 31 | 1.6% |
+| [x] Done | 913 | 47.7% |
+| [x] Deferred | 30 | 1.6% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 960 | 50.2% |
 | [ ] Implemented | 10 | 0.5% |
@@ -181,7 +181,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswInternalTriggeringPointPolicy`                      | [x] Done    | 2bb8413910                               | Group4           |
 | `BswInterruptCategory`                                  | [ ] Deferred| 87a572d24b                               | Group22          |
 | `BswInterruptEntity`                                    | [x] Done    | f19be09d07                               | Group13          |
-| `BswInterruptEvent`                                     | [x] Deferred| acf1e772ac                               | Group22          |
+| `BswInterruptEvent`                                     | [x] Done    | acf1e772ac                               | Group22          |
 | `BswMgrNeeds`                                           | [x] Done    | 73f290c310                               | Group4           |
 | `BswModeManagerErrorEvent`                              | [x] Done    | 91083c1916                               | Group13          |
 | `BswModeReceiverPolicy`                                 | [ ] Deferred| 2b15f92b16                               | Group22          |
