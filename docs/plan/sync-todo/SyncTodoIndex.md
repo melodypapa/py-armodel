@@ -940,7 +940,7 @@ Status: **59/59** completed
 
 ## Group22
 
-Status: **67/74** completed
+Status: **68/74** completed
 
 | Class Name                             | Status       | Commit ID  |
 | -------------------------------------- | ------------ | ---------- |
@@ -993,7 +993,7 @@ Status: **67/74** completed
 | `BswAsynchronousServerCallResultPoint` | [x] Done     | e1150436c3 |
 | `BswVariableAccess`                    | [x] Done     | d4d386b5c4 |
 | `ExclusiveArea`                        | [x] Done     | aae3890b67 |
-| `BswExclusiveAreaPolicy`               | [ ] Pending* | eb307c9898 |
+| `BswExclusiveAreaPolicy`               | [x] Done     | eb307c9898 |
 | `ExclusiveAreaNestingOrder`            | [x] Done     | af5498712f |
 | `BswSchedulerNamePrefix`               | [x] Done     | 2a4f60c8c4 |
 | `BswEvent`                             | [x] Done     | af5498712f |
