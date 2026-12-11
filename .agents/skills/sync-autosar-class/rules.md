@@ -2175,23 +2175,38 @@ missing a base-helper call (Rule 0025), 2 carried a `Tags:` tail, 1 had a malfor
 absent marker — so the row text was wrong in **both** directions and neither direction
 was a reliable signal.
 
-**The rule — a batch or deferred 9b re-derives every row from source before confirming
-any of them.** Concretely, before the first 9b of a batch:
+**The rule — a batch or deferred 9b re-runs the complete 9a battery over every row in
+this session, before the ask leaves the session.** "The source is the evidence" cuts
+both ways: the row prose is not evidence, and neither is a past session's "9a passed".
+Concretely, before the first 9b ask of a batch:
 
-1. run the mechanical audit over **every** row in the batch, not a sample:
+1. re-run **every** Step 9a check over **every** row in the batch — not a sample, not
+   from memory: `pytest` (including the *0022* member-annotation gate test), flake8 +
+   ruff (`npm run lint`), `black-check`, the set-based checklist-vs-methods script, the
+   lossless round-trip, and the mechanical audit:
 
    ```bash
    python .agents/skills/sync-autosar-class/audit_class.py <Class> [<Class> ...]
    ```
 
-2. a row whose audit **FAIL**s does not go to 9b. Re-run the steps the failure implicits
-   — `BLOCK`/`ROWS` → Step 7 (and 0002), `BASE` → Steps 5/6, `DOC` → Step 4, `STAMP` →
-   Step 8 — and record what the audit caught in that row's Step 8 note, so the next
+   `audit_class.py` alone is **not** the battery: an audit-only batch has verified the
+   checklist shape and nothing else, and "tests present" read from file existence is
+   not a test run.
+
+2. a row with **any** failing check does not go to 9b. Re-run the steps the failure
+   implicates — audit `BLOCK`/`ROWS` → Step 7 (and 0002), `BASE` → Steps 5/6, `DOC` →
+   Step 4, `STAMP` → Step 8; a failing test/lint/round-trip → the Step 2–6 work it
+   points at — and record what the check caught in that row's Step 8 note, so the next
    reader of the file learns from the near-miss rather than repeating it;
 
-3. a row whose audit is clean still needs the 9b items automation cannot judge (verbatim
+3. a row whose battery is clean still needs the 9b items automation cannot judge (verbatim
    `Note` diff, most-derived base, member order, quota shape) before its marker is
-   written. A clean audit narrows 9b; it never replaces it.
+   written. A clean battery narrows 9b; it never replaces it;
+
+4. **the ask carries this session's output.** Quote the per-class audit verdict lines
+   and the pytest/lint summaries in the ask itself. An ask that asserts "all checks
+   pass" — or cites a todo row's, a prior ask's, or a prior session's "9a passed" —
+   without this session's output is not a 9b ask; send nothing and run the battery.
 
 Corollary for the **row text itself**: a Step 1-8 summary is a *description of intent*.
 When a later pass re-verifies a row against source, the finding worth writing down is
