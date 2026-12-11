@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 924 | 48.3% |
-| [x] Deferred | 19 | 1.0% |
+| [x] Done | 925 | 48.4% |
+| [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 960 | 50.2% |
 | [ ] Implemented | 10 | 0.5% |
@@ -1016,7 +1016,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `HandleTimeoutEnum`                                     | [ ] Deferred| cd413d6680                               | Group27          |
 | `HardwareConfiguration`                                 | [x] Done    | 3f0dca5050                               | Group20          |
 | `HardwareTestNeeds`                                     | [x] Done    | 5c4c0963af                               | Group4           |
-| `HeapUsage`                                             | [x] Deferred| a55d2092d0                               | Group22          |
+| `HeapUsage`                                             | [x] Done    | a55d2092d0                               | Group22          |
 | `HttpTp`                                                | [ ] Deferred| N/A                                      | Group32          |
 | `HwAttributeDef`                                        | [x] Done    | 3912963bfd                               | Group7           |
 | `HwAttributeLiteralDef`                                 | [x] Done    | 5d767ace9e                               | Group7           |

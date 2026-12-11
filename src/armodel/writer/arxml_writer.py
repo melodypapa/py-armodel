@@ -7945,10 +7945,11 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.notImplemented("Unsupported Execution Time: <%s>" % type(execution_time))
 
     def writeHeapUsage(self, element: ET.Element, usage):
-        self.writeIdentifiable(element, usage)
+        self.writeIdentifiable(element, usage, write_variation_point=False)
         self.writeHardwareConfiguration(element, usage.getHardwareConfiguration())
         self.setChildElementOptionalRefType(element, "HW-ELEMENT-REF", usage.getHwElementRef())
         self.writeSoftwareContext(element, usage.getSoftwareContext())
+        self.writeVariationPoint(element, usage.getVariationPoint())
 
     def writeMeasuredHeapUsage(self, element: ET.Element, usage: MeasuredHeapUsage):
         child_element = ET.SubElement(element, "MEASURED-HEAP-USAGE")
