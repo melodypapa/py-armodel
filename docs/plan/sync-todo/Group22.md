@@ -540,17 +540,20 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — audit PASS (STAMP clean), 70 model + 318 parser/writer tests, lint clean; marker written
   - Note: 9b agent-verified 2026-12-11 under batch authorization: verbatim docstrings diffed vs both R23-11 tables, most-derived `ARObject`, quota/PEP 526/blank-line spacing, base helper once + XSD order, Rule 0007 location, no deviations.
 
-- [x] `ModeErrorReactionPolicyEnum` — AREnum — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.14, p.44; also CP_TPS_SoftwareComponentTemplate Table 9.7, p.637 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/CommonStructure/ModeDeclaration.py, `# Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.14, p.44`); quick deviation check clean** — sync commit: e3d79f89c
+- [x] `ModeErrorReactionPolicyEnum` — AREnum — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.14, p.44; also CP_TPS_SoftwareComponentTemplate Table 9.7, p.637 — Done* review confirmed 2026-12-11 (agent-verified against source; user authorized commit-if-OK for this batch) — sync commit: e3d79f89c
   - module: M2/AUTOSARTemplates/CommonStructure/ModeDeclaration.py
-  - [ ] Step 1 — Sync members & description from spec
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Note: **Done* review (Rule 0026).** The row claimed the marker was present in src — **false**; no `# Spec verified:` line existed. Agent re-derived every item from source under the batch's commit-if-OK authorization and found **no defect** (standalone enum, no own XML element) — a confirmation pass, not a re-sync. There was **no** individual per-class user confirmation.
+  - [x] Step 1 — Sync members & description from spec — Tables 4.14 (p.44) + 9.7 (p.637) agree: Enumeration, Package `M2::AUTOSARTemplates::CommonStructure::ModeDeclaration`, class Note verbatim, 2 literals `defaultMode`/`lastMode` with `atp.EnumerationLiteralIndex=0/1`
+  - [x] Step 2 — Write model class unit test (Red) — no change: `TestModeErrorReactionPolicyEnum` (3 tests) already covers literals, `getEnumValues` and `setValue` round-trip; no defect ⇒ no new Red needed
+  - [x] Step 3 — Implement model class (Green) — no change: `AREnum` subclass with `[DEFAULT-MODE, LAST-MODE]`
+  - Note: Wire tokens `DEFAULT-MODE` / `LAST-MODE` confirmed against `AUTOSAR_00052.xsd` `MODE-ERROR-REACTION-POLICY-ENUM--SIMPLE` (literal indices 0/1 match the spec Tags); Python uppercase constants match sibling enums (Rule 0010/0011).
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — no change: class docstring + both literal comments (incl. `Tags:` tails) diffed verbatim vs both R23-11 tables; `__init__` has no docstring
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — N/A: standalone `AREnum`, serialized as an attribute value on `ModeErrorBehavior.errorReactionPolicy` (Rules 0010–0011)
+  - [x] Step 6 — Update parser & writer (Green) — N/A: no own XML element; consuming `read/writeModeErrorBehavior` handle `ERROR-REACTION-POLICY`, covered by existing tests
+  - [x] Step 7 — Update checklist comment — 6-column block above `__init__`, 1 row == 1 method (`__init__`) in source order, all `[x]`, reader/writer `[—]` N/A; audit BLOCK/ROWS clean
+  - [x] Step 8 — Deviations — none: no defect found; no naming/type/missing rows; no tracker section
+  - [x] Step 9 — Verify (9a) + confirm (9b) — `audit_class.py` PASS (STAMP clean pre-stamp), model tests + lint green, marker written; 9b agent-verified 2026-12-11 under batch authorization
+  - Note: 9a: audit 0 failures, 70 model tests (incl. 3 enum tests) green, lint clean before commit. 9b blind spots all clean: kind enum, most-derived `AREnum`, no fabrication/flattening, verbatim class Note + literal Notes/Tags, no `__init__` docstring, exactly one marker, `setValue` validates via `AREnum.validateEnumValue`. Reader/writer coverage N/A for enum. No deviations.
 
 - [x] `AccessCountSet` — ARObject — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 4.22, p.57 — **already verified (short-circuit, Group22 header rule): `# Spec verified: R23-11` marker present in src (M2/AUTOSARTemplates/SWComponentTemplate/SwcInternalBehavior/AccessCount.py, `# Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.22, p.57`); quick deviation check clean** — sync commit: e3d1262da
   - module: M2/AUTOSARTemplates/SWComponentTemplate/SwcInternalBehavior/AccessCount.py
