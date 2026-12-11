@@ -10,8 +10,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 900 | 47.0% |
-| [x] Deferred | 43 | 2.2% |
+| [x] Done | 901 | 47.1% |
+| [x] Deferred | 42 | 2.2% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 960 | 50.2% |
 | [ ] Implemented | 10 | 0.5% |
@@ -1121,7 +1121,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `InstantiationRTEEventProps`                            | [ ] Deferred| aaffe85cbf                               | Group27          |
 | `InstantiationTimingEventProps`                         | [ ] Deferred| 38df536d98                               | Group27          |
 | `IntegerValueVariationPoint`                            | [x] Done    | d5c96fd954                               | Group8           |
-| `InternalBehavior`                                      | [x] Deferred| 68e390b39e                               | Group22          |
+| `InternalBehavior`                                      | [x] Done    | 68e390b39e                               | Group22          |
 | `InternalConstrs`                                       | [ ] Deferred| 1469822986                               | Group28          |
 | `InternalTriggerOccurredEvent`                          | [x] Done    | ac0bbe5799                               | Group12          |
 | `InternalTriggeringPoint`                               | [x] Done    | 96033eb3fe                               | Group12          |
