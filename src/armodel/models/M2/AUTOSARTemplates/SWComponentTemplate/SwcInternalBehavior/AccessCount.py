@@ -46,10 +46,11 @@ class AbstractAccessPoint(AtpStructureElement, ABC):
 
     # AbstractAccessPoint method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.24, p.57
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getReturnValueProvision   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] setReturnValueProvision   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] getReturnValueProvision   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setReturnValueProvision   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 
     def __init__(self, parent: ARObject, short_name: str):
         if type(self) is AbstractAccessPoint:

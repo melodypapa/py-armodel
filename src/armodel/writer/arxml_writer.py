@@ -991,6 +991,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior 
 )
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements import ArParameterInImplementationDataInstanceRef, AutosarVariableRef
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements import ParameterAccess, VariableAccess
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.AccessCount import AbstractAccessPoint
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.IncludedDataTypes import IncludedDataTypeSet
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements import AutosarParameterRef
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements.InstanceRefsUsage import ParameterInAtomicSWCTypeInstanceRef, VariableInAtomicSWCTypeInstanceRef
@@ -5737,7 +5738,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeVariableAccess(self, element: ET.Element, access: VariableAccess):
         child_element = ET.SubElement(element, "VARIABLE-ACCESS")
-        self.writeIdentifiable(child_element, access)
+        self.writeAbstractAccessPoint(child_element, access)
         self.setAutosarVariableRef(child_element, "ACCESSED-VARIABLE", access.getAccessedVariable())
         scope = access.getScope()
         if scope is not None:
@@ -5760,9 +5761,13 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setParameterInAtomicSWCTypeInstanceRef(child_element, "AUTOSAR-PARAMETER-IREF", parameter_ref.getAutosarParameterIRef())
             self.setChildElementOptionalRefType(child_element, "LOCAL-PARAMETER-REF", parameter_ref.getLocalParameterRef())
 
+    def writeAbstractAccessPoint(self, element: ET.Element, obj: AbstractAccessPoint):
+        self.writeIdentifiable(element, obj)
+        self.setChildElementOptionalEnumValue(element, "RETURN-VALUE-PROVISION", obj.getReturnValueProvision())
+
     def writeParameterAccess(self, element: ET.Element, parameter_access: ParameterAccess):
         child_element = ET.SubElement(element, "PARAMETER-ACCESS")
-        self.writeIdentifiable(child_element, parameter_access)
+        self.writeAbstractAccessPoint(child_element, parameter_access)
         self.setAutosarParameterRef(child_element, "ACCESSED-PARAMETER", parameter_access.getAccessedParameter())
         self.setSwDataDefProps(child_element, "SW-DATA-DEF-PROPS", parameter_access.getSwDataDefProps())
 
@@ -5828,13 +5833,13 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def setSynchronousServerCallPoint(self, element: ET.Element, call_point: SynchronousServerCallPoint):
         child_element = ET.SubElement(element, "SYNCHRONOUS-SERVER-CALL-POINT")
-        self.writeIdentifiable(child_element, call_point)
+        self.writeAbstractAccessPoint(child_element, call_point)
         self.setServerCallPoint(child_element, call_point)
         self.setChildElementOptionalRefType(child_element, "CALLED-FROM-WITHIN-EXCLUSIVE-AREA-REF", call_point.getCalledFromWithinExclusiveAreaRef())
 
     def setAsynchronousServerCallPoint(self, element: ET.Element, call_point: AsynchronousServerCallPoint):
         child_element = ET.SubElement(element, "ASYNCHRONOUS-SERVER-CALL-POINT")
-        self.writeIdentifiable(child_element, call_point)
+        self.writeAbstractAccessPoint(child_element, call_point)
         self.setServerCallPoint(child_element, call_point)
 
     def writeRunnableEntityServerCallPoints(self, element: ET.Element, entity: RunnableEntity):
@@ -6037,7 +6042,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeInternalTriggeringPoint(self, element: ET.Element, point: InternalTriggeringPoint):
         if point is not None:
             child_element = ET.SubElement(element, "INTERNAL-TRIGGERING-POINT")
-            self.writeIdentifiable(child_element, point)
+            self.writeAbstractAccessPoint(child_element, point)
             policy = point.getSwImplPolicy()
             if policy is not None:
                 policy_element = ET.SubElement(child_element, "SW-IMPL-POLICY")
@@ -6073,7 +6078,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeModeSwitchPoint(self, element: ET.Element, point: ModeSwitchPoint):
         if point is not None:
             child_element = ET.SubElement(element, "MODE-SWITCH-POINT")
-            self.writeIdentifiable(child_element, point)
+            self.writeAbstractAccessPoint(child_element, point)
             self.writeModeSwitchPointModeGroupIRef(child_element, point)
 
     def writeRunnableEntityModeSwitchPoints(self, element: ET.Element, entity: RunnableEntity):
@@ -6119,7 +6124,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             points_tag = ET.SubElement(element, "ASYNCHRONOUS-SERVER-CALL-RESULT-POINTS")
             for point in points:
                 child_element = ET.SubElement(points_tag, "ASYNCHRONOUS-SERVER-CALL-RESULT-POINT")
-                self.writeIdentifiable(child_element, point)
+                self.writeAbstractAccessPoint(child_element, point)
                 self.setChildElementOptionalRefType(child_element, "ASYNCHRONOUS-SERVER-CALL-POINT-REF", point.getAsynchronousServerCallPointRef())
 
     def writeRunnableEntity(self, element: ET.Element, entity: RunnableEntity):
