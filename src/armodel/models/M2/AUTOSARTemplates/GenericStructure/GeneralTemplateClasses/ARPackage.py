@@ -277,7 +277,6 @@ __all__ = [
     "DiagnosticEcuReset",
     "DiagnosticEcuInstanceProps",
     "DiagnosticDynamicallyDefineDataIdentifier",
-    "DiagnosticDynamicDataIdentifier",
     "DiagnosticDemProvidedDataMapping",
     "DiagnosticDeAuthentication",
     "DiagnosticDataTransfer",
@@ -5445,7 +5444,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import D
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticCustomServiceClass, DiagnosticServiceInstance, DiagnosticSessionControlClass  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticEcuResetClass  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticSecurityAccessClass  # noqa: E402
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticCommonElement, DiagnosticDataIdentifier  # noqa: E402
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticCommonElement, DiagnosticDataIdentifier, DiagnosticDynamicDataIdentifier  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution import DiagnosticServiceTable  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import (  # noqa: E402
     EcucModuleConfigurationValues,
@@ -6918,21 +6917,6 @@ class DiagnosticDemProvidedDataMapping(DiagnosticMapping):
         if value is not None:
             self.dataProvider = value
         return self
-
-
-class DiagnosticDynamicDataIdentifier(DiagnosticAbstractDataIdentifier):
-    """
-    This meta-class represents the ability to define a diagnostic data identifier (DID) at run-time.
-    """
-
-    # DiagnosticDynamicDataIdentifier method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.3, p.34
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # (no own attributes; base id coverage via readDiagnosticAbstractDataIdentifier/writeDiagnosticAbstractDataIdentifier, own coverage via the DIAGNOSTIC-DYNAMIC-DATA-IDENTIFIER dispatch)
-
-    def __init__(self, parent: ARObject, short_name: str):
-        super().__init__(parent, short_name)
 
 
 class DiagnosticDynamicallyDefineDataIdentifier(ARElement):

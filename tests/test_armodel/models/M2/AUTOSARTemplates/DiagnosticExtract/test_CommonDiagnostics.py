@@ -1,7 +1,7 @@
 """Model tests for DiagnosticCommonElement (Table 4.1, p.33) and DiagnosticDataIdentifier (Table 4.2, p.34)."""
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticCommonElement, DiagnosticDataIdentifier
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticCommonElement, DiagnosticDataIdentifier, DiagnosticDynamicDataIdentifier
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import DiagnosticParameter, DiagnosticSupportInfoByte
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement, DiagnosticAbstractDataIdentifier
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
@@ -137,3 +137,51 @@ class TestDiagnosticDataIdentifier:
         result = obj.setSupportInfoByte(None)
         assert result is obj  # method chaining with None
         assert obj.getSupportInfoByte() is support_info_byte  # None is a no-op
+
+
+class TestDiagnosticDynamicDataIdentifier:
+    """
+    Test class for DiagnosticDynamicDataIdentifier functionality.
+
+    Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.3, p.34
+    (no own attributes; base members exercised through the inherited accessors)
+    """
+
+    NOTE = "This meta-class represents the ability to define a diagnostic data identifier (DID) at run-time. Tags: atp.recommendedPackage=DiagnosticDataIdentifiers"
+
+    def _create_did(self) -> DiagnosticDynamicDataIdentifier:
+        parent = AUTOSAR.getInstance()
+        ar_root = parent.createARPackage("AUTOSAR")
+        return DiagnosticDynamicDataIdentifier(ar_root, "TestDynamicDid")
+
+    def test_initialization(self):
+        """
+        Test that DiagnosticDynamicDataIdentifier is initialized with the spec defaults.
+        """
+        obj = self._create_did()
+
+        assert obj.getShortName() == "TestDynamicDid"
+        assert isinstance(obj, DiagnosticAbstractDataIdentifier)
+        assert obj.getId() is None
+
+    def test_base_accessors(self):
+        """
+        Test that the inherited DiagnosticAbstractDataIdentifier accessors work.
+        """
+        obj = self._create_did()
+
+        id_value = PositiveInteger()
+        id_value.setValue("7")
+        result = obj.setId(id_value)
+        assert result is obj  # method chaining
+        assert obj.getId() is id_value
+        assert obj.getId().getValue() == 7
+
+        obj.setId(None)
+        assert obj.getId() is id_value  # None is a no-op
+
+    def test_class_docstring_is_spec_note_verbatim(self):
+        assert DiagnosticDynamicDataIdentifier.__doc__ == self.NOTE
+
+    def test_init_has_no_docstring(self):
+        assert DiagnosticDynamicDataIdentifier.__init__.__doc__ is None

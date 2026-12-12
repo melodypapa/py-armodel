@@ -12,7 +12,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, PositiveInteger
 from typing import List, Optional
 
-__all__ = ["DiagnosticCommonElement", "DiagnosticDataIdentifier"]
+__all__ = ["DiagnosticCommonElement", "DiagnosticDataIdentifier", "DiagnosticDynamicDataIdentifier"]
 
 
 class DiagnosticCommonElement(ARElement, ABC):
@@ -125,3 +125,17 @@ class DiagnosticDataIdentifier(DiagnosticAbstractDataIdentifier):
         if value is not None:
             self.supportInfoByte = value
         return self
+
+
+class DiagnosticDynamicDataIdentifier(DiagnosticAbstractDataIdentifier):
+    """This meta-class represents the ability to define a diagnostic data identifier (DID) at run-time. Tags: atp.recommendedPackage=DiagnosticDataIdentifiers"""
+
+    # DiagnosticDynamicDataIdentifier method parity checklist:
+    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.3, p.34
+    # Spec verified: R23-11
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # (no own attributes; base id coverage via readDiagnosticAbstractDataIdentifier/writeDiagnosticAbstractDataIdentifier, own coverage via the DIAGNOSTIC-DYNAMIC-DATA-IDENTIFIER dispatch)
+
+    def __init__(self, parent: ARObject, short_name: str):
+        super().__init__(parent, short_name)
