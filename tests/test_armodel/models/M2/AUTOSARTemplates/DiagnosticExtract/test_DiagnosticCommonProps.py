@@ -1,10 +1,9 @@
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticCommonProps import DiagnosticCommonProps, DiagnosticOccurrenceCounterProcessingEnum
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticCommonProps import DiagnosticCommonProps, DiagnosticEventCombinationBehaviorEnum, DiagnosticOccurrenceCounterProcessingEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import DiagnosticDebounceAlgorithmProps
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     AREnum,
     Boolean,
     ByteOrderEnum,
-    DiagnosticEventCombinationBehaviorEnum,
     DiagnosticEventCombinationReportingBehaviorEnum,
     PositiveInteger,
     TimeValue,
@@ -246,3 +245,46 @@ class TestDiagnosticOccurrenceCounterProcessingEnum:
         assert enum.validateEnumValue("CONFIRMED-DTC-BIT") is True
         assert enum.validateEnumValue("TEST-FAILED-BIT") is True
         assert enum.validateEnumValue("invalid") is False
+
+
+class TestDiagnosticEventCombinationBehaviorEnum:
+    """
+    Test class for DiagnosticEventCombinationBehaviorEnum functionality.
+
+    Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.23, p.67
+    """
+
+    def test_initialization(self):
+        """
+        Test DiagnosticEventCombinationBehaviorEnum initialization with the spec literals in displayed order.
+        """
+        enum = DiagnosticEventCombinationBehaviorEnum()
+
+        assert enum is not None
+        assert isinstance(enum, AREnum)
+        assert enum.getEnumValues() == [
+            DiagnosticEventCombinationBehaviorEnum.EVENT_COMBINATION_ON_RETRIEVAL,
+            DiagnosticEventCombinationBehaviorEnum.EVENT_COMBINATION_ON_STORAGE,
+        ]
+
+    def test_enum_values(self):
+        """
+        Test DiagnosticEventCombinationBehaviorEnum member values.
+        """
+        enum = DiagnosticEventCombinationBehaviorEnum()
+
+        assert DiagnosticEventCombinationBehaviorEnum.EVENT_COMBINATION_ON_RETRIEVAL == "EVENT-COMBINATION-ON-RETRIEVAL"
+        assert DiagnosticEventCombinationBehaviorEnum.EVENT_COMBINATION_ON_STORAGE == "EVENT-COMBINATION-ON-STORAGE"
+
+        assert enum.validateEnumValue("EVENT-COMBINATION-ON-RETRIEVAL") is True
+        assert enum.validateEnumValue("EVENT-COMBINATION-ON-STORAGE") is True
+        assert enum.validateEnumValue("invalid") is False
+
+    def test_get_value(self):
+        """
+        Test DiagnosticEventCombinationBehaviorEnum instantiability and getValue.
+        """
+        enum = DiagnosticEventCombinationBehaviorEnum()
+        enum.setValue(DiagnosticEventCombinationBehaviorEnum.EVENT_COMBINATION_ON_RETRIEVAL)
+
+        assert enum.getValue() == DiagnosticEventCombinationBehaviorEnum.EVENT_COMBINATION_ON_RETRIEVAL
