@@ -760,8 +760,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package CommonDiagnostics, class sat in Identifiable.py) → full re-sync 2026-12-12: class + mirrored test + every import site + top-level export moved to DiagnosticExtract/CommonDiagnostics.py (Rule 0007, same circular-import workaround as DiagnosticParameter: TYPE_CHECKING import in Identifiable.py). 9a re-run 2026-12-12: audit PASS (base Identifiable, 5 rows in source order, DOCTAIL/SPACING/BASE/MEMBER clean), 88 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 15 changed files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `ce1d504e3`
 
-- [ ] `DiagnosticParameterIdent` — IdentCaption — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.7, p.37
-  - module: M2/AUTOSARTemplates/SWComponentTemplate/RPTScenario.py
+- [x] `DiagnosticParameterIdent` — IdentCaption — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.7, p.37 — synced 2026-12-12 (9b confirmed), commit `097301c77`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py (Rule 0007 move 2026-12-12; was SWComponentTemplate/RPTScenario.py)
   - note (Step 1): own table = DEXT Table 4.7 (md caption L993, body L999-1005); Base most-derived = `IdentCaption` (stamped); single attr `subElement` (DiagnosticParameterElement `*` aggr → plural `subElements` + `createSubElement(short_name)`/`getSubElements`, registry duplicate check); XSD groups ATP-CLASSIFIER/ATP-FEATURE/ATP-STRUCTURE-ELEMENT/IDENT-CAPTION/DSMDT all empty sequences — only identity groups + SUB-ELEMENTS serialize; NOT VP-capable.
   - note (Step 6): reusable `readDiagnosticParameterIdent`/`writeDiagnosticParameterIdent` helpers (ModeAccessPointIdent precedent); B01 debt partially resolved — readDiagnosticParameter/writeDiagnosticParameter IDENT branches upgraded from identity-only SHORT-NAME to full ident + SUB-ELEMENTS dispatch with field values; full-document round-trip covers DPE dispatch too.
   - [x] Step 1 — Sync members & description from spec
@@ -772,7 +772,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (32 passed / 0 failed tests/test_armodel/models/M2/AUTOSARTemplates/SWComponentTemplate/test_RPTScenario.py, tests/test_armodel/parser/test_diagnostic_parameter_ident.py, tests/test_armodel/writer/test_writer_diagnostic_parameter_ident.py + 12 prior DiagnosticParameter/Element tests); 9b deferred to batch confirmation (user instruction); sync commit `d666ff9ed`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package CommonDiagnostics, class sat in RPTScenario.py) → full re-sync 2026-12-12: class + mirrored test + every import site + top-level export moved to DiagnosticExtract/CommonDiagnostics.py (Rule 0007); `DiagnosticParameter.createIdent` cross-module function-local import replaced with the same-module class reference. 9a re-run 2026-12-12: audit PASS (base IdentCaption, 3 rows in source order, DOCTAIL/MEMBER/BASE clean), 94 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 9 changed files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `097301c77`
 
 - [ ] `DiagnosticAbstractParameter` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.8, p.37
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py
