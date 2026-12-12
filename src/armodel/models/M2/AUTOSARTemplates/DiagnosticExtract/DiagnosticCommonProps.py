@@ -7,7 +7,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     AREnum,
     Boolean,
     ByteOrderEnum,
-    DiagnosticEventCombinationReportingBehaviorEnum,
     PositiveInteger,
     TimeValue,
 )
@@ -15,7 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 if TYPE_CHECKING:
     from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import DiagnosticDebounceAlgorithmProps
 
-__all__ = ["DiagnosticCommonProps", "DiagnosticOccurrenceCounterProcessingEnum", "DiagnosticEventCombinationBehaviorEnum"]
+__all__ = ["DiagnosticCommonProps", "DiagnosticOccurrenceCounterProcessingEnum", "DiagnosticEventCombinationBehaviorEnum", "DiagnosticEventCombinationReportingBehaviorEnum"]
 
 
 class DiagnosticCommonProps(ARObject):
@@ -314,5 +313,28 @@ class DiagnosticEventCombinationBehaviorEnum(AREnum):
             [
                 DiagnosticEventCombinationBehaviorEnum.EVENT_COMBINATION_ON_RETRIEVAL,
                 DiagnosticEventCombinationBehaviorEnum.EVENT_COMBINATION_ON_STORAGE,
+            ]
+        )
+
+
+class DiagnosticEventCombinationReportingBehaviorEnum(AREnum):
+    """
+    Select reporting format of events. Applicable only for Event Combination on Retrieval.
+    """
+
+    # DiagnosticEventCombinationReportingBehaviorEnum method parity checklist:
+    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.24, p.67
+    # Spec verified: R23-11
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # (no methods)
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+
+    # The reporting order for event combination on retrieval is the chronological storage order of the events Tags: atp.EnumerationLiteralIndex=0
+    REPORTING_IN_CHRONLOGICAL_ORDER_OLDEST_FIRST = "REPORTING-IN-CHRONLOGICAL-ORDER-OLDEST-FIRST"
+
+    def __init__(self):
+        super().__init__(
+            [
+                DiagnosticEventCombinationReportingBehaviorEnum.REPORTING_IN_CHRONLOGICAL_ORDER_OLDEST_FIRST,
             ]
         )

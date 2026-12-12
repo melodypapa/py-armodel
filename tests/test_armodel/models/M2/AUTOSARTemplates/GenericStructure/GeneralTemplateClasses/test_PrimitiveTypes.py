@@ -42,7 +42,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticDebounceBehaviorEnum,
     DiagnosticDynamicallyDefineDataIdentifierSubfunctionEnum,
     DiagnosticEventClearAllowedEnum,
-    DiagnosticEventCombinationReportingBehaviorEnum,
     DiagnosticEventDisplacementStrategyEnum,
     DiagnosticEventKindEnum,
     DiagnosticEventWindowTimeEnum,
@@ -2336,44 +2335,6 @@ class TestDiagnosticTypeOfFreezeFrameRecordNumerationEnum:
         enum.setValue(DiagnosticTypeOfFreezeFrameRecordNumerationEnum.CALCULATED)
 
         assert enum.getValue() == DiagnosticTypeOfFreezeFrameRecordNumerationEnum.CALCULATED
-
-
-class TestDiagnosticEventCombinationReportingBehaviorEnum:
-    """
-    Test class for DiagnosticEventCombinationReportingBehaviorEnum functionality.
-
-    Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.24, p.67
-    """
-
-    def test_initialization(self):
-        """
-        Test DiagnosticEventCombinationReportingBehaviorEnum initialization with the spec literals in displayed order.
-        """
-        enum = DiagnosticEventCombinationReportingBehaviorEnum()
-
-        assert enum is not None
-        assert isinstance(enum, AREnum)
-        assert enum.getEnumValues() == ["REPORTING-IN-CHRONLOGICAL-ORDER-OLDEST-FIRST"]
-
-    def test_enum_values(self):
-        """
-        Test DiagnosticEventCombinationReportingBehaviorEnum member values.
-        """
-        enum = DiagnosticEventCombinationReportingBehaviorEnum()
-
-        assert DiagnosticEventCombinationReportingBehaviorEnum.REPORTING_IN_CHRONLOGICAL_ORDER_OLDEST_FIRST == "REPORTING-IN-CHRONLOGICAL-ORDER-OLDEST-FIRST"
-
-        assert enum.validateEnumValue("REPORTING-IN-CHRONLOGICAL-ORDER-OLDEST-FIRST") is True
-        assert enum.validateEnumValue("invalid") is False
-
-    def test_get_value(self):
-        """
-        Test DiagnosticEventCombinationReportingBehaviorEnum instantiability and getValue.
-        """
-        enum = DiagnosticEventCombinationReportingBehaviorEnum()
-        enum.setValue(DiagnosticEventCombinationReportingBehaviorEnum.REPORTING_IN_CHRONLOGICAL_ORDER_OLDEST_FIRST)
-
-        assert enum.getValue() == DiagnosticEventCombinationReportingBehaviorEnum.REPORTING_IN_CHRONLOGICAL_ORDER_OLDEST_FIRST
 
 
 class TestDiagnosticResponseToEcuResetEnum:
