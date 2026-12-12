@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 946 | 49.5% |
+| [x] Done | 947 | 49.5% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 939 | 49.1% |
+| [ ] Deferred | 938 | 49.0% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -731,7 +731,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticTroubleCodeProps`                            | [ ] Deferred| 39f801ec7e                               | Group25          |
 | `DiagnosticTroubleCodeUds`                              | [ ] Deferred| fbead45f73                               | Group25          |
 | `DiagnosticTroubleCodeUdsToTroubleCodeObdMapping`       | [ ] Deferred| 1f194826e7                               | Group25          |
-| `DiagnosticTypeOfDtcSupportedEnum`                      | [ ] Deferred| 210840b945                               | Group23          |
+| `DiagnosticTypeOfDtcSupportedEnum`                      | [x] Done    | 4b7d1d2779                               | Group23          |
 | `DiagnosticTypeOfFreezeFrameRecordNumerationEnum`       | [ ] Deferred| 4e24dc1bed                               | Group25          |
 | `DiagnosticUdsSeverityEnum`                             | [ ] Deferred| 056b7c5e0c                               | Group25          |
 | `DiagnosticUploadDownloadNeeds`                         | [x] Done    | fe8a0a1a6d                               | Group4           |

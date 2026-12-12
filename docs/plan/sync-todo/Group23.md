@@ -894,8 +894,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package DiagnosticExtract::DiagnosticCommonProps, enum sat in PrimitiveTypes.py) → full re-sync 2026-12-12: enum + mirrored test + every import site moved to DiagnosticExtract/DiagnosticCommonProps.py (Rule 0007); token map + consuming reader/writer branches unchanged; runtime export verified `armodel.DiagnosticOccurrenceCounterProcessingEnum is <class>`. 9a re-run 2026-12-12: audit PASS, 73 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 7 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `fd440f5c7`
 
-- [ ] `DiagnosticTypeOfDtcSupportedEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.21, p.66
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
+- [x] `DiagnosticTypeOfDtcSupportedEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.21, p.66 — synced 2026-12-12 (9b confirmed), commit `4b7d1d277`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dem/DiagnosticTroubleCode.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py; new `Dem/` package)
   - Note: literals (displayed order) iso11992_4 (idx 0) → ISO-11992--4,
     iso14229_1 (idx 1) → ISO-14229--1, iso15031_6 (idx 2) → ISO-15031--6,
     saeJ1939_73 (idx 3) → SAE-J-1939--73, saeJ2012_da (idx 4) → SAE-J-2012--DA.
@@ -910,7 +910,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green) (N/A: standalone enum — token map deferred to the consuming class's sync)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (129 passed / 0 failed test_PrimitiveTypes.py); 9b deferred to batch confirmation (user instruction); sync commit `210840b94`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package DiagnosticExtract::Dem::DiagnosticTroubleCode, enum sat in PrimitiveTypes.py) → full re-sync 2026-12-12: new `DiagnosticExtract/Dem/` package + leaf module created; enum + mirrored test + every import site + top-level export moved (Rule 0007); runtime export verified `armodel.DiagnosticTypeOfDtcSupportedEnum is <class>`. 9a re-run 2026-12-12: audit PASS, 431 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 13 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `4b7d1d277`
 
 - [ ] `DiagnosticEventCombinationBehaviorEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.23, p.67
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
