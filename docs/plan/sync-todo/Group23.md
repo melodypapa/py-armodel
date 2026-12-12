@@ -932,8 +932,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package DiagnosticExtract::DiagnosticCommonProps, enum sat in PrimitiveTypes.py) → full re-sync 2026-12-12: enum + mirrored test + every import site + top-level export moved to DiagnosticCommonProps.py (Rule 0007); runtime export verified; displayed literal order (idx 1 then idx 0) preserved. 9a re-run 2026-12-12: audit PASS, 76 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 7 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `6551f74f2`
 
-- [ ] `DiagnosticEventCombinationReportingBehaviorEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.24, p.67
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
+- [x] `DiagnosticEventCombinationReportingBehaviorEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.24, p.67 — synced 2026-12-12 (9b confirmed), commit `6fc691b22`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/DiagnosticCommonProps.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py)
   - Note: single literal reportingInChronlogicalOrderOldestFirst (idx 0) →
     REPORTING-IN-CHRONLOGICAL-ORDER-OLDEST-FIRST (spec's own "Chronlogical"
     spelling kept verbatim). Token map
@@ -950,7 +950,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green) (N/A: standalone enum — token map + reader/writer branches pre-wired by 0b2c7c2fa, verified by the new assertions)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (168 passed / 0 failed test_PrimitiveTypes.py + test_ArObject.py + test_diagnostic_common_props.py + test_writer_diagnostic_common_props.py); 9b deferred to batch confirmation (user instruction); sync commit `d36baa82d`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package DiagnosticExtract::DiagnosticCommonProps, enum sat in PrimitiveTypes.py) → full re-sync 2026-12-12: enum + mirrored test + every import site + top-level export moved to DiagnosticCommonProps.py (Rule 0007, mirroring 6551f74f2); runtime export verified; spec "Chronlogical" spelling preserved. 9a re-run 2026-12-12: audit PASS, 79 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 7 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `6fc691b22`
 
 - [ ] `DiagnosticCustomServiceInstance` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.27, p.70
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py

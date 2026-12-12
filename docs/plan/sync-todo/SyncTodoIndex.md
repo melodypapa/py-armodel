@@ -1021,7 +1021,7 @@ Status: **74/74** completed
 
 ## Group23
 
-Status: **64/75** completed
+Status: **65/75** completed
 
 | Class Name                                        | Status       | Commit ID  |
 | ------------------------------------------------- | ------------ | ---------- |
@@ -1089,7 +1089,7 @@ Status: **64/75** completed
 | `DiagnosticOccurrenceCounterProcessingEnum`       | [x] Done     | fd440f5c79 |
 | `DiagnosticTypeOfDtcSupportedEnum`                | [x] Done     | 4b7d1d2779 |
 | `DiagnosticEventCombinationBehaviorEnum`          | [x] Done     | 6551f74f21 |
-| `DiagnosticEventCombinationReportingBehaviorEnum` | [ ] Pending* | d36baa82d6 |
+| `DiagnosticEventCombinationReportingBehaviorEnum` | [x] Done     | 6fc691b221 |
 | `DiagnosticCustomServiceInstance`                 | [ ] Pending* | 6beeb07b01 |
 | `DiagnosticCustomServiceClass`                    | [ ] Pending* | 259d8d82a3 |
 | `DiagnosticAuthRole`                              | [ ] Pending* | 16e3c0c30d |
