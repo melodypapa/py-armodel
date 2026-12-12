@@ -53,7 +53,7 @@ writer.save('output.arxml', document)
 2. Place it under the correct domain in `src/armodel/models/M2/AUTOSARTemplates/`
 3. Add `from .my_class import *` to the parent `__init__.py`; add to `src/armodel/models/__init__.py` if top-level
 4. Add a test under `tests/test_armodel/models/M2/`; run `python scripts/run_tests.py` and `npm run black`
-- For spec-alignment work use the repo skill `sync-autosar-class` (trigger: "sync <ClassName>"; rules in `.claude/skills/sync-autosar-class/rules.md`, AUTOSAR PDF spec tables are the source of truth)
+- For spec-alignment work use the repo skill `sync-autosar-class` (trigger: "sync <ClassName>"; rules in `.agents/skills/sync-autosar-class/rules.md`, AUTOSAR PDF spec tables are the source of truth)
 
 ## Code Style
 
