@@ -454,6 +454,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.RolesAndRights import AclObjectSet, AclOperation, AclPermission, AclRole
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import (
     DiagnosticAbstractDataIdentifier,
+    DiagnosticAbstractParameter,
     DiagnosticDataIdentifier,
     DiagnosticDynamicDataIdentifier,
     DiagnosticParameter,
@@ -602,7 +603,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     EthTSynSubTlvConfig,
     FrGlobalTimeDomainProps,
     RoleBasedResourceDependency,
-    DiagnosticAbstractParameter,
     DiagnosticCommonProps,
     DiagnosticComControlSpecificChannel,
     DiagnosticComControlSubNodeChannel,
