@@ -19,7 +19,7 @@ class TestReadDiagnosticCustomServiceInstance:
     """Tests for readDiagnosticCustomServiceInstance — own element field values (Table 4.27)."""
 
     def _read(self, parser, inner):
-        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticCustomServiceInstance
+        from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CustomServiceInstance import DiagnosticCustomServiceInstance
 
         instance = DiagnosticCustomServiceInstance(parent=MagicMock(), short_name="Csi")
         element = _snip(inner, root_tag="DIAGNOSTIC-CUSTOM-SERVICE-INSTANCE")
