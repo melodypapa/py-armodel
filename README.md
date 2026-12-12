@@ -129,7 +129,7 @@ writer.save("output.arxml", document)
 
 ### XSD Validation
 
-ARXML files are validated against the bundled AUTOSAR XSD schemas (R23-11, R4.4.0, R4.3.1, R3.2.3)
+ARXML files are validated against the bundled AUTOSAR XSD schemas (R26-11, R23-11, R19-03, R4.4.0, R4.3.1, R3.2.3)
 before parsing and before saving. The schema is selected from the document's `xsi:schemaLocation`;
 documents whose schema is not bundled (or whose namespace does not match the bundled schema) are
 processed without validation (a warning is logged). Validation failures are reported one error line
@@ -154,7 +154,7 @@ from armodel.validation import ARXMLValidator
 ARXMLValidator.register_schema_file("AUTOSAR_00050.xsd", "/path/to/AUTOSAR_00050.xsd")
 ```
 
-**Known limitations:** on schema-gated releases (R23-11, R4.4.0, R4.3.1, R3.2.3) `save()` now raises
+**Known limitations:** on schema-gated releases (R26-11, R23-11, R19-03, R4.4.0, R4.3.1, R3.2.3) `save()` now raises
 `ValueError` when the generated document is schema-invalid — a small set of known writer defects
 (inventory and burn-down: `docs/plan/xsd-validation-known-writer-defects.md`) can surface this way;
 pass `options={"validate": False}` if you need to save anyway. Saving documents whose schema is not

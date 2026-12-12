@@ -148,6 +148,7 @@ def xsd_to_version_mapping() -> Dict[str, str]:
     mapping = {xsd: release for release, xsd in RELEASE_XSD_MAPPINGS.items()}
     mapping.update(
         {
+            "AUTOSAR_00054.xsd": "R25-11",
             "AUTOSAR_00054_PRIMITIVE_TEST.xsd": "R25-11",
             "AUTOSAR_00054_STRICT.xsd": "R25-11",
             "AUTOSAR_00054_STRICT_COMPACT.xsd": "R25-11",

@@ -74,7 +74,7 @@ def test_factory_is_silent_for_mapped_and_undeclared_releases(caplog):
 
 
 def test_schema_location_for_release_round_trips_through_the_sniffer():
-    for release in ("3.2.3", "4.3.1", "R23-11"):
+    for release in ("3.2.3", "4.3.1", "R19-03", "R23-11", "R26-11"):
         assert release_from_schema_location(schema_location_for_release(release)) == release
 
 

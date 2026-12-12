@@ -21,6 +21,7 @@ RELEASE_XSD_MAPPINGS: Dict[str, str] = {
     "4.3.0": "AUTOSAR_00043.xsd",
     "4.3.1": "AUTOSAR_00044.xsd",
     "4.4.0": "AUTOSAR_00046.xsd",
+    "R19-03": "AUTOSAR_00047.xsd",
     "R19-11": "AUTOSAR_00048.xsd",
     "R20-11": "AUTOSAR_00049.xsd",
     "R21-11": "AUTOSAR_00050.xsd",
@@ -28,6 +29,7 @@ RELEASE_XSD_MAPPINGS: Dict[str, str] = {
     "R23-11": "AUTOSAR_00052.xsd",
     "R24-11": "AUTOSAR_00053.xsd",
     "R25-11": "AUTOSAR_00054_COMPACT.xsd",
+    "R26-11": "AUTOSAR_00055.xsd",
 }
 
 RELEASES: Tuple[str, ...] = tuple(RELEASE_XSD_MAPPINGS.keys())

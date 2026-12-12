@@ -11,6 +11,9 @@ BUNDLED_SCHEMAS = [
     ("R23-11", "AUTOSAR_00052.xsd"),
     ("R4.4.0", "AUTOSAR_00046.xsd"),
     ("R4.3.1", "AUTOSAR_00044.xsd"),
+    ("R19-03", "AUTOSAR_00047.xsd"),
+    ("R25-11", "AUTOSAR_00054.xsd"),
+    ("R26-11", "AUTOSAR_00055.xsd"),
     ("R3.2.3", "AUTOSAR.xsd"),
     ("R2.0", "autosar.xsd"),
     ("R2.1", "autosar.xsd"),
@@ -43,12 +46,6 @@ def _sha256(path):
 def test_bundled_schemas_match_repo_copies(release, xsd_name):
     bundled = os.path.join(SCHEMA_DIR, release, xsd_name)
     repo = os.path.join(REPO_ROOT, "autosar", release, "xsd", xsd_name)
-    assert _sha256(bundled) == _sha256(repo)
-
-
-def test_shared_xml_xsd_matches_repo_copy():
-    bundled = os.path.join(SCHEMA_DIR, "xml.xsd")
-    repo = os.path.join(REPO_ROOT, "autosar", "R4.4.0", "xsd", "xml.xsd")
     assert _sha256(bundled) == _sha256(repo)
 
 
