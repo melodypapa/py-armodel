@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 940 | 49.1% |
+| [x] Done | 941 | 49.2% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 945 | 49.4% |
+| [ ] Deferred | 944 | 49.3% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -495,7 +495,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagRequirementIdString`                               | [x] Done    | 14d04253a4                               | Group21          |
 | `DiagnosticAbstractAliasEvent`                          | [ ] Deferred| 5ff78dec55                               | Group25          |
 | `DiagnosticAbstractDataIdentifier`                      | [x] Done    | 41b6041330                               | Group23          |
-| `DiagnosticAbstractParameter`                           | [ ] Deferred| 6665fb7d71                               | Group23          |
+| `DiagnosticAbstractParameter`                           | [x] Done    | 59a05fadb1                               | Group23          |
 | `DiagnosticAccessPermission`                            | [x] Done    | 9cbb4e26e7                               | Group7           |
 | `DiagnosticAging`                                       | [ ] Deferred| c4704e8f01                               | Group25          |
 | `DiagnosticAudienceEnum`                                | [x] Done    | 80d64e8f15                               | Group14          |

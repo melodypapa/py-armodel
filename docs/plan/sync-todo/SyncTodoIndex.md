@@ -1021,7 +1021,7 @@ Status: **74/74** completed
 
 ## Group23
 
-Status: **56/75** completed
+Status: **57/75** completed
 
 | Class Name                                        | Status       | Commit ID  |
 | ------------------------------------------------- | ------------ | ---------- |
@@ -1080,7 +1080,7 @@ Status: **56/75** completed
 | `DiagnosticParameter`                             | [x] Done     | d3d99786e6 |
 | `DiagnosticParameterElement`                      | [x] Done     | ce1d504e34 |
 | `DiagnosticParameterIdent`                        | [x] Done     | 097301c776 |
-| `DiagnosticAbstractParameter`                     | [ ] Pending* | 6665fb7d71 |
+| `DiagnosticAbstractParameter`                     | [x] Done     | 59a05fadb1 |
 | `DiagnosticDataElement`                           | [ ] Pending* | 04e40cda05 |
 | `DiagnosticContributionSet`                       | [ ] Pending* | 4c70e34d09 |
 | `DiagnosticProtocol`                              | [ ] Pending* | 7324a51f2a |
