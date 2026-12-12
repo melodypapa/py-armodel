@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 933 | 48.8% |
+| [x] Done | 934 | 48.8% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 952 | 49.8% |
+| [ ] Deferred | 951 | 49.7% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -63,7 +63,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `AliasNameAssignment`                                   | [x] Done    | fdcd87110f                               | Group23          |
 | `AliasNameSet`                                          | [x] Done    | fdcd87110f                               | Group23          |
 | `AlignEnum`                                             | [x] Done    | fa74a474a5                               | Group3           |
-| `AlignmentType`                                         | [ ] Deferred| 6133a30b31                               | Group22          |
+| `AlignmentType`                                         | [x] Done    | 6133a30b31                               | Group22          |
 | `AnalyzedExecutionTime`                                 | [x] Done    | dc01a58a50                               | Group23          |
 | `AnyInstanceRef`                                        | [x] Done    | c7880fd7ac                               | Group22          |
 | `ApiPrincipleEnum`                                      | [x] Done    | c6d2e83f74                               | Group10          |
