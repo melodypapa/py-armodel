@@ -283,7 +283,6 @@ __all__ = [
     "DiagnosticDataTransfer",
     "DiagnosticMemoryByAddress",
     "DiagnosticDataIdentifierSet",
-    "DiagnosticDataIdentifier",
     "DiagnosticDataByIdentifier",
     "DiagnosticCustomServiceInstance",
     "DiagnosticConditionGroup",
@@ -5376,6 +5375,45 @@ class ARPackage(CollectableElement, VariationPointCapable):
         return self
 
 
+class DiagnosticAbstractDataIdentifier(ARElement, ABC):
+    """
+    This meta-class represents an abstract base class for the modeling of a diagnostic data identifier (DID).
+
+    [constr_1793] Existence of attribute DiagnosticAbstractDataIdentifier.id: For each DiagnosticAbstractDataIdentifier, attribute id shall exist at the time when the DEXT is complete.
+    """
+
+    # DiagnosticAbstractDataIdentifier method parity checklist:
+    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.4, p.34
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] getId     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setId     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+
+    def __init__(self, parent: ARObject, short_name: str):
+        if type(self) is DiagnosticAbstractDataIdentifier:
+            raise TypeError("DiagnosticAbstractDataIdentifier is an abstract class.")
+
+        super().__init__(parent, short_name)
+
+        # This is the numerical identifier used to identify the DiagnosticAbstractDataIdentifier in the scope of diagnostic workflow Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
+        self.id: Optional[PositiveInteger] = None
+
+    def getId(self) -> Optional[PositiveInteger]:
+        """
+        This is the numerical identifier used to identify the DiagnosticAbstractDataIdentifier in the scope of diagnostic workflow
+        """
+        return self.id
+
+    def setId(self, value: Optional[PositiveInteger]) -> DiagnosticAbstractDataIdentifier:
+        """
+        This is the numerical identifier used to identify the DiagnosticAbstractDataIdentifier in the scope of diagnostic workflow
+        A None value is a no-op and does not overwrite an existing id.
+        """
+        if value is not None:
+            self.id = value
+        return self
+
+
 # Element-class names are re-exported eagerly. Every models/ module that imports
 # from this module only needs ARElement/PackageableElement, which are defined above,
 # so partial-module initialization resolves the cycle without lazy machinery.
@@ -5407,7 +5445,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import D
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticCustomServiceClass, DiagnosticServiceInstance, DiagnosticSessionControlClass  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticEcuResetClass  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticSecurityAccessClass  # noqa: E402
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticCommonElement  # noqa: E402
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticCommonElement, DiagnosticDataIdentifier  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution import DiagnosticServiceTable  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import (  # noqa: E402
     EcucModuleConfigurationValues,
@@ -6046,45 +6084,6 @@ class DiagnosticAbstractAliasEvent(ARElement, ABC):
             raise TypeError("DiagnosticAbstractAliasEvent is an abstract class.")
 
         super().__init__(parent, short_name)
-
-
-class DiagnosticAbstractDataIdentifier(ARElement, ABC):
-    """
-    This meta-class represents an abstract base class for the modeling of a diagnostic data identifier (DID).
-
-    [constr_1793] Existence of attribute DiagnosticAbstractDataIdentifier.id: For each DiagnosticAbstractDataIdentifier, attribute id shall exist at the time when the DEXT is complete.
-    """
-
-    # DiagnosticAbstractDataIdentifier method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.4, p.34
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getId     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setId     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-
-    def __init__(self, parent: ARObject, short_name: str):
-        if type(self) is DiagnosticAbstractDataIdentifier:
-            raise TypeError("DiagnosticAbstractDataIdentifier is an abstract class.")
-
-        super().__init__(parent, short_name)
-
-        # This is the numerical identifier used to identify the DiagnosticAbstractDataIdentifier in the scope of diagnostic workflow Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
-        self.id: Optional[PositiveInteger] = None
-
-    def getId(self) -> Optional[PositiveInteger]:
-        """
-        This is the numerical identifier used to identify the DiagnosticAbstractDataIdentifier in the scope of diagnostic workflow
-        """
-        return self.id
-
-    def setId(self, value: Optional[PositiveInteger]) -> DiagnosticAbstractDataIdentifier:
-        """
-        This is the numerical identifier used to identify the DiagnosticAbstractDataIdentifier in the scope of diagnostic workflow
-        A None value is a no-op and does not overwrite an existing id.
-        """
-        if value is not None:
-            self.id = value
-        return self
 
 
 class DiagnosticAging(ARElement):
@@ -6771,100 +6770,6 @@ class DiagnosticDataByIdentifier(ARElement, ABC):
         """
         if value is not None:
             self.dataIdentifier = value
-        return self
-
-
-class DiagnosticDataIdentifier(DiagnosticAbstractDataIdentifier):
-    """
-    This meta-class represents the ability to model a diagnostic data identifier (DID) that is fully specified regarding the payload at configuration-time.
-    """
-
-    # DiagnosticDataIdentifier method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.2, p.34
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addDataElement      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDataElements     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getDidSize          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDidSize          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getRepresentsVin    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setRepresentsVin    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSupportInfoByte  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSupportInfoByte  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-
-    def __init__(self, parent: ARObject, short_name: str):
-        super().__init__(parent, short_name)
-
-        # This is the dataElement associated with the Diagnostic DataIdentifier. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=dataElement.bitOffset, data Element.ident.shortName, dataElement.variation Point.shortLabel vh.latestBindingTime=postBuild
-        self.dataElements: List[DiagnosticParameter] = []
-
-        # This attribute indicates the size in bytes of the Diagnostic DataIdentifier.
-        self.didSize: Optional[PositiveInteger] = None
-
-        # This attributes indicates whether the specific Diagnostic DataIdentifier represents the vehicle identification.
-        self.representsVin: Optional[Boolean] = None
-
-        # This attribute represents the supported information associated with the DiagnosticDataIdentifier.
-        self.supportInfoByte: Optional[DiagnosticSupportInfoByte] = None
-
-    def addDataElement(self, value: Optional[DiagnosticParameter]) -> DiagnosticDataIdentifier:
-        """
-        This is the dataElement associated with the Diagnostic DataIdentifier.
-        A None value is a no-op and does not append a dataElement.
-        """
-        if value is not None:
-            self.dataElements.append(value)
-        return self
-
-    def getDataElements(self) -> List[DiagnosticParameter]:
-        """
-        This is the dataElement associated with the Diagnostic DataIdentifier.
-        """
-        return self.dataElements
-
-    def getDidSize(self) -> Optional[PositiveInteger]:
-        """
-        This attribute indicates the size in bytes of the Diagnostic DataIdentifier.
-        """
-        return self.didSize
-
-    def setDidSize(self, value: Optional[PositiveInteger]) -> DiagnosticDataIdentifier:
-        """
-        This attribute indicates the size in bytes of the Diagnostic DataIdentifier.
-        A None value is a no-op and does not overwrite an existing didSize.
-        """
-        if value is not None:
-            self.didSize = value
-        return self
-
-    def getRepresentsVin(self) -> Optional[Boolean]:
-        """
-        This attributes indicates whether the specific Diagnostic DataIdentifier represents the vehicle identification.
-        """
-        return self.representsVin
-
-    def setRepresentsVin(self, value: Optional[Boolean]) -> DiagnosticDataIdentifier:
-        """
-        This attributes indicates whether the specific Diagnostic DataIdentifier represents the vehicle identification.
-        A None value is a no-op and does not overwrite an existing representsVin.
-        """
-        if value is not None:
-            self.representsVin = value
-        return self
-
-    def getSupportInfoByte(self) -> Optional[DiagnosticSupportInfoByte]:
-        """
-        This attribute represents the supported information associated with the DiagnosticDataIdentifier.
-        """
-        return self.supportInfoByte
-
-    def setSupportInfoByte(self, value: Optional[DiagnosticSupportInfoByte]) -> DiagnosticDataIdentifier:
-        """
-        This attribute represents the supported information associated with the DiagnosticDataIdentifier.
-        A None value is a no-op and does not overwrite an existing supportInfoByte.
-        """
-        if value is not None:
-            self.supportInfoByte = value
         return self
 
 

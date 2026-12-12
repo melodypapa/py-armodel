@@ -20,7 +20,7 @@ class TestReadDiagnosticAbstractDataIdentifier:
     """Tests for readDiagnosticAbstractDataIdentifier — own element field values (Table 4.4)."""
 
     def _read(self, parser, inner):
-        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticDataIdentifier
+        from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticDataIdentifier
 
         did = DiagnosticDataIdentifier(parent=MagicMock(), short_name="Di")
         element = _snip(inner, root_tag="DIAGNOSTIC-DATA-IDENTIFIER")
