@@ -802,8 +802,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package CommonDiagnostics, class sat in Identifiable.py) → full re-sync 2026-12-12: class + mirrored test + every import site + top-level export moved to DiagnosticExtract/CommonDiagnostics.py (Rule 0007); `DiagnosticAbstractParameter.createDataElement` function-local import replaced with the same-module class reference; TYPE_CHECKING annotation names (ArraySizeSemanticsEnum/SwDataDefProps) preserved to avoid the CommonStructure hub cycle. 9a re-run 2026-12-12: audit PASS (base Identifiable, 9 rows in source order, SPACING/DOCTAIL/BASE/MEMBER/VERSION clean), 118 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 9 changed files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `38af8d972`
 
-- [ ] `DiagnosticContributionSet` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.14, p.57
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py
+- [x] `DiagnosticContributionSet` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.14, p.57 — synced 2026-12-12 (9b confirmed), commit `2d069e618`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/DiagnosticContribution.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ARPackage.py)
   - Note: Base most-derived = `ARElement` per Table 4.14 Base chain — FIXED from
     the queued stub's `ARObject` (Rule 0001.2); module relocated ArObject.py →
     ARPackage.py (ArObject.py cannot import ARElement — ARPackage imports
@@ -819,7 +819,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (102 passed / 0 failed test_ARPackage.py + test_ArObject.py + test_diagnostic_contribution_set.py + test_writer_diagnostic_contribution_set.py); 9b deferred to batch confirmation (user instruction); sync commit `4c70e34d0`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package DiagnosticExtract::DiagnosticContribution, class sat in ARPackage.py; ROWS: stale checklist row `getReferrableElementRefs` vs actual `getElementRefs`, fixed to `getElementRefs` per Rule 0001.5) → full re-sync 2026-12-12: class + mirrored test + every import site + top-level export moved to DiagnosticExtract/DiagnosticContribution.py (Rule 0007). 9a re-run 2026-12-12: audit PASS (base ARElement, 7 rows in source order, SPACING/DOCTAIL/BASE/MEMBER clean), 80 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 11 changed files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `2d069e618`
 
 - [ ] `DiagnosticProtocol` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.15, p.58
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
