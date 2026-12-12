@@ -8,7 +8,9 @@ Usage:
     python audit_class.py <ClassName> --json              # machine-readable
 
 What it checks, and why each check is mechanical (a human should not have to
-eyeball these — see Rule 0024 / 0025 in rules.md):
+eyeball these). The rule behind each check and the workflow step a failure sends
+you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that says
+"verify by hand" hands a decision to 9b — it is not a pass:
 
   BLOCK    the `# <Class> method parity checklist:` block is ONE contiguous run
            of comment lines that starts above `__init__` and ends before it, and
@@ -62,9 +64,33 @@ eyeball these — see Rule 0024 / 0025 in rules.md):
            and reported as INFO — the spec `Note` is copied verbatim including the
            tail (Rule 0012.2.5.3), and ~1000 stamped sites do the same.
 
+  DOCTAIL  a `Tags:`/`Stereotypes:` tail on an `__init__` member comment also
+           reaches that member's accessor docstrings (Rule 0012.2.5.3) — a tail
+           dropped from a getter is a truncated Note. Dropped `xml.*` plumbing
+           tags only warn (cosmetic, not spec fidelity).
+
+  SPACING  `__init__` attribute blocks are separated by a blank line (Rule 0008).
+           Black and ruff cap only the *maximum* blank lines, so glued-together
+           comment+assignment blocks pass every formatter. Only pairs of
+           attribute blocks are compared: the blank line between
+           `super().__init__()` and the first block stays a 9b item.
+
+  TYPE-COMMENT
+           no member assignment carries a trailing `# type:` comment (Rule
+           0003) — a member is a PEP 526 annotated assignment under its spec
+           `Note` comment. Catches the redundant `self.x: Optional[str] = None
+           # type: Optional[str]` that the member-annotation gate accepts
+           because the assignment is annotated. `# type: ignore` is not
+           reported.
+
   SPECLINE the `# Spec:` line is in canonical Rule 0002 form for a single-corpus
            class, or the R4.3.1-fallback form, or an explicit dual-line combine
            case (Rule 0019).
+
+  CITATION the `# Spec:` table id exists in the cited document and that table
+           is captioned for this class (Rule 0002) — table ids are unique only
+           per document. A citation outside the `<pdf>, Table N.M` form, a
+           document outside the corpus, or an XSD-only class stays INFO.
 
   SPEC-BASE the model class derives the most-derived base named by the spec
            table's Base row. An under-derived class (DefItem on ARObject where
@@ -94,6 +120,21 @@ eyeball these — see Rule 0024 / 0025 in rules.md):
            in that release's group; a release-only modeled member the base
            reader cannot read requires a parser override.
 
+  WRITE-ORDER
+           the writer emits the class's schema elements in its XSD group's
+           `xsd:sequence` order (Rule 0029), following same-class helper calls
+           to depth 2. No XSD group sequence, no write entry point, or fewer
+           than two emitted elements stays INFO — the order is then a 9b item.
+
+  PATTERN  a constrained literal class (docstring `xml.xsd.pattern`) declares a
+           `PATTERN` from the XSD facet (Rule 0028). Warns only: an inherited
+           pattern satisfies the rule, so the warning asks for a hand check.
+
+Status codes (the audit could not run — not checks):
+
+  PARSE    the source file does not parse.
+  FIND     the class is not defined in the resolved file.
+
 Exit code 0 when no FAIL, 1 otherwise. INFO/WARN never fail the run.
 """
 
@@ -107,7 +148,7 @@ import sys
 import xml.etree.ElementTree as ET
 from functools import lru_cache
 from pathlib import Path
-from typing import Callable, Dict, List, Optional, Sequence, Set, Tuple
+from typing import Callable, Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 MODELS_DIR = Path("src/armodel/models")
@@ -413,6 +454,18 @@ def check_spacing(rep: Report, lines: Sequence[str], start: int, end: int) -> No
         rep.fail("SPACING", "Rule 0008: `__init__` attribute blocks must be separated by a blank line; %d glued pair(s), first: %s" % (len(offenders), offenders[0]))
     else:
         rep.ok("SPACING", "`__init__` attribute blocks are blank-line separated")
+
+
+_TYPE_COMMENT_RE = re.compile(r"^\s*self\.[A-Za-z_]\w*\s*(?::\s*[^=#]+)?=\s*[^#]*#\s*type\s*:(?!\s*ignore\b)")
+
+
+def check_type_comments(rep: Report, lines: Sequence[str], start: int, end: int) -> None:
+    """Rule 0003: a member is a PEP 526 annotated assignment, never a trailing `# type:` comment."""
+    hits = ["line %d: %s" % (start + offset + 1, line.strip()) for offset, line in enumerate(lines[start:end]) if _TYPE_COMMENT_RE.search(line)]
+    if hits:
+        rep.fail("TYPE-COMMENT", "Rule 0003: trailing `# type:` comment on a member assignment — annotate the assignment instead; %d found, first: %s" % (len(hits), hits[0]))
+    else:
+        rep.ok("TYPE-COMMENT", "no trailing `# type:` comment on a member assignment")
 
 
 def _docstring_of(node: ast.ClassDef, name: str) -> Optional[str]:
@@ -1042,7 +1095,7 @@ def check_specline(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
     elif not re.search(r"^(R\d|R4)", line.split(",")[-1].strip()):
         rep.ok("SPECLINE", "`# Spec:` is in canonical single-corpus form")
     else:
-        rep.info("SPECLINE", "`# Spec:` — confirm the citation form against Rule 0002 for this class")
+        rep.info("SPECLINE", "`# Spec:` takes an unusual form — confirm the citation by hand against Rule 0002 for this class")
 
 
 def check_docs(rep: Report, node: ast.ClassDef, blk_lines: Sequence[str], enum: bool) -> None:
@@ -1808,31 +1861,38 @@ def _has_short_name(cls: str, base_map: Dict[str, List[str]]) -> bool:
 
 
 @lru_cache(maxsize=None)
-def _is_abstract_class_cached(cls: str, base_items: Tuple[Tuple[str, Tuple[str, ...]], ...]) -> bool:
-    """Abstract meta-classes are marked two ways in this codebase: `ABC` in the
-    base list, and a `if type(self) is <Cls>: raise TypeError` guard in `__init__`
-    (the guard is what actually blocks instantiation)."""
-    base_map = {k: list(v) for k, v in base_items}
-    if "ABC" in base_map.get(cls, ()):
-        return True
-    for p in MODELS_DIR.rglob("*.py"):
+def _guarded_abstract_classes() -> FrozenSet[str]:
+    """Every class that declares itself abstract through the `if type(self) is X:
+    raise TypeError` guard in `__init__`, gathered in one pass over the tree.
+
+    The lookup runs once per subclass of every aggregated member type, so a
+    per-class rescan of the tree is quadratic: 1,683 subclasses x 237 files for a
+    root-typed member."""
+    out: Set[str] = set()
+    for p in sorted(MODELS_DIR.rglob("*.py")):
+        text = read(p)
         try:
-            t = ast.parse(read(p))
+            tree = ast.parse(text)
         except SyntaxError:
             continue
-        for n in ast.walk(t):
-            if not isinstance(n, ast.ClassDef) or n.name != cls:
+        lines = text.splitlines()
+        for n in ast.walk(tree):
+            if not isinstance(n, ast.ClassDef):
                 continue
             for fn in n.body:
-                if not isinstance(fn, ast.FunctionDef) or fn.name != "__init__":
-                    continue
-                if "type(self) is %s" % cls in (ast.get_source_segment(read(p), fn) or ""):
-                    return True
-    return False
+                if isinstance(fn, ast.FunctionDef) and fn.name == "__init__":
+                    if "type(self) is %s" % n.name in "\n".join(lines[fn.lineno - 1 : fn.end_lineno]):
+                        out.add(n.name)
+    return frozenset(out)
 
 
 def _is_abstract_class(cls: str, base_map: Dict[str, List[str]]) -> bool:
-    return _is_abstract_class_cached(cls, tuple(sorted((k, tuple(v)) for k, v in base_map.items())))
+    """Abstract meta-classes are marked two ways in this codebase: `ABC` in the
+    base list, and a `if type(self) is <Cls>: raise TypeError` guard in `__init__`
+    (the guard is what actually blocks instantiation)."""
+    if "ABC" in base_map.get(cls, ()):
+        return True
+    return cls in _guarded_abstract_classes()
 
 
 @lru_cache(maxsize=None)
@@ -2241,6 +2301,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_spec_base(rep, cls, blk_lines, enum)
     check_docs(rep, node, blk_lines, enum)
     check_spacing(rep, lines, start, end)
+    check_type_comments(rep, lines, start, end)
     check_doc_tail(rep, node, lines, start, end)
     check_base(rep, cls, node, enum)
     check_write_order(rep, cls, enum)
@@ -2275,7 +2336,7 @@ def render(name: str, path: Path, rep: Report) -> str:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    ap = argparse.ArgumentParser(description="Mechanical pre-stamp audit for AUTOSAR model classes.")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("classes", nargs="*", help="class names to audit")
     ap.add_argument("--file", type=Path, help="restrict the source search to one file")
     ap.add_argument("--all", action="store_true", help="audit every class in the models tree")

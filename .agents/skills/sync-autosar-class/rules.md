@@ -17,7 +17,7 @@ Self-contained rule reference for syncing any AUTOSAR model class in py-armodel.
   `Note`, `Attribute`, `Base`, the `Table N.M` id, and the table name (from the markdown
   filename) — **is read from the markdown**; the **PDF is opened only for the page
   number** (`p.NN`), because the markdown carries no page numbers — look it up with the
-  page-number script `python .claude/skills/sync-autosar-class/pdf_page.py <ClassName>`
+  page-number script `python .agents/skills/sync-autosar-class/pdf_page.py <ClassName>`
   (`--pdf PATH` for a single PDF, `--table N.M` by table id, `--refresh` to rescan;
   Rule 0012.2.1). The script normalizes PDF ligatures (U+FB00–U+FB06) before matching
   captions; if it still reports no hit, run a direct pypdf caption scan before falling
@@ -29,6 +29,46 @@ number for traceability. The 9-step workflow in `SKILL.md` references these IDs.
 **Source of truth:** the AUTOSAR PDF spec table. When the XSD disagrees with the PDF,
 follow the PDF. AUTOSAR version **must** be set before parse or write:
 `AUTOSAR.getInstance().setARRelease('R23-11')`.
+
+---
+
+## Table of contents
+
+Every rule and sub-rule heading below, in file order. Sub-rule numbers are written
+as they appear in the headings (`1.1` and `16.1` are the short forms Rule 0001 and
+Rule 0016 use).
+
+- Rule 0001 — Spec Sync: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10, 1.11
+- Rule 0002 — Method Parity Checklist
+- Rule 0003 — Type Hints
+- Rule 0004 — Getter / Setter Behavior: Rule 0004.1
+- Rule 0005 — Formatting
+- Rule 0006 — Tests: 0006.1
+- Rule 0007 — Package Location & File Shape
+- Rule 0008 — Attribute Spacing
+- Rule 0009 — Method Signatures
+- Rule 0010 — Enums Inherit `AREnum`
+- Rule 0011 — Enum Specification Sync
+- Rule 0012 — Docstring & Comment Sync: 0012.1, 0012.2, 0012.2.5.3, 0012.3
+- Rule 0013 — Reader / Writer Source Style: 0013.1, 0013.2
+- Rule 0014 — Deviation Tracking
+- Rule 0015 — XSD vs PDF/markdown attribute authority
+- Rule 0016 — Class Closure & Spec Availability Discovery: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.7
+- Rule 0017 — Per-class session loop, commit & completion: 17.1, 17.2, 17.3, 17.4, 17.5
+- Rule 0018 — Step-level session todos: 18.1, 18.2, 18.3, 18.4
+- Rule 0019 — Cross-release legacy attribute merge
+- Rule 0020 — Variation point capability
+- Rule 0021 — `<<atpMixedString>>` stereotype
+- Rule 0022 — Member quota annotation gate
+- Rule 0023 — Legacy checklist format
+- Rule 0024 — The class checklist is one contiguous block above `__init__`
+- Rule 0025 — Reader/writer base-helper symmetry
+- Rule 0026 — The todo row is a claim; the source is the evidence
+- Rule 0027 — The emitted XML must satisfy the XSD
+- Rule 0028 — Constrained literal classes carry `PATTERN`
+- Rule 0029 — Writer XML emission order must follow the XSD group sequence
+- Rule 0030 — Version-deviation classes override the parser/writer: 30.1, 30.2, 30.3, 30.4
+- Rule 0031 — Enum values are XSD tokens
 
 ---
 
@@ -107,6 +147,8 @@ The class must reflect the AUTOSAR PDF specification for its attributes.
   renderings. "Deleted Constraints in R\<release\>" appendix rows are **not**
   attribute-removal signals (they drop *constraints*, not attributes). Integration
   fixtures are authoritative — if a fixture carries an element, keep round-tripping it.
+  An XSD-only attribute a fixture carries therefore **stays modeled**, recorded as an
+  accepted deviation (Rule 0015, fixture carve-out).
 - **Cross-table aggregation:** an attribute whose definition lives in another class's
   table (discoverable via that table's `Aggregated by` row) is a spec attribute of the
   aggregator like its own rows.
@@ -163,7 +205,7 @@ all agree; Rule 0001.3). Do not stop at the field default:
   def getRegularExpression(self) -> Optional[RegularExpression]:
       return self.regularExpression
 
-  def setRegularExpression(self, value: Optional[RegularExpression]):
+  def setRegularExpression(self, value: Optional[RegularExpression]) -> RegularExpression:
       if value is not None:
           self.regularExpression = value
       return self
@@ -378,8 +420,9 @@ all agree; Rule 0001.3). Do not stop at the field default:
   render or not.
 - **Group accessors per attribute, in spec row order** — one attribute's accessor pair(s)
   are contiguous, then the next attribute's. Grouping by method kind (all `create*` then
-  all `get*`) is a violation even when every method is present. The set-based check is
-  order-blind, so verify source order explicitly.
+  all `get*`) is a violation even when every method is present. `audit_class.py`'s `ROWS` check compares the
+  checklist rows with the methods in source order; a set comparison would be
+  order-blind.
 - Within one attribute, pair order depends on accessor kind: scalar `getXxx`/`setXxx` →
   **getter first** (`getName`/`setName`); list/aggregated `addXxx`/`getXxxs` or
   `createXxx`/`getXxxs` → **mutator first** (`createOperation`/`getOperations`). The
@@ -505,7 +548,7 @@ next sync/drift pass (Rule 0012.3), which adds it.
 - **PDF page check (mandatory before Step 7):** the `# Spec:` line carries `p.NN`
   whenever the class's caption exists in a bundled PDF — a markdown-line citation is
   valid **only** when the caption is genuinely absent. Run
-  `python .claude/skills/sync-autosar-class/pdf_page.py <ClassName>` (`--pdf` for a
+  `python .agents/skills/sync-autosar-class/pdf_page.py <ClassName>` (`--pdf` for a
   single PDF, `--refresh` to rescan). The script normalizes typographic ligatures
   (U+FB00–U+FB06) extracted by pypdf: legacy PDFs such as
   `R3.2.3/AUTOSAR_ECU_Configuration.pdf` render `ConfigurationVariant` as
@@ -698,21 +741,37 @@ then implement (Green)** — for the model (Step 2→3) and for the reader/write
   file has **no** wrapper tag and re-parsing yields `[]`, paired with `None`-valued
   optional attributes.
 
-**Verification (run in repo root; replace paths):**
+**Verification — the 9a battery (run in repo root; replace paths). Stop on any failure:**
 
 ```bash
 python -m pytest tests/test_armodel/models/M2/AUTOSARTemplates/<package>/test_<ClassName>.py -q
-# Step 5 reader/writer tests live in their own folders — run the files you touched:
-#   tests/test_armodel/parser/test_<feature>.py   and   tests/test_armodel/writer/test_writer_<feature>.py
 python -m pytest tests/test_armodel/parser/ tests/test_armodel/writer/ -q
-flake8 --exclude=.venv,build --select=E9,F63,F7,F82 \
-  src/armodel/models/M2/AUTOSARTemplates/<package>/<ClassName>.py
-ruff check \
-  src/armodel/models/M2/AUTOSARTemplates/<package>/<ClassName>.py
-npm run ruff-check && npm run black-check
+uv run pytest tests/test_armodel/models/test_member_annotations.py -q
+python .agents/skills/sync-autosar-class/audit_class.py <ClassName>
+npm run lint
+npm run black-check
+python -m pytest tests/integration_tests/ -q
 ```
 
-Set-based checklist vs. methods check (adapt paths + `CLASS_NAME`). The checklist==methods and coverage asserts run in 9a; the marker-existence assert below runs **after 9b** has written the marker (during 9a the marker is legitimately absent):
+- Line 2 runs the Step 5 reader/writer tests — they live in their own folders
+  (`tests/test_armodel/parser/test_<feature>.py`,
+  `tests/test_armodel/writer/test_writer_<feature>.py`); the battery runs the two folders whole (they are fast), and a batch 9b scopes this line to the files that name the batch's classes (Rule 0026).
+- Line 3 is the Rule 0022 member-annotation gate.
+- Line 4 is the mechanical checklist audit. `BLOCK`/`ROWS` must be clean and every
+  other verdict is read through the Rule 0006.1 table, which names the step a `FAIL`
+  sends you back to.
+- `npm run lint` is the flake8 syntax pass + `ruff check src tests scripts` + `npm run
+  ty` (`uv run ty check src/armodel` — about a second). **The type checker is part of
+  the battery**: `ty check src/armodel` must stay green on new code, so "CI runs it
+  anyway" is not a reason to leave it out. A red `ty` is a 9a failure.
+- Line 7 is the lossless integration round-trip.
+- Between the *0022* gate (line 3) and the audit (line 4), run the **coverage snippet
+  below** — it is part of this battery; SKILL.md Step 9 lists it there.
+
+Test coverage (adapt paths + `CLASS_NAME`). Checklist == methods is the audit's
+`BLOCK`/`ROWS`; this snippet keeps the two asserts the audit does not have — every
+method named in the mirrored test file (runs in 9a), and marker existence (runs
+**after** 9b has written the marker — during 9a the marker is legitimately absent):
 
 ```python
 import re, ast
@@ -720,133 +779,111 @@ CLASS_NAME = "ClassName"
 SRC = "src/armodel/models/M2/AUTOSARTemplates/<package>/<ClassName>.py"
 TEST_SRC = "tests/test_armodel/models/M2/AUTOSARTemplates/<package>/test_<ClassName>.py"
 src = open(SRC, encoding="utf-8").read(); test_src = open(TEST_SRC, encoding="utf-8").read()
-tree = ast.parse(src)
-cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == CLASS_NAME)
-lines = src.splitlines()
-checklist = set()
-for i in range(cls.lineno - 1, cls.end_lineno):
-    checklist.update(re.findall(r"# \[.\] (\S+)", lines[i]))
+cls = next(n for n in ast.parse(src).body if isinstance(n, ast.ClassDef) and n.name == CLASS_NAME)
 methods = {n.name for n in cls.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
-assert checklist == methods, f"checklist mismatch: {checklist ^ methods}"
 untested = [m for m in methods if m != "__init__" and m not in test_src]
 assert not untested, f"methods without test coverage: {untested}"
-# Marker check — run AFTER Step 9b (the marker is written there on user-confirmation;
-# during 9a it is legitimately absent).
-if "# Spec:" in src and "not yet implemented" not in src and "carried as a" not in src:
+nine_b_done = False  # 9a leaves this False; after 9b writes the marker, set True and re-run
+if nine_b_done and "# Spec:" in src and "not yet implemented" not in src and "carried as a" not in src:
     assert re.search(r"# Spec verified: (R\d\d-\d\d|R4\.3\.1)|# XSD verified: \S+\.xsd", src), "missing # Spec verified / # XSD verified (with XSD filename) marker"
 ```
 
 ### 0006.1 Post-sync rule-compliance confirmation (gate)
 
-Step 9 has two phases. **9a** is the automated verification above (pytest, flake8,
-ruff, black-check, the set-based checklist-vs-methods script, and the lossless
-integration round-trip) — stop on any failure. **9b** is a human confirmation gate
-that runs **after** 9a passes and **before** the class is stamped
-`# Spec verified: <RELEASE>` or the next queue item starts.
+Step 9 has two phases. **9a** is the automated battery in Rule 0006 — stop on any
+failure. **9b** is a human confirmation gate that runs **after** 9a passes and
+**before** the class is stamped `# Spec verified: <RELEASE>` or the next queue item starts (a confirmation the user defers is the Rule 0017.2 exception: the row waits for the batch ask, not for this gate).
 
-Automated checks are blind to most spec-sync rules — a fully-`[x]` checklist,
-passing tests, and a clean round-trip do **not** certify a class (Rule 0012.1). 9b
-is the **complete pre-stamp sign-off**: present, for the just-synced class, a
-rule-compliance checklist covering every automation-blind item below, and get the
-end user's explicit confirmation. When every item passes, the `# Spec verified:
-<RELEASE>` stamp is warranted.
+A clean 9a proves what the audit and the tests can see. It does not prove the class
+matches its spec table: a fully-`[x]` checklist, passing tests, and a clean round-trip
+do **not** certify a class (Rule 0012.1). 9b is the **complete pre-stamp sign-off** for
+everything else, and the user's explicit confirmation is required before the marker is
+written.
 
-- **Rule 0001.1 (element kind & membership)** — spec table is `Class` (not
-  `Enumeration`); every spec `Attribute` row has a field + accessor pair.
-- **Rule 0001.2 (base & inheritance)** — Python base is the most-derived model class
-  in the spec `Base` chain; `__init__` signature matches (`ARObject`→`(self)`,
-  `Referrable`/`Identifiable`→`(self, parent, short_name)`).
-- **Rule 0001.3 (no fabrication / flattening / type drift)** — no N:1 collapse,
-  shadowing rename, whole-class stub, or flattened inherited members; field +
-  parser + writer types match the PDF (no looser types, e.g. `ARNumerical` where the
-  PDF says `PositiveInteger`, or `ARLiteral` where the PDF says an enum); no untyped
-  accessors.
-- **Rule 0001.5 (naming & Kind suffix)** — field base name verbatim from the spec
-  `Attribute` column; Kind suffix appended correctly (`ref`→`Ref`/`Refs`,
-  `tref`→`TRef`, `iref`→`IRef`/`IRefs`); a singular spec-`*` name still maps to a
-  plural Python list + plural accessors. No casing/pluralization bugs (e.g.
-  `TxNmPduRefs` → `txNmPduRefs`).
-- **Rule 0001.6 (create vs set/add shape)** — `createXxx(short_name)` for every child
-  whose model MRO reaches `Referrable` (`issubclass(Child, Referrable)`, including
-  `Identifiable`/`MultilanguageReferrable`); `setXxx` (`0..1`) / `addXxx` (`*`) only
-  for children with no short name; one `createXxx<Subtype>` per concrete subtype for
-  an abstract child. The `CREATE` audit warning flags the wrong shape.
-- **Rule 0001.7 (reader & writer coverage)** — every kept attribute has **both** a
-  reader element and a writer element (grep each aggregator; a shared helper's
-  existence is not evidence a given aggregator calls it). The names also form the
-  matched pairs of **Rule 0013.2** at every layer — a cross pair (`setX1` ↔ `getX2`)
-  fails this check.
-- **Rule 0001.11 (member order)** — fields, accessor groups, and checklist rows are in
-  displayed PDF row order.
-- **Rule 0012 (docstrings & comments)** — checked **one by one for every member**
-  (walk the Rule 0012.2 per-attribute loop): the class docstring, then for **each**
-  attribute its inline `__init__` comment, its getter docstring, **and** its setter
-  docstring — each diffed individually against its spec `Note` **verbatim from the
-  markdown** (verify by **diff**, not status; no spot-checks); only the `p.NN` page
-  comes from the PDF. Every docstring in the file was **written fresh in this pass
-  after the 0012.2.3 wipe** — no pre-wipe docstring or member comment survives on a
-  removed/renamed/overlooked member.
-- **Rule 0003 (member declaration form)** — every `__init__` member is a **PEP 526
-  annotated assignment** (`self.foo: Optional[T] = None` / `self.foo: List[T] = []`)
-  placed directly under its spec-`Note` comment, matching the getter return type —
-  **no** trailing `# type:` comments on bare assignments. Grep for `# type:` during
-  9b; no automation flags it.
-- **Rule 0008 (attribute spacing)** — each `__init__` attribute's comment+assignment
-  block is separated from the next by exactly one blank line (no glued-together
-  fields, no consecutive blank lines). Black leaves contiguous blocks untouched and
-  ruff's `E303` only caps the *maximum* blank lines, never a *minimum* — a class can
-  pass every 9a check with its fields glued together. Verify by eye or a small AST
-  audit during 9b; no automation flags it.
-- **Rule 0001.4 (attribute `Note` docstrings are verbatim, not paraphrased)** — for
-  **every** spec `Attribute` row (and the class-level `Note`), the text in the
-  inline `__init__` comment, the getter docstring, and the setter docstring must be
-  the spec `Note` copied **verbatim** — character-for-character, including the spec's
-  own spelling/grammar quirks (e.g. "an numerical value", "Ecuc DefintionElements").
-  A paraphrase such as "Gets the X" / "Sets the X" prefixed to the Note, or a
-  truncated summary ("Global reference to find an element…") that drops the spec's
-  full sentence, is a **Rule 0001.4 violation** even when the field, getter,
-  setter, reader, and writer are all otherwise correct. The automation (tests /
-  black / ruff / the set-based script) is blind to this — catch it by diffing each
-  member docstring against its spec `Note` during the 9b gate (and during Step 4's
-  wipe-and-rewrite). This applies to **every** class in the sync queue, including
-  member types that are not yet stamped: their docstrings must still be verbatim
-  before the consuming class is stamped.
-- **Rule 0007 (package location & file shape)** — the class lives in the module matching
-  its spec `Package` row tail; the file shape is correct (leaf package → `Pkg.py`,
-  non-leaf → `__init__.py`); no class-named submodule (`ClassName.py` anti-pattern); no
-  `X.py` + `X/` shadowing pair; consumers (parser, writer, tests) import it from the
-  defining package via explicit imports (no new `import *`); `armodel.<ClassName>`
-  resolves at runtime (top-level export chain intact); the class was not added to
-  `INTENTIONALLY_UNEXPORTED_MODULES` or `KNOWN_NAME_COLLISION_CLASSES`. `audit_class.py
-  LOCATION` checks the module against the spec `Package` row mechanically (directory
-  mismatch FAILs; file-shape/tail naming warns) — at 9b confirm by eye only what the check
-  warns about, plus the runtime import. (ReferenceBase, 2026-08: stamped-then-caught — the
-  user had to request this check manually, so it is now an explicit gate item; 2026-12:
-  LifeCycleState repeated the failure and the `LOCATION` audit check closed the gap.)
-- **Rule 0014 (deviations resolved)** — every `naming`/`type`/`missing` deviation row
-  is fixed and **removed**; only accepted deviations remain (`atpDerived`,
-  `deprecated (atp.Status=removed)`, `added convenience property`,
-  user-confirmed `legacy (<OLDER> Table N.M, pp.X-Y); removed in <TARGET>` per Rule 0019).
-- **Stamp decision (Rule 0012.1)** — `# Spec verified: <RELEASE>` is placed **iff**
-  no non-`atpDerived`/non-convenience deviation or Rule 0001.10 placeholder remains;
-  otherwise the `# Spec:` line stays without the stamp.
-- **Release provenance (Rule 0002 / 0016.3)** — the checklist carries the per-row
-  `release` column, and its values plus the `<RELEASE>` in the marker record the corpus
-  the spec text was actually read from (`R23-11`, or `R4.3.1` for a fallback class) —
-  never stamp `R23-11` on a class synced from the R4.3.1 corpus, or vice versa.
+**The table is the single map from rule to audit check to the step a failure sends you
+back to.** A row with an audit check is proven by that check's `ok` line in the
+session's own audit output — SKILL.md's Step 9 list does not repeat it, and a reviewer
+does not re-check it by eye. A row without an audit check is a 9b item: SKILL.md lists
+exactly these rows, and the ask reports each one with what was compared.
+
+| # | 9b check | Rule | Audit | Redo step |
+|---|---|---|---|---|
+| 1 | Spec table is headed `Class` (not `Enumeration`); every spec `Attribute` row has a field + accessor pair | 0001.1 | — | 1, 3 |
+| 2 | Python base is the most-derived modeled class of the spec `Base` chain; `__init__` signature matches (`ARObject`→`(self)`, `Referrable`/`Identifiable`→`(self, parent, short_name)`) | 0001.2 | SPEC-BASE | 3 |
+| 3 | No N:1 collapse, shadowing rename, whole-class stub, or flattened inherited members; field, parser and writer types are exactly the PDF's (no `ARNumerical` where the PDF says `PositiveInteger`, no `ARLiteral` where it says an enum); no untyped accessors | 0001.3 | — | 1, 3 |
+| 4 | Field base name verbatim from the `Attribute` column with the Kind suffix (`ref`→`Ref`/`Refs`, `tref`→`TRef`, `iref`→`IRef`/`IRefs`); a singular spec-`*` name still maps to a plural list + plural accessors | 0001.5 | NAME, TREF | 1, 3 |
+| 5 | `createXxx(short_name)` for every child whose model MRO reaches `Referrable` | 0001.6 | CREATE | 3 |
+| 6 | `setXxx` (`0..1`) / `addXxx` (`*`) only for children with no short name; one `createXxx<Subtype>` per concrete subtype of an abstract child | 0001.6 | — | 3 |
+| 7 | Every kept attribute has **both** a reader element and a writer element, and the names form matched pairs at every layer (0013.2) — a cross pair (`setX1` ↔ `getX2`) fails | 0001.7 | — | 5, 6 |
+| 8 | The reader and the writer entry points reach the helper of every aggregated class | 0001.7 | MEMBER | 5, 6 |
+| 9 | Fields, accessor groups and checklist rows follow the displayed PDF row order | 0001.11 | — | 1, 3, 7 |
+| 10 | Class docstring, then every member's inline comment, getter docstring and setter docstring — each diffed individually against its spec `Note` **verbatim from the markdown** (walk the 0012.2 loop; diff, no spot-checks); every docstring was written fresh in this pass after the 0012.2.3 wipe | 0012.2 | — | 4 |
+| 11 | `__init__` carries no docstring | 0012.2 | DOC | 4 |
+| 12 | A `Tags:`/`Stereotypes:` tail on a member comment reaches the accessor docstrings | 0012.2.5.3 | DOCTAIL | 4 |
+| 13 | A blank line separates every pair of `__init__` attribute blocks | 0008 | SPACING | 3 |
+| 14 | A blank line separates `super().__init__()` from the first attribute block; no consecutive blank lines | 0008 | — | 3 |
+| 15 | Every `__init__` member is an annotated assignment with no trailing `# type:` comment (the Rule 0022 gate test covers the annotation) | 0003 | TYPE-COMMENT | 3 |
+| 16 | Member quota shape matches the table's multiplicity column (`0..1`/`1` → `Optional[T]`, `0..*` → `List[T]`) and the annotation equals the getter return type — the gate test verifies form only | 0022 | — | 3 |
+| 17 | The defining module matches the cited table's `Package` row | 0007 | LOCATION | 1 |
+| 18 | What `LOCATION` hands off (file shape, tail naming, an `X.py` + `X/` shadowing pair), the runtime import chain (explicit imports, `armodel.<ClassName>` resolves), and membership in neither `INTENTIONALLY_UNEXPORTED_MODULES` nor `KNOWN_NAME_COLLISION_CLASSES` | 0007 | — | 1, 3 |
+| 19 | The `# Spec:` line is in Rule 0002 form (single corpus, R4.3.1 fallback, or a dual-line Rule 0019 combine) | 0002, 0019 | SPECLINE | 7 |
+| 20 | The cited table id exists in the cited document and is captioned for this class | 0002 | CITATION | 1, 7 |
+| 21 | The checklist is one contiguous block above `__init__` | 0024 | BLOCK | 7 |
+| 22 | Block rows equal the class's methods in source order; a legacy 4- or 5-column block is a full re-sync (0023) | 0002, 0023 | ROWS | 1 (legacy block), else 7 |
+| 23 | Exactly one marker, present iff every row is `[x]`, immediately after the last `# Spec:` line | 0012.1 | STAMP | 8 |
+| 24 | Reader and writer entry points call a base helper (`readARObject`/`writeARObject`, `readReferrable`/`writeReferrable`, `readIdentifiable`/`writeIdentifiable`) — once, never zero times | 0025, 0013.1 | BASE | 5, 6 |
+| 25 | The writer emits schema elements in the XSD group's `xsd:sequence` order | 0029 | WRITE-ORDER | 6 |
+| 26 | A class whose XSD group differs between R4.3.1 and R23-11 has the matching release parser/writer override | 0030 | VERSION | 6 |
+| 27 | A constrained literal class declares `PATTERN` from the XSD facet (numerical subclasses exempt) | 0028 | PATTERN | 3 |
+| 28 | Every `naming`/`type`/`missing` deviation row is fixed and **removed**; only accepted deviations remain (`atpDerived`, `deprecated (atp.Status=removed)`, `added convenience property`, a Rule 0015 fixture carve-out, a user-confirmed Rule 0019 `legacy (…)` row) | 0014 | — | 8 |
+| 29 | `# Spec verified: <RELEASE>` is placed iff no to-fix deviation or Rule 0001.10 placeholder remains | 0012.1 | — | 8 |
+| 30 | The per-row `release` column and the marker's `<RELEASE>` record the corpus the text was actually read from (`R23-11`, or `R4.3.1` for a fallback class) — never one stamped for the other | 0002, 0016.3 | — | 1, 7 |
+| 31 | A Rule 0019 legacy merge is confirmed explicitly by the user — combine case only | 0019 | — | 8 |
+
+**Reading the table:**
+
+- A `FAIL` sends you to the "Redo step" column; fix and re-run 9a. A batch session
+  routes every failing row the same way (Rule 0026).
+- An audit `WARN` line is never noise, whatever check emits it: fix it, or answer
+  it at 9b. An audit `INFO` line is one of two kinds, and the wording tells them
+  apart: a **hand-off** carries `by hand` or `9b eye check` (`… confirm the module
+  by hand (Rule 0007)`, `… base verified by 9b eye check`) and is a 9b item for its
+  row — answer it in the ask with your finding; a **state note** (`no marker,
+  checklist incomplete — correct for an unsynced class`, `tail kept verbatim …
+  nothing to fix`, `enum — no version-specific parser/writer override required`)
+  needs nothing. `tests/test_scripts/test_sync_skill_docs.py` holds the audit to
+  this: every `INFO` line it emits is a hand-off or a listed state note. A `PASS`
+  verdict with an unanswered hand-off is not a clean 9a.
+- **Docstrings are diffed, not read (Rule 0012.2).** The text in the inline
+  `__init__` comment, the getter docstring, and the setter docstring must be the spec
+  `Note` copied **verbatim** — character for character, including the spec's own
+  spelling and grammar quirks (e.g. "an numerical value", "Ecuc DefintionElements"). A
+  paraphrase such as "Gets the X" prefixed to the Note, or a truncated summary
+  ("Global reference to find an element…") that drops the spec's full sentence, is a
+  Rule 0012.2 violation even when field, getter, setter, reader and writer are all
+  correct. `DOCTAIL` sees a dropped tail; no audit check sees a paraphrase — that is
+  why this row is diffed at 9b and during Step 4's wipe-and-rewrite. It applies to
+  **every** class in the queue, including member types that are not yet stamped.
+- **Package location (Rule 0007)** has failed twice after a stamp (ReferenceBase,
+  2026-08 — the user had to request the check; LifeCycleState, 2026-12 — hosted in
+  another package's module while Steps 1–8 and the full battery passed), which is why
+  `LOCATION` FAILs a directory mismatch and its hand-off lines are a gate item.
 
 The `# Spec verified:` marker is the **output** of 9b — written only after the user
-confirms every item above. A marker that already exists in the file (from a prior
-sync) is **not** evidence that 9b ran for *this* pass: on any re-sync or drift pass
-(Rule 0012.3), re-run the full 9b checklist before re-stamping. Never treat a
-pre-existing stamp as a substitute for 9b.
+confirms every audit-less row and every hand-off is answered. A marker that already
+exists in the file (from a prior sync) is **not** evidence that 9b ran for *this*
+pass: on any re-sync or drift pass (Rule 0012.3), re-run the full 9b checklist before
+re-stamping. Never treat a pre-existing stamp as a substitute for 9b.
 
 Do **not** stamp the class or advance to the next queue item until the user
-confirms every item. If any item failed, fix it and re-present 9b. This gate is the
-post-sync analogue of the Phase 0 membership gate (Rule 0016.2): both exist because
-the agent must not silently certify work the automation cannot check. After 9b
-passes, finish the class per **Rule 0017.2** (commit to the feature branch, flip
-the todo row to `[x]` with the commit hash, stop the session).
+confirms every item — unless the user defers the confirmation, which leaves the
+class in the deferred-9b state (Rule 0017.2): the row then waits for the batch ask
+(Rule 0026) and the queue is not blocked. If any item failed, fix it and re-present 9b. This gate is the
+post-sync analogue of the Phase 0 membership gate (Rule 0016.2): both exist because the
+agent must not silently certify work the automation cannot check. After 9b passes,
+finish the class per **Rule 0017.2** (commit to the feature branch, flip the todo row
+to `[x]` with the commit hash, stop the session); when the user defers the
+confirmation, leave the class in the deferred-9b state (**Rule 0017.2**).
 
 ---
 
@@ -919,10 +956,12 @@ subpackages:
 Each member is separated by exactly one blank line.
 
 - Every `__init__` attribute has a blank line before/after its comment + assignment block.
-  **Manual-only** — Black leaves contiguous `# comment / self.field = …` blocks
-  untouched; ruff's `E303` caps the *maximum* blank lines but enforces no *minimum*, so a
-  class can pass `black-check`, `npm run ruff-check`, `flake8`, the set-based checklist,
-  and all tests while its fields are glued together. Verify by eye or a small AST audit.
+  **Mechanical for pairs of attribute blocks:** `audit_class.py`'s `SPACING` check FAILs
+  glued-together blocks, which Black leaves untouched and ruff's `E303` does not flag
+  (it caps the *maximum* blank lines, never a minimum). **Still a 9b item:** the blank
+  line between `super().__init__()` and the first attribute block — `SPACING` compares
+  attribute blocks with each other only.
+
 - Every enum literal block separated by one blank line. Every method preceded/followed by
   a blank line (except the first after `__init__`). No consecutive blank lines.
 
@@ -1028,7 +1067,9 @@ is one ordered procedure per class (Rule 0006's mechanical check only confirms t
   clean round-trip do **not** by themselves certify a class. **No marker ⇒ sync from
   the beginning** — run the full 9-step workflow (SKILL.md), trusting no pre-existing
   field/checklist/docstring (Rule 0001.3 shape-3 detector; Rule 0002 field-to-spec
-  cross-check is the gate, both directions). The only marker-less classes that are
+  cross-check is the gate, both directions) — unless the todo row records checked
+  steps: then resume at its first open step (Rule 0017.1); the entry audit runs first
+  in both cases. The only marker-less classes that are
   *not* "unreviewed" are XSD-only classes with no own spec table (the Rule 0002 /
   0012.1 exception below) — confirm the exception before a from-scratch pass.
 - **The marker certifies all spec info, including member types** — do not claim it while a
@@ -1057,7 +1098,7 @@ is one ordered procedure per class (Rule 0006's mechanical check only confirms t
    `Spec verified` class. Otherwise continue.
 1. Locate the spec table in the **markdown** (`grep "Table N.M: <ClassName>" autosar/R23-11/markdown/AUTOSAR_*_TPS_*.md`) — its `Note`/`Attribute`/`Base` text and the `Table N.M` id are
    the extraction source; then read **only the page number** for the `p.NN` citation with the
-   page-number script: `python .claude/skills/sync-autosar-class/pdf_page.py <ClassName>`
+   page-number script: `python .agents/skills/sync-autosar-class/pdf_page.py <ClassName>`
    (prints one line per match: `<release>/<pdf> | Table N.M: <ClassName> | p.<page>`; scan every
    `autosar/R*/pdf/*.pdf` by default, or pass `--pdf <path>` to search one PDF and `--table <N.M>`
    to search by table id; the per-PDF index is cached in `.pdf_table_cache.json` at the repo root,
@@ -1093,14 +1134,60 @@ is one ordered procedure per class (Rule 0006's mechanical check only confirms t
       — never summarize or rephrase into "Gets the value of X"; for an `iref`, name the
       concrete `<name>InstanceRef` class.
    4. Setter docstring: the spec `Note` **copied verbatim from the markdown** (same
-      wording as the getter) + constraint; the chainable-return and (if guarded)
-      None-no-op lines are **added code-behavior notes, not Note content** — append them
-      without altering the Note text: *"A None value is a no-op and does not overwrite an
-      existing `<attr>`."*
+      wording as the getter) + constraint; the (if guarded) None-no-op line is **an added code-behavior note, not Note content** — append it without altering the Note text: *"A None value is a no-op and does not overwrite an
+      existing `<attr>`."* Setters carry only the Note (and tail) plus this line — no "Returns self" prose
+      (`return self` in the code is self-evident; exactly one setter in the tree carries
+      such a line).
    5. Cross-check comment/getter/setter for consistency.
+   Items 1–5 are cited as 0012.2.5.1–0012.2.5.5. The number 0012.2.5.3 also names the
+   tails rule (next section): here it is the getter-docstring item; a text about a
+   `Tags:`/`Stereotypes:` tail always means the tails rule.
+
 6. Verify by **diff**, not status — no mechanical check proves wording matches the spec;
    re-open the markdown `Note` (and the XSD doc) and diff against the comment and both
    docstrings. Re-open the PDF only if the page number is in doubt.
+
+#### 0012.2.5.3 — `Tags:`/`Stereotypes:` tails are kept verbatim *(settled 2026-10-05 after the Group15 review; supersedes the earlier "drop the tail" reading)*
+
+The spec `Note` is copied **verbatim, including any `Stereotypes:` / `Tags:` tail** — at
+every level: the class docstring, the `__init__` member comment, the getter/setter
+docstrings, and the `AREnum` literal comment. The tail is not a rendering artefact to be
+cleaned up; it carries real metadata (`atpSplitable`, `atp.Splitkey`,
+`atp.recommendedPackage`, `atp.Status`, `xml.sequenceOffset`, `vh.latestBindingTime`,
+`atp.EnumerationLiteralIndex`) that the markdown renders as part of the same cell.
+
+*This section is the tails rule.* The same number also labels item 3 of the step-5 loop
+above (the getter docstring); wherever a text cites 0012.2.5.3 for a `Tags:` /
+`Stereotypes:` tail — `DOCTAIL`, Rule 0019, SKILL.md — it means this section.
+
+**Why this is stated and why it reverses the earlier wording.** Rule 0012.2.5.2 used to
+carry an inline "(drop `Stereotypes:`/`Tags:` tail)" parenthetical, and 0012.2.5.3 (added
+2026-10-05 during the Group16 closeout) generalised that into "strip from class / member /
+accessor docstrings". Counting the repo settled it the other way:
+
+| Location | Stamped sites that KEEP the tail |
+|---|---|
+| class docstrings | 107 |
+| method docstrings | 968 |
+| `__init__` member comments | 543 |
+| enum literal comments | 160 |
+
+Those are **stamped** classes — i.e. classes that already passed a 9b gate, including
+explicit user confirmations as recent as 2026-09-26/27 (`NumericalValueSpecification.getValue`
+keeps `Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime.`;
+`CryptoKeySlot` keeps `Tags: atp.Status=candidate`). Stripping the tail makes a class
+diverge from ~1000 siblings for no functional gain, and it is not something a reviewer can
+judge consistently — which is exactly how Group16's three drops (`TcpOptionFilterSet`,
+`TpPort`, `NetworkEndpoint`) ended up inconsistent with their own neighbours.
+
+**Practical consequences:**
+
+- Do **not** "clean up" a tail during a wipe-and-rewrite (0012.2.3). Copy the `Note` cell
+  as it renders, tail included. The one thing the wipe removes is *stale* wording from a
+  previous release.
+- `audit_class.py DOC` reports a tail as `INFO`, not `FAIL` — there is nothing to fix.
+- If a tail genuinely looks wrong (a stale release token inside the tag, say), that is a
+  spec-drift question for the owning table, not a formatting cleanup.
 
 ### 0012.3 Drift on upgrade
 
@@ -1157,7 +1244,9 @@ entries surface in `getObjects`/`getDuplicateUUIDs`. Fix = remove the explicit
 
 The writer keeps the same leveling (`writeImplementationProps` calls `writeReferrable` at
 its own level) — the reader and writer must stay symmetric. A shared base reader helper's
-existence is not evidence a given subclass calls it; grep each subclass:
+existence is not evidence a given subclass calls it; audit each subclass
+(`audit_class.py <Subclass>` — its `BASE` check verifies the call mechanically,
+Rule 0025) or grep each subclass:
 
 ```bash
 grep -nE '(readReferrable|readImplementationProps|readIdentifiable)\([^)]*\)' src/armodel/parser/arxml_parser.py
@@ -1212,7 +1301,8 @@ fixed by renaming to the common name, never by documenting the mismatch:
 ## Rule 0014 — Deviation Tracking *(conventions from the project deviation tracker)*
 
 Intentional spec/code deviations are recorded per class in the project's deviation
-tracker. Each class entry has a header and a deviation table:
+tracker, `docs/examples/method_deviation_by_class.md`. Each class entry has a header
+and a deviation table:
 
 ```
 ## `ClassName`
@@ -1265,7 +1355,18 @@ rendering gap" guidance in Rule 0001.3.
   `Attribute` column and from the clean markdown table**, it is **not** modeled as a
   field/accessor pair. Do not add it "because the XSD has it." If it was already added,
   **remove** the field(s) and revert the parser reader, writer, and reader/writer/unit
-  tests accordingly — the model must match the PDF/markdown exactly.
+  tests accordingly — the model must match the PDF/markdown exactly — **unless an
+  integration fixture carries the element** (next bullet).
+- **Fixture carve-out — a carried element stays.** Fixtures are never edited and the
+  round-trip over them must stay lossless (Rule 0001.3, Rule 0013.1), so when a file
+  under `tests/integration_tests/` carries the element, the attribute **stays modeled**
+  exactly as it is: field, accessors, reader and writer support, and tests are kept.
+  Record it as an accepted deviation with the reason code
+  `present in XSD, absent from PDF table rendering; kept — carried by integration fixture <fixture file>`
+  (Rule 0014); it does not block the stamp. Remove the attribute only if the user
+  agrees to change the fixture — never to make a removal pass. An attribute that is
+  also documented in an older verified corpus is the Rule 0019 combine case instead.
+
 - Treat an XSD-only attribute as an upstream XSD artifact, **not** a rendering gap to
   preserve. The Stale-XSD caveat in Rule 0001.3 (an XSD-only attribute absent from all
   verified-release PDF renderings behaves like `atp.Status="removed"`) reaches the same
@@ -1346,7 +1447,7 @@ For each class K in the closure:
    `FO_TPS`).
 2. Found → record `source = markdown`, capture `Table N.M` id, table name, `Note`,
    `Attribute` rows, `Base` column.
-3. Not found in R23-11 markdown → search the PDFs with the page-number script (`python .claude/skills/sync-autosar-class/pdf_page.py <ClassName>` — it scans `autosar/R23-11/pdf/AUTOSAR_*_TPS_*.pdf`)
+3. Not found in R23-11 markdown → search the PDFs with the page-number script (`python .agents/skills/sync-autosar-class/pdf_page.py <ClassName>` — it scans `autosar/R23-11/pdf/AUTOSAR_*_TPS_*.pdf`)
    for K's table.
 4. Found in PDF only → record `source = pdf` and re-extract via the same markdown
    convention; if the PDF is the only carrier, mark `source = pdf-only`.
@@ -1417,7 +1518,10 @@ dependency order wins.
 
 Skip classes that already carry `# Spec verified: <RELEASE>` **unless** the spec
 changed (Rule 0012.3 drift) or the class is being extended — those re-enter the
-queue at Step 1.
+queue at Step 1. The skip is the Rule 0017.1 short-circuit, so it is conditional:
+run `audit_class.py <Class>` on each and skip only on a PASS. A FAIL, a legacy
+4- or 5-column checklist (Rule 0023), or a marker for another corpus queues the
+class at Step 1 like an unstamped one.
 
 An un-stamped member type is **not** skipped — it is queued. A member type that
 **exists but is a stub** (no `# Spec verified:` marker, or its fields/literals don't
@@ -1444,10 +1548,10 @@ File format:
 # Sync todo: <InputClassName>
 
 Input class: <InputClassName> · Generated: <YYYY-MM-DD> · Queue order = row order
-(resume = first class row still `[ ]`; all class rows `[x]` = sync finished)
+(resume = first class row still `[ ]` and not deferred to a batch 9b; all class rows `[x]` = sync finished)
 
 ## Queue (dependency-first)
-- [ ] ParentK (base · R23-11 markdown · Table A.B)
+- [ ] `ParentK` (base · R23-11 markdown · Table A.B)
   - [ ] Step 1 — Sync members & description from spec
   - [ ] Step 2 — Write model class unit test (Red)
   - [ ] Step 3 — Implement model class (Green)
@@ -1457,10 +1561,10 @@ Input class: <InputClassName> · Generated: <YYYY-MM-DD> · Queue order = row or
   - [ ] Step 7 — Update checklist comment
   - [ ] Step 8 — Deviations
   - [ ] Step 9 — Verify (9a) + confirm (9b)
-- [x] ParentJ (base · markdown · Table C.D · commit abc1234)
-- [ ] MemberK (member · xsd-derived · XSD-only → `# XSD verified:` once synced (16.4))
-- [ ] LegacyK (member · R4.3.1 markdown · Table 6.200 → marker `R4.3.1` (16.3 fallback))
-- [ ] C (input · R23-11 markdown · Table X.Y)
+- [x] `ParentJ` (base · markdown · Table C.D · commit abc1234)
+- [ ] `MemberK` (member · xsd-derived · XSD-only → `# XSD verified:` once synced (16.4))
+- [ ] `LegacyK` (member · R4.3.1 markdown · Table 6.200 → marker `R4.3.1` (16.3 fallback))
+- [ ] `C` (input · R23-11 markdown · Table X.Y)
 
 ## Not queued (16.4 decisions)
 - MemberK2 — Skip per user; deviation row recorded (Rule 0014).
@@ -1474,6 +1578,10 @@ Input class: <InputClassName> · Generated: <YYYY-MM-DD> · Queue order = row or
   `# XSD verified: <xsd-file>` — 16.4), `R4.3.1 markdown` (16.3 fallback —
   no R23-11 table; marker and per-row release = `R4.3.1`), `drift <RELEASE>` (re-opened
   row), and the commit hash once finished.
+- The class name in a row is **backticked** (`- [ ] `ParentK` (…)`).
+  `scripts/regen_sync_todo.py` recognises only that shape: a row written
+  without the backticks is invisible to `SyncTodoIndex.md` and
+  `sync-report.md`, and their `--check` then passes vacuously.
 - **Every queued class row carries a 9-step sub-checklist** — the exact step
   names from Rule 18.1, all `[ ]`, **written when the file is first created in
   Phase 0**, before any class is synced. The steps are part of the file from the
@@ -1486,6 +1594,23 @@ Input class: <InputClassName> · Generated: <YYYY-MM-DD> · Queue order = row or
   the parenthetical) and **only when all 9 of its step checkboxes are `[x]`**.
   Classes resolved **Skip** in 16.4 never get a queue row —
   they are listed under "Not queued" so the decision survives session death.
+- **A class deferred to the batch 9b (Rule 0017.2) stays `[ ]`** with Steps 1–8 `[x]`
+  and an unchecked Step 9 line that carries the evidence and the `sync commit`:
+
+  ```markdown
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed <date> (<battery evidence>); 9b deferred to batch confirmation (user instruction); sync commit `0a1b2c3d4`
+  ```
+
+  It flips `[x]` only when the batch ask confirms it (Rule 0026), which checks Step 9
+  and the row in the same edit — the all-9-`[x]` condition above is for a class
+  finished by its own session.
+- **An already-verified row (Rule 0017.1 short-circuit) has no 9-step sub-checklist**;
+  its whole record is one line:
+
+  ```markdown
+  - [x] `<Class>` — already verified (`# Spec verified: <RELEASE>` in <file>; audit PASS <YYYY-MM-DD>; checklist provenance: <hash>)
+  ```
+
 - Already-stamped classes skipped by 16.5 are not queued either; list them under
   "Not queued" with "already stamped `# Spec verified: <RELEASE>`".
 - The Phase 0 session **ends** after writing this file. Every 9-step run happens
@@ -1547,24 +1672,64 @@ state (queue, Skip/XSD decisions) is lost the moment a session dies.
 ### 17.1 Entry — resume, never rebuild
 
 - On every skill invocation, check for `docs/plan/sync-todo/<ClassName>.md` first.
-  **File exists ⇒ resume:** read it, take the **first row still `[ ]`**, run the
-  9-step workflow for that one class. Do **not** re-run Phase 0, re-collect the
-  closure, or re-ask the 16.2/16.4 gates — they were already confirmed when the
-  file was written. **File missing ⇒ run Phase 0** (which ends by writing it).
-- **Audit before Step 1 — move the gate to the front.** Before starting the row's
-  class — and before honoring any short-circuit on an already-stamped class — run
-  `audit_class.py <ClassName>`. A FAIL (BLOCK / ROWS / BASE / STAMP) means the class is
-  not synced under the current bar: treat it as drift (Rule 0012.3) and run the full
-  9-step workflow regardless of its marker. Doing this at entry is the whole point — it
-  is the cheapest moment to learn the class is stale, instead of discovering it at 9b
-  after the session has already been spent.
-- **One class per session.** After finishing a class (17.2), stop and tell the
-  user to start a new session for the next class — even when the context "still
-  feels fresh". A session may run Phase 0 (then stop) or exactly one 9-step
-  class, never both, never two classes. **A user request to continue in-session
-  does not override this rule** — neither the agent nor the user can detect the
-  silent degradation of the 9b verbatim diffs, and the persistent todo file
-  makes a fresh session cost near zero (16.6); explain that and stop.
+  **File exists ⇒ resume:** read it. Do **not** re-run Phase 0, re-collect the closure,
+  or re-ask the 16.2/16.4 gates — they were already confirmed when the file was
+  written. **File missing ⇒ run Phase 0** (which ends by writing it).
+- **Take the first row that still owes sync work** — a `[ ]` row that is not deferred
+  to the batch 9b (17.2). A deferred row does not block the queue: the next class
+  syncs in a new session and the batch ask (Rule 0026) confirms the deferred rows
+  together. If the user is present and wants a deferred row confirmed now, re-run the
+  class-scoped battery in this session and send a one-class 9b ask instead of syncing
+  on.
+- **Run `audit_class.py <ClassName>` on that row, then resume where the table says.**
+  The audit is the cheapest moment to learn a class is stale, and its verdict
+  overrides what the checkboxes claim:
+
+  | Row state | Audit | Resume at |
+  |---|---|---|
+  | 9 steps `[ ]`, marker in the class's own body | PASS | the short-circuit below |
+  | 9 steps `[ ]`, marker in the class's own body | FAIL | drift (Rule 0012.3): remove the marker at session start, Step 1 |
+  | 9 steps `[ ]`, no marker | any | Step 1 — the full workflow, both Red→Green pairs |
+  | steps 1–k `[x]`, the rest `[ ]` | PASS | step k+1 |
+  | steps 1–k `[x]`, the rest `[ ]` | FAIL | re-open the step the failing check maps to (Rule 0006.1 table); redo it and the steps after it |
+  | deferred to the batch 9b (a 17.2 evidence line) | any | never resumed as sync work — Rule 0026's batch ask confirms it; take the next non-deferred row |
+
+  A row with checked steps is one a session died inside. On a PASS its checked steps
+  are not re-walked: their tests already exist (do not re-create Step 2's Red — run the
+  existing model test instead), and 9b re-verifies every step's output against the
+  rules. A FAIL is the one piece of evidence that a checked step drifted, which is why
+  it re-opens steps.
+- **Already-verified short-circuit (Rule 0012.3; the Group22 header rule).** A queued
+  class whose own class body carries a marker for its own corpus (`R23-11`, or
+  `R4.3.1` for a 16.3 fallback class) is confirmed, not re-synced. All of:
+  (1) `audit_class.py <Class>` PASSes — a FAIL is drift, full workflow;
+  (2) the checklist is 6-column (Rule 0023);
+  (3) the five deviation checks find nothing new — base vs the spec `Base` closure,
+  member types vs its table, verbatim docstrings, reader/writer coverage, checklist
+  shape (Rules 0002 / 0012). A `grep` hit elsewhere in the file is not a marker for
+  *this* class, and "verified months ago" is not evidence. Then write the evidence on
+  the row and flip it:
+
+  ```markdown
+  - [x] `<Class>` — already verified (`# Spec verified: <RELEASE>` in <file>; audit PASS <YYYY-MM-DD>; checklist provenance: <hash>)
+  ```
+
+  The flip changes no source, so cite the class's earlier sync commit on the row as
+  `checklist provenance: <hash>` — the tier `scripts/regen_sync_todo.py` falls back to
+  for audit-only flips. Commit the flip: the
+  flipped row and the regenerated reports ride in one `docs:` commit
+  (`docs: <Group> already-verified short-circuit flip (<Class>)`). A new deviation is **not** short-circuited: keep the row
+  queued, remove the marker at session start and run the full workflow, recording the
+  deviation in Step 8. The short-circuit is not a class sync, so it does not use up
+  the session's one class — but its checks include the verbatim docstring diff, so do
+  not chain many of them in one context, and never flip a row from the marker alone.
+- **One class per session.** After a class leaves 9a — confirmed, or deferred to the
+  batch (17.2) — stop and tell the user to start a new session for the next class,
+  even when the context "still feels fresh". A session may run Phase 0 (then stop) or
+  exactly one 9-step class, never both, never two classes. **A user request to continue
+  in-session does not override this rule** — neither the agent nor the user can detect
+  the silent degradation of the 9b verbatim diffs, and the persistent todo file makes a
+  fresh session cost near zero (16.6); explain that and stop.
 - **Drift/extension exception:** to re-sync a class whose row is already `[x]`
   (Rule 0012.3 drift or an extension), the user must say so explicitly; reset
   that row to `[ ]` with a `drift <RELEASE>` note, then sync it in a fresh
@@ -1572,7 +1737,7 @@ state (queue, Skip/XSD decisions) is lost the moment a session dies.
 
 ### 17.2 Finish — commit, then mark `[x]`
 
-A class is finished only after Step 9b passes (user confirmed every item) **and**
+A class is **finished** only after Step 9b passes (user confirmed every item) **and**
 the `# Spec verified:` marker — or, for an XSD-only class, the `# XSD verified:`
 marker — is written.
 Then, in this order:
@@ -1583,7 +1748,7 @@ Then, in this order:
    If the working branch is `main`, ask the user which feature branch to use
    before committing.
 2. **Mark the todo row `[x]`** and record the commit hash in Notes — in the same
-   commit (or an immediate follow-up commit amending the todo file only).
+   commit (or an immediate follow-up commit amending the todo file and the regenerated reports — `docs: record <ClassName> sync commit hash + regenerate reports.`).
 3. **Regenerate the derived reports** — run `python3 scripts/regen_sync_todo.py
    --write` so `docs/plan/sync-todo/SyncTodoIndex.md` and `sync-report.md` pick
    up the `[x]` flip (row status, commit cells, report Summary counts/percent),
@@ -1596,18 +1761,59 @@ Then, in this order:
 4. **Report and stop.** Tell the user: class finished (hash), N of M rows done,
    start a new session for the next class — or, if all rows are `[x]`, that the
    sync is complete.
+**No `[x]` before the commit exists** — the hash is part of the row. **No deferred
+bulk commit** ("I'll commit after all classes") — a session death then loses every
+finished class's work.
 
-**No `[x]` before the commit exists** — the hash is part of the row. **No
-deferred bulk commit** ("I'll commit after all classes") — a session death then
-loses every finished class's work.
+**Deferred 9b — the one sanctioned interim state.** When 9a is clean in this session
+and the user has not confirmed 9b by the time the session ends — no answer, or an
+explicit "I'll confirm it with the batch" — the class is *code-complete and committed: unstamped, deferred to the batch 9b* — not left uncommitted in the working tree:
+
+1. **Marker withheld.** No `# Spec verified:` / `# XSD verified:` line is written;
+   the method rows stay `[x]`.
+2. **Commit the class's work** — the same file set as step 1 above. Message:
+   `feat: <ClassName> synced (9b deferred).` On `main`, ask which feature branch to
+   use, as above.
+3. **Write the evidence on the Step 9 line and leave it unchecked** (the hash is an
+   example; record it in a follow-up commit carrying the todo file and the regenerated reports
+   (`docs: record <ClassName> sync commit hash + regenerate reports.`), exactly as
+   step 2 records it for a finished class):
+
+   ```markdown
+   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-12 (audit PASS; class model test + parser/writer test files + 0022 gate passed; npm run lint incl. ty clean; black-check clean; integration round-trip passed); 9b deferred to batch confirmation (user instruction); sync commit `0a1b2c3d4`
+   ```
+
+   Write `(user instruction)` only when the user asked for a batch; otherwise
+   `(no 9b answer before session end)`. Keep the `sync commit` token spelled exactly
+   like this — `scripts/regen_sync_todo.py` harvests it. Older rows spell the same
+   state `9b deferred to batch stamp` or `9b DEFERRED to batch stamp confirmation`;
+   they are the same state, not a defect to rewrite.
+4. **Row `[ ]`, Step 9 `[ ]`.** The class row and its Step 9 checkbox stay unchecked
+   and the Step 9 session todo stays open; regenerate the reports (step 3 above
+   applies to any row change), then report and stop. The row is picked up by the next
+   batch ask (Rule 0026), not by a sync session (17.1).
+
+The state protects a session's work — the same reason "no deferred bulk commit"
+exists — and nothing more. It does **not** mean the class is synced: only the marker
+does (Rule 0012.1), the row is not `[x]`, and the sync is not finished (17.3). The
+evidence line is what lets a later session tell a deferred row from one that died
+before 9a.
+
+**Not allowed inside the state:** writing the marker because "9a passed"; flipping the
+row or Step 9; a deferred line whose 9a was not run or not clean in that session (a
+failing 9a is a defect to fix, not a pending confirmation); using the state for a
+confirmation the user already gave (17.4).
 
 ### 17.3 Termination — all rows `[x]`
 
-After marking a row `[x]`, re-read the todo file: every queue row `[x]` ⇒ the
-sync is **finished**. Report the summary (classes synced, commit hashes,
-remaining deviations, "Not queued" decisions). Any `[ ]` remaining ⇒ the next
-session picks it up (17.1). Never declare the sync finished while a `[ ]` queue
-row exists.
+After marking a row `[x]`, re-read the todo file: every queue row `[x]` ⇒ the sync
+is **finished**. Report the summary (classes synced, commit hashes, remaining
+deviations, "Not queued" decisions). Any `[ ]` remaining ⇒ the next session picks it
+up (17.1). Never declare the sync finished while a `[ ]` queue row exists.
+
+A row deferred to the batch 9b is such a `[ ]` row, and it keeps the sync unfinished.
+When the only open rows are deferred ones there is no sync work left: say so, send
+the batch ask (Rule 0026), and do not start another class to fill the session.
 
 ### 17.4 Forbidden workarounds
 
@@ -1617,10 +1823,13 @@ row exists.
 - Syncing a second class "because the context still feels fresh" (17.1).
 - Marking `[x]` without a commit hash, or deferring commits to the end (17.2).
 - Re-running Phase 0 when the todo file already exists (17.1).
-- Writing a placeholder like `9b DEFERRED to batch stamp` on the Step 9 line
-  instead of capturing the user's confirmation the moment it is given — a
-  deferred-confirmation note is not the confirmation, and only creates a
-  backlog of rows that need a later cleanup pass to reconcile.
+- Deferring a 9b the user already gave — writing `9b deferred to batch
+  confirmation` on the Step 9 line instead of capturing the confirmation the
+  moment it arrives. The deferred-9b state (17.2) exists only for a confirmation
+  the user has not given yet, or explicitly postponed to a batch; a
+  deferred-confirmation note is never the confirmation, and a deferred line
+  without that session's 9a evidence and `sync commit` is a placeholder.
+
 - Recording a class's confirmed/finished status in a side note ("Confirmed
   Status", "Batch confirmation") instead of flipping the class row and its
   Step 9 line in place (Rule 0016.7) — the row **is** the single source of
@@ -1657,8 +1866,14 @@ unchanged:
 - After the user confirms 9b for a class: write the stamp, do the 17.2 commit,
   flip the todo row to `[x]` with the hash, then dispatch the next class
   **without** asking the user to start a new session.
-- Any subagent failure, missing confirmation, or unanswered gate **stops the
-  chain** — never skip or defer a gate to keep the loop moving.
+- **An unanswered 9b neither stops the chain nor stamps anything.** A subagent whose
+  class finished 9a with no user confirmation leaves it in the deferred-9b state
+  (17.2 — committed, unstamped, evidence on the Step 9 line); the orchestrator moves
+  to the next class and puts every such row into one batch ask (Rule 0026) for when
+  the user returns. What still **stops the chain**: a subagent failure or a red 9a —
+  fix it or leave the row open, never stamp over it. The gate is never *skipped*:
+  every deferred row still owes its explicit confirmation before any marker is
+  written.
 
 ## Rule 0018 — Step-level session todos (per class)
 
@@ -1712,13 +1927,17 @@ exists to enforce.
 
 - **Step 9's todo completes only after 9b user confirmation** and the
   `# Spec verified:` marker (or `# XSD verified:` for an XSD-only class) is
-  written —
-  passing 9a's automated checks alone does not complete it.
+  written — passing 9a's automated checks alone does not complete it. A class left
+  in the deferred-9b state (17.2) therefore ends the session with Step 9 open in
+  both places.
 - **Before the 17.2 commit: all 9 step todos must be completed AND all 9 of the
-  class's step checkboxes in the todo file must be `[x]`.** Any open step
-  todo or checkbox ⇒ the class is not finished — resolve it before committing,
-  never check it off to "clean up". The class row itself flips `[x]` only after
-  the commit exists (17.2).
+  class's step checkboxes in the todo file must be `[x]`** — or the class is
+  committed as deferred 9b (17.2), where Steps 1–8 are `[x]` and Step 9 is open in
+  both places with its evidence line. Any other open step todo or checkbox ⇒
+  the class is not finished — resolve it before committing, never check it off to
+  "clean up". The class row itself flips `[x]` only after the commit exists (17.2).
+- **On a mid-class resume (17.1)** create the 9 todos with the already-checked
+  steps created `completed`, so the list mirrors the file from the first moment.
 - Session todos are **ephemeral progress display only**. The persistent record
   is the sync-todo file's per-class row **and its 9-step sub-checklist**
   (Rule 0016.6 / 17.2) — every step completion is written to the file's step
@@ -1767,7 +1986,8 @@ member**: field `Optional[T]` (Rules 0001.4/0003), getter/setter pair, full read
 writer coverage. Reader/writer treat it as optional (obsolete ⇒ optional): absent XML
 elements are a no-op on read, unset fields emit nothing on write. Docstrings and inline
 comments are copied **verbatim from the older corpus's table `Note`s** (Rules
-0012.2.5.2–5.4 apply unchanged — drop `Tags:`/`Stereotypes:` tails).
+0012.2.5.2–5.4 apply unchanged, tails included — a `Tags:`/`Stereotypes:` tail in the
+older table's `Note` is kept at every level, 0012.2.5.3).
 
 **Checklist (Rule 0002) — dual `# Spec:` citation lines in unified format.** One line
 per corpus, identical shape — `# Spec: <RELEASE>/<pdf name>, Table N.M, pages (RELEASE)`
@@ -1792,7 +2012,7 @@ column; all other rows stay `<TARGET>`:
 (R4.3.1 markdown tables render table bodies **before** their captions — the body rows
 for `Table N.M` may sit under the preceding caption; verify Class/Package/Note rows
 belong to the class before copying, and take page numbers from the older PDF with
-`python .claude/skills/sync-autosar-class/pdf_page.py <ClassName> --pdf autosar/R4.3.1/pdf/<name>.pdf`.)
+`python .agents/skills/sync-autosar-class/pdf_page.py <ClassName> --pdf autosar/R4.3.1/pdf/<name>.pdf`.)
 
 **Deviation (Rule 0014) — accepted reason code:**
 `legacy (<OLDER> Table N.M, pp.X-Y); removed in <TARGET>` — one row per merged
@@ -1868,8 +2088,7 @@ Applicable for: SwComponentType.port</xsd:documentation>
 it; `xml.sequenceOffset="10000"` keeps VARIATION-POINT the **last** element
 (constr_2599 for `atpMixed` classes — e.g. `StructuredReq` writes it after all
 Traceable content). The full anchor list is extracted with
-`scripts/extract_vp_anchors.py` → `docs/superpowers/plans/vp_anchors.txt`; the
-`VariationPointCapable` refactor plan is `docs/superpowers/plans/2026-09-03-variation-point-capable-mixin.md`.
+`scripts/extract_vp_anchors.py` → `docs/superpowers/plans/vp_anchors.txt`.
 
 **Sync workflow consequence:** a class that is VP-capable per markdown + XSD adds
 `VariationPointCapable` to its bases (before `ABC`); its checklist carries no
@@ -2054,10 +2273,9 @@ re-sync is a Step 9b finding.
 **Single mechanical authority.** "Legacy" is defined by `audit_class.py`'s ROWS check:
 any checklist that is not the current 6-column form — a row missing the per-row
 `release` token, whether it stops at `test` or at `writer` — fails ROWS and marks the
-class not-synced. The former narrower scan in `scripts/eval_skill_static_checks.py`
-(rows ending at `test` only) has been **removed**: two definitions of "legacy" let
-5-column blocks — reader/writer present, only the release token missing — escape both
-gates, which is exactly how the Group21 blocks survived. Run `audit_class.py <Class>`
+class not-synced. An earlier, narrower scan (rows ending at `test` only) was retired: two definitions
+of "legacy" let 5-column blocks — reader/writer present, only the release token
+missing — escape both gates, which is exactly how the Group21 blocks survived. Run `audit_class.py <Class>`
 **at session entry** (Rule 0017.1) and drain failures through per-class sync sessions,
 one at a time.
 
@@ -2070,11 +2288,9 @@ row while writing an accessor is next to the field it belongs to, i.e. inside th
 
 What comes out of that is a file where **every row is `[x]`**, the block at the top
 still shows `__init__`, the row *count* looks plausible to a text reader, and the whole
-test suite passes. Every pre-existing gate is blind to it:
+test suite passes. Before the `BLOCK` check existed every gate was blind to it:
 
-- the 6-column parser in `eval_skill_static_checks.py` only recognises the **legacy**
-  row shape (Rule 0023), so a scattered 6-column row is not even a finding;
-- `pytest` cannot see a comment;
+- `pytest` cannot see a comment, and a row count does not ask where the rows live;
 - a 9b reviewer reading the block sees a complete-looking checklist and stops.
 
 **The rule:** the checklist is a **single contiguous run of comment lines that starts
@@ -2169,54 +2385,89 @@ hoped-for.
 Group16 2026-10-05 is the worked example. All 14 pending rows reported Steps 1-8
 complete with a 6-column checklist. **13 of 14 had drifted**, in ways the summaries
 actively concealed: 6 had their accessor rows outside the block (Rule 0024), 7 were
-missing a base-helper call (Rule 0025), 2 carried a `Tags:` tail, 1 had a malformed
-`# Spec:` form. Nothing in the row text hinted at any of it. Conversely
+missing a base-helper call (Rule 0025), 2 had dropped a `Tags:` tail from an accessor
+docstring (Rule 0012.2.5.3 — the tail is kept verbatim at every level), 1 had a
+malformed `# Spec:` form. Nothing in the row text hinted at any of it. Conversely
 `MacMulticastGroup`'s row said "6-col checklist" and the class was clean apart from the
 absent marker — so the row text was wrong in **both** directions and neither direction
 was a reliable signal.
 
-**The rule — a batch or deferred 9b re-runs the complete 9a battery over every row in
-this session, before the ask leaves the session.** "The source is the evidence" cuts
-both ways: the row prose is not evidence, and neither is a past session's "9a passed".
-Concretely, before the first 9b ask of a batch:
+**The rule — a batch or deferred 9b re-runs the class-scoped battery over every row in
+the confirming session, before the ask leaves it.** "The source is the evidence" cuts
+both ways: the row prose is not evidence, and neither is a past session's "9a passed" —
+including the `sync commit` on a deferred row (17.2). Concretely, before the first 9b
+ask of a batch:
 
-1. re-run the 9a checks **scoped to the batch** over every row — not a sample, not
+1. re-run the battery **scoped to the batch** over every row — not a sample, not
    from memory:
 
    ```bash
    python .agents/skills/sync-autosar-class/audit_class.py <Class> [<Class> ...]
+   uv run pytest tests/test_armodel/models/test_member_annotations.py -q
+   npm run ty
    ```
 
    plus, for the batch's classes: their own model tests, every parser/writer test file
    that names them (`grep -rl "<Class>" tests/test_armodel/parser tests/test_armodel/writer`,
-   then run those files), the *0022* member-annotation gate test, the set-based
-   checklist-vs-methods script, `tests/integration_tests/` (the round-trip set — small
-   and cheap), and `black --check` / `ruff check` / `flake8` on the batch's source and
-   test files. The full `pytest tests/` suite and whole-tree lint/black are **not**
-   part of the batch ask: they certify code outside the batch, and an unrelated failure
-   there (a stray unformatted file somewhere else) must not block stamping clean
-   classes. They stay where change happens — the syncing session's 9a and CI. **Escape:**
-   if the confirming session itself edited files (repairs), it is a syncing session for
-   that ask — run the full suite before sending it.
+   then run those files), the Rule 0006 test-coverage snippet,
+   `tests/integration_tests/` (the round-trip set — small and cheap), and `ruff check`
+   / `flake8` / `black --check` on the batch's source and test files. `npm run ty`
+   (`uv run ty check src/armodel`, about a second) is not scoped — it runs whole, as it
+   does in a class's own 9a; a `ty` error in a file outside the batch is quoted in the
+   ask as an outside finding, not hidden and not a reason to hold clean rows. The full
+   `pytest tests/` suite and whole-tree lint/black are **not** part of the batch ask:
+   they certify code outside the batch, and an unrelated failure there (a stray
+   unformatted file somewhere else) must not block stamping clean classes. They stay
+   where change happens — the syncing session's 9a and CI. **Escape:** if the
+   confirming session edited files under `src/` or `tests/` — a repair, a reformat —
+   it is a syncing session for that ask: run the full suite before sending it.
+   Checkbox and note edits in a todo file are not such edits.
 
    `audit_class.py` alone is **not** the battery: an audit-only batch has verified the
    checklist shape and nothing else, and "tests present" read from file existence is
    not a test run.
 
-2. a row with **any** failing check does not go to 9b. Re-run the steps the failure
-   implicates — audit `BLOCK`/`ROWS` → Step 7 (and 0002), `BASE` → Steps 5/6, `DOC` →
-   Step 4, `STAMP` → Step 8; a failing test/lint/round-trip → the Step 2–6 work it
-   points at — and record what the check caught in that row's Step 8 note, so the next
-   reader of the file learns from the near-miss rather than repeating it;
+2. a row with **any** failing check does not go to 9b. Send it back through the step
+   the failing check maps to in the Rule 0006.1 table (a failing test, lint or
+   round-trip → the Step 2–6 work it points at), and record what the check caught in
+   that row's Step 8 note, so the next reader of the file learns from the near-miss
+   rather than repeating it.
 
-3. a row whose battery is clean still needs the 9b items automation cannot judge (verbatim
-   `Note` diff, most-derived base, member order, quota shape) before its marker is
-   written. A clean battery narrows 9b; it never replaces it;
+3. a row whose battery is clean still needs the 9b items no audit check covers — the
+   audit-less rows of the Rule 0006.1 table (verbatim `Note` diff, reader + writer
+   coverage, member order, quota shape, …) — and an answer to every audit hand-off
+   line (0006.1). Do the comparisons per row and put each row's result in the ask; a
+   clean battery narrows 9b, it never replaces it. Most-derived base is **not** one of
+   them: `SPEC-BASE` checks it wherever the table's `Base` row is readable, and where it is not, the audit hands the base off and the ask answers that hand-off.
 
-4. **the ask carries this session's output.** Quote the per-class audit verdict lines
-   and the scoped test outputs in the ask itself. An ask that asserts "all checks
-   pass" — or cites a todo row's, a prior ask's, or a prior session's "9a passed" —
-   without this session's output is not a 9b ask; send nothing and run the battery.
+4. **the ask carries this session's output.** Quote the per-class audit verdict lines,
+   the scoped test counts, the `ty` result, and the audit-less rows' results in the
+   ask itself, one block per row. An ask that asserts "all checks pass" — or cites a
+   todo row's, a prior ask's, or a prior session's "9a passed" — without this session's
+   output is not a 9b ask; send nothing and run the battery.
+
+   **The ask is a plain-text message, never a dialog.** Collect the verdict as a chat
+   reply; an unanswered ask is not consent, and a blanket "confirm them all" said before
+   the ask is a scheduling instruction, not the confirmation — the confirmation is the
+   user's reply to the ask, made against its evidence. A user instruction to skip the
+   re-run does not override this rule: "they passed two weeks ago" is exactly the claim
+   it exists to test.
+
+5. on the user's confirmation — the ask asks for the confirmation and the commit in
+   the same reply, because the `stamp commit` token can only be recorded once the
+   commit exists — per row: write the marker (Rule 0012.1), check Step 9
+   and the class row, keep the deferred evidence on the Step 9 line and append the
+   confirmation, re-run the class's audit (its `STAMP` line must read `ok` with the
+   marker in place) and the coverage snippet, regenerate the reports (17.2 step 3) and
+   commit
+   (`chore: confirm <Class> (deferred 9b)`):
+
+   ```markdown
+   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-12 (<that session's battery evidence>); 9b deferred to batch confirmation (user instruction); sync commit `0a1b2c3d4`; 9b confirmed 2026-12-19 (batch stamp wave, user instruction) — # Spec verified: R23-11 written; stamp commit `5e6f7a8b9`
+   ```
+
+   (the hashes are examples). Both tokens are what `scripts/regen_sync_todo.py`
+   harvests — stamp commit over sync commit — so spell them exactly like this.
 
 Corollary for the **row text itself**: a Step 1-8 summary is a *description of intent*.
 When a later pass re-verifies a row against source, the finding worth writing down is
@@ -2224,50 +2475,11 @@ the **delta from what the row claimed** ("row said 6-col checklist; the accessor
 were inside `__init__`"), not a restatement of the work. A row that says only
 "9a passed, 9b confirmed" teaches the next session nothing and will be re-litigated.
 
-**What "already-verified short-circuit" means here.** The short-circuit at the top of a
-todo file is about the *marker* in the source. It never licenses skipping the source
+**What "already-verified short-circuit" means here.** The short-circuit (defined in
+Rule 0017.1) is about the *marker* in the source. It never licenses skipping the source
 audit of rows that have **no** marker, and it never applies to a batch 9b: confirming N
 classes at once is precisely the situation where the per-class verification is most
 likely to have been skipped and least likely to be noticed.
-
-### 0012.2.5.3 — `Tags:`/`Stereotypes:` tails are kept verbatim *(settled 2026-10-05 after the Group15 review; supersedes the earlier "drop the tail" reading)*
-
-The spec `Note` is copied **verbatim, including any `Stereotypes:` / `Tags:` tail** — at
-every level: the class docstring, the `__init__` member comment, the getter/setter
-docstrings, and the `AREnum` literal comment. The tail is not a rendering artefact to be
-cleaned up; it carries real metadata (`atpSplitable`, `atp.Splitkey`,
-`atp.recommendedPackage`, `atp.Status`, `xml.sequenceOffset`, `vh.latestBindingTime`,
-`atp.EnumerationLiteralIndex`) that the markdown renders as part of the same cell.
-
-**Why this is stated and why it reverses the earlier wording.** Rule 0012.2.5.2 used to
-carry an inline "(drop `Stereotypes:`/`Tags:` tail)" parenthetical, and 0012.2.5.3 (added
-2026-10-05 during the Group16 closeout) generalised that into "strip from class / member /
-accessor docstrings". Counting the repo settled it the other way:
-
-| Location | Stamped sites that KEEP the tail |
-|---|---|
-| class docstrings | 107 |
-| method docstrings | 968 |
-| `__init__` member comments | 543 |
-| enum literal comments | 160 |
-
-Those are **stamped** classes — i.e. classes that already passed a 9b gate, including
-explicit user confirmations as recent as 2026-09-26/27 (`NumericalValueSpecification.getValue`
-keeps `Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime.`;
-`CryptoKeySlot` keeps `Tags: atp.Status=candidate`). Stripping the tail makes a class
-diverge from ~1000 siblings for no functional gain, and it is not something a reviewer can
-judge consistently — which is exactly how Group16's three drops (`TcpOptionFilterSet`,
-`TpPort`, `NetworkEndpoint`) ended up inconsistent with their own neighbours.
-
-**Practical consequences:**
-
-- Do **not** "clean up" a tail during a wipe-and-rewrite (0012.2.3). Copy the `Note` cell
-  as it renders, tail included. The one thing the wipe removes is *stale* wording from a
-  previous release.
-- `audit_class.py DOC` reports a tail as `INFO`, not `FAIL` — there is nothing to fix.
-- If a tail genuinely looks wrong (a stale release token inside the tag, say), that is a
-  spec-drift question for the owning table, not a formatting cleanup.
-
 
 ## Rule 0027 — The emitted XML must satisfy the XSD, not just the round-trip *(added after the 2026-10-11 schema-gate exposures)*
 
