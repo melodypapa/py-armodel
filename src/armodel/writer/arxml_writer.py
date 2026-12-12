@@ -9099,6 +9099,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def setBswModeSenderPolicy(self, element: ET.Element, policy: BswModeSenderPolicy):
         child_element = ET.SubElement(element, "BSW-MODE-SENDER-POLICY")
+        self.writeARObject(child_element, policy)
         self.setBswModeSwitchAckRequest(child_element, "ACK-REQUEST", policy.getAckRequest())
         self.setChildElementOptionalBooleanValue(child_element, "ENHANCED-MODE-API", policy.getEnhancedModeApi())
         self.setChildElementOptionalRefType(child_element, "PROVIDED-MODE-GROUP-REF", policy.getProvidedModeGroupRef())

@@ -288,6 +288,7 @@ class TestBswModeSenderPolicy:
         policy.setEnhancedModeApi(_bool(True))
         policy.setProvidedModeGroupRef(_ref("/Pkg/Mdg", "MODE-DECLARATION-GROUP-PROTOTYPE"))
         policy.setQueueLength(_posint(4))
+        policy.setTimestamp(DateTime().setValue("2024-01-01T00:00:00Z"))
         behavior.addModeSenderPolicy(policy)
 
         raw, behavior_2 = _reload(tmp_path, document, "msp.arxml")
@@ -298,6 +299,7 @@ class TestBswModeSenderPolicy:
         assert policies[0].getProvidedModeGroupRef().getValue() == "/Pkg/Mdg"
         assert policies[0].getProvidedModeGroupRef().getDest() == "MODE-DECLARATION-GROUP-PROTOTYPE"
         assert policies[0].getQueueLength().getValue() == 4
+        assert policies[0].getTimestamp().getValue() == "2024-01-01T00:00:00Z"
         assert raw.index("ACK-REQUEST") < raw.index("ENHANCED-MODE-API") < raw.index("PROVIDED-MODE-GROUP-REF") < raw.index("QUEUE-LENGTH")
 
     def test_round_trip_empty_policy(self, tmp_path):

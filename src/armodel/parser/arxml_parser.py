@@ -3507,6 +3507,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def getBswModeSenderPolicy(self, element: ET.Element) -> BswModeSenderPolicy:
         policy = BswModeSenderPolicy()
+        self.readARObject(element, policy)
         policy.setAckRequest(self.getBswModeSwitchAckRequest(element, "ACK-REQUEST"))
         policy.setEnhancedModeApi(self.getChildElementOptionalBooleanValue(element, "ENHANCED-MODE-API"))
         policy.setProvidedModeGroupRef(self.getChildElementOptionalRefType(element, "PROVIDED-MODE-GROUP-REF"))

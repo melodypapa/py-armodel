@@ -940,7 +940,7 @@ Status: **59/59** completed
 
 ## Group22
 
-Status: **71/74** completed
+Status: **72/74** completed
 
 | Class Name                             | Status       | Commit ID  |
 | -------------------------------------- | ------------ | ---------- |
@@ -1005,7 +1005,7 @@ Status: **71/74** completed
 | `BswModeSwitchEvent`                   | [x] Done     | af5498712f |
 | `BswOperationInvokedEvent`             | [x] Done     | dc465f6b33 |
 | `BswTriggerDirectImplementation`       | [x] Done     | 0626aec9ca |
-| `BswModeSenderPolicy`                  | [ ] Pending* | af6d69bbfa |
+| `BswModeSenderPolicy`                  | [x] Done     | af6d69bbfa |
 | `BswModeReceiverPolicy`                | [ ] Pending* | 2b15f92b16 |
 | `ParameterDataPrototype`               | [x] Done     | 70ce06f500 |
 | `BswDistinguishedPartition`            | [x] Done     | 80d341994f |
