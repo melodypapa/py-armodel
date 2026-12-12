@@ -1446,7 +1446,7 @@ STUBS = [
         "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject",
         "ARObject",
     ),
-    ("armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario", "DiagnosticParameterIdent", "armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario", "IdentCaption"),
+    ("armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics", "DiagnosticParameterIdent", "armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario", "IdentCaption"),
     (
         "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage",
         "DiagnosticParameterIdentifier",

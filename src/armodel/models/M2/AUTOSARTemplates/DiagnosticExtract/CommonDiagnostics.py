@@ -9,13 +9,21 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, PositiveInteger
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import IdentCaption
 from typing import TYPE_CHECKING, List, Optional, cast
 
 if TYPE_CHECKING:
     from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import DiagnosticParameterSupportInfo
-    from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import DiagnosticParameterIdent
 
-__all__ = ["DiagnosticAbstractDataIdentifier", "DiagnosticCommonElement", "DiagnosticDataIdentifier", "DiagnosticDynamicDataIdentifier", "DiagnosticParameter", "DiagnosticParameterElement"]
+__all__ = [
+    "DiagnosticAbstractDataIdentifier",
+    "DiagnosticCommonElement",
+    "DiagnosticDataIdentifier",
+    "DiagnosticDynamicDataIdentifier",
+    "DiagnosticParameter",
+    "DiagnosticParameterElement",
+    "DiagnosticParameterIdent",
+]
 
 
 class DiagnosticCommonElement(ARElement, ABC):
@@ -63,8 +71,6 @@ class DiagnosticParameter(DiagnosticAbstractParameter, VariationPointCapable):
         The aggregation in the role ident provides the ability to make the DiagnosticAbstractParameter identifiable. From the semantical point of view, the AbstractDiagnostic Parameter is considered a first-class Identifiable and therefore the aggregation in the role ident shall always exist (until it may be possible to let AbstractDiagnostic Parameter directly inherit from Identifiable). Stereotypes: atpIdentityContributor
         The existing ident is returned when the short name already exists (no duplicate creation).
         """
-        from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import DiagnosticParameterIdent
-
         if self.ident is None or self.ident.getShortName() != short_name:
             self.ident = DiagnosticParameterIdent(self, short_name)
         return self.ident
@@ -150,6 +156,48 @@ class DiagnosticParameterElement(DiagnosticAbstractParameter, Identifiable):
     def getSubElements(self) -> List[DiagnosticParameterElement]:
         """
         This collection represents the sub-elements on the next lower level.
+        """
+        return self.subElements
+
+
+class DiagnosticParameterIdent(IdentCaption):
+    """
+    This meta-class has been created to introduce the ability to become referenced into the meta-class AbstractDiagnosticParameter without breaking backwards compatibility.
+    """
+
+    # DiagnosticParameterIdent method parity checklist:
+    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.7, p.37
+    # Spec verified: R23-11
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] createSubElement  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getSubElements    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    #
+    # XSD complexType DIAGNOSTIC-PARAMETER-IDENT (AUTOSAR_00052.xsd l.40756): the
+    # ATP-CLASSIFIER / ATP-FEATURE / ATP-STRUCTURE-ELEMENT / IDENT-CAPTION /
+    # DIAGNOSTIC-SERVICE-MAPPING-DIAG-TARGET groups are empty sequences — only the
+    # Identifiable identity groups and SUB-ELEMENTS are serialized.
+
+    def __init__(self, parent: ARObject, short_name: str):
+        super().__init__(parent, short_name)
+
+        # This collection represents the subElements on the top level.
+        self.subElements: List[DiagnosticParameterElement] = []
+
+    def createSubElement(self, short_name: str) -> DiagnosticParameterElement:
+        """
+        This collection represents the subElements on the top level.
+        The existing sub element is returned when the short name already exists (no duplicate creation).
+        """
+        if not self.IsReferrableElementExists(short_name, DiagnosticParameterElement):
+            sub_element = DiagnosticParameterElement(self, short_name)
+            self.addReferrableElement(sub_element)
+            self.subElements.append(sub_element)
+        return cast(DiagnosticParameterElement, self.getReferrableElement(short_name, DiagnosticParameterElement))
+
+    def getSubElements(self) -> List[DiagnosticParameterElement]:
+        """
+        This collection represents the subElements on the top level.
         """
         return self.subElements
 
