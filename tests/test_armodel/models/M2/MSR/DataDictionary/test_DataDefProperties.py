@@ -1043,6 +1043,28 @@ class TestSwPointerTargetProps:
         assert sw_pointer_target_props.getTargetCategory() == category
         assert result == sw_pointer_target_props
 
+    def test_sw_pointer_target_props_none_no_op(self):
+        sw_pointer_target_props = SwPointerTargetProps()
+        ref = RefType().setDest("AUTOSAR/FunctionPointerSignatures/fps")
+        props = SwDataDefProps()
+        category = Identifier().setValue("function_pointer")
+        sw_pointer_target_props.setFunctionPointerSignatureRef(ref).setSwDataDefProps(props).setTargetCategory(category)
+
+        sw_pointer_target_props.setFunctionPointerSignatureRef(None).setSwDataDefProps(None).setTargetCategory(None)
+
+        assert sw_pointer_target_props.getFunctionPointerSignatureRef() is ref
+        assert sw_pointer_target_props.getSwDataDefProps() is props
+        assert sw_pointer_target_props.getTargetCategory() is category
+
+    def test_member_annotations(self):
+        hints = typing.get_type_hints
+        assert hints(SwPointerTargetProps.getFunctionPointerSignatureRef)["return"] == typing.Optional[RefType]
+        assert hints(SwPointerTargetProps.setFunctionPointerSignatureRef)["value"] == typing.Optional[RefType]
+        assert hints(SwPointerTargetProps.getSwDataDefProps)["return"] == typing.Optional[SwDataDefProps]
+        assert hints(SwPointerTargetProps.setSwDataDefProps)["value"] == typing.Optional[SwDataDefProps]
+        assert hints(SwPointerTargetProps.getTargetCategory)["return"] == typing.Optional[Identifier]
+        assert hints(SwPointerTargetProps.setTargetCategory)["value"] == typing.Optional[Identifier]
+
 
 class TestValueList:
     """Test class for ValueList class."""

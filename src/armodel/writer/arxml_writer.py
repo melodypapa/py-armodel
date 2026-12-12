@@ -991,6 +991,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior 
 )
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements import ArParameterInImplementationDataInstanceRef, AutosarVariableRef
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements import ParameterAccess, VariableAccess
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.AccessCount import AbstractAccessPoint
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.IncludedDataTypes import IncludedDataTypeSet
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements import AutosarParameterRef
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements.InstanceRefsUsage import ParameterInAtomicSWCTypeInstanceRef, VariableInAtomicSWCTypeInstanceRef
@@ -4711,6 +4712,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def setSwPointerTargetProps(self, element: ET.Element, key: str, props: Optional[SwPointerTargetProps]):
         if props is not None:
             child_element = ET.SubElement(element, key)
+            self.writeARObject(child_element, props)
             self.setChildElementOptionalLiteral(child_element, "TARGET-CATEGORY", props.getTargetCategory())
             self.setSwDataDefProps(child_element, "SW-DATA-DEF-PROPS", props.getSwDataDefProps())
             self.setChildElementOptionalRefType(child_element, "FUNCTION-POINTER-SIGNATURE-REF", props.getFunctionPointerSignatureRef())
@@ -5736,7 +5738,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeVariableAccess(self, element: ET.Element, access: VariableAccess):
         child_element = ET.SubElement(element, "VARIABLE-ACCESS")
-        self.writeIdentifiable(child_element, access)
+        self.writeAbstractAccessPoint(child_element, access)
         self.setAutosarVariableRef(child_element, "ACCESSED-VARIABLE", access.getAccessedVariable())
         scope = access.getScope()
         if scope is not None:
@@ -5759,9 +5761,13 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setParameterInAtomicSWCTypeInstanceRef(child_element, "AUTOSAR-PARAMETER-IREF", parameter_ref.getAutosarParameterIRef())
             self.setChildElementOptionalRefType(child_element, "LOCAL-PARAMETER-REF", parameter_ref.getLocalParameterRef())
 
+    def writeAbstractAccessPoint(self, element: ET.Element, obj: AbstractAccessPoint):
+        self.writeIdentifiable(element, obj)
+        self.setChildElementOptionalEnumValue(element, "RETURN-VALUE-PROVISION", obj.getReturnValueProvision())
+
     def writeParameterAccess(self, element: ET.Element, parameter_access: ParameterAccess):
         child_element = ET.SubElement(element, "PARAMETER-ACCESS")
-        self.writeIdentifiable(child_element, parameter_access)
+        self.writeAbstractAccessPoint(child_element, parameter_access)
         self.setAutosarParameterRef(child_element, "ACCESSED-PARAMETER", parameter_access.getAccessedParameter())
         self.setSwDataDefProps(child_element, "SW-DATA-DEF-PROPS", parameter_access.getSwDataDefProps())
 
@@ -5827,13 +5833,13 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def setSynchronousServerCallPoint(self, element: ET.Element, call_point: SynchronousServerCallPoint):
         child_element = ET.SubElement(element, "SYNCHRONOUS-SERVER-CALL-POINT")
-        self.writeIdentifiable(child_element, call_point)
+        self.writeAbstractAccessPoint(child_element, call_point)
         self.setServerCallPoint(child_element, call_point)
         self.setChildElementOptionalRefType(child_element, "CALLED-FROM-WITHIN-EXCLUSIVE-AREA-REF", call_point.getCalledFromWithinExclusiveAreaRef())
 
     def setAsynchronousServerCallPoint(self, element: ET.Element, call_point: AsynchronousServerCallPoint):
         child_element = ET.SubElement(element, "ASYNCHRONOUS-SERVER-CALL-POINT")
-        self.writeIdentifiable(child_element, call_point)
+        self.writeAbstractAccessPoint(child_element, call_point)
         self.setServerCallPoint(child_element, call_point)
 
     def writeRunnableEntityServerCallPoints(self, element: ET.Element, entity: RunnableEntity):
@@ -6036,7 +6042,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeInternalTriggeringPoint(self, element: ET.Element, point: InternalTriggeringPoint):
         if point is not None:
             child_element = ET.SubElement(element, "INTERNAL-TRIGGERING-POINT")
-            self.writeIdentifiable(child_element, point)
+            self.writeAbstractAccessPoint(child_element, point)
             policy = point.getSwImplPolicy()
             if policy is not None:
                 policy_element = ET.SubElement(child_element, "SW-IMPL-POLICY")
@@ -6072,7 +6078,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeModeSwitchPoint(self, element: ET.Element, point: ModeSwitchPoint):
         if point is not None:
             child_element = ET.SubElement(element, "MODE-SWITCH-POINT")
-            self.writeIdentifiable(child_element, point)
+            self.writeAbstractAccessPoint(child_element, point)
             self.writeModeSwitchPointModeGroupIRef(child_element, point)
 
     def writeRunnableEntityModeSwitchPoints(self, element: ET.Element, entity: RunnableEntity):
@@ -6118,7 +6124,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             points_tag = ET.SubElement(element, "ASYNCHRONOUS-SERVER-CALL-RESULT-POINTS")
             for point in points:
                 child_element = ET.SubElement(points_tag, "ASYNCHRONOUS-SERVER-CALL-RESULT-POINT")
-                self.writeIdentifiable(child_element, point)
+                self.writeAbstractAccessPoint(child_element, point)
                 self.setChildElementOptionalRefType(child_element, "ASYNCHRONOUS-SERVER-CALL-POINT-REF", point.getAsynchronousServerCallPointRef())
 
     def writeRunnableEntity(self, element: ET.Element, entity: RunnableEntity):
@@ -7939,10 +7945,11 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.notImplemented("Unsupported Execution Time: <%s>" % type(execution_time))
 
     def writeHeapUsage(self, element: ET.Element, usage):
-        self.writeIdentifiable(element, usage)
+        self.writeIdentifiable(element, usage, write_variation_point=False)
         self.writeHardwareConfiguration(element, usage.getHardwareConfiguration())
         self.setChildElementOptionalRefType(element, "HW-ELEMENT-REF", usage.getHwElementRef())
         self.writeSoftwareContext(element, usage.getSoftwareContext())
+        self.writeVariationPoint(element, usage.getVariationPoint())
 
     def writeMeasuredHeapUsage(self, element: ET.Element, usage: MeasuredHeapUsage):
         child_element = ET.SubElement(element, "MEASURED-HEAP-USAGE")
@@ -9092,6 +9099,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def setBswModeSenderPolicy(self, element: ET.Element, policy: BswModeSenderPolicy):
         child_element = ET.SubElement(element, "BSW-MODE-SENDER-POLICY")
+        self.writeARObject(child_element, policy)
         self.setBswModeSwitchAckRequest(child_element, "ACK-REQUEST", policy.getAckRequest())
         self.setChildElementOptionalBooleanValue(child_element, "ENHANCED-MODE-API", policy.getEnhancedModeApi())
         self.setChildElementOptionalRefType(child_element, "PROVIDED-MODE-GROUP-REF", policy.getProvidedModeGroupRef())
@@ -9307,6 +9315,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def setBswModeReceiverPolicy(self, element: ET.Element, policy: BswModeReceiverPolicy):
         child_element = ET.SubElement(element, "BSW-MODE-RECEIVER-POLICY")
+        self.writeARObject(child_element, policy)
         self.setChildElementOptionalBooleanValue(child_element, "ENHANCED-MODE-API", policy.getEnhancedModeApi())
         self.setChildElementOptionalRefType(child_element, "REQUIRED-MODE-GROUP-REF", policy.getRequiredModeGroupRef())
         self.setChildElementOptionalBooleanValue(child_element, "SUPPORTS-ASYNCHRONOUS-MODE-SWITCH", policy.getSupportsAsynchronousModeSwitch())
@@ -9334,6 +9343,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def setBswTriggerDirectImplementation(self, element: ET.Element, implementation: BswTriggerDirectImplementation):
         child_element = ET.SubElement(element, "BSW-TRIGGER-DIRECT-IMPLEMENTATION")
+        self.writeARObject(child_element, implementation)
         self.setChildElementOptionalIdentifier(child_element, "CAT-2-ISR", implementation.getCat2Isr())
         self.setChildElementOptionalRefType(child_element, "MASTERED-TRIGGER-REF", implementation.getMasteredTriggerRef())
         self.setChildElementOptionalIdentifier(child_element, "TASK", implementation.getTask())
@@ -9579,10 +9589,11 @@ class ARXMLWriter(AbstractARXMLWriter):
         if arg is not None:
             self.logger.debug("Set SwServiceArg <%s>" % arg.getShortName())
             child_element = ET.SubElement(element, key)
-            self.writeIdentifiable(child_element, arg)
+            self.writeIdentifiable(child_element, arg, write_variation_point=False)
             self.setChildElementOptionalLiteral(child_element, "DIRECTION", arg.getDirection())
             self.setValueList(child_element, "SW-ARRAYSIZE", arg.getSwArraysize())
             self.setSwDataDefProps(child_element, "SW-DATA-DEF-PROPS", arg.getSwDataDefProps())
+            self.writeVariationPointCapable(child_element, arg)
 
     def writeBswModuleEntryArguments(self, element: ET.Element, entry: BswModuleEntry):
         arguments = entry.getArguments()
@@ -10037,8 +10048,9 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def setModeDeclaration(self, element: ET.Element, mode_declaration: ModeDeclaration):
         child_element = ET.SubElement(element, "MODE-DECLARATION")
-        self.writeIdentifiable(child_element, mode_declaration)
+        self.writeIdentifiable(child_element, mode_declaration, write_variation_point=False)
         self.setChildElementOptionalPositiveInteger(child_element, "VALUE", cast(Integer, mode_declaration.getValue()))
+        self.writeVariationPointCapable(child_element, mode_declaration)
 
     def writeModeDeclarationGroupModeDeclaration(self, element: ET.Element, parent: ModeDeclarationGroup):
         mode_declarations = parent.getModeDeclarations()

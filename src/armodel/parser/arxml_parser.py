@@ -1190,7 +1190,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior 
     SwcExclusiveAreaPolicy,
     SwcInternalBehavior,
 )
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.AccessCount import AccessCount, AccessCountSet
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.AccessCount import AbstractAccessPoint, AccessCount, AccessCountSet, RteApiReturnValueProvisionEnum
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements import (
     ArParameterInImplementationDataInstanceRef,
     ArVariableInImplementationDataInstanceRef,
@@ -3507,6 +3507,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def getBswModeSenderPolicy(self, element: ET.Element) -> BswModeSenderPolicy:
         policy = BswModeSenderPolicy()
+        self.readARObject(element, policy)
         policy.setAckRequest(self.getBswModeSwitchAckRequest(element, "ACK-REQUEST"))
         policy.setEnhancedModeApi(self.getChildElementOptionalBooleanValue(element, "ENHANCED-MODE-API"))
         policy.setProvidedModeGroupRef(self.getChildElementOptionalRefType(element, "PROVIDED-MODE-GROUP-REF"))
@@ -3560,7 +3561,8 @@ class ARXMLParser(AbstractARXMLParser):
         self.readInternalBehaviorConstantValueMappingRefs(element, behavior)
         for child_element in self.findall(element, "EXCLUSIVE-AREAS/EXCLUSIVE-AREA"):
             short_name = self.getShortName(child_element)
-            behavior.createExclusiveArea(short_name)
+            area = behavior.createExclusiveArea(short_name)
+            self.readIdentifiable(child_element, area)
         self.readExclusiveAreaNestingOrders(element, behavior)
         self.readDataTypeMappingRefs(element, behavior)
         self.readInternalBehaviorStaticMemories(element, behavior)
@@ -3575,6 +3577,7 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "EXCLUSIVE-AREA-NESTING-ORDERS/EXCLUSIVE-AREA-NESTING-ORDER"):
             short_name = self.getShortName(child_element)
             nesting_order = behavior.createExclusiveAreaNestingOrder(short_name)
+            self.readReferrable(child_element, nesting_order)
             for ref in self.getChildElementRefTypeList(child_element, "EXCLUSIVE-AREA-REFS/EXCLUSIVE-AREA-REF"):
                 nesting_order.addExclusiveAreaRef(ref)
 
@@ -5664,6 +5667,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def getBswModeReceiverPolicy(self, element: ET.Element) -> BswModeReceiverPolicy:
         policy = BswModeReceiverPolicy()
+        self.readARObject(element, policy)
         policy.setEnhancedModeApi(self.getChildElementOptionalBooleanValue(element, "ENHANCED-MODE-API"))
         policy.setRequiredModeGroupRef(self.getChildElementOptionalRefType(element, "REQUIRED-MODE-GROUP-REF"))
         policy.setSupportsAsynchronousModeSwitch(self.getChildElementOptionalBooleanValue(element, "SUPPORTS-ASYNCHRONOUS-MODE-SWITCH"))
@@ -5689,6 +5693,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def getBswTriggerDirectImplementation(self, element: ET.Element) -> BswTriggerDirectImplementation:
         implementation = BswTriggerDirectImplementation()
+        self.readARObject(element, implementation)
         implementation.setCat2Isr(self.getChildElementOptionalIdentifier(element, "CAT-2-ISR"))
         implementation.setMasteredTriggerRef(self.getChildElementOptionalRefType(element, "MASTERED-TRIGGER-REF"))
         implementation.setTask(self.getChildElementOptionalIdentifier(element, "TASK"))
@@ -6796,8 +6801,12 @@ class ARXMLParser(AbstractARXMLParser):
             parameter.setLocalParameterRef(self.getChildElementOptionalRefType(child_element, "LOCAL-PARAMETER-REF"))
         return parameter
 
+    def readAbstractAccessPoint(self, element: ET.Element, obj: AbstractAccessPoint):
+        self.readIdentifiable(element, obj)
+        obj.setReturnValueProvision(self.getChildElementOptionalEnumValue(element, "RETURN-VALUE-PROVISION", RteApiReturnValueProvisionEnum))
+
     def readParameterAccess(self, element: ET.Element, access: ParameterAccess):
-        self.readIdentifiable(element, access)
+        self.readAbstractAccessPoint(element, access)
         access.setAccessedParameter(self.getAutosarParameterRef(element, "ACCESSED-PARAMETER"))
         access.setSwDataDefProps(self.getSwDataDefProps(element, "SW-DATA-DEF-PROPS"))
 
@@ -6843,7 +6852,7 @@ class ARXMLParser(AbstractARXMLParser):
         # self.logger.debug("readSynchronousServerCallPoint %s" % short_name)
         short_name = self.getShortName(element)
         server_call_point = parent.createSynchronousServerCallPoint(short_name)
-        self.readIdentifiable(element, server_call_point)
+        self.readAbstractAccessPoint(element, server_call_point)
         server_call_point.setTimeout(self.getChildElementOptionalTimeValue(element, "TIMEOUT"))
         self.readROperationIRef(element, "OPERATION-IREF", server_call_point)
         server_call_point.setCalledFromWithinExclusiveAreaRef(self.getChildElementOptionalRefType(element, "CALLED-FROM-WITHIN-EXCLUSIVE-AREA-REF"))
@@ -6852,7 +6861,7 @@ class ARXMLParser(AbstractARXMLParser):
         # self.logger.debug("readAsynchronousServerCallPoint %s" % short_name)
         short_name = self.getShortName(element)
         server_call_point = parent.createAsynchronousServerCallPoint(short_name)
-        self.readIdentifiable(element, server_call_point)
+        self.readAbstractAccessPoint(element, server_call_point)
         server_call_point.setTimeout(self.getChildElementOptionalTimeValue(element, "TIMEOUT"))
         self.readROperationIRef(element, "OPERATION-IREF", server_call_point)
 
@@ -6867,7 +6876,7 @@ class ARXMLParser(AbstractARXMLParser):
                 self.raiseError("Unsupported server call point type <%s>" % tag_name)
 
     def readInternalTriggeringPoint(self, element: ET.Element, point: InternalTriggeringPoint):
-        self.readIdentifiable(element, point)
+        self.readAbstractAccessPoint(element, point)
         literal = self.getChildElementOptionalLiteral(element, "SW-IMPL-POLICY")
         if literal is not None:
             camel_enum = SwImplPolicyEnum()
@@ -7050,7 +7059,7 @@ class ARXMLParser(AbstractARXMLParser):
             point.setModeGroupIRef(instance_ref)
 
     def readModeSwitchPoint(self, element: ET.Element, point: ModeSwitchPoint):
-        self.readIdentifiable(element, point)
+        self.readAbstractAccessPoint(element, point)
         self.readModeSwitchPointModeGroupIRef(element, point)
 
     def readRunnableEntityModeSwitchPoints(self, element: ET.Element, parent: RunnableEntity):
@@ -7073,7 +7082,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readRunnableEntityAsynchronousServerCallResultPoint(self, element: ET.Element, entity: RunnableEntity):
         for child_element in self.findall(element, "ASYNCHRONOUS-SERVER-CALL-RESULT-POINTS/ASYNCHRONOUS-SERVER-CALL-RESULT-POINT"):
             point = entity.createAsynchronousServerCallResultPoint(self.getShortName(child_element))
-            self.readIdentifiable(child_element, point)
+            self.readAbstractAccessPoint(child_element, point)
             point.setAsynchronousServerCallPointRef(self.getChildElementOptionalRefType(child_element, "ASYNCHRONOUS-SERVER-CALL-POINT-REF"))
 
     def readRunnableEntityWaitPoints(self, element: ET.Element, entity: RunnableEntity):
@@ -7382,6 +7391,7 @@ class ARXMLParser(AbstractARXMLParser):
         props = None
         if child_element is not None:
             props = SwPointerTargetProps()
+            self.readARObject(child_element, props)
             props.setTargetCategory(cast(Optional[Identifier], self.getChildElementOptionalLiteral(child_element, "TARGET-CATEGORY")))
             props.setSwDataDefProps(self.getSwDataDefProps(child_element, "SW-DATA-DEF-PROPS"))
             props.setFunctionPointerSignatureRef(self.getChildElementOptionalRefType(child_element, "FUNCTION-POINTER-SIGNATURE-REF"))
@@ -7391,6 +7401,7 @@ class ARXMLParser(AbstractARXMLParser):
         child_element = self.find(element, "SW-POINTER-TARGET-PROPS")
         if child_element is not None:
             sw_pointer_target_props = SwPointerTargetProps()
+            self.readARObject(child_element, sw_pointer_target_props)
             sw_pointer_target_props.setTargetCategory(cast(Optional[Identifier], self.getChildElementOptionalLiteral(child_element, "TARGET-CATEGORY")))
             sw_pointer_target_props.setSwDataDefProps(self.getSwDataDefProps(child_element, "SW-DATA-DEF-PROPS"))
             sw_pointer_target_props.setFunctionPointerSignatureRef(self.getChildElementOptionalRefType(child_element, "FUNCTION-POINTER-SIGNATURE-REF"))
@@ -8474,7 +8485,7 @@ class ARXMLParser(AbstractARXMLParser):
         return props
 
     def readVariableAccess(self, element: ET.Element, access: VariableAccess):
-        self.readIdentifiable(element, access)
+        self.readAbstractAccessPoint(element, access)
         access.setAccessedVariable(self.getAutosarVariableRef(element, "ACCESSED-VARIABLE"))
         literal = self.getChildElementOptionalLiteral(element, "SCOPE")
         if literal is not None:
@@ -10425,7 +10436,7 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "MODE-DECLARATIONS/MODE-DECLARATION"):
             short_name = self.getShortName(child_element)
             declaration = parent.createModeDeclaration(short_name)
-            self.readARObject(child_element, declaration)
+            self.readIdentifiable(child_element, declaration)
             declaration.setValue(self.getChildElementOptionalPositiveInteger(child_element, "VALUE"))
 
     def readModeErrorBehavior(self, element: ET.Element) -> ModeErrorBehavior:
@@ -10441,7 +10452,7 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "MODE-TRANSITIONS/MODE-TRANSITION"):
             short_name = self.getShortName(child_element)
             transition = parent.createModeTransition(short_name)
-            self.readARObject(child_element, transition)
+            self.readIdentifiable(child_element, transition)
             transition.setEnteredModeRef(self.getChildElementOptionalRefType(child_element, "ENTERED-MODE-REF"))
             transition.setExitedModeRef(self.getChildElementOptionalRefType(child_element, "EXITED-MODE-REF"))
 

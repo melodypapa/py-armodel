@@ -4,6 +4,7 @@ This module tests all the classes in the BswBehavior.py file to ensure 100% cove
 Tests verify initialization, getter/setter methods, and special functionality for each class.
 """
 
+import inspect
 import typing
 
 import pytest
@@ -370,6 +371,92 @@ class TestBswVariableAccess:
 
 class TestBswModuleEntity:
     """Test cases for BswModuleEntity class - abstract base class for BSW module entities."""
+
+    def test_spec_notes(self):
+        """Table 5.4 class note and every per-attribute note verbatim from the R23-11 markdown"""
+        class_note = "Specifies the smallest code fragment which can be described for a BSW module or cluster within AUTOSAR."
+        accessed_mode_note = (
+            "A mode group which is accessed via API call by this entity. It shall be a ModeDeclarationGroupPrototype required "
+            "by this module or cluster. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=accessedModeGroup."
+            "modeDeclaration GroupPrototype, accessedModeGroup.variation Point.shortLabel vh.latestBindingTime=preCompileTime"
+        )
+        activation_point_note = (
+            "Activation point used by the module entity to activate one or more internal triggers. Stereotypes: atpSplitable; "
+            "atpVariation Tags: atp.Splitkey=activationPoint.bswInternalTriggeringPoint, activationPoint.variationPoint.shortLabel "
+            "vh.latestBindingTime=preCompileTime"
+        )
+        call_point_note = (
+            "A call point used in the code of this entity. The variability of this association is especially targeted at debug "
+            "scenarios: It is possible to have one variant calling into the AUTOSAR debug module and another one which doesn't. "
+            "Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=callPoint.shortName, callPoint.variation Point.shortLabel "
+            "vh.latestBindingTime=preCompileTime"
+        )
+        data_receive_note = (
+            "The data is received via the BSW Scheduler. Stereotypes: atpSplitable; atpVariation Tags: "
+            "atp.Splitkey=dataReceivePoint.shortName, dataReceive Point.variationPoint.shortLabel vh.latestBindingTime=preCompileTime"
+        )
+        data_send_note = (
+            "The data is sent via the BSW Scheduler. Stereotypes: atpSplitable; atpVariation Tags: "
+            "atp.Splitkey=dataSendPoint.shortName, dataSend Point.variationPoint.shortLabel vh.latestBindingTime=preCompileTime"
+        )
+        implemented_entry_note = "The entry which is implemented by this module entity."
+        issued_trigger_note = (
+            "A trigger issued by this entity via BSW Scheduler API call. It shall be a BswTrigger released (i.e. owned) by this "
+            "module or cluster. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=issuedTrigger.trigger, issuedTrigger."
+            "variation Point.shortLabel vh.latestBindingTime=preCompileTime"
+        )
+        managed_mode_note = (
+            "A mode group which is managed by this entity. It shall be a ModeDeclarationGroupPrototype provided by this module "
+            "or cluster. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=managedModeGroup.modeDeclaration "
+            "GroupPrototype, managedModeGroup.variation Point.shortLabel vh.latestBindingTime=preCompileTime"
+        )
+        scheduler_prefix_note = (
+            "A prefix to be used in generated names for the Bsw ModuleScheduler in the context of this BswModuleEntity, for "
+            "example entry point prototypes, macros for dealing with exclusive areas, header file names. Details are defined "
+            "in the SWS RTE. The prefix supersedes default rules for the prefix of those names."
+        )
+
+        assert BswModuleEntity.__doc__.strip() == class_note
+        assert BswModuleEntity.__init__.__doc__ is None
+        init_source = inspect.getsource(BswModuleEntity.__init__)
+        for note in (
+            accessed_mode_note,
+            activation_point_note,
+            call_point_note,
+            data_receive_note,
+            data_send_note,
+            implemented_entry_note,
+            issued_trigger_note,
+            managed_mode_note,
+            scheduler_prefix_note,
+        ):
+            assert note in init_source, "inline comment must carry the spec Note verbatim"
+
+        for method, note in (
+            ("getAccessedModeGroupRefs", accessed_mode_note),
+            ("addAccessedModeGroupRef", accessed_mode_note),
+            ("getActivationPointRefs", activation_point_note),
+            ("addActivationPointRef", activation_point_note),
+            ("getCallPoints", call_point_note),
+            ("createBswAsynchronousServerCallPoint", call_point_note),
+            ("createBswAsynchronousServerCallResultPoint", call_point_note),
+            ("createBswSynchronousServerCallPoint", call_point_note),
+            ("createBswDirectCallPoint", call_point_note),
+            ("getDataReceivePoints", data_receive_note),
+            ("createDataReceivePoint", data_receive_note),
+            ("getDataSendPoints", data_send_note),
+            ("createDataSendPoint", data_send_note),
+            ("getImplementedEntryRef", implemented_entry_note),
+            ("setImplementedEntryRef", implemented_entry_note),
+            ("getIssuedTriggerRefs", issued_trigger_note),
+            ("addIssuedTriggerRef", issued_trigger_note),
+            ("getManagedModeGroupRefs", managed_mode_note),
+            ("addManagedModeGroupRef", managed_mode_note),
+            ("getSchedulerNamePrefixRef", scheduler_prefix_note),
+            ("setSchedulerNamePrefixRef", scheduler_prefix_note),
+        ):
+            doc = getattr(BswModuleEntity, method).__doc__.strip().splitlines()[0]
+            assert doc == note, "%s docstring must start with the spec Note verbatim" % method
 
     def test_abstract_class_cannot_be_instantiated(self):
         document = AUTOSAR.getInstance()

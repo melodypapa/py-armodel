@@ -14,6 +14,7 @@ class SwServiceArg(Identifiable, VariationPointCapable):
 
     # SwServiceArg method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.6, p.38
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getDirection            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -37,7 +38,7 @@ class SwServiceArg(Identifiable, VariationPointCapable):
 
     def getDirection(self) -> Optional[ArgumentDirectionEnum]:
         """
-        Specifies the direction of the data transfer. The direction shall indicate the direction of the actual information that is being consumed by the caller and/or the callee, not the direction of formal arguments in C. The attribute is optional for backwards compatibility reasons. For example, if a pointer is used to pass a memory address for the expected result, the direction shall be "out". If a pointer is used to pass a memory address with content to be read by the callee, its direction shall be "in".
+        Specifies the direction of the data transfer. The direction shall indicate the direction of the actual information that is being consumed by the caller and/or the callee, not the direction of formal arguments in C. The attribute is optional for backwards compatibility reasons. For example, if a pointer is used to pass a memory address for the expected result, the direction shall be "out". If a pointer is used to pass a memory address with content to be read by the callee, its direction shall be "in". Tags: xml.sequenceOffset=10
 
         Returns:
             Optional[ArgumentDirectionEnum]: The direction
@@ -46,7 +47,7 @@ class SwServiceArg(Identifiable, VariationPointCapable):
 
     def setDirection(self, value: Optional[ArgumentDirectionEnum]) -> "SwServiceArg":
         """
-        Specifies the direction of the data transfer. The direction shall indicate the direction of the actual information that is being consumed by the caller and/or the callee, not the direction of formal arguments in C. The attribute is optional for backwards compatibility reasons. For example, if a pointer is used to pass a memory address for the expected result, the direction shall be "out". If a pointer is used to pass a memory address with content to be read by the callee, its direction shall be "in". A None value is a no-op and does not overwrite an existing direction.
+        Specifies the direction of the data transfer. The direction shall indicate the direction of the actual information that is being consumed by the caller and/or the callee, not the direction of formal arguments in C. The attribute is optional for backwards compatibility reasons. For example, if a pointer is used to pass a memory address for the expected result, the direction shall be "out". If a pointer is used to pass a memory address with content to be read by the callee, its direction shall be "in". Tags: xml.sequenceOffset=10 A None value is a no-op and does not overwrite an existing direction.
 
         Args:
             value: The direction to set
@@ -60,7 +61,7 @@ class SwServiceArg(Identifiable, VariationPointCapable):
 
     def getSwArraysize(self) -> Optional[ValueList]:
         """
-        This turns the argument of the service to an array.
+        This turns the argument of the service to an array. Tags: xml.sequenceOffset=20
 
         Returns:
             Optional[ValueList]: The swArraysize
@@ -69,7 +70,7 @@ class SwServiceArg(Identifiable, VariationPointCapable):
 
     def setSwArraysize(self, value: Optional[ValueList]) -> "SwServiceArg":
         """
-        This turns the argument of the service to an array. A None value is a no-op and does not overwrite an existing swArraysize.
+        This turns the argument of the service to an array. Tags: xml.sequenceOffset=20 A None value is a no-op and does not overwrite an existing swArraysize.
 
         Args:
             value: The swArraysize to set

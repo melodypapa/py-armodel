@@ -19,6 +19,7 @@ from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import (
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.InternalBehavior import ApiPrincipleEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Boolean,
+    DateTime,
     Identifier,
     PositiveInteger,
     RefType,
@@ -256,6 +257,7 @@ class TestBswTriggerDirectImplementation:
         implementation.setCat2Isr(Identifier().setValue("OsIsr1"))
         implementation.setMasteredTriggerRef(_ref("/Pkg/Trig", "TRIGGER"))
         implementation.setTask(Identifier().setValue("OsTask1"))
+        implementation.setTimestamp(DateTime().setValue("2024-01-01T00:00:00Z"))
         behavior.addTriggerDirectImplementation(implementation)
 
         raw, behavior_2 = _reload(tmp_path, document, "tdi.arxml")
@@ -265,6 +267,7 @@ class TestBswTriggerDirectImplementation:
         assert implementations[0].getMasteredTriggerRef().getValue() == "/Pkg/Trig"
         assert implementations[0].getMasteredTriggerRef().getDest() == "TRIGGER"
         assert implementations[0].getTask().getValue() == "OsTask1"
+        assert implementations[0].getTimestamp().getValue() == "2024-01-01T00:00:00Z"
         assert raw.index("CAT-2-ISR") < raw.index("MASTERED-TRIGGER-REF") < raw.index("TASK")
 
     def test_no_wrapper_when_no_implementations(self, tmp_path):
@@ -285,6 +288,7 @@ class TestBswModeSenderPolicy:
         policy.setEnhancedModeApi(_bool(True))
         policy.setProvidedModeGroupRef(_ref("/Pkg/Mdg", "MODE-DECLARATION-GROUP-PROTOTYPE"))
         policy.setQueueLength(_posint(4))
+        policy.setTimestamp(DateTime().setValue("2024-01-01T00:00:00Z"))
         behavior.addModeSenderPolicy(policy)
 
         raw, behavior_2 = _reload(tmp_path, document, "msp.arxml")
@@ -295,6 +299,7 @@ class TestBswModeSenderPolicy:
         assert policies[0].getProvidedModeGroupRef().getValue() == "/Pkg/Mdg"
         assert policies[0].getProvidedModeGroupRef().getDest() == "MODE-DECLARATION-GROUP-PROTOTYPE"
         assert policies[0].getQueueLength().getValue() == 4
+        assert policies[0].getTimestamp().getValue() == "2024-01-01T00:00:00Z"
         assert raw.index("ACK-REQUEST") < raw.index("ENHANCED-MODE-API") < raw.index("PROVIDED-MODE-GROUP-REF") < raw.index("QUEUE-LENGTH")
 
     def test_round_trip_empty_policy(self, tmp_path):
@@ -323,6 +328,7 @@ class TestBswModeReceiverPolicy:
         policy.setEnhancedModeApi(_bool(False))
         policy.setRequiredModeGroupRef(_ref("/Pkg/RMdg", "MODE-DECLARATION-GROUP-PROTOTYPE"))
         policy.setSupportsAsynchronousModeSwitch(_bool(True))
+        policy.setTimestamp(DateTime().setValue("2024-01-01T00:00:00Z"))
         behavior.addModeReceiverPolicy(policy)
 
         raw, behavior_2 = _reload(tmp_path, document, "mrp.arxml")
@@ -332,6 +338,7 @@ class TestBswModeReceiverPolicy:
         assert policies[0].getRequiredModeGroupRef().getValue() == "/Pkg/RMdg"
         assert policies[0].getRequiredModeGroupRef().getDest() == "MODE-DECLARATION-GROUP-PROTOTYPE"
         assert policies[0].getSupportsAsynchronousModeSwitch().getValue() is True
+        assert policies[0].getTimestamp().getValue() == "2024-01-01T00:00:00Z"
         assert raw.index("ENHANCED-MODE-API") < raw.index("REQUIRED-MODE-GROUP-REF") < raw.index("SUPPORTS-ASYNCHRONOUS-MODE-SWITCH")
 
     def test_round_trip_empty_policy(self, tmp_path):

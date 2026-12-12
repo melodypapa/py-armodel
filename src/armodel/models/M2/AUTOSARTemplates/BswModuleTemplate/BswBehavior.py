@@ -80,6 +80,7 @@ class BswAsynchronousServerCallPoint(BswModuleCallPoint):
 
     # BswAsynchronousServerCallPoint method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.13, p.80
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__           [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getCalledEntryRef  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -225,6 +226,7 @@ class BswAsynchronousServerCallResultPoint(BswModuleCallPoint):
 
     # BswAsynchronousServerCallResultPoint method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.14, p.80
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getAsynchronousServerCallPointRef [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -260,6 +262,7 @@ class BswSchedulerNamePrefix(ImplementationProps, VariationPointCapable):
 
     # BswSchedulerNamePrefix method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.20, p.86
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -274,6 +277,7 @@ class BswVariableAccess(Referrable, VariationPointCapable):
 
     # BswVariableAccess method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.15, p.81
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] getAccessedVariableRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -332,6 +336,7 @@ class BswDistinguishedPartition(Referrable, VariationPointCapable):
 
     # BswDistinguishedPartition method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.50, p.118
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -346,6 +351,7 @@ class BswModuleEntity(ExecutableEntity, VariationPointCapable, ABC):
 
     # BswModuleEntity method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.4, p.72
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getAccessedModeGroupRefs                    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -440,9 +446,7 @@ class BswModuleEntity(ExecutableEntity, VariationPointCapable, ABC):
 
     def createBswAsynchronousServerCallPoint(self, short_name: str) -> BswAsynchronousServerCallPoint:
         """
-        Creates and adds a BswAsynchronousServerCallPoint to the call points
-        used in the code of this entity. Returns the existing call point if the
-        short name is already present.
+        A call point used in the code of this entity. The variability of this association is especially targeted at debug scenarios: It is possible to have one variant calling into the AUTOSAR debug module and another one which doesn't. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=callPoint.shortName, callPoint.variation Point.shortLabel vh.latestBindingTime=preCompileTime
 
         Args:
             short_name: The short name for the new call point
@@ -458,9 +462,7 @@ class BswModuleEntity(ExecutableEntity, VariationPointCapable, ABC):
 
     def createBswAsynchronousServerCallResultPoint(self, short_name: str) -> BswAsynchronousServerCallResultPoint:
         """
-        Creates and adds a BswAsynchronousServerCallResultPoint to the call
-        points used in the code of this entity. Returns the existing call point
-        if the short name is already present.
+        A call point used in the code of this entity. The variability of this association is especially targeted at debug scenarios: It is possible to have one variant calling into the AUTOSAR debug module and another one which doesn't. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=callPoint.shortName, callPoint.variation Point.shortLabel vh.latestBindingTime=preCompileTime
 
         Args:
             short_name: The short name for the new result point
@@ -476,9 +478,7 @@ class BswModuleEntity(ExecutableEntity, VariationPointCapable, ABC):
 
     def createBswSynchronousServerCallPoint(self, short_name: str) -> BswSynchronousServerCallPoint:
         """
-        Creates and adds a BswSynchronousServerCallPoint to the call points
-        used in the code of this entity. Returns the existing call point if the
-        short name is already present.
+        A call point used in the code of this entity. The variability of this association is especially targeted at debug scenarios: It is possible to have one variant calling into the AUTOSAR debug module and another one which doesn't. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=callPoint.shortName, callPoint.variation Point.shortLabel vh.latestBindingTime=preCompileTime
 
         Args:
             short_name: The short name for the new call point
@@ -494,9 +494,7 @@ class BswModuleEntity(ExecutableEntity, VariationPointCapable, ABC):
 
     def createBswDirectCallPoint(self, short_name: str) -> BswDirectCallPoint:
         """
-        Creates and adds a BswDirectCallPoint to the call points used in the
-        code of this entity. Returns the existing call point if the short name
-        is already present.
+        A call point used in the code of this entity. The variability of this association is especially targeted at debug scenarios: It is possible to have one variant calling into the AUTOSAR debug module and another one which doesn't. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=callPoint.shortName, callPoint.variation Point.shortLabel vh.latestBindingTime=preCompileTime
 
         Args:
             short_name: The short name for the new call point
@@ -518,9 +516,7 @@ class BswModuleEntity(ExecutableEntity, VariationPointCapable, ABC):
 
     def createDataReceivePoint(self, short_name: str) -> BswVariableAccess:
         """
-        Creates and adds a BswVariableAccess through which data is received via
-        the BSW Scheduler. Returns the existing access if the short name is
-        already present.
+        The data is received via the BSW Scheduler. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=dataReceivePoint.shortName, dataReceive Point.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
 
         Args:
             short_name: The short name for the new data receive point
@@ -542,9 +538,7 @@ class BswModuleEntity(ExecutableEntity, VariationPointCapable, ABC):
 
     def createDataSendPoint(self, short_name: str) -> BswVariableAccess:
         """
-        Creates and adds a BswVariableAccess through which data is sent via the
-        BSW Scheduler. Returns the existing access if the short name is already
-        present.
+        The data is sent via the BSW Scheduler. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=dataSendPoint.shortName, dataSend Point.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
 
         Args:
             short_name: The short name for the new data send point
@@ -627,6 +621,7 @@ class BswCalledEntity(BswModuleEntity):
 
     # BswCalledEntity method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.6, p.74
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -642,6 +637,7 @@ class BswSchedulableEntity(BswModuleEntity):
 
     # BswSchedulableEntity method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.7, p.75
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -656,6 +652,7 @@ class BswInterruptCategory(AREnum):
 
     # BswInterruptCategory method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.9, p.76
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # (no methods) — enum value form serialized on BswInterruptEntity.interruptCategory
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
@@ -736,6 +733,7 @@ class BswEvent(AbstractEvent, VariationPointCapable, ABC):
 
     # BswEvent method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.22, p.87
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getContextLimitationRefs     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -840,6 +838,7 @@ class BswInterruptEvent(BswEvent):
 
     # BswInterruptEvent method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.24, p.88
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -854,6 +853,7 @@ class BswOperationInvokedEvent(BswEvent):
 
     # BswOperationInvokedEvent method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.35, p.97
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getEntryRef  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -888,6 +888,7 @@ class BswScheduleEvent(BswEvent, ABC):
 
     # BswScheduleEvent method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.23, p.88
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -942,6 +943,7 @@ class BswModeSwitchEvent(BswScheduleEvent):
 
     # BswModeSwitchEvent method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.31, p.95
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getActivation                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -1239,6 +1241,7 @@ class BswModeSenderPolicy(ARObject, VariationPointCapable):
 
     # BswModeSenderPolicy method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.39, p.103
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getAckRequest             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -1333,6 +1336,7 @@ class BswModeReceiverPolicy(ARObject, VariationPointCapable):
 
     # BswModeReceiverPolicy method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.41, p.103
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getEnhancedModeApi                  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -1409,6 +1413,7 @@ class BswBackgroundEvent(BswScheduleEvent):
 
     # BswBackgroundEvent method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.26, p.89
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -1428,6 +1433,7 @@ class BswOsTaskExecutionEvent(BswScheduleEvent):
 
     # BswOsTaskExecutionEvent method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.27, p.89
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -1442,6 +1448,7 @@ class BswExternalTriggerOccurredEvent(BswScheduleEvent):
 
     # BswExternalTriggerOccurredEvent method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.30, p.91
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getTriggerRef  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -1515,6 +1522,7 @@ class BswExclusiveAreaPolicy(BswApiOptions, VariationPointCapable):
 
     # BswExclusiveAreaPolicy method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.17, p.83
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getApiPrinciple       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -3137,6 +3145,7 @@ class BswTriggerDirectImplementation(ARObject, VariationPointCapable):
 
     # BswTriggerDirectImplementation method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.38, p.102
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getCat2Isr              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11

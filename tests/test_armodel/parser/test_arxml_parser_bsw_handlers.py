@@ -603,6 +603,28 @@ class TestExecutableEntityAndInternalBehaviorHandlers:
         assert len(dtm_refs) == 1
         assert dtm_refs[0].getValue() == "/m"
 
+    def test_readInternalBehavior_exclusive_area_reads_identifiable_attrs(self, parser):
+        from armodel.models import BswInternalBehavior
+
+        behavior = BswInternalBehavior(parent=_autosar_root(), short_name="bh")
+        element = _snip(
+            "<SHORT-NAME>BH</SHORT-NAME>"
+            "<EXCLUSIVE-AREAS>"
+            "<EXCLUSIVE-AREA UUID='exclusive-area-uuid-1' S='12345' T='2024-01-01T00:00:00Z'>"
+            "<SHORT-NAME>ea1</SHORT-NAME>"
+            "<CATEGORY>STANDARD</CATEGORY>"
+            "</EXCLUSIVE-AREA>"
+            "</EXCLUSIVE-AREAS>",
+            root_tag="BH",
+        )
+        parser.readInternalBehavior(element, behavior)
+        area = behavior.getExclusiveAreas()[0]
+        assert area.getShortName() == "ea1"
+        assert area.getUuid().getValue() == "exclusive-area-uuid-1"
+        assert area.getChecksum().getValue() == "12345"
+        assert area.getTimestamp() is not None
+        assert area.getCategory().getValue() == "STANDARD"
+
     def test_readInternalBehavior_exclusive_areas_empty_wrapper(self, parser):
         from armodel.models import BswInternalBehavior
 
@@ -649,6 +671,37 @@ class TestExecutableEntityAndInternalBehaviorHandlers:
         assert len(refs) == 2
         assert refs[0].getValue() == "/ea1"
         assert refs[1].getValue() == "/ea2"
+
+    def test_readInternalBehavior_exclusive_area_nesting_order_reads_referrable_attrs(self, parser):
+        from armodel.models import BswInternalBehavior
+
+        behavior = BswInternalBehavior(parent=_autosar_root(), short_name="bh")
+        element = _snip(
+            "<EXCLUSIVE-AREA-NESTING-ORDERS>"
+            "<EXCLUSIVE-AREA-NESTING-ORDER S='12345' T='2024-01-01T00:00:00Z'>"
+            "<SHORT-NAME>o1</SHORT-NAME>"
+            "<SHORT-NAME-FRAGMENTS>"
+            "<SHORT-NAME-FRAGMENT>"
+            "<ROLE>prefix</ROLE>"
+            "<FRAGMENT>PFX</FRAGMENT>"
+            "</SHORT-NAME-FRAGMENT>"
+            "</SHORT-NAME-FRAGMENTS>"
+            "<EXCLUSIVE-AREA-REFS>"
+            "<EXCLUSIVE-AREA-REF DEST='EXCLUSIVE-AREA'>/ea1</EXCLUSIVE-AREA-REF>"
+            "</EXCLUSIVE-AREA-REFS>"
+            "</EXCLUSIVE-AREA-NESTING-ORDER>"
+            "</EXCLUSIVE-AREA-NESTING-ORDERS>",
+            root_tag="BH",
+        )
+        parser.readInternalBehavior(element, behavior)
+        order = behavior.getExclusiveAreaNestingOrders()[0]
+        assert order.getShortName() == "o1"
+        assert order.getChecksum().getValue() == "12345"
+        assert order.getTimestamp().getValue() == "2024-01-01T00:00:00Z"
+        fragments = order.getShortNameFragments()
+        assert len(fragments) == 1
+        assert fragments[0].getRole().getValue() == "prefix"
+        assert fragments[0].getFragment().getValue() == "PFX"
 
 
 # ==================== BswModuleEntity call points and trigger refs ====================

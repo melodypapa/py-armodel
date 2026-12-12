@@ -157,6 +157,7 @@ class ModeDeclaration(AtpStructureElement, AtpBlueprintable, VariationPointCapab
 
     # ModeDeclaration method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.11, p.43
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getValue     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -265,6 +266,7 @@ class ModeDeclarationGroup(AtpType):
 
     # ModeDeclarationGroup method parity checklist:
     # Spec: AUTOSAR_FO_TPS_StandardizationTemplate.pdf, Table C.68, p.197
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] createModeDeclaration        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -532,6 +534,7 @@ class ModeTransition(AtpStructureElement):
 
     # ModeTransition method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.12, p.43
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getEnteredModeRef           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -604,6 +607,7 @@ class ModeErrorBehavior(ARObject):
 
     # ModeErrorBehavior method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.13, p.44
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getDefaultModeRef           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -614,7 +618,7 @@ class ModeErrorBehavior(ARObject):
     def __init__(self):
         super().__init__()
 
-        # This represents the ModeDeclaration that is considered the error mode in the context of the enclosing ModeDeclarationGroup.
+        # This represents the ModeDeclaration that is considered the error mode in the context of the enclosing Mode DeclarationGroup.
         self.defaultModeRef: Optional[RefType] = None
 
         # This represents the ability to define the policy in terms of which default model shall apply in case an error occurs.
@@ -622,7 +626,7 @@ class ModeErrorBehavior(ARObject):
 
     def getDefaultModeRef(self) -> Optional[RefType]:
         """
-        This represents the ModeDeclaration that is considered the error mode in the context of the enclosing ModeDeclarationGroup.
+        This represents the ModeDeclaration that is considered the error mode in the context of the enclosing Mode DeclarationGroup.
 
         Returns:
             Optional[RefType]: The default mode reference
@@ -631,7 +635,7 @@ class ModeErrorBehavior(ARObject):
 
     def setDefaultModeRef(self, value: Optional[RefType]) -> ModeErrorBehavior:
         """
-        This represents the ModeDeclaration that is considered the error mode in the context of the enclosing ModeDeclarationGroup.
+        This represents the ModeDeclaration that is considered the error mode in the context of the enclosing Mode DeclarationGroup.
         A None value is a no-op and does not overwrite an existing value.
 
         Args:
@@ -676,6 +680,7 @@ class ModeErrorReactionPolicyEnum(AREnum):
 
     # ModeErrorReactionPolicyEnum method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.14, p.44
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # (no methods) — enum value form serialized on ModeErrorBehavior.errorReactionPolicy
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11

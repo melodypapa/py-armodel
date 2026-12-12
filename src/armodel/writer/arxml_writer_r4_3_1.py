@@ -7,6 +7,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import Diag
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.SignalServiceTranslation import SignalServiceTranslationPropsSet
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
 from armodel.writer.arxml_writer import (
+    AbstractAccessPoint,
     AbstractCanCommunicationControllerAttributes,
     AbstractServiceInstance,
     ApplicationRecordElement,
@@ -196,6 +197,11 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
         self.logger.warning("Skipping SignalServiceTranslationPropsSet <%s>: not defined in AUTOSAR R4.3.1" % props_set.getShortName())
 
     # BEGIN GENERATED VERSION OVERRIDES
+    def writeAbstractAccessPoint(self, element: ET.Element, obj: AbstractAccessPoint):
+        self.writeIdentifiable(element, obj)
+        if obj.getReturnValueProvision() is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "RETURN-VALUE-PROVISION", "R4.3.1")
+
     def writeAbstractCanCommunicationControllerAttributes(self, element: ET.Element, attributes: AbstractCanCommunicationControllerAttributes):
         self.writeARObject(element, attributes)
         self.setCanControllerFdConfiguration(element, "CAN-CONTROLLER-FD-ATTRIBUTES", attributes.getCanControllerFdAttributes())
@@ -295,6 +301,7 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
 
     def setBswTriggerDirectImplementation(self, element: ET.Element, implementation: BswTriggerDirectImplementation):
         child_element = ET.SubElement(element, "BSW-TRIGGER-DIRECT-IMPLEMENTATION")
+        self.writeARObject(child_element, implementation)
         if implementation.getCat2Isr() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "CAT-2-ISR", "R4.3.1")
         self.setChildElementOptionalRefType(child_element, "MASTERED-TRIGGER-REF", implementation.getMasteredTriggerRef())

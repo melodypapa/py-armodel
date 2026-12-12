@@ -1,3 +1,5 @@
+import inspect
+
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
@@ -131,6 +133,70 @@ class TestExclusiveArea:
 
 
 class TestExecutableEntity:
+    def test_spec_notes(self):
+        """Table 5.3 class note and every per-attribute note verbatim from the R23-11 markdown"""
+        class_note = "Abstraction of executable code."
+        activation_reason_note = (
+            "If the ExecutableEntity provides at least one activation Reason element the RTE resp. BSW Scheduler shall provide means "
+            "to read the activation vector of this executable entity execution. If no activationReason element is provided the feature "
+            "of being able to determine the activating RTEEvent is disabled for this ExecutableEntity."
+        )
+        can_enter_note = (
+            "This means that the executable entity can enter/leave the referenced exclusive area through explicit API calls. "
+            "Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=canEnter.exclusiveArea, canEnter.variation Point.shortLabel "
+            "vh.latestBindingTime=preCompileTime"
+        )
+        nesting_order_note = "This represents the set of ExclusiveAreaNestingOrders recognized by this ExecutableEntity."
+        start_interval_note = "Specifies the time in seconds by which two consecutive starts of an ExecutableEntity are guaranteed to be separated."
+        reentrancy_note = (
+            "The reentrancy level of this ExecutableEntity. See the documentation of the enumeration type ReentrancyLevel Enum for details. "
+            "Please note that nonReentrant interfaces can have also reentrant or multicoreReentrant implementations, and reentrant interfaces "
+            "can also have multicoreReentrant implementations."
+        )
+        runs_inside_note = (
+            "The executable entity runs completely inside the referenced exclusive area. Stereotypes: atpSplitable; atpVariation "
+            "Tags: atp.Splitkey=runsInside.exclusiveArea, runs Inside.variationPoint.shortLabel vh.latestBindingTime=preCompileTime"
+        )
+        sw_addr_note = (
+            "Addressing method related to this code entity. Via an association to the same SwAddrMethod, it can be specified that several "
+            "code entities (even of different modules or components) shall be located in the same memory without already specifying the "
+            "memory section itself."
+        )
+
+        assert ExecutableEntity.__doc__.strip() == class_note
+        assert ExecutableEntity.__init__.__doc__ is None
+        init_source = inspect.getsource(ExecutableEntity.__init__)
+        for note in (
+            activation_reason_note,
+            can_enter_note,
+            nesting_order_note,
+            start_interval_note,
+            reentrancy_note,
+            runs_inside_note,
+            sw_addr_note,
+        ):
+            assert note in init_source, "inline comment must carry the spec Note verbatim"
+
+        for method, note in (
+            ("createActivationReason", activation_reason_note),
+            ("getActivationReasons", activation_reason_note),
+            ("addActivationReason", activation_reason_note),
+            ("getCanEnterRefs", can_enter_note),
+            ("addCanEnterRef", can_enter_note),
+            ("getExclusiveAreaNestingOrderRefs", nesting_order_note),
+            ("addExclusiveAreaNestingOrderRef", nesting_order_note),
+            ("getMinimumStartInterval", start_interval_note),
+            ("setMinimumStartInterval", start_interval_note),
+            ("getReentrancyLevel", reentrancy_note),
+            ("setReentrancyLevel", reentrancy_note),
+            ("getRunsInsideRefs", runs_inside_note),
+            ("addRunsInsideRef", runs_inside_note),
+            ("getSwAddrMethodRef", sw_addr_note),
+            ("setSwAddrMethodRef", sw_addr_note),
+        ):
+            doc = getattr(ExecutableEntity, method).__doc__.strip().splitlines()[0]
+            assert doc == note, "%s docstring must start with the spec Note verbatim" % method
+
     def test_abstract_class_cannot_be_instantiated(self):
         """Test that ExecutableEntity abstract class cannot be instantiated directly"""
         parent = AUTOSAR.getInstance()

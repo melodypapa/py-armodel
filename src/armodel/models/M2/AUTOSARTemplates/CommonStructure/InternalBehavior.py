@@ -55,6 +55,7 @@ class ExclusiveArea(Identifiable, VariationPointCapable):
 
     # ExclusiveArea method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.16, p.82
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -69,6 +70,7 @@ class ExecutableEntity(Identifiable, ABC):
 
     # ExecutableEntity method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.3, p.70
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] createActivationReason           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -117,8 +119,7 @@ class ExecutableEntity(Identifiable, ABC):
 
     def createActivationReason(self, short_name: str) -> ExecutableEntityActivationReason:
         """
-        Creates (or returns an existing) ExecutableEntityActivationReason
-        aggregated by this executable entity.
+        If the ExecutableEntity provides at least one activation Reason element the RTE resp. BSW Scheduler shall provide means to read the activation vector of this executable entity execution. If no activationReason element is provided the feature of being able to determine the activating RTEEvent is disabled for this ExecutableEntity.
 
         Args:
             short_name: The short name of the activation reason
@@ -134,7 +135,7 @@ class ExecutableEntity(Identifiable, ABC):
 
     def getActivationReasons(self) -> List[ExecutableEntityActivationReason]:
         """
-        Gets the activation reasons. If the ExecutableEntity provides at least one activation Reason element the RTE resp. BSW Scheduler shall provide means to read the activation vector of this executable entity execution. If no activationReason element is provided the feature of being able to determine the activating RTEEvent is disabled for this ExecutableEntity.
+        If the ExecutableEntity provides at least one activation Reason element the RTE resp. BSW Scheduler shall provide means to read the activation vector of this executable entity execution. If no activationReason element is provided the feature of being able to determine the activating RTEEvent is disabled for this ExecutableEntity.
 
         Returns:
             List of ExecutableEntityActivationReason instances
@@ -143,7 +144,8 @@ class ExecutableEntity(Identifiable, ABC):
 
     def addActivationReason(self, value: ExecutableEntityActivationReason) -> ExecutableEntity:
         """
-        Adds an activation reason to this executable entity.
+        If the ExecutableEntity provides at least one activation Reason element the RTE resp. BSW Scheduler shall provide means to read the activation vector of this executable entity execution. If no activationReason element is provided the feature of being able to determine the activating RTEEvent is disabled for this ExecutableEntity.
+        Only adds the value if it is not None.
 
         Args:
             value: The activation reason to add
@@ -157,7 +159,7 @@ class ExecutableEntity(Identifiable, ABC):
 
     def getCanEnterRefs(self) -> List[RefType]:
         """
-        Gets the references to exclusive areas. This means that the executable entity can enter/leave the referenced exclusive area through explicit API calls. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=canEnter.exclusiveArea, canEnter.variation Point.shortLabel vh.latestBindingTime=preCompileTime
+        This means that the executable entity can enter/leave the referenced exclusive area through explicit API calls. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=canEnter.exclusiveArea, canEnter.variation Point.shortLabel vh.latestBindingTime=preCompileTime
 
         Returns:
             List of RefType instances
@@ -166,8 +168,8 @@ class ExecutableEntity(Identifiable, ABC):
 
     def addCanEnterRef(self, value: RefType) -> ExecutableEntity:
         """
-        Adds a reference to an exclusive area that this executable entity can
-        enter/leave through explicit API calls.
+        This means that the executable entity can enter/leave the referenced exclusive area through explicit API calls. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=canEnter.exclusiveArea, canEnter.variation Point.shortLabel vh.latestBindingTime=preCompileTime
+        Only adds the value if it is not None.
 
         Args:
             value: The exclusive area reference to add
@@ -181,7 +183,7 @@ class ExecutableEntity(Identifiable, ABC):
 
     def getExclusiveAreaNestingOrderRefs(self) -> List[RefType]:
         """
-        Gets the references to exclusive area nesting orders. This represents the set of ExclusiveAreaNestingOrders recognized by this ExecutableEntity.
+        This represents the set of ExclusiveAreaNestingOrders recognized by this ExecutableEntity.
 
         Returns:
             List of RefType instances
@@ -190,8 +192,8 @@ class ExecutableEntity(Identifiable, ABC):
 
     def addExclusiveAreaNestingOrderRef(self, value: RefType) -> ExecutableEntity:
         """
-        Adds a reference to an ExclusiveAreaNestingOrder recognized by this
-        executable entity.
+        This represents the set of ExclusiveAreaNestingOrders recognized by this ExecutableEntity.
+        Only adds the value if it is not None.
 
         Args:
             value: The ExclusiveAreaNestingOrder reference to add
@@ -205,7 +207,7 @@ class ExecutableEntity(Identifiable, ABC):
 
     def getMinimumStartInterval(self) -> Optional[TimeValue]:
         """
-        Gets the minimum start interval. Specifies the time in seconds by which two consecutive starts of an ExecutableEntity are guaranteed to be separated.
+        Specifies the time in seconds by which two consecutive starts of an ExecutableEntity are guaranteed to be separated.
 
         Returns:
             TimeValue: The minimum start interval
@@ -214,7 +216,7 @@ class ExecutableEntity(Identifiable, ABC):
 
     def setMinimumStartInterval(self, value: Optional[TimeValue]) -> ExecutableEntity:
         """
-        Sets the minimum start interval. Specifies the time in seconds by which two consecutive starts of an ExecutableEntity are guaranteed to be separated.
+        Specifies the time in seconds by which two consecutive starts of an ExecutableEntity are guaranteed to be separated.
         Only sets the value if it is not None.
 
         Args:
@@ -243,7 +245,7 @@ class ExecutableEntity(Identifiable, ABC):
 
     def getReentrancyLevel(self) -> Optional[ReentrancyLevelEnum]:
         """
-        Gets the reentrancy level. The reentrancy level of this ExecutableEntity. See the documentation of the enumeration type ReentrancyLevel Enum for details. Please note that nonReentrant interfaces can have also reentrant or multicoreReentrant implementations, and reentrant interfaces can also have multicoreReentrant implementations.
+        The reentrancy level of this ExecutableEntity. See the documentation of the enumeration type ReentrancyLevel Enum for details. Please note that nonReentrant interfaces can have also reentrant or multicoreReentrant implementations, and reentrant interfaces can also have multicoreReentrant implementations.
 
         Returns:
             ReentrancyLevelEnum: The reentrancy level
@@ -252,7 +254,7 @@ class ExecutableEntity(Identifiable, ABC):
 
     def setReentrancyLevel(self, value: Optional[ReentrancyLevelEnum]) -> ExecutableEntity:
         """
-        Sets the reentrancy level. The reentrancy level of this ExecutableEntity. See the documentation of the enumeration type ReentrancyLevel Enum for details. Please note that nonReentrant interfaces can have also reentrant or multicoreReentrant implementations, and reentrant interfaces can also have multicoreReentrant implementations.
+        The reentrancy level of this ExecutableEntity. See the documentation of the enumeration type ReentrancyLevel Enum for details. Please note that nonReentrant interfaces can have also reentrant or multicoreReentrant implementations, and reentrant interfaces can also have multicoreReentrant implementations.
         Only sets the value if it is not None.
 
         Args:
@@ -267,7 +269,7 @@ class ExecutableEntity(Identifiable, ABC):
 
     def getRunsInsideRefs(self) -> List[RefType]:
         """
-        Gets the references to exclusive areas. The executable entity runs completely inside the referenced exclusive area. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=runsInside.exclusiveArea, runs Inside.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
+        The executable entity runs completely inside the referenced exclusive area. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=runsInside.exclusiveArea, runs Inside.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
 
         Returns:
             List of RefType instances
@@ -276,8 +278,8 @@ class ExecutableEntity(Identifiable, ABC):
 
     def addRunsInsideRef(self, value: RefType) -> ExecutableEntity:
         """
-        Adds a reference to an exclusive area that this executable entity runs
-        completely inside.
+        The executable entity runs completely inside the referenced exclusive area. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=runsInside.exclusiveArea, runs Inside.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
+        Only adds the value if it is not None.
 
         Args:
             value: The exclusive area reference to add
@@ -291,7 +293,7 @@ class ExecutableEntity(Identifiable, ABC):
 
     def getSwAddrMethodRef(self) -> Optional[RefType]:
         """
-        Gets the software address method reference. Addressing method related to this code entity. Via an association to the same SwAddrMethod, it can be specified that several code entities (even of different modules or components) shall be located in the same memory without already specifying the memory section itself.
+        Addressing method related to this code entity. Via an association to the same SwAddrMethod, it can be specified that several code entities (even of different modules or components) shall be located in the same memory without already specifying the memory section itself.
 
         Returns:
             RefType: The software address method reference
@@ -300,7 +302,7 @@ class ExecutableEntity(Identifiable, ABC):
 
     def setSwAddrMethodRef(self, value: Optional[RefType]) -> ExecutableEntity:
         """
-        Sets the software address method reference. Addressing method related to this code entity. Via an association to the same SwAddrMethod, it can be specified that several code entities (even of different modules or components) shall be located in the same memory without already specifying the memory section itself.
+        Addressing method related to this code entity. Via an association to the same SwAddrMethod, it can be specified that several code entities (even of different modules or components) shall be located in the same memory without already specifying the memory section itself.
         Only sets the value if it is not None.
 
         Args:
@@ -322,6 +324,7 @@ class InternalBehavior(AtpStructureElement, ABC):
 
     # InternalBehavior method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.1, p.65
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] createConstantMemory            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -579,6 +582,7 @@ class ExclusiveAreaNestingOrder(Referrable, VariationPointCapable):
 
     # ExclusiveAreaNestingOrder method parity checklist:
     # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.19, p.84
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getExclusiveAreaRefs    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
