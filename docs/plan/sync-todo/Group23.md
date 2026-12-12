@@ -732,8 +732,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION + SPEC-BASE under-derived + DOCTAIL) → full re-sync 2026-12-12: class + mirrored test + imports + export moved to DiagnosticExtract/CommonDiagnostics.py (Rule 0007); base corrected ARElement → DiagnosticCommonElement (most-derived in Base row, Rule 0001.2); `Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime` tail restored verbatim on getId/setId. 9a re-run 2026-12-12: audit PASS for this class and both concrete subclasses, 27 targeted tests passed, 50 integration passed, 26771 full-unit passed, annotation gate + set-based + lint green; 9b confirmed 2026-12-12 (user instruction), `# Spec verified: R23-11` written; sync commit `41b604133`
 
-- [ ] `DiagnosticParameter` — DiagnosticAbstractParameter — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.5, p.36
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py
+- [x] `DiagnosticParameter` — DiagnosticAbstractParameter — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.5, p.36 — synced 2026-12-12 (9b confirmed), commit `d3d99786e`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ArObject.py)
   - note (Step 1): own table = DEXT Table 4.5 (md body L969-977, caption L967); Base most-derived = `DiagnosticAbstractParameter` — UN-SYNCED STUB (queued Group23 Table 4.8, later batch): only own rows modeled (ident, supportInfo), no base members fabricated; VP-capable per Rule 0020 (XSD group L40573 carries VARIATION-POINT, Applicable for DiagnosticDataIdentifier.dataElement) → VariationPointCapable mixin.
   - note (Step 6): DATA-ELEMENTS identity-only debt replaced — readDiagnosticDataIdentifier/readDiagnosticParameter + writeDiagnosticParameter now read/write real DIAGNOSTIC-PARAMETER items; recorded deviation (Rule 0005): cross-package DiagnosticParameterIdent import uses a function-local import in createIdent + TYPE_CHECKING annotation name (eager bottom import in ArObject.py — model-graph root — explodes the SWComponentTemplate/CommonStructure bootstrap); identity-only debt remains for IDENT child (Group23 Table 4.7) and SUPPORT-INFO child (Group24 Table 4.128).
   - [x] Step 1 — Sync members & description from spec
@@ -744,7 +744,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (11 passed / 0 failed test_ArObject.py::TestDiagnosticParameter, tests/test_armodel/parser/test_diagnostic_parameter.py, tests/test_armodel/writer/test_writer_diagnostic_parameter.py); 9b deferred to batch confirmation (user instruction); sync commit `d1dafe3f0`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package CommonDiagnostics, class sat in ArObject.py; DOCTAIL: `Stereotypes: atpIdentityContributor` tail missing on getIdent — and createIdent — docstring) → full re-sync 2026-12-12: class + mirrored test + every import site + top-level export moved to DiagnosticExtract/CommonDiagnostics.py (Rule 0007), tail restored verbatim on all three ident doc sites. 9a re-run 2026-12-12: audit PASS, 82 targeted tests passed (model/parser/writer + annotation gate + integration), full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 29 changed files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `d3d99786e`
 
 - [ ] `DiagnosticParameterElement` — Identifiable — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.6, p.36
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/Identifiable.py
