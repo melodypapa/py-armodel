@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 943 | 49.3% |
+| [x] Done | 944 | 49.3% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 942 | 49.2% |
+| [ ] Deferred | 941 | 49.2% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -649,7 +649,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticPowertrainFreezeFrame`                       | [ ] Deferred| b742a3633b                               | Group25          |
 | `DiagnosticProcessingStyleEnum`                         | [x] Done    | d07b0d0144                               | Group14          |
 | `DiagnosticProofOfOwnership`                            | [ ] Deferred| 3ef2fb8c98                               | Group24          |
-| `DiagnosticProtocol`                                    | [ ] Deferred| 7324a51f2a                               | Group23          |
+| `DiagnosticProtocol`                                    | [x] Done    | 0794b07002                               | Group23          |
 | `DiagnosticReadDTCInformation`                          | [ ] Deferred| 9ac51b650d                               | Group24          |
 | `DiagnosticReadDTCInformationClass`                     | [ ] Deferred| 4b113a2dec                               | Group24          |
 | `DiagnosticReadDataByIdentifier`                        | [ ] Deferred| e21b844ed0                               | Group24          |

@@ -821,8 +821,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package DiagnosticExtract::DiagnosticContribution, class sat in ARPackage.py; ROWS: stale checklist row `getReferrableElementRefs` vs actual `getElementRefs`, fixed to `getElementRefs` per Rule 0001.5) → full re-sync 2026-12-12: class + mirrored test + every import site + top-level export moved to DiagnosticExtract/DiagnosticContribution.py (Rule 0007). 9a re-run 2026-12-12: audit PASS (base ARElement, 7 rows in source order, SPACING/DOCTAIL/BASE/MEMBER clean), 80 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 11 changed files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `2d069e618`
 
-- [ ] `DiagnosticProtocol` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.15, p.58
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
+- [x] `DiagnosticProtocol` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.15, p.58 — synced 2026-12-12 (9b confirmed), commit `0794b0700`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/DiagnosticContribution.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ARPackage.py)
   - Note: Base most-derived = `ARElement` (Table 4.15 Base chain incl.
     DiagnosticCommonElement; ARElement is the most-derived model class).
     Attrs: diagnosticConnection (`*` ref → diagnosticConnectionRefs), priority
@@ -838,7 +838,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (95 passed / 0 failed test_ARPackage.py + test_diagnostic_protocol.py + test_writer_diagnostic_protocol.py); 9b deferred to batch confirmation (user instruction); sync commit `7324a51f2`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package DiagnosticExtract::DiagnosticContribution, class sat in ARPackage.py; SPEC-BASE: under-derived ARElement vs DiagnosticCommonElement) → full re-sync 2026-12-12: class + mirrored test + every import site + top-level export moved to DiagnosticExtract/DiagnosticContribution.py (Rule 0007); base rebased ARElement → DiagnosticCommonElement (most-derived in Base row, Rule 0001.2; 41b604133 precedent), stub registry re-pointed to new module/base. 9a re-run 2026-12-12: audit PASS (base DiagnosticCommonElement, 11 rows in source order, SPACING/DOCTAIL/BASE/MEMBER/WRITE-ORDER clean), 88 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 9 changed files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `0794b0700`
 
 - [x] `TpConnectionIdent` — Referrable — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.18, p.61; also CP_TPS_SystemTemplate Table 6.273, p.633 — already verified (short-circuit 2026-10-01)
   - note: already-verified short-circuit 2026-10-01 (Group23-25 batch header rule) — `# Spec verified: R23-11` marker present in src; quick deviation check clean (marker + `# Spec:` line + method checklist with no open rows + importable via armodel.models; class already reviewed by its stamped pass, no drift found). 9 steps not re-run (Rule 0012.3); stamp confirmation not required — already stamped.

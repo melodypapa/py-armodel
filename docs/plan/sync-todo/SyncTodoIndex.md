@@ -1021,7 +1021,7 @@ Status: **74/74** completed
 
 ## Group23
 
-Status: **59/75** completed
+Status: **60/75** completed
 
 | Class Name                                        | Status       | Commit ID  |
 | ------------------------------------------------- | ------------ | ---------- |
@@ -1083,7 +1083,7 @@ Status: **59/75** completed
 | `DiagnosticAbstractParameter`                     | [x] Done     | 59a05fadb1 |
 | `DiagnosticDataElement`                           | [x] Done     | 38af8d9723 |
 | `DiagnosticContributionSet`                       | [x] Done     | 2d069e6182 |
-| `DiagnosticProtocol`                              | [ ] Pending* | 7324a51f2a |
+| `DiagnosticProtocol`                              | [x] Done     | 0794b07002 |
 | `TpConnectionIdent`                               | [x] Done     | 99f16acc57 |
 | `DiagnosticCommonProps`                           | [ ] Pending* | 0b2c7c2fa7 |
 | `DiagnosticOccurrenceCounterProcessingEnum`       | [ ] Pending* | 5d402fe9da |
