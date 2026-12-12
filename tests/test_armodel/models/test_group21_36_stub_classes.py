@@ -911,7 +911,7 @@ STUBS = [
         "ARObject",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CommonService",
         "DiagnosticCustomServiceClass",
         "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService",
         "DiagnosticServiceClass",
