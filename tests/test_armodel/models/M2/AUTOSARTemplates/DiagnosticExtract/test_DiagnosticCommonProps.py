@@ -1,11 +1,11 @@
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticCommonProps import DiagnosticCommonProps
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticCommonProps import DiagnosticCommonProps, DiagnosticOccurrenceCounterProcessingEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import DiagnosticDebounceAlgorithmProps
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
+    AREnum,
     Boolean,
     ByteOrderEnum,
     DiagnosticEventCombinationBehaviorEnum,
     DiagnosticEventCombinationReportingBehaviorEnum,
-    DiagnosticOccurrenceCounterProcessingEnum,
     PositiveInteger,
     TimeValue,
 )
@@ -215,3 +215,34 @@ class TestDiagnosticCommonProps:
         result = obj.setResponseOnSecondDeclinedRequest(None)
         assert result is obj  # method chaining with None
         assert obj.getResponseOnSecondDeclinedRequest() is value  # None is a no-op
+
+
+class TestDiagnosticOccurrenceCounterProcessingEnum:
+    """
+    Test class for DiagnosticOccurrenceCounterProcessingEnum functionality.
+
+    Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.20, p.66
+    """
+
+    def test_initialization(self):
+        """
+        Test DiagnosticOccurrenceCounterProcessingEnum initialization with the spec literals in displayed order.
+        """
+        enum = DiagnosticOccurrenceCounterProcessingEnum()
+
+        assert enum is not None
+        assert isinstance(enum, AREnum)
+        assert enum.getEnumValues() == ["CONFIRMED-DTC-BIT", "TEST-FAILED-BIT"]
+
+    def test_enum_values(self):
+        """
+        Test DiagnosticOccurrenceCounterProcessingEnum member values.
+        """
+        enum = DiagnosticOccurrenceCounterProcessingEnum()
+
+        assert DiagnosticOccurrenceCounterProcessingEnum.CONFIRMED_DTC_BIT == "CONFIRMED-DTC-BIT"
+        assert DiagnosticOccurrenceCounterProcessingEnum.TEST_FAILED_BIT == "TEST-FAILED-BIT"
+
+        assert enum.validateEnumValue("CONFIRMED-DTC-BIT") is True
+        assert enum.validateEnumValue("TEST-FAILED-BIT") is True
+        assert enum.validateEnumValue("invalid") is False

@@ -4,11 +4,11 @@ from typing import TYPE_CHECKING, List, Optional
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
+    AREnum,
     Boolean,
     ByteOrderEnum,
     DiagnosticEventCombinationBehaviorEnum,
     DiagnosticEventCombinationReportingBehaviorEnum,
-    DiagnosticOccurrenceCounterProcessingEnum,
     PositiveInteger,
     TimeValue,
 )
@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 if TYPE_CHECKING:
     from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import DiagnosticDebounceAlgorithmProps
 
-__all__ = ["DiagnosticCommonProps"]
+__all__ = ["DiagnosticCommonProps", "DiagnosticOccurrenceCounterProcessingEnum"]
 
 
 class DiagnosticCommonProps(ARObject):
@@ -263,3 +263,30 @@ class DiagnosticCommonProps(ARObject):
         if value is not None:
             self.typeOfEventCombinationSupported = value
         return self
+
+
+class DiagnosticOccurrenceCounterProcessingEnum(AREnum):
+    """
+    The occurrence counter triggering types.
+    """
+
+    # DiagnosticOccurrenceCounterProcessingEnum method parity checklist:
+    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.20, p.66
+    # Spec verified: R23-11
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # (no methods)
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+
+    # The occurrence counter is incremented when TestFailed bit transitions from 0 to 1 if the fault confirmation was successful (ConfirmedDTC bit is already set). Tags: atp.EnumerationLiteralIndex=0
+    CONFIRMED_DTC_BIT = "CONFIRMED-DTC-BIT"
+
+    # The occurrence counter is incremented when TestFailed bit transitions from 0 to 1 (and the fault confirmation is not considered). Tags: atp.EnumerationLiteralIndex=1
+    TEST_FAILED_BIT = "TEST-FAILED-BIT"
+
+    def __init__(self):
+        super().__init__(
+            [
+                DiagnosticOccurrenceCounterProcessingEnum.CONFIRMED_DTC_BIT,
+                DiagnosticOccurrenceCounterProcessingEnum.TEST_FAILED_BIT,
+            ]
+        )
