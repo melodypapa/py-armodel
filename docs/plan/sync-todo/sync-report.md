@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 932 | 48.7% |
+| [x] Done | 933 | 48.8% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 953 | 49.8% |
+| [ ] Deferred | 952 | 49.8% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -184,7 +184,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswInterruptEvent`                                     | [x] Done    | acf1e772ac                               | Group22          |
 | `BswMgrNeeds`                                           | [x] Done    | 628464ed64                               | Group4           |
 | `BswModeManagerErrorEvent`                              | [x] Done    | 91083c1916                               | Group13          |
-| `BswModeReceiverPolicy`                                 | [ ] Deferred| 2b15f92b16                               | Group22          |
+| `BswModeReceiverPolicy`                                 | [x] Done    | 2b15f92b16                               | Group22          |
 | `BswModeSenderPolicy`                                   | [x] Done    | af6d69bbfa                               | Group22          |
 | `BswModeSwitchAckRequest`                               | [x] Done    | 8d9cad6b3c                               | Group13          |
 | `BswModeSwitchEvent`                                    | [x] Done    | af5498712f                               | Group22          |

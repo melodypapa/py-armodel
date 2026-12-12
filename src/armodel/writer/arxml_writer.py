@@ -9315,6 +9315,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def setBswModeReceiverPolicy(self, element: ET.Element, policy: BswModeReceiverPolicy):
         child_element = ET.SubElement(element, "BSW-MODE-RECEIVER-POLICY")
+        self.writeARObject(child_element, policy)
         self.setChildElementOptionalBooleanValue(child_element, "ENHANCED-MODE-API", policy.getEnhancedModeApi())
         self.setChildElementOptionalRefType(child_element, "REQUIRED-MODE-GROUP-REF", policy.getRequiredModeGroupRef())
         self.setChildElementOptionalBooleanValue(child_element, "SUPPORTS-ASYNCHRONOUS-MODE-SWITCH", policy.getSupportsAsynchronousModeSwitch())

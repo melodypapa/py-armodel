@@ -328,6 +328,7 @@ class TestBswModeReceiverPolicy:
         policy.setEnhancedModeApi(_bool(False))
         policy.setRequiredModeGroupRef(_ref("/Pkg/RMdg", "MODE-DECLARATION-GROUP-PROTOTYPE"))
         policy.setSupportsAsynchronousModeSwitch(_bool(True))
+        policy.setTimestamp(DateTime().setValue("2024-01-01T00:00:00Z"))
         behavior.addModeReceiverPolicy(policy)
 
         raw, behavior_2 = _reload(tmp_path, document, "mrp.arxml")
@@ -337,6 +338,7 @@ class TestBswModeReceiverPolicy:
         assert policies[0].getRequiredModeGroupRef().getValue() == "/Pkg/RMdg"
         assert policies[0].getRequiredModeGroupRef().getDest() == "MODE-DECLARATION-GROUP-PROTOTYPE"
         assert policies[0].getSupportsAsynchronousModeSwitch().getValue() is True
+        assert policies[0].getTimestamp().getValue() == "2024-01-01T00:00:00Z"
         assert raw.index("ENHANCED-MODE-API") < raw.index("REQUIRED-MODE-GROUP-REF") < raw.index("SUPPORTS-ASYNCHRONOUS-MODE-SWITCH")
 
     def test_round_trip_empty_policy(self, tmp_path):

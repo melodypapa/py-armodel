@@ -5667,6 +5667,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def getBswModeReceiverPolicy(self, element: ET.Element) -> BswModeReceiverPolicy:
         policy = BswModeReceiverPolicy()
+        self.readARObject(element, policy)
         policy.setEnhancedModeApi(self.getChildElementOptionalBooleanValue(element, "ENHANCED-MODE-API"))
         policy.setRequiredModeGroupRef(self.getChildElementOptionalRefType(element, "REQUIRED-MODE-GROUP-REF"))
         policy.setSupportsAsynchronousModeSwitch(self.getChildElementOptionalBooleanValue(element, "SUPPORTS-ASYNCHRONOUS-MODE-SWITCH"))
