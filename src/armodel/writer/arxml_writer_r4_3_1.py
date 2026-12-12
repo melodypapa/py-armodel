@@ -301,6 +301,7 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
 
     def setBswTriggerDirectImplementation(self, element: ET.Element, implementation: BswTriggerDirectImplementation):
         child_element = ET.SubElement(element, "BSW-TRIGGER-DIRECT-IMPLEMENTATION")
+        self.writeARObject(child_element, implementation)
         if implementation.getCat2Isr() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "CAT-2-ISR", "R4.3.1")
         self.setChildElementOptionalRefType(child_element, "MASTERED-TRIGGER-REF", implementation.getMasteredTriggerRef())

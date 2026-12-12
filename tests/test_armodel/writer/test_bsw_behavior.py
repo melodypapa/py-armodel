@@ -19,6 +19,7 @@ from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import (
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.InternalBehavior import ApiPrincipleEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Boolean,
+    DateTime,
     Identifier,
     PositiveInteger,
     RefType,
@@ -256,6 +257,7 @@ class TestBswTriggerDirectImplementation:
         implementation.setCat2Isr(Identifier().setValue("OsIsr1"))
         implementation.setMasteredTriggerRef(_ref("/Pkg/Trig", "TRIGGER"))
         implementation.setTask(Identifier().setValue("OsTask1"))
+        implementation.setTimestamp(DateTime().setValue("2024-01-01T00:00:00Z"))
         behavior.addTriggerDirectImplementation(implementation)
 
         raw, behavior_2 = _reload(tmp_path, document, "tdi.arxml")
@@ -265,6 +267,7 @@ class TestBswTriggerDirectImplementation:
         assert implementations[0].getMasteredTriggerRef().getValue() == "/Pkg/Trig"
         assert implementations[0].getMasteredTriggerRef().getDest() == "TRIGGER"
         assert implementations[0].getTask().getValue() == "OsTask1"
+        assert implementations[0].getTimestamp().getValue() == "2024-01-01T00:00:00Z"
         assert raw.index("CAT-2-ISR") < raw.index("MASTERED-TRIGGER-REF") < raw.index("TASK")
 
     def test_no_wrapper_when_no_implementations(self, tmp_path):

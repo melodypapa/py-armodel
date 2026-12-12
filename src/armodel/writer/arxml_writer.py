@@ -9341,6 +9341,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def setBswTriggerDirectImplementation(self, element: ET.Element, implementation: BswTriggerDirectImplementation):
         child_element = ET.SubElement(element, "BSW-TRIGGER-DIRECT-IMPLEMENTATION")
+        self.writeARObject(child_element, implementation)
         self.setChildElementOptionalIdentifier(child_element, "CAT-2-ISR", implementation.getCat2Isr())
         self.setChildElementOptionalRefType(child_element, "MASTERED-TRIGGER-REF", implementation.getMasteredTriggerRef())
         self.setChildElementOptionalIdentifier(child_element, "TASK", implementation.getTask())

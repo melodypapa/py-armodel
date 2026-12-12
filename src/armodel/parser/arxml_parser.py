@@ -5691,6 +5691,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def getBswTriggerDirectImplementation(self, element: ET.Element) -> BswTriggerDirectImplementation:
         implementation = BswTriggerDirectImplementation()
+        self.readARObject(element, implementation)
         implementation.setCat2Isr(self.getChildElementOptionalIdentifier(element, "CAT-2-ISR"))
         implementation.setMasteredTriggerRef(self.getChildElementOptionalRefType(element, "MASTERED-TRIGGER-REF"))
         implementation.setTask(self.getChildElementOptionalIdentifier(element, "TASK"))
