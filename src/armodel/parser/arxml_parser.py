@@ -682,6 +682,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.RolesAndRights import A
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import (
     DiagnosticAbstractDataIdentifier,
     DiagnosticAbstractParameter,
+    DiagnosticDataElement,
     DiagnosticDataIdentifier,
     DiagnosticDynamicDataIdentifier,
     DiagnosticParameter,
@@ -846,7 +847,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DdsCpTopic,
     Describable,
     DiagnosticAuthTransmitCertificateEvaluation,
-    DiagnosticDataElement,
     DiagnosticDebounceAlgorithmProps,
     DiagnosticRequestRoutineResults,
     DiagnosticRoutineSubfunction,
