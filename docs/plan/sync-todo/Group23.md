@@ -718,8 +718,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION only) → full re-sync 2026-12-12: class + mirrored test + imports + export moved to DiagnosticExtract/CommonDiagnostics.py (Rule 0007); class Note drift fixed — `Tags: atp.recommendedPackage=DiagnosticDataIdentifiers` tail restored verbatim (Rule 0012.2.5.3). 9a re-run 2026-12-12: audit PASS, 26 targeted tests passed, 50 integration passed, 26771 full-unit passed, annotation gate + set-based + lint green; 9b confirmed 2026-12-12 (user instruction), `# Spec verified: R23-11` written; sync commit `0c273e83f`
 
-- [ ] `DiagnosticAbstractDataIdentifier` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.4, p.34
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
+- [x] `DiagnosticAbstractDataIdentifier` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.4, p.34 — synced 2026-12-12 (9b confirmed), commit `41b604133`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ARPackage.py)
   - note (Step 1): own table = DEXT Table 4.4 (md body L923-931, caption L921); abstract Class; Base most-derived = `ARElement`; single attr `id` (PositiveInteger 0..1 attr, atpVariation) — Kind=attr with atpVariation is attribute-value variation only, NO class VP capability (Rule 0020; XSD group has no VARIATION-POINT); constr_1793 appended to class docstring.
   - note (Step 6): XSD wraps ID in POSITIVE-INTEGER-VALUE-VARIATION-POINT (unlike DiagnosticSession's plain POSITIVE-INTEGER ID) — wrapper absorbed in `readDiagnosticAbstractDataIdentifier`/`writeDiagnosticAbstractDataIdentifier`; model keeps the PDF type PositiveInteger. Abstract base owns the reusable helpers (Rule 0001.7); no ARPackage element dispatch (no standalone element) — concrete subclasses wire it at their own syncs.
   - [x] Step 1 — Sync members & description from spec
@@ -730,7 +730,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (9 passed / 0 failed test_ARPackage.py::TestDiagnosticAbstractDataIdentifier, tests/test_armodel/parser/test_diagnostic_abstract_data_identifier.py, tests/test_armodel/writer/test_writer_diagnostic_abstract_data_identifier.py); 9b deferred to batch confirmation (user instruction); sync commit `d32c58534`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION + SPEC-BASE under-derived + DOCTAIL) → full re-sync 2026-12-12: class + mirrored test + imports + export moved to DiagnosticExtract/CommonDiagnostics.py (Rule 0007); base corrected ARElement → DiagnosticCommonElement (most-derived in Base row, Rule 0001.2); `Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime` tail restored verbatim on getId/setId. 9a re-run 2026-12-12: audit PASS for this class and both concrete subclasses, 27 targeted tests passed, 50 integration passed, 26771 full-unit passed, annotation gate + set-based + lint green; 9b confirmed 2026-12-12 (user instruction), `# Spec verified: R23-11` written; sync commit `41b604133`
 
 - [ ] `DiagnosticParameter` — DiagnosticAbstractParameter — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.5, p.36
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py

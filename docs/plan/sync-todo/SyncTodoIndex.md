@@ -1021,7 +1021,7 @@ Status: **74/74** completed
 
 ## Group23
 
-Status: **52/75** completed
+Status: **53/75** completed
 
 | Class Name                                        | Status       | Commit ID  |
 | ------------------------------------------------- | ------------ | ---------- |
@@ -1076,7 +1076,7 @@ Status: **52/75** completed
 | `RuntimeError`                                    | [x] Done     | 8d3c14f9ce |
 | `DiagnosticDataIdentifier`                        | [x] Done     | c2b240c786 |
 | `DiagnosticDynamicDataIdentifier`                 | [x] Done     | 0c273e83f6 |
-| `DiagnosticAbstractDataIdentifier`                | [ ] Pending* | d32c585340 |
+| `DiagnosticAbstractDataIdentifier`                | [x] Done     | 41b6041330 |
 | `DiagnosticParameter`                             | [ ] Pending* | d1dafe3f06 |
 | `DiagnosticParameterElement`                      | [ ] Pending* | e626d82fd2 |
 | `DiagnosticParameterIdent`                        | [ ] Pending* | d666ff9ed7 |
