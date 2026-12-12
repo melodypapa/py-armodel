@@ -4,6 +4,12 @@ Changelog
 Version 1.9.10 (Unreleased)
 ---------------------------
 
+* Bundled and registered the R19-03 ``AUTOSAR_00047.xsd``, R26-11
+  ``AUTOSAR_00055.xsd`` and the plain R25-11 ``AUTOSAR_00054.xsd`` variants for
+  XSD validation, so ``setARRelease()`` and release sniffing work for those
+  releases and their documents are validated on load and save; the obsolete
+  ``autosar/R4.4.0/xsd/xml.xsd`` mirror is removed while the shared bundled copy
+  remains available to the resolver
 * Fixed the release-specific writers (``ARXMLWriterR4_3_1`` and
   ``ARXMLWriterR23_11``) dropping the computed contents of ``COMPU-SCALE`` and
   the ``SDX-REF``/``SDXF`` of ``SDG``; the override generator now reads schema

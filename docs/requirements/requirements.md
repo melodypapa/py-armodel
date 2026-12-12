@@ -39,7 +39,7 @@ All existing requirements in this document are currently at maturity level **acc
 
 **Description**: The system shall support the following AUTOSAR release versions:
 - 4.0.3, 4.1.0, 4.2.1, 4.3.0, 4.3.1, 4.4.0
-- R19-11, R20-11, R21-11, R22-11, R23-11, R24-11
+- R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
 
 ---
 
