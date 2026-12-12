@@ -1435,7 +1435,7 @@ STUBS = [
         "DiagnosticAbstractParameter",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics",
         "DiagnosticParameterElement",
         "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable",
         "Identifiable",
