@@ -704,8 +704,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION misplacement + DOCTAIL tail gap) → full re-sync 2026-12-12: class + mirrored test + all imports + export moved to DiagnosticExtract/CommonDiagnostics.py (Rule 0007); all docstrings/Notes rewritten verbatim incl. both Tags tails. 9a re-run 2026-12-12: audit PASS, 23 targeted tests passed, 50 integration passed, 26769 full-unit passed, annotation gate + set-based + lint green; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `c2b240c78`
 
-- [ ] `DiagnosticDynamicDataIdentifier` — DiagnosticAbstractDataIdentifier — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.3, p.34
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
+- [x] `DiagnosticDynamicDataIdentifier` — DiagnosticAbstractDataIdentifier — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.3, p.34 — synced 2026-12-12 (9b confirmed), commit `0c273e83f`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ARPackage.py)
   - note (Step 1): own table = DEXT Table 4.3 (md caption L910, body L912-919); attribute table renders no rows (`-`), matching XSD group L35097 (empty sequence) — no own attributes; Base most-derived = `DiagnosticAbstractDataIdentifier`.
   - note (Step 6): full 5-place pattern — ARPackage `createDiagnosticDynamicDataIdentifier` factory + readARPackageElements DIAGNOSTIC-DYNAMIC-DATA-IDENTIFIER branch + writeARPackageElement isinstance branch; own reader/writer delegate to the base helpers.
   - [x] Step 1 — Sync members & description from spec
@@ -716,7 +716,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (10 passed / 0 failed test_ARPackage.py::TestDiagnosticDynamicDataIdentifier, tests/test_armodel/parser/test_diagnostic_dynamic_data_identifier.py, tests/test_armodel/writer/test_writer_diagnostic_dynamic_data_identifier.py); 9b deferred to batch confirmation (user instruction); sync commit `6127bd9f0`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION only) → full re-sync 2026-12-12: class + mirrored test + imports + export moved to DiagnosticExtract/CommonDiagnostics.py (Rule 0007); class Note drift fixed — `Tags: atp.recommendedPackage=DiagnosticDataIdentifiers` tail restored verbatim (Rule 0012.2.5.3). 9a re-run 2026-12-12: audit PASS, 26 targeted tests passed, 50 integration passed, 26771 full-unit passed, annotation gate + set-based + lint green; 9b confirmed 2026-12-12 (user instruction), `# Spec verified: R23-11` written; sync commit `0c273e83f`
 
 - [ ] `DiagnosticAbstractDataIdentifier` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.4, p.34
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
