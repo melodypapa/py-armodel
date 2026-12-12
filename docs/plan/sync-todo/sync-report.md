@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 949 | 49.6% |
+| [x] Done | 950 | 49.7% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 936 | 48.9% |
+| [ ] Deferred | 935 | 48.9% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -535,7 +535,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticControlEnableMaskBit`                        | [ ] Deferred| e7a05b899d                               | Group24          |
 | `DiagnosticControlNeeds`                                | [x] Done    | d0a1134e3b                               | Group4           |
 | `DiagnosticCustomServiceClass`                          | [ ] Deferred| 259d8d82a3                               | Group23          |
-| `DiagnosticCustomServiceInstance`                       | [ ] Deferred| 6beeb07b01                               | Group23          |
+| `DiagnosticCustomServiceInstance`                       | [x] Done    | eaaa35969b                               | Group23          |
 | `DiagnosticDataByIdentifier`                            | [ ] Deferred| 06afa0fffc                               | Group24          |
 | `DiagnosticDataElement`                                 | [x] Done    | 38af8d9723                               | Group23          |
 | `DiagnosticDataIdentifier`                              | [x] Done    | c2b240c786                               | Group23          |

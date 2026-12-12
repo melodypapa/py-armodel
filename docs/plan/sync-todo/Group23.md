@@ -952,8 +952,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package DiagnosticExtract::DiagnosticCommonProps, enum sat in PrimitiveTypes.py) → full re-sync 2026-12-12: enum + mirrored test + every import site + top-level export moved to DiagnosticCommonProps.py (Rule 0007, mirroring 6551f74f2); runtime export verified; spec "Chronlogical" spelling preserved. 9a re-run 2026-12-12: audit PASS, 79 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 7 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `6fc691b22`
 
-- [ ] `DiagnosticCustomServiceInstance` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.27, p.70
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
+- [x] `DiagnosticCustomServiceInstance` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.27, p.70 — synced 2026-12-12 (9b confirmed), commit `eaaa35969`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm/DiagnosticService/CustomServiceInstance.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ARPackage.py)
   - Note: Base most-derived = `DiagnosticServiceInstance` — FIXED from the
     queued stub's `ARElement` (Rule 0001.2); own attr `customServiceClass`
     (DiagnosticCustomServiceClass 0..1 ref) → `customServiceClassRef:
@@ -972,7 +972,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (99 passed / 0 failed test_ARPackage.py + test_diagnostic_custom_service_instance.py + test_writer_diagnostic_custom_service_instance.py + test_writer_diagnostic_contribution_set.py); 9b deferred to batch confirmation (user instruction); sync commit `6beeb07b0`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (ROWS: checklist had setter before getter vs source getter-first; LOCATION: spec package Dcm::DiagnosticService::CustomServiceInstance, class sat in ARPackage.py) → full re-sync 2026-12-12: checklist rows reordered getter-first; class + mirrored test + every import site + export moved to DiagnosticExtract/Dcm/DiagnosticService/CustomServiceInstance.py (Rule 0007). Required resolving the `Dcm.py` + `Dcm/` shadowing pair: Dcm.py git-mv'd to Dcm/__init__.py (5 existing classes' code untouched, all imports/runtime exports verified). 9a re-run 2026-12-12: audit PASS for this class + 4 sibling Dcm classes (DiagnosticAuthRoleProxy ROWS FAIL is byte-identical at HEAD — pre-existing baseline, left alone), 115 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 13 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `eaaa35969`
 
 - [ ] `DiagnosticCustomServiceClass` — DiagnosticServiceClass — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.28, p.71
   - module: M2/AUTOSARTemplates/DiagnosticExtract/CommonService.py
