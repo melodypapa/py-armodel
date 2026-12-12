@@ -11,6 +11,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ImplementationDataTypes import ArraySizeSemanticsEnum
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagEventDebounceCounterBased, DiagEventDebounceMonitorInternal, DiagEventDebounceTimeBased
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticParameter
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.AnyInstanceRef import AnyInstanceRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import (
     ARObject,
@@ -32,7 +33,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DdsResourceLimits,
     DdsTopicData,
     DdsTransportPriority,
-    DiagnosticParameter,
     EthTSynSubTlvConfig,
     RoleBasedResourceDependency,
 )
@@ -1643,17 +1643,17 @@ class TestDiagnosticStartRoutine:
         """
         Pin the accessor annotations to the spec types (Rule 0003).
         """
-        getter_hints = typing.get_type_hints(DiagnosticStartRoutine.getRequest)
+        getter_hints = typing.get_type_hints(DiagnosticStartRoutine.getRequest, localns={"DiagnosticParameter": DiagnosticParameter})
         assert getter_hints.get("return") == typing.List[DiagnosticParameter]
 
-        adder_hints = typing.get_type_hints(DiagnosticStartRoutine.addRequest)
+        adder_hints = typing.get_type_hints(DiagnosticStartRoutine.addRequest, localns={"DiagnosticParameter": DiagnosticParameter})
         assert adder_hints.get("value") == typing.Optional[DiagnosticParameter]
         assert adder_hints.get("return") is DiagnosticStartRoutine
 
-        getter_hints = typing.get_type_hints(DiagnosticStartRoutine.getResponse)
+        getter_hints = typing.get_type_hints(DiagnosticStartRoutine.getResponse, localns={"DiagnosticParameter": DiagnosticParameter})
         assert getter_hints.get("return") == typing.List[DiagnosticParameter]
 
-        adder_hints = typing.get_type_hints(DiagnosticStartRoutine.addResponse)
+        adder_hints = typing.get_type_hints(DiagnosticStartRoutine.addResponse, localns={"DiagnosticParameter": DiagnosticParameter})
         assert adder_hints.get("value") == typing.Optional[DiagnosticParameter]
         assert adder_hints.get("return") is DiagnosticStartRoutine
 
@@ -1741,17 +1741,17 @@ class TestDiagnosticStopRoutine:
         """
         Pin the accessor annotations to the spec types (Rule 0003).
         """
-        getter_hints = typing.get_type_hints(DiagnosticStopRoutine.getRequest)
+        getter_hints = typing.get_type_hints(DiagnosticStopRoutine.getRequest, localns={"DiagnosticParameter": DiagnosticParameter})
         assert getter_hints.get("return") == typing.List[DiagnosticParameter]
 
-        adder_hints = typing.get_type_hints(DiagnosticStopRoutine.addRequest)
+        adder_hints = typing.get_type_hints(DiagnosticStopRoutine.addRequest, localns={"DiagnosticParameter": DiagnosticParameter})
         assert adder_hints.get("value") == typing.Optional[DiagnosticParameter]
         assert adder_hints.get("return") is DiagnosticStopRoutine
 
-        getter_hints = typing.get_type_hints(DiagnosticStopRoutine.getResponse)
+        getter_hints = typing.get_type_hints(DiagnosticStopRoutine.getResponse, localns={"DiagnosticParameter": DiagnosticParameter})
         assert getter_hints.get("return") == typing.List[DiagnosticParameter]
 
-        adder_hints = typing.get_type_hints(DiagnosticStopRoutine.addResponse)
+        adder_hints = typing.get_type_hints(DiagnosticStopRoutine.addResponse, localns={"DiagnosticParameter": DiagnosticParameter})
         assert adder_hints.get("value") == typing.Optional[DiagnosticParameter]
         assert adder_hints.get("return") is DiagnosticStopRoutine
 
@@ -1839,17 +1839,17 @@ class TestDiagnosticRequestRoutineResults:
         """
         Pin the accessor annotations to the spec types (Rule 0003).
         """
-        getter_hints = typing.get_type_hints(DiagnosticRequestRoutineResults.getRequest)
+        getter_hints = typing.get_type_hints(DiagnosticRequestRoutineResults.getRequest, localns={"DiagnosticParameter": DiagnosticParameter})
         assert getter_hints.get("return") == typing.List[DiagnosticParameter]
 
-        adder_hints = typing.get_type_hints(DiagnosticRequestRoutineResults.addRequest)
+        adder_hints = typing.get_type_hints(DiagnosticRequestRoutineResults.addRequest, localns={"DiagnosticParameter": DiagnosticParameter})
         assert adder_hints.get("value") == typing.Optional[DiagnosticParameter]
         assert adder_hints.get("return") is DiagnosticRequestRoutineResults
 
-        getter_hints = typing.get_type_hints(DiagnosticRequestRoutineResults.getResponse)
+        getter_hints = typing.get_type_hints(DiagnosticRequestRoutineResults.getResponse, localns={"DiagnosticParameter": DiagnosticParameter})
         assert getter_hints.get("return") == typing.List[DiagnosticParameter]
 
-        adder_hints = typing.get_type_hints(DiagnosticRequestRoutineResults.addResponse)
+        adder_hints = typing.get_type_hints(DiagnosticRequestRoutineResults.addResponse, localns={"DiagnosticParameter": DiagnosticParameter})
         assert adder_hints.get("value") == typing.Optional[DiagnosticParameter]
         assert adder_hints.get("return") is DiagnosticRequestRoutineResults
 

@@ -6,6 +6,10 @@ in the GenericStructure module.
 from __future__ import annotations
 
 import warnings
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticParameter
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import (
     ARObject,
@@ -30,7 +34,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DdsTopicData,
     DdsTransportPriority,
     DiagnosticAbstractParameter,
-    DiagnosticParameter,
     EthTSynSubTlvConfig,
     RoleBasedResourceDependency,
 )

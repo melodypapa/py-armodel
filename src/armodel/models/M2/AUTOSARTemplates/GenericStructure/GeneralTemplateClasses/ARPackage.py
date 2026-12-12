@@ -52,7 +52,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticEventWindow,
     DiagnosticIumprGroupIdentifier,
     DiagnosticMemoryDestination,
-    DiagnosticParameter,
     DiagnosticSupportInfoByte,
     DiagnosticTestIdentifier,
     GlobalTimeCorrectionProps,
@@ -5409,6 +5408,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics impo
     DiagnosticCommonElement,
     DiagnosticDataIdentifier,
     DiagnosticDynamicDataIdentifier,
+    DiagnosticParameter,  # noqa: F401
 )
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution import DiagnosticServiceTable  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import (  # noqa: E402

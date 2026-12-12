@@ -2,14 +2,19 @@ from __future__ import annotations
 from abc import ABC
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import (
     ARObject,
-    DiagnosticParameter,
+    DiagnosticAbstractParameter,
     DiagnosticSupportInfoByte,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, PositiveInteger
-from typing import List, Optional
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
+from typing import TYPE_CHECKING, List, Optional
 
-__all__ = ["DiagnosticAbstractDataIdentifier", "DiagnosticCommonElement", "DiagnosticDataIdentifier", "DiagnosticDynamicDataIdentifier"]
+if TYPE_CHECKING:
+    from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import DiagnosticParameterSupportInfo
+    from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import DiagnosticParameterIdent
+
+__all__ = ["DiagnosticAbstractDataIdentifier", "DiagnosticCommonElement", "DiagnosticDataIdentifier", "DiagnosticDynamicDataIdentifier", "DiagnosticParameter"]
 
 
 class DiagnosticCommonElement(ARElement, ABC):
@@ -25,6 +30,64 @@ class DiagnosticCommonElement(ARElement, ABC):
         if type(self) is DiagnosticCommonElement:
             raise TypeError("DiagnosticCommonElement is an abstract class.")
         super().__init__(parent, short_name)
+
+
+class DiagnosticParameter(DiagnosticAbstractParameter, VariationPointCapable):
+    """
+    This meta-class represents the ability to describe information relevant for the execution of a specific diagnostic service, i.e. it can be taken to parameterize the service.
+    """
+
+    # DiagnosticParameter method parity checklist:
+    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.5, p.36
+    # Spec verified: R23-11
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] createIdent     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getIdent        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] getSupportInfo  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setSupportInfo  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # getVariationPoint / setVariationPoint provided by the VariationPointCapable base (mixin) — no spec row (stereotype-inherent)
+
+    def __init__(self):
+        super().__init__()
+
+        # The aggregation in the role ident provides the ability to make the DiagnosticAbstractParameter identifiable. From the semantical point of view, the AbstractDiagnostic Parameter is considered a first-class Identifiable and therefore the aggregation in the role ident shall always exist (until it may be possible to let AbstractDiagnostic Parameter directly inherit from Identifiable). Stereotypes: atpIdentityContributor
+        self.ident: Optional[DiagnosticParameterIdent] = None
+
+        # This attribute represents the ability to define which bit of the support info byte is representing this part of the PID.
+        self.supportInfo: Optional[DiagnosticParameterSupportInfo] = None
+
+    def createIdent(self, short_name: str) -> DiagnosticParameterIdent:
+        """
+        The aggregation in the role ident provides the ability to make the DiagnosticAbstractParameter identifiable. From the semantical point of view, the AbstractDiagnostic Parameter is considered a first-class Identifiable and therefore the aggregation in the role ident shall always exist (until it may be possible to let AbstractDiagnostic Parameter directly inherit from Identifiable). Stereotypes: atpIdentityContributor
+        The existing ident is returned when the short name already exists (no duplicate creation).
+        """
+        from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import DiagnosticParameterIdent
+
+        if self.ident is None or self.ident.getShortName() != short_name:
+            self.ident = DiagnosticParameterIdent(self, short_name)
+        return self.ident
+
+    def getIdent(self) -> Optional[DiagnosticParameterIdent]:
+        """
+        The aggregation in the role ident provides the ability to make the DiagnosticAbstractParameter identifiable. From the semantical point of view, the AbstractDiagnostic Parameter is considered a first-class Identifiable and therefore the aggregation in the role ident shall always exist (until it may be possible to let AbstractDiagnostic Parameter directly inherit from Identifiable). Stereotypes: atpIdentityContributor
+        """
+        return self.ident
+
+    def getSupportInfo(self) -> Optional[DiagnosticParameterSupportInfo]:
+        """
+        This attribute represents the ability to define which bit of the support info byte is representing this part of the PID.
+        """
+        return self.supportInfo
+
+    def setSupportInfo(self, value: Optional[DiagnosticParameterSupportInfo]) -> DiagnosticParameter:
+        """
+        This attribute represents the ability to define which bit of the support info byte is representing this part of the PID.
+        A None value is a no-op and does not overwrite an existing supportInfo.
+        """
+        if value is not None:
+            self.supportInfo = value
+        return self
 
 
 class DiagnosticAbstractDataIdentifier(DiagnosticCommonElement, ABC):

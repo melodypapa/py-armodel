@@ -16,7 +16,6 @@ if TYPE_CHECKING:
         String,
     )
     from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import ValueSpecification
-    from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import DiagnosticParameterIdent
     from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
         AbstractClassTailoring,
         ClassContentConditional,
@@ -1416,63 +1415,6 @@ class DiagnosticMemoryDestinationUserDefined(DiagnosticMemoryDestination):
         """
         if value is not None:
             self.memoryId = value
-        return self
-
-
-class DiagnosticParameter(DiagnosticAbstractParameter, VariationPointCapable):
-    """
-    This meta-class represents the ability to describe information relevant for the execution of a specific diagnostic service, i.e. it can be taken to parameterize the service.
-    """
-
-    # DiagnosticParameter method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.5, p.36
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] createIdent     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getIdent        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getSupportInfo  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSupportInfo  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # getVariationPoint / setVariationPoint provided by the VariationPointCapable base (mixin) — no spec row (stereotype-inherent)
-
-    def __init__(self):
-        super().__init__()
-
-        # The aggregation in the role ident provides the ability to make the DiagnosticAbstractParameter identifiable. From the semantical point of view, the AbstractDiagnostic Parameter is considered a first-class Identifiable and therefore the aggregation in the role ident shall always exist (until it may be possible to let AbstractDiagnostic Parameter directly inherit from Identifiable). Stereotypes: atpIdentityContributor
-        self.ident: Optional[DiagnosticParameterIdent] = None
-
-        # This attribute represents the ability to define which bit of the support info byte is representing this part of the PID.
-        self.supportInfo: Optional[DiagnosticParameterSupportInfo] = None
-
-    def createIdent(self, short_name: str) -> DiagnosticParameterIdent:
-        """
-        The aggregation in the role ident provides the ability to make the DiagnosticAbstractParameter identifiable. From the semantical point of view, the AbstractDiagnostic Parameter is considered a first-class Identifiable and therefore the aggregation in the role ident shall always exist (until it may be possible to let AbstractDiagnostic Parameter directly inherit from Identifiable).
-        The existing ident is returned when the short name already exists (no duplicate creation).
-        """
-        from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import DiagnosticParameterIdent
-
-        if self.ident is None or self.ident.getShortName() != short_name:
-            self.ident = DiagnosticParameterIdent(self, short_name)
-        return self.ident
-
-    def getIdent(self) -> Optional[DiagnosticParameterIdent]:
-        """
-        The aggregation in the role ident provides the ability to make the DiagnosticAbstractParameter identifiable. From the semantical point of view, the AbstractDiagnostic Parameter is considered a first-class Identifiable and therefore the aggregation in the role ident shall always exist (until it may be possible to let AbstractDiagnostic Parameter directly inherit from Identifiable).
-        """
-        return self.ident
-
-    def getSupportInfo(self) -> Optional[DiagnosticParameterSupportInfo]:
-        """
-        This attribute represents the ability to define which bit of the support info byte is representing this part of the PID.
-        """
-        return self.supportInfo
-
-    def setSupportInfo(self, value: Optional[DiagnosticParameterSupportInfo]) -> DiagnosticParameter:
-        """
-        This attribute represents the ability to define which bit of the support info byte is representing this part of the PID.
-        A None value is a no-op and does not overwrite an existing supportInfo.
-        """
-        if value is not None:
-            self.supportInfo = value
         return self
 
 
@@ -5322,7 +5264,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     SymbolString,
     TimeValue,
 )
-
 
 # BusMirrorChannelMappingCan is defined in SystemTemplate::Fibex::FibexCore (its spec
 # Base chain reaches FibexElement there); an eager import from this module would close
