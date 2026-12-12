@@ -690,8 +690,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 8 — Deviations
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `DiagnosticDataIdentifier` — DiagnosticAbstractDataIdentifier — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.2, p.34
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
+- [x] `DiagnosticDataIdentifier` — DiagnosticAbstractDataIdentifier — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.2, p.34 — synced 2026-12-12 (9b confirmed), commit `c2b240c78`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ARPackage.py)
   - note (Step 1): own table = DEXT Table 4.2 (md body L898-906 + class block L887-890, trailing caption L908); Base most-derived = `DiagnosticAbstractDataIdentifier`; attrs `dataElement` (DiagnosticParameter `*` aggr → plural `dataElements`), `didSize`, `representsVin`, `supportInfoByte` (0..1); DATA-ELEMENTS is a wrapper list per XSD group L34234.
   - note (Step 6): full 5-place pattern — ARPackage `createDiagnosticDataIdentifier` factory + readARPackageElements DIAGNOSTIC-DATA-IDENTIFIER branch + writeARPackageElement isinstance branch. Pending debt (Rule 0001.7): DIAGNOSTIC-PARAMETER items and SUPPORT-INFO-BYTE are identity-only until the child syncs (DiagnosticParameter this batch; DiagnosticSupportInfoByte queued Group25 Table 4.129).
   - [x] Step 1 — Sync members & description from spec
@@ -702,7 +702,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (14 passed / 0 failed test_ARPackage.py::TestDiagnosticDataIdentifier, tests/test_armodel/parser/test_diagnostic_data_identifier.py, tests/test_armodel/writer/test_writer_diagnostic_data_identifier.py); 9b deferred to batch confirmation (user instruction); sync commit `18cb60097`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION misplacement + DOCTAIL tail gap) → full re-sync 2026-12-12: class + mirrored test + all imports + export moved to DiagnosticExtract/CommonDiagnostics.py (Rule 0007); all docstrings/Notes rewritten verbatim incl. both Tags tails. 9a re-run 2026-12-12: audit PASS, 23 targeted tests passed, 50 integration passed, 26769 full-unit passed, annotation gate + set-based + lint green; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `c2b240c78`
 
 - [ ] `DiagnosticDynamicDataIdentifier` — DiagnosticAbstractDataIdentifier — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.3, p.34
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py

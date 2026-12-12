@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 934 | 48.8% |
+| [x] Done | 935 | 48.9% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 951 | 49.7% |
+| [ ] Deferred | 950 | 49.7% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -538,7 +538,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticCustomServiceInstance`                       | [ ] Deferred| 6beeb07b01                               | Group23          |
 | `DiagnosticDataByIdentifier`                            | [ ] Deferred| 06afa0fffc                               | Group24          |
 | `DiagnosticDataElement`                                 | [ ] Deferred| 04e40cda05                               | Group23          |
-| `DiagnosticDataIdentifier`                              | [ ] Deferred| 18cb600978                               | Group23          |
+| `DiagnosticDataIdentifier`                              | [x] Done    | c2b240c786                               | Group23          |
 | `DiagnosticDataIdentifierSet`                           | [ ] Deferred| 303f7cf31d                               | Group25          |
 | `DiagnosticDataTransfer`                                | [ ] Deferred| 8d1719c7a9                               | Group24          |
 | `DiagnosticDataTransferClass`                           | [ ] Deferred| 8d1719c7a9                               | Group24          |
