@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 945 | 49.4% |
+| [x] Done | 946 | 49.5% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 940 | 49.1% |
+| [ ] Deferred | 939 | 49.1% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -633,7 +633,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticMemoryIdentifier`                            | [ ] Deferred| 39631ea784                               | Group24          |
 | `DiagnosticMonitorUpdateKindEnum`                       | [x] Done    | 4a01b231fd                               | Group29          |
 | `DiagnosticObdSupportEnum`                              | [ ] Deferred| bfaab4368c                               | Group25          |
-| `DiagnosticOccurrenceCounterProcessingEnum`             | [ ] Deferred| 5d402fe9da                               | Group23          |
+| `DiagnosticOccurrenceCounterProcessingEnum`             | [x] Done    | fd440f5c79                               | Group23          |
 | `DiagnosticOperationCycle`                              | [ ] Deferred| b5e7e1ec12                               | Group25          |
 | `DiagnosticOperationCycleNeeds`                         | [x] Done    | b41f6ecacf                               | Group29          |
 | `DiagnosticOperationCyclePortMapping`                   | [ ] Deferred| 266d4f7aa4                               | Group26          |

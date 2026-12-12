@@ -1021,7 +1021,7 @@ Status: **74/74** completed
 
 ## Group23
 
-Status: **61/75** completed
+Status: **62/75** completed
 
 | Class Name                                        | Status       | Commit ID  |
 | ------------------------------------------------- | ------------ | ---------- |
@@ -1086,7 +1086,7 @@ Status: **61/75** completed
 | `DiagnosticProtocol`                              | [x] Done     | 0794b07002 |
 | `TpConnectionIdent`                               | [x] Done     | 99f16acc57 |
 | `DiagnosticCommonProps`                           | [x] Done     | bf46388bdf |
-| `DiagnosticOccurrenceCounterProcessingEnum`       | [ ] Pending* | 5d402fe9da |
+| `DiagnosticOccurrenceCounterProcessingEnum`       | [x] Done     | fd440f5c79 |
 | `DiagnosticTypeOfDtcSupportedEnum`                | [ ] Pending* | 210840b945 |
 | `DiagnosticEventCombinationBehaviorEnum`          | [ ] Pending* | c5c9c65c4b |
 | `DiagnosticEventCombinationReportingBehaviorEnum` | [ ] Pending* | d36baa82d6 |
