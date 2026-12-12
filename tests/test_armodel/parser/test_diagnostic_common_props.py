@@ -39,7 +39,7 @@ class TestReadDiagnosticCommonProps:
     """Tests for readDiagnosticCommonProps — own element field values (Table 4.19)."""
 
     def _read(self, parser, inner):
-        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import DiagnosticCommonProps
+        from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticCommonProps import DiagnosticCommonProps
 
         common_props = DiagnosticCommonProps()
         element = _snip(inner, root_tag="COMMON-PROPERTIES")
