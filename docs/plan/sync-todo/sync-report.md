@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 951 | 49.7% |
+| [x] Done | 952 | 49.8% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 934 | 48.8% |
+| [ ] Deferred | 933 | 48.8% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -499,7 +499,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticAccessPermission`                            | [x] Done    | 9cbb4e26e7                               | Group7           |
 | `DiagnosticAging`                                       | [ ] Deferred| c4704e8f01                               | Group25          |
 | `DiagnosticAudienceEnum`                                | [x] Done    | 80d64e8f15                               | Group14          |
-| `DiagnosticAuthRole`                                    | [ ] Deferred| 16e3c0c30d                               | Group23          |
+| `DiagnosticAuthRole`                                    | [x] Done    | 4bbe50304e                               | Group23          |
 | `DiagnosticAuthRoleProxy`                               | [x] Done    | 4579b43f0d                               | Group7           |
 | `DiagnosticAuthTransmitCertificate`                     | [ ] Deferred| 94a9c9715c                               | Group24          |
 | `DiagnosticAuthTransmitCertificateEvaluation`           | [ ] Deferred| 4a21071b3d                               | Group24          |

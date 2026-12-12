@@ -1021,7 +1021,7 @@ Status: **74/74** completed
 
 ## Group23
 
-Status: **67/75** completed
+Status: **68/75** completed
 
 | Class Name                                        | Status       | Commit ID  |
 | ------------------------------------------------- | ------------ | ---------- |
@@ -1092,7 +1092,7 @@ Status: **67/75** completed
 | `DiagnosticEventCombinationReportingBehaviorEnum` | [x] Done     | 6fc691b221 |
 | `DiagnosticCustomServiceInstance`                 | [x] Done     | eaaa35969b |
 | `DiagnosticCustomServiceClass`                    | [x] Done     | 9ec705dd3d |
-| `DiagnosticAuthRole`                              | [ ] Pending* | 16e3c0c30d |
+| `DiagnosticAuthRole`                              | [x] Done     | 4bbe50304e |
 | `DiagnosticCompareTypeEnum`                       | [ ] Pending* | cc55d1d351 |
 | `DiagnosticEnvDataCondition`                      | [ ] Pending* | 19d7cb9cd6 |
 | `DiagnosticEnvDataElementCondition`               | [ ] Pending* | 519aca8534 |

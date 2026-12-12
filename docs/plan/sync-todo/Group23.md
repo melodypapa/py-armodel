@@ -989,8 +989,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package Dcm::DiagnosticService::CommonService, class sat in DiagnosticExtract/CommonService.py) → full re-sync 2026-12-12: class + mirrored test + every import site + export moved into a new leaf module DiagnosticExtract/Dcm/DiagnosticService/CommonService.py (Rule 0007; the ~20 other classes in the old module were left untouched); runtime export verified. 9a re-run 2026-12-12: audit PASS, 277 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 11 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `9ec705dd3`
 
-- [ ] `DiagnosticAuthRole` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.34, p.77
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
+- [x] `DiagnosticAuthRole` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.34, p.77 — synced 2026-12-12 (9b confirmed), commit `4bbe50304`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm/__init__.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ARPackage.py)
   - Note: own table = DEXT Table 4.34 (md L2151-2161); concrete Class; Base most-derived = `ARElement` (stub base
     already correct); attrs in displayed order `bitPosition` (PositiveInteger 0..1 attr), `isDefault` (Boolean 0..1
     attr); class docstring = Note verbatim (Tags tail dropped), no constr rows for this class (the L2186 constr
@@ -1004,7 +1004,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (101 passed / 0 failed tests/test_armodel/models/M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/test_ARPackage.py, tests/test_armodel/parser/test_diagnostic_auth_role.py, tests/test_armodel/writer/test_writer_diagnostic_auth_role.py); 9b deferred to batch confirmation (user instruction); sync commit `16e3c0c30`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package DiagnosticExtract::Dcm, class sat in ARPackage.py; SPEC-BASE: under-derived ARElement vs DiagnosticCommonElement) → full re-sync 2026-12-12: class + mirrored test + every import site moved to DiagnosticExtract/Dcm/__init__.py (Rule 0007); base rebased ARElement → DiagnosticCommonElement. **9b caught tail drift**: queued note said "Tags tail dropped" but Rule 0012.2.5.3 requires `Tags: atp.recommendedPackage=DiagnosticAuthRoles` verbatim — restored on class docstring + mirrored test constant. 9a re-run 2026-12-12: audit PASS, 881 targeted tests passed, full suite 26893 passed / 1 skipped (clean 82s re-run after a transient hung process), black/ruff/flake8 clean on 9 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `4bbe50304`
 
 - [ ] `DiagnosticCompareTypeEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.40, p.83
   - module: M2/AUTOSARTemplates/DiagnosticExtract/EnvironmentalCondition.py
