@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 938 | 49.0% |
+| [x] Done | 939 | 49.1% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 947 | 49.5% |
+| [ ] Deferred | 946 | 49.5% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -639,7 +639,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticOperationCyclePortMapping`                   | [ ] Deferred| 266d4f7aa4                               | Group26          |
 | `DiagnosticOperationCycleTypeEnum`                      | [ ] Deferred| 03a924f74f                               | Group25          |
 | `DiagnosticParameter`                                   | [x] Done    | d3d99786e6                               | Group23          |
-| `DiagnosticParameterElement`                            | [ ] Deferred| e626d82fd2                               | Group23          |
+| `DiagnosticParameterElement`                            | [x] Done    | ce1d504e34                               | Group23          |
 | `DiagnosticParameterElementAccess`                      | [ ] Deferred| 80105a7831                               | Group26          |
 | `DiagnosticParameterIdent`                              | [ ] Deferred| d666ff9ed7                               | Group23          |
 | `DiagnosticParameterIdentifier`                         | [ ] Deferred| 69777441f4                               | Group24          |
