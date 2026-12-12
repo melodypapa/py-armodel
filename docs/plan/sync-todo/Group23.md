@@ -853,8 +853,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 8 — Deviations
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `DiagnosticCommonProps` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.19, p.65
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py
+- [x] `DiagnosticCommonProps` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.19, p.65 — synced 2026-12-12 (9b confirmed), commit `bf46388bd`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/DiagnosticCommonProps.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ArObject.py)
   - Note: Base = `ARObject`; 11 attrs in displayed order (authenticationTimeout,
     debounceAlgorithmProps `*` aggr → create/get, defaultEndianness,
     eventCombinationReportingBehavior, maxNumberOfRequestCorrectlyReceivedResponsePending,
@@ -875,7 +875,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (32 passed / 0 failed test_ArObject.py + test_diagnostic_common_props.py + test_writer_diagnostic_common_props.py; DCS round-trip files re-green); 9b deferred to batch confirmation (user instruction); sync commit `0b2c7c2fa`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit PASS but LOCATION was INFO only (page-split Table 4.19 defeats the Package-row indexer) → 9b Rule 0007 hand-check found real drift: spec Package `M2::AUTOSARTemplates::DiagnosticExtract::DiagnosticCommonProps`, class sat in ArObject.py. Full re-sync 2026-12-12: class + mirrored test + every import site + top-level export moved into a new leaf module DiagnosticExtract/DiagnosticCommonProps.py (Rule 0007); `models/__init__.py` needed an explicit star-import AFTER `from ...DiagnosticExtract import *` so the package star-import doesn't rebind the name to the module object (runtime export verified `armodel.DiagnosticCommonProps is <class>`). 9a re-run 2026-12-12: audit PASS, 71 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 15 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `bf46388bd`
 
 - [ ] `DiagnosticOccurrenceCounterProcessingEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.20, p.66
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
