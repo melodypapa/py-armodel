@@ -29,6 +29,7 @@ if TYPE_CHECKING:
         SecurityEventThresholdFilter,
     )
     from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution import DiagnosticContributionSet, DiagnosticProtocol
+    from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm import DiagnosticAuthRole
     from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CustomServiceInstance import DiagnosticCustomServiceInstance
     from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
         DataExchangePointKind,
@@ -291,7 +292,6 @@ __all__ = [
     "DiagnosticAuthTransmitCertificateMapping",
     "DiagnosticAuthTransmitCertificate",
     "DiagnosticAuthentication",
-    "DiagnosticAuthRole",
     "DiagnosticAging",
     "DiagnosticAbstractAliasEvent",
     "DataExchangePoint",
@@ -3235,6 +3235,8 @@ class ARPackage(CollectableElement, VariationPointCapable):
         Returns:
             The newly created or existing DiagnosticAuthRole instance
         """
+        from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm import DiagnosticAuthRole
+
         if not self.IsReferrableElementExists(short_name, DiagnosticAuthRole):
             auth_role = DiagnosticAuthRole(self, short_name)
             self.addReferrableElement(auth_role)
@@ -6111,60 +6113,6 @@ class DiagnosticAging(ARElement):
         """
         if value is not None:
             self.threshold = value
-        return self
-
-
-class DiagnosticAuthRole(ARElement):
-    """This meta-class represents the ability to specify an authentication role that can be used to deliver fine-grained access rights."""
-
-    # DiagnosticAuthRole method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.34, p.77
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getBitPosition   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setBitPosition   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getIsDefault     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setIsDefault     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-
-    def __init__(self, parent: ARObject, short_name: str):
-        super().__init__(parent, short_name)
-
-        # This attribute allows for the specification of the position of the enclosing role in a bitfield of roles.
-        self.bitPosition: Optional[PositiveInteger] = None
-
-        # This attribute indicates whether the enclosing role is considered a default role.
-        self.isDefault: Optional[Boolean] = None
-
-    def getBitPosition(self) -> Optional[PositiveInteger]:
-        """
-        This attribute allows for the specification of the position of the enclosing role in a bitfield of roles.
-        """
-        return self.bitPosition
-
-    def setBitPosition(self, value: Optional[PositiveInteger]):
-        """
-        This attribute allows for the specification of the position of the enclosing role in a bitfield of roles.
-
-        A None value is a no-op and does not overwrite an existing bitPosition.
-        """
-        if value is not None:
-            self.bitPosition = value
-        return self
-
-    def getIsDefault(self) -> Optional[Boolean]:
-        """
-        This attribute indicates whether the enclosing role is considered a default role.
-        """
-        return self.isDefault
-
-    def setIsDefault(self, value: Optional[Boolean]):
-        """
-        This attribute indicates whether the enclosing role is considered a default role.
-
-        A None value is a no-op and does not overwrite an existing isDefault.
-        """
-        if value is not None:
-            self.isDefault = value
         return self
 
 

@@ -2,7 +2,7 @@
 Tests for writing DIAGNOSTIC-AUTH-ROLE elements —
 DiagnosticAuthRole, Table 4.34 (p.77, R23-11).
 
-DiagnosticAuthRole (Base most-derived ARElement) carries two 0..1 attr
+DiagnosticAuthRole (Base most-derived DiagnosticCommonElement) carries two 0..1 attr
 attributes — BIT-POSITION (PositiveInteger) and IS-DEFAULT (Boolean) — XSD group
 DIAGNOSTIC-AUTH-ROLE, AUTOSAR_00052.xsd l.31670. The writer reads the model via
 the get* getters; the dispatch entry is writeARPackageElement →
@@ -18,7 +18,7 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticAuthRole
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm import DiagnosticAuthRole
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, PositiveInteger
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter

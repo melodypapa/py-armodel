@@ -2,7 +2,7 @@
 Tests for reading the DIAGNOSTIC-AUTH-ROLE element —
 DiagnosticAuthRole, Table 4.34 (p.77, R23-11).
 
-DiagnosticAuthRole (Base most-derived ARElement) carries two 0..1 attr
+DiagnosticAuthRole (Base most-derived DiagnosticCommonElement) carries two 0..1 attr
 attributes — BIT-POSITION (PositiveInteger) and IS-DEFAULT (Boolean) — XSD group
 DIAGNOSTIC-AUTH-ROLE, AUTOSAR_00052.xsd l.31670.
 
@@ -18,7 +18,7 @@ class TestReadDiagnosticAuthRole:
     """Tests for readDiagnosticAuthRole — own element field values (Table 4.34)."""
 
     def _read(self, parser, inner):
-        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticAuthRole
+        from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm import DiagnosticAuthRole
 
         auth_role = DiagnosticAuthRole(parent=MagicMock(), short_name="Role1")
         element = _snip(inner, root_tag="DIAGNOSTIC-AUTH-ROLE")
