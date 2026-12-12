@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 952 | 49.8% |
+| [x] Done | 953 | 49.8% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 933 | 48.8% |
+| [ ] Deferred | 932 | 48.7% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -522,7 +522,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticCommonElement`                               | [x] Done    | e0d022b1aa                               | Group7           |
 | `DiagnosticCommonProps`                                 | [x] Done    | bf46388bdf                               | Group23          |
 | `DiagnosticCommunicationManagerNeeds`                   | [x] Done    | 8c487102b9                               | Group14          |
-| `DiagnosticCompareTypeEnum`                             | [ ] Deferred| cc55d1d351                               | Group23          |
+| `DiagnosticCompareTypeEnum`                             | [x] Done    | 6c2bc4a2ee                               | Group23          |
 | `DiagnosticComponentNeeds`                              | [x] Done    | 5c4c0963af                               | Group4           |
 | `DiagnosticCondition`                                   | [ ] Deferred| 48dbae418f                               | Group25          |
 | `DiagnosticConditionGroup`                              | [ ] Deferred| c04fdb8f07                               | Group25          |

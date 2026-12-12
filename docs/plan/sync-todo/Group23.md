@@ -1006,8 +1006,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package DiagnosticExtract::Dcm, class sat in ARPackage.py; SPEC-BASE: under-derived ARElement vs DiagnosticCommonElement) → full re-sync 2026-12-12: class + mirrored test + every import site moved to DiagnosticExtract/Dcm/__init__.py (Rule 0007); base rebased ARElement → DiagnosticCommonElement. **9b caught tail drift**: queued note said "Tags tail dropped" but Rule 0012.2.5.3 requires `Tags: atp.recommendedPackage=DiagnosticAuthRoles` verbatim — restored on class docstring + mirrored test constant. 9a re-run 2026-12-12: audit PASS, 881 targeted tests passed, full suite 26893 passed / 1 skipped (clean 82s re-run after a transient hung process), black/ruff/flake8 clean on 9 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `4bbe50304`
 
-- [ ] `DiagnosticCompareTypeEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.40, p.83
-  - module: M2/AUTOSARTemplates/DiagnosticExtract/EnvironmentalCondition.py
+- [x] `DiagnosticCompareTypeEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.40, p.83 — synced 2026-12-12 (9b confirmed), commit `6c2bc4a2e`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm/EnvironmentalCondition.py (Rule 0007 move 2026-12-12; was DiagnosticExtract/EnvironmentalCondition.py)
   - Note: synced FROM SCRATCH per Rule 0001.3/0012.2.3 (unstamped content) — drift FOUND and repaired: pre-existing
     member/`__init__` tuple order was operator-logical (IS_EQUAL, IS_NOT_EQUAL, IS_LESS_THAN, IS_LESS_OR_EQUAL,
     IS_GREATER_THAN, IS_GREATER_OR_EQUAL); markdown displayed order is alphabetical (isEqual idx0, isGreaterOrEqual
@@ -1025,7 +1025,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green) (N/A: standalone enum — token map + reader/writer branches pre-wired, verified by the new assertions)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (46 passed / 0 failed tests/test_armodel/models/M2/AUTOSARTemplates/DiagnosticExtract/test_EnvironmentalCondition.py + 6 passed/0 failed parser/writer consumer tests); 9b deferred to batch confirmation (user instruction); sync commit `cc55d1d35`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package Dcm::EnvironmentalCondition, enum sat in DiagnosticExtract/EnvironmentalCondition.py) → full re-sync 2026-12-12: new leaf module Dcm/EnvironmentalCondition.py created; enum + mirrored test + every import site moved (Rule 0007); `Dcm/__init__.py` wildcard re-export added to preserve top-level export; displayed literal order (idx 0,5,4,3,2,1) preserved. 9a re-run 2026-12-12: audit PASS, 142 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 9 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `6c2bc4a2e`
 
 - [ ] `DiagnosticEnvDataCondition` — DiagnosticEnvCompareCondition — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.41, p.84
   - module: M2/AUTOSARTemplates/DiagnosticExtract/EnvironmentalCondition.py
