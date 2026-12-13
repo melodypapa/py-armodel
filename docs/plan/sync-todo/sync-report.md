@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 904 | 45.7% |
+| [x] Done | 905 | 45.8% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 939 | 47.5% |
+| [ ] Deferred | 938 | 47.5% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 59 | 3.0% |
@@ -834,7 +834,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EcucAbstractInternalReferenceDef`                      | [ ] Deferred| 0035a3d952                               | Group26          |
 | `EcucAbstractReferenceDef`                              | [ ] Deferred| 1475d37c0d                               | Group26          |
 | `EcucAbstractReferenceValue`                            | [ ] Deferred| b5f9232413                               | Group27          |
-| `EcucAbstractStringParamDef`                            | [ ] Deferred| 024153f73a                               | Group26          |
+| `EcucAbstractStringParamDef`                            | [x] Done    | 15d68dd169                               | Group26          |
 | `EcucAddInfoParamDef`                                   | [ ] Deferred| cf5c0e3618                               | Group26          |
 | `EcucAddInfoParamValue`                                 | [ ] Deferred| 0c30fe6b6b                               | Group27          |
 | `EcucAffectionEnum`                                     | [x] Done    | a8b0287cd1                               | Group26          |
