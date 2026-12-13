@@ -1799,14 +1799,11 @@ No deviations — Table 12.1 (p.698) fully modeled: `chapter` (`*` aggr → dedi
 | — *(missing)* | `—` | `moduleRefs` | `Ref (EcucModuleDef)` | Refs | missing |
 
 ## `EcucContainerDef`
-- **PDF:** `AUTOSAR_CP_TPS_ECUConfiguration.pdf`  | **page:** 36
+- **PDF:** `AUTOSAR_CP_TPS_ECUConfiguration.pdf`  | **page:** 37
 - **Package:** `M2::AUTOSARTemplates::ECUCParameterDefTemplate`
 - **Source:** `src/armodel/models/M2/AUTOSARTemplates/ECUCParameterDefTemplate.py`
 
-| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
-|---|---|---|---|---|---|
-| `destinationUriRef` | `—` | `destinationUriRefs` | `Ref (EcucDestinationUriDef)` | Refs | type (spec many vs py single) |
-| — *(missing)* | `—` | `postBuildChangeable` | `Boolean` | — | missing |
+No deviations — the five Table 2.3 Attribute rows are modeled in display order: `destinationUri` (`*`, `ref`, `atpUriDef`) → `destinationUriRefs: List[RefType]` with `getDestinationUriRefs`/`addDestinationUriRef`, `multiplicityConfigClass` (`*`, `aggr`) → `multiplicityConfigClasses: List[EcucMultiplicityConfigurationClass]` with `getMultiplicityConfigClasses`/`addMultiplicityConfigClass`, and `origin`/`postBuildVariantMultiplicity`/`requiresIndex` (`0..1`, `attr`) → `Optional[String]`/`Optional[Boolean]` with None-no-op setters. `POST-BUILD-CHANGEABLE` is XSD-only with `atp.Status="removed"` and absent from the R23-11 PDF table, so it is not modeled (Rule 0015; no deviation row).
 
 ## `EcucCommonAttributes`
 - **PDF:** `AUTOSAR_CP_TPS_ECUConfiguration.pdf`  | **page:** 48
