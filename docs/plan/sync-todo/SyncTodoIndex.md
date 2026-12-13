@@ -1267,13 +1267,13 @@ Status: **1/75** completed
 
 ## Group26
 
-Status: **3/75** completed
+Status: **4/75** completed
 
 | Class Name                                      | Status       | Commit ID  |
 | ----------------------------------------------- | ------------ | ---------- |
 | `DiagnosticInhibitionMaskEnum`                  | [x] Done     | a626eec5da |
 | `DiagnosticFimEventGroup`                       | [x] Done     | 6b99b8560e |
-| `DiagnosticJ1939Spn`                            | [ ] Pending* | ad6e53e6fe |
+| `DiagnosticJ1939Spn`                            | [x] Done     | 7ae5a4c0f1 |
 | `DiagnosticJ1939FreezeFrame`                    | [ ] Pending* | 0314338bf5 |
 | `DiagnosticJ1939ExpandedFreezeFrame`            | [ ] Pending* | 0314338bf5 |
 | `DiagnosticTroubleCodeJ1939DtcKindEnum`         | [ ] Pending* | e51e632f04 |

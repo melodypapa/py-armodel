@@ -38,8 +38,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - note (Step 1): Base row incl. DiagnosticCommonElement (empty XSD sequence, pure ABC mixin) → most-derived base DiagnosticCommonElement (sibling-session precedent: Dcm classes); concrete (abstract="false")
   - note (Step 1): `event` is `*` **ref** (markdown Kind column + XSD EVENT-REFS/EVENT-REF DEST DIAGNOSTIC-EVENT--SUBTYPES-ENUM) → `eventRefs: List[RefType]` + addEventRef/getEventRefs; DiagnosticEvent itself is a Group25 row (sibling queue) — referenced as member type only, full child sync lands with its own row
 
-- [ ] `DiagnosticJ1939Spn` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.219, p.219
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
+- [x] `DiagnosticJ1939Spn` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.219, p.219 — synced 2026-12-13 (9b confirmed, Rule 0007 move), commit `7ae5a4c0f`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/J1939.py (Rule 0007 move 2026-12-13; queued hint was GenericStructure/GeneralTemplateClasses/ARPackage.py)
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
   - [x] Step 3 — Implement model class (Green)
@@ -48,8 +48,9 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-02 (177 passed test_ARPackage.py + 9 J1939Spn parser/writer + member-annotation gate 3 passed; ruff clean; ARPackage.py black pre-existing drift only (main also fails), not in added block); 9b deferred to batch confirmation (user instruction); sync commit `ad6e53e6f`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec Package DiagnosticExtract::J1939, class sat in ARPackage.py) → Rule 0007 move 2026-12-13: class moved into new DiagnosticExtract/J1939.py, mirrored model test into DiagnosticExtract/test_J1939.py, models/__init__ export + parser/writer imports + test_ARPackage.py + test_group21_36_stub_classes.py updated. 9a re-run 2026-12-13: audit PASS (all gates; remaining lines are INFO state notes — STAMP pre-9b, DOC Tags tail kept, VERSION single-release — plus WRITE-ORDER answered by eye: XSD group DIAGNOSTIC-J-1939-SPN l.39071 sequence is SPN only), 1799 model tests + 11112 parser/writer/annotation-gate tests passed, coverage snippet 3/3 methods named in the mirror test, npm run lint (flake8/ruff/ty) clean, black clean on all 8 edited files (whole-tree black-check shows one pre-existing drift in untouched test_sw_service_arg.py), 50 integration round-trips and the full suite (26947 passed, 1 skipped). 9b confirmed 2026-12-13 (user instruction) — Attribute row spn/PositiveInteger/0..1/attr modeled as Optional[PositiveInteger] + getSpn/setSpn, reader SPN→setSpn and writer SPN←getSpn with the writeIdentifiable base pair, class docstring == Note, member comment + getter/setter == attribute Note verbatim (guarded setter adds the None no-op sentence), contiguous 6-column checklist in source order, single row release R23-11, `# Spec verified: R23-11` written; sync commit `7ae5a4c0f`
   - note (Step 1): Base most-derived = DiagnosticCommonElement (same chain as DiagnosticFimEventGroup); single attr spn (PositiveInteger 0..1) → Optional; XSD group DIAGNOSTIC-J-1939-SPN l.39071 element order: SPN only
+  - note (Step 1, drift): the class had been synced in ARPackage.py although spec Package is M2::AUTOSARTemplates::DiagnosticExtract::J1939; the Rule 0007 move (J1939.py + test_J1939.py) was sitting uncommitted in the tree at session start and is committed with this row
 
 - [ ] `DiagnosticJ1939FreezeFrame` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.220, p.220
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
