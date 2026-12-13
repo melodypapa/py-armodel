@@ -630,7 +630,7 @@ class TestConfigurationVariant:
 class TestEcucConfigurationVariantEnum:
     """
     Test class for EcucConfigurationVariantEnum functionality.
-    Verifies the four spec literals of Table 2.13 and the registered enum values.
+    Verifies the five spec literals of Table 2.13 and the registered enum values.
     """
 
     def test_initialization(self):
