@@ -239,7 +239,6 @@ __all__ = [
     "DiagnosticMasterToSlaveEventMapping",
     "DiagnosticJ1939SwMapping",
     "DiagnosticJ1939SpnMapping",
-    "DiagnosticJ1939Spn",
     "DiagnosticJ1939Node",
     "DiagnosticJ1939FreezeFrame",
     "DiagnosticJ1939ExpandedFreezeFrame",
@@ -253,7 +252,6 @@ __all__ = [
     "DiagnosticIOControl",
     "DiagnosticFunctionIdentifier",
     "DiagnosticFreezeFrame",
-    "DiagnosticJ1939Spn",
     "DiagnosticFimAliasEventMapping",
     "DiagnosticFimAliasEventGroupMapping",
     "DiagnosticFimAliasEventGroup",
@@ -5416,6 +5414,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics impo
     DiagnosticParameter,  # noqa: F401
 )
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Fim import DiagnosticFimEventGroup  # noqa: E402
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.J1939 import DiagnosticJ1939Spn  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution import DiagnosticServiceTable  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import (  # noqa: E402
     EcucModuleConfigurationValues,
@@ -8807,38 +8806,6 @@ class DiagnosticFimFunctionMapping(DiagnosticSwMapping):
         """
         if value is not None:
             self.mappedSwcServiceDependencyRef = value
-        return self
-
-
-class DiagnosticJ1939Spn(DiagnosticCommonElement):
-    """This meta-class represents the ability to model a J1939 Suspect Parameter Number (SPN). Tags: atp.recommendedPackage=DiagnosticJ1939Spns"""
-
-    # DiagnosticJ1939Spn method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.219, p.219
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getSpn       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSpn       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-
-    def __init__(self, parent: ARObject, short_name: str):
-        super().__init__(parent, short_name)
-
-        # This attribute represents the concrete numerical identification for the enclosing SPN.
-        self.spn: Optional[PositiveInteger] = None
-
-    def getSpn(self) -> Optional[PositiveInteger]:
-        """
-        This attribute represents the concrete numerical identification for the enclosing SPN.
-        """
-        return self.spn
-
-    def setSpn(self, value: Optional[PositiveInteger]) -> DiagnosticJ1939Spn:
-        """
-        This attribute represents the concrete numerical identification for the enclosing SPN.
-        A None value is a no-op and does not overwrite an existing spn.
-        """
-        if value is not None:
-            self.spn = value
         return self
 
 
