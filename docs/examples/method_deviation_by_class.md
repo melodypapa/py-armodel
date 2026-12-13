@@ -1807,7 +1807,7 @@ No modeled deviations — the five Table 2.3 Attribute rows are modeled in displ
 
 | Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
 |---|---|---|---|---|---|
-| — *(not modeled)* | `—` | `postBuildChangeable` | `Boolean` | attr | removed upstream: R23-11 XSD `POST-BUILD-CHANGEABLE` (AUTOSAR_00052.xsd, group ECUC-CONTAINER-DEF, L51644) carries atp.Status="removed" and is absent from Table 2.3; not modeled (Rule 0015) |
+| — *(not modeled)* | `—` | `postBuildChangeable` | `Boolean` | attr | removed upstream: R23-11 XSD `POST-BUILD-CHANGEABLE` (AUTOSAR_00052.xsd, group ECUC-CONTAINER-DEF, L51644) carries atp.Status="removed"; dropped in **R4.2.1** (last present R4.1.3, AUTOSAR_4-1-3.xsd), absent from Table 2.3; not modeled (Rule 0015) |
 
 ## `EcucCommonAttributes`
 - **PDF:** `AUTOSAR_CP_TPS_ECUConfiguration.pdf`  | **page:** 49
@@ -1818,8 +1818,8 @@ No modeled deviations — the six Table 2.8 Attribute rows are modeled in displa
 
 | Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
 |---|---|---|---|---|---|
-| — *(not modeled)* | `—` | `configurationClassAffection` | `EcucConfigurationClassAffection` | attr | removed upstream: R23-11 XSD `CONFIGURATION-CLASS-AFFECTION` (AUTOSAR_00052.xsd, group ECUC-COMMON-ATTRIBUTES, L51356) carries atp.Status="removed" and is absent from Table 2.8; not modeled (Rule 0015) |
-| — *(not modeled)* | `—` | `implementationConfigClass` | `EcucImplementationConfigurationClass` | aggr | removed upstream: R23-11 XSD `IMPLEMENTATION-CONFIG-CLASSES` (AUTOSAR_00052.xsd, group ECUC-COMMON-ATTRIBUTES, L51362) carries atp.Status="removed" and is absent from Table 2.8; not modeled (Rule 0015) |
+| — *(not modeled)* | `—` | `configurationClassAffection` | `EcucConfigurationClassAffection` | attr | removed upstream: R23-11 XSD `CONFIGURATION-CLASS-AFFECTION` (AUTOSAR_00052.xsd, group ECUC-COMMON-ATTRIBUTES, L51356) carries atp.Status="removed"; the member and the `EcucConfigurationClassAffection` class were dropped in **R4.2.2** (last present R4.2.1, AUTOSAR_4-2-1.xsd), absent from Table 2.8; not modeled (Rule 0015) |
+| — *(not modeled)* | `—` | `implementationConfigClass` | `EcucImplementationConfigurationClass` | aggr | removed upstream: R23-11 XSD `IMPLEMENTATION-CONFIG-CLASSES` (AUTOSAR_00052.xsd, group ECUC-COMMON-ATTRIBUTES, L51362) carries atp.Status="removed"; the member and the `EcucImplementationConfigurationClass` class were dropped in **R4.2.2** (last present R4.2.1, AUTOSAR_4-2-1.xsd), absent from Table 2.8; not modeled (Rule 0015) |
 
 ## `EcucParamConfContainerDef`
 - **PDF:** `AUTOSAR_CP_TPS_ECUConfiguration.pdf`  | **page:** 39
@@ -1830,7 +1830,7 @@ No modeled deviations — the three Table 2.4 Attribute rows (`parameter`, `refe
 
 | Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
 |---|---|---|---|---|---|
-| — *(not modeled)* | `—` | `multipleConfigurationContainer` | `Boolean` | attr | removed upstream: R23-11 XSD `MULTIPLE-CONFIGURATION-CONTAINER` (AUTOSAR_00052.xsd, group ECUC-PARAM-CONF-CONTAINER-DEF, L53087) carries atp.Status="removed" and is absent from Table 2.4; not modeled (Rule 0015) |
+| — *(not modeled)* | `—` | `multipleConfigurationContainer` | `Boolean` | attr | removed upstream: R23-11 XSD `MULTIPLE-CONFIGURATION-CONTAINER` (AUTOSAR_00052.xsd, group ECUC-PARAM-CONF-CONTAINER-DEF, L53087) carries atp.Status="removed"; dropped in **R4.2.1** (last present R4.1.3, AUTOSAR_4-1-3.xsd), absent from Table 2.4; not modeled (Rule 0015) |
 
 ## `EcucMultilineStringParamDef`
 - **PDF:** `AUTOSAR_CP_TPS_ECUConfiguration.pdf`  | **page:** 64

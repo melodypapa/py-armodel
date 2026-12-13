@@ -142,16 +142,17 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
 
   XSD-REMOVED
            every `atp.Status="removed"` element of the class's XSD group is a
-           deviation (Rule 0014/0015, Rule 0032): the R23-11 PDF table no
-           longer lists it, so the model must not carry it and the tracker must
-           record it as an accepted `removed upstream: …; not modeled` row.
-           A removed element that IS modeled in the class is a FAIL (the
-           implementation keeps an upstream-deleted member — delete the
-           field/accessor and its reader/writer support); a removed element
-           missing from the class but also unrecorded in
-           `docs/examples/method_deviation_by_class.md` is a WARN; recorded as
-           a `removed upstream` row stays INFO. No removed group element is
-           `ok`.
+           deviation that is **not accepted** (Rule 0014/0015, Rule 0032): the
+           R23-11 PDF table no longer lists it, so the model must not carry it
+           and the tracker must record it as a `removed upstream: …` deviation
+           citing the release that dropped it. A removed element that IS
+           modeled in the class is a FAIL (the implementation keeps an
+           upstream-deleted member — delete the field/accessor and its
+           reader/writer support); a removed element missing from the class but
+           unrecorded in `docs/examples/method_deviation_by_class.md` is also a
+           FAIL (the deviation is invisible); a recorded `removed upstream` row
+           stays a WARN — unresolved by definition, it is answered in the 9b ask
+           with the removal release. No removed group element is `ok`.
 
   PATTERN  a constrained literal class (docstring `xml.xsd.pattern`) declares a
            `PATTERN` from the XSD facet (Rule 0028). Warns only: an inherited
@@ -1763,14 +1764,15 @@ def check_xsd_removed(rep: Report, cls: str, node: ast.ClassDef, enum: bool) -> 
                 "%s maps to `%s`, which the class models — a removed XSD member must not be modeled; delete the field/accessor and its reader/writer support (Rule 0015)" % (where, member),
             )
         elif member and section and member in section:
-            rep.info(
-                "XSD-REMOVED",
-                "%s maps to `%s` — recorded in method_deviation_by_class.md as `removed upstream` (Rule 0014), accepted" % (where, member),
-            )
-        else:
             rep.warn(
                 "XSD-REMOVED",
-                "%s maps to `%s` — not modeled; record it in docs/examples/method_deviation_by_class.md as `removed upstream: …; not modeled` (Rule 0014/0015)" % (where, member or "<unresolved>"),
+                "%s maps to `%s` — removed-upstream deviation (not accepted), recorded in method_deviation_by_class.md; answer it at 9b with the release that dropped it" % (where, member),
+            )
+        else:
+            rep.fail(
+                "XSD-REMOVED",
+                "%s maps to `%s` — not modeled but unrecorded; add the `removed upstream: …` deviation row (with the release that dropped it) to docs/examples/method_deviation_by_class.md (Rule 0014/0015)"
+                % (where, member or "<unresolved>"),
             )
 
 

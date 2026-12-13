@@ -763,9 +763,10 @@ python -m pytest tests/integration_tests/ -q
   sends you back to. `XSD-MEMBERS` (Rule 0032) proves every element declared by the
   class's XSD group is both emitted and read — the coverage that `WRITE-ORDER` only
   checks for ordering, not for presence. `XSD-REMOVED` (Rule 0032 step 6) proves every
-  `atp.Status="removed"` group element is left unmodeled **and** recorded as an accepted
-  `removed upstream` deviation; an unrecorded removed element is a `WARN` that the 9b ask
-  must answer by adding the tracker row.
+  `atp.Status="removed"` group element is left unmodeled **and** recorded as a
+  `removed upstream` deviation: a resurrected or unrecorded removed element is a `FAIL`,
+  and a recorded one stays a `WARN` (not accepted) that the 9b ask must answer with the
+  release that dropped it.
 - `npm run lint` is the flake8 syntax pass + `ruff check src tests scripts` + `npm run
   ty` (`uv run ty check src/armodel` — about a second). **The type checker is part of
   the battery**: `ty check src/armodel` must stay green on new code, so "CI runs it
@@ -845,7 +846,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 29 | `# Spec verified: <RELEASE>` is placed iff no to-fix deviation or Rule 0001.10 placeholder remains | 0012.1 | — | 8 |
 | 30 | The per-row `release` column and the marker's `<RELEASE>` record the corpus the text was actually read from (`R23-11`, or `R4.3.1` for a fallback class) — never one stamped for the other | 0002, 0016.3 | — | 1, 7 |
 | 31 | A Rule 0019 legacy merge is confirmed explicitly by the user — combine case only | 0019 | — | 8 |
-| 32 | Every element declared by the class's XSD group is emitted by the writer entry point **and** looked up by the reader entry point — presence, not order (an element nobody reads is silently dropped on parse; one nobody writes vanishes on save); every `atp.Status="removed"` group element is unmodeled **and** recorded as an accepted `removed upstream` deviation (a resurrected or unrecorded one fails/warns) | 0032 | XSD-MEMBERS, XSD-REMOVED | 5, 6 |
+| 32 | Every element declared by the class's XSD group is emitted by the writer entry point **and** looked up by the reader entry point — presence, not order (an element nobody reads is silently dropped on parse; one nobody writes vanishes on save); every `atp.Status="removed"` group element is unmodeled **and** recorded as an open (never auto-accepted) `removed upstream` deviation citing the release that dropped it — a resurrected member, or an unrecorded one, is a FAIL, and a recorded one is a WARN answered at 9b | 0032 | XSD-MEMBERS, XSD-REMOVED | 5, 6 |
 
 **Reading the table:**
 
@@ -857,8 +858,7 @@ exactly these rows, and the ask reports each one with what was compared.
   by hand (Rule 0007)`, `… base verified by 9b eye check`) and is a 9b item for its
   row — answer it in the ask with your finding; a **state note** (`no marker,
   checklist incomplete — correct for an unsynced class`, `tail kept verbatim …
-  nothing to fix`, `enum — no version-specific parser/writer override required`,
-  `XSD-REMOVED … recorded in method_deviation_by_class.md as removed upstream`)
+  nothing to fix`, `enum — no version-specific parser/writer override required`)
   needs nothing. `tests/test_scripts/test_sync_skill_docs.py` holds the audit to
   this: every `INFO` line it emits is a hand-off or a listed state note. A `PASS`
   verdict with an unanswered hand-off is not a clean 9a.
@@ -1342,12 +1342,16 @@ and a deviation table:
     `removed upstream: …; not modeled`, `added convenience property`,
     `legacy (<OLDER> Table N.M, pp.X-Y); removed in <TARGET>` — Rule 0019 merged
     legacy attribute; accepted once user-confirmed at 9b.
-  - **`atp.Status="removed"` is a deviation, always.** Every XSD element whose
-    own `appinfo` carries `atp.Status="removed"` is recorded with the
+  - **`atp.Status="removed"` is a deviation, always — and it is not accepted.**
+    Every XSD element (or type class) whose own `appinfo` carries
+    `atp.Status="removed"` is recorded with the
     `removed upstream: <element> (<xsd file>, group <GROUP>, L<line>) carries
-    atp.Status="removed" and is absent from <Table>; not modeled` row — not left
-    out because "nothing is modeled". The audit's `XSD-REMOVED` check (Rule 0032)
-    reads this row back: an unrecorded removed element is a `WARN` in 9a.
+    atp.Status="removed"; dropped in <release>, absent from <Table>; not modeled`
+    row — the removal release is looked up across the release corpus
+    (`autosar/*/xsd`, `src/armodel/validation/schemas/*`) and must be cited, not
+    guessed. The audit's `XSD-REMOVED` check (Rule 0032 step 6) reads this row
+    back: a recorded removed member stays a `WARN` (never `INFO`) and is answered
+    at 9b with that release; an unrecorded one is a `FAIL`.
 - **Stale rows are removed, not left:** a `naming`/`type`/`missing` row for a member that
   is now correctly implemented is removed in the same pass. A surviving such row means
   the field-to-spec cross-check has not actually been done.
@@ -1385,14 +1389,18 @@ rendering gap" guidance in Rule 0001.3.
   preserve. The Stale-XSD caveat in Rule 0001.3 (an XSD-only attribute absent from all
   verified-release PDF renderings behaves like `atp.Status="removed"`) reaches the same
   conclusion: no field.
-- **`atp.Status="removed"` is itself a deviation signal.** An XSD group element whose own
-  `appinfo` carries `atp.Status="removed"` is *not* silently dropped from the audit: it is
-  recorded in the deviation tracker with the accepted reason code
+- **`atp.Status="removed"` is itself a deviation signal, and it is not an accepted
+  one.** An XSD group element whose own `appinfo` carries `atp.Status="removed"` is
+  *not* silently dropped from the audit: it is recorded in the deviation tracker with
+  the reason code
   `removed upstream: <ELEMENT> (<xsd file>, group <GROUP>, L<line>) carries
-  atp.Status="removed" and is absent from <Table N.M>; not modeled` (Rule 0014), and
-  `audit_class.py`'s `XSD-REMOVED` check (Rule 0032) reads that row back. Modeled-resurrected
-  removed elements are a `FAIL`; unrecorded ones are a `WARN`. An XSD-only member *without*
-  the marker stays simply unmodeled (no deviation row).
+  atp.Status="removed"; dropped in <release>, absent from <Table N.M>; not modeled`
+  (Rule 0014), citing the release that dropped it, and `audit_class.py`'s
+  `XSD-REMOVED` check (Rule 0032 step 6) reads that row back. Modeled-resurrected
+  removed elements are a `FAIL`; an unrecorded removed element is also a `FAIL`; a
+  recorded row is a `WARN` that stays open until the 9b ask states the removal
+  release. An XSD-only member *without* the marker stays simply unmodeled (no
+  deviation row).
 - **Scope.** This rule governs *attribute membership only*. It does **not** relax:
   - type-typing (Rule 0001.3 still applies — kept attributes use the spec-typed reader
     `getChildElementOptional…` / writer `setChildElementOptional…` helpers and
@@ -2743,18 +2751,21 @@ validate. `audit_class.py` enforces the coverage mechanically with the `XSD-MEMB
    and stays a 9b eye item.
 5. Run it whenever the class gains or changes a reader/writer element, and always in the 9a
    battery (Rule 0006). Regression tests: `tests/test_scripts/test_audit_class_xsd_members.py`.
-6. **`XSD-REMOVED` — removed members are deviations (the `atp.Status="removed"` rule).**
-   The same XSD group scan collects every direct `xsd:element` whose `appinfo` carries
-   `atp.Status="removed"` together with its `mmt.qualifiedName` member name and source line.
-   Verdicts:
+6. **`XSD-REMOVED` — removed members are open deviations (the `atp.Status="removed"`
+   rule).** The same XSD group scan collects every direct `xsd:element` whose `appinfo`
+   carries `atp.Status="removed"` together with its `mmt.qualifiedName` member name and
+   source line. Verdicts:
    - the class **models** that member (field or accessor present) → `FAIL` — an
      upstream-deleted member must not be resurrected; delete the field/accessor and its
      reader/writer support (Rule 0015);
    - the class does not model it **and** the `## \`<ClassName>\`` entry of
-     `docs/examples/method_deviation_by_class.md` names the member → `INFO`
-     (`recorded … accepted`);
-   - the class does not model it and the tracker does not name it → `WARN` — record the
-     `removed upstream: …; not modeled` row (Rule 0014);
+     `docs/examples/method_deviation_by_class.md` names the member → `WARN`
+     (`removed-upstream deviation (not accepted), recorded … answer it at 9b with the
+     release that dropped it`) — the deviation is never auto-accepted; the 9b ask must
+     state the removal release, looked up across the release corpus
+     (`autosar/*/xsd`, `src/armodel/validation/schemas/*`);
+   - the class does not model it and the tracker does not name it → `FAIL` — the
+     deviation is invisible; add the `removed upstream: …` row (Rule 0014);
    - no removed group element, an enum, or no XSD group → `ok`/`INFO`.
    Regression tests: `tests/test_scripts/test_audit_class_xsd_removed.py`.
 
