@@ -11,8 +11,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
 
 ## Queue (page order per document segment)
 
-- [ ] `DiagnosticInhibitionMaskEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.217, p.216
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
+- [x] `DiagnosticInhibitionMaskEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.217, p.216 — synced 2026-12-13 (9b confirmed, Rule 0007 move), commit `a626eec5d`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Fim.py (Rule 0007 move 2026-12-13; queued hint was GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py)
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
   - [x] Step 3 — Implement model class (Green)
@@ -21,7 +21,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green) — N/A: standalone enum
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-02 (156 passed test_PrimitiveTypes.py + member-annotation gate 3 passed; ruff/flake8 clean; PrimitiveTypes.py black pre-existing drift only, not in added block); 9b deferred to batch confirmation (user instruction)
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package DiagnosticExtract::Fim, class sat in PrimitiveTypes.py) → Rule 0007 move 2026-12-13: class moved into new DiagnosticExtract/Fim.py, mirrored model test into DiagnosticExtract/test_Fim.py, ArObject.py bottom binding + models/__init__ export + test_ArObject.py/stub-gate tuple imports updated, class + test removed from PrimitiveTypes.py. 9a re-run 2026-12-13: audit PASS (all gates), 1864 targeted tests passed (test_Fim + test_ArObject + test_PrimitiveTypes + stub gate + member-annotation gate), npm run lint (flake8/ruff/ty) clean, black clean on all 8 edited files, 50 integration round-trips passed (whole-tree black-check shows one pre-existing drift in untouched test_sw_service_arg.py). 9b confirmed 2026-12-13 (user instruction) — full blind-spot checklist clean (Enumeration table: 4 literals in displayed order with atp.EnumerationLiteralIndex 0/1/3/2 and LAST-FAILED/NOT-TESTED/TESTED/TESTED-AND-FAILED tokens; verbatim class Note + literal notes incl. Tags tails; no fabricated/flattened members; standalone enum Steps 5/6 N/A — serialized as an attribute value on consuming DiagnosticFunctionIdentifierInhibit.inhibitionMask; contiguous 6-column checklist block, single row release R23-11), `# Spec verified: R23-11` written; sync commit `a626eec5d`
   - note (Step 1): literals in XSD declaration order = markdown display order (lastFailed, notTested, tested, testedAndFailed; atp.EnumerationLiteralIndex 0,1,3,2); XML tokens LAST-FAILED/NOT-TESTED/TESTED/TESTED-AND-FAILED — token map + INHIBITION-MASK wiring lands with consuming class DiagnosticFunctionIdentifierInhibit (not this queue)
 
 - [ ] `DiagnosticFimEventGroup` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.218, p.217

@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 959 | 50.1% |
+| [x] Done | 960 | 50.2% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 926 | 48.4% |
+| [ ] Deferred | 925 | 48.4% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -604,7 +604,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticIndicatorTypeEnum`                           | [x] Done    | b41f6ecacf                               | Group29          |
 | `DiagnosticInfoType`                                    | [ ] Deferred| 87a45b092d                               | Group25          |
 | `DiagnosticInhibitSourceEventMapping`                   | [ ] Deferred| d488a5e4a8                               | Group26          |
-| `DiagnosticInhibitionMaskEnum`                          | [ ] Deferred| N/A                                      | Group26          |
+| `DiagnosticInhibitionMaskEnum`                          | [x] Done    | a626eec5da                               | Group26          |
 | `DiagnosticIoControlClass`                              | [ ] Deferred| a6a5ff87e4                               | Group24          |
 | `DiagnosticIoControlNeeds`                              | [x] Done    | 21bb1840e1                               | Group23          |
 | `DiagnosticIumpr`                                       | [ ] Deferred| 3dce1b74b0                               | Group25          |
