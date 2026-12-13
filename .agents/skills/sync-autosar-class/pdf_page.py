@@ -6,7 +6,7 @@ read the `p.NN` page used in the `# Spec:` checklist line. This script locates t
 spec table header (`Table N.M: ClassName`) in the PDF(s) and prints the page number.
 
 Usage:
-  python pdf_page.py <ClassName>                 # search every autosar/R*/pdf/*.pdf (R23-11, R4.3.1, ...)
+  python pdf_page.py <ClassName>                 # search every autosar/<release>/pdf/*.pdf, whatever release is on disk
   python pdf_page.py <ClassName> --pdf PATH      # search a single PDF
   python pdf_page.py --table 13.24 [--pdf PATH]  # search by table id instead
   python pdf_page.py <ClassName> --refresh       # ignore the cached index

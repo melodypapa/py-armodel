@@ -366,6 +366,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucCommonAttributes,
     EcucConditionFormula,
     EcucConditionSpecification,
+    EcucConfigurationClassAffection,
     EcucContainerDef,
     EcucDefinitionCollection,
     EcucDefinitionElement,
@@ -379,6 +380,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucFloatParamDef,
     EcucForeignReferenceDef,
     EcucFunctionNameDef,
+    EcucImplementationConfigurationClass,
     EcucLinkerSymbolDef,
     EcucInstanceReferenceDef,
     EcucIntegerParamDef,
@@ -488,13 +490,10 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticEnableConditionGroup,
     DiagnosticEvent,
     DiagnosticExtendedDataRecord,
-    DiagnosticFimEventGroup,
     DiagnosticFreezeFrame,
     DiagnosticFunctionIdentifier,
     DiagnosticIndicator,
     DiagnosticJ1939ExpandedFreezeFrame,
-    DiagnosticJ1939FreezeFrame,
-    DiagnosticJ1939Spn,
     DiagnosticEcuInstanceProps,
     DiagnosticEcuReset,
     DiagnosticIOControl,
@@ -574,6 +573,8 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticVerifyCertificateUnidirectional,
     DiagnosticWriteDataByIdentifier,
 )
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Fim import DiagnosticFimEventGroup
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.J1939 import DiagnosticJ1939FreezeFrame, DiagnosticJ1939Spn
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import (
     AggregationCondition,
     Baseline,
@@ -13323,8 +13324,45 @@ class ARXMLWriter(AbstractARXMLWriter):
                 else:
                     self.notImplemented("Unsupported ValueConfigClass <%s>" % type(cfg_class))
 
+    def writeEcucConfigurationClassAffection(self, element: ET.Element, affection: Optional[EcucConfigurationClassAffection]):
+        if affection is None:
+            return
+        child_element = ET.SubElement(element, "CONFIGURATION-CLASS-AFFECTION")
+        self.writeARObject(child_element, affection)
+        affected_refs = affection.getAffectedRefs()
+        if len(affected_refs) > 0:
+            refs_element = ET.SubElement(child_element, "AFFECTED-REFS")
+            for affected_ref in affected_refs:
+                ref_element = ET.SubElement(refs_element, "AFFECTED-REF")
+                self.writeARObject(ref_element, affected_ref)
+                base = affected_ref.getBase()
+                if base is not None:
+                    ref_element.attrib["BASE"] = base
+                dest = affected_ref.getDest()
+                if dest is not None:
+                    ref_element.attrib["DEST"] = dest
+                if affected_ref.value is not None:
+                    ref_element.text = affected_ref.value
+        self.setChildElementOptionalLiteral(child_element, "AFFECTION-KIND", affection.getAffectionKind())
+
+    def writeEcucImplementationConfigurationClass(self, element: ET.Element, cfg_class: EcucImplementationConfigurationClass):
+        if cfg_class is not None:
+            child_element = ET.SubElement(element, "ECUC-IMPLEMENTATION-CONFIGURATION-CLASS")
+            self.writeEcucAbstractConfigurationClass(child_element, cfg_class)
+
+    def setEcucImplementationConfigClasses(self, element: ET.Element, cfg_classes: List[EcucImplementationConfigurationClass]):
+        if len(cfg_classes) > 0:
+            child_element = ET.SubElement(element, "IMPLEMENTATION-CONFIG-CLASSES")
+            for cfg_class in cfg_classes:
+                if isinstance(cfg_class, EcucImplementationConfigurationClass):
+                    self.writeEcucImplementationConfigurationClass(child_element, cfg_class)
+                else:
+                    self.notImplemented("Unsupported ImplementationConfigClass <%s>" % type(cfg_class))
+
     def writeEcucCommonAttributes(self, element: ET.Element, common_attrs: EcucCommonAttributes):
         self.writeEcucDefinitionElement(element, common_attrs)
+        self.writeEcucConfigurationClassAffection(element, common_attrs.getConfigurationClassAffection())
+        self.setEcucImplementationConfigClasses(element, common_attrs.getImplementationConfigClasses())
         self.setEcucMultiplicityConfigClasses(element, common_attrs.getMultiplicityConfigClasses())
         self.setChildElementOptionalLiteral(element, "ORIGIN", common_attrs.getOrigin())
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY", common_attrs.getPostBuildVariantMultiplicity())
@@ -13528,6 +13566,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setEcucDestinationUriRefs(element, container_def.getDestinationUriRefs())
         self.setEcucMultiplicityConfigClasses(element, container_def.getMultiplicityConfigClasses())
         self.setChildElementOptionalLiteral(element, "ORIGIN", container_def.getOrigin())
+        self.setChildElementOptionalBooleanValue(element, "POST-BUILD-CHANGEABLE", container_def.getPostBuildChangeable())
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY", container_def.getPostBuildVariantMultiplicity())
         self.setChildElementOptionalBooleanValue(element, "REQUIRES-INDEX", container_def.getRequiresIndex())
 
@@ -13637,6 +13676,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if container_def is not None:
             child_element = ET.SubElement(element, "ECUC-PARAM-CONF-CONTAINER-DEF")
             self.writeEcucContainerDef(child_element, container_def)
+            self.setChildElementOptionalBooleanValue(child_element, "MULTIPLE-CONFIGURATION-CONTAINER", container_def.getMultipleConfigurationContainer())
             self.writeEcucContainerDefParameters(child_element, container_def)
             self.writeEcucContainerDefReferences(child_element, container_def)
             self.writeEcucContainerDefSubContainers(child_element, container_def)

@@ -4,8 +4,9 @@ EcucContainerDef, Table 2.3 (p.37, R23-11).
 
 XSD group ECUC-CONTAINER-DEF (AUTOSAR_00052.xsd l.51599) element order:
 DESTINATION-URI-REFS, MULTIPLICITY-CONFIG-CLASSES, ORIGIN,
-POST-BUILD-VARIANT-MULTIPLICITY, REQUIRES-INDEX
-(POST-BUILD-CHANGEABLE carries atp.Status="removed" and is not modeled).
+POST-BUILD-CHANGEABLE, POST-BUILD-VARIANT-MULTIPLICITY, REQUIRES-INDEX
+(POST-BUILD-CHANGEABLE carries atp.Status="removed" and is modeled as a
+Rule 0019 legacy member — the release XSD still declares it).
 
 Round-trip counterpart: tests/test_armodel/parser/test_ecuc_container_def.py
 """
@@ -23,11 +24,19 @@ from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucMultiplicityConfigurationClass,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, String
+from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
 
 
 class _Concrete(EcucContainerDef):
     pass
+
+
+NS = "http://autosar.org/schema/r4.0"
+
+
+def _ns(element: ET.Element) -> ET.Element:
+    return ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, ET.tostring(element).decode("utf-8")))[0]
 
 
 @pytest.fixture(autouse=True)
@@ -54,6 +63,7 @@ class TestWriteEcucContainerDef:
         assert element.find("DESTINATION-URI-REFS") is None
         assert element.find("MULTIPLICITY-CONFIG-CLASSES") is None
         assert element.find("ORIGIN") is None
+        assert element.find("POST-BUILD-CHANGEABLE") is None
         assert element.find("POST-BUILD-VARIANT-MULTIPLICITY") is None
         assert element.find("REQUIRES-INDEX") is None
 
@@ -68,6 +78,9 @@ class TestWriteEcucContainerDef:
         origin = String()
         origin.setValue("VENDOR")
         holder.setOrigin(origin)
+        pbc = Boolean()
+        pbc.setValue(True)
+        holder.setPostBuildChangeable(pbc)
         pbvm = Boolean()
         pbvm.setValue(True)
         holder.setPostBuildVariantMultiplicity(pbvm)
@@ -79,12 +92,32 @@ class TestWriteEcucContainerDef:
         ARXMLWriter().writeEcucContainerDef(element, holder)
 
         tags = [c.tag for c in element]
-        assert tags[:5] == ["SHORT-NAME", "DESTINATION-URI-REFS", "MULTIPLICITY-CONFIG-CLASSES", "ORIGIN", "POST-BUILD-VARIANT-MULTIPLICITY"]
-        assert tags[5] == "REQUIRES-INDEX"
+        assert tags[:6] == ["SHORT-NAME", "DESTINATION-URI-REFS", "MULTIPLICITY-CONFIG-CLASSES", "ORIGIN", "POST-BUILD-CHANGEABLE", "POST-BUILD-VARIANT-MULTIPLICITY"]
+        assert tags[6] == "REQUIRES-INDEX"
         uri_ref = element.find("DESTINATION-URI-REFS/DESTINATION-URI-REF")
         assert uri_ref.text == "/EcucDestinationUriDefs/Uri1"
         assert uri_ref.attrib["DEST"] == "ECUC-DESTINATION-URI-DEF"
         assert element.find("MULTIPLICITY-CONFIG-CLASSES/ECUC-MULTIPLICITY-CONFIGURATION-CLASS") is not None
         assert element.find("ORIGIN").text == "VENDOR"
+        assert element.find("POST-BUILD-CHANGEABLE").text == "true"
         assert element.find("POST-BUILD-VARIANT-MULTIPLICITY").text == "true"
         assert element.find("REQUIRES-INDEX").text == "false"
+
+    def test_round_trip_post_build_changeable(self):
+        """Test that the Rule 0019 legacy member survives write → parse → write unchanged."""
+        holder = self._make()
+        pbc = Boolean()
+        pbc.setValue(True)
+        holder.setPostBuildChangeable(pbc)
+
+        element = ET.Element("ECUC-PARAM-CONF-CONTAINER-DEF")
+        ARXMLWriter().writeEcucContainerDef(element, holder)
+
+        reloaded = _Concrete(AUTOSAR.getInstance(), "Holder")
+        ARXMLParser().readEcucContainerDef(_ns(element), reloaded)
+        assert reloaded.getPostBuildChangeable().getValue() is True
+
+        rewritten = ET.Element("ECUC-PARAM-CONF-CONTAINER-DEF")
+        ARXMLWriter().writeEcucContainerDef(rewritten, reloaded)
+        assert [c.tag for c in rewritten] == [c.tag for c in element]
+        assert rewritten.find("POST-BUILD-CHANGEABLE").text == "true"

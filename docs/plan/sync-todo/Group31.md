@@ -583,7 +583,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-08 (23348 passed / 0 failed); 9b deferred to batch stamp (user instruction) sync commit 96695d8a3
 
-- [x] `Pdu` — ARElement — R23-11 CP_TPS_SystemTemplate Table 6.17, p.340 (sync commit b51f649ba)
+- [ ] `Pdu` — ARElement — R23-11 CP_TPS_SystemTemplate Table 6.17, p.340 (sync commit b51f649ba)
   - module: M2/AUTOSARTemplates/SystemTemplate/Fibex/FibexCore/CoreCommunication/__init__.py
   - Note: own table = CP_TPS_SystemTemplate Table 6.17, p.340; abstract Class; Base
     most-derived modeled = `FibexElement` (`UploadableDesignElement`/`UploadablePackageElement`
@@ -600,7 +600,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
     implemented (Rule 0001.3/0015); absent from the Table 6.17 Attribute column.
     No referenced-but-missing classes (Boolean, UnlimitedInteger, FibexElement all
     exist; FibexElement stamped `# Spec verified: R23-11`).
-  - [x] Step 1 — Sync members & description from spec
+  - [ ] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
   - [x] Step 3 — Implement model class (Green)
   - [x] Step 4 — Sync docstrings (wipe + rewrite)
@@ -643,7 +643,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-08 (23377 passed / 0 failed); 9b deferred to batch stamp (user instruction) sync commit 6d2c23610
 
-- [x] `ISignalIPdu` — IPdu — R23-11 CP_TPS_SystemTemplate Table 6.19, p.342 (sync commit e9cdc0506)
+- [ ] `ISignalIPdu` — IPdu — R23-11 CP_TPS_SystemTemplate Table 6.19, p.342 (sync commit e9cdc0506)
   - module: M2/AUTOSARTemplates/SystemTemplate/Fibex/FibexCore/CoreCommunication/__init__.py
   - Note (Step 1): own table = CP_TPS_SystemTemplate Table 6.19, p.342 (pdf_page.py;
     page-split rendering: body rows above the caption, directly under Table 6.18's
@@ -688,7 +688,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
     reused unchanged. No referenced-but-missing classes (IPduTiming stamped;
     ISignalToIPduMapping synced 036440b90; Integer/TimeValue/UnlimitedInteger/
     RefType all exist) — no Rule 0001.10 placeholders.
-  - [x] Step 1 — Sync members & description from spec
+  - [ ] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
   - [x] Step 3 — Implement model class (Green)
   - [x] Step 4 — Sync docstrings (wipe + rewrite)

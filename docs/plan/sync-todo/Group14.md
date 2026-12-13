@@ -140,11 +140,11 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
   - note (Step 8): no deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a re-run 2026-10-02 (full suite 16300 passed / 1 failed = the pre-existing unrelated integration round-trip on gitignored *SystemMapping.arxml fixtures, documented at session start; targeted tests + member-annotation gate + npm run lint + black-check clean); 9b user-confirmed 2026-10-02 (Spec page fixed p.777→p.779)
 
-- [x] `DiagnosticEventInfoNeeds` — DiagnosticCapabilityElement — R23-11 markdown · Table 13.23 (CP_TPS_SoftwareComponentTemplate), p.761 — **finished, stamped `# Spec verified: R23-11`** (sync commit 99f3db39c)
+- [ ] `DiagnosticEventInfoNeeds` — DiagnosticCapabilityElement — R23-11 markdown · Table 13.23 (CP_TPS_SoftwareComponentTemplate), p.761 — **finished, stamped `# Spec verified: R23-11`** (sync commit 99f3db39c)
   - module: M2/AUTOSARTemplates/CommonStructure/ServiceNeeds.py
   - note (Step 1): R23-11 attrs: obdDtcNumber, udsDtcNumber (PositiveInteger, 0..1). dtcKind (DtcKindEnum) ABSENT from R23-11 table, present in R4.3.1 → Rule 0019 legacy member kept (R4.3.1 Note verbatim, release column R4.3.1, dual Spec lines). Writer was MISSING OBD-DTC-NUMBER emission entirely — added.
   - note (2026-10-02 re-check): second `# Spec:` line completed to the Rule 0019 format (R4.3.1/AUTOSAR_TPS_SoftwareComponentTemplate.pdf, Table 13.22, p.767); accepted-legacy dtcKind tracker row ADDED to method_deviation_by_class_v2.md (was deferred)
-  - [x] Step 1 — Sync members & description from spec
+  - [ ] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
   - [x] Step 3 — Implement model class (Green)
   - [x] Step 4 — Sync docstrings (wipe + rewrite)
@@ -245,7 +245,7 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
   - note (Step 8): model limitation — only the DATA-PROTOTYPE-IN-PORT-INTERFACE-REF choice of the ELEMENT wrapper is supported; the IMPLEMENTATION-DATA-TYPE-ELEMENT variant hits notImplemented — 9b user-ACCEPTED 2026-10-02
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a re-run 2026-10-02 (full suite 16300 passed / 1 failed = the pre-existing unrelated integration round-trip on gitignored *SystemMapping.arxml fixtures, documented at session start; targeted tests + member-annotation gate + npm run lint + black-check clean); 9b user-confirmed 2026-10-02 (ELEMENT-choice limitation accepted + Identifiable refactor resolved the getElement clash)
 
-- [x] `DiagnosticServiceClass` — DiagnosticCommonElement — R23-11 markdown · Table 4.25 (CP_TPS_DiagnosticExtractTemplate), p.69 — **finished, stamped `# Spec verified: R23-11`** (short-circuit 2026-09-26; 2026-10-02 9b wrote the deferred marker, commit d19685ff4)
+- [ ] `DiagnosticServiceClass` — DiagnosticCommonElement — R23-11 markdown · Table 4.25 (CP_TPS_DiagnosticExtractTemplate), p.69 — **finished, stamped `# Spec verified: R23-11`** (short-circuit 2026-09-26; 2026-10-02 9b wrote the deferred marker, commit d19685ff4)
   - module: M2/AUTOSARTemplates/DiagnosticExtract/CommonService.py
   - note (short-circuit 2026-09-26): class body already matches the spec — verbatim Note docstring, 6-col checklist with only __init__ (abstract, ZERO attribute rows — spec Attribute row is \-\), abstract guard, Base most-derived = DiagnosticCommonElement (already correct), concrete subclasses not queued (Group7 precedent). Deviation check found nothing new; marker deferred to batch confirmation like the other rows. No code change needed — row flipped without a class commit.
 - [x] `DiagnosticJumpToBootLoaderEnum` — AREnum — R23-11 markdown · Table 4.31 (CP_TPS_DiagnosticExtractTemplate), p.74 — **finished, stamped `# Spec verified: R23-11`** (sync commit d901d9ee7)

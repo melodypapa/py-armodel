@@ -97,10 +97,12 @@ class TestSwServiceArgWriter:
         assert result.getVariationPoint() is not None
 
     def test_incoming_variation_point_is_read(self):
-        element = ET.fromstring(f"""<SW-SERVICE-ARG xmlns="{NS}">
+        element = ET.fromstring(
+            f"""<SW-SERVICE-ARG xmlns="{NS}">
 <SHORT-NAME>arg</SHORT-NAME>
 <DIRECTION>IN</DIRECTION>
-<VARIATION-POINT/></SW-SERVICE-ARG>""")
+<VARIATION-POINT/></SW-SERVICE-ARG>"""
+        )
 
         arg = SwServiceArg(ARPackage(None, "pkg"), "arg")
         ARXMLParser().readSwServiceArg(element, arg)

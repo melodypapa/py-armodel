@@ -62,6 +62,7 @@ src/armodel/tests/test_files/SimpleTest.arxml
 Network Trash Folder
 Temporary Items
 .apdisk
+autosar/**/*_artifacts
 
 # Claude
 .claude/settings.local.json
@@ -85,3 +86,4 @@ uv.lock
 # pdf_page.py per-PDF table cache
 .pdf_table_cache.json
 .zcodeignore
+.zcode

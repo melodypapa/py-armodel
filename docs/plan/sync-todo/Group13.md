@@ -531,7 +531,7 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     to the R23-11 Note casing; encapsulatedEntryRef/isReentrant rows ok.
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-26 (12322 passed / 0 failed, lint clean, black-check clean); 9a re-run 2026-10-01 on feature/g13-9b-confirm (post PR #876 merge): full suite 15,346 passed / 1 failed (= the pre-existing 8× `*SystemMapping.arxml` round-trip file_compare set, documented Group11.md:292 — unrelated to this class) + `npm run lint` (flake8 + ruff) clean + `black --check` clean on the touched model file; 9b user-confirmed 2026-10-01 with the cross-page arbitration: concrete, Table 4.21 p.54, Base most-derived = `Referrable`, VP-capable via OWN group BSW-MODULE-CLIENT-SERVER-ENTRY (AUTOSAR_00052.xsd L11320), three attrs in XSD order — encapsulatedEntry (→ `encapsulatedEntryRef`, seq 5), isReentrant (→ `isReentrant`, seq 10), isSynchronous (→ `isSynchronous`, seq 15, cross-page row markdown L1400 confirmed against the R23-11 corpus: `Boolean` 0..1 attr with Note verbatim) — all typed `Optional[...]` with get/set + None no-op; former R4.3.1-only classification overturned by user arbitration + corpus (release columns unified to R23-11, dual # Spec: line removed, docstrings re-synced to the R23-11 Note casing — see the Step 1 correction note); reader/writer cover all three attrs + VARIATION-POINT (added Steps 5/6); checklist 7/7 in source order, no deviations remain; `# Spec verified: R23-11` written after the `# Spec:` line
 
-- [x] `BswModuleDependency` — Identifiable — R23-11 markdown · Table 4.17 (CP_TPS_BSWModuleDescriptionTemplate), p.48 — **finished, stamped `# Spec verified: R23-11`** (sync commit 7686874a6)
+- [ ] `BswModuleDependency` — Identifiable — R23-11 markdown · Table 4.17 (CP_TPS_BSWModuleDescriptionTemplate), p.48 — **finished, stamped `# Spec verified: R23-11`** (sync commit 7686874a6)
   - module: M2/AUTOSARTemplates/BswModuleTemplate/BswInterfaces.py
   - note (Step 1): R23-11 markdown Table 4.17, p.48. Concrete Class; Base most-derived =
     `Identifiable` (already correct in src); NOT VP-capable — the complexType has no
@@ -544,7 +544,7 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     Drift: fabricated class docstring, `__init__` docstring, paraphrased docstrings, old
     4-col checklist; reader used generic NumericalValue (not PositiveInteger) and a bare
     TARGET-MODULE-REF element that does not exist in the R23-11 XSD.
-  - [x] Step 1 — Sync members & description from spec
+  - [ ] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
   - [x] Step 3 — Implement model class (Green)
   - [x] Step 4 — Sync docstrings (wipe + rewrite)

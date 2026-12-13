@@ -1,10 +1,12 @@
 """Parser tests for EcucCommonAttributes (Table 2.8, p.49).
 
 XSD group ECUC-COMMON-ATTRIBUTES (AUTOSAR_00052.xsd) element order:
+CONFIGURATION-CLASS-AFFECTION, IMPLEMENTATION-CONFIG-CLASSES,
 MULTIPLICITY-CONFIG-CLASSES, ORIGIN, POST-BUILD-VARIANT-MULTIPLICITY,
 POST-BUILD-VARIANT-VALUE, REQUIRES-INDEX, VALUE-CONFIG-CLASSES.
-(CONFIGURATION-CLASS-AFFECTION and IMPLEMENTATION-CONFIG-CLASSES are absent
-from the markdown table and are not modeled — Rule 0015.)
+(CONFIGURATION-CLASS-AFFECTION and IMPLEMENTATION-CONFIG-CLASSES carry
+atp.Status="removed" and are modeled as Rule 0019 legacy members — the release
+XSD still declares them.)
 """
 
 import xml.etree.ElementTree as ET
@@ -36,6 +38,18 @@ class TestReadEcucCommonAttributes:
     def test_read_sets_all_fields(self, parser):
         holder = _Concrete(AUTOSAR.getInstance(), "Holder")
         element = _snip(
+            "<CONFIGURATION-CLASS-AFFECTION>"
+            "<AFFECTED-REFS>"
+            "<AFFECTED-REF DEST='ECUC-INTEGER-PARAM-DEF'>/Pkg/Cfg/Param1</AFFECTED-REF>"
+            "</AFFECTED-REFS>"
+            "<AFFECTION-KIND>PC-AFFECTS-PB</AFFECTION-KIND>"
+            "</CONFIGURATION-CLASS-AFFECTION>"
+            "<IMPLEMENTATION-CONFIG-CLASSES>"
+            "<ECUC-IMPLEMENTATION-CONFIGURATION-CLASS>"
+            "<CONFIG-CLASS>PRE-COMPILE</CONFIG-CLASS>"
+            "<CONFIG-VARIANT>VARIANT-PRE-COMPILE</CONFIG-VARIANT>"
+            "</ECUC-IMPLEMENTATION-CONFIGURATION-CLASS>"
+            "</IMPLEMENTATION-CONFIG-CLASSES>"
             "<MULTIPLICITY-CONFIG-CLASSES>"
             "<ECUC-MULTIPLICITY-CONFIGURATION-CLASS>"
             "<CONFIG-CLASS>PostBuild</CONFIG-CLASS>"
@@ -52,6 +66,17 @@ class TestReadEcucCommonAttributes:
             "</VALUE-CONFIG-CLASSES>"
         )
         parser.readEcucCommonAttributes(element, holder)
+        affection = holder.getConfigurationClassAffection()
+        assert affection is not None
+        affected_refs = affection.getAffectedRefs()
+        assert len(affected_refs) == 1
+        assert affected_refs[0].getValue() == "/Pkg/Cfg/Param1"
+        assert affected_refs[0].getDest() == "ECUC-INTEGER-PARAM-DEF"
+        assert affection.getAffectionKind().getValue() == "PC-AFFECTS-PB"
+        implementation_config_classes = holder.getImplementationConfigClasses()
+        assert len(implementation_config_classes) == 1
+        assert implementation_config_classes[0].getConfigClass().getValue() == "PRE-COMPILE"
+        assert implementation_config_classes[0].getConfigVariant().getValue() == "VARIANT-PRE-COMPILE"
         assert len(holder.getMultiplicityConfigClasses()) == 1
         assert holder.getOrigin().getValue() == "VENDOR"
         assert holder.getPostBuildVariantMultiplicity().getValue() is True
@@ -63,6 +88,8 @@ class TestReadEcucCommonAttributes:
         holder = _Concrete(AUTOSAR.getInstance(), "Holder")
         element = _snip("")
         parser.readEcucCommonAttributes(element, holder)
+        assert holder.getConfigurationClassAffection() is None
+        assert holder.getImplementationConfigClasses() == []
         assert holder.getMultiplicityConfigClasses() == []
         assert holder.getOrigin() is None
         assert holder.getPostBuildVariantMultiplicity() is None

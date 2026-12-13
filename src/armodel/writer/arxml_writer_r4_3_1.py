@@ -1097,6 +1097,8 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
         self.setEcucMultiplicityConfigClasses(element, container_def.getMultiplicityConfigClasses())
         if container_def.getOrigin() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "ORIGIN", "R4.3.1")
+        if container_def.getPostBuildChangeable() is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "POST-BUILD-CHANGEABLE", "R4.3.1")
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY", container_def.getPostBuildVariantMultiplicity())
         self.setChildElementOptionalBooleanValue(element, "REQUIRES-INDEX", container_def.getRequiresIndex())
 

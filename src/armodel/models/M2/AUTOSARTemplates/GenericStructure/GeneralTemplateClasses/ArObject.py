@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Dict, List, Optional, cast
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
 
 if TYPE_CHECKING:
+    from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Fim import DiagnosticInhibitionMaskEnum
     from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
         DateTime,
         String,
@@ -4900,7 +4901,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticClearDtcLimitationEnum,
     DiagnosticEventDisplacementStrategyEnum,
     DiagnosticEventWindowTimeEnum,
-    DiagnosticInhibitionMaskEnum,
     DiagnosticMemoryEntryStorageTriggerEnum,
     DiagnosticPeriodicRateCategoryEnum,
     DiagnosticSignificanceEnum,

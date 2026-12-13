@@ -964,8 +964,8 @@ Input: `Group 3 — Constants, CompuMethod, DataDictionary, Documentation` of `d
   - [x] Step 7 — Update checklist comment [6-column R23-11 checklist, all own methods covered]
   - [x] Step 8 — Deviations [none outstanding]
   - [x] Step 9 — Verify (9a) + confirm (9b) [9a: 392 focused tests, lint, Black check, diff check pass; 9b: user-confirmed inheritance, member spacing, type, naming, order, docstrings, reader/writer coverage, and no deviations; marker # Spec verified: R23-11 written]
-- [x] `SwRecordLayoutV` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.98 · deps stamped: `baseType` SwBaseType ✓ / `desc` MultiLanguageOverviewParagraph ✓ / `swGenericAxisParamType` SwGenericAxisParamType ✓) — verified R23-11 (commit 9c0c3f85)
-  - [x] Step 1 — Sync members & description from spec [8 attrs; Base ARObject; p.422 via pdf_page.py; XSD order cross-checked]
+- [ ] `SwRecordLayoutV` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.98 · deps stamped: `baseType` SwBaseType ✓ / `desc` MultiLanguageOverviewParagraph ✓ / `swGenericAxisParamType` SwGenericAxisParamType ✓) — verified R23-11 (commit 9c0c3f85)
+  - [ ] Step 1 — Sync members & description from spec [8 attrs; Base ARObject; p.422 via pdf_page.py; XSD order cross-checked]
   - [x] Step 2 — Write model class unit test (Red) [typed defaults, chaining, None-safe setters; failed before implementation]
   - [x] Step 3 — Implement model class (Green) [PEP 526 fields, typed spec members, None-safe setters]
   - [x] Step 4 — Sync docstrings (wipe + rewrite) [class/member notes copied from Table 5.98]

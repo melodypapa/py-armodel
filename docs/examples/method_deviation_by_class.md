@@ -1799,24 +1799,62 @@ No deviations — Table 12.1 (p.698) fully modeled: `chapter` (`*` aggr → dedi
 | — *(missing)* | `—` | `moduleRefs` | `Ref (EcucModuleDef)` | Refs | missing |
 
 ## `EcucContainerDef`
-- **PDF:** `AUTOSAR_CP_TPS_ECUConfiguration.pdf`  | **page:** 36
+- **PDF:** `AUTOSAR_CP_TPS_ECUConfiguration.pdf`  | **page:** 37
 - **Package:** `M2::AUTOSARTemplates::ECUCParameterDefTemplate`
 - **Source:** `src/armodel/models/M2/AUTOSARTemplates/ECUCParameterDefTemplate.py`
 
+No modeled deviations for the Table 2.3 rows — the five Attribute rows are modeled in display order: `destinationUri` (`*`, `ref`, `atpUriDef`) → `destinationUriRefs: List[RefType]` with `getDestinationUriRefs`/`addDestinationUriRef`, `multiplicityConfigClass` (`*`, `aggr`) → `multiplicityConfigClasses: List[EcucMultiplicityConfigurationClass]` with `getMultiplicityConfigClasses`/`addMultiplicityConfigClass`, and `origin`/`postBuildVariantMultiplicity`/`requiresIndex` (`0..1`, `attr`) → `Optional[String]`/`Optional[Boolean]` with None-no-op setters. `postBuildChangeable` is a Rule 0019 legacy merge (recorded below): the R23-11 XSD still declares POST-BUILD-CHANGEABLE, so an ARXML carrying it validates and must round-trip.
+
 | Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
 |---|---|---|---|---|---|
-| `destinationUriRef` | `—` | `destinationUriRefs` | `Ref (EcucDestinationUriDef)` | Refs | type (spec many vs py single) |
-| — *(missing)* | `—` | `postBuildChangeable` | `Boolean` | — | missing |
+| `postBuildChangeable` | `Optional[Boolean]` | `postBuildChangeable` | `Boolean` | attr | legacy (R4.1.3 Table 2.4, pp.36-37); removed in R4.2.1, kept because the R23-11 XSD still declares it (AUTOSAR_00052.xsd, group ECUC-CONTAINER-DEF, L51644, atp.Status="removed") |
 
 ## `EcucCommonAttributes`
-- **PDF:** `AUTOSAR_CP_TPS_ECUConfiguration.pdf`  | **page:** 48
+- **PDF:** `AUTOSAR_CP_TPS_ECUConfiguration.pdf`  | **page:** 49
+- **Package:** `M2::AUTOSARTemplates::ECUCParameterDefTemplate`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/ECUCParameterDefTemplate.py`
+
+No modeled deviations for the Table 2.8 rows — the six Attribute rows are modeled in display order: `multiplicityConfigClass` (`*`, `aggr`, `xml.namePlural=MULTIPLICITY-CONFIG-CLASSES`) and `valueConfigClass` (`*`, `aggr`, `xml.namePlural=VALUE-CONFIG-CLASSES`) as typed lists with `get`/`add` accessors, and `origin`/`postBuildVariantMultiplicity`/`postBuildVariantValue`/`requiresIndex` (`0..1`, `attr`) as `Optional[...]` with None-no-op setters. `configurationClassAffection` and `implementationConfigClass` are Rule 0019 legacy merges (recorded below): the R23-11 XSD still declares both elements, so an ARXML carrying them validates and must round-trip.
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `configurationClassAffection` | `Optional[EcucConfigurationClassAffection]` | `configurationClassAffection` | `EcucConfigurationClassAffection` | aggr | legacy (R4.1.3 Table 2.9, pp.47-48); removed in R4.2.1, kept because the R23-11 XSD still declares it (AUTOSAR_00052.xsd, group ECUC-COMMON-ATTRIBUTES, L51356, atp.Status="removed") |
+| `implementationConfigClass` | `List[EcucImplementationConfigurationClass]` | `implementationConfigClass` | `EcucImplementationConfigurationClass` | aggr | legacy (R4.1.3 Table 2.9, pp.47-48); removed in R4.2.1, kept because the R23-11 XSD still declares it (AUTOSAR_00052.xsd, group ECUC-COMMON-ATTRIBUTES, L51362, atp.Status="removed") |
+
+## `EcucConfigurationClassAffection`
+- **PDF:** `AUTOSAR_TPS_ECUConfiguration.pdf` (R4.1.3)  | **page:** 53  | **table:** Table 2.13
 - **Package:** `M2::AUTOSARTemplates::ECUCParameterDefTemplate`
 - **Source:** `src/armodel/models/M2/AUTOSARTemplates/ECUCParameterDefTemplate.py`
 
 | Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
 |---|---|---|---|---|---|
-| — *(missing)* | `—` | `configurationClassAffection` | `EcucConfigurationClassAffection` | — | missing |
-| — *(missing)* | `—` | `implementationConfigClass` | `EcucImplementationConfigurationClass` | — | missing |
+| `affectedRefs` | `List[RefType]` | `affected` | `EcucCommonAttributes` | ref | type (PDF EcucCommonAttributes vs py RefType; parser produces RefType) — the XML form is `AFFECTED-REFS/AFFECTED-REF`, a REF element with a required `DEST` attribute, which `RefType` carries natively |
+| `affectionKind` | `Optional[EcucAffectionEnum]` | `affectionKind` | `EcucAffectionEnum` | attr | legacy (R4.1.3 Table 2.13, p.53); removed in R4.2.1, kept because the R23-11 XSD still declares it (AUTOSAR_00052.xsd, group ECUC-CONFIGURATION-CLASS-AFFECTION, L51575, atp.Status="removed"); R4.1.3 itself tags the row `Tags: atp.Status=obsolete` |
+
+## `EcucImplementationConfigurationClass`
+- **PDF:** `AUTOSAR_TPS_ECUConfiguration.pdf` (R4.1.3)  | **page:** 50  | **table:** Table 2.10
+- **Package:** `M2::AUTOSARTemplates::ECUCParameterDefTemplate`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/ECUCParameterDefTemplate.py`
+
+No deviations — both Table 2.10 rows (`configClass`, `configVariant`, `1`/`attr` each) are modeled with get/set accessors on the base `EcucAbstractConfigurationClass`, so the class itself adds no own field. Kept as a legacy class because the R23-11 XSD still declares `ECUC-IMPLEMENTATION-CONFIGURATION-CLASS` (atp.Status="removed"), aggregated by `EcucCommonAttributes.implementationConfigClass`.
+
+## `EcucAffectionEnum`
+- **PDF:** `AUTOSAR_TPS_ECUConfiguration.pdf` (R4.1.3)  | **page:** 240  | **table:** Table E.9
+- **Package:** `M2::AUTOSARTemplates::ECUCParameterDefTemplate`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/ECUCParameterDefTemplate.py`
+
+No deviations — the five Table E.9 literals (`LTAffectsPB` → `LT-AFFECTS-PB`, `NOAffect` → `NO-AFFECT`, `PCAffectsLT` → `PC-AFFECTS-LT`, `PCAffectsLTAndPB` → `PC-AFFECTS-LT-AND-PB`, `PCAffectsPB` → `PC-AFFECTS-PB`) are the XSD tokens of the R23-11 `ECUC-AFFECTION-ENUM` simpleType (atp.Status="removed", kept because the release XSD still declares it).
+
+## `EcucParamConfContainerDef`
+- **PDF:** `AUTOSAR_CP_TPS_ECUConfiguration.pdf`  | **page:** 39
+- **Package:** `M2::AUTOSARTemplates::ECUCParameterDefTemplate`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/ECUCParameterDefTemplate.py`
+
+No modeled deviations for the Table 2.4 rows — the three Attribute rows (`parameter`, `reference`, `subContainer`, all `*`/`aggr`) are modeled with their typed `createXxx(short_name)` factory sets. `multipleConfigurationContainer` is a Rule 0019 legacy merge (recorded below): the R23-11 XSD still declares MULTIPLE-CONFIGURATION-CONTAINER, so an ARXML carrying it validates and must round-trip.
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `multipleConfigurationContainer` | `Optional[Boolean]` | `multipleConfigurationContainer` | `Boolean` | attr | legacy (R4.1.3 Table 2.5, p.38); removed in R4.2.1, kept because the R23-11 XSD still declares it (AUTOSAR_00052.xsd, group ECUC-PARAM-CONF-CONTAINER-DEF, L53087, atp.Status="removed") |
 
 ## `EcucMultilineStringParamDef`
 - **PDF:** `AUTOSAR_CP_TPS_ECUConfiguration.pdf`  | **page:** 64

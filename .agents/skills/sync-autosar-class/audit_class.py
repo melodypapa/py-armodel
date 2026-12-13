@@ -84,8 +84,8 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            reported.
 
   SPECLINE the `# Spec:` line is in canonical Rule 0002 form for a single-corpus
-           class, or the R4.3.1-fallback form, or an explicit dual-line combine
-           case (Rule 0019).
+           class, or the older-corpus fallback form (Rule 0016.3), or an explicit
+           dual-line combine case (Rule 0019).
 
   CITATION the `# Spec:` table id exists in the cited document and that table
            is captioned for this class (Rule 0002) — table ids are unique only
@@ -114,17 +114,47 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            displaced marker (after `# Columns:`, after the rows, or above the
            citation) is how independent stamping passes drift apart.
 
-  VERSION  a class whose XSD group sequence differs between R4.3.1 and R23-11
-           must have the matching release-specific parser/writer override
-           (Rule 0030): the writer override must be present and emit only tags
-           in that release's group; a release-only modeled member the base
-           reader cannot read requires a parser override.
+  VERSION  a class whose XSD group sequence differs between the release it was
+           synced from (its marker) and the base release must have the matching
+           release-specific parser/writer override (Rule 0030): the writer
+           override must be present and emit only tags in that release's group;
+           a release-only modeled member the base reader cannot read requires a
+           parser override.
 
   WRITE-ORDER
            the writer emits the class's schema elements in its XSD group's
            `xsd:sequence` order (Rule 0029), following same-class helper calls
            to depth 2. No XSD group sequence, no write entry point, or fewer
            than two emitted elements stays INFO — the order is then a 9b item.
+
+  XSD-MEMBERS
+           every element declared by the class's XSD group `xsd:sequence` is
+           both emitted by the writer entry point and looked up by the reader
+           entry point (Rule 0032), following same-side helper calls to depth 3
+           (class helper → base helper → base base helper). Catches a schema element nobody reads (silently dropped on
+           parse) or nobody writes (absent from every output) while
+           WRITE-ORDER only compares the order of what is emitted. One side
+           missing an element the other has is a FAIL (silent loss on
+           round-trip); missing on both sides, no XSD group sequence, or a
+           missing entry point warns/INFOs instead — a tag built from a
+           variable (`for tag, … in (...)`) cannot be traced statically.
+           Elements carrying `atp.Status="removed"` are part of the required set
+           too (they still ship in the release XSD, so a document carrying them
+           must round-trip) and are additionally reported by XSD-REMOVED.
+
+  XSD-REMOVED
+           every `atp.Status="removed"` element of the class's XSD group is a
+           **legacy member that must be modeled** (Rule 0015/0019): the release
+           XSD still declares the element, so an ARXML carrying it passes schema
+           validation and must survive parse → write. The definition (type, kind,
+           multiplicity, description) is extracted from the last release where
+           the member was live (older `autosar/<release>` XSD + PDF tables).
+           Modeled + recorded in `docs/examples/method_deviation_by_class.md` as
+           a `legacy (…); removed in <TARGET>, kept because …` row → `ok`;
+           modeled but unrecorded → `WARN` (add the provenance row); not modeled
+           → `FAIL` (extract it from the older standard, then add
+           field/accessor + reader/writer + tests). No removed group element is
+           silently skipped.
 
   PATTERN  a constrained literal class (docstring `xml.xsd.pattern`) declares a
            `PATTERN` from the XSD facet (Rule 0028). Warns only: an inherited
@@ -153,16 +183,13 @@ from typing import Callable, Dict, FrozenSet, List, Optional, Sequence, Set, Tup
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 MODELS_DIR = Path("src/armodel/models")
 PARSER = Path("src/armodel/parser/arxml_parser.py")
+ABSTRACT_PARSER = Path("src/armodel/parser/abstract_arxml_parser.py")
 WRITER = Path("src/armodel/writer/arxml_writer.py")
 # The shared base helpers (`readARObject` / `writeARObject` and friends) live on
 # the abstract classes, so helper *existence* has to consider both modules —
 # otherwise an `ARObject` subclass looks like it has no inherited level to call.
 ABSTRACT_PARSER = Path("src/armodel/parser/abstract_arxml_parser.py")
 ABSTRACT_WRITER = Path("src/armodel/writer/abstract_arxml_writer.py")
-VERSION_XSDS = {
-    "R4.3.1": Path("autosar/R4.3.1/xsd/AUTOSAR_00044.xsd"),
-    "R23-11": Path("autosar/R23-11/xsd/AUTOSAR_00052.xsd"),
-}
 VERSION_WRITERS = {
     "R4.3.1": Path("src/armodel/writer/arxml_writer_r4_3_1.py"),
     "R23-11": Path("src/armodel/writer/arxml_writer_r23_11.py"),
@@ -173,11 +200,107 @@ VERSION_PARSERS = {
 }
 XSD_NS = "{http://www.w3.org/2001/XMLSchema}"
 
+#: Release whose behaviour the base parser/writer implement (``DEFAULT_RELEASE`` in
+#: ``src/armodel/release.py``). It is the *fallback* corpus, not the only one: every
+#: ``autosar/<release>/`` directory that carries a markdown/PDF/XSD corpus is searched.
+BASE_RELEASE = "R23-11"
+
+#: Release of the class currently under audit — set by ``audit_one`` so the XSD-based
+#: checks read the same schema the class was synced from (defaults to BASE_RELEASE).
+_CURRENT_RELEASE: Optional[str] = None
+
+
+def _active_release() -> str:
+    return _CURRENT_RELEASE or BASE_RELEASE
+
+
+@lru_cache(maxsize=None)
+def _release_order() -> Tuple[str, ...]:
+    """All known AUTOSAR releases, newest first.
+
+    The set is the union of ``src/armodel/release.py``, the release directories under
+    ``autosar/`` and the bundled ``src/armodel/validation/schemas/`` — all normalized to
+    the ``R<major>.<minor>.<patch>`` / ``R<yy>-<mm>`` directory spelling — so a corpus
+    or schema dropped into the repo is picked up automatically.
+    """
+    names: List[str] = []
+    release_py = _REPO_ROOT / "src" / "armodel" / "release.py"
+    if release_py.exists():
+        names += [name if name.startswith("R") else "R" + name for name in re.findall(r'"(\d+\.\d+(?:\.\d+)?|R\d{2}-\d{2})":\s*"AUTOSAR', read(release_py))]
+    for base in (_REPO_ROOT / "autosar", _REPO_ROOT / "src" / "armodel" / "validation" / "schemas"):
+        if base.is_dir():
+            names += [p.name for p in base.iterdir() if p.is_dir() and re.match(r"^R?\d+(-\d{2}|(\.\d+)+)$", p.name)]
+    names = [name if name.startswith("R") else "R" + name for name in names]
+    return tuple(sorted(set(names), key=_release_sort_key, reverse=True))
+
+
+def _release_sort_key(name: str) -> Tuple[int, int, int]:
+    """Order release names numerically: R26-11 > R23-11 > R4.3.1 > R3.2.3."""
+    m = re.match(r"^R?(\d+)(?:-(\d{2})|\.(\d+)(?:\.(\d+))?)", name)
+    if not m:
+        return (0, 0, 0)
+    major = int(m.group(1))
+    if m.group(2):
+        return (2000 + major, int(m.group(2)), 0)
+    return (major, int(m.group(3)), int(m.group(4) or 0))
+
+
+@lru_cache(maxsize=None)
+def _corpora() -> Tuple[str, ...]:
+    """Releases that ship a spec markdown corpus under ``autosar/<release>/markdown``."""
+    corpora = []
+    for release in _release_order():
+        corpus = _REPO_ROOT / "autosar" / release / "markdown"
+        if corpus.is_dir() and any(corpus.glob("*.md")):
+            corpora.append(release)
+    return tuple(corpora)
+
+
+def _xsd_path(release: str) -> Optional[Path]:
+    """The release XSD, from the repo corpus first, then the bundled validation copy."""
+    for rel in (Path("autosar") / release / "xsd", Path("src/armodel/validation/schemas") / release):
+        candidates = sorted((_REPO_ROOT / rel).glob("*.xsd")) if (_REPO_ROOT / rel).is_dir() else []
+        candidates = [p for p in candidates if p.name != "xml.xsd"]
+        if candidates:
+            return candidates[0].relative_to(_REPO_ROOT)
+    return None
+
+
+def _marker_release(blk_lines: Sequence[str]) -> Optional[str]:
+    """Release recorded by the class's ``# Spec verified:`` / ``# XSD verified:`` marker."""
+    for line in blk_lines:
+        m = re.match(r"# Spec verified:\s*(\S+)", line)
+        if m:
+            return m.group(1)
+        m = re.match(r"# XSD verified:\s*(\S+)", line)
+        if m:
+            xsd = m.group(1)
+            for release in _release_order():
+                path = _xsd_path(release)
+                if path is not None and path.name.lower() == xsd.lower():
+                    return release
+    return None
+
+
+def _corpus_of(doc: str, blk_lines: Sequence[str], line: str) -> str:
+    """Corpus a citation belongs to: explicit ``<release>/`` prefix, then the marker,
+    then the newest corpus that carries the document."""
+    m = re.match(r"^# Spec:\s*(R?\d[\d.\-]*)/", line)
+    if m:
+        return m.group(1)
+    release = _marker_release(blk_lines)
+    if release:
+        return release
+    for corpus in _corpora():
+        if doc in (_spec_tables().get(corpus) or {}):
+            return corpus
+    return BASE_RELEASE
+
 ROW_RE = re.compile(r"^#\s*\[([ x—])\]\s+(\S+)\s+\[([ x—])\]\s*impl\s+\[([ x—])\]\s*docstring\s+\[([ x—])\]\s*test\s+\[([ x—])\]\s*reader\s+\[([ x—])\]\s*writer\s+(\S+)\s*$")
 ANY_ROW_RE = re.compile(r"^#\s*\[[ x—]\]\s+(\S+)\s+\[([ x—])\]\s*impl\s+\[([ x—])\]\s*docstring\s+\[([ x—])\]\s*test\b")
 HEADER_RE_TMPL = r"^\s*#\s+{}\s+method parity checklist:\s*$"
 
-RELEASE_TOKEN = r"\((?:R23-11|R4\.3\.1)\)"
+RELEASE_TOKEN = r"\((?:R\d{2}-\d{2}|\d+\.\d+\.\d+)\)"
 
 
 class Report:
@@ -542,7 +665,7 @@ def _spec_tables() -> Dict[str, Dict[str, List[str]]]:
     citation can only be validated as a (document, table id) pair.
     """
     out: Dict[str, Dict[str, List[str]]] = {}
-    for corpus in ("R23-11", "R4.3.1"):
+    for corpus in _corpora():
         base = _REPO_ROOT / "autosar" / corpus / "markdown"
         docs: Dict[str, List[str]] = {}
         if not base.is_dir():
@@ -577,7 +700,7 @@ def _spec_package_rows() -> Dict[Tuple[str, str, str], str]:
     caption_re = re.compile(r"^#{0,3}\s*Table\s+([0-9A-Z]+\.[0-9]+):\s*(.+)$")
     decl_re = re.compile(r"^\s*\|\s*(?:Class|Enumeration|Primitive)\s*\|\s*([A-Za-z0-9_]+)")
     pkg_re = re.compile(r"^\s*\|\s*Package\s*\|\s*([^|]+)")
-    for corpus in ("R23-11", "R4.3.1"):
+    for corpus in _corpora():
         base = _REPO_ROOT / "autosar" / corpus / "markdown"
         if not base.is_dir():
             continue
@@ -644,9 +767,16 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
         rep.info("CITATION", "`# Spec:` line not in the `<pdf>, Table N.M` form — confirm the citation by hand")
         return
     platform, template, table_id = m.group(1), m.group(2), m.group(3)
-    corpus = "R4.3.1" if platform is None else "R23-11"
     doc = f"AUTOSAR_{platform}_TPS_{template}" if platform else f"AUTOSAR_TPS_{template}"
+    corpus = _corpus_of(doc, blk_lines, line)
     docs = _spec_tables().get(corpus) or {}
+    if doc not in docs:
+        # The marker may name the synced release while the cited table lives in an
+        # older corpus (Rule 0019 combine) — search the other corpora before giving up.
+        for other in _corpora():
+            if doc in (_spec_tables().get(other) or {}):
+                corpus, docs = other, _spec_tables()[other]
+                break
     if doc not in docs:
         rep.info("CITATION", "cited document %s is not in the %s corpus — verify the citation by hand" % (doc, corpus))
         return
@@ -694,9 +824,14 @@ def check_location(rep: Report, cls: str, blk_lines: Sequence[str], path: Path) 
         rep.info("LOCATION", "`# Spec:` line not in the `<pdf>, Table N.M` form — confirm the location by hand")
         return
     platform, template, table_id = m.group(1), m.group(2), m.group(3)
-    corpus = "R4.3.1" if platform is None else "R23-11"
     doc = "AUTOSAR_%s_TPS_%s" % (platform, template) if platform else "AUTOSAR_TPS_%s" % template
+    corpus = _corpus_of(doc, blk_lines, line)
     pkg = _spec_package_rows().get((corpus, doc, table_id))
+    if pkg is None:
+        for other in _corpora():
+            pkg = _spec_package_rows().get((other, doc, table_id))
+            if pkg is not None:
+                break
     if pkg is None:
         rep.info("LOCATION", "no Package row indexed for %s Table %s — confirm the module by hand (Rule 0007)" % (doc, table_id))
         return
@@ -754,7 +889,7 @@ def _spec_base_rows() -> Dict[Tuple[str, str, str], Optional[Tuple[str, ...]]]:
 
     out: Dict[Tuple[str, str, str], Optional[Tuple[str, ...]]] = {}
     caption_re = re.compile(r"^#{0,3}\s*Table\s+([0-9A-Z]+\.[0-9]+):\s*(.+)$")
-    for corpus in ("R23-11", "R4.3.1"):
+    for corpus in _corpora():
         base = _REPO_ROOT / "autosar" / corpus / "markdown"
         if not base.is_dir():
             continue
@@ -988,9 +1123,8 @@ def check_spec_base(rep: Report, cls: str, blk_lines: Sequence[str], enum: bool)
     if not m:
         return
     platform, template, table_id = m.group(1), m.group(2), m.group(3)
-    corpus = "R4.3.1" if platform is None else "R23-11"
     doc = f"AUTOSAR_{platform}_TPS_{template}" if platform else f"AUTOSAR_TPS_{template}"
-    row = _spec_base_rows().get((corpus, doc, table_id))
+    row = _spec_base_rows().get((_corpus_of(doc, blk_lines, specs[0]), doc, table_id))
     if row is None:
         rep.info("SPEC-BASE", "Table %s of %s carries no readable Base row — base verified by 9b eye check" % (table_id, doc))
         return
@@ -1081,7 +1215,7 @@ def check_specline(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
         rep.ok("SPECLINE", "dual `# Spec:` line (%d citations) — combine case per Rule 0019" % len(specs))
         return
     line = specs[0]
-    if re.search(r"^(R23-11|R4\.3\.1)/", line):
+    if re.search(r"^(R\d{2}-\d{2}|\d+\.\d+\.\d+)/", line):
         rep.warn(
             "SPECLINE",
             "`# Spec:` uses the Rule-0019 corpus prefix `%s` — only a combine-case class carries that; a single-corpus class cites the PDF name directly" % line[len("# Spec: ") :].split("/")[0],
@@ -1091,7 +1225,7 @@ def check_specline(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
             "SPECLINE", "`# Spec:` ends with a bare `%s` suffix — a single-corpus class takes the release from the marker, not the citation" % re.search(r"(" + RELEASE_TOKEN + r")\s*$", line).group(1)
         )
     if re.search(r"\.pdf\s+" + RELEASE_TOKEN + r",", line):
-        rep.ok("SPECLINE", "`# Spec:` uses the R4.3.1-fallback form (release after the PDF name)")
+        rep.ok("SPECLINE", "`# Spec:` uses the older-corpus fallback form (release after the PDF name)")
     elif not re.search(r"^(R\d|R4)", line.split(",")[-1].strip()):
         rep.ok("SPECLINE", "`# Spec:` is in canonical single-corpus form")
     else:
@@ -1410,14 +1544,29 @@ _MEMBER_ALIASES = {("parser", "VariationPoint"): ("readVariationPointCapable",),
 
 
 @lru_cache(maxsize=None)
-def _xsd_text() -> str:
-    p = _REPO_ROOT / "autosar" / "R23-11" / "xsd" / "AUTOSAR_00052.xsd"
-    return read(p) if p.exists() else ""
+def _xsd_text(release: Optional[str] = None) -> str:
+    """The release XSD used for the mechanical checks — the class's synced release,
+    falling back to the base release (and to the newest XSD that exists)."""
+    release = release or _active_release()
+    path = _xsd_path(release) or _xsd_path(BASE_RELEASE)
+    if path is None:
+        for candidate in _release_order():
+            path = _xsd_path(candidate)
+            if path is not None:
+                break
+    return read(_REPO_ROOT / path) if path is not None and (_REPO_ROOT / path).exists() else ""
+
+
+def _upper_group_name(cls: str) -> str:
+    """UPPER-SNAKE XSD group name for a class name (`DiagnosticJ1939Spn` → `DIAGNOSTIC-J-1939-SPN`)."""
+    name = re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "-", cls)
+    name = re.sub(r"(?<=[A-Z])(?=[0-9])", "-", name)
+    return name.upper()
 
 
 @lru_cache(maxsize=None)
 def _xsd_group_declares(cls: str, element: str) -> str:
-    """Does the class's UPPER_SNAKE element group in the R23-11 XSD declare `element`?
+    """Does the class's UPPER_SNAKE element group in the release XSD declare `element`?
 
     Returns "declares" | "lacks" | "unmapped". The mixin capability is applied
     repo-wide in the model, but the XSD decides per class whether it is active
@@ -1427,7 +1576,7 @@ def _xsd_group_declares(cls: str, element: str) -> str:
     text = _xsd_text()
     if not text:
         return "unmapped"
-    upper = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", cls).upper()
+    upper = _upper_group_name(cls)
     m = re.search(r'<xsd:group name="%s">' % re.escape(upper), text)
     if not m:
         return "unmapped"
@@ -1438,6 +1587,16 @@ def _xsd_group_declares(cls: str, element: str) -> str:
 @lru_cache(maxsize=None)
 def _writer_lines() -> Tuple[str, ...]:
     return tuple(read(WRITER).splitlines())
+
+
+@lru_cache(maxsize=None)
+def _parser_lines() -> Tuple[str, ...]:
+    return tuple(read(PARSER).splitlines())
+
+
+@lru_cache(maxsize=None)
+def _abstract_parser_lines() -> Tuple[str, ...]:
+    return tuple(read(ABSTRACT_PARSER).splitlines())
 
 
 def _method_body_in(lines: Sequence[str], name: str) -> List[str]:
@@ -1459,11 +1618,11 @@ def _writer_method_body(name: str) -> List[str]:
     return _method_body_in(_writer_lines(), name)
 
 
-def _xsd_group_sequence(cls: str) -> List[str]:
+def _xsd_group_sequence(cls: str, include_removed: bool = False) -> List[str]:
     text = _xsd_text()
     if not text:
         return []
-    upper = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", cls).upper()
+    upper = _upper_group_name(cls)
     try:
         from lxml import etree
 
@@ -1475,9 +1634,94 @@ def _xsd_group_sequence(cls: str) -> List[str]:
         seq = groups[0].find("x:sequence", ns)
         if seq is None:
             return []
-        return [el.get("name") for el in seq.findall("x:element", ns) if el.get("name")]
+        names: List[str] = []
+        for element in seq.findall("x:element", ns):
+            if not element.get("name"):
+                continue
+            removed = any('atp.Status="removed"' in (appinfo.text or "") for appinfo in element.findall("x:annotation/x:appinfo", ns))
+            if not removed or include_removed:
+                names.append(element.get("name") or "")
+        return names
     except Exception:
         return []
+
+
+def _parser_method_body(name: str) -> List[str]:
+    return _method_body_in(_parser_lines(), name) or _method_body_in(_abstract_parser_lines(), name)
+
+
+_READ_CALL_RE = re.compile(r"self\.(\w+)\(([^()]*)\)")
+_ELEMENT_FIND_RE = re.compile(r'\.(?:findall|find)\(\s*"([^"]+)"')
+_TAG_NAME_RE = re.compile(r"^[A-Z][A-Z0-9-]*$")
+_SIDE_PREFIXES = {"parser": ("read", "get"), "writer": ("write", "set")}
+_WRITER_TAG_RE = re.compile(r'(?:ET\.SubElement\(\s*\w+\s*,\s*|self\.\w+\(\s*\w+\s*,\s*)"([A-Z][A-Z0-9-]*)"')
+_DYNAMIC_WRITE_TAG_RE = re.compile(r"ET\.SubElement\(\s*\w+\s*,\s*[a-z_]\w*\s*[,)]|self\.\w+\(\s*\w+\s*,\s*[a-z_]\w*\s*,")
+_DYNAMIC_READ_TAG_RE = re.compile(r"self\.(?:getChild\w*|find\w*)\(\s*[^,()]+,\s*[a-z_]\w*\s*\)")
+
+
+def _first_tag_segment(literal: str) -> Optional[str]:
+    """Top-level XML element name of a reader path (`./xmlns:SPN-REFS/SPN-REF` → `SPN-REFS`)."""
+    for raw in literal.split("/"):
+        segment = raw.strip()
+        if not segment or segment == ".":
+            continue
+        if segment.startswith("xmlns:"):
+            segment = segment[len("xmlns:") :]
+        return segment if _TAG_NAME_RE.match(segment) else None
+    return None
+
+
+def _side_body(side: str, name: str) -> List[str]:
+    return _parser_method_body(name) if side == "parser" else _writer_method_body(name)
+
+
+def _walk_side(side: str, method: str, depth: int = 0, seen: Optional[Set[str]] = None) -> List[List[str]]:
+    """Bodies of `method` plus every same-side helper it calls, to depth 3."""
+    if seen is None:
+        seen = set()
+    if method in seen or depth > 3:
+        return []
+    seen.add(method)
+    body = _side_body(side, method)
+    if not body:
+        return []
+    out = [body]
+    prefixes = _SIDE_PREFIXES[side]
+    helpers = {name for line in body if not line.lstrip().startswith("#") for name in re.findall(r"self\.(\w+)\(", line) if name.startswith(prefixes)}
+    for helper in sorted(helpers):
+        if helper != method:
+            out.extend(_walk_side(side, helper, depth + 1, seen))
+    return out
+
+
+def _xsd_member_trace(side: str, entry: str) -> Tuple[Set[str], bool]:
+    """(schema tag names reached from `entry`, a dynamic tag construction was seen).
+
+    Wider than `_emitted_tags`: shared helpers (`writeIdentifiable`,
+    `readIdentifiable`, capability helpers) are followed too, and writer tags are
+    collected regardless of the parent element — this answers "does the element
+    exist anywhere in the pair", not "is it ordered correctly" (that is
+    WRITE-ORDER).
+    """
+    tags: Set[str] = set()
+    dynamic = False
+    for body in _walk_side(side, entry):
+        text = "\n".join(line for line in body if not line.lstrip().startswith("#"))
+        if side == "writer":
+            tags.update(_WRITER_TAG_RE.findall(text))
+            dynamic = dynamic or bool(_DYNAMIC_WRITE_TAG_RE.search(text))
+            continue
+        for call in _READ_CALL_RE.finditer(text):
+            for literal in re.findall(r'"([^"]*)"', call.group(2)):
+                segment = _first_tag_segment(literal)
+                if segment:
+                    tags.add(segment)
+        for literal in _ELEMENT_FIND_RE.findall(text):
+            segment = _first_tag_segment(literal)
+            if segment:
+                tags.add(segment)
+        dynamic = dynamic or bool(_DYNAMIC_READ_TAG_RE.search(text))
+    return tags, dynamic
 
 
 def _class_element_var(body: List[str]) -> Optional[str]:
@@ -1535,7 +1779,7 @@ def _emitted_tags(method: str, cls: str, depth: int = 0, seen: Optional[Set[str]
     return out
 
 
-def check_write_order(rep: Report, cls: str, enum: bool) -> None:
+def check_write_order(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
     """Rule 0001.11: writer XML emission order must follow the XSD group sequence."""
     if enum:
         rep.ok("WRITE-ORDER", "enum — serialized as an attribute value, no element order")
@@ -1566,18 +1810,173 @@ def check_write_order(rep: Report, cls: str, enum: bool) -> None:
     rep.info("WRITE-ORDER", "fewer than 2 schema elements emitted by %s — order verified by 9b eye check" % "/".join(entries))
 
 
+def check_xsd_members(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
+    """Rule 0032: every XSD group element is emitted by the writer and looked up by the reader."""
+    if enum:
+        rep.ok("XSD-MEMBERS", "enum — serialized as an attribute value, no group members")
+        return
+    seq = _xsd_group_sequence(cls, include_removed=True)
+    if not seq:
+        rep.info("XSD-MEMBERS", "no XSD group sequence for %s — member coverage verified by 9b eye check" % cls)
+        return
+    w_entries = [name for name in ("write" + cls, "set" + cls) if _writer_method_body(name)]
+    r_entries = [name for name in ("read" + cls, "get" + cls) if _parser_method_body(name)]
+    if not w_entries or not r_entries:
+        side = "writer" if not w_entries else "reader"
+        rep.info("XSD-MEMBERS", "no %s entry point for %s — member coverage verified by 9b eye check" % (side, cls))
+        return
+    emitted: Set[str] = set()
+    dynamic_w = False
+    for entry in w_entries:
+        tags, dynamic = _xsd_member_trace("writer", entry)
+        emitted |= tags
+        dynamic_w = dynamic_w or dynamic
+    looked_up: Set[str] = set()
+    dynamic_r = False
+    for entry in r_entries:
+        tags, dynamic = _xsd_member_trace("parser", entry)
+        looked_up |= tags
+        dynamic_r = dynamic_r or dynamic
+    missing_w = [tag for tag in seq if tag not in emitted]
+    missing_r = [tag for tag in seq if tag not in looked_up]
+    if not missing_w and not missing_r:
+        rep.ok("XSD-MEMBERS", "all %d XSD group element(s) written and read: %s" % (len(seq), ", ".join(seq)))
+        return
+    parts: List[str] = []
+    if missing_w:
+        parts.append("writer %s %s" % ("(dynamic tags) may not emit" if dynamic_w else "never emits", ", ".join(missing_w)))
+    if missing_r:
+        parts.append("reader %s %s" % ("(dynamic tags) may not look up" if dynamic_r else "never looks up", ", ".join(missing_r)))
+    text = "%s — the XSD group declares %s (Rule 0032)" % ("; ".join(parts), " -> ".join(seq))
+    asymmetric = bool(missing_w) != bool(missing_r)
+    if asymmetric and not (missing_w and dynamic_w) and not (missing_r and dynamic_r):
+        rep.fail("XSD-MEMBERS", text)
+    elif asymmetric:
+        rep.warn("XSD-MEMBERS", "%s — dynamic tag construction hides the literal, verify by hand" % text)
+    else:
+        hidden = "dynamic tag construction hides the literal" if (dynamic_w or dynamic_r) else "no literal trace on either side"
+        rep.warn("XSD-MEMBERS", "%s — %s, verify by hand against the PDF table (an XSD-only element stays unmodeled, Rule 0015)" % (text, hidden))
+
+
+def check_xsd_removed(rep: Report, cls: str, node: ast.ClassDef, enum: bool, blk_lines: Sequence[str] = ()) -> None:
+    """Rule 0014/0015/0019/0032: `atp.Status="removed"` members still ship in the XSD, so they are modeled."""
+    if enum:
+        rep.ok("XSD-REMOVED", "enum — no group members")
+        return
+    removed = _xsd_group_removed(cls)
+    if not removed:
+        rep.ok("XSD-REMOVED", 'no atp.Status="removed" group element(s)')
+        return
+    modeled = _class_attr_names(node)
+    section = _deviation_section(cls)
+    for tag, member, line in removed:
+        where = "%s (xsd line %d)" % (tag, line) if line else tag
+        if member and member in modeled:
+            if section and member in section:
+                rep.ok(
+                    "XSD-REMOVED",
+                    "%s maps to `%s` — modeled and recorded as a legacy member; the release XSD still declares it, so documents carrying it round-trip (Rule 0019)" % (where, member),
+                )
+            else:
+                rep.warn(
+                    "XSD-REMOVED",
+                    "%s maps to `%s` — modeled; record its provenance in docs/examples/method_deviation_by_class.md as `legacy (<OLDER> Table N.M, pp.X-Y); removed in <TARGET>, kept because the <TARGET> XSD still declares it` (Rule 0014/0019)"
+                    % (where, member),
+                )
+        else:
+            rep.fail(
+                "XSD-REMOVED",
+                "%s maps to `%s` — not modeled, but the release XSD still declares it, so a document carrying it must round-trip; extract the definition from the last release where it was live (older `autosar/<release>` XSD + PDF) and add field/accessor + reader/writer + tests (Rule 0015/0019)"
+                % (where, member or "<unresolved>"),
+            )
+
+
+@lru_cache(maxsize=None)
+def _xsd_group_removed(cls: str) -> Tuple[Tuple[str, str, int], ...]:
+    """(tag, spec member name, xsd line) for each atp.Status="removed" group element."""
+    text = _xsd_text()
+    if not text:
+        return ()
+    upper = _upper_group_name(cls)
+    try:
+        from lxml import etree
+
+        root = etree.fromstring(text.encode("utf-8"))
+        ns = {"x": "http://www.w3.org/2001/XMLSchema"}
+        groups = root.xpath('//x:group[@name="%s"]' % upper, namespaces=ns)
+        if not groups:
+            return ()
+        seq = groups[0].find("x:sequence", ns)
+        if seq is None:
+            return ()
+        out: List[Tuple[str, str, int]] = []
+        for element in seq.findall("x:element", ns):
+            name = element.get("name")
+            if not name:
+                continue
+            appinfos = element.findall("x:annotation/x:appinfo", ns)
+            if not any('atp.Status="removed"' in (appinfo.text or "") for appinfo in appinfos):
+                continue
+            member = ""
+            for appinfo in appinfos:
+                match = re.search(r'mmt\.qualifiedName="[^"]*\.([A-Za-z0-9_]+)"', appinfo.text or "")
+                if match:
+                    member = match.group(1)
+                    break
+            out.append((name, member, element.sourceline or 0))
+        return tuple(out)
+    except Exception:
+        return ()
+
+
+def _class_attr_names(node: ast.ClassDef) -> Set[str]:
+    """Fields (`self.x = …`) and methods declared by the class itself."""
+    names: Set[str] = set()
+    for item in node.body:
+        if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            names.add(item.name)
+    for item in ast.walk(node):
+        if isinstance(item, ast.Assign):
+            targets = item.targets
+        elif isinstance(item, ast.AnnAssign):
+            targets = [item.target]
+        else:
+            continue
+        for target in targets:
+            if isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name) and target.value.id == "self":
+                names.add(target.attr)
+    return names
+
+
+@lru_cache(maxsize=None)
+def _deviation_tracker_text() -> str:
+    path = _REPO_ROOT / "docs" / "examples" / "method_deviation_by_class.md"
+    return read(path) if path.exists() else ""
+
+
+def _deviation_section(cls: str) -> str:
+    """The `## \\`Class\\`` entry of the deviation tracker, empty when absent."""
+    text = _deviation_tracker_text()
+    match = re.search(r"^## `%s`\s*$" % re.escape(cls), text, re.M)
+    if not match:
+        return ""
+    rest = text[match.end() :]
+    nxt = re.search(r"^## ", rest, re.M)
+    return rest[: nxt.start()] if nxt else rest
+
+
 def _version_group_sequence(release: str, cls: str) -> List[str]:
-    upper = re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "-", cls).upper()
+    upper = _upper_group_name(cls)
     return list(_version_groups(release).get(upper, ()))
 
 
 @lru_cache(maxsize=None)
 def _version_groups(release: str) -> Dict[str, Tuple[str, ...]]:
-    path = _REPO_ROOT / VERSION_XSDS[release]
-    if not path.exists():
+    path = _xsd_path(release)
+    if path is None or not (_REPO_ROOT / path).exists():
         return {}
     try:
-        root = ET.parse(str(path)).getroot()
+        root = ET.parse(str(_REPO_ROOT / path)).getroot()
     except ET.ParseError:
         return {}
     groups: Dict[str, Tuple[str, ...]] = {}
@@ -1646,7 +2045,10 @@ def _base_reader_tags(cls: str) -> Set[str]:
 
 
 def _version_writer_tags(release: str, cls: str) -> Optional[List[str]]:
-    lines = _version_lines(VERSION_WRITERS[release])
+    path = VERSION_WRITERS.get(release)
+    if path is None or not (_REPO_ROOT / path).exists():
+        return None
+    lines = _version_lines(path)
     for entry in ("write" + cls, "set" + cls):
         if _method_body_in(lines, entry):
             return _emitted_tags(entry, cls, lookup=lambda name: _method_body_in(lines, name))
@@ -1659,46 +2061,54 @@ def _reader_entry_name(cls: str) -> str:
 
 
 def _version_parser_present(release: str, cls: str) -> bool:
-    lines = _version_lines(VERSION_PARSERS[release])
+    path = VERSION_PARSERS.get(release)
+    if path is None or not (_REPO_ROOT / path).exists():
+        return False
+    lines = _version_lines(path)
     return any(_method_body_in(lines, name) for name in ("read" + cls, "get" + cls))
 
 
-def check_version_override(rep: Report, cls: str, enum: bool) -> None:
+def check_version_override(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
     """Rule 0030: a class whose XSD group differs between releases must have a
     release-specific parser/writer override (the model is the union of releases)."""
     if enum:
         rep.info("VERSION", "enum — no version-specific parser/writer override required")
         return
-    seq_431 = _version_group_sequence("R4.3.1", cls)
-    seq_2311 = _version_group_sequence("R23-11", cls)
-    if not seq_431 or not seq_2311:
-        missing = "R4.3.1" if not seq_431 else "R23-11"
+    release = _marker_release(blk_lines) or BASE_RELEASE
+    other = BASE_RELEASE if release != BASE_RELEASE else "R4.3.1"
+    seq_release = _version_group_sequence(release, cls)
+    seq_other = _version_group_sequence(other, cls)
+    if not seq_release or not seq_other:
+        missing = release if not seq_release else other
         rep.info("VERSION", "XSD group absent from %s — single-release class, override not required" % missing)
         return
-    if seq_431 == seq_2311:
-        rep.ok("VERSION", "XSD group sequence identical in R4.3.1 and R23-11 — no version override required")
+    if seq_release == seq_other:
+        rep.ok("VERSION", "XSD group sequence identical in %s and %s — no version override required" % (release, other))
         return
-    allowed = set(seq_431) | set(seq_2311)
+    allowed = set(seq_release) | set(seq_other)
     base_writer = [tag for tag in _base_writer_tags(cls) if tag in allowed]
     base_reader = _base_reader_tags(cls)
     failures = 0
-    for release, group, other in (("R4.3.1", seq_431, seq_2311), ("R23-11", seq_2311, seq_431)):
+    for rel, group, other_group in ((release, seq_release, seq_other), (other, seq_other, seq_release)):
+        if rel not in VERSION_WRITERS:
+            rep.info("VERSION", "no release-specific parser/writer module for %s — confirm the override coverage by hand" % rel)
+            continue
         invalid = sorted(set(base_writer) - set(group))
-        tags = _version_writer_tags(release, cls)
+        tags = _version_writer_tags(rel, cls)
         if tags is None:
             if invalid:
-                rep.fail("VERSION", "%s must override write%s in the %s writer: the base writer emits %s, absent from the %s XSD group" % (cls, cls, release, ", ".join(invalid[:4]), release))
+                rep.fail("VERSION", "%s must override write%s in the %s writer: the base writer emits %s, absent from the %s XSD group" % (cls, cls, rel, ", ".join(invalid[:4]), rel))
                 failures += 1
         else:
             bad = sorted((set(tags) & allowed) - set(group))
             if bad:
-                rep.fail("VERSION", "%s: %s writer override emits tag(s) absent from the %s XSD group: %s" % (cls, release, release, ", ".join(bad[:4])))
+                rep.fail("VERSION", "%s: %s writer override emits tag(s) absent from the %s XSD group: %s" % (cls, rel, rel, ", ".join(bad[:4])))
                 failures += 1
-        unread = sorted((set(group) - set(other)) & set(base_writer) - base_reader)
+        unread = sorted((set(group) - set(other_group)) & set(base_writer) - base_reader)
         if unread:
-            if not _version_parser_present(release, cls):
+            if not _version_parser_present(rel, cls):
                 entry = _reader_entry_name(cls)
-                rep.fail("VERSION", "%s must override %s in the %s parser: the base reader does not read %s-only member(s) %s" % (cls, entry, release, release, ", ".join(unread[:4])))
+                rep.fail("VERSION", "%s must override %s in the %s parser: the base reader does not read %s-only member(s) %s" % (cls, entry, rel, rel, ", ".join(unread[:4])))
                 failures += 1
     if not failures:
         rep.ok("VERSION", "version-specific overrides present and schema-valid for the differing groups")
@@ -2165,8 +2575,8 @@ def check_name(rep: Report, cls: str, node: ast.ClassDef, blk_lines: Sequence[st
         if not m:
             continue
         platform, template, table_id = m.group(1), m.group(2), m.group(3)
-        corpus = "R4.3.1" if platform is None else "R23-11"
         doc = f"AUTOSAR_{platform}_TPS_{template}" if platform else f"AUTOSAR_TPS_{template}"
+        corpus = _corpus_of(doc, blk_lines, spec)
         captions = ((_spec_tables().get(corpus) or {}).get(doc) or {}).get(table_id) or []
         if captions and not any(cls.lower() in c.lower() or cls.lower().endswith(c.lower()) for c in captions):
             continue  # reproduction / recorded rename — CITATION already reports it
@@ -2216,8 +2626,7 @@ def check_name(rep: Report, cls: str, node: ast.ClassDef, blk_lines: Sequence[st
         for name, kind, expected, found in problems:
             rep.fail(
                 "NAME",
-                "Rule 0001.5: spec `Attribute` `%s` (Kind `%s`) requires field `%s`, but the model has `%s` — the base name must be verbatim from the spec"
-                % (name, kind, expected, found),
+                "Rule 0001.5: spec `Attribute` `%s` (Kind `%s`) requires field `%s`, but the model has `%s` — the base name must be verbatim from the spec" % (name, kind, expected, found),
             )
     elif unmatched:
         rep.info("NAME", "%d spec member(s) have no mechanical name match (%s) — verify by hand" % (len(unmatched), ", ".join(unmatched[:5])))
@@ -2292,6 +2701,8 @@ def audit_one(cls: str, path: Path) -> Report:
         rep.fail("BLOCK", "no `# %s method parity checklist:` header in the class body" % cls)
         return rep
     _, _, blk_lines = blk
+    global _CURRENT_RELEASE
+    _CURRENT_RELEASE = _marker_release(blk_lines) or BASE_RELEASE
     check_block(rep, cls, lines, start, end)
     check_rows(rep, cls, node, blk_lines)
     check_stamp(rep, blk_lines)
@@ -2304,8 +2715,10 @@ def audit_one(cls: str, path: Path) -> Report:
     check_type_comments(rep, lines, start, end)
     check_doc_tail(rep, node, lines, start, end)
     check_base(rep, cls, node, enum)
-    check_write_order(rep, cls, enum)
-    check_version_override(rep, cls, enum)
+    check_write_order(rep, cls, enum, blk_lines)
+    check_xsd_members(rep, cls, enum, blk_lines)
+    check_xsd_removed(rep, cls, node, enum, blk_lines)
+    check_version_override(rep, cls, enum, blk_lines)
     check_members(rep, cls, node, enum)
     check_name(rep, cls, node, blk_lines)
     check_tref(rep, node, text)

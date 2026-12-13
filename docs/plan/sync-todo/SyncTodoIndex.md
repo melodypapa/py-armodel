@@ -8,85 +8,85 @@ Class-availability lifecycle: `Created` = the class exists in src as an empty st
 
 ## Group1
 
-Status: **75/75** completed
+Status: **73/75** completed
 
-| Class Name                              | Status    | Commit ID  |
-| --------------------------------------- | --------- | ---------- |
-| `ARObject`                              | [x] Done  | 78ae363c75 |
-| `ARElement`                             | [x] Done  | 61c85fa794 |
-| `ReferenceBase`                         | [x] Done  | 192dfd9467 |
-| `MultilanguageReferrable`               | [x] Done  | 7c7157a02b |
-| `HwPin`                                 | [x] Done  | ff5b0e0865 |
-| `HwPinGroup`                            | [x] Done  | 69afffcc48 |
-| `HwType`                                | [x] Done  | 29f338b3c0 |
-| `HwElement`                             | [x] Done  | 8c7f05d40a |
-| `FirewallRule`                          | [x] Done* | 00d011d4ad |
-| `PortInterfaceBlueprintMapping`         | [x] Done  | aec046b9cc |
-| `PortPrototypeBlueprintMapping`         | [x] Done  | f87babf31b |
-| `BlueprintMappingSet`                   | [x] Done  | aec046b9cc |
-| `ConstantSpecificationMappingSet`       | [x] Done  | 8e5acbb2b1 |
-| `StandardNameEnum`                      | [x] Done  | 9a9ffdae8d |
-| `StructuredReq`                         | [x] Done  | d311fc7ce0 |
-| `TraceableText`                         | [x] Done  | 9e80479bda |
-| `Identifiable`                          | [x] Done  | c17bfbf60f |
-| `CollectableElement`                    | [x] Done  | 3b31b7c402 |
-| `PackageableElement`                    | [x] Done  | bb032ddd55 |
-| `ARPackage`                             | [x] Done  | 360648178f |
-| `AUTOSAR`                               | [x] Done  | 74f4d3c80a |
-| `FileInfoComment`                       | [x] Done  | c62e1c8943 |
-| `AutoCollectEnum`                       | [x] Done  | 75f4005552 |
-| `Collection`                            | [x] Done  | 75f4005552 |
-| `AtpType`                               | [x] Done  | 451ad38330 |
-| `AtpPrototype`                          | [x] Done  | eb4c4bf308 |
-| `PortPrototype`                         | [x] Done  | 74e4c8242f |
-| `DataPrototype`                         | [x] Done  | 9175595d88 |
-| `ModeDeclarationGroupPrototype`         | [x] Done  | 51f2e1155f |
-| `RootSwCompositionPrototype`            | [x] Done  | 671dfc3835 |
-| `SwComponentPrototype`                  | [x] Done  | ff993a74c8 |
-| `AtpStructureElement`                   | [x] Done  | 5eff088fa5 |
-| `AtpDefinition`                         | [x] Done  | 38eb1e817c |
-| `BlueprintPolicy`                       | [x] Done  | f5f5084e36 |
-| `AtpBlueprint`                          | [x] Done  | 043de7436d |
-| `AtpBlueprintable`                      | [x] Done  | b7cf03094f |
-| `AtpBlueprintMapping`                   | [x] Done  | 493e272da6 |
-| `ApplicationDeferredDataType`           | [x] Done  | abdfbf1d96 |
-| `PortInterfaceMapping`                  | [x] Done  | ca6a372382 |
-| `AutosarDataType`                       | [x] Done  | a5f99df464 |
-| `AbstractImplementationDataType`        | [x] Done  | 9b5379d3e3 |
-| `AbstractImplementationDataTypeElement` | [x] Done  | cabd5469e9 |
-| `DataInterface`                         | [x] Done  | d838fd43f4 |
-| `ParameterInterface`                    | [x] Done  | 6bf99879eb |
-| `NvDataInterface`                       | [x] Done  | 1d666bc11b |
-| `HandleInvalidEnum`                     | [x] Done  | 18271ddd84 |
-| `InvalidationPolicy`                    | [x] Done  | 1000053d88 |
-| `SenderReceiverInterface`               | [x] Done  | e4e4770fb7 |
-| `Trigger`                               | [x] Done  | 131473204c |
-| `TriggerInterface`                      | [x] Done  | cf9c6ac4cc |
-| `TriggerMapping`                        | [x] Done  | 905c48d323 |
-| `TriggerInterfaceMapping`               | [x] Done  | 49f19e8feb |
-| `IdentCaption`                          | [x] Done  | 2dd2f91845 |
-| `ModeAccessPointIdent`                  | [x] Done  | 918013a6ce |
-| `ModeDeclarationMappingSet`             | [x] Done  | eeec29b637 |
-| `SubElementRef`                         | [x] Done  | 47b3052188 |
-| `TextTableMapping`                      | [x] Done  | be79d7993b |
-| `SubElementMapping`                     | [x] Done  | 5eadca7853 |
-| `FlatInstanceDescriptor`                | [x] Done  | 9db34796eb |
-| `FlatMap`                               | [x] Done  | 5eadca7853 |
-| `ProgramminglanguageEnum`               | [x] Done  | be79d7993b |
-| `Compiler`                              | [x] Done  | 3fce597322 |
-| `Linker`                                | [x] Done  | 20003dc3cc |
-| `Code`                                  | [x] Done  | 9f470606b5 |
-| `DependencyOnArtifact`                  | [x] Done  | 25211e56ca |
-| `ResourceConsumption`                   | [x] Done  | 0404020952 |
-| `SwcBswMapping`                         | [x] Done  | 58b2c68a57 |
-| `BuildActionInvocator`                  | [x] Done  | 7008d5e857 |
-| `BuildActionEntity`                     | [x] Done  | d7717e736a |
-| `BuildEngineeringObject`                | [x] Done  | 96d176ed20 |
-| `BuildActionIoElement`                  | [x] Done  | b572582c11 |
-| `BuildActionEnvironment`                | [x] Done  | 2311c8754f |
-| `BuildAction`                           | [x] Done  | 6c9ef66b40 |
-| `BuildActionManifest`                   | [x] Done  | e6dcc8e79f |
-| `Implementation`                        | [x] Done  | e7dfb875d9 |
+| Class Name                              | Status          | Commit ID  |
+| --------------------------------------- | --------------- | ---------- |
+| `ARObject`                              | [x] Done        | 78ae363c75 |
+| `ARElement`                             | [x] Done        | 61c85fa794 |
+| `ReferenceBase`                         | [x] Done        | 192dfd9467 |
+| `MultilanguageReferrable`               | [x] Done        | 7c7157a02b |
+| `HwPin`                                 | [x] Done        | ff5b0e0865 |
+| `HwPinGroup`                            | [x] Done        | 69afffcc48 |
+| `HwType`                                | [x] Done        | 29f338b3c0 |
+| `HwElement`                             | [x] Done        | 8c7f05d40a |
+| `FirewallRule`                          | [x] Done*       | 00d011d4ad |
+| `PortInterfaceBlueprintMapping`         | [x] Done        | aec046b9cc |
+| `PortPrototypeBlueprintMapping`         | [x] Done        | f87babf31b |
+| `BlueprintMappingSet`                   | [x] Done        | aec046b9cc |
+| `ConstantSpecificationMappingSet`       | [x] Done        | 8e5acbb2b1 |
+| `StandardNameEnum`                      | [x] Done        | 9a9ffdae8d |
+| `StructuredReq`                         | [x] Done        | d311fc7ce0 |
+| `TraceableText`                         | [x] Done        | 9e80479bda |
+| `Identifiable`                          | [x] Done        | c17bfbf60f |
+| `CollectableElement`                    | [x] Done        | 3b31b7c402 |
+| `PackageableElement`                    | [x] Done        | bb032ddd55 |
+| `ARPackage`                             | [x] Done        | 360648178f |
+| `AUTOSAR`                               | [x] Done        | 74f4d3c80a |
+| `FileInfoComment`                       | [x] Done        | c62e1c8943 |
+| `AutoCollectEnum`                       | [x] Done        | 75f4005552 |
+| `Collection`                            | [x] Done        | 75f4005552 |
+| `AtpType`                               | [x] Done        | 451ad38330 |
+| `AtpPrototype`                          | [x] Done        | eb4c4bf308 |
+| `PortPrototype`                         | [x] Done        | 74e4c8242f |
+| `DataPrototype`                         | [x] Done        | 9175595d88 |
+| `ModeDeclarationGroupPrototype`         | [x] Done        | 51f2e1155f |
+| `RootSwCompositionPrototype`            | [x] Done        | 671dfc3835 |
+| `SwComponentPrototype`                  | [x] Done        | ff993a74c8 |
+| `AtpStructureElement`                   | [x] Done        | 5eff088fa5 |
+| `AtpDefinition`                         | [x] Done        | 38eb1e817c |
+| `BlueprintPolicy`                       | [x] Done        | f5f5084e36 |
+| `AtpBlueprint`                          | [ ] Implemented | 043de7436d |
+| `AtpBlueprintable`                      | [x] Done        | b7cf03094f |
+| `AtpBlueprintMapping`                   | [x] Done        | 493e272da6 |
+| `ApplicationDeferredDataType`           | [x] Done        | abdfbf1d96 |
+| `PortInterfaceMapping`                  | [x] Done        | ca6a372382 |
+| `AutosarDataType`                       | [x] Done        | a5f99df464 |
+| `AbstractImplementationDataType`        | [x] Done        | 9b5379d3e3 |
+| `AbstractImplementationDataTypeElement` | [x] Done        | cabd5469e9 |
+| `DataInterface`                         | [x] Done        | d838fd43f4 |
+| `ParameterInterface`                    | [x] Done        | 6bf99879eb |
+| `NvDataInterface`                       | [x] Done        | 1d666bc11b |
+| `HandleInvalidEnum`                     | [x] Done        | 18271ddd84 |
+| `InvalidationPolicy`                    | [x] Done        | 1000053d88 |
+| `SenderReceiverInterface`               | [x] Done        | e4e4770fb7 |
+| `Trigger`                               | [x] Done        | 131473204c |
+| `TriggerInterface`                      | [x] Done        | cf9c6ac4cc |
+| `TriggerMapping`                        | [x] Done        | 905c48d323 |
+| `TriggerInterfaceMapping`               | [x] Done        | 49f19e8feb |
+| `IdentCaption`                          | [x] Done        | 2dd2f91845 |
+| `ModeAccessPointIdent`                  | [x] Done        | 918013a6ce |
+| `ModeDeclarationMappingSet`             | [x] Done        | eeec29b637 |
+| `SubElementRef`                         | [x] Done        | 47b3052188 |
+| `TextTableMapping`                      | [x] Done        | be79d7993b |
+| `SubElementMapping`                     | [x] Done        | 5eadca7853 |
+| `FlatInstanceDescriptor`                | [x] Done        | 9db34796eb |
+| `FlatMap`                               | [x] Done        | 5eadca7853 |
+| `ProgramminglanguageEnum`               | [x] Done        | be79d7993b |
+| `Compiler`                              | [x] Done        | 3fce597322 |
+| `Linker`                                | [x] Done        | 20003dc3cc |
+| `Code`                                  | [x] Done        | 9f470606b5 |
+| `DependencyOnArtifact`                  | [x] Done        | 25211e56ca |
+| `ResourceConsumption`                   | [x] Done        | 0404020952 |
+| `SwcBswMapping`                         | [x] Done        | 58b2c68a57 |
+| `BuildActionInvocator`                  | [x] Done        | 7008d5e857 |
+| `BuildActionEntity`                     | [x] Done        | d7717e736a |
+| `BuildEngineeringObject`                | [x] Done        | 96d176ed20 |
+| `BuildActionIoElement`                  | [ ] Implemented | b572582c11 |
+| `BuildActionEnvironment`                | [x] Done        | 2311c8754f |
+| `BuildAction`                           | [x] Done        | 6c9ef66b40 |
+| `BuildActionManifest`                   | [x] Done        | e6dcc8e79f |
+| `Implementation`                        | [x] Done        | e7dfb875d9 |
 
 ## Group2
 
@@ -141,105 +141,105 @@ Status: **44/44** completed
 
 ## Group3
 
-Status: **95/95** completed
+Status: **94/95** completed
 
-| Class Name                             | Status   | Commit ID  |
-| -------------------------------------- | -------- | ---------- |
-| `ChapterEnumBreak`                     | [x] Done | 20e6ee88d0 |
-| `KeepWithPreviousEnum`                 | [x] Done | d447cf2a51 |
-| `Paginateable`                         | [x] Done | 20e6ee88d0 |
-| `MultilanguageLongName`                | [x] Done | 87855dea47 |
-| `GraphicFitEnum`                       | [x] Done | 5b543a21d4 |
-| `GraphicNotationEnum`                  | [x] Done | f25e765d8b |
-| `Graphic`                              | [x] Done | 06b46f32ba |
-| `SingleLanguageLongName`               | [x] Done | 8aaa2657f3 |
-| `SingleLanguageReferrable`             | [x] Done | a5910c1bf5 |
-| `MimeTypeString`                       | [x] Done | 01cc23df4e |
-| `Url`                                  | [x] Done | 4b96ab8d89 |
-| `Br`                                   | [x] Done | c2a85e6f8f |
-| `Std`                                  | [x] Done | 701ec32dc1 |
-| `Xdoc`                                 | [x] Done | 701ec32dc1 |
-| `Xfile`                                | [x] Done | 7038ce5574 |
-| `XrefTarget`                           | [x] Done | 8c9df6638a |
-| `ResolutionPolicyEnum`                 | [x] Done | f0a7460898 |
-| `ShowContentEnum`                      | [x] Done | e89003bb5b |
-| `ShowResourceAliasNameEnum`            | [x] Done | 3a68e97234 |
-| `ShowResourceCategoryEnum`             | [x] Done | d7cd8c5881 |
-| `ShowResourceLongNameEnum`             | [x] Done | 835b8aa103 |
-| `ShowResourceNumberEnum`               | [x] Done | 6f56251392 |
-| `ShowResourcePageEnum`                 | [x] Done | 54f4f3e5d6 |
-| `ShowResourceShortNameEnum`            | [x] Done | e2e2c300e5 |
-| `ShowResourceTypeEnum`                 | [x] Done | 447709b7f1 |
-| `ShowSeeEnum`                          | [x] Done | 5d48c2a6f3 |
-| `Xref`                                 | [x] Done | db2b4fe059 |
-| `MixedContentForParagraph`             | [x] Done | bf9114cb01 |
-| `SlParagraph`                          | [x] Done | b7748b3e50 |
-| `LParagraph`                           | [x] Done | 7fa4a01f74 |
-| `FrameEnum`                            | [x] Done | 531991e029 |
-| `AlignEnum`                            | [x] Done | fa74a474a5 |
-| `ValignEnum`                           | [x] Done | 52d3272bbb |
-| `OrientEnum`                           | [x] Done | 9223f504b5 |
-| `TableSeparatorString`                 | [x] Done | 211031ea0f |
-| `NameTokens`                           | [x] Done | c8a3ff507d |
-| `ViewTokens`                           | [x] Done | 82c86af789 |
-| `DocumentViewSelectable`               | [x] Done | ba2c324b39 |
-| `Colspec`                              | [x] Done | 2bd0d07503 |
-| `Entry`                                | [x] Done | 9005f6228e |
-| `Row`                                  | [x] Done | b43b860105 |
-| `Tbody`                                | [x] Done | 004d3f1259 |
-| `Tgroup`                               | [x] Done | 278d4674f3 |
-| `Table`                                | [x] Done | e347fbbfa2 |
-| `TraceableTable`                       | [x] Done | fa79c73df5 |
-| `TopicContent`                         | [x] Done | 6d7e325736 |
-| `MultiLanguageParagraph`               | [x] Done | 77074563dc |
-| `AreaEnumNohref`                       | [x] Done | 1d6f8c0aa9 |
-| `AreaEnumShape`                        | [x] Done | 966320f6a7 |
-| `Area`                                 | [x] Done | c9f2464902 |
-| `Map`                                  | [x] Done | 43ec8ade8c |
-| `LGraphic`                             | [x] Done | e4b1acf6c9 |
-| `MlFigure`                             | [x] Done | 9225ed1572 |
-| `MsrQueryResultChapter`                | [x] Done | fb505d3551 |
-| `MsrQueryChapter`                      | [x] Done | 50103018c3 |
-| `MsrQueryResultTopic1`                 | [x] Done | 09314bd3ad |
-| `MsrQueryTopic1`                       | [x] Done | a09f0cdfbf |
-| `MsrQueryP1`                           | [x] Done | 8da723c461 |
-| `CompuContent`                         | [x] Done | 9f67b3e297 |
-| `CompuConstContent`                    | [x] Done | b473f52422 |
-| `CompuConstTextContent`                | [x] Done | 4cb828510e |
-| `CompuConstNumericContent`             | [x] Done | 4b82220e02 |
-| `CompuConstFormulaContent`             | [x] Done | 045d6fb522 |
-| `CompuConst`                           | [x] Done | eddddc9982 |
-| `CompuScaleContents`                   | [x] Done | 88acf483f8 |
-| `CompuNominatorDenominator`            | [x] Done | ff6ef18624 |
-| `CompuRationalCoeffs`                  | [x] Done | 26100b4c69 |
-| `CompuScaleRationalFormula`            | [x] Done | 5a21470cd7 |
-| `CompuScaleConstantContents`           | [x] Done | 3d859c8074 |
-| `Compu`                                | [x] Done | dac94a9ffe |
-| `CompuMethod`                          | [x] Done | 135f42e555 |
-| `CompuScale`                           | [x] Done | 057a103913 |
-| `CompuScales`                          | [x] Done | 64d125ffae |
-| `DataConstrRule`                       | [x] Done | fa640a0d86 |
-| `DataConstr`                           | [x] Done | 9927cc9e89 |
-| `CompositeValueSpecification`          | [x] Done | cc842d74c1 |
-| `ArrayValueSpecification`              | [x] Done | 043de7436d |
-| `RecordValueSpecification`             | [x] Done | b1c7030b10 |
-| `CompositeRuleBasedValueArgument`      | [x] Done | 0c916371eb |
-| `CompositeRuleBasedValueSpecification` | [x] Done | 13a010bf81 |
-| `SwValueCont`                          | [x] Done | 6db47de6aa |
-| `SwCalprmAxisSet`                      | [x] Done | 9209b83ea0 |
-| `SwAxisIndividual`                     | [x] Done | 842e1e4227 |
-| `SwAxisGrouped`                        | [x] Done | 12a2e0170b |
-| `SwRecordLayoutGroupContent`           | [x] Done | 0f19d490d3 |
-| `SwGenericAxisParamType`               | [x] Done | 1eacd1a7a7 |
-| `SwRecordLayoutV`                      | [x] Done | 9c0c3f85f8 |
-| `SwRecordLayout`                       | [x] Done | f8149880de |
-| `AsamRecordLayoutSemantics`            | [x] Done | 2acaf7a45f |
-| `RecordLayoutIteratorPoint`            | [x] Done | 2acaf7a45f |
-| `SwRecordLayoutGroup`                  | [x] Done | 2acaf7a45f |
-| `GeneralAnnotation`                    | [x] Done | ab2daa7785 |
-| `FirewallActionEnum`                   | [x] Done | ab2daa7785 |
-| `CompuGenericMath`                     | [x] Done | 1de6c0ef23 |
-| `Ref`                                  | [x] Done | 0518a7bca2 |
+| Class Name                             | Status          | Commit ID  |
+| -------------------------------------- | --------------- | ---------- |
+| `ChapterEnumBreak`                     | [x] Done        | 20e6ee88d0 |
+| `KeepWithPreviousEnum`                 | [x] Done        | d447cf2a51 |
+| `Paginateable`                         | [x] Done        | 20e6ee88d0 |
+| `MultilanguageLongName`                | [x] Done        | 87855dea47 |
+| `GraphicFitEnum`                       | [x] Done        | 5b543a21d4 |
+| `GraphicNotationEnum`                  | [x] Done        | f25e765d8b |
+| `Graphic`                              | [x] Done        | 06b46f32ba |
+| `SingleLanguageLongName`               | [x] Done        | 8aaa2657f3 |
+| `SingleLanguageReferrable`             | [x] Done        | a5910c1bf5 |
+| `MimeTypeString`                       | [x] Done        | 01cc23df4e |
+| `Url`                                  | [x] Done        | 4b96ab8d89 |
+| `Br`                                   | [x] Done        | c2a85e6f8f |
+| `Std`                                  | [x] Done        | 701ec32dc1 |
+| `Xdoc`                                 | [x] Done        | 701ec32dc1 |
+| `Xfile`                                | [x] Done        | 7038ce5574 |
+| `XrefTarget`                           | [x] Done        | 8c9df6638a |
+| `ResolutionPolicyEnum`                 | [x] Done        | f0a7460898 |
+| `ShowContentEnum`                      | [x] Done        | e89003bb5b |
+| `ShowResourceAliasNameEnum`            | [x] Done        | 3a68e97234 |
+| `ShowResourceCategoryEnum`             | [x] Done        | d7cd8c5881 |
+| `ShowResourceLongNameEnum`             | [x] Done        | 835b8aa103 |
+| `ShowResourceNumberEnum`               | [x] Done        | 6f56251392 |
+| `ShowResourcePageEnum`                 | [x] Done        | 54f4f3e5d6 |
+| `ShowResourceShortNameEnum`            | [x] Done        | e2e2c300e5 |
+| `ShowResourceTypeEnum`                 | [x] Done        | 447709b7f1 |
+| `ShowSeeEnum`                          | [x] Done        | 5d48c2a6f3 |
+| `Xref`                                 | [x] Done        | db2b4fe059 |
+| `MixedContentForParagraph`             | [x] Done        | bf9114cb01 |
+| `SlParagraph`                          | [x] Done        | b7748b3e50 |
+| `LParagraph`                           | [x] Done        | 7fa4a01f74 |
+| `FrameEnum`                            | [x] Done        | 531991e029 |
+| `AlignEnum`                            | [x] Done        | fa74a474a5 |
+| `ValignEnum`                           | [x] Done        | 52d3272bbb |
+| `OrientEnum`                           | [x] Done        | 9223f504b5 |
+| `TableSeparatorString`                 | [x] Done        | 211031ea0f |
+| `NameTokens`                           | [x] Done        | c8a3ff507d |
+| `ViewTokens`                           | [x] Done        | 82c86af789 |
+| `DocumentViewSelectable`               | [x] Done        | ba2c324b39 |
+| `Colspec`                              | [x] Done        | 2bd0d07503 |
+| `Entry`                                | [x] Done        | 9005f6228e |
+| `Row`                                  | [x] Done        | b43b860105 |
+| `Tbody`                                | [x] Done        | 004d3f1259 |
+| `Tgroup`                               | [x] Done        | 278d4674f3 |
+| `Table`                                | [x] Done        | e347fbbfa2 |
+| `TraceableTable`                       | [x] Done        | fa79c73df5 |
+| `TopicContent`                         | [x] Done        | 6d7e325736 |
+| `MultiLanguageParagraph`               | [x] Done        | 77074563dc |
+| `AreaEnumNohref`                       | [x] Done        | 1d6f8c0aa9 |
+| `AreaEnumShape`                        | [x] Done        | 966320f6a7 |
+| `Area`                                 | [x] Done        | c9f2464902 |
+| `Map`                                  | [x] Done        | 43ec8ade8c |
+| `LGraphic`                             | [x] Done        | e4b1acf6c9 |
+| `MlFigure`                             | [x] Done        | 9225ed1572 |
+| `MsrQueryResultChapter`                | [x] Done        | fb505d3551 |
+| `MsrQueryChapter`                      | [x] Done        | 50103018c3 |
+| `MsrQueryResultTopic1`                 | [x] Done        | 09314bd3ad |
+| `MsrQueryTopic1`                       | [x] Done        | a09f0cdfbf |
+| `MsrQueryP1`                           | [x] Done        | 8da723c461 |
+| `CompuContent`                         | [x] Done        | 9f67b3e297 |
+| `CompuConstContent`                    | [x] Done        | b473f52422 |
+| `CompuConstTextContent`                | [x] Done        | 4cb828510e |
+| `CompuConstNumericContent`             | [x] Done        | 4b82220e02 |
+| `CompuConstFormulaContent`             | [x] Done        | 045d6fb522 |
+| `CompuConst`                           | [x] Done        | eddddc9982 |
+| `CompuScaleContents`                   | [x] Done        | 88acf483f8 |
+| `CompuNominatorDenominator`            | [x] Done        | ff6ef18624 |
+| `CompuRationalCoeffs`                  | [x] Done        | 26100b4c69 |
+| `CompuScaleRationalFormula`            | [x] Done        | 5a21470cd7 |
+| `CompuScaleConstantContents`           | [x] Done        | 3d859c8074 |
+| `Compu`                                | [x] Done        | dac94a9ffe |
+| `CompuMethod`                          | [x] Done        | 135f42e555 |
+| `CompuScale`                           | [x] Done        | 057a103913 |
+| `CompuScales`                          | [x] Done        | 64d125ffae |
+| `DataConstrRule`                       | [x] Done        | fa640a0d86 |
+| `DataConstr`                           | [x] Done        | 9927cc9e89 |
+| `CompositeValueSpecification`          | [x] Done        | cc842d74c1 |
+| `ArrayValueSpecification`              | [x] Done        | 043de7436d |
+| `RecordValueSpecification`             | [x] Done        | b1c7030b10 |
+| `CompositeRuleBasedValueArgument`      | [x] Done        | 0c916371eb |
+| `CompositeRuleBasedValueSpecification` | [x] Done        | 13a010bf81 |
+| `SwValueCont`                          | [x] Done        | 6db47de6aa |
+| `SwCalprmAxisSet`                      | [x] Done        | 9209b83ea0 |
+| `SwAxisIndividual`                     | [x] Done        | 842e1e4227 |
+| `SwAxisGrouped`                        | [x] Done        | 12a2e0170b |
+| `SwRecordLayoutGroupContent`           | [x] Done        | 0f19d490d3 |
+| `SwGenericAxisParamType`               | [x] Done        | 1eacd1a7a7 |
+| `SwRecordLayoutV`                      | [ ] Implemented | 9c0c3f85f8 |
+| `SwRecordLayout`                       | [x] Done        | f8149880de |
+| `AsamRecordLayoutSemantics`            | [x] Done        | 2acaf7a45f |
+| `RecordLayoutIteratorPoint`            | [x] Done        | 2acaf7a45f |
+| `SwRecordLayoutGroup`                  | [x] Done        | 2acaf7a45f |
+| `GeneralAnnotation`                    | [x] Done        | ab2daa7785 |
+| `FirewallActionEnum`                   | [x] Done        | ab2daa7785 |
+| `CompuGenericMath`                     | [x] Done        | 1de6c0ef23 |
+| `Ref`                                  | [x] Done        | 0518a7bca2 |
 
 ## Group4
 
@@ -279,225 +279,225 @@ Status: **29/29** completed
 
 ## Group5
 
-Status: **70/70** completed
+Status: **67/70** completed
 
-| Class Name                              | Status   | Commit ID  |
-| --------------------------------------- | -------- | ---------- |
-| `DoIpPowerModeStatusNeeds`              | [x] Done | 4350642e77 |
-| `FurtherActionByteNeeds`                | [x] Done | 30e266fd91 |
-| `IdsMgrCustomTimestampNeeds`            | [x] Done | b65fe94222 |
-| `J1939DcmDm19Support`                   | [x] Done | 839c29d67e |
-| `J1939RmIncomingRequestServiceNeeds`    | [x] Done | 9784766a6d |
-| `J1939RmOutgoingRequestServiceNeeds`    | [x] Done | 2b39e92976 |
-| `V2xDataManagerNeeds`                   | [x] Done | e02dc71234 |
-| `V2xFacUserNeeds`                       | [x] Done | 029aa70113 |
-| `V2xMUserNeeds`                         | [x] Done | d45912e177 |
-| `VendorSpecificServiceNeeds`            | [x] Done | a25f9a7718 |
-| `WarningIndicatorRequestedBitNeeds`     | [x] Done | 1cd8edd8fd |
-| `OperationInSystemInstanceRef`          | [x] Done | 4e0c3cbe68 |
-| `ClientIdDefinition`                    | [x] Done | 8618ec8872 |
-| `ClientIdDefinitionSet`                 | [x] Done | 01759771dd |
-| `InterpolationRoutine`                  | [x] Done | 992a894be3 |
-| `InterpolationRoutineMapping`           | [x] Done | d00d57b42d |
-| `InterpolationRoutineMappingSet`        | [x] Done | f3152abb23 |
-| `SwComponentPrototypeAssignment`        | [x] Done | 88070878ea |
-| `CpSoftwareCluster`                     | [x] Done | 1194e00ca2 |
-| `System`                                | [x] Done | ccfb528daf |
-| `J1939Cluster`                          | [x] Done | 44a70c3256 |
-| `J1939SharedAddressCluster`             | [x] Done | d3dc82098e |
-| `PortGroupInSystemInstanceRef`          | [x] Done | 19c327cca6 |
-| `ComManagementMapping`                  | [x] Done | 19c327cca6 |
-| `TcpProps`                              | [x] Done | d2d5c40a16 |
-| `UdpProps`                              | [x] Done | ecb15e901f |
-| `EthTcpIpProps`                         | [x] Done | db98d8ff29 |
-| `TcpIpIcmpv4Props`                      | [x] Done | 2cf38be61d |
-| `TcpIpIcmpv6Props`                      | [x] Done | c53a7febdc |
-| `EthTcpIpIcmpProps`                     | [x] Done | c53a7febdc |
-| `EcuPartition`                          | [x] Done | c53a7febdc |
-| `OsTaskPreemptabilityEnum`              | [x] Done | c53a7febdc |
-| `OsTaskProxy`                           | [x] Done | 61ccaa68eb |
-| `PdurIPduGroup`                         | [x] Done | c53a7febdc |
-| `DoIpRoutingActivation`                 | [x] Done | c53a7febdc |
-| `DoIpInterface`                         | [x] Done | c53a7febdc |
-| `DoIpConfig`                            | [x] Done | fce66955f5 |
-| `ConsumedProvidedServiceInstanceGroup`  | [x] Done | fce66955f5 |
-| `ClientIdRange`                         | [x] Done | fce66955f5 |
-| `PrivacyLevel`                          | [x] Done | fb222ae5b2 |
-| `DltArgument`                           | [x] Done | 64d125ffae |
-| `DltMessage`                            | [x] Done | c42f8ae9a2 |
-| `DltContext`                            | [x] Done | c42f8ae9a2 |
-| `DltApplication`                        | [x] Done | c42f8ae9a2 |
-| `DltEcu`                                | [x] Done | c42f8ae9a2 |
-| `DltDefaultTraceStateEnum`              | [x] Done | f1eb819e47 |
-| `LogTraceDefaultLogLevelEnum`           | [x] Done | f1eb819e47 |
-| `DltLogChannel`                         | [x] Done | f1eb819e47 |
-| `DltConfig`                             | [x] Done | f1eb819e47 |
-| `EcuInstance`                           | [x] Done | 206e89be41 |
-| `DiagnosticConnection`                  | [x] Done | e96086c12f |
-| `EthernetPhysicalChannel`               | [x] Done | 206cf29517 |
-| `FrameTriggering`                       | [x] Done | 206cf29517 |
-| `ContainedIPduCollectionSemanticsEnum`  | [x] Done | 64d125ffae |
-| `PduCollectionTriggerEnum`              | [x] Done | 64d125ffae |
-| `ContainedIPduProps`                    | [x] Done | 206cf29517 |
-| `ModeDrivenTransmissionModeCondition`   | [x] Done | 206cf29517 |
-| `StaticPart`                            | [x] Done | 206cf29517 |
-| `DynamicPartAlternative`                | [x] Done | 206cf29517 |
-| `GeneralPurposePdu`                     | [x] Done | 75683a2ede |
-| `GeneralPurposeIPdu`                    | [x] Done | 75683a2ede |
-| `CycleCounter`                          | [x] Done | 75683a2ede |
-| `CycleRepetitionType`                   | [x] Done | bf6cb0f022 |
-| `CycleRepetition`                       | [x] Done | 75683a2ede |
-| `CommunicationCycle`                    | [x] Done | 75683a2ede |
-| `FramePort`                             | [x] Done | 75683a2ede |
-| `QueuedSenderComSpec`                   | [x] Done | 4a7d82ffc7 |
-| `UserDefinedTransformationComSpecProps` | [x] Done | 4a7d82ffc7 |
-| `EndToEndProtectionVariablePrototype`   | [x] Done | 4a7d82ffc7 |
-| `EndToEndProtectionSet`                 | [x] Done | 4a7d82ffc7 |
+| Class Name                              | Status          | Commit ID  |
+| --------------------------------------- | --------------- | ---------- |
+| `DoIpPowerModeStatusNeeds`              | [x] Done        | 4350642e77 |
+| `FurtherActionByteNeeds`                | [x] Done        | 30e266fd91 |
+| `IdsMgrCustomTimestampNeeds`            | [x] Done        | b65fe94222 |
+| `J1939DcmDm19Support`                   | [x] Done        | 839c29d67e |
+| `J1939RmIncomingRequestServiceNeeds`    | [x] Done        | 9784766a6d |
+| `J1939RmOutgoingRequestServiceNeeds`    | [x] Done        | 2b39e92976 |
+| `V2xDataManagerNeeds`                   | [x] Done        | e02dc71234 |
+| `V2xFacUserNeeds`                       | [x] Done        | 029aa70113 |
+| `V2xMUserNeeds`                         | [x] Done        | d45912e177 |
+| `VendorSpecificServiceNeeds`            | [x] Done        | a25f9a7718 |
+| `WarningIndicatorRequestedBitNeeds`     | [x] Done        | 1cd8edd8fd |
+| `OperationInSystemInstanceRef`          | [x] Done        | 4e0c3cbe68 |
+| `ClientIdDefinition`                    | [x] Done        | 8618ec8872 |
+| `ClientIdDefinitionSet`                 | [x] Done        | 01759771dd |
+| `InterpolationRoutine`                  | [x] Done        | 992a894be3 |
+| `InterpolationRoutineMapping`           | [x] Done        | d00d57b42d |
+| `InterpolationRoutineMappingSet`        | [x] Done        | f3152abb23 |
+| `SwComponentPrototypeAssignment`        | [x] Done        | 88070878ea |
+| `CpSoftwareCluster`                     | [x] Done        | 1194e00ca2 |
+| `System`                                | [x] Done        | ccfb528daf |
+| `J1939Cluster`                          | [x] Done        | 44a70c3256 |
+| `J1939SharedAddressCluster`             | [x] Done        | d3dc82098e |
+| `PortGroupInSystemInstanceRef`          | [x] Done        | 19c327cca6 |
+| `ComManagementMapping`                  | [x] Done        | 19c327cca6 |
+| `TcpProps`                              | [x] Done        | d2d5c40a16 |
+| `UdpProps`                              | [x] Done        | ecb15e901f |
+| `EthTcpIpProps`                         | [x] Done        | db98d8ff29 |
+| `TcpIpIcmpv4Props`                      | [x] Done        | 2cf38be61d |
+| `TcpIpIcmpv6Props`                      | [x] Done        | c53a7febdc |
+| `EthTcpIpIcmpProps`                     | [x] Done        | c53a7febdc |
+| `EcuPartition`                          | [x] Done        | c53a7febdc |
+| `OsTaskPreemptabilityEnum`              | [x] Done        | c53a7febdc |
+| `OsTaskProxy`                           | [x] Done        | 61ccaa68eb |
+| `PdurIPduGroup`                         | [x] Done        | c53a7febdc |
+| `DoIpRoutingActivation`                 | [x] Done        | c53a7febdc |
+| `DoIpInterface`                         | [x] Done        | c53a7febdc |
+| `DoIpConfig`                            | [x] Done        | fce66955f5 |
+| `ConsumedProvidedServiceInstanceGroup`  | [x] Done        | fce66955f5 |
+| `ClientIdRange`                         | [x] Done        | fce66955f5 |
+| `PrivacyLevel`                          | [x] Done        | fb222ae5b2 |
+| `DltArgument`                           | [x] Done        | 64d125ffae |
+| `DltMessage`                            | [x] Done        | c42f8ae9a2 |
+| `DltContext`                            | [x] Done        | c42f8ae9a2 |
+| `DltApplication`                        | [x] Done        | c42f8ae9a2 |
+| `DltEcu`                                | [x] Done        | c42f8ae9a2 |
+| `DltDefaultTraceStateEnum`              | [x] Done        | f1eb819e47 |
+| `LogTraceDefaultLogLevelEnum`           | [x] Done        | f1eb819e47 |
+| `DltLogChannel`                         | [ ] Implemented | f1eb819e47 |
+| `DltConfig`                             | [ ] Implemented | f1eb819e47 |
+| `EcuInstance`                           | [ ] Implemented | 206e89be41 |
+| `DiagnosticConnection`                  | [x] Done        | e96086c12f |
+| `EthernetPhysicalChannel`               | [x] Done        | 206cf29517 |
+| `FrameTriggering`                       | [x] Done        | 206cf29517 |
+| `ContainedIPduCollectionSemanticsEnum`  | [x] Done        | 64d125ffae |
+| `PduCollectionTriggerEnum`              | [x] Done        | 64d125ffae |
+| `ContainedIPduProps`                    | [x] Done        | 206cf29517 |
+| `ModeDrivenTransmissionModeCondition`   | [x] Done        | 206cf29517 |
+| `StaticPart`                            | [x] Done        | 206cf29517 |
+| `DynamicPartAlternative`                | [x] Done        | 206cf29517 |
+| `GeneralPurposePdu`                     | [x] Done        | 75683a2ede |
+| `GeneralPurposeIPdu`                    | [x] Done        | 75683a2ede |
+| `CycleCounter`                          | [x] Done        | 75683a2ede |
+| `CycleRepetitionType`                   | [x] Done        | bf6cb0f022 |
+| `CycleRepetition`                       | [x] Done        | 75683a2ede |
+| `CommunicationCycle`                    | [x] Done        | 75683a2ede |
+| `FramePort`                             | [x] Done        | 75683a2ede |
+| `QueuedSenderComSpec`                   | [x] Done        | 4a7d82ffc7 |
+| `UserDefinedTransformationComSpecProps` | [x] Done        | 4a7d82ffc7 |
+| `EndToEndProtectionVariablePrototype`   | [x] Done        | 4a7d82ffc7 |
+| `EndToEndProtectionSet`                 | [x] Done        | 4a7d82ffc7 |
 
 ## Group6
 
-Status: **45/45** completed
+Status: **38/45** completed
 
-| Class Name                              | Status   | Commit ID  |
-| --------------------------------------- | -------- | ---------- |
-| `AbstractEthernetFrame`                 | [x] Done | cba67817b3 |
-| `GenericEthernetFrame`                  | [x] Done | 675a97e967 |
-| `CouplingPortStructuralElement`         | [x] Done | 8404bbb94a |
-| `CouplingPortScheduler`                 | [x] Done | 0f61040c0c |
-| `VlanMembership`                        | [x] Done | ed6ed2a65f |
-| `NetworkEndpointAddress`                | [x] Done | c052de0226 |
-| `OrderedMaster`                         | [x] Done | 5d62450236 |
-| `TimeSyncClientConfiguration`           | [x] Done | a032fa05dc |
-| `TransportProtocolConfiguration`        | [x] Done | 0014960828 |
-| `TcpUdpConfig`                          | [x] Done | 757aea1d17 |
-| `FlexrayFrame`                          | [x] Done | 757aea1d17 |
-| `CryptoServiceMapping`                  | [x] Done | 757aea1d17 |
-| `TlsVersionEnum`                        | [x] Done | d969a0ddc1 |
-| `TlsPskIdentity`                        | [x] Done | 16c2791a2b |
-| `CryptoServicePrimitive`                | [x] Done | b609d72d59 |
-| `TlsCryptoCipherSuiteProps`             | [x] Done | 648b40acaf |
-| `CryptoEllipticCurveProps`              | [x] Done | d31256a6bc |
-| `CryptoSignatureScheme`                 | [x] Done | 1eaeb5800b |
-| `CryptoCertificateAlgorithmFamilyEnum`  | [x] Done | 4c65329125 |
-| `CryptoCertificateFormatEnum`           | [x] Done | 7fc9ab7674 |
-| `CryptoServiceCertificate`              | [x] Done | 757aea1d17 |
-| `TlsCryptoCipherSuite`                  | [x] Done | 67315ec0a9 |
-| `TlsCryptoServiceMapping`               | [x] Done | 67315ec0a9 |
-| `DataTransformationSet`                 | [x] Done | 757aea1d17 |
-| `DataPrototypeTransformationProps`      | [x] Done | ba255a82cc |
-| `TransformationISignalProps`            | [x] Done | 757aea1d17 |
-| `SOMEIPMessageTypeEnum`                 | [x] Done | b163080753 |
-| `TlvDataIdDefinition`                   | [x] Done | 27ea0743dc |
-| `TlvDataIdDefinitionSet`                | [x] Done | f0c9473162 |
-| `SOMEIPTransformationISignalProps`      | [x] Done | 55ff2098b4 |
-| `UserDefinedTransformationISignalProps` | [x] Done | 301182769c |
-| `SenderRecCompositeTypeMapping`         | [x] Done | 757aea1d17 |
-| `SenderRecArrayTypeMapping`             | [x] Done | 757aea1d17 |
-| `NmClusterCoupling`                     | [x] Done | 9c8e10b37f |
-| `NmCluster`                             | [x] Done | ae48471063 |
-| `FlexrayNmCluster`                      | [x] Done | 9c8e10b37f |
-| `FlexrayNmEcu`                          | [x] Done | 9c8e10b37f |
-| `FlexrayNmNode`                         | [x] Done | 9c8e10b37f |
-| `UdpNmEcu`                              | [x] Done | 9c8e10b37f |
-| `J1939NmCluster`                        | [x] Done | 9c8e10b37f |
-| `J1939NmEcu`                            | [x] Done | 9c8e10b37f |
-| `NmConfig`                              | [x] Done | 757aea1d17 |
-| `IPduMapping`                           | [x] Done | 9c8e10b37f |
-| `PduMappingDefaultValue`                | [x] Done | 9c8e10b37f |
-| `RtePluginProps`                        | [x] Done | ec7fa0b5df |
+| Class Name                              | Status          | Commit ID  |
+| --------------------------------------- | --------------- | ---------- |
+| `AbstractEthernetFrame`                 | [x] Done        | cba67817b3 |
+| `GenericEthernetFrame`                  | [x] Done        | 675a97e967 |
+| `CouplingPortStructuralElement`         | [x] Done        | 8404bbb94a |
+| `CouplingPortScheduler`                 | [x] Done        | 0f61040c0c |
+| `VlanMembership`                        | [x] Done        | ed6ed2a65f |
+| `NetworkEndpointAddress`                | [x] Done        | c052de0226 |
+| `OrderedMaster`                         | [x] Done        | 5d62450236 |
+| `TimeSyncClientConfiguration`           | [x] Done        | a032fa05dc |
+| `TransportProtocolConfiguration`        | [x] Done        | 0014960828 |
+| `TcpUdpConfig`                          | [x] Done        | 757aea1d17 |
+| `FlexrayFrame`                          | [x] Done        | 757aea1d17 |
+| `CryptoServiceMapping`                  | [x] Done        | 757aea1d17 |
+| `TlsVersionEnum`                        | [x] Done        | d969a0ddc1 |
+| `TlsPskIdentity`                        | [x] Done        | 16c2791a2b |
+| `CryptoServicePrimitive`                | [x] Done        | b609d72d59 |
+| `TlsCryptoCipherSuiteProps`             | [x] Done        | 648b40acaf |
+| `CryptoEllipticCurveProps`              | [x] Done        | d31256a6bc |
+| `CryptoSignatureScheme`                 | [x] Done        | 1eaeb5800b |
+| `CryptoCertificateAlgorithmFamilyEnum`  | [x] Done        | 4c65329125 |
+| `CryptoCertificateFormatEnum`           | [x] Done        | 7fc9ab7674 |
+| `CryptoServiceCertificate`              | [x] Done        | 757aea1d17 |
+| `TlsCryptoCipherSuite`                  | [ ] Implemented | 67315ec0a9 |
+| `TlsCryptoServiceMapping`               | [x] Done        | 67315ec0a9 |
+| `DataTransformationSet`                 | [x] Done        | 757aea1d17 |
+| `DataPrototypeTransformationProps`      | [ ] Implemented | ba255a82cc |
+| `TransformationISignalProps`            | [x] Done        | 757aea1d17 |
+| `SOMEIPMessageTypeEnum`                 | [x] Done        | b163080753 |
+| `TlvDataIdDefinition`                   | [x] Done        | 27ea0743dc |
+| `TlvDataIdDefinitionSet`                | [x] Done        | f0c9473162 |
+| `SOMEIPTransformationISignalProps`      | [ ] Implemented | 55ff2098b4 |
+| `UserDefinedTransformationISignalProps` | [x] Done        | 301182769c |
+| `SenderRecCompositeTypeMapping`         | [x] Done        | 757aea1d17 |
+| `SenderRecArrayTypeMapping`             | [x] Done        | 757aea1d17 |
+| `NmClusterCoupling`                     | [x] Done        | 9c8e10b37f |
+| `NmCluster`                             | [x] Done        | ae48471063 |
+| `FlexrayNmCluster`                      | [ ] Implemented | 9c8e10b37f |
+| `FlexrayNmEcu`                          | [ ] Implemented | 9c8e10b37f |
+| `FlexrayNmNode`                         | [ ] Implemented | 9c8e10b37f |
+| `UdpNmEcu`                              | [ ] Implemented | 9c8e10b37f |
+| `J1939NmCluster`                        | [x] Done        | 9c8e10b37f |
+| `J1939NmEcu`                            | [x] Done        | 9c8e10b37f |
+| `NmConfig`                              | [x] Done        | 757aea1d17 |
+| `IPduMapping`                           | [x] Done        | 9c8e10b37f |
+| `PduMappingDefaultValue`                | [x] Done        | 9c8e10b37f |
+| `RtePluginProps`                        | [x] Done        | ec7fa0b5df |
 
 ## Group7
 
-Status: **32/32** completed
+Status: **30/32** completed
 
-| Class Name                                    | Status   | Commit ID  |
-| --------------------------------------------- | -------- | ---------- |
-| `ComponentInCompositionInstanceRef`           | [x] Done | 02e863a567 |
-| `SdClientConfig`                              | [x] Done | 8e0c8857ad |
-| `HwAttributeDef`                              | [x] Done | 3912963bfd |
-| `HwCategory`                                  | [x] Done | b7e2199ac8 |
-| `HwAttributeValue`                            | [x] Done | 269d34d90f |
-| `HwAttributeLiteralDef`                       | [x] Done | 5d767ace9e |
-| `CryptoKeySlot`                               | [x] Done | a02f617547 |
-| `AbstractDoIpLogicAddressProps`               | [x] Done | 64d125ffae |
-| `DoIpLogicTargetAddressProps`                 | [x] Done | 64d125ffae |
-| `DoIpLogicTesterAddressProps`                 | [x] Done | 64d125ffae |
-| `DoIpTpConfig`                                | [x] Done | ac63e581b9 |
-| `FirewallRuleProps`                           | [x] Done | 89039bf2bb |
-| `IdsPlatformInstantiation`                    | [x] Done | 5d4cc1c454 |
-| `IdsmModuleInstantiation`                     | [x] Done | 5d4cc1c454 |
-| `PlatformModuleEthernetEndpointConfiguration` | [x] Done | 5d4cc1c454 |
-| `CommunicationControllerMapping`              | [x] Done | 2613747d22 |
-| `HwPortMapping`                               | [x] Done | 7d94510497 |
-| `ECUMapping`                                  | [x] Done | 34bb50d75e |
-| `VariableDataPrototypeInSystemInstanceRef`    | [x] Done | 1b3d673dac |
-| `ComponentInSystemInstanceRef`                | [x] Done | b511fb85b0 |
-| `PortPrototypeBlueprintInitValue`             | [x] Done | 57509a2e7d |
-| `PortPrototypeBlueprint`                      | [x] Done | 8782a8ffe8 |
-| `Keyword`                                     | [x] Done | 4ed5a2fe2d |
-| `KeywordSet`                                  | [x] Done | a6a1d31ccc |
-| `DiagnosticServiceInstance`                   | [x] Done | 6b514727f9 |
-| `DiagnosticServiceTable`                      | [x] Done | 9bd6fadae5 |
-| `DiagnosticCommonElement`                     | [x] Done | e0d022b1aa |
-| `DiagnosticAuthRoleProxy`                     | [x] Done | 4579b43f0d |
-| `DiagnosticSession`                           | [x] Done | 06d4e49a26 |
-| `DiagnosticSecurityLevel`                     | [x] Done | f2da1338fc |
-| `DiagnosticEnvironmentalCondition`            | [x] Done | 5bbca5f217 |
-| `DiagnosticAccessPermission`                  | [x] Done | 9cbb4e26e7 |
+| Class Name                                    | Status          | Commit ID  |
+| --------------------------------------------- | --------------- | ---------- |
+| `ComponentInCompositionInstanceRef`           | [x] Done        | 02e863a567 |
+| `SdClientConfig`                              | [x] Done        | 8e0c8857ad |
+| `HwAttributeDef`                              | [x] Done        | 3912963bfd |
+| `HwCategory`                                  | [x] Done        | b7e2199ac8 |
+| `HwAttributeValue`                            | [x] Done        | 269d34d90f |
+| `HwAttributeLiteralDef`                       | [x] Done        | 5d767ace9e |
+| `CryptoKeySlot`                               | [x] Done        | a02f617547 |
+| `AbstractDoIpLogicAddressProps`               | [x] Done        | 64d125ffae |
+| `DoIpLogicTargetAddressProps`                 | [x] Done        | 64d125ffae |
+| `DoIpLogicTesterAddressProps`                 | [x] Done        | 64d125ffae |
+| `DoIpTpConfig`                                | [x] Done        | ac63e581b9 |
+| `FirewallRuleProps`                           | [ ] Implemented | 89039bf2bb |
+| `IdsPlatformInstantiation`                    | [x] Done        | 5d4cc1c454 |
+| `IdsmModuleInstantiation`                     | [x] Done        | 5d4cc1c454 |
+| `PlatformModuleEthernetEndpointConfiguration` | [x] Done        | 5d4cc1c454 |
+| `CommunicationControllerMapping`              | [x] Done        | 2613747d22 |
+| `HwPortMapping`                               | [x] Done        | 7d94510497 |
+| `ECUMapping`                                  | [x] Done        | 34bb50d75e |
+| `VariableDataPrototypeInSystemInstanceRef`    | [x] Done        | 1b3d673dac |
+| `ComponentInSystemInstanceRef`                | [x] Done        | b511fb85b0 |
+| `PortPrototypeBlueprintInitValue`             | [x] Done        | 57509a2e7d |
+| `PortPrototypeBlueprint`                      | [x] Done        | 8782a8ffe8 |
+| `Keyword`                                     | [x] Done        | 4ed5a2fe2d |
+| `KeywordSet`                                  | [x] Done        | a6a1d31ccc |
+| `DiagnosticServiceInstance`                   | [x] Done        | 6b514727f9 |
+| `DiagnosticServiceTable`                      | [x] Done        | 9bd6fadae5 |
+| `DiagnosticCommonElement`                     | [x] Done        | e0d022b1aa |
+| `DiagnosticAuthRoleProxy`                     | [x] Done        | 4579b43f0d |
+| `DiagnosticSession`                           | [x] Done        | 06d4e49a26 |
+| `DiagnosticSecurityLevel`                     | [x] Done        | f2da1338fc |
+| `DiagnosticEnvironmentalCondition`            | [x] Done        | 5bbca5f217 |
+| `DiagnosticAccessPermission`                  | [ ] Implemented | 9cbb4e26e7 |
 
 ## Group8
 
-Status: **47/47** completed
+Status: **45/47** completed
 
-| Class Name                               | Status   | Commit ID  |
-| ---------------------------------------- | -------- | ---------- |
-| `BindingTimeEnum`                        | [x] Done | 53bf180881 |
-| `XmlSpaceEnum`                           | [x] Done | ec544e7988 |
-| `ShortNameFragment`                      | [x] Done | 519d505393 |
-| `MultidimensionalTime`                   | [x] Done | b572582c11 |
-| `LifeCyclePeriod`                        | [x] Done | b572582c11 |
-| `AttributeValueVariationPoint`           | [x] Done | d5c96fd954 |
-| `FormulaExpression`                      | [x] Done | 88ed82bed3 |
-| `SwSystemconstDependentFormula`          | [x] Done | f05e21d49e |
-| `ConditionByFormula`                     | [x] Done | 18b494eba5 |
-| `MixedContentForOverviewParagraph`       | [x] Done | 18b494eba5 |
-| `WhitespaceControlled`                   | [x] Done | a78d444afb |
-| `MixedContentForPlainText`               | [x] Done | 4a95d1d305 |
-| `MixedContentForVerbatim`                | [x] Done | 74549e6a51 |
-| `SlOverviewParagraph`                    | [x] Done | 951209dbab |
-| `MixedContentForUnitNames`               | [x] Done | 3d47eb65c8 |
-| `SingleLanguageUnitNames`                | [x] Done | d42795c169 |
-| `SwSystemconstValue`                     | [x] Done | 5333bec027 |
-| `PostBuildVariantCondition`              | [x] Done | 5333bec027 |
-| `PostBuildVariantCriterion`              | [x] Done | 5333bec027 |
-| `PostBuildVariantCriterionValue`         | [x] Done | 8af1088fd2 |
-| `OffsetTimingConstraint`                 | [x] Done | e305e80e2a |
-| `SynchronizationTimingConstraint`        | [x] Done | e305e80e2a |
-| `TimingDescriptionEventChain`            | [x] Done | ea1a75e5b9 |
-| `AutosarOperationArgumentInstance`       | [x] Done | b8cce0057f |
-| `TDEventVfb`                             | [x] Done | 18eb225f40 |
-| `BlueprintGenerator`                     | [x] Done | 246fc98452 |
-| `BlueprintMapping`                       | [x] Done | a6fa7b8c18 |
-| `LifeCycleInfo`                          | [x] Done | 5836e6eb08 |
-| `LifeCycleInfoSet`                       | [x] Done | 11bd9cd848 |
-| `VariationPoint`                         | [x] Done | d4fce975d6 |
-| `ModeInSwcBswInstanceRef`                | [x] Done | 71ca6a5415 |
-| `ModeInSwcInstanceRef`                   | [x] Done | 70dcc26975 |
-| `AbstractEnumerationValueVariationPoint` | [x] Done | 0518a7bca2 |
-| `AbstractNumericalVariationPoint`        | [x] Done | d5c96fd954 |
-| `BooleanValueVariationPoint`             | [x] Done | d5c96fd954 |
-| `FloatValueVariationPoint`               | [x] Done | d5c96fd954 |
-| `IntegerValueVariationPoint`             | [x] Done | d5c96fd954 |
-| `LimitValueVariationPoint`               | [x] Done | d5c96fd954 |
-| `NumericalValueVariationPoint`           | [x] Done | d5c96fd954 |
-| `PositiveIntegerValueVariationPoint`     | [x] Done | d5c96fd954 |
-| `TimeValueValueVariationPoint`           | [x] Done | d5c96fd954 |
-| `UnlimitedIntegerValueVariationPoint`    | [x] Done | d5c96fd954 |
-| `BlueprintFormula`                       | [x] Done | 6d8ace0288 |
-| `FMConditionByFeaturesAndAttributes`     | [x] Done | d69232bdf4 |
-| `FMConditionByFeaturesAndSwSystemconsts` | [x] Done | d69232bdf4 |
-| `FMFormulaByFeaturesAndAttributes`       | [x] Done | d69232bdf4 |
-| `FMFormulaByFeaturesAndSwSystemconsts`   | [x] Done | d69232bdf4 |
+| Class Name                               | Status          | Commit ID  |
+| ---------------------------------------- | --------------- | ---------- |
+| `BindingTimeEnum`                        | [x] Done        | 53bf180881 |
+| `XmlSpaceEnum`                           | [x] Done        | ec544e7988 |
+| `ShortNameFragment`                      | [x] Done        | 519d505393 |
+| `MultidimensionalTime`                   | [x] Done        | b572582c11 |
+| `LifeCyclePeriod`                        | [x] Done        | b572582c11 |
+| `AttributeValueVariationPoint`           | [x] Done        | d5c96fd954 |
+| `FormulaExpression`                      | [x] Done        | 88ed82bed3 |
+| `SwSystemconstDependentFormula`          | [x] Done        | f05e21d49e |
+| `ConditionByFormula`                     | [x] Done        | 18b494eba5 |
+| `MixedContentForOverviewParagraph`       | [x] Done        | 18b494eba5 |
+| `WhitespaceControlled`                   | [x] Done        | a78d444afb |
+| `MixedContentForPlainText`               | [x] Done        | 4a95d1d305 |
+| `MixedContentForVerbatim`                | [x] Done        | 74549e6a51 |
+| `SlOverviewParagraph`                    | [x] Done        | 951209dbab |
+| `MixedContentForUnitNames`               | [x] Done        | 3d47eb65c8 |
+| `SingleLanguageUnitNames`                | [x] Done        | d42795c169 |
+| `SwSystemconstValue`                     | [x] Done        | 5333bec027 |
+| `PostBuildVariantCondition`              | [x] Done        | 5333bec027 |
+| `PostBuildVariantCriterion`              | [x] Done        | 5333bec027 |
+| `PostBuildVariantCriterionValue`         | [x] Done        | 8af1088fd2 |
+| `OffsetTimingConstraint`                 | [x] Done        | e305e80e2a |
+| `SynchronizationTimingConstraint`        | [x] Done        | e305e80e2a |
+| `TimingDescriptionEventChain`            | [x] Done        | ea1a75e5b9 |
+| `AutosarOperationArgumentInstance`       | [x] Done        | b8cce0057f |
+| `TDEventVfb`                             | [x] Done        | 18eb225f40 |
+| `BlueprintGenerator`                     | [x] Done        | 246fc98452 |
+| `BlueprintMapping`                       | [x] Done        | a6fa7b8c18 |
+| `LifeCycleInfo`                          | [x] Done        | 5836e6eb08 |
+| `LifeCycleInfoSet`                       | [x] Done        | 11bd9cd848 |
+| `VariationPoint`                         | [ ] Implemented | d4fce975d6 |
+| `ModeInSwcBswInstanceRef`                | [x] Done        | 71ca6a5415 |
+| `ModeInSwcInstanceRef`                   | [x] Done        | 70dcc26975 |
+| `AbstractEnumerationValueVariationPoint` | [x] Done        | 0518a7bca2 |
+| `AbstractNumericalVariationPoint`        | [x] Done        | d5c96fd954 |
+| `BooleanValueVariationPoint`             | [x] Done        | d5c96fd954 |
+| `FloatValueVariationPoint`               | [x] Done        | d5c96fd954 |
+| `IntegerValueVariationPoint`             | [x] Done        | d5c96fd954 |
+| `LimitValueVariationPoint`               | [x] Done        | d5c96fd954 |
+| `NumericalValueVariationPoint`           | [x] Done        | d5c96fd954 |
+| `PositiveIntegerValueVariationPoint`     | [x] Done        | d5c96fd954 |
+| `TimeValueValueVariationPoint`           | [x] Done        | d5c96fd954 |
+| `UnlimitedIntegerValueVariationPoint`    | [x] Done        | d5c96fd954 |
+| `BlueprintFormula`                       | [ ] Implemented | 6d8ace0288 |
+| `FMConditionByFeaturesAndAttributes`     | [x] Done        | d69232bdf4 |
+| `FMConditionByFeaturesAndSwSystemconsts` | [x] Done        | d69232bdf4 |
+| `FMFormulaByFeaturesAndAttributes`       | [x] Done        | d69232bdf4 |
+| `FMFormulaByFeaturesAndSwSystemconsts`   | [x] Done        | d69232bdf4 |
 
 ## Group9
 
@@ -536,42 +536,42 @@ Status: **28/28** completed
 
 ## Group10
 
-Status: **32/32** completed
+Status: **31/32** completed
 
-| Class Name                         | Status   | Commit ID  |
-| ---------------------------------- | -------- | ---------- |
-| `DependencyUsageEnum`              | [x] Done | 9a8c86ae9a |
-| `ArrayImplPolicyEnum`              | [x] Done | 700b032789 |
-| `ApiPrincipleEnum`                 | [x] Done | c6d2e83f74 |
-| `ReentrancyLevelEnum`              | [x] Done | 286c7c5870 |
-| `ImplementationProps`              | [x] Done | 3166f6e5d0 |
-| `PerInstanceMemorySize`            | [x] Done | df36bbb1fa |
-| `SwcImplementation`                | [x] Done | 6eae95f556 |
-| `ImplementationDataTypeElement`    | [x] Done | 8e9b2db86b |
-| `ReceptionComSpecProps`            | [x] Done | 0ba890ba88 |
-| `CompositeNetworkRepresentation`   | [x] Done | b1e81e17d6 |
-| `ModeSwitchedAckRequest`           | [x] Done | f587d873eb |
-| `ModeSwitchReceiverComSpec`        | [x] Done | 67324d240c |
-| `ModeSwitchSenderComSpec`          | [x] Done | 3fbf07cc78 |
-| `NvProvideComSpec`                 | [x] Done | a5c437cc82 |
-| `NvRequireComSpec`                 | [x] Done | cbdf05b372 |
-| `ParameterRequireComSpec`          | [x] Done | 6cf8476adb |
-| `QueuedReceiverComSpec`            | [x] Done | bb5804989f |
-| `DataTypeMap`                      | [x] Done | 0731ff4f68 |
-| `EndToEndDescription`              | [x] Done | d3db89bb98 |
-| `ModeSwitchEventTriggeredActivity` | [x] Done | 8fa7710539 |
-| `AutosarVariableRef`               | [x] Done | d1b9384acc |
-| `RoleBasedPortAssignment`          | [x] Done | f94da3dd92 |
-| `AutosarParameterRef`              | [x] Done | b530f7e446 |
-| `NvBlockNeedsReliabilityEnum`      | [x] Done | 90b381db32 |
-| `NvBlockNeedsWritingPriorityEnum`  | [x] Done | 5a36c87687 |
-| `RamBlockStatusControlEnum`        | [x] Done | 343d2af672 |
-| `NvBlockDataMapping`               | [x] Done | cf9621f708 |
-| `BulkNvDataDescriptor`             | [x] Done | 14a0a9cc5b |
-| `RoleBasedDataAssignment`          | [x] Done | 5989355419 |
-| `InstantiationDataDefProps`        | [x] Done | e2aa88eb41 |
-| `NvBlockNeeds`                     | [x] Done | 72d998faaa |
-| `NvBlockDescriptor`                | [x] Done | e5d43e9b06 |
+| Class Name                         | Status          | Commit ID  |
+| ---------------------------------- | --------------- | ---------- |
+| `DependencyUsageEnum`              | [x] Done        | 9a8c86ae9a |
+| `ArrayImplPolicyEnum`              | [x] Done        | 700b032789 |
+| `ApiPrincipleEnum`                 | [x] Done        | c6d2e83f74 |
+| `ReentrancyLevelEnum`              | [x] Done        | 286c7c5870 |
+| `ImplementationProps`              | [x] Done        | 3166f6e5d0 |
+| `PerInstanceMemorySize`            | [x] Done        | df36bbb1fa |
+| `SwcImplementation`                | [x] Done        | 6eae95f556 |
+| `ImplementationDataTypeElement`    | [x] Done        | 8e9b2db86b |
+| `ReceptionComSpecProps`            | [x] Done        | 0ba890ba88 |
+| `CompositeNetworkRepresentation`   | [x] Done        | b1e81e17d6 |
+| `ModeSwitchedAckRequest`           | [x] Done        | f587d873eb |
+| `ModeSwitchReceiverComSpec`        | [x] Done        | 67324d240c |
+| `ModeSwitchSenderComSpec`          | [x] Done        | 3fbf07cc78 |
+| `NvProvideComSpec`                 | [x] Done        | a5c437cc82 |
+| `NvRequireComSpec`                 | [x] Done        | cbdf05b372 |
+| `ParameterRequireComSpec`          | [x] Done        | 6cf8476adb |
+| `QueuedReceiverComSpec`            | [x] Done        | bb5804989f |
+| `DataTypeMap`                      | [x] Done        | 0731ff4f68 |
+| `EndToEndDescription`              | [x] Done        | d3db89bb98 |
+| `ModeSwitchEventTriggeredActivity` | [x] Done        | 8fa7710539 |
+| `AutosarVariableRef`               | [x] Done        | d1b9384acc |
+| `RoleBasedPortAssignment`          | [x] Done        | f94da3dd92 |
+| `AutosarParameterRef`              | [x] Done        | b530f7e446 |
+| `NvBlockNeedsReliabilityEnum`      | [x] Done        | 90b381db32 |
+| `NvBlockNeedsWritingPriorityEnum`  | [x] Done        | 5a36c87687 |
+| `RamBlockStatusControlEnum`        | [x] Done        | 343d2af672 |
+| `NvBlockDataMapping`               | [x] Done        | cf9621f708 |
+| `BulkNvDataDescriptor`             | [x] Done        | 14a0a9cc5b |
+| `RoleBasedDataAssignment`          | [x] Done        | 5989355419 |
+| `InstantiationDataDefProps`        | [x] Done        | e2aa88eb41 |
+| `NvBlockNeeds`                     | [x] Done        | 72d998faaa |
+| `NvBlockDescriptor`                | [ ] Implemented | e5d43e9b06 |
 
 ## Group11
 
@@ -628,65 +628,65 @@ Status: **15/15** completed
 
 ## Group13
 
-Status: **23/23** completed
+Status: **22/23** completed
 
-| Class Name                              | Status   | Commit ID  |
-| --------------------------------------- | -------- | ---------- |
-| `BswApiOptions`                         | [x] Done | 816c64f3d0 |
-| `BswModuleCallPoint`                    | [x] Done | 879aacf8c4 |
-| `BswDirectCallPoint`                    | [x] Done | 518ebf6a09 |
-| `BswSynchronousServerCallPoint`         | [x] Done | f23ec00417 |
-| `BswInternalTriggeringPoint`            | [x] Done | f67e3865ef |
-| `BswInterruptEntity`                    | [x] Done | f19be09d07 |
-| `BswModeSwitchAckRequest`               | [x] Done | 8d9cad6b3c |
-| `BswDataReceptionPolicy`                | [x] Done | 893f5df32e |
-| `BswQueuedDataReceptionPolicy`          | [x] Done | 254de705ea |
-| `BswAsynchronousServerCallReturnsEvent` | [x] Done | f2df52d4b5 |
-| `BswDataReceivedEvent`                  | [x] Done | e316f1e6ea |
-| `BswInternalTriggerOccurredEvent`       | [x] Done | caffd21921 |
-| `BswModeManagerErrorEvent`              | [x] Done | 91083c1916 |
-| `BswModeSwitchedAckEvent`               | [x] Done | a250dbe4b5 |
-| `BswTimingEvent`                        | [x] Done | 361ab10d5e |
-| `BswEntryRelationshipEnum`              | [x] Done | ff1903b513 |
-| `BswEntryRelationship`                  | [x] Done | 1872edcae1 |
-| `BswEntryRelationshipSet`               | [x] Done | cdbfc4ebf0 |
-| `BswModuleClientServerEntry`            | [x] Done | f57417a6a2 |
-| `BswModuleDependency`                   | [x] Done | 7686874a67 |
-| `SwcBswRunnableMapping`                 | [x] Done | 4f1681d55f |
-| `SwcBswSynchronizedModeGroupPrototype`  | [x] Done | d024ea8472 |
-| `SwcBswSynchronizedTrigger`             | [x] Done | c7756e2bea |
+| Class Name                              | Status          | Commit ID  |
+| --------------------------------------- | --------------- | ---------- |
+| `BswApiOptions`                         | [x] Done        | 816c64f3d0 |
+| `BswModuleCallPoint`                    | [x] Done        | 879aacf8c4 |
+| `BswDirectCallPoint`                    | [x] Done        | 518ebf6a09 |
+| `BswSynchronousServerCallPoint`         | [x] Done        | f23ec00417 |
+| `BswInternalTriggeringPoint`            | [x] Done        | f67e3865ef |
+| `BswInterruptEntity`                    | [x] Done        | f19be09d07 |
+| `BswModeSwitchAckRequest`               | [x] Done        | 8d9cad6b3c |
+| `BswDataReceptionPolicy`                | [x] Done        | 893f5df32e |
+| `BswQueuedDataReceptionPolicy`          | [x] Done        | 254de705ea |
+| `BswAsynchronousServerCallReturnsEvent` | [x] Done        | f2df52d4b5 |
+| `BswDataReceivedEvent`                  | [x] Done        | e316f1e6ea |
+| `BswInternalTriggerOccurredEvent`       | [x] Done        | caffd21921 |
+| `BswModeManagerErrorEvent`              | [x] Done        | 91083c1916 |
+| `BswModeSwitchedAckEvent`               | [x] Done        | a250dbe4b5 |
+| `BswTimingEvent`                        | [x] Done        | 361ab10d5e |
+| `BswEntryRelationshipEnum`              | [x] Done        | ff1903b513 |
+| `BswEntryRelationship`                  | [x] Done        | 1872edcae1 |
+| `BswEntryRelationshipSet`               | [x] Done        | cdbfc4ebf0 |
+| `BswModuleClientServerEntry`            | [x] Done        | f57417a6a2 |
+| `BswModuleDependency`                   | [ ] Implemented | 7686874a67 |
+| `SwcBswRunnableMapping`                 | [x] Done        | 4f1681d55f |
+| `SwcBswSynchronizedModeGroupPrototype`  | [x] Done        | d024ea8472 |
+| `SwcBswSynchronizedTrigger`             | [x] Done        | c7756e2bea |
 
 ## Group14
 
-Status: **25/25** completed
+Status: **23/25** completed
 
-| Class Name                                 | Status   | Commit ID  |
-| ------------------------------------------ | -------- | ---------- |
-| `DiagnosticAudienceEnum`                   | [x] Done | 80d64e8f15 |
-| `DiagnosticClearDtcNotificationEnum`       | [x] Done | 2415d2157a |
-| `DiagnosticProcessingStyleEnum`            | [x] Done | d07b0d0144 |
-| `DiagnosticRoutineTypeEnum`                | [x] Done | f9dc536d57 |
-| `DiagnosticServiceRequestCallbackTypeEnum` | [x] Done | 77c7312cc8 |
-| `DiagnosticValueAccessEnum`                | [x] Done | 85e9c3f3be |
-| `DtcFormatTypeEnum`                        | [x] Done | f376d8339f |
-| `DtcKindEnum`                              | [x] Done | 8b62eec625 |
-| `ServiceDiagnosticRelevanceEnum`           | [x] Done | da3a2d3532 |
-| `DiagnosticCapabilityElement`              | [x] Done | caf7dc3419 |
-| `DiagnosticCommunicationManagerNeeds`      | [x] Done | 8c487102b9 |
-| `DiagnosticEventInfoNeeds`                 | [x] Done | 99f3db39c4 |
-| `DiagnosticRoutineNeeds`                   | [x] Done | 9f1a4310b7 |
-| `DiagnosticValueNeeds`                     | [x] Done | 475d150577 |
-| `DtcStatusChangeNotificationNeeds`         | [x] Done | 89407b6f0f |
-| `CryptoServiceNeeds`                       | [x] Done | bea3457ed5 |
-| `DiagEventDebounceCounterBased`            | [x] Done | f41b486233 |
-| `SignalServiceTranslationElementProps`     | [x] Done | 8b6384cb3f |
-| `DiagnosticServiceClass`                   | [x] Done | d19685ff4f |
-| `DiagnosticJumpToBootLoaderEnum`           | [x] Done | d901d9ee70 |
-| `DiagnosticLogicalOperatorEnum`            | [x] Done | a70421898e |
-| `DiagnosticEnvConditionFormulaPart`        | [x] Done | 66e22b5a41 |
-| `DiagnosticEnvConditionFormula`            | [x] Done | 9f4e1849ac |
-| `DiagnosticEnvCompareCondition`            | [x] Done | e2c6fe29bb |
-| `DiagnosticEnvModeElement`                 | [x] Done | 513c78a4a8 |
+| Class Name                                 | Status          | Commit ID  |
+| ------------------------------------------ | --------------- | ---------- |
+| `DiagnosticAudienceEnum`                   | [x] Done        | 80d64e8f15 |
+| `DiagnosticClearDtcNotificationEnum`       | [x] Done        | 2415d2157a |
+| `DiagnosticProcessingStyleEnum`            | [x] Done        | d07b0d0144 |
+| `DiagnosticRoutineTypeEnum`                | [x] Done        | f9dc536d57 |
+| `DiagnosticServiceRequestCallbackTypeEnum` | [x] Done        | 77c7312cc8 |
+| `DiagnosticValueAccessEnum`                | [x] Done        | 85e9c3f3be |
+| `DtcFormatTypeEnum`                        | [x] Done        | f376d8339f |
+| `DtcKindEnum`                              | [x] Done        | 8b62eec625 |
+| `ServiceDiagnosticRelevanceEnum`           | [x] Done        | da3a2d3532 |
+| `DiagnosticCapabilityElement`              | [x] Done        | caf7dc3419 |
+| `DiagnosticCommunicationManagerNeeds`      | [x] Done        | 8c487102b9 |
+| `DiagnosticEventInfoNeeds`                 | [ ] Implemented | 99f3db39c4 |
+| `DiagnosticRoutineNeeds`                   | [x] Done        | 9f1a4310b7 |
+| `DiagnosticValueNeeds`                     | [x] Done        | 475d150577 |
+| `DtcStatusChangeNotificationNeeds`         | [x] Done        | 89407b6f0f |
+| `CryptoServiceNeeds`                       | [x] Done        | bea3457ed5 |
+| `DiagEventDebounceCounterBased`            | [x] Done        | f41b486233 |
+| `SignalServiceTranslationElementProps`     | [x] Done        | 8b6384cb3f |
+| `DiagnosticServiceClass`                   | [ ] Implemented | d19685ff4f |
+| `DiagnosticJumpToBootLoaderEnum`           | [x] Done        | d901d9ee70 |
+| `DiagnosticLogicalOperatorEnum`            | [x] Done        | a70421898e |
+| `DiagnosticEnvConditionFormulaPart`        | [x] Done        | 66e22b5a41 |
+| `DiagnosticEnvConditionFormula`            | [x] Done        | 9f4e1849ac |
+| `DiagnosticEnvCompareCondition`            | [x] Done        | e2c6fe29bb |
+| `DiagnosticEnvModeElement`                 | [x] Done        | 513c78a4a8 |
 
 ## Group15
 
@@ -721,96 +721,96 @@ Status: **24/24** completed
 
 ## Group16
 
-Status: **29/29** completed
+Status: **28/29** completed
 
-| Class Name                              | Status   | Commit ID  |
-| --------------------------------------- | -------- | ---------- |
-| `RuntimeAddressConfigurationEnum`       | [x] Done | f24d8b53ba |
-| `IpAddressKeepEnum`                     | [x] Done | 161a1b8215 |
-| `Ipv6AddressSourceEnum`                 | [x] Done | a8fad12113 |
-| `Ipv4AddressSourceEnum`                 | [x] Done | 8c0771cafd |
-| `DoIpEntity`                            | [x] Done | a20bd931eb |
-| `TpPort`                                | [x] Done | 0f6b1c9bfd |
-| `InitialSdDelayConfig`                  | [x] Done | 84dc59b646 |
-| `EthernetPriorityRegeneration`          | [x] Done | a513bd3ec3 |
-| `TimeSyncServerConfiguration`           | [x] Done | 155cc2f7f9 |
-| `CouplingPortAbstractShaper`            | [x] Done | f02e111f65 |
-| `CouplingPortAsynchronousTrafficShaper` | [x] Done | 929cee7081 |
-| `CouplingPortCreditBasedShaper`         | [x] Done | 929cee7081 |
-| `MacMulticastGroup`                     | [x] Done | 9ee3f1b66a |
-| `IPSecConfig`                           | [x] Done | d75eb10bff |
-| `NetworkEndpoint`                       | [x] Done | 84587c11f6 |
-| `VlanConfig`                            | [x] Done | eb32bcdeea |
-| `Ipv4Configuration`                     | [x] Done | dcebacccb1 |
-| `GenericTp`                             | [x] Done | 627b5c3a94 |
-| `TcpTp`                                 | [x] Done | c59e3404da |
-| `UdpTp`                                 | [x] Done | 5336dd0eae |
-| `PduCollectionSemanticsEnum`            | [x] Done | 5d4adec228 |
-| `SocketConnectionIpduIdentifier`        | [x] Done | c02cad3bb9 |
-| `SocketConnectionBundle`                | [x] Done | 01f37f105c |
-| `RequestResponseDelay`                  | [x] Done | 1c556f35b4 |
-| `SdServerConfig`                        | [x] Done | f509df9d94 |
-| `TcpOptionFilterList`                   | [x] Done | fd11862858 |
-| `TcpOptionFilterSet`                    | [x] Done | 4b1494b6d2 |
-| `IPv6ExtHeaderFilterList`               | [x] Done | d8127416ac |
-| `TimeSynchronization`                   | [x] Done | f4a1df5bcb |
+| Class Name                              | Status          | Commit ID  |
+| --------------------------------------- | --------------- | ---------- |
+| `RuntimeAddressConfigurationEnum`       | [x] Done        | f24d8b53ba |
+| `IpAddressKeepEnum`                     | [x] Done        | 161a1b8215 |
+| `Ipv6AddressSourceEnum`                 | [x] Done        | a8fad12113 |
+| `Ipv4AddressSourceEnum`                 | [x] Done        | 8c0771cafd |
+| `DoIpEntity`                            | [x] Done        | a20bd931eb |
+| `TpPort`                                | [x] Done        | 0f6b1c9bfd |
+| `InitialSdDelayConfig`                  | [x] Done        | 84dc59b646 |
+| `EthernetPriorityRegeneration`          | [x] Done        | a513bd3ec3 |
+| `TimeSyncServerConfiguration`           | [x] Done        | 155cc2f7f9 |
+| `CouplingPortAbstractShaper`            | [x] Done        | f02e111f65 |
+| `CouplingPortAsynchronousTrafficShaper` | [x] Done        | 929cee7081 |
+| `CouplingPortCreditBasedShaper`         | [x] Done        | 929cee7081 |
+| `MacMulticastGroup`                     | [x] Done        | 9ee3f1b66a |
+| `IPSecConfig`                           | [x] Done        | d75eb10bff |
+| `NetworkEndpoint`                       | [x] Done        | 84587c11f6 |
+| `VlanConfig`                            | [x] Done        | eb32bcdeea |
+| `Ipv4Configuration`                     | [x] Done        | dcebacccb1 |
+| `GenericTp`                             | [x] Done        | 627b5c3a94 |
+| `TcpTp`                                 | [x] Done        | c59e3404da |
+| `UdpTp`                                 | [x] Done        | 5336dd0eae |
+| `PduCollectionSemanticsEnum`            | [x] Done        | 5d4adec228 |
+| `SocketConnectionIpduIdentifier`        | [ ] Implemented | c02cad3bb9 |
+| `SocketConnectionBundle`                | [x] Done        | 01f37f105c |
+| `RequestResponseDelay`                  | [x] Done        | 1c556f35b4 |
+| `SdServerConfig`                        | [x] Done        | f509df9d94 |
+| `TcpOptionFilterList`                   | [x] Done        | fd11862858 |
+| `TcpOptionFilterSet`                    | [x] Done        | 4b1494b6d2 |
+| `IPv6ExtHeaderFilterList`               | [x] Done        | d8127416ac |
+| `TimeSynchronization`                   | [x] Done        | f4a1df5bcb |
 
 ## Group17
 
-Status: **26/26** completed
+Status: **25/26** completed
 
-| Class Name                                 | Status   | Commit ID  |
-| ------------------------------------------ | -------- | ---------- |
-| `CanClusterBusOffRecovery`                 | [x] Done | 9c4a146ff0 |
-| `CanCommunicationConnector`                | [x] Done | 6e9794500d |
-| `CanControllerConfiguration`               | [x] Done | 5de9869ed6 |
-| `CanControllerConfigurationRequirements`   | [x] Done | cd843bee26 |
-| `CanControllerFdConfigurationRequirements` | [x] Done | a115435650 |
-| `ResumePosition`                           | [x] Done | 40c0abb9b1 |
-| `ApplicationEntry`                         | [x] Done | 8a6c27cb1c |
-| `LinScheduleTable`                         | [x] Done | 0215ceb16a |
-| `RunMode`                                  | [x] Done | 0215ceb16a |
-| `LinCommunicationConnector`                | [x] Done | da0534323b |
-| `FlexrayFrameTriggering`                   | [x] Done | 3ab64d2b03 |
-| `FlexrayAbsolutelyScheduledTiming`         | [x] Done | 3ab64d2b03 |
-| `FlexrayCommunicationConnector`            | [x] Done | 73bba1d58a |
-| `FlexrayCommunicationController`           | [x] Done | 0c1ff9a927 |
-| `FlexrayPhysicalChannel`                   | [x] Done | 7774a8ec9b |
-| `DataMapping`                              | [x] Done | dc0553786f |
-| `IndexedArrayElement`                      | [x] Done | 9eb93f743f |
-| `SenderRecRecordElementMapping`            | [x] Done | dc019f9575 |
-| `SenderRecRecordTypeMapping`               | [x] Done | abbfc40109 |
-| `SenderReceiverToSignalMapping`            | [x] Done | 44442b8b6a |
-| `SenderReceiverToSignalGroupMapping`       | [x] Done | f921dd6fb4 |
-| `DefaultValueElement`                      | [x] Done | 721cca6400 |
-| `FrameMapping`                             | [x] Done | a5f62ee06d |
-| `ISignalMapping`                           | [x] Done | ba0f1a12a8 |
-| `TargetIPduRef`                            | [x] Done | 4d2c155383 |
-| `Gateway`                                  | [x] Done | a00d99f993 |
+| Class Name                                 | Status          | Commit ID  |
+| ------------------------------------------ | --------------- | ---------- |
+| `CanClusterBusOffRecovery`                 | [x] Done        | 9c4a146ff0 |
+| `CanCommunicationConnector`                | [x] Done        | 6e9794500d |
+| `CanControllerConfiguration`               | [x] Done        | 5de9869ed6 |
+| `CanControllerConfigurationRequirements`   | [x] Done        | cd843bee26 |
+| `CanControllerFdConfigurationRequirements` | [x] Done        | a115435650 |
+| `ResumePosition`                           | [x] Done        | 40c0abb9b1 |
+| `ApplicationEntry`                         | [x] Done        | 8a6c27cb1c |
+| `LinScheduleTable`                         | [x] Done        | 0215ceb16a |
+| `RunMode`                                  | [x] Done        | 0215ceb16a |
+| `LinCommunicationConnector`                | [x] Done        | da0534323b |
+| `FlexrayFrameTriggering`                   | [x] Done        | 3ab64d2b03 |
+| `FlexrayAbsolutelyScheduledTiming`         | [x] Done        | 3ab64d2b03 |
+| `FlexrayCommunicationConnector`            | [ ] Implemented | 73bba1d58a |
+| `FlexrayCommunicationController`           | [x] Done        | 0c1ff9a927 |
+| `FlexrayPhysicalChannel`                   | [x] Done        | 7774a8ec9b |
+| `DataMapping`                              | [x] Done        | dc0553786f |
+| `IndexedArrayElement`                      | [x] Done        | 9eb93f743f |
+| `SenderRecRecordElementMapping`            | [x] Done        | dc019f9575 |
+| `SenderRecRecordTypeMapping`               | [x] Done        | abbfc40109 |
+| `SenderReceiverToSignalMapping`            | [x] Done        | 44442b8b6a |
+| `SenderReceiverToSignalGroupMapping`       | [x] Done        | f921dd6fb4 |
+| `DefaultValueElement`                      | [x] Done        | 721cca6400 |
+| `FrameMapping`                             | [x] Done        | a5f62ee06d |
+| `ISignalMapping`                           | [x] Done        | ba0f1a12a8 |
+| `TargetIPduRef`                            | [x] Done        | 4d2c155383 |
+| `Gateway`                                  | [x] Done        | a00d99f993 |
 
 ## Group18
 
-Status: **17/17** completed
+Status: **9/17** completed
 
-| Class Name                                  | Status   | Commit ID  |
-| ------------------------------------------- | -------- | ---------- |
-| `NmEcu`                                     | [x] Done | c5eafef533 |
-| `CanNmCluster`                              | [x] Done | 97b3ffb12e |
-| `UdpNmCluster`                              | [x] Done | c32d27a505 |
-| `CanNmNode`                                 | [x] Done | 3d406b5e98 |
-| `UdpNmNode`                                 | [x] Done | f933ce83ac |
-| `CanNmClusterCoupling`                      | [x] Done | 8561fbb806 |
-| `UdpNmClusterCoupling`                      | [x] Done | a1ffa0b85a |
-| `FlexrayNmClusterCoupling`                  | [x] Done | 50b09ee73b |
-| `SecOcCryptoServiceMapping`                 | [x] Done | eec98574a9 |
-| `EndToEndTransformationISignalProps`        | [x] Done | 4c91e36810 |
-| `TpAddress`                                 | [x] Done | cedb8f8498 |
-| `LinTpConnection`                           | [x] Done | fa26bba13a |
-| `EndToEndProtectionISignalIPdu`             | [x] Done | 7426eaaa52 |
-| `SwcToEcuMapping`                           | [x] Done | fc5c1e2c39 |
-| `ApplicationPartitionToEcuPartitionMapping` | [x] Done | baccb40d25 |
-| `SwcToImplMapping`                          | [x] Done | 7fbdba572b |
-| `AppOsTaskProxyToEcuTaskProxyMapping`       | [x] Done | 860f23a95c |
+| Class Name                                  | Status          | Commit ID  |
+| ------------------------------------------- | --------------- | ---------- |
+| `NmEcu`                                     | [ ] Implemented | c5eafef533 |
+| `CanNmCluster`                              | [ ] Implemented | 97b3ffb12e |
+| `UdpNmCluster`                              | [ ] Implemented | c32d27a505 |
+| `CanNmNode`                                 | [ ] Implemented | 3d406b5e98 |
+| `UdpNmNode`                                 | [x] Done        | f933ce83ac |
+| `CanNmClusterCoupling`                      | [x] Done        | 8561fbb806 |
+| `UdpNmClusterCoupling`                      | [ ] Implemented | a1ffa0b85a |
+| `FlexrayNmClusterCoupling`                  | [ ] Implemented | 50b09ee73b |
+| `SecOcCryptoServiceMapping`                 | [x] Done        | eec98574a9 |
+| `EndToEndTransformationISignalProps`        | [x] Done        | 4c91e36810 |
+| `TpAddress`                                 | [x] Done        | cedb8f8498 |
+| `LinTpConnection`                           | [ ] Implemented | fa26bba13a |
+| `EndToEndProtectionISignalIPdu`             | [x] Done        | 7426eaaa52 |
+| `SwcToEcuMapping`                           | [ ] Implemented | fc5c1e2c39 |
+| `ApplicationPartitionToEcuPartitionMapping` | [x] Done        | baccb40d25 |
+| `SwcToImplMapping`                          | [x] Done        | 7fbdba572b |
+| `AppOsTaskProxyToEcuTaskProxyMapping`       | [x] Done        | 860f23a95c |
 
 ## Group19
 
@@ -940,248 +940,248 @@ Status: **59/59** completed
 
 ## Group22
 
-Status: **74/74** completed
+Status: **69/74** completed
 
-| Class Name                             | Status   | Commit ID  |
-| -------------------------------------- | -------- | ---------- |
-| `AnyInstanceRef`                       | [x] Done | c7880fd7ac |
-| `Chapter`                              | [x] Done | bfaef7d30e |
-| `PredefinedChapter`                    | [x] Done | 0af25ab2e5 |
-| `FloatEnum`                            | [x] Done | 1649678501 |
-| `Topic1`                               | [x] Done | 948fa1096b |
-| `TopicOrMsrQuery`                      | [x] Done | 75eaee6e46 |
-| `ChapterOrMsrQuery`                    | [x] Done | 53f6d29561 |
-| `MsrQueryProps`                        | [x] Done | 7f2d943237 |
-| `MsrQueryArg`                          | [x] Done | 4566d4d4f7 |
-| `MultiLanguageOverviewParagraph`       | [x] Done | 8294e5eeab |
-| `PgwideEnum`                           | [x] Done | 1649678501 |
-| `MultiLanguagePlainText`               | [x] Done | 53af1b9a63 |
-| `LanguageSpecific`                     | [x] Done | 4566d4d4f7 |
-| `LEnum`                                | [x] Done | 4566d4d4f7 |
-| `AclPermission`                        | [x] Done | 98b8e859a6 |
-| `AclObjectSet`                         | [x] Done | dfa3b7fe4c |
-| `AclOperation`                         | [x] Done | f92ac0b7e1 |
-| `AclRole`                              | [x] Done | 8d5c387889 |
-| `AclScopeEnum`                         | [x] Done | dfa53c4352 |
-| `LifeCycleStateDefinitionGroup`        | [x] Done | 0c87fdbee4 |
-| `LifeCycleState`                       | [x] Done | 8f363946f9 |
-| `ViewMapSet`                           | [x] Done | e1545de7b3 |
-| `ViewMap`                              | [x] Done | 92ba51c0c1 |
-| `BswModuleDescription`                 | [x] Done | 813d532890 |
-| `BswModuleEntry`                       | [x] Done | f2031b304f |
-| `BswEntryKindEnum`                     | [x] Done | 037ebab46a |
-| `BswExecutionContext`                  | [x] Done | 743569b7f6 |
-| `BswCallType`                          | [x] Done | 260a149c35 |
-| `SwServiceArg`                         | [x] Done | 545a9b0622 |
-| `SwPointerTargetProps`                 | [x] Done | c746333e24 |
-| `ArgumentDirectionEnum`                | [x] Done | 8b7ab62280 |
-| `ModeDeclarationGroup`                 | [x] Done | e3d79f89ca |
-| `ModeDeclaration`                      | [x] Done | e3d79f89ca |
-| `ModeTransition`                       | [x] Done | e3d79f89ca |
-| `ModeErrorBehavior`                    | [x] Done | e3d79f89ca |
-| `ModeErrorReactionPolicyEnum`          | [x] Done | e3d79f89ca |
-| `AccessCountSet`                       | [x] Done | e3d1262da1 |
-| `AccessCount`                          | [x] Done | e3d1262da1 |
-| `AbstractAccessPoint`                  | [x] Done | e3d1262da1 |
-| `InternalBehavior`                     | [x] Done | 68e390b39e |
-| `ExecutableEntity`                     | [x] Done | 88b336bfe9 |
-| `BswModuleEntity`                      | [x] Done | 88b336bfe9 |
-| `BswCalledEntity`                      | [x] Done | bd96645681 |
-| `BswSchedulableEntity`                 | [x] Done | d2e2d7903d |
-| `BswInterruptCategory`                 | [x] Done | 87a572d24b |
-| `BswAsynchronousServerCallPoint`       | [x] Done | 80c7276bff |
-| `BswAsynchronousServerCallResultPoint` | [x] Done | e1150436c3 |
-| `BswVariableAccess`                    | [x] Done | d4d386b5c4 |
-| `ExclusiveArea`                        | [x] Done | aae3890b67 |
-| `BswExclusiveAreaPolicy`               | [x] Done | eb307c9898 |
-| `ExclusiveAreaNestingOrder`            | [x] Done | af5498712f |
-| `BswSchedulerNamePrefix`               | [x] Done | 2a4f60c8c4 |
-| `BswEvent`                             | [x] Done | af5498712f |
-| `BswScheduleEvent`                     | [x] Done | 46ce237162 |
-| `BswInterruptEvent`                    | [x] Done | acf1e772ac |
-| `BswBackgroundEvent`                   | [x] Done | 584344d2e4 |
-| `BswOsTaskExecutionEvent`              | [x] Done | 2b4b89810a |
-| `BswExternalTriggerOccurredEvent`      | [x] Done | a52b41da2c |
-| `BswModeSwitchEvent`                   | [x] Done | af5498712f |
-| `BswOperationInvokedEvent`             | [x] Done | dc465f6b33 |
-| `BswTriggerDirectImplementation`       | [x] Done | 0626aec9ca |
-| `BswModeSenderPolicy`                  | [x] Done | af6d69bbfa |
-| `BswModeReceiverPolicy`                | [x] Done | 2b15f92b16 |
-| `ParameterDataPrototype`               | [x] Done | 70ce06f500 |
-| `BswDistinguishedPartition`            | [x] Done | 80d341994f |
-| `BswImplementation`                    | [x] Done | 46ce237162 |
-| `AutosarEngineeringObject`             | [x] Done | e485a5bcb2 |
-| `AlignmentType`                        | [x] Done | 6133a30b31 |
-| `SwAddrMethod`                         | [x] Done | 70ce06f500 |
-| `MemoryAllocationKeywordPolicyType`    | [x] Done | 70ce06f500 |
-| `SectionInitializationPolicyType`      | [x] Done | 70ce06f500 |
-| `MemorySectionType`                    | [x] Done | 70ce06f500 |
-| `HeapUsage`                            | [x] Done | a55d2092d0 |
-| `WorstCaseHeapUsage`                   | [x] Done | a55d2092d0 |
+| Class Name                             | Status          | Commit ID  |
+| -------------------------------------- | --------------- | ---------- |
+| `AnyInstanceRef`                       | [x] Done        | c7880fd7ac |
+| `Chapter`                              | [x] Done        | bfaef7d30e |
+| `PredefinedChapter`                    | [x] Done        | 0af25ab2e5 |
+| `FloatEnum`                            | [x] Done        | 1649678501 |
+| `Topic1`                               | [x] Done        | 948fa1096b |
+| `TopicOrMsrQuery`                      | [x] Done        | 75eaee6e46 |
+| `ChapterOrMsrQuery`                    | [x] Done        | 53f6d29561 |
+| `MsrQueryProps`                        | [x] Done        | 7f2d943237 |
+| `MsrQueryArg`                          | [x] Done        | 4566d4d4f7 |
+| `MultiLanguageOverviewParagraph`       | [x] Done        | 8294e5eeab |
+| `PgwideEnum`                           | [x] Done        | 1649678501 |
+| `MultiLanguagePlainText`               | [x] Done        | 53af1b9a63 |
+| `LanguageSpecific`                     | [x] Done        | 4566d4d4f7 |
+| `LEnum`                                | [x] Done        | 4566d4d4f7 |
+| `AclPermission`                        | [x] Done        | 98b8e859a6 |
+| `AclObjectSet`                         | [ ] Implemented | dfa3b7fe4c |
+| `AclOperation`                         | [x] Done        | f92ac0b7e1 |
+| `AclRole`                              | [x] Done        | 8d5c387889 |
+| `AclScopeEnum`                         | [x] Done        | dfa53c4352 |
+| `LifeCycleStateDefinitionGroup`        | [x] Done        | 0c87fdbee4 |
+| `LifeCycleState`                       | [x] Done        | 8f363946f9 |
+| `ViewMapSet`                           | [x] Done        | e1545de7b3 |
+| `ViewMap`                              | [x] Done        | 92ba51c0c1 |
+| `BswModuleDescription`                 | [ ] Implemented | 813d532890 |
+| `BswModuleEntry`                       | [x] Done        | f2031b304f |
+| `BswEntryKindEnum`                     | [x] Done        | 037ebab46a |
+| `BswExecutionContext`                  | [x] Done        | 743569b7f6 |
+| `BswCallType`                          | [x] Done        | 260a149c35 |
+| `SwServiceArg`                         | [x] Done        | 545a9b0622 |
+| `SwPointerTargetProps`                 | [x] Done        | c746333e24 |
+| `ArgumentDirectionEnum`                | [x] Done        | 8b7ab62280 |
+| `ModeDeclarationGroup`                 | [x] Done        | e3d79f89ca |
+| `ModeDeclaration`                      | [x] Done        | e3d79f89ca |
+| `ModeTransition`                       | [x] Done        | e3d79f89ca |
+| `ModeErrorBehavior`                    | [x] Done        | e3d79f89ca |
+| `ModeErrorReactionPolicyEnum`          | [x] Done        | e3d79f89ca |
+| `AccessCountSet`                       | [x] Done        | e3d1262da1 |
+| `AccessCount`                          | [x] Done        | e3d1262da1 |
+| `AbstractAccessPoint`                  | [x] Done        | e3d1262da1 |
+| `InternalBehavior`                     | [x] Done        | 68e390b39e |
+| `ExecutableEntity`                     | [ ] Implemented | 88b336bfe9 |
+| `BswModuleEntity`                      | [ ] Implemented | 88b336bfe9 |
+| `BswCalledEntity`                      | [x] Done        | bd96645681 |
+| `BswSchedulableEntity`                 | [x] Done        | d2e2d7903d |
+| `BswInterruptCategory`                 | [x] Done        | 87a572d24b |
+| `BswAsynchronousServerCallPoint`       | [x] Done        | 80c7276bff |
+| `BswAsynchronousServerCallResultPoint` | [x] Done        | e1150436c3 |
+| `BswVariableAccess`                    | [x] Done        | d4d386b5c4 |
+| `ExclusiveArea`                        | [x] Done        | aae3890b67 |
+| `BswExclusiveAreaPolicy`               | [x] Done        | eb307c9898 |
+| `ExclusiveAreaNestingOrder`            | [x] Done        | af5498712f |
+| `BswSchedulerNamePrefix`               | [x] Done        | 2a4f60c8c4 |
+| `BswEvent`                             | [x] Done        | af5498712f |
+| `BswScheduleEvent`                     | [x] Done        | 46ce237162 |
+| `BswInterruptEvent`                    | [x] Done        | acf1e772ac |
+| `BswBackgroundEvent`                   | [x] Done        | 584344d2e4 |
+| `BswOsTaskExecutionEvent`              | [x] Done        | 2b4b89810a |
+| `BswExternalTriggerOccurredEvent`      | [x] Done        | a52b41da2c |
+| `BswModeSwitchEvent`                   | [x] Done        | af5498712f |
+| `BswOperationInvokedEvent`             | [x] Done        | dc465f6b33 |
+| `BswTriggerDirectImplementation`       | [x] Done        | 0626aec9ca |
+| `BswModeSenderPolicy`                  | [x] Done        | af6d69bbfa |
+| `BswModeReceiverPolicy`                | [x] Done        | 2b15f92b16 |
+| `ParameterDataPrototype`               | [x] Done        | 70ce06f500 |
+| `BswDistinguishedPartition`            | [x] Done        | 80d341994f |
+| `BswImplementation`                    | [ ] Implemented | 46ce237162 |
+| `AutosarEngineeringObject`             | [x] Done        | e485a5bcb2 |
+| `AlignmentType`                        | [x] Done        | 6133a30b31 |
+| `SwAddrMethod`                         | [x] Done        | 70ce06f500 |
+| `MemoryAllocationKeywordPolicyType`    | [x] Done        | 70ce06f500 |
+| `SectionInitializationPolicyType`      | [x] Done        | 70ce06f500 |
+| `MemorySectionType`                    | [x] Done        | 70ce06f500 |
+| `HeapUsage`                            | [x] Done        | a55d2092d0 |
+| `WorstCaseHeapUsage`                   | [x] Done        | a55d2092d0 |
 
 ## Group23
 
-Status: **75/75** completed
+Status: **70/75** completed
 
-| Class Name                                        | Status   | Commit ID  |
-| ------------------------------------------------- | -------- | ---------- |
-| `MeasuredHeapUsage`                               | [x] Done | dc01a58a50 |
-| `RoughEstimateHeapUsage`                          | [x] Done | dc01a58a50 |
-| `ExecutionTime`                                   | [x] Done | dc01a58a50 |
-| `MemorySectionLocation`                           | [x] Done | dc01a58a50 |
-| `AnalyzedExecutionTime`                           | [x] Done | dc01a58a50 |
-| `MeasuredExecutionTime`                           | [x] Done | dc01a58a50 |
-| `SimulatedExecutionTime`                          | [x] Done | dc01a58a50 |
-| `RoughEstimateOfExecutionTime`                    | [x] Done | dc01a58a50 |
-| `McSupportData`                                   | [x] Done | 4e4c0b8ca6 |
-| `AliasNameSet`                                    | [x] Done | fdcd87110f |
-| `AliasNameAssignment`                             | [x] Done | fdcd87110f |
-| `McDataInstance`                                  | [x] Done | 4e4c0b8ca6 |
-| `McSwEmulationMethodSupport`                      | [x] Done | 4e4c0b8ca6 |
-| `McParameterElementGroup`                         | [x] Done | 4e4c0b8ca6 |
-| `ImplementationElementInParameterInstanceRef`     | [x] Done | 4e4c0b8ca6 |
-| `McFunction`                                      | [x] Done | e3b602904a |
-| `McFunctionDataRefSet`                            | [x] Done | e3b602904a |
-| `McGroup`                                         | [x] Done | fe2e714841 |
-| `McGroupDataRefSet`                               | [x] Done | fe2e714841 |
-| `McDataAccessDetails`                             | [x] Done | 12970d1222 |
-| `RptSupportData`                                  | [x] Done | 4e4c0b8ca6 |
-| `RptSwPrototypingAccess`                          | [x] Done | 4e4c0b8ca6 |
-| `RptComponent`                                    | [x] Done | 4e4c0b8ca6 |
-| `RptExecutableEntity`                             | [x] Done | 4e4c0b8ca6 |
-| `RptExecutableEntityEvent`                        | [x] Done | 4e4c0b8ca6 |
-| `RptImplPolicy`                                   | [x] Done | 4e4c0b8ca6 |
-| `RptEnablerImplTypeEnum`                          | [x] Done | 4e4c0b8ca6 |
-| `RptPreparationEnum`                              | [x] Done | 4e4c0b8ca6 |
-| `RptExecutableEntityProperties`                   | [x] Done | 4e4c0b8ca6 |
-| `RptExecutionControlEnum`                         | [x] Done | 4e4c0b8ca6 |
-| `RptServicePointEnum`                             | [x] Done | 4e4c0b8ca6 |
-| `RptExecutionContext`                             | [x] Done | 4e4c0b8ca6 |
-| `RptAccessEnum`                                   | [x] Done | 4e4c0b8ca6 |
-| `RptServicePoint`                                 | [x] Done | 4e4c0b8ca6 |
-| `ServiceDependency`                               | [x] Done | 3f39ed1e47 |
-| `BswServiceDependency`                            | [x] Done | 16ed72ebe2 |
-| `RoleBasedBswModuleEntryAssignment`               | [x] Done | 16ed72ebe2 |
-| `RoleBasedDataTypeAssignment`                     | [x] Done | 98ada7cb9e |
-| `MaxCommModeEnum`                                 | [x] Done | 97bc6fa076 |
-| `SupervisedEntityNeeds`                           | [x] Done | 97bc6fa076 |
-| `ComMgrUserNeeds`                                 | [x] Done | 97bc6fa076 |
-| `DoIpServiceNeeds`                                | [x] Done | ed19e28c58 |
-| `DiagnosticIoControlNeeds`                        | [x] Done | 21bb1840e1 |
-| `DiagnosticEventNeeds`                            | [x] Done | 30ed84fd9e |
-| `DiagEventDebounceTimeBased`                      | [x] Done | eb9e198676 |
-| `ErrorTracerNeeds`                                | [x] Done | 8d3c14f9ce |
-| `TracedFailure`                                   | [x] Done | 8d3c14f9ce |
-| `DevelopmentError`                                | [x] Done | 8d3c14f9ce |
-| `RuntimeError`                                    | [x] Done | 8d3c14f9ce |
-| `DiagnosticDataIdentifier`                        | [x] Done | c2b240c786 |
-| `DiagnosticDynamicDataIdentifier`                 | [x] Done | 0c273e83f6 |
-| `DiagnosticAbstractDataIdentifier`                | [x] Done | 41b6041330 |
-| `DiagnosticParameter`                             | [x] Done | d3d99786e6 |
-| `DiagnosticParameterElement`                      | [x] Done | ce1d504e34 |
-| `DiagnosticParameterIdent`                        | [x] Done | 097301c776 |
-| `DiagnosticAbstractParameter`                     | [x] Done | 59a05fadb1 |
-| `DiagnosticDataElement`                           | [x] Done | 38af8d9723 |
-| `DiagnosticContributionSet`                       | [x] Done | 2d069e6182 |
-| `DiagnosticProtocol`                              | [x] Done | 0794b07002 |
-| `TpConnectionIdent`                               | [x] Done | 99f16acc57 |
-| `DiagnosticCommonProps`                           | [x] Done | bf46388bdf |
-| `DiagnosticOccurrenceCounterProcessingEnum`       | [x] Done | fd440f5c79 |
-| `DiagnosticTypeOfDtcSupportedEnum`                | [x] Done | 4b7d1d2779 |
-| `DiagnosticEventCombinationBehaviorEnum`          | [x] Done | 6551f74f21 |
-| `DiagnosticEventCombinationReportingBehaviorEnum` | [x] Done | 6fc691b221 |
-| `DiagnosticCustomServiceInstance`                 | [x] Done | eaaa35969b |
-| `DiagnosticCustomServiceClass`                    | [x] Done | 9ec705dd3d |
-| `DiagnosticAuthRole`                              | [x] Done | 4bbe50304e |
-| `DiagnosticCompareTypeEnum`                       | [x] Done | 6c2bc4a2ee |
-| `DiagnosticEnvDataCondition`                      | [x] Done | 27088a4207 |
-| `DiagnosticEnvDataElementCondition`               | [x] Done | 7530d95780 |
-| `DiagnosticEnvModeCondition`                      | [x] Done | 8c3d4efc43 |
-| `DiagnosticEnvSwcModeElement`                     | [x] Done | d778812102 |
-| `DiagnosticEnvBswModeElement`                     | [x] Done | d3bf11c125 |
-| `DiagnosticSessionControl`                        | [x] Done | 44743c978a |
+| Class Name                                        | Status          | Commit ID  |
+| ------------------------------------------------- | --------------- | ---------- |
+| `MeasuredHeapUsage`                               | [x] Done        | dc01a58a50 |
+| `RoughEstimateHeapUsage`                          | [x] Done        | dc01a58a50 |
+| `ExecutionTime`                                   | [x] Done        | dc01a58a50 |
+| `MemorySectionLocation`                           | [x] Done        | dc01a58a50 |
+| `AnalyzedExecutionTime`                           | [x] Done        | dc01a58a50 |
+| `MeasuredExecutionTime`                           | [x] Done        | dc01a58a50 |
+| `SimulatedExecutionTime`                          | [x] Done        | dc01a58a50 |
+| `RoughEstimateOfExecutionTime`                    | [x] Done        | dc01a58a50 |
+| `McSupportData`                                   | [x] Done        | 4e4c0b8ca6 |
+| `AliasNameSet`                                    | [x] Done        | fdcd87110f |
+| `AliasNameAssignment`                             | [x] Done        | fdcd87110f |
+| `McDataInstance`                                  | [x] Done        | 4e4c0b8ca6 |
+| `McSwEmulationMethodSupport`                      | [x] Done        | 4e4c0b8ca6 |
+| `McParameterElementGroup`                         | [x] Done        | 4e4c0b8ca6 |
+| `ImplementationElementInParameterInstanceRef`     | [x] Done        | 4e4c0b8ca6 |
+| `McFunction`                                      | [ ] Implemented | e3b602904a |
+| `McFunctionDataRefSet`                            | [x] Done        | e3b602904a |
+| `McGroup`                                         | [x] Done        | fe2e714841 |
+| `McGroupDataRefSet`                               | [x] Done        | fe2e714841 |
+| `McDataAccessDetails`                             | [x] Done        | 12970d1222 |
+| `RptSupportData`                                  | [x] Done        | 4e4c0b8ca6 |
+| `RptSwPrototypingAccess`                          | [x] Done        | 4e4c0b8ca6 |
+| `RptComponent`                                    | [x] Done        | 4e4c0b8ca6 |
+| `RptExecutableEntity`                             | [x] Done        | 4e4c0b8ca6 |
+| `RptExecutableEntityEvent`                        | [x] Done        | 4e4c0b8ca6 |
+| `RptImplPolicy`                                   | [x] Done        | 4e4c0b8ca6 |
+| `RptEnablerImplTypeEnum`                          | [x] Done        | 4e4c0b8ca6 |
+| `RptPreparationEnum`                              | [x] Done        | 4e4c0b8ca6 |
+| `RptExecutableEntityProperties`                   | [x] Done        | 4e4c0b8ca6 |
+| `RptExecutionControlEnum`                         | [x] Done        | 4e4c0b8ca6 |
+| `RptServicePointEnum`                             | [x] Done        | 4e4c0b8ca6 |
+| `RptExecutionContext`                             | [x] Done        | 4e4c0b8ca6 |
+| `RptAccessEnum`                                   | [x] Done        | 4e4c0b8ca6 |
+| `RptServicePoint`                                 | [x] Done        | 4e4c0b8ca6 |
+| `ServiceDependency`                               | [x] Done        | 3f39ed1e47 |
+| `BswServiceDependency`                            | [x] Done        | 16ed72ebe2 |
+| `RoleBasedBswModuleEntryAssignment`               | [x] Done        | 16ed72ebe2 |
+| `RoleBasedDataTypeAssignment`                     | [x] Done        | 98ada7cb9e |
+| `MaxCommModeEnum`                                 | [x] Done        | 97bc6fa076 |
+| `SupervisedEntityNeeds`                           | [x] Done        | 97bc6fa076 |
+| `ComMgrUserNeeds`                                 | [x] Done        | 97bc6fa076 |
+| `DoIpServiceNeeds`                                | [x] Done        | ed19e28c58 |
+| `DiagnosticIoControlNeeds`                        | [ ] Implemented | 21bb1840e1 |
+| `DiagnosticEventNeeds`                            | [ ] Implemented | 30ed84fd9e |
+| `DiagEventDebounceTimeBased`                      | [x] Done        | eb9e198676 |
+| `ErrorTracerNeeds`                                | [x] Done        | 8d3c14f9ce |
+| `TracedFailure`                                   | [x] Done        | 8d3c14f9ce |
+| `DevelopmentError`                                | [x] Done        | 8d3c14f9ce |
+| `RuntimeError`                                    | [x] Done        | 8d3c14f9ce |
+| `DiagnosticDataIdentifier`                        | [x] Done        | c2b240c786 |
+| `DiagnosticDynamicDataIdentifier`                 | [x] Done        | 0c273e83f6 |
+| `DiagnosticAbstractDataIdentifier`                | [x] Done        | 41b6041330 |
+| `DiagnosticParameter`                             | [x] Done        | d3d99786e6 |
+| `DiagnosticParameterElement`                      | [x] Done        | ce1d504e34 |
+| `DiagnosticParameterIdent`                        | [x] Done        | 097301c776 |
+| `DiagnosticAbstractParameter`                     | [x] Done        | 59a05fadb1 |
+| `DiagnosticDataElement`                           | [x] Done        | 38af8d9723 |
+| `DiagnosticContributionSet`                       | [ ] Implemented | 2d069e6182 |
+| `DiagnosticProtocol`                              | [x] Done        | 0794b07002 |
+| `TpConnectionIdent`                               | [x] Done        | 99f16acc57 |
+| `DiagnosticCommonProps`                           | [ ] Implemented | bf46388bdf |
+| `DiagnosticOccurrenceCounterProcessingEnum`       | [x] Done        | fd440f5c79 |
+| `DiagnosticTypeOfDtcSupportedEnum`                | [x] Done        | 4b7d1d2779 |
+| `DiagnosticEventCombinationBehaviorEnum`          | [x] Done        | 6551f74f21 |
+| `DiagnosticEventCombinationReportingBehaviorEnum` | [x] Done        | 6fc691b221 |
+| `DiagnosticCustomServiceInstance`                 | [x] Done        | eaaa35969b |
+| `DiagnosticCustomServiceClass`                    | [x] Done        | 9ec705dd3d |
+| `DiagnosticAuthRole`                              | [x] Done        | 4bbe50304e |
+| `DiagnosticCompareTypeEnum`                       | [x] Done        | 6c2bc4a2ee |
+| `DiagnosticEnvDataCondition`                      | [x] Done        | 27088a4207 |
+| `DiagnosticEnvDataElementCondition`               | [x] Done        | 7530d95780 |
+| `DiagnosticEnvModeCondition`                      | [x] Done        | 8c3d4efc43 |
+| `DiagnosticEnvSwcModeElement`                     | [x] Done        | d778812102 |
+| `DiagnosticEnvBswModeElement`                     | [x] Done        | d3bf11c125 |
+| `DiagnosticSessionControl`                        | [x] Done        | 44743c978a |
 
 ## Group24
 
-Status: **1/75** completed
+Status: **0/75** completed
 
-| Class Name                                                 | Status       | Commit ID  |
-| ---------------------------------------------------------- | ------------ | ---------- |
-| `DiagnosticSessionControlClass`                            | [ ] Pending* | 8145a0178a |
-| `DiagnosticSecurityAccess`                                 | [ ] Pending* | 4b106b2461 |
-| `DiagnosticSecurityAccessClass`                            | [ ] Pending* | 17ef969f39 |
-| `DiagnosticAuthentication`                                 | [ ] Pending* | 13ac1a6b3d |
-| `DiagnosticAuthenticationClass`                            | [ ] Pending* | 50e51bce63 |
-| `DiagnosticAuthenticationConfiguration`                    | [ ] Pending* | 3d83a383d7 |
-| `DiagnosticVerifyCertificateBidirectional`                 | [ ] Pending* | 5f62e6dbb3 |
-| `DiagnosticVerifyCertificateUnidirectional`                | [ ] Pending* | 682e50a2dd |
-| `DiagnosticDeAuthentication`                               | [ ] Pending* | 66e8ab9738 |
-| `DiagnosticProofOfOwnership`                               | [ ] Pending* | 3ef2fb8c98 |
-| `DiagnosticAuthTransmitCertificate`                        | [ ] Pending* | 94a9c9715c |
-| `DiagnosticAuthTransmitCertificateEvaluation`              | [ ] Pending* | 4a21071b3d |
-| `DiagnosticEcuReset`                                       | [ ] Pending* | 4a568086da |
-| `DiagnosticEcuResetClass`                                  | [ ] Pending* | 092a0c7cf2 |
-| `DiagnosticResponseToEcuResetEnum`                         | [ ] Pending* | 4c37389432 |
-| `CommunicationCluster`                                     | [x] Done     | bc4f9eded5 |
-| `DiagnosticComControl`                                     | [ ] Pending* | ed6ddee3af |
-| `DiagnosticComControlSpecificChannel`                      | [ ] Pending* | c4bee1d353 |
-| `DiagnosticComControlClass`                                | [ ] Pending* | cd8cd8c462 |
-| `DiagnosticComControlSubNodeChannel`                       | [ ] Pending* | f0a80d0b50 |
-| `DiagnosticControlDTCSetting`                              | [ ] Pending* | a4ebfc734f |
-| `DiagnosticControlDTCSettingClass`                         | [ ] Pending* | 88c545f303 |
-| `DiagnosticReadDataByIdentifier`                           | [ ] Pending* | e21b844ed0 |
-| `DiagnosticWriteDataByIdentifier`                          | [ ] Pending* | 699b751820 |
-| `DiagnosticWriteDataByIdentifierClass`                     | [ ] Pending* | 6f777e6bd6 |
-| `DiagnosticDataByIdentifier`                               | [ ] Pending* | 06afa0fffc |
-| `DiagnosticReadDataByIdentifierClass`                      | [ ] Pending* | 01e18bd76d |
-| `DiagnosticReadScalingDataByIdentifier`                    | [ ] Pending* | d8d4379d16 |
-| `DiagnosticReadScalingDataByIdentifierClass`               | [ ] Pending* | 6c6eadab3d |
-| `DiagnosticIOControl`                                      | [ ] Pending* | 3e204165ec |
-| `DiagnosticIoControlClass`                                 | [ ] Pending* | a6a5ff87e4 |
-| `DiagnosticControlEnableMaskBit`                           | [ ] Pending* | e7a05b899d |
-| `DiagnosticRoutineSubfunction`                             | [ ] Pending* | 1b16d614ce |
-| `DiagnosticRoutine`                                        | [ ] Pending* | 5f356c335d |
-| `DiagnosticStartRoutine`                                   | [ ] Pending* | 30d5576f71 |
-| `DiagnosticStopRoutine`                                    | [ ] Pending* | 35e0590e6f |
-| `DiagnosticRequestRoutineResults`                          | [ ] Pending* | c5c5cddd74 |
-| `DiagnosticRoutineControl`                                 | [ ] Pending* | b7485f7941 |
-| `DiagnosticRoutineControlClass`                            | [ ] Pending* | 4605fa8439 |
-| `DiagnosticDynamicallyDefineDataIdentifier`                | [ ] Pending* | 4988b642d4 |
-| `DiagnosticDynamicallyDefineDataIdentifierClass`           | [ ] Pending* | 32e309baac |
-| `DiagnosticHandleDDDIConfigurationEnum`                    | [ ] Pending* | 3cde2dacdd |
-| `DiagnosticDynamicallyDefineDataIdentifierSubfunctionEnum` | [ ] Pending* | aa69f0bd9f |
-| `DiagnosticReadDataByPeriodicID`                           | [ ] Pending* | 825e744a07 |
-| `DiagnosticReadDataByPeriodicIDClass`                      | [ ] Pending* | d9cdc58eb4 |
-| `DiagnosticPeriodicRate`                                   | [ ] Pending* | c3a080fdc4 |
-| `DiagnosticPeriodicRateCategoryEnum`                       | [ ] Pending* | 051ec169f1 |
-| `DiagnosticResponseOnEvent`                                | [ ] Pending* | cd643b2b96 |
-| `DiagnosticResponseOnEventClass`                           | [ ] Pending* | e39a10b0d8 |
-| `DiagnosticEventWindow`                                    | [ ] Pending* | e449ef97af |
-| `DiagnosticEventWindowTimeEnum`                            | [ ] Pending* | 2de5f4a019 |
-| `DiagnosticResponseOnEventActionEnum`                      | [ ] Pending* | 96ca415327 |
-| `DiagnosticReadDTCInformation`                             | [ ] Pending* | 9ac51b650d |
-| `DiagnosticReadDTCInformationClass`                        | [ ] Pending* | 4b113a2dec |
-| `DiagnosticClearDiagnosticInformation`                     | [ ] Pending* | 3165f87844 |
-| `DiagnosticClearDiagnosticInformationClass`                | [ ] Pending* | b797bc6514 |
-| `DiagnosticMemoryByAddress`                                | [ ] Pending* | 97eb7a99d9 |
-| `DiagnosticMemoryAddressableRangeAccess`                   | [ ] Pending* | e6d1099722 |
-| `DiagnosticMemoryIdentifier`                               | [ ] Pending* | 39631ea784 |
-| `DiagnosticWriteMemoryByAddress`                           | [ ] Pending* | 3400bec9c3 |
-| `DiagnosticWriteMemoryByAddressClass`                      | [ ] Pending* | 223a5cbba7 |
-| `DiagnosticReadMemoryByAddress`                            | [ ] Pending* | e0b6796763 |
-| `DiagnosticReadMemoryByAddressClass`                       | [ ] Pending* | 314e86ace0 |
-| `DiagnosticTransferExit`                                   | [ ] Pending* | 1461a0d679 |
-| `DiagnosticTransferExitClass`                              | [ ] Pending* | 4c14a1b1d3 |
-| `DiagnosticDataTransfer`                                   | [ ] Pending* | 8d1719c7a9 |
-| `DiagnosticDataTransferClass`                              | [ ] Pending* | 8d1719c7a9 |
-| `DiagnosticRequestDownload`                                | [ ] Pending* | b24aedab49 |
-| `DiagnosticRequestDownloadClass`                           | [ ] Pending* | 16a6c77acf |
-| `DiagnosticRequestUpload`                                  | [ ] Pending* | 4c29de936a |
-| `DiagnosticRequestUploadClass`                             | [ ] Pending* | a5bf545f08 |
-| `DiagnosticRequestFileTransfer`                            | [ ] Pending* | d34685d2ab |
-| `DiagnosticRequestFileTransferClass`                       | [ ] Pending* | 46f42c1284 |
-| `DiagnosticParameterIdentifier`                            | [ ] Pending* | 69777441f4 |
-| `DiagnosticParameterSupportInfo`                           | [ ] Pending* | 86cc1e2205 |
+| Class Name                                                 | Status          | Commit ID  |
+| ---------------------------------------------------------- | --------------- | ---------- |
+| `DiagnosticSessionControlClass`                            | [ ] Pending*    | 8145a0178a |
+| `DiagnosticSecurityAccess`                                 | [ ] Pending*    | 4b106b2461 |
+| `DiagnosticSecurityAccessClass`                            | [ ] Pending*    | 17ef969f39 |
+| `DiagnosticAuthentication`                                 | [ ] Pending*    | 13ac1a6b3d |
+| `DiagnosticAuthenticationClass`                            | [ ] Pending*    | 50e51bce63 |
+| `DiagnosticAuthenticationConfiguration`                    | [ ] Pending*    | 3d83a383d7 |
+| `DiagnosticVerifyCertificateBidirectional`                 | [ ] Pending*    | 5f62e6dbb3 |
+| `DiagnosticVerifyCertificateUnidirectional`                | [ ] Pending*    | 682e50a2dd |
+| `DiagnosticDeAuthentication`                               | [ ] Pending*    | 66e8ab9738 |
+| `DiagnosticProofOfOwnership`                               | [ ] Pending*    | 3ef2fb8c98 |
+| `DiagnosticAuthTransmitCertificate`                        | [ ] Pending*    | 94a9c9715c |
+| `DiagnosticAuthTransmitCertificateEvaluation`              | [ ] Pending*    | 4a21071b3d |
+| `DiagnosticEcuReset`                                       | [ ] Pending*    | 4a568086da |
+| `DiagnosticEcuResetClass`                                  | [ ] Pending*    | 092a0c7cf2 |
+| `DiagnosticResponseToEcuResetEnum`                         | [ ] Pending*    | 4c37389432 |
+| `CommunicationCluster`                                     | [ ] Implemented | bc4f9eded5 |
+| `DiagnosticComControl`                                     | [ ] Pending*    | ed6ddee3af |
+| `DiagnosticComControlSpecificChannel`                      | [ ] Pending*    | c4bee1d353 |
+| `DiagnosticComControlClass`                                | [ ] Pending*    | cd8cd8c462 |
+| `DiagnosticComControlSubNodeChannel`                       | [ ] Pending*    | f0a80d0b50 |
+| `DiagnosticControlDTCSetting`                              | [ ] Pending*    | a4ebfc734f |
+| `DiagnosticControlDTCSettingClass`                         | [ ] Pending*    | 88c545f303 |
+| `DiagnosticReadDataByIdentifier`                           | [ ] Pending*    | e21b844ed0 |
+| `DiagnosticWriteDataByIdentifier`                          | [ ] Pending*    | 699b751820 |
+| `DiagnosticWriteDataByIdentifierClass`                     | [ ] Pending*    | 6f777e6bd6 |
+| `DiagnosticDataByIdentifier`                               | [ ] Pending*    | 06afa0fffc |
+| `DiagnosticReadDataByIdentifierClass`                      | [ ] Pending*    | 01e18bd76d |
+| `DiagnosticReadScalingDataByIdentifier`                    | [ ] Pending*    | d8d4379d16 |
+| `DiagnosticReadScalingDataByIdentifierClass`               | [ ] Pending*    | 6c6eadab3d |
+| `DiagnosticIOControl`                                      | [ ] Pending*    | 3e204165ec |
+| `DiagnosticIoControlClass`                                 | [ ] Pending*    | a6a5ff87e4 |
+| `DiagnosticControlEnableMaskBit`                           | [ ] Pending*    | e7a05b899d |
+| `DiagnosticRoutineSubfunction`                             | [ ] Pending*    | 1b16d614ce |
+| `DiagnosticRoutine`                                        | [ ] Pending*    | 5f356c335d |
+| `DiagnosticStartRoutine`                                   | [ ] Pending*    | 30d5576f71 |
+| `DiagnosticStopRoutine`                                    | [ ] Pending*    | 35e0590e6f |
+| `DiagnosticRequestRoutineResults`                          | [ ] Pending*    | c5c5cddd74 |
+| `DiagnosticRoutineControl`                                 | [ ] Pending*    | b7485f7941 |
+| `DiagnosticRoutineControlClass`                            | [ ] Pending*    | 4605fa8439 |
+| `DiagnosticDynamicallyDefineDataIdentifier`                | [ ] Pending*    | 4988b642d4 |
+| `DiagnosticDynamicallyDefineDataIdentifierClass`           | [ ] Pending*    | 32e309baac |
+| `DiagnosticHandleDDDIConfigurationEnum`                    | [ ] Pending*    | 3cde2dacdd |
+| `DiagnosticDynamicallyDefineDataIdentifierSubfunctionEnum` | [ ] Pending*    | aa69f0bd9f |
+| `DiagnosticReadDataByPeriodicID`                           | [ ] Pending*    | 825e744a07 |
+| `DiagnosticReadDataByPeriodicIDClass`                      | [ ] Pending*    | d9cdc58eb4 |
+| `DiagnosticPeriodicRate`                                   | [ ] Pending*    | c3a080fdc4 |
+| `DiagnosticPeriodicRateCategoryEnum`                       | [ ] Pending*    | 051ec169f1 |
+| `DiagnosticResponseOnEvent`                                | [ ] Pending*    | cd643b2b96 |
+| `DiagnosticResponseOnEventClass`                           | [ ] Pending*    | e39a10b0d8 |
+| `DiagnosticEventWindow`                                    | [ ] Pending*    | e449ef97af |
+| `DiagnosticEventWindowTimeEnum`                            | [ ] Pending*    | 2de5f4a019 |
+| `DiagnosticResponseOnEventActionEnum`                      | [ ] Pending*    | 96ca415327 |
+| `DiagnosticReadDTCInformation`                             | [ ] Pending*    | 9ac51b650d |
+| `DiagnosticReadDTCInformationClass`                        | [ ] Pending*    | 4b113a2dec |
+| `DiagnosticClearDiagnosticInformation`                     | [ ] Pending*    | 3165f87844 |
+| `DiagnosticClearDiagnosticInformationClass`                | [ ] Pending*    | b797bc6514 |
+| `DiagnosticMemoryByAddress`                                | [ ] Pending*    | 97eb7a99d9 |
+| `DiagnosticMemoryAddressableRangeAccess`                   | [ ] Pending*    | e6d1099722 |
+| `DiagnosticMemoryIdentifier`                               | [ ] Pending*    | 39631ea784 |
+| `DiagnosticWriteMemoryByAddress`                           | [ ] Pending*    | 3400bec9c3 |
+| `DiagnosticWriteMemoryByAddressClass`                      | [ ] Pending*    | 223a5cbba7 |
+| `DiagnosticReadMemoryByAddress`                            | [ ] Pending*    | e0b6796763 |
+| `DiagnosticReadMemoryByAddressClass`                       | [ ] Pending*    | 314e86ace0 |
+| `DiagnosticTransferExit`                                   | [ ] Pending*    | 1461a0d679 |
+| `DiagnosticTransferExitClass`                              | [ ] Pending*    | 4c14a1b1d3 |
+| `DiagnosticDataTransfer`                                   | [ ] Pending*    | 8d1719c7a9 |
+| `DiagnosticDataTransferClass`                              | [ ] Pending*    | 8d1719c7a9 |
+| `DiagnosticRequestDownload`                                | [ ] Pending*    | b24aedab49 |
+| `DiagnosticRequestDownloadClass`                           | [ ] Pending*    | 16a6c77acf |
+| `DiagnosticRequestUpload`                                  | [ ] Pending*    | 4c29de936a |
+| `DiagnosticRequestUploadClass`                             | [ ] Pending*    | a5bf545f08 |
+| `DiagnosticRequestFileTransfer`                            | [ ] Pending*    | d34685d2ab |
+| `DiagnosticRequestFileTransferClass`                       | [ ] Pending*    | 46f42c1284 |
+| `DiagnosticParameterIdentifier`                            | [ ] Pending*    | 69777441f4 |
+| `DiagnosticParameterSupportInfo`                           | [ ] Pending*    | 86cc1e2205 |
 
 ## Group25
 
@@ -1267,14 +1267,14 @@ Status: **1/75** completed
 
 ## Group26
 
-Status: **1/75** completed
+Status: **11/75** completed
 
 | Class Name                                      | Status       | Commit ID  |
 | ----------------------------------------------- | ------------ | ---------- |
-| `DiagnosticInhibitionMaskEnum`                  | [ ] Pending* | N/A        |
-| `DiagnosticFimEventGroup`                       | [ ] Pending* | N/A        |
-| `DiagnosticJ1939Spn`                            | [ ] Pending* | ad6e53e6fe |
-| `DiagnosticJ1939FreezeFrame`                    | [ ] Pending* | 0314338bf5 |
+| `DiagnosticInhibitionMaskEnum`                  | [x] Done     | a626eec5da |
+| `DiagnosticFimEventGroup`                       | [x] Done     | 6b99b8560e |
+| `DiagnosticJ1939Spn`                            | [x] Done     | 7ae5a4c0f1 |
+| `DiagnosticJ1939FreezeFrame`                    | [x] Done     | 8a3e70dbb0 |
 | `DiagnosticJ1939ExpandedFreezeFrame`            | [ ] Pending* | 0314338bf5 |
 | `DiagnosticTroubleCodeJ1939DtcKindEnum`         | [ ] Pending* | e51e632f04 |
 | `DiagnosticTroubleCodeJ1939`                    | [ ] Pending* | e51e632f04 |
@@ -1315,12 +1315,12 @@ Status: **1/75** completed
 | `CpSwClusterResourceToDiagDataElemMapping`      | [ ] Pending* | 9c0046237b |
 | `CpSwClusterToDiagRoutineSubfunctionMapping`    | [ ] Pending* | 9c0046237b |
 | `CpSwClusterResourceToDiagFunctionIdMapping`    | [ ] Pending* | 9c0046237b |
-| `EcucDefinitionCollection`                      | [ ] Pending* | 4c76344b21 |
-| `EcucModuleDef`                                 | [ ] Pending* | 3dd8367d26 |
-| `EcucContainerDef`                              | [ ] Pending* | d497b88ae7 |
-| `EcucParamConfContainerDef`                     | [ ] Pending* | 571d1bb8d7 |
-| `EcucChoiceContainerDef`                        | [ ] Pending* | 416e583ff2 |
-| `EcucDefinitionElement`                         | [ ] Pending* | ac47ae89f3 |
+| `EcucDefinitionCollection`                      | [x] Done     | cd577e1361 |
+| `EcucModuleDef`                                 | [x] Done     | 738f8349b9 |
+| `EcucContainerDef`                              | [x] Done     | 581f062be1 |
+| `EcucParamConfContainerDef`                     | [x] Done     | 6dc8854301 |
+| `EcucChoiceContainerDef`                        | [x] Done     | cab73ea931 |
+| `EcucDefinitionElement`                         | [x] Done     | 2c5a076a86 |
 | `EcucCommonAttributes`                          | [ ] Pending* | b5ba9d4e2f |
 | `EcucAbstractConfigurationClass`                | [ ] Pending* | 6549a18aee |
 | `EcucValueConfigurationClass`                   | [ ] Pending* | 6549a18aee |
@@ -1349,85 +1349,85 @@ Status: **1/75** completed
 
 ## Group27
 
-Status: **3/75** completed
+Status: **2/75** completed
 
-| Class Name                                  | Status       | Commit ID  |
-| ------------------------------------------- | ------------ | ---------- |
-| `EcucConditionSpecification`                | [ ] Pending* | 901e5bb4c3 |
-| `EcucValidationCondition`                   | [ ] Pending* | 401e19fd2d |
-| `EcucIndexableValue`                        | [ ] Pending* | 7fa66d34f9 |
-| `EcucModuleConfigurationValues`             | [ ] Pending* | 963ae8fcfc |
-| `EcucContainerValue`                        | [ ] Pending* | 319fcf7080 |
-| `EcucParameterValue`                        | [ ] Pending* | de8db969b1 |
-| `EcucTextualParamValue`                     | [ ] Pending* | b4a24a5d87 |
-| `EcucNumericalParamValue`                   | [ ] Pending* | c2eb1c04d2 |
-| `EcucAddInfoParamValue`                     | [ ] Pending* | 0c30fe6b6b |
-| `EcucAbstractReferenceValue`                | [ ] Pending* | b5f9232413 |
-| `EcucReferenceValue`                        | [ ] Pending* | 5986011aa6 |
-| `EcucInstanceReferenceValue`                | [ ] Pending* | 9d34a15176 |
-| `HwDescriptionEntity`                       | [ ] Pending* | 8a55380861 |
-| `HwPinGroupContent`                         | [ ] Pending* | cb322b20cb |
-| `HwElementConnector`                        | [ ] Pending* | f48bef4731 |
-| `HwPinGroupConnector`                       | [ ] Pending* | acdd47866a |
-| `HwPinConnector`                            | [ ] Pending* | 2bf0929ad2 |
-| `CommunicationController`                   | [ ] Pending* | f3e797c458 |
-| `ParameterSwComponentType`                  | [ ] Pending* | e82f0ed83e |
-| `SwComponentType`                           | [ ] Pending* | 9e3500a78f |
-| `AtomicSwComponentType`                     | [ ] Pending* | 184f2d7e82 |
-| `ApplicationSwComponentType`                | [ ] Pending* | 31ce617eb9 |
-| `SwConnector`                               | [ ] Pending* | 9c9cfd33ef |
-| `PassThroughSwConnector`                    | [ ] Pending* | 1c0ee7d639 |
-| `InstantiationTimingEventProps`             | [ ] Pending* | 38df536d98 |
-| `InstantiationRTEEventProps`                | [ ] Pending* | aaffe85cbf |
-| `PortInterface`                             | [ ] Pending* | ea81891ead |
-| `ServiceProviderEnum`                       | [ ] Pending* | 5935adb517 |
-| `ClientServerInterface`                     | [ ] Pending* | d1b24784a9 |
-| `ClientServerOperation`                     | [x] Done     | 15345a61f7 |
-| `ArgumentDataPrototype`                     | [x] Done     | 6f30a16016 |
-| `ServerArgumentImplPolicyEnum`              | [ ] Pending* | f045532a3c |
-| `ApplicationError`                          | [x] Done     | 10a69b5248 |
-| `ModeSwitchInterface`                       | [ ] Pending* | a16d0c351f |
-| `DataPrototypeMapping`                      | [ ] Pending* | 2b08d90f5a |
-| `ModeDeclarationMapping`                    | [ ] Pending* | 9df12a627d |
-| `ImplementationDataTypeSubElementRef`       | [ ] Pending* | 048dfdbb1f |
-| `ApplicationCompositeDataTypeSubElementRef` | [ ] Pending* | 46a5c6be3e |
-| `MappingDirectionEnum`                      | [ ] Pending* | 9ed89eb9e6 |
-| `TextTableValuePair`                        | [ ] Pending* | ee2a8edc68 |
-| `DataTransformation`                        | [ ] Pending* | e34755cfd8 |
-| `DataTransformationKindEnum`                | [ ] Pending* | 19d7d01e4d |
-| `SenderReceiverAnnotation`                  | [ ] Pending* | 21808a1f74 |
-| `SenderAnnotation`                          | [ ] Pending* | f0a69daa65 |
-| `ReceiverAnnotation`                        | [ ] Pending* | f2020f54b4 |
-| `ProcessingKindEnum`                        | [ ] Pending* | 97030aba64 |
-| `DataLimitKindEnum`                         | [ ] Pending* | 87507e7bed |
-| `ClientServerAnnotation`                    | [ ] Pending* | a5e2f7c628 |
-| `IoHwAbstractionServerAnnotation`           | [ ] Pending* | 315b01de98 |
-| `FilterDebouncingEnum`                      | [ ] Pending* | c23b544607 |
-| `PulseTestEnum`                             | [ ] Pending* | b532d9a217 |
-| `ParameterPortAnnotation`                   | [ ] Pending* | 9d56752e39 |
-| `ModePortAnnotation`                        | [ ] Pending* | 2849ecb9cd |
-| `TriggerPortAnnotation`                     | [ ] Pending* | f2d78fca39 |
-| `NvDataPortAnnotation`                      | [ ] Pending* | b0ec28fdd3 |
-| `DelegatedPortAnnotation`                   | [ ] Pending* | 1461e45c24 |
-| `SignalFanEnum`                             | [ ] Pending* | 332ce34385 |
-| `PPortComSpec`                              | [ ] Pending* | N/A        |
-| `RPortComSpec`                              | [ ] Pending* | N/A        |
-| `ReceiverComSpec`                           | [ ] Pending* | N/A        |
-| `HandleOutOfRangeStatusEnum`                | [ ] Pending* | N/A        |
-| `NonqueuedReceiverComSpec`                  | [ ] Pending* | 4179558606 |
-| `HandleTimeoutEnum`                         | [ ] Pending* | cd413d6680 |
-| `TimeValue`                                 | [ ] Pending* | e079162eb7 |
-| `SenderComSpec`                             | [ ] Pending* | a598c3519b |
-| `NonqueuedSenderComSpec`                    | [ ] Pending* | f6f67d00a4 |
-| `TransmissionComSpecProps`                  | [ ] Pending* | 3c8b18ca27 |
-| `TransmissionAcknowledgementRequest`        | [ ] Pending* | 1dbcef9926 |
-| `HandleOutOfRangeEnum`                      | [ ] Pending* | fd8d9ec9f7 |
-| `TransmissionModeDefinitionEnum`            | [ ] Pending* | f13828d9d5 |
-| `ClientComSpec`                             | [ ] Pending* | 1a86c955e2 |
-| `ServerComSpec`                             | [ ] Pending* | c0dcb9aff0 |
-| `ParameterProvideComSpec`                   | [ ] Pending* | e41ac253ae |
-| `TransformationComSpecProps`                | [ ] Pending* | 720b97ba6d |
-| `TransformationTechnology`                  | [ ] Pending* | fecff00ac5 |
+| Class Name                                  | Status          | Commit ID  |
+| ------------------------------------------- | --------------- | ---------- |
+| `EcucConditionSpecification`                | [ ] Pending*    | 901e5bb4c3 |
+| `EcucValidationCondition`                   | [ ] Pending*    | 401e19fd2d |
+| `EcucIndexableValue`                        | [ ] Pending*    | 7fa66d34f9 |
+| `EcucModuleConfigurationValues`             | [ ] Pending*    | 963ae8fcfc |
+| `EcucContainerValue`                        | [ ] Pending*    | 319fcf7080 |
+| `EcucParameterValue`                        | [ ] Pending*    | de8db969b1 |
+| `EcucTextualParamValue`                     | [ ] Pending*    | b4a24a5d87 |
+| `EcucNumericalParamValue`                   | [ ] Pending*    | c2eb1c04d2 |
+| `EcucAddInfoParamValue`                     | [ ] Pending*    | 0c30fe6b6b |
+| `EcucAbstractReferenceValue`                | [ ] Pending*    | b5f9232413 |
+| `EcucReferenceValue`                        | [ ] Pending*    | 5986011aa6 |
+| `EcucInstanceReferenceValue`                | [ ] Pending*    | 9d34a15176 |
+| `HwDescriptionEntity`                       | [ ] Pending*    | 8a55380861 |
+| `HwPinGroupContent`                         | [ ] Pending*    | cb322b20cb |
+| `HwElementConnector`                        | [ ] Pending*    | f48bef4731 |
+| `HwPinGroupConnector`                       | [ ] Pending*    | acdd47866a |
+| `HwPinConnector`                            | [ ] Pending*    | 2bf0929ad2 |
+| `CommunicationController`                   | [ ] Pending*    | f3e797c458 |
+| `ParameterSwComponentType`                  | [ ] Pending*    | e82f0ed83e |
+| `SwComponentType`                           | [ ] Pending*    | 9e3500a78f |
+| `AtomicSwComponentType`                     | [ ] Pending*    | 184f2d7e82 |
+| `ApplicationSwComponentType`                | [ ] Pending*    | 31ce617eb9 |
+| `SwConnector`                               | [ ] Pending*    | 9c9cfd33ef |
+| `PassThroughSwConnector`                    | [ ] Pending*    | 1c0ee7d639 |
+| `InstantiationTimingEventProps`             | [ ] Pending*    | 38df536d98 |
+| `InstantiationRTEEventProps`                | [ ] Pending*    | aaffe85cbf |
+| `PortInterface`                             | [ ] Pending*    | ea81891ead |
+| `ServiceProviderEnum`                       | [ ] Pending*    | 5935adb517 |
+| `ClientServerInterface`                     | [ ] Pending*    | d1b24784a9 |
+| `ClientServerOperation`                     | [x] Done        | 15345a61f7 |
+| `ArgumentDataPrototype`                     | [ ] Implemented | 6f30a16016 |
+| `ServerArgumentImplPolicyEnum`              | [ ] Pending*    | f045532a3c |
+| `ApplicationError`                          | [x] Done        | 10a69b5248 |
+| `ModeSwitchInterface`                       | [ ] Pending*    | a16d0c351f |
+| `DataPrototypeMapping`                      | [ ] Pending*    | 2b08d90f5a |
+| `ModeDeclarationMapping`                    | [ ] Pending*    | 9df12a627d |
+| `ImplementationDataTypeSubElementRef`       | [ ] Pending*    | 048dfdbb1f |
+| `ApplicationCompositeDataTypeSubElementRef` | [ ] Pending*    | 46a5c6be3e |
+| `MappingDirectionEnum`                      | [ ] Pending*    | 9ed89eb9e6 |
+| `TextTableValuePair`                        | [ ] Pending*    | ee2a8edc68 |
+| `DataTransformation`                        | [ ] Pending*    | e34755cfd8 |
+| `DataTransformationKindEnum`                | [ ] Pending*    | 19d7d01e4d |
+| `SenderReceiverAnnotation`                  | [ ] Pending*    | 21808a1f74 |
+| `SenderAnnotation`                          | [ ] Pending*    | f0a69daa65 |
+| `ReceiverAnnotation`                        | [ ] Pending*    | f2020f54b4 |
+| `ProcessingKindEnum`                        | [ ] Pending*    | 97030aba64 |
+| `DataLimitKindEnum`                         | [ ] Pending*    | 87507e7bed |
+| `ClientServerAnnotation`                    | [ ] Pending*    | a5e2f7c628 |
+| `IoHwAbstractionServerAnnotation`           | [ ] Pending*    | 315b01de98 |
+| `FilterDebouncingEnum`                      | [ ] Pending*    | c23b544607 |
+| `PulseTestEnum`                             | [ ] Pending*    | b532d9a217 |
+| `ParameterPortAnnotation`                   | [ ] Pending*    | 9d56752e39 |
+| `ModePortAnnotation`                        | [ ] Pending*    | 2849ecb9cd |
+| `TriggerPortAnnotation`                     | [ ] Pending*    | f2d78fca39 |
+| `NvDataPortAnnotation`                      | [ ] Pending*    | b0ec28fdd3 |
+| `DelegatedPortAnnotation`                   | [ ] Pending*    | 1461e45c24 |
+| `SignalFanEnum`                             | [ ] Pending*    | 332ce34385 |
+| `PPortComSpec`                              | [ ] Pending*    | N/A        |
+| `RPortComSpec`                              | [ ] Pending*    | N/A        |
+| `ReceiverComSpec`                           | [ ] Pending*    | N/A        |
+| `HandleOutOfRangeStatusEnum`                | [ ] Pending*    | N/A        |
+| `NonqueuedReceiverComSpec`                  | [ ] Pending*    | 4179558606 |
+| `HandleTimeoutEnum`                         | [ ] Pending*    | cd413d6680 |
+| `TimeValue`                                 | [ ] Pending*    | e079162eb7 |
+| `SenderComSpec`                             | [ ] Pending*    | a598c3519b |
+| `NonqueuedSenderComSpec`                    | [ ] Pending*    | f6f67d00a4 |
+| `TransmissionComSpecProps`                  | [ ] Pending*    | 3c8b18ca27 |
+| `TransmissionAcknowledgementRequest`        | [ ] Pending*    | 1dbcef9926 |
+| `HandleOutOfRangeEnum`                      | [ ] Pending*    | fd8d9ec9f7 |
+| `TransmissionModeDefinitionEnum`            | [ ] Pending*    | f13828d9d5 |
+| `ClientComSpec`                             | [ ] Pending*    | 1a86c955e2 |
+| `ServerComSpec`                             | [ ] Pending*    | c0dcb9aff0 |
+| `ParameterProvideComSpec`                   | [ ] Pending*    | e41ac253ae |
+| `TransformationComSpecProps`                | [ ] Pending*    | 720b97ba6d |
+| `TransformationTechnology`                  | [ ] Pending*    | fecff00ac5 |
 
 ## Group28
 
@@ -1513,84 +1513,84 @@ Status: **0/75** completed
 
 ## Group29
 
-Status: **20/74** completed
+Status: **15/74** completed
 
-| Class Name                                     | Status       | Commit ID  |
-| ---------------------------------------------- | ------------ | ---------- |
-| `SwcExclusiveAreaPolicy`                       | [x] Done     | 95119649ae |
-| `RteApiReturnValueProvisionEnum`               | [x] Done     | e3d1262da1 |
-| `ExternalTriggeringPoint`                      | [ ] Pending* | 49038a9617 |
-| `IncludedDataTypeSet`                          | [ ] Pending* | 7ddafb5f11 |
-| `SwcServiceDependency`                         | [ ] Pending* | 38630f7a82 |
-| `SymbolicNameProps`                            | [x] Done     | 16ed72ebe2 |
-| `VariationPointProxy`                          | [ ] Pending* | 128ce8e538 |
-| `SwcModeManagerErrorEvent`                     | [ ] Pending* | 545278ad92 |
-| `SensorActuatorSwComponentType`                | [ ] Pending* | 5395714191 |
-| `EcuAbstractionSwComponentType`                | [ ] Pending* | 7d89ea80c0 |
-| `ComplexDeviceDriverSwComponentType`           | [ ] Pending* | fa1d819e9d |
-| `ServiceSwComponentType`                       | [ ] Pending* | f5ecdcb0a4 |
-| `NvBlockSwComponentType`                       | [ ] Pending* | d70be3bb2d |
-| `SwComponentDocumentation`                     | [ ] Pending* | 35074e8030 |
-| `AdditionalBindingTimeEnum`                    | [ ] Pending* | b72807df62 |
-| `FunctionInhibitionAvailabilityNeeds`          | [x] Done     | b41f6ecacf |
-| `DiagnosticOperationCycleNeeds`                | [x] Done     | b41f6ecacf |
-| `OperationCycleTypeEnum`                       | [x] Done     | b41f6ecacf |
-| `DiagnosticEnableConditionNeeds`               | [x] Done     | b41f6ecacf |
-| `EventAcceptanceStatusEnum`                    | [x] Done     | b41f6ecacf |
-| `DiagnosticStorageConditionNeeds`              | [x] Done     | b41f6ecacf |
-| `StorageConditionStatusEnum`                   | [x] Done     | 89407b6f0f |
-| `IndicatorStatusNeeds`                         | [x] Done     | 28746ce3cc |
-| `DiagnosticIndicatorTypeEnum`                  | [x] Done     | b41f6ecacf |
-| `ObdRatioServiceNeeds`                         | [ ] Pending* | 86d72d7d2c |
-| `ObdControlServiceNeeds`                       | [x] Done     | 7df83dbc96 |
-| `ObdRatioConnectionKindEnum`                   | [x] Done     | ed19e28c58 |
-| `ObdPidServiceNeeds`                           | [x] Done     | 4a01b231fd |
-| `ObdInfoServiceNeeds`                          | [x] Done     | 4a01b231fd |
-| `ObdMonitorServiceNeeds`                       | [x] Done     | 4a01b231fd |
-| `DiagnosticMonitorUpdateKindEnum`              | [x] Done     | 4a01b231fd |
-| `ObdRatioDenominatorNeeds`                     | [ ] Pending* | c4b99a4cf3 |
-| `DiagnosticDenominatorConditionEnum`           | [x] Done     | ed19e28c58 |
-| `DiagnosticTestResult`                         | [ ] Pending* | 30d1bea627 |
-| `DoIpRoutingActivationAuthenticationNeeds`     | [ ] Pending* | ee01eb9e60 |
-| `DoIpRoutingActivationConfirmationNeeds`       | [ ] Pending* | ca6b7d152b |
-| `SecureOnBoardCommunicationNeeds`              | [ ] Pending* | 294106f57d |
-| `VerificationStatusIndicationModeEnum`         | [x] Done     | ed19e28c58 |
-| `IdsMgrNeeds`                                  | [ ] Pending* | 4c1801ebf6 |
-| `RapidPrototypingScenario`                     | [ ] Pending* | dcf4255cac |
-| `RptContainer`                                 | [ ] Pending* | 8c7d753249 |
-| `RptHook`                                      | [ ] Pending* | 81bd63ac93 |
-| `RptProfile`                                   | [ ] Pending* | 917a9b7dfa |
-| `CommunicationConnector`                       | [ ] Pending* | 7b29ffc2ba |
-| `PhysicalChannel`                              | [ ] Pending* | 13ae27c195 |
-| `AbstractCanCluster`                           | [ ] Pending* | b9599507f4 |
-| `CanCluster`                                   | [ ] Pending* | ec69750f14 |
-| `CanCommunicationController`                   | [ ] Pending* | 250fded7cd |
-| `AbstractCanCommunicationController`           | [ ] Pending* | b115cca55e |
-| `AbstractCanCommunicationControllerAttributes` | [ ] Pending* | a7b009e6e7 |
-| `CanControllerFdConfiguration`                 | [ ] Pending* | 3cd3adcdc4 |
-| `CanControllerXlConfiguration`                 | [ ] Pending* | 55877d3a96 |
-| `CanControllerXlConfigurationRequirements`     | [ ] Pending* | 4e35a9d3b4 |
-| `AbstractCanPhysicalChannel`                   | [ ] Pending* | d5b7c507aa |
-| `CanPhysicalChannel`                           | [ ] Pending* | 10e6b6aab3 |
-| `AbstractCanCommunicationConnector`            | [ ] Pending* | b6aaf97f5d |
-| `TtcanCluster`                                 | [ ] Pending* | 4c24b5ae37 |
-| `TtcanCommunicationController`                 | [ ] Pending* | 20da1fc7f6 |
-| `TtcanPhysicalChannel`                         | [ ] Pending* | d6edfeef67 |
-| `TtcanCommunicationConnector`                  | [ ] Pending* | 20db1869a0 |
-| `FlexrayCluster`                               | [ ] Pending* | 00edf04e32 |
-| `FlexrayFifoConfiguration`                     | [ ] Pending* | d4975bcfb7 |
-| `FlexrayFifoRange`                             | [ ] Pending* | a2965515fb |
-| `LinCluster`                                   | [ ] Pending* | d8a563e1f0 |
-| `LinCommunicationController`                   | [ ] Pending* | f19185283e |
-| `LinMaster`                                    | [ ] Pending* | 35db48e9b0 |
-| `LinSlaveConfig`                               | [ ] Pending* | 81ac1ac2a0 |
-| `LinSlaveConfigIdent`                          | [ ] Pending* | 5e4ae9f277 |
-| `LinSlave`                                     | [ ] Pending* | c8f1e00c47 |
-| `LinErrorResponse`                             | [ ] Pending* | 6439b6cbd5 |
-| `LinConfigurableFrame`                         | [ ] Pending* | eb075693c2 |
-| `LinOrderedConfigurableFrame`                  | [ ] Pending* | 15a63a22ae |
-| `LinPhysicalChannel`                           | [ ] Pending* | a60d5418a2 |
-| `EthernetCluster`                              | [ ] Pending* | 4b9d113878 |
+| Class Name                                     | Status          | Commit ID  |
+| ---------------------------------------------- | --------------- | ---------- |
+| `SwcExclusiveAreaPolicy`                       | [x] Done        | 95119649ae |
+| `RteApiReturnValueProvisionEnum`               | [x] Done        | e3d1262da1 |
+| `ExternalTriggeringPoint`                      | [ ] Pending*    | 49038a9617 |
+| `IncludedDataTypeSet`                          | [ ] Pending*    | 7ddafb5f11 |
+| `SwcServiceDependency`                         | [ ] Pending*    | 38630f7a82 |
+| `SymbolicNameProps`                            | [x] Done        | 16ed72ebe2 |
+| `VariationPointProxy`                          | [ ] Pending*    | 128ce8e538 |
+| `SwcModeManagerErrorEvent`                     | [ ] Pending*    | 545278ad92 |
+| `SensorActuatorSwComponentType`                | [ ] Pending*    | 5395714191 |
+| `EcuAbstractionSwComponentType`                | [ ] Pending*    | 7d89ea80c0 |
+| `ComplexDeviceDriverSwComponentType`           | [ ] Pending*    | fa1d819e9d |
+| `ServiceSwComponentType`                       | [ ] Pending*    | f5ecdcb0a4 |
+| `NvBlockSwComponentType`                       | [ ] Pending*    | d70be3bb2d |
+| `SwComponentDocumentation`                     | [ ] Pending*    | 35074e8030 |
+| `AdditionalBindingTimeEnum`                    | [ ] Pending*    | b72807df62 |
+| `FunctionInhibitionAvailabilityNeeds`          | [x] Done        | b41f6ecacf |
+| `DiagnosticOperationCycleNeeds`                | [ ] Implemented | b41f6ecacf |
+| `OperationCycleTypeEnum`                       | [x] Done        | b41f6ecacf |
+| `DiagnosticEnableConditionNeeds`               | [x] Done        | b41f6ecacf |
+| `EventAcceptanceStatusEnum`                    | [x] Done        | b41f6ecacf |
+| `DiagnosticStorageConditionNeeds`              | [x] Done        | b41f6ecacf |
+| `StorageConditionStatusEnum`                   | [x] Done        | 89407b6f0f |
+| `IndicatorStatusNeeds`                         | [x] Done        | 28746ce3cc |
+| `DiagnosticIndicatorTypeEnum`                  | [x] Done        | b41f6ecacf |
+| `ObdRatioServiceNeeds`                         | [ ] Pending*    | 86d72d7d2c |
+| `ObdControlServiceNeeds`                       | [ ] Implemented | 7df83dbc96 |
+| `ObdRatioConnectionKindEnum`                   | [x] Done        | ed19e28c58 |
+| `ObdPidServiceNeeds`                           | [ ] Implemented | 4a01b231fd |
+| `ObdInfoServiceNeeds`                          | [ ] Implemented | 4a01b231fd |
+| `ObdMonitorServiceNeeds`                       | [ ] Implemented | 4a01b231fd |
+| `DiagnosticMonitorUpdateKindEnum`              | [x] Done        | 4a01b231fd |
+| `ObdRatioDenominatorNeeds`                     | [ ] Pending*    | c4b99a4cf3 |
+| `DiagnosticDenominatorConditionEnum`           | [x] Done        | ed19e28c58 |
+| `DiagnosticTestResult`                         | [ ] Pending*    | 30d1bea627 |
+| `DoIpRoutingActivationAuthenticationNeeds`     | [ ] Pending*    | ee01eb9e60 |
+| `DoIpRoutingActivationConfirmationNeeds`       | [ ] Pending*    | ca6b7d152b |
+| `SecureOnBoardCommunicationNeeds`              | [ ] Pending*    | 294106f57d |
+| `VerificationStatusIndicationModeEnum`         | [x] Done        | ed19e28c58 |
+| `IdsMgrNeeds`                                  | [ ] Pending*    | 4c1801ebf6 |
+| `RapidPrototypingScenario`                     | [ ] Pending*    | dcf4255cac |
+| `RptContainer`                                 | [ ] Pending*    | 8c7d753249 |
+| `RptHook`                                      | [ ] Pending*    | 81bd63ac93 |
+| `RptProfile`                                   | [ ] Pending*    | 917a9b7dfa |
+| `CommunicationConnector`                       | [ ] Pending*    | 7b29ffc2ba |
+| `PhysicalChannel`                              | [ ] Pending*    | 13ae27c195 |
+| `AbstractCanCluster`                           | [ ] Pending*    | b9599507f4 |
+| `CanCluster`                                   | [ ] Pending*    | ec69750f14 |
+| `CanCommunicationController`                   | [ ] Pending*    | 250fded7cd |
+| `AbstractCanCommunicationController`           | [ ] Pending*    | b115cca55e |
+| `AbstractCanCommunicationControllerAttributes` | [ ] Pending*    | a7b009e6e7 |
+| `CanControllerFdConfiguration`                 | [ ] Pending*    | 3cd3adcdc4 |
+| `CanControllerXlConfiguration`                 | [ ] Pending*    | 55877d3a96 |
+| `CanControllerXlConfigurationRequirements`     | [ ] Pending*    | 4e35a9d3b4 |
+| `AbstractCanPhysicalChannel`                   | [ ] Pending*    | d5b7c507aa |
+| `CanPhysicalChannel`                           | [ ] Pending*    | 10e6b6aab3 |
+| `AbstractCanCommunicationConnector`            | [ ] Pending*    | b6aaf97f5d |
+| `TtcanCluster`                                 | [ ] Pending*    | 4c24b5ae37 |
+| `TtcanCommunicationController`                 | [ ] Pending*    | 20da1fc7f6 |
+| `TtcanPhysicalChannel`                         | [ ] Pending*    | d6edfeef67 |
+| `TtcanCommunicationConnector`                  | [ ] Pending*    | 20db1869a0 |
+| `FlexrayCluster`                               | [ ] Pending*    | 00edf04e32 |
+| `FlexrayFifoConfiguration`                     | [ ] Pending*    | d4975bcfb7 |
+| `FlexrayFifoRange`                             | [ ] Pending*    | a2965515fb |
+| `LinCluster`                                   | [ ] Pending*    | d8a563e1f0 |
+| `LinCommunicationController`                   | [ ] Pending*    | f19185283e |
+| `LinMaster`                                    | [ ] Pending*    | 35db48e9b0 |
+| `LinSlaveConfig`                               | [ ] Pending*    | 81ac1ac2a0 |
+| `LinSlaveConfigIdent`                          | [ ] Pending*    | 5e4ae9f277 |
+| `LinSlave`                                     | [ ] Pending*    | c8f1e00c47 |
+| `LinErrorResponse`                             | [ ] Pending*    | 6439b6cbd5 |
+| `LinConfigurableFrame`                         | [ ] Pending*    | eb075693c2 |
+| `LinOrderedConfigurableFrame`                  | [ ] Pending*    | 15a63a22ae |
+| `LinPhysicalChannel`                           | [ ] Pending*    | a60d5418a2 |
+| `EthernetCluster`                              | [ ] Pending*    | 4b9d113878 |
 
 ## Group30
 
@@ -1676,7 +1676,7 @@ Status: **0/75** completed
 
 ## Group31
 
-Status: **17/75** completed
+Status: **15/75** completed
 
 | Class Name                                               | Status          | Commit ID  |
 | -------------------------------------------------------- | --------------- | ---------- |
@@ -1715,9 +1715,9 @@ Status: **17/75** completed
 | `SystemSignalGroup`                                      | [x] Done*       | bf1e679967 |
 | `ISignalToIPduMapping`                                   | [x] Done*       | 036440b90e |
 | `ISignalTriggering`                                      | [x] Done*       | 96695d8a34 |
-| `Pdu`                                                    | [x] Done*       | b51f649ba4 |
+| `Pdu`                                                    | [ ] Implemented | b51f649ba4 |
 | `IPdu`                                                   | [x] Done*       | 6d2c23610d |
-| `ISignalIPdu`                                            | [x] Done*       | e9cdc05065 |
+| `ISignalIPdu`                                            | [ ] Implemented | e9cdc05065 |
 | `NmPdu`                                                  | [x] Done*       | 462941c124 |
 | `NPdu`                                                   | [x] Done*       | 5cff010b1a |
 | `DcmIPdu`                                                | [x] Done*       | edf35e5e2a |
@@ -2170,3 +2170,69 @@ Status: **0/81** completed
 | `SecurityEventContextData`                        | [ ] Implemented | 023395a0a6 |
 | `FunctionGroupStateInFunctionGroupSetInstanceRef` | [ ] Implemented | 48a3dcb2fa |
 | `DataFormatTailoring`                             | [ ] Implemented | b4ee0768b9 |
+
+## Group37
+
+Status: **0/59** completed
+
+| Class Name                                             | Status      | Commit ID |
+| ------------------------------------------------------ | ----------- | --------- |
+| `ApplicationDataPrototypeInSystemInstanceRef`          | [ ] Pending | N/A       |
+| `ApplicationErrorMapping`                              | [ ] Pending | N/A       |
+| `BswDebugInfo`                                         | [ ] Pending | N/A       |
+| `CanNmRangeConfig`                                     | [ ] Pending | N/A       |
+| `CanTpChannelModeType`                                 | [ ] Pending | N/A       |
+| `ClientIdMapping`                                      | [ ] Pending | N/A       |
+| `ClientServerArrayElementMapping`                      | [ ] Pending | N/A       |
+| `ClientServerArrayTypeMapping`                         | [ ] Pending | N/A       |
+| `ClientServerCompositeTypeMapping`                     | [ ] Pending | N/A       |
+| `ClientServerPrimitiveTypeMapping`                     | [ ] Pending | N/A       |
+| `ClientServerRecordElementMapping`                     | [ ] Pending | N/A       |
+| `ClientServerRecordTypeMapping`                        | [ ] Pending | N/A       |
+| `ClientServerToSignalGroupMapping`                     | [ ] Pending | N/A       |
+| `ComFindServiceGrant`                                  | [ ] Pending | N/A       |
+| `ComFindServiceGrantDesign`                            | [ ] Pending | N/A       |
+| `DataPrototypeInSystemRef`                             | [ ] Pending | N/A       |
+| `DataPrototypeWithApplicationDataTypeInSystemRef`      | [ ] Pending | N/A       |
+| `DiagnosticAccessPermissionValidityEnum`               | [ ] Pending | N/A       |
+| `DiagnosticClearEventBehaviorEnum`                     | [ ] Pending | N/A       |
+| `DiagnosticDataCaptureEnum`                            | [ ] Pending | N/A       |
+| `DiagnosticDataChangeTrigger`                          | [ ] Pending | N/A       |
+| `DiagnosticDtcChangeTrigger`                           | [ ] Pending | N/A       |
+| `DiagnosticEcuProps`                                   | [ ] Pending | N/A       |
+| `DiagnosticInitialEventStatusEnum`                     | [ ] Pending | N/A       |
+| `DiagnosticMasterToSlaveEventMappingSet`               | [ ] Pending | N/A       |
+| `DiagnosticMemoryDestinationMirror`                    | [ ] Pending | N/A       |
+| `DiagnosticResponseOnEventNeeds`                       | [ ] Pending | N/A       |
+| `DiagnosticResponseOnEventTrigger`                     | [ ] Pending | N/A       |
+| `DiagnosticStoreEventSupportEnum`                      | [ ] Pending | N/A       |
+| `DiscoveryTechnology`                                  | [ ] Pending | N/A       |
+| `DiscoveryTechnologyEnum`                              | [ ] Pending | N/A       |
+| `DltMessageCollectionSet`                              | [ ] Pending | N/A       |
+| `EcuInstanceProps`                                     | [ ] Pending | N/A       |
+| `EmptySignalMapping`                                   | [ ] Pending | N/A       |
+| `EnvironmentCaptureToReportingEnum`                    | [ ] Pending | N/A       |
+| `EthernetFrame`                                        | [ ] Pending | N/A       |
+| `IkeAuthenticationMethodEnum`                          | [ ] Pending | N/A       |
+| `ImplementationDataTypeElementInSystemRef`             | [ ] Pending | N/A       |
+| `KeyUsageRestrictionEnum`                              | [ ] Pending | N/A       |
+| `LinNmCluster`                                         | [ ] Pending | N/A       |
+| `LogicAddress`                                         | [ ] Pending | N/A       |
+| `ModeDeclarationGroupPrototypeInExecutableInstanceRef` | [ ] Pending | N/A       |
+| `NameTokenValueVariationPoint`                         | [ ] Pending | N/A       |
+| `RemotingTechnology`                                   | [ ] Pending | N/A       |
+| `RemotingTechnologyEnum`                               | [ ] Pending | N/A       |
+| `ReportBehaviorEnum`                                   | [ ] Pending | N/A       |
+| `SequenceCounterMapping`                               | [ ] Pending | N/A       |
+| `SerializationTechnology`                              | [ ] Pending | N/A       |
+| `SignalBasedMethodToISignalTriggeringMapping`          | [ ] Pending | N/A       |
+| `SignalIPduCounter`                                    | [ ] Pending | N/A       |
+| `SignalIPduReplication`                                | [ ] Pending | N/A       |
+| `SoAdConnectorType`                                    | [ ] Pending | N/A       |
+| `SoAdProtocolType`                                     | [ ] Pending | N/A       |
+| `SoftwareClusterDoipDiagnosticAddress`                 | [ ] Pending | N/A       |
+| `SOMEIPTransformerSessionHandlingEnum`                 | [ ] Pending | N/A       |
+| `SwcServiceDependencyInCompositionInstanceRef`         | [ ] Pending | N/A       |
+| `SwcToEcuMappingConstraint`                            | [ ] Pending | N/A       |
+| `SwcToEcuMappingConstraintType`                        | [ ] Pending | N/A       |
+| `XcpPdu`                                               | [ ] Pending | N/A       |

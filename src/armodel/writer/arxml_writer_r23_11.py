@@ -9,6 +9,7 @@ from armodel.writer.arxml_writer import (
     DiagnosticRoutineNeeds,
     DiagnosticValueNeeds,
     DtcStatusChangeNotificationNeeds,
+    EcucContainerDef,
     EthGlobalTimeDomainProps,
     GlobalTimeEthMaster,
     Integer,
@@ -97,6 +98,16 @@ class ARXMLWriterR23_11(ARXMLWriter):
         if needs.getDtcFormatType() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "DTC-FORMAT-TYPE", "R23-11")
         self.setChildElementOptionalEnumValue(child_element, "NOTIFICATION-TIME", needs.getNotificationTime())
+
+    def writeEcucContainerDef(self, element: ET.Element, container_def: EcucContainerDef):
+        self.writeEcucDefinitionElement(element, container_def)
+        self.setEcucDestinationUriRefs(element, container_def.getDestinationUriRefs())
+        self.setEcucMultiplicityConfigClasses(element, container_def.getMultiplicityConfigClasses())
+        self.setChildElementOptionalLiteral(element, "ORIGIN", container_def.getOrigin())
+        if container_def.getPostBuildChangeable() is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "POST-BUILD-CHANGEABLE", "R23-11")
+        self.setChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY", container_def.getPostBuildVariantMultiplicity())
+        self.setChildElementOptionalBooleanValue(element, "REQUIRES-INDEX", container_def.getRequiresIndex())
 
     def writeEthGlobalTimeDomainProps(self, element: ET.Element, props: EthGlobalTimeDomainProps):
         self.writeAbstractGlobalTimeDomainProps(element, props)

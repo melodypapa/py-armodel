@@ -2,8 +2,9 @@
 
 XSD group ECUC-CONTAINER-DEF (AUTOSAR_00052.xsd l.51599) element order:
 DESTINATION-URI-REFS, MULTIPLICITY-CONFIG-CLASSES, ORIGIN,
-POST-BUILD-VARIANT-MULTIPLICITY, REQUIRES-INDEX
-(POST-BUILD-CHANGEABLE carries atp.Status="removed" and is not modeled).
+POST-BUILD-CHANGEABLE, POST-BUILD-VARIANT-MULTIPLICITY, REQUIRES-INDEX
+(POST-BUILD-CHANGEABLE carries atp.Status="removed" and is modeled as a
+Rule 0019 legacy member — the release XSD still declares it).
 """
 
 import xml.etree.ElementTree as ET
@@ -46,6 +47,7 @@ class TestReadEcucContainerDef:
             "</ECUC-MULTIPLICITY-CONFIGURATION-CLASS>"
             "</MULTIPLICITY-CONFIG-CLASSES>"
             "<ORIGIN>VENDOR</ORIGIN>"
+            "<POST-BUILD-CHANGEABLE>true</POST-BUILD-CHANGEABLE>"
             "<POST-BUILD-VARIANT-MULTIPLICITY>true</POST-BUILD-VARIANT-MULTIPLICITY>"
             "<REQUIRES-INDEX>false</REQUIRES-INDEX>"
         )
@@ -59,6 +61,7 @@ class TestReadEcucContainerDef:
         assert cfg_classes[0].getConfigClass().getValue() == "POST-BUILD"
         assert cfg_classes[0].getConfigVariant().getValue() == "VARIANT-POST-BUILD"
         assert holder.getOrigin().getValue() == "VENDOR"
+        assert holder.getPostBuildChangeable().getValue() is True
         assert holder.getPostBuildVariantMultiplicity().getValue() is True
         assert holder.getRequiresIndex().getValue() is False
 
@@ -69,5 +72,6 @@ class TestReadEcucContainerDef:
         assert holder.getDestinationUriRefs() == []
         assert holder.getMultiplicityConfigClasses() == []
         assert holder.getOrigin() is None
+        assert holder.getPostBuildChangeable() is None
         assert holder.getPostBuildVariantMultiplicity() is None
         assert holder.getRequiresIndex() is None

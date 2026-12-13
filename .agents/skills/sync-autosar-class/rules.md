@@ -7,13 +7,15 @@ Self-contained rule reference for syncing any AUTOSAR model class in py-armodel.
   (leaf package → file named after the package tail; non-leaf package →
   `<package>/__init__.py`; never a class-named submodule — Rule 0007)
 - mirrored test: `tests/test_armodel/models/M2/AUTOSARTemplates/<package>/test_<ClassName>.py`
-- spec table: the class's attribute table (markdown
-  `autosar/R23-11/markdown/AUTOSAR_*_TPS_*.md` (covers `CP_TPS` + `FO_TPS`), derived from PDF
-  `autosar/R23-11/pdf/AUTOSAR_*_TPS_*.pdf`; a class with no R23-11 table uses the
-  R4.3.1 corpus (Rule 0016.3 fallback): `autosar/R4.3.1/markdown|pdf/AUTOSAR_TPS_*.md`
-  (no platform prefix), XSD
-  `autosar/<release>/xsd/<schema>.xsd` — `R23-11` → `AUTOSAR_00052.xsd`, `R4.3.1` →
-  `AUTOSAR_00044.xsd`). **All text** —
+- spec table: the class's attribute table, searched **newest corpus first** — every
+  `autosar/<release>/markdown/*.md` present on disk (release order from
+  `src/armodel/release.py`; `CP_TPS`/`FO_TPS` naming for R23-11 and later, pre-split
+  `AUTOSAR_TPS_*` naming without a platform prefix for R4.3.1/R4.2.1/R4.1.3) with its
+  sibling PDF in `autosar/<release>/pdf/`; a class with no table in the newest corpus
+  falls back to the next older corpus (Rule 0016.3). XSD ground truth is
+  `autosar/<release>/xsd/<schema>.xsd`, else the bundled
+  `src/armodel/validation/schemas/<release>/<schema>.xsd` (release ↔ schema map in
+  `src/armodel/release.py`). **All text** —
   `Note`, `Attribute`, `Base`, the `Table N.M` id, and the table name (from the markdown
   filename) — **is read from the markdown**; the **PDF is opened only for the page
   number** (`p.NN`), because the markdown carries no page numbers — look it up with the
@@ -27,7 +29,8 @@ Self-contained rule reference for syncing any AUTOSAR model class in py-armodel.
 number for traceability. The 9-step workflow in `SKILL.md` references these IDs.
 
 **Source of truth:** the AUTOSAR PDF spec table. When the XSD disagrees with the PDF,
-follow the PDF. AUTOSAR version **must** be set before parse or write:
+follow the PDF. AUTOSAR version **must** be set before parse or write — the class's
+synced release, or the parser/writer base release (`DEFAULT_RELEASE`, today `R23-11`):
 `AUTOSAR.getInstance().setARRelease('R23-11')`.
 
 ---
@@ -69,6 +72,7 @@ Rule 0016 use).
 - Rule 0029 — Writer XML emission order must follow the XSD group sequence
 - Rule 0030 — Version-deviation classes override the parser/writer: 30.1, 30.2, 30.3, 30.4
 - Rule 0031 — Enum values are XSD tokens
+- Rule 0032 — XSD member coverage (read + write)
 
 ---
 
@@ -438,8 +442,10 @@ all agree; Rule 0001.3). Do not stop at the field default:
 A comment block at the top of the class lists every method with six columns:
 `impl`, `docstring`, `test`, `reader`, `writer`, `release`. The first five must be
 `[x]` (`[—]` where no XML element applies); `release` records the AUTOSAR release whose
-spec table supplied that row's text — `R23-11` normally, `R4.3.1` for a Rule 0016.3
-fallback class, and per-row `<OLDER>` for attributes merged from an older corpus under
+spec table supplied that row's text — the newest corpus carrying the table (today
+`R23-11`, or a newer release such as `R26-11` once its markdown/PDF corpus is in
+`autosar/`), an older fallback release for a Rule 0016.3 class (e.g. `R4.3.1`), and
+per-row `<OLDER>` for attributes merged from an older corpus under
 Rule 0019 (a class may then carry mixed per-row releases; see Rule 0019). The `# Spec:` line
 and the method rows are written in **Step 7**; the `# Spec verified: <RELEASE>` marker is
 added in **Step 9b** (after the user confirms every rule-compliance item) — never in
@@ -458,13 +464,13 @@ Step 7. The block's final form (marker present only once 9b has passed;
 # [x] getBar       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
 ```
 
-**R4.3.1-fallback class (no R23-11 table) — `# Spec verified: R4.3.1`.** When the class
-has no `Class`/`Enumeration` table anywhere in the R23-11 corpus but one exists in
-`autosar/R4.3.1/markdown/AUTOSAR_TPS_*.md` (Rule 0016.3 fallback), sync it
-**end-to-end against the R4.3.1 release**: read `Note`/`Attribute`/`Base` from the
-R4.3.1 markdown, take `p.NN` from the R4.3.1 PDF (R4.3.1 filenames carry no `CP_`/`FO_`
-platform segment), stamp `# Spec verified: R4.3.1`, and set every row's `release`
-column to `R4.3.1`:
+**Older-corpus fallback class (no table in the newest corpus) — `# Spec verified: <OLDER>`.**
+When the class has no `Class`/`Enumeration` table anywhere in the newest corpus but one
+exists in an older corpus under `autosar/<OLDER>/markdown/` (Rule 0016.3 fallback — the
+pre-split R4.x corpora use `AUTOSAR_TPS_*.md`, no platform prefix), sync it
+**end-to-end against that older release**: read `Note`/`Attribute`/`Base` from its
+markdown, take `p.NN` from the matching PDF, stamp `# Spec verified: <OLDER>`, and set
+every row's `release` column to `<OLDER>`:
 
 ```
 # CanTpChannelModeType method parity checklist:
@@ -480,9 +486,8 @@ Checklists stamped before the `release` column existed are grandfathered until t
 next sync/drift pass (Rule 0012.3), which adds it.
 
 - **XSD-only class — `# XSD verified:` variant.** When a class's information exists
-  **solely** in an XSD (no PDF/markdown `Class`/`Enumeration` table **in the repo's
-  `autosar/R23-11` corpus** (`CP_TPS`/`FO_TPS`; `autosar/R4.3.1` per the Rule 0016.3
-  sync) — e.g. an Adaptive-Platform class such
+  **solely** in an XSD (no PDF/markdown `Class`/`Enumeration` table **in any repo
+  corpus** under `autosar/<release>/markdown/` — e.g. an Adaptive-Platform class such
   as `CAN-XL-PROPS` whose upstream document is outside the corpus, or a concrete
   `<name>InstanceRef` backed only by an XSD group), use `# XSD verified:
   <xsd-file>` **instead of** `# Spec verified: <RELEASE>`. The `# Spec:` line names
@@ -504,8 +509,9 @@ next sync/drift pass (Rule 0012.3), which adds it.
   # [x] getFoo       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
   ```
 
-  The `release` column carries the release of the XSD used (`AUTOSAR_00052.xsd` →
-  `R23-11`, `AUTOSAR_00044.xsd` → `R4.3.1`).
+  The `release` column carries the release of the XSD used — the schema filename maps
+  back through `src/armodel/release.py` (`AUTOSAR_00052.xsd` → `R23-11`,
+  `AUTOSAR_00044.xsd` → `R4.3.1`, `AUTOSAR_00055.xsd` → `R26-11`).
 
   `# XSD verified:` is used **only** when there is **no** PDF/markdown table in the
   repo corpus for the class; if a table exists, you MUST use
@@ -531,13 +537,15 @@ next sync/drift pass (Rule 0012.3), which adds it.
   `[x]` only when all obligations are complete and verified.
 - Rows in **source order** matching the methods (Rule 0001.11).
 - The `# Spec:` line names the correct PDF/table/page — the table name and the `Table
-  N.M` id are read from the **markdown** (`autosar/R23-11/markdown/AUTOSAR_*_TPS_*.md`, `CP_TPS` or
-  `FO_TPS`); only the **`p.NN` page number** is read from the **PDF**
-  (`autosar/R23-11/pdf/AUTOSAR_*_TPS_*.pdf`) — the markdown carries no page numbers. In
+  N.M` id are read from the **markdown** of the class's corpus
+  (`autosar/<release>/markdown/*.md`, newest corpus first; `CP_TPS`/`FO_TPS` naming
+  for R23-11 and later); only the **`p.NN` page number** is read from the **PDF**
+  (`autosar/<release>/pdf/`) — the markdown carries no page numbers. In
   `AUTOSAR_<Platform>_TPS_<Template>.pdf`, `<Platform>` is `CP` (Classic) or `FO`
-  (Foundation), from the spec markdown filename (a Rule 0016.3 fallback sync reads
-  `autosar/R4.3.1/markdown|pdf/AUTOSAR_TPS_*.md`; those filenames carry no platform
-  segment — `AUTOSAR_TPS_<Template>.pdf`). Cite the header-row page
+  (Foundation), from the spec markdown filename (a Rule 0016.3 fallback sync reads an
+  older pre-split corpus such as `autosar/R4.3.1/markdown|pdf/AUTOSAR_TPS_*.md`; those
+  filenames carry no platform segment — `AUTOSAR_TPS_<Template>.pdf`). Cite the
+  header-row page
   (where `Class <Name>` first appears), in format `Table X.Y, p.NN`. A class rendered in >1 PDF
   cites the PDF its sibling family uses. For the enum attribute type, cite the PDF that
   renders the enum's own `Enumeration` table (independent of the class's PDF). A class
@@ -759,7 +767,12 @@ python -m pytest tests/integration_tests/ -q
 - Line 3 is the Rule 0022 member-annotation gate.
 - Line 4 is the mechanical checklist audit. `BLOCK`/`ROWS` must be clean and every
   other verdict is read through the Rule 0006.1 table, which names the step a `FAIL`
-  sends you back to.
+  sends you back to. `XSD-MEMBERS` (Rule 0032) proves every element declared by the
+  class's XSD group is both emitted and read — the coverage that `WRITE-ORDER` only
+  checks for ordering, not for presence. `XSD-REMOVED` (Rule 0032 step 6) proves every
+  `atp.Status="removed"` group element is **modeled** (the release schema still declares
+  it, so documents carrying it must round-trip) and recorded with its `legacy (…)`
+  provenance; a missing one is a `FAIL`, an unrecorded one a `WARN`.
 - `npm run lint` is the flake8 syntax pass + `ruff check src tests scripts` + `npm run
   ty` (`uv run ty check src/armodel` — about a second). **The type checker is part of
   the battery**: `ty check src/armodel` must stay green on new code, so "CI runs it
@@ -826,19 +839,20 @@ exactly these rows, and the ask reports each one with what was compared.
 | 16 | Member quota shape matches the table's multiplicity column (`0..1`/`1` → `Optional[T]`, `0..*` → `List[T]`) and the annotation equals the getter return type — the gate test verifies form only | 0022 | — | 3 |
 | 17 | The defining module matches the cited table's `Package` row | 0007 | LOCATION | 1 |
 | 18 | What `LOCATION` hands off (file shape, tail naming, an `X.py` + `X/` shadowing pair), the runtime import chain (explicit imports, `armodel.<ClassName>` resolves), and membership in neither `INTENTIONALLY_UNEXPORTED_MODULES` nor `KNOWN_NAME_COLLISION_CLASSES` | 0007 | — | 1, 3 |
-| 19 | The `# Spec:` line is in Rule 0002 form (single corpus, R4.3.1 fallback, or a dual-line Rule 0019 combine) | 0002, 0019 | SPECLINE | 7 |
+| 19 | The `# Spec:` line is in Rule 0002 form (single corpus, older-corpus fallback, or a dual-line Rule 0019 combine) | 0002, 0019 | SPECLINE | 7 |
 | 20 | The cited table id exists in the cited document and is captioned for this class | 0002 | CITATION | 1, 7 |
 | 21 | The checklist is one contiguous block above `__init__` | 0024 | BLOCK | 7 |
 | 22 | Block rows equal the class's methods in source order; a legacy 4- or 5-column block is a full re-sync (0023) | 0002, 0023 | ROWS | 1 (legacy block), else 7 |
 | 23 | Exactly one marker, present iff every row is `[x]`, immediately after the last `# Spec:` line | 0012.1 | STAMP | 8 |
 | 24 | Reader and writer entry points call a base helper (`readARObject`/`writeARObject`, `readReferrable`/`writeReferrable`, `readIdentifiable`/`writeIdentifiable`) — once, never zero times | 0025, 0013.1 | BASE | 5, 6 |
 | 25 | The writer emits schema elements in the XSD group's `xsd:sequence` order | 0029 | WRITE-ORDER | 6 |
-| 26 | A class whose XSD group differs between R4.3.1 and R23-11 has the matching release parser/writer override | 0030 | VERSION | 6 |
+| 26 | A class whose XSD group differs between its synced release and the base release has the matching release parser/writer override | 0030 | VERSION | 6 |
 | 27 | A constrained literal class declares `PATTERN` from the XSD facet (numerical subclasses exempt) | 0028 | PATTERN | 3 |
 | 28 | Every `naming`/`type`/`missing` deviation row is fixed and **removed**; only accepted deviations remain (`atpDerived`, `deprecated (atp.Status=removed)`, `added convenience property`, a Rule 0015 fixture carve-out, a user-confirmed Rule 0019 `legacy (…)` row) | 0014 | — | 8 |
 | 29 | `# Spec verified: <RELEASE>` is placed iff no to-fix deviation or Rule 0001.10 placeholder remains | 0012.1 | — | 8 |
-| 30 | The per-row `release` column and the marker's `<RELEASE>` record the corpus the text was actually read from (`R23-11`, or `R4.3.1` for a fallback class) — never one stamped for the other | 0002, 0016.3 | — | 1, 7 |
+| 30 | The per-row `release` column and the marker's `<RELEASE>` record the corpus the text was actually read from (the newest corpus carrying the table, or the older fallback release) — never one stamped for the other | 0002, 0016.3 | — | 1, 7 |
 | 31 | A Rule 0019 legacy merge is confirmed explicitly by the user — combine case only | 0019 | — | 8 |
+| 32 | Every element declared by the class's XSD group is emitted by the writer entry point **and** looked up by the reader entry point — presence, not order (an element nobody reads is silently dropped on parse; one nobody writes vanishes on save); `atp.Status="removed"` group elements still ship in the schema, so they are **modeled** as Rule 0019 legacy members with a `legacy (…)` provenance row (unmodeled → FAIL, unrecorded → WARN) | 0032 | XSD-MEMBERS, XSD-REMOVED | 5, 6 |
 
 **Reading the table:**
 
@@ -994,7 +1008,8 @@ value being the **exact XSD enumeration-facet spelling** (see Rule 0011).
   each value against the `Literal` column (`mmt.qualifiedName`).
 - Member **name**: spec literal → UPPER_SNAKE (`derivedFrom` → `DERIVED_FROM`).
 - Member **value**: the **exact enumeration facet of the XSD `--SIMPLE` simpleType**
-  (`src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd`) — for R23-11 classes this
+  (`src/armodel/validation/schemas/<release>/<schema>.xsd`, e.g. R23-11 →
+  `AUTOSAR_00052.xsd`) — for the synced release this
   is UPPER-KEBAB (`DERIVED_FROM = "DERIVED-FROM"`, `NoteTypeEnum.CAUTION = "CAUTION"`).
   The spec PDF/markdown literal (often camelCase) is the source for the member **name**,
   never the value. Find the simpleType by converting the class name to kebab-case with
@@ -1018,13 +1033,14 @@ value being the **exact XSD enumeration-facet spelling** (see Rule 0011).
 
 The class-level `Note` lives in the **class docstring**; per-attribute `Note`s live in
 inline `__init__` **comments** and getter/setter docstrings — all copied **verbatim from
-the markdown table** of the class's spec corpus (`autosar/R23-11/markdown/*.md`, or
-`autosar/R4.3.1/markdown/AUTOSAR_TPS_*.md` for a Rule 0016.3 fallback class — the
-release is recorded in the marker and the per-row `release` column), never summarized,
+the markdown table** of the class's spec corpus (`autosar/<release>/markdown/*.md`
+for the release the class syncs from — a Rule 0016.3 fallback class reads its older
+corpus; the release is recorded in the marker and the per-row `release` column),
+never summarized,
 paraphrased, or rephrased, and staying synced across AUTOSAR upgrades. **`__init__` has
 no docstring** —
 do not write the class `Note` into an `__init__` docstring (0012.2.4, 0012.2.5.2). The PDF
-(`autosar/R23-11/pdf/*.pdf`) is opened **only to read the page number** for the `p.NN` citation;
+(`autosar/<release>/pdf/*.pdf`, same release as the markdown) is opened **only to read the page number** for the `p.NN` citation;
 all `Note`/`Attribute`/`Base` text (and the `Table N.M` id) comes from the markdown. Sync
 is **wipe-then-rewrite**: every existing docstring in the file (class, method, member)
 is removed *before* the new spec text is written (0012.2.3), so no stale sentence
@@ -1045,9 +1061,10 @@ is one ordered procedure per class (Rule 0006's mechanical check only confirms t
   marker; `Implementation`, `Collection`, `CompositeRuleBasedValueSpecification` and 9
   more deferred the marker past `# Columns:` or all the way past the rows — each shape
   came from a different stamping pass, which is exactly the drift adjacency forbids.
-  `<RELEASE>` is the release of the corpus the class was synced from — `R23-11`
-  (`CP_TPS`/`FO_TPS` corpus, Nov 2023) or `R4.3.1` (pre-split corpus, Rule 0016.3
-  fallback: no R23-11 table anywhere). It is **written in Step 9b** (after the user
+  `<RELEASE>` is the release of the corpus the class was synced from — the newest
+  corpus under `autosar/` that carries its table (e.g. `R26-11` or `R23-11`), or an
+  older pre-split corpus (Rule 0016.3 fallback: no table in any newer corpus). It is
+  **written in Step 9b** (after the user
   confirms), not in
   Step 4/7/8 — a file that hasn't passed 9b carries the `# Spec:` line and method rows
   but no marker. Verify during every sync pass.
@@ -1096,7 +1113,7 @@ is one ordered procedure per class (Rule 0006's mechanical check only confirms t
    carries `# Spec: … <xsd-file> line <NNNN> (XSD-only; …)` and
    `# XSD verified: <xsd-file>` (Rule 0002) and the workflow is done — treat it like a
    `Spec verified` class. Otherwise continue.
-1. Locate the spec table in the **markdown** (`grep "Table N.M: <ClassName>" autosar/R23-11/markdown/AUTOSAR_*_TPS_*.md`) — its `Note`/`Attribute`/`Base` text and the `Table N.M` id are
+1. Locate the spec table in the **markdown of the class's corpus** (`grep "Table N.M: <ClassName>" autosar/<release>/markdown/*.md`, searching corpora newest-first; see Rule 0016.3) — its `Note`/`Attribute`/`Base` text and the `Table N.M` id are
    the extraction source; then read **only the page number** for the `p.NN` citation with the
    page-number script: `python .agents/skills/sync-autosar-class/pdf_page.py <ClassName>`
    (prints one line per match: `<release>/<pdf> | Table N.M: <ClassName> | p.<page>`; scan every
@@ -1334,6 +1351,19 @@ and a deviation table:
     `removed upstream: …; not modeled`, `added convenience property`,
     `legacy (<OLDER> Table N.M, pp.X-Y); removed in <TARGET>` — Rule 0019 merged
     legacy attribute; accepted once user-confirmed at 9b.
+  - **`atp.Status="removed"` members are legacy members: extract them, do not drop
+    them.** The release XSD still declares the element, so an ARXML carrying it passes
+    schema validation and must survive parse → write. Take the definition (type, kind,
+    multiplicity, `documentation` Note) from the release XSD and, where an older corpus
+    documents the member, from that corpus's table (last release where it was live —
+    e.g. R4.1.3/R4.3.1 in `autosar/`, `src/armodel/validation/schemas/`; the
+    `atp.Status="removed"` marker can lag the PDF by a release, so the PDF class tables
+    decide when it was dropped). Model it per Rule 0019 (optional legacy member,
+    getter/setter, reader + writer, dual `# Spec:` citation when the older table exists)
+    and record the `legacy (<OLDER> Table N.M, pp.X-Y); removed in <TARGET>, kept
+    because the <TARGET> XSD still declares it` row (Rule 0014). `audit_class.py`'s
+    `XSD-REMOVED` check (Rule 0032 step 6) fails a removed member that is missing from
+    the model.
 - **Stale rows are removed, not left:** a `naming`/`type`/`missing` row for a member that
   is now correctly implemented is removed in the same pass. A surviving such row means
   the field-to-spec cross-check has not actually been done.
@@ -1371,6 +1401,15 @@ rendering gap" guidance in Rule 0001.3.
   preserve. The Stale-XSD caveat in Rule 0001.3 (an XSD-only attribute absent from all
   verified-release PDF renderings behaves like `atp.Status="removed"`) reaches the same
   conclusion: no field.
+- **`atp.Status="removed"` members are the exception — they are modeled.** An XSD group
+  element whose own `appinfo` carries `atp.Status="removed"` still ships in the release
+  schema, so a document carrying it validates and must round-trip: extract its definition
+  (type, kind, multiplicity, `documentation`) from the release XSD and the older corpus
+  table, and add it as a Rule 0019 legacy member (optional field + accessors + reader +
+  writer) with the `legacy (…); removed in <TARGET>, kept because the <TARGET> XSD still
+  declares it` deviation row. `audit_class.py`'s `XSD-REMOVED` (Rule 0032 step 6) fails a
+  removed member that is not modeled. An XSD-only member *without* the marker, absent
+  from every PDF table, stays simply unmodeled (no deviation row).
 - **Scope.** This rule governs *attribute membership only*. It does **not** relax:
   - type-typing (Rule 0001.3 still applies — kept attributes use the spec-typed reader
     `getChildElementOptional…` / writer `setChildElementOptional…` helpers and
@@ -1384,8 +1423,10 @@ rendering gap" guidance in Rule 0001.3.
   markdown omit them. The synced model now matches the PDF: `ObdInfoServiceNeeds` and
   `ObdPidServiceNeeds` are attribute-less (inherit `DiagnosticCapabilityElement` only);
   `ObdMonitorServiceNeeds` keeps only `applicationDataTypeRef`, `eventNeedsRef`,
-  `unitAndScalingId`, `updateKind`. The dropped XSD-only members are not recorded as
-  deviations (they are simply not modeled).
+  `unitAndScalingId`, `updateKind`. The dropped XSD-only members are recorded as accepted
+  `removed upstream: …; not modeled` deviations where the XSD element carries
+  `atp.Status="removed"` (Rule 0032 `XSD-REMOVED`); members without that marker are simply
+  not modeled.
 
 ---
 
@@ -1443,26 +1484,28 @@ user adds is ordered as a member type.
 
 For each class K in the closure:
 
-1. `grep "Table N.M: K" autosar/R23-11/markdown/AUTOSAR_*_TPS_*.md` (`CP_TPS` +
-   `FO_TPS`).
-2. Found → record `source = markdown`, capture `Table N.M` id, table name, `Note`,
-   `Attribute` rows, `Base` column.
-3. Not found in R23-11 markdown → search the PDFs with the page-number script (`python .agents/skills/sync-autosar-class/pdf_page.py <ClassName>` — it scans `autosar/R23-11/pdf/AUTOSAR_*_TPS_*.pdf`)
-   for K's table.
+1. `grep "Table N.M: K" autosar/<release>/markdown/*.md`, newest corpus first (order
+   from `src/armodel/release.py`; `CP_TPS` + `FO_TPS` naming for R23-11 and later).
+2. Found → record `source = <release> markdown`, capture `Table N.M` id, table name,
+   `Note`, `Attribute` rows, `Base` column.
+3. Not found in the newest corpus markdown → search that release's PDFs with the
+   page-number script (`python .agents/skills/sync-autosar-class/pdf_page.py
+   <ClassName>` — it scans every `autosar/<release>/pdf/` directory) for K's table.
 4. Found in PDF only → record `source = pdf` and re-extract via the same markdown
    convention; if the PDF is the only carrier, mark `source = pdf-only`.
-5. **Not found in the R23-11 corpus → fall back to the R4.3.1 corpus:**
-   `grep "Table N.M: K" autosar/R4.3.1/markdown/AUTOSAR_TPS_*.md` (pre-split naming —
-   no `CP_`/`FO_` platform prefix). Found → record `source = R4.3.1 markdown`; not
-   found there → check `autosar/R4.3.1/pdf/` the same way. K then syncs **end-to-end
-   against R4.3.1**: `p.NN` from the R4.3.1 PDF, marker `# Spec verified: R4.3.1`, and
-   `release = R4.3.1` on every checklist row (Rule 0002 / Rule 0012.1). K is **not**
-   `missing` and **not** XSD-only.
-6. Not found in either corpus → record `source = missing`.
+5. **Not found in the newest corpus → walk the older corpora, newest-first:**
+   `grep "Table N.M: K" autosar/<release>/markdown/*.md` for each older release
+   present under `autosar/` (pre-split R4.x corpora use `AUTOSAR_TPS_*.md` — no
+   `CP_`/`FO_` platform prefix). Found → record `source = <release> markdown`; not
+   found there → check `autosar/<release>/pdf/` the same way. K then syncs
+   **end-to-end against that release**: `p.NN` from its PDF, marker
+   `# Spec verified: <release>`, and `release = <release>` on every checklist row
+   (Rule 0002 / Rule 0012.1). K is **not** `missing` and **not** XSD-only.
+6. Not found in any corpus → record `source = missing`.
 
-> **Class-scoped only.** The fallback switches the *whole class* to R4.3.1. If the
-> class **has** a target-release table but individual attributes exist only in the
-> older corpus, do **not** switch the class — apply **Rule 0019** (cross-release
+> **Class-scoped only.** The fallback switches the *whole class* to the older release.
+> If the class **has** a newest-release table but individual attributes exist only in
+> the older corpus, do **not** switch the class — apply **Rule 0019** (cross-release
 > legacy attribute merge) to those attributes instead.
 
 ### 16.4 Missing-class resolution (interactive, batched)
@@ -1477,8 +1520,9 @@ Per missing class, two mutually-exclusive options:
   tracker (Rule 0014) with reason `class not in markdown/PDF — skipped per user`.
   Any attribute of C that references it uses a placeholder (Rule 0001.10) and the
   `# Spec:` line stays without the stamp.
-- **Derive from XSD** — read `autosar/<release>/xsd/<schema>.xsd` (`R23-11` →
-  `AUTOSAR_00052.xsd`, `R4.3.1` → `AUTOSAR_00044.xsd`) for K's complexType. K is
+- **Derive from XSD** — read `autosar/<release>/xsd/<schema>.xsd`, else the bundled
+  `src/armodel/validation/schemas/<release>/<schema>.xsd` (release ↔ schema map in
+  `src/armodel/release.py`), for K's complexType. K is
   then synced as an XSD-only class: no `# Spec verified: <RELEASE>` marker
   (Rule 0002 / Rule 0012.1 exception). The `# Spec:` line names the upstream document
   when known and cites the XSD file **and line number** (`grep -n 'name="<K>"'
@@ -1563,8 +1607,8 @@ Input class: <InputClassName> · Generated: <YYYY-MM-DD> · Queue order = row or
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 - [x] `ParentJ` (base · markdown · Table C.D · commit abc1234)
 - [ ] `MemberK` (member · xsd-derived · XSD-only → `# XSD verified:` once synced (16.4))
-- [ ] `LegacyK` (member · R4.3.1 markdown · Table 6.200 → marker `R4.3.1` (16.3 fallback))
-- [ ] `C` (input · R23-11 markdown · Table X.Y)
+- [ ] `LegacyK` (member · older corpus (e.g. R4.3.1) markdown · Table 6.200 → marker = that release (16.3 fallback))
+- [ ] `C` (input · R26-11 markdown · Table X.Y)
 
 ## Not queued (16.4 decisions)
 - MemberK2 — Skip per user; deviation row recorded (Rule 0014).
@@ -1575,8 +1619,9 @@ Input class: <InputClassName> · Generated: <YYYY-MM-DD> · Queue order = row or
   last), with role · source (release + carrier) · table · notes in the parentheses. The parenthetical
   notes carry what later sessions need: `enum` (Steps 5/6 N/A — round-trip via
   the consuming class), `XSD-only` (no marker until synced, then
-  `# XSD verified: <xsd-file>` — 16.4), `R4.3.1 markdown` (16.3 fallback —
-  no R23-11 table; marker and per-row release = `R4.3.1`), `drift <RELEASE>` (re-opened
+  `# XSD verified: <xsd-file>` — 16.4), `<release> markdown` (16.3 fallback —
+  no table in the newest corpus; marker and per-row release = that older release),
+  `drift <RELEASE>` (re-opened
   row), and the commit hash once finished.
 - The class name in a row is **backticked** (`- [ ] `ParentK` (…)`).
   `scripts/regen_sync_todo.py` recognises only that shape: a row written
@@ -1622,7 +1667,7 @@ The 9-step workflow (Phase 1) consumes this file one row at a time.
 
 The parenthetical after the class name in the row format above is for the short,
 fixed fields only — role · source (release + carrier) · table id · a one-clause
-tag (`enum`, `XSD-only`, `R4.3.1 markdown`, `drift <RELEASE>`, the commit hash).
+tag (`enum`, `XSD-only`, `<release> markdown`, `drift <RELEASE>`, the commit hash).
 It is **not** a place for the Step 1 finding write-up, base-chain reasoning, or
 deviation analysis. That text is long and rich in markup (nested backticks,
 arrows, em/en dashes), and its presence on the same line as the `- [ ]`/`- [x]`
@@ -1700,8 +1745,8 @@ state (queue, Skip/XSD decisions) is lost the moment a session dies.
   rules. A FAIL is the one piece of evidence that a checked step drifted, which is why
   it re-opens steps.
 - **Already-verified short-circuit (Rule 0012.3; the Group22 header rule).** A queued
-  class whose own class body carries a marker for its own corpus (`R23-11`, or
-  `R4.3.1` for a 16.3 fallback class) is confirmed, not re-synced. All of:
+  class whose own class body carries a marker for its own corpus (its synced release,
+  e.g. `R23-11` or `R26-11`, or an older 16.3 fallback release) is confirmed, not re-synced. All of:
   (1) `audit_class.py <Class>` PASSes — a FAIL is drift, full workflow;
   (2) the checklist is 6-column (Rule 0023);
   (3) the five deviation checks find nothing new — base vs the spec `Base` closure,
@@ -1964,22 +2009,29 @@ exists to enforce.
 
 ## Rule 0019 — Cross-release legacy attribute merge (combine case) *(added after the ReferenceBase sync)*
 
-The Rule 0016.3 R4.3.1 fallback is **class-scoped** (fires only when the class has no
-table in the target corpus). This rule covers the **attribute-scoped** variant: the
-class has a target-release table (so it does **not** qualify for 16.3), but one or more
+The Rule 0016.3 fallback is **class-scoped** (fires only when the class has no
+table in any newer corpus). This rule covers the **attribute-scoped** variant: the
+class has a newest-release table (so it does **not** qualify for 16.3), but one or more
 of its legacy attributes are absent from that table while being documented — with full
-`Note` text — in an older verified corpus (e.g. R4.3.1).
+`Note` text — in an older verified corpus (R4.3.1, R4.2.1, R4.1.3, … any older
+`autosar/<release>/markdown` corpus).
 
 **Trigger — all three must hold:**
 
 1. The attribute is absent from the target release's PDF/markdown table (its PDF
    `Attribute` column, Rule 0001.3) — typically the XSD still carries it with
-   `atp.Status="removed"`.
-2. The attribute **is** documented in an older verified corpus table (e.g.
-   `autosar/R4.3.1/markdown/AUTOSAR_TPS_*.md`, class's older `Table N.M`).
+   `atp.Status="removed"`. A member carrying that marker on the **target** release is
+   always in scope here: the schema still declares it, so documents carrying it must
+   round-trip.
+2. The attribute **is** documented in an older verified corpus (e.g. the last release
+   where it was live — `autosar/<OLDER>/markdown/*.md` and/or that release's PDF class
+   table/diagram, or the release XSD's own `documentation` when no older table lists
+   it).
 3. Removing it would break the lossless integration round-trip (Rule 0013) over
    fixtures that carry the element — and **integration fixtures must never be edited**
-   to make a merge or removal pass (user constraint, applies project-wide).
+   to make a merge or removal pass (user constraint, applies project-wide). For an
+   `atp.Status="removed"` member this holds by construction: the release XSD declares
+   it, so a schema-valid document may carry it.
 
 **Decision — merge, do not remove:** keep the attribute as an **optional legacy
 member**: field `Optional[T]` (Rules 0001.4/0003), getter/setter pair, full reader and
@@ -2031,8 +2083,8 @@ to apply, the presence of a spec table in a verified corpus decides: Rule 0019 w
 - Editing integration fixture `.arxml` files to make a strict-removal round-trip pass.
 - Syncing the whole class "end-to-end" against the older corpus because one attribute
   lives there (class has a target table — 16.3 does not apply).
-- Omitting the older corpus's `# Spec:` line, or stamping `# Spec verified: R4.3.1`
-  on a class whose table is the target corpus.
+- Omitting the older corpus's `# Spec:` line, or stamping `# Spec verified: <OLDER>`
+  on a class whose table is the newest corpus.
 
 ## Rule 0020 — Variation point capability (VariationPointCapable mixin) *(added after the RootSwCompositionPrototype/Identifiable research, 2026-09-03)*
 
@@ -2486,7 +2538,9 @@ likely to have been skipped and least likely to be noticed.
 The 9-step workflow verifies the model against the spec table and the round-trip
 tests verify the writer against the parser — but both are blind to the *XML
 shape*: a writer and a parser that agree on a wrong shape round-trip cleanly
-forever. The R23-11 XSD (`autosar/R23-11/xsd/AUTOSAR_00052.xsd`, bundled and
+forever. The release XSD (the class's synced release, defaulting to the base release
+`R23-11` → `autosar/R23-11/xsd/AUTOSAR_00052.xsd`, bundled under
+`src/armodel/validation/schemas/`, and
 enforced by the parser/writer validation gates) is the serialization source of
 truth, and a synced class is not done until its emitted XML validates.
 
@@ -2585,13 +2639,19 @@ against the bundled R23-11 XSD, but round-trip tests passed because validation w
 in warning mode. Keep XSD validation on (Rule 0027) so such defects surface, and fix the
 emission order in the writer — never silence the check by opting out of validation.
 
+`WRITE-ORDER` compares only the order of the elements that *are* emitted. That every element
+the XSD group declares is actually emitted **and** read is *Rule 0032* (`XSD-MEMBERS`).
+
 ---
 
 ## Rule 0030 — Version-deviation classes override the parser/writer *(added after the multi-release reader/writer work, 2026-12-04)*
 
-A **version-deviation class** is a model class whose XSD group exists in two supported releases
-(R4.3.1 and R23-11) but whose group `xsd:sequence` differs (members added, removed, or
-reordered). The model stays the **union** of both releases; only the reader/writer diverge.
+A **version-deviation class** is a model class whose XSD group exists in two releases
+whose group `xsd:sequence` differs (members added, removed, or reordered). The model
+stays the **union** of those releases; only the reader/writer diverge. The override
+modules that exist today cover the parser/writer base release (`R23-11`) and R4.3.1; a
+class synced from a newer release is compared against the base release, and a differing
+group whose release has no module yet is reported as an INFO hand-off.
 
 ### 30.1 Class layout
 
@@ -2632,8 +2692,9 @@ Writer overrides are generated mechanically (never hand-copied) by
 
 ### 30.4 Validator
 
-`audit_class.py` reports `VERSION`. For every class whose group exists in both releases and
-differs:
+`audit_class.py` reports `VERSION`. For every class whose group exists in the class's
+synced release (its marker, else the base release) and differs from the comparison
+release (`R4.3.1` when the class is base-release-synced, else the base release):
 
 1. Read both XSD group sequences (filtering `atp.Status="removed"`).
 2. Collect the base writer's direct child tags and the base reader's read tags. The reader
@@ -2674,7 +2735,9 @@ The parser/writer token maps (`*_XML_MAP`) and their helpers (`_readEnumToken`/`
 - **Do not re-introduce token maps or reverse-lookup loops** for enum tokens. If a wire token is not
   a member, fix the enum's literals (or the document) — not the call site.
 - Gate: `tests/test_armodel/test_enum_xsd_gate.py` cross-checks the literals of every `AREnum`
-  subclass against the R4.3.1 and R23-11 XSD enumerations, per type and in both directions. The model
+  subclass against the R4.3.1 and R23-11 XSD enumerations, per type and in both directions; when a
+  newer corpus (e.g. R26-11) is added to `autosar/`, extend the gate to that release's enumerations
+  the same way. The model
   is the union of both releases: a literal active in only one release is legal, but every literal the
   release enumerates must be representable by the model. An enum whose *type* exists only in the newer
   release (R23-11-only feature domains: DDS_*, IPsec, IEEE1722, MACsec, TLS, newer DIAGNOSTIC_*, …)
@@ -2683,3 +2746,57 @@ The parser/writer token maps (`*_XML_MAP`) and their helpers (`_readEnumToken`/`
 - Checklist semantics are unchanged: the reader/writer columns for an enum-typed attribute are
   satisfied by the two helpers above; `audit_class.py` (Rule 0001.7 MEMBER) keeps treating enums as
   value-carried types and needs no per-member entry.
+
+---
+
+## Rule 0032 — XSD member coverage (read + write) *(added after the EcucDefinitionCollection audit gap, 2026-12-13)*
+
+Rule 0029 checks the order of what the writer emits; it never asks whether every element the
+class's XSD group declares is emitted **and** looked up. An element missing from one side is
+silent data loss — the reader drops it on parse, the writer drops it on save, and the
+round-trip tests still pass because both sides agree on the omission. Rule 0001.7 requires a
+reader element and a writer element per kept attribute; Rule 0027 requires the emitted XML to
+validate. `audit_class.py` enforces the coverage mechanically with the `XSD-MEMBERS` check:
+
+1. Read the release XSD group named after the class (`EcucDefinitionCollection` →
+   `ECUC-DEFINITION-COLLECTION`, `DiagnosticJ1939FreezeFrame` → `DIAGNOSTIC-J-1939-FREEZE-FRAME`)
+   and take the direct `xsd:element` children of its top-level `xsd:sequence`, skipping
+   `atp.Status="removed"` elements (they are the `XSD-REMOVED` check's subject, step 6).
+2. Trace the writer entry points (`write<Cls>` then `set<Cls>`) and the reader entry points
+   (`read<Cls>` then `get<Cls>`), following **every** same-side helper to three delegations deep —
+   class helper → base helper → base base helper (`readChapterBody` → `readIdentifiable` →
+   `readIdentifiableLevel`) — so a member written through inheritance counts as covered. Writer
+   tags are collected regardless of the parent element: this check asks *presence*, not position.
+3. Reader coverage counts tag literals in helper calls
+   (`self.getChildElement…(element, "TAG")`, `self.getChildValueSpecification(element, "TAG")`)
+   and `element.findall("./xmlns:TAG/*")` paths, normalized to the top-level segment.
+4. Verdicts: an element traced on **exactly one** side is a `FAIL` (asymmetric — real round-trip
+   loss; redo Steps 5 and 6 and add the missing reader/writer element). An element traced on
+   neither side is a `WARN`: the class models none of it, which the PDF table decides — an
+   XSD-only element stays unmodeled (Rule 0015) and the WARN is answered in 9b. A tag built from a
+   variable (`for tag, getter in (…)`) cannot be traced statically and warns instead of failing.
+   No matching group, no entry point, or an enum (serialized as an attribute value) is `INFO`/`ok`
+   and stays a 9b eye item.
+5. Run it whenever the class gains or changes a reader/writer element, and always in the 9a
+   battery (Rule 0006). Regression tests: `tests/test_scripts/test_audit_class_xsd_members.py`.
+6. **`XSD-REMOVED` — removed members must be extracted and modeled (the
+   `atp.Status="removed"` rule).** The same XSD group scan collects every direct
+   `xsd:element` whose `appinfo` carries `atp.Status="removed"` together with its
+   `mmt.qualifiedName` member name and source line. Such an element is still declared by
+   the release schema, so a document carrying it validates and must round-trip; the
+   definition is taken from the release XSD (`documentation`, type, kind, multiplicity)
+   plus the older corpus table where the member was live (Rule 0019). Verdicts:
+   - modeled **and** recorded in `docs/examples/method_deviation_by_class.md` as a
+     `legacy (…); removed in <TARGET>, kept because …` row → `ok`;
+   - modeled but unrecorded → `WARN` (add the provenance row);
+   - **not modeled → `FAIL`** (extract it from the older standard and add
+     field/accessor + reader/writer + tests);
+   - no removed group element, an enum, or no XSD group → `ok`/`INFO`.
+   The `atp.Status="removed"` marker can **lag the document by a release**; the removal
+   release cited in the tracker row comes from the PDF class tables (the authority,
+   Rule 0015). Worked case: `EcucCommonAttributes` lost
+   `configurationClassAffection`/`implementationConfigClass` in R4.2.1 (PDF), while the
+   XSD marks the elements removed only from R4.2.2 — both must still be modeled because
+   the R23-11 schema declares them.
+   Regression tests: `tests/test_scripts/test_audit_class_xsd_removed.py`.
+
