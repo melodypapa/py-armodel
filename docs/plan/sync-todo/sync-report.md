@@ -862,7 +862,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EcucFloatParamDef`                                     | [x] Done    | 454e47206b                               | Group19          |
 | `EcucForeignReferenceDef`                               | [x] Done    | 958007001d                               | Group19          |
 | `EcucFunctionNameDef`                                   | [ ] Deferred| e44edd9d6d                               | Group26          |
-| `EcucImplementationConfigurationClass`                  | [x] Done    | N/A                                      | Group26          |
+| `EcucImplementationConfigurationClass`                  | [x] Done    | 07d2c46c79                               | Group26          |
 | `EcucIndexableValue`                                    | [ ] Deferred| 7fa66d34f9                               | Group27          |
 | `EcucInstanceReferenceDef`                              | [ ] Deferred| c27549b512                               | Group26          |
 | `EcucInstanceReferenceValue`                            | [ ] Deferred| 9d34a15176                               | Group27          |

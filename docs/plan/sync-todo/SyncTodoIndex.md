@@ -1323,7 +1323,7 @@ Status: **15/78** completed
 | `EcucChoiceContainerDef`                        | [x] Done     | cab73ea931 |
 | `EcucDefinitionElement`                         | [x] Done     | 2c5a076a86 |
 | `EcucCommonAttributes`                          | [x] Done     | b5ba9d4e2f |
-| `EcucImplementationConfigurationClass`          | [x] Done     | N/A        |
+| `EcucImplementationConfigurationClass`          | [x] Done     | 07d2c46c79 |
 | `EcucAbstractConfigurationClass`                | [ ] Pending* | 6549a18aee |
 | `EcucValueConfigurationClass`                   | [ ] Pending* | 6549a18aee |
 | `EcucMultiplicityConfigurationClass`            | [ ] Pending* | 6549a18aee |
