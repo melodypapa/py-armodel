@@ -86,6 +86,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-04 (27 passed / 0 failed tests/test_armodel/models/M2/AUTOSARTemplates/SWComponentTemplate/test_EndToEndProtection.py, 3 passed / 0 failed tests/test_armodel/parser/test_EndToEndProtection.py, 5 passed / 0 failed tests/test_armodel/writer/test_writer_EndToEndProtection.py, 3 passed / 0 failed tests/test_armodel/models/test_member_annotations.py; neighbors: 1473 passed SWComponentTemplate model dir + test_arxml_parser_e2e + test_end_to_end_protection_i_signal_i_pdu + test_end_to_end_description + test_variation_point_capable_arobject (parser+writer) + test_arxml_parser_comspec + test_writer_sw_component + test_arxml_parser_dispatch + test_writer_arpackage_dispatch, 1 passed integration round-trip incl. SoftwareComponents.arxml; black/ruff/mypy clean, checklist==methods verified); 9b deferred to batch confirmation (user instruction)
 
 - [ ] `ConsistencyNeeds` — AtpBlueprint — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.99, p.222
+  - note (2026-12-13, `XSD-BASE`): direct base `AtpBlueprint` but the R23-11 complexType sequences `ATP-BLUEPRINTABLE` (→ `AtpBlueprintable`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_SoftwareComponentTemplate Table 4.99 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ImplicitCommunicationBehavior/__init__.py
   - Note: Rule 0023 legacy checklist (no release column) — stale `# Spec verified:` marker removed at
     session start, full re-sync, stamp WITHHELD this batch. Base FIXED AtpBlueprintable -> AtpBlueprint
@@ -927,6 +928,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-05 (audit_class.py BLOCK/ROWS clean, touched suites + full battery + black/ruff/mypy clean); 9b deferred to batch confirmation (user instruction); sync commit `3c11d9087`
 
 - [ ] `ApplicationValueSpecification` — CompositeRuleBasedValueArgument — R23-11 CP_TPS_SoftwareComponentTemplate Table 5.122, p.455
+  - note (2026-12-13, `XSD-BASE`): direct base `CompositeRuleBasedValueArgument` but the R23-11 complexType sequences `VALUE-SPECIFICATION` (→ `ValueSpecification`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_SoftwareComponentTemplate Table 5.122 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/CommonStructure/Constants/__init__.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)

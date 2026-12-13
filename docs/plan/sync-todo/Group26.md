@@ -431,6 +431,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-02 (321 passed test_ARPackage.py + batch-5 parser/writer tests + test_ServiceMapping.py; member-annotation gate 3 passed; ruff clean over src/tests/scripts); 9b deferred to batch confirmation (user instruction); sync commit `d488a5e4a`
   - note (Step 1): Base most-derived = DiagnosticMapping; attrs displayed order: actualEventRef, aliasEventRef; XSD own group l.37523 order ACTUAL-EVENT-REF → ALIAS-EVENT-REF; word-splits corrected (DiagnosticFimAliasEventGroup); reader/writer reuse readDiagnosticMapping/writeDiagnosticMapping
 - [ ] `DiagnosticFimFunctionMapping` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 5.37, p.265
+  - note (2026-12-13, `XSD-BASE`): direct base `ARObject` but the R23-11 complexType sequences `DIAGNOSTIC-SW-MAPPING` (→ `DiagnosticSwMapping`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 5.37 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)

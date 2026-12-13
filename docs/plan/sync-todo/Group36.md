@@ -672,6 +672,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a green (commit b4ee0768b); 9b deferred to batch confirmation (user instruction)
 
 - [ ] `AbstractClassTailoring` — DataFormatElementReference — R23-11 FO_TPS_StandardizationTemplate Table 6.20, p.101
+  - note (2026-12-13, `XSD-BASE`): direct base `Identifiable` but the R23-11 complexType sequences `CLASS-TAILORING` (→ `ClassTailoring`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_FO_TPS_StandardizationTemplate Table 6.20 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/Identifiable.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -744,6 +745,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a green (commit b4ee0768b); 9b deferred to batch confirmation (user instruction)
 
 - [ ] `ConcreteClassTailoring` — DataFormatElementScope — R23-11 FO_TPS_StandardizationTemplate Table 6.26, p.104
+  - note (2026-12-13, `XSD-BASE`): direct base `Identifiable` but the R23-11 complexType sequences `CLASS-TAILORING` (→ `ClassTailoring`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_FO_TPS_StandardizationTemplate Table 6.26 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/Identifiable.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -768,6 +770,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a green (commit b4ee0768b); 9b deferred to batch confirmation (user instruction)
 
 - [ ] `PrimitiveAttributeCondition` — AttributeCondition — R23-11 FO_TPS_StandardizationTemplate Table 6.28, p.104
+  - note (2026-12-13, `XSD-BASE`): direct base `AttributeCondition` but the R23-11 complexType sequences `ABSTRACT-VALUE-RESTRICTION` (→ `AbstractValueRestriction`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_FO_TPS_StandardizationTemplate Table 6.28 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -864,6 +867,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a green (commit b4ee0768b); 9b deferred to batch confirmation (user instruction)
 
 - [ ] `ConstraintTailoring` — DataFormatElementScope — R23-11 FO_TPS_StandardizationTemplate Table 6.36, p.117
+  - note (2026-12-13, `XSD-BASE`): direct base `DataFormatElementScope` but the R23-11 complexType sequences `RESTRICTION-WITH-SEVERITY` (→ `RestrictionWithSeverity`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_FO_TPS_StandardizationTemplate Table 6.36 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/Identifiable.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -876,6 +880,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a green (commit b4ee0768b); 9b deferred to batch confirmation (user instruction)
 
 - [ ] `SdgTailoring` — DataFormatElementScope — R23-11 FO_TPS_StandardizationTemplate Table 6.37, p.118
+  - note (2026-12-13, `XSD-BASE`): direct base `DataFormatElementScope` but the R23-11 complexType sequences `RESTRICTION-WITH-SEVERITY` (→ `RestrictionWithSeverity`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_FO_TPS_StandardizationTemplate Table 6.37 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/Identifiable.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)

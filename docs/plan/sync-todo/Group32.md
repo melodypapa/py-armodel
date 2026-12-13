@@ -448,6 +448,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a green; 9b deferred to batch confirmation (user instruction)
 
 - [ ] `DdsCpProvidedServiceInstance` — ARObject — R23-11 CP_TPS_SystemTemplate Table 6.153, p.473
+  - note (2026-12-13, `XSD-BASE`): direct base `ARObject` but the R23-11 complexType sequences `DDS-CP-SERVICE-INSTANCE` (→ `DdsCpServiceInstance`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_SystemTemplate Table 6.153 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py
   - Note: Step 1 — the attribute rows render after the caption while the header (Class/Package/Note/Base)
     renders before it (image/glyph interruption); rows verified line-by-line against XSD group

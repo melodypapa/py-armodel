@@ -73,6 +73,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - note (Step 1): concrete Class, Base ARElement; 6 attrs (container * aggr, definition/moduleDescription refs, ecucDefEdition, implementationConfigVariant, postBuildVariantUsed); 5 setters Optional-ized, getContainers returns typed field (Rule 0004), ECUC-DEF-EDITION via RevisionLabelString helper pair; XSD order DEFINITION-REF→ECUC-DEF-EDITION→IMPLEMENTATION-CONFIG-VARIANT→MODULE-DESCRIPTION-REF→POST-BUILD-VARIANT-USED→CONTAINERS; no deviations (tracker entry 3dcbb390d); no stamp (batch 9b)
 
 - [ ] `EcucContainerValue` — Identifiable — R23-11 CP_TPS_ECUConfiguration Table 2.48, p.119 (latest: R26-11 CP_TPS_ECUConfiguration Table 2.42, p.126)
+  - note (2026-12-13, `XSD-BASE`): direct base `Identifiable` but the R23-11 complexType sequences `ECUC-INDEXABLE-VALUE` (→ `EcucIndexableValue`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_ECUConfiguration Table 2.48 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/ECUCDescriptionTemplate.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
