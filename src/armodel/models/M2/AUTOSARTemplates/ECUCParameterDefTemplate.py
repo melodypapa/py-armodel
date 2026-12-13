@@ -417,7 +417,7 @@ class EcucAffectionEnum(AREnum):
 
     # EcucAffectionEnum method parity checklist:
     # Spec: R4.1.3/AUTOSAR_TPS_ECUConfiguration.pdf, Table E.9, p.241 (R4.1.3)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec verified: R4.1.3
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # (no methods) — enum value form serialized on consuming classes (Rules 0010-0011)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
