@@ -741,12 +741,23 @@ def _spec_package_rows() -> Dict[Tuple[str, str, str], str]:
                 m = caption_re.match(line)
                 if m:
                     caps.append((k, m.group(1), m.group(2)))
-            for b_start, b_end, cls_name, pkg in blocks:
-                if not cls_name or pkg is None:
+            for idx, (b_start, b_end, cls_name, pkg) in enumerate(blocks):
+                if pkg is None:
+                    continue
+                # An image/blank line can split the declaration from the Package
+                # row into two '|' runs. Let the orphaned Package fragment reuse
+                # the declaration of the immediately preceding nearby run.
+                declared = cls_name
+                if not declared:
+                    for prev_start, prev_end, prev_cls, _ in reversed(blocks[:idx]):
+                        if prev_cls and b_start - prev_end <= 5:
+                            declared = prev_cls
+                            break
+                if not declared:
                     continue
                 best: Optional[Tuple[int, str, str]] = None
                 for cap in caps:
-                    if _norm_caption(cap[2]) == _norm_caption(cls_name):
+                    if _norm_caption(cap[2]) == _norm_caption(declared):
                         dist = abs(cap[0] - b_start)
                         if best is None or dist < best[0]:
                             best = (dist, cap[1], cap[2])
