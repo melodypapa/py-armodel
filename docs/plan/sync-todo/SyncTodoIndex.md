@@ -234,7 +234,7 @@ Status: **95/95** completed
 | `SwGenericAxisParamType`               | [x] Done | 1eacd1a7a7 |
 | `SwRecordLayoutV`                      | [x] Done | ab363c687a |
 | `SwRecordLayout`                       | [x] Done | f8149880de |
-| `AsamRecordLayoutSemantics`            | [x] Done | 2acaf7a45f |
+| `AsamRecordLayoutSemantics`            | [x] Done | d434df8d4f |
 | `RecordLayoutIteratorPoint`            | [x] Done | 2acaf7a45f |
 | `SwRecordLayoutGroup`                  | [x] Done | 2acaf7a45f |
 | `GeneralAnnotation`                    | [x] Done | ab2daa7785 |

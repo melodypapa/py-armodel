@@ -102,7 +102,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ArraySizeHandlingEnum`                                 | [ ] Deferred| N/A                                      | Group28          |
 | `ArraySizeSemanticsEnum`                                | [ ] Deferred| N/A                                      | Group28          |
 | `ArrayValueSpecification`                               | [x] Done    | 043de7436d                               | Group3           |
-| `AsamRecordLayoutSemantics`                             | [x] Done    | 2acaf7a45f                               | Group3           |
+| `AsamRecordLayoutSemantics`                             | [x] Done    | d434df8d4f                               | Group3           |
 | `AssemblySwConnector`                                   | [x] Done    | 2a104a061c                               | Group2           |
 | `AssignFrameId`                                         | [ ] Deferred| e36b881da1                               | Group31          |
 | `AssignFrameIdRange`                                    | [ ] Deferred| e36b881da1                               | Group31          |
