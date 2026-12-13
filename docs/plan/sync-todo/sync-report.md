@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 960 | 50.2% |
+| [x] Done | 961 | 50.2% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 925 | 48.4% |
+| [ ] Deferred | 924 | 48.3% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -592,7 +592,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticFimAliasEventGroup`                          | [ ] Deferred| d488a5e4a8                               | Group26          |
 | `DiagnosticFimAliasEventGroupMapping`                   | [ ] Deferred| d488a5e4a8                               | Group26          |
 | `DiagnosticFimAliasEventMapping`                        | [ ] Deferred| d488a5e4a8                               | Group26          |
-| `DiagnosticFimEventGroup`                               | [ ] Deferred| N/A                                      | Group26          |
+| `DiagnosticFimEventGroup`                               | [x] Done    | 6b99b8560e                               | Group26          |
 | `DiagnosticFimFunctionMapping`                          | [ ] Deferred| 86bff0a4f2                               | Group26          |
 | `DiagnosticFreezeFrame`                                 | [ ] Deferred| 6c6c31d224                               | Group25          |
 | `DiagnosticFunctionIdentifier`                          | [ ] Deferred| dc026145a3                               | Group25          |
