@@ -1272,9 +1272,9 @@ STUBS = [
         "DiagnosticMapping",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Fim",
         "DiagnosticInhibitionMaskEnum",
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Fim",
         "AREnum",
     ),
     ("armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService", "DiagnosticIoControlClass", "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService", "DiagnosticServiceClass"),
