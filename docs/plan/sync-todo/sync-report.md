@@ -10,11 +10,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 928 | 47.0% |
+| [x] Done | 929 | 47.0% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 915 | 46.3% |
-| [ ] Implemented | 58 | 2.9% |
+| [ ] Implemented | 57 | 2.9% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 59 | 3.0% |
 
@@ -1751,7 +1751,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SwRecordLayout`                                        | [x] Done    | f8149880de                               | Group3           |
 | `SwRecordLayoutGroup`                                   | [x] Done    | 2acaf7a45f                               | Group3           |
 | `SwRecordLayoutGroupContent`                            | [x] Done    | 0f19d490d3                               | Group3           |
-| `SwRecordLayoutV`                                       | [ ] Implemented| 9c0c3f85f8                               | Group3           |
+| `SwRecordLayoutV`                                       | [x] Done    | ab363c687a                               | Group3           |
 | `SwServiceArg`                                          | [x] Done    | 545a9b0622                               | Group22          |
 | `SwSystemconst`                                         | [x] Done    | 984387dd0c                               | Group9           |
 | `SwSystemconstDependentFormula`                         | [x] Done    | f05e21d49e                               | Group8           |
