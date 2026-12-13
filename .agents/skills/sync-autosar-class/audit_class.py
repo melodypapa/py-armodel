@@ -97,6 +97,13 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            Table 9.16 ends in Referrable) silently drops the inherited
            SHORT-NAME from its XML while every checklist row reads [x].
 
+  XSD-BASE the model class's direct base is the class the release schema's
+           complexType names one group in — the schema-side cross-check of the
+           Base row. An independent second opinion for the case SPEC-BASE cannot
+           see: a citation that resolves to nothing (pre-split document name,
+           unreadable Base row) degrades SPEC-BASE to INFO, while the class
+           keeps a base the schema never names and hoists its members there.
+
   LOCATION the defining module matches the cited spec table's `Package` row
            (Rule 0007). A directory mismatch fails — the LifeCycleState
            pattern: a batch stub or a shared mega-module hosts the class in
@@ -286,6 +293,9 @@ def _corpus_of(doc: str, blk_lines: Sequence[str], line: str) -> str:
     """Corpus a citation belongs to: explicit ``<release>/`` prefix, then the marker,
     then the newest corpus that carries the document."""
     m = re.match(r"^# Spec:\s*(R?\d[\d.\-]*)/", line)
+    if m:
+        return m.group(1)
+    m = re.search(r"\(([A-Z]?\d[\d.\-]*)\)", line)
     if m:
         return m.group(1)
     release = _marker_release(blk_lines)
@@ -745,7 +755,7 @@ def _spec_package_rows() -> Dict[Tuple[str, str, str], str]:
     return out
 
 
-_CITATION_RE = re.compile(r"AUTOSAR_(?:(CP|FO|AP)_TPS_)?(\w+)\.pdf.*?Table\s+([0-9A-Z]+\.[0-9]+)")
+_CITATION_RE = re.compile(r"AUTOSAR_(?:(CP|FO|AP)_TPS_|TPS_)?(\w+)\.pdf.*?Table\s+([0-9A-Z]+\.[0-9]+)")
 
 
 def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
@@ -780,6 +790,14 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
     if doc not in docs:
         rep.info("CITATION", "cited document %s is not in the %s corpus — verify the citation by hand" % (doc, corpus))
         return
+    if table_id not in docs[doc]:
+        # The same document is re-numbered across releases (Table 2.10 is the
+        # implementation class in R4.1.3 and the abstract one in R4.2.1) — a cited
+        # table missing from the resolved corpus may exist in another one.
+        for other in _corpora():
+            if table_id in ((_spec_tables().get(other) or {}).get(doc) or {}):
+                corpus, docs = other, _spec_tables()[other]
+                break
     if table_id not in docs[doc]:
         rep.fail("CITATION", "`# Spec:` cites %s, Table %s, but that document has no such table — the citation cannot be verified" % (doc, table_id))
         return
@@ -1100,6 +1118,21 @@ def _most_derived(candidates: Set[str], base_map: Dict[str, List[str]]) -> Optio
     return best
 
 
+def _spec_base_row_any_corpus(doc: str, table_id: str) -> Optional[Tuple[str, ...]]:
+    """The Base row for `doc`/`table_id` in whichever corpus carries it.
+
+    An older-corpus class cites a pre-split document (`AUTOSAR_TPS_…`), whose
+    table often exists in no other release and whose marker is not written yet at
+    Step 7 — resolving by the newest corpus that merely carries the document
+    would miss the table and downgrade every base check to INFO."""
+    rows = _spec_base_rows()
+    for corpus in _corpora():
+        row = rows.get((corpus, doc, table_id))
+        if row:
+            return row
+    return None
+
+
 def check_spec_base(rep: Report, cls: str, blk_lines: Sequence[str], enum: bool) -> None:
     """Rule 0001.2, mechanical: the model class must derive the most-derived base
     the spec table's Base row names.
@@ -1117,7 +1150,10 @@ def check_spec_base(rep: Report, cls: str, blk_lines: Sequence[str], enum: bool)
     if enum:
         return
     specs = [x for x in blk_lines if x.startswith("# Spec:")]
-    if not specs or "xsd" in specs[0]:
+    if not specs:
+        return
+    if "xsd" in specs[0]:
+        rep.info("SPEC-BASE", "no PDF table to read a Base row from — the release schema's XSD-BASE line and the 9b eye check cover the hierarchy")
         return
     m = _CITATION_RE.search(specs[0])
     if not m:
@@ -1125,6 +1161,8 @@ def check_spec_base(rep: Report, cls: str, blk_lines: Sequence[str], enum: bool)
     platform, template, table_id = m.group(1), m.group(2), m.group(3)
     doc = f"AUTOSAR_{platform}_TPS_{template}" if platform else f"AUTOSAR_TPS_{template}"
     row = _spec_base_rows().get((_corpus_of(doc, blk_lines, specs[0]), doc, table_id))
+    if row is None:
+        row = _spec_base_row_any_corpus(doc, table_id)
     if row is None:
         rep.info("SPEC-BASE", "Table %s of %s carries no readable Base row — base verified by 9b eye check" % (table_id, doc))
         return
@@ -1160,6 +1198,95 @@ def check_spec_base(rep: Report, cls: str, blk_lines: Sequence[str], enum: bool)
         )
     else:
         rep.warn("SPEC-BASE", "%s derives %s, outside the Base row's modeled set %s — over-derivation or recorded deviation; verify by hand" % (cls, model_top, ", ".join(sorted(modeled))))
+
+
+@lru_cache(maxsize=None)
+def _xsd_complex_type_group_refs(cls: str) -> Optional[List[str]]:
+    """The ancestor-group chain the release schema's complexType declares for `cls`.
+
+    AUTOSAR schemas spell the whole inheritance chain out in the type's
+    `xsd:sequence` — `AR:AR-OBJECT`, then each ancestor group, closing with the
+    class's own group. A `complexContent/xsd:extension` form is normalised to
+    `[base, own]`. None when the type is absent or shaped otherwise (value-carried
+    primitives use simpleContent) — the caller then hands the hierarchy to 9b.
+    """
+    text = _xsd_text()
+    if not text:
+        return None
+    upper = _upper_group_name(cls)
+    try:
+        from lxml import etree
+
+        root = etree.fromstring(text.encode("utf-8"))
+        ns = {"x": "http://www.w3.org/2001/XMLSchema"}
+        types = root.xpath('//x:complexType[@name="%s"]' % upper, namespaces=ns)
+        if not types:
+            return None
+        ext = types[0].find("x:complexContent/x:extension", ns)
+        if ext is not None and ext.get("base"):
+            return [str(ext.get("base")).split(":")[-1], upper]
+        seq = types[0].find("x:sequence", ns)
+        if seq is None:
+            return None
+        refs = [str(g.get("ref")).split(":")[-1] for g in seq.findall("x:group", ns) if g.get("ref")]
+        return refs or None
+    except Exception:
+        return None
+
+
+@lru_cache(maxsize=None)
+def _tag_class_map() -> Dict[str, str]:
+    """UPPER-SNAKE XSD group name → modeled class name."""
+    return {_upper_group_name(name): name for name in _model_base_map()}
+
+
+def check_xsd_base(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
+    """Rule 0001.2, schema side: the direct Python base is the class the release
+    schema's complexType places one group in.
+
+    SPEC-BASE reads the Base row from the cited markdown, so a citation that
+    resolves to nothing (pre-split document name, unreadable Base row) silently
+    downgrades it to INFO. BASE only asks the entry points to call *some* ancestor
+    helper, and the model's own MRO always supplies one — a class that derives a
+    base the schema never names therefore passes both, plus every round-trip,
+    while its members sit one level away from where the schema puts them. The
+    complexType is release-local and machine-readable, so it is the independent
+    second opinion: compare the direct base with the group that precedes the
+    class's own group in the type's sequence.
+    """
+    if enum:
+        return
+    refs = _xsd_complex_type_group_refs(cls)
+    upper = _upper_group_name(cls)
+    if not refs:
+        rep.info("XSD-BASE", "no complexType sequence for %s in the release schema — hierarchy verified by 9b eye check" % upper)
+        return
+    if refs[-1] != upper:
+        rep.info("XSD-BASE", "complexType %s does not close with its own group (%s) — hierarchy verified by 9b eye check" % (upper, refs[-1]))
+        return
+    if len(refs) < 2:
+        rep.info("XSD-BASE", "complexType %s names no parent group — hierarchy verified by 9b eye check" % upper)
+        return
+    parent_tag = refs[-2]
+    parent = _tag_class_map().get(parent_tag)
+    base_map = _model_base_map()
+    bases = _late_binds().get(cls) or base_map.get(cls) or []
+    if not bases:
+        return
+    model_base = bases[0]
+    if parent is None:
+        rep.info("XSD-BASE", "parent group %s maps to no modeled class — hierarchy verified by 9b eye check" % parent_tag)
+        return
+    if model_base == parent:
+        rep.ok("XSD-BASE", "derives %s — the parent group the complexType sequences before the class's own" % parent)
+        return
+    msg = "%s derives %s but the release schema sequences %s (→ %s) as the parent group — the model hierarchy contradicts the schema, so members sit one level away from where the class owns them" % (cls, model_base, parent_tag, parent)
+    if model_base not in base_map:
+        rep.warn("XSD-BASE", msg + "; the modeled base is not a repo class — verify by hand")
+    elif any(x.startswith(("# Spec verified:", "# XSD verified:")) for x in blk_lines):
+        rep.fail("XSD-BASE", msg)
+    else:
+        rep.warn("XSD-BASE", msg + "; unmarked class, settle it at 9b before stamping")
 
 
 def check_stamp(rep: Report, blk_lines: Sequence[str]) -> None:
@@ -2712,6 +2839,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_citation(rep, cls, blk_lines)
     check_location(rep, cls, blk_lines, path)
     check_spec_base(rep, cls, blk_lines, enum)
+    check_xsd_base(rep, cls, enum, blk_lines)
     check_docs(rep, node, blk_lines, enum)
     check_spacing(rep, lines, start, end)
     check_type_comments(rep, lines, start, end)

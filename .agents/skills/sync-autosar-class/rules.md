@@ -107,6 +107,20 @@ The class must reflect the AUTOSAR PDF specification for its attributes.
   add the second chain via Python multiple inheritance.
 - "`InstanceRef`"-named classes take their base from the spec `Base` column — the name
   and `context`/`target` shape do **not** justify a `RefType`/`AtpInstanceRef` base.
+- **The schema is the second opinion on the base, and it is mechanical.** Every
+  AUTOSAR complexType spells the inheritance chain out in its `xsd:sequence`:
+  `AR:AR-OBJECT`, then one `xsd:group ref` per ancestor, closing with the class's own
+  group. The model's direct base must be the class of the group right before the own
+  group (`AR:AR-OBJECT` → `ARObject`). `audit_class.py XSD-BASE` compares exactly
+  that, and it is the check that survives a citation the `SPEC-BASE` reader cannot
+  resolve. The failure it caught (`EcucImplementationConfigurationClass`, 2026-12-13)
+  is the dangerous shape: the class derived `EcucAbstractConfigurationClass` and let
+  the two members live there, so `SPEC-BASE` (reading an older-corpus `Base` row that
+  the resolver had mis-named) stayed INFO, `BASE` was satisfied by the model's own
+  MRO, every round-trip passed — and the members sat one level away from the class
+  the schema says owns them. When a table's `Base` row and the schema disagree, the
+  schema wins the hierarchy question (it is what the parser/writer actually
+  serialize); record the discrepancy as a deviation and say which side was followed.
 
 ### 1.3 Attribute-level completeness
 
@@ -822,7 +836,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | # | 9b check | Rule | Audit | Redo step |
 |---|---|---|---|---|
 | 1 | Spec table is headed `Class` (not `Enumeration`); every spec `Attribute` row has a field + accessor pair | 0001.1 | — | 1, 3 |
-| 2 | Python base is the most-derived modeled class of the spec `Base` chain; `__init__` signature matches (`ARObject`→`(self)`, `Referrable`/`Identifiable`→`(self, parent, short_name)`) | 0001.2 | SPEC-BASE | 3 |
+| 2 | Python base is the most-derived modeled class of the spec `Base` chain; `__init__` signature matches (`ARObject`→`(self)`, `Referrable`/`Identifiable`→`(self, parent, short_name)`) — compare the **direct** base; "the chain eventually reaches `ARObject`" does not satisfy a `Base` row of `ARObject` | 0001.2 | SPEC-BASE | 3 |
 | 3 | No N:1 collapse, shadowing rename, whole-class stub, or flattened inherited members; field, parser and writer types are exactly the PDF's (no `ARNumerical` where the PDF says `PositiveInteger`, no `ARLiteral` where it says an enum); no untyped accessors | 0001.3 | — | 1, 3 |
 | 4 | Field base name verbatim from the `Attribute` column with the Kind suffix (`ref`→`Ref`/`Refs`, `tref`→`TRef`, `iref`→`IRef`/`IRefs`); a singular spec-`*` name still maps to a plural list + plural accessors | 0001.5 | NAME, TREF | 1, 3 |
 | 5 | `createXxx(short_name)` for every child whose model MRO reaches `Referrable` | 0001.6 | CREATE | 3 |
@@ -853,6 +867,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 30 | The per-row `release` column and the marker's `<RELEASE>` record the corpus the text was actually read from (the newest corpus carrying the table, or the older fallback release) — never one stamped for the other | 0002, 0016.3 | — | 1, 7 |
 | 31 | A Rule 0019 legacy merge is confirmed explicitly by the user — combine case only | 0019 | — | 8 |
 | 32 | Every element declared by the class's XSD group is emitted by the writer entry point **and** looked up by the reader entry point — presence, not order (an element nobody reads is silently dropped on parse; one nobody writes vanishes on save); `atp.Status="removed"` group elements still ship in the schema, so they are **modeled** as Rule 0019 legacy members with a `legacy (…)` provenance row (unmodeled → FAIL, unrecorded → WARN) | 0032 | XSD-MEMBERS, XSD-REMOVED | 5, 6 |
+| 33 | The direct Python base is the class the release schema's complexType sequences as the parent group (`AR:AR-OBJECT` when the type lists no modeled parent) — the schema-side cross-check of row 2, independent of whether the citation resolved | 0001.2 | XSD-BASE | 3 |
 
 **Reading the table:**
 
@@ -2588,6 +2603,20 @@ silently drops the inherited members (SHORT-NAME, LONG-NAME, UUID) from its
 XML. Late-bound classes (the `__bases__ = (ARElement,)` pattern) are judged by
 their effective runtime chain. Over-derivation warns: it may be a recorded
 deviation.
+
+**XSD-BASE (audit) — the schema side of the same question:** the check reads the
+release schema's complexType for the class, whose `xsd:sequence` lists the
+ancestor groups root-first and closes with the class's own group, and compares
+the **direct** Python base with the group preceding the own one. It is the check
+that still runs when `SPEC-BASE` cannot: an XSD-only class (no PDF table) and a
+citation whose document or table is re-numbered across releases both leave
+`SPEC-BASE` at INFO. A marked class whose direct base contradicts the schema
+FAILs. Two lessons are baked into it, both from
+`EcucImplementationConfigurationClass` (2026-12-13): a table's `Base` row is
+satisfied only by the direct base, never by "the chain reaches it eventually";
+and a class whose members come from an XSD group must take its base from the
+complexType's sequence, not from whichever existing class already carries those
+members.
 
 ## Rule 0028 — Constrained literal classes carry `PATTERN` *(added after the primitive pattern validation feature, 2026-10-14)*
 
