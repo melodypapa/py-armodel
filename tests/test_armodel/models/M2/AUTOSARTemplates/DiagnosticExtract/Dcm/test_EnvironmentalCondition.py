@@ -3,6 +3,7 @@
 DiagnosticCompareTypeEnum (Table 4.40, p.83).
 DiagnosticEnvDataCondition (Table 4.41, p.84).
 DiagnosticEnvDataElementCondition (Table 4.42, p.85).
+DiagnosticEnvModeCondition (Table 4.43, p.89).
 """
 
 import pytest
@@ -12,6 +13,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondi
     DiagnosticCompareTypeEnum,
     DiagnosticEnvDataCondition,
     DiagnosticEnvDataElementCondition,
+    DiagnosticEnvModeCondition,
 )
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import DiagnosticEnvCompareCondition
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import DataPrototypeInSystemInstanceRef
@@ -147,3 +149,22 @@ class TestDiagnosticEnvDataElementCondition:
         assert condition.getSwDataDefProps().getBaseTypeRef().getValue() == "/DataTypes/BaseTypes/uint8"
         condition.setSwDataDefProps(None)
         assert condition.getSwDataDefProps() is props
+
+
+class TestDiagnosticEnvModeCondition:
+    """Fresh spec-derived tests for DiagnosticEnvModeCondition (Table 4.43, p.89)."""
+
+    def test_initialization(self):
+        condition = DiagnosticEnvModeCondition()
+        assert condition.getModeElementRef() is None
+        assert isinstance(condition, DiagnosticEnvCompareCondition)
+
+    def test_get_set_mode_element_ref(self):
+        condition = DiagnosticEnvModeCondition()
+        ref = RefType()
+        ref.setDest("DIAGNOSTIC-ENV-BSW-MODE-ELEMENT")
+        ref.setValue("/AUTOSAR/DiagEnvConditions/Env1/ModeElements/BswMode1")
+        assert condition.setModeElementRef(ref) is condition
+        assert condition.getModeElementRef() is ref
+        assert condition.setModeElementRef(None) is condition
+        assert condition.getModeElementRef() is ref

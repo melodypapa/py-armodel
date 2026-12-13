@@ -471,14 +471,18 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticCommonProps 
     DiagnosticEventCombinationReportingBehaviorEnum,
     DiagnosticOccurrenceCounterProcessingEnum,
 )
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import DiagnosticCompareTypeEnum, DiagnosticEnvDataCondition, DiagnosticEnvDataElementCondition
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import (
+    DiagnosticCompareTypeEnum,
+    DiagnosticEnvDataCondition,
+    DiagnosticEnvDataElementCondition,
+    DiagnosticEnvModeCondition,
+)
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution import DiagnosticContributionSet, DiagnosticProtocol, DiagnosticServiceTable
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import (
     DiagnosticEnvBswModeElement,
     DiagnosticEnvCompareCondition,
     DiagnosticEnvConditionFormula,
     DiagnosticEnvConditionFormulaPart,
-    DiagnosticEnvModeCondition,
     DiagnosticEnvModeElement,
     DiagnosticEnvSwcModeElement,
     DiagnosticEnvironmentalCondition,

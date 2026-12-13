@@ -1062,7 +1062,7 @@ STUBS = [
         "DiagnosticEnvCompareCondition",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition",
         "DiagnosticEnvModeCondition",
         "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition",
         "DiagnosticEnvCompareCondition",
