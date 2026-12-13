@@ -1906,6 +1906,12 @@ class TestEcucIntegerParamDef:
     the EcucIntegerParamDef class, including its initialization and methods.
     """
 
+    def test_derives_ecuc_parameter_def(self):
+        """
+        Test that EcucIntegerParamDef derives EcucParameterDef per the Table 2.16 Base row.
+        """
+        assert EcucIntegerParamDef.__mro__[1] is EcucParameterDef
+
     def test_initialization(self):
         """
         Test EcucIntegerParamDef class initialization.
