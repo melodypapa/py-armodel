@@ -1267,7 +1267,7 @@ Status: **1/75** completed
 
 ## Group26
 
-Status: **6/75** completed
+Status: **7/75** completed
 
 | Class Name                                      | Status       | Commit ID  |
 | ----------------------------------------------- | ------------ | ---------- |
@@ -1316,7 +1316,7 @@ Status: **6/75** completed
 | `CpSwClusterToDiagRoutineSubfunctionMapping`    | [ ] Pending* | 9c0046237b |
 | `CpSwClusterResourceToDiagFunctionIdMapping`    | [ ] Pending* | 9c0046237b |
 | `EcucDefinitionCollection`                      | [x] Done     | cd577e1361 |
-| `EcucModuleDef`                                 | [ ] Pending* | 3dd8367d26 |
+| `EcucModuleDef`                                 | [x] Done     | 738f8349b9 |
 | `EcucContainerDef`                              | [ ] Pending* | d497b88ae7 |
 | `EcucParamConfContainerDef`                     | [ ] Pending* | 571d1bb8d7 |
 | `EcucChoiceContainerDef`                        | [ ] Pending* | 416e583ff2 |

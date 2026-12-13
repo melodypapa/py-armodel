@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 964 | 50.4% |
+| [x] Done | 965 | 50.4% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 921 | 48.1% |
+| [ ] Deferred | 920 | 48.1% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -833,7 +833,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EcucIntegerParamDef`                                   | [ ] Deferred| 62c89e7a96                               | Group26          |
 | `EcucLinkerSymbolDef`                                   | [x] Done    | 776f61b1df                               | Group19          |
 | `EcucModuleConfigurationValues`                         | [ ] Deferred| 963ae8fcfc                               | Group27          |
-| `EcucModuleDef`                                         | [ ] Deferred| 3dd8367d26                               | Group26          |
+| `EcucModuleDef`                                         | [x] Done    | 738f8349b9                               | Group26          |
 | `EcucMultilineStringParamDef`                           | [ ] Deferred| fdee6f9a41                               | Group26          |
 | `EcucMultiplicityConfigurationClass`                    | [ ] Deferred| 6549a18aee                               | Group26          |
 | `EcucNumericalParamValue`                               | [ ] Deferred| c2eb1c04d2                               | Group27          |
