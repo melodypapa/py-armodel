@@ -8,7 +8,7 @@ Class-availability lifecycle: `Created` = the class exists in src as an empty st
 
 ## Group1
 
-Status: **73/75** completed
+Status: **74/75** completed
 
 | Class Name                              | Status          | Commit ID  |
 | --------------------------------------- | --------------- | ---------- |
@@ -46,7 +46,7 @@ Status: **73/75** completed
 | `AtpStructureElement`                   | [x] Done        | 5eff088fa5 |
 | `AtpDefinition`                         | [x] Done        | 38eb1e817c |
 | `BlueprintPolicy`                       | [x] Done        | f5f5084e36 |
-| `AtpBlueprint`                          | [ ] Implemented | 043de7436d |
+| `AtpBlueprint`                          | [x] Done        | 043de7436d |
 | `AtpBlueprintable`                      | [x] Done        | b7cf03094f |
 | `AtpBlueprintMapping`                   | [x] Done        | 493e272da6 |
 | `ApplicationDeferredDataType`           | [x] Done        | abdfbf1d96 |

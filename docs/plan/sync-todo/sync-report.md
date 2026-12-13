@@ -10,11 +10,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 921 | 46.7% |
+| [x] Done | 922 | 46.8% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 916 | 46.5% |
-| [ ] Implemented | 60 | 3.0% |
+| [ ] Implemented | 59 | 3.0% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 59 | 3.0% |
 
@@ -111,7 +111,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `AsynchronousServerCallResultPoint`                     | [x] Done    | 724f490c7a                               | Group2           |
 | `AsynchronousServerCallReturnsEvent`                    | [x] Done    | a706fd368b                               | Group12          |
 | `AtomicSwComponentType`                                 | [ ] Deferred| 184f2d7e82                               | Group27          |
-| `AtpBlueprint`                                          | [ ] Implemented| 043de7436d                               | Group1           |
+| `AtpBlueprint`                                          | [x] Done    | 043de7436d                               | Group1           |
 | `AtpBlueprintMapping`                                   | [x] Done    | 493e272da6                               | Group1           |
 | `AtpBlueprintable`                                      | [x] Done    | b7cf03094f                               | Group1           |
 | `AtpDefinition`                                         | [x] Done    | 38eb1e817c                               | Group1           |
