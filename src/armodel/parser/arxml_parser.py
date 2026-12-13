@@ -7022,6 +7022,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readConsistencyNeeds(self, element: ET.Element, consistency_needs: ConsistencyNeeds):
         self.logger.debug("readConsistencyNeeds %s" % consistency_needs.getShortName())
         self.readIdentifiable(element, consistency_needs)
+        consistency_needs.setShortNamePattern(self.getChildElementOptionalString(element, "SHORT-NAME-PATTERN"))
         self.readConsistencyNeedsDpgDoesNotRequireCoherencys(element, consistency_needs)
         self.readConsistencyNeedsDpgRequiresCoherencys(element, consistency_needs)
         self.readConsistencyNeedsRegDoesNotRequireStabilitys(element, consistency_needs)
@@ -22049,6 +22050,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readLifeCycleState(self, element: ET.Element, lc_state: LifeCycleState) -> LifeCycleState:
         self.logger.debug("Read LifeCycleState <%s>" % lc_state.getShortName())
         self.readIdentifiable(element, lc_state)
+        lc_state.setShortNamePattern(self.getChildElementOptionalString(element, "SHORT-NAME-PATTERN"))
         return lc_state
 
     def readLifeCycleStateDefinitionGroupLcStates(self, element: ET.Element, group: LifeCycleStateDefinitionGroup):

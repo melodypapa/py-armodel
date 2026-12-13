@@ -8,7 +8,7 @@ Rule 0019 legacy pattern (optional field + getter + setter + reader + writer, tr
 `scripts/gen_legacy_removed_backlog.py`; the name in the last column is the mechanical camelCase guess and
 must be re-verified against the last live release table at Step 1.
 
-## Queue (130 classes, 244 members)
+## Queue (129 classes, 243 members)
 
 | Class | XSD group | Element | Suggested member |
 | --- | --- | --- | --- |
@@ -18,7 +18,6 @@ must be re-verified against the last live release table at Step 1.
 | `ApplicationEndpoint` | `APPLICATION-ENDPOINT` | `SERIALIZATION-TECHNOLOGY-REF` | `serializationTechnologyRef` |
 | `ArgumentDataPrototype` | `ARGUMENT-DATA-PROTOTYPE` | `TYPE-BLUEPRINTS` | `typeBlueprints` |
 | `AssignFrameId` | `ASSIGN-FRAME-ID` | `MESSAGE-ID` | `messageId` |
-| `AtpBlueprint` | `ATP-BLUEPRINT` | `SHORT-NAME-PATTERN` | `shortNamePattern` |
 | `BaseTypeDirectDefinition` | `BASE-TYPE-DIRECT-DEFINITION` | `MAX-BASE-TYPE-SIZE` | `maxBaseTypeSize` |
 | `BlueprintFormula` | `BLUEPRINT-FORMULA` | `ECUC-QUERY-REF` | `ecucQueryRef` |
 | `BswImplementation` | `BSW-IMPLEMENTATION` | `DEBUG-INFOS` | `debugInfos` |

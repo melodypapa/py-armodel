@@ -6002,6 +6002,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("writeConsistencyNeeds %s" % consistency_needs.getShortName())
         child_element = ET.SubElement(element, "CONSISTENCY-NEEDS")
         self.writeIdentifiable(child_element, consistency_needs, write_variation_point=False)
+        self.setChildElementOptionalString(child_element, "SHORT-NAME-PATTERN", consistency_needs.getShortNamePattern())
         self.writeConsistencyNeedsDpgDoesNotRequireCoherencys(child_element, consistency_needs)
         self.writeConsistencyNeedsDpgRequiresCoherencys(child_element, consistency_needs)
         self.writeConsistencyNeedsRegDoesNotRequireStabilitys(child_element, consistency_needs)
@@ -22201,6 +22202,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if lc_state is not None:
             child_element = ET.SubElement(element, "LIFE-CYCLE-STATE")
             self.writeIdentifiable(child_element, lc_state)
+            self.setChildElementOptionalString(child_element, "SHORT-NAME-PATTERN", lc_state.getShortNamePattern())
 
     def writeLifeCycleStateDefinitionGroupLcStates(self, element: ET.Element, group: LifeCycleStateDefinitionGroup):
         lc_states = group.getLcStates()
