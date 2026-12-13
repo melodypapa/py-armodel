@@ -2564,24 +2564,25 @@ class EcucQueryExpression(ARObject):
         return self
 
 
-class EcucModuleDef(EcucDefinitionElement):
+class EcucModuleDef(EcucDefinitionElement, AtpBlueprintable):
     """Used as the top-level element for configuration definition for Software Modules, including BSW and RTE as well as ECU Infrastructure. Tags: atp.recommendedPackage=EcucModuleDefs"""
 
     # EcucModuleDef method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.2, p.32
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addSupportedConfigVariant       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createEcucChoiceContainerDef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createEcucParamConfContainerDef [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getApiServicePrefix             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getContainers                   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getPostBuildVariantSupport      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getRefinedModuleDefRef          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getSupportedConfigVariants      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setApiServicePrefix             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getContainers                   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] createEcucParamConfContainerDef [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createEcucChoiceContainerDef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getPostBuildVariantSupport      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setPostBuildVariantSupport      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getRefinedModuleDefRef          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setRefinedModuleDefRef          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getSupportedConfigVariants      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] addSupportedConfigVariant       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
@@ -2678,7 +2679,7 @@ class EcucModuleDef(EcucDefinitionElement):
         """
         return self.supportedConfigVariants
 
-    def addSupportedConfigVariant(self, value: Optional[EcucConfigurationVariantEnum]):
+    def addSupportedConfigVariant(self, value: Optional[EcucConfigurationVariantEnum]) -> EcucModuleDef:
         """
         Specifies which ConfigurationVariants are supported by this software module. This attribute is optional if the EcucModuleDef has the category STANDARDIZED_MODULE_DEFINITION. If the category attribute of the EcucModuleDef is set to VENDOR_SPECIFIC_MODULE_DEFINITION then this attribute is mandatory.
         A None value is a no-op.
