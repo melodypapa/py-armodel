@@ -979,3 +979,38 @@ class TriggerToSignalMapping(DataMapping):
         if value is not None:
             self.triggerIRef = value
         return self
+
+
+class ApplicationErrorMapping(ARObject):
+    """
+    In client server communication, the server may return any value within the application error range. The ApplicationError is mapped to the responseGroup.
+    """
+
+    # ApplicationErrorMapping method parity checklist:
+    # Spec: R4.1.3/AUTOSAR_TPS_SystemTemplate.pdf, Table 5.24, p.135 (R4.1.3)
+    # Spec verified: R4.1.3
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+    # [x] getSystemSignal  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setSystemSignal  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+
+    def __init__(self):
+        super().__init__()
+
+        # Reference to the SystemSignal with the ApplicationError.
+        self.systemSignal: Optional[RefType] = None
+
+    def getSystemSignal(self) -> Optional[RefType]:
+        """
+        Reference to the SystemSignal with the ApplicationError.
+        """
+        return self.systemSignal
+
+    def setSystemSignal(self, value: Optional[RefType]) -> ApplicationErrorMapping:
+        """
+        Reference to the SystemSignal with the ApplicationError.
+        A None value is a no-op and does not overwrite an existing systemSignal.
+        """
+        if value is not None:
+            self.systemSignal = value
+        return self

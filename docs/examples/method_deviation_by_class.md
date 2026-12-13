@@ -5459,3 +5459,15 @@ No deviations — all four Table 4.2 `Attribute` rows modeled 1:1 in displayed o
 
 **Note:** Synced 2026-12-14 from R4.3.1 Table B.6 (page 613 confirmed with `pdf_page.py`), combining both page-split fragments and normalizing the PDF-extraction space-wrapped identifiers (`contextC omponent` → `contextComponent`, `SwComponentP rototype` → `SwComponentPrototype`, etc.). Most-derived base `AtpInstanceRef` (XSD complexType sequences `AR:AR-OBJECT` → `AR:ATP-INSTANCE-REF` → own group); class docstring and every member `Tags:`/`Stereotypes:` tail copied verbatim. Reader/writer reach `readARObject`/`writeARObject` exactly once each and emit/read the six XSD group elements in `sequenceOffset` order (20/30/40/50/60/70). Location decision: the backlog's "new `Transformer.py`" target was corrected to the existing `Transformer/InstanceRef.py` — `audit_class.py LOCATION` maps the R4.3.1 spec Package row `…::Transformer::InstanceRef` to that module, creating `Transformer.py` would be shadowed by the existing `Transformer/` package, and the class is exported through `Transformer/__init__.py` → `models/__init__.py`. Stamp withheld — written only after 9b confirmation.
 
+
+## `ApplicationErrorMapping`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf`  | **page:** 135 (Table 5.24)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::DataMapping`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/DataMapping.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `ApplicationErrorMapping` (class) | `ARObject` | `ApplicationErrorMapping` | `ARObject` | class | `legacy (R4.1.3 Table 5.24, p.135); removed in R23-11, kept because the R23-11 XSD still declares it` — group `APPLICATION-ERROR-MAPPING` (`AUTOSAR_00052.xsd` L3641) and complexType `APPLICATION-ERROR-MAPPING` (L3666) both carry `atp.Status="removed"`; no R23-11 table, but R4.1.3 documents the class, so a schema-valid document carrying it must round-trip |
+| `systemSignal` | `Optional[RefType]` | `systemSignal` | `SystemSignal` | ref | multiplicity: PDF table says `1`, XSD element `SYSTEM-SIGNAL-REF` is `minOccurs="0"`; modeled as `Optional[RefType]` (0..1) so XSD validation passes — accepted XSD-vs-table discrepancy |
+
+**Note:** Synced 2026-12-14 from R4.1.3 Table 5.24 (page 135 confirmed with `pdf_page.py`). Normalized the PDF-extraction space-wrapped identifier (`systemSig nal` → `systemSignal`). Most-derived base `ARObject`; class docstring and the single member Note copied verbatim. Reader/writer reach `readARObject`/`writeARObject` exactly once each and read/write the one XSD group element `SYSTEM-SIGNAL-REF`. No integration fixture carries this element (round-trip covered by the parser/writer test files). Stamp withheld — written only after 9b confirmation.
