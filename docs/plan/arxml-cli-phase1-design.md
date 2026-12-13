@@ -28,22 +28,52 @@ py-armodel has complete PortInterface / AtomicSwComponent model classes and a ro
 
 ## Layout
 
-New package `src/armodel/cli/arxml_cli/` (compact mirror of rhapsody-cli layering; existing CLI modules untouched):
+New package `src/armodel/cli/arxml_cli/` with the **same folder structure as `../rhapsody-cli`** (`src/rhapsody_cli/`); existing CLI modules untouched:
 
-| File | Purpose |
-|---|---|
-| `errors.py` | `CliError(message, exit_code, category, hint)` |
-| `support.py` | `AbstractAction` base (`register(subparsers)` / `run(ns)`), document load/save via `ARXMLParserFactory.create_from_file` / `ARXMLWriterFactory.create_for_document` (`armodel/arxml_io.py`), `emit_result()`, path resolution on top of `document.find()` with "stopped at X" reporting |
-| `payload.py` | JSON payload loading (inline `{...}` string, file path, `--input FILE`, `-` = stdin), unknown-key warnings, per-command schema registry for `--print-schema` |
-| `catalog.py` | `arxml-cli help` catalog derived from the live registry (cannot drift from the parser) |
-| `cli.py` | `build_registry()`, root parser with global `-f/--file FILE` + `--format {json,text}` accepted before/after the command (SUPPRESS re-registration trick), `main()` single error funnel, stderr logging |
-| `cmds_package.py` | package group + actions |
-| `cmds_interface.py` | interface group + actions |
-| `cmds_component.py` | component group + actions |
-| `cmds_port.py` | port group + actions |
-| `cmds_behavior.py` | runnable / access-point / event groups + actions |
+```
+arxml_cli/
+  __init__.py
+  cli/                        CLI layer (mirror of rhapsody_cli/cli/)
+    __init__.py
+    main.py                   main() entry + single error funnel
+    cli.py                    build_registry() + root parser + global -f/--file, --format (SUPPRESS re-registration for before/after-command flags)
+    formatters.py             OutputFormatter (json default / text)
+    path_resolver.py          AUTOSAR path resolution on document.find(), "stopped at X" reporting
+    schema.py                 CommandCatalog for `arxml-cli help` (derived from live registry)
+    logging_config.py         stderr logging
+  exceptions/
+    __init__.py               CliExecutionError(message, exit_code, category, hint)
+  commands/                   thin group classes (one per domain)
+    __init__.py
+    abstract_command.py       AbstractCommand: register(subparsers) + get_actions()
+    package_command.py
+    interface_command.py
+    component_command.py
+    port_command.py
+    runnable_command.py
+    access_point_command.py
+    event_command.py
+  actions/                    ONE FILE PER SUBCOMMAND (rhapsody-cli rule)
+    __init__.py
+    abstract_action.py        AbstractAction: init_arguments(parser) / execute(ns)
+    support.py                document load/save (ARXMLParserFactory/ARXMLWriterFactory), emit_result(),
+                              confirm_or_dry_run(), load_json_payload() (inline / file / --input / '-')
+    file/                     root commands: new.py, info.py, find.py (+ __init__.py, base.py)
+    package/                  __init__.py, base.py, create.py, list.py, view.py, delete.py
+    interface/                __init__.py, base.py, create.py, list.py, view.py, update.py, delete.py
+    component/                __init__.py, base.py, create.py, list.py, view.py, update.py, delete.py
+    port/                     __init__.py, base.py, create.py, list.py, view.py, update.py, delete.py
+    runnable/                 __init__.py, base.py, create.py, list.py, view.py, delete.py
+    access_point/             __init__.py, base.py, create.py, list.py, delete.py
+    event/                    __init__.py, base.py, create.py, list.py, delete.py
+  exchange/                   payload schema contracts (JSON-schema-like dicts for --print-schema)
+    __init__.py
+    payload_schemas.py
+```
 
-`pyproject.toml` `[project.scripts]`: `arxml-cli = "armodel.cli.arxml_cli.cli:main"`.
+Structural rules from rhapsody-cli carried over and enforced by a structure test (`tests/test_armodel/cli/arxml_cli/test_command_structure_rules.py`): one command = one action package; actions never import another command's package; shared domain behavior lives in that domain's `base.py`. `help`/`version` are registry root entries in `cli/cli.py` (no command package).
+
+`pyproject.toml` `[project.scripts]`: `arxml-cli = "armodel.cli.arxml_cli.cli.main:main"` (same shape as rhapsody-cli's `rhapsody_cli.cli.main:main`).
 
 ## Command tree
 
@@ -133,19 +163,19 @@ Com-spec payload keys: SR → `dataElement` (path), `initValue?`, `transmissionP
 
 ## Tests (`tests/test_armodel/cli/`)
 
-- Unit: registry/catalog integrity (every group registered, `help` catalog parses), payload loader (inline / file / stdin / unknown-key warning), kind↔interface compatibility matrix, path-resolution error reporting, error-envelope rendering, exit codes.
+- Unit: registry/catalog integrity (every group registered, `help` catalog parses), structure rules (one command = one action package, no cross-command imports), payload loader (inline / file / stdin / unknown-key warning), kind↔interface compatibility matrix, path-resolution error reporting, error-envelope rendering, exit codes.
 - Functional (temp files, in-process `main()` invocation): `file new` → package create → SR interface with typed data element → CS interface with operation + arguments + application error → component with ports + com-specs → runnable + access points + timing/operation-invoked/data-received events → save → **re-load with ARXMLParser and assert the object graph**; XSD-valid output; `--dry-run` leaves the file byte-identical; invalid `--com-spec` exits 2 without touching the file; idempotent re-create.
 
 ## Implementation steps
 
-1. `errors.py` + `support.py` + `payload.py` + `catalog.py`
-2. `cli.py` (registry, global flags, error funnel) + root commands `help`/`version`/`info`/`file new`/`find`
-3. `cmds_package.py`
-4. `cmds_interface.py`
-5. `cmds_component.py`
-6. `cmds_port.py` (com-spec dispatch matrix)
-7. `cmds_behavior.py` (runnable / access-point / event)
-8. entry-point wiring, tests, `npm run black`, `npm run lint`, full battery via `python scripts/run_tests.py`
+1. `cli/` + `exceptions/` + `actions/abstract_action.py` + `actions/support.py` + `exchange/payload_schemas.py`
+2. root registry entries `help`/`version` + `actions/file/` (`new`, `info`, `find`)
+3. `commands/package_command.py` + `actions/package/`
+4. `commands/interface_command.py` + `actions/interface/`
+5. `commands/component_command.py` + `actions/component/`
+6. `commands/port_command.py` + `actions/port/` (com-spec dispatch matrix in `port/base.py`)
+7. `commands/runnable_command.py` + `commands/access_point_command.py` + `commands/event_command.py` + `actions/runnable/` + `actions/access_point/` + `actions/event/`
+8. entry-point wiring, structure test, tests, `npm run black`, `npm run lint`, full battery via `python scripts/run_tests.py`
 
 ## Constraints
 
