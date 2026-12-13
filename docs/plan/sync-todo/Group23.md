@@ -1027,8 +1027,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package Dcm::EnvironmentalCondition, enum sat in DiagnosticExtract/EnvironmentalCondition.py) → full re-sync 2026-12-12: new leaf module Dcm/EnvironmentalCondition.py created; enum + mirrored test + every import site moved (Rule 0007); `Dcm/__init__.py` wildcard re-export added to preserve top-level export; displayed literal order (idx 0,5,4,3,2,1) preserved. 9a re-run 2026-12-12: audit PASS, 142 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 9 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `6c2bc4a2e`
 
-- [ ] `DiagnosticEnvDataCondition` — DiagnosticEnvCompareCondition — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.41, p.84
-  - module: M2/AUTOSARTemplates/DiagnosticExtract/EnvironmentalCondition.py
+- [x] `DiagnosticEnvDataCondition` — DiagnosticEnvCompareCondition — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.41, p.84 — synced 2026-12-13 (9b confirmed, full 9-step TDD re-run), commit `27088a420`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm/EnvironmentalCondition.py (Rule 0007 move 2026-12-12; was DiagnosticExtract/EnvironmentalCondition.py)
   - Note: own table = DEXT Table 4.41 (md L2377-2391); concrete Class; Base most-derived = `DiagnosticEnvCompareCondition`
     (stub base already correct); attrs in displayed order `compareValue` (ValueSpecification 0..1 aggr →
     `Optional[ValueSpecification]` + set/get, shared getChild/setChildValueSpecification dispatch; XSD choice has 12
@@ -1046,7 +1046,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (62 passed / 0 failed tests/test_armodel/models/M2/AUTOSARTemplates/DiagnosticExtract/test_EnvironmentalCondition.py, tests/test_armodel/parser/test_diagnostic_env_data_condition.py, tests/test_armodel/writer/test_writer_diagnostic_env_data_condition.py + 6 passed/0 failed neighbor env-condition round-trip tests); 9b deferred to batch confirmation (user instruction); sync commit `19d7cb9cd`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package Dcm::EnvironmentalCondition, class sat in DiagnosticExtract/EnvironmentalCondition.py) → Rule 0007 move 2026-12-12 + **full 9-step TDD re-run 2026-12-13 per user instruction**: fresh model test written Red (3 failed, AttributeError on all three accessors) against gutted class → class rewritten from spec Green (3 passed); docstrings wiped + rewritten verbatim; fresh parser/writer tests written Red (7 failed, helpers renamed) → helpers rewritten Green (7 passed, validation ON); checklist 5 rows 6-col; Rule 0005 TYPE_CHECKING cycle-breaker for ValueSpecification. 9b blind-spot also fixed two missing `-> DiagnosticEnvDataCondition` setter return annotations (Rule 0009). 9a re-run 2026-12-13: audit PASS, 18 targeted tests passed, full suite 26887 passed / 1 skipped (6 fewer than prior runs — fresh model test has 3 tests vs old 9), black/ruff/flake8 clean; 9b confirmed 2026-12-13 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `27088a420`
 
 - [ ] `DiagnosticEnvDataElementCondition` — DiagnosticEnvCompareCondition — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.42, p.85
   - module: M2/AUTOSARTemplates/DiagnosticExtract/EnvironmentalCondition.py
