@@ -383,6 +383,7 @@ INFO_NOTES = (
     ("BASE", "no ancestor owns a `read<Name>` helper"),
     ("VERSION", "enum — no version-specific parser/writer override required"),
     ("VERSION", "XSD group absent from"),
+    ("XSD-REMOVED", "%s maps to `%s` — recorded in method_deviation_by_class.md as `removed upstream`"),
 )
 
 

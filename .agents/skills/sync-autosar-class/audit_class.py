@@ -137,6 +137,21 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            round-trip); missing on both sides, no XSD group sequence, or a
            missing entry point warns/INFOs instead — a tag built from a
            variable (`for tag, … in (...)`) cannot be traced statically.
+           Elements carrying `atp.Status="removed"` are excluded from the
+           required set and reported by XSD-REMOVED instead.
+
+  XSD-REMOVED
+           every `atp.Status="removed"` element of the class's XSD group is a
+           deviation (Rule 0014/0015, Rule 0032): the R23-11 PDF table no
+           longer lists it, so the model must not carry it and the tracker must
+           record it as an accepted `removed upstream: …; not modeled` row.
+           A removed element that IS modeled in the class is a FAIL (the
+           implementation keeps an upstream-deleted member — delete the
+           field/accessor and its reader/writer support); a removed element
+           missing from the class but also unrecorded in
+           `docs/examples/method_deviation_by_class.md` is a WARN; recorded as
+           a `removed upstream` row stays INFO. No removed group element is
+           `ok`.
 
   PATTERN  a constrained literal class (docstring `xml.xsd.pattern`) declares a
            `PATTERN` from the XSD facet (Rule 0028). Warns only: an inherited
@@ -1729,6 +1744,110 @@ def check_xsd_members(rep: Report, cls: str, enum: bool) -> None:
         rep.warn("XSD-MEMBERS", "%s — %s, verify by hand against the PDF table (an XSD-only element stays unmodeled, Rule 0015)" % (text, hidden))
 
 
+def check_xsd_removed(rep: Report, cls: str, node: ast.ClassDef, enum: bool) -> None:
+    """Rule 0014/0015/0032: `atp.Status="removed"` group elements are deviations."""
+    if enum:
+        rep.ok("XSD-REMOVED", "enum — no group members")
+        return
+    removed = _xsd_group_removed(cls)
+    if not removed:
+        rep.ok("XSD-REMOVED", 'no atp.Status="removed" group element(s)')
+        return
+    modeled = _class_attr_names(node)
+    section = _deviation_section(cls)
+    for tag, member, line in removed:
+        where = "%s (xsd line %d)" % (tag, line) if line else tag
+        if member and member in modeled:
+            rep.fail(
+                "XSD-REMOVED",
+                "%s maps to `%s`, which the class models — a removed XSD member must not be modeled; delete the field/accessor and its reader/writer support (Rule 0015)" % (where, member),
+            )
+        elif member and section and member in section:
+            rep.info(
+                "XSD-REMOVED",
+                "%s maps to `%s` — recorded in method_deviation_by_class.md as `removed upstream` (Rule 0014), accepted" % (where, member),
+            )
+        else:
+            rep.warn(
+                "XSD-REMOVED",
+                "%s maps to `%s` — not modeled; record it in docs/examples/method_deviation_by_class.md as `removed upstream: …; not modeled` (Rule 0014/0015)" % (where, member or "<unresolved>"),
+            )
+
+
+@lru_cache(maxsize=None)
+def _xsd_group_removed(cls: str) -> Tuple[Tuple[str, str, int], ...]:
+    """(tag, spec member name, xsd line) for each atp.Status="removed" group element."""
+    text = _xsd_text()
+    if not text:
+        return ()
+    upper = _upper_group_name(cls)
+    try:
+        from lxml import etree
+
+        root = etree.fromstring(text.encode("utf-8"))
+        ns = {"x": "http://www.w3.org/2001/XMLSchema"}
+        groups = root.xpath('//x:group[@name="%s"]' % upper, namespaces=ns)
+        if not groups:
+            return ()
+        seq = groups[0].find("x:sequence", ns)
+        if seq is None:
+            return ()
+        out: List[Tuple[str, str, int]] = []
+        for element in seq.findall("x:element", ns):
+            name = element.get("name")
+            if not name:
+                continue
+            appinfos = element.findall("x:annotation/x:appinfo", ns)
+            if not any('atp.Status="removed"' in (appinfo.text or "") for appinfo in appinfos):
+                continue
+            member = ""
+            for appinfo in appinfos:
+                match = re.search(r'mmt\.qualifiedName="[^"]*\.([A-Za-z0-9_]+)"', appinfo.text or "")
+                if match:
+                    member = match.group(1)
+                    break
+            out.append((name, member, element.sourceline or 0))
+        return tuple(out)
+    except Exception:
+        return ()
+
+
+def _class_attr_names(node: ast.ClassDef) -> Set[str]:
+    """Fields (`self.x = …`) and methods declared by the class itself."""
+    names: Set[str] = set()
+    for item in node.body:
+        if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            names.add(item.name)
+    for item in ast.walk(node):
+        if isinstance(item, ast.Assign):
+            targets = item.targets
+        elif isinstance(item, ast.AnnAssign):
+            targets = [item.target]
+        else:
+            continue
+        for target in targets:
+            if isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name) and target.value.id == "self":
+                names.add(target.attr)
+    return names
+
+
+@lru_cache(maxsize=None)
+def _deviation_tracker_text() -> str:
+    path = _REPO_ROOT / "docs" / "examples" / "method_deviation_by_class.md"
+    return read(path) if path.exists() else ""
+
+
+def _deviation_section(cls: str) -> str:
+    """The `## \\`Class\\`` entry of the deviation tracker, empty when absent."""
+    text = _deviation_tracker_text()
+    match = re.search(r"^## `%s`\s*$" % re.escape(cls), text, re.M)
+    if not match:
+        return ""
+    rest = text[match.end() :]
+    nxt = re.search(r"^## ", rest, re.M)
+    return rest[: nxt.start()] if nxt else rest
+
+
 def _version_group_sequence(release: str, cls: str) -> List[str]:
     upper = _upper_group_name(cls)
     return list(_version_groups(release).get(upper, ()))
@@ -2379,8 +2498,7 @@ def check_name(rep: Report, cls: str, node: ast.ClassDef, blk_lines: Sequence[st
         for name, kind, expected, found in problems:
             rep.fail(
                 "NAME",
-                "Rule 0001.5: spec `Attribute` `%s` (Kind `%s`) requires field `%s`, but the model has `%s` — the base name must be verbatim from the spec"
-                % (name, kind, expected, found),
+                "Rule 0001.5: spec `Attribute` `%s` (Kind `%s`) requires field `%s`, but the model has `%s` — the base name must be verbatim from the spec" % (name, kind, expected, found),
             )
     elif unmatched:
         rep.info("NAME", "%d spec member(s) have no mechanical name match (%s) — verify by hand" % (len(unmatched), ", ".join(unmatched[:5])))
@@ -2469,6 +2587,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_base(rep, cls, node, enum)
     check_write_order(rep, cls, enum)
     check_xsd_members(rep, cls, enum)
+    check_xsd_removed(rep, cls, node, enum)
     check_version_override(rep, cls, enum)
     check_members(rep, cls, node, enum)
     check_name(rep, cls, node, blk_lines)

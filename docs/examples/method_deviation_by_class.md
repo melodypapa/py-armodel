@@ -1803,17 +1803,34 @@ No deviations — Table 12.1 (p.698) fully modeled: `chapter` (`*` aggr → dedi
 - **Package:** `M2::AUTOSARTemplates::ECUCParameterDefTemplate`
 - **Source:** `src/armodel/models/M2/AUTOSARTemplates/ECUCParameterDefTemplate.py`
 
-No deviations — the five Table 2.3 Attribute rows are modeled in display order: `destinationUri` (`*`, `ref`, `atpUriDef`) → `destinationUriRefs: List[RefType]` with `getDestinationUriRefs`/`addDestinationUriRef`, `multiplicityConfigClass` (`*`, `aggr`) → `multiplicityConfigClasses: List[EcucMultiplicityConfigurationClass]` with `getMultiplicityConfigClasses`/`addMultiplicityConfigClass`, and `origin`/`postBuildVariantMultiplicity`/`requiresIndex` (`0..1`, `attr`) → `Optional[String]`/`Optional[Boolean]` with None-no-op setters. `POST-BUILD-CHANGEABLE` is XSD-only with `atp.Status="removed"` and absent from the R23-11 PDF table, so it is not modeled (Rule 0015; no deviation row).
-
-## `EcucCommonAttributes`
-- **PDF:** `AUTOSAR_CP_TPS_ECUConfiguration.pdf`  | **page:** 48
-- **Package:** `M2::AUTOSARTemplates::ECUCParameterDefTemplate`
-- **Source:** `src/armodel/models/M2/AUTOSARTemplates/ECUCParameterDefTemplate.py`
+No modeled deviations — the five Table 2.3 Attribute rows are modeled in display order: `destinationUri` (`*`, `ref`, `atpUriDef`) → `destinationUriRefs: List[RefType]` with `getDestinationUriRefs`/`addDestinationUriRef`, `multiplicityConfigClass` (`*`, `aggr`) → `multiplicityConfigClasses: List[EcucMultiplicityConfigurationClass]` with `getMultiplicityConfigClasses`/`addMultiplicityConfigClass`, and `origin`/`postBuildVariantMultiplicity`/`requiresIndex` (`0..1`, `attr`) → `Optional[String]`/`Optional[Boolean]` with None-no-op setters. The upstream-removed XSD member is recorded below (Rule 0015).
 
 | Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
 |---|---|---|---|---|---|
-| — *(missing)* | `—` | `configurationClassAffection` | `EcucConfigurationClassAffection` | — | missing |
-| — *(missing)* | `—` | `implementationConfigClass` | `EcucImplementationConfigurationClass` | — | missing |
+| — *(not modeled)* | `—` | `postBuildChangeable` | `Boolean` | attr | removed upstream: R23-11 XSD `POST-BUILD-CHANGEABLE` (AUTOSAR_00052.xsd, group ECUC-CONTAINER-DEF, L51644) carries atp.Status="removed" and is absent from Table 2.3; not modeled (Rule 0015) |
+
+## `EcucCommonAttributes`
+- **PDF:** `AUTOSAR_CP_TPS_ECUConfiguration.pdf`  | **page:** 49
+- **Package:** `M2::AUTOSARTemplates::ECUCParameterDefTemplate`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/ECUCParameterDefTemplate.py`
+
+No modeled deviations — the six Table 2.8 Attribute rows are modeled in display order: `multiplicityConfigClass` (`*`, `aggr`, `xml.namePlural=MULTIPLICITY-CONFIG-CLASSES`) and `valueConfigClass` (`*`, `aggr`, `xml.namePlural=VALUE-CONFIG-CLASSES`) as typed lists with `get`/`add` accessors, and `origin`/`postBuildVariantMultiplicity`/`postBuildVariantValue`/`requiresIndex` (`0..1`, `attr`) as `Optional[...]` with None-no-op setters. The upstream-removed XSD members are recorded below (Rule 0015).
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| — *(not modeled)* | `—` | `configurationClassAffection` | `EcucConfigurationClassAffection` | attr | removed upstream: R23-11 XSD `CONFIGURATION-CLASS-AFFECTION` (AUTOSAR_00052.xsd, group ECUC-COMMON-ATTRIBUTES, L51356) carries atp.Status="removed" and is absent from Table 2.8; not modeled (Rule 0015) |
+| — *(not modeled)* | `—` | `implementationConfigClass` | `EcucImplementationConfigurationClass` | aggr | removed upstream: R23-11 XSD `IMPLEMENTATION-CONFIG-CLASSES` (AUTOSAR_00052.xsd, group ECUC-COMMON-ATTRIBUTES, L51362) carries atp.Status="removed" and is absent from Table 2.8; not modeled (Rule 0015) |
+
+## `EcucParamConfContainerDef`
+- **PDF:** `AUTOSAR_CP_TPS_ECUConfiguration.pdf`  | **page:** 39
+- **Package:** `M2::AUTOSARTemplates::ECUCParameterDefTemplate`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/ECUCParameterDefTemplate.py`
+
+No modeled deviations — the three Table 2.4 Attribute rows (`parameter`, `reference`, `subContainer`, all `*`/`aggr`) are modeled with their typed `createXxx(short_name)` factory sets. The upstream-removed XSD member is recorded below (Rule 0015).
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| — *(not modeled)* | `—` | `multipleConfigurationContainer` | `Boolean` | attr | removed upstream: R23-11 XSD `MULTIPLE-CONFIGURATION-CONTAINER` (AUTOSAR_00052.xsd, group ECUC-PARAM-CONF-CONTAINER-DEF, L53087) carries atp.Status="removed" and is absent from Table 2.4; not modeled (Rule 0015) |
 
 ## `EcucMultilineStringParamDef`
 - **PDF:** `AUTOSAR_CP_TPS_ECUConfiguration.pdf`  | **page:** 64
