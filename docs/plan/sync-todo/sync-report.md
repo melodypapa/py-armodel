@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 902 | 45.6% |
+| [x] Done | 903 | 45.7% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 941 | 47.6% |
+| [ ] Deferred | 940 | 47.6% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 59 | 3.0% |
@@ -874,7 +874,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EcucMultiplicityConfigurationClass`                    | [x] Done    | 0f2e607869                               | Group26          |
 | `EcucNumericalParamValue`                               | [ ] Deferred| c2eb1c04d2                               | Group27          |
 | `EcucParamConfContainerDef`                             | [x] Done    | 6dc8854301                               | Group26          |
-| `EcucParameterDef`                                      | [ ] Deferred| bf479d9bf8                               | Group26          |
+| `EcucParameterDef`                                      | [x] Done    | f2325fc689                               | Group26          |
 | `EcucParameterDerivationFormula`                        | [x] Done    | 16bd8cd3d0                               | Group19          |
 | `EcucParameterValue`                                    | [ ] Deferred| de8db969b1                               | Group27          |
 | `EcucQuery`                                             | [ ] Deferred| 8bb9dbd181                               | Group26          |
