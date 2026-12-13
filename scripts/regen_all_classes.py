@@ -18,9 +18,12 @@ hierarchy_tree.md regeneration):
      truncated by PDF text extraction ("ArraySpeci fication") get a rescue pass: the
      full caption tail is re-read from the PDF page and space-free matched.
 
-Scope: R23-11 (all 15 TPS PDFs), R4.3.1 (11 TPS PDFs; RS_*/TR_* are not class specs),
-R3.2.3 (5 template PDFs). R4.4.0 (xsd-only) and autosar/ECUC (markdown-only) carry no
-PDF, so no page numbers exist for them — they are out of scope.
+Scope: every release under `autosar/` that ships **both** a markdown and a PDF corpus —
+R23-11 (all 15 TPS PDFs), R4.3.1 (11 TPS PDFs; RS_*/TR_* are not class specs), R4.2.1,
+R4.1.3, R3.2.3 (5 template PDFs), and any newer release (R24-11, R25-11, R26-11) dropped
+into `autosar/`. The list is discovered at run time (newest first, ordered by
+`src/armodel/release.py`). XSD-only or markdown-only directories carry no page numbers,
+so they are out of scope.
 
 Known corpus limitation: autosar/R3.2.3 PDFs mostly carry no `Table N.M:` captions
 (only AUTOSAR_SoftwareComponentTemplate and AUTOSAR_ECU_Configuration do), so R3.2.3
@@ -42,11 +45,36 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_FILE = os.path.join(REPO_ROOT, "docs", "plan", "sync-todo", "all_classes.md")
 PDF_PAGE_HELPER = os.path.join(REPO_ROOT, ".agents", "skills", "sync-autosar-class", "pdf_page.py")
 
-RELEASES = [
-    ("R23-11", "autosar/R23-11/markdown/*.md", "autosar/R23-11/pdf/*.pdf"),
-    ("R4.3.1", "autosar/R4.3.1/markdown/AUTOSAR_TPS_*.md", "autosar/R4.3.1/pdf/AUTOSAR_TPS_*.pdf"),
-    ("R3.2.3", "autosar/R3.2.3/markdown/*.md", "autosar/R3.2.3/pdf/*.pdf"),
-]
+
+def release_key(name):
+    """Sort key that orders release names newest-last (R23-11 > R4.3.1 > R3.2.3)."""
+    m = re.match(r"^R?(\d+)(?:\.(\d+)|-(\d+))", name)
+    if not m:
+        return (0, 0, 0)
+    major = int(m.group(1))
+    minor = int(m.group(3) if m.group(3) else m.group(2))
+    patch = int(m.group(2)) if m.group(3) else 0
+    if m.group(3):
+        return (2000 + major, minor, 0)
+    return (major, minor, patch)
+
+
+def discover_releases():
+    """(release, markdown glob, pdf glob) for every corpus under `autosar/`, newest first."""
+    names = []
+    autosar = os.path.join(REPO_ROOT, "autosar")
+    if os.path.isdir(autosar):
+        names = [d for d in os.listdir(autosar) if re.match(r"^R?(\d{2}-\d{2}|\d+\.\d+\.\d+)$", d)]
+    releases = []
+    for name in sorted(set(names), key=release_key, reverse=True):
+        rel_dir = os.path.join(autosar, name)
+        if os.path.isdir(os.path.join(rel_dir, "markdown")) and os.path.isdir(os.path.join(rel_dir, "pdf")):
+            if glob.glob(os.path.join(rel_dir, "markdown", "*.md")) and glob.glob(os.path.join(rel_dir, "pdf", "*.pdf")):
+                releases.append((name, "autosar/%s/markdown/*.md" % name, "autosar/%s/pdf/*.pdf" % name))
+    return releases
+
+
+RELEASES = discover_releases()
 
 TYPE_HEADER_KINDS = ("Class", "Enumeration", "Primitive")
 
@@ -205,11 +233,11 @@ def main():
         "the markdown corpora and matched against the `Table N.M:` captions extracted from the release PDFs; the page",
         "is the table's first PDF page (same convention and cache as `.agents/skills/sync-autosar-class/pdf_page.py`).",
         "",
-        "Scope: R23-11 (15 TPS PDFs), R4.3.1 (11 TPS PDFs — RS_*/TR_* docs are not class specs), R3.2.3 (5 template",
-        "PDFs, mostly caption-less → partial). `autosar/R4.4.0/` (xsd-only) and `autosar/ECUC/` (markdown-only) have",
-        "no PDF, so no page numbers exist for them.",
+        "Scope: every `autosar/<release>/` that ships both a markdown and a PDF corpus (discovered at run time,",
+        "newest first) — R23-11, R4.3.1, R4.2.1, R4.1.3, R3.2.3 and any newer release added to the folder.",
+        "XSD-only and markdown-only directories carry no PDF page numbers, so they are out of scope.",
         "",
-        "Sorted by class name (A→Z, case-insensitive), then release (R23-11, R4.3.1, R3.2.3).",
+        "Sorted by class name (A→Z, case-insensitive), then release (newest first: %s)." % ", ".join(name for name, _m, _p in RELEASES),
         "",
     ]
     stats = ["| Release | Rows | Distinct names |", "| ------- | ---- | -------------- |"]

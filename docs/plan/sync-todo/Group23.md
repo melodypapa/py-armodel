@@ -248,7 +248,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 8 — Deviations
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [x] `McFunction` — ARElement — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 9.8, p.186 — already verified (short-circuit 2026-10-01)
+- [ ] `McFunction` — ARElement — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 9.8, p.186 — already verified (short-circuit 2026-10-01)
   - note: already-verified short-circuit 2026-10-01 (Group23-25 batch header rule) — `# Spec verified: R23-11` marker present in src; quick deviation check clean (marker + `# Spec:` line + method checklist with no open rows + importable via armodel.models; class already reviewed by its stamped pass, no drift found). 9 steps not re-run (Rule 0012.3); stamp confirmation not required — already stamped.
   - module: M2/AUTOSARTemplates/CommonStructure/MeasurementCalibrationSupport/__init__.py
   - [ ] Step 1 — Sync members & description from spec
@@ -599,7 +599,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 8 — Deviations
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [x] `DiagnosticIoControlNeeds` — DiagnosticCapabilityElement — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 12.26, p.248; also CP_TPS_SoftwareComponentTemplate Table 13.38, p.781; also CP_TPS_DiagnosticExtractTemplate Table 4.82, p.119 — already verified (short-circuit 2026-10-01)
+- [ ] `DiagnosticIoControlNeeds` — DiagnosticCapabilityElement — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 12.26, p.248; also CP_TPS_SoftwareComponentTemplate Table 13.38, p.781; also CP_TPS_DiagnosticExtractTemplate Table 4.82, p.119 — already verified (short-circuit 2026-10-01)
   - note: already-verified short-circuit 2026-10-01 (Group23-25 batch header rule) — `# Spec verified: R23-11` marker present in src; quick deviation check clean (marker + `# Spec:` line + method checklist with no open rows + importable via armodel.models; class already reviewed by its stamped pass, no drift found). 9 steps not re-run (Rule 0012.3); stamp confirmation not required — already stamped.
   - module: M2/AUTOSARTemplates/CommonStructure/ServiceNeeds.py
   - [ ] Step 1 — Sync members & description from spec
@@ -612,7 +612,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 8 — Deviations
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [x] `DiagnosticEventNeeds` — DiagnosticCapabilityElement — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 12.31, p.258; also CP_TPS_SoftwareComponentTemplate Table 13.18, p.756 — already verified (short-circuit 2026-10-01)
+- [ ] `DiagnosticEventNeeds` — DiagnosticCapabilityElement — R23-11 CP_TPS_BSWModuleDescriptionTemplate Table 12.31, p.258; also CP_TPS_SoftwareComponentTemplate Table 13.18, p.756 — already verified (short-circuit 2026-10-01)
   - note: already-verified short-circuit 2026-10-01 (Group23-25 batch header rule) — `# Spec verified: R23-11` marker present in src; quick deviation check clean (marker + `# Spec:` line + method checklist with no open rows + importable via armodel.models; class already reviewed by its stamped pass, no drift found). 9 steps not re-run (Rule 0012.3); stamp confirmation not required — already stamped.
   - module: M2/AUTOSARTemplates/CommonStructure/ServiceNeeds.py
   - [ ] Step 1 — Sync members & description from spec
@@ -802,7 +802,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package CommonDiagnostics, class sat in Identifiable.py) → full re-sync 2026-12-12: class + mirrored test + every import site + top-level export moved to DiagnosticExtract/CommonDiagnostics.py (Rule 0007); `DiagnosticAbstractParameter.createDataElement` function-local import replaced with the same-module class reference; TYPE_CHECKING annotation names (ArraySizeSemanticsEnum/SwDataDefProps) preserved to avoid the CommonStructure hub cycle. 9a re-run 2026-12-12: audit PASS (base Identifiable, 9 rows in source order, SPACING/DOCTAIL/BASE/MEMBER/VERSION clean), 118 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 9 changed files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `38af8d972`
 
-- [x] `DiagnosticContributionSet` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.14, p.57 — synced 2026-12-12 (9b confirmed), commit `2d069e618`
+- [ ] `DiagnosticContributionSet` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.14, p.57 — synced 2026-12-12 (9b confirmed), commit `2d069e618`
   - module: M2/AUTOSARTemplates/DiagnosticExtract/DiagnosticContribution.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ARPackage.py)
   - Note: Base most-derived = `ARElement` per Table 4.14 Base chain — FIXED from
     the queued stub's `ARObject` (Rule 0001.2); module relocated ArObject.py →
@@ -811,7 +811,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
     ref → elementRefs/serviceTableRefs); ecuInstance removed (atp.Status) →
     deviation row. COMMON-PROPERTIES identity-only until DiagnosticCommonProps
     syncs (this batch).
-  - [x] Step 1 — Sync members & description from spec
+  - [ ] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
   - [x] Step 3 — Implement model class (Green)
   - [x] Step 4 — Sync docstrings (wipe + rewrite)
@@ -853,7 +853,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 8 — Deviations
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [x] `DiagnosticCommonProps` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.19, p.65 — synced 2026-12-12 (9b confirmed), commit `bf46388bd`
+- [ ] `DiagnosticCommonProps` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.19, p.65 — synced 2026-12-12 (9b confirmed), commit `bf46388bd`
   - module: M2/AUTOSARTemplates/DiagnosticExtract/DiagnosticCommonProps.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ArObject.py)
   - Note: Base = `ARObject`; 11 attrs in displayed order (authenticationTimeout,
     debounceAlgorithmProps `*` aggr → create/get, defaultEndianness,
@@ -867,7 +867,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
     DiagnosticContributionSet COMMON-PROPERTIES placeholder replaced with the
     real reader/writer. Synced after its member enum
     DiagnosticOccurrenceCounterProcessingEnum (dependency-first swap).
-  - [x] Step 1 — Sync members & description from spec
+  - [ ] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
   - [x] Step 3 — Implement model class (Green)
   - [x] Step 4 — Sync docstrings (wipe + rewrite)

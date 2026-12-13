@@ -412,6 +412,43 @@ class EcucConfigurationVariantEnum(AREnum):
         )
 
 
+class EcucAffectionEnum(AREnum):
+    """Possible affections used by the EcucConfigurationClassAffection."""
+
+    # EcucAffectionEnum method parity checklist:
+    # Spec: R23-11/AUTOSAR_00052.xsd, ECUC-AFFECTION-ENUM simpleType, line 135852 (XSD-only; no table in the R23-11/R4.3.1 corpus; literals documented in R4.1.3 Table E.9, pp.240-241)
+    # XSD verified: AUTOSAR_00052.xsd
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # (no methods) — enum value form serialized on consuming classes (Rules 0010-0011)
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+
+    # A link time parameter affecting one or several post-build time parameter(s). Tags: atp.EnumerationLiteralIndex=0
+    LT_AFFECTS_PB = "LT-AFFECTS-PB"
+
+    # no affect on any other parameter. Tags: atp.EnumerationLiteralIndex=1
+    NO_AFFECT = "NO-AFFECT"
+
+    # A pre-compile time parameter affecting one or several link time parameter(s). Tags: atp.EnumerationLiteralIndex=2
+    PC_AFFECTS_LT = "PC-AFFECTS-LT"
+
+    # A pre-compile time parameter affecting one or several link time and post-build time parameter(s)). Tags: atp.EnumerationLiteralIndex=3
+    PC_AFFECTS_LT_AND_PB = "PC-AFFECTS-LT-AND-PB"
+
+    # A pre-compile time parameter affecting one or several post build time parameter(s). Tags: atp.EnumerationLiteralIndex=4
+    PC_AFFECTS_PB = "PC-AFFECTS-PB"
+
+    def __init__(self):
+        super().__init__(
+            [
+                EcucAffectionEnum.LT_AFFECTS_PB,
+                EcucAffectionEnum.NO_AFFECT,
+                EcucAffectionEnum.PC_AFFECTS_LT,
+                EcucAffectionEnum.PC_AFFECTS_LT_AND_PB,
+                EcucAffectionEnum.PC_AFFECTS_PB,
+            ]
+        )
+
+
 class EcucAbstractConfigurationClass(ARObject, ABC):
     """Specifies the ValueConfigurationClass of a parameter/reference or the MultiplicityConfigurationClass of a parameter/reference or a container for each ConfigurationVariant of the EcucModuleDef."""
 
@@ -478,11 +515,79 @@ class EcucMultiplicityConfigurationClass(EcucAbstractConfigurationClass):
         super().__init__()
 
 
+class EcucImplementationConfigurationClass(EcucAbstractConfigurationClass):
+    """Specifies which ConfigurationClass this parameter has in the individual ConfigurationVariants."""
+
+    # EcucImplementationConfigurationClass method parity checklist:
+    # Spec: R23-11/AUTOSAR_00052.xsd, ECUC-IMPLEMENTATION-CONFIGURATION-CLASS group, line 52422 (XSD-only; no table in the R23-11/R4.3.1 corpus; class documented in R4.1.3 Table 2.10, p.50)
+    # XSD verified: AUTOSAR_00052.xsd
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+    # (configClass/configVariant accessors are inherited from EcucAbstractConfigurationClass)
+
+    def __init__(self):
+        super().__init__()
+
+
+class EcucConfigurationClassAffection(ARObject):
+    """Specifies in the "VendorSpecificModuleDefinition" whether changes on this parameter do affect other parameters in a later configuration step."""
+
+    # EcucConfigurationClassAffection method parity checklist:
+    # Spec: R23-11/AUTOSAR_00052.xsd, ECUC-CONFIGURATION-CLASS-AFFECTION group, line 51547 (XSD-only; no table in the R23-11/R4.3.1 corpus; class documented in R4.1.3 Table 2.13, p.53)
+    # XSD verified: AUTOSAR_00052.xsd
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+    # [x] getAffectedRefs   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] addAffectedRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getAffectionKind  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setAffectionKind  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+
+    def __init__(self):
+        super().__init__()
+
+        # Optional reference to parameters or references which are affected by the ConfigurationClassAffection.
+        self.affectedRefs: List[RefType] = []
+
+        # Specifies which affect do changes in this parameter have on other parameters. This attribute is deprecated and will be removed in future versions. Tags: atp.Status=obsolete
+        self.affectionKind: Optional[EcucAffectionEnum] = None
+
+    def getAffectedRefs(self) -> List[RefType]:
+        """
+        Optional reference to parameters or references which are affected by the ConfigurationClassAffection.
+        """
+        return self.affectedRefs
+
+    def addAffectedRef(self, value: RefType) -> EcucConfigurationClassAffection:
+        """
+        Optional reference to parameters or references which are affected by the ConfigurationClassAffection.
+        A None value is a no-op.
+        """
+        if value is not None:
+            self.affectedRefs.append(value)
+        return self
+
+    def getAffectionKind(self) -> Optional[EcucAffectionEnum]:
+        """
+        Specifies which affect do changes in this parameter have on other parameters. This attribute is deprecated and will be removed in future versions. Tags: atp.Status=obsolete
+        """
+        return self.affectionKind
+
+    def setAffectionKind(self, value: Optional[EcucAffectionEnum]) -> EcucConfigurationClassAffection:
+        """
+        Specifies which affect do changes in this parameter have on other parameters. This attribute is deprecated and will be removed in future versions. Tags: atp.Status=obsolete
+        A None value is a no-op and does not overwrite an existing affectionKind.
+        """
+        if value is not None:
+            self.affectionKind = value
+        return self
+
+
 class EcucContainerDef(EcucDefinitionElement, ABC):
     """Base class used to gather common attributes of configuration container definitions."""
 
     # EcucContainerDef method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.3, p.37
+    # Spec: R4.1.3/AUTOSAR_TPS_ECUConfiguration.pdf, Table 2.4, pp.36-37 (R4.1.3)
     # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
@@ -492,6 +597,8 @@ class EcucContainerDef(EcucDefinitionElement, ABC):
     # [x] addMultiplicityConfigClass       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getOrigin                        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setOrigin                        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getPostBuildChangeable           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setPostBuildChangeable           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
     # [x] getPostBuildVariantMultiplicity  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setPostBuildVariantMultiplicity  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getRequiresIndex                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -510,6 +617,9 @@ class EcucContainerDef(EcucDefinitionElement, ABC):
 
         # This attribute specifies whether this configuration container is an AUTOSAR standardized container or whether it is vendor-specific.
         self.origin: Optional[String] = None
+
+        # Specifies if the number of instances of this container may be changed in post-build selectable and post-build loadable time in the ECU Configuration Value Description. This attribute is only applicable to containers which may appear multiple times in the configuration set, i.e. their upperMultiplicity is greater than lowerMultiplicity and their upperMultiplicity is greater than 1. If a value of this attribute is not defined in the EcucModuleDef with category STANDARDIZED_MODULE_DEFINITION, it shall be defined in the EcucModuleDef with category VENDOR_SPECIFIC_MODULE_DEFINITION for all containers with upperMultiplicity greater than lowerMultiplicity and upperMultiplicity greater than 1.
+        self.postBuildChangeable: Optional[Boolean] = None
 
         # Indicates if a container may have different number of instances in different post-build variants (previously known as post-build selectable configuration sets). TRUE means yes, FALSE means no.
         self.postBuildVariantMultiplicity: Optional[Boolean] = None
@@ -562,6 +672,21 @@ class EcucContainerDef(EcucDefinitionElement, ABC):
             self.origin = value
         return self
 
+    def getPostBuildChangeable(self) -> Optional[Boolean]:
+        """
+        Specifies if the number of instances of this container may be changed in post-build selectable and post-build loadable time in the ECU Configuration Value Description. This attribute is only applicable to containers which may appear multiple times in the configuration set, i.e. their upperMultiplicity is greater than lowerMultiplicity and their upperMultiplicity is greater than 1. If a value of this attribute is not defined in the EcucModuleDef with category STANDARDIZED_MODULE_DEFINITION, it shall be defined in the EcucModuleDef with category VENDOR_SPECIFIC_MODULE_DEFINITION for all containers with upperMultiplicity greater than lowerMultiplicity and upperMultiplicity greater than 1.
+        """
+        return self.postBuildChangeable
+
+    def setPostBuildChangeable(self, value: Optional[Boolean]) -> EcucContainerDef:
+        """
+        Specifies if the number of instances of this container may be changed in post-build selectable and post-build loadable time in the ECU Configuration Value Description. This attribute is only applicable to containers which may appear multiple times in the configuration set, i.e. their upperMultiplicity is greater than lowerMultiplicity and their upperMultiplicity is greater than 1. If a value of this attribute is not defined in the EcucModuleDef with category STANDARDIZED_MODULE_DEFINITION, it shall be defined in the EcucModuleDef with category VENDOR_SPECIFIC_MODULE_DEFINITION for all containers with upperMultiplicity greater than lowerMultiplicity and upperMultiplicity greater than 1.
+        A None value is a no-op and does not overwrite an existing postBuildChangeable.
+        """
+        if value is not None:
+            self.postBuildChangeable = value
+        return self
+
     def getPostBuildVariantMultiplicity(self) -> Optional[Boolean]:
         """
         Indicates if a container may have different number of instances in different post-build variants (previously known as post-build selectable configuration sets). TRUE means yes, FALSE means no.
@@ -610,26 +735,37 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
 
     # EcucCommonAttributes method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.8, p.49
+    # Spec: R4.1.3/AUTOSAR_TPS_ECUConfiguration.pdf, Table 2.9, pp.47-48 (R4.1.3)
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addMultiplicityConfigClass       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] addValueConfigClass              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getConfigurationClassAffection   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setConfigurationClassAffection   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getImplementationConfigClasses   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] addImplementationConfigClass     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
     # [x] getMultiplicityConfigClasses     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] addMultiplicityConfigClass       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getOrigin                        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getPostBuildVariantMultiplicity  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getPostBuildVariantValue         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getRequiresIndex                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getValueConfigClasses            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setOrigin                        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getPostBuildVariantMultiplicity  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setPostBuildVariantMultiplicity  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getPostBuildVariantValue         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setPostBuildVariantValue         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getRequiresIndex                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setRequiresIndex                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getValueConfigClasses            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] addValueConfigClass              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 
     def __init__(self, parent: ARObject, short_name: str):
         if type(self) is EcucCommonAttributes:
             raise TypeError("Cannot instantiate abstract class EcucCommonAttributes")
 
         super().__init__(parent, short_name)
+
+        # Specifies whether changes on this parameter have some affection on other parameters.
+        self.configurationClassAffection: Optional[EcucConfigurationClassAffection] = None
+
+        # Specifies in which ConfigurationClass this parameter or reference is available for which ConfigurationVariant. This aggregation is optional if the surrounding EcucModuleDef has the category STANDARDIZED_MODULE_DEFINITION. If the category attribute of the EcucModuleDef is set to VENDOR_SPECIFIC_MODULE_DEFINITION then this aggregation is mandatory. Tags: xml.namePlural=IMPLEMENTATION-CONFIG-CLASSES
+        self.implementationConfigClass: List[EcucImplementationConfigurationClass] = []
 
         # Specifies in which MultiplicityConfigurationClass this parameter or reference is available in a particular ConfigurationVariant. This aggregation is optional if the surrounding EcucModuleDef has the Category STANDARDIZED_MODULE_DEFINITION. If the category attribute of the EcucModuleDef is set to VENDOR_SPECIFIC_MODULE_DEFINITION, then this aggregation is mandatory. Tags: xml.namePlural=MULTIPLICITY-CONFIG-CLASSES
         self.multiplicityConfigClasses: List[EcucMultiplicityConfigurationClass] = []
@@ -648,6 +784,36 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
 
         # Specifies in which ValueConfigurationClass this parameter or reference is available in a particular ConfigurationVariant. This aggregation is optional if the surrounding EcucModuleDef has the Category STANDARDIZED_MODULE_DEFINITION. If the category attribute of the EcucModuleDef is set to VENDOR_SPECIFIC_MODULE_DEFINITION, then this aggregation is mandatory. Tags: xml.namePlural=VALUE-CONFIG-CLASSES
         self.valueConfigClasses: List[EcucValueConfigurationClass] = []
+
+    def getConfigurationClassAffection(self) -> Optional[EcucConfigurationClassAffection]:
+        """
+        Specifies whether changes on this parameter have some affection on other parameters.
+        """
+        return self.configurationClassAffection
+
+    def setConfigurationClassAffection(self, value: Optional[EcucConfigurationClassAffection]):
+        """
+        Specifies whether changes on this parameter have some affection on other parameters.
+        A None value is a no-op and does not overwrite an existing configurationClassAffection.
+        """
+        if value is not None:
+            self.configurationClassAffection = value
+        return self
+
+    def getImplementationConfigClasses(self) -> List[EcucImplementationConfigurationClass]:
+        """
+        Specifies in which ConfigurationClass this parameter or reference is available for which ConfigurationVariant. This aggregation is optional if the surrounding EcucModuleDef has the category STANDARDIZED_MODULE_DEFINITION. If the category attribute of the EcucModuleDef is set to VENDOR_SPECIFIC_MODULE_DEFINITION then this aggregation is mandatory. Tags: xml.namePlural=IMPLEMENTATION-CONFIG-CLASSES
+        """
+        return self.implementationConfigClass
+
+    def addImplementationConfigClass(self, value: EcucImplementationConfigurationClass):
+        """
+        Specifies in which ConfigurationClass this parameter or reference is available for which ConfigurationVariant. This aggregation is optional if the surrounding EcucModuleDef has the category STANDARDIZED_MODULE_DEFINITION. If the category attribute of the EcucModuleDef is set to VENDOR_SPECIFIC_MODULE_DEFINITION then this aggregation is mandatory. Tags: xml.namePlural=IMPLEMENTATION-CONFIG-CLASSES
+        A None value is a no-op.
+        """
+        if value is not None:
+            self.implementationConfigClass.append(value)
+        return self
 
     def getMultiplicityConfigClasses(self) -> List[EcucMultiplicityConfigurationClass]:
         """
@@ -1687,9 +1853,12 @@ class EcucParamConfContainerDef(EcucContainerDef):
 
     # EcucParamConfContainerDef method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.4, p.39
+    # Spec: R4.1.3/AUTOSAR_TPS_ECUConfiguration.pdf, Table 2.5, p.38 (R4.1.3)
     # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                           [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] getMultipleConfigurationContainer  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setMultipleConfigurationContainer  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
     # [x] getParameters                      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] createEcucAddInfoParamDef          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createEcucBooleanParamDef          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -1714,6 +1883,9 @@ class EcucParamConfContainerDef(EcucContainerDef):
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
 
+        # Specifies whether this container is used to define multiple configuration sets. Only one container in the whole EcucModuleDef shall have this enabled.
+        self.multipleConfigurationContainer: Optional[Boolean] = None
+
         # The parameters defined within the EcucParamConfContainerDef. Stereotypes: atpSplitable Tags: atp.Splitkey=parameter.shortName
         self.parameters: List[EcucParameterDef] = []
 
@@ -1722,6 +1894,21 @@ class EcucParamConfContainerDef(EcucContainerDef):
 
         # The containers defined within the EcucParamConfContainerDef. Stereotypes: atpSplitable Tags: atp.Splitkey=subContainer.shortName
         self.subContainers: List[EcucContainerDef] = []
+
+    def getMultipleConfigurationContainer(self) -> Optional[Boolean]:
+        """
+        Specifies whether this container is used to define multiple configuration sets. Only one container in the whole EcucModuleDef shall have this enabled.
+        """
+        return self.multipleConfigurationContainer
+
+    def setMultipleConfigurationContainer(self, value: Optional[Boolean]) -> EcucParamConfContainerDef:
+        """
+        Specifies whether this container is used to define multiple configuration sets. Only one container in the whole EcucModuleDef shall have this enabled.
+        A None value is a no-op and does not overwrite an existing multipleConfigurationContainer.
+        """
+        if value is not None:
+            self.multipleConfigurationContainer = value
+        return self
 
     def getParameters(self) -> List[EcucParameterDef]:
         """

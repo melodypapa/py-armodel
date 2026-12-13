@@ -17,12 +17,14 @@ from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucAbstractReferenceDef,
     EcucAbstractStringParamDef,
     EcucAddInfoParamDef,
+    EcucAffectionEnum,
     EcucBooleanParamDef,
     EcucChoiceContainerDef,
     EcucChoiceReferenceDef,
     EcucCommonAttributes,
     EcucConditionFormula,
     EcucConditionSpecification,
+    EcucConfigurationClassAffection,
     EcucConfigurationClassEnum,
     EcucConfigurationVariantEnum,
     EcucDefinitionCollection,
@@ -38,6 +40,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucFloatParamDef,
     EcucForeignReferenceDef,
     EcucFunctionNameDef,
+    EcucImplementationConfigurationClass,
     EcucInstanceReferenceDef,
     EcucIntegerParamDef,
     EcucLinkerSymbolDef,
@@ -763,6 +766,7 @@ class TestEcucContainerDef:
         assert container_def.getDestinationUriRefs() == []
         assert container_def.getMultiplicityConfigClasses() == []
         assert container_def.getOrigin() is None
+        assert container_def.getPostBuildChangeable() is None
         assert container_def.getPostBuildVariantMultiplicity() is None
         assert container_def.getRequiresIndex() is None
 
@@ -798,6 +802,11 @@ class TestEcucContainerDef:
         assert container_def.getOrigin() == origin
         assert container_def.getOrigin().getValue() == "MANUFACTURER"
 
+        # Test setPostBuildChangeable
+        result = container_def.setPostBuildChangeable(True)
+        assert result == container_def
+        assert container_def.getPostBuildChangeable() is True
+
         # Test setPostBuildVariantMultiplicity
         result = container_def.setPostBuildVariantMultiplicity(True)
         assert result == container_def
@@ -826,6 +835,10 @@ class TestEcucContainerDef:
         result = container_def.setPostBuildVariantMultiplicity(None)
         assert result == container_def
         assert container_def.getPostBuildVariantMultiplicity() is None
+
+        result = container_def.setPostBuildChangeable(None)
+        assert result == container_def
+        assert container_def.getPostBuildChangeable() is None
 
         result = container_def.setRequiresIndex(None)
         assert result == container_def
@@ -890,6 +903,8 @@ class TestEcucCommonAttributes:
 
         assert concrete is not None
         assert concrete.getShortName() == "TestConcrete"
+        assert concrete.getConfigurationClassAffection() is None
+        assert concrete.getImplementationConfigClasses() == []
         assert concrete.getMultiplicityConfigClasses() == []
         assert concrete.getOrigin() is None
         assert concrete.getPostBuildVariantMultiplicity() is None
@@ -915,6 +930,18 @@ class TestEcucCommonAttributes:
         result = concrete.addMultiplicityConfigClass(mult_config)
         assert result == concrete
         assert mult_config in concrete.getMultiplicityConfigClasses()
+
+        # Test configuration class affection methods
+        affection = EcucConfigurationClassAffection()
+        result = concrete.setConfigurationClassAffection(affection)
+        assert result == concrete
+        assert concrete.getConfigurationClassAffection() is affection
+
+        # Test implementation config class methods
+        impl_config = EcucImplementationConfigurationClass()
+        result = concrete.addImplementationConfigClass(impl_config)
+        assert result == concrete
+        assert impl_config in concrete.getImplementationConfigClasses()
 
         # Test origin methods
         result = concrete.setOrigin("TestOrigin")
@@ -943,6 +970,71 @@ class TestEcucCommonAttributes:
         # Note: There's an issue in the source code - getValueConfigClasses returns EcucValueConfigurationClass
         # instead of List[EcucValueConfigurationClass], so I'll test adding to the list
         assert value_config in concrete.getValueConfigClasses()
+
+
+class TestEcucAffectionEnum:
+    """Test class for EcucAffectionEnum against R4.1.3 Table E.9."""
+
+    def test_initialization(self):
+        enum = EcucAffectionEnum()
+        assert list(enum.getEnumValues()) == [
+            EcucAffectionEnum.LT_AFFECTS_PB,
+            EcucAffectionEnum.NO_AFFECT,
+            EcucAffectionEnum.PC_AFFECTS_LT,
+            EcucAffectionEnum.PC_AFFECTS_LT_AND_PB,
+            EcucAffectionEnum.PC_AFFECTS_PB,
+        ]
+
+    def test_literals_are_xsd_tokens(self):
+        assert EcucAffectionEnum.LT_AFFECTS_PB == "LT-AFFECTS-PB"
+        assert EcucAffectionEnum.NO_AFFECT == "NO-AFFECT"
+        assert EcucAffectionEnum.PC_AFFECTS_LT == "PC-AFFECTS-LT"
+        assert EcucAffectionEnum.PC_AFFECTS_LT_AND_PB == "PC-AFFECTS-LT-AND-PB"
+        assert EcucAffectionEnum.PC_AFFECTS_PB == "PC-AFFECTS-PB"
+
+
+class TestEcucConfigurationClassAffection:
+    """Test class for EcucConfigurationClassAffection against R4.1.3 Table 2.13."""
+
+    def test_initialization_defaults(self):
+        affection = EcucConfigurationClassAffection()
+        assert affection.getAffectedRefs() == []
+        assert affection.getAffectionKind() is None
+
+    def test_add_affected_ref(self):
+        affection = EcucConfigurationClassAffection()
+        ref = RefType()
+        ref.setValue("/Pkg/Cfg/Param1")
+        assert affection.addAffectedRef(ref) is affection
+        assert affection.getAffectedRefs() == [ref]
+        affection.addAffectedRef(None)
+        assert affection.getAffectedRefs() == [ref]
+
+    def test_get_set_affection_kind(self):
+        affection = EcucConfigurationClassAffection()
+        kind = EcucAffectionEnum().setValue(EcucAffectionEnum.NO_AFFECT)
+        assert affection.setAffectionKind(kind) is affection
+        assert affection.getAffectionKind() is kind
+        affection.setAffectionKind(None)
+        assert affection.getAffectionKind() is kind
+
+
+class TestEcucImplementationConfigurationClass:
+    """Test class for EcucImplementationConfigurationClass against R4.1.3 Table 2.10."""
+
+    def test_initialization_defaults(self):
+        cfg_class = EcucImplementationConfigurationClass()
+        assert cfg_class.getConfigClass() is None
+        assert cfg_class.getConfigVariant() is None
+
+    def test_get_set_config_class_and_variant(self):
+        cfg_class = EcucImplementationConfigurationClass()
+        config_class = EcucConfigurationClassEnum().setValue(EcucConfigurationClassEnum.LINK)
+        config_variant = EcucConfigurationVariantEnum().setValue(EcucConfigurationVariantEnum.VARIANT_LINK_TIME)
+        assert cfg_class.setConfigClass(config_class) is cfg_class
+        assert cfg_class.setConfigVariant(config_variant) is cfg_class
+        assert cfg_class.getConfigClass() is config_class
+        assert cfg_class.getConfigVariant() is config_variant
 
 
 class TestEcucDerivationSpecification:
@@ -2071,9 +2163,26 @@ class TestEcucParamConfContainerDef:
 
         assert param_conf_container is not None
         assert param_conf_container.getShortName() == "TestParamConfContainerDef"
+        assert param_conf_container.getMultipleConfigurationContainer() is None
         assert param_conf_container.getParameters() == []
         assert param_conf_container.getReferences() == []
         assert param_conf_container.getSubContainers() == []
+
+    def test_multiple_configuration_container_setter(self):
+        """
+        Test EcucParamConfContainerDef multipleConfigurationContainer getter/setter.
+        """
+        document = AUTOSAR.getInstance()
+        parent = document.createARPackage("TestPackage")
+        param_conf_container = EcucParamConfContainerDef(parent, "TestParamConfContainerDef")
+
+        result = param_conf_container.setMultipleConfigurationContainer(True)
+        assert result == param_conf_container
+        assert param_conf_container.getMultipleConfigurationContainer() is True
+
+        result = param_conf_container.setMultipleConfigurationContainer(None)
+        assert result == param_conf_container
+        assert param_conf_container.getMultipleConfigurationContainer() is True
 
     def test_create_methods(self):
         """

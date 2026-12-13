@@ -1,9 +1,10 @@
 """Parser tests for EcucParamConfContainerDef (Table 2.4, p.39).
 
 XSD group ECUC-PARAM-CONF-CONTAINER-DEF (AUTOSAR_00052.xsd l.53080) element order
-(after the inherited ECUC-CONTAINER-DEF group): PARAMETERS, REFERENCES,
-SUB-CONTAINERS. MULTIPLE-CONFIGURATION-CONTAINER carries atp.Status="removed"
-and is not modeled.
+(after the inherited ECUC-CONTAINER-DEF group): MULTIPLE-CONFIGURATION-CONTAINER,
+PARAMETERS, REFERENCES, SUB-CONTAINERS. MULTIPLE-CONFIGURATION-CONTAINER carries
+atp.Status="removed" and is modeled as a Rule 0019 legacy member — the release
+XSD still declares it.
 """
 
 import xml.etree.ElementTree as ET
@@ -32,6 +33,7 @@ class TestReadEcucParamConfContainerDef:
         container = EcucParamConfContainerDef(AUTOSAR.getInstance(), "Container")
         element = _snip(
             "<SHORT-NAME>Container</SHORT-NAME>"
+            "<MULTIPLE-CONFIGURATION-CONTAINER>true</MULTIPLE-CONFIGURATION-CONTAINER>"
             "<PARAMETERS>"
             "<ECUC-INTEGER-PARAM-DEF><SHORT-NAME>P1</SHORT-NAME></ECUC-INTEGER-PARAM-DEF>"
             "<ECUC-BOOLEAN-PARAM-DEF><SHORT-NAME>P2</SHORT-NAME></ECUC-BOOLEAN-PARAM-DEF>"
@@ -46,6 +48,7 @@ class TestReadEcucParamConfContainerDef:
         )
         parser.readEcucParamConfContainerDef(element, container)
         assert container.getShortName() == "Container"
+        assert container.getMultipleConfigurationContainer().getValue() is True
         parameters = container.getParameters()
         assert [p.getShortName() for p in parameters] == ["P1", "P2"]
         references = container.getReferences()
@@ -57,6 +60,7 @@ class TestReadEcucParamConfContainerDef:
         container = EcucParamConfContainerDef(AUTOSAR.getInstance(), "Container")
         element = _snip("")
         parser.readEcucParamConfContainerDef(element, container)
+        assert container.getMultipleConfigurationContainer() is None
         assert container.getParameters() == []
         assert container.getReferences() == []
         assert container.getSubContainers() == []

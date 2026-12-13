@@ -237,7 +237,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (199 passed / 0 failed test_PrimitiveTypes.py + test_CommonService.py + test_diagnostic_ecu_reset_class.py + test_writer_diagnostic_ecu_reset_class.py); 9b deferred to batch confirmation (user instruction); sync commit `4c3738943`
 
-- [x] `CommunicationCluster` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.63, p.107; also CP_TPS_SystemTemplate Table 3.6, p.57 — already verified (short-circuit 2026-10-01)
+- [ ] `CommunicationCluster` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.63, p.107; also CP_TPS_SystemTemplate Table 3.6, p.57 — already verified (short-circuit 2026-10-01)
   - note: already-verified short-circuit 2026-10-01 (Group23-25 batch header rule) — `# Spec verified: R23-11` marker present in src; quick deviation check clean (marker + `# Spec:` line + method checklist with no open rows + importable via armodel.models; class already reviewed by its stamped pass, no drift found). 9 steps not re-run (Rule 0012.3); stamp confirmation not required — already stamped.
   - module: M2/AUTOSARTemplates/SystemTemplate/Fibex/FibexCore/CoreTopology.py
   - [ ] Step 1 — Sync members & description from spec

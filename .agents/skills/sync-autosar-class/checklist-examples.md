@@ -16,7 +16,8 @@ the row's text came from. Full detail: *Rule 0002*.
 ```
 
 The `release` column records the AUTOSAR release whose spec table supplied that row's
-text — `R23-11`, or `R4.3.1` for a fallback class:
+text — the newest corpus carrying the table (`R23-11`, or a newer release such as
+`R26-11`), or an older fallback release (e.g. `R4.3.1`):
 
 ```
 # CanTpChannelModeType method parity checklist:
@@ -56,8 +57,9 @@ outcome:
 **XSD-only class (no PDF/markdown table) — `# XSD verified:` variant.** Use
 `# XSD verified: <xsd-file>` (e.g. `# XSD verified: AUTOSAR_00052.xsd`) **instead of**
 `# Spec verified: <RELEASE>`. "No PDF/markdown table" means no `Class`/`Enumeration`
-table in the synced release's corpus (`autosar/R23-11` `CP_TPS`/`FO_TPS`, or
-`autosar/R4.3.1` — checked only after the R23-11 lookup fails, Rule 0016.3) — an
+table in any corpus under `autosar/<release>/markdown/` (newest first — a newer
+release's `CP_TPS`/`FO_TPS` corpus, or an older pre-split corpus such as R4.3.1 —
+searched only after the newer lookups fail, Rule 0016.3) — an
 Adaptive-Platform class whose upstream document is outside the corpus (e.g.
 `CAN-XL-PROPS`, upstream `AUTOSAR_AP_TPS_SystemDesign`) counts as XSD-only; name the
 upstream document in the `# Spec:` line when known (omit it for e.g. a concrete

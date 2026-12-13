@@ -211,9 +211,15 @@ save("output.arxml", document)   # picks the writer from the document release
 
 `load()` keeps XSD validation: `_validateARXML` still validates the bytes against the
 schema detected from the file. An unknown or missing release falls back to the base
-(R23-11) class.
+(R23-11) class. The release/XSD map lives in `src/armodel/release.py` and covers every
+release through R26-11; a release that ships only newer XSDs (no parser/writer override
+module) is loaded and written by the base classes, i.e. the union model minus that
+release's own overrides. Spec corpora are discovered from `autosar/<release>/`
+(`markdown/`, `pdf/`, `xsd/`), and the bundled validation schemas mirror them under
+`src/armodel/validation/schemas/<release>/`.
 
-Use `scripts/compare_xsd_groups.py <GROUP-NAME>` to list the differences between the
-R4.3.1 and R23-11 group sequences before deciding which method to override. A subclass
+Use `scripts/compare_xsd_groups.py <GROUP-NAME>` to list the differences between two
+release group sequences (the R4.3.1/R23-11 pair by default) before deciding which method
+to override. A subclass
 method must keep the base method's name and signature so polymorphic dispatch continues
 to work.

@@ -522,12 +522,14 @@ from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucAbstractReferenceDef,
     EcucAbstractStringParamDef,
     EcucAddInfoParamDef,
+    EcucAffectionEnum,
     EcucBooleanParamDef,
     EcucChoiceContainerDef,
     EcucChoiceReferenceDef,
     EcucCommonAttributes,
     EcucConditionFormula,
     EcucConditionSpecification,
+    EcucConfigurationClassAffection,
     EcucConfigurationClassEnum,
     EcucConfigurationVariantEnum,
     EcucContainerDef,
@@ -544,6 +546,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucFloatParamDef,
     EcucForeignReferenceDef,
     EcucFunctionNameDef,
+    EcucImplementationConfigurationClass,
     EcucInstanceReferenceDef,
     EcucIntegerParamDef,
     EcucLinkerSymbolDef,
@@ -15900,12 +15903,45 @@ class ARXMLParser(AbstractARXMLParser):
                 self.notImplemented("Unsupported MultiplicityConfigClass <%s>" % tag_name)
         return cfg_classes
 
+    def readEcucImplementationConfigurationClass(self, element: ET.Element, cfg_class: EcucImplementationConfigurationClass):
+        self.readEcucAbstractConfigurationClass(element, cfg_class)
+
+    def getEcucImplementationConfigurationClasses(self, element: ET.Element) -> List[EcucImplementationConfigurationClass]:
+        cfg_classes = []
+        for child_element in self.findall(element, "IMPLEMENTATION-CONFIG-CLASSES/*"):
+            tag_name = self.getTagName(child_element)
+            if tag_name == "ECUC-IMPLEMENTATION-CONFIGURATION-CLASS":
+                cfg_class = EcucImplementationConfigurationClass()
+                self.readEcucImplementationConfigurationClass(child_element, cfg_class)
+                cfg_classes.append(cfg_class)
+            else:
+                self.notImplemented("Unsupported ImplementationConfigClass <%s>" % tag_name)
+        return cfg_classes
+
+    def readEcucConfigurationClassAffection(self, element: ET.Element, affection: EcucConfigurationClassAffection):
+        self.readARObject(element, affection)
+        for child_element in self.findall(element, "AFFECTED-REFS/*"):
+            tag_name = self.getTagName(child_element)
+            if tag_name == "AFFECTED-REF":
+                affected_ref = RefType()
+                self.readARObject(child_element, affected_ref)
+                if "BASE" in child_element.attrib:
+                    affected_ref.setBase(child_element.attrib["BASE"])
+                if "DEST" in child_element.attrib:
+                    affected_ref.setDest(child_element.attrib["DEST"])
+                affected_ref.setValue(cast(str, child_element.text))
+                affection.addAffectedRef(affected_ref)
+            else:
+                self.notImplemented("Unsupported AffectedRef <%s>" % tag_name)
+        affection.setAffectionKind(cast(Optional[EcucAffectionEnum], self.getChildElementOptionalLiteral(element, "AFFECTION-KIND")))
+
     def readEcucContainerDef(self, element: ET.Element, container_def: EcucContainerDef):
         self.readEcucDefinitionElement(element, container_def)
         for uri_ref in self.getEcucDestinationUriRefs(element):
             container_def.addDestinationUriRef(uri_ref)
         for cfg_class in self.getEcucMultiplicityConfigurationClasses(element):
             container_def.addMultiplicityConfigClass(cfg_class)
+        container_def.setPostBuildChangeable(self.getChildElementOptionalBooleanValue(element, "POST-BUILD-CHANGEABLE"))
         container_def.setPostBuildVariantMultiplicity(self.getChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY"))
         container_def.setRequiresIndex(self.getChildElementOptionalBooleanValue(element, "REQUIRES-INDEX"))
         origin_lit = self.getChildElementOptionalLiteral(element, "ORIGIN")
@@ -16047,6 +16083,13 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readEcucCommonAttributes(self, element: ET.Element, common_attrs: EcucCommonAttributes):
         self.readEcucDefinitionElement(element, common_attrs)
+        affection_element = self.find(element, "CONFIGURATION-CLASS-AFFECTION")
+        if affection_element is not None:
+            affection = EcucConfigurationClassAffection()
+            self.readEcucConfigurationClassAffection(affection_element, affection)
+            common_attrs.setConfigurationClassAffection(affection)
+        for impl_cfg_class in self.getEcucImplementationConfigurationClasses(element):
+            common_attrs.addImplementationConfigClass(impl_cfg_class)
         for cfg_class in self.getEcucMultiplicityConfigurationClasses(element):
             common_attrs.addMultiplicityConfigClass(cfg_class)
         common_attrs.setOrigin(cast(Optional[String], self.getChildElementOptionalLiteral(element, "ORIGIN")))
@@ -16304,6 +16347,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readEcucParamConfContainerDef(self, element: ET.Element, container_def: EcucParamConfContainerDef):
         self.readEcucContainerDef(element, container_def)
+        container_def.setMultipleConfigurationContainer(self.getChildElementOptionalBooleanValue(element, "MULTIPLE-CONFIGURATION-CONTAINER"))
         self.readEcucContainerDefParameters(element, container_def)
         self.readEcucContainerDefReferences(element, container_def)
         self.readEcucContainerDefSubContainers(element, container_def)

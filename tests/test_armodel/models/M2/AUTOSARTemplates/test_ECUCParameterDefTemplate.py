@@ -17,12 +17,14 @@ from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucAbstractReferenceDef,
     EcucAbstractStringParamDef,
     EcucAddInfoParamDef,
+    EcucAffectionEnum,
     EcucBooleanParamDef,
     EcucChoiceContainerDef,
     EcucChoiceReferenceDef,
     EcucCommonAttributes,
     EcucConditionFormula,
     EcucConditionSpecification,
+    EcucConfigurationClassAffection,
     EcucConfigurationClassEnum,
     EcucConfigurationVariantEnum,
     EcucContainerDef,
@@ -39,6 +41,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucFloatParamDef,
     EcucForeignReferenceDef,
     EcucFunctionNameDef,
+    EcucImplementationConfigurationClass,
     EcucInstanceReferenceDef,
     EcucIntegerParamDef,
     EcucLinkerSymbolDef,
@@ -419,9 +422,17 @@ class TestEcucParamConfContainerDef:
 
     def test_initialization_defaults(self):
         obj = _instantiate(EcucParamConfContainerDef, "Epc")
+        assert obj.getMultipleConfigurationContainer() is None
         assert obj.getParameters() == []
         assert obj.getReferences() == []
         assert obj.getSubContainers() == []
+
+    def test_get_set_multiple_configuration_container_roundtrip(self):
+        obj = _instantiate(EcucParamConfContainerDef, "Epc")
+        assert obj.setMultipleConfigurationContainer(True) is obj
+        assert obj.getMultipleConfigurationContainer() is True
+        obj.setMultipleConfigurationContainer(None)
+        assert obj.getMultipleConfigurationContainer() is True
 
     def test_create_parameter_factories_append_and_dedupe(self):
         obj = _instantiate(EcucParamConfContainerDef, "Epc")
@@ -1287,6 +1298,7 @@ class TestEcucContainerDef:
         assert obj.getDestinationUriRefs() == []
         assert obj.getMultiplicityConfigClasses() == []
         assert obj.getOrigin() is None
+        assert obj.getPostBuildChangeable() is None
         assert obj.getPostBuildVariantMultiplicity() is None
         assert obj.getRequiresIndex() is None
 
@@ -1334,6 +1346,88 @@ class TestEcucContainerDef:
         obj.setRequiresIndex(None)
         assert obj.getRequiresIndex() is value  # None is a no-op
 
+    def test_get_set_post_build_changeable_roundtrip(self):
+        obj = self._make()
+        value = Boolean()
+        value.setValue(True)
+        assert obj.setPostBuildChangeable(value) is obj
+        assert obj.getPostBuildChangeable() is value
+        obj.setPostBuildChangeable(None)
+        assert obj.getPostBuildChangeable() is value  # None is a no-op
+
+
+class TestEcucAffectionEnum:
+    CLASS_NOTE = "Possible affections used by the EcucConfigurationClassAffection."
+
+    def test_class_docstring_is_spec_note_verbatim(self):
+        assert EcucAffectionEnum.__doc__ == self.CLASS_NOTE
+
+    def test_enum_values_are_xsd_tokens(self):
+        assert list(EcucAffectionEnum().getEnumValues()) == [
+            EcucAffectionEnum.LT_AFFECTS_PB,
+            EcucAffectionEnum.NO_AFFECT,
+            EcucAffectionEnum.PC_AFFECTS_LT,
+            EcucAffectionEnum.PC_AFFECTS_LT_AND_PB,
+            EcucAffectionEnum.PC_AFFECTS_PB,
+        ]
+        assert EcucAffectionEnum.PC_AFFECTS_LT_AND_PB == "PC-AFFECTS-LT-AND-PB"
+
+
+class TestEcucConfigurationClassAffection:
+    CLASS_NOTE = 'Specifies in the "VendorSpecificModuleDefinition" whether changes on this parameter do affect other parameters in a later configuration step.'
+
+    def test_class_docstring_is_spec_note_verbatim(self):
+        assert EcucConfigurationClassAffection.__doc__ == self.CLASS_NOTE
+
+    def test_init_has_no_docstring(self):
+        assert EcucConfigurationClassAffection.__init__.__doc__ is None
+
+    def test_initialization_defaults(self):
+        obj = EcucConfigurationClassAffection()
+        assert obj.getAffectedRefs() == []
+        assert obj.getAffectionKind() is None
+
+    def test_add_get_affected_refs(self):
+        obj = EcucConfigurationClassAffection()
+        ref = RefType()
+        ref.setValue("/Pkg/Cfg/Param1")
+        assert obj.addAffectedRef(ref) is obj
+        assert obj.getAffectedRefs() == [ref]
+        obj.addAffectedRef(None)
+        assert obj.getAffectedRefs() == [ref]  # None is a no-op
+
+    def test_get_set_affection_kind_roundtrip(self):
+        obj = EcucConfigurationClassAffection()
+        kind = EcucAffectionEnum().setValue(EcucAffectionEnum.LT_AFFECTS_PB)
+        assert obj.setAffectionKind(kind) is obj
+        assert obj.getAffectionKind() is kind
+        obj.setAffectionKind(None)
+        assert obj.getAffectionKind() is kind  # None is a no-op
+
+
+class TestEcucImplementationConfigurationClass:
+    CLASS_NOTE = "Specifies which ConfigurationClass this parameter has in the individual ConfigurationVariants."
+
+    def test_class_docstring_is_spec_note_verbatim(self):
+        assert EcucImplementationConfigurationClass.__doc__ == self.CLASS_NOTE
+
+    def test_init_has_no_docstring(self):
+        assert EcucImplementationConfigurationClass.__init__.__doc__ is None
+
+    def test_initialization_defaults(self):
+        obj = EcucImplementationConfigurationClass()
+        assert obj.getConfigClass() is None
+        assert obj.getConfigVariant() is None
+
+    def test_get_set_config_class_and_variant(self):
+        obj = EcucImplementationConfigurationClass()
+        config_class = EcucConfigurationClassEnum().setValue(EcucConfigurationClassEnum.POST_BUILD)
+        config_variant = EcucConfigurationVariantEnum().setValue(EcucConfigurationVariantEnum.VARIANT_POST_BUILD)
+        assert obj.setConfigClass(config_class) is obj
+        assert obj.setConfigVariant(config_variant) is obj
+        assert obj.getConfigClass() is config_class
+        assert obj.getConfigVariant() is config_variant
+
 
 class TestEcucCommonAttributes:
     CLASS_NOTE = "Attributes used by Configuration Parameters as well as References."
@@ -1356,12 +1450,30 @@ class TestEcucCommonAttributes:
 
     def test_initialization_defaults(self):
         obj = self._make()
+        assert obj.getConfigurationClassAffection() is None
+        assert obj.getImplementationConfigClasses() == []
         assert obj.getMultiplicityConfigClasses() == []
         assert obj.getOrigin() is None
         assert obj.getPostBuildVariantMultiplicity() is None
         assert obj.getPostBuildVariantValue() is None
         assert obj.getRequiresIndex() is None
         assert obj.getValueConfigClasses() == []
+
+    def test_get_set_configuration_class_affection_roundtrip(self):
+        obj = self._make()
+        affection = EcucConfigurationClassAffection()
+        assert obj.setConfigurationClassAffection(affection) is obj
+        assert obj.getConfigurationClassAffection() is affection
+        obj.setConfigurationClassAffection(None)
+        assert obj.getConfigurationClassAffection() is affection
+
+    def test_add_get_implementation_config_classes(self):
+        obj = self._make()
+        cfg_class = EcucImplementationConfigurationClass()
+        assert obj.addImplementationConfigClass(cfg_class) is obj
+        assert obj.getImplementationConfigClasses() == [cfg_class]
+        obj.addImplementationConfigClass(None)
+        assert obj.getImplementationConfigClasses() == [cfg_class]
 
     def test_get_set_origin_roundtrip(self):
         obj = self._make()

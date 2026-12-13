@@ -253,10 +253,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
 
-- [x] `DiagnosticOperationCycleNeeds` — DiagnosticCapabilityElement — R23-11 CP_TPS_SoftwareComponentTemplate Table 13.24, p.761
+- [ ] `DiagnosticOperationCycleNeeds` — DiagnosticCapabilityElement — R23-11 CP_TPS_SoftwareComponentTemplate Table 13.24, p.761
   - module: M2/AUTOSARTemplates/CommonStructure/ServiceNeeds.py
   - Audit-only flip (Rule 0023/0026, 2026-10-07): class already carries `# Spec verified: R23-11` in src (checklist provenance `b41f6ecac`); audit_class.py PASS (BLOCK/ROWS/BASE/DOC/SPECLINE/STAMP); queue row flipped citing the existing stamp — no re-sync.
-  - [x] Step 1 — Sync members & description from spec
+  - [ ] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
   - [x] Step 3 — Implement model class (Green)
   - [x] Step 4 — Sync docstrings (wipe + rewrite)
@@ -369,10 +369,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-05 (1897 + 8190 passed / 0 failed: models CommonStructure, parser+writer regression); ruff + mypy + black(24.8.0) clean; 9b deferred to batch stamp (user instruction); sync commit `86d72d7d2`
 
-- [x] `ObdControlServiceNeeds` — DiagnosticCapabilityElement — R23-11 CP_TPS_SoftwareComponentTemplate Table 13.45, p.796; also CP_TPS_DiagnosticExtractTemplate Table 5.11, p.233
+- [ ] `ObdControlServiceNeeds` — DiagnosticCapabilityElement — R23-11 CP_TPS_SoftwareComponentTemplate Table 13.45, p.796; also CP_TPS_DiagnosticExtractTemplate Table 5.11, p.233
   - module: M2/AUTOSARTemplates/CommonStructure/ServiceNeeds.py
   - Audit-only flip (Rule 0023/0026, 2026-10-07): class already carries `# Spec verified: R23-11` in src (checklist provenance `7df83dbc9`); audit_class.py PASS (BLOCK/ROWS/BASE/DOC/SPECLINE/STAMP); queue row flipped citing the existing stamp — no re-sync.
-  - [x] Step 1 — Sync members & description from spec
+  - [ ] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
   - [x] Step 3 — Implement model class (Green)
   - [x] Step 4 — Sync docstrings (wipe + rewrite)
@@ -395,10 +395,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
 
-- [x] `ObdPidServiceNeeds` — DiagnosticCapabilityElement — R23-11 CP_TPS_SoftwareComponentTemplate Table 13.47, p.797; also CP_TPS_DiagnosticExtractTemplate Table 5.10, p.233
+- [ ] `ObdPidServiceNeeds` — DiagnosticCapabilityElement — R23-11 CP_TPS_SoftwareComponentTemplate Table 13.47, p.797; also CP_TPS_DiagnosticExtractTemplate Table 5.10, p.233
   - module: M2/AUTOSARTemplates/CommonStructure/ServiceNeeds.py
   - Audit-only flip (Rule 0023/0026, 2026-10-07): class already carries `# Spec verified: R23-11` in src (checklist provenance `4a01b231f`); audit_class.py PASS (BLOCK/ROWS/BASE/DOC/SPECLINE/STAMP); queue row flipped citing the existing stamp — no re-sync.
-  - [x] Step 1 — Sync members & description from spec
+  - [ ] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
   - [x] Step 3 — Implement model class (Green)
   - [x] Step 4 — Sync docstrings (wipe + rewrite)
@@ -408,10 +408,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
 
-- [x] `ObdInfoServiceNeeds` — DiagnosticCapabilityElement — R23-11 CP_TPS_SoftwareComponentTemplate Table 13.48, p.797; also CP_TPS_DiagnosticExtractTemplate Table 5.9, p.233
+- [ ] `ObdInfoServiceNeeds` — DiagnosticCapabilityElement — R23-11 CP_TPS_SoftwareComponentTemplate Table 13.48, p.797; also CP_TPS_DiagnosticExtractTemplate Table 5.9, p.233
   - module: M2/AUTOSARTemplates/CommonStructure/ServiceNeeds.py
   - Audit-only flip (Rule 0023/0026, 2026-10-07): class already carries `# Spec verified: R23-11` in src (checklist provenance `4a01b231f`); audit_class.py PASS (BLOCK/ROWS/BASE/DOC/SPECLINE/STAMP); queue row flipped citing the existing stamp — no re-sync.
-  - [x] Step 1 — Sync members & description from spec
+  - [ ] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
   - [x] Step 3 — Implement model class (Green)
   - [x] Step 4 — Sync docstrings (wipe + rewrite)
@@ -421,10 +421,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
 
-- [x] `ObdMonitorServiceNeeds` — DiagnosticCapabilityElement — R23-11 CP_TPS_SoftwareComponentTemplate Table 13.49, p.798
+- [ ] `ObdMonitorServiceNeeds` — DiagnosticCapabilityElement — R23-11 CP_TPS_SoftwareComponentTemplate Table 13.49, p.798
   - module: M2/AUTOSARTemplates/CommonStructure/ServiceNeeds.py
   - Audit-only flip (Rule 0023/0026, 2026-10-07): class already carries `# Spec verified: R23-11` in src (checklist provenance `4a01b231f`); audit_class.py PASS (BLOCK/ROWS/BASE/DOC/SPECLINE/STAMP); queue row flipped citing the existing stamp — no re-sync.
-  - [x] Step 1 — Sync members & description from spec
+  - [ ] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
   - [x] Step 3 — Implement model class (Green)
   - [x] Step 4 — Sync docstrings (wipe + rewrite)

@@ -6,11 +6,12 @@ Method: type-table names (header cells `| Class |` / `| Enumeration |` / `| Prim
 the markdown corpora and matched against the `Table N.M:` captions extracted from the release PDFs; the page
 is the table's first PDF page (same convention and cache as `.agents/skills/sync-autosar-class/pdf_page.py`).
 
-Scope: R23-11 (15 TPS PDFs), R4.3.1 (11 TPS PDFs — RS_*/TR_* docs are not class specs), R3.2.3 (5 template
-PDFs, mostly caption-less → partial). `autosar/R4.4.0/` (xsd-only) and `autosar/ECUC/` (markdown-only) have
-no PDF, so no page numbers exist for them.
+Scope: every `autosar/<release>/` that ships both a markdown and a PDF corpus (discovered at run time,
+newest first) — R23-11, R4.3.1, R4.2.1, R4.1.3, R3.2.3 and any newer release added to the folder.
+XSD-only and markdown-only directories carry no PDF page numbers, so they are out of scope.
 
-Sorted by class name (A→Z, case-insensitive), then release (R23-11, R4.3.1, R3.2.3).
+Sorted by class name (A→Z, case-insensitive), then release (newest first: R23-11, R4.3.1, R3.2.3,
+plus R4.2.1/R4.1.3 and any newer corpus once regenerated).
 
 | Release | Rows | Distinct names |
 | ------- | ---- | -------------- |

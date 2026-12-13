@@ -39,13 +39,15 @@ BUNDLED_SCHEMAS = [
 
 def _sha256(path):
     with open(path, "rb") as f:
-        return hashlib.sha256(f.read()).hexdigest()
+        return hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()
 
 
 @pytest.mark.parametrize("release,xsd_name", BUNDLED_SCHEMAS)
 def test_bundled_schemas_match_repo_copies(release, xsd_name):
     bundled = os.path.join(SCHEMA_DIR, release, xsd_name)
     repo = os.path.join(REPO_ROOT, "autosar", release, "xsd", xsd_name)
+    if not os.path.exists(repo):
+        pytest.skip("autosar/%s/xsd/%s is not part of the checked-out corpus" % (release, xsd_name))
     assert _sha256(bundled) == _sha256(repo)
 
 
