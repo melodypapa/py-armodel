@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 956 | 50.0% |
+| [x] Done | 957 | 50.0% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 929 | 48.6% |
+| [ ] Deferred | 928 | 48.5% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -566,7 +566,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticEnvDataElementCondition`                     | [x] Done    | 7530d95780                               | Group23          |
 | `DiagnosticEnvModeCondition`                            | [x] Done    | 8c3d4efc43                               | Group23          |
 | `DiagnosticEnvModeElement`                              | [x] Done    | 513c78a4a8                               | Group14          |
-| `DiagnosticEnvSwcModeElement`                           | [ ] Deferred| 4e64e33afe                               | Group23          |
+| `DiagnosticEnvSwcModeElement`                           | [x] Done    | d778812102                               | Group23          |
 | `DiagnosticEnvironmentalCondition`                      | [x] Done    | 5bbca5f217                               | Group7           |
 | `DiagnosticEvent`                                       | [ ] Deferred| b1378989c8                               | Group25          |
 | `DiagnosticEventClearAllowedEnum`                       | [ ] Deferred| 2bae144488                               | Group25          |

@@ -1096,8 +1096,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package Dcm::EnvironmentalCondition, class sat in DiagnosticExtract/EnvironmentalCondition.py) → full 9-step TDD re-run 2026-12-13 per user instruction: model RED (2 failed) → GREEN (2 passed); docstrings verbatim (full page-split Note + constr_1804, constr_1466/1467 correctly excluded as out-of-table prose); parser/writer RED (7 failed) → GREEN (7 passed, validation ON); class + mirrored test + imports moved to Dcm/EnvironmentalCondition.py (Rule 0007). 9a re-run 2026-12-13: audit PASS, 74 targeted tests passed, full suite 26890 passed / 1 skipped, black/ruff/flake8 clean on 9 files; 9b confirmed 2026-12-13 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `8c3d4efc4`
 
-- [ ] `DiagnosticEnvSwcModeElement` — DiagnosticEnvModeElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.45, p.89
-  - module: M2/AUTOSARTemplates/DiagnosticExtract/EnvironmentalCondition.py
+- [x] `DiagnosticEnvSwcModeElement` — DiagnosticEnvModeElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.45, p.89 — synced 2026-12-13 (9b confirmed, Rule 0007 move completed), commit `d77881210`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm/EnvironmentalCondition.py (Rule 0007 move 2026-12-13; queued hint was DiagnosticExtract/EnvironmentalCondition.py)
     - note (Step 1): Table 4.45 concrete subclass of stamped DiagnosticEnvModeElement; attrs per table;
       XSD group wiring resolved at Step 6.
   - [x] Step 1 — Sync members & description from spec
@@ -1108,7 +1108,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (88 passed / 0 failed, 3 files incl. neighbors); 9b deferred to batch confirmation (user instruction); sync commit `4e64e33af`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry state: class already relocated into Dcm/EnvironmentalCondition.py by partial prior work, but Rule 0007 move was **incomplete** — parser/writer imports, model/parser/writer tests and stub-gate tuple still pointed at the old module (ImportError at parser/writer import). Completed the move 2026-12-13: added ARObject import, updated parser + writer imports, relocated mirrored model test into Dcm/test_EnvironmentalCondition.py, updated parser/writer test imports and stub-gate tuple. 9a re-run 2026-12-13: audit PASS (BLOCK/ROWS/LOCATION/SPEC-BASE/BASE/MEMBER/NAME/DOCTAIL clean), 1130 targeted tests passed, full suite 26890 passed / 1 skipped, ruff/flake8/ty clean, black clean on all 9 edited files. 9b confirmed 2026-12-13 (user instruction) — full blind-spot checklist clean (single 0..1 `mode` iref → typed `modeIRef`, most-derived base `DiagnosticEnvModeElement`, verbatim spec Note + constr_1805, reader+writer coverage, order/quota/shape), `# Spec verified: R23-11` written; sync commit `d77881210`
 
 - [ ] `DiagnosticEnvBswModeElement` — DiagnosticEnvModeElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.46, p.90
   - module: M2/AUTOSARTemplates/DiagnosticExtract/EnvironmentalCondition.py
