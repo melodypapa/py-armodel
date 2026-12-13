@@ -8,6 +8,8 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucBooleanParamDef,
     EcucChoiceReferenceDef,
+    EcucConfigurationClassEnum,
+    EcucConfigurationVariantEnum,
     EcucDefinitionCollection,
     EcucDerivationSpecification,
     EcucDestinationUriDefRefType,
@@ -183,12 +185,12 @@ class TestWriterEcucModuleDefSupportedConfigVariants:
 class TestWriterEcucAbstractConfigurationClass:
     def test_full(self, writer):
         cfg = EcucMultiplicityConfigurationClass()
-        cfg.setConfigClass(_literal("cls"))
-        cfg.setConfigVariant(_literal("var"))
+        cfg.setConfigClass(EcucConfigurationClassEnum().setValue("POST-BUILD"))
+        cfg.setConfigVariant(EcucConfigurationVariantEnum().setValue("VARIANT-POST-BUILD"))
         parent = _parent()
         writer.writeEcucAbstractConfigurationClass(parent, cfg)
-        assert parent.find("CONFIG-CLASS").text == "cls"
-        assert parent.find("CONFIG-VARIANT").text == "var"
+        assert parent.find("CONFIG-CLASS").text == "POST-BUILD"
+        assert parent.find("CONFIG-VARIANT").text == "VARIANT-POST-BUILD"
 
     def test_minimal(self, writer):
         cfg = EcucMultiplicityConfigurationClass()

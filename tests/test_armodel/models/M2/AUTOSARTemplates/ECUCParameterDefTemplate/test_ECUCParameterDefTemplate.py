@@ -694,23 +694,31 @@ class TestEcucAbstractConfigurationClass:
         with pytest.raises(TypeError, match="EcucAbstractConfigurationClass is an abstract class"):
             EcucAbstractConfigurationClass()
 
+    def test_derives_arobject(self):
+        """
+        Test that EcucAbstractConfigurationClass derives ARObject per the Table 2.9 Base row.
+        """
+        assert EcucAbstractConfigurationClass.__mro__[1] is ARObject
+
+    def test_accessor_return_annotations(self):
+        """
+        Test that the EcucAbstractConfigurationClass setters declare their return type.
+        """
+        for accessor in (
+            EcucAbstractConfigurationClass.setConfigClass,
+            EcucAbstractConfigurationClass.setConfigVariant,
+        ):
+            assert get_type_hints(accessor)["return"] is EcucAbstractConfigurationClass
+
     def test_subclass_initialization(self):
         """
-        Test that concrete subclasses exist which can use EcucAbstractConfigurationClass methods.
-        Note: EcucAbstractConfigurationClass is a separate abstract base class, not a parent
-        of EcucContainerDef. Classes can use configuration class methods through composition,
-        not inheritance.
+        Test that concrete subclasses share the EcucAbstractConfigurationClass accessors.
+        EcucMultiplicityConfigurationClass and EcucValueConfigurationClass are the subclasses
+        named by the Table 2.9 Subclasses row and inherit these methods.
         """
-        # This test verifies that EcucAbstractConfigurationClass methods exist
-        # Concrete classes use these methods independently
-        document = AUTOSAR.getInstance()
-        _parent = document.createARPackage("TestPackage")
-
-        # EcucAbstractConfigurationClass is abstract and has its own subclasses
-        # like EcucMultiplicityConfigurationClass and EcucValueConfigurationClass
         mult_config = EcucMultiplicityConfigurationClass()
-        assert mult_config is not None
         assert isinstance(mult_config, EcucAbstractConfigurationClass)
+        assert EcucMultiplicityConfigurationClass.__mro__[1] is EcucAbstractConfigurationClass
 
     def test_setter_methods(self):
         """
