@@ -1499,6 +1499,7 @@ class EcucAbstractStringParamDef(EcucParameterDef, ABC):
 
     # EcucAbstractStringParamDef method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.18, p.63
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getDefaultValue      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -1534,7 +1535,7 @@ class EcucAbstractStringParamDef(EcucParameterDef, ABC):
         """
         return self.defaultValue
 
-    def setDefaultValue(self, value: Optional[VerbatimString]):
+    def setDefaultValue(self, value: Optional[VerbatimString]) -> EcucAbstractStringParamDef:
         """
         Default value of the string configuration parameter.
 
@@ -1550,7 +1551,7 @@ class EcucAbstractStringParamDef(EcucParameterDef, ABC):
         """
         return self.maxLength
 
-    def setMaxLength(self, value: Optional[PositiveInteger]):
+    def setMaxLength(self, value: Optional[PositiveInteger]) -> EcucAbstractStringParamDef:
         """
         Max length allowed for this string.
 
@@ -1566,7 +1567,7 @@ class EcucAbstractStringParamDef(EcucParameterDef, ABC):
         """
         return self.minLength
 
-    def setMinLength(self, value: Optional[PositiveInteger]):
+    def setMinLength(self, value: Optional[PositiveInteger]) -> EcucAbstractStringParamDef:
         """
         Min length allowed for this string.
 
@@ -1582,7 +1583,7 @@ class EcucAbstractStringParamDef(EcucParameterDef, ABC):
         """
         return self.regularExpression
 
-    def setRegularExpression(self, value: Optional[RegularExpression]):
+    def setRegularExpression(self, value: Optional[RegularExpression]) -> EcucAbstractStringParamDef:
         """
         This represents the regular expression which shall be used to validate the string parameter value.
 

@@ -1709,6 +1709,24 @@ class TestEcucAbstractStringParamDef:
         with pytest.raises(TypeError, match="Cannot instantiate abstract class EcucAbstractStringParamDef"):
             EcucAbstractStringParamDef(parent, "TestAbstractStringParamDef")
 
+    def test_derives_ecuc_parameter_def(self):
+        """
+        Test that EcucAbstractStringParamDef derives EcucParameterDef per the Table 2.18 Base row.
+        """
+        assert EcucAbstractStringParamDef.__mro__[1] is EcucParameterDef
+
+    def test_accessor_return_annotations(self):
+        """
+        Test that the EcucAbstractStringParamDef setters declare their return type.
+        """
+        for accessor in (
+            EcucAbstractStringParamDef.setDefaultValue,
+            EcucAbstractStringParamDef.setMaxLength,
+            EcucAbstractStringParamDef.setMinLength,
+            EcucAbstractStringParamDef.setRegularExpression,
+        ):
+            assert get_type_hints(accessor)["return"] is EcucAbstractStringParamDef
+
 
 class TestEcucStringParamDef:
     """
