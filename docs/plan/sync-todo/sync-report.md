@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 899 | 45.5% |
+| [x] Done | 900 | 45.5% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 944 | 47.8% |
+| [ ] Deferred | 943 | 47.7% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 59 | 3.0% |
@@ -888,7 +888,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EcucUriReferenceDef`                                   | [x] Done    | 0d45067479                               | Group19          |
 | `EcucValidationCondition`                               | [ ] Deferred| 401e19fd2d                               | Group27          |
 | `EcucValueCollection`                                   | [x] Done    | b65b2313a2                               | Group19          |
-| `EcucValueConfigurationClass`                           | [ ] Deferred| 6549a18aee                               | Group26          |
+| `EcucValueConfigurationClass`                           | [x] Done    | 67856a32f2                               | Group26          |
 | `EmphasisText`                                          | [x] Done    | 9690fd4ba9                               | Group21          |
 | `EmptySignalMapping`                                    | [ ] Pending | N/A                                      | Group37          |
 | `EndToEndDescription`                                   | [x] Done    | d3db89bb98                               | Group10          |
