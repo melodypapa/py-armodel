@@ -6,14 +6,14 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 ## Summary
 
-**1973 classes total**
+**1976 classes total**
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 925 | 46.9% |
+| [x] Done | 928 | 47.0% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 915 | 46.4% |
+| [ ] Deferred | 915 | 46.3% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 59 | 3.0% |
@@ -837,12 +837,14 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EcucAbstractStringParamDef`                            | [ ] Deferred| 024153f73a                               | Group26          |
 | `EcucAddInfoParamDef`                                   | [ ] Deferred| cf5c0e3618                               | Group26          |
 | `EcucAddInfoParamValue`                                 | [ ] Deferred| 0c30fe6b6b                               | Group27          |
+| `EcucAffectionEnum`                                     | [x] Done    | N/A                                      | Group26          |
 | `EcucBooleanParamDef`                                   | [x] Done    | b40b99238a                               | Group19          |
 | `EcucChoiceContainerDef`                                | [x] Done    | cab73ea931                               | Group26          |
 | `EcucChoiceReferenceDef`                                | [ ] Deferred| b85e3d5202                               | Group26          |
 | `EcucCommonAttributes`                                  | [x] Done    | b5ba9d4e2f                               | Group26          |
 | `EcucConditionFormula`                                  | [x] Done    | 86096857ad                               | Group19          |
 | `EcucConditionSpecification`                            | [ ] Deferred| 901e5bb4c3                               | Group27          |
+| `EcucConfigurationClassAffection`                       | [x] Done    | N/A                                      | Group26          |
 | `EcucConfigurationClassEnum`                            | [x] Done    | eb890b899c                               | Group19          |
 | `EcucConfigurationVariantEnum`                          | [ ] Deferred| 5ce1bb021e                               | Group26          |
 | `EcucContainerDef`                                      | [x] Done    | 581f062be1                               | Group26          |
@@ -860,6 +862,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EcucFloatParamDef`                                     | [x] Done    | 454e47206b                               | Group19          |
 | `EcucForeignReferenceDef`                               | [x] Done    | 958007001d                               | Group19          |
 | `EcucFunctionNameDef`                                   | [ ] Deferred| e44edd9d6d                               | Group26          |
+| `EcucImplementationConfigurationClass`                  | [x] Done    | N/A                                      | Group26          |
 | `EcucIndexableValue`                                    | [ ] Deferred| 7fa66d34f9                               | Group27          |
 | `EcucInstanceReferenceDef`                              | [ ] Deferred| c27549b512                               | Group26          |
 | `EcucInstanceReferenceValue`                            | [ ] Deferred| 9d34a15176                               | Group27          |

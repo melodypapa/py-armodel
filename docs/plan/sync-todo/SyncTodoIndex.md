@@ -1268,7 +1268,7 @@ Status: **1/75** completed
 
 ## Group26
 
-Status: **12/75** completed
+Status: **15/78** completed
 
 | Class Name                                      | Status       | Commit ID  |
 | ----------------------------------------------- | ------------ | ---------- |
@@ -1323,9 +1323,11 @@ Status: **12/75** completed
 | `EcucChoiceContainerDef`                        | [x] Done     | cab73ea931 |
 | `EcucDefinitionElement`                         | [x] Done     | 2c5a076a86 |
 | `EcucCommonAttributes`                          | [x] Done     | b5ba9d4e2f |
+| `EcucImplementationConfigurationClass`          | [x] Done     | N/A        |
 | `EcucAbstractConfigurationClass`                | [ ] Pending* | 6549a18aee |
 | `EcucValueConfigurationClass`                   | [ ] Pending* | 6549a18aee |
 | `EcucMultiplicityConfigurationClass`            | [ ] Pending* | 6549a18aee |
+| `EcucConfigurationClassAffection`               | [x] Done     | N/A        |
 | `EcucConfigurationVariantEnum`                  | [ ] Pending* | 5ce1bb021e |
 | `EcucParameterDef`                              | [ ] Pending* | bf479d9bf8 |
 | `EcucIntegerParamDef`                           | [ ] Pending* | 62c89e7a96 |
@@ -1347,6 +1349,7 @@ Status: **12/75** completed
 | `EcucDestinationUriNestingContractEnum`         | [ ] Pending* | 9a8cb02be7 |
 | `EcucDerivationSpecification`                   | [ ] Pending* | 91a9e3ee35 |
 | `EcucQuery`                                     | [ ] Pending* | 8bb9dbd181 |
+| `EcucAffectionEnum`                             | [x] Done     | N/A        |
 
 ## Group27
 
