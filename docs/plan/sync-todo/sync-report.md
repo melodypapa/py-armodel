@@ -10,11 +10,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 923 | 46.8% |
+| [x] Done | 924 | 46.8% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 916 | 46.4% |
-| [ ] Implemented | 59 | 3.0% |
+| [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 59 | 3.0% |
 
@@ -219,7 +219,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BuildActionEntity`                                     | [x] Done    | d7717e736a                               | Group1           |
 | `BuildActionEnvironment`                                | [x] Done    | 2311c8754f                               | Group1           |
 | `BuildActionInvocator`                                  | [x] Done    | 7008d5e857                               | Group1           |
-| `BuildActionIoElement`                                  | [ ] Implemented| b572582c11                               | Group1           |
+| `BuildActionIoElement`                                  | [x] Done    | fea6866859                               | Group1           |
 | `BuildActionManifest`                                   | [x] Done    | e6dcc8e79f                               | Group1           |
 | `BuildEngineeringObject`                                | [x] Done    | 96d176ed20                               | Group1           |
 | `BulkNvDataDescriptor`                                  | [x] Done    | 14a0a9cc5b                               | Group10          |
