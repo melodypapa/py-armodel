@@ -184,15 +184,24 @@ class TestReadBuildActionIoElement:
             "<ECUC-DEFINITION-REF DEST='ECUC-MODULE-DEF'>/Ecuc/Definition</ECUC-DEFINITION-REF>"
             "<ENGINEERING-OBJECT><FILE-TYPE>c</FILE-TYPE></ENGINEERING-OBJECT>"
             "<FOREIGN-MODEL-REFERENCE><VALUE>/foreign</VALUE></FOREIGN-MODEL-REFERENCE>"
+            "<MODEL-OBJECT-REFERENCE BASE='model' DEST='WorkflowElement'><REF>/Workflow/Element</REF></MODEL-OBJECT-REFERENCE>"
             "<ROLE>input</ROLE>",
         )
+        element.attrib["S"] = "checksum"
+        element.attrib["T"] = "2026-12-13T00:00:00Z"
         obj = parser.readBuildActionIoElement(element, BuildActionIoElement())
 
         assert isinstance(obj.getCategory(), NameToken)
         assert str(obj.getCategory()) == "ARTIFACT"
+        assert str(obj.getChecksum()) == "checksum"
+        assert str(obj.getTimestamp()) == "2026-12-13T00:00:00Z"
         assert len(obj.getSdgs()) == 1
         assert obj.getEcucDefinitionRef().getValue() == "/Ecuc/Definition"
         assert isinstance(obj.getEngineeringObject(), BuildEngineeringObject)
+        assert isinstance(obj.getModelObjectReference(), GenericModelReference)
+        assert str(obj.getModelObjectReference().getBase()) == "model"
+        assert str(obj.getModelObjectReference().getDest()) == "WorkflowElement"
+        assert str(obj.getModelObjectReference().getRef()) == "/Workflow/Element"
         assert str(obj.getRole()) == "input"
         assert not hasattr(obj, "foreignModelReference")
 
@@ -203,6 +212,7 @@ class TestReadBuildActionIoElement:
         assert obj.getCategory() is None
         assert obj.getSdgs() == []
         assert obj.getEngineeringObject() is None
+        assert obj.getModelObjectReference() is None
 
 
 class TestReadBuildActionEnvironment:

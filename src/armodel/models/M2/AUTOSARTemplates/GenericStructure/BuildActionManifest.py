@@ -273,6 +273,7 @@ class BuildActionIoElement(ARObject):
 
     # BuildActionIoElement method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 10.3, p.369 (R23-11)
+    # Spec: R4.1.3/AUTOSAR_TPS_GenericStructureTemplate.pdf, Table 9.3, p.295 (R4.1.3)
     # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
@@ -282,6 +283,8 @@ class BuildActionIoElement(ARObject):
     # [x] setEcucDefinitionRef  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getEngineeringObject [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setEngineeringObject [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getModelObjectReference  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setModelObjectReference  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
     # [x] getRole             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setRole             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getSdgs             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -300,6 +303,9 @@ class BuildActionIoElement(ARObject):
         self.engineeringObject: Optional[BuildEngineeringObject] = None
 
         # foreignModelReference (ForeignModelReference, 0..1, aggr) is intentionally unmodeled: the member class has no Class table in the R23-11 or R4.3.1 corpus (XSD-only, AUTOSAR_00052.xsd) and is not in the confirmed sync closure — tracked as a deviation in method_deviation_by_class.md.
+
+        # This is a reference to a generic model element. Note that it is not modeled as an association because it should also be able to refer also to non AUTOSAR models. Tags: atp.Status=obsolete xml.sequenceOffset=20
+        self.modelObjectReference: Optional[GenericModelReference] = None
 
         # This allows to denote a particular role of the collection. Note that the applicable semantics shall be mutually agreed between the two parties.
         self.role: Optional[Identifier] = None
@@ -335,6 +341,16 @@ class BuildActionIoElement(ARObject):
         """This represents an artifact applicable to the build action. A None value is a no-op and does not overwrite an existing engineeringObject."""
         if value is not None:
             self.engineeringObject = value
+        return self
+
+    def getModelObjectReference(self) -> Optional[GenericModelReference]:
+        """This is a reference to a generic model element. Note that it is not modeled as an association because it should also be able to refer also to non AUTOSAR models. Tags: atp.Status=obsolete xml.sequenceOffset=20"""
+        return self.modelObjectReference
+
+    def setModelObjectReference(self, value: Optional[GenericModelReference]) -> "BuildActionIoElement":
+        """This is a reference to a generic model element. Note that it is not modeled as an association because it should also be able to refer also to non AUTOSAR models. Tags: atp.Status=obsolete xml.sequenceOffset=20 A None value is a no-op and does not overwrite an existing modelObjectReference."""
+        if value is not None:
+            self.modelObjectReference = value
         return self
 
     def getRole(self) -> Optional[Identifier]:

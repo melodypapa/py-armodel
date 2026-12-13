@@ -280,18 +280,26 @@ class TestWriteBuildActionIoElement:
         file_type = NameToken()
         file_type.setValue("C")
         engineering_object.setFileType(file_type)
+        model_reference = GenericModelReference()
+        base = NameToken()
+        base.setValue("model")
+        model_reference.setBase(base)
+        model_reference.setRef(Ref().setValue("/Workflow/Element"))
         obj.setCategory(category).setRole(role).setEcucDefinitionRef(ref).setEngineeringObject(engineering_object)
+        obj.setModelObjectReference(model_reference)
         obj.addSdg(Sdg())
 
         element = ET.Element("BUILD-ACTION-IO-ELEMENT")
         writer.writeBuildActionIoElement(element, obj)
 
         children = [child.tag for child in element]
-        assert children == ["CATEGORY", "SDGS", "ECUC-DEFINITION-REF", "ENGINEERING-OBJECT", "ROLE"]
+        assert children == ["CATEGORY", "SDGS", "ECUC-DEFINITION-REF", "ENGINEERING-OBJECT", "MODEL-OBJECT-REFERENCE", "ROLE"]
         assert element.find("CATEGORY").text == "ARTIFACT"
         assert element.find("SDGS/SDG") is not None
         assert element.find("ECUC-DEFINITION-REF").text == "/Ecuc/Definition"
         assert element.find("ENGINEERING-OBJECT/FILE-TYPE").text == "C"
+        assert element.find("MODEL-OBJECT-REFERENCE").attrib["BASE"] == "model"
+        assert element.find("MODEL-OBJECT-REFERENCE/REF").text == "/Workflow/Element"
         assert element.find("ROLE").text == "input"
         assert element.find("FOREIGN-MODEL-REFERENCE") is None
 
@@ -319,7 +327,13 @@ class TestBuildActionIoElementRoundTrip:
         intended_filename = UriString()
         intended_filename.setValue("output.c")
         engineering_object.setIntendedFilename(intended_filename)
+        model_reference = GenericModelReference()
+        model_reference.setBase(NameToken().setValue("model"))
+        model_reference.setDest(NameToken().setValue("WorkflowElement"))
+        model_reference.setRef(Ref().setValue("/Workflow/Element"))
         obj.setCategory(category).setRole(role).setEcucDefinitionRef(ref).setEngineeringObject(engineering_object)
+        obj.setModelObjectReference(model_reference)
+        obj.setChecksum(String().setValue("checksum"))
         obj.addSdg(_sdg("FIRST", "ROLE", "PROCESSOR"))
 
         element = ET.Element("BUILD-ACTION-IO-ELEMENT")
@@ -331,10 +345,15 @@ class TestBuildActionIoElementRoundTrip:
 
         assert isinstance(reloaded.getCategory(), NameToken)
         assert str(reloaded.getCategory()) == "ARTIFACT"
+        assert str(reloaded.getChecksum()) == "checksum"
         assert reloaded.getEcucDefinitionRef().getValue() == "/Ecuc/Definition"
         assert reloaded.getEcucDefinitionRef().getDest() == "ECUC-PARAMETER-DEF"
         assert isinstance(reloaded.getEngineeringObject(), BuildEngineeringObject)
         assert str(reloaded.getEngineeringObject().getIntendedFilename()) == "output.c"
+        assert isinstance(reloaded.getModelObjectReference(), GenericModelReference)
+        assert str(reloaded.getModelObjectReference().getBase()) == "model"
+        assert str(reloaded.getModelObjectReference().getDest()) == "WorkflowElement"
+        assert str(reloaded.getModelObjectReference().getRef()) == "/Workflow/Element"
         assert isinstance(reloaded.getRole(), Identifier)
         assert str(reloaded.getRole()) == "input"
         sdgs = reloaded.getSdgs()
@@ -351,6 +370,7 @@ class TestBuildActionIoElementRoundTrip:
 
         assert "SDGS" not in serialized
         assert "ENGINEERING-OBJECT" not in serialized
+        assert "MODEL-OBJECT-REFERENCE" not in serialized
 
         AUTOSAR.getInstance().new()
         reloaded = parser.readBuildActionIoElement(_namespaced_wrap(ET.fromstring(serialized)), BuildActionIoElement())
@@ -359,6 +379,7 @@ class TestBuildActionIoElementRoundTrip:
         assert reloaded.getSdgs() == []
         assert reloaded.getEcucDefinitionRef() is None
         assert reloaded.getEngineeringObject() is None
+        assert reloaded.getModelObjectReference() is None
         assert reloaded.getRole() is None
 
 

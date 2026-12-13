@@ -118,6 +118,7 @@ IO_ELEMENT_CLASS_NOTE = "This meta-class represents the ability to specify the i
 CATEGORY_NOTE = "This element assigns a category to the parent element. It is intended to specialize the usage and/or the content of the object. Such a specialization may also impose particular semantic constraints on the entire substructure. See also Identifiable."
 ECUC_DEFINITION_NOTE = "This association denotes an ECUC parameter definition. The such referenced parameters are subject of the build action input/output. Note that the reference to the definition denotes the right for a build action to read and/or write values for the given definition and all contained definitions."
 ENGINEERING_OBJECT_NOTE = "This represents an artifact applicable to the build action."
+MODEL_OBJECT_REFERENCE_NOTE = "This is a reference to a generic model element. Note that it is not modeled as an association because it should also be able to refer also to non AUTOSAR models. Tags: atp.Status=obsolete xml.sequenceOffset=20"
 ROLE_NOTE = "This allows to denote a particular role of the collection. Note that the applicable semantics shall be mutually agreed between the two parties."
 SDG_NOTE = "This special data group allows to denote specific data. The structure is subject of mutual agreement."
 
@@ -137,6 +138,7 @@ class TestBuildActionIoElement:
         assert obj.getSdgs() == []
         assert obj.getEcucDefinitionRef() is None
         assert obj.getEngineeringObject() is None
+        assert obj.getModelObjectReference() is None
         assert obj.getRole() is None
 
         category = NameToken()
@@ -145,6 +147,7 @@ class TestBuildActionIoElement:
         ecuc_definition = RefType()
         ecuc_definition.setValue("/Ecuc/Definition")
         engineering_object = BuildEngineeringObject()
+        model_reference = GenericModelReference()
         role = Identifier()
         role.setValue("input")
 
@@ -152,11 +155,13 @@ class TestBuildActionIoElement:
         assert obj.addSdg(sdg) is obj
         assert obj.setEcucDefinitionRef(ecuc_definition) is obj
         assert obj.setEngineeringObject(engineering_object) is obj
+        assert obj.setModelObjectReference(model_reference) is obj
         assert obj.setRole(role) is obj
         assert obj.getCategory() is category
         assert obj.getSdgs() == [sdg]
         assert obj.getEcucDefinitionRef() is ecuc_definition
         assert obj.getEngineeringObject() is engineering_object
+        assert obj.getModelObjectReference() is model_reference
         assert obj.getRole() is role
 
     def test_setters_none_is_no_op(self):
@@ -168,6 +173,8 @@ class TestBuildActionIoElement:
         assert obj.getEcucDefinitionRef() is None
         assert obj.setEngineeringObject(None) is obj
         assert obj.getEngineeringObject() is None
+        assert obj.setModelObjectReference(None) is obj
+        assert obj.getModelObjectReference() is None
         assert obj.setRole(None) is obj
         assert obj.getRole() is None
         assert obj.addSdg(None) is obj
@@ -180,6 +187,8 @@ class TestBuildActionIoElement:
         assert BuildActionIoElement.setEcucDefinitionRef.__doc__.strip() == (ECUC_DEFINITION_NOTE + " A None value is a no-op and does not overwrite an existing ecucDefinitionRef.")
         assert BuildActionIoElement.getEngineeringObject.__doc__.strip() == ENGINEERING_OBJECT_NOTE
         assert BuildActionIoElement.setEngineeringObject.__doc__.strip() == (ENGINEERING_OBJECT_NOTE + " A None value is a no-op and does not overwrite an existing engineeringObject.")
+        assert BuildActionIoElement.getModelObjectReference.__doc__.strip() == MODEL_OBJECT_REFERENCE_NOTE
+        assert BuildActionIoElement.setModelObjectReference.__doc__.strip() == (MODEL_OBJECT_REFERENCE_NOTE + " A None value is a no-op and does not overwrite an existing modelObjectReference.")
         assert BuildActionIoElement.getRole.__doc__.strip() == ROLE_NOTE
         assert BuildActionIoElement.setRole.__doc__.strip() == (ROLE_NOTE + " A None value is a no-op and does not overwrite an existing role.")
         assert BuildActionIoElement.getSdgs.__doc__.strip() == SDG_NOTE

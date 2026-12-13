@@ -8430,6 +8430,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalLiteral(element, "FILE-TYPE-PATTERN", engineering_object.getFileTypePattern())
 
     def writeBuildActionIoElement(self, element: ET.Element, io_element: BuildActionIoElement):
+        self.writeARObject(element, io_element)
         self.setChildElementOptionalNameToken(element, "CATEGORY", io_element.getCategory())
         sdgs = io_element.getSdgs()
         if sdgs:
@@ -8441,6 +8442,10 @@ class ARXMLWriter(AbstractARXMLWriter):
         if engineering_object is not None:
             engineering_object_element = ET.SubElement(element, "ENGINEERING-OBJECT")
             self.writeBuildEngineeringObject(engineering_object_element, engineering_object)
+        model_reference = io_element.getModelObjectReference()
+        if model_reference is not None:
+            model_reference_element = ET.SubElement(element, "MODEL-OBJECT-REFERENCE")
+            self.writeGenericModelReference(model_reference_element, model_reference)
         self.setChildElementOptionalIdentifier(element, "ROLE", io_element.getRole())
 
     def writeBuildActionEnvironment(self, element: ET.Element, environment: BuildActionEnvironment):

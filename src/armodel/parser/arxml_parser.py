@@ -6659,6 +6659,7 @@ class ARXMLParser(AbstractARXMLParser):
         return engineering_object
 
     def readBuildActionIoElement(self, element: ET.Element, io_element: BuildActionIoElement) -> BuildActionIoElement:
+        self.readARObject(element, io_element)
         io_element.setCategory(self.getChildElementOptionalNameToken(element, "CATEGORY"))
         sdgs_element = self.find(element, "SDGS")
         if sdgs_element is not None:
@@ -6668,6 +6669,9 @@ class ARXMLParser(AbstractARXMLParser):
         engineering_object_element = self.find(element, "ENGINEERING-OBJECT")
         if engineering_object_element is not None:
             io_element.setEngineeringObject(self.readBuildEngineeringObject(engineering_object_element, BuildEngineeringObject()))
+        model_reference_element = self.find(element, "MODEL-OBJECT-REFERENCE")
+        if model_reference_element is not None:
+            io_element.setModelObjectReference(self.readGenericModelReference(model_reference_element, GenericModelReference()))
         io_element.setRole(self.getChildElementOptionalIdentifier(element, "ROLE"))
         return io_element
 
