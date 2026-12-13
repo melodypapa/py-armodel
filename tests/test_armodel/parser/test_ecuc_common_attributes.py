@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucCommonAttributes
+from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucCommonAttributes, EcucConfigurationClassEnum, EcucConfigurationVariantEnum
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -77,6 +77,8 @@ class TestReadEcucCommonAttributes:
         assert len(implementation_config_classes) == 1
         assert implementation_config_classes[0].getConfigClass().getValue() == "PRE-COMPILE"
         assert implementation_config_classes[0].getConfigVariant().getValue() == "VARIANT-PRE-COMPILE"
+        assert isinstance(implementation_config_classes[0].getConfigClass(), EcucConfigurationClassEnum)
+        assert isinstance(implementation_config_classes[0].getConfigVariant(), EcucConfigurationVariantEnum)
         assert len(holder.getMultiplicityConfigClasses()) == 1
         assert holder.getOrigin().getValue() == "VENDOR"
         assert holder.getPostBuildVariantMultiplicity().getValue() is True

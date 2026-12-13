@@ -1838,7 +1838,9 @@ No modeled deviations for the Table 2.8 rows — the six Attribute rows are mode
 - **Package:** `M2::AUTOSARTemplates::ECUCParameterDefTemplate`
 - **Source:** `src/armodel/models/M2/AUTOSARTemplates/ECUCParameterDefTemplate.py`
 
-No deviations — both Table 2.10 rows (`configClass`, `configVariant`, `1`/`attr` each) are modeled with get/set accessors on the base `EcucAbstractConfigurationClass`, so the class itself adds no own field. Kept as a legacy class because the R23-11 XSD still declares `ECUC-IMPLEMENTATION-CONFIGURATION-CLASS` (atp.Status="removed"), aggregated by `EcucCommonAttributes.implementationConfigClass`.
+No deviations — both Table 2.10 rows (`configClass`, `configVariant`, `1`/`attr` each) are modeled as the class's **own** members (`configClass: Optional[EcucConfigurationClassEnum]`, `configVariant: Optional[EcucConfigurationVariantEnum]`) with get/set accessors, matching the table's `Base` row `ARObject` and the R23-11 XSD complexType `ECUC-IMPLEMENTATION-CONFIGURATION-CLASS` (AUTOSAR_00052.xsd L52440), whose sequence is `AR:AR-OBJECT` + the class's own group `ECUC-IMPLEMENTATION-CONFIGURATION-CLASS` (L52422) — it does **not** reference `ECUC-ABSTRACT-CONFIGURATION-CLASS`. Kept as a legacy class because the R23-11 XSD still declares it (`atp.Status="removed"`), aggregated by `EcucCommonAttributes.implementationConfigClass`.
+
+**Correction 2026-12-13 (during the class's 9b pass):** the class previously derived `EcucAbstractConfigurationClass` and reused its `configClass`/`configVariant` accessors. Neither corpus supports that shape — R4.1.3 Table 2.10 has no `EcucAbstractConfigurationClass` and names `ARObject`; the R23-11 XSD complexType is standalone — so the two members now live on the class itself (own fields, accessors, reader/writer) and the entry points call `readARObject`/`writeARObject` plus the typed enum leaf helpers (`getChildElementOptionalEnumValue`/`setChildElementOptionalEnumValue`), which also makes the parsed value the spec type instead of a plain `ARLiteral`.
 
 ## `EcucAffectionEnum`
 - **PDF:** `AUTOSAR_TPS_ECUConfiguration.pdf` (R4.1.3)  | **page:** 240  | **table:** Table E.9

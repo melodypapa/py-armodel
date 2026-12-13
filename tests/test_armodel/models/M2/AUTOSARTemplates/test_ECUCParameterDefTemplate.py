@@ -61,6 +61,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucValidationCondition,
     EcucValueConfigurationClass,
 )
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import AREnum, Boolean, CIdentifier, Identifier, RefType, String, UnlimitedInteger
 from armodel.models.M2.MSR.Documentation.BlockElements.Formula import MlFormula
 
@@ -1427,6 +1428,17 @@ class TestEcucImplementationConfigurationClass:
         assert obj.setConfigVariant(config_variant) is obj
         assert obj.getConfigClass() is config_class
         assert obj.getConfigVariant() is config_variant
+
+    def test_base_is_arobject_and_members_are_own(self):
+        """R4.1.3 Table 2.10 names ARObject as the Base row and lists configClass/configVariant on this class."""
+        assert EcucImplementationConfigurationClass.__mro__[1] is ARObject
+        assert not issubclass(EcucImplementationConfigurationClass, EcucAbstractConfigurationClass)
+        assert "configClass" in EcucImplementationConfigurationClass.__init__.__code__.co_names
+        assert "configVariant" in EcucImplementationConfigurationClass.__init__.__code__.co_names
+        assert "getConfigClass" in EcucImplementationConfigurationClass.__dict__
+        assert "setConfigClass" in EcucImplementationConfigurationClass.__dict__
+        assert "getConfigVariant" in EcucImplementationConfigurationClass.__dict__
+        assert "setConfigVariant" in EcucImplementationConfigurationClass.__dict__
 
 
 class TestEcucCommonAttributes:

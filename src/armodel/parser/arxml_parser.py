@@ -15925,7 +15925,9 @@ class ARXMLParser(AbstractARXMLParser):
         return cfg_classes
 
     def readEcucImplementationConfigurationClass(self, element: ET.Element, cfg_class: EcucImplementationConfigurationClass):
-        self.readEcucAbstractConfigurationClass(element, cfg_class)
+        self.readARObject(element, cfg_class)
+        cfg_class.setConfigClass(self.getChildElementOptionalEnumValue(element, "CONFIG-CLASS", EcucConfigurationClassEnum))
+        cfg_class.setConfigVariant(self.getChildElementOptionalEnumValue(element, "CONFIG-VARIANT", EcucConfigurationVariantEnum))
 
     def getEcucImplementationConfigurationClasses(self, element: ET.Element) -> List[EcucImplementationConfigurationClass]:
         cfg_classes = []

@@ -515,18 +515,57 @@ class EcucMultiplicityConfigurationClass(EcucAbstractConfigurationClass):
         super().__init__()
 
 
-class EcucImplementationConfigurationClass(EcucAbstractConfigurationClass):
+class EcucImplementationConfigurationClass(ARObject):
     """Specifies which ConfigurationClass this parameter has in the individual ConfigurationVariants."""
 
     # EcucImplementationConfigurationClass method parity checklist:
-    # Spec: R23-11/AUTOSAR_00052.xsd, ECUC-IMPLEMENTATION-CONFIGURATION-CLASS group, line 52422 (XSD-only; no table in the R23-11/R4.3.1 corpus; class documented in R4.1.3 Table 2.10, p.50)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: AUTOSAR_TPS_ECUConfiguration.pdf (R4.1.3), Table 2.10, p.50
+    # Spec verified: R4.1.3
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
-    # (configClass/configVariant accessors are inherited from EcucAbstractConfigurationClass)
+    # [x] getConfigClass    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setConfigClass    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getConfigVariant  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setConfigVariant  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
 
     def __init__(self):
         super().__init__()
+
+        # Specifies the ConfigurationClass for the given ConfigurationVariant.
+        self.configClass: Optional[EcucConfigurationClassEnum] = None
+
+        # Specifies the ConfigurationVariant the ConfigurationClass is specified for.
+        self.configVariant: Optional[EcucConfigurationVariantEnum] = None
+
+    def getConfigClass(self) -> Optional[EcucConfigurationClassEnum]:
+        """
+        Specifies the ConfigurationClass for the given ConfigurationVariant.
+        """
+        return self.configClass
+
+    def setConfigClass(self, value: Optional[EcucConfigurationClassEnum]):
+        """
+        Specifies the ConfigurationClass for the given ConfigurationVariant.
+        A None value is a no-op and does not overwrite an existing configClass.
+        """
+        if value is not None:
+            self.configClass = value
+        return self
+
+    def getConfigVariant(self) -> Optional[EcucConfigurationVariantEnum]:
+        """
+        Specifies the ConfigurationVariant the ConfigurationClass is specified for.
+        """
+        return self.configVariant
+
+    def setConfigVariant(self, value: Optional[EcucConfigurationVariantEnum]):
+        """
+        Specifies the ConfigurationVariant the ConfigurationClass is specified for.
+        A None value is a no-op and does not overwrite an existing configVariant.
+        """
+        if value is not None:
+            self.configVariant = value
+        return self
 
 
 class EcucConfigurationClassAffection(ARObject):

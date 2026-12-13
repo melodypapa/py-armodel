@@ -13370,7 +13370,9 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeEcucImplementationConfigurationClass(self, element: ET.Element, cfg_class: EcucImplementationConfigurationClass):
         if cfg_class is not None:
             child_element = ET.SubElement(element, "ECUC-IMPLEMENTATION-CONFIGURATION-CLASS")
-            self.writeEcucAbstractConfigurationClass(child_element, cfg_class)
+            self.writeARObject(child_element, cfg_class)
+            self.setChildElementOptionalEnumValue(child_element, "CONFIG-CLASS", cfg_class.getConfigClass())
+            self.setChildElementOptionalEnumValue(child_element, "CONFIG-VARIANT", cfg_class.getConfigVariant())
 
     def setEcucImplementationConfigClasses(self, element: ET.Element, cfg_classes: List[EcucImplementationConfigurationClass]):
         if len(cfg_classes) > 0:
