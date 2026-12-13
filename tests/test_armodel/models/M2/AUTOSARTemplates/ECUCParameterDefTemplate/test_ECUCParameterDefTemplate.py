@@ -880,6 +880,12 @@ class TestEcucValueConfigurationClass:
     the EcucValueConfigurationClass class, including its initialization.
     """
 
+    def test_derives_ecuc_abstract_configuration_class(self):
+        """
+        Test that EcucValueConfigurationClass derives EcucAbstractConfigurationClass per the Table 2.10 Base row.
+        """
+        assert EcucValueConfigurationClass.__mro__[1] is EcucAbstractConfigurationClass
+
     def test_initialization(self):
         """
         Test EcucValueConfigurationClass class initialization.

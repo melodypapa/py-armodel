@@ -218,11 +218,11 @@ class TestWriterEcucMultiplicityConfigurationClass:
 class TestWriterEcucValueConfigurationClass:
     def test_with_value(self, writer):
         cfg = EcucValueConfigurationClass()
-        cfg.setConfigVariant(_literal("var"))
+        cfg.setConfigVariant(EcucConfigurationVariantEnum().setValue("VARIANT-POST-BUILD"))
         parent = _parent()
         writer.writeEcucValueConfigurationClass(parent, cfg)
         assert parent[0].tag == "ECUC-VALUE-CONFIGURATION-CLASS"
-        assert parent[0].find("CONFIG-VARIANT").text == "var"
+        assert parent[0].find("CONFIG-VARIANT").text == "VARIANT-POST-BUILD"
 
     def test_none(self, writer):
         parent = _parent()
