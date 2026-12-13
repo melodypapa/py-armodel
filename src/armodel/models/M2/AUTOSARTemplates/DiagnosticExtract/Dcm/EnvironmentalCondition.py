@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Optional, cast
 
+from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswOverview.InstanceRefs import ModeInBswModuleDescriptionInstanceRef
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import DiagnosticEnvCompareCondition, DiagnosticEnvModeElement
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import DataPrototypeInSystemInstanceRef, PModeInSystemInstanceRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
@@ -11,7 +12,7 @@ if TYPE_CHECKING:
     from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import ValueSpecification
     from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps
 
-__all__ = ["DiagnosticCompareTypeEnum", "DiagnosticEnvDataCondition", "DiagnosticEnvDataElementCondition", "DiagnosticEnvModeCondition", "DiagnosticEnvSwcModeElement"]
+__all__ = ["DiagnosticCompareTypeEnum", "DiagnosticEnvBswModeElement", "DiagnosticEnvDataCondition", "DiagnosticEnvDataElementCondition", "DiagnosticEnvModeCondition", "DiagnosticEnvSwcModeElement"]
 
 
 class DiagnosticCompareTypeEnum(AREnum):
@@ -273,4 +274,42 @@ class DiagnosticEnvSwcModeElement(DiagnosticEnvModeElement):
         """
         if value is not None:
             self.modeIRef = cast(PModeInSystemInstanceRef, value)
+        return self
+
+
+class DiagnosticEnvBswModeElement(DiagnosticEnvModeElement):
+    """
+    This meta-class represents the ability to refer to a specific ModeDeclaration in the scope of a BswModuleDescription.
+
+    [constr_1806] Existence of DiagnosticEnvBswModeElement.mode: For each DiagnosticEnvBswModeElement, that attribute mode shall exist at the time when the DEXT is complete.
+    """
+
+    # DiagnosticEnvBswModeElement method parity checklist:
+    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.46, p.90
+    # Spec verified: R23-11
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] getModeIRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setModeIRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+
+    def __init__(self, parent: ARObject, short_name: str):
+        super().__init__(parent, short_name)
+
+        # This reference identifies both the ModeDeclarationGroupPrototype and the ModeDeclaration for the specific mode comparison. InstanceRef implemented by: ModeInBswModuleDescriptionInstanceRef
+        self.modeIRef: Optional[ModeInBswModuleDescriptionInstanceRef] = None
+
+    def getModeIRef(self) -> Optional[RefType]:
+        """
+        This reference identifies both the ModeDeclarationGroupPrototype and the ModeDeclaration for the specific mode comparison. InstanceRef implemented by: ModeInBswModuleDescriptionInstanceRef
+        """
+        return cast(Optional[RefType], self.modeIRef)
+
+    def setModeIRef(self, value: Optional[RefType]):
+        """
+        This reference identifies both the ModeDeclarationGroupPrototype and the ModeDeclaration for the specific mode comparison. InstanceRef implemented by: ModeInBswModuleDescriptionInstanceRef
+
+        A None value is a no-op and does not overwrite an existing modeIRef.
+        """
+        if value is not None:
+            self.modeIRef = cast(ModeInBswModuleDescriptionInstanceRef, value)
         return self
