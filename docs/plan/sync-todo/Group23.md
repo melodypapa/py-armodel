@@ -1070,8 +1070,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (ROWS: IRef checklist rows malformed; LOCATION: spec package Dcm::EnvironmentalCondition) → Rule 0007 move + **full 9-step TDD re-run 2026-12-13**: model test RED (4 failed) → GREEN (4 passed); docstrings verbatim; parser/writer RED (7 failed) → GREEN (8 passed, validation ON); ROWS strict 6-column (7 rows, IRef `[ ]`→`[x]` after fix). **9b placeholder fix**: derived missing XSD-only `DataPrototypeInSystemInstanceRef` (`# XSD verified: AUTOSAR_00052.xsd`) from XSD group L27724, retyped `dataPrototypeIRef` from `RefType`, wired real DATA-PROTOTYPE-IREF reader/writer, removed the Rule 0001.10 deviation from method_deviation_by_class_v2.md. 9a re-run 2026-12-13: audit PASS (both classes), 94 targeted tests passed, full suite 26896 passed / 1 skipped, black/ruff/flake8 clean on 15 files; 9b confirmed 2026-12-13 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `7530d9578`
 
-- [ ] `DiagnosticEnvModeCondition` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.43, p.89
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py
+- [x] `DiagnosticEnvModeCondition` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.43, p.89 — synced 2026-12-13 (9b confirmed, full 9-step TDD re-run), commit `8c3d4efc4`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm/EnvironmentalCondition.py (Rule 0007 move 2026-12-13; queued hint was ArObject.py)
   - Note: own table = DEXT Table 4.43 (md header rows L2507-2514, caption L2519, attr row L2523, trailing-caption
     trap); concrete Class; Base CORRECTED — queue row said `ARObject` but the Base cell reads
     `ARObject , DiagnosticEnvCompareCondition , DiagnosticEnvConditionFormulaPart` → most-derived =
@@ -1094,7 +1094,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (87 passed / 0 failed tests/test_armodel/models/M2/AUTOSARTemplates/DiagnosticExtract/test_EnvironmentalCondition.py, tests/test_armodel/parser/test_diagnostic_env_mode_condition.py, tests/test_armodel/writer/test_writer_diagnostic_env_mode_condition.py + 7 passed/0 failed neighbor env-condition round-trip tests); 9b deferred to batch confirmation (user instruction); sync commit `4e6f0e303`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package Dcm::EnvironmentalCondition, class sat in DiagnosticExtract/EnvironmentalCondition.py) → full 9-step TDD re-run 2026-12-13 per user instruction: model RED (2 failed) → GREEN (2 passed); docstrings verbatim (full page-split Note + constr_1804, constr_1466/1467 correctly excluded as out-of-table prose); parser/writer RED (7 failed) → GREEN (7 passed, validation ON); class + mirrored test + imports moved to Dcm/EnvironmentalCondition.py (Rule 0007). 9a re-run 2026-12-13: audit PASS, 74 targeted tests passed, full suite 26890 passed / 1 skipped, black/ruff/flake8 clean on 9 files; 9b confirmed 2026-12-13 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `8c3d4efc4`
 
 - [ ] `DiagnosticEnvSwcModeElement` — DiagnosticEnvModeElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.45, p.89
   - module: M2/AUTOSARTemplates/DiagnosticExtract/EnvironmentalCondition.py

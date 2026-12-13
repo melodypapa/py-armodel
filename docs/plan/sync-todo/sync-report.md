@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 955 | 49.9% |
+| [x] Done | 956 | 50.0% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 930 | 48.6% |
+| [ ] Deferred | 929 | 48.6% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -564,7 +564,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticEnvConditionFormulaPart`                     | [x] Done    | 66e22b5a41                               | Group14          |
 | `DiagnosticEnvDataCondition`                            | [x] Done    | 27088a4207                               | Group23          |
 | `DiagnosticEnvDataElementCondition`                     | [x] Done    | 7530d95780                               | Group23          |
-| `DiagnosticEnvModeCondition`                            | [ ] Deferred| 4e6f0e3039                               | Group23          |
+| `DiagnosticEnvModeCondition`                            | [x] Done    | 8c3d4efc43                               | Group23          |
 | `DiagnosticEnvModeElement`                              | [x] Done    | 513c78a4a8                               | Group14          |
 | `DiagnosticEnvSwcModeElement`                           | [ ] Deferred| 4e64e33afe                               | Group23          |
 | `DiagnosticEnvironmentalCondition`                      | [x] Done    | 5bbca5f217                               | Group7           |
