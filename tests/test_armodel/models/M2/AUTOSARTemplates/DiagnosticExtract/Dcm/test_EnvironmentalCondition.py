@@ -1,9 +1,16 @@
 """Model tests for DiagnosticExtract Dcm EnvironmentalCondition classes.
 
 DiagnosticCompareTypeEnum (Table 4.40, p.83).
+DiagnosticEnvDataCondition (Table 4.41, p.84).
 """
 
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import DiagnosticCompareTypeEnum
+import pytest
+
+from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import TextValueSpecification
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import DiagnosticCompareTypeEnum, DiagnosticEnvDataCondition
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import DiagnosticEnvCompareCondition
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ARLiteral, RefType
 
 COMPARE_TYPE_ENUM_NOTE = "Enumeration for the type of a comparison of values usually expressed by the following operators: ==, !=, <, <=, >, >="
 
@@ -42,3 +49,45 @@ class Test_DiagnosticCompareTypeEnum:
 
     def test_class_docstring_is_spec_note_verbatim(self):
         assert DiagnosticCompareTypeEnum.__doc__ == COMPARE_TYPE_ENUM_NOTE
+
+
+class TestDiagnosticEnvDataCondition:
+    """Fresh spec-derived tests for DiagnosticEnvDataCondition (Table 4.41, p.84)."""
+
+    @pytest.fixture(autouse=True)
+    def parent(self):
+        document = AUTOSAR.getInstance()
+        document.clear()
+        return document.createARPackage("AUTOSAR")
+
+    def _condition(self, parent):
+        condition = DiagnosticEnvDataCondition()
+        condition.parent = parent
+        return condition
+
+    def test_initialization(self, parent):
+        condition = self._condition(parent)
+        assert condition.getCompareValue() is None
+        assert condition.getDataElementRef() is None
+        assert isinstance(condition, DiagnosticEnvCompareCondition)
+
+    def test_get_set_compare_value(self, parent):
+        condition = self._condition(parent)
+        value_spec = TextValueSpecification()
+        literal = ARLiteral()
+        literal.setValue("42")
+        value_spec.setValue(literal)
+        assert condition.setCompareValue(value_spec) is condition
+        assert condition.getCompareValue() is value_spec
+        condition.setCompareValue(None)
+        assert condition.getCompareValue() is value_spec
+
+    def test_get_set_data_element_ref(self, parent):
+        condition = self._condition(parent)
+        ref = RefType()
+        ref.setDest("DIAGNOSTIC-DATA-ELEMENT")
+        ref.setValue("/AUTOSAR/DiagDataElements/Dde1")
+        assert condition.setDataElementRef(ref) is condition
+        assert condition.getDataElementRef() is ref
+        condition.setDataElementRef(None)
+        assert condition.getDataElementRef() is ref
