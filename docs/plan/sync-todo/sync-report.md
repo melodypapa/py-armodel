@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 903 | 45.7% |
+| [x] Done | 904 | 45.7% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 940 | 47.6% |
+| [ ] Deferred | 939 | 47.5% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 59 | 3.0% |
@@ -866,7 +866,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EcucIndexableValue`                                    | [ ] Deferred| 7fa66d34f9                               | Group27          |
 | `EcucInstanceReferenceDef`                              | [ ] Deferred| c27549b512                               | Group26          |
 | `EcucInstanceReferenceValue`                            | [ ] Deferred| 9d34a15176                               | Group27          |
-| `EcucIntegerParamDef`                                   | [ ] Deferred| 62c89e7a96                               | Group26          |
+| `EcucIntegerParamDef`                                   | [x] Done    | 9fa33b845a                               | Group26          |
 | `EcucLinkerSymbolDef`                                   | [x] Done    | 776f61b1df                               | Group19          |
 | `EcucModuleConfigurationValues`                         | [ ] Deferred| 963ae8fcfc                               | Group27          |
 | `EcucModuleDef`                                         | [x] Done    | 738f8349b9                               | Group26          |
