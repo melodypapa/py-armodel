@@ -736,6 +736,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
     # EcucCommonAttributes method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.8, p.49
     # Spec: R4.1.3/AUTOSAR_TPS_ECUConfiguration.pdf, Table 2.9, pp.47-48 (R4.1.3)
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getConfigurationClassAffection   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
@@ -765,7 +766,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         self.configurationClassAffection: Optional[EcucConfigurationClassAffection] = None
 
         # Specifies in which ConfigurationClass this parameter or reference is available for which ConfigurationVariant. This aggregation is optional if the surrounding EcucModuleDef has the category STANDARDIZED_MODULE_DEFINITION. If the category attribute of the EcucModuleDef is set to VENDOR_SPECIFIC_MODULE_DEFINITION then this aggregation is mandatory. Tags: xml.namePlural=IMPLEMENTATION-CONFIG-CLASSES
-        self.implementationConfigClass: List[EcucImplementationConfigurationClass] = []
+        self.implementationConfigClasses: List[EcucImplementationConfigurationClass] = []
 
         # Specifies in which MultiplicityConfigurationClass this parameter or reference is available in a particular ConfigurationVariant. This aggregation is optional if the surrounding EcucModuleDef has the Category STANDARDIZED_MODULE_DEFINITION. If the category attribute of the EcucModuleDef is set to VENDOR_SPECIFIC_MODULE_DEFINITION, then this aggregation is mandatory. Tags: xml.namePlural=MULTIPLICITY-CONFIG-CLASSES
         self.multiplicityConfigClasses: List[EcucMultiplicityConfigurationClass] = []
@@ -804,7 +805,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         """
         Specifies in which ConfigurationClass this parameter or reference is available for which ConfigurationVariant. This aggregation is optional if the surrounding EcucModuleDef has the category STANDARDIZED_MODULE_DEFINITION. If the category attribute of the EcucModuleDef is set to VENDOR_SPECIFIC_MODULE_DEFINITION then this aggregation is mandatory. Tags: xml.namePlural=IMPLEMENTATION-CONFIG-CLASSES
         """
-        return self.implementationConfigClass
+        return self.implementationConfigClasses
 
     def addImplementationConfigClass(self, value: EcucImplementationConfigurationClass):
         """
@@ -812,7 +813,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         A None value is a no-op.
         """
         if value is not None:
-            self.implementationConfigClass.append(value)
+            self.implementationConfigClasses.append(value)
         return self
 
     def getMultiplicityConfigClasses(self) -> List[EcucMultiplicityConfigurationClass]:

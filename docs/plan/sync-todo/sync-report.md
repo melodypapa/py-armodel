@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 924 | 46.8% |
+| [x] Done | 925 | 46.9% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 916 | 46.4% |
+| [ ] Deferred | 915 | 46.4% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 59 | 3.0% |
@@ -840,7 +840,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EcucBooleanParamDef`                                   | [x] Done    | b40b99238a                               | Group19          |
 | `EcucChoiceContainerDef`                                | [x] Done    | cab73ea931                               | Group26          |
 | `EcucChoiceReferenceDef`                                | [ ] Deferred| b85e3d5202                               | Group26          |
-| `EcucCommonAttributes`                                  | [ ] Deferred| b5ba9d4e2f                               | Group26          |
+| `EcucCommonAttributes`                                  | [x] Done    | b5ba9d4e2f                               | Group26          |
 | `EcucConditionFormula`                                  | [x] Done    | 86096857ad                               | Group19          |
 | `EcucConditionSpecification`                            | [ ] Deferred| 901e5bb4c3                               | Group27          |
 | `EcucConfigurationClassEnum`                            | [x] Done    | eb890b899c                               | Group19          |

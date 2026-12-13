@@ -1821,7 +1821,7 @@ No modeled deviations for the Table 2.8 rows — the six Attribute rows are mode
 | Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
 |---|---|---|---|---|---|
 | `configurationClassAffection` | `Optional[EcucConfigurationClassAffection]` | `configurationClassAffection` | `EcucConfigurationClassAffection` | aggr | legacy (R4.1.3 Table 2.9, pp.47-48); removed in R4.2.1, kept because the R23-11 XSD still declares it (AUTOSAR_00052.xsd, group ECUC-COMMON-ATTRIBUTES, L51356, atp.Status="removed") |
-| `implementationConfigClass` | `List[EcucImplementationConfigurationClass]` | `implementationConfigClass` | `EcucImplementationConfigurationClass` | aggr | legacy (R4.1.3 Table 2.9, pp.47-48); removed in R4.2.1, kept because the R23-11 XSD still declares it (AUTOSAR_00052.xsd, group ECUC-COMMON-ATTRIBUTES, L51362, atp.Status="removed") |
+| `implementationConfigClasses` | `List[EcucImplementationConfigurationClass]` | `implementationConfigClass` | `EcucImplementationConfigurationClass` | aggr | legacy (R4.1.3 Table 2.9, pp.47-48); removed in R4.2.1, kept because the R23-11 XSD still declares it (AUTOSAR_00052.xsd, group ECUC-COMMON-ATTRIBUTES, L51362, atp.Status="removed"); plural Python field per Rule 0001.5 (spec name singular, `*` aggr) |
 
 ## `EcucConfigurationClassAffection`
 - **PDF:** `AUTOSAR_TPS_ECUConfiguration.pdf` (R4.1.3)  | **page:** 53  | **table:** Table 2.13
