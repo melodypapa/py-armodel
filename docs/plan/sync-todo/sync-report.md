@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 897 | 45.4% |
+| [x] Done | 898 | 45.4% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 946 | 47.9% |
+| [ ] Deferred | 945 | 47.8% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 59 | 3.0% |
@@ -1065,7 +1065,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `HwDescriptionEntity`                                   | [ ] Deferred| 8a55380861                               | Group27          |
 | `HwElement`                                             | [ ] Deferred| 8c7f05d40a                               | Group1           |
 | `HwElementConnector`                                    | [ ] Deferred| f48bef4731                               | Group27          |
-| `HwPin`                                                 | [ ] Deferred| ff5b0e0865                               | Group1           |
+| `HwPin`                                                 | [x] Done    | ff5b0e0865                               | Group1           |
 | `HwPinConnector`                                        | [ ] Deferred| 2bf0929ad2                               | Group27          |
 | `HwPinGroup`                                            | [ ] Deferred| 69afffcc48                               | Group1           |
 | `HwPinGroupConnector`                                   | [ ] Deferred| acdd47866a                               | Group27          |

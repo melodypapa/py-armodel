@@ -8,7 +8,7 @@ Class-availability lifecycle: `Created` = the class exists in src as an empty st
 
 ## Group1
 
-Status: **67/76** completed
+Status: **68/76** completed
 
 | Class Name                              | Status       | Commit ID  |
 | --------------------------------------- | ------------ | ---------- |
@@ -16,7 +16,7 @@ Status: **67/76** completed
 | `ARElement`                             | [x] Done     | 61c85fa794 |
 | `ReferenceBase`                         | [x] Done     | 192dfd9467 |
 | `MultilanguageReferrable`               | [x] Done     | 7c7157a02b |
-| `HwPin`                                 | [ ] Pending* | ff5b0e0865 |
+| `HwPin`                                 | [x] Done     | ff5b0e0865 |
 | `HwPinGroup`                            | [ ] Pending* | 69afffcc48 |
 | `HwType`                                | [ ] Pending* | 29f338b3c0 |
 | `HwElement`                             | [ ] Pending* | 8c7f05d40a |
