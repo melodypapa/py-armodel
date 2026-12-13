@@ -1871,17 +1871,19 @@ def check_xsd_removed(rep: Report, cls: str, node: ast.ClassDef, enum: bool, blk
     section = _deviation_section(cls)
     for tag, member, line in removed:
         where = "%s (xsd line %d)" % (tag, line) if line else tag
-        if member and member in modeled:
-            if section and member in section:
+        candidates = (member, member + "s", member + "es") if member else ()
+        modeled_name = next((name for name in candidates if name in modeled), None)
+        if modeled_name:
+            if section and modeled_name in section:
                 rep.ok(
                     "XSD-REMOVED",
-                    "%s maps to `%s` — modeled and recorded as a legacy member; the release XSD still declares it, so documents carrying it round-trip (Rule 0019)" % (where, member),
+                    "%s maps to `%s` — modeled and recorded as a legacy member; the release XSD still declares it, so documents carrying it round-trip (Rule 0019)" % (where, modeled_name),
                 )
             else:
                 rep.warn(
                     "XSD-REMOVED",
                     "%s maps to `%s` — modeled; record its provenance in docs/examples/method_deviation_by_class.md as `legacy (<OLDER> Table N.M, pp.X-Y); removed in <TARGET>, kept because the <TARGET> XSD still declares it` (Rule 0014/0019)"
-                    % (where, member),
+                    % (where, modeled_name),
                 )
         else:
             rep.fail(
