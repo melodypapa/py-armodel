@@ -1021,7 +1021,7 @@ Status: **74/74** completed
 
 ## Group23
 
-Status: **73/75** completed
+Status: **74/75** completed
 
 | Class Name                                        | Status       | Commit ID  |
 | ------------------------------------------------- | ------------ | ---------- |
@@ -1098,7 +1098,7 @@ Status: **73/75** completed
 | `DiagnosticEnvDataElementCondition`               | [x] Done     | 7530d95780 |
 | `DiagnosticEnvModeCondition`                      | [x] Done     | 8c3d4efc43 |
 | `DiagnosticEnvSwcModeElement`                     | [x] Done     | d778812102 |
-| `DiagnosticEnvBswModeElement`                     | [ ] Pending* | 9b90205857 |
+| `DiagnosticEnvBswModeElement`                     | [x] Done     | d3bf11c125 |
 | `DiagnosticSessionControl`                        | [ ] Pending* | a68f0804fd |
 
 ## Group24

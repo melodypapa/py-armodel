@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 957 | 50.0% |
+| [x] Done | 958 | 50.1% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 928 | 48.5% |
+| [ ] Deferred | 927 | 48.5% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -558,7 +558,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticEnableConditionGroup`                        | [ ] Deferred| ceea3ebd37                               | Group25          |
 | `DiagnosticEnableConditionNeeds`                        | [x] Done    | b41f6ecacf                               | Group29          |
 | `DiagnosticEnableConditionPortMapping`                  | [ ] Deferred| 266d4f7aa4                               | Group26          |
-| `DiagnosticEnvBswModeElement`                           | [ ] Deferred| 9b90205857                               | Group23          |
+| `DiagnosticEnvBswModeElement`                           | [x] Done    | d3bf11c125                               | Group23          |
 | `DiagnosticEnvCompareCondition`                         | [x] Done    | e2c6fe29bb                               | Group14          |
 | `DiagnosticEnvConditionFormula`                         | [x] Done    | 9f4e1849ac                               | Group14          |
 | `DiagnosticEnvConditionFormulaPart`                     | [x] Done    | 66e22b5a41                               | Group14          |

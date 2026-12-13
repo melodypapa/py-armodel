@@ -1110,10 +1110,11 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — entry state: class already relocated into Dcm/EnvironmentalCondition.py by partial prior work, but Rule 0007 move was **incomplete** — parser/writer imports, model/parser/writer tests and stub-gate tuple still pointed at the old module (ImportError at parser/writer import). Completed the move 2026-12-13: added ARObject import, updated parser + writer imports, relocated mirrored model test into Dcm/test_EnvironmentalCondition.py, updated parser/writer test imports and stub-gate tuple. 9a re-run 2026-12-13: audit PASS (BLOCK/ROWS/LOCATION/SPEC-BASE/BASE/MEMBER/NAME/DOCTAIL clean), 1130 targeted tests passed, full suite 26890 passed / 1 skipped, ruff/flake8/ty clean, black clean on all 9 edited files. 9b confirmed 2026-12-13 (user instruction) — full blind-spot checklist clean (single 0..1 `mode` iref → typed `modeIRef`, most-derived base `DiagnosticEnvModeElement`, verbatim spec Note + constr_1805, reader+writer coverage, order/quota/shape), `# Spec verified: R23-11` written; sync commit `d77881210`
 
-- [ ] `DiagnosticEnvBswModeElement` — DiagnosticEnvModeElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.46, p.90
-  - module: M2/AUTOSARTemplates/DiagnosticExtract/EnvironmentalCondition.py
-    - note (Step 8): MODE-IREF deferred — ModeInBswModuleDescriptionInstanceRef not yet modeled
-      (Rule 0001.10 placeholder RefType); identity read/write wired via MODE-ELEMENTS dispatch.
+- [x] `DiagnosticEnvBswModeElement` — DiagnosticEnvModeElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.46, p.90 — synced 2026-12-13 (9b confirmed, Rule 0007 move), commit `d3bf11c12`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm/EnvironmentalCondition.py (Rule 0007 move 2026-12-13; queued hint was DiagnosticExtract/EnvironmentalCondition.py)
+    - note (Step 8): MODE-IREF RESOLVED — `modeIRef: Optional[ModeInBswModuleDescriptionInstanceRef]` typed to the
+      stamped Table C.37 IRef (the old placeholder-RefType debt is gone); MODE-IREF read/write wired via
+      MODE-ELEMENTS dispatch.
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
   - [x] Step 3 — Implement model class (Green)
@@ -1122,7 +1123,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (96 passed / 0 failed, 3 files incl. Swc sibling); 9b deferred to batch confirmation (user instruction); sync commit `9b9020585`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package Dcm::EnvironmentalCondition, class sat in DiagnosticExtract/EnvironmentalCondition.py) → Rule 0007 move 2026-12-13: class + mirrored model test relocated into Dcm module, parser/writer imports, parser/writer test imports and stub-gate tuple updated, now-unused `cast`/`RefType` imports removed from the old module and test. 9a re-run 2026-12-13: audit PASS (all gates), 1130 targeted tests passed, full suite 26890 passed / 1 skipped, ruff/flake8/ty clean, black clean on all 9 edited files. 9b confirmed 2026-12-13 (user instruction) — full blind-spot checklist clean (single 0..1 `mode` iref → typed `modeIRef: Optional[ModeInBswModuleDescriptionInstanceRef]`, most-derived base `DiagnosticEnvModeElement`, verbatim spec Note + constr_1806, reader+writer coverage, order/quota/shape), `# Spec verified: R23-11` written; sync commit `d3bf11c12`
 
 - [ ] `DiagnosticSessionControl` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.47, p.93
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
