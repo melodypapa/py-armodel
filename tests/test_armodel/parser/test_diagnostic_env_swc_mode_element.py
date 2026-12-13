@@ -22,7 +22,7 @@ class TestReadDiagnosticEnvSwcModeElement:
 
     def _read(self, parser, inner):
         from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-        from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import DiagnosticEnvSwcModeElement
+        from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import DiagnosticEnvSwcModeElement
 
         mode_element = DiagnosticEnvSwcModeElement(AUTOSAR.getInstance(), "SwcMode1")
         element = _snip(inner, root_tag="DIAGNOSTIC-ENV-SWC-MODE-ELEMENT")
