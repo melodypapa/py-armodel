@@ -126,6 +126,18 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            to depth 2. No XSD group sequence, no write entry point, or fewer
            than two emitted elements stays INFO — the order is then a 9b item.
 
+  XSD-MEMBERS
+           every element declared by the class's XSD group `xsd:sequence` is
+           both emitted by the writer entry point and looked up by the reader
+           entry point (Rule 0032), following same-side helper calls to depth 3
+           (class helper → base helper → base base helper). Catches a schema element nobody reads (silently dropped on
+           parse) or nobody writes (absent from every output) while
+           WRITE-ORDER only compares the order of what is emitted. One side
+           missing an element the other has is a FAIL (silent loss on
+           round-trip); missing on both sides, no XSD group sequence, or a
+           missing entry point warns/INFOs instead — a tag built from a
+           variable (`for tag, … in (...)`) cannot be traced statically.
+
   PATTERN  a constrained literal class (docstring `xml.xsd.pattern`) declares a
            `PATTERN` from the XSD facet (Rule 0028). Warns only: an inherited
            pattern satisfies the rule, so the warning asks for a hand check.
@@ -153,6 +165,7 @@ from typing import Callable, Dict, FrozenSet, List, Optional, Sequence, Set, Tup
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 MODELS_DIR = Path("src/armodel/models")
 PARSER = Path("src/armodel/parser/arxml_parser.py")
+ABSTRACT_PARSER = Path("src/armodel/parser/abstract_arxml_parser.py")
 WRITER = Path("src/armodel/writer/arxml_writer.py")
 # The shared base helpers (`readARObject` / `writeARObject` and friends) live on
 # the abstract classes, so helper *existence* has to consider both modules —
@@ -1415,6 +1428,13 @@ def _xsd_text() -> str:
     return read(p) if p.exists() else ""
 
 
+def _upper_group_name(cls: str) -> str:
+    """UPPER-SNAKE XSD group name for a class name (`DiagnosticJ1939Spn` → `DIAGNOSTIC-J-1939-SPN`)."""
+    name = re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "-", cls)
+    name = re.sub(r"(?<=[A-Z])(?=[0-9])", "-", name)
+    return name.upper()
+
+
 @lru_cache(maxsize=None)
 def _xsd_group_declares(cls: str, element: str) -> str:
     """Does the class's UPPER_SNAKE element group in the R23-11 XSD declare `element`?
@@ -1427,7 +1447,7 @@ def _xsd_group_declares(cls: str, element: str) -> str:
     text = _xsd_text()
     if not text:
         return "unmapped"
-    upper = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", cls).upper()
+    upper = _upper_group_name(cls)
     m = re.search(r'<xsd:group name="%s">' % re.escape(upper), text)
     if not m:
         return "unmapped"
@@ -1438,6 +1458,16 @@ def _xsd_group_declares(cls: str, element: str) -> str:
 @lru_cache(maxsize=None)
 def _writer_lines() -> Tuple[str, ...]:
     return tuple(read(WRITER).splitlines())
+
+
+@lru_cache(maxsize=None)
+def _parser_lines() -> Tuple[str, ...]:
+    return tuple(read(PARSER).splitlines())
+
+
+@lru_cache(maxsize=None)
+def _abstract_parser_lines() -> Tuple[str, ...]:
+    return tuple(read(ABSTRACT_PARSER).splitlines())
 
 
 def _method_body_in(lines: Sequence[str], name: str) -> List[str]:
@@ -1463,7 +1493,7 @@ def _xsd_group_sequence(cls: str) -> List[str]:
     text = _xsd_text()
     if not text:
         return []
-    upper = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", cls).upper()
+    upper = _upper_group_name(cls)
     try:
         from lxml import etree
 
@@ -1475,9 +1505,94 @@ def _xsd_group_sequence(cls: str) -> List[str]:
         seq = groups[0].find("x:sequence", ns)
         if seq is None:
             return []
-        return [el.get("name") for el in seq.findall("x:element", ns) if el.get("name")]
+        names: List[str] = []
+        for element in seq.findall("x:element", ns):
+            if not element.get("name"):
+                continue
+            removed = any('atp.Status="removed"' in (appinfo.text or "") for appinfo in element.findall("x:annotation/x:appinfo", ns))
+            if not removed:
+                names.append(element.get("name") or "")
+        return names
     except Exception:
         return []
+
+
+def _parser_method_body(name: str) -> List[str]:
+    return _method_body_in(_parser_lines(), name) or _method_body_in(_abstract_parser_lines(), name)
+
+
+_READ_CALL_RE = re.compile(r"self\.(\w+)\(([^()]*)\)")
+_ELEMENT_FIND_RE = re.compile(r'\.(?:findall|find)\(\s*"([^"]+)"')
+_TAG_NAME_RE = re.compile(r"^[A-Z][A-Z0-9-]*$")
+_SIDE_PREFIXES = {"parser": ("read", "get"), "writer": ("write", "set")}
+_WRITER_TAG_RE = re.compile(r'(?:ET\.SubElement\(\s*\w+\s*,\s*|self\.\w+\(\s*\w+\s*,\s*)"([A-Z][A-Z0-9-]*)"')
+_DYNAMIC_WRITE_TAG_RE = re.compile(r"ET\.SubElement\(\s*\w+\s*,\s*[a-z_]\w*\s*[,)]|self\.\w+\(\s*\w+\s*,\s*[a-z_]\w*\s*,")
+_DYNAMIC_READ_TAG_RE = re.compile(r"self\.(?:getChild\w*|find\w*)\(\s*[^,()]+,\s*[a-z_]\w*\s*\)")
+
+
+def _first_tag_segment(literal: str) -> Optional[str]:
+    """Top-level XML element name of a reader path (`./xmlns:SPN-REFS/SPN-REF` → `SPN-REFS`)."""
+    for raw in literal.split("/"):
+        segment = raw.strip()
+        if not segment or segment == ".":
+            continue
+        if segment.startswith("xmlns:"):
+            segment = segment[len("xmlns:") :]
+        return segment if _TAG_NAME_RE.match(segment) else None
+    return None
+
+
+def _side_body(side: str, name: str) -> List[str]:
+    return _parser_method_body(name) if side == "parser" else _writer_method_body(name)
+
+
+def _walk_side(side: str, method: str, depth: int = 0, seen: Optional[Set[str]] = None) -> List[List[str]]:
+    """Bodies of `method` plus every same-side helper it calls, to depth 3."""
+    if seen is None:
+        seen = set()
+    if method in seen or depth > 3:
+        return []
+    seen.add(method)
+    body = _side_body(side, method)
+    if not body:
+        return []
+    out = [body]
+    prefixes = _SIDE_PREFIXES[side]
+    helpers = {name for line in body if not line.lstrip().startswith("#") for name in re.findall(r"self\.(\w+)\(", line) if name.startswith(prefixes)}
+    for helper in sorted(helpers):
+        if helper != method:
+            out.extend(_walk_side(side, helper, depth + 1, seen))
+    return out
+
+
+def _xsd_member_trace(side: str, entry: str) -> Tuple[Set[str], bool]:
+    """(schema tag names reached from `entry`, a dynamic tag construction was seen).
+
+    Wider than `_emitted_tags`: shared helpers (`writeIdentifiable`,
+    `readIdentifiable`, capability helpers) are followed too, and writer tags are
+    collected regardless of the parent element — this answers "does the element
+    exist anywhere in the pair", not "is it ordered correctly" (that is
+    WRITE-ORDER).
+    """
+    tags: Set[str] = set()
+    dynamic = False
+    for body in _walk_side(side, entry):
+        text = "\n".join(line for line in body if not line.lstrip().startswith("#"))
+        if side == "writer":
+            tags.update(_WRITER_TAG_RE.findall(text))
+            dynamic = dynamic or bool(_DYNAMIC_WRITE_TAG_RE.search(text))
+            continue
+        for call in _READ_CALL_RE.finditer(text):
+            for literal in re.findall(r'"([^"]*)"', call.group(2)):
+                segment = _first_tag_segment(literal)
+                if segment:
+                    tags.add(segment)
+        for literal in _ELEMENT_FIND_RE.findall(text):
+            segment = _first_tag_segment(literal)
+            if segment:
+                tags.add(segment)
+        dynamic = dynamic or bool(_DYNAMIC_READ_TAG_RE.search(text))
+    return tags, dynamic
 
 
 def _class_element_var(body: List[str]) -> Optional[str]:
@@ -1566,8 +1681,56 @@ def check_write_order(rep: Report, cls: str, enum: bool) -> None:
     rep.info("WRITE-ORDER", "fewer than 2 schema elements emitted by %s — order verified by 9b eye check" % "/".join(entries))
 
 
+def check_xsd_members(rep: Report, cls: str, enum: bool) -> None:
+    """Rule 0032: every XSD group element is emitted by the writer and looked up by the reader."""
+    if enum:
+        rep.ok("XSD-MEMBERS", "enum — serialized as an attribute value, no group members")
+        return
+    seq = _xsd_group_sequence(cls)
+    if not seq:
+        rep.info("XSD-MEMBERS", "no XSD group sequence for %s — member coverage verified by 9b eye check" % cls)
+        return
+    w_entries = [name for name in ("write" + cls, "set" + cls) if _writer_method_body(name)]
+    r_entries = [name for name in ("read" + cls, "get" + cls) if _parser_method_body(name)]
+    if not w_entries or not r_entries:
+        side = "writer" if not w_entries else "reader"
+        rep.info("XSD-MEMBERS", "no %s entry point for %s — member coverage verified by 9b eye check" % (side, cls))
+        return
+    emitted: Set[str] = set()
+    dynamic_w = False
+    for entry in w_entries:
+        tags, dynamic = _xsd_member_trace("writer", entry)
+        emitted |= tags
+        dynamic_w = dynamic_w or dynamic
+    looked_up: Set[str] = set()
+    dynamic_r = False
+    for entry in r_entries:
+        tags, dynamic = _xsd_member_trace("parser", entry)
+        looked_up |= tags
+        dynamic_r = dynamic_r or dynamic
+    missing_w = [tag for tag in seq if tag not in emitted]
+    missing_r = [tag for tag in seq if tag not in looked_up]
+    if not missing_w and not missing_r:
+        rep.ok("XSD-MEMBERS", "all %d XSD group element(s) written and read: %s" % (len(seq), ", ".join(seq)))
+        return
+    parts: List[str] = []
+    if missing_w:
+        parts.append("writer %s %s" % ("(dynamic tags) may not emit" if dynamic_w else "never emits", ", ".join(missing_w)))
+    if missing_r:
+        parts.append("reader %s %s" % ("(dynamic tags) may not look up" if dynamic_r else "never looks up", ", ".join(missing_r)))
+    text = "%s — the XSD group declares %s (Rule 0032)" % ("; ".join(parts), " -> ".join(seq))
+    asymmetric = bool(missing_w) != bool(missing_r)
+    if asymmetric and not (missing_w and dynamic_w) and not (missing_r and dynamic_r):
+        rep.fail("XSD-MEMBERS", text)
+    elif asymmetric:
+        rep.warn("XSD-MEMBERS", "%s — dynamic tag construction hides the literal, verify by hand" % text)
+    else:
+        hidden = "dynamic tag construction hides the literal" if (dynamic_w or dynamic_r) else "no literal trace on either side"
+        rep.warn("XSD-MEMBERS", "%s — %s, verify by hand against the PDF table (an XSD-only element stays unmodeled, Rule 0015)" % (text, hidden))
+
+
 def _version_group_sequence(release: str, cls: str) -> List[str]:
-    upper = re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "-", cls).upper()
+    upper = _upper_group_name(cls)
     return list(_version_groups(release).get(upper, ()))
 
 
@@ -2305,6 +2468,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_doc_tail(rep, node, lines, start, end)
     check_base(rep, cls, node, enum)
     check_write_order(rep, cls, enum)
+    check_xsd_members(rep, cls, enum)
     check_version_override(rep, cls, enum)
     check_members(rep, cls, node, enum)
     check_name(rep, cls, node, blk_lines)

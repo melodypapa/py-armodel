@@ -69,6 +69,7 @@ Rule 0016 use).
 - Rule 0029 — Writer XML emission order must follow the XSD group sequence
 - Rule 0030 — Version-deviation classes override the parser/writer: 30.1, 30.2, 30.3, 30.4
 - Rule 0031 — Enum values are XSD tokens
+- Rule 0032 — XSD member coverage (read + write)
 
 ---
 
@@ -759,7 +760,9 @@ python -m pytest tests/integration_tests/ -q
 - Line 3 is the Rule 0022 member-annotation gate.
 - Line 4 is the mechanical checklist audit. `BLOCK`/`ROWS` must be clean and every
   other verdict is read through the Rule 0006.1 table, which names the step a `FAIL`
-  sends you back to.
+  sends you back to. `XSD-MEMBERS` (Rule 0032) proves every element declared by the
+  class's XSD group is both emitted and read — the coverage that `WRITE-ORDER` only
+  checks for ordering, not for presence.
 - `npm run lint` is the flake8 syntax pass + `ruff check src tests scripts` + `npm run
   ty` (`uv run ty check src/armodel` — about a second). **The type checker is part of
   the battery**: `ty check src/armodel` must stay green on new code, so "CI runs it
@@ -839,6 +842,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 29 | `# Spec verified: <RELEASE>` is placed iff no to-fix deviation or Rule 0001.10 placeholder remains | 0012.1 | — | 8 |
 | 30 | The per-row `release` column and the marker's `<RELEASE>` record the corpus the text was actually read from (`R23-11`, or `R4.3.1` for a fallback class) — never one stamped for the other | 0002, 0016.3 | — | 1, 7 |
 | 31 | A Rule 0019 legacy merge is confirmed explicitly by the user — combine case only | 0019 | — | 8 |
+| 32 | Every element declared by the class's XSD group is emitted by the writer entry point **and** looked up by the reader entry point — presence, not order (an element nobody reads is silently dropped on parse; one nobody writes vanishes on save) | 0032 | XSD-MEMBERS | 5, 6 |
 
 **Reading the table:**
 
@@ -2585,6 +2589,9 @@ against the bundled R23-11 XSD, but round-trip tests passed because validation w
 in warning mode. Keep XSD validation on (Rule 0027) so such defects surface, and fix the
 emission order in the writer — never silence the check by opting out of validation.
 
+`WRITE-ORDER` compares only the order of the elements that *are* emitted. That every element
+the XSD group declares is actually emitted **and** read is *Rule 0032* (`XSD-MEMBERS`).
+
 ---
 
 ## Rule 0030 — Version-deviation classes override the parser/writer *(added after the multi-release reader/writer work, 2026-12-04)*
@@ -2683,3 +2690,37 @@ The parser/writer token maps (`*_XML_MAP`) and their helpers (`_readEnumToken`/`
 - Checklist semantics are unchanged: the reader/writer columns for an enum-typed attribute are
   satisfied by the two helpers above; `audit_class.py` (Rule 0001.7 MEMBER) keeps treating enums as
   value-carried types and needs no per-member entry.
+
+---
+
+## Rule 0032 — XSD member coverage (read + write) *(added after the EcucDefinitionCollection audit gap, 2026-12-13)*
+
+Rule 0029 checks the order of what the writer emits; it never asks whether every element the
+class's XSD group declares is emitted **and** looked up. An element missing from one side is
+silent data loss — the reader drops it on parse, the writer drops it on save, and the
+round-trip tests still pass because both sides agree on the omission. Rule 0001.7 requires a
+reader element and a writer element per kept attribute; Rule 0027 requires the emitted XML to
+validate. `audit_class.py` enforces the coverage mechanically with the `XSD-MEMBERS` check:
+
+1. Read the release XSD group named after the class (`EcucDefinitionCollection` →
+   `ECUC-DEFINITION-COLLECTION`, `DiagnosticJ1939FreezeFrame` → `DIAGNOSTIC-J-1939-FREEZE-FRAME`)
+   and take the direct `xsd:element` children of its top-level `xsd:sequence`, skipping
+   `atp.Status="removed"` elements.
+2. Trace the writer entry points (`write<Cls>` then `set<Cls>`) and the reader entry points
+   (`read<Cls>` then `get<Cls>`), following **every** same-side helper to three delegations deep —
+   class helper → base helper → base base helper (`readChapterBody` → `readIdentifiable` →
+   `readIdentifiableLevel`) — so a member written through inheritance counts as covered. Writer
+   tags are collected regardless of the parent element: this check asks *presence*, not position.
+3. Reader coverage counts tag literals in helper calls
+   (`self.getChildElement…(element, "TAG")`, `self.getChildValueSpecification(element, "TAG")`)
+   and `element.findall("./xmlns:TAG/*")` paths, normalized to the top-level segment.
+4. Verdicts: an element traced on **exactly one** side is a `FAIL` (asymmetric — real round-trip
+   loss; redo Steps 5 and 6 and add the missing reader/writer element). An element traced on
+   neither side is a `WARN`: the class models none of it, which the PDF table decides — an
+   XSD-only element stays unmodeled (Rule 0015) and the WARN is answered in 9b. A tag built from a
+   variable (`for tag, getter in (…)`) cannot be traced statically and warns instead of failing.
+   No matching group, no entry point, or an enum (serialized as an attribute value) is `INFO`/`ok`
+   and stays a 9b eye item.
+5. Run it whenever the class gains or changes a reader/writer element, and always in the 9a
+   battery (Rule 0006). Regression tests: `tests/test_scripts/test_audit_class_xsd_members.py`.
+
