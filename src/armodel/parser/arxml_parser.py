@@ -1666,6 +1666,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import (
     ModeDeclarationGroupPrototypeInSystemInstanceRef,
     ParameterDataPrototypeInSystemInstanceRef,
 )
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer.InstanceRef import ApplicationDataPrototypeInSystemInstanceRef
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import (
     CanNmCluster,
     CanNmClusterCoupling,
@@ -7184,6 +7185,19 @@ class ARXMLParser(AbstractARXMLParser):
         instance_ref = DataPrototypeInSystemInstanceRef()
         self.readARObject(element, instance_ref)
         instance_ref.setContextRootCompositionRef(self.getChildElementOptionalRefType(element, "CONTEXT-ROOT-COMPOSITION-REF"))
+        for ref in self.getChildElementRefTypeList(element, "CONTEXT-COMPONENT-REF"):
+            instance_ref.addContextComponentRef(ref)
+        instance_ref.setContextPortRef(self.getChildElementOptionalRefType(element, "CONTEXT-PORT-REF"))
+        instance_ref.setRootDataPrototypeRef(self.getChildElementOptionalRefType(element, "ROOT-DATA-PROTOTYPE-REF"))
+        for ref in self.getChildElementRefTypeList(element, "CONTEXT-DATA-PROTOTYPE-REF"):
+            instance_ref.addContextDataPrototypeRef(ref)
+        instance_ref.setTargetDataPrototypeRef(self.getChildElementOptionalRefType(element, "TARGET-DATA-PROTOTYPE-REF"))
+        return instance_ref
+
+    def readApplicationDataPrototypeInSystemInstanceRef(self, element: ET.Element) -> ApplicationDataPrototypeInSystemInstanceRef:
+        instance_ref = ApplicationDataPrototypeInSystemInstanceRef()
+        self.readARObject(element, instance_ref)
+        instance_ref.setContextCompositionRef(self.getChildElementOptionalRefType(element, "CONTEXT-COMPOSITION-REF"))
         for ref in self.getChildElementRefTypeList(element, "CONTEXT-COMPONENT-REF"):
             instance_ref.addContextComponentRef(ref)
         instance_ref.setContextPortRef(self.getChildElementOptionalRefType(element, "CONTEXT-PORT-REF"))
