@@ -1691,28 +1691,29 @@ class EcucParamConfContainerDef(EcucContainerDef):
 
     # EcucParamConfContainerDef method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.4, p.39
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                           [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] getParameters                      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] createEcucAddInfoParamDef          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createEcucBooleanParamDef          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createEcucChoiceContainerDef       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createEcucChoiceReferenceDef       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createEcucEnumerationParamDef      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createEcucFloatParamDef            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createEcucForeignReferenceDef      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createEcucFunctionNameDef          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createEcucInstanceReferenceDef     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createEcucIntegerParamDef          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createEcucLinkerSymbolDef          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createEcucMultilineStringParamDef  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createEcucParamConfContainerDef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createEcucReferenceDef             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createEcucStringParamDef           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createEcucSymbolicNameReferenceDef [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createEcucUriReferenceDef          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getParameters                      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] createEcucIntegerParamDef          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createEcucFloatParamDef            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createEcucEnumerationParamDef      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createEcucFunctionNameDef          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createEcucMultilineStringParamDef  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createEcucLinkerSymbolDef          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getReferences                      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] createEcucSymbolicNameReferenceDef [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createEcucReferenceDef             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createEcucUriReferenceDef          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createEcucChoiceReferenceDef       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createEcucInstanceReferenceDef     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createEcucForeignReferenceDef      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getSubContainers                   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] createEcucChoiceContainerDef       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createEcucParamConfContainerDef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
@@ -1840,13 +1841,7 @@ class EcucParamConfContainerDef(EcucContainerDef):
 
     def createEcucReferenceDef(self, short_name: str) -> EcucReferenceDef:
         """
-        Creates a new ECUC reference definition and adds it to the container.
-
-        Args:
-            short_name (str): The short name identifier for the new reference definition.
-
-        Returns:
-            EcucReferenceDef: The newly created ECUC reference definition.
+        The references defined within the EcucParamConfContainerDef. Stereotypes: atpSplitable Tags: atp.Splitkey=reference.shortName
         """
         if not self.IsReferrableElementExists(short_name, EcucReferenceDef):
             ref = EcucReferenceDef(self, short_name)
@@ -1856,13 +1851,7 @@ class EcucParamConfContainerDef(EcucContainerDef):
 
     def createEcucUriReferenceDef(self, short_name: str) -> EcucUriReferenceDef:
         """
-        Creates a new ECUC URI reference definition and adds it to the container.
-
-        Args:
-            short_name (str): The short name identifier for the new reference definition.
-
-        Returns:
-            EcucUriReferenceDef: The newly created ECUC URI reference definition.
+        The references defined within the EcucParamConfContainerDef. Stereotypes: atpSplitable Tags: atp.Splitkey=reference.shortName
         """
         if not self.IsReferrableElementExists(short_name, EcucUriReferenceDef):
             ref = EcucUriReferenceDef(self, short_name)
@@ -1872,13 +1861,7 @@ class EcucParamConfContainerDef(EcucContainerDef):
 
     def createEcucChoiceReferenceDef(self, short_name: str) -> EcucChoiceReferenceDef:
         """
-        Creates a new ECUC choice reference definition and adds it to the container.
-
-        Args:
-            short_name (str): The short name identifier for the new reference definition.
-
-        Returns:
-            EcucChoiceReferenceDef: The newly created ECUC choice reference definition.
+        The references defined within the EcucParamConfContainerDef. Stereotypes: atpSplitable Tags: atp.Splitkey=reference.shortName
         """
         if not self.IsReferrableElementExists(short_name, EcucChoiceReferenceDef):
             ref = EcucChoiceReferenceDef(self, short_name)
