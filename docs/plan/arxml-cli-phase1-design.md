@@ -28,21 +28,20 @@ py-armodel has complete PortInterface / AtomicSwComponent model classes and a ro
 
 ## Layout
 
-New package `src/armodel/cli/arxml_cli/` with the **same folder structure as `../rhapsody-cli`** (`src/rhapsody_cli/`); existing CLI modules untouched:
+New package `src/armodel/cli/arxml_cli/` following the **rhapsody-cli skeleton** (`commands/` + `actions/`), with the CLI plumbing consolidated into one `cli/` package (rhapsody-cli's separate `exceptions/` and `exchange/` subpackages only pay off at its scale; here they collapse into `cli/errors.py` and `cli/schema.py`). Existing CLI modules untouched:
 
 ```
 arxml_cli/
   __init__.py
-  cli/                        CLI layer (mirror of rhapsody_cli/cli/)
+  cli/                        CLI plumbing (consolidates rhapsody's cli/ + exceptions/ + exchange/)
     __init__.py
     main.py                   main() entry + single error funnel
     cli.py                    build_registry() + root parser + global -f/--file, --format (SUPPRESS re-registration for before/after-command flags)
+    errors.py                 CliExecutionError(message, exit_code, category, hint)
     formatters.py             OutputFormatter (json default / text)
     path_resolver.py          AUTOSAR path resolution on document.find(), "stopped at X" reporting
-    schema.py                 CommandCatalog for `arxml-cli help` (derived from live registry)
+    schema.py                 CommandCatalog for `arxml-cli help` (registry-derived) + PAYLOAD_SCHEMAS for --print-schema
     logging_config.py         stderr logging
-  exceptions/
-    __init__.py               CliExecutionError(message, exit_code, category, hint)
   commands/                   thin group classes (one per domain)
     __init__.py
     abstract_command.py       AbstractCommand: register(subparsers) + get_actions()
@@ -66,9 +65,6 @@ arxml_cli/
     runnable/                 __init__.py, base.py, create.py, list.py, view.py, delete.py
     access_point/             __init__.py, base.py, create.py, list.py, delete.py
     event/                    __init__.py, base.py, create.py, list.py, delete.py
-  exchange/                   payload schema contracts (JSON-schema-like dicts for --print-schema)
-    __init__.py
-    payload_schemas.py
 ```
 
 Structural rules from rhapsody-cli carried over and enforced by a structure test (`tests/test_armodel/cli/arxml_cli/test_command_structure_rules.py`): one command = one action package; actions never import another command's package; shared domain behavior lives in that domain's `base.py`. `help`/`version` are registry root entries in `cli/cli.py` (no command package).
@@ -168,7 +164,7 @@ Com-spec payload keys: SR → `dataElement` (path), `initValue?`, `transmissionP
 
 ## Implementation steps
 
-1. `cli/` + `exceptions/` + `actions/abstract_action.py` + `actions/support.py` + `exchange/payload_schemas.py`
+1. `cli/` package (`main`, `cli`, `errors`, `formatters`, `path_resolver`, `schema`, `logging_config`) + `actions/abstract_action.py` + `actions/support.py`
 2. root registry entries `help`/`version` + `actions/file/` (`new`, `info`, `find`)
 3. `commands/package_command.py` + `actions/package/`
 4. `commands/interface_command.py` + `actions/interface/`
