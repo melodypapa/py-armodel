@@ -410,6 +410,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest imp
     BuildActionIoElement,
     BuildActionInvocator,
     BuildEngineeringObject,
+    GenericModelReference,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.AnyInstanceRef import AnyInstanceRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import AtpMixedString
@@ -8406,6 +8407,19 @@ class ARXMLWriter(AbstractARXMLWriter):
             sdgs_element = ET.SubElement(element, "SDGS")
             for sdg in sdgs:
                 self.setSdg(sdgs_element, sdg)
+
+    def writeGenericModelReference(self, element: ET.Element, model_reference: GenericModelReference):
+        self.writeARObject(element, model_reference)
+        base = model_reference.getBase()
+        if base is not None:
+            element.attrib["BASE"] = base.getValue()
+        dest = model_reference.getDest()
+        if dest is not None:
+            element.attrib["DEST"] = dest.getValue()
+        ref = model_reference.getRef()
+        if ref is not None:
+            ref_element = ET.SubElement(element, "REF")
+            ref_element.text = ref.getValue()
 
     def writeBuildEngineeringObject(self, element: ET.Element, engineering_object: BuildEngineeringObject):
         self.setChildElementOptionalLiteral(element, "FILE-TYPE", engineering_object.getFileType())

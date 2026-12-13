@@ -578,6 +578,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest imp
     BuildActionIoElement,
     BuildActionInvocator,
     BuildEngineeringObject,
+    GenericModelReference,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.AnyInstanceRef import AnyInstanceRef, FunctionGroupStateInFunctionGroupSetInstanceRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import AtpMixedString
@@ -6634,6 +6635,19 @@ class ARXMLParser(AbstractARXMLParser):
             for child in self.findall(sdgs_element, "SDG"):
                 invocator.addSdg(self.getSdg(child))
         return invocator
+
+    def readGenericModelReference(self, element: ET.Element, model_reference: GenericModelReference) -> GenericModelReference:
+        self.readARObject(element, model_reference)
+        base = self.readElementOptionalAttrib(element, "BASE")
+        if base is not None:
+            model_reference.setBase(NameToken().setValue(base))
+        dest = self.readElementOptionalAttrib(element, "DEST")
+        if dest is not None:
+            model_reference.setDest(NameToken().setValue(dest))
+        ref_element = self.find(element, "REF")
+        if ref_element is not None:
+            model_reference.setRef(Ref().setValue(ref_element.text if ref_element.text is not None else ""))
+        return model_reference
 
     def readBuildEngineeringObject(self, element: ET.Element, engineering_object: BuildEngineeringObject) -> BuildEngineeringObject:
         engineering_object.setFileType(cast(Optional[NameToken], self.getChildElementOptionalLiteral(element, "FILE-TYPE")))

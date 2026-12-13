@@ -4,7 +4,7 @@ from typing import List, Optional
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.EngineeringObject import AutosarEngineeringObject, EngineeringObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, NameToken, RefType, RegularExpression, UriString, VerbatimString
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, NameToken, Ref, RefType, RegularExpression, UriString, VerbatimString
 from armodel.models.M2.MSR.AsamHdo.SpecialData import Sdg
 
 
@@ -203,6 +203,66 @@ class BuildEngineeringObject(EngineeringObject):
         """This attribute allows to define a set of engineering objects as pattern based search applied to the shortLabel of the individual Engineering objects. A None value is a no-op and does not overwrite an existing shortLabelPattern."""
         if value is not None:
             self.shortLabelPattern = value
+        return self
+
+
+class GenericModelReference(ARObject):
+    """
+    This meta-class represents the ability to express a late binding reference to a model element. The model element can be from every model. Even if it is modeled according to the association representation, it is not limited to refer to AUTOSAR model elements.
+    """
+
+    # GenericModelReference method parity checklist:
+    # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table E.46, p.449
+    # Spec verified: R23-11
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] getBase     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setBase     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getDest     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setDest     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getRef      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setRef      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+
+    def __init__(self):
+        super().__init__()
+
+        # This establishes the reference base. Tags: xml.attribute=true
+        self.base: Optional[NameToken] = None
+
+        # This attribute represents the class of the referenced model element. It is a String, since the model element can be in any model. Therefore we cannot have any assumption here. Tags: xml.attribute=true
+        self.dest: Optional[NameToken] = None
+
+        # This is the full qualified name of the model element Tags: xml.roleElement=true xml.roleWrapperElement=false xml.typeElement=false xml.typeWrapperElement=false
+        self.ref: Optional[Ref] = None
+
+    def getBase(self) -> Optional[NameToken]:
+        """This establishes the reference base. Tags: xml.attribute=true"""
+        return self.base
+
+    def setBase(self, value: Optional[NameToken]) -> "GenericModelReference":
+        """This establishes the reference base. Tags: xml.attribute=true A None value is a no-op and does not overwrite an existing base."""
+        if value is not None:
+            self.base = value
+        return self
+
+    def getDest(self) -> Optional[NameToken]:
+        """This attribute represents the class of the referenced model element. It is a String, since the model element can be in any model. Therefore we cannot have any assumption here. Tags: xml.attribute=true"""
+        return self.dest
+
+    def setDest(self, value: Optional[NameToken]) -> "GenericModelReference":
+        """This attribute represents the class of the referenced model element. It is a String, since the model element can be in any model. Therefore we cannot have any assumption here. Tags: xml.attribute=true A None value is a no-op and does not overwrite an existing dest."""
+        if value is not None:
+            self.dest = value
+        return self
+
+    def getRef(self) -> Optional[Ref]:
+        """This is the full qualified name of the model element Tags: xml.roleElement=true xml.roleWrapperElement=false xml.typeElement=false xml.typeWrapperElement=false"""
+        return self.ref
+
+    def setRef(self, value: Optional[Ref]) -> "GenericModelReference":
+        """This is the full qualified name of the model element Tags: xml.roleElement=true xml.roleWrapperElement=false xml.typeElement=false xml.typeWrapperElement=false A None value is a no-op and does not overwrite an existing ref."""
+        if value is not None:
+            self.ref = value
         return self
 
 

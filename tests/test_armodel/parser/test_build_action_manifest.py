@@ -17,9 +17,10 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest imp
     BuildActionIoElement,
     BuildActionManifest,
     BuildEngineeringObject,
+    GenericModelReference,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.EngineeringObject import AutosarEngineeringObject
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import NameToken, UriString
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import NameToken, Ref, UriString
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "http://autosar.org/schema/r4.0"
@@ -340,3 +341,31 @@ class TestReadBuildActionManifest:
         parser.readBuildActionManifest(_snip("BUILD-ACTION-MANIFEST", "<SHORT-NAME>Manifest</SHORT-NAME><BUILD-ACTIONS/><BUILD-ACTION-ENVIRONMENTS/>"), manifest)
         assert manifest.getBuildActions() == []
         assert manifest.getBuildActionEnvironments() == []
+
+
+class TestReadGenericModelReference:
+    def test_read_base_dest_and_ref(self):
+        parser = ARXMLParser(options={"warning": True})
+        element = _snip("MODEL-OBJECT-REFERENCE", "<REF>/Workflow/Element</REF>")
+        element.attrib["BASE"] = "model"
+        element.attrib["DEST"] = "WorkflowElement"
+        element.attrib["S"] = "checksum"
+        element.attrib["T"] = "2026-12-13T00:00:00Z"
+        model_reference = parser.readGenericModelReference(element, GenericModelReference())
+
+        assert isinstance(model_reference.getBase(), NameToken)
+        assert str(model_reference.getBase()) == "model"
+        assert isinstance(model_reference.getDest(), NameToken)
+        assert str(model_reference.getDest()) == "WorkflowElement"
+        assert isinstance(model_reference.getRef(), Ref)
+        assert str(model_reference.getRef()) == "/Workflow/Element"
+        assert str(model_reference.getChecksum()) == "checksum"
+        assert str(model_reference.getTimestamp()) == "2026-12-13T00:00:00Z"
+
+    def test_read_empty_element(self):
+        parser = ARXMLParser(options={"warning": True})
+        model_reference = parser.readGenericModelReference(_snip("MODEL-OBJECT-REFERENCE", ""), GenericModelReference())
+
+        assert model_reference.getBase() is None
+        assert model_reference.getDest() is None
+        assert model_reference.getRef() is None

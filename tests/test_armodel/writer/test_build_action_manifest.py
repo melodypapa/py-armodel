@@ -17,11 +17,13 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest imp
     BuildActionIoElement,
     BuildActionManifest,
     BuildEngineeringObject,
+    GenericModelReference,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.EngineeringObject import AutosarEngineeringObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Identifier,
     NameToken,
+    Ref,
     RefType,
     RegularExpression,
     RevisionLabelString,
@@ -592,3 +594,81 @@ class TestBuildActionRoundTrip:
         assert reloaded.getInputData() == []
         assert reloaded.getModifiedData() == []
         assert reloaded.getRequiredEnvironmentRef() is None
+
+
+def _model_reference(base: str = None, dest: str = None, value: str = None) -> GenericModelReference:
+    model_reference = GenericModelReference()
+    if base is not None:
+        base_value = NameToken()
+        base_value.setValue(base)
+        model_reference.setBase(base_value)
+    if dest is not None:
+        dest_value = NameToken()
+        dest_value.setValue(dest)
+        model_reference.setDest(dest_value)
+    if value is not None:
+        ref_value = Ref()
+        ref_value.setValue(value)
+        model_reference.setRef(ref_value)
+    return model_reference
+
+
+class TestWriteGenericModelReference:
+    def test_write_base_dest_and_ref(self):
+        writer = ARXMLWriter()
+        element = ET.Element("MODEL-OBJECT-REFERENCE")
+        writer.writeGenericModelReference(element, _model_reference("model", "WorkflowElement", "/Workflow/Element"))
+
+        assert [child.tag for child in element] == ["REF"]
+        assert element.attrib["BASE"] == "model"
+        assert element.attrib["DEST"] == "WorkflowElement"
+        assert element.find("REF").text == "/Workflow/Element"
+
+    def test_write_empty_model_reference_omits_attributes_and_children(self):
+        writer = ARXMLWriter()
+        element = ET.Element("MODEL-OBJECT-REFERENCE")
+        writer.writeGenericModelReference(element, GenericModelReference())
+
+        assert list(element) == []
+        assert element.attrib == {}
+
+
+class TestGenericModelReferenceRoundTrip:
+    def test_round_trip_preserves_values(self):
+        writer = ARXMLWriter()
+        parser = ARXMLParser(options={"warning": True})
+        model_reference = _model_reference("model", "WorkflowElement", "/Workflow/Element")
+
+        element = ET.Element("MODEL-OBJECT-REFERENCE")
+        writer.writeGenericModelReference(element, model_reference)
+
+        reloaded_element = _namespaced_wrap(element)
+        AUTOSAR.getInstance().new()
+        reloaded = parser.readGenericModelReference(reloaded_element, GenericModelReference())
+
+        assert isinstance(reloaded.getBase(), NameToken)
+        assert str(reloaded.getBase()) == "model"
+        assert isinstance(reloaded.getDest(), NameToken)
+        assert str(reloaded.getDest()) == "WorkflowElement"
+        assert isinstance(reloaded.getRef(), Ref)
+        assert str(reloaded.getRef()) == "/Workflow/Element"
+
+    def test_round_trip_empty_model_reference_omits_attributes_and_children(self):
+        writer = ARXMLWriter()
+        parser = ARXMLParser(options={"warning": True})
+
+        element = ET.Element("MODEL-OBJECT-REFERENCE")
+        writer.writeGenericModelReference(element, GenericModelReference())
+        serialized = ET.tostring(element, encoding="unicode")
+
+        assert list(element) == []
+        assert element.attrib == {}
+        assert "BASE" not in serialized
+        assert "DEST" not in serialized
+
+        AUTOSAR.getInstance().new()
+        reloaded = parser.readGenericModelReference(_namespaced_wrap(ET.fromstring(serialized)), GenericModelReference())
+
+        assert reloaded.getBase() is None
+        assert reloaded.getDest() is None
+        assert reloaded.getRef() is None
