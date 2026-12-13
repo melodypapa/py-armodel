@@ -1,18 +1,10 @@
 """
-Tests for writing DIAGNOSTIC-ENV-DATA-ELEMENT-CONDITION elements —
-DiagnosticEnvDataElementCondition, Table 4.42 (p.85, R23-11).
+Writer tests for DiagnosticEnvDataElementCondition, Table 4.42 (p.85, R23-11).
 
-DiagnosticEnvDataElementCondition (Base most-derived DiagnosticEnvCompareCondition)
-carries the inherited COMPARE-TYPE plus its own 0..1 COMPARE-VALUE (choice of 12
-ValueSpecification alternatives) and 0..1 SW-DATA-DEF-PROPS (atpSplitable
-variants/conditional wrapper) — XSD group DIAGNOSTIC-ENV-DATA-ELEMENT-CONDITION,
-AUTOSAR_00052.xsd l.35934. The 0..1 DATA-PROTOTYPE-IREF is deferred until the
-DataPrototypeInSystemInstanceRef model class exists (Rule 0001.10). The writer
-reads the model via the get* getters; the dispatch entries are
-writeDiagnosticEnvConditionFormula (PARTS loop) →
-writeDiagnosticEnvDataElementCondition.
-
-Round-trip counterpart: tests/test_armodel/parser/test_diagnostic_env_data_element_condition.py
+Own element: COMPARE-TYPE (inherited), COMPARE-VALUE (0..1 aggr),
+DATA-PROTOTYPE-IREF (0..1 iref of DataPrototypeInSystemInstanceRef) and
+SW-DATA-DEF-PROPS (0..1 aggr), emitted in XSD group order. Validation is ON for
+both save and load.
 """
 
 import os
@@ -23,11 +15,12 @@ import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import TextValueSpecification
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import DiagnosticCompareTypeEnum
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import (
-    DiagnosticEnvConditionFormula,
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import (
+    DiagnosticCompareTypeEnum,
     DiagnosticEnvDataElementCondition,
 )
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import DiagnosticEnvConditionFormula
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import DataPrototypeInSystemInstanceRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ARLiteral, PositiveInteger, RefType
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps
 from armodel.parser.arxml_parser import ARXMLParser
@@ -58,26 +51,36 @@ def _ref(dest: str, value: str) -> RefType:
     return ref
 
 
-def _positive_integer(value: str) -> PositiveInteger:
-    nrc_value = PositiveInteger()
-    nrc_value.setValue(value)
-    return nrc_value
-
-
 def _sw_data_def_props(base_type_path: str) -> SwDataDefProps:
     props = SwDataDefProps()
     props.setBaseTypeRef(_ref("SW-BASE-TYPE", base_type_path))
     return props
 
 
+def _data_prototype_iref() -> DataPrototypeInSystemInstanceRef:
+    iref = DataPrototypeInSystemInstanceRef()
+    iref.setContextRootCompositionRef(_ref("ROOT-SW-COMPOSITION-PROTOTYPE", "/AUTOSAR/System/RootSwComposition"))
+    iref.addContextComponentRef(_ref("SW-COMPONENT-PROTOTYPE", "/AUTOSAR/System/Comp1"))
+    iref.setContextPortRef(_ref("P-PORT-PROTOTYPE", "/AUTOSAR/System/Comp1/Sw1/dataPort"))
+    iref.addContextDataPrototypeRef(_ref("APPLICATION-ARRAY-ELEMENT", "/AUTOSAR/System/Comp1/Sw1/InnerComp/Ade1"))
+    iref.setTargetDataPrototypeRef(_ref("VARIABLE-DATA-PROTOTYPE", "/AUTOSAR/System/Comp1/Sw1/InnerComp/Vdp1"))
+    return iref
+
+
 class TestWriteDiagnosticEnvDataElementCondition:
-    """Tests for writeDiagnosticEnvDataElementCondition — own element field values (Table 4.42)."""
+    """Field-value tests for writeDiagnosticEnvDataElementCondition (Table 4.42)."""
+
+    def test_validation_is_on(self):
+        """The round-trip relies on XSD validation being enabled by default."""
+        assert ARXMLWriter().options["validate"] is not False
+        assert ARXMLParser().options["validate"] is not False
 
     def test_write_field_values_in_xsd_order(self):
-        """Test that COMPARE-TYPE (inherited), COMPARE-VALUE and SW-DATA-DEF-PROPS are emitted with field values in XSD order."""
+        """COMPARE-TYPE, COMPARE-VALUE, DATA-PROTOTYPE-IREF and SW-DATA-DEF-PROPS are emitted in XSD order."""
         condition = DiagnosticEnvDataElementCondition()
         condition.setCompareType(DiagnosticCompareTypeEnum().setValue(DiagnosticCompareTypeEnum.IS_EQUAL))
         condition.setCompareValue(_text_value_specification("42"))
+        condition.setDataPrototypeIRef(_data_prototype_iref())
         condition.setSwDataDefProps(_sw_data_def_props("/DataTypes/BaseTypes/uint8"))
 
         parent = ET.Element("PARENT")
@@ -89,16 +92,20 @@ class TestWriteDiagnosticEnvDataElementCondition:
         text_spec = child.find("COMPARE-VALUE/TEXT-VALUE-SPECIFICATION")
         assert text_spec is not None
         assert text_spec.find("VALUE").text == "42"
+        iref_element = child.find("DATA-PROTOTYPE-IREF")
+        assert iref_element is not None
+        assert iref_element.find("CONTEXT-ROOT-COMPOSITION-REF").text == "/AUTOSAR/System/RootSwComposition"
+        assert [r.text for r in iref_element.findall("CONTEXT-COMPONENT-REF")] == ["/AUTOSAR/System/Comp1"]
+        assert iref_element.find("TARGET-DATA-PROTOTYPE-REF").text == "/AUTOSAR/System/Comp1/Sw1/InnerComp/Vdp1"
         conditional = child.find("SW-DATA-DEF-PROPS/SW-DATA-DEF-PROPS-VARIANTS/SW-DATA-DEF-PROPS-CONDITIONAL")
         assert conditional is not None
         base_type_ref = conditional.find("BASE-TYPE-REF")
         assert base_type_ref.attrib["DEST"] == "SW-BASE-TYPE"
         assert base_type_ref.text == "/DataTypes/BaseTypes/uint8"
-        tags = [c.tag for c in child]
-        assert tags == ["COMPARE-TYPE", "COMPARE-VALUE", "SW-DATA-DEF-PROPS"]
+        assert [c.tag for c in child] == ["COMPARE-TYPE", "COMPARE-VALUE", "DATA-PROTOTYPE-IREF", "SW-DATA-DEF-PROPS"]
 
     def test_write_unset_fields_omits_tags(self):
-        """Test that unset fields emit an empty DIAGNOSTIC-ENV-DATA-ELEMENT-CONDITION element."""
+        """Unset fields emit an empty DIAGNOSTIC-ENV-DATA-ELEMENT-CONDITION."""
         condition = DiagnosticEnvDataElementCondition()
 
         parent = ET.Element("PARENT")
@@ -107,12 +114,9 @@ class TestWriteDiagnosticEnvDataElementCondition:
         child = parent.find("DIAGNOSTIC-ENV-DATA-ELEMENT-CONDITION")
         assert child is not None
         assert len(list(child)) == 0
-        assert child.find("COMPARE-TYPE") is None
-        assert child.find("COMPARE-VALUE") is None
-        assert child.find("SW-DATA-DEF-PROPS") is None
 
     def test_formula_parts_dispatch_writes_element(self):
-        """Test that the formula PARTS loop dispatches a DiagnosticEnvDataElementCondition part to a DIAGNOSTIC-ENV-DATA-ELEMENT-CONDITION element."""
+        """The PARTS loop dispatches the concrete part to its own element."""
         formula = DiagnosticEnvConditionFormula()
         condition = DiagnosticEnvDataElementCondition()
         condition.setCompareType(DiagnosticCompareTypeEnum().setValue(DiagnosticCompareTypeEnum.IS_NOT_EQUAL))
@@ -122,25 +126,26 @@ class TestWriteDiagnosticEnvDataElementCondition:
         parent = ET.Element("DIAGNOSTIC-ENV-CONDITION-FORMULA")
         ARXMLWriter().writeDiagnosticEnvConditionFormula(parent, formula)
 
-        parts = parent.find("PARTS")
-        assert parts is not None
-        part = parts.find("DIAGNOSTIC-ENV-DATA-ELEMENT-CONDITION")
+        part = parent.find("PARTS/DIAGNOSTIC-ENV-DATA-ELEMENT-CONDITION")
         assert part is not None
         assert part.find("COMPARE-TYPE").text == "IS-NOT-EQUAL"
         conditional = part.find("SW-DATA-DEF-PROPS/SW-DATA-DEF-PROPS-VARIANTS/SW-DATA-DEF-PROPS-CONDITIONAL")
         assert conditional is not None
         assert conditional.find("BASE-TYPE-REF").text == "/DataTypes/BaseTypes/uint8"
 
-    def test_round_trip(self):
-        """Test the full build → save → reload → assert cycle over a DiagnosticEnvironmentalCondition with field values."""
+    def test_round_trip_with_validation(self):
+        """build -> save -> reload -> assert field values with XSD validation ON."""
         document = AUTOSAR.getInstance()
         package = document.createARPackage("EnvConds")
         env_condition = package.createDiagnosticEnvironmentalCondition("Env1")
         formula = DiagnosticEnvConditionFormula()
-        formula.setNrcValue(_positive_integer("49"))
+        nrc = PositiveInteger()
+        nrc.setValue("49")
+        formula.setNrcValue(nrc)
         condition = DiagnosticEnvDataElementCondition()
         condition.setCompareType(DiagnosticCompareTypeEnum().setValue(DiagnosticCompareTypeEnum.IS_EQUAL))
         condition.setCompareValue(_text_value_specification("42"))
+        condition.setDataPrototypeIRef(_data_prototype_iref())
         condition.setSwDataDefProps(_sw_data_def_props("/DataTypes/BaseTypes/uint8"))
         formula.addPart(condition)
         env_condition.setFormula(formula)
@@ -162,11 +167,16 @@ class TestWriteDiagnosticEnvDataElementCondition:
             part = parts[0]
             assert type(part).__name__ == "DiagnosticEnvDataElementCondition"
             assert part.getCompareType().getValue() == DiagnosticCompareTypeEnum.IS_EQUAL
-            assert part.getCompareValue() is not None
             assert part.getCompareValue().getValue().getValue() == "42"
-            assert part.getSwDataDefProps() is not None
             assert part.getSwDataDefProps().getBaseTypeRef().getDest() == "SW-BASE-TYPE"
             assert part.getSwDataDefProps().getBaseTypeRef().getValue() == "/DataTypes/BaseTypes/uint8"
+            iref = part.getDataPrototypeIRef()
+            assert iref is not None
+            assert type(iref).__name__ == "DataPrototypeInSystemInstanceRef"
+            assert iref.getContextRootCompositionRef().getValue() == "/AUTOSAR/System/RootSwComposition"
+            assert [r.getValue() for r in iref.getContextComponentRefs()] == ["/AUTOSAR/System/Comp1"]
+            assert [r.getValue() for r in iref.getContextDataPrototypeRefs()] == ["/AUTOSAR/System/Comp1/Sw1/InnerComp/Ade1"]
+            assert iref.getTargetDataPrototypeRef().getValue() == "/AUTOSAR/System/Comp1/Sw1/InnerComp/Vdp1"
         finally:
             if os.path.exists(file_path):
                 os.remove(file_path)

@@ -112,7 +112,7 @@ from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import (
 )
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswOverview import BswModuleDescription
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswOverview.InstanceRefs import ModeInBswModuleDescriptionInstanceRef
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import PModeInSystemInstanceRef
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import DataPrototypeInSystemInstanceRef, PModeInSystemInstanceRef
 from armodel.models.M2.AUTOSARTemplates.CommonStructure import (
     ApplicationRuleBasedValueSpecification,
     ApplicationValueSpecification,
@@ -471,14 +471,13 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticCommonProps 
     DiagnosticEventCombinationReportingBehaviorEnum,
     DiagnosticOccurrenceCounterProcessingEnum,
 )
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import DiagnosticCompareTypeEnum, DiagnosticEnvDataCondition
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import DiagnosticCompareTypeEnum, DiagnosticEnvDataCondition, DiagnosticEnvDataElementCondition
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution import DiagnosticContributionSet, DiagnosticProtocol, DiagnosticServiceTable
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import (
     DiagnosticEnvBswModeElement,
     DiagnosticEnvCompareCondition,
     DiagnosticEnvConditionFormula,
     DiagnosticEnvConditionFormulaPart,
-    DiagnosticEnvDataElementCondition,
     DiagnosticEnvModeCondition,
     DiagnosticEnvModeElement,
     DiagnosticEnvSwcModeElement,
@@ -7156,6 +7155,19 @@ class ARXMLParser(AbstractARXMLParser):
         instance_ref.setTargetModeRef(self.getChildElementOptionalRefType(element, "TARGET-MODE-REF"))
         return instance_ref
 
+    def readDataPrototypeInSystemInstanceRef(self, element: ET.Element) -> DataPrototypeInSystemInstanceRef:
+        instance_ref = DataPrototypeInSystemInstanceRef()
+        self.readARObject(element, instance_ref)
+        instance_ref.setContextRootCompositionRef(self.getChildElementOptionalRefType(element, "CONTEXT-ROOT-COMPOSITION-REF"))
+        for ref in self.getChildElementRefTypeList(element, "CONTEXT-COMPONENT-REF"):
+            instance_ref.addContextComponentRef(ref)
+        instance_ref.setContextPortRef(self.getChildElementOptionalRefType(element, "CONTEXT-PORT-REF"))
+        instance_ref.setRootDataPrototypeRef(self.getChildElementOptionalRefType(element, "ROOT-DATA-PROTOTYPE-REF"))
+        for ref in self.getChildElementRefTypeList(element, "CONTEXT-DATA-PROTOTYPE-REF"):
+            instance_ref.addContextDataPrototypeRef(ref)
+        instance_ref.setTargetDataPrototypeRef(self.getChildElementOptionalRefType(element, "TARGET-DATA-PROTOTYPE-REF"))
+        return instance_ref
+
     def readAbstractEvent(self, element: ET.Element, event: AbstractEvent):
         self.readIdentifiable(element, event)
         event.setActivationReasonRepresentationRef(self.getChildElementOptionalRefType(element, "ACTIVATION-REASON-REPRESENTATION-REF"))
@@ -13724,6 +13736,9 @@ class ARXMLParser(AbstractARXMLParser):
     def readDiagnosticEnvDataElementCondition(self, element: ET.Element, condition: DiagnosticEnvDataElementCondition):
         self.readDiagnosticEnvCompareCondition(element, condition)
         condition.setCompareValue(self.getChildValueSpecification(element, "COMPARE-VALUE"))
+        data_prototype_iref_element = self.find(element, "DATA-PROTOTYPE-IREF")
+        if data_prototype_iref_element is not None:
+            condition.setDataPrototypeIRef(self.readDataPrototypeInSystemInstanceRef(data_prototype_iref_element))
         condition.setSwDataDefProps(self.getSwDataDefProps(element, "SW-DATA-DEF-PROPS"))
 
     def readDiagnosticEnvModeCondition(self, element: ET.Element, condition: DiagnosticEnvModeCondition):

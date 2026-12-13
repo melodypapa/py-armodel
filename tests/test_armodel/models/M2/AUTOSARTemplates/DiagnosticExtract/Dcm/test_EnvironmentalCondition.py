@@ -2,15 +2,21 @@
 
 DiagnosticCompareTypeEnum (Table 4.40, p.83).
 DiagnosticEnvDataCondition (Table 4.41, p.84).
+DiagnosticEnvDataElementCondition (Table 4.42, p.85).
 """
 
 import pytest
 
-from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import TextValueSpecification
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import DiagnosticCompareTypeEnum, DiagnosticEnvDataCondition
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import (
+    DiagnosticCompareTypeEnum,
+    DiagnosticEnvDataCondition,
+    DiagnosticEnvDataElementCondition,
+)
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import DiagnosticEnvCompareCondition
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import DataPrototypeInSystemInstanceRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ARLiteral, RefType
+from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps
 
 COMPARE_TYPE_ENUM_NOTE = "Enumeration for the type of a comparison of values usually expressed by the following operators: ==, !=, <, <=, >, >="
 
@@ -56,6 +62,8 @@ class TestDiagnosticEnvDataCondition:
 
     @pytest.fixture(autouse=True)
     def parent(self):
+        from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
+
         document = AUTOSAR.getInstance()
         document.clear()
         return document.createARPackage("AUTOSAR")
@@ -91,3 +99,51 @@ class TestDiagnosticEnvDataCondition:
         assert condition.getDataElementRef() is ref
         condition.setDataElementRef(None)
         assert condition.getDataElementRef() is ref
+
+
+class TestDiagnosticEnvDataElementCondition:
+    """Fresh spec-derived tests for DiagnosticEnvDataElementCondition (Table 4.42, p.85)."""
+
+    def test_initialization(self):
+        condition = DiagnosticEnvDataElementCondition()
+        assert condition.getCompareValue() is None
+        assert condition.getDataPrototypeIRef() is None
+        assert condition.getSwDataDefProps() is None
+        assert isinstance(condition, DiagnosticEnvCompareCondition)
+
+    def test_get_set_compare_value(self):
+        condition = DiagnosticEnvDataElementCondition()
+        value_spec = TextValueSpecification()
+        literal = ARLiteral()
+        literal.setValue("42")
+        value_spec.setValue(literal)
+        assert condition.setCompareValue(value_spec) is condition
+        assert condition.getCompareValue() is value_spec
+        condition.setCompareValue(None)
+        assert condition.getCompareValue() is value_spec
+
+    def test_get_set_data_prototype_i_ref(self):
+        condition = DiagnosticEnvDataElementCondition()
+        iref = DataPrototypeInSystemInstanceRef()
+        target_ref = RefType()
+        target_ref.setDest("VARIABLE-DATA-PROTOTYPE")
+        target_ref.setValue("/AUTOSAR/RootSwComposition/Comp1/Vdp1")
+        iref.setTargetDataPrototypeRef(target_ref)
+        assert condition.setDataPrototypeIRef(iref) is condition
+        assert condition.getDataPrototypeIRef() is iref
+        assert condition.getDataPrototypeIRef().getTargetDataPrototypeRef().getValue() == "/AUTOSAR/RootSwComposition/Comp1/Vdp1"
+        condition.setDataPrototypeIRef(None)
+        assert condition.getDataPrototypeIRef() is iref
+
+    def test_get_set_sw_data_def_props(self):
+        condition = DiagnosticEnvDataElementCondition()
+        props = SwDataDefProps()
+        base_type_ref = RefType()
+        base_type_ref.setDest("SW-BASE-TYPE")
+        base_type_ref.setValue("/DataTypes/BaseTypes/uint8")
+        props.setBaseTypeRef(base_type_ref)
+        assert condition.setSwDataDefProps(props) is condition
+        assert condition.getSwDataDefProps() is props
+        assert condition.getSwDataDefProps().getBaseTypeRef().getValue() == "/DataTypes/BaseTypes/uint8"
+        condition.setSwDataDefProps(None)
+        assert condition.getSwDataDefProps() is props
