@@ -1267,7 +1267,7 @@ Status: **1/75** completed
 
 ## Group26
 
-Status: **9/75** completed
+Status: **10/75** completed
 
 | Class Name                                      | Status       | Commit ID  |
 | ----------------------------------------------- | ------------ | ---------- |
@@ -1319,7 +1319,7 @@ Status: **9/75** completed
 | `EcucModuleDef`                                 | [x] Done     | 738f8349b9 |
 | `EcucContainerDef`                              | [x] Done     | 581f062be1 |
 | `EcucParamConfContainerDef`                     | [x] Done     | 6dc8854301 |
-| `EcucChoiceContainerDef`                        | [ ] Pending* | 416e583ff2 |
+| `EcucChoiceContainerDef`                        | [x] Done     | cab73ea931 |
 | `EcucDefinitionElement`                         | [ ] Pending* | ac47ae89f3 |
 | `EcucCommonAttributes`                          | [ ] Pending* | b5ba9d4e2f |
 | `EcucAbstractConfigurationClass`                | [ ] Pending* | 6549a18aee |
