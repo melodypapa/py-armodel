@@ -9,6 +9,7 @@ from typing import Optional, get_type_hints
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
 from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     ConfigurationVariant,
     EcucAbstractConfigurationClass,
@@ -2498,6 +2499,10 @@ class TestEcucDefinitionCollection:
         collection = self._make_collection()
         collection.addModuleRef(None)
         assert collection.getModuleRefs() == []
+
+    def test_derives_atp_blueprintable(self):
+        """R23-11 complexType sequences AR:ATP-BLUEPRINTABLE last; ARElement would cycle through ARPackage."""
+        assert EcucDefinitionCollection.__mro__[1] is AtpBlueprintable
 
 
 class TestEcucConditionFormula:
