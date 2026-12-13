@@ -52,8 +52,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - note (Step 1): Base most-derived = DiagnosticCommonElement (same chain as DiagnosticFimEventGroup); single attr spn (PositiveInteger 0..1) → Optional; XSD group DIAGNOSTIC-J-1939-SPN l.39071 element order: SPN only
   - note (Step 1, drift): the class had been synced in ARPackage.py although spec Package is M2::AUTOSARTemplates::DiagnosticExtract::J1939; the Rule 0007 move (J1939.py + test_J1939.py) was sitting uncommitted in the tree at session start and is committed with this row
 
-- [ ] `DiagnosticJ1939FreezeFrame` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.220, p.220
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
+- [x] `DiagnosticJ1939FreezeFrame` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.220, p.220 — synced 2026-12-13 (9b confirmed, Rule 0007 move), commit `8a3e70dbb`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/J1939.py (Rule 0007 move 2026-12-13; queued hint was GenericStructure/GeneralTemplateClasses/ARPackage.py)
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
   - [x] Step 3 — Implement model class (Green)
@@ -62,8 +62,9 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-02 (197 passed test_ARPackage.py + 20 freeze-frame parser/writer + member-annotation gate 3 passed; ruff clean, new files black-clean); 9b deferred to batch confirmation (user instruction); sync commit `0314338bf`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec Package DiagnosticExtract::J1939, class sat in ARPackage.py) → Rule 0007 move 2026-12-13: class moved into DiagnosticExtract/J1939.py (joining DiagnosticJ1939Spn), mirrored model test into DiagnosticExtract/test_J1939.py, ARPackage `__all__` entry removed + bottom J1939 import extended, models/__init__ export + parser/writer imports + stub-gate tuple (import module J1939, base module ARPackage for ARElement) + parser/writer test imports updated. 9a re-run 2026-12-13: audit PASS (all gates; remaining lines are INFO state notes — DOC Tags tail kept, VERSION single-release, WRITE-ORDER answered by eye: XSD group DIAGNOSTIC-J-1939-FREEZE-FRAME l.38959 sequence is NODE-REF → SPN-REFS), 1806 targeted tests passed (test_J1939 + test_ARPackage + freeze-frame parser/writer + stub gate + member-annotation gate), coverage snippet 4/4 methods named in the mirror test + marker assert, npm run lint (flake8/ruff/ty) clean, black clean on all 10 edited files, 50 integration round-trips passed and the full suite (26947 passed, 1 skipped). 9b confirmed 2026-12-13 (user instruction) — Attribute rows node/DiagnosticJ1939Node/0..1/ref modeled as Optional[RefType] + getNodeRef/setNodeRef and spn(ordered)/DiagnosticJ1939Spn/*/ref as List[RefType] + addSpnRef/getSpnRefs, reader NODE-REF/SPN-REFS→setters and writer NODE-REF→SPN-REFS with the writeIdentifiable base pair, class docstring == Note, member comments + accessor docstrings == attribute Note verbatim (guarded setter/add adds the None no-op sentence), contiguous 6-column checklist in source order, single row release R23-11, `# Spec verified: R23-11` written; sync commit `8a3e70dbb`
   - note (Step 1): Base most-derived = DiagnosticCommonElement; attrs displayed order: node (0..1 ref → nodeRef Optional[RefType]), spn (ordered, * ref → spnRefs List[RefType] + addSpnRef None-guard); XSD group DIAGNOSTIC-J-1939-FREEZE-FRAME l.38959 order NODE-REF → SPN-REFS/SPN-REF
+  - note (Step 1, drift): the class had been synced in ARPackage.py although spec Package is M2::AUTOSARTemplates::DiagnosticExtract::J1939; the Rule 0007 move (J1939.py + test_J1939.py) is committed with this row, superseding the 2026-10-02 deferred-9b record
 
 - [ ] `DiagnosticJ1939ExpandedFreezeFrame` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.221, p.221
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
