@@ -27,6 +27,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     McdIdentifier,
     MetaClassName,
     NameToken,
+    NameTokens,
     Numerical,
     PositiveUnlimitedInteger,
     RefType,
@@ -153,6 +154,9 @@ class AbstractARXMLWriter(ABC):
         self.setChildElementOptionalNumericalValue(element, key, value)
 
     def setChildElementOptionalNameToken(self, element: ET.Element, key: str, value: Optional[NameToken]):
+        self.setChildElementOptionalLiteral(element, key, value)
+
+    def setChildElementOptionalNameTokens(self, element: ET.Element, key: str, value: Optional[NameTokens]):
         self.setChildElementOptionalLiteral(element, key, value)
 
     def setChildElementOptionalRevisionLabelString(self, element: ET.Element, key: str, literal: Optional[RevisionLabelString]):

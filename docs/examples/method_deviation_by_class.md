@@ -2513,13 +2513,15 @@ No deviations — both Table 5.58 attributes are modeled 1:1 in displayed order 
 | — *(missing)* | `—` | `upperLimit` | `Limit` | — | missing |
 
 ## `SwRecordLayoutV`
-- **PDF:** `AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf`  | **page:** 421
+- **PDF:** `AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf`  | **page:** 422  | **table:** Table 5.98
 - **Package:** `M2::MSR::DataDictionary::RecordLayout`
 - **Source:** `src/armodel/models/M2/MSR/DataDictionary/RecordLayout.py`
 
+**Note:** Re-sync 2026-12-13 (drift — `audit_class.py` `XSD-REMOVED` FAIL plus a duplicated `__init__` checklist row): `CATEGORY` (`AsamRecordLayoutSemantics`) is no longer unmodeled — the R23-11 XSD still declares it with `atp.Status="removed"` (`AUTOSAR_00052.xsd` L116160) and it is documented live in the older verified corpus (R4.3.1 Table 5.106, p.432, full `Note` + `Tags: xml.sequenceOffset=5`), so a schema-valid document may carry it and it must round-trip (Rule 0019). Added as an optional legacy member: field after `baseTypeRef`, None-guarded getter/setter, reader/writer coverage, docstring verbatim from the R4.3.1 `Note` (Tags tail kept), model + parser + writer coverage. Because the R4.3.1 group still carries the element while R23-11 marks it removed, the class is a Rule 0030 version-deviation class: the generated `ARXMLWriterR23_11.setSwRecordLayoutV` override drops the tag (warning) while the base/R4.3.1 writer emits it in XSD group order. The class now carries dual `# Spec:` citations (R23-11 + R4.3.1) per Rule 0019 and the stale `# Spec verified: R23-11` marker was removed at re-sync start, to be re-written only by this session's 9b. Also fixed in this pass: the entry points now call `readARObject`/`writeARObject` directly (Rule 0025 — `S`/`T` previously reached only indirectly and were dropped on round-trip). The pre-existing untyped accessors were upgraded to the PDF types (Rule 0001.3, user-requested): `shortLabel` → `Identifier`, `desc` → `MultiLanguageOverviewParagraph`, `swGenericAxisParamType`/`baseType` → `RefType`, `swRecordLayoutVAxis` → `AxisIndexType`, `swRecordLayoutVFixValue` → `Integer`, `swRecordLayoutVIndex` → `NameTokens`, `swRecordLayoutVProp` → `NameToken`, `category` → `AsamRecordLayoutSemantics`; the reader now uses the matching typed leaf helpers and a `getChildElementOptionalNameTokens`/`setChildElementOptionalNameTokens` pair was added (same shape as the `NameToken` pair). Page corrected 421 → 422 (Table 5.98 caption page).
+
 | Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
 |---|---|---|---|---|---|
-| — *(missing)* | `—` | `category` | `AsamRecordLayoutSemantics` | — | missing |
+| `category` | `Optional[AsamRecordLayoutSemantics]` | `category` | `AsamRecordLayoutSemantics` | attr | legacy (R4.3.1 Table 5.106, p.432); removed in R23-11, kept because the R23-11 XSD still declares it (AUTOSAR_00052.xsd, group SW-RECORD-LAYOUT-V, L116160, atp.Status="removed"); docstring verbatim from the R4.3.1 Note; full reader coverage, and full writer coverage through the base/R4.3.1 writer (the generated R23-11 override drops the removed tag per Rule 0030) |
 
 ## `ReferenceValueSpecification`
 - **PDF:** `AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf`  | **page:** 437

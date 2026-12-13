@@ -31,11 +31,16 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     ARLiteral,
     Boolean,
+    DateTime,
     Float,
+    Identifier,
     Integer,
+    NameToken,
+    NameTokens,
     PositiveInteger,
     RefType,
     RevisionLabelString,
+    String,
 )
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components.InstanceRefs import (
     PModeGroupInAtomicSwcInstanceRef,
@@ -46,6 +51,8 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.Datatypes i
 )
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwCalibrationAccessEnum
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import (
+    AsamRecordLayoutSemantics,
+    AxisIndexType,
     SwRecordLayout,
     SwRecordLayoutGroup,
     SwRecordLayoutGroupContent,
@@ -1102,12 +1109,16 @@ class TestSwRecordLayoutWriter:
 
     def test_set_sw_record_layout_v(self, writer):
         layout_v = SwRecordLayoutV()
-        layout_v.setShortLabel(_make_literal("lbl"))
+        layout_v.setShortLabel(Identifier().setValue("lbl"))
+        layout_v.setCategory(AsamRecordLayoutSemantics().setValue("INDEX_INCR"))
         layout_v.setBaseTypeRef(_make_ref("/BT", "SW-BASE-TYPE"))
-        layout_v.swRecordLayoutVAxis = _make_float(1, "1")
-        layout_v.swRecordLayoutVFixValue = _make_float(255, "255")
-        layout_v.swRecordLayoutVProp = _make_literal("prop")
-        layout_v.swRecordLayoutVIndex = _make_literal("idx")
+        layout_v.setSwGenericAxisParamTypeRef(_make_ref("/axis", "SW-GENERIC-AXIS-PARAM-TYPE"))
+        layout_v.setChecksum(String().setValue("checksum"))
+        layout_v.setTimestamp(DateTime().setValue("2026-12-13T00:00:00Z"))
+        layout_v.setSwRecordLayoutVAxis(AxisIndexType().setValue("1"))
+        layout_v.setSwRecordLayoutVFixValue(Integer().setValue("255"))
+        layout_v.setSwRecordLayoutVProp(NameToken().setValue("prop"))
+        layout_v.setSwRecordLayoutVIndex(NameTokens().setValue("idx"))
 
         parent = _parent()
         writer.setSwRecordLayoutV(parent, "SW-RECORD-LAYOUT-V", layout_v)
@@ -1115,12 +1126,25 @@ class TestSwRecordLayoutWriter:
         assert len(parent) == 1
         child = parent[0]
         assert child.tag == "SW-RECORD-LAYOUT-V"
+        assert child.attrib["S"] == "checksum"
+        assert child.attrib["T"] == "2026-12-13T00:00:00Z"
         assert child.find("SHORT-LABEL").text == "lbl"
+        assert child.find("CATEGORY").text == "INDEX_INCR"
         assert child.find("BASE-TYPE-REF").text == "/BT"
         assert child.find("SW-RECORD-LAYOUT-V-AXIS").text == "1"
         assert child.find("SW-RECORD-LAYOUT-V-FIX-VALUE").text == "255"
         assert child.find("SW-RECORD-LAYOUT-V-PROP").text == "prop"
         assert child.find("SW-RECORD-LAYOUT-V-INDEX").text == "idx"
+        assert [item.tag for item in child] == [
+            "SHORT-LABEL",
+            "CATEGORY",
+            "BASE-TYPE-REF",
+            "SW-RECORD-LAYOUT-V-AXIS",
+            "SW-RECORD-LAYOUT-V-PROP",
+            "SW-RECORD-LAYOUT-V-INDEX",
+            "SW-GENERIC-AXIS-PARAM-TYPE-REF",
+            "SW-RECORD-LAYOUT-V-FIX-VALUE",
+        ]
 
     def test_set_sw_record_layout_v_none(self, writer):
         parent = _parent()

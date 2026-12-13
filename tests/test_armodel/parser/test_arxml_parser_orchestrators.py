@@ -14,7 +14,9 @@ from unittest.mock import MagicMock
 import pytest
 
 from armodel.models import AUTOSAR, ApplicationSwComponentType, CompositionSwComponentType
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, Integer, NameToken, NameTokens
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import ApplicationCompositeDataTypeSubElementRef
+from armodel.models.M2.MSR.DataDictionary.RecordLayout import AxisIndexType
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "http://autosar.org/schema/r4.0"
@@ -2378,6 +2380,7 @@ class TestDataTypeAndCompuHandlers:
         element = _snip(
             "<SW-RECORD-LAYOUT-V>"
             "<SHORT-LABEL>value</SHORT-LABEL>"
+            "<CATEGORY>INDEX_INCR</CATEGORY>"
             "<BASE-TYPE-REF DEST='SW-BASE-TYPE'>/base</BASE-TYPE-REF>"
             "<DESC><L-2 L='EN'>description</L-2></DESC>"
             "<SW-GENERIC-AXIS-PARAM-TYPE-REF DEST='SW-GENERIC-AXIS-PARAM-TYPE'>/axis</SW-GENERIC-AXIS-PARAM-TYPE-REF>"
@@ -2388,16 +2391,27 @@ class TestDataTypeAndCompuHandlers:
             "</SW-RECORD-LAYOUT-V>",
             root_tag="ROOT",
         )
+        record_layout_v_element = element[0]
+        record_layout_v_element.attrib["S"] = "checksum"
+        record_layout_v_element.attrib["T"] = "2026-12-13T00:00:00Z"
 
         layout_v = parser.getSwRecordLayoutV(element, "SW-RECORD-LAYOUT-V")
 
+        assert str(layout_v.getChecksum()) == "checksum"
+        assert str(layout_v.getTimestamp()) == "2026-12-13T00:00:00Z"
+        assert isinstance(layout_v.getShortLabel(), Identifier)
         assert layout_v.getShortLabel().getValue() == "value"
+        assert layout_v.getCategory().getValue() == "INDEX_INCR"
         assert layout_v.getBaseTypeRef().getValue() == "/base"
         assert layout_v.getDesc().getL2s()[0].getValue() == "description"
         assert layout_v.getSwGenericAxisParamTypeRef().getValue() == "/axis"
+        assert isinstance(layout_v.getSwRecordLayoutVAxis(), AxisIndexType)
         assert layout_v.getSwRecordLayoutVAxis().getValue() == "1"
+        assert isinstance(layout_v.getSwRecordLayoutVFixValue(), Integer)
         assert layout_v.getSwRecordLayoutVFixValue().getValue() == 255
+        assert isinstance(layout_v.getSwRecordLayoutVIndex(), NameTokens)
         assert layout_v.getSwRecordLayoutVIndex().getValue() == "idx"
+        assert isinstance(layout_v.getSwRecordLayoutVProp(), NameToken)
         assert layout_v.getSwRecordLayoutVProp().getValue() == "VALUE"
 
     def test_getSwGenericAxisParamType_reads_data_constraint(self, parser):

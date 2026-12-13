@@ -4,7 +4,7 @@ This module contains tests for the RecordLayout module in MSR.DataDictionary.
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARPackage
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ARLiteral, Identifier, Integer, NameToken, Numerical, RefType
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ARLiteral, Identifier, Integer, NameToken, NameTokens, RefType
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import (
     AsamRecordLayoutSemantics,
     AxisIndexType,
@@ -115,6 +115,7 @@ class TestSwRecordLayoutV:
         """Test that a SwRecordLayoutV object can be initialized with default values."""
         sw_record_layout_v = SwRecordLayoutV()
         assert sw_record_layout_v.baseTypeRef is None
+        assert sw_record_layout_v.category is None
         assert sw_record_layout_v.desc is None
         assert sw_record_layout_v.shortLabel is None
         assert sw_record_layout_v.swGenericAxisParamTypeRef is None
@@ -132,6 +133,17 @@ class TestSwRecordLayoutV:
         assert sw_record_layout_v.getBaseTypeRef() == ref
         assert result == sw_record_layout_v
 
+    def test_sw_record_layout_v_category_methods(self):
+        """Test the category getter and setter (legacy R4.3.1 member)."""
+        sw_record_layout_v = SwRecordLayoutV()
+        category = AsamRecordLayoutSemantics()
+        category.setValue("INDEX_INCR")
+
+        result = sw_record_layout_v.setCategory(category)
+        assert sw_record_layout_v.getCategory() == category
+        assert sw_record_layout_v.getCategory().getValue() == "INDEX_INCR"
+        assert result == sw_record_layout_v
+
     def test_sw_record_layout_v_desc_methods(self):
         """Test the desc getter and setter."""
         sw_record_layout_v = SwRecordLayoutV()
@@ -144,7 +156,7 @@ class TestSwRecordLayoutV:
     def test_sw_record_layout_v_short_label_methods(self):
         """Test the shortLabel getter and setter."""
         sw_record_layout_v = SwRecordLayoutV()
-        label = ARLiteral()
+        label = Identifier().setValue("label")
 
         result = sw_record_layout_v.setShortLabel(label)
         assert sw_record_layout_v.getShortLabel() == label
@@ -162,7 +174,7 @@ class TestSwRecordLayoutV:
     def test_sw_record_layout_v_sw_record_layout_v_axis_methods(self):
         """Test the swRecordLayoutVAxis getter and setter."""
         sw_record_layout_v = SwRecordLayoutV()
-        axis = Numerical()
+        axis = AxisIndexType().setValue("1")
 
         result = sw_record_layout_v.setSwRecordLayoutVAxis(axis)
         assert sw_record_layout_v.getSwRecordLayoutVAxis() == axis
@@ -171,7 +183,7 @@ class TestSwRecordLayoutV:
     def test_sw_record_layout_v_sw_record_layout_v_fix_value_methods(self):
         """Test the swRecordLayoutVFixValue getter and setter."""
         sw_record_layout_v = SwRecordLayoutV()
-        fix_value = Numerical()
+        fix_value = Integer().setValue("255")
 
         result = sw_record_layout_v.setSwRecordLayoutVFixValue(fix_value)
         assert sw_record_layout_v.getSwRecordLayoutVFixValue() == fix_value
@@ -180,7 +192,7 @@ class TestSwRecordLayoutV:
     def test_sw_record_layout_v_sw_record_layout_v_index_methods(self):
         """Test the swRecordLayoutVIndex getter and setter."""
         sw_record_layout_v = SwRecordLayoutV()
-        index = ARLiteral()
+        index = NameTokens().setValue("idx")
 
         result = sw_record_layout_v.setSwRecordLayoutVIndex(index)
         assert sw_record_layout_v.getSwRecordLayoutVIndex() == index
@@ -189,7 +201,7 @@ class TestSwRecordLayoutV:
     def test_sw_record_layout_v_sw_record_layout_v_prop_methods(self):
         """Test the swRecordLayoutVProp getter and setter."""
         sw_record_layout_v = SwRecordLayoutV()
-        prop = ARLiteral()
+        prop = NameToken().setValue("VALUE")
 
         result = sw_record_layout_v.setSwRecordLayoutVProp(prop)
         assert sw_record_layout_v.getSwRecordLayoutVProp() == prop
@@ -199,13 +211,14 @@ class TestSwRecordLayoutV:
         sw_record_layout_v = SwRecordLayoutV()
         values = {
             "setBaseTypeRef": RefType().setValue("/base"),
+            "setCategory": AsamRecordLayoutSemantics().setValue("ROW_DIR"),
             "setDesc": MultiLanguageOverviewParagraph(),
-            "setShortLabel": ARLiteral().setValue("label"),
+            "setShortLabel": Identifier().setValue("label"),
             "setSwGenericAxisParamTypeRef": RefType().setValue("/axis"),
-            "setSwRecordLayoutVAxis": Numerical().setValue(1),
-            "setSwRecordLayoutVFixValue": Numerical().setValue(255),
-            "setSwRecordLayoutVIndex": ARLiteral().setValue("idx"),
-            "setSwRecordLayoutVProp": ARLiteral().setValue("VALUE"),
+            "setSwRecordLayoutVAxis": AxisIndexType().setValue("1"),
+            "setSwRecordLayoutVFixValue": Integer().setValue("255"),
+            "setSwRecordLayoutVIndex": NameTokens().setValue("idx"),
+            "setSwRecordLayoutVProp": NameToken().setValue("VALUE"),
         }
 
         for setter, value in values.items():
@@ -213,6 +226,7 @@ class TestSwRecordLayoutV:
             getattr(sw_record_layout_v, setter)(None)
 
         assert sw_record_layout_v.getBaseTypeRef() is values["setBaseTypeRef"]
+        assert sw_record_layout_v.getCategory() is values["setCategory"]
         assert sw_record_layout_v.getDesc() is values["setDesc"]
         assert sw_record_layout_v.getShortLabel() is values["setShortLabel"]
         assert sw_record_layout_v.getSwGenericAxisParamTypeRef() is values["setSwGenericAxisParamTypeRef"]

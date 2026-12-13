@@ -30,6 +30,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     McdIdentifier,
     MetaClassName,
     NameToken,
+    NameTokens,
     Numerical,
     PositiveInteger,
     PositiveUnlimitedInteger,
@@ -350,6 +351,18 @@ class AbstractARXMLParser(ABC):
             else:
                 name_token.setValue(child_element.text)
         return name_token
+
+    def getChildElementOptionalNameTokens(self, element: ET.Element, key: str) -> Optional[NameTokens]:
+        child_element = self.find(element, key)
+        name_tokens = None
+        if child_element is not None:
+            name_tokens = NameTokens()
+            self.readARType(child_element, name_tokens)
+            if child_element.text is None:
+                name_tokens.setValue("")
+            else:
+                name_tokens.setValue(child_element.text)
+        return name_tokens
 
     def getChildElementOptionalRegularExpression(self, element: ET.Element, key: str) -> Optional[RegularExpression]:
         child_element = self.find(element, key)
