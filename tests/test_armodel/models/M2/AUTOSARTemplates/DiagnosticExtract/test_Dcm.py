@@ -1,9 +1,9 @@
 """Model tests for DiagnosticExtract Dcm classes.
 
-DiagnosticAuthRoleProxy (Table 4.33, p.76), DiagnosticSession (Table 4.30,
-p.74), DiagnosticJumpToBootLoaderEnum (Table 4.31, p.74),
-DiagnosticSecurityLevel (Table 4.32, p.75) and DiagnosticAccessPermission
-(Table 4.29, p.73).
+DiagnosticAuthRoleProxy (Table 4.33, p.76), DiagnosticAuthRole (Table 4.34,
+p.77), DiagnosticSession (Table 4.30, p.74), DiagnosticJumpToBootLoaderEnum
+(Table 4.31, p.74), DiagnosticSecurityLevel (Table 4.32, p.75) and
+DiagnosticAccessPermission (Table 4.29, p.73).
 """
 
 import inspect
@@ -12,14 +12,16 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticCommonElement
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm import (
     DiagnosticAccessPermission,
+    DiagnosticAuthRole,
     DiagnosticAuthRoleProxy,
     DiagnosticJumpToBootLoaderEnum,
     DiagnosticSecurityLevel,
     DiagnosticSession,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType, TimeValue
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, PositiveInteger, RefType, TimeValue
 
 AUTH_ROLE_PROXY_NOTE = (
     "This meta-class indicates that an authentication is generally foreseen. The question whether the authentication is done in general or whether it is done "
@@ -406,3 +408,106 @@ class Test_DiagnosticAccessPermission:
         )
         assert _norm(DiagnosticAccessPermission.getSecurityLevelRefs.__doc__) == SEC_LEVEL_NOTE
         assert _norm(DiagnosticAccessPermission.addSecurityLevelRef.__doc__) == (SEC_LEVEL_NOTE + " A None value is a no-op and does not extend the securityLevelRefs list.")
+
+
+AUTH_ROLE_CLASS_NOTE = (
+    "This meta-class represents the ability to specify an authentication role that can be used to deliver fine-grained access rights. Tags: atp.recommendedPackage=DiagnosticAuthRoles"
+)
+BIT_POSITION_NOTE = "This attribute allows for the specification of the position of the enclosing role in a bitfield of roles."
+IS_DEFAULT_NOTE = "This attribute indicates whether the enclosing role is considered a default role."
+
+
+class TestDiagnosticAuthRole:
+    """
+    Test class for DiagnosticAuthRole functionality.
+
+    Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.34, p.77
+    """
+
+    def _create_auth_role(self) -> DiagnosticAuthRole:
+        parent = AUTOSAR.getInstance()
+        ar_root = parent.createARPackage("AUTOSAR")
+        return DiagnosticAuthRole(ar_root, "TestAuthRole")
+
+    def test_initialization(self):
+        """
+        Test that DiagnosticAuthRole is initialized with the spec defaults.
+        """
+        obj = self._create_auth_role()
+
+        assert obj.getShortName() == "TestAuthRole"
+        assert isinstance(obj, DiagnosticCommonElement)
+        assert isinstance(obj, ARElement)
+        assert obj.getBitPosition() is None
+        assert obj.getIsDefault() is None
+
+    def test_class_docstring_is_spec_note_verbatim(self):
+        """
+        Test that the class docstring is the spec Note verbatim (Tags tail dropped).
+        """
+        assert DiagnosticAuthRole.__doc__ == AUTH_ROLE_CLASS_NOTE
+
+    def test_init_has_no_docstring(self):
+        """
+        Test that __init__ carries no docstring.
+        """
+        assert DiagnosticAuthRole.__init__.__doc__ is None
+
+    def test_get_set_bit_position(self):
+        """
+        Test getBitPosition and setBitPosition round-trip and None no-op.
+        """
+        obj = self._create_auth_role()
+
+        bit_position = PositiveInteger()
+        bit_position.setValue("7")
+        result = obj.setBitPosition(bit_position)
+        assert result is obj  # method chaining
+        assert obj.getBitPosition() is bit_position
+        assert obj.getBitPosition().getValue() == 7
+
+        result = obj.setBitPosition(None)
+        assert result is obj  # method chaining with None
+        assert obj.getBitPosition() is bit_position  # None is a no-op
+
+    def test_get_set_is_default(self):
+        """
+        Test getIsDefault and setIsDefault round-trip and None no-op.
+        """
+        obj = self._create_auth_role()
+
+        is_default = Boolean()
+        is_default.setValue(True)
+        result = obj.setIsDefault(is_default)
+        assert result is obj  # method chaining
+        assert obj.getIsDefault() is is_default
+        assert obj.getIsDefault().getValue() is True
+
+        result = obj.setIsDefault(None)
+        assert result is obj  # method chaining with None
+        assert obj.getIsDefault() is is_default  # None is a no-op
+
+    def test_accessor_docstrings_are_spec_notes_verbatim(self):
+        """
+        Test that the accessor docstrings are the spec Notes verbatim.
+        """
+        assert inspect.cleandoc(DiagnosticAuthRole.getBitPosition.__doc__) == BIT_POSITION_NOTE
+        assert inspect.cleandoc(DiagnosticAuthRole.setBitPosition.__doc__) == (BIT_POSITION_NOTE + "\n\nA None value is a no-op and does not overwrite an existing bitPosition.")
+        assert inspect.cleandoc(DiagnosticAuthRole.getIsDefault.__doc__) == IS_DEFAULT_NOTE
+        assert inspect.cleandoc(DiagnosticAuthRole.setIsDefault.__doc__) == (IS_DEFAULT_NOTE + "\n\nA None value is a no-op and does not overwrite an existing isDefault.")
+
+    def test_create_diagnostic_auth_role(self):
+        """
+        Test createDiagnosticAuthRole creates, appends and returns the existing one for a duplicate short name.
+        """
+        package = AUTOSAR.getInstance().createARPackage("AuthRoles")
+
+        auth_role = package.createDiagnosticAuthRole("Role1")
+        assert auth_role is not None
+        assert isinstance(auth_role, DiagnosticAuthRole)
+        assert auth_role.getShortName() == "Role1"
+        assert auth_role.getParent() is package
+        assert package.getReferrableElement("Role1", DiagnosticAuthRole) is auth_role
+
+        duplicate = package.createDiagnosticAuthRole("Role1")
+        assert duplicate is auth_role  # duplicate short name returns the existing element

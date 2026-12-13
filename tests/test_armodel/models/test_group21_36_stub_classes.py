@@ -748,7 +748,7 @@ STUBS = [
         "ARElement",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics",
         "DiagnosticAbstractParameter",
         "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject",
         "ARObject",
@@ -760,10 +760,10 @@ STUBS = [
         "ARElement",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm",
         "DiagnosticAuthRole",
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage",
-        "ARElement",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics",
+        "DiagnosticCommonElement",
     ),
     (
         "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage",
@@ -857,7 +857,7 @@ STUBS = [
         "ARObject",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticCommonProps",
         "DiagnosticCommonProps",
         "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject",
         "ARObject",
@@ -887,7 +887,7 @@ STUBS = [
         "AREnum",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution",
         "DiagnosticContributionSet",
         "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage",
         "ARElement",
@@ -911,13 +911,13 @@ STUBS = [
         "ARObject",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CommonService",
         "DiagnosticCustomServiceClass",
         "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService",
         "DiagnosticServiceClass",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CustomServiceInstance",
         "DiagnosticCustomServiceInstance",
         "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage",
         "ARElement",
@@ -929,7 +929,7 @@ STUBS = [
         "ARElement",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics",
         "DiagnosticDataElement",
         "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable",
         "Identifiable",
@@ -1044,31 +1044,31 @@ STUBS = [
         "DiagnosticSwMapping",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition",
         "DiagnosticEnvBswModeElement",
         "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition",
         "DiagnosticEnvModeElement",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition",
         "DiagnosticEnvDataCondition",
         "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition",
         "DiagnosticEnvCompareCondition",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition",
         "DiagnosticEnvDataElementCondition",
         "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition",
         "DiagnosticEnvCompareCondition",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition",
         "DiagnosticEnvModeCondition",
         "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition",
         "DiagnosticEnvCompareCondition",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition",
         "DiagnosticEnvSwcModeElement",
         "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition",
         "DiagnosticEnvModeElement",
@@ -1086,13 +1086,13 @@ STUBS = [
         "AREnum",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticCommonProps",
         "DiagnosticEventCombinationBehaviorEnum",
         "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes",
         "AREnum",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticCommonProps",
         "DiagnosticEventCombinationReportingBehaviorEnum",
         "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes",
         "AREnum",
@@ -1405,7 +1405,7 @@ STUBS = [
         "AREnum",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticCommonProps",
         "DiagnosticOccurrenceCounterProcessingEnum",
         "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes",
         "AREnum",
@@ -1429,13 +1429,13 @@ STUBS = [
         "AREnum",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics",
         "DiagnosticParameter",
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics",
         "DiagnosticAbstractParameter",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics",
         "DiagnosticParameterElement",
         "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable",
         "Identifiable",
@@ -1446,7 +1446,7 @@ STUBS = [
         "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject",
         "ARObject",
     ),
-    ("armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario", "DiagnosticParameterIdent", "armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario", "IdentCaption"),
+    ("armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics", "DiagnosticParameterIdent", "armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario", "IdentCaption"),
     (
         "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage",
         "DiagnosticParameterIdentifier",
@@ -1484,10 +1484,10 @@ STUBS = [
         "DiagnosticAuthentication",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution",
         "DiagnosticProtocol",
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage",
-        "ARElement",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics",
+        "DiagnosticCommonElement",
     ),
     (
         "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage",
@@ -1766,10 +1766,10 @@ STUBS = [
         "DiagnosticSwMapping",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.SessionControl",
         "DiagnosticSessionControl",
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage",
-        "ARElement",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService",
+        "DiagnosticServiceInstance",
     ),
     (
         "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService",
@@ -1910,7 +1910,7 @@ STUBS = [
         "DiagnosticMapping",
     ),
     (
-        "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes",
+        "armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dem.DiagnosticTroubleCode",
         "DiagnosticTypeOfDtcSupportedEnum",
         "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes",
         "AREnum",

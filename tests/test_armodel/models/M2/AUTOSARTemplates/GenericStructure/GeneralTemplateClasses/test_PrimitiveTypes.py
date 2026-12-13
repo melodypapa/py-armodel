@@ -42,8 +42,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticDebounceBehaviorEnum,
     DiagnosticDynamicallyDefineDataIdentifierSubfunctionEnum,
     DiagnosticEventClearAllowedEnum,
-    DiagnosticEventCombinationBehaviorEnum,
-    DiagnosticEventCombinationReportingBehaviorEnum,
     DiagnosticEventDisplacementStrategyEnum,
     DiagnosticEventKindEnum,
     DiagnosticEventWindowTimeEnum,
@@ -52,7 +50,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticIumprKindEnum,
     DiagnosticMemoryEntryStorageTriggerEnum,
     DiagnosticObdSupportEnum,
-    DiagnosticOccurrenceCounterProcessingEnum,
     DiagnosticOperationCycleTypeEnum,
     DiagnosticPeriodicRateCategoryEnum,
     DiagnosticRecordTriggerEnum,
@@ -62,7 +59,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticStatusBitHandlingTestFailedSinceLastClearEnum,
     DiagnosticTestResultUpdateEnum,
     DiagnosticTroubleCodeJ1939DtcKindEnum,
-    DiagnosticTypeOfDtcSupportedEnum,
     DiagnosticTypeOfFreezeFrameRecordNumerationEnum,
     DiagnosticUdsSeverityEnum,
     DiagnosticWwhObdDtcClassEnum,
@@ -2298,89 +2294,6 @@ class TestUriString:
         assert obj.getValue() == "https://example.com/resource"
 
 
-class TestDiagnosticOccurrenceCounterProcessingEnum:
-    """
-    Test class for DiagnosticOccurrenceCounterProcessingEnum functionality.
-
-    Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.20, p.66
-    """
-
-    def test_initialization(self):
-        """
-        Test DiagnosticOccurrenceCounterProcessingEnum initialization with the spec literals in displayed order.
-        """
-        enum = DiagnosticOccurrenceCounterProcessingEnum()
-
-        assert enum is not None
-        assert isinstance(enum, AREnum)
-        assert enum.getEnumValues() == ["CONFIRMED-DTC-BIT", "TEST-FAILED-BIT"]
-
-    def test_enum_values(self):
-        """
-        Test DiagnosticOccurrenceCounterProcessingEnum member values.
-        """
-        enum = DiagnosticOccurrenceCounterProcessingEnum()
-
-        assert DiagnosticOccurrenceCounterProcessingEnum.CONFIRMED_DTC_BIT == "CONFIRMED-DTC-BIT"
-        assert DiagnosticOccurrenceCounterProcessingEnum.TEST_FAILED_BIT == "TEST-FAILED-BIT"
-
-        assert enum.validateEnumValue("CONFIRMED-DTC-BIT") is True
-        assert enum.validateEnumValue("TEST-FAILED-BIT") is True
-        assert enum.validateEnumValue("invalid") is False
-
-
-class TestDiagnosticTypeOfDtcSupportedEnum:
-    """
-    Test class for DiagnosticTypeOfDtcSupportedEnum functionality.
-
-    Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.21, p.66
-    """
-
-    def test_initialization(self):
-        """
-        Test DiagnosticTypeOfDtcSupportedEnum initialization with the spec literals in displayed order.
-        """
-        enum = DiagnosticTypeOfDtcSupportedEnum()
-
-        assert enum is not None
-        assert isinstance(enum, AREnum)
-        assert enum.getEnumValues() == [
-            DiagnosticTypeOfDtcSupportedEnum.ISO11992_4,
-            DiagnosticTypeOfDtcSupportedEnum.ISO14229_1,
-            DiagnosticTypeOfDtcSupportedEnum.ISO15031_6,
-            DiagnosticTypeOfDtcSupportedEnum.SAEJ1939_73,
-            DiagnosticTypeOfDtcSupportedEnum.SAEJ2012_DA,
-        ]
-
-    def test_enum_values(self):
-        """
-        Test DiagnosticTypeOfDtcSupportedEnum member values.
-        """
-        enum = DiagnosticTypeOfDtcSupportedEnum()
-
-        assert DiagnosticTypeOfDtcSupportedEnum.ISO11992_4 == "ISO-11992--4"
-        assert DiagnosticTypeOfDtcSupportedEnum.ISO14229_1 == "ISO-14229--1"
-        assert DiagnosticTypeOfDtcSupportedEnum.ISO15031_6 == "ISO-15031--6"
-        assert DiagnosticTypeOfDtcSupportedEnum.SAEJ1939_73 == "SAE-J-1939--73"
-        assert DiagnosticTypeOfDtcSupportedEnum.SAEJ2012_DA == "SAE-J-2012--DA"
-
-        assert enum.validateEnumValue("ISO-11992--4") is True
-        assert enum.validateEnumValue("ISO-14229--1") is True
-        assert enum.validateEnumValue("ISO-15031--6") is True
-        assert enum.validateEnumValue("SAE-J-1939--73") is True
-        assert enum.validateEnumValue("SAE-J-2012--DA") is True
-        assert enum.validateEnumValue("invalid") is False
-
-    def test_get_value(self):
-        """
-        Test DiagnosticTypeOfDtcSupportedEnum instantiability and getValue.
-        """
-        enum = DiagnosticTypeOfDtcSupportedEnum()
-        enum.setValue(DiagnosticTypeOfDtcSupportedEnum.ISO14229_1)
-
-        assert enum.getValue() == DiagnosticTypeOfDtcSupportedEnum.ISO14229_1
-
-
 class TestDiagnosticTypeOfFreezeFrameRecordNumerationEnum:
     """
     Test class for DiagnosticTypeOfFreezeFrameRecordNumerationEnum functionality.
@@ -2422,87 +2335,6 @@ class TestDiagnosticTypeOfFreezeFrameRecordNumerationEnum:
         enum.setValue(DiagnosticTypeOfFreezeFrameRecordNumerationEnum.CALCULATED)
 
         assert enum.getValue() == DiagnosticTypeOfFreezeFrameRecordNumerationEnum.CALCULATED
-
-
-class TestDiagnosticEventCombinationBehaviorEnum:
-    """
-    Test class for DiagnosticEventCombinationBehaviorEnum functionality.
-
-    Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.23, p.67
-    """
-
-    def test_initialization(self):
-        """
-        Test DiagnosticEventCombinationBehaviorEnum initialization with the spec literals in displayed order.
-        """
-        enum = DiagnosticEventCombinationBehaviorEnum()
-
-        assert enum is not None
-        assert isinstance(enum, AREnum)
-        assert enum.getEnumValues() == [
-            DiagnosticEventCombinationBehaviorEnum.EVENT_COMBINATION_ON_RETRIEVAL,
-            DiagnosticEventCombinationBehaviorEnum.EVENT_COMBINATION_ON_STORAGE,
-        ]
-
-    def test_enum_values(self):
-        """
-        Test DiagnosticEventCombinationBehaviorEnum member values.
-        """
-        enum = DiagnosticEventCombinationBehaviorEnum()
-
-        assert DiagnosticEventCombinationBehaviorEnum.EVENT_COMBINATION_ON_RETRIEVAL == "EVENT-COMBINATION-ON-RETRIEVAL"
-        assert DiagnosticEventCombinationBehaviorEnum.EVENT_COMBINATION_ON_STORAGE == "EVENT-COMBINATION-ON-STORAGE"
-
-        assert enum.validateEnumValue("EVENT-COMBINATION-ON-RETRIEVAL") is True
-        assert enum.validateEnumValue("EVENT-COMBINATION-ON-STORAGE") is True
-        assert enum.validateEnumValue("invalid") is False
-
-    def test_get_value(self):
-        """
-        Test DiagnosticEventCombinationBehaviorEnum instantiability and getValue.
-        """
-        enum = DiagnosticEventCombinationBehaviorEnum()
-        enum.setValue(DiagnosticEventCombinationBehaviorEnum.EVENT_COMBINATION_ON_RETRIEVAL)
-
-        assert enum.getValue() == DiagnosticEventCombinationBehaviorEnum.EVENT_COMBINATION_ON_RETRIEVAL
-
-
-class TestDiagnosticEventCombinationReportingBehaviorEnum:
-    """
-    Test class for DiagnosticEventCombinationReportingBehaviorEnum functionality.
-
-    Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.24, p.67
-    """
-
-    def test_initialization(self):
-        """
-        Test DiagnosticEventCombinationReportingBehaviorEnum initialization with the spec literals in displayed order.
-        """
-        enum = DiagnosticEventCombinationReportingBehaviorEnum()
-
-        assert enum is not None
-        assert isinstance(enum, AREnum)
-        assert enum.getEnumValues() == ["REPORTING-IN-CHRONLOGICAL-ORDER-OLDEST-FIRST"]
-
-    def test_enum_values(self):
-        """
-        Test DiagnosticEventCombinationReportingBehaviorEnum member values.
-        """
-        enum = DiagnosticEventCombinationReportingBehaviorEnum()
-
-        assert DiagnosticEventCombinationReportingBehaviorEnum.REPORTING_IN_CHRONLOGICAL_ORDER_OLDEST_FIRST == "REPORTING-IN-CHRONLOGICAL-ORDER-OLDEST-FIRST"
-
-        assert enum.validateEnumValue("REPORTING-IN-CHRONLOGICAL-ORDER-OLDEST-FIRST") is True
-        assert enum.validateEnumValue("invalid") is False
-
-    def test_get_value(self):
-        """
-        Test DiagnosticEventCombinationReportingBehaviorEnum instantiability and getValue.
-        """
-        enum = DiagnosticEventCombinationReportingBehaviorEnum()
-        enum.setValue(DiagnosticEventCombinationReportingBehaviorEnum.REPORTING_IN_CHRONLOGICAL_ORDER_OLDEST_FIRST)
-
-        assert enum.getValue() == DiagnosticEventCombinationReportingBehaviorEnum.REPORTING_IN_CHRONLOGICAL_ORDER_OLDEST_FIRST
 
 
 class TestDiagnosticResponseToEcuResetEnum:

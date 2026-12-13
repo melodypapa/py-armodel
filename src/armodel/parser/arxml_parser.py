@@ -112,7 +112,7 @@ from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import (
 )
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswOverview import BswModuleDescription
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswOverview.InstanceRefs import ModeInBswModuleDescriptionInstanceRef
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import PModeInSystemInstanceRef
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import DataPrototypeInSystemInstanceRef, PModeInSystemInstanceRef
 from armodel.models.M2.AUTOSARTemplates.CommonStructure import (
     ApplicationRuleBasedValueSpecification,
     ApplicationValueSpecification,
@@ -427,7 +427,6 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import (
     DiagnosticClearResetEmissionRelatedInfoClass,
     DiagnosticComControlClass,
     DiagnosticControlDTCSettingClass,
-    DiagnosticCustomServiceClass,
     DiagnosticDynamicallyDefineDataIdentifierClass,
     DiagnosticEcuResetClass,
     DiagnosticIoControlClass,
@@ -456,19 +455,36 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import (
     DiagnosticWriteDataByIdentifierClass,
     DiagnosticWriteMemoryByAddressClass,
 )
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm import DiagnosticAccessPermission, DiagnosticAuthRoleProxy, DiagnosticJumpToBootLoaderEnum, DiagnosticSecurityLevel, DiagnosticSession
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution import DiagnosticServiceTable
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import (
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CommonService import DiagnosticCustomServiceClass
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm import (
+    DiagnosticAccessPermission,
+    DiagnosticAuthRole,
+    DiagnosticAuthRoleProxy,
+    DiagnosticJumpToBootLoaderEnum,
+    DiagnosticSecurityLevel,
+    DiagnosticSession,
+)
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dem.DiagnosticTroubleCode import DiagnosticTypeOfDtcSupportedEnum
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticCommonProps import (
+    DiagnosticCommonProps,
+    DiagnosticEventCombinationBehaviorEnum,
+    DiagnosticEventCombinationReportingBehaviorEnum,
+    DiagnosticOccurrenceCounterProcessingEnum,
+)
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import (
     DiagnosticCompareTypeEnum,
     DiagnosticEnvBswModeElement,
-    DiagnosticEnvCompareCondition,
-    DiagnosticEnvConditionFormula,
-    DiagnosticEnvConditionFormulaPart,
     DiagnosticEnvDataCondition,
     DiagnosticEnvDataElementCondition,
     DiagnosticEnvModeCondition,
-    DiagnosticEnvModeElement,
     DiagnosticEnvSwcModeElement,
+)
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution import DiagnosticContributionSet, DiagnosticProtocol, DiagnosticServiceTable
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import (
+    DiagnosticEnvCompareCondition,
+    DiagnosticEnvConditionFormula,
+    DiagnosticEnvConditionFormulaPart,
+    DiagnosticEnvModeElement,
     DiagnosticEnvironmentalCondition,
     DiagnosticLogicalOperatorEnum,
 )
@@ -593,15 +609,12 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     EthTSynSubTlvConfig,
     FrGlobalTimeDomainProps,
     RoleBasedResourceDependency,
-    DiagnosticAbstractParameter,
-    DiagnosticCommonProps,
     DiagnosticComControlSpecificChannel,
     DiagnosticComControlSubNodeChannel,
     DiagnosticControlEnableMaskBit,
     DiagnosticEventWindow,
     DiagnosticIumprGroupIdentifier,
     DiagnosticMemoryDestination,
-    DiagnosticParameter,
     DiagnosticParameterSupportInfo,
     DiagnosticPeriodicRate,
     DiagnosticSupportInfoByte,
@@ -681,11 +694,21 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     CpSoftwareClusterBinaryManifestDescriptor,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.RolesAndRights import AclObjectSet, AclOperation, AclPermission, AclRole
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticCustomServiceInstance, DiagnosticMapping
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import (
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import (
     DiagnosticAbstractDataIdentifier,
+    DiagnosticAbstractParameter,
+    DiagnosticDataElement,
+    DiagnosticDataIdentifier,
+    DiagnosticDynamicDataIdentifier,
+    DiagnosticParameter,
+    DiagnosticParameterElement,
+    DiagnosticParameterIdent,
+)
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CustomServiceInstance import DiagnosticCustomServiceInstance
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.SessionControl import DiagnosticSessionControl
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticMapping
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import (
     DiagnosticAging,
-    DiagnosticAuthRole,
     DiagnosticAuthentication,
     DiagnosticAuthenticationConfiguration,
     DiagnosticAuthTransmitCertificate,
@@ -694,14 +717,11 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticComControl,
     DiagnosticCondition,
     DiagnosticConditionGroup,
-    DiagnosticContributionSet,
     DiagnosticControlDTCSetting,
     DiagnosticDataByIdentifier,
-    DiagnosticDataIdentifier,
     DiagnosticDataIdentifierSet,
     DiagnosticDataTransfer,
     DiagnosticDeAuthentication,
-    DiagnosticDynamicDataIdentifier,
     DiagnosticDynamicallyDefineDataIdentifier,
     DiagnosticEnableCondition,
     DiagnosticEnableConditionGroup,
@@ -722,7 +742,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticMemoryDestinationPrimary,
     DiagnosticMemoryIdentifier,
     DiagnosticOperationCycle,
-    DiagnosticProtocol,
     DiagnosticProofOfOwnership,
     DiagnosticReadDataByIdentifier,
     DiagnosticReadDataByPeriodicID,
@@ -744,7 +763,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticRoutine,
     DiagnosticRoutineControl,
     DiagnosticSecurityAccess,
-    DiagnosticSessionControl,
     DiagnosticStorageCondition,
     DiagnosticStorageConditionGroup,
     DiagnosticTestResult,
@@ -842,9 +860,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DdsCpTopic,
     Describable,
     DiagnosticAuthTransmitCertificateEvaluation,
-    DiagnosticDataElement,
     DiagnosticDebounceAlgorithmProps,
-    DiagnosticParameterElement,
     DiagnosticRequestRoutineResults,
     DiagnosticRoutineSubfunction,
     DiagnosticStartRoutine,
@@ -908,8 +924,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticDebounceBehaviorEnum,
     DiagnosticDynamicallyDefineDataIdentifierSubfunctionEnum,
     DiagnosticEventClearAllowedEnum,
-    DiagnosticEventCombinationBehaviorEnum,
-    DiagnosticEventCombinationReportingBehaviorEnum,
     DiagnosticEventDisplacementStrategyEnum,
     DiagnosticEventKindEnum,
     DiagnosticEventWindowTimeEnum,
@@ -917,7 +931,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticIumprKindEnum,
     DiagnosticMemoryEntryStorageTriggerEnum,
     DiagnosticObdSupportEnum,
-    DiagnosticOccurrenceCounterProcessingEnum,
     DiagnosticOperationCycleTypeEnum,
     DiagnosticPeriodicRateCategoryEnum,
     DiagnosticRecordTriggerEnum,
@@ -926,7 +939,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticStatusBitHandlingTestFailedSinceLastClearEnum,
     DiagnosticTestResultUpdateEnum,
     DiagnosticTroubleCodeJ1939DtcKindEnum,
-    DiagnosticTypeOfDtcSupportedEnum,
     DiagnosticTypeOfFreezeFrameRecordNumerationEnum,
     DisplayFormatString,
     Identifier,
@@ -1168,7 +1180,6 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import
 )
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface.InstanceRefs import ApplicationCompositeElementInPortInterfaceInstanceRef
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import (
-    DiagnosticParameterIdent,
     ModeAccessPointIdent,
     RapidPrototypingScenario,
     RptContainer,
@@ -1900,7 +1911,6 @@ from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryArg, MsrQueryP1
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName, MultiLanguageOverviewParagraph, MultiLanguageParagraph, MultiLanguagePlainText, MultiLanguageVerbatim
 from armodel.models.M2.MSR.Documentation.TextModel.SingleLanguageData import SingleLanguageLongName, SlOverviewParagraph
 from armodel.parser.abstract_arxml_parser import AbstractARXMLParser
-
 
 _ReferrableT = TypeVar("_ReferrableT", bound=Referrable)
 
@@ -7147,6 +7157,19 @@ class ARXMLParser(AbstractARXMLParser):
         instance_ref.setContextPPortRef(self.getChildElementOptionalRefType(element, "CONTEXT-P-PORT-REF"))
         instance_ref.setContextModeDeclarationGroupRef(self.getChildElementOptionalRefType(element, "CONTEXT-MODE-DECLARATION-GROUP-REF"))
         instance_ref.setTargetModeRef(self.getChildElementOptionalRefType(element, "TARGET-MODE-REF"))
+        return instance_ref
+
+    def readDataPrototypeInSystemInstanceRef(self, element: ET.Element) -> DataPrototypeInSystemInstanceRef:
+        instance_ref = DataPrototypeInSystemInstanceRef()
+        self.readARObject(element, instance_ref)
+        instance_ref.setContextRootCompositionRef(self.getChildElementOptionalRefType(element, "CONTEXT-ROOT-COMPOSITION-REF"))
+        for ref in self.getChildElementRefTypeList(element, "CONTEXT-COMPONENT-REF"):
+            instance_ref.addContextComponentRef(ref)
+        instance_ref.setContextPortRef(self.getChildElementOptionalRefType(element, "CONTEXT-PORT-REF"))
+        instance_ref.setRootDataPrototypeRef(self.getChildElementOptionalRefType(element, "ROOT-DATA-PROTOTYPE-REF"))
+        for ref in self.getChildElementRefTypeList(element, "CONTEXT-DATA-PROTOTYPE-REF"):
+            instance_ref.addContextDataPrototypeRef(ref)
+        instance_ref.setTargetDataPrototypeRef(self.getChildElementOptionalRefType(element, "TARGET-DATA-PROTOTYPE-REF"))
         return instance_ref
 
     def readAbstractEvent(self, element: ET.Element, event: AbstractEvent):
@@ -13676,6 +13699,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readDiagnosticSessionControl(self, element: ET.Element, session_control: DiagnosticSessionControl):
         self.logger.debug("Read DiagnosticSessionControl <%s>" % session_control.getShortName())
         self.readIdentifiable(element, session_control)
+        self.readDiagnosticServiceInstance(element, session_control)
         session_control.setDiagnosticSessionRef(self.getChildElementOptionalRefType(element, "DIAGNOSTIC-SESSION-REF"))
         session_control.setSessionControlClassRef(self.getChildElementOptionalRefType(element, "SESSION-CONTROL-CLASS-REF"))
 
@@ -13717,6 +13741,9 @@ class ARXMLParser(AbstractARXMLParser):
     def readDiagnosticEnvDataElementCondition(self, element: ET.Element, condition: DiagnosticEnvDataElementCondition):
         self.readDiagnosticEnvCompareCondition(element, condition)
         condition.setCompareValue(self.getChildValueSpecification(element, "COMPARE-VALUE"))
+        data_prototype_iref_element = self.find(element, "DATA-PROTOTYPE-IREF")
+        if data_prototype_iref_element is not None:
+            condition.setDataPrototypeIRef(self.readDataPrototypeInSystemInstanceRef(data_prototype_iref_element))
         condition.setSwDataDefProps(self.getSwDataDefProps(element, "SW-DATA-DEF-PROPS"))
 
     def readDiagnosticEnvModeCondition(self, element: ET.Element, condition: DiagnosticEnvModeCondition):

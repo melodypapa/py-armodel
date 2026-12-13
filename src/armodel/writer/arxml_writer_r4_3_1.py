@@ -41,6 +41,7 @@ from armodel.writer.arxml_writer import (
     CouplingPortFifo,
     CryptoKeySlot,
     CryptoServiceNeeds,
+    DataPrototypeInSystemInstanceRef,
     DataPrototypeMapping,
     DataPrototypeTransformationProps,
     DiagnosticAccessPermission,
@@ -659,6 +660,20 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
         if needs.getCryptoKeyDescription() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "CRYPTO-KEY-DESCRIPTION", "R4.3.1")
         self.setChildElementOptionalPositiveInteger(child_element, "MAXIMUM-KEY-LENGTH", cast(Integer, needs.getMaximumKeyLength()))
+
+    def writeDataPrototypeInSystemInstanceRef(self, element: ET.Element, key: str, iref: DataPrototypeInSystemInstanceRef):
+        if iref is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARObject(child_element, iref)
+            self.setChildElementOptionalRefType(child_element, "CONTEXT-ROOT-COMPOSITION-REF", iref.getContextRootCompositionRef())
+            for ref in iref.getContextComponentRefs():
+                self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPONENT-REF", ref)
+            self.setChildElementOptionalRefType(child_element, "CONTEXT-PORT-REF", iref.getContextPortRef())
+            if iref.getRootDataPrototypeRef() is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "ROOT-DATA-PROTOTYPE-REF", "R4.3.1")
+            for ref in iref.getContextDataPrototypeRefs():
+                self.setChildElementOptionalRefType(child_element, "CONTEXT-DATA-PROTOTYPE-REF", ref)
+            self.setChildElementOptionalRefType(child_element, "TARGET-DATA-PROTOTYPE-REF", iref.getTargetDataPrototypeRef())
 
     def setDataPrototypeMapping(self, element: ET.Element, mapping: DataPrototypeMapping):
         child_element = ET.SubElement(element, "DATA-PROTOTYPE-MAPPING")

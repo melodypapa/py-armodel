@@ -9,8 +9,8 @@ import typing
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.ImplementationDataTypes import ArraySizeSemanticsEnum
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagEventDebounceCounterBased, DiagEventDebounceMonitorInternal, DiagEventDebounceTimeBased
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticParameter
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.AnyInstanceRef import AnyInstanceRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import (
     ARObject,
@@ -32,7 +32,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DdsResourceLimits,
     DdsTopicData,
     DdsTransportPriority,
-    DiagnosticParameter,
     EthTSynSubTlvConfig,
     RoleBasedResourceDependency,
 )
@@ -50,10 +49,8 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DdsCpTopic,
     Describable,
     DiagnosticAuthTransmitCertificateEvaluation,
-    DiagnosticDataElement,
     DiagnosticDebounceAlgorithmProps,
     DiagnosticFunctionInhibitSource,
-    DiagnosticParameterElement,
     DiagnosticRequestRoutineResults,
     DiagnosticRoutineSubfunction,
     DiagnosticStartRoutine,
@@ -96,7 +93,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.ViewMapSet import ViewMap
 from armodel.models.M2.MSR.AsamHdo.AdminData import AdminData
-from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps
 from armodel.models.M2.MSR.Documentation.Annotation import Annotation
 from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName, MultiLanguageOverviewParagraph
@@ -1049,210 +1045,6 @@ class TestViewMap:
         assert obj.getSecondElementInstanceIRefs() == [iref]  # None is a no-op
 
 
-class TestDiagnosticParameterElement:
-    """
-    Test class for DiagnosticParameterElement functionality.
-
-    Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.6, p.36
-    (Base DiagnosticAbstractParameter is an un-synced stub queued within this
-    batch — only DiagnosticParameterElement's own Table 4.6 rows are exercised
-    here.)
-    """
-
-    def _make_obj(self) -> DiagnosticParameterElement:
-        parent = AUTOSAR.getInstance()
-        return DiagnosticParameterElement(parent, "Elem1")
-
-    def test_initialization_defaults(self):
-        """
-        Test that DiagnosticParameterElement is initialized with the spec defaults.
-        """
-        obj = self._make_obj()
-
-        assert obj.getShortName() == "Elem1"
-        assert obj.getArraySize() is None
-        assert obj.getSubElements() == []
-
-    def test_get_set_array_size(self):
-        """
-        Round-trips arraySize; None is a no-op.
-        """
-        obj = self._make_obj()
-
-        value = PositiveInteger()
-        value.setValue("8")
-        result = obj.setArraySize(value)
-        assert result is obj  # method chaining
-        assert obj.getArraySize() is value
-        assert obj.getArraySize().getValue() == 8
-
-        obj.setArraySize(None)
-        assert obj.getArraySize() is value  # None is a no-op
-
-    def test_get_set_array_size_type_hints(self):
-        """
-        Pin the accessor annotations to the spec type (Rule 0003).
-        """
-        getter_hints = typing.get_type_hints(DiagnosticParameterElement.getArraySize)
-        assert getter_hints.get("return") == typing.Optional[PositiveInteger]
-
-        setter_hints = typing.get_type_hints(DiagnosticParameterElement.setArraySize)
-        assert setter_hints.get("value") == typing.Optional[PositiveInteger]
-        assert setter_hints.get("return") is DiagnosticParameterElement
-
-    def test_create_sub_element(self):
-        """
-        Test createSubElement creates, appends and returns the existing one for a duplicate short name.
-        """
-        obj = self._make_obj()
-
-        sub_element = obj.createSubElement("Sub1")
-        assert sub_element is not None
-        assert sub_element.getShortName() == "Sub1"
-        assert sub_element.getParent() is obj
-        assert obj.getSubElements() == [sub_element]
-
-        duplicate = obj.createSubElement("Sub1")
-        assert duplicate is sub_element  # duplicate short name returns the existing element
-        assert len(obj.getSubElements()) == 1
-
-        second = obj.createSubElement("Sub2")
-        assert obj.getSubElements() == [sub_element, second]
-
-    def test_get_sub_elements_default(self):
-        """
-        Test that getSubElements returns an empty list by default and None add is a no-op via the factory contract.
-        """
-        obj = self._make_obj()
-
-        assert obj.getSubElements() == []
-
-    def test_get_sub_elements_type_hints(self):
-        """
-        Pin the subElement aggregation annotations to the spec types (Rule 0003).
-        """
-        getter_hints = typing.get_type_hints(DiagnosticParameterElement.getSubElements)
-        assert getter_hints.get("return") == typing.List[DiagnosticParameterElement]
-
-        factory_hints = typing.get_type_hints(DiagnosticParameterElement.createSubElement)
-        assert factory_hints.get("short_name") is str
-        assert factory_hints.get("return") is DiagnosticParameterElement
-
-
-class TestDiagnosticDataElement:
-    """
-    Test class for DiagnosticDataElement functionality.
-
-    Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.9, p.41
-    """
-
-    def _make_obj(self) -> DiagnosticDataElement:
-        parent = AUTOSAR.getInstance()
-        return DiagnosticDataElement(parent, "De1")
-
-    def test_initialization_defaults(self):
-        """
-        Test that DiagnosticDataElement is initialized with the spec defaults.
-        """
-        obj = self._make_obj()
-
-        assert obj.getShortName() == "De1"
-        assert obj.getArraySizeSemantics() is None
-        assert obj.getMaxNumberOfElements() is None
-        assert obj.getScalingInfoSize() is None
-        assert obj.getSwDataDefProps() is None
-        assert obj.getVariationPoint() is None
-
-    def test_get_set_array_size_semantics(self):
-        """
-        Round-trips arraySizeSemantics; None is a no-op.
-        """
-        obj = self._make_obj()
-
-        value = ArraySizeSemanticsEnum().setValue(ArraySizeSemanticsEnum.FIXED_SIZE)
-        result = obj.setArraySizeSemantics(value)
-        assert result is obj  # method chaining
-        assert obj.getArraySizeSemantics() is value
-
-        obj.setArraySizeSemantics(None)
-        assert obj.getArraySizeSemantics() is value  # None is a no-op
-
-    def test_get_set_max_number_of_elements(self):
-        """
-        Round-trips maxNumberOfElements; None is a no-op.
-        """
-        obj = self._make_obj()
-
-        value = PositiveInteger()
-        value.setValue("4")
-        result = obj.setMaxNumberOfElements(value)
-        assert result is obj  # method chaining
-        assert obj.getMaxNumberOfElements() is value
-        assert obj.getMaxNumberOfElements().getValue() == 4
-
-        obj.setMaxNumberOfElements(None)
-        assert obj.getMaxNumberOfElements() is value  # None is a no-op
-
-    def test_get_set_scaling_info_size(self):
-        """
-        Round-trips scalingInfoSize; None is a no-op.
-        """
-        obj = self._make_obj()
-
-        value = PositiveInteger()
-        value.setValue("8")
-        result = obj.setScalingInfoSize(value)
-        assert result is obj  # method chaining
-        assert obj.getScalingInfoSize() is value
-
-        obj.setScalingInfoSize(None)
-        assert obj.getScalingInfoSize() is value  # None is a no-op
-
-    def test_get_set_sw_data_def_props(self):
-        """
-        Round-trips swDataDefProps; None is a no-op.
-        """
-        obj = self._make_obj()
-
-        value = SwDataDefProps()
-        result = obj.setSwDataDefProps(value)
-        assert result is obj  # method chaining
-        assert obj.getSwDataDefProps() is value
-
-        obj.setSwDataDefProps(None)
-        assert obj.getSwDataDefProps() is value  # None is a no-op
-
-    def test_variation_point_mixin(self):
-        """
-        Test the VariationPointCapable mixin accessors (VP-capable per Rule 0020: XSD group DIAGNOSTIC-DATA-ELEMENT carries VARIATION-POINT, Applicable for DiagnosticAbstractParameter.dataElement).
-        """
-        obj = self._make_obj()
-
-        assert obj.getVariationPoint() is None
-
-    def test_get_set_max_number_of_elements_type_hints(self):
-        """
-        Pin the PositiveInteger accessor annotations to the spec type (Rule 0003).
-        (arraySizeSemantics / swDataDefProps are TYPE_CHECKING cross-package names —
-        nothing pins those two annotations at runtime; see the class checklist.)
-        """
-        import typing
-
-        getter_hints = typing.get_type_hints(DiagnosticDataElement.getMaxNumberOfElements)
-        assert getter_hints.get("return") == typing.Optional[PositiveInteger]
-
-        setter_hints = typing.get_type_hints(DiagnosticDataElement.setMaxNumberOfElements)
-        assert setter_hints.get("value") == typing.Optional[PositiveInteger]
-        assert setter_hints.get("return") is DiagnosticDataElement
-
-        getter_hints = typing.get_type_hints(DiagnosticDataElement.getScalingInfoSize)
-        assert getter_hints.get("return") == typing.Optional[PositiveInteger]
-
-        setter_hints = typing.get_type_hints(DiagnosticDataElement.setScalingInfoSize)
-        assert setter_hints.get("value") == typing.Optional[PositiveInteger]
-        assert setter_hints.get("return") is DiagnosticDataElement
-
-
 class TestDiagnosticAuthTransmitCertificateEvaluation:
     """
     Test class for DiagnosticAuthTransmitCertificateEvaluation functionality.
@@ -1643,17 +1435,17 @@ class TestDiagnosticStartRoutine:
         """
         Pin the accessor annotations to the spec types (Rule 0003).
         """
-        getter_hints = typing.get_type_hints(DiagnosticStartRoutine.getRequest)
+        getter_hints = typing.get_type_hints(DiagnosticStartRoutine.getRequest, localns={"DiagnosticParameter": DiagnosticParameter})
         assert getter_hints.get("return") == typing.List[DiagnosticParameter]
 
-        adder_hints = typing.get_type_hints(DiagnosticStartRoutine.addRequest)
+        adder_hints = typing.get_type_hints(DiagnosticStartRoutine.addRequest, localns={"DiagnosticParameter": DiagnosticParameter})
         assert adder_hints.get("value") == typing.Optional[DiagnosticParameter]
         assert adder_hints.get("return") is DiagnosticStartRoutine
 
-        getter_hints = typing.get_type_hints(DiagnosticStartRoutine.getResponse)
+        getter_hints = typing.get_type_hints(DiagnosticStartRoutine.getResponse, localns={"DiagnosticParameter": DiagnosticParameter})
         assert getter_hints.get("return") == typing.List[DiagnosticParameter]
 
-        adder_hints = typing.get_type_hints(DiagnosticStartRoutine.addResponse)
+        adder_hints = typing.get_type_hints(DiagnosticStartRoutine.addResponse, localns={"DiagnosticParameter": DiagnosticParameter})
         assert adder_hints.get("value") == typing.Optional[DiagnosticParameter]
         assert adder_hints.get("return") is DiagnosticStartRoutine
 
@@ -1741,17 +1533,17 @@ class TestDiagnosticStopRoutine:
         """
         Pin the accessor annotations to the spec types (Rule 0003).
         """
-        getter_hints = typing.get_type_hints(DiagnosticStopRoutine.getRequest)
+        getter_hints = typing.get_type_hints(DiagnosticStopRoutine.getRequest, localns={"DiagnosticParameter": DiagnosticParameter})
         assert getter_hints.get("return") == typing.List[DiagnosticParameter]
 
-        adder_hints = typing.get_type_hints(DiagnosticStopRoutine.addRequest)
+        adder_hints = typing.get_type_hints(DiagnosticStopRoutine.addRequest, localns={"DiagnosticParameter": DiagnosticParameter})
         assert adder_hints.get("value") == typing.Optional[DiagnosticParameter]
         assert adder_hints.get("return") is DiagnosticStopRoutine
 
-        getter_hints = typing.get_type_hints(DiagnosticStopRoutine.getResponse)
+        getter_hints = typing.get_type_hints(DiagnosticStopRoutine.getResponse, localns={"DiagnosticParameter": DiagnosticParameter})
         assert getter_hints.get("return") == typing.List[DiagnosticParameter]
 
-        adder_hints = typing.get_type_hints(DiagnosticStopRoutine.addResponse)
+        adder_hints = typing.get_type_hints(DiagnosticStopRoutine.addResponse, localns={"DiagnosticParameter": DiagnosticParameter})
         assert adder_hints.get("value") == typing.Optional[DiagnosticParameter]
         assert adder_hints.get("return") is DiagnosticStopRoutine
 
@@ -1839,17 +1631,17 @@ class TestDiagnosticRequestRoutineResults:
         """
         Pin the accessor annotations to the spec types (Rule 0003).
         """
-        getter_hints = typing.get_type_hints(DiagnosticRequestRoutineResults.getRequest)
+        getter_hints = typing.get_type_hints(DiagnosticRequestRoutineResults.getRequest, localns={"DiagnosticParameter": DiagnosticParameter})
         assert getter_hints.get("return") == typing.List[DiagnosticParameter]
 
-        adder_hints = typing.get_type_hints(DiagnosticRequestRoutineResults.addRequest)
+        adder_hints = typing.get_type_hints(DiagnosticRequestRoutineResults.addRequest, localns={"DiagnosticParameter": DiagnosticParameter})
         assert adder_hints.get("value") == typing.Optional[DiagnosticParameter]
         assert adder_hints.get("return") is DiagnosticRequestRoutineResults
 
-        getter_hints = typing.get_type_hints(DiagnosticRequestRoutineResults.getResponse)
+        getter_hints = typing.get_type_hints(DiagnosticRequestRoutineResults.getResponse, localns={"DiagnosticParameter": DiagnosticParameter})
         assert getter_hints.get("return") == typing.List[DiagnosticParameter]
 
-        adder_hints = typing.get_type_hints(DiagnosticRequestRoutineResults.addResponse)
+        adder_hints = typing.get_type_hints(DiagnosticRequestRoutineResults.addResponse, localns={"DiagnosticParameter": DiagnosticParameter})
         assert adder_hints.get("value") == typing.Optional[DiagnosticParameter]
         assert adder_hints.get("return") is DiagnosticRequestRoutineResults
 

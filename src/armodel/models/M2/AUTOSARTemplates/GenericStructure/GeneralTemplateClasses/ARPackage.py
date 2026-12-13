@@ -28,6 +28,9 @@ if TYPE_CHECKING:
         SecurityEventStateFilter,
         SecurityEventThresholdFilter,
     )
+    from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution import DiagnosticContributionSet, DiagnosticProtocol
+    from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm import DiagnosticAuthRole
+    from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CustomServiceInstance import DiagnosticCustomServiceInstance
     from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
         DataExchangePointKind,
     )
@@ -47,12 +50,10 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     AbstractGlobalTimeDomainProps,
     CalibrationParameterValue,
     FMFeatureDecomposition,
-    DiagnosticCommonProps,
     DiagnosticControlEnableMaskBit,
     DiagnosticEventWindow,
     DiagnosticIumprGroupIdentifier,
     DiagnosticMemoryDestination,
-    DiagnosticParameter,
     DiagnosticSupportInfoByte,
     DiagnosticTestIdentifier,
     GlobalTimeCorrectionProps,
@@ -199,7 +200,6 @@ __all__ = [
     "DiagnosticStorageConditionPortMapping",
     "DiagnosticStorageConditionGroup",
     "DiagnosticStorageCondition",
-    "DiagnosticSessionControl",
     "DiagnosticServiceDataMapping",
     "DiagnosticServiceMappingDiagTarget",
     "DiagnosticServiceSwMapping",
@@ -227,7 +227,6 @@ __all__ = [
     "DiagnosticReadDataByIdentifier",
     "DiagnosticReadDTCInformation",
     "DiagnosticReadMemoryByAddress",
-    "DiagnosticProtocol",
     "DiagnosticProofOfOwnership",
     "DiagnosticPowertrainFreezeFrame",
     "DiagnosticParameterIdentifier",
@@ -277,18 +276,14 @@ __all__ = [
     "DiagnosticEcuReset",
     "DiagnosticEcuInstanceProps",
     "DiagnosticDynamicallyDefineDataIdentifier",
-    "DiagnosticDynamicDataIdentifier",
     "DiagnosticDemProvidedDataMapping",
     "DiagnosticDeAuthentication",
     "DiagnosticDataTransfer",
     "DiagnosticMemoryByAddress",
     "DiagnosticDataIdentifierSet",
-    "DiagnosticDataIdentifier",
     "DiagnosticDataByIdentifier",
-    "DiagnosticCustomServiceInstance",
     "DiagnosticConditionGroup",
     "DiagnosticControlDTCSetting",
-    "DiagnosticContributionSet",
     "DiagnosticCondition",
     "DiagnosticComControl",
     "DiagnosticClearDiagnosticInformation",
@@ -296,9 +291,7 @@ __all__ = [
     "DiagnosticAuthTransmitCertificateMapping",
     "DiagnosticAuthTransmitCertificate",
     "DiagnosticAuthentication",
-    "DiagnosticAuthRole",
     "DiagnosticAging",
-    "DiagnosticAbstractDataIdentifier",
     "DiagnosticAbstractAliasEvent",
     "DataExchangePoint",
     "CpSwClusterToDiagRoutineSubfunctionMapping",
@@ -496,7 +489,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticResponseOnEventActionEnum,
     DiagnosticTestResultUpdateEnum,
     DiagnosticTroubleCodeJ1939DtcKindEnum,
-    DiagnosticTypeOfDtcSupportedEnum,
     Identifier,
     NameToken,
     PositiveInteger,
@@ -505,6 +497,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     String,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import TimeValue  # noqa: E402
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dem.DiagnosticTroubleCode import DiagnosticTypeOfDtcSupportedEnum  # noqa: E402
 
 
 class ReferenceBase(ARObject):
@@ -3241,6 +3234,8 @@ class ARPackage(CollectableElement, VariationPointCapable):
         Returns:
             The newly created or existing DiagnosticAuthRole instance
         """
+        from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm import DiagnosticAuthRole
+
         if not self.IsReferrableElementExists(short_name, DiagnosticAuthRole):
             auth_role = DiagnosticAuthRole(self, short_name)
             self.addReferrableElement(auth_role)
@@ -3415,6 +3410,8 @@ class ARPackage(CollectableElement, VariationPointCapable):
         Returns:
             The newly created or existing DiagnosticContributionSet instance
         """
+        from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution import DiagnosticContributionSet
+
         if not self.IsReferrableElementExists(short_name, DiagnosticContributionSet):
             contribution_set = DiagnosticContributionSet(self, short_name)
             self.addReferrableElement(contribution_set)
@@ -3453,6 +3450,8 @@ class ARPackage(CollectableElement, VariationPointCapable):
         Returns:
             The newly created or existing DiagnosticCustomServiceInstance instance
         """
+        from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CustomServiceInstance import DiagnosticCustomServiceInstance
+
         if not self.IsReferrableElementExists(short_name, DiagnosticCustomServiceInstance):
             custom_service_instance = DiagnosticCustomServiceInstance(self, short_name)
             self.addReferrableElement(custom_service_instance)
@@ -3472,6 +3471,8 @@ class ARPackage(CollectableElement, VariationPointCapable):
         Returns:
             The newly created or existing DiagnosticProtocol instance
         """
+        from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution import DiagnosticProtocol
+
         if not self.IsReferrableElementExists(short_name, DiagnosticProtocol):
             protocol = DiagnosticProtocol(self, short_name)
             self.addReferrableElement(protocol)
@@ -5404,10 +5405,18 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.SwcBswMapping import Swc
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingExtensions import BswCompositionTiming, BswModuleTiming, EcuTiming, SwcTiming, SystemTiming, VfbTiming  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingCpSoftwareCluster import TDCpSoftwareClusterMappingSet  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticAuthenticationClass  # noqa: E402
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticCustomServiceClass, DiagnosticServiceInstance, DiagnosticSessionControlClass  # noqa: E402
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticServiceInstance, DiagnosticSessionControlClass  # noqa: E402
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.SessionControl import DiagnosticSessionControl  # noqa: E402
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CommonService import DiagnosticCustomServiceClass  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticEcuResetClass  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticSecurityAccessClass  # noqa: E402
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticCommonElement  # noqa: E402
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import (  # noqa: E402
+    DiagnosticAbstractDataIdentifier,  # noqa: F401
+    DiagnosticCommonElement,
+    DiagnosticDataIdentifier,
+    DiagnosticDynamicDataIdentifier,
+    DiagnosticParameter,  # noqa: F401
+)
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution import DiagnosticServiceTable  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import (  # noqa: E402
     EcucModuleConfigurationValues,
@@ -6048,45 +6057,6 @@ class DiagnosticAbstractAliasEvent(ARElement, ABC):
         super().__init__(parent, short_name)
 
 
-class DiagnosticAbstractDataIdentifier(ARElement, ABC):
-    """
-    This meta-class represents an abstract base class for the modeling of a diagnostic data identifier (DID).
-
-    [constr_1793] Existence of attribute DiagnosticAbstractDataIdentifier.id: For each DiagnosticAbstractDataIdentifier, attribute id shall exist at the time when the DEXT is complete.
-    """
-
-    # DiagnosticAbstractDataIdentifier method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.4, p.34
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getId     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setId     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-
-    def __init__(self, parent: ARObject, short_name: str):
-        if type(self) is DiagnosticAbstractDataIdentifier:
-            raise TypeError("DiagnosticAbstractDataIdentifier is an abstract class.")
-
-        super().__init__(parent, short_name)
-
-        # This is the numerical identifier used to identify the DiagnosticAbstractDataIdentifier in the scope of diagnostic workflow Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
-        self.id: Optional[PositiveInteger] = None
-
-    def getId(self) -> Optional[PositiveInteger]:
-        """
-        This is the numerical identifier used to identify the DiagnosticAbstractDataIdentifier in the scope of diagnostic workflow
-        """
-        return self.id
-
-    def setId(self, value: Optional[PositiveInteger]) -> DiagnosticAbstractDataIdentifier:
-        """
-        This is the numerical identifier used to identify the DiagnosticAbstractDataIdentifier in the scope of diagnostic workflow
-        A None value is a no-op and does not overwrite an existing id.
-        """
-        if value is not None:
-            self.id = value
-        return self
-
-
 class DiagnosticAging(ARElement):
     """
     Defines the aging algorithm. Tags: atp.recommendedPackage=DiagnosticAgings
@@ -6143,60 +6113,6 @@ class DiagnosticAging(ARElement):
         """
         if value is not None:
             self.threshold = value
-        return self
-
-
-class DiagnosticAuthRole(ARElement):
-    """This meta-class represents the ability to specify an authentication role that can be used to deliver fine-grained access rights."""
-
-    # DiagnosticAuthRole method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.34, p.77
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getBitPosition   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setBitPosition   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getIsDefault     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setIsDefault     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-
-    def __init__(self, parent: ARObject, short_name: str):
-        super().__init__(parent, short_name)
-
-        # This attribute allows for the specification of the position of the enclosing role in a bitfield of roles.
-        self.bitPosition: Optional[PositiveInteger] = None
-
-        # This attribute indicates whether the enclosing role is considered a default role.
-        self.isDefault: Optional[Boolean] = None
-
-    def getBitPosition(self) -> Optional[PositiveInteger]:
-        """
-        This attribute allows for the specification of the position of the enclosing role in a bitfield of roles.
-        """
-        return self.bitPosition
-
-    def setBitPosition(self, value: Optional[PositiveInteger]):
-        """
-        This attribute allows for the specification of the position of the enclosing role in a bitfield of roles.
-
-        A None value is a no-op and does not overwrite an existing bitPosition.
-        """
-        if value is not None:
-            self.bitPosition = value
-        return self
-
-    def getIsDefault(self) -> Optional[Boolean]:
-        """
-        This attribute indicates whether the enclosing role is considered a default role.
-        """
-        return self.isDefault
-
-    def setIsDefault(self, value: Optional[Boolean]):
-        """
-        This attribute indicates whether the enclosing role is considered a default role.
-
-        A None value is a no-op and does not overwrite an existing isDefault.
-        """
-        if value is not None:
-            self.isDefault = value
         return self
 
 
@@ -6509,115 +6425,6 @@ class DiagnosticControlDTCSetting(ARElement):
         return self
 
 
-class DiagnosticContributionSet(ARElement):
-    """
-    This meta-class represents a root node of a diagnostic extract. It bundles a given set of diagnostic model elements. The granularity of the DiagonsticContributionSet is arbitrary in order to support the aspect of decentralized configuration, i.e. different contributors can come up with an own DiagnosticContribution Set.
-    """
-
-    # DiagnosticContributionSet method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.14, p.57
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getCommonProperties  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setCommonProperties  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] addElementRef        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getReferrableElementRefs       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addServiceTableRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getServiceTableRefs  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-
-    def __init__(self, parent: ARObject, short_name: str):
-        super().__init__(parent, short_name)
-
-        # This attribute represents a collection of diagnostic properties that are shared among the entire DiagnosticContributionSet.
-        self.commonProperties: Optional[DiagnosticCommonProps] = None
-
-        # This represents a DiagnosticCommonElement considered in the context of the DiagnosticContributionSet
-        self.elementRefs: List[RefType] = []
-
-        # This represents the collection of DiagnosticServiceTables to be considered in the scope of this DiagnosticContributionSet.
-        self.serviceTableRefs: List[RefType] = []
-
-    def getCommonProperties(self) -> Optional[DiagnosticCommonProps]:
-        """
-        This attribute represents a collection of diagnostic properties that are shared among the entire DiagnosticContributionSet.
-        """
-        return self.commonProperties
-
-    def setCommonProperties(self, value: Optional[DiagnosticCommonProps]) -> DiagnosticContributionSet:
-        """
-        This attribute represents a collection of diagnostic properties that are shared among the entire DiagnosticContributionSet.
-        A None value is a no-op and does not overwrite an existing commonProperties.
-        """
-        if value is not None:
-            self.commonProperties = value
-        return self
-
-    def addElementRef(self, value: Optional[RefType]) -> DiagnosticContributionSet:
-        """
-        This represents a DiagnosticCommonElement considered in the context of the DiagnosticContributionSet
-        A None value is a no-op and does not append an elementRef.
-        """
-        if value is not None:
-            self.elementRefs.append(value)
-        return self
-
-    def getElementRefs(self) -> List[RefType]:
-        """
-        This represents a DiagnosticCommonElement considered in the context of the DiagnosticContributionSet
-        """
-        return self.elementRefs
-
-    def addServiceTableRef(self, value: Optional[RefType]) -> DiagnosticContributionSet:
-        """
-        This represents the collection of DiagnosticServiceTables to be considered in the scope of this DiagnosticContributionSet.
-        A None value is a no-op and does not append a serviceTableRef.
-        """
-        if value is not None:
-            self.serviceTableRefs.append(value)
-        return self
-
-    def getServiceTableRefs(self) -> List[RefType]:
-        """
-        This represents the collection of DiagnosticServiceTables to be considered in the scope of this DiagnosticContributionSet.
-        """
-        return self.serviceTableRefs
-
-
-class DiagnosticCustomServiceInstance(DiagnosticServiceInstance):
-    """
-    This meta-class has the ability to define an instance of a custom diagnostic service.
-    """
-
-    # DiagnosticCustomServiceInstance method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.27, p.70
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] setCustomServiceClassRef  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getCustomServiceClassRef  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-
-    def __init__(self, parent: ARObject, short_name: str):
-        super().__init__(parent, short_name)
-
-        # Reference to the corresponding DiagnosticCustomServiceClass.
-        self.customServiceClassRef: Optional[RefType] = None
-
-    def getCustomServiceClassRef(self) -> Optional[RefType]:
-        """
-        Reference to the corresponding DiagnosticCustomServiceClass.
-        """
-        return self.customServiceClassRef
-
-    def setCustomServiceClassRef(self, value: Optional[RefType]):
-        """
-        Reference to the corresponding DiagnosticCustomServiceClass.
-
-        A None value is a no-op and does not overwrite an existing customServiceClassRef.
-        """
-        if value is not None:
-            self.customServiceClassRef = value
-        return self
-
-
 class DiagnosticRequestCurrentPowertrainData(DiagnosticServiceInstance):
     """This meta-class represents the ability to model an instance of the OBD mode 0x01 service. Tags: atp.recommendedPackage=DiagnosticRequestCurrentPowertrainDatas"""
 
@@ -6774,100 +6581,6 @@ class DiagnosticDataByIdentifier(ARElement, ABC):
         return self
 
 
-class DiagnosticDataIdentifier(DiagnosticAbstractDataIdentifier):
-    """
-    This meta-class represents the ability to model a diagnostic data identifier (DID) that is fully specified regarding the payload at configuration-time.
-    """
-
-    # DiagnosticDataIdentifier method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.2, p.34
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addDataElement      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDataElements     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getDidSize          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDidSize          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getRepresentsVin    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setRepresentsVin    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSupportInfoByte  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSupportInfoByte  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-
-    def __init__(self, parent: ARObject, short_name: str):
-        super().__init__(parent, short_name)
-
-        # This is the dataElement associated with the Diagnostic DataIdentifier. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=dataElement.bitOffset, data Element.ident.shortName, dataElement.variation Point.shortLabel vh.latestBindingTime=postBuild
-        self.dataElements: List[DiagnosticParameter] = []
-
-        # This attribute indicates the size in bytes of the Diagnostic DataIdentifier.
-        self.didSize: Optional[PositiveInteger] = None
-
-        # This attributes indicates whether the specific Diagnostic DataIdentifier represents the vehicle identification.
-        self.representsVin: Optional[Boolean] = None
-
-        # This attribute represents the supported information associated with the DiagnosticDataIdentifier.
-        self.supportInfoByte: Optional[DiagnosticSupportInfoByte] = None
-
-    def addDataElement(self, value: Optional[DiagnosticParameter]) -> DiagnosticDataIdentifier:
-        """
-        This is the dataElement associated with the Diagnostic DataIdentifier.
-        A None value is a no-op and does not append a dataElement.
-        """
-        if value is not None:
-            self.dataElements.append(value)
-        return self
-
-    def getDataElements(self) -> List[DiagnosticParameter]:
-        """
-        This is the dataElement associated with the Diagnostic DataIdentifier.
-        """
-        return self.dataElements
-
-    def getDidSize(self) -> Optional[PositiveInteger]:
-        """
-        This attribute indicates the size in bytes of the Diagnostic DataIdentifier.
-        """
-        return self.didSize
-
-    def setDidSize(self, value: Optional[PositiveInteger]) -> DiagnosticDataIdentifier:
-        """
-        This attribute indicates the size in bytes of the Diagnostic DataIdentifier.
-        A None value is a no-op and does not overwrite an existing didSize.
-        """
-        if value is not None:
-            self.didSize = value
-        return self
-
-    def getRepresentsVin(self) -> Optional[Boolean]:
-        """
-        This attributes indicates whether the specific Diagnostic DataIdentifier represents the vehicle identification.
-        """
-        return self.representsVin
-
-    def setRepresentsVin(self, value: Optional[Boolean]) -> DiagnosticDataIdentifier:
-        """
-        This attributes indicates whether the specific Diagnostic DataIdentifier represents the vehicle identification.
-        A None value is a no-op and does not overwrite an existing representsVin.
-        """
-        if value is not None:
-            self.representsVin = value
-        return self
-
-    def getSupportInfoByte(self) -> Optional[DiagnosticSupportInfoByte]:
-        """
-        This attribute represents the supported information associated with the DiagnosticDataIdentifier.
-        """
-        return self.supportInfoByte
-
-    def setSupportInfoByte(self, value: Optional[DiagnosticSupportInfoByte]) -> DiagnosticDataIdentifier:
-        """
-        This attribute represents the supported information associated with the DiagnosticDataIdentifier.
-        A None value is a no-op and does not overwrite an existing supportInfoByte.
-        """
-        if value is not None:
-            self.supportInfoByte = value
-        return self
-
-
 class DiagnosticDataIdentifierSet(DiagnosticCommonElement):
     """
     This represents the ability to define a list of DiagnosticDataIdentifiers that can be reused in different contexts. Tags: atp.recommendedPackage=DiagnosticDataIdentifierSets
@@ -7013,21 +6726,6 @@ class DiagnosticDemProvidedDataMapping(DiagnosticMapping):
         if value is not None:
             self.dataProvider = value
         return self
-
-
-class DiagnosticDynamicDataIdentifier(DiagnosticAbstractDataIdentifier):
-    """
-    This meta-class represents the ability to define a diagnostic data identifier (DID) at run-time.
-    """
-
-    # DiagnosticDynamicDataIdentifier method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.3, p.34
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # (no own attributes; base id coverage via readDiagnosticAbstractDataIdentifier/writeDiagnosticAbstractDataIdentifier, own coverage via the DIAGNOSTIC-DYNAMIC-DATA-IDENTIFIER dispatch)
-
-    def __init__(self, parent: ARObject, short_name: str):
-        super().__init__(parent, short_name)
 
 
 class DiagnosticDynamicallyDefineDataIdentifier(ARElement):
@@ -9843,123 +9541,6 @@ class DiagnosticProofOfOwnership(DiagnosticAuthentication):
         super().__init__(parent, short_name)
 
 
-class DiagnosticProtocol(ARElement):
-    """
-    This meta-class represents the ability to define a diagnostic protocol.
-
-    [constr_1794] Existence of attribute DiagnosticProtocol.priority: For each DiagnosticProtocol, attribute priority shall exist at the time when the DEXT is complete.
-    [constr_1795] Existence of attribute DiagnosticProtocol.protocolKind: For each DiagnosticProtocol, attribute protocolKind shall exist at the time when the DEXT is complete.
-    """
-
-    # DiagnosticProtocol method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.15, p.58
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addDiagnosticConnectionRef      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDiagnosticConnectionRefs     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getPriority                     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setPriority                     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getProtocolKind                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setProtocolKind                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSendRespPendOnTransToBoot    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSendRespPendOnTransToBoot    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getServiceTableRef              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setServiceTableRef              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-
-    def __init__(self, parent: ARObject, short_name: str):
-        super().__init__(parent, short_name)
-
-        # This represents the collection of applicable Diagnostic Connections for this DiagnosticProtocol.
-        self.diagnosticConnectionRefs: List[RefType] = []
-
-        # This represents the priority of the diagnostic protocol in comparison to other diagnostic protocols. Lower numeric values represent higher protocol priority: • 0 - Highest protocol priority • 255 - Lowest protocol priority
-        self.priority: Optional[PositiveInteger] = None
-
-        # This identifies the applicable protocol.
-        self.protocolKind: Optional[NameToken] = None
-
-        # The purpose of this attribute is to define whether or not the ECU should send a NRC 0x78 (response pending) before transitioning to the bootloader (in this case the attribute shall be set to "true") or if the transition shall be initiated without sending NRC 0x78 (in this case the attribute shall be set to "false").
-        self.sendRespPendOnTransToBoot: Optional[Boolean] = None
-
-        # This represents the service table applicable for the given diagnostic protocol.
-        self.serviceTableRef: Optional[RefType] = None
-
-    def addDiagnosticConnectionRef(self, value: Optional[RefType]) -> DiagnosticProtocol:
-        """
-        This represents the collection of applicable Diagnostic Connections for this DiagnosticProtocol.
-        A None value is a no-op and does not append a diagnosticConnectionRef.
-        """
-        if value is not None:
-            self.diagnosticConnectionRefs.append(value)
-        return self
-
-    def getDiagnosticConnectionRefs(self) -> List[RefType]:
-        """
-        This represents the collection of applicable Diagnostic Connections for this DiagnosticProtocol.
-        """
-        return self.diagnosticConnectionRefs
-
-    def getPriority(self) -> Optional[PositiveInteger]:
-        """
-        This represents the priority of the diagnostic protocol in comparison to other diagnostic protocols. Lower numeric values represent higher protocol priority: • 0 - Highest protocol priority • 255 - Lowest protocol priority
-        """
-        return self.priority
-
-    def setPriority(self, value: Optional[PositiveInteger]) -> DiagnosticProtocol:
-        """
-        This represents the priority of the diagnostic protocol in comparison to other diagnostic protocols. Lower numeric values represent higher protocol priority: • 0 - Highest protocol priority • 255 - Lowest protocol priority
-        A None value is a no-op and does not overwrite an existing priority.
-        """
-        if value is not None:
-            self.priority = value
-        return self
-
-    def getProtocolKind(self) -> Optional[NameToken]:
-        """
-        This identifies the applicable protocol.
-        """
-        return self.protocolKind
-
-    def setProtocolKind(self, value: Optional[NameToken]) -> DiagnosticProtocol:
-        """
-        This identifies the applicable protocol.
-        A None value is a no-op and does not overwrite an existing protocolKind.
-        """
-        if value is not None:
-            self.protocolKind = value
-        return self
-
-    def getSendRespPendOnTransToBoot(self) -> Optional[Boolean]:
-        """
-        The purpose of this attribute is to define whether or not the ECU should send a NRC 0x78 (response pending) before transitioning to the bootloader (in this case the attribute shall be set to "true") or if the transition shall be initiated without sending NRC 0x78 (in this case the attribute shall be set to "false").
-        """
-        return self.sendRespPendOnTransToBoot
-
-    def setSendRespPendOnTransToBoot(self, value: Optional[Boolean]) -> DiagnosticProtocol:
-        """
-        The purpose of this attribute is to define whether or not the ECU should send a NRC 0x78 (response pending) before transitioning to the bootloader (in this case the attribute shall be set to "true") or if the transition shall be initiated without sending NRC 0x78 (in this case the attribute shall be set to "false").
-        A None value is a no-op and does not overwrite an existing sendRespPendOnTransToBoot.
-        """
-        if value is not None:
-            self.sendRespPendOnTransToBoot = value
-        return self
-
-    def getServiceTableRef(self) -> Optional[RefType]:
-        """
-        This represents the service table applicable for the given diagnostic protocol.
-        """
-        return self.serviceTableRef
-
-    def setServiceTableRef(self, value: Optional[RefType]) -> DiagnosticProtocol:
-        """
-        This represents the service table applicable for the given diagnostic protocol.
-        A None value is a no-op and does not overwrite an existing serviceTableRef.
-        """
-        if value is not None:
-            self.serviceTableRef = value
-        return self
-
-
 class DiagnosticReadDTCInformation(ARElement):
     """This represents an instance of the "Read DTC Information" diagnostic service."""
 
@@ -11162,60 +10743,6 @@ class DiagnosticServiceSwMapping(DiagnosticSwMapping):
         """
         if value is not None:
             self.serviceInstanceRef = value
-        return self
-
-
-class DiagnosticSessionControl(ARElement):
-    """This represents an instance of the "Session Control" diagnostic service."""
-
-    # DiagnosticSessionControl method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.47, p.93
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getDiagnosticSessionRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDiagnosticSessionRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSessionControlClassRef [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSessionControlClassRef [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-
-    def __init__(self, parent: ARObject, short_name: str):
-        super().__init__(parent, short_name)
-
-        # This represents the applicable DiagnosticSessions
-        self.diagnosticSessionRef: Optional[RefType] = None
-
-        # This reference substantiates that abstract reference in the role serviceClass for this specific concrete class. Thereby, the reference represents the ability to access shared attributes among all DiagnosticSessionControl in the given context.
-        self.sessionControlClassRef: Optional[RefType] = None
-
-    def getDiagnosticSessionRef(self) -> Optional[RefType]:
-        """
-        This represents the applicable DiagnosticSessions
-        """
-        return self.diagnosticSessionRef
-
-    def setDiagnosticSessionRef(self, value: Optional[RefType]):
-        """
-        This represents the applicable DiagnosticSessions
-
-        A None value is a no-op and does not overwrite an existing diagnosticSessionRef.
-        """
-        if value is not None:
-            self.diagnosticSessionRef = value
-        return self
-
-    def getSessionControlClassRef(self) -> Optional[RefType]:
-        """
-        This reference substantiates that abstract reference in the role serviceClass for this specific concrete class. Thereby, the reference represents the ability to access shared attributes among all DiagnosticSessionControl in the given context.
-        """
-        return self.sessionControlClassRef
-
-    def setSessionControlClassRef(self, value: Optional[RefType]):
-        """
-        This reference substantiates that abstract reference in the role serviceClass for this specific concrete class. Thereby, the reference represents the ability to access shared attributes among all DiagnosticSessionControl in the given context.
-
-        A None value is a no-op and does not overwrite an existing sessionControlClassRef.
-        """
-        if value is not None:
-            self.sessionControlClassRef = value
         return self
 
 

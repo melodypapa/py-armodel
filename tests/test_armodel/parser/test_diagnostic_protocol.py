@@ -1,7 +1,7 @@
 """
 Tests for reading the DIAGNOSTIC-PROTOCOL element — DiagnosticProtocol, Table 4.15 (p.58, R23-11).
 
-DiagnosticProtocol (Base = ARElement) carries the DIAGNOSTIC-CONNECTIONS wrapper
+DiagnosticProtocol (Base = DiagnosticCommonElement) carries the DIAGNOSTIC-CONNECTIONS wrapper
 list (DIAGNOSTIC-CONNECTION-REF-CONDITIONAL items), PRIORITY
 (POSITIVE-INTEGER-VALUE-VARIATION-POINT), PROTOCOL-KIND (NMTOKEN-STRING),
 SEND-RESP-PEND-ON-TRANS-TO-BOOT (BOOLEAN-VALUE-VARIATION-POINT) and the
@@ -20,7 +20,7 @@ class TestReadDiagnosticProtocol:
     """Tests for readDiagnosticProtocol — own element field values (Table 4.15)."""
 
     def _read(self, parser, inner):
-        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticProtocol
+        from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution import DiagnosticProtocol
 
         protocol = DiagnosticProtocol(parent=MagicMock(), short_name="Dp")
         element = _snip(inner, root_tag="DIAGNOSTIC-PROTOCOL")

@@ -20,7 +20,7 @@ class TestReadDiagnosticContributionSet:
     """Tests for readDiagnosticContributionSet — own element field values (Table 4.14)."""
 
     def _read(self, parser, inner):
-        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticContributionSet
+        from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution import DiagnosticContributionSet
 
         contribution_set = DiagnosticContributionSet(parent=MagicMock(), short_name="Dcs")
         element = _snip(inner, root_tag="DIAGNOSTIC-CONTRIBUTION-SET")

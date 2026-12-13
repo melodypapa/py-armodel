@@ -16,7 +16,6 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import (
     DiagnosticClearResetEmissionRelatedInfoClass,
     DiagnosticComControlClass,
     DiagnosticControlDTCSettingClass,
-    DiagnosticCustomServiceClass,
     DiagnosticDataTransferClass,
     DiagnosticDynamicallyDefineDataIdentifierClass,
     DiagnosticEcuResetClass,
@@ -193,55 +192,6 @@ class Test_DiagnosticServiceClass:
         assert not hasattr(service_class, "getServiceClasses")
         assert not hasattr(service_class, "addServiceClass")
         assert isinstance(service_class, ARObject)
-
-
-class Test_DiagnosticCustomServiceClass:
-    """Test cases for DiagnosticCustomServiceClass class (Table 4.28, p.71)."""
-
-    def test_is_concrete(self):
-        service_class = DiagnosticCustomServiceClass(_pkg(), "MyDcsc")
-        assert service_class.getShortName() == "MyDcsc"
-
-    def test_is_diagnostic_service_class_subclass(self):
-        assert issubclass(DiagnosticCustomServiceClass, DiagnosticServiceClass)
-        assert issubclass(DiagnosticCustomServiceClass, DiagnosticCommonElement)
-        assert issubclass(DiagnosticCustomServiceClass, ARObject)
-        assert issubclass(DiagnosticCustomServiceClass, Identifiable)
-
-    def test_class_docstring_is_spec_note_verbatim(self):
-        assert inspect.cleandoc(DiagnosticCustomServiceClass.__doc__) == DCSC_CLASS_DOCSTRING
-
-    def test_init_has_no_docstring(self):
-        assert DiagnosticCustomServiceClass.__init__.__doc__ is None
-
-    def test_defaults(self):
-        service_class = DiagnosticCustomServiceClass(_pkg(), "MyDcsc")
-        assert service_class.getCustomServiceId() is None
-
-    def test_get_set_custom_service_id(self):
-        service_class = DiagnosticCustomServiceClass(_pkg(), "MyDcsc")
-        value = PositiveInteger()
-        value.setValue("5")
-        assert service_class.setCustomServiceId(value) is service_class
-        assert service_class.getCustomServiceId() is value
-        assert service_class.getCustomServiceId().getValue() == 5
-        service_class.setCustomServiceId(None)
-        assert service_class.getCustomServiceId() is value
-
-    def test_accessor_docstrings_are_spec_notes_verbatim(self):
-        assert inspect.cleandoc(DiagnosticCustomServiceClass.getCustomServiceId.__doc__) == CUSTOM_SERVICE_ID_NOTE
-        assert inspect.cleandoc(DiagnosticCustomServiceClass.setCustomServiceId.__doc__) == (CUSTOM_SERVICE_ID_NOTE + "\n\nA None value is a no-op and does not overwrite an existing customServiceId.")
-
-    def test_create_diagnostic_custom_service_class(self):
-        package = _pkg()
-        service_class = package.createDiagnosticCustomServiceClass("Svc1")
-        assert service_class is not None
-        assert isinstance(service_class, DiagnosticCustomServiceClass)
-        assert service_class.getShortName() == "Svc1"
-        assert package.getReferrableElement("Svc1", DiagnosticCustomServiceClass) is service_class
-
-        duplicate = package.createDiagnosticCustomServiceClass("Svc1")
-        assert duplicate is service_class
 
 
 class Test_DiagnosticSessionControlClass:

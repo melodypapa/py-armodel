@@ -191,10 +191,16 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingCondition i
 
 # Additional DiagnosticExtract imports
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract import *  # noqa: F403
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticCommonProps import *  # noqa: F403
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dem.DiagnosticTroubleCode import *  # noqa: F403
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import *  # noqa: F403
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm import *  # noqa: F403
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CustomServiceInstance import *  # noqa: F403
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CommonService import *  # noqa: F403
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.SessionControl import DiagnosticSessionControl  # noqa: F401
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticMapping.ServiceMapping import *  # noqa: F403
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import *  # noqa: F403
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import *  # noqa: F403
 
 # ECUCParameterDefTemplate
 from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import *  # noqa: F403

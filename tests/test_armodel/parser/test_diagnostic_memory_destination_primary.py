@@ -17,7 +17,7 @@ Round-trip counterpart: tests/test_armodel/writer/test_writer_diagnostic_memory_
 """
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DiagnosticTypeOfDtcSupportedEnum
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dem.DiagnosticTroubleCode import DiagnosticTypeOfDtcSupportedEnum
 from tests.test_armodel.parser._helpers import _snip
 
 

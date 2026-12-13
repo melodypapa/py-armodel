@@ -9,16 +9,15 @@ import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticIndicatorTypeEnum
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticCommonElement
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticCommonElement, DiagnosticParameter
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticServiceInstance
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dem.DiagnosticTroubleCode import DiagnosticTypeOfDtcSupportedEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import (
     CalibrationParameterValue,
-    DiagnosticCommonProps,
     DiagnosticControlEnableMaskBit,
     DiagnosticEventWindow,
     DiagnosticIumprGroupIdentifier,
     DiagnosticMemoryDestination,
-    DiagnosticParameter,
     DiagnosticSupportInfoByte,
     DiagnosticTestIdentifier,
     PhysicalDimensionMapping,
@@ -32,11 +31,9 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     CpSwClusterToDiagEventMapping,
     CpSwClusterToDiagRoutineSubfunctionMapping,
     DiagnosticAbstractAliasEvent,
-    DiagnosticAbstractDataIdentifier,
     DiagnosticAging,
     DiagnosticAuthentication,
     DiagnosticAuthenticationConfiguration,
-    DiagnosticAuthRole,
     DiagnosticAuthTransmitCertificate,
     DiagnosticAuthTransmitCertificateMapping,
     DiagnosticClearDiagnosticInformation,
@@ -44,17 +41,13 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticComControl,
     DiagnosticCondition,
     DiagnosticConditionGroup,
-    DiagnosticContributionSet,
     DiagnosticControlDTCSetting,
-    DiagnosticCustomServiceInstance,
     DiagnosticDataByIdentifier,
-    DiagnosticDataIdentifier,
     DiagnosticDataIdentifierSet,
     DiagnosticDataTransfer,
     DiagnosticDeAuthentication,
     DiagnosticDemProvidedDataMapping,
     DiagnosticDynamicallyDefineDataIdentifier,
-    DiagnosticDynamicDataIdentifier,
     DiagnosticEcuInstanceProps,
     DiagnosticEcuReset,
     DiagnosticEnableCondition,
@@ -105,7 +98,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticParameterIdentifier,
     DiagnosticPowertrainFreezeFrame,
     DiagnosticProofOfOwnership,
-    DiagnosticProtocol,
     DiagnosticReadDataByIdentifier,
     DiagnosticReadDataByPeriodicID,
     DiagnosticReadDTCInformation,
@@ -129,7 +121,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticServiceDataMapping,
     DiagnosticServiceMappingDiagTarget,
     DiagnosticServiceSwMapping,
-    DiagnosticSessionControl,
     DiagnosticStorageCondition,
     DiagnosticStorageConditionGroup,
     DiagnosticStorageConditionPortMapping,
@@ -173,7 +164,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticResponseOnEventActionEnum,
     DiagnosticTestResultUpdateEnum,
     DiagnosticTroubleCodeJ1939DtcKindEnum,
-    DiagnosticTypeOfDtcSupportedEnum,
     Identifier,
     NameToken,
     PositiveInteger,
@@ -1650,185 +1640,6 @@ class TestDiagnosticMapping:
         assert obj.getRequesterSoftwareClusterRef() is ref  # None is a no-op
 
 
-class TestDiagnosticAbstractDataIdentifier:
-    """
-    Test class for DiagnosticAbstractDataIdentifier functionality.
-
-    Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.4, p.34
-    (abstract base; exercised through the concrete subclass DiagnosticDataIdentifier)
-    """
-
-    def _create_did(self) -> DiagnosticDataIdentifier:
-        parent = AUTOSAR.getInstance()
-        ar_root = parent.createARPackage("AUTOSAR")
-        return DiagnosticDataIdentifier(ar_root, "TestDid")
-
-    def test_initialization(self):
-        """
-        Test that DiagnosticAbstractDataIdentifier is initialized with the spec defaults.
-        """
-        obj = self._create_did()
-
-        assert obj.getShortName() == "TestDid"
-        assert isinstance(obj, DiagnosticAbstractDataIdentifier)
-        assert isinstance(obj, ARElement)
-        assert obj.getId() is None
-
-    def test_abstract_instantiation_raises(self):
-        """
-        Test that the abstract DiagnosticAbstractDataIdentifier cannot be instantiated directly.
-        """
-        with pytest.raises(TypeError):
-            DiagnosticAbstractDataIdentifier(AUTOSAR.getInstance(), "DirectInstance")
-
-    def test_get_set_id(self):
-        """
-        Test getId and setId round-trip and None no-op.
-        """
-        obj = self._create_did()
-
-        id_value = PositiveInteger()
-        id_value.setValue("4")
-        result = obj.setId(id_value)
-        assert result is obj  # method chaining
-        assert obj.getId() is id_value
-        assert obj.getId().getValue() == 4
-
-        result = obj.setId(None)
-        assert result is obj  # method chaining with None
-        assert obj.getId() is id_value  # None is a no-op
-
-
-class TestDiagnosticDataIdentifier:
-    """
-    Test class for DiagnosticDataIdentifier functionality.
-
-    Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.2, p.34
-    """
-
-    def _create_did(self) -> DiagnosticDataIdentifier:
-        parent = AUTOSAR.getInstance()
-        ar_root = parent.createARPackage("AUTOSAR")
-        return DiagnosticDataIdentifier(ar_root, "TestDid")
-
-    def test_initialization(self):
-        """
-        Test that DiagnosticDataIdentifier is initialized with the spec defaults.
-        """
-        obj = self._create_did()
-
-        assert obj.getShortName() == "TestDid"
-        assert isinstance(obj, DiagnosticAbstractDataIdentifier)
-        assert obj.getId() is None
-        assert obj.getDataElements() == []
-        assert obj.getDidSize() is None
-        assert obj.getRepresentsVin() is None
-        assert obj.getSupportInfoByte() is None
-
-    def test_add_data_element(self):
-        """
-        Test addDataElement appends, returns self and ignores None.
-        """
-        obj = self._create_did()
-
-        data_element = DiagnosticParameter()
-        result = obj.addDataElement(data_element)
-        assert result is obj  # method chaining
-        assert obj.getDataElements() == [data_element]
-
-        result = obj.addDataElement(None)
-        assert result is obj  # method chaining with None
-        assert obj.getDataElements() == [data_element]  # None is a no-op
-
-    def test_get_set_did_size(self):
-        """
-        Test getDidSize and setDidSize round-trip and None no-op.
-        """
-        obj = self._create_did()
-
-        did_size = PositiveInteger()
-        did_size.setValue("8")
-        result = obj.setDidSize(did_size)
-        assert result is obj  # method chaining
-        assert obj.getDidSize() is did_size
-        assert obj.getDidSize().getValue() == 8
-
-        result = obj.setDidSize(None)
-        assert result is obj  # method chaining with None
-        assert obj.getDidSize() is did_size  # None is a no-op
-
-    def test_get_set_represents_vin(self):
-        """
-        Test getRepresentsVin and setRepresentsVin round-trip and None no-op.
-        """
-        obj = self._create_did()
-
-        represents_vin = Boolean()
-        represents_vin.setValue(True)
-        result = obj.setRepresentsVin(represents_vin)
-        assert result is obj  # method chaining
-        assert obj.getRepresentsVin() is represents_vin
-
-        result = obj.setRepresentsVin(None)
-        assert result is obj  # method chaining with None
-        assert obj.getRepresentsVin() is represents_vin  # None is a no-op
-
-    def test_get_set_support_info_byte(self):
-        """
-        Test getSupportInfoByte and setSupportInfoByte round-trip and None no-op.
-        """
-        obj = self._create_did()
-
-        support_info_byte = DiagnosticSupportInfoByte()
-        result = obj.setSupportInfoByte(support_info_byte)
-        assert result is obj  # method chaining
-        assert obj.getSupportInfoByte() is support_info_byte
-
-        result = obj.setSupportInfoByte(None)
-        assert result is obj  # method chaining with None
-        assert obj.getSupportInfoByte() is support_info_byte  # None is a no-op
-
-
-class TestDiagnosticDynamicDataIdentifier:
-    """
-    Test class for DiagnosticDynamicDataIdentifier functionality.
-
-    Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.3, p.34
-    (no own attributes; base members exercised through the inherited accessors)
-    """
-
-    def _create_did(self) -> DiagnosticDynamicDataIdentifier:
-        parent = AUTOSAR.getInstance()
-        ar_root = parent.createARPackage("AUTOSAR")
-        return DiagnosticDynamicDataIdentifier(ar_root, "TestDynamicDid")
-
-    def test_initialization(self):
-        """
-        Test that DiagnosticDynamicDataIdentifier is initialized with the spec defaults.
-        """
-        obj = self._create_did()
-
-        assert obj.getShortName() == "TestDynamicDid"
-        assert isinstance(obj, DiagnosticAbstractDataIdentifier)
-        assert obj.getId() is None
-
-    def test_base_accessors(self):
-        """
-        Test that the inherited DiagnosticAbstractDataIdentifier accessors work.
-        """
-        obj = self._create_did()
-
-        id_value = PositiveInteger()
-        id_value.setValue("7")
-        result = obj.setId(id_value)
-        assert result is obj  # method chaining
-        assert obj.getId() is id_value
-        assert obj.getId().getValue() == 7
-
-        obj.setId(None)
-        assert obj.getId() is id_value  # None is a no-op
-
-
 class TestImports:
     """
     Test that the six synced classes are exported from armodel.models.
@@ -1842,472 +1653,6 @@ class TestImports:
 
         for name in ("AclPermission", "AclObjectSet", "AclOperation", "AclRole", "LifeCycleStateDefinitionGroup", "ViewMapSet"):
             assert hasattr(models, name), "%s missing from armodel.models" % name
-
-
-class TestDiagnosticContributionSet:
-    """
-    Test class for DiagnosticContributionSet functionality.
-
-    Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.14, p.57
-    """
-
-    def _create_set(self) -> DiagnosticContributionSet:
-        parent = AUTOSAR.getInstance()
-        ar_root = parent.createARPackage("AUTOSAR")
-        return DiagnosticContributionSet(ar_root, "TestContributionSet")
-
-    def test_initialization(self):
-        """
-        Test that DiagnosticContributionSet is initialized with the spec defaults.
-        """
-        obj = self._create_set()
-
-        assert obj.getShortName() == "TestContributionSet"
-        assert isinstance(obj, ARElement)
-        assert obj.getCommonProperties() is None
-        assert obj.getElementRefs() == []
-        assert obj.getServiceTableRefs() == []
-
-    def test_get_set_common_properties(self):
-        """
-        Test getCommonProperties and setCommonProperties round-trip and None no-op.
-        """
-        obj = self._create_set()
-
-        common_properties = DiagnosticCommonProps()
-        result = obj.setCommonProperties(common_properties)
-        assert result is obj  # method chaining
-        assert obj.getCommonProperties() is common_properties
-
-        result = obj.setCommonProperties(None)
-        assert result is obj  # method chaining with None
-        assert obj.getCommonProperties() is common_properties  # None is a no-op
-
-    def test_add_element_ref(self):
-        """
-        Test addElementRef appends, returns self and ignores None.
-        """
-        obj = self._create_set()
-
-        ref = RefType()
-        ref.setDest("DIAGNOSTIC-COMMON-ELEMENT")
-        ref.setValue("/AUTOSAR/DiagnosticCommonElements/Did")
-        result = obj.addElementRef(ref)
-        assert result is obj  # method chaining
-        assert obj.getElementRefs() == [ref]
-
-        result = obj.addElementRef(None)
-        assert result is obj  # method chaining with None
-        assert obj.getElementRefs() == [ref]  # None is a no-op
-
-    def test_add_service_table_ref(self):
-        """
-        Test addServiceTableRef appends, returns self and ignores None.
-        """
-        obj = self._create_set()
-
-        ref = RefType()
-        ref.setDest("DIAGNOSTIC-SERVICE-TABLE")
-        ref.setValue("/AUTOSAR/DiagnosticServiceTables/Table")
-        result = obj.addServiceTableRef(ref)
-        assert result is obj  # method chaining
-        assert obj.getServiceTableRefs() == [ref]
-
-        result = obj.addServiceTableRef(None)
-        assert result is obj  # method chaining with None
-        assert obj.getServiceTableRefs() == [ref]  # None is a no-op
-
-
-class TestDiagnosticProtocol:
-    """
-    Test class for DiagnosticProtocol functionality.
-
-    Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.15, p.58
-    """
-
-    def _create_protocol(self) -> DiagnosticProtocol:
-        parent = AUTOSAR.getInstance()
-        ar_root = parent.createARPackage("AUTOSAR")
-        return DiagnosticProtocol(ar_root, "TestProtocol")
-
-    def test_initialization(self):
-        """
-        Test that DiagnosticProtocol is initialized with the spec defaults.
-        """
-        obj = self._create_protocol()
-
-        assert obj.getShortName() == "TestProtocol"
-        assert isinstance(obj, ARElement)
-        assert obj.getDiagnosticConnectionRefs() == []
-        assert obj.getPriority() is None
-        assert obj.getProtocolKind() is None
-        assert obj.getSendRespPendOnTransToBoot() is None
-        assert obj.getServiceTableRef() is None
-
-    def test_add_diagnostic_connection_ref(self):
-        """
-        Test addDiagnosticConnectionRef appends, returns self and ignores None.
-        """
-        obj = self._create_protocol()
-
-        ref = RefType()
-        ref.setDest("DIAGNOSTIC-CONNECTION")
-        ref.setValue("/AUTOSAR/DiagnosticConnections/Conn")
-        result = obj.addDiagnosticConnectionRef(ref)
-        assert result is obj  # method chaining
-        assert obj.getDiagnosticConnectionRefs() == [ref]
-
-        result = obj.addDiagnosticConnectionRef(None)
-        assert result is obj  # method chaining with None
-        assert obj.getDiagnosticConnectionRefs() == [ref]  # None is a no-op
-
-    def test_get_set_priority(self):
-        """
-        Test getPriority and setPriority round-trip and None no-op.
-        """
-        obj = self._create_protocol()
-
-        priority = PositiveInteger()
-        priority.setValue("5")
-        result = obj.setPriority(priority)
-        assert result is obj  # method chaining
-        assert obj.getPriority() is priority
-        assert obj.getPriority().getValue() == 5
-
-        result = obj.setPriority(None)
-        assert result is obj  # method chaining with None
-        assert obj.getPriority() is priority  # None is a no-op
-
-    def test_get_set_protocol_kind(self):
-        """
-        Test getProtocolKind and setProtocolKind round-trip and None no-op.
-        """
-        obj = self._create_protocol()
-
-        protocol_kind = NameToken()
-        protocol_kind.setValue("UDS")
-        result = obj.setProtocolKind(protocol_kind)
-        assert result is obj  # method chaining
-        assert obj.getProtocolKind() is protocol_kind
-        assert obj.getProtocolKind().getValue() == "UDS"
-
-        result = obj.setProtocolKind(None)
-        assert result is obj  # method chaining with None
-        assert obj.getProtocolKind() is protocol_kind  # None is a no-op
-
-    def test_get_set_send_resp_pend_on_trans_to_boot(self):
-        """
-        Test getSendRespPendOnTransToBoot and setSendRespPendOnTransToBoot round-trip and None no-op.
-        """
-        obj = self._create_protocol()
-
-        send_resp_pend = Boolean()
-        send_resp_pend.setValue(True)
-        result = obj.setSendRespPendOnTransToBoot(send_resp_pend)
-        assert result is obj  # method chaining
-        assert obj.getSendRespPendOnTransToBoot() is send_resp_pend
-
-        result = obj.setSendRespPendOnTransToBoot(None)
-        assert result is obj  # method chaining with None
-        assert obj.getSendRespPendOnTransToBoot() is send_resp_pend  # None is a no-op
-
-    def test_get_set_service_table_ref(self):
-        """
-        Test getServiceTableRef and setServiceTableRef round-trip and None no-op.
-        """
-        obj = self._create_protocol()
-
-        ref = RefType()
-        ref.setDest("DIAGNOSTIC-SERVICE-TABLE")
-        ref.setValue("/AUTOSAR/DiagnosticServiceTables/Table")
-        result = obj.setServiceTableRef(ref)
-        assert result is obj  # method chaining
-        assert obj.getServiceTableRef() is ref
-
-        result = obj.setServiceTableRef(None)
-        assert result is obj  # method chaining with None
-        assert obj.getServiceTableRef() is ref  # None is a no-op
-
-
-class TestDiagnosticCustomServiceInstance:
-    """
-    Test class for DiagnosticCustomServiceInstance functionality.
-
-    Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.27, p.70
-    """
-
-    def _create_instance(self) -> DiagnosticCustomServiceInstance:
-        parent = AUTOSAR.getInstance()
-        ar_root = parent.createARPackage("AUTOSAR")
-        return DiagnosticCustomServiceInstance(ar_root, "TestCustomServiceInstance")
-
-    def test_initialization(self):
-        """
-        Test that DiagnosticCustomServiceInstance is initialized with the spec defaults.
-        """
-        obj = self._create_instance()
-
-        assert obj.getShortName() == "TestCustomServiceInstance"
-        assert isinstance(obj, ARElement)
-        assert isinstance(obj, DiagnosticServiceInstance)
-        assert obj.getCustomServiceClassRef() is None
-        assert obj.getAccessPermissionRef() is None
-        assert obj.getServiceClassRef() is None
-
-    def test_get_set_custom_service_class_ref(self):
-        """
-        Test getCustomServiceClassRef and setCustomServiceClassRef round-trip and None no-op.
-        """
-        obj = self._create_instance()
-
-        ref = RefType()
-        ref.setDest("DIAGNOSTIC-CUSTOM-SERVICE-CLASS")
-        ref.setValue("/AUTOSAR/DiagnosticCustomInstances/CustomServiceClass")
-        result = obj.setCustomServiceClassRef(ref)
-        assert result is obj  # method chaining
-        assert obj.getCustomServiceClassRef() is ref
-
-        result = obj.setCustomServiceClassRef(None)
-        assert result is obj  # method chaining with None
-        assert obj.getCustomServiceClassRef() is ref  # None is a no-op
-
-    def test_inherited_instance_accessors(self):
-        """
-        Test the accessPermissionRef and serviceClassRef accessors inherited from DiagnosticServiceInstance.
-        """
-        obj = self._create_instance()
-
-        ref = RefType()
-        ref.setDest("DIAGNOSTIC-ACCESS-PERMISSION")
-        ref.setValue("/AUTOSAR/Dcm/AccessPermission")
-        result = obj.setAccessPermissionRef(ref)
-        assert result is obj  # method chaining
-        assert obj.getAccessPermissionRef() is ref
-
-        class_ref = RefType()
-        class_ref.setDest("DIAGNOSTIC-CUSTOM-SERVICE-CLASS")
-        class_ref.setValue("/AUTOSAR/DiagnosticCustomInstances/CustomServiceClass")
-        result = obj.setServiceClassRef(class_ref)
-        assert result is obj  # method chaining
-        assert obj.getServiceClassRef() is class_ref
-
-    def test_create_diagnostic_custom_service_instance(self):
-        """
-        Test createDiagnosticCustomServiceInstance creates, appends and returns the existing one for a duplicate short name.
-        """
-        package = AUTOSAR.getInstance().createARPackage("CustomInstances")
-
-        instance = package.createDiagnosticCustomServiceInstance("Svc1")
-        assert instance is not None
-        assert isinstance(instance, DiagnosticCustomServiceInstance)
-        assert instance.getShortName() == "Svc1"
-        assert instance.getParent() is package
-        assert package.getReferrableElement("Svc1", DiagnosticCustomServiceInstance) is instance
-
-        duplicate = package.createDiagnosticCustomServiceInstance("Svc1")
-        assert duplicate is instance  # duplicate short name returns the existing element
-
-
-class TestDiagnosticAuthRole:
-    """
-    Test class for DiagnosticAuthRole functionality.
-
-    Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.34, p.77
-    """
-
-    AUTH_ROLE_NOTE = "This meta-class represents the ability to specify an authentication role that can be used to deliver fine-grained access rights."
-    BIT_POSITION_NOTE = "This attribute allows for the specification of the position of the enclosing role in a bitfield of roles."
-    IS_DEFAULT_NOTE = "This attribute indicates whether the enclosing role is considered a default role."
-
-    def _create_auth_role(self) -> DiagnosticAuthRole:
-        parent = AUTOSAR.getInstance()
-        ar_root = parent.createARPackage("AUTOSAR")
-        return DiagnosticAuthRole(ar_root, "TestAuthRole")
-
-    def test_initialization(self):
-        """
-        Test that DiagnosticAuthRole is initialized with the spec defaults.
-        """
-        obj = self._create_auth_role()
-
-        assert obj.getShortName() == "TestAuthRole"
-        assert isinstance(obj, ARElement)
-        assert obj.getBitPosition() is None
-        assert obj.getIsDefault() is None
-
-    def test_class_docstring_is_spec_note_verbatim(self):
-        """
-        Test that the class docstring is the spec Note verbatim (Tags tail dropped).
-        """
-        assert DiagnosticAuthRole.__doc__ == self.AUTH_ROLE_NOTE
-
-    def test_init_has_no_docstring(self):
-        """
-        Test that __init__ carries no docstring.
-        """
-        assert DiagnosticAuthRole.__init__.__doc__ is None
-
-    def test_get_set_bit_position(self):
-        """
-        Test getBitPosition and setBitPosition round-trip and None no-op.
-        """
-        obj = self._create_auth_role()
-
-        bit_position = PositiveInteger()
-        bit_position.setValue("7")
-        result = obj.setBitPosition(bit_position)
-        assert result is obj  # method chaining
-        assert obj.getBitPosition() is bit_position
-        assert obj.getBitPosition().getValue() == 7
-
-        result = obj.setBitPosition(None)
-        assert result is obj  # method chaining with None
-        assert obj.getBitPosition() is bit_position  # None is a no-op
-
-    def test_get_set_is_default(self):
-        """
-        Test getIsDefault and setIsDefault round-trip and None no-op.
-        """
-        obj = self._create_auth_role()
-
-        is_default = Boolean()
-        is_default.setValue(True)
-        result = obj.setIsDefault(is_default)
-        assert result is obj  # method chaining
-        assert obj.getIsDefault() is is_default
-        assert obj.getIsDefault().getValue() is True
-
-        result = obj.setIsDefault(None)
-        assert result is obj  # method chaining with None
-        assert obj.getIsDefault() is is_default  # None is a no-op
-
-    def test_accessor_docstrings_are_spec_notes_verbatim(self):
-        """
-        Test that the accessor docstrings are the spec Notes verbatim.
-        """
-        assert inspect.cleandoc(DiagnosticAuthRole.getBitPosition.__doc__) == self.BIT_POSITION_NOTE
-        assert inspect.cleandoc(DiagnosticAuthRole.setBitPosition.__doc__) == (self.BIT_POSITION_NOTE + "\n\nA None value is a no-op and does not overwrite an existing bitPosition.")
-        assert inspect.cleandoc(DiagnosticAuthRole.getIsDefault.__doc__) == self.IS_DEFAULT_NOTE
-        assert inspect.cleandoc(DiagnosticAuthRole.setIsDefault.__doc__) == (self.IS_DEFAULT_NOTE + "\n\nA None value is a no-op and does not overwrite an existing isDefault.")
-
-    def test_create_diagnostic_auth_role(self):
-        """
-        Test createDiagnosticAuthRole creates, appends and returns the existing one for a duplicate short name.
-        """
-        package = AUTOSAR.getInstance().createARPackage("AuthRoles")
-
-        auth_role = package.createDiagnosticAuthRole("Role1")
-        assert auth_role is not None
-        assert isinstance(auth_role, DiagnosticAuthRole)
-        assert auth_role.getShortName() == "Role1"
-        assert auth_role.getParent() is package
-        assert package.getReferrableElement("Role1", DiagnosticAuthRole) is auth_role
-
-        duplicate = package.createDiagnosticAuthRole("Role1")
-        assert duplicate is auth_role  # duplicate short name returns the existing element
-
-
-class TestDiagnosticSessionControl:
-    """
-    Test class for DiagnosticSessionControl functionality.
-
-    Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.47, p.93
-    """
-
-    SESSION_CONTROL_NOTE = 'This represents an instance of the "Session Control" diagnostic service.'
-    DIAGNOSTIC_SESSION_NOTE = "This represents the applicable DiagnosticSessions"
-    SESSION_CONTROL_CLASS_NOTE = "This reference substantiates that abstract reference in the role serviceClass for this specific concrete class. Thereby, the reference represents the ability to access shared attributes among all DiagnosticSessionControl in the given context."
-
-    def _create_session_control(self) -> DiagnosticSessionControl:
-        parent = AUTOSAR.getInstance()
-        ar_root = parent.createARPackage("AUTOSAR")
-        return DiagnosticSessionControl(ar_root, "TestSessionControl")
-
-    def test_initialization(self):
-        """
-        Test that DiagnosticSessionControl is initialized with the spec defaults.
-        """
-        obj = self._create_session_control()
-
-        assert obj.getShortName() == "TestSessionControl"
-        assert isinstance(obj, ARElement)
-        assert obj.getDiagnosticSessionRef() is None
-        assert obj.getSessionControlClassRef() is None
-
-    def test_class_docstring_is_spec_note_verbatim(self):
-        """
-        Test that the class docstring is the spec Note verbatim (Tags tail dropped).
-        """
-        assert DiagnosticSessionControl.__doc__ == self.SESSION_CONTROL_NOTE
-
-    def test_init_has_no_docstring(self):
-        """
-        Test that __init__ carries no docstring.
-        """
-        assert DiagnosticSessionControl.__init__.__doc__ is None
-
-    def test_get_set_diagnostic_session_ref(self):
-        """
-        Test that get/set diagnosticSessionRef chain and treat None as a no-op.
-        """
-        obj = self._create_session_control()
-
-        ref = RefType()
-        ref.setDest("DIAGNOSTIC-SESSION")
-        ref.setValue("/AUTOSAR/DiagnosticSessions/DefaultSession")
-        result = obj.setDiagnosticSessionRef(ref)
-        assert result is obj  # method chaining
-        assert obj.getDiagnosticSessionRef() is ref
-
-        result = obj.setDiagnosticSessionRef(None)
-        assert result is obj  # method chaining with None
-        assert obj.getDiagnosticSessionRef() is ref  # None is a no-op
-
-    def test_get_set_session_control_class_ref(self):
-        """
-        Test that get/set sessionControlClassRef chain and treat None as a no-op.
-        """
-        obj = self._create_session_control()
-
-        ref = RefType()
-        ref.setDest("DIAGNOSTIC-SESSION-CONTROL-CLASS")
-        ref.setValue("/AUTOSAR/DiagnosticSessionControls/SessionControlClass")
-        result = obj.setSessionControlClassRef(ref)
-        assert result is obj  # method chaining
-        assert obj.getSessionControlClassRef() is ref
-
-        result = obj.setSessionControlClassRef(None)
-        assert result is obj  # method chaining with None
-        assert obj.getSessionControlClassRef() is ref  # None is a no-op
-
-    def test_accessor_docstrings_are_spec_notes_verbatim(self):
-        """
-        Test that the accessor docstrings are the spec Notes verbatim.
-        """
-        assert inspect.cleandoc(DiagnosticSessionControl.getDiagnosticSessionRef.__doc__) == self.DIAGNOSTIC_SESSION_NOTE
-        assert inspect.cleandoc(DiagnosticSessionControl.setDiagnosticSessionRef.__doc__) == (
-            self.DIAGNOSTIC_SESSION_NOTE + "\n\nA None value is a no-op and does not overwrite an existing diagnosticSessionRef."
-        )
-        assert inspect.cleandoc(DiagnosticSessionControl.getSessionControlClassRef.__doc__) == self.SESSION_CONTROL_CLASS_NOTE
-        assert inspect.cleandoc(DiagnosticSessionControl.setSessionControlClassRef.__doc__) == (
-            self.SESSION_CONTROL_CLASS_NOTE + "\n\nA None value is a no-op and does not overwrite an existing sessionControlClassRef."
-        )
-
-    def test_create_diagnostic_session_control(self):
-        """
-        Test createDiagnosticSessionControl creates, appends and returns the existing one for a duplicate short name.
-        """
-        package = AUTOSAR.getInstance().createARPackage("SessionControls")
-
-        session_control = package.createDiagnosticSessionControl("SessionCtrl1")
-        assert session_control is not None
-        assert isinstance(session_control, DiagnosticSessionControl)
-        assert session_control.getShortName() == "SessionCtrl1"
-        assert session_control.getParent() is package
-        assert package.getReferrableElement("SessionCtrl1", DiagnosticSessionControl) is session_control
-
-        duplicate = package.createDiagnosticSessionControl("SessionCtrl1")
-        assert duplicate is session_control  # duplicate short name returns the existing element
 
 
 class TestDiagnosticSecurityAccess:

@@ -2,13 +2,15 @@
 Tests for writing DIAGNOSTIC-SESSION-CONTROL elements —
 DiagnosticSessionControl, Table 4.47 (p.93, R23-11).
 
-DiagnosticSessionControl (Base most-derived ARElement, DiagnosticServiceInstance
-in the chain) carries two 0..1 ref attributes — DIAGNOSTIC-SESSION-REF
+DiagnosticSessionControl (Base most-derived DiagnosticServiceInstance, Table 4.26)
+carries two 0..1 ref attributes — DIAGNOSTIC-SESSION-REF
 (DIAGNOSTIC-SESSION--SUBTYPES-ENUM) and SESSION-CONTROL-CLASS-REF
 (DIAGNOSTIC-SESSION-CONTROL-CLASS--SUBTYPES-ENUM) — XSD group
-DIAGNOSTIC-SESSION-CONTROL, AUTOSAR_00052.xsd l.44381. The writer reads
-the model via the get* getters; the dispatch entry is writeARPackageElement →
-writeDiagnosticSessionControl.
+DIAGNOSTIC-SESSION-CONTROL, AUTOSAR_00052.xsd l.44381. The inherited
+DIAGNOSTIC-SERVICE-INSTANCE group contributes ACCESS-PERMISSION-REF (written via
+writeDiagnosticServiceInstance); the <<atpDerived>> serviceClass association is
+skipped by the XSD group. The writer reads the model via the get* getters; the
+dispatch entry is writeARPackageElement → writeDiagnosticSessionControl.
 
 Round-trip counterpart: tests/test_armodel/parser/test_diagnostic_session_control.py
 """
@@ -20,7 +22,7 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticSessionControl
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.SessionControl import DiagnosticSessionControl
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
@@ -69,6 +71,24 @@ class TestWriteDiagnosticSessionControl:
         tags = [c.tag for c in child if c.tag != "SHORT-NAME"]
         assert tags == ["DIAGNOSTIC-SESSION-REF", "SESSION-CONTROL-CLASS-REF"]
 
+    def test_write_access_permission_ref_from_base_group(self):
+        """Test that the inherited ACCESS-PERMISSION-REF is emitted via writeDiagnosticServiceInstance."""
+        package = AUTOSAR.getInstance().createARPackage("SessionControls")
+        session_control = package.createDiagnosticSessionControl("SessionCtrl")
+        session_control.setAccessPermissionRef(_ref("DIAGNOSTIC-ACCESS-PERMISSION", "/AUTOSAR/DiagnosticAccessPermissions/AP1"))
+
+        parent = ET.Element("PARENT")
+        ARXMLWriter().writeDiagnosticSessionControl(parent, session_control)
+
+        child = parent.find("DIAGNOSTIC-SESSION-CONTROL")
+        assert child is not None
+        ref = child.find("ACCESS-PERMISSION-REF")
+        assert ref is not None
+        assert ref.text == "/AUTOSAR/DiagnosticAccessPermissions/AP1"
+        assert ref.get("DEST") == "DIAGNOSTIC-ACCESS-PERMISSION"
+        tags = [c.tag for c in child if c.tag != "SHORT-NAME"]
+        assert tags == ["ACCESS-PERMISSION-REF"]
+
     def test_write_unset_fields_omit_tags(self):
         """Test that unset refs emit no elements beyond SHORT-NAME."""
         package = AUTOSAR.getInstance().createARPackage("SessionControls")
@@ -104,6 +124,7 @@ class TestWriteDiagnosticSessionControl:
         session_control = package.createDiagnosticSessionControl("SessionCtrl")
         session_control.setDiagnosticSessionRef(_ref("DIAGNOSTIC-SESSION", "/AUTOSAR/DiagnosticSessions/DefaultSession"))
         session_control.setSessionControlClassRef(_ref("DIAGNOSTIC-SESSION-CONTROL-CLASS", "/AUTOSAR/DiagnosticSessionControls/SessionControlClass"))
+        session_control.setAccessPermissionRef(_ref("DIAGNOSTIC-ACCESS-PERMISSION", "/AUTOSAR/DiagnosticAccessPermissions/AP1"))
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
@@ -120,6 +141,9 @@ class TestWriteDiagnosticSessionControl:
             assert session_control_2.getSessionControlClassRef() is not None
             assert session_control_2.getSessionControlClassRef().getValue() == "/AUTOSAR/DiagnosticSessionControls/SessionControlClass"
             assert session_control_2.getSessionControlClassRef().getDest() == "DIAGNOSTIC-SESSION-CONTROL-CLASS"
+            assert session_control_2.getAccessPermissionRef() is not None
+            assert session_control_2.getAccessPermissionRef().getValue() == "/AUTOSAR/DiagnosticAccessPermissions/AP1"
+            assert session_control_2.getAccessPermissionRef().getDest() == "DIAGNOSTIC-ACCESS-PERMISSION"
         finally:
             if os.path.exists(file_path):
                 os.remove(file_path)

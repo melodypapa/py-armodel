@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 934 | 48.8% |
+| [x] Done | 959 | 50.1% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 951 | 49.7% |
+| [ ] Deferred | 926 | 48.4% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -494,12 +494,12 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagPduType`                                           | [x] Deferred| de6338d747                               | Group31          |
 | `DiagRequirementIdString`                               | [x] Done    | 14d04253a4                               | Group21          |
 | `DiagnosticAbstractAliasEvent`                          | [ ] Deferred| 5ff78dec55                               | Group25          |
-| `DiagnosticAbstractDataIdentifier`                      | [ ] Deferred| d32c585340                               | Group23          |
-| `DiagnosticAbstractParameter`                           | [ ] Deferred| 6665fb7d71                               | Group23          |
+| `DiagnosticAbstractDataIdentifier`                      | [x] Done    | 41b6041330                               | Group23          |
+| `DiagnosticAbstractParameter`                           | [x] Done    | 59a05fadb1                               | Group23          |
 | `DiagnosticAccessPermission`                            | [x] Done    | 9cbb4e26e7                               | Group7           |
 | `DiagnosticAging`                                       | [ ] Deferred| c4704e8f01                               | Group25          |
 | `DiagnosticAudienceEnum`                                | [x] Done    | 80d64e8f15                               | Group14          |
-| `DiagnosticAuthRole`                                    | [ ] Deferred| 16e3c0c30d                               | Group23          |
+| `DiagnosticAuthRole`                                    | [x] Done    | 4bbe50304e                               | Group23          |
 | `DiagnosticAuthRoleProxy`                               | [x] Done    | 4579b43f0d                               | Group7           |
 | `DiagnosticAuthTransmitCertificate`                     | [ ] Deferred| 94a9c9715c                               | Group24          |
 | `DiagnosticAuthTransmitCertificateEvaluation`           | [ ] Deferred| 4a21071b3d                               | Group24          |
@@ -520,25 +520,25 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticComControlSpecificChannel`                   | [ ] Deferred| c4bee1d353                               | Group24          |
 | `DiagnosticComControlSubNodeChannel`                    | [ ] Deferred| f0a80d0b50                               | Group24          |
 | `DiagnosticCommonElement`                               | [x] Done    | e0d022b1aa                               | Group7           |
-| `DiagnosticCommonProps`                                 | [ ] Deferred| 0b2c7c2fa7                               | Group23          |
+| `DiagnosticCommonProps`                                 | [x] Done    | bf46388bdf                               | Group23          |
 | `DiagnosticCommunicationManagerNeeds`                   | [x] Done    | 8c487102b9                               | Group14          |
-| `DiagnosticCompareTypeEnum`                             | [ ] Deferred| cc55d1d351                               | Group23          |
+| `DiagnosticCompareTypeEnum`                             | [x] Done    | 6c2bc4a2ee                               | Group23          |
 | `DiagnosticComponentNeeds`                              | [x] Done    | 5c4c0963af                               | Group4           |
 | `DiagnosticCondition`                                   | [ ] Deferred| 48dbae418f                               | Group25          |
 | `DiagnosticConditionGroup`                              | [ ] Deferred| c04fdb8f07                               | Group25          |
 | `DiagnosticConnectedIndicator`                          | [x] Done    | b2e6b63410                               | Group25          |
 | `DiagnosticConnectedIndicatorBehaviorEnum`              | [ ] Deferred| faf9703711                               | Group25          |
 | `DiagnosticConnection`                                  | [x] Done    | e96086c12f                               | Group5           |
-| `DiagnosticContributionSet`                             | [ ] Deferred| 4c70e34d09                               | Group23          |
+| `DiagnosticContributionSet`                             | [x] Done    | 2d069e6182                               | Group23          |
 | `DiagnosticControlDTCSetting`                           | [ ] Deferred| a4ebfc734f                               | Group24          |
 | `DiagnosticControlDTCSettingClass`                      | [ ] Deferred| 88c545f303                               | Group24          |
 | `DiagnosticControlEnableMaskBit`                        | [ ] Deferred| e7a05b899d                               | Group24          |
 | `DiagnosticControlNeeds`                                | [x] Done    | d0a1134e3b                               | Group4           |
-| `DiagnosticCustomServiceClass`                          | [ ] Deferred| 259d8d82a3                               | Group23          |
-| `DiagnosticCustomServiceInstance`                       | [ ] Deferred| 6beeb07b01                               | Group23          |
+| `DiagnosticCustomServiceClass`                          | [x] Done    | 9ec705dd3d                               | Group23          |
+| `DiagnosticCustomServiceInstance`                       | [x] Done    | eaaa35969b                               | Group23          |
 | `DiagnosticDataByIdentifier`                            | [ ] Deferred| 06afa0fffc                               | Group24          |
-| `DiagnosticDataElement`                                 | [ ] Deferred| 04e40cda05                               | Group23          |
-| `DiagnosticDataIdentifier`                              | [ ] Deferred| 18cb600978                               | Group23          |
+| `DiagnosticDataElement`                                 | [x] Done    | 38af8d9723                               | Group23          |
+| `DiagnosticDataIdentifier`                              | [x] Done    | c2b240c786                               | Group23          |
 | `DiagnosticDataIdentifierSet`                           | [ ] Deferred| 303f7cf31d                               | Group25          |
 | `DiagnosticDataTransfer`                                | [ ] Deferred| 8d1719c7a9                               | Group24          |
 | `DiagnosticDataTransferClass`                           | [ ] Deferred| 8d1719c7a9                               | Group24          |
@@ -547,7 +547,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticDebounceBehaviorEnum`                        | [ ] Deferred| 165e554f17                               | Group25          |
 | `DiagnosticDemProvidedDataMapping`                      | [ ] Deferred| 531da6dd58                               | Group26          |
 | `DiagnosticDenominatorConditionEnum`                    | [x] Done    | ed19e28c58                               | Group29          |
-| `DiagnosticDynamicDataIdentifier`                       | [ ] Deferred| 6127bd9f00                               | Group23          |
+| `DiagnosticDynamicDataIdentifier`                       | [x] Done    | 0c273e83f6                               | Group23          |
 | `DiagnosticDynamicallyDefineDataIdentifier`             | [ ] Deferred| 4988b642d4                               | Group24          |
 | `DiagnosticDynamicallyDefineDataIdentifierClass`        | [ ] Deferred| 32e309baac                               | Group24          |
 | `DiagnosticDynamicallyDefineDataIdentifierSubfunctionEnum` | [ ] Deferred| aa69f0bd9f                               | Group24          |
@@ -558,20 +558,20 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticEnableConditionGroup`                        | [ ] Deferred| ceea3ebd37                               | Group25          |
 | `DiagnosticEnableConditionNeeds`                        | [x] Done    | b41f6ecacf                               | Group29          |
 | `DiagnosticEnableConditionPortMapping`                  | [ ] Deferred| 266d4f7aa4                               | Group26          |
-| `DiagnosticEnvBswModeElement`                           | [ ] Deferred| 9b90205857                               | Group23          |
+| `DiagnosticEnvBswModeElement`                           | [x] Done    | d3bf11c125                               | Group23          |
 | `DiagnosticEnvCompareCondition`                         | [x] Done    | e2c6fe29bb                               | Group14          |
 | `DiagnosticEnvConditionFormula`                         | [x] Done    | 9f4e1849ac                               | Group14          |
 | `DiagnosticEnvConditionFormulaPart`                     | [x] Done    | 66e22b5a41                               | Group14          |
-| `DiagnosticEnvDataCondition`                            | [ ] Deferred| 19d7cb9cd6                               | Group23          |
-| `DiagnosticEnvDataElementCondition`                     | [ ] Deferred| 519aca8534                               | Group23          |
-| `DiagnosticEnvModeCondition`                            | [ ] Deferred| 4e6f0e3039                               | Group23          |
+| `DiagnosticEnvDataCondition`                            | [x] Done    | 27088a4207                               | Group23          |
+| `DiagnosticEnvDataElementCondition`                     | [x] Done    | 7530d95780                               | Group23          |
+| `DiagnosticEnvModeCondition`                            | [x] Done    | 8c3d4efc43                               | Group23          |
 | `DiagnosticEnvModeElement`                              | [x] Done    | 513c78a4a8                               | Group14          |
-| `DiagnosticEnvSwcModeElement`                           | [ ] Deferred| 4e64e33afe                               | Group23          |
+| `DiagnosticEnvSwcModeElement`                           | [x] Done    | d778812102                               | Group23          |
 | `DiagnosticEnvironmentalCondition`                      | [x] Done    | 5bbca5f217                               | Group7           |
 | `DiagnosticEvent`                                       | [ ] Deferred| b1378989c8                               | Group25          |
 | `DiagnosticEventClearAllowedEnum`                       | [ ] Deferred| 2bae144488                               | Group25          |
-| `DiagnosticEventCombinationBehaviorEnum`                | [ ] Deferred| c5c9c65c4b                               | Group23          |
-| `DiagnosticEventCombinationReportingBehaviorEnum`       | [ ] Deferred| d36baa82d6                               | Group23          |
+| `DiagnosticEventCombinationBehaviorEnum`                | [x] Done    | 6551f74f21                               | Group23          |
+| `DiagnosticEventCombinationReportingBehaviorEnum`       | [x] Done    | 6fc691b221                               | Group23          |
 | `DiagnosticEventDisplacementStrategyEnum`               | [ ] Deferred| 4a5813b099                               | Group25          |
 | `DiagnosticEventInfoNeeds`                              | [x] Done    | 99f3db39c4                               | Group14          |
 | `DiagnosticEventKindEnum`                               | [ ] Deferred| aa744716cf                               | Group25          |
@@ -633,15 +633,15 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticMemoryIdentifier`                            | [ ] Deferred| 39631ea784                               | Group24          |
 | `DiagnosticMonitorUpdateKindEnum`                       | [x] Done    | 4a01b231fd                               | Group29          |
 | `DiagnosticObdSupportEnum`                              | [ ] Deferred| bfaab4368c                               | Group25          |
-| `DiagnosticOccurrenceCounterProcessingEnum`             | [ ] Deferred| 5d402fe9da                               | Group23          |
+| `DiagnosticOccurrenceCounterProcessingEnum`             | [x] Done    | fd440f5c79                               | Group23          |
 | `DiagnosticOperationCycle`                              | [ ] Deferred| b5e7e1ec12                               | Group25          |
 | `DiagnosticOperationCycleNeeds`                         | [x] Done    | b41f6ecacf                               | Group29          |
 | `DiagnosticOperationCyclePortMapping`                   | [ ] Deferred| 266d4f7aa4                               | Group26          |
 | `DiagnosticOperationCycleTypeEnum`                      | [ ] Deferred| 03a924f74f                               | Group25          |
-| `DiagnosticParameter`                                   | [ ] Deferred| d1dafe3f06                               | Group23          |
-| `DiagnosticParameterElement`                            | [ ] Deferred| e626d82fd2                               | Group23          |
+| `DiagnosticParameter`                                   | [x] Done    | d3d99786e6                               | Group23          |
+| `DiagnosticParameterElement`                            | [x] Done    | ce1d504e34                               | Group23          |
 | `DiagnosticParameterElementAccess`                      | [ ] Deferred| 80105a7831                               | Group26          |
-| `DiagnosticParameterIdent`                              | [ ] Deferred| d666ff9ed7                               | Group23          |
+| `DiagnosticParameterIdent`                              | [x] Done    | 097301c776                               | Group23          |
 | `DiagnosticParameterIdentifier`                         | [ ] Deferred| 69777441f4                               | Group24          |
 | `DiagnosticParameterSupportInfo`                        | [ ] Deferred| 86cc1e2205                               | Group24          |
 | `DiagnosticPeriodicRate`                                | [ ] Deferred| c3a080fdc4                               | Group24          |
@@ -649,7 +649,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticPowertrainFreezeFrame`                       | [ ] Deferred| b742a3633b                               | Group25          |
 | `DiagnosticProcessingStyleEnum`                         | [x] Done    | d07b0d0144                               | Group14          |
 | `DiagnosticProofOfOwnership`                            | [ ] Deferred| 3ef2fb8c98                               | Group24          |
-| `DiagnosticProtocol`                                    | [ ] Deferred| 7324a51f2a                               | Group23          |
+| `DiagnosticProtocol`                                    | [x] Done    | 0794b07002                               | Group23          |
 | `DiagnosticReadDTCInformation`                          | [ ] Deferred| 9ac51b650d                               | Group24          |
 | `DiagnosticReadDTCInformationClass`                     | [ ] Deferred| 4b113a2dec                               | Group24          |
 | `DiagnosticReadDataByIdentifier`                        | [ ] Deferred| e21b844ed0                               | Group24          |
@@ -705,7 +705,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticServiceSwMapping`                            | [ ] Deferred| 0f2a3876e3                               | Group26          |
 | `DiagnosticServiceTable`                                | [x] Done    | 9bd6fadae5                               | Group7           |
 | `DiagnosticSession`                                     | [x] Done    | 06d4e49a26                               | Group7           |
-| `DiagnosticSessionControl`                              | [ ] Deferred| a68f0804fd                               | Group23          |
+| `DiagnosticSessionControl`                              | [x] Done    | 44743c978a                               | Group23          |
 | `DiagnosticSessionControlClass`                         | [ ] Deferred| 8145a0178a                               | Group24          |
 | `DiagnosticSignificanceEnum`                            | [ ] Deferred| 9d20f1f7ce                               | Group25          |
 | `DiagnosticStartRoutine`                                | [ ] Deferred| 30d5576f71                               | Group24          |
@@ -731,7 +731,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticTroubleCodeProps`                            | [ ] Deferred| 39f801ec7e                               | Group25          |
 | `DiagnosticTroubleCodeUds`                              | [ ] Deferred| fbead45f73                               | Group25          |
 | `DiagnosticTroubleCodeUdsToTroubleCodeObdMapping`       | [ ] Deferred| 1f194826e7                               | Group25          |
-| `DiagnosticTypeOfDtcSupportedEnum`                      | [ ] Deferred| 210840b945                               | Group23          |
+| `DiagnosticTypeOfDtcSupportedEnum`                      | [x] Done    | 4b7d1d2779                               | Group23          |
 | `DiagnosticTypeOfFreezeFrameRecordNumerationEnum`       | [ ] Deferred| 4e24dc1bed                               | Group25          |
 | `DiagnosticUdsSeverityEnum`                             | [ ] Deferred| 056b7c5e0c                               | Group25          |
 | `DiagnosticUploadDownloadNeeds`                         | [x] Done    | fe8a0a1a6d                               | Group4           |

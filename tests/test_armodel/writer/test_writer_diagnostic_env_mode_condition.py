@@ -1,15 +1,9 @@
 """
-Tests for writing DIAGNOSTIC-ENV-MODE-CONDITION elements —
-DiagnosticEnvModeCondition, Table 4.43 (p.89, R23-11).
+Fresh writer tests for DiagnosticEnvModeCondition, Table 4.43 (p.89, R23-11).
 
-DiagnosticEnvModeCondition (Base most-derived DiagnosticEnvCompareCondition)
-carries the inherited COMPARE-TYPE plus its own 0..1 MODE-ELEMENT-REF
-(DEST DIAGNOSTIC-ENV-MODE-ELEMENT--SUBTYPES-ENUM) — XSD group
-DIAGNOSTIC-ENV-MODE-CONDITION, AUTOSAR_00052.xsd l.36015. The writer reads the
-model via the get* getters; the dispatch entries are
-writeDiagnosticEnvConditionFormula (PARTS loop) → writeDiagnosticEnvModeCondition.
-
-Round-trip counterpart: tests/test_armodel/parser/test_diagnostic_env_mode_condition.py
+The writer reads the model via the getters and emits the inherited
+COMPARE-TYPE followed by MODE-ELEMENT-REF (XSD group order). The round-trip
+test runs with XSD validation ON on both save and load.
 """
 
 import os
@@ -19,11 +13,8 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import (
-    DiagnosticCompareTypeEnum,
-    DiagnosticEnvConditionFormula,
-    DiagnosticEnvModeCondition,
-)
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import DiagnosticCompareTypeEnum, DiagnosticEnvModeCondition
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import DiagnosticEnvConditionFormula
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
@@ -31,7 +22,7 @@ from armodel.writer.arxml_writer import ARXMLWriter
 
 @pytest.fixture(autouse=True)
 def reset_autosar():
-    """Reset AUTOSAR singleton before each test."""
+    """Reset the AUTOSAR singleton and pin R23-11 before each test."""
     AUTOSAR.getInstance().new()
     AUTOSAR.getInstance().setARRelease("R23-11")
     yield
@@ -46,16 +37,15 @@ def _ref(dest: str, value: str) -> RefType:
 
 
 def _positive_integer(value: str) -> PositiveInteger:
-    nrc_value = PositiveInteger()
-    nrc_value.setValue(value)
-    return nrc_value
+    number = PositiveInteger()
+    number.setValue(value)
+    return number
 
 
 class TestWriteDiagnosticEnvModeCondition:
-    """Tests for writeDiagnosticEnvModeCondition — own element field values (Table 4.43)."""
+    """Fresh spec-derived writer tests (Table 4.43) asserting field values."""
 
     def test_write_field_values_in_xsd_order(self):
-        """Test that COMPARE-TYPE (inherited) and MODE-ELEMENT-REF are emitted with field values in XSD order."""
         condition = DiagnosticEnvModeCondition()
         condition.setCompareType(DiagnosticCompareTypeEnum().setValue(DiagnosticCompareTypeEnum.IS_EQUAL))
         condition.setModeElementRef(_ref("DIAGNOSTIC-ENV-BSW-MODE-ELEMENT", "/AUTOSAR/DiagEnvConditions/Env1/ModeElements/BswMode1"))
@@ -69,11 +59,9 @@ class TestWriteDiagnosticEnvModeCondition:
         mode_element_ref = child.find("MODE-ELEMENT-REF")
         assert mode_element_ref.attrib["DEST"] == "DIAGNOSTIC-ENV-BSW-MODE-ELEMENT"
         assert mode_element_ref.text == "/AUTOSAR/DiagEnvConditions/Env1/ModeElements/BswMode1"
-        tags = [c.tag for c in child]
-        assert tags == ["COMPARE-TYPE", "MODE-ELEMENT-REF"]
+        assert [c.tag for c in child] == ["COMPARE-TYPE", "MODE-ELEMENT-REF"]
 
-    def test_write_unset_fields_omits_tags(self):
-        """Test that unset fields emit an empty DIAGNOSTIC-ENV-MODE-CONDITION element."""
+    def test_unset_fields_emit_empty_element(self):
         condition = DiagnosticEnvModeCondition()
 
         parent = ET.Element("PARENT")
@@ -86,7 +74,6 @@ class TestWriteDiagnosticEnvModeCondition:
         assert child.find("MODE-ELEMENT-REF") is None
 
     def test_formula_parts_dispatch_writes_element(self):
-        """Test that the formula PARTS loop dispatches a DiagnosticEnvModeCondition part to a DIAGNOSTIC-ENV-MODE-CONDITION element."""
         formula = DiagnosticEnvConditionFormula()
         condition = DiagnosticEnvModeCondition()
         condition.setCompareType(DiagnosticCompareTypeEnum().setValue(DiagnosticCompareTypeEnum.IS_NOT_EQUAL))
@@ -103,8 +90,7 @@ class TestWriteDiagnosticEnvModeCondition:
         assert part.find("COMPARE-TYPE").text == "IS-NOT-EQUAL"
         assert part.find("MODE-ELEMENT-REF").text == "/AUTOSAR/DiagEnvConditions/Env1/ModeElements/SwcMode1"
 
-    def test_round_trip(self):
-        """Test the full build → save → reload → assert cycle over a DiagnosticEnvironmentalCondition with field values."""
+    def test_round_trip_preserves_field_values_with_validation(self):
         document = AUTOSAR.getInstance()
         package = document.createARPackage("EnvConds")
         env_condition = package.createDiagnosticEnvironmentalCondition("Env1")
@@ -118,10 +104,11 @@ class TestWriteDiagnosticEnvModeCondition:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriter(options={"validate": True}).save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
-            ARXMLParser().load(file_path, document_2)
+            ARXMLParser(options={"validate": True}).load(file_path, document_2)
+
             package_2 = document_2.getARPackages()[0]
             env_condition_2 = package_2.getReferrableElement("Env1", type(env_condition))
             assert env_condition_2 is not None

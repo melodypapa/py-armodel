@@ -2244,54 +2244,6 @@ class DiagnosticEventClearAllowedEnum(AREnum):
         )
 
 
-class DiagnosticEventCombinationBehaviorEnum(AREnum):
-    """
-    Select type of Event Combination support
-    """
-
-    # DiagnosticEventCombinationBehaviorEnum method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.23, p.67
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # (no methods)
-    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-
-    # Event combination on retrieval is used to combine events. For each event an individual event memory entry is created, while reporting the data via UDS, the data is combined. Tags: atp.EnumerationLiteralIndex=1
-    EVENT_COMBINATION_ON_RETRIEVAL = "EVENT-COMBINATION-ON-RETRIEVAL"
-
-    # Event combination on storage is used to combine events. Only one memory entry exists for each DTC which is also reported via UDS. Tags: atp.EnumerationLiteralIndex=0
-    EVENT_COMBINATION_ON_STORAGE = "EVENT-COMBINATION-ON-STORAGE"
-
-    def __init__(self):
-        super().__init__(
-            [
-                DiagnosticEventCombinationBehaviorEnum.EVENT_COMBINATION_ON_RETRIEVAL,
-                DiagnosticEventCombinationBehaviorEnum.EVENT_COMBINATION_ON_STORAGE,
-            ]
-        )
-
-
-class DiagnosticEventCombinationReportingBehaviorEnum(AREnum):
-    """
-    Select reporting format of events. Applicable only for Event Combination on Retrieval.
-    """
-
-    # DiagnosticEventCombinationReportingBehaviorEnum method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.24, p.67
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # (no methods)
-    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-
-    # The reporting order for event combination on retrieval is the chronological storage order of the events Tags: atp.EnumerationLiteralIndex=0
-    REPORTING_IN_CHRONLOGICAL_ORDER_OLDEST_FIRST = "REPORTING-IN-CHRONLOGICAL-ORDER-OLDEST-FIRST"
-
-    def __init__(self):
-        super().__init__(
-            [
-                DiagnosticEventCombinationReportingBehaviorEnum.REPORTING_IN_CHRONLOGICAL_ORDER_OLDEST_FIRST,
-            ]
-        )
-
-
 class DiagnosticEventDisplacementStrategyEnum(AREnum):
     """
     Defines the displacement strategy.
@@ -2536,32 +2488,6 @@ class DiagnosticObdSupportEnum(AREnum):
                 DiagnosticObdSupportEnum.NO_OBD_SUPPORT,
                 DiagnosticObdSupportEnum.PRIMARY_ECU,
                 DiagnosticObdSupportEnum.SECONDARY_ECU,
-            ]
-        )
-
-
-class DiagnosticOccurrenceCounterProcessingEnum(AREnum):
-    """
-    The occurrence counter triggering types.
-    """
-
-    # DiagnosticOccurrenceCounterProcessingEnum method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.20, p.66
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # (no methods)
-    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-
-    # The occurrence counter is incremented when TestFailed bit transitions from 0 to 1 if the fault confirmation was successful (ConfirmedDTC bit is already set). Tags: atp.EnumerationLiteralIndex=0
-    CONFIRMED_DTC_BIT = "CONFIRMED-DTC-BIT"
-
-    # The occurrence counter is incremented when TestFailed bit transitions from 0 to 1 (and the fault confirmation is not considered). Tags: atp.EnumerationLiteralIndex=1
-    TEST_FAILED_BIT = "TEST-FAILED-BIT"
-
-    def __init__(self):
-        super().__init__(
-            [
-                DiagnosticOccurrenceCounterProcessingEnum.CONFIRMED_DTC_BIT,
-                DiagnosticOccurrenceCounterProcessingEnum.TEST_FAILED_BIT,
             ]
         )
 
@@ -2864,44 +2790,6 @@ class DiagnosticTroubleCodeJ1939DtcKindEnum(AREnum):
             [
                 DiagnosticTroubleCodeJ1939DtcKindEnum.SERVICE_ONLY,
                 DiagnosticTroubleCodeJ1939DtcKindEnum.STANDARD,
-            ]
-        )
-
-
-class DiagnosticTypeOfDtcSupportedEnum(AREnum):
-    """
-    Supported Dtc Types
-    """
-
-    # DiagnosticTypeOfDtcSupportedEnum method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.21, p.66
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # (no methods)
-    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-
-    # ISO11992-4 DTC format Tags: atp.EnumerationLiteralIndex=0 xml.name=ISO-11992-4
-    ISO11992_4 = "ISO-11992--4"
-
-    # ISO14229-1 DTC format (3 byte format) Tags: atp.EnumerationLiteralIndex=1 xml.name=ISO-14229-1
-    ISO14229_1 = "ISO-14229--1"
-
-    # ISO15031-6 DTC format (2 byte format) Tags: atp.EnumerationLiteralIndex=2 xml.name=ISO-15031-6
-    ISO15031_6 = "ISO-15031--6"
-
-    # SAEJ1939-73 DTC format Tags: atp.EnumerationLiteralIndex=3 xml.name=SAE-J-1939-73
-    SAEJ1939_73 = "SAE-J-1939--73"
-
-    # SAE_J2012-DA_DTCFormat_00 (3 byte format) Tags: atp.EnumerationLiteralIndex=4 xml.name=SAE-J-2012-DA
-    SAEJ2012_DA = "SAE-J-2012--DA"
-
-    def __init__(self):
-        super().__init__(
-            [
-                DiagnosticTypeOfDtcSupportedEnum.ISO11992_4,
-                DiagnosticTypeOfDtcSupportedEnum.ISO14229_1,
-                DiagnosticTypeOfDtcSupportedEnum.ISO15031_6,
-                DiagnosticTypeOfDtcSupportedEnum.SAEJ1939_73,
-                DiagnosticTypeOfDtcSupportedEnum.SAEJ2012_DA,
             ]
         )
 

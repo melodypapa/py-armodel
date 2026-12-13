@@ -1,7 +1,7 @@
 """
 Tests for writing DIAGNOSTIC-PROTOCOL elements — DiagnosticProtocol, Table 4.15 (p.58, R23-11).
 
-DiagnosticProtocol (Base = ARElement) carries the DIAGNOSTIC-CONNECTIONS wrapper
+DiagnosticProtocol (Base = DiagnosticCommonElement) carries the DIAGNOSTIC-CONNECTIONS wrapper
 list (DIAGNOSTIC-CONNECTION-REF-CONDITIONAL items), PRIORITY
 (POSITIVE-INTEGER-VALUE-VARIATION-POINT), PROTOCOL-KIND (NMTOKEN-STRING),
 SEND-RESP-PEND-ON-TRANS-TO-BOOT (BOOLEAN-VALUE-VARIATION-POINT) and the
@@ -20,7 +20,7 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticProtocol
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution import DiagnosticProtocol
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, NameToken, PositiveInteger, RefType
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter

@@ -22,7 +22,7 @@ class TestReadDiagnosticEnvBswModeElement:
 
     def _read(self, parser, inner):
         from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-        from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import DiagnosticEnvBswModeElement
+        from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import DiagnosticEnvBswModeElement
 
         mode_element = DiagnosticEnvBswModeElement(AUTOSAR.getInstance(), "BswMode1")
         element = _snip(inner, root_tag="DIAGNOSTIC-ENV-BSW-MODE-ELEMENT")

@@ -690,8 +690,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 8 — Deviations
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `DiagnosticDataIdentifier` — DiagnosticAbstractDataIdentifier — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.2, p.34
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
+- [x] `DiagnosticDataIdentifier` — DiagnosticAbstractDataIdentifier — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.2, p.34 — synced 2026-12-12 (9b confirmed), commit `c2b240c78`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ARPackage.py)
   - note (Step 1): own table = DEXT Table 4.2 (md body L898-906 + class block L887-890, trailing caption L908); Base most-derived = `DiagnosticAbstractDataIdentifier`; attrs `dataElement` (DiagnosticParameter `*` aggr → plural `dataElements`), `didSize`, `representsVin`, `supportInfoByte` (0..1); DATA-ELEMENTS is a wrapper list per XSD group L34234.
   - note (Step 6): full 5-place pattern — ARPackage `createDiagnosticDataIdentifier` factory + readARPackageElements DIAGNOSTIC-DATA-IDENTIFIER branch + writeARPackageElement isinstance branch. Pending debt (Rule 0001.7): DIAGNOSTIC-PARAMETER items and SUPPORT-INFO-BYTE are identity-only until the child syncs (DiagnosticParameter this batch; DiagnosticSupportInfoByte queued Group25 Table 4.129).
   - [x] Step 1 — Sync members & description from spec
@@ -702,10 +702,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (14 passed / 0 failed test_ARPackage.py::TestDiagnosticDataIdentifier, tests/test_armodel/parser/test_diagnostic_data_identifier.py, tests/test_armodel/writer/test_writer_diagnostic_data_identifier.py); 9b deferred to batch confirmation (user instruction); sync commit `18cb60097`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION misplacement + DOCTAIL tail gap) → full re-sync 2026-12-12: class + mirrored test + all imports + export moved to DiagnosticExtract/CommonDiagnostics.py (Rule 0007); all docstrings/Notes rewritten verbatim incl. both Tags tails. 9a re-run 2026-12-12: audit PASS, 23 targeted tests passed, 50 integration passed, 26769 full-unit passed, annotation gate + set-based + lint green; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `c2b240c78`
 
-- [ ] `DiagnosticDynamicDataIdentifier` — DiagnosticAbstractDataIdentifier — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.3, p.34
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
+- [x] `DiagnosticDynamicDataIdentifier` — DiagnosticAbstractDataIdentifier — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.3, p.34 — synced 2026-12-12 (9b confirmed), commit `0c273e83f`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ARPackage.py)
   - note (Step 1): own table = DEXT Table 4.3 (md caption L910, body L912-919); attribute table renders no rows (`-`), matching XSD group L35097 (empty sequence) — no own attributes; Base most-derived = `DiagnosticAbstractDataIdentifier`.
   - note (Step 6): full 5-place pattern — ARPackage `createDiagnosticDynamicDataIdentifier` factory + readARPackageElements DIAGNOSTIC-DYNAMIC-DATA-IDENTIFIER branch + writeARPackageElement isinstance branch; own reader/writer delegate to the base helpers.
   - [x] Step 1 — Sync members & description from spec
@@ -716,10 +716,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (10 passed / 0 failed test_ARPackage.py::TestDiagnosticDynamicDataIdentifier, tests/test_armodel/parser/test_diagnostic_dynamic_data_identifier.py, tests/test_armodel/writer/test_writer_diagnostic_dynamic_data_identifier.py); 9b deferred to batch confirmation (user instruction); sync commit `6127bd9f0`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION only) → full re-sync 2026-12-12: class + mirrored test + imports + export moved to DiagnosticExtract/CommonDiagnostics.py (Rule 0007); class Note drift fixed — `Tags: atp.recommendedPackage=DiagnosticDataIdentifiers` tail restored verbatim (Rule 0012.2.5.3). 9a re-run 2026-12-12: audit PASS, 26 targeted tests passed, 50 integration passed, 26771 full-unit passed, annotation gate + set-based + lint green; 9b confirmed 2026-12-12 (user instruction), `# Spec verified: R23-11` written; sync commit `0c273e83f`
 
-- [ ] `DiagnosticAbstractDataIdentifier` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.4, p.34
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
+- [x] `DiagnosticAbstractDataIdentifier` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.4, p.34 — synced 2026-12-12 (9b confirmed), commit `41b604133`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ARPackage.py)
   - note (Step 1): own table = DEXT Table 4.4 (md body L923-931, caption L921); abstract Class; Base most-derived = `ARElement`; single attr `id` (PositiveInteger 0..1 attr, atpVariation) — Kind=attr with atpVariation is attribute-value variation only, NO class VP capability (Rule 0020; XSD group has no VARIATION-POINT); constr_1793 appended to class docstring.
   - note (Step 6): XSD wraps ID in POSITIVE-INTEGER-VALUE-VARIATION-POINT (unlike DiagnosticSession's plain POSITIVE-INTEGER ID) — wrapper absorbed in `readDiagnosticAbstractDataIdentifier`/`writeDiagnosticAbstractDataIdentifier`; model keeps the PDF type PositiveInteger. Abstract base owns the reusable helpers (Rule 0001.7); no ARPackage element dispatch (no standalone element) — concrete subclasses wire it at their own syncs.
   - [x] Step 1 — Sync members & description from spec
@@ -730,10 +730,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (9 passed / 0 failed test_ARPackage.py::TestDiagnosticAbstractDataIdentifier, tests/test_armodel/parser/test_diagnostic_abstract_data_identifier.py, tests/test_armodel/writer/test_writer_diagnostic_abstract_data_identifier.py); 9b deferred to batch confirmation (user instruction); sync commit `d32c58534`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION + SPEC-BASE under-derived + DOCTAIL) → full re-sync 2026-12-12: class + mirrored test + imports + export moved to DiagnosticExtract/CommonDiagnostics.py (Rule 0007); base corrected ARElement → DiagnosticCommonElement (most-derived in Base row, Rule 0001.2); `Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime` tail restored verbatim on getId/setId. 9a re-run 2026-12-12: audit PASS for this class and both concrete subclasses, 27 targeted tests passed, 50 integration passed, 26771 full-unit passed, annotation gate + set-based + lint green; 9b confirmed 2026-12-12 (user instruction), `# Spec verified: R23-11` written; sync commit `41b604133`
 
-- [ ] `DiagnosticParameter` — DiagnosticAbstractParameter — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.5, p.36
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py
+- [x] `DiagnosticParameter` — DiagnosticAbstractParameter — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.5, p.36 — synced 2026-12-12 (9b confirmed), commit `d3d99786e`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ArObject.py)
   - note (Step 1): own table = DEXT Table 4.5 (md body L969-977, caption L967); Base most-derived = `DiagnosticAbstractParameter` — UN-SYNCED STUB (queued Group23 Table 4.8, later batch): only own rows modeled (ident, supportInfo), no base members fabricated; VP-capable per Rule 0020 (XSD group L40573 carries VARIATION-POINT, Applicable for DiagnosticDataIdentifier.dataElement) → VariationPointCapable mixin.
   - note (Step 6): DATA-ELEMENTS identity-only debt replaced — readDiagnosticDataIdentifier/readDiagnosticParameter + writeDiagnosticParameter now read/write real DIAGNOSTIC-PARAMETER items; recorded deviation (Rule 0005): cross-package DiagnosticParameterIdent import uses a function-local import in createIdent + TYPE_CHECKING annotation name (eager bottom import in ArObject.py — model-graph root — explodes the SWComponentTemplate/CommonStructure bootstrap); identity-only debt remains for IDENT child (Group23 Table 4.7) and SUPPORT-INFO child (Group24 Table 4.128).
   - [x] Step 1 — Sync members & description from spec
@@ -744,10 +744,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (11 passed / 0 failed test_ArObject.py::TestDiagnosticParameter, tests/test_armodel/parser/test_diagnostic_parameter.py, tests/test_armodel/writer/test_writer_diagnostic_parameter.py); 9b deferred to batch confirmation (user instruction); sync commit `d1dafe3f0`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package CommonDiagnostics, class sat in ArObject.py; DOCTAIL: `Stereotypes: atpIdentityContributor` tail missing on getIdent — and createIdent — docstring) → full re-sync 2026-12-12: class + mirrored test + every import site + top-level export moved to DiagnosticExtract/CommonDiagnostics.py (Rule 0007), tail restored verbatim on all three ident doc sites. 9a re-run 2026-12-12: audit PASS, 82 targeted tests passed (model/parser/writer + annotation gate + integration), full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 29 changed files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `d3d99786e`
 
-- [ ] `DiagnosticParameterElement` — Identifiable — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.6, p.36
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/Identifiable.py
+- [x] `DiagnosticParameterElement` — Identifiable — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.6, p.36 — synced 2026-12-12 (9b confirmed), commit `ce1d504e3`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/Identifiable.py)
   - note (Step 1): own table = DEXT Table 4.6 (md caption L979, body L981-991); Base row names two chains → Python `DiagnosticAbstractParameter, Identifiable` multiple inheritance (Rule 0001.3 relocation — bitOffset/dataElement/parameterSize stay on the Table 4.8 base, queued within this batch, currently a bare stub); attrs `arraySize` (PositiveInteger 0..1 attr), `subElement` (DiagnosticParameterElement `*` aggr → plural `subElements` + `createSubElement(short_name)`/`getSubElements`, registry duplicate check); NOT VP-capable (XSD group DIAGNOSTIC-PARAMETER-ELEMENT L40629 carries no VARIATION-POINT); constr_10369 appended to class docstring.
   - note (Step 6): reader/writer cover ARRAY-SIZE + recursive SUB-ELEMENTS (wrapper omitted when empty) in XSD complexType order (L40656); base-group serialization + readIdentifiable→readDiagnosticAbstractParameter swap pending the Table 4.8 sync (Rule 0001.7 debt); document-level dispatch via DiagnosticParameterIdent SUB-ELEMENTS lands with Table 4.7 — ET-level write→serialize→read round-trip until then.
   - [x] Step 1 — Sync members & description from spec
@@ -758,10 +758,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (13 passed / 0 failed tests/test_armodel/models/M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/test_Identifiable.py::TestDiagnosticParameterElement, tests/test_armodel/parser/test_diagnostic_parameter_element.py, tests/test_armodel/writer/test_writer_diagnostic_parameter_element.py); 9b deferred to batch confirmation (user instruction); sync commit `e626d82fd`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package CommonDiagnostics, class sat in Identifiable.py) → full re-sync 2026-12-12: class + mirrored test + every import site + top-level export moved to DiagnosticExtract/CommonDiagnostics.py (Rule 0007, same circular-import workaround as DiagnosticParameter: TYPE_CHECKING import in Identifiable.py). 9a re-run 2026-12-12: audit PASS (base Identifiable, 5 rows in source order, DOCTAIL/SPACING/BASE/MEMBER clean), 88 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 15 changed files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `ce1d504e3`
 
-- [ ] `DiagnosticParameterIdent` — IdentCaption — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.7, p.37
-  - module: M2/AUTOSARTemplates/SWComponentTemplate/RPTScenario.py
+- [x] `DiagnosticParameterIdent` — IdentCaption — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.7, p.37 — synced 2026-12-12 (9b confirmed), commit `097301c77`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py (Rule 0007 move 2026-12-12; was SWComponentTemplate/RPTScenario.py)
   - note (Step 1): own table = DEXT Table 4.7 (md caption L993, body L999-1005); Base most-derived = `IdentCaption` (stamped); single attr `subElement` (DiagnosticParameterElement `*` aggr → plural `subElements` + `createSubElement(short_name)`/`getSubElements`, registry duplicate check); XSD groups ATP-CLASSIFIER/ATP-FEATURE/ATP-STRUCTURE-ELEMENT/IDENT-CAPTION/DSMDT all empty sequences — only identity groups + SUB-ELEMENTS serialize; NOT VP-capable.
   - note (Step 6): reusable `readDiagnosticParameterIdent`/`writeDiagnosticParameterIdent` helpers (ModeAccessPointIdent precedent); B01 debt partially resolved — readDiagnosticParameter/writeDiagnosticParameter IDENT branches upgraded from identity-only SHORT-NAME to full ident + SUB-ELEMENTS dispatch with field values; full-document round-trip covers DPE dispatch too.
   - [x] Step 1 — Sync members & description from spec
@@ -772,10 +772,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (32 passed / 0 failed tests/test_armodel/models/M2/AUTOSARTemplates/SWComponentTemplate/test_RPTScenario.py, tests/test_armodel/parser/test_diagnostic_parameter_ident.py, tests/test_armodel/writer/test_writer_diagnostic_parameter_ident.py + 12 prior DiagnosticParameter/Element tests); 9b deferred to batch confirmation (user instruction); sync commit `d666ff9ed`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package CommonDiagnostics, class sat in RPTScenario.py) → full re-sync 2026-12-12: class + mirrored test + every import site + top-level export moved to DiagnosticExtract/CommonDiagnostics.py (Rule 0007); `DiagnosticParameter.createIdent` cross-module function-local import replaced with the same-module class reference. 9a re-run 2026-12-12: audit PASS (base IdentCaption, 3 rows in source order, DOCTAIL/MEMBER/BASE clean), 94 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 9 changed files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `097301c77`
 
-- [ ] `DiagnosticAbstractParameter` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.8, p.37
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py
+- [x] `DiagnosticAbstractParameter` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.8, p.37 — synced 2026-12-12 (9b confirmed), commit `59a05fadb`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ArObject.py)
   - note (Step 1): own table = DEXT Table 4.8 (md caption L1004, body L1010-1018); ABSTRACT → ABC + instantiation guard; Base = ARObject → `__init__()`; attrs in displayed row order `bitOffset` (PositiveInteger 0..1), `dataElement` (DiagnosticDataElement 0..1 aggr → `createDataElement(short_name)`/`getDataElement()`; PDF 0..1 kept single per Rule 0001.4 — XSD resolves atpVariation/atpSplitable into the DATA-ELEMENTS wrapper with unbounded choice, absorbed by the helpers, extra items warn), `parameterSize` (PositiveInteger 0..1); NOT VP-capable (own group carries no VARIATION-POINT — the capability lands on the Type class DiagnosticDataElement per Rule 0020); constr_1790 + constr_1470 appended to class docstring.
   - note (Step 6): reusable `readDiagnosticAbstractParameter`/`writeDiagnosticAbstractParameter` group helpers (Rule 0001.7); B01 debt resolved — readDiagnosticParameter/writeDiagnosticParameter now call them (base group serialized before IDENT/SUPPORT-INFO/VARIATION-POINT per XSD complexType L40615); DiagnosticParameterElement reader/writer call them after readIdentifiable/writeIdentifiable (complexType L40656 group order); dataElement child's identity-only serialization resolved by the Table 4.9 sync in this batch; `__init__` calls ARObject.__init__ directly (cooperative super would hit Identifiable.__init__ under the DPE MRO); PositiveInteger via bottom-of-module import (noqa E402), DiagnosticDataElement via TYPE_CHECKING + function-local import (Rule 0005 deviations recorded).
   - [x] Step 1 — Sync members & description from spec
@@ -786,10 +786,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (26 passed / 0 failed tests/test_armodel/models/M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/test_ArObject.py, tests/test_armodel/parser/test_diagnostic_abstract_parameter.py, tests/test_armodel/writer/test_writer_diagnostic_abstract_parameter.py + extended DPE round-trip tests); 9b deferred to batch confirmation (user instruction); sync commit `6665fb7d7`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package CommonDiagnostics, class sat in ArObject.py) → full re-sync 2026-12-12: abstract class + mirrored test + every import site + top-level export moved to DiagnosticExtract/CommonDiagnostics.py (Rule 0007); stale `PositiveInteger` cycle-breaker comment in ArObject.py cleaned; three same-module subclasses (DiagnosticParameter/Element/Ident) now reference the base locally. 9a re-run 2026-12-12: audit PASS (base ARObject, 7 rows in source order, SPACING/DOCTAIL/BASE/MEMBER clean), 104 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 8 changed files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `59a05fadb`
 
-- [ ] `DiagnosticDataElement` — Identifiable — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.9, p.41
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/Identifiable.py
+- [x] `DiagnosticDataElement` — Identifiable — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.9, p.41 — synced 2026-12-12 (9b confirmed), commit `38af8d972`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/Identifiable.py)
   - note (Step 1): own table = DEXT Table 4.9 (md caption L1116, body L1122-1130); Base most-derived = `Identifiable`; attrs in displayed row order `arraySizeSemantics` (shared ArraySizeSemanticsEnum 0..1), `maxNumberOfElements` (PositiveInteger 0..1), `scalingInfoSize` (PositiveInteger 0..1), `swDataDefProps` (SwDataDefProps 0..1 aggr, plain ARObject child → set/get pair, shared SW-DATA-DEF-PROPS helpers); VP-capable per Rule 0020 (XSD group L34124 carries VARIATION-POINT "Applicable for: DiagnosticAbstractParameter.dataElement", sequenceOffset=10000 → last) → VariationPointCapable mixin; constr_1394 appended to class docstring.
   - note (Step 6): reader/writer cover the four attributes + trailing VARIATION-POINT in XSD group order (writeIdentifiable VP suppressed via write_variation_point=False, StackUsage precedent); Table 4.8 debt resolved — readDiagnosticAbstractParameter/writeDiagnosticAbstractParameter DATA-ELEMENTS branch now dispatches full read/writeDiagnosticDataElement with field values; ArraySizeSemanticsEnum/SwDataDefProps are TYPE_CHECKING annotation names (bottom-of-module import explodes the CommonStructure hub mid-bootstrap — Rule 0005 deviation recorded), so those two annotations are not runtime-pinned.
   - [x] Step 1 — Sync members & description from spec
@@ -800,10 +800,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (18 passed / 0 failed tests/test_armodel/models/M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/test_Identifiable.py::TestDiagnosticDataElement, tests/test_armodel/parser/test_diagnostic_data_element.py, tests/test_armodel/writer/test_writer_diagnostic_data_element.py + full parser/writer unit dirs green); 9b deferred to batch confirmation (user instruction); sync commit `04e40cda0`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package CommonDiagnostics, class sat in Identifiable.py) → full re-sync 2026-12-12: class + mirrored test + every import site + top-level export moved to DiagnosticExtract/CommonDiagnostics.py (Rule 0007); `DiagnosticAbstractParameter.createDataElement` function-local import replaced with the same-module class reference; TYPE_CHECKING annotation names (ArraySizeSemanticsEnum/SwDataDefProps) preserved to avoid the CommonStructure hub cycle. 9a re-run 2026-12-12: audit PASS (base Identifiable, 9 rows in source order, SPACING/DOCTAIL/BASE/MEMBER/VERSION clean), 118 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 9 changed files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `38af8d972`
 
-- [ ] `DiagnosticContributionSet` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.14, p.57
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py
+- [x] `DiagnosticContributionSet` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.14, p.57 — synced 2026-12-12 (9b confirmed), commit `2d069e618`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/DiagnosticContribution.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ARPackage.py)
   - Note: Base most-derived = `ARElement` per Table 4.14 Base chain — FIXED from
     the queued stub's `ARObject` (Rule 0001.2); module relocated ArObject.py →
     ARPackage.py (ArObject.py cannot import ARElement — ARPackage imports
@@ -819,10 +819,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (102 passed / 0 failed test_ARPackage.py + test_ArObject.py + test_diagnostic_contribution_set.py + test_writer_diagnostic_contribution_set.py); 9b deferred to batch confirmation (user instruction); sync commit `4c70e34d0`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package DiagnosticExtract::DiagnosticContribution, class sat in ARPackage.py; ROWS: stale checklist row `getReferrableElementRefs` vs actual `getElementRefs`, fixed to `getElementRefs` per Rule 0001.5) → full re-sync 2026-12-12: class + mirrored test + every import site + top-level export moved to DiagnosticExtract/DiagnosticContribution.py (Rule 0007). 9a re-run 2026-12-12: audit PASS (base ARElement, 7 rows in source order, SPACING/DOCTAIL/BASE/MEMBER clean), 80 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 11 changed files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `2d069e618`
 
-- [ ] `DiagnosticProtocol` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.15, p.58
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
+- [x] `DiagnosticProtocol` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.15, p.58 — synced 2026-12-12 (9b confirmed), commit `0794b0700`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/DiagnosticContribution.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ARPackage.py)
   - Note: Base most-derived = `ARElement` (Table 4.15 Base chain incl.
     DiagnosticCommonElement; ARElement is the most-derived model class).
     Attrs: diagnosticConnection (`*` ref → diagnosticConnectionRefs), priority
@@ -838,7 +838,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (95 passed / 0 failed test_ARPackage.py + test_diagnostic_protocol.py + test_writer_diagnostic_protocol.py); 9b deferred to batch confirmation (user instruction); sync commit `7324a51f2`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package DiagnosticExtract::DiagnosticContribution, class sat in ARPackage.py; SPEC-BASE: under-derived ARElement vs DiagnosticCommonElement) → full re-sync 2026-12-12: class + mirrored test + every import site + top-level export moved to DiagnosticExtract/DiagnosticContribution.py (Rule 0007); base rebased ARElement → DiagnosticCommonElement (most-derived in Base row, Rule 0001.2; 41b604133 precedent), stub registry re-pointed to new module/base. 9a re-run 2026-12-12: audit PASS (base DiagnosticCommonElement, 11 rows in source order, SPACING/DOCTAIL/BASE/MEMBER/WRITE-ORDER clean), 88 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 9 changed files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `0794b0700`
 
 - [x] `TpConnectionIdent` — Referrable — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.18, p.61; also CP_TPS_SystemTemplate Table 6.273, p.633 — already verified (short-circuit 2026-10-01)
   - note: already-verified short-circuit 2026-10-01 (Group23-25 batch header rule) — `# Spec verified: R23-11` marker present in src; quick deviation check clean (marker + `# Spec:` line + method checklist with no open rows + importable via armodel.models; class already reviewed by its stamped pass, no drift found). 9 steps not re-run (Rule 0012.3); stamp confirmation not required — already stamped.
@@ -853,8 +853,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 8 — Deviations
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `DiagnosticCommonProps` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.19, p.65
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py
+- [x] `DiagnosticCommonProps` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.19, p.65 — synced 2026-12-12 (9b confirmed), commit `bf46388bd`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/DiagnosticCommonProps.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ArObject.py)
   - Note: Base = `ARObject`; 11 attrs in displayed order (authenticationTimeout,
     debounceAlgorithmProps `*` aggr → create/get, defaultEndianness,
     eventCombinationReportingBehavior, maxNumberOfRequestCorrectlyReceivedResponsePending,
@@ -875,10 +875,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (32 passed / 0 failed test_ArObject.py + test_diagnostic_common_props.py + test_writer_diagnostic_common_props.py; DCS round-trip files re-green); 9b deferred to batch confirmation (user instruction); sync commit `0b2c7c2fa`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit PASS but LOCATION was INFO only (page-split Table 4.19 defeats the Package-row indexer) → 9b Rule 0007 hand-check found real drift: spec Package `M2::AUTOSARTemplates::DiagnosticExtract::DiagnosticCommonProps`, class sat in ArObject.py. Full re-sync 2026-12-12: class + mirrored test + every import site + top-level export moved into a new leaf module DiagnosticExtract/DiagnosticCommonProps.py (Rule 0007); `models/__init__.py` needed an explicit star-import AFTER `from ...DiagnosticExtract import *` so the package star-import doesn't rebind the name to the module object (runtime export verified `armodel.DiagnosticCommonProps is <class>`). 9a re-run 2026-12-12: audit PASS, 71 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 15 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `bf46388bd`
 
-- [ ] `DiagnosticOccurrenceCounterProcessingEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.20, p.66
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
+- [x] `DiagnosticOccurrenceCounterProcessingEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.20, p.66 — synced 2026-12-12 (9b confirmed), commit `fd440f5c7`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/DiagnosticCommonProps.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py)
   - Note: literals (displayed order) confirmedDtcBit (idx 0) → CONFIRMED-DTC-BIT,
     testFailedBit (idx 1) → TEST-FAILED-BIT; token map
     DIAGNOSTIC_OCCURRENCE_COUNTER_PROCESSING_XML_MAP registered in parser +
@@ -892,10 +892,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green) (N/A: standalone enum — token map entry registered in parser/writer map blocks instead)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (126 passed / 0 failed test_PrimitiveTypes.py); 9b deferred to batch confirmation (user instruction); sync commit `5d402fe9d`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package DiagnosticExtract::DiagnosticCommonProps, enum sat in PrimitiveTypes.py) → full re-sync 2026-12-12: enum + mirrored test + every import site moved to DiagnosticExtract/DiagnosticCommonProps.py (Rule 0007); token map + consuming reader/writer branches unchanged; runtime export verified `armodel.DiagnosticOccurrenceCounterProcessingEnum is <class>`. 9a re-run 2026-12-12: audit PASS, 73 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 7 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `fd440f5c7`
 
-- [ ] `DiagnosticTypeOfDtcSupportedEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.21, p.66
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
+- [x] `DiagnosticTypeOfDtcSupportedEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.21, p.66 — synced 2026-12-12 (9b confirmed), commit `4b7d1d277`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dem/DiagnosticTroubleCode.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py; new `Dem/` package)
   - Note: literals (displayed order) iso11992_4 (idx 0) → ISO-11992--4,
     iso14229_1 (idx 1) → ISO-14229--1, iso15031_6 (idx 2) → ISO-15031--6,
     saeJ1939_73 (idx 3) → SAE-J-1939--73, saeJ2012_da (idx 4) → SAE-J-2012--DA.
@@ -910,10 +910,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green) (N/A: standalone enum — token map deferred to the consuming class's sync)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (129 passed / 0 failed test_PrimitiveTypes.py); 9b deferred to batch confirmation (user instruction); sync commit `210840b94`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package DiagnosticExtract::Dem::DiagnosticTroubleCode, enum sat in PrimitiveTypes.py) → full re-sync 2026-12-12: new `DiagnosticExtract/Dem/` package + leaf module created; enum + mirrored test + every import site + top-level export moved (Rule 0007); runtime export verified `armodel.DiagnosticTypeOfDtcSupportedEnum is <class>`. 9a re-run 2026-12-12: audit PASS, 431 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 13 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `4b7d1d277`
 
-- [ ] `DiagnosticEventCombinationBehaviorEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.23, p.67
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
+- [x] `DiagnosticEventCombinationBehaviorEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.23, p.67 — synced 2026-12-12 (9b confirmed), commit `6551f74f2`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/DiagnosticCommonProps.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py)
   - Note: literals (displayed order) eventCombinationOnRetrieval (idx 1) →
     EVENT-COMBINATION-ON-RETRIEVAL, eventCombinationOnStorage (idx 0) →
     EVENT-COMBINATION-ON-STORAGE (displayed order differs from index order —
@@ -930,10 +930,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green) (N/A: standalone enum — token map + reader/writer branches pre-wired by 0b2c7c2fa, verified by the new assertions)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (165 passed / 0 failed test_PrimitiveTypes.py + test_ArObject.py + test_diagnostic_common_props.py + test_writer_diagnostic_common_props.py); 9b deferred to batch confirmation (user instruction); sync commit `c5c9c65c4`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package DiagnosticExtract::DiagnosticCommonProps, enum sat in PrimitiveTypes.py) → full re-sync 2026-12-12: enum + mirrored test + every import site + top-level export moved to DiagnosticCommonProps.py (Rule 0007); runtime export verified; displayed literal order (idx 1 then idx 0) preserved. 9a re-run 2026-12-12: audit PASS, 76 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 7 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `6551f74f2`
 
-- [ ] `DiagnosticEventCombinationReportingBehaviorEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.24, p.67
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
+- [x] `DiagnosticEventCombinationReportingBehaviorEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.24, p.67 — synced 2026-12-12 (9b confirmed), commit `6fc691b22`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/DiagnosticCommonProps.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py)
   - Note: single literal reportingInChronlogicalOrderOldestFirst (idx 0) →
     REPORTING-IN-CHRONLOGICAL-ORDER-OLDEST-FIRST (spec's own "Chronlogical"
     spelling kept verbatim). Token map
@@ -950,10 +950,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green) (N/A: standalone enum — token map + reader/writer branches pre-wired by 0b2c7c2fa, verified by the new assertions)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (168 passed / 0 failed test_PrimitiveTypes.py + test_ArObject.py + test_diagnostic_common_props.py + test_writer_diagnostic_common_props.py); 9b deferred to batch confirmation (user instruction); sync commit `d36baa82d`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package DiagnosticExtract::DiagnosticCommonProps, enum sat in PrimitiveTypes.py) → full re-sync 2026-12-12: enum + mirrored test + every import site + top-level export moved to DiagnosticCommonProps.py (Rule 0007, mirroring 6551f74f2); runtime export verified; spec "Chronlogical" spelling preserved. 9a re-run 2026-12-12: audit PASS, 79 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 7 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `6fc691b22`
 
-- [ ] `DiagnosticCustomServiceInstance` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.27, p.70
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
+- [x] `DiagnosticCustomServiceInstance` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.27, p.70 — synced 2026-12-12 (9b confirmed), commit `eaaa35969`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm/DiagnosticService/CustomServiceInstance.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ARPackage.py)
   - Note: Base most-derived = `DiagnosticServiceInstance` — FIXED from the
     queued stub's `ARElement` (Rule 0001.2); own attr `customServiceClass`
     (DiagnosticCustomServiceClass 0..1 ref) → `customServiceClassRef:
@@ -972,10 +972,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (99 passed / 0 failed test_ARPackage.py + test_diagnostic_custom_service_instance.py + test_writer_diagnostic_custom_service_instance.py + test_writer_diagnostic_contribution_set.py); 9b deferred to batch confirmation (user instruction); sync commit `6beeb07b0`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (ROWS: checklist had setter before getter vs source getter-first; LOCATION: spec package Dcm::DiagnosticService::CustomServiceInstance, class sat in ARPackage.py) → full re-sync 2026-12-12: checklist rows reordered getter-first; class + mirrored test + every import site + export moved to DiagnosticExtract/Dcm/DiagnosticService/CustomServiceInstance.py (Rule 0007). Required resolving the `Dcm.py` + `Dcm/` shadowing pair: Dcm.py git-mv'd to Dcm/__init__.py (5 existing classes' code untouched, all imports/runtime exports verified). 9a re-run 2026-12-12: audit PASS for this class + 4 sibling Dcm classes (DiagnosticAuthRoleProxy ROWS FAIL is byte-identical at HEAD — pre-existing baseline, left alone), 115 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 13 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `eaaa35969`
 
-- [ ] `DiagnosticCustomServiceClass` — DiagnosticServiceClass — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.28, p.71
-  - module: M2/AUTOSARTemplates/DiagnosticExtract/CommonService.py
+- [x] `DiagnosticCustomServiceClass` — DiagnosticServiceClass — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.28, p.71 — synced 2026-12-12 (9b confirmed), commit `9ec705dd3`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm/DiagnosticService/CommonService.py (Rule 0007 move 2026-12-12; was DiagnosticExtract/CommonService.py)
   - Note: own table = DEXT Table 4.28 (md L1950-1963); concrete Class; Base most-derived = `DiagnosticServiceClass`
     (stub base already correct); single attr `customServiceId` (PositiveInteger 0..1 attr); constr_1330 appended to
     class docstring; not VP-capable (XSD group L33976 has no VARIATION-POINT); XSD: single CUSTOM-SERVICE-ID element.
@@ -987,10 +987,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (31 passed / 0 failed tests/test_armodel/models/M2/AUTOSARTemplates/DiagnosticExtract/test_CommonService.py, tests/test_armodel/parser/test_diagnostic_custom_service_class.py, tests/test_armodel/writer/test_writer_diagnostic_custom_service_class.py); 9b deferred to batch confirmation (user instruction); sync commit `259d8d82a`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package Dcm::DiagnosticService::CommonService, class sat in DiagnosticExtract/CommonService.py) → full re-sync 2026-12-12: class + mirrored test + every import site + export moved into a new leaf module DiagnosticExtract/Dcm/DiagnosticService/CommonService.py (Rule 0007; the ~20 other classes in the old module were left untouched); runtime export verified. 9a re-run 2026-12-12: audit PASS, 277 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 11 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `9ec705dd3`
 
-- [ ] `DiagnosticAuthRole` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.34, p.77
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
+- [x] `DiagnosticAuthRole` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.34, p.77 — synced 2026-12-12 (9b confirmed), commit `4bbe50304`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm/__init__.py (Rule 0007 move 2026-12-12; was GenericStructure/GeneralTemplateClasses/ARPackage.py)
   - Note: own table = DEXT Table 4.34 (md L2151-2161); concrete Class; Base most-derived = `ARElement` (stub base
     already correct); attrs in displayed order `bitPosition` (PositiveInteger 0..1 attr), `isDefault` (Boolean 0..1
     attr); class docstring = Note verbatim (Tags tail dropped), no constr rows for this class (the L2186 constr
@@ -1004,10 +1004,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (101 passed / 0 failed tests/test_armodel/models/M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/test_ARPackage.py, tests/test_armodel/parser/test_diagnostic_auth_role.py, tests/test_armodel/writer/test_writer_diagnostic_auth_role.py); 9b deferred to batch confirmation (user instruction); sync commit `16e3c0c30`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package DiagnosticExtract::Dcm, class sat in ARPackage.py; SPEC-BASE: under-derived ARElement vs DiagnosticCommonElement) → full re-sync 2026-12-12: class + mirrored test + every import site moved to DiagnosticExtract/Dcm/__init__.py (Rule 0007); base rebased ARElement → DiagnosticCommonElement. **9b caught tail drift**: queued note said "Tags tail dropped" but Rule 0012.2.5.3 requires `Tags: atp.recommendedPackage=DiagnosticAuthRoles` verbatim — restored on class docstring + mirrored test constant. 9a re-run 2026-12-12: audit PASS, 881 targeted tests passed, full suite 26893 passed / 1 skipped (clean 82s re-run after a transient hung process), black/ruff/flake8 clean on 9 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `4bbe50304`
 
-- [ ] `DiagnosticCompareTypeEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.40, p.83
-  - module: M2/AUTOSARTemplates/DiagnosticExtract/EnvironmentalCondition.py
+- [x] `DiagnosticCompareTypeEnum` — AREnum — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.40, p.83 — synced 2026-12-12 (9b confirmed), commit `6c2bc4a2e`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm/EnvironmentalCondition.py (Rule 0007 move 2026-12-12; was DiagnosticExtract/EnvironmentalCondition.py)
   - Note: synced FROM SCRATCH per Rule 0001.3/0012.2.3 (unstamped content) — drift FOUND and repaired: pre-existing
     member/`__init__` tuple order was operator-logical (IS_EQUAL, IS_NOT_EQUAL, IS_LESS_THAN, IS_LESS_OR_EQUAL,
     IS_GREATER_THAN, IS_GREATER_OR_EQUAL); markdown displayed order is alphabetical (isEqual idx0, isGreaterOrEqual
@@ -1025,10 +1025,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green) (N/A: standalone enum — token map + reader/writer branches pre-wired, verified by the new assertions)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (46 passed / 0 failed tests/test_armodel/models/M2/AUTOSARTemplates/DiagnosticExtract/test_EnvironmentalCondition.py + 6 passed/0 failed parser/writer consumer tests); 9b deferred to batch confirmation (user instruction); sync commit `cc55d1d35`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package Dcm::EnvironmentalCondition, enum sat in DiagnosticExtract/EnvironmentalCondition.py) → full re-sync 2026-12-12: new leaf module Dcm/EnvironmentalCondition.py created; enum + mirrored test + every import site moved (Rule 0007); `Dcm/__init__.py` wildcard re-export added to preserve top-level export; displayed literal order (idx 0,5,4,3,2,1) preserved. 9a re-run 2026-12-12: audit PASS, 142 targeted tests passed, full suite 26893 passed / 1 skipped, black/ruff/flake8 clean on 9 files; 9b confirmed 2026-12-12 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `6c2bc4a2e`
 
-- [ ] `DiagnosticEnvDataCondition` — DiagnosticEnvCompareCondition — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.41, p.84
-  - module: M2/AUTOSARTemplates/DiagnosticExtract/EnvironmentalCondition.py
+- [x] `DiagnosticEnvDataCondition` — DiagnosticEnvCompareCondition — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.41, p.84 — synced 2026-12-13 (9b confirmed, full 9-step TDD re-run), commit `27088a420`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm/EnvironmentalCondition.py (Rule 0007 move 2026-12-12; was DiagnosticExtract/EnvironmentalCondition.py)
   - Note: own table = DEXT Table 4.41 (md L2377-2391); concrete Class; Base most-derived = `DiagnosticEnvCompareCondition`
     (stub base already correct); attrs in displayed order `compareValue` (ValueSpecification 0..1 aggr →
     `Optional[ValueSpecification]` + set/get, shared getChild/setChildValueSpecification dispatch; XSD choice has 12
@@ -1046,10 +1046,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (62 passed / 0 failed tests/test_armodel/models/M2/AUTOSARTemplates/DiagnosticExtract/test_EnvironmentalCondition.py, tests/test_armodel/parser/test_diagnostic_env_data_condition.py, tests/test_armodel/writer/test_writer_diagnostic_env_data_condition.py + 6 passed/0 failed neighbor env-condition round-trip tests); 9b deferred to batch confirmation (user instruction); sync commit `19d7cb9cd`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package Dcm::EnvironmentalCondition, class sat in DiagnosticExtract/EnvironmentalCondition.py) → Rule 0007 move 2026-12-12 + **full 9-step TDD re-run 2026-12-13 per user instruction**: fresh model test written Red (3 failed, AttributeError on all three accessors) against gutted class → class rewritten from spec Green (3 passed); docstrings wiped + rewritten verbatim; fresh parser/writer tests written Red (7 failed, helpers renamed) → helpers rewritten Green (7 passed, validation ON); checklist 5 rows 6-col; Rule 0005 TYPE_CHECKING cycle-breaker for ValueSpecification. 9b blind-spot also fixed two missing `-> DiagnosticEnvDataCondition` setter return annotations (Rule 0009). 9a re-run 2026-12-13: audit PASS, 18 targeted tests passed, full suite 26887 passed / 1 skipped (6 fewer than prior runs — fresh model test has 3 tests vs old 9), black/ruff/flake8 clean; 9b confirmed 2026-12-13 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `27088a420`
 
-- [ ] `DiagnosticEnvDataElementCondition` — DiagnosticEnvCompareCondition — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.42, p.85
-  - module: M2/AUTOSARTemplates/DiagnosticExtract/EnvironmentalCondition.py
+- [x] `DiagnosticEnvDataElementCondition` — DiagnosticEnvCompareCondition — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.42, p.85 — synced 2026-12-13 (9b confirmed, full 9-step TDD + placeholder fixed), commit `7530d9578`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm/EnvironmentalCondition.py (Rule 0007 move 2026-12-12; was DiagnosticExtract/EnvironmentalCondition.py)
   - Note: own table = DEXT Table 4.42 (md L2414-2425, constr block L2427-2458); concrete Class; Base most-derived =
     `DiagnosticEnvCompareCondition`; attrs in displayed order `compareValue` (ValueSpecification 0..1 aggr →
     `Optional[ValueSpecification]` + set/get, shared getChild/setChildValueSpecification dispatch), `dataPrototype`
@@ -1068,10 +1068,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (79 passed / 0 failed tests/test_armodel/models/M2/AUTOSARTemplates/DiagnosticExtract/test_EnvironmentalCondition.py, tests/test_armodel/parser/test_diagnostic_env_data_element_condition.py, tests/test_armodel/writer/test_writer_diagnostic_env_data_element_condition.py + 7 passed/0 failed neighbor env-condition round-trip tests); 9b deferred to batch confirmation (user instruction); sync commit `519aca853`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (ROWS: IRef checklist rows malformed; LOCATION: spec package Dcm::EnvironmentalCondition) → Rule 0007 move + **full 9-step TDD re-run 2026-12-13**: model test RED (4 failed) → GREEN (4 passed); docstrings verbatim; parser/writer RED (7 failed) → GREEN (8 passed, validation ON); ROWS strict 6-column (7 rows, IRef `[ ]`→`[x]` after fix). **9b placeholder fix**: derived missing XSD-only `DataPrototypeInSystemInstanceRef` (`# XSD verified: AUTOSAR_00052.xsd`) from XSD group L27724, retyped `dataPrototypeIRef` from `RefType`, wired real DATA-PROTOTYPE-IREF reader/writer, removed the Rule 0001.10 deviation from method_deviation_by_class_v2.md. 9a re-run 2026-12-13: audit PASS (both classes), 94 targeted tests passed, full suite 26896 passed / 1 skipped, black/ruff/flake8 clean on 15 files; 9b confirmed 2026-12-13 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `7530d9578`
 
-- [ ] `DiagnosticEnvModeCondition` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.43, p.89
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py
+- [x] `DiagnosticEnvModeCondition` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.43, p.89 — synced 2026-12-13 (9b confirmed, full 9-step TDD re-run), commit `8c3d4efc4`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm/EnvironmentalCondition.py (Rule 0007 move 2026-12-13; queued hint was ArObject.py)
   - Note: own table = DEXT Table 4.43 (md header rows L2507-2514, caption L2519, attr row L2523, trailing-caption
     trap); concrete Class; Base CORRECTED — queue row said `ARObject` but the Base cell reads
     `ARObject , DiagnosticEnvCompareCondition , DiagnosticEnvConditionFormulaPart` → most-derived =
@@ -1094,10 +1094,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (87 passed / 0 failed tests/test_armodel/models/M2/AUTOSARTemplates/DiagnosticExtract/test_EnvironmentalCondition.py, tests/test_armodel/parser/test_diagnostic_env_mode_condition.py, tests/test_armodel/writer/test_writer_diagnostic_env_mode_condition.py + 7 passed/0 failed neighbor env-condition round-trip tests); 9b deferred to batch confirmation (user instruction); sync commit `4e6f0e303`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package Dcm::EnvironmentalCondition, class sat in DiagnosticExtract/EnvironmentalCondition.py) → full 9-step TDD re-run 2026-12-13 per user instruction: model RED (2 failed) → GREEN (2 passed); docstrings verbatim (full page-split Note + constr_1804, constr_1466/1467 correctly excluded as out-of-table prose); parser/writer RED (7 failed) → GREEN (7 passed, validation ON); class + mirrored test + imports moved to Dcm/EnvironmentalCondition.py (Rule 0007). 9a re-run 2026-12-13: audit PASS, 74 targeted tests passed, full suite 26890 passed / 1 skipped, black/ruff/flake8 clean on 9 files; 9b confirmed 2026-12-13 (user instruction) — full blind-spot checklist clean, `# Spec verified: R23-11` written; sync commit `8c3d4efc4`
 
-- [ ] `DiagnosticEnvSwcModeElement` — DiagnosticEnvModeElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.45, p.89
-  - module: M2/AUTOSARTemplates/DiagnosticExtract/EnvironmentalCondition.py
+- [x] `DiagnosticEnvSwcModeElement` — DiagnosticEnvModeElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.45, p.89 — synced 2026-12-13 (9b confirmed, Rule 0007 move completed), commit `d77881210`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm/EnvironmentalCondition.py (Rule 0007 move 2026-12-13; queued hint was DiagnosticExtract/EnvironmentalCondition.py)
     - note (Step 1): Table 4.45 concrete subclass of stamped DiagnosticEnvModeElement; attrs per table;
       XSD group wiring resolved at Step 6.
   - [x] Step 1 — Sync members & description from spec
@@ -1108,12 +1108,13 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (88 passed / 0 failed, 3 files incl. neighbors); 9b deferred to batch confirmation (user instruction); sync commit `4e64e33af`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry state: class already relocated into Dcm/EnvironmentalCondition.py by partial prior work, but Rule 0007 move was **incomplete** — parser/writer imports, model/parser/writer tests and stub-gate tuple still pointed at the old module (ImportError at parser/writer import). Completed the move 2026-12-13: added ARObject import, updated parser + writer imports, relocated mirrored model test into Dcm/test_EnvironmentalCondition.py, updated parser/writer test imports and stub-gate tuple. 9a re-run 2026-12-13: audit PASS (BLOCK/ROWS/LOCATION/SPEC-BASE/BASE/MEMBER/NAME/DOCTAIL clean), 1130 targeted tests passed, full suite 26890 passed / 1 skipped, ruff/flake8/ty clean, black clean on all 9 edited files. 9b confirmed 2026-12-13 (user instruction) — full blind-spot checklist clean (single 0..1 `mode` iref → typed `modeIRef`, most-derived base `DiagnosticEnvModeElement`, verbatim spec Note + constr_1805, reader+writer coverage, order/quota/shape), `# Spec verified: R23-11` written; sync commit `d77881210`
 
-- [ ] `DiagnosticEnvBswModeElement` — DiagnosticEnvModeElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.46, p.90
-  - module: M2/AUTOSARTemplates/DiagnosticExtract/EnvironmentalCondition.py
-    - note (Step 8): MODE-IREF deferred — ModeInBswModuleDescriptionInstanceRef not yet modeled
-      (Rule 0001.10 placeholder RefType); identity read/write wired via MODE-ELEMENTS dispatch.
+- [x] `DiagnosticEnvBswModeElement` — DiagnosticEnvModeElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.46, p.90 — synced 2026-12-13 (9b confirmed, Rule 0007 move), commit `d3bf11c12`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm/EnvironmentalCondition.py (Rule 0007 move 2026-12-13; queued hint was DiagnosticExtract/EnvironmentalCondition.py)
+    - note (Step 8): MODE-IREF RESOLVED — `modeIRef: Optional[ModeInBswModuleDescriptionInstanceRef]` typed to the
+      stamped Table C.37 IRef (the old placeholder-RefType debt is gone); MODE-IREF read/write wired via
+      MODE-ELEMENTS dispatch.
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
   - [x] Step 3 — Implement model class (Green)
@@ -1122,14 +1123,15 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (96 passed / 0 failed, 3 files incl. Swc sibling); 9b deferred to batch confirmation (user instruction); sync commit `9b9020585`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package Dcm::EnvironmentalCondition, class sat in DiagnosticExtract/EnvironmentalCondition.py) → Rule 0007 move 2026-12-13: class + mirrored model test relocated into Dcm module, parser/writer imports, parser/writer test imports and stub-gate tuple updated, now-unused `cast`/`RefType` imports removed from the old module and test. 9a re-run 2026-12-13: audit PASS (all gates), 1130 targeted tests passed, full suite 26890 passed / 1 skipped, ruff/flake8/ty clean, black clean on all 9 edited files. 9b confirmed 2026-12-13 (user instruction) — full blind-spot checklist clean (single 0..1 `mode` iref → typed `modeIRef: Optional[ModeInBswModuleDescriptionInstanceRef]`, most-derived base `DiagnosticEnvModeElement`, verbatim spec Note + constr_1806, reader+writer coverage, order/quota/shape), `# Spec verified: R23-11` written; sync commit `d3bf11c12`
 
-- [ ] `DiagnosticSessionControl` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.47, p.93
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
+- [x] `DiagnosticSessionControl` — DiagnosticServiceInstance — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.47, p.93 — synced 2026-12-13 (9b confirmed, Rule 0007 move + base correction), commit `44743c978`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm/DiagnosticService/SessionControl.py (Rule 0007 move 2026-12-13; queued hint was GenericStructure/GeneralTemplateClasses/ARPackage.py)
     - note (Step 1): own table = DEXT Table 4.47 (md body L2676-2684, trailing caption L2674); Base
-      most-derived = `ARElement` (chain's DiagnosticServiceInstance contributes no modeled members —
-      ARElement-only sibling precedent DiagnosticProtocol); attrs `diagnosticSession` (ref →
-      `diagnosticSessionRef`), `sessionControlClass` (ref → `sessionControlClassRef`), both 0..1 RefType.
+      most-derived CORRECTED = `DiagnosticServiceInstance` (Table 4.26) — the queue's `ARElement`
+      claim was wrong: the base is modeled and contributes `ACCESS-PERMISSION-REF` on the wire;
+      attrs `diagnosticSession` (ref → `diagnosticSessionRef`), `sessionControlClass` (ref →
+      `sessionControlClassRef`), both 0..1 RefType.
     - note (Step 6): ARPackage element dispatch per the 5-place pattern (createDiagnosticSessionControl
       factory + readARPackageElements DIAGNOSTIC-SESSION-CONTROL branch + writeARPackageElement isinstance
       branch); wire order per XSD group L44381 — DIAGNOSTIC-SESSION-REF then SESSION-CONTROL-CLASS-REF;
@@ -1143,5 +1145,5 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (14 passed / 0 failed test_ARPackage.py::TestDiagnosticSessionControl, tests/test_armodel/parser/test_diagnostic_session_control.py, tests/test_armodel/writer/test_writer_diagnostic_session_control.py); 9b deferred to batch confirmation (user instruction); sync commit `a68f0804f`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed twice: LOCATION (spec package Dcm::DiagnosticService::SessionControl, class sat in the ARPackage.py mega-module) and SPEC-BASE (derived ARElement but the Base row's most-derived modeled class is DiagnosticServiceInstance). Fixed both in Step 1: new module SessionControl.py with class deriving DiagnosticServiceInstance, mirrored model test moved to Dcm/DiagnosticService/test_SessionControl.py, parser/writer imports, ARPackage factory import + __all__, models/__init__ export, parser/writer tests and stub-gate tuple updated. **Real defect found**: inherited ACCESS-PERMISSION-REF was silently dropped because read/writeDiagnosticSessionControl never called the DiagnosticServiceInstance helpers — now wired and pinned by parser/writer/round-trip tests. Class Note rewritten with the verbatim Tags tail. Deviation tracker updated. 9a re-run 2026-12-13: audit PASS (all gates), 1823 targeted tests passed, full suite 26892 passed / 1 skipped, ruff/flake8/ty clean, black clean on all 11 touched files. 9b confirmed 2026-12-13 (user instruction) — full blind-spot checklist clean (both 0..1 refs, most-derived base, no flattened/fabricated members, verbatim Notes, blank-line spacing, quota shape, reader+writer coverage incl. the inherited wire element, XSD write order), `# Spec verified: R23-11` written; sync commit `44743c978`
 
