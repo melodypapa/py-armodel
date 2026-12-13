@@ -1125,12 +1125,13 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed (LOCATION: spec package Dcm::EnvironmentalCondition, class sat in DiagnosticExtract/EnvironmentalCondition.py) → Rule 0007 move 2026-12-13: class + mirrored model test relocated into Dcm module, parser/writer imports, parser/writer test imports and stub-gate tuple updated, now-unused `cast`/`RefType` imports removed from the old module and test. 9a re-run 2026-12-13: audit PASS (all gates), 1130 targeted tests passed, full suite 26890 passed / 1 skipped, ruff/flake8/ty clean, black clean on all 9 edited files. 9b confirmed 2026-12-13 (user instruction) — full blind-spot checklist clean (single 0..1 `mode` iref → typed `modeIRef: Optional[ModeInBswModuleDescriptionInstanceRef]`, most-derived base `DiagnosticEnvModeElement`, verbatim spec Note + constr_1806, reader+writer coverage, order/quota/shape), `# Spec verified: R23-11` written; sync commit `d3bf11c12`
 
-- [ ] `DiagnosticSessionControl` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.47, p.93
-  - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
+- [x] `DiagnosticSessionControl` — DiagnosticServiceInstance — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.47, p.93 — synced 2026-12-13 (9b confirmed, Rule 0007 move + base correction), commit `44743c978`
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm/DiagnosticService/SessionControl.py (Rule 0007 move 2026-12-13; queued hint was GenericStructure/GeneralTemplateClasses/ARPackage.py)
     - note (Step 1): own table = DEXT Table 4.47 (md body L2676-2684, trailing caption L2674); Base
-      most-derived = `ARElement` (chain's DiagnosticServiceInstance contributes no modeled members —
-      ARElement-only sibling precedent DiagnosticProtocol); attrs `diagnosticSession` (ref →
-      `diagnosticSessionRef`), `sessionControlClass` (ref → `sessionControlClassRef`), both 0..1 RefType.
+      most-derived CORRECTED = `DiagnosticServiceInstance` (Table 4.26) — the queue's `ARElement`
+      claim was wrong: the base is modeled and contributes `ACCESS-PERMISSION-REF` on the wire;
+      attrs `diagnosticSession` (ref → `diagnosticSessionRef`), `sessionControlClass` (ref →
+      `sessionControlClassRef`), both 0..1 RefType.
     - note (Step 6): ARPackage element dispatch per the 5-place pattern (createDiagnosticSessionControl
       factory + readARPackageElements DIAGNOSTIC-SESSION-CONTROL branch + writeARPackageElement isinstance
       branch); wire order per XSD group L44381 — DIAGNOSTIC-SESSION-REF then SESSION-CONTROL-CLASS-REF;
@@ -1144,5 +1145,5 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-01 (14 passed / 0 failed test_ARPackage.py::TestDiagnosticSessionControl, tests/test_armodel/parser/test_diagnostic_session_control.py, tests/test_armodel/writer/test_writer_diagnostic_session_control.py); 9b deferred to batch confirmation (user instruction); sync commit `a68f0804f`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — entry audit FAILed twice: LOCATION (spec package Dcm::DiagnosticService::SessionControl, class sat in the ARPackage.py mega-module) and SPEC-BASE (derived ARElement but the Base row's most-derived modeled class is DiagnosticServiceInstance). Fixed both in Step 1: new module SessionControl.py with class deriving DiagnosticServiceInstance, mirrored model test moved to Dcm/DiagnosticService/test_SessionControl.py, parser/writer imports, ARPackage factory import + __all__, models/__init__ export, parser/writer tests and stub-gate tuple updated. **Real defect found**: inherited ACCESS-PERMISSION-REF was silently dropped because read/writeDiagnosticSessionControl never called the DiagnosticServiceInstance helpers — now wired and pinned by parser/writer/round-trip tests. Class Note rewritten with the verbatim Tags tail. Deviation tracker updated. 9a re-run 2026-12-13: audit PASS (all gates), 1823 targeted tests passed, full suite 26892 passed / 1 skipped, ruff/flake8/ty clean, black clean on all 11 touched files. 9b confirmed 2026-12-13 (user instruction) — full blind-spot checklist clean (both 0..1 refs, most-derived base, no flattened/fabricated members, verbatim Notes, blank-line spacing, quota shape, reader+writer coverage incl. the inherited wire element, XSD write order), `# Spec verified: R23-11` written; sync commit `44743c978`
 

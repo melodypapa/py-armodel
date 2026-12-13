@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 958 | 50.1% |
+| [x] Done | 959 | 50.1% |
 | [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 927 | 48.5% |
+| [ ] Deferred | 926 | 48.4% |
 | [ ] Implemented | 10 | 0.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 0 | 0.0% |
@@ -705,7 +705,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticServiceSwMapping`                            | [ ] Deferred| 0f2a3876e3                               | Group26          |
 | `DiagnosticServiceTable`                                | [x] Done    | 9bd6fadae5                               | Group7           |
 | `DiagnosticSession`                                     | [x] Done    | 06d4e49a26                               | Group7           |
-| `DiagnosticSessionControl`                              | [ ] Deferred| a68f0804fd                               | Group23          |
+| `DiagnosticSessionControl`                              | [x] Done    | 44743c978a                               | Group23          |
 | `DiagnosticSessionControlClass`                         | [ ] Deferred| 8145a0178a                               | Group24          |
 | `DiagnosticSignificanceEnum`                            | [ ] Deferred| 9d20f1f7ce                               | Group25          |
 | `DiagnosticStartRoutine`                                | [ ] Deferred| 30d5576f71                               | Group24          |
