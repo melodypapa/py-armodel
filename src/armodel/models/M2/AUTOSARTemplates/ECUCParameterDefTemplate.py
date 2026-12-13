@@ -2004,10 +2004,11 @@ class EcucDefinitionCollection(AtpBlueprintable):
 
     # EcucDefinitionCollection method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.1, p.25
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addModuleRef  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getModuleRefs [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] addModuleRef  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
@@ -2021,7 +2022,7 @@ class EcucDefinitionCollection(AtpBlueprintable):
         """
         return self.moduleRefs
 
-    def addModuleRef(self, value: RefType):
+    def addModuleRef(self, value: Optional[RefType]) -> EcucDefinitionCollection:
         """
         References to the module definitions of individual software modules.
         A None value is a no-op.
