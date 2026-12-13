@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 898 | 45.4% |
+| [x] Done | 899 | 45.5% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 945 | 47.8% |
+| [ ] Deferred | 944 | 47.8% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 59 | 3.0% |
@@ -829,7 +829,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EcuResourceEstimation`                                 | [ ] Deferred| N/A                                      | Group31          |
 | `EcuStateMgrUserNeeds`                                  | [x] Done    | 6b31696dff                               | Group4           |
 | `EcuTiming`                                             | [ ] Deferred| N/A                                      | Group35          |
-| `EcucAbstractConfigurationClass`                        | [ ] Deferred| 6549a18aee                               | Group26          |
+| `EcucAbstractConfigurationClass`                        | [x] Done    | b0870a85cc                               | Group26          |
 | `EcucAbstractExternalReferenceDef`                      | [ ] Deferred| af8e9109c7                               | Group26          |
 | `EcucAbstractInternalReferenceDef`                      | [ ] Deferred| 0035a3d952                               | Group26          |
 | `EcucAbstractReferenceDef`                              | [ ] Deferred| 1475d37c0d                               | Group26          |
