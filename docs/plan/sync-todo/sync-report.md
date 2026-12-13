@@ -837,7 +837,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EcucAbstractStringParamDef`                            | [ ] Deferred| 024153f73a                               | Group26          |
 | `EcucAddInfoParamDef`                                   | [ ] Deferred| cf5c0e3618                               | Group26          |
 | `EcucAddInfoParamValue`                                 | [ ] Deferred| 0c30fe6b6b                               | Group27          |
-| `EcucAffectionEnum`                                     | [x] Done    | N/A                                      | Group26          |
+| `EcucAffectionEnum`                                     | [x] Done    | a8b0287cd1                               | Group26          |
 | `EcucBooleanParamDef`                                   | [x] Done    | b40b99238a                               | Group19          |
 | `EcucChoiceContainerDef`                                | [x] Done    | cab73ea931                               | Group26          |
 | `EcucChoiceReferenceDef`                                | [ ] Deferred| b85e3d5202                               | Group26          |

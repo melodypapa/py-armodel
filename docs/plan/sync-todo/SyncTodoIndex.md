@@ -1349,7 +1349,7 @@ Status: **15/78** completed
 | `EcucDestinationUriNestingContractEnum`         | [ ] Pending* | 9a8cb02be7 |
 | `EcucDerivationSpecification`                   | [ ] Pending* | 91a9e3ee35 |
 | `EcucQuery`                                     | [ ] Pending* | 8bb9dbd181 |
-| `EcucAffectionEnum`                             | [x] Done     | N/A        |
+| `EcucAffectionEnum`                             | [x] Done     | a8b0287cd1 |
 
 ## Group27
 
