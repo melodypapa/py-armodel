@@ -13,6 +13,7 @@ import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucContainerDef
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -60,6 +61,7 @@ class TestReadEcucContainerDef:
         assert len(cfg_classes) == 1
         assert cfg_classes[0].getConfigClass().getValue() == "POST-BUILD"
         assert cfg_classes[0].getConfigVariant().getValue() == "VARIANT-POST-BUILD"
+        assert isinstance(holder.getOrigin(), String)
         assert holder.getOrigin().getValue() == "VENDOR"
         assert holder.getPostBuildChangeable().getValue() is True
         assert holder.getPostBuildVariantMultiplicity().getValue() is True

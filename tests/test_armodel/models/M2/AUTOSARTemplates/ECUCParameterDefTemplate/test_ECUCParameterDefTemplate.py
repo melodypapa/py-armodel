@@ -28,6 +28,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucConfigurationClassAffection,
     EcucConfigurationClassEnum,
     EcucConfigurationVariantEnum,
+    EcucContainerDef,
     EcucDefinitionCollection,
     EcucDefinitionElement,
     EcucDerivationSpecification,
@@ -62,6 +63,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucValueConfigurationClass,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import AREnum, Boolean, CIdentifier, Float, Limit, RefType, String
 from armodel.models.M2.MSR.Documentation.BlockElements.Formula import MlFormula
 
@@ -236,6 +238,12 @@ class TestEcucDefinitionElement:
     This class contains test methods for validating the behavior of
     the EcucDefinitionElement class, including that it is abstract.
     """
+
+    def test_derives_identifiable(self):
+        """
+        Test that EcucDefinitionElement derives Identifiable per the Table 2.6 Base row.
+        """
+        assert EcucDefinitionElement.__mro__[1] is Identifiable
 
     def test_is_abstract(self):
         """
@@ -752,6 +760,12 @@ class TestEcucContainerDef:
     the EcucContainerDef class, including its initialization and methods.
     """
 
+    def test_derives_ecuc_definition_element(self):
+        """
+        Test that EcucContainerDef derives EcucDefinitionElement per the Table 2.3 Base row.
+        """
+        assert EcucContainerDef.__mro__[1] is EcucDefinitionElement
+
     def test_initialization(self):
         """
         Test EcucContainerDef subclass initialization.
@@ -878,6 +892,28 @@ class TestEcucCommonAttributes:
     instantiate it directly raises a TypeError.
     """
 
+    def test_derives_ecuc_definition_element(self):
+        """
+        Test that EcucCommonAttributes derives EcucDefinitionElement per the Table 2.8 Base row.
+        """
+        assert EcucCommonAttributes.__mro__[1] is EcucDefinitionElement
+
+    def test_accessor_return_annotations(self):
+        """
+        Test that the EcucCommonAttributes setter/add accessors declare their return type.
+        """
+        for accessor in (
+            EcucCommonAttributes.setConfigurationClassAffection,
+            EcucCommonAttributes.addImplementationConfigClass,
+            EcucCommonAttributes.addMultiplicityConfigClass,
+            EcucCommonAttributes.setOrigin,
+            EcucCommonAttributes.setPostBuildVariantMultiplicity,
+            EcucCommonAttributes.setPostBuildVariantValue,
+            EcucCommonAttributes.setRequiresIndex,
+            EcucCommonAttributes.addValueConfigClass,
+        ):
+            assert get_type_hints(accessor)["return"] is EcucCommonAttributes
+
     def test_abstract_instantiation_raises_error(self):
         """
         Test that EcucCommonAttributes cannot be directly instantiated.
@@ -969,8 +1005,6 @@ class TestEcucCommonAttributes:
         value_config = EcucValueConfigurationClass()
         result = concrete.addValueConfigClass(value_config)
         assert result == concrete
-        # Note: There's an issue in the source code - getValueConfigClasses returns EcucValueConfigurationClass
-        # instead of List[EcucValueConfigurationClass], so I'll test adding to the list
         assert value_config in concrete.getValueConfigClasses()
 
 
@@ -2115,6 +2149,12 @@ class TestEcucFloatParamDef:
 
 
 class TestEcucChoiceContainerDef:
+    def test_derives_ecuc_container_def(self):
+        """
+        Test that EcucChoiceContainerDef derives EcucContainerDef per the Table 2.5 Base row.
+        """
+        assert EcucChoiceContainerDef.__mro__[1] is EcucContainerDef
+
     def test_initialization(self):
         document = AUTOSAR.getInstance()
         parent = document.createARPackage("AUTOSAR")
@@ -2168,6 +2208,12 @@ class TestEcucParamConfContainerDef:
     This class contains test methods for validating the behavior of
     the EcucParamConfContainerDef class, including its initialization and methods.
     """
+
+    def test_derives_ecuc_container_def(self):
+        """
+        Test that EcucParamConfContainerDef derives EcucContainerDef per the Table 2.4 Base row.
+        """
+        assert EcucParamConfContainerDef.__mro__[1] is EcucContainerDef
 
     def test_initialization(self):
         """
@@ -2328,6 +2374,44 @@ class TestEcucParamConfContainerDef:
         assert duplicate is linker_symbol_def
         assert len(param_conf_container.getParameters()) == 1
 
+    def test_create_ecuc_add_info_and_multiline_param_def(self):
+        """
+        Test createEcucAddInfoParamDef and createEcucMultilineStringParamDef append typed parameters (Table 2.4 parameter row).
+        """
+        document = AUTOSAR.getInstance()
+        parent = document.createARPackage("TestPackage")
+        param_conf_container = EcucParamConfContainerDef(parent, "TestParamConfContainerDef")
+
+        add_info_def = param_conf_container.createEcucAddInfoParamDef("TestAddInfo")
+        assert isinstance(add_info_def, EcucAddInfoParamDef)
+        assert add_info_def.getShortName() == "TestAddInfo"
+        assert param_conf_container.getParameters() == [add_info_def]
+        assert param_conf_container.createEcucAddInfoParamDef("TestAddInfo") is add_info_def
+
+        multiline_def = param_conf_container.createEcucMultilineStringParamDef("TestMultiline")
+        assert isinstance(multiline_def, EcucMultilineStringParamDef)
+        assert param_conf_container.getParameters() == [add_info_def, multiline_def]
+        assert param_conf_container.createEcucMultilineStringParamDef("TestMultiline") is multiline_def
+
+    def test_create_ecuc_uri_and_foreign_reference_def(self):
+        """
+        Test createEcucUriReferenceDef and createEcucForeignReferenceDef append typed references (Table 2.4 reference row).
+        """
+        document = AUTOSAR.getInstance()
+        parent = document.createARPackage("TestPackage")
+        param_conf_container = EcucParamConfContainerDef(parent, "TestParamConfContainerDef")
+
+        uri_ref = param_conf_container.createEcucUriReferenceDef("TestUriRef")
+        assert isinstance(uri_ref, EcucUriReferenceDef)
+        assert uri_ref.getShortName() == "TestUriRef"
+        assert param_conf_container.getReferences() == [uri_ref]
+        assert param_conf_container.createEcucUriReferenceDef("TestUriRef") is uri_ref
+
+        foreign_ref = param_conf_container.createEcucForeignReferenceDef("TestForeignRef")
+        assert isinstance(foreign_ref, EcucForeignReferenceDef)
+        assert param_conf_container.getReferences() == [uri_ref, foreign_ref]
+        assert param_conf_container.createEcucForeignReferenceDef("TestForeignRef") is foreign_ref
+
     def test_get_methods(self):
         """
         Test EcucParamConfContainerDef getter methods.
@@ -2351,6 +2435,13 @@ class TestEcucModuleDef:
         document = AUTOSAR.getInstance()
         pkg = document.createARPackage("PkgModuleDef")
         return EcucModuleDef(pkg, "Md")
+
+    def test_derives_ecuc_definition_element(self):
+        """
+        Test that EcucModuleDef derives EcucDefinitionElement per the Table 2.2 Base row.
+        """
+        assert EcucModuleDef.__mro__[1] is EcucDefinitionElement
+        assert EcucModuleDef.__mro__[2] is AtpBlueprintable
 
     def test_initialization(self):
         """

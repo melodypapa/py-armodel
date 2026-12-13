@@ -831,7 +831,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         """
         return self.configurationClassAffection
 
-    def setConfigurationClassAffection(self, value: Optional[EcucConfigurationClassAffection]):
+    def setConfigurationClassAffection(self, value: Optional[EcucConfigurationClassAffection]) -> EcucCommonAttributes:
         """
         Specifies whether changes on this parameter have some affection on other parameters.
         A None value is a no-op and does not overwrite an existing configurationClassAffection.
@@ -846,7 +846,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         """
         return self.implementationConfigClasses
 
-    def addImplementationConfigClass(self, value: EcucImplementationConfigurationClass):
+    def addImplementationConfigClass(self, value: EcucImplementationConfigurationClass) -> EcucCommonAttributes:
         """
         Specifies in which ConfigurationClass this parameter or reference is available for which ConfigurationVariant. This aggregation is optional if the surrounding EcucModuleDef has the category STANDARDIZED_MODULE_DEFINITION. If the category attribute of the EcucModuleDef is set to VENDOR_SPECIFIC_MODULE_DEFINITION then this aggregation is mandatory. Tags: xml.namePlural=IMPLEMENTATION-CONFIG-CLASSES
         A None value is a no-op.
@@ -861,7 +861,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         """
         return self.multiplicityConfigClasses
 
-    def addMultiplicityConfigClass(self, value: EcucMultiplicityConfigurationClass):
+    def addMultiplicityConfigClass(self, value: EcucMultiplicityConfigurationClass) -> EcucCommonAttributes:
         """
         Specifies in which MultiplicityConfigurationClass this parameter or reference is available in a particular ConfigurationVariant. This aggregation is optional if the surrounding EcucModuleDef has the Category STANDARDIZED_MODULE_DEFINITION. If the category attribute of the EcucModuleDef is set to VENDOR_SPECIFIC_MODULE_DEFINITION, then this aggregation is mandatory. Tags: xml.namePlural=MULTIPLICITY-CONFIG-CLASSES
         A None value is a no-op.
@@ -876,7 +876,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         """
         return self.origin
 
-    def setOrigin(self, value: Optional[String]):
+    def setOrigin(self, value: Optional[String]) -> EcucCommonAttributes:
         """
         String specifying if this configuration parameter is an AUTOSAR standardized configuration parameter or if the parameter is hardware- or vendor-specific.
         A None value is a no-op and does not overwrite an existing origin.
@@ -891,7 +891,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         """
         return self.postBuildVariantMultiplicity
 
-    def setPostBuildVariantMultiplicity(self, value: Optional[Boolean]):
+    def setPostBuildVariantMultiplicity(self, value: Optional[Boolean]) -> EcucCommonAttributes:
         """
         Indicates if a parameter or a reference may have different number of instances in different post-build variants (previously known as post-build selectable configuration sets). TRUE means yes, FALSE means no.
         A None value is a no-op and does not overwrite an existing postBuildVariantMultiplicity.
@@ -906,7 +906,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         """
         return self.postBuildVariantValue
 
-    def setPostBuildVariantValue(self, value: Optional[Boolean]):
+    def setPostBuildVariantValue(self, value: Optional[Boolean]) -> EcucCommonAttributes:
         """
         Indicates if a parameter or a reference may have different value in different post-build variants (previously known as post-build selectable configuration sets). TRUE means yes, FALSE means no.
         A None value is a no-op and does not overwrite an existing postBuildVariantValue.
@@ -921,7 +921,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         """
         return self.requiresIndex
 
-    def setRequiresIndex(self, value: Optional[Boolean]):
+    def setRequiresIndex(self, value: Optional[Boolean]) -> EcucCommonAttributes:
         """
         Used to define whether the value element for this definition shall be provided with an index.
         A None value is a no-op and does not overwrite an existing requiresIndex.
@@ -936,7 +936,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         """
         return self.valueConfigClasses
 
-    def addValueConfigClass(self, value: EcucValueConfigurationClass):
+    def addValueConfigClass(self, value: EcucValueConfigurationClass) -> EcucCommonAttributes:
         """
         Specifies in which ValueConfigurationClass this parameter or reference is available in a particular ConfigurationVariant. This aggregation is optional if the surrounding EcucModuleDef has the Category STANDARDIZED_MODULE_DEFINITION. If the category attribute of the EcucModuleDef is set to VENDOR_SPECIFIC_MODULE_DEFINITION, then this aggregation is mandatory. Tags: xml.namePlural=VALUE-CONFIG-CLASSES
         A None value is a no-op.

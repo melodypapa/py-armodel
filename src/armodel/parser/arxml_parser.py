@@ -15898,16 +15898,22 @@ class ARXMLParser(AbstractARXMLParser):
         def_element.setLowerMultiplicity(self.getChildElementOptionalPositiveInteger(element, "LOWER-MULTIPLICITY"))
         def_element.setUpperMultiplicity(self.getChildElementOptionalPositiveInteger(element, "UPPER-MULTIPLICITY"))
         def_element.setUpperMultiplicityInfinite(self.getChildElementOptionalBooleanValue(element, "UPPER-MULTIPLICITY-INFINITE"))
-        def_element.setScope(cast(Optional[EcucScopeEnum], self.getChildElementOptionalLiteral(element, "SCOPE")))
+        def_element.setScope(self.getChildElementOptionalEnumValue(element, "SCOPE", EcucScopeEnum))
 
     def readEcucModuleDefSupportedConfigVariants(self, element: ET.Element, module_def: EcucModuleDef):
         for variant in self.getChildElementLiteralValueList(element, "SUPPORTED-CONFIG-VARIANTS/SUPPORTED-CONFIG-VARIANT"):
-            module_def.addSupportedConfigVariant(cast(Optional[EcucConfigurationVariantEnum], variant))
+            enum_value = EcucConfigurationVariantEnum()
+            try:
+                enum_value.setValue(variant.getValue())
+            except ValueError:
+                self.notImplemented("Unsupported SUPPORTED-CONFIG-VARIANT <%s>" % variant.getValue())
+                continue
+            module_def.addSupportedConfigVariant(enum_value)
 
     def readEcucAbstractConfigurationClass(self, element: ET.Element, cfg_class: EcucAbstractConfigurationClass):
         self.readARObject(element, cfg_class)
-        cfg_class.setConfigClass(cast(Optional[EcucConfigurationClassEnum], self.getChildElementOptionalLiteral(element, "CONFIG-CLASS")))
-        cfg_class.setConfigVariant(cast(Optional[EcucConfigurationVariantEnum], self.getChildElementOptionalLiteral(element, "CONFIG-VARIANT")))
+        cfg_class.setConfigClass(self.getChildElementOptionalEnumValue(element, "CONFIG-CLASS", EcucConfigurationClassEnum))
+        cfg_class.setConfigVariant(self.getChildElementOptionalEnumValue(element, "CONFIG-VARIANT", EcucConfigurationVariantEnum))
 
     def readEcucMultiplicityConfigurationClass(self, element: ET.Element, cfg_class: EcucMultiplicityConfigurationClass):
         self.readEcucAbstractConfigurationClass(element, cfg_class)
@@ -15967,11 +15973,7 @@ class ARXMLParser(AbstractARXMLParser):
         container_def.setPostBuildChangeable(self.getChildElementOptionalBooleanValue(element, "POST-BUILD-CHANGEABLE"))
         container_def.setPostBuildVariantMultiplicity(self.getChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY"))
         container_def.setRequiresIndex(self.getChildElementOptionalBooleanValue(element, "REQUIRES-INDEX"))
-        origin_lit = self.getChildElementOptionalLiteral(element, "ORIGIN")
-        if origin_lit is not None:
-            origin = String()
-            origin.setValue(origin_lit.getValue())
-            container_def.setOrigin(origin)
+        container_def.setOrigin(self.getChildElementOptionalString(element, "ORIGIN"))
 
     def getEcucDestinationUriRefs(self, element: ET.Element) -> List[EcucDestinationUriDefRefType]:
         uri_refs = []
@@ -16115,7 +16117,7 @@ class ARXMLParser(AbstractARXMLParser):
             common_attrs.addImplementationConfigClass(impl_cfg_class)
         for cfg_class in self.getEcucMultiplicityConfigurationClasses(element):
             common_attrs.addMultiplicityConfigClass(cfg_class)
-        common_attrs.setOrigin(cast(Optional[String], self.getChildElementOptionalLiteral(element, "ORIGIN")))
+        common_attrs.setOrigin(self.getChildElementOptionalString(element, "ORIGIN"))
         common_attrs.setPostBuildVariantMultiplicity(self.getChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY"))
         common_attrs.setPostBuildVariantValue(self.getChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-VALUE"))
         common_attrs.setRequiresIndex(self.getChildElementOptionalBooleanValue(element, "REQUIRES-INDEX"))
@@ -16402,7 +16404,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readEcucModuleDef(self, element: ET.Element, module_def: EcucModuleDef):
         self.logger.debug("Read EcucModuleDef <%s>" % module_def.getShortName())
         self.readEcucDefinitionElement(element, module_def)
-        module_def.setApiServicePrefix(cast(Optional[CIdentifier], self.getChildElementOptionalLiteral(element, "API-SERVICE-PREFIX")))
+        module_def.setApiServicePrefix(self.getChildElementOptionalCIdentifier(element, "API-SERVICE-PREFIX"))
         module_def.setPostBuildVariantSupport(self.getChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-SUPPORT"))
         module_def.setRefinedModuleDefRef(self.getChildElementOptionalRefType(element, "REFINED-MODULE-DEF-REF"))
         self.readEcucModuleDefSupportedConfigVariants(element, module_def)

@@ -13304,19 +13304,19 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalPositiveInteger(element, "LOWER-MULTIPLICITY", cast(Integer, def_element.getLowerMultiplicity()))
         self.setChildElementOptionalPositiveInteger(element, "UPPER-MULTIPLICITY", cast(Integer, def_element.getUpperMultiplicity()))
         self.setChildElementOptionalBooleanValue(element, "UPPER-MULTIPLICITY-INFINITE", def_element.getUpperMultiplicityInfinite())
-        self.setChildElementOptionalLiteral(element, "SCOPE", def_element.getScope())
+        self.setChildElementOptionalEnumValue(element, "SCOPE", def_element.getScope())
 
     def writeEcucModuleDefSupportedConfigVariants(self, element: ET.Element, module_def: EcucModuleDef):
         variants = module_def.getSupportedConfigVariants()
         if len(variants) > 0:
             child_element = ET.SubElement(element, "SUPPORTED-CONFIG-VARIANTS")
             for variant in variants:
-                self.setChildElementOptionalLiteral(child_element, "SUPPORTED-CONFIG-VARIANT", variant)
+                self.setChildElementOptionalEnumValue(child_element, "SUPPORTED-CONFIG-VARIANT", variant)
 
     def writeEcucAbstractConfigurationClass(self, element: ET.Element, cfg_class: EcucAbstractConfigurationClass):
         self.writeARObject(element, cfg_class)
-        self.setChildElementOptionalLiteral(element, "CONFIG-CLASS", cfg_class.getConfigClass())
-        self.setChildElementOptionalLiteral(element, "CONFIG-VARIANT", cfg_class.getConfigVariant())
+        self.setChildElementOptionalEnumValue(element, "CONFIG-CLASS", cfg_class.getConfigClass())
+        self.setChildElementOptionalEnumValue(element, "CONFIG-VARIANT", cfg_class.getConfigVariant())
 
     def writeEcucMultiplicityConfigurationClass(self, element: ET.Element, cfg_class: EcucMultiplicityConfigurationClass):
         if cfg_class is not None:
@@ -13388,7 +13388,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeEcucConfigurationClassAffection(element, common_attrs.getConfigurationClassAffection())
         self.setEcucImplementationConfigClasses(element, common_attrs.getImplementationConfigClasses())
         self.setEcucMultiplicityConfigClasses(element, common_attrs.getMultiplicityConfigClasses())
-        self.setChildElementOptionalLiteral(element, "ORIGIN", common_attrs.getOrigin())
+        self.setChildElementOptionalString(element, "ORIGIN", common_attrs.getOrigin())
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY", common_attrs.getPostBuildVariantMultiplicity())
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-VALUE", common_attrs.getPostBuildVariantValue())
         self.setChildElementOptionalBooleanValue(element, "REQUIRES-INDEX", common_attrs.getRequiresIndex())
@@ -13589,7 +13589,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeEcucDefinitionElement(element, container_def)
         self.setEcucDestinationUriRefs(element, container_def.getDestinationUriRefs())
         self.setEcucMultiplicityConfigClasses(element, container_def.getMultiplicityConfigClasses())
-        self.setChildElementOptionalLiteral(element, "ORIGIN", container_def.getOrigin())
+        self.setChildElementOptionalString(element, "ORIGIN", container_def.getOrigin())
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-CHANGEABLE", container_def.getPostBuildChangeable())
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY", container_def.getPostBuildVariantMultiplicity())
         self.setChildElementOptionalBooleanValue(element, "REQUIRES-INDEX", container_def.getRequiresIndex())
@@ -13738,7 +13738,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.logger.debug("Write EcucModuleDef <%s>" % module_def.getShortName())
             child_element = ET.SubElement(element, "ECUC-MODULE-DEF")
             self.writeEcucDefinitionElement(child_element, module_def)
-            self.setChildElementOptionalLiteral(child_element, "API-SERVICE-PREFIX", module_def.getApiServicePrefix())
+            self.setChildElementOptionalCIdentifier(child_element, "API-SERVICE-PREFIX", module_def.getApiServicePrefix())
             self.setChildElementOptionalBooleanValue(child_element, "POST-BUILD-VARIANT-SUPPORT", module_def.getPostBuildVariantSupport())
             self.setChildElementOptionalRefType(child_element, "REFINED-MODULE-DEF-REF", module_def.getRefinedModuleDefRef())
             self.writeEcucModuleDefSupportedConfigVariants(child_element, module_def)

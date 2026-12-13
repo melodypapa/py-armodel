@@ -129,7 +129,7 @@ class ARXMLWriterR23_11(ARXMLWriter):
         self.writeEcucDefinitionElement(element, container_def)
         self.setEcucDestinationUriRefs(element, container_def.getDestinationUriRefs())
         self.setEcucMultiplicityConfigClasses(element, container_def.getMultiplicityConfigClasses())
-        self.setChildElementOptionalLiteral(element, "ORIGIN", container_def.getOrigin())
+        self.setChildElementOptionalString(element, "ORIGIN", container_def.getOrigin())
         if container_def.getPostBuildChangeable() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "POST-BUILD-CHANGEABLE", "R23-11")
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY", container_def.getPostBuildVariantMultiplicity())
