@@ -30,7 +30,6 @@ class HwType(ARElement, HwDescriptionEntity):
 
     # HwType method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.3, p.17
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -259,7 +258,6 @@ class HwCategory(ARElement):
 
     # HwCategory method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.11, p.24
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__              [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
     # [x] createHwAttributeDef  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11

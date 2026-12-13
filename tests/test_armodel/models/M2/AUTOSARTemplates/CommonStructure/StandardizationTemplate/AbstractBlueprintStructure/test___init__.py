@@ -184,11 +184,12 @@ class TestAtpBlueprintSpecContract:
 
     def test_exact_own_field_set(self):
         """
-        Rule 0001.3 / 0001.11: the __init__ declares EXACTLY the one spec attribute
-        (blueprintPolicy, * aggr -> blueprintPolicys) and nothing else.
+        Rule 0001.3 / 0001.11: the __init__ declares EXACTLY the one Table D.11 attribute
+        (blueprintPolicy, * aggr -> blueprintPolicys) plus the Rule 0019 legacy
+        shortNamePattern member, and nothing else.
         """
         fields = re.findall(r"self\.(\w+)\s*:", inspect.getsource(AtpBlueprint.__init__))
-        assert fields == ["blueprintPolicys"]
+        assert fields == ["blueprintPolicys", "shortNamePattern"]
 
     def test_field_pep526_annotated_typed_list(self):
         """
@@ -222,7 +223,7 @@ class TestAtpBlueprintSpecContract:
         add -> get for the single displayed blueprintPolicy row.
         """
         accessors = re.findall(r"def (add\w+|get\w+|set\w+|create\w+)", inspect.getsource(AtpBlueprint))
-        assert accessors == ["addBlueprintPolicy", "getBlueprintPolicys"]
+        assert accessors == ["addBlueprintPolicy", "getBlueprintPolicys", "getShortNamePattern", "setShortNamePattern"]
 
     def test_member_docstrings_exact(self):
         """
@@ -232,6 +233,76 @@ class TestAtpBlueprintSpecContract:
         note = "This role indicates whether the blueprintable element will be modifiable or not modifiable."
         assert AtpBlueprint.addBlueprintPolicy.__doc__ == note + " A None value is a no-op and does not append to blueprintPolicys."
         assert AtpBlueprint.getBlueprintPolicys.__doc__ == note
+
+
+class TestAtpBlueprintLegacyShortNamePattern:
+    """
+    Rule 0019 legacy member: shortNamePattern (R4.1.3 AUTOSAR_TPS_StandardizationTemplate
+    Table 4.1, p.32 -- String, 0..1, attr, Tags: atp.Status=obsolete). Absent from the
+    R23-11 Table D.11 and dropped in R4.2.1 (R4.2.1 Table 4.2 / R4.3.1 Table 4.2 list
+    only blueprintPolicy), but the R23-11 XSD group ATP-BLUEPRINT (AUTOSAR_00052.xsd
+    L6652) still declares SHORT-NAME-PATTERN (L6672, atp.Status="removed"), so a
+    schema-valid document may carry it and it must survive parse -> write.
+    """
+
+    NOTE = (
+        "This attribute represents the pattern which shall be used to build the shortName of the derived elements. "
+        "As of now it is modeled as a String. In general it should follow the pattern: "
+        'pattern = (placeholder | namePart)* placeholder = "{" namePart "}" namePart = identifier | "_" '
+        "This is subject to be refined in subsequent versions. "
+        "Note that this is marked as obsolete. Use the xml attribute namePattern instead as it applies to Identifier and CIdentifier (shortName, symbol etc.) "
+        "Tags: atp.Status=obsolete"
+    )
+
+    def test_default_none(self):
+        """
+        Rule 0001.5 / 0003: shortNamePattern (String, 0..1, attr) is Optional[String]
+        and defaults to None.
+        """
+        parent = AUTOSAR.getInstance()
+        ar_root = parent.createARPackage("AUTOSAR")
+        obj = ConcreteAtpBlueprint(ar_root, "TestBlueprint")
+        assert obj.getShortNamePattern() is None
+
+    def test_field_is_optional_string_pep526(self):
+        """
+        Rule 0003: the member is a PEP 526 annotated Optional[String] (no # type: comment).
+        """
+        src = inspect.getsource(AtpBlueprint.__init__)
+        assert re.search(r"self\.shortNamePattern\s*:\s*Optional\[String\]\s*=\s*None", src)
+        assert "# type:" not in src
+
+    def test_set_get_round_trip_and_none_noop(self):
+        """
+        Rule 0004: setShortNamePattern stores the value, returns self (chaining), and a
+        None value is a no-op that keeps the previous value.
+        """
+        parent = AUTOSAR.getInstance()
+        ar_root = parent.createARPackage("AUTOSAR")
+        obj = ConcreteAtpBlueprint(ar_root, "TestBlueprint")
+
+        value = String()
+        value.setValue("{shortName}_v1")
+        assert obj.setShortNamePattern(value) is obj
+        assert obj.getShortNamePattern() is value
+
+        obj.setShortNamePattern(None)
+        assert obj.getShortNamePattern() is value
+
+    def test_member_docstrings_verbatim(self):
+        """
+        Rule 0012.2.5 / 0019: getter/setter docstrings copy the R4.1.3 Table 4.1 Note
+        verbatim including the Tags: tail; the setter appends the None-no-op sentence.
+        """
+        assert AtpBlueprint.getShortNamePattern.__doc__ == self.NOTE
+        assert AtpBlueprint.setShortNamePattern.__doc__ == self.NOTE + " A None value is a no-op and is not set."
+
+    def test_inline_comment_verbatim(self):
+        """
+        Rule 0012.2.5.2: the __init__ member comment carries the same verbatim Note + tail.
+        """
+        src = inspect.getsource(AtpBlueprint.__init__)
+        assert self.NOTE in src
 
 
 class ConcreteBlueprintPolicy(BlueprintPolicy):

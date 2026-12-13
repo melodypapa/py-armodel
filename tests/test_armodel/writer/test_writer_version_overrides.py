@@ -8,7 +8,7 @@ import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticEventInfoNeeds, DiagnosticEventNeeds, DtcKindEnum
-from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucParamConfContainerDef
+from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucAffectionEnum, EcucConfigurationClassAffection, EcucParamConfContainerDef
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwPin
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, HandleTerminationAndRestartEnum, PositiveInteger, RefType, String
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import RPortPrototype
@@ -120,6 +120,21 @@ def test_r23_11_drops_r4_3_1_only_members():
     needs = DiagnosticEventInfoNeeds(_package(), "InfoNeeds").setDtcKind(DtcKindEnum().setValue(DtcKindEnum.EMISSION_RELATED_DTC))
     writer.writeDiagnosticEventInfoNeeds(parent, needs)
     assert "DTC-KIND" not in _children(parent, "DIAGNOSTIC-EVENT-INFO-NEEDS")
+
+
+def test_r23_11_drops_removed_ecuc_configuration_class_affection():
+    writer = ARXMLWriterR23_11(options={"validate": False})
+    parent = ET.Element("PARENT")
+    affection = EcucConfigurationClassAffection()
+    affected_ref = RefType()
+    affected_ref.setValue("/Pkg/Cfg/Param1")
+    affected_ref.setDest("ECUC-INTEGER-PARAM-DEF")
+    affection.addAffectedRef(affected_ref)
+    affection.setAffectionKind(EcucAffectionEnum().setValue(EcucAffectionEnum.PC_AFFECTS_PB))
+
+    writer.writeEcucConfigurationClassAffection(parent, affection)
+    assert _children(parent, "CONFIGURATION-CLASS-AFFECTION") == ["AFFECTED-REFS"]
+    assert parent.find("CONFIGURATION-CLASS-AFFECTION/AFFECTED-REFS/AFFECTED-REF").text == "/Pkg/Cfg/Param1"
 
 
 def test_r23_11_warns_when_a_removed_member_is_populated(caplog):

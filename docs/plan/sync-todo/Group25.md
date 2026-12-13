@@ -138,6 +138,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-02 (1922 passed / 0 failed: test_member_annotations.py + test_group21_36_stub_classes.py + test_CommonService.py + test_ARPackage.py + test_diagnostic_request_powertrain_freeze_frame_data.py + test_diagnostic_request_powertrain_freeze_frame_data_class.py + test_writer_diagnostic_request_powertrain_freeze_frame_data.py + test_writer_diagnostic_request_powertrain_freeze_frame_data_class.py; parser+writer regression 7302 passed / 0 failed; npm run lint clean; black clean after one string-join reformat in the new writer test); 9b deferred to batch stamp (user instruction); sync commit `0f9475a2f`
 
 - [ ] `DiagnosticPowertrainFreezeFrame` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.134, p.153
+  - note (2026-12-13, `XSD-BASE`): direct base `ARElement` but the R23-11 complexType sequences `DIAGNOSTIC-COMMON-ELEMENT` (→ `DiagnosticCommonElement`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.134 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
   - note (Step 1): concrete class; row's Base=ARElement verified — spec Base chain (md l.4647) = ARElement , ARObject ,
     CollectableElement , DiagnosticCommonElement , Identifiable , MultilanguageReferrable (cell-wrap healed),
@@ -367,6 +368,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-02 (1974 passed / 0 failed: test_member_annotations.py + test_group21_36_stub_classes.py + test_CommonService.py + test_ARPackage.py + test_diagnostic_request_control_of_on_board_device.py + test_diagnostic_request_control_of_on_board_device_class.py + test_writer_diagnostic_request_control_of_on_board_device.py + test_writer_diagnostic_request_control_of_on_board_device_class.py; parser+writer regression 7349 passed / 0 failed; npm run lint clean; black clean after one string-join reformat in the new writer test); 9b deferred to batch stamp (user instruction); sync commit `a919e664e`
 
 - [ ] `DiagnosticTestRoutineIdentifier` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.143, p.158
+  - note (2026-12-13, `XSD-BASE`): direct base `ARElement` but the R23-11 complexType sequences `DIAGNOSTIC-COMMON-ELEMENT` (→ `DiagnosticCommonElement`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.143 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py (the row's original "Stub in ArObject.py"
     was wrong — the stub batch already placed it in ARPackage.py, STUBS entry ARPackage/ARElement; base verified below)
   - note (Step 1): concrete class; row's "Base=ARObject" corrected — spec Base chain (md l.4839, cell-wrap "Multilanguage
@@ -442,6 +444,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-02 (1994 passed / 0 failed: test_member_annotations.py + test_group21_36_stub_classes.py + test_CommonService.py + test_ARPackage.py + test_diagnostic_request_vehicle_info.py + test_diagnostic_request_vehicle_info_class.py + test_writer_diagnostic_request_vehicle_info.py + test_writer_diagnostic_request_vehicle_info_class.py; parser+writer regression 7364 passed / 0 failed; npm run lint clean; black clean); 9b deferred to batch stamp (user instruction); sync commit `4a2725a98`
 
 - [ ] `DiagnosticInfoType` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.146, p.160
+  - note (2026-12-13, `XSD-BASE`): direct base `ARElement` but the R23-11 complexType sequences `DIAGNOSTIC-COMMON-ELEMENT` (→ `DiagnosticCommonElement`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.146 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
   - note (Step 1): concrete class; row's Base=ARElement verified — spec Base chain (md l.4907, cell-wrap "Multilanguage
     Referrable" healed) = ARElement , ARObject , CollectableElement , DiagnosticCommonElement , Identifiable ,
@@ -510,6 +513,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-04 (1413 passed / 0 failed: test_CommonService.py, test_diagnostic_request_emission_related_dtc_permanent_status_class.py, test_writer_diagnostic_request_emission_related_dtc_permanent_status_class.py, test_member_annotations.py, test_group21_36_stub_classes.py); npm run lint + black-check clean; 9b deferred to batch stamp (user instruction); sync commit `bc59ec221`
 
 - [ ] `DiagnosticEvent` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.149, p.165
+  - note (2026-12-13, `XSD-BASE`): direct base `ARElement` but the R23-11 complexType sequences `DIAGNOSTIC-COMMON-ELEMENT` (→ `DiagnosticCommonElement`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.149 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -591,6 +595,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-04 (1462 passed / 0 failed: test_PrimitiveTypes.py + test_ArObject.py + test_diagnostic_connected_indicator.py + test_writer_diagnostic_connected_indicator.py + test_member_annotations.py + test_group21_36_stub_classes.py); npm run lint + black-check clean; 9b deferred to batch stamp (user instruction); sync commit `faf970371`
 
 - [ ] `DiagnosticTroubleCodeUds` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.158, p.174
+  - note (2026-12-13, `XSD-BASE`): direct base `ARObject` but the R23-11 complexType sequences `DIAGNOSTIC-TROUBLE-CODE` (→ `DiagnosticTroubleCode`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.158 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -608,6 +613,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - note (pending reference, not a deviation): EventObdReadinessGroup (Table 4.160), DiagnosticUdsSeverityEnum (Table 4.177) and DiagnosticWwhObdDtcClassEnum (Table 4.179) are queued later in this file and still empty stubs — eventReadinessGroup/severity/wwhObdDtcClass are typed fields over the stubs (ArObject.py / PrimitiveTypes.py, same batch); no reader/writer impact this pass (Steps 5/6 N/A). RESOLVED 2026-10-04: EventObdReadinessGroup synced (Table 4.160) — eventReadinessGroup is now backed by the synced class.
 
 - [ ] `DiagnosticTroubleCodeObd` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.159, p.175
+  - note (2026-12-13, `XSD-BASE`): direct base `ARObject` but the R23-11 complexType sequences `DIAGNOSTIC-TROUBLE-CODE` (→ `DiagnosticTroubleCode`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.159 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -666,6 +672,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-04 (1946 passed / 0 failed: test_ARPackage.py + test_diagnostic_trouble_code.py + test_writer_diagnostic_trouble_code.py + test_member_annotations.py + test_group21_36_stub_classes.py); npm run lint + black-check clean; 9b deferred to batch stamp (user instruction); sync commit `086b29c68`
 
 - [ ] `DiagnosticTroubleCodeGroup` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.162, p.177
+  - note (2026-12-13, `XSD-BASE`): direct base `ARElement` but the R23-11 complexType sequences `DIAGNOSTIC-COMMON-ELEMENT` (→ `DiagnosticCommonElement`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.162 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
   - note (Step 1): Base cell (md Table 4.162) lists the full chain ARElement, ARObject, CollectableElement,
     DiagnosticCommonElement, Identifiable, MultilanguageReferrable, PackageableElement, Referrable — most-derived
@@ -794,6 +801,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-04 (2360 passed / 0 failed: test_PrimitiveTypes.py + test_ArObject.py + test_ARPackage.py + test_diagnostic_memory_destination.py + test_writer_diagnostic_memory_destination.py + test_diagnostic_memory_destination_primary.py + test_writer_diagnostic_memory_destination_primary.py + test_member_annotations.py + test_group21_36_stub_classes.py); npm run lint + black-check clean; 9b deferred to batch stamp (user instruction); sync commit `4e24dc1be`
 
 - [ ] `DiagnosticMemoryDestinationPrimary` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.173, p.184
+  - note (2026-12-13, `XSD-BASE`): direct base `ARElement` but the R23-11 complexType sequences `DIAGNOSTIC-MEMORY-DESTINATION` (→ `DiagnosticMemoryDestination`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.173 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
   - note (Step 1): md page-split render puts the Table 4.173 caption (l.5638) AFTER its body (l.5629-5636, Class row =
     DiagnosticMemoryDestinationPrimary, Note "This represents a primary memory for a diagnostic event. Tags:
@@ -846,6 +854,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - Note (Steps 5/6): N/A this pass — DIAGNOSTIC-MEMORY-DESTINATION-USER-DEFINED appears in the ARPackage ELEMENTS choice only (AUTOSAR_00052.xsd l.5149; no other parent aggregation in the XSD), whose loop requires a Referrable child (createXxx(short_name) + addReferrableElement); the confirmed queue row homes the class ARObject-family in ArObject.py (not Identifiable), so no factory/dispatch can reach it — the future consumer wires it (cf. DiagnosticFunctionIdentifierInhibit, Table 4.215).
 
 - [ ] `DiagnosticTroubleCodeProps` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.175, p.186
+  - note (2026-12-13, `XSD-BASE`): direct base `ARObject` but the R23-11 complexType sequences `DIAGNOSTIC-COMMON-ELEMENT` (→ `DiagnosticCommonElement`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.175 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -959,6 +968,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-04 (1952 passed / 0 failed: test_ARPackage.py, test_diagnostic_trouble_code_uds_to_trouble_code_obd_mapping.py, test_writer_diagnostic_trouble_code_uds_to_trouble_code_obd_mapping.py, test_member_annotations.py, test_group21_36_stub_classes.py; parser+writer regression 7718 passed / 0 failed); npm run lint + black-check clean; 9b deferred to batch stamp (user instruction); sync commit `1f194826e`
 
 - [ ] `DiagnosticExtendedDataRecord` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.181, p.190
+  - note (2026-12-13, `XSD-BASE`): direct base `ARElement` but the R23-11 complexType sequences `DIAGNOSTIC-COMMON-ELEMENT` (→ `DiagnosticCommonElement`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.181 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -987,6 +997,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-04 (2148 passed / 0 failed: test_PrimitiveTypes.py + test_ARPackage.py + test_diagnostic_extended_data_record.py + test_writer_diagnostic_extended_data_record.py + test_diagnostic_freeze_frame.py + test_writer_diagnostic_freeze_frame.py + test_member_annotations.py + test_group21_36_stub_classes.py; parser+writer regression 7670 passed / 0 failed); npm run lint + black-check clean; 9b deferred to batch stamp (user instruction); sync commit `38bfd94d4`
 
 - [ ] `DiagnosticFreezeFrame` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.183, p.192
+  - note (2026-12-13, `XSD-BASE`): direct base `ARElement` but the R23-11 complexType sequences `DIAGNOSTIC-COMMON-ELEMENT` (→ `DiagnosticCommonElement`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.183 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -1187,6 +1198,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - Note (Step 9): parser+writer regression 7696 passed / 0 failed
 
 - [ ] `DiagnosticOperationCycle` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.196, p.201
+  - note (2026-12-13, `XSD-BASE`): direct base `ARElement` but the R23-11 complexType sequences `DIAGNOSTIC-COMMON-ELEMENT` (→ `DiagnosticCommonElement`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.196 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
   - note (Step 1): Base chain (md Table 4.196) most-derived = ARElement — matches the row. Attribute (displayed order):
     1. type (DiagnosticOperationCycleTypeEnum, 0..1, attr) → type: Optional[DiagnosticOperationCycleTypeEnum]; XSD child TYPE
@@ -1220,6 +1232,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-04 (2133 passed / 0 failed: test_PrimitiveTypes.py + test_ARPackage.py + test_diagnostic_operation_cycle.py + test_writer_diagnostic_operation_cycle.py + test_member_annotations.py + test_group21_36_stub_classes.py; parser+writer regression 7670 passed / 0 failed); npm run lint + black-check clean; 9b deferred to batch stamp (user instruction); sync commit `03a924f74`
 
 - [ ] `DiagnosticAging` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.198, p.202
+  - note (2026-12-13, `XSD-BASE`): direct base `ARElement` but the R23-11 complexType sequences `DIAGNOSTIC-COMMON-ELEMENT` (→ `DiagnosticCommonElement`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.198 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
   - note (Step 1): Base chain (md Table 4.198) most-derived = ARElement — matches the row. Attributes (displayed order):
     1. agingCycle (DiagnosticOperationCycle, 0..1, ref) → agingCycleRef: Optional[RefType]. XSD wrapper AGING-CYCLES of
@@ -1243,6 +1256,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-04 (1798 passed / 0 failed: test_ARPackage.py + test_diagnostic_aging.py + test_writer_diagnostic_aging.py + test_member_annotations.py + test_group21_36_stub_classes.py; parser+writer regression 7484 passed / 0 failed); npm run lint + black-check clean; 9b deferred to batch stamp (user instruction); sync commit `c4704e8f0`
 
 - [ ] `DiagnosticIndicator` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.199, p.203
+  - note (2026-12-13, `XSD-BASE`): direct base `ARElement` but the R23-11 complexType sequences `DIAGNOSTIC-COMMON-ELEMENT` (→ `DiagnosticCommonElement`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.199 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
     1. XSD group DIAGNOSTIC-INDICATOR (AUTOSAR_00052.xsd l.38096) declares HEALING-CYCLE-COUNTER-THRESHOLD with
        atp.Status="removed" — not modeled per Rule 0015; markdown Table 4.199 has no such Attribute row either.
@@ -1289,6 +1303,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - note (finding, not a deviation): the XSD types ID/UAS-ID as POSITIVE-INTEGER-VALUE-VARIATION-POINT wrappers (AUTOSAR_00052.xsd l.45915/l.45921) while the markdown table documents both attributes as kind=attr type=PositiveInteger with Stereotypes: atpVariation — Rule 0015: markdown wins, so both fields are plain Optional[PositiveInteger]; the wrapper structure is handled at the future DiagnosticTestResult reader/writer wiring (XSD sequenceOffset ID → UAS-ID).
 
 - [ ] `DiagnosticMeasurementIdentifier` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.204, p.206
+  - note (2026-12-13, `XSD-BASE`): direct base `ARElement` but the R23-11 complexType sequences `DIAGNOSTIC-COMMON-ELEMENT` (→ `DiagnosticCommonElement`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.204 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -1303,6 +1318,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - note (Step 1 finding, rule-compliant, no deviation): obdMid — markdown Type column PositiveInteger wins over the XSD element type POSITIVE-INTEGER-VALUE-VARIATION-POINT (Rule 0015); modeled Optional[PositiveInteger], round-tripped flattened as the OBD-MID element text via the getChildElementOptionalPositiveInteger / setChildElementOptionalPositiveInteger pair (DiagnosticMemoryIdentifier.ID precedent — same XSD element type; DiagnosticAging THRESHOLD precedent in the Group25 notes).
 
 - [ ] `DiagnosticEcuInstanceProps` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.205, p.207
+  - note (2026-12-13, `XSD-BASE`): direct base `ARElement` but the R23-11 complexType sequences `DIAGNOSTIC-COMMON-ELEMENT` (→ `DiagnosticCommonElement`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.205 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -1329,6 +1345,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-04 (2126 passed / 0 failed: test_PrimitiveTypes.py + test_ARPackage.py + test_diagnostic_ecu_instance_props.py + test_writer_diagnostic_ecu_instance_props.py + test_member_annotations.py + test_group21_36_stub_classes.py); npm run lint + black-check clean; 9b deferred to batch stamp (user instruction); sync commit `bfaab4368`
 
 - [ ] `DiagnosticIumpr` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.207, p.210
+  - note (2026-12-13, `XSD-BASE`): direct base `ARElement` but the R23-11 complexType sequences `DIAGNOSTIC-COMMON-ELEMENT` (→ `DiagnosticCommonElement`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.207 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
     1. event (DiagnosticEvent, 0..1, ref) → eventRef: Optional[RefType] (kind-suffix naming); full DEST round-trip via
        getChildElementOptionalRefType / setChildElementOptionalRefType. Referenced class DiagnosticEvent is fully synced.
@@ -1361,6 +1378,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-04 (2094 passed / 0 failed: test_PrimitiveTypes.py + test_ARPackage.py + test_diagnostic_iumpr.py + test_writer_diagnostic_iumpr.py + test_member_annotations.py + test_group21_36_stub_classes.py); npm run lint + black-check clean; 9b deferred to batch stamp (user instruction); sync commit `015af36ca`
 
 - [ ] `DiagnosticIumprGroup` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.209, p.210
+  - note (2026-12-13, `XSD-BASE`): direct base `ARElement` but the R23-11 complexType sequences `DIAGNOSTIC-COMMON-ELEMENT` (→ `DiagnosticCommonElement`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.209 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
   - note (Step 1): two Attribute rows in displayed order — iumpr (DiagnosticIumpr, *, ref) → plural dedicated typed-list field `iumprRefs` behind addIumprRef/getIumprRefs (DiagnosticIumprDenominatorGroup precedent, e1a516d39); iumprGroupIdentifier (DiagnosticIumprGroupIdentifier, 0..1, aggr) → Optional typed field behind get/setIumprGroupIdentifier (markdown 0..1 wins over the XSD unbounded choice per Rule 0015). XSD group DIAGNOSTIC-IUMPR-GROUP (AUTOSAR_00052.xsd l.38728) fixes wrapper structure + XML element order: optional IUMPR-GROUP-IDENTIFIERS wrapper (choice DIAGNOSTIC-IUMPR-GROUP-IDENTIFIER) before optional IUMPR-REFS wrapper (unbounded IUMPR-REF, DEST DIAGNOSTIC-IUMPR, atpSplitable); wrappers emitted only when populated. XSD-only element GROUP-IDENTIFIER (NAME-TOKEN-VALUE-VARIATION-POINT) carries atp.Status="removed" and is absent from the markdown table → not modeled (Rule 0015 finding, not a deviation). Member docstrings keep the markdown Note verbatim incl. the line-wrap space artifacts "Diagnostic IumprGroup" and "iumprGroup Identifier.variationPoint.shortLabel" (established verbatim policy, ARPackage.py precedent). Pending reference: DiagnosticIumprGroupIdentifier (Table 4.210, queued later in Group25) is still an empty stub — iumprGroupIdentifier round-trips as wrapper presence (reader instantiates the empty typed instance, writer emits the empty DIAGNOSTIC-IUMPR-GROUP-IDENTIFIER element); switch to its own read/write helpers when that row syncs. RESOLVED 2026-10-04: DiagnosticIumprGroupIdentifier synced (Table 4.210) — reader/writer now populate/serialize GROUP-ID via readDiagnosticIumprGroupIdentifier/writeDiagnosticIumprGroupIdentifier. Added the ARPackage.createDiagnosticIumprGroup factory per the DiagnosticIumprDenominatorGroup precedent.
   - [x] Step 1 — Sync members & description from spec
@@ -1387,6 +1405,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-04 (1298 passed / 0 failed: test_ArObject.py + test_diagnostic_iumpr_group.py + test_writer_diagnostic_iumpr_group.py + test_member_annotations.py + test_group21_36_stub_classes.py); npm run lint + black-check clean; 9b deferred to batch stamp (user instruction); sync commit `0b26bf6ac`
 
 - [ ] `DiagnosticIumprDenominatorGroup` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.211, p.211
+  - note (2026-12-13, `XSD-BASE`): direct base `ARElement` but the R23-11 complexType sequences `DIAGNOSTIC-COMMON-ELEMENT` (→ `DiagnosticCommonElement`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.211 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
   - note (Step 1): single Attribute row iumpr (DiagnosticIumpr, *, ref) → plural dedicated typed-list field `iumprRefs` behind addIumprRef/getIumprRefs (DiagnosticDataIdentifierSet dataIdentifierRefs precedent). XSD group DIAGNOSTIC-IUMPR-DENOMINATOR-GROUP (AUTOSAR_00052.xsd l.38677) fixes the wrapper structure: optional IUMPR-REFS wrapper holding an unbounded IUMPR-REF choice (DEST DIAGNOSTIC-IUMPR, atpSplitable); wrapper emitted only when the list is non-empty. Member docstrings keep the markdown Note verbatim incl. the line-wrap space artifact "Diagnostic IumprDenominatorGroup" (established verbatim policy, ARPackage.py l.5830 precedent). Referenced type DiagnosticIumpr is fully synced on this branch — no pending references.
   - [x] Step 1 — Sync members & description from spec
@@ -1426,6 +1445,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-04 (1783 passed / 0 failed: test_ARPackage.py + test_member_annotations.py + test_group21_36_stub_classes.py); npm run lint + black-check clean; 9b deferred to batch stamp (user instruction); sync commit `5ff78dec5`
 
 - [ ] `DiagnosticFunctionIdentifier` — ARElement — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.214, p.215
+  - note (2026-12-13, `XSD-BASE`): direct base `ARElement` but the R23-11 complexType sequences `DIAGNOSTIC-COMMON-ELEMENT` (→ `DiagnosticCommonElement`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.214 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
   - note (Step 1): own Table 4.214 has NO attribute rows (Attribute header with no rows) — identity-only concrete FID marker class; XSD group DIAGNOSTIC-FUNCTION-IDENTIFIER (AUTOSAR_00052.xsd l.37879) is an empty xsd:sequence but the complexType is concrete (abstract="false") and aggregated by ARPackage.element, so readDiagnosticFunctionIdentifier/writeDiagnosticFunctionIdentifier replay/emit only the inherited Identifiable content (readIdentifiable/writeIdentifiable); Base kept `ARElement` per the DiagnosticAbstractAliasEvent queue decision (DiagnosticCommonElement is in the spec Base closure; no own XML contribution). No referenced member classes pending.
   - [x] Step 1 — Sync members & description from spec
@@ -1439,6 +1459,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-04 (1867 passed / 0 failed: test_ARPackage.py + test_member_annotations.py + test_group21_36_stub_classes.py + test_diagnostic_function_identifier.py + test_writer_diagnostic_function_identifier.py); npm run lint + black-check clean; 9b deferred to batch stamp (user instruction); sync commit `dc026145a`
 
 - [ ] `DiagnosticFunctionIdentifierInhibit` — ARObject — R23-11 CP_TPS_DiagnosticExtractTemplate Table 4.215, p.216
+  - note (2026-12-13, `XSD-BASE`): direct base `ARObject` but the R23-11 complexType sequences `DIAGNOSTIC-COMMON-ELEMENT` (→ `DiagnosticCommonElement`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_DiagnosticExtractTemplate Table 4.215 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)

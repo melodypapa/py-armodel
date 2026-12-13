@@ -11,13 +11,6 @@ class TestHwPin:
         assert pin.getPackagingPinName() is None
         assert pin.getPinNumber() is None
 
-    def test_create_function_name(self):
-        """Test createFunctionName method"""
-        pin = HwPin(None, "TestPin")
-        result = pin.createFunctionName("CAN_TX")
-        assert result == "CAN_TX"
-        assert "CAN_TX" in pin.getFunctionNames()
-
     def test_add_function_name(self):
         """Test addFunctionName method"""
         pin = HwPin(None, "TestPin")
@@ -36,7 +29,7 @@ class TestHwPin:
     def test_set_function_names_none(self):
         """Test setFunctionNames with None value"""
         pin = HwPin(None, "TestPin")
-        pin.createFunctionName("CAN_TX")
+        pin.addFunctionName("CAN_TX")
         result = pin.setFunctionNames(None)
         assert result is pin
         assert "CAN_TX" in pin.getFunctionNames()  # Should remain unchanged

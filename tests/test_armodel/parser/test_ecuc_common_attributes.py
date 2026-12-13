@@ -14,7 +14,8 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucCommonAttributes
+from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucAffectionEnum, EcucCommonAttributes, EcucConfigurationClassEnum, EcucConfigurationVariantEnum
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -52,7 +53,7 @@ class TestReadEcucCommonAttributes:
             "</IMPLEMENTATION-CONFIG-CLASSES>"
             "<MULTIPLICITY-CONFIG-CLASSES>"
             "<ECUC-MULTIPLICITY-CONFIGURATION-CLASS>"
-            "<CONFIG-CLASS>PostBuild</CONFIG-CLASS>"
+            "<CONFIG-CLASS>POST-BUILD</CONFIG-CLASS>"
             "</ECUC-MULTIPLICITY-CONFIGURATION-CLASS>"
             "</MULTIPLICITY-CONFIG-CLASSES>"
             "<ORIGIN>VENDOR</ORIGIN>"
@@ -61,7 +62,7 @@ class TestReadEcucCommonAttributes:
             "<REQUIRES-INDEX>true</REQUIRES-INDEX>"
             "<VALUE-CONFIG-CLASSES>"
             "<ECUC-VALUE-CONFIGURATION-CLASS>"
-            "<CONFIG-CLASS>PostBuild</CONFIG-CLASS>"
+            "<CONFIG-CLASS>POST-BUILD</CONFIG-CLASS>"
             "</ECUC-VALUE-CONFIGURATION-CLASS>"
             "</VALUE-CONFIG-CLASSES>"
         )
@@ -73,16 +74,22 @@ class TestReadEcucCommonAttributes:
         assert affected_refs[0].getValue() == "/Pkg/Cfg/Param1"
         assert affected_refs[0].getDest() == "ECUC-INTEGER-PARAM-DEF"
         assert affection.getAffectionKind().getValue() == "PC-AFFECTS-PB"
+        assert isinstance(affection.getAffectionKind(), EcucAffectionEnum)
         implementation_config_classes = holder.getImplementationConfigClasses()
         assert len(implementation_config_classes) == 1
         assert implementation_config_classes[0].getConfigClass().getValue() == "PRE-COMPILE"
         assert implementation_config_classes[0].getConfigVariant().getValue() == "VARIANT-PRE-COMPILE"
+        assert isinstance(implementation_config_classes[0].getConfigClass(), EcucConfigurationClassEnum)
+        assert isinstance(implementation_config_classes[0].getConfigVariant(), EcucConfigurationVariantEnum)
         assert len(holder.getMultiplicityConfigClasses()) == 1
+        assert isinstance(holder.getMultiplicityConfigClasses()[0].getConfigClass(), EcucConfigurationClassEnum)
+        assert isinstance(holder.getOrigin(), String)
         assert holder.getOrigin().getValue() == "VENDOR"
         assert holder.getPostBuildVariantMultiplicity().getValue() is True
         assert holder.getPostBuildVariantValue().getValue() is False
         assert holder.getRequiresIndex().getValue() is True
         assert len(holder.getValueConfigClasses()) == 1
+        assert isinstance(holder.getValueConfigClasses()[0].getConfigClass(), EcucConfigurationClassEnum)
 
     def test_read_empty(self, parser):
         holder = _Concrete(AUTOSAR.getInstance(), "Holder")

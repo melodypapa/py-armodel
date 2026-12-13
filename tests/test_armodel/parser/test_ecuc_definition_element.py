@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucDefinitionElement
+from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucDefinitionElement, EcucScopeEnum
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -48,12 +48,14 @@ class TestReadEcucDefinitionElement:
         parser.readEcucDefinitionElement(element, holder)
         assert holder.getShortName() == "Holder"
         assert holder.getRelatedTraceItemRef().getValue() == "/EcucId/Trace"
+        assert holder.getRelatedTraceItemRef().getDest() == "TRACEABLE"
         assert len(holder.getEcucValidationConds()) == 1
         assert holder.getEcucCond() is not None
         assert holder.getLowerMultiplicity().getValue() == 1
         assert holder.getUpperMultiplicity().getValue() == 4
         assert holder.getUpperMultiplicityInfinite().getValue() is True
         assert holder.getScope() is not None
+        assert isinstance(holder.getScope(), EcucScopeEnum)
         assert holder.getScope().getValue() == "LOCAL"
 
     def test_read_empty(self, parser):

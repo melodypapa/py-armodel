@@ -410,6 +410,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest imp
     BuildActionIoElement,
     BuildActionInvocator,
     BuildEngineeringObject,
+    GenericModelReference,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.AnyInstanceRef import AnyInstanceRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import AtpMixedString
@@ -6002,6 +6003,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("writeConsistencyNeeds %s" % consistency_needs.getShortName())
         child_element = ET.SubElement(element, "CONSISTENCY-NEEDS")
         self.writeIdentifiable(child_element, consistency_needs, write_variation_point=False)
+        self.setChildElementOptionalString(child_element, "SHORT-NAME-PATTERN", consistency_needs.getShortNamePattern())
         self.writeConsistencyNeedsDpgDoesNotRequireCoherencys(child_element, consistency_needs)
         self.writeConsistencyNeedsDpgRequiresCoherencys(child_element, consistency_needs)
         self.writeConsistencyNeedsRegDoesNotRequireStabilitys(child_element, consistency_needs)
@@ -8406,6 +8408,19 @@ class ARXMLWriter(AbstractARXMLWriter):
             for sdg in sdgs:
                 self.setSdg(sdgs_element, sdg)
 
+    def writeGenericModelReference(self, element: ET.Element, model_reference: GenericModelReference):
+        self.writeARObject(element, model_reference)
+        base = model_reference.getBase()
+        if base is not None:
+            element.attrib["BASE"] = base.getValue()
+        dest = model_reference.getDest()
+        if dest is not None:
+            element.attrib["DEST"] = dest.getValue()
+        ref = model_reference.getRef()
+        if ref is not None:
+            ref_element = ET.SubElement(element, "REF")
+            ref_element.text = ref.getValue()
+
     def writeBuildEngineeringObject(self, element: ET.Element, engineering_object: BuildEngineeringObject):
         self.setChildElementOptionalLiteral(element, "FILE-TYPE", engineering_object.getFileType())
         self.setChildElementOptionalUriString(element, "INTENDED-FILENAME", engineering_object.getIntendedFilename())
@@ -8415,6 +8430,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalLiteral(element, "FILE-TYPE-PATTERN", engineering_object.getFileTypePattern())
 
     def writeBuildActionIoElement(self, element: ET.Element, io_element: BuildActionIoElement):
+        self.writeARObject(element, io_element)
         self.setChildElementOptionalNameToken(element, "CATEGORY", io_element.getCategory())
         sdgs = io_element.getSdgs()
         if sdgs:
@@ -8426,6 +8442,10 @@ class ARXMLWriter(AbstractARXMLWriter):
         if engineering_object is not None:
             engineering_object_element = ET.SubElement(element, "ENGINEERING-OBJECT")
             self.writeBuildEngineeringObject(engineering_object_element, engineering_object)
+        model_reference = io_element.getModelObjectReference()
+        if model_reference is not None:
+            model_reference_element = ET.SubElement(element, "MODEL-OBJECT-REFERENCE")
+            self.writeGenericModelReference(model_reference_element, model_reference)
         self.setChildElementOptionalIdentifier(element, "ROLE", io_element.getRole())
 
     def writeBuildActionEnvironment(self, element: ET.Element, environment: BuildActionEnvironment):
@@ -9939,14 +9959,16 @@ class ARXMLWriter(AbstractARXMLWriter):
     def setSwRecordLayoutV(self, element: ET.Element, key: str, layout_v: SwRecordLayoutV):
         if layout_v is not None:
             child_element = ET.SubElement(element, key)
-            self.setChildElementOptionalLiteral(child_element, "SHORT-LABEL", layout_v.getShortLabel())
+            self.writeARObject(child_element, layout_v)
+            self.setChildElementOptionalIdentifier(child_element, "SHORT-LABEL", layout_v.getShortLabel())
+            self.setChildElementOptionalAsamRecordLayoutSemantics(child_element, "CATEGORY", layout_v.getCategory())
             self.setMultiLanguageOverviewParagraph(child_element, "DESC", layout_v.getDesc())
             self.setChildElementOptionalRefType(child_element, "BASE-TYPE-REF", layout_v.getBaseTypeRef())
-            self.setChildElementOptionalLiteral(child_element, "SW-RECORD-LAYOUT-V-AXIS", layout_v.getSwRecordLayoutVAxis())
-            self.setChildElementOptionalLiteral(child_element, "SW-RECORD-LAYOUT-V-PROP", layout_v.getSwRecordLayoutVProp())
-            self.setChildElementOptionalLiteral(child_element, "SW-RECORD-LAYOUT-V-INDEX", layout_v.getSwRecordLayoutVIndex())
+            self.setChildElementOptionalAxisIndexType(child_element, "SW-RECORD-LAYOUT-V-AXIS", layout_v.getSwRecordLayoutVAxis())
+            self.setChildElementOptionalNameToken(child_element, "SW-RECORD-LAYOUT-V-PROP", layout_v.getSwRecordLayoutVProp())
+            self.setChildElementOptionalNameTokens(child_element, "SW-RECORD-LAYOUT-V-INDEX", layout_v.getSwRecordLayoutVIndex())
             self.setChildElementOptionalRefType(child_element, "SW-GENERIC-AXIS-PARAM-TYPE-REF", layout_v.getSwGenericAxisParamTypeRef())
-            self.setChildElementOptionalNumericalValue(child_element, "SW-RECORD-LAYOUT-V-FIX-VALUE", layout_v.getSwRecordLayoutVFixValue())
+            self.setChildElementOptionalIntegerValue(child_element, "SW-RECORD-LAYOUT-V-FIX-VALUE", layout_v.getSwRecordLayoutVFixValue())
 
     def writeSwRecordLayoutGroupSwRecordLayoutGroupContentType(self, element: ET.Element, group: SwRecordLayoutGroup):
         content = group.getSwRecordLayoutGroupContentType()
@@ -13282,19 +13304,19 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalPositiveInteger(element, "LOWER-MULTIPLICITY", cast(Integer, def_element.getLowerMultiplicity()))
         self.setChildElementOptionalPositiveInteger(element, "UPPER-MULTIPLICITY", cast(Integer, def_element.getUpperMultiplicity()))
         self.setChildElementOptionalBooleanValue(element, "UPPER-MULTIPLICITY-INFINITE", def_element.getUpperMultiplicityInfinite())
-        self.setChildElementOptionalLiteral(element, "SCOPE", def_element.getScope())
+        self.setChildElementOptionalEnumValue(element, "SCOPE", def_element.getScope())
 
     def writeEcucModuleDefSupportedConfigVariants(self, element: ET.Element, module_def: EcucModuleDef):
         variants = module_def.getSupportedConfigVariants()
         if len(variants) > 0:
             child_element = ET.SubElement(element, "SUPPORTED-CONFIG-VARIANTS")
             for variant in variants:
-                self.setChildElementOptionalLiteral(child_element, "SUPPORTED-CONFIG-VARIANT", variant)
+                self.setChildElementOptionalEnumValue(child_element, "SUPPORTED-CONFIG-VARIANT", variant)
 
     def writeEcucAbstractConfigurationClass(self, element: ET.Element, cfg_class: EcucAbstractConfigurationClass):
         self.writeARObject(element, cfg_class)
-        self.setChildElementOptionalLiteral(element, "CONFIG-CLASS", cfg_class.getConfigClass())
-        self.setChildElementOptionalLiteral(element, "CONFIG-VARIANT", cfg_class.getConfigVariant())
+        self.setChildElementOptionalEnumValue(element, "CONFIG-CLASS", cfg_class.getConfigClass())
+        self.setChildElementOptionalEnumValue(element, "CONFIG-VARIANT", cfg_class.getConfigVariant())
 
     def writeEcucMultiplicityConfigurationClass(self, element: ET.Element, cfg_class: EcucMultiplicityConfigurationClass):
         if cfg_class is not None:
@@ -13348,7 +13370,9 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeEcucImplementationConfigurationClass(self, element: ET.Element, cfg_class: EcucImplementationConfigurationClass):
         if cfg_class is not None:
             child_element = ET.SubElement(element, "ECUC-IMPLEMENTATION-CONFIGURATION-CLASS")
-            self.writeEcucAbstractConfigurationClass(child_element, cfg_class)
+            self.writeARObject(child_element, cfg_class)
+            self.setChildElementOptionalEnumValue(child_element, "CONFIG-CLASS", cfg_class.getConfigClass())
+            self.setChildElementOptionalEnumValue(child_element, "CONFIG-VARIANT", cfg_class.getConfigVariant())
 
     def setEcucImplementationConfigClasses(self, element: ET.Element, cfg_classes: List[EcucImplementationConfigurationClass]):
         if len(cfg_classes) > 0:
@@ -13364,7 +13388,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeEcucConfigurationClassAffection(element, common_attrs.getConfigurationClassAffection())
         self.setEcucImplementationConfigClasses(element, common_attrs.getImplementationConfigClasses())
         self.setEcucMultiplicityConfigClasses(element, common_attrs.getMultiplicityConfigClasses())
-        self.setChildElementOptionalLiteral(element, "ORIGIN", common_attrs.getOrigin())
+        self.setChildElementOptionalString(element, "ORIGIN", common_attrs.getOrigin())
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY", common_attrs.getPostBuildVariantMultiplicity())
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-VALUE", common_attrs.getPostBuildVariantValue())
         self.setChildElementOptionalBooleanValue(element, "REQUIRES-INDEX", common_attrs.getRequiresIndex())
@@ -13565,7 +13589,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeEcucDefinitionElement(element, container_def)
         self.setEcucDestinationUriRefs(element, container_def.getDestinationUriRefs())
         self.setEcucMultiplicityConfigClasses(element, container_def.getMultiplicityConfigClasses())
-        self.setChildElementOptionalLiteral(element, "ORIGIN", container_def.getOrigin())
+        self.setChildElementOptionalString(element, "ORIGIN", container_def.getOrigin())
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-CHANGEABLE", container_def.getPostBuildChangeable())
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY", container_def.getPostBuildVariantMultiplicity())
         self.setChildElementOptionalBooleanValue(element, "REQUIRES-INDEX", container_def.getRequiresIndex())
@@ -13714,7 +13738,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.logger.debug("Write EcucModuleDef <%s>" % module_def.getShortName())
             child_element = ET.SubElement(element, "ECUC-MODULE-DEF")
             self.writeEcucDefinitionElement(child_element, module_def)
-            self.setChildElementOptionalLiteral(child_element, "API-SERVICE-PREFIX", module_def.getApiServicePrefix())
+            self.setChildElementOptionalCIdentifier(child_element, "API-SERVICE-PREFIX", module_def.getApiServicePrefix())
             self.setChildElementOptionalBooleanValue(child_element, "POST-BUILD-VARIANT-SUPPORT", module_def.getPostBuildVariantSupport())
             self.setChildElementOptionalRefType(child_element, "REFINED-MODULE-DEF-REF", module_def.getRefinedModuleDefRef())
             self.writeEcucModuleDefSupportedConfigVariants(child_element, module_def)
@@ -20268,11 +20292,11 @@ class ARXMLWriter(AbstractARXMLWriter):
             for attribute_value in attribute_values:
                 self.writeHwAttributeValue(child_element, attribute_value)
 
-    def writeHwDescriptionEntity(self, element: ET.Element, entity: HwDescriptionEntity):
+    def writeHwDescriptionEntity(self, element: ET.Element, entity: HwDescriptionEntity, write_variation_point: bool = True):
         # Mirror of readHwDescriptionEntity: every concrete subclass is an Identifiable, so the
         # shared writer walks the Identifiable chain and emits UUID/DESC/CATEGORY/ADMIN-DATA/
         # INTRODUCTION (Rule 0013.2 matched pair).
-        self.writeIdentifiable(element, cast(Identifiable, entity))
+        self.writeIdentifiable(element, cast(Identifiable, entity), write_variation_point=write_variation_point)
         self.setChildElementOptionalRefType(element, "HW-TYPE-REF", entity.getHwTypeRef())
         self.writeHwDescriptionEntityHwCategoryRefs(element, entity)
         self.writeHwDescriptionEntityHwAttributeValues(element, entity)
@@ -20297,7 +20321,10 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeHwPin(self, parent: ET.Element, hw_pin: HwPin):
         if hw_pin is not None:
             child_element = ET.SubElement(parent, "HW-PIN")
-            self.writeHwDescriptionEntity(child_element, hw_pin)
+            # VARIATION-POINT is held back here and emitted last: XSD group HW-PIN
+            # (AUTOSAR_00052.xsd L66029) declares FUNCTION-NAMES -> PACKAGING-PIN-NAME ->
+            # PIN-NUMBER first and VARIATION-POINT at sequenceOffset=10000.
+            self.writeHwDescriptionEntity(child_element, hw_pin, write_variation_point=False)
             function_names = hw_pin.getFunctionNames()
             if len(function_names) > 0:
                 function_names_element = ET.SubElement(child_element, "FUNCTION-NAMES")
@@ -20309,6 +20336,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 packaging_pin_name_element = ET.SubElement(child_element, "PACKAGING-PIN-NAME")
                 packaging_pin_name_element.text = str(packaging_pin_name)
             self.setChildElementOptionalIntegerValue(child_element, "PIN-NUMBER", hw_pin.getPinNumber())
+            self.writeVariationPoint(child_element, hw_pin.getVariationPoint())
 
     def writeHwElementHwPinGroups(self, element: ET.Element, hw_element: HwElement):
         pin_groups = hw_element.getHwPinGroups()
@@ -22201,6 +22229,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if lc_state is not None:
             child_element = ET.SubElement(element, "LIFE-CYCLE-STATE")
             self.writeIdentifiable(child_element, lc_state)
+            self.setChildElementOptionalString(child_element, "SHORT-NAME-PATTERN", lc_state.getShortNamePattern())
 
     def writeLifeCycleStateDefinitionGroupLcStates(self, element: ET.Element, group: LifeCycleStateDefinitionGroup):
         lc_states = group.getLcStates()

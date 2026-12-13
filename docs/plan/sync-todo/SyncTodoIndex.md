@@ -8,238 +8,239 @@ Class-availability lifecycle: `Created` = the class exists in src as an empty st
 
 ## Group1
 
-Status: **73/75** completed
+Status: **68/76** completed
 
-| Class Name                              | Status          | Commit ID  |
-| --------------------------------------- | --------------- | ---------- |
-| `ARObject`                              | [x] Done        | 78ae363c75 |
-| `ARElement`                             | [x] Done        | 61c85fa794 |
-| `ReferenceBase`                         | [x] Done        | 192dfd9467 |
-| `MultilanguageReferrable`               | [x] Done        | 7c7157a02b |
-| `HwPin`                                 | [x] Done        | ff5b0e0865 |
-| `HwPinGroup`                            | [x] Done        | 69afffcc48 |
-| `HwType`                                | [x] Done        | 29f338b3c0 |
-| `HwElement`                             | [x] Done        | 8c7f05d40a |
-| `FirewallRule`                          | [x] Done*       | 00d011d4ad |
-| `PortInterfaceBlueprintMapping`         | [x] Done        | aec046b9cc |
-| `PortPrototypeBlueprintMapping`         | [x] Done        | f87babf31b |
-| `BlueprintMappingSet`                   | [x] Done        | aec046b9cc |
-| `ConstantSpecificationMappingSet`       | [x] Done        | 8e5acbb2b1 |
-| `StandardNameEnum`                      | [x] Done        | 9a9ffdae8d |
-| `StructuredReq`                         | [x] Done        | d311fc7ce0 |
-| `TraceableText`                         | [x] Done        | 9e80479bda |
-| `Identifiable`                          | [x] Done        | c17bfbf60f |
-| `CollectableElement`                    | [x] Done        | 3b31b7c402 |
-| `PackageableElement`                    | [x] Done        | bb032ddd55 |
-| `ARPackage`                             | [x] Done        | 360648178f |
-| `AUTOSAR`                               | [x] Done        | 74f4d3c80a |
-| `FileInfoComment`                       | [x] Done        | c62e1c8943 |
-| `AutoCollectEnum`                       | [x] Done        | 75f4005552 |
-| `Collection`                            | [x] Done        | 75f4005552 |
-| `AtpType`                               | [x] Done        | 451ad38330 |
-| `AtpPrototype`                          | [x] Done        | eb4c4bf308 |
-| `PortPrototype`                         | [x] Done        | 74e4c8242f |
-| `DataPrototype`                         | [x] Done        | 9175595d88 |
-| `ModeDeclarationGroupPrototype`         | [x] Done        | 51f2e1155f |
-| `RootSwCompositionPrototype`            | [x] Done        | 671dfc3835 |
-| `SwComponentPrototype`                  | [x] Done        | ff993a74c8 |
-| `AtpStructureElement`                   | [x] Done        | 5eff088fa5 |
-| `AtpDefinition`                         | [x] Done        | 38eb1e817c |
-| `BlueprintPolicy`                       | [x] Done        | f5f5084e36 |
-| `AtpBlueprint`                          | [ ] Implemented | 043de7436d |
-| `AtpBlueprintable`                      | [x] Done        | b7cf03094f |
-| `AtpBlueprintMapping`                   | [x] Done        | 493e272da6 |
-| `ApplicationDeferredDataType`           | [x] Done        | abdfbf1d96 |
-| `PortInterfaceMapping`                  | [x] Done        | ca6a372382 |
-| `AutosarDataType`                       | [x] Done        | a5f99df464 |
-| `AbstractImplementationDataType`        | [x] Done        | 9b5379d3e3 |
-| `AbstractImplementationDataTypeElement` | [x] Done        | cabd5469e9 |
-| `DataInterface`                         | [x] Done        | d838fd43f4 |
-| `ParameterInterface`                    | [x] Done        | 6bf99879eb |
-| `NvDataInterface`                       | [x] Done        | 1d666bc11b |
-| `HandleInvalidEnum`                     | [x] Done        | 18271ddd84 |
-| `InvalidationPolicy`                    | [x] Done        | 1000053d88 |
-| `SenderReceiverInterface`               | [x] Done        | e4e4770fb7 |
-| `Trigger`                               | [x] Done        | 131473204c |
-| `TriggerInterface`                      | [x] Done        | cf9c6ac4cc |
-| `TriggerMapping`                        | [x] Done        | 905c48d323 |
-| `TriggerInterfaceMapping`               | [x] Done        | 49f19e8feb |
-| `IdentCaption`                          | [x] Done        | 2dd2f91845 |
-| `ModeAccessPointIdent`                  | [x] Done        | 918013a6ce |
-| `ModeDeclarationMappingSet`             | [x] Done        | eeec29b637 |
-| `SubElementRef`                         | [x] Done        | 47b3052188 |
-| `TextTableMapping`                      | [x] Done        | be79d7993b |
-| `SubElementMapping`                     | [x] Done        | 5eadca7853 |
-| `FlatInstanceDescriptor`                | [x] Done        | 9db34796eb |
-| `FlatMap`                               | [x] Done        | 5eadca7853 |
-| `ProgramminglanguageEnum`               | [x] Done        | be79d7993b |
-| `Compiler`                              | [x] Done        | 3fce597322 |
-| `Linker`                                | [x] Done        | 20003dc3cc |
-| `Code`                                  | [x] Done        | 9f470606b5 |
-| `DependencyOnArtifact`                  | [x] Done        | 25211e56ca |
-| `ResourceConsumption`                   | [x] Done        | 0404020952 |
-| `SwcBswMapping`                         | [x] Done        | 58b2c68a57 |
-| `BuildActionInvocator`                  | [x] Done        | 7008d5e857 |
-| `BuildActionEntity`                     | [x] Done        | d7717e736a |
-| `BuildEngineeringObject`                | [x] Done        | 96d176ed20 |
-| `BuildActionIoElement`                  | [ ] Implemented | b572582c11 |
-| `BuildActionEnvironment`                | [x] Done        | 2311c8754f |
-| `BuildAction`                           | [x] Done        | 6c9ef66b40 |
-| `BuildActionManifest`                   | [x] Done        | e6dcc8e79f |
-| `Implementation`                        | [x] Done        | e7dfb875d9 |
+| Class Name                              | Status       | Commit ID  |
+| --------------------------------------- | ------------ | ---------- |
+| `ARObject`                              | [x] Done     | 78ae363c75 |
+| `ARElement`                             | [x] Done     | 61c85fa794 |
+| `ReferenceBase`                         | [x] Done     | 192dfd9467 |
+| `MultilanguageReferrable`               | [x] Done     | 7c7157a02b |
+| `HwPin`                                 | [x] Done     | ff5b0e0865 |
+| `HwPinGroup`                            | [ ] Pending* | 69afffcc48 |
+| `HwType`                                | [ ] Pending* | 29f338b3c0 |
+| `HwElement`                             | [ ] Pending* | 8c7f05d40a |
+| `FirewallRule`                          | [x] Done*    | 00d011d4ad |
+| `PortInterfaceBlueprintMapping`         | [x] Done     | aec046b9cc |
+| `PortPrototypeBlueprintMapping`         | [x] Done     | f87babf31b |
+| `BlueprintMappingSet`                   | [x] Done     | aec046b9cc |
+| `ConstantSpecificationMappingSet`       | [x] Done     | 8e5acbb2b1 |
+| `StandardNameEnum`                      | [x] Done     | 9a9ffdae8d |
+| `StructuredReq`                         | [x] Done     | d311fc7ce0 |
+| `TraceableText`                         | [x] Done     | 9e80479bda |
+| `Identifiable`                          | [x] Done     | c17bfbf60f |
+| `CollectableElement`                    | [x] Done     | 3b31b7c402 |
+| `PackageableElement`                    | [x] Done     | bb032ddd55 |
+| `ARPackage`                             | [ ] Pending* | 360648178f |
+| `AUTOSAR`                               | [x] Done     | 74f4d3c80a |
+| `FileInfoComment`                       | [x] Done     | c62e1c8943 |
+| `AutoCollectEnum`                       | [x] Done     | 75f4005552 |
+| `Collection`                            | [x] Done     | 75f4005552 |
+| `AtpType`                               | [x] Done     | 451ad38330 |
+| `AtpPrototype`                          | [x] Done     | eb4c4bf308 |
+| `PortPrototype`                         | [x] Done     | 74e4c8242f |
+| `DataPrototype`                         | [x] Done     | 9175595d88 |
+| `ModeDeclarationGroupPrototype`         | [x] Done     | 51f2e1155f |
+| `RootSwCompositionPrototype`            | [x] Done     | 671dfc3835 |
+| `SwComponentPrototype`                  | [x] Done     | ff993a74c8 |
+| `AtpStructureElement`                   | [x] Done     | 5eff088fa5 |
+| `AtpDefinition`                         | [x] Done     | 38eb1e817c |
+| `BlueprintPolicy`                       | [x] Done     | f5f5084e36 |
+| `AtpBlueprint`                          | [x] Done     | 043de7436d |
+| `AtpBlueprintable`                      | [x] Done     | b7cf03094f |
+| `AtpBlueprintMapping`                   | [x] Done     | 493e272da6 |
+| `ApplicationDeferredDataType`           | [x] Done     | abdfbf1d96 |
+| `PortInterfaceMapping`                  | [x] Done     | ca6a372382 |
+| `AutosarDataType`                       | [x] Done     | a5f99df464 |
+| `AbstractImplementationDataType`        | [x] Done     | 9b5379d3e3 |
+| `AbstractImplementationDataTypeElement` | [x] Done     | cabd5469e9 |
+| `DataInterface`                         | [x] Done     | d838fd43f4 |
+| `ParameterInterface`                    | [x] Done     | 6bf99879eb |
+| `NvDataInterface`                       | [x] Done     | 1d666bc11b |
+| `HandleInvalidEnum`                     | [x] Done     | 18271ddd84 |
+| `InvalidationPolicy`                    | [x] Done     | 1000053d88 |
+| `SenderReceiverInterface`               | [x] Done     | e4e4770fb7 |
+| `Trigger`                               | [x] Done     | 131473204c |
+| `TriggerInterface`                      | [x] Done     | cf9c6ac4cc |
+| `TriggerMapping`                        | [x] Done     | 905c48d323 |
+| `TriggerInterfaceMapping`               | [x] Done     | 49f19e8feb |
+| `IdentCaption`                          | [x] Done     | 2dd2f91845 |
+| `ModeAccessPointIdent`                  | [x] Done     | 918013a6ce |
+| `ModeDeclarationMappingSet`             | [x] Done     | eeec29b637 |
+| `SubElementRef`                         | [x] Done     | 47b3052188 |
+| `TextTableMapping`                      | [x] Done     | be79d7993b |
+| `SubElementMapping`                     | [x] Done     | 5eadca7853 |
+| `FlatInstanceDescriptor`                | [x] Done     | 9db34796eb |
+| `FlatMap`                               | [ ] Pending* | 5eadca7853 |
+| `ProgramminglanguageEnum`               | [x] Done     | be79d7993b |
+| `Compiler`                              | [x] Done     | 3fce597322 |
+| `Linker`                                | [x] Done     | 20003dc3cc |
+| `Code`                                  | [x] Done     | 9f470606b5 |
+| `DependencyOnArtifact`                  | [x] Done     | 25211e56ca |
+| `ResourceConsumption`                   | [x] Done     | 0404020952 |
+| `SwcBswMapping`                         | [ ] Pending* | 58b2c68a57 |
+| `BuildActionInvocator`                  | [x] Done     | 7008d5e857 |
+| `BuildActionEntity`                     | [x] Done     | d7717e736a |
+| `BuildEngineeringObject`                | [x] Done     | 96d176ed20 |
+| `GenericModelReference`                 | [x] Done     | 1f04a2941b |
+| `BuildActionIoElement`                  | [x] Done     | fea6866859 |
+| `BuildActionEnvironment`                | [ ] Pending* | 2311c8754f |
+| `BuildAction`                           | [x] Done     | 6c9ef66b40 |
+| `BuildActionManifest`                   | [ ] Pending* | e6dcc8e79f |
+| `Implementation`                        | [x] Done     | e7dfb875d9 |
 
 ## Group2
 
-Status: **44/44** completed
+Status: **42/44** completed
 
-| Class Name                                              | Status   | Commit ID  |
-| ------------------------------------------------------- | -------- | ---------- |
-| `PortInterfaceMappingSet`                               | [x] Done | 5aa1b7460c |
-| `MetaDataItem`                                          | [x] Done | e69a025254 |
-| `MetaDataItemSet`                                       | [x] Done | e69a025254 |
-| `ApplicationCompositeElementInPortInterfaceInstanceRef` | [x] Done | 399b647757 |
-| `SymbolProps`                                           | [x] Done | 2d21a9108b |
-| `PPortPrototype`                                        | [x] Done | 0927333086 |
-| `RPortPrototype`                                        | [x] Done | 2cd6f3c46e |
-| `PRPortPrototype`                                       | [x] Done | 043de7436d |
-| `PortGroup`                                             | [x] Done | d6512dbbec |
-| `InnerPortGroupInCompositionInstanceRef`                | [x] Done | 919fbc0d11 |
-| `RTEEvent`                                              | [x] Done | f0483d5732 |
-| `ServerCallPoint`                                       | [x] Done | 774620a3b1 |
-| `VariableDataPrototype`                                 | [x] Done | d3b5d680e2 |
-| `PerInstanceMemory`                                     | [x] Done | f35aa0cd0a |
-| `PortInCompositionTypeInstanceRef`                      | [x] Done | a6d84b2601 |
-| `AssemblySwConnector`                                   | [x] Done | 2a104a061c |
-| `DataTypeMappingSet`                                    | [x] Done | 21ab486b53 |
-| `ApplicationDataType`                                   | [x] Done | b8d0878d98 |
-| `ApplicationCompositeElementDataPrototype`              | [x] Done | 031d5c7848 |
-| `InitEvent`                                             | [x] Done | 64ab725d50 |
-| `BackgroundEvent`                                       | [x] Done | 27b88a942c |
-| `SynchronousServerCallPoint`                            | [x] Done | 9182987d97 |
-| `AsynchronousServerCallPoint`                           | [x] Done | 3223dde420 |
-| `AsynchronousServerCallResultPoint`                     | [x] Done | 724f490c7a |
-| `VariableInAtomicSwcInstanceRef`                        | [x] Done | 0369005450 |
-| `VariableInAtomicSWCTypeInstanceRef`                    | [x] Done | c8ac9ef7de |
-| `ArVariableInImplementationDataInstanceRef`             | [x] Done | 910009eecc |
-| `DelegationSwConnector`                                 | [x] Done | 503344170e |
-| `ApplicationPrimitiveDataType`                          | [x] Done | 4a9ccae9b8 |
-| `ApplicationCompositeDataType`                          | [x] Done | de9d3fe0a4 |
-| `ApplicationRecordElement`                              | [x] Done | ae4ed75065 |
-| `RunnableEntityArgument`                                | [x] Done | 3857c2a435 |
-| `ExternalTriggeringPointIdent`                          | [x] Done | c04ca0f5b3 |
-| `PortDefinedArgumentValue`                              | [x] Done | 7fc79e4b73 |
-| `CompositionSwComponentType`                            | [x] Done | 6b46fb26a9 |
-| `ApplicationRecordDataType`                             | [x] Done | 0a06e0fae3 |
-| `DataTransformationErrorHandlingEnum`                   | [x] Done | 7fc79e4b73 |
-| `DataTransformationStatusForwardingEnum`                | [x] Done | 7c67628122 |
-| `SwcSupportedFeature`                                   | [x] Done | 7c67628122 |
-| `CommunicationBufferLocking`                            | [x] Done | 7c67628122 |
-| `SupportBufferLockingEnum`                              | [x] Done | 7c67628122 |
-| `PortAPIOption`                                         | [x] Done | 7c67628122 |
-| `IncludedModeDeclarationGroupSet`                       | [x] Done | b9ac782d1e |
-| `SwcInternalBehavior`                                   | [x] Done | 4043dc013a |
+| Class Name                                              | Status       | Commit ID  |
+| ------------------------------------------------------- | ------------ | ---------- |
+| `PortInterfaceMappingSet`                               | [ ] Pending* | 5aa1b7460c |
+| `MetaDataItem`                                          | [x] Done     | e69a025254 |
+| `MetaDataItemSet`                                       | [x] Done     | e69a025254 |
+| `ApplicationCompositeElementInPortInterfaceInstanceRef` | [x] Done     | 399b647757 |
+| `SymbolProps`                                           | [x] Done     | 2d21a9108b |
+| `PPortPrototype`                                        | [x] Done     | 0927333086 |
+| `RPortPrototype`                                        | [x] Done     | 2cd6f3c46e |
+| `PRPortPrototype`                                       | [ ] Pending* | 043de7436d |
+| `PortGroup`                                             | [x] Done     | d6512dbbec |
+| `InnerPortGroupInCompositionInstanceRef`                | [x] Done     | 919fbc0d11 |
+| `RTEEvent`                                              | [x] Done     | f0483d5732 |
+| `ServerCallPoint`                                       | [x] Done     | 774620a3b1 |
+| `VariableDataPrototype`                                 | [x] Done     | d3b5d680e2 |
+| `PerInstanceMemory`                                     | [x] Done     | f35aa0cd0a |
+| `PortInCompositionTypeInstanceRef`                      | [x] Done     | a6d84b2601 |
+| `AssemblySwConnector`                                   | [x] Done     | 2a104a061c |
+| `DataTypeMappingSet`                                    | [x] Done     | 21ab486b53 |
+| `ApplicationDataType`                                   | [x] Done     | b8d0878d98 |
+| `ApplicationCompositeElementDataPrototype`              | [x] Done     | 031d5c7848 |
+| `InitEvent`                                             | [x] Done     | 64ab725d50 |
+| `BackgroundEvent`                                       | [x] Done     | 27b88a942c |
+| `SynchronousServerCallPoint`                            | [x] Done     | 9182987d97 |
+| `AsynchronousServerCallPoint`                           | [x] Done     | 3223dde420 |
+| `AsynchronousServerCallResultPoint`                     | [x] Done     | 724f490c7a |
+| `VariableInAtomicSwcInstanceRef`                        | [x] Done     | 0369005450 |
+| `VariableInAtomicSWCTypeInstanceRef`                    | [x] Done     | c8ac9ef7de |
+| `ArVariableInImplementationDataInstanceRef`             | [x] Done     | 910009eecc |
+| `DelegationSwConnector`                                 | [x] Done     | 503344170e |
+| `ApplicationPrimitiveDataType`                          | [x] Done     | 4a9ccae9b8 |
+| `ApplicationCompositeDataType`                          | [x] Done     | de9d3fe0a4 |
+| `ApplicationRecordElement`                              | [x] Done     | ae4ed75065 |
+| `RunnableEntityArgument`                                | [x] Done     | 3857c2a435 |
+| `ExternalTriggeringPointIdent`                          | [x] Done     | c04ca0f5b3 |
+| `PortDefinedArgumentValue`                              | [x] Done     | 7fc79e4b73 |
+| `CompositionSwComponentType`                            | [x] Done     | 6b46fb26a9 |
+| `ApplicationRecordDataType`                             | [x] Done     | 0a06e0fae3 |
+| `DataTransformationErrorHandlingEnum`                   | [x] Done     | 7fc79e4b73 |
+| `DataTransformationStatusForwardingEnum`                | [x] Done     | 7c67628122 |
+| `SwcSupportedFeature`                                   | [x] Done     | 7c67628122 |
+| `CommunicationBufferLocking`                            | [x] Done     | 7c67628122 |
+| `SupportBufferLockingEnum`                              | [x] Done     | 7c67628122 |
+| `PortAPIOption`                                         | [x] Done     | 7c67628122 |
+| `IncludedModeDeclarationGroupSet`                       | [x] Done     | b9ac782d1e |
+| `SwcInternalBehavior`                                   | [x] Done     | 4043dc013a |
 
 ## Group3
 
-Status: **94/95** completed
+Status: **95/95** completed
 
-| Class Name                             | Status          | Commit ID  |
-| -------------------------------------- | --------------- | ---------- |
-| `ChapterEnumBreak`                     | [x] Done        | 20e6ee88d0 |
-| `KeepWithPreviousEnum`                 | [x] Done        | d447cf2a51 |
-| `Paginateable`                         | [x] Done        | 20e6ee88d0 |
-| `MultilanguageLongName`                | [x] Done        | 87855dea47 |
-| `GraphicFitEnum`                       | [x] Done        | 5b543a21d4 |
-| `GraphicNotationEnum`                  | [x] Done        | f25e765d8b |
-| `Graphic`                              | [x] Done        | 06b46f32ba |
-| `SingleLanguageLongName`               | [x] Done        | 8aaa2657f3 |
-| `SingleLanguageReferrable`             | [x] Done        | a5910c1bf5 |
-| `MimeTypeString`                       | [x] Done        | 01cc23df4e |
-| `Url`                                  | [x] Done        | 4b96ab8d89 |
-| `Br`                                   | [x] Done        | c2a85e6f8f |
-| `Std`                                  | [x] Done        | 701ec32dc1 |
-| `Xdoc`                                 | [x] Done        | 701ec32dc1 |
-| `Xfile`                                | [x] Done        | 7038ce5574 |
-| `XrefTarget`                           | [x] Done        | 8c9df6638a |
-| `ResolutionPolicyEnum`                 | [x] Done        | f0a7460898 |
-| `ShowContentEnum`                      | [x] Done        | e89003bb5b |
-| `ShowResourceAliasNameEnum`            | [x] Done        | 3a68e97234 |
-| `ShowResourceCategoryEnum`             | [x] Done        | d7cd8c5881 |
-| `ShowResourceLongNameEnum`             | [x] Done        | 835b8aa103 |
-| `ShowResourceNumberEnum`               | [x] Done        | 6f56251392 |
-| `ShowResourcePageEnum`                 | [x] Done        | 54f4f3e5d6 |
-| `ShowResourceShortNameEnum`            | [x] Done        | e2e2c300e5 |
-| `ShowResourceTypeEnum`                 | [x] Done        | 447709b7f1 |
-| `ShowSeeEnum`                          | [x] Done        | 5d48c2a6f3 |
-| `Xref`                                 | [x] Done        | db2b4fe059 |
-| `MixedContentForParagraph`             | [x] Done        | bf9114cb01 |
-| `SlParagraph`                          | [x] Done        | b7748b3e50 |
-| `LParagraph`                           | [x] Done        | 7fa4a01f74 |
-| `FrameEnum`                            | [x] Done        | 531991e029 |
-| `AlignEnum`                            | [x] Done        | fa74a474a5 |
-| `ValignEnum`                           | [x] Done        | 52d3272bbb |
-| `OrientEnum`                           | [x] Done        | 9223f504b5 |
-| `TableSeparatorString`                 | [x] Done        | 211031ea0f |
-| `NameTokens`                           | [x] Done        | c8a3ff507d |
-| `ViewTokens`                           | [x] Done        | 82c86af789 |
-| `DocumentViewSelectable`               | [x] Done        | ba2c324b39 |
-| `Colspec`                              | [x] Done        | 2bd0d07503 |
-| `Entry`                                | [x] Done        | 9005f6228e |
-| `Row`                                  | [x] Done        | b43b860105 |
-| `Tbody`                                | [x] Done        | 004d3f1259 |
-| `Tgroup`                               | [x] Done        | 278d4674f3 |
-| `Table`                                | [x] Done        | e347fbbfa2 |
-| `TraceableTable`                       | [x] Done        | fa79c73df5 |
-| `TopicContent`                         | [x] Done        | 6d7e325736 |
-| `MultiLanguageParagraph`               | [x] Done        | 77074563dc |
-| `AreaEnumNohref`                       | [x] Done        | 1d6f8c0aa9 |
-| `AreaEnumShape`                        | [x] Done        | 966320f6a7 |
-| `Area`                                 | [x] Done        | c9f2464902 |
-| `Map`                                  | [x] Done        | 43ec8ade8c |
-| `LGraphic`                             | [x] Done        | e4b1acf6c9 |
-| `MlFigure`                             | [x] Done        | 9225ed1572 |
-| `MsrQueryResultChapter`                | [x] Done        | fb505d3551 |
-| `MsrQueryChapter`                      | [x] Done        | 50103018c3 |
-| `MsrQueryResultTopic1`                 | [x] Done        | 09314bd3ad |
-| `MsrQueryTopic1`                       | [x] Done        | a09f0cdfbf |
-| `MsrQueryP1`                           | [x] Done        | 8da723c461 |
-| `CompuContent`                         | [x] Done        | 9f67b3e297 |
-| `CompuConstContent`                    | [x] Done        | b473f52422 |
-| `CompuConstTextContent`                | [x] Done        | 4cb828510e |
-| `CompuConstNumericContent`             | [x] Done        | 4b82220e02 |
-| `CompuConstFormulaContent`             | [x] Done        | 045d6fb522 |
-| `CompuConst`                           | [x] Done        | eddddc9982 |
-| `CompuScaleContents`                   | [x] Done        | 88acf483f8 |
-| `CompuNominatorDenominator`            | [x] Done        | ff6ef18624 |
-| `CompuRationalCoeffs`                  | [x] Done        | 26100b4c69 |
-| `CompuScaleRationalFormula`            | [x] Done        | 5a21470cd7 |
-| `CompuScaleConstantContents`           | [x] Done        | 3d859c8074 |
-| `Compu`                                | [x] Done        | dac94a9ffe |
-| `CompuMethod`                          | [x] Done        | 135f42e555 |
-| `CompuScale`                           | [x] Done        | 057a103913 |
-| `CompuScales`                          | [x] Done        | 64d125ffae |
-| `DataConstrRule`                       | [x] Done        | fa640a0d86 |
-| `DataConstr`                           | [x] Done        | 9927cc9e89 |
-| `CompositeValueSpecification`          | [x] Done        | cc842d74c1 |
-| `ArrayValueSpecification`              | [x] Done        | 043de7436d |
-| `RecordValueSpecification`             | [x] Done        | b1c7030b10 |
-| `CompositeRuleBasedValueArgument`      | [x] Done        | 0c916371eb |
-| `CompositeRuleBasedValueSpecification` | [x] Done        | 13a010bf81 |
-| `SwValueCont`                          | [x] Done        | 6db47de6aa |
-| `SwCalprmAxisSet`                      | [x] Done        | 9209b83ea0 |
-| `SwAxisIndividual`                     | [x] Done        | 842e1e4227 |
-| `SwAxisGrouped`                        | [x] Done        | 12a2e0170b |
-| `SwRecordLayoutGroupContent`           | [x] Done        | 0f19d490d3 |
-| `SwGenericAxisParamType`               | [x] Done        | 1eacd1a7a7 |
-| `SwRecordLayoutV`                      | [ ] Implemented | 9c0c3f85f8 |
-| `SwRecordLayout`                       | [x] Done        | f8149880de |
-| `AsamRecordLayoutSemantics`            | [x] Done        | 2acaf7a45f |
-| `RecordLayoutIteratorPoint`            | [x] Done        | 2acaf7a45f |
-| `SwRecordLayoutGroup`                  | [x] Done        | 2acaf7a45f |
-| `GeneralAnnotation`                    | [x] Done        | ab2daa7785 |
-| `FirewallActionEnum`                   | [x] Done        | ab2daa7785 |
-| `CompuGenericMath`                     | [x] Done        | 1de6c0ef23 |
-| `Ref`                                  | [x] Done        | 0518a7bca2 |
+| Class Name                             | Status   | Commit ID  |
+| -------------------------------------- | -------- | ---------- |
+| `ChapterEnumBreak`                     | [x] Done | 20e6ee88d0 |
+| `KeepWithPreviousEnum`                 | [x] Done | d447cf2a51 |
+| `Paginateable`                         | [x] Done | 20e6ee88d0 |
+| `MultilanguageLongName`                | [x] Done | 87855dea47 |
+| `GraphicFitEnum`                       | [x] Done | 5b543a21d4 |
+| `GraphicNotationEnum`                  | [x] Done | f25e765d8b |
+| `Graphic`                              | [x] Done | 06b46f32ba |
+| `SingleLanguageLongName`               | [x] Done | 8aaa2657f3 |
+| `SingleLanguageReferrable`             | [x] Done | a5910c1bf5 |
+| `MimeTypeString`                       | [x] Done | 01cc23df4e |
+| `Url`                                  | [x] Done | 4b96ab8d89 |
+| `Br`                                   | [x] Done | c2a85e6f8f |
+| `Std`                                  | [x] Done | 701ec32dc1 |
+| `Xdoc`                                 | [x] Done | 701ec32dc1 |
+| `Xfile`                                | [x] Done | 7038ce5574 |
+| `XrefTarget`                           | [x] Done | 8c9df6638a |
+| `ResolutionPolicyEnum`                 | [x] Done | f0a7460898 |
+| `ShowContentEnum`                      | [x] Done | e89003bb5b |
+| `ShowResourceAliasNameEnum`            | [x] Done | 3a68e97234 |
+| `ShowResourceCategoryEnum`             | [x] Done | d7cd8c5881 |
+| `ShowResourceLongNameEnum`             | [x] Done | 835b8aa103 |
+| `ShowResourceNumberEnum`               | [x] Done | 6f56251392 |
+| `ShowResourcePageEnum`                 | [x] Done | 54f4f3e5d6 |
+| `ShowResourceShortNameEnum`            | [x] Done | e2e2c300e5 |
+| `ShowResourceTypeEnum`                 | [x] Done | 447709b7f1 |
+| `ShowSeeEnum`                          | [x] Done | 5d48c2a6f3 |
+| `Xref`                                 | [x] Done | db2b4fe059 |
+| `MixedContentForParagraph`             | [x] Done | bf9114cb01 |
+| `SlParagraph`                          | [x] Done | b7748b3e50 |
+| `LParagraph`                           | [x] Done | 7fa4a01f74 |
+| `FrameEnum`                            | [x] Done | 531991e029 |
+| `AlignEnum`                            | [x] Done | fa74a474a5 |
+| `ValignEnum`                           | [x] Done | 52d3272bbb |
+| `OrientEnum`                           | [x] Done | 9223f504b5 |
+| `TableSeparatorString`                 | [x] Done | 211031ea0f |
+| `NameTokens`                           | [x] Done | c8a3ff507d |
+| `ViewTokens`                           | [x] Done | 82c86af789 |
+| `DocumentViewSelectable`               | [x] Done | ba2c324b39 |
+| `Colspec`                              | [x] Done | 2bd0d07503 |
+| `Entry`                                | [x] Done | 9005f6228e |
+| `Row`                                  | [x] Done | b43b860105 |
+| `Tbody`                                | [x] Done | 004d3f1259 |
+| `Tgroup`                               | [x] Done | 278d4674f3 |
+| `Table`                                | [x] Done | e347fbbfa2 |
+| `TraceableTable`                       | [x] Done | fa79c73df5 |
+| `TopicContent`                         | [x] Done | 6d7e325736 |
+| `MultiLanguageParagraph`               | [x] Done | 77074563dc |
+| `AreaEnumNohref`                       | [x] Done | 1d6f8c0aa9 |
+| `AreaEnumShape`                        | [x] Done | 966320f6a7 |
+| `Area`                                 | [x] Done | c9f2464902 |
+| `Map`                                  | [x] Done | 43ec8ade8c |
+| `LGraphic`                             | [x] Done | e4b1acf6c9 |
+| `MlFigure`                             | [x] Done | 9225ed1572 |
+| `MsrQueryResultChapter`                | [x] Done | fb505d3551 |
+| `MsrQueryChapter`                      | [x] Done | 50103018c3 |
+| `MsrQueryResultTopic1`                 | [x] Done | 09314bd3ad |
+| `MsrQueryTopic1`                       | [x] Done | a09f0cdfbf |
+| `MsrQueryP1`                           | [x] Done | 8da723c461 |
+| `CompuContent`                         | [x] Done | 9f67b3e297 |
+| `CompuConstContent`                    | [x] Done | b473f52422 |
+| `CompuConstTextContent`                | [x] Done | 4cb828510e |
+| `CompuConstNumericContent`             | [x] Done | 4b82220e02 |
+| `CompuConstFormulaContent`             | [x] Done | 045d6fb522 |
+| `CompuConst`                           | [x] Done | eddddc9982 |
+| `CompuScaleContents`                   | [x] Done | 88acf483f8 |
+| `CompuNominatorDenominator`            | [x] Done | ff6ef18624 |
+| `CompuRationalCoeffs`                  | [x] Done | 26100b4c69 |
+| `CompuScaleRationalFormula`            | [x] Done | 5a21470cd7 |
+| `CompuScaleConstantContents`           | [x] Done | 3d859c8074 |
+| `Compu`                                | [x] Done | dac94a9ffe |
+| `CompuMethod`                          | [x] Done | 135f42e555 |
+| `CompuScale`                           | [x] Done | 057a103913 |
+| `CompuScales`                          | [x] Done | 64d125ffae |
+| `DataConstrRule`                       | [x] Done | fa640a0d86 |
+| `DataConstr`                           | [x] Done | 9927cc9e89 |
+| `CompositeValueSpecification`          | [x] Done | cc842d74c1 |
+| `ArrayValueSpecification`              | [x] Done | 043de7436d |
+| `RecordValueSpecification`             | [x] Done | b1c7030b10 |
+| `CompositeRuleBasedValueArgument`      | [x] Done | 0c916371eb |
+| `CompositeRuleBasedValueSpecification` | [x] Done | 13a010bf81 |
+| `SwValueCont`                          | [x] Done | 6db47de6aa |
+| `SwCalprmAxisSet`                      | [x] Done | 9209b83ea0 |
+| `SwAxisIndividual`                     | [x] Done | 842e1e4227 |
+| `SwAxisGrouped`                        | [x] Done | 12a2e0170b |
+| `SwRecordLayoutGroupContent`           | [x] Done | 0f19d490d3 |
+| `SwGenericAxisParamType`               | [x] Done | 1eacd1a7a7 |
+| `SwRecordLayoutV`                      | [x] Done | ab363c687a |
+| `SwRecordLayout`                       | [x] Done | f8149880de |
+| `AsamRecordLayoutSemantics`            | [x] Done | d434df8d4f |
+| `RecordLayoutIteratorPoint`            | [x] Done | 2acaf7a45f |
+| `SwRecordLayoutGroup`                  | [x] Done | 2acaf7a45f |
+| `GeneralAnnotation`                    | [x] Done | ab2daa7785 |
+| `FirewallActionEnum`                   | [x] Done | ab2daa7785 |
+| `CompuGenericMath`                     | [x] Done | 1de6c0ef23 |
+| `Ref`                                  | [x] Done | 0518a7bca2 |
 
 ## Group4
 
@@ -279,7 +280,7 @@ Status: **29/29** completed
 
 ## Group5
 
-Status: **67/70** completed
+Status: **66/70** completed
 
 | Class Name                              | Status          | Commit ID  |
 | --------------------------------------- | --------------- | ---------- |
@@ -293,7 +294,7 @@ Status: **67/70** completed
 | `V2xFacUserNeeds`                       | [x] Done        | 029aa70113 |
 | `V2xMUserNeeds`                         | [x] Done        | d45912e177 |
 | `VendorSpecificServiceNeeds`            | [x] Done        | a25f9a7718 |
-| `WarningIndicatorRequestedBitNeeds`     | [x] Done        | 1cd8edd8fd |
+| `WarningIndicatorRequestedBitNeeds`     | [ ] Pending*    | 1cd8edd8fd |
 | `OperationInSystemInstanceRef`          | [x] Done        | 4e0c3cbe68 |
 | `ClientIdDefinition`                    | [x] Done        | 8618ec8872 |
 | `ClientIdDefinitionSet`                 | [x] Done        | 01759771dd |
@@ -408,14 +409,14 @@ Status: **38/45** completed
 
 ## Group7
 
-Status: **30/32** completed
+Status: **29/32** completed
 
 | Class Name                                    | Status          | Commit ID  |
 | --------------------------------------------- | --------------- | ---------- |
 | `ComponentInCompositionInstanceRef`           | [x] Done        | 02e863a567 |
 | `SdClientConfig`                              | [x] Done        | 8e0c8857ad |
 | `HwAttributeDef`                              | [x] Done        | 3912963bfd |
-| `HwCategory`                                  | [x] Done        | b7e2199ac8 |
+| `HwCategory`                                  | [ ] Pending*    | b7e2199ac8 |
 | `HwAttributeValue`                            | [x] Done        | 269d34d90f |
 | `HwAttributeLiteralDef`                       | [x] Done        | 5d767ace9e |
 | `CryptoKeySlot`                               | [x] Done        | a02f617547 |
@@ -447,7 +448,7 @@ Status: **30/32** completed
 
 ## Group8
 
-Status: **45/47** completed
+Status: **43/47** completed
 
 | Class Name                               | Status          | Commit ID  |
 | ---------------------------------------- | --------------- | ---------- |
@@ -469,7 +470,7 @@ Status: **45/47** completed
 | `SingleLanguageUnitNames`                | [x] Done        | d42795c169 |
 | `SwSystemconstValue`                     | [x] Done        | 5333bec027 |
 | `PostBuildVariantCondition`              | [x] Done        | 5333bec027 |
-| `PostBuildVariantCriterion`              | [x] Done        | 5333bec027 |
+| `PostBuildVariantCriterion`              | [ ] Pending*    | 5333bec027 |
 | `PostBuildVariantCriterionValue`         | [x] Done        | 8af1088fd2 |
 | `OffsetTimingConstraint`                 | [x] Done        | e305e80e2a |
 | `SynchronizationTimingConstraint`        | [x] Done        | e305e80e2a |
@@ -482,7 +483,7 @@ Status: **45/47** completed
 | `LifeCycleInfoSet`                       | [x] Done        | 11bd9cd848 |
 | `VariationPoint`                         | [ ] Implemented | d4fce975d6 |
 | `ModeInSwcBswInstanceRef`                | [x] Done        | 71ca6a5415 |
-| `ModeInSwcInstanceRef`                   | [x] Done        | 70dcc26975 |
+| `ModeInSwcInstanceRef`                   | [ ] Pending*    | 70dcc26975 |
 | `AbstractEnumerationValueVariationPoint` | [x] Done        | 0518a7bca2 |
 | `AbstractNumericalVariationPoint`        | [x] Done        | d5c96fd954 |
 | `BooleanValueVariationPoint`             | [x] Done        | d5c96fd954 |
@@ -501,38 +502,38 @@ Status: **45/47** completed
 
 ## Group9
 
-Status: **28/28** completed
+Status: **27/28** completed
 
-| Class Name                    | Status   | Commit ID  |
-| ----------------------------- | -------- | ---------- |
-| `NumericalValueSpecification` | [x] Done | b16a369151 |
-| `TextValueSpecification`      | [x] Done | 81588f449e |
-| `ConstantReference`           | [x] Done | 4853348ea0 |
-| `ConstantSpecification`       | [x] Done | 265721a764 |
-| `DataFilterTypeEnum`          | [x] Done | b59bd6ebbe |
-| `DataFilter`                  | [x] Done | ed2a073e76 |
-| `Modification`                | [x] Done | 008307967e |
-| `ScaleConstrValidityEnum`     | [x] Done | 1bc8904eee |
-| `UnitGroup`                   | [x] Done | e7fdb07f2b |
-| `SwImplPolicyEnum`            | [x] Done | d6945a4c8a |
-| `SwSystemconst`               | [x] Done | 984387dd0c |
-| `ListEnum`                    | [x] Done | 0623068af8 |
-| `Item`                        | [x] Done | cf8b43c369 |
-| `TopicContentOrMsrQuery`      | [x] Done | 460218682e |
-| `LOverviewParagraph`          | [x] Done | 764ef1c589 |
-| `LPlainText`                  | [x] Done | 1de91de480 |
-| `LVerbatim`                   | [x] Done | d616f3d1ef |
-| `ChapterContent`              | [x] Done | dee07d0a3a |
-| `ChapterModel`                | [x] Done | 6a3f858082 |
-| `PrmCharContents`             | [x] Done | 9494a593a2 |
-| `PrmCharNumericalValue`       | [x] Done | 2f1c852dbb |
-| `PrmCharAbsTol`               | [x] Done | e6c467d5f8 |
-| `PrmCharMinTypMax`            | [x] Done | 376f43f648 |
-| `PrmCharNumericalContents`    | [x] Done | 51ded41bf8 |
-| `PrmCharTextualContents`      | [x] Done | 83a56461a1 |
-| `PrmChar`                     | [x] Done | 8be54a00d1 |
-| `GeneralParameter`            | [x] Done | b622d5b424 |
-| `Prms`                        | [x] Done | f05d3afdfa |
+| Class Name                    | Status       | Commit ID  |
+| ----------------------------- | ------------ | ---------- |
+| `NumericalValueSpecification` | [x] Done     | b16a369151 |
+| `TextValueSpecification`      | [x] Done     | 81588f449e |
+| `ConstantReference`           | [x] Done     | 4853348ea0 |
+| `ConstantSpecification`       | [x] Done     | 265721a764 |
+| `DataFilterTypeEnum`          | [x] Done     | b59bd6ebbe |
+| `DataFilter`                  | [x] Done     | ed2a073e76 |
+| `Modification`                | [x] Done     | 008307967e |
+| `ScaleConstrValidityEnum`     | [x] Done     | 1bc8904eee |
+| `UnitGroup`                   | [x] Done     | e7fdb07f2b |
+| `SwImplPolicyEnum`            | [x] Done     | d6945a4c8a |
+| `SwSystemconst`               | [ ] Pending* | 984387dd0c |
+| `ListEnum`                    | [x] Done     | 0623068af8 |
+| `Item`                        | [x] Done     | cf8b43c369 |
+| `TopicContentOrMsrQuery`      | [x] Done     | 460218682e |
+| `LOverviewParagraph`          | [x] Done     | 764ef1c589 |
+| `LPlainText`                  | [x] Done     | 1de91de480 |
+| `LVerbatim`                   | [x] Done     | d616f3d1ef |
+| `ChapterContent`              | [x] Done     | dee07d0a3a |
+| `ChapterModel`                | [x] Done     | 6a3f858082 |
+| `PrmCharContents`             | [x] Done     | 9494a593a2 |
+| `PrmCharNumericalValue`       | [x] Done     | 2f1c852dbb |
+| `PrmCharAbsTol`               | [x] Done     | e6c467d5f8 |
+| `PrmCharMinTypMax`            | [x] Done     | 376f43f648 |
+| `PrmCharNumericalContents`    | [x] Done     | 51ded41bf8 |
+| `PrmCharTextualContents`      | [x] Done     | 83a56461a1 |
+| `PrmChar`                     | [x] Done     | 8be54a00d1 |
+| `GeneralParameter`            | [x] Done     | b622d5b424 |
+| `Prms`                        | [x] Done     | f05d3afdfa |
 
 ## Group10
 
@@ -628,7 +629,7 @@ Status: **15/15** completed
 
 ## Group13
 
-Status: **22/23** completed
+Status: **21/23** completed
 
 | Class Name                              | Status          | Commit ID  |
 | --------------------------------------- | --------------- | ---------- |
@@ -649,7 +650,7 @@ Status: **22/23** completed
 | `BswTimingEvent`                        | [x] Done        | 361ab10d5e |
 | `BswEntryRelationshipEnum`              | [x] Done        | ff1903b513 |
 | `BswEntryRelationship`                  | [x] Done        | 1872edcae1 |
-| `BswEntryRelationshipSet`               | [x] Done        | cdbfc4ebf0 |
+| `BswEntryRelationshipSet`               | [ ] Pending*    | cdbfc4ebf0 |
 | `BswModuleClientServerEntry`            | [x] Done        | f57417a6a2 |
 | `BswModuleDependency`                   | [ ] Implemented | 7686874a67 |
 | `SwcBswRunnableMapping`                 | [x] Done        | 4f1681d55f |
@@ -874,78 +875,78 @@ Status: **29/29** completed
 
 ## Group21
 
-Status: **59/59** completed
+Status: **54/59** completed
 
-| Class Name                           | Status   | Commit ID  |
-| ------------------------------------ | -------- | ---------- |
-| `Identifier`                         | [x] Done | 6336d00e15 |
-| `LLongName`                          | [x] Done | c09bc8067d |
-| `MixedContentForLongName`            | [x] Done | fdc7811f86 |
-| `Referrable`                         | [x] Done | 4e60d3a344 |
-| `ReferrableSubtypesEnum`             | [x] Done | a097cb3d4f |
-| `SdgDef`                             | [x] Done | c7d3958065 |
-| `SdgElementWithGid`                  | [x] Done | f7d552948b |
-| `SdgClass`                           | [x] Done | cfa7402dec |
-| `SdgAttribute`                       | [x] Done | 41952ae2fd |
-| `SdgAbstractPrimitiveAttribute`      | [x] Done | 1b8f818050 |
-| `SdgPrimitiveAttribute`              | [x] Done | 1297ebe97b |
-| `SdgPrimitiveAttributeWithVariation` | [x] Done | e8e6234b2d |
-| `SdgAggregationWithVariation`        | [x] Done | 207e9e3241 |
-| `SdgReference`                       | [x] Done | e9ff581c2c |
-| `SdgAbstractForeignReference`        | [x] Done | 47b29adc7d |
-| `SdgForeignReference`                | [x] Done | 13929a0060 |
-| `SdgForeignReferenceWithVariation`   | [x] Done | b9f42c0d6e |
-| `MetaClassName`                      | [x] Done | a8f36cd56b |
-| `AbstractValueRestriction`           | [x] Done | 638ddf100c |
-| `AbstractVariationRestriction`       | [x] Done | 731dacd640 |
-| `FullBindingTimeEnum`                | [x] Done | fdd8e3841d |
-| `CIdentifier`                        | [x] Done | 8467b508ba |
-| `CIdentifierWithIndex`               | [x] Done | a81628868d |
-| `CategoryString`                     | [x] Done | 0608c23528 |
-| `DateTime`                           | [x] Done | ca33022d0b |
-| `DiagRequirementIdString`            | [x] Done | 14d04253a4 |
-| `Ip4AddressString`                   | [x] Done | 6262697a38 |
-| `Ip6AddressString`                   | [x] Done | 9abf35e87e |
-| `McdIdentifier`                      | [x] Done | 44ba9b8654 |
-| `RegularExpression`                  | [x] Done | 50da7d5e2a |
-| `RevisionLabelString`                | [x] Done | 2b739f4066 |
-| `StrongRevisionLabelString`          | [x] Done | 953a92b70d |
-| `SymbolString`                       | [x] Done | cd5f8c7ace |
-| `UriString`                          | [x] Done | 932196e6c6 |
-| `VerbatimStringPlain`                | [x] Done | afa307b282 |
-| `CseCodeType`                        | [x] Done | 33e3524e31 |
-| `EvaluatedVariantSet`                | [x] Done | 2497bb0d7f |
-| `PredefinedVariant`                  | [x] Done | f3c6350ab5 |
-| `DocumentationBlock`                 | [x] Done | 7edaa72c74 |
-| `MultiLanguageVerbatim`              | [x] Done | e3087c471e |
-| `List`                               | [x] Done | dbf3446b07 |
-| `LabeledList`                        | [x] Done | 0a6cf6b09d |
-| `LabeledItem`                        | [x] Done | b414c541ec |
-| `IndentSample`                       | [x] Done | 6d7514db32 |
-| `ItemLabelPosEnum`                   | [x] Done | b207c8f910 |
-| `DefList`                            | [x] Done | 2e0c250abe |
-| `DefItem`                            | [x] Done | 6305ab39b4 |
-| `MlFormula`                          | [x] Done | dfa614ebb7 |
-| `Note`                               | [x] Done | a97985b777 |
-| `NoteTypeEnum`                       | [x] Done | 056015f057 |
-| `Traceable`                          | [x] Done | 842b840835 |
-| `EmphasisText`                       | [x] Done | 9690fd4ba9 |
-| `ExtIdClassEnum`                     | [x] Done | 3e2f765316 |
-| `IndexEntry`                         | [x] Done | 5f586df14c |
-| `Superscript`                        | [x] Done | 150aff5acf |
-| `Tt`                                 | [x] Done | 8e22590f3d |
-| `EEnumFont`                          | [x] Done | ef95741467 |
-| `EEnum`                              | [x] Done | 98f5842753 |
-| `DocumentationContext`               | [x] Done | 3fb4aa869c |
+| Class Name                           | Status       | Commit ID  |
+| ------------------------------------ | ------------ | ---------- |
+| `Identifier`                         | [x] Done     | 6336d00e15 |
+| `LLongName`                          | [x] Done     | c09bc8067d |
+| `MixedContentForLongName`            | [x] Done     | fdc7811f86 |
+| `Referrable`                         | [x] Done     | 4e60d3a344 |
+| `ReferrableSubtypesEnum`             | [x] Done     | a097cb3d4f |
+| `SdgDef`                             | [x] Done     | c7d3958065 |
+| `SdgElementWithGid`                  | [x] Done     | f7d552948b |
+| `SdgClass`                           | [ ] Pending* | cfa7402dec |
+| `SdgAttribute`                       | [x] Done     | 41952ae2fd |
+| `SdgAbstractPrimitiveAttribute`      | [x] Done     | 1b8f818050 |
+| `SdgPrimitiveAttribute`              | [x] Done     | 1297ebe97b |
+| `SdgPrimitiveAttributeWithVariation` | [ ] Pending* | e8e6234b2d |
+| `SdgAggregationWithVariation`        | [ ] Pending* | 207e9e3241 |
+| `SdgReference`                       | [x] Done     | e9ff581c2c |
+| `SdgAbstractForeignReference`        | [x] Done     | 47b29adc7d |
+| `SdgForeignReference`                | [x] Done     | 13929a0060 |
+| `SdgForeignReferenceWithVariation`   | [ ] Pending* | b9f42c0d6e |
+| `MetaClassName`                      | [x] Done     | a8f36cd56b |
+| `AbstractValueRestriction`           | [x] Done     | 638ddf100c |
+| `AbstractVariationRestriction`       | [x] Done     | 731dacd640 |
+| `FullBindingTimeEnum`                | [x] Done     | fdd8e3841d |
+| `CIdentifier`                        | [x] Done     | 8467b508ba |
+| `CIdentifierWithIndex`               | [x] Done     | a81628868d |
+| `CategoryString`                     | [x] Done     | 0608c23528 |
+| `DateTime`                           | [x] Done     | ca33022d0b |
+| `DiagRequirementIdString`            | [x] Done     | 14d04253a4 |
+| `Ip4AddressString`                   | [x] Done     | 6262697a38 |
+| `Ip6AddressString`                   | [x] Done     | 9abf35e87e |
+| `McdIdentifier`                      | [x] Done     | 44ba9b8654 |
+| `RegularExpression`                  | [x] Done     | 50da7d5e2a |
+| `RevisionLabelString`                | [x] Done     | 2b739f4066 |
+| `StrongRevisionLabelString`          | [x] Done     | 953a92b70d |
+| `SymbolString`                       | [x] Done     | cd5f8c7ace |
+| `UriString`                          | [x] Done     | 932196e6c6 |
+| `VerbatimStringPlain`                | [x] Done     | afa307b282 |
+| `CseCodeType`                        | [x] Done     | 33e3524e31 |
+| `EvaluatedVariantSet`                | [x] Done     | 2497bb0d7f |
+| `PredefinedVariant`                  | [x] Done     | f3c6350ab5 |
+| `DocumentationBlock`                 | [x] Done     | 7edaa72c74 |
+| `MultiLanguageVerbatim`              | [x] Done     | e3087c471e |
+| `List`                               | [x] Done     | dbf3446b07 |
+| `LabeledList`                        | [x] Done     | 0a6cf6b09d |
+| `LabeledItem`                        | [x] Done     | b414c541ec |
+| `IndentSample`                       | [x] Done     | 6d7514db32 |
+| `ItemLabelPosEnum`                   | [x] Done     | b207c8f910 |
+| `DefList`                            | [x] Done     | 2e0c250abe |
+| `DefItem`                            | [ ] Pending* | 6305ab39b4 |
+| `MlFormula`                          | [x] Done     | dfa614ebb7 |
+| `Note`                               | [x] Done     | a97985b777 |
+| `NoteTypeEnum`                       | [x] Done     | 056015f057 |
+| `Traceable`                          | [x] Done     | 842b840835 |
+| `EmphasisText`                       | [x] Done     | 9690fd4ba9 |
+| `ExtIdClassEnum`                     | [x] Done     | 3e2f765316 |
+| `IndexEntry`                         | [x] Done     | 5f586df14c |
+| `Superscript`                        | [x] Done     | 150aff5acf |
+| `Tt`                                 | [x] Done     | 8e22590f3d |
+| `EEnumFont`                          | [x] Done     | ef95741467 |
+| `EEnum`                              | [x] Done     | 98f5842753 |
+| `DocumentationContext`               | [x] Done     | 3fb4aa869c |
 
 ## Group22
 
-Status: **69/74** completed
+Status: **63/74** completed
 
 | Class Name                             | Status          | Commit ID  |
 | -------------------------------------- | --------------- | ---------- |
 | `AnyInstanceRef`                       | [x] Done        | c7880fd7ac |
-| `Chapter`                              | [x] Done        | bfaef7d30e |
+| `Chapter`                              | [ ] Pending*    | bfaef7d30e |
 | `PredefinedChapter`                    | [x] Done        | 0af25ab2e5 |
 | `FloatEnum`                            | [x] Done        | 1649678501 |
 | `Topic1`                               | [x] Done        | 948fa1096b |
@@ -958,13 +959,13 @@ Status: **69/74** completed
 | `MultiLanguagePlainText`               | [x] Done        | 53af1b9a63 |
 | `LanguageSpecific`                     | [x] Done        | 4566d4d4f7 |
 | `LEnum`                                | [x] Done        | 4566d4d4f7 |
-| `AclPermission`                        | [x] Done        | 98b8e859a6 |
+| `AclPermission`                        | [ ] Pending*    | 98b8e859a6 |
 | `AclObjectSet`                         | [ ] Implemented | dfa3b7fe4c |
-| `AclOperation`                         | [x] Done        | f92ac0b7e1 |
-| `AclRole`                              | [x] Done        | 8d5c387889 |
+| `AclOperation`                         | [ ] Pending*    | f92ac0b7e1 |
+| `AclRole`                              | [ ] Pending*    | 8d5c387889 |
 | `AclScopeEnum`                         | [x] Done        | dfa53c4352 |
-| `LifeCycleStateDefinitionGroup`        | [x] Done        | 0c87fdbee4 |
-| `LifeCycleState`                       | [x] Done        | 8f363946f9 |
+| `LifeCycleStateDefinitionGroup`        | [ ] Pending*    | 0c87fdbee4 |
+| `LifeCycleState`                       | [ ] Pending*    | 8f363946f9 |
 | `ViewMapSet`                           | [x] Done        | e1545de7b3 |
 | `ViewMap`                              | [x] Done        | 92ba51c0c1 |
 | `BswModuleDescription`                 | [ ] Implemented | 813d532890 |
@@ -1021,7 +1022,7 @@ Status: **69/74** completed
 
 ## Group23
 
-Status: **70/75** completed
+Status: **66/75** completed
 
 | Class Name                                        | Status          | Commit ID  |
 | ------------------------------------------------- | --------------- | ---------- |
@@ -1034,7 +1035,7 @@ Status: **70/75** completed
 | `SimulatedExecutionTime`                          | [x] Done        | dc01a58a50 |
 | `RoughEstimateOfExecutionTime`                    | [x] Done        | dc01a58a50 |
 | `McSupportData`                                   | [x] Done        | 4e4c0b8ca6 |
-| `AliasNameSet`                                    | [x] Done        | fdcd87110f |
+| `AliasNameSet`                                    | [ ] Implemented | fdcd87110f |
 | `AliasNameAssignment`                             | [x] Done        | fdcd87110f |
 | `McDataInstance`                                  | [x] Done        | 4e4c0b8ca6 |
 | `McSwEmulationMethodSupport`                      | [x] Done        | 4e4c0b8ca6 |
@@ -1078,10 +1079,10 @@ Status: **70/75** completed
 | `DiagnosticDynamicDataIdentifier`                 | [x] Done        | 0c273e83f6 |
 | `DiagnosticAbstractDataIdentifier`                | [x] Done        | 41b6041330 |
 | `DiagnosticParameter`                             | [x] Done        | d3d99786e6 |
-| `DiagnosticParameterElement`                      | [x] Done        | ce1d504e34 |
-| `DiagnosticParameterIdent`                        | [x] Done        | 097301c776 |
+| `DiagnosticParameterElement`                      | [ ] Pending*    | ce1d504e34 |
+| `DiagnosticParameterIdent`                        | [ ] Pending*    | 097301c776 |
 | `DiagnosticAbstractParameter`                     | [x] Done        | 59a05fadb1 |
-| `DiagnosticDataElement`                           | [x] Done        | 38af8d9723 |
+| `DiagnosticDataElement`                           | [ ] Pending*    | 38af8d9723 |
 | `DiagnosticContributionSet`                       | [ ] Implemented | 2d069e6182 |
 | `DiagnosticProtocol`                              | [x] Done        | 0794b07002 |
 | `TpConnectionIdent`                               | [x] Done        | 99f16acc57 |
@@ -1267,7 +1268,7 @@ Status: **1/75** completed
 
 ## Group26
 
-Status: **11/75** completed
+Status: **17/78** completed
 
 | Class Name                                      | Status       | Commit ID  |
 | ----------------------------------------------- | ------------ | ---------- |
@@ -1321,10 +1322,12 @@ Status: **11/75** completed
 | `EcucParamConfContainerDef`                     | [x] Done     | 6dc8854301 |
 | `EcucChoiceContainerDef`                        | [x] Done     | cab73ea931 |
 | `EcucDefinitionElement`                         | [x] Done     | 2c5a076a86 |
-| `EcucCommonAttributes`                          | [ ] Pending* | b5ba9d4e2f |
-| `EcucAbstractConfigurationClass`                | [ ] Pending* | 6549a18aee |
-| `EcucValueConfigurationClass`                   | [ ] Pending* | 6549a18aee |
+| `EcucCommonAttributes`                          | [x] Done     | b5ba9d4e2f |
+| `EcucImplementationConfigurationClass`          | [x] Done     | 07d2c46c79 |
+| `EcucAbstractConfigurationClass`                | [x] Done     | b0870a85cc |
+| `EcucValueConfigurationClass`                   | [x] Done     | 67856a32f2 |
 | `EcucMultiplicityConfigurationClass`            | [ ] Pending* | 6549a18aee |
+| `EcucConfigurationClassAffection`               | [x] Done     | d3c9306512 |
 | `EcucConfigurationVariantEnum`                  | [ ] Pending* | 5ce1bb021e |
 | `EcucParameterDef`                              | [ ] Pending* | bf479d9bf8 |
 | `EcucIntegerParamDef`                           | [ ] Pending* | 62c89e7a96 |
@@ -1346,6 +1349,7 @@ Status: **11/75** completed
 | `EcucDestinationUriNestingContractEnum`         | [ ] Pending* | 9a8cb02be7 |
 | `EcucDerivationSpecification`                   | [ ] Pending* | 91a9e3ee35 |
 | `EcucQuery`                                     | [ ] Pending* | 8bb9dbd181 |
+| `EcucAffectionEnum`                             | [x] Done     | a8b0287cd1 |
 
 ## Group27
 

@@ -27,6 +27,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     McdIdentifier,
     MetaClassName,
     NameToken,
+    NameTokens,
     Numerical,
     PositiveUnlimitedInteger,
     RefType,
@@ -40,7 +41,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     UriString,
     VerbatimString,
 )
-from armodel.models.M2.MSR.DataDictionary.RecordLayout import AxisIndexType
+from armodel.models.M2.MSR.DataDictionary.RecordLayout import AsamRecordLayoutSemantics, AxisIndexType
 
 
 class AbstractARXMLWriter(ABC):
@@ -155,6 +156,9 @@ class AbstractARXMLWriter(ABC):
     def setChildElementOptionalNameToken(self, element: ET.Element, key: str, value: Optional[NameToken]):
         self.setChildElementOptionalLiteral(element, key, value)
 
+    def setChildElementOptionalNameTokens(self, element: ET.Element, key: str, value: Optional[NameTokens]):
+        self.setChildElementOptionalLiteral(element, key, value)
+
     def setChildElementOptionalRevisionLabelString(self, element: ET.Element, key: str, literal: Optional[RevisionLabelString]):
         self.setChildElementOptionalLiteral(element, key, literal)
 
@@ -165,6 +169,9 @@ class AbstractARXMLWriter(ABC):
         self.setChildElementOptionalLiteral(element, key, literal)
 
     def setChildElementOptionalAxisIndexType(self, element: ET.Element, key: str, value: Optional[AxisIndexType]):
+        self.setChildElementOptionalLiteral(element, key, value)
+
+    def setChildElementOptionalAsamRecordLayoutSemantics(self, element: ET.Element, key: str, value: Optional[AsamRecordLayoutSemantics]):
         self.setChildElementOptionalLiteral(element, key, value)
 
     def setChildElementOptionalCseCodeType(self, element: ET.Element, key: str, literal: Optional[CseCodeType]):

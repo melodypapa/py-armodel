@@ -10,7 +10,8 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucModuleDef
+from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucConfigurationVariantEnum, EcucModuleDef
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import CIdentifier
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -45,11 +46,13 @@ class TestReadEcucModuleDef:
         parser.readEcucModuleDef(element, module_def)
         assert module_def.getShortName() == "ModuleDef"
         assert module_def.getApiServicePrefix().getValue() == "Com"
+        assert isinstance(module_def.getApiServicePrefix(), CIdentifier)
         assert module_def.getPostBuildVariantSupport().getValue() is True
         assert module_def.getRefinedModuleDefRef().getValue() == "/EcucModuleDefs/Standard"
         assert module_def.getRefinedModuleDefRef().getDest() == "ECUC-MODULE-DEF"
         variants = module_def.getSupportedConfigVariants()
         assert len(variants) == 1
+        assert isinstance(variants[0], EcucConfigurationVariantEnum)
         assert variants[0].getValue() == "VARIANT-POST-BUILD"
         containers = module_def.getContainers()
         assert len(containers) == 2

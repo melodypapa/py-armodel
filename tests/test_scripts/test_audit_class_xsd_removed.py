@@ -46,6 +46,20 @@ class TestCheckXsdRemoved:
         assert not report.failed
         assert any(lvl == "ok" and "legacy member" in msg for lvl, msg in _rows(report))
 
+    def test_ok_when_removed_element_uses_plural_field_per_rule_0001_5(self, monkeypatch):
+        node = _node("class Foo:\n    def __init__(self):\n        self.bars: list = []\n")
+        section = "| `bars` | `List[Bar]` | `bar` | `Bar` | aggr | legacy (R4.1.3 Table 2.9, pp.47-48); removed in R23-11, kept because the R23-11 XSD still declares it |"
+        report = _run(monkeypatch, [("BARS", "bar", 42)], section=section, node=node)
+        assert not report.failed
+        assert any(lvl == "ok" and "legacy member" in msg for lvl, msg in _rows(report))
+
+    def test_ok_when_s_ending_member_uses_es_plural_field(self, monkeypatch):
+        node = _node("class Foo:\n    def __init__(self):\n        self.implementationConfigClasses: list = []\n")
+        section = "| `implementationConfigClasses` | `List[Bar]` | `implementationConfigClass` | `Bar` | aggr | legacy (R4.1.3 Table 2.9, pp.47-48); removed in R23-11, kept because the R23-11 XSD still declares it |"
+        report = _run(monkeypatch, [("IMPLEMENTATION-CONFIG-CLASSES", "implementationConfigClass", 42)], section=section, node=node)
+        assert not report.failed
+        assert any(lvl == "ok" and "legacy member" in msg for lvl, msg in _rows(report))
+
     def test_warns_when_a_removed_element_is_modeled_without_provenance(self, monkeypatch):
         report = _run(monkeypatch, [("OLD-THING", "bar", 42)], section="No modeled deviations")
         assert not report.failed

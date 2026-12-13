@@ -73,7 +73,7 @@ R4_ONLY_MEMBERS: Dict[str, Tuple[str, ...]] = {
 # duplicate them.
 MANUAL_OVERRIDES: Dict[str, Set[str]] = {
     "R4.3.1": {"DiagnosticEventNeeds", "SignalServiceTranslationPropsSet"},
-    "R23-11": set(),
+    "R23-11": {"EcucConfigurationClassAffection"},
 }
 # Class name -> XSD group holding the members emitted on the class element, for
 # classes whose content group is NOT the group sharing the class name (e.g. the

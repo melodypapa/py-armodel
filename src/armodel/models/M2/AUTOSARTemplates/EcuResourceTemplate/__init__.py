@@ -98,7 +98,7 @@ class HwDescriptionEntity(Referrable, ABC):
         return self
 
 
-class HwPin(Identifiable, HwDescriptionEntity, VariationPointCapable):
+class HwPin(HwDescriptionEntity, Identifiable, VariationPointCapable):
     """
     This meta-class represents the possibility to describe a hardware pin.
     """
@@ -108,7 +108,6 @@ class HwPin(Identifiable, HwDescriptionEntity, VariationPointCapable):
     # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] createFunctionName   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] addFunctionName      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getFunctionNames     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setFunctionNames     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
@@ -128,12 +127,6 @@ class HwPin(Identifiable, HwDescriptionEntity, VariationPointCapable):
 
         # This attribute contains the physical pin number.
         self.pinNumber: Optional[Integer] = None
-
-    def createFunctionName(self, value: String) -> String:
-        """This attribute describes the function of the pin (e.g. CLK for Clock)."""
-        if value not in self.functionNames:
-            self.functionNames.append(value)
-        return value
 
     def addFunctionName(self, value: String) -> HwPin:
         """This attribute describes the function of the pin (e.g. CLK for Clock)."""
@@ -235,7 +228,6 @@ class HwPinGroup(Identifiable, HwDescriptionEntity, VariationPointCapable):
 
     # HwPinGroup method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.5, p.19
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getHwPinGroupContent    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -447,7 +439,6 @@ class HwElement(ARElement, HwDescriptionEntity):
 
     # HwElement method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.4, p.18
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] addHwElementConnection  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11

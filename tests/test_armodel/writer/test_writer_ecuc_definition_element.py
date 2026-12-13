@@ -78,6 +78,7 @@ class TestWriteEcucDefinitionElement:
             "SCOPE",
         ]
         assert element.find("RELATED-TRACE-ITEM-REF").text == "/EcucId/Trace"
+        assert element.find("RELATED-TRACE-ITEM-REF").attrib["DEST"] == "TRACEABLE"
         assert element.find("LOWER-MULTIPLICITY").text == "1"
         assert element.find("UPPER-MULTIPLICITY").text == "4"
         assert element.find("UPPER-MULTIPLICITY-INFINITE").text == "true"

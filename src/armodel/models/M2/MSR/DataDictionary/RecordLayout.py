@@ -53,7 +53,7 @@ class AsamRecordLayoutSemantics(ARLiteral):
     # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.103, p.427
     # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # (no methods) — value-carried ARLiteral primitive with no own XML element; the value is serialized on the consumer's CATEGORY element through the getChildElementOptionalAsamRecordLayoutSemantics / setChildElementOptionalAsamRecordLayoutSemantics leaf pair (R23-11)
 
 
 class SwRecordLayoutV(ARObject):
@@ -62,14 +62,15 @@ class SwRecordLayoutV(ARObject):
     """
 
     # SwRecordLayoutV method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.98, p.422
+    # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.98, p.422 (R23-11)
+    # Spec: R4.3.1/AUTOSAR_TPS_SoftwareComponentTemplate.pdf, Table 5.106, p.432 (R4.3.1)
     # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # Displayed member order: category, desc, shortLabel, swGenericAxisParamType, swRecordLayoutComponent, swRecordLayoutGroupAxis, swRecordLayoutGroupContentType, swRecordLayoutGroupFrom, swRecordLayoutGroupIndex, swRecordLayoutGroupStep, swRecordLayoutGroupTo
-    # [x] __init__                         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getBaseTypeRef                   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setBaseTypeRef                   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getCategory                      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
+    # [x] setCategory                      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
     # [x] getDesc                          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setDesc                          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getShortLabel                    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -90,6 +91,9 @@ class SwRecordLayoutV(ARObject):
 
         # This association allows to refer to a base type in case a specific encoding is intended. If no base type is referred, the base type referenced initially in the corresponding DataPrototype is to be used. Tags: xml.sequenceOffset=30
         self.baseTypeRef: Optional[RefType] = None
+
+        # This attribute denotes the semantics in particular in terms of the corresponding A2L-Keyword. This is to support the mapping of the more general record layouts in AUTOSAR/MSR to the specific A2l keywords. It is possible to express the specific semantics of A2l RecordLayout keywords in swRecordlayoutGroup but not always vice versa. Therefore the mapping is provided in this optional attribute. Tags: xml.sequenceOffset=5
+        self.category: Optional[AsamRecordLayoutSemantics] = None
 
         # This aggregation allows for a brief description about the particular record layout value which can help to identify the entry. In-depth documentation should be added to the introduction of the surrounding record layout. Tags: xml.sequenceOffset=20
         self.desc: Optional[MultiLanguageOverviewParagraph] = None
@@ -122,71 +126,81 @@ class SwRecordLayoutV(ARObject):
             self.baseTypeRef = value
         return self
 
-    def getDesc(self):
+    def getCategory(self) -> Optional[AsamRecordLayoutSemantics]:
+        """This attribute denotes the semantics in particular in terms of the corresponding A2L-Keyword. This is to support the mapping of the more general record layouts in AUTOSAR/MSR to the specific A2l keywords. It is possible to express the specific semantics of A2l RecordLayout keywords in swRecordlayoutGroup but not always vice versa. Therefore the mapping is provided in this optional attribute. Tags: xml.sequenceOffset=5"""
+        return self.category
+
+    def setCategory(self, value: Optional[AsamRecordLayoutSemantics]) -> SwRecordLayoutV:
+        """This attribute denotes the semantics in particular in terms of the corresponding A2L-Keyword. This is to support the mapping of the more general record layouts in AUTOSAR/MSR to the specific A2l keywords. It is possible to express the specific semantics of A2l RecordLayout keywords in swRecordlayoutGroup but not always vice versa. Therefore the mapping is provided in this optional attribute. Tags: xml.sequenceOffset=5. A None value is a no-op and does not overwrite an existing category."""
+        if value is not None:
+            self.category = value
+        return self
+
+    def getDesc(self) -> Optional[MultiLanguageOverviewParagraph]:
         """This aggregation allows for a brief description about the particular record layout value which can help to identify the entry. In-depth documentation should be added to the introduction of the surrounding record layout. Tags: xml.sequenceOffset=20"""
         return self.desc
 
-    def setDesc(self, value):
+    def setDesc(self, value: Optional[MultiLanguageOverviewParagraph]) -> SwRecordLayoutV:
         """This aggregation allows for a brief description about the particular record layout value which can help to identify the entry. In-depth documentation should be added to the introduction of the surrounding record layout. Tags: xml.sequenceOffset=20. A None value is a no-op and does not overwrite an existing desc."""
         if value is not None:
             self.desc = value
         return self
 
-    def getShortLabel(self):
+    def getShortLabel(self) -> Optional[Identifier]:
         """This attribute specifies a name which can be used e.g. when ECU code is generated from the record layout value. Tags: xml.sequenceOffset=3"""
         return self.shortLabel
 
-    def setShortLabel(self, value):
+    def setShortLabel(self, value: Optional[Identifier]) -> SwRecordLayoutV:
         """This attribute specifies a name which can be used e.g. when ECU code is generated from the record layout value. Tags: xml.sequenceOffset=3. A None value is a no-op and does not overwrite an existing shortLabel."""
         if value is not None:
             self.shortLabel = value
         return self
 
-    def getSwGenericAxisParamTypeRef(self):
+    def getSwGenericAxisParamTypeRef(self) -> Optional[RefType]:
         """This association supports the case that a value from a generic axis definition shall be stored. This value is denoted by a particular generic axis parameter type. Tags: xml.sequenceOffset=70"""
         return self.swGenericAxisParamTypeRef
 
-    def setSwGenericAxisParamTypeRef(self, value):
+    def setSwGenericAxisParamTypeRef(self, value: Optional[RefType]) -> SwRecordLayoutV:
         """This association supports the case that a value from a generic axis definition shall be stored. This value is denoted by a particular generic axis parameter type. Tags: xml.sequenceOffset=70. A None value is a no-op and does not overwrite an existing swGenericAxisParamTypeRef."""
         if value is not None:
             self.swGenericAxisParamTypeRef = value
         return self
 
-    def getSwRecordLayoutVAxis(self):
+    def getSwRecordLayoutVAxis(self) -> Optional[AxisIndexType]:
         """This attribute gives the index of the axis of which values that are stored in the record. swRecordVIndex refers to the symbolic names of the iterators for which the axis value shall be stored in the record. In case of nested iterators (mainly for multidimensional objects) the iterator names are specified as whitespace-separated names. These symbolic names relate to swRecordLayoutGroup Index. The iterators are processed from left to right in such a manner that they symbolize the loop index from the outside to the inside. It is considered an error if more components are specified than axes exist in the related ApplicationDataType. Tags: xml.sequenceOffset=40"""
         return self.swRecordLayoutVAxis
 
-    def setSwRecordLayoutVAxis(self, value):
+    def setSwRecordLayoutVAxis(self, value: Optional[AxisIndexType]) -> SwRecordLayoutV:
         """This attribute gives the index of the axis of which values that are stored in the record. swRecordVIndex refers to the symbolic names of the iterators for which the axis value shall be stored in the record. In case of nested iterators (mainly for multidimensional objects) the iterator names are specified as whitespace-separated names. These symbolic names relate to swRecordLayoutGroup Index. The iterators are processed from left to right in such a manner that they symbolize the loop index from the outside to the inside. It is considered an error if more components are specified than axes exist in the related ApplicationDataType. Tags: xml.sequenceOffset=40. A None value is a no-op and does not overwrite an existing swRecordLayoutVAxis."""
         if value is not None:
             self.swRecordLayoutVAxis = value
         return self
 
-    def getSwRecordLayoutVFixValue(self):
+    def getSwRecordLayoutVFixValue(self) -> Optional[Integer]:
         """This attribute specifies the filler character for the current record layout, in the form of hex digits. It is also used to specify the fix value for e.g. FIXRIGHTDIFF. Tags: xml.sequenceOffset=80"""
         return self.swRecordLayoutVFixValue
 
-    def setSwRecordLayoutVFixValue(self, value):
+    def setSwRecordLayoutVFixValue(self, value: Optional[Integer]) -> SwRecordLayoutV:
         """This attribute specifies the filler character for the current record layout, in the form of hex digits. It is also used to specify the fix value for e.g. FIXRIGHTDIFF. Tags: xml.sequenceOffset=80. A None value is a no-op and does not overwrite an existing swRecordLayoutVFixValue."""
         if value is not None:
             self.swRecordLayoutVFixValue = value
         return self
 
-    def getSwRecordLayoutVIndex(self):
+    def getSwRecordLayoutVIndex(self) -> Optional[NameTokens]:
         """The symbolic value for iteration, or the symbolic values separated by whitespaces, refer to the symbolic values given in swRecordLayoutGroupIndex . The iterators are processed from left to right, in such a manner that they symbolize the loop index from the outside to the inside. It is considered an error if the record layout is referenced by an entity which has less number of axes than index names referenced here. Tags: xml.sequenceOffset=60"""
         return self.swRecordLayoutVIndex
 
-    def setSwRecordLayoutVIndex(self, value):
+    def setSwRecordLayoutVIndex(self, value: Optional[NameTokens]) -> SwRecordLayoutV:
         """The symbolic value for iteration, or the symbolic values separated by whitespaces, refer to the symbolic values given in swRecordLayoutGroupIndex . The iterators are processed from left to right, in such a manner that they symbolize the loop index from the outside to the inside. It is considered an error if the record layout is referenced by an entity which has less number of axes than index names referenced here. Tags: xml.sequenceOffset=60. A None value is a no-op and does not overwrite an existing swRecordLayoutVIndex."""
         if value is not None:
             self.swRecordLayoutVIndex = value
         return self
 
-    def getSwRecordLayoutVProp(self):
+    def getSwRecordLayoutVProp(self) -> Optional[NameToken]:
         """This attribute describes the kind of values to be stored. More details see below. The standardized values foreseen for this attribute are defined in [TPS_SWCT_01489]. Tags: xml.sequenceOffset=50"""
         return self.swRecordLayoutVProp
 
-    def setSwRecordLayoutVProp(self, value):
+    def setSwRecordLayoutVProp(self, value: Optional[NameToken]) -> SwRecordLayoutV:
         """This attribute describes the kind of values to be stored. More details see below. The standardized values foreseen for this attribute are defined in [TPS_SWCT_01489]. Tags: xml.sequenceOffset=50. A None value is a no-op and does not overwrite an existing swRecordLayoutVProp."""
         if value is not None:
             self.swRecordLayoutVProp = value

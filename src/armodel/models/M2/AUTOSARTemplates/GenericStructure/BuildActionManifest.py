@@ -4,7 +4,7 @@ from typing import List, Optional
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.EngineeringObject import AutosarEngineeringObject, EngineeringObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, NameToken, RefType, RegularExpression, UriString, VerbatimString
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, NameToken, Ref, RefType, RegularExpression, UriString, VerbatimString
 from armodel.models.M2.MSR.AsamHdo.SpecialData import Sdg
 
 
@@ -206,6 +206,66 @@ class BuildEngineeringObject(EngineeringObject):
         return self
 
 
+class GenericModelReference(ARObject):
+    """
+    This meta-class represents the ability to express a late binding reference to a model element. The model element can be from every model. Even if it is modeled according to the association representation, it is not limited to refer to AUTOSAR model elements.
+    """
+
+    # GenericModelReference method parity checklist:
+    # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table E.46, p.449
+    # Spec verified: R23-11
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] getBase     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setBase     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getDest     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setDest     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getRef      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setRef      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+
+    def __init__(self):
+        super().__init__()
+
+        # This establishes the reference base. Tags: xml.attribute=true
+        self.base: Optional[NameToken] = None
+
+        # This attribute represents the class of the referenced model element. It is a String, since the model element can be in any model. Therefore we cannot have any assumption here. Tags: xml.attribute=true
+        self.dest: Optional[NameToken] = None
+
+        # This is the full qualified name of the model element Tags: xml.roleElement=true xml.roleWrapperElement=false xml.typeElement=false xml.typeWrapperElement=false
+        self.ref: Optional[Ref] = None
+
+    def getBase(self) -> Optional[NameToken]:
+        """This establishes the reference base. Tags: xml.attribute=true"""
+        return self.base
+
+    def setBase(self, value: Optional[NameToken]) -> "GenericModelReference":
+        """This establishes the reference base. Tags: xml.attribute=true A None value is a no-op and does not overwrite an existing base."""
+        if value is not None:
+            self.base = value
+        return self
+
+    def getDest(self) -> Optional[NameToken]:
+        """This attribute represents the class of the referenced model element. It is a String, since the model element can be in any model. Therefore we cannot have any assumption here. Tags: xml.attribute=true"""
+        return self.dest
+
+    def setDest(self, value: Optional[NameToken]) -> "GenericModelReference":
+        """This attribute represents the class of the referenced model element. It is a String, since the model element can be in any model. Therefore we cannot have any assumption here. Tags: xml.attribute=true A None value is a no-op and does not overwrite an existing dest."""
+        if value is not None:
+            self.dest = value
+        return self
+
+    def getRef(self) -> Optional[Ref]:
+        """This is the full qualified name of the model element Tags: xml.roleElement=true xml.roleWrapperElement=false xml.typeElement=false xml.typeWrapperElement=false"""
+        return self.ref
+
+    def setRef(self, value: Optional[Ref]) -> "GenericModelReference":
+        """This is the full qualified name of the model element Tags: xml.roleElement=true xml.roleWrapperElement=false xml.typeElement=false xml.typeWrapperElement=false A None value is a no-op and does not overwrite an existing ref."""
+        if value is not None:
+            self.ref = value
+        return self
+
+
 class BuildActionIoElement(ARObject):
     """
     This meta-class represents the ability to specify the input/output entities of a BuildAction.
@@ -213,6 +273,7 @@ class BuildActionIoElement(ARObject):
 
     # BuildActionIoElement method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 10.3, p.369 (R23-11)
+    # Spec: R4.1.3/AUTOSAR_TPS_GenericStructureTemplate.pdf, Table 9.3, p.295 (R4.1.3)
     # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
@@ -222,6 +283,8 @@ class BuildActionIoElement(ARObject):
     # [x] setEcucDefinitionRef  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getEngineeringObject [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setEngineeringObject [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getModelObjectReference  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setModelObjectReference  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
     # [x] getRole             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setRole             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getSdgs             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -240,6 +303,9 @@ class BuildActionIoElement(ARObject):
         self.engineeringObject: Optional[BuildEngineeringObject] = None
 
         # foreignModelReference (ForeignModelReference, 0..1, aggr) is intentionally unmodeled: the member class has no Class table in the R23-11 or R4.3.1 corpus (XSD-only, AUTOSAR_00052.xsd) and is not in the confirmed sync closure — tracked as a deviation in method_deviation_by_class.md.
+
+        # This is a reference to a generic model element. Note that it is not modeled as an association because it should also be able to refer also to non AUTOSAR models. Tags: atp.Status=obsolete xml.sequenceOffset=20
+        self.modelObjectReference: Optional[GenericModelReference] = None
 
         # This allows to denote a particular role of the collection. Note that the applicable semantics shall be mutually agreed between the two parties.
         self.role: Optional[Identifier] = None
@@ -277,6 +343,16 @@ class BuildActionIoElement(ARObject):
             self.engineeringObject = value
         return self
 
+    def getModelObjectReference(self) -> Optional[GenericModelReference]:
+        """This is a reference to a generic model element. Note that it is not modeled as an association because it should also be able to refer also to non AUTOSAR models. Tags: atp.Status=obsolete xml.sequenceOffset=20"""
+        return self.modelObjectReference
+
+    def setModelObjectReference(self, value: Optional[GenericModelReference]) -> "BuildActionIoElement":
+        """This is a reference to a generic model element. Note that it is not modeled as an association because it should also be able to refer also to non AUTOSAR models. Tags: atp.Status=obsolete xml.sequenceOffset=20 A None value is a no-op and does not overwrite an existing modelObjectReference."""
+        if value is not None:
+            self.modelObjectReference = value
+        return self
+
     def getRole(self) -> Optional[Identifier]:
         """This allows to denote a particular role of the collection. Note that the applicable semantics shall be mutually agreed between the two parties."""
         return self.role
@@ -305,7 +381,6 @@ class BuildActionEnvironment(Identifiable):
 
     # BuildActionEnvironment method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 10.4, p.370 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getSdgs      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -440,7 +515,6 @@ class BuildActionManifest(Identifiable):
 
     # BuildActionManifest method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 10.1, p.365 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] createBuildAction           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11

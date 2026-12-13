@@ -1,5 +1,7 @@
 """AUTOSAR R23-11 writer."""
 
+from typing import Optional
+
 from armodel.writer.arxml_writer import (
     ET,
     ARXMLWriter,
@@ -9,6 +11,7 @@ from armodel.writer.arxml_writer import (
     DiagnosticRoutineNeeds,
     DiagnosticValueNeeds,
     DtcStatusChangeNotificationNeeds,
+    EcucConfigurationClassAffection,
     EcucContainerDef,
     EthGlobalTimeDomainProps,
     GlobalTimeEthMaster,
@@ -16,6 +19,7 @@ from armodel.writer.arxml_writer import (
     NmCluster,
     SocketConnection,
     SwcInternalBehavior,
+    SwRecordLayoutV,
     UdpNmEcu,
     cast,
 )
@@ -27,6 +31,28 @@ class ARXMLWriterR23_11(ARXMLWriter):
     The base class implements the union of all releases. The generated overrides
     remove the members that R23-11 marks as removed.
     """
+
+    def writeEcucConfigurationClassAffection(self, element: ET.Element, affection: Optional[EcucConfigurationClassAffection]):
+        if affection is None:
+            return
+        child_element = ET.SubElement(element, "CONFIGURATION-CLASS-AFFECTION")
+        self.writeARObject(child_element, affection)
+        affected_refs = affection.getAffectedRefs()
+        if len(affected_refs) > 0:
+            refs_element = ET.SubElement(child_element, "AFFECTED-REFS")
+            for affected_ref in affected_refs:
+                ref_element = ET.SubElement(refs_element, "AFFECTED-REF")
+                self.writeARObject(ref_element, affected_ref)
+                base = affected_ref.getBase()
+                if base is not None:
+                    ref_element.attrib["BASE"] = base
+                dest = affected_ref.getDest()
+                if dest is not None:
+                    ref_element.attrib["DEST"] = dest
+                if affected_ref.value is not None:
+                    ref_element.text = affected_ref.value
+        if affection.getAffectionKind() is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "AFFECTION-KIND", "R23-11")
 
     # BEGIN GENERATED VERSION OVERRIDES
     def writeDataMapping(self, element: ET.Element, mapping: DataMapping):
@@ -103,7 +129,7 @@ class ARXMLWriterR23_11(ARXMLWriter):
         self.writeEcucDefinitionElement(element, container_def)
         self.setEcucDestinationUriRefs(element, container_def.getDestinationUriRefs())
         self.setEcucMultiplicityConfigClasses(element, container_def.getMultiplicityConfigClasses())
-        self.setChildElementOptionalLiteral(element, "ORIGIN", container_def.getOrigin())
+        self.setChildElementOptionalString(element, "ORIGIN", container_def.getOrigin())
         if container_def.getPostBuildChangeable() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "POST-BUILD-CHANGEABLE", "R23-11")
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY", container_def.getPostBuildVariantMultiplicity())
@@ -189,6 +215,21 @@ class ARXMLWriterR23_11(ARXMLWriter):
             self.setChildElementOptionalLiteral(child_element, "RUNTIME-IP-ADDRESS-CONFIGURATION", connection.getRuntimeIpAddressConfiguration())
             self.setChildElementOptionalLiteral(child_element, "RUNTIME-PORT-CONFIGURATION", connection.getRuntimePortConfiguration())
             self.setChildElementOptionalLiteral(child_element, "SHORT-LABEL", connection.getShortLabel())
+
+    def setSwRecordLayoutV(self, element: ET.Element, key: str, layout_v: SwRecordLayoutV):
+        if layout_v is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARObject(child_element, layout_v)
+            self.setChildElementOptionalIdentifier(child_element, "SHORT-LABEL", layout_v.getShortLabel())
+            if layout_v.getCategory() is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "CATEGORY", "R23-11")
+            self.setMultiLanguageOverviewParagraph(child_element, "DESC", layout_v.getDesc())
+            self.setChildElementOptionalRefType(child_element, "BASE-TYPE-REF", layout_v.getBaseTypeRef())
+            self.setChildElementOptionalAxisIndexType(child_element, "SW-RECORD-LAYOUT-V-AXIS", layout_v.getSwRecordLayoutVAxis())
+            self.setChildElementOptionalNameToken(child_element, "SW-RECORD-LAYOUT-V-PROP", layout_v.getSwRecordLayoutVProp())
+            self.setChildElementOptionalNameTokens(child_element, "SW-RECORD-LAYOUT-V-INDEX", layout_v.getSwRecordLayoutVIndex())
+            self.setChildElementOptionalRefType(child_element, "SW-GENERIC-AXIS-PARAM-TYPE-REF", layout_v.getSwGenericAxisParamTypeRef())
+            self.setChildElementOptionalIntegerValue(child_element, "SW-RECORD-LAYOUT-V-FIX-VALUE", layout_v.getSwRecordLayoutVFixValue())
 
     def writeSwcInternalBehavior(self, element: ET.Element, behavior: SwcInternalBehavior):
         self.logger.debug("writeSwInternalBehavior %s" % behavior.getShortName())

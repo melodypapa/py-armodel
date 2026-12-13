@@ -10,10 +10,11 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest imp
     BuildActionInvocator,
     BuildActionIoElement,
     BuildEngineeringObject,
+    GenericModelReference,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.EngineeringObject import AutosarEngineeringObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, NameToken, RefType, RegularExpression, UriString, VerbatimString
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, NameToken, Ref, RefType, RegularExpression, UriString, VerbatimString
 from armodel.models.M2.MSR.AsamHdo.SpecialData import Sdg
 
 
@@ -117,6 +118,7 @@ IO_ELEMENT_CLASS_NOTE = "This meta-class represents the ability to specify the i
 CATEGORY_NOTE = "This element assigns a category to the parent element. It is intended to specialize the usage and/or the content of the object. Such a specialization may also impose particular semantic constraints on the entire substructure. See also Identifiable."
 ECUC_DEFINITION_NOTE = "This association denotes an ECUC parameter definition. The such referenced parameters are subject of the build action input/output. Note that the reference to the definition denotes the right for a build action to read and/or write values for the given definition and all contained definitions."
 ENGINEERING_OBJECT_NOTE = "This represents an artifact applicable to the build action."
+MODEL_OBJECT_REFERENCE_NOTE = "This is a reference to a generic model element. Note that it is not modeled as an association because it should also be able to refer also to non AUTOSAR models. Tags: atp.Status=obsolete xml.sequenceOffset=20"
 ROLE_NOTE = "This allows to denote a particular role of the collection. Note that the applicable semantics shall be mutually agreed between the two parties."
 SDG_NOTE = "This special data group allows to denote specific data. The structure is subject of mutual agreement."
 
@@ -136,6 +138,7 @@ class TestBuildActionIoElement:
         assert obj.getSdgs() == []
         assert obj.getEcucDefinitionRef() is None
         assert obj.getEngineeringObject() is None
+        assert obj.getModelObjectReference() is None
         assert obj.getRole() is None
 
         category = NameToken()
@@ -144,6 +147,7 @@ class TestBuildActionIoElement:
         ecuc_definition = RefType()
         ecuc_definition.setValue("/Ecuc/Definition")
         engineering_object = BuildEngineeringObject()
+        model_reference = GenericModelReference()
         role = Identifier()
         role.setValue("input")
 
@@ -151,11 +155,13 @@ class TestBuildActionIoElement:
         assert obj.addSdg(sdg) is obj
         assert obj.setEcucDefinitionRef(ecuc_definition) is obj
         assert obj.setEngineeringObject(engineering_object) is obj
+        assert obj.setModelObjectReference(model_reference) is obj
         assert obj.setRole(role) is obj
         assert obj.getCategory() is category
         assert obj.getSdgs() == [sdg]
         assert obj.getEcucDefinitionRef() is ecuc_definition
         assert obj.getEngineeringObject() is engineering_object
+        assert obj.getModelObjectReference() is model_reference
         assert obj.getRole() is role
 
     def test_setters_none_is_no_op(self):
@@ -167,6 +173,8 @@ class TestBuildActionIoElement:
         assert obj.getEcucDefinitionRef() is None
         assert obj.setEngineeringObject(None) is obj
         assert obj.getEngineeringObject() is None
+        assert obj.setModelObjectReference(None) is obj
+        assert obj.getModelObjectReference() is None
         assert obj.setRole(None) is obj
         assert obj.getRole() is None
         assert obj.addSdg(None) is obj
@@ -179,6 +187,8 @@ class TestBuildActionIoElement:
         assert BuildActionIoElement.setEcucDefinitionRef.__doc__.strip() == (ECUC_DEFINITION_NOTE + " A None value is a no-op and does not overwrite an existing ecucDefinitionRef.")
         assert BuildActionIoElement.getEngineeringObject.__doc__.strip() == ENGINEERING_OBJECT_NOTE
         assert BuildActionIoElement.setEngineeringObject.__doc__.strip() == (ENGINEERING_OBJECT_NOTE + " A None value is a no-op and does not overwrite an existing engineeringObject.")
+        assert BuildActionIoElement.getModelObjectReference.__doc__.strip() == MODEL_OBJECT_REFERENCE_NOTE
+        assert BuildActionIoElement.setModelObjectReference.__doc__.strip() == (MODEL_OBJECT_REFERENCE_NOTE + " A None value is a no-op and does not overwrite an existing modelObjectReference.")
         assert BuildActionIoElement.getRole.__doc__.strip() == ROLE_NOTE
         assert BuildActionIoElement.setRole.__doc__.strip() == (ROLE_NOTE + " A None value is a no-op and does not overwrite an existing role.")
         assert BuildActionIoElement.getSdgs.__doc__.strip() == SDG_NOTE
@@ -360,3 +370,61 @@ class TestBuildActionManifest:
             BuildActionManifest.__doc__.strip()
             == "This meta-class represents the ability to specify a manifest for processing artifacts. An example use case is the processing of ECUC parameter values."
         )
+
+
+GENERIC_MODEL_REFERENCE_CLASS_NOTE = (
+    "This meta-class represents the ability to express a late binding reference to a model element. The model element can be from every model. Even if it is modeled according to the "
+    "association representation, it is not limited to refer to AUTOSAR model elements."
+)
+GENERIC_MODEL_REFERENCE_BASE_NOTE = "This establishes the reference base. Tags: xml.attribute=true"
+GENERIC_MODEL_REFERENCE_DEST_NOTE = "This attribute represents the class of the referenced model element. It is a String, since the model element can be in any model. Therefore we cannot have any assumption here. Tags: xml.attribute=true"
+GENERIC_MODEL_REFERENCE_REF_NOTE = "This is the full qualified name of the model element Tags: xml.roleElement=true xml.roleWrapperElement=false xml.typeElement=false xml.typeWrapperElement=false"
+
+
+class TestGenericModelReference:
+    def test_docstring_matches_spec_note(self):
+        assert GenericModelReference.__doc__.strip() == GENERIC_MODEL_REFERENCE_CLASS_NOTE
+
+    def test_direct_base_is_ar_object(self):
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
+
+        assert GenericModelReference.__bases__ == (ARObject,)
+
+    def test_initialization_and_accessors(self):
+        obj = GenericModelReference()
+        assert obj.getBase() is None
+        assert obj.getDest() is None
+        assert obj.getRef() is None
+
+        base = NameToken()
+        base.setValue("model")
+        dest = NameToken()
+        dest.setValue("WorkflowElement")
+        ref = Ref()
+        ref.setValue("/Workflow/Element")
+
+        assert obj.setBase(base) is obj
+        assert obj.setDest(dest) is obj
+        assert obj.setRef(ref) is obj
+        assert obj.getBase() is base
+        assert obj.getDest() is dest
+        assert obj.getRef() is ref
+
+    def test_setters_none_is_no_op(self):
+        obj = GenericModelReference()
+
+        assert obj.setBase(None) is obj
+        assert obj.getBase() is None
+        assert obj.setDest(None) is obj
+        assert obj.getDest() is None
+        assert obj.setRef(None) is obj
+        assert obj.getRef() is None
+
+    def test_accessor_docstrings_match_spec_note(self):
+        assert GenericModelReference.getBase.__doc__.strip() == GENERIC_MODEL_REFERENCE_BASE_NOTE
+        assert GenericModelReference.setBase.__doc__.strip() == (GENERIC_MODEL_REFERENCE_BASE_NOTE + " A None value is a no-op and does not overwrite an existing base.")
+        assert GenericModelReference.getDest.__doc__.strip() == GENERIC_MODEL_REFERENCE_DEST_NOTE
+        assert GenericModelReference.setDest.__doc__.strip() == (GENERIC_MODEL_REFERENCE_DEST_NOTE + " A None value is a no-op and does not overwrite an existing dest.")
+        assert GenericModelReference.getRef.__doc__.strip() == GENERIC_MODEL_REFERENCE_REF_NOTE
+        assert GenericModelReference.setRef.__doc__.strip() == (GENERIC_MODEL_REFERENCE_REF_NOTE + " A None value is a no-op and does not overwrite an existing ref.")
+        assert GenericModelReference.__init__.__doc__ is None

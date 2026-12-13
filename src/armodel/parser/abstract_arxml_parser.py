@@ -30,6 +30,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     McdIdentifier,
     MetaClassName,
     NameToken,
+    NameTokens,
     Numerical,
     PositiveInteger,
     PositiveUnlimitedInteger,
@@ -44,7 +45,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     UriString,
     VerbatimString,
 )
-from armodel.models.M2.MSR.DataDictionary.RecordLayout import AxisIndexType
+from armodel.models.M2.MSR.DataDictionary.RecordLayout import AsamRecordLayoutSemantics, AxisIndexType
 
 _EnumT = TypeVar("_EnumT", bound=ARLiteral)
 
@@ -226,6 +227,15 @@ class AbstractARXMLParser(ABC):
                 axis_index.setValue(child_element.text)
         return axis_index
 
+    def getChildElementOptionalAsamRecordLayoutSemantics(self, element: ET.Element, key: str) -> Optional[AsamRecordLayoutSemantics]:
+        child_element = self.find(element, key)
+        semantics: Optional[AsamRecordLayoutSemantics] = None
+        if child_element is not None:
+            semantics = AsamRecordLayoutSemantics()
+            self.readARType(child_element, semantics)
+            semantics.setValue("" if child_element.text is None else child_element.text)
+        return semantics
+
     def getChildElementOptionalCseCodeType(self, element: ET.Element, key: str) -> Optional[CseCodeType]:
         child_element = self.find(element, key)
         literal = None
@@ -350,6 +360,18 @@ class AbstractARXMLParser(ABC):
             else:
                 name_token.setValue(child_element.text)
         return name_token
+
+    def getChildElementOptionalNameTokens(self, element: ET.Element, key: str) -> Optional[NameTokens]:
+        child_element = self.find(element, key)
+        name_tokens = None
+        if child_element is not None:
+            name_tokens = NameTokens()
+            self.readARType(child_element, name_tokens)
+            if child_element.text is None:
+                name_tokens.setValue("")
+            else:
+                name_tokens.setValue(child_element.text)
+        return name_tokens
 
     def getChildElementOptionalRegularExpression(self, element: ET.Element, key: str) -> Optional[RegularExpression]:
         child_element = self.find(element, key)

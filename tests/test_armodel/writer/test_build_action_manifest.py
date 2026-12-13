@@ -17,11 +17,13 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest imp
     BuildActionIoElement,
     BuildActionManifest,
     BuildEngineeringObject,
+    GenericModelReference,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.EngineeringObject import AutosarEngineeringObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Identifier,
     NameToken,
+    Ref,
     RefType,
     RegularExpression,
     RevisionLabelString,
@@ -278,18 +280,26 @@ class TestWriteBuildActionIoElement:
         file_type = NameToken()
         file_type.setValue("C")
         engineering_object.setFileType(file_type)
+        model_reference = GenericModelReference()
+        base = NameToken()
+        base.setValue("model")
+        model_reference.setBase(base)
+        model_reference.setRef(Ref().setValue("/Workflow/Element"))
         obj.setCategory(category).setRole(role).setEcucDefinitionRef(ref).setEngineeringObject(engineering_object)
+        obj.setModelObjectReference(model_reference)
         obj.addSdg(Sdg())
 
         element = ET.Element("BUILD-ACTION-IO-ELEMENT")
         writer.writeBuildActionIoElement(element, obj)
 
         children = [child.tag for child in element]
-        assert children == ["CATEGORY", "SDGS", "ECUC-DEFINITION-REF", "ENGINEERING-OBJECT", "ROLE"]
+        assert children == ["CATEGORY", "SDGS", "ECUC-DEFINITION-REF", "ENGINEERING-OBJECT", "MODEL-OBJECT-REFERENCE", "ROLE"]
         assert element.find("CATEGORY").text == "ARTIFACT"
         assert element.find("SDGS/SDG") is not None
         assert element.find("ECUC-DEFINITION-REF").text == "/Ecuc/Definition"
         assert element.find("ENGINEERING-OBJECT/FILE-TYPE").text == "C"
+        assert element.find("MODEL-OBJECT-REFERENCE").attrib["BASE"] == "model"
+        assert element.find("MODEL-OBJECT-REFERENCE/REF").text == "/Workflow/Element"
         assert element.find("ROLE").text == "input"
         assert element.find("FOREIGN-MODEL-REFERENCE") is None
 
@@ -317,7 +327,13 @@ class TestBuildActionIoElementRoundTrip:
         intended_filename = UriString()
         intended_filename.setValue("output.c")
         engineering_object.setIntendedFilename(intended_filename)
+        model_reference = GenericModelReference()
+        model_reference.setBase(NameToken().setValue("model"))
+        model_reference.setDest(NameToken().setValue("WorkflowElement"))
+        model_reference.setRef(Ref().setValue("/Workflow/Element"))
         obj.setCategory(category).setRole(role).setEcucDefinitionRef(ref).setEngineeringObject(engineering_object)
+        obj.setModelObjectReference(model_reference)
+        obj.setChecksum(String().setValue("checksum"))
         obj.addSdg(_sdg("FIRST", "ROLE", "PROCESSOR"))
 
         element = ET.Element("BUILD-ACTION-IO-ELEMENT")
@@ -329,10 +345,15 @@ class TestBuildActionIoElementRoundTrip:
 
         assert isinstance(reloaded.getCategory(), NameToken)
         assert str(reloaded.getCategory()) == "ARTIFACT"
+        assert str(reloaded.getChecksum()) == "checksum"
         assert reloaded.getEcucDefinitionRef().getValue() == "/Ecuc/Definition"
         assert reloaded.getEcucDefinitionRef().getDest() == "ECUC-PARAMETER-DEF"
         assert isinstance(reloaded.getEngineeringObject(), BuildEngineeringObject)
         assert str(reloaded.getEngineeringObject().getIntendedFilename()) == "output.c"
+        assert isinstance(reloaded.getModelObjectReference(), GenericModelReference)
+        assert str(reloaded.getModelObjectReference().getBase()) == "model"
+        assert str(reloaded.getModelObjectReference().getDest()) == "WorkflowElement"
+        assert str(reloaded.getModelObjectReference().getRef()) == "/Workflow/Element"
         assert isinstance(reloaded.getRole(), Identifier)
         assert str(reloaded.getRole()) == "input"
         sdgs = reloaded.getSdgs()
@@ -349,6 +370,7 @@ class TestBuildActionIoElementRoundTrip:
 
         assert "SDGS" not in serialized
         assert "ENGINEERING-OBJECT" not in serialized
+        assert "MODEL-OBJECT-REFERENCE" not in serialized
 
         AUTOSAR.getInstance().new()
         reloaded = parser.readBuildActionIoElement(_namespaced_wrap(ET.fromstring(serialized)), BuildActionIoElement())
@@ -357,6 +379,7 @@ class TestBuildActionIoElementRoundTrip:
         assert reloaded.getSdgs() == []
         assert reloaded.getEcucDefinitionRef() is None
         assert reloaded.getEngineeringObject() is None
+        assert reloaded.getModelObjectReference() is None
         assert reloaded.getRole() is None
 
 
@@ -592,3 +615,81 @@ class TestBuildActionRoundTrip:
         assert reloaded.getInputData() == []
         assert reloaded.getModifiedData() == []
         assert reloaded.getRequiredEnvironmentRef() is None
+
+
+def _model_reference(base: str = None, dest: str = None, value: str = None) -> GenericModelReference:
+    model_reference = GenericModelReference()
+    if base is not None:
+        base_value = NameToken()
+        base_value.setValue(base)
+        model_reference.setBase(base_value)
+    if dest is not None:
+        dest_value = NameToken()
+        dest_value.setValue(dest)
+        model_reference.setDest(dest_value)
+    if value is not None:
+        ref_value = Ref()
+        ref_value.setValue(value)
+        model_reference.setRef(ref_value)
+    return model_reference
+
+
+class TestWriteGenericModelReference:
+    def test_write_base_dest_and_ref(self):
+        writer = ARXMLWriter()
+        element = ET.Element("MODEL-OBJECT-REFERENCE")
+        writer.writeGenericModelReference(element, _model_reference("model", "WorkflowElement", "/Workflow/Element"))
+
+        assert [child.tag for child in element] == ["REF"]
+        assert element.attrib["BASE"] == "model"
+        assert element.attrib["DEST"] == "WorkflowElement"
+        assert element.find("REF").text == "/Workflow/Element"
+
+    def test_write_empty_model_reference_omits_attributes_and_children(self):
+        writer = ARXMLWriter()
+        element = ET.Element("MODEL-OBJECT-REFERENCE")
+        writer.writeGenericModelReference(element, GenericModelReference())
+
+        assert list(element) == []
+        assert element.attrib == {}
+
+
+class TestGenericModelReferenceRoundTrip:
+    def test_round_trip_preserves_values(self):
+        writer = ARXMLWriter()
+        parser = ARXMLParser(options={"warning": True})
+        model_reference = _model_reference("model", "WorkflowElement", "/Workflow/Element")
+
+        element = ET.Element("MODEL-OBJECT-REFERENCE")
+        writer.writeGenericModelReference(element, model_reference)
+
+        reloaded_element = _namespaced_wrap(element)
+        AUTOSAR.getInstance().new()
+        reloaded = parser.readGenericModelReference(reloaded_element, GenericModelReference())
+
+        assert isinstance(reloaded.getBase(), NameToken)
+        assert str(reloaded.getBase()) == "model"
+        assert isinstance(reloaded.getDest(), NameToken)
+        assert str(reloaded.getDest()) == "WorkflowElement"
+        assert isinstance(reloaded.getRef(), Ref)
+        assert str(reloaded.getRef()) == "/Workflow/Element"
+
+    def test_round_trip_empty_model_reference_omits_attributes_and_children(self):
+        writer = ARXMLWriter()
+        parser = ARXMLParser(options={"warning": True})
+
+        element = ET.Element("MODEL-OBJECT-REFERENCE")
+        writer.writeGenericModelReference(element, GenericModelReference())
+        serialized = ET.tostring(element, encoding="unicode")
+
+        assert list(element) == []
+        assert element.attrib == {}
+        assert "BASE" not in serialized
+        assert "DEST" not in serialized
+
+        AUTOSAR.getInstance().new()
+        reloaded = parser.readGenericModelReference(_namespaced_wrap(ET.fromstring(serialized)), GenericModelReference())
+
+        assert reloaded.getBase() is None
+        assert reloaded.getDest() is None
+        assert reloaded.getRef() is None

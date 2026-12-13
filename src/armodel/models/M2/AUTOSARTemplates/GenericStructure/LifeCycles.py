@@ -348,7 +348,6 @@ class LifeCycleState(AtpBlueprint):
 
     # LifeCycleState method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 12.2, p.388
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # (no methods — ZERO own members: Table 12.2 attribute section carries only the
     # "-" placeholder row, so the class defines no __init__ of its own and contributes

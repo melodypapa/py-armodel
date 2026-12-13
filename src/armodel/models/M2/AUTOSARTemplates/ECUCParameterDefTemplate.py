@@ -416,8 +416,8 @@ class EcucAffectionEnum(AREnum):
     """Possible affections used by the EcucConfigurationClassAffection."""
 
     # EcucAffectionEnum method parity checklist:
-    # Spec: R23-11/AUTOSAR_00052.xsd, ECUC-AFFECTION-ENUM simpleType, line 135852 (XSD-only; no table in the R23-11/R4.3.1 corpus; literals documented in R4.1.3 Table E.9, pp.240-241)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: R4.1.3/AUTOSAR_TPS_ECUConfiguration.pdf, Table E.9, p.241 (R4.1.3)
+    # Spec verified: R4.1.3
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # (no methods) — enum value form serialized on consuming classes (Rules 0010-0011)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
@@ -454,16 +454,82 @@ class EcucAbstractConfigurationClass(ARObject, ABC):
 
     # EcucAbstractConfigurationClass method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.9, p.51
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getConfigClass    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getConfigVariant  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setConfigClass    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getConfigVariant  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setConfigVariant  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 
     def __init__(self):
         if type(self) is EcucAbstractConfigurationClass:
             raise TypeError("EcucAbstractConfigurationClass is an abstract class.")
+        super().__init__()
+
+        # Specifies the ConfigurationClass for the given ConfigurationVariant.
+        self.configClass: Optional[EcucConfigurationClassEnum] = None
+
+        # Specifies the ConfigurationVariant the ConfigurationClass is specified for.
+        self.configVariant: Optional[EcucConfigurationVariantEnum] = None
+
+    def getConfigClass(self) -> Optional[EcucConfigurationClassEnum]:
+        """
+        Specifies the ConfigurationClass for the given ConfigurationVariant.
+        """
+        return self.configClass
+
+    def setConfigClass(self, value: Optional[EcucConfigurationClassEnum]) -> EcucAbstractConfigurationClass:
+        """
+        Specifies the ConfigurationClass for the given ConfigurationVariant.
+        A None value is a no-op and does not overwrite an existing configClass.
+        """
+        if value is not None:
+            self.configClass = value
+        return self
+
+    def getConfigVariant(self) -> Optional[EcucConfigurationVariantEnum]:
+        """
+        Specifies the ConfigurationVariant the ConfigurationClass is specified for.
+        """
+        return self.configVariant
+
+    def setConfigVariant(self, value: Optional[EcucConfigurationVariantEnum]) -> EcucAbstractConfigurationClass:
+        """
+        Specifies the ConfigurationVariant the ConfigurationClass is specified for.
+        A None value is a no-op and does not overwrite an existing configVariant.
+        """
+        if value is not None:
+            self.configVariant = value
+        return self
+
+
+class EcucMultiplicityConfigurationClass(EcucAbstractConfigurationClass):
+    """Specifies the MultiplicityConfigurationClass of a parameter/reference or a container for each ConfigurationVariant of the EcucModuleDef."""
+
+    # EcucMultiplicityConfigurationClass method parity checklist:
+    # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.11, p.52
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+
+    def __init__(self):
+        super().__init__()
+
+
+class EcucImplementationConfigurationClass(ARObject):
+    """Specifies which ConfigurationClass this parameter has in the individual ConfigurationVariants."""
+
+    # EcucImplementationConfigurationClass method parity checklist:
+    # Spec: AUTOSAR_TPS_ECUConfiguration.pdf (R4.1.3), Table 2.10, p.50
+    # Spec verified: R4.1.3
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+    # [x] getConfigClass    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setConfigClass    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getConfigVariant  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setConfigVariant  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+
+    def __init__(self):
         super().__init__()
 
         # Specifies the ConfigurationClass for the given ConfigurationVariant.
@@ -503,38 +569,12 @@ class EcucAbstractConfigurationClass(ARObject, ABC):
         return self
 
 
-class EcucMultiplicityConfigurationClass(EcucAbstractConfigurationClass):
-    """Specifies the MultiplicityConfigurationClass of a parameter/reference or a container for each ConfigurationVariant of the EcucModuleDef."""
-
-    # EcucMultiplicityConfigurationClass method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.11, p.52
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-
-    def __init__(self):
-        super().__init__()
-
-
-class EcucImplementationConfigurationClass(EcucAbstractConfigurationClass):
-    """Specifies which ConfigurationClass this parameter has in the individual ConfigurationVariants."""
-
-    # EcucImplementationConfigurationClass method parity checklist:
-    # Spec: R23-11/AUTOSAR_00052.xsd, ECUC-IMPLEMENTATION-CONFIGURATION-CLASS group, line 52422 (XSD-only; no table in the R23-11/R4.3.1 corpus; class documented in R4.1.3 Table 2.10, p.50)
-    # XSD verified: AUTOSAR_00052.xsd
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
-    # (configClass/configVariant accessors are inherited from EcucAbstractConfigurationClass)
-
-    def __init__(self):
-        super().__init__()
-
-
 class EcucConfigurationClassAffection(ARObject):
     """Specifies in the "VendorSpecificModuleDefinition" whether changes on this parameter do affect other parameters in a later configuration step."""
 
     # EcucConfigurationClassAffection method parity checklist:
-    # Spec: R23-11/AUTOSAR_00052.xsd, ECUC-CONFIGURATION-CLASS-AFFECTION group, line 51547 (XSD-only; no table in the R23-11/R4.3.1 corpus; class documented in R4.1.3 Table 2.13, p.53)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: AUTOSAR_TPS_ECUConfiguration.pdf (R4.1.3), Table 2.13, p.53
+    # Spec verified: R4.1.3
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
     # [x] getAffectedRefs   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
@@ -723,6 +763,7 @@ class EcucValueConfigurationClass(EcucAbstractConfigurationClass):
 
     # EcucValueConfigurationClass method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.10, p.52
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -736,6 +777,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
     # EcucCommonAttributes method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.8, p.49
     # Spec: R4.1.3/AUTOSAR_TPS_ECUConfiguration.pdf, Table 2.9, pp.47-48 (R4.1.3)
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getConfigurationClassAffection   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
@@ -765,7 +807,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         self.configurationClassAffection: Optional[EcucConfigurationClassAffection] = None
 
         # Specifies in which ConfigurationClass this parameter or reference is available for which ConfigurationVariant. This aggregation is optional if the surrounding EcucModuleDef has the category STANDARDIZED_MODULE_DEFINITION. If the category attribute of the EcucModuleDef is set to VENDOR_SPECIFIC_MODULE_DEFINITION then this aggregation is mandatory. Tags: xml.namePlural=IMPLEMENTATION-CONFIG-CLASSES
-        self.implementationConfigClass: List[EcucImplementationConfigurationClass] = []
+        self.implementationConfigClasses: List[EcucImplementationConfigurationClass] = []
 
         # Specifies in which MultiplicityConfigurationClass this parameter or reference is available in a particular ConfigurationVariant. This aggregation is optional if the surrounding EcucModuleDef has the Category STANDARDIZED_MODULE_DEFINITION. If the category attribute of the EcucModuleDef is set to VENDOR_SPECIFIC_MODULE_DEFINITION, then this aggregation is mandatory. Tags: xml.namePlural=MULTIPLICITY-CONFIG-CLASSES
         self.multiplicityConfigClasses: List[EcucMultiplicityConfigurationClass] = []
@@ -791,7 +833,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         """
         return self.configurationClassAffection
 
-    def setConfigurationClassAffection(self, value: Optional[EcucConfigurationClassAffection]):
+    def setConfigurationClassAffection(self, value: Optional[EcucConfigurationClassAffection]) -> EcucCommonAttributes:
         """
         Specifies whether changes on this parameter have some affection on other parameters.
         A None value is a no-op and does not overwrite an existing configurationClassAffection.
@@ -804,15 +846,15 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         """
         Specifies in which ConfigurationClass this parameter or reference is available for which ConfigurationVariant. This aggregation is optional if the surrounding EcucModuleDef has the category STANDARDIZED_MODULE_DEFINITION. If the category attribute of the EcucModuleDef is set to VENDOR_SPECIFIC_MODULE_DEFINITION then this aggregation is mandatory. Tags: xml.namePlural=IMPLEMENTATION-CONFIG-CLASSES
         """
-        return self.implementationConfigClass
+        return self.implementationConfigClasses
 
-    def addImplementationConfigClass(self, value: EcucImplementationConfigurationClass):
+    def addImplementationConfigClass(self, value: EcucImplementationConfigurationClass) -> EcucCommonAttributes:
         """
         Specifies in which ConfigurationClass this parameter or reference is available for which ConfigurationVariant. This aggregation is optional if the surrounding EcucModuleDef has the category STANDARDIZED_MODULE_DEFINITION. If the category attribute of the EcucModuleDef is set to VENDOR_SPECIFIC_MODULE_DEFINITION then this aggregation is mandatory. Tags: xml.namePlural=IMPLEMENTATION-CONFIG-CLASSES
         A None value is a no-op.
         """
         if value is not None:
-            self.implementationConfigClass.append(value)
+            self.implementationConfigClasses.append(value)
         return self
 
     def getMultiplicityConfigClasses(self) -> List[EcucMultiplicityConfigurationClass]:
@@ -821,7 +863,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         """
         return self.multiplicityConfigClasses
 
-    def addMultiplicityConfigClass(self, value: EcucMultiplicityConfigurationClass):
+    def addMultiplicityConfigClass(self, value: EcucMultiplicityConfigurationClass) -> EcucCommonAttributes:
         """
         Specifies in which MultiplicityConfigurationClass this parameter or reference is available in a particular ConfigurationVariant. This aggregation is optional if the surrounding EcucModuleDef has the Category STANDARDIZED_MODULE_DEFINITION. If the category attribute of the EcucModuleDef is set to VENDOR_SPECIFIC_MODULE_DEFINITION, then this aggregation is mandatory. Tags: xml.namePlural=MULTIPLICITY-CONFIG-CLASSES
         A None value is a no-op.
@@ -836,7 +878,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         """
         return self.origin
 
-    def setOrigin(self, value: Optional[String]):
+    def setOrigin(self, value: Optional[String]) -> EcucCommonAttributes:
         """
         String specifying if this configuration parameter is an AUTOSAR standardized configuration parameter or if the parameter is hardware- or vendor-specific.
         A None value is a no-op and does not overwrite an existing origin.
@@ -851,7 +893,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         """
         return self.postBuildVariantMultiplicity
 
-    def setPostBuildVariantMultiplicity(self, value: Optional[Boolean]):
+    def setPostBuildVariantMultiplicity(self, value: Optional[Boolean]) -> EcucCommonAttributes:
         """
         Indicates if a parameter or a reference may have different number of instances in different post-build variants (previously known as post-build selectable configuration sets). TRUE means yes, FALSE means no.
         A None value is a no-op and does not overwrite an existing postBuildVariantMultiplicity.
@@ -866,7 +908,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         """
         return self.postBuildVariantValue
 
-    def setPostBuildVariantValue(self, value: Optional[Boolean]):
+    def setPostBuildVariantValue(self, value: Optional[Boolean]) -> EcucCommonAttributes:
         """
         Indicates if a parameter or a reference may have different value in different post-build variants (previously known as post-build selectable configuration sets). TRUE means yes, FALSE means no.
         A None value is a no-op and does not overwrite an existing postBuildVariantValue.
@@ -881,7 +923,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         """
         return self.requiresIndex
 
-    def setRequiresIndex(self, value: Optional[Boolean]):
+    def setRequiresIndex(self, value: Optional[Boolean]) -> EcucCommonAttributes:
         """
         Used to define whether the value element for this definition shall be provided with an index.
         A None value is a no-op and does not overwrite an existing requiresIndex.
@@ -896,7 +938,7 @@ class EcucCommonAttributes(EcucDefinitionElement, ABC):
         """
         return self.valueConfigClasses
 
-    def addValueConfigClass(self, value: EcucValueConfigurationClass):
+    def addValueConfigClass(self, value: EcucValueConfigurationClass) -> EcucCommonAttributes:
         """
         Specifies in which ValueConfigurationClass this parameter or reference is available in a particular ConfigurationVariant. This aggregation is optional if the surrounding EcucModuleDef has the Category STANDARDIZED_MODULE_DEFINITION. If the category attribute of the EcucModuleDef is set to VENDOR_SPECIFIC_MODULE_DEFINITION, then this aggregation is mandatory. Tags: xml.namePlural=VALUE-CONFIG-CLASSES
         A None value is a no-op.

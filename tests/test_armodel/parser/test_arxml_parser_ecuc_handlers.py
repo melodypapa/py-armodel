@@ -501,8 +501,8 @@ class TestEcucCommonAttributes:
             <SHORT-NAME>ParamDef</SHORT-NAME>
             <MULTIPLICITY-CONFIG-CLASSES>
                 <ECUC-MULTIPLICITY-CONFIGURATION-CLASS>
-                    <CONFIG-CLASS>PRE-COMMIT</CONFIG-CLASS>
-                    <CONFIG-VARIANT>VARIANT-1</CONFIG-VARIANT>
+                    <CONFIG-CLASS>PRE-COMPILE</CONFIG-CLASS>
+                    <CONFIG-VARIANT>VARIANT-PRE-COMPILE</CONFIG-VARIANT>
                 </ECUC-MULTIPLICITY-CONFIGURATION-CLASS>
             </MULTIPLICITY-CONFIG-CLASSES>
             """,
@@ -513,6 +513,10 @@ class TestEcucCommonAttributes:
         assert len(cfg_classes) == 1
         assert cfg_classes[0].getConfigClass() is not None
         assert cfg_classes[0].getConfigVariant() is not None
+        from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucConfigurationClassEnum, EcucConfigurationVariantEnum
+
+        assert isinstance(cfg_classes[0].getConfigClass(), EcucConfigurationClassEnum)
+        assert isinstance(cfg_classes[0].getConfigVariant(), EcucConfigurationVariantEnum)
 
     def test_readEcucCommonAttributes_with_value_config_classes(self, parser):
         from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucBooleanParamDef
@@ -525,7 +529,7 @@ class TestEcucCommonAttributes:
             <VALUE-CONFIG-CLASSES>
                 <ECUC-VALUE-CONFIGURATION-CLASS>
                     <CONFIG-CLASS>POST-BUILD</CONFIG-CLASS>
-                    <CONFIG-VARIANT>VARIANT-2</CONFIG-VARIANT>
+                    <CONFIG-VARIANT>VARIANT-POST-BUILD</CONFIG-VARIANT>
                 </ECUC-VALUE-CONFIGURATION-CLASS>
             </VALUE-CONFIG-CLASSES>
             """,
@@ -536,6 +540,10 @@ class TestEcucCommonAttributes:
         assert len(cfg_classes) == 1
         assert cfg_classes[0].getConfigClass() is not None
         assert cfg_classes[0].getConfigVariant() is not None
+        from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucConfigurationClassEnum, EcucConfigurationVariantEnum
+
+        assert isinstance(cfg_classes[0].getConfigClass(), EcucConfigurationClassEnum)
+        assert isinstance(cfg_classes[0].getConfigVariant(), EcucConfigurationVariantEnum)
 
     def test_readEcucCommonAttributes_with_post_build_variants(self, parser):
         from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucBooleanParamDef
@@ -1552,10 +1560,15 @@ class TestEcucContainerAndModuleDef:
     def test_readEcucModuleDefSupportedConfigVariants_adds(self, parser):
         module_def = self._make_module_def()
         element = _snip(
-            "<SUPPORTED-CONFIG-VARIANTS>" "<SUPPORTED-CONFIG-VARIANT>V1</SUPPORTED-CONFIG-VARIANT>" "<SUPPORTED-CONFIG-VARIANT>V2</SUPPORTED-CONFIG-VARIANT>" "</SUPPORTED-CONFIG-VARIANTS>"
+            "<SUPPORTED-CONFIG-VARIANTS>"
+            "<SUPPORTED-CONFIG-VARIANT>VARIANT-PRE-COMPILE</SUPPORTED-CONFIG-VARIANT>"
+            "<SUPPORTED-CONFIG-VARIANT>VARIANT-POST-BUILD</SUPPORTED-CONFIG-VARIANT>"
+            "</SUPPORTED-CONFIG-VARIANTS>"
         )
         parser.readEcucModuleDefSupportedConfigVariants(element, module_def)
-        assert len(module_def.getSupportedConfigVariants()) == 2
+        variants = module_def.getSupportedConfigVariants()
+        assert len(variants) == 2
+        assert [variant.getValue() for variant in variants] == ["VARIANT-PRE-COMPILE", "VARIANT-POST-BUILD"]
 
     def test_getEcucMultiplicityConfigurationClasses_unsupported_warns(self, warning_parser, caplog):
         element = _snip("<MULTIPLICITY-CONFIG-CLASSES><BAD/></MULTIPLICITY-CONFIG-CLASSES>")
@@ -1571,8 +1584,8 @@ class TestEcucContainerAndModuleDef:
         element = _snip(
             "<MULTIPLICITY-CONFIG-CLASSES>"
             "<ECUC-MULTIPLICITY-CONFIGURATION-CLASS>"
-            "<CONFIG-CLASS>VARIANT</CONFIG-CLASS>"
-            "<CONFIG-VARIANT>POST-BUILD</CONFIG-VARIANT>"
+            "<CONFIG-CLASS>PRE-COMPILE</CONFIG-CLASS>"
+            "<CONFIG-VARIANT>VARIANT-POST-BUILD</CONFIG-VARIANT>"
             "</ECUC-MULTIPLICITY-CONFIGURATION-CLASS>"
             "</MULTIPLICITY-CONFIG-CLASSES>"
             "<ORIGIN>MANUFACTURER</ORIGIN>"

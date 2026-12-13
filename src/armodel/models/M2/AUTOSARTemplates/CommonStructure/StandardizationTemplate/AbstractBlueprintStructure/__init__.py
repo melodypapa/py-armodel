@@ -76,25 +76,32 @@ class AtpBlueprint(Identifiable, ABC):
 
     # AtpBlueprint method parity checklist:
     # Spec: R23-11/AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table D.11, p.305 (R23-11)
-    # Spec verified: R23-11 (2026-09-26, user 9b re-confirmation accepting the
-    # concrete-BlueprintPolicy-subclass placeholder — see the trailing note)
+    # Spec: R4.1.3/AUTOSAR_TPS_StandardizationTemplate.pdf, Table 4.1, p.32 (R4.1.3)
+    # Spec verified: R23-11 (2026-12-13 re-sync: legacy shortNamePattern merged per Rule 0019;
+    # 2026-09-26 user 9b acceptance of the concrete-BlueprintPolicy-subclass placeholder)
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addBlueprintPolicy  [x] impl  [x] docstring  [x] test  [ ] reader  [—] writer  R23-11
-    # [x] getBlueprintPolicys [x] impl  [x] docstring  [x] test  [—] reader  [ ] writer  R23-11
+    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] addBlueprintPolicy   [x] impl  [x] docstring  [x] test  [ ] reader  [—] writer  R23-11
+    # [x] getBlueprintPolicys  [x] impl  [x] docstring  [x] test  [—] reader  [ ] writer  R23-11
+    # [x] getShortNamePattern  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setShortNamePattern  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
     # Table D.11 is the aligned AtpBlueprint table (caption+body); the row-identical
     # bodies also render under the extraction-shifted captions C.12 (FO_TPS_
     # StandardizationTemplate, caption p.161) and E.10 (FO_TPS_GenericStructureTemplate,
     # caption p.424) one caption early. XSD 00052: AtpBlueprint is group-only
-    # (ATP-BLUEPRINT, L6652) = abstract verified; its SHORT-NAME-PATTERN member carries
-    # atp.Status="removed" and is absent from the PDF table (not modeled, Rule 0015).
-    # Stamped 2026-09-26 by user 9b re-confirmation, which accepted the outstanding
-    # Rule 0001.10 deviation: the blueprintPolicy aggregation's reader/writer rows
-    # stay [ ] because the concrete XML-bearing BlueprintPolicy subclasses
-    # (BlueprintPolicyList, BlueprintPolicyNotModifiable, BlueprintPolicySingle) are
-    # still not synced AND not queued — they own the BLUEPRINT-POLICY-LIST/
-    # -NOT-MODIFIABLE/-SINGLE elements (and thus the attributeName coverage); no
-    # readAtpBlueprint/writeAtpBlueprint helper exists for the same reason.
+    # (ATP-BLUEPRINT, L6652) = abstract verified; that group's SHORT-NAME-PATTERN
+    # (L6672, atp.Status="removed") is the R4.1.3-sourced legacy member modeled above.
+    # AtpBlueprint owns no XML element, so the XSD inlines the group into every concrete
+    # complexType: SHORT-NAME-PATTERN is read/written by the concrete in-model subclass
+    # readers/writers (LifeCycleState.read/writeLifeCycleState and
+    # ConsistencyNeeds.read/writeConsistencyNeeds), keeping the IDENTIFIABLE-then-
+    # ATP-BLUEPRINT sequence. ARPackage keeps its documented parallel-chain choice.
+    # Accepted Rule 0001.10 deviation carried from the 2026-09-26 9b: the
+    # blueprintPolicy aggregation's reader/writer rows stay [ ] because the concrete
+    # XML-bearing BlueprintPolicy subclasses (BlueprintPolicyList,
+    # BlueprintPolicyNotModifiable, BlueprintPolicySingle) are still not synced AND not
+    # queued — they own the BLUEPRINT-POLICYS/-LIST/-NOT-MODIFIABLE/-SINGLE elements
+    # (and thus the attributeName coverage); those rows unblock with the subtypes' sync.
     # BlueprintPolicy itself is implemented (R23-11 Table C.18); only the subtypes'
     # sync unblocks those rows.
 
@@ -108,6 +115,12 @@ class AtpBlueprint(Identifiable, ABC):
         # subtypes (BlueprintPolicyList/-NotModifiable/-Single) own the BLUEPRINT-POLICY-* elements.
         self.blueprintPolicys: List[BlueprintPolicy] = []
 
+        # This attribute represents the pattern which shall be used to build the shortName of the derived elements. As of now it is modeled as a String. In general it should follow the pattern: pattern = (placeholder | namePart)* placeholder = "{" namePart "}" namePart = identifier | "_" This is subject to be refined in subsequent versions. Note that this is marked as obsolete. Use the xml attribute namePattern instead as it applies to Identifier and CIdentifier (shortName, symbol etc.) Tags: atp.Status=obsolete
+        # Legacy member (R4.1.3 Table 4.1, p.32; dropped in R4.2.1): the R23-11 XSD group
+        # ATP-BLUEPRINT still declares SHORT-NAME-PATTERN with atp.Status="removed", so a
+        # schema-valid document may carry it and it must round-trip (Rule 0019).
+        self.shortNamePattern: Optional[String] = None
+
     def addBlueprintPolicy(self, value: Optional[BlueprintPolicy]) -> "AtpBlueprint":
         """This role indicates whether the blueprintable element will be modifiable or not modifiable. A None value is a no-op and does not append to blueprintPolicys."""
         if value is not None:
@@ -117,6 +130,16 @@ class AtpBlueprint(Identifiable, ABC):
     def getBlueprintPolicys(self) -> List[BlueprintPolicy]:
         """This role indicates whether the blueprintable element will be modifiable or not modifiable."""
         return self.blueprintPolicys
+
+    def getShortNamePattern(self) -> Optional[String]:
+        """This attribute represents the pattern which shall be used to build the shortName of the derived elements. As of now it is modeled as a String. In general it should follow the pattern: pattern = (placeholder | namePart)* placeholder = "{" namePart "}" namePart = identifier | "_" This is subject to be refined in subsequent versions. Note that this is marked as obsolete. Use the xml attribute namePattern instead as it applies to Identifier and CIdentifier (shortName, symbol etc.) Tags: atp.Status=obsolete"""
+        return self.shortNamePattern
+
+    def setShortNamePattern(self, value: Optional[String]) -> "AtpBlueprint":
+        """This attribute represents the pattern which shall be used to build the shortName of the derived elements. As of now it is modeled as a String. In general it should follow the pattern: pattern = (placeholder | namePart)* placeholder = "{" namePart "}" namePart = identifier | "_" This is subject to be refined in subsequent versions. Note that this is marked as obsolete. Use the xml attribute namePattern instead as it applies to Identifier and CIdentifier (shortName, symbol etc.) Tags: atp.Status=obsolete A None value is a no-op and is not set."""
+        if value is not None:
+            self.shortNamePattern = value
+        return self
 
 
 class AtpBlueprintMapping(ARObject, ABC):
