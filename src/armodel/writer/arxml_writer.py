@@ -9961,7 +9961,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, key)
             self.writeARObject(child_element, layout_v)
             self.setChildElementOptionalIdentifier(child_element, "SHORT-LABEL", layout_v.getShortLabel())
-            self.setChildElementOptionalLiteral(child_element, "CATEGORY", layout_v.getCategory())
+            self.setChildElementOptionalAsamRecordLayoutSemantics(child_element, "CATEGORY", layout_v.getCategory())
             self.setMultiLanguageOverviewParagraph(child_element, "DESC", layout_v.getDesc())
             self.setChildElementOptionalRefType(child_element, "BASE-TYPE-REF", layout_v.getBaseTypeRef())
             self.setChildElementOptionalAxisIndexType(child_element, "SW-RECORD-LAYOUT-V-AXIS", layout_v.getSwRecordLayoutVAxis())

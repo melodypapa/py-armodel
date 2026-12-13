@@ -53,7 +53,7 @@ class AsamRecordLayoutSemantics(ARLiteral):
     # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.103, p.427
     # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # (no methods) — value-carried ARLiteral primitive with no own XML element; the value is serialized on the consumer's CATEGORY element through the getChildElementOptionalAsamRecordLayoutSemantics / setChildElementOptionalAsamRecordLayoutSemantics leaf pair (R23-11)
 
 
 class SwRecordLayoutV(ARObject):

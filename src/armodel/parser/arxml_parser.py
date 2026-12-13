@@ -1841,7 +1841,7 @@ from armodel.models.M2.MSR.DataDictionary.DataDefProperties import (
     ValueList,
 )
 from armodel.models.M2.MSR.DataDictionary.DatadictionaryProxies import SwCalprmRefProxy, SwVariableRefProxy
-from armodel.models.M2.MSR.DataDictionary.RecordLayout import AsamRecordLayoutSemantics, AxisIndexType, SwRecordLayout, SwRecordLayoutGroup, SwRecordLayoutGroupContent, SwRecordLayoutV
+from armodel.models.M2.MSR.DataDictionary.RecordLayout import AxisIndexType, SwRecordLayout, SwRecordLayoutGroup, SwRecordLayoutGroupContent, SwRecordLayoutV
 from armodel.models.M2.MSR.DataDictionary.ServiceProcessTask import SwServiceArg
 from armodel.models.M2.MSR.DataDictionary.SystemConstant import SwSystemconst
 from armodel.models.M2.MSR.Documentation.Annotation import Annotation, GeneralAnnotation
@@ -10408,7 +10408,7 @@ class ARXMLParser(AbstractARXMLParser):
             layout_v = SwRecordLayoutV()
             self.readARObject(child_element, layout_v)
             layout_v.setShortLabel(self.getChildElementOptionalIdentifier(child_element, "SHORT-LABEL"))
-            layout_v.setCategory(cast(Optional[AsamRecordLayoutSemantics], self.getChildElementOptionalLiteral(child_element, "CATEGORY")))
+            layout_v.setCategory(self.getChildElementOptionalAsamRecordLayoutSemantics(child_element, "CATEGORY"))
             layout_v.setBaseTypeRef(self.getChildElementOptionalRefType(child_element, "BASE-TYPE-REF"))
             layout_v.setDesc(self.getMultiLanguageOverviewParagraph(child_element, "DESC"))
             layout_v.setSwGenericAxisParamTypeRef(self.getChildElementOptionalRefType(child_element, "SW-GENERIC-AXIS-PARAM-TYPE-REF"))

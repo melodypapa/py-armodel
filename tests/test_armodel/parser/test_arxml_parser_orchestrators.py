@@ -16,7 +16,7 @@ import pytest
 from armodel.models import AUTOSAR, ApplicationSwComponentType, CompositionSwComponentType
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, Integer, NameToken, NameTokens
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import ApplicationCompositeDataTypeSubElementRef
-from armodel.models.M2.MSR.DataDictionary.RecordLayout import AxisIndexType
+from armodel.models.M2.MSR.DataDictionary.RecordLayout import AsamRecordLayoutSemantics, AxisIndexType
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "http://autosar.org/schema/r4.0"
@@ -2401,6 +2401,7 @@ class TestDataTypeAndCompuHandlers:
         assert str(layout_v.getTimestamp()) == "2026-12-13T00:00:00Z"
         assert isinstance(layout_v.getShortLabel(), Identifier)
         assert layout_v.getShortLabel().getValue() == "value"
+        assert isinstance(layout_v.getCategory(), AsamRecordLayoutSemantics)
         assert layout_v.getCategory().getValue() == "INDEX_INCR"
         assert layout_v.getBaseTypeRef().getValue() == "/base"
         assert layout_v.getDesc().getL2s()[0].getValue() == "description"
@@ -2413,6 +2414,19 @@ class TestDataTypeAndCompuHandlers:
         assert layout_v.getSwRecordLayoutVIndex().getValue() == "idx"
         assert isinstance(layout_v.getSwRecordLayoutVProp(), NameToken)
         assert layout_v.getSwRecordLayoutVProp().getValue() == "VALUE"
+
+    def test_getChildElementOptionalAsamRecordLayoutSemantics_reads_typed_value(self, parser):
+        element = _snip("<CATEGORY>INDEX_INCR</CATEGORY>", root_tag="SW-RECORD-LAYOUT-V")
+
+        category = parser.getChildElementOptionalAsamRecordLayoutSemantics(element, "CATEGORY")
+
+        assert isinstance(category, AsamRecordLayoutSemantics)
+        assert category.getValue() == "INDEX_INCR"
+
+    def test_getChildElementOptionalAsamRecordLayoutSemantics_absent(self, parser):
+        element = _snip("<SHORT-LABEL>value</SHORT-LABEL>", root_tag="SW-RECORD-LAYOUT-V")
+
+        assert parser.getChildElementOptionalAsamRecordLayoutSemantics(element, "CATEGORY") is None
 
     def test_getSwGenericAxisParamType_reads_data_constraint(self, parser):
         element = _snip(

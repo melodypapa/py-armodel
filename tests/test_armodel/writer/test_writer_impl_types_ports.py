@@ -1151,6 +1151,18 @@ class TestSwRecordLayoutWriter:
         writer.setSwRecordLayoutV(parent, "SW-RECORD-LAYOUT-V", None)
         assert len(parent) == 0
 
+    def test_set_child_element_optional_asam_record_layout_semantics(self, writer):
+        parent = _parent()
+        writer.setChildElementOptionalAsamRecordLayoutSemantics(parent, "CATEGORY", AsamRecordLayoutSemantics().setValue("INDEX_INCR"))
+
+        assert parent.find("CATEGORY").text == "INDEX_INCR"
+
+    def test_set_child_element_optional_asam_record_layout_semantics_none(self, writer):
+        parent = _parent()
+        writer.setChildElementOptionalAsamRecordLayoutSemantics(parent, "CATEGORY", None)
+
+        assert len(parent) == 0
+
     def test_set_sw_record_layout_group(self, writer):
         group = SwRecordLayoutGroup()
         group.setShortLabel(_make_literal("lbl"))
