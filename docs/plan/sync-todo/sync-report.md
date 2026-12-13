@@ -6,14 +6,14 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 ## Summary
 
-**1972 classes total**
+**1973 classes total**
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 922 | 46.8% |
+| [x] Done | 923 | 46.8% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 916 | 46.5% |
+| [ ] Deferred | 916 | 46.4% |
 | [ ] Implemented | 59 | 3.0% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 59 | 3.0% |
@@ -1024,6 +1024,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `GeneralPurposeIPdu`                                    | [x] Done    | 75683a2ede                               | Group5           |
 | `GeneralPurposePdu`                                     | [x] Done    | 75683a2ede                               | Group5           |
 | `GenericEthernetFrame`                                  | [x] Done    | 675a97e967                               | Group6           |
+| `GenericModelReference`                                 | [x] Done    | 1f04a2941b                               | Group1           |
 | `GenericTp`                                             | [x] Done    | 627b5c3a94                               | Group16          |
 | `GlobalSupervisionNeeds`                                | [x] Done    | 5c4c0963af                               | Group4           |
 | `GlobalTimeCanMaster`                                   | [ ] Deferred| N/A                                      | Group34          |

@@ -8,7 +8,7 @@ Class-availability lifecycle: `Created` = the class exists in src as an empty st
 
 ## Group1
 
-Status: **74/75** completed
+Status: **75/76** completed
 
 | Class Name                              | Status          | Commit ID  |
 | --------------------------------------- | --------------- | ---------- |
@@ -82,6 +82,7 @@ Status: **74/75** completed
 | `BuildActionInvocator`                  | [x] Done        | 7008d5e857 |
 | `BuildActionEntity`                     | [x] Done        | d7717e736a |
 | `BuildEngineeringObject`                | [x] Done        | 96d176ed20 |
+| `GenericModelReference`                 | [x] Done        | 1f04a2941b |
 | `BuildActionIoElement`                  | [ ] Implemented | b572582c11 |
 | `BuildActionEnvironment`                | [x] Done        | 2311c8754f |
 | `BuildAction`                           | [x] Done        | 6c9ef66b40 |
