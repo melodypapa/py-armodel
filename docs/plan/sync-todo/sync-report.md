@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 901 | 45.6% |
+| [x] Done | 902 | 45.6% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 942 | 47.7% |
+| [ ] Deferred | 941 | 47.6% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 59 | 3.0% |
@@ -846,7 +846,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EcucConditionSpecification`                            | [ ] Deferred| 901e5bb4c3                               | Group27          |
 | `EcucConfigurationClassAffection`                       | [x] Done    | d3c9306512                               | Group26          |
 | `EcucConfigurationClassEnum`                            | [x] Done    | eb890b899c                               | Group19          |
-| `EcucConfigurationVariantEnum`                          | [ ] Deferred| 5ce1bb021e                               | Group26          |
+| `EcucConfigurationVariantEnum`                          | [x] Done    | b05cdb098b                               | Group26          |
 | `EcucContainerDef`                                      | [x] Done    | 581f062be1                               | Group26          |
 | `EcucContainerValue`                                    | [ ] Deferred| 319fcf7080                               | Group27          |
 | `EcucDefinitionCollection`                              | [x] Done    | cd577e1361                               | Group26          |

@@ -1268,7 +1268,7 @@ Status: **1/75** completed
 
 ## Group26
 
-Status: **18/78** completed
+Status: **19/78** completed
 
 | Class Name                                      | Status       | Commit ID  |
 | ----------------------------------------------- | ------------ | ---------- |
@@ -1328,7 +1328,7 @@ Status: **18/78** completed
 | `EcucValueConfigurationClass`                   | [x] Done     | 67856a32f2 |
 | `EcucMultiplicityConfigurationClass`            | [x] Done     | 0f2e607869 |
 | `EcucConfigurationClassAffection`               | [x] Done     | d3c9306512 |
-| `EcucConfigurationVariantEnum`                  | [ ] Pending* | 5ce1bb021e |
+| `EcucConfigurationVariantEnum`                  | [x] Done     | b05cdb098b |
 | `EcucParameterDef`                              | [ ] Pending* | bf479d9bf8 |
 | `EcucIntegerParamDef`                           | [ ] Pending* | 62c89e7a96 |
 | `EcucAbstractStringParamDef`                    | [ ] Pending* | 024153f73a |
