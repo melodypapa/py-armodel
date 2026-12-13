@@ -311,6 +311,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import (
     DiagnosticWriteMemoryByAddressClass,
 )
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CommonService import DiagnosticCustomServiceClass
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.SessionControl import DiagnosticSessionControl
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm import DiagnosticAccessPermission, DiagnosticAuthRole, DiagnosticAuthRoleProxy, DiagnosticSecurityLevel, DiagnosticSession
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticCommonProps import DiagnosticCommonProps
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import (
@@ -567,7 +568,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticEventToOperationCycleMapping,
     DiagnosticEventToStorageConditionGroupMapping,
     DiagnosticEventToTroubleCodeUdsMapping,
-    DiagnosticSessionControl,
     DiagnosticStorageCondition,
     DiagnosticStorageConditionGroup,
     DiagnosticVerifyCertificateBidirectional,
@@ -19473,6 +19473,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticSessionControl %s" % session_control.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-SESSION-CONTROL")
         self.writeIdentifiable(child_element, session_control)
+        self.writeDiagnosticServiceInstance(child_element, session_control)
         self.setChildElementOptionalRefType(child_element, "DIAGNOSTIC-SESSION-REF", session_control.getDiagnosticSessionRef())
         self.setChildElementOptionalRefType(child_element, "SESSION-CONTROL-CLASS-REF", session_control.getSessionControlClassRef())
 

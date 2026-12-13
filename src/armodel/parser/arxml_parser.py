@@ -705,6 +705,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics impo
     DiagnosticParameterIdent,
 )
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CustomServiceInstance import DiagnosticCustomServiceInstance
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.SessionControl import DiagnosticSessionControl
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import (
     DiagnosticAging,
@@ -762,7 +763,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticRoutine,
     DiagnosticRoutineControl,
     DiagnosticSecurityAccess,
-    DiagnosticSessionControl,
     DiagnosticStorageCondition,
     DiagnosticStorageConditionGroup,
     DiagnosticTestResult,
@@ -13699,6 +13699,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readDiagnosticSessionControl(self, element: ET.Element, session_control: DiagnosticSessionControl):
         self.logger.debug("Read DiagnosticSessionControl <%s>" % session_control.getShortName())
         self.readIdentifiable(element, session_control)
+        self.readDiagnosticServiceInstance(element, session_control)
         session_control.setDiagnosticSessionRef(self.getChildElementOptionalRefType(element, "DIAGNOSTIC-SESSION-REF"))
         session_control.setSessionControlClassRef(self.getChildElementOptionalRefType(element, "SESSION-CONTROL-CLASS-REF"))
 

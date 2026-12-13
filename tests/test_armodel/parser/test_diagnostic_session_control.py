@@ -2,15 +2,14 @@
 Tests for reading the DIAGNOSTIC-SESSION-CONTROL element —
 DiagnosticSessionControl, Table 4.47 (p.93, R23-11).
 
-DiagnosticSessionControl (Base most-derived ARElement, DiagnosticServiceInstance
-in the chain) carries two 0..1 ref attributes — DIAGNOSTIC-SESSION-REF
+DiagnosticSessionControl (Base most-derived DiagnosticServiceInstance, Table 4.26)
+carries two 0..1 ref attributes — DIAGNOSTIC-SESSION-REF
 (DIAGNOSTIC-SESSION--SUBTYPES-ENUM) and SESSION-CONTROL-CLASS-REF
 (DIAGNOSTIC-SESSION-CONTROL-CLASS--SUBTYPES-ENUM) — XSD group
-DIAGNOSTIC-SESSION-CONTROL, AUTOSAR_00052.xsd l.44381. The base groups
-DIAGNOSTIC-COMMON-ELEMENT and DIAGNOSTIC-SERVICE-INSTANCE serialize nothing for
-ARElement-derived service instances (the <<atpDerived>> serviceClass association
-is skipped by the XSD group; the sibling DiagnosticProtocol precedent models the
-chain through ARElement only).
+DIAGNOSTIC-SESSION-CONTROL, AUTOSAR_00052.xsd l.44381. The inherited
+DIAGNOSTIC-SERVICE-INSTANCE group contributes ACCESS-PERMISSION-REF (read via
+readDiagnosticServiceInstance); the <<atpDerived>> serviceClass association is
+skipped by the XSD group.
 
 Round-trip counterpart: tests/test_armodel/writer/test_writer_diagnostic_session_control.py
 """
@@ -24,7 +23,7 @@ class TestReadDiagnosticSessionControl:
     """Tests for readDiagnosticSessionControl — own element field values (Table 4.47)."""
 
     def _read(self, parser, inner):
-        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticSessionControl
+        from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.SessionControl import DiagnosticSessionControl
 
         session_control = DiagnosticSessionControl(parent=MagicMock(), short_name="SessionCtrl")
         element = _snip(inner, root_tag="DIAGNOSTIC-SESSION-CONTROL")
@@ -54,3 +53,12 @@ class TestReadDiagnosticSessionControl:
         session_control = self._read(parser, "<SHORT-NAME>SessionCtrl</SHORT-NAME>")
         assert session_control.getDiagnosticSessionRef() is None
         assert session_control.getSessionControlClassRef() is None
+
+    def test_access_permission_ref_is_read_from_base_group(self, parser):
+        """Test that the inherited ACCESS-PERMISSION-REF is read via readDiagnosticServiceInstance."""
+        inner = "<SHORT-NAME>SessionCtrl</SHORT-NAME>" '<ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/AUTOSAR/DiagnosticAccessPermissions/AP1</ACCESS-PERMISSION-REF>'
+        session_control = self._read(parser, inner)
+        ref = session_control.getAccessPermissionRef()
+        assert ref is not None
+        assert ref.getValue() == "/AUTOSAR/DiagnosticAccessPermissions/AP1"
+        assert ref.getDest() == "DIAGNOSTIC-ACCESS-PERMISSION"
