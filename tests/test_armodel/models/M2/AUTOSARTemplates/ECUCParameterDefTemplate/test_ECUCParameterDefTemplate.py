@@ -1002,6 +1002,10 @@ class TestEcucConfigurationClassAffection:
         assert affection.getAffectedRefs() == []
         assert affection.getAffectionKind() is None
 
+    def test_base_is_arobject(self):
+        """R4.1.3 Table 2.13 names ARObject as the Base row."""
+        assert EcucConfigurationClassAffection.__mro__[1] is ARObject
+
     def test_add_affected_ref(self):
         affection = EcucConfigurationClassAffection()
         ref = RefType()

@@ -416,7 +416,7 @@ class EcucAffectionEnum(AREnum):
     """Possible affections used by the EcucConfigurationClassAffection."""
 
     # EcucAffectionEnum method parity checklist:
-    # Spec: R23-11/AUTOSAR_00052.xsd, ECUC-AFFECTION-ENUM simpleType, line 135852 (XSD-only; no table in the R23-11/R4.3.1 corpus; literals documented in R4.1.3 Table E.9, pp.240-241)
+    # Spec: R4.1.3/AUTOSAR_TPS_ECUConfiguration.pdf, Table E.9, p.241 (R4.1.3)
     # XSD verified: AUTOSAR_00052.xsd
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # (no methods) — enum value form serialized on consuming classes (Rules 0010-0011)
@@ -572,8 +572,8 @@ class EcucConfigurationClassAffection(ARObject):
     """Specifies in the "VendorSpecificModuleDefinition" whether changes on this parameter do affect other parameters in a later configuration step."""
 
     # EcucConfigurationClassAffection method parity checklist:
-    # Spec: R23-11/AUTOSAR_00052.xsd, ECUC-CONFIGURATION-CLASS-AFFECTION group, line 51547 (XSD-only; no table in the R23-11/R4.3.1 corpus; class documented in R4.1.3 Table 2.13, p.53)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: AUTOSAR_TPS_ECUConfiguration.pdf (R4.1.3), Table 2.13, p.53
+    # Spec verified: R4.1.3
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
     # [x] getAffectedRefs   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3

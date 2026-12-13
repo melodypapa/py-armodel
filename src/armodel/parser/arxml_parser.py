@@ -15956,7 +15956,7 @@ class ARXMLParser(AbstractARXMLParser):
                 affection.addAffectedRef(affected_ref)
             else:
                 self.notImplemented("Unsupported AffectedRef <%s>" % tag_name)
-        affection.setAffectionKind(cast(Optional[EcucAffectionEnum], self.getChildElementOptionalLiteral(element, "AFFECTION-KIND")))
+        affection.setAffectionKind(self.getChildElementOptionalEnumValue(element, "AFFECTION-KIND", EcucAffectionEnum))
 
     def readEcucContainerDef(self, element: ET.Element, container_def: EcucContainerDef):
         self.readEcucDefinitionElement(element, container_def)

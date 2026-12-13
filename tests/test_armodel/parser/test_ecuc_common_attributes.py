@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucCommonAttributes, EcucConfigurationClassEnum, EcucConfigurationVariantEnum
+from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucAffectionEnum, EcucCommonAttributes, EcucConfigurationClassEnum, EcucConfigurationVariantEnum
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -73,6 +73,7 @@ class TestReadEcucCommonAttributes:
         assert affected_refs[0].getValue() == "/Pkg/Cfg/Param1"
         assert affected_refs[0].getDest() == "ECUC-INTEGER-PARAM-DEF"
         assert affection.getAffectionKind().getValue() == "PC-AFFECTS-PB"
+        assert isinstance(affection.getAffectionKind(), EcucAffectionEnum)
         implementation_config_classes = holder.getImplementationConfigClasses()
         assert len(implementation_config_classes) == 1
         assert implementation_config_classes[0].getConfigClass().getValue() == "PRE-COMPILE"

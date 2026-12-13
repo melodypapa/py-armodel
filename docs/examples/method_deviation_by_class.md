@@ -1831,7 +1831,9 @@ No modeled deviations for the Table 2.8 rows — the six Attribute rows are mode
 | Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
 |---|---|---|---|---|---|
 | `affectedRefs` | `List[RefType]` | `affected` | `EcucCommonAttributes` | ref | type (PDF EcucCommonAttributes vs py RefType; parser produces RefType) — the XML form is `AFFECTED-REFS/AFFECTED-REF`, a REF element with a required `DEST` attribute, which `RefType` carries natively |
-| `affectionKind` | `Optional[EcucAffectionEnum]` | `affectionKind` | `EcucAffectionEnum` | attr | legacy (R4.1.3 Table 2.13, p.53); removed in R4.2.1, kept because the R23-11 XSD still declares it (AUTOSAR_00052.xsd, group ECUC-CONFIGURATION-CLASS-AFFECTION, L51575, atp.Status="removed"); R4.1.3 itself tags the row `Tags: atp.Status=obsolete` |
+| `affectionKind` | `Optional[EcucAffectionEnum]` | `affectionKind` | `EcucAffectionEnum` | attr | legacy (R4.1.3 Table 2.13, p.53); removed in R4.2.1, kept because the R23-11 XSD still declares it (AUTOSAR_00052.xsd, group ECUC-CONFIGURATION-CLASS-AFFECTION, L51575, atp.Status="removed"); R4.1.3 itself tags the row `Tags: atp.Status=obsolete`; Table 2.13 lists Mul `1`, modeled `Optional[...]` with a None-no-op setter like the sibling Table 2.10 rows because the XSD element is `minOccurs="0"` |
+
+**Correction 2026-12-13 (during the class's 9-step recheck):** the reader previously parsed `AFFECTION-KIND` with `getChildElementOptionalLiteral` and only `cast` the result, so the field held an `ARLiteral` while the model declares `Optional[EcucAffectionEnum]`. It now uses `getChildElementOptionalEnumValue(..., EcucAffectionEnum)` — the same typed leaf helper the sibling `EcucImplementationConfigurationClass` got during its own 9b — so the parsed value is the spec type; `tests/test_armodel/parser/test_ecuc_common_attributes.py` pins the instance type.
 
 ## `EcucImplementationConfigurationClass`
 - **PDF:** `AUTOSAR_TPS_ECUConfiguration.pdf` (R4.1.3)  | **page:** 50  | **table:** Table 2.10

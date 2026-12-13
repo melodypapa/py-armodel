@@ -1,5 +1,7 @@
 """AUTOSAR R23-11 writer."""
 
+from typing import Optional
+
 from armodel.writer.arxml_writer import (
     ET,
     ARXMLWriter,
@@ -9,6 +11,7 @@ from armodel.writer.arxml_writer import (
     DiagnosticRoutineNeeds,
     DiagnosticValueNeeds,
     DtcStatusChangeNotificationNeeds,
+    EcucConfigurationClassAffection,
     EcucContainerDef,
     EthGlobalTimeDomainProps,
     GlobalTimeEthMaster,
@@ -28,6 +31,28 @@ class ARXMLWriterR23_11(ARXMLWriter):
     The base class implements the union of all releases. The generated overrides
     remove the members that R23-11 marks as removed.
     """
+
+    def writeEcucConfigurationClassAffection(self, element: ET.Element, affection: Optional[EcucConfigurationClassAffection]):
+        if affection is None:
+            return
+        child_element = ET.SubElement(element, "CONFIGURATION-CLASS-AFFECTION")
+        self.writeARObject(child_element, affection)
+        affected_refs = affection.getAffectedRefs()
+        if len(affected_refs) > 0:
+            refs_element = ET.SubElement(child_element, "AFFECTED-REFS")
+            for affected_ref in affected_refs:
+                ref_element = ET.SubElement(refs_element, "AFFECTED-REF")
+                self.writeARObject(ref_element, affected_ref)
+                base = affected_ref.getBase()
+                if base is not None:
+                    ref_element.attrib["BASE"] = base
+                dest = affected_ref.getDest()
+                if dest is not None:
+                    ref_element.attrib["DEST"] = dest
+                if affected_ref.value is not None:
+                    ref_element.text = affected_ref.value
+        if affection.getAffectionKind() is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "AFFECTION-KIND", "R23-11")
 
     # BEGIN GENERATED VERSION OVERRIDES
     def writeDataMapping(self, element: ET.Element, mapping: DataMapping):
