@@ -1327,7 +1327,7 @@ Status: **15/78** completed
 | `EcucAbstractConfigurationClass`                | [ ] Pending* | 6549a18aee |
 | `EcucValueConfigurationClass`                   | [ ] Pending* | 6549a18aee |
 | `EcucMultiplicityConfigurationClass`            | [ ] Pending* | 6549a18aee |
-| `EcucConfigurationClassAffection`               | [x] Done     | N/A        |
+| `EcucConfigurationClassAffection`               | [x] Done     | d3c9306512 |
 | `EcucConfigurationVariantEnum`                  | [ ] Pending* | 5ce1bb021e |
 | `EcucParameterDef`                              | [ ] Pending* | bf479d9bf8 |
 | `EcucIntegerParamDef`                           | [ ] Pending* | 62c89e7a96 |

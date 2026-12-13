@@ -844,7 +844,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EcucCommonAttributes`                                  | [x] Done    | b5ba9d4e2f                               | Group26          |
 | `EcucConditionFormula`                                  | [x] Done    | 86096857ad                               | Group19          |
 | `EcucConditionSpecification`                            | [ ] Deferred| 901e5bb4c3                               | Group27          |
-| `EcucConfigurationClassAffection`                       | [x] Done    | N/A                                      | Group26          |
+| `EcucConfigurationClassAffection`                       | [x] Done    | d3c9306512                               | Group26          |
 | `EcucConfigurationClassEnum`                            | [x] Done    | eb890b899c                               | Group19          |
 | `EcucConfigurationVariantEnum`                          | [ ] Deferred| 5ce1bb021e                               | Group26          |
 | `EcucContainerDef`                                      | [x] Done    | 581f062be1                               | Group26          |
