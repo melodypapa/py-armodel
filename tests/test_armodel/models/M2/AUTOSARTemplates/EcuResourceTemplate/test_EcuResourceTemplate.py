@@ -51,11 +51,7 @@ def test_hw_pin_getters_and_setters():
     assert return_value == hw_pin  # Verify method chaining
     assert hw_pin.getFunctionNames() == test_function_names
 
-    # Test createFunctionName and addFunctionName
-    func_name = hw_pin.createFunctionName("RESET")
-    assert func_name == "RESET"
-    assert "RESET" in hw_pin.getFunctionNames()
-
+    # Test addFunctionName
     return_value = hw_pin.addFunctionName("POWER")
     assert return_value == hw_pin  # Verify method chaining
     assert "POWER" in hw_pin.getFunctionNames()

@@ -1331,7 +1331,7 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
     def writeHwPin(self, parent: ET.Element, hw_pin: HwPin):
         if hw_pin is not None:
             child_element = ET.SubElement(parent, "HW-PIN")
-            self.writeHwDescriptionEntity(child_element, hw_pin)
+            self.writeHwDescriptionEntity(child_element, hw_pin, write_variation_point=False)
             function_names = hw_pin.getFunctionNames()
             if len(function_names) > 0:
                 self.logger.warning("%s is marked removed in %s; not written", "FUNCTION-NAMES", "R4.3.1")
@@ -1339,6 +1339,7 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
             if packaging_pin_name is not None:
                 self.logger.warning("%s is marked removed in %s; not written", "PACKAGING-PIN-NAME", "R4.3.1")
             self.setChildElementOptionalIntegerValue(child_element, "PIN-NUMBER", hw_pin.getPinNumber())
+            self.writeVariationPoint(child_element, hw_pin.getVariationPoint())
 
     def writeISignalPort(self, element: ET.Element, port: ISignalPort):
         child_element = ET.SubElement(element, "I-SIGNAL-PORT")

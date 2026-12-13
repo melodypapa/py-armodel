@@ -20292,11 +20292,11 @@ class ARXMLWriter(AbstractARXMLWriter):
             for attribute_value in attribute_values:
                 self.writeHwAttributeValue(child_element, attribute_value)
 
-    def writeHwDescriptionEntity(self, element: ET.Element, entity: HwDescriptionEntity):
+    def writeHwDescriptionEntity(self, element: ET.Element, entity: HwDescriptionEntity, write_variation_point: bool = True):
         # Mirror of readHwDescriptionEntity: every concrete subclass is an Identifiable, so the
         # shared writer walks the Identifiable chain and emits UUID/DESC/CATEGORY/ADMIN-DATA/
         # INTRODUCTION (Rule 0013.2 matched pair).
-        self.writeIdentifiable(element, cast(Identifiable, entity))
+        self.writeIdentifiable(element, cast(Identifiable, entity), write_variation_point=write_variation_point)
         self.setChildElementOptionalRefType(element, "HW-TYPE-REF", entity.getHwTypeRef())
         self.writeHwDescriptionEntityHwCategoryRefs(element, entity)
         self.writeHwDescriptionEntityHwAttributeValues(element, entity)
@@ -20321,7 +20321,10 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeHwPin(self, parent: ET.Element, hw_pin: HwPin):
         if hw_pin is not None:
             child_element = ET.SubElement(parent, "HW-PIN")
-            self.writeHwDescriptionEntity(child_element, hw_pin)
+            # VARIATION-POINT is held back here and emitted last: XSD group HW-PIN
+            # (AUTOSAR_00052.xsd L66029) declares FUNCTION-NAMES -> PACKAGING-PIN-NAME ->
+            # PIN-NUMBER first and VARIATION-POINT at sequenceOffset=10000.
+            self.writeHwDescriptionEntity(child_element, hw_pin, write_variation_point=False)
             function_names = hw_pin.getFunctionNames()
             if len(function_names) > 0:
                 function_names_element = ET.SubElement(child_element, "FUNCTION-NAMES")
@@ -20333,6 +20336,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 packaging_pin_name_element = ET.SubElement(child_element, "PACKAGING-PIN-NAME")
                 packaging_pin_name_element.text = str(packaging_pin_name)
             self.setChildElementOptionalIntegerValue(child_element, "PIN-NUMBER", hw_pin.getPinNumber())
+            self.writeVariationPoint(child_element, hw_pin.getVariationPoint())
 
     def writeHwElementHwPinGroups(self, element: ET.Element, hw_element: HwElement):
         pin_groups = hw_element.getHwPinGroups()

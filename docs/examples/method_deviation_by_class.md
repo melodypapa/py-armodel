@@ -2134,13 +2134,14 @@ XSD-only — synced 2026-09-24 from `AUTOSAR_00052.xsd` line 145398 (`XML-SPACE-
 - **Package:** `M2::AUTOSARTemplates::EcuResourceTemplate`
 - **Source:** `src/armodel/models/M2/AUTOSARTemplates/EcuResourceTemplate/__init__.py`
 
-**Note:** Spec verified R23-11. All attributes implemented: functionName (List[String], *), packagingPinName (Optional[String], 0..1), pinNumber (Optional[Integer], 0..1). PDF-spec deviation: functionName/packagingPinName are in PDF Table 2.7 but have no corresponding XSD elements (only PIN-NUMBER exists in XSD); modeled with reader/writer for round-trip lossless compatibility (per Rule 0015: PDF authoritative for membership, reader/writer for serialization). Stamped.
+**Note:** Re-sync 2026-12-13 (reopened by the `XSD-BASE` gate; stamped again after 9b). All three Table 2.7 attributes are modeled with their spec types and multiplicities, and the earlier tracker claim that `functionName`/`packagingPinName` had no XSD elements is **wrong** — the release schema's `HW-PIN` group (`AUTOSAR_00052.xsd` L66029) declares `FUNCTION-NAMES/FUNCTION-NAME`, `PACKAGING-PIN-NAME`, `PIN-NUMBER` and `VARIATION-POINT`, and all four are read and written. Hierarchy settled (diamond, not a chain): the complexType sequences `AR:IDENTIFIABLE` then `AR:HW-DESCRIPTION-ENTITY` and closes with its own group, while Table 2.7's `Base` row names both with `Identifiable` as the most-derived class; Table 2.1 gives `HwDescriptionEntity` Base = ARObject, Referrable, so `HW-DESCRIPTION-ENTITY` is a genuine second parent. Layout: `class HwPin(HwDescriptionEntity, Identifiable, VariationPointCapable)` — the schema's parent group leads (Rule 0001.2 / `XSD-BASE` ok) while `Identifiable` remains a direct base, so `writeIdentifiable` still emits the IDENTIFIABLE level and `writeHwDescriptionEntity` the HW-DESCRIPTION-ENTITY level, reproducing the schema order. `VARIATION-POINT` is owned by the `HW-PIN` group at `sequenceOffset=10000`; it is provided by the `VariationPointCapable` mixin and its emission position was fixed in this pass — the writer holds it back and emits it **after** `PIN-NUMBER`, because emitting it inside the Identifiable level made the following `FUNCTION-NAMES` fail schema validation. The legacy primitive-list factory `createFunctionName(value: String)` was removed (Rule 0001.6: `createXxx` is for short-name-bearing children; a primitive list uses `addXxx`).
 
 | Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
 |---|---|---|---|---|---|
-| `functionName` | `List[String]` | `functionName` | `String` | attr | spec `*` (mult many); XSD has no element (PDF-only); reader/writer covers for round-trip. |
-| `packagingPinName` | `Optional[String]` | `packagingPinName` | `String` | attr | spec `0..1`; XSD has no element (PDF-only); reader/writer covers. |
-| `pinNumber` | `Optional[Integer]` | `pinNumber` | `Integer` | attr | spec `0..1`; XSD has PIN-NUMBER element; covered by reader/writer. |
+| `functionName` | `List[String]` | `functionName` | `String` | attr | spec `*`; modeled as `functionNames: List[String]` over the `FUNCTION-NAMES/FUNCTION-NAME` wrapper. |
+| `packagingPinName` | `Optional[String]` | `packagingPinName` | `String` | attr | spec `0..1`; `PACKAGING-PIN-NAME`. |
+| `pinNumber` | `Optional[Integer]` | `pinNumber` | `Integer` | attr | spec `0..1`; `PIN-NUMBER`. |
+| — *(missing from Table 2.7)* | `—` | `variationPoint` | `VariationPoint` | aggr | declared by the `HW-PIN` XSD group (atpVariation, `xml.sequenceOffset=10000`), not listed in the PDF table; modeled through the `VariationPointCapable` mixin (Rule 0020) with reader/writer coverage. |
 
 ## `HwPinGroupContent`
 - **PDF:** `AUTOSAR_CP_TPS_ECUResourceTemplate.pdf`  | **page:** 20
