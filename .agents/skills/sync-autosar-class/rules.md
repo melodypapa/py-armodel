@@ -763,10 +763,9 @@ python -m pytest tests/integration_tests/ -q
   sends you back to. `XSD-MEMBERS` (Rule 0032) proves every element declared by the
   class's XSD group is both emitted and read — the coverage that `WRITE-ORDER` only
   checks for ordering, not for presence. `XSD-REMOVED` (Rule 0032 step 6) proves every
-  `atp.Status="removed"` group element is left unmodeled **and** recorded as a
-  `removed upstream` deviation: a resurrected or unrecorded removed element is a `FAIL`,
-  and a recorded one stays a `WARN` (not accepted) that the 9b ask must answer with the
-  release that dropped it.
+  `atp.Status="removed"` group element is **modeled** (the release schema still declares
+  it, so documents carrying it must round-trip) and recorded with its `legacy (…)`
+  provenance; a missing one is a `FAIL`, an unrecorded one a `WARN`.
 - `npm run lint` is the flake8 syntax pass + `ruff check src tests scripts` + `npm run
   ty` (`uv run ty check src/armodel` — about a second). **The type checker is part of
   the battery**: `ty check src/armodel` must stay green on new code, so "CI runs it
@@ -846,7 +845,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 29 | `# Spec verified: <RELEASE>` is placed iff no to-fix deviation or Rule 0001.10 placeholder remains | 0012.1 | — | 8 |
 | 30 | The per-row `release` column and the marker's `<RELEASE>` record the corpus the text was actually read from (`R23-11`, or `R4.3.1` for a fallback class) — never one stamped for the other | 0002, 0016.3 | — | 1, 7 |
 | 31 | A Rule 0019 legacy merge is confirmed explicitly by the user — combine case only | 0019 | — | 8 |
-| 32 | Every element declared by the class's XSD group is emitted by the writer entry point **and** looked up by the reader entry point — presence, not order (an element nobody reads is silently dropped on parse; one nobody writes vanishes on save); every `atp.Status="removed"` group element is unmodeled **and** recorded as an open (never auto-accepted) `removed upstream` deviation citing the release that dropped it — a resurrected member, or an unrecorded one, is a FAIL, and a recorded one is a WARN answered at 9b | 0032 | XSD-MEMBERS, XSD-REMOVED | 5, 6 |
+| 32 | Every element declared by the class's XSD group is emitted by the writer entry point **and** looked up by the reader entry point — presence, not order (an element nobody reads is silently dropped on parse; one nobody writes vanishes on save); `atp.Status="removed"` group elements still ship in the schema, so they are **modeled** as Rule 0019 legacy members with a `legacy (…)` provenance row (unmodeled → FAIL, unrecorded → WARN) | 0032 | XSD-MEMBERS, XSD-REMOVED | 5, 6 |
 
 **Reading the table:**
 
@@ -1342,16 +1341,19 @@ and a deviation table:
     `removed upstream: …; not modeled`, `added convenience property`,
     `legacy (<OLDER> Table N.M, pp.X-Y); removed in <TARGET>` — Rule 0019 merged
     legacy attribute; accepted once user-confirmed at 9b.
-  - **`atp.Status="removed"` is a deviation, always — and it is not accepted.**
-    Every XSD element (or type class) whose own `appinfo` carries
-    `atp.Status="removed"` is recorded with the
-    `removed upstream: <element> (<xsd file>, group <GROUP>, L<line>) carries
-    atp.Status="removed"; dropped in <release>, absent from <Table>; not modeled`
-    row — the removal release is looked up across the release corpus
-    (`autosar/*/xsd`, `src/armodel/validation/schemas/*`) and must be cited, not
-    guessed. The audit's `XSD-REMOVED` check (Rule 0032 step 6) reads this row
-    back: a recorded removed member stays a `WARN` (never `INFO`) and is answered
-    at 9b with that release; an unrecorded one is a `FAIL`.
+  - **`atp.Status="removed"` members are legacy members: extract them, do not drop
+    them.** The release XSD still declares the element, so an ARXML carrying it passes
+    schema validation and must survive parse → write. Take the definition (type, kind,
+    multiplicity, `documentation` Note) from the release XSD and, where an older corpus
+    documents the member, from that corpus's table (last release where it was live —
+    e.g. R4.1.3/R4.3.1 in `autosar/`, `src/armodel/validation/schemas/`; the
+    `atp.Status="removed"` marker can lag the PDF by a release, so the PDF class tables
+    decide when it was dropped). Model it per Rule 0019 (optional legacy member,
+    getter/setter, reader + writer, dual `# Spec:` citation when the older table exists)
+    and record the `legacy (<OLDER> Table N.M, pp.X-Y); removed in <TARGET>, kept
+    because the <TARGET> XSD still declares it` row (Rule 0014). `audit_class.py`'s
+    `XSD-REMOVED` check (Rule 0032 step 6) fails a removed member that is missing from
+    the model.
 - **Stale rows are removed, not left:** a `naming`/`type`/`missing` row for a member that
   is now correctly implemented is removed in the same pass. A surviving such row means
   the field-to-spec cross-check has not actually been done.
@@ -1389,18 +1391,15 @@ rendering gap" guidance in Rule 0001.3.
   preserve. The Stale-XSD caveat in Rule 0001.3 (an XSD-only attribute absent from all
   verified-release PDF renderings behaves like `atp.Status="removed"`) reaches the same
   conclusion: no field.
-- **`atp.Status="removed"` is itself a deviation signal, and it is not an accepted
-  one.** An XSD group element whose own `appinfo` carries `atp.Status="removed"` is
-  *not* silently dropped from the audit: it is recorded in the deviation tracker with
-  the reason code
-  `removed upstream: <ELEMENT> (<xsd file>, group <GROUP>, L<line>) carries
-  atp.Status="removed"; dropped in <release>, absent from <Table N.M>; not modeled`
-  (Rule 0014), citing the release that dropped it, and `audit_class.py`'s
-  `XSD-REMOVED` check (Rule 0032 step 6) reads that row back. Modeled-resurrected
-  removed elements are a `FAIL`; an unrecorded removed element is also a `FAIL`; a
-  recorded row is a `WARN` that stays open until the 9b ask states the removal
-  release. An XSD-only member *without* the marker stays simply unmodeled (no
-  deviation row).
+- **`atp.Status="removed"` members are the exception — they are modeled.** An XSD group
+  element whose own `appinfo` carries `atp.Status="removed"` still ships in the release
+  schema, so a document carrying it validates and must round-trip: extract its definition
+  (type, kind, multiplicity, `documentation`) from the release XSD and the older corpus
+  table, and add it as a Rule 0019 legacy member (optional field + accessors + reader +
+  writer) with the `legacy (…); removed in <TARGET>, kept because the <TARGET> XSD still
+  declares it` deviation row. `audit_class.py`'s `XSD-REMOVED` (Rule 0032 step 6) fails a
+  removed member that is not modeled. An XSD-only member *without* the marker, absent
+  from every PDF table, stays simply unmodeled (no deviation row).
 - **Scope.** This rule governs *attribute membership only*. It does **not** relax:
   - type-typing (Rule 0001.3 still applies — kept attributes use the spec-typed reader
     `getChildElementOptional…` / writer `setChildElementOptional…` helpers and
@@ -2006,12 +2005,18 @@ of its legacy attributes are absent from that table while being documented — w
 
 1. The attribute is absent from the target release's PDF/markdown table (its PDF
    `Attribute` column, Rule 0001.3) — typically the XSD still carries it with
-   `atp.Status="removed"`.
-2. The attribute **is** documented in an older verified corpus table (e.g.
-   `autosar/R4.3.1/markdown/AUTOSAR_TPS_*.md`, class's older `Table N.M`).
+   `atp.Status="removed"`. A member carrying that marker on the **target** release is
+   always in scope here: the schema still declares it, so documents carrying it must
+   round-trip.
+2. The attribute **is** documented in an older verified corpus (e.g. the last release
+   where it was live — `autosar/R4.3.1/markdown/AUTOSAR_TPS_*.md` and/or an older
+   release's PDF class table/diagram such as R4.1.3, or the release XSD's own
+   `documentation` when no older table lists it).
 3. Removing it would break the lossless integration round-trip (Rule 0013) over
    fixtures that carry the element — and **integration fixtures must never be edited**
-   to make a merge or removal pass (user constraint, applies project-wide).
+   to make a merge or removal pass (user constraint, applies project-wide). For an
+   `atp.Status="removed"` member this holds by construction: the release XSD declares
+   it, so a schema-valid document may carry it.
 
 **Decision — merge, do not remove:** keep the attribute as an **optional legacy
 member**: field `Optional[T]` (Rules 0001.4/0003), getter/setter pair, full reader and
@@ -2751,26 +2756,24 @@ validate. `audit_class.py` enforces the coverage mechanically with the `XSD-MEMB
    and stays a 9b eye item.
 5. Run it whenever the class gains or changes a reader/writer element, and always in the 9a
    battery (Rule 0006). Regression tests: `tests/test_scripts/test_audit_class_xsd_members.py`.
-6. **`XSD-REMOVED` — removed members are open deviations (the `atp.Status="removed"`
-   rule).** The same XSD group scan collects every direct `xsd:element` whose `appinfo`
-   carries `atp.Status="removed"` together with its `mmt.qualifiedName` member name and
-   source line. Verdicts:
-   - the class **models** that member (field or accessor present) → `FAIL` — an
-     upstream-deleted member must not be resurrected; delete the field/accessor and its
-     reader/writer support (Rule 0015);
-   - the class does not model it **and** the `## \`<ClassName>\`` entry of
-     `docs/examples/method_deviation_by_class.md` names the member → `WARN`
-     (`removed-upstream deviation (not accepted), recorded … answer it at 9b with the
-     release that dropped it`) — the deviation is never auto-accepted; the 9b ask must
-     state the removal release, looked up across the release corpus
-     (`autosar/*/xsd`, `src/armodel/validation/schemas/*`);
-   - the class does not model it and the tracker does not name it → `FAIL` — the
-     deviation is invisible; add the `removed upstream: …` row (Rule 0014);
+6. **`XSD-REMOVED` — removed members must be extracted and modeled (the
+   `atp.Status="removed"` rule).** The same XSD group scan collects every direct
+   `xsd:element` whose `appinfo` carries `atp.Status="removed"` together with its
+   `mmt.qualifiedName` member name and source line. Such an element is still declared by
+   the release schema, so a document carrying it validates and must round-trip; the
+   definition is taken from the release XSD (`documentation`, type, kind, multiplicity)
+   plus the older corpus table where the member was live (Rule 0019). Verdicts:
+   - modeled **and** recorded in `docs/examples/method_deviation_by_class.md` as a
+     `legacy (…); removed in <TARGET>, kept because …` row → `ok`;
+   - modeled but unrecorded → `WARN` (add the provenance row);
+   - **not modeled → `FAIL`** (extract it from the older standard and add
+     field/accessor + reader/writer + tests);
    - no removed group element, an enum, or no XSD group → `ok`/`INFO`.
-   The `atp.Status="removed"` marker can **lag the document by a release**: the removal
-   release is therefore taken from the PDF class tables/diagrams (the authority, Rule 0015)
-   and the XSD marker only proves the member is gone. Worked case: `EcucCommonAttributes`
-   lost `configurationClassAffection`/`implementationConfigClass` in R4.2.1 (PDF), while the
-   XSD marks the elements removed only from R4.2.2.
+   The `atp.Status="removed"` marker can **lag the document by a release**; the removal
+   release cited in the tracker row comes from the PDF class tables (the authority,
+   Rule 0015). Worked case: `EcucCommonAttributes` lost
+   `configurationClassAffection`/`implementationConfigClass` in R4.2.1 (PDF), while the
+   XSD marks the elements removed only from R4.2.2 — both must still be modeled because
+   the R23-11 schema declares them.
    Regression tests: `tests/test_scripts/test_audit_class_xsd_removed.py`.
 

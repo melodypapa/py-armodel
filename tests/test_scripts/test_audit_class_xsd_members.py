@@ -15,7 +15,7 @@ check_xsd_members = MODULE.check_xsd_members
 
 
 def _run(monkeypatch, seq: List[str], writer: Dict[str, List[str]], parser: Optional[Dict[str, List[str]]] = None, cls: str = "Foo", enum: bool = False):
-    monkeypatch.setattr(MODULE, "_xsd_group_sequence", lambda _cls: seq)
+    monkeypatch.setattr(MODULE, "_xsd_group_sequence", lambda _cls, include_removed=False: seq)
     monkeypatch.setattr(MODULE, "_writer_method_body", lambda name: writer.get(name, []))
     monkeypatch.setattr(MODULE, "_parser_method_body", lambda name: (parser or {}).get(name, []))
     report = Report()

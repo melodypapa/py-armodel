@@ -137,22 +137,23 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            round-trip); missing on both sides, no XSD group sequence, or a
            missing entry point warns/INFOs instead — a tag built from a
            variable (`for tag, … in (...)`) cannot be traced statically.
-           Elements carrying `atp.Status="removed"` are excluded from the
-           required set and reported by XSD-REMOVED instead.
+           Elements carrying `atp.Status="removed"` are part of the required set
+           too (they still ship in the release XSD, so a document carrying them
+           must round-trip) and are additionally reported by XSD-REMOVED.
 
   XSD-REMOVED
            every `atp.Status="removed"` element of the class's XSD group is a
-           deviation that is **not accepted** (Rule 0014/0015, Rule 0032): the
-           R23-11 PDF table no longer lists it, so the model must not carry it
-           and the tracker must record it as a `removed upstream: …` deviation
-           citing the release that dropped it. A removed element that IS
-           modeled in the class is a FAIL (the implementation keeps an
-           upstream-deleted member — delete the field/accessor and its
-           reader/writer support); a removed element missing from the class but
-           unrecorded in `docs/examples/method_deviation_by_class.md` is also a
-           FAIL (the deviation is invisible); a recorded `removed upstream` row
-           stays a WARN — unresolved by definition, it is answered in the 9b ask
-           with the removal release. No removed group element is `ok`.
+           **legacy member that must be modeled** (Rule 0015/0019): the release
+           XSD still declares the element, so an ARXML carrying it passes schema
+           validation and must survive parse → write. The definition (type, kind,
+           multiplicity, description) is extracted from the last release where
+           the member was live (older `autosar/<release>` XSD + PDF tables).
+           Modeled + recorded in `docs/examples/method_deviation_by_class.md` as
+           a `legacy (…); removed in <TARGET>, kept because …` row → `ok`;
+           modeled but unrecorded → `WARN` (add the provenance row); not modeled
+           → `FAIL` (extract it from the older standard, then add
+           field/accessor + reader/writer + tests). No removed group element is
+           silently skipped.
 
   PATTERN  a constrained literal class (docstring `xml.xsd.pattern`) declares a
            `PATTERN` from the XSD facet (Rule 0028). Warns only: an inherited
@@ -1505,7 +1506,7 @@ def _writer_method_body(name: str) -> List[str]:
     return _method_body_in(_writer_lines(), name)
 
 
-def _xsd_group_sequence(cls: str) -> List[str]:
+def _xsd_group_sequence(cls: str, include_removed: bool = False) -> List[str]:
     text = _xsd_text()
     if not text:
         return []
@@ -1526,7 +1527,7 @@ def _xsd_group_sequence(cls: str) -> List[str]:
             if not element.get("name"):
                 continue
             removed = any('atp.Status="removed"' in (appinfo.text or "") for appinfo in element.findall("x:annotation/x:appinfo", ns))
-            if not removed:
+            if not removed or include_removed:
                 names.append(element.get("name") or "")
         return names
     except Exception:
@@ -1702,7 +1703,7 @@ def check_xsd_members(rep: Report, cls: str, enum: bool) -> None:
     if enum:
         rep.ok("XSD-MEMBERS", "enum — serialized as an attribute value, no group members")
         return
-    seq = _xsd_group_sequence(cls)
+    seq = _xsd_group_sequence(cls, include_removed=True)
     if not seq:
         rep.info("XSD-MEMBERS", "no XSD group sequence for %s — member coverage verified by 9b eye check" % cls)
         return
@@ -1746,7 +1747,7 @@ def check_xsd_members(rep: Report, cls: str, enum: bool) -> None:
 
 
 def check_xsd_removed(rep: Report, cls: str, node: ast.ClassDef, enum: bool) -> None:
-    """Rule 0014/0015/0032: `atp.Status="removed"` group elements are deviations."""
+    """Rule 0014/0015/0019/0032: `atp.Status="removed"` members still ship in the XSD, so they are modeled."""
     if enum:
         rep.ok("XSD-REMOVED", "enum — no group members")
         return
@@ -1759,19 +1760,21 @@ def check_xsd_removed(rep: Report, cls: str, node: ast.ClassDef, enum: bool) -> 
     for tag, member, line in removed:
         where = "%s (xsd line %d)" % (tag, line) if line else tag
         if member and member in modeled:
-            rep.fail(
-                "XSD-REMOVED",
-                "%s maps to `%s`, which the class models — a removed XSD member must not be modeled; delete the field/accessor and its reader/writer support (Rule 0015)" % (where, member),
-            )
-        elif member and section and member in section:
-            rep.warn(
-                "XSD-REMOVED",
-                "%s maps to `%s` — removed-upstream deviation (not accepted), recorded in method_deviation_by_class.md; answer it at 9b with the release that dropped it" % (where, member),
-            )
+            if section and member in section:
+                rep.ok(
+                    "XSD-REMOVED",
+                    "%s maps to `%s` — modeled and recorded as a legacy member; the release XSD still declares it, so documents carrying it round-trip (Rule 0019)" % (where, member),
+                )
+            else:
+                rep.warn(
+                    "XSD-REMOVED",
+                    "%s maps to `%s` — modeled; record its provenance in docs/examples/method_deviation_by_class.md as `legacy (<OLDER> Table N.M, pp.X-Y); removed in <TARGET>, kept because the <TARGET> XSD still declares it` (Rule 0014/0019)"
+                    % (where, member),
+                )
         else:
             rep.fail(
                 "XSD-REMOVED",
-                "%s maps to `%s` — not modeled but unrecorded; add the `removed upstream: …` deviation row (with the release that dropped it) to docs/examples/method_deviation_by_class.md (Rule 0014/0015)"
+                "%s maps to `%s` — not modeled, but the release XSD still declares it, so a document carrying it must round-trip; extract the definition from the last release where it was live (older `autosar/<release>` XSD + PDF) and add field/accessor + reader/writer + tests (Rule 0015/0019)"
                 % (where, member or "<unresolved>"),
             )
 
