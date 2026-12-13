@@ -175,21 +175,22 @@ class EcucDefinitionElement(Identifiable, ABC):
 
     # EcucDefinitionElement method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.6, p.46
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] createEcucValidationCond     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getEcucCond                  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getEcucValidationConds       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getLowerMultiplicity         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getRelatedTraceItemRef       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getScope                     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getUpperMultiplicity         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getUpperMultiplicityInfinite [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setEcucCond                  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getEcucValidationConds       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] createEcucValidationCond     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getLowerMultiplicity         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setLowerMultiplicity         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getRelatedTraceItemRef       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setRelatedTraceItemRef       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getScope                     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setScope                     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getUpperMultiplicity         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setUpperMultiplicity         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getUpperMultiplicityInfinite [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setUpperMultiplicityInfinite [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 
     def __init__(self, parent: ARObject, short_name: str):
@@ -242,12 +243,6 @@ class EcucDefinitionElement(Identifiable, ABC):
     def createEcucValidationCond(self, short_name: str) -> EcucValidationCondition:
         """
         Collection of validation conditions which all need to evaluate to true in order to indicate a valid validation condition of the EcucDefinitionElement.
-
-        Args:
-            short_name: The short name of the EcucValidationCondition
-
-        Returns:
-            The created (or existing) EcucValidationCondition
         """
         for item in self.ecucValidationConds:
             if item.getShortName() == short_name:
