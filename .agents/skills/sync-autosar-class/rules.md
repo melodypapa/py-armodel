@@ -2767,5 +2767,10 @@ validate. `audit_class.py` enforces the coverage mechanically with the `XSD-MEMB
    - the class does not model it and the tracker does not name it → `FAIL` — the
      deviation is invisible; add the `removed upstream: …` row (Rule 0014);
    - no removed group element, an enum, or no XSD group → `ok`/`INFO`.
+   The `atp.Status="removed"` marker can **lag the document by a release**: the removal
+   release is therefore taken from the PDF class tables/diagrams (the authority, Rule 0015)
+   and the XSD marker only proves the member is gone. Worked case: `EcucCommonAttributes`
+   lost `configurationClassAffection`/`implementationConfigClass` in R4.2.1 (PDF), while the
+   XSD marks the elements removed only from R4.2.2.
    Regression tests: `tests/test_scripts/test_audit_class_xsd_removed.py`.
 
