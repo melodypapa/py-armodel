@@ -198,7 +198,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm import *  # noqa: 
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CustomServiceInstance import *  # noqa: F403
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CommonService import *  # noqa: F403
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.SessionControl import DiagnosticSessionControl  # noqa: F401
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Fim import DiagnosticInhibitionMaskEnum  # noqa: F401
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Fim import DiagnosticFimEventGroup, DiagnosticInhibitionMaskEnum  # noqa: F401
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticMapping.ServiceMapping import *  # noqa: F403
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import *  # noqa: F403
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import *  # noqa: F403

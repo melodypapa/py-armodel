@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Dict, List, Optional, cast
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
 
 if TYPE_CHECKING:
+    from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Fim import DiagnosticInhibitionMaskEnum
     from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
         DateTime,
         String,
@@ -4922,10 +4923,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     SymbolString,
     TimeValue,
 )
-
-# DiagnosticInhibitionMaskEnum lives in DiagnosticExtract::Fim (Rule 0007); Fim imports AREnum
-# from PrimitiveTypes, so bind the name at the bottom, after every class above is defined.
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Fim import DiagnosticInhibitionMaskEnum  # noqa: E402
 
 # BusMirrorChannelMappingCan is defined in SystemTemplate::Fibex::FibexCore (its spec
 # Base chain reaches FibexElement there); an eager import from this module would close

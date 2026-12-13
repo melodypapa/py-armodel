@@ -727,7 +727,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticEnableConditionGroup,
     DiagnosticEvent,
     DiagnosticExtendedDataRecord,
-    DiagnosticFimEventGroup,
     DiagnosticFreezeFrame,
     DiagnosticFunctionIdentifier,
     DiagnosticIndicator,
@@ -814,6 +813,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticVerifyCertificateUnidirectional,
     DiagnosticWriteDataByIdentifier,
 )
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Fim import DiagnosticFimEventGroup
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import LifeCycleStateDefinitionGroup
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.ViewMapSet import ViewMap, ViewMapSet
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ElementCollection import AutoCollectEnum, Collection

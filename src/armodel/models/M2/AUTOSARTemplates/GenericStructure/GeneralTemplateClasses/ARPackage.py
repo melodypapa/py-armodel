@@ -253,7 +253,6 @@ __all__ = [
     "DiagnosticIOControl",
     "DiagnosticFunctionIdentifier",
     "DiagnosticFreezeFrame",
-    "DiagnosticFimEventGroup",
     "DiagnosticJ1939Spn",
     "DiagnosticFimAliasEventMapping",
     "DiagnosticFimAliasEventGroupMapping",
@@ -299,7 +298,6 @@ __all__ = [
     "CpSwClusterResourceToDiagFunctionIdMapping",
     "CpSwClusterResourceToDiagDataElemMapping",
     "DiagnosticMapping",
-    "DiagnosticFimEventGroup",
     "CalibrationParameterValueSet",
     "AclRole",
     "AclPermission",
@@ -5417,6 +5415,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics impo
     DiagnosticDynamicDataIdentifier,
     DiagnosticParameter,  # noqa: F401
 )
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Fim import DiagnosticFimEventGroup  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution import DiagnosticServiceTable  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import (  # noqa: E402
     EcucModuleConfigurationValues,
@@ -8045,38 +8044,6 @@ class DiagnosticFimAliasEventMapping(DiagnosticMapping):
         if value is not None:
             self.aliasEventRef = value
         return self
-
-
-class DiagnosticFimEventGroup(DiagnosticCommonElement):
-    """This meta-class represents the ability to model a Fim event group, also known as a summary event in Fim terminology. This represents a group of single diagnostic events. Tags: atp.recommendedPackage=DiagnosticFimEventGroups"""
-
-    # DiagnosticFimEventGroup method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.218, p.217
-    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addEventRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getEventRefs   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-
-    def __init__(self, parent: ARObject, short_name: str):
-        super().__init__(parent, short_name)
-
-        # This reference represents the way of grouping diagnostic events into a summary event in the context of the Fim.
-        self.eventRefs: List[RefType] = []
-
-    def addEventRef(self, value: Optional[RefType]) -> DiagnosticFimEventGroup:
-        """
-        This reference represents the way of grouping diagnostic events into a summary event in the context of the Fim.
-        A None value is a no-op and does not append an eventRef.
-        """
-        if value is not None:
-            self.eventRefs.append(value)
-        return self
-
-    def getEventRefs(self) -> List[RefType]:
-        """
-        This reference represents the way of grouping diagnostic events into a summary event in the context of the Fim.
-        """
-        return self.eventRefs
 
 
 class DiagnosticFreezeFrame(ARElement):
