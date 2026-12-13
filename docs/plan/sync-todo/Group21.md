@@ -330,7 +330,8 @@ pending that confirmation.
     2026-10-09 (Rule 0026 audit vs source: all 9a automated + 9b manual checks green;
     `# Spec verified: R23-11` marker written); sync commit f7d552948
 
-- [x] `SdgClass` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.26, p.100
+- [ ] `SdgClass` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.26, p.100
+  - note (reopened 2026-12-13): `XSD-BASE` FAIL — the direct base contradicts the R23-11 complexType parent group (members sit one level away from where the class owns them); re-sync before re-stamping. Proposed source: R23-11 AUTOSAR_FO_TPS_GenericStructureTemplate Table 4.26 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/SpecialDataDef.py
   - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.26 (leading-caption page-split — attr rows in the continuation block, p.100 via pdf_page.py); Base row lists both SdgElementWithGid and Identifiable → dual inheritance SdgClass(SdgElementWithGid, Identifiable); attrs extendsMetaClass (MetaClassName, 0..1, attr → **Optional[MetaClassName]**; retyped from Optional[str] on 2026-10-12, see Step 9 of SdgAbstractForeignReference), caption (Boolean, 0..1, attr), attribute (SdgAttribute, *, aggr, ordered → attributes + addAttribute), sdgConstraint (TraceableText, *, ref → sdgConstraintRefs).
@@ -526,7 +527,8 @@ pending that confirmation.
     Class cell via the spec shifted Class-cell convention);
     sync commit 1297ebe97
 
-- [x] `SdgPrimitiveAttributeWithVariation` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.30, p.101
+- [ ] `SdgPrimitiveAttributeWithVariation` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.30, p.101
+  - note (reopened 2026-12-13): `XSD-BASE` FAIL — the direct base contradicts the R23-11 complexType parent group (members sit one level away from where the class owns them); re-sync before re-stamping. Proposed source: R23-11 AUTOSAR_FO_TPS_GenericStructureTemplate Table 4.30 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/SpecialDataDef.py
   - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.30 (trailing-caption; p.101 via pdf_page.py); Base row adds AbstractVariationRestriction → SdgPrimitiveAttributeWithVariation(SdgAbstractPrimitiveAttribute, AbstractVariationRestriction); zero own attribute rows.
@@ -573,7 +575,8 @@ pending that confirmation.
     getValidBindingTimes()[0] POST-BUILD));
     sync commit e8e6234b2
 
-- [x] `SdgAggregationWithVariation` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.31, p.101
+- [ ] `SdgAggregationWithVariation` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.31, p.101
+  - note (reopened 2026-12-13): `XSD-BASE` FAIL — the direct base contradicts the R23-11 complexType parent group (members sit one level away from where the class owns them); re-sync before re-stamping. Proposed source: R23-11 AUTOSAR_FO_TPS_GenericStructureTemplate Table 4.31 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/SpecialDataDef.py
   - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.31 (leading-caption; p.101 via pdf_page.py); Base row: ARObject, AMR, AbstractVariationRestriction, Identifiable, MLR, Referrable, SdgAttribute, SdgElementWithGid → SdgAggregationWithVariation(SdgElementWithGid, SdgAttribute, AbstractVariationRestriction); attr subSdg (SdgClass, 0..1, ref) → subSdgRef.
@@ -830,7 +833,8 @@ pending that confirmation.
       no longer carry); reconciled by the mandatory `--write` in this pass, never by
       hand-editing the generated reports.
 
-- [x] `SdgForeignReferenceWithVariation` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.35, p.102
+- [ ] `SdgForeignReferenceWithVariation` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.35, p.102
+  - note (reopened 2026-12-13): `XSD-BASE` FAIL — the direct base contradicts the R23-11 complexType parent group (members sit one level away from where the class owns them); re-sync before re-stamping. Proposed source: R23-11 AUTOSAR_FO_TPS_GenericStructureTemplate Table 4.35 (PDF-based, R23-11 corpus).
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/SpecialDataDef.py
   - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.35 (leading-caption; p.102 via pdf_page.py); Base row adds AbstractVariationRestriction → SdgForeignReferenceWithVariation(SdgAbstractForeignReference, AbstractVariationRestriction); zero own attribute rows.
@@ -4695,7 +4699,8 @@ pending that confirmation.
   - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (9a, 2026-10-31): full suite **26,537 passed / 0 failed** (unit + integration round-trips, XSD gates ON); `ruff check src tests scripts` clean; `flake8 --exclude=.venv,build --select=E9,F63,F7,F82 .` clean; `mypy` **Success, no issues in 287 source files**; member-annotation gate (Rule 0022) **3 passed**; `audit_class.py DefList` => **PASS** (all gates; STAMP informational); `black --check` clean on every DefList-related file (4 files unchanged) — one unrelated committed file (`tests/test_armodel/.../Fibex4Ethernet/test_ServiceInstances.py`) would be reformatted, another class's committed work, not DefList (flagged, not touched); targeted DefList battery **20 passed** (10 model + 5 parser + 5 writer).
     - note (9b, 2026-10-31): the full pre-stamp rule-compliance checklist (element kind = Class, the 1 attribute row 1:1 in XSD/displayed order, most-derived base `Paginateable` + the Rule 0020 `VariationPointCapable` mixin, no fabrication/flattening, accessor shape `createDefItem`/`getDefItems` + matched `readDefList`/`writeDefList` and `readDefItem`/`writeDefItem` pairs, Note-verbatim-by-diff including every `Tags:` tail at all three placements, `__init__` blank-line spacing, quota shape vs multiplicity, package/file shape, zero open deviations, stamp decision) was presented and **confirmed by the user 2026-10-31**. Marker written immediately after the `# Spec:` line (Rule 0012.1): `# Spec verified: R23-11 (2026-10-31, user 9b confirmation)`. Post-stamp audit re-run: `STAMP` clean, `=> PASS`. Sync commit **2e0c250ab** (branch `feature/g21-list-sync`).
-- [x] `DefItem` — MultilanguageReferrable — R23-11 FO_TPS_GenericStructureTemplate Table 9.16, p.298 — full 9-step re-run from scratch (user-directed, 2026-10-23) — commit 6305ab39b
+- [ ] `DefItem` — MultilanguageReferrable — R23-11 FO_TPS_GenericStructureTemplate Table 9.16, p.298 — full 9-step re-run from scratch (user-directed, 2026-10-23) — commit 6305ab39b
+  - note (reopened 2026-12-13): `XSD-BASE` FAIL — the direct base contradicts the R23-11 complexType parent group (members sit one level away from where the class owns them); re-sync before re-stamping. Proposed source: R23-11 AUTOSAR_FO_TPS_GenericStructureTemplate Table 9.16 (PDF-based, R23-11 corpus).
   - module: M2/MSR/Documentation/BlockElements/ListElements.py
   - note (2026-10-23): user explicitly chose a **full 9-step re-run from scratch** despite the entry audit `audit_class.py DefItem` => **PASS** on every gate and zero commits to `ListElements.py` since the prior sync (67a4f30dc, 2026-10-21). The prior `# Spec verified:` marker was removed at session start (Rule 0012.1) and is re-written only by a fresh 9b confirmation. Prior 2026-10-21 pass facts in the old notes are claims, not evidence — every step is re-deriving and re-verified against source.
   - [x] Step 1 — Sync members & description from spec

@@ -47,7 +47,6 @@ class AclObjectSet(Identifiable):
 
     # AclObjectSet method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 11.2, p.383
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] addAclObjectClass            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -202,7 +201,6 @@ class AclOperation(Identifiable):
 
     # AclOperation method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 11.4, p.384
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] addImpliedOperationRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -237,7 +235,6 @@ class AclPermission(Identifiable):
 
     # AclPermission method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 11.1, p.382
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] addAclContext        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -352,7 +349,6 @@ class AclRole(Identifiable):
 
     # AclRole method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 11.5, p.384
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getLdapUrl  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11

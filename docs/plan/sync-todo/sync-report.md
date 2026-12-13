@@ -10,11 +10,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 929 | 47.0% |
+| [x] Done | 897 | 45.4% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 915 | 46.3% |
-| [ ] Implemented | 57 | 2.9% |
+| [ ] Deferred | 946 | 47.9% |
+| [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 59 | 3.0% |
 
@@ -22,7 +22,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | ------------------------------------------------------- | ------------| ---------------------------------------- | ---------------- |
 | `ARElement`                                             | [x] Done    | 61c85fa794                               | Group1           |
 | `ARObject`                                              | [x] Done    | 78ae363c75                               | Group1           |
-| `ARPackage`                                             | [x] Done    | 360648178f                               | Group1           |
+| `ARPackage`                                             | [ ] Deferred| 360648178f                               | Group1           |
 | `AUTOSAR`                                               | [x] Done    | 74f4d3c80a                               | Group1           |
 | `AbsoluteTolerance`                                     | [ ] Deferred| a371d1ab84                               | Group31          |
 | `AbstractAccessPoint`                                   | [x] Done    | e3d1262da1                               | Group22          |
@@ -52,16 +52,16 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `AccessCount`                                           | [x] Done    | e3d1262da1                               | Group22          |
 | `AccessCountSet`                                        | [x] Done    | e3d1262da1                               | Group22          |
 | `AclObjectSet`                                          | [ ] Implemented| dfa3b7fe4c                               | Group22          |
-| `AclOperation`                                          | [x] Done    | f92ac0b7e1                               | Group22          |
-| `AclPermission`                                         | [x] Done    | 98b8e859a6                               | Group22          |
-| `AclRole`                                               | [x] Done    | 8d5c387889                               | Group22          |
+| `AclOperation`                                          | [ ] Deferred| f92ac0b7e1                               | Group22          |
+| `AclPermission`                                         | [ ] Deferred| 98b8e859a6                               | Group22          |
+| `AclRole`                                               | [ ] Deferred| 8d5c387889                               | Group22          |
 | `AclScopeEnum`                                          | [x] Done    | dfa53c4352                               | Group22          |
 | `AdditionalBindingTimeEnum`                             | [ ] Deferred| b72807df62                               | Group29          |
 | `AgeConstraint`                                         | [ ] Deferred| N/A                                      | Group35          |
 | `AggregationCondition`                                  | [ ] Deferred| N/A                                      | Group36          |
 | `AggregationTailoring`                                  | [ ] Deferred| N/A                                      | Group36          |
 | `AliasNameAssignment`                                   | [x] Done    | fdcd87110f                               | Group23          |
-| `AliasNameSet`                                          | [x] Done    | fdcd87110f                               | Group23          |
+| `AliasNameSet`                                          | [ ] Implemented| fdcd87110f                               | Group23          |
 | `AlignEnum`                                             | [x] Done    | fa74a474a5                               | Group3           |
 | `AlignmentType`                                         | [x] Done    | 6133a30b31                               | Group22          |
 | `AnalyzedExecutionTime`                                 | [x] Done    | dc01a58a50                               | Group23          |
@@ -172,7 +172,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswEntryKindEnum`                                      | [x] Done    | 037ebab46a                               | Group22          |
 | `BswEntryRelationship`                                  | [x] Done    | 1872edcae1                               | Group13          |
 | `BswEntryRelationshipEnum`                              | [x] Done    | ff1903b513                               | Group13          |
-| `BswEntryRelationshipSet`                               | [x] Done    | cdbfc4ebf0                               | Group13          |
+| `BswEntryRelationshipSet`                               | [ ] Deferred| cdbfc4ebf0                               | Group13          |
 | `BswEvent`                                              | [x] Done    | af5498712f                               | Group22          |
 | `BswExclusiveAreaPolicy`                                | [x] Done    | eb307c9898                               | Group22          |
 | `BswExecutionContext`                                   | [x] Done    | 743569b7f6                               | Group22          |
@@ -217,10 +217,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BufferProperties`                                      | [ ] Deferred| N/A                                      | Group28          |
 | `BuildAction`                                           | [x] Done    | 6c9ef66b40                               | Group1           |
 | `BuildActionEntity`                                     | [x] Done    | d7717e736a                               | Group1           |
-| `BuildActionEnvironment`                                | [x] Done    | 2311c8754f                               | Group1           |
+| `BuildActionEnvironment`                                | [ ] Deferred| 2311c8754f                               | Group1           |
 | `BuildActionInvocator`                                  | [x] Done    | 7008d5e857                               | Group1           |
 | `BuildActionIoElement`                                  | [x] Done    | fea6866859                               | Group1           |
-| `BuildActionManifest`                                   | [x] Done    | e6dcc8e79f                               | Group1           |
+| `BuildActionManifest`                                   | [ ] Deferred| e6dcc8e79f                               | Group1           |
 | `BuildEngineeringObject`                                | [x] Done    | 96d176ed20                               | Group1           |
 | `BulkNvDataDescriptor`                                  | [x] Done    | 14a0a9cc5b                               | Group10          |
 | `BurstPatternEventTriggering`                           | [ ] Deferred| N/A                                      | Group35          |
@@ -272,7 +272,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `CanTpEcu`                                              | [ ] Deferred| N/A                                      | Group33          |
 | `CanTpNode`                                             | [ ] Deferred| N/A                                      | Group33          |
 | `CategoryString`                                        | [x] Done    | 0608c23528                               | Group21          |
-| `Chapter`                                               | [x] Done    | bfaef7d30e                               | Group22          |
+| `Chapter`                                               | [ ] Deferred| bfaef7d30e                               | Group22          |
 | `ChapterContent`                                        | [x] Done    | dee07d0a3a                               | Group9           |
 | `ChapterEnumBreak`                                      | [x] Done    | 20e6ee88d0                               | Group3           |
 | `ChapterModel`                                          | [x] Done    | 6a3f858082                               | Group9           |
@@ -493,7 +493,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DdsResourceLimits`                                     | [ ] Deferred| N/A                                      | Group32          |
 | `DdsTopicData`                                          | [ ] Deferred| N/A                                      | Group32          |
 | `DdsTransportPriority`                                  | [ ] Deferred| N/A                                      | Group32          |
-| `DefItem`                                               | [x] Done    | 6305ab39b4                               | Group21          |
+| `DefItem`                                               | [ ] Deferred| 6305ab39b4                               | Group21          |
 | `DefList`                                               | [x] Done    | 2e0c250abe                               | Group21          |
 | `DefaultValueApplicationStrategyEnum`                   | [ ] Deferred| N/A                                      | Group36          |
 | `DefaultValueElement`                                   | [x] Done    | 721cca6400                               | Group17          |
@@ -558,7 +558,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticDataByIdentifier`                            | [ ] Deferred| 06afa0fffc                               | Group24          |
 | `DiagnosticDataCaptureEnum`                             | [ ] Pending | N/A                                      | Group37          |
 | `DiagnosticDataChangeTrigger`                           | [ ] Pending | N/A                                      | Group37          |
-| `DiagnosticDataElement`                                 | [x] Done    | 38af8d9723                               | Group23          |
+| `DiagnosticDataElement`                                 | [ ] Deferred| 38af8d9723                               | Group23          |
 | `DiagnosticDataIdentifier`                              | [x] Done    | c2b240c786                               | Group23          |
 | `DiagnosticDataIdentifierSet`                           | [ ] Deferred| 303f7cf31d                               | Group25          |
 | `DiagnosticDataTransfer`                                | [ ] Deferred| 8d1719c7a9                               | Group24          |
@@ -665,9 +665,9 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticOperationCyclePortMapping`                   | [ ] Deferred| 266d4f7aa4                               | Group26          |
 | `DiagnosticOperationCycleTypeEnum`                      | [ ] Deferred| 03a924f74f                               | Group25          |
 | `DiagnosticParameter`                                   | [x] Done    | d3d99786e6                               | Group23          |
-| `DiagnosticParameterElement`                            | [x] Done    | ce1d504e34                               | Group23          |
+| `DiagnosticParameterElement`                            | [ ] Deferred| ce1d504e34                               | Group23          |
 | `DiagnosticParameterElementAccess`                      | [ ] Deferred| 80105a7831                               | Group26          |
-| `DiagnosticParameterIdent`                              | [x] Done    | 097301c776                               | Group23          |
+| `DiagnosticParameterIdent`                              | [ ] Deferred| 097301c776                               | Group23          |
 | `DiagnosticParameterIdentifier`                         | [ ] Deferred| 69777441f4                               | Group24          |
 | `DiagnosticParameterSupportInfo`                        | [ ] Deferred| 86cc1e2205                               | Group24          |
 | `DiagnosticPeriodicRate`                                | [ ] Deferred| c3a080fdc4                               | Group24          |
@@ -974,7 +974,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `FirewallRule`                                          | [x] Deferred| 00d011d4ad                               | Group1           |
 | `FirewallRuleProps`                                     | [ ] Implemented| 89039bf2bb                               | Group7           |
 | `FlatInstanceDescriptor`                                | [x] Done    | 9db34796eb                               | Group1           |
-| `FlatMap`                                               | [x] Done    | 5eadca7853                               | Group1           |
+| `FlatMap`                                               | [ ] Deferred| 5eadca7853                               | Group1           |
 | `FlexrayAbsolutelyScheduledTiming`                      | [x] Done    | 3ab64d2b03                               | Group17          |
 | `FlexrayArTpChannel`                                    | [ ] Deferred| N/A                                      | Group33          |
 | `FlexrayArTpConfig`                                     | [ ] Deferred| N/A                                      | Group33          |
@@ -1061,17 +1061,17 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `HwAttributeDef`                                        | [x] Done    | 3912963bfd                               | Group7           |
 | `HwAttributeLiteralDef`                                 | [x] Done    | 5d767ace9e                               | Group7           |
 | `HwAttributeValue`                                      | [x] Done    | 269d34d90f                               | Group7           |
-| `HwCategory`                                            | [x] Done    | b7e2199ac8                               | Group7           |
+| `HwCategory`                                            | [ ] Deferred| b7e2199ac8                               | Group7           |
 | `HwDescriptionEntity`                                   | [ ] Deferred| 8a55380861                               | Group27          |
-| `HwElement`                                             | [x] Done    | 8c7f05d40a                               | Group1           |
+| `HwElement`                                             | [ ] Deferred| 8c7f05d40a                               | Group1           |
 | `HwElementConnector`                                    | [ ] Deferred| f48bef4731                               | Group27          |
-| `HwPin`                                                 | [x] Done    | ff5b0e0865                               | Group1           |
+| `HwPin`                                                 | [ ] Deferred| ff5b0e0865                               | Group1           |
 | `HwPinConnector`                                        | [ ] Deferred| 2bf0929ad2                               | Group27          |
-| `HwPinGroup`                                            | [x] Done    | 69afffcc48                               | Group1           |
+| `HwPinGroup`                                            | [ ] Deferred| 69afffcc48                               | Group1           |
 | `HwPinGroupConnector`                                   | [ ] Deferred| acdd47866a                               | Group27          |
 | `HwPinGroupContent`                                     | [ ] Deferred| cb322b20cb                               | Group27          |
 | `HwPortMapping`                                         | [x] Done    | 7d94510497                               | Group7           |
-| `HwType`                                                | [x] Done    | 29f338b3c0                               | Group1           |
+| `HwType`                                                | [ ] Deferred| 29f338b3c0                               | Group1           |
 | `IEEE1722TpAafAes3DataTypeEnum`                         | [ ] Deferred| N/A                                      | Group33          |
 | `IEEE1722TpAafConnection`                               | [ ] Deferred| N/A                                      | Group33          |
 | `IEEE1722TpAafFormatEnum`                               | [ ] Deferred| N/A                                      | Group33          |
@@ -1231,8 +1231,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `LifeCycleInfo`                                         | [x] Done    | 5836e6eb08                               | Group8           |
 | `LifeCycleInfoSet`                                      | [x] Done    | 11bd9cd848                               | Group8           |
 | `LifeCyclePeriod`                                       | [x] Done    | b572582c11                               | Group8           |
-| `LifeCycleState`                                        | [x] Done    | 8f363946f9                               | Group22          |
-| `LifeCycleStateDefinitionGroup`                         | [x] Done    | 0c87fdbee4                               | Group22          |
+| `LifeCycleState`                                        | [ ] Deferred| 8f363946f9                               | Group22          |
+| `LifeCycleStateDefinitionGroup`                         | [ ] Deferred| 0c87fdbee4                               | Group22          |
 | `Limit`                                                 | [ ] Deferred| 953b4ee68c                               | Group28          |
 | `LimitValueVariationPoint`                              | [x] Done    | d5c96fd954                               | Group8           |
 | `LinChecksumType`                                       | [ ] Deferred| e03844e729                               | Group31          |
@@ -1330,7 +1330,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ModeGroupInAtomicSwcInstanceRef`                       | [x] Done    | cdb0951050                               | Group11          |
 | `ModeInBswInstanceRef`                                  | [ ] Deferred| N/A                                      | Group35          |
 | `ModeInSwcBswInstanceRef`                               | [x] Done    | 71ca6a5415                               | Group8           |
-| `ModeInSwcInstanceRef`                                  | [x] Done    | 70dcc26975                               | Group8           |
+| `ModeInSwcInstanceRef`                                  | [ ] Deferred| 70dcc26975                               | Group8           |
 | `ModeInterfaceMapping`                                  | [x] Done    | a598489544                               | Group11          |
 | `ModePortAnnotation`                                    | [ ] Deferred| 2849ecb9cd                               | Group27          |
 | `ModeRequestTypeMap`                                    | [x] Done    | 2b824ca5f8                               | Group11          |
@@ -1419,7 +1419,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `PPortComSpec`                                          | [ ] Deferred| N/A                                      | Group27          |
 | `PPortInCompositionInstanceRef`                         | [x] Done    | b36a560be9                               | Group11          |
 | `PPortPrototype`                                        | [x] Done    | 0927333086                               | Group2           |
-| `PRPortPrototype`                                       | [x] Done    | 043de7436d                               | Group2           |
+| `PRPortPrototype`                                       | [ ] Deferred| 043de7436d                               | Group2           |
 | `PTriggerInAtomicSwcTypeInstanceRef`                    | [x] Done    | dc2297cba8                               | Group11          |
 | `PackageableElement`                                    | [x] Done    | bb032ddd55                               | Group1           |
 | `Paginateable`                                          | [x] Done    | 20e6ee88d0                               | Group3           |
@@ -1465,14 +1465,14 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `PortInterface`                                         | [ ] Deferred| ea81891ead                               | Group27          |
 | `PortInterfaceBlueprintMapping`                         | [x] Done    | aec046b9cc                               | Group1           |
 | `PortInterfaceMapping`                                  | [x] Done    | ca6a372382                               | Group1           |
-| `PortInterfaceMappingSet`                               | [x] Done    | 5aa1b7460c                               | Group2           |
+| `PortInterfaceMappingSet`                               | [ ] Deferred| 5aa1b7460c                               | Group2           |
 | `PortPrototype`                                         | [x] Done    | 74e4c8242f                               | Group1           |
 | `PortPrototypeBlueprint`                                | [x] Done    | 8782a8ffe8                               | Group7           |
 | `PortPrototypeBlueprintInitValue`                       | [x] Done    | 57509a2e7d                               | Group7           |
 | `PortPrototypeBlueprintMapping`                         | [x] Done    | f87babf31b                               | Group1           |
 | `PositiveIntegerValueVariationPoint`                    | [x] Done    | d5c96fd954                               | Group8           |
 | `PostBuildVariantCondition`                             | [x] Done    | 5333bec027                               | Group8           |
-| `PostBuildVariantCriterion`                             | [x] Done    | 5333bec027                               | Group8           |
+| `PostBuildVariantCriterion`                             | [ ] Deferred| 5333bec027                               | Group8           |
 | `PostBuildVariantCriterionValue`                        | [x] Done    | 8af1088fd2                               | Group8           |
 | `PostBuildVariantCriterionValueSet`                     | [ ] Deferred| N/A                                      | Group36          |
 | `PredefinedChapter`                                     | [x] Done    | 0af25ab2e5                               | Group22          |
@@ -1587,15 +1587,15 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SdServerConfig`                                        | [x] Done    | f509df9d94                               | Group16          |
 | `SdgAbstractForeignReference`                           | [x] Done    | 47b29adc7d                               | Group21          |
 | `SdgAbstractPrimitiveAttribute`                         | [x] Done    | 1b8f818050                               | Group21          |
-| `SdgAggregationWithVariation`                           | [x] Done    | 207e9e3241                               | Group21          |
+| `SdgAggregationWithVariation`                           | [ ] Deferred| 207e9e3241                               | Group21          |
 | `SdgAttribute`                                          | [x] Done    | 41952ae2fd                               | Group21          |
-| `SdgClass`                                              | [x] Done    | cfa7402dec                               | Group21          |
+| `SdgClass`                                              | [ ] Deferred| cfa7402dec                               | Group21          |
 | `SdgDef`                                                | [x] Done    | c7d3958065                               | Group21          |
 | `SdgElementWithGid`                                     | [x] Done    | f7d552948b                               | Group21          |
 | `SdgForeignReference`                                   | [x] Done    | 13929a0060                               | Group21          |
-| `SdgForeignReferenceWithVariation`                      | [x] Done    | b9f42c0d6e                               | Group21          |
+| `SdgForeignReferenceWithVariation`                      | [ ] Deferred| b9f42c0d6e                               | Group21          |
 | `SdgPrimitiveAttribute`                                 | [x] Done    | 1297ebe97b                               | Group21          |
-| `SdgPrimitiveAttributeWithVariation`                    | [x] Done    | e8e6234b2d                               | Group21          |
+| `SdgPrimitiveAttributeWithVariation`                    | [ ] Deferred| e8e6234b2d                               | Group21          |
 | `SdgReference`                                          | [x] Done    | e9ff581c2c                               | Group21          |
 | `SdgTailoring`                                          | [ ] Deferred| N/A                                      | Group36          |
 | `SecOcCryptoServiceMapping`                             | [x] Done    | eec98574a9                               | Group18          |
@@ -1753,7 +1753,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SwRecordLayoutGroupContent`                            | [x] Done    | 0f19d490d3                               | Group3           |
 | `SwRecordLayoutV`                                       | [x] Done    | ab363c687a                               | Group3           |
 | `SwServiceArg`                                          | [x] Done    | 545a9b0622                               | Group22          |
-| `SwSystemconst`                                         | [x] Done    | 984387dd0c                               | Group9           |
+| `SwSystemconst`                                         | [ ] Deferred| 984387dd0c                               | Group9           |
 | `SwSystemconstDependentFormula`                         | [x] Done    | f05e21d49e                               | Group8           |
 | `SwSystemconstValue`                                    | [x] Done    | 5333bec027                               | Group8           |
 | `SwSystemconstantValueSet`                              | [ ] Deferred| N/A                                      | Group36          |
@@ -1761,7 +1761,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SwValueCont`                                           | [x] Done    | 6db47de6aa                               | Group3           |
 | `SwValues`                                              | [ ] Deferred| 42073daa2a                               | Group28          |
 | `SwVariableRefProxy`                                    | [ ] Deferred| 7664cf6255                               | Group28          |
-| `SwcBswMapping`                                         | [x] Done    | 58b2c68a57                               | Group1           |
+| `SwcBswMapping`                                         | [ ] Deferred| 58b2c68a57                               | Group1           |
 | `SwcBswRunnableMapping`                                 | [x] Done    | 4f1681d55f                               | Group13          |
 | `SwcBswSynchronizedModeGroupPrototype`                  | [x] Done    | d024ea8472                               | Group13          |
 | `SwcBswSynchronizedTrigger`                             | [x] Done    | c7756e2bea                               | Group13          |
@@ -1986,7 +1986,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `VlanConfig`                                            | [x] Done    | eb32bcdeea                               | Group16          |
 | `VlanMembership`                                        | [x] Done    | ed6ed2a65f                               | Group6           |
 | `WaitPoint`                                             | [ ] Deferred| ce4966a549                               | Group28          |
-| `WarningIndicatorRequestedBitNeeds`                     | [x] Done    | 1cd8edd8fd                               | Group5           |
+| `WarningIndicatorRequestedBitNeeds`                     | [ ] Deferred| 1cd8edd8fd                               | Group5           |
 | `WhitespaceControlled`                                  | [x] Done    | a78d444afb                               | Group8           |
 | `WorstCaseHeapUsage`                                    | [x] Done    | a55d2092d0                               | Group22          |
 | `WorstCaseStackUsage`                                   | [x] Done    | 5692e873a3                               | Group20          |
