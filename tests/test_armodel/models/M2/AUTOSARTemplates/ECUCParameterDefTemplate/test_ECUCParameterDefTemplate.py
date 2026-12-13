@@ -748,6 +748,12 @@ class TestEcucMultiplicityConfigurationClass:
     the EcucMultiplicityConfigurationClass class, including its initialization.
     """
 
+    def test_derives_ecuc_abstract_configuration_class(self):
+        """
+        Test that EcucMultiplicityConfigurationClass derives EcucAbstractConfigurationClass per the Table 2.11 Base row.
+        """
+        assert EcucMultiplicityConfigurationClass.__mro__[1] is EcucAbstractConfigurationClass
+
     def test_initialization(self):
         """
         Test EcucMultiplicityConfigurationClass class initialization.
