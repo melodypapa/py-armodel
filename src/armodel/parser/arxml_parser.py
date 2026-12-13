@@ -731,7 +731,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticFunctionIdentifier,
     DiagnosticIndicator,
     DiagnosticJ1939ExpandedFreezeFrame,
-    DiagnosticJ1939FreezeFrame,
     DiagnosticEcuInstanceProps,
     DiagnosticEcuReset,
     DiagnosticIOControl,
@@ -813,7 +812,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticWriteDataByIdentifier,
 )
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Fim import DiagnosticFimEventGroup
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.J1939 import DiagnosticJ1939Spn
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.J1939 import DiagnosticJ1939FreezeFrame, DiagnosticJ1939Spn
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import LifeCycleStateDefinitionGroup
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.ViewMapSet import ViewMap, ViewMapSet
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ElementCollection import AutoCollectEnum, Collection
