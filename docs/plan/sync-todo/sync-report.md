@@ -16,7 +16,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | [ ] Deferred | 939 | 47.5% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 59 | 3.0% |
+| [ ] Pending | 57 | 2.9% |
 
 | Class Name                                              | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -74,13 +74,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ApplicationCompositeDataTypeSubElementRef`             | [ ] Deferred| 46a5c6be3e                               | Group27          |
 | `ApplicationCompositeElementDataPrototype`              | [x] Done    | 031d5c7848                               | Group2           |
 | `ApplicationCompositeElementInPortInterfaceInstanceRef` | [x] Done    | 399b647757                               | Group2           |
-| `ApplicationDataPrototypeInSystemInstanceRef`           | [ ] Pending | N/A                                      | Group37          |
+| `ApplicationDataPrototypeInSystemInstanceRef`           | [x] Done    | 9743bd6287                               | Group37          |
 | `ApplicationDataType`                                   | [x] Done    | b8d0878d98                               | Group2           |
 | `ApplicationDeferredDataType`                           | [x] Done    | abdfbf1d96                               | Group1           |
 | `ApplicationEndpoint`                                   | [ ] Deferred| N/A                                      | Group32          |
 | `ApplicationEntry`                                      | [x] Done    | 8a6c27cb1c                               | Group17          |
 | `ApplicationError`                                      | [x] Done    | 10a69b5248                               | Group27          |
-| `ApplicationErrorMapping`                               | [ ] Pending | N/A                                      | Group37          |
+| `ApplicationErrorMapping`                               | [x] Done    | 9fb6d8b27d                               | Group37          |
 | `ApplicationInterface`                                  | [ ] Deferred| N/A                                      | Group36          |
 | `ApplicationPartition`                                  | [ ] Deferred| 9241a3d9f5                               | Group30          |
 | `ApplicationPartitionToEcuPartitionMapping`             | [x] Done    | baccb40d25                               | Group18          |

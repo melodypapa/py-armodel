@@ -1052,6 +1052,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SoftwareCluster import Cp
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SoftwareCluster import SystemSignalToCommunicationResourceMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SoftwareCluster import SystemSignalGroupToCommunicationResourceMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
+    ApplicationErrorMapping,
     ClientServerToSignalMapping,
     DataMapping,
     IndexedArrayElement,
@@ -1387,6 +1388,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import (
     ModeDeclarationGroupPrototypeInSystemInstanceRef,
     ParameterDataPrototypeInSystemInstanceRef,
 )
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer.InstanceRef import ApplicationDataPrototypeInSystemInstanceRef
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import (
     CanNmCluster,
     CanNmEcu,
@@ -5297,6 +5299,19 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, key)
             self.writeARObject(child_element, iref)
             self.setChildElementOptionalRefType(child_element, "CONTEXT-ROOT-COMPOSITION-REF", iref.getContextRootCompositionRef())
+            for ref in iref.getContextComponentRefs():
+                self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPONENT-REF", ref)
+            self.setChildElementOptionalRefType(child_element, "CONTEXT-PORT-REF", iref.getContextPortRef())
+            self.setChildElementOptionalRefType(child_element, "ROOT-DATA-PROTOTYPE-REF", iref.getRootDataPrototypeRef())
+            for ref in iref.getContextDataPrototypeRefs():
+                self.setChildElementOptionalRefType(child_element, "CONTEXT-DATA-PROTOTYPE-REF", ref)
+            self.setChildElementOptionalRefType(child_element, "TARGET-DATA-PROTOTYPE-REF", iref.getTargetDataPrototypeRef())
+
+    def writeApplicationDataPrototypeInSystemInstanceRef(self, element: ET.Element, key: str, iref: ApplicationDataPrototypeInSystemInstanceRef):
+        if iref is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARObject(child_element, iref)
+            self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPOSITION-REF", iref.getContextCompositionRef())
             for ref in iref.getContextComponentRefs():
                 self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPONENT-REF", ref)
             self.setChildElementOptionalRefType(child_element, "CONTEXT-PORT-REF", iref.getContextPortRef())
@@ -15599,6 +15614,12 @@ class ARXMLWriter(AbstractARXMLWriter):
             for signal_ref in signal_refs:
                 self.setChildElementOptionalRefType(signal_refs_tag, "SYSTEM-SIGNAL-REF", signal_ref)
         self.setChildElementOptionalRefType(child_element, "TRANSFORMING-SYSTEM-SIGNAL-REF", group.getTransformingSystemSignalRef())
+
+    def writeApplicationErrorMapping(self, element: ET.Element, key: str, mapping: ApplicationErrorMapping):
+        if mapping is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARObject(child_element, mapping)
+            self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
 
     def writeDataMapping(self, element: ET.Element, mapping: DataMapping):
         self.writeARObject(element, mapping)

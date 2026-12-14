@@ -2078,6 +2078,7 @@ class EndToEndTransformationComSpecProps(TransformationComSpecProps):
 # Imported at the bottom because the classes inherit from DataPrototypeReference /
 # DataPrototypeInPortInterfaceRef defined above (circular-import safe).
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer.InstanceRef import (  # noqa: F401,E402
+    ApplicationDataPrototypeInSystemInstanceRef,
     DataPrototypeInClientServerInterfaceInstanceRef,
     DataPrototypeInSenderReceiverInterfaceInstanceRef,
     ImplementationDataTypeElementInPortInterfaceRef,

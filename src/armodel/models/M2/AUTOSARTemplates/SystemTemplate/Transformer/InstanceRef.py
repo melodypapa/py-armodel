@@ -259,3 +259,132 @@ class ImplementationDataTypeElementInPortInterfaceRef(DataPrototypeReference):
         if value is not None:
             self.targetImplementationDataTypeElementRef = value
         return self
+
+
+class ApplicationDataPrototypeInSystemInstanceRef(AtpInstanceRef):
+    """
+    If the referenced target DataPrototype is the root AutosarDataPrototype that is part of a PortInterface in a SwComponentPrototype then the contextComponent reference and the contextPort reference shall be provided.
+
+    If the referenced DataPrototype is part of a root AutosarDataPrototype that is part of a PortInterface in a SwComponentPrototype then the contextComponent reference, the contextPort reference and the rootDataPrototype shall be provided. The referenced ApplicationCompositeElementDataPrototype can be arbitrarily nested within a DataPrototype . In such a case additional contextDataPrototype references shall be provided.
+    """
+
+    # ApplicationDataPrototypeInSystemInstanceRef method parity checklist:
+    # Spec: R4.3.1/AUTOSAR_TPS_SystemTemplate.pdf, Table B.6, p.613 (R4.3.1)
+    # Spec verified: R4.3.1
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__                      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1
+    # [x] getBaseRef                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1
+    # [x] setBaseRef                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1
+    # [x] getContextComponentRefs       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
+    # [x] addContextComponentRef        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+    # [x] getContextCompositionRef      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
+    # [x] setContextCompositionRef      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+    # [x] getContextDataPrototypeRefs   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
+    # [x] addContextDataPrototypeRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+    # [x] getContextPortRef             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
+    # [x] setContextPortRef             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+    # [x] getRootDataPrototypeRef       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
+    # [x] setRootDataPrototypeRef       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+    # [x] getTargetDataPrototypeRef     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
+    # [x] setTargetDataPrototypeRef     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+
+    def __init__(self):
+        super().__init__()
+
+        # Stereotypes: atpDerived Tags: xml.sequenceOffset=10
+        self.baseRef: Optional[RefType] = None
+
+        # Tags: xml.sequenceOffset=30
+        self.contextComponentRefs: List[RefType] = []
+
+        # Tags: xml.sequenceOffset=20
+        self.contextCompositionRef: Optional[RefType] = None
+
+        # Tags: xml.sequenceOffset=60
+        self.contextDataPrototypeRefs: List[RefType] = []
+
+        # Tags: xml.sequenceOffset=40
+        self.contextPortRef: Optional[RefType] = None
+
+        # Tags: xml.sequenceOffset=50
+        self.rootDataPrototypeRef: Optional[RefType] = None
+
+        # Tags: xml.sequenceOffset=70
+        self.targetDataPrototypeRef: Optional[RefType] = None
+
+    def getBaseRef(self) -> Optional[RefType]:
+        """Stereotypes: atpDerived Tags: xml.sequenceOffset=10"""
+        return self.baseRef
+
+    def setBaseRef(self, value: Optional[RefType]) -> "ApplicationDataPrototypeInSystemInstanceRef":
+        """Stereotypes: atpDerived Tags: xml.sequenceOffset=10
+        A None value is a no-op and does not overwrite an existing baseRef."""
+        if value is not None:
+            self.baseRef = value
+        return self
+
+    def getContextComponentRefs(self) -> List[RefType]:
+        """Tags: xml.sequenceOffset=30"""
+        return self.contextComponentRefs
+
+    def addContextComponentRef(self, value: Optional[RefType]) -> "ApplicationDataPrototypeInSystemInstanceRef":
+        """Tags: xml.sequenceOffset=30
+        A None value is a no-op and does not append anything."""
+        if value is not None:
+            self.contextComponentRefs.append(value)
+        return self
+
+    def getContextCompositionRef(self) -> Optional[RefType]:
+        """Tags: xml.sequenceOffset=20"""
+        return self.contextCompositionRef
+
+    def setContextCompositionRef(self, value: Optional[RefType]) -> "ApplicationDataPrototypeInSystemInstanceRef":
+        """Tags: xml.sequenceOffset=20
+        A None value is a no-op and does not overwrite an existing contextCompositionRef."""
+        if value is not None:
+            self.contextCompositionRef = value
+        return self
+
+    def getContextDataPrototypeRefs(self) -> List[RefType]:
+        """Tags: xml.sequenceOffset=60"""
+        return self.contextDataPrototypeRefs
+
+    def addContextDataPrototypeRef(self, value: Optional[RefType]) -> "ApplicationDataPrototypeInSystemInstanceRef":
+        """Tags: xml.sequenceOffset=60
+        A None value is a no-op and does not append anything."""
+        if value is not None:
+            self.contextDataPrototypeRefs.append(value)
+        return self
+
+    def getContextPortRef(self) -> Optional[RefType]:
+        """Tags: xml.sequenceOffset=40"""
+        return self.contextPortRef
+
+    def setContextPortRef(self, value: Optional[RefType]) -> "ApplicationDataPrototypeInSystemInstanceRef":
+        """Tags: xml.sequenceOffset=40
+        A None value is a no-op and does not overwrite an existing contextPortRef."""
+        if value is not None:
+            self.contextPortRef = value
+        return self
+
+    def getRootDataPrototypeRef(self) -> Optional[RefType]:
+        """Tags: xml.sequenceOffset=50"""
+        return self.rootDataPrototypeRef
+
+    def setRootDataPrototypeRef(self, value: Optional[RefType]) -> "ApplicationDataPrototypeInSystemInstanceRef":
+        """Tags: xml.sequenceOffset=50
+        A None value is a no-op and does not overwrite an existing rootDataPrototypeRef."""
+        if value is not None:
+            self.rootDataPrototypeRef = value
+        return self
+
+    def getTargetDataPrototypeRef(self) -> Optional[RefType]:
+        """Tags: xml.sequenceOffset=70"""
+        return self.targetDataPrototypeRef
+
+    def setTargetDataPrototypeRef(self, value: Optional[RefType]) -> "ApplicationDataPrototypeInSystemInstanceRef":
+        """Tags: xml.sequenceOffset=70
+        A None value is a no-op and does not overwrite an existing targetDataPrototypeRef."""
+        if value is not None:
+            self.targetDataPrototypeRef = value
+        return self
