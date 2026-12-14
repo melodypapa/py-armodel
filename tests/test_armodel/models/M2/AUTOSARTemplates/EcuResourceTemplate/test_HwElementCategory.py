@@ -1,3 +1,4 @@
+from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwDescriptionEntity
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate.HwElementCategory import (
     HwAttributeDef,
     HwAttributeLiteralDef,
@@ -6,7 +7,7 @@ from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate.HwElementCategory im
     HwType,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement, PackageableElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ElementCollection import CollectableElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
@@ -56,6 +57,23 @@ def test_hw_type_is_concrete():
     parent = object()
     hw_type = HwType(parent, "concrete_hw_type")
     assert isinstance(hw_type, HwType)
+
+
+def test_hw_type_heritage_diamond_matches_spec_base():
+    """Table 2.3 Base is a diamond: HwDescriptionEntity (schema parent group) + ARElement."""
+    assert HwType.__bases__ == (HwDescriptionEntity, ARElement)
+    mro = HwType.__mro__
+    assert mro[:6] == (HwType, HwDescriptionEntity, ARElement, PackageableElement, CollectableElement, Identifiable)
+    assert len(mro) == len(set(mro))
+
+    hw_type = HwType(None, "typed")
+    assert isinstance(hw_type, HwDescriptionEntity)
+    assert isinstance(hw_type, ARElement)
+    assert isinstance(hw_type, Identifiable)
+    assert isinstance(hw_type, VariationPointCapable)
+    hw_type.addHwCategoryRef(RefType())
+    assert len(hw_type.getHwCategoryRefs()) == 1
+    assert hw_type.getShortName() == "typed"
 
 
 def test_hw_type_inherited_members_round_trip():
