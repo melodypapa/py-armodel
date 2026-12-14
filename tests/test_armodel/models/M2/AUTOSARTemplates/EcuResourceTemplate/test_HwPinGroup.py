@@ -1,5 +1,8 @@
-from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwPinGroup, HwPinGroupContent
+from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwDescriptionEntity, HwPinGroup, HwPinGroupContent
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable, MultilanguageReferrable, Referrable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
 
 
 class TestHwPinGroup:
@@ -50,3 +53,18 @@ class TestHwPinGroup:
         result = group.addHwCategoryRef(ref)
         assert result is group
         assert group.getHwCategoryRefs() == [ref]
+
+    def test_heritage_diamond_matches_spec_base(self):
+        """Table 2.5 Base is a diamond: HwDescriptionEntity (schema parent group) + Identifiable."""
+        assert HwPinGroup.__bases__ == (HwDescriptionEntity, Identifiable, VariationPointCapable)
+        mro = HwPinGroup.__mro__
+        assert mro[:6] == (HwPinGroup, HwDescriptionEntity, Identifiable, MultilanguageReferrable, Referrable, ARObject)
+        assert len(mro) == len(set(mro))
+
+        group = HwPinGroup(None, "TestGroup")
+        assert isinstance(group, HwDescriptionEntity)
+        assert isinstance(group, Identifiable)
+        assert isinstance(group, VariationPointCapable)
+        group.addHwCategoryRef(RefType())
+        assert len(group.getHwCategoryRefs()) == 1
+        assert group.getShortName() == "TestGroup"

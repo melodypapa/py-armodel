@@ -2096,11 +2096,12 @@ XSD-only — synced 2026-09-24 from `AUTOSAR_00052.xsd` line 145398 (`XML-SPACE-
 - **Package:** `M2::AUTOSARTemplates::EcuResourceTemplate`
 - **Source:** `src/armodel/models/M2/AUTOSARTemplates/EcuResourceTemplate/__init__.py`
 
-**Note:** Spec verified R23-11. Single spec attribute implemented: hwPinGroupContent (Optional[HwPinGroupContent], 0..1). Extends HwDescriptionEntity. Reader/writer coverage present. Stamped.
+**Note:** Re-sync 2026-12-13 (reopened by the `XSD-BASE` gate; stamped again after 9b). Single spec attribute implemented: hwPinGroupContent (Optional[HwPinGroupContent], 0..1). Reader/writer coverage present. Hierarchy settled (diamond, not a chain): the R23-11 complexType `HW-PIN-GROUP` (`AUTOSAR_00052.xsd` L66170) sequences `AR:AR-OBJECT`, `AR:REFERRABLE`, `AR:MULTILANGUAGE-REFERRABLE`, `AR:IDENTIFIABLE`, `AR:HW-DESCRIPTION-ENTITY`, then its own group, while Table 2.5's `Base` row names both `HwDescriptionEntity` and `Identifiable` with `Identifiable` the most-derived class; Table 2.1 gives `HwDescriptionEntity` Base = ARObject, Referrable, so `HW-DESCRIPTION-ENTITY` is a genuine second parent. Layout: `class HwPinGroup(HwDescriptionEntity, Identifiable, VariationPointCapable)` — the schema's parent group leads (Rule 0001.2 / `XSD-BASE` ok) while `Identifiable` remains a direct base, so `writeIdentifiable` still emits the IDENTIFIABLE level and `writeHwDescriptionEntity` the HW-DESCRIPTION-ENTITY level, reproducing the schema order. `VARIATION-POINT` is owned by the `HW-PIN-GROUP` group (L66145, `Applicable for: HwElement.hwPinGroup / HwPinGroupContent.hwPinGroup`, `xml.sequenceOffset=10000`); it is provided by the `VariationPointCapable` mixin and its emission position was fixed in this pass — the writer holds it back and emits it **after** `HW-PIN-GROUP-CONTENT`, because emitting it inside the Identifiable level made the following content element fail schema validation.
 
 | Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
 |---|---|---|---|---|---|
 | `hwPinGroupContent` | `Optional[HwPinGroupContent]` | `hwPinGroupContent` | `HwPinGroupContent` | aggr | spec `0..1`; modeled as Optional. |
+| — *(missing from Table 2.5)* | `—` | `variationPoint` | `VariationPoint` | aggr | declared by the `HW-PIN-GROUP` XSD group (atpVariation, `xml.sequenceOffset=10000`), not listed in the PDF table; modeled through the `VariationPointCapable` mixin (Rule 0020) with reader/writer coverage. |
 
 ## `HwPinConnector`
 - **PDF:** `AUTOSAR_CP_TPS_ECUResourceTemplate.pdf`  | **page:** 22 (Table 2.10)

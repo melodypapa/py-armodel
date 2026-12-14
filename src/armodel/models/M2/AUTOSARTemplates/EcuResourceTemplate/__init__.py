@@ -221,13 +221,14 @@ class HwPinGroupContent(ARObject):
         return self.hwPinGroup
 
 
-class HwPinGroup(Identifiable, HwDescriptionEntity, VariationPointCapable):
+class HwPinGroup(HwDescriptionEntity, Identifiable, VariationPointCapable):
     """
     This meta-class represents the ability to describe groups of pins which are used to connect hardware elements. This group acts as a bundle of pins. Thereby they allow to describe high level connections. Pin groups can even be nested.
     """
 
     # HwPinGroup method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.5, p.19
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getHwPinGroupContent    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
