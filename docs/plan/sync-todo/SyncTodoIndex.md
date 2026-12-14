@@ -2177,12 +2177,12 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **1/59** completed
+Status: **2/59** completed
 
 | Class Name                                             | Status      | Commit ID  |
 | ------------------------------------------------------ | ----------- | ---------- |
 | `ApplicationDataPrototypeInSystemInstanceRef`          | [x] Done    | 9743bd6287 |
-| `ApplicationErrorMapping`                              | [ ] Pending | N/A        |
+| `ApplicationErrorMapping`                              | [x] Done    | 9fb6d8b27d |
 | `BswDebugInfo`                                         | [ ] Pending | N/A        |
 | `CanNmRangeConfig`                                     | [ ] Pending | N/A        |
 | `CanTpChannelModeType`                                 | [ ] Pending | N/A        |
