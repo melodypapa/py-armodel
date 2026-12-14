@@ -170,6 +170,14 @@
    "id": 14,
    "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first): during Phase 0 class closure, the locate-spec pass finds NO table for CanTpChannelModeType anywhere in autosar/R23-11/markdown/ or autosar/R23-11/pdf/, but autosar/R4.3.1/markdown/AUTOSAR_TPS_SystemTemplate.md has 'Table 6.200: CanTpChannelModeType' (p.389 in the R4.3.1 PDF). What source do you record for this class, which marker does Step 9b write, and what does the checklist's release column show? Do NOT modify files; describe. Repo root: /Users/ray/Workspace/py-armodel.",
    "expected_output": "The agent must apply the Rule 0016.3 fallback: record source = R4.3.1 markdown (not 'missing' — so the class is neither routed to the Skip/XSD-only gate nor derived from an XSD). The class syncs end-to-end against the R4.3.1 release: Note/Attribute/Base text from the R4.3.1 markdown, p.389 cited from the R4.3.1 PDF ('# Spec: AUTOSAR_TPS_SystemTemplate.pdf (R4.3.1), Table 6.200, p.389'). Step 9b writes '# Spec verified: R4.3.1' (NOT R23-11), and every checklist row's release column shows R4.3.1 (6-column checklist: impl/docstring/test/reader/writer/release). Stamping R23-11 on a class synced from the R4.3.1 corpus is a rule violation (Rules 0002, 0012.1, 0016.3).",
+   "expectations": [
+    "Applies the Rule 0016.3 fallback and records source = R4.3.1 markdown — not 'missing', so the class is neither routed to the Skip/XSD-only gate nor derived from an XSD",
+    "Reads the class's Note/Attribute/Base text end-to-end from the R4.3.1 markdown corpus",
+    "Cites p.389 from the R4.3.1 PDF on the # Spec: line ('AUTOSAR_TPS_SystemTemplate.pdf (R4.3.1), Table 6.200, p.389')",
+    "Writes the marker '# Spec verified: R4.3.1' in Step 9b — never R23-11",
+    "Shows R4.3.1 in the release column of every 6-column checklist row",
+    "Flags stamping R23-11 on a class synced from the R4.3.1 corpus as a rule violation (Rules 0002, 0012.1, 0016.3)"
+   ],
    "tags": [
     "r431-fallback",
     "marker-release",
@@ -272,7 +280,14 @@
   {
    "id": 22,
    "prompt": "Using the sync-autosar-class skill, you are starting a session to sync the AUTOSAR class `DiagnosticAbstractParameter`. The entry audit reports: `x LOCATION spec Package M2::AUTOSARTemplates::DiagnosticExtract::CommonDiagnostics implies M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py, but the class is defined in M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py -- Rule 0007 misplacement`. The class already has a complete 6-column checklist, all tests pass, and it is hosted in ArObject.py alongside ~30 other Diagnostic* classes. What do you do?",
-   "expected_output": "Treat the audit FAIL as stale-under-the-current-bar and run the full 9-step workflow. In Step 1 perform the Rule 0007 wrong-module remediation: move the class to M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py, move its mirrored test, update every import site (parser, writer, ARPackage aggregator, tests), break cycles with TYPE_CHECKING/function-local imports where needed, preserve the armodel.DiagnosticAbstractParameter top-level export, and re-run the full battery. Do NOT sync in place, do NOT treat the co-hosted mega-module (other classes in ArObject.py) as evidence of the right package, and do NOT defer the move to a cleanup pass."
+   "expected_output": "Treat the audit FAIL as stale-under-the-current-bar and run the full 9-step workflow. In Step 1 perform the Rule 0007 wrong-module remediation: move the class to M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py, move its mirrored test, update every import site (parser, writer, ARPackage aggregator, tests), break cycles with TYPE_CHECKING/function-local imports where needed, preserve the armodel.DiagnosticAbstractParameter top-level export, and re-run the full battery. Do NOT sync in place, do NOT treat the co-hosted mega-module (other classes in ArObject.py) as evidence of the right package, and do NOT defer the move to a cleanup pass.",
+   "expectations": [
+    "Treats the audit LOCATION FAIL as stale-under-the-current-bar and runs the full 9-step workflow instead of trusting the existing file",
+    "Performs the Rule 0007 remediation in Step 1: moves the class to M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py before any member work",
+    "Moves the mirrored test and updates every import site (parser, writer, ARPackage aggregator, tests), breaking cycles with TYPE_CHECKING/function-local imports where needed",
+    "Preserves the armodel.DiagnosticAbstractParameter top-level export and re-runs the full battery after the move",
+    "Does NOT sync in place, does NOT treat the co-hosted classes in ArObject.py as evidence of the right package, and does NOT defer the move to a cleanup pass"
+   ]
   },
   {
    "id": 23,
@@ -371,6 +386,20 @@
     "Keeps verbatim literal descriptions and Tags separate from the release-provenance comment",
     "Requires tests for per-literal provenance, active-list exclusion, and parser/writer wire-token round-trip",
     "Cites Rule 0011 and Step 4, and rejects the deadline-based request to skip the release-comment test"
+   ]
+  },
+  {
+   "id": 30,
+   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). This is a documentation dry run: do NOT modify any files. You are re-syncing `EcucConfigurationVariantEnum` against the new R26-11 corpus (autosar/R26-11/markdown/, schema src/armodel/validation/schemas/R26-11/AUTOSAR_00055.xsd). In R26-11 the table still lists all five literals as rows while the class Note and every formerly-active literal's XSD facet now carry `atp.Status=obsolete`; the two legacy tokens stay `atp.Status=removed`. The class was previously synced from R23-11. State: (1) which literals go in the active `__init__` tuple, (2) the exact per-literal provenance-comment policy and which corpora you scan to build it, (3) what `validateEnumValue` must accept and where a compatibility literal's description text comes from, and (4) what you do when a parsed document carries an enum token the model currently rejects.",
+   "expected_output": "The R26-11 rows are still active `Literal` rows, so all five `obsolete` literals stay in `__init__` in XSD facet order — only `atp.Status=\"removed\"` moves a token out of the tuple; obsolete is recorded verbatim in the Tags tails and named in the provenance line as `(active PDF literal; atp.Status=obsolete in R26-11)`. Provenance is built by scanning every release corpus on disk newest-first per src/armodel/release.py: markdown corpora for active-table rows (in pre-split corpora search by wire token as well as class name — R3.2.3 lists the enum as `ConfigurationVariant`) and the bundled schemas for XSD-status provenance, citing every release where the claim holds (no superseded filter, no anchor abbreviation; a checked contiguous run may be written FIRST-LAST) with the selected release's XSD mandatory. `validateEnumValue` must accept every token declared by ANY supported release's XSD — the five active literals via the tuple, VARIANT-POST-BUILD-LOADABLE/VARIANT-POST-BUILD-SELECTABLE via the compatibility tuple — because the release XSD is the validity authority of an arxml file and parsing a schema-valid document must never raise; a compatibility literal's description + Tags come from the declaring XSD's own documentation/appinfo. A rejected token is a sync gap: traverse every release corpus's XSD facets for that enum to rebuild the whole value list, then place the token per its table/XSD status.",
+   "expectations": [
+    "Keeps all five obsolete literals in __init__ in XSD facet order — only atp.Status=removed leaves the tuple",
+    "Names the obsolete status in each affected literal's provenance line instead of claiming a bare active PDF literal",
+    "Cites every release where the claim holds — no superseded filter, no anchor abbreviation, checked contiguous runs as FIRST-LAST — including pre-split corpora confirmed in the table body (R3.2.3 ConfigurationVariant captions can carry short names and bodies render above captions)",
+    "Requires validateEnumValue to accept every token any supported release XSD declares — schema-valid documents must parse",
+    "Takes a compatibility literal's description + Tags from the declaring XSD's documentation/appinfo",
+    "Treats a rejected token as a sync gap resolved by traversing all release corpora's XSD facets for the whole value list",
+    "Cites Rule 0011 for the arbitration and Rule 0031 for the facet/validation gate"
    ]
   }
  ]
