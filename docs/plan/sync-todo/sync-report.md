@@ -14,9 +14,9 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
-| [ ] Implemented | 58 | 2.9% |
+| [ ] Implemented | 59 | 3.0% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 57 | 2.9% |
+| [ ] Pending | 56 | 2.8% |
 
 | Class Name                                              | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -166,7 +166,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswDataReceivedEvent`                                  | [x] Done    | e316f1e6ea                               | Group13          |
 | `BswDataReceptionPolicy`                                | [x] Done    | 893f5df32e                               | Group13          |
 | `BswDataSendPolicy`                                     | [x] Done    | ccacff4a64                               | Group4           |
-| `BswDebugInfo`                                          | [ ] Pending | N/A                                      | Group37          |
+| `BswDebugInfo`                                          | [ ] Implemented| 5462b2051f                               | Group37          |
 | `BswDirectCallPoint`                                    | [x] Done    | 518ebf6a09                               | Group13          |
 | `BswDistinguishedPartition`                             | [x] Done    | 80d341994f                               | Group22          |
 | `BswEntryKindEnum`                                      | [x] Done    | 037ebab46a                               | Group22          |
