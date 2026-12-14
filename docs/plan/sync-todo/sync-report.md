@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 910 | 46.1% |
+| [x] Done | 911 | 46.1% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 935 | 47.3% |
+| [ ] Deferred | 934 | 47.3% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 57 | 2.9% |
@@ -1419,7 +1419,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `PPortComSpec`                                          | [ ] Deferred| N/A                                      | Group27          |
 | `PPortInCompositionInstanceRef`                         | [x] Done    | b36a560be9                               | Group11          |
 | `PPortPrototype`                                        | [x] Done    | 0927333086                               | Group2           |
-| `PRPortPrototype`                                       | [ ] Deferred| 043de7436d                               | Group2           |
+| `PRPortPrototype`                                       | [x] Done    | 043de7436d                               | Group2           |
 | `PTriggerInAtomicSwcTypeInstanceRef`                    | [x] Done    | dc2297cba8                               | Group11          |
 | `PackageableElement`                                    | [x] Done    | bb032ddd55                               | Group1           |
 | `Paginateable`                                          | [x] Done    | 20e6ee88d0                               | Group3           |
