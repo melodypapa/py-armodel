@@ -158,8 +158,8 @@ Status: **95/95** completed
 | `MimeTypeString`                       | [x] Done | 01cc23df4e |
 | `Url`                                  | [x] Done | 4b96ab8d89 |
 | `Br`                                   | [x] Done | c2a85e6f8f |
-| `Std`                                  | [x] Done | 701ec32dc1 |
-| `Xdoc`                                 | [x] Done | 701ec32dc1 |
+| `Std`                                  | [x] Done | c53a240809 |
+| `Xdoc`                                 | [x] Done | 294c8aae2c |
 | `Xfile`                                | [x] Done | 7038ce5574 |
 | `XrefTarget`                           | [x] Done | 8c9df6638a |
 | `ResolutionPolicyEnum`                 | [x] Done | f0a7460898 |
@@ -268,7 +268,7 @@ Status: **29/29** completed
 | `HardwareTestNeeds`                     | [x] Done | 5c4c0963af |
 | `SupervisedEntityCheckpointNeeds`       | [x] Done | 67640c8035 |
 | `SyncTimeBaseMgrUserNeeds`              | [x] Done | 609f148a93 |
-| `BswMgrNeeds`                           | [x] Done | 628464ed64 |
+| `BswMgrNeeds`                           | [x] Done | 73f290c310 |
 | `CryptoKeyManagementNeeds`              | [x] Done | dc49a71665 |
 | `CryptoServiceJobNeeds`                 | [x] Done | 2ec474677a |
 | `DiagnosticControlNeeds`                | [x] Done | d0a1134e3b |
@@ -883,8 +883,8 @@ Status: **54/59** completed
 | `LLongName`                          | [x] Done     | c09bc8067d |
 | `MixedContentForLongName`            | [x] Done     | fdc7811f86 |
 | `Referrable`                         | [x] Done     | 4e60d3a344 |
-| `ReferrableSubtypesEnum`             | [x] Done     | a097cb3d4f |
-| `SdgDef`                             | [x] Done     | c7d3958065 |
+| `ReferrableSubtypesEnum`             | [x] Done     | N/A        |
+| `SdgDef`                             | [x] Done     | N/A        |
 | `SdgElementWithGid`                  | [x] Done     | f7d552948b |
 | `SdgClass`                           | [ ] Pending* | cfa7402dec |
 | `SdgAttribute`                       | [x] Done     | 41952ae2fd |
@@ -913,13 +913,13 @@ Status: **54/59** completed
 | `StrongRevisionLabelString`          | [x] Done     | 953a92b70d |
 | `SymbolString`                       | [x] Done     | cd5f8c7ace |
 | `UriString`                          | [x] Done     | 932196e6c6 |
-| `VerbatimStringPlain`                | [x] Done     | afa307b282 |
-| `CseCodeType`                        | [x] Done     | 33e3524e31 |
-| `EvaluatedVariantSet`                | [x] Done     | 2497bb0d7f |
-| `PredefinedVariant`                  | [x] Done     | f3c6350ab5 |
-| `DocumentationBlock`                 | [x] Done     | 7edaa72c74 |
-| `MultiLanguageVerbatim`              | [x] Done     | e3087c471e |
-| `List`                               | [x] Done     | dbf3446b07 |
+| `VerbatimStringPlain`                | [x] Done     | N/A        |
+| `CseCodeType`                        | [x] Done     | N/A        |
+| `EvaluatedVariantSet`                | [x] Done     | N/A        |
+| `PredefinedVariant`                  | [x] Done     | N/A        |
+| `DocumentationBlock`                 | [x] Done     | N/A        |
+| `MultiLanguageVerbatim`              | [x] Done     | N/A        |
+| `List`                               | [x] Done     | N/A        |
 | `LabeledList`                        | [x] Done     | 0a6cf6b09d |
 | `LabeledItem`                        | [x] Done     | b414c541ec |
 | `IndentSample`                       | [x] Done     | 6d7514db32 |
@@ -1268,7 +1268,7 @@ Status: **1/75** completed
 
 ## Group26
 
-Status: **17/78** completed
+Status: **21/78** completed
 
 | Class Name                                      | Status       | Commit ID  |
 | ----------------------------------------------- | ------------ | ---------- |
@@ -1326,12 +1326,12 @@ Status: **17/78** completed
 | `EcucImplementationConfigurationClass`          | [x] Done     | 07d2c46c79 |
 | `EcucAbstractConfigurationClass`                | [x] Done     | b0870a85cc |
 | `EcucValueConfigurationClass`                   | [x] Done     | 67856a32f2 |
-| `EcucMultiplicityConfigurationClass`            | [ ] Pending* | 6549a18aee |
+| `EcucMultiplicityConfigurationClass`            | [x] Done     | 0f2e607869 |
 | `EcucConfigurationClassAffection`               | [x] Done     | d3c9306512 |
-| `EcucConfigurationVariantEnum`                  | [ ] Pending* | 5ce1bb021e |
-| `EcucParameterDef`                              | [ ] Pending* | bf479d9bf8 |
-| `EcucIntegerParamDef`                           | [ ] Pending* | 62c89e7a96 |
-| `EcucAbstractStringParamDef`                    | [ ] Pending* | 024153f73a |
+| `EcucConfigurationVariantEnum`                  | [ ] Pending* | b05cdb098b |
+| `EcucParameterDef`                              | [x] Done     | f2325fc689 |
+| `EcucIntegerParamDef`                           | [x] Done     | 9fa33b845a |
+| `EcucAbstractStringParamDef`                    | [x] Done     | 15d68dd169 |
 | `EcucStringParamDef`                            | [ ] Pending* | 0e1c4660e5 |
 | `EcucMultilineStringParamDef`                   | [ ] Pending* | fdee6f9a41 |
 | `EcucFunctionNameDef`                           | [ ] Pending* | e44edd9d6d |

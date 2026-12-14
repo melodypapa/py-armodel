@@ -380,23 +380,40 @@ class EcucConfigurationVariantEnum(AREnum):
     """Specifies the possible Configuration Variants used for AUTOSAR BSW Modules."""
 
     # EcucConfigurationVariantEnum method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.13, p.53
+    # Spec: R23-11/AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.13, p.53 (R23-11)
+    # Spec: R4.3.1/AUTOSAR_TPS_ECUConfiguration.pdf, Table 2.14, p.55 (R4.3.1)
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # (no methods) — enum value form serialized on consuming classes (Rules 0010-0011)
-    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # Enum value form is serialized on consuming classes (Rules 0010-0011)
+    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] validateEnumValue    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
+    # AUTOSAR releases: R4.3.1, R23-11 (active PDF literal).
     # Preconfigured (i.e. fixed) configuration which cannot be changed. Tags: atp.EnumerationLiteralIndex=0
     PRECONFIGURED_CONFIGURATION = "PRECONFIGURED-CONFIGURATION"
 
+    # AUTOSAR releases: R4.3.1, R23-11 (active PDF literal).
     # Recommended configuration for a module. Tags: atp.EnumerationLiteralIndex=1
     RECOMMENDED_CONFIGURATION = "RECOMMENDED-CONFIGURATION"
 
+    # AUTOSAR releases: R4.3.1, R23-11 (active PDF literal).
     # Specifies that the BSW Module implementation may use PreCompileTime and LinkTime configuration parameters. Tags: atp.EnumerationLiteralIndex=2
     VARIANT_LINK_TIME = "VARIANT-LINK-TIME"
 
+    # AUTOSAR releases: R4.3.1, R23-11 (active PDF literal).
     # Specifies that the BSW Module implementation may use PreCompileTime, LinkTime and PostBuild configuration parameters. Tags: atp.EnumerationLiteralIndex=3
     VARIANT_POST_BUILD = "VARIANT-POST-BUILD"
 
+    # AUTOSAR releases: R4.3.1, R19-03, R23-11 (XSD-declared; atp.Status=removed).
+    # Specifies that the BSW Module implementation may use PreCompileTime, LinkTime and PostBuild loadable configuration parameters (supported in the VSMD).
+    # This attribute is removed from the specifications and shall not be used. Tags: atp.EnumerationValue=4; atp.Status=removed
+    VARIANT_POST_BUILD_LOADABLE = "VARIANT-POST-BUILD-LOADABLE"
+
+    # AUTOSAR releases: R4.3.1, R19-03, R23-11 (XSD-declared; atp.Status=removed).
+    # Specifies that the BSW Module implementation may use PreCompileTime, LinkTime and PostBuild selectable configuration parameters (supported in the VSMD).
+    # This attribute is removed from the specifications and shall not be used. Tags: atp.EnumerationValue=5; atp.Status=removed
+    VARIANT_POST_BUILD_SELECTABLE = "VARIANT-POST-BUILD-SELECTABLE"
+
+    # AUTOSAR releases: R4.3.1, R23-11 (active PDF literal).
     # Specifies that the BSW Module implementation uses only PreCompileTime configuration parameters. Tags: atp.EnumerationLiteralIndex=6
     VARIANT_PRE_COMPILE = "VARIANT-PRE-COMPILE"
 
@@ -409,6 +426,13 @@ class EcucConfigurationVariantEnum(AREnum):
                 EcucConfigurationVariantEnum.VARIANT_POST_BUILD,
                 EcucConfigurationVariantEnum.VARIANT_PRE_COMPILE,
             ]
+        )
+
+    def validateEnumValue(self, value: str) -> bool:
+        """Accept current specification values and removed XSD values for round-trip compatibility."""
+        return super().validateEnumValue(value) or value in (
+            self.VARIANT_POST_BUILD_LOADABLE,
+            self.VARIANT_POST_BUILD_SELECTABLE,
         )
 
 
@@ -509,6 +533,7 @@ class EcucMultiplicityConfigurationClass(EcucAbstractConfigurationClass):
 
     # EcucMultiplicityConfigurationClass method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.11, p.52
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -1039,13 +1064,14 @@ class EcucParameterDef(EcucCommonAttributes, ABC):
 
     # EcucParameterDef method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.14, p.57
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getDerivation         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getSymbolicNameValue  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getWithAuto           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setDerivation         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getSymbolicNameValue  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setSymbolicNameValue  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getWithAuto           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setWithAuto           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 
     def __init__(self, parent: ARObject, short_name: str):
@@ -1068,7 +1094,7 @@ class EcucParameterDef(EcucCommonAttributes, ABC):
         """
         return self.derivation
 
-    def setDerivation(self, value: Optional[EcucDerivationSpecification]):
+    def setDerivation(self, value: Optional[EcucDerivationSpecification]) -> EcucParameterDef:
         """
         A derivation of a Configuration Parameter value can be specified by an informal Calculation Formula or by a formal language that can be used to specify the computational rules.
         A None value is a no-op and does not overwrite an existing derivation.
@@ -1083,7 +1109,7 @@ class EcucParameterDef(EcucCommonAttributes, ABC):
         """
         return self.symbolicNameValue
 
-    def setSymbolicNameValue(self, value: Optional[Boolean]):
+    def setSymbolicNameValue(self, value: Optional[Boolean]) -> EcucParameterDef:
         """
         Specifies that this parameter's value is used, together with the aggregating container, to derive a symbolic name definition. See chapter "Representation of Symbolic Names" in Ecuc specification for more details.
         A None value is a no-op and does not overwrite an existing symbolicNameValue.
@@ -1098,7 +1124,7 @@ class EcucParameterDef(EcucCommonAttributes, ABC):
         """
         return self.withAuto
 
-    def setWithAuto(self, value: Optional[Boolean]):
+    def setWithAuto(self, value: Optional[Boolean]) -> EcucParameterDef:
         """
         Specifies whether it shall be allowed on the value side to specify this parameter value as "AUTO". If withAuto is "true" it shall be possible to set the "isAuto Value" attribute of the respective parameter to "true". This means that the actual value will not be considered during ECU Configuration but will be (re-)calculated by the code generator and stored in the value attribute afterwards. These implicit updated values might require a re-generation of other modules which reference these values. If withAuto is "false" it shall not be possible to set the "is AutoValue" attribute of the respective parameter to "true". If withAuto is not present the default is "false".
         A None value is a no-op and does not overwrite an existing withAuto.
@@ -1496,6 +1522,7 @@ class EcucAbstractStringParamDef(EcucParameterDef, ABC):
 
     # EcucAbstractStringParamDef method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.18, p.63
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getDefaultValue      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -1531,7 +1558,7 @@ class EcucAbstractStringParamDef(EcucParameterDef, ABC):
         """
         return self.defaultValue
 
-    def setDefaultValue(self, value: Optional[VerbatimString]):
+    def setDefaultValue(self, value: Optional[VerbatimString]) -> EcucAbstractStringParamDef:
         """
         Default value of the string configuration parameter.
 
@@ -1547,7 +1574,7 @@ class EcucAbstractStringParamDef(EcucParameterDef, ABC):
         """
         return self.maxLength
 
-    def setMaxLength(self, value: Optional[PositiveInteger]):
+    def setMaxLength(self, value: Optional[PositiveInteger]) -> EcucAbstractStringParamDef:
         """
         Max length allowed for this string.
 
@@ -1563,7 +1590,7 @@ class EcucAbstractStringParamDef(EcucParameterDef, ABC):
         """
         return self.minLength
 
-    def setMinLength(self, value: Optional[PositiveInteger]):
+    def setMinLength(self, value: Optional[PositiveInteger]) -> EcucAbstractStringParamDef:
         """
         Min length allowed for this string.
 
@@ -1579,7 +1606,7 @@ class EcucAbstractStringParamDef(EcucParameterDef, ABC):
         """
         return self.regularExpression
 
-    def setRegularExpression(self, value: Optional[RegularExpression]):
+    def setRegularExpression(self, value: Optional[RegularExpression]) -> EcucAbstractStringParamDef:
         """
         This represents the regular expression which shall be used to validate the string parameter value.
 
@@ -1619,6 +1646,7 @@ class EcucIntegerParamDef(EcucParameterDef):
 
     # EcucIntegerParamDef method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.16, p.60
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getDefaultValue [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11

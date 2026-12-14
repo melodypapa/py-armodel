@@ -7,7 +7,7 @@ the member name and is recognised in matching, so e.g. a spec attr `type` of
 kind `TRef` is correctly implemented by `typeTRef`. `variationPoint`/
 `shortLabel` are excluded as framework-level.
 
-- Classes with deviations: **293**
+- Classes with deviations: **294**
 - Missing accessors: **664**
 - Naming deviations: **11**
 - Type deviations (list/single multiplicity): **60**
@@ -4297,6 +4297,18 @@ Base stays `Describable` per R4.3.1 Table 6.120 (DESCRIBABLE). The prior 19-memb
 **Note:** Batch sync 2026-09-30 (Group19 row 4). The R23-11 markdown block at l.1356 is page-split-garbled — its Enumeration/Note/Aggregated-by header rows and the "Preconfigured Configuration" literal belong to Table 2.13 EcucConfigurationVariantEnum (XSD mmt.qualifiedName `EcucConfigurationVariantEnum.PreconfiguredConfiguration` proves it); the table was therefore read from the PDF page 52 text and cross-checked against ECUC-CONFIGURATION-CLASS-ENUM (AUTOSAR_00052.xsd l.135895, 4 literals, none atp.Status=removed). Member values are the XSD wire tokens (Rule 0011); the 2026-09-30 sentence claiming they were retyped to the PDF camel-case forms, and its follow-up "reconciliation item" claiming a Rule 0011 drift in the sibling EcucConfigurationVariantEnum, were never reflected in the code (both enums keep the XSD-uppercase tokens) and are corrected here (2026-12-13 recheck of the consumer reader). No integration fixture carries CONFIG-CLASS (no Rule 0019 combine case). The v2 tracker's appendix lists this enum under "classes without a spec attribute table" — stale (Enumeration Table 2.12 exists); the v2 tracker is script-generated and left to its next regen (ConfigReferenceValue batch precedent).
 
 **Correction 2026-12-13 (during the EcucCommonAttributes/EcucContainerDef recheck):** `readEcucAbstractConfigurationClass`/`writeEcucAbstractConfigurationClass` previously parsed and emitted `CONFIG-CLASS`/`CONFIG-VARIANT` with `get/setChildElementOptionalLiteral`, so the parsed value was an `ARLiteral` while `EcucMultiplicityConfigurationClass`/`EcucValueConfigurationClass` declare the enum types. Both sides now use the typed enum leaf helpers; parser fixtures that carried placeholder tokens (`PRE-COMMIT`/`VARIANT-1`/`VARIANT-2`/`VARIANT`/`PostBuild`) were corrected to spec tokens and now pin the parsed instance types.
+
+## `EcucConfigurationVariantEnum`
+- **PDF:** `AUTOSAR_CP_TPS_ECUConfiguration.pdf` (R23-11), Table 2.13, p.53; `AUTOSAR_TPS_ECUConfiguration.pdf` (R4.3.1), Table 2.14, p.55
+- **Package:** `M2::AUTOSARTemplates::ECUCParameterDefTemplate`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/ECUCParameterDefTemplate.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `VARIANT_POST_BUILD_LOADABLE` | `str` | `VARIANT-POST-BUILD-LOADABLE` | Not an active PDF literal | enum literal | R4.3.1, R19-03, and R23-11 XSDs declare this token with `atp.Status="removed"`; `validateEnumValue()` accepts it for lossless parsing/writing, while `getEnumValues()` keeps the five active PDF literals. |
+| `VARIANT_POST_BUILD_SELECTABLE` | `str` | `VARIANT-POST-BUILD-SELECTABLE` | Not an active PDF literal | enum literal | R4.3.1, R19-03, and R23-11 XSDs declare this token with `atp.Status="removed"`; `validateEnumValue()` accepts it for lossless parsing/writing, while `getEnumValues()` keeps the five active PDF literals. |
+
+**Note:** The five current enum literals remain unchanged from both PDF tables. The compatibility acceptance is deliberately separate from the active enum-values list; XSD declarations: R4.3.1 `AUTOSAR_00044.xsd` L96564/L96572, R19-03 `AUTOSAR_00047.xsd` L108750/L108758, and R23-11 `AUTOSAR_00052.xsd` L135974/L135982.
 
 ## `EcucScopeEnum`
 - **PDF:** `AUTOSAR_CP_TPS_ECUConfiguration.pdf` (R23-11)  | **page:** 46 (Table 2.7; caption md l.1163)
