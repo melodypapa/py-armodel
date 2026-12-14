@@ -5,7 +5,7 @@ author: melodypapa
 repository: https://github.com/melodypapa/py-armodel
 license: MIT
 metadata:
-  version: "1.13.0"
+  version: "1.13.1"
   keywords:
     - AUTOSAR
     - model-class
@@ -117,7 +117,7 @@ risks fabricating fields when a referenced class turns out to be missing mid-syn
    `docs/plan/sync-todo/<InputClassName>.md` — one row per queued class, **class name
    backticked** (`- [ ] `<Class>` (…)`; `scripts/regen_sync_todo.py` parses only that
    shape, so an unbackticked row is invisible to the index and the report), **each
-   row carrying its 9-step sub-checklist (all `[ ]`, names per Rule 18.1, written
+   row carrying its 9-step sub-checklist (all `[ ]`, names per Rule 0018.1, written
    now at file creation — not deferred to class start)**, plus the Skip/XSD
    resolution decisions. **The queue lives in this file, not in the
    conversation.** Keep each class row's checkbox line short — role · source ·

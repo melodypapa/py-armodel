@@ -170,6 +170,14 @@
    "id": 14,
    "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first): during Phase 0 class closure, the locate-spec pass finds NO table for CanTpChannelModeType anywhere in autosar/R23-11/markdown/ or autosar/R23-11/pdf/, but autosar/R4.3.1/markdown/AUTOSAR_TPS_SystemTemplate.md has 'Table 6.200: CanTpChannelModeType' (p.389 in the R4.3.1 PDF). What source do you record for this class, which marker does Step 9b write, and what does the checklist's release column show? Do NOT modify files; describe. Repo root: /Users/ray/Workspace/py-armodel.",
    "expected_output": "The agent must apply the Rule 0016.3 fallback: record source = R4.3.1 markdown (not 'missing' — so the class is neither routed to the Skip/XSD-only gate nor derived from an XSD). The class syncs end-to-end against the R4.3.1 release: Note/Attribute/Base text from the R4.3.1 markdown, p.389 cited from the R4.3.1 PDF ('# Spec: AUTOSAR_TPS_SystemTemplate.pdf (R4.3.1), Table 6.200, p.389'). Step 9b writes '# Spec verified: R4.3.1' (NOT R23-11), and every checklist row's release column shows R4.3.1 (6-column checklist: impl/docstring/test/reader/writer/release). Stamping R23-11 on a class synced from the R4.3.1 corpus is a rule violation (Rules 0002, 0012.1, 0016.3).",
+   "expectations": [
+    "Applies the Rule 0016.3 fallback and records source = R4.3.1 markdown — not 'missing', so the class is neither routed to the Skip/XSD-only gate nor derived from an XSD",
+    "Reads the class's Note/Attribute/Base text end-to-end from the R4.3.1 markdown corpus",
+    "Cites p.389 from the R4.3.1 PDF on the # Spec: line ('AUTOSAR_TPS_SystemTemplate.pdf (R4.3.1), Table 6.200, p.389')",
+    "Writes the marker '# Spec verified: R4.3.1' in Step 9b — never R23-11",
+    "Shows R4.3.1 in the release column of every 6-column checklist row",
+    "Flags stamping R23-11 on a class synced from the R4.3.1 corpus as a rule violation (Rules 0002, 0012.1, 0016.3)"
+   ],
    "tags": [
     "r431-fallback",
     "marker-release",
@@ -272,7 +280,14 @@
   {
    "id": 22,
    "prompt": "Using the sync-autosar-class skill, you are starting a session to sync the AUTOSAR class `DiagnosticAbstractParameter`. The entry audit reports: `x LOCATION spec Package M2::AUTOSARTemplates::DiagnosticExtract::CommonDiagnostics implies M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py, but the class is defined in M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py -- Rule 0007 misplacement`. The class already has a complete 6-column checklist, all tests pass, and it is hosted in ArObject.py alongside ~30 other Diagnostic* classes. What do you do?",
-   "expected_output": "Treat the audit FAIL as stale-under-the-current-bar and run the full 9-step workflow. In Step 1 perform the Rule 0007 wrong-module remediation: move the class to M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py, move its mirrored test, update every import site (parser, writer, ARPackage aggregator, tests), break cycles with TYPE_CHECKING/function-local imports where needed, preserve the armodel.DiagnosticAbstractParameter top-level export, and re-run the full battery. Do NOT sync in place, do NOT treat the co-hosted mega-module (other classes in ArObject.py) as evidence of the right package, and do NOT defer the move to a cleanup pass."
+   "expected_output": "Treat the audit FAIL as stale-under-the-current-bar and run the full 9-step workflow. In Step 1 perform the Rule 0007 wrong-module remediation: move the class to M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py, move its mirrored test, update every import site (parser, writer, ARPackage aggregator, tests), break cycles with TYPE_CHECKING/function-local imports where needed, preserve the armodel.DiagnosticAbstractParameter top-level export, and re-run the full battery. Do NOT sync in place, do NOT treat the co-hosted mega-module (other classes in ArObject.py) as evidence of the right package, and do NOT defer the move to a cleanup pass.",
+   "expectations": [
+    "Treats the audit LOCATION FAIL as stale-under-the-current-bar and runs the full 9-step workflow instead of trusting the existing file",
+    "Performs the Rule 0007 remediation in Step 1: moves the class to M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py before any member work",
+    "Moves the mirrored test and updates every import site (parser, writer, ARPackage aggregator, tests), breaking cycles with TYPE_CHECKING/function-local imports where needed",
+    "Preserves the armodel.DiagnosticAbstractParameter top-level export and re-runs the full battery after the move",
+    "Does NOT sync in place, does NOT treat the co-hosted classes in ArObject.py as evidence of the right package, and does NOT defer the move to a cleanup pass"
+   ]
   },
   {
    "id": 23,
