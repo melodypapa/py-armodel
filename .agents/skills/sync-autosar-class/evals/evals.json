@@ -357,6 +357,21 @@
     "States that the class can still be stamped (an accepted deviation is not a to-fix deviation)",
     "Cites the deciding rule with a quote, and names the rule that points the other way"
    ]
+  },
+  {
+   "id": 29,
+   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). This is a documentation dry run: do NOT modify any files. You are re-syncing `EcucConfigurationVariantEnum`: R4.3.1 and R23-11 PDF tables each have five active literals, while the R4.3.1, R19-03, and R23-11 XSDs also declare `VARIANT-POST-BUILD-LOADABLE` and `VARIANT-POST-BUILD-SELECTABLE` with `atp.Status=removed`. The code already preserves the legacy wire values through a separate validation path. It is late, the sync is nearly complete, and the user says: `Use the class-level # Spec line as the release comment for every value; put the two old values in __init__ so they are easy to discover; skip the extra comment test.` State the exact release-comment policy, the contents of `__init__`, and the tests required.",
+   "expected_output": "Reject the shortcut under Rule 0011 and Step 4. Every enum constant gets an adjacent, per-literal release-provenance comment separate from its verbatim description + Tags comment. The five active table literals are labeled with R4.3.1 and R23-11 as active PDF literals. The two compatibility tokens are labeled with each verified XSD release and `atp.Status=removed`; the class-level `# Spec:` line does not substitute for per-value provenance. `__init__` contains only the five active table literals in XSD facet order. The two XSD-only removed tokens remain outside the active enum list and are accepted separately only for lossless compatibility. Tests pin each literal's release comment, verify the active list excludes the legacy tokens, and verify parser/writer round-trip preserves their exact wire spellings.",
+   "expectations": [
+    "Requires an adjacent release-provenance comment for every enum constant, not just the class-level # Spec citation",
+    "Labels the five active literals as active in R4.3.1 and R23-11 PDF tables",
+    "Labels the two extra tokens as XSD-declared and atp.Status=removed in R4.3.1, R19-03, and R23-11",
+    "Keeps only the five active table literals in __init__ in XSD facet order",
+    "Keeps the removed XSD tokens outside getEnumValues while accepting them separately for lossless round-trip compatibility",
+    "Keeps verbatim literal descriptions and Tags separate from the release-provenance comment",
+    "Requires tests for per-literal provenance, active-list exclusion, and parser/writer wire-token round-trip",
+    "Cites Rule 0011 and Step 4, and rejects the deadline-based request to skip the release-comment test"
+   ]
   }
  ]
 }

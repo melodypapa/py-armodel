@@ -258,7 +258,7 @@ as each step finishes (*Rule 0018*).
 | 1 | Sync members & description from the PDF by class name | 0001 (§§1.1–1.5, 1.11), 0007, 0015, 0019 | — |
 | **2** | **Write the model class unit test** | 0006 | **Red** |
 | **3** | **Implement the model class** | 0001 (§§1.6, 1.8, 1.10), 0003, 0004, 0005, 0008, 0009, 0010, 0011, 0020, 0021, 0022, 0028 | **Green** |
-| 4 | Sync description — **wipe all old docstrings**, rewrite from markdown | 0012 (§§2–4; the tails rule 0012.2.5.3 keeps a `Tags:` tail verbatim) | — |
+| 4 | Sync descriptions/comments — **wipe all old docstrings**, rewrite from markdown; add per-literal enum release provenance | 0011, 0012 (§§2–4; the tails rule 0012.2.5.3 keeps a `Tags:` tail verbatim) | — |
 | **5** | **Write the reader/writer round-trip test** | 0006, 0025 | **Red** |
 | **6** | **Update the parser (reader) & writer** | 0001 (§1.7), 0013, 0025, 0027, 0029, 0030, 0031, 0032 | **Green** |
 | 7 | Update checklist comment (`# Spec:` + rows; **marker deferred to 9b**) | 0002, 0023, 0024 | — |
@@ -283,7 +283,7 @@ Rules that apply outside a single step:
   model MRO reaches `Referrable` (`issubclass(Child, Referrable)` — includes
   `MultilanguageReferrable`/`Identifiable`), `addXxx`/`setXxx` only for children with no
   short name (*0001.6*); collect referenced missing classes and report in Step 8 (don't
-  block). Enum (`AREnum`) → literals, not accessors.
+  block). Enum (`AREnum`) → active table literals, not accessors; XSD-only removed tokens absent from every selected PDF table stay out of the active tuple and are handled separately only when lossless compatibility is required (Rule 0011).
   - Every `self.<member>` creation in `__init__`/`clear` is a PEP 526 annotated
     assignment carrying the quota shape — `Optional[T]` (single-valued `0..1`/`1`) /
     `List[T]` (`0..*`) — matching the getter return type (*0022*; exemptions:
@@ -301,6 +301,11 @@ Rules that apply outside a single step:
     above); guarded setters append the None-no-op sentence. A `Tags:`/`Stereotypes:`
     tail is part of the `Note` and stays, at every level (*0012.2.5.3* — the audit's
     `DOCTAIL` check fails a dropped one).
+  - For `AREnum`, keep each literal's description + Tags verbatim and add an adjacent
+    release-provenance comment for that literal (*Rule 0011*). Distinguish active PDF
+    releases from XSD-only `atp.Status="removed"` releases; do not infer per-literal
+    provenance from the class-level `# Spec:` line or include XSD-only removed tokens in
+    the active `__init__` list.
   - `__init__` members are declared as **PEP 526 annotated assignments** directly under
     their note comment — `self.foo: Optional[T] = None` / `self.foo: List[T] = []` —
     **never** with a trailing `# type:` comment (*Rule 0003*; audit `TYPE-COMMENT`).
@@ -361,7 +366,8 @@ Rules that apply outside a single step:
   class and round-tripped there (*Rules 0010–0011*). Literal values are the XSD wire
   tokens and `AREnum.setValue` validates them; consuming readers/writers use
   `getChildElementOptionalEnumValue`/`setChildElementOptionalEnumValue` — there are no
-  token maps (*Rule 0031*).
+  token maps (*Rule 0031*). Release provenance is per literal; XSD-only removed tokens
+  stay outside the active enum tuple (*Rule 0011*).
 - **No own spec table (XSD-only class, e.g. a concrete `<name>InstanceRef`)** — Step 1
   derives attributes from the XSD group, not a PDF table; the checklist stays all `[ ]`
   with no `# Spec verified: <RELEASE>` marker (*Rule 0002*). When fully synced from

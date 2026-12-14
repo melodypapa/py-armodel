@@ -380,24 +380,40 @@ class EcucConfigurationVariantEnum(AREnum):
     """Specifies the possible Configuration Variants used for AUTOSAR BSW Modules."""
 
     # EcucConfigurationVariantEnum method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.13, p.53
-    # Spec verified: R23-11
+    # Spec: R23-11/AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.13, p.53 (R23-11)
+    # Spec: R4.3.1/AUTOSAR_TPS_ECUConfiguration.pdf, Table 2.14, p.55 (R4.3.1)
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # (no methods) — enum value form serialized on consuming classes (Rules 0010-0011)
-    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # Enum value form is serialized on consuming classes (Rules 0010-0011)
+    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] validateEnumValue    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
+    # AUTOSAR releases: R4.3.1, R23-11 (active PDF literal).
     # Preconfigured (i.e. fixed) configuration which cannot be changed. Tags: atp.EnumerationLiteralIndex=0
     PRECONFIGURED_CONFIGURATION = "PRECONFIGURED-CONFIGURATION"
 
+    # AUTOSAR releases: R4.3.1, R23-11 (active PDF literal).
     # Recommended configuration for a module. Tags: atp.EnumerationLiteralIndex=1
     RECOMMENDED_CONFIGURATION = "RECOMMENDED-CONFIGURATION"
 
+    # AUTOSAR releases: R4.3.1, R23-11 (active PDF literal).
     # Specifies that the BSW Module implementation may use PreCompileTime and LinkTime configuration parameters. Tags: atp.EnumerationLiteralIndex=2
     VARIANT_LINK_TIME = "VARIANT-LINK-TIME"
 
+    # AUTOSAR releases: R4.3.1, R23-11 (active PDF literal).
     # Specifies that the BSW Module implementation may use PreCompileTime, LinkTime and PostBuild configuration parameters. Tags: atp.EnumerationLiteralIndex=3
     VARIANT_POST_BUILD = "VARIANT-POST-BUILD"
 
+    # AUTOSAR releases: R4.3.1, R19-03, R23-11 (XSD-declared; atp.Status=removed).
+    # Specifies that the BSW Module implementation may use PreCompileTime, LinkTime and PostBuild loadable configuration parameters (supported in the VSMD).
+    # This attribute is removed from the specifications and shall not be used. Tags: atp.EnumerationValue=4; atp.Status=removed
+    VARIANT_POST_BUILD_LOADABLE = "VARIANT-POST-BUILD-LOADABLE"
+
+    # AUTOSAR releases: R4.3.1, R19-03, R23-11 (XSD-declared; atp.Status=removed).
+    # Specifies that the BSW Module implementation may use PreCompileTime, LinkTime and PostBuild selectable configuration parameters (supported in the VSMD).
+    # This attribute is removed from the specifications and shall not be used. Tags: atp.EnumerationValue=5; atp.Status=removed
+    VARIANT_POST_BUILD_SELECTABLE = "VARIANT-POST-BUILD-SELECTABLE"
+
+    # AUTOSAR releases: R4.3.1, R23-11 (active PDF literal).
     # Specifies that the BSW Module implementation uses only PreCompileTime configuration parameters. Tags: atp.EnumerationLiteralIndex=6
     VARIANT_PRE_COMPILE = "VARIANT-PRE-COMPILE"
 
@@ -410,6 +426,13 @@ class EcucConfigurationVariantEnum(AREnum):
                 EcucConfigurationVariantEnum.VARIANT_POST_BUILD,
                 EcucConfigurationVariantEnum.VARIANT_PRE_COMPILE,
             ]
+        )
+
+    def validateEnumValue(self, value: str) -> bool:
+        """Accept current specification values and removed XSD values for round-trip compatibility."""
+        return super().validateEnumValue(value) or value in (
+            self.VARIANT_POST_BUILD_LOADABLE,
+            self.VARIANT_POST_BUILD_SELECTABLE,
         )
 
 
