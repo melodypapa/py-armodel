@@ -291,6 +291,16 @@ class TestPRPortPrototype:
         assert isinstance(pr_port, AbstractRequiredPortPrototype)
         assert isinstance(pr_port, PortPrototype)
 
+    def test_heritage_matches_xsd_parent_group(self):
+        document = AUTOSAR.getInstance()
+        ar_root = document.createARPackage("AUTOSAR")
+        pr_port = PRPortPrototype(ar_root, "TestPRPortPrototype")
+
+        assert PRPortPrototype.__bases__[0] is AbstractRequiredPortPrototype
+        assert AbstractProvidedPortPrototype in PRPortPrototype.__bases__
+        assert isinstance(pr_port, AbstractRequiredPortPrototype)
+        assert isinstance(pr_port, AbstractProvidedPortPrototype)
+
     def test_provided_required_interface_tref_round_trip(self):
         """Test providedRequiredInterfaceTRef getter/setter round-trip and None no-op."""
         document = AUTOSAR.getInstance()
