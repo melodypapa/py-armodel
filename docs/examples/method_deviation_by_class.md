@@ -438,7 +438,7 @@ unstamped/drifted (own queue row, not this pass).
 
 | Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
 |---|---|---|---|---|---|
-| — *(missing)* | `—` | `debugInfo` | `Ref (EcucModuleConfigurationValues)` | — | deprecated (`atp.Status=removed`), not implemented |
+| `debugInfo` | `Optional[BswDebugInfo]` | `debugInfo` | `BswDebugInfo` | aggr `0..1` | `legacy (R4.1.3 Table 7.1, p.125); removed in R23-11` — the R23-11 table dropped the attribute while the R23-11 XSD itself retains `DEBUG-INFOS` (`atp.Status="removed"` group tag, element `BSW-DEBUG-INFO`, group BSW-IMPLEMENTATION, `AUTOSAR_00052.xsd` L10284); docstring verbatim from the R4.1.3 Note; kept with parser/writer coverage (`createDebugInfo`/`getDebugInfo`, R4.1.3 release column, dual `# Spec:` line) — replaces the former `deprecated (atp.Status=removed), not implemented` row |
 
 ## `Implementation`
 - **PDF:** `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf`  | **page:** 126
@@ -5484,3 +5484,18 @@ No deviations — all four Table 4.2 `Attribute` rows modeled 1:1 in displayed o
 | `systemSignal` | `Optional[RefType]` | `systemSignal` | `SystemSignal` | ref | multiplicity: PDF table says `1`, XSD element `SYSTEM-SIGNAL-REF` is `minOccurs="0"`; modeled as `Optional[RefType]` (0..1) so XSD validation passes — accepted XSD-vs-table discrepancy |
 
 **Note:** Synced 2026-12-14 from R4.1.3 Table 5.24 (page 135 confirmed with `pdf_page.py`). Normalized the PDF-extraction space-wrapped identifier (`systemSig nal` → `systemSignal`). Most-derived base `ARObject`; class docstring and the single member Note copied verbatim. Reader/writer reach `readARObject`/`writeARObject` exactly once each and read/write the one XSD group element `SYSTEM-SIGNAL-REF`. No integration fixture carries this element (round-trip covered by the parser/writer test files). Stamp withheld — written only after 9b confirmation.
+
+## `BswDebugInfo`
+- **PDF:** `AUTOSAR_TPS_BSWModuleDescriptionTemplate.pdf` (R4.1.3)  | **page:** 129 (Table 7.2)
+- **Package:** `M2::AUTOSARTemplates::BswModuleTemplate::BswImplementation`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/BswModuleTemplate/BswImplementation.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `BswDebugInfo` (class) | `Identifiable` | `BswDebugInfo` | `ARObject,Identifiable,MultilanguageReferrable,Referrable` | class | `legacy (R4.1.3 Table 7.2, p.129); removed in R23-11, kept because the R23-11 XSD still declares it` — group `BSW-DEBUG-INFO` (`AUTOSAR_00052.xsd` L9816) and complexType `BSW-DEBUG-INFO` (L9884) both carry `atp.Status="removed"`; no R23-11 table, but R4.1.3 documents the class, so a schema-valid document carrying it must round-trip |
+| `localDebugDatas` | `List[ImplementationDataTypeElement]` | `localDebugData` | `ImplementationDataTypeElement` | aggr `*` | ok (plural per Rule 0001.4; PDF space-wrap `localDebug Data` normalized per XSD `mmt.qualifiedName="BswDebugInfo.localDebugData"`; created via `createLocalDebugData(short_name)` per Rule 0001.6) |
+| `parameterAccessedForDebugRefs` | `List[RefType]` | `parameterAccessedForDebug` | `ParameterDataPrototype` | ref `*` | ok (Rule 0001.5 Refs-suffix; PDF space-wrap normalized; wire `DEST="PARAMETER-DATA-PROTOTYPE"` per `PARAMETER-DATA-PROTOTYPE--SUBTYPES-ENUM`) |
+| `variableAccessedForDebugRefs` | `List[RefType]` | `variableAccessedForDebug` | `VariableDataPrototype` | ref `*` | ok (Rule 0001.5 Refs-suffix; PDF space-wrap normalized; wire `DEST="VARIABLE-DATA-PROTOTYPE"` per `VARIABLE-DATA-PROTOTYPE--SUBTYPES-ENUM`) |
+| — *(not modeled)* | — | `variationPoint` | — | — | `present in XSD, absent from PDF table rendering; kept out per Rule 0015 (PDF table wins)` — the `VARIATION-POINT` element (R4.1.3 XSD L4478 / R23-11 XSD L9873, sequenceOffset 10000) documents the `atpVariation` of the BswImplementation.debugInfo association ("Applicable for: BswImplementation.debugInfo"), not an own class attribute; `vh.variationPointApplicable="false"` on localDebugData; the audit traces the tag through the `readIdentifiable`/`writeIdentifiable` base VP slot |
+
+**Note:** Synced 2026-12-15 from R4.1.3 Table 7.2 (page 129 confirmed with `pdf_page.py`), normalizing the PDF-extraction space-wrapped identifiers (`localDebug Data`, `parameter AccessedF orDebug`, `variableAc cessedFor Debug`, `DataTypeEleme nt`). Most-derived base `Identifiable`; class docstring and every member Note copied verbatim. Reader/writer reach `readIdentifiable`/`writeIdentifiable` exactly once each and read/write the three XSD group elements in XSD group order (LOCAL-DEBUG-DATAS wrapper → create factory + `readImplementationDataTypeElement`/`writeImplementationDataTypeElement`; both REF wrappers via nested-path ref lists). Attached through the BswImplementation `DEBUG-INFOS` wrapper — the R4.1.3 Table 7.1 `debugInfo` attribute (0..1 aggr) dropped from the R23-11 table but retained by the R23-11 XSD (Rule 0019 legacy combine; `createDebugInfo`/`getDebugInfo` added to BswImplementation with the R4.1.3 release column, dual `# Spec:` line). No integration fixture carries `BSW-DEBUG-INFO` (round-trip covered by the parser/writer test files). Stamp withheld — written only after 9b confirmation.

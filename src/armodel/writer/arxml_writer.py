@@ -92,7 +92,7 @@ from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import (
     RoleBasedBswModuleEntryAssignment,
 )
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticMapping.ServiceMapping import BswServiceDependencyIdent
-from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswImplementation import BswImplementation
+from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswImplementation import BswDebugInfo, BswImplementation
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import BswEntryRelationship, BswEntryRelationshipSet, BswModuleClientServerEntry, BswModuleDependency, BswModuleEntry
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswOverview import BswModuleDescription
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswOverview.InstanceRefs import ModeInBswModuleDescriptionInstanceRef
@@ -9782,12 +9782,36 @@ class ARXMLWriter(AbstractARXMLWriter):
                 for ref in refs:
                     self.setChildElementOptionalRefType(child_element, "RECOMMENDED-CONFIGURATION-REF", ref)
 
+    def writeBswDebugInfo(self, element: ET.Element, debug_info: BswDebugInfo):
+        self.logger.debug("Write BswDebugInfo %s" % debug_info.getShortName())
+        child_element = ET.SubElement(element, "BSW-DEBUG-INFO")
+        self.writeIdentifiable(child_element, debug_info)
+        local_debug_datas = debug_info.getLocalDebugDatas()
+        if len(local_debug_datas) > 0:
+            local_debug_datas_tag = ET.SubElement(child_element, "LOCAL-DEBUG-DATAS")
+            for local_debug_data in local_debug_datas:
+                self.writeImplementationDataTypeElement(local_debug_datas_tag, local_debug_data)
+        parameter_refs = debug_info.getParameterAccessedForDebugRefs()
+        if len(parameter_refs) > 0:
+            parameter_refs_tag = ET.SubElement(child_element, "PARAMETER-ACCESSED-FOR-DEBUG-REFS")
+            for parameter_ref in parameter_refs:
+                self.setChildElementOptionalRefType(parameter_refs_tag, "PARAMETER-ACCESSED-FOR-DEBUG-REF", parameter_ref)
+        variable_refs = debug_info.getVariableAccessedForDebugRefs()
+        if len(variable_refs) > 0:
+            variable_refs_tag = ET.SubElement(child_element, "VARIABLE-ACCESSED-FOR-DEBUG-REFS")
+            for variable_ref in variable_refs:
+                self.setChildElementOptionalRefType(variable_refs_tag, "VARIABLE-ACCESSED-FOR-DEBUG-REF", variable_ref)
+
     def writeBswImplementation(self, element: ET.Element, impl: BswImplementation):
         self.logger.debug("writeBswModuleDescription %s" % impl.getShortName())
         child_element = ET.SubElement(element, "BSW-IMPLEMENTATION")
         self.writeImplementation(child_element, impl)
         self.setChildElementOptionalLiteral(child_element, "AR-RELEASE-VERSION", impl.getArReleaseVersion())
         self.setChildElementOptionalRefType(child_element, "BEHAVIOR-REF", impl.getBehaviorRef())
+        debug_info_value = impl.getDebugInfo()
+        if debug_info_value is not None:
+            debug_infos_tag = ET.SubElement(child_element, "DEBUG-INFOS")
+            self.writeBswDebugInfo(debug_infos_tag, debug_info_value)
         self.writeBswImplementationPreconfiguredConfigurationRefs(child_element, impl)
         self.writeBswImplementationRecommendedConfigurationRefs(child_element, impl)
         self.setChildElementOptionalLiteral(child_element, "VENDOR-API-INFIX", impl.getVendorApiInfix())

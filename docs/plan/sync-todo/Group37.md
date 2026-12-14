@@ -44,15 +44,16 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
 - [ ] `BswDebugInfo` — Identifiable — legacy: R23-11 XSD `BSW-DEBUG-INFO` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_BSWModuleDescriptionTemplate.pdf` (Table 7.2)
   - module: M2/AUTOSARTemplates/BswModuleTemplate/BswImplementation.py
   - spec package: `AUTOSAR Templates::BswModuleTemplate::BswImplementation::BswDebugInfo`
-  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_BSWModuleDescriptionTemplate.pdf Table 7.2 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
+  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_BSWModuleDescriptionTemplate.pdf Table 7.2 (no R23-11 table) + the R23-11 XSD documentation
+  - [x] Step 2 — Write model class unit test (Red)
   - [ ] Step 3 — Implement model class (Green)
   - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15 (audit PASS × BswDebugInfo+BswImplementation — BLOCK/ROWS/LOCATION/BASE/WRITE-ORDER/XSD-MEMBERS/XSD-REMOVED/SPECLINE-dual/STAMP clean; INFO hand-offs: NAME on BswDebugInfo answered by 9b eye check, XSD-MEMBERS covers VARIATION-POINT through the readIdentifiable/writeIdentifiable base VP slot; class model tests 20 passed + parser/writer folders 11,155 passed + Rule 0022 gate 3 passed + coverage snippet PASS; npm run lint incl. ty clean; black-check clean; integration round-trip 50 passed); 9b deferred to batch confirmation (user instruction); sync commit pending
+  - Step 1 note: Table 7.2, p.129 (`pdf_page.py`); space-wrapped identifiers normalized (`localDebug Data`→`localDebugData`, `parameter AccessedF orDebug`→`parameterAccessedForDebug`, `variableAc cessedFor Debug`→`variableAccessedForDebug`, `DataTypeEleme nt`→`ImplementationDataTypeElement`). Base chain ends at Identifiable. R23-11 XSD group elements: LOCAL-DEBUG-DATAS (wrapper → IMPLEMENTATION-DATA-TYPE-ELEMENT `*`), PARAMETER-ACCESSED-FOR-DEBUG-REFS (wrapper, DEST=PARAMETER-DATA-PROTOTYPE--SUBTYPES-ENUM), VARIABLE-ACCESSED-FOR-DEBUG-REFS (wrapper, DEST=VARIABLE-DATA-PROTOTYPE--SUBTYPES-ENUM), VARIATION-POINT (sequenceOffset 10000). VARIATION-POINT kept out: R4.1.3 Table 7.2 has no such attribute row (Rule 0015 — PDF wins); the atpVariation belongs to the BswImplementation.debugInfo association (XSD "Applicable for: BswImplementation.debugInfo"; `vh.variationPointApplicable="false"` on localDebugData) — accepted deviation, tracker row. Parent attachment: R4.1.3 Table 7.1, p.125 (`BswImplementation.debugInfo`, BswDebugInfo, 0..1, aggr, atpVariation) dropped from the R23-11 table while the R23-11 XSD BSW-IMPLEMENTATION group still declares DEBUG-INFOS → Rule 0019 legacy combine member on the stamped BswImplementation (dual `# Spec:` line; note: the generated backlog hint names the member `debugInfos`, the spec table says `debugInfo` 0..1 — spec table wins). Member types exist: ImplementationDataTypeElement (CommonStructure/ImplementationDataTypes.py, reaches Referrable → create factory), refs via RefType DEST. Accessor shapes per Rule 0001.6: `createLocalDebugData(short_name)`+`getLocalDebugDatas`, add/get ref pairs, `createDebugInfo(short_name)`+`getDebugInfo`.
 
 - [ ] `CanNmRangeConfig` — ARObject — legacy: R23-11 XSD `CAN-NM-RANGE-CONFIG` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.199)
   - module: M2/AUTOSARTemplates/SystemTemplate/NetworkManagement.py

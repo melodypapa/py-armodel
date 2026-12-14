@@ -97,7 +97,7 @@ from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import (
     RoleBasedBswModuleEntryAssignment,
 )
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticMapping.ServiceMapping import BswServiceDependencyIdent
-from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswImplementation import BswImplementation
+from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswImplementation import BswDebugInfo, BswImplementation
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticAudienceEnum
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import (
     BswCallType,
@@ -6754,11 +6754,26 @@ class ARXMLParser(AbstractARXMLParser):
             for ref in self.getChildElementRefTypeList(child_element, "RECOMMENDED-CONFIGURATION-REF"):
                 impl.addRecommendedConfigurationRef(ref)
 
+    def readBswDebugInfo(self, element: ET.Element, debug_info: BswDebugInfo):
+        self.logger.debug("Read BswDebugInfo <%s>" % debug_info.getShortName())
+        self.readIdentifiable(element, debug_info)
+        for child_element in self.findall(element, "LOCAL-DEBUG-DATAS/IMPLEMENTATION-DATA-TYPE-ELEMENT"):
+            local_debug_data = debug_info.createLocalDebugData(self.getShortName(child_element))
+            self.readImplementationDataTypeElement(child_element, local_debug_data)
+        for ref in self.getChildElementRefTypeList(element, "PARAMETER-ACCESSED-FOR-DEBUG-REFS/PARAMETER-ACCESSED-FOR-DEBUG-REF"):
+            debug_info.addParameterAccessedForDebugRef(ref)
+        for ref in self.getChildElementRefTypeList(element, "VARIABLE-ACCESSED-FOR-DEBUG-REFS/VARIABLE-ACCESSED-FOR-DEBUG-REF"):
+            debug_info.addVariableAccessedForDebugRef(ref)
+
     def readBswImplementation(self, element: ET.Element, impl: BswImplementation):
         self.logger.debug("Read BswImplementation <%s>" % impl.getShortName())
         self.readImplementation(element, impl)
         impl.setArReleaseVersion(cast(Optional[RevisionLabelString], self.getChildElementOptionalLiteral(element, "AR-RELEASE-VERSION")))
         impl.setBehaviorRef(self.getChildElementOptionalRefType(element, "BEHAVIOR-REF"))
+        debug_info_element = self.find(element, "DEBUG-INFOS/BSW-DEBUG-INFO")
+        if debug_info_element is not None:
+            debug_info = impl.createDebugInfo(self.getShortName(debug_info_element))
+            self.readBswDebugInfo(debug_info_element, debug_info)
         impl.setVendorApiInfix(cast(Optional[Identifier], self.getChildElementOptionalLiteral(element, "VENDOR-API-INFIX")))
         self.readBswImplementationPreconfiguredConfigurationRefs(element, impl)
         self.readBswImplementationRecommendedConfigurationRefs(element, impl)
