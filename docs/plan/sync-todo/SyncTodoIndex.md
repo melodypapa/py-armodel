@@ -91,11 +91,11 @@ Status: **71/76** completed
 
 ## Group2
 
-Status: **42/44** completed
+Status: **43/44** completed
 
 | Class Name                                              | Status       | Commit ID  |
 | ------------------------------------------------------- | ------------ | ---------- |
-| `PortInterfaceMappingSet`                               | [ ] Pending* | 5aa1b7460c |
+| `PortInterfaceMappingSet`                               | [x] Done     | 5aa1b7460c |
 | `MetaDataItem`                                          | [x] Done     | e69a025254 |
 | `MetaDataItemSet`                                       | [x] Done     | e69a025254 |
 | `ApplicationCompositeElementInPortInterfaceInstanceRef` | [x] Done     | 399b647757 |
