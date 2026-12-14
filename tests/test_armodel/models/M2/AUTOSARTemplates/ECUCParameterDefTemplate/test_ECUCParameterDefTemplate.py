@@ -630,7 +630,7 @@ class TestConfigurationVariant:
 class TestEcucConfigurationVariantEnum:
     """
     Test class for EcucConfigurationVariantEnum functionality.
-    Verifies the four spec literals of Table 2.13 and the registered enum values.
+    Verifies the five spec literals of Table 2.13 and the registered enum values.
     """
 
     def test_initialization(self):
@@ -747,6 +747,12 @@ class TestEcucMultiplicityConfigurationClass:
     This class contains test methods for validating the behavior of
     the EcucMultiplicityConfigurationClass class, including its initialization.
     """
+
+    def test_derives_ecuc_abstract_configuration_class(self):
+        """
+        Test that EcucMultiplicityConfigurationClass derives EcucAbstractConfigurationClass per the Table 2.11 Base row.
+        """
+        assert EcucMultiplicityConfigurationClass.__mro__[1] is EcucAbstractConfigurationClass
 
     def test_initialization(self):
         """
@@ -1157,6 +1163,23 @@ class TestEcucParameterDef:
     This class contains test methods for validating the behavior of
     the EcucParameterDef class, including its initialization and methods.
     """
+
+    def test_derives_ecuc_common_attributes(self):
+        """
+        Test that EcucParameterDef derives EcucCommonAttributes per the Table 2.14 Base row.
+        """
+        assert EcucParameterDef.__mro__[1] is EcucCommonAttributes
+
+    def test_accessor_return_annotations(self):
+        """
+        Test that the EcucParameterDef setters declare their return type.
+        """
+        for accessor in (
+            EcucParameterDef.setDerivation,
+            EcucParameterDef.setSymbolicNameValue,
+            EcucParameterDef.setWithAuto,
+        ):
+            assert get_type_hints(accessor)["return"] is EcucParameterDef
 
     def test_abstract_class_cannot_be_instantiated(self):
         """
@@ -1686,6 +1709,24 @@ class TestEcucAbstractStringParamDef:
         with pytest.raises(TypeError, match="Cannot instantiate abstract class EcucAbstractStringParamDef"):
             EcucAbstractStringParamDef(parent, "TestAbstractStringParamDef")
 
+    def test_derives_ecuc_parameter_def(self):
+        """
+        Test that EcucAbstractStringParamDef derives EcucParameterDef per the Table 2.18 Base row.
+        """
+        assert EcucAbstractStringParamDef.__mro__[1] is EcucParameterDef
+
+    def test_accessor_return_annotations(self):
+        """
+        Test that the EcucAbstractStringParamDef setters declare their return type.
+        """
+        for accessor in (
+            EcucAbstractStringParamDef.setDefaultValue,
+            EcucAbstractStringParamDef.setMaxLength,
+            EcucAbstractStringParamDef.setMinLength,
+            EcucAbstractStringParamDef.setRegularExpression,
+        ):
+            assert get_type_hints(accessor)["return"] is EcucAbstractStringParamDef
+
 
 class TestEcucStringParamDef:
     """
@@ -1882,6 +1923,12 @@ class TestEcucIntegerParamDef:
     This class contains test methods for validating the behavior of
     the EcucIntegerParamDef class, including its initialization and methods.
     """
+
+    def test_derives_ecuc_parameter_def(self):
+        """
+        Test that EcucIntegerParamDef derives EcucParameterDef per the Table 2.16 Base row.
+        """
+        assert EcucIntegerParamDef.__mro__[1] is EcucParameterDef
 
     def test_initialization(self):
         """

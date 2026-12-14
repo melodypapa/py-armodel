@@ -1036,11 +1036,24 @@ value being the **exact XSD enumeration-facet spelling** (see Rule 0011).
 - Class docstring: the spec `Note` **verbatim from the markdown** (do not paraphrase).
   Each member has an inline comment citing the literal's description + Tags
   (`atp.EnumerationLiteralIndex=N`).
+- Each literal also gets its own adjacent release-provenance comment; a class-level
+  `# Spec:` citation is not a substitute. List every release where that literal is an
+  active `Literal` in the selected PDF/markdown `Enumeration` tables. For a value kept
+  only for XSD compatibility, identify the XSD releases and `atp.Status="removed"`;
+  keep this provenance line separate from the verbatim description + Tags line.
+- In a combined-release sync, `__init__` passes the union of literals active in the
+  selected PDF/markdown tables, in XSD facet order. A token declared only by XSD and
+  marked `atp.Status="removed"`, with no active row in any selected table, is not an
+  active enum value and must stay out of `__init__`/`getEnumValues()`. If lossless
+  compatibility is required, accept it through a separate compatibility path (such as
+  `validateEnumValue`) and test both that it is excluded from the active list and that
+  parse/write preserves the wire token.
 - **Tests use enum constants, not strings:** read and set via members
   (`MyEnum().setValue(MyEnum.MEMBER_NAME)`, assert `getValue() == MyEnum.MEMBER_NAME`).
   Plain strings are reserved for (a) XML wire-format fixtures in parser/writer tests,
   (b) constant↔literal pin-tests (`assert MyEnum.MEMBER == "<facet>"`), and (c)
-  intentionally invalid values in leniency tests.
+  intentionally invalid values in leniency tests. Tests also pin each literal's release
+  comment and, when applicable, active-list exclusion plus legacy round-trip acceptance.
 - A synced enum defines `__init__(self)` passing the tuple to `AREnum` in XSD facet
   order, so `MyEnum()` is instantiable.
 
