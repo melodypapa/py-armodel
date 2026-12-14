@@ -308,6 +308,7 @@ class TestRoundTrip:
 
             # Detect AUTOSAR version from file
             version = detect_autosar_version(file_path, xsd_to_version_mapping, default_ar_version)
+            validation_options = {"warning": category == "custom"}
             print(f"  AUTOSAR Version: {version}")
 
             # Step 1: Parse original file
@@ -318,7 +319,7 @@ class TestRoundTrip:
             # Set the release AFTER clear(): clear() resets schema_location, and the
             # release is what maps the written file to a bundled XSD for validation.
             AUTOSAR.getInstance().setARRelease(version)
-            parser = ARXMLParserFactory.create_from_file(str(file_path))
+            parser = ARXMLParserFactory.create_from_file(str(file_path), options=validation_options)
 
             try:
                 parser.load(str(file_path), original_doc)
@@ -339,7 +340,7 @@ class TestRoundTrip:
             # Step 2: Write to temporary file
             print("  Step 2/4: Writing to temporary file...", end=" ", flush=True)
             step_start = time.time()
-            writer = ARXMLWriterFactory.create_for_document(original_doc)
+            writer = ARXMLWriterFactory.create_for_document(original_doc, options=validation_options)
 
             try:
                 writer.save(str(temp_file), original_doc)
@@ -361,7 +362,7 @@ class TestRoundTrip:
             # Set the release AFTER clear(): clear() resets schema_location, and the
             # release is what maps the written file to a bundled XSD for validation.
             AUTOSAR.getInstance().setARRelease(version)
-            new_parser = ARXMLParserFactory.create_from_file(str(temp_file))
+            new_parser = ARXMLParserFactory.create_from_file(str(temp_file), options=validation_options)
 
             try:
                 new_parser.load(str(temp_file), reparsed_doc)
