@@ -5,7 +5,7 @@ author: melodypapa
 repository: https://github.com/melodypapa/py-armodel
 license: MIT
 metadata:
-  version: "1.12.0"
+  version: "1.13.0"
   keywords:
     - AUTOSAR
     - model-class
@@ -303,9 +303,12 @@ Rules that apply outside a single step:
     `DOCTAIL` check fails a dropped one).
   - For `AREnum`, keep each literal's description + Tags verbatim and add an adjacent
     release-provenance comment for that literal (*Rule 0011*). Distinguish active PDF
-    releases from XSD-only `atp.Status="removed"` releases; do not infer per-literal
-    provenance from the class-level `# Spec:` line or include XSD-only removed tokens in
-    the active `__init__` list.
+    releases, `atp.Status="obsolete"` literals (active-table rows that stay in the
+    tuple — only `removed` leaves it), and XSD-only `atp.Status="removed"` releases;
+    every token any release XSD declares must pass `validateEnumValue` (the release
+    XSD is the validity authority of an arxml file). Do not infer per-literal
+    provenance from the class-level `# Spec:` line or include XSD-only removed tokens
+    in the active `__init__` list.
   - `__init__` members are declared as **PEP 526 annotated assignments** directly under
     their note comment — `self.foo: Optional[T] = None` / `self.foo: List[T] = []` —
     **never** with a trailing `# type:` comment (*Rule 0003*; audit `TYPE-COMMENT`).
@@ -366,8 +369,9 @@ Rules that apply outside a single step:
   class and round-tripped there (*Rules 0010–0011*). Literal values are the XSD wire
   tokens and `AREnum.setValue` validates them; consuming readers/writers use
   `getChildElementOptionalEnumValue`/`setChildElementOptionalEnumValue` — there are no
-  token maps (*Rule 0031*). Release provenance is per literal; XSD-only removed tokens
-  stay outside the active enum tuple (*Rule 0011*).
+  token maps (*Rule 0031*). Release provenance is per literal; `obsolete` literals
+  keep their active-table tuple slot — only `removed` leaves it; XSD-only removed
+  tokens stay outside the active enum tuple (*Rule 0011*).
 - **No own spec table (XSD-only class, e.g. a concrete `<name>InstanceRef`)** — Step 1
   derives attributes from the XSD group, not a PDF table; the checklist stays all `[ ]`
   with no `# Spec verified: <RELEASE>` marker (*Rule 0002*). When fully synced from
@@ -440,6 +444,8 @@ mutator/getter row convention. Full detail: *Rule 0002*.
 | "All the fields are typed and documented, spacing is cosmetic" | `audit_class.py SPACING` fails glued-together `__init__` blocks; the blank line after `super().__init__()` is still a 9b item (*Rule 0008*). |
 | "The deviation is minor — stamp now, clear it later" | The marker is withheld while any to-fix deviation or placeholder remains; fix it and remove the row (*Rule 0014*, *Rule 0012.1*). |
 | "The markdown table looks alphabetical, so `sequenceOffset` must be the real order — I'll reorder the class members to match" | Class member order follows the markdown/PDF displayed order exactly as rendered, alphabetical-looking or not; `sequenceOffset` only governs reader/writer XML order, never Python member order (*Rule 0001.11*). |
+| "The provenance line lists the anchor releases — every intermediate is the same anyway" | Cite every release where the claim holds; a contiguous run of identical declarations may be written `FIRST-LAST` only after checking each release in the run — a line citing fewer releases than were verified is drift (*Rule 0011*). |
+| "No table under the class name in an old corpus — that release contributes nothing" | Pre-split captions carry short names (`ConfigurationVariant`) and bodies render above captions; confirm per-literal rows in the table body before claiming absence (*Rule 0011*). |
 | "The closure looks right, I'll skip the confirm gate" | Over/under-collection wastes every later step; present the set and let the user confirm (*Rule 0016.2*). |
 | "Tests pass and the round-trip is clean — I can stamp and move on" | Those don't certify a class (Rule 0012.1); run Step 9b on the audit-less rows before stamping (*Rule 0006.1*). |
 | "The row says steps 1-8 are done, so the batch 9b is just paperwork" | The row is a claim about a past session, not evidence about the file. 13 of Group16's 14 "done" rows had drifted. Re-run the class-scoped battery over every row first (*Rule 0026*). |
