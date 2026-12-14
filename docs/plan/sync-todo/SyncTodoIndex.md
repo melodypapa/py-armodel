@@ -8,7 +8,7 @@ Class-availability lifecycle: `Created` = the class exists in src as an empty st
 
 ## Group1
 
-Status: **69/76** completed
+Status: **70/76** completed
 
 | Class Name                              | Status       | Commit ID  |
 | --------------------------------------- | ------------ | ---------- |
@@ -18,7 +18,7 @@ Status: **69/76** completed
 | `MultilanguageReferrable`               | [x] Done     | 7c7157a02b |
 | `HwPin`                                 | [x] Done     | ff5b0e0865 |
 | `HwPinGroup`                            | [x] Done     | 13ea807cbe |
-| `HwType`                                | [ ] Pending* | 29f338b3c0 |
+| `HwType`                                | [x] Done     | 80b2b9dd8a |
 | `HwElement`                             | [ ] Pending* | 8c7f05d40a |
 | `FirewallRule`                          | [x] Done*    | 00d011d4ad |
 | `PortInterfaceBlueprintMapping`         | [x] Done     | aec046b9cc |

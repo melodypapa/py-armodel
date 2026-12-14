@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 907 | 45.9% |
+| [x] Done | 908 | 46.0% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 938 | 47.5% |
+| [ ] Deferred | 937 | 47.4% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 57 | 2.9% |
@@ -1071,7 +1071,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `HwPinGroupConnector`                                   | [ ] Deferred| acdd47866a                               | Group27          |
 | `HwPinGroupContent`                                     | [ ] Deferred| cb322b20cb                               | Group27          |
 | `HwPortMapping`                                         | [x] Done    | 7d94510497                               | Group7           |
-| `HwType`                                                | [ ] Deferred| 29f338b3c0                               | Group1           |
+| `HwType`                                                | [x] Done    | 80b2b9dd8a                               | Group1           |
 | `IEEE1722TpAafAes3DataTypeEnum`                         | [ ] Deferred| N/A                                      | Group33          |
 | `IEEE1722TpAafConnection`                               | [ ] Deferred| N/A                                      | Group33          |
 | `IEEE1722TpAafFormatEnum`                               | [ ] Deferred| N/A                                      | Group33          |
