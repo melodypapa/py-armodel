@@ -1037,10 +1037,33 @@ value being the **exact XSD enumeration-facet spelling** (see Rule 0011).
   Each member has an inline comment citing the literal's description + Tags
   (`atp.EnumerationLiteralIndex=N`).
 - Each literal also gets its own adjacent release-provenance comment; a class-level
-  `# Spec:` citation is not a substitute. List every release where that literal is an
-  active `Literal` in the selected PDF/markdown `Enumeration` tables. For a value kept
-  only for XSD compatibility, identify the XSD releases and `atp.Status="removed"`;
-  keep this provenance line separate from the verbatim description + Tags line.
+  `# Spec:` citation is not a substitute. Build the provenance by scanning **every
+  release corpus on disk**, newest-first per `src/armodel/release.py`: the markdown
+  corpora for active-table provenance and the bundled schemas
+  (`src/armodel/validation/schemas/<release>/`) for XSD-status provenance. Cite every
+  release where the claim holds — no "superseded, so don't cite" filter and no anchor
+  abbreviation; a contiguous run of releases carrying the identical declaration may be
+  written `FIRST-LAST` after checking each release in the run — and the selected
+  release's XSD is always among them. Confirm each literal's table presence by
+  locating its row in the table body: captions can carry a pre-split short name
+  (R3.2.3 lists `EcucConfigurationVariantEnum` as `ConfigurationVariant`) and the
+  body can render above its caption, so never infer absence from a caption-name
+  mismatch or from prose hits alone. Keep this provenance line separate from the
+  verbatim description + Tags line.
+- Active-tuple membership follows the table rows: a literal whose row carries
+  `atp.Status="obsolete"` — or any status other than `removed` — **keeps its
+  active-table membership** in `__init__`/`getEnumValues()` and names the status in
+  its provenance line (`(active PDF literal; atp.Status=obsolete in <RELEASE>)`).
+  Only `atp.Status="removed"` moves a token to the compatibility path below.
+- **The release XSD is the validity authority of an arxml file**: every enumeration
+  token declared by ANY supported release's XSD must pass `validateEnumValue` — via
+  the active tuple or the compatibility tuple — so parsing a schema-valid document
+  never raises (Rule 0031's gate test pins the facets). A compatibility token's
+  description + Tags come from the declaring XSD's own `xsd:documentation`/appinfo
+  (newest release declaring it); it has no table row to read them from. When a
+  document carries a token the model rejects, treat it as a sync gap: traverse every
+  release corpus's XSD facets for that enum to rebuild the whole value list, then
+  place the token per these bullets.
 - In a combined-release sync, `__init__` passes the union of literals active in the
   selected PDF/markdown tables, in XSD facet order. A token declared only by XSD and
   marked `atp.Status="removed"`, with no active row in any selected table, is not an
