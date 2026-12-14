@@ -20326,10 +20326,15 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeHwPinGroup(self, element: ET.Element, pin_group: HwPinGroup):
         if pin_group is not None:
             child_element = ET.SubElement(element, "HW-PIN-GROUP")
-            self.writeHwDescriptionEntity(child_element, pin_group)
+            # VARIATION-POINT is held back here and emitted last: XSD group HW-PIN-GROUP
+            # (AUTOSAR_00052.xsd L66145) declares HW-PIN-GROUP-CONTENT first and
+            # VARIATION-POINT at sequenceOffset=10000. Emitting it inside the
+            # Identifiable level makes the following content element fail schema validation.
+            self.writeHwDescriptionEntity(child_element, pin_group, write_variation_point=False)
             content = pin_group.getHwPinGroupContent()
             if content is not None:
                 self.writeHwPinGroupContent(child_element, content)
+            self.writeVariationPoint(child_element, pin_group.getVariationPoint())
 
     def writeHwPinGroupContent(self, parent: ET.Element, content: HwPinGroupContent):
         content_element = ET.SubElement(parent, "HW-PIN-GROUP-CONTENT")

@@ -221,13 +221,14 @@ class HwPinGroupContent(ARObject):
         return self.hwPinGroup
 
 
-class HwPinGroup(Identifiable, HwDescriptionEntity, VariationPointCapable):
+class HwPinGroup(HwDescriptionEntity, Identifiable, VariationPointCapable):
     """
     This meta-class represents the ability to describe groups of pins which are used to connect hardware elements. This group acts as a bundle of pins. Thereby they allow to describe high level connections. Pin groups can even be nested.
     """
 
     # HwPinGroup method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.5, p.19
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getHwPinGroupContent    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -432,21 +433,22 @@ class HwElementConnector(Describable):
         return self.hwPinGroupConnections
 
 
-class HwElement(ARElement, HwDescriptionEntity):
+class HwElement(HwDescriptionEntity, ARElement):
     """
     This represents the ability to describe Hardware Elements on an instance level. The particular types of hardware are distinguished by the category. This category determines the applicable attributes. The possible categories and attributes are defined in HwCategory.
     """
 
     # HwElement method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.4, p.18
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addHwElementConnection  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getHwElementConnections [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] createHwPinGroup        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] addHwElementConnection  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getHwPinGroups          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addNestedElementRef     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createHwPinGroup        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getNestedElementRefs    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] addNestedElementRef     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 
     def __init__(self, parent, short_name: str):
         super().__init__(parent, short_name)
@@ -493,7 +495,9 @@ class HwElement(ARElement, HwDescriptionEntity):
 
     def createHwPinGroup(self, short_name: str) -> HwPinGroup:
         """
-        Creates and adds a new hardware pin group to this element.
+        This aggregation is used to describe the connection facilities of a hardware element. Note that hardware element has no pins but only pingroups.
+
+        If a HwPinGroup with the given short name already exists, it is returned instead of creating a duplicate.
 
         Args:
             short_name: The short name for the new hardware pin group

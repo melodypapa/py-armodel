@@ -3,8 +3,12 @@ Test cases for the HwElement module.
 These tests ensure coverage for the HwElement class.
 """
 
-from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwElement, HwElementConnector, HwPinGroup
+from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwDescriptionEntity, HwElement, HwElementConnector, HwPinGroup
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement, PackageableElement
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ElementCollection import CollectableElement
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
 
 
 def test_initialization():
@@ -12,6 +16,22 @@ def test_initialization():
     assert hw_element.getHwElementConnections() == []
     assert hw_element.getHwPinGroups() == []
     assert hw_element.getNestedElementRefs() == []
+
+
+def test_hw_element_heritage_diamond_matches_spec_base():
+    """Table 2.4 Base is a diamond: HwDescriptionEntity (schema parent group) + ARElement."""
+    assert HwElement.__bases__ == (HwDescriptionEntity, ARElement)
+    mro = HwElement.__mro__
+    assert mro[:6] == (HwElement, HwDescriptionEntity, ARElement, PackageableElement, CollectableElement, Identifiable)
+    assert len(mro) == len(set(mro))
+
+    element = HwElement(None, "TestHwElement")
+    assert isinstance(element, HwDescriptionEntity)
+    assert isinstance(element, ARElement)
+    assert isinstance(element, Identifiable)
+    assert isinstance(element, VariationPointCapable)
+    element.addHwCategoryRef(RefType())
+    assert len(element.getHwCategoryRefs()) == 1
 
 
 def test_get_set_hw_element_connections():
