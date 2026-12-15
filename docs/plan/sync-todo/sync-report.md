@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 910 | 46.1% |
+| [x] Done | 911 | 46.1% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 937 | 47.4% |
+| [ ] Deferred | 936 | 47.4% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 55 | 2.8% |
@@ -261,7 +261,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `CanNmClusterCoupling`                                  | [x] Done    | 8561fbb806                               | Group18          |
 | `CanNmEcu`                                              | [ ] Deferred| N/A                                      | Group33          |
 | `CanNmNode`                                             | [ ] Implemented| 3d406b5e98                               | Group18          |
-| `CanNmRangeConfig`                                      | [ ] Deferred| N/A                                      | Group37          |
+| `CanNmRangeConfig`                                      | [x] Done    | 4c00292328                               | Group37          |
 | `CanPhysicalChannel`                                    | [ ] Deferred| 10e6b6aab3                               | Group29          |
 | `CanTpAddress`                                          | [ ] Deferred| N/A                                      | Group33          |
 | `CanTpAddressingFormatType`                             | [ ] Deferred| N/A                                      | Group33          |
