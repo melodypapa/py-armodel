@@ -8,7 +8,7 @@ Class-availability lifecycle: `Created` = the class exists in src as an empty st
 
 ## Group1
 
-Status: **73/76** completed
+Status: **74/76** completed
 
 | Class Name                              | Status       | Commit ID  |
 | --------------------------------------- | ------------ | ---------- |
@@ -78,7 +78,7 @@ Status: **73/76** completed
 | `Code`                                  | [x] Done     | 9f470606b5 |
 | `DependencyOnArtifact`                  | [x] Done     | 25211e56ca |
 | `ResourceConsumption`                   | [x] Done     | 0404020952 |
-| `SwcBswMapping`                         | [ ] Pending* | 58b2c68a57 |
+| `SwcBswMapping`                         | [x] Done     | 5fe481fd31 |
 | `BuildActionInvocator`                  | [x] Done     | 7008d5e857 |
 | `BuildActionEntity`                     | [x] Done     | d7717e736a |
 | `BuildEngineeringObject`                | [x] Done     | 96d176ed20 |
@@ -2179,64 +2179,64 @@ Status: **0/81** completed
 
 Status: **13/59** completed
 
-| Class Name                                             | Status      | Commit ID  |
-| ------------------------------------------------------ | ----------- | ---------- |
-| `ApplicationDataPrototypeInSystemInstanceRef`          | [x] Done    | 9743bd6287 |
-| `ApplicationErrorMapping`                              | [x] Done    | 9fb6d8b27d |
-| `BswDebugInfo`                                         | [x] Done    | 0949c1468b |
-| `CanNmRangeConfig`                                     | [x] Done    | 4c00292328 |
-| `CanTpChannelModeType`                                 | [x] Done    | e756200e96 |
-| `ClientIdMapping`                                      | [x] Done    | d26d125221 |
-| `ClientServerArrayElementMapping`                      | [x] Done    | 68ae87bd2c |
-| `ClientServerArrayTypeMapping`                         | [x] Done    | 68ae87bd2c |
-| `ClientServerCompositeTypeMapping`                     | [x] Done    | 68ae87bd2c |
-| `ClientServerPrimitiveTypeMapping`                     | [x] Done    | 2975458ebb |
-| `ClientServerRecordElementMapping`                     | [x] Done    | 68ae87bd2c |
-| `ClientServerRecordTypeMapping`                        | [x] Done    | 68ae87bd2c |
-| `ClientServerToSignalGroupMapping`                     | [ ] Pending | N/A        |
-| `ComFindServiceGrant`                                  | [ ] Pending | N/A        |
-| `ComFindServiceGrantDesign`                            | [ ] Pending | N/A        |
-| `DataPrototypeInSystemRef`                             | [ ] Pending | N/A        |
-| `DataPrototypeWithApplicationDataTypeInSystemRef`      | [ ] Pending | N/A        |
-| `DiagnosticAccessPermissionValidityEnum`               | [ ] Pending | N/A        |
-| `DiagnosticClearEventBehaviorEnum`                     | [ ] Pending | N/A        |
-| `DiagnosticDataCaptureEnum`                            | [ ] Pending | N/A        |
-| `DiagnosticDataChangeTrigger`                          | [ ] Pending | N/A        |
-| `DiagnosticDtcChangeTrigger`                           | [ ] Pending | N/A        |
-| `DiagnosticEcuProps`                                   | [ ] Pending | N/A        |
-| `DiagnosticInitialEventStatusEnum`                     | [ ] Pending | N/A        |
-| `DiagnosticMasterToSlaveEventMappingSet`               | [ ] Pending | N/A        |
-| `DiagnosticMemoryDestinationMirror`                    | [ ] Pending | N/A        |
-| `DiagnosticResponseOnEventNeeds`                       | [ ] Pending | N/A        |
-| `DiagnosticResponseOnEventTrigger`                     | [ ] Pending | N/A        |
-| `DiagnosticStoreEventSupportEnum`                      | [ ] Pending | N/A        |
-| `DiscoveryTechnology`                                  | [ ] Pending | N/A        |
-| `DiscoveryTechnologyEnum`                              | [ ] Pending | N/A        |
-| `DltMessageCollectionSet`                              | [ ] Pending | N/A        |
-| `EcuInstanceProps`                                     | [ ] Pending | N/A        |
-| `EmptySignalMapping`                                   | [ ] Pending | N/A        |
-| `EnvironmentCaptureToReportingEnum`                    | [ ] Pending | N/A        |
-| `EthernetFrame`                                        | [ ] Pending | N/A        |
-| `IkeAuthenticationMethodEnum`                          | [ ] Pending | N/A        |
-| `ImplementationDataTypeElementInSystemRef`             | [ ] Pending | N/A        |
-| `KeyUsageRestrictionEnum`                              | [ ] Pending | N/A        |
-| `LinNmCluster`                                         | [ ] Pending | N/A        |
-| `LogicAddress`                                         | [ ] Pending | N/A        |
-| `ModeDeclarationGroupPrototypeInExecutableInstanceRef` | [ ] Pending | N/A        |
-| `NameTokenValueVariationPoint`                         | [ ] Pending | N/A        |
-| `RemotingTechnology`                                   | [ ] Pending | N/A        |
-| `RemotingTechnologyEnum`                               | [ ] Pending | N/A        |
-| `ReportBehaviorEnum`                                   | [ ] Pending | N/A        |
-| `SequenceCounterMapping`                               | [ ] Pending | N/A        |
-| `SerializationTechnology`                              | [ ] Pending | N/A        |
-| `SignalBasedMethodToISignalTriggeringMapping`          | [ ] Pending | N/A        |
-| `SignalIPduCounter`                                    | [ ] Pending | N/A        |
-| `SignalIPduReplication`                                | [ ] Pending | N/A        |
-| `SoAdConnectorType`                                    | [ ] Pending | N/A        |
-| `SoAdProtocolType`                                     | [ ] Pending | N/A        |
-| `SoftwareClusterDoipDiagnosticAddress`                 | [ ] Pending | N/A        |
-| `SOMEIPTransformerSessionHandlingEnum`                 | [ ] Pending | N/A        |
-| `SwcServiceDependencyInCompositionInstanceRef`         | [ ] Pending | N/A        |
-| `SwcToEcuMappingConstraint`                            | [ ] Pending | N/A        |
-| `SwcToEcuMappingConstraintType`                        | [ ] Pending | N/A        |
-| `XcpPdu`                                               | [x] Done    | 8805e1c19a |
+| Class Name                                             | Status          | Commit ID  |
+| ------------------------------------------------------ | --------------- | ---------- |
+| `ApplicationDataPrototypeInSystemInstanceRef`          | [x] Done        | 9743bd6287 |
+| `ApplicationErrorMapping`                              | [x] Done        | 9fb6d8b27d |
+| `BswDebugInfo`                                         | [x] Done        | 0949c1468b |
+| `CanNmRangeConfig`                                     | [x] Done        | 4c00292328 |
+| `CanTpChannelModeType`                                 | [x] Done        | e756200e96 |
+| `ClientIdMapping`                                      | [x] Done        | d26d125221 |
+| `ClientServerArrayElementMapping`                      | [x] Done        | 68ae87bd2c |
+| `ClientServerArrayTypeMapping`                         | [x] Done        | 68ae87bd2c |
+| `ClientServerCompositeTypeMapping`                     | [x] Done        | 68ae87bd2c |
+| `ClientServerPrimitiveTypeMapping`                     | [x] Done        | 2975458ebb |
+| `ClientServerRecordElementMapping`                     | [x] Done        | 68ae87bd2c |
+| `ClientServerRecordTypeMapping`                        | [x] Done        | 68ae87bd2c |
+| `ClientServerToSignalGroupMapping`                     | [ ] Pending     | N/A        |
+| `ComFindServiceGrant`                                  | [ ] Pending     | N/A        |
+| `ComFindServiceGrantDesign`                            | [ ] Pending     | N/A        |
+| `DataPrototypeInSystemRef`                             | [ ] Pending     | N/A        |
+| `DataPrototypeWithApplicationDataTypeInSystemRef`      | [ ] Pending     | N/A        |
+| `DiagnosticAccessPermissionValidityEnum`               | [ ] Pending     | N/A        |
+| `DiagnosticClearEventBehaviorEnum`                     | [ ] Pending     | N/A        |
+| `DiagnosticDataCaptureEnum`                            | [ ] Pending     | N/A        |
+| `DiagnosticDataChangeTrigger`                          | [ ] Pending     | N/A        |
+| `DiagnosticDtcChangeTrigger`                           | [ ] Pending     | N/A        |
+| `DiagnosticEcuProps`                                   | [ ] Pending     | N/A        |
+| `DiagnosticInitialEventStatusEnum`                     | [ ] Pending     | N/A        |
+| `DiagnosticMasterToSlaveEventMappingSet`               | [ ] Pending     | N/A        |
+| `DiagnosticMemoryDestinationMirror`                    | [ ] Pending     | N/A        |
+| `DiagnosticResponseOnEventNeeds`                       | [ ] Pending     | N/A        |
+| `DiagnosticResponseOnEventTrigger`                     | [ ] Pending     | N/A        |
+| `DiagnosticStoreEventSupportEnum`                      | [ ] Pending     | N/A        |
+| `DiscoveryTechnology`                                  | [ ] Pending     | N/A        |
+| `DiscoveryTechnologyEnum`                              | [ ] Pending     | N/A        |
+| `DltMessageCollectionSet`                              | [ ] Pending     | N/A        |
+| `EcuInstanceProps`                                     | [ ] Pending     | N/A        |
+| `EmptySignalMapping`                                   | [ ] Implemented | N/A        |
+| `EnvironmentCaptureToReportingEnum`                    | [ ] Pending     | N/A        |
+| `EthernetFrame`                                        | [ ] Pending     | N/A        |
+| `IkeAuthenticationMethodEnum`                          | [ ] Pending     | N/A        |
+| `ImplementationDataTypeElementInSystemRef`             | [ ] Pending     | N/A        |
+| `KeyUsageRestrictionEnum`                              | [ ] Pending     | N/A        |
+| `LinNmCluster`                                         | [ ] Pending     | N/A        |
+| `LogicAddress`                                         | [ ] Pending     | N/A        |
+| `ModeDeclarationGroupPrototypeInExecutableInstanceRef` | [ ] Pending     | N/A        |
+| `NameTokenValueVariationPoint`                         | [ ] Pending     | N/A        |
+| `RemotingTechnology`                                   | [ ] Pending     | N/A        |
+| `RemotingTechnologyEnum`                               | [ ] Pending     | N/A        |
+| `ReportBehaviorEnum`                                   | [ ] Pending     | N/A        |
+| `SequenceCounterMapping`                               | [ ] Implemented | N/A        |
+| `SerializationTechnology`                              | [ ] Pending     | N/A        |
+| `SignalBasedMethodToISignalTriggeringMapping`          | [ ] Pending     | N/A        |
+| `SignalIPduCounter`                                    | [ ] Pending     | N/A        |
+| `SignalIPduReplication`                                | [ ] Pending     | N/A        |
+| `SoAdConnectorType`                                    | [ ] Pending     | N/A        |
+| `SoAdProtocolType`                                     | [ ] Pending     | N/A        |
+| `SoftwareClusterDoipDiagnosticAddress`                 | [ ] Pending     | N/A        |
+| `SOMEIPTransformerSessionHandlingEnum`                 | [ ] Pending     | N/A        |
+| `SwcServiceDependencyInCompositionInstanceRef`         | [ ] Pending     | N/A        |
+| `SwcToEcuMappingConstraint`                            | [ ] Pending     | N/A        |
+| `SwcToEcuMappingConstraintType`                        | [ ] Pending     | N/A        |
+| `XcpPdu`                                               | [x] Done        | 8805e1c19a |
