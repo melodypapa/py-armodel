@@ -1745,6 +1745,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import
     CanTpAddress,
     CanTpAddressingFormatType,
     CanTpChannel,
+    CanTpChannelModeType,
     CanTpConfig,
     CanTpConnection,
     CanTpEcu,
@@ -14955,6 +14956,11 @@ class ARXMLParser(AbstractARXMLParser):
     def readCanTpChannel(self, element: ET.Element, channel: CanTpChannel):
         self.readIdentifiable(element, channel)
         channel.setChannelId(self.getChildElementOptionalPositiveInteger(element, "CHANNEL-ID"))
+        channel_mode_literal = self.getChildElementOptionalLiteral(element, "CHANNEL-MODE")
+        if channel_mode_literal is not None:
+            channel_mode = CanTpChannelModeType()
+            channel_mode.setValue(channel_mode_literal.getValue())
+            channel.setChannelMode(channel_mode)
 
     def readCanTpConfigTpChannels(self, element: ET.Element, config: CanTpConfig):
         for child_element in self.findall(element, "TP-CHANNELS/*"):

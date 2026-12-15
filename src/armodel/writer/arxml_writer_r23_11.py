@@ -5,6 +5,7 @@ from typing import Optional
 from armodel.writer.arxml_writer import (
     ET,
     ARXMLWriter,
+    CanTpChannel,
     DataMapping,
     DiagnosticEventInfoNeeds,
     DiagnosticEventNeeds,
@@ -55,6 +56,15 @@ class ARXMLWriterR23_11(ARXMLWriter):
             self.logger.warning("%s is marked removed in %s; not written", "AFFECTION-KIND", "R23-11")
 
     # BEGIN GENERATED VERSION OVERRIDES
+    def writeCanTpChannel(self, element: ET.Element, channel: CanTpChannel):
+        self.logger.debug("write CanTpChannel %s" % channel.getShortName())
+        child_element = ET.SubElement(element, "CAN-TP-CHANNEL")
+        self.writeIdentifiable(child_element, channel)
+        self.setChildElementOptionalPositiveInteger(child_element, "CHANNEL-ID", cast(Integer, channel.getChannelId()))
+        if channel.getChannelMode() is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "CHANNEL-MODE", "R23-11")
+        self.writeVariationPointCapable(child_element, channel)
+
     def writeDataMapping(self, element: ET.Element, mapping: DataMapping):
         self.writeARObject(element, mapping)
         if mapping.getCommunicationDirection() is not None:

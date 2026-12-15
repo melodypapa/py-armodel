@@ -5512,3 +5512,25 @@ No deviations — all four Table 4.2 `Attribute` rows modeled 1:1 in displayed o
 | `upperCanId` | `Optional[PositiveInteger]` | `upperCanId` | `PositiveInteger` | attr | multiplicity: PDF table says `1`, XSD element `UPPER-CAN-ID` is `minOccurs="0"`; modeled `Optional[...]` so XSD validation passes — accepted XSD-vs-table discrepancy |
 
 **Note:** Synced 2026-12-15 from R4.1.3 Table 6.199 (page 336 confirmed with `pdf_page.py`), normalizing the PDF-extraction space-wrapped identifiers (`lowerCanI d` → `lowerCanId`, `upperCanI d` → `upperCanId`). Most-derived base `ARObject`; class docstring and both member Notes copied verbatim. Reader/writer reach `readARObject`/`writeARObject` exactly once each and read/write the two XSD group elements in `sequenceOffset` order (LOWER-CAN-ID, UPPER-CAN-ID) inside the direct `CAN-NM-NODE` `NM-RANGE-CONFIG` element (no wrapper, no SHORT-NAME). Attached through the `CanNmNode.nmRangeConfig` legacy combine member. No integration fixture carries `NM-RANGE-CONFIG` (round-trip covered by the parser/writer test files). Stamped `# Spec verified: R4.1.3` after 9b confirmation 2026-12-15.
+
+## `CanTpChannelModeType`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.3.1)  | **page:** 389 (Table 6.200)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::TransportProtocols`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/TransportProtocols/__init__.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `CanTpChannelModeType` (enum) | `AREnum` | `CanTpChannelModeType` | — | enumeration | `legacy (R4.1.3/R4.2.1/R4.3.1 tables); removed in R23-11 (since 4.4.0), kept because the R23-11/R26-11 XSD still declares the type and both literals` — enum table in older corpora only; no own XML element, serialized as the value of the `CanTpChannel.channelMode` legacy combine member; wire tokens `FULL-DUPLEX-MODE`/`HALF-DUPLEX-MODE` remain XSD-valid |
+| `ENUM_FULL_DUPLEX_MODE` | `FULL-DUPLEX-MODE` | `fullDuplexMode` | — | literal | ok (active PDF literal R4.1.3-R4.3.1, `atp.EnumerationValue=0`; `atp.Status=removed` in R23-11/R26-11 XSD, `atp.EnumerationLiteralIndex=0`; value = exact XSD facet) |
+| `ENUM_HALF_DUPLEX_MODE` | `HALF-DUPLEX-MODE` | `halfDuplexMode` | — | literal | ok (active PDF literal R4.1.3-R4.3.1, `atp.EnumerationValue=1`; `atp.Status=removed` in R23-11/R26-11 XSD, `atp.EnumerationLiteralIndex=1`; value = exact XSD facet) |
+
+## `CanTpChannel`
+- **PDF (legacy member):** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.3.1)  | **page:** 389 (Table 6.199)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::TransportProtocols`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/TransportProtocols/__init__.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `channelMode` | `Optional[CanTpChannelModeType]` | `channelMode` | `CanTpChannelModeType` | attr `1` | `legacy (R4.3.1 Table 6.199, p.389); removed in R23-11, kept because the R23-11 XSD still declares it` — dropped from the R23-11 `CanTpChannel` table (Table 6.252) while XSD `CAN-TP-CHANNEL` group still declares `CHANNEL-MODE` (`atp.Status="removed"` since 4.4.0, xsd line 15667); set/get accessor (`CanTpChannelModeType` has no short name). Base writer emits `CHANNEL-MODE`; R23-11 writer override omits it with a warning (Rule 0030). |
+
+**Note:** Synced 2026-12-15 from R4.3.1 Table 6.200 (page 389), the newest corpus carrying the enum table (R4.1.3/R4.2.1 also carry it); space-wrapped PDF literals (`fullDuplex Mode`, `halfDuplex Mode`) normalized per XSD `mmt.qualifiedName`. Values are the exact `CAN-TP-CHANNEL-MODE-TYPE--SIMPLE` XSD facets. Class docstring and both literal descriptions copied verbatim. No own XML element — the enum is serialized as the text value of `CanTpChannel.channelMode` (`CHANNEL-MODE`), following the sibling `CanTpAddressingFormatType`/`ADDRESSING-FORMAT` pattern. Both literals stay in the active tuple (active PDF rows); the R23-11 XSD `removed` status is class-level and the tokens remain schema-valid. Attached through the `CanTpChannel.channelMode` legacy combine member (dual `# Spec:` line, R4.3.1 release column), which also fixes a pre-existing XSD-REMOVED gap on `CanTpChannel`. Round-trip covered by the parser/writer test files; no integration fixture carries `CHANNEL-MODE`. Stamped `# Spec verified: R4.3.1` after 9b confirmation 2026-12-15.

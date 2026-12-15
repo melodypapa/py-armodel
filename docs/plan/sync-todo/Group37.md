@@ -69,17 +69,18 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15 (this session's battery: audit PASS × CanNmRangeConfig+CanNmNode — BLOCK/ROWS/LOCATION/BASE/WRITE-ORDER/XSD-MEMBERS/XSD-REMOVED/SPEC-BASE/XSD-BASE/CITATION clean; WARN on CanNmNode XSD-MEMBERS answered: `CAN-XL-NM-PROPS` XSD-only, absent from both PDF tables, stays unmodeled per Rule 0015, pre-existing on already-stamped CanNmNode; class model tests 8 passed + parser/writer tests 12 passed + Rule 0022 gate 3 passed + coverage snippet PASS; npm run lint incl. ty clean; black-check clean; integration round-trip 49 passed / 1 known-baseline failure test_roundtrip_all_files, no CanNmRangeConfig element in any failing diff); 9b user-confirmed 2026-12-15 (approve & finish, incl. Rule 0019 legacy merge): stamp `# Spec verified: R4.1.3` written (stamp commit: 4c0029232).
 
-- [ ] `CanTpChannelModeType` — ARObject — legacy: R23-11 XSD `CAN-TP-CHANNEL-MODE-TYPE` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.200, p.389)
-  - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
-  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 6.200, p.389 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+- [x] `CanTpChannelModeType` — ARObject — legacy: R23-11 XSD `CAN-TP-CHANNEL-MODE-TYPE` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.200, p.389) — stamped R4.3.1 2026-12-15 (user 9b confirmation; stamp commit: pending)
+  - module: M2/AUTOSARTemplates/SystemTemplate/TransportProtocols/__init__.py (resolved from the spec Package row; sibling enums live here)
+  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 6.200, p.389 (no R23-11 table) + the R23-11 XSD documentation
+  - Step 1 note: Table 6.200 is an **Enumeration** table (not Class), so this is an `AREnum`, not an ARObject class — the generated backlog's `ARObject` base hint is overridden by the PDF (Rule 0015). 2 Literal rows: `fullDuplex Mode`→`fullDuplexMode` (Tags `atp.EnumerationValue=0`) and `halfDuplex Mode`→`halfDuplexMode` (`=1`), space-wrapped per XSD `mmt.qualifiedName`. Class Note: "The CAN Transport Layer supports half and full duplex channel modes." R23-11 XSD complexType `CAN-TP-CHANNEL-MODE-TYPE` + simpleType `--SIMPLE` both `atp.Status="removed"` (since 4.4.0) with facets `FULL-DUPLEX-MODE`/`HALF-DUPLEX-MODE` (literal indices 0/1); enum table lives in R4.1.3/R4.2.1/R4.3.1 corpora (newest = R4.3.1). Page p.389 confirmed with `pdf_page.py --table 6.200`. Parent attachment: R4.3.1 Table 6.199 `CanTpChannel.channelMode` (1, attr, CanTpChannelModeType) dropped from R23-11 Table 6.252 while XSD `CAN-TP-CHANNEL` group still declares `CHANNEL-MODE` (`atp.Status="removed"`) → Rule 0019 legacy combine member on `CanTpChannel` (dual `# Spec:` line); enum has no short name → `setChannelMode`/`getChannelMode`. R23-11 writer override omits the removed `CHANNEL-MODE` (Rule 0030); base writer emits it. Reader/writer follow the sibling `CanTpAddressingFormatType`/`ADDRESSING-FORMAT` pattern (element text = XSD facet).
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy rows: enum class + CanTpChannel.channelMode combine + R23-11 writer override)
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15 (this session's battery: audit PASS × CanTpChannelModeType+CanTpChannel — BLOCK/ROWS/LOCATION/BASE/WRITE-ORDER/XSD-MEMBERS/XSD-REMOVED/VERSION/CITATION clean; model tests 68 passed + parser/writer tests 121 passed + Rule 0022 gate 3 passed + coverage snippet PASS; npm run lint incl. ty clean; black-check clean; p.389 confirmed via pdf_page.py; integration round-trip 49 passed / 1 known-baseline failure test_roundtrip_all_files, `CHANNEL-MODE` in zero failing diffs); 9b user-confirmed 2026-12-15 (approve & finish, incl. both Rule 0019 legacy merges): stamp `# Spec verified: R4.3.1` written (stamp commit: pending).
 
 - [ ] `ClientIdMapping` — ARObject — legacy: R23-11 XSD `CLIENT-ID-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.22)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py

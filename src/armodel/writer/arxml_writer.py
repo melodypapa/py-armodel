@@ -10970,6 +10970,10 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "CAN-TP-CHANNEL")
             self.writeIdentifiable(child_element, channel)
             self.setChildElementOptionalPositiveInteger(child_element, "CHANNEL-ID", cast(Integer, channel.getChannelId()))
+            channel_mode = channel.getChannelMode()
+            if channel_mode is not None:
+                channel_mode_element = ET.SubElement(child_element, "CHANNEL-MODE")
+                channel_mode_element.text = channel_mode.getValue()
 
     def writeCanTpConfigTpChannels(self, element: ET.Element, config: CanTpConfig):
         channels = config.getTpChannels()
