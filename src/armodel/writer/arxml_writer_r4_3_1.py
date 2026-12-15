@@ -365,6 +365,9 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
         self.setChildElementOptionalBooleanValue(child_element, "NM-CAR-WAKE-UP-RX-ENABLED", nm_node.getNmCarWakeUpRxEnabled())
         self.setChildElementOptionalTimeValue(child_element, "NM-MSG-CYCLE-OFFSET", nm_node.getNmMsgCycleOffset())
         self.setChildElementOptionalTimeValue(child_element, "NM-MSG-REDUCED-TIME", nm_node.getNmMsgReducedTime())
+        nm_range_config = nm_node.getNmRangeConfig()
+        if nm_range_config is not None:
+            self.writeCanNmRangeConfig(child_element, nm_range_config)
         self.writeVariationPointCapable(child_element, nm_node)
 
     def writeClientComSpec(self, element: ET.Element, com_spec: ClientComSpec):

@@ -78,13 +78,13 @@ class ARXMLWriterR23_11(ARXMLWriter):
 
     # BEGIN GENERATED VERSION OVERRIDES
     def writeCanTpChannel(self, element: ET.Element, channel: CanTpChannel):
-        self.logger.debug("write CanTpChannel %s" % channel.getShortName())
-        child_element = ET.SubElement(element, "CAN-TP-CHANNEL")
-        self.writeIdentifiable(child_element, channel)
-        self.setChildElementOptionalPositiveInteger(child_element, "CHANNEL-ID", cast(Integer, channel.getChannelId()))
-        if channel.getChannelMode() is not None:
-            self.logger.warning("%s is marked removed in %s; not written", "CHANNEL-MODE", "R23-11")
-        self.writeVariationPointCapable(child_element, channel)
+        if channel is not None:
+            child_element = ET.SubElement(element, "CAN-TP-CHANNEL")
+            self.writeIdentifiable(child_element, channel)
+            self.setChildElementOptionalPositiveInteger(child_element, "CHANNEL-ID", cast(Integer, channel.getChannelId()))
+            channel_mode = channel.getChannelMode()
+            if channel_mode is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "CHANNEL-MODE", "R23-11")
 
     def writeDataMapping(self, element: ET.Element, mapping: DataMapping):
         self.writeARObject(element, mapping)
