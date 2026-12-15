@@ -2177,7 +2177,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **4/59** completed
+Status: **5/59** completed
 
 | Class Name                                             | Status      | Commit ID  |
 | ------------------------------------------------------ | ----------- | ---------- |
@@ -2185,7 +2185,7 @@ Status: **4/59** completed
 | `ApplicationErrorMapping`                              | [x] Done    | 9fb6d8b27d |
 | `BswDebugInfo`                                         | [x] Done    | 0949c1468b |
 | `CanNmRangeConfig`                                     | [x] Done    | 4c00292328 |
-| `CanTpChannelModeType`                                 | [ ] Pending | N/A        |
+| `CanTpChannelModeType`                                 | [x] Done    | e756200e96 |
 | `ClientIdMapping`                                      | [ ] Pending | N/A        |
 | `ClientServerArrayElementMapping`                      | [ ] Pending | N/A        |
 | `ClientServerArrayTypeMapping`                         | [ ] Pending | N/A        |

@@ -10,13 +10,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 911 | 46.1% |
+| [x] Done | 912 | 46.2% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 55 | 2.8% |
+| [ ] Pending | 54 | 2.7% |
 
 | Class Name                                              | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -266,7 +266,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `CanTpAddress`                                          | [ ] Deferred| N/A                                      | Group33          |
 | `CanTpAddressingFormatType`                             | [ ] Deferred| N/A                                      | Group33          |
 | `CanTpChannel`                                          | [ ] Deferred| N/A                                      | Group33          |
-| `CanTpChannelModeType`                                  | [ ] Pending | N/A                                      | Group37          |
+| `CanTpChannelModeType`                                  | [x] Done    | e756200e96                               | Group37          |
 | `CanTpConfig`                                           | [ ] Deferred| N/A                                      | Group33          |
 | `CanTpConnection`                                       | [ ] Deferred| N/A                                      | Group33          |
 | `CanTpEcu`                                              | [ ] Deferred| N/A                                      | Group33          |
