@@ -5660,7 +5660,12 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import D
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticWriteDataByIdentifierClass  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticWriteMemoryByAddressClass  # noqa: E402
 
-BuildActionManifest.__bases__ = (ARElement,)
+# XSD-BASE (2026-12-16): the R23-11 BUILD-ACTION-MANIFEST complexType sequences
+# ATP-BLUEPRINTABLE immediately before the own group, and Table 10.1's Base row names
+# both AtpBlueprintable and ARElement (a diamond). AtpBlueprintable (empty Table C.14
+# marker) leads; ARElement stays direct for PackageableElement -> CollectableElement ->
+# Identifiable + VariationPointCapable. Every field initializes once via cooperative super().
+BuildActionManifest.__bases__ = (AtpBlueprintable, ARElement)
 # BuildActionEnvironment's spec base (AtpBlueprintable) cycles if imported from its own module.
 BuildActionEnvironment.__bases__ = (AtpBlueprintable,)
 

@@ -1710,6 +1710,18 @@ No deviations among the modeled members — all five Table 5.24 attributes (`bas
 
 **Note (2026-12-16 XSD-BASE re-sync):** reopened by commit `af5b8ff90` for the new `XSD-BASE` gate; schema parent `ATP-BLUEPRINTABLE` (→ `AtpBlueprintable`) now leads — `audit_class.py` SPEC-BASE/XSD-BASE/SPECLINE/ROWS/BASE all ok, no member relocation, inherited `SHORT-NAME`/`CATEGORY`/`UUID` + `SDGS` round-trip at element level; new `test_heritage_schema_parent_leads` asserts the effective MRO. `VARIATION-POINT` (XSD offset 10000) is the atpVariation artifact and the XSD note states it shall not exist in models — not a Table 10.4 attribute, unmodeled by design (Rule 0015). `# Spec verified: R23-11` written at 9b (user-confirmed 2026-12-16).
 
+## `BuildActionManifest`
+- **PDF:** `AUTOSAR_FO_TPS_GenericStructureTemplate.pdf`  | **page:** 365 (Table 10.1)
+- **Package:** `M2::AUTOSARTemplates::GenericStructure::BuildActionManifest`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/GenericStructure/BuildActionManifest.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| — | — | — | — | — | XSD-BASE (2026-12-16 re-sync, accepted; schema wins per Rule 0001.2): Table 10.1 Base row names both `ARElement` and `AtpBlueprintable` (plus ARObject/AtpBlueprint/CollectableElement/Identifiable/MultilanguageReferrable/PackageableElement/Referrable), but the R23-11 XSD `BUILD-ACTION-MANIFEST` complexType (`AUTOSAR_00052.xsd` L13389) sequences `ATP-BLUEPRINTABLE` immediately before the own group → effective `BuildActionManifest(AtpBlueprintable, ARElement)`: schema parent leads, `ARElement` stays direct for PackageableElement → CollectableElement → Identifiable + VariationPointCapable; `AtpBlueprintable` is an empty Table C.14 marker so no members move. Late-bound in `ARPackage.py` (same mechanism as `Collection.__bases__`) because `AtpBlueprintable` cannot be imported from the manifest module without a `CommonStructure` cycle. MRO `BuildActionManifest -> AtpBlueprintable -> ARElement -> PackageableElement -> CollectableElement -> Identifiable -> … -> ARObject -> VariationPointCapable -> ABC`; every field initializes once. Reader/writer levels unchanged (empty parent-group). |
+| — | — | — | — | — | XML element (2026-12-16 re-sync, resolved): `writeBuildActionManifest` previously wrote bare `SHORT-NAME`/wrapper children into the `ELEMENTS` wrapper instead of emitting a `<BUILD-ACTION-MANIFEST>` child, so a schema-validated save failed. Writer now creates its own child and emits the five group elements in XSD order `START-ACTION-REFS -> TEAR-DOWN-ACTION-REFS -> BUILD-ACTIONS -> BUILD-ACTION-ENVIRONMENTS -> DYNAMIC-ACTION-REFS` with literal ref tags. |
+
+**Note (2026-12-16 XSD-BASE re-sync):** reopened by commit `af5b8ff90` for the new `XSD-BASE` gate; diamond layout with schema parent `ATP-BLUEPRINTABLE` leading, `ARElement` direct, no member relocation; new `test_heritage_schema_parent_leads` asserts the effective MRO; schema-validated full save/reload (Red: schema rejected the old bare children) now round-trips all five spec attributes. `audit_class.py` PASS, 0 warnings (SPECLINE canonical, XSD-MEMBERS/WRITE-ORDER clean). `# Spec verified: R23-11` written at 9b (user-confirmed 2026-12-16).
+
 ## `BuildActionIoElement`
 - **PDF:** `AUTOSAR_FO_TPS_GenericStructureTemplate.pdf`  | **page:** 369 (Table 10.3)
 - **Package:** `M2::AUTOSARTemplates::GenericStructure::BuildActionManifest`

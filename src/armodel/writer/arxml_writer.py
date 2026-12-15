@@ -8515,24 +8515,29 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalRefType(element, "REQUIRED-ENVIRONMENT-REF", required_environment)
 
     def writeBuildActionManifest(self, element: ET.Element, manifest: BuildActionManifest):
-        self.writeIdentifiable(element, manifest)
-        for name, refs in (("START-ACTION-REFS", manifest.getStartActionRefs()), ("TEAR-DOWN-ACTION-REFS", manifest.getTearDownActionRefs())):
-            if refs:
-                wrapper = ET.SubElement(element, name)
-                tag = name[:-5] + "-REF" if name != "TEAR-DOWN-ACTION-REFS" else "TEAR-DOWN-ACTION-REF"
-                for ref in refs:
-                    self.setChildElementOptionalRefType(wrapper, tag, ref)
+        child_element = ET.SubElement(element, "BUILD-ACTION-MANIFEST")
+        self.writeIdentifiable(child_element, manifest)
+        start_refs = manifest.getStartActionRefs()
+        if start_refs:
+            wrapper = ET.SubElement(child_element, "START-ACTION-REFS")
+            for ref in start_refs:
+                self.setChildElementOptionalRefType(wrapper, "START-ACTION-REF", ref)
+        tear_down_refs = manifest.getTearDownActionRefs()
+        if tear_down_refs:
+            wrapper = ET.SubElement(child_element, "TEAR-DOWN-ACTION-REFS")
+            for ref in tear_down_refs:
+                self.setChildElementOptionalRefType(wrapper, "TEAR-DOWN-ACTION-REF", ref)
         if manifest.getBuildActions():
-            wrapper = ET.SubElement(element, "BUILD-ACTIONS")
+            wrapper = ET.SubElement(child_element, "BUILD-ACTIONS")
             for action in manifest.getBuildActions():
                 self.writeBuildAction(ET.SubElement(wrapper, "BUILD-ACTION"), action)
         if manifest.getBuildActionEnvironments():
-            wrapper = ET.SubElement(element, "BUILD-ACTION-ENVIRONMENTS")
+            wrapper = ET.SubElement(child_element, "BUILD-ACTION-ENVIRONMENTS")
             for environment in manifest.getBuildActionEnvironments():
                 self.writeBuildActionEnvironment(ET.SubElement(wrapper, "BUILD-ACTION-ENVIRONMENT"), environment)
         dynamic_refs = manifest.getDynamicActionRefs()
         if dynamic_refs:
-            wrapper = ET.SubElement(element, "DYNAMIC-ACTION-REFS")
+            wrapper = ET.SubElement(child_element, "DYNAMIC-ACTION-REFS")
             for ref in dynamic_refs:
                 self.setChildElementOptionalRefType(wrapper, "DYNAMIC-ACTION-REF", ref)
 

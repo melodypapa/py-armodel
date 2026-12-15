@@ -534,7 +534,8 @@ class BuildActionManifest(Identifiable):
     """
 
     # BuildActionManifest method parity checklist:
-    # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 10.1, p.365 (R23-11)
+    # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 10.1, p.365
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] createBuildAction           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -547,6 +548,27 @@ class BuildActionManifest(Identifiable):
     # [x] getStartActionRefs          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] addTearDownActionRef        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getTearDownActionRefs       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    #
+    # Base chain (Rule 0001.2 / XSD-BASE, 2026-12-16 re-sync): the R23-11
+    # BUILD-ACTION-MANIFEST complexType (AUTOSAR_00052.xsd L13389) sequences
+    # AR-OBJECT -> REFERRABLE -> MULTILANGUAGE-REFERRABLE -> IDENTIFIABLE ->
+    # COLLECTABLE-ELEMENT -> PACKAGEABLE-ELEMENT -> AR-ELEMENT -> ATP-BLUEPRINT ->
+    # ATP-BLUEPRINTABLE -> BUILD-ACTION-MANIFEST, so the schema parent group leads:
+    # effective BuildActionManifest(AtpBlueprintable, ARElement). Table 10.1's Base
+    # row names both (a diamond, not two parallel chains). AtpBlueprintable is an
+    # empty Table C.14 marker (no own attributes), so no members move; ARElement
+    # stays direct so the PackageableElement -> CollectableElement -> Identifiable
+    # chain and VariationPointCapable remain. As with Collection/ARPackage, the
+    # base is late-bound in ARPackage.py (AtpBlueprintable cannot be imported here
+    # without a CommonStructure cycle). MRO = BuildActionManifest -> AtpBlueprintable
+    # -> ARElement -> ... -> ARObject -> VariationPointCapable -> ABC; every field
+    # initializes once via cooperative super().
+    #
+    # XML shape (Rule 0029/0027, 2026-12-16 re-sync): the writer emits its own
+    # <BUILD-ACTION-MANIFEST> child under ELEMENTS (the old code wrote bare children
+    # into the ELEMENTS wrapper, which the schema rejected). Group order per XSD
+    # L13298: START-ACTION-REFS -> TEAR-DOWN-ACTION-REFS -> BUILD-ACTIONS ->
+    # BUILD-ACTION-ENVIRONMENTS -> DYNAMIC-ACTION-REFS; ref tags are literal.
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)

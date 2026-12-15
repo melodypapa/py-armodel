@@ -14,6 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest imp
     GenericModelReference,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.EngineeringObject import AutosarEngineeringObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, NameToken, Ref, RefType, RegularExpression, UriString, VerbatimString
@@ -352,6 +353,27 @@ class TestBuildActionManifest:
         assert manifest.getDynamicActionRefs() == []
         assert manifest.getStartActionRefs() == []
         assert manifest.getTearDownActionRefs() == []
+
+    def test_heritage_schema_parent_leads(self):
+        """R23-11 BUILD-ACTION-MANIFEST complexType sequences ATP-BLUEPRINTABLE before the own group (XSD-BASE)."""
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionManifest
+
+        assert BuildActionManifest.__bases__ == (AtpBlueprintable, ARElement)
+        assert BuildActionManifest.__mro__[1] is AtpBlueprintable
+        assert BuildActionManifest.__mro__[2] is ARElement
+        assert issubclass(BuildActionManifest, AtpBlueprintable)
+        assert issubclass(BuildActionManifest, ARElement)
+        assert issubclass(BuildActionManifest, Identifiable)
+        assert issubclass(BuildActionManifest, ARObject)
+
+    def test_inherited_levels_initialized_once(self):
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionManifest
+
+        parent = AUTOSAR.getInstance().createARPackage("AUTOSAR_Heritage")
+        manifest = BuildActionManifest(parent, "Manifest")
+        assert manifest.getShortName() == "Manifest"
+        assert manifest.parent is parent
+        assert manifest.getBuildActions() == []
 
     def test_add_get_members_and_none_guards(self):
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionManifest
