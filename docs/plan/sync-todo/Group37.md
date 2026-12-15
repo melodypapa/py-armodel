@@ -191,256 +191,256 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
 - [ ] `ComFindServiceGrant` — ARElement — legacy: R23-11 XSD `COM-FIND-SERVICE-GRANT` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment.py (new file)
   - spec package: `AUTOSAR Templates::AdaptivePlatform::PlatformModuleDeployment::IdentityAccessManagement::ComFindServiceGrant`
-  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `ComFindServiceGrantDesign` — ARElement — legacy: R23-11 XSD `COM-FIND-SERVICE-GRANT-DESIGN` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/ApplicationDesign.py (new file)
   - spec package: `AUTOSAR Templates::AdaptivePlatform::ApplicationDesign::GrantDesign::ComGrant::ComFindServiceGrantDesign`
-  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `DataPrototypeInSystemRef` — ARObject — legacy: R23-11 XSD `DATA-PROTOTYPE-IN-SYSTEM-REF` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 7.19, p.473)
   - module: M2/AUTOSARTemplates/SystemTemplate/Transformer.py (new file)
   - spec package: `AUTOSAR Templates::SystemTemplate::Transformer::DataPrototypeInSystemRef`
-  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 7.19, p.473 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 7.19, p.473 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `DataPrototypeWithApplicationDataTypeInSystemRef` — ARObject — legacy: R23-11 XSD `DATA-PROTOTYPE-WITH-APPLICATION-DATA-TYPE-IN-SYSTEM-REF` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 7.20, p.473)
   - module: M2/AUTOSARTemplates/SystemTemplate/Transformer.py (new file)
   - spec package: `AUTOSAR Templates::SystemTemplate::Transformer::DataPrototypeWithApplicationDataTypeInSystemRef`
-  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 7.20, p.473 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 7.20, p.473 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `DiagnosticAccessPermissionValidityEnum` — ARObject — legacy: R23-11 XSD `DIAGNOSTIC-ACCESS-PERMISSION-VALIDITY-ENUM` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_DiagnosticExtractTemplate.pdf` (Table 5.9, p.78)
   - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
-  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_DiagnosticExtractTemplate.pdf Table 5.9, p.78 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_DiagnosticExtractTemplate.pdf Table 5.9, p.78 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `DiagnosticClearEventBehaviorEnum` — ARObject — legacy: R23-11 XSD `DIAGNOSTIC-CLEAR-EVENT-BEHAVIOR-ENUM` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_DiagnosticExtractTemplate.pdf` (Table 6.6, p.183)
   - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
-  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_DiagnosticExtractTemplate.pdf Table 6.6, p.183 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_DiagnosticExtractTemplate.pdf Table 6.6, p.183 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `DiagnosticDataCaptureEnum` — ARObject — legacy: R23-11 XSD `DIAGNOSTIC-DATA-CAPTURE-ENUM` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_DiagnosticExtractTemplate.pdf` (Table 4.21, p.65)
   - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
-  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_DiagnosticExtractTemplate.pdf Table 4.21, p.65 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_DiagnosticExtractTemplate.pdf Table 4.21, p.65 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `DiagnosticDataChangeTrigger` — ARObject — legacy: R23-11 XSD `DIAGNOSTIC-DATA-CHANGE-TRIGGER` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_DiagnosticExtractTemplate.pdf` (Table 5.68, p.128)
   - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm.py (new file)
   - spec package: `AUTOSAR Templates::DiagnosticExtract::Dcm::DiagnosticService::ResponseOnEvent::DiagnosticDataChangeTrigger`
-  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_DiagnosticExtractTemplate.pdf Table 5.68, p.128 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_DiagnosticExtractTemplate.pdf Table 5.68, p.128 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `DiagnosticDtcChangeTrigger` — ARObject — legacy: R23-11 XSD `DIAGNOSTIC-DTC-CHANGE-TRIGGER` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_DiagnosticExtractTemplate.pdf` (Table 5.69, p.128)
   - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm.py (new file)
   - spec package: `AUTOSAR Templates::DiagnosticExtract::Dcm::DiagnosticService::ResponseOnEvent::DiagnosticDtcChangeTrigger`
-  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_DiagnosticExtractTemplate.pdf Table 5.69, p.128 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_DiagnosticExtractTemplate.pdf Table 5.69, p.128 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `DiagnosticEcuProps` — ARObject — legacy: R23-11 XSD `DIAGNOSTIC-ECU-PROPS` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: M2/AUTOSARTemplates/DiagnosticExtract/DiagnosticCommonProps.py
   - spec package: `AUTOSAR Templates::DiagnosticExtract::DiagnosticCommonProps::DiagnosticEcuProps`
-  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `DiagnosticInitialEventStatusEnum` — ARObject — legacy: R23-11 XSD `DIAGNOSTIC-INITIAL-EVENT-STATUS-ENUM` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_DiagnosticExtractTemplate.pdf` (Table 5.70, p.129)
   - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
-  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_DiagnosticExtractTemplate.pdf Table 5.70, p.129 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_DiagnosticExtractTemplate.pdf Table 5.70, p.129 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `DiagnosticMasterToSlaveEventMappingSet` — ARElement — legacy: R23-11 XSD `DIAGNOSTIC-MASTER-TO-SLAVE-EVENT-MAPPING-SET` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: M2/AUTOSARTemplates/DiagnosticExtract/DiagnosticMapping.py (new file)
   - spec package: `AUTOSAR Templates::DiagnosticExtract::DiagnosticMapping::DiagnosticMasterToSlaveEventMappingSet`
-  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `DiagnosticMemoryDestinationMirror` — ARElement — legacy: R23-11 XSD `DIAGNOSTIC-MEMORY-DESTINATION-MIRROR` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_DiagnosticExtractTemplate.pdf` (Table 6.21, p.197)
   - module: M2/AUTOSARTemplates/DiagnosticExtract/Dem.py (new file)
   - spec package: `AUTOSAR Templates::DiagnosticExtract::Dem::DiagnosticMemoryDestination::DiagnosticMemoryDestinationMirror`
-  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_DiagnosticExtractTemplate.pdf Table 6.21, p.197 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_DiagnosticExtractTemplate.pdf Table 6.21, p.197 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `DiagnosticResponseOnEventNeeds` — Identifiable — legacy: R23-11 XSD `DIAGNOSTIC-RESPONSE-ON-EVENT-NEEDS` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_SoftwareComponentTemplate.pdf` (Table 13.56, p.812)
   - module: M2/AUTOSARTemplates/CommonStructure/ServiceNeeds.py
   - spec package: `AUTOSAR Templates::CommonStructure::ServiceNeeds::DiagnosticResponseOnEventNeeds`
-  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SoftwareComponentTemplate.pdf Table 13.56, p.812 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SoftwareComponentTemplate.pdf Table 13.56, p.812 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `DiagnosticResponseOnEventTrigger` — ARObject — legacy: R23-11 XSD `DIAGNOSTIC-RESPONSE-ON-EVENT-TRIGGER` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_DiagnosticExtractTemplate.pdf` (Table 5.67, p.128)
   - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm.py (new file)
   - spec package: `AUTOSAR Templates::DiagnosticExtract::Dcm::DiagnosticService::ResponseOnEvent::DiagnosticResponseOnEventTrigger`
-  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_DiagnosticExtractTemplate.pdf Table 5.67, p.128 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_DiagnosticExtractTemplate.pdf Table 5.67, p.128 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `DiagnosticStoreEventSupportEnum` — ARObject — legacy: R23-11 XSD `DIAGNOSTIC-STORE-EVENT-SUPPORT-ENUM` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
-  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `DiscoveryTechnology` — ARObject — legacy: R23-11 XSD `DISCOVERY-TECHNOLOGY` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.138)
   - module: M2/AUTOSARTemplates/SystemTemplate/Fibex.py (new file)
   - spec package: `AUTOSAR Templates::SystemTemplate::Fibex::Fibex4Ethernet::ObsoleteModel::DiscoveryTechnology`
-  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.138 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.138 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `DiscoveryTechnologyEnum` — ARObject — legacy: R23-11 XSD `DISCOVERY-TECHNOLOGY-ENUM` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.139)
   - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
-  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.139 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.139 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `DltMessageCollectionSet` — PackageableElement — legacy: R23-11 XSD `DLT-MESSAGE-COLLECTION-SET` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: M2/AUTOSARTemplates/LogAndTraceExtract/DltMessageCollectionSet.py (new package)
   - spec package: `AUTOSAR Templates::LogAndTraceExtract::DltMessageCollectionSet`
-  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `EcuInstanceProps` — ARObject — legacy: R23-11 XSD `ECU-INSTANCE-PROPS` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: M2/AUTOSARTemplates/SystemTemplate/Fibex.py (new file)
   - spec package: `AUTOSAR Templates::SystemTemplate::Fibex::FibexCore::CoreTopology::EcuInstanceProps`
-  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [x] `EmptySignalMapping` — ARObject — legacy: R23-11 XSD `EMPTY-SIGNAL-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.25) — stamped R4.1.3 2026-12-15 (user batch 9b confirmation; stamp commit: 756cd7db5)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
@@ -457,154 +457,154 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
 
 - [ ] `EnvironmentCaptureToReportingEnum` — ARObject — legacy: R23-11 XSD `ENVIRONMENT-CAPTURE-TO-REPORTING-ENUM` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
-  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `EthernetFrame` — PackageableElement — legacy: R23-11 XSD `ETHERNET-FRAME` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.108)
   - module: M2/AUTOSARTemplates/SystemTemplate/Fibex.py (new file)
   - spec package: `AUTOSAR Templates::SystemTemplate::Fibex::Fibex4Ethernet::EthernetFrame::EthernetFrame`
-  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.108 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.108 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `IkeAuthenticationMethodEnum` — ARObject — legacy: R23-11 XSD `IKE-AUTHENTICATION-METHOD-ENUM` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
-  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `ImplementationDataTypeElementInSystemRef` — ARObject — legacy: R23-11 XSD `IMPLEMENTATION-DATA-TYPE-ELEMENT-IN-SYSTEM-REF` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 7.21, p.474)
   - module: M2/AUTOSARTemplates/SystemTemplate/Transformer.py (new file)
   - spec package: `AUTOSAR Templates::SystemTemplate::Transformer::ImplementationDataTypeElementInSystemRef`
-  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 7.21, p.474 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 7.21, p.474 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `KeyUsageRestrictionEnum` — ARObject — legacy: R23-11 XSD `KEY-USAGE-RESTRICTION-ENUM` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
-  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `LinNmCluster` — Identifiable — legacy: R23-11 XSD `LIN-NM-CLUSTER` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.236, p.427)
   - module: M2/AUTOSARTemplates/SystemTemplate/NetworkManagement.py
   - spec package: `AUTOSAR Templates::SystemTemplate::NetworkManagement::LinNmCluster`
-  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 6.236, p.427 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 6.236, p.427 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `LogicAddress` — Identifiable — legacy: R23-11 XSD `LOGIC-ADDRESS` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.152)
   - module: M2/AUTOSARTemplates/SystemTemplate/Fibex.py (new file)
   - spec package: `AUTOSAR Templates::SystemTemplate::Fibex::Fibex4Ethernet::ObsoleteModel::LogicAddress`
-  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.152 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.152 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `ModeDeclarationGroupPrototypeInExecutableInstanceRef` — ARObject — legacy: R23-11 XSD `MODE-DECLARATION-GROUP-PROTOTYPE-IN-EXECUTABLE-INSTANCE-REF` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/General.py (new file)
   - spec package: `AUTOSAR Templates::AdaptivePlatform::General::SomethingInExecutableInstanceRef::ModeDeclarationGroupPrototypeInExecutableInstanceRef`
-  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `NameTokenValueVariationPoint` — ARObject — legacy: R23-11 XSD `NAME-TOKEN-VALUE-VARIATION-POINT` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: M2/AUTOSARTemplates/GenericStructure/VariantHandling.py (new file)
   - spec package: `AUTOSAR Templates::GenericStructure::VariantHandling::AttributeValueVariationPoints::NameTokenValueVariationPoint`
-  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `RemotingTechnology` — ARObject — legacy: R23-11 XSD `REMOTING-TECHNOLOGY` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.140)
   - module: M2/AUTOSARTemplates/SystemTemplate/Fibex.py (new file)
   - spec package: `AUTOSAR Templates::SystemTemplate::Fibex::Fibex4Ethernet::ObsoleteModel::RemotingTechnology`
-  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.140 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.140 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `RemotingTechnologyEnum` — ARObject — legacy: R23-11 XSD `REMOTING-TECHNOLOGY-ENUM` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.141)
   - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
-  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.141 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.141 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `ReportBehaviorEnum` — ARObject — legacy: R23-11 XSD `REPORT-BEHAVIOR-ENUM` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_BSWModuleDescriptionTemplate.pdf` (Table 13.38, p.260)
   - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
-  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_BSWModuleDescriptionTemplate.pdf Table 13.38, p.260 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_BSWModuleDescriptionTemplate.pdf Table 13.38, p.260 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [x] `SequenceCounterMapping` — ARObject — legacy: R23-11 XSD `SEQUENCE-COUNTER-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.23) — stamped R4.1.3 2026-12-15 (user batch 9b confirmation; stamp commit: 756cd7db5)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
@@ -622,141 +622,141 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
 - [ ] `SerializationTechnology` — ARElement — legacy: R23-11 XSD `SERIALIZATION-TECHNOLOGY` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.20)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::DataMapping::SerializationTechnology`
-  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.20 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.20 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `SignalBasedMethodToISignalTriggeringMapping` — Identifiable — legacy: R23-11 XSD `SIGNAL-BASED-METHOD-TO-I-SIGNAL-TRIGGERING-MAPPING` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/SignalBasedCommunication.py (new file)
   - spec package: `AUTOSAR Templates::AdaptivePlatform::SignalBasedCommunication::SignalBasedMethodToISignalTriggeringMapping`
-  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `SignalIPduCounter` — ARObject — legacy: R23-11 XSD `SIGNAL-I-PDU-COUNTER` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.22, p.225)
   - module: M2/AUTOSARTemplates/SystemTemplate/Fibex.py (new file)
   - spec package: `AUTOSAR Templates::SystemTemplate::Fibex::FibexCore::CoreCommunication::SignalIPduCounter`
-  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 6.22, p.225 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 6.22, p.225 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `SignalIPduReplication` — ARObject — legacy: R23-11 XSD `SIGNAL-I-PDU-REPLICATION` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.23, p.225)
   - module: M2/AUTOSARTemplates/SystemTemplate/Fibex.py (new file)
   - spec package: `AUTOSAR Templates::SystemTemplate::Fibex::FibexCore::CoreCommunication::SignalIPduReplication`
-  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 6.23, p.225 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 6.23, p.225 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `SoAdConnectorType` — ARObject — legacy: R23-11 XSD `SO-AD-CONNECTOR-TYPE` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
-  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `SoAdProtocolType` — ARObject — legacy: R23-11 XSD `SO-AD-PROTOCOL-TYPE` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
-  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `SoftwareClusterDoipDiagnosticAddress` — ARObject — legacy: R23-11 XSD `SOFTWARE-CLUSTER-DOIP-DIAGNOSTIC-ADDRESS` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/SoftwareDistribution.py (new file)
   - spec package: `AUTOSAR Templates::AdaptivePlatform::SoftwareDistribution::SoftwareClusterDoipDiagnosticAddress`
-  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `SOMEIPTransformerSessionHandlingEnum` — ARObject — legacy: R23-11 XSD `SOMEIP-TRANSFORMER-SESSION-HANDLING-ENUM` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 7.14, p.467)
   - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
-  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 7.14, p.467 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 7.14, p.467 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `SwcServiceDependencyInCompositionInstanceRef` — ARObject — legacy: R23-11 XSD `SWC-SERVICE-DEPENDENCY-IN-COMPOSITION-INSTANCE-REF` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: M2/AUTOSARTemplates/DiagnosticExtract/InstanceRefs.py
   - spec package: `AUTOSAR Templates::DiagnosticExtract::InstanceRefs::SwcServiceDependencyInCompositionInstanceRef`
-  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `SwcToEcuMappingConstraint` — ARObject — legacy: R23-11 XSD `SWC-TO-ECU-MAPPING-CONSTRAINT` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.7)
   - module: M2/AUTOSARTemplates/SystemTemplate/SWmapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::SWmapping::SwcToEcuMappingConstraint`
-  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.7 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.7 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `SwcToEcuMappingConstraintType` — ARObject — legacy: R23-11 XSD `SWC-TO-ECU-MAPPING-CONSTRAINT-TYPE` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.8)
   - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
-  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.8 (no R23-11 table) + the R23-11 XSD documentation
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
+  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.8 (no R23-11 table) + the R23-11 XSD documentation
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [x] `XcpPdu` — ARElement — legacy: R23-11 XSD `XCP-PDU` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.25) — stamped R4.1.3 2026-12-15 (user 9b confirmation; stamp commit: 8805e1c19)
   - module: M2/AUTOSARTemplates/SystemTemplate/Fibex/FibexCore/CoreCommunication/__init__.py (spec Package is a non-leaf package with `Timing.py`; the generated backlog's `Fibex.py` hint is shadowed — audit LOCATION expects the `__init__.py`)
