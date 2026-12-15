@@ -758,15 +758,16 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `XcpPdu` — ARElement — legacy: R23-11 XSD `XCP-PDU` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.25)
-  - module: M2/AUTOSARTemplates/SystemTemplate/Fibex.py (new file)
+- [x] `XcpPdu` — ARElement — legacy: R23-11 XSD `XCP-PDU` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.25) — stamped R4.1.3 2026-12-15 (user 9b confirmation; stamp commit: 8805e1c19)
+  - module: M2/AUTOSARTemplates/SystemTemplate/Fibex/FibexCore/CoreCommunication/__init__.py (spec Package is a non-leaf package with `Timing.py`; the generated backlog's `Fibex.py` hint is shadowed — audit LOCATION expects the `__init__.py`)
   - spec package: `AUTOSAR Templates::SystemTemplate::Fibex::FibexCore::CoreCommunication::XcpPdu`
-  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.25 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Step 1 note: Table 6.25, p.188 (`pdf_page.py`); Class, no own Attribute rows ("-" row), so only `__init__`. Base (flattened): ARObject, CollectableElement, FibexElement, IPdu, Identifiable, MultilanguageReferrable, PackageableElement, Pdu, Referrable → most-derived direct base **IPdu** (R23-11 XSD complexType `XCP-PDU` L130962 sequences AR-OBJECT → … → AR-ELEMENT → UPLOADABLE-PACKAGE-ELEMENT → UPLOADABLE-DESIGN-ELEMENT → PDU → I-PDU → own group; SPEC-BASE and XSD-BASE agree on IPdu). Class Note (verbatim, Tags tail kept): "This element is deprecated and will be removed in future. The GeneralPurposeIPdu with the category \"Xcp\" shall be used instead. Old description: AUTOSAR XCP Pdu. Tags: atp.Status=obsolete; atp.StatusComment=The GeneralPurposeIPdu with the category \"Xcp\" shall be used instead.; atp.StatusRevisionBegin=4.1.2; atp.recommendedPackage=Pdus". R23-11 XSD group `XCP-PDU` (L130950) has an **empty** sequence; group + complexType both `atp.Status="removed"` (since 4.1.2) — no own XML elements, no reader/writer own fields. Reader/writer follow sibling `NPdu` (empty own group): `readXcpPdu`→`readIPdu`, `writeXcpPdu`→`writeIPdu` (base helper exactly once). Parent is `ARPackage.element` dispatch via a new `createXcpPdu` factory (sibling `createNPdu`), plus parser tag `XCP-PDU` and writer isinstance dispatch.
+  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.25 (no R23-11 table) + the R23-11 XSD documentation
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × XcpPdu — BLOCK/ROWS/SPECLINE/CITATION/LOCATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/XSD-REMOVED/MEMBER clean; INFO hand-offs answered: DOC `Tags:` tail verbatim in class docstring, WRITE-ORDER/XSD-MEMBERS empty own XSD group (inherited levels covered via readIPdu/writeIPdu), VERSION group absent from R4.3.1 so no override, NAME table has no Attribute rows (no own members); model/parser/writer focused 14 passed + Rule 0022 gate + coverage snippet PASS (only __init__); npm run lint incl. ty clean; black-check clean; generator freshness PASS; integration round-trip 50 passed; full suite 27,152 passed / 23 skipped. 9b user-confirmed 2026-12-15 (approve & stamp): legacy class R4.1.3 (no R23-11 table), IPdu base per spec+XSD, no own attributes, parent dispatch via ARPackage.element (not a combine member) ⇒ stamp `# Spec verified: R4.1.3` written (stamp commit: 8805e1c19).

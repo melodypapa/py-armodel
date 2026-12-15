@@ -10,13 +10,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 923 | 46.7% |
+| [x] Done | 924 | 46.8% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 932 | 47.2% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 47 | 2.4% |
+| [ ] Pending | 46 | 2.3% |
 
 | Class Name                                              | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -1990,7 +1990,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `WhitespaceControlled`                                  | [x] Done    | a78d444afb                               | Group8           |
 | `WorstCaseHeapUsage`                                    | [x] Done    | a55d2092d0                               | Group22          |
 | `WorstCaseStackUsage`                                   | [x] Done    | 5692e873a3                               | Group20          |
-| `XcpPdu`                                                | [ ] Pending | N/A                                      | Group37          |
+| `XcpPdu`                                                | [x] Done    | 8805e1c19a                               | Group37          |
 | `Xdoc`                                                  | [x] Done    | 701ec32dc1                               | Group3           |
 | `Xfile`                                                 | [x] Done    | 7038ce5574                               | Group3           |
 | `XmlSpaceEnum`                                          | [x] Done    | ec544e7988                               | Group8           |
