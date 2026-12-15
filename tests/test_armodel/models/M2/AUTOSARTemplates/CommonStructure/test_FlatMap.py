@@ -1,5 +1,6 @@
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.FlatMap import AliasNameAssignment, AliasNameSet, FlatInstanceDescriptor, FlatMap, RtePluginProps
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.AnyInstanceRef import AnyInstanceRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement, PackageableElement
@@ -268,17 +269,28 @@ class TestFlatMap:
         assert flat_map.instances == []
 
     def test_heritage(self):
-        """Test FlatMap heritage: direct base ARElement (Table 14.1 Base chain, most-derived; VP-capable via PackageableElement, Rule 0020)"""
+        """Test FlatMap heritage: schema parent group leads with ARElement direct (Table 14.1 Base row, XSD-BASE, Rule 0020 VP-capable)"""
         document = AUTOSAR.getInstance()
         ar_root = document.createARPackage("AUTOSAR")
         flat_map = FlatMap(ar_root, "TestFlatMap")
 
-        assert FlatMap.__bases__ == (ARElement,)
+        assert FlatMap.__bases__ == (AtpBlueprintable, ARElement)
+        assert isinstance(flat_map, AtpBlueprintable)
         assert isinstance(flat_map, ARElement)
         assert isinstance(flat_map, PackageableElement)
         assert isinstance(flat_map, CollectableElement)
         assert isinstance(flat_map, Identifiable)
         assert isinstance(flat_map, VariationPointCapable)
+
+    def test_heritage_schema_parent_leads(self):
+        mro = FlatMap.__mro__
+        assert mro[1] is AtpBlueprintable
+        assert mro[2] is ARElement
+        assert mro[3] is PackageableElement
+        assert issubclass(FlatMap, AtpBlueprintable)
+        assert issubclass(FlatMap, ARElement)
+        assert issubclass(FlatMap, CollectableElement)
+        assert issubclass(FlatMap, Identifiable)
 
     def test_verbatim_class_docstring(self):
         """Test the class docstring is the spec Note verbatim (Table 14.1, wrap-normalised)"""

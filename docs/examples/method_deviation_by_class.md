@@ -860,6 +860,9 @@ inherited `VariationPointCapable` of `PackageableElement`, so the XSD `VARIATION
 | Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
 |---|---|---|---|---|---|
 | `instances` | `List[FlatInstanceDescriptor]` | `instance` | `FlatInstanceDescriptor` | aggr | - (conforms Table 14.1; spec-singular `*` name maps to the plural field + `createFlatInstanceDescriptor`/`getInstances` per Rule 0001.4/0001.6) |
+| — | — | — | — | — | XSD-BASE (2026-12-15 re-sync, accepted; schema wins per Rule 0001.2): Table 14.1 Base row lists parallel branches {ARElement, AtpBlueprintable} (both in the closure of ARElement/AtpBlueprintable), but the R23-11 XSD `FLAT-MAP` complexType (`AUTOSAR_00052.xsd` L59445) sequences `ATP-BLUEPRINTABLE` immediately before the own group → adopted `FlatMap(AtpBlueprintable, ARElement)`: schema parent leads, ARElement stays direct; AtpBlueprintable is an empty Table C.14 marker so no members move; MRO FlatMap→AtpBlueprintable→ARElement→PackageableElement→CollectableElement→Identifiable→…→ARObject→VariationPointCapable→ABC initializes every field once. No reader/writer change (shared `readIdentifiable`/`writeIdentifiable`). |
+
+**Note (2026-12-15 XSD-BASE re-sync):** reopened by commit `af5b8ff90` for the new `XSD-BASE` gate; schema parent `ATP-BLUEPRINTABLE` (→ `AtpBlueprintable`) now leads the diamond base while `ARElement` stays direct — `audit_class.py XSD-BASE` + `SPEC-BASE` both ok, no member relocation, reader/writer unchanged (shared ancestor helpers), new `test_heritage_schema_parent_leads` asserts the MRO. `# Spec verified: R23-11` withheld pending the 9b confirmation.
 
 ## `FlatInstanceDescriptor`
 - **PDF:** `AUTOSAR_CP_TPS_SystemTemplate.pdf`  | **page:** 967
