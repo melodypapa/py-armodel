@@ -9737,9 +9737,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeIdentifiable(child_element, mapping)
         self.setChildElementOptionalRefType(child_element, "BSW-BEHAVIOR-REF", mapping.getBswBehaviorRef())
         self.writeSwcBswRunnableMappings(child_element, mapping)
+        self.setChildElementOptionalRefType(child_element, "SWC-BEHAVIOR-REF", mapping.getSwcBehaviorRef())
         self.writeSwcBswSynchronizedModeGroups(child_element, mapping)
         self.writeSwcBswSynchronizedTriggers(child_element, mapping)
-        self.setChildElementOptionalRefType(child_element, "SWC-BEHAVIOR-REF", mapping.getSwcBehaviorRef())
 
     def writeEngineeringObject(self, element: ET.Element, engineering_obj: EngineeringObject):
         self.writeARObject(element, engineering_obj)

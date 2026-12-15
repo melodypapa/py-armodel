@@ -70,13 +70,17 @@ class SwcBswRunnableMapping(ARObject, VariationPointCapable):
         return self
 
 
-class SwcBswMapping(ARElement):
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure import AtpStructureElement  # noqa: E402
+
+
+class SwcBswMapping(AtpStructureElement, ARElement):
     """
     Maps an SwcInternalBehavior to an BswInternalBehavior. This is required to coordinate the API generation and the scheduling for AUTOSAR Service Components, ECU Abstraction Components and Complex Driver Components by the RTE and the BSW scheduling mechanisms.
     """
 
     # SwcBswMapping method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.46, p.110 (R23-11)
+    # Spec: R23-11/AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.46, p.110
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getBswBehaviorRef         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -91,6 +95,25 @@ class SwcBswMapping(ARElement):
     # [x] getSynchronizedTriggers   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setSynchronizedTriggers   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] addSynchronizedTrigger    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    #
+    # Base chain (Rule 0001.2 / XSD-BASE, 2026-12-16 re-sync): the R23-11
+    # SWC-BSW-MAPPING complexType (AUTOSAR_00052.xsd L116803) sequences
+    # AR-OBJECT -> REFERRABLE -> MULTILANGUAGE-REFERRABLE -> IDENTIFIABLE ->
+    # COLLECTABLE-ELEMENT -> PACKAGEABLE-ELEMENT -> AR-ELEMENT -> ATP-CLASSIFIER
+    # -> ATP-FEATURE -> ATP-STRUCTURE-ELEMENT -> SWC-BSW-MAPPING, so the schema
+    # parent group leads: SwcBswMapping(AtpStructureElement, ARElement). Both
+    # are named in Table 5.46's Base row (a diamond, not two parallel chains).
+    # AtpStructureElement is an empty R23-11 Table 5.5 marker (no own attributes),
+    # so no members move; ARElement stays direct so the PackageableElement ->
+    # CollectableElement -> Identifiable chain and VariationPointCapable remain.
+    # MRO = SwcBswMapping -> AtpStructureElement -> AtpClassifier -> AtpFeature
+    # -> ARElement -> ... -> ARObject -> VariationPointCapable -> ABC; every
+    # field initializes once via cooperative super().
+    #
+    # XML order (Rule 0029, 2026-12-16 re-sync): BSW-BEHAVIOR-REF ->
+    # RUNNABLE-MAPPINGS -> SWC-BEHAVIOR-REF -> SYNCHRONIZED-MODE-GROUPS ->
+    # SYNCHRONIZED-TRIGGERS. SWC-BEHAVIOR-REF was previously emitted/read last;
+    # the schema-validated round-trip rejected that order.
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)

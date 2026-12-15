@@ -9991,9 +9991,9 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIdentifiable(element, mapping)
         mapping.setBswBehaviorRef(self.getChildElementOptionalRefType(element, "BSW-BEHAVIOR-REF"))
         self.readSwcBswMappingSwcBswRunnableMappings(element, mapping)
+        mapping.setSwcBehaviorRef(self.getChildElementOptionalRefType(element, "SWC-BEHAVIOR-REF"))
         self.readSwcBswMappingSwcBswSynchronizedModeGroups(element, mapping)
         self.readSwcBswMappingSwcBswSynchronizedTriggers(element, mapping)
-        mapping.setSwcBehaviorRef(self.getChildElementOptionalRefType(element, "SWC-BEHAVIOR-REF"))
 
     def readValueSpecification(self, element: ET.Element, value_spec: ValueSpecification):
         self.readARObject(element, value_spec)

@@ -1,7 +1,12 @@
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.SwcBswMapping import SwcBswMapping, SwcBswRunnableMapping, SwcBswSynchronizedModeGroupPrototype, SwcBswSynchronizedTrigger
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure import AtpClassifier, AtpFeature, AtpStructureElement
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement, PackageableElement
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ElementCollection import CollectableElement
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components.InstanceRefs import PTriggerInAtomicSwcTypeInstanceRef
 
 
@@ -85,7 +90,7 @@ class TestSwcBswRunnableMapping:
 
 class TestSwcBswMapping:
     def test_spec_shape_and_notes(self):
-        assert SwcBswMapping.__bases__ == (ARElement,)
+        assert SwcBswMapping.__bases__ == (AtpStructureElement, ARElement)
         assert SwcBswMapping.__doc__.strip() == (
             "Maps an SwcInternalBehavior to an BswInternalBehavior. This is required to coordinate the API generation "
             "and the scheduling for AUTOSAR Service Components, ECU Abstraction Components and Complex Driver Components "
@@ -93,6 +98,28 @@ class TestSwcBswMapping:
         )
         assert SwcBswMapping.getBswBehaviorRef.__doc__.strip() == "The mapped BswInternalBehavior"
         assert SwcBswMapping.getSwcBehaviorRef.__doc__.strip() == "The mapped SwcInternalBehavior."
+
+    def test_heritage_schema_parent_leads(self):
+        """R23-11 SWC-BSW-MAPPING complexType sequences ATP-STRUCTURE-ELEMENT before the own group (XSD-BASE)."""
+        assert SwcBswMapping.__mro__[1] is AtpStructureElement
+        assert SwcBswMapping.__mro__[2] is AtpClassifier
+        assert SwcBswMapping.__mro__[3] is AtpFeature
+        assert SwcBswMapping.__mro__[4] is ARElement
+        assert SwcBswMapping.__mro__[5] is PackageableElement
+        assert SwcBswMapping.__mro__[6] is CollectableElement
+        assert issubclass(SwcBswMapping, AtpStructureElement)
+        assert issubclass(SwcBswMapping, ARElement)
+        assert issubclass(SwcBswMapping, Identifiable)
+        assert issubclass(SwcBswMapping, ARObject)
+        assert issubclass(SwcBswMapping, VariationPointCapable)
+
+    def test_inherited_levels_initialized_once(self):
+        parent = AUTOSAR.getInstance().createARPackage("AUTOSAR_Heritage")
+        mapping = SwcBswMapping(parent, "Map")
+        assert mapping.getShortName() == "Map"
+        assert mapping.parent is parent
+        assert mapping.atpFeatures == []
+        assert mapping.getRunnableMappings() == []
 
     def test_none_guards_are_noops(self):
         parent = AUTOSAR.getInstance()

@@ -411,6 +411,18 @@ unstamped/drifted (own queue row, not this pass).
 | — *(missing)* | `—` | `requiredModeGroupRef` | `Ref (ModeDeclarationGroupPrototype)` | Ref | missing |
 | — *(missing)* | `—` | `supportsAsynchronousModeSwitch` | `Boolean` | — | missing |
 
+## `SwcBswMapping`
+- **PDF:** `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf`  | **page:** 110
+- **Package:** `M2::AUTOSARTemplates::CommonStructure::SwcBswMapping`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/CommonStructure/SwcBswMapping.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| — | — | — | — | — | XSD-BASE (2026-12-16 re-sync, accepted; schema wins per Rule 0001.2): Table 5.46 Base row lists both `ARElement` and `AtpStructureElement` (plus their ancestors), but the R23-11 XSD `SWC-BSW-MAPPING` complexType (`AUTOSAR_00052.xsd` L116803) sequences `ATP-STRUCTURE-ELEMENT` immediately before the own group → adopted `SwcBswMapping(AtpStructureElement, ARElement)`: schema parent leads, `ARElement` stays direct so the `PackageableElement` → `CollectableElement` → `Identifiable` chain and `VariationPointCapable` remain; `AtpStructureElement` is an empty R23-11 Table 5.5 marker so no members move; MRO `SwcBswMapping`→`AtpStructureElement`→`AtpClassifier`→`AtpFeature`→`ARElement`→…→`ARObject`→`VariationPointCapable`→`ABC` initializes every field once. No reader/writer level change (empty schema group; shared `readIdentifiable`/`writeIdentifiable`). |
+| — | — | — | — | — | WRITE-ORDER (2026-12-16 re-sync, resolved): `writeSwcBswMapping` previously emitted `SWC-BEHAVIOR-REF` after the synchronized wrappers; the XSD order is `BSW-BEHAVIOR-REF` → `RUNNABLE-MAPPINGS` → `SWC-BEHAVIOR-REF` → `SYNCHRONIZED-MODE-GROUPS` → `SYNCHRONIZED-TRIGGERS`. Reader and writer now follow that order — the schema-validated round-trip test exposed the old order. |
+
+**Note (2026-12-16 XSD-BASE re-sync):** reopened by commit `af5b8ff90` for the new `XSD-BASE` gate; schema parent `ATP-STRUCTURE-ELEMENT` (→ `AtpStructureElement`) now leads the diamond base while `ARElement` stays direct — `audit_class.py` XSD-BASE/SPEC-BASE/SPECLINE/WRITE-ORDER all ok, no member relocation, inherited levels round-trip; new `test_heritage_schema_parent_leads` asserts the MRO. `# Spec verified: R23-11` written at 9b (user-confirmed 2026-12-16).
+
 ## `SwcBswSynchronizedModeGroupPrototype`
 - **PDF:** `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf`  | **page:** 111
 - **Package:** `M2::AUTOSARTemplates::CommonStructure::SwcBswMapping`
