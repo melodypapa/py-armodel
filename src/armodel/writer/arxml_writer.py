@@ -1053,6 +1053,12 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SoftwareCluster import Sy
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SoftwareCluster import SystemSignalGroupToCommunicationResourceMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     ApplicationErrorMapping,
+    ClientIdMapping,
+    ClientServerArrayElementMapping,
+    ClientServerArrayTypeMapping,
+    ClientServerCompositeTypeMapping,
+    ClientServerRecordElementMapping,
+    ClientServerRecordTypeMapping,
     ClientServerToSignalMapping,
     DataMapping,
     IndexedArrayElement,
@@ -10970,6 +10976,10 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "CAN-TP-CHANNEL")
             self.writeIdentifiable(child_element, channel)
             self.setChildElementOptionalPositiveInteger(child_element, "CHANNEL-ID", cast(Integer, channel.getChannelId()))
+            channel_mode = channel.getChannelMode()
+            if channel_mode is not None:
+                channel_mode_element = ET.SubElement(child_element, "CHANNEL-MODE")
+                channel_mode_element.text = channel_mode.getValue()
 
     def writeCanTpConfigTpChannels(self, element: ET.Element, config: CanTpConfig):
         channels = config.getTpChannels()
@@ -15655,6 +15665,69 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, key)
             self.writeARObject(child_element, mapping)
             self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
+
+    def writeClientIdMapping(self, element: ET.Element, key: str, mapping: ClientIdMapping):
+        if mapping is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARObject(child_element, mapping)
+            self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
+
+    def writeClientServerCompositeTypeMapping(self, element: ET.Element, mapping: ClientServerCompositeTypeMapping):
+        self.writeARObject(element, mapping)
+        self.setChildElementOptionalRefType(element, "ARGUMENT-REF", mapping.getArgument())
+
+    def writeClientServerArrayElementMapping(self, element: ET.Element, key: str, mapping: ClientServerArrayElementMapping):
+        if mapping is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARObject(child_element, mapping)
+            complex_type_mapping = mapping.getComplexTypeMapping()
+            if complex_type_mapping is not None:
+                complex_element = ET.SubElement(child_element, "COMPLEX-TYPE-MAPPING")
+                if isinstance(complex_type_mapping, ClientServerArrayTypeMapping):
+                    self.writeClientServerArrayTypeMapping(complex_element, "CLIENT-SERVER-ARRAY-TYPE-MAPPING", complex_type_mapping)
+                elif isinstance(complex_type_mapping, ClientServerRecordTypeMapping):
+                    self.writeClientServerRecordTypeMapping(complex_element, "CLIENT-SERVER-RECORD-TYPE-MAPPING", complex_type_mapping)
+                else:
+                    self.notImplemented("Unsupported ComplexTypeMapping %s" % type(complex_type_mapping))
+            self.setIndexedArrayElement(child_element, "INDEXED-ARRAY-ELEMENT", mapping.getIndexedArrayElement())
+            self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
+
+    def writeClientServerArrayTypeMapping(self, element: ET.Element, key: str, mapping: ClientServerArrayTypeMapping):
+        if mapping is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeClientServerCompositeTypeMapping(child_element, mapping)
+            array_element_mappings = mapping.getArrayElementMappings()
+            if len(array_element_mappings) > 0:
+                mappings_tag = ET.SubElement(child_element, "ARRAY-ELEMENT-MAPPINGS")
+                for array_element_mapping in array_element_mappings:
+                    self.writeClientServerArrayElementMapping(mappings_tag, "CLIENT-SERVER-ARRAY-ELEMENT-MAPPING", array_element_mapping)
+
+    def writeClientServerRecordElementMapping(self, element: ET.Element, key: str, mapping: ClientServerRecordElementMapping):
+        if mapping is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARObject(child_element, mapping)
+            self.setChildElementOptionalRefType(child_element, "APPLICATION-RECORD-ELEMENT-REF", mapping.getApplicationRecordElement())
+            complex_type_mapping = mapping.getComplexTypeMapping()
+            if complex_type_mapping is not None:
+                complex_element = ET.SubElement(child_element, "COMPLEX-TYPE-MAPPING")
+                if isinstance(complex_type_mapping, ClientServerArrayTypeMapping):
+                    self.writeClientServerArrayTypeMapping(complex_element, "CLIENT-SERVER-ARRAY-TYPE-MAPPING", complex_type_mapping)
+                elif isinstance(complex_type_mapping, ClientServerRecordTypeMapping):
+                    self.writeClientServerRecordTypeMapping(complex_element, "CLIENT-SERVER-RECORD-TYPE-MAPPING", complex_type_mapping)
+                else:
+                    self.notImplemented("Unsupported ComplexTypeMapping %s" % type(complex_type_mapping))
+            self.setChildElementOptionalRefType(child_element, "IMPLEMENTATION-RECORD-ELEMENT-REF", mapping.getImplementationRecordElement())
+            self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
+
+    def writeClientServerRecordTypeMapping(self, element: ET.Element, key: str, mapping: ClientServerRecordTypeMapping):
+        if mapping is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeClientServerCompositeTypeMapping(child_element, mapping)
+            record_element_mappings = mapping.getRecordElementMappings()
+            if len(record_element_mappings) > 0:
+                mappings_tag = ET.SubElement(child_element, "RECORD-ELEMENT-MAPPINGS")
+                for record_element_mapping in record_element_mappings:
+                    self.writeClientServerRecordElementMapping(mappings_tag, "CLIENT-SERVER-RECORD-ELEMENT-MAPPING", record_element_mapping)
 
     def writeDataMapping(self, element: ET.Element, mapping: DataMapping):
         self.writeARObject(element, mapping)

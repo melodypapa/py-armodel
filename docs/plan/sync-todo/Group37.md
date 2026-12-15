@@ -41,21 +41,21 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-14 (audit PASS — BLOCK/ROWS/LOCATION/BASE/WRITE-ORDER/XSD-MEMBERS/CITATION clean; 2 INFO hand-offs answered: single XML element so WRITE-ORDER trivial, `systemSig nal`→`systemSignal` space-wrap normalized per XSD mmt.qualifiedName; 11 focused tests passed incl. 0022 gate, coverage snippet ok, npm run lint incl. ty clean, black-check clean, integration round-trip 50 passed); 9b user-confirmed 2026-12-14 (approve & finish): stamp `# Spec verified: R4.1.3` written (stamp commit: 9fb6d8b27).
 
-- [ ] `BswDebugInfo` — Identifiable — legacy: R23-11 XSD `BSW-DEBUG-INFO` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_BSWModuleDescriptionTemplate.pdf` (Table 7.2)
+- [x] `BswDebugInfo` — Identifiable — legacy: R23-11 XSD `BSW-DEBUG-INFO` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_BSWModuleDescriptionTemplate.pdf` (Table 7.2) — stamped R4.1.3 2026-12-15 (user 9b confirmation; stamp commit: 0949c1468)
   - module: M2/AUTOSARTemplates/BswModuleTemplate/BswImplementation.py
   - spec package: `AUTOSAR Templates::BswModuleTemplate::BswImplementation::BswDebugInfo`
   - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_BSWModuleDescriptionTemplate.pdf Table 7.2 (no R23-11 table) + the R23-11 XSD documentation
   - [x] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
   - [x] Step 5 — Write reader/writer round-trip test (Red)
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15 (audit PASS × BswDebugInfo+BswImplementation — BLOCK/ROWS/LOCATION/BASE/WRITE-ORDER/XSD-MEMBERS/XSD-REMOVED/SPECLINE-dual/STAMP clean; INFO hand-offs: NAME on BswDebugInfo answered by 9b eye check, XSD-MEMBERS covers VARIATION-POINT through the readIdentifiable/writeIdentifiable base VP slot; class model tests 20 passed + parser/writer folders 11,155 passed + Rule 0022 gate 3 passed + coverage snippet PASS; npm run lint incl. ty clean; black-check clean; integration round-trip 50 passed); 9b deferred to batch confirmation (user instruction); sync commit `5462b2051`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15 (this session's battery: audit PASS × BswDebugInfo+BswImplementation — BLOCK/ROWS/LOCATION/BASE/WRITE-ORDER/XSD-MEMBERS/XSD-REMOVED/SPECLINE-dual/STAMP clean; INFO hand-offs: NAME on BswDebugInfo answered by 9b eye check, XSD-MEMBERS covers VARIATION-POINT through the readIdentifiable/writeIdentifiable base VP slot; class model tests 20 passed + parser/writer tests 9 passed + Rule 0022 gate 3 passed + coverage snippet PASS; npm run lint incl. ty clean; black-check clean; integration round-trip 49 passed / 1 known-baseline failure test_roundtrip_all_files, no BswDebugInfo element in any failing diff); 9b user-confirmed 2026-12-15 (approve & finish, incl. Rule 0019 legacy merge): stamp `# Spec verified: R4.1.3` written (stamp commit: 0949c1468).
   - Step 1 note: Table 7.2, p.129 (`pdf_page.py`); space-wrapped identifiers normalized (`localDebug Data`→`localDebugData`, `parameter AccessedF orDebug`→`parameterAccessedForDebug`, `variableAc cessedFor Debug`→`variableAccessedForDebug`, `DataTypeEleme nt`→`ImplementationDataTypeElement`). Base chain ends at Identifiable. R23-11 XSD group elements: LOCAL-DEBUG-DATAS (wrapper → IMPLEMENTATION-DATA-TYPE-ELEMENT `*`), PARAMETER-ACCESSED-FOR-DEBUG-REFS (wrapper, DEST=PARAMETER-DATA-PROTOTYPE--SUBTYPES-ENUM), VARIABLE-ACCESSED-FOR-DEBUG-REFS (wrapper, DEST=VARIABLE-DATA-PROTOTYPE--SUBTYPES-ENUM), VARIATION-POINT (sequenceOffset 10000). VARIATION-POINT kept out: R4.1.3 Table 7.2 has no such attribute row (Rule 0015 — PDF wins); the atpVariation belongs to the BswImplementation.debugInfo association (XSD "Applicable for: BswImplementation.debugInfo"; `vh.variationPointApplicable="false"` on localDebugData) — accepted deviation, tracker row. Parent attachment: R4.1.3 Table 7.1, p.125 (`BswImplementation.debugInfo`, BswDebugInfo, 0..1, aggr, atpVariation) dropped from the R23-11 table while the R23-11 XSD BSW-IMPLEMENTATION group still declares DEBUG-INFOS → Rule 0019 legacy combine member on the stamped BswImplementation (dual `# Spec:` line; note: the generated backlog hint names the member `debugInfos`, the spec table says `debugInfo` 0..1 — spec table wins). Member types exist: ImplementationDataTypeElement (CommonStructure/ImplementationDataTypes.py, reaches Referrable → create factory), refs via RefType DEST. Accessor shapes per Rule 0001.6: `createLocalDebugData(short_name)`+`getLocalDebugDatas`, add/get ref pairs, `createDebugInfo(short_name)`+`getDebugInfo`.
 
-- [ ] `CanNmRangeConfig` — ARObject — legacy: R23-11 XSD `CAN-NM-RANGE-CONFIG` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.199)
+- [x] `CanNmRangeConfig` — ARObject — legacy: R23-11 XSD `CAN-NM-RANGE-CONFIG` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.199) — stamped R4.1.3 2026-12-15 (user 9b confirmation; stamp commit: 4c0029232)
   - module: M2/AUTOSARTemplates/SystemTemplate/NetworkManagement.py
   - spec package: `AUTOSAR Templates::SystemTemplate::NetworkManagement::CanNmRangeConfig`
   - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.199 (no R23-11 table) + the R23-11 XSD documentation
@@ -67,71 +67,73 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15 (this session's battery: audit PASS × CanNmRangeConfig+CanNmNode — BLOCK/ROWS/LOCATION/BASE/WRITE-ORDER/XSD-MEMBERS/XSD-REMOVED/SPEC-BASE/XSD-BASE/CITATION clean; WARN on CanNmNode XSD-MEMBERS answered: `CAN-XL-NM-PROPS` XSD-only, absent from both PDF tables, stays unmodeled per Rule 0015, pre-existing on already-stamped CanNmNode; class model tests 8 passed + parser/writer tests 12 passed + Rule 0022 gate 3 passed + coverage snippet PASS; npm run lint incl. ty clean; black-check clean; integration round-trip 49 passed / 1 known-baseline failure test_roundtrip_all_files, no CanNmRangeConfig element in any failing diff); 9b user-confirmed 2026-12-15 (approve & finish, incl. Rule 0019 legacy merge): stamp `# Spec verified: R4.1.3` written (stamp commit: 4c0029232).
 
-- [ ] `CanTpChannelModeType` — ARObject — legacy: R23-11 XSD `CAN-TP-CHANNEL-MODE-TYPE` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.200, p.389)
-  - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
-  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 6.200, p.389 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+- [x] `CanTpChannelModeType` — ARObject — legacy: R23-11 XSD `CAN-TP-CHANNEL-MODE-TYPE` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.200, p.389) — stamped R4.3.1 2026-12-15 (user 9b confirmation; stamp commit: e756200e9)
+  - module: M2/AUTOSARTemplates/SystemTemplate/TransportProtocols/__init__.py (resolved from the spec Package row; sibling enums live here)
+  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 6.200, p.389 (no R23-11 table) + the R23-11 XSD documentation
+  - Step 1 note: Table 6.200 is an **Enumeration** table (not Class), so this is an `AREnum`, not an ARObject class — the generated backlog's `ARObject` base hint is overridden by the PDF (Rule 0015). 2 Literal rows: `fullDuplex Mode`→`fullDuplexMode` (Tags `atp.EnumerationValue=0`) and `halfDuplex Mode`→`halfDuplexMode` (`=1`), space-wrapped per XSD `mmt.qualifiedName`. Class Note: "The CAN Transport Layer supports half and full duplex channel modes." R23-11 XSD complexType `CAN-TP-CHANNEL-MODE-TYPE` + simpleType `--SIMPLE` both `atp.Status="removed"` (since 4.4.0) with facets `FULL-DUPLEX-MODE`/`HALF-DUPLEX-MODE` (literal indices 0/1); enum table lives in R4.1.3/R4.2.1/R4.3.1 corpora (newest = R4.3.1). Page p.389 confirmed with `pdf_page.py --table 6.200`. Parent attachment: R4.3.1 Table 6.199 `CanTpChannel.channelMode` (1, attr, CanTpChannelModeType) dropped from R23-11 Table 6.252 while XSD `CAN-TP-CHANNEL` group still declares `CHANNEL-MODE` (`atp.Status="removed"`) → Rule 0019 legacy combine member on `CanTpChannel` (dual `# Spec:` line); enum has no short name → `setChannelMode`/`getChannelMode`. R23-11 writer override omits the removed `CHANNEL-MODE` (Rule 0030); base writer emits it. Reader/writer follow the sibling `CanTpAddressingFormatType`/`ADDRESSING-FORMAT` pattern (element text = XSD facet).
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy rows: enum class + CanTpChannel.channelMode combine + R23-11 writer override)
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15 (this session's battery: audit PASS × CanTpChannelModeType+CanTpChannel — BLOCK/ROWS/LOCATION/BASE/WRITE-ORDER/XSD-MEMBERS/XSD-REMOVED/VERSION/CITATION clean; model tests 68 passed + parser/writer tests 121 passed + Rule 0022 gate 3 passed + coverage snippet PASS; npm run lint incl. ty clean; black-check clean; p.389 confirmed via pdf_page.py; integration round-trip 49 passed / 1 known-baseline failure test_roundtrip_all_files, `CHANNEL-MODE` in zero failing diffs); 9b user-confirmed 2026-12-15 (approve & finish, incl. both Rule 0019 legacy merges): stamp `# Spec verified: R4.3.1` written (stamp commit: e756200e9).
 
-- [ ] `ClientIdMapping` — ARObject — legacy: R23-11 XSD `CLIENT-ID-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.22)
+- [x] `ClientIdMapping` — ARObject — legacy: R23-11 XSD `CLIENT-ID-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.22) — stamped R4.1.3 2026-12-15 (user 9b confirmation; stamp commit: d26d12522)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::DataMapping::ClientIdMapping`
-  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.22 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Step 1 note: Table 5.22, p.135 (`pdf_page.py`); Class, Base `ARObject`, Package `M2::AUTOSARTemplates::SystemTemplate::DataMapping` (matches module). Class Note: "In case of a server on one ECU with multiple clients on other ECUs, the client server communication shall use different unique COM signals and signal groups for each client to allow the identification of the client associated with each system signal. The ClientId is mapped to the requestGroup and to the responseGroup." Single attribute `systemSig nal`→`systemSignal` (space-wrap normalized per XSD `mmt.qualifiedName` = `ClientIdMapping.systemSignal`), type `SystemSignal`/`ref` → `Optional[RefType]`, Mul `1` → optional, Note "Reference to the SystemSignal with the ClientID." R23-11 XSD group `CLIENT-ID-MAPPING` (L16901) + complexType (L16926) both `atp.Status="removed"`; group element `SYSTEM-SIGNAL-REF` (DEST `SYSTEM-SIGNAL--SUBTYPES-ENUM`, minOccurs 0). Parent `ClientServerToSignalGroupMapping.clientID` dropped from R23-11 while XSD group still declares `CLIENT-ID` (L17869) — parent unmodeled, no combine member (same as `ApplicationErrorMapping`). Template: `ApplicationErrorMapping` (same module/corpus/XSD shape).
+  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.22 (no R23-11 table) + the R23-11 XSD documentation
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15 (audit PASS × ClientIdMapping — BLOCK/ROWS/LOCATION/BASE/SPEC-BASE/XSD-BASE/WRITE-ORDER/XSD-MEMBERS/NAME hand-offs answered; class model test 2 passed + parser/writer folders 11168 passed / 5 confirmed clean-HEAD baseline failures (2 CanTp `FULL` enum + 3 GBK `read_text`) + 0022 gate 3 passed + coverage snippet PASS; npm run lint incl. ty clean; black-check clean; integration round-trip 49 passed / 1 known-baseline failure test_roundtrip_all_files, 0 CLIENT-ID occurrences in failing log); 9b user-confirmed 2026-12-15 (approve & finish): stamp `# Spec verified: R4.1.3` written (stamp commit: d26d12522).
 
-- [ ] `ClientServerArrayElementMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-ARRAY-ELEMENT-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.29)
+- [x] `ClientServerArrayElementMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-ARRAY-ELEMENT-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.29) — stamped R4.1.3 2026-12-15 (user 9b confirmation; stamp commit: 68ae87bd2)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::DataMapping::ClientServerArrayElementMapping`
-  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.29 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.29 (no R23-11 table) + the R23-11 XSD documentation
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [x] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `ClientServerArrayTypeMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-ARRAY-TYPE-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.28)
+- [x] `ClientServerArrayTypeMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-ARRAY-TYPE-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.28) — stamped R4.1.3 2026-12-15 (user 9b confirmation; stamp commit: 68ae87bd2)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::DataMapping::ClientServerArrayTypeMapping`
-  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.28 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.28 (no R23-11 table) + the R23-11 XSD documentation
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [x] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `ClientServerCompositeTypeMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-COMPOSITE-TYPE-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.27)
+- [x] `ClientServerCompositeTypeMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-COMPOSITE-TYPE-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.27) — stamped R4.1.3 2026-12-15 (user 9b confirmation; stamp commit: 68ae87bd2)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::DataMapping::ClientServerCompositeTypeMapping`
-  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.27 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.27 (no R23-11 table) + the R23-11 XSD documentation
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [x] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `ClientServerPrimitiveTypeMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.26)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
@@ -146,31 +148,31 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `ClientServerRecordElementMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-RECORD-ELEMENT-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.32)
+- [x] `ClientServerRecordElementMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-RECORD-ELEMENT-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.32) — stamped R4.1.3 2026-12-15 (user 9b confirmation; stamp commit: 68ae87bd2)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::DataMapping::ClientServerRecordElementMapping`
-  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.32 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.32 (no R23-11 table) + the R23-11 XSD documentation
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [x] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `ClientServerRecordTypeMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-RECORD-TYPE-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.30)
+- [x] `ClientServerRecordTypeMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-RECORD-TYPE-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.30) — stamped R4.1.3 2026-12-15 (user 9b confirmation; stamp commit: 68ae87bd2)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::DataMapping::ClientServerRecordTypeMapping`
-  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.30 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.30 (no R23-11 table) + the R23-11 XSD documentation
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [x] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `ClientServerToSignalGroupMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.21)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py

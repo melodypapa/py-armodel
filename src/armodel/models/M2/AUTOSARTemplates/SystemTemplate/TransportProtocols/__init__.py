@@ -122,17 +122,23 @@ class CanTpChannel(Identifiable, VariationPointCapable):
     """
 
     # CanTpChannel method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 6.252, p.608
+    # Spec: AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 6.252, p.608 (R23-11)
+    # Spec: R4.3.1/AUTOSAR_TPS_SystemTemplate.pdf, Table 6.199, p.389 (R4.3.1)
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getChannelId [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setChannelId [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] getChannelId    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setChannelId    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getChannelMode  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
+    # [x] setChannelMode  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
 
         # The id of the channel. The value shall be unique for each channel.
         self.channelId: Optional[PositiveInteger] = None
+
+        # The CAN Transport Layer supports half and full duplex channel modes.
+        self.channelMode: Optional[CanTpChannelModeType] = None
 
     def getChannelId(self) -> Optional[PositiveInteger]:
         """The id of the channel. The value shall be unique for each channel."""
@@ -146,6 +152,46 @@ class CanTpChannel(Identifiable, VariationPointCapable):
         if value is not None:
             self.channelId = value
         return self
+
+    def getChannelMode(self) -> Optional[CanTpChannelModeType]:
+        """The CAN Transport Layer supports half and full duplex channel modes."""
+        return self.channelMode
+
+    def setChannelMode(self, value: Optional[CanTpChannelModeType]) -> CanTpChannel:
+        """
+        The CAN Transport Layer supports half and full duplex channel modes.
+        A None value is a no-op and does not overwrite an existing channelMode.
+        """
+        if value is not None:
+            self.channelMode = value
+        return self
+
+
+class CanTpChannelModeType(AREnum):
+    """The CAN Transport Layer supports half and full duplex channel modes."""
+
+    # CanTpChannelModeType method parity checklist:
+    # Spec: R4.3.1/AUTOSAR_TPS_SystemTemplate.pdf, Table 6.200, p.389 (R4.3.1)
+    # Spec verified: R4.3.1
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # (no methods) — serialized as value form on CanTpChannel.channelMode
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1
+
+    # full duplex channel mode Tags: atp.EnumerationValue=0
+    # Active PDF literal (R4.1.3-R4.3.1 tables); atp.Status=removed in R23-11/R26-11 XSD (since 4.4.0)
+    ENUM_FULL_DUPLEX_MODE = "FULL-DUPLEX-MODE"
+
+    # half duplex channel mode Tags: atp.EnumerationValue=1
+    # Active PDF literal (R4.1.3-R4.3.1 tables); atp.Status=removed in R23-11/R26-11 XSD (since 4.4.0)
+    ENUM_HALF_DUPLEX_MODE = "HALF-DUPLEX-MODE"
+
+    def __init__(self):
+        super().__init__(
+            [
+                CanTpChannelModeType.ENUM_FULL_DUPLEX_MODE,
+                CanTpChannelModeType.ENUM_HALF_DUPLEX_MODE,
+            ]
+        )
 
 
 class CanTpAddressingFormatType(AREnum):

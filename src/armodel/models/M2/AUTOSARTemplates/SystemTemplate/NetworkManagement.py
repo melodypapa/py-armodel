@@ -412,6 +412,7 @@ class CanNmRangeConfig(ARObject):
 
     # CanNmRangeConfig method parity checklist:
     # Spec: R4.1.3/AUTOSAR_TPS_SystemTemplate.pdf, Table 6.199, p.336 (R4.1.3)
+    # Spec verified: R4.1.3
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
     # [x] getLowerCanId  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3

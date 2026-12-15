@@ -5,6 +5,9 @@ from typing import Optional
 from armodel.writer.arxml_writer import (
     ET,
     ARXMLWriter,
+    CanTpChannel,
+    ClientServerArrayElementMapping,
+    ClientServerRecordElementMapping,
     DataMapping,
     DiagnosticEventInfoNeeds,
     DiagnosticEventNeeds,
@@ -54,7 +57,35 @@ class ARXMLWriterR23_11(ARXMLWriter):
         if affection.getAffectionKind() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "AFFECTION-KIND", "R23-11")
 
+    def writeClientServerArrayElementMapping(self, element: ET.Element, key: str, mapping: ClientServerArrayElementMapping):
+        if mapping is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARObject(child_element, mapping)
+            if mapping.getComplexTypeMapping() is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "COMPLEX-TYPE-MAPPING", "R23-11")
+            self.setIndexedArrayElement(child_element, "INDEXED-ARRAY-ELEMENT", mapping.getIndexedArrayElement())
+            self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
+
+    def writeClientServerRecordElementMapping(self, element: ET.Element, key: str, mapping: ClientServerRecordElementMapping):
+        if mapping is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARObject(child_element, mapping)
+            self.setChildElementOptionalRefType(child_element, "APPLICATION-RECORD-ELEMENT-REF", mapping.getApplicationRecordElement())
+            if mapping.getComplexTypeMapping() is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "COMPLEX-TYPE-MAPPING", "R23-11")
+            self.setChildElementOptionalRefType(child_element, "IMPLEMENTATION-RECORD-ELEMENT-REF", mapping.getImplementationRecordElement())
+            self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
+
     # BEGIN GENERATED VERSION OVERRIDES
+    def writeCanTpChannel(self, element: ET.Element, channel: CanTpChannel):
+        self.logger.debug("write CanTpChannel %s" % channel.getShortName())
+        child_element = ET.SubElement(element, "CAN-TP-CHANNEL")
+        self.writeIdentifiable(child_element, channel)
+        self.setChildElementOptionalPositiveInteger(child_element, "CHANNEL-ID", cast(Integer, channel.getChannelId()))
+        if channel.getChannelMode() is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "CHANNEL-MODE", "R23-11")
+        self.writeVariationPointCapable(child_element, channel)
+
     def writeDataMapping(self, element: ET.Element, mapping: DataMapping):
         self.writeARObject(element, mapping)
         if mapping.getCommunicationDirection() is not None:
