@@ -5732,3 +5732,15 @@ No deviations — all four Table 4.2 `Attribute` rows modeled 1:1 in displayed o
 | `serviceInstance` | `Optional[RefType]` | `serviceInstance` | `RefType` (DEST `ADAPTIVE-PLATFORM-SERVICE-INSTANCE--SUBTYPES-ENUM`) | ref `0..1` | `legacy (last live R22-11); removed in R23-11` — XSD `SERVICE-INSTANCE-REF` (L19365, `atp.Status="removed"`); docstring verbatim from R22-11/R23-11 XSD documentation |
 
 **Note:** Synced 2026-12-15 as an XSD-only class (no PDF/markdown table in any corpus). Last live release R22-11 (`AUTOSAR_00051.xsd`): `atp.Status="candidate"`; removed in R23-11 (`AUTOSAR_00052.xsd`). Class/member Notes copied verbatim from the XSD `xsd:documentation` (identical in R22-11 and R23-11). Module is a new leaf module `IdentityAccessManagement.py` under `PlatformModuleDeployment/` (ARPackage-derived classes live in a separate module to avoid the import cycle; exported via lazy PEP 562 `__getattr__`). `ARPackage.createComFindServiceGrant` factory + `XCP`-style parser tag dispatch + writer isinstance dispatch added. Rule 0030 R23-11 writer override drops both removed ref elements (hand-added; generator cannot derive — no R4.3.1 group). Stamp `# XSD verified: AUTOSAR_00051.xsd` (last live release) — written only after 9b confirmation.
+## `WarningIndicatorRequestedBitNeeds`
+- **PDF:** `AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf`  | **page:** 811 (Table 13.61)
+- **Package:** `M2::AUTOSARTemplates::CommonStructure::ServiceNeeds`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/CommonStructure/ServiceNeeds.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| — | — | — | — | — | XSD-BASE (2026-12-16 re-sync, accepted; schema wins per Rule 0001.2): R23-11 Table 13.61 Base row names both `DiagnosticCapabilityElement` and `ServiceNeeds`; `DiagnosticCapabilityElement` (Table 13.15) already derives from `ServiceNeeds`, so this is a single chain, not a diamond. XSD `WARNING-INDICATOR-REQUESTED-BIT-NEEDS` complexType (`AUTOSAR_00052.xsd` L130845) sequences `SERVICE-NEEDS` → `DIAGNOSTIC-CAPABILITY-ELEMENT` → own empty group → effective base `WarningIndicatorRequestedBitNeeds(DiagnosticCapabilityElement)`. `DiagnosticCapabilityElement` is abstract with 3 own attributes (audiences/diagRequirement/securityAccessLevel), so no members move; the inherited level is now covered by `readDiagnosticCapabilityElement`/`writeDiagnosticCapabilityElement` instead of the bare ServiceNeeds helpers (old reader/writer silently dropped AUDIENCES/DIAG-REQUIREMENT/SECURITY-ACCESS-LEVEL). |
+
+**Note (2026-12-16 XSD-BASE re-sync):** reopened by commit `af5b8ff90` for the new `XSD-BASE` gate; schema parent `DIAGNOSTIC-CAPABILITY-ELEMENT` leads, no member relocation. `audit_class.py` initially mis-resolved the Base row to R26-11 Table 13.61 (renumbered `DoIpActivationLineNeeds`); citation canonicalized to `R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 13.61, p.811` (explicit corpus prefix, no bare suffix) so SPEC-BASE/CITATION resolve against the defining R23-11 table. `# Spec verified: R23-11` withheld pending the 9b confirmation.
+
+

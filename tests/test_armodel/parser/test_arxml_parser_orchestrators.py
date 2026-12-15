@@ -902,6 +902,25 @@ class TestServiceNeedsHandlers:
         parser.readWarningIndicatorRequestedBitNeeds(element, needs)
         assert needs.getShortName() == "warningNeeds"
 
+    def test_readWarningIndicatorRequestedBitNeeds_diagnostic_capability_level(self, parser):
+        from armodel.models import ApplicationSwComponentType
+
+        swc = ApplicationSwComponentType(parent=_autosar_root(), short_name="swc")
+        behavior = swc.createSwcInternalBehavior("bh")
+        dependency = behavior.createSwcServiceDependency("dep")
+        element = _snip(
+            "<SHORT-NAME>warningNeeds</SHORT-NAME>"
+            "<AUDIENCES><AUDIENCE>DEVELOPMENT</AUDIENCE></AUDIENCES>"
+            "<DIAG-REQUIREMENT>REQ-42</DIAG-REQUIREMENT>"
+            "<SECURITY-ACCESS-LEVEL>2</SECURITY-ACCESS-LEVEL>",
+            root_tag="WARNING-INDICATOR-REQUESTED-BIT-NEEDS",
+        )
+        needs = dependency.createWarningIndicatorRequestedBitNeeds("warningNeeds")
+        parser.readWarningIndicatorRequestedBitNeeds(element, needs)
+        assert [audience.getValue() for audience in needs.getAudiences()] == ["DEVELOPMENT"]
+        assert needs.getDiagRequirement().getValue() == "REQ-42"
+        assert needs.getSecurityAccessLevel().getValue() == 2
+
     def test_readDltUserNeeds_minimal(self, parser):
         from armodel.models import ApplicationSwComponentType
 

@@ -5,6 +5,7 @@ in the AUTOSAR CommonStructure ServiceNeeds module.
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import (
+    DiagnosticCapabilityElement,
     ServiceNeeds,
     WarningIndicatorRequestedBitNeeds,
 )
@@ -21,6 +22,22 @@ class TestWarningIndicatorRequestedBitNeeds:
 
         assert isinstance(needs, ServiceNeeds)
         assert needs.getShortName() == "TestWarningIndicatorRequestedBitNeeds"
+
+    def test_heritage_schema_parent_leads(self):
+        """R23-11 Table 13.61 Base row names DiagnosticCapabilityElement; the XSD sequences it before the own group."""
+        assert WarningIndicatorRequestedBitNeeds.__bases__ == (DiagnosticCapabilityElement,)
+        assert WarningIndicatorRequestedBitNeeds.__mro__[1] is DiagnosticCapabilityElement
+        assert WarningIndicatorRequestedBitNeeds.__mro__[2] is ServiceNeeds
+        assert issubclass(WarningIndicatorRequestedBitNeeds, DiagnosticCapabilityElement)
+        assert issubclass(WarningIndicatorRequestedBitNeeds, ServiceNeeds)
+
+    def test_inherited_diagnostic_capability_level_initialized_once(self):
+        parent = AUTOSAR.getInstance().createARPackage("AUTOSAR_Heritage")
+        needs = WarningIndicatorRequestedBitNeeds(parent, "Warn")
+        assert needs.getShortName() == "Warn"
+        assert needs.getAudiences() == []
+        assert needs.getDiagRequirement() is None
+        assert needs.getSecurityAccessLevel() is None
 
     def test_class_docstring_is_spec_note(self):
         """Test that the class docstring carries the spec Note verbatim (Table 13.61)"""

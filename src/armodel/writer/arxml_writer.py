@@ -7531,7 +7531,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeWarningIndicatorRequestedBitNeeds(self, element: ET.Element, needs: WarningIndicatorRequestedBitNeeds):
         child_element = ET.SubElement(element, "WARNING-INDICATOR-REQUESTED-BIT-NEEDS")
         self.logger.debug("write WarningIndicatorRequestedBitNeeds %s" % needs.getShortName())
-        self.writeServiceNeeds(child_element, needs)
+        self.writeDiagnosticCapabilityElement(child_element, needs)
 
     def writeSupervisedEntityNeeds(self, element: ET.Element, needs: SupervisedEntityNeeds):
         child_element = ET.SubElement(element, "SUPERVISED-ENTITY-NEEDS")
