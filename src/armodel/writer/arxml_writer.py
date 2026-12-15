@@ -1322,6 +1322,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
     NmPdu,
     NPdu,
     Pdu,
+    XcpPdu,
     PduTriggering,
     PdurIPduGroup,
     SecureCommunicationAuthenticationProps,
@@ -10883,6 +10884,11 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeNPdu(self, element: ET.Element, pdu: NPdu):
         self.logger.debug("Write NPdu <%s>" % pdu.getShortName())
         child_element = ET.SubElement(element, "N-PDU")
+        self.writeIPdu(child_element, pdu)
+
+    def writeXcpPdu(self, element: ET.Element, pdu: XcpPdu):
+        self.logger.debug("Write XcpPdu <%s>" % pdu.getShortName())
+        child_element = ET.SubElement(element, "XCP-PDU")
         self.writeIPdu(child_element, pdu)
 
     def writeDcmIPdu(self, element: ET.Element, pdu: DcmIPdu):
@@ -21229,6 +21235,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeNmPdu(element, ar_element)
         elif isinstance(ar_element, NPdu):
             self.writeNPdu(element, ar_element)
+        elif isinstance(ar_element, XcpPdu):
+            self.writeXcpPdu(element, ar_element)
         elif isinstance(ar_element, DcmIPdu):
             self.writeDcmIPdu(element, ar_element)
         elif isinstance(ar_element, J1939DcmIPdu):
