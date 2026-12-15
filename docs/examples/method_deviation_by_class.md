@@ -5497,6 +5497,71 @@ No deviations — all four Table 4.2 `Attribute` rows modeled 1:1 in displayed o
 
 **Note:** Synced 2026-12-15 from R4.1.3 Table 5.22 (page 135 confirmed with `pdf_page.py`). Normalized the PDF-extraction space-wrapped identifier (`systemSig nal` → `systemSignal`) per XSD `mmt.qualifiedName="ClientIdMapping.systemSignal"`; accessor naming matches the already user-confirmed sibling `ApplicationErrorMapping` (same module/corpus/XSD shape, audit `NAME` hand-off). Most-derived base `ARObject`; class docstring and the single member Note copied verbatim. Reader/writer reach `readARObject`/`writeARObject` exactly once each and read/write the one XSD group element `SYSTEM-SIGNAL-REF`. No integration fixture carries this element (round-trip covered by the parser/writer test files). Stamp withheld — written only after 9b confirmation.
 
+## `ClientServerCompositeTypeMapping`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.1.3)  | **page:** 136 (Table 5.27)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::DataMapping`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/DataMapping.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `ClientServerCompositeTypeMapping` (class) | `ARObject` (abstract) | `ClientServerCompositeTypeMapping` | `ARObject` | class | `legacy (R4.1.3 Table 5.27, p.136); removed in R23-11, kept because the R23-11 XSD still declares it` — group `CLIENT-SERVER-COMPOSITE-TYPE-MAPPING` (`AUTOSAR_00052.xsd` L17159) and complexType both carry `atp.Status="removed"`; no R23-11 table, but R4.1.3 documents the class, so a schema-valid document carrying it must round-trip |
+| `argument` | `Optional[RefType]` | `argument` | `ArgumentDataPrototype` | ref | multiplicity `0..1` → `Optional[RefType]`; XSD `ARGUMENT-REF` DEST `ARGUMENT-DATA-PROTOTYPE--SUBTYPES-ENUM`; audit `NAME` hand-off: field name verbatim from the spec `Attribute` column, no `Ref` suffix (matches XSD `mmt.qualifiedName`) |
+
+**Note:** Synced 2026-12-15 from R4.1.3 Table 5.27 (p.136). Abstract class (`ClientServerCompositeTypeMapping (abstract)` header) with a concrete `__init__` guard; owns the reusable `readClientServerCompositeTypeMapping`/`writeClientServerCompositeTypeMapping` helpers (Rule 0001.7) called by its concrete subclasses. Class/member Notes copied verbatim. Audit `XSD-BASE` INFO: no complexType sequence resolved for this group by the audit reader; verified by hand — R4.1.3 `Base` row is `ARObject` and the R23-11 complexType sequences `AR:AR-OBJECT` → `AR:CLIENT-SERVER-COMPOSITE-TYPE-MAPPING`. Stamp withheld — written only after 9b confirmation.
+
+## `ClientServerArrayElementMapping`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.1.3)  | **page:** 137 (Table 5.29)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::DataMapping`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/DataMapping.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `ClientServerArrayElementMapping` (class) | `ARObject` | `ClientServerArrayElementMapping` | `ARObject` | class | `legacy (R4.1.3 Table 5.29, p.137); removed in R23-11, kept because the R23-11 XSD still declares it` — group `CLIENT-SERVER-ARRAY-ELEMENT-MAPPING` (`AUTOSAR_00052.xsd` L17062) and complexType (L17107) both carry `atp.Status="removed"`; schema-valid documents carrying it must round-trip |
+| `complexTypeMapping` | `Optional[ClientServerCompositeTypeMapping]` | `complexTypeMapping` | `ClientServerCompositeTypeMapping` | aggr | `legacy (R4.1.3 Table 5.29, p.137); removed in R23-11, kept because the R23-11 XSD still declares it` — `COMPLEX-TYPE-MAPPING` group element (L17073) carries `atp.Status="removed"`; choice dispatch to `ClientServerArrayTypeMapping` / `ClientServerRecordTypeMapping` (both synced in this dependency-first batch) |
+| `indexedArrayElement` | `Optional[IndexedArrayElement]` | `indexedArrayElement` | `IndexedArrayElement` | aggr | multiplicity PDF `1`, XSD element `INDEXED-ARRAY-ELEMENT` `minOccurs="0"`; modeled optional so XSD validation passes — accepted XSD-vs-table discrepancy |
+| `systemSignal` | `Optional[RefType]` | `systemSignal` | `SystemSignal` | ref | audit `NAME` hand-off: space-wrap `systemSig nal` normalized per XSD `mmt.qualifiedName="ClientServerArrayElementMapping.systemSignal"`; no `Ref` suffix (matches the confirmed `ClientIdMapping` sibling); multiplicity `0..1` |
+
+**Note:** Synced 2026-12-15 from R4.1.3 Table 5.29 (p.137). All forward-reference member types were synced first in this dependency-first batch (user decision 2026-12-15) — no Rule 0001.10 placeholder remains. Class/member Notes copied verbatim. Reader/writer reach `readARObject`/`writeARObject` exactly once and read/write all three XSD group elements in `sequenceOffset` order. Stamp withheld — written only after batch 9b confirmation.
+
+## `ClientServerArrayTypeMapping`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.1.3)  | **page:** 137 (Table 5.28)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::DataMapping`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/DataMapping.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `ClientServerArrayTypeMapping` (class) | `ClientServerCompositeTypeMapping` | `ClientServerArrayTypeMapping` | `ARObject, ClientServerCompositeTypeMapping` | class | `legacy (R4.1.3 Table 5.28, p.137); removed in R23-11, kept because the R23-11 XSD still declares it` — group `CLIENT-SERVER-ARRAY-TYPE-MAPPING` (`AUTOSAR_00052.xsd` L17124) and complexType (L17145) both carry `atp.Status="removed"` |
+| `arrayElementMappings` | `List[ClientServerArrayElementMapping]` | `arrayElementMapping` | `ClientServerArrayElementMapping` | aggr | `legacy (R4.1.3 Table 5.28, p.137); removed in R23-11, kept because the R23-11 XSD still declares it` — `ARRAY-ELEMENT-MAPPINGS` wrapper (L17131) carries `atp.Status="removed"`; wrapper-list reader/writer, no model field for the wrapper; child has no short name → `addXxx`/`getXxxs` |
+
+**Note:** Synced 2026-12-15 from R4.1.3 Table 5.28 (p.137). Most-derived base `ClientServerCompositeTypeMapping` per both the `Base` row and the XSD complexType sequence (`AR:AR-OBJECT` → `AR:CLIENT-SERVER-COMPOSITE-TYPE-MAPPING` → own group — SPEC-BASE and XSD-BASE agree). Class/member Notes copied verbatim. Audit `VERSION` INFO: XSD group absent from R4.3.1 — single-release class, no override needed. Stamp withheld — written only after batch 9b confirmation.
+
+## `ClientServerRecordElementMapping`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.1.3)  | **page:** 139 (Table 5.32)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::DataMapping`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/DataMapping.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `ClientServerRecordElementMapping` (class) | `ARObject` | `ClientServerRecordElementMapping` | `ARObject` | class | `legacy (R4.1.3 Table 5.32, p.139); removed in R23-11, kept because the R23-11 XSD still declares it` — group `CLIENT-SERVER-RECORD-ELEMENT-MAPPING` (`AUTOSAR_00052.xsd` L17735) and complexType (L17800) both carry `atp.Status="removed"` |
+| `complexTypeMapping` | `Optional[ClientServerCompositeTypeMapping]` | `complexTypeMapping` | `ClientServerCompositeTypeMapping` | aggr | `legacy (R4.1.3 Table 5.32, p.139); removed in R23-11, kept because the R23-11 XSD still declares it` — `COMPLEX-TYPE-MAPPING` group element (L17759) carries `atp.Status="removed"`; choice dispatch to both legacy type mappings |
+| `applicationRecordElement` | `Optional[RefType]` | `applicationRecordElement` | `ApplicationRecordElement` | ref | audit `NAME` hand-off: space-wrap normalized per XSD `mmt.qualifiedName`; element `APPLICATION-RECORD-ELEMENT-REF` DEST `APPLICATION-RECORD-ELEMENT--SUBTYPES-ENUM` |
+| `implementationRecordElement` | `Optional[RefType]` | `implementationRecordElement` | `ImplementationDataTypeElement` | ref | audit `NAME` hand-off: space-wrap normalized per XSD `mmt.qualifiedName`; element `IMPLEMENTATION-RECORD-ELEMENT-REF` DEST `IMPLEMENTATION-DATA-TYPE-ELEMENT--SUBTYPES-ENUM` |
+| `systemSignal` | `Optional[RefType]` | `systemSignal` | `SystemSignal` | ref | audit `NAME` hand-off: space-wrap `systemSig nal` normalized per XSD `mmt.qualifiedName` |
+
+**Note:** Synced 2026-12-15 from R4.1.3 Table 5.32 (p.139). All four XSD group elements read/written in `sequenceOffset` order (`APPLICATION-RECORD-ELEMENT-REF`, `COMPLEX-TYPE-MAPPING`, `IMPLEMENTATION-RECORD-ELEMENT-REF`, `SYSTEM-SIGNAL-REF`). Class/member Notes copied verbatim. Stamp withheld — written only after batch 9b confirmation.
+
+## `ClientServerRecordTypeMapping`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.1.3)  | **page:** 138 (Table 5.30)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::DataMapping`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/DataMapping.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `ClientServerRecordTypeMapping` (class) | `ClientServerCompositeTypeMapping` | `ClientServerRecordTypeMapping` | `ARObject, ClientServerCompositeTypeMapping` | class | `legacy (R4.1.3 Table 5.30, p.138); removed in R23-11, kept because the R23-11 XSD still declares it` — group `CLIENT-SERVER-RECORD-TYPE-MAPPING` (`AUTOSAR_00052.xsd` L17817) and complexType (L17838) both carry `atp.Status="removed"` |
+| `recordElementMappings` | `List[ClientServerRecordElementMapping]` | `recordElementMapping` | `ClientServerRecordElementMapping` | aggr | `legacy (R4.1.3 Table 5.30, p.138); removed in R23-11, kept because the R23-11 XSD still declares it` — `RECORD-ELEMENT-MAPPINGS` wrapper (L17824) carries `atp.Status="removed"`; wrapper-list reader/writer |
+
+**Note:** Synced 2026-12-15 from R4.1.3 Table 5.30 (p.138). Most-derived base `ClientServerCompositeTypeMapping` per both the `Base` row and the XSD complexType sequence (SPEC-BASE and XSD-BASE agree). Class/member Notes copied verbatim. Audit `VERSION` INFO: XSD group absent from R4.3.1 — single-release class, no override needed. Stamp withheld — written only after batch 9b confirmation.
+
 ## `BswDebugInfo`
 - **PDF:** `AUTOSAR_TPS_BSWModuleDescriptionTemplate.pdf` (R4.1.3)  | **page:** 129 (Table 7.2)
 - **Package:** `M2::AUTOSARTemplates::BswModuleTemplate::BswImplementation`

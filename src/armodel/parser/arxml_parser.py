@@ -1271,6 +1271,11 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SoftwareCluster import Sy
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     ApplicationErrorMapping,
     ClientIdMapping,
+    ClientServerArrayElementMapping,
+    ClientServerArrayTypeMapping,
+    ClientServerCompositeTypeMapping,
+    ClientServerRecordElementMapping,
+    ClientServerRecordTypeMapping,
     ClientServerToSignalMapping,
     DataMapping,
     DataTypePolicyEnum,
@@ -19144,6 +19149,75 @@ class ARXMLParser(AbstractARXMLParser):
         self.readARObject(element, mapping)
         mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
         return mapping
+
+    def readClientServerCompositeTypeMapping(self, element: ET.Element, mapping: ClientServerCompositeTypeMapping):
+        self.readARObject(element, mapping)
+        mapping.setArgument(self.getChildElementOptionalRefType(element, "ARGUMENT-REF"))
+
+    def readClientServerArrayElementMapping(self, element: ET.Element, mapping: Optional[ClientServerArrayElementMapping] = None) -> ClientServerArrayElementMapping:
+        if mapping is None:
+            mapping = ClientServerArrayElementMapping()
+        self.readARObject(element, mapping)
+        complex_element = self.find(element, "COMPLEX-TYPE-MAPPING")
+        if complex_element is not None:
+            type_mapping_element = self.find(complex_element, "*")
+            if type_mapping_element is not None:
+                tag_name = self.getTagName(type_mapping_element)
+                if tag_name == "CLIENT-SERVER-ARRAY-TYPE-MAPPING":
+                    type_mapping = ClientServerArrayTypeMapping()
+                    self.readClientServerArrayTypeMapping(type_mapping_element, type_mapping)
+                    mapping.setComplexTypeMapping(type_mapping)
+                elif tag_name == "CLIENT-SERVER-RECORD-TYPE-MAPPING":
+                    type_mapping = ClientServerRecordTypeMapping()
+                    self.readClientServerRecordTypeMapping(type_mapping_element, type_mapping)
+                    mapping.setComplexTypeMapping(type_mapping)
+                else:
+                    self.notImplemented("Unsupported ComplexTypeMapping %s" % tag_name)
+        indexed_element = self.find(element, "INDEXED-ARRAY-ELEMENT")
+        if indexed_element is not None:
+            indexed = IndexedArrayElement()
+            self.readIndexedArrayElement(indexed_element, indexed)
+            mapping.setIndexedArrayElement(indexed)
+        mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
+        return mapping
+
+    def readClientServerArrayTypeMapping(self, element: ET.Element, mapping: ClientServerArrayTypeMapping):
+        self.readClientServerCompositeTypeMapping(element, mapping)
+        for child_element in self.findall(element, "ARRAY-ELEMENT-MAPPINGS/CLIENT-SERVER-ARRAY-ELEMENT-MAPPING"):
+            array_element_mapping = ClientServerArrayElementMapping()
+            self.readClientServerArrayElementMapping(child_element, array_element_mapping)
+            mapping.addArrayElementMapping(array_element_mapping)
+
+    def readClientServerRecordElementMapping(self, element: ET.Element, mapping: Optional[ClientServerRecordElementMapping] = None) -> ClientServerRecordElementMapping:
+        if mapping is None:
+            mapping = ClientServerRecordElementMapping()
+        self.readARObject(element, mapping)
+        mapping.setApplicationRecordElement(self.getChildElementOptionalRefType(element, "APPLICATION-RECORD-ELEMENT-REF"))
+        complex_element = self.find(element, "COMPLEX-TYPE-MAPPING")
+        if complex_element is not None:
+            type_mapping_element = self.find(complex_element, "*")
+            if type_mapping_element is not None:
+                tag_name = self.getTagName(type_mapping_element)
+                if tag_name == "CLIENT-SERVER-ARRAY-TYPE-MAPPING":
+                    type_mapping = ClientServerArrayTypeMapping()
+                    self.readClientServerArrayTypeMapping(type_mapping_element, type_mapping)
+                    mapping.setComplexTypeMapping(type_mapping)
+                elif tag_name == "CLIENT-SERVER-RECORD-TYPE-MAPPING":
+                    type_mapping = ClientServerRecordTypeMapping()
+                    self.readClientServerRecordTypeMapping(type_mapping_element, type_mapping)
+                    mapping.setComplexTypeMapping(type_mapping)
+                else:
+                    self.notImplemented("Unsupported ComplexTypeMapping %s" % tag_name)
+        mapping.setImplementationRecordElement(self.getChildElementOptionalRefType(element, "IMPLEMENTATION-RECORD-ELEMENT-REF"))
+        mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
+        return mapping
+
+    def readClientServerRecordTypeMapping(self, element: ET.Element, mapping: ClientServerRecordTypeMapping):
+        self.readClientServerCompositeTypeMapping(element, mapping)
+        for child_element in self.findall(element, "RECORD-ELEMENT-MAPPINGS/CLIENT-SERVER-RECORD-ELEMENT-MAPPING"):
+            record_element_mapping = ClientServerRecordElementMapping()
+            self.readClientServerRecordElementMapping(child_element, record_element_mapping)
+            mapping.addRecordElementMapping(record_element_mapping)
 
     def readDataMapping(self, element: ET.Element, mapping: DataMapping):
         self.readARObject(element, mapping)

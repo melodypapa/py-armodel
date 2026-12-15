@@ -1049,3 +1049,281 @@ class ApplicationErrorMapping(ARObject):
         if value is not None:
             self.systemSignal = value
         return self
+
+
+class ClientServerCompositeTypeMapping(ARObject, ABC):
+    """
+    Two mappings exist for the composite data types: "ArrayTypeMapping" and "RecordTypeMapping". In both, a primitive datatype will be mapped to a system signal. But it is also possible to combine the arrays and the records, so that an "array" could be an element of a "record" and in the same manner a "record" could be an element of an "array". Nesting these data types is also possible. If an element of a composite data type is again a composite one, the "CompositeTypeMapping" element will be used one more time (aggregation between the ArrayElementMapping and CompositeTypeMapping or aggregation between the RecordElementMapping and CompositeTypeMapping).
+    """
+
+    # ClientServerCompositeTypeMapping method parity checklist:
+    # Spec: R4.1.3/AUTOSAR_TPS_SystemTemplate.pdf, Table 5.27, p.136 (R4.1.3)
+    # Spec verified: R4.1.3
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+    # [x] getArgument [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setArgument [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+
+    def __init__(self):
+        if type(self) is ClientServerCompositeTypeMapping:
+            raise TypeError("ClientServerCompositeTypeMapping is an abstract class.")
+
+        super().__init__()
+
+        # Reference to an argument in the context of the mappedOperation. Only ClientServerCompositeTypeMapping elements that are directly aggregated by the ClientServerToSignalGroupMapping shall contain this reference.
+        self.argument: Optional[RefType] = None
+
+    def getArgument(self) -> Optional[RefType]:
+        """
+        Reference to an argument in the context of the mappedOperation. Only ClientServerCompositeTypeMapping elements that are directly aggregated by the ClientServerToSignalGroupMapping shall contain this reference.
+        """
+        return self.argument
+
+    def setArgument(self, value: Optional[RefType]) -> ClientServerCompositeTypeMapping:
+        """
+        Reference to an argument in the context of the mappedOperation. Only ClientServerCompositeTypeMapping elements that are directly aggregated by the ClientServerToSignalGroupMapping shall contain this reference.
+        A None value is a no-op and does not overwrite an existing argument.
+        """
+        if value is not None:
+            self.argument = value
+        return self
+
+
+class ClientServerArrayElementMapping(ARObject):
+    """
+    The ApplicationArrayElement may be a primitive one or a composite one. If the element is primitive, it will be mapped to the "SystemSignal" (multiplicity 1). If the ArgumentDataPrototype that is referenced by ClientServerCompositeTypeMapping is typed by an ApplicationDataType the reference to the ApplicationArrayElement shall be used. If the VariableDataPrototype is typed by the ImplementationDataType the reference to the ImplementationArrayElement shall be used. If the element is composite, there will be no mapping to the "SystemSignal" (multiplicity 0). In this case the "ArrayElementMapping" Element will aggregate the "TypeMapping" Element. In that way also the composite datatypes can be mapped to SystemSignals. Regardless whether composite or primitive array element is mapped the indexed array element always needs to be specified.
+    """
+
+    # ClientServerArrayElementMapping method parity checklist:
+    # Spec: R4.1.3/AUTOSAR_TPS_SystemTemplate.pdf, Table 5.29, p.137 (R4.1.3)
+    # Spec verified: R4.1.3
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__               [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+    # [x] getComplexTypeMapping  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setComplexTypeMapping  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getIndexedArrayElement [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setIndexedArrayElement [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getSystemSignal        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setSystemSignal        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+
+    def __init__(self):
+        super().__init__()
+
+        # This aggregation will be used if the element is composite.
+        self.complexTypeMapping: Optional[ClientServerCompositeTypeMapping] = None
+
+        # Reference to an indexed array element in the context of the mappedOperation or in the context of a composite element.
+        self.indexedArrayElement: Optional[IndexedArrayElement] = None
+
+        # Reference to the system signal used to carry the primitive ApplicationArrayElement.
+        self.systemSignal: Optional[RefType] = None
+
+    def getComplexTypeMapping(self) -> Optional[ClientServerCompositeTypeMapping]:
+        """
+        This aggregation will be used if the element is composite.
+        """
+        return self.complexTypeMapping
+
+    def setComplexTypeMapping(self, value: Optional[ClientServerCompositeTypeMapping]) -> ClientServerArrayElementMapping:
+        """
+        This aggregation will be used if the element is composite.
+        A None value is a no-op and does not overwrite an existing complexTypeMapping.
+        """
+        if value is not None:
+            self.complexTypeMapping = value
+        return self
+
+    def getIndexedArrayElement(self) -> Optional[IndexedArrayElement]:
+        """
+        Reference to an indexed array element in the context of the mappedOperation or in the context of a composite element.
+        """
+        return self.indexedArrayElement
+
+    def setIndexedArrayElement(self, value: Optional[IndexedArrayElement]) -> ClientServerArrayElementMapping:
+        """
+        Reference to an indexed array element in the context of the mappedOperation or in the context of a composite element.
+        A None value is a no-op and does not overwrite an existing indexedArrayElement.
+        """
+        if value is not None:
+            self.indexedArrayElement = value
+        return self
+
+    def getSystemSignal(self) -> Optional[RefType]:
+        """
+        Reference to the system signal used to carry the primitive ApplicationArrayElement.
+        """
+        return self.systemSignal
+
+    def setSystemSignal(self, value: Optional[RefType]) -> ClientServerArrayElementMapping:
+        """
+        Reference to the system signal used to carry the primitive ApplicationArrayElement.
+        A None value is a no-op and does not overwrite an existing systemSignal.
+        """
+        if value is not None:
+            self.systemSignal = value
+        return self
+
+
+class ClientServerArrayTypeMapping(ClientServerCompositeTypeMapping):
+    """
+    If the ApplicationCompositeDataType is an Array, the "ArrayTypeMapping" will be used.
+    """
+
+    # ClientServerArrayTypeMapping method parity checklist:
+    # Spec: R4.1.3/AUTOSAR_TPS_SystemTemplate.pdf, Table 5.28, p.137 (R4.1.3)
+    # Spec verified: R4.1.3
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+    # [x] addArrayElementMapping  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getArrayElementMappings [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+
+    def __init__(self):
+        super().__init__()
+
+        # Each ApplicationArrayElement must be mapped on a SystemSignal.
+        self.arrayElementMappings: List[ClientServerArrayElementMapping] = []
+
+    def addArrayElementMapping(self, value: Optional[ClientServerArrayElementMapping]) -> ClientServerArrayTypeMapping:
+        """
+        Each ApplicationArrayElement must be mapped on a SystemSignal.
+        A None value is a no-op and does not extend the arrayElementMappings list.
+        """
+        if value is not None:
+            self.arrayElementMappings.append(value)
+        return self
+
+    def getArrayElementMappings(self) -> List[ClientServerArrayElementMapping]:
+        """
+        Each ApplicationArrayElement must be mapped on a SystemSignal.
+        """
+        return self.arrayElementMappings
+
+
+class ClientServerRecordElementMapping(ARObject):
+    """
+    Mapping of a primitive record element to a SystemSignal. If the ArgumentDataPrototype that is referenced by ClientServerCompositeTypeMapping is typed by an ApplicationDataType the reference to the ApplicationRecordElement shall be used. If the VariableDataPrototype is typed by the ImplementationDataType the reference to the ImplementationRecordElement shall be used. If the element is composite, there will be no mapping (multiplicity 0). In this case the "RecordElementMapping" Element will aggregate the "TypeMapping" Element. In that way also the composite datatypes can be mapped to SystemSignals. Regardless whether composite or primitive record element is mapped the record element always needs to be specified.
+    """
+
+    # ClientServerRecordElementMapping method parity checklist:
+    # Spec: R4.1.3/AUTOSAR_TPS_SystemTemplate.pdf, Table 5.32, p.139 (R4.1.3)
+    # Spec verified: R4.1.3
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+    # [x] getApplicationRecordElement [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setApplicationRecordElement [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getComplexTypeMapping       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setComplexTypeMapping       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getImplementationRecordElement [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setImplementationRecordElement [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getSystemSignal             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setSystemSignal             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+
+    def __init__(self):
+        super().__init__()
+
+        # Reference to a applicationRecordElement in the context of the mappedOperation or in the context of a composite element. This reference shall only be used if the ArgumentDataPrototype that is referenced by the ClientServerCompositeTypeMapping is typed by an ApplicationDataType.
+        self.applicationRecordElement: Optional[RefType] = None
+
+        # This aggregation will be used if the element is composite.
+        self.complexTypeMapping: Optional[ClientServerCompositeTypeMapping] = None
+
+        # Reference to a ImplementationRecordElement in the context of the mappedOperation or in the context of a composite element. This reference shall only be used if the ArgumentDataPrototype that is referenced by the ClientServerCompositeTypeMapping is typed by an ImplementationDataType.
+        self.implementationRecordElement: Optional[RefType] = None
+
+        # Reference to the system signal used to carry the primitive ApplicationRecordElement.
+        self.systemSignal: Optional[RefType] = None
+
+    def getApplicationRecordElement(self) -> Optional[RefType]:
+        """
+        Reference to a applicationRecordElement in the context of the mappedOperation or in the context of a composite element. This reference shall only be used if the ArgumentDataPrototype that is referenced by the ClientServerCompositeTypeMapping is typed by an ApplicationDataType.
+        """
+        return self.applicationRecordElement
+
+    def setApplicationRecordElement(self, value: Optional[RefType]) -> ClientServerRecordElementMapping:
+        """
+        Reference to a applicationRecordElement in the context of the mappedOperation or in the context of a composite element. This reference shall only be used if the ArgumentDataPrototype that is referenced by the ClientServerCompositeTypeMapping is typed by an ApplicationDataType.
+        A None value is a no-op and does not overwrite an existing applicationRecordElement.
+        """
+        if value is not None:
+            self.applicationRecordElement = value
+        return self
+
+    def getComplexTypeMapping(self) -> Optional[ClientServerCompositeTypeMapping]:
+        """
+        This aggregation will be used if the element is composite.
+        """
+        return self.complexTypeMapping
+
+    def setComplexTypeMapping(self, value: Optional[ClientServerCompositeTypeMapping]) -> ClientServerRecordElementMapping:
+        """
+        This aggregation will be used if the element is composite.
+        A None value is a no-op and does not overwrite an existing complexTypeMapping.
+        """
+        if value is not None:
+            self.complexTypeMapping = value
+        return self
+
+    def getImplementationRecordElement(self) -> Optional[RefType]:
+        """
+        Reference to a ImplementationRecordElement in the context of the mappedOperation or in the context of a composite element. This reference shall only be used if the ArgumentDataPrototype that is referenced by the ClientServerCompositeTypeMapping is typed by an ImplementationDataType.
+        """
+        return self.implementationRecordElement
+
+    def setImplementationRecordElement(self, value: Optional[RefType]) -> ClientServerRecordElementMapping:
+        """
+        Reference to a ImplementationRecordElement in the context of the mappedOperation or in the context of a composite element. This reference shall only be used if the ArgumentDataPrototype that is referenced by the ClientServerCompositeTypeMapping is typed by an ImplementationDataType.
+        A None value is a no-op and does not overwrite an existing implementationRecordElement.
+        """
+        if value is not None:
+            self.implementationRecordElement = value
+        return self
+
+    def getSystemSignal(self) -> Optional[RefType]:
+        """
+        Reference to the system signal used to carry the primitive ApplicationRecordElement.
+        """
+        return self.systemSignal
+
+    def setSystemSignal(self, value: Optional[RefType]) -> ClientServerRecordElementMapping:
+        """
+        Reference to the system signal used to carry the primitive ApplicationRecordElement.
+        A None value is a no-op and does not overwrite an existing systemSignal.
+        """
+        if value is not None:
+            self.systemSignal = value
+        return self
+
+
+class ClientServerRecordTypeMapping(ClientServerCompositeTypeMapping):
+    """
+    If the ApplicationCompositeDataType is a Record, the "RecordTypeMapping" will be used.
+    """
+
+    # ClientServerRecordTypeMapping method parity checklist:
+    # Spec: R4.1.3/AUTOSAR_TPS_SystemTemplate.pdf, Table 5.30, p.138 (R4.1.3)
+    # Spec verified: R4.1.3
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+    # [x] addRecordElementMapping   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getRecordElementMappings  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+
+    def __init__(self):
+        super().__init__()
+
+        # Each ApplicationRecordElement must be mapped on a SystemSignal.
+        self.recordElementMappings: List[ClientServerRecordElementMapping] = []
+
+    def addRecordElementMapping(self, value: Optional[ClientServerRecordElementMapping]) -> ClientServerRecordTypeMapping:
+        """
+        Each ApplicationRecordElement must be mapped on a SystemSignal.
+        A None value is a no-op and does not extend the recordElementMappings list.
+        """
+        if value is not None:
+            self.recordElementMappings.append(value)
+        return self
+
+    def getRecordElementMappings(self) -> List[ClientServerRecordElementMapping]:
+        """
+        Each ApplicationRecordElement must be mapped on a SystemSignal.
+        """
+        return self.recordElementMappings

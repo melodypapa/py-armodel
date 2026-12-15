@@ -6,6 +6,8 @@ from armodel.writer.arxml_writer import (
     ET,
     ARXMLWriter,
     CanTpChannel,
+    ClientServerArrayElementMapping,
+    ClientServerRecordElementMapping,
     DataMapping,
     DiagnosticEventInfoNeeds,
     DiagnosticEventNeeds,
@@ -54,6 +56,25 @@ class ARXMLWriterR23_11(ARXMLWriter):
                     ref_element.text = affected_ref.value
         if affection.getAffectionKind() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "AFFECTION-KIND", "R23-11")
+
+    def writeClientServerArrayElementMapping(self, element: ET.Element, key: str, mapping: ClientServerArrayElementMapping):
+        if mapping is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARObject(child_element, mapping)
+            if mapping.getComplexTypeMapping() is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "COMPLEX-TYPE-MAPPING", "R23-11")
+            self.setIndexedArrayElement(child_element, "INDEXED-ARRAY-ELEMENT", mapping.getIndexedArrayElement())
+            self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
+
+    def writeClientServerRecordElementMapping(self, element: ET.Element, key: str, mapping: ClientServerRecordElementMapping):
+        if mapping is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARObject(child_element, mapping)
+            self.setChildElementOptionalRefType(child_element, "APPLICATION-RECORD-ELEMENT-REF", mapping.getApplicationRecordElement())
+            if mapping.getComplexTypeMapping() is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "COMPLEX-TYPE-MAPPING", "R23-11")
+            self.setChildElementOptionalRefType(child_element, "IMPLEMENTATION-RECORD-ELEMENT-REF", mapping.getImplementationRecordElement())
+            self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
 
     # BEGIN GENERATED VERSION OVERRIDES
     def writeCanTpChannel(self, element: ET.Element, channel: CanTpChannel):
