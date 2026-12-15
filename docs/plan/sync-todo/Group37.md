@@ -188,18 +188,18 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerToSignalGroupMapping (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/XSD-BASE/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/VERSION/MEMBER ok); WARNs: 6 XSD-REMOVED elements recorded with legacy provenance; INFOs: LOCATION blank Package row, DOC Tags tail, NAME space-wrap answered; Rule 0030 R23-11 writer override hand-added (R4.1.3-only, generator cannot derive) dropping 6 removed elements; focused 10 + integration 50 + full suite 27,180 passed / 23 skipped, 0022 gate 3, coverage 19 methods, lint+ty+black clean, generator fresh. 9b user-confirmed 2026-12-15 (approve & stamp) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: f6ee1d1aa).
 
-- [ ] `ComFindServiceGrant` — ARElement — legacy: R23-11 XSD `COM-FIND-SERVICE-GRANT` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
+- [x] `ComFindServiceGrant` — ARElement — legacy: R23-11 XSD `COM-FIND-SERVICE-GRANT` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table) — stamped R22-11 (XSD verified: AUTOSAR_00051.xsd) 2026-12-15 (user 9b confirmation; stamp commit: 1e2e2603a)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment.py (new file)
   - spec package: `AUTOSAR Templates::AdaptivePlatform::PlatformModuleDeployment::IdentityAccessManagement::ComFindServiceGrant`
-  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ComFindServiceGrant (BLOCK/ROWS/SPECLINE/CITATION/DOC/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/XSD-REMOVED/MEMBER ok); INFOs: LOCATION new leaf IdentityAccessManagement.py (cycle-safe), SPEC-BASE/XSD-BASE ARElement (GRANT empty), WRITE-ORDER DESIGN-REF→SERVICE-INSTANCE-REF, VERSION no R4.3.1 group, NAME mmt.qualifiedName; XSD-only (no PDF table), verbatim XSD docs, 2 ref members Optional[RefType], readARElement/writeARElement once each + ARPackage.element dispatch; focused 9, 0022 gate 3, coverage 5, lint+ty+black clean, generator fresh, integration 50, full suite 27,193 passed / 23 skipped. 9b user-confirmed 2026-12-15 ⇒ stamp `# XSD verified: AUTOSAR_00051.xsd` (stamp commit: 1e2e2603a).
 
 - [ ] `ComFindServiceGrantDesign` — ARElement — legacy: R23-11 XSD `COM-FIND-SERVICE-GRANT-DESIGN` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/ApplicationDesign.py (new file)

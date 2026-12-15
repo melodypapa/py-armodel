@@ -2177,66 +2177,66 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **16/59** completed
+Status: **17/59** completed
 
-| Class Name                                             | Status          | Commit ID  |
-| ------------------------------------------------------ | --------------- | ---------- |
-| `ApplicationDataPrototypeInSystemInstanceRef`          | [x] Done        | 9743bd6287 |
-| `ApplicationErrorMapping`                              | [x] Done        | 9fb6d8b27d |
-| `BswDebugInfo`                                         | [x] Done        | 0949c1468b |
-| `CanNmRangeConfig`                                     | [x] Done        | 4c00292328 |
-| `CanTpChannelModeType`                                 | [x] Done        | e756200e96 |
-| `ClientIdMapping`                                      | [x] Done        | d26d125221 |
-| `ClientServerArrayElementMapping`                      | [x] Done        | 68ae87bd2c |
-| `ClientServerArrayTypeMapping`                         | [x] Done        | 68ae87bd2c |
-| `ClientServerCompositeTypeMapping`                     | [x] Done        | 68ae87bd2c |
-| `ClientServerPrimitiveTypeMapping`                     | [x] Done        | 2975458ebb |
-| `ClientServerRecordElementMapping`                     | [x] Done        | 68ae87bd2c |
-| `ClientServerRecordTypeMapping`                        | [x] Done        | 68ae87bd2c |
-| `ClientServerToSignalGroupMapping`                     | [x] Done        | f6ee1d1aa3 |
-| `ComFindServiceGrant`                                  | [ ] Implemented | f6ee1d1aa3 |
-| `ComFindServiceGrantDesign`                            | [ ] Pending     | f6ee1d1aa3 |
-| `DataPrototypeInSystemRef`                             | [ ] Pending     | f6ee1d1aa3 |
-| `DataPrototypeWithApplicationDataTypeInSystemRef`      | [ ] Pending     | f6ee1d1aa3 |
-| `DiagnosticAccessPermissionValidityEnum`               | [ ] Pending     | f6ee1d1aa3 |
-| `DiagnosticClearEventBehaviorEnum`                     | [ ] Pending     | f6ee1d1aa3 |
-| `DiagnosticDataCaptureEnum`                            | [ ] Pending     | f6ee1d1aa3 |
-| `DiagnosticDataChangeTrigger`                          | [ ] Pending     | f6ee1d1aa3 |
-| `DiagnosticDtcChangeTrigger`                           | [ ] Pending     | f6ee1d1aa3 |
-| `DiagnosticEcuProps`                                   | [ ] Pending     | f6ee1d1aa3 |
-| `DiagnosticInitialEventStatusEnum`                     | [ ] Pending     | f6ee1d1aa3 |
-| `DiagnosticMasterToSlaveEventMappingSet`               | [ ] Pending     | f6ee1d1aa3 |
-| `DiagnosticMemoryDestinationMirror`                    | [ ] Pending     | f6ee1d1aa3 |
-| `DiagnosticResponseOnEventNeeds`                       | [ ] Pending     | f6ee1d1aa3 |
-| `DiagnosticResponseOnEventTrigger`                     | [ ] Pending     | f6ee1d1aa3 |
-| `DiagnosticStoreEventSupportEnum`                      | [ ] Pending     | f6ee1d1aa3 |
-| `DiscoveryTechnology`                                  | [ ] Pending     | f6ee1d1aa3 |
-| `DiscoveryTechnologyEnum`                              | [ ] Pending     | f6ee1d1aa3 |
-| `DltMessageCollectionSet`                              | [ ] Pending     | f6ee1d1aa3 |
-| `EcuInstanceProps`                                     | [ ] Pending     | f6ee1d1aa3 |
-| `EmptySignalMapping`                                   | [x] Done        | 756cd7db5f |
-| `EnvironmentCaptureToReportingEnum`                    | [ ] Pending     | f6ee1d1aa3 |
-| `EthernetFrame`                                        | [ ] Pending     | f6ee1d1aa3 |
-| `IkeAuthenticationMethodEnum`                          | [ ] Pending     | f6ee1d1aa3 |
-| `ImplementationDataTypeElementInSystemRef`             | [ ] Pending     | f6ee1d1aa3 |
-| `KeyUsageRestrictionEnum`                              | [ ] Pending     | f6ee1d1aa3 |
-| `LinNmCluster`                                         | [ ] Pending     | f6ee1d1aa3 |
-| `LogicAddress`                                         | [ ] Pending     | f6ee1d1aa3 |
-| `ModeDeclarationGroupPrototypeInExecutableInstanceRef` | [ ] Pending     | f6ee1d1aa3 |
-| `NameTokenValueVariationPoint`                         | [ ] Pending     | f6ee1d1aa3 |
-| `RemotingTechnology`                                   | [ ] Pending     | f6ee1d1aa3 |
-| `RemotingTechnologyEnum`                               | [ ] Pending     | f6ee1d1aa3 |
-| `ReportBehaviorEnum`                                   | [ ] Pending     | f6ee1d1aa3 |
-| `SequenceCounterMapping`                               | [x] Done        | 756cd7db5f |
-| `SerializationTechnology`                              | [ ] Pending     | f6ee1d1aa3 |
-| `SignalBasedMethodToISignalTriggeringMapping`          | [ ] Pending     | f6ee1d1aa3 |
-| `SignalIPduCounter`                                    | [ ] Pending     | f6ee1d1aa3 |
-| `SignalIPduReplication`                                | [ ] Pending     | f6ee1d1aa3 |
-| `SoAdConnectorType`                                    | [ ] Pending     | f6ee1d1aa3 |
-| `SoAdProtocolType`                                     | [ ] Pending     | f6ee1d1aa3 |
-| `SoftwareClusterDoipDiagnosticAddress`                 | [ ] Pending     | f6ee1d1aa3 |
-| `SOMEIPTransformerSessionHandlingEnum`                 | [ ] Pending     | f6ee1d1aa3 |
-| `SwcServiceDependencyInCompositionInstanceRef`         | [ ] Pending     | f6ee1d1aa3 |
-| `SwcToEcuMappingConstraint`                            | [ ] Pending     | f6ee1d1aa3 |
-| `SwcToEcuMappingConstraintType`                        | [ ] Pending     | f6ee1d1aa3 |
-| `XcpPdu`                                               | [x] Done        | 8805e1c19a |
+| Class Name                                             | Status      | Commit ID  |
+| ------------------------------------------------------ | ----------- | ---------- |
+| `ApplicationDataPrototypeInSystemInstanceRef`          | [x] Done    | 9743bd6287 |
+| `ApplicationErrorMapping`                              | [x] Done    | 9fb6d8b27d |
+| `BswDebugInfo`                                         | [x] Done    | 0949c1468b |
+| `CanNmRangeConfig`                                     | [x] Done    | 4c00292328 |
+| `CanTpChannelModeType`                                 | [x] Done    | e756200e96 |
+| `ClientIdMapping`                                      | [x] Done    | d26d125221 |
+| `ClientServerArrayElementMapping`                      | [x] Done    | 68ae87bd2c |
+| `ClientServerArrayTypeMapping`                         | [x] Done    | 68ae87bd2c |
+| `ClientServerCompositeTypeMapping`                     | [x] Done    | 68ae87bd2c |
+| `ClientServerPrimitiveTypeMapping`                     | [x] Done    | 2975458ebb |
+| `ClientServerRecordElementMapping`                     | [x] Done    | 68ae87bd2c |
+| `ClientServerRecordTypeMapping`                        | [x] Done    | 68ae87bd2c |
+| `ClientServerToSignalGroupMapping`                     | [x] Done    | f6ee1d1aa3 |
+| `ComFindServiceGrant`                                  | [x] Done    | 1e2e2603a3 |
+| `ComFindServiceGrantDesign`                            | [ ] Pending | f6ee1d1aa3 |
+| `DataPrototypeInSystemRef`                             | [ ] Pending | f6ee1d1aa3 |
+| `DataPrototypeWithApplicationDataTypeInSystemRef`      | [ ] Pending | f6ee1d1aa3 |
+| `DiagnosticAccessPermissionValidityEnum`               | [ ] Pending | f6ee1d1aa3 |
+| `DiagnosticClearEventBehaviorEnum`                     | [ ] Pending | f6ee1d1aa3 |
+| `DiagnosticDataCaptureEnum`                            | [ ] Pending | f6ee1d1aa3 |
+| `DiagnosticDataChangeTrigger`                          | [ ] Pending | f6ee1d1aa3 |
+| `DiagnosticDtcChangeTrigger`                           | [ ] Pending | f6ee1d1aa3 |
+| `DiagnosticEcuProps`                                   | [ ] Pending | f6ee1d1aa3 |
+| `DiagnosticInitialEventStatusEnum`                     | [ ] Pending | f6ee1d1aa3 |
+| `DiagnosticMasterToSlaveEventMappingSet`               | [ ] Pending | f6ee1d1aa3 |
+| `DiagnosticMemoryDestinationMirror`                    | [ ] Pending | f6ee1d1aa3 |
+| `DiagnosticResponseOnEventNeeds`                       | [ ] Pending | f6ee1d1aa3 |
+| `DiagnosticResponseOnEventTrigger`                     | [ ] Pending | f6ee1d1aa3 |
+| `DiagnosticStoreEventSupportEnum`                      | [ ] Pending | f6ee1d1aa3 |
+| `DiscoveryTechnology`                                  | [ ] Pending | f6ee1d1aa3 |
+| `DiscoveryTechnologyEnum`                              | [ ] Pending | f6ee1d1aa3 |
+| `DltMessageCollectionSet`                              | [ ] Pending | f6ee1d1aa3 |
+| `EcuInstanceProps`                                     | [ ] Pending | f6ee1d1aa3 |
+| `EmptySignalMapping`                                   | [x] Done    | 756cd7db5f |
+| `EnvironmentCaptureToReportingEnum`                    | [ ] Pending | f6ee1d1aa3 |
+| `EthernetFrame`                                        | [ ] Pending | f6ee1d1aa3 |
+| `IkeAuthenticationMethodEnum`                          | [ ] Pending | f6ee1d1aa3 |
+| `ImplementationDataTypeElementInSystemRef`             | [ ] Pending | f6ee1d1aa3 |
+| `KeyUsageRestrictionEnum`                              | [ ] Pending | f6ee1d1aa3 |
+| `LinNmCluster`                                         | [ ] Pending | f6ee1d1aa3 |
+| `LogicAddress`                                         | [ ] Pending | f6ee1d1aa3 |
+| `ModeDeclarationGroupPrototypeInExecutableInstanceRef` | [ ] Pending | f6ee1d1aa3 |
+| `NameTokenValueVariationPoint`                         | [ ] Pending | f6ee1d1aa3 |
+| `RemotingTechnology`                                   | [ ] Pending | f6ee1d1aa3 |
+| `RemotingTechnologyEnum`                               | [ ] Pending | f6ee1d1aa3 |
+| `ReportBehaviorEnum`                                   | [ ] Pending | f6ee1d1aa3 |
+| `SequenceCounterMapping`                               | [x] Done    | 756cd7db5f |
+| `SerializationTechnology`                              | [ ] Pending | f6ee1d1aa3 |
+| `SignalBasedMethodToISignalTriggeringMapping`          | [ ] Pending | f6ee1d1aa3 |
+| `SignalIPduCounter`                                    | [ ] Pending | f6ee1d1aa3 |
+| `SignalIPduReplication`                                | [ ] Pending | f6ee1d1aa3 |
+| `SoAdConnectorType`                                    | [ ] Pending | f6ee1d1aa3 |
+| `SoAdProtocolType`                                     | [ ] Pending | f6ee1d1aa3 |
+| `SoftwareClusterDoipDiagnosticAddress`                 | [ ] Pending | f6ee1d1aa3 |
+| `SOMEIPTransformerSessionHandlingEnum`                 | [ ] Pending | f6ee1d1aa3 |
+| `SwcServiceDependencyInCompositionInstanceRef`         | [ ] Pending | f6ee1d1aa3 |
+| `SwcToEcuMappingConstraint`                            | [ ] Pending | f6ee1d1aa3 |
+| `SwcToEcuMappingConstraintType`                        | [ ] Pending | f6ee1d1aa3 |
+| `XcpPdu`                                               | [x] Done    | 8805e1c19a |

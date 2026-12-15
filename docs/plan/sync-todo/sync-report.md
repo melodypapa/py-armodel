@@ -10,11 +10,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 930 | 47.1% |
+| [x] Done | 931 | 47.1% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 929 | 47.0% |
-| [ ] Implemented | 59 | 3.0% |
+| [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 42 | 2.1% |
 
@@ -304,7 +304,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `CollectableElement`                                    | [x] Done    | 3b31b7c402                               | Group1           |
 | `Collection`                                            | [x] Done    | 75f4005552                               | Group1           |
 | `Colspec`                                               | [x] Done    | 2bd0d07503                               | Group3           |
-| `ComFindServiceGrant`                                   | [ ] Implemented| f6ee1d1aa3                               | Group37          |
+| `ComFindServiceGrant`                                   | [x] Done    | 1e2e2603a3                               | Group37          |
 | `ComFindServiceGrantDesign`                             | [ ] Pending | f6ee1d1aa3                               | Group37          |
 | `ComManagementMapping`                                  | [x] Done    | 19c327cca6                               | Group5           |
 | `ComMgrUserNeeds`                                       | [x] Done    | 97bc6fa076                               | Group23          |
