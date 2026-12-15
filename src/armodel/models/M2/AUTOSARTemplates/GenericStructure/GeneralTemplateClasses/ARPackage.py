@@ -5631,7 +5631,7 @@ AclPermission.__bases__ = (ARElement,)
 AclRole.__bases__ = (ARElement,)
 ViewMapSet.__bases__ = (ARElement,)
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import RapidPrototypingScenario  # noqa: E402
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionManifest  # noqa: E402
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionEnvironment, BuildActionManifest  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticClearDiagnosticInformationClass  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticClearResetEmissionRelatedInfoClass  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticComControlClass  # noqa: E402
@@ -5661,6 +5661,8 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import D
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticWriteMemoryByAddressClass  # noqa: E402
 
 BuildActionManifest.__bases__ = (ARElement,)
+# BuildActionEnvironment's spec base (AtpBlueprintable) cycles if imported from its own module.
+BuildActionEnvironment.__bases__ = (AtpBlueprintable,)
 
 
 class CalibrationParameterValueSet(ARElement):

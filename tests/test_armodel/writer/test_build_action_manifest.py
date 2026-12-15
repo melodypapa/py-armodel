@@ -470,6 +470,9 @@ class TestBuildActionEnvironmentRoundTrip:
         category = NameToken()
         category.setValue("BUILD")
         environment.setCategory(category)
+        uuid = String()
+        uuid.setValue("3f2504e0-4f89-11d3-9a0c-0305e82c3302")
+        environment.setUuid(uuid)
         environment.addSdg(_sdg("FIRST", "ROLE", "PROCESSOR"))
 
         element = ET.Element("BUILD-ACTION-ENVIRONMENT")
@@ -481,6 +484,7 @@ class TestBuildActionEnvironmentRoundTrip:
         parser.readBuildActionEnvironment(reloaded_element, reloaded)
 
         assert str(reloaded.getCategory()) == "BUILD"
+        assert reloaded.getUuid().getValue() == "3f2504e0-4f89-11d3-9a0c-0305e82c3302"
         sdgs = reloaded.getSdgs()
         assert len(sdgs) == 1
         assert str(sdgs[0].getGID()) == "FIRST"

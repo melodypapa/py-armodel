@@ -3,6 +3,7 @@ from abc import ABC
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import (
     BuildAction,
     BuildActionEntity,
@@ -12,6 +13,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest imp
     BuildEngineeringObject,
     GenericModelReference,
 )
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.EngineeringObject import AutosarEngineeringObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, NameToken, Ref, RefType, RegularExpression, UriString, VerbatimString
@@ -200,10 +202,21 @@ class TestBuildActionEnvironment:
     def test_docstring_matches_spec_note(self):
         assert BuildActionEnvironment.__doc__.strip() == ("This meta-class represents the ability to specify a build action environment.")
 
-    def test_direct_base_is_identifiable(self):
-        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
+    def test_heritage_schema_parent_leads(self):
+        """R23-11 BUILD-ACTION-ENVIRONMENT complexType sequences ATP-BLUEPRINTABLE before the own group (XSD-BASE)."""
+        assert BuildActionEnvironment.__bases__ == (AtpBlueprintable,)
+        assert BuildActionEnvironment.__mro__[1] is AtpBlueprintable
+        assert BuildActionEnvironment.__mro__[2] is Identifiable
+        assert issubclass(BuildActionEnvironment, AtpBlueprintable)
+        assert issubclass(BuildActionEnvironment, Identifiable)
+        assert issubclass(BuildActionEnvironment, ARObject)
 
-        assert BuildActionEnvironment.__bases__ == (Identifiable,)
+    def test_inherited_levels_initialized_once(self):
+        parent = AUTOSAR.getInstance().createARPackage("AUTOSAR_Heritage")
+        environment = BuildActionEnvironment(parent, "Environment")
+        assert environment.getShortName() == "Environment"
+        assert environment.parent is parent
+        assert environment.getSdgs() == []
 
     def test_initialization(self):
         environment = BuildActionEnvironment(AUTOSAR.getInstance(), "Environment")

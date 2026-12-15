@@ -374,17 +374,37 @@ class BuildActionIoElement(ARObject):
         return self
 
 
+# Base is late-bound to AtpBlueprintable in ARPackage.py (CommonStructure import cycle).
 class BuildActionEnvironment(Identifiable):
     """
     This meta-class represents the ability to specify a build action environment.
     """
 
     # BuildActionEnvironment method parity checklist:
-    # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 10.4, p.370 (R23-11)
+    # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 10.4, p.370
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getSdgs      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] addSdg       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    #
+    # Base chain (Rule 0001.2 / XSD-BASE, 2026-12-16 re-sync): the R23-11
+    # BUILD-ACTION-ENVIRONMENT complexType (AUTOSAR_00052.xsd L13147) sequences
+    # AR-OBJECT -> REFERRABLE -> MULTILANGUAGE-REFERRABLE -> IDENTIFIABLE ->
+    # ATP-BLUEPRINT -> ATP-BLUEPRINTABLE -> BUILD-ACTION-ENVIRONMENT, so the schema
+    # parent group leads: BuildActionEnvironment(AtpBlueprintable). Table 10.4's
+    # Base row also names Identifiable, which AtpBlueprintable already derives from —
+    # this is a single chain, not a diamond, so no member relocation is needed.
+    # AtpBlueprintable is an empty R23-11 Table C.14 marker (no own attributes).
+    # Import cycle (CommonStructure/__init__ -> Constants -> ARPackage -> ... ->
+    # partially initialized Constants) prevents importing AtpBlueprintable here, so
+    # the declared base is the Identifiable placeholder and ARPackage.py re-binds
+    # BuildActionEnvironment.__bases__ = (AtpBlueprintable,) once both modules load
+    # (same late-binding mechanism as Collection.__bases__). Effective MRO:
+    # BuildActionEnvironment -> AtpBlueprintable -> Identifiable -> ... -> ARObject
+    # -> ABC; every field initializes once via cooperative super().
+    # VARIATION-POINT (XSD offset 10000) is the atpVariation artifact, not a
+    # Table 10.4 attribute, and the XSD note says it shall not exist in models.
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
