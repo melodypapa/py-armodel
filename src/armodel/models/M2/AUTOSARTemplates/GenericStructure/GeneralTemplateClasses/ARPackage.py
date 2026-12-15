@@ -642,13 +642,17 @@ class ReferenceBase(ARObject):
         return self
 
 
-class ARPackage(CollectableElement, VariationPointCapable):
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable  # noqa: E402
+
+
+class ARPackage(AtpBlueprintable, CollectableElement, VariationPointCapable):
     """
     AUTOSAR package, allowing to create top level packages to structure the contained ARElements. ARPackages are open sets. This means that in a file based description system multiple files can be used to partially describe the contents of a package. This is an extended version of MSR's SW-SYSTEM.
     """
 
     # ARPackage method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.1, p.54
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getARPackages         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -659,10 +663,19 @@ class ARPackage(CollectableElement, VariationPointCapable):
     # [x] getReferenceBases     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] addReferenceBase      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     #
-    # Base chain (Rule 0001.2): parallel chains {AtpBlueprint, AtpBlueprintable,
-    # CollectableElement} -> single role-matching branch CollectableElement;
-    # AtpBlueprint/AtpBlueprintable are not added via Python multiple inheritance
-    # (their own syncs are queued in Group1).
+    # Base chain (Rule 0001.2 / XSD-BASE, 2026-12-15 re-sync): the R23-11
+    # AR-PACKAGE complexType (AUTOSAR_00052.xsd L5547) sequences AR-OBJECT ->
+    # REFERRABLE -> MULTILANGUAGE-REFERRABLE -> IDENTIFIABLE -> COLLECTABLE-ELEMENT
+    # -> ATP-BLUEPRINT -> ATP-BLUEPRINTABLE -> AR-PACKAGE, so the schema parent
+    # group leads: ARPackage(AtpBlueprintable, CollectableElement,
+    # VariationPointCapable). Both are named in Table 4.1's Base row (a diamond,
+    # not two parallel chains). AtpBlueprintable is an empty R23-11 Table C.14
+    # marker with no own attributes, so no members move; CollectableElement stays
+    # direct so the element-collection registry and Identifiable levels remain.
+    # MRO = ARPackage -> AtpBlueprintable -> CollectableElement -> Identifiable ->
+    # ... -> ARObject -> VariationPointCapable -> ABC; every field initializes
+    # once via cooperative super(). AtpBlueprint is not added: its blueprintPolicy
+    # /shortNamePattern belong to its own hierarchy, not ARPackage's attributes.
     # Referrable/Identifiable members (parent, short_name, longName, annotations,
     # adminData, category, introduction, desc, uuid, variationPoint) are inherited
     # from the CollectableElement -> Identifiable -> ... -> ARObject chain; they
