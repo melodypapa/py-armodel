@@ -1271,6 +1271,8 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SoftwareCluster import Sy
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     ApplicationErrorMapping,
     ClientIdMapping,
+    EmptySignalMapping,
+    SequenceCounterMapping,
     ClientServerArrayElementMapping,
     ClientServerArrayTypeMapping,
     ClientServerCompositeTypeMapping,
@@ -19146,6 +19148,18 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readApplicationErrorMapping(self, element: ET.Element) -> ApplicationErrorMapping:
         mapping = ApplicationErrorMapping()
+        self.readARObject(element, mapping)
+        mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
+        return mapping
+
+    def readEmptySignalMapping(self, element: ET.Element) -> EmptySignalMapping:
+        mapping = EmptySignalMapping()
+        self.readARObject(element, mapping)
+        mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
+        return mapping
+
+    def readSequenceCounterMapping(self, element: ET.Element) -> SequenceCounterMapping:
+        mapping = SequenceCounterMapping()
         self.readARObject(element, mapping)
         mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
         return mapping

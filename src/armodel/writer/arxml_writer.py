@@ -1054,6 +1054,8 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SoftwareCluster import Sy
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     ApplicationErrorMapping,
     ClientIdMapping,
+    EmptySignalMapping,
+    SequenceCounterMapping,
     ClientServerArrayElementMapping,
     ClientServerArrayTypeMapping,
     ClientServerCompositeTypeMapping,
@@ -15668,6 +15670,18 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalRefType(child_element, "TRANSFORMING-SYSTEM-SIGNAL-REF", group.getTransformingSystemSignalRef())
 
     def writeApplicationErrorMapping(self, element: ET.Element, key: str, mapping: ApplicationErrorMapping):
+        if mapping is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARObject(child_element, mapping)
+            self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
+
+    def writeEmptySignalMapping(self, element: ET.Element, key: str, mapping: EmptySignalMapping):
+        if mapping is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARObject(child_element, mapping)
+            self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
+
+    def writeSequenceCounterMapping(self, element: ET.Element, key: str, mapping: SequenceCounterMapping):
         if mapping is not None:
             child_element = ET.SubElement(element, key)
             self.writeARObject(child_element, mapping)

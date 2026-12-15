@@ -5653,3 +5653,27 @@ No deviations — all four Table 4.2 `Attribute` rows modeled 1:1 in displayed o
 | `XcpPdu` (class) | `IPdu` | `XcpPdu` | `ARObject, CollectableElement, FibexElement, IPdu, Identifiable, MultilanguageReferrable, PackageableElement, Pdu, Referrable` | class | `legacy (R4.1.3 Table 6.25, p.188); removed in R23-11, kept because the R23-11 XSD still declares it` — group `XCP-PDU` (`AUTOSAR_00052.xsd` L130950) + complexType (L130962) both carry `atp.Status="removed"` (since 4.1.2); the group has an empty `<xsd:sequence/>`, so the class owns no attributes and no own XML elements — schema-valid documents carrying `XCP-PDU` must round-trip through the inherited Pdu/IPdu/Identifiable/ARObject levels |
 
 **Note:** Synced 2026-12-15 from R4.1.3 Table 6.25 (p.188), the newest corpus carrying the table (R23-11 has none). Most-derived base `IPdu` — SPEC-BASE and XSD-BASE both ok (XSD complexType sequences `I-PDU` immediately before the empty own group). **Location:** the generated backlog hint `Fibex.py (new file)` is overridden by Rule 0007 — the spec Package is a non-leaf package (`CoreCommunication/Timing.py` exists), so the class is defined in `Fibex/FibexCore/CoreCommunication/__init__.py` alongside `IPdu`/`Pdu`; audit `LOCATION` ok. Class Note (incl. the full `Tags:` tail) copied verbatim. `readXcpPdu`/`writeXcpPdu` dispatch to `readIPdu`/`writeIPdu` exactly once each; `ARPackage.createXcpPdu` factory + `XCP-PDU` parser tag + writer isinstance dispatch added. INFO hand-offs: WRITE-ORDER/XSD-MEMBERS (empty own group — inherited levels covered by `readIPdu`/`writeIPdu`), VERSION (group absent from R4.3.1 — no override), NAME (table has no readable Attribute rows — no own members). No integration fixture carries `XCP-PDU` (round-trip covered by test files). Stamp withheld — written only after 9b confirmation.
+
+## `EmptySignalMapping`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.1.3)  | **page:** 136 (Table 5.25)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::DataMapping`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/DataMapping.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `EmptySignalMapping` (class) | `ARObject` | `EmptySignalMapping` | `ARObject` | class | `legacy (R4.1.3 Table 5.25, p.136); removed in R23-11, kept because the R23-11 XSD still declares it` — group `EMPTY-SIGNAL-MAPPING` (`AUTOSAR_00052.xsd` L53901) + complexType (L53925) both carry `atp.Status="removed"`; schema-valid documents carrying it must round-trip |
+| `systemSignal` | `Optional[RefType]` | `systemSignal` | `SystemSignal` | ref | audit `NAME` hand-off: space-wrap `systemSig nal` normalized per XSD `mmt.qualifiedName="EmptySignalMapping.systemSignal"`; element `SYSTEM-SIGNAL-REF` DEST `SYSTEM-SIGNAL--SUBTYPES-ENUM`; Mul `1` → `Optional` per Rule 0001.4 |
+
+**Note:** Synced 2026-12-15 from R4.1.3 Table 5.25 (p.136), the newest corpus carrying the table (R23-11 has none). Most-derived base `ARObject` — SPEC-BASE and XSD-BASE both ok. Class/member Notes copied verbatim (no `Tags:` tail in this table). Reader/writer reach `readARObject`/`writeARObject` once each and read/write `SYSTEM-SIGNAL-REF`. Parent `ClientServerToSignalGroupMapping.emptySignal` (R4.1.3 Table 5.21; XSD `EMPTY-SIGNAL` element L17887, `atp.Status="removed"`) — synced after its dependency here. Stamp withheld — written only after 9b confirmation.
+
+## `SequenceCounterMapping`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.1.3)  | **page:** 135 (Table 5.23)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::DataMapping`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/DataMapping.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `SequenceCounterMapping` (class) | `ARObject` | `SequenceCounterMapping` | `ARObject` | class | `legacy (R4.1.3 Table 5.23, p.135); removed in R23-11, kept because the R23-11 XSD still declares it` — group `SEQUENCE-COUNTER-MAPPING` (`AUTOSAR_00052.xsd` L104970) + complexType (L104995) both carry `atp.Status="removed"`; schema-valid documents carrying it must round-trip |
+| `systemSignal` | `Optional[RefType]` | `systemSignal` | `SystemSignal` | ref | audit `NAME` hand-off: space-wrap `systemSig nal` normalized per XSD `mmt.qualifiedName="SequenceCounterMapping.systemSignal"`; element `SYSTEM-SIGNAL-REF` DEST `SYSTEM-SIGNAL--SUBTYPES-ENUM`; Mul `1` → `Optional` per Rule 0001.4 |
+
+**Note:** Synced 2026-12-15 from R4.1.3 Table 5.23 (p.135), the newest corpus carrying the table (R23-11 has none). Most-derived base `ARObject` — SPEC-BASE and XSD-BASE both ok. Class/member Notes copied verbatim (no `Tags:` tail in this table). Reader/writer reach `readARObject`/`writeARObject` once each and read/write `SYSTEM-SIGNAL-REF`. Parent `ClientServerToSignalGroupMapping.sequenceCounter` (R4.1.3 Table 5.21; XSD `SEQUENCE-COUNTER` element L17937, `atp.Status="removed"`) — synced after its dependency here. Stamp withheld — written only after 9b confirmation.

@@ -1051,6 +1051,76 @@ class ApplicationErrorMapping(ARObject):
         return self
 
 
+class EmptySignalMapping(ARObject):
+    """
+    If no actual data is configured for a client server communication the element EmptySignalMapping shall be used. An EmptySignalMapping shall only reference a SystemSignal that is referenced by an ISignal with length equal to zero. In this case there shall be an "update-bit" configured. The EmptySignal can be mapped to the response group or to request group.
+    """
+
+    # EmptySignalMapping method parity checklist:
+    # Spec: R4.1.3/AUTOSAR_TPS_SystemTemplate.pdf, Table 5.25, p.136 (R4.1.3)
+    # Spec verified: R4.1.3
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+    # [x] getSystemSignal  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setSystemSignal  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+
+    def __init__(self):
+        super().__init__()
+
+        # Reference to a SystemSignal with "signalLength" = 0 and an UpdateBit.
+        self.systemSignal: Optional[RefType] = None
+
+    def getSystemSignal(self) -> Optional[RefType]:
+        """
+        Reference to a SystemSignal with "signalLength" = 0 and an UpdateBit.
+        """
+        return self.systemSignal
+
+    def setSystemSignal(self, value: Optional[RefType]) -> EmptySignalMapping:
+        """
+        Reference to a SystemSignal with "signalLength" = 0 and an UpdateBit.
+        A None value is a no-op and does not overwrite an existing systemSignal.
+        """
+        if value is not None:
+            self.systemSignal = value
+        return self
+
+
+class SequenceCounterMapping(ARObject):
+    """
+    The purpose of sequence counters is to map a response to the correct request of a known client. The SequenceCounter is mapped to the requestGroup and to the responseGroup.
+    """
+
+    # SequenceCounterMapping method parity checklist:
+    # Spec: R4.1.3/AUTOSAR_TPS_SystemTemplate.pdf, Table 5.23, p.135 (R4.1.3)
+    # Spec verified: R4.1.3
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+    # [x] getSystemSignal  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setSystemSignal  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+
+    def __init__(self):
+        super().__init__()
+
+        # Reference to the SystemSignal with the SequenceCounter.
+        self.systemSignal: Optional[RefType] = None
+
+    def getSystemSignal(self) -> Optional[RefType]:
+        """
+        Reference to the SystemSignal with the SequenceCounter.
+        """
+        return self.systemSignal
+
+    def setSystemSignal(self, value: Optional[RefType]) -> SequenceCounterMapping:
+        """
+        Reference to the SystemSignal with the SequenceCounter.
+        A None value is a no-op and does not overwrite an existing systemSignal.
+        """
+        if value is not None:
+            self.systemSignal = value
+        return self
+
+
 class ClientServerPrimitiveTypeMapping(ARObject):
     """
     Mapping of an argument with a primitive datatype to a signal.
