@@ -2723,7 +2723,7 @@ class TestCanTpAndLinTpHandlers:
 
         config = CanTpConfig(parent=_autosar_root(), short_name="canTp")
         element = _snip(
-            "<TP-CHANNELS>" "<CAN-TP-CHANNEL>" "<SHORT-NAME>ch</SHORT-NAME>" "<CHANNEL-ID>1</CHANNEL-ID>" "<CHANNEL-MODE>FULL</CHANNEL-MODE>" "</CAN-TP-CHANNEL>" "</TP-CHANNELS>",
+            "<TP-CHANNELS>" "<CAN-TP-CHANNEL>" "<SHORT-NAME>ch</SHORT-NAME>" "<CHANNEL-ID>1</CHANNEL-ID>" "<CHANNEL-MODE>FULL-DUPLEX-MODE</CHANNEL-MODE>" "</CAN-TP-CHANNEL>" "</TP-CHANNELS>",
             root_tag="CAN-TP-CONFIG",
         )
         parser.readCanTpConfigTpChannels(element, config)
@@ -2735,7 +2735,7 @@ class TestCanTpAndLinTpHandlers:
         config = CanTpConfig(parent=_autosar_root(), short_name="canTp")
         channel = CanTpChannel(parent=config, short_name="ch")
         element = _snip(
-            "<SHORT-NAME>ch</SHORT-NAME>" "<CHANNEL-ID>1</CHANNEL-ID>" "<CHANNEL-MODE>FULL</CHANNEL-MODE>",
+            "<SHORT-NAME>ch</SHORT-NAME>" "<CHANNEL-ID>1</CHANNEL-ID>" "<CHANNEL-MODE>FULL-DUPLEX-MODE</CHANNEL-MODE>",
             root_tag="CAN-TP-CHANNEL",
         )
         parser.readCanTpChannel(element, channel)
