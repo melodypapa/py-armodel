@@ -1051,6 +1051,61 @@ class ApplicationErrorMapping(ARObject):
         return self
 
 
+class ClientServerPrimitiveTypeMapping(ARObject):
+    """
+    Mapping of an argument with a primitive datatype to a signal.
+    """
+
+    # ClientServerPrimitiveTypeMapping method parity checklist:
+    # Spec: R4.1.3/AUTOSAR_TPS_SystemTemplate.pdf, Table 5.26, p.136 (R4.1.3)
+    # Spec verified: R4.1.3
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+    # [x] getArgument      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setArgument      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getSystemSignal  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setSystemSignal  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+
+    def __init__(self):
+        super().__init__()
+
+        # Reference to an argument in the context of the mappedOperation.
+        self.argument: Optional[RefType] = None
+
+        # Reference to the system signal used to carry the argument
+        self.systemSignal: Optional[RefType] = None
+
+    def getArgument(self) -> Optional[RefType]:
+        """
+        Reference to an argument in the context of the mappedOperation.
+        """
+        return self.argument
+
+    def setArgument(self, value: Optional[RefType]) -> ClientServerPrimitiveTypeMapping:
+        """
+        Reference to an argument in the context of the mappedOperation.
+        A None value is a no-op and does not overwrite an existing argument.
+        """
+        if value is not None:
+            self.argument = value
+        return self
+
+    def getSystemSignal(self) -> Optional[RefType]:
+        """
+        Reference to the system signal used to carry the argument
+        """
+        return self.systemSignal
+
+    def setSystemSignal(self, value: Optional[RefType]) -> ClientServerPrimitiveTypeMapping:
+        """
+        Reference to the system signal used to carry the argument
+        A None value is a no-op and does not overwrite an existing systemSignal.
+        """
+        if value is not None:
+            self.systemSignal = value
+        return self
+
+
 class ClientServerCompositeTypeMapping(ARObject, ABC):
     """
     Two mappings exist for the composite data types: "ArrayTypeMapping" and "RecordTypeMapping". In both, a primitive datatype will be mapped to a system signal. But it is also possible to combine the arrays and the records, so that an "array" could be an element of a "record" and in the same manner a "record" could be an element of an "array". Nesting these data types is also possible. If an element of a composite data type is again a composite one, the "CompositeTypeMapping" element will be used one more time (aggregation between the ArrayElementMapping and CompositeTypeMapping or aggregation between the RecordElementMapping and CompositeTypeMapping).
