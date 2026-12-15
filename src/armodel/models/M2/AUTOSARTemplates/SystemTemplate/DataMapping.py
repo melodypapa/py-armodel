@@ -1452,3 +1452,198 @@ class ClientServerRecordTypeMapping(ClientServerCompositeTypeMapping):
         Each ApplicationRecordElement must be mapped on a SystemSignal.
         """
         return self.recordElementMappings
+
+
+class ClientServerToSignalGroupMapping(DataMapping):
+    """
+    This mapping is deprecated and will be removed in future. It is replaced by the ClientServerToSignalMapping. Old description: Mapping of client server operation arguments to signals of a signal group. Arguments with a primitive datatype will be mapped via the "ClientServerPrimitiveTypeMapping" element. Arguments with composite datatypes will be mapped via the "CompositeTypeMapping" element. Tags: atp.Status=obsolete
+    """
+
+    # ClientServerToSignalGroupMapping method parity checklist:
+    # Spec: R4.1.3/AUTOSAR_TPS_SystemTemplate.pdf, Table 5.21, p.133 (R4.1.3)
+    # Spec verified: R4.1.3
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+    # [x] getApplicationError       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setApplicationError       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getClientID               [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setClientID               [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] addCompositeTypeMapping   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getCompositeTypeMappings  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] getEmptySignal            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setEmptySignal            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getMappedOperationIRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setMappedOperationIRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] addPrimitiveTypeMapping   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getPrimitiveTypeMappings  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] getRequestGroup           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setRequestGroup           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getResponseGroup          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setResponseGroup          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getSequenceCounter        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setSequenceCounter        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+
+    def __init__(self):
+        super().__init__()
+
+        # In client server communication, the server may return any value within the application error range.
+        self.applicationError: Optional[ApplicationErrorMapping] = None
+
+        # In case of a server on one ECU with multiple clients on other ECUs, the client server communication shall use different unique COM signals and signal groups for each client to allow the identification of the client associated with each system signal.
+        self.clientID: Optional[ClientIdMapping] = None
+
+        # Mapping of arguments with composite datatypes.
+        self.compositeTypeMappings: List[ClientServerCompositeTypeMapping] = []
+
+        # An emptySignal is created if no actual data is configured for a client-server communication, but if the RTE shall send a SignalGroup to initiate the communication. An EmptySignalMapping shall only reference a SystemSignal that is referenced by an ISignal with length equal to zero.
+        self.emptySignal: Optional[EmptySignalMapping] = None
+
+        # Reference to a Operation, which is mapped to a signal group.
+        self.mappedOperationIRef: Optional[OperationInSystemInstanceRef] = None
+
+        # Mapping of an argument with a primitive datatype to a signal.
+        self.primitiveTypeMappings: List[ClientServerPrimitiveTypeMapping] = []
+
+        # Reference to the signal group which contains the references to request signals used to transport the IN and INOUT arguments of the operation.
+        self.requestGroup: Optional[RefType] = None
+
+        # Reference to the signal group which contains the references to response signals used to transport the OUT and INOUT arguments of the operation.
+        self.responseGroup: Optional[RefType] = None
+
+        # The purpose of sequence counters is to map a response to the correct request of a known client.
+        self.sequenceCounter: Optional[SequenceCounterMapping] = None
+
+    def getApplicationError(self) -> Optional[ApplicationErrorMapping]:
+        """
+        In client server communication, the server may return any value within the application error range.
+        """
+        return self.applicationError
+
+    def setApplicationError(self, value: Optional[ApplicationErrorMapping]) -> ClientServerToSignalGroupMapping:
+        """
+        In client server communication, the server may return any value within the application error range.
+        A None value is a no-op and does not overwrite an existing applicationError.
+        """
+        if value is not None:
+            self.applicationError = value
+        return self
+
+    def getClientID(self) -> Optional[ClientIdMapping]:
+        """
+        In case of a server on one ECU with multiple clients on other ECUs, the client server communication shall use different unique COM signals and signal groups for each client to allow the identification of the client associated with each system signal.
+        """
+        return self.clientID
+
+    def setClientID(self, value: Optional[ClientIdMapping]) -> ClientServerToSignalGroupMapping:
+        """
+        In case of a server on one ECU with multiple clients on other ECUs, the client server communication shall use different unique COM signals and signal groups for each client to allow the identification of the client associated with each system signal.
+        A None value is a no-op and does not overwrite an existing clientID.
+        """
+        if value is not None:
+            self.clientID = value
+        return self
+
+    def addCompositeTypeMapping(self, value: Optional[ClientServerCompositeTypeMapping]) -> ClientServerToSignalGroupMapping:
+        """
+        Mapping of arguments with composite datatypes.
+        A None value is a no-op and does not extend the compositeTypeMappings list.
+        """
+        if value is not None:
+            self.compositeTypeMappings.append(value)
+        return self
+
+    def getCompositeTypeMappings(self) -> List[ClientServerCompositeTypeMapping]:
+        """
+        Mapping of arguments with composite datatypes.
+        """
+        return self.compositeTypeMappings
+
+    def getEmptySignal(self) -> Optional[EmptySignalMapping]:
+        """
+        An emptySignal is created if no actual data is configured for a client-server communication, but if the RTE shall send a SignalGroup to initiate the communication. An EmptySignalMapping shall only reference a SystemSignal that is referenced by an ISignal with length equal to zero.
+        """
+        return self.emptySignal
+
+    def setEmptySignal(self, value: Optional[EmptySignalMapping]) -> ClientServerToSignalGroupMapping:
+        """
+        An emptySignal is created if no actual data is configured for a client-server communication, but if the RTE shall send a SignalGroup to initiate the communication. An EmptySignalMapping shall only reference a SystemSignal that is referenced by an ISignal with length equal to zero.
+        A None value is a no-op and does not overwrite an existing emptySignal.
+        """
+        if value is not None:
+            self.emptySignal = value
+        return self
+
+    def getMappedOperationIRef(self) -> Optional[OperationInSystemInstanceRef]:
+        """
+        Reference to a Operation, which is mapped to a signal group.
+        """
+        return self.mappedOperationIRef
+
+    def setMappedOperationIRef(self, value: Optional[OperationInSystemInstanceRef]) -> ClientServerToSignalGroupMapping:
+        """
+        Reference to a Operation, which is mapped to a signal group.
+        A None value is a no-op and does not overwrite an existing mappedOperationIRef.
+        """
+        if value is not None:
+            self.mappedOperationIRef = value
+        return self
+
+    def addPrimitiveTypeMapping(self, value: Optional[ClientServerPrimitiveTypeMapping]) -> ClientServerToSignalGroupMapping:
+        """
+        Mapping of an argument with a primitive datatype to a signal.
+        A None value is a no-op and does not extend the primitiveTypeMappings list.
+        """
+        if value is not None:
+            self.primitiveTypeMappings.append(value)
+        return self
+
+    def getPrimitiveTypeMappings(self) -> List[ClientServerPrimitiveTypeMapping]:
+        """
+        Mapping of an argument with a primitive datatype to a signal.
+        """
+        return self.primitiveTypeMappings
+
+    def getRequestGroup(self) -> Optional[RefType]:
+        """
+        Reference to the signal group which contains the references to request signals used to transport the IN and INOUT arguments of the operation.
+        """
+        return self.requestGroup
+
+    def setRequestGroup(self, value: Optional[RefType]) -> ClientServerToSignalGroupMapping:
+        """
+        Reference to the signal group which contains the references to request signals used to transport the IN and INOUT arguments of the operation.
+        A None value is a no-op and does not overwrite an existing requestGroup.
+        """
+        if value is not None:
+            self.requestGroup = value
+        return self
+
+    def getResponseGroup(self) -> Optional[RefType]:
+        """
+        Reference to the signal group which contains the references to response signals used to transport the OUT and INOUT arguments of the operation.
+        """
+        return self.responseGroup
+
+    def setResponseGroup(self, value: Optional[RefType]) -> ClientServerToSignalGroupMapping:
+        """
+        Reference to the signal group which contains the references to response signals used to transport the OUT and INOUT arguments of the operation.
+        A None value is a no-op and does not overwrite an existing responseGroup.
+        """
+        if value is not None:
+            self.responseGroup = value
+        return self
+
+    def getSequenceCounter(self) -> Optional[SequenceCounterMapping]:
+        """
+        The purpose of sequence counters is to map a response to the correct request of a known client.
+        """
+        return self.sequenceCounter
+
+    def setSequenceCounter(self, value: Optional[SequenceCounterMapping]) -> ClientServerToSignalGroupMapping:
+        """
+        The purpose of sequence counters is to map a response to the correct request of a known client.
+        A None value is a no-op and does not overwrite an existing sequenceCounter.
+        """
+        if value is not None:
+            self.sequenceCounter = value
+        return self

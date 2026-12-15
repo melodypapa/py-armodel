@@ -1063,6 +1063,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     ClientServerRecordElementMapping,
     ClientServerRecordTypeMapping,
     ClientServerToSignalMapping,
+    ClientServerToSignalGroupMapping,
     DataMapping,
     IndexedArrayElement,
     SenderRecArrayElementMapping,
@@ -15889,6 +15890,40 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalRefType(child_element, "CALL-SIGNAL-REF", mapping.getCallSignalRef())
         self.setOperationInSystemInstanceRef(child_element, "CLIENT-SERVER-OPERATION-IREF", mapping.getClientServerOperationIRef())
         self.setChildElementOptionalRefType(child_element, "RETURN-SIGNAL-REF", mapping.getReturnSignalRef())
+
+    def writeClientServerToSignalGroupMapping(self, element: ET.Element, mapping: ClientServerToSignalGroupMapping):
+        child_element = ET.SubElement(element, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING")
+        self.writeDataMapping(child_element, mapping)
+        application_error = mapping.getApplicationError()
+        if application_error is not None:
+            self.writeApplicationErrorMapping(child_element, "APPLICATION-ERROR", application_error)
+        client_id = mapping.getClientID()
+        if client_id is not None:
+            self.writeClientIdMapping(child_element, "CLIENT-ID", client_id)
+        composite_mappings = mapping.getCompositeTypeMappings()
+        if len(composite_mappings) > 0:
+            wrapper = ET.SubElement(child_element, "COMPOSITE-TYPE-MAPPINGS")
+            for type_mapping in composite_mappings:
+                if isinstance(type_mapping, ClientServerArrayTypeMapping):
+                    self.writeClientServerArrayTypeMapping(wrapper, "CLIENT-SERVER-ARRAY-TYPE-MAPPING", type_mapping)
+                elif isinstance(type_mapping, ClientServerRecordTypeMapping):
+                    self.writeClientServerRecordTypeMapping(wrapper, "CLIENT-SERVER-RECORD-TYPE-MAPPING", type_mapping)
+                else:
+                    self.notImplemented("Unsupported CompositeTypeMapping %s" % type(type_mapping))
+        empty_signal = mapping.getEmptySignal()
+        if empty_signal is not None:
+            self.writeEmptySignalMapping(child_element, "EMPTY-SIGNAL", empty_signal)
+        self.setOperationInSystemInstanceRef(child_element, "MAPPED-OPERATION-IREF", mapping.getMappedOperationIRef())
+        primitive_mappings = mapping.getPrimitiveTypeMappings()
+        if len(primitive_mappings) > 0:
+            wrapper = ET.SubElement(child_element, "PRIMITIVE-TYPE-MAPPINGS")
+            for type_mapping in primitive_mappings:
+                self.writeClientServerPrimitiveTypeMapping(wrapper, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING", type_mapping)
+        self.setChildElementOptionalRefType(child_element, "REQUEST-GROUP-REF", mapping.getRequestGroup())
+        self.setChildElementOptionalRefType(child_element, "RESPONSE-GROUP-REF", mapping.getResponseGroup())
+        sequence_counter = mapping.getSequenceCounter()
+        if sequence_counter is not None:
+            self.writeSequenceCounterMapping(child_element, "SEQUENCE-COUNTER", sequence_counter)
 
     def writeSenderReceiverCompositeElementToSignalMapping(self, element: ET.Element, mapping: SenderReceiverCompositeElementToSignalMapping):
         child_element = ET.SubElement(element, "SENDER-RECEIVER-COMPOSITE-ELEMENT-TO-SIGNAL-MAPPING")

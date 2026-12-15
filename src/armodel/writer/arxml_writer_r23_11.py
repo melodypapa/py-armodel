@@ -8,6 +8,7 @@ from armodel.writer.arxml_writer import (
     CanTpChannel,
     ClientServerArrayElementMapping,
     ClientServerRecordElementMapping,
+    ClientServerToSignalGroupMapping,
     DataMapping,
     DiagnosticEventInfoNeeds,
     DiagnosticEventNeeds,
@@ -75,6 +76,26 @@ class ARXMLWriterR23_11(ARXMLWriter):
                 self.logger.warning("%s is marked removed in %s; not written", "COMPLEX-TYPE-MAPPING", "R23-11")
             self.setChildElementOptionalRefType(child_element, "IMPLEMENTATION-RECORD-ELEMENT-REF", mapping.getImplementationRecordElement())
             self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
+
+    def writeClientServerToSignalGroupMapping(self, element: ET.Element, mapping: ClientServerToSignalGroupMapping):
+        # R23-11 XSD CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING marks these six group elements
+        # atp.Status="removed" (class is R4.1.3-only, so the generator cannot derive this override).
+        if mapping is not None:
+            child_element = ET.SubElement(element, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING")
+            self.writeDataMapping(child_element, mapping)
+            for tag, present in (
+                ("APPLICATION-ERROR", mapping.getApplicationError() is not None),
+                ("CLIENT-ID", mapping.getClientID() is not None),
+                ("COMPOSITE-TYPE-MAPPINGS", len(mapping.getCompositeTypeMappings()) > 0),
+                ("EMPTY-SIGNAL", mapping.getEmptySignal() is not None),
+                ("PRIMITIVE-TYPE-MAPPINGS", len(mapping.getPrimitiveTypeMappings()) > 0),
+                ("SEQUENCE-COUNTER", mapping.getSequenceCounter() is not None),
+            ):
+                if present:
+                    self.logger.warning("%s is marked removed in %s; not written", tag, "R23-11")
+            self.setOperationInSystemInstanceRef(child_element, "MAPPED-OPERATION-IREF", mapping.getMappedOperationIRef())
+            self.setChildElementOptionalRefType(child_element, "REQUEST-GROUP-REF", mapping.getRequestGroup())
+            self.setChildElementOptionalRefType(child_element, "RESPONSE-GROUP-REF", mapping.getResponseGroup())
 
     # BEGIN GENERATED VERSION OVERRIDES
     def writeCanTpChannel(self, element: ET.Element, channel: CanTpChannel):

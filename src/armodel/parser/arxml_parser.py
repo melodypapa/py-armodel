@@ -1280,6 +1280,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     ClientServerRecordElementMapping,
     ClientServerRecordTypeMapping,
     ClientServerToSignalMapping,
+    ClientServerToSignalGroupMapping,
     DataMapping,
     DataTypePolicyEnum,
     IndexedArrayElement,
@@ -19365,6 +19366,43 @@ class ARXMLParser(AbstractARXMLParser):
         mapping.setCallSignalRef(self.getChildElementOptionalRefType(element, "CALL-SIGNAL-REF"))
         mapping.setClientServerOperationIRef(self.getOperationInSystemInstanceRef(cast(ET.Element, self.find(element, "CLIENT-SERVER-OPERATION-IREF"))))
         mapping.setReturnSignalRef(self.getChildElementOptionalRefType(element, "RETURN-SIGNAL-REF"))
+
+    def readClientServerToSignalGroupMapping(self, element: ET.Element, mapping: Optional[ClientServerToSignalGroupMapping] = None) -> ClientServerToSignalGroupMapping:
+        if mapping is None:
+            mapping = ClientServerToSignalGroupMapping()
+        self.readDataMapping(element, mapping)
+        app_element = self.find(element, "APPLICATION-ERROR")
+        if app_element is not None:
+            mapping.setApplicationError(self.readApplicationErrorMapping(app_element))
+        cid_element = self.find(element, "CLIENT-ID")
+        if cid_element is not None:
+            mapping.setClientID(self.readClientIdMapping(cid_element))
+        for child_element in self.findall(element, "COMPOSITE-TYPE-MAPPINGS/*"):
+            tag_name = self.getTagName(child_element)
+            if tag_name == "CLIENT-SERVER-ARRAY-TYPE-MAPPING":
+                type_mapping = ClientServerArrayTypeMapping()
+                self.readClientServerCompositeTypeMapping(child_element, cast(ClientServerCompositeTypeMapping, type_mapping))
+                mapping.addCompositeTypeMapping(type_mapping)
+            elif tag_name == "CLIENT-SERVER-RECORD-TYPE-MAPPING":
+                type_mapping = ClientServerRecordTypeMapping()
+                self.readClientServerCompositeTypeMapping(child_element, cast(ClientServerCompositeTypeMapping, type_mapping))
+                mapping.addCompositeTypeMapping(type_mapping)
+            else:
+                self.notImplemented("Unsupported CompositeTypeMapping %s" % tag_name)
+        empty_element = self.find(element, "EMPTY-SIGNAL")
+        if empty_element is not None:
+            mapping.setEmptySignal(self.readEmptySignalMapping(empty_element))
+        mapped_op_element = self.find(element, "MAPPED-OPERATION-IREF")
+        if mapped_op_element is not None:
+            mapping.setMappedOperationIRef(self.getOperationInSystemInstanceRef(mapped_op_element))
+        for child_element in self.findall(element, "PRIMITIVE-TYPE-MAPPINGS/*"):
+            mapping.addPrimitiveTypeMapping(self.readClientServerPrimitiveTypeMapping(child_element))
+        mapping.setRequestGroup(self.getChildElementOptionalRefType(element, "REQUEST-GROUP-REF"))
+        mapping.setResponseGroup(self.getChildElementOptionalRefType(element, "RESPONSE-GROUP-REF"))
+        seq_element = self.find(element, "SEQUENCE-COUNTER")
+        if seq_element is not None:
+            mapping.setSequenceCounter(self.readSequenceCounterMapping(seq_element))
+        return mapping
 
     def readSenderReceiverCompositeElementToSignalMapping(self, element: ET.Element, mapping: SenderReceiverCompositeElementToSignalMapping):
         self.readDataMapping(element, mapping)
