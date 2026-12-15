@@ -10,13 +10,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 929 | 47.0% |
+| [x] Done | 930 | 47.1% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 930 | 47.1% |
-| [ ] Implemented | 58 | 2.9% |
+| [ ] Deferred | 929 | 47.0% |
+| [ ] Implemented | 59 | 3.0% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 43 | 2.2% |
+| [ ] Pending | 42 | 2.1% |
 
 | Class Name                                              | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -220,7 +220,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BuildActionEnvironment`                                | [x] Done    | 3125577bf6                               | Group1           |
 | `BuildActionInvocator`                                  | [x] Done    | 7008d5e857                               | Group1           |
 | `BuildActionIoElement`                                  | [x] Done    | fea6866859                               | Group1           |
-| `BuildActionManifest`                                   | [ ] Deferred| e6dcc8e79f                               | Group1           |
+| `BuildActionManifest`                                   | [x] Done    | 812f8d87f2                               | Group1           |
 | `BuildEngineeringObject`                                | [x] Done    | 96d176ed20                               | Group1           |
 | `BulkNvDataDescriptor`                                  | [x] Done    | 14a0a9cc5b                               | Group10          |
 | `BurstPatternEventTriggering`                           | [ ] Deferred| N/A                                      | Group35          |
@@ -304,7 +304,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `CollectableElement`                                    | [x] Done    | 3b31b7c402                               | Group1           |
 | `Collection`                                            | [x] Done    | 75f4005552                               | Group1           |
 | `Colspec`                                               | [x] Done    | 2bd0d07503                               | Group3           |
-| `ComFindServiceGrant`                                   | [ ] Pending | f6ee1d1aa3                               | Group37          |
+| `ComFindServiceGrant`                                   | [ ] Implemented| f6ee1d1aa3                               | Group37          |
 | `ComFindServiceGrantDesign`                             | [ ] Pending | f6ee1d1aa3                               | Group37          |
 | `ComManagementMapping`                                  | [x] Done    | 19c327cca6                               | Group5           |
 | `ComMgrUserNeeds`                                       | [x] Done    | 97bc6fa076                               | Group23          |
