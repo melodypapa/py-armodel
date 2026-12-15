@@ -10,19 +10,19 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 911 | 46.1% |
+| [x] Done | 912 | 46.2% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 936 | 47.4% |
+| [ ] Deferred | 934 | 47.3% |
 | [ ] Implemented | 59 | 3.0% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 56 | 2.8% |
+| [ ] Pending | 55 | 2.8% |
 
 | Class Name                                              | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | ------------| ---------------------------------------- | ---------------- |
 | `ARElement`                                             | [x] Done    | 61c85fa794                               | Group1           |
 | `ARObject`                                              | [x] Done    | 78ae363c75                               | Group1           |
-| `ARPackage`                                             | [ ] Deferred| 360648178f                               | Group1           |
+| `ARPackage`                                             | [x] Done    | 92542a5907                               | Group1           |
 | `AUTOSAR`                                               | [x] Done    | 74f4d3c80a                               | Group1           |
 | `AbsoluteTolerance`                                     | [ ] Deferred| a371d1ab84                               | Group31          |
 | `AbstractAccessPoint`                                   | [x] Done    | e3d1262da1                               | Group22          |
@@ -261,7 +261,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `CanNmClusterCoupling`                                  | [x] Done    | 8561fbb806                               | Group18          |
 | `CanNmEcu`                                              | [ ] Deferred| N/A                                      | Group33          |
 | `CanNmNode`                                             | [ ] Implemented| 3d406b5e98                               | Group18          |
-| `CanNmRangeConfig`                                      | [ ] Pending | N/A                                      | Group37          |
+| `CanNmRangeConfig`                                      | [ ] Deferred| N/A                                      | Group37          |
 | `CanPhysicalChannel`                                    | [ ] Deferred| 10e6b6aab3                               | Group29          |
 | `CanTpAddress`                                          | [ ] Deferred| N/A                                      | Group33          |
 | `CanTpAddressingFormatType`                             | [ ] Deferred| N/A                                      | Group33          |

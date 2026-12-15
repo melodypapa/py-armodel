@@ -8,7 +8,7 @@ Class-availability lifecycle: `Created` = the class exists in src as an empty st
 
 ## Group1
 
-Status: **71/76** completed
+Status: **72/76** completed
 
 | Class Name                              | Status       | Commit ID  |
 | --------------------------------------- | ------------ | ---------- |
@@ -31,7 +31,7 @@ Status: **71/76** completed
 | `Identifiable`                          | [x] Done     | c17bfbf60f |
 | `CollectableElement`                    | [x] Done     | 3b31b7c402 |
 | `PackageableElement`                    | [x] Done     | bb032ddd55 |
-| `ARPackage`                             | [ ] Pending* | 360648178f |
+| `ARPackage`                             | [x] Done     | 92542a5907 |
 | `AUTOSAR`                               | [x] Done     | 74f4d3c80a |
 | `FileInfoComment`                       | [x] Done     | c62e1c8943 |
 | `AutoCollectEnum`                       | [x] Done     | 75f4005552 |
@@ -2184,7 +2184,7 @@ Status: **2/59** completed
 | `ApplicationDataPrototypeInSystemInstanceRef`          | [x] Done        | 9743bd6287 |
 | `ApplicationErrorMapping`                              | [x] Done        | 9fb6d8b27d |
 | `BswDebugInfo`                                         | [ ] Implemented | 5462b2051f |
-| `CanNmRangeConfig`                                     | [ ] Pending     | N/A        |
+| `CanNmRangeConfig`                                     | [ ] Pending*    | N/A        |
 | `CanTpChannelModeType`                                 | [ ] Pending     | N/A        |
 | `ClientIdMapping`                                      | [ ] Pending     | N/A        |
 | `ClientServerArrayElementMapping`                      | [ ] Pending     | N/A        |
