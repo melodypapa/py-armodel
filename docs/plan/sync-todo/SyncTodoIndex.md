@@ -8,7 +8,7 @@ Class-availability lifecycle: `Created` = the class exists in src as an empty st
 
 ## Group1
 
-Status: **72/76** completed
+Status: **73/76** completed
 
 | Class Name                              | Status       | Commit ID  |
 | --------------------------------------- | ------------ | ---------- |
@@ -71,7 +71,7 @@ Status: **72/76** completed
 | `TextTableMapping`                      | [x] Done     | be79d7993b |
 | `SubElementMapping`                     | [x] Done     | 5eadca7853 |
 | `FlatInstanceDescriptor`                | [x] Done     | 9db34796eb |
-| `FlatMap`                               | [ ] Pending* | 5eadca7853 |
+| `FlatMap`                               | [x] Done     | b66ac23aca |
 | `ProgramminglanguageEnum`               | [x] Done     | be79d7993b |
 | `Compiler`                              | [x] Done     | 3fce597322 |
 | `Linker`                                | [x] Done     | 20003dc3cc |

@@ -10,10 +10,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 912 | 46.2% |
+| [x] Done | 913 | 46.2% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 934 | 47.3% |
+| [ ] Deferred | 933 | 47.2% |
 | [ ] Implemented | 59 | 3.0% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 55 | 2.8% |
@@ -974,7 +974,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `FirewallRule`                                          | [x] Deferred| 00d011d4ad                               | Group1           |
 | `FirewallRuleProps`                                     | [ ] Implemented| 89039bf2bb                               | Group7           |
 | `FlatInstanceDescriptor`                                | [x] Done    | 9db34796eb                               | Group1           |
-| `FlatMap`                                               | [ ] Deferred| 5eadca7853                               | Group1           |
+| `FlatMap`                                               | [x] Done    | b66ac23aca                               | Group1           |
 | `FlexrayAbsolutelyScheduledTiming`                      | [x] Done    | 3ab64d2b03                               | Group17          |
 | `FlexrayArTpChannel`                                    | [ ] Deferred| N/A                                      | Group33          |
 | `FlexrayArTpConfig`                                     | [ ] Deferred| N/A                                      | Group33          |
