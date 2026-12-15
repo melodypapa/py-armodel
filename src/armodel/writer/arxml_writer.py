@@ -1394,6 +1394,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import 
     CanNmEcu,
     CanNmClusterCoupling,
     CanNmNode,
+    CanNmRangeConfig,
     FlexrayNmCluster,
     FlexrayNmClusterCoupling,
     FlexrayNmEcu,
@@ -10559,6 +10560,13 @@ class ARXMLWriter(AbstractARXMLWriter):
             for ref in refs:
                 self.setChildElementOptionalRefType(refs_tag, "TX-NM-PDU-REF", ref)
 
+    def writeCanNmRangeConfig(self, element: ET.Element, nm_range_config: CanNmRangeConfig):
+        self.logger.debug("Write CanNmRangeConfig")
+        child_element = ET.SubElement(element, "NM-RANGE-CONFIG")
+        self.writeARObject(child_element, nm_range_config)
+        self.setChildElementOptionalPositiveInteger(child_element, "LOWER-CAN-ID", nm_range_config.getLowerCanId())
+        self.setChildElementOptionalPositiveInteger(child_element, "UPPER-CAN-ID", nm_range_config.getUpperCanId())
+
     def writeCanNmNode(self, element: ET.Element, nm_node: CanNmNode):
         self.logger.debug("write CanNmNode %s" % nm_node.getShortName())
         child_element = ET.SubElement(element, "CAN-NM-NODE")
@@ -10568,6 +10576,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalBooleanValue(child_element, "NM-CAR-WAKE-UP-RX-ENABLED", nm_node.getNmCarWakeUpRxEnabled())
         self.setChildElementOptionalTimeValue(child_element, "NM-MSG-CYCLE-OFFSET", nm_node.getNmMsgCycleOffset())
         self.setChildElementOptionalTimeValue(child_element, "NM-MSG-REDUCED-TIME", nm_node.getNmMsgReducedTime())
+        nm_range_config = nm_node.getNmRangeConfig()
+        if nm_range_config is not None:
+            self.writeCanNmRangeConfig(child_element, nm_range_config)
         self.writeVariationPointCapable(child_element, nm_node)
 
     def writeUdpNmNode(self, element: ET.Element, nm_node: UdpNmNode):

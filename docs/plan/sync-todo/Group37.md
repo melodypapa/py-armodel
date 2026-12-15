@@ -58,14 +58,15 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
 - [ ] `CanNmRangeConfig` — ARObject — legacy: R23-11 XSD `CAN-NM-RANGE-CONFIG` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.199)
   - module: M2/AUTOSARTemplates/SystemTemplate/NetworkManagement.py
   - spec package: `AUTOSAR Templates::SystemTemplate::NetworkManagement::CanNmRangeConfig`
-  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.199 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.199 (no R23-11 table) + the R23-11 XSD documentation
+  - Step 1 note: Table 6.199, p.336 (`pdf_page.py`); Class table, Base `ARObject`, Package `M2::AUTOSARTemplates::SystemTemplate::NetworkManagement` (matches module). Class Note: "Defines the CANID ranges that are used for Nm. This range definition is redundant to the attribute \"rxIdentifierRange\" of CanFrameTriggering. For backward compatibility reasons this redundancy shall be preserved and both shall be defined. In future this element will be removed from the model. Tags: atp.Status=obsolete". Attributes (displayed order): `lowerCanId` : PositiveInteger : 1 : attr : "Lower CAN Identifier of a receive CAN L-PDU for identifier range definition."; `upperCanId` : PositiveInteger : 1 : attr : "Upper CAN Identifier of a receive CAN L-PDU for identifier range definition." Space-wrapped PDF identifiers (`lowerCanI d`, `upperCanI d`) normalized per XSD `mmt.qualifiedName`. R23-11 XSD `CAN-NM-RANGE-CONFIG` group + complexType both `atp.Status="removed"`, elements `LOWER-CAN-ID`/`UPPER-CAN-ID` (POSITIVE-INTEGER, minOccurs=0); complexType sequence `AR:AR-OBJECT` → `AR:CAN-NM-RANGE-CONFIG` ⇒ direct base ARObject (schema agrees with table). Multiplicity `1` → `Optional[PositiveInteger]` per Rule 0001.4. Parent attachment: R4.1.3 Table 6.198 `CanNmNode.nmRangeConfig` (0..1 aggr, Tags atp.Status=obsolete) dropped from R23-11 Table 6.314 while the R23-11 XSD `CAN-NM-NODE` group still declares `NM-RANGE-CONFIG` with `atp.Status="removed"` → Rule 0019 legacy combine member on the stamped CanNmNode (dual `# Spec:` line). Child reaches only ARObject (no short name) → `setNmRangeConfig`/`getNmRangeConfig` per Rule 0001.6; XSD element is direct (no wrapper). Template: `RxIdentifierRange` (Fibex4Can/CanCommunication.py).
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `CanTpChannelModeType` — ARObject — legacy: R23-11 XSD `CAN-TP-CHANNEL-MODE-TYPE` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.200, p.389)

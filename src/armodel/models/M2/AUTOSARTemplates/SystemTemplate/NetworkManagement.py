@@ -405,13 +405,68 @@ class NmNode(Identifiable, VariationPointCapable, ABC):
         return self.txNmPduRefs
 
 
+class CanNmRangeConfig(ARObject):
+    """
+    Defines the CANID ranges that are used for Nm. This range definition is redundant to the attribute "rxIdentifierRange" of CanFrameTriggering. For backward compatibility reasons this redundancy shall be preserved and both shall be defined. In future this element will be removed from the model. Tags: atp.Status=obsolete
+    """
+
+    # CanNmRangeConfig method parity checklist:
+    # Spec: R4.1.3/AUTOSAR_TPS_SystemTemplate.pdf, Table 6.199, p.336 (R4.1.3)
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+    # [x] getLowerCanId  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setLowerCanId  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getUpperCanId  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setUpperCanId  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+
+    def __init__(self):
+        super().__init__()
+
+        # Lower CAN Identifier of a receive CAN L-PDU for identifier range definition.
+        self.lowerCanId: Optional[PositiveInteger] = None
+
+        # Upper CAN Identifier of a receive CAN L-PDU for identifier range definition.
+        self.upperCanId: Optional[PositiveInteger] = None
+
+    def getLowerCanId(self) -> Optional[PositiveInteger]:
+        """
+        Lower CAN Identifier of a receive CAN L-PDU for identifier range definition.
+        """
+        return self.lowerCanId
+
+    def setLowerCanId(self, value: Optional[PositiveInteger]) -> CanNmRangeConfig:
+        """
+        Lower CAN Identifier of a receive CAN L-PDU for identifier range definition.
+        A None value is a no-op and does not overwrite an existing lowerCanId.
+        """
+        if value is not None:
+            self.lowerCanId = value
+        return self
+
+    def getUpperCanId(self) -> Optional[PositiveInteger]:
+        """
+        Upper CAN Identifier of a receive CAN L-PDU for identifier range definition.
+        """
+        return self.upperCanId
+
+    def setUpperCanId(self, value: Optional[PositiveInteger]) -> CanNmRangeConfig:
+        """
+        Upper CAN Identifier of a receive CAN L-PDU for identifier range definition.
+        A None value is a no-op and does not overwrite an existing upperCanId.
+        """
+        if value is not None:
+            self.upperCanId = value
+        return self
+
+
 class CanNmNode(NmNode):
     """
     CAN specific NM Node attributes.
     """
 
     # CanNmNode method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 6.314, p.684
+    # Spec: AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 6.314, p.684 (R23-11)
+    # Spec: R4.1.3/AUTOSAR_TPS_SystemTemplate.pdf, Table 6.198, p.336 (R4.1.3)
     # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
@@ -425,6 +480,8 @@ class CanNmNode(NmNode):
     # [x] setNmMsgCycleOffset          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getNmMsgReducedTime          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setNmMsgReducedTime          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getNmRangeConfig             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setNmRangeConfig             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
@@ -443,6 +500,9 @@ class CanNmNode(NmNode):
 
         # Node specific bus cycle time in the periodic transmission mode with bus load reduction. Specified in seconds.
         self.nmMsgReducedTime: Optional[TimeValue] = None
+
+        # Defines the CANID ranges that are used for Nm. This range definition is redundant to the attribute "rxIdentifierRange" of CanFrameTriggering. For backward compatibility reasons this redundancy shall be preserved and both shall be defined. In future this element will be removed from the model. Tags: atp.Status=obsolete
+        self.nmRangeConfig: Optional[CanNmRangeConfig] = None
 
     def getAllNmMessagesKeepAwake(self) -> Optional[Boolean]:
         """
@@ -518,6 +578,21 @@ class CanNmNode(NmNode):
         """
         if value is not None:
             self.nmMsgReducedTime = value
+        return self
+
+    def getNmRangeConfig(self) -> Optional[CanNmRangeConfig]:
+        """
+        Defines the CANID ranges that are used for Nm. This range definition is redundant to the attribute "rxIdentifierRange" of CanFrameTriggering. For backward compatibility reasons this redundancy shall be preserved and both shall be defined. In future this element will be removed from the model. Tags: atp.Status=obsolete
+        """
+        return self.nmRangeConfig
+
+    def setNmRangeConfig(self, value: Optional[CanNmRangeConfig]) -> CanNmNode:
+        """
+        Defines the CANID ranges that are used for Nm. This range definition is redundant to the attribute "rxIdentifierRange" of CanFrameTriggering. For backward compatibility reasons this redundancy shall be preserved and both shall be defined. In future this element will be removed from the model. Tags: atp.Status=obsolete
+        A None value is a no-op and does not overwrite an existing nmRangeConfig.
+        """
+        if value is not None:
+            self.nmRangeConfig = value
         return self
 
 

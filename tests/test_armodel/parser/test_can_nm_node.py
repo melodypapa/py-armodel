@@ -56,7 +56,7 @@ class TestParseCanNmNode:
         assert node.getNmMsgCycleOffset() is None
         assert node.getNmMsgReducedTime() is None
 
-    def test_parse_can_nm_node_ignores_xsd_only_tags(self):
+    def test_parse_can_nm_node_xsd_only_and_legacy_tags(self):
         xml = (
             "<CAN-NM-NODE xmlns='%s'>"
             "<CAN-XL-NM-PROPS/>"
@@ -65,7 +65,8 @@ class TestParseCanNmNode:
             "</CAN-NM-NODE>" % NS
         )
         node = _parse_can_nm_node(xml)
-        assert not hasattr(node, "nmRangeConfig")
+        assert node.getNmRangeConfig().getLowerCanId().getValue() == 1
+        assert node.getNmRangeConfig().getUpperCanId().getValue() == 2
         assert not hasattr(node, "canXlNmProps")
         assert node.getNmCarWakeUpRxEnabled().getValue() is True
         assert node.getNmMsgCycleOffset() is None

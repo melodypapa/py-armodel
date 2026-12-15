@@ -1673,6 +1673,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import 
     CanNmClusterCoupling,
     CanNmEcu,
     CanNmNode,
+    CanNmRangeConfig,
     FlexrayNmCluster,
     FlexrayNmClusterCoupling,
     FlexrayNmEcu,
@@ -14683,6 +14684,12 @@ class ARXMLParser(AbstractARXMLParser):
         for ref in self.getChildElementRefTypeList(element, "TX-NM-PDU-REFS/TX-NM-PDU-REF"):
             nm_node.addTxNmPduRef(ref)
 
+    def readCanNmRangeConfig(self, element: ET.Element, nm_range_config: CanNmRangeConfig):
+        self.logger.debug("Read CanNmRangeConfig")
+        self.readARObject(element, nm_range_config)
+        nm_range_config.setLowerCanId(self.getChildElementOptionalPositiveInteger(element, "LOWER-CAN-ID"))
+        nm_range_config.setUpperCanId(self.getChildElementOptionalPositiveInteger(element, "UPPER-CAN-ID"))
+
     def readCanNmNode(self, element: ET.Element, nm_node: CanNmNode):
         self.logger.debug("Read CanNmNode <%s>" % nm_node.getShortName())
         self.readNmNode(element, nm_node)
@@ -14691,6 +14698,11 @@ class ARXMLParser(AbstractARXMLParser):
         nm_node.setNmCarWakeUpRxEnabled(self.getChildElementOptionalBooleanValue(element, "NM-CAR-WAKE-UP-RX-ENABLED"))
         nm_node.setNmMsgCycleOffset(self.getChildElementOptionalTimeValue(element, "NM-MSG-CYCLE-OFFSET"))
         nm_node.setNmMsgReducedTime(self.getChildElementOptionalTimeValue(element, "NM-MSG-REDUCED-TIME"))
+        nm_range_config_element = self.find(element, "NM-RANGE-CONFIG")
+        if nm_range_config_element is not None:
+            nm_range_config = CanNmRangeConfig()
+            self.readCanNmRangeConfig(nm_range_config_element, nm_range_config)
+            nm_node.setNmRangeConfig(nm_range_config)
 
     def readUdpNmNode(self, element: ET.Element, nm_node: UdpNmNode):
         self.logger.debug("Read UdpNmNode <%s>" % nm_node.getShortName())
