@@ -10,11 +10,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 925 | 46.8% |
+| [x] Done | 927 | 46.9% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 931 | 47.1% |
-| [ ] Implemented | 60 | 3.0% |
+| [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 44 | 2.2% |
 
@@ -890,7 +890,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EcucValueCollection`                                   | [x] Done    | b65b2313a2                               | Group19          |
 | `EcucValueConfigurationClass`                           | [x] Done    | 67856a32f2                               | Group26          |
 | `EmphasisText`                                          | [x] Done    | 9690fd4ba9                               | Group21          |
-| `EmptySignalMapping`                                    | [ ] Implemented| N/A                                      | Group37          |
+| `EmptySignalMapping`                                    | [x] Done    | 756cd7db5f                               | Group37          |
 | `EndToEndDescription`                                   | [x] Done    | d3db89bb98                               | Group10          |
 | `EndToEndProfileBehaviorEnum`                           | [ ] Deferred| N/A                                      | Group34          |
 | `EndToEndProtection`                                    | [ ] Deferred| N/A                                      | Group28          |
@@ -1639,7 +1639,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SenderReceiverToSignalMapping`                         | [x] Done    | 44442b8b6a                               | Group17          |
 | `SensorActuatorSwComponentType`                         | [ ] Deferred| 5395714191                               | Group29          |
 | `SeparateSignalPath`                                    | [ ] Deferred| N/A                                      | Group31          |
-| `SequenceCounterMapping`                                | [ ] Implemented| N/A                                      | Group37          |
+| `SequenceCounterMapping`                                | [x] Done    | 756cd7db5f                               | Group37          |
 | `SerializationTechnology`                               | [ ] Pending | N/A                                      | Group37          |
 | `ServerArgumentImplPolicyEnum`                          | [ ] Deferred| f045532a3c                               | Group27          |
 | `ServerCallPoint`                                       | [x] Done    | 774620a3b1                               | Group2           |

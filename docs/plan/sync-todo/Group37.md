@@ -442,18 +442,18 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `EmptySignalMapping` — ARObject — legacy: R23-11 XSD `EMPTY-SIGNAL-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.25)
+- [x] `EmptySignalMapping` — ARObject — legacy: R23-11 XSD `EMPTY-SIGNAL-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.25) — stamped R4.1.3 2026-12-15 (user batch 9b confirmation; stamp commit: 756cd7db5)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::DataMapping::EmptySignalMapping`
-  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.25 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.25 (no R23-11 table) + the R23-11 XSD documentation
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × EmptySignalMapping (BLOCK/ROWS/LOCATION/BASE/SPEC-BASE/XSD-BASE/SPECLINE/CITATION/DOC/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/XSD-REMOVED/VERSION/MEMBER ok); INFO: NAME space-wrap normalized, WRITE-ORDER single SYSTEM-SIGNAL-REF, DOC no Tags tail; model+parser/writer focused passed, 0022 gate 3, coverage PASS, lint+ty+black clean, generator fresh, integration 50, full suite 27,169 passed / 23 skipped. 9b user batch-confirmed 2026-12-15: legacy R4.1.3, no combine member yet (parent syncs next) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: 756cd7db5).
 
 - [ ] `EnvironmentCaptureToReportingEnum` — ARObject — legacy: R23-11 XSD `ENVIRONMENT-CAPTURE-TO-REPORTING-ENUM` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
@@ -606,18 +606,18 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `SequenceCounterMapping` — ARObject — legacy: R23-11 XSD `SEQUENCE-COUNTER-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.23)
+- [x] `SequenceCounterMapping` — ARObject — legacy: R23-11 XSD `SEQUENCE-COUNTER-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.23) — stamped R4.1.3 2026-12-15 (user batch 9b confirmation; stamp commit: 756cd7db5)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::DataMapping::SequenceCounterMapping`
-  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.23 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.23 (no R23-11 table) + the R23-11 XSD documentation
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × SequenceCounterMapping (BLOCK/ROWS/LOCATION/BASE/SPEC-BASE/XSD-BASE/SPECLINE/CITATION/DOC/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/XSD-REMOVED/VERSION/MEMBER ok); INFO: NAME space-wrap normalized, WRITE-ORDER single SYSTEM-SIGNAL-REF, DOC no Tags tail; model+parser/writer focused passed, 0022 gate 3, coverage PASS, lint+ty+black clean, generator fresh, integration 50, full suite 27,169 passed / 23 skipped. 9b user batch-confirmed 2026-12-15: legacy R4.1.3, no combine member yet (parent syncs next) ⇒ stamp `# Spec verified: R4.1.3` (stamp commit: 756cd7db5).
 
 - [ ] `SerializationTechnology` — ARElement — legacy: R23-11 XSD `SERIALIZATION-TECHNOLOGY` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.20)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
