@@ -921,6 +921,41 @@ class SenderReceiverCompositeElementToSignalMapping(DataMapping):
         return self
 
 
+class ClientIdMapping(ARObject):
+    """
+    In case of a server on one ECU with multiple clients on other ECUs, the client server communication shall use different unique COM signals and signal groups for each client to allow the identification of the client associated with each system signal. The ClientId is mapped to the requestGroup and to the responseGroup.
+    """
+
+    # ClientIdMapping method parity checklist:
+    # Spec: R4.1.3/AUTOSAR_TPS_SystemTemplate.pdf, Table 5.22, p.135 (R4.1.3)
+    # Spec verified: R4.1.3
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+    # [x] getSystemSignal  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setSystemSignal  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+
+    def __init__(self):
+        super().__init__()
+
+        # Reference to the SystemSignal with the ClientID.
+        self.systemSignal: Optional[RefType] = None
+
+    def getSystemSignal(self) -> Optional[RefType]:
+        """
+        Reference to the SystemSignal with the ClientID.
+        """
+        return self.systemSignal
+
+    def setSystemSignal(self, value: Optional[RefType]) -> ClientIdMapping:
+        """
+        Reference to the SystemSignal with the ClientID.
+        A None value is a no-op and does not overwrite an existing systemSignal.
+        """
+        if value is not None:
+            self.systemSignal = value
+        return self
+
+
 class TriggerToSignalMapping(DataMapping):
     """
     This meta-class represents the ability to map a trigger to a SystemSignal of size 0. The Trigger does not transport any other information than its existence, therefore the limitation in terms of signal length.

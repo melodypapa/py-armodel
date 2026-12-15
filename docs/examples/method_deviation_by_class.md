@@ -5485,6 +5485,18 @@ No deviations — all four Table 4.2 `Attribute` rows modeled 1:1 in displayed o
 
 **Note:** Synced 2026-12-14 from R4.1.3 Table 5.24 (page 135 confirmed with `pdf_page.py`). Normalized the PDF-extraction space-wrapped identifier (`systemSig nal` → `systemSignal`). Most-derived base `ARObject`; class docstring and the single member Note copied verbatim. Reader/writer reach `readARObject`/`writeARObject` exactly once each and read/write the one XSD group element `SYSTEM-SIGNAL-REF`. No integration fixture carries this element (round-trip covered by the parser/writer test files). Stamp withheld — written only after 9b confirmation.
 
+## `ClientIdMapping`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.1.3)  | **page:** 135 (Table 5.22)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::DataMapping`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/DataMapping.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `ClientIdMapping` (class) | `ARObject` | `ClientIdMapping` | `ARObject` | class | `legacy (R4.1.3 Table 5.22, p.135); removed in R23-11, kept because the R23-11 XSD still declares it` — group `CLIENT-ID-MAPPING` (`AUTOSAR_00052.xsd` L16901) and complexType `CLIENT-ID-MAPPING` (L16926) both carry `atp.Status="removed"`; no R23-11 table, but R4.1.3 documents the class, so a schema-valid document carrying it must round-trip |
+| `systemSignal` | `Optional[RefType]` | `systemSignal` | `SystemSignal` | ref | multiplicity: PDF table says `1`, XSD element `SYSTEM-SIGNAL-REF` is `minOccurs="0"`; modeled as `Optional[RefType]` (0..1) so XSD validation passes — accepted XSD-vs-table discrepancy |
+
+**Note:** Synced 2026-12-15 from R4.1.3 Table 5.22 (page 135 confirmed with `pdf_page.py`). Normalized the PDF-extraction space-wrapped identifier (`systemSig nal` → `systemSignal`) per XSD `mmt.qualifiedName="ClientIdMapping.systemSignal"`; accessor naming matches the already user-confirmed sibling `ApplicationErrorMapping` (same module/corpus/XSD shape, audit `NAME` hand-off). Most-derived base `ARObject`; class docstring and the single member Note copied verbatim. Reader/writer reach `readARObject`/`writeARObject` exactly once each and read/write the one XSD group element `SYSTEM-SIGNAL-REF`. No integration fixture carries this element (round-trip covered by the parser/writer test files). Stamp withheld — written only after 9b confirmation.
+
 ## `BswDebugInfo`
 - **PDF:** `AUTOSAR_TPS_BSWModuleDescriptionTemplate.pdf` (R4.1.3)  | **page:** 129 (Table 7.2)
 - **Package:** `M2::AUTOSARTemplates::BswModuleTemplate::BswImplementation`

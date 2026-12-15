@@ -85,15 +85,16 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
 - [ ] `ClientIdMapping` — ARObject — legacy: R23-11 XSD `CLIENT-ID-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.22)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::DataMapping::ClientIdMapping`
-  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.22 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Step 1 note: Table 5.22, p.135 (`pdf_page.py`); Class, Base `ARObject`, Package `M2::AUTOSARTemplates::SystemTemplate::DataMapping` (matches module). Class Note: "In case of a server on one ECU with multiple clients on other ECUs, the client server communication shall use different unique COM signals and signal groups for each client to allow the identification of the client associated with each system signal. The ClientId is mapped to the requestGroup and to the responseGroup." Single attribute `systemSig nal`→`systemSignal` (space-wrap normalized per XSD `mmt.qualifiedName` = `ClientIdMapping.systemSignal`), type `SystemSignal`/`ref` → `Optional[RefType]`, Mul `1` → optional, Note "Reference to the SystemSignal with the ClientID." R23-11 XSD group `CLIENT-ID-MAPPING` (L16901) + complexType (L16926) both `atp.Status="removed"`; group element `SYSTEM-SIGNAL-REF` (DEST `SYSTEM-SIGNAL--SUBTYPES-ENUM`, minOccurs 0). Parent `ClientServerToSignalGroupMapping.clientID` dropped from R23-11 while XSD group still declares `CLIENT-ID` (L17869) — parent unmodeled, no combine member (same as `ApplicationErrorMapping`). Template: `ApplicationErrorMapping` (same module/corpus/XSD shape).
+  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.22 (no R23-11 table) + the R23-11 XSD documentation
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15 (audit PASS × ClientIdMapping — BLOCK/ROWS/LOCATION/BASE/SPEC-BASE/XSD-BASE/WRITE-ORDER/XSD-MEMBERS/NAME hand-offs answered; class model test 2 passed + parser/writer folders 11168 passed / 5 confirmed clean-HEAD baseline failures (2 CanTp `FULL` enum + 3 GBK `read_text`) + 0022 gate 3 passed + coverage snippet PASS; npm run lint incl. ty clean; black-check clean; integration round-trip 49 passed / 1 known-baseline failure test_roundtrip_all_files, 0 CLIENT-ID occurrences in failing log); 9b user-confirmed 2026-12-15 (approve & finish): stamp `# Spec verified: R4.1.3` written.
 
 - [ ] `ClientServerArrayElementMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-ARRAY-ELEMENT-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.29)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py

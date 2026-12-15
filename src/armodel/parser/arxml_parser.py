@@ -1270,6 +1270,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SoftwareCluster import Sy
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SoftwareCluster import SystemSignalGroupToCommunicationResourceMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     ApplicationErrorMapping,
+    ClientIdMapping,
     ClientServerToSignalMapping,
     DataMapping,
     DataTypePolicyEnum,
@@ -19134,6 +19135,12 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readApplicationErrorMapping(self, element: ET.Element) -> ApplicationErrorMapping:
         mapping = ApplicationErrorMapping()
+        self.readARObject(element, mapping)
+        mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
+        return mapping
+
+    def readClientIdMapping(self, element: ET.Element) -> ClientIdMapping:
+        mapping = ClientIdMapping()
         self.readARObject(element, mapping)
         mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
         return mapping
