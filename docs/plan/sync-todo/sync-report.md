@@ -10,13 +10,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 912 | 46.2% |
+| [x] Done | 913 | 46.2% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 54 | 2.7% |
+| [ ] Pending | 53 | 2.7% |
 
 | Class Name                                              | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -282,7 +282,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ClientComSpec`                                         | [ ] Deferred| 1a86c955e2                               | Group27          |
 | `ClientIdDefinition`                                    | [x] Done    | 8618ec8872                               | Group5           |
 | `ClientIdDefinitionSet`                                 | [x] Done    | 01759771dd                               | Group5           |
-| `ClientIdMapping`                                       | [ ] Pending | N/A                                      | Group37          |
+| `ClientIdMapping`                                       | [x] Done    | d26d125221                               | Group37          |
 | `ClientIdRange`                                         | [x] Done    | fce66955f5                               | Group5           |
 | `ClientServerAnnotation`                                | [ ] Deferred| a5e2f7c628                               | Group27          |
 | `ClientServerApplicationErrorMapping`                   | [x] Done    | bc933575fd                               | Group11          |
