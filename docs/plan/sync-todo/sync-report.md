@@ -10,19 +10,19 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 911 | 46.1% |
+| [x] Done | 922 | 46.7% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 934 | 47.3% |
+| [ ] Deferred | 932 | 47.2% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 57 | 2.9% |
+| [ ] Pending | 48 | 2.4% |
 
 | Class Name                                              | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | ------------| ---------------------------------------- | ---------------- |
 | `ARElement`                                             | [x] Done    | 61c85fa794                               | Group1           |
 | `ARObject`                                              | [x] Done    | 78ae363c75                               | Group1           |
-| `ARPackage`                                             | [ ] Deferred| 360648178f                               | Group1           |
+| `ARPackage`                                             | [x] Done    | 92542a5907                               | Group1           |
 | `AUTOSAR`                                               | [x] Done    | 74f4d3c80a                               | Group1           |
 | `AbsoluteTolerance`                                     | [ ] Deferred| a371d1ab84                               | Group31          |
 | `AbstractAccessPoint`                                   | [x] Done    | e3d1262da1                               | Group22          |
@@ -166,7 +166,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswDataReceivedEvent`                                  | [x] Done    | e316f1e6ea                               | Group13          |
 | `BswDataReceptionPolicy`                                | [x] Done    | 893f5df32e                               | Group13          |
 | `BswDataSendPolicy`                                     | [x] Done    | ccacff4a64                               | Group4           |
-| `BswDebugInfo`                                          | [ ] Pending | N/A                                      | Group37          |
+| `BswDebugInfo`                                          | [x] Done    | 0949c1468b                               | Group37          |
 | `BswDirectCallPoint`                                    | [x] Done    | 518ebf6a09                               | Group13          |
 | `BswDistinguishedPartition`                             | [x] Done    | 80d341994f                               | Group22          |
 | `BswEntryKindEnum`                                      | [x] Done    | 037ebab46a                               | Group22          |
@@ -261,12 +261,12 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `CanNmClusterCoupling`                                  | [x] Done    | 8561fbb806                               | Group18          |
 | `CanNmEcu`                                              | [ ] Deferred| N/A                                      | Group33          |
 | `CanNmNode`                                             | [ ] Implemented| 3d406b5e98                               | Group18          |
-| `CanNmRangeConfig`                                      | [ ] Pending | N/A                                      | Group37          |
+| `CanNmRangeConfig`                                      | [x] Done    | 4c00292328                               | Group37          |
 | `CanPhysicalChannel`                                    | [ ] Deferred| 10e6b6aab3                               | Group29          |
 | `CanTpAddress`                                          | [ ] Deferred| N/A                                      | Group33          |
 | `CanTpAddressingFormatType`                             | [ ] Deferred| N/A                                      | Group33          |
 | `CanTpChannel`                                          | [ ] Deferred| N/A                                      | Group33          |
-| `CanTpChannelModeType`                                  | [ ] Pending | N/A                                      | Group37          |
+| `CanTpChannelModeType`                                  | [x] Done    | e756200e96                               | Group37          |
 | `CanTpConfig`                                           | [ ] Deferred| N/A                                      | Group33          |
 | `CanTpConnection`                                       | [ ] Deferred| N/A                                      | Group33          |
 | `CanTpEcu`                                              | [ ] Deferred| N/A                                      | Group33          |
@@ -282,13 +282,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ClientComSpec`                                         | [ ] Deferred| 1a86c955e2                               | Group27          |
 | `ClientIdDefinition`                                    | [x] Done    | 8618ec8872                               | Group5           |
 | `ClientIdDefinitionSet`                                 | [x] Done    | 01759771dd                               | Group5           |
-| `ClientIdMapping`                                       | [ ] Pending | N/A                                      | Group37          |
+| `ClientIdMapping`                                       | [x] Done    | d26d125221                               | Group37          |
 | `ClientIdRange`                                         | [x] Done    | fce66955f5                               | Group5           |
 | `ClientServerAnnotation`                                | [ ] Deferred| a5e2f7c628                               | Group27          |
 | `ClientServerApplicationErrorMapping`                   | [x] Done    | bc933575fd                               | Group11          |
-| `ClientServerArrayElementMapping`                       | [ ] Pending | N/A                                      | Group37          |
-| `ClientServerArrayTypeMapping`                          | [ ] Pending | N/A                                      | Group37          |
-| `ClientServerCompositeTypeMapping`                      | [ ] Pending | N/A                                      | Group37          |
+| `ClientServerArrayElementMapping`                       | [x] Done    | 68ae87bd2c                               | Group37          |
+| `ClientServerArrayTypeMapping`                          | [x] Done    | 68ae87bd2c                               | Group37          |
+| `ClientServerCompositeTypeMapping`                      | [x] Done    | 68ae87bd2c                               | Group37          |
 | `ClientServerInterface`                                 | [ ] Deferred| d1b24784a9                               | Group27          |
 | `ClientServerInterfaceMapping`                          | [x] Done    | cae5a51c92                               | Group11          |
 | `ClientServerOperation`                                 | [x] Done    | 15345a61f7                               | Group27          |
@@ -296,8 +296,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ClientServerOperationComProps`                         | [ ] Deferred| N/A                                      | Group34          |
 | `ClientServerOperationMapping`                          | [x] Done    | e301de1df9                               | Group11          |
 | `ClientServerPrimitiveTypeMapping`                      | [ ] Pending | N/A                                      | Group37          |
-| `ClientServerRecordElementMapping`                      | [ ] Pending | N/A                                      | Group37          |
-| `ClientServerRecordTypeMapping`                         | [ ] Pending | N/A                                      | Group37          |
+| `ClientServerRecordElementMapping`                      | [x] Done    | 68ae87bd2c                               | Group37          |
+| `ClientServerRecordTypeMapping`                         | [x] Done    | 68ae87bd2c                               | Group37          |
 | `ClientServerToSignalGroupMapping`                      | [ ] Pending | N/A                                      | Group37          |
 | `ClientServerToSignalMapping`                           | [ ] Deferred| N/A                                      | Group31          |
 | `Code`                                                  | [x] Done    | 9f470606b5                               | Group1           |
@@ -974,7 +974,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `FirewallRule`                                          | [x] Deferred| 00d011d4ad                               | Group1           |
 | `FirewallRuleProps`                                     | [ ] Implemented| 89039bf2bb                               | Group7           |
 | `FlatInstanceDescriptor`                                | [x] Done    | 9db34796eb                               | Group1           |
-| `FlatMap`                                               | [ ] Deferred| 5eadca7853                               | Group1           |
+| `FlatMap`                                               | [x] Done    | b66ac23aca                               | Group1           |
 | `FlexrayAbsolutelyScheduledTiming`                      | [x] Done    | 3ab64d2b03                               | Group17          |
 | `FlexrayArTpChannel`                                    | [ ] Deferred| N/A                                      | Group33          |
 | `FlexrayArTpConfig`                                     | [ ] Deferred| N/A                                      | Group33          |

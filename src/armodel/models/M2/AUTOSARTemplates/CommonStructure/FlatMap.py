@@ -192,17 +192,36 @@ class FlatInstanceDescriptor(Identifiable, VariationPointCapable):
         return self
 
 
-class FlatMap(ARElement):
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable  # noqa: E402
+
+
+class FlatMap(AtpBlueprintable, ARElement):
     """
     Contains a flat list of references to software objects. This list is used to identify instances and to resolve name conflicts. The scope is given by the RootSwCompositionPrototype for which it is used, i.e. it can be applied to a system, system extract or ECU-extract. An instance of FlatMap may also be used in a preliminary context, e.g. in the scope of a software component before integration into a system. In this case it is not referred by a RootSwCompositionPrototype.
     """
 
     # FlatMap method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 14.1, p.966 (R23-11)
+    # Spec: R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 14.1, p.966
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] createFlatInstanceDescriptor [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getInstances                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    #
+    # Base chain (Rule 0001.2 / XSD-BASE, 2026-12-15 re-sync): the R23-11
+    # FLAT-MAP complexType (AUTOSAR_00052.xsd L59445) sequences AR-OBJECT ->
+    # REFERRABLE -> MULTILANGUAGE-REFERRABLE -> IDENTIFIABLE -> COLLECTABLE-ELEMENT
+    # -> PACKAGEABLE-ELEMENT -> AR-ELEMENT -> ATP-BLUEPRINT -> ATP-BLUEPRINTABLE ->
+    # FLAT-MAP, so the schema parent group leads: FlatMap(AtpBlueprintable, ARElement).
+    # Both are named in Table 14.1's Base row (a diamond, not two parallel chains).
+    # AtpBlueprintable is an empty R23-11 Table C.14 marker with no own attributes,
+    # so no members move; ARElement stays direct so the PackageableElement ->
+    # CollectableElement -> Identifiable chain and VariationPointCapable remain.
+    # MRO = FlatMap -> AtpBlueprintable -> ARElement -> PackageableElement ->
+    # CollectableElement -> Identifiable -> ... -> ARObject -> VariationPointCapable
+    # -> ABC; every field initializes once via cooperative super(). AtpBlueprint is
+    # not added: its blueprintPolicy/shortNamePattern belong to its own hierarchy,
+    # not FlatMap's attributes.
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)

@@ -499,6 +499,21 @@ class TestCanTpChannelHandler:
         parser.readCanTpChannel(element, channel)
         assert channel.getShortName() == "channel"
         assert channel.getChannelId() is None
+        assert channel.getChannelMode() is None
+
+    def test_readCanTpChannel_channel_mode(self, parser):
+        from armodel.models import CanTpChannel, CanTpChannelModeType, CanTpConfig
+
+        config = CanTpConfig(parent=_autosar_root(), short_name="Ctp")
+        channel = CanTpChannel(parent=config, short_name="channel")
+        element = _snip(
+            "<SHORT-NAME>channel</SHORT-NAME><CHANNEL-MODE>HALF-DUPLEX-MODE</CHANNEL-MODE>",
+            root_tag="CAN-TP-CHANNEL",
+        )
+        parser.readCanTpChannel(element, channel)
+        mode = channel.getChannelMode()
+        assert mode is not None
+        assert mode.getValue() == CanTpChannelModeType.ENUM_HALF_DUPLEX_MODE
 
     def test_readCanTpConfigTpChannels_empty(self, parser):
         from armodel.models import CanTpConfig

@@ -1,6 +1,6 @@
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, TimeValue
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import CanNmNode
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, PositiveInteger, TimeValue
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import CanNmNode, CanNmRangeConfig
 
 
 class MockParent(ARObject):
@@ -29,6 +29,19 @@ class TestCanNmNode:
         assert node.getNmCarWakeUpRxEnabled() is None
         assert node.getNmMsgCycleOffset() is None
         assert node.getNmMsgReducedTime() is None
+        assert node.getNmRangeConfig() is None
+
+    def test_get_set_nm_range_config(self):
+        node = CanNmNode(MockParent(), "CanNmNode")
+        config = CanNmRangeConfig()
+        lower = PositiveInteger()
+        lower.setValue("11")
+        config.setLowerCanId(lower)
+        assert node.setNmRangeConfig(config) is node
+        assert node.getNmRangeConfig() is config
+        assert node.getNmRangeConfig().getLowerCanId().getValue() == 11
+        node.setNmRangeConfig(None)
+        assert node.getNmRangeConfig() is config
 
     def test_get_set_booleans(self):
         node = CanNmNode(MockParent(), "CanNmNode")

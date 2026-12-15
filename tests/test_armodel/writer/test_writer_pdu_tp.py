@@ -30,6 +30,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import (  # noqa: E501
     CanTpAddress,
     CanTpChannel,
+    CanTpChannelModeType,
     CanTpConfig,
     CanTpConnection,
     CanTpEcu,
@@ -520,6 +521,35 @@ class TestWriteCanTpChannel:
         assert child.find("SHORT-NAME").text == "Ch"
         assert child.find("CHANNEL-ID").text == "1"
         assert child.find("CHANNEL-MODE") is None
+
+    def test_full_with_channel_mode(self, writer):
+        pkg = _pkg()
+        ch = CanTpChannel(pkg, "Ch")
+        mode = CanTpChannelModeType()
+        mode.setValue(CanTpChannelModeType.ENUM_FULL_DUPLEX_MODE)
+        ch.setChannelMode(mode)
+        parent = _parent()
+        writer.writeCanTpChannel(parent, ch)
+        child = parent[0]
+        assert child.tag == "CAN-TP-CHANNEL"
+        assert child.find("CHANNEL-MODE").text == "FULL-DUPLEX-MODE"
+
+    def test_roundtrip_can_tp_channel_mode(self, writer):
+        from armodel.parser.arxml_parser import ARXMLParser
+
+        pkg = _pkg()
+        ch = CanTpChannel(pkg, "Ch")
+        mode = CanTpChannelModeType()
+        mode.setValue(CanTpChannelModeType.ENUM_HALF_DUPLEX_MODE)
+        ch.setChannelMode(mode)
+        parent = _parent()
+        writer.writeCanTpChannel(parent, ch)
+
+        xml_str = ET.tostring(parent, encoding="unicode").replace("<PARENT>", "<PARENT xmlns='http://autosar.org/schema/r4.0'>", 1)
+        parser = ARXMLParser()
+        reloaded = CanTpChannel(pkg, "Ch2")
+        parser.readCanTpChannel(ET.fromstring(xml_str)[0], reloaded)
+        assert reloaded.getChannelMode().getValue() == CanTpChannelModeType.ENUM_HALF_DUPLEX_MODE
 
     def test_roundtrip_can_tp_channel_fields(self, writer):
         from armodel.parser.arxml_parser import ARXMLParser

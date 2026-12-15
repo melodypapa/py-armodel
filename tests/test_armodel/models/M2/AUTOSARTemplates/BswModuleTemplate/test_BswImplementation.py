@@ -194,3 +194,26 @@ class TestBswImplementation:
             assert impl_2.getVendorApiInfix().getValue() == "infix"
         finally:
             os.remove(file_path)
+
+    def test_create_debug_info(self):
+        """Test the legacy debugInfo aggregation (R4.1.3 Table 7.1, p.125; R23-11 XSD DEBUG-INFOS, atp.Status="removed")."""
+        from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswImplementation import BswDebugInfo
+
+        document = AUTOSAR.getInstance()
+        ar_root = document.createARPackage("AUTOSAR")
+        impl = BswImplementation(ar_root, "test_bsw_implementation")
+
+        debug_info = impl.createDebugInfo("DebugInfo")
+        assert isinstance(debug_info, BswDebugInfo)
+        assert debug_info.shortName == "DebugInfo"
+        assert impl.getDebugInfo() is debug_info
+
+    def test_create_debug_info_duplicate_returns_existing(self):
+        """Test that a second createDebugInfo returns the already-set 0..1 child."""
+        document = AUTOSAR.getInstance()
+        ar_root = document.createARPackage("AUTOSAR")
+        impl = BswImplementation(ar_root, "test_bsw_implementation")
+
+        debug_info = impl.createDebugInfo("DebugInfo")
+        assert impl.createDebugInfo("OtherDebugInfo") is debug_info
+        assert impl.getDebugInfo() is debug_info

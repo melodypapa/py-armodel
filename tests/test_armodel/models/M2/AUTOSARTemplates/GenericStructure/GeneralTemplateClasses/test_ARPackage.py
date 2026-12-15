@@ -9,6 +9,7 @@ import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticIndicatorTypeEnum
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticCommonElement, DiagnosticParameter
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticServiceInstance
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dem.DiagnosticTroubleCode import DiagnosticTypeOfDtcSupportedEnum
@@ -343,6 +344,15 @@ class TestARPackage:
     """
     Test class for ARPackage functionality.
     """
+
+    def test_heritage_schema_parent_leads(self):
+        mro = ARPackage.__mro__
+        assert mro[1] is AtpBlueprintable
+        assert mro[2] is CollectableElement
+        assert mro[3] is Identifiable
+        assert issubclass(ARPackage, AtpBlueprintable)
+        assert issubclass(ARPackage, CollectableElement)
+        assert issubclass(ARPackage, Identifiable)
 
     def test_initialization(self):
         """

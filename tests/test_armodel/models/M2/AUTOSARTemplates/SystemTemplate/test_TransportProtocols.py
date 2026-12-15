@@ -14,6 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import
     CanTpAddress,
     CanTpAddressingFormatType,
     CanTpChannel,
+    CanTpChannelModeType,
     CanTpConfig,
     CanTpConnection,
     CanTpEcu,
@@ -80,6 +81,19 @@ class Test_TransportProtocols:
 
         assert isinstance(channel, Identifiable)
         assert channel.getChannelId() is None
+        assert channel.getChannelMode() is None
+
+    def test_CanTpChannel_get_set_channelMode(self):
+        """Test channelMode getter/setter with None no-op (legacy combine, R4.1.3 Table 6.199)."""
+        parent = MockParent()
+        channel = CanTpChannel(parent, "CanTpChannel")
+
+        mode = CanTpChannelModeType()
+        mode.setValue(CanTpChannelModeType.ENUM_FULL_DUPLEX_MODE)
+        assert channel == channel.setChannelMode(mode)
+        assert channel.getChannelMode() == mode
+        assert channel == channel.setChannelMode(None)
+        assert channel.getChannelMode() == mode
 
     def test_CanTpChannel_get_set_channelId(self):
         """Test channelId getter/setter with None no-op (Table 6.252)."""

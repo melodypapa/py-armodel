@@ -97,7 +97,7 @@ from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import (
     RoleBasedBswModuleEntryAssignment,
 )
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticMapping.ServiceMapping import BswServiceDependencyIdent
-from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswImplementation import BswImplementation
+from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswImplementation import BswDebugInfo, BswImplementation
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticAudienceEnum
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import (
     BswCallType,
@@ -1270,6 +1270,12 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SoftwareCluster import Sy
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SoftwareCluster import SystemSignalGroupToCommunicationResourceMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     ApplicationErrorMapping,
+    ClientIdMapping,
+    ClientServerArrayElementMapping,
+    ClientServerArrayTypeMapping,
+    ClientServerCompositeTypeMapping,
+    ClientServerRecordElementMapping,
+    ClientServerRecordTypeMapping,
     ClientServerToSignalMapping,
     DataMapping,
     DataTypePolicyEnum,
@@ -1673,6 +1679,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import 
     CanNmClusterCoupling,
     CanNmEcu,
     CanNmNode,
+    CanNmRangeConfig,
     FlexrayNmCluster,
     FlexrayNmClusterCoupling,
     FlexrayNmEcu,
@@ -1744,6 +1751,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import
     CanTpAddress,
     CanTpAddressingFormatType,
     CanTpChannel,
+    CanTpChannelModeType,
     CanTpConfig,
     CanTpConnection,
     CanTpEcu,
@@ -6754,11 +6762,26 @@ class ARXMLParser(AbstractARXMLParser):
             for ref in self.getChildElementRefTypeList(child_element, "RECOMMENDED-CONFIGURATION-REF"):
                 impl.addRecommendedConfigurationRef(ref)
 
+    def readBswDebugInfo(self, element: ET.Element, debug_info: BswDebugInfo):
+        self.logger.debug("Read BswDebugInfo <%s>" % debug_info.getShortName())
+        self.readIdentifiable(element, debug_info)
+        for child_element in self.findall(element, "LOCAL-DEBUG-DATAS/IMPLEMENTATION-DATA-TYPE-ELEMENT"):
+            local_debug_data = debug_info.createLocalDebugData(self.getShortName(child_element))
+            self.readImplementationDataTypeElement(child_element, local_debug_data)
+        for ref in self.getChildElementRefTypeList(element, "PARAMETER-ACCESSED-FOR-DEBUG-REFS/PARAMETER-ACCESSED-FOR-DEBUG-REF"):
+            debug_info.addParameterAccessedForDebugRef(ref)
+        for ref in self.getChildElementRefTypeList(element, "VARIABLE-ACCESSED-FOR-DEBUG-REFS/VARIABLE-ACCESSED-FOR-DEBUG-REF"):
+            debug_info.addVariableAccessedForDebugRef(ref)
+
     def readBswImplementation(self, element: ET.Element, impl: BswImplementation):
         self.logger.debug("Read BswImplementation <%s>" % impl.getShortName())
         self.readImplementation(element, impl)
         impl.setArReleaseVersion(cast(Optional[RevisionLabelString], self.getChildElementOptionalLiteral(element, "AR-RELEASE-VERSION")))
         impl.setBehaviorRef(self.getChildElementOptionalRefType(element, "BEHAVIOR-REF"))
+        debug_info_element = self.find(element, "DEBUG-INFOS/BSW-DEBUG-INFO")
+        if debug_info_element is not None:
+            debug_info = impl.createDebugInfo(self.getShortName(debug_info_element))
+            self.readBswDebugInfo(debug_info_element, debug_info)
         impl.setVendorApiInfix(cast(Optional[Identifier], self.getChildElementOptionalLiteral(element, "VENDOR-API-INFIX")))
         self.readBswImplementationPreconfiguredConfigurationRefs(element, impl)
         self.readBswImplementationRecommendedConfigurationRefs(element, impl)
@@ -14668,6 +14691,12 @@ class ARXMLParser(AbstractARXMLParser):
         for ref in self.getChildElementRefTypeList(element, "TX-NM-PDU-REFS/TX-NM-PDU-REF"):
             nm_node.addTxNmPduRef(ref)
 
+    def readCanNmRangeConfig(self, element: ET.Element, nm_range_config: CanNmRangeConfig):
+        self.logger.debug("Read CanNmRangeConfig")
+        self.readARObject(element, nm_range_config)
+        nm_range_config.setLowerCanId(self.getChildElementOptionalPositiveInteger(element, "LOWER-CAN-ID"))
+        nm_range_config.setUpperCanId(self.getChildElementOptionalPositiveInteger(element, "UPPER-CAN-ID"))
+
     def readCanNmNode(self, element: ET.Element, nm_node: CanNmNode):
         self.logger.debug("Read CanNmNode <%s>" % nm_node.getShortName())
         self.readNmNode(element, nm_node)
@@ -14676,6 +14705,11 @@ class ARXMLParser(AbstractARXMLParser):
         nm_node.setNmCarWakeUpRxEnabled(self.getChildElementOptionalBooleanValue(element, "NM-CAR-WAKE-UP-RX-ENABLED"))
         nm_node.setNmMsgCycleOffset(self.getChildElementOptionalTimeValue(element, "NM-MSG-CYCLE-OFFSET"))
         nm_node.setNmMsgReducedTime(self.getChildElementOptionalTimeValue(element, "NM-MSG-REDUCED-TIME"))
+        nm_range_config_element = self.find(element, "NM-RANGE-CONFIG")
+        if nm_range_config_element is not None:
+            nm_range_config = CanNmRangeConfig()
+            self.readCanNmRangeConfig(nm_range_config_element, nm_range_config)
+            nm_node.setNmRangeConfig(nm_range_config)
 
     def readUdpNmNode(self, element: ET.Element, nm_node: UdpNmNode):
         self.logger.debug("Read UdpNmNode <%s>" % nm_node.getShortName())
@@ -14928,6 +14962,11 @@ class ARXMLParser(AbstractARXMLParser):
     def readCanTpChannel(self, element: ET.Element, channel: CanTpChannel):
         self.readIdentifiable(element, channel)
         channel.setChannelId(self.getChildElementOptionalPositiveInteger(element, "CHANNEL-ID"))
+        channel_mode_literal = self.getChildElementOptionalLiteral(element, "CHANNEL-MODE")
+        if channel_mode_literal is not None:
+            channel_mode = CanTpChannelModeType()
+            channel_mode.setValue(channel_mode_literal.getValue())
+            channel.setChannelMode(channel_mode)
 
     def readCanTpConfigTpChannels(self, element: ET.Element, config: CanTpConfig):
         for child_element in self.findall(element, "TP-CHANNELS/*"):
@@ -19104,6 +19143,81 @@ class ARXMLParser(AbstractARXMLParser):
         self.readARObject(element, mapping)
         mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
         return mapping
+
+    def readClientIdMapping(self, element: ET.Element) -> ClientIdMapping:
+        mapping = ClientIdMapping()
+        self.readARObject(element, mapping)
+        mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
+        return mapping
+
+    def readClientServerCompositeTypeMapping(self, element: ET.Element, mapping: ClientServerCompositeTypeMapping):
+        self.readARObject(element, mapping)
+        mapping.setArgument(self.getChildElementOptionalRefType(element, "ARGUMENT-REF"))
+
+    def readClientServerArrayElementMapping(self, element: ET.Element, mapping: Optional[ClientServerArrayElementMapping] = None) -> ClientServerArrayElementMapping:
+        if mapping is None:
+            mapping = ClientServerArrayElementMapping()
+        self.readARObject(element, mapping)
+        complex_element = self.find(element, "COMPLEX-TYPE-MAPPING")
+        if complex_element is not None:
+            type_mapping_element = self.find(complex_element, "*")
+            if type_mapping_element is not None:
+                tag_name = self.getTagName(type_mapping_element)
+                if tag_name == "CLIENT-SERVER-ARRAY-TYPE-MAPPING":
+                    type_mapping = ClientServerArrayTypeMapping()
+                    self.readClientServerArrayTypeMapping(type_mapping_element, type_mapping)
+                    mapping.setComplexTypeMapping(type_mapping)
+                elif tag_name == "CLIENT-SERVER-RECORD-TYPE-MAPPING":
+                    type_mapping = ClientServerRecordTypeMapping()
+                    self.readClientServerRecordTypeMapping(type_mapping_element, type_mapping)
+                    mapping.setComplexTypeMapping(type_mapping)
+                else:
+                    self.notImplemented("Unsupported ComplexTypeMapping %s" % tag_name)
+        indexed_element = self.find(element, "INDEXED-ARRAY-ELEMENT")
+        if indexed_element is not None:
+            indexed = IndexedArrayElement()
+            self.readIndexedArrayElement(indexed_element, indexed)
+            mapping.setIndexedArrayElement(indexed)
+        mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
+        return mapping
+
+    def readClientServerArrayTypeMapping(self, element: ET.Element, mapping: ClientServerArrayTypeMapping):
+        self.readClientServerCompositeTypeMapping(element, mapping)
+        for child_element in self.findall(element, "ARRAY-ELEMENT-MAPPINGS/CLIENT-SERVER-ARRAY-ELEMENT-MAPPING"):
+            array_element_mapping = ClientServerArrayElementMapping()
+            self.readClientServerArrayElementMapping(child_element, array_element_mapping)
+            mapping.addArrayElementMapping(array_element_mapping)
+
+    def readClientServerRecordElementMapping(self, element: ET.Element, mapping: Optional[ClientServerRecordElementMapping] = None) -> ClientServerRecordElementMapping:
+        if mapping is None:
+            mapping = ClientServerRecordElementMapping()
+        self.readARObject(element, mapping)
+        mapping.setApplicationRecordElement(self.getChildElementOptionalRefType(element, "APPLICATION-RECORD-ELEMENT-REF"))
+        complex_element = self.find(element, "COMPLEX-TYPE-MAPPING")
+        if complex_element is not None:
+            type_mapping_element = self.find(complex_element, "*")
+            if type_mapping_element is not None:
+                tag_name = self.getTagName(type_mapping_element)
+                if tag_name == "CLIENT-SERVER-ARRAY-TYPE-MAPPING":
+                    type_mapping = ClientServerArrayTypeMapping()
+                    self.readClientServerArrayTypeMapping(type_mapping_element, type_mapping)
+                    mapping.setComplexTypeMapping(type_mapping)
+                elif tag_name == "CLIENT-SERVER-RECORD-TYPE-MAPPING":
+                    type_mapping = ClientServerRecordTypeMapping()
+                    self.readClientServerRecordTypeMapping(type_mapping_element, type_mapping)
+                    mapping.setComplexTypeMapping(type_mapping)
+                else:
+                    self.notImplemented("Unsupported ComplexTypeMapping %s" % tag_name)
+        mapping.setImplementationRecordElement(self.getChildElementOptionalRefType(element, "IMPLEMENTATION-RECORD-ELEMENT-REF"))
+        mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
+        return mapping
+
+    def readClientServerRecordTypeMapping(self, element: ET.Element, mapping: ClientServerRecordTypeMapping):
+        self.readClientServerCompositeTypeMapping(element, mapping)
+        for child_element in self.findall(element, "RECORD-ELEMENT-MAPPINGS/CLIENT-SERVER-RECORD-ELEMENT-MAPPING"):
+            record_element_mapping = ClientServerRecordElementMapping()
+            self.readClientServerRecordElementMapping(child_element, record_element_mapping)
+            mapping.addRecordElementMapping(record_element_mapping)
 
     def readDataMapping(self, element: ET.Element, mapping: DataMapping):
         self.readARObject(element, mapping)

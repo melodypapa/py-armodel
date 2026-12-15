@@ -8,7 +8,7 @@ Class-availability lifecycle: `Created` = the class exists in src as an empty st
 
 ## Group1
 
-Status: **71/76** completed
+Status: **73/76** completed
 
 | Class Name                              | Status       | Commit ID  |
 | --------------------------------------- | ------------ | ---------- |
@@ -31,7 +31,7 @@ Status: **71/76** completed
 | `Identifiable`                          | [x] Done     | c17bfbf60f |
 | `CollectableElement`                    | [x] Done     | 3b31b7c402 |
 | `PackageableElement`                    | [x] Done     | bb032ddd55 |
-| `ARPackage`                             | [ ] Pending* | 360648178f |
+| `ARPackage`                             | [x] Done     | 92542a5907 |
 | `AUTOSAR`                               | [x] Done     | 74f4d3c80a |
 | `FileInfoComment`                       | [x] Done     | c62e1c8943 |
 | `AutoCollectEnum`                       | [x] Done     | 75f4005552 |
@@ -71,7 +71,7 @@ Status: **71/76** completed
 | `TextTableMapping`                      | [x] Done     | be79d7993b |
 | `SubElementMapping`                     | [x] Done     | 5eadca7853 |
 | `FlatInstanceDescriptor`                | [x] Done     | 9db34796eb |
-| `FlatMap`                               | [ ] Pending* | 5eadca7853 |
+| `FlatMap`                               | [x] Done     | b66ac23aca |
 | `ProgramminglanguageEnum`               | [x] Done     | be79d7993b |
 | `Compiler`                              | [x] Done     | 3fce597322 |
 | `Linker`                                | [x] Done     | 20003dc3cc |
@@ -2177,22 +2177,22 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **2/59** completed
+Status: **11/59** completed
 
 | Class Name                                             | Status      | Commit ID  |
 | ------------------------------------------------------ | ----------- | ---------- |
 | `ApplicationDataPrototypeInSystemInstanceRef`          | [x] Done    | 9743bd6287 |
 | `ApplicationErrorMapping`                              | [x] Done    | 9fb6d8b27d |
-| `BswDebugInfo`                                         | [ ] Pending | N/A        |
-| `CanNmRangeConfig`                                     | [ ] Pending | N/A        |
-| `CanTpChannelModeType`                                 | [ ] Pending | N/A        |
-| `ClientIdMapping`                                      | [ ] Pending | N/A        |
-| `ClientServerArrayElementMapping`                      | [ ] Pending | N/A        |
-| `ClientServerArrayTypeMapping`                         | [ ] Pending | N/A        |
-| `ClientServerCompositeTypeMapping`                     | [ ] Pending | N/A        |
+| `BswDebugInfo`                                         | [x] Done    | 0949c1468b |
+| `CanNmRangeConfig`                                     | [x] Done    | 4c00292328 |
+| `CanTpChannelModeType`                                 | [x] Done    | e756200e96 |
+| `ClientIdMapping`                                      | [x] Done    | d26d125221 |
+| `ClientServerArrayElementMapping`                      | [x] Done    | 68ae87bd2c |
+| `ClientServerArrayTypeMapping`                         | [x] Done    | 68ae87bd2c |
+| `ClientServerCompositeTypeMapping`                     | [x] Done    | 68ae87bd2c |
 | `ClientServerPrimitiveTypeMapping`                     | [ ] Pending | N/A        |
-| `ClientServerRecordElementMapping`                     | [ ] Pending | N/A        |
-| `ClientServerRecordTypeMapping`                        | [ ] Pending | N/A        |
+| `ClientServerRecordElementMapping`                     | [x] Done    | 68ae87bd2c |
+| `ClientServerRecordTypeMapping`                        | [x] Done    | 68ae87bd2c |
 | `ClientServerToSignalGroupMapping`                     | [ ] Pending | N/A        |
 | `ComFindServiceGrant`                                  | [ ] Pending | N/A        |
 | `ComFindServiceGrantDesign`                            | [ ] Pending | N/A        |
