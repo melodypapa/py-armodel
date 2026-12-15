@@ -2177,7 +2177,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **11/59** completed
+Status: **12/59** completed
 
 | Class Name                                             | Status      | Commit ID  |
 | ------------------------------------------------------ | ----------- | ---------- |
@@ -2190,7 +2190,7 @@ Status: **11/59** completed
 | `ClientServerArrayElementMapping`                      | [x] Done    | 68ae87bd2c |
 | `ClientServerArrayTypeMapping`                         | [x] Done    | 68ae87bd2c |
 | `ClientServerCompositeTypeMapping`                     | [x] Done    | 68ae87bd2c |
-| `ClientServerPrimitiveTypeMapping`                     | [ ] Pending | N/A        |
+| `ClientServerPrimitiveTypeMapping`                     | [x] Done    | 2975458ebb |
 | `ClientServerRecordElementMapping`                     | [x] Done    | 68ae87bd2c |
 | `ClientServerRecordTypeMapping`                        | [x] Done    | 68ae87bd2c |
 | `ClientServerToSignalGroupMapping`                     | [ ] Pending | N/A        |

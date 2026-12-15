@@ -10,13 +10,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 922 | 46.7% |
+| [x] Done | 923 | 46.7% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 932 | 47.2% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 48 | 2.4% |
+| [ ] Pending | 47 | 2.4% |
 
 | Class Name                                              | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -295,7 +295,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ClientServerOperationBlueprintMapping`                 | [ ] Deferred| N/A                                      | Group36          |
 | `ClientServerOperationComProps`                         | [ ] Deferred| N/A                                      | Group34          |
 | `ClientServerOperationMapping`                          | [x] Done    | e301de1df9                               | Group11          |
-| `ClientServerPrimitiveTypeMapping`                      | [ ] Pending | N/A                                      | Group37          |
+| `ClientServerPrimitiveTypeMapping`                      | [x] Done    | 2975458ebb                               | Group37          |
 | `ClientServerRecordElementMapping`                      | [x] Done    | 68ae87bd2c                               | Group37          |
 | `ClientServerRecordTypeMapping`                         | [x] Done    | 68ae87bd2c                               | Group37          |
 | `ClientServerToSignalGroupMapping`                      | [ ] Pending | N/A                                      | Group37          |

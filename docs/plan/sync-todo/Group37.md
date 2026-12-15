@@ -135,18 +135,19 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [x] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `ClientServerPrimitiveTypeMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.26)
+- [x] `ClientServerPrimitiveTypeMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.26) — stamped R4.1.3 2026-12-15 (user 9b confirmation; stamp commit: 2975458eb)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::DataMapping::ClientServerPrimitiveTypeMapping`
-  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.26 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Step 1 note: Table 5.26, p.136 (`pdf_page.py`); Class, Base `ARObject`, Package `M2::AUTOSARTemplates::SystemTemplate::DataMapping` (matches module). Class Note: "Mapping of an argument with a primitive datatype to a signal." Attributes (displayed order): `argument` : `ArgumentDataP rototype`→`ArgumentDataPrototype` : `1` : ref : "Reference to an argument in the context of the mappedOperation."; `systemSig nal`→`systemSignal` : `SystemSignal` : `1` : ref : "Reference to the system signal used to carry the argument". Space-wrapped PDF identifiers normalized per XSD `mmt.qualifiedName`. R23-11 XSD group `CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING` (L17686) + complexType (L17722) both `atp.Status="removed"`; elements `ARGUMENT-REF` (DEST `ARGUMENT-DATA-PROTOTYPE--SUBTYPES-ENUM`, minOccurs 0), `SYSTEM-SIGNAL-REF` (DEST `SYSTEM-SIGNAL--SUBTYPES-ENUM`, minOccurs 0), direct (no wrapper); complexType sequence `AR:AR-OBJECT` → own group ⇒ direct base ARObject (schema agrees with table). Mul `1` → `Optional[RefType]` per Rule 0001.4; ref accessors `getArgument`/`setArgument`, `getSystemSignal`/`setSystemSignal` (sibling `ClientServerArrayElementMapping` pattern). Parent attachment: `ClientServerToSignalGroupMapping.primitiveTypeMapping` (`0..*` aggr, atp.Status="removed") via `PRIMITIVE-TYPE-MAPPINGS` wrapper (XSD L17905) — parent class itself is an unmodeled Group37 row (Table 5.21), so no combine member this pass; report in Step 8. Reader/writer follow the sibling `ClientServerArrayElementMapping` pattern (return/mutate ARObject, `readARObject` base slot).
+  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.26 (no R23-11 table) + the R23-11 XSD documentation
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ClientServerPrimitiveTypeMapping — BLOCK/ROWS/LOCATION/BASE/SPEC-BASE/XSD-BASE/WRITE-ORDER/XSD-MEMBERS/XSD-REMOVED/VERSION/SPECLINE/CITATION/DOC/DOCTAIL/SPACING/TYPE-COMMENT/MEMBER clean; INFO hand-offs answered: NAME 2 spec members (argument, systemSignal) space-wrapped PDF identifiers normalized per XSD `mmt.qualifiedName` and in Table 5.26 displayed order; STAMP pre-9b normal state; model/parser/writer focused 21 passed + Rule 0022 gate 3 passed + coverage snippet PASS + generator freshness PASS; npm run lint incl. ty clean; black-check clean; integration round-trip 50 passed; full suite 27,140 passed / 23 skipped. 9b user-confirmed 2026-12-15 (approve & stamp): legacy class R4.1.3 + no combine member (parent unmodeled Group37 row) + all audit-less rows pass ⇒ stamp `# Spec verified: R4.1.3` written (stamp commit: 2975458eb).
 
 - [x] `ClientServerRecordElementMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-RECORD-ELEMENT-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.32) — stamped R4.1.3 2026-12-15 (user 9b confirmation; stamp commit: 68ae87bd2)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
