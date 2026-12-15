@@ -142,6 +142,7 @@ class BswDebugInfo(Identifiable):
 
     # BswDebugInfo method parity checklist:
     # Spec: R4.1.3/AUTOSAR_TPS_BSWModuleDescriptionTemplate.pdf, Table 7.2, p.129 (R4.1.3)
+    # Spec verified: R4.1.3
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
     # [x] createLocalDebugData             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
