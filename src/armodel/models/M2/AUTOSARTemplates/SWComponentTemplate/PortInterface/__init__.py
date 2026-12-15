@@ -1631,13 +1631,14 @@ class ModeDeclarationMappingSet(AtpType):
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement  # noqa: E402
 
 
-class PortInterfaceMappingSet(ARElement):
+class PortInterfaceMappingSet(AtpBlueprintable, ARElement):
     """
     Specifies a set of (one or more) PortInterfaceMappings.
     """
 
     # PortInterfaceMappingSet method parity checklist:
     # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.19, p.119 (R23-11)
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                                   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getPortInterfaceMappings                   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -1645,6 +1646,7 @@ class PortInterfaceMappingSet(ARElement):
     # [x] createClientServerInterfaceMapping         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createModeInterfaceMapping                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createTriggerInterfaceMapping              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # Heritage: AtpBlueprintable (XSD parent group ATP-BLUEPRINTABLE) + ARElement (spec most-derived base)
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)

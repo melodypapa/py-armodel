@@ -138,6 +138,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     PhysicalDimensionMappingSet,
     ReferenceBase,
 )
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ElementCollection import CollectableElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.EngineeringObject import AutosarEngineeringObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
@@ -343,6 +344,15 @@ class TestARPackage:
     """
     Test class for ARPackage functionality.
     """
+
+    def test_heritage_schema_parent_leads(self):
+        mro = ARPackage.__mro__
+        assert mro[1] is AtpBlueprintable
+        assert mro[2] is CollectableElement
+        assert mro[3] is Identifiable
+        assert issubclass(ARPackage, AtpBlueprintable)
+        assert issubclass(ARPackage, CollectableElement)
+        assert issubclass(ARPackage, Identifiable)
 
     def test_initialization(self):
         """

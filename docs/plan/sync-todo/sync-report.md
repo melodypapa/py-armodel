@@ -10,19 +10,19 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 918 | 46.5% |
+| [x] Done | 912 | 46.2% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 936 | 47.4% |
-| [ ] Implemented | 58 | 2.9% |
+| [ ] Deferred | 934 | 47.3% |
+| [ ] Implemented | 59 | 3.0% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 48 | 2.4% |
+| [ ] Pending | 55 | 2.8% |
 
 | Class Name                                              | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | ------------| ---------------------------------------- | ---------------- |
 | `ARElement`                                             | [x] Done    | 61c85fa794                               | Group1           |
 | `ARObject`                                              | [x] Done    | 78ae363c75                               | Group1           |
-| `ARPackage`                                             | [ ] Deferred| 360648178f                               | Group1           |
+| `ARPackage`                                             | [x] Done    | 92542a5907                               | Group1           |
 | `AUTOSAR`                                               | [x] Done    | 74f4d3c80a                               | Group1           |
 | `AbsoluteTolerance`                                     | [ ] Deferred| a371d1ab84                               | Group31          |
 | `AbstractAccessPoint`                                   | [x] Done    | e3d1262da1                               | Group22          |
@@ -261,7 +261,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `CanNmClusterCoupling`                                  | [x] Done    | 8561fbb806                               | Group18          |
 | `CanNmEcu`                                              | [ ] Deferred| N/A                                      | Group33          |
 | `CanNmNode`                                             | [ ] Implemented| 3d406b5e98                               | Group18          |
-| `CanNmRangeConfig`                                      | [x] Done    | 4c00292328                               | Group37          |
+| `CanNmRangeConfig`                                      | [ ] Deferred| N/A                                      | Group37          |
 | `CanPhysicalChannel`                                    | [ ] Deferred| 10e6b6aab3                               | Group29          |
 | `CanTpAddress`                                          | [ ] Deferred| N/A                                      | Group33          |
 | `CanTpAddressingFormatType`                             | [ ] Deferred| N/A                                      | Group33          |
@@ -1419,7 +1419,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `PPortComSpec`                                          | [ ] Deferred| N/A                                      | Group27          |
 | `PPortInCompositionInstanceRef`                         | [x] Done    | b36a560be9                               | Group11          |
 | `PPortPrototype`                                        | [x] Done    | 0927333086                               | Group2           |
-| `PRPortPrototype`                                       | [ ] Deferred| 043de7436d                               | Group2           |
+| `PRPortPrototype`                                       | [x] Done    | 043de7436d                               | Group2           |
 | `PTriggerInAtomicSwcTypeInstanceRef`                    | [x] Done    | dc2297cba8                               | Group11          |
 | `PackageableElement`                                    | [x] Done    | bb032ddd55                               | Group1           |
 | `Paginateable`                                          | [x] Done    | 20e6ee88d0                               | Group3           |
@@ -1465,7 +1465,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `PortInterface`                                         | [ ] Deferred| ea81891ead                               | Group27          |
 | `PortInterfaceBlueprintMapping`                         | [x] Done    | aec046b9cc                               | Group1           |
 | `PortInterfaceMapping`                                  | [x] Done    | ca6a372382                               | Group1           |
-| `PortInterfaceMappingSet`                               | [ ] Deferred| 5aa1b7460c                               | Group2           |
+| `PortInterfaceMappingSet`                               | [x] Done    | 5aa1b7460c                               | Group2           |
 | `PortPrototype`                                         | [x] Done    | 74e4c8242f                               | Group1           |
 | `PortPrototypeBlueprint`                                | [x] Done    | 8782a8ffe8                               | Group7           |
 | `PortPrototypeBlueprintInitValue`                       | [x] Done    | 57509a2e7d                               | Group7           |
