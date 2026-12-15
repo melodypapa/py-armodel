@@ -2,6 +2,7 @@ import xml.etree.cElementTree as ET
 from typing import Any, List, Optional, Union, cast
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR, FileInfoComment
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.IdentityAccessManagement import ComFindServiceGrant
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.CryptoDeployment import (
     CryptoKeySlot,
     CryptoKeySlotAllowedModification,
@@ -10899,6 +10900,13 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "XCP-PDU")
         self.writeIPdu(child_element, pdu)
 
+    def writeComFindServiceGrant(self, element: ET.Element, grant: ComFindServiceGrant):
+        self.logger.debug("Write ComFindServiceGrant <%s>" % grant.getShortName())
+        child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT")
+        self.writeARElement(child_element, grant)
+        self.setChildElementOptionalRefType(child_element, "DESIGN-REF", grant.getDesign())
+        self.setChildElementOptionalRefType(child_element, "SERVICE-INSTANCE-REF", grant.getServiceInstance())
+
     def writeDcmIPdu(self, element: ET.Element, pdu: DcmIPdu):
         self.logger.debug("Write DcmIPdu <%s>" % pdu.getShortName())
         child_element = ET.SubElement(element, "DCM-I-PDU")
@@ -21291,6 +21299,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeNPdu(element, ar_element)
         elif isinstance(ar_element, XcpPdu):
             self.writeXcpPdu(element, ar_element)
+        elif isinstance(ar_element, ComFindServiceGrant):
+            self.writeComFindServiceGrant(element, ar_element)
         elif isinstance(ar_element, DcmIPdu):
             self.writeDcmIPdu(element, ar_element)
         elif isinstance(ar_element, J1939DcmIPdu):

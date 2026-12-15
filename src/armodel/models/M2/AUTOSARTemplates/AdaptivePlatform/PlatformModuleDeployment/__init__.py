@@ -27,6 +27,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from importlib import import_module as _import_module  # noqa: E402
 
 _LAZY_IMPORTS = {
+    "ComFindServiceGrant": "armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.IdentityAccessManagement",
     "IdsmInstance": "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage",
     "SecurityEventContextMapping": "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage",
     "SecurityEventContextMappingCommConnector": "armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage",
@@ -43,6 +44,7 @@ def __getattr__(name):
 
 
 __all__ = [
+    "ComFindServiceGrant",
     "SecurityEventStateFilter",
     "SecurityEventFilterChain",
     "SecurityEventContextProps",

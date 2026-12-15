@@ -9,6 +9,7 @@ from armodel.writer.arxml_writer import (
     ClientServerArrayElementMapping,
     ClientServerRecordElementMapping,
     ClientServerToSignalGroupMapping,
+    ComFindServiceGrant,
     DataMapping,
     DiagnosticEventInfoNeeds,
     DiagnosticEventNeeds,
@@ -96,6 +97,19 @@ class ARXMLWriterR23_11(ARXMLWriter):
             self.setOperationInSystemInstanceRef(child_element, "MAPPED-OPERATION-IREF", mapping.getMappedOperationIRef())
             self.setChildElementOptionalRefType(child_element, "REQUEST-GROUP-REF", mapping.getRequestGroup())
             self.setChildElementOptionalRefType(child_element, "RESPONSE-GROUP-REF", mapping.getResponseGroup())
+
+    def writeComFindServiceGrant(self, element: ET.Element, grant: ComFindServiceGrant):
+        # R23-11 XSD COM-FIND-SERVICE-GRANT marks both group elements atp.Status="removed"
+        # (last live release R22-11), so this override drops them.
+        if grant is not None:
+            child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT")
+            self.writeARElement(child_element, grant)
+            for tag, present in (
+                ("DESIGN-REF", grant.getDesign() is not None),
+                ("SERVICE-INSTANCE-REF", grant.getServiceInstance() is not None),
+            ):
+                if present:
+                    self.logger.warning("%s is marked removed in %s; not written", tag, "R23-11")
 
     # BEGIN GENERATED VERSION OVERRIDES
     def writeCanTpChannel(self, element: ET.Element, channel: CanTpChannel):

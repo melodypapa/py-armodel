@@ -355,6 +355,7 @@ __all__ = [
     "EthernetCluster",
     "EthernetWakeupSleepOnDatalineConfigSet",
     "FirewallRule",
+    "ComFindServiceGrant",
     "StateDependentFirewall",
     "FlatMap",
     "BuildActionManifest",
@@ -2692,6 +2693,13 @@ class ARPackage(AtpBlueprintable, CollectableElement, VariationPointCapable):
             element = XcpPdu(self, short_name)
             self.addReferrableElement(element)
         return cast(XcpPdu, self.getReferrableElement(short_name, XcpPdu))
+
+    def createComFindServiceGrant(self, short_name: str) -> ComFindServiceGrant:
+
+        if not self.IsReferrableElementExists(short_name, ComFindServiceGrant):
+            element = ComFindServiceGrant(self, short_name)
+            self.addReferrableElement(element)
+        return cast(ComFindServiceGrant, self.getReferrableElement(short_name, ComFindServiceGrant))
 
     def createDcmIPdu(self, short_name: str) -> DcmIPdu:
 
@@ -5396,6 +5404,7 @@ class ARPackage(AtpBlueprintable, CollectableElement, VariationPointCapable):
 # so partial-module initialization resolves the cycle without lazy machinery.
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.AdaptiveModuleImplementation import PlatformModuleEthernetEndpointConfiguration  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.Firewall import FirewallRule, StateDependentFirewall  # noqa: E402
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.IdentityAccessManagement import ComFindServiceGrant  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswImplementation import BswImplementation  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import BswEntryRelationshipSet  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import BswModuleEntry  # noqa: E402
