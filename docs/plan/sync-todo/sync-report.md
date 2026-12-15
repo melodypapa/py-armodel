@@ -10,13 +10,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 913 | 46.2% |
+| [x] Done | 918 | 46.5% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 53 | 2.7% |
+| [ ] Pending | 48 | 2.4% |
 
 | Class Name                                              | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -286,9 +286,9 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ClientIdRange`                                         | [x] Done    | fce66955f5                               | Group5           |
 | `ClientServerAnnotation`                                | [ ] Deferred| a5e2f7c628                               | Group27          |
 | `ClientServerApplicationErrorMapping`                   | [x] Done    | bc933575fd                               | Group11          |
-| `ClientServerArrayElementMapping`                       | [ ] Pending | N/A                                      | Group37          |
-| `ClientServerArrayTypeMapping`                          | [ ] Pending | N/A                                      | Group37          |
-| `ClientServerCompositeTypeMapping`                      | [ ] Pending | N/A                                      | Group37          |
+| `ClientServerArrayElementMapping`                       | [x] Done    | 68ae87bd2c                               | Group37          |
+| `ClientServerArrayTypeMapping`                          | [x] Done    | 68ae87bd2c                               | Group37          |
+| `ClientServerCompositeTypeMapping`                      | [x] Done    | 68ae87bd2c                               | Group37          |
 | `ClientServerInterface`                                 | [ ] Deferred| d1b24784a9                               | Group27          |
 | `ClientServerInterfaceMapping`                          | [x] Done    | cae5a51c92                               | Group11          |
 | `ClientServerOperation`                                 | [x] Done    | 15345a61f7                               | Group27          |
@@ -296,8 +296,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ClientServerOperationComProps`                         | [ ] Deferred| N/A                                      | Group34          |
 | `ClientServerOperationMapping`                          | [x] Done    | e301de1df9                               | Group11          |
 | `ClientServerPrimitiveTypeMapping`                      | [ ] Pending | N/A                                      | Group37          |
-| `ClientServerRecordElementMapping`                      | [ ] Pending | N/A                                      | Group37          |
-| `ClientServerRecordTypeMapping`                         | [ ] Pending | N/A                                      | Group37          |
+| `ClientServerRecordElementMapping`                      | [x] Done    | 68ae87bd2c                               | Group37          |
+| `ClientServerRecordTypeMapping`                         | [x] Done    | 68ae87bd2c                               | Group37          |
 | `ClientServerToSignalGroupMapping`                      | [ ] Pending | N/A                                      | Group37          |
 | `ClientServerToSignalMapping`                           | [ ] Deferred| N/A                                      | Group31          |
 | `Code`                                                  | [x] Done    | 9f470606b5                               | Group1           |

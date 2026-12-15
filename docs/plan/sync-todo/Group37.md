@@ -96,7 +96,7 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15 (audit PASS × ClientIdMapping — BLOCK/ROWS/LOCATION/BASE/SPEC-BASE/XSD-BASE/WRITE-ORDER/XSD-MEMBERS/NAME hand-offs answered; class model test 2 passed + parser/writer folders 11168 passed / 5 confirmed clean-HEAD baseline failures (2 CanTp `FULL` enum + 3 GBK `read_text`) + 0022 gate 3 passed + coverage snippet PASS; npm run lint incl. ty clean; black-check clean; integration round-trip 49 passed / 1 known-baseline failure test_roundtrip_all_files, 0 CLIENT-ID occurrences in failing log); 9b user-confirmed 2026-12-15 (approve & finish): stamp `# Spec verified: R4.1.3` written (stamp commit: d26d12522).
 
-- [ ] `ClientServerArrayElementMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-ARRAY-ELEMENT-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.29)
+- [x] `ClientServerArrayElementMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-ARRAY-ELEMENT-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.29) — stamped R4.1.3 2026-12-15 (user 9b confirmation; stamp commit: 68ae87bd2)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::DataMapping::ClientServerArrayElementMapping`
   - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.29 (no R23-11 table) + the R23-11 XSD documentation
@@ -109,7 +109,7 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [x] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `ClientServerArrayTypeMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-ARRAY-TYPE-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.28)
+- [x] `ClientServerArrayTypeMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-ARRAY-TYPE-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.28) — stamped R4.1.3 2026-12-15 (user 9b confirmation; stamp commit: 68ae87bd2)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::DataMapping::ClientServerArrayTypeMapping`
   - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.28 (no R23-11 table) + the R23-11 XSD documentation
@@ -122,7 +122,7 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [x] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `ClientServerCompositeTypeMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-COMPOSITE-TYPE-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.27)
+- [x] `ClientServerCompositeTypeMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-COMPOSITE-TYPE-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.27) — stamped R4.1.3 2026-12-15 (user 9b confirmation; stamp commit: 68ae87bd2)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::DataMapping::ClientServerCompositeTypeMapping`
   - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.27 (no R23-11 table) + the R23-11 XSD documentation
@@ -148,7 +148,7 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `ClientServerRecordElementMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-RECORD-ELEMENT-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.32)
+- [x] `ClientServerRecordElementMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-RECORD-ELEMENT-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.32) — stamped R4.1.3 2026-12-15 (user 9b confirmation; stamp commit: 68ae87bd2)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::DataMapping::ClientServerRecordElementMapping`
   - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.32 (no R23-11 table) + the R23-11 XSD documentation
@@ -161,7 +161,7 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [x] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `ClientServerRecordTypeMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-RECORD-TYPE-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.30)
+- [x] `ClientServerRecordTypeMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-RECORD-TYPE-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.30) — stamped R4.1.3 2026-12-15 (user 9b confirmation; stamp commit: 68ae87bd2)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::DataMapping::ClientServerRecordTypeMapping`
   - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.30 (no R23-11 table) + the R23-11 XSD documentation

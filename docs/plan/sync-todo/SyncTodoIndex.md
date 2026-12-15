@@ -2177,7 +2177,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **6/59** completed
+Status: **11/59** completed
 
 | Class Name                                             | Status      | Commit ID  |
 | ------------------------------------------------------ | ----------- | ---------- |
@@ -2187,12 +2187,12 @@ Status: **6/59** completed
 | `CanNmRangeConfig`                                     | [x] Done    | 4c00292328 |
 | `CanTpChannelModeType`                                 | [x] Done    | e756200e96 |
 | `ClientIdMapping`                                      | [x] Done    | d26d125221 |
-| `ClientServerArrayElementMapping`                      | [ ] Pending | N/A        |
-| `ClientServerArrayTypeMapping`                         | [ ] Pending | N/A        |
-| `ClientServerCompositeTypeMapping`                     | [ ] Pending | N/A        |
+| `ClientServerArrayElementMapping`                      | [x] Done    | 68ae87bd2c |
+| `ClientServerArrayTypeMapping`                         | [x] Done    | 68ae87bd2c |
+| `ClientServerCompositeTypeMapping`                     | [x] Done    | 68ae87bd2c |
 | `ClientServerPrimitiveTypeMapping`                     | [ ] Pending | N/A        |
-| `ClientServerRecordElementMapping`                     | [ ] Pending | N/A        |
-| `ClientServerRecordTypeMapping`                        | [ ] Pending | N/A        |
+| `ClientServerRecordElementMapping`                     | [x] Done    | 68ae87bd2c |
+| `ClientServerRecordTypeMapping`                        | [x] Done    | 68ae87bd2c |
 | `ClientServerToSignalGroupMapping`                     | [ ] Pending | N/A        |
 | `ComFindServiceGrant`                                  | [ ] Pending | N/A        |
 | `ComFindServiceGrantDesign`                            | [ ] Pending | N/A        |
