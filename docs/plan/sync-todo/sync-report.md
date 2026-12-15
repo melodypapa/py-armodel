@@ -10,13 +10,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 927 | 46.9% |
+| [x] Done | 928 | 47.0% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 931 | 47.1% |
-| [ ] Implemented | 58 | 2.9% |
+| [ ] Deferred | 930 | 47.1% |
+| [ ] Implemented | 59 | 3.0% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 44 | 2.2% |
+| [ ] Pending | 43 | 2.2% |
 
 | Class Name                                              | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -217,7 +217,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BufferProperties`                                      | [ ] Deferred| N/A                                      | Group28          |
 | `BuildAction`                                           | [x] Done    | 6c9ef66b40                               | Group1           |
 | `BuildActionEntity`                                     | [x] Done    | d7717e736a                               | Group1           |
-| `BuildActionEnvironment`                                | [ ] Deferred| 2311c8754f                               | Group1           |
+| `BuildActionEnvironment`                                | [x] Done    | 3125577bf6                               | Group1           |
 | `BuildActionInvocator`                                  | [x] Done    | 7008d5e857                               | Group1           |
 | `BuildActionIoElement`                                  | [x] Done    | fea6866859                               | Group1           |
 | `BuildActionManifest`                                   | [ ] Deferred| e6dcc8e79f                               | Group1           |
@@ -298,7 +298,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ClientServerPrimitiveTypeMapping`                      | [x] Done    | 2975458ebb                               | Group37          |
 | `ClientServerRecordElementMapping`                      | [x] Done    | 68ae87bd2c                               | Group37          |
 | `ClientServerRecordTypeMapping`                         | [x] Done    | 68ae87bd2c                               | Group37          |
-| `ClientServerToSignalGroupMapping`                      | [ ] Pending | N/A                                      | Group37          |
+| `ClientServerToSignalGroupMapping`                      | [ ] Implemented| N/A                                      | Group37          |
 | `ClientServerToSignalMapping`                           | [ ] Deferred| N/A                                      | Group31          |
 | `Code`                                                  | [x] Done    | 9f470606b5                               | Group1           |
 | `CollectableElement`                                    | [x] Done    | 3b31b7c402                               | Group1           |
