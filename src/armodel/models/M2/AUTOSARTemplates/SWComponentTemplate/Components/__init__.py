@@ -781,17 +781,19 @@ class RPortPrototype(AbstractRequiredPortPrototype):
         return self
 
 
-class PRPortPrototype(AbstractProvidedPortPrototype, AbstractRequiredPortPrototype):
+class PRPortPrototype(AbstractRequiredPortPrototype, AbstractProvidedPortPrototype):
     """
     This kind of PortPrototype can take the role of both a required and a provided PortPrototype.
     """
 
     # PRPortPrototype method parity checklist:
     # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.7, p.68 (R23-11)
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getProvidedRequiredInterfaceTRef      [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
     # [x] setProvidedRequiredInterfaceTRef      [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
+    # Heritage: AbstractRequiredPortPrototype (XSD parent group ABSTRACT-REQUIRED-PORT-PROTOTYPE) + AbstractProvidedPortPrototype (spec Base)
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)

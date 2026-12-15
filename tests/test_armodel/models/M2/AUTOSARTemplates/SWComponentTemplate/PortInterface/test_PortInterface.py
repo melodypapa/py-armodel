@@ -371,6 +371,14 @@ class TestPortInterfaceMappingSet:
         assert isinstance(obj, MultilanguageReferrable)
         assert isinstance(obj, Referrable)
 
+    def test_heritage_matches_xsd_parent_group(self):
+        obj = PortInterfaceMappingSet(AUTOSAR.getInstance(), "pim_set")
+
+        assert PortInterfaceMappingSet.__bases__[0] is AtpBlueprintable
+        assert ARElement in PortInterfaceMappingSet.__bases__
+        assert isinstance(obj, AtpBlueprintable)
+        assert isinstance(obj, ARElement)
+
     def test_create_mappings(self):
         ar_root = AUTOSAR.getInstance()
         obj = PortInterfaceMappingSet(ar_root, "pim_set")
