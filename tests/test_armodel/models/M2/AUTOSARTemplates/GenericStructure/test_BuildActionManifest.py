@@ -341,6 +341,23 @@ class TestBuildAction:
 
 
 class TestBuildActionManifest:
+    def test_direct_bases_schema_parent_leads(self):
+        from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionManifest
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
+
+        assert BuildActionManifest.__bases__ == (AtpBlueprintable, ARElement)
+
+    def test_heritage_schema_parent_leads(self):
+        from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionManifest
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
+
+        mro = BuildActionManifest.__mro__
+        assert mro[1] is AtpBlueprintable
+        assert mro[2] is ARElement
+        assert issubclass(BuildActionManifest, ARElement)
+
     def test_initialization_and_accessors(self):
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionManifest
 
