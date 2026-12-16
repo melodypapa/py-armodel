@@ -219,7 +219,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BufferProperties`                                      | R23-11               | [ ] Deferred| N/A                                      | Group28          |
 | `BuildAction`                                           | R23-11               | [x] Done    | 6c9ef66b40                               | Group1           |
 | `BuildActionEntity`                                     | R23-11               | [x] Done    | d7717e736a                               | Group1           |
-| `BuildActionEnvironment`                                | R23-11               | [x] Done    | 2311c8754f                               | Group1           |
+| `BuildActionEnvironment`                                | R23-11               | [x] Done    | 92fc56496f                               | Group1           |
 | `BuildActionInvocator`                                  | R23-11               | [x] Done    | 7008d5e857                               | Group1           |
 | `BuildActionIoElement`                                  | R23-11               | [x] Done    | fea6866859                               | Group1           |
 | `BuildActionManifest`                                   | R23-11               | [ ] Deferred| e6dcc8e79f                               | Group1           |
