@@ -453,8 +453,9 @@ class TraceableTable(Traceable, Identifiable, Paginateable):
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getTable     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setTable     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getTraceRefs [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11  (inherited from Traceable, XSD TRACEABLE group)
-    # [x] addTraceRef  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11  (inherited from Traceable, XSD TRACEABLE group)
+    # NOTE: getTraceRefs/addTraceRef are inherited from Traceable (XSD TRACEABLE group),
+    # so they have no rows here; their reader/writer coverage lives in
+    # readTraceableTable/setTraceableTable.
 
     def __init__(self, parent, short_name: str):
         # The Paginateable/DocumentViewSelectable members initialize via the cooperative
