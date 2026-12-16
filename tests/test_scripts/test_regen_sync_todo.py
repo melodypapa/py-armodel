@@ -291,3 +291,87 @@ def test_resolve_row_without_src_alias_annotation_stays_deferred():
     )
 
     assert row["status"] == "Done*"
+
+
+def test_standard_for_prefers_src_stamp():
+    index = ({"ARList": "R23-11"}, {}, set())
+    assert MODULE.standard_for("List", "ARList", "- [x] `List` — XSD-only", "", index) == "R23-11"
+
+
+def test_xsd_release_maps_xsd_file_to_autosar_release():
+    assert MODULE.xsd_release("AUTOSAR_00052.xsd") == "R23-11"
+    assert MODULE.xsd_release("AUTOSAR_00044.xsd") == "R4.3.1"
+
+
+def test_standard_for_xsd_marker_precedes_r23_mention():
+    """XSD-only rows literally contain 'no R23-11/R4.3.1 Class table' — XSD wins, resolved to its release."""
+    header = "- [ ] `Foo` (XSD-only · no R23-11/R4.3.1 PDF/markdown Class table · AUTOSAR_00052.xsd complexType FOO)"
+    index = ({}, {}, {"Foo"})
+    assert MODULE.standard_for("Foo", "Foo", header, "", index) == "R23-11"
+
+
+def test_standard_for_header_release():
+    index = ({}, {}, set())
+    header = "- [ ] `Foo` — R23-11 markdown · Table 6.1"
+    assert MODULE.standard_for("Foo", "Foo", header, "", index) == "R23-11"
+    header = "- [ ] `Foo` — R4.3.1 markdown · Table 6.122"
+    assert MODULE.standard_for("Foo", "Foo", header, "", index) == "R4.3.1"
+
+
+def test_standard_for_all_classes_fallback_prefers_newest_release():
+    index = ({}, {"Foo": {"R4.3.1", "R23-11"}}, set())
+    assert MODULE.standard_for("Foo", "Foo", "- [ ] `Foo` — no release marker", "", index) == "R23-11"
+
+
+def test_standard_for_ignores_stale_xsd_marker_in_row_block():
+    """A note describing a *removed* `# XSD verified:` marker must not override a real R23-11 table."""
+    header = "- [ ] `AbsoluteTolerance` — TimeRangeTypeTolerance — R23-11 CP_TPS_SystemTemplate Table 6.69, p.398"
+    block = "  - Note: the legacy `# XSD verified: AUTOSAR_00052.xsd` marker was stale and was removed"
+    index = ({}, {"AbsoluteTolerance": {"R23-11", "R4.3.1"}}, set())
+    assert MODULE.standard_for("AbsoluteTolerance", "AbsoluteTolerance", header, block, index) == "R23-11"
+
+
+def test_standard_for_unknown():
+    assert MODULE.standard_for("Foo", "Foo", "- [ ] `Foo` — nothing", "", ({}, {}, set())) == "—"
+
+
+def test_resolve_row_includes_standard():
+    index = ({"SharedClass": "AUTOSAR_00052.xsd"}, {}, set())
+    row = MODULE.resolve_row(
+        "Group1",
+        "SharedClass",
+        "x",
+        "- [x] `SharedClass` — sync record",
+        "",
+        {"SharedClass"},
+        set(),
+        set(),
+        {},
+        {},
+        {"SharedClass": {"Group1"}},
+        index,
+    )
+
+    assert row["standard"] == "R23-11"
+    assert row["status"] == "Implemented"
+
+
+def test_xsd_verified_checked_row_is_not_done():
+    """`# XSD verified: AUTOSAR_00052.xsd` alone never counts as Done, even on a checked row."""
+    index = ({"SharedClass": "AUTOSAR_00052.xsd"}, {}, set())
+    row = MODULE.resolve_row(
+        "Group1",
+        "SharedClass",
+        "x",
+        "- [x] `SharedClass` — XSD verified",
+        "",
+        {"SharedClass"},
+        set(),
+        set(),
+        {},
+        {},
+        {"SharedClass": {"Group1"}},
+        index,
+    )
+
+    assert row["status"] == "Implemented"
