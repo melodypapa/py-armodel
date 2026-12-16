@@ -4,6 +4,7 @@ from typing import Any, List, Optional, Type, TypeVar, Union, cast
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR, FileInfoComment
 from armodel.validation import ARXMLValidator, warning_mode
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.CryptoDeployment import (
     CryptoKeySlot,
     CryptoKeySlotAllowedModification,
@@ -14642,6 +14643,14 @@ class ARXMLParser(AbstractARXMLParser):
         self.logger.debug("Read NPdu <%s>" % pdu.getShortName())
         self.readIPdu(element, pdu)
 
+    def readComFindServiceGrant(self, element: ET.Element, grant: Optional[ComFindServiceGrant] = None) -> ComFindServiceGrant:
+        if grant is None:
+            grant = ComFindServiceGrant(cast(ARObject, None), "")
+        self.readIdentifiable(element, grant)
+        grant.setDesignRef(self.getChildElementOptionalRefType(element, "DESIGN-REF"))
+        grant.setServiceInstanceRef(self.getChildElementOptionalRefType(element, "SERVICE-INSTANCE-REF"))
+        return grant
+
     def readXcpPdu(self, element: ET.Element, pdu: XcpPdu):
         self.logger.debug("Read XcpPdu <%s>" % pdu.getShortName())
         self.readIPdu(element, pdu)
@@ -20861,6 +20870,8 @@ class ARXMLParser(AbstractARXMLParser):
                 self.readNmPdu(child_element, pdu)
             elif tag_name == "N-PDU":
                 self.readNPdu(child_element, parent.createNPdu(self.getShortName(child_element)))
+            elif tag_name == "COM-FIND-SERVICE-GRANT":
+                self.readComFindServiceGrant(child_element, parent.createComFindServiceGrant(self.getShortName(child_element)))
             elif tag_name == "XCP-PDU":
                 self.readXcpPdu(child_element, parent.createXcpPdu(self.getShortName(child_element)))
             elif tag_name == "DCM-I-PDU":

@@ -192,15 +192,16 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
 - [ ] `ComFindServiceGrant` — ARElement — legacy: R23-11 XSD `COM-FIND-SERVICE-GRANT` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment.py (new file)
   - spec package: `AUTOSAR Templates::AdaptivePlatform::PlatformModuleDeployment::IdentityAccessManagement::ComFindServiceGrant`
-  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - Step 1 note: XSD-only Class — no `Class` table in any corpus (`autosar/*/markdown` and external `../autosar_standard/markdown` both searched, zero hits); Step 1 text comes from the last live release R22-11 XSD (`AUTOSAR_00051.xsd` group `COM-FIND-SERVICE-GRANT` L18973, `atp.Status="candidate"`) plus R23-11 `xsd:documentation` (`AUTOSAR_00052.xsd` group L19344 / complexType L19381, both `atp.Status="removed"`). Note: "This meta-class represents the ability to grant the finding a service." Attributes from XSD group elements (displayed order): `design`→`designRef` (`DESIGN-REF`, DEST `COM-FIND-SERVICE-GRANT-DESIGN--SUBTYPES-ENUM`, 0..1) Note "This reference identifies the ComFindServiceGrantDesign that the enclosing ComFindServiceGrant was created from."; `serviceInstance`→`serviceInstanceRef` (`SERVICE-INSTANCE-REF`, DEST `ADAPTIVE-PLATFORM-SERVICE-INSTANCE--SUBTYPES-ENUM`, 0..1) Note "This reference identifies the AdaptivePlatformServiceInstances for which the grant applies." Base chain: AR-OBJECT → REFERRABLE → MULTILANGUAGE-REFERRABLE → IDENTIFIABLE → COLLECTABLE-ELEMENT → PACKAGEABLE-ELEMENT → AR-ELEMENT → UPLOADABLE-PACKAGE-ELEMENT → UPLOADABLE-DEPLOYMENT-ELEMENT → GRANT → own group; most-derived modeled base `ARElement` (`GRANT` group is empty marker, unmodeled per Rule 0015 — no Rule 0001.10 placeholder since ref members only need `RefType`). Module: queue hint `PlatformModuleDeployment.py (new file)` is wrong — that is a non-leaf package dir, so Rule 0007 puts the class in `AdaptivePlatform/PlatformModuleDeployment/__init__.py`; spec package `...::IdentityAccessManagement::ComFindServiceGrant` from the XSD comment (L19342). Package-level element (AR-PACKAGE choice L4993) ⇒ `ARPackage.createComFindServiceGrant` + parser/writer dispatch needed, like `XcpPdu`. Marker will be `# XSD verified: AUTOSAR_00052.xsd` (Rule 0002).
+  - [x] Step 2 — Write model class unit test (Red) — test_ComFindServiceGrant.py (2 tests), ImportError before implementation
+  - [x] Step 3 — Implement model class (Green) — `class ComFindServiceGrant(ARElement)` in PlatformModuleDeployment/__init__.py (non-leaf package, Rule 0007), 2 Optional[RefType] members, 2 passed
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class Note + both member Notes from XSD xsd:documentation verbatim (5/5 VERBATIM MATCH); __init__.__doc__ None
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — parser/writer test_com_find_service_grant.py (5 failed / 1 passed before wiring)
+  - [x] Step 6 — Update parser & writer (Green) — read/writeComFindServiceGrant (readIdentifiable/writeIdentifiable once, DESIGN-REF → SERVICE-INSTANCE-REF), ARPackage.createComFindServiceGrant + AR-PACKAGE dispatch both ways, 6 tests passed
+  - [x] Step 7 — Update checklist comment — 5 rows, XSD-only `# Spec:` line (AUTOSAR_00052.xsd L19381), no marker; audit PASS after fixing XSD-REMOVED to accept Rule 0001.5 Ref suffixes (2 WARNs answered in tracker)
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it) — XSD-only class row + two removed-ref rows recorded in method_deviation_by_class.md
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-16 (66 focused tests incl. 0022 gate, audit-script tests; coverage snippet PASS 5/5; audit PASS with 2 XSD-REMOVED WARNs answered in tracker; npm run lint incl. ty clean; black-check clean; integration round-trip 50 passed); 9b user-confirmed 2026-12-16 (approve & finish): stamp `# XSD verified: AUTOSAR_00052.xsd` written
 
 - [ ] `ComFindServiceGrantDesign` — ARElement — legacy: R23-11 XSD `COM-FIND-SERVICE-GRANT-DESIGN` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/ApplicationDesign.py (new file)

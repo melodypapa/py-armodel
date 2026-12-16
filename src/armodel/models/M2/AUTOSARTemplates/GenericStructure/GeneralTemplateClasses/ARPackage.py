@@ -2687,6 +2687,13 @@ class ARPackage(AtpBlueprintable, CollectableElement, VariationPointCapable):
             self.addReferrableElement(element)
         return cast(NPdu, self.getReferrableElement(short_name, NPdu))
 
+    def createComFindServiceGrant(self, short_name: str) -> ComFindServiceGrant:
+
+        if not self.IsReferrableElementExists(short_name, ComFindServiceGrant):
+            element = ComFindServiceGrant(self, short_name)
+            self.addReferrableElement(element)
+        return cast(ComFindServiceGrant, self.getReferrableElement(short_name, ComFindServiceGrant))
+
     def createXcpPdu(self, short_name: str) -> XcpPdu:
 
         if not self.IsReferrableElementExists(short_name, XcpPdu):
@@ -5396,6 +5403,7 @@ class ARPackage(AtpBlueprintable, CollectableElement, VariationPointCapable):
 # from this module only needs ARElement/PackageableElement, which are defined above,
 # so partial-module initialization resolves the cycle without lazy machinery.
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.AdaptiveModuleImplementation import PlatformModuleEthernetEndpointConfiguration  # noqa: E402
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.Firewall import FirewallRule, StateDependentFirewall  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswImplementation import BswImplementation  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import BswEntryRelationshipSet  # noqa: E402
@@ -5661,7 +5669,13 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import D
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticWriteDataByIdentifierClass  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticWriteMemoryByAddressClass  # noqa: E402
 
-BuildActionManifest.__bases__ = (ARElement,)
+# XSD-BASE re-sync (2026-12-17): R23-11 BUILD-ACTION-MANIFEST complexType
+# (AUTOSAR_00052.xsd L13389) sequences AR-ELEMENT -> ATP-BLUEPRINT ->
+# ATP-BLUEPRINTABLE -> own group; the schema parent leads, ARElement stays
+# direct so the PackageableElement -> CollectableElement -> Identifiable chain
+# remains. Both are named in Table 10.1's Base row; AtpBlueprintable is an
+# empty Table C.14 marker, so no members move.
+BuildActionManifest.__bases__ = (AtpBlueprintable, ARElement)
 # BuildActionEnvironment's R23-11 BUILD-ACTION-ENVIRONMENT complexType (AUTOSAR_00052.xsd
 # L13147) sequences ATP-BLUEPRINTABLE as the schema parent group after IDENTIFIABLE; the
 # schema parent leads, Identifiable stays direct. AtpBlueprintable is imported above at

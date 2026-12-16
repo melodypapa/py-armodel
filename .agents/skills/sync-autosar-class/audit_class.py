@@ -2009,7 +2009,11 @@ def check_xsd_removed(rep: Report, cls: str, node: ast.ClassDef, enum: bool, blk
     section = _deviation_section(cls)
     for tag, member, line in removed:
         where = "%s (xsd line %d)" % (tag, line) if line else tag
-        candidates = (member, member + "s", member + "es") if member else ()
+        candidates: Tuple[str, ...] = ()
+        if member:
+            # Rule 0001.5: a `ref`/`iref`/`tref` member carries the Kind suffix.
+            candidates = (member, member + "s", member + "es")
+            candidates += tuple(member + suffix + plural for suffix in ("Ref", "IRef", "TRef") for plural in ("", "s"))
         modeled_name = next((name for name in candidates if name in modeled), None)
         if modeled_name:
             if section and modeled_name in section:
