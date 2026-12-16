@@ -12,13 +12,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 880 | 44.5% |
+| [x] Done | 881 | 44.6% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 931 | 47.1% |
 | [ ] Implemented | 102 | 5.2% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 47 | 2.4% |
+| [ ] Pending | 46 | 2.3% |
 
 | Class Name                                              | Standard / XSD       | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -297,7 +297,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ClientServerOperationBlueprintMapping`                 | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `ClientServerOperationComProps`                         | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `ClientServerOperationMapping`                          | R23-11               | [x] Done    | e301de1df9                               | Group11          |
-| `ClientServerPrimitiveTypeMapping`                      | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `ClientServerPrimitiveTypeMapping`                      | R4.1.3               | [x] Done    | 6477d66faf                               | Group37          |
 | `ClientServerRecordElementMapping`                      | R4.1.3               | [x] Done    | 68ae87bd2c                               | Group37          |
 | `ClientServerRecordTypeMapping`                         | R4.1.3               | [x] Done    | 68ae87bd2c                               | Group37          |
 | `ClientServerToSignalGroupMapping`                      | R23-11               | [ ] Pending | N/A                                      | Group37          |

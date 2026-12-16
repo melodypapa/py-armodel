@@ -2178,7 +2178,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **12/59** completed
+Status: **13/59** completed
 
 | Class Name                                             | Standard / XSD | Status      | Commit ID  |
 | ------------------------------------------------------ | -------------- | ----------- | ---------- |
@@ -2191,7 +2191,7 @@ Status: **12/59** completed
 | `ClientServerArrayElementMapping`                      | R4.1.3         | [x] Done    | 68ae87bd2c |
 | `ClientServerArrayTypeMapping`                         | R4.1.3         | [x] Done    | 68ae87bd2c |
 | `ClientServerCompositeTypeMapping`                     | R4.1.3         | [x] Done    | 68ae87bd2c |
-| `ClientServerPrimitiveTypeMapping`                     | R23-11         | [ ] Pending | N/A        |
+| `ClientServerPrimitiveTypeMapping`                     | R4.1.3         | [x] Done    | 6477d66faf |
 | `ClientServerRecordElementMapping`                     | R4.1.3         | [x] Done    | 68ae87bd2c |
 | `ClientServerRecordTypeMapping`                        | R4.1.3         | [x] Done    | 68ae87bd2c |
 | `ClientServerToSignalGroupMapping`                     | R23-11         | [ ] Pending | N/A        |
