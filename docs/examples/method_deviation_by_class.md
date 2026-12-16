@@ -5732,6 +5732,7 @@ No deviations — all four Table 4.2 `Attribute` rows modeled 1:1 in displayed o
 | `serviceInstance` | `Optional[RefType]` | `serviceInstance` | `RefType` (DEST `ADAPTIVE-PLATFORM-SERVICE-INSTANCE--SUBTYPES-ENUM`) | ref `0..1` | `legacy (last live R22-11); removed in R23-11` — XSD `SERVICE-INSTANCE-REF` (L19365, `atp.Status="removed"`); docstring verbatim from R22-11/R23-11 XSD documentation |
 
 **Note:** Synced 2026-12-15 as an XSD-only class (no PDF/markdown table in any corpus). Last live release R22-11 (`AUTOSAR_00051.xsd`): `atp.Status="candidate"`; removed in R23-11 (`AUTOSAR_00052.xsd`). Class/member Notes copied verbatim from the XSD `xsd:documentation` (identical in R22-11 and R23-11). Module is a new leaf module `IdentityAccessManagement.py` under `PlatformModuleDeployment/` (ARPackage-derived classes live in a separate module to avoid the import cycle; exported via lazy PEP 562 `__getattr__`). `ARPackage.createComFindServiceGrant` factory + `XCP`-style parser tag dispatch + writer isinstance dispatch added. Rule 0030 R23-11 writer override drops both removed ref elements (hand-added; generator cannot derive — no R4.3.1 group). Stamp `# XSD verified: AUTOSAR_00051.xsd` (last live release) — written only after 9b confirmation.
+
 ## `WarningIndicatorRequestedBitNeeds`
 - **PDF:** `AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf`  | **page:** 811 (Table 13.61)
 - **Package:** `M2::AUTOSARTemplates::CommonStructure::ServiceNeeds`
@@ -5744,3 +5745,28 @@ No deviations — all four Table 4.2 `Attribute` rows modeled 1:1 in displayed o
 **Note (2026-12-16 XSD-BASE re-sync):** reopened by commit `af5b8ff90` for the new `XSD-BASE` gate; schema parent `DIAGNOSTIC-CAPABILITY-ELEMENT` leads, no member relocation. `audit_class.py` initially mis-resolved the Base row to R26-11 Table 13.61 (renumbered `DoIpActivationLineNeeds`); citation canonicalized to `R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 13.61, p.811` (explicit corpus prefix, no bare suffix) so SPEC-BASE/CITATION resolve against the defining R23-11 table. `# Spec verified: R23-11` withheld pending the 9b confirmation.
 
 
+## `RPortPrototypeInExecutableInstanceRef`
+- **PDF:** — (XSD-only; last live release R22-11 `AUTOSAR_00051.xsd`, `atp.Status="candidate"` → removed in R23-11)
+- **Package:** `M2::AUTOSARTemplates::AdaptivePlatform::General`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/AdaptivePlatform/General.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (last live XSD) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `RPortPrototypeInExecutableInstanceRef` (class) | `AtpInstanceRef` | `RPortPrototypeInExecutableInstanceRef` | `AtpInstanceRef` (ATP-INSTANCE-REF + ABSTRACT-PORT-PROTOTYPE-IN-EXECUTABLE-INSTANCE-REF groups are empty) | class | XSD-only legacy helper: no PDF/markdown table in any corpus; last live R22-11, removed in R23-11 (`AUTOSAR_00052.xsd` L95350, `atp.Status="removed"`). Concrete IRef modeled instead of generic `AnyInstanceRef` (user decision 2026-12-16) to preserve the 3 specific ref elements. |
+| `contextRootSwComponentPrototype` | `Optional[RefType]` | `contextRootSwComponentPrototype` | `RefType` | ref `0..1` | XSD `CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF` (offset 10); no documentation in XSD, Note derived from the enclosing IRef context |
+| `contextComponentPrototypes` | `List[RefType]` | `contextComponentPrototype` | `RefType` | ref `*` | XSD `CONTEXT-COMPONENT-PROTOTYPE-REF` (offset 20, unordered); plural per Rule 0001.5 |
+| `targetRPortPrototype` | `Optional[RefType]` | `targetRPortPrototype` | `RefType` | ref `0..1` | XSD `TARGET-R-PORT-PROTOTYPE-REF` (offset 30) |
+
+**Note:** Synced 2026-12-16 as a dependency of `ComFindServiceGrantDesign`. XSD-only (no PDF table); last live R22-11, removed in R23-11. Reader/writer via `readARObject`/`writeARObject` once each; module is a new leaf `AdaptivePlatform/General.py` (per the queued sibling row), re-exported via ARPackage's lazy bottom-import block. Stamp withheld — **R22-11 documents required** (no R22-11 markdown/PDF corpus in `autosar/`; only the bundled `AUTOSAR_00051.xsd`). Resolve against the R22-11 TPS before stamping.
+
+## `ComFindServiceGrantDesign`
+- **PDF:** — (XSD-only; last live release R22-11 `AUTOSAR_00051.xsd`, `atp.Status="candidate"` → removed in R23-11)
+- **Package:** `M2::AUTOSARTemplates::AdaptivePlatform::ApplicationDesign::GrantDesign::ComGrant`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/AdaptivePlatform/ApplicationDesign/GrantDesign.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (last live XSD) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `ComFindServiceGrantDesign` (class) | `ARElement` | `ComFindServiceGrantDesign` | `ARElement` (`GRANT-DESIGN` group non-empty — base-class member `PROCESS-DESIGN-REF` not flattened per Rule 0001.3) | class | XSD-only legacy: no PDF/markdown table in any corpus; last live R22-11 (`atp.Status="candidate"`), removed in R23-11 (`AUTOSAR_00052.xsd` L19420, `atp.Status="removed"`); schema-valid documents carrying it must round-trip. Module is `ApplicationDesign/GrantDesign.py` (backlog hint `ApplicationDesign.py` shadowed by the existing `ApplicationDesign/` package dir — Rule 0007). |
+| `requiredServicePort` | `Optional[RPortPrototypeInExecutableInstanceRef]` | `requiredServicePort` | `RPortPrototypeInExecutableInstanceRef` | iref `0..1` | `legacy (last live R22-11); removed in R23-11` — XSD `REQUIRED-SERVICE-PORT-IREF` (L19411, `atp.Status="removed"`); concrete IRef modeled (user decision 2026-12-16) instead of lossy `AnyInstanceRef`; docstring verbatim from XSD documentation |
+
+**Note:** Synced 2026-12-16 as an XSD-only class. Last live R22-11 (`candidate`), removed in R23-11. Class/member Notes copied verbatim from XSD documentation. `ARPackage.createComFindServiceGrantDesign` factory + parser tag dispatch + writer isinstance dispatch added. Rule 0030 R23-11 writer override drops `REQUIRED-SERVICE-PORT-IREF` (hand-added; generator cannot derive — no R4.3.1 group). Stamp withheld — **R22-11 documents required** (no R22-11 markdown/PDF corpus in `autosar/`; only the bundled `AUTOSAR_00051.xsd`). Resolve against the R22-11 TPS before stamping.

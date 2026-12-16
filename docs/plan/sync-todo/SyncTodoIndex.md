@@ -2177,7 +2177,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **17/59** completed
+Status: **17/58** completed
 
 | Class Name                                             | Status      | Commit ID  |
 | ------------------------------------------------------ | ----------- | ---------- |
@@ -2195,7 +2195,6 @@ Status: **17/59** completed
 | `ClientServerRecordTypeMapping`                        | [x] Done    | 68ae87bd2c |
 | `ClientServerToSignalGroupMapping`                     | [x] Done    | f6ee1d1aa3 |
 | `ComFindServiceGrant`                                  | [x] Done    | 1e2e2603a3 |
-| `ComFindServiceGrantDesign`                            | [ ] Pending | f6ee1d1aa3 |
 | `DataPrototypeInSystemRef`                             | [ ] Pending | f6ee1d1aa3 |
 | `DataPrototypeWithApplicationDataTypeInSystemRef`      | [ ] Pending | f6ee1d1aa3 |
 | `DiagnosticAccessPermissionValidityEnum`               | [ ] Pending | f6ee1d1aa3 |

@@ -201,19 +201,6 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-15: audit PASS × ComFindServiceGrant (BLOCK/ROWS/SPECLINE/CITATION/DOC/DOCTAIL/SPACING/TYPE-COMMENT/BASE/WRITE-ORDER/XSD-MEMBERS/XSD-REMOVED/MEMBER ok); INFOs: LOCATION new leaf IdentityAccessManagement.py (cycle-safe), SPEC-BASE/XSD-BASE ARElement (GRANT empty), WRITE-ORDER DESIGN-REF→SERVICE-INSTANCE-REF, VERSION no R4.3.1 group, NAME mmt.qualifiedName; XSD-only (no PDF table), verbatim XSD docs, 2 ref members Optional[RefType], readARElement/writeARElement once each + ARPackage.element dispatch; focused 9, 0022 gate 3, coverage 5, lint+ty+black clean, generator fresh, integration 50, full suite 27,193 passed / 23 skipped. 9b user-confirmed 2026-12-15 ⇒ stamp `# XSD verified: AUTOSAR_00051.xsd` (stamp commit: 1e2e2603a).
 
-- [ ] `ComFindServiceGrantDesign` — ARElement — legacy: R23-11 XSD `COM-FIND-SERVICE-GRANT-DESIGN` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
-  - module: M2/AUTOSARTemplates/AdaptivePlatform/ApplicationDesign.py (new file)
-  - spec package: `AUTOSAR Templates::AdaptivePlatform::ApplicationDesign::GrantDesign::ComGrant::ComFindServiceGrantDesign`
-  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
-
 - [ ] `DataPrototypeInSystemRef` — ARObject — legacy: R23-11 XSD `DATA-PROTOTYPE-IN-SYSTEM-REF` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 7.19, p.473)
   - module: M2/AUTOSARTemplates/SystemTemplate/Transformer.py (new file)
   - spec package: `AUTOSAR Templates::SystemTemplate::Transformer::DataPrototypeInSystemRef`

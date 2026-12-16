@@ -25,6 +25,8 @@ from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeploymen
     TransportLayerRule,
     UdpRule,
 )
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.AdaptiveModuleImplementation import (
     PlatformModuleEthernetEndpointConfiguration,
 )
@@ -5738,6 +5740,15 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalRefType(child_element, "CONTEXT-PORT-REF", ref.getContextPortRef())
             self.setChildElementOptionalRefType(child_element, "TARGET-OPERATION-REF", ref.getTargetOperationRef())
 
+    def setRPortPrototypeInExecutableInstanceRef(self, element: ET.Element, tag_name: str, ref: Optional[RPortPrototypeInExecutableInstanceRef]):
+        if ref is not None:
+            child_element = ET.SubElement(element, tag_name)
+            self.writeARObject(child_element, ref)
+            self.setChildElementOptionalRefType(child_element, "CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF", ref.getContextRootSwComponentPrototype())
+            for component_ref in ref.getContextComponentPrototypes():
+                self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPONENT-PROTOTYPE-REF", component_ref)
+            self.setChildElementOptionalRefType(child_element, "TARGET-R-PORT-PROTOTYPE-REF", ref.getTargetRPortPrototype())
+
     def setTriggerInSystemInstanceRef(self, element: ET.Element, tag_name: str, ref: Optional[TriggerInSystemInstanceRef]):
         if ref is not None:
             child_element = ET.SubElement(element, tag_name)
@@ -10906,6 +10917,12 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeARElement(child_element, grant)
         self.setChildElementOptionalRefType(child_element, "DESIGN-REF", grant.getDesign())
         self.setChildElementOptionalRefType(child_element, "SERVICE-INSTANCE-REF", grant.getServiceInstance())
+
+    def writeComFindServiceGrantDesign(self, element: ET.Element, design: ComFindServiceGrantDesign):
+        self.logger.debug("Write ComFindServiceGrantDesign <%s>" % design.getShortName())
+        child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT-DESIGN")
+        self.writeARElement(child_element, design)
+        self.setRPortPrototypeInExecutableInstanceRef(child_element, "REQUIRED-SERVICE-PORT-IREF", design.getRequiredServicePort())
 
     def writeDcmIPdu(self, element: ET.Element, pdu: DcmIPdu):
         self.logger.debug("Write DcmIPdu <%s>" % pdu.getShortName())
@@ -21301,6 +21318,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeXcpPdu(element, ar_element)
         elif isinstance(ar_element, ComFindServiceGrant):
             self.writeComFindServiceGrant(element, ar_element)
+        elif isinstance(ar_element, ComFindServiceGrantDesign):
+            self.writeComFindServiceGrantDesign(element, ar_element)
         elif isinstance(ar_element, DcmIPdu):
             self.writeDcmIPdu(element, ar_element)
         elif isinstance(ar_element, J1939DcmIPdu):

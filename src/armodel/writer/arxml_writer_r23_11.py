@@ -10,6 +10,7 @@ from armodel.writer.arxml_writer import (
     ClientServerRecordElementMapping,
     ClientServerToSignalGroupMapping,
     ComFindServiceGrant,
+    ComFindServiceGrantDesign,
     DataMapping,
     DiagnosticEventInfoNeeds,
     DiagnosticEventNeeds,
@@ -110,6 +111,15 @@ class ARXMLWriterR23_11(ARXMLWriter):
             ):
                 if present:
                     self.logger.warning("%s is marked removed in %s; not written", tag, "R23-11")
+
+    def writeComFindServiceGrantDesign(self, element: ET.Element, design: ComFindServiceGrantDesign):
+        # R23-11 XSD COM-FIND-SERVICE-GRANT-DESIGN marks REQUIRED-SERVICE-PORT-IREF
+        # atp.Status="removed" (last live release R22-11), so this override drops it.
+        if design is not None:
+            child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT-DESIGN")
+            self.writeARElement(child_element, design)
+            if design.getRequiredServicePort() is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "REQUIRED-SERVICE-PORT-IREF", "R23-11")
 
     # BEGIN GENERATED VERSION OVERRIDES
     def writeCanTpChannel(self, element: ET.Element, channel: CanTpChannel):
