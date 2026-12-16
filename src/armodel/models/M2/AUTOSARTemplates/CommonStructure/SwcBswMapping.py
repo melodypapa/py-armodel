@@ -11,6 +11,7 @@ from typing import List, Optional
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure import AtpStructureElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components.InstanceRefs import PModeGroupInAtomicSwcInstanceRef, PTriggerInAtomicSwcTypeInstanceRef
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 
@@ -70,7 +71,7 @@ class SwcBswRunnableMapping(ARObject, VariationPointCapable):
         return self
 
 
-class SwcBswMapping(AtpStructureElement):
+class SwcBswMapping(AtpStructureElement, ARElement):
     """
     Maps an SwcInternalBehavior to an BswInternalBehavior. This is required to coordinate the API generation and the scheduling for AUTOSAR Service Components, ECU Abstraction Components and Complex Driver Components by the RTE and the BSW scheduling mechanisms. Tags: atp.recommendedPackage=SwcBswMappings
     """
@@ -92,6 +93,22 @@ class SwcBswMapping(AtpStructureElement):
     # [x] getSynchronizedTriggers   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setSynchronizedTriggers   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] addSynchronizedTrigger    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    #
+    # Base chain (Rule 0001.2 / XSD-BASE, 2026-12-16 re-sync): the R23-11
+    # SWC-BSW-MAPPING complexType (AUTOSAR_00052.xsd L116803) sequences AR-OBJECT ->
+    # REFERRABLE -> MULTILANGUAGE-REFERRABLE -> IDENTIFIABLE -> COLLECTABLE-ELEMENT
+    # -> PACKAGEABLE-ELEMENT -> AR-ELEMENT -> ATP-CLASSIFIER -> ATP-FEATURE ->
+    # ATP-STRUCTURE-ELEMENT -> own group, so the schema parent group leads:
+    # SwcBswMapping(AtpStructureElement, ARElement). Both are named in Table 5.46's
+    # Base row (a diamond, not two parallel chains). AtpStructureElement is an
+    # empty AbstractStructure (Table 5.5) marker with no own attributes, so no
+    # members move; ARElement stays direct so the PackageableElement ->
+    # CollectableElement -> Identifiable chain and VariationPointCapable remain.
+    # MRO = SwcBswMapping -> AtpStructureElement -> AtpClassifier -> AtpFeature ->
+    # ARElement -> PackageableElement -> CollectableElement -> Identifiable -> ...
+    # -> ARObject -> VariationPointCapable -> ABC; every field initializes once
+    # via cooperative super(). The ATP-CLASSIFIER/ATP-FEATURE groups are empty or
+    # atpDerived in the XSD, so no XML element or reader/writer change results.
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)

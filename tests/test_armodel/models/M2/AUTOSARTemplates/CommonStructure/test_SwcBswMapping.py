@@ -1,6 +1,7 @@
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.SwcBswMapping import SwcBswMapping, SwcBswRunnableMapping, SwcBswSynchronizedModeGroupPrototype, SwcBswSynchronizedTrigger
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure import AtpStructureElement
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure import AtpClassifier, AtpFeature, AtpStructureElement
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components.InstanceRefs import PTriggerInAtomicSwcTypeInstanceRef
 
@@ -104,9 +105,7 @@ TRIGGER_NOTE = (
 
 class TestSwcBswMapping:
     def test_spec_shape_and_notes(self):
-        # Rule 0001.2 / XSD-BASE: the XSD complexType sequences ATP-STRUCTURE-ELEMENT
-        # as the parent group, so the direct base is AtpStructureElement (not ARElement).
-        assert SwcBswMapping.__bases__ == (AtpStructureElement,)
+        assert SwcBswMapping.__bases__ == (AtpStructureElement, ARElement)
         assert SwcBswMapping.__doc__.strip() == CLASS_NOTE
         assert SwcBswMapping.getBswBehaviorRef.__doc__.strip() == "The mapped BswInternalBehavior"
         assert SwcBswMapping.getRunnableMappings.__doc__.strip() == RUNNABLE_MAPPING_NOTE
@@ -129,6 +128,15 @@ class TestSwcBswMapping:
             assert "no-op" in doc
             assert "Args:" not in doc
             assert "Returns:" not in doc
+
+    def test_heritage_schema_parent_leads(self):
+        mro = SwcBswMapping.__mro__
+        assert mro[1] is AtpStructureElement
+        assert mro[2] is AtpClassifier
+        assert mro[3] is AtpFeature
+        assert mro[4] is ARElement
+        assert issubclass(SwcBswMapping, AtpStructureElement)
+        assert issubclass(SwcBswMapping, ARElement)
 
     def test_none_guards_are_noops(self):
         parent = AUTOSAR.getInstance()

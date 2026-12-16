@@ -411,6 +411,17 @@ unstamped/drifted (own queue row, not this pass).
 | — *(missing)* | `—` | `requiredModeGroupRef` | `Ref (ModeDeclarationGroupPrototype)` | Ref | missing |
 | — *(missing)* | `—` | `supportsAsynchronousModeSwitch` | `Boolean` | — | missing |
 
+## `SwcBswMapping`
+- **PDF:** `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf`  | **page:** 110
+- **Package:** `M2::AUTOSARTemplates::CommonStructure::SwcBswMapping`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/CommonStructure/SwcBswMapping.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| — | — | — | — | — | XSD-BASE (2026-12-16 re-sync, accepted; schema wins per Rule 0001.2): Table 5.46 Base row names both `AtpStructureElement` and `ARElement`, but the R23-11 XSD `SWC-BSW-MAPPING` complexType (`AUTOSAR_00052.xsd` L116803) sequences `ATP-STRUCTURE-ELEMENT` immediately before the own group → adopted `SwcBswMapping(AtpStructureElement, ARElement)`: schema parent leads, ARElement stays direct; AtpStructureElement is an empty Table 5.5 marker so no members move; MRO SwcBswMapping→AtpStructureElement→AtpClassifier→AtpFeature→ARElement→PackageableElement→CollectableElement→Identifiable→…→ARObject→VariationPointCapable→ABC initializes every field once. No reader/writer change (shared `readIdentifiable`/`writeIdentifiable`). |
+
+**Note (2026-12-16 XSD-BASE re-sync):** reopened by commit `af5b8ff90` for the new `XSD-BASE` gate; schema parent `ATP-STRUCTURE-ELEMENT` (→ `AtpStructureElement`) now leads the diamond base while `ARElement` stays direct — `audit_class.py XSD-BASE` + `SPEC-BASE` + `SPECLINE` all ok, no member relocation, reader/writer unchanged, new `test_heritage_schema_parent_leads` asserts the MRO. `# Spec verified: R23-11` withheld pending 9b confirmation.
+
 ## `SwcBswSynchronizedModeGroupPrototype`
 - **PDF:** `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf`  | **page:** 111
 - **Package:** `M2::AUTOSARTemplates::CommonStructure::SwcBswMapping`
