@@ -12,13 +12,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 885 | 44.8% |
+| [x] Done | 886 | 44.8% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 930 | 47.1% |
-| [ ] Implemented | 102 | 5.2% |
+| [ ] Deferred | 929 | 47.0% |
+| [ ] Implemented | 103 | 5.2% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 43 | 2.2% |
+| [ ] Pending | 42 | 2.1% |
 
 | Class Name                                              | Standard / XSD       | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -222,7 +222,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BuildActionEnvironment`                                | R23-11               | [x] Done    | 92fc56496f                               | Group1           |
 | `BuildActionInvocator`                                  | R23-11               | [x] Done    | 7008d5e857                               | Group1           |
 | `BuildActionIoElement`                                  | R23-11               | [x] Done    | fea6866859                               | Group1           |
-| `BuildActionManifest`                                   | R23-11               | [ ] Deferred| e6dcc8e79f                               | Group1           |
+| `BuildActionManifest`                                   | R23-11               | [x] Done    | 2a19a39e4e                               | Group1           |
 | `BuildEngineeringObject`                                | R23-11               | [x] Done    | 96d176ed20                               | Group1           |
 | `BulkNvDataDescriptor`                                  | R23-11               | [x] Done    | 14a0a9cc5b                               | Group10          |
 | `BurstPatternEventTriggering`                           | R23-11               | [ ] Deferred| N/A                                      | Group35          |
@@ -306,7 +306,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `CollectableElement`                                    | R23-11               | [x] Done    | 3b31b7c402                               | Group1           |
 | `Collection`                                            | R23-11               | [x] Done    | 75f4005552                               | Group1           |
 | `Colspec`                                               | R23-11               | [x] Done    | 2bd0d07503                               | Group3           |
-| `ComFindServiceGrant`                                   | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `ComFindServiceGrant`                                   | R23-11               | [ ] Implemented| e64f43713a                               | Group37          |
 | `ComFindServiceGrantDesign`                             | R23-11               | [ ] Pending | N/A                                      | Group37          |
 | `ComManagementMapping`                                  | R23-11               | [x] Done    | 19c327cca6                               | Group5           |
 | `ComMgrUserNeeds`                                       | R23-11               | [x] Done    | 97bc6fa076                               | Group23          |
