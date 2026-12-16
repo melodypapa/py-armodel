@@ -178,15 +178,16 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
 - [ ] `ClientServerToSignalGroupMapping` — ARObject — legacy: R23-11 XSD `CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.21)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::DataMapping::ClientServerToSignalGroupMapping`
-  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.21 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.21 (no R23-11 table) + the R23-11 XSD documentation
+  - Step 1 note: Table 5.21, p.133 (`pdf_page.py --table 5.21 --pdf autosar/R4.1.3/pdf/AUTOSAR_TPS_SystemTemplate.pdf`); Class header, Package row blank but Note cell starts with `M2::AUTOSARTemplates::SystemTemplate::DataMapping` (PDF-extraction spill, matches spec package) ⇒ module `DataMapping.py` ✓. Note (tail Tags `atp.Status=obsolete`, package prefix dropped as extraction artifact like `ClientIdMapping`): "This mapping is deprecated and will be removed in future. It is replaced by the ClientServerToSignalMapping. Old description: Mapping of client server operation arguments to signals of a signal group. Arguments with a primitive datatype will be mapped via the \"ClientServerPrimitiveTypeMapping\" element. Arguments with composite datatypes will be mapped via the \"CompositeTypeMapping\" element." Base row `ARObject,DataMapping` — most-derived `DataMapping` (R23-11 complexType sequences AR-OBJECT → DATA-MAPPING → own group) ⇒ `class ClientServerToSignalGroupMapping(DataMapping)`. Attributes (displayed order, space-wrapped names normalized per XSD `mmt.qualifiedName`): `application Error`→`applicationError` (ApplicationErrorMapping 0..1 aggr, "In client server communication, the server may return any value within the application error range."); `clientID` (ClientIdMapping 0..1 aggr, long client-identification Note); `composite TypeMappi ng`→`compositeTypeMapping` (ClientServerCompositeTypeMapping * aggr, "Mapping of arguments with composite datatypes."); `emptySign al`→`emptySignal` (EmptySignalMapping 0..1 aggr, emptySignal Note); `mappedOp eration`→`mappedOperationIRef` (ClientServerOperation 1 iref → `OperationInSystemInstanceRef`, "Reference to a Operation, which is mapped to a signal group.", XSD `MAPPED-OPERATION-IREF`); `primitiveTy peMapping`→`primitiveTypeMapping` (ClientServerPrimitiveTypeMapping * aggr); `requestGro up`→`requestGroupRef` (SystemSignalGroup 0..1 ref → `RefType`); `responseG roup`→`responseGroupRef` (SystemSignalGroup 1 ref → `RefType`, XSD minOccurs=0); `sequence Counter`→`sequenceCounter` (SequenceCounterMapping 0..1 aggr). XSD group element order: APPLICATION-ERROR → CLIENT-ID → COMPOSITE-TYPE-MAPPINGS → EMPTY-SIGNAL → MAPPED-OPERATION-IREF → PRIMITIVE-TYPE-MAPPINGS → REQUEST-GROUP-REF → RESPONSE-GROUP-REF → SEQUENCE-COUNTER. Aggregation children all lack short names ⇒ `set*`/`get*` for 0..1 and `add*`/`get*s` for `*` (no `create*`). Rule 0001.10 children `EmptySignalMapping` (Table 5.25) and `SequenceCounterMapping` (Table 5.23) were implemented first at the user's request, so the parent uses the real types (no placeholders remain). No newer corpus carries Table 5.21 (R22-11/R23-11/R26-11 checked).
+  - [x] Step 2 — Write model class unit test (Red) — test_ClientServerToSignalGroupMapping.py (3 tests: init, get/set + None no-op, list members), ImportError before implementation
+  - [x] Step 3 — Implement model class (Green) — `class ClientServerToSignalGroupMapping(DataMapping)` inserted before ClientIdMapping; 9 members in PDF display order (7 typed, 2 Rule 0001.10 placeholders as TYPE_CHECKING stubs), 3 model tests passed
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class Note (package-prefix extraction artifact dropped per `ClientIdMapping` convention) + all 9 member Notes + getter/setter docstrings verbatim from R4.1.3 Table 5.21 (programmatic diff VERBATIM MATCH 19/19); `__init__.__doc__` is None
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — parser/writer test_client_server_to_signal_group_mapping.py + test_writer_... (8 failed / 1 passed before wiring)
+  - [x] Step 6 — Update parser & writer (Green) — read/write helpers for parent + both children (readDataMapping/writeDataMapping once, 9 XSD elements in order, wrapper dispatch, SystemMapping.dataMappings dispatch), 9 tests passed
+  - [x] Step 7 — Update checklist comment — 19 rows in source order, R4.1.3, no marker; audit PASS (BLOCK/ROWS/NAME/XSD-MEMBERS/MEMBER clean; 6 XSD-REMOVED WARNs + LOCATION/DOC INFO answered in deviation tracker + 9b)
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it) — class-level legacy row + 6 combine-member rows + multiplicity/iref rows recorded in method_deviation_by_class.md
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-16 (19 class tests + Rule 0022 gate passed; coverage snippet PASS ×4; audit PASS ×3 with 6 XSD-REMOVED WARNs answered; npm run lint incl. ty clean; black-check clean; integration round-trip 50 passed); 9b user-confirmed 2026-12-16 (batch approve & finish): stamp `# Spec verified: R4.1.3` written
 
 - [ ] `ComFindServiceGrant` — ARElement — legacy: R23-11 XSD `COM-FIND-SERVICE-GRANT` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment.py (new file)
@@ -445,15 +446,15 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
 - [ ] `EmptySignalMapping` — ARObject — legacy: R23-11 XSD `EMPTY-SIGNAL-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.25)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::DataMapping::EmptySignalMapping`
-  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.25 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.25 (no R23-11 table) + the R23-11 XSD documentation
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-16 (audit PASS with NAME hand-off answered by XSD mmt.qualifiedName; 19 class tests + Rule 0022 gate passed; coverage snippet PASS; npm run lint incl. ty clean; black-check clean; integration round-trip 50 passed); 9b user-confirmed 2026-12-16 (batch approve & finish): stamp `# Spec verified: R4.1.3` written
 
 - [ ] `EnvironmentCaptureToReportingEnum` — ARObject — legacy: R23-11 XSD `ENVIRONMENT-CAPTURE-TO-REPORTING-ENUM` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
@@ -609,15 +610,15 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
 - [ ] `SequenceCounterMapping` — ARObject — legacy: R23-11 XSD `SEQUENCE-COUNTER-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.23)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
   - spec package: `AUTOSAR Templates::SystemTemplate::DataMapping::SequenceCounterMapping`
-  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.23 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.23 (no R23-11 table) + the R23-11 XSD documentation
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-16 (audit PASS with NAME hand-off answered by XSD mmt.qualifiedName; 19 class tests + Rule 0022 gate passed; coverage snippet PASS; npm run lint incl. ty clean; black-check clean; integration round-trip 50 passed); 9b user-confirmed 2026-12-16 (batch approve & finish): stamp `# Spec verified: R4.1.3` written
 
 - [ ] `SerializationTechnology` — ARElement — legacy: R23-11 XSD `SERIALIZATION-TECHNOLOGY` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.20)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py

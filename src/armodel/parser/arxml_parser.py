@@ -1277,10 +1277,13 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     ClientServerPrimitiveTypeMapping,
     ClientServerRecordElementMapping,
     ClientServerRecordTypeMapping,
+    ClientServerToSignalGroupMapping,
     ClientServerToSignalMapping,
     DataMapping,
     DataTypePolicyEnum,
+    EmptySignalMapping,
     IndexedArrayElement,
+    SequenceCounterMapping,
     SenderRecArrayElementMapping,
     SenderRecArrayTypeMapping,
     SenderRecCompositeTypeMapping,
@@ -19156,6 +19159,61 @@ class ARXMLParser(AbstractARXMLParser):
         mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
         return mapping
 
+    def readEmptySignalMapping(self, element: ET.Element, mapping: Optional[EmptySignalMapping] = None) -> EmptySignalMapping:
+        if mapping is None:
+            mapping = EmptySignalMapping()
+        self.readARObject(element, mapping)
+        mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
+        return mapping
+
+    def readSequenceCounterMapping(self, element: ET.Element, mapping: Optional[SequenceCounterMapping] = None) -> SequenceCounterMapping:
+        if mapping is None:
+            mapping = SequenceCounterMapping()
+        self.readARObject(element, mapping)
+        mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
+        return mapping
+
+    def readClientServerToSignalGroupMapping(self, element: ET.Element, mapping: Optional[ClientServerToSignalGroupMapping] = None) -> ClientServerToSignalGroupMapping:
+        if mapping is None:
+            mapping = ClientServerToSignalGroupMapping()
+        self.readDataMapping(element, mapping)
+        application_error_element = self.find(element, "APPLICATION-ERROR")
+        if application_error_element is not None:
+            mapping.setApplicationError(self.readApplicationErrorMapping(application_error_element))
+        client_id_element = self.find(element, "CLIENT-ID")
+        if client_id_element is not None:
+            mapping.setClientID(self.readClientIdMapping(client_id_element))
+        composite_wrapper = self.find(element, "COMPOSITE-TYPE-MAPPINGS")
+        if composite_wrapper is not None:
+            for child_element in self.findall(composite_wrapper, "*"):
+                tag_name = self.getTagName(child_element)
+                if tag_name == "CLIENT-SERVER-ARRAY-TYPE-MAPPING":
+                    type_mapping = ClientServerArrayTypeMapping()
+                    self.readClientServerArrayTypeMapping(child_element, type_mapping)
+                    mapping.addCompositeTypeMapping(type_mapping)
+                elif tag_name == "CLIENT-SERVER-RECORD-TYPE-MAPPING":
+                    type_mapping = ClientServerRecordTypeMapping()
+                    self.readClientServerRecordTypeMapping(child_element, type_mapping)
+                    mapping.addCompositeTypeMapping(type_mapping)
+                else:
+                    self.notImplemented("Unsupported CompositeTypeMapping %s" % tag_name)
+        empty_signal_element = self.find(element, "EMPTY-SIGNAL")
+        if empty_signal_element is not None:
+            mapping.setEmptySignal(self.readEmptySignalMapping(empty_signal_element))
+        mapped_operation_element = self.find(element, "MAPPED-OPERATION-IREF")
+        if mapped_operation_element is not None:
+            mapping.setMappedOperationIRef(self.getOperationInSystemInstanceRef(mapped_operation_element))
+        primitive_wrapper = self.find(element, "PRIMITIVE-TYPE-MAPPINGS")
+        if primitive_wrapper is not None:
+            for child_element in self.findall(primitive_wrapper, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING"):
+                mapping.addPrimitiveTypeMapping(self.readClientServerPrimitiveTypeMapping(child_element))
+        mapping.setRequestGroupRef(self.getChildElementOptionalRefType(element, "REQUEST-GROUP-REF"))
+        mapping.setResponseGroupRef(self.getChildElementOptionalRefType(element, "RESPONSE-GROUP-REF"))
+        sequence_counter_element = self.find(element, "SEQUENCE-COUNTER")
+        if sequence_counter_element is not None:
+            mapping.setSequenceCounter(self.readSequenceCounterMapping(sequence_counter_element))
+        return mapping
+
     def readClientServerPrimitiveTypeMapping(self, element: ET.Element, mapping: Optional[ClientServerPrimitiveTypeMapping] = None) -> ClientServerPrimitiveTypeMapping:
         if mapping is None:
             mapping = ClientServerPrimitiveTypeMapping()
@@ -19507,7 +19565,11 @@ class ARXMLParser(AbstractARXMLParser):
     def readSystemMappingDataMappings(self, element: ET.Element, mapping: SystemMapping):
         for child_element in self.findall(element, "DATA-MAPPINGS/*"):
             tag_name = self.getTagName(child_element)
-            if tag_name == "CLIENT-SERVER-TO-SIGNAL-MAPPING":
+            if tag_name == "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING":
+                group_mapping = ClientServerToSignalGroupMapping()
+                self.readClientServerToSignalGroupMapping(child_element, group_mapping)
+                mapping.addDataMapping(group_mapping)
+            elif tag_name == "CLIENT-SERVER-TO-SIGNAL-MAPPING":
                 cs_mapping = ClientServerToSignalMapping()
                 self.readClientServerToSignalMapping(child_element, cs_mapping)
                 mapping.addDataMapping(cs_mapping)
