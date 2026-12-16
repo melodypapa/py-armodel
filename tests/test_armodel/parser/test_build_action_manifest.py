@@ -240,6 +240,19 @@ class TestReadBuildActionEnvironment:
         assert [str(sdg.getGID()) for sdg in sdgs] == ["FIRST", "SECOND"]
         assert [str(sd.getValue()) for sdg in sdgs for sd in sdg.getSdgContentsType().getSds()] == ["PROCESSOR", "LINKER"]
 
+    def test_read_variation_point(self):
+        parser = ARXMLParser(options={"warning": True})
+        element = _snip(
+            "BUILD-ACTION-ENVIRONMENT",
+            "<SHORT-NAME>Environment</SHORT-NAME>" "<SDGS><SDG GID='FIRST'><SD GID='ROLE'>PROCESSOR</SD></SDG></SDGS>" "<VARIATION-POINT><SHORT-LABEL>VP_ENV</SHORT-LABEL></VARIATION-POINT>",
+        )
+        environment = BuildActionEnvironment(AUTOSAR.getInstance(), "Environment")
+        parser.readBuildActionEnvironment(element, environment)
+
+        assert environment.getVariationPoint() is not None
+        assert environment.getVariationPoint().getShortLabel().getValue() == "VP_ENV"
+        assert [str(sdg.getGID()) for sdg in environment.getSdgs()] == ["FIRST"]
+
     def test_read_empty_sdgs_wrapper(self):
         parser = ARXMLParser(options={"warning": True})
         element = _snip("BUILD-ACTION-ENVIRONMENT", "<SHORT-NAME>Environment</SHORT-NAME><SDGS/>")

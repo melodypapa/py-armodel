@@ -8473,12 +8473,17 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalIdentifier(element, "ROLE", io_element.getRole())
 
     def writeBuildActionEnvironment(self, element: ET.Element, environment: BuildActionEnvironment):
-        self.writeIdentifiable(element, environment)
+        # VARIATION-POINT is held back here and emitted last: XSD group
+        # BUILD-ACTION-ENVIRONMENT (AUTOSAR_00052.xsd L13117) declares SDGS first
+        # and VARIATION-POINT at sequenceOffset=10000. Emitting it inside the
+        # Identifiable level makes the following SDGS fail schema validation.
+        self.writeIdentifiable(element, environment, write_variation_point=False)
         sdgs = environment.getSdgs()
         if sdgs:
             sdgs_element = ET.SubElement(element, "SDGS")
             for sdg in sdgs:
                 self.setSdg(sdgs_element, sdg)
+        self.writeVariationPoint(element, environment.getVariationPoint())
 
     def writeBuildAction(self, element: ET.Element, action: BuildAction):
         self.writeBuildActionEntity(element, action)

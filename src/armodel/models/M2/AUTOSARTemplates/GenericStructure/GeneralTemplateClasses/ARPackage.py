@@ -5632,7 +5632,7 @@ AclPermission.__bases__ = (ARElement,)
 AclRole.__bases__ = (ARElement,)
 ViewMapSet.__bases__ = (ARElement,)
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import RapidPrototypingScenario  # noqa: E402
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionManifest  # noqa: E402
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionEnvironment, BuildActionManifest  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticClearDiagnosticInformationClass  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticClearResetEmissionRelatedInfoClass  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticComControlClass  # noqa: E402
@@ -5662,6 +5662,13 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import D
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticWriteMemoryByAddressClass  # noqa: E402
 
 BuildActionManifest.__bases__ = (ARElement,)
+# BuildActionEnvironment's R23-11 BUILD-ACTION-ENVIRONMENT complexType (AUTOSAR_00052.xsd
+# L13147) sequences ATP-BLUEPRINTABLE as the schema parent group after IDENTIFIABLE; the
+# schema parent leads, Identifiable stays direct. AtpBlueprintable is imported above at
+# L646 — it cannot be imported from BuildActionManifest.py itself: that module loads first
+# in the bootstrap (GenericStructure/__init__.py L1) and starting CommonStructure there
+# re-orders the Constants/ARPackage cycle and breaks DataDefProperties' late import.
+BuildActionEnvironment.__bases__ = (AtpBlueprintable, Identifiable, VariationPointCapable)
 
 
 class CalibrationParameterValueSet(ARElement):
