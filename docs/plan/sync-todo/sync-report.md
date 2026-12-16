@@ -300,7 +300,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ClientServerPrimitiveTypeMapping`                      | R4.1.3               | [x] Done    | 6477d66faf                               | Group37          |
 | `ClientServerRecordElementMapping`                      | R4.1.3               | [x] Done    | 68ae87bd2c                               | Group37          |
 | `ClientServerRecordTypeMapping`                         | R4.1.3               | [x] Done    | 68ae87bd2c                               | Group37          |
-| `ClientServerToSignalGroupMapping`                      | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `ClientServerToSignalGroupMapping`                      | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
 | `ClientServerToSignalMapping`                           | R23-11               | [ ] Deferred| N/A                                      | Group31          |
 | `Code`                                                  | R23-11               | [x] Done    | 9f470606b5                               | Group1           |
 | `CollectableElement`                                    | R23-11               | [x] Done    | 3b31b7c402                               | Group1           |
@@ -445,11 +445,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DataPrototypeInClientServerInterfaceInstanceRef`       | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `DataPrototypeInPortInterfaceRef`                       | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `DataPrototypeInSenderReceiverInterfaceInstanceRef`     | R23-11               | [ ] Deferred| N/A                                      | Group34          |
-| `DataPrototypeInSystemRef`                              | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `DataPrototypeInSystemRef`                              | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
 | `DataPrototypeMapping`                                  | R23-11               | [ ] Deferred| 2b08d90f5a                               | Group27          |
 | `DataPrototypeReference`                                | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `DataPrototypeTransformationProps`                      | R23-11               | [ ] Implemented| ba255a82cc                               | Group6           |
-| `DataPrototypeWithApplicationDataTypeInSystemRef`       | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `DataPrototypeWithApplicationDataTypeInSystemRef`       | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
 | `DataReceiveErrorEvent`                                 | R23-11               | [x] Done    | b5ead83e20                               | Group12          |
 | `DataReceivedEvent`                                     | R23-11               | [x] Done    | 5d23170856                               | Group12          |
 | `DataSendCompletedEvent`                                | R23-11               | [x] Done    | 57e1abeea2                               | Group12          |
@@ -516,7 +516,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticAbstractDataIdentifier`                      | R23-11               | [x] Done    | 41b6041330                               | Group23          |
 | `DiagnosticAbstractParameter`                           | R23-11               | [x] Done    | 59a05fadb1                               | Group23          |
 | `DiagnosticAccessPermission`                            | R23-11               | [ ] Implemented| 9cbb4e26e7                               | Group7           |
-| `DiagnosticAccessPermissionValidityEnum`                | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `DiagnosticAccessPermissionValidityEnum`                | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
 | `DiagnosticAging`                                       | R23-11               | [ ] Deferred| c4704e8f01                               | Group25          |
 | `DiagnosticAudienceEnum`                                | R23-11               | [x] Done    | 80d64e8f15                               | Group14          |
 | `DiagnosticAuthRole`                                    | R23-11               | [x] Done    | 4bbe50304e                               | Group23          |
@@ -533,7 +533,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticClearDtcLimitationEnum`                      | R23-11               | [ ] Deferred| 6b187ebfae                               | Group25          |
 | `DiagnosticClearDtcNotificationEnum`                    | R23-11               | [x] Done    | 2415d2157a                               | Group14          |
 | `DiagnosticClearEventAllowedBehaviorEnum`               | R23-11               | [ ] Deferred| 3ad75e1261                               | Group25          |
-| `DiagnosticClearEventBehaviorEnum`                      | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `DiagnosticClearEventBehaviorEnum`                      | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
 | `DiagnosticClearResetEmissionRelatedInfo`               | R23-11               | [ ] Deferred| 1d583075c7                               | Group25          |
 | `DiagnosticClearResetEmissionRelatedInfoClass`          | R23-11               | [ ] Deferred| 95c27f01ee                               | Group25          |
 | `DiagnosticComControl`                                  | R23-11               | [ ] Deferred| ed6ddee3af                               | Group24          |
@@ -558,8 +558,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticCustomServiceClass`                          | R23-11               | [x] Done    | 9ec705dd3d                               | Group23          |
 | `DiagnosticCustomServiceInstance`                       | R23-11               | [x] Done    | eaaa35969b                               | Group23          |
 | `DiagnosticDataByIdentifier`                            | R23-11               | [ ] Deferred| 06afa0fffc                               | Group24          |
-| `DiagnosticDataCaptureEnum`                             | R23-11               | [ ] Pending | N/A                                      | Group37          |
-| `DiagnosticDataChangeTrigger`                           | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `DiagnosticDataCaptureEnum`                             | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
+| `DiagnosticDataChangeTrigger`                           | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
 | `DiagnosticDataElement`                                 | R23-11               | [ ] Deferred| 38af8d9723                               | Group23          |
 | `DiagnosticDataIdentifier`                              | R23-11               | [x] Done    | c2b240c786                               | Group23          |
 | `DiagnosticDataIdentifierSet`                           | R23-11               | [ ] Deferred| 303f7cf31d                               | Group25          |
@@ -570,7 +570,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticDebounceBehaviorEnum`                        | R23-11               | [ ] Deferred| 165e554f17                               | Group25          |
 | `DiagnosticDemProvidedDataMapping`                      | R23-11               | [ ] Deferred| 531da6dd58                               | Group26          |
 | `DiagnosticDenominatorConditionEnum`                    | R23-11               | [x] Done    | ed19e28c58                               | Group29          |
-| `DiagnosticDtcChangeTrigger`                            | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `DiagnosticDtcChangeTrigger`                            | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
 | `DiagnosticDynamicDataIdentifier`                       | R23-11               | [x] Done    | 0c273e83f6                               | Group23          |
 | `DiagnosticDynamicallyDefineDataIdentifier`             | R23-11               | [ ] Deferred| 4988b642d4                               | Group24          |
 | `DiagnosticDynamicallyDefineDataIdentifierClass`        | R23-11               | [ ] Deferred| 32e309baac                               | Group24          |
@@ -630,7 +630,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticInfoType`                                    | R23-11               | [ ] Deferred| 87a45b092d                               | Group25          |
 | `DiagnosticInhibitSourceEventMapping`                   | R23-11               | [ ] Deferred| d488a5e4a8                               | Group26          |
 | `DiagnosticInhibitionMaskEnum`                          | R23-11               | [x] Done    | a626eec5da                               | Group26          |
-| `DiagnosticInitialEventStatusEnum`                      | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `DiagnosticInitialEventStatusEnum`                      | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
 | `DiagnosticIoControlClass`                              | R23-11               | [ ] Deferred| a6a5ff87e4                               | Group24          |
 | `DiagnosticIoControlNeeds`                              | R23-11               | [ ] Implemented| 21bb1840e1                               | Group23          |
 | `DiagnosticIumpr`                                       | R23-11               | [ ] Deferred| 3dce1b74b0                               | Group25          |
@@ -654,7 +654,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticMemoryAddressableRangeAccess`                | R23-11               | [ ] Deferred| e6d1099722                               | Group24          |
 | `DiagnosticMemoryByAddress`                             | R23-11               | [ ] Deferred| 97eb7a99d9                               | Group24          |
 | `DiagnosticMemoryDestination`                           | R23-11               | [ ] Deferred| be5b392c44                               | Group25          |
-| `DiagnosticMemoryDestinationMirror`                     | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `DiagnosticMemoryDestinationMirror`                     | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
 | `DiagnosticMemoryDestinationPrimary`                    | R23-11               | [ ] Deferred| 9d32504d97                               | Group25          |
 | `DiagnosticMemoryDestinationUserDefined`                | R23-11               | [ ] Deferred| 570c9983ad                               | Group25          |
 | `DiagnosticMemoryEntryStorageTriggerEnum`               | R23-11               | [ ] Deferred| e550cdfbd3                               | Group25          |
@@ -714,8 +714,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticResponseOnEvent`                             | R23-11               | [ ] Deferred| cd643b2b96                               | Group24          |
 | `DiagnosticResponseOnEventActionEnum`                   | R23-11               | [ ] Deferred| 96ca415327                               | Group24          |
 | `DiagnosticResponseOnEventClass`                        | R23-11               | [ ] Deferred| e39a10b0d8                               | Group24          |
-| `DiagnosticResponseOnEventNeeds`                        | R23-11               | [ ] Pending | N/A                                      | Group37          |
-| `DiagnosticResponseOnEventTrigger`                      | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `DiagnosticResponseOnEventNeeds`                        | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
+| `DiagnosticResponseOnEventTrigger`                      | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
 | `DiagnosticResponseToEcuResetEnum`                      | R23-11               | [ ] Deferred| 4c37389432                               | Group24          |
 | `DiagnosticRoutine`                                     | R23-11               | [ ] Deferred| 5f356c335d                               | Group24          |
 | `DiagnosticRoutineControl`                              | R23-11               | [ ] Deferred| b7485f7941                               | Group24          |
@@ -776,8 +776,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticWriteMemoryByAddressClass`                   | R23-11               | [ ] Deferred| 223a5cbba7                               | Group24          |
 | `DiagnosticWwhObdDtcClassEnum`                          | R23-11               | [ ] Deferred| 5663344175                               | Group25          |
 | `DiagnosticsCommunicationSecurityNeeds`                 | R23-11               | [x] Done    | d24a66632e                               | Group4           |
-| `DiscoveryTechnology`                                   | R23-11               | [ ] Pending | N/A                                      | Group37          |
-| `DiscoveryTechnologyEnum`                               | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `DiscoveryTechnology`                                   | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
+| `DiscoveryTechnologyEnum`                               | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
 | `DisplayPresentationEnum`                               | R23-11               | [ ] Deferred| c6c6c85d80                               | Group28          |
 | `DltApplication`                                        | R23-11               | [x] Done    | c42f8ae9a2                               | Group5           |
 | `DltArgument`                                           | R23-11               | [x] Done    | 64d125ffae                               | Group5           |
@@ -892,7 +892,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EcucValueCollection`                                   | R23-11               | [x] Done    | b65b2313a2                               | Group19          |
 | `EcucValueConfigurationClass`                           | R23-11               | [x] Done    | 67856a32f2                               | Group26          |
 | `EmphasisText`                                          | R23-11               | [x] Done    | 9690fd4ba9                               | Group21          |
-| `EmptySignalMapping`                                    | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `EmptySignalMapping`                                    | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
 | `EndToEndDescription`                                   | R23-11               | [x] Done    | d3db89bb98                               | Group10          |
 | `EndToEndProfileBehaviorEnum`                           | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `EndToEndProtection`                                    | R23-11               | [ ] Deferred| N/A                                      | Group28          |
@@ -920,7 +920,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EthernetCommunicationController`                       | R23-11               | [ ] Deferred| 01e4db429e                               | Group30          |
 | `EthernetConnectionNegotiationEnum`                     | R23-11               | [ ] Deferred| bc3d3386a2                               | Group30          |
 | `EthernetCouplingPortSchedulerEnum`                     | R23-11               | [ ] Deferred| 909eb0ddcc                               | Group30          |
-| `EthernetFrame`                                         | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `EthernetFrame`                                         | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
 | `EthernetFrameTriggering`                               | R23-11               | [ ] Deferred| N/A                                      | Group33          |
 | `EthernetMacLayerTypeEnum`                              | R23-11               | [ ] Deferred| d526c8ebcf                               | Group30          |
 | `EthernetPhysicalChannel`                               | R23-11               | [x] Done    | 206cf29517                               | Group5           |
@@ -1147,7 +1147,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ImplementationDataType`                                | R23-11               | [ ] Deferred| N/A                                      | Group28          |
 | `ImplementationDataTypeElement`                         | R23-11               | [x] Done    | 8e9b2db86b                               | Group10          |
 | `ImplementationDataTypeElementInPortInterfaceRef`       | R23-11               | [ ] Deferred| N/A                                      | Group34          |
-| `ImplementationDataTypeElementInSystemRef`              | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `ImplementationDataTypeElementInSystemRef`              | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
 | `ImplementationDataTypeSubElementRef`                   | R23-11               | [ ] Deferred| 048dfdbb1f                               | Group27          |
 | `ImplementationElementInParameterInstanceRef`           | R23-11               | [x] Done    | 4e4c0b8ca6                               | Group23          |
 | `ImplementationProps`                                   | R23-11               | [x] Done    | 3166f6e5d0                               | Group10          |
@@ -1248,7 +1248,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `LinFrame`                                              | R23-11               | [ ] Deferred| d72398ba5a                               | Group31          |
 | `LinFrameTriggering`                                    | R23-11               | [ ] Deferred| 63e2caeb11                               | Group31          |
 | `LinMaster`                                             | R23-11               | [ ] Deferred| 35db48e9b0                               | Group29          |
-| `LinNmCluster`                                          | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `LinNmCluster`                                          | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
 | `LinOrderedConfigurableFrame`                           | R23-11               | [ ] Deferred| 15a63a22ae                               | Group29          |
 | `LinPhysicalChannel`                                    | R23-11               | [ ] Deferred| a60d5418a2                               | Group29          |
 | `LinScheduleTable`                                      | R23-11               | [x] Done    | 0215ceb16a                               | Group17          |
@@ -1265,7 +1265,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ListEnum`                                              | R23-11               | [x] Done    | 0623068af8                               | Group9           |
 | `LogAndTraceMessageCollectionSet`                       | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `LogTraceDefaultLogLevelEnum`                           | R23-11               | [x] Done    | f1eb819e47                               | Group5           |
-| `LogicAddress`                                          | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `LogicAddress`                                          | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
 | `MacAddressString`                                      | R23-11               | [x] Done    | 8b633b6dd3                               | Group20          |
 | `MacMulticastConfiguration`                             | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `MacMulticastGroup`                                     | R23-11               | [x] Done    | 9ee3f1b66a                               | Group16          |
@@ -1521,9 +1521,9 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ReferrableSubtypesEnum`                                | R23-11               | [x] Done    | a097cb3d4f                               | Group21          |
 | `RegularExpression`                                     | R23-11               | [x] Done    | 50da7d5e2a                               | Group21          |
 | `RelativeTolerance`                                     | R23-11               | [ ] Deferred| 358656e2a4                               | Group31          |
-| `RemotingTechnology`                                    | R23-11               | [ ] Pending | N/A                                      | Group37          |
-| `RemotingTechnologyEnum`                                | R23-11               | [ ] Pending | N/A                                      | Group37          |
-| `ReportBehaviorEnum`                                    | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `RemotingTechnology`                                    | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
+| `RemotingTechnologyEnum`                                | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
+| `ReportBehaviorEnum`                                    | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
 | `RequestResponseDelay`                                  | R23-11               | [x] Done    | 1c556f35b4                               | Group16          |
 | `ResolutionPolicyEnum`                                  | R23-11               | [x] Done    | f0a7460898                               | Group3           |
 | `ResourceConsumption`                                   | R23-11               | [x] Done    | 0404020952                               | Group1           |
@@ -1581,7 +1581,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SOMEIPTransformationDescription`                       | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `SOMEIPTransformationISignalProps`                      | R23-11               | [ ] Implemented| 55ff2098b4                               | Group6           |
 | `SOMEIPTransformationProps`                             | R23-11               | [ ] Deferred| N/A                                      | Group34          |
-| `SOMEIPTransformerSessionHandlingEnum`                  | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `SOMEIPTransformerSessionHandlingEnum`                  | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
 | `SaveConfigurationEntry`                                | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `ScaleConstrValidityEnum`                               | R4.3.1               | [x] Done    | 1bc8904eee                               | Group9           |
 | `ScheduleTableEntry`                                    | R23-11               | [ ] Deferred| e36b881da1                               | Group31          |
@@ -1641,8 +1641,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SenderReceiverToSignalMapping`                         | R23-11               | [x] Done    | 44442b8b6a                               | Group17          |
 | `SensorActuatorSwComponentType`                         | R23-11               | [ ] Deferred| 5395714191                               | Group29          |
 | `SeparateSignalPath`                                    | R23-11               | [ ] Deferred| N/A                                      | Group31          |
-| `SequenceCounterMapping`                                | R23-11               | [ ] Pending | N/A                                      | Group37          |
-| `SerializationTechnology`                               | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `SequenceCounterMapping`                                | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
+| `SerializationTechnology`                               | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
 | `ServerArgumentImplPolicyEnum`                          | R23-11               | [ ] Deferred| f045532a3c                               | Group27          |
 | `ServerCallPoint`                                       | R23-11               | [x] Done    | 774620a3b1                               | Group2           |
 | `ServerComSpec`                                         | R23-11               | [ ] Deferred| c0dcb9aff0                               | Group27          |
@@ -1666,8 +1666,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ShowSeeEnum`                                           | R23-11               | [x] Done    | 5d48c2a6f3                               | Group3           |
 | `SignalBasedMethodToISignalTriggeringMapping`           | R23-11               | [ ] Pending | N/A                                      | Group37          |
 | `SignalFanEnum`                                         | R23-11               | [ ] Deferred| 332ce34385                               | Group27          |
-| `SignalIPduCounter`                                     | R23-11               | [ ] Pending | N/A                                      | Group37          |
-| `SignalIPduReplication`                                 | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `SignalIPduCounter`                                     | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
+| `SignalIPduReplication`                                 | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
 | `SignalServiceTranslationControlEnum`                   | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `SignalServiceTranslationElementProps`                  | R23-11               | [x] Done    | 8b6384cb3f                               | Group14          |
 | `SignalServiceTranslationEventProps`                    | R23-11               | [ ] Deferred| N/A                                      | Group34          |
@@ -1778,8 +1778,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SwcTiming`                                             | R23-11               | [ ] Deferred| N/A                                      | Group35          |
 | `SwcToApplicationPartitionMapping`                      | R23-11               | [ ] Deferred| 8323feb0a2                               | Group30          |
 | `SwcToEcuMapping`                                       | R23-11               | [ ] Implemented| fc5c1e2c39                               | Group18          |
-| `SwcToEcuMappingConstraint`                             | R23-11               | [ ] Pending | N/A                                      | Group37          |
-| `SwcToEcuMappingConstraintType`                         | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `SwcToEcuMappingConstraint`                             | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
+| `SwcToEcuMappingConstraintType`                         | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
 | `SwcToImplMapping`                                      | R23-11               | [x] Done    | 7fbdba572b                               | Group18          |
 | `SwcToSwcOperationArguments`                            | R23-11               | [ ] Deferred| N/A                                      | Group31          |
 | `SwcToSwcOperationArgumentsDirectionEnum`               | R23-11               | [ ] Deferred| N/A                                      | Group31          |

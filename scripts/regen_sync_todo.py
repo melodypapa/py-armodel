@@ -53,6 +53,7 @@ XSD_NAME = "AUTOSAR_00052.xsd"
 UNKNOWN_STANDARD = "—"
 RELEASE_ORDER = ("R23-11", "R4.3.1", "R4.2.1", "R4.1.3", "R3.2.3")
 RELEASE_RE = re.compile(r"\b(R23-11|R4\.3\.1|R4\.2\.1|R4\.1\.3|R3\.2\.3)\b")
+DOCUMENTED_IN_RE = re.compile(r"documented in (R[\d.-]+)")
 ALL_CLASSES_RE = re.compile(r"^\| `([A-Za-z0-9_]+)` \|[^|]*\|[^|]*\|[^|]*\|\s*(R[^|]+?)\s*\|")
 XSD_CLASS_RE = re.compile(r"^\| `([A-Za-z0-9_]+)` \|")
 
@@ -211,13 +212,18 @@ def standard_for(name, src_name, header_line, block, standard_index):
     """Resolve the AUTOSAR release / XSD reference for one row.
 
     Synced classes take the src stamp (authoritative). Unsynced classes take the standard
-    they shall be referred to: XSD-only membership/marker first, then the release in the
-    row header, then all_classes.md, then `—`.
+    they shall be referred to: the older corpus whose table documents a legacy class first,
+    then XSD-only membership/marker, then the release in the row header, then all_classes.md,
+    then `—`. A legacy row's `R23-11 XSD ... atp.Status="removed"` mention is not the release
+    to sync against when the same row names the corpus carrying its table.
     """
     stamp_values, releases, xsd_classes = standard_index
     stamped = stamp_values.get(src_name)
     if stamped:
         return xsd_release(stamped) or stamped
+    documented = DOCUMENTED_IN_RE.findall(header_line)
+    if documented:
+        return newest_release(documented)
     if "XSD-only" in header_line:
         return xsd_release(XSD_NAME) or XSD_NAME
     found = set(RELEASE_RE.findall(header_line))

@@ -310,6 +310,38 @@ def test_standard_for_xsd_marker_precedes_r23_mention():
     assert MODULE.standard_for("Foo", "Foo", header, "", index) == "R23-11"
 
 
+def test_standard_for_legacy_documented_release_beats_r23_xsd_mention():
+    """A legacy row's R23-11 XSD (atp.Status="removed") is not the plan release when an older corpus documents the table."""
+    header = (
+        "- [ ] `ClientServerPrimitiveTypeMapping` — ARObject — legacy: R23-11 XSD "
+        '`CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING` declares it with `atp.Status="removed"`; '
+        "no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.26)"
+    )
+    assert MODULE.standard_for("ClientServerPrimitiveTypeMapping", "ClientServerPrimitiveTypeMapping", header, "", ({}, {}, set())) == "R4.1.3"
+
+
+def test_standard_for_legacy_documented_r43_release():
+    header = (
+        "- [ ] `DiagnosticDataCaptureEnum` — ARObject — legacy: R23-11 XSD "
+        '`DIAGNOSTIC-DATA-CAPTURE-ENUM` declares it with `atp.Status="removed"`; '
+        "no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_DiagnosticExtractTemplate.pdf` (Table 4.21, p.65)"
+    )
+    assert MODULE.standard_for("DiagnosticDataCaptureEnum", "DiagnosticDataCaptureEnum", header, "", ({}, {}, set())) == "R4.3.1"
+
+
+def test_standard_for_legacy_xsd_only_stays_r23():
+    """Legacy rows with no documenting corpus keep R23-11, the release of the declaring XSD."""
+    header = "- [ ] `ComFindServiceGrant` — ARElement — legacy: R23-11 XSD " '`COM-FIND-SERVICE-GRANT` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)'
+    assert MODULE.standard_for("ComFindServiceGrant", "ComFindServiceGrant", header, "", ({}, {}, set())) == "R23-11"
+
+
+def test_standard_for_stamp_beats_documented_in():
+    """A Done row's src stamp stays authoritative even when its header names a documenting corpus."""
+    index = ({"Foo": "R4.1.3"}, {}, set())
+    header = "- [x] `Foo` — legacy: R23-11 XSD ... no R23-11 table, documented in R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf"
+    assert MODULE.standard_for("Foo", "Foo", header, "", index) == "R4.1.3"
+
+
 def test_standard_for_header_release():
     index = ({}, {}, set())
     header = "- [ ] `Foo` — R23-11 markdown · Table 6.1"
