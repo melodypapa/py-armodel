@@ -1274,6 +1274,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     ClientServerArrayElementMapping,
     ClientServerArrayTypeMapping,
     ClientServerCompositeTypeMapping,
+    ClientServerPrimitiveTypeMapping,
     ClientServerRecordElementMapping,
     ClientServerRecordTypeMapping,
     ClientServerToSignalMapping,
@@ -19152,6 +19153,14 @@ class ARXMLParser(AbstractARXMLParser):
     def readClientIdMapping(self, element: ET.Element) -> ClientIdMapping:
         mapping = ClientIdMapping()
         self.readARObject(element, mapping)
+        mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
+        return mapping
+
+    def readClientServerPrimitiveTypeMapping(self, element: ET.Element, mapping: Optional[ClientServerPrimitiveTypeMapping] = None) -> ClientServerPrimitiveTypeMapping:
+        if mapping is None:
+            mapping = ClientServerPrimitiveTypeMapping()
+        self.readARObject(element, mapping)
+        mapping.setArgument(self.getChildElementOptionalRefType(element, "ARGUMENT-REF"))
         mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
         return mapping
 
