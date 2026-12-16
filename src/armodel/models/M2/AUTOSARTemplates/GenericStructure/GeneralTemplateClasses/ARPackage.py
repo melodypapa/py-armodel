@@ -433,6 +433,7 @@ __all__ = [
     "Unit",
     "UserDefinedIPdu",
     "UserDefinedPdu",
+    "XcpPdu",
     "ARElement",
     "ARPackage",
     "PackageableElement",
@@ -2685,6 +2686,13 @@ class ARPackage(AtpBlueprintable, CollectableElement, VariationPointCapable):
             element = NPdu(self, short_name)
             self.addReferrableElement(element)
         return cast(NPdu, self.getReferrableElement(short_name, NPdu))
+
+    def createXcpPdu(self, short_name: str) -> XcpPdu:
+
+        if not self.IsReferrableElementExists(short_name, XcpPdu):
+            element = XcpPdu(self, short_name)
+            self.addReferrableElement(element)
+        return cast(XcpPdu, self.getReferrableElement(short_name, XcpPdu))
 
     def createDcmIPdu(self, short_name: str) -> DcmIPdu:
 
@@ -5543,6 +5551,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
     SystemSignalGroup,
     UserDefinedIPdu,
     UserDefinedPdu,
+    XcpPdu,
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreTopology import (  # noqa: E402
     CanCluster,

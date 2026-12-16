@@ -1619,6 +1619,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
     TriggerMode,
     UserDefinedIPdu,
     UserDefinedPdu,
+    XcpPdu,
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopology import (  # noqa: F401
     AbstractCanPhysicalChannel,
@@ -14637,6 +14638,10 @@ class ARXMLParser(AbstractARXMLParser):
         self.logger.debug("Read NPdu <%s>" % pdu.getShortName())
         self.readIPdu(element, pdu)
 
+    def readXcpPdu(self, element: ET.Element, pdu: XcpPdu):
+        self.logger.debug("Read XcpPdu <%s>" % pdu.getShortName())
+        self.readIPdu(element, pdu)
+
     def readDcmIPdu(self, element: ET.Element, i_pdu: DcmIPdu):
         self.logger.debug("Read DcmIPdu <%s>" % i_pdu.getShortName())
         self.readIPdu(element, i_pdu)
@@ -20785,6 +20790,8 @@ class ARXMLParser(AbstractARXMLParser):
                 self.readNmPdu(child_element, pdu)
             elif tag_name == "N-PDU":
                 self.readNPdu(child_element, parent.createNPdu(self.getShortName(child_element)))
+            elif tag_name == "XCP-PDU":
+                self.readXcpPdu(child_element, parent.createXcpPdu(self.getShortName(child_element)))
             elif tag_name == "DCM-I-PDU":
                 i_pdu = parent.createDcmIPdu(self.getShortName(child_element))
                 self.readDcmIPdu(child_element, i_pdu)

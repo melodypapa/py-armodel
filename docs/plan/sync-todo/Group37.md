@@ -758,14 +758,15 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `XcpPdu` — ARElement — legacy: R23-11 XSD `XCP-PDU` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.25)
-  - module: M2/AUTOSARTemplates/SystemTemplate/Fibex.py (new file)
+  - module: M2/AUTOSARTemplates/SystemTemplate/Fibex/FibexCore/CoreCommunication/__init__.py (resolved from the spec Package row; non-leaf package, siblings NPdu/DcmIPdu/J1939DcmIPdu live here — Rule 0007, not the generated `Fibex.py` hint)
   - spec package: `AUTOSAR Templates::SystemTemplate::Fibex::FibexCore::CoreCommunication::XcpPdu`
-  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.25 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.25 (no R23-11 table) + the R23-11 XSD documentation
+  - Step 1 note: Table 6.25, p.188 (`pdf_page.py`); Class, Package `M2::AUTOSARTemplates::SystemTemplate::Fibex::FibexCore::CoreCommunication`. Base derivation set `ARObject,CollectableElement,FibexElement,IPdu,Identifiable,Multilanguage Referrable,PackageableElement,Pdu,Referrable` — most-derived = `IPdu` (already stamped R23-11) ⇒ `class XcpPdu(IPdu)` (Rule 0007 + standing decision #4). Class Note (verbatim, Tags tail kept): "This element is deprecated and will be removed in future. The GeneralPurposeIPdu with the category \"Xcp\" shall be used instead. Old description: AUTOSAR XCP Pdu. Tags: atp.Status=obsolete; atp.StatusComment=The GeneralPurposeIPdu with the category \"Xcp\" shall be used instead.; atp.StatusRevisionBegin=4.1.2; atp.recommendedPackage=Pdus". Attribute rows: none (only the `-` header row) — XcpPdu adds no own members. R23-11 XSD group `XCP-PDU` (L130950) is an empty `<xsd:sequence/>`; complexType (L130962) stacks AR-OBJECT..PDU → I-PDU → XCP-PDU; both carry `atp.Status="removed"`; the R4.1.3 XSD tags it `obsolete`, R4.2.1+ `removed` (tag also carries `atp.StatusRevisionBegin=4.1.2`). XCP-PDU is a package-level element (AR-PACKAGE choice, L5519) ⇒ no parent combine member; reader/writer follow the NPdu template (empty `N-PDU` group) with tag `XCP-PDU`.
+  - [x] Step 2 — Write model class unit test (Red) — test_XcpPdu.py (8 tests), ImportError before implementation
+  - [x] Step 3 — Implement model class (Green) — `class XcpPdu(IPdu)` in CoreCommunication/__init__.py, no own members, 8 passed
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class Note verbatim incl. Tags tail (`VERBATIM MATCH: True` programmatic diff); `__init__` no docstring
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — parser test_xcp_pdu.py + writer test_xcp_pdu.py (11 failed / 1 passed before wiring)
+  - [x] Step 6 — Update parser & writer (Green) — readXcpPdu/writeXcpPdu → readIPdu/writeIPdu once; ARPackage.createXcpPdu; AR-PACKAGE dispatch both ways; XSD-validated document save/load
+  - [x] Step 7 — Update checklist comment — 6-column block, Spec line R4.1.3 Table 6.25 p.188; audit PASS (BLOCK/ROWS clean)
+  - [x] Step 8 — Deviations — accepted legacy class row (obsolete R4.1.3 → removed R4.2.1+, R23-11 XSD still declares XCP-PDU); module hint corrected to spec-Package location
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-16 (audit PASS × XcpPdu — BLOCK/ROWS/LOCATION/BASE/SPEC-BASE/XSD-BASE/SPECLINE/CITATION clean; INFO hand-offs answered: WRITE-ORDER/XSD-MEMBERS empty XSD group so no own elements, NAME no readable Attribute rows, VERSION group present but empty in R4.1.3 and R23-11 so no override; model test 8 passed + parser/writer folders 11200 passed + Rule 0022 gate 3 passed + coverage snippet PASS; npm run lint incl. ty clean; black-check clean; integration round-trip 50 passed); 9b user-confirmed 2026-12-16 (approve & finish): stamp `# Spec verified: R4.1.3` written
