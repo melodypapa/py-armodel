@@ -10,13 +10,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 922 | 46.7% |
+| [x] Done | 924 | 46.8% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 932 | 47.2% |
+| [ ] Deferred | 931 | 47.1% |
 | [ ] Implemented | 58 | 2.9% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 48 | 2.4% |
+| [ ] Pending | 47 | 2.4% |
 
 | Class Name                                              | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -1761,7 +1761,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SwValueCont`                                           | [x] Done    | 6db47de6aa                               | Group3           |
 | `SwValues`                                              | [ ] Deferred| 42073daa2a                               | Group28          |
 | `SwVariableRefProxy`                                    | [ ] Deferred| 7664cf6255                               | Group28          |
-| `SwcBswMapping`                                         | [ ] Deferred| 58b2c68a57                               | Group1           |
+| `SwcBswMapping`                                         | [x] Done    | 58b2c68a57                               | Group1           |
 | `SwcBswRunnableMapping`                                 | [x] Done    | 4f1681d55f                               | Group13          |
 | `SwcBswSynchronizedModeGroupPrototype`                  | [x] Done    | d024ea8472                               | Group13          |
 | `SwcBswSynchronizedTrigger`                             | [x] Done    | c7756e2bea                               | Group13          |
@@ -1990,7 +1990,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `WhitespaceControlled`                                  | [x] Done    | a78d444afb                               | Group8           |
 | `WorstCaseHeapUsage`                                    | [x] Done    | a55d2092d0                               | Group22          |
 | `WorstCaseStackUsage`                                   | [x] Done    | 5692e873a3                               | Group20          |
-| `XcpPdu`                                                | [ ] Pending | N/A                                      | Group37          |
+| `XcpPdu`                                                | [x] Done    | e6a21251e2                               | Group37          |
 | `Xdoc`                                                  | [x] Done    | 701ec32dc1                               | Group3           |
 | `Xfile`                                                 | [x] Done    | 7038ce5574                               | Group3           |
 | `XmlSpaceEnum`                                          | [x] Done    | ec544e7988                               | Group8           |

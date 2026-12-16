@@ -8,7 +8,7 @@ Class-availability lifecycle: `Created` = the class exists in src as an empty st
 
 ## Group1
 
-Status: **73/76** completed
+Status: **74/76** completed
 
 | Class Name                              | Status       | Commit ID  |
 | --------------------------------------- | ------------ | ---------- |
@@ -78,7 +78,7 @@ Status: **73/76** completed
 | `Code`                                  | [x] Done     | 9f470606b5 |
 | `DependencyOnArtifact`                  | [x] Done     | 25211e56ca |
 | `ResourceConsumption`                   | [x] Done     | 0404020952 |
-| `SwcBswMapping`                         | [ ] Pending* | 58b2c68a57 |
+| `SwcBswMapping`                         | [x] Done     | 58b2c68a57 |
 | `BuildActionInvocator`                  | [x] Done     | 7008d5e857 |
 | `BuildActionEntity`                     | [x] Done     | d7717e736a |
 | `BuildEngineeringObject`                | [x] Done     | 96d176ed20 |
@@ -2177,7 +2177,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **11/59** completed
+Status: **12/59** completed
 
 | Class Name                                             | Status      | Commit ID  |
 | ------------------------------------------------------ | ----------- | ---------- |
@@ -2239,4 +2239,4 @@ Status: **11/59** completed
 | `SwcServiceDependencyInCompositionInstanceRef`         | [ ] Pending | N/A        |
 | `SwcToEcuMappingConstraint`                            | [ ] Pending | N/A        |
 | `SwcToEcuMappingConstraintType`                        | [ ] Pending | N/A        |
-| `XcpPdu`                                               | [ ] Pending | N/A        |
+| `XcpPdu`                                               | [x] Done    | e6a21251e2 |
