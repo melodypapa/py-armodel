@@ -750,15 +750,17 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
 
 - [ ] `SwcToEcuMappingConstraintType` — ARObject — legacy: R23-11 XSD `SWC-TO-ECU-MAPPING-CONSTRAINT-TYPE` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.8)
   - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
-  - [ ] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.8 (no R23-11 table) + the R23-11 XSD documentation
+  - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.8 (no R23-11 table) + the R23-11 XSD documentation
+  - Step 1 note: Table 5.8, p.108 (`pdf_page.py --table 5.8 --pdf autosar/R4.1.3/pdf/AUTOSAR_TPS_SystemTemplate.pdf`). Header is **Enumeration**, not Class ⇒ `AREnum` (backlog's `ARObject` hint overridden by PDF, Rule 0015). Package `M2::AUTOSARTemplates::SystemTemplate::SWmapping` ⇒ module `SystemTemplate/SWmapping.py` (Rule 0007). Note: "There are two different SwcToEcuMapping constraints: dedicated mapping and exclusive mapping." Literal rows (displayed order): `dedicated` → "Dedicated mapping means that the SW-C can only be mapped to the ECUs it is dedicated to."; `exclusive` → "Exclusive mapping means that the SW-C cannot be mapped to the ECUs it is excluded from." R23-11 XSD complexType `SWC-TO-ECU-MAPPING-CONSTRAINT-TYPE` (L143820) + simpleType `--SIMPLE` (L143832) both `atp.Status="removed"` (class tag carries `atp.StatusRevisionBegin="4.3.0"`); facets `DEDICATED` (idx 0) / `EXCLUSIVE` (idx 1) both `atp.Status="removed"` in R23-11 XSD but active in the R4.1.3 PDF table ⇒ both stay in the active tuple per Rule 0011 (same pattern as `CanTpChannelModeType`). Steps 5/6 N/A (standalone enum serialized as `SWC-TO-ECU-MAPPING-CONSTRAINT-TYPE` value on consuming `SwcToEcuMappingConstraint.swcToEcuMappingConstraintType`, XSD L118048 — consuming class not yet modeled, queued in Group37). No table in R22-11/R23-11/R26-11 corpora (only R4.1.3 markdown).
+  - [x] Step 2 — Write model class unit test (Red) — test_SwcToEcuMappingConstraintType.py (6 tests), ImportError before implementation
   - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
+  - [x] Step 3 — Implement model class (Green) — `class SwcToEcuMappingConstraintType(AREnum)` in SWmapping.py, 2 active literals (DEDICATED/EXCLUSIVE) in XSD facet order, 6 passed
   - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 5 — Write reader/writer round-trip test (Red) (N/A: standalone enum — serialized as SWC-TO-ECU-MAPPING-CONSTRAINT-TYPE attribute value on the consuming class)
+  - [x] Step 6 — Update parser & writer (Green) (N/A: standalone enum — round-tripped on the consuming class)
+  - [x] Step 7 — Update checklist comment — 1-row 6-col checklist, R4.1.3, no marker; audit PASS (BLOCK/ROWS/LOCATION/CITATION clean, no WARNs)
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it) — legacy enum row + literal-provenance row recorded in method_deviation_by_class.md
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-16 (9 focused tests incl. 0022 gate; coverage snippet PASS 1/1; audit PASS with no WARNs; npm run lint incl. ty clean; black-check clean; integration round-trip 50 passed; regen-script tests 25 passed); 9b user-confirmed 2026-12-16 (approve & finish): stamp `# Spec verified: R4.1.3` written
 
 - [x] `XcpPdu` — ARElement — legacy: R23-11 XSD `XCP-PDU` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.25) — stamped R4.1.3 2026-12-16 (user 9b confirmation; stamp commit: e6a21251e)
   - module: M2/AUTOSARTemplates/SystemTemplate/Fibex/FibexCore/CoreCommunication/__init__.py (resolved from the spec Package row; non-leaf package, siblings NPdu/DcmIPdu/J1939DcmIPdu live here — Rule 0007, not the generated `Fibex.py` hint)

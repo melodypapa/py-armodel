@@ -23,10 +23,10 @@ import argparse
 import ast
 import difflib
 import re
-from functools import lru_cache
 import subprocess
 import sys
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]

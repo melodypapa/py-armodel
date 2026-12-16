@@ -5710,3 +5710,16 @@ No deviations — all four Table 4.2 `Attribute` rows modeled 1:1 in displayed o
 | `serviceInstanceRef` | `Optional[RefType]` | `serviceInstance` | — (XSD-only) | ref | `legacy (R22-11 AUTOSAR_00051.xsd); removed in R23-11, kept because the R23-11 XSD still declares it` — `SERVICE-INSTANCE-REF` (L19365, `atp.Status="removed"`, DEST `ADAPTIVE-PLATFORM-SERVICE-INSTANCE--SUBTYPES-ENUM`); Rule 0001.5 `Ref` suffix; DEST target class not yet modeled, so plain `RefType` |
 
 **Note:** Synced 2026-12-16 from the XSD only — no `Class` table in `autosar/*/markdown` or the external `../autosar_standard` corpus. Most-derived modeled base `ARElement` (the XSD's `GRANT` group is an empty marker, unmodeled per Rule 0015; audit `XSD-BASE` INFO hand-off). Module resolved by Rule 0007 to the non-leaf `AdaptivePlatform/PlatformModuleDeployment/__init__.py` — the queue's `PlatformModuleDeployment.py (new file)` hint is wrong; audit `LOCATION` INFO hand-off answered by the XSD comment (L19342) and the queue `spec package:` line. Package-level element (AR-PACKAGE choice L4993) ⇒ `ARPackage.createComFindServiceGrant`, parser `COM-FIND-SERVICE-GRANT` dispatch and writer `isinstance(ComFindServiceGrant)` dispatch added. `# XSD verified: AUTOSAR_00052.xsd` marker withheld pending explicit 9b confirmation.
+
+
+## `SwcToEcuMappingConstraintType`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.1.3)  | **page:** 108 (Table 5.8)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::SWmapping`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/SWmapping.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `SwcToEcuMappingConstraintType` (class) | `AREnum` | `SwcToEcuMappingConstraintType` | Enumeration | class | `legacy (R4.1.3 Table 5.8, p.108); removed in R23-11 (atp.StatusRevisionBegin=4.3.0), kept because the R23-11/R26-11 XSD still declares the complexType and both facets` — no R23-11 table, but R4.1.3 documents the enum, so a schema-valid document carrying `SWC-TO-ECU-MAPPING-CONSTRAINT-TYPE` must round-trip |
+| `ENUM_DEDICATED` / `ENUM_EXCLUSIVE` | str facets | `dedicated` / `exclusive` | — | literal | Active R4.1.3 PDF literals; `atp.Status="removed"` in R23-11/R26-11 XSD (since 4.3.0) — kept in the active tuple per Rule 0011 (same pattern as `CanTpChannelModeType`) |
+
+**Note:** Synced 2026-12-16 from R4.1.3 Table 5.8 (p.108), the only corpus carrying the table (R22-11/R23-11/R26-11 checked). Enumeration header ⇒ `AREnum` with 2 literals in displayed/XSD facet order (DEDICATED idx 0, EXCLUSIVE idx 1); class Note verbatim. Steps 5/6 N/A — standalone enum serialized as the `SWC-TO-ECU-MAPPING-CONSTRAINT-TYPE` value on the consuming `SwcToEcuMappingConstraint.swcToEcuMappingConstraintType` (XSD L118048; consuming class still queued in Group37). Marker withheld pending explicit 9b confirmation.

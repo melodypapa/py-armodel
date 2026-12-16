@@ -43,6 +43,35 @@ class MappingScopeEnum(AREnum):
         )
 
 
+class SwcToEcuMappingConstraintType(AREnum):
+    """
+    There are two different SwcToEcuMapping constraints: dedicated mapping and exclusive mapping.
+    """
+
+    # SwcToEcuMappingConstraintType method parity checklist:
+    # Spec: R4.1.3/AUTOSAR_TPS_SystemTemplate.pdf, Table 5.8, p.108 (R4.1.3)
+    # Spec verified: R4.1.3
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # (no methods) — enum value form serialized on SwcToEcuMappingConstraint.swcToEcuMappingConstraintType
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+
+    # Dedicated mapping means that the SW-C can only be mapped to the ECUs it is dedicated to. Tags: atp.EnumerationLiteralIndex=0
+    # Active PDF literal (R4.1.3 Table 5.8); atp.Status=removed in R23-11/R26-11 XSD (since 4.3.0)
+    ENUM_DEDICATED = "DEDICATED"
+
+    # Exclusive mapping means that the SW-C cannot be mapped to the ECUs it is excluded from. Tags: atp.EnumerationLiteralIndex=1
+    # Active PDF literal (R4.1.3 Table 5.8); atp.Status=removed in R23-11/R26-11 XSD (since 4.3.0)
+    ENUM_EXCLUSIVE = "EXCLUSIVE"
+
+    def __init__(self):
+        super().__init__(
+            [
+                SwcToEcuMappingConstraintType.ENUM_DEDICATED,
+                SwcToEcuMappingConstraintType.ENUM_EXCLUSIVE,
+            ]
+        )
+
+
 class SwcToImplMapping(Identifiable, VariationPointCapable):
     """
     Map instances of an AtomicSwComponentType to a specific Implementation.
