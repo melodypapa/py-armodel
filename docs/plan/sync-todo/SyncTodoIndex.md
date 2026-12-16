@@ -2178,7 +2178,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **16/59** completed
+Status: **17/59** completed
 
 | Class Name                                             | Standard / XSD | Status       | Commit ID  |
 | ------------------------------------------------------ | -------------- | ------------ | ---------- |
@@ -2239,5 +2239,5 @@ Status: **16/59** completed
 | `SOMEIPTransformerSessionHandlingEnum`                 | R4.3.1         | [ ] Pending  | N/A        |
 | `SwcServiceDependencyInCompositionInstanceRef`         | R4.2.1         | [ ] Pending  | N/A        |
 | `SwcToEcuMappingConstraint`                            | R4.1.3         | [ ] Pending  | N/A        |
-| `SwcToEcuMappingConstraintType`                        | R4.1.3         | [ ] Pending  | N/A        |
+| `SwcToEcuMappingConstraintType`                        | R4.1.3         | [x] Done     | 0a88bb0253 |
 | `XcpPdu`                                               | R4.1.3         | [x] Done     | e6a21251e2 |

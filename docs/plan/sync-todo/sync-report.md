@@ -12,13 +12,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 886 | 44.8% |
+| [x] Done | 887 | 44.9% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 930 | 47.1% |
 | [ ] Implemented | 102 | 5.2% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 42 | 2.1% |
+| [ ] Pending | 41 | 2.1% |
 
 | Class Name                                              | Standard / XSD       | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -1779,7 +1779,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SwcToApplicationPartitionMapping`                      | R23-11               | [ ] Deferred| 8323feb0a2                               | Group30          |
 | `SwcToEcuMapping`                                       | R23-11               | [ ] Implemented| fc5c1e2c39                               | Group18          |
 | `SwcToEcuMappingConstraint`                             | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
-| `SwcToEcuMappingConstraintType`                         | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
+| `SwcToEcuMappingConstraintType`                         | R4.1.3               | [x] Done    | 0a88bb0253                               | Group37          |
 | `SwcToImplMapping`                                      | R23-11               | [x] Done    | 7fbdba572b                               | Group18          |
 | `SwcToSwcOperationArguments`                            | R23-11               | [ ] Deferred| N/A                                      | Group31          |
 | `SwcToSwcOperationArgumentsDirectionEnum`               | R23-11               | [ ] Deferred| N/A                                      | Group31          |
