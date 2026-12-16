@@ -329,10 +329,12 @@ def test_standard_for_legacy_documented_r43_release():
     assert MODULE.standard_for("DiagnosticDataCaptureEnum", "DiagnosticDataCaptureEnum", header, "", ({}, {}, set())) == "R4.3.1"
 
 
-def test_standard_for_legacy_xsd_only_stays_r23():
-    """Legacy rows with no documenting corpus keep R23-11, the release of the declaring XSD."""
+def test_standard_for_legacy_xsd_only_uses_last_live_release():
+    """XSD-only legacy rows resolve to the last release where the XSD class was still live."""
     header = "- [ ] `ComFindServiceGrant` — ARElement — legacy: R23-11 XSD " '`COM-FIND-SERVICE-GRANT` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)'
-    assert MODULE.standard_for("ComFindServiceGrant", "ComFindServiceGrant", header, "", ({}, {}, set())) == "R23-11"
+    assert MODULE.standard_for("ComFindServiceGrant", "ComFindServiceGrant", header, "", ({}, {}, set())) == "R22-11"
+    assert MODULE.last_live_release("ComFindServiceGrant") == "R22-11"
+    assert MODULE.last_live_release("NoSuchClass") is None
 
 
 def test_standard_for_stamp_beats_documented_in():

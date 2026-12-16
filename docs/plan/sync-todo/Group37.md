@@ -201,7 +201,7 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [x] Step 6 — Update parser & writer (Green) — read/writeComFindServiceGrant (readIdentifiable/writeIdentifiable once, DESIGN-REF → SERVICE-INSTANCE-REF), ARPackage.createComFindServiceGrant + AR-PACKAGE dispatch both ways, 6 tests passed
   - [x] Step 7 — Update checklist comment — 5 rows, XSD-only `# Spec:` line (AUTOSAR_00052.xsd L19381), no marker; audit PASS after fixing XSD-REMOVED to accept Rule 0001.5 Ref suffixes (2 WARNs answered in tracker)
   - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it) — XSD-only class row + two removed-ref rows recorded in method_deviation_by_class.md
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-16 (66 focused tests incl. 0022 gate, audit-script tests; coverage snippet PASS 5/5; audit PASS with 2 XSD-REMOVED WARNs answered in tracker; npm run lint incl. ty clean; black-check clean; integration round-trip 50 passed); 9b user-confirmed 2026-12-16 (approve & finish): stamp `# XSD verified: AUTOSAR_00052.xsd` written
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-16 (66 focused tests incl. 0022 gate, audit-script tests; coverage snippet PASS 5/5; audit PASS with 2 XSD-REMOVED WARNs answered in tracker; npm run lint incl. ty clean; black-check clean; integration round-trip 50 passed); 9b approved 2026-12-16 but marker withheld per user instruction (no `# XSD verified:` stamp); row left [ ]
 
 - [ ] `ComFindServiceGrantDesign` — ARElement — legacy: R23-11 XSD `COM-FIND-SERVICE-GRANT-DESIGN` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/ApplicationDesign.py (new file)

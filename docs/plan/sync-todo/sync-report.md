@@ -15,8 +15,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | [x] Done | 886 | 44.8% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 929 | 47.0% |
-| [ ] Implemented | 103 | 5.2% |
+| [ ] Deferred | 930 | 47.1% |
+| [ ] Implemented | 102 | 5.2% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 42 | 2.1% |
 
@@ -306,8 +306,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `CollectableElement`                                    | R23-11               | [x] Done    | 3b31b7c402                               | Group1           |
 | `Collection`                                            | R23-11               | [x] Done    | 75f4005552                               | Group1           |
 | `Colspec`                                               | R23-11               | [x] Done    | 2bd0d07503                               | Group3           |
-| `ComFindServiceGrant`                                   | R23-11               | [ ] Implemented| e64f43713a                               | Group37          |
-| `ComFindServiceGrantDesign`                             | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `ComFindServiceGrant`                                   | R22-11               | [ ] Deferred| e64f43713a                               | Group37          |
+| `ComFindServiceGrantDesign`                             | R22-11               | [ ] Pending | N/A                                      | Group37          |
 | `ComManagementMapping`                                  | R23-11               | [x] Done    | 19c327cca6                               | Group5           |
 | `ComMgrUserNeeds`                                       | R23-11               | [x] Done    | 97bc6fa076                               | Group23          |
 | `CommConnectorPort`                                     | R23-11               | [ ] Deferred| ca22bc0a86                               | Group31          |
@@ -576,7 +576,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticDynamicallyDefineDataIdentifierClass`        | R23-11               | [ ] Deferred| 32e309baac                               | Group24          |
 | `DiagnosticDynamicallyDefineDataIdentifierSubfunctionEnum` | R23-11               | [ ] Deferred| aa69f0bd9f                               | Group24          |
 | `DiagnosticEcuInstanceProps`                            | R23-11               | [ ] Deferred| 84408cb8c9                               | Group25          |
-| `DiagnosticEcuProps`                                    | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `DiagnosticEcuProps`                                    | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
 | `DiagnosticEcuReset`                                    | R23-11               | [ ] Deferred| 4a568086da                               | Group24          |
 | `DiagnosticEcuResetClass`                               | R23-11               | [ ] Deferred| 092a0c7cf2                               | Group24          |
 | `DiagnosticEnableCondition`                             | R23-11               | [ ] Deferred| 3acb287717                               | Group25          |
@@ -1322,7 +1322,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ModeDeclaration`                                       | R23-11               | [x] Done    | e3d79f89ca                               | Group22          |
 | `ModeDeclarationGroup`                                  | R23-11               | [x] Done    | e3d79f89ca                               | Group22          |
 | `ModeDeclarationGroupPrototype`                         | R23-11               | [x] Done    | 51f2e1155f                               | Group1           |
-| `ModeDeclarationGroupPrototypeInExecutableInstanceRef`  | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `ModeDeclarationGroupPrototypeInExecutableInstanceRef`  | R22-11               | [ ] Pending | N/A                                      | Group37          |
 | `ModeDeclarationGroupPrototypeMapping`                  | R23-11               | [x] Done    | 96e9f073a2                               | Group11          |
 | `ModeDeclarationMapping`                                | R23-11               | [ ] Deferred| 9df12a627d                               | Group27          |
 | `ModeDeclarationMappingSet`                             | R23-11               | [x] Done    | eeec29b637                               | Group1           |
@@ -1688,7 +1688,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SocketConnectionBundle`                                | R4.3.1               | [x] Done    | 01f37f105c                               | Group16          |
 | `SocketConnectionIpduIdentifier`                        | R4.3.1               | [ ] Implemented| c02cad3bb9                               | Group16          |
 | `SocketConnectionIpduIdentifierSet`                     | R23-11               | [ ] Deferred| N/A                                      | Group32          |
-| `SoftwareClusterDoipDiagnosticAddress`                  | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `SoftwareClusterDoipDiagnosticAddress`                  | R22-11               | [ ] Pending | N/A                                      | Group37          |
 | `SoftwareContext`                                       | R23-11               | [x] Done    | 45cf952f36                               | Group20          |
 | `SomeipProtocolRule`                                    | R23-11               | [ ] Implemented| ebb82db445                               | Group20          |
 | `SomeipSdClientEventGroupTimingConfig`                  | R23-11               | [ ] Deferred| N/A                                      | Group32          |
@@ -1773,7 +1773,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SwcModeManagerErrorEvent`                              | R23-11               | [ ] Deferred| 545278ad92                               | Group29          |
 | `SwcModeSwitchEvent`                                    | R23-11               | [ ] Deferred| 8ea809a12f                               | Group28          |
 | `SwcServiceDependency`                                  | R23-11               | [ ] Deferred| 38630f7a82                               | Group29          |
-| `SwcServiceDependencyInCompositionInstanceRef`          | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `SwcServiceDependencyInCompositionInstanceRef`          | R4.2.1               | [ ] Pending | N/A                                      | Group37          |
 | `SwcSupportedFeature`                                   | R23-11               | [x] Done    | 7c67628122                               | Group2           |
 | `SwcTiming`                                             | R23-11               | [ ] Deferred| N/A                                      | Group35          |
 | `SwcToApplicationPartitionMapping`                      | R23-11               | [ ] Deferred| 8323feb0a2                               | Group30          |
