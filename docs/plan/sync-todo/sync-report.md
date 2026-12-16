@@ -12,13 +12,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 881 | 44.6% |
+| [x] Done | 885 | 44.8% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 931 | 47.1% |
+| [ ] Deferred | 930 | 47.1% |
 | [ ] Implemented | 102 | 5.2% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 46 | 2.3% |
+| [ ] Pending | 43 | 2.2% |
 
 | Class Name                                              | Standard / XSD       | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -219,7 +219,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BufferProperties`                                      | R23-11               | [ ] Deferred| N/A                                      | Group28          |
 | `BuildAction`                                           | R23-11               | [x] Done    | 6c9ef66b40                               | Group1           |
 | `BuildActionEntity`                                     | R23-11               | [x] Done    | d7717e736a                               | Group1           |
-| `BuildActionEnvironment`                                | R23-11               | [ ] Deferred| 2311c8754f                               | Group1           |
+| `BuildActionEnvironment`                                | R23-11               | [x] Done    | 2311c8754f                               | Group1           |
 | `BuildActionInvocator`                                  | R23-11               | [x] Done    | 7008d5e857                               | Group1           |
 | `BuildActionIoElement`                                  | R23-11               | [x] Done    | fea6866859                               | Group1           |
 | `BuildActionManifest`                                   | R23-11               | [ ] Deferred| e6dcc8e79f                               | Group1           |
@@ -300,7 +300,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ClientServerPrimitiveTypeMapping`                      | R4.1.3               | [x] Done    | 6477d66faf                               | Group37          |
 | `ClientServerRecordElementMapping`                      | R4.1.3               | [x] Done    | 68ae87bd2c                               | Group37          |
 | `ClientServerRecordTypeMapping`                         | R4.1.3               | [x] Done    | 68ae87bd2c                               | Group37          |
-| `ClientServerToSignalGroupMapping`                      | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
+| `ClientServerToSignalGroupMapping`                      | R4.1.3               | [x] Done    | 4e623c2775                               | Group37          |
 | `ClientServerToSignalMapping`                           | R23-11               | [ ] Deferred| N/A                                      | Group31          |
 | `Code`                                                  | R23-11               | [x] Done    | 9f470606b5                               | Group1           |
 | `CollectableElement`                                    | R23-11               | [x] Done    | 3b31b7c402                               | Group1           |
@@ -892,7 +892,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EcucValueCollection`                                   | R23-11               | [x] Done    | b65b2313a2                               | Group19          |
 | `EcucValueConfigurationClass`                           | R23-11               | [x] Done    | 67856a32f2                               | Group26          |
 | `EmphasisText`                                          | R23-11               | [x] Done    | 9690fd4ba9                               | Group21          |
-| `EmptySignalMapping`                                    | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
+| `EmptySignalMapping`                                    | R4.1.3               | [x] Done    | 4e623c2775                               | Group37          |
 | `EndToEndDescription`                                   | R23-11               | [x] Done    | d3db89bb98                               | Group10          |
 | `EndToEndProfileBehaviorEnum`                           | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `EndToEndProtection`                                    | R23-11               | [ ] Deferred| N/A                                      | Group28          |
@@ -1641,7 +1641,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SenderReceiverToSignalMapping`                         | R23-11               | [x] Done    | 44442b8b6a                               | Group17          |
 | `SensorActuatorSwComponentType`                         | R23-11               | [ ] Deferred| 5395714191                               | Group29          |
 | `SeparateSignalPath`                                    | R23-11               | [ ] Deferred| N/A                                      | Group31          |
-| `SequenceCounterMapping`                                | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
+| `SequenceCounterMapping`                                | R4.1.3               | [x] Done    | 4e623c2775                               | Group37          |
 | `SerializationTechnology`                               | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
 | `ServerArgumentImplPolicyEnum`                          | R23-11               | [ ] Deferred| f045532a3c                               | Group27          |
 | `ServerCallPoint`                                       | R23-11               | [x] Done    | 774620a3b1                               | Group2           |

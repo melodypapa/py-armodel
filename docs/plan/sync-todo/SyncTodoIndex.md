@@ -9,7 +9,7 @@ Column `Standard / XSD` = the AUTOSAR standard version (e.g. `R23-11`) to synchr
 
 ## Group1
 
-Status: **73/76** completed
+Status: **74/76** completed
 
 | Class Name                              | Standard / XSD | Status          | Commit ID  |
 | --------------------------------------- | -------------- | --------------- | ---------- |
@@ -85,7 +85,7 @@ Status: **73/76** completed
 | `BuildEngineeringObject`                | R23-11         | [x] Done        | 96d176ed20 |
 | `GenericModelReference`                 | R23-11         | [x] Done        | 1f04a2941b |
 | `BuildActionIoElement`                  | R23-11         | [x] Done        | fea6866859 |
-| `BuildActionEnvironment`                | R23-11         | [ ] Pending*    | 2311c8754f |
+| `BuildActionEnvironment`                | R23-11         | [x] Done        | 2311c8754f |
 | `BuildAction`                           | R23-11         | [x] Done        | 6c9ef66b40 |
 | `BuildActionManifest`                   | R23-11         | [ ] Pending*    | e6dcc8e79f |
 | `Implementation`                        | R23-11         | [x] Done        | e7dfb875d9 |
@@ -2178,7 +2178,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **13/59** completed
+Status: **16/59** completed
 
 | Class Name                                             | Standard / XSD | Status      | Commit ID  |
 | ------------------------------------------------------ | -------------- | ----------- | ---------- |
@@ -2194,7 +2194,7 @@ Status: **13/59** completed
 | `ClientServerPrimitiveTypeMapping`                     | R4.1.3         | [x] Done    | 6477d66faf |
 | `ClientServerRecordElementMapping`                     | R4.1.3         | [x] Done    | 68ae87bd2c |
 | `ClientServerRecordTypeMapping`                        | R4.1.3         | [x] Done    | 68ae87bd2c |
-| `ClientServerToSignalGroupMapping`                     | R4.1.3         | [ ] Pending | N/A        |
+| `ClientServerToSignalGroupMapping`                     | R4.1.3         | [x] Done    | 4e623c2775 |
 | `ComFindServiceGrant`                                  | R23-11         | [ ] Pending | N/A        |
 | `ComFindServiceGrantDesign`                            | R23-11         | [ ] Pending | N/A        |
 | `DataPrototypeInSystemRef`                             | R4.3.1         | [ ] Pending | N/A        |
@@ -2215,7 +2215,7 @@ Status: **13/59** completed
 | `DiscoveryTechnologyEnum`                              | R4.1.3         | [ ] Pending | N/A        |
 | `DltMessageCollectionSet`                              | R23-11         | [ ] Pending | N/A        |
 | `EcuInstanceProps`                                     | R23-11         | [ ] Pending | N/A        |
-| `EmptySignalMapping`                                   | R4.1.3         | [ ] Pending | N/A        |
+| `EmptySignalMapping`                                   | R4.1.3         | [x] Done    | 4e623c2775 |
 | `EnvironmentCaptureToReportingEnum`                    | R23-11         | [ ] Pending | N/A        |
 | `EthernetFrame`                                        | R4.1.3         | [ ] Pending | N/A        |
 | `IkeAuthenticationMethodEnum`                          | R23-11         | [ ] Pending | N/A        |
@@ -2228,7 +2228,7 @@ Status: **13/59** completed
 | `RemotingTechnology`                                   | R4.1.3         | [ ] Pending | N/A        |
 | `RemotingTechnologyEnum`                               | R4.1.3         | [ ] Pending | N/A        |
 | `ReportBehaviorEnum`                                   | R4.3.1         | [ ] Pending | N/A        |
-| `SequenceCounterMapping`                               | R4.1.3         | [ ] Pending | N/A        |
+| `SequenceCounterMapping`                               | R4.1.3         | [x] Done    | 4e623c2775 |
 | `SerializationTechnology`                              | R4.1.3         | [ ] Pending | N/A        |
 | `SignalBasedMethodToISignalTriggeringMapping`          | R23-11         | [ ] Pending | N/A        |
 | `SignalIPduCounter`                                    | R4.3.1         | [ ] Pending | N/A        |
