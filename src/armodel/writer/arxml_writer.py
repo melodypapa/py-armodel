@@ -97,7 +97,7 @@ from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswImplementation impo
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import BswEntryRelationship, BswEntryRelationshipSet, BswModuleClientServerEntry, BswModuleDependency, BswModuleEntry
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswOverview import BswModuleDescription
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswOverview.InstanceRefs import ModeInBswModuleDescriptionInstanceRef
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import DataPrototypeInSystemInstanceRef, PModeInSystemInstanceRef
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import DataPrototypeInSystemInstanceRef, PModeInSystemInstanceRef, SwcServiceDependencyInCompositionInstanceRef
 from armodel.models.M2.AUTOSARTemplates.CommonStructure import (
     ApplicationRuleBasedValueSpecification,
     ApplicationValueSpecification,
@@ -5320,6 +5320,16 @@ class ARXMLWriter(AbstractARXMLWriter):
             for ref in iref.getContextDataPrototypeRefs():
                 self.setChildElementOptionalRefType(child_element, "CONTEXT-DATA-PROTOTYPE-REF", ref)
             self.setChildElementOptionalRefType(child_element, "TARGET-DATA-PROTOTYPE-REF", iref.getTargetDataPrototypeRef())
+
+    def writeSwcServiceDependencyInCompositionInstanceRef(self, element: ET.Element, key: str, iref: SwcServiceDependencyInCompositionInstanceRef):
+        if iref is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARObject(child_element, iref)
+            self.setChildElementOptionalRefType(child_element, "BASE-REF", iref.getBaseRef())
+            self.setChildElementOptionalRefType(child_element, "ROOT-CONTEXT-REF", iref.getRootContextRef())
+            for ref in iref.getContextSwComponentPrototypeRefs():
+                self.setChildElementOptionalRefType(child_element, "CONTEXT-SW-COMPONENT-PROTOTYPE-REF", ref)
+            self.setChildElementOptionalRefType(child_element, "TARGET-SWC-SERVICE-DEPENDENCY-REF", iref.getTargetSwcServiceDependencyRef())
 
     def writeApplicationDataPrototypeInSystemInstanceRef(self, element: ET.Element, key: str, iref: ApplicationDataPrototypeInSystemInstanceRef):
         if iref is not None:

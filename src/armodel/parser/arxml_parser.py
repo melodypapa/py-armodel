@@ -113,7 +113,7 @@ from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import (
 )
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswOverview import BswModuleDescription
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswOverview.InstanceRefs import ModeInBswModuleDescriptionInstanceRef
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import DataPrototypeInSystemInstanceRef, PModeInSystemInstanceRef
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import DataPrototypeInSystemInstanceRef, PModeInSystemInstanceRef, SwcServiceDependencyInCompositionInstanceRef
 from armodel.models.M2.AUTOSARTemplates.CommonStructure import (
     ApplicationRuleBasedValueSpecification,
     ApplicationValueSpecification,
@@ -7224,6 +7224,16 @@ class ARXMLParser(AbstractARXMLParser):
         for ref in self.getChildElementRefTypeList(element, "CONTEXT-DATA-PROTOTYPE-REF"):
             instance_ref.addContextDataPrototypeRef(ref)
         instance_ref.setTargetDataPrototypeRef(self.getChildElementOptionalRefType(element, "TARGET-DATA-PROTOTYPE-REF"))
+        return instance_ref
+
+    def readSwcServiceDependencyInCompositionInstanceRef(self, element: ET.Element) -> SwcServiceDependencyInCompositionInstanceRef:
+        instance_ref = SwcServiceDependencyInCompositionInstanceRef()
+        self.readARObject(element, instance_ref)
+        instance_ref.setBaseRef(self.getChildElementOptionalRefType(element, "BASE-REF"))
+        instance_ref.setRootContextRef(self.getChildElementOptionalRefType(element, "ROOT-CONTEXT-REF"))
+        for ref in self.getChildElementRefTypeList(element, "CONTEXT-SW-COMPONENT-PROTOTYPE-REF"):
+            instance_ref.addContextSwComponentPrototypeRef(ref)
+        instance_ref.setTargetSwcServiceDependencyRef(self.getChildElementOptionalRefType(element, "TARGET-SWC-SERVICE-DEPENDENCY-REF"))
         return instance_ref
 
     def readApplicationDataPrototypeInSystemInstanceRef(self, element: ET.Element) -> ApplicationDataPrototypeInSystemInstanceRef:
