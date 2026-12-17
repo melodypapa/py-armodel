@@ -3,7 +3,7 @@ import os
 import pytest
 from lxml import etree
 
-from armodel.validation.validator import ARXMLValidator, ValidationError
+from armodel.validation.validator import _RELEASE_SCHEMA_PATHS, ARXMLValidator, ValidationError
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 TINY_XSD = os.path.join(DATA_DIR, "tiny_autosar.xsd")
@@ -111,3 +111,36 @@ class TestNamespaceMismatch:
         document = '<AUTOSAR xmlns="http://autosar.org/schema/r4.0"' ' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"' ' xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_9-9-9.xsd"/>'
 
         assert ARXMLValidator.schema_namespace_mismatch(document.encode("utf-8")) is False
+
+
+class TestNamespaceFallbackDetection:
+    def test_resolves_a_release_namespace_without_schema_location(self):
+        document = b'<AUTOSAR xmlns="http://autosar.org/3.1.5"/>'
+
+        assert ARXMLValidator.detect_schema_path(document) == _RELEASE_SCHEMA_PATHS["3.1.5"]
+        assert ARXMLValidator.detect_schema_info(document)[1] == "http://autosar.org/3.1.5"
+
+    def test_r4_namespace_without_schema_location_stays_undetected(self):
+        assert ARXMLValidator.detect_schema_path(b'<AUTOSAR xmlns="http://autosar.org/schema/r4.0"/>') is None
+
+    def test_ambiguous_r3_namespace_resolves_to_the_latest_release(self):
+        document = b'<AUTOSAR xmlns="http://autosar.org/3.0.0"/>'
+
+        assert ARXMLValidator.detect_schema_path(document) == _RELEASE_SCHEMA_PATHS["3.0.2"]
+
+    def test_variant_basename_resolves_to_the_canonical_schema(self):
+        document = (
+            '<AUTOSAR xmlns="http://autosar.org/schema/r4.0"'
+            ' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"'
+            ' xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00054_COMPACT.xsd"/>'
+        )
+
+        assert ARXMLValidator.detect_schema_path(document.encode("utf-8")) == _RELEASE_SCHEMA_PATHS["R25-11"]
+
+    def test_namespace_document_finds_a_validator(self):
+        document = b'<AUTOSAR xmlns="http://autosar.org/3.1.5"/>'
+
+        validator = ARXMLValidator.for_document(document)
+
+        assert validator is not None
+        assert ARXMLValidator.schema_namespace_mismatch(document) is False

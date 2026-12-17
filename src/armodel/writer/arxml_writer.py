@@ -1604,7 +1604,7 @@ from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryArg, MsrQueryP1
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName, MultiLanguageOverviewParagraph, MultiLanguageParagraph, MultiLanguagePlainText, MultiLanguageVerbatim
 from armodel.models.M2.MSR.Documentation.TextModel.SingleLanguageData import SingleLanguageLongName, SlOverviewParagraph
 from armodel.writer.abstract_arxml_writer import AbstractARXMLWriter
-from armodel.release import DEFAULT_RELEASE, schema_location_for_release
+from armodel.release import DEFAULT_RELEASE, RELEASE_NAMESPACES, release_from_schema_location, schema_location_for_release
 from armodel.validation import ARXMLValidator
 
 
@@ -22754,11 +22754,12 @@ class ARXMLWriter(AbstractARXMLWriter):
             # not ship makes ARXMLValidator.for_document() return None, which silently skips
             # schema validation instead of reporting it.
             schema_location = schema_location_for_release(DEFAULT_RELEASE)
-        ns_uri = schema_location.split(" ")[0]
+        release = document.getARRelease() or release_from_schema_location(schema_location) or DEFAULT_RELEASE
 
-        # Legacy R3.x releases use the pre-R4 namespace http://autosar.org
-        self._legacy_namespace = ns_uri == "http://autosar.org"
-        self.nsmap = {"xmlns": ns_uri}
+        # Legacy R3.x releases declare their own pre-R4 namespace and use the
+        # ADMIN-DATA -> TOP-LEVEL-PACKAGES root sequence
+        self._legacy_namespace = release in RELEASE_NAMESPACES
+        self.nsmap = {"xmlns": schema_location.split(" ")[0]}
 
         root = ET.Element("AUTOSAR", self.nsmap)
         root.attrib["xmlns:xsi"] = "http://www.w3.org/2001/XMLSchema-instance"
