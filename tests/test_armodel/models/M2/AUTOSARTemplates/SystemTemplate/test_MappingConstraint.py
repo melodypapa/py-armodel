@@ -11,7 +11,7 @@ from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 
 
 class _ConcreteMappingConstraint(MappingConstraint):
-    """Minimal concrete test double: the remaining choice member SwcToEcuMappingConstraint (XSD MAPPING-CONSTRAINTS third branch) is not yet modeled."""
+    """Minimal concrete test double for the abstract MappingConstraint base."""
 
     pass
 

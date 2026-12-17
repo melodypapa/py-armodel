@@ -21,3 +21,13 @@ class TestUrlParser:
         url = ARXMLParser().getUrl(ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0"/>'), "URL")
 
         assert url is None
+
+    def test_get_url_without_mime_type_or_text(self):
+        element = ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0"><URL S="s" T="2024-01-01"/></PARENT>')
+
+        url = ARXMLParser().getUrl(element, "URL")
+
+        assert url.getMimeType() is None
+        assert url.getValue() is None
+        assert url.getChecksum().getValue() == "s"
+        assert url.getTimestamp().getValue() == "2024-01-01"

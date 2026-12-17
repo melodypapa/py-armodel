@@ -12,13 +12,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 887 | 44.9% |
+| [x] Done | 892 | 45.1% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 930 | 47.1% |
-| [ ] Implemented | 102 | 5.2% |
+| [ ] Implemented | 100 | 5.1% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 41 | 2.1% |
+| [ ] Pending | 38 | 1.9% |
 
 | Class Name                                              | Standard / XSD       | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -1412,7 +1412,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `OperationInSystemInstanceRef`                          | R23-11               | [x] Done    | 4e0c3cbe68                               | Group5           |
 | `OperationInvokedEvent`                                 | R23-11               | [x] Done    | e607622c82                               | Group12          |
 | `OrderedMaster`                                         | R23-11               | [x] Done    | 5d62450236                               | Group6           |
-| `OrientEnum`                                            | R23-11               | [ ] Implemented| 9223f504b5                               | Group3           |
+| `OrientEnum`                                            | R26-11               | [x] Done    | 9223f504b5                               | Group3           |
 | `OsTaskExecutionEvent`                                  | R23-11               | [ ] Deferred| 5958e809f2                               | Group28          |
 | `OsTaskPreemptabilityEnum`                              | R23-11               | [x] Done    | c53a7febdc                               | Group5           |
 | `OsTaskProxy`                                           | R23-11               | [x] Done    | 61ccaa68eb                               | Group5           |
@@ -1581,7 +1581,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SOMEIPTransformationDescription`                       | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `SOMEIPTransformationISignalProps`                      | R23-11               | [ ] Implemented| 55ff2098b4                               | Group6           |
 | `SOMEIPTransformationProps`                             | R23-11               | [ ] Deferred| N/A                                      | Group34          |
-| `SOMEIPTransformerSessionHandlingEnum`                  | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
+| `SOMEIPTransformerSessionHandlingEnum`                  | R22-11               | [x] Done    | 13c93371be                               | Group37          |
 | `SaveConfigurationEntry`                                | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `ScaleConstrValidityEnum`                               | R4.3.1               | [x] Done    | 1bc8904eee                               | Group9           |
 | `ScheduleTableEntry`                                    | R23-11               | [ ] Deferred| e36b881da1                               | Group31          |
@@ -1773,12 +1773,12 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SwcModeManagerErrorEvent`                              | R23-11               | [ ] Deferred| 545278ad92                               | Group29          |
 | `SwcModeSwitchEvent`                                    | R23-11               | [ ] Deferred| 8ea809a12f                               | Group28          |
 | `SwcServiceDependency`                                  | R23-11               | [ ] Deferred| 38630f7a82                               | Group29          |
-| `SwcServiceDependencyInCompositionInstanceRef`          | R4.2.1               | [ ] Pending | N/A                                      | Group37          |
+| `SwcServiceDependencyInCompositionInstanceRef`          | R4.2.1               | [x] Done    | 51be1ba297                               | Group37          |
 | `SwcSupportedFeature`                                   | R23-11               | [x] Done    | 7c67628122                               | Group2           |
 | `SwcTiming`                                             | R23-11               | [ ] Deferred| N/A                                      | Group35          |
 | `SwcToApplicationPartitionMapping`                      | R23-11               | [ ] Deferred| 8323feb0a2                               | Group30          |
 | `SwcToEcuMapping`                                       | R23-11               | [ ] Implemented| fc5c1e2c39                               | Group18          |
-| `SwcToEcuMappingConstraint`                             | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
+| `SwcToEcuMappingConstraint`                             | R4.2.1               | [x] Done    | 13dce50f8b                               | Group37          |
 | `SwcToEcuMappingConstraintType`                         | R4.1.3               | [x] Done    | 0a88bb0253                               | Group37          |
 | `SwcToImplMapping`                                      | R23-11               | [x] Done    | 7fbdba572b                               | Group18          |
 | `SwcToSwcOperationArguments`                            | R23-11               | [ ] Deferred| N/A                                      | Group31          |
@@ -1945,7 +1945,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `UnitGroup`                                             | R23-11               | [x] Done    | e7fdb07f2b                               | Group9           |
 | `UnlimitedIntegerValueVariationPoint`                   | R23-11               | [x] Done    | d5c96fd954                               | Group8           |
 | `UriString`                                             | R23-11               | [x] Done    | 932196e6c6                               | Group21          |
-| `Url`                                                   | R23-11               | [ ] Implemented| 4b96ab8d89                               | Group3           |
+| `Url`                                                   | R26-11               | [x] Done    | 2c9ac2f8de                               | Group3           |
 | `UserDefinedCluster`                                    | R23-11               | [ ] Deferred| 60a130c7b2                               | Group30          |
 | `UserDefinedCommunicationConnector`                     | R23-11               | [ ] Deferred| ff537256be                               | Group30          |
 | `UserDefinedCommunicationController`                    | R23-11               | [ ] Deferred| acba63082a                               | Group30          |

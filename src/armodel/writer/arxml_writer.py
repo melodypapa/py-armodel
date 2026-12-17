@@ -97,7 +97,7 @@ from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswImplementation impo
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import BswEntryRelationship, BswEntryRelationshipSet, BswModuleClientServerEntry, BswModuleDependency, BswModuleEntry
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswOverview import BswModuleDescription
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswOverview.InstanceRefs import ModeInBswModuleDescriptionInstanceRef
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import DataPrototypeInSystemInstanceRef, PModeInSystemInstanceRef
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import DataPrototypeInSystemInstanceRef, PModeInSystemInstanceRef, SwcServiceDependencyInCompositionInstanceRef
 from armodel.models.M2.AUTOSARTemplates.CommonStructure import (
     ApplicationRuleBasedValueSpecification,
     ApplicationValueSpecification,
@@ -1435,6 +1435,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SWmapping import (
     J1939ControllerApplicationToJ1939NmNodeMapping,
     MappingConstraint,
     SwcToApplicationPartitionMapping,
+    SwcToEcuMappingConstraint,
     SwcToImplMapping,
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.PncMapping import PncMapping
@@ -5319,6 +5320,16 @@ class ARXMLWriter(AbstractARXMLWriter):
             for ref in iref.getContextDataPrototypeRefs():
                 self.setChildElementOptionalRefType(child_element, "CONTEXT-DATA-PROTOTYPE-REF", ref)
             self.setChildElementOptionalRefType(child_element, "TARGET-DATA-PROTOTYPE-REF", iref.getTargetDataPrototypeRef())
+
+    def writeSwcServiceDependencyInCompositionInstanceRef(self, element: ET.Element, key: str, iref: SwcServiceDependencyInCompositionInstanceRef):
+        if iref is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARObject(child_element, iref)
+            self.setChildElementOptionalRefType(child_element, "BASE-REF", iref.getBaseRef())
+            self.setChildElementOptionalRefType(child_element, "ROOT-CONTEXT-REF", iref.getRootContextRef())
+            for ref in iref.getContextSwComponentPrototypeRefs():
+                self.setChildElementOptionalRefType(child_element, "CONTEXT-SW-COMPONENT-PROTOTYPE-REF", ref)
+            self.setChildElementOptionalRefType(child_element, "TARGET-SWC-SERVICE-DEPENDENCY-REF", iref.getTargetSwcServiceDependencyRef())
 
     def writeApplicationDataPrototypeInSystemInstanceRef(self, element: ET.Element, key: str, iref: ApplicationDataPrototypeInSystemInstanceRef):
         if iref is not None:
@@ -16397,6 +16408,16 @@ class ARXMLWriter(AbstractARXMLWriter):
             for iref in irefs:
                 self.setComponentInSystemInstanceRef(irefs_tag, "SEPARATED-COMPONENT-IREF", iref)
 
+    def writeSwcToEcuMappingConstraint(self, element: ET.Element, constraint: SwcToEcuMappingConstraint):
+        self.writeMappingConstraint(element, constraint)
+        self.setComponentInSystemInstanceRef(element, "COMPONENT-IREF", constraint.getComponentIRef())
+        ecu_instance_refs = constraint.getEcuInstanceRefs()
+        if len(ecu_instance_refs) > 0:
+            refs_tag = ET.SubElement(element, "ECU-INSTANCE-REFS")
+            for ecu_instance_ref in ecu_instance_refs:
+                self.setChildElementOptionalRefType(refs_tag, "ECU-INSTANCE-REF", ecu_instance_ref)
+        self.setChildElementOptionalEnumValue(element, "SWC-TO-ECU-MAPPING-CONSTRAINT-TYPE", constraint.getSwcToEcuMappingConstraintType())
+
     def writeSystemMappingMappingConstraints(self, element: ET.Element, mapping: SystemMapping):
         constraints = mapping.getMappingConstraints()
         if len(constraints) > 0:
@@ -16408,6 +16429,9 @@ class ARXMLWriter(AbstractARXMLWriter):
                 elif isinstance(constraint, ComponentSeparation):
                     child_element = ET.SubElement(mappings_tag, "COMPONENT-SEPARATION")
                     self.writeComponentSeparation(child_element, constraint)
+                elif isinstance(constraint, SwcToEcuMappingConstraint):
+                    child_element = ET.SubElement(mappings_tag, "SWC-TO-ECU-MAPPING-CONSTRAINT")
+                    self.writeSwcToEcuMappingConstraint(child_element, constraint)
                 else:
                     self.notImplemented("Unsupported MappingConstraint %s" % type(constraint))
 

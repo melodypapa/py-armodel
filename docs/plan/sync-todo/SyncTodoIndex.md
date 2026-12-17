@@ -143,7 +143,7 @@ Status: **44/44** completed
 
 ## Group3
 
-Status: **91/95** completed
+Status: **93/95** completed
 
 | Class Name                             | Standard / XSD | Status          | Commit ID  |
 | -------------------------------------- | -------------- | --------------- | ---------- |
@@ -157,7 +157,7 @@ Status: **91/95** completed
 | `SingleLanguageLongName`               | R23-11         | [x] Done        | 8aaa2657f3 |
 | `SingleLanguageReferrable`             | R23-11         | [x] Done        | a5910c1bf5 |
 | `MimeTypeString`                       | R23-11         | [x] Done        | 01cc23df4e |
-| `Url`                                  | R23-11         | [ ] Implemented | 4b96ab8d89 |
+| `Url`                                  | R26-11         | [x] Done        | 2c9ac2f8de |
 | `Br`                                   | R23-11         | [x] Done        | c2a85e6f8f |
 | `Std`                                  | R23-11         | [x] Done        | 701ec32dc1 |
 | `Xdoc`                                 | R23-11         | [x] Done        | 701ec32dc1 |
@@ -180,7 +180,7 @@ Status: **91/95** completed
 | `FrameEnum`                            | R23-11         | [x] Done        | 531991e029 |
 | `AlignEnum`                            | R23-11         | [x] Done        | fa74a474a5 |
 | `ValignEnum`                           | R23-11         | [x] Done        | 52d3272bbb |
-| `OrientEnum`                           | R23-11         | [ ] Implemented | 9223f504b5 |
+| `OrientEnum`                           | R26-11         | [x] Done        | 9223f504b5 |
 | `TableSeparatorString`                 | R23-11         | [x] Done        | 211031ea0f |
 | `NameTokens`                           | R23-11         | [x] Done        | c8a3ff507d |
 | `ViewTokens`                           | R23-11         | [x] Done        | 82c86af789 |
@@ -2178,7 +2178,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **17/59** completed
+Status: **20/59** completed
 
 | Class Name                                             | Standard / XSD | Status       | Commit ID  |
 | ------------------------------------------------------ | -------------- | ------------ | ---------- |
@@ -2236,8 +2236,8 @@ Status: **17/59** completed
 | `SoAdConnectorType`                                    | R23-11         | [ ] Pending  | N/A        |
 | `SoAdProtocolType`                                     | R23-11         | [ ] Pending  | N/A        |
 | `SoftwareClusterDoipDiagnosticAddress`                 | R22-11         | [ ] Pending  | N/A        |
-| `SOMEIPTransformerSessionHandlingEnum`                 | R4.3.1         | [ ] Pending  | N/A        |
-| `SwcServiceDependencyInCompositionInstanceRef`         | R4.2.1         | [ ] Pending  | N/A        |
-| `SwcToEcuMappingConstraint`                            | R4.1.3         | [ ] Pending  | N/A        |
+| `SOMEIPTransformerSessionHandlingEnum`                 | R22-11         | [x] Done     | 13c93371be |
+| `SwcServiceDependencyInCompositionInstanceRef`         | R4.2.1         | [x] Done     | 51be1ba297 |
+| `SwcToEcuMappingConstraint`                            | R4.2.1         | [x] Done     | 13dce50f8b |
 | `SwcToEcuMappingConstraintType`                        | R4.1.3         | [x] Done     | 0a88bb0253 |
 | `XcpPdu`                                               | R4.1.3         | [x] Done     | e6a21251e2 |

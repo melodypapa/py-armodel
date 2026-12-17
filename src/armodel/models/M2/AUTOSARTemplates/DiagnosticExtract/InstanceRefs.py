@@ -5,7 +5,7 @@ from typing import List, Optional
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure import AtpInstanceRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 
-__all__ = ["PModeInSystemInstanceRef", "DataPrototypeInSystemInstanceRef"]
+__all__ = ["PModeInSystemInstanceRef", "DataPrototypeInSystemInstanceRef", "SwcServiceDependencyInCompositionInstanceRef"]
 
 
 class PModeInSystemInstanceRef(AtpInstanceRef):
@@ -197,4 +197,99 @@ class DataPrototypeInSystemInstanceRef(AtpInstanceRef):
     def setTargetDataPrototypeRef(self, value: Optional[RefType]) -> "DataPrototypeInSystemInstanceRef":
         if value is not None:
             self.targetDataPrototypeRef = value
+        return self
+
+
+class SwcServiceDependencyInCompositionInstanceRef(AtpInstanceRef):
+    # SwcServiceDependencyInCompositionInstanceRef method parity checklist:
+    # Spec: R4.2.1/AUTOSAR_TPS_DiagnosticExtractTemplate.pdf, Table D.2, p.206 (R4.2.1)
+    # Spec verified: R4.2.1
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__                             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.2.1
+    # [x] getBaseRef                           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.2.1
+    # [x] setBaseRef                           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.2.1
+    # [x] addContextSwComponentPrototypeRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.2.1
+    # [x] getContextSwComponentPrototypeRefs   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.2.1
+    # [x] getRootContextRef                    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.2.1
+    # [x] setRootContextRef                    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.2.1
+    # [x] getTargetSwcServiceDependencyRef     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.2.1
+    # [x] setTargetSwcServiceDependencyRef     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.2.1
+
+    def __init__(self):
+        super().__init__()
+
+        # Tags: xml.sequenceOffset=10
+        self.baseRef: Optional[RefType] = None
+
+        # Tags: xml.sequenceOffset=30
+        self.contextSwComponentPrototypeRefs: List[RefType] = []
+
+        # This identifies the rootSoftwareComposition if the instanceRef is modelled in the System context. Tags: xml.sequenceOffset=20
+        self.rootContextRef: Optional[RefType] = None
+
+        # Tags: xml.sequenceOffset=40
+        self.targetSwcServiceDependencyRef: Optional[RefType] = None
+
+    def getBaseRef(self) -> Optional[RefType]:
+        """
+        Tags: xml.sequenceOffset=10
+        """
+        return self.baseRef
+
+    def setBaseRef(self, value: Optional[RefType]) -> "SwcServiceDependencyInCompositionInstanceRef":
+        """
+        Tags: xml.sequenceOffset=10
+
+        A None value is a no-op and does not overwrite an existing baseRef.
+        """
+        if value is not None:
+            self.baseRef = value
+        return self
+
+    def addContextSwComponentPrototypeRef(self, value: Optional[RefType]) -> "SwcServiceDependencyInCompositionInstanceRef":
+        """
+        Tags: xml.sequenceOffset=30
+
+        A None value is a no-op and does not add to contextSwComponentPrototypeRefs.
+        """
+        if value is not None:
+            self.contextSwComponentPrototypeRefs.append(value)
+        return self
+
+    def getContextSwComponentPrototypeRefs(self) -> List[RefType]:
+        """
+        Tags: xml.sequenceOffset=30
+        """
+        return self.contextSwComponentPrototypeRefs
+
+    def getRootContextRef(self) -> Optional[RefType]:
+        """
+        This identifies the rootSoftwareComposition if the instanceRef is modelled in the System context. Tags: xml.sequenceOffset=20
+        """
+        return self.rootContextRef
+
+    def setRootContextRef(self, value: Optional[RefType]) -> "SwcServiceDependencyInCompositionInstanceRef":
+        """
+        This identifies the rootSoftwareComposition if the instanceRef is modelled in the System context. Tags: xml.sequenceOffset=20
+
+        A None value is a no-op and does not overwrite an existing rootContextRef.
+        """
+        if value is not None:
+            self.rootContextRef = value
+        return self
+
+    def getTargetSwcServiceDependencyRef(self) -> Optional[RefType]:
+        """
+        Tags: xml.sequenceOffset=40
+        """
+        return self.targetSwcServiceDependencyRef
+
+    def setTargetSwcServiceDependencyRef(self, value: Optional[RefType]) -> "SwcServiceDependencyInCompositionInstanceRef":
+        """
+        Tags: xml.sequenceOffset=40
+
+        A None value is a no-op and does not overwrite an existing targetSwcServiceDependencyRef.
+        """
+        if value is not None:
+            self.targetSwcServiceDependencyRef = value
         return self
