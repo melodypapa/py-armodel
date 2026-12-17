@@ -124,8 +124,11 @@ def release_from_schema_location(schema_location: Optional[str]) -> Optional[str
     if len(tokens) >= 2:
         namespace = tokens[0]
         narrowed = tuple(release for release in candidates if RELEASE_NAMESPACES.get(release) == namespace)
-        if len(narrowed) == 1:
-            return narrowed[0]
+        if narrowed:
+            return narrowed[-1]
+        if namespace == R4_NAMESPACE:
+            return candidates[-1]
+        return None
     return candidates[-1]
 
 

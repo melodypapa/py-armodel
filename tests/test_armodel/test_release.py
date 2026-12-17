@@ -72,6 +72,12 @@ def test_ambiguous_basename_without_namespace_falls_back_to_the_latest_release()
     assert release_from_schema_location("autosar.xsd") == "3.2.3"
 
 
+def test_unknown_namespace_is_never_guessed_from_an_ambiguous_basename():
+    assert release_from_schema_location("http://autosar.org autosar.xsd") is None
+    assert release_from_schema_location("http://example.org/wrong AUTOSAR.xsd") is None
+    assert release_from_schema_location("http://autosar.org/schema/r4.0 AUTOSAR.xsd") == "3.2.3"
+
+
 def test_variant_schema_names_and_paths_resolve_to_their_release():
     assert release_from_schema_location("%s AUTOSAR_00054_COMPACT.xsd" % R4_NAMESPACE) == "R25-11"
     assert release_from_schema_location("%s autosar_00043.xsd" % R4_NAMESPACE) == "4.3.0"
