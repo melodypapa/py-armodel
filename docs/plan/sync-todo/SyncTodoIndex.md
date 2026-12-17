@@ -32,7 +32,7 @@ Status: **75/76** completed
 | `Identifiable`                          | R23-11         | [x] Done        | c17bfbf60f |
 | `CollectableElement`                    | R23-11         | [x] Done        | 3b31b7c402 |
 | `PackageableElement`                    | R23-11         | [x] Done        | bb032ddd55 |
-| `ARPackage`                             | R23-11         | [x] Done        | 360648178f |
+| `ARPackage`                             | R23-11         | [x] Done        | 92542a5907 |
 | `AUTOSAR`                               | R23-11         | [x] Done        | 74f4d3c80a |
 | `FileInfoComment`                       | R23-11         | [x] Done        | c62e1c8943 |
 | `AutoCollectEnum`                       | R23-11         | [x] Done        | 75f4005552 |
@@ -159,8 +159,8 @@ Status: **92/95** completed
 | `MimeTypeString`                       | R23-11         | [x] Done        | 01cc23df4e |
 | `Url`                                  | R26-11         | [x] Done        | 2c9ac2f8de |
 | `Br`                                   | R23-11         | [x] Done        | c2a85e6f8f |
-| `Std`                                  | R23-11         | [x] Done        | c53a240809 |
-| `Xdoc`                                 | R23-11         | [x] Done        | 294c8aae2c |
+| `Std`                                  | R23-11         | [x] Done        | 701ec32dc1 |
+| `Xdoc`                                 | R23-11         | [x] Done        | 701ec32dc1 |
 | `Xfile`                                | R23-11         | [x] Done        | 7038ce5574 |
 | `XrefTarget`                           | R23-11         | [x] Done        | 8c9df6638a |
 | `ResolutionPolicyEnum`                 | R23-11         | [x] Done        | f0a7460898 |
@@ -269,7 +269,7 @@ Status: **23/29** completed
 | `HardwareTestNeeds`                     | R23-11         | [x] Done        | 5c4c0963af |
 | `SupervisedEntityCheckpointNeeds`       | R23-11         | [x] Done        | 67640c8035 |
 | `SyncTimeBaseMgrUserNeeds`              | R23-11         | [x] Done        | 609f148a93 |
-| `BswMgrNeeds`                           | R23-11         | [x] Done        | 73f290c310 |
+| `BswMgrNeeds`                           | R23-11         | [x] Done        | 628464ed64 |
 | `CryptoKeyManagementNeeds`              | R23-11         | [x] Done        | dc49a71665 |
 | `CryptoServiceJobNeeds`                 | R23-11         | [x] Done        | 2ec474677a |
 | `DiagnosticControlNeeds`                | R23-11         | [x] Done        | d0a1134e3b |
@@ -884,8 +884,8 @@ Status: **54/59** completed
 | `LLongName`                          | R23-11         | [x] Done     | c09bc8067d |
 | `MixedContentForLongName`            | R23-11         | [x] Done     | fdc7811f86 |
 | `Referrable`                         | R23-11         | [x] Done     | 4e60d3a344 |
-| `ReferrableSubtypesEnum`             | R23-11         | [x] Done     | N/A        |
-| `SdgDef`                             | R23-11         | [x] Done     | N/A        |
+| `ReferrableSubtypesEnum`             | R23-11         | [x] Done     | a097cb3d4f |
+| `SdgDef`                             | R23-11         | [x] Done     | c7d3958065 |
 | `SdgElementWithGid`                  | R23-11         | [x] Done     | f7d552948b |
 | `SdgClass`                           | R23-11         | [ ] Pending* | cfa7402dec |
 | `SdgAttribute`                       | R23-11         | [x] Done     | 41952ae2fd |
@@ -914,13 +914,13 @@ Status: **54/59** completed
 | `StrongRevisionLabelString`          | R23-11         | [x] Done     | 953a92b70d |
 | `SymbolString`                       | R23-11         | [x] Done     | cd5f8c7ace |
 | `UriString`                          | R23-11         | [x] Done     | 932196e6c6 |
-| `VerbatimStringPlain`                | R23-11         | [x] Done     | N/A        |
-| `CseCodeType`                        | R23-11         | [x] Done     | N/A        |
-| `EvaluatedVariantSet`                | R23-11         | [x] Done     | N/A        |
-| `PredefinedVariant`                  | R23-11         | [x] Done     | N/A        |
-| `DocumentationBlock`                 | R23-11         | [x] Done     | N/A        |
-| `MultiLanguageVerbatim`              | R23-11         | [x] Done     | N/A        |
-| `List`                               | R23-11         | [x] Done     | N/A        |
+| `VerbatimStringPlain`                | R23-11         | [x] Done     | afa307b282 |
+| `CseCodeType`                        | R23-11         | [x] Done     | 33e3524e31 |
+| `EvaluatedVariantSet`                | R23-11         | [x] Done     | 2497bb0d7f |
+| `PredefinedVariant`                  | R23-11         | [x] Done     | f3c6350ab5 |
+| `DocumentationBlock`                 | R23-11         | [x] Done     | 7edaa72c74 |
+| `MultiLanguageVerbatim`              | R23-11         | [x] Done     | e3087c471e |
+| `List`                               | R23-11         | [x] Done     | dbf3446b07 |
 | `LabeledList`                        | R23-11         | [x] Done     | 0a6cf6b09d |
 | `LabeledItem`                        | R23-11         | [x] Done     | b414c541ec |
 | `IndentSample`                       | R23-11         | [x] Done     | 6d7514db32 |
@@ -2178,7 +2178,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **17/59** completed
+Status: **18/59** completed
 
 | Class Name                                             | Standard / XSD | Status       | Commit ID  |
 | ------------------------------------------------------ | -------------- | ------------ | ---------- |
@@ -2238,6 +2238,6 @@ Status: **17/59** completed
 | `SoftwareClusterDoipDiagnosticAddress`                 | R22-11         | [ ] Pending  | N/A        |
 | `SOMEIPTransformerSessionHandlingEnum`                 | R4.3.1         | [ ] Pending  | N/A        |
 | `SwcServiceDependencyInCompositionInstanceRef`         | R4.2.1         | [ ] Pending  | N/A        |
-| `SwcToEcuMappingConstraint`                            | R4.1.3         | [ ] Pending  | N/A        |
+| `SwcToEcuMappingConstraint`                            | R4.2.1         | [x] Done     | 13dce50f8b |
 | `SwcToEcuMappingConstraintType`                        | R4.1.3         | [x] Done     | 0a88bb0253 |
 | `XcpPdu`                                               | R4.1.3         | [x] Done     | e6a21251e2 |
