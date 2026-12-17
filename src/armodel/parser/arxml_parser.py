@@ -1717,6 +1717,8 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SWmapping import (
     MappingConstraint,
     MappingScopeEnum,
     SwcToApplicationPartitionMapping,
+    SwcToEcuMappingConstraint,
+    SwcToEcuMappingConstraintType,
     SwcToImplMapping,
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.PncMapping import PncMapping
@@ -19827,6 +19829,15 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "SEPARATED-COMPONENT-IREFS/SEPARATED-COMPONENT-IREF"):
             separation.addSeparatedComponentIRef(self.getComponentInSystemInstanceRef(child_element))
 
+    def readSwcToEcuMappingConstraint(self, element: ET.Element, constraint: SwcToEcuMappingConstraint):
+        self.readMappingConstraint(element, constraint)
+        component_iref = self.find(element, "COMPONENT-IREF")
+        if component_iref is not None:
+            constraint.setComponentIRef(self.getComponentInSystemInstanceRef(component_iref))
+        for ref in self.getChildElementRefTypeList(element, "ECU-INSTANCE-REFS/ECU-INSTANCE-REF"):
+            constraint.addEcuInstanceRef(ref)
+        constraint.setSwcToEcuMappingConstraintType(self.getChildElementOptionalEnumValue(element, "SWC-TO-ECU-MAPPING-CONSTRAINT-TYPE", SwcToEcuMappingConstraintType))
+
     def readSystemMappingMappingConstraints(self, element: ET.Element, mapping: SystemMapping):
         for child_element in self.findall(element, "MAPPING-CONSTRAINTS/*"):
             tag_name = self.getTagName(child_element)
@@ -19838,6 +19849,10 @@ class ARXMLParser(AbstractARXMLParser):
                 separation = ComponentSeparation()
                 self.readComponentSeparation(child_element, separation)
                 mapping.addMappingConstraint(separation)
+            elif tag_name == "SWC-TO-ECU-MAPPING-CONSTRAINT":
+                constraint = SwcToEcuMappingConstraint()
+                self.readSwcToEcuMappingConstraint(child_element, constraint)
+                mapping.addMappingConstraint(constraint)
             else:
                 self.notImplemented("Unsupported MappingConstraint %s" % tag_name)
 

@@ -5723,3 +5723,18 @@ No deviations — all four Table 4.2 `Attribute` rows modeled 1:1 in displayed o
 | `ENUM_DEDICATED` / `ENUM_EXCLUSIVE` | str facets | `dedicated` / `exclusive` | — | literal | Active R4.1.3 PDF literals; `atp.Status="removed"` in R23-11/R26-11 XSD (since 4.3.0) — kept in the active tuple per Rule 0011 (same pattern as `CanTpChannelModeType`) |
 
 **Note:** Synced 2026-12-16 from R4.1.3 Table 5.8 (p.108), the only corpus carrying the table (R22-11/R23-11/R26-11 checked). Enumeration header ⇒ `AREnum` with 2 literals in displayed/XSD facet order (DEDICATED idx 0, EXCLUSIVE idx 1); class Note verbatim. Steps 5/6 N/A — standalone enum serialized as the `SWC-TO-ECU-MAPPING-CONSTRAINT-TYPE` value on the consuming `SwcToEcuMappingConstraint.swcToEcuMappingConstraintType` (XSD L118048; consuming class still queued in Group37). Marker withheld pending explicit 9b confirmation.
+
+
+## `SwcToEcuMappingConstraint`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.2.1)  | **page:** 126 (Table 5.8)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::SWmapping`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/SWmapping.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `SwcToEcuMappingConstraint` (class) | `MappingConstraint` | `SwcToEcuMappingConstraint` | `ARObject,MappingConstraint` | class | `legacy (R4.2.1 Table 5.8, p.126); removed in R23-11 (atp.StatusRevisionBegin=4.3.0), kept because the R23-11 XSD still declares it` — group `SWC-TO-ECU-MAPPING-CONSTRAINT` (`AUTOSAR_00052.xsd` L118014) and complexType (L118057) both carry `atp.Status="removed"`; the R4.1.3 Table 5.7 rendering (p.108) is byte-identical. A schema-valid document carrying `<SWC-TO-ECU-MAPPING-CONSTRAINT>` in `SystemMapping.mappingConstraints` must round-trip |
+| `componentIRef` | `Optional[ComponentInSystemInstanceRef]` | `component` | `SwComponentPrototype` | iref | space-wrapped `component` normalized per XSD `mmt.qualifiedName="SwcToEcuMappingConstraint.component"`; PDF Mul `1`, XSD `COMPONENT-IREF` `minOccurs="0"` → `Optional[T]` per Rule 0001.4; concrete iref type `COMPONENT-IN-SYSTEM-INSTANCE-REF` from the XSD |
+| `ecuInstanceRefs` | `List[RefType]` | `ecuInstance` | `EcuInstance` | ref | space-wrap `ecuInstanc e` normalized per XSD `mmt.qualifiedName="SwcToEcuMappingConstraint.ecuInstance"`; `*` → `List[RefType]`; XSD wrapper `ECU-INSTANCE-REFS`/`ECU-INSTANCE-REF` |
+| `swcToEcuMappingConstraintType` | `Optional[SwcToEcuMappingConstraintType]` | `swcToEcuMappingConstraintType` | `SwcToEcuMappingConstraintType` | attr | space-wrap normalized per XSD `mmt.qualifiedName`; PDF Mul `1`, XSD element `minOccurs="0"` → `Optional[T]`; the consumed enum is the sibling Group37 row (already stamped R4.1.3) |
+
+**Note:** Synced 2026-12-17 from R4.2.1 Table 5.8 (p.126), the newest corpus carrying the table — the queued hint cited R4.1.3 Table 5.7 (p.108), but both renderings are byte-identical, so Rule 0016.3 selects R4.2.1 (flag at 9b). Most-derived base `MappingConstraint` (abstract, already stamped R23-11; XSD complexType sequences AR-OBJECT → MAPPING-CONSTRAINT → own group). Class Note and all three member Notes copied verbatim. Reader/writer reach `readMappingConstraint`/`writeMappingConstraint` exactly once and emit/read all three XSD group elements in sequence order; `MAPPING-CONSTRAINTS` dispatch added in both layers. Audit `XSD-REMOVED` reports no removed *member* elements (the `atp.Status="removed"` marker is on the group/complexType only), so a class-level legacy row is recorded. No integration fixture carries `SWC-TO-ECU-MAPPING-CONSTRAINT` (round-trip covered by the parser/writer test files). Marker withheld pending explicit 9b confirmation.
