@@ -12,13 +12,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 890 | 45.0% |
+| [x] Done | 892 | 45.1% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 930 | 47.1% |
-| [ ] Implemented | 101 | 5.1% |
+| [ ] Implemented | 100 | 5.1% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 39 | 2.0% |
+| [ ] Pending | 38 | 1.9% |
 
 | Class Name                                              | Standard / XSD       | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -1412,7 +1412,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `OperationInSystemInstanceRef`                          | R23-11               | [x] Done    | 4e0c3cbe68                               | Group5           |
 | `OperationInvokedEvent`                                 | R23-11               | [x] Done    | e607622c82                               | Group12          |
 | `OrderedMaster`                                         | R23-11               | [x] Done    | 5d62450236                               | Group6           |
-| `OrientEnum`                                            | R23-11               | [ ] Implemented| 9223f504b5                               | Group3           |
+| `OrientEnum`                                            | R26-11               | [x] Done    | 9223f504b5                               | Group3           |
 | `OsTaskExecutionEvent`                                  | R23-11               | [ ] Deferred| 5958e809f2                               | Group28          |
 | `OsTaskPreemptabilityEnum`                              | R23-11               | [x] Done    | c53a7febdc                               | Group5           |
 | `OsTaskProxy`                                           | R23-11               | [x] Done    | 61ccaa68eb                               | Group5           |
@@ -1581,7 +1581,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SOMEIPTransformationDescription`                       | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `SOMEIPTransformationISignalProps`                      | R23-11               | [ ] Implemented| 55ff2098b4                               | Group6           |
 | `SOMEIPTransformationProps`                             | R23-11               | [ ] Deferred| N/A                                      | Group34          |
-| `SOMEIPTransformerSessionHandlingEnum`                  | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
+| `SOMEIPTransformerSessionHandlingEnum`                  | R22-11               | [x] Done    | 13c93371be                               | Group37          |
 | `SaveConfigurationEntry`                                | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `ScaleConstrValidityEnum`                               | R4.3.1               | [x] Done    | 1bc8904eee                               | Group9           |
 | `ScheduleTableEntry`                                    | R23-11               | [ ] Deferred| e36b881da1                               | Group31          |
