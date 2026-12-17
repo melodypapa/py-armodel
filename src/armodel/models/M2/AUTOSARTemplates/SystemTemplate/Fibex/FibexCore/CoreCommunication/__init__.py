@@ -1485,6 +1485,21 @@ class NPdu(IPdu):
         super().__init__(parent, short_name)
 
 
+class XcpPdu(IPdu):
+    """
+    This element is deprecated and will be removed in future. The GeneralPurposeIPdu with the category "Xcp" shall be used instead. Old description: AUTOSAR XCP Pdu. Tags: atp.Status=obsolete; atp.StatusComment=The GeneralPurposeIPdu with the category "Xcp" shall be used instead.; atp.StatusRevisionBegin=4.1.2; atp.recommendedPackage=Pdus
+    """
+
+    # XcpPdu method parity checklist:
+    # Spec: R4.1.3/AUTOSAR_TPS_SystemTemplate.pdf, Table 6.25, p.188 (R4.1.3; no R23-11 table)
+    # Spec verified: R4.1.3
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+
+    def __init__(self, parent: ARObject, short_name: str):
+        super().__init__(parent, short_name)
+
+
 class DcmIPdu(IPdu):
     """
     Represents the IPdus handled by Dcm. Tags: atp.recommendedPackage=Pdus

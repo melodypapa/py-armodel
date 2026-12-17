@@ -5,6 +5,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.EngineeringObject import AutosarEngineeringObject, EngineeringObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, NameToken, Ref, RefType, RegularExpression, UriString, VerbatimString
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
 from armodel.models.M2.MSR.AsamHdo.SpecialData import Sdg
 
 
@@ -374,17 +375,38 @@ class BuildActionIoElement(ARObject):
         return self
 
 
-class BuildActionEnvironment(Identifiable):
+class BuildActionEnvironment(Identifiable, VariationPointCapable):
     """
     This meta-class represents the ability to specify a build action environment.
     """
 
     # BuildActionEnvironment method parity checklist:
-    # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 10.4, p.370 (R23-11)
+    # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 10.4, p.370
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getSdgs      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] addSdg       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    #
+    # Base chain (Rule 0001.2 / XSD-BASE, 2026-12-17 re-sync): the R23-11
+    # BUILD-ACTION-ENVIRONMENT complexType (AUTOSAR_00052.xsd L13147) sequences
+    # AR-OBJECT -> REFERRABLE -> MULTILANGUAGE-REFERRABLE -> IDENTIFIABLE ->
+    # ATP-BLUEPRINT -> ATP-BLUEPRINTABLE -> own group, so the schema parent group
+    # leads: (AtpBlueprintable, Identifiable, VariationPointCapable). Both
+    # AtpBlueprintable and Identifiable are named in Table 10.4's Base row (a
+    # parallel-branch diamond; AtpBlueprint is not added — its blueprintPolicy /
+    # shortNamePattern belong to its own hierarchy, ARPackage/FlatMap precedent).
+    # AtpBlueprintable is an empty R23-11 Table C.14 marker with no own attributes,
+    # so no members move. MRO = BuildActionEnvironment -> AtpBlueprintable ->
+    # Identifiable -> MultilanguageReferrable -> Referrable -> ARObject ->
+    # VariationPointCapable -> ABC; every field initializes once via cooperative
+    # super(). AtpBlueprintable is late-bound in ARPackage.py:5664: this module
+    # loads first in the bootstrap (GenericStructure/__init__.py L1), so importing
+    # CommonStructure here would re-order the Constants/ARPackage cycle and break
+    # DataDefProperties' late ValueSpecification import.
+    # Rule 0020: VARIATION-POINT is declared by the class's own XSD group
+    # (L13136, sequenceOffset=10000) => VariationPointCapable mixin; the writer
+    # holds it back from the Identifiable level and emits it after SDGS.
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
@@ -514,7 +536,8 @@ class BuildActionManifest(Identifiable):
     """
 
     # BuildActionManifest method parity checklist:
-    # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 10.1, p.365 (R23-11)
+    # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 10.1, p.365
+    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] createBuildAction           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -527,6 +550,30 @@ class BuildActionManifest(Identifiable):
     # [x] getStartActionRefs          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] addTearDownActionRef        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getTearDownActionRefs       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    #
+    # Base chain (Rule 0001.2 / XSD-BASE, 2026-12-17 re-sync): the R23-11
+    # BUILD-ACTION-MANIFEST complexType (AUTOSAR_00052.xsd L13389) sequences
+    # AR-OBJECT -> REFERRABLE -> MULTILANGUAGE-REFERRABLE -> IDENTIFIABLE ->
+    # COLLECTABLE-ELEMENT -> PACKAGEABLE-ELEMENT -> AR-ELEMENT -> ATP-BLUEPRINT
+    # -> ATP-BLUEPRINTABLE -> own group, so the schema parent group leads:
+    # (AtpBlueprintable, ARElement). Both are named in Table 10.1's Base row
+    # (parallel-branch diamond; AtpBlueprint is not added — its
+    # blueprintPolicy/shortNamePattern belong to its own hierarchy, ARPackage/
+    # FlatMap precedent). AtpBlueprintable is an empty R23-11 Table C.14 marker
+    # with no own attributes, so no members move; ARElement stays direct so the
+    # PackageableElement -> CollectableElement -> Identifiable chain remains.
+    # MRO = BuildActionManifest -> AtpBlueprintable -> ARElement ->
+    # PackageableElement -> CollectableElement -> Identifiable ->
+    # MultilanguageReferrable -> Referrable -> ARObject; every field initializes
+    # once via cooperative super(). The base is late-bound in ARPackage.py:5678
+    # (beside the existing BuildActionManifest.__bases__ assignment): this
+    # module loads first in the bootstrap (GenericStructure/__init__.py L1), so
+    # importing CommonStructure here would re-order the Constants/ARPackage
+    # cycle and break DataDefProperties' late ValueSpecification import.
+    # The own XSD group (L13298) declares no VARIATION-POINT, so no Rule 0020
+    # mixin change. writer's dynamic tag construction emits the literal
+    # START-ACTION-REF / TEAR-DOWN-ACTION-REF names (audit XSD-MEMBERS WARN is
+    # a static-analysis false positive; writer test asserts both).
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)

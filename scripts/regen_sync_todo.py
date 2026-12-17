@@ -26,6 +26,7 @@ import re
 import subprocess
 import sys
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,7 +53,10 @@ SRC_ALIAS_RE = re.compile(r"·\s*src:\s*([A-Za-z0-9_]+)")
 XSD_NAME = "AUTOSAR_00052.xsd"
 UNKNOWN_STANDARD = "—"
 RELEASE_ORDER = ("R23-11", "R4.3.1", "R4.2.1", "R4.1.3", "R3.2.3")
+#: Newest first, used to find the last release in which an XSD class was still live.
+LIVE_RELEASE_ORDER = ("R26-11", "R25-11", "R24-11", "R23-11", "R22-11", "R4.3.1", "R4.2.1", "R4.1.3", "R3.2.3")
 RELEASE_RE = re.compile(r"\b(R23-11|R4\.3\.1|R4\.2\.1|R4\.1\.3|R3\.2\.3)\b")
+DOCUMENTED_IN_RE = re.compile(r"documented in (R[\d.-]+)")
 ALL_CLASSES_RE = re.compile(r"^\| `([A-Za-z0-9_]+)` \|[^|]*\|[^|]*\|[^|]*\|\s*(R[^|]+?)\s*\|")
 XSD_CLASS_RE = re.compile(r"^\| `([A-Za-z0-9_]+)` \|")
 
@@ -187,6 +191,35 @@ def xsd_release(value):
     return _xsd_release_cache[value]
 
 
+def _group_name(name: str) -> str:
+    """Class name -> XSD group name (ComFindServiceGrant -> COM-FIND-SERVICE-GRANT)."""
+    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", name).upper()
+
+
+@lru_cache(maxsize=None)
+def _xsd_group_live(release: str):
+    """{XSD group name: still live (no atp.Status="removed")} for one release's autosar/ XSDs."""
+    statuses = {}
+    for path in (ROOT / "autosar" / release / "xsd").glob("*.xsd"):
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        for match in re.finditer(r'<xsd:group[^>]*name="([^"]+)"[^>]*>(.*?)</xsd:group>', text, re.S):
+            annotation = match.group(2).split("</xsd:annotation>")[0]
+            statuses[match.group(1)] = 'atp.Status="removed"' not in annotation
+    return statuses
+
+
+def last_live_release(name: str):
+    """Newest release whose autosar/ XSD declares the class group without atp.Status="removed"."""
+    group = _group_name(name)
+    for release in LIVE_RELEASE_ORDER:
+        if _xsd_group_live(release).get(group) is True:
+            return release
+    return None
+
+
 def build_standard_index():
     """(stamp_values, releases_by_class, xsd_classes) used to resolve the Standard / XSD column."""
     stamp_values = scan_stamp_values()
@@ -211,13 +244,22 @@ def standard_for(name, src_name, header_line, block, standard_index):
     """Resolve the AUTOSAR release / XSD reference for one row.
 
     Synced classes take the src stamp (authoritative). Unsynced classes take the standard
-    they shall be referred to: XSD-only membership/marker first, then the release in the
-    row header, then all_classes.md, then `—`.
+    they shall be referred to: the older corpus whose table documents a legacy class first,
+    then XSD-only membership/marker, then the release in the row header, then all_classes.md,
+    then `—`. A legacy row's `R23-11 XSD ... atp.Status="removed"` mention is not the release
+    to sync against when the same row names the corpus carrying its table.
     """
     stamp_values, releases, xsd_classes = standard_index
     stamped = stamp_values.get(src_name)
     if stamped:
         return xsd_release(stamped) or stamped
+    documented = DOCUMENTED_IN_RE.findall(header_line)
+    if documented:
+        return newest_release(documented)
+    if "documented in" not in header_line and ("legacy:" in header_line or "XSD-only" in header_line or XSD_NAME in header_line):
+        live = last_live_release(name)
+        if live:
+            return live
     if "XSD-only" in header_line:
         return xsd_release(XSD_NAME) or XSD_NAME
     found = set(RELEASE_RE.findall(header_line))

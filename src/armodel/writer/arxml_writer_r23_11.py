@@ -8,6 +8,7 @@ from armodel.writer.arxml_writer import (
     CanTpChannel,
     ClientServerArrayElementMapping,
     ClientServerRecordElementMapping,
+    ClientServerToSignalGroupMapping,
     DataMapping,
     DiagnosticEventInfoNeeds,
     DiagnosticEventNeeds,
@@ -75,6 +76,23 @@ class ARXMLWriterR23_11(ARXMLWriter):
                 self.logger.warning("%s is marked removed in %s; not written", "COMPLEX-TYPE-MAPPING", "R23-11")
             self.setChildElementOptionalRefType(child_element, "IMPLEMENTATION-RECORD-ELEMENT-REF", mapping.getImplementationRecordElement())
             self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
+
+    def writeClientServerToSignalGroupMapping(self, element: ET.Element, key: str, mapping: ClientServerToSignalGroupMapping):
+        if mapping is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeDataMapping(child_element, mapping)
+            for tag in (
+                "APPLICATION-ERROR",
+                "CLIENT-ID",
+                "COMPOSITE-TYPE-MAPPINGS",
+                "EMPTY-SIGNAL",
+                "PRIMITIVE-TYPE-MAPPINGS",
+                "SEQUENCE-COUNTER",
+            ):
+                self.logger.warning("%s is marked removed in %s; not written", tag, "R23-11")
+            self.setOperationInSystemInstanceRef(child_element, "MAPPED-OPERATION-IREF", mapping.getMappedOperationIRef())
+            self.setChildElementOptionalRefType(child_element, "REQUEST-GROUP-REF", mapping.getRequestGroupRef())
+            self.setChildElementOptionalRefType(child_element, "RESPONSE-GROUP-REF", mapping.getResponseGroupRef())
 
     # BEGIN GENERATED VERSION OVERRIDES
     def writeCanTpChannel(self, element: ET.Element, channel: CanTpChannel):

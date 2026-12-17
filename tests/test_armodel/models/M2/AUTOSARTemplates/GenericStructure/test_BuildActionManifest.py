@@ -3,6 +3,7 @@ from abc import ABC
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import (
     BuildAction,
     BuildActionEntity,
@@ -15,6 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest imp
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.EngineeringObject import AutosarEngineeringObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, NameToken, Ref, RefType, RegularExpression, UriString, VerbatimString
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
 from armodel.models.M2.MSR.AsamHdo.SpecialData import Sdg
 
 
@@ -200,10 +202,20 @@ class TestBuildActionEnvironment:
     def test_docstring_matches_spec_note(self):
         assert BuildActionEnvironment.__doc__.strip() == ("This meta-class represents the ability to specify a build action environment.")
 
-    def test_direct_base_is_identifiable(self):
-        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
+    def test_direct_bases_schema_parent_leads(self):
+        assert BuildActionEnvironment.__bases__ == (AtpBlueprintable, Identifiable, VariationPointCapable)
 
-        assert BuildActionEnvironment.__bases__ == (Identifiable,)
+    def test_heritage_schema_parent_leads(self):
+        mro = BuildActionEnvironment.__mro__
+        assert mro[1] is AtpBlueprintable
+        assert mro[2] is Identifiable
+        assert VariationPointCapable in mro
+        assert issubclass(BuildActionEnvironment, Identifiable)
+        assert issubclass(BuildActionEnvironment, VariationPointCapable)
+
+    def test_variation_point_default_none(self):
+        environment = BuildActionEnvironment(AUTOSAR.getInstance(), "Environment")
+        assert environment.getVariationPoint() is None
 
     def test_initialization(self):
         environment = BuildActionEnvironment(AUTOSAR.getInstance(), "Environment")
@@ -329,6 +341,23 @@ class TestBuildAction:
 
 
 class TestBuildActionManifest:
+    def test_direct_bases_schema_parent_leads(self):
+        from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionManifest
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
+
+        assert BuildActionManifest.__bases__ == (AtpBlueprintable, ARElement)
+
+    def test_heritage_schema_parent_leads(self):
+        from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionManifest
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
+
+        mro = BuildActionManifest.__mro__
+        assert mro[1] is AtpBlueprintable
+        assert mro[2] is ARElement
+        assert issubclass(BuildActionManifest, ARElement)
+
     def test_initialization_and_accessors(self):
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionManifest
 

@@ -9,7 +9,7 @@ Column `Standard / XSD` = the AUTOSAR standard version (e.g. `R23-11`) to synchr
 
 ## Group1
 
-Status: **72/76** completed
+Status: **75/76** completed
 
 | Class Name                              | Standard / XSD | Status          | Commit ID  |
 | --------------------------------------- | -------------- | --------------- | ---------- |
@@ -22,7 +22,7 @@ Status: **72/76** completed
 | `HwType`                                | R23-11         | [x] Done        | 80b2b9dd8a |
 | `HwElement`                             | R23-11         | [x] Done        | a5a77d03fb |
 | `FirewallRule`                          | R23-11         | [x] Done*       | 00d011d4ad |
-| `PortInterfaceBlueprintMapping`         | R4.1.3         | [x] Done        | d06b2ba82a |
+| `PortInterfaceBlueprintMapping`         | R4.1.3         | [x] Done        | aec046b9cc |
 | `PortPrototypeBlueprintMapping`         | R23-11         | [ ] Implemented | f87babf31b |
 | `BlueprintMappingSet`                   | R23-11         | [x] Done        | aec046b9cc |
 | `ConstantSpecificationMappingSet`       | R23-11         | [x] Done        | 8e5acbb2b1 |
@@ -32,7 +32,7 @@ Status: **72/76** completed
 | `Identifiable`                          | R23-11         | [x] Done        | c17bfbf60f |
 | `CollectableElement`                    | R23-11         | [x] Done        | 3b31b7c402 |
 | `PackageableElement`                    | R23-11         | [x] Done        | bb032ddd55 |
-| `ARPackage`                             | R23-11         | [x] Done        | 360648178f |
+| `ARPackage`                             | R23-11         | [x] Done        | 92542a5907 |
 | `AUTOSAR`                               | R23-11         | [x] Done        | 74f4d3c80a |
 | `FileInfoComment`                       | R23-11         | [x] Done        | c62e1c8943 |
 | `AutoCollectEnum`                       | R23-11         | [x] Done        | 75f4005552 |
@@ -79,15 +79,15 @@ Status: **72/76** completed
 | `Code`                                  | R23-11         | [x] Done        | 9f470606b5 |
 | `DependencyOnArtifact`                  | R23-11         | [x] Done        | 25211e56ca |
 | `ResourceConsumption`                   | R23-11         | [x] Done        | 0404020952 |
-| `SwcBswMapping`                         | R23-11         | [ ] Pending*    | 58b2c68a57 |
+| `SwcBswMapping`                         | R23-11         | [x] Done        | 58b2c68a57 |
 | `BuildActionInvocator`                  | R23-11         | [x] Done        | 7008d5e857 |
 | `BuildActionEntity`                     | R23-11         | [x] Done        | d7717e736a |
 | `BuildEngineeringObject`                | R23-11         | [x] Done        | 96d176ed20 |
 | `GenericModelReference`                 | R23-11         | [x] Done        | 1f04a2941b |
 | `BuildActionIoElement`                  | R23-11         | [x] Done        | fea6866859 |
-| `BuildActionEnvironment`                | R23-11         | [ ] Pending*    | 2311c8754f |
+| `BuildActionEnvironment`                | R23-11         | [x] Done        | 92fc56496f |
 | `BuildAction`                           | R23-11         | [x] Done        | 6c9ef66b40 |
-| `BuildActionManifest`                   | R23-11         | [ ] Pending*    | e6dcc8e79f |
+| `BuildActionManifest`                   | R23-11         | [x] Done        | 2a19a39e4e |
 | `Implementation`                        | R23-11         | [x] Done        | e7dfb875d9 |
 
 ## Group2
@@ -159,8 +159,8 @@ Status: **91/95** completed
 | `MimeTypeString`                       | R23-11         | [x] Done        | 01cc23df4e |
 | `Url`                                  | R23-11         | [ ] Implemented | 4b96ab8d89 |
 | `Br`                                   | R23-11         | [x] Done        | c2a85e6f8f |
-| `Std`                                  | R23-11         | [x] Done        | c53a240809 |
-| `Xdoc`                                 | R23-11         | [x] Done        | 294c8aae2c |
+| `Std`                                  | R23-11         | [x] Done        | 701ec32dc1 |
+| `Xdoc`                                 | R23-11         | [x] Done        | 701ec32dc1 |
 | `Xfile`                                | R23-11         | [x] Done        | 7038ce5574 |
 | `XrefTarget`                           | R23-11         | [x] Done        | 8c9df6638a |
 | `ResolutionPolicyEnum`                 | R23-11         | [x] Done        | f0a7460898 |
@@ -269,7 +269,7 @@ Status: **23/29** completed
 | `HardwareTestNeeds`                     | R23-11         | [x] Done        | 5c4c0963af |
 | `SupervisedEntityCheckpointNeeds`       | R23-11         | [x] Done        | 67640c8035 |
 | `SyncTimeBaseMgrUserNeeds`              | R23-11         | [x] Done        | 609f148a93 |
-| `BswMgrNeeds`                           | R23-11         | [x] Done        | 73f290c310 |
+| `BswMgrNeeds`                           | R23-11         | [x] Done        | 628464ed64 |
 | `CryptoKeyManagementNeeds`              | R23-11         | [x] Done        | dc49a71665 |
 | `CryptoServiceJobNeeds`                 | R23-11         | [x] Done        | 2ec474677a |
 | `DiagnosticControlNeeds`                | R23-11         | [x] Done        | d0a1134e3b |
@@ -884,8 +884,8 @@ Status: **54/59** completed
 | `LLongName`                          | R23-11         | [x] Done     | c09bc8067d |
 | `MixedContentForLongName`            | R23-11         | [x] Done     | fdc7811f86 |
 | `Referrable`                         | R23-11         | [x] Done     | 4e60d3a344 |
-| `ReferrableSubtypesEnum`             | R23-11         | [x] Done     | N/A        |
-| `SdgDef`                             | R23-11         | [x] Done     | N/A        |
+| `ReferrableSubtypesEnum`             | R23-11         | [x] Done     | a097cb3d4f |
+| `SdgDef`                             | R23-11         | [x] Done     | c7d3958065 |
 | `SdgElementWithGid`                  | R23-11         | [x] Done     | f7d552948b |
 | `SdgClass`                           | R23-11         | [ ] Pending* | cfa7402dec |
 | `SdgAttribute`                       | R23-11         | [x] Done     | 41952ae2fd |
@@ -914,13 +914,13 @@ Status: **54/59** completed
 | `StrongRevisionLabelString`          | R23-11         | [x] Done     | 953a92b70d |
 | `SymbolString`                       | R23-11         | [x] Done     | cd5f8c7ace |
 | `UriString`                          | R23-11         | [x] Done     | 932196e6c6 |
-| `VerbatimStringPlain`                | R23-11         | [x] Done     | N/A        |
-| `CseCodeType`                        | R23-11         | [x] Done     | N/A        |
-| `EvaluatedVariantSet`                | R23-11         | [x] Done     | N/A        |
-| `PredefinedVariant`                  | R23-11         | [x] Done     | N/A        |
-| `DocumentationBlock`                 | R23-11         | [x] Done     | N/A        |
-| `MultiLanguageVerbatim`              | R23-11         | [x] Done     | N/A        |
-| `List`                               | R23-11         | [x] Done     | N/A        |
+| `VerbatimStringPlain`                | R23-11         | [x] Done     | afa307b282 |
+| `CseCodeType`                        | R23-11         | [x] Done     | 33e3524e31 |
+| `EvaluatedVariantSet`                | R23-11         | [x] Done     | 2497bb0d7f |
+| `PredefinedVariant`                  | R23-11         | [x] Done     | f3c6350ab5 |
+| `DocumentationBlock`                 | R23-11         | [x] Done     | 7edaa72c74 |
+| `MultiLanguageVerbatim`              | R23-11         | [x] Done     | e3087c471e |
+| `List`                               | R23-11         | [x] Done     | dbf3446b07 |
 | `LabeledList`                        | R23-11         | [x] Done     | 0a6cf6b09d |
 | `LabeledItem`                        | R23-11         | [x] Done     | b414c541ec |
 | `IndentSample`                       | R23-11         | [x] Done     | 6d7514db32 |
@@ -2178,66 +2178,66 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **11/59** completed
+Status: **17/59** completed
 
-| Class Name                                             | Standard / XSD | Status      | Commit ID  |
-| ------------------------------------------------------ | -------------- | ----------- | ---------- |
-| `ApplicationDataPrototypeInSystemInstanceRef`          | R4.3.1         | [x] Done    | 9743bd6287 |
-| `ApplicationErrorMapping`                              | R4.1.3         | [x] Done    | 9fb6d8b27d |
-| `BswDebugInfo`                                         | R4.1.3         | [x] Done    | 0949c1468b |
-| `CanNmRangeConfig`                                     | R4.1.3         | [x] Done    | 4c00292328 |
-| `CanTpChannelModeType`                                 | R4.3.1         | [x] Done    | e756200e96 |
-| `ClientIdMapping`                                      | R4.1.3         | [x] Done    | d26d125221 |
-| `ClientServerArrayElementMapping`                      | R4.1.3         | [x] Done    | 68ae87bd2c |
-| `ClientServerArrayTypeMapping`                         | R4.1.3         | [x] Done    | 68ae87bd2c |
-| `ClientServerCompositeTypeMapping`                     | R4.1.3         | [x] Done    | 68ae87bd2c |
-| `ClientServerPrimitiveTypeMapping`                     | R23-11         | [ ] Pending | N/A        |
-| `ClientServerRecordElementMapping`                     | R4.1.3         | [x] Done    | 68ae87bd2c |
-| `ClientServerRecordTypeMapping`                        | R4.1.3         | [x] Done    | 68ae87bd2c |
-| `ClientServerToSignalGroupMapping`                     | R23-11         | [ ] Pending | N/A        |
-| `ComFindServiceGrant`                                  | R23-11         | [ ] Pending | N/A        |
-| `ComFindServiceGrantDesign`                            | R23-11         | [ ] Pending | N/A        |
-| `DataPrototypeInSystemRef`                             | R23-11         | [ ] Pending | N/A        |
-| `DataPrototypeWithApplicationDataTypeInSystemRef`      | R23-11         | [ ] Pending | N/A        |
-| `DiagnosticAccessPermissionValidityEnum`               | R23-11         | [ ] Pending | N/A        |
-| `DiagnosticClearEventBehaviorEnum`                     | R23-11         | [ ] Pending | N/A        |
-| `DiagnosticDataCaptureEnum`                            | R23-11         | [ ] Pending | N/A        |
-| `DiagnosticDataChangeTrigger`                          | R23-11         | [ ] Pending | N/A        |
-| `DiagnosticDtcChangeTrigger`                           | R23-11         | [ ] Pending | N/A        |
-| `DiagnosticEcuProps`                                   | R23-11         | [ ] Pending | N/A        |
-| `DiagnosticInitialEventStatusEnum`                     | R23-11         | [ ] Pending | N/A        |
-| `DiagnosticMasterToSlaveEventMappingSet`               | R23-11         | [ ] Pending | N/A        |
-| `DiagnosticMemoryDestinationMirror`                    | R23-11         | [ ] Pending | N/A        |
-| `DiagnosticResponseOnEventNeeds`                       | R23-11         | [ ] Pending | N/A        |
-| `DiagnosticResponseOnEventTrigger`                     | R23-11         | [ ] Pending | N/A        |
-| `DiagnosticStoreEventSupportEnum`                      | R23-11         | [ ] Pending | N/A        |
-| `DiscoveryTechnology`                                  | R23-11         | [ ] Pending | N/A        |
-| `DiscoveryTechnologyEnum`                              | R23-11         | [ ] Pending | N/A        |
-| `DltMessageCollectionSet`                              | R23-11         | [ ] Pending | N/A        |
-| `EcuInstanceProps`                                     | R23-11         | [ ] Pending | N/A        |
-| `EmptySignalMapping`                                   | R23-11         | [ ] Pending | N/A        |
-| `EnvironmentCaptureToReportingEnum`                    | R23-11         | [ ] Pending | N/A        |
-| `EthernetFrame`                                        | R23-11         | [ ] Pending | N/A        |
-| `IkeAuthenticationMethodEnum`                          | R23-11         | [ ] Pending | N/A        |
-| `ImplementationDataTypeElementInSystemRef`             | R23-11         | [ ] Pending | N/A        |
-| `KeyUsageRestrictionEnum`                              | R23-11         | [ ] Pending | N/A        |
-| `LinNmCluster`                                         | R23-11         | [ ] Pending | N/A        |
-| `LogicAddress`                                         | R23-11         | [ ] Pending | N/A        |
-| `ModeDeclarationGroupPrototypeInExecutableInstanceRef` | R23-11         | [ ] Pending | N/A        |
-| `NameTokenValueVariationPoint`                         | R23-11         | [ ] Pending | N/A        |
-| `RemotingTechnology`                                   | R23-11         | [ ] Pending | N/A        |
-| `RemotingTechnologyEnum`                               | R23-11         | [ ] Pending | N/A        |
-| `ReportBehaviorEnum`                                   | R23-11         | [ ] Pending | N/A        |
-| `SequenceCounterMapping`                               | R23-11         | [ ] Pending | N/A        |
-| `SerializationTechnology`                              | R23-11         | [ ] Pending | N/A        |
-| `SignalBasedMethodToISignalTriggeringMapping`          | R23-11         | [ ] Pending | N/A        |
-| `SignalIPduCounter`                                    | R23-11         | [ ] Pending | N/A        |
-| `SignalIPduReplication`                                | R23-11         | [ ] Pending | N/A        |
-| `SoAdConnectorType`                                    | R23-11         | [ ] Pending | N/A        |
-| `SoAdProtocolType`                                     | R23-11         | [ ] Pending | N/A        |
-| `SoftwareClusterDoipDiagnosticAddress`                 | R23-11         | [ ] Pending | N/A        |
-| `SOMEIPTransformerSessionHandlingEnum`                 | R23-11         | [ ] Pending | N/A        |
-| `SwcServiceDependencyInCompositionInstanceRef`         | R23-11         | [ ] Pending | N/A        |
-| `SwcToEcuMappingConstraint`                            | R23-11         | [ ] Pending | N/A        |
-| `SwcToEcuMappingConstraintType`                        | R23-11         | [ ] Pending | N/A        |
-| `XcpPdu`                                               | R23-11         | [ ] Pending | N/A        |
+| Class Name                                             | Standard / XSD | Status       | Commit ID  |
+| ------------------------------------------------------ | -------------- | ------------ | ---------- |
+| `ApplicationDataPrototypeInSystemInstanceRef`          | R4.3.1         | [x] Done     | 9743bd6287 |
+| `ApplicationErrorMapping`                              | R4.1.3         | [x] Done     | 9fb6d8b27d |
+| `BswDebugInfo`                                         | R4.1.3         | [x] Done     | 0949c1468b |
+| `CanNmRangeConfig`                                     | R4.1.3         | [x] Done     | 4c00292328 |
+| `CanTpChannelModeType`                                 | R4.3.1         | [x] Done     | e756200e96 |
+| `ClientIdMapping`                                      | R4.1.3         | [x] Done     | d26d125221 |
+| `ClientServerArrayElementMapping`                      | R4.1.3         | [x] Done     | 68ae87bd2c |
+| `ClientServerArrayTypeMapping`                         | R4.1.3         | [x] Done     | 68ae87bd2c |
+| `ClientServerCompositeTypeMapping`                     | R4.1.3         | [x] Done     | 68ae87bd2c |
+| `ClientServerPrimitiveTypeMapping`                     | R4.1.3         | [x] Done     | 6477d66faf |
+| `ClientServerRecordElementMapping`                     | R4.1.3         | [x] Done     | 68ae87bd2c |
+| `ClientServerRecordTypeMapping`                        | R4.1.3         | [x] Done     | 68ae87bd2c |
+| `ClientServerToSignalGroupMapping`                     | R4.1.3         | [x] Done     | 4e623c2775 |
+| `ComFindServiceGrant`                                  | R22-11         | [ ] Pending* | e64f43713a |
+| `ComFindServiceGrantDesign`                            | R22-11         | [ ] Pending  | N/A        |
+| `DataPrototypeInSystemRef`                             | R4.3.1         | [ ] Pending  | N/A        |
+| `DataPrototypeWithApplicationDataTypeInSystemRef`      | R4.3.1         | [ ] Pending  | N/A        |
+| `DiagnosticAccessPermissionValidityEnum`               | R4.3.1         | [ ] Pending  | N/A        |
+| `DiagnosticClearEventBehaviorEnum`                     | R4.3.1         | [ ] Pending  | N/A        |
+| `DiagnosticDataCaptureEnum`                            | R4.3.1         | [ ] Pending  | N/A        |
+| `DiagnosticDataChangeTrigger`                          | R4.3.1         | [ ] Pending  | N/A        |
+| `DiagnosticDtcChangeTrigger`                           | R4.3.1         | [ ] Pending  | N/A        |
+| `DiagnosticEcuProps`                                   | R4.3.1         | [ ] Pending  | N/A        |
+| `DiagnosticInitialEventStatusEnum`                     | R4.3.1         | [ ] Pending  | N/A        |
+| `DiagnosticMasterToSlaveEventMappingSet`               | R23-11         | [ ] Pending  | N/A        |
+| `DiagnosticMemoryDestinationMirror`                    | R4.3.1         | [ ] Pending  | N/A        |
+| `DiagnosticResponseOnEventNeeds`                       | R4.3.1         | [ ] Pending  | N/A        |
+| `DiagnosticResponseOnEventTrigger`                     | R4.3.1         | [ ] Pending  | N/A        |
+| `DiagnosticStoreEventSupportEnum`                      | R23-11         | [ ] Pending  | N/A        |
+| `DiscoveryTechnology`                                  | R4.1.3         | [ ] Pending  | N/A        |
+| `DiscoveryTechnologyEnum`                              | R4.1.3         | [ ] Pending  | N/A        |
+| `DltMessageCollectionSet`                              | R23-11         | [ ] Pending  | N/A        |
+| `EcuInstanceProps`                                     | R23-11         | [ ] Pending  | N/A        |
+| `EmptySignalMapping`                                   | R4.1.3         | [x] Done     | 4e623c2775 |
+| `EnvironmentCaptureToReportingEnum`                    | R23-11         | [ ] Pending  | N/A        |
+| `EthernetFrame`                                        | R4.1.3         | [ ] Pending  | N/A        |
+| `IkeAuthenticationMethodEnum`                          | R23-11         | [ ] Pending  | N/A        |
+| `ImplementationDataTypeElementInSystemRef`             | R4.3.1         | [ ] Pending  | N/A        |
+| `KeyUsageRestrictionEnum`                              | R23-11         | [ ] Pending  | N/A        |
+| `LinNmCluster`                                         | R4.3.1         | [ ] Pending  | N/A        |
+| `LogicAddress`                                         | R4.1.3         | [ ] Pending  | N/A        |
+| `ModeDeclarationGroupPrototypeInExecutableInstanceRef` | R22-11         | [ ] Pending  | N/A        |
+| `NameTokenValueVariationPoint`                         | R23-11         | [ ] Pending  | N/A        |
+| `RemotingTechnology`                                   | R4.1.3         | [ ] Pending  | N/A        |
+| `RemotingTechnologyEnum`                               | R4.1.3         | [ ] Pending  | N/A        |
+| `ReportBehaviorEnum`                                   | R4.3.1         | [ ] Pending  | N/A        |
+| `SequenceCounterMapping`                               | R4.1.3         | [x] Done     | 4e623c2775 |
+| `SerializationTechnology`                              | R4.1.3         | [ ] Pending  | N/A        |
+| `SignalBasedMethodToISignalTriggeringMapping`          | R23-11         | [ ] Pending  | N/A        |
+| `SignalIPduCounter`                                    | R4.3.1         | [ ] Pending  | N/A        |
+| `SignalIPduReplication`                                | R4.3.1         | [ ] Pending  | N/A        |
+| `SoAdConnectorType`                                    | R23-11         | [ ] Pending  | N/A        |
+| `SoAdProtocolType`                                     | R23-11         | [ ] Pending  | N/A        |
+| `SoftwareClusterDoipDiagnosticAddress`                 | R22-11         | [ ] Pending  | N/A        |
+| `SOMEIPTransformerSessionHandlingEnum`                 | R4.3.1         | [ ] Pending  | N/A        |
+| `SwcServiceDependencyInCompositionInstanceRef`         | R4.2.1         | [ ] Pending  | N/A        |
+| `SwcToEcuMappingConstraint`                            | R4.1.3         | [ ] Pending  | N/A        |
+| `SwcToEcuMappingConstraintType`                        | R4.1.3         | [x] Done     | 0a88bb0253 |
+| `XcpPdu`                                               | R4.1.3         | [x] Done     | e6a21251e2 |

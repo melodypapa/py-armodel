@@ -5514,6 +5514,19 @@ No deviations — all four Table 4.2 `Attribute` rows modeled 1:1 in displayed o
 
 **Note:** Synced 2026-12-15 from R4.1.3 Table 5.22 (page 135 confirmed with `pdf_page.py`). Normalized the PDF-extraction space-wrapped identifier (`systemSig nal` → `systemSignal`) per XSD `mmt.qualifiedName="ClientIdMapping.systemSignal"`; accessor naming matches the already user-confirmed sibling `ApplicationErrorMapping` (same module/corpus/XSD shape, audit `NAME` hand-off). Most-derived base `ARObject`; class docstring and the single member Note copied verbatim. Reader/writer reach `readARObject`/`writeARObject` exactly once each and read/write the one XSD group element `SYSTEM-SIGNAL-REF`. No integration fixture carries this element (round-trip covered by the parser/writer test files). Stamp withheld — written only after 9b confirmation.
 
+## `ClientServerPrimitiveTypeMapping`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.1.3)  | **page:** 136 (Table 5.26)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::DataMapping`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/DataMapping.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `ClientServerPrimitiveTypeMapping` (class) | `ARObject` | `ClientServerPrimitiveTypeMapping` | `ARObject` | class | `legacy (R4.1.3 Table 5.26, p.136); removed in R23-11, kept because the R23-11 XSD still declares it` — group `CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING` (`AUTOSAR_00052.xsd` L17686) and complexType (L17722) both carry `atp.Status="removed"`; no R23-11 table, but R4.1.3 documents the class, so a schema-valid document carrying it must round-trip |
+| `argument` | `Optional[RefType]` | `argument` | `ArgumentDataPrototype` | ref | multiplicity: PDF table says `1`, XSD element `ARGUMENT-REF` is `minOccurs="0"` → `Optional[RefType]` (0..1) — accepted XSD-vs-table discrepancy; audit `NAME` hand-off: field verbatim from the spec `Attribute` column, no `Ref` suffix (matches XSD `mmt.qualifiedName="ClientServerPrimitiveTypeMapping.argument"`) |
+| `systemSignal` | `Optional[RefType]` | `systemSignal` | `SystemSignal` | ref | multiplicity: PDF table says `1`, XSD element `SYSTEM-SIGNAL-REF` is `minOccurs="0"` → `Optional[RefType]` (0..1) — accepted XSD-vs-table discrepancy; audit `NAME` hand-off: space-wrap `systemSig nal` normalized per XSD `mmt.qualifiedName="ClientServerPrimitiveTypeMapping.systemSignal"` |
+
+**Note:** Synced 2026-12-16 from R4.1.3 Table 5.26 (p.136 confirmed with `pdf_page.py`). Class `Note` and both member Notes copied verbatim. Most-derived base `ARObject` (R4.1.3 `Base` row; R23-11 complexType sequences `AR:AR-OBJECT` → own group). Parent attachment `ClientServerToSignalGroupMapping.primitiveTypeMapping` is absent from R23-11 while its XSD group still declares the `PRIMITIVE-TYPE-MAPPINGS` wrapper (Rule 0019 legacy combine) — recorded on that class's own queued row, not modeled here. Reader/writer reach `readARObject`/`writeARObject` exactly once each and read/write the two XSD group elements in sequence order. No integration fixture carries this element (round-trip covered by the parser/writer test files). Stamp withheld — written only after 9b confirmation.
+
 ## `ClientServerCompositeTypeMapping`
 - **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.1.3)  | **page:** 136 (Table 5.27)
 - **Package:** `M2::AUTOSARTemplates::SystemTemplate::DataMapping`
@@ -5628,3 +5641,85 @@ No deviations — all four Table 4.2 `Attribute` rows modeled 1:1 in displayed o
 | `channelMode` | `Optional[CanTpChannelModeType]` | `channelMode` | `CanTpChannelModeType` | attr `1` | `legacy (R4.3.1 Table 6.199, p.389); removed in R23-11, kept because the R23-11 XSD still declares it` — dropped from the R23-11 `CanTpChannel` table (Table 6.252) while XSD `CAN-TP-CHANNEL` group still declares `CHANNEL-MODE` (`atp.Status="removed"` since 4.4.0, xsd line 15667); set/get accessor (`CanTpChannelModeType` has no short name). Base writer emits `CHANNEL-MODE`; R23-11 writer override omits it with a warning (Rule 0030). |
 
 **Note:** Synced 2026-12-15 from R4.3.1 Table 6.200 (page 389), the newest corpus carrying the enum table (R4.1.3/R4.2.1 also carry it); space-wrapped PDF literals (`fullDuplex Mode`, `halfDuplex Mode`) normalized per XSD `mmt.qualifiedName`. Values are the exact `CAN-TP-CHANNEL-MODE-TYPE--SIMPLE` XSD facets. Class docstring and both literal descriptions copied verbatim. No own XML element — the enum is serialized as the text value of `CanTpChannel.channelMode` (`CHANNEL-MODE`), following the sibling `CanTpAddressingFormatType`/`ADDRESSING-FORMAT` pattern. Both literals stay in the active tuple (active PDF rows); the R23-11 XSD `removed` status is class-level and the tokens remain schema-valid. Attached through the `CanTpChannel.channelMode` legacy combine member (dual `# Spec:` line, R4.3.1 release column), which also fixes a pre-existing XSD-REMOVED gap on `CanTpChannel`. Round-trip covered by the parser/writer test files; no integration fixture carries `CHANNEL-MODE`. Stamped `# Spec verified: R4.3.1` after 9b confirmation 2026-12-15.
+
+## `XcpPdu`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.1.3)  | **page:** 188 (Table 6.25)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::Fibex::FibexCore::CoreCommunication`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/Fibex/FibexCore/CoreCommunication/__init__.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `XcpPdu` (class) | `IPdu` | `XcpPdu` | `ARObject,CollectableElement,FibexElement,IPdu,Identifiable,MultilanguageReferrable,PackageableElement,Pdu,Referrable` | class | `legacy (R4.1.3 Table 6.25, p.188); obsolete in R4.1.3, removed in R4.2.1+ (XSD tag carries atp.StatusRevisionBegin=4.1.2), kept because the R23-11/R26-11 XSD still declares it` — group + complexType `XCP-PDU` (`AUTOSAR_00052.xsd` L130950 / L130962) both carry `atp.Status="removed"`; no R23-11 table, but R4.1.3 documents the class, so a schema-valid document carrying `<XCP-PDU>` in an AR-PACKAGE must round-trip |
+
+**Note:** Synced from R4.1.3 Table 6.25 (page 188 confirmed with `pdf_page.py`), the only corpus carrying the table. Class header is `Class` (not Enumeration); the table has no `Attribute` rows (only the `-` header row) and the XSD `XCP-PDU` group is an empty `<xsd:sequence/>` in both R4.1.3 (L56367) and R23-11 (L130950) — XcpPdu adds no own members. Most-derived spec base `IPdu` (`class XcpPdu(IPdu)`, standing decision #4); class docstring copied verbatim from the R4.1.3 Note including the `Tags:` tail. Module resolved from the spec `Package` row (Rule 0007): the generated backlog hint `Fibex.py (new file)` is wrong — the non-leaf `Fibex/FibexCore/CoreCommunication/__init__.py` already holds the sibling IPdu subclasses. `XCP-PDU` is a package-level element (R23-11 XSD AR-PACKAGE choice L5519), so no parent combine member is needed: `ARPackage.createXcpPdu`, parser `XCP-PDU` dispatch and writer `isinstance(XcpPdu)` dispatch were added alongside `readXcpPdu`/`writeXcpPdu` (which call `readIPdu`/`writeIPdu` exactly once for the inherited levels). Round-trip covered by the parser/writer test files plus a document-level save/load with XSD validation ON; no integration fixture carries `XCP-PDU`. Marker withheld pending explicit 9b confirmation.
+
+
+## `EmptySignalMapping`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.1.3)  | **page:** 136 (Table 5.25)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::DataMapping`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/DataMapping.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `EmptySignalMapping` (class) | `ARObject` | `EmptySignalMapping` | `ARObject` | class | `legacy (R4.1.3 Table 5.25, p.136); removed in R23-11, kept because the R23-11 XSD still declares it` — group `EMPTY-SIGNAL-MAPPING` (`AUTOSAR_00052.xsd` L53901) and complexType (L53925) both carry `atp.Status="removed"`; no R23-11 table, but R4.1.3 documents the class, so a schema-valid document carrying `<EMPTY-SIGNAL>` must round-trip |
+| `systemSignal` | `Optional[RefType]` | `systemSignal` | `SystemSignal` | ref | multiplicity: PDF table says `1`, XSD element `SYSTEM-SIGNAL-REF` is `minOccurs="0"` → `Optional[RefType]` (0..1) — accepted XSD-vs-table discrepancy; audit `NAME` hand-off: space-wrap `systemSig nal` normalized per XSD `mmt.qualifiedName="EmptySignalMapping.systemSignal"` |
+
+**Note:** Synced 2026-12-16 from R4.1.3 Table 5.25 (p.136), the only corpus carrying the table. Most-derived base `ARObject`; class Note and the single member Note copied verbatim. Reader/writer reach `readARObject`/`writeARObject` once each and read/write `SYSTEM-SIGNAL-REF`. `readSystemMappingDataMappings`/`writeSystemMappingDataMappings` dispatch added for the parent's `DATA-MAPPINGS` wrapper. No integration fixture carries `EMPTY-SIGNAL` (round-trip covered by the parser/writer test files). Marker withheld pending explicit 9b confirmation.
+
+## `SequenceCounterMapping`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.1.3)  | **page:** 135 (Table 5.23)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::DataMapping`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/DataMapping.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `SequenceCounterMapping` (class) | `ARObject` | `SequenceCounterMapping` | `ARObject` | class | `legacy (R4.1.3 Table 5.23, p.135); removed in R23-11, kept because the R23-11 XSD still declares it` — group `SEQUENCE-COUNTER-MAPPING` (`AUTOSAR_00052.xsd` L104970) and complexType (L104995) both carry `atp.Status="removed"`; no R23-11 table, but R4.1.3 documents the class, so a schema-valid document carrying `<SEQUENCE-COUNTER>` must round-trip |
+| `systemSignal` | `Optional[RefType]` | `systemSignal` | `SystemSignal` | ref | multiplicity: PDF table says `1`, XSD element `SYSTEM-SIGNAL-REF` is `minOccurs="0"` → `Optional[RefType]` (0..1) — accepted XSD-vs-table discrepancy; audit `NAME` hand-off: space-wrap `systemSig nal` normalized per XSD `mmt.qualifiedName="SequenceCounterMapping.systemSignal"` |
+
+**Note:** Synced 2026-12-16 from R4.1.3 Table 5.23 (p.135), the only corpus carrying the table. Most-derived base `ARObject`; class Note and the single member Note copied verbatim. Reader/writer reach `readARObject`/`writeARObject` once each and read/write `SYSTEM-SIGNAL-REF`. `readSystemMappingDataMappings`/`writeSystemMappingDataMappings` dispatch added for the parent's `DATA-MAPPINGS` wrapper. No integration fixture carries `SEQUENCE-COUNTER` (round-trip covered by the parser/writer test files). Marker withheld pending explicit 9b confirmation.
+
+## `ClientServerToSignalGroupMapping`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.1.3)  | **page:** 133 (Table 5.21)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::DataMapping`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/DataMapping.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `ClientServerToSignalGroupMapping` (class) | `DataMapping` | `ClientServerToSignalGroupMapping` | `ARObject,DataMapping` | class | `legacy (R4.1.3 Table 5.21, p.133); removed in R23-11, kept because the R23-11 XSD still declares it` — group `CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING` (`AUTOSAR_00052.xsd` L17852) and complexType (L17946) both carry `atp.Status="removed"`; no R23-11 table, but R4.1.3 documents the class, so a schema-valid document carrying `<CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING>` in `SystemMapping.dataMappings` must round-trip |
+| `applicationError` | `Optional[ApplicationErrorMapping]` | `application Error` | `ApplicationErrorMapping` | aggr | `legacy (R4.1.3 Table 5.21, p.133); removed in R23-11, kept because the R23-11 XSD still declares it` — element `APPLICATION-ERROR` (L17863, `atp.Status="removed"`); space-wrap normalized per XSD `mmt.qualifiedName` |
+| `clientID` | `Optional[ClientIdMapping]` | `clientID` | `ClientIdMapping` | aggr | `legacy (R4.1.3 Table 5.21, p.133); removed in R23-11, kept because the R23-11 XSD still declares it` — element `CLIENT-ID` (L17869, `atp.Status="removed"`) |
+| `compositeTypeMappings` | `List[ClientServerCompositeTypeMapping]` | `composite TypeMappi ng` | `ClientServerCompositeTypeMapping` | aggr | `legacy (R4.1.3 Table 5.21, p.133); removed in R23-11, kept because the R23-11 XSD still declares it` — wrapper `COMPOSITE-TYPE-MAPPINGS` (L17875, `atp.Status="removed"`), choice of ARRAY/RECORD type mappings |
+| `emptySignal` | `Optional[EmptySignalMapping]` | `emptySign al` | `EmptySignalMapping` | aggr | `legacy (R4.1.3 Table 5.21, p.133); removed in R23-11, kept because the R23-11 XSD still declares it` — element `EMPTY-SIGNAL` (L17887, `atp.Status="removed"`); child synced in this batch so no Rule 0001.10 placeholder remains |
+| `primitiveTypeMappings` | `List[ClientServerPrimitiveTypeMapping]` | `primitiveTy peMapping` | `ClientServerPrimitiveTypeMapping` | aggr | `legacy (R4.1.3 Table 5.21, p.133); removed in R23-11, kept because the R23-11 XSD still declares it` — wrapper `PRIMITIVE-TYPE-MAPPINGS` (L17900, `atp.Status="removed"`) |
+| `sequenceCounter` | `Optional[SequenceCounterMapping]` | `sequence Counter` | `SequenceCounterMapping` | aggr | `legacy (R4.1.3 Table 5.21, p.133); removed in R23-11, kept because the R23-11 XSD still declares it` — element `SEQUENCE-COUNTER` (L17937, `atp.Status="removed"`); child synced in this batch so no Rule 0001.10 placeholder remains |
+| `mappedOperationIRef` | `Optional[OperationInSystemInstanceRef]` | `mappedOp eration` | `ClientServerOperation` | iref | space-wrap normalized per XSD `mmt.qualifiedName="ClientServerToSignalGroupMapping.mappedOperation"`; XSD type `OPERATION-IN-SYSTEM-INSTANCE-REF` (no `atp.Status="removed"` on this element) |
+| `requestGroupRef` / `responseGroupRef` | `Optional[RefType]` | `requestGro up` / `responseG roup` | `SystemSignalGroup` | ref | multiplicity: PDF says `1` on responseGroup, XSD `RESPONSE-GROUP-REF` is `minOccurs="0"` → `Optional[RefType]` (0..1) — accepted XSD-vs-table discrepancy; ref-kind suffix per Rule 0001.5 |
+
+**Note:** Synced 2026-12-16 from R4.1.3 Table 5.21 (p.133), the only corpus carrying the table. The Package row is blank in the markdown render and its value spills into the leading cell of the Note row (`M2::AUTOSARTemplates::SystemTemplate::DataMapping`); the package prefix was dropped from the class docstring per the `ClientIdMapping` sibling convention — audit `LOCATION` INFO hand-off answered by the XSD comment on `CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING` (L17852) and the queue's `spec package:` line. Most-derived base `DataMapping` (`Base` row `ARObject,DataMapping`; complexType sequences AR-OBJECT → DATA-MAPPING → own group). Class Note carries an `atp.Status=obsolete` Tags tail, kept verbatim (audit `DOC` INFO). All 9 XSD group elements are read and written in displayed/XSD order; reader/writer reach `readDataMapping`/`writeDataMapping` for the inherited level and dispatch all aggregated child helpers. `readSystemMappingDataMappings`/`writeSystemMappingDataMappings` dispatch added for `SystemMapping.dataMappings`. No integration fixture carries `CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING` (round-trip covered by parser/writer tests). Marker withheld pending explicit 9b confirmation.
+
+
+## `ComFindServiceGrant`
+- **PDF:** none (XSD-only; no `Class` table in any repo corpus)  | **page:** n/a
+- **Package:** `M2::AUTOSARTemplates::AdaptivePlatform::PlatformModuleDeployment::IdentityAccessManagement`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment/__init__.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `ComFindServiceGrant` (class) | `ARElement` | `ComFindServiceGrant` | — (XSD-only) | class | `legacy (R22-11 AUTOSAR_00051.xsd `COM-FIND-SERVICE-GRANT` L18973, atp.Status="candidate"); removed in R23-11, kept because the R23-11 XSD still declares it` — group `COM-FIND-SERVICE-GRANT` (`AUTOSAR_00052.xsd` L19344) and complexType (L19381) both carry `atp.Status="removed"`; no PDF/markdown table in any corpus, so last live release XSD + R23-11 `xsd:documentation` are the Step 1 source |
+| `designRef` | `Optional[RefType]` | `design` | — (XSD-only) | ref | `legacy (R22-11 AUTOSAR_00051.xsd); removed in R23-11, kept because the R23-11 XSD still declares it` — `DESIGN-REF` (L19351, `atp.Status="removed"`, DEST `COM-FIND-SERVICE-GRANT-DESIGN--SUBTYPES-ENUM`); Rule 0001.5 `Ref` suffix; DEST target class not yet modeled, so plain `RefType` (no Rule 0001.10 placeholder needed) |
+| `serviceInstanceRef` | `Optional[RefType]` | `serviceInstance` | — (XSD-only) | ref | `legacy (R22-11 AUTOSAR_00051.xsd); removed in R23-11, kept because the R23-11 XSD still declares it` — `SERVICE-INSTANCE-REF` (L19365, `atp.Status="removed"`, DEST `ADAPTIVE-PLATFORM-SERVICE-INSTANCE--SUBTYPES-ENUM`); Rule 0001.5 `Ref` suffix; DEST target class not yet modeled, so plain `RefType` |
+
+**Note:** Synced 2026-12-16 from the XSD only — no `Class` table in `autosar/*/markdown` or the external `../autosar_standard` corpus. Most-derived modeled base `ARElement` (the XSD's `GRANT` group is an empty marker, unmodeled per Rule 0015; audit `XSD-BASE` INFO hand-off). Module resolved by Rule 0007 to the non-leaf `AdaptivePlatform/PlatformModuleDeployment/__init__.py` — the queue's `PlatformModuleDeployment.py (new file)` hint is wrong; audit `LOCATION` INFO hand-off answered by the XSD comment (L19342) and the queue `spec package:` line. Package-level element (AR-PACKAGE choice L4993) ⇒ `ARPackage.createComFindServiceGrant`, parser `COM-FIND-SERVICE-GRANT` dispatch and writer `isinstance(ComFindServiceGrant)` dispatch added. `# XSD verified: AUTOSAR_00052.xsd` marker withheld pending explicit 9b confirmation.
+
+
+## `SwcToEcuMappingConstraintType`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.1.3)  | **page:** 108 (Table 5.8)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::SWmapping`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/SWmapping.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `SwcToEcuMappingConstraintType` (class) | `AREnum` | `SwcToEcuMappingConstraintType` | Enumeration | class | `legacy (R4.1.3 Table 5.8, p.108); removed in R23-11 (atp.StatusRevisionBegin=4.3.0), kept because the R23-11/R26-11 XSD still declares the complexType and both facets` — no R23-11 table, but R4.1.3 documents the enum, so a schema-valid document carrying `SWC-TO-ECU-MAPPING-CONSTRAINT-TYPE` must round-trip |
+| `ENUM_DEDICATED` / `ENUM_EXCLUSIVE` | str facets | `dedicated` / `exclusive` | — | literal | Active R4.1.3 PDF literals; `atp.Status="removed"` in R23-11/R26-11 XSD (since 4.3.0) — kept in the active tuple per Rule 0011 (same pattern as `CanTpChannelModeType`) |
+
+**Note:** Synced 2026-12-16 from R4.1.3 Table 5.8 (p.108), the only corpus carrying the table (R22-11/R23-11/R26-11 checked). Enumeration header ⇒ `AREnum` with 2 literals in displayed/XSD facet order (DEDICATED idx 0, EXCLUSIVE idx 1); class Note verbatim. Steps 5/6 N/A — standalone enum serialized as the `SWC-TO-ECU-MAPPING-CONSTRAINT-TYPE` value on the consuming `SwcToEcuMappingConstraint.swcToEcuMappingConstraintType` (XSD L118048; consuming class still queued in Group37). Marker withheld pending explicit 9b confirmation.
