@@ -12,13 +12,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 889 | 45.0% |
+| [x] Done | 890 | 45.0% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 930 | 47.1% |
 | [ ] Implemented | 101 | 5.1% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 40 | 2.0% |
+| [ ] Pending | 39 | 2.0% |
 
 | Class Name                                              | Standard / XSD       | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -1773,7 +1773,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SwcModeManagerErrorEvent`                              | R23-11               | [ ] Deferred| 545278ad92                               | Group29          |
 | `SwcModeSwitchEvent`                                    | R23-11               | [ ] Deferred| 8ea809a12f                               | Group28          |
 | `SwcServiceDependency`                                  | R23-11               | [ ] Deferred| 38630f7a82                               | Group29          |
-| `SwcServiceDependencyInCompositionInstanceRef`          | R4.2.1               | [ ] Pending | N/A                                      | Group37          |
+| `SwcServiceDependencyInCompositionInstanceRef`          | R4.2.1               | [x] Done    | 51be1ba297                               | Group37          |
 | `SwcSupportedFeature`                                   | R23-11               | [x] Done    | 7c67628122                               | Group2           |
 | `SwcTiming`                                             | R23-11               | [ ] Deferred| N/A                                      | Group35          |
 | `SwcToApplicationPartitionMapping`                      | R23-11               | [ ] Deferred| 8323feb0a2                               | Group30          |

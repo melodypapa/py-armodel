@@ -2178,7 +2178,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **18/59** completed
+Status: **19/59** completed
 
 | Class Name                                             | Standard / XSD | Status       | Commit ID  |
 | ------------------------------------------------------ | -------------- | ------------ | ---------- |
@@ -2237,7 +2237,7 @@ Status: **18/59** completed
 | `SoAdProtocolType`                                     | R23-11         | [ ] Pending  | N/A        |
 | `SoftwareClusterDoipDiagnosticAddress`                 | R22-11         | [ ] Pending  | N/A        |
 | `SOMEIPTransformerSessionHandlingEnum`                 | R4.3.1         | [ ] Pending  | N/A        |
-| `SwcServiceDependencyInCompositionInstanceRef`         | R4.2.1         | [ ] Pending  | N/A        |
+| `SwcServiceDependencyInCompositionInstanceRef`         | R4.2.1         | [x] Done     | 51be1ba297 |
 | `SwcToEcuMappingConstraint`                            | R4.2.1         | [x] Done     | 13dce50f8b |
 | `SwcToEcuMappingConstraintType`                        | R4.1.3         | [x] Done     | 0a88bb0253 |
 | `XcpPdu`                                               | R4.1.3         | [x] Done     | e6a21251e2 |
