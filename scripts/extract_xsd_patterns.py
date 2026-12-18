@@ -10,7 +10,7 @@ from pathlib import Path
 
 from lxml import etree
 
-XSD_PATH = Path("autosar/R23-11/xsd/AUTOSAR_00052.xsd")
+XSD_PATH = Path("src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd")
 SRC_PATH = Path("src/armodel/models/M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py")
 NS = {"xsd": "http://www.w3.org/2001/XMLSchema"}
 

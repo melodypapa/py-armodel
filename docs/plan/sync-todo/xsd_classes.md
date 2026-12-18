@@ -2,7 +2,7 @@
 
 Every class whose node in `hierarchy_tree.md` is tagged `(XSD)` — no Class/Enumeration
 table in either the R23-11 or R4.3.1 markdown corpus; spec source is the R23-11 XSD
-(`autosar/R23-11/xsd/AUTOSAR_00052.xsd`).
+(`src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd`).
 
 Excluded from the table: the atpVariation-generated variation-point containers
 (`*Content` / `*Conditional` classes whose XSD documentation reads "This element was

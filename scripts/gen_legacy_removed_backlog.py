@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SYNC = ROOT / "docs/plan/sync-todo"
-XSD = ROOT / "autosar/R23-11/xsd/AUTOSAR_00052.xsd"
+XSD = ROOT / "src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd"
 XSD_NS = "{http://www.w3.org/2001/XMLSchema}"
 REMOVED = 'atp.Status="removed"'
 
@@ -291,7 +291,7 @@ def write_group37(classes):
     lines = [
         '# Sync todo: Group 37 — legacy `atp.Status="removed"` backlog (still declared by the release XSD)',
         "",
-        "Every class / member that `autosar/R23-11/xsd/AUTOSAR_00052.xsd` still declares with",
+        "Every class / member that `src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd` still declares with",
         '`atp.Status="removed"` passes XSD validation, so an ARXML carrying it must parse and round-trip:',
         "the class has to be modeled even though the R23-11 markdown corpus no longer carries its table",
         "(Rule 0015, Rule 0019 legacy merge, Rule 0032 `XSD-REMOVED`). This queue is the class-level part of that",

@@ -1,7 +1,7 @@
 """Writer/reader round-trip tests for E2EProfileCompatibilityProps (Table 4.93, p.202).
 
 The expected XML uses the XSD-valid element spellings from
-``autosar/R23-11/xsd/AUTOSAR_00052.xsd`` (group E-2-E-PROFILE-COMPATIBILITY-PROPS).
+``src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd`` (group E-2-E-PROFILE-COMPATIBILITY-PROPS).
 The class is aggregated by ARPackage.element, so the round-trip goes through the
 ARPackage dispatch on both sides.
 """

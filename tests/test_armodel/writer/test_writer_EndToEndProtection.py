@@ -1,7 +1,7 @@
 """Writer/reader round-trip tests for EndToEndProtection (Swc TPS Table 4.97, p.215).
 
 The expected XML uses the XSD-valid element spellings and order from the group
-END-TO-END-PROTECTION in ``autosar/R23-11/xsd/AUTOSAR_00052.xsd``: after the
+END-TO-END-PROTECTION in ``src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd``: after the
 IDENTIFIABLE group content, END-TO-END-PROFILE, then the two wrapper lists,
 then VARIATION-POINT (sequenceOffset 10000). The class is aggregated by
 EndToEndProtectionSet.endToEndProtection, so the save/load round-trip goes

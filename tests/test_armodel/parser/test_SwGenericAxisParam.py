@@ -2,7 +2,7 @@
 Reader tests for SwGenericAxisParam (Table 5.53, p.356).
 
 The XML snippets use the XSD-valid element spellings from
-``autosar/R23-11/xsd/AUTOSAR_00052.xsd`` (group SW-GENERIC-AXIS-PARAM,
+``src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd`` (group SW-GENERIC-AXIS-PARAM,
 complexType SW-GENERIC-AXIS-PARAM). SwGenericAxisParam has no standalone
 dispatch — it is read through its aggregator SwAxisGeneric
 (``getSwAxisGeneric``), which is reached from ``getSwAxisIndividual``.

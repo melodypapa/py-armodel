@@ -17,7 +17,7 @@ from armodel.parser.arxml_parser import ARXMLParser
 from armodel.validation.validator import ARXMLValidator
 from armodel.writer.arxml_writer import ARXMLWriter
 
-R3_XSD = Path(__file__).resolve().parents[3] / "autosar/R3.2.3/xsd/AUTOSAR.xsd"
+R3_XSD = Path(__file__).resolve().parents[3] / "src/armodel/validation/schemas/R3.2.3/AUTOSAR.xsd"
 _XS = "{http://www.w3.org/2001/XMLSchema}"
 LEGACY_NS = "http://autosar.org"
 XSD_NS = "http://autosar.org/3.2.3"
