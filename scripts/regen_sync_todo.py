@@ -251,8 +251,13 @@ def standard_for(name, src_name, header_line, block, standard_index):
     """
     stamp_values, releases, xsd_classes = standard_index
     stamped = stamp_values.get(src_name)
-    if stamped:
-        return xsd_release(stamped) or stamped
+    # `# Spec verified: <release>` makes a class Done — the src stamp is authoritative.
+    # `# XSD verified: <xsd-file>` does NOT count as Done (Rule 0002 / status legend):
+    # for those rows resolve the plan release from the spec corpora / row provenance,
+    # never from the src stamp. Otherwise a legacy class removed in R23-11 would be
+    # reported as R23-11 merely because AUTOSAR_00052.xsd owns the marker.
+    if stamped and not stamped.lower().endswith(".xsd"):
+        return stamped
     documented = DOCUMENTED_IN_RE.findall(header_line)
     if documented:
         return newest_release(documented)
@@ -270,6 +275,9 @@ def standard_for(name, src_name, header_line, block, standard_index):
     release = newest_release(releases.get(name, set()))
     if release:
         return release
+    # No spec-derived release detectable — fall back to the stamped XSD's own release.
+    if stamped:
+        return xsd_release(stamped) or stamped
     if name in xsd_classes or XSD_NAME in header_line:
         return xsd_release(XSD_NAME) or XSD_NAME
     return UNKNOWN_STANDARD

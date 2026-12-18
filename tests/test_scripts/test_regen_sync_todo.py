@@ -337,6 +337,15 @@ def test_standard_for_legacy_xsd_only_uses_last_live_release():
     assert MODULE.last_live_release("NoSuchClass") is None
 
 
+def test_standard_for_xsd_stamp_is_not_authoritative():
+    """`# XSD verified:` is not Done — resolve from the spec/legacy row, not the src stamp."""
+    header = (
+        "- [x] `SoftwareClusterDoipDiagnosticAddress` — ARObject — legacy: R23-11 XSD " '`SOFTWARE-CLUSTER-DOIP-DIAGNOSTIC-ADDRESS` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)'
+    )
+    index = ({"SoftwareClusterDoipDiagnosticAddress": "AUTOSAR_00052.xsd"}, {}, set())
+    assert MODULE.standard_for("SoftwareClusterDoipDiagnosticAddress", "SoftwareClusterDoipDiagnosticAddress", header, "", index) == "R22-11"
+
+
 def test_standard_for_stamp_beats_documented_in():
     """A Done row's src stamp stays authoritative even when its header names a documenting corpus."""
     index = ({"Foo": "R4.1.3"}, {}, set())
