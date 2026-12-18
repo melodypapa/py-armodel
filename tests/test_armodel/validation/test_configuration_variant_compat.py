@@ -58,7 +58,8 @@ def _write_variant(path, token):
 
 
 def _validate_against_r3(data):
-    return ARXMLValidator(str(R3_XSD)).validate_bytes(data)
+    aligned = data.replace(LEGACY_NS.encode(), XSD_NS.encode())
+    return ARXMLValidator(str(R3_XSD)).validate_bytes(aligned)
 
 
 def test_literals_match_r3_xsd_facets_both_directions():

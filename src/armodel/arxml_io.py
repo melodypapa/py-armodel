@@ -8,7 +8,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.parser.arxml_parser_r4_3_1 import ARXMLParserR4_3_1
 from armodel.parser.arxml_parser_r23_11 import ARXMLParserR23_11
-from armodel.release import DEFAULT_RELEASE, R4_NAMESPACE, release_from_schema_location, releases_for_namespace
+from armodel.release import DEFAULT_RELEASE, release_from_schema_location
 from armodel.writer.arxml_writer import ARXMLWriter
 from armodel.writer.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
 from armodel.writer.arxml_writer_r23_11 import ARXMLWriterR23_11
@@ -28,37 +28,14 @@ _WRITERS: Dict[str, Type[ARXMLWriter]] = {
 }
 
 
-def _release_from_root_namespace(element, filename: str) -> Optional[str]:
-    if not isinstance(element.tag, str) or not element.tag.startswith("{"):
-        return None
-    namespace = element.tag[1 : element.tag.index("}")]
-    candidates = releases_for_namespace(namespace)
-    if not candidates:
-        return None
-    if len(candidates) == 1:
-        return candidates[0]
-    release = candidates[-1]
-    if namespace != R4_NAMESPACE:
-        logger.warning(
-            "Root namespace <%s> matches the AUTOSAR releases <%s> in <%s>; assuming the latest <%s>",
-            namespace,
-            ", ".join(candidates),
-            filename,
-            release,
-        )
-    return release
-
-
 def sniff_release(filename: str) -> Optional[str]:
-    """Reads the release from the document's own xsi:schemaLocation or root namespace."""
+    """Reads the release from the document's own xsi:schemaLocation."""
     for _, element in ET.iterparse(filename, events=("start",)):
         local_name = element.tag.rsplit("}", 1)[-1]
         if local_name != "AUTOSAR":
             logger.debug("No AUTOSAR root element found in <%s>" % filename)
             break
         release = release_from_schema_location(element.get(XSI_SCHEMA_LOCATION))
-        if release is None:
-            release = _release_from_root_namespace(element, filename)
         if release is None:
             logger.debug("No known AUTOSAR release declared in <%s>" % filename)
         return release
@@ -79,8 +56,7 @@ class ARXMLParserFactory(object):
 
     @classmethod
     def create_from_file(cls, filename: str, options: Optional[Dict] = None) -> ARXMLParser:
-        release = (options or {}).get("release") or sniff_release(filename)
-        return cls.create(release, options)
+        return cls.create(sniff_release(filename), options)
 
 
 class ARXMLWriterFactory(object):
@@ -97,7 +73,7 @@ class ARXMLWriterFactory(object):
 
     @classmethod
     def create_for_document(cls, document: AUTOSAR, options: Optional[Dict] = None) -> ARXMLWriter:
-        release = (options or {}).get("release") or document.getARRelease() or release_from_schema_location(document.schema_location)
+        release = document.getARRelease() or release_from_schema_location(document.schema_location)
         return cls.create(release, options)
 
 

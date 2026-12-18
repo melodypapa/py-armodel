@@ -5,23 +5,9 @@ from typing import Dict, List, Optional, Tuple
 
 from lxml import etree
 
-from armodel.release import R4_NAMESPACE, RELEASE_SCHEMA_VARIANTS, RELEASE_XSD_MAPPINGS, releases_for_namespace
-
 XSI_SCHEMA_LOCATION = "{http://www.w3.org/2001/XMLSchema-instance}schemaLocation"
 
 SCHEMA_DIR = os.path.join(os.path.dirname(__file__), "schemas")
-
-
-def _release_schema_path(release: str) -> str:
-    if release == "4.3.0":
-        return os.path.join(SCHEMA_DIR, "R4.3", "AUTOSAR_4-3-0.xsd")
-    directory = release if release.startswith("R") else "R" + release
-    return os.path.join(SCHEMA_DIR, directory, RELEASE_XSD_MAPPINGS[release])
-
-
-#: Registered release -> bundled XSD path; the validator resolves a document
-#: through this table when its namespace identifies the release uniquely.
-_RELEASE_SCHEMA_PATHS: Dict[str, str] = {release: _release_schema_path(release) for release in RELEASE_XSD_MAPPINGS}
 
 
 class _AUTOSARResolver(etree.Resolver):
@@ -61,28 +47,37 @@ class ValidationError(object):
 
 class ARXMLValidator(object):
     _SCHEMA_PATHS: Dict[str, str] = {
-        "autosar.xsd": _RELEASE_SCHEMA_PATHS["3.2.3"],
-        "autosar_00043.xsd": _RELEASE_SCHEMA_PATHS["4.3.0"],
-        "autosar_00044.xsd": _RELEASE_SCHEMA_PATHS["4.3.1"],
-        "autosar_00046.xsd": _RELEASE_SCHEMA_PATHS["4.4.0"],
-        "autosar_00047.xsd": _RELEASE_SCHEMA_PATHS["R19-03"],
-        "autosar_00048.xsd": _RELEASE_SCHEMA_PATHS["R19-11"],
-        "autosar_00049.xsd": _RELEASE_SCHEMA_PATHS["R20-11"],
-        "autosar_00050.xsd": _RELEASE_SCHEMA_PATHS["R21-11"],
-        "autosar_00051.xsd": _RELEASE_SCHEMA_PATHS["R22-11"],
-        "autosar_00052.xsd": _RELEASE_SCHEMA_PATHS["R23-11"],
-        "autosar_00053.xsd": _RELEASE_SCHEMA_PATHS["R24-11"],
-        "autosar_00054.xsd": _RELEASE_SCHEMA_PATHS["R25-11"],
-        "autosar_00055.xsd": _RELEASE_SCHEMA_PATHS["R26-11"],
-        "autosar_4-0-3.xsd": _RELEASE_SCHEMA_PATHS["4.0.3"],
-        "autosar_4-1-1.xsd": _RELEASE_SCHEMA_PATHS["4.1.1"],
-        "autosar_4-1-2.xsd": _RELEASE_SCHEMA_PATHS["4.1.2"],
-        "autosar_4-1-3.xsd": _RELEASE_SCHEMA_PATHS["4.1.3"],
-        "autosar_4-2-1.xsd": _RELEASE_SCHEMA_PATHS["4.2.1"],
-        "autosar_4-2-2.xsd": _RELEASE_SCHEMA_PATHS["4.2.2"],
-        "autosar_4-3-0.xsd": _RELEASE_SCHEMA_PATHS["4.3.0"],
+        "autosar.xsd": os.path.join(SCHEMA_DIR, "R3.2.3", "AUTOSAR.xsd"),
+        "autosar_00043.xsd": os.path.join(SCHEMA_DIR, "R4.3", "AUTOSAR_4-3-0.xsd"),
+        "autosar_00044.xsd": os.path.join(SCHEMA_DIR, "R4.3.1", "AUTOSAR_00044.xsd"),
+        "autosar_00046.xsd": os.path.join(SCHEMA_DIR, "R4.4.0", "AUTOSAR_00046.xsd"),
+        "autosar_00047.xsd": os.path.join(SCHEMA_DIR, "R19-03", "AUTOSAR_00047.xsd"),
+        "autosar_00048.xsd": os.path.join(SCHEMA_DIR, "R19-11", "AUTOSAR_00048.xsd"),
+        "autosar_00049.xsd": os.path.join(SCHEMA_DIR, "R20-11", "AUTOSAR_00049.xsd"),
+        "autosar_00050.xsd": os.path.join(SCHEMA_DIR, "R21-11", "AUTOSAR_00050.xsd"),
+        "autosar_00051.xsd": os.path.join(SCHEMA_DIR, "R22-11", "AUTOSAR_00051.xsd"),
+        "autosar_00052.xsd": os.path.join(SCHEMA_DIR, "R23-11", "AUTOSAR_00052.xsd"),
+        "autosar_00053.xsd": os.path.join(SCHEMA_DIR, "R24-11", "AUTOSAR_00053.xsd"),
+        "autosar_00054.xsd": os.path.join(SCHEMA_DIR, "R25-11", "AUTOSAR_00054.xsd"),
+        "autosar_00054_compact.xsd": os.path.join(SCHEMA_DIR, "R25-11", "AUTOSAR_00054_COMPACT.xsd"),
+        "autosar_00054_primitive_test.xsd": os.path.join(SCHEMA_DIR, "R25-11", "AUTOSAR_00054_PRIMITIVE_TEST.xsd"),
+        "autosar_00054_strict.xsd": os.path.join(SCHEMA_DIR, "R25-11", "AUTOSAR_00054_STRICT.xsd"),
+        "autosar_00054_strict_compact.xsd": os.path.join(SCHEMA_DIR, "R25-11", "AUTOSAR_00054_STRICT_COMPACT.xsd"),
+        "autosar_00055.xsd": os.path.join(SCHEMA_DIR, "R26-11", "AUTOSAR_00055.xsd"),
+        "autosar_4-0-3.xsd": os.path.join(SCHEMA_DIR, "R4.0.3", "AUTOSAR_4-0-3.xsd"),
+        "autosar_4-0-3_compact.xsd": os.path.join(SCHEMA_DIR, "R4.0.3", "AUTOSAR_4-0-3_COMPACT.xsd"),
+        "autosar_4-0-3_strict.xsd": os.path.join(SCHEMA_DIR, "R4.0.3", "AUTOSAR_4-0-3_STRICT.xsd"),
+        "autosar_4-0-3_strict_compact.xsd": os.path.join(SCHEMA_DIR, "R4.0.3", "AUTOSAR_4-0-3_STRICT_COMPACT.xsd"),
+        "autosar_4-1-1.xsd": os.path.join(SCHEMA_DIR, "R4.1.1", "AUTOSAR_4-1-1.xsd"),
+        "autosar_4-1-1_compact.xsd": os.path.join(SCHEMA_DIR, "R4.1.1", "AUTOSAR_4-1-1_COMPACT.xsd"),
+        "autosar_4-1-1_strict.xsd": os.path.join(SCHEMA_DIR, "R4.1.1", "AUTOSAR_4-1-1_STRICT.xsd"),
+        "autosar_4-1-1_strict_compact.xsd": os.path.join(SCHEMA_DIR, "R4.1.1", "AUTOSAR_4-1-1_STRICT_COMPACT.xsd"),
+        "autosar_4-1-2.xsd": os.path.join(SCHEMA_DIR, "R4.1.2", "AUTOSAR_4-1-2.xsd"),
+        "autosar_4-1-3.xsd": os.path.join(SCHEMA_DIR, "R4.1.3", "AUTOSAR_4-1-3.xsd"),
+        "autosar_4-2-1.xsd": os.path.join(SCHEMA_DIR, "R4.2.1", "AUTOSAR_4-2-1.xsd"),
+        "autosar_4-2-2.xsd": os.path.join(SCHEMA_DIR, "R4.2.2", "AUTOSAR_4-2-2.xsd"),
+        "autosar_4-3-0.xsd": os.path.join(SCHEMA_DIR, "R4.3", "AUTOSAR_4-3-0.xsd"),
     }
-    _SCHEMA_PATHS.update({variant: _RELEASE_SCHEMA_PATHS[release] for variant, release in RELEASE_SCHEMA_VARIANTS.items()})
     _SCHEMA_CACHE: Dict[str, etree.XMLSchema] = {}
     _SCHEMA_NS_CACHE: Dict[str, Optional[str]] = {}
     _LOCK = threading.Lock()
@@ -124,18 +119,15 @@ class ARXMLValidator(object):
             root = ET.fromstring(data)
         except ET.ParseError:
             return None, None
+        schema_location = root.attrib.get(XSI_SCHEMA_LOCATION)
+        if not schema_location:
+            return None, None
+        tokens = schema_location.split()
+        if len(tokens) < 2:
+            return None, None
+        xsd_path = cls._SCHEMA_PATHS.get(tokens[-1].lower())
         tag = root.tag
         namespace = tag[1 : tag.index("}")] if isinstance(tag, str) and tag.startswith("{") else None
-        schema_location = root.attrib.get(XSI_SCHEMA_LOCATION)
-        tokens = schema_location.split() if schema_location else []
-        xsd_path = None
-        if namespace and namespace != R4_NAMESPACE:
-            candidates = releases_for_namespace(namespace)
-            if candidates:
-                xsd_path = _RELEASE_SCHEMA_PATHS.get(candidates[-1])
-        if xsd_path is None and tokens:
-            basename = tokens[-1].replace("\\", "/").rsplit("/", 1)[-1].lower()
-            xsd_path = cls._SCHEMA_PATHS.get(basename)
         return xsd_path, namespace
 
     @classmethod
