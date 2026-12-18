@@ -33,19 +33,63 @@ except ImportError:  # Python 3.8
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BASE_WRITER = REPO_ROOT / "src/armodel/writer/arxml_writer.py"
-VERSION_WRITERS: Dict[str, Path] = {
-    "R4.3.1": REPO_ROOT / "src/armodel/writer/arxml_writer_r4_3_1.py",
-    "R23-11": REPO_ROOT / "src/armodel/writer/arxml_writer_r23_11.py",
-}
-RELEASE_XSDS: Dict[str, Path] = {
-    "R4.3.1": REPO_ROOT / "autosar/R4.3.1/xsd/AUTOSAR_00044.xsd",
-    "R23-11": REPO_ROOT / "autosar/R23-11/xsd/AUTOSAR_00052.xsd",
-}
+ARXML_IO = REPO_ROOT / "src/armodel/arxml_io.py"
+WRITER_DIR = REPO_ROOT / "src/armodel/writer"
+sys.path.insert(0, str(REPO_ROOT / "src"))
+
+from armodel.release import RELEASES  # noqa: E402
+from armodel.validation.validator import _RELEASE_SCHEMA_PATHS  # noqa: E402
+
+RELEASE_XSDS: Dict[str, Path] = {release: Path(path) for release, path in _RELEASE_SCHEMA_PATHS.items()}
+VERSION_WRITERS: Dict[str, Path] = {}  # filled by release_class_name()/build_all() for generated releases
 AUDIT_MODULE = REPO_ROOT / ".agents/skills/sync-autosar-class/audit_class.py"
 
 BEGIN_MARKER = "# BEGIN GENERATED VERSION OVERRIDES"
 END_MARKER = "# END GENERATED VERSION OVERRIDES"
+FACTORY_BEGIN = "# BEGIN GENERATED RELEASE WRITERS"
+FACTORY_END = "# END GENERATED RELEASE WRITERS"
+IMPORT_BEGIN = "# BEGIN GENERATED WRITER IMPORTS"
+IMPORT_END = "# END GENERATED WRITER IMPORTS"
 BLACK_LINE_LENGTH = 200
+
+#: Releases that carry hand-written (non-generated) overrides outside the
+#: generated section. They are never aliased to another release.
+MANUAL_RELEASES = frozenset({"4.3.1", "R23-11"})
+
+#: Structural wrappers emitted through shared helpers with mutually exclusive
+#: branches. Treating one branch's tag as a drop cascades into its siblings and
+#: removes legal content (e.g. dropping SUB-PACKAGES also removed AR-PACKAGES).
+NEVER_DROP_TAGS = frozenset({"AR-PACKAGES", "SUB-PACKAGES", "TOP-LEVEL-PACKAGES"})
+
+
+def _release_suffix(release: str) -> str:
+    return release[1:] if release.startswith("R") else release
+
+
+def release_class_name(release: str) -> str:
+    return "ARXMLWriterR" + _release_suffix(release).replace(".", "_").replace("-", "_")
+
+
+def release_module_name(release: str) -> str:
+    return "arxml_writer_r" + _release_suffix(release).lower().replace(".", "_").replace("-", "_")
+
+
+def release_module_path(release: str) -> Path:
+    return WRITER_DIR / (release_module_name(release) + ".py")
+
+
+def _writer_template(release: str) -> str:
+    """Module header for a generated release writer (no generated body yet)."""
+    cls = release_class_name(release)
+    return (
+        '"""AUTOSAR %s writer."""\n\n'
+        "from typing import Optional\n\n"
+        "from armodel.writer.arxml_writer import ET, ARXMLWriter, cast\n\n\n"
+        "class %s(ARXMLWriter):\n"
+        '    """Writer for AUTOSAR %s.\n\n'
+        "    Generated from the %s XSD by scripts/generate_version_writer_overrides.py.\n"
+        '    """\n' % (release, cls, release, release)
+    )
 
 XSD_NS = "{http://www.w3.org/2001/XMLSchema}"
 HEADER_CALLS = {
@@ -72,8 +116,13 @@ R4_ONLY_MEMBERS: Dict[str, Tuple[str, ...]] = {
 # R4.3.1-only members that the base writer does not emit, so the generator must not
 # duplicate them.
 MANUAL_OVERRIDES: Dict[str, Set[str]] = {
-    "R4.3.1": {"DiagnosticEventNeeds", "SignalServiceTranslationPropsSet"},
-    "R23-11": {"EcucConfigurationClassAffection"},
+    "4.3.1": {"DiagnosticEventNeeds", "SignalServiceTranslationPropsSet"},
+    "R23-11": {
+        "EcucConfigurationClassAffection",
+        "ClientServerArrayElementMapping",
+        "ClientServerRecordElementMapping",
+        "ClientServerToSignalGroupMapping",
+    },
 }
 # Class name -> XSD group holding the members emitted on the class element, for
 # classes whose content group is NOT the group sharing the class name (e.g. the
@@ -108,29 +157,37 @@ def load_group_definitions(xsd_path: Path) -> Dict[str, List[str]]:
                         names.append(child.get("name", ""))
                 elif child.get("ref"):
                     names.append(child.get("ref", "").split(":")[-1])
+                # Members nested inside an anonymous complexType are still legal
+                # children of this element; collect them too.
+                names.extend(collect(child, depth + 1, seen))
             elif child.tag == XSD_NS + "group" and child.get("ref"):
                 reference = child.get("ref", "").split(":")[-1]
                 if reference in groups and reference not in seen:
                     names.extend(collect(groups[reference], depth + 1, seen | {reference}))
-            elif child.tag in (XSD_NS + "sequence", XSD_NS + "choice", XSD_NS + "all"):
+            elif child.tag in (XSD_NS + "sequence", XSD_NS + "choice", XSD_NS + "all", XSD_NS + "complexType"):
                 names.extend(collect(child, depth + 1, seen))
         return list(dict.fromkeys(names))
 
     return {name: collect(group, 0, {name}) for name, group in groups.items()}
 
 
-def class_to_group_map(groups: Dict[str, Dict[str, List[str]]]) -> Dict[str, str]:
-    """Map ``CamelCase`` class names to SCREAMING-KEBAB groups present in both releases."""
-    normalized: Dict[str, Set[str]] = {}
-    for release_groups in groups.values():
+def class_to_group_map(groups: Dict[str, Dict[str, List[str]]]) -> Dict[str, Dict[str, str]]:
+    """Map class keys to {release: SCREAMING-KEBAB group} for groups in every release."""
+    normalized: Dict[str, Dict[str, str]] = {}
+    for release, release_groups in groups.items():
         for name in release_groups:
-            normalized.setdefault(name.replace("-", ""), set()).add(name)
-    amap: Dict[str, str] = {}
-    for key, names in normalized.items():
-        shared = [name for name in names if name in groups["R4.3.1"] and name in groups["R23-11"]]
-        if len(shared) == 1:
-            amap[key] = shared[0]
-    return amap
+            normalized.setdefault(name.replace("-", ""), {})[release] = name
+    return {key: by_release for key, by_release in normalized.items() if len(by_release) == len(groups)}
+
+
+def group_for_release(class_name: str, release: str, group_map: Dict[str, Dict[str, str]], groups: Dict[str, Dict[str, List[str]]]) -> Optional[str]:
+    override = CLASS_GROUP_OVERRIDES.get(class_name)
+    if override is not None:
+        return override if override in groups[release] else None
+    by_release = group_map.get(class_name.upper())
+    if not by_release:
+        return None
+    return by_release.get(release)
 
 
 def _audit_module():
@@ -220,7 +277,7 @@ def _ast_tags(function: ast.FunctionDef, class_name: str, container: Optional[st
     """Direct XML tags emitted on the class element, following same-class helper calls."""
     if seen is None:
         seen = set()
-    if depth > 2 or function.name in seen:
+    if depth > 1 or function.name in seen:
         return set()
     seen = seen | {function.name}
     tags: Set[str] = set()
@@ -269,7 +326,12 @@ def _writer_method_names(tree: ast.AST) -> Set[str]:
 
 @functools.lru_cache(maxsize=1)
 def compute_overrides() -> Dict[str, List[Tuple[str, str, str, List[str]]]]:
-    """Return release -> [(class, group, method, dropped tags)] sorted by class."""
+    """Return release -> [(class, group|'', method, dropped tags)], sorted by class.
+
+    A group of ``''`` means the class is absent from that release's XSD entirely;
+    ``generate_method`` turns such an entry into an empty override so the whole
+    class is suppressed.
+    """
     groups = {release: load_group_definitions(path) for release, path in RELEASE_XSDS.items()}
     group_lookup = class_to_group_map(groups)
     audit = _audit_module()
@@ -277,29 +339,71 @@ def compute_overrides() -> Dict[str, List[Tuple[str, str, str, List[str]]]]:
     method_names = _writer_method_names(base_tree)
     classes: Set[str] = set()
     for name in method_names:
-        if name.startswith("write") and len(name) > len("write"):
-            classes.add(name[len("write") :])
-        if name.startswith("set") and len(name) > len("set"):
-            classes.add(name[len("set") :])
+        for prefix in ("write", "set"):
+            if name.startswith(prefix) and len(name) > len(prefix):
+                classes.add(name[len(prefix) :])
 
-    overrides: Dict[str, List[Tuple[str, str, str, List[str]]]] = {"R4.3.1": [], "R23-11": []}
+    overrides: Dict[str, List[Tuple[str, str, str, List[str]]]] = {release: [] for release in RELEASES}
     for class_name in sorted(classes):
-        group = CLASS_GROUP_OVERRIDES.get(class_name, group_lookup.get(class_name.upper()))
-        if group is None:
-            continue
-        if groups["R4.3.1"][group] == groups["R23-11"][group]:
+        by_release = group_lookup.get(class_name.upper())
+        if not by_release and class_name not in CLASS_GROUP_OVERRIDES:
             continue
         method = "write" + class_name if "write" + class_name in method_names else ("set" + class_name if "set" + class_name in method_names else None)
         if method is None:
             continue
-        emitted = _class_emitted_tags(method, class_name, group, audit)
-        drop_431 = sorted(emitted - set(groups["R4.3.1"][group]))
-        drop_2311 = sorted(emitted - set(groups["R23-11"][group]))
-        if drop_431:
-            overrides["R4.3.1"].append((class_name, group, method, drop_431))
-        if drop_2311:
-            overrides["R23-11"].append((class_name, group, method, drop_2311))
+        emitted_by_group: Dict[str, Set[str]] = {}
+        for release in RELEASES:
+            group = group_for_release(class_name, release, group_lookup, groups)
+            if group is None:
+                continue
+            if group not in emitted_by_group:
+                emitted_by_group[group] = _class_emitted_tags(method, class_name, group, audit)
+        if not emitted_by_group:
+            continue
+        union_emitted = set().union(*emitted_by_group.values())
+        for release in RELEASES:
+            group = group_for_release(class_name, release, group_lookup, groups)
+            if group is None:
+                overrides[release].append((class_name, "", method, sorted(union_emitted)))
+                continue
+            drops = sorted((emitted_by_group[group] - set(groups[release][group])) - NEVER_DROP_TAGS)
+            if drops:
+                overrides[release].append((class_name, group, method, drops))
     return overrides
+
+
+def _override_signature(entries: List[Tuple[str, str, str, List[str]]], release: str) -> frozenset:
+    """Hashable signature of a release's generated overrides (+ manual overrides)."""
+    return frozenset((c, g, m, tuple(d)) for c, g, m, d in entries) | frozenset(("MANUAL", m) for m in MANUAL_OVERRIDES.get(release, ()))
+
+
+@functools.lru_cache(maxsize=1)
+def abstract_method_info() -> Dict[str, Tuple[str, str]]:
+    """Map every abstract-set method to (class_name, reference_group)."""
+    groups = {release: load_group_definitions(path) for release, path in RELEASE_XSDS.items()}
+    group_lookup = class_to_group_map(groups)
+    base_tree = ast.parse(BASE_WRITER.read_text())
+    method_names = _writer_method_names(base_tree)
+    info: Dict[str, Tuple[str, str]] = {}
+    for name in sorted(method_names):
+        for prefix in ("write", "set"):
+            if name.startswith(prefix) and len(name) > len(prefix):
+                class_name = name[len(prefix) :]
+                by_release = group_lookup.get(class_name.upper())
+                if not by_release:
+                    continue
+                info[name] = (class_name, by_release[RELEASES[0]])
+                break
+    return info
+
+
+def copy_base_method(method_name: str) -> str:
+    """Emit the base method body verbatim (no delta for this release)."""
+    function = copy.deepcopy(_base_functions()[method_name])
+    function.decorator_list = []
+    module = ast.Module(body=[function], type_ignores=[])
+    ast.fix_missing_locations(module)
+    return _unparse(module).rstrip() + "\n"
 
 
 def _subelement_target(call: ast.AST) -> Optional[Tuple[str, str]]:
@@ -335,7 +439,7 @@ def _inline_helper(call: ast.Call, helper_function: ast.FunctionDef) -> List[ast
     parameters = [arg.arg for arg in helper_function.args.args if arg.arg != "self"]
     mapping: Dict[str, ast.expr] = {}
     for parameter, argument in zip(parameters, call.args):
-        if isinstance(argument, (ast.Name, ast.Attribute, ast.Constant)):
+        if isinstance(argument, (ast.Name, ast.Attribute, ast.Constant, ast.Call)):
             mapping[parameter] = argument
     body = [copy.deepcopy(statement) for statement in helper_function.body]
     if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant) and isinstance(body[0].value.value, str):
@@ -483,7 +587,16 @@ def generate_method(class_name: str, method_name: str, class_tag: str, drops: Li
     function = _base_functions().get(method_name)
     if function is None:
         raise RuntimeError("base method %s not found" % method_name)
+    if not class_tag:
+        # Class absent from this release: suppress the entire emission.
+        stub = copy.deepcopy(function)
+        stub.decorator_list = []
+        stub.body = [ast.Pass()]
+        module = ast.Module(body=[stub], type_ignores=[])
+        ast.fix_missing_locations(module)
+        return _unparse(module).rstrip() + "\n"
     function = copy.deepcopy(function)
+    function.decorator_list = []
     container, _ = _class_element_source(function, class_tag)
     removed: Set[str] = set()
     function.body = _filter_statements(function.body, container, set(drops), removed, class_name, release)
@@ -611,8 +724,9 @@ def _render_methods(methods: List[str]) -> str:
     return "    " + BEGIN_MARKER + "\n" + "\n".join(rendered) + "\n\n    " + END_MARKER + "\n"
 
 
-def _rewrite_file(path: Path, section: str, needed: Set[str]) -> str:
-    text = path.read_text()
+def _rewrite_file(path: Path, section: str, needed: Set[str], text: Optional[str] = None) -> str:
+    if text is None:
+        text = path.read_text()
     if BEGIN_MARKER in text and END_MARKER in text:
         head, rest = text.split("    " + BEGIN_MARKER, 1)
         _old, tail = rest.split("    " + END_MARKER, 1)
@@ -673,22 +787,88 @@ def _merge_imports(text: str, needed: Set[str], path: Path) -> str:
     return "\n".join(lines[:merge_at] + replacement + lines[end + 1 :]) + "\n"
 
 
-def build_all() -> Dict[str, str]:
+def _release_representatives(overrides: Dict[str, List[Tuple[str, str, str, List[str]]]]) -> Dict[str, str]:
+    """Map every release to the representative release that owns its generated writer.
+
+    Releases with identical override signatures (and no manual overrides) alias the
+    first release in that equivalence class; no subclass file is emitted for them.
+    """
+    by_signature: Dict[frozenset, str] = {}
+    representatives: Dict[str, str] = {}
+    for release in RELEASES:
+        signature = _override_signature(overrides[release], release)
+        representative = by_signature.setdefault(signature, release)
+        representatives[release] = representative
+    return representatives
+
+
+def _factory_sections(representatives: Dict[str, str]) -> Tuple[str, str]:
+    distinct = sorted(set(representatives.values()), key=release_module_name)
+    import_lines = [IMPORT_BEGIN]
+    for release in distinct:
+        import_lines.append("from armodel.writer.%s import %s" % (release_module_name(release), release_class_name(release)))
+    import_lines.append(IMPORT_END)
+    factory_lines = [FACTORY_BEGIN, "_WRITERS: Dict[str, Type[ARXMLWriter]] = {"]
+    for release in RELEASES:
+        factory_lines.append('    "%s": %s,' % (release, release_class_name(representatives[release])))
+    factory_lines.append("}")
+    factory_lines.append(FACTORY_END)
+    return "\n".join(import_lines) + "\n", "\n".join(factory_lines) + "\n"
+
+
+def _replace_io_section(text: str, begin: str, end: str, section: str) -> str:
+    head, rest = text.split(begin, 1)
+    _old, tail = rest.split(end, 1)
+    return head + section + tail.lstrip("\n")
+
+
+def build_all() -> Dict[Path, str]:
     overrides = compute_overrides()
+    representatives = _release_representatives(overrides)
     audit = _audit_module()
     base_tree = ast.parse(BASE_WRITER.read_text())
     base_bindings = _base_bindings(base_tree)
-    outputs: Dict[str, str] = {}
-    for release, path in VERSION_WRITERS.items():
-        entries = [entry for entry in overrides[release] if entry[0] not in MANUAL_OVERRIDES[release]]
-        methods = [generate_method(class_name, method, group, drops, audit, release) for class_name, group, method, drops in entries]
+    outputs: Dict[Path, str] = {}
+
+    abstract_info = abstract_method_info()
+    for entries in overrides.values():
+        for class_name, group, method, _drops in entries:
+            abstract_info.setdefault(method, (class_name, group or abstract_info.get(method, (class_name, ""))[1]))
+    for representative in sorted(set(representatives.values())):
+        path = release_module_path(representative)
+        entries_by_method = {}
+        for class_name, group, method, drops in overrides[representative]:
+            if class_name not in MANUAL_OVERRIDES.get(representative, ()):
+                entries_by_method[method] = (class_name, group, drops)
+        methods = []
+        for method in sorted(abstract_info):
+            class_name = abstract_info[method][0]
+            if class_name in MANUAL_OVERRIDES.get(representative, ()):
+                continue
+            entry = entries_by_method.get(method)
+            if entry is None:
+                methods.append(copy_base_method(method))
+            else:
+                c, g, d = entry
+                methods.append(generate_method(c, method, g, d, audit, representative))
         section = _render_methods(methods)
         names: Set[str] = set()
         for source in methods:
             names |= {child.id for child in ast.walk(ast.parse(source)) if isinstance(child, ast.Name)}
         needed = names & base_bindings
-        outputs[release] = _rewrite_file(path, section, needed)
+        if path.exists():
+            text = path.read_text()
+        else:
+            text = _writer_template(representative)
+        outputs[path] = _rewrite_file(path, section, needed, text=text)
+
+    import_section, factory_section = _factory_sections(representatives)
+    io_text = ARXML_IO.read_text()
+    io_text = _replace_io_section(io_text, IMPORT_BEGIN, IMPORT_END, import_section)
+    io_text = _replace_io_section(io_text, FACTORY_BEGIN, FACTORY_END, factory_section)
+    outputs[ARXML_IO] = io_text
     return outputs
+
 
 
 def _semantically_equal(generated: str, current: str) -> bool:
@@ -709,17 +889,17 @@ def main(argv: List[str]) -> int:
         return 2
     outputs = build_all()
     changed = False
-    for release, path in VERSION_WRITERS.items():
-        current = path.read_text()
-        stale = outputs[release] != current
-        if stale and argv[1] == "--check" and _semantically_equal(outputs[release], current):
+    for path, generated in outputs.items():
+        current = path.read_text() if path.exists() else None
+        stale = current != generated
+        if stale and argv[1] == "--check" and current is not None and _semantically_equal(generated, current):
             stale = False
         if stale:
             changed = True
             if argv[1] == "--write":
-                path.write_text(outputs[release])
+                path.write_text(generated)
             else:
-                print("%s is out of date (%s)" % (path, release))
+                print("%s is out of date" % path)
     if argv[1] == "--check" and changed:
         return 1
     return 0

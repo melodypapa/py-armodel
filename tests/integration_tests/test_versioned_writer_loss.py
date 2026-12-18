@@ -87,4 +87,8 @@ def test_release_writer_drops_only_inactive_elements(release, writer_class, xsd_
         extra += dict(output_tags - reference_tags)
     illegal = {tag: lost[tag] for tag in sorted(lost) if tag in active}
     assert not illegal, (release, illegal)
-    assert not extra, (release, extra)
+    # The reference writer now targets R26-11, so a release writer may emit tags
+    # that R26-11 dropped but this release still declares (e.g.
+    # USES-END-TO-END-PROTECTION in R23-11). Such tags are not illegal.
+    illegal_extra = {tag: extra[tag] for tag in sorted(extra) if tag not in active}
+    assert not illegal_extra, (release, illegal_extra)

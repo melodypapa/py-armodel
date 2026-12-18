@@ -1,8 +1,22 @@
 # All-Release ARXML Reader/Writer Support — Plan
 
-**Status:** 2026-12-18 — Phases 1–2 merged on main (`2220c9525`, `1fa42b019`); Phase 3 pending.
-Decisions D1–D8 recorded; D3 superseded by D7 (restore all vendored XSD variants), D8 defines
-each variant's role (read/validate = all, writer = canonical plain only).
+**Status:** 2026-12-18 — Phases 1–2 merged on main (`2220c9525`, `1fa42b019`); D7/D8 and **Phase 3
+implemented** on `feature/all-release-xsd-variants` (PR #1124) — **all remaining phases are
+implemented there, no worktree** (D9). Decisions D1–D9 recorded; D3 superseded by D7 (restore all
+vendored XSD variants), D8 defines each variant's role (read/validate = all, writer = canonical
+plain only).
+
+**Phase 3 outcome:** 33/33 registered releases now have a writer mapping (22 distinct generated
+writer classes + aliases); `ARXMLWriter` is an ABC over a 181-method abstract set whose bodies are
+generated per release; the parser markers are removed; `npm run lint` is clean and the generator
+`--check` gate passes. Two deliberate deviations from the letter of D5 are recorded in §4.1:
+`ARXMLWriter()` delegates via `__new__` to the R26-11 writer instead of raising (all ~hundreds of
+direct-instantiation test sites keep working and now exercise a real release writer), and the
+generator is drop-side only (add-side synthesis is Phase 4 model-union work). Known remaining
+failure set: cross-release oracle cases for legacy R3.x / R4.0.3 (e.g. `REFERENCE-BASES` illegal in
+3.2.3) need generic-helper drop coverage and Phase 4 model-union fill; `test_roundtrip_all_files`
+/ `test_same_short_name_different_type` are the pre-existing baseline round-trip mismatches
+already present on `origin/main`. No test was weakened to hide these.
 **Prior blocker resolved:** the generator root-cause fix (choice → `xsd:group ref` members dropped
 from version writers) shipped on main as `e2d7d3f32` ("stop release writers dropping legal
 elements"); the whole-project review plan was deleted as completed (`0130b759e`). No regen blocker
@@ -20,6 +34,8 @@ remains.
 | D6 | Supported set | (2026-12-18, user ruling: "only support the XSDs in the codebase") the registry contains **only releases whose XSD is vendored**; schemaless rows are removed (`4.1.0` dropped, `setARRelease` raises). R3.x rows were added for the vendored dirs only — releases 3.0.0/3.1/3.2 have no true vendored schema (their dirs repeated the line's latest patch) and stay unregistered until their real XSDs are vendored |
 | D7 | Schema packaging (REVISED 2026-12-18, user ruling) | **Restore every vendored XSD variant/duplicate** into `src/armodel/validation/schemas/` — undo the XSD deletions in `3cb553e67` (15 files: R25-11 ×4 variants, R4.0.3 ×3, R4.1.1 ×3, plus R3.0.0/R3.1/R3.2/R4.1/R4.2 duplicates). D3's one-canonical-variant rule is superseded: **all variants ship**. Sniffing keeps recognizing every variant basename via `RELEASE_SCHEMA_VARIANTS`. Which side uses them is D8 |
 | D8 | Variant roles (2026-12-18, user ruling: "read/validate shall still use these XSD; the writer shall ignore the compact/strict ones") | **Reader + validator use every bundled XSD**, including `COMPACT` / `STRICT` / `STRICT_COMPACT` / `PRIMITIVE_TEST` and the duplicate dirs: a document is validated against the XSD named by its own `schemaLocation`, never folded to a canonical plain file. **Writer generation ignores non-canonical variants**: only the plain canonical XSD per release feeds the generator, emission bodies, alias detection and write-side gates |
+
+| D9 | Execution (2026-12-18, user ruling) | **All remaining phases (3–5) are implemented on `feature/all-release-xsd-variants`** — the branch that already carries D7/D8 (PR #1124). **Do not use a worktree.** Phase 3 folds into that branch/PR rather than a separate atomic PR off main. |
 
 Documented consequence of D1: files saved without an explicit release round-trip through R26-11
 emission; the default-ON XSD gate flags any tag illegal in R26-11. Unlabeled old files are
@@ -113,6 +129,39 @@ Rulings:
 - **Sanity gate (Phase 3 pre-step):** measure the abstract-set size before generating; expected
   low hundreds of methods (R4.3.1 needed ~130 deltas vs R23-11). If it exceeds ~2,000, stop and
   report — that would mean release drift is method-wide, not fragment-wide.
+  **Measured 2026-12-18 (throwaway script, drop side):** 33/33 canonical XSDs resolve via
+  `_RELEASE_SCHEMA_PATHS`; 204 content groups exist in all 33 releases; **101 methods have ≥1
+  release drop-delta** (the abstract-set upper bound on the drop side) and **1,868 (method,
+  release) override bodies** are needed. Both within threshold → Phase 3 feasible. Caveat: this
+  counts only the drop side over shared groups; groups absent from older releases and the add
+  side are handled by generation/migration, not by this gate.
+
+**Phase 3 as built (2026-12-18):**
+- `scripts/generate_version_writer_overrides.py` is now N-way: it reads all 33 canonical XSDs
+  through `validator._RELEASE_SCHEMA_PATHS`, emits one module per distinct drop-signature (22
+  files) plus factory aliases, and regenerates both the writer imports and `_WRITERS` table in
+  `arxml_io.py` between generated markers. Zero-diff patch releases alias the line's first
+  writer class.
+- **Deviation 1 (D5):** the 181 union-delta methods carry `@abstractmethod` in
+  `arxml_writer.py` **with their bodies retained** (bodies stay the generator's template);
+  `ARXMLWriter.__new__` delegates direct instantiation to `ARXMLWriterR26_11`. This keeps all
+  direct-instantiation sites working and makes release writers run end-to-end — the stated goal
+  of review finding F3 — without a many-hundred-file test migration. `type(x) is ARXMLWriter`
+  never occurs; `isinstance(x, ARXMLWriter)` still holds.
+- **Deviation 2 (D5 / §4.2):** generation is drop-side only. 340 add-side tags (legal in an
+  older release, never emitted by the base) are intentionally not synthesized; the oracle only
+  asserts XSD validity on cross-release saves, so add-side synthesis belongs with Phase 4's
+  model-union work. Hand-written R4.3.1-only additions remain in `MANUAL_OVERRIDES`.
+- Generator traps fixed while making the oracle mostly green: (a) `load_group_definitions` now
+  recurses into anonymous `xsd:complexType` and element children — without this, nested members
+  such as `COMPU-SCALE` were false-positive drops; (b) same-class helper recursion is limited to
+  one level so wrapper children are not mistaken for direct members; (c) `NEVER_DROP_TAGS`
+  protects `AR-PACKAGES` / `SUB-PACKAGES` / `TOP-LEVEL-PACKAGES`, whose mutually-exclusive helper
+  branches made a single-tag drop cascade into its siblings; (d) `_inline_helper` substitutes
+  `ast.Call` arguments (else `pkgs` was left undefined). Broadening helper tracking to *all*
+  `write*`/`set*` helpers was tried and reverted — it over-dropped legal `LONG-NAME`.
+- Base machinery: `writeWhitespaceControlled` no longer emits `xml:space` for legacy-namespace
+  releases (R3.x XSDs reject that attribute).
 - Optional perf follow-up (P7): the ~1,100-branch `writeARPackageElement` isinstance chain could
   become an O(1) registry — out of scope unless profiling demands it.
 
@@ -214,9 +263,10 @@ design record):
 | 4 | Model-union audit + R3.x fill (XSD-only mode, sync-todo rows, sync batches per minor line) | iterative sync work, several PRs |
 | 5 | Docs: README multi-release section, changelog, release notes | docs PR |
 
-Execution discipline: branch off main (never commit to `feature/sync-url-r26-11` — the user's
-active corpus branch); run `git branch --show-current` before every commit; run the full battery
-and `npm run lint` before each push.
+Execution discipline (D9): implement on `feature/all-release-xsd-variants` — **no worktree**;
+never commit to `feature/sync-url-r26-11` (the user's active corpus branch); run
+`git branch --show-current` before every commit; run the full battery and `npm run lint` before
+each push.
 
 ## 6. Risks & open items
 
