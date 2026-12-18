@@ -26,8 +26,8 @@ REMOVED_STATUS = 'atp.Status="removed"'
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 RELEASE_XSDS = {
-    "R4.3.1": REPO_ROOT / "autosar/R4.3.1/xsd/AUTOSAR_00044.xsd",
-    "R23-11": REPO_ROOT / "autosar/R23-11/xsd/AUTOSAR_00052.xsd",
+    "R4.3.1": REPO_ROOT / "src/armodel/validation/schemas/R4.3.1/AUTOSAR_00044.xsd",
+    "R23-11": REPO_ROOT / "src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd",
 }
 
 #: Enum classes excluded from the R4.3.1/R23-11 XSD gate. ConfigurationVariant is

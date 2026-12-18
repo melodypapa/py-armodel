@@ -1,7 +1,7 @@
 """Writer/round-trip tests for BusMirrorChannelMappingCan (SystemTemplate TPS Table 6.328, p.701).
 
 The expected XML uses the XSD-valid element order from the complexType
-BUS-MIRROR-CHANNEL-MAPPING-CAN in ``autosar/R23-11/xsd/AUTOSAR_00052.xsd``:
+BUS-MIRROR-CHANNEL-MAPPING-CAN in ``src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd``:
 the base group BUS-MIRROR-CHANNEL-MAPPING content, then the three wrapper
 lists and the two scalars. The class is aggregated by ARPackage.element, so
 the save/load round-trip goes through the ARPackage dispatch on both sides.

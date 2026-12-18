@@ -1,7 +1,7 @@
 """Writer/reader round-trip tests for SwAxisType (Table 5.52, p.356).
 
 The expected XML uses the XSD-valid element spellings from
-``autosar/R23-11/xsd/AUTOSAR_00052.xsd`` (group SW-AXIS-TYPE,
+``src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd`` (group SW-AXIS-TYPE,
 element order SW-GENERIC-AXIS-DESC (sequenceOffset 20) then the
 SW-GENERIC-AXIS-PARAM-TYPES wrapper (sequenceOffset 30)).
 The class is aggregated by ARPackage.element, so the round-trip goes

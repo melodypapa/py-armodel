@@ -2,7 +2,7 @@
 Reader tests for E2EProfileCompatibilityProps (Table 4.93, p.202).
 
 The XML snippets use the XSD-valid element spellings from
-``autosar/R23-11/xsd/AUTOSAR_00052.xsd`` (group E-2-E-PROFILE-COMPATIBILITY-PROPS,
+``src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd`` (group E-2-E-PROFILE-COMPATIBILITY-PROPS,
 complexType E-2-E-PROFILE-COMPATIBILITY-PROPS). The dispatch entry is
 readARPackageElementsRest -> readE2EProfileCompatibilityProps via the ARPackage
 create factory (the class is aggregated by ARPackage.element).

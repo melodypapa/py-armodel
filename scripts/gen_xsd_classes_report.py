@@ -3,7 +3,7 @@
 
 An "XSD-only class" is a class whose node in docs/plan/sync-todo/hierarchy_tree.md is
 tagged `(XSD)`: no Class/Enumeration table in either the R23-11 or R4.3.1 markdown
-corpus, so its spec source is the R23-11 XSD (autosar/R23-11/xsd/AUTOSAR_00052.xsd).
+corpus, so its spec source is the R23-11 XSD (src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd).
 Table rows: class name, XML element name (the matching xsd:complexType name; "(X group
 only)" = the class exists only as an xsd:element group with no own complexType), and the
 sync group id (the Group*.md queue file holding the class's `- [ ]`/`- [x]` row).
@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TODO = ROOT / "docs/plan/sync-todo"
-XSD = ROOT / "autosar/R23-11/xsd/AUTOSAR_00052.xsd"
+XSD = ROOT / "src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd"
 
 tree = (TODO / "hierarchy_tree.md").read_text(encoding="utf-8")
 
@@ -104,7 +104,7 @@ lines.append("# XSD-only classes (source: AUTOSAR_00052.xsd)")
 lines.append("")
 lines.append("Every class whose node in `hierarchy_tree.md` is tagged `(XSD)` — no Class/Enumeration")
 lines.append("table in either the R23-11 or R4.3.1 markdown corpus; spec source is the R23-11 XSD")
-lines.append("(`autosar/R23-11/xsd/AUTOSAR_00052.xsd`).")
+lines.append("(`src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd`).")
 lines.append("")
 lines.append("Excluded from the table: the atpVariation-generated variation-point containers")
 lines.append('(`*Content` / `*Conditional` classes whose XSD documentation reads "This element was')

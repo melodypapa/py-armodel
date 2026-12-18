@@ -1,7 +1,7 @@
 """Writer tests for BusMirrorChannelMapping (SystemTemplate TPS Table 6.325, p.697).
 
 The expected XML uses the XSD-valid element order from the group
-BUS-MIRROR-CHANNEL-MAPPING in ``autosar/R23-11/xsd/AUTOSAR_00052.xsd``:
+BUS-MIRROR-CHANNEL-MAPPING in ``src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd``:
 MIRRORING-PROTOCOL, SOURCE-CHANNEL, TARGET-CHANNEL, TARGET-PDU-TRIGGERINGS.
 """
 

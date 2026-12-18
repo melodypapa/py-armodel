@@ -1,7 +1,7 @@
 """Writer tests for BusMirrorCanIdRangeMapping (SystemTemplate TPS Table 6.329, p.702).
 
 The expected XML uses the XSD-valid element order from the group
-BUS-MIRROR-CAN-ID-RANGE-MAPPING in ``autosar/R23-11/xsd/AUTOSAR_00052.xsd``:
+BUS-MIRROR-CAN-ID-RANGE-MAPPING in ``src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd``:
 DESTINATION-BASE-ID, SOURCE-CAN-ID-CODE, SOURCE-CAN-ID-MASK.
 """
 

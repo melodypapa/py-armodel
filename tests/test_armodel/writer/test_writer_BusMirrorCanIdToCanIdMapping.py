@@ -1,7 +1,7 @@
 """Writer tests for BusMirrorCanIdToCanIdMapping (SystemTemplate TPS Table 6.330, p.702).
 
 The expected XML uses the XSD-valid element order from the group
-BUS-MIRROR-CAN-ID-TO-CAN-ID-MAPPING in ``autosar/R23-11/xsd/AUTOSAR_00052.xsd``:
+BUS-MIRROR-CAN-ID-TO-CAN-ID-MAPPING in ``src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd``:
 REMAPPED-CAN-ID, then SOUCE-CAN-ID-REF (spec typo spelling kept on the wire).
 """
 

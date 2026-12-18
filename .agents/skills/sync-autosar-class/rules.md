@@ -13,8 +13,7 @@ Self-contained rule reference for syncing any AUTOSAR model class in py-armodel.
   `AUTOSAR_TPS_*` naming without a platform prefix for R4.3.1/R4.2.1/R4.1.3) with its
   sibling PDF in `autosar/<release>/pdf/`; a class with no table in the newest corpus
   falls back to the next older corpus (Rule 0016.3). XSD ground truth is
-  `autosar/<release>/xsd/<schema>.xsd`, else the bundled
-  `src/armodel/validation/schemas/<release>/<schema>.xsd` (release ↔ schema map in
+  the bundled `src/armodel/validation/schemas/<release>/<schema>.xsd` (release ↔ schema map in
   `src/armodel/release.py`). **All text** —
   `Note`, `Attribute`, `Base`, the `Table N.M` id, and the table name (from the markdown
   filename) — **is read from the markdown**; the **PDF is opened only for the page
@@ -509,7 +508,7 @@ next sync/drift pass (Rule 0012.3), which adds it.
   and — in place of a PDF page `p.NN` — cites the class's **XSD line number** (the
   `<xsd:complexType … name="…">` line, or the `<xsd:group …>` line for a group-only
   class; find it with `grep -n 'name="<CLASS-NAME>"'
-  autosar/<release>/xsd/<xsd-file>` — e.g. `autosar/R23-11/xsd/AUTOSAR_00052.xsd`).
+  src/armodel/validation/schemas/<release>/<xsd-file>` — e.g. `src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd`).
   The marker records the XSD provenance where the stamp would go; method rows may be
   `[x]` once the class is fully synced from the XSD:
 
@@ -1571,13 +1570,12 @@ Per missing class, two mutually-exclusive options:
   tracker (Rule 0014) with reason `class not in markdown/PDF — skipped per user`.
   Any attribute of C that references it uses a placeholder (Rule 0001.10) and the
   `# Spec:` line stays without the stamp.
-- **Derive from XSD** — read `autosar/<release>/xsd/<schema>.xsd`, else the bundled
-  `src/armodel/validation/schemas/<release>/<schema>.xsd` (release ↔ schema map in
+- **Derive from XSD** — read the bundled `src/armodel/validation/schemas/<release>/<schema>.xsd` (release ↔ schema map in
   `src/armodel/release.py`), for K's complexType. K is
   then synced as an XSD-only class: no `# Spec verified: <RELEASE>` marker
   (Rule 0002 / Rule 0012.1 exception). The `# Spec:` line names the upstream document
   when known and cites the XSD file **and line number** (`grep -n 'name="<K>"'
-  autosar/<release>/xsd/<xsd-file>`), and once K is fully synced from the XSD with no
+  src/armodel/validation/schemas/<release>/<xsd-file>`), and once K is fully synced from the XSD with no
   deviation it carries
   `# XSD verified: <xsd-file>` (e.g. `# XSD verified: AUTOSAR_00052.xsd`) with
   method rows `[x]`; checklist rows stay all-`[ ]` only if K was not yet synced.
@@ -2590,7 +2588,7 @@ The 9-step workflow verifies the model against the spec table and the round-trip
 tests verify the writer against the parser — but both are blind to the *XML
 shape*: a writer and a parser that agree on a wrong shape round-trip cleanly
 forever. The release XSD (the class's synced release, defaulting to the base release
-`R23-11` → `autosar/R23-11/xsd/AUTOSAR_00052.xsd`, bundled under
+`R23-11` → `src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd`, bundled under
 `src/armodel/validation/schemas/`, and
 enforced by the parser/writer validation gates) is the serialization source of
 truth, and a synced class is not done until its emitted XML validates.

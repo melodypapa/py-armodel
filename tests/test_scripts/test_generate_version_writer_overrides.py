@@ -7,8 +7,8 @@ import pytest
 from scripts import generate_version_writer_overrides as generator
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-R23_11_XSD = REPO_ROOT / "autosar/R23-11/xsd/AUTOSAR_00052.xsd"
-R4_3_1_XSD = REPO_ROOT / "autosar/R4.3.1/xsd/AUTOSAR_00044.xsd"
+R23_11_XSD = REPO_ROOT / "src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd"
+R4_3_1_XSD = REPO_ROOT / "src/armodel/validation/schemas/R4.3.1/AUTOSAR_00044.xsd"
 
 
 def _groups():

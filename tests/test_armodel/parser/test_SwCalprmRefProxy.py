@@ -2,7 +2,7 @@
 Reader tests for SwCalprmRefProxy (Table 5.56, p.370).
 
 The XML snippets use the XSD-valid element spellings from
-``autosar/R23-11/xsd/AUTOSAR_00052.xsd`` (group SW-CALPRM-REF-PROXY: AR-PARAMETER
+``src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd`` (group SW-CALPRM-REF-PROXY: AR-PARAMETER
 typed AUTOSAR-PARAMETER-REF, then MC-DATA-INSTANCE-REF). The group is inlined into
 its aggregators — SW-AXIS-GROUPED (complexType, L114488) and SW-DATA-DEPENDENCY-ARGS
 (L115767) — it has NO wrapper element of its own; the assertions go through

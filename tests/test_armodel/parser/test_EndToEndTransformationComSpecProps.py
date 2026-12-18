@@ -1,7 +1,7 @@
 """Reader tests for EndToEndTransformationComSpecProps (Table 4.92, p.201).
 
 The XML snippets use the XSD-valid element spellings from
-``autosar/R23-11/xsd/AUTOSAR_00052.xsd`` (group END-TO-END-TRANSFORMATION-COM-SPEC-PROPS),
+``src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd`` (group END-TO-END-TRANSFORMATION-COM-SPEC-PROPS),
 including the ``E-2-E-PROFILE-COMPATIBILITY-PROPS-REF`` reference element.
 """
 

@@ -2,7 +2,7 @@
 Reader tests for SwAxisType (Table 5.52, p.356).
 
 The XML snippets use the XSD-valid element spellings from
-``autosar/R23-11/xsd/AUTOSAR_00052.xsd`` (group SW-AXIS-TYPE,
+``src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd`` (group SW-AXIS-TYPE,
 complexType SW-AXIS-TYPE). The dispatch entry is
 readARPackageElementsRest -> readSwAxisType via the ARPackage
 create factory (the class is aggregated by ARPackage.element).

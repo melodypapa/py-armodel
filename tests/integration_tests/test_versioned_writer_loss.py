@@ -21,8 +21,8 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 TEST_FILES = REPO_ROOT / "tests" / "integration_tests" / "test_files"
 
 RELEASES: Tuple[Tuple[str, Type[ARXMLWriter], Path, str], ...] = (
-    ("R4.3.1", ARXMLWriterR4_3_1, REPO_ROOT / "autosar/R4.3.1/xsd/AUTOSAR_00044.xsd", "AUTOSAR_00044.xsd"),
-    ("R23-11", ARXMLWriterR23_11, REPO_ROOT / "autosar/R23-11/xsd/AUTOSAR_00052.xsd", "AUTOSAR_00052.xsd"),
+    ("R4.3.1", ARXMLWriterR4_3_1, REPO_ROOT / "src/armodel/validation/schemas/R4.3.1/AUTOSAR_00044.xsd", "AUTOSAR_00044.xsd"),
+    ("R23-11", ARXMLWriterR23_11, REPO_ROOT / "src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd", "AUTOSAR_00052.xsd"),
 )
 
 

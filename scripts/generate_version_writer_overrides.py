@@ -38,8 +38,8 @@ VERSION_WRITERS: Dict[str, Path] = {
     "R23-11": REPO_ROOT / "src/armodel/writer/arxml_writer_r23_11.py",
 }
 RELEASE_XSDS: Dict[str, Path] = {
-    "R4.3.1": REPO_ROOT / "autosar/R4.3.1/xsd/AUTOSAR_00044.xsd",
-    "R23-11": REPO_ROOT / "autosar/R23-11/xsd/AUTOSAR_00052.xsd",
+    "R4.3.1": REPO_ROOT / "src/armodel/validation/schemas/R4.3.1/AUTOSAR_00044.xsd",
+    "R23-11": REPO_ROOT / "src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd",
 }
 AUDIT_MODULE = REPO_ROOT / ".agents/skills/sync-autosar-class/audit_class.py"
 

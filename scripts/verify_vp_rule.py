@@ -11,7 +11,7 @@ import re
 import subprocess
 import sys
 
-XSD = "autosar/R23-11/xsd/AUTOSAR_00052.xsd"
+XSD = "src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd"
 MD_DIR = "autosar/R23-11/markdown"
 ANCHORS = "docs/superpowers/plans/vp_anchors.txt"
 REPORT = "docs/superpowers/plans/vp_capability_audit_report.md"

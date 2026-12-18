@@ -66,8 +66,8 @@ upstream document in the `# Spec:` line when known (omit it for e.g. a concrete
 `<name>InstanceRef` backed only by an XSD group). In place of a PDF page (`p.NN`),
 cite the class's **XSD line number** — the `<xsd:complexType … name="…">` line (or
 the `<xsd:group …>` line for a group-only class), found with
-`grep -n 'name="<CLASS-NAME>"' autosar/<release>/xsd/<xsd-file>` (e.g.
-`autosar/R23-11/xsd/AUTOSAR_00052.xsd`). Apply it only
+`grep -n 'name="<CLASS-NAME>"' src/armodel/validation/schemas/<release>/<xsd-file>` (e.g.
+`src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd`). Apply it only
 when there is no PDF/markdown table for the class; cross-check every attribute against
 the XSD first, and withhold the marker if any deviation remains (Rule 0001.9):
 

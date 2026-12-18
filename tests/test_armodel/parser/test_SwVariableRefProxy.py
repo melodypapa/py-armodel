@@ -2,7 +2,7 @@
 Reader tests for SwVariableRefProxy (Table 5.57, p.370).
 
 The XML snippets use the XSD-valid element spellings from
-``autosar/R23-11/xsd/AUTOSAR_00052.xsd`` (group SW-VARIABLE-REF-PROXY:
+``src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd`` (group SW-VARIABLE-REF-PROXY:
 AUTOSAR-VARIABLE typed AUTOSAR-VARIABLE-REF, then MC-DATA-INSTANCE-VAR-REF).
 The group is consumed in two shapes: repeated instances inlined in the
 SW-VARIABLE-REFS / SW-COMPARISON-VARIABLES wrappers, and the SW-HOST-VARIABLE

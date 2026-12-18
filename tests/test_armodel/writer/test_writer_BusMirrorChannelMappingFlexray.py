@@ -1,7 +1,7 @@
 """Writer/round-trip tests for BusMirrorChannelMappingFlexray (SystemTemplate TPS Table 6.332, p.704).
 
 The expected XML uses the XSD-valid element order from the complexType
-BUS-MIRROR-CHANNEL-MAPPING-FLEXRAY in ``autosar/R23-11/xsd/AUTOSAR_00052.xsd``:
+BUS-MIRROR-CHANNEL-MAPPING-FLEXRAY in ``src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd``:
 the base group BUS-MIRROR-CHANNEL-MAPPING content, then TRANSMISSION-DEADLINE.
 The class is aggregated by ARPackage.element, so the save/load round-trip goes
 through the ARPackage dispatch on both sides.

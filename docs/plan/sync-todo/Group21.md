@@ -1094,7 +1094,7 @@ pending that confirmation.
   - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): N/A — no own XML element; value serializes as the C-IDENTIFIER
       literal on consuming elements; [—] reader/writer. Verified independently at 9b:
-      `grep 'element name="C-IDENTIFIER"' autosar/R23-11/xsd/AUTOSAR_00052.xsd` returns
+      `grep 'element name="C-IDENTIFIER"' src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd` returns
       nothing — the type is a `simpleContent` extension of `C-IDENTIFIER--SIMPLE`, used
       only as an attribute/element-text value on consumers. The typed leaf pair
       `getChildElementOptionalCIdentifier`/`setChildElementOptionalCIdentifier` exists on
@@ -2737,7 +2737,7 @@ pending that confirmation.
     "ChildElementOptionalStrongRevisionLabelString" src/armodel/` = 0 hits) and the row
     wrote "no parser/writer dispatch exists" without ever checking whether the schema
     consumes the type. It **does**: `grep -c 'type="AR:STRONG-REVISION-LABEL-STRING"'` on
-    `autosar/R23-11/xsd/AUTOSAR_00052.xsd` = **10**, so the `CIdentifierWithIndex`
+    `src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd` = **10**, so the `CIdentifierWithIndex`
     exemption ("nothing in the schema consumes its type", `grep -c` = 0) does **not**
     literally apply. Pair added — see the Step 5/6 notes.
     (b) **Step 2 — coverage sat below the stamped house bar**: one single-value
@@ -2870,7 +2870,7 @@ pending that confirmation.
       **nothing**. Unlike the `CIdentifierWithIndex` exemption (documented on its own row as
       acceptable *because nothing in the schema consumes its type* — verified there,
       `grep -c` = **0**), this type **is** consumed: `grep -c
-      'type="AR:STRONG-REVISION-LABEL-STRING"' autosar/R23-11/xsd/AUTOSAR_00052.xsd` = **10**,
+      'type="AR:STRONG-REVISION-LABEL-STRING"' src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd` = **10**,
       at element sites `VERSION` (l.57800), `CONTRACT-VERSION` (l.63487), `VERSION`
       (l.89389), `CONTRACT-VERSION` (l.89873), `PREVIOUS-CONTRACT-VERSION` (l.89949) /
       `PREVIOUS-EXECUTABLE-VERSION` (l.89968), `VERSION` (l.108772), `VERSION` (l.108840),

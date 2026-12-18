@@ -179,13 +179,13 @@ _xsd_release_cache = {}
 
 
 def xsd_release(value):
-    """AUTOSAR release whose xsd/ directory contains the given XSD file (AUTOSAR_00052.xsd -> R23-11)."""
+    """AUTOSAR release whose bundled schemas directory contains the given XSD file (AUTOSAR_00052.xsd -> R23-11)."""
     if value not in _xsd_release_cache:
         release = None
         if value.lower().endswith(".xsd"):
-            for path in (ROOT / "autosar").glob("*/xsd/" + value):
+            for path in (ROOT / "src" / "armodel" / "validation" / "schemas").glob("*/" + value):
                 if path.is_file():
-                    release = path.parents[1].name
+                    release = path.parent.name
                     break
         _xsd_release_cache[value] = release
     return _xsd_release_cache[value]
@@ -198,9 +198,9 @@ def _group_name(name: str) -> str:
 
 @lru_cache(maxsize=None)
 def _xsd_group_live(release: str):
-    """{XSD group name: still live (no atp.Status="removed")} for one release's autosar/ XSDs."""
+    """{XSD group name: still live (no atp.Status="removed")} for one release's bundled XSDs."""
     statuses = {}
-    for path in (ROOT / "autosar" / release / "xsd").glob("*.xsd"):
+    for path in (ROOT / "src" / "armodel" / "validation" / "schemas" / release).glob("*.xsd"):
         try:
             text = path.read_text(encoding="utf-8", errors="replace")
         except OSError:
@@ -212,7 +212,7 @@ def _xsd_group_live(release: str):
 
 
 def last_live_release(name: str):
-    """Newest release whose autosar/ XSD declares the class group without atp.Status="removed"."""
+    """Newest release whose bundled XSD declares the class group without atp.Status="removed"."""
     group = _group_name(name)
     for release in LIVE_RELEASE_ORDER:
         if _xsd_group_live(release).get(group) is True:

@@ -8,8 +8,8 @@ from typing import Dict, List
 XSD_NS = "{http://www.w3.org/2001/XMLSchema}"
 
 RELEASE_XSDS: Dict[str, str] = {
-    "4.3.1": "autosar/R4.3.1/xsd/AUTOSAR_00044.xsd",
-    "R23-11": "autosar/R23-11/xsd/AUTOSAR_00052.xsd",
+    "4.3.1": "src/armodel/validation/schemas/R4.3.1/AUTOSAR_00044.xsd",
+    "R23-11": "src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd",
 }
 
 

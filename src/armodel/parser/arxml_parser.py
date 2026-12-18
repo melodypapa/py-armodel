@@ -22408,7 +22408,7 @@ class ARXMLParser(AbstractARXMLParser):
         child_elements = self.findall(element, "AR-PACKAGES/*")
         if len(child_elements) == 0:
             # Legacy R3.x releases: TOP-LEVEL-PACKAGES at document root, SUB-PACKAGES
-            # inside an AR-PACKAGE (autosar/R3.2.3/xsd/AUTOSAR.xsd L315/L270).
+            # inside an AR-PACKAGE (src/armodel/validation/schemas/R3.2.3/AUTOSAR.xsd L315/L270).
             if isinstance(parent, AUTOSAR):
                 child_elements = self.findall(element, "TOP-LEVEL-PACKAGES/*")
             else:
