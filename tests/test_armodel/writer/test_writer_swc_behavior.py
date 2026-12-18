@@ -2455,6 +2455,32 @@ class TestWriterServiceNeeds:
         assert elem is not None
         assert elem.find("SHORT-NAME").text == "warn1"
 
+    def test_writeWarningIndicatorRequestedBitNeeds_diagnostic_capability_round_trip(self, writer):
+        from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticAudienceEnum, DiagRequirementIdString
+        from armodel.parser.arxml_parser import ARXMLParser
+
+        behavior = _make_behavior()
+        dep = behavior.createSwcServiceDependency("dep1")
+        needs = dep.createWarningIndicatorRequestedBitNeeds("warn1")
+        needs.addAudience(DiagnosticAudienceEnum().setValue(DiagnosticAudienceEnum.DEVELOPMENT))
+        needs.setDiagRequirement(DiagRequirementIdString().setValue("REQ-42"))
+        needs.setSecurityAccessLevel(PositiveInteger().setValue(2))
+
+        parent = _parent()
+        writer.writeWarningIndicatorRequestedBitNeeds(parent, needs)
+        elem = parent.find("WARNING-INDICATOR-REQUESTED-BIT-NEEDS")
+        assert elem.find("AUDIENCES/AUDIENCE").text == "DEVELOPMENT"
+        assert elem.find("DIAG-REQUIREMENT").text == "REQ-42"
+        assert elem.find("SECURITY-ACCESS-LEVEL").text == "2"
+
+        xml = ET.tostring(elem, encoding="unicode")
+        reloaded_element = ET.fromstring("<AUTOSAR xmlns='http://autosar.org/schema/r4.0'>%s</AUTOSAR>" % xml)[0]
+        reloaded = behavior.createSwcServiceDependency("dep2").createWarningIndicatorRequestedBitNeeds("warn2")
+        ARXMLParser(options={"warning": True}).readWarningIndicatorRequestedBitNeeds(reloaded_element, reloaded)
+        assert [audience.getValue() for audience in reloaded.getAudiences()] == ["DEVELOPMENT"]
+        assert reloaded.getDiagRequirement().getValue() == "REQ-42"
+        assert reloaded.getSecurityAccessLevel().getValue() == 2
+
 
 class TestWriterSwcServiceDependencyServiceNeeds:
     def test_dispatch_all_needs_types(self, writer):

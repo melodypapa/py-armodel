@@ -304,6 +304,62 @@ class TestSwcBswMappingWriter:
         assert len(parent) == 0
 
 
+class TestSwcBswMappingHeritageRoundTrip:
+    """The re-parented SwcBswMapping must still round-trip its inherited and own levels."""
+
+    def test_round_trip_populated(self):
+        import os
+        import tempfile
+
+        from armodel.models.M2.AUTOSARTemplates.CommonStructure.SwcBswMapping import SwcBswRunnableMapping
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
+        from armodel.parser.arxml_parser import ARXMLParser
+
+        document = AUTOSAR.getInstance()
+        document.clear()
+        document.setARRelease("R23-11")
+        pkg = document.createARPackage("Pkg")
+        mapping = pkg.createSwcBswMapping("Map")
+        mapping.setCategory("SWC_BSW_MAPPING")
+        uuid = String()
+        uuid.setValue("f73f677c-1389-4425-83f8-921d567b2ad4")
+        mapping.setUuid(uuid)
+        mapping.setBswBehaviorRef(_make_ref("/Bsw/Beh", "BSW-INTERNAL-BEHAVIOR"))
+        mapping.setSwcBehaviorRef(_make_ref("/Swc/Beh", "SWC-INTERNAL-BEHAVIOR"))
+
+        runnable = SwcBswRunnableMapping()
+        runnable.setBswEntityRef(_make_ref("/Bsw/Ent", "BSW-SCHEDULABLE-ENTITY"))
+        variation_point = VariationPoint()
+        variation_point.setShortLabel(_make_literal("VP_MAP"))
+        runnable.setVariationPoint(variation_point)
+        mapping.addRunnableMapping(runnable)
+
+        mode_group = SwcBswSynchronizedModeGroupPrototype()
+        mode_group.setBswModeGroupRef(_make_ref("/Bsw/MG", "MODE-DECLARATION-GROUP-PROTOTYPE"))
+        mapping.addSynchronizedModeGroup(mode_group)
+
+        file_path = tempfile.mktemp(suffix=".arxml")
+        try:
+            ARXMLWriter().save(file_path, document)
+            document.clear()
+            document.setARRelease("R23-11")
+            ARXMLParser().load(file_path, document)
+            reloaded = document.getARPackages()[0].getSwcBswMappings()[0]
+            assert reloaded.getShortName() == "Map"
+            assert reloaded.getCategory().getValue() == "SWC_BSW_MAPPING"
+            assert reloaded.getUuid().getValue() == "f73f677c-1389-4425-83f8-921d567b2ad4"
+            assert reloaded.getBswBehaviorRef().getValue() == "/Bsw/Beh"
+            assert reloaded.getSwcBehaviorRef().getValue() == "/Swc/Beh"
+            runnable_2 = reloaded.getRunnableMappings()[0]
+            assert runnable_2.getBswEntityRef().getValue() == "/Bsw/Ent"
+            assert runnable_2.getVariationPoint().getShortLabel().getValue() == "VP_MAP"
+            assert reloaded.getSynchronizedModeGroups()[0].getBswModeGroupRef().getValue() == "/Bsw/MG"
+        finally:
+            if os.path.exists(file_path):
+                os.remove(file_path)
+
+
 class TestEngineeringObjectWriter:
     """Tests for engineering object and BSW implementation writers."""
 

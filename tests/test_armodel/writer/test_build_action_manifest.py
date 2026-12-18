@@ -398,17 +398,61 @@ class TestWriteBuildActionManifest:
         manifest.createBuildAction("Action")
         manifest.createBuildActionEnvironment("Environment")
         manifest.addDynamicActionRef(dynamic)
-        element = ET.Element("BUILD-ACTION-MANIFEST")
-        writer.writeBuildActionManifest(element, manifest)
+        parent = ET.Element("ELEMENTS")
+        writer.writeBuildActionManifest(parent, manifest)
+        element = parent.find("BUILD-ACTION-MANIFEST")
+        assert element is not None
         assert [child.tag for child in element] == ["SHORT-NAME", "START-ACTION-REFS", "TEAR-DOWN-ACTION-REFS", "BUILD-ACTIONS", "BUILD-ACTION-ENVIRONMENTS", "DYNAMIC-ACTION-REFS"]
         assert element.find("START-ACTION-REFS/START-ACTION-REF").text == "/Start"
         assert element.find("BUILD-ACTIONS/BUILD-ACTION/SHORT-NAME").text == "Action"
 
     def test_write_empty_manifest_omits_wrappers(self):
         writer = ARXMLWriter()
-        element = ET.Element("BUILD-ACTION-MANIFEST")
-        writer.writeBuildActionManifest(element, BuildActionManifest(AUTOSAR.getInstance(), "Manifest"))
+        parent = ET.Element("ELEMENTS")
+        writer.writeBuildActionManifest(parent, BuildActionManifest(AUTOSAR.getInstance(), "Manifest"))
+        element = parent.find("BUILD-ACTION-MANIFEST")
+        assert element is not None
         assert [child.tag for child in element] == ["SHORT-NAME"]
+
+
+class TestBuildActionManifestRoundTrip:
+    def test_schema_validated_save_reload_preserves_all_members(self):
+        """The manifest must be a BUILD-ACTION-MANIFEST child of ELEMENTS, not bare elements under ELEMENTS."""
+        import os
+        import tempfile
+
+        document = AUTOSAR.getInstance()
+        document.clear()
+        document.setARRelease("R23-11")
+        pkg = document.createARPackage("Pkg")
+        manifest = pkg.createBuildActionManifest("Manifest")
+        start = RefType().setValue("/Start")
+        start.setDest("BUILD-ACTION")
+        tear_down = RefType().setValue("/Tear")
+        tear_down.setDest("BUILD-ACTION")
+        dynamic = RefType().setValue("/Dynamic")
+        dynamic.setDest("BUILD-ACTION")
+        manifest.addStartActionRef(start).addTearDownActionRef(tear_down).addDynamicActionRef(dynamic)
+        manifest.createBuildAction("Action")
+        manifest.createBuildActionEnvironment("Environment")
+
+        file_path = tempfile.mktemp(suffix=".arxml")
+        try:
+            ARXMLWriter().save(file_path, document)
+            document.clear()
+            document.setARRelease("R23-11")
+            ARXMLParser().load(file_path, document)
+            reloaded = document.getARPackages()[0].getReferrableElement("Manifest", BuildActionManifest)
+            assert isinstance(reloaded, BuildActionManifest)
+            assert reloaded.getShortName() == "Manifest"
+            assert [ref.getValue() for ref in reloaded.getStartActionRefs()] == ["/Start"]
+            assert [ref.getValue() for ref in reloaded.getTearDownActionRefs()] == ["/Tear"]
+            assert [ref.getValue() for ref in reloaded.getDynamicActionRefs()] == ["/Dynamic"]
+            assert [action.getShortName() for action in reloaded.getBuildActions()] == ["Action"]
+            assert [env.getShortName() for env in reloaded.getBuildActionEnvironments()] == ["Environment"]
+        finally:
+            if os.path.exists(file_path):
+                os.remove(file_path)
 
 
 def _sdg(gid: str, sd_gid: str, sd_value: str) -> Sdg:
@@ -486,6 +530,9 @@ class TestBuildActionEnvironmentRoundTrip:
         category = NameToken()
         category.setValue("BUILD")
         environment.setCategory(category)
+        uuid = String()
+        uuid.setValue("3f2504e0-4f89-11d3-9a0c-0305e82c3302")
+        environment.setUuid(uuid)
         environment.addSdg(_sdg("FIRST", "ROLE", "PROCESSOR"))
 
         element = ET.Element("BUILD-ACTION-ENVIRONMENT")
@@ -497,6 +544,7 @@ class TestBuildActionEnvironmentRoundTrip:
         parser.readBuildActionEnvironment(reloaded_element, reloaded)
 
         assert str(reloaded.getCategory()) == "BUILD"
+        assert reloaded.getUuid().getValue() == "3f2504e0-4f89-11d3-9a0c-0305e82c3302"
         sdgs = reloaded.getSdgs()
         assert len(sdgs) == 1
         assert str(sdgs[0].getGID()) == "FIRST"

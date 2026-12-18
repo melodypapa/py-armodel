@@ -4,6 +4,8 @@ from typing import Any, List, Optional, Type, TypeVar, Union, cast
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR, FileInfoComment
 from armodel.validation import ARXMLValidator, warning_mode
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.CryptoDeployment import (
     CryptoKeySlot,
@@ -3215,6 +3217,17 @@ class ARXMLParser(AbstractARXMLParser):
             instance_ref.setTargetOperationRef(self.getChildElementOptionalRefType(element, "TARGET-OPERATION-REF"))
         return instance_ref
 
+    def getRPortPrototypeInExecutableInstanceRef(self, element: ET.Element) -> Optional[RPortPrototypeInExecutableInstanceRef]:
+        instance_ref = None
+        if element is not None:
+            instance_ref = RPortPrototypeInExecutableInstanceRef()
+            self.readARObject(element, instance_ref)
+            instance_ref.setContextRootSwComponentPrototype(self.getChildElementOptionalRefType(element, "CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF"))
+            for ref in self.getChildElementRefTypeList(element, "CONTEXT-COMPONENT-PROTOTYPE-REF"):
+                instance_ref.addContextComponentPrototype(ref)
+            instance_ref.setTargetRPortPrototype(self.getChildElementOptionalRefType(element, "TARGET-R-PORT-PROTOTYPE-REF"))
+        return instance_ref
+
     def getTriggerInSystemInstanceRef(self, element: ET.Element) -> TriggerInSystemInstanceRef:
         instance_ref = None
         if element is not None:
@@ -4268,7 +4281,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readServiceNeeds(element, needs)
 
     def readWarningIndicatorRequestedBitNeeds(self, element: ET.Element, needs: WarningIndicatorRequestedBitNeeds):
-        self.readServiceNeeds(element, needs)
+        self.readDiagnosticCapabilityElement(element, needs)
 
     def readSupervisedEntityNeeds(self, element: ET.Element, needs: SupervisedEntityNeeds):
         self.readServiceNeeds(element, needs)
@@ -14663,6 +14676,11 @@ class ARXMLParser(AbstractARXMLParser):
         grant.setServiceInstanceRef(self.getChildElementOptionalRefType(element, "SERVICE-INSTANCE-REF"))
         return grant
 
+    def readComFindServiceGrantDesign(self, element: ET.Element, design: ComFindServiceGrantDesign):
+        self.logger.debug("Read ComFindServiceGrantDesign <%s>" % design.getShortName())
+        self.readARElement(element, design)
+        design.setRequiredServicePort(self.getRPortPrototypeInExecutableInstanceRef(cast(ET.Element, self.find(element, "REQUIRED-SERVICE-PORT-IREF"))))
+
     def readXcpPdu(self, element: ET.Element, pdu: XcpPdu):
         self.logger.debug("Read XcpPdu <%s>" % pdu.getShortName())
         self.readIPdu(element, pdu)
@@ -20897,6 +20915,8 @@ class ARXMLParser(AbstractARXMLParser):
                 self.readNPdu(child_element, parent.createNPdu(self.getShortName(child_element)))
             elif tag_name == "COM-FIND-SERVICE-GRANT":
                 self.readComFindServiceGrant(child_element, parent.createComFindServiceGrant(self.getShortName(child_element)))
+            elif tag_name == "COM-FIND-SERVICE-GRANT-DESIGN":
+                self.readComFindServiceGrantDesign(child_element, parent.createComFindServiceGrantDesign(self.getShortName(child_element)))
             elif tag_name == "XCP-PDU":
                 self.readXcpPdu(child_element, parent.createXcpPdu(self.getShortName(child_element)))
             elif tag_name == "DCM-I-PDU":

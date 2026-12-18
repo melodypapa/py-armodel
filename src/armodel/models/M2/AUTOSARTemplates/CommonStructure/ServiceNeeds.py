@@ -4171,15 +4171,29 @@ class VerificationStatusIndicationModeEnum(AREnum):
         )
 
 
-class WarningIndicatorRequestedBitNeeds(ServiceNeeds):
+class WarningIndicatorRequestedBitNeeds(DiagnosticCapabilityElement):
     """
     This meta-class represents the ability to explicitly request the existence of the WarningIndicatorRequestedBit.
     """
 
     # WarningIndicatorRequestedBitNeeds method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 13.61, p.811
+    # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 13.61, p.811
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    #
+    # Base chain (Rule 0001.2 / XSD-BASE, 2026-12-16 re-sync): the R23-11
+    # WARNING-INDICATOR-REQUESTED-BIT-NEEDS complexType (AUTOSAR_00052.xsd L130845)
+    # sequences AR-OBJECT -> REFERRABLE -> MULTILANGUAGE-REFERRABLE ->
+    # IDENTIFIABLE -> SERVICE-NEEDS -> DIAGNOSTIC-CAPABILITY-ELEMENT -> own group,
+    # so the schema parent group leads: WarningIndicatorRequestedBitNeeds(
+    # DiagnosticCapabilityElement). Table 13.61's Base row names both
+    # DiagnosticCapabilityElement and ServiceNeeds; the former already derives from
+    # the latter (single chain, not a diamond). It is an abstract Table 13.15 meta-class
+    # with 3 own attributes (audiences/diagRequirement/securityAccessLevel), so no
+    # members move — the inherited level is now read/written by the class helpers via
+    # readDiagnosticCapabilityElement/writeDiagnosticCapabilityElement.
+    # The explicit R23-11 corpus prefix is required: R26-11 renumbers Table 13.61 to
+    # DoIpActivationLineNeeds, which otherwise mis-resolves the audit's Base row.
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)

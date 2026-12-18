@@ -78,6 +78,22 @@ class TestReadClientServerTypeMappings:
         assert len(mapping.getRecordElementMappings()) == 1
         assert mapping.getRecordElementMappings()[0].getSystemSignal().getValue() == "/AUTOSAR/System/S/Sig"
 
+    def test_read_primitive_type_mapping_all_fields(self, parser):
+        from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerPrimitiveTypeMapping
+
+        inner = '<ARGUMENT-REF DEST="ARGUMENT-DATA-PROTOTYPE">/AUTOSAR/PortInterfaces/I/Op/arg</ARGUMENT-REF>' '<SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/AUTOSAR/System/S/Sig</SYSTEM-SIGNAL-REF>'
+        mapping = parser.readClientServerPrimitiveTypeMapping(_snip(inner, root_tag="CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING"))
+        assert isinstance(mapping, ClientServerPrimitiveTypeMapping)
+        assert mapping.getArgument().getDest() == "ARGUMENT-DATA-PROTOTYPE"
+        assert mapping.getArgument().getValue() == "/AUTOSAR/PortInterfaces/I/Op/arg"
+        assert mapping.getSystemSignal().getDest() == "SYSTEM-SIGNAL"
+        assert mapping.getSystemSignal().getValue() == "/AUTOSAR/System/S/Sig"
+
+    def test_read_primitive_type_mapping_empty(self, parser):
+        mapping = parser.readClientServerPrimitiveTypeMapping(_snip("", root_tag="CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING"))
+        assert mapping.getArgument() is None
+        assert mapping.getSystemSignal() is None
+
     def test_empty_element_leaves_fields_unset(self, parser):
         mapping = parser.readClientServerArrayElementMapping(_snip("", root_tag="CLIENT-SERVER-ARRAY-ELEMENT-MAPPING"))
         assert mapping.getComplexTypeMapping() is None

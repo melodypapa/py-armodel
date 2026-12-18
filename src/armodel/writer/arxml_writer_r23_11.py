@@ -9,6 +9,8 @@ from armodel.writer.arxml_writer import (
     ClientServerArrayElementMapping,
     ClientServerRecordElementMapping,
     ClientServerToSignalGroupMapping,
+    ComFindServiceGrant,
+    ComFindServiceGrantDesign,
     DataMapping,
     DiagnosticEventInfoNeeds,
     DiagnosticEventNeeds,
@@ -57,6 +59,19 @@ class ARXMLWriterR23_11(ARXMLWriter):
                     ref_element.text = affected_ref.value
         if affection.getAffectionKind() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "AFFECTION-KIND", "R23-11")
+
+    def writeComFindServiceGrant(self, element: ET.Element, key: str, grant: ComFindServiceGrant):
+        if grant is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeIdentifiable(child_element, grant)
+            for tag in ("DESIGN-REF", "SERVICE-INSTANCE-REF"):
+                self.logger.warning("%s is marked removed in %s; not written", tag, "R23-11")
+
+    def writeComFindServiceGrantDesign(self, element: ET.Element, key: str, design: ComFindServiceGrantDesign):
+        if design is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARElement(child_element, design)
+            self.logger.warning("%s is marked removed in %s; not written", "REQUIRED-SERVICE-PORT-IREF", "R23-11")
 
     def writeClientServerArrayElementMapping(self, element: ET.Element, key: str, mapping: ClientServerArrayElementMapping):
         if mapping is not None:

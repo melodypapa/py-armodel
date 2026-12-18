@@ -11,6 +11,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     ClientServerArrayElementMapping,
     ClientServerArrayTypeMapping,
     ClientServerCompositeTypeMapping,
+    ClientServerPrimitiveTypeMapping,
     ClientServerRecordElementMapping,
     ClientServerRecordTypeMapping,
     IndexedArrayElement,
@@ -110,6 +111,34 @@ class TestWriteClientServerTypeMappings:
         ARXMLWriterR23_11().writeClientServerArrayElementMapping(parent, "CLIENT-SERVER-ARRAY-ELEMENT-MAPPING", _populated_array_element())
         element = parent.find("CLIENT-SERVER-ARRAY-ELEMENT-MAPPING")
         assert [child.tag for child in element] == ["INDEXED-ARRAY-ELEMENT", "SYSTEM-SIGNAL-REF"]
+
+    def test_write_primitive_type_mapping_in_xsd_order(self):
+        parent = ET.Element("PARENT")
+        mapping = ClientServerPrimitiveTypeMapping()
+        mapping.setArgument(_ref("ARGUMENT-DATA-PROTOTYPE", "/AUTOSAR/PortInterfaces/I/Op/arg"))
+        mapping.setSystemSignal(_ref("SYSTEM-SIGNAL", "/AUTOSAR/System/S/Sig"))
+        ARXMLWriter().writeClientServerPrimitiveTypeMapping(parent, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING", mapping)
+        element = parent.find("CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING")
+        assert [child.tag for child in element] == ["ARGUMENT-REF", "SYSTEM-SIGNAL-REF"]
+        assert element.find("ARGUMENT-REF").attrib["DEST"] == "ARGUMENT-DATA-PROTOTYPE"
+        assert element.find("SYSTEM-SIGNAL-REF").attrib["DEST"] == "SYSTEM-SIGNAL"
+        assert element.find("SYSTEM-SIGNAL-REF").text == "/AUTOSAR/System/S/Sig"
+
+    def test_write_primitive_type_mapping_unset_fields_omit_tags(self):
+        parent = ET.Element("PARENT")
+        ARXMLWriter().writeClientServerPrimitiveTypeMapping(parent, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING", ClientServerPrimitiveTypeMapping())
+        assert len(list(parent.find("CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING"))) == 0
+
+    def test_write_primitive_type_mapping_then_read_preserves_fields(self):
+        parent = ET.Element("PARENT", {"xmlns": NS})
+        mapping = ClientServerPrimitiveTypeMapping()
+        mapping.setArgument(_ref("ARGUMENT-DATA-PROTOTYPE", "/AUTOSAR/PortInterfaces/I/Op/arg"))
+        mapping.setSystemSignal(_ref("SYSTEM-SIGNAL", "/AUTOSAR/System/S/Sig"))
+        ARXMLWriter().writeClientServerPrimitiveTypeMapping(parent, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING", mapping)
+        reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
+        result = ARXMLParser().readClientServerPrimitiveTypeMapping(reparsed.find("{%s}CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING" % NS))
+        assert result.getArgument().getValue() == "/AUTOSAR/PortInterfaces/I/Op/arg"
+        assert result.getSystemSignal().getValue() == "/AUTOSAR/System/S/Sig"
 
     def test_abstract_composite_helper_writes_argument(self):
         parent = ET.Element("PARENT")

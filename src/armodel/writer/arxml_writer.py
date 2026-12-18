@@ -2,6 +2,8 @@ import xml.etree.cElementTree as ET
 from typing import Any, List, Optional, Union, cast
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR, FileInfoComment
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.CryptoDeployment import (
     CryptoKeySlot,
@@ -5749,6 +5751,15 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalRefType(child_element, "CONTEXT-PORT-REF", ref.getContextPortRef())
             self.setChildElementOptionalRefType(child_element, "TARGET-OPERATION-REF", ref.getTargetOperationRef())
 
+    def setRPortPrototypeInExecutableInstanceRef(self, element: ET.Element, tag_name: str, ref: Optional[RPortPrototypeInExecutableInstanceRef]):
+        if ref is not None:
+            child_element = ET.SubElement(element, tag_name)
+            self.writeARObject(child_element, ref)
+            self.setChildElementOptionalRefType(child_element, "CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF", ref.getContextRootSwComponentPrototype())
+            for component_ref in ref.getContextComponentPrototypes():
+                self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPONENT-PROTOTYPE-REF", component_ref)
+            self.setChildElementOptionalRefType(child_element, "TARGET-R-PORT-PROTOTYPE-REF", ref.getTargetRPortPrototype())
+
     def setTriggerInSystemInstanceRef(self, element: ET.Element, tag_name: str, ref: Optional[TriggerInSystemInstanceRef]):
         if ref is not None:
             child_element = ET.SubElement(element, tag_name)
@@ -7542,7 +7553,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeWarningIndicatorRequestedBitNeeds(self, element: ET.Element, needs: WarningIndicatorRequestedBitNeeds):
         child_element = ET.SubElement(element, "WARNING-INDICATOR-REQUESTED-BIT-NEEDS")
         self.logger.debug("write WarningIndicatorRequestedBitNeeds %s" % needs.getShortName())
-        self.writeServiceNeeds(child_element, needs)
+        self.writeDiagnosticCapabilityElement(child_element, needs)
 
     def writeSupervisedEntityNeeds(self, element: ET.Element, needs: SupervisedEntityNeeds):
         child_element = ET.SubElement(element, "SUPERVISED-ENTITY-NEEDS")
@@ -8532,24 +8543,29 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalRefType(element, "REQUIRED-ENVIRONMENT-REF", required_environment)
 
     def writeBuildActionManifest(self, element: ET.Element, manifest: BuildActionManifest):
-        self.writeIdentifiable(element, manifest)
-        for name, refs in (("START-ACTION-REFS", manifest.getStartActionRefs()), ("TEAR-DOWN-ACTION-REFS", manifest.getTearDownActionRefs())):
-            if refs:
-                wrapper = ET.SubElement(element, name)
-                tag = name[:-5] + "-REF" if name != "TEAR-DOWN-ACTION-REFS" else "TEAR-DOWN-ACTION-REF"
-                for ref in refs:
-                    self.setChildElementOptionalRefType(wrapper, tag, ref)
+        child_element = ET.SubElement(element, "BUILD-ACTION-MANIFEST")
+        self.writeIdentifiable(child_element, manifest)
+        start_refs = manifest.getStartActionRefs()
+        if start_refs:
+            wrapper = ET.SubElement(child_element, "START-ACTION-REFS")
+            for ref in start_refs:
+                self.setChildElementOptionalRefType(wrapper, "START-ACTION-REF", ref)
+        tear_down_refs = manifest.getTearDownActionRefs()
+        if tear_down_refs:
+            wrapper = ET.SubElement(child_element, "TEAR-DOWN-ACTION-REFS")
+            for ref in tear_down_refs:
+                self.setChildElementOptionalRefType(wrapper, "TEAR-DOWN-ACTION-REF", ref)
         if manifest.getBuildActions():
-            wrapper = ET.SubElement(element, "BUILD-ACTIONS")
+            wrapper = ET.SubElement(child_element, "BUILD-ACTIONS")
             for action in manifest.getBuildActions():
                 self.writeBuildAction(ET.SubElement(wrapper, "BUILD-ACTION"), action)
         if manifest.getBuildActionEnvironments():
-            wrapper = ET.SubElement(element, "BUILD-ACTION-ENVIRONMENTS")
+            wrapper = ET.SubElement(child_element, "BUILD-ACTION-ENVIRONMENTS")
             for environment in manifest.getBuildActionEnvironments():
                 self.writeBuildActionEnvironment(ET.SubElement(wrapper, "BUILD-ACTION-ENVIRONMENT"), environment)
         dynamic_refs = manifest.getDynamicActionRefs()
         if dynamic_refs:
-            wrapper = ET.SubElement(element, "DYNAMIC-ACTION-REFS")
+            wrapper = ET.SubElement(child_element, "DYNAMIC-ACTION-REFS")
             for ref in dynamic_refs:
                 self.setChildElementOptionalRefType(wrapper, "DYNAMIC-ACTION-REF", ref)
 
@@ -9757,9 +9773,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeIdentifiable(child_element, mapping)
         self.setChildElementOptionalRefType(child_element, "BSW-BEHAVIOR-REF", mapping.getBswBehaviorRef())
         self.writeSwcBswRunnableMappings(child_element, mapping)
+        self.setChildElementOptionalRefType(child_element, "SWC-BEHAVIOR-REF", mapping.getSwcBehaviorRef())
         self.writeSwcBswSynchronizedModeGroups(child_element, mapping)
         self.writeSwcBswSynchronizedTriggers(child_element, mapping)
-        self.setChildElementOptionalRefType(child_element, "SWC-BEHAVIOR-REF", mapping.getSwcBehaviorRef())
 
     def writeEngineeringObject(self, element: ET.Element, engineering_obj: EngineeringObject):
         self.writeARObject(element, engineering_obj)
@@ -10912,6 +10928,12 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeIdentifiable(child_element, grant)
             self.setChildElementOptionalRefType(child_element, "DESIGN-REF", grant.getDesignRef())
             self.setChildElementOptionalRefType(child_element, "SERVICE-INSTANCE-REF", grant.getServiceInstanceRef())
+
+    def writeComFindServiceGrantDesign(self, element: ET.Element, key: str, design: ComFindServiceGrantDesign):
+        if design is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARElement(child_element, design)
+            self.setRPortPrototypeInExecutableInstanceRef(child_element, "REQUIRED-SERVICE-PORT-IREF", design.getRequiredServicePort())
 
     def writeXcpPdu(self, element: ET.Element, pdu: XcpPdu):
         self.logger.debug("Write XcpPdu <%s>" % pdu.getShortName())
@@ -21326,6 +21348,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeNPdu(element, ar_element)
         elif isinstance(ar_element, ComFindServiceGrant):
             self.writeComFindServiceGrant(element, "COM-FIND-SERVICE-GRANT", ar_element)
+        elif isinstance(ar_element, ComFindServiceGrantDesign):
+            self.writeComFindServiceGrantDesign(element, "COM-FIND-SERVICE-GRANT-DESIGN", ar_element)
         elif isinstance(ar_element, XcpPdu):
             self.writeXcpPdu(element, ar_element)
         elif isinstance(ar_element, DcmIPdu):
