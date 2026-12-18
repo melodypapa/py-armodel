@@ -26,6 +26,7 @@ import re
 import subprocess
 import sys
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,20 +48,32 @@ COMMIT_RE = re.compile(r"commit" + COMMIT_MARKUP + COMMIT_HASH, re.I)
 ROW_RE = re.compile(r"^\s*- \[([ x])\] `([A-Za-z0-9_]+)`")
 STEP_RE = re.compile(r"^\s*- \[([ x])\] \*{0,2}Step (\d+)")
 CLASS_RE = re.compile(r"^class ([A-Za-z0-9_]+)")
-STAMP_LINE_RE = re.compile(r"^\s*# (?:Spec|XSD) verified: \S+")
+STAMP_VALUE_RE = re.compile(r"^\s*# (?:Spec|XSD) verified:\s*(\S+)")
 SRC_ALIAS_RE = re.compile(r"·\s*src:\s*([A-Za-z0-9_]+)")
+XSD_NAME = "AUTOSAR_00052.xsd"
+UNKNOWN_STANDARD = "—"
+RELEASE_ORDER = ("R23-11", "R4.3.1", "R4.2.1", "R4.1.3", "R3.2.3")
+#: Newest first, used to find the last release in which an XSD class was still live.
+LIVE_RELEASE_ORDER = ("R26-11", "R25-11", "R24-11", "R23-11", "R22-11", "R4.3.1", "R4.2.1", "R4.1.3", "R3.2.3")
+RELEASE_RE = re.compile(r"\b(R23-11|R4\.3\.1|R4\.2\.1|R4\.1\.3|R3\.2\.3)\b")
+DOCUMENTED_IN_RE = re.compile(r"documented in (R[\d.-]+)")
+ALL_CLASSES_RE = re.compile(r"^\| `([A-Za-z0-9_]+)` \|[^|]*\|[^|]*\|[^|]*\|\s*(R[^|]+?)\s*\|")
+XSD_CLASS_RE = re.compile(r"^\| `([A-Za-z0-9_]+)` \|")
 
 INDEX_INTRO = (
     "# All Sync Todo Classes by Group",
     "",
     "Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by group, then by appearance order within each group.",
     "",
-    "Status `*` (or an explicit `Deferred` status) = sync complete (Steps 1–8) but the `# Spec verified:`/`# XSD verified:` stamp is "
-    "**deferred to a batch 9b user confirmation** (audited 2026-09-27 against the src stamps).",
+    "Status `*` (or an explicit `Deferred` status) = sync complete (Steps 1–8) but the `# Spec verified:` stamp is "
+    "**deferred to a batch 9b user confirmation** (audited 2026-09-27 against the src stamps). `# XSD verified:` alone does "
+    "**not** count as Done — those classes are shown as `Implemented` until verified against an AUTOSAR standard.",
     "Class-availability lifecycle: `Created` = the class exists in src as an empty stub (dependency placeholder — e.g. the "
     "Group21–36 stub pass) but implementation has not started · `Implemented` = the class exists in src with members but the "
     "queued 9-step sync is not complete · `Pending` = the class is not available (not defined in src at all).",
     "",
+    "Column `Standard / XSD` = the AUTOSAR standard version (e.g. `R23-11`) to synchronize against; for XSD-only classes it "
+    "is the release owning their XSD (`AUTOSAR_00052.xsd` → `R23-11`) (`—` = none detectable).",
     "",
 )
 REPORT_INTRO = (
@@ -68,11 +81,15 @@ REPORT_INTRO = (
     "",
     "Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by name with status and commit ID.",
     "",
-    "**Status legend:** `[x] Done` = 9-step sync complete AND `# Spec verified:`/`# XSD verified:` stamped in src · `[x]`/`[ ] Deferred` "
-    "= sync complete (Steps 1–8 green) but the stamp is **deferred to a batch 9b user confirmation** · `[ ] Created` = the class exists "
+    "**Status legend:** `[x] Done` = 9-step sync complete AND `# Spec verified:` stamped in src · `[x]`/`[ ] Deferred` "
+    "= sync complete (Steps 1–8 green) but the stamp is **deferred to a batch 9b user confirmation** · `# XSD verified:` alone is "
+    "**not** Done — shown as `[ ] Implemented` until verified against an AUTOSAR standard · `[ ] Created` = the class exists "
     "in src as an empty stub (dependency placeholder) but implementation has not started · `[ ] Implemented` = the class exists in src "
     "with members but the queued 9-step sync is not complete · `[ ] Pending` = the class is not available (not defined in src at all). "
     "(Deferred set audited 2026-09-27 against the src stamps.)",
+    "",
+    "**Column legend:** `Standard / XSD` = the AUTOSAR standard version (e.g. `R23-11`) to synchronize against; for XSD-only classes "
+    "it is the release owning their XSD (`AUTOSAR_00052.xsd` → `R23-11`) (`—` = none detectable).",
     "",
 )
 
@@ -131,8 +148,9 @@ def parse_current_report():
     return cur
 
 
-def scan_stamps():
-    stamped = set()
+def scan_stamp_values():
+    """src class name -> '# Spec verified:'/'# XSD verified:' value (R23-11, AUTOSAR_00052.xsd, ...)."""
+    values = {}
     for py in SRC.rglob("*.py"):
         cls = None
         for line in py.read_text(encoding="utf-8", errors="replace").split("\n"):
@@ -140,9 +158,121 @@ def scan_stamps():
             if m:
                 cls = m.group(1)
                 continue
-            if STAMP_LINE_RE.match(line) and cls:
-                stamped.add(cls)
-    return stamped
+            m = STAMP_VALUE_RE.match(line)
+            if m and cls:
+                values.setdefault(cls, m.group(1))
+    return values
+
+
+def scan_stamps():
+    return set(scan_stamp_values())
+
+
+def newest_release(releases):
+    for release in RELEASE_ORDER:
+        if release in releases:
+            return release
+    return sorted(releases)[0] if releases else None
+
+
+_xsd_release_cache = {}
+
+
+def xsd_release(value):
+    """AUTOSAR release whose xsd/ directory contains the given XSD file (AUTOSAR_00052.xsd -> R23-11)."""
+    if value not in _xsd_release_cache:
+        release = None
+        if value.lower().endswith(".xsd"):
+            for path in (ROOT / "autosar").glob("*/xsd/" + value):
+                if path.is_file():
+                    release = path.parents[1].name
+                    break
+        _xsd_release_cache[value] = release
+    return _xsd_release_cache[value]
+
+
+def _group_name(name: str) -> str:
+    """Class name -> XSD group name (ComFindServiceGrant -> COM-FIND-SERVICE-GRANT)."""
+    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", name).upper()
+
+
+@lru_cache(maxsize=None)
+def _xsd_group_live(release: str):
+    """{XSD group name: still live (no atp.Status="removed")} for one release's autosar/ XSDs."""
+    statuses = {}
+    for path in (ROOT / "autosar" / release / "xsd").glob("*.xsd"):
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        for match in re.finditer(r'<xsd:group[^>]*name="([^"]+)"[^>]*>(.*?)</xsd:group>', text, re.S):
+            annotation = match.group(2).split("</xsd:annotation>")[0]
+            statuses[match.group(1)] = 'atp.Status="removed"' not in annotation
+    return statuses
+
+
+def last_live_release(name: str):
+    """Newest release whose autosar/ XSD declares the class group without atp.Status="removed"."""
+    group = _group_name(name)
+    for release in LIVE_RELEASE_ORDER:
+        if _xsd_group_live(release).get(group) is True:
+            return release
+    return None
+
+
+def build_standard_index():
+    """(stamp_values, releases_by_class, xsd_classes) used to resolve the Standard / XSD column."""
+    stamp_values = scan_stamp_values()
+    releases = {}
+    all_classes = SYNC / "all_classes.md"
+    if all_classes.exists():
+        for line in all_classes.read_text(encoding="utf-8").split("\n"):
+            m = ALL_CLASSES_RE.match(line)
+            if m:
+                releases.setdefault(m.group(1), set()).add(m.group(2))
+    xsd_classes = set()
+    xsd_report = SYNC / "xsd_classes.md"
+    if xsd_report.exists():
+        for line in xsd_report.read_text(encoding="utf-8").split("\n"):
+            m = XSD_CLASS_RE.match(line)
+            if m:
+                xsd_classes.add(m.group(1))
+    return stamp_values, releases, xsd_classes
+
+
+def standard_for(name, src_name, header_line, block, standard_index):
+    """Resolve the AUTOSAR release / XSD reference for one row.
+
+    Synced classes take the src stamp (authoritative). Unsynced classes take the standard
+    they shall be referred to: the older corpus whose table documents a legacy class first,
+    then XSD-only membership/marker, then the release in the row header, then all_classes.md,
+    then `—`. A legacy row's `R23-11 XSD ... atp.Status="removed"` mention is not the release
+    to sync against when the same row names the corpus carrying its table.
+    """
+    stamp_values, releases, xsd_classes = standard_index
+    stamped = stamp_values.get(src_name)
+    if stamped:
+        return xsd_release(stamped) or stamped
+    documented = DOCUMENTED_IN_RE.findall(header_line)
+    if documented:
+        return newest_release(documented)
+    if "documented in" not in header_line and ("legacy:" in header_line or "XSD-only" in header_line or XSD_NAME in header_line):
+        live = last_live_release(name)
+        if live:
+            return live
+    if "XSD-only" in header_line:
+        return xsd_release(XSD_NAME) or XSD_NAME
+    found = set(RELEASE_RE.findall(header_line))
+    if "R23-11" in found:
+        return "R23-11"
+    if found:
+        return newest_release(found)
+    release = newest_release(releases.get(name, set()))
+    if release:
+        return release
+    if name in xsd_classes or XSD_NAME in header_line:
+        return xsd_release(XSD_NAME) or XSD_NAME
+    return UNKNOWN_STANDARD
 
 
 def scan_src_classes():
@@ -200,7 +330,7 @@ def parse_group_rows(cur_index, name_groups):
     return parsed
 
 
-def resolve_row(g, name, checked, header_line, block, stamped, stubs, defined, cur_index, cur_report, name_groups):
+def resolve_row(g, name, checked, header_line, block, stamped, stubs, defined, cur_index, cur_report, name_groups, standard_index=None):
     steps = {}
     for bl in block.split("\n"):
         sm = STEP_RE.match(bl)
@@ -243,8 +373,20 @@ def resolve_row(g, name, checked, header_line, block, stamped, stubs, defined, c
         if rv and rv != "N/A" and revparse_ok(rv):
             commit = rv
 
+    if standard_index is None:
+        standard_index = build_standard_index()
+    stamp_value = standard_index[0].get(src_name)
+    xsd_verified = stamp_value is not None and stamp_value.lower().endswith(".xsd")
+
     if checked == "x":
-        status = "Retired" if retired else ("Done" if src_name in stamped else "Done*")
+        if retired:
+            status = "Retired"
+        elif xsd_verified:
+            status = "Implemented"
+        else:
+            status = "Done" if src_name in stamped else "Done*"
+    elif xsd_verified:
+        status = "Implemented"
     elif steps_complete:
         status = "Done" if src_name in stamped else "Pending*"
     elif src_name in stubs:
@@ -255,7 +397,8 @@ def resolve_row(g, name, checked, header_line, block, stamped, stubs, defined, c
         status = "Pending"
     if commit != "N/A":
         commit = short_commit(commit)
-    return {"name": name, "commit": commit, "status": status}
+    standard = standard_for(name, src_name, header_line, block, standard_index)
+    return {"name": name, "commit": commit, "status": status, "standard": standard}
 
 
 REPORT_STATUS_ORDER = ("[x] Done", "[x] Deferred", "[x] Retired", "[ ] Deferred", "[ ] Implemented", "[ ] Created", "[ ] Pending")
@@ -277,10 +420,12 @@ def report_status(statuses):
     return "[ ] Pending"
 
 
-def build(parsed, stamped, stubs, defined, cur_index, cur_report, name_groups):
+def build(parsed, stamped, stubs, defined, cur_index, cur_report, name_groups, standard_index):
     resolved = {}
     for g in GROUPS:
-        resolved[g] = [resolve_row(g, name, checked, header_line, block, stamped, stubs, defined, cur_index, cur_report, name_groups) for (checked, name, header_line), block in parsed[g]]
+        resolved[g] = [
+            resolve_row(g, name, checked, header_line, block, stamped, stubs, defined, cur_index, cur_report, name_groups, standard_index) for (checked, name, header_line), block in parsed[g]
+        ]
 
     idx_lines = list(INDEX_INTRO)
     for g in GROUPS:
@@ -288,6 +433,7 @@ def build(parsed, stamped, stubs, defined, cur_index, cur_report, name_groups):
         done = sum(1 for r in rows if r["status"] in ("Done", "Done*"))
         cells = [
             ["Class Name"] + [f"`{r['name']}`" for r in rows],
+            ["Standard / XSD"] + [r["standard"] for r in rows],
             ["Status"] + [f"[{'x' if r['status'] in ('Done', 'Done*', 'Retired') else ' '}] {r['status']}" for r in rows],
             ["Commit ID"] + [r["commit"] for r in rows],
         ]
@@ -323,8 +469,9 @@ def build(parsed, stamped, stubs, defined, cur_index, cur_report, name_groups):
         n = status_counts.get(s, 0)
         rep_lines.append(f"| {s} | {n} | {n / total:.1%} |")
     rep_lines.append("")
-    rep_lines.append("| {c1:<55} | {c2:<12}| {c3:<40} | {c4:<16} |".format(c1="Class Name", c2="Status", c3="Commit ID", c4="Groups"))
-    rep_lines.append("| " + "-" * 55 + " | " + "-" * 12 + "| " + "-" * 40 + " | " + "-" * 16 + " |")
+    report_row = "| {c1:<55} | {c2:<20} | {c3:<12}| {c4:<40} | {c5:<16} |"
+    rep_lines.append(report_row.format(c1="Class Name", c2="Standard / XSD", c3="Status", c4="Commit ID", c5="Groups"))
+    rep_lines.append("| " + "-" * 55 + " | " + "-" * 20 + " | " + "-" * 12 + "| " + "-" * 40 + " | " + "-" * 16 + " |")
     for name in sorted(order):
         entries = merged[name]
         status = report_status([r["status"] for _, r in entries])
@@ -332,7 +479,8 @@ def build(parsed, stamped, stubs, defined, cur_index, cur_report, name_groups):
         for _, r in entries:
             if r["commit"] != "N/A":
                 commit = r["commit"]
-        rep_lines.append("| {c1:<55} | {c2:<12}| {c3:<40} | {c4:<16} |".format(c1=f"`{name}`", c2=status, c3=commit, c4=", ".join(g for g, _ in entries)))
+        standard = entries[0][1]["standard"]
+        rep_lines.append(report_row.format(c1=f"`{name}`", c2=standard, c3=status, c4=commit, c5=", ".join(g for g, _ in entries)))
     report_text = "\n".join(rep_lines) + "\n"
     return index_text, report_text, resolved
 
@@ -354,7 +502,8 @@ def main():
     cur_report = parse_current_report()
     stamped = scan_stamps()
     stubs, defined = scan_src_classes()
-    index_text, report_text, resolved = build(parsed, stamped, stubs, defined, cur_index, cur_report, name_groups)
+    standard_index = build_standard_index()
+    index_text, report_text, resolved = build(parsed, stamped, stubs, defined, cur_index, cur_report, name_groups, standard_index)
 
     targets = {"SyncTodoIndex.md": index_text, "sync-report.md": report_text}
     changed = [n for n, txt in targets.items() if (SYNC / n).read_text(encoding="utf-8") != txt]

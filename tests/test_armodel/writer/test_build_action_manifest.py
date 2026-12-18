@@ -31,6 +31,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     UriString,
     VerbatimString,
 )
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.models.M2.MSR.AsamHdo.SpecialData import Sd, Sdg, SdgContents
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
@@ -496,6 +497,21 @@ class TestWriteBuildActionEnvironment:
         assert [sdg.attrib["GID"] for sdg in sdgs] == ["FIRST", "SECOND"]
         assert [sdg.find("SD").text for sdg in sdgs] == ["PROCESSOR", "LINKER"]
 
+    def test_write_variation_point_after_sdgs(self):
+        writer = ARXMLWriter()
+        environment = BuildActionEnvironment(AUTOSAR.getInstance(), "Environment")
+        environment.addSdg(_sdg("FIRST", "ROLE", "PROCESSOR"))
+        variation_point = VariationPoint()
+        variation_point.setShortLabel(Identifier().setValue("VP_ENV"))
+        environment.setVariationPoint(variation_point)
+
+        element = ET.Element("BUILD-ACTION-ENVIRONMENT")
+        writer.writeBuildActionEnvironment(element, environment)
+
+        children = [child.tag for child in element]
+        assert children.index("SDGS") < children.index("VARIATION-POINT")
+        assert element.find("VARIATION-POINT/SHORT-LABEL").text == "VP_ENV"
+
     def test_write_empty_environment_omits_sdgs_wrapper(self):
         writer = ARXMLWriter()
         environment = BuildActionEnvironment(AUTOSAR.getInstance(), "Environment")
@@ -533,6 +549,25 @@ class TestBuildActionEnvironmentRoundTrip:
         assert len(sdgs) == 1
         assert str(sdgs[0].getGID()) == "FIRST"
         assert str(sdgs[0].getSdgContentsType().getSds()[0].getValue()) == "PROCESSOR"
+
+    def test_round_trip_preserves_variation_point(self):
+        writer = ARXMLWriter()
+        parser = ARXMLParser(options={"warning": True})
+        environment = BuildActionEnvironment(AUTOSAR.getInstance(), "Environment")
+        environment.addSdg(_sdg("FIRST", "ROLE", "PROCESSOR"))
+        variation_point = VariationPoint()
+        variation_point.setShortLabel(Identifier().setValue("VP_ENV"))
+        environment.setVariationPoint(variation_point)
+
+        element = ET.Element("BUILD-ACTION-ENVIRONMENT")
+        writer.writeBuildActionEnvironment(element, environment)
+
+        AUTOSAR.getInstance().new()
+        reloaded = BuildActionEnvironment(AUTOSAR.getInstance(), "Environment")
+        parser.readBuildActionEnvironment(_namespaced_wrap(element), reloaded)
+
+        assert reloaded.getVariationPoint().getShortLabel().getValue() == "VP_ENV"
+        assert [str(sdg.getGID()) for sdg in reloaded.getSdgs()] == ["FIRST"]
 
     def test_round_trip_empty_environment_omits_wrapper(self):
         writer = ARXMLWriter()

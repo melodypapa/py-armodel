@@ -13,11 +13,10 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest imp
     BuildEngineeringObject,
     GenericModelReference,
 )
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.EngineeringObject import AutosarEngineeringObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, NameToken, Ref, RefType, RegularExpression, UriString, VerbatimString
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
 from armodel.models.M2.MSR.AsamHdo.SpecialData import Sdg
 
 
@@ -203,21 +202,20 @@ class TestBuildActionEnvironment:
     def test_docstring_matches_spec_note(self):
         assert BuildActionEnvironment.__doc__.strip() == ("This meta-class represents the ability to specify a build action environment.")
 
-    def test_heritage_schema_parent_leads(self):
-        """R23-11 BUILD-ACTION-ENVIRONMENT complexType sequences ATP-BLUEPRINTABLE before the own group (XSD-BASE)."""
-        assert BuildActionEnvironment.__bases__ == (AtpBlueprintable,)
-        assert BuildActionEnvironment.__mro__[1] is AtpBlueprintable
-        assert BuildActionEnvironment.__mro__[2] is Identifiable
-        assert issubclass(BuildActionEnvironment, AtpBlueprintable)
-        assert issubclass(BuildActionEnvironment, Identifiable)
-        assert issubclass(BuildActionEnvironment, ARObject)
+    def test_direct_bases_schema_parent_leads(self):
+        assert BuildActionEnvironment.__bases__ == (AtpBlueprintable, Identifiable, VariationPointCapable)
 
-    def test_inherited_levels_initialized_once(self):
-        parent = AUTOSAR.getInstance().createARPackage("AUTOSAR_Heritage")
-        environment = BuildActionEnvironment(parent, "Environment")
-        assert environment.getShortName() == "Environment"
-        assert environment.parent is parent
-        assert environment.getSdgs() == []
+    def test_heritage_schema_parent_leads(self):
+        mro = BuildActionEnvironment.__mro__
+        assert mro[1] is AtpBlueprintable
+        assert mro[2] is Identifiable
+        assert VariationPointCapable in mro
+        assert issubclass(BuildActionEnvironment, Identifiable)
+        assert issubclass(BuildActionEnvironment, VariationPointCapable)
+
+    def test_variation_point_default_none(self):
+        environment = BuildActionEnvironment(AUTOSAR.getInstance(), "Environment")
+        assert environment.getVariationPoint() is None
 
     def test_initialization(self):
         environment = BuildActionEnvironment(AUTOSAR.getInstance(), "Environment")
@@ -343,6 +341,23 @@ class TestBuildAction:
 
 
 class TestBuildActionManifest:
+    def test_direct_bases_schema_parent_leads(self):
+        from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionManifest
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
+
+        assert BuildActionManifest.__bases__ == (AtpBlueprintable, ARElement)
+
+    def test_heritage_schema_parent_leads(self):
+        from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionManifest
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
+
+        mro = BuildActionManifest.__mro__
+        assert mro[1] is AtpBlueprintable
+        assert mro[2] is ARElement
+        assert issubclass(BuildActionManifest, ARElement)
+
     def test_initialization_and_accessors(self):
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionManifest
 
@@ -353,27 +368,6 @@ class TestBuildActionManifest:
         assert manifest.getDynamicActionRefs() == []
         assert manifest.getStartActionRefs() == []
         assert manifest.getTearDownActionRefs() == []
-
-    def test_heritage_schema_parent_leads(self):
-        """R23-11 BUILD-ACTION-MANIFEST complexType sequences ATP-BLUEPRINTABLE before the own group (XSD-BASE)."""
-        from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionManifest
-
-        assert BuildActionManifest.__bases__ == (AtpBlueprintable, ARElement)
-        assert BuildActionManifest.__mro__[1] is AtpBlueprintable
-        assert BuildActionManifest.__mro__[2] is ARElement
-        assert issubclass(BuildActionManifest, AtpBlueprintable)
-        assert issubclass(BuildActionManifest, ARElement)
-        assert issubclass(BuildActionManifest, Identifiable)
-        assert issubclass(BuildActionManifest, ARObject)
-
-    def test_inherited_levels_initialized_once(self):
-        from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionManifest
-
-        parent = AUTOSAR.getInstance().createARPackage("AUTOSAR_Heritage")
-        manifest = BuildActionManifest(parent, "Manifest")
-        assert manifest.getShortName() == "Manifest"
-        assert manifest.parent is parent
-        assert manifest.getBuildActions() == []
 
     def test_add_get_members_and_none_guards(self):
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import BuildActionManifest

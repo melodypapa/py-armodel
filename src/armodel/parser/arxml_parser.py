@@ -4,7 +4,9 @@ from typing import Any, List, Optional, Type, TypeVar, Union, cast
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR, FileInfoComment
 from armodel.validation import ARXMLValidator, warning_mode
-from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.IdentityAccessManagement import ComFindServiceGrant
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.CryptoDeployment import (
     CryptoKeySlot,
     CryptoKeySlotAllowedModification,
@@ -32,8 +34,6 @@ from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeploymen
     TransportLayerRule,
     UdpRule,
 )
-from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
-from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.AdaptiveModuleImplementation import (
     PlatformModuleEthernetEndpointConfiguration,
 )
@@ -45,7 +45,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.
     AtpBlueprintMapping,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.LifeCycles import LifeCycleState
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.BlueprintDedicated.PortInterfaceBlueprint import (
+from armodel.models.M2.AUTOSARTemplates.StandardizationTemplate.BlueprintDedicated.PortInterfaceBlueprint import (
     PortInterfaceBlueprintMapping,
 )
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.BlueprintDedicated.PortPrototypeBlueprint import (
@@ -115,7 +115,7 @@ from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import (
 )
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswOverview import BswModuleDescription
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswOverview.InstanceRefs import ModeInBswModuleDescriptionInstanceRef
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import DataPrototypeInSystemInstanceRef, PModeInSystemInstanceRef
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import DataPrototypeInSystemInstanceRef, PModeInSystemInstanceRef, SwcServiceDependencyInCompositionInstanceRef
 from armodel.models.M2.AUTOSARTemplates.CommonStructure import (
     ApplicationRuleBasedValueSpecification,
     ApplicationValueSpecification,
@@ -1274,19 +1274,19 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SoftwareCluster import Sy
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     ApplicationErrorMapping,
     ClientIdMapping,
-    EmptySignalMapping,
-    SequenceCounterMapping,
     ClientServerArrayElementMapping,
     ClientServerArrayTypeMapping,
     ClientServerCompositeTypeMapping,
     ClientServerPrimitiveTypeMapping,
     ClientServerRecordElementMapping,
     ClientServerRecordTypeMapping,
-    ClientServerToSignalMapping,
     ClientServerToSignalGroupMapping,
+    ClientServerToSignalMapping,
     DataMapping,
     DataTypePolicyEnum,
+    EmptySignalMapping,
     IndexedArrayElement,
+    SequenceCounterMapping,
     SenderRecArrayElementMapping,
     SenderRecArrayTypeMapping,
     SenderRecCompositeTypeMapping,
@@ -1609,7 +1609,6 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
     NPdu,
     NmPdu,
     Pdu,
-    XcpPdu,
     PduTriggering,
     PdurIPduGroup,
     SecureCommunicationAuthenticationProps,
@@ -1627,6 +1626,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
     TriggerMode,
     UserDefinedIPdu,
     UserDefinedPdu,
+    XcpPdu,
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopology import (  # noqa: F401
     AbstractCanPhysicalChannel,
@@ -1719,6 +1719,8 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SWmapping import (
     MappingConstraint,
     MappingScopeEnum,
     SwcToApplicationPartitionMapping,
+    SwcToEcuMappingConstraint,
+    SwcToEcuMappingConstraintType,
     SwcToImplMapping,
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.PncMapping import PncMapping
@@ -7237,6 +7239,16 @@ class ARXMLParser(AbstractARXMLParser):
         instance_ref.setTargetDataPrototypeRef(self.getChildElementOptionalRefType(element, "TARGET-DATA-PROTOTYPE-REF"))
         return instance_ref
 
+    def readSwcServiceDependencyInCompositionInstanceRef(self, element: ET.Element) -> SwcServiceDependencyInCompositionInstanceRef:
+        instance_ref = SwcServiceDependencyInCompositionInstanceRef()
+        self.readARObject(element, instance_ref)
+        instance_ref.setBaseRef(self.getChildElementOptionalRefType(element, "BASE-REF"))
+        instance_ref.setRootContextRef(self.getChildElementOptionalRefType(element, "ROOT-CONTEXT-REF"))
+        for ref in self.getChildElementRefTypeList(element, "CONTEXT-SW-COMPONENT-PROTOTYPE-REF"):
+            instance_ref.addContextSwComponentPrototypeRef(ref)
+        instance_ref.setTargetSwcServiceDependencyRef(self.getChildElementOptionalRefType(element, "TARGET-SWC-SERVICE-DEPENDENCY-REF"))
+        return instance_ref
+
     def readApplicationDataPrototypeInSystemInstanceRef(self, element: ET.Element) -> ApplicationDataPrototypeInSystemInstanceRef:
         instance_ref = ApplicationDataPrototypeInSystemInstanceRef()
         self.readARObject(element, instance_ref)
@@ -10008,9 +10020,9 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIdentifiable(element, mapping)
         mapping.setBswBehaviorRef(self.getChildElementOptionalRefType(element, "BSW-BEHAVIOR-REF"))
         self.readSwcBswMappingSwcBswRunnableMappings(element, mapping)
-        mapping.setSwcBehaviorRef(self.getChildElementOptionalRefType(element, "SWC-BEHAVIOR-REF"))
         self.readSwcBswMappingSwcBswSynchronizedModeGroups(element, mapping)
         self.readSwcBswMappingSwcBswSynchronizedTriggers(element, mapping)
+        mapping.setSwcBehaviorRef(self.getChildElementOptionalRefType(element, "SWC-BEHAVIOR-REF"))
 
     def readValueSpecification(self, element: ET.Element, value_spec: ValueSpecification):
         self.readARObject(element, value_spec)
@@ -14656,20 +14668,22 @@ class ARXMLParser(AbstractARXMLParser):
         self.logger.debug("Read NPdu <%s>" % pdu.getShortName())
         self.readIPdu(element, pdu)
 
-    def readXcpPdu(self, element: ET.Element, pdu: XcpPdu):
-        self.logger.debug("Read XcpPdu <%s>" % pdu.getShortName())
-        self.readIPdu(element, pdu)
-
-    def readComFindServiceGrant(self, element: ET.Element, grant: ComFindServiceGrant):
-        self.logger.debug("Read ComFindServiceGrant <%s>" % grant.getShortName())
-        self.readARElement(element, grant)
-        grant.setDesign(self.getChildElementOptionalRefType(element, "DESIGN-REF"))
-        grant.setServiceInstance(self.getChildElementOptionalRefType(element, "SERVICE-INSTANCE-REF"))
+    def readComFindServiceGrant(self, element: ET.Element, grant: Optional[ComFindServiceGrant] = None) -> ComFindServiceGrant:
+        if grant is None:
+            grant = ComFindServiceGrant(cast(ARObject, None), "")
+        self.readIdentifiable(element, grant)
+        grant.setDesignRef(self.getChildElementOptionalRefType(element, "DESIGN-REF"))
+        grant.setServiceInstanceRef(self.getChildElementOptionalRefType(element, "SERVICE-INSTANCE-REF"))
+        return grant
 
     def readComFindServiceGrantDesign(self, element: ET.Element, design: ComFindServiceGrantDesign):
         self.logger.debug("Read ComFindServiceGrantDesign <%s>" % design.getShortName())
         self.readARElement(element, design)
         design.setRequiredServicePort(self.getRPortPrototypeInExecutableInstanceRef(cast(ET.Element, self.find(element, "REQUIRED-SERVICE-PORT-IREF"))))
+
+    def readXcpPdu(self, element: ET.Element, pdu: XcpPdu):
+        self.logger.debug("Read XcpPdu <%s>" % pdu.getShortName())
+        self.readIPdu(element, pdu)
 
     def readDcmIPdu(self, element: ET.Element, i_pdu: DcmIPdu):
         self.logger.debug("Read DcmIPdu <%s>" % i_pdu.getShortName())
@@ -19178,22 +19192,65 @@ class ARXMLParser(AbstractARXMLParser):
         mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
         return mapping
 
-    def readEmptySignalMapping(self, element: ET.Element) -> EmptySignalMapping:
-        mapping = EmptySignalMapping()
-        self.readARObject(element, mapping)
-        mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
-        return mapping
-
-    def readSequenceCounterMapping(self, element: ET.Element) -> SequenceCounterMapping:
-        mapping = SequenceCounterMapping()
-        self.readARObject(element, mapping)
-        mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
-        return mapping
-
     def readClientIdMapping(self, element: ET.Element) -> ClientIdMapping:
         mapping = ClientIdMapping()
         self.readARObject(element, mapping)
         mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
+        return mapping
+
+    def readEmptySignalMapping(self, element: ET.Element, mapping: Optional[EmptySignalMapping] = None) -> EmptySignalMapping:
+        if mapping is None:
+            mapping = EmptySignalMapping()
+        self.readARObject(element, mapping)
+        mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
+        return mapping
+
+    def readSequenceCounterMapping(self, element: ET.Element, mapping: Optional[SequenceCounterMapping] = None) -> SequenceCounterMapping:
+        if mapping is None:
+            mapping = SequenceCounterMapping()
+        self.readARObject(element, mapping)
+        mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
+        return mapping
+
+    def readClientServerToSignalGroupMapping(self, element: ET.Element, mapping: Optional[ClientServerToSignalGroupMapping] = None) -> ClientServerToSignalGroupMapping:
+        if mapping is None:
+            mapping = ClientServerToSignalGroupMapping()
+        self.readDataMapping(element, mapping)
+        application_error_element = self.find(element, "APPLICATION-ERROR")
+        if application_error_element is not None:
+            mapping.setApplicationError(self.readApplicationErrorMapping(application_error_element))
+        client_id_element = self.find(element, "CLIENT-ID")
+        if client_id_element is not None:
+            mapping.setClientID(self.readClientIdMapping(client_id_element))
+        composite_wrapper = self.find(element, "COMPOSITE-TYPE-MAPPINGS")
+        if composite_wrapper is not None:
+            for child_element in self.findall(composite_wrapper, "*"):
+                tag_name = self.getTagName(child_element)
+                if tag_name == "CLIENT-SERVER-ARRAY-TYPE-MAPPING":
+                    type_mapping = ClientServerArrayTypeMapping()
+                    self.readClientServerArrayTypeMapping(child_element, type_mapping)
+                    mapping.addCompositeTypeMapping(type_mapping)
+                elif tag_name == "CLIENT-SERVER-RECORD-TYPE-MAPPING":
+                    type_mapping = ClientServerRecordTypeMapping()
+                    self.readClientServerRecordTypeMapping(child_element, type_mapping)
+                    mapping.addCompositeTypeMapping(type_mapping)
+                else:
+                    self.notImplemented("Unsupported CompositeTypeMapping %s" % tag_name)
+        empty_signal_element = self.find(element, "EMPTY-SIGNAL")
+        if empty_signal_element is not None:
+            mapping.setEmptySignal(self.readEmptySignalMapping(empty_signal_element))
+        mapped_operation_element = self.find(element, "MAPPED-OPERATION-IREF")
+        if mapped_operation_element is not None:
+            mapping.setMappedOperationIRef(self.getOperationInSystemInstanceRef(mapped_operation_element))
+        primitive_wrapper = self.find(element, "PRIMITIVE-TYPE-MAPPINGS")
+        if primitive_wrapper is not None:
+            for child_element in self.findall(primitive_wrapper, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING"):
+                mapping.addPrimitiveTypeMapping(self.readClientServerPrimitiveTypeMapping(child_element))
+        mapping.setRequestGroupRef(self.getChildElementOptionalRefType(element, "REQUEST-GROUP-REF"))
+        mapping.setResponseGroupRef(self.getChildElementOptionalRefType(element, "RESPONSE-GROUP-REF"))
+        sequence_counter_element = self.find(element, "SEQUENCE-COUNTER")
+        if sequence_counter_element is not None:
+            mapping.setSequenceCounter(self.readSequenceCounterMapping(sequence_counter_element))
         return mapping
 
     def readClientServerPrimitiveTypeMapping(self, element: ET.Element, mapping: Optional[ClientServerPrimitiveTypeMapping] = None) -> ClientServerPrimitiveTypeMapping:
@@ -19392,43 +19449,6 @@ class ARXMLParser(AbstractARXMLParser):
         mapping.setClientServerOperationIRef(self.getOperationInSystemInstanceRef(cast(ET.Element, self.find(element, "CLIENT-SERVER-OPERATION-IREF"))))
         mapping.setReturnSignalRef(self.getChildElementOptionalRefType(element, "RETURN-SIGNAL-REF"))
 
-    def readClientServerToSignalGroupMapping(self, element: ET.Element, mapping: Optional[ClientServerToSignalGroupMapping] = None) -> ClientServerToSignalGroupMapping:
-        if mapping is None:
-            mapping = ClientServerToSignalGroupMapping()
-        self.readDataMapping(element, mapping)
-        app_element = self.find(element, "APPLICATION-ERROR")
-        if app_element is not None:
-            mapping.setApplicationError(self.readApplicationErrorMapping(app_element))
-        cid_element = self.find(element, "CLIENT-ID")
-        if cid_element is not None:
-            mapping.setClientID(self.readClientIdMapping(cid_element))
-        for child_element in self.findall(element, "COMPOSITE-TYPE-MAPPINGS/*"):
-            tag_name = self.getTagName(child_element)
-            if tag_name == "CLIENT-SERVER-ARRAY-TYPE-MAPPING":
-                type_mapping = ClientServerArrayTypeMapping()
-                self.readClientServerCompositeTypeMapping(child_element, cast(ClientServerCompositeTypeMapping, type_mapping))
-                mapping.addCompositeTypeMapping(type_mapping)
-            elif tag_name == "CLIENT-SERVER-RECORD-TYPE-MAPPING":
-                type_mapping = ClientServerRecordTypeMapping()
-                self.readClientServerCompositeTypeMapping(child_element, cast(ClientServerCompositeTypeMapping, type_mapping))
-                mapping.addCompositeTypeMapping(type_mapping)
-            else:
-                self.notImplemented("Unsupported CompositeTypeMapping %s" % tag_name)
-        empty_element = self.find(element, "EMPTY-SIGNAL")
-        if empty_element is not None:
-            mapping.setEmptySignal(self.readEmptySignalMapping(empty_element))
-        mapped_op_element = self.find(element, "MAPPED-OPERATION-IREF")
-        if mapped_op_element is not None:
-            mapping.setMappedOperationIRef(self.getOperationInSystemInstanceRef(mapped_op_element))
-        for child_element in self.findall(element, "PRIMITIVE-TYPE-MAPPINGS/*"):
-            mapping.addPrimitiveTypeMapping(self.readClientServerPrimitiveTypeMapping(child_element))
-        mapping.setRequestGroup(self.getChildElementOptionalRefType(element, "REQUEST-GROUP-REF"))
-        mapping.setResponseGroup(self.getChildElementOptionalRefType(element, "RESPONSE-GROUP-REF"))
-        seq_element = self.find(element, "SEQUENCE-COUNTER")
-        if seq_element is not None:
-            mapping.setSequenceCounter(self.readSequenceCounterMapping(seq_element))
-        return mapping
-
     def readSenderReceiverCompositeElementToSignalMapping(self, element: ET.Element, mapping: SenderReceiverCompositeElementToSignalMapping):
         self.readDataMapping(element, mapping)
         mapping.setDataElementIRef(self.getVariableDataPrototypeInSystemInstanceRef(cast(ET.Element, self.find(element, "DATA-ELEMENT-IREF"))))
@@ -19584,7 +19604,11 @@ class ARXMLParser(AbstractARXMLParser):
     def readSystemMappingDataMappings(self, element: ET.Element, mapping: SystemMapping):
         for child_element in self.findall(element, "DATA-MAPPINGS/*"):
             tag_name = self.getTagName(child_element)
-            if tag_name == "CLIENT-SERVER-TO-SIGNAL-MAPPING":
+            if tag_name == "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING":
+                group_mapping = ClientServerToSignalGroupMapping()
+                self.readClientServerToSignalGroupMapping(child_element, group_mapping)
+                mapping.addDataMapping(group_mapping)
+            elif tag_name == "CLIENT-SERVER-TO-SIGNAL-MAPPING":
                 cs_mapping = ClientServerToSignalMapping()
                 self.readClientServerToSignalMapping(child_element, cs_mapping)
                 mapping.addDataMapping(cs_mapping)
@@ -19833,6 +19857,15 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "SEPARATED-COMPONENT-IREFS/SEPARATED-COMPONENT-IREF"):
             separation.addSeparatedComponentIRef(self.getComponentInSystemInstanceRef(child_element))
 
+    def readSwcToEcuMappingConstraint(self, element: ET.Element, constraint: SwcToEcuMappingConstraint):
+        self.readMappingConstraint(element, constraint)
+        component_iref = self.find(element, "COMPONENT-IREF")
+        if component_iref is not None:
+            constraint.setComponentIRef(self.getComponentInSystemInstanceRef(component_iref))
+        for ref in self.getChildElementRefTypeList(element, "ECU-INSTANCE-REFS/ECU-INSTANCE-REF"):
+            constraint.addEcuInstanceRef(ref)
+        constraint.setSwcToEcuMappingConstraintType(self.getChildElementOptionalEnumValue(element, "SWC-TO-ECU-MAPPING-CONSTRAINT-TYPE", SwcToEcuMappingConstraintType))
+
     def readSystemMappingMappingConstraints(self, element: ET.Element, mapping: SystemMapping):
         for child_element in self.findall(element, "MAPPING-CONSTRAINTS/*"):
             tag_name = self.getTagName(child_element)
@@ -19844,6 +19877,10 @@ class ARXMLParser(AbstractARXMLParser):
                 separation = ComponentSeparation()
                 self.readComponentSeparation(child_element, separation)
                 mapping.addMappingConstraint(separation)
+            elif tag_name == "SWC-TO-ECU-MAPPING-CONSTRAINT":
+                constraint = SwcToEcuMappingConstraint()
+                self.readSwcToEcuMappingConstraint(child_element, constraint)
+                mapping.addMappingConstraint(constraint)
             else:
                 self.notImplemented("Unsupported MappingConstraint %s" % tag_name)
 
@@ -20876,12 +20913,12 @@ class ARXMLParser(AbstractARXMLParser):
                 self.readNmPdu(child_element, pdu)
             elif tag_name == "N-PDU":
                 self.readNPdu(child_element, parent.createNPdu(self.getShortName(child_element)))
-            elif tag_name == "XCP-PDU":
-                self.readXcpPdu(child_element, parent.createXcpPdu(self.getShortName(child_element)))
             elif tag_name == "COM-FIND-SERVICE-GRANT":
                 self.readComFindServiceGrant(child_element, parent.createComFindServiceGrant(self.getShortName(child_element)))
             elif tag_name == "COM-FIND-SERVICE-GRANT-DESIGN":
                 self.readComFindServiceGrantDesign(child_element, parent.createComFindServiceGrantDesign(self.getShortName(child_element)))
+            elif tag_name == "XCP-PDU":
+                self.readXcpPdu(child_element, parent.createXcpPdu(self.getShortName(child_element)))
             elif tag_name == "DCM-I-PDU":
                 i_pdu = parent.createDcmIPdu(self.getShortName(child_element))
                 self.readDcmIPdu(child_element, i_pdu)

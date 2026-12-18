@@ -856,13 +856,17 @@ def check_location(rep: Report, cls: str, blk_lines: Sequence[str], path: Path) 
     doc = "AUTOSAR_%s_TPS_%s" % (platform, template) if platform else "AUTOSAR_TPS_%s" % template
     corpus = _corpus_of(doc, blk_lines, line)
     pkg = _spec_package_rows().get((corpus, doc, table_id))
-    if pkg is None:
+    if pkg is None and not corpus:
+        # Only an unknown corpus may be resolved by cross-corpus fallback. A
+        # known corpus with no Package row stays INFO (Rule 0007): a table id
+        # in a different release can name a different class after renumbering
+        # (e.g. R26-11 Table 9.38 Url vs R23-11 Table 9.38 Tt).
         for other in _corpora():
             pkg = _spec_package_rows().get((other, doc, table_id))
             if pkg is not None:
                 break
     if pkg is None:
-        rep.info("LOCATION", "no Package row indexed for %s Table %s — confirm the module by hand (Rule 0007)" % (doc, table_id))
+        rep.info("LOCATION", "no Package row indexed for %s Table %s in corpus %s — confirm the module by hand (Rule 0007)" % (doc, table_id, corpus or "unknown"))
         return
     try:
         actual = path.resolve().relative_to(MODELS_DIR.resolve())
@@ -2009,7 +2013,11 @@ def check_xsd_removed(rep: Report, cls: str, node: ast.ClassDef, enum: bool, blk
     section = _deviation_section(cls)
     for tag, member, line in removed:
         where = "%s (xsd line %d)" % (tag, line) if line else tag
-        candidates = (member, member + "s", member + "es") if member else ()
+        candidates: Tuple[str, ...] = ()
+        if member:
+            # Rule 0001.5: a `ref`/`iref`/`tref` member carries the Kind suffix.
+            candidates = (member, member + "s", member + "es")
+            candidates += tuple(member + suffix + plural for suffix in ("Ref", "IRef", "TRef") for plural in ("", "s"))
         modeled_name = next((name for name in candidates if name in modeled), None)
         if modeled_name:
             if section and modeled_name in section:

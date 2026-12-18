@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from typing import List, Optional
 
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure import AtpStructureElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components.InstanceRefs import PModeGroupInAtomicSwcInstanceRef, PTriggerInAtomicSwcTypeInstanceRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
@@ -70,12 +71,9 @@ class SwcBswRunnableMapping(ARObject, VariationPointCapable):
         return self
 
 
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure import AtpStructureElement  # noqa: E402
-
-
 class SwcBswMapping(AtpStructureElement, ARElement):
     """
-    Maps an SwcInternalBehavior to an BswInternalBehavior. This is required to coordinate the API generation and the scheduling for AUTOSAR Service Components, ECU Abstraction Components and Complex Driver Components by the RTE and the BSW scheduling mechanisms.
+    Maps an SwcInternalBehavior to an BswInternalBehavior. This is required to coordinate the API generation and the scheduling for AUTOSAR Service Components, ECU Abstraction Components and Complex Driver Components by the RTE and the BSW scheduling mechanisms. Tags: atp.recommendedPackage=SwcBswMappings
     """
 
     # SwcBswMapping method parity checklist:
@@ -97,23 +95,20 @@ class SwcBswMapping(AtpStructureElement, ARElement):
     # [x] addSynchronizedTrigger    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     #
     # Base chain (Rule 0001.2 / XSD-BASE, 2026-12-16 re-sync): the R23-11
-    # SWC-BSW-MAPPING complexType (AUTOSAR_00052.xsd L116803) sequences
-    # AR-OBJECT -> REFERRABLE -> MULTILANGUAGE-REFERRABLE -> IDENTIFIABLE ->
-    # COLLECTABLE-ELEMENT -> PACKAGEABLE-ELEMENT -> AR-ELEMENT -> ATP-CLASSIFIER
-    # -> ATP-FEATURE -> ATP-STRUCTURE-ELEMENT -> SWC-BSW-MAPPING, so the schema
-    # parent group leads: SwcBswMapping(AtpStructureElement, ARElement). Both
-    # are named in Table 5.46's Base row (a diamond, not two parallel chains).
-    # AtpStructureElement is an empty R23-11 Table 5.5 marker (no own attributes),
-    # so no members move; ARElement stays direct so the PackageableElement ->
+    # SWC-BSW-MAPPING complexType (AUTOSAR_00052.xsd L116803) sequences AR-OBJECT ->
+    # REFERRABLE -> MULTILANGUAGE-REFERRABLE -> IDENTIFIABLE -> COLLECTABLE-ELEMENT
+    # -> PACKAGEABLE-ELEMENT -> AR-ELEMENT -> ATP-CLASSIFIER -> ATP-FEATURE ->
+    # ATP-STRUCTURE-ELEMENT -> own group, so the schema parent group leads:
+    # SwcBswMapping(AtpStructureElement, ARElement). Both are named in Table 5.46's
+    # Base row (a diamond, not two parallel chains). AtpStructureElement is an
+    # empty AbstractStructure (Table 5.5) marker with no own attributes, so no
+    # members move; ARElement stays direct so the PackageableElement ->
     # CollectableElement -> Identifiable chain and VariationPointCapable remain.
-    # MRO = SwcBswMapping -> AtpStructureElement -> AtpClassifier -> AtpFeature
-    # -> ARElement -> ... -> ARObject -> VariationPointCapable -> ABC; every
-    # field initializes once via cooperative super().
-    #
-    # XML order (Rule 0029, 2026-12-16 re-sync): BSW-BEHAVIOR-REF ->
-    # RUNNABLE-MAPPINGS -> SWC-BEHAVIOR-REF -> SYNCHRONIZED-MODE-GROUPS ->
-    # SYNCHRONIZED-TRIGGERS. SWC-BEHAVIOR-REF was previously emitted/read last;
-    # the schema-validated round-trip rejected that order.
+    # MRO = SwcBswMapping -> AtpStructureElement -> AtpClassifier -> AtpFeature ->
+    # ARElement -> PackageableElement -> CollectableElement -> Identifiable -> ...
+    # -> ARObject -> VariationPointCapable -> ABC; every field initializes once
+    # via cooperative super(). The ATP-CLASSIFIER/ATP-FEATURE groups are empty or
+    # atpDerived in the XSD, so no XML element or reader/writer change results.
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
@@ -121,137 +116,106 @@ class SwcBswMapping(AtpStructureElement, ARElement):
         # The mapped BswInternalBehavior
         self.bswBehaviorRef: Optional[RefType] = None
 
-        # A mapping between a pair of SWC and BSW runnables.
+        # A mapping between a pair of SWC and BSW runnables. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=runnableMapping, runnable Mapping.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
         self.runnableMappings: List[SwcBswRunnableMapping] = []
 
         # The mapped SwcInternalBehavior.
         self.swcBehaviorRef: Optional[RefType] = None
 
-        # A pair of SWC and BSW mode group prototypes to be synchronized by the scheduler.
+        # A pair of SWC and BSW mode group prototypes to be synchronized by the scheduler. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=synchronizedModeGroup, synchronized ModeGroup.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
         self.synchronizedModeGroups: List[SwcBswSynchronizedModeGroupPrototype] = []
 
-        # A pair of SWC and BSW Triggers to be synchronized by the scheduler.
+        # A pair of SWC and BSW Triggers to be synchronized by the scheduler. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=synchronizedTrigger, synchronized Trigger.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
         self.synchronizedTriggers: List[SwcBswSynchronizedTrigger] = []
 
-    def getBswBehaviorRef(self):
-        """The mapped BswInternalBehavior"""
+    def getBswBehaviorRef(self) -> Optional[RefType]:
+        """
+        The mapped BswInternalBehavior
+        """
         return self.bswBehaviorRef
 
-    def setBswBehaviorRef(self, value):
+    def setBswBehaviorRef(self, value: Optional[RefType]) -> SwcBswMapping:
         """
-        Sets the reference to the BSW behavior in this mapping.
-        Only sets the value if it is not None.
-
-        Args:
-            value: The BSW behavior reference to set
-
-        Returns:
-            self for method chaining
+        The mapped BswInternalBehavior
+        A None value is a no-op and does not overwrite an existing bswBehaviorRef.
         """
         if value is not None:
             self.bswBehaviorRef = value
         return self
 
-    def getRunnableMappings(self):
-        """A mapping between a pair of SWC and BSW runnables."""
+    def getRunnableMappings(self) -> List[SwcBswRunnableMapping]:
+        """
+        A mapping between a pair of SWC and BSW runnables. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=runnableMapping, runnable Mapping.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
+        """
         return self.runnableMappings
 
-    def addRunnableMapping(self, value):
+    def addRunnableMapping(self, value: Optional[SwcBswRunnableMapping]) -> SwcBswMapping:
         """
-        Adds a runnable mapping to this SWC-BSW mapping.
-
-        Args:
-            value: The runnable mapping to add
-
-        Returns:
-            self for method chaining
+        A mapping between a pair of SWC and BSW runnables. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=runnableMapping, runnable Mapping.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
+        A None value is a no-op and does not append anything.
         """
         if value is not None:
             self.runnableMappings.append(value)
         return self
 
-    def getSwcBehaviorRef(self):
-        """The mapped SwcInternalBehavior."""
+    def getSwcBehaviorRef(self) -> Optional[RefType]:
+        """
+        The mapped SwcInternalBehavior.
+        """
         return self.swcBehaviorRef
 
-    def setSwcBehaviorRef(self, value):
+    def setSwcBehaviorRef(self, value: Optional[RefType]) -> SwcBswMapping:
         """
-        Sets the reference to the SWC behavior in this mapping.
-        Only sets the value if it is not None.
-
-        Args:
-            value: The SWC behavior reference to set
-
-        Returns:
-            self for method chaining
+        The mapped SwcInternalBehavior.
+        A None value is a no-op and does not overwrite an existing swcBehaviorRef.
         """
         if value is not None:
             self.swcBehaviorRef = value
         return self
 
-    def getSynchronizedModeGroups(self):
-        """A pair of SWC and BSW mode group prototypes to be synchronized by the scheduler."""
+    def getSynchronizedModeGroups(self) -> List[SwcBswSynchronizedModeGroupPrototype]:
+        """
+        A pair of SWC and BSW mode group prototypes to be synchronized by the scheduler. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=synchronizedModeGroup, synchronized ModeGroup.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
+        """
         return self.synchronizedModeGroups
 
-    def setSynchronizedModeGroups(self, value):
+    def setSynchronizedModeGroups(self, value: List[SwcBswSynchronizedModeGroupPrototype]) -> SwcBswMapping:
         """
-        Sets the list of synchronized mode groups in this mapping.
-        Only sets the value if it is not None.
-
-        Args:
-            value: The synchronized mode groups list to set
-
-        Returns:
-            self for method chaining
+        A pair of SWC and BSW mode group prototypes to be synchronized by the scheduler. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=synchronizedModeGroup, synchronized ModeGroup.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
+        A None value is a no-op and does not overwrite an existing synchronizedModeGroups.
         """
         if value is not None:
             self.synchronizedModeGroups = value
         return self
 
-    def addSynchronizedModeGroup(self, value) -> SwcBswMapping:
+    def addSynchronizedModeGroup(self, value: Optional[SwcBswSynchronizedModeGroupPrototype]) -> SwcBswMapping:
         """
-        Adds a synchronized mode group to this mapping.
-        Only sets the value if it is not None.
-
-        Args:
-            value: The synchronized mode group to add
-
-        Returns:
-            self for method chaining
+        A pair of SWC and BSW mode group prototypes to be synchronized by the scheduler. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=synchronizedModeGroup, synchronized ModeGroup.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
+        A None value is a no-op and does not append anything.
         """
         if value is not None:
             self.synchronizedModeGroups.append(value)
         return self
 
-    def getSynchronizedTriggers(self):
-        """A pair of SWC and BSW Triggers to be synchronized by the scheduler."""
+    def getSynchronizedTriggers(self) -> List[SwcBswSynchronizedTrigger]:
+        """
+        A pair of SWC and BSW Triggers to be synchronized by the scheduler. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=synchronizedTrigger, synchronized Trigger.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
+        """
         return self.synchronizedTriggers
 
-    def setSynchronizedTriggers(self, value):
+    def setSynchronizedTriggers(self, value: List[SwcBswSynchronizedTrigger]) -> SwcBswMapping:
         """
-        Sets the list of synchronized triggers in this mapping.
-        Only sets the value if it is not None.
-
-        Args:
-            value: The synchronized triggers list to set
-
-        Returns:
-            self for method chaining
+        A pair of SWC and BSW Triggers to be synchronized by the scheduler. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=synchronizedTrigger, synchronized Trigger.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
+        A None value is a no-op and does not overwrite an existing synchronizedTriggers.
         """
         if value is not None:
             self.synchronizedTriggers = value
         return self
 
-    def addSynchronizedTrigger(self, value) -> SwcBswMapping:
+    def addSynchronizedTrigger(self, value: Optional[SwcBswSynchronizedTrigger]) -> SwcBswMapping:
         """
-        Adds a synchronized trigger to this mapping.
-        Only sets the value if it is not None.
-
-        Args:
-            value: The synchronized trigger to add
-
-        Returns:
-            self for method chaining
+        A pair of SWC and BSW Triggers to be synchronized by the scheduler. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=synchronizedTrigger, synchronized Trigger.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
+        A None value is a no-op and does not append anything.
         """
         if value is not None:
             self.synchronizedTriggers.append(value)

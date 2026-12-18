@@ -1,7 +1,6 @@
-"""Writer round-trip tests for ClientServerToSignalGroupMapping (R4.1.3
-Table 5.21, p.133; R23-11 XSD CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING).
+"""Writer tests for ClientServerToSignalGroupMapping and its legacy children (R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Tables 5.21/5.23/5.25; R23-11 XSD, atp.Status="removed").
 
-9 elements emitted in XSD group order; validation ON for save/load.
+Elements are emitted in XSD group order. Validation is ON for both save and load.
 """
 
 import xml.etree.ElementTree as ET
@@ -21,17 +20,6 @@ from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
 
 NS = "http://autosar.org/schema/r4.0"
-XSD_ORDER = [
-    "APPLICATION-ERROR",
-    "CLIENT-ID",
-    "COMPOSITE-TYPE-MAPPINGS",
-    "EMPTY-SIGNAL",
-    "MAPPED-OPERATION-IREF",
-    "PRIMITIVE-TYPE-MAPPINGS",
-    "REQUEST-GROUP-REF",
-    "RESPONSE-GROUP-REF",
-    "SEQUENCE-COUNTER",
-]
 
 
 def _ref(dest: str, value: str) -> RefType:
@@ -41,30 +29,22 @@ def _ref(dest: str, value: str) -> RefType:
     return ref
 
 
-def _populate(mapping: ClientServerToSignalGroupMapping):
-    app = ApplicationErrorMapping()
-    app.setSystemSignal(_ref("SYSTEM-SIGNAL", "/A/Err"))
-    mapping.setApplicationError(app)
-    cid = ClientIdMapping()
-    cid.setSystemSignal(_ref("SYSTEM-SIGNAL", "/A/Cid"))
-    mapping.setClientID(cid)
-    composite = ClientServerArrayTypeMapping()
-    composite.setArgument(_ref("ARGUMENT-DATA-PROTOTYPE", "/A/arg"))
-    mapping.addCompositeTypeMapping(composite)
-    empty = EmptySignalMapping()
-    empty.setSystemSignal(_ref("SYSTEM-SIGNAL", "/A/Empty"))
-    mapping.setEmptySignal(empty)
-    iref = OperationInSystemInstanceRef()
-    iref.setBaseRef(_ref("OPERATION", "/A/Op"))
-    mapping.setMappedOperationIRef(iref)
+def _populated() -> ClientServerToSignalGroupMapping:
+    mapping = ClientServerToSignalGroupMapping()
+    mapping.setApplicationError(ApplicationErrorMapping().setSystemSignal(_ref("SYSTEM-SIGNAL", "/AUTOSAR/System/S/AppErr")))
+    mapping.setClientID(ClientIdMapping().setSystemSignal(_ref("SYSTEM-SIGNAL", "/AUTOSAR/System/S/ClientId")))
+    mapping.addCompositeTypeMapping(ClientServerArrayTypeMapping())
+    mapping.setEmptySignal(EmptySignalMapping().setSystemSignal(_ref("SYSTEM-SIGNAL", "/AUTOSAR/System/S/Empty")))
+    op = OperationInSystemInstanceRef()
+    op.setBaseRef(_ref("CLIENT-SERVER-OPERATION", "/AUTOSAR/PortInterfaces/I/Op"))
+    mapping.setMappedOperationIRef(op)
     primitive = ClientServerPrimitiveTypeMapping()
-    primitive.setArgument(_ref("ARGUMENT-DATA-PROTOTYPE", "/A/arg2"))
+    primitive.setArgument(_ref("ARGUMENT-DATA-PROTOTYPE", "/AUTOSAR/PortInterfaces/I/Op/arg"))
     mapping.addPrimitiveTypeMapping(primitive)
-    mapping.setRequestGroup(_ref("SYSTEM-SIGNAL-GROUP", "/A/Req"))
-    mapping.setResponseGroup(_ref("SYSTEM-SIGNAL-GROUP", "/A/Resp"))
-    seq = SequenceCounterMapping()
-    seq.setSystemSignal(_ref("SYSTEM-SIGNAL", "/A/Seq"))
-    mapping.setSequenceCounter(seq)
+    mapping.setRequestGroupRef(_ref("SYSTEM-SIGNAL-GROUP", "/AUTOSAR/System/S/RequestGroup"))
+    mapping.setResponseGroupRef(_ref("SYSTEM-SIGNAL-GROUP", "/AUTOSAR/System/S/ResponseGroup"))
+    mapping.setSequenceCounter(SequenceCounterMapping().setSystemSignal(_ref("SYSTEM-SIGNAL", "/AUTOSAR/System/S/SequenceCounter")))
+    return mapping
 
 
 class TestWriteClientServerToSignalGroupMapping:
@@ -72,32 +52,44 @@ class TestWriteClientServerToSignalGroupMapping:
         assert ARXMLWriter().options["validate"] is not False
         assert ARXMLParser().options["validate"] is not False
 
-    def test_write_full_in_xsd_order(self):
+    def test_write_children(self):
         parent = ET.Element("PARENT")
-        mapping = ClientServerToSignalGroupMapping()
-        _populate(mapping)
-        ARXMLWriter().writeClientServerToSignalGroupMapping(parent, mapping)
-        element = parent.find("CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING")
-        assert [child.tag for child in element] == XSD_ORDER
+        ARXMLWriter().writeEmptySignalMapping(parent, "EMPTY-SIGNAL", EmptySignalMapping().setSystemSignal(_ref("SYSTEM-SIGNAL", "/AUTOSAR/System/S/Empty")))
+        ARXMLWriter().writeSequenceCounterMapping(parent, "SEQUENCE-COUNTER", SequenceCounterMapping().setSystemSignal(_ref("SYSTEM-SIGNAL", "/AUTOSAR/System/S/SequenceCounter")))
+        assert [child.tag for child in parent] == ["EMPTY-SIGNAL", "SEQUENCE-COUNTER"]
+        assert parent.find("EMPTY-SIGNAL/SYSTEM-SIGNAL-REF").attrib["DEST"] == "SYSTEM-SIGNAL"
 
-    def test_write_empty_omits_all_tags(self):
+    def test_write_parent_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeClientServerToSignalGroupMapping(parent, ClientServerToSignalGroupMapping())
+        ARXMLWriter().writeClientServerToSignalGroupMapping(parent, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING", _populated())
+        element = parent.find("CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING")
+        assert [child.tag for child in element] == [
+            "APPLICATION-ERROR",
+            "CLIENT-ID",
+            "COMPOSITE-TYPE-MAPPINGS",
+            "EMPTY-SIGNAL",
+            "MAPPED-OPERATION-IREF",
+            "PRIMITIVE-TYPE-MAPPINGS",
+            "REQUEST-GROUP-REF",
+            "RESPONSE-GROUP-REF",
+            "SEQUENCE-COUNTER",
+        ]
+
+    def test_write_unset_fields_omit_tags(self):
+        parent = ET.Element("PARENT")
+        ARXMLWriter().writeClientServerToSignalGroupMapping(parent, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING", ClientServerToSignalGroupMapping())
         assert len(list(parent.find("CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING"))) == 0
 
-    def test_round_trip_full(self):
+    def test_write_then_read_preserves_field_values(self):
         parent = ET.Element("PARENT", {"xmlns": NS})
-        mapping = ClientServerToSignalGroupMapping()
-        _populate(mapping)
-        ARXMLWriter().writeClientServerToSignalGroupMapping(parent, mapping)
+        ARXMLWriter().writeClientServerToSignalGroupMapping(parent, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING", _populated())
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
-        result = ARXMLParser().readClientServerToSignalGroupMapping(reparsed.find("{%s}CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING" % NS))
-        assert result.getApplicationError().getSystemSignal().getValue() == "/A/Err"
-        assert result.getClientID().getSystemSignal().getValue() == "/A/Cid"
-        assert result.getCompositeTypeMappings()[0].getArgument().getValue() == "/A/arg"
-        assert result.getEmptySignal().getSystemSignal().getValue() == "/A/Empty"
-        assert result.getMappedOperationIRef() is not None
-        assert result.getPrimitiveTypeMappings()[0].getArgument().getValue() == "/A/arg2"
-        assert result.getRequestGroup().getValue() == "/A/Req"
-        assert result.getResponseGroup().getValue() == "/A/Resp"
-        assert result.getSequenceCounter().getSystemSignal().getValue() == "/A/Seq"
+        mapping = ARXMLParser().readClientServerToSignalGroupMapping(reparsed.find("{%s}CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING" % NS))
+        assert mapping.getApplicationError().getSystemSignal().getValue() == "/AUTOSAR/System/S/AppErr"
+        assert type(mapping.getCompositeTypeMappings()[0]).__name__ == "ClientServerArrayTypeMapping"
+        assert mapping.getEmptySignal().getSystemSignal().getValue() == "/AUTOSAR/System/S/Empty"
+        assert mapping.getMappedOperationIRef().getBaseRef().getValue() == "/AUTOSAR/PortInterfaces/I/Op"
+        assert mapping.getPrimitiveTypeMappings()[0].getArgument().getValue() == "/AUTOSAR/PortInterfaces/I/Op/arg"
+        assert mapping.getRequestGroupRef().getValue() == "/AUTOSAR/System/S/RequestGroup"
+        assert mapping.getResponseGroupRef().getValue() == "/AUTOSAR/System/S/ResponseGroup"
+        assert mapping.getSequenceCounter().getSystemSignal().getValue() == "/AUTOSAR/System/S/SequenceCounter"

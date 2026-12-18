@@ -82,27 +82,27 @@ class Url(ARObject):
     """
 
     # Url method parity checklist:
-    # Spec: AUTOSAR_00052.xsd, complexType URL line 128502 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.38, p.339
+    # Spec verified: R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] setMimeType    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMimeType    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setValue       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getValue       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] setMimeType    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMimeType    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setValue       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getValue       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # this denotes the mime type of the resource located by the url.
+        # this denotes the mime type of the resource located by the url. Tags: xml.attribute=true
         self.mimeType: Optional[MimeTypeString] = None
 
-        # The URL value represented by this object.
+        # This is the url itself Tags: xml.roleElement=false xml.roleWrapperElement=false xml.typeElement=false xml.typeWrapperElement=false
         self.value: Optional[UriString] = None
 
     def setMimeType(self, value: Optional[MimeTypeString]) -> Url:
         """
-        this denotes the mime type of the resource located by the url. A None value is a no-op and does not overwrite an existing mimeType.
+        this denotes the mime type of the resource located by the url. Tags: xml.attribute=true. A None value is a no-op and does not overwrite an existing mimeType.
         """
         if value is not None:
             self.mimeType = value
@@ -110,13 +110,13 @@ class Url(ARObject):
 
     def getMimeType(self) -> Optional[MimeTypeString]:
         """
-        this denotes the mime type of the resource located by the url.
+        this denotes the mime type of the resource located by the url. Tags: xml.attribute=true
         """
         return self.mimeType
 
     def setValue(self, value: Optional[UriString]) -> Url:
         """
-        The URL value represented by this object. A None value is a no-op and does not overwrite an existing value.
+        This is the url itself Tags: xml.roleElement=false xml.roleWrapperElement=false xml.typeElement=false xml.typeWrapperElement=false. A None value is a no-op and does not overwrite an existing value.
         """
         if value is not None:
             self.value = value
@@ -124,7 +124,7 @@ class Url(ARObject):
 
     def getValue(self) -> Optional[UriString]:
         """
-        The URL value represented by this object.
+        This is the url itself Tags: xml.roleElement=false xml.roleWrapperElement=false xml.typeElement=false xml.typeWrapperElement=false
         """
         return self.value
 
@@ -441,7 +441,6 @@ from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import Mult
 from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import ARList as ARList  # noqa: E402
 from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import DefList as DefList  # noqa: E402
 from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import LabeledList as LabeledList  # noqa: E402
-
 
 __all__ = [
     "AlignEnum",

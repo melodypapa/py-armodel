@@ -60,6 +60,19 @@ class ARXMLWriterR23_11(ARXMLWriter):
         if affection.getAffectionKind() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "AFFECTION-KIND", "R23-11")
 
+    def writeComFindServiceGrant(self, element: ET.Element, key: str, grant: ComFindServiceGrant):
+        if grant is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeIdentifiable(child_element, grant)
+            for tag in ("DESIGN-REF", "SERVICE-INSTANCE-REF"):
+                self.logger.warning("%s is marked removed in %s; not written", tag, "R23-11")
+
+    def writeComFindServiceGrantDesign(self, element: ET.Element, key: str, design: ComFindServiceGrantDesign):
+        if design is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARElement(child_element, design)
+            self.logger.warning("%s is marked removed in %s; not written", "REQUIRED-SERVICE-PORT-IREF", "R23-11")
+
     def writeClientServerArrayElementMapping(self, element: ET.Element, key: str, mapping: ClientServerArrayElementMapping):
         if mapping is not None:
             child_element = ET.SubElement(element, key)
@@ -79,47 +92,22 @@ class ARXMLWriterR23_11(ARXMLWriter):
             self.setChildElementOptionalRefType(child_element, "IMPLEMENTATION-RECORD-ELEMENT-REF", mapping.getImplementationRecordElement())
             self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
 
-    def writeClientServerToSignalGroupMapping(self, element: ET.Element, mapping: ClientServerToSignalGroupMapping):
-        # R23-11 XSD CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING marks these six group elements
-        # atp.Status="removed" (class is R4.1.3-only, so the generator cannot derive this override).
+    def writeClientServerToSignalGroupMapping(self, element: ET.Element, key: str, mapping: ClientServerToSignalGroupMapping):
         if mapping is not None:
-            child_element = ET.SubElement(element, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING")
+            child_element = ET.SubElement(element, key)
             self.writeDataMapping(child_element, mapping)
-            for tag, present in (
-                ("APPLICATION-ERROR", mapping.getApplicationError() is not None),
-                ("CLIENT-ID", mapping.getClientID() is not None),
-                ("COMPOSITE-TYPE-MAPPINGS", len(mapping.getCompositeTypeMappings()) > 0),
-                ("EMPTY-SIGNAL", mapping.getEmptySignal() is not None),
-                ("PRIMITIVE-TYPE-MAPPINGS", len(mapping.getPrimitiveTypeMappings()) > 0),
-                ("SEQUENCE-COUNTER", mapping.getSequenceCounter() is not None),
+            for tag in (
+                "APPLICATION-ERROR",
+                "CLIENT-ID",
+                "COMPOSITE-TYPE-MAPPINGS",
+                "EMPTY-SIGNAL",
+                "PRIMITIVE-TYPE-MAPPINGS",
+                "SEQUENCE-COUNTER",
             ):
-                if present:
-                    self.logger.warning("%s is marked removed in %s; not written", tag, "R23-11")
+                self.logger.warning("%s is marked removed in %s; not written", tag, "R23-11")
             self.setOperationInSystemInstanceRef(child_element, "MAPPED-OPERATION-IREF", mapping.getMappedOperationIRef())
-            self.setChildElementOptionalRefType(child_element, "REQUEST-GROUP-REF", mapping.getRequestGroup())
-            self.setChildElementOptionalRefType(child_element, "RESPONSE-GROUP-REF", mapping.getResponseGroup())
-
-    def writeComFindServiceGrant(self, element: ET.Element, grant: ComFindServiceGrant):
-        # R23-11 XSD COM-FIND-SERVICE-GRANT marks both group elements atp.Status="removed"
-        # (last live release R22-11), so this override drops them.
-        if grant is not None:
-            child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT")
-            self.writeARElement(child_element, grant)
-            for tag, present in (
-                ("DESIGN-REF", grant.getDesign() is not None),
-                ("SERVICE-INSTANCE-REF", grant.getServiceInstance() is not None),
-            ):
-                if present:
-                    self.logger.warning("%s is marked removed in %s; not written", tag, "R23-11")
-
-    def writeComFindServiceGrantDesign(self, element: ET.Element, design: ComFindServiceGrantDesign):
-        # R23-11 XSD COM-FIND-SERVICE-GRANT-DESIGN marks REQUIRED-SERVICE-PORT-IREF
-        # atp.Status="removed" (last live release R22-11), so this override drops it.
-        if design is not None:
-            child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT-DESIGN")
-            self.writeARElement(child_element, design)
-            if design.getRequiredServicePort() is not None:
-                self.logger.warning("%s is marked removed in %s; not written", "REQUIRED-SERVICE-PORT-IREF", "R23-11")
+            self.setChildElementOptionalRefType(child_element, "REQUEST-GROUP-REF", mapping.getRequestGroupRef())
+            self.setChildElementOptionalRefType(child_element, "RESPONSE-GROUP-REF", mapping.getResponseGroupRef())
 
     # BEGIN GENERATED VERSION OVERRIDES
     def writeCanTpChannel(self, element: ET.Element, channel: CanTpChannel):

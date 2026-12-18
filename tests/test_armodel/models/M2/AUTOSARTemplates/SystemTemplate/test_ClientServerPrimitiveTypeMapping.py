@@ -1,9 +1,4 @@
-"""Model tests for ClientServerPrimitiveTypeMapping (legacy; R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf
-Table 5.26, p.136; R23-11 XSD CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING, atp.Status="removed").
-
-Table 5.26 members (displayed order): argument, systemSignal — both ref, multiplicity 1
-(modeled Optional per Rule 0001.4).
-"""
+"""Model tests for ClientServerPrimitiveTypeMapping (legacy; R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.26, p.136; R23-11 XSD CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING, atp.Status="removed")."""
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerPrimitiveTypeMapping

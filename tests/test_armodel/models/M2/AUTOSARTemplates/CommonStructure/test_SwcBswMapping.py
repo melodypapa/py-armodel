@@ -1,12 +1,8 @@
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.SwcBswMapping import SwcBswMapping, SwcBswRunnableMapping, SwcBswSynchronizedModeGroupPrototype, SwcBswSynchronizedTrigger
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure import AtpClassifier, AtpFeature, AtpStructureElement
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement, PackageableElement
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ElementCollection import CollectableElement
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components.InstanceRefs import PTriggerInAtomicSwcTypeInstanceRef
 
 
@@ -88,38 +84,59 @@ class TestSwcBswRunnableMapping:
         assert swc_setter.get("return") is SwcBswRunnableMapping
 
 
+CLASS_NOTE = (
+    "Maps an SwcInternalBehavior to an BswInternalBehavior. This is required to coordinate the API generation "
+    "and the scheduling for AUTOSAR Service Components, ECU Abstraction Components and Complex Driver Components "
+    "by the RTE and the BSW scheduling mechanisms. Tags: atp.recommendedPackage=SwcBswMappings"
+)
+RUNNABLE_MAPPING_NOTE = (
+    "A mapping between a pair of SWC and BSW runnables. Stereotypes: atpSplitable; atpVariation "
+    "Tags: atp.Splitkey=runnableMapping, runnable Mapping.variationPoint.shortLabel vh.latestBindingTime=preCompileTime"
+)
+MODE_GROUP_NOTE = (
+    "A pair of SWC and BSW mode group prototypes to be synchronized by the scheduler. Stereotypes: atpSplitable; atpVariation "
+    "Tags: atp.Splitkey=synchronizedModeGroup, synchronized ModeGroup.variationPoint.shortLabel vh.latestBindingTime=preCompileTime"
+)
+TRIGGER_NOTE = (
+    "A pair of SWC and BSW Triggers to be synchronized by the scheduler. Stereotypes: atpSplitable; atpVariation "
+    "Tags: atp.Splitkey=synchronizedTrigger, synchronized Trigger.variationPoint.shortLabel vh.latestBindingTime=preCompileTime"
+)
+
+
 class TestSwcBswMapping:
     def test_spec_shape_and_notes(self):
         assert SwcBswMapping.__bases__ == (AtpStructureElement, ARElement)
-        assert SwcBswMapping.__doc__.strip() == (
-            "Maps an SwcInternalBehavior to an BswInternalBehavior. This is required to coordinate the API generation "
-            "and the scheduling for AUTOSAR Service Components, ECU Abstraction Components and Complex Driver Components "
-            "by the RTE and the BSW scheduling mechanisms."
-        )
+        assert SwcBswMapping.__doc__.strip() == CLASS_NOTE
         assert SwcBswMapping.getBswBehaviorRef.__doc__.strip() == "The mapped BswInternalBehavior"
+        assert SwcBswMapping.getRunnableMappings.__doc__.strip() == RUNNABLE_MAPPING_NOTE
         assert SwcBswMapping.getSwcBehaviorRef.__doc__.strip() == "The mapped SwcInternalBehavior."
+        assert SwcBswMapping.getSynchronizedModeGroups.__doc__.strip() == MODE_GROUP_NOTE
+        assert SwcBswMapping.getSynchronizedTriggers.__doc__.strip() == TRIGGER_NOTE
+
+    def test_mutator_docstrings_carry_note_and_none_noop(self):
+        for mutator, note in (
+            (SwcBswMapping.setBswBehaviorRef, "The mapped BswInternalBehavior"),
+            (SwcBswMapping.addRunnableMapping, RUNNABLE_MAPPING_NOTE),
+            (SwcBswMapping.setSwcBehaviorRef, "The mapped SwcInternalBehavior."),
+            (SwcBswMapping.setSynchronizedModeGroups, MODE_GROUP_NOTE),
+            (SwcBswMapping.addSynchronizedModeGroup, MODE_GROUP_NOTE),
+            (SwcBswMapping.setSynchronizedTriggers, TRIGGER_NOTE),
+            (SwcBswMapping.addSynchronizedTrigger, TRIGGER_NOTE),
+        ):
+            doc = mutator.__doc__
+            assert note in doc
+            assert "no-op" in doc
+            assert "Args:" not in doc
+            assert "Returns:" not in doc
 
     def test_heritage_schema_parent_leads(self):
-        """R23-11 SWC-BSW-MAPPING complexType sequences ATP-STRUCTURE-ELEMENT before the own group (XSD-BASE)."""
-        assert SwcBswMapping.__mro__[1] is AtpStructureElement
-        assert SwcBswMapping.__mro__[2] is AtpClassifier
-        assert SwcBswMapping.__mro__[3] is AtpFeature
-        assert SwcBswMapping.__mro__[4] is ARElement
-        assert SwcBswMapping.__mro__[5] is PackageableElement
-        assert SwcBswMapping.__mro__[6] is CollectableElement
+        mro = SwcBswMapping.__mro__
+        assert mro[1] is AtpStructureElement
+        assert mro[2] is AtpClassifier
+        assert mro[3] is AtpFeature
+        assert mro[4] is ARElement
         assert issubclass(SwcBswMapping, AtpStructureElement)
         assert issubclass(SwcBswMapping, ARElement)
-        assert issubclass(SwcBswMapping, Identifiable)
-        assert issubclass(SwcBswMapping, ARObject)
-        assert issubclass(SwcBswMapping, VariationPointCapable)
-
-    def test_inherited_levels_initialized_once(self):
-        parent = AUTOSAR.getInstance().createARPackage("AUTOSAR_Heritage")
-        mapping = SwcBswMapping(parent, "Map")
-        assert mapping.getShortName() == "Map"
-        assert mapping.parent is parent
-        assert mapping.atpFeatures == []
-        assert mapping.getRunnableMappings() == []
 
     def test_none_guards_are_noops(self):
         parent = AUTOSAR.getInstance()

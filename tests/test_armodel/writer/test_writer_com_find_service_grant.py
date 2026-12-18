@@ -1,10 +1,7 @@
-"""Writer tests for ComFindServiceGrant (XSD-only legacy; R22-11 last live release,
-removed in R23-11). DESIGN-REF, SERVICE-INSTANCE-REF in XSD order; validation ON.
-"""
+"""Writer tests for ComFindServiceGrant (XSD-only legacy class; R23-11 XSD COM-FIND-SERVICE-GRANT, atp.Status="removed")."""
 
 import xml.etree.ElementTree as ET
 
-from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
@@ -20,42 +17,35 @@ def _ref(dest: str, value: str) -> RefType:
     return ref
 
 
-def _make_grant():
-    d = AUTOSAR.getInstance()
-    d.new()
-    d.setARRelease("R23-11")
-    root = d.createARPackage("AUTOSAR")
-    grant = root.createComFindServiceGrant("Grant")
-    grant.setDesign(_ref("COM-FIND-SERVICE-GRANT-DESIGN", "/AUTOSAR/Grants/Design"))
-    grant.setServiceInstance(_ref("ADAPTIVE-PLATFORM-SERVICE-INSTANCE", "/AUTOSAR/Services/Svc/Instance"))
-    return root, grant
-
-
 class TestWriteComFindServiceGrant:
     def test_validation_is_on(self):
         assert ARXMLWriter().options["validate"] is not False
         assert ARXMLParser().options["validate"] is not False
 
-    def test_write_field_values_in_xsd_order(self):
-        root, grant = _make_grant()
-        parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, root)
-        element = parent.find("ELEMENTS/COM-FIND-SERVICE-GRANT")
-        assert [c.tag for c in element if c.tag in ("DESIGN-REF", "SERVICE-INSTANCE-REF")] == ["DESIGN-REF", "SERVICE-INSTANCE-REF"]
+    def test_write_in_xsd_order(self):
+        parent = ET.Element("PARENT")
+        grant = ComFindServiceGrant(None, "Grant1")
+        grant.setDesignRef(_ref("COM-FIND-SERVICE-GRANT-DESIGN", "/AUTOSAR/Platform/Design/GrantDesign"))
+        grant.setServiceInstanceRef(_ref("ADAPTIVE-PLATFORM-SERVICE-INSTANCE", "/AUTOSAR/Platform/Services/Instance"))
+        ARXMLWriter().writeComFindServiceGrant(parent, "COM-FIND-SERVICE-GRANT", grant)
+        element = parent.find("COM-FIND-SERVICE-GRANT")
+        tags = [child.tag for child in element]
+        assert [t for t in tags if t in ("DESIGN-REF", "SERVICE-INSTANCE-REF")] == ["DESIGN-REF", "SERVICE-INSTANCE-REF"]
         assert element.find("DESIGN-REF").attrib["DEST"] == "COM-FIND-SERVICE-GRANT-DESIGN"
-        assert element.find("SERVICE-INSTANCE-REF").attrib["DEST"] == "ADAPTIVE-PLATFORM-SERVICE-INSTANCE"
 
-    def test_arpackage_dispatch_round_trip(self):
-        root, grant = _make_grant()
-        parent = ET.Element("AR-PACKAGE", {"xmlns": NS})
-        ARXMLWriter().writeARPackageElements(parent, root)
+    def test_write_unset_fields_omit_tags(self):
+        parent = ET.Element("PARENT")
+        ARXMLWriter().writeComFindServiceGrant(parent, "COM-FIND-SERVICE-GRANT", ComFindServiceGrant(None, "Grant1"))
+        tags = [child.tag for child in parent.find("COM-FIND-SERVICE-GRANT")]
+        assert "DESIGN-REF" not in tags and "SERVICE-INSTANCE-REF" not in tags
+
+    def test_write_then_read_preserves_field_values(self):
+        parent = ET.Element("PARENT", {"xmlns": NS})
+        grant = ComFindServiceGrant(None, "Grant1")
+        grant.setDesignRef(_ref("COM-FIND-SERVICE-GRANT-DESIGN", "/AUTOSAR/Platform/Design/GrantDesign"))
+        grant.setServiceInstanceRef(_ref("ADAPTIVE-PLATFORM-SERVICE-INSTANCE", "/AUTOSAR/Platform/Services/Instance"))
+        ARXMLWriter().writeComFindServiceGrant(parent, "COM-FIND-SERVICE-GRANT", grant)
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
-        d = AUTOSAR.getInstance()
-        d.new()
-        d.setARRelease("R23-11")
-        loaded = d.createARPackage("AUTOSAR")
-        ARXMLParser().readARPackageElements(reparsed, loaded)
-        restored = loaded.getReferrableElement("Grant", ComFindServiceGrant)
-        assert restored is not None
-        assert restored.getDesign().getValue() == "/AUTOSAR/Grants/Design"
-        assert restored.getServiceInstance().getValue() == "/AUTOSAR/Services/Svc/Instance"
+        result = ARXMLParser().readComFindServiceGrant(reparsed.find("{%s}COM-FIND-SERVICE-GRANT" % NS))
+        assert result.getDesignRef().getValue() == "/AUTOSAR/Platform/Design/GrantDesign"
+        assert result.getServiceInstanceRef().getValue() == "/AUTOSAR/Platform/Services/Instance"

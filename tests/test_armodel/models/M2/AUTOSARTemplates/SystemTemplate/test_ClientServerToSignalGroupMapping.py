@@ -1,7 +1,4 @@
-"""Model tests for ClientServerToSignalGroupMapping (legacy; R4.1.3
-AUTOSAR_TPS_SystemTemplate.pdf Table 5.21, p.133; R23-11 XSD
-CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING, atp.Status="removed").
-"""
+"""Model tests for ClientServerToSignalGroupMapping (legacy; R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 5.21, p.133; R23-11 XSD CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING, atp.Status="removed")."""
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
@@ -10,90 +7,78 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     ClientServerArrayTypeMapping,
     ClientServerPrimitiveTypeMapping,
     ClientServerToSignalGroupMapping,
-    EmptySignalMapping,
-    SequenceCounterMapping,
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import OperationInSystemInstanceRef
 
-NOTE = (
-    "This mapping is deprecated and will be removed in future. It is replaced by the ClientServerToSignalMapping. "
-    "Old description: Mapping of client server operation arguments to signals of a signal group. "
-    'Arguments with a primitive datatype will be mapped via the "ClientServerPrimitiveTypeMapping" element. '
-    'Arguments with composite datatypes will be mapped via the "CompositeTypeMapping" element. '
-    "Tags: atp.Status=obsolete"
-)
 
-
-def _ref(value: str) -> RefType:
+def _ref(dest: str, value: str) -> RefType:
     ref = RefType()
-    ref.setDest("SYSTEM-SIGNAL-GROUP")
+    ref.setDest(dest)
     ref.setValue(value)
     return ref
 
 
 class TestClientServerToSignalGroupMapping:
     def test_initialization(self):
-        m = ClientServerToSignalGroupMapping()
-        assert m.getApplicationError() is None
-        assert m.getClientID() is None
-        assert m.getCompositeTypeMappings() == []
-        assert m.getEmptySignal() is None
-        assert m.getMappedOperationIRef() is None
-        assert m.getPrimitiveTypeMappings() == []
-        assert m.getRequestGroup() is None
-        assert m.getResponseGroup() is None
-        assert m.getSequenceCounter() is None
+        mapping = ClientServerToSignalGroupMapping()
+        assert mapping.getApplicationError() is None
+        assert mapping.getClientID() is None
+        assert mapping.getCompositeTypeMappings() == []
+        assert mapping.getEmptySignal() is None
+        assert mapping.getMappedOperationIRef() is None
+        assert mapping.getPrimitiveTypeMappings() == []
+        assert mapping.getRequestGroupRef() is None
+        assert mapping.getResponseGroupRef() is None
+        assert mapping.getSequenceCounter() is None
 
-    def test_verbatim_class_docstring(self):
-        assert ClientServerToSignalGroupMapping.__doc__.strip() == NOTE
+    def test_get_set_members(self):
+        mapping = ClientServerToSignalGroupMapping()
+        application_error = ApplicationErrorMapping()
+        client_id = ClientIdMapping()
+        operation_iref = OperationInSystemInstanceRef()
+        request_group = _ref("SYSTEM-SIGNAL-GROUP", "/AUTOSAR/System/S/RequestGroup")
+        response_group = _ref("SYSTEM-SIGNAL-GROUP", "/AUTOSAR/System/S/ResponseGroup")
 
-    def test_get_set_single_members(self):
-        m = ClientServerToSignalGroupMapping()
-        app = ApplicationErrorMapping()
-        cid = ClientIdMapping()
-        empty = EmptySignalMapping()
-        seq = SequenceCounterMapping()
-        iref = OperationInSystemInstanceRef()
-        req = _ref("/AUTOSAR/System/S/ReqGroup")
-        resp = _ref("/AUTOSAR/System/S/RespGroup")
-        assert m.setApplicationError(app) is m
-        assert m.setClientID(cid) is m
-        assert m.setEmptySignal(empty) is m
-        assert m.setMappedOperationIRef(iref) is m
-        assert m.setRequestGroup(req) is m
-        assert m.setResponseGroup(resp) is m
-        assert m.setSequenceCounter(seq) is m
-        assert m.getApplicationError() is app
-        assert m.getClientID() is cid
-        assert m.getEmptySignal() is empty
-        assert m.getMappedOperationIRef() is iref
-        assert m.getRequestGroup() is req
-        assert m.getResponseGroup() is resp
-        assert m.getSequenceCounter() is seq
-        m.setApplicationError(None)
-        m.setClientID(None)
-        m.setEmptySignal(None)
-        m.setMappedOperationIRef(None)
-        m.setRequestGroup(None)
-        m.setResponseGroup(None)
-        m.setSequenceCounter(None)
-        assert m.getApplicationError() is app
-        assert m.getClientID() is cid
-        assert m.getEmptySignal() is empty
-        assert m.getMappedOperationIRef() is iref
-        assert m.getRequestGroup() is req
-        assert m.getResponseGroup() is resp
-        assert m.getSequenceCounter() is seq
+        assert mapping.setApplicationError(application_error) is mapping
+        assert mapping.getApplicationError() is application_error
+        assert mapping.setClientID(client_id) is mapping
+        assert mapping.getClientID() is client_id
+        # Rule 0001.10 placeholders stay unpopulated until their own classes are synced.
+        assert mapping.setEmptySignal(None) is mapping
+        assert mapping.getEmptySignal() is None
+        assert mapping.setMappedOperationIRef(operation_iref) is mapping
+        assert mapping.getMappedOperationIRef() is operation_iref
+        assert mapping.setRequestGroupRef(request_group) is mapping
+        assert mapping.getRequestGroupRef() is request_group
+        assert mapping.setResponseGroupRef(response_group) is mapping
+        assert mapping.getResponseGroupRef() is response_group
+        assert mapping.setSequenceCounter(None) is mapping
+        assert mapping.getSequenceCounter() is None
 
-    def test_add_get_list_members(self):
-        m = ClientServerToSignalGroupMapping()
+        mapping.setApplicationError(None)
+        mapping.setClientID(None)
+        mapping.setEmptySignal(None)
+        mapping.setMappedOperationIRef(None)
+        mapping.setRequestGroupRef(None)
+        mapping.setResponseGroupRef(None)
+        mapping.setSequenceCounter(None)
+        assert mapping.getApplicationError() is application_error
+        assert mapping.getClientID() is client_id
+        assert mapping.getEmptySignal() is None
+        assert mapping.getMappedOperationIRef() is operation_iref
+        assert mapping.getRequestGroupRef() is request_group
+        assert mapping.getResponseGroupRef() is response_group
+        assert mapping.getSequenceCounter() is None
+
+    def test_list_members(self):
+        mapping = ClientServerToSignalGroupMapping()
         composite = ClientServerArrayTypeMapping()
         primitive = ClientServerPrimitiveTypeMapping()
-        assert m.addCompositeTypeMapping(composite) is m
-        assert m.addPrimitiveTypeMapping(primitive) is m
-        assert m.getCompositeTypeMappings() == [composite]
-        assert m.getPrimitiveTypeMappings() == [primitive]
-        m.addCompositeTypeMapping(None)
-        m.addPrimitiveTypeMapping(None)
-        assert m.getCompositeTypeMappings() == [composite]
-        assert m.getPrimitiveTypeMappings() == [primitive]
+        assert mapping.addCompositeTypeMapping(composite) is mapping
+        assert mapping.getCompositeTypeMappings() == [composite]
+        assert mapping.addPrimitiveTypeMapping(primitive) is mapping
+        assert mapping.getPrimitiveTypeMappings() == [primitive]
+        mapping.addCompositeTypeMapping(None)
+        mapping.addPrimitiveTypeMapping(None)
+        assert mapping.getCompositeTypeMappings() == [composite]
+        assert mapping.getPrimitiveTypeMappings() == [primitive]

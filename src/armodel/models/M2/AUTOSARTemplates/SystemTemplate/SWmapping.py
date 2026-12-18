@@ -43,6 +43,35 @@ class MappingScopeEnum(AREnum):
         )
 
 
+class SwcToEcuMappingConstraintType(AREnum):
+    """
+    There are two different SwcToEcuMapping constraints: dedicated mapping and exclusive mapping.
+    """
+
+    # SwcToEcuMappingConstraintType method parity checklist:
+    # Spec: R4.1.3/AUTOSAR_TPS_SystemTemplate.pdf, Table 5.8, p.108 (R4.1.3)
+    # Spec verified: R4.1.3
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # (no methods) — enum value form serialized on SwcToEcuMappingConstraint.swcToEcuMappingConstraintType
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+
+    # Dedicated mapping means that the SW-C can only be mapped to the ECUs it is dedicated to. Tags: atp.EnumerationLiteralIndex=0
+    # Active PDF literal (R4.1.3 Table 5.8); atp.Status=removed in R23-11/R26-11 XSD (since 4.3.0)
+    ENUM_DEDICATED = "DEDICATED"
+
+    # Exclusive mapping means that the SW-C cannot be mapped to the ECUs it is excluded from. Tags: atp.EnumerationLiteralIndex=1
+    # Active PDF literal (R4.1.3 Table 5.8); atp.Status=removed in R23-11/R26-11 XSD (since 4.3.0)
+    ENUM_EXCLUSIVE = "EXCLUSIVE"
+
+    def __init__(self):
+        super().__init__(
+            [
+                SwcToEcuMappingConstraintType.ENUM_DEDICATED,
+                SwcToEcuMappingConstraintType.ENUM_EXCLUSIVE,
+            ]
+        )
+
+
 class SwcToImplMapping(Identifiable, VariationPointCapable):
     """
     Map instances of an AtomicSwComponentType to a specific Implementation.
@@ -632,6 +661,83 @@ class ComponentSeparation(MappingConstraint):
         The two components that have to be mapped to different ECUs InstanceRef implemented by: ComponentInSystemInstanceRef
         """
         return self.separatedComponentIRefs
+
+
+class SwcToEcuMappingConstraint(MappingConstraint):
+    # SwcToEcuMappingConstraint method parity checklist:
+    # Spec: R4.2.1/AUTOSAR_TPS_SystemTemplate.pdf, Table 5.8, p.126 (R4.2.1)
+    # Spec verified: R4.2.1
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__                         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.2.1
+    # [x] getComponentIRef                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.2.1
+    # [x] setComponentIRef                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.2.1
+    # [x] addEcuInstanceRef                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.2.1
+    # [x] getEcuInstanceRefs               [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.2.1
+    # [x] getSwcToEcuMappingConstraintType [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.2.1
+    # [x] setSwcToEcuMappingConstraintType [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.2.1
+    """
+    The System Constraint Description has to describe dedicated and exclusive mapping of SW-Cs to one or more ECUs. Dedicated mapping means that the SW-C can only be mapped to the ECUs it is dedicated to. Exclusive Mapping means that the SW-C cannot be mapped to the ECUs it is excluded from.
+    """
+
+    def __init__(self):
+        super().__init__()
+
+        # Reference to SwComponentPrototypes for which the dedicated or exclusive mapping is defined.
+        self.componentIRef: Optional[ComponentInSystemInstanceRef] = None
+
+        # If the dedicated mapping is described, the SwComponentPrototypes can only be mapped to these referenced ECUInstances. If the exclusive mapping is described, the SwComponentPrototypes cannot be mapped to these referenced ECUInstances.
+        self.ecuInstanceRefs: List[RefType] = []
+
+        # This attribute determines if dedicated or exclusive mapping is used.
+        self.swcToEcuMappingConstraintType: Optional[SwcToEcuMappingConstraintType] = None
+
+    def getComponentIRef(self) -> Optional[ComponentInSystemInstanceRef]:
+        """
+        Reference to SwComponentPrototypes for which the dedicated or exclusive mapping is defined.
+        """
+        return self.componentIRef
+
+    def setComponentIRef(self, value: Optional[ComponentInSystemInstanceRef]) -> "SwcToEcuMappingConstraint":
+        """
+        Reference to SwComponentPrototypes for which the dedicated or exclusive mapping is defined.
+
+        A None value is a no-op and does not overwrite an existing componentIRef.
+        """
+        if value is not None:
+            self.componentIRef = value
+        return self
+
+    def addEcuInstanceRef(self, value: Optional[RefType]) -> "SwcToEcuMappingConstraint":
+        """
+        If the dedicated mapping is described, the SwComponentPrototypes can only be mapped to these referenced ECUInstances. If the exclusive mapping is described, the SwComponentPrototypes cannot be mapped to these referenced ECUInstances.
+
+        A None value is a no-op and does not add to ecuInstanceRefs.
+        """
+        if value is not None:
+            self.ecuInstanceRefs.append(value)
+        return self
+
+    def getEcuInstanceRefs(self) -> List[RefType]:
+        """
+        If the dedicated mapping is described, the SwComponentPrototypes can only be mapped to these referenced ECUInstances. If the exclusive mapping is described, the SwComponentPrototypes cannot be mapped to these referenced ECUInstances.
+        """
+        return self.ecuInstanceRefs
+
+    def getSwcToEcuMappingConstraintType(self) -> Optional[SwcToEcuMappingConstraintType]:
+        """
+        This attribute determines if dedicated or exclusive mapping is used.
+        """
+        return self.swcToEcuMappingConstraintType
+
+    def setSwcToEcuMappingConstraintType(self, value: Optional[SwcToEcuMappingConstraintType]) -> "SwcToEcuMappingConstraint":
+        """
+        This attribute determines if dedicated or exclusive mapping is used.
+
+        A None value is a no-op and does not overwrite an existing swcToEcuMappingConstraintType.
+        """
+        if value is not None:
+            self.swcToEcuMappingConstraintType = value
+        return self
 
 
 class J1939ControllerApplicationToJ1939NmNodeMapping(ARObject):

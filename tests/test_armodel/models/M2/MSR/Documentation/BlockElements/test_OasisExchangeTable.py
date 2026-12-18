@@ -1,4 +1,6 @@
-"""Tests for the OasisExchangeTable enums (FloatEnum, PgwideEnum, FrameEnum)."""
+"""Tests for the OasisExchangeTable enums (FloatEnum, PgwideEnum, FrameEnum, OrientEnum)."""
+
+import inspect
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ARLiteral, Integer, NameToken, String
 from armodel.models.M2.MSR.Documentation.BlockElements import Caption, DocumentationBlock
@@ -131,7 +133,15 @@ class TestValignEnum:
 
 
 class TestOrientEnum:
-    """Test class for OrientEnum class."""
+    """Test class for OrientEnum class (R26-11 Table 9.65)."""
+
+    def test_docstring_matches_spec_note(self):
+        assert OrientEnum.__doc__.strip() == "This enumerator specifies how the table shall be oriented."
+
+    def test_literal_comments_match_spec_descriptions(self):
+        source = inspect.getsource(OrientEnum)
+        assert "This indicates that the table is rendered in landscape which results in turning the table 90 degree clockwise. Tags: atp.EnumerationLiteralIndex=0" in source
+        assert "This indicates that the table is rendered in portrait, which is the regular text flow. Tags: atp.EnumerationLiteralIndex=1" in source
 
     def test_orient_enum_members(self):
         """Test that OrientEnum has the two XSD literals in index order."""

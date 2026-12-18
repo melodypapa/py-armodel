@@ -67,6 +67,13 @@ class TestCheckXsdRemoved:
         assert "legacy" in message
         assert "still declares it" in message
 
+    def test_ok_when_removed_ref_element_uses_ref_suffix_field_per_rule_0001_5(self, monkeypatch):
+        node = _node("class Foo:\n    def __init__(self):\n        self.designRef: Optional[RefType] = None\n")
+        section = "| `designRef` | `Optional[RefType]` | `design` | `X` | ref | legacy (R4.1.3 Table 2.3, pp.36-37); removed in R23-11, kept because the R23-11 XSD still declares it |"
+        report = _run(monkeypatch, [("DESIGN-REF", "design", 42)], section=section, node=node)
+        assert not report.failed
+        assert any(lvl == "ok" and "legacy member" in msg for lvl, msg in _rows(report))
+
     def test_fails_when_a_removed_element_is_not_modeled(self, monkeypatch):
         report = _run(monkeypatch, [("OLD-THING", "oldThing", 42)])
         assert report.failed

@@ -5,6 +5,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.EngineeringObject import AutosarEngineeringObject, EngineeringObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, NameToken, Ref, RefType, RegularExpression, UriString, VerbatimString
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
 from armodel.models.M2.MSR.AsamHdo.SpecialData import Sdg
 
 
@@ -374,8 +375,7 @@ class BuildActionIoElement(ARObject):
         return self
 
 
-# Base is late-bound to AtpBlueprintable in ARPackage.py (CommonStructure import cycle).
-class BuildActionEnvironment(Identifiable):
+class BuildActionEnvironment(Identifiable, VariationPointCapable):
     """
     This meta-class represents the ability to specify a build action environment.
     """
@@ -388,23 +388,25 @@ class BuildActionEnvironment(Identifiable):
     # [x] getSdgs      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] addSdg       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     #
-    # Base chain (Rule 0001.2 / XSD-BASE, 2026-12-16 re-sync): the R23-11
+    # Base chain (Rule 0001.2 / XSD-BASE, 2026-12-17 re-sync): the R23-11
     # BUILD-ACTION-ENVIRONMENT complexType (AUTOSAR_00052.xsd L13147) sequences
     # AR-OBJECT -> REFERRABLE -> MULTILANGUAGE-REFERRABLE -> IDENTIFIABLE ->
-    # ATP-BLUEPRINT -> ATP-BLUEPRINTABLE -> BUILD-ACTION-ENVIRONMENT, so the schema
-    # parent group leads: BuildActionEnvironment(AtpBlueprintable). Table 10.4's
-    # Base row also names Identifiable, which AtpBlueprintable already derives from —
-    # this is a single chain, not a diamond, so no member relocation is needed.
-    # AtpBlueprintable is an empty R23-11 Table C.14 marker (no own attributes).
-    # Import cycle (CommonStructure/__init__ -> Constants -> ARPackage -> ... ->
-    # partially initialized Constants) prevents importing AtpBlueprintable here, so
-    # the declared base is the Identifiable placeholder and ARPackage.py re-binds
-    # BuildActionEnvironment.__bases__ = (AtpBlueprintable,) once both modules load
-    # (same late-binding mechanism as Collection.__bases__). Effective MRO:
-    # BuildActionEnvironment -> AtpBlueprintable -> Identifiable -> ... -> ARObject
-    # -> ABC; every field initializes once via cooperative super().
-    # VARIATION-POINT (XSD offset 10000) is the atpVariation artifact, not a
-    # Table 10.4 attribute, and the XSD note says it shall not exist in models.
+    # ATP-BLUEPRINT -> ATP-BLUEPRINTABLE -> own group, so the schema parent group
+    # leads: (AtpBlueprintable, Identifiable, VariationPointCapable). Both
+    # AtpBlueprintable and Identifiable are named in Table 10.4's Base row (a
+    # parallel-branch diamond; AtpBlueprint is not added — its blueprintPolicy /
+    # shortNamePattern belong to its own hierarchy, ARPackage/FlatMap precedent).
+    # AtpBlueprintable is an empty R23-11 Table C.14 marker with no own attributes,
+    # so no members move. MRO = BuildActionEnvironment -> AtpBlueprintable ->
+    # Identifiable -> MultilanguageReferrable -> Referrable -> ARObject ->
+    # VariationPointCapable -> ABC; every field initializes once via cooperative
+    # super(). AtpBlueprintable is late-bound in ARPackage.py:5664: this module
+    # loads first in the bootstrap (GenericStructure/__init__.py L1), so importing
+    # CommonStructure here would re-order the Constants/ARPackage cycle and break
+    # DataDefProperties' late ValueSpecification import.
+    # Rule 0020: VARIATION-POINT is declared by the class's own XSD group
+    # (L13136, sequenceOffset=10000) => VariationPointCapable mixin; the writer
+    # holds it back from the Identifiable level and emits it after SDGS.
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
@@ -549,26 +551,29 @@ class BuildActionManifest(Identifiable):
     # [x] addTearDownActionRef        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getTearDownActionRefs       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     #
-    # Base chain (Rule 0001.2 / XSD-BASE, 2026-12-16 re-sync): the R23-11
+    # Base chain (Rule 0001.2 / XSD-BASE, 2026-12-17 re-sync): the R23-11
     # BUILD-ACTION-MANIFEST complexType (AUTOSAR_00052.xsd L13389) sequences
     # AR-OBJECT -> REFERRABLE -> MULTILANGUAGE-REFERRABLE -> IDENTIFIABLE ->
-    # COLLECTABLE-ELEMENT -> PACKAGEABLE-ELEMENT -> AR-ELEMENT -> ATP-BLUEPRINT ->
-    # ATP-BLUEPRINTABLE -> BUILD-ACTION-MANIFEST, so the schema parent group leads:
-    # effective BuildActionManifest(AtpBlueprintable, ARElement). Table 10.1's Base
-    # row names both (a diamond, not two parallel chains). AtpBlueprintable is an
-    # empty Table C.14 marker (no own attributes), so no members move; ARElement
-    # stays direct so the PackageableElement -> CollectableElement -> Identifiable
-    # chain and VariationPointCapable remain. As with Collection/ARPackage, the
-    # base is late-bound in ARPackage.py (AtpBlueprintable cannot be imported here
-    # without a CommonStructure cycle). MRO = BuildActionManifest -> AtpBlueprintable
-    # -> ARElement -> ... -> ARObject -> VariationPointCapable -> ABC; every field
-    # initializes once via cooperative super().
-    #
-    # XML shape (Rule 0029/0027, 2026-12-16 re-sync): the writer emits its own
-    # <BUILD-ACTION-MANIFEST> child under ELEMENTS (the old code wrote bare children
-    # into the ELEMENTS wrapper, which the schema rejected). Group order per XSD
-    # L13298: START-ACTION-REFS -> TEAR-DOWN-ACTION-REFS -> BUILD-ACTIONS ->
-    # BUILD-ACTION-ENVIRONMENTS -> DYNAMIC-ACTION-REFS; ref tags are literal.
+    # COLLECTABLE-ELEMENT -> PACKAGEABLE-ELEMENT -> AR-ELEMENT -> ATP-BLUEPRINT
+    # -> ATP-BLUEPRINTABLE -> own group, so the schema parent group leads:
+    # (AtpBlueprintable, ARElement). Both are named in Table 10.1's Base row
+    # (parallel-branch diamond; AtpBlueprint is not added — its
+    # blueprintPolicy/shortNamePattern belong to its own hierarchy, ARPackage/
+    # FlatMap precedent). AtpBlueprintable is an empty R23-11 Table C.14 marker
+    # with no own attributes, so no members move; ARElement stays direct so the
+    # PackageableElement -> CollectableElement -> Identifiable chain remains.
+    # MRO = BuildActionManifest -> AtpBlueprintable -> ARElement ->
+    # PackageableElement -> CollectableElement -> Identifiable ->
+    # MultilanguageReferrable -> Referrable -> ARObject; every field initializes
+    # once via cooperative super(). The base is late-bound in ARPackage.py:5678
+    # (beside the existing BuildActionManifest.__bases__ assignment): this
+    # module loads first in the bootstrap (GenericStructure/__init__.py L1), so
+    # importing CommonStructure here would re-order the Constants/ARPackage
+    # cycle and break DataDefProperties' late ValueSpecification import.
+    # The own XSD group (L13298) declares no VARIATION-POINT, so no Rule 0020
+    # mixin change. writer's dynamic tag construction emits the literal
+    # START-ACTION-REF / TEAR-DOWN-ACTION-REF names (audit XSD-MEMBERS WARN is
+    # a static-analysis false positive; writer test asserts both).
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)

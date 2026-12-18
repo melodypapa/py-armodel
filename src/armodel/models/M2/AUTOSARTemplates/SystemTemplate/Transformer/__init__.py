@@ -1052,6 +1052,35 @@ class SOMEIPMessageTypeEnum(AREnum):
         )
 
 
+class SOMEIPTransformerSessionHandlingEnum(AREnum):
+    """
+    Enables or disable session handling for SOME/IP transformer
+    """
+
+    # SOMEIPTransformerSessionHandlingEnum method parity checklist:
+    # Spec: AUTOSAR_TPS_SystemTemplate.pdf (R22-11), Table 7.14, p.633
+    # Spec verified: R22-11
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # (no methods) — enum value form serialized on ApSomeipTransformationProps.sessionHandling / SOMEIPTransformationISignalProps.sessionHandlingSR
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R22-11
+
+    # The SOME/IP Transformer shall use session handling Tags: atp.EnumerationLiteralIndex=0
+    # Active PDF literal (R22-11 Table 7.14; R4.3.1 Table 7.14); atp.Status="removed" in R23-11 XSD
+    ENUM_SESSION_HANDLING_ACTIVE = "SESSION-HANDLING-ACTIVE"
+
+    # The SOME/IP Transformer doesn't use session handling Tags: atp.EnumerationLiteralIndex=1
+    # Active PDF literal (R22-11 Table 7.14; R4.3.1 Table 7.14); atp.Status="removed" in R23-11 XSD
+    ENUM_SESSION_HANDLING_INACTIVE = "SESSION-HANDLING-INACTIVE"
+
+    def __init__(self):
+        super().__init__(
+            [
+                SOMEIPTransformerSessionHandlingEnum.ENUM_SESSION_HANDLING_ACTIVE,
+                SOMEIPTransformerSessionHandlingEnum.ENUM_SESSION_HANDLING_INACTIVE,
+            ]
+        )
+
+
 class TlvDataIdDefinition(ARObject):
     """
     This meta-class represents the ability to define the tlvDataId.
