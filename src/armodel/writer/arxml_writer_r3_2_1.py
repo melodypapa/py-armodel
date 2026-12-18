@@ -200,36 +200,6 @@ class ARXMLWriterR3_2_1(ARXMLWriter):
     """
 
     # BEGIN GENERATED VERSION OVERRIDES
-
-    PACKAGE_ELEMENT_CLASSES = frozenset((
-        'BswImplementation',
-        'BswModuleDescription',
-        'BswModuleEntry',
-        'CanCluster',
-        'ClientServerInterface',
-        'CompuMethod',
-        'ConstantSpecification',
-        'DataConstr',
-        'DcmIPdu',
-        'EcuInstance',
-        'EndToEndProtectionSet',
-        'Gateway',
-        'ISignal',
-        'LinCluster',
-        'ModeDeclarationGroup',
-        'NPdu',
-        'NmPdu',
-        'PdurIPduGroup',
-        'PhysicalDimension',
-        'SenderReceiverInterface',
-        'SwAddrMethod',
-        'SwBaseType',
-        'SwRecordLayout',
-        'SwcImplementation',
-        'System',
-        'SystemSignal',
-        'Unit',
-    ))
     def setAdminData(self, element: ET.Element, admin_data: Optional[AdminData]):
         if admin_data is not None:
             self.logger.debug("Write AdminData")
@@ -629,8 +599,7 @@ class ARXMLWriterR3_2_1(ARXMLWriter):
         self.logger.debug("Write ARPackage %s" % pkg.getFullName())
         child_element = ET.SubElement(element, "AR-PACKAGE")
         self.writeIdentifiable(child_element, pkg)
-        if not self._legacy_namespace:
-            self.writeReferenceBases(child_element, pkg.getReferenceBases())
+        self.writeReferenceBases(child_element, pkg.getReferenceBases())
         self.writeARPackageElements(child_element, pkg)
         self.writeARPackages(child_element, pkg.getARPackages())
 

@@ -22872,8 +22872,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "AR-PACKAGE")
 
         self.writeIdentifiable(child_element, pkg)
-        if not self._legacy_namespace:
-            self.writeReferenceBases(child_element, pkg.getReferenceBases())
+        self.writeReferenceBases(child_element, pkg.getReferenceBases())
         self.writeARPackageElements(child_element, pkg)
         self.writeARPackages(child_element, pkg.getARPackages())
 
@@ -22881,10 +22880,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         if len(pkg.getElements()) > 0:
             elements_tag = ET.SubElement(element, "ELEMENTS")
 
-            allowed = getattr(self, "PACKAGE_ELEMENT_CLASSES", None)
             for ar_element in pkg.getElements():
-                if allowed is None or type(ar_element).__name__ in allowed:
-                    self.writeARPackageElement(elements_tag, ar_element)
+                self.writeARPackageElement(elements_tag, ar_element)
 
     def writeARPackages(self, element: ET.Element, pkgs: List[ARPackage]):
         if len(pkgs) > 0:

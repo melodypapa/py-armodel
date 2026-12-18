@@ -397,52 +397,6 @@ def abstract_method_info() -> Dict[str, Tuple[str, str]]:
     return info
 
 
-@functools.lru_cache(maxsize=1)
-def package_element_class_tags() -> Dict[str, str]:
-    """Map ARElement class names to the literal tag their writer method emits."""
-    tree = ast.parse(BASE_WRITER.read_text())
-    dispatch = None
-    functions = {node.name: node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)}
-    for node in ast.walk(tree):
-        if isinstance(node, ast.FunctionDef) and node.name == "writeARPackageElement":
-            dispatch = node
-            break
-    if dispatch is None:
-        return {}
-    mapping: Dict[str, str] = {}
-    for node in ast.walk(dispatch):
-        if not isinstance(node, ast.If) or not isinstance(node.test, ast.Call):
-            continue
-        test = node.test
-        if not isinstance(test.func, ast.Name) or test.func.id != "isinstance" or len(test.args) < 2:
-            continue
-        cls = test.args[1]
-        if not isinstance(cls, ast.Name) or not node.body:
-            continue
-        call = node.body[0]
-        if not isinstance(call, ast.Expr) or not isinstance(call.value, ast.Call):
-            continue
-        func = call.value.func
-        if not isinstance(func, ast.Attribute) or not func.attr.startswith("write"):
-            continue
-        method = functions.get(func.attr)
-        if method is None:
-            continue
-        for stmt in ast.walk(method):
-            if not isinstance(stmt, ast.Assign) or len(stmt.targets) != 1:
-                continue
-            target = _subelement_target(stmt.value)
-            if target is not None and re.match(r"^[A-Z][A-Z0-9-]*$", target[1]):
-                mapping[cls.id] = target[1]
-                break
-    return mapping
-
-
-def allowed_package_classes(release: str, groups: Dict[str, Dict[str, List[str]]]) -> frozenset:
-    permitted = set(groups[release].get("AR-PACKAGE", ()))
-    return frozenset(cls for cls, tag in package_element_class_tags().items() if tag in permitted)
-
-
 def copy_base_method(method_name: str) -> str:
     """Emit the base method body verbatim (no delta for this release)."""
     function = copy.deepcopy(_base_functions()[method_name])
@@ -839,11 +793,10 @@ def _release_representatives(overrides: Dict[str, List[Tuple[str, str, str, List
     Releases with identical override signatures (and no manual overrides) alias the
     first release in that equivalence class; no subclass file is emitted for them.
     """
-    groups = {release: load_group_definitions(path) for release, path in RELEASE_XSDS.items()}
     by_signature: Dict[frozenset, str] = {}
     representatives: Dict[str, str] = {}
     for release in RELEASES:
-        signature = _override_signature(overrides[release], release) | allowed_package_classes(release, groups)
+        signature = _override_signature(overrides[release], release)
         representative = by_signature.setdefault(signature, release)
         representatives[release] = representative
     return representatives
@@ -871,7 +824,6 @@ def _replace_io_section(text: str, begin: str, end: str, section: str) -> str:
 
 def build_all() -> Dict[Path, str]:
     overrides = compute_overrides()
-    groups = {release: load_group_definitions(path) for release, path in RELEASE_XSDS.items()}
     representatives = _release_representatives(overrides)
     audit = _audit_module()
     base_tree = ast.parse(BASE_WRITER.read_text())
@@ -900,9 +852,6 @@ def build_all() -> Dict[Path, str]:
                 c, g, d = entry
                 methods.append(generate_method(c, method, g, d, audit, representative))
         section = _render_methods(methods)
-        allowed = sorted(allowed_package_classes(representative, groups))
-        attribute = "    PACKAGE_ELEMENT_CLASSES = frozenset((\n" + "".join("        %r,\n" % cls for cls in allowed) + "    ))\n"
-        section = section.replace("    " + BEGIN_MARKER + "\n", "    " + BEGIN_MARKER + "\n\n" + attribute, 1)
         names: Set[str] = set()
         for source in methods:
             names |= {child.id for child in ast.walk(ast.parse(source)) if isinstance(child, ast.Name)}
