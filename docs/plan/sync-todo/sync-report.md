@@ -4,7 +4,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 **Status legend:** `[x] Done` = 9-step sync complete AND `# Spec verified:` stamped in src · `[x]`/`[ ] Deferred` = sync complete (Steps 1–8 green) but the stamp is **deferred to a batch 9b user confirmation** · `# XSD verified:` alone is **not** Done — shown as `[ ] Implemented` until verified against an AUTOSAR standard · `[ ] Created` = the class exists in src as an empty stub (dependency placeholder) but implementation has not started · `[ ] Implemented` = the class exists in src with members but the queued 9-step sync is not complete · `[ ] Pending` = the class is not available (not defined in src at all). (Deferred set audited 2026-09-27 against the src stamps.)
 
-**Column legend:** `Standard / XSD` = the AUTOSAR standard version (e.g. `R23-11`) to synchronize against; for XSD-only classes it is the release owning their XSD (`AUTOSAR_00052.xsd` → `R23-11`) (`—` = none detectable).
+**Column legend:** `Standard / XSD` = the AUTOSAR standard version (e.g. `R23-11`) to synchronize against; XSD-only classes show their XSD filename (e.g. `AUTOSAR_00052.xsd`) instead of a release label (`—` = none detectable).
 
 ## Summary
 
@@ -156,18 +156,18 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BlueprintPolicy`                                       | R23-11               | [x] Done    | f5f5084e36                               | Group1           |
 | `BooleanValueVariationPoint`                            | R23-11               | [x] Done    | d5c96fd954                               | Group8           |
 | `Br`                                                    | R23-11               | [x] Done    | c2a85e6f8f                               | Group3           |
-| `BswApiOptions`                                         | R26-11               | [ ] Implemented| 816c64f3d0                               | Group13          |
+| `BswApiOptions`                                         | AUTOSAR_00052.xsd    | [ ] Implemented| 816c64f3d0                               | Group13          |
 | `BswAsynchronousServerCallPoint`                        | R23-11               | [x] Done    | 80c7276bff                               | Group22          |
 | `BswAsynchronousServerCallResultPoint`                  | R23-11               | [x] Done    | e1150436c3                               | Group22          |
 | `BswAsynchronousServerCallReturnsEvent`                 | R23-11               | [x] Done    | f2df52d4b5                               | Group13          |
 | `BswBackgroundEvent`                                    | R23-11               | [x] Done    | 584344d2e4                               | Group22          |
 | `BswCallType`                                           | R23-11               | [x] Done    | 260a149c35                               | Group22          |
 | `BswCalledEntity`                                       | R23-11               | [x] Done    | bd96645681                               | Group22          |
-| `BswClientPolicy`                                       | R26-11               | [ ] Implemented| 3141824107                               | Group4           |
+| `BswClientPolicy`                                       | AUTOSAR_00052.xsd    | [ ] Implemented| 3141824107                               | Group4           |
 | `BswCompositionTiming`                                  | R23-11               | [ ] Deferred| N/A                                      | Group35          |
 | `BswDataReceivedEvent`                                  | R23-11               | [x] Done    | e316f1e6ea                               | Group13          |
 | `BswDataReceptionPolicy`                                | R23-11               | [x] Done    | 893f5df32e                               | Group13          |
-| `BswDataSendPolicy`                                     | R26-11               | [ ] Implemented| ccacff4a64                               | Group4           |
+| `BswDataSendPolicy`                                     | AUTOSAR_00052.xsd    | [ ] Implemented| ccacff4a64                               | Group4           |
 | `BswDebugInfo`                                          | R4.1.3               | [x] Done    | 0949c1468b                               | Group37          |
 | `BswDirectCallPoint`                                    | R23-11               | [x] Done    | 518ebf6a09                               | Group13          |
 | `BswDistinguishedPartition`                             | R23-11               | [x] Done    | 80d341994f                               | Group22          |
@@ -183,7 +183,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswInternalBehavior`                                   | R23-11               | [x] Done    | 89a7231799                               | Group4           |
 | `BswInternalTriggerOccurredEvent`                       | R23-11               | [x] Done    | caffd21921                               | Group13          |
 | `BswInternalTriggeringPoint`                            | R23-11               | [x] Done    | f67e3865ef                               | Group13          |
-| `BswInternalTriggeringPointPolicy`                      | R26-11               | [ ] Implemented| 2bb8413910                               | Group4           |
+| `BswInternalTriggeringPointPolicy`                      | AUTOSAR_00052.xsd    | [ ] Implemented| 2bb8413910                               | Group4           |
 | `BswInterruptCategory`                                  | R23-11               | [x] Done    | 87a572d24b                               | Group22          |
 | `BswInterruptEntity`                                    | R23-11               | [x] Done    | f19be09d07                               | Group13          |
 | `BswInterruptEvent`                                     | R23-11               | [x] Done    | acf1e772ac                               | Group22          |
@@ -203,10 +203,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswModuleTiming`                                       | R23-11               | [ ] Deferred| N/A                                      | Group35          |
 | `BswOperationInvokedEvent`                              | R23-11               | [x] Done    | dc465f6b33                               | Group22          |
 | `BswOsTaskExecutionEvent`                               | R23-11               | [x] Done    | 2b4b89810a                               | Group22          |
-| `BswParameterPolicy`                                    | R26-11               | [ ] Implemented| eceaef9296                               | Group4           |
-| `BswPerInstanceMemoryPolicy`                            | R26-11               | [ ] Implemented| b89ad783a3                               | Group4           |
+| `BswParameterPolicy`                                    | AUTOSAR_00052.xsd    | [ ] Implemented| eceaef9296                               | Group4           |
+| `BswPerInstanceMemoryPolicy`                            | AUTOSAR_00052.xsd    | [ ] Implemented| b89ad783a3                               | Group4           |
 | `BswQueuedDataReceptionPolicy`                          | R23-11               | [x] Done    | 254de705ea                               | Group13          |
-| `BswReleasedTriggerPolicy`                              | R26-11               | [ ] Implemented| 04498e5b27                               | Group4           |
+| `BswReleasedTriggerPolicy`                              | AUTOSAR_00052.xsd    | [ ] Implemented| 04498e5b27                               | Group4           |
 | `BswSchedulableEntity`                                  | R23-11               | [x] Done    | d2e2d7903d                               | Group22          |
 | `BswScheduleEvent`                                      | R23-11               | [x] Done    | 46ce237162                               | Group22          |
 | `BswSchedulerNamePrefix`                                | R23-11               | [x] Done    | 2a4f60c8c4                               | Group22          |
@@ -306,7 +306,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `CollectableElement`                                    | R23-11               | [x] Done    | 3b31b7c402                               | Group1           |
 | `Collection`                                            | R23-11               | [x] Done    | 75f4005552                               | Group1           |
 | `Colspec`                                               | R23-11               | [x] Done    | 2bd0d07503                               | Group3           |
-| `ComFindServiceGrant`                                   | R22-11               | [ ] Implemented| e64f43713a                               | Group37          |
+| `ComFindServiceGrant`                                   | AUTOSAR_00051.xsd    | [ ] Implemented| e64f43713a                               | Group37          |
 | `ComFindServiceGrantDesign`                             | R22-11               | [ ] Implemented| N/A                                      | Group37          |
 | `ComManagementMapping`                                  | R23-11               | [x] Done    | 19c327cca6                               | Group5           |
 | `ComMgrUserNeeds`                                       | R23-11               | [x] Done    | 97bc6fa076                               | Group23          |
@@ -372,7 +372,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `CouplingElementEnum`                                   | R23-11               | [ ] Deferred| cc75a503b1                               | Group30          |
 | `CouplingElementSwitchDetails`                          | R23-11               | [ ] Deferred| d20dc66668                               | Group30          |
 | `CouplingPort`                                          | R23-11               | [ ] Deferred| 51836c9a37                               | Group30          |
-| `CouplingPortAbstractShaper`                            | R26-11               | [ ] Implemented| f02e111f65                               | Group16          |
+| `CouplingPortAbstractShaper`                            | AUTOSAR_00052.xsd    | [ ] Implemented| f02e111f65                               | Group16          |
 | `CouplingPortAsynchronousTrafficShaper`                 | R23-11               | [x] Done    | 929cee7081                               | Group16          |
 | `CouplingPortConnection`                                | R23-11               | [ ] Deferred| 7543596588                               | Group30          |
 | `CouplingPortCreditBasedShaper`                         | R23-11               | [x] Done    | 929cee7081                               | Group16          |
@@ -405,10 +405,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `CryptoEllipticCurveProps`                              | R23-11               | [x] Done    | d31256a6bc                               | Group6           |
 | `CryptoKeyManagementNeeds`                              | R23-11               | [x] Done    | dc49a71665                               | Group4           |
 | `CryptoKeySlot`                                         | R23-11               | [x] Done    | a02f617547                               | Group7           |
-| `CryptoKeySlotAllowedModification`                      | R23-11               | [ ] Implemented| 1b9c5d5f92                               | Group20          |
-| `CryptoKeySlotContentAllowedUsage`                      | R23-11               | [ ] Implemented| 0b871a8e8c                               | Group20          |
-| `CryptoKeySlotTypeEnum`                                 | R23-11               | [ ] Implemented| cda30aac65                               | Group20          |
-| `CryptoObjectTypeEnum`                                  | R23-11               | [ ] Implemented| 4ee3d9b33c                               | Group20          |
+| `CryptoKeySlotAllowedModification`                      | AUTOSAR_00052.xsd    | [ ] Implemented| 1b9c5d5f92                               | Group20          |
+| `CryptoKeySlotContentAllowedUsage`                      | AUTOSAR_00052.xsd    | [ ] Implemented| 0b871a8e8c                               | Group20          |
+| `CryptoKeySlotTypeEnum`                                 | AUTOSAR_00052.xsd    | [ ] Implemented| cda30aac65                               | Group20          |
+| `CryptoObjectTypeEnum`                                  | AUTOSAR_00052.xsd    | [ ] Implemented| 4ee3d9b33c                               | Group20          |
 | `CryptoServiceCertificate`                              | R23-11               | [x] Done    | 757aea1d17                               | Group6           |
 | `CryptoServiceJobNeeds`                                 | R23-11               | [x] Done    | 2ec474677a                               | Group4           |
 | `CryptoServiceKey`                                      | R23-11               | [ ] Deferred| 7f0ee10676                               | Group31          |
@@ -438,7 +438,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DataIdModeEnum`                                        | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `DataInterface`                                         | R23-11               | [x] Done    | d838fd43f4                               | Group1           |
 | `DataLimitKindEnum`                                     | R23-11               | [ ] Deferred| 87507e7bed                               | Group27          |
-| `DataLinkLayerRule`                                     | R23-11               | [ ] Implemented| e65b8c621c                               | Group20          |
+| `DataLinkLayerRule`                                     | AUTOSAR_00052.xsd    | [ ] Implemented| e65b8c621c                               | Group20          |
 | `DataMapping`                                           | R23-11               | [x] Done    | dc0553786f                               | Group17          |
 | `DataPrototype`                                         | R23-11               | [x] Done    | 9175595d88                               | Group1           |
 | `DataPrototypeGroup`                                    | R23-11               | [ ] Deferred| N/A                                      | Group28          |
@@ -803,7 +803,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DoIpRoutingActivation`                                 | R23-11               | [x] Done    | c53a7febdc                               | Group5           |
 | `DoIpRoutingActivationAuthenticationNeeds`              | R23-11               | [ ] Deferred| ee01eb9e60                               | Group29          |
 | `DoIpRoutingActivationConfirmationNeeds`                | R23-11               | [ ] Deferred| ca6b7d152b                               | Group29          |
-| `DoIpRule`                                              | R23-11               | [ ] Implemented| e1ebf1c4c5                               | Group20          |
+| `DoIpRule`                                              | AUTOSAR_00052.xsd    | [ ] Implemented| e1ebf1c4c5                               | Group20          |
 | `DoIpServiceNeeds`                                      | R23-11               | [x] Done    | ed19e28c58                               | Group23          |
 | `DoIpTpConfig`                                          | R23-11               | [x] Done    | ac63e581b9                               | Group7           |
 | `DoIpTpConnection`                                      | R23-11               | [x] Done    | b71da200f5                               | Group20          |
@@ -855,7 +855,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EcucDefinitionElement`                                 | R23-11               | [x] Done    | 2c5a076a86                               | Group26          |
 | `EcucDerivationSpecification`                           | R23-11               | [ ] Deferred| 91a9e3ee35                               | Group26          |
 | `EcucDestinationUriDef`                                 | R23-11               | [ ] Deferred| 2f69e3cc20                               | Group26          |
-| `EcucDestinationUriDefRefType`                          | R23-11               | [ ] Implemented| 7047c575f7                               | Group19          |
+| `EcucDestinationUriDefRefType`                          | AUTOSAR_00052.xsd    | [ ] Implemented| 7047c575f7                               | Group19          |
 | `EcucDestinationUriDefSet`                              | R23-11               | [ ] Deferred| f580ebdeec                               | Group26          |
 | `EcucDestinationUriNestingContractEnum`                 | R23-11               | [ ] Deferred| 9a8cb02be7                               | Group26          |
 | `EcucDestinationUriPolicy`                              | R23-11               | [ ] Deferred| 37330e12c0                               | Group26          |
@@ -972,7 +972,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `Field`                                                 | R23-11               | [x] Done    | d31cad4d7e                               | Group11          |
 | `FileInfoComment`                                       | R23-11               | [x] Done    | c62e1c8943                               | Group1           |
 | `FilterDebouncingEnum`                                  | R23-11               | [ ] Deferred| c23b544607                               | Group27          |
-| `FirewallActionEnum`                                    | R23-11               | [ ] Implemented| ab2daa7785                               | Group3           |
+| `FirewallActionEnum`                                    | AUTOSAR_00052.xsd    | [ ] Implemented| ab2daa7785                               | Group3           |
 | `FirewallRule`                                          | R23-11               | [x] Deferred| 00d011d4ad                               | Group1           |
 | `FirewallRuleProps`                                     | R23-11               | [ ] Implemented| 89039bf2bb                               | Group7           |
 | `FlatInstanceDescriptor`                                | R23-11               | [x] Done    | 9db34796eb                               | Group1           |
@@ -1024,7 +1024,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `FurtherActionByteNeeds`                                | R23-11               | [x] Done    | 30e266fd91                               | Group5           |
 | `Gateway`                                               | R23-11               | [x] Done    | a00d99f993                               | Group17          |
 | `GeneralAnnotation`                                     | R23-11               | [x] Done    | ab2daa7785                               | Group3           |
-| `GeneralParameter`                                      | R25-11               | [ ] Implemented| b622d5b424                               | Group9           |
+| `GeneralParameter`                                      | AUTOSAR_00052.xsd    | [ ] Implemented| b622d5b424                               | Group9           |
 | `GeneralPurposeConnection`                              | R23-11               | [ ] Deferred| a8e970f876                               | Group31          |
 | `GeneralPurposeIPdu`                                    | R23-11               | [x] Done    | 75683a2ede                               | Group5           |
 | `GeneralPurposePdu`                                     | R23-11               | [x] Done    | 75683a2ede                               | Group5           |
@@ -1123,7 +1123,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ISignalToIPduMapping`                                  | R23-11               | [x] Deferred| 036440b90e                               | Group31          |
 | `ISignalTriggering`                                     | R23-11               | [x] Deferred| 96695d8a34                               | Group31          |
 | `ISignalTypeEnum`                                       | R23-11               | [x] Deferred| 3bf0b50440                               | Group31          |
-| `IcmpRule`                                              | R26-11               | [ ] Implemented| c839e30e0e                               | Group20          |
+| `IcmpRule`                                              | AUTOSAR_00052.xsd    | [ ] Implemented| c839e30e0e                               | Group20          |
 | `IdentCaption`                                          | R23-11               | [x] Done    | 2dd2f91845                               | Group1           |
 | `Identifiable`                                          | R23-11               | [x] Done    | c17bfbf60f                               | Group1           |
 | `Identifier`                                            | R23-11               | [x] Done    | 6336d00e15                               | Group21          |
@@ -1186,14 +1186,14 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `Ipv4DhcpServerConfiguration`                           | R23-11               | [ ] Deferred| 920dc732db                               | Group30          |
 | `Ipv4FragmentationProps`                                | R23-11               | [ ] Deferred| e16eb379e5                               | Group30          |
 | `Ipv4Props`                                             | R23-11               | [ ] Deferred| 614927b0c4                               | Group30          |
-| `Ipv4Rule`                                              | R23-11               | [ ] Implemented| 817cf1a5de                               | Group20          |
+| `Ipv4Rule`                                              | AUTOSAR_00052.xsd    | [ ] Implemented| 817cf1a5de                               | Group20          |
 | `Ipv6AddressSourceEnum`                                 | R23-11               | [x] Done    | a8fad12113                               | Group16          |
 | `Ipv6Configuration`                                     | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `Ipv6DhcpServerConfiguration`                           | R23-11               | [ ] Deferred| 49ad95dd43                               | Group30          |
 | `Ipv6FragmentationProps`                                | R23-11               | [ ] Deferred| 772f5b9b2b                               | Group30          |
 | `Ipv6NdpProps`                                          | R23-11               | [ ] Deferred| f3c622bd64                               | Group30          |
 | `Ipv6Props`                                             | R23-11               | [ ] Deferred| 05891c9038                               | Group30          |
-| `Ipv6Rule`                                              | R23-11               | [ ] Implemented| 38bc83357c                               | Group20          |
+| `Ipv6Rule`                                              | AUTOSAR_00052.xsd    | [ ] Implemented| 38bc83357c                               | Group20          |
 | `Item`                                                  | R23-11               | [x] Done    | cf8b43c369                               | Group9           |
 | `ItemLabelPosEnum`                                      | R23-11               | [x] Done    | b207c8f910                               | Group21          |
 | `J1939Cluster`                                          | R23-11               | [x] Done    | 44a70c3256                               | Group5           |
@@ -1331,7 +1331,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ModeErrorReactionPolicyEnum`                           | R23-11               | [x] Done    | e3d79f89ca                               | Group22          |
 | `ModeGroupInAtomicSwcInstanceRef`                       | R23-11               | [x] Done    | cdb0951050                               | Group11          |
 | `ModeInBswInstanceRef`                                  | R23-11               | [ ] Deferred| N/A                                      | Group35          |
-| `ModeInSwcBswInstanceRef`                               | R26-11               | [ ] Implemented| 71ca6a5415                               | Group8           |
+| `ModeInSwcBswInstanceRef`                               | AUTOSAR_00052.xsd    | [ ] Implemented| 71ca6a5415                               | Group8           |
 | `ModeInSwcInstanceRef`                                  | R23-11               | [ ] Deferred| 70dcc26975                               | Group8           |
 | `ModeInterfaceMapping`                                  | R23-11               | [x] Done    | a598489544                               | Group11          |
 | `ModePortAnnotation`                                    | R23-11               | [ ] Deferred| 2849ecb9cd                               | Group27          |
@@ -1369,7 +1369,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `NameTokens`                                            | R23-11               | [x] Done    | c8a3ff507d                               | Group3           |
 | `NetworkEndpoint`                                       | R23-11               | [x] Done    | 84587c11f6                               | Group16          |
 | `NetworkEndpointAddress`                                | R23-11               | [x] Done    | c052de0226                               | Group6           |
-| `NetworkLayerRule`                                      | R23-11               | [ ] Implemented| 68f8744c75                               | Group20          |
+| `NetworkLayerRule`                                      | AUTOSAR_00052.xsd    | [ ] Implemented| 68f8744c75                               | Group20          |
 | `NetworkSegmentIdentification`                          | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `NetworkTargetAddressType`                              | R23-11               | [ ] Deferred| N/A                                      | Group33          |
 | `NmCluster`                                             | R23-11               | [x] Done    | ae48471063                               | Group6           |
@@ -1434,8 +1434,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ParameterRequireComSpec`                               | R23-11               | [x] Done    | 6cf8476adb                               | Group10          |
 | `ParameterSwComponentType`                              | R23-11               | [ ] Deferred| e82f0ed83e                               | Group27          |
 | `PassThroughSwConnector`                                | R23-11               | [ ] Deferred| 1c0ee7d639                               | Group27          |
-| `PayloadBytePatternRule`                                | R23-11               | [ ] Implemented| d77a6727fc                               | Group20          |
-| `PayloadBytePatternRulePart`                            | R26-11               | [ ] Implemented| 0cc195ce8e                               | Group20          |
+| `PayloadBytePatternRule`                                | AUTOSAR_00052.xsd    | [ ] Implemented| d77a6727fc                               | Group20          |
+| `PayloadBytePatternRulePart`                            | AUTOSAR_00052.xsd    | [ ] Implemented| 0cc195ce8e                               | Group20          |
 | `Pdu`                                                   | R23-11               | [ ] Implemented| b51f649ba4                               | Group31          |
 | `PduActivationRoutingGroup`                             | R23-11               | [ ] Deferred| 5cb5ddacc2                               | Group32          |
 | `PduCollectionSemanticsEnum`                            | R23-11               | [x] Done    | 5d4adec228                               | Group16          |
@@ -1471,7 +1471,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `PortPrototype`                                         | R23-11               | [x] Done    | 74e4c8242f                               | Group1           |
 | `PortPrototypeBlueprint`                                | R23-11               | [x] Done    | 8782a8ffe8                               | Group7           |
 | `PortPrototypeBlueprintInitValue`                       | R23-11               | [x] Done    | 57509a2e7d                               | Group7           |
-| `PortPrototypeBlueprintMapping`                         | R4.1.3               | [ ] Implemented| f87babf31b                               | Group1           |
+| `PortPrototypeBlueprintMapping`                         | AUTOSAR_00052.xsd    | [ ] Implemented| f87babf31b                               | Group1           |
 | `PositiveIntegerValueVariationPoint`                    | R23-11               | [x] Done    | d5c96fd954                               | Group8           |
 | `PostBuildVariantCondition`                             | R23-11               | [x] Done    | 5333bec027                               | Group8           |
 | `PostBuildVariantCriterion`                             | R23-11               | [ ] Deferred| 5333bec027                               | Group8           |
@@ -1482,13 +1482,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `PrimitiveAttributeCondition`                           | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `PrimitiveAttributeTailoring`                           | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `PrivacyLevel`                                          | R23-11               | [x] Done    | fb222ae5b2                               | Group5           |
-| `PrmChar`                                               | R25-11               | [ ] Implemented| 8be54a00d1                               | Group9           |
-| `PrmCharAbsTol`                                         | R25-11               | [ ] Implemented| e6c467d5f8                               | Group9           |
-| `PrmCharContents`                                       | R25-11               | [ ] Implemented| 9494a593a2                               | Group9           |
-| `PrmCharMinTypMax`                                      | R25-11               | [ ] Implemented| 376f43f648                               | Group9           |
-| `PrmCharNumericalContents`                              | R25-11               | [ ] Implemented| 51ded41bf8                               | Group9           |
-| `PrmCharNumericalValue`                                 | R25-11               | [ ] Implemented| 2f1c852dbb                               | Group9           |
-| `PrmCharTextualContents`                                | R25-11               | [ ] Implemented| 83a56461a1                               | Group9           |
+| `PrmChar`                                               | AUTOSAR_00052.xsd    | [ ] Implemented| 8be54a00d1                               | Group9           |
+| `PrmCharAbsTol`                                         | AUTOSAR_00052.xsd    | [ ] Implemented| e6c467d5f8                               | Group9           |
+| `PrmCharContents`                                       | AUTOSAR_00052.xsd    | [ ] Implemented| 9494a593a2                               | Group9           |
+| `PrmCharMinTypMax`                                      | AUTOSAR_00052.xsd    | [ ] Implemented| 376f43f648                               | Group9           |
+| `PrmCharNumericalContents`                              | AUTOSAR_00052.xsd    | [ ] Implemented| 51ded41bf8                               | Group9           |
+| `PrmCharNumericalValue`                                 | AUTOSAR_00052.xsd    | [ ] Implemented| 2f1c852dbb                               | Group9           |
+| `PrmCharTextualContents`                                | AUTOSAR_00052.xsd    | [ ] Implemented| 83a56461a1                               | Group9           |
 | `Prms`                                                  | R23-11               | [x] Done    | f05d3afdfa                               | Group9           |
 | `ProcessingKindEnum`                                    | R23-11               | [ ] Deferred| 97030aba64                               | Group27          |
 | `ProgramminglanguageEnum`                               | R23-11               | [x] Done    | be79d7993b                               | Group1           |
@@ -1560,7 +1560,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `RteApiReturnValueProvisionEnum`                        | R23-11               | [x] Done    | e3d1262da1                               | Group29          |
 | `RteEventInCompositionSeparation`                       | R23-11               | [ ] Deferred| N/A                                      | Group31          |
 | `RteEventInCompositionToOsTaskProxyMapping`             | R23-11               | [ ] Deferred| N/A                                      | Group31          |
-| `RteEventInEcuInstanceRef`                              | R26-11               | [ ] Implemented| dd76ebd8bf                               | Group12          |
+| `RteEventInEcuInstanceRef`                              | AUTOSAR_00052.xsd    | [ ] Implemented| dd76ebd8bf                               | Group12          |
 | `RteEventInSystemSeparation`                            | R23-11               | [ ] Deferred| N/A                                      | Group31          |
 | `RteEventInSystemToOsTaskProxyMapping`                  | R23-11               | [ ] Deferred| N/A                                      | Group31          |
 | `RtePluginProps`                                        | R23-11               | [x] Done    | ec7fa0b5df                               | Group6           |
@@ -1688,11 +1688,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SocketConnectionBundle`                                | R4.3.1               | [x] Done    | 01f37f105c                               | Group16          |
 | `SocketConnectionIpduIdentifier`                        | R4.3.1               | [ ] Implemented| c02cad3bb9                               | Group16          |
 | `SocketConnectionIpduIdentifierSet`                     | R23-11               | [ ] Deferred| N/A                                      | Group32          |
-| `SoftwareClusterDoipDiagnosticAddress`                  | R22-11               | [ ] Implemented| f433dec79d                               | Group37          |
+| `SoftwareClusterDoipDiagnosticAddress`                  | AUTOSAR_00052.xsd    | [ ] Implemented| f433dec79d                               | Group37          |
 | `SoftwareContext`                                       | R23-11               | [x] Done    | 45cf952f36                               | Group20          |
-| `SomeipProtocolRule`                                    | R23-11               | [ ] Implemented| ebb82db445                               | Group20          |
+| `SomeipProtocolRule`                                    | AUTOSAR_00052.xsd    | [ ] Implemented| ebb82db445                               | Group20          |
 | `SomeipSdClientEventGroupTimingConfig`                  | R23-11               | [ ] Deferred| N/A                                      | Group32          |
-| `SomeipSdRule`                                          | R23-11               | [ ] Implemented| 16c6ec4955                               | Group20          |
+| `SomeipSdRule`                                          | AUTOSAR_00052.xsd    | [ ] Implemented| 16c6ec4955                               | Group20          |
 | `SomeipSdServerEventGroupTimingConfig`                  | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `SomeipSdServerServiceInstanceConfig`                   | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `SomeipTpChannel`                                       | R23-11               | [ ] Deferred| N/A                                      | Group33          |
@@ -1857,7 +1857,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `TcpOptionFilterList`                                   | R23-11               | [x] Done    | fd11862858                               | Group16          |
 | `TcpOptionFilterSet`                                    | R23-11               | [x] Done    | 4b1494b6d2                               | Group16          |
 | `TcpProps`                                              | R23-11               | [x] Done    | d2d5c40a16                               | Group5           |
-| `TcpRule`                                               | R26-11               | [ ] Implemented| 06d3147f65                               | Group20          |
+| `TcpRule`                                               | AUTOSAR_00052.xsd    | [ ] Implemented| 06d3147f65                               | Group20          |
 | `TcpTp`                                                 | R23-11               | [x] Done    | c59e3404da                               | Group16          |
 | `TcpUdpConfig`                                          | R23-11               | [x] Done    | 757aea1d17                               | Group6           |
 | `TextTableMapping`                                      | R23-11               | [x] Done    | be79d7993b                               | Group1           |
@@ -1866,7 +1866,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `TextualCondition`                                      | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `Tgroup`                                                | R23-11               | [x] Done    | 278d4674f3                               | Group3           |
 | `TimeRangeType`                                         | R23-11               | [x] Done    | 7aa197e046                               | Group15          |
-| `TimeRangeTypeTolerance`                                | R26-11               | [ ] Implemented| ba8d04cbb4                               | Group15          |
+| `TimeRangeTypeTolerance`                                | AUTOSAR_00052.xsd    | [ ] Implemented| ba8d04cbb4                               | Group15          |
 | `TimeSyncClientConfiguration`                           | R23-11               | [x] Done    | a032fa05dc                               | Group6           |
 | `TimeSyncServerConfiguration`                           | R23-11               | [x] Done    | 155cc2f7f9                               | Group16          |
 | `TimeSyncTechnologyEnum`                                | R23-11               | [ ] Deferred| N/A                                      | Group32          |
@@ -1896,7 +1896,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `TpConnectionIdent`                                     | R23-11               | [x] Done    | 99f16acc57                               | Group23          |
 | `TpPort`                                                | R23-11               | [x] Done    | 0f6b1c9bfd                               | Group16          |
 | `Traceable`                                             | R23-11               | [x] Done    | 842b840835                               | Group21          |
-| `TraceableTable`                                        | R26-11               | [ ] Implemented| fa79c73df5                               | Group3           |
+| `TraceableTable`                                        | AUTOSAR_00052.xsd    | [ ] Implemented| fa79c73df5                               | Group3           |
 | `TraceableText`                                         | R23-11               | [x] Done    | 9e80479bda                               | Group1           |
 | `TracedFailure`                                         | R23-11               | [x] Done    | 8d3c14f9ce                               | Group23          |
 | `TransferPropertyEnum`                                  | R23-11               | [x] Done    | f3a9dc08dd                               | Group15          |
@@ -1914,7 +1914,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `TransmissionModeDeclaration`                           | R23-11               | [x] Done    | f4ffa771cf                               | Group15          |
 | `TransmissionModeDefinitionEnum`                        | R23-11               | [ ] Deferred| f13828d9d5                               | Group27          |
 | `TransmissionModeTiming`                                | R23-11               | [x] Done    | f4ffa771cf                               | Group15          |
-| `TransportLayerRule`                                    | R23-11               | [ ] Implemented| 39d8f23c1d                               | Group20          |
+| `TransportLayerRule`                                    | AUTOSAR_00052.xsd    | [ ] Implemented| 39d8f23c1d                               | Group20          |
 | `TransportProtocolConfiguration`                        | R23-11               | [x] Done    | 0014960828                               | Group6           |
 | `Trigger`                                               | R23-11               | [x] Done    | 131473204c                               | Group1           |
 | `TriggerIPduSendCondition`                              | R23-11               | [x] Done    | d2dbe59bf6                               | Group15          |
@@ -1938,7 +1938,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `UdpNmEcu`                                              | R23-11               | [ ] Implemented| 9c8e10b37f                               | Group6           |
 | `UdpNmNode`                                             | R23-11               | [x] Done    | f933ce83ac                               | Group18          |
 | `UdpProps`                                              | R23-11               | [x] Done    | ecb15e901f                               | Group5           |
-| `UdpRule`                                               | R26-11               | [ ] Implemented| c871945ce1                               | Group20          |
+| `UdpRule`                                               | AUTOSAR_00052.xsd    | [ ] Implemented| c871945ce1                               | Group20          |
 | `UdpTp`                                                 | R23-11               | [x] Done    | 5336dd0eae                               | Group16          |
 | `UnassignFrameId`                                       | R23-11               | [ ] Deferred| e36b881da1                               | Group31          |
 | `Unit`                                                  | R23-11               | [ ] Deferred| f801a63d13                               | Group28          |
@@ -1968,7 +1968,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ValueRestrictionWithSeverity`                          | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `ValueSpecification`                                    | R23-11               | [ ] Deferred| ac709a6d45                               | Group28          |
 | `VariableAccess`                                        | R23-11               | [x] Done    | 12e743cc9b                               | Group12          |
-| `VariableAccessInEcuInstanceRef`                        | R26-11               | [ ] Implemented| b52183a6b4                               | Group12          |
+| `VariableAccessInEcuInstanceRef`                        | AUTOSAR_00052.xsd    | [ ] Implemented| b52183a6b4                               | Group12          |
 | `VariableAccessScopeEnum`                               | R23-11               | [x] Done    | 12e743cc9b                               | Group12          |
 | `VariableAndParameterInterfaceMapping`                  | R23-11               | [x] Done    | 0e87cc4bb9                               | Group11          |
 | `VariableDataPrototype`                                 | R23-11               | [x] Done    | d3b5d680e2                               | Group2           |
@@ -1995,6 +1995,6 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `XcpPdu`                                                | R4.1.3               | [x] Done    | e6a21251e2                               | Group37          |
 | `Xdoc`                                                  | R23-11               | [x] Done    | 701ec32dc1                               | Group3           |
 | `Xfile`                                                 | R23-11               | [x] Done    | 7038ce5574                               | Group3           |
-| `XmlSpaceEnum`                                          | R23-11               | [ ] Implemented| ec544e7988                               | Group8           |
+| `XmlSpaceEnum`                                          | AUTOSAR_00052.xsd    | [ ] Implemented| ec544e7988                               | Group8           |
 | `Xref`                                                  | R23-11               | [x] Done    | db2b4fe059                               | Group3           |
 | `XrefTarget`                                            | R23-11               | [x] Done    | 8c9df6638a                               | Group3           |
