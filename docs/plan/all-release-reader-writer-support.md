@@ -239,6 +239,11 @@ design record):
   plus sync-skill rule amendments.
 - R3.x-era shapes ride the union model (precedent: R3.2.3 `ConfigurationVariant` already modeled);
   the audit quantifies any deeper drift before sync work starts.
+- **Implemented 2026-12-18:** `scripts/audit_release_union.py` inventories all 33 releases and
+  writes `docs/plan/sync-todo/release-union-audit.md` (class/member/enum drift, `corpus` vs
+  `XSD-only` tagging). Baseline: R3.0.1 shows 164 classes / 612 members / 255 enum literals
+  missing; R26-11 is the small end. These are the input rows for the per-minor-line sync batches —
+  no model classes have been added yet, so the ~119 remaining oracle failures stay open.
 
 ### 4.5 Gates & oracles
 
