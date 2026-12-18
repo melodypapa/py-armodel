@@ -3,6 +3,14 @@
 **Status:** 2026-12-18 — Phases 1–2 merged on main (`2220c9525`, `1fa42b019`); Phase 3 pending.
 Decisions D1–D8 recorded; D3 superseded by D7 (restore all vendored XSD variants), D8 defines
 each variant's role (read/validate = all, writer = canonical plain only).
+
+**Rollback (2026-12-18, user ruling):** the first Phase 3 attempt — N-way auto-generated per-release
+writers, ABC base writer, union writer, release-shape filters, and the union audit script — was
+implemented and then **reverted in full** (revert commits `9861e8166`, `1a040403f`, `63bcd4263`).
+Reason: auto-generation cannot reliably guarantee that each release's emitted members are correct;
+hand-verified, hand-written release writers are preferred. The branch is back at the D7/D8 state
+(`263671477`); Phases 3–5 remain open and must use explicit, reviewable writer overrides rather
+than generated bodies.
 **Prior blocker resolved:** the generator root-cause fix (choice → `xsd:group ref` members dropped
 from version writers) shipped on main as `e2d7d3f32` ("stop release writers dropping legal
 elements"); the whole-project review plan was deleted as completed (`0130b759e`). No regen blocker
