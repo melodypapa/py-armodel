@@ -4,26 +4,12 @@ from pathlib import Path
 import pytest
 
 from armodel.models import AUTOSAR
-from armodel.release import RELEASE_SCHEMA_VARIANTS
 from tests.integration_tests.test_roundtrip import detect_autosar_version
 
 CANONICAL_RELEASE_XSD_MAPPING = {
-    "3.0.1": "AUTOSAR.xsd",
-    "3.0.2": "AUTOSAR.xsd",
-    "3.0.3": "AUTOSAR.xsd",
-    "3.0.4": "AUTOSAR.xsd",
-    "3.0.5": "AUTOSAR.xsd",
-    "3.0.6": "AUTOSAR.xsd",
-    "3.0.7": "AUTOSAR.xsd",
-    "3.1.1": "autosar.xsd",
-    "3.1.2": "autosar.xsd",
-    "3.1.3": "autosar.xsd",
-    "3.1.4": "autosar.xsd",
-    "3.1.5": "AUTOSAR.xsd",
-    "3.2.1": "AUTOSAR.xsd",
-    "3.2.2": "AUTOSAR.xsd",
-    "3.2.3": "AUTOSAR.xsd",
+    "3.2.3": "autosar.xsd",
     "4.0.3": "AUTOSAR_4-0-3.xsd",
+    "4.1.0": "AUTOSAR_4-1-0.xsd",
     "4.1.1": "AUTOSAR_4-1-1.xsd",
     "4.1.2": "AUTOSAR_4-1-2.xsd",
     "4.1.3": "AUTOSAR_4-1-3.xsd",
@@ -39,14 +25,14 @@ CANONICAL_RELEASE_XSD_MAPPING = {
     "R22-11": "AUTOSAR_00051.xsd",
     "R23-11": "AUTOSAR_00052.xsd",
     "R24-11": "AUTOSAR_00053.xsd",
-    "R25-11": "AUTOSAR_00054.xsd",
+    "R25-11": "AUTOSAR_00054_COMPACT.xsd",
     "R26-11": "AUTOSAR_00055.xsd",
 }
 
 
 def test_xsd_mapping_matches_canonical_autosar_release_mapping(xsd_to_version_mapping):
-    for schema, release in xsd_to_version_mapping.items():
-        assert CANONICAL_RELEASE_XSD_MAPPING[release].lower() == schema.lower() or RELEASE_SCHEMA_VARIANTS.get(schema.lower()) == release
+    for release, schema in CANONICAL_RELEASE_XSD_MAPPING.items():
+        assert xsd_to_version_mapping[schema] == release
 
 
 @pytest.mark.parametrize("schema", ["AUTOSAR_4-3-0.xsd", "AUTOSAR_4-3-1.xsd"])
@@ -73,5 +59,4 @@ def test_source_and_integration_release_mappings_agree(xsd_to_version_mapping):
     autosar = AUTOSAR.getInstance()
     for release, schema in CANONICAL_RELEASE_XSD_MAPPING.items():
         assert autosar.release_xsd_mappings[release] == schema
-    for schema, release in xsd_to_version_mapping.items():
-        assert CANONICAL_RELEASE_XSD_MAPPING[release].lower() == schema.lower() or RELEASE_SCHEMA_VARIANTS.get(schema.lower()) == release
+        assert xsd_to_version_mapping[schema] == release

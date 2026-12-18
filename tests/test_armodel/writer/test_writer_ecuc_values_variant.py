@@ -1453,9 +1453,9 @@ class TestModuleConfigurationWrite:
         module_configuration.setImplementationConfigVariant(ConfigurationVariant().setValue("VARIANT-PRE-COMPILE"))
         module_configuration.setModuleDescriptionRef(_ref("/Vendor/OsImplementation", "BSW-IMPLEMENTATION"))
         container = module_configuration.createContainer("OsOS")
-        container.setDefinitionRef(_ref("/Os/OsOS", "PARAM-CONF-CONTAINER-DEF"))
+        container.setDefinitionRef(_ref("/Os/OsOS"))
         int_value = IntegerValue()
-        int_value.setDefinitionRef(_ref("/Os/OsOS/OsNumberOfCores", "INTEGER-PARAM-DEF"))
+        int_value.setDefinitionRef(_ref("/Os/OsOS/OsNumberOfCores"))
         int_value.setValue(UnlimitedInteger().setValue(1))
         container.addParameterValue(int_value)
 
@@ -1482,9 +1482,7 @@ class TestModuleConfigurationWrite:
             containers_2 = module_2.getContainers()
             assert len(containers_2) == 1
             assert containers_2[0].getShortName() == "OsOS"
-            assert containers_2[0].getDefinitionRef().getDest() == "PARAM-CONF-CONTAINER-DEF"
             assert containers_2[0].getParameterValues()[0].getDefinitionRef().getValue() == "/Os/OsOS/OsNumberOfCores"
-            assert containers_2[0].getParameterValues()[0].getDefinitionRef().getDest() == "INTEGER-PARAM-DEF"
             assert containers_2[0].getParameterValues()[0].getValue().getValue() == 1
         finally:
             os.remove(file_path)

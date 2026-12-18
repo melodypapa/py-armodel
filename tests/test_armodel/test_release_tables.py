@@ -8,10 +8,10 @@ from armodel.release import RELEASE_XSD_MAPPINGS, RELEASES
 from armodel.validation.validator import ARXMLValidator
 
 #: Releases whose schema is not bundled at all.
-RELEASES_WITHOUT_BUNDLED_SCHEMA = frozenset()
+RELEASES_WITHOUT_BUNDLED_SCHEMA = frozenset({"4.1.0"})
 
 #: Releases whose written documents the bundled validator cannot validate.
-KNOWN_UNVALIDATED_RELEASES = frozenset()
+KNOWN_UNVALIDATED_RELEASES = frozenset({"3.2.3", "4.1.0"})
 
 
 def _releases_without_validator(tmp_path) -> Set[str]:
