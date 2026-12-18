@@ -13,10 +13,21 @@ generated per release; the parser markers are removed; `npm run lint` is clean a
 `ARXMLWriter()` delegates via `__new__` to the R26-11 writer instead of raising (all ~hundreds of
 direct-instantiation test sites keep working and now exercise a real release writer), and the
 generator is drop-side only (add-side synthesis is Phase 4 model-union work). Known remaining
-failure set: cross-release oracle cases for legacy R3.x / R4.0.3 (e.g. `REFERENCE-BASES` illegal in
-3.2.3) need generic-helper drop coverage and Phase 4 model-union fill; `test_roundtrip_all_files`
+failure set: cross-release oracle cases for legacy R3.x / R4.0.3 need Phase 4 model-union work
+(element renaming such as `VARIABLE-DATA-PROTOTYPE` → `DATA-ELEMENT-PROTOTYPE`, and legacy
+32-char `SHORT-NAME` / reference patterns that reject newer fixtures); `test_roundtrip_all_files`
 / `test_same_short_name_different_type` are the pre-existing baseline round-trip mismatches
 already present on `origin/main`. No test was weakened to hide these.
+
+Follow-up pass (same branch, 2026-12-18): reduction from **651 passed / 422 failed** to
+**952 passed / 121 failed** by fixing three release-shape issues in shared machinery plus the
+generator: (a) suppress `REFERENCE-BASES` on legacy `AR-PACKAGE`; (b) suppress `xml:space` and
+reference `BASE` attributes for legacy releases; (c) generate a per-writer
+`PACKAGE_ELEMENT_CLASSES` allowlist from each release's `AR-PACKAGE` XSD group and filter
+`writeARPackageElements` by it — this alone removed ~300 failures caused by newer ARElement
+types (`LIFE-CYCLE-INFO-SET`, `COLLECTION`, `IMPLEMENTATION-DATA-TYPE`) leaking into old files.
+The remaining ~119 oracle failures cannot be solved by dropping elements: legacy XSDs expect
+different element names and shorter identifier patterns than the newer fixtures contain.
 **Prior blocker resolved:** the generator root-cause fix (choice → `xsd:group ref` members dropped
 from version writers) shipped on main as `e2d7d3f32` ("stop release writers dropping legal
 elements"); the whole-project review plan was deleted as completed (`0130b759e`). No regen blocker

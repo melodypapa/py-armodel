@@ -230,7 +230,7 @@ class AbstractARXMLWriter(ABC):
         if ref is not None:
             child_tag = ET.SubElement(parent, child_tag_name)
             base = ref.getBase()
-            if base is not None:
+            if base is not None and not self._legacy_namespace:
                 child_tag.attrib["BASE"] = base
             dest = ref.getDest()
             if dest is not None:

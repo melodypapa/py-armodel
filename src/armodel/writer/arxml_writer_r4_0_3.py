@@ -201,6 +201,83 @@ class ARXMLWriterR4_0_3(ARXMLWriter):
     """
 
     # BEGIN GENERATED VERSION OVERRIDES
+
+    PACKAGE_ELEMENT_CLASSES = frozenset((
+        'AliasNameSet',
+        'ApplicationArrayDataType',
+        'ApplicationPrimitiveDataType',
+        'ApplicationRecordDataType',
+        'ApplicationSwComponentType',
+        'BswImplementation',
+        'BswModuleDescription',
+        'BswModuleEntry',
+        'BswModuleTiming',
+        'CalibrationParameterValueSet',
+        'CanCluster',
+        'CanFrame',
+        'CanTpConfig',
+        'ClientServerInterface',
+        'Collection',
+        'ComplexDeviceDriverSwComponentType',
+        'CompositionSwComponentType',
+        'CompuMethod',
+        'ConstantSpecification',
+        'DataConstr',
+        'DataTypeMappingSet',
+        'DcmIPdu',
+        'EcuAbstractionSwComponentType',
+        'EcuInstance',
+        'EcuTiming',
+        'EndToEndProtectionSet',
+        'EthernetCluster',
+        'FlatMap',
+        'FlexrayArTpConfig',
+        'FlexrayTpConfig',
+        'Gateway',
+        'ISignal',
+        'ISignalIPdu',
+        'ISignalIPduGroup',
+        'ImplementationDataType',
+        'InterpolationRoutineMappingSet',
+        'J1939TpConfig',
+        'LinCluster',
+        'LinEventTriggeredFrame',
+        'LinSporadicFrame',
+        'LinTpConfig',
+        'LinUnconditionalFrame',
+        'ModeDeclarationGroup',
+        'ModeSwitchInterface',
+        'NPdu',
+        'NmConfig',
+        'NmPdu',
+        'NvBlockSwComponentType',
+        'NvDataInterface',
+        'ParameterInterface',
+        'ParameterSwComponentType',
+        'PdurIPduGroup',
+        'PhysicalDimension',
+        'PortInterfaceMappingSet',
+        'PostBuildVariantCriterionValueSet',
+        'SenderReceiverInterface',
+        'SensorActuatorSwComponentType',
+        'ServiceProxySwComponentType',
+        'ServiceSwComponentType',
+        'SwAddrMethod',
+        'SwBaseType',
+        'SwRecordLayout',
+        'SwcBswMapping',
+        'SwcImplementation',
+        'SwcTiming',
+        'System',
+        'SystemSignal',
+        'SystemTiming',
+        'TriggerInterface',
+        'TtcanCluster',
+        'Unit',
+        'UnitGroup',
+        'VfbTiming',
+        'XcpPdu',
+    ))
     def setAdminData(self, element: ET.Element, admin_data: Optional[AdminData]):
         if admin_data is not None:
             self.logger.debug("Write AdminData")
@@ -646,7 +723,8 @@ class ARXMLWriterR4_0_3(ARXMLWriter):
         self.logger.debug("Write ARPackage %s" % pkg.getFullName())
         child_element = ET.SubElement(element, "AR-PACKAGE")
         self.writeIdentifiable(child_element, pkg)
-        self.writeReferenceBases(child_element, pkg.getReferenceBases())
+        if not self._legacy_namespace:
+            self.writeReferenceBases(child_element, pkg.getReferenceBases())
         self.writeARPackageElements(child_element, pkg)
         self.writeARPackages(child_element, pkg.getARPackages())
 
