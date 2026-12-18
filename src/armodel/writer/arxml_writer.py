@@ -5,6 +5,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR,
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SoftwareDistribution import SoftwareClusterDoipDiagnosticAddress
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.CryptoDeployment import (
     CryptoKeySlot,
     CryptoKeySlotAllowedModification,
@@ -10934,6 +10935,11 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, key)
             self.writeARElement(child_element, design)
             self.setRPortPrototypeInExecutableInstanceRef(child_element, "REQUIRED-SERVICE-PORT-IREF", design.getRequiredServicePort())
+
+    def writeSoftwareClusterDoipDiagnosticAddress(self, element: ET.Element, address: SoftwareClusterDoipDiagnosticAddress):
+        child_element = ET.SubElement(element, "SOFTWARE-CLUSTER-DOIP-DIAGNOSTIC-ADDRESS")
+        self.writeARObject(child_element, address)
+        self.setChildElementOptionalPositiveInteger(child_element, "DIAGNOSTIC-ADDRESS", address.getDiagnosticAddress())
 
     def writeXcpPdu(self, element: ET.Element, pdu: XcpPdu):
         self.logger.debug("Write XcpPdu <%s>" % pdu.getShortName())

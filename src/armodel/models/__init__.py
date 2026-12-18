@@ -230,6 +230,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.ViewMapSet import *  # 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.DocumentationOnM1 import *  # noqa: F403
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import *  # noqa: F403
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.FormulaLanguage import *  # noqa: F403
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SoftwareDistribution import *  # noqa: F403
 
 # Additional SWComponentTemplate imports
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components.InstanceRefs import *  # noqa: F403
