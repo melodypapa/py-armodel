@@ -697,18 +697,19 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `SoftwareClusterDoipDiagnosticAddress` — ARObject — legacy: R23-11 XSD `SOFTWARE-CLUSTER-DOIP-DIAGNOSTIC-ADDRESS` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
+- [x] `SoftwareClusterDoipDiagnosticAddress` — ARObject — legacy: R23-11 XSD `SOFTWARE-CLUSTER-DOIP-DIAGNOSTIC-ADDRESS` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table) — stamped XSD 2026-12-18 (user 9b confirmation; stamp commit: f433dec79)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/SoftwareDistribution.py (new file)
   - spec package: `AUTOSAR Templates::AdaptivePlatform::SoftwareDistribution::SoftwareClusterDoipDiagnosticAddress`
-  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
+  - Step 1 note: XSD-only class — no `Class` table in any corpus (`autosar/*/markdown` searched, zero hits). Step 1 text from the last live release R22-11 XSD (`AUTOSAR_00051.xsd` group `SOFTWARE-CLUSTER-DOIP-DIAGNOSTIC-ADDRESS` L103919; no `atp.Status` there, first `removed` in R23-11 group L109205) plus R23-11 `xsd:documentation`. Class Note: "This meta-class represents the ability to define a diagnostic address specifically for the DoIP case." Own group element `DIAGNOSTIC-ADDRESS` (POSITIVE-INTEGER, minOccurs=0) Note "This attribute represents the collection of diagnostic addresses the SoftwareCluster occupies." ⇒ `Optional[PositiveInteger]`, `getDiagnosticAddress`/`setDiagnosticAddress` (no short name). ComplexType sequence AR-OBJECT → SOFTWARE-CLUSTER-DIAGNOSTIC-ADDRESS → own group; the parent group maps to no modeled class (XSD-BASE INFO, answered at 9b) so the direct base is ARObject per the queue hint. An inherited `ADDRESS-SEMANTICS` member belongs to the unmodeled abstract `SoftwareClusterDiagnosticAddress` base — recorded as a deviation, not flattened into this class.
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-18 (model test 3 passed + parser/writer tests 5 passed + Rule 0022 gate 3 passed + coverage snippet PASS + audit PASS with 5 INFO hand-offs answered: LOCATION/SPEC-BASE/XSD-BASE/WRITE-ORDER/NAME; parser/writer + integration folders 11317 passed; npm run lint incl. ty clean; black-check clean); 9b user-confirmed 2026-12-18 (approve & finish, Rule 0019 legacy merge: R22-11 last live release, first removed in R23-11, kept because the R23-11 XSD still declares it): `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: f433dec79
 
 - [x] `SOMEIPTransformerSessionHandlingEnum` — AREnum — legacy: R23-11 XSD `SOMEIP-TRANSFORMER-SESSION-HANDLING-ENUM` declares it with `atp.Status="removed"`; documented in R22-11 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 7.14, p.633; older R4.3.1 Table 7.14, p.467) — stamped R22-11 2026-12-17 (user 9b confirmation: approve & finish + Rule 0019 legacy merge; stamp commit: 13c93371b)
   - module: M2/AUTOSARTemplates/SystemTemplate/Transformer/__init__.py (non-leaf package, Rule 0007; queue hint 'resolve at Step 3' — resolved from the spec Package row)
