@@ -437,6 +437,7 @@ __all__ = [
     "UserDefinedIPdu",
     "UserDefinedPdu",
     "XcpPdu",
+    "SerializationTechnology",
     "ARElement",
     "ARPackage",
     "PackageableElement",
@@ -2710,6 +2711,12 @@ class ARPackage(AtpBlueprintable, CollectableElement, VariationPointCapable):
             element = XcpPdu(self, short_name)
             self.addReferrableElement(element)
         return cast(XcpPdu, self.getReferrableElement(short_name, XcpPdu))
+
+    def createSerializationTechnology(self, short_name: str) -> SerializationTechnology:
+        if not self.IsReferrableElementExists(short_name, SerializationTechnology):
+            element = SerializationTechnology(self, short_name)
+            self.addReferrableElement(element)
+        return cast(SerializationTechnology, self.getReferrableElement(short_name, SerializationTechnology))
 
     def createDcmIPdu(self, short_name: str) -> DcmIPdu:
 
@@ -5573,6 +5580,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
     UserDefinedPdu,
     XcpPdu,
 )
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import SerializationTechnology  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreTopology import (  # noqa: E402
     CanCluster,
     EcuInstance,

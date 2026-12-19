@@ -5867,3 +5867,20 @@ No deviations — all four Table 4.2 `Attribute` rows modeled 1:1 in displayed o
 | — *(version overrides)* | — | — | — | class | Rule 0030: generated via `scripts/generate_version_writer_overrides.py --write` — R23-11 override drops all 3 removed refs, R4.3.1 drops `METHOD-REF` only (R4.3.1 XSD still carries the two `I-SIGNAL-TRIGGERING` refs). Audit `VERSION` reports INFO "XSD group absent from R23-11" because all elements are removed-filtered; answered here and at 9b. |
 
 **Note:** Synced 2026-12-19 from R22-11 Table 13.6 (p.684 confirmed with `pdf_page.py`), the newest corpus carrying the table; no R23-11 table. Class header `Class`; Base includes the empty-marker abstract base ⇒ most-derived modeled base `Identifiable`. Class Note and all three member Notes (with `Tags:atp.Status=candidate` tails) copied verbatim from the R22-11 PDF table / XSD documentation (programmatic diff 7/7 VERBATIM MATCH). Reader/writer entry points call `readIdentifiable`/`writeIdentifiable` exactly once; no modeled parent or package-level element, so coverage is by standalone parser/writer tests. Marker withheld pending explicit 9b confirmation.
+
+
+## `SerializationTechnology`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.2.1)  | **page:** 292 (Table 6.143)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::DataMapping`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/DataMapping.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `SerializationTechnology` (class) | `ARElement` | `SerializationTechnology` | `ARElement,ARObject,CollectableElement,Identifiable,MultilanguageReferrable,PackageableElement,Referrable` | class | `legacy (R4.2.1 Table 6.143, p.292); removed in R23-11, kept because the R23-11 XSD still declares it` — group + complexType `SERIALIZATION-TECHNOLOGY` (`AUTOSAR_00052.xsd` L105010 / L105034) both `atp.Status="removed"`; no R23-11 table, but R4.2.1 documents the class, so a schema-valid document carrying `<SERIALIZATION-TECHNOLOGY>` must round-trip |
+| — *(spec source)* | — | — | — | class | Queued hint cites R4.1.3 Table 5.20 (p.127), but R4.2.1 (newer) also carries the class table (Table 6.143, p.292); R4.3.1 has none, R22-11/R26-11 only carry `SerializationTechnologyEnum` (a different class). Rule 0016.3 selects R4.2.1 with marker `# Spec verified: R4.2.1`. Table body renders as an image in markdown; extracted from R4.2.1 PDF p.292 via `pypdf`. |
+| — *(class Note)* | — | — | — | class | R23-11 XSD `xsd:documentation` carries a deprecation Note with `<font>` tags ("This element is deprecated and will be removed in future...") differing from the R4.2.1 PDF Note ("Identifies the used serialization technology...") — PDF wins (Rule 0015); PDF ligature `ﬁ`→`fi` normalized. |
+| `protocol` | `Optional[String]` | `protocol` | `String` | attr `1` | Multiplicity `1` modeled as `Optional[String]` per Rule 0001.4; XSD `PROTOCOL` type `AR:STRING` minOccurs 0; reader casts `Optional[String]` from `getChildElementOptionalLiteral`. |
+| `version` | `Optional[String]` | `version` | `String` | attr `1` | Multiplicity `1` modeled as `Optional[String]` per Rule 0001.4; XSD `VERSION` type `AR:STRING` minOccurs 0. |
+| — *(package-level element)* | — | — | — | class | `SERIALIZATION-TECHNOLOGY` is in the AR-PACKAGE choice (L5441), so `ARPackage.createSerializationTechnology` + parser/writer AR-PACKAGE dispatch were added (like `XcpPdu`); no parent combine member. |
+
+**Note:** Synced 2026-12-19 from R4.2.1 Table 6.143 (p.292 confirmed with `pdf_page.py`), the newest corpus carrying the class table. Class header `Class`; Base most-derived `ARElement` (standing decision #4). Class Note and both member Notes copied verbatim from the R4.2.1 PDF (programmatic diff 5/5 VERBATIM MATCH). Reader/writer entry points call `readARElement`/`writeARElement` exactly once; package-level dispatch both ways; round-trip covered by standalone parser/writer tests plus a document-level save/load with XSD validation ON. Marker withheld pending explicit 9b confirmation.

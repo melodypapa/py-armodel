@@ -1291,6 +1291,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     SequenceCounterMapping,
     SenderRecArrayElementMapping,
     SenderRecArrayTypeMapping,
+    SerializationTechnology,
     SenderRecCompositeTypeMapping,
     SenderRecRecordElementMapping,
     SenderRecRecordTypeMapping,
@@ -14696,6 +14697,12 @@ class ARXMLParser(AbstractARXMLParser):
         mapping.setMethodRef(self.getChildElementOptionalRefType(element, "METHOD-REF"))
         mapping.setReturnSignalTriggeringRef(self.getChildElementOptionalRefType(element, "RETURN-SIGNAL-TRIGGERING-REF"))
 
+    def readSerializationTechnology(self, element: ET.Element, tech: SerializationTechnology):
+        self.logger.debug("Read SerializationTechnology <%s>" % tech.getShortName())
+        self.readARElement(element, tech)
+        tech.setProtocol(cast(Optional[String], self.getChildElementOptionalLiteral(element, "PROTOCOL")))
+        tech.setVersion(cast(Optional[String], self.getChildElementOptionalLiteral(element, "VERSION")))
+
     def readXcpPdu(self, element: ET.Element, pdu: XcpPdu):
         self.logger.debug("Read XcpPdu <%s>" % pdu.getShortName())
         self.readIPdu(element, pdu)
@@ -20966,6 +20973,8 @@ class ARXMLParser(AbstractARXMLParser):
                 self.readComFindServiceGrantDesign(child_element, parent.createComFindServiceGrantDesign(self.getShortName(child_element)))
             elif tag_name == "XCP-PDU":
                 self.readXcpPdu(child_element, parent.createXcpPdu(self.getShortName(child_element)))
+            elif tag_name == "SERIALIZATION-TECHNOLOGY":
+                self.readSerializationTechnology(child_element, parent.createSerializationTechnology(self.getShortName(child_element)))
             elif tag_name == "DCM-I-PDU":
                 i_pdu = parent.createDcmIPdu(self.getShortName(child_element))
                 self.readDcmIPdu(child_element, i_pdu)

@@ -1073,6 +1073,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     SequenceCounterMapping,
     SenderRecArrayElementMapping,
     SenderRecArrayTypeMapping,
+    SerializationTechnology,
     SenderRecCompositeTypeMapping,
     SenderReceiverCompositeElementToSignalMapping,
     SenderReceiverToSignalGroupMapping,
@@ -10951,6 +10952,13 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalRefType(child_element, "CALL-SIGNAL-TRIGGERING-REF", mapping.getCallSignalTriggeringRef())
         self.setChildElementOptionalRefType(child_element, "METHOD-REF", mapping.getMethodRef())
         self.setChildElementOptionalRefType(child_element, "RETURN-SIGNAL-TRIGGERING-REF", mapping.getReturnSignalTriggeringRef())
+
+    def writeSerializationTechnology(self, element: ET.Element, tech: SerializationTechnology):
+        self.logger.debug("Write SerializationTechnology <%s>" % tech.getShortName())
+        child_element = ET.SubElement(element, "SERIALIZATION-TECHNOLOGY")
+        self.writeARElement(child_element, tech)
+        self.setChildElementOptionalString(child_element, "PROTOCOL", tech.getProtocol())
+        self.setChildElementOptionalString(child_element, "VERSION", tech.getVersion())
 
     def writeXcpPdu(self, element: ET.Element, pdu: XcpPdu):
         self.logger.debug("Write XcpPdu <%s>" % pdu.getShortName())
@@ -21400,6 +21408,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeComFindServiceGrantDesign(element, "COM-FIND-SERVICE-GRANT-DESIGN", ar_element)
         elif isinstance(ar_element, XcpPdu):
             self.writeXcpPdu(element, ar_element)
+        elif isinstance(ar_element, SerializationTechnology):
+            self.writeSerializationTechnology(element, ar_element)
         elif isinstance(ar_element, DcmIPdu):
             self.writeDcmIPdu(element, ar_element)
         elif isinstance(ar_element, J1939DcmIPdu):
