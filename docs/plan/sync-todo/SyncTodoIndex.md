@@ -245,12 +245,12 @@ Status: **95/95** completed
 
 ## Group4
 
-Status: **24/29** completed
+Status: **25/29** completed
 
 | Class Name                              | Standard / XSD    | Status          | Commit ID  |
 | --------------------------------------- | ----------------- | --------------- | ---------- |
 | `BswPerInstanceMemoryPolicy`            | R26-11            | [x] Done        | b89ad783a3 |
-| `BswClientPolicy`                       | AUTOSAR_00052.xsd | [ ] Implemented | 3141824107 |
+| `BswClientPolicy`                       | R26-11            | [x] Done        | 3141824107 |
 | `BswInternalTriggeringPointPolicy`      | AUTOSAR_00052.xsd | [ ] Implemented | 2bb8413910 |
 | `BswParameterPolicy`                    | AUTOSAR_00052.xsd | [ ] Implemented | eceaef9296 |
 | `BswReleasedTriggerPolicy`              | AUTOSAR_00052.xsd | [ ] Implemented | 04498e5b27 |

@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 900 | 45.5% |
+| [x] Done | 901 | 45.6% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
-| [ ] Implemented | 91 | 4.6% |
+| [ ] Implemented | 90 | 4.6% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 33 | 1.7% |
 
@@ -163,7 +163,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswBackgroundEvent`                                    | R23-11               | [x] Done    | 584344d2e4                               | Group22          |
 | `BswCallType`                                           | R23-11               | [x] Done    | 260a149c35                               | Group22          |
 | `BswCalledEntity`                                       | R23-11               | [x] Done    | bd96645681                               | Group22          |
-| `BswClientPolicy`                                       | AUTOSAR_00052.xsd    | [ ] Implemented| 3141824107                               | Group4           |
+| `BswClientPolicy`                                       | R26-11               | [x] Done    | 3141824107                               | Group4           |
 | `BswCompositionTiming`                                  | R23-11               | [ ] Deferred| N/A                                      | Group35          |
 | `BswDataReceivedEvent`                                  | R23-11               | [x] Done    | e316f1e6ea                               | Group13          |
 | `BswDataReceptionPolicy`                                | R23-11               | [x] Done    | 893f5df32e                               | Group13          |
