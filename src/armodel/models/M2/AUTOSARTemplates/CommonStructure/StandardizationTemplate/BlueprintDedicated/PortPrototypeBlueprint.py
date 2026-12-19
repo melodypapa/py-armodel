@@ -205,52 +205,52 @@ class PortPrototypeBlueprint(AtpStructureElement):
 
 class PortPrototypeBlueprintMapping(AtpBlueprintMapping):
     """
-    This meta-class represents the ability to map a PortPrototypeBlueprint to a PortProtoype of which one acts as the blueprint for the other.
+    This meta-class represents the ability to map a PortPrototypeBlueprint to a PortProtoype of which one acts as the blueprint for the other. Tags: atp.Status=obsolete
     """
 
     # PortPrototypeBlueprintMapping method parity checklist:
-    # Spec: AUTOSAR_00052.xsd, complexType PORT-PROTOTYPE-BLUEPRINT-MAPPING l.93034, group l.92997 (XSD-only; no own table in repo corpus; atp.Status="removed")
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: AUTOSAR_TPS_StandardizationTemplate.pdf (R4.1.3), Table C.49, p.120
+    # Spec verified: R4.1.3
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getPortPrototypeBlueprintRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setPortPrototypeBlueprintRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDerivedPortPrototypeRef      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDerivedPortPrototypeRef      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
+    # [x] getDerivedPortPrototypeRef      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setDerivedPortPrototypeRef      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
+    # [x] getPortPrototypeBlueprintRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
+    # [x] setPortPrototypeBlueprintRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
 
     def __init__(self):
         super().__init__()
 
-        # The PortPrototypeBlueprint in the context of the mapping.
-        self.portPrototypeBlueprintRef: Optional[RefType] = None
-
-        # The PortPrototype in the context of the mapping.
+        # The PortPrototype in the context of the mapping. Tags: xml.sequenceOffset=30
         self.derivedPortPrototypeRef: Optional[RefType] = None
 
-    def getPortPrototypeBlueprintRef(self) -> Optional[RefType]:
-        """
-        The PortPrototypeBlueprint in the context of the mapping.
-        """
-        return self.portPrototypeBlueprintRef
-
-    def setPortPrototypeBlueprintRef(self, value: Optional[RefType]) -> "PortPrototypeBlueprintMapping":
-        """
-        The PortPrototypeBlueprint in the context of the mapping. A None value is a no-op and is not set.
-        """
-        if value is not None:
-            self.portPrototypeBlueprintRef = value
-        return self
+        # The PortPrototypeBlueprint in the context of the mapping. Stereotypes: atpUriDef Tags: xml.sequenceOffset=20
+        self.portPrototypeBlueprintRef: Optional[RefType] = None
 
     def getDerivedPortPrototypeRef(self) -> Optional[RefType]:
         """
-        The PortPrototype in the context of the mapping.
+        The PortPrototype in the context of the mapping. Tags: xml.sequenceOffset=30
         """
         return self.derivedPortPrototypeRef
 
     def setDerivedPortPrototypeRef(self, value: Optional[RefType]) -> "PortPrototypeBlueprintMapping":
         """
-        The PortPrototype in the context of the mapping. A None value is a no-op and is not set.
+        The PortPrototype in the context of the mapping. Tags: xml.sequenceOffset=30 A None value is a no-op and is not set.
         """
         if value is not None:
             self.derivedPortPrototypeRef = value
+        return self
+
+    def getPortPrototypeBlueprintRef(self) -> Optional[RefType]:
+        """
+        The PortPrototypeBlueprint in the context of the mapping. Stereotypes: atpUriDef Tags: xml.sequenceOffset=20
+        """
+        return self.portPrototypeBlueprintRef
+
+    def setPortPrototypeBlueprintRef(self, value: Optional[RefType]) -> "PortPrototypeBlueprintMapping":
+        """
+        The PortPrototypeBlueprint in the context of the mapping. Stereotypes: atpUriDef Tags: xml.sequenceOffset=20 A None value is a no-op and is not set.
+        """
+        if value is not None:
+            self.portPrototypeBlueprintRef = value
         return self
