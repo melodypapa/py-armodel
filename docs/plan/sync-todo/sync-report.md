@@ -12,13 +12,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 901 | 45.6% |
+| [x] Done | 908 | 46.0% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
 | [ ] Implemented | 90 | 4.6% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 33 | 1.7% |
+| [ ] Pending | 26 | 1.3% |
 
 | Class Name                                              | Standard / XSD       | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -1365,7 +1365,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `MultiplexedPart`                                       | R23-11               | [x] Done    | 9ed9d78782                               | Group15          |
 | `MultiplicityRestrictionWithSeverity`                   | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `NPdu`                                                  | R23-11               | [x] Deferred| 5cff010b1a                               | Group31          |
-| `NameTokenValueVariationPoint`                          | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `NameTokenValueVariationPoint`                          | R19-11               | [x] Done    | d9f28902af                               | Group37          |
 | `NameTokens`                                            | R23-11               | [x] Done    | c8a3ff507d                               | Group3           |
 | `NetworkEndpoint`                                       | R23-11               | [x] Done    | 84587c11f6                               | Group16          |
 | `NetworkEndpointAddress`                                | R23-11               | [x] Done    | c052de0226                               | Group6           |
@@ -1521,9 +1521,9 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ReferrableSubtypesEnum`                                | R23-11               | [x] Done    | N/A                                      | Group21          |
 | `RegularExpression`                                     | R23-11               | [x] Done    | 50da7d5e2a                               | Group21          |
 | `RelativeTolerance`                                     | R23-11               | [ ] Deferred| 358656e2a4                               | Group31          |
-| `RemotingTechnology`                                    | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
-| `RemotingTechnologyEnum`                                | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
-| `ReportBehaviorEnum`                                    | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
+| `RemotingTechnology`                                    | R4.2.1               | [x] Done    | d6479f2387                               | Group37          |
+| `RemotingTechnologyEnum`                                | R4.2.1               | [x] Done    | 791b99810f                               | Group37          |
+| `ReportBehaviorEnum`                                    | R4.3.1               | [x] Done    | b9737a7285                               | Group37          |
 | `RequestResponseDelay`                                  | R23-11               | [x] Done    | 1c556f35b4                               | Group16          |
 | `ResolutionPolicyEnum`                                  | R23-11               | [x] Done    | f0a7460898                               | Group3           |
 | `ResourceConsumption`                                   | R23-11               | [x] Done    | 0404020952                               | Group1           |
@@ -1642,7 +1642,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SensorActuatorSwComponentType`                         | R23-11               | [ ] Deferred| 5395714191                               | Group29          |
 | `SeparateSignalPath`                                    | R23-11               | [ ] Deferred| N/A                                      | Group31          |
 | `SequenceCounterMapping`                                | R4.1.3               | [x] Done    | 4e623c2775                               | Group37          |
-| `SerializationTechnology`                               | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
+| `SerializationTechnology`                               | R4.2.1               | [x] Done    | dd00f3dc28                               | Group37          |
 | `ServerArgumentImplPolicyEnum`                          | R23-11               | [ ] Deferred| f045532a3c                               | Group27          |
 | `ServerCallPoint`                                       | R23-11               | [x] Done    | 774620a3b1                               | Group2           |
 | `ServerComSpec`                                         | R23-11               | [ ] Deferred| c0dcb9aff0                               | Group27          |
@@ -1664,9 +1664,9 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ShowResourceShortNameEnum`                             | R23-11               | [x] Done    | e2e2c300e5                               | Group3           |
 | `ShowResourceTypeEnum`                                  | R23-11               | [x] Done    | 447709b7f1                               | Group3           |
 | `ShowSeeEnum`                                           | R23-11               | [x] Done    | 5d48c2a6f3                               | Group3           |
-| `SignalBasedMethodToISignalTriggeringMapping`           | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `SignalBasedMethodToISignalTriggeringMapping`           | R22-11               | [x] Done    | d53292f510                               | Group37          |
 | `SignalFanEnum`                                         | R23-11               | [ ] Deferred| 332ce34385                               | Group27          |
-| `SignalIPduCounter`                                     | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
+| `SignalIPduCounter`                                     | R4.3.1               | [x] Done    | 395f8f8ffb                               | Group37          |
 | `SignalIPduReplication`                                 | R4.3.1               | [x] Done    | 0d90b5a95c                               | Group37          |
 | `SignalServiceTranslationControlEnum`                   | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `SignalServiceTranslationElementProps`                  | R23-11               | [x] Done    | 8b6384cb3f                               | Group14          |

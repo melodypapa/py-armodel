@@ -95,3 +95,19 @@ class TestISignalIPdu:
         )
         assert inspect.cleandoc(ISignalIPdu.getPduReplication.__doc__) == note
         assert inspect.cleandoc(ISignalIPdu.setPduReplication.__doc__).split("\n")[0] == note
+
+    def test_set_get_pdu_counter(self):
+        """Rule 0019 legacy combine member (R4.3.1 Table 6.21; R23-11 XSD PDU-COUNTERS, atp.Status="removed")."""
+        from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import SignalIPduCounter
+
+        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        counter = SignalIPduCounter()
+        assert ipdu.setPduCounter(counter) is ipdu
+        assert ipdu.getPduCounter() is counter
+        ipdu.setPduCounter(None)
+        assert ipdu.getPduCounter() is counter
+
+    def test_pdu_counter_docstrings_verbatim(self):
+        note = "An included Pdu counter is used to ensure that a sequence of Pdus is maintained. " "Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime"
+        assert inspect.cleandoc(ISignalIPdu.getPduCounter.__doc__) == note
+        assert inspect.cleandoc(ISignalIPdu.setPduCounter.__doc__).split("\n")[0] == note

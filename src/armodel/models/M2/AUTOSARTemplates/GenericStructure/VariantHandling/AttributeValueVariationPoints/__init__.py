@@ -353,3 +353,18 @@ class TimeValueValueVariationPoint(AttributeValueVariationPoint):
 
     def __init__(self):
         super().__init__()
+
+
+class NameTokenValueVariationPoint(AttributeValueVariationPoint):
+    """
+    This class represents the ability to express a formula for a name token.
+    """
+
+    # NameTokenValueVariationPoint method parity checklist:
+    # Spec: AUTOSAR_TPS_GenericStructureTemplate.pdf (R19-11), Table 7.22, p.232; R23-11 XSD AUTOSAR_00052.xsd L84049 (external R19-11 PDF-only corpus — no repo markdown; caption verified by pdf_page.py --root)
+    # Spec verified: R19-11
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__   [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R19-11
+
+    def __init__(self):
+        super().__init__()

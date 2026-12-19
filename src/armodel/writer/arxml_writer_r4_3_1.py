@@ -127,6 +127,7 @@ from armodel.writer.arxml_writer import (
     SecureOnBoardCommunicationNeeds,
     SenderReceiverInterface,
     ServiceDependency,
+    SignalBasedMethodToISignalTriggeringMapping,
     SoAdConfig,
     SocketAddress,
     SomeipSdClientEventGroupTimingConfig,
@@ -848,6 +849,9 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
         self.logger.debug("Write DiagnosticIumprGroup %s" % group.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-IUMPR-GROUP")
         self.writeIdentifiable(child_element, group)
+        group_identifier = group.getGroupIdentifier()
+        if group_identifier is not None:
+            self.writeNameTokenValueVariationPoint(child_element, group_identifier, "GROUP-IDENTIFIER")
         identifier = group.getIumprGroupIdentifier()
         if identifier is not None:
             self.logger.warning("%s is marked removed in %s; not written", "IUMPR-GROUP-IDENTIFIERS", "R4.3.1")
@@ -1776,6 +1780,15 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
         if dependency.getDiagnosticRelevance() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "DIAGNOSTIC-RELEVANCE", "R4.3.1")
         self.writeSymbolicNameProps(element, dependency)
+
+    def writeSignalBasedMethodToISignalTriggeringMapping(self, element: ET.Element, mapping: SignalBasedMethodToISignalTriggeringMapping):
+        self.logger.debug("Write SignalBasedMethodToISignalTriggeringMapping <%s>" % mapping.getShortName())
+        child_element = ET.SubElement(element, "SIGNAL-BASED-METHOD-TO-I-SIGNAL-TRIGGERING-MAPPING")
+        self.writeIdentifiable(child_element, mapping)
+        self.setChildElementOptionalRefType(child_element, "CALL-SIGNAL-TRIGGERING-REF", mapping.getCallSignalTriggeringRef())
+        if mapping.getMethodRef() is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "METHOD-REF", "R4.3.1")
+        self.setChildElementOptionalRefType(child_element, "RETURN-SIGNAL-TRIGGERING-REF", mapping.getReturnSignalTriggeringRef())
 
     def writeSoAdConfig(self, element: ET.Element, key: str, config: Optional[SoAdConfig]):
         if config is not None:
