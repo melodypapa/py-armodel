@@ -15,10 +15,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | [x] Done | 892 | 45.1% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 929 | 47.0% |
-| [ ] Implemented | 103 | 5.2% |
+| [ ] Deferred | 936 | 47.4% |
+| [ ] Implemented | 97 | 4.9% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 36 | 1.8% |
+| [ ] Pending | 35 | 1.8% |
 
 | Class Name                                              | Standard / XSD       | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -434,7 +434,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DataFilterTypeEnum`                                    | R23-11               | [x] Done    | b59bd6ebbe                               | Group9           |
 | `DataFormatElementReference`                            | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `DataFormatElementScope`                                | R23-11               | [ ] Deferred| N/A                                      | Group36          |
-| `DataFormatTailoring`                                   | —                    | [ ] Implemented| b4ee0768b9                               | Group36          |
+| `DataFormatTailoring`                                   | R23-11               | [ ] Deferred| b4ee0768b9                               | Group36          |
 | `DataIdModeEnum`                                        | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `DataInterface`                                         | R23-11               | [x] Done    | d838fd43f4                               | Group1           |
 | `DataLimitKindEnum`                                     | R23-11               | [ ] Deferred| 87507e7bed                               | Group27          |
@@ -1127,18 +1127,18 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `IdentCaption`                                          | R23-11               | [x] Done    | 2dd2f91845                               | Group1           |
 | `Identifiable`                                          | R23-11               | [x] Done    | c17bfbf60f                               | Group1           |
 | `Identifier`                                            | R23-11               | [x] Done    | 6336d00e15                               | Group21          |
-| `IdsCommonElement`                                      | —                    | [ ] Implemented| ecb37c71eb                               | Group36          |
+| `IdsCommonElement`                                      | R23-11               | [ ] Deferred| ecb37c71eb                               | Group36          |
 | `IdsDesign`                                             | R23-11               | [ ] Deferred| N/A                                      | Group36          |
-| `IdsMapping`                                            | —                    | [ ] Implemented| ecb37c71eb                               | Group36          |
+| `IdsMapping`                                            | R23-11               | [ ] Deferred| ecb37c71eb                               | Group36          |
 | `IdsMgrCustomTimestampNeeds`                            | R23-11               | [x] Done    | b65fe94222                               | Group5           |
 | `IdsMgrNeeds`                                           | R23-11               | [ ] Deferred| 4c1801ebf6                               | Group29          |
 | `IdsPlatformInstantiation`                              | R23-11               | [x] Done    | 5d4cc1c454                               | Group7           |
 | `IdsmInstance`                                          | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `IdsmModuleInstantiation`                               | R23-11               | [x] Done    | 5d4cc1c454                               | Group7           |
-| `IdsmProperties`                                        | —                    | [ ] Implemented| 023395a0a6                               | Group36          |
+| `IdsmProperties`                                        | R23-11               | [ ] Deferred| 023395a0a6                               | Group36          |
 | `IdsmRateLimitation`                                    | R23-11               | [ ] Deferred| N/A                                      | Group36          |
-| `IdsmSignatureSupportAp`                                | —                    | [ ] Implemented| 023395a0a6                               | Group36          |
-| `IdsmSignatureSupportCp`                                | —                    | [ ] Implemented| 023395a0a6                               | Group36          |
+| `IdsmSignatureSupportAp`                                | R23-11               | [ ] Deferred| 023395a0a6                               | Group36          |
+| `IdsmSignatureSupportCp`                                | R23-11               | [ ] Deferred| 023395a0a6                               | Group36          |
 | `IdsmTrafficLimitation`                                 | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `Ieee1722Tp`                                            | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `Ieee1722TpEthernetFrame`                               | R23-11               | [ ] Deferred| N/A                                      | Group33          |
@@ -1611,7 +1611,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SecuredIPdu`                                           | R23-11               | [x] Done    | 2c2e102933                               | Group15          |
 | `SecuredPduHeaderEnum`                                  | R23-11               | [x] Done    | 2c2e102933                               | Group15          |
 | `SecurityEventAggregationFilter`                        | R23-11               | [ ] Deferred| N/A                                      | Group36          |
-| `SecurityEventContextData`                              | —                    | [ ] Implemented| 023395a0a6                               | Group36          |
+| `SecurityEventContextData`                              | R23-11               | [ ] Deferred| 023395a0a6                               | Group36          |
 | `SecurityEventContextDataSourceEnum`                    | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `SecurityEventContextMapping`                           | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `SecurityEventContextMappingApplication`                | R23-11               | [ ] Deferred| N/A                                      | Group36          |
@@ -1681,7 +1681,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SlParagraph`                                           | R23-11               | [x] Done    | b7748b3e50                               | Group3           |
 | `SoAdConfig`                                            | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `SoAdConnectorType`                                     | R23-11               | [ ] Pending | N/A                                      | Group37          |
-| `SoAdProtocolType`                                      | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `SoAdProtocolType`                                      | R23-11               | [ ] Implemented| N/A                                      | Group37          |
 | `SoAdRoutingGroup`                                      | R23-11               | [x] Done    | 24f9dd86bd                               | Group20          |
 | `SoConIPduIdentifier`                                   | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `SocketAddress`                                         | R23-11               | [ ] Deferred| N/A                                      | Group32          |

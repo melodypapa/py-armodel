@@ -2167,14 +2167,14 @@ Status: **0/81** completed
 | `ReferenceTailoring`                              | R23-11         | [ ] Pending*    | N/A        |
 | `ConstraintTailoring`                             | R23-11         | [ ] Pending*    | N/A        |
 | `SdgTailoring`                                    | R23-11         | [ ] Pending*    | N/A        |
-| `IdsCommonElement`                                | —              | [ ] Implemented | ecb37c71eb |
-| `IdsMapping`                                      | —              | [ ] Implemented | ecb37c71eb |
-| `IdsmProperties`                                  | —              | [ ] Implemented | 023395a0a6 |
-| `IdsmSignatureSupportAp`                          | —              | [ ] Implemented | 023395a0a6 |
-| `IdsmSignatureSupportCp`                          | —              | [ ] Implemented | 023395a0a6 |
-| `SecurityEventContextData`                        | —              | [ ] Implemented | 023395a0a6 |
+| `IdsCommonElement`                                | R23-11         | [ ] Pending*    | ecb37c71eb |
+| `IdsMapping`                                      | R23-11         | [ ] Pending*    | ecb37c71eb |
+| `IdsmProperties`                                  | R23-11         | [ ] Pending*    | 023395a0a6 |
+| `IdsmSignatureSupportAp`                          | R23-11         | [ ] Pending*    | 023395a0a6 |
+| `IdsmSignatureSupportCp`                          | R23-11         | [ ] Pending*    | 023395a0a6 |
+| `SecurityEventContextData`                        | R23-11         | [ ] Pending*    | 023395a0a6 |
 | `FunctionGroupStateInFunctionGroupSetInstanceRef` | R23-11         | [ ] Implemented | 48a3dcb2fa |
-| `DataFormatTailoring`                             | —              | [ ] Implemented | b4ee0768b9 |
+| `DataFormatTailoring`                             | R23-11         | [ ] Pending*    | b4ee0768b9 |
 
 ## Group37
 
@@ -2234,7 +2234,7 @@ Status: **20/59** completed
 | `SignalIPduCounter`                                    | R4.3.1            | [ ] Pending     | N/A        |
 | `SignalIPduReplication`                                | R4.3.1            | [ ] Pending     | N/A        |
 | `SoAdConnectorType`                                    | R23-11            | [ ] Pending     | N/A        |
-| `SoAdProtocolType`                                     | R23-11            | [ ] Pending     | N/A        |
+| `SoAdProtocolType`                                     | R23-11            | [ ] Implemented | N/A        |
 | `SoftwareClusterDoipDiagnosticAddress`                 | AUTOSAR_00052.xsd | [ ] Implemented | f433dec79d |
 | `SOMEIPTransformerSessionHandlingEnum`                 | R22-11            | [x] Done        | 13c93371be |
 | `SwcServiceDependencyInCompositionInstanceRef`         | R4.2.1            | [x] Done        | 51be1ba297 |

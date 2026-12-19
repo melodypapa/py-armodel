@@ -894,11 +894,74 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
 
 ## Pull-ins synced with this batch (not queue rows)
 
-- [ ] `IdsCommonElement` — pull-in (not an all_classes.md row; steps 1-8 complete, 9a green, commit ecb37c71e; 9b deferred to batch confirmation)
-- [ ] `IdsMapping` — pull-in (not an all_classes.md row; steps 1-8 complete, 9a green, commit ecb37c71e; 9b deferred to batch confirmation)
-- [ ] `IdsmProperties` — pull-in (not an all_classes.md row; steps 1-8 complete, 9a green, commit 023395a0a; 9b deferred to batch confirmation)
-- [ ] `IdsmSignatureSupportAp` — pull-in (not an all_classes.md row; steps 1-8 complete, 9a green, commit 023395a0a; 9b deferred to batch confirmation)
-- [ ] `IdsmSignatureSupportCp` — pull-in (not an all_classes.md row; steps 1-8 complete, 9a green, commit 023395a0a; 9b deferred to batch confirmation)
-- [ ] `SecurityEventContextData` — pull-in (not an all_classes.md row; steps 1-8 complete, 9a green, commit 023395a0a; 9b deferred to batch confirmation)
+- [ ] `IdsCommonElement` — R23-11 pull-in (not an all_classes.md row; steps 1-8 complete, 9a green, commit ecb37c71e; 9b deferred to batch confirmation)
+  - [x] Step 1 — Sync members & description from spec
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a green (commit ecb37c71e); 9b deferred to batch confirmation
+- [ ] `IdsMapping` — R23-11 pull-in (not an all_classes.md row; steps 1-8 complete, 9a green, commit ecb37c71e; 9b deferred to batch confirmation)
+  - [x] Step 1 — Sync members & description from spec
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a green (commit ecb37c71e); 9b deferred to batch confirmation
+- [ ] `IdsmProperties` — R23-11 pull-in (not an all_classes.md row; steps 1-8 complete, 9a green, commit 023395a0a; 9b deferred to batch confirmation)
+  - [x] Step 1 — Sync members & description from spec
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a green (commit 023395a0a); 9b deferred to batch confirmation
+- [ ] `IdsmSignatureSupportAp` — R23-11 pull-in (not an all_classes.md row; steps 1-8 complete, 9a green, commit 023395a0a; 9b deferred to batch confirmation)
+  - [x] Step 1 — Sync members & description from spec
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a green (commit 023395a0a); 9b deferred to batch confirmation
+- [ ] `IdsmSignatureSupportCp` — R23-11 pull-in (not an all_classes.md row; steps 1-8 complete, 9a green, commit 023395a0a; 9b deferred to batch confirmation)
+  - [x] Step 1 — Sync members & description from spec
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a green (commit 023395a0a); 9b deferred to batch confirmation
+- [ ] `SecurityEventContextData` — R23-11 pull-in (not an all_classes.md row; steps 1-8 complete, 9a green, commit 023395a0a; 9b deferred to batch confirmation)
+  - [x] Step 1 — Sync members & description from spec
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a green (commit 023395a0a); 9b deferred to batch confirmation
 - [ ] `FunctionGroupStateInFunctionGroupSetInstanceRef` — pull-in (not an all_classes.md row; steps 1-8 complete, 9a green, commit 48a3dcb2f; 9b deferred to batch confirmation)
-- [ ] `DataFormatTailoring` — pull-in (not an all_classes.md row; steps 1-8 complete, 9a green, commit b4ee0768b; 9b deferred to batch confirmation)
+- [ ] `DataFormatTailoring` — R23-11 pull-in (not an all_classes.md row; steps 1-8 complete, 9a green, commit b4ee0768b; 9b deferred to batch confirmation)
+  - [x] Step 1 — Sync members & description from spec
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a green (commit b4ee0768b); 9b deferred to batch confirmation

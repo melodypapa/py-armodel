@@ -340,8 +340,7 @@ def test_standard_for_legacy_xsd_only_uses_last_live_release():
 def test_standard_for_xsd_stamp_shows_xsd_filename():
     """XSD-only classes show their XSD filename, never a release label derived from it."""
     header = (
-        "- [x] `SoftwareClusterDoipDiagnosticAddress` — ARObject — legacy: R23-11 XSD "
-        '`SOFTWARE-CLUSTER-DOIP-DIAGNOSTIC-ADDRESS` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)'
+        "- [x] `SoftwareClusterDoipDiagnosticAddress` — ARObject — legacy: R23-11 XSD " '`SOFTWARE-CLUSTER-DOIP-DIAGNOSTIC-ADDRESS` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)'
     )
     index = ({"SoftwareClusterDoipDiagnosticAddress": "AUTOSAR_00052.xsd"}, {}, set())
     assert MODULE.standard_for("SoftwareClusterDoipDiagnosticAddress", "SoftwareClusterDoipDiagnosticAddress", header, "", index) == "AUTOSAR_00052.xsd"
@@ -396,7 +395,7 @@ def test_resolve_row_includes_standard():
         index,
     )
 
-    assert row["standard"] == "R23-11"
+    assert row["standard"] == "AUTOSAR_00052.xsd"
     assert row["status"] == "Implemented"
 
 
