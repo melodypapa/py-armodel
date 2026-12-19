@@ -443,16 +443,16 @@ class StructuredReq(Traceable, Identifiable, VariationPointCapable):
 
 class TraceableTable(Traceable, Identifiable, Paginateable):
     """
-    This meta-class represents the ability to denote a traceable table item such as requirements etc..
+    This meta-class represents a table which can be referenced in order to establish requirements tracing. It supports specific kinds of tracing such as requirements / constraints. The following approach applies: • shortName : represents the tag for tracing • longName : represents the headline • category : represents the kind of the tagged table
     """
 
     # TraceableTable method parity checklist:
-    # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate (GST), class TraceableTable, AUTOSAR_00052.xsd line 125345 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.31, p.334
+    # Spec verified: R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getTable     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setTable     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getTable     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setTable     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
     # NOTE: getTraceRefs/addTraceRef are inherited from Traceable (XSD TRACEABLE group),
     # so they have no rows here; their reader/writer coverage lives in
     # readTraceableTable/setTraceableTable.
@@ -462,24 +462,18 @@ class TraceableTable(Traceable, Identifiable, Paginateable):
         # chain: they sit after Referrable in this class's MRO.
         super().__init__(parent, short_name)
 
-        # This represents a table with a traceable table. This aggregation contains a variation point although it is not variant. Therefore, this variation point shall not exist in models. See constr_2638.
+        # This represents a table with a traceable table. Tags: atp.Splitkey=table
         self.table: Optional[Table] = None
 
     def getTable(self) -> Optional[Table]:
         """
-        This represents a table with a traceable table. This aggregation contains a variation point although it is not variant. Therefore, this variation point shall not exist in models. See constr_2638.
-
-        Returns:
-            The table with a traceable table
+        This represents a table with a traceable table. Tags: atp.Splitkey=table
         """
         return self.table
 
     def setTable(self, value: Optional[Table]) -> TraceableTable:
         """
-        This represents a table with a traceable table. This aggregation contains a variation point although it is not variant. Therefore, this variation point shall not exist in models. See constr_2638. A None value is a no-op and does not overwrite an existing table.
-
-        Returns:
-            self for method chaining
+        This represents a table with a traceable table. Tags: atp.Splitkey=table A None value is a no-op and does not overwrite an existing table.
         """
         if value is not None:
             self.table = value

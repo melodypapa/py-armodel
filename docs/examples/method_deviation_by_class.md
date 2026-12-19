@@ -1104,6 +1104,18 @@ the spec literals `full`/`none`/`silent` and member names to `FULL`/`NONE`/
 | — *(missing)* | `—` | `table` | `Table` | — | missing |
 | — *(missing)* | `—` | `traceableTable` | `TraceableTable` | — | missing |
 
+## `TraceableTable`
+- **PDF:** `AUTOSAR_FO_TPS_GenericStructureTemplate.pdf` (R26-11)  | **page:** 334 (Table 9.31)
+- **Package:** `M2::MSR::Documentation::BlockElements::RequirementsTracing` (XSD comment L125344; the R26-11 table has no Package row)
+- **Source:** `src/armodel/models/M2/MSR/Documentation/BlockElements/RequirementsTracing.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `TraceableTable` (class) | `Traceable, Identifiable, Paginateable` | `TraceableTable` | `Class` (Base `ARObject, DocumentViewSelectable, Identifiable, MultilanguageReferrable, Paginateable, Referrable, Traceable`) | class | provenance change only: XSD-only → R26-11 Table 9.31, p.334. No spec deviation — most-derived direct base `Traceable` (schema parent group), with `Identifiable` and `Paginateable` as the parallel branches named in the PDF Base row. |
+| `table` | `Optional[Table]` | `table` | `Table` | attribute (`0..1`, `aggr`) | PDF `0..1` + XSD `minOccurs=0` ⇒ `Optional[Table]` (Rule 0001.4); non-Referrable child ⇒ `get/setTable`, no `create*` (Rule 0001.6). Note re-copied verbatim from Table 9.31 incl. `Tags: atp.Splitkey=table` (Rule 0012.2.5.3). |
+
+**Note:** Re-synced 2026-12-19 from **R26-11 `AUTOSAR_FO_TPS_GenericStructureTemplate.pdf` Table 9.31, p.334** — the newest corpus carrying the Class table (the identical appendix reproduction `AUTOSAR_FO_TPS_StandardizationTemplate.pdf` Table B.93, p.153 is not the defining table). The original 2026-09-16 sync concluded "XSD-only, no PDF table" because the R26-11 corpus was added later (commit `a26783a17`). The PDF text differs from the XSD `documentation` used originally in two places, so both were replaced verbatim: (1) the class Note is now the full Table 9.31 Note ("This meta-class represents a table which can be referenced in order to establish requirements tracing. It supports specific kinds of tracing such as requirements / constraints. The following approach applies: • shortName …", etc.) instead of the XSD's "This meta-class represents the ability to denote a traceable table item such as requirements etc.."; (2) the `table` member Note is "This represents a table with a traceable table. Tags: atp.Splitkey=table" instead of the XSD's longer "…This aggregation contains a variation point although it is not variant. See constr_2638." (per Rule 0015 the newer PDF table wins; the variation-point caveat is an XSD-appinfo artifact for an aggregation the model intentionally has no VP for). No model-shape, reader/writer, or multiplicity change: `table: Optional[Table]` + `get/setTable` and the XSD-order `TABLE` serialization were already correct. `# Spec verified: R26-11` replaces `# XSD verified: AUTOSAR_00052.xsd`.
+
 ## `MsrQueryChapter`
 - **PDF:** `AUTOSAR_FO_TPS_GenericStructureTemplate.pdf`  | **page:** 343
 - **Package:** `M2::MSR::Documentation::Chapters`

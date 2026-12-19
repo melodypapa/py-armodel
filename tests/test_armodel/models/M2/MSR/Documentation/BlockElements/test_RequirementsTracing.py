@@ -1,6 +1,7 @@
 """This module contains tests for the RequirementsTracing module."""
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.DocumentationOnM1 import StandardNameEnum
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, RefType, String
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
@@ -240,15 +241,28 @@ class TestStructuredReq:
 
 
 class TestTraceableTable:
-    """Test class for TraceableTable class (XSD-only, AUTOSAR_00052.xsd line 125345)."""
+    """Test class for TraceableTable (R26-11 AUTOSAR_FO_TPS_GenericStructureTemplate Table 9.31, p.334)."""
 
-    def test_traceable_table_matches_xsd_note(self):
-        assert TraceableTable.__doc__.strip() == ("This meta-class represents the ability to denote a traceable table item such as requirements etc..")
+    def test_traceable_table_matches_spec_note(self):
+        assert TraceableTable.__doc__.strip() == (
+            "This meta-class represents a table which can be referenced in order to establish requirements tracing. "
+            "It supports specific kinds of tracing such as requirements / constraints. The following approach applies: "
+            "• shortName : represents the tag for tracing • longName : represents the headline • category : represents the kind of the tagged table"
+        )
+        assert TraceableTable.__init__.__doc__ is None
+
+    def test_traceable_table_member_docstrings_verbatim(self):
+        """Table 9.31 Note + Tags tail, verbatim at every level (Rule 0012.2.5.3)."""
+        note = "This represents a table with a traceable table. Tags: atp.Splitkey=table"
+        assert " ".join(TraceableTable.getTable.__doc__.split()) == note
+        assert " ".join(TraceableTable.setTable.__doc__.split()) == note + " A None value is a no-op and does not overwrite an existing table."
 
     def test_traceable_table_base_chain(self):
-        """TraceableTable derives from Traceable (Identifiable chain) and Paginateable (mixin)."""
+        """Table 9.31 Base closure: Traceable (schema parent) + Identifiable + Paginateable."""
         assert issubclass(TraceableTable, Traceable)
+        assert issubclass(TraceableTable, Identifiable)
         assert issubclass(TraceableTable, Paginateable)
+        assert TraceableTable.__bases__[0] is Traceable
 
     def test_traceable_table_initialization(self):
         """Test that a TraceableTable object can be initialized with default values."""
