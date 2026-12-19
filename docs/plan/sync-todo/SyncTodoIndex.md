@@ -2178,7 +2178,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **29/59** completed
+Status: **30/59** completed
 
 | Class Name                                             | Standard / XSD    | Status          | Commit ID  |
 | ------------------------------------------------------ | ----------------- | --------------- | ---------- |
@@ -2225,7 +2225,7 @@ Status: **29/59** completed
 | `LogicAddress`                                         | R4.1.3            | [ ] Pending     | N/A        |
 | `ModeDeclarationGroupPrototypeInExecutableInstanceRef` | R22-11            | [ ] Pending     | N/A        |
 | `NameTokenValueVariationPoint`                         | R23-11            | [ ] Pending     | N/A        |
-| `RemotingTechnology`                                   | R4.1.3            | [ ] Pending     | N/A        |
+| `RemotingTechnology`                                   | R4.2.1            | [x] Done        | d6479f2387 |
 | `RemotingTechnologyEnum`                               | R4.2.1            | [x] Done        | 791b99810f |
 | `ReportBehaviorEnum`                                   | R4.3.1            | [x] Done        | b9737a7285 |
 | `SequenceCounterMapping`                               | R4.1.3            | [x] Done        | 4e623c2775 |
