@@ -6,6 +6,7 @@ from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.Grant
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SoftwareDistribution import SoftwareClusterDoipDiagnosticAddress
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SignalBasedCommunication import SignalBasedMethodToISignalTriggeringMapping
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.CryptoDeployment import (
     CryptoKeySlot,
     CryptoKeySlotAllowedModification,
@@ -10942,6 +10943,14 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "SOFTWARE-CLUSTER-DOIP-DIAGNOSTIC-ADDRESS")
         self.writeARObject(child_element, address)
         self.setChildElementOptionalPositiveInteger(child_element, "DIAGNOSTIC-ADDRESS", address.getDiagnosticAddress())
+
+    def writeSignalBasedMethodToISignalTriggeringMapping(self, element: ET.Element, mapping: SignalBasedMethodToISignalTriggeringMapping):
+        self.logger.debug("Write SignalBasedMethodToISignalTriggeringMapping <%s>" % mapping.getShortName())
+        child_element = ET.SubElement(element, "SIGNAL-BASED-METHOD-TO-I-SIGNAL-TRIGGERING-MAPPING")
+        self.writeIdentifiable(child_element, mapping)
+        self.setChildElementOptionalRefType(child_element, "CALL-SIGNAL-TRIGGERING-REF", mapping.getCallSignalTriggeringRef())
+        self.setChildElementOptionalRefType(child_element, "METHOD-REF", mapping.getMethodRef())
+        self.setChildElementOptionalRefType(child_element, "RETURN-SIGNAL-TRIGGERING-REF", mapping.getReturnSignalTriggeringRef())
 
     def writeXcpPdu(self, element: ET.Element, pdu: XcpPdu):
         self.logger.debug("Write XcpPdu <%s>" % pdu.getShortName())

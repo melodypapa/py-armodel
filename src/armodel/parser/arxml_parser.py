@@ -8,6 +8,7 @@ from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.Grant
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SoftwareDistribution import SoftwareClusterDoipDiagnosticAddress
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SignalBasedCommunication import SignalBasedMethodToISignalTriggeringMapping
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.CryptoDeployment import (
     CryptoKeySlot,
     CryptoKeySlotAllowedModification,
@@ -14687,6 +14688,13 @@ class ARXMLParser(AbstractARXMLParser):
     def readSoftwareClusterDoipDiagnosticAddress(self, element: ET.Element, address: SoftwareClusterDoipDiagnosticAddress):
         self.readARObject(element, address)
         address.setDiagnosticAddress(self.getChildElementOptionalPositiveInteger(element, "DIAGNOSTIC-ADDRESS"))
+
+    def readSignalBasedMethodToISignalTriggeringMapping(self, element: ET.Element, mapping: SignalBasedMethodToISignalTriggeringMapping):
+        self.logger.debug("Read SignalBasedMethodToISignalTriggeringMapping <%s>" % mapping.getShortName())
+        self.readIdentifiable(element, mapping)
+        mapping.setCallSignalTriggeringRef(self.getChildElementOptionalRefType(element, "CALL-SIGNAL-TRIGGERING-REF"))
+        mapping.setMethodRef(self.getChildElementOptionalRefType(element, "METHOD-REF"))
+        mapping.setReturnSignalTriggeringRef(self.getChildElementOptionalRefType(element, "RETURN-SIGNAL-TRIGGERING-REF"))
 
     def readXcpPdu(self, element: ET.Element, pdu: XcpPdu):
         self.logger.debug("Read XcpPdu <%s>" % pdu.getShortName())

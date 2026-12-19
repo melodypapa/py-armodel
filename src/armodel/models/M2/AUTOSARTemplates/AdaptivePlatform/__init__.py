@@ -3,6 +3,9 @@ from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeploymen
     FirewallRuleProps,
     StateDependentFirewall,
 )
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SignalBasedCommunication import (  # noqa: F401
+    SignalBasedMethodToISignalTriggeringMapping,
+)
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (  # noqa: F401
     IdsmTrafficLimitation,
     SecurityEventAggregationFilter,
@@ -41,4 +44,5 @@ __all__ = [
     "FirewallRule",
     "FirewallRuleProps",
     "StateDependentFirewall",
+    "SignalBasedMethodToISignalTriggeringMapping",
 ]
