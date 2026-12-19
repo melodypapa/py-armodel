@@ -12,13 +12,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 894 | 45.2% |
+| [x] Done | 895 | 45.3% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
 | [ ] Implemented | 96 | 4.9% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 34 | 1.7% |
+| [ ] Pending | 33 | 1.7% |
 
 | Class Name                                              | Standard / XSD       | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -1667,7 +1667,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SignalBasedMethodToISignalTriggeringMapping`           | R23-11               | [ ] Pending | N/A                                      | Group37          |
 | `SignalFanEnum`                                         | R23-11               | [ ] Deferred| 332ce34385                               | Group27          |
 | `SignalIPduCounter`                                     | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
-| `SignalIPduReplication`                                 | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
+| `SignalIPduReplication`                                 | R4.3.1               | [x] Done    | 0d90b5a95c                               | Group37          |
 | `SignalServiceTranslationControlEnum`                   | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `SignalServiceTranslationElementProps`                  | R23-11               | [x] Done    | 8b6384cb3f                               | Group14          |
 | `SignalServiceTranslationEventProps`                    | R23-11               | [ ] Deferred| N/A                                      | Group34          |
