@@ -2178,7 +2178,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **21/59** completed
+Status: **22/59** completed
 
 | Class Name                                             | Standard / XSD    | Status          | Commit ID  |
 | ------------------------------------------------------ | ----------------- | --------------- | ---------- |
@@ -2233,7 +2233,7 @@ Status: **21/59** completed
 | `SignalBasedMethodToISignalTriggeringMapping`          | R23-11            | [ ] Pending     | N/A        |
 | `SignalIPduCounter`                                    | R4.3.1            | [ ] Pending     | N/A        |
 | `SignalIPduReplication`                                | R4.3.1            | [ ] Pending     | N/A        |
-| `SoAdConnectorType`                                    | R23-11            | [ ] Pending     | N/A        |
+| `SoAdConnectorType`                                    | R4.0.3            | [x] Done        | 7a6988e197 |
 | `SoAdProtocolType`                                     | R4.0.3            | [x] Done        | c0af49ef6c |
 | `SoftwareClusterDoipDiagnosticAddress`                 | AUTOSAR_00052.xsd | [ ] Implemented | f433dec79d |
 | `SOMEIPTransformerSessionHandlingEnum`                 | R22-11            | [x] Done        | 13c93371be |

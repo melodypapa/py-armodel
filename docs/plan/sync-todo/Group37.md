@@ -673,17 +673,18 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `SoAdConnectorType` — ARObject — legacy: R23-11 XSD `SO-AD-CONNECTOR-TYPE` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
-  - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)
-  - [ ] Step 1 — Sync members & description from the last live release corpus (no R23-11/R4.3.1 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+- [x] `SoAdConnectorType` — AREnum (legacy; R4.0.3 Table 5.88) — R23-11 XSD `SO-AD-CONNECTOR-TYPE` still declares it with `atp.Status="removed"` — stamped R4.0.3 2026-12-19 (user 9b confirmation; stamp commit: 7a6988e19)
+  - module: M2/AUTOSARTemplates/SystemTemplate/Fibex/Fibex4Ethernet/EthernetCommunication.py (spec Package row in R4.0.3 PDF: `M2::AUTOSARTemplates::SystemTemplate::Fibex::Fibex4Ethernet::EthernetCommunication`; same module as the sibling `SoAdProtocolType` — Rule 0007)
+  - [x] Step 1 — Sync members & description from spec + R23-11 XSD documentation
+  - Step 1 note: **Enumeration** table in the older external corpus — `../autosar_standard/Classic_Platform/Releases/R4.0{,.3}/01_Standard/AUTOSAR_TPS_SystemTemplate.pdf`, **Table 5.88, p.199** (R4.0.3 is the newest corpus carrying it); no table in any `autosar/*/markdown` corpus, and `pdf_page.py` (repo PDFs only) has no hit. Header `Enumeration` ⇒ `AREnum` (backlog `ARObject` hint overridden, Rule 0015). Package row (line-wrapped `Ethernet` + `Communication`) resolves to `EthernetCommunication.py`, overriding the R26-11 XSD `mmt.packagePath=...::ObsoleteModel` (Rule 0007 precedence). Class Note (verbatim PDF): "Availability of protocol plug-ins. Entries in the Socket and PDU Routing Tables." — the XSD `documentation` ("Transport Protocols above IP.") is a copy-paste from `SoAdProtocolType`; PDF wins (Rule 0015), record as deviation. Literals in PDF/XSD facet order with wire tokens: `DoIp`→`DO_IP`=`DO-IP` idx 0 "Diagnosis over IP"; `PduR`→`PDU_R`=`PDU-R` idx 1 "Pdu Router"; `UdpNm`→`UDP_NM`=`UDP-NM` idx 2 "Udp Nm"; `Xcp`→`XCP`=`XCP` idx 3 "Universal Measurement and Calibration Protocol". Provenance: class active R4.0.3-R4.1.3, `atp.Status="removed"` R4.2-R26-11; all literals active R4.0.3-R4.4.0 and R19-03-R20-11, removed R21-11-R26-11; R4.3.1 XSD uses `atp.EnumerationValue=0..3`, R21-11+ `atp.EnumerationLiteralIndex=0..3`. Gate `test_enum_xsd_gate.py` requires exactly {DO-IP, PDU-R, UDP-NM, XCP} (active union of R4.3.1/R23-11). Steps 5/6 N/A — standalone enum serialized as `SOCKET-CONNECTOR`/`AUTOSAR-CONNECTOR` value (`AUTOSAR_00052.xsd` L108096; no modeled consumer). Marker will be `# Spec verified: R4.0.3`.
+  - [x] Step 2 — Write model class unit test (Red) — test_SoAdConnectorType.py (4 tests), ImportError before implementation
+  - [x] Step 3 — Implement model class (Green) — `class SoAdConnectorType(AREnum)` appended to EthernetCommunication.py, 4 literals `DO_IP`/`PDU_R`/`UDP_NM`/`XCP` (plain UPPER_SNAKE per Rule 0011), 4 model + 3 gate tests passed
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — programmatic diff vs R4.0.3 PDF Table 5.88: class Note + all four literal descriptions VERBATIM MATCH 5/5; per-literal provenance comments added; `__init__.__doc__` None
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — N/A: standalone `AREnum` has no own XML element; serialized as a value on a consuming class (none modeled). `test_enum_xsd_gate.py` covers the wire tokens against the R4.3.1/R23-11 XSDs.
+  - [x] Step 6 — Update parser & writer (Green) — N/A: standalone `AREnum`, no reader/writer dispatch of its own
+  - [x] Step 7 — Update checklist comment — 1-row 6-column block above `__init__`, `# Spec:` cites R4.0.3 PDF Table 5.88 p.199 + R23-11 XSD L143048, marker deferred to 9b; audit PASS (BLOCK/ROWS/SPECLINE/CITATION/DOC/SPACING/TYPE-COMMENT/DOCTAIL clean; STAMP/LOCATION INFO answered at 9b)
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it) — class-level legacy row + literal provenance + module/Note discrepancies + no-consumer row in method_deviation_by_class.md; external-corpus citation limitation recorded there
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-19 (model 4 passed + enum-XSD gate 3 passed + parser/writer folders 11267 passed + Rule 0022 gate 3 passed + coverage snippet PASS + audit PASS with 2 INFO hand-offs answered: STAMP state note, LOCATION answered by the R4.0.3 Table 5.88 Package row; npm run lint incl. ty clean; black-check clean; integration round-trip 50 passed); 9b user-confirmed 2026-12-19 (approve & finish: R4.0.3 external-corpus source, module `EthernetCommunication.py` per the R4.0.3 PDF Package row, PDF-verbatim Note over the XSD copy-paste, Rule 0019 legacy merge): stamp `# Spec verified: R4.0.3` written (stamp commit: 7a6988e19)
 
 - [x] `SoAdProtocolType` — AREnum (legacy; R4.0.3 Table 5.87) — R23-11 XSD `SO-AD-PROTOCOL-TYPE` still declares it with `atp.Status="removed"` — stamped R4.0.3 2026-12-19 (user 9b confirmation; stamp commit: c0af49ef6)
   - module: M2/AUTOSARTemplates/SystemTemplate/Fibex/Fibex4Ethernet/EthernetCommunication.py (spec Package row in R4.0.3 PDF: `M2::AUTOSARTemplates::SystemTemplate::Fibex::Fibex4Ethernet::EthernetCommunication`; queue hint `Fibex.py (new file)` is a non-leaf package — Rule 0007)
