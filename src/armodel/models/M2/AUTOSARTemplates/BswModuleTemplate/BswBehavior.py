@@ -1576,29 +1576,28 @@ class BswPerInstanceMemoryPolicy(BswApiOptions, VariationPointCapable):
     """
 
     # BswPerInstanceMemoryPolicy method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate (BSW behavior policies), class BswPerInstanceMemoryPolicy, AUTOSAR_00052.xsd line 12370 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.7, p.70
+    # Spec verified: R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getArTypedPerInstanceMemoryRef  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setArTypedPerInstanceMemoryRef  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getArTypedPerInstanceMemoryRef  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setArTypedPerInstanceMemoryRef  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # The arTypedPerInstanceMemory for which the BSW Scheduler using this policy
+        # The arTypedPerInstanceMemory for which the BSW Scheduler using this policy Tags: atp.Splitkey=arTypedPerInstanceMemory
         self.arTypedPerInstanceMemoryRef: Optional[RefType] = None
 
     def getArTypedPerInstanceMemoryRef(self) -> Optional[RefType]:
         """
-        The arTypedPerInstanceMemory for which the BSW Scheduler using this policy
+        The arTypedPerInstanceMemory for which the BSW Scheduler using this policy Tags: atp.Splitkey=arTypedPerInstanceMemory
         """
         return self.arTypedPerInstanceMemoryRef
 
     def setArTypedPerInstanceMemoryRef(self, value: Optional[RefType]) -> BswPerInstanceMemoryPolicy:
         """
-        The arTypedPerInstanceMemory for which the BSW Scheduler using this policy
-
+        The arTypedPerInstanceMemory for which the BSW Scheduler using this policy Tags: atp.Splitkey=arTypedPerInstanceMemory
         A None value is a no-op and does not overwrite an existing arTypedPerInstanceMemoryRef.
         """
         if value is not None:
@@ -1612,29 +1611,28 @@ class BswClientPolicy(BswApiOptions, VariationPointCapable):
     """
 
     # BswClientPolicy method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate (BSW behavior policies), class BswClientPolicy, AUTOSAR_00052.xsd line 9616 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.3, p.69
+    # Spec verified: R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getRequiredClientServerEntryRef [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setRequiredClientServerEntryRef [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getRequiredClientServerEntryRef [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setRequiredClientServerEntryRef [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # The requiredClientServerEntry for which the BSW Scheduler using this policy.
+        # The requiredClientServerEntry for which the BSW Scheduler using this policy. Tags: atp.Splitkey=requiredClientServerEntry
         self.requiredClientServerEntryRef: Optional[RefType] = None
 
     def getRequiredClientServerEntryRef(self) -> Optional[RefType]:
         """
-        The requiredClientServerEntry for which the BSW Scheduler using this policy.
+        The requiredClientServerEntry for which the BSW Scheduler using this policy. Tags: atp.Splitkey=requiredClientServerEntry
         """
         return self.requiredClientServerEntryRef
 
     def setRequiredClientServerEntryRef(self, value: Optional[RefType]) -> BswClientPolicy:
         """
-        The requiredClientServerEntry for which the BSW Scheduler using this policy.
-
+        The requiredClientServerEntry for which the BSW Scheduler using this policy. Tags: atp.Splitkey=requiredClientServerEntry
         A None value is a no-op and does not overwrite an existing requiredClientServerEntryRef.
         """
         if value is not None:

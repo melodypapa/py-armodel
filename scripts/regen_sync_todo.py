@@ -72,8 +72,8 @@ INDEX_INTRO = (
     "Group21–36 stub pass) but implementation has not started · `Implemented` = the class exists in src with members but the "
     "queued 9-step sync is not complete · `Pending` = the class is not available (not defined in src at all).",
     "",
-    "Column `Standard / XSD` = the AUTOSAR standard version (e.g. `R23-11`) to synchronize against; for XSD-only classes it "
-    "is the release owning their XSD (`AUTOSAR_00052.xsd` → `R23-11`) (`—` = none detectable).",
+    "Column `Standard / XSD` = the AUTOSAR standard version (e.g. `R23-11`) to synchronize against; XSD-only classes show "
+    "their XSD filename (e.g. `AUTOSAR_00052.xsd`) instead of a release label (`—` = none detectable).",
     "",
 )
 REPORT_INTRO = (
@@ -88,8 +88,8 @@ REPORT_INTRO = (
     "with members but the queued 9-step sync is not complete · `[ ] Pending` = the class is not available (not defined in src at all). "
     "(Deferred set audited 2026-09-27 against the src stamps.)",
     "",
-    "**Column legend:** `Standard / XSD` = the AUTOSAR standard version (e.g. `R23-11`) to synchronize against; for XSD-only classes "
-    "it is the release owning their XSD (`AUTOSAR_00052.xsd` → `R23-11`) (`—` = none detectable).",
+    "**Column legend:** `Standard / XSD` = the AUTOSAR standard version (e.g. `R23-11`) to synchronize against; XSD-only "
+    "classes show their XSD filename (e.g. `AUTOSAR_00052.xsd`) instead of a release label (`—` = none detectable).",
     "",
 )
 
@@ -252,7 +252,11 @@ def standard_for(name, src_name, header_line, block, standard_index):
     stamp_values, releases, xsd_classes = standard_index
     stamped = stamp_values.get(src_name)
     if stamped:
-        return xsd_release(stamped) or stamped
+        # `# Spec verified: <release>` -> the release; `# XSD verified: <xsd-file>` ->
+        # the XSD filename itself. Never turn an XSD filename into a release label:
+        # a class declared removed in R23-11 must not be reported as R23-11 just
+        # because AUTOSAR_00052.xsd owns its marker.
+        return stamped
     documented = DOCUMENTED_IN_RE.findall(header_line)
     if documented:
         return newest_release(documented)

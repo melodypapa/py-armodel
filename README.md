@@ -428,6 +428,14 @@ the complete sheet and column reference.
 
 ## 1.12. Change notes:
 
+**Version 1.10.0**
+
+* Synced a batch of Group37 legacy `atp.Status="removed"` classes against the newest spec corpus carrying each table (PR #1130): `SoAdProtocolType`, `SoAdConnectorType`, `SoftwareClusterDoipDiagnosticAddress`, `SignalIPduReplication`, `SignalIPduCounter`, `SignalBasedMethodToISignalTriggeringMapping`, `SerializationTechnology`, `ReportBehaviorEnum`, `RemotingTechnologyEnum`, `RemotingTechnology` and `NameTokenValueVariationPoint`
+* Added Rule 0019 legacy combine members for the removed parent associations `ApplicationEndpoint.remotingTechnology` and `DiagnosticIumprGroup.groupIdentifier`, with dual spec citations, reader/writer dispatch and XSD-validated round-trips
+* Corrected `NameTokenValueVariationPoint` provenance to `# Spec verified: R19-11` after a cross-corpus check found Table 7.22 (p.232) in the external R19-11 Generic Structure Template PDF; the class had been wrongly treated as XSD-only
+* The sync audit now requires external PDF-only corpora to be searched before declaring a class XSD-only, and the spec-table Package row outranks an XSD `mmt.packagePath` tag when resolving the module
+* Includes the previously unreleased 1.9.10 changes (release-aware I/O, XSD variant registration, enum validation hardening and writer override fixes); see `docs/changelog.rst`
+
 **Version 1.9.9**
 
 * Completed the Group21 sync queue against the AUTOSAR R23-11 spec: documentation text model (`Note`, `MlFormula`, `DefList`/`DefItem`, `EmphasisText`, `IndexEntry`, `Superscript`, `Tt`, `DocumentationContext`), inline attribute enums (`EEnum`, `EEnumFont`, `ExtIdClassEnum`, `NoteTypeEnum`), and the `Traceable` base corrected to `MultilanguageReferrable` (PRs #1025, #1027)

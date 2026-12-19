@@ -26,9 +26,11 @@ The AUTOSAR PDF spec table is the source of truth. Sync runs in **two phases**:
 **Corpora are discovered, not assumed.** Every `autosar/<release>/` directory that
 carries `markdown/` + `pdf/` (and an `xsd/` or the bundled
 `src/armodel/validation/schemas/<release>/` copy) is a valid corpus: R23-11, R4.3.1,
-R4.2.1, R4.1.3, R3.2.3, R24-11, R25-11, R26-11 — whatever is on disk. Releases are
-ordered newest-first from `src/armodel/release.py`; a class is synced from the **newest
-corpus that carries its table**, and older corpora are fallbacks (Rule 0016.3). The
+R4.2.1, R4.1.3, R3.2.3, R24-11, R25-11, R26-11 — whatever is on disk. External
+**PDF-only** roots (e.g. `../autosar_standard/.../Releases/<release>/01_Standard/*.pdf`)
+are valid corpora too when no repo corpus carries the table (Rule 0016.3 step 6).
+Releases are ordered newest-first from `src/armodel/release.py`; a class is synced from
+the **newest corpus that carries its table**, and older corpora are fallbacks. The
 marker and every row record the release actually read.
 
 - **Phase 0 — Discovery & class closure (Rule 0016):** build the closure of related
@@ -94,9 +96,11 @@ risks fabricating fields when a referenced class turns out to be missing mid-syn
    newest-first** (`grep "Table N.M: K" autosar/<release>/markdown/*.md` for every
    release present under `autosar/`, newest per `src/armodel/release.py`), then the
    matching PDF, then older corpora (pre-split R4.x naming has no `CP_`/`FO_` platform
-   prefix), then mark `missing`. K syncs **end-to-end against the newest corpus that
+   prefix), then **external PDF-only roots** (`pdf_page.py --root`, direct caption
+   scan), then mark `missing`. K syncs **end-to-end against the newest corpus that
    carries its table**: marker `# Spec verified: <RELEASE>` and `release = <RELEASE>`
-   on every checklist row (Rules 0002 / 0012.1 / 0016.3).
+   on every checklist row (Rules 0002 / 0012.1 / 0016.3). A spec-table `Package` row
+   always outranks an XSD `mmt.packagePath` (Rule 0007).
 4. **Resolve missing classes (interactive, batched)**: present one
    `AskUserQuestion` listing every class not in markdown or PDF. Per class, the
    user picks **Skip** (deviation row + placeholder) or **Derive from XSD**
@@ -192,9 +196,9 @@ session** (Rule 0017).
 A class counts as **reviewed/synced ONLY** when its source carries the
 `# Spec verified: <RELEASE>` marker — or, for an XSD-only class, the
 `# XSD verified: <xsd-file>` marker (Step 8 / Rule 0012.1). `<RELEASE>` is the release
-of the corpus the class was synced from — the newest corpus under `autosar/` that
-carries its table (e.g. `R26-11`, `R23-11`, or the pre-split `R4.3.1`/`R4.2.1`/`R4.1.3`
-corpora, Rule 0016.3). These markers are the
+of the corpus the class was synced from — the newest corpus (under `autosar/` or an
+external PDF-only root) that carries its table (e.g. `R26-11`, `R23-11`, or the pre-split
+`R4.3.1`/`R4.2.1`/`R4.1.3` corpora, Rule 0016.3). These markers are the
 provenance signal — nothing else (a fully-`[x]` checklist, passing tests, or a clean
 round-trip) certifies a class as reviewed.
 
@@ -239,8 +243,8 @@ round-trip) certifies a class as reviewed.
 | parser test | `tests/test_armodel/parser/test_*.py` → `class Test*` (load with `ARXMLParser`, assert model fields; Step 5) |
 | writer test | `tests/test_armodel/writer/test_*.py` → `class Test*` (set → save → reload round-trip; Step 5) |
 | spec markdown | `grep "Table N.M: <ClassName>" autosar/<release>/markdown/*.md`, searched **newest corpus first** (order from `src/armodel/release.py`; today R23-11, R4.3.1, R4.2.1, R4.1.3, R3.2.3 and any newer release dropped into `autosar/`) — **primary source for all text**: `Note` (→ docstrings), `Attribute`/`Base`, `Table N.M` id, table name (via filename). Covers `CP_TPS`/`FO_TPS` (`CP_`/`FO_` prefix) and the pre-split corpora (`AUTOSAR_TPS_*`, no platform prefix; Rule 0016.3) |
-| spec PDF | `autosar/<release>/pdf/*.pdf` — the **same release** as the chosen markdown — **opened only to read the page number** (`p.NN`); the markdown carries no page numbers |
-| page-number script | `python .agents/skills/sync-autosar-class/pdf_page.py <ClassName>` — **the only way to get `p.NN`**; scans all `autosar/<release>/pdf/*.pdf` and prints `<release>/<pdf> \| Table N.M: <ClassName> \| p.<page>`. Flags (`--pdf`, `--table`, `--refresh`) and the cached index are documented in `--help`. Use it in Steps 1/4 whenever the `# Spec:` line needs `p.NN`. It normalizes PDF ligatures (U+FB00–U+FB06) in extracted captions; if it still reports no hit, do a direct pypdf caption scan before citing a markdown line (Rule 0002 — a markdown-line citation is valid only when the PDF caption is genuinely absent) |
+| spec PDF | `autosar/<release>/pdf/*.pdf` or an external PDF-only root — **opened only to read the page number** (`p.NN`); for a PDF-only corpus also read the table text |
+| page-number script | `python .agents/skills/sync-autosar-class/pdf_page.py <ClassName>` — **the only way to get `p.NN`**; scans all `autosar/<release>/pdf/*.pdf` and prints `<release>/<pdf> \| Table N.M: <ClassName> \| p.<page>`. Flags (`--pdf`, `--root DIR` repeatable for external PDF corpora, `--table`, `--refresh`) and the cached index are documented in `--help`. Use it in Steps 1/4 whenever the `# Spec:` line needs `p.NN`. It normalizes PDF ligatures (U+FB00–U+FB06) in extracted captions; if it still reports no hit, do a direct pypdf caption scan before citing a markdown line (Rule 0002 — a markdown-line citation is valid only when the PDF caption is genuinely absent) |
 | deviation records | `docs/examples/method_deviation_by_class.md` (format in *Rule 0014*) |
 | XSD ground truth | the synced release's bundled schema: `src/armodel/validation/schemas/<release>/*.xsd` (all bundled releases are listed in `src/armodel/release.py`; e.g. R23-11 → `AUTOSAR_00052.xsd`, R26-11 → `AUTOSAR_00055.xsd`) |
 | **pre-stamp audit script** | `python .agents/skills/sync-autosar-class/audit_class.py <ClassName> [<ClassName> ...]` — the mechanical 9a gate: it runs 22 checks (BLOCK, ROWS, BASE, MEMBER, CREATE, TREF, NAME, TYPE-COMMENT, DOC, DOCTAIL, SPACING, SPECLINE, CITATION, SPEC-BASE, XSD-BASE, LOCATION, STAMP, WRITE-ORDER, XSD-MEMBERS, XSD-REMOVED, VERSION, PATTERN) plus the status codes `PARSE`/`FIND`. `--help` prints every check with its rule; the Rule 0006.1 table maps each check to the step a failure sends you back to. `--all` sweeps the tree, `--file` narrows the search, `--json` is machine-readable. Exits 1 on any `FAIL`. `WARN` and `INFO` lines never fail the run, but every audit `WARN` line and every `INFO` hand-off (it carries "by hand" or "9b eye check") must be answered in the 9b ask (*Rule 0006.1*); an `INFO` that is not a hand-off is a state note and needs nothing. **Run it at Step 7 and again at 9a; for a batch or deferred 9b it is one part of the class-scoped battery re-run over every row before the ask** (*Rules 0024–0026*) |
@@ -481,4 +485,5 @@ mutator/getter row convention. Full detail: *Rule 0002*.
 - Coding standards: `docs/development/coding_rules.md`.
 - Spec markdown (primary — source of all text: `Note`, `Table N.M` id, table name): `autosar/<release>/markdown/` for every release under `autosar/` (newest first per `src/armodel/release.py`; `CP_TPS`/`FO_TPS` and the pre-split `AUTOSAR_TPS_*` corpora).
 - Spec PDFs (opened only for the `p.NN` page number): `autosar/<release>/pdf/` — the same release as the markdown used.
+- External PDF-only corpora (search only when no repo corpus carries the table): `../autosar_standard/Classic_Platform/Releases/<release>/01_Standard/*.pdf`, via `pdf_page.py --root` or a direct caption scan (Rule 0016.3 step 6).
 - XSD ground truth: `src/armodel/validation/schemas/<release>/*.xsd`; release ↔ schema mapping in `src/armodel/release.py`.

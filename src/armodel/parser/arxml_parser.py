@@ -7,6 +7,8 @@ from armodel.validation import ARXMLValidator, warning_mode
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SoftwareDistribution import SoftwareClusterDoipDiagnosticAddress
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SignalBasedCommunication import SignalBasedMethodToISignalTriggeringMapping
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.CryptoDeployment import (
     CryptoKeySlot,
     CryptoKeySlotAllowedModification,
@@ -1001,6 +1003,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling.Attribu
     FloatValueVariationPoint,
     IntegerValueVariationPoint,
     LimitValueVariationPoint,
+    NameTokenValueVariationPoint,
     NumericalValueVariationPoint,
     PositiveIntegerValueVariationPoint,
     TimeValueValueVariationPoint,
@@ -1289,6 +1292,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     SequenceCounterMapping,
     SenderRecArrayElementMapping,
     SenderRecArrayTypeMapping,
+    SerializationTechnology,
     SenderRecCompositeTypeMapping,
     SenderRecRecordElementMapping,
     SenderRecRecordTypeMapping,
@@ -1503,6 +1507,8 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Ethe
     Ipv6Configuration,
     NetworkEndpoint,
     OrderedMaster,
+    RemotingTechnology,
+    RemotingTechnologyEnum,
     TimeSyncClientConfiguration,
     TimeSyncTechnologyEnum,
     TimeSynchronization,
@@ -1619,6 +1625,8 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
     SecuredPduHeaderEnum,
     SegmentPosition,
     RxAcceptContainedIPduEnum,
+    SignalIPduCounter,
+    SignalIPduReplication,
     StaticPart,
     SystemSignal,
     SystemSignalGroup,
@@ -4603,6 +4611,10 @@ class ARXMLParser(AbstractARXMLParser):
         if isinstance(avp, SwSystemconstDependentFormula):
             self.readSwSystemconstDependentFormula(element, avp)
         return avp
+
+    def readNameTokenValueVariationPoint(self, element: ET.Element, obj: NameTokenValueVariationPoint):
+        self.logger.debug("Read NameTokenValueVariationPoint")
+        self.readAttributeValueVariationPoint(element, obj)
 
     def readAbstractEnumerationValueVariationPoint(self, element: ET.Element, obj: AbstractEnumerationValueVariationPoint) -> AbstractEnumerationValueVariationPoint:
         self.readARObject(element, obj)
@@ -11859,6 +11871,20 @@ class ARXMLParser(AbstractARXMLParser):
             else:
                 self.notImplemented("Unsupported ConsumedServiceInstances <%s>" % tag_name)
 
+    def getRemotingTechnology(self, element: ET.Element) -> Optional[RemotingTechnology]:
+        technology: Optional[RemotingTechnology] = None
+        child_element = self.find(element, "REMOTING-TECHNOLOGY")
+        if child_element is not None:
+            technology = RemotingTechnology()
+            self.readRemotingTechnology(child_element, technology)
+        return technology
+
+    def readRemotingTechnology(self, element: ET.Element, technology: RemotingTechnology):
+        self.logger.debug("Read RemotingTechnology")
+        self.readARObject(element, technology)
+        technology.setName(self.getChildElementOptionalEnumValue(element, "NAME", RemotingTechnologyEnum))
+        technology.setVersion(cast(Optional[String], self.getChildElementOptionalLiteral(element, "VERSION")))
+
     def readSocketAddressApplicationEndpoint(self, element: ET.Element, address: SocketAddress):
         child_element = self.find(element, "APPLICATION-ENDPOINT")
         if child_element is not None:
@@ -11869,6 +11895,7 @@ class ARXMLParser(AbstractARXMLParser):
             end_point.setNetworkEndpointRef(self.getChildElementOptionalRefType(child_element, "NETWORK-ENDPOINT-REF"))
             end_point.setPriority(self.getChildElementOptionalPositiveInteger(child_element, "PRIORITY"))
             self.readSocketAddressApplicationEndpointProvidedServiceInstance(child_element, end_point)
+            end_point.setRemotingTechnology(self.getRemotingTechnology(child_element))
             end_point.setTlsCryptoMappingRef(self.getChildElementOptionalRefType(child_element, "TLS-CRYPTO-MAPPING-REF"))
             end_point.setTpConfiguration(self.getTransportProtocolConfiguration(child_element, "TP-CONFIGURATION"))
 
@@ -12923,6 +12950,11 @@ class ARXMLParser(AbstractARXMLParser):
     def readDiagnosticIumprGroup(self, element: ET.Element, group: DiagnosticIumprGroup):
         self.logger.debug("Read DiagnosticIumprGroup <%s>" % group.getShortName())
         self.readIdentifiable(element, group)
+        group_identifier_element = self.find(element, "GROUP-IDENTIFIER")
+        if group_identifier_element is not None:
+            group_identifier = NameTokenValueVariationPoint()
+            self.readNameTokenValueVariationPoint(group_identifier_element, group_identifier)
+            group.setGroupIdentifier(group_identifier)
         identifier_element = self.find(element, "IUMPR-GROUP-IDENTIFIERS/DIAGNOSTIC-IUMPR-GROUP-IDENTIFIER")
         if identifier_element is not None:
             identifier = DiagnosticIumprGroupIdentifier()
@@ -14680,6 +14712,23 @@ class ARXMLParser(AbstractARXMLParser):
         self.logger.debug("Read ComFindServiceGrantDesign <%s>" % design.getShortName())
         self.readARElement(element, design)
         design.setRequiredServicePort(self.getRPortPrototypeInExecutableInstanceRef(cast(ET.Element, self.find(element, "REQUIRED-SERVICE-PORT-IREF"))))
+
+    def readSoftwareClusterDoipDiagnosticAddress(self, element: ET.Element, address: SoftwareClusterDoipDiagnosticAddress):
+        self.readARObject(element, address)
+        address.setDiagnosticAddress(self.getChildElementOptionalPositiveInteger(element, "DIAGNOSTIC-ADDRESS"))
+
+    def readSignalBasedMethodToISignalTriggeringMapping(self, element: ET.Element, mapping: SignalBasedMethodToISignalTriggeringMapping):
+        self.logger.debug("Read SignalBasedMethodToISignalTriggeringMapping <%s>" % mapping.getShortName())
+        self.readIdentifiable(element, mapping)
+        mapping.setCallSignalTriggeringRef(self.getChildElementOptionalRefType(element, "CALL-SIGNAL-TRIGGERING-REF"))
+        mapping.setMethodRef(self.getChildElementOptionalRefType(element, "METHOD-REF"))
+        mapping.setReturnSignalTriggeringRef(self.getChildElementOptionalRefType(element, "RETURN-SIGNAL-TRIGGERING-REF"))
+
+    def readSerializationTechnology(self, element: ET.Element, tech: SerializationTechnology):
+        self.logger.debug("Read SerializationTechnology <%s>" % tech.getShortName())
+        self.readARElement(element, tech)
+        tech.setProtocol(cast(Optional[String], self.getChildElementOptionalLiteral(element, "PROTOCOL")))
+        tech.setVersion(cast(Optional[String], self.getChildElementOptionalLiteral(element, "VERSION")))
 
     def readXcpPdu(self, element: ET.Element, pdu: XcpPdu):
         self.logger.debug("Read XcpPdu <%s>" % pdu.getShortName())
@@ -19115,6 +19164,36 @@ class ARXMLParser(AbstractARXMLParser):
             self.readIPduTiming(child_element, timing)
         return timing
 
+    def getSignalIPduCounter(self, element: ET.Element) -> Optional[SignalIPduCounter]:
+        counter = None
+        child_element = self.find(element, "PDU-COUNTERS/SIGNAL-I-PDU-COUNTER")
+        if child_element is not None:
+            counter = SignalIPduCounter()
+            self.readSignalIPduCounter(child_element, counter)
+        return counter
+
+    def readSignalIPduCounter(self, element: ET.Element, counter: SignalIPduCounter):
+        self.logger.debug("Read SignalIPduCounter")
+        self.readARObject(element, counter)
+        counter.setPduCounterSize(self.getChildElementOptionalIntegerValue(element, "PDU-COUNTER-SIZE"))
+        counter.setPduCounterStartPosition(self.getChildElementOptionalIntegerValue(element, "PDU-COUNTER-START-POSITION"))
+        counter.setPduCounterThreshold(self.getChildElementOptionalIntegerValue(element, "PDU-COUNTER-THRESHOLD"))
+
+    def getSignalIPduReplication(self, element: ET.Element) -> Optional[SignalIPduReplication]:
+        replication = None
+        child_element = self.find(element, "PDU-REPLICATIONS/SIGNAL-I-PDU-REPLICATION")
+        if child_element is not None:
+            replication = SignalIPduReplication()
+            self.readSignalIPduReplication(child_element, replication)
+        return replication
+
+    def readSignalIPduReplication(self, element: ET.Element, replication: SignalIPduReplication):
+        self.logger.debug("Read SignalIPduReplication")
+        self.readARObject(element, replication)
+        replication.setPduReplicationVoting(self.getChildElementOptionalIntegerValue(element, "PDU-REPLICATION-VOTING"))
+        for ref in self.getChildElementRefTypeList(element, "REPLICA-PDUS-REFS/REPLICA-PDUS-REF"):
+            replication.addReplicaPdusRef(ref)
+
     def readDoIpConfig(self, element: ET.Element, config: DoIpConfig):
         for child_element in self.findall(element, "DOIP-INTERFACES/DO-IP-INTERFACE"):
             interface = config.createDoIpInterface(self.getShortName(child_element))
@@ -19157,6 +19236,8 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIPdu(element, ipdu)
         ipdu.setIPduTimingSpecification(self.getISignalIPduIPduTimingSpecification(element))
         self.readISignalToPduMappings(element, ipdu)
+        ipdu.setPduCounter(self.getSignalIPduCounter(element))
+        ipdu.setPduReplication(self.getSignalIPduReplication(element))
         ipdu.setUnusedBitPattern(self.getChildElementOptionalIntegerValue(element, "UNUSED-BIT-PATTERN"))
 
     def getISignalIPduRefs(self, element: ET.Element) -> Optional[List[RefType]]:
@@ -20919,6 +21000,8 @@ class ARXMLParser(AbstractARXMLParser):
                 self.readComFindServiceGrantDesign(child_element, parent.createComFindServiceGrantDesign(self.getShortName(child_element)))
             elif tag_name == "XCP-PDU":
                 self.readXcpPdu(child_element, parent.createXcpPdu(self.getShortName(child_element)))
+            elif tag_name == "SERIALIZATION-TECHNOLOGY":
+                self.readSerializationTechnology(child_element, parent.createSerializationTechnology(self.getShortName(child_element)))
             elif tag_name == "DCM-I-PDU":
                 i_pdu = parent.createDcmIPdu(self.getShortName(child_element))
                 self.readDcmIPdu(child_element, i_pdu)

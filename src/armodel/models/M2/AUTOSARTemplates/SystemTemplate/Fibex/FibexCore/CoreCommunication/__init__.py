@@ -1500,6 +1500,136 @@ class XcpPdu(IPdu):
         super().__init__(parent, short_name)
 
 
+class SignalIPduCounter(ARObject):
+    """
+    A PduCounter is included in a predefined set of Pdus and used to ensure that a sequence of Pdus is maintained. The counter is incremented when a Pdu is transmitted. The receivers check if the received Pdu is the next one in sequence.
+    """
+
+    # SignalIPduCounter method parity checklist:
+    # Spec: R4.3.1/AUTOSAR_TPS_SystemTemplate.pdf, Table 6.22, p.225 (R4.3.1; no R23-11 table)
+    # Spec verified: R4.3.1
+    # Columns: impl / docstring / test / reader / writer / release
+    # [x] __init__                       [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
+    # [x] getPduCounterSize              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
+    # [x] setPduCounterSize              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+    # [x] getPduCounterStartPosition     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
+    # [x] setPduCounterStartPosition     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+    # [x] getPduCounterThreshold         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
+    # [x] setPduCounterThreshold         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+
+    def __init__(self):
+        super().__init__()
+
+        # Size of PduCounter expressed in bits. Range: 1..8
+        self.pduCounterSize: Optional[Integer] = None
+
+        # Position of PduCounter expressed in bits. Note that PduCounter is not allowed to cross a byte border.
+        self.pduCounterStartPosition: Optional[Integer] = None
+
+        # Threshold value of IPduCounter algorithm. See AUTOSAR COM Spec for more details.
+        self.pduCounterThreshold: Optional[Integer] = None
+
+    def getPduCounterSize(self) -> Optional[Integer]:
+        """
+        Size of PduCounter expressed in bits. Range: 1..8
+        """
+        return self.pduCounterSize
+
+    def setPduCounterSize(self, value: Optional[Integer]) -> SignalIPduCounter:
+        """
+        Size of PduCounter expressed in bits. Range: 1..8
+        A None value is a no-op and does not overwrite an existing pduCounterSize.
+        """
+        if value is not None:
+            self.pduCounterSize = value
+        return self
+
+    def getPduCounterStartPosition(self) -> Optional[Integer]:
+        """
+        Position of PduCounter expressed in bits. Note that PduCounter is not allowed to cross a byte border.
+        """
+        return self.pduCounterStartPosition
+
+    def setPduCounterStartPosition(self, value: Optional[Integer]) -> SignalIPduCounter:
+        """
+        Position of PduCounter expressed in bits. Note that PduCounter is not allowed to cross a byte border.
+        A None value is a no-op and does not overwrite an existing pduCounterStartPosition.
+        """
+        if value is not None:
+            self.pduCounterStartPosition = value
+        return self
+
+    def getPduCounterThreshold(self) -> Optional[Integer]:
+        """
+        Threshold value of IPduCounter algorithm. See AUTOSAR COM Spec for more details.
+        """
+        return self.pduCounterThreshold
+
+    def setPduCounterThreshold(self, value: Optional[Integer]) -> SignalIPduCounter:
+        """
+        Threshold value of IPduCounter algorithm. See AUTOSAR COM Spec for more details.
+        A None value is a no-op and does not overwrite an existing pduCounterThreshold.
+        """
+        if value is not None:
+            self.pduCounterThreshold = value
+        return self
+
+
+class SignalIPduReplication(ARObject):
+    """
+    PduReplication is a form of redundancy where the data content of one ISignalIPdu (source) is transmitted inside a set of replica ISignalIPdus. These ISignalIPdus (copies) have different Pdu IDs, identical PduCounters, identical data content and are transmitted with the same frequency.
+    """
+
+    # SignalIPduReplication method parity checklist:
+    # Spec: R4.3.1/AUTOSAR_TPS_SystemTemplate.pdf, Table 6.23, p.225 (R4.3.1; no R23-11 table)
+    # Spec verified: R4.3.1
+    # Columns: impl / docstring / test / reader / writer / release
+    # [x] __init__                    [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
+    # [x] getPduReplicationVoting     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
+    # [x] setPduReplicationVoting     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+    # [x] addReplicaPdusRef          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+    # [x] getReplicaPdusRefs         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
+
+    def __init__(self):
+        super().__init__()
+
+        # Number of identical IPdus needed for successful voting (1-3).
+        self.pduReplicationVoting: Optional[Integer] = None
+
+        # Reference to replica Pdus of this IPdu.
+        self.replicaPdusRefs: List[RefType] = []
+
+    def getPduReplicationVoting(self) -> Optional[Integer]:
+        """
+        Number of identical IPdus needed for successful voting (1-3).
+        """
+        return self.pduReplicationVoting
+
+    def setPduReplicationVoting(self, value: Optional[Integer]) -> SignalIPduReplication:
+        """
+        Number of identical IPdus needed for successful voting (1-3).
+        A None value is a no-op and does not overwrite an existing pduReplicationVoting.
+        """
+        if value is not None:
+            self.pduReplicationVoting = value
+        return self
+
+    def addReplicaPdusRef(self, value: Optional[RefType]) -> SignalIPduReplication:
+        """
+        Reference to replica Pdus of this IPdu.
+        A None value is a no-op and does not append to replicaPdusRefs.
+        """
+        if value is not None:
+            self.replicaPdusRefs.append(value)
+        return self
+
+    def getReplicaPdusRefs(self) -> List[RefType]:
+        """
+        Reference to replica Pdus of this IPdu.
+        """
+        return self.replicaPdusRefs
+
+
 class DcmIPdu(IPdu):
     """
     Represents the IPdus handled by Dcm. Tags: atp.recommendedPackage=Pdus
@@ -1597,12 +1727,17 @@ class ISignalIPdu(IPdu):
 
     # ISignalIPdu method parity checklist:
     # Spec: AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 6.19, p.342
+    # Spec: R4.3.1/AUTOSAR_TPS_SystemTemplate.pdf, Table 6.21, p.225 (R4.3.1 legacy combine member)
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getIPduTimingSpecification  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setIPduTimingSpecification  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createISignalToPduMapping   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getISignalToPduMappings     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setPduCounter               [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+    # [x] getPduCounter               [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
+    # [x] setPduReplication           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+    # [x] getPduReplication           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
     # [x] getUnusedBitPattern         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setUnusedBitPattern         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 
@@ -1614,6 +1749,12 @@ class ISignalIPdu(IPdu):
 
         # Definition of SignalToIPduMappings included in the Signal IPdu. atpVariation: The content of a PDU can be variable. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=iSignalToPduMapping.shortName, iSignalTo PduMapping.variationPoint.shortLabel vh.latestBindingTime=postBuild
         self.iSignalToPduMappings: List[ISignalToIPduMapping] = []
+
+        # An included Pdu counter is used to ensure that a sequence of Pdus is maintained. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
+        self.pduCounter: Optional[SignalIPduCounter] = None
+
+        # Pdu Replication is a form of redundancy where the data content of one ISignalIPdu (source) is transmitted inside a set of replica ISignalIPdus. These ISignalIPdus (copies) have different Pdu IDs, identical PduCounters, identical data content and are transmitted with the same frequency. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
+        self.pduReplication: Optional[SignalIPduReplication] = None
 
         # AUTOSAR COM and AUTOSAR IPDUM are filling not used areas of an IPDU with this bit-pattern. This attribute is mandatory to avoid undefined behavior. This byte-pattern will be repeated throughout the IPdu.
         self.unusedBitPattern: Optional[Integer] = None
@@ -1648,6 +1789,36 @@ class ISignalIPdu(IPdu):
         Definition of SignalToIPduMappings included in the Signal IPdu. atpVariation: The content of a PDU can be variable. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=iSignalToPduMapping.shortName, iSignalTo PduMapping.variationPoint.shortLabel vh.latestBindingTime=postBuild
         """
         return self.iSignalToPduMappings
+
+    def setPduCounter(self, value: Optional[SignalIPduCounter]) -> ISignalIPdu:
+        """
+        An included Pdu counter is used to ensure that a sequence of Pdus is maintained. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
+        A None value is a no-op and does not overwrite an existing pduCounter.
+        """
+        if value is not None:
+            self.pduCounter = value
+        return self
+
+    def getPduCounter(self) -> Optional[SignalIPduCounter]:
+        """
+        An included Pdu counter is used to ensure that a sequence of Pdus is maintained. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
+        """
+        return self.pduCounter
+
+    def setPduReplication(self, value: Optional[SignalIPduReplication]) -> ISignalIPdu:
+        """
+        Pdu Replication is a form of redundancy where the data content of one ISignalIPdu (source) is transmitted inside a set of replica ISignalIPdus. These ISignalIPdus (copies) have different Pdu IDs, identical PduCounters, identical data content and are transmitted with the same frequency. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
+        A None value is a no-op and does not overwrite an existing pduReplication.
+        """
+        if value is not None:
+            self.pduReplication = value
+        return self
+
+    def getPduReplication(self) -> Optional[SignalIPduReplication]:
+        """
+        Pdu Replication is a form of redundancy where the data content of one ISignalIPdu (source) is transmitted inside a set of replica ISignalIPdus. These ISignalIPdus (copies) have different Pdu IDs, identical PduCounters, identical data content and are transmitted with the same frequency. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
+        """
+        return self.pduReplication
 
     def getUnusedBitPattern(self) -> Optional[Integer]:
         """

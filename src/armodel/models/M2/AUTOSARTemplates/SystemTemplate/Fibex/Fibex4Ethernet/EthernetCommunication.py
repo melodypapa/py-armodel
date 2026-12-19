@@ -337,3 +337,71 @@ class SocketConnectionBundle(Referrable, VariationPointCapable):
         if value is not None:
             self.udpChecksumHandling = value
         return self
+
+
+class SoAdProtocolType(AREnum):
+    """
+    Transport Protocols above IP .
+    """
+
+    # SoAdProtocolType method parity checklist:
+    # Spec: AUTOSAR_TPS_SystemTemplate.pdf (R4.0.3), Table 5.87, p.198; R23-11 XSD AUTOSAR_00052.xsd L143088 (external R4.0.3 corpus — no repo markdown; caption verified by direct PDF scan)
+    # Spec verified: R4.0.3
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # (no methods) — enum value form serialized on SOCKET-PROTOCOL (AUTOSAR_00052.xsd L108246)
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.0.3
+
+    # Transmission Control Protocol (TCP) enables two hosts to establish a connection and exchange streams of data. Tags: atp.EnumerationLiteralIndex=0
+    # Active PDF literal (R4.0.3 Table 5.87, p.198); active XSD literal R4.0.3-R4.4.0 and R19-03-R20-11; atp.Status="removed" in R21-11-R26-11 XSDs (incl. R23-11 AUTOSAR_00052.xsd)
+    TCP = "TCP"
+
+    # User Datagram Protocol (UDP) offers a connectionless way to send and receive datagrams over an IP network. It’s used primarily for broadcasting messages over a network. Tags: atp.EnumerationLiteralIndex=1
+    # Active PDF literal (R4.0.3 Table 5.87, p.198); active XSD literal R4.0.3-R4.4.0 and R19-03-R20-11; atp.Status="removed" in R21-11-R26-11 XSDs (incl. R23-11 AUTOSAR_00052.xsd)
+    UDP = "UDP"
+
+    def __init__(self):
+        super().__init__(
+            [
+                SoAdProtocolType.TCP,
+                SoAdProtocolType.UDP,
+            ]
+        )
+
+
+class SoAdConnectorType(AREnum):
+    """
+    Availability of protocol plug-ins. Entries in the Socket and PDU Routing Tables.
+    """
+
+    # SoAdConnectorType method parity checklist:
+    # Spec: AUTOSAR_TPS_SystemTemplate.pdf (R4.0.3), Table 5.88, p.199; R23-11 XSD AUTOSAR_00052.xsd L143048 (external R4.0.3 corpus — no repo markdown; caption verified by direct PDF scan)
+    # Spec verified: R4.0.3
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # (no methods) — enum value form serialized on AUTOSAR-CONNECTOR (AUTOSAR_00052.xsd L108096)
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.0.3
+
+    # Diagnosis over IP. Tags: atp.EnumerationLiteralIndex=0
+    # Active PDF literal (R4.0.3 Table 5.88, p.199); active XSD literal R4.0.3-R4.4.0 and R19-03-R20-11; atp.Status="removed" in R21-11-R26-11 XSDs (incl. R23-11 AUTOSAR_00052.xsd)
+    DO_IP = "DO-IP"
+
+    # Pdu Router. Tags: atp.EnumerationLiteralIndex=1
+    # Active PDF literal (R4.0.3 Table 5.88, p.199); active XSD literal R4.0.3-R4.4.0 and R19-03-R20-11; atp.Status="removed" in R21-11-R26-11 XSDs (incl. R23-11 AUTOSAR_00052.xsd)
+    PDU_R = "PDU-R"
+
+    # Udp Nm. Tags: atp.EnumerationLiteralIndex=2
+    # Active PDF literal (R4.0.3 Table 5.88, p.199); active XSD literal R4.0.3-R4.4.0 and R19-03-R20-11; atp.Status="removed" in R21-11-R26-11 XSDs (incl. R23-11 AUTOSAR_00052.xsd)
+    UDP_NM = "UDP-NM"
+
+    # Universal Measurement and Calibration Protocol. Tags: atp.EnumerationLiteralIndex=3
+    # Active PDF literal (R4.0.3 Table 5.88, p.199); active XSD literal R4.0.3-R4.4.0 and R19-03-R20-11; atp.Status="removed" in R21-11-R26-11 XSDs (incl. R23-11 AUTOSAR_00052.xsd)
+    XCP = "XCP"
+
+    def __init__(self):
+        super().__init__(
+            [
+                SoAdConnectorType.DO_IP,
+                SoAdConnectorType.PDU_R,
+                SoAdConnectorType.UDP_NM,
+                SoAdConnectorType.XCP,
+            ]
+        )

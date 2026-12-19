@@ -12,14 +12,18 @@ Self-contained rule reference for syncing any AUTOSAR model class in py-armodel.
   `src/armodel/release.py`; `CP_TPS`/`FO_TPS` naming for R23-11 and later, pre-split
   `AUTOSAR_TPS_*` naming without a platform prefix for R4.3.1/R4.2.1/R4.1.3) with its
   sibling PDF in `autosar/<release>/pdf/`; a class with no table in the newest corpus
-  falls back to the next older corpus (Rule 0016.3). XSD ground truth is
+  falls back to the next older corpus (Rule 0016.3). **External PDF-only corpora count** —
+  e.g. `../autosar_standard/Classic_Platform/Releases/<release>/01_Standard/*.pdf` when no
+  `autosar/*/markdown` corpus carries the table (Rule 0016.3 step 6). XSD ground truth is
   the bundled `src/armodel/validation/schemas/<release>/<schema>.xsd` (release ↔ schema map in
   `src/armodel/release.py`). **All text** —
   `Note`, `Attribute`, `Base`, the `Table N.M` id, and the table name (from the markdown
-  filename) — **is read from the markdown**; the **PDF is opened only for the page
+  filename) — **is read from the markdown**; for a PDF-only corpus, read them from the
+  PDF table itself. The **PDF is opened only for the page
   number** (`p.NN`), because the markdown carries no page numbers — look it up with the
   page-number script `python .agents/skills/sync-autosar-class/pdf_page.py <ClassName>`
-  (`--pdf PATH` for a single PDF, `--table N.M` by table id, `--refresh` to rescan;
+  (`--pdf PATH` for a single PDF, `--root DIR` (repeatable) for external PDF corpora,
+  `--table N.M` by table id, `--refresh` to rescan;
   Rule 0012.2.1). The script normalizes PDF ligatures (U+FB00–U+FB06) before matching
   captions; if it still reports no hit, run a direct pypdf caption scan before falling
   back to a markdown-line citation (Rule 0002).
@@ -499,9 +503,10 @@ Checklists stamped before the `release` column existed are grandfathered until t
 next sync/drift pass (Rule 0012.3), which adds it.
 
 - **XSD-only class — `# XSD verified:` variant.** When a class's information exists
-  **solely** in an XSD (no PDF/markdown `Class`/`Enumeration` table **in any repo
-  corpus** under `autosar/<release>/markdown/` — e.g. an Adaptive-Platform class such
-  as `CAN-XL-PROPS` whose upstream document is outside the corpus, or a concrete
+  **solely** in an XSD (no PDF/markdown `Class`/`Enumeration` table **in any corpus on
+  disk** — neither a repo `autosar/<release>/markdown/` corpus nor an external PDF-only
+  root such as `../autosar_standard/` — e.g. an Adaptive-Platform class such
+  as `CAN-XL-PROPS` whose upstream document is outside every corpus, or a concrete
   `<name>InstanceRef` backed only by an XSD group), use `# XSD verified:
   <xsd-file>` **instead of** `# Spec verified: <RELEASE>`. The `# Spec:` line names
   the upstream document when known (`AUTOSAR_AP_TPS_SystemDesign (AdaptivePlatform)`)
@@ -526,9 +531,10 @@ next sync/drift pass (Rule 0012.3), which adds it.
   back through `src/armodel/release.py` (`AUTOSAR_00052.xsd` → `R23-11`,
   `AUTOSAR_00044.xsd` → `R4.3.1`, `AUTOSAR_00055.xsd` → `R26-11`).
 
-  `# XSD verified:` is used **only** when there is **no** PDF/markdown table in the
-  repo corpus for the class; if a table exists, you MUST use
-  `# Spec verified: <RELEASE>` (the PDF is authoritative, Rule 0015). Before stamping
+  `# XSD verified:` is used **only** when there is **no** PDF/markdown table in any
+  corpus on disk (repo markdown corpora **or** external PDF-only roots); if a table
+  exists, you MUST use `# Spec verified: <RELEASE>` (the PDF is authoritative,
+  Rule 0015). Before stamping
   `# XSD verified:`, **cross-check every attribute against the XSD first** — if any
   attribute cannot be resolved from the XSD, or conflicts with a PDF table, it is a
   deviation and the `XSD verified` marker is **withheld** (Rule 0001.9). `XSD verified`
@@ -850,7 +856,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 14 | A blank line separates `super().__init__()` from the first attribute block; no consecutive blank lines | 0008 | — | 3 |
 | 15 | Every `__init__` member is an annotated assignment with no trailing `# type:` comment (the Rule 0022 gate test covers the annotation) | 0003 | TYPE-COMMENT | 3 |
 | 16 | Member quota shape matches the table's multiplicity column (`0..1`/`1` → `Optional[T]`, `0..*` → `List[T]`) and the annotation equals the getter return type — the gate test verifies form only | 0022 | — | 3 |
-| 17 | The defining module matches the cited table's `Package` row | 0007 | LOCATION | 1 |
+| 17 | The defining module matches the cited table's `Package` row; that row outranks XSD `mmt.packagePath` (Rule 0007) | 0007 | LOCATION | 1 |
 | 18 | What `LOCATION` hands off (file shape, tail naming, an `X.py` + `X/` shadowing pair), the runtime import chain (explicit imports, `armodel.<ClassName>` resolves), and membership in neither `INTENTIONALLY_UNEXPORTED_MODULES` nor `KNOWN_NAME_COLLISION_CLASSES` | 0007 | — | 1, 3 |
 | 19 | The `# Spec:` line is in Rule 0002 form (single corpus, older-corpus fallback, or a dual-line Rule 0019 combine) | 0002, 0019 | SPECLINE | 7 |
 | 20 | The cited table id exists in the cited document and is captioned for this class | 0002 | CITATION | 1, 7 |
@@ -918,7 +924,16 @@ confirmation, leave the class in the deferred-9b state (**Rule 0017.2**).
 ## Rule 0007 — Package Location & File Shape *(formerly Rule 8)*
 
 The class is defined in the module matching its spec `Package` row (`M2::…::Pkg` →
-`…/Pkg.py` or `…/Pkg/__init__.py`). Decide the file shape by whether the package has
+`…/Pkg.py` or `…/Pkg/__init__.py`). **Precedence:** the `Package` row of the spec table
+you sync from — the newest corpus carrying that table (Rule 0016.3), including an
+external PDF-only corpus — is authoritative. An XSD `mmt.packagePath` tag is a
+**fallback only** for a genuine XSD-only class (no table anywhere); it must **never**
+override a table's `Package` row, and the two may legitimately differ across releases
+as packages are relocated. Worked failure: `SoAdProtocolType` has R26-11 XSD
+`mmt.packagePath="...::Fibex::Fibex4Ethernet::ObsoleteModel"`, but the R4.0.3
+SystemTemplate PDF Table 5.87, p.198 (external corpus) gives
+`...::Fibex::Fibex4Ethernet::EthernetCommunication` — the PDF row wins, so the module is
+`EthernetCommunication.py`. Decide the file shape by whether the package has
 subpackages:
 
 - **Leaf package (no subpackages/directories of its own) → `Pkg.py`.** The class(es)
@@ -1551,7 +1566,20 @@ For each class K in the closure:
    **end-to-end against that release**: `p.NN` from its PDF, marker
    `# Spec verified: <release>`, and `release = <release>` on every checklist row
    (Rule 0002 / Rule 0012.1). K is **not** `missing` and **not** XSD-only.
-6. Not found in any corpus → record `source = missing`.
+6. **Not found in any `autosar/<release>/` corpus → search external PDF-only corpora
+   on disk before declaring the class missing or XSD-only.** Typical root:
+   `../autosar_standard/Classic_Platform/Releases/<release>/01_Standard/*.pdf`. Use
+   `pdf_page.py --root <dir>` (repeatable) or a direct pypdf caption scan over
+   `**/*.pdf` under each root; work newest-first by the release in the path. A hit
+   here is **not** XSD-only: record `source = <release> external pdf`, capture the
+   `Table N.M` id, `Note`, `Attribute`/`Literal` rows and `Package`/`Base` rows from
+   that PDF table, and sync end-to-end against it (`p.NN` from that PDF, marker
+   `# Spec verified: <release>`, `release = <release>` on every checklist row).
+   Worked case: `SoAdProtocolType` has no table in any `autosar/*/markdown` corpus,
+   but R4.0.3 `AUTOSAR_TPS_SystemTemplate.pdf` Table 5.87, p.198 (external corpus)
+   is an `Enumeration` table — syncing from it, not from the R23-11 XSD tag, is
+   correct.
+7. Not found in any corpus on disk → record `source = missing`.
 
 > **Class-scoped only.** The fallback switches the *whole class* to the older release.
 > If the class **has** a newest-release table but individual attributes exist only in

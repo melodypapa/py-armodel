@@ -263,6 +263,24 @@ def _corpora() -> Tuple[str, ...]:
     return tuple(corpora)
 
 
+@lru_cache(maxsize=None)
+def _external_pdf_roots() -> Tuple[Path, ...]:
+    """External PDF-only spec corpora on disk (no markdown index). CI-safe: no-op if absent."""
+    roots = []
+    for candidate in (_REPO_ROOT.parent / "autosar_standard",):
+        if candidate.is_dir():
+            roots.append(candidate)
+    return tuple(roots)
+
+
+def _external_doc_exists(doc: str) -> bool:
+    """True when an external PDF-only corpus ships ``<doc>.pdf`` (Rule 0016.3 step 6)."""
+    for root in _external_pdf_roots():
+        if any(root.rglob(doc + ".pdf")):
+            return True
+    return False
+
+
 def _xsd_path(release: str) -> Optional[Path]:
     """The release XSD, from the repo corpus first, then the bundled validation copy."""
     for rel in (Path("autosar") / release / "xsd", Path("src/armodel/validation/schemas") / release):
@@ -799,7 +817,10 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
                 corpus, docs = other, _spec_tables()[other]
                 break
     if doc not in docs:
-        rep.info("CITATION", "cited document %s is not in the %s corpus — verify the citation by hand" % (doc, corpus))
+        if _external_doc_exists(doc):
+            rep.info("CITATION", "cited document %s is not in the indexed corpora, but its PDF exists in an external PDF-only corpus — verify the citation by hand (Rule 0016.3 step 6; pdf_page.py --root)" % doc)
+        else:
+            rep.info("CITATION", "cited document %s is not in the %s corpus — verify the citation by hand" % (doc, corpus))
         return
     if table_id not in docs[doc]:
         # The same document is re-numbered across releases (Table 2.10 is the
@@ -810,6 +831,9 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
                 corpus, docs = other, _spec_tables()[other]
                 break
     if table_id not in docs[doc]:
+        if _external_doc_exists(doc):
+            rep.info("CITATION", "Table %s of %s is not in the indexed corpora, but %s.pdf exists in an external PDF-only corpus — verify the citation by hand (Rule 0016.3 step 6; pdf_page.py --root)" % (table_id, doc, doc))
+            return
         rep.fail("CITATION", "`# Spec:` cites %s, Table %s, but that document has no such table — the citation cannot be verified" % (doc, table_id))
         return
     captions = docs[doc][table_id]
