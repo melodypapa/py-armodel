@@ -1337,6 +1337,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
     SecureCommunicationPropsSet,
     SecuredIPdu,
     SegmentPosition,
+    SignalIPduCounter,
     SignalIPduReplication,
     StaticPart,
     SystemSignal,
@@ -20913,6 +20914,19 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(spec_tag, "I-PDU-TIMING")
             self.writeIPduTiming(child_element, timing)
 
+    def setSignalIPduCounter(self, element: ET.Element, counter: Optional[SignalIPduCounter]):
+        if counter is not None:
+            counters_tag = ET.SubElement(element, "PDU-COUNTERS")
+            self.writeSignalIPduCounter(counters_tag, counter)
+
+    def writeSignalIPduCounter(self, element: ET.Element, counter: SignalIPduCounter):
+        self.logger.debug("Write SignalIPduCounter")
+        child_element = ET.SubElement(element, "SIGNAL-I-PDU-COUNTER")
+        self.writeARObject(child_element, counter)
+        self.setChildElementOptionalIntegerValue(child_element, "PDU-COUNTER-SIZE", counter.getPduCounterSize())
+        self.setChildElementOptionalIntegerValue(child_element, "PDU-COUNTER-START-POSITION", counter.getPduCounterStartPosition())
+        self.setChildElementOptionalIntegerValue(child_element, "PDU-COUNTER-THRESHOLD", counter.getPduCounterThreshold())
+
     def setSignalIPduReplication(self, element: ET.Element, replication: Optional[SignalIPduReplication]):
         if replication is not None:
             replications_tag = ET.SubElement(element, "PDU-REPLICATIONS")
@@ -20935,6 +20949,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeIPdu(child_element, ipdu)
         self.setISignalIPduIPduTimingSpecification(child_element, ipdu.getIPduTimingSpecification())
         self.writeISignalToPduMappings(child_element, ipdu)
+        self.setSignalIPduCounter(child_element, ipdu.getPduCounter())
         self.setSignalIPduReplication(child_element, ipdu.getPduReplication())
         self.setChildElementOptionalIntegerValue(child_element, "UNUSED-BIT-PATTERN", ipdu.getUnusedBitPattern())
 

@@ -1620,6 +1620,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
     SecuredPduHeaderEnum,
     SegmentPosition,
     RxAcceptContainedIPduEnum,
+    SignalIPduCounter,
     SignalIPduReplication,
     StaticPart,
     SystemSignal,
@@ -19121,6 +19122,21 @@ class ARXMLParser(AbstractARXMLParser):
             self.readIPduTiming(child_element, timing)
         return timing
 
+    def getSignalIPduCounter(self, element: ET.Element) -> Optional[SignalIPduCounter]:
+        counter = None
+        child_element = self.find(element, "PDU-COUNTERS/SIGNAL-I-PDU-COUNTER")
+        if child_element is not None:
+            counter = SignalIPduCounter()
+            self.readSignalIPduCounter(child_element, counter)
+        return counter
+
+    def readSignalIPduCounter(self, element: ET.Element, counter: SignalIPduCounter):
+        self.logger.debug("Read SignalIPduCounter")
+        self.readARObject(element, counter)
+        counter.setPduCounterSize(self.getChildElementOptionalIntegerValue(element, "PDU-COUNTER-SIZE"))
+        counter.setPduCounterStartPosition(self.getChildElementOptionalIntegerValue(element, "PDU-COUNTER-START-POSITION"))
+        counter.setPduCounterThreshold(self.getChildElementOptionalIntegerValue(element, "PDU-COUNTER-THRESHOLD"))
+
     def getSignalIPduReplication(self, element: ET.Element) -> Optional[SignalIPduReplication]:
         replication = None
         child_element = self.find(element, "PDU-REPLICATIONS/SIGNAL-I-PDU-REPLICATION")
@@ -19178,6 +19194,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIPdu(element, ipdu)
         ipdu.setIPduTimingSpecification(self.getISignalIPduIPduTimingSpecification(element))
         self.readISignalToPduMappings(element, ipdu)
+        ipdu.setPduCounter(self.getSignalIPduCounter(element))
         ipdu.setPduReplication(self.getSignalIPduReplication(element))
         ipdu.setUnusedBitPattern(self.getChildElementOptionalIntegerValue(element, "UNUSED-BIT-PATTERN"))
 
