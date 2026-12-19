@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 892 | 45.1% |
+| [x] Done | 893 | 45.2% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
-| [ ] Implemented | 97 | 4.9% |
+| [ ] Implemented | 96 | 4.9% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 35 | 1.8% |
 
@@ -1681,7 +1681,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SlParagraph`                                           | R23-11               | [x] Done    | b7748b3e50                               | Group3           |
 | `SoAdConfig`                                            | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `SoAdConnectorType`                                     | R23-11               | [ ] Pending | N/A                                      | Group37          |
-| `SoAdProtocolType`                                      | R23-11               | [ ] Implemented| N/A                                      | Group37          |
+| `SoAdProtocolType`                                      | R4.0.3               | [x] Done    | c0af49ef6c                               | Group37          |
 | `SoAdRoutingGroup`                                      | R23-11               | [x] Done    | 24f9dd86bd                               | Group20          |
 | `SoConIPduIdentifier`                                   | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `SocketAddress`                                         | R23-11               | [ ] Deferred| N/A                                      | Group32          |
