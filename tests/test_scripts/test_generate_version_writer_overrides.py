@@ -19,6 +19,19 @@ def test_generated_sections_are_up_to_date():
     assert generator.main(["generate_version_writer_overrides.py", "--check"]) == 0
 
 
+def test_base_functions_cover_the_r4x_base_file():
+    import ast
+
+    assert generator.BASE_WRITER_R4X == REPO_ROOT / "src/armodel/writer/base_arxml_writer_r4x.py"
+    base = generator._base_functions()
+    assert generator._BASE_FUNCTIONS is not None
+    assert "save" in base
+    r4x_path = REPO_ROOT / "src/armodel/writer/base_arxml_writer_r4x.py"
+    tree = ast.parse(r4x_path.read_text(encoding="utf-8"))
+    r4x_names = {node.name for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)}
+    assert all(name in base for name in r4x_names)
+
+
 def test_generation_is_deterministic():
     assert generator.build_all() == generator.build_all()
 

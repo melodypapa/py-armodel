@@ -30,7 +30,10 @@ from typing import Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parent.parent
 MODELS_DIR = ROOT / "src" / "armodel" / "models"
 PARSER_PATH = ROOT / "src" / "armodel" / "parser" / "arxml_parser.py"
-WRITER_PATH = ROOT / "src" / "armodel" / "writer" / "arxml_writer.py"
+WRITER_PATHS = (
+    ROOT / "src" / "armodel" / "writer" / "arxml_writer.py",
+    ROOT / "src" / "armodel" / "writer" / "base_arxml_writer_r4x.py",
+)
 CORPORA = [
     ("R23-11", ROOT / "autosar" / "R23-11" / "markdown"),
     ("R4.3.1", ROOT / "autosar" / "R4.3.1" / "markdown"),
@@ -346,7 +349,7 @@ def build_dump() -> List[Dict]:
     """Full per-class data for the Rule 0023 re-sync rewriter."""
     blocks = collect_legacy_blocks()
     parser_text = PARSER_PATH.read_text(encoding="utf-8", errors="replace")
-    writer_text = WRITER_PATH.read_text(encoding="utf-8", errors="replace")
+    writer_text = "\n".join(path.read_text(encoding="utf-8", errors="replace") for path in WRITER_PATHS if path.exists())
     names = {cls for _, cls, _ in blocks}
     index = build_spec_index(names)
     caption_index = build_caption_index(names)
@@ -413,7 +416,7 @@ def main() -> int:
 
     blocks = collect_legacy_blocks()
     parser_text = PARSER_PATH.read_text(encoding="utf-8", errors="replace")
-    writer_text = WRITER_PATH.read_text(encoding="utf-8", errors="replace")
+    writer_text = "\n".join(path.read_text(encoding="utf-8", errors="replace") for path in WRITER_PATHS if path.exists())
 
     names = {cls for _, cls, _ in blocks}
     index = build_spec_index(names)

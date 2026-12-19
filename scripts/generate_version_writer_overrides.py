@@ -33,6 +33,7 @@ except ImportError:  # Python 3.8
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BASE_WRITER = REPO_ROOT / "src/armodel/writer/arxml_writer.py"
+BASE_WRITER_R4X = REPO_ROOT / "src/armodel/writer/base_arxml_writer_r4x.py"
 VERSION_WRITERS: Dict[str, Path] = {
     "R4.3.1": REPO_ROOT / "src/armodel/writer/arxml_writer_r4_3_1.py",
     "R23-11": REPO_ROOT / "src/armodel/writer/arxml_writer_r23_11.py",
@@ -193,7 +194,12 @@ _BASE_FUNCTIONS: Optional[Dict[str, ast.FunctionDef]] = None
 def _base_functions() -> Dict[str, ast.FunctionDef]:
     global _BASE_FUNCTIONS
     if _BASE_FUNCTIONS is None:
-        _BASE_FUNCTIONS = {node.name: node for node in ast.walk(ast.parse(BASE_WRITER.read_text())) if isinstance(node, ast.FunctionDef)}
+        functions: Dict[str, ast.FunctionDef] = {}
+        for path in (BASE_WRITER, BASE_WRITER_R4X):
+            for node in ast.walk(ast.parse(path.read_text())):
+                if isinstance(node, ast.FunctionDef):
+                    functions[node.name] = node
+        _BASE_FUNCTIONS = functions
     return _BASE_FUNCTIONS
 
 
