@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 898 | 45.4% |
+| [x] Done | 899 | 45.5% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
-| [ ] Implemented | 93 | 4.7% |
+| [ ] Implemented | 92 | 4.7% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 33 | 1.7% |
 
@@ -972,7 +972,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `Field`                                                 | R23-11               | [x] Done    | d31cad4d7e                               | Group11          |
 | `FileInfoComment`                                       | R23-11               | [x] Done    | c62e1c8943                               | Group1           |
 | `FilterDebouncingEnum`                                  | R23-11               | [ ] Deferred| c23b544607                               | Group27          |
-| `FirewallActionEnum`                                    | AUTOSAR_00052.xsd    | [ ] Implemented| ab2daa7785                               | Group3           |
+| `FirewallActionEnum`                                    | R26-11               | [x] Done    | ab2daa7785                               | Group3           |
 | `FirewallRule`                                          | R23-11               | [x] Deferred| 00d011d4ad                               | Group1           |
 | `FirewallRuleProps`                                     | R23-11               | [ ] Implemented| 89039bf2bb                               | Group7           |
 | `FlatInstanceDescriptor`                                | R23-11               | [x] Done    | 9db34796eb                               | Group1           |
