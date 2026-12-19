@@ -12,13 +12,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 897 | 45.4% |
+| [x] Done | 898 | 45.4% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
 | [ ] Implemented | 96 | 4.9% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 31 | 1.6% |
+| [ ] Pending | 30 | 1.5% |
 
 | Class Name                                              | Standard / XSD       | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -1642,7 +1642,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SensorActuatorSwComponentType`                         | R23-11               | [ ] Deferred| 5395714191                               | Group29          |
 | `SeparateSignalPath`                                    | R23-11               | [ ] Deferred| N/A                                      | Group31          |
 | `SequenceCounterMapping`                                | R4.1.3               | [x] Done    | 4e623c2775                               | Group37          |
-| `SerializationTechnology`                               | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
+| `SerializationTechnology`                               | R4.2.1               | [x] Done    | dd00f3dc28                               | Group37          |
 | `ServerArgumentImplPolicyEnum`                          | R23-11               | [ ] Deferred| f045532a3c                               | Group27          |
 | `ServerCallPoint`                                       | R23-11               | [x] Done    | 774620a3b1                               | Group2           |
 | `ServerComSpec`                                         | R23-11               | [ ] Deferred| c0dcb9aff0                               | Group27          |

@@ -2178,7 +2178,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **25/59** completed
+Status: **26/59** completed
 
 | Class Name                                             | Standard / XSD    | Status          | Commit ID  |
 | ------------------------------------------------------ | ----------------- | --------------- | ---------- |
@@ -2229,7 +2229,7 @@ Status: **25/59** completed
 | `RemotingTechnologyEnum`                               | R4.1.3            | [ ] Pending     | N/A        |
 | `ReportBehaviorEnum`                                   | R4.3.1            | [ ] Pending     | d53292f510 |
 | `SequenceCounterMapping`                               | R4.1.3            | [x] Done        | 4e623c2775 |
-| `SerializationTechnology`                              | R4.1.3            | [ ] Pending     | N/A        |
+| `SerializationTechnology`                              | R4.2.1            | [x] Done        | dd00f3dc28 |
 | `SignalBasedMethodToISignalTriggeringMapping`          | R22-11            | [x] Done        | d53292f510 |
 | `SignalIPduCounter`                                    | R4.3.1            | [x] Done        | 395f8f8ffb |
 | `SignalIPduReplication`                                | R4.3.1            | [x] Done        | 0d90b5a95c |
