@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 895 | 45.3% |
+| [x] Done | 896 | 45.3% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
-| [ ] Implemented | 96 | 4.9% |
+| [ ] Implemented | 95 | 4.8% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 33 | 1.7% |
 
@@ -24,7 +24,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
 | `ARElement`                                             | R23-11               | [x] Done    | 61c85fa794                               | Group1           |
 | `ARObject`                                              | R23-11               | [x] Done    | 78ae363c75                               | Group1           |
-| `ARPackage`                                             | R23-11               | [x] Done    | 92542a5907                               | Group1           |
+| `ARPackage`                                             | R23-11               | [x] Done    | 360648178f                               | Group1           |
 | `AUTOSAR`                                               | R23-11               | [x] Done    | 74f4d3c80a                               | Group1           |
 | `AbsoluteTolerance`                                     | R23-11               | [ ] Deferred| a371d1ab84                               | Group31          |
 | `AbstractAccessPoint`                                   | R23-11               | [x] Done    | e3d1262da1                               | Group22          |
@@ -187,7 +187,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswInterruptCategory`                                  | R23-11               | [x] Done    | 87a572d24b                               | Group22          |
 | `BswInterruptEntity`                                    | R23-11               | [x] Done    | f19be09d07                               | Group13          |
 | `BswInterruptEvent`                                     | R23-11               | [x] Done    | acf1e772ac                               | Group22          |
-| `BswMgrNeeds`                                           | R23-11               | [x] Done    | 628464ed64                               | Group4           |
+| `BswMgrNeeds`                                           | R23-11               | [x] Done    | 73f290c310                               | Group4           |
 | `BswModeManagerErrorEvent`                              | R23-11               | [x] Done    | 91083c1916                               | Group13          |
 | `BswModeReceiverPolicy`                                 | R23-11               | [x] Done    | 2b15f92b16                               | Group22          |
 | `BswModeSenderPolicy`                                   | R23-11               | [x] Done    | af6d69bbfa                               | Group22          |
@@ -418,7 +418,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `CryptoServicePrimitive`                                | R23-11               | [x] Done    | b609d72d59                               | Group6           |
 | `CryptoServiceQueue`                                    | R23-11               | [ ] Deferred| eeb832d638                               | Group31          |
 | `CryptoSignatureScheme`                                 | R23-11               | [x] Done    | 1eaeb5800b                               | Group6           |
-| `CseCodeType`                                           | R23-11               | [x] Done    | 33e3524e31                               | Group21          |
+| `CseCodeType`                                           | R23-11               | [x] Done    | N/A                                      | Group21          |
 | `CycleCounter`                                          | R23-11               | [x] Done    | 75683a2ede                               | Group5           |
 | `CycleRepetition`                                       | R23-11               | [x] Done    | 75683a2ede                               | Group5           |
 | `CycleRepetitionType`                                   | R23-11               | [x] Done    | bf6cb0f022                               | Group5           |
@@ -809,7 +809,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DoIpTpConnection`                                      | R23-11               | [x] Done    | b71da200f5                               | Group20          |
 | `DocumentElementScope`                                  | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `DocumentViewSelectable`                                | R23-11               | [x] Done    | ba2c324b39                               | Group3           |
-| `DocumentationBlock`                                    | R23-11               | [x] Done    | 7edaa72c74                               | Group21          |
+| `DocumentationBlock`                                    | R23-11               | [x] Done    | N/A                                      | Group21          |
 | `DocumentationContext`                                  | R23-11               | [x] Done    | 3fb4aa869c                               | Group21          |
 | `DtcFormatTypeEnum`                                     | R4.3.1               | [x] Done    | f376d8339f                               | Group14          |
 | `DtcKindEnum`                                           | R4.3.1               | [x] Done    | 8b62eec625                               | Group14          |
@@ -930,7 +930,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `EthernetSwitchVlanIngressTagEnum`                      | R23-11               | [ ] Deferred| 0d682b9798                               | Group30          |
 | `EthernetWakeupSleepOnDatalineConfig`                   | R23-11               | [ ] Deferred| e795dd3dc6                               | Group30          |
 | `EthernetWakeupSleepOnDatalineConfigSet`                | R23-11               | [ ] Deferred| 2065193be7                               | Group30          |
-| `EvaluatedVariantSet`                                   | R23-11               | [x] Done    | 2497bb0d7f                               | Group21          |
+| `EvaluatedVariantSet`                                   | R23-11               | [x] Done    | N/A                                      | Group21          |
 | `EventAcceptanceStatusEnum`                             | R23-11               | [x] Done    | b41f6ecacf                               | Group29          |
 | `EventControlledTiming`                                 | R23-11               | [x] Done    | 1649678501                               | Group15          |
 | `EventGroupControlTypeEnum`                             | R23-11               | [ ] Deferred| N/A                                      | Group32          |
@@ -1261,7 +1261,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `LinTpNode`                                             | R23-11               | [ ] Deferred| N/A                                      | Group33          |
 | `LinUnconditionalFrame`                                 | R23-11               | [ ] Deferred| b9e186e5a4                               | Group31          |
 | `Linker`                                                | R23-11               | [x] Done    | 20003dc3cc                               | Group1           |
-| `List`                                                  | R23-11               | [x] Done    | dbf3446b07                               | Group21          |
+| `List`                                                  | R23-11               | [x] Done    | N/A                                      | Group21          |
 | `ListEnum`                                              | R23-11               | [x] Done    | 0623068af8                               | Group9           |
 | `LogAndTraceMessageCollectionSet`                       | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `LogTraceDefaultLogLevelEnum`                           | R23-11               | [x] Done    | f1eb819e47                               | Group5           |
@@ -1357,7 +1357,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `MultiLanguageOverviewParagraph`                        | R23-11               | [x] Done    | 8294e5eeab                               | Group22          |
 | `MultiLanguageParagraph`                                | R23-11               | [x] Done    | 77074563dc                               | Group3           |
 | `MultiLanguagePlainText`                                | R23-11               | [x] Done    | 53af1b9a63                               | Group22          |
-| `MultiLanguageVerbatim`                                 | R23-11               | [x] Done    | e3087c471e                               | Group21          |
+| `MultiLanguageVerbatim`                                 | R23-11               | [x] Done    | N/A                                      | Group21          |
 | `MultidimensionalTime`                                  | R23-11               | [x] Done    | b572582c11                               | Group8           |
 | `MultilanguageLongName`                                 | R23-11               | [x] Done    | 87855dea47                               | Group3           |
 | `MultilanguageReferrable`                               | R23-11               | [x] Done    | 7c7157a02b                               | Group1           |
@@ -1478,7 +1478,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `PostBuildVariantCriterionValue`                        | R23-11               | [x] Done    | 8af1088fd2                               | Group8           |
 | `PostBuildVariantCriterionValueSet`                     | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `PredefinedChapter`                                     | R23-11               | [x] Done    | 0af25ab2e5                               | Group22          |
-| `PredefinedVariant`                                     | R23-11               | [x] Done    | f3c6350ab5                               | Group21          |
+| `PredefinedVariant`                                     | R23-11               | [x] Done    | N/A                                      | Group21          |
 | `PrimitiveAttributeCondition`                           | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `PrimitiveAttributeTailoring`                           | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `PrivacyLevel`                                          | R23-11               | [x] Done    | fb222ae5b2                               | Group5           |
@@ -1518,7 +1518,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ReferenceTailoring`                                    | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `ReferenceValueSpecification`                           | R23-11               | [ ] Deferred| 8186029562                               | Group28          |
 | `Referrable`                                            | R23-11               | [x] Done    | 4e60d3a344                               | Group21          |
-| `ReferrableSubtypesEnum`                                | R23-11               | [x] Done    | a097cb3d4f                               | Group21          |
+| `ReferrableSubtypesEnum`                                | R23-11               | [x] Done    | N/A                                      | Group21          |
 | `RegularExpression`                                     | R23-11               | [x] Done    | 50da7d5e2a                               | Group21          |
 | `RelativeTolerance`                                     | R23-11               | [ ] Deferred| 358656e2a4                               | Group31          |
 | `RemotingTechnology`                                    | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
@@ -1592,7 +1592,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SdgAggregationWithVariation`                           | R23-11               | [ ] Deferred| 207e9e3241                               | Group21          |
 | `SdgAttribute`                                          | R23-11               | [x] Done    | 41952ae2fd                               | Group21          |
 | `SdgClass`                                              | R23-11               | [ ] Deferred| cfa7402dec                               | Group21          |
-| `SdgDef`                                                | R23-11               | [x] Done    | c7d3958065                               | Group21          |
+| `SdgDef`                                                | R23-11               | [x] Done    | N/A                                      | Group21          |
 | `SdgElementWithGid`                                     | R23-11               | [x] Done    | f7d552948b                               | Group21          |
 | `SdgForeignReference`                                   | R23-11               | [x] Done    | 13929a0060                               | Group21          |
 | `SdgForeignReferenceWithVariation`                      | R23-11               | [ ] Deferred| b9f42c0d6e                               | Group21          |
@@ -1688,7 +1688,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SocketConnectionBundle`                                | R4.3.1               | [x] Done    | 01f37f105c                               | Group16          |
 | `SocketConnectionIpduIdentifier`                        | R4.3.1               | [ ] Implemented| c02cad3bb9                               | Group16          |
 | `SocketConnectionIpduIdentifierSet`                     | R23-11               | [ ] Deferred| N/A                                      | Group32          |
-| `SoftwareClusterDoipDiagnosticAddress`                  | AUTOSAR_00052.xsd    | [ ] Implemented| f433dec79d                               | Group37          |
+| `SoftwareClusterDoipDiagnosticAddress`                  | R22-11               | [x] Done    | 4704967b69                               | Group37          |
 | `SoftwareContext`                                       | R23-11               | [x] Done    | 45cf952f36                               | Group20          |
 | `SomeipProtocolRule`                                    | AUTOSAR_00052.xsd    | [ ] Implemented| ebb82db445                               | Group20          |
 | `SomeipSdClientEventGroupTimingConfig`                  | R23-11               | [ ] Deferred| N/A                                      | Group32          |
@@ -1708,7 +1708,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `StateDependentFirewall`                                | R23-11               | [ ] Deferred| N/A                                      | Group33          |
 | `StaticPart`                                            | R23-11               | [x] Done    | 206cf29517                               | Group5           |
 | `StaticSocketConnection`                                | R23-11               | [ ] Deferred| N/A                                      | Group32          |
-| `Std`                                                   | R23-11               | [x] Done    | 701ec32dc1                               | Group3           |
+| `Std`                                                   | R23-11               | [x] Done    | c53a240809                               | Group3           |
 | `StorageConditionStatusEnum`                            | R23-11               | [x] Done    | 89407b6f0f                               | Group29          |
 | `StreamFilterIEEE1722Tp`                                | R23-11               | [ ] Deferred| cc74587e4b                               | Group30          |
 | `StreamFilterIpv4Address`                               | R23-11               | [ ] Deferred| da459aa3b7                               | Group30          |
@@ -1979,7 +1979,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `VariationPointProxy`                                   | R23-11               | [ ] Deferred| 128ce8e538                               | Group29          |
 | `VariationRestrictionWithSeverity`                      | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `VendorSpecificServiceNeeds`                            | R23-11               | [x] Done    | a25f9a7718                               | Group5           |
-| `VerbatimStringPlain`                                   | R23-11               | [x] Done    | afa307b282                               | Group21          |
+| `VerbatimStringPlain`                                   | R23-11               | [x] Done    | N/A                                      | Group21          |
 | `VerificationStatusIndicationModeEnum`                  | R23-11               | [x] Done    | ed19e28c58                               | Group29          |
 | `VfbTiming`                                             | R23-11               | [ ] Deferred| N/A                                      | Group35          |
 | `ViewMap`                                               | R23-11               | [x] Done    | 92ba51c0c1                               | Group22          |
@@ -1993,7 +1993,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `WorstCaseHeapUsage`                                    | R23-11               | [x] Done    | a55d2092d0                               | Group22          |
 | `WorstCaseStackUsage`                                   | R23-11               | [x] Done    | 5692e873a3                               | Group20          |
 | `XcpPdu`                                                | R4.1.3               | [x] Done    | e6a21251e2                               | Group37          |
-| `Xdoc`                                                  | R23-11               | [x] Done    | 701ec32dc1                               | Group3           |
+| `Xdoc`                                                  | R23-11               | [x] Done    | 294c8aae2c                               | Group3           |
 | `Xfile`                                                 | R23-11               | [x] Done    | 7038ce5574                               | Group3           |
 | `XmlSpaceEnum`                                          | AUTOSAR_00052.xsd    | [ ] Implemented| ec544e7988                               | Group8           |
 | `Xref`                                                  | R23-11               | [x] Done    | db2b4fe059                               | Group3           |
