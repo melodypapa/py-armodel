@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 899 | 45.5% |
+| [x] Done | 900 | 45.5% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
-| [ ] Implemented | 92 | 4.7% |
+| [ ] Implemented | 91 | 4.6% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 33 | 1.7% |
 
@@ -204,7 +204,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswOperationInvokedEvent`                              | R23-11               | [x] Done    | dc465f6b33                               | Group22          |
 | `BswOsTaskExecutionEvent`                               | R23-11               | [x] Done    | 2b4b89810a                               | Group22          |
 | `BswParameterPolicy`                                    | AUTOSAR_00052.xsd    | [ ] Implemented| eceaef9296                               | Group4           |
-| `BswPerInstanceMemoryPolicy`                            | AUTOSAR_00052.xsd    | [ ] Implemented| b89ad783a3                               | Group4           |
+| `BswPerInstanceMemoryPolicy`                            | R26-11               | [x] Done    | b89ad783a3                               | Group4           |
 | `BswQueuedDataReceptionPolicy`                          | R23-11               | [x] Done    | 254de705ea                               | Group13          |
 | `BswReleasedTriggerPolicy`                              | AUTOSAR_00052.xsd    | [ ] Implemented| 04498e5b27                               | Group4           |
 | `BswSchedulableEntity`                                  | R23-11               | [x] Done    | d2e2d7903d                               | Group22          |
