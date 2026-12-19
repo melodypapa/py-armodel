@@ -8089,6 +8089,31 @@ class RtpTp(TransportProtocolConfiguration):
         return self
 
 
+class RemotingTechnologyEnum(AREnum):
+    """
+    Remoting technology identifier.
+    """
+
+    # RemotingTechnologyEnum method parity checklist:
+    # Spec: R4.2.1/AUTOSAR_TPS_SystemTemplate.pdf, Table 6.154, p.296 (R4.2.1; no R23-11 table)
+    # Spec verified: R4.2.1
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.2.1
+
+    # AUTOSAR Client Server is used as remote technology.
+    # Active in R4.2.1 Table 6.154 and R4.3.1 XSD (atp.EnumerationValue=0); removed in R23-11 XSD.
+    # PDF table Description cell is empty; description sourced from XSD xsd:documentation.
+    AR_CLIENT_SERVER = "AR--CLIENT--SERVER"
+
+    # SOME/IP is used as remote technology.
+    # Active in R4.2.1 Table 6.154 and R4.3.1 XSD (atp.EnumerationValue=1); removed in R23-11 XSD.
+    # PDF table Description cell is empty; description sourced from XSD xsd:documentation.
+    SOMEIP = "SOMEIP"
+
+    def __init__(self):
+        super().__init__((RemotingTechnologyEnum.AR_CLIENT_SERVER, RemotingTechnologyEnum.SOMEIP))
+
+
 # Runtime import breaking the EthernetTopology <-> ServiceInstances cycle: InitialSdDelayConfig and RequestResponseDelay
 # are referenced by annotations in this module and must resolve in its runtime globals for typing.get_type_hints
 # (Rule 0003). ServiceInstances defines both before its own import of this module (Rule 0005).

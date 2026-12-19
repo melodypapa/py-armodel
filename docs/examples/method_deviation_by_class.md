@@ -5898,3 +5898,18 @@ No deviations — all four Table 4.2 `Attribute` rows modeled 1:1 in displayed o
 | — *(module)* | — | — | — | class | Queue hint "resolve at Step 3 (XSD carries no spec-package comment)" resolved from the R4.3.1 PDF Package row `M2::AUTOSARTemplates::CommonStructure::ServiceNeeds` ⇒ existing `ServiceNeeds.py` (Rule 0007). |
 
 **Note:** Synced 2026-12-19 from R4.3.1 Table 13.38 (p.260 confirmed with `pdf_page.py`), the newest corpus carrying the table; table body renders as an image in markdown and was extracted from the PDF via `pypdf`. Header `Enumeration` ⇒ `AREnum` (backlog `ARObject` hint overridden, Rule 0015). Class Note and both literal descriptions copied verbatim (programmatic diff MATCH). Standalone enum ⇒ Steps 5/6 N/A. Marker withheld pending explicit 9b confirmation.
+
+
+## `RemotingTechnologyEnum`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.2.1)  | **page:** 296 (Table 6.154)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::Fibex::Fibex4Ethernet::EthernetTopology`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/Fibex/Fibex4Ethernet/EthernetTopology.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `RemotingTechnologyEnum` (class) | `AREnum` | `RemotingTechnologyEnum` | Enumeration | class | `legacy (R4.2.1 Table 6.154, p.296); removed in R23-11, kept because the R23-11 XSD still declares it` — simpleType `REMOTING-TECHNOLOGY-ENUM--SIMPLE` (`AUTOSAR_00052.xsd` L141611) `atp.Status="removed"`; R4.1.3 Table 6.141 also carries it (R4.2.1 newer, Rule 0016.3). |
+| `AR_CLIENT_SERVER` / `SOMEIP` | str wire tokens | `ar_client_server` / `someip` | — | literal | Active in the R4.2.1 PDF table and R4.3.1 XSD (`atp.EnumerationValue=0/1`); `atp.Status="removed"` in R23-11 XSD (`atp.EnumerationLiteralIndex=0/1`) — both stay active per Rule 0011. Python values are the XSD wire tokens `AR--CLIENT--SERVER`/`SOMEIP` (Rule 0031), not the PDF camelCase names. |
+| — *(literal descriptions)* | — | — | — | class | Both PDF tables (R4.1.3 Table 6.141, R4.2.1 Table 6.154) render the literal Description cells **empty**; literal descriptions sourced from the XSD `xsd:documentation` ("AUTOSAR Client Server is used as remote technology." / "SOME/IP is used as remote technology."). PDF class Note "Remoting technology identiﬁer." (ligature `ﬁ`→`fi`) kept verbatim. |
+| — *(module)* | — | — | — | class | Queue hint "resolve at Step 3 (XSD carries no spec-package comment)" resolved from the R4.2.1 PDF Package row `M2::AUTOSARTemplates::SystemTemplate::Fibex::Fibex4Ethernet::Ethernet Topology` (space-wrap → `EthernetTopology`) ⇒ existing `Fibex4Ethernet/EthernetTopology.py` (Rule 0007). |
+
+**Note:** Synced 2026-12-19 from R4.2.1 Table 6.154 (p.296 confirmed with `pdf_page.py`), the newest corpus carrying the table; table body renders as an image and was extracted from the PDF via `pypdf`. Header `Enumeration` ⇒ `AREnum` (backlog `ARObject` hint overridden, Rule 0015). Class Note and wire-token literals verified; `test_enum_xsd_gate.py` green across both releases. Standalone enum ⇒ Steps 5/6 N/A. Marker withheld pending explicit 9b confirmation.
