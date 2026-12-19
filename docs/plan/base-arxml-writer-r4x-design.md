@@ -124,8 +124,10 @@ Its test, `tests/test_scripts/test_analyze_base_arxml_writer_r4x.py`, covers the
 Therefore:
 
 - The import block of `arxml_writer.py` stays byte-identical. The file keeps its ruff per-file ignores (`I001`, `E402`) and gains `F401`, because 692 of its 1,583 names are then used only through re-export.
-- The base imports the 1,084 names it needs the same way the release writers do: `from armodel.writer.arxml_writer import (...)`.
-- The release writers' imports do not change.
+- ~~The base imports the 1,084 names it needs the same way the release writers do: `from armodel.writer.arxml_writer import (...)`.~~
+- ~~The release writers' imports do not change.~~
+
+**Post-implementation correction.** The re-export import chain was replaced with direct imports. `base_arxml_writer_r4x.py`, `arxml_writer_r4_3_1.py` and `arxml_writer_r23_11.py` now import model classes from their defining modules, in the order `arxml_writer.py` uses to avoid circular imports. With nothing re-exported, 696 unused imports were removed from `arxml_writer.py` and its `F401` ruff ignore was dropped. The override generator emits direct imports for newly needed names.
 
 ## ARXMLWriter becomes abstract
 

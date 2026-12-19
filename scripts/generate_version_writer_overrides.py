@@ -647,6 +647,49 @@ def _referenced_names(tree: ast.AST) -> Set[str]:
     return {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
 
 
+def _direct_import_lines(names: Set[str]) -> List[str]:
+    """Render names as direct imports from the modules that define them."""
+    tree = ast.parse(BASE_WRITER.read_text())
+    sources: Dict[str, str] = {}
+    order: List[str] = []
+    defined: Set[str] = set()
+    for node in tree.body:
+        if isinstance(node, ast.ImportFrom):
+            module = node.module or ""
+            for alias in node.names:
+                sources[alias.asname or alias.name] = module
+            if module and module not in order:
+                order.append(module)
+        elif isinstance(node, ast.Import):
+            for alias in node.names:
+                key = alias.asname or alias.name.split(".")[0]
+                source = "import:" + alias.name
+                sources[key] = source
+                if source not in order:
+                    order.append(source)
+        elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            for target in targets:
+                if isinstance(target, ast.Name):
+                    defined.add(target.id)
+        elif isinstance(node, (ast.ClassDef, ast.FunctionDef)):
+            defined.add(node.name)
+    order.append("armodel.writer.arxml_writer")
+    rendered: List[str] = []
+    for module in order:
+        group = sorted(
+            {name for name in names if sources.get(name, "armodel.writer.arxml_writer") == module},
+            key=_import_sort_key,
+        )
+        if not group:
+            continue
+        if module.startswith("import:"):
+            rendered.append("import %s as %s" % (module.split(":", 1)[1], group[0]))
+        else:
+            rendered.append("from %s import %s" % (module, ", ".join(group)))
+    return rendered
+
+
 def _merge_imports(text: str, needed: Set[str], path: Path) -> str:
     tree = ast.parse(text)
     bound = _module_bound_names(tree)
@@ -661,7 +704,7 @@ def _merge_imports(text: str, needed: Set[str], path: Path) -> str:
     if merge_at is None:
         if not extra:
             return text
-        insertion = ["from armodel.writer.arxml_writer import ("] + ["    %s," % name for name in sorted(extra, key=_import_sort_key)] + [")"]
+        insertion = _direct_import_lines(extra)
         last_import = 0
         for index, line in enumerate(lines):
             if line.startswith(("import ", "from ")):

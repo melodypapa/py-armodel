@@ -1,35 +1,29 @@
 """AUTOSAR R23-11 writer."""
 
-from typing import Optional
+import xml.etree.cElementTree as ET
+from typing import Optional, cast
 
-from armodel.writer.arxml_writer import (
-    ET,
-    CanTpChannel,
-    ClientServerArrayElementMapping,
-    ClientServerRecordElementMapping,
-    ClientServerToSignalGroupMapping,
-    ComFindServiceGrant,
-    ComFindServiceGrantDesign,
-    DataMapping,
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SignalBasedCommunication import SignalBasedMethodToISignalTriggeringMapping
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import (
     DiagnosticEventInfoNeeds,
     DiagnosticEventNeeds,
     DiagnosticRoutineNeeds,
     DiagnosticValueNeeds,
     DtcStatusChangeNotificationNeeds,
-    EcucConfigurationClassAffection,
-    EcucContainerDef,
-    EthGlobalTimeDomainProps,
-    GlobalTimeEthMaster,
-    Integer,
-    NmCluster,
-    SignalBasedMethodToISignalTriggeringMapping,
-    SignalIPduReplication,
-    SocketConnection,
-    SwcInternalBehavior,
-    SwRecordLayoutV,
-    UdpNmEcu,
-    cast,
 )
+from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucConfigurationClassAffection, EcucContainerDef
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import EthGlobalTimeDomainProps
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import GlobalTimeEthMaster
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior import SwcInternalBehavior
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerArrayElementMapping, ClientServerRecordElementMapping, ClientServerToSignalGroupMapping, DataMapping
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.ObsoleteModel import SocketConnection
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import SignalIPduReplication
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import NmCluster, UdpNmEcu
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import CanTpChannel
+from armodel.models.M2.MSR.DataDictionary.RecordLayout import SwRecordLayoutV
 from armodel.writer.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 

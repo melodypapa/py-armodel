@@ -1,54 +1,77 @@
 """AUTOSAR R4.3.1 writer."""
 
 import xml.etree.cElementTree as ET
-from typing import cast
+from typing import Optional, cast
 
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticEventNeeds
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.SignalServiceTranslation import SignalServiceTranslationPropsSet
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
-from armodel.writer.arxml_writer import (
-    AbstractAccessPoint,
-    AbstractCanCommunicationControllerAttributes,
-    AbstractServiceInstance,
-    ApplicationRecordElement,
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.CryptoDeployment import CryptoKeySlot
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SignalBasedCommunication import SignalBasedMethodToISignalTriggeringMapping
+from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import BswDataSendPolicy, BswInternalBehavior, BswTriggerDirectImplementation
+from armodel.models.M2.AUTOSARTemplates.CommonStructure import (
     ApplicationRuleBasedValueSpecification,
     ApplicationValueSpecification,
-    ARElement,
-    ARLiteral,
     ArrayValueSpecification,
-    BswDataSendPolicy,
-    BswInternalBehavior,
-    BswTriggerDirectImplementation,
-    CanControllerFdConfiguration,
-    CanFrameTriggering,
-    CanNmNode,
-    ClientComSpec,
-    ClientServerOperation,
-    Collection,
-    CommunicationConnector,
     CompositeRuleBasedValueSpecification,
-    CompositionSwComponentType,
-    CompuScale,
     ConstantReference,
-    ConsumedEventGroup,
-    ConsumedServiceInstance,
-    ContainedIPduProps,
-    ContainerIPdu,
-    CouplingElement,
-    CouplingPort,
-    CouplingPortConnection,
-    CouplingPortFifo,
-    CryptoKeySlot,
+    NumericalValueSpecification,
+    RecordValueSpecification,
+    ReferenceValueSpecification,
+    TextValueSpecification,
+)
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import NotAvailableValueSpecification, NumericalRuleBasedValueSpecification
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.ImplementationDataTypes import ImplementationDataType, ImplementationDataTypeElement
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import (
     CryptoServiceNeeds,
-    DataPrototypeInSystemInstanceRef,
-    DataPrototypeMapping,
-    DataPrototypeTransformationProps,
-    DiagnosticAccessPermission,
-    DiagnosticComControlClass,
+    DiagnosticEventNeeds,
+    DtcStatusChangeNotificationNeeds,
+    NvBlockNeeds,
+    ObdMonitorServiceNeeds,
+    SecureOnBoardCommunicationNeeds,
+    ServiceDependency,
+)
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.SignalServiceTranslation import SignalServiceTranslationPropsSet
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingConstraint.ExecutionOrderConstraint import EOCExecutableEntityRefGroup, ExecutionOrderConstraint
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription import TimingDescriptionEvent, TimingDescriptionEventChain
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventBsw import TDEventBswModeDeclaration, TDEventBswModule
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventBswInternalBehavior import TDEventBswInternalBehavior
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventCom import (
+    TDEventFrame,
+    TDEventFrameEthernet,
+    TDEventFrClusterCycleStart,
+    TDEventIPdu,
+    TDEventISignal,
+    TDEventTTCanCycleStart,
+)
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventComplex import TDEventComplex
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventSLLET import TDEventSLLETPort
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventSwcInternalBehavior import (
+    TDEventSwcInternalBehavior,
+    TDEventSwcInternalBehaviorReference,
+)
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventVfb import (
+    TDEventModeDeclaration,
+    TDEventOperation,
+    TDEventTrigger,
+    TDEventVariableDataPrototype,
+    TDEventVfb,
+    TDEventVfbReference,
+)
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingExtensions import TimingExtension
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticDataElement, DiagnosticParameter
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticComControlClass, DiagnosticResponseOnEventClass, DiagnosticSessionControlClass
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm import DiagnosticAccessPermission
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import DataPrototypeInSystemInstanceRef
+from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import EcucAbstractReferenceValue, EcucModuleConfigurationValues
+from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucAbstractReferenceDef, EcucContainerDef
+from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwPin
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import (
     DiagnosticComControlSpecificChannel,
     DiagnosticComControlSubNodeChannel,
-    DiagnosticConnectedIndicator,
-    DiagnosticDataElement,
+    DiagnosticMemoryDestination,
+    EthGlobalTimeDomainProps,
+    EthGlobalTimeManagedCouplingPort,
+)
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import (
+    ARElement,
     DiagnosticEvent,
     DiagnosticExtendedDataRecord,
     DiagnosticFreezeFrame,
@@ -56,120 +79,76 @@ from armodel.writer.arxml_writer import (
     DiagnosticIumpr,
     DiagnosticIumprGroup,
     DiagnosticMapping,
-    DiagnosticMemoryDestination,
     DiagnosticMemoryDestinationPrimary,
-    DiagnosticParameter,
     DiagnosticRequestOnBoardMonitoringTestResults,
-    DiagnosticRequestRoutineResults,
     DiagnosticResponseOnEvent,
-    DiagnosticResponseOnEventClass,
     DiagnosticSecurityAccess,
     DiagnosticServiceDataMapping,
     DiagnosticServiceSwMapping,
-    DiagnosticSessionControlClass,
     DiagnosticTestResult,
-    DoIpLogicAddress,
-    DtcStatusChangeNotificationNeeds,
-    EcucAbstractReferenceDef,
-    EcucAbstractReferenceValue,
-    EcucContainerDef,
-    EcucModuleConfigurationValues,
-    EcuInstance,
-    EndToEndTransformationComSpecProps,
-    EndToEndTransformationDescription,
-    EOCExecutableEntityRefGroup,
-    EthernetCommunicationConnector,
-    EthGlobalTimeDomainProps,
-    EthGlobalTimeManagedCouplingPort,
-    EventHandler,
-    ExecutionOrderConstraint,
     GlobalTimeDomain,
+)
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ElementCollection import Collection
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
+    DiagnosticConnectedIndicator,
+    DiagnosticRequestRoutineResults,
     GlobalTimeEthMaster,
     GlobalTimeMaster,
     GlobalTimeSlave,
-    HwPin,
     Identifiable,
-    ImplementationDataType,
-    ImplementationDataTypeElement,
-    InstantiationDataDefProps,
-    ISignalPort,
-    J1939NmCluster,
-    J1939NmNode,
-    LinCommunicationConnector,
-    LinErrorResponse,
-    LinPhysicalChannel,
-    LinSlaveConfig,
-    LinTpNode,
-    ModeSwitchEventTriggeredActivity,
-    NmCluster,
-    NonqueuedSenderComSpec,
-    NotAvailableValueSpecification,
-    NumericalRuleBasedValueSpecification,
-    NumericalValueSpecification,
-    NvBlockDataMapping,
-    NvBlockDescriptor,
-    NvBlockNeeds,
-    NvBlockSwComponentType,
-    ObdMonitorServiceNeeds,
-    Optional,
-    Pdu,
-    PduTriggering,
-    PhysicalChannel,
-    PncMapping,
+)
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ARLiteral, Integer
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.TagWithOptionalValue import TagWithOptionalValue
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Communication import ClientComSpec, NonqueuedSenderComSpec, ReceiverComSpec
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import NvBlockSwComponentType, RPortPrototype, SwComponentType
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition import CompositionSwComponentType
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.DataPrototypes import ApplicationRecordElement
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import ModeSwitchEventTriggeredActivity, NvBlockDataMapping, NvBlockDescriptor
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import ClientServerOperation, DataPrototypeMapping, SenderReceiverInterface
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.AccessCount import AbstractAccessPoint
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.InstantiationDataDefProps import InstantiationDataDefProps
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.RTEEvents import TimingEvent, TransformerHardErrorEvent
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.ServiceMapping import RoleBasedPortAssignment
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate import System, SystemMapping
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanCommunication import CanFrameTriggering
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopology import AbstractCanCommunicationControllerAttributes, CanControllerFdConfiguration
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import (
+    CouplingElement,
+    CouplingPort,
+    CouplingPortConnection,
+    CouplingPortFifo,
+    EthernetCommunicationConnector,
+    TcpTp,
+)
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.ServiceInstances import (
+    AbstractServiceInstance,
+    ConsumedEventGroup,
+    ConsumedServiceInstance,
+    EventHandler,
     ProvidedServiceInstance,
-    ReceiverComSpec,
-    RecordValueSpecification,
-    ReferenceValueSpecification,
-    RoleBasedPortAssignment,
-    RPortPrototype,
-    SecuredIPdu,
-    SecureOnBoardCommunicationNeeds,
-    SenderReceiverInterface,
-    ServiceDependency,
-    SignalBasedMethodToISignalTriggeringMapping,
     SoAdConfig,
     SocketAddress,
     SomeipSdClientEventGroupTimingConfig,
     SomeipSdClientServiceInstanceConfig,
     SomeipSdServerServiceInstanceConfig,
-    SomeipTpConfig,
-    SomeipTpConnection,
-    SOMEIPTransformationProps,
-    SwComponentType,
-    System,
-    SystemMapping,
-    TagWithOptionalValue,
-    TcpTp,
-    TDEventBswInternalBehavior,
-    TDEventBswModeDeclaration,
-    TDEventBswModule,
-    TDEventComplex,
-    TDEventFrame,
-    TDEventFrameEthernet,
-    TDEventFrClusterCycleStart,
-    TDEventIPdu,
-    TDEventISignal,
-    TDEventModeDeclaration,
-    TDEventOperation,
-    TDEventSLLETPort,
-    TDEventSwcInternalBehavior,
-    TDEventSwcInternalBehaviorReference,
-    TDEventTrigger,
-    TDEventTTCanCycleStart,
-    TDEventVariableDataPrototype,
-    TDEventVfb,
-    TDEventVfbReference,
-    TextValueSpecification,
-    TimingDescriptionEvent,
-    TimingDescriptionEventChain,
-    TimingEvent,
-    TimingExtension,
-    TopicContent,
-    TransformerHardErrorEvent,
-    TriggerIPduSendCondition,
-    TtcanAbsolutelyScheduledTiming,
-    UdpNmNode,
 )
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommunication import LinErrorResponse
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinTopology import LinCommunicationConnector, LinPhysicalChannel, LinSlaveConfig
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ttcan.TtcanCommunication import TtcanAbsolutelyScheduledTiming
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import ContainedIPduProps, ContainerIPdu, ISignalPort, Pdu, PduTriggering, SecuredIPdu
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication.Timing import TriggerIPduSendCondition
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreTopology import CommunicationConnector, EcuInstance, PhysicalChannel
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import CanNmNode, J1939NmCluster, J1939NmNode, NmCluster, UdpNmNode
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.PncMapping import PncMapping
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
+    DataPrototypeTransformationProps,
+    EndToEndTransformationComSpecProps,
+    EndToEndTransformationDescription,
+    SOMEIPTransformationProps,
+)
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import DoIpLogicAddress, LinTpNode, SomeipTpConfig, SomeipTpConnection
+from armodel.models.M2.MSR.AsamHdo.ComputationMethod import CompuScale
+from armodel.models.M2.MSR.Documentation.Chapters import TopicContent
 from armodel.writer.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 

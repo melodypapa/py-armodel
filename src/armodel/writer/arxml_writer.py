@@ -1,10 +1,7 @@
 import xml.etree.cElementTree as ET
-from typing import Any, List, Optional, Union, cast
+from typing import Any, List, Optional, cast
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR, FileInfoComment
-from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
-from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
-from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SoftwareDistribution import SoftwareClusterDoipDiagnosticAddress
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SignalBasedCommunication import SignalBasedMethodToISignalTriggeringMapping
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.CryptoDeployment import (
@@ -36,27 +33,12 @@ from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeploymen
     IdsPlatformInstantiation,
     IdsmModuleInstantiation,
 )
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import (
-    AtpBlueprintMapping,
-)
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.LifeCycles import LifeCycleState
-from armodel.models.M2.AUTOSARTemplates.StandardizationTemplate.BlueprintDedicated.PortInterfaceBlueprint import (
-    PortInterfaceBlueprintMapping,
-)
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.BlueprintDedicated.PortPrototypeBlueprint import (
-    PortPrototypeBlueprintMapping,
-)
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.BlueprintMapping import (
-    BlueprintMapping,
-    BlueprintMappingSet,
-)
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import (
     BswApiOptions,
     BswAsynchronousServerCallPoint,
     BswAsynchronousServerCallResultPoint,
     BswAsynchronousServerCallReturnsEvent,
-    BswBackgroundEvent,
-    BswCalledEntity,
     BswClientPolicy,
     BswDataReceivedEvent,
     BswDataReceptionPolicy,
@@ -64,22 +46,10 @@ from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import (
     BswDirectCallPoint,
     BswDistinguishedPartition,
     BswOsTaskExecutionEvent,
-    BswSchedulerNamePrefix,
-    BswEvent,
     BswExclusiveAreaPolicy,
-    BswExternalTriggerOccurredEvent,
     BswInternalBehavior,
-    BswInternalTriggeringPoint,
     BswInternalTriggeringPointPolicy,
-    BswInternalTriggerOccurredEvent,
-    BswInterruptEntity,
-    BswInterruptEvent,
     BswModeManagerErrorEvent,
-    BswModeReceiverPolicy,
-    BswModeSenderPolicy,
-    BswModeSwitchAckRequest,
-    BswModeSwitchedAckEvent,
-    BswModeSwitchEvent,
     BswModuleCallPoint,
     BswModuleEntity,
     BswOperationInvokedEvent,
@@ -87,62 +57,31 @@ from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import (
     BswPerInstanceMemoryPolicy,
     BswQueuedDataReceptionPolicy,
     BswReleasedTriggerPolicy,
-    BswSchedulableEntity,
-    BswScheduleEvent,
-    BswServiceDependency,
     BswSynchronousServerCallPoint,
-    BswTimingEvent,
-    BswTriggerDirectImplementation,
     BswVariableAccess,
-    RoleBasedBswModuleEntryAssignment,
 )
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticMapping.ServiceMapping import BswServiceDependencyIdent
-from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswImplementation import BswDebugInfo, BswImplementation
-from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import BswEntryRelationship, BswEntryRelationshipSet, BswModuleClientServerEntry, BswModuleDependency, BswModuleEntry
+from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import BswEntryRelationship, BswEntryRelationshipSet, BswModuleClientServerEntry
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswOverview import BswModuleDescription
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswOverview.InstanceRefs import ModeInBswModuleDescriptionInstanceRef
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import DataPrototypeInSystemInstanceRef, PModeInSystemInstanceRef, SwcServiceDependencyInCompositionInstanceRef
 from armodel.models.M2.AUTOSARTemplates.CommonStructure import (
     ApplicationRuleBasedValueSpecification,
-    ApplicationValueSpecification,
     ArrayValueSpecification,
     CompositeRuleBasedValueSpecification,
     ConstantReference,
-    ConstantSpecification,
-    NumericalValueSpecification,
     RecordValueSpecification,
-    ReferenceValueSpecification,
     RuleArguments,
     RuleBasedAxisCont,
     RuleBasedValueCont,
     RuleBasedValueSpecification,
-    TextValueSpecification,
-    ValueSpecification,
 )
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import (
-    ConstantSpecificationMapping,
-    ConstantSpecificationMappingSet,
-    NotAvailableValueSpecification,
-    NumericalOrText,
-    NumericalRuleBasedValueSpecification,
-)
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Filter import DataFilter
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.FlatMap import AliasNameAssignment, AliasNameSet, FlatInstanceDescriptor, FlatMap, RtePluginProps
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Implementation import Code, Compiler, DependencyOnArtifact, Implementation, ImplementationProps, Linker
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.ImplementationDataTypes import AbstractImplementationDataTypeElement, ImplementationDataType, ImplementationDataTypeElement
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import NotAvailableValueSpecification, NumericalRuleBasedValueSpecification
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.FlatMap import RtePluginProps
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Implementation import Code, Implementation
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.InternalBehavior import AbstractEvent, ExecutableEntity, ExecutableEntityActivationReason, InternalBehavior
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.McGroups import McGroup, McGroupDataRefSet
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.MeasurementCalibrationSupport import (
-    McDataAccessDetails,
-    McDataInstance,
-    McFunction,
-    McParameterElementGroup,
-    McSupportData,
-    McSwEmulationMethodSupport,
-    RoleBasedMcDataAssignment,
-    RteEventInEcuInstanceRef,
-    VariableAccessInEcuInstanceRef,
-)
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.MeasurementCalibrationSupport import McDataAccessDetails, RteEventInEcuInstanceRef, VariableAccessInEcuInstanceRef
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.MeasurementCalibrationSupport.RptSupport import (
     McFunctionDataRefSet,
     RptComponent,
@@ -152,39 +91,23 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.MeasurementCalibrationSu
     RptSupportData,
     RptSwPrototypingAccess,
 )
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.ModeDeclaration import ModeDeclaration, ModeDeclarationGroup, ModeDeclarationGroupPrototype, ModeErrorBehavior
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.ResourceConsumption import ResourceConsumption
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.ResourceConsumption.ExecutionTime import AnalyzedExecutionTime, MeasuredExecutionTime, RoughEstimateOfExecutionTime, SimulatedExecutionTime
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.ResourceConsumption.HeapUsage import MeasuredHeapUsage, RoughEstimateHeapUsage, WorstCaseHeapUsage
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.ResourceConsumption.MemorySectionUsage import MemorySection, SectionNamePrefix
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.ResourceConsumption.StackUsage import MeasuredStackUsage, RoughEstimateStackUsage, StackUsage, WorstCaseStackUsage
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.ModeDeclaration import ModeDeclarationGroup
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import (
-    BswMgrNeeds,
-    ComMgrUserNeeds,
     CryptoKeyManagementNeeds,
     CryptoServiceJobNeeds,
-    CryptoServiceNeeds,
     DevelopmentError,
     DiagnosticControlNeeds,
     DiagEventDebounceCounterBased,
     DiagEventDebounceMonitorInternal,
     DiagEventDebounceTimeBased,
-    DiagnosticCapabilityElement,
-    DiagnosticCommunicationManagerNeeds,
     DiagnosticComponentNeeds,
     DiagnosticEnableConditionNeeds,
-    DiagnosticEventManagerNeeds,
     DiagnosticEventInfoNeeds,
-    DiagnosticEventNeeds,
-    DiagnosticIoControlNeeds,
     DiagnosticOperationCycleNeeds,
     DiagnosticRequestFileTransferNeeds,
-    DiagnosticRoutineNeeds,
     DiagnosticStorageConditionNeeds,
     DiagnosticUploadDownloadNeeds,
-    DiagnosticValueNeeds,
     DiagnosticsCommunicationSecurityNeeds,
-    DltUserNeeds,
     DoIpActivationLineNeeds,
     DoIpGidNeeds,
     DoIpGidSynchronizationNeeds,
@@ -192,10 +115,8 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import (
     DoIpRoutingActivationAuthenticationNeeds,
     DoIpRoutingActivationConfirmationNeeds,
     DtcStatusChangeNotificationNeeds,
-    EcuStateMgrUserNeeds,
     ErrorTracerNeeds,
     FunctionInhibitionAvailabilityNeeds,
-    FunctionInhibitionNeeds,
     FurtherActionByteNeeds,
     GlobalSupervisionNeeds,
     HardwareTestNeeds,
@@ -205,22 +126,12 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import (
     J1939DcmDm19Support,
     J1939RmIncomingRequestServiceNeeds,
     J1939RmOutgoingRequestServiceNeeds,
-    NvBlockNeeds,
-    ObdControlServiceNeeds,
-    ObdInfoServiceNeeds,
-    ObdMonitorServiceNeeds,
-    ObdPidServiceNeeds,
     ObdRatioDenominatorNeeds,
-    ObdRatioServiceNeeds,
     PossibleErrorReaction,
-    RoleBasedDataAssignment,
     RuntimeError,
     SecureOnBoardCommunicationNeeds,
     ServiceDependency,
-    ServiceNeeds,
     SupervisedEntityCheckpointNeeds,
-    SupervisedEntityNeeds,
-    SyncTimeBaseMgrUserNeeds,
     TracedFailure,
     TransientFault,
     V2xDataManagerNeeds,
@@ -235,7 +146,6 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.SignalServiceTranslation
     SignalServiceTranslationProps,
     SignalServiceTranslationPropsSet,
 )
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.BlueprintDedicated.PortPrototypeBlueprint import PortPrototypeBlueprint, PortPrototypeBlueprintInitValue
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.BlueprintFormula import BlueprintFormula
 from armodel.models.M2.AUTOSARTemplates.FeatureModelTemplate import (
     FMConditionByFeaturesAndAttributes,
@@ -244,43 +154,12 @@ from armodel.models.M2.AUTOSARTemplates.FeatureModelTemplate import (
     FMFormulaByFeaturesAndSwSystemconsts,
 )
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.BlueprintGenerator import BlueprintGenerator
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.Keyword import Keyword, KeywordSet
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.SwcBswMapping import SwcBswMapping, SwcBswRunnableMapping, SwcBswSynchronizedModeGroupPrototype, SwcBswSynchronizedTrigger
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingClock import TDLETZoneClock, TimingClock, TimingClockSyncAccuracy
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription import (
-    TimingDescriptionEvent,
-    TimingDescriptionEventChain,
-)
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventCom import (
-    TDEventCom,
-    TDEventCycleStart,
-    TDEventFrClusterCycleStart,
-    TDEventTTCanCycleStart,
-    TDEventISignal,
-    TDEventIPdu,
-    TDEventFrame,
-    TDEventFrameEthernet,
-    TDHeaderIdRange,
-)
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingConstraint.AgeConstraint import AgeConstraint
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingConstraint.ExecutionOrderConstraint import (
-    EOCEventRef,
-    EOCExecutableEntityRefAbstract,
-    EOCExecutableEntityRef,
-    EOCExecutableEntityRefGroup,
-    ExecutionOrderConstraint,
-)
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingConstraint.ExecutionTimeConstraint import (
-    ExecutionTimeConstraint,
-)
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingConstraint.LatencyTimingConstraint import LatencyTimingConstraint
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingConstraint.OffsetConstraint import OffsetTimingConstraint
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventCom import TDHeaderIdRange
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingConstraint.ExecutionOrderConstraint import EOCEventRef, EOCExecutableEntityRefAbstract, EOCExecutableEntityRefGroup
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingConstraint.SynchronizationPointConstraint import SynchronizationPointConstraint
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingConstraint.SynchronizationTimingConstraint import SynchronizationTimingConstraint
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingConstraint import TimingConstraint
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingExtensions import BswCompositionTiming, BswModuleTiming, EcuTiming, SwcTiming, SystemTiming, TimingExtension, VfbTiming
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingExtensions import BswCompositionTiming
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingCpSoftwareCluster import TDCpSoftwareClusterMapping, TDCpSoftwareClusterMappingSet, TDCpSoftwareClusterResourceMapping
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.TriggerDeclaration import Trigger, TriggerMapping
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import (
     DiagnosticAuthenticationClass,
     DiagnosticClearDiagnosticInformationClass,
@@ -333,21 +212,10 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition
     DiagnosticEnvironmentalCondition,
 )
 from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import (
-    EcucIndexableValue,
     BooleanValue,
     ConfigReferenceValue,
     Container,
-    EcucAbstractReferenceValue,
     ReferenceValue,
-    EcucAddInfoParamValue,
-    EcucContainerValue,
-    EcucInstanceReferenceValue,
-    EcucModuleConfigurationValues,
-    EcucNumericalParamValue,
-    EcucParameterValue,
-    EcucReferenceValue,
-    EcucTextualParamValue,
-    EcucValueCollection,
     EnumerationValue,
     FloatValue,
     FunctionNameValue,
@@ -360,42 +228,25 @@ from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import (
 )
 from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucAbstractConfigurationClass,
-    EcucAbstractExternalReferenceDef,
     EcucAbstractInternalReferenceDef,
-    EcucAbstractReferenceDef,
-    EcucAbstractStringParamDef,
     EcucAddInfoParamDef,
     EcucBooleanParamDef,
     EcucChoiceContainerDef,
     EcucChoiceReferenceDef,
-    EcucCommonAttributes,
-    EcucConditionFormula,
-    EcucConditionSpecification,
-    EcucConfigurationClassAffection,
-    EcucContainerDef,
-    EcucDefinitionCollection,
-    EcucDefinitionElement,
-    EcucDerivationSpecification,
     EcucDestinationUriDef,
     EcucDestinationUriDefRefType,
     EcucDestinationUriDefSet,
     EcucDestinationUriPolicy,
-    EcucEnumerationLiteralDef,
     EcucEnumerationParamDef,
     EcucFloatParamDef,
     EcucForeignReferenceDef,
     EcucFunctionNameDef,
-    EcucImplementationConfigurationClass,
     EcucLinkerSymbolDef,
     EcucInstanceReferenceDef,
     EcucIntegerParamDef,
-    EcucModuleDef,
     EcucMultilineStringParamDef,
     EcucMultiplicityConfigurationClass,
     EcucParamConfContainerDef,
-    EcucParameterDef,
-    EcucParameterDerivationFormula,
-    EcucQuery,
     EcucReferenceDef,
     EcucUriReferenceDef,
     EcucStringParamDef,
@@ -403,10 +254,6 @@ from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucValidationCondition,
     EcucValueConfigurationClass,
 )
-from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwDescriptionEntity, HwElement, HwElementConnector, HwPin, HwPinConnector, HwPinGroup, HwPinGroupContent, HwPinGroupConnector
-from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate.HwElementCategory import HwAttributeValue
-from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate.HwElementCategory import HwAttributeDef, HwCategory, HwType
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.DocumentationOnM1 import Documentation, DocumentationContext
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest import (
     BuildAction,
     BuildActionEntity,
@@ -417,8 +264,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.BuildActionManifest imp
     BuildEngineeringObject,
     GenericModelReference,
 )
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.AnyInstanceRef import AnyInstanceRef
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import AtpMixedString
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.SpecialDataDef import (
     SdgAggregationWithVariation,
     SdgClass,
@@ -435,9 +280,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     ValueRestrictionWithSeverity,
     VariationRestrictionWithSeverity,
 )
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import (
-    EvaluatedVariantSet,
-)
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import (
     ARPackage,
     DataExchangePoint,
@@ -451,13 +293,11 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     IdsmInstance,
     IdsDesign,
     LogAndTraceMessageCollectionSet,
-    PostBuildVariantCriterionValueSet,
     IdsmProperties,
     FMFeature,
     FMFeatureMap,
     FMFeatureModel,
     FMFeatureSelectionSet,
-    ReferenceBase,
     TransformationPropsSet,
     GlobalTimeDomain,
     CpSoftwareClusterResourcePool,
@@ -602,7 +442,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     BinaryManifestItemPointerValue,
     BinaryManifestItemValue,
     CanGlobalTimeDomainProps,
-    CalibrationParameterValue,
     ClientServerOperationComProps,
     CpSoftwareClusterCommunicationResourceProps,
     DataComProps,
@@ -646,7 +485,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import LifeCycleStateDefinitionGroup
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.ViewMapSet import ViewMap, ViewMapSet
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ElementCollection import Collection
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.EngineeringObject import AutosarEngineeringObject, EngineeringObject
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.EngineeringObject import AutosarEngineeringObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
     DiagnosticConnectedIndicator,
     BinaryManifestAddressableObject,
@@ -690,7 +529,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DdsCpServiceInstance,
     DdsCpTopic,
     PortElementToCommunicationResourceMapping,
-    Describable,
     DiagnosticAuthTransmitCertificateEvaluation,
     DiagnosticDebounceAlgorithmProps,
     DiagnosticRequestRoutineResults,
@@ -706,49 +544,18 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     GlobalTimeGateway,
     GlobalTimeMaster,
     GlobalTimeSlave,
-    Identifiable,
-    MultilanguageReferrable,
-    Referrable,
     ShortNameFragment,
-    SingleLanguageReferrable,
     UserDefinedGlobalTimeMaster,
     UserDefinedGlobalTimeSlave,
 )
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import (
-    ARElement,
-    CalibrationParameterValueSet,
-    CryptoServiceKey,
-    CryptoServiceQueue,
-    GeneralPurposeConnection,
-    PhysicalDimensionMappingSet,
-)
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.MultidimensionalTime import MultidimensionalTime
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement, CryptoServiceKey, CryptoServiceQueue, GeneralPurposeConnection, PhysicalDimensionMappingSet
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.TagWithOptionalValue import TagWithOptionalValue
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
-    ARLiteral,
-    Boolean,
-    Identifier,
-    Numerical,
-    Limit,
-    RefType,
-    Integer,
-)
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ARLiteral, Boolean, Numerical, RefType, Integer
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.LifeCycles import LifeCycleInfo, LifeCycleInfoSet, LifeCyclePeriod
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import (
-    ConditionByFormula,
-    SwSystemconstDependentFormula,
-    PostBuildVariantCondition,
-    PostBuildVariantCriterion,
-    PostBuildVariantCriterionValue,
-    PredefinedVariant,
-    SwSystemconstantValueSet,
-    SwSystemconstValue,
-    VariationPoint,
-)
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import SwSystemconstDependentFormula
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling.AttributeValueVariationPoints import (
     AbstractEnumerationValueVariationPoint,
-    AttributeValueVariationPoint,
     BooleanValueVariationPoint,
     FloatValueVariationPoint,
     IntegerValueVariationPoint,
@@ -765,55 +572,8 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingCondition i
     TimingExtensionResource,
     TimingModeInstance,
 )
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition.InstanceRefs import ComponentInCompositionInstanceRef
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventOccurrenceExpression import (
-    AutosarOperationArgumentInstance,
-    AutosarVariableInstance,
-    OperationArgumentInComponentInstanceRef,
-    TDEventOccurrenceExpression,
-    TDEventOccurrenceExpressionFormula,
-    VariableInComponentInstanceRef,
-)
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventVfb import (
-    TDEventModeDeclaration,
-    TDEventOperation,
-    TDEventTrigger,
-    TDEventVariableDataPrototype,
-    TDEventVfb,
-    TDEventVfbPort,
-    TDEventVfbReference,
-)
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventSwcInternalBehavior import (
-    TDEventSwc,
-    TDEventSwcInternalBehavior,
-    TDEventSwcInternalBehaviorReference,
-)
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventBswInternalBehavior import (
-    TDEventBswInternalBehavior,
-)
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventBsw import (
-    TDEventBsw,
-    TDEventBswModule,
-    TDEventBswModeDeclaration,
-)
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventComplex import (
-    TDEventComplex,
-)
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventSLLET import (
-    TDEventSLLET,
-)
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventSLLET import (
-    TDEventSLLETPort,
-)
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingConstraint.EventTriggeringConstraint import (
-    ArbitraryEventTriggering,
-    BurstPatternEventTriggering,
-    ConcretePatternEventTriggering,
-    ConfidenceInterval,
-    EventTriggeringConstraint,
-    PeriodicEventTriggering,
-    SporadicEventTriggering,
-)
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventVfb import TDEventVfbReference
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventSwcInternalBehavior import TDEventSwcInternalBehaviorReference
 
 VALUE_ACCESS_CLASS_TO_TAG = {
     LimitValueVariationPoint: "LIMIT",
@@ -825,117 +585,19 @@ VALUE_ACCESS_CLASS_TO_TAG = {
     TimeValueValueVariationPoint: "TIME-VALUE-VARIATION-POINT",
     UnlimitedIntegerValueVariationPoint: "UNLIMITED-INTEGER-VALUE-VARIATION-POINT",
 }
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttributes import (
-    ClientServerAnnotation,
-    DelegatedPortAnnotation,
-    IoHwAbstractionServerAnnotation,
-    ModePortAnnotation,
-    NvDataPortAnnotation,
-    ParameterPortAnnotation,
-    ReceiverAnnotation,
-    SenderReceiverAnnotation,
-    TriggerPortAnnotation,
-)
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Communication import (
-    ClientComSpec,
     CompositeNetworkRepresentation,
-    ModeSwitchedAckRequest,
-    ModeSwitchReceiverComSpec,
-    ModeSwitchSenderComSpec,
-    NonqueuedReceiverComSpec,
-    NonqueuedSenderComSpec,
-    NvProvideComSpec,
-    NvRequireComSpec,
-    ParameterProvideComSpec,
-    ParameterRequireComSpec,
-    PPortComSpec,
-    QueuedReceiverComSpec,
-    QueuedSenderComSpec,
-    ReceiverComSpec,
-    ReceptionComSpecProps,
-    RPortComSpec,
-    SenderComSpec,
-    ServerComSpec,
     TransformationComSpecProps,
-    TransmissionAcknowledgementRequest,
     TransmissionComSpecProps,
     UserDefinedTransformationComSpecProps,
 )
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import (
-    AbstractProvidedPortPrototype,
-    AbstractRequiredPortPrototype,
-    ApplicationSwComponentType,
-    AtomicSwComponentType,
-    ComplexDeviceDriverSwComponentType,
-    EcuAbstractionSwComponentType,
-    NvBlockSwComponentType,
-    ParameterSwComponentType,
-    PortGroup,
-    PortPrototype,
-    PPortPrototype,
-    PRPortPrototype,
-    RPortPrototype,
-    SensorActuatorSwComponentType,
-    ServiceProxySwComponentType,
-    ServiceSwComponentType,
-    SwComponentType,
-    SymbolProps,
-)
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components.InstanceRefs import (
-    InnerPortGroupInCompositionInstanceRef,
-    ModeGroupInAtomicSwcInstanceRef,
-    PModeGroupInAtomicSwcInstanceRef,
-    PTriggerInAtomicSwcTypeInstanceRef,
-    RModeGroupInAtomicSWCInstanceRef,
-    RModeInAtomicSwcInstanceRef,
-    RTriggerInAtomicSwcInstanceRef,
-    RVariableInAtomicSwcInstanceRef,
-)
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition import (
-    AssemblySwConnector,
-    CompositionSwComponentType,
-    DelegationSwConnector,
-    InstantiationTimingEventProps,
-    PassThroughSwConnector,
-    SwComponentPrototype,
-    SwConnector,
-)
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition.InstanceRefs import (
-    InstanceEventInCompositionInstanceRef,
-    PPortInCompositionInstanceRef,
-    RPortInCompositionInstanceRef,
-)
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components.InstanceRefs import (
-    POperationInAtomicSwcInstanceRef,
-    ROperationInAtomicSwcInstanceRef,
-)
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.DataPrototypes import (
-    ApplicationArrayElement,
-    ApplicationCompositeElementDataPrototype,
-    ApplicationRecordElement,
-    AutosarDataPrototype,
-    DataPrototype,
-    ParameterDataPrototype,
-    VariableDataPrototype,
-)
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import PRPortPrototype, SwComponentType
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition import CompositionSwComponentType, InstantiationTimingEventProps, PassThroughSwConnector
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition.InstanceRefs import InstanceEventInCompositionInstanceRef
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.DataPrototypes import VariableDataPrototype
 from armodel.models.M2.AUTOSARTemplates.AbstractPlatform import ApplicationDeferredDataType, ApplicationInterface
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.PortInterface import Field
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.Datatypes import (
-    ApplicationArrayDataType,
-    ApplicationCompositeDataType,
-    ApplicationDataType,
-    ApplicationPrimitiveDataType,
-    ApplicationRecordDataType,
-    AutosarDataType,
-    DataTypeMappingSet,
-)
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.EndToEndProtection import (
-    EndToEndDescription,
-    EndToEndProtection,
-    EndToEndProtectionSet,
-    EndToEndProtectionVariablePrototype,
-)
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.EndToEndProtection import EndToEndProtectionISignalIPdu
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.Datatypes import ApplicationPrimitiveDataType, ApplicationRecordDataType
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ImplicitCommunicationBehavior import (
     ConsistencyNeeds,
     DataPrototypeGroup,
@@ -947,39 +609,16 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ImplicitCommunicatio
     RunnableEntityInCompositionInstanceRef,
     VariableDataPrototypeInCompositionInstanceRef,
 )
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import BulkNvDataDescriptor, ModeSwitchEventTriggeredActivity, NvBlockDataMapping, NvBlockDescriptor
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import BulkNvDataDescriptor, ModeSwitchEventTriggeredActivity
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import (
-    ApplicationError,
-    ArgumentDataPrototype,
     ClientServerApplicationErrorMapping,
-    ClientServerInterface,
     ClientServerInterfaceMapping,
-    ClientServerOperation,
-    ClientServerOperationMapping,
-    DataInterface,
-    DataPrototypeMapping,
-    ImplementationDataTypeSubElementRef,
     MetaDataItem,
     MetaDataItemSet,
     ModeDeclarationMapping,
     ModeDeclarationMappingSet,
-    ModeInterfaceMapping,
-    ModeSwitchInterface,
-    NvDataInterface,
-    ParameterInterface,
-    PortInterface,
-    PortInterfaceMappingSet,
-    TriggerInterfaceMapping,
     SenderReceiverInterface,
-    SubElementMapping,
-    ApplicationCompositeDataTypeSubElementRef,
-    SubElementRef,
-    TextTableMapping,
-    TextTableValuePair,
-    TriggerInterface,
-    VariableAndParameterInterfaceMapping,
 )
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface.InstanceRefs import ApplicationCompositeElementInPortInterfaceInstanceRef
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import (
     ModeAccessPointIdent,
     RapidPrototypingScenario,
@@ -989,57 +628,12 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import (
     RptImplPolicy,
     RptProfile,
 )
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcImplementation import PerInstanceMemorySize, SwcImplementation
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior import (
-    AsynchronousServerCallPoint,
-    InternalTriggeringPoint,
-    RunnableEntity,
-    RunnableEntityArgument,
-    SwcExclusiveAreaPolicy,
-    SwcInternalBehavior,
-    SynchronousServerCallPoint,
-)
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements import ArParameterInImplementationDataInstanceRef, AutosarVariableRef
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements import ParameterAccess, VariableAccess
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior import SwcExclusiveAreaPolicy, SwcInternalBehavior
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements import ArParameterInImplementationDataInstanceRef
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.AccessCount import AbstractAccessPoint
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.IncludedDataTypes import IncludedDataTypeSet
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements import AutosarParameterRef
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements.InstanceRefsUsage import ParameterInAtomicSWCTypeInstanceRef, VariableInAtomicSWCTypeInstanceRef
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.InstantiationDataDefProps import InstantiationDataDefProps
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.ModeDeclarationGroup import IncludedModeDeclarationGroupSet, ModeAccessPoint, ModeSwitchPoint
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.PortAPIOptions import (
-    PortDefinedArgumentValue,
-    CommunicationBufferLocking,
-    SwcSupportedFeature,
-)
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.RTEEvents import (
-    AsynchronousServerCallReturnsEvent,
-    BackgroundEvent,
-    DataReceiveErrorEvent,
-    DataReceivedEvent,
-    DataSendCompletedEvent,
-    DataWriteCompletedEvent,
-    ExternalTriggerOccurredEvent,
-    InitEvent,
-    InternalTriggerOccurredEvent,
-    ModeSwitchedAckEvent,
-    OperationInvokedEvent,
-    OsTaskExecutionEvent,
-    RTEEvent,
-    SwcModeManagerErrorEvent,
-    SwcModeSwitchEvent,
-    TimingEvent,
-    TransformerHardErrorEvent,
-    WaitPoint,
-)
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.ServerCall import ServerCallPoint
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.ServiceMapping import RoleBasedDataTypeAssignment, RoleBasedPortAssignment, SwcServiceDependency
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.VariantHandling import VariationPointProxy
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.MeasurementAndCalibration.InterpolationRoutineMappingSet import (
-    InterpolationRoutine,
-    InterpolationRoutineMapping,
-    InterpolationRoutineMappingSet,
-)
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.PortAPIOptions import CommunicationBufferLocking, SwcSupportedFeature
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.RTEEvents import InitEvent, OsTaskExecutionEvent, SwcModeManagerErrorEvent, TransformerHardErrorEvent
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.ServiceMapping import RoleBasedDataTypeAssignment
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate import (
     ClientIdDefinition,
     ClientIdDefinitionSet,
@@ -1047,7 +641,6 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate import (
     CpSoftwareCluster,
     J1939SharedAddressCluster,
     SwComponentPrototypeAssignment,
-    SwcToEcuMapping,
     System,
     SystemMapping,
 )
@@ -1058,43 +651,15 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SoftwareCluster import Cp
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SoftwareCluster import SystemSignalToCommunicationResourceMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SoftwareCluster import SystemSignalGroupToCommunicationResourceMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
-    ApplicationErrorMapping,
-    ClientIdMapping,
-    ClientServerArrayElementMapping,
-    ClientServerArrayTypeMapping,
-    ClientServerCompositeTypeMapping,
-    ClientServerPrimitiveTypeMapping,
-    ClientServerRecordElementMapping,
-    ClientServerRecordTypeMapping,
-    ClientServerToSignalGroupMapping,
     ClientServerToSignalMapping,
-    DataMapping,
-    EmptySignalMapping,
-    IndexedArrayElement,
-    SequenceCounterMapping,
-    SenderRecArrayElementMapping,
     SenderRecArrayTypeMapping,
     SerializationTechnology,
-    SenderRecCompositeTypeMapping,
     SenderReceiverCompositeElementToSignalMapping,
-    SenderReceiverToSignalGroupMapping,
-    SenderReceiverToSignalMapping,
-    SenderRecRecordElementMapping,
     SenderRecRecordTypeMapping,
     TriggerToSignalMapping,
 )
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SignalPaths import (
-    CommonSignalPath,
-    ForbiddenSignalPath,
-    PermissibleSignalPath,
-    SeparateSignalPath,
-    SignalPathConstraint,
-    SwcToSwcOperationArguments,
-    SwcToSwcSignal,
-)
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DiagnosticConnection import DiagnosticConnection, TpConnection
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DoIP import DoIpConfig, DoIpInterface, DoIpLogicTargetAddressProps, DoIpLogicTesterAddressProps, DoIpRoutingActivation
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.ECUResourceMapping import CommunicationControllerMapping, ECUMapping, HwPortMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.RteEventToOsTaskMapping import (
     AppOsTaskProxyToEcuTaskProxyMapping,
     OsTaskProxy,
@@ -1103,30 +668,8 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.RteEventToOsTaskMapping i
     RteEventInSystemSeparation,
     RteEventInSystemToOsTaskProxyMapping,
 )
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanCommunication import (
-    CanFrame,
-    CanFrameTriggering,
-    CanXlFrameTriggeringProps,
-    RxIdentifierRange,
-)
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ttcan.TtcanCommunication import TtcanAbsolutelyScheduledTiming
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopology import (
-    AbstractCanCommunicationController,
-    AbstractCanCommunicationControllerAttributes,
-    CanCommunicationConnector,
-    CanCommunicationController,
-    CanControllerConfigurationRequirements,
-    CanControllerFdConfiguration,
-    CanControllerFdConfigurationRequirements,
-    CanControllerXlConfiguration,
-    CanControllerXlConfigurationRequirements,
-    TtcanCommunicationConnector,
-    TtcanCommunicationController,
-)
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetCommunication import (
-    SocketConnectionBundle,
-    SocketConnectionIpduIdentifier,
-)
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanCommunication import CanXlFrameTriggeringProps
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetCommunication import SocketConnectionBundle
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.TcpOptionFilterSet import (
     TcpOptionFilterList,
     TcpOptionFilterSet,
@@ -1140,7 +683,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Obso
     SoAdRoutingGroup,
     SocketConnection,
 )
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetFrame import EthernetFrameTriggering, GenericEthernetFrame, Ieee1722TpEthernetFrame, UserDefinedEthernetFrame
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetFrame import GenericEthernetFrame, Ieee1722TpEthernetFrame, UserDefinedEthernetFrame
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import (
     CouplingElement,
     CouplingElementAbstractDetails,
@@ -1163,7 +706,6 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Ethe
     GlobalTimeCouplingPortProps,
     Dhcpv6Props,
     PlcaProps,
-    EthernetCommunicationConnector,
     EthernetCommunicationController,
     EthernetPriorityRegeneration,
     EthernetWakeupSleepOnDatalineConfig,
@@ -1266,96 +808,22 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Serv
     SocketConnectionIpduIdentifierSet,
     SomeipServiceVersion,
 )
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Flexray.FlexrayCommunication import FlexrayAbsolutelyScheduledTiming, FlexrayFrame, FlexrayFrameTriggering
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Flexray.FlexrayTopology import (
-    FlexrayCluster,
-    FlexrayCommunicationConnector,
-    FlexrayCommunicationController,
-    FlexrayFifoConfiguration,
-    FlexrayFifoRange,
-)
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommunication import (
-    ApplicationEntry,
-    AssignFrameId,
-    AssignFrameIdRange,
-    AssignNad,
-    ConditionalChangeNad,
-    DataDumpEntry,
-    FreeFormat,
-    LinConfigurationEntry,
-    LinErrorResponse,
-    LinEventTriggeredFrame,
-    LinFrameTriggering,
-    LinScheduleTable,
-    LinSporadicFrame,
-    LinUnconditionalFrame,
-    SaveConfigurationEntry,
-    ScheduleTableEntry,
-    UnassignFrameId,
-)
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinTopology import (
-    LinCluster,
-    LinCommunicationConnector,
-    LinCommunicationController,
-    LinConfigurableFrame,
-    LinMaster,
-    LinOrderedConfigurableFrame,
-    LinSlave,
-    LinSlaveConfig,
-)
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Multiplatform import DefaultValueElement, FrameMapping, Gateway, IPduMapping, ISignalMapping, TargetIPduRef
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Dds import DdsCpISignalToDdsTopicMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import (
-    CommConnectorPort,
     ContainedIPduProps,
     ContainerIPdu,
-    DcmIPdu,
-    DynamicPart,
-    DynamicPartAlternative,
-    Frame,
-    FramePort,
-    FrameTriggering,
     GeneralPurposeIPdu,
     GeneralPurposePdu,
-    IPdu,
-    IPduPort,
-    IPduTiming,
     ISignal,
     ISignalGroup,
-    ISignalIPdu,
-    ISignalIPduGroup,
-    ISignalPort,
-    ISignalToIPduMapping,
-    ISignalTriggering,
     J1939DcmIPdu,
-    MultiplexedIPdu,
-    MultiplexedPart,
-    NmPdu,
-    NPdu,
-    Pdu,
-    PduTriggering,
-    PdurIPduGroup,
     SecureCommunicationAuthenticationProps,
     SecureCommunicationFreshnessProps,
     SecureCommunicationProps,
     SecureCommunicationPropsSet,
     SecuredIPdu,
-    SegmentPosition,
-    SignalIPduCounter,
-    SignalIPduReplication,
-    StaticPart,
-    SystemSignal,
-    SystemSignalGroup,
-    UserDefinedIPdu,
-    UserDefinedPdu,
-    XcpPdu,
 )
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopology import (  # noqa: F401
-    AbstractCanPhysicalChannel,
-    CanPhysicalChannel,
-    TtcanPhysicalChannel,
-)
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopology import CanClusterBusOffRecovery, J1939Cluster
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopology import J1939Cluster
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.BusMirror import (
     BusMirrorChannel,
     BusMirrorChannelMapping,
@@ -1365,89 +833,29 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.BusMirror import (
     BusMirrorChannelMappingUserDefined,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import BusMirrorCanIdRangeMapping, BusMirrorCanIdToCanIdMapping, BusMirrorLinPidToCanIdMapping
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreTopology import (
-    AbstractCanCluster,
-    CanCluster,
-    ClientIdRange,
-    CommunicationCluster,
-    CommunicationConnector,
-    CommunicationController,
-    CommunicationCycle,
-    CycleCounter,
-    CycleRepetition,
-    PhysicalChannel,
-    TtcanCluster,
-)
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinTopology import LinPhysicalChannel
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreTopology import ClientIdRange
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import EthernetPhysicalChannel
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Flexray.FlexrayTopology import FlexrayPhysicalChannel
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.CddSupport import UserDefinedCluster, UserDefinedCommunicationConnector, UserDefinedCommunicationController, UserDefinedPhysicalChannel
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.CddSupport import UserDefinedCluster, UserDefinedCommunicationController, UserDefinedPhysicalChannel
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreTopology import EcuInstance
 from armodel.models.M2.AUTOSARTemplates.LogAndTraceExtract import DltApplication, DltArgument, DltContext, DltEcu, DltMessage, PrivacyLevel
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Dlt import DltConfig, DltLogChannel
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SWmapping import EcuPartition
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication.Timing import (
-    CyclicTiming,
-    EventControlledTiming,
-    ModeDrivenTransmissionModeCondition,
-    AbsoluteTolerance,
-    RelativeTolerance,
-    TimeRangeType,
-    TransmissionModeCondition,
-    TransmissionModeDeclaration,
-    TransmissionModeTiming,
-    TriggerIPduSendCondition,
-)
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication.Timing import TriggerIPduSendCondition
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import (
-    ComponentInSystemInstanceRef,
     RteEventInCompositionInstanceRef,
     RteEventInSystemInstanceRef,
-    OperationInSystemInstanceRef,
-    PortGroupInSystemInstanceRef,
-    VariableDataPrototypeInSystemInstanceRef,
     TriggerInSystemInstanceRef,
     ModeDeclarationGroupPrototypeInSystemInstanceRef,
     ParameterDataPrototypeInSystemInstanceRef,
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer.InstanceRef import ApplicationDataPrototypeInSystemInstanceRef
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import (
-    CanNmCluster,
-    CanNmEcu,
-    CanNmClusterCoupling,
-    CanNmNode,
-    CanNmRangeConfig,
-    FlexrayNmCluster,
-    FlexrayNmClusterCoupling,
-    FlexrayNmEcu,
-    FlexrayNmNode,
-    J1939NmCluster,
-    J1939NmEcu,
-    J1939NmNode,
-    J1939NodeName,
-    NmCluster,
-    NmConfig,
-    NmCoordinator,
-    NmEcu,
-    NmNode,
-    UdpNmCluster,
-    UdpNmClusterCoupling,
-    UdpNmEcu,
-    UdpNmNode,
-)
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import CanNmEcu, FlexrayNmEcu, J1939NmCluster, J1939NmEcu, J1939NmNode, J1939NodeName, NmEcu, UdpNmEcu
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SWmapping import (
     ApplicationPartition,
     ApplicationPartitionToEcuPartitionMapping,
-    ComponentClustering,
-    ComponentSeparation,
-    EcuResourceEstimation,
     J1939ControllerApplication,
     J1939ControllerApplicationToJ1939NmNodeMapping,
-    MappingConstraint,
     SwcToApplicationPartitionMapping,
-    SwcToEcuMappingConstraint,
-    SwcToImplMapping,
 )
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.PncMapping import PncMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
     BufferProperties,
     DataPrototypeInPortInterfaceRef,
@@ -1476,27 +884,11 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
     UserDefinedTransformationProps,
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import (
-    CanTpAddress,
-    CanTpChannel,
-    CanTpConfig,
-    CanTpConnection,
-    CanTpEcu,
-    CanTpNode,
     DoIpLogicAddress,
     DoIpTpConfig,
     DoIpTpConnection,
     EthTpConfig,
     EthTpConnection,
-    FlexrayArTpChannel,
-    FlexrayArTpConfig,
-    FlexrayArTpConnection,
-    FlexrayArTpNode,
-    FlexrayTpConfig,
-    FlexrayTpConnection,
-    FlexrayTpConnectionControl,
-    FlexrayTpEcu,
-    FlexrayTpNode,
-    FlexrayTpPduPool,
     IEEE1722TpConfig,
     IEEE1722TpConnection,
     IEEE1722TpAcfBus,
@@ -1506,18 +898,11 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import
     IEEE1722TpCrfConnection,
     IEEE1722TpIidcConnection,
     IEEE1722TpRvfConnection,
-    J1939TpConfig,
     J1939TpConnection,
-    J1939TpNode,
     J1939TpPg,
-    LinTpConfig,
-    LinTpConnection,
-    LinTpNode,
     SomeipTpChannel,
     SomeipTpConfig,
     SomeipTpConnection,
-    TpAddress,
-    TpConfig,
 )
 
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols.IEEE1722Tp.IEEE1722TpAcf import (
@@ -1527,91 +912,9 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols.IEEE17
     IEEE1722TpAcfLin,
     IEEE1722TpAcfLinPart,
 )
-from armodel.models.M2.MSR.AsamHdo.AdminData import AdminData, DocRevision, Modification
-from armodel.models.M2.MSR.AsamHdo.BaseTypes import BaseTypeDirectDefinition, SwBaseType
-from armodel.models.M2.MSR.AsamHdo.ComputationMethod import (
-    Compu,
-    CompuConst,
-    CompuConstContent,
-    CompuConstFormulaContent,
-    CompuConstNumericContent,
-    CompuConstTextContent,
-    CompuMethod,
-    CompuNominatorDenominator,
-    CompuScale,
-    CompuScaleConstantContents,
-    CompuScaleRationalFormula,
-    CompuScales,
-)
-from armodel.models.M2.MSR.AsamHdo.Constraints.GlobalConstraints import DataConstr, InternalConstrs, PhysConstrs, ScaleConstr
-from armodel.models.M2.MSR.AsamHdo.SpecialData import Sd, Sdg, SdgContents
-from armodel.models.M2.MSR.AsamHdo.Units import PhysicalDimension, SingleLanguageUnitNames, Unit, UnitGroup
-from armodel.models.M2.MSR.CalibrationData.CalibrationValue import SwAxisCont, SwValueCont, SwValues, ValueGroup
-from armodel.models.M2.MSR.DataDictionary.AuxillaryObjects import SwAddrMethod
-from armodel.models.M2.MSR.DataDictionary.Axis import SwAxisGeneric, SwAxisGrouped, SwAxisIndividual, SwAxisType, SwGenericAxisParam, SwGenericAxisParamType
-from armodel.models.M2.MSR.DataDictionary.CalibrationParameter import SwCalprmAxis, SwCalprmAxisSet, SwCalprmAxisTypeProps
-from armodel.models.M2.MSR.DataDictionary.DatadictionaryProxies import SwCalprmRefProxy, SwVariableRefProxy
-from armodel.models.M2.MSR.DataDictionary.DataDefProperties import (
-    SwBitRepresentation,
-    SwDataDefProps,
-    SwDataDependency,
-    SwPointerTargetProps,
-    SwTextProps,
-    ValueList,
-)
-from armodel.models.M2.MSR.DataDictionary.RecordLayout import SwRecordLayout, SwRecordLayoutGroup, SwRecordLayoutV
-from armodel.models.M2.MSR.DataDictionary.ServiceProcessTask import SwServiceArg
-from armodel.models.M2.MSR.DataDictionary.SystemConstant import SwSystemconst
-from armodel.models.M2.MSR.Documentation.Annotation import Annotation
-from armodel.models.M2.MSR.Documentation.BlockElements import Caption, Url
-from armodel.models.M2.MSR.Documentation.BlockElements.GerneralParameters import (
-    GeneralParameter,
-    PrmChar,
-    Prms,
-)
-from armodel.models.M2.MSR.Documentation.BlockElements.Figure import Area, Graphic, LGraphic, Map, MlFigure
-from armodel.models.M2.MSR.Documentation.BlockElements.Formula import MlFormula
-from armodel.models.M2.MSR.Documentation.Chapters import (
-    Chapter,
-    ChapterContent,
-    ChapterModel,
-    ChapterOrMsrQuery,
-    PredefinedChapter,
-    Topic1,
-    TopicContent,
-    TopicContentOrMsrQuery,
-    TopicOrMsrQuery,
-)
-from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryChapter, MsrQueryResultChapter, MsrQueryResultTopic1, MsrQueryTopic1
-from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
-from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import ARList, DefItem, DefList, IndentSample, Item, LabeledItem, LabeledList, ListEnum
-from armodel.models.M2.MSR.Documentation.BlockElements.Note import Note
-from armodel.models.M2.MSR.Documentation.BlockElements import Colspec, Entry, Row, Table, Tbody, Tgroup
-from armodel.models.M2.MSR.Documentation.BlockElements.PaginationAndView import DocumentViewSelectable, Paginateable
-from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import (
-    StructuredReq,
-    Traceable,
-    TraceableTable,
-    TraceableText,
-)
-from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Br, EmphasisText, IndexEntry, Std, Superscript, Tt, Xdoc, Xfile, Xref, XrefTarget
-from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import (
-    LanguageSpecific,
-    LLongName,
-    LOverviewParagraph,
-    LPlainText,
-    LVerbatim,
-    MixedContentForLongName,
-    MixedContentForOverviewParagraph,
-    MixedContentForParagraph,
-    SlParagraph,
-    MixedContentForUnitNames,
-    MixedContentForVerbatim,
-    WhitespaceControlled,
-)
-from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryArg, MsrQueryP1, MsrQueryP2, MsrQueryProps
-from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName, MultiLanguageOverviewParagraph, MultiLanguageParagraph, MultiLanguagePlainText, MultiLanguageVerbatim
-from armodel.models.M2.MSR.Documentation.TextModel.SingleLanguageData import SingleLanguageLongName, SlOverviewParagraph
+from armodel.models.M2.MSR.AsamHdo.SpecialData import SdgContents
+from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import SlParagraph
+from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryP2
 from armodel.writer.abstract_arxml_writer import AbstractARXMLWriter
 from armodel.release import DEFAULT_RELEASE, schema_location_for_release
 from armodel.validation import ARXMLValidator
