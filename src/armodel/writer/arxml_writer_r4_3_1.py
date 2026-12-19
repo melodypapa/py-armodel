@@ -849,6 +849,9 @@ class ARXMLWriterR4_3_1(ARXMLWriter):
         self.logger.debug("Write DiagnosticIumprGroup %s" % group.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-IUMPR-GROUP")
         self.writeIdentifiable(child_element, group)
+        group_identifier = group.getGroupIdentifier()
+        if group_identifier is not None:
+            self.writeNameTokenValueVariationPoint(child_element, group_identifier, "GROUP-IDENTIFIER")
         identifier = group.getIumprGroupIdentifier()
         if identifier is not None:
             self.logger.warning("%s is marked removed in %s; not written", "IUMPR-GROUP-IDENTIFIERS", "R4.3.1")
