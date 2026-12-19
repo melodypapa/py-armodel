@@ -3306,6 +3306,19 @@ No deviations — the single Table 3.48 attribute `macMulticastAddress` (`MacAdd
 |---|---|---|---|---|---|
 | `keyExchangeRef` | `—` | `keyExchangeRefs` | `Ref (CryptoServicePrimitive)` | Refs | type (spec many vs py single) |
 
+## `FirewallActionEnum`
+- **PDF:** `AUTOSAR_AP_TPS_ManifestSpecification.pdf` (R26-11)  | **page:** 716 (Table 12.103)
+- **Package:** `M2::AUTOSARTemplates::AdaptivePlatform::PlatformModuleDeployment::Firewall` (R22-11 Table 10.104 Package row; the R26-11 tables have no Package row)
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment/Firewall/__init__.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `FirewallActionEnum` (class) | `AREnum` | `FirewallActionEnum` | `Enumeration` | class | provenance change only: XSD-only → R26-11 Table 12.103 (the identical R26-11 CP SystemTemplate Table 6.229, p.681 and R22-11 AP ManifestSpecification Table 10.104, p.506 are reproductions). Class Note unchanged: "List of actions that the Firewall is able to perform." |
+| `ALLOW` | `"ALLOW"` | `allow` | literal (`atp.EnumerationLiteralIndex=1`) | literal | displayed row order puts `allow` first (Rule 0001.11) — reverses the 2026-09-22 XSD-index arbitration; wire token stays uppercase (Rule 0011); description + index tag verbatim. |
+| `BLOCK` | `"BLOCK"` | `block` | literal (`atp.EnumerationLiteralIndex=0`) | literal | displayed row order puts `block` second; description + index tag verbatim. |
+
+**Note:** Re-synced 2026-12-19 from **R26-11 `AUTOSAR_AP_TPS_ManifestSpecification.pdf` Table 12.103, p.716** — the newest corpus carrying the Enumeration table. The original 2026-09-22 sync concluded "XSD-only, no markdown/PDF table" because the R22-11/R26-11 corpora arrived later. All three tables (R22-11 Table 10.104, R26-11 Table 12.103, R26-11 Table 6.229) display **`allow` before `block`** with explicit tags `allow=1` / `block=0`; the old arbitration treated that display order as "alphabetical" and sorted the tuple by XSD index instead (BLOCK first). With a real spec table, Rule 0001.11 governs: literals follow the **displayed** row order, and the index tags are metadata in the provenance comments, not the order — so the tuple is now `(ALLOW, BLOCK)`. Wire tokens, `setValue` validation and the set-based enum/XSD gate are unaffected. R22-11's `Tags: atp.Status=candidate` tail is absent from the newer R26-11 table, so no tail is copied (Rule 0015/0012.2.5.3). `# Spec verified: R26-11` replaces `# XSD verified: AUTOSAR_00052.xsd`.
+
 ## `StateDependentFirewall`
 - **PDF:** `AUTOSAR_CP_TPS_SystemTemplate.pdf`  | **page:** 583
 - **Package:** `M2::AUTOSARTemplates::AdaptivePlatform::PlatformModuleDeployment::Firewall`

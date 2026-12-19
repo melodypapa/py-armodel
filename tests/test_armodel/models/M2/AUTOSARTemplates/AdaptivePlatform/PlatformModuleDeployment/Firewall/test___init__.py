@@ -49,7 +49,7 @@ AUTOSAR AdaptivePlatform.PlatformModuleDeployment.Firewall module.
 
 class TestFirewallActionEnum:
     """
-    Test class for FirewallActionEnum (XSD-only enumeration, Table 6.234/6.235 attribute type).
+    Test class for FirewallActionEnum (R26-11 AUTOSAR_AP_TPS_ManifestSpecification Table 12.103, p.716).
     """
 
     def test_literals(self):
@@ -64,10 +64,17 @@ class TestFirewallActionEnum:
         assert obj.setValue(FirewallActionEnum.ALLOW) is obj
         assert obj.getValue() == "ALLOW"
 
-    def test_literal_order_matches_xsd_index_tags(self):
-        """BLOCK is EnumerationLiteralIndex=0 and ALLOW=1 per AUTOSAR_00052.xsd l.136694/136688 (arbitrated 2026-09-22: tags outrank --SIMPLE document order)."""
+    def test_literal_order_matches_displayed_row(self):
+        """Table 12.103 displays allow before block (Rule 0001.11); the index tags are 1/0, not the order."""
         obj = FirewallActionEnum()
-        assert obj.getEnumValues() == ("BLOCK", "ALLOW")
+        assert obj.getEnumValues() == ("ALLOW", "BLOCK")
+
+    def test_literal_comments_verbatim_from_table(self):
+        """Both literal descriptions + index tags are copied verbatim from Table 12.103."""
+        src = inspect.getsource(FirewallActionEnum)
+        assert "Firewall allows the communication Tags: atp.EnumerationLiteralIndex=1" in src
+        assert "Firewall blocks the communication Tags: atp.EnumerationLiteralIndex=0" in src
+        assert src.index("Firewall allows the communication") < src.index("Firewall blocks the communication")
 
     def test_class_docstring_is_spec_verbatim(self):
         assert FirewallActionEnum.__doc__ == "List of actions that the Firewall is able to perform."
