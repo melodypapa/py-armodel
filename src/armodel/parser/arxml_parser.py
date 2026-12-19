@@ -1620,6 +1620,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
     SecuredPduHeaderEnum,
     SegmentPosition,
     RxAcceptContainedIPduEnum,
+    SignalIPduReplication,
     StaticPart,
     SystemSignal,
     SystemSignalGroup,
@@ -19120,6 +19121,21 @@ class ARXMLParser(AbstractARXMLParser):
             self.readIPduTiming(child_element, timing)
         return timing
 
+    def getSignalIPduReplication(self, element: ET.Element) -> Optional[SignalIPduReplication]:
+        replication = None
+        child_element = self.find(element, "PDU-REPLICATIONS/SIGNAL-I-PDU-REPLICATION")
+        if child_element is not None:
+            replication = SignalIPduReplication()
+            self.readSignalIPduReplication(child_element, replication)
+        return replication
+
+    def readSignalIPduReplication(self, element: ET.Element, replication: SignalIPduReplication):
+        self.logger.debug("Read SignalIPduReplication")
+        self.readARObject(element, replication)
+        replication.setPduReplicationVoting(self.getChildElementOptionalIntegerValue(element, "PDU-REPLICATION-VOTING"))
+        for ref in self.getChildElementRefTypeList(element, "REPLICA-PDUS-REFS/REPLICA-PDUS-REF"):
+            replication.addReplicaPdusRef(ref)
+
     def readDoIpConfig(self, element: ET.Element, config: DoIpConfig):
         for child_element in self.findall(element, "DOIP-INTERFACES/DO-IP-INTERFACE"):
             interface = config.createDoIpInterface(self.getShortName(child_element))
@@ -19162,6 +19178,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIPdu(element, ipdu)
         ipdu.setIPduTimingSpecification(self.getISignalIPduIPduTimingSpecification(element))
         self.readISignalToPduMappings(element, ipdu)
+        ipdu.setPduReplication(self.getSignalIPduReplication(element))
         ipdu.setUnusedBitPattern(self.getChildElementOptionalIntegerValue(element, "UNUSED-BIT-PATTERN"))
 
     def getISignalIPduRefs(self, element: ET.Element) -> Optional[List[RefType]]:

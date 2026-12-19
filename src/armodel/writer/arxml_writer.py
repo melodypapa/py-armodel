@@ -1337,6 +1337,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
     SecureCommunicationPropsSet,
     SecuredIPdu,
     SegmentPosition,
+    SignalIPduReplication,
     StaticPart,
     SystemSignal,
     SystemSignalGroup,
@@ -20912,12 +20913,29 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(spec_tag, "I-PDU-TIMING")
             self.writeIPduTiming(child_element, timing)
 
+    def setSignalIPduReplication(self, element: ET.Element, replication: Optional[SignalIPduReplication]):
+        if replication is not None:
+            replications_tag = ET.SubElement(element, "PDU-REPLICATIONS")
+            self.writeSignalIPduReplication(replications_tag, replication)
+
+    def writeSignalIPduReplication(self, element: ET.Element, replication: SignalIPduReplication):
+        self.logger.debug("Write SignalIPduReplication")
+        child_element = ET.SubElement(element, "SIGNAL-I-PDU-REPLICATION")
+        self.writeARObject(child_element, replication)
+        self.setChildElementOptionalIntegerValue(child_element, "PDU-REPLICATION-VOTING", replication.getPduReplicationVoting())
+        replica_refs = replication.getReplicaPdusRefs()
+        if len(replica_refs) > 0:
+            refs_element = ET.SubElement(child_element, "REPLICA-PDUS-REFS")
+            for replica_ref in replica_refs:
+                self.setChildElementOptionalRefType(refs_element, "REPLICA-PDUS-REF", replica_ref)
+
     def writeISignalIPdu(self, element: ET.Element, ipdu: ISignalIPdu):
         self.logger.debug("ISignalIPdu %s" % ipdu.getShortName())
         child_element = ET.SubElement(element, "I-SIGNAL-I-PDU")
         self.writeIPdu(child_element, ipdu)
         self.setISignalIPduIPduTimingSpecification(child_element, ipdu.getIPduTimingSpecification())
         self.writeISignalToPduMappings(child_element, ipdu)
+        self.setSignalIPduReplication(child_element, ipdu.getPduReplication())
         self.setChildElementOptionalIntegerValue(child_element, "UNUSED-BIT-PATTERN", ipdu.getUnusedBitPattern())
 
     def writeFlexrayFrame(self, element: ET.Element, frame: FlexrayFrame):

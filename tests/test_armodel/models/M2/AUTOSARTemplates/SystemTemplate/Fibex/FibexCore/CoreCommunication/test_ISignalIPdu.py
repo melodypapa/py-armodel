@@ -74,3 +74,24 @@ class TestISignalIPdu:
 
     def test_init_has_no_docstring(self):
         assert ISignalIPdu.__init__.__doc__ is None
+
+    def test_set_get_pdu_replication(self):
+        """Rule 0019 legacy combine member (R4.3.1 Table 6.21; R23-11 XSD PDU-REPLICATIONS, atp.Status="removed")."""
+        from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import SignalIPduReplication
+
+        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        replication = SignalIPduReplication()
+        assert ipdu.setPduReplication(replication) is ipdu
+        assert ipdu.getPduReplication() is replication
+        ipdu.setPduReplication(None)
+        assert ipdu.getPduReplication() is replication
+
+    def test_pdu_replication_docstrings_verbatim(self):
+        note = (
+            "Pdu Replication is a form of redundancy where the data content of one ISignalIPdu (source) is transmitted "
+            "inside a set of replica ISignalIPdus. These ISignalIPdus (copies) have different Pdu IDs, identical "
+            "PduCounters, identical data content and are transmitted with the same frequency. Stereotypes: atpVariation "
+            "Tags: vh.latestBindingTime=preCompileTime"
+        )
+        assert inspect.cleandoc(ISignalIPdu.getPduReplication.__doc__) == note
+        assert inspect.cleandoc(ISignalIPdu.setPduReplication.__doc__).split("\n")[0] == note
