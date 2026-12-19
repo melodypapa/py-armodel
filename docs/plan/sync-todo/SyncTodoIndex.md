@@ -2178,7 +2178,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **27/59** completed
+Status: **28/59** completed
 
 | Class Name                                             | Standard / XSD    | Status          | Commit ID  |
 | ------------------------------------------------------ | ----------------- | --------------- | ---------- |
@@ -2227,7 +2227,7 @@ Status: **27/59** completed
 | `NameTokenValueVariationPoint`                         | R23-11            | [ ] Pending     | N/A        |
 | `RemotingTechnology`                                   | R4.1.3            | [ ] Pending     | N/A        |
 | `RemotingTechnologyEnum`                               | R4.1.3            | [ ] Pending     | N/A        |
-| `ReportBehaviorEnum`                                   | R4.3.1            | [ ] Pending     | d53292f510 |
+| `ReportBehaviorEnum`                                   | R4.3.1            | [x] Done        | b9737a7285 |
 | `SequenceCounterMapping`                               | R4.1.3            | [x] Done        | 4e623c2775 |
 | `SerializationTechnology`                              | R4.2.1            | [x] Done        | dd00f3dc28 |
 | `SignalBasedMethodToISignalTriggeringMapping`          | R22-11            | [x] Done        | d53292f510 |
