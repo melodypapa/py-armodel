@@ -22,6 +22,8 @@ from armodel.writer.arxml_writer import (
     GlobalTimeEthMaster,
     Integer,
     NmCluster,
+    SignalBasedMethodToISignalTriggeringMapping,
+    SignalIPduReplication,
     SocketConnection,
     SwcInternalBehavior,
     SwRecordLayoutV,
@@ -262,6 +264,26 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
         self.setChildElementOptionalBooleanValue(element, "NM-REPEAT-MSG-IND-ENABLED", cluster.getNmRepeatMsgIndEnabled())
         self.setChildElementOptionalBooleanValue(element, "NM-SYNCHRONIZING-NETWORK", cluster.getNmSynchronizingNetwork())
         self.setChildElementOptionalPositiveInteger(element, "PNC-CLUSTER-VECTOR-LENGTH", cast(Integer, cluster.getPncClusterVectorLength()))
+
+    def writeSignalBasedMethodToISignalTriggeringMapping(self, element: ET.Element, mapping: SignalBasedMethodToISignalTriggeringMapping):
+        self.logger.debug("Write SignalBasedMethodToISignalTriggeringMapping <%s>" % mapping.getShortName())
+        child_element = ET.SubElement(element, "SIGNAL-BASED-METHOD-TO-I-SIGNAL-TRIGGERING-MAPPING")
+        self.writeIdentifiable(child_element, mapping)
+        if mapping.getCallSignalTriggeringRef() is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "CALL-SIGNAL-TRIGGERING-REF", "R23-11")
+        if mapping.getMethodRef() is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "METHOD-REF", "R23-11")
+        if mapping.getReturnSignalTriggeringRef() is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "RETURN-SIGNAL-TRIGGERING-REF", "R23-11")
+
+    def writeSignalIPduReplication(self, element: ET.Element, replication: SignalIPduReplication):
+        self.logger.debug("Write SignalIPduReplication")
+        child_element = ET.SubElement(element, "SIGNAL-I-PDU-REPLICATION")
+        self.writeARObject(child_element, replication)
+        self.setChildElementOptionalIntegerValue(child_element, "PDU-REPLICATION-VOTING", replication.getPduReplicationVoting())
+        replica_refs = replication.getReplicaPdusRefs()
+        if len(replica_refs) > 0:
+            self.logger.warning("%s is marked removed in %s; not written", "REPLICA-PDUS-REFS", "R23-11")
 
     def setSocketConnection(self, element: ET.Element, connection: SocketConnection):
         if connection is not None:

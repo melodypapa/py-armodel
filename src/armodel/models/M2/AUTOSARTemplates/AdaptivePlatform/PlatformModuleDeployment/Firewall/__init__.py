@@ -1917,23 +1917,24 @@ class FirewallActionEnum(AREnum):
     """List of actions that the Firewall is able to perform."""
 
     # FirewallActionEnum method parity checklist:
-    # Spec: AUTOSAR_00052.xsd complexType FIREWALL-ACTION-ENUM l.136671 + --SIMPLE l.136683 (XSD-only; no markdown/PDF table); consumed by StateDependentFirewall.defaultAction (Table 6.234) and FirewallRuleProps.action (Table 6.235)
-    # XSD verified: AUTOSAR_00052.xsd
-    # Arbitration 2026-09-22: literal order follows the XSD EnumerationLiteralIndex tags (BLOCK=0 l.136694, ALLOW=1 l.136688); the --SIMPLE document order and the ECUC literal-mapping tables list ALLOW first, which is alphabetical ordering, not index metadata
+    # Spec: AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.103, p.716
+    # Spec verified: R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-
-    # Firewall blocks the communication Tags: atp.EnumerationLiteralIndex=0
-    BLOCK = "BLOCK"
+    # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     # Firewall allows the communication Tags: atp.EnumerationLiteralIndex=1
+    # Active PDF literal (R26-11 Table 12.103 / R22-11 Table 10.104); XSD R23-11 marks it atp.Status="candidate"
     ALLOW = "ALLOW"
+
+    # Firewall blocks the communication Tags: atp.EnumerationLiteralIndex=0
+    # Active PDF literal (R26-11 Table 12.103 / R22-11 Table 10.104); XSD R23-11 marks it atp.Status="candidate"
+    BLOCK = "BLOCK"
 
     def __init__(self):
         super().__init__(
             (
-                FirewallActionEnum.BLOCK,
                 FirewallActionEnum.ALLOW,
+                FirewallActionEnum.BLOCK,
             )
         )
 

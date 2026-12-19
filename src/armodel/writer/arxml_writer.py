@@ -5,6 +5,8 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR,
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SoftwareDistribution import SoftwareClusterDoipDiagnosticAddress
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SignalBasedCommunication import SignalBasedMethodToISignalTriggeringMapping
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.CryptoDeployment import (
     CryptoKeySlot,
     CryptoKeySlotAllowedModification,
@@ -751,6 +753,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling.Attribu
     FloatValueVariationPoint,
     IntegerValueVariationPoint,
     LimitValueVariationPoint,
+    NameTokenValueVariationPoint,
     NumericalValueVariationPoint,
     PositiveIntegerValueVariationPoint,
     TimeValueValueVariationPoint,
@@ -1071,6 +1074,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     SequenceCounterMapping,
     SenderRecArrayElementMapping,
     SenderRecArrayTypeMapping,
+    SerializationTechnology,
     SenderRecCompositeTypeMapping,
     SenderReceiverCompositeElementToSignalMapping,
     SenderReceiverToSignalGroupMapping,
@@ -1229,6 +1233,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Ethe
     MacMulticastConfiguration,
     NetworkEndpoint,
     NetworkEndpointAddress,
+    RemotingTechnology,
     TimeSyncClientConfiguration,
     TimeSynchronization,
     GenericTp,
@@ -1336,6 +1341,8 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
     SecureCommunicationPropsSet,
     SecuredIPdu,
     SegmentPosition,
+    SignalIPduCounter,
+    SignalIPduReplication,
     StaticPart,
     SystemSignal,
     SystemSignalGroup,
@@ -1611,11 +1618,6 @@ from armodel.validation import ARXMLValidator
 
 
 class ARXMLWriter(AbstractARXMLWriter):
-    """
-    Main ARXML writer that serializes the AUTOSAR model back to ARXML
-    format. Dispatches element writing to type-specific write methods.
-    """
-
     def __init__(self, options=None) -> None:
         if type(self) is ARXMLWriter:
             raise TypeError("ARXMLWriter is an abstract class.")
@@ -2467,8 +2469,6 @@ class ARXMLWriter(AbstractARXMLWriter):
             for consistency_needs in consistency_needs_list:
                 self.writeConsistencyNeeds(child_element, consistency_needs)
 
-            # self.writeChildOptionalRefElement(requester_iref_tag, "TARGET-R-PORT-REF", sw_connector.requester_iref.target_r_port_ref)
-
     def writePassThroughSwConnector(self, element: ET.Element, sw_connector: PassThroughSwConnector):
         connector_tag = ET.SubElement(element, "PASS-THROUGH-SW-CONNECTOR")
         self.writeSwConnector(connector_tag, sw_connector)
@@ -2942,6 +2942,10 @@ class ARXMLWriter(AbstractARXMLWriter):
         if ident is not None:
             ident_element = ET.SubElement(element, "IDENT")
             self.writeIdentifiable(ident_element, ident)
+
+    def writeNameTokenValueVariationPoint(self, element: ET.Element, obj: NameTokenValueVariationPoint, tag: str = "NAME-TOKEN-VALUE-VARIATION-POINT"):
+        child_element = ET.SubElement(element, tag)
+        self.writeAttributeValueVariationPoint(child_element, obj)
 
     def writeAbstractEnumerationValueVariationPoint(self, element: ET.Element, obj: AbstractEnumerationValueVariationPoint):
         self.writeARObject(element, obj)
@@ -4351,6 +4355,26 @@ class ARXMLWriter(AbstractARXMLWriter):
                 else:
                     self.notImplemented("Unsupported BusDependentNmEcu <%s>" % type(dependent_nm_ecu))
 
+    def writeSoftwareClusterDoipDiagnosticAddress(self, element: ET.Element, address: SoftwareClusterDoipDiagnosticAddress):
+        child_element = ET.SubElement(element, "SOFTWARE-CLUSTER-DOIP-DIAGNOSTIC-ADDRESS")
+        self.writeARObject(child_element, address)
+        self.setChildElementOptionalPositiveInteger(child_element, "DIAGNOSTIC-ADDRESS", address.getDiagnosticAddress())
+
+    def writeSignalBasedMethodToISignalTriggeringMapping(self, element: ET.Element, mapping: SignalBasedMethodToISignalTriggeringMapping):
+        self.logger.debug("Write SignalBasedMethodToISignalTriggeringMapping <%s>" % mapping.getShortName())
+        child_element = ET.SubElement(element, "SIGNAL-BASED-METHOD-TO-I-SIGNAL-TRIGGERING-MAPPING")
+        self.writeIdentifiable(child_element, mapping)
+        self.setChildElementOptionalRefType(child_element, "CALL-SIGNAL-TRIGGERING-REF", mapping.getCallSignalTriggeringRef())
+        self.setChildElementOptionalRefType(child_element, "METHOD-REF", mapping.getMethodRef())
+        self.setChildElementOptionalRefType(child_element, "RETURN-SIGNAL-TRIGGERING-REF", mapping.getReturnSignalTriggeringRef())
+
+    def writeSerializationTechnology(self, element: ET.Element, tech: SerializationTechnology):
+        self.logger.debug("Write SerializationTechnology <%s>" % tech.getShortName())
+        child_element = ET.SubElement(element, "SERIALIZATION-TECHNOLOGY")
+        self.writeARElement(child_element, tech)
+        self.setChildElementOptionalString(child_element, "PROTOCOL", tech.getProtocol())
+        self.setChildElementOptionalString(child_element, "VERSION", tech.getVersion())
+
     def writeJ1939DcmIPdu(self, element: ET.Element, pdu: J1939DcmIPdu):
         self.logger.debug("Write J1939DcmIPdu <%s>" % pdu.getShortName())
         child_element = ET.SubElement(element, "J-1939-DCM-I-PDU")
@@ -5308,6 +5332,13 @@ class ARXMLWriter(AbstractARXMLWriter):
                 else:
                     self.notImplemented("Unsupported ConsumedServiceInstances <%s>" % type(instance))
 
+    def writeRemotingTechnology(self, element: ET.Element, technology: Optional[RemotingTechnology]):
+        if technology is not None:
+            child_element = ET.SubElement(element, "REMOTING-TECHNOLOGY")
+            self.writeARObject(child_element, technology)
+            self.setChildElementOptionalEnumValue(child_element, "NAME", technology.getName())
+            self.setChildElementOptionalString(child_element, "VERSION", technology.getVersion())
+
     def writeSocketAddressApplicationEndpoint(self, element: ET.Element, address: SocketAddress):
         end_point = address.getApplicationEndpoint()
         if end_point is not None:
@@ -5318,6 +5349,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalRefType(child_element, "NETWORK-ENDPOINT-REF", end_point.getNetworkEndpointRef())
             self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", cast(Integer, end_point.getPriority()))
             self.writeSocketAddressApplicationEndpointProvidedServiceInstance(child_element, end_point)
+            self.writeRemotingTechnology(child_element, end_point.getRemotingTechnology())
             self.setChildElementOptionalRefType(child_element, "TLS-CRYPTO-MAPPING-REF", end_point.getTlsCryptoMappingRef())
             self.writeTransportProtocolConfiguration(child_element, end_point.getTpConfiguration())
 
@@ -8886,6 +8918,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticIumprGroup %s" % group.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-IUMPR-GROUP")
         self.writeIdentifiable(child_element, group)
+        group_identifier = group.getGroupIdentifier()
+        if group_identifier is not None:
+            self.writeNameTokenValueVariationPoint(child_element, group_identifier, "GROUP-IDENTIFIER")
         identifier = group.getIumprGroupIdentifier()
         if identifier is not None:
             identifiers_tag = ET.SubElement(child_element, "IUMPR-GROUP-IDENTIFIERS")

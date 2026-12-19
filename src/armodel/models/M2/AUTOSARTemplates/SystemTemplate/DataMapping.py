@@ -12,8 +12,9 @@ if TYPE_CHECKING:
 
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import OperationInSystemInstanceRef, TriggerInSystemInstanceRef, VariableDataPrototypeInSystemInstanceRef
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import TextTableMapping
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import AREnum, Integer, RefType
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import AREnum, Integer, RefType, String
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
 from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 
 
@@ -1647,3 +1648,58 @@ class ClientServerRecordTypeMapping(ClientServerCompositeTypeMapping):
         Each ApplicationRecordElement must be mapped on a SystemSignal.
         """
         return self.recordElementMappings
+
+
+class SerializationTechnology(ARElement):
+    """
+    Identifies the used serialization technology. The corresponding serialization plugin has to be provided on each affected ECU by the integrator. Tags: atp.Status=draft; atp.recommendedPackage=SerializationTechnologies
+    """
+
+    # SerializationTechnology method parity checklist:
+    # Spec: R4.2.1/AUTOSAR_TPS_SystemTemplate.pdf, Table 6.143, p.292 (R4.2.1; no R23-11 table)
+    # Spec verified: R4.2.1
+    # Columns: impl / docstring / test / reader / writer / release
+    # [x] __init__       [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.2.1
+    # [x] getProtocol    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.2.1
+    # [x] setProtocol    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.2.1
+    # [x] getVersion     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.2.1
+    # [x] setVersion     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.2.1
+
+    def __init__(self, parent: ARObject, short_name: str):
+        super().__init__(parent, short_name)
+
+        # Payload serialization technology.
+        self.protocol: Optional[String] = None
+
+        # Version of the used serialization technology.
+        self.version: Optional[String] = None
+
+    def getProtocol(self) -> Optional[String]:
+        """
+        Payload serialization technology.
+        """
+        return self.protocol
+
+    def setProtocol(self, value: Optional[String]) -> SerializationTechnology:
+        """
+        Payload serialization technology.
+        A None value is a no-op and does not overwrite an existing protocol.
+        """
+        if value is not None:
+            self.protocol = value
+        return self
+
+    def getVersion(self) -> Optional[String]:
+        """
+        Version of the used serialization technology.
+        """
+        return self.version
+
+    def setVersion(self, value: Optional[String]) -> SerializationTechnology:
+        """
+        Version of the used serialization technology.
+        A None value is a no-op and does not overwrite an existing version.
+        """
+        if value is not None:
+            self.version = value
+        return self

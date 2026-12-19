@@ -4199,6 +4199,29 @@ class WarningIndicatorRequestedBitNeeds(DiagnosticCapabilityElement):
         super().__init__(parent, short_name)
 
 
+class ReportBehaviorEnum(AREnum):
+    """
+    This enumeration specifies the report status of related events before or after diagnostic event initialization.
+    """
+
+    # ReportBehaviorEnum method parity checklist:
+    # Spec: R4.3.1/AUTOSAR_TPS_BSWModuleDescriptionTemplate.pdf, Table 13.38, p.260 (R4.3.1; no R23-11 table)
+    # Spec verified: R4.3.1
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1
+
+    # This allows reporting related events after initialization. Tags: atp.EnumerationValue=0
+    # Active in R4.3.1 Table 13.38 and R4.3.1 XSD (atp.EnumerationValue=0); removed in R23-11 XSD.
+    REPORT_AFTER_INIT = "REPORT-AFTER-INIT"
+
+    # This allows reporting related events before initialization. Tags: atp.EnumerationValue=1
+    # Active in R4.3.1 Table 13.38 and R4.3.1 XSD (atp.EnumerationValue=1); removed in R23-11 XSD.
+    REPORT_BEFORE_INIT = "REPORT-BEFORE-INIT"
+
+    def __init__(self):
+        super().__init__((ReportBehaviorEnum.REPORT_AFTER_INIT, ReportBehaviorEnum.REPORT_BEFORE_INIT))
+
+
 # Runtime cycle-breaker: SWComponentTemplate.SwcInternalBehavior.__init__ -> ServiceMapping imports this module,
 # so the DataElements import must run after every class above is defined (Rule 0005).
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements import AutosarParameterRef, AutosarVariableRef  # noqa: E402

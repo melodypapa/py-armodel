@@ -878,6 +878,7 @@ from armodel.writer.arxml_writer import (
     SensorActuatorSwComponentType,
     SeparateSignalPath,
     SequenceCounterMapping,
+    SerializationTechnology,
     ServerCallPoint,
     ServerComSpec,
     ServiceDependency,
@@ -885,6 +886,8 @@ from armodel.writer.arxml_writer import (
     ServiceNeeds,
     ServiceProxySwComponentType,
     ServiceSwComponentType,
+    SignalIPduCounter,
+    SignalIPduReplication,
     SignalPathConstraint,
     SignalServiceTranslationPropsSet,
     SimulatedExecutionTime,
@@ -1091,8 +1094,6 @@ from armodel.writer.arxml_writer import (
 
 
 class BaseARXMLWriterR4x(ARXMLWriter):
-    """Common base of the AUTOSAR 4.x writers."""
-
     def __init__(self, options=None) -> None:
         if type(self) is BaseARXMLWriterR4x:
             raise TypeError("BaseARXMLWriterR4x is an abstract class.")
@@ -11523,6 +11524,8 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writeIPdu(child_element, ipdu)
         self.setISignalIPduIPduTimingSpecification(child_element, ipdu.getIPduTimingSpecification())
         self.writeISignalToPduMappings(child_element, ipdu)
+        self.setSignalIPduCounter(child_element, ipdu.getPduCounter())
+        self.setSignalIPduReplication(child_element, ipdu.getPduReplication())
         self.setChildElementOptionalIntegerValue(child_element, "UNUSED-BIT-PATTERN", ipdu.getUnusedBitPattern())
 
     def writeFlexrayFrame(self, element: ET.Element, frame: FlexrayFrame):
@@ -11779,6 +11782,8 @@ class BaseARXMLWriterR4x(ARXMLWriter):
             self.writeComFindServiceGrantDesign(element, "COM-FIND-SERVICE-GRANT-DESIGN", ar_element)
         elif isinstance(ar_element, XcpPdu):
             self.writeXcpPdu(element, ar_element)
+        elif isinstance(ar_element, SerializationTechnology):
+            self.writeSerializationTechnology(element, ar_element)
         elif isinstance(ar_element, DcmIPdu):
             self.writeDcmIPdu(element, ar_element)
         elif isinstance(ar_element, J1939DcmIPdu):
@@ -12690,3 +12695,32 @@ class BaseARXMLWriterR4x(ARXMLWriter):
                     self.writeARPackage(child_element, pkg)
                 else:
                     self.notImplemented("Unsupported ARPackage <%s>" % type(pkg))
+
+    def setSignalIPduCounter(self, element: ET.Element, counter: Optional[SignalIPduCounter]):
+        if counter is not None:
+            counters_tag = ET.SubElement(element, "PDU-COUNTERS")
+            self.writeSignalIPduCounter(counters_tag, counter)
+
+    def writeSignalIPduCounter(self, element: ET.Element, counter: SignalIPduCounter):
+        self.logger.debug("Write SignalIPduCounter")
+        child_element = ET.SubElement(element, "SIGNAL-I-PDU-COUNTER")
+        self.writeARObject(child_element, counter)
+        self.setChildElementOptionalIntegerValue(child_element, "PDU-COUNTER-SIZE", counter.getPduCounterSize())
+        self.setChildElementOptionalIntegerValue(child_element, "PDU-COUNTER-START-POSITION", counter.getPduCounterStartPosition())
+        self.setChildElementOptionalIntegerValue(child_element, "PDU-COUNTER-THRESHOLD", counter.getPduCounterThreshold())
+
+    def setSignalIPduReplication(self, element: ET.Element, replication: Optional[SignalIPduReplication]):
+        if replication is not None:
+            replications_tag = ET.SubElement(element, "PDU-REPLICATIONS")
+            self.writeSignalIPduReplication(replications_tag, replication)
+
+    def writeSignalIPduReplication(self, element: ET.Element, replication: SignalIPduReplication):
+        self.logger.debug("Write SignalIPduReplication")
+        child_element = ET.SubElement(element, "SIGNAL-I-PDU-REPLICATION")
+        self.writeARObject(child_element, replication)
+        self.setChildElementOptionalIntegerValue(child_element, "PDU-REPLICATION-VOTING", replication.getPduReplicationVoting())
+        replica_refs = replication.getReplicaPdusRefs()
+        if len(replica_refs) > 0:
+            refs_element = ET.SubElement(child_element, "REPLICA-PDUS-REFS")
+            for replica_ref in replica_refs:
+                self.setChildElementOptionalRefType(refs_element, "REPLICA-PDUS-REF", replica_ref)

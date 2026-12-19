@@ -1,8 +1,29 @@
 Changelog
 =========
 
-Version 1.9.10 (Unreleased)
----------------------------
+Version 1.10.0 (Current)
+------------------------
+
+* Synced a batch of Group37 legacy ``atp.Status="removed"`` classes against the
+  newest spec corpus carrying each table (PR #1130): ``SoAdProtocolType`` and
+  ``SoAdConnectorType`` (R4.0.3 external PDF-only corpus),
+  ``SoftwareClusterDoipDiagnosticAddress`` (R22-11), ``SignalIPduReplication``
+  and ``SignalIPduCounter`` (R4.3.1),
+  ``SignalBasedMethodToISignalTriggeringMapping`` (R22-11),
+  ``SerializationTechnology`` (R4.2.1), ``ReportBehaviorEnum`` (R4.3.1),
+  ``RemotingTechnologyEnum`` and ``RemotingTechnology`` (R4.2.1), and
+  ``NameTokenValueVariationPoint`` (R19-11 external PDF-only corpus)
+* Added Rule 0019 legacy combine members for the removed parent associations:
+  ``ApplicationEndpoint.remotingTechnology`` and
+  ``DiagnosticIumprGroup.groupIdentifier``, with dual spec citations, reader and
+  writer dispatch and XSD-validated round-trips
+* Corrected the provenance of ``NameTokenValueVariationPoint`` from
+  ``# XSD verified:`` to ``# Spec verified: R19-11`` after a cross-corpus check
+  found Table 7.22 (p.232) in the external R19-11 Generic Structure Template
+  PDF; no repo markdown or repo PDF carries that table
+* The sync audit now requires external PDF-only corpora to be searched before a
+  class may be declared XSD-only, and the spec-table Package row outranks an
+  XSD ``mmt.packagePath`` tag when resolving the module
 
 * Added the abstract ``BaseARXMLWriterR4x`` and a concrete
   ``ARXMLWriterR4_0_3``; R4.0.3 documents now use a dedicated writer.
@@ -44,8 +65,8 @@ Version 1.9.10 (Unreleased)
   raises in strict mode and warns in warning mode
 * The command-line tools select the writer by the document's release
 
-Version 1.9.9 (Current)
------------------------
+Version 1.9.9
+-------------
 
 * Completed the Group21 sync queue against the AUTOSAR R23-11 spec: documentation
   text model (``Note``, ``MlFormula``, ``DefList``/``DefItem``, ``EmphasisText``,

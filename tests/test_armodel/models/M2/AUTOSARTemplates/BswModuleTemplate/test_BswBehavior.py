@@ -1781,7 +1781,18 @@ class TestBswExclusiveAreaPolicy:
 
 
 class TestBswPerInstanceMemoryPolicy:
-    """Test cases for BswPerInstanceMemoryPolicy class - BSW per-instance memory policy (XSD-only class)."""
+    """Test cases for BswPerInstanceMemoryPolicy (R26-11 BSW TPS Table 5.7, p.70)."""
+
+    def test_docstring_verbatim_from_table(self):
+        """Class Note and member Note + Tags tail verbatim from Table 5.7 (Rule 0012.2.5.3)."""
+        note = "The per-instance memory for which the BSW Scheduler using this policy."
+        member = "The arTypedPerInstanceMemory for which the BSW Scheduler using this policy Tags: atp.Splitkey=arTypedPerInstanceMemory"
+        assert BswPerInstanceMemoryPolicy.__doc__.strip() == note
+        assert BswPerInstanceMemoryPolicy.__init__.__doc__ is None
+        assert " ".join(BswPerInstanceMemoryPolicy.getArTypedPerInstanceMemoryRef.__doc__.split()) == member
+        assert (
+            " ".join(BswPerInstanceMemoryPolicy.setArTypedPerInstanceMemoryRef.__doc__.split()) == member + " A None value is a no-op and does not overwrite an existing arTypedPerInstanceMemoryRef."
+        )
 
     def test_initialization(self):
         policy = BswPerInstanceMemoryPolicy()
@@ -1830,7 +1841,16 @@ class TestBswPerInstanceMemoryPolicy:
 
 
 class TestBswClientPolicy:
-    """Test cases for BswClientPolicy class - BSW client policy (XSD-only class)."""
+    """Test cases for BswClientPolicy (R26-11 BSW TPS Table 5.3, p.69)."""
+
+    def test_docstring_verbatim_from_table(self):
+        """Class Note and member Note + Tags tail verbatim from Table 5.3 (Rule 0012.2.5.3)."""
+        note = "The requiredClientServerEntry for which the BSW Scheduler using this policy."
+        member = note + " Tags: atp.Splitkey=requiredClientServerEntry"
+        assert BswClientPolicy.__doc__.strip() == note
+        assert BswClientPolicy.__init__.__doc__ is None
+        assert " ".join(BswClientPolicy.getRequiredClientServerEntryRef.__doc__.split()) == member
+        assert " ".join(BswClientPolicy.setRequiredClientServerEntryRef.__doc__.split()) == member + " A None value is a no-op and does not overwrite an existing requiredClientServerEntryRef."
 
     def test_initialization(self):
         policy = BswClientPolicy()

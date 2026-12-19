@@ -3,6 +3,10 @@ This module contains comprehensive tests for the PortPrototypeBlueprint.py file
 in the AUTOSAR CommonStructure StandardizationTemplate BlueprintDedicated module.
 """
 
+import ast
+import inspect
+import textwrap
+
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure import TextValueSpecification
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import (
@@ -297,3 +301,31 @@ class TestPortPrototypeBlueprintMapping:
     def test_is_atp_blueprint_mapping(self):
         obj = PortPrototypeBlueprintMapping()
         assert isinstance(obj, AtpBlueprintMapping)
+
+    def test_docstring_verbatim_from_r41_table_c49(self):
+        """R4.1.3 Table C.49 Note + Tags tail, verbatim at every level (Rule 0012.2.5.3)."""
+        note = "This meta-class represents the ability to map a PortPrototypeBlueprint to a PortProtoype of which one acts as the blueprint for the other. Tags: atp.Status=obsolete"
+        derived = "The PortPrototype in the context of the mapping. Tags: xml.sequenceOffset=30"
+        blueprint = "The PortPrototypeBlueprint in the context of the mapping. Stereotypes: atpUriDef Tags: xml.sequenceOffset=20"
+        assert PortPrototypeBlueprintMapping.__doc__.strip() == note
+        assert PortPrototypeBlueprintMapping.__init__.__doc__ is None
+        assert _norm(PortPrototypeBlueprintMapping.getDerivedPortPrototypeRef.__doc__) == derived
+        assert _norm(PortPrototypeBlueprintMapping.setDerivedPortPrototypeRef.__doc__) == derived + " A None value is a no-op and is not set."
+        assert _norm(PortPrototypeBlueprintMapping.getPortPrototypeBlueprintRef.__doc__) == blueprint
+        assert _norm(PortPrototypeBlueprintMapping.setPortPrototypeBlueprintRef.__doc__) == blueprint + " A None value is a no-op and is not set."
+
+    def test_member_and_accessor_order_matches_displayed_row(self):
+        """Table C.49 displays derivedPortPrototype before portPrototypeBlueprint (Rule 0001.11)."""
+        tree = ast.parse(textwrap.dedent(inspect.getsource(PortPrototypeBlueprintMapping)))
+        cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "PortPrototypeBlueprintMapping")
+        methods = [n.name for n in cls.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
+        assert methods == [
+            "__init__",
+            "getDerivedPortPrototypeRef",
+            "setDerivedPortPrototypeRef",
+            "getPortPrototypeBlueprintRef",
+            "setPortPrototypeBlueprintRef",
+        ]
+        init = next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "__init__")
+        fields = [n.target.attr for n in init.body if isinstance(n, ast.AnnAssign) and isinstance(n.target, ast.Attribute)]
+        assert fields == ["derivedPortPrototypeRef", "portPrototypeBlueprintRef"]
