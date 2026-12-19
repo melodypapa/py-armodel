@@ -584,19 +584,18 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `RemotingTechnologyEnum` — ARObject — legacy: R23-11 XSD `REMOTING-TECHNOLOGY-ENUM` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.141)
+- [x] `RemotingTechnologyEnum` — ARObject — legacy: R23-11 XSD `REMOTING-TECHNOLOGY-ENUM` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 6.141) — stamped R4.2.1 2026-12-19 (user 9b confirmation; stamp commit: 791b99810)
   - module: M2/AUTOSARTemplates/SystemTemplate/Fibex/Fibex4Ethernet/EthernetTopology.py (PDF Package row resolved at Step 1)
   - spec package: `AUTOSAR Templates::SystemTemplate::Fibex::Fibex4Ethernet::EthernetTopology::RemotingTechnologyEnum`
   - [x] Step 1 — Sync members & description from R4.1.3 AUTOSAR_TPS_SystemTemplate.pdf Table 6.141 (no R23-11 table) + the R23-11 XSD documentation
-  - Step 1 note: Header `Enumeration` ⇒ `AREnum` (backlog `ARObject` hint overridden, Rule 0015). R4.2.1 Table 6.154 (p.296 via `pdf_page.py`) is the newest corpus carrying the table (R4.1.3 Table 6.141 p.274 older). Table body renders as an image/extraction; from PDF: Package `M2::AUTOSARTemplates::SystemTemplate::Fibex::Fibex4Ethernet::Ethernet Topology` (space-wrap → `EthernetTopology`) ⇒ module `Fibex4Ethernet/EthernetTopology.py` (queue hint "resolve at Step 3" resolved). Note "Remoting technology identiﬁer." (PDF ligature `ﬁ`→`fi`). 2 literal rows with **empty Description cells in both PDF tables**: `ar_client_server` (PDF `ar_client
-_server`), `someip`. Literal descriptions sourced from XSD `xsd:documentation` ("AUTOSAR Client Server is used as remote technology." / "SOME/IP is used as remote technology.") — recorded as deviation. Wire tokens `AR--CLIENT--SERVER`/`SOMEIP` (Rule 0031). R23-11 XSD simpleType `REMOTING-TECHNOLOGY-ENUM--SIMPLE` (L141611) `atp.Status="removed"`; both facets `atp.EnumerationLiteralIndex=0/1`, also removed, but active in R4.2.1 PDF table ⇒ both stay active per Rule 0011. R4.3.1 XSD facets active (`atp.EnumerationValue=0/1`). Standalone enum ⇒ Steps 5/6 N/A; `test_enum_xsd_gate.py` must stay green.
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - Step 1 note: Header `Enumeration` ⇒ `AREnum` (backlog `ARObject` hint overridden, Rule 0015). R4.2.1 Table 6.154 (p.296 via `pdf_page.py`) is the newest corpus carrying the table (R4.1.3 Table 6.141 p.274 older). Table body renders as an image/extraction; from PDF: Package `M2::AUTOSARTemplates::SystemTemplate::Fibex::Fibex4Ethernet::Ethernet Topology` (space-wrap → `EthernetTopology`) ⇒ module `Fibex4Ethernet/EthernetTopology.py` (queue hint "resolve at Step 3" resolved). Note "Remoting technology identiﬁer." (PDF ligature `ﬁ`→`fi`). 2 literal rows with **empty Description cells in both PDF tables**: `ar_client_server` (PDF `ar_client _server`), `someip`. Literal descriptions sourced from XSD `xsd:documentation` ("AUTOSAR Client Server is used as remote technology." / "SOME/IP is used as remote technology.") — recorded as deviation. Wire tokens `AR--CLIENT--SERVER`/`SOMEIP` (Rule 0031). R23-11 XSD simpleType `REMOTING-TECHNOLOGY-ENUM--SIMPLE` (L141611) `atp.Status="removed"`; both facets `atp.EnumerationLiteralIndex=0/1`, also removed, but active in R4.2.1 PDF table ⇒ both stay active per Rule 0011. R4.3.1 XSD facets active (`atp.EnumerationValue=0/1`). Standalone enum ⇒ Steps 5/6 N/A; `test_enum_xsd_gate.py` must stay green.
+  - [x] Step 2 — Write model class unit test (Red) — test_RemotingTechnologyEnum.py (5 tests), ImportError before implementation
+  - [x] Step 3 — Implement model class (Green) — `class RemotingTechnologyEnum(AREnum)` appended to EthernetTopology.py with 2 active literals (XSD wire tokens `AR--CLIENT--SERVER`/`SOMEIP`), per-literal provenance comments; 5 model + 3 gate tests passed
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class Note + both literal descriptions (from XSD xsd:documentation since PDF table Description cells empty) copied with provenance; programmatic diff MATCH
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — N/A: standalone AREnum; test_enum_xsd_gate covers wire tokens.
+  - [x] Step 6 — Update parser & writer (Green) — N/A: standalone AREnum.
+  - [x] Step 7 — Update checklist comment — 1-row 6-column block above `__init__` (R4.2.1, no marker); audit PASS, no WARNs
+  - [x] Step 8 — Deviations (Rule 0019 legacy row) — class-level legacy row + literal-provenance + module + empty-PDF-description rows in method_deviation_by_class.md
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [x] `ReportBehaviorEnum` — ARObject — legacy: R23-11 XSD `REPORT-BEHAVIOR-ENUM` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_BSWModuleDescriptionTemplate.pdf` (Table 13.38, p.260) — stamped R4.3.1 2026-12-19 (user 9b confirmation; stamp commit: b9737a728)

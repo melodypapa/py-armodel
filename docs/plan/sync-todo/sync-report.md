@@ -12,13 +12,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 900 | 45.5% |
+| [x] Done | 901 | 45.6% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
 | [ ] Implemented | 95 | 4.8% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 29 | 1.5% |
+| [ ] Pending | 28 | 1.4% |
 
 | Class Name                                              | Standard / XSD       | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -1522,7 +1522,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `RegularExpression`                                     | R23-11               | [x] Done    | 50da7d5e2a                               | Group21          |
 | `RelativeTolerance`                                     | R23-11               | [ ] Deferred| 358656e2a4                               | Group31          |
 | `RemotingTechnology`                                    | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
-| `RemotingTechnologyEnum`                                | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
+| `RemotingTechnologyEnum`                                | R4.2.1               | [x] Done    | 791b99810f                               | Group37          |
 | `ReportBehaviorEnum`                                    | R4.3.1               | [x] Done    | b9737a7285                               | Group37          |
 | `RequestResponseDelay`                                  | R23-11               | [x] Done    | 1c556f35b4                               | Group16          |
 | `ResolutionPolicyEnum`                                  | R23-11               | [x] Done    | f0a7460898                               | Group3           |
