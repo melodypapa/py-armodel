@@ -4,6 +4,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import (
     ApplicationEndpoint,
     GenericTp,
+    RemotingTechnology,
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.ServiceInstances import (
     ConsumedServiceInstance,
@@ -31,6 +32,7 @@ class TestApplicationEndpoint:
         assert obj.getNetworkEndpointRef() is None
         assert obj.getPriority() is None
         assert obj.getProvidedServiceInstances() == []
+        assert obj.getRemotingTechnology() is None
         assert obj.getTlsCryptoMappingRef() is None
         assert obj.getTpConfiguration() is None
 
@@ -94,6 +96,14 @@ class TestApplicationEndpoint:
         assert duplicate is first
         assert len(obj.getProvidedServiceInstances()) == 1
 
+    def test_get_set_remoting_technology(self):
+        obj = self._obj()
+        value = RemotingTechnology()
+        assert obj.setRemotingTechnology(value) is obj
+        assert obj.getRemotingTechnology() is value
+        obj.setRemotingTechnology(None)
+        assert obj.getRemotingTechnology() is value
+
     def test_class_docstring_note(self):
         assert inspect.cleandoc(ApplicationEndpoint.__doc__) == CLASS_NOTE
 
@@ -107,6 +117,7 @@ class TestApplicationEndpoint:
         assert inspect.cleandoc(obj.getNetworkEndpointRef.__doc__) == "Reference to the network address."
         assert inspect.cleandoc(obj.getPriority.__doc__) == "Defines the frame priority where values from 0 (best effort) to 7 (highest) are allowed."
         assert inspect.cleandoc(obj.getProvidedServiceInstances.__doc__) == "Provided service instances. Tags: atp.Status=obsolete"
+        assert inspect.cleandoc(obj.getRemotingTechnology.__doc__) == "Defines the used remoting Technology."
         assert (
             inspect.cleandoc(obj.getTlsCryptoMappingRef.__doc__)
             == "This reference identifies the applicable TlsCryptoServiceMapping that adds the ability for TLS-based encryption on the enclosing ApplicationEndpoint."

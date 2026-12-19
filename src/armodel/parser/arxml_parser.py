@@ -1506,6 +1506,8 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Ethe
     Ipv6Configuration,
     NetworkEndpoint,
     OrderedMaster,
+    RemotingTechnology,
+    RemotingTechnologyEnum,
     TimeSyncClientConfiguration,
     TimeSyncTechnologyEnum,
     TimeSynchronization,
@@ -11864,6 +11866,20 @@ class ARXMLParser(AbstractARXMLParser):
             else:
                 self.notImplemented("Unsupported ConsumedServiceInstances <%s>" % tag_name)
 
+    def getRemotingTechnology(self, element: ET.Element) -> Optional[RemotingTechnology]:
+        technology: Optional[RemotingTechnology] = None
+        child_element = self.find(element, "REMOTING-TECHNOLOGY")
+        if child_element is not None:
+            technology = RemotingTechnology()
+            self.readRemotingTechnology(child_element, technology)
+        return technology
+
+    def readRemotingTechnology(self, element: ET.Element, technology: RemotingTechnology):
+        self.logger.debug("Read RemotingTechnology")
+        self.readARObject(element, technology)
+        technology.setName(self.getChildElementOptionalEnumValue(element, "NAME", RemotingTechnologyEnum))
+        technology.setVersion(cast(Optional[String], self.getChildElementOptionalLiteral(element, "VERSION")))
+
     def readSocketAddressApplicationEndpoint(self, element: ET.Element, address: SocketAddress):
         child_element = self.find(element, "APPLICATION-ENDPOINT")
         if child_element is not None:
@@ -11874,6 +11890,7 @@ class ARXMLParser(AbstractARXMLParser):
             end_point.setNetworkEndpointRef(self.getChildElementOptionalRefType(child_element, "NETWORK-ENDPOINT-REF"))
             end_point.setPriority(self.getChildElementOptionalPositiveInteger(child_element, "PRIORITY"))
             self.readSocketAddressApplicationEndpointProvidedServiceInstance(child_element, end_point)
+            end_point.setRemotingTechnology(self.getRemotingTechnology(child_element))
             end_point.setTlsCryptoMappingRef(self.getChildElementOptionalRefType(child_element, "TLS-CRYPTO-MAPPING-REF"))
             end_point.setTpConfiguration(self.getTransportProtocolConfiguration(child_element, "TP-CONFIGURATION"))
 

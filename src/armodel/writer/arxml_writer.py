@@ -1232,6 +1232,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Ethe
     MacMulticastConfiguration,
     NetworkEndpoint,
     NetworkEndpointAddress,
+    RemotingTechnology,
     TimeSyncClientConfiguration,
     TimeSynchronization,
     GenericTp,
@@ -12870,6 +12871,13 @@ class ARXMLWriter(AbstractARXMLWriter):
                 else:
                     self.notImplemented("Unsupported ConsumedServiceInstances <%s>" % type(instance))
 
+    def writeRemotingTechnology(self, element: ET.Element, technology: Optional[RemotingTechnology]):
+        if technology is not None:
+            child_element = ET.SubElement(element, "REMOTING-TECHNOLOGY")
+            self.writeARObject(child_element, technology)
+            self.setChildElementOptionalEnumValue(child_element, "NAME", technology.getName())
+            self.setChildElementOptionalString(child_element, "VERSION", technology.getVersion())
+
     def writeSocketAddressApplicationEndpoint(self, element: ET.Element, address: SocketAddress):
         end_point = address.getApplicationEndpoint()
         if end_point is not None:
@@ -12880,6 +12888,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalRefType(child_element, "NETWORK-ENDPOINT-REF", end_point.getNetworkEndpointRef())
             self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", cast(Integer, end_point.getPriority()))
             self.writeSocketAddressApplicationEndpointProvidedServiceInstance(child_element, end_point)
+            self.writeRemotingTechnology(child_element, end_point.getRemotingTechnology())
             self.setChildElementOptionalRefType(child_element, "TLS-CRYPTO-MAPPING-REF", end_point.getTlsCryptoMappingRef())
             self.writeTransportProtocolConfiguration(child_element, end_point.getTpConfiguration())
 

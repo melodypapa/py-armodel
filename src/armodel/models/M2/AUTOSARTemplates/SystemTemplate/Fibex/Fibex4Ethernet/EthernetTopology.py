@@ -3507,6 +3507,7 @@ class ApplicationEndpoint(Identifiable):
 
     # ApplicationEndpoint method parity checklist:
     # Spec: AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 6.124, p.458
+    # Spec: R4.2.1/AUTOSAR_TPS_SystemTemplate.pdf, Table 6.142, p.296 (R4.2.1 legacy combine member)
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] createConsumedServiceInstance        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -3519,6 +3520,8 @@ class ApplicationEndpoint(Identifiable):
     # [x] setPriority                          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] createProvidedServiceInstance        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getProvidedServiceInstances          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setRemotingTechnology         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.2.1
+    # [x] getRemotingTechnology         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.2.1
     # [x] getTlsCryptoMappingRef               [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setTlsCryptoMappingRef               [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getTpConfiguration                   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -3541,6 +3544,9 @@ class ApplicationEndpoint(Identifiable):
 
         # Provided service instances. Tags: atp.Status=obsolete
         self.providedServiceInstances: List[ProvidedServiceInstance] = []
+
+        # Defines the used remoting Technology.
+        self.remotingTechnology: Optional[RemotingTechnology] = None
 
         # This reference identifies the applicable TlsCryptoServiceMapping that adds the ability for TLS-based encryption on the enclosing ApplicationEndpoint.
         self.tlsCryptoMappingRef: Optional[RefType] = None
@@ -3614,6 +3620,19 @@ class ApplicationEndpoint(Identifiable):
     def getProvidedServiceInstances(self) -> List[ProvidedServiceInstance]:
         """Provided service instances. Tags: atp.Status=obsolete"""
         return self.providedServiceInstances
+
+    def setRemotingTechnology(self, value: Optional[RemotingTechnology]) -> ApplicationEndpoint:
+        """
+        Defines the used remoting Technology.
+        A None value is a no-op and does not overwrite an existing remotingTechnology.
+        """
+        if value is not None:
+            self.remotingTechnology = value
+        return self
+
+    def getRemotingTechnology(self) -> Optional[RemotingTechnology]:
+        """Defines the used remoting Technology."""
+        return self.remotingTechnology
 
     def getTlsCryptoMappingRef(self) -> Optional[RefType]:
         """This reference identifies the applicable TlsCryptoServiceMapping that adds the ability for TLS-based encryption on the enclosing ApplicationEndpoint."""
@@ -8086,6 +8105,55 @@ class RtpTp(TransportProtocolConfiguration):
         """
         if value is not None:
             self.tcpUdpConfig = value
+        return self
+
+
+class RemotingTechnology(ARObject):
+    """Defines the used remoting Technology."""
+
+    # RemotingTechnology method parity checklist:
+    # Spec: R4.2.1/AUTOSAR_TPS_SystemTemplate.pdf, Table 6.153, p.296 (R4.2.1; no R23-11 table)
+    # Spec verified: R4.2.1
+    # Columns: impl / docstring / test / reader / writer / release
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.2.1
+    # [x] getName      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.2.1
+    # [x] setName      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.2.1
+    # [x] getVersion   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.2.1
+    # [x] setVersion   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.2.1
+
+    def __init__(self):
+        super().__init__()
+
+        # Remoting technology used.
+        self.name: Optional[RemotingTechnologyEnum] = None
+
+        # Version of the used remoting Technology.
+        self.version: Optional[String] = None
+
+    def getName(self) -> Optional[RemotingTechnologyEnum]:
+        """Remoting technology used."""
+        return self.name
+
+    def setName(self, value: Optional[RemotingTechnologyEnum]) -> RemotingTechnology:
+        """Remoting technology used.
+
+        A None value is a no-op and does not overwrite an existing name.
+        """
+        if value is not None:
+            self.name = value
+        return self
+
+    def getVersion(self) -> Optional[String]:
+        """Version of the used remoting Technology."""
+        return self.version
+
+    def setVersion(self, value: Optional[String]) -> RemotingTechnology:
+        """Version of the used remoting Technology.
+
+        A None value is a no-op and does not overwrite an existing version.
+        """
+        if value is not None:
+            self.version = value
         return self
 
 

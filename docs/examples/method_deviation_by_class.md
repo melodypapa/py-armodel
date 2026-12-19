@@ -3233,7 +3233,7 @@ No deviations — the single Table 3.48 attribute `macMulticastAddress` (`MacAdd
 | Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
 |---|---|---|---|---|---|
 | — *(missing)* | `—` | `discoveryTechnology` | `DiscoveryTechnology` | — | missing |
-| — *(missing)* | `—` | `remotingTechnology` | `RemotingTechnology` | — | missing |
+| `remotingTechnology` | `Optional[RemotingTechnology]` | `remotingTechnology` | `RemotingTechnology` | aggr `0..1` | Rule 0019 legacy combine member: R4.2.1 Table 6.142 (p.296) documents `ApplicationEndpoint.remotingTechnology` (0..1, aggr, "Defines the used remoting Technology."), dropped from R23-11 Table 6.124 while the R23-11 XSD `APPLICATION-ENDPOINT` group still declares `REMOTING-TECHNOLOGY` (L3450, `atp.Status="removed"`); child has no short name (ARObject base) ⇒ `setRemotingTechnology`/`getRemotingTechnology` with dual `# Spec:` line. Reader/writer dispatch added to `readSocketAddressApplicationEndpoint`/`writeSocketAddressApplicationEndpoint` in XSD order (after PROVIDED-SERVICE-INSTANCES, before TLS-CRYPTO-MAPPING-REF). |
 | — *(missing)* | `—` | `serializationTechnologyRef` | `Ref (SerializationTechnology)` | Ref | missing |
 
 ## `Ipv6Configuration`
@@ -5913,3 +5913,21 @@ No deviations — all four Table 4.2 `Attribute` rows modeled 1:1 in displayed o
 | — *(module)* | — | — | — | class | Queue hint "resolve at Step 3 (XSD carries no spec-package comment)" resolved from the R4.2.1 PDF Package row `M2::AUTOSARTemplates::SystemTemplate::Fibex::Fibex4Ethernet::Ethernet Topology` (space-wrap → `EthernetTopology`) ⇒ existing `Fibex4Ethernet/EthernetTopology.py` (Rule 0007). |
 
 **Note:** Synced 2026-12-19 from R4.2.1 Table 6.154 (p.296 confirmed with `pdf_page.py`), the newest corpus carrying the table; table body renders as an image and was extracted from the PDF via `pypdf`. Header `Enumeration` ⇒ `AREnum` (backlog `ARObject` hint overridden, Rule 0015). Class Note and wire-token literals verified; `test_enum_xsd_gate.py` green across both releases. Standalone enum ⇒ Steps 5/6 N/A. Marker withheld pending explicit 9b confirmation.
+
+
+## `RemotingTechnology`
+- **PDF:** `AUTOSAR_TPS_SystemTemplate.pdf` (R4.2.1)  | **page:** 296 (Table 6.153)
+- **Package:** `M2::AUTOSARTemplates::SystemTemplate::Fibex::Fibex4Ethernet::EthernetTopology`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/Fibex/Fibex4Ethernet/EthernetTopology.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `RemotingTechnology` (class) | `ARObject` | `RemotingTechnology` | `ARObject` | class | `legacy (R4.2.1 Table 6.153, p.296); removed in R23-11, kept because the R23-11 XSD still declares it` — group + complexType `REMOTING-TECHNOLOGY` (`AUTOSAR_00052.xsd` L98270 / L98294) both `atp.Status="removed"`; no R23-11 table, but R4.1.3 Table 6.140 (p.274) and R4.2.1 Table 6.153 (p.296) document the class, so a schema-valid document carrying `<REMOTING-TECHNOLOGY>` must round-trip. |
+| — *(spec source)* | — | — | — | class | Queued hint cites R4.1.3 Table 6.140 (p.274), but R4.2.1 (newer) also carries the class table (Table 6.153, p.296); R4.3.1 has none. Rule 0016.3 selects R4.2.1 with marker `# Spec verified: R4.2.1`. |
+| — *(class Note)* | — | — | — | class | R23-11 XSD `xsd:documentation` carries a deprecation Note ("This element is deprecated and will be removed in future. Old description: Defines the used remoting Technology.") differing from the R4.2.1 PDF Note ("Defines the used remoting Technology.") — PDF wins (Rule 0015). |
+| `name` | `Optional[RemotingTechnologyEnum]` | `name` | `RemotingTechnologyEnum` (`RemotingTechn ologyEnum`) | attr `1` | PDF space-wrap `RemotingTechn ologyEnum` → `RemotingTechnologyEnum` normalized per XSD `mmt.qualifiedName`; multiplicity `1` modeled as `Optional` per Rule 0001.4; XSD `NAME` type `AR:REMOTING-TECHNOLOGY-ENUM` minOccurs 0. Enum values are XSD wire tokens (Rule 0031). |
+| `version` | `Optional[String]` | `version` | `String` | attr `1` | Multiplicity `1` modeled as `Optional[String]` per Rule 0001.4; XSD `VERSION` type `AR:STRING` minOccurs 0. |
+| — *(parent combine member)* | — | — | — | class | Rule 0019: `ApplicationEndpoint.remotingTechnology` (R4.2.1 Table 6.142, p.296, 0..1 aggr) dropped from R23-11 Table 6.124 while the R23-11 XSD `APPLICATION-ENDPOINT` group still declares `REMOTING-TECHNOLOGY` (L3450) ⇒ combine member `setRemotingTechnology`/`getRemotingTechnology` on `ApplicationEndpoint` with dual `# Spec:` line; reader/writer dispatch added to `readSocketAddressApplicationEndpoint`/`writeSocketAddressApplicationEndpoint` in XSD order. |
+| — *(no version override)* | — | — | — | class | R4.2.1 XSD group (`AUTOSAR_4-2-1.xsd` L52870) has the same `NAME` → `VERSION` sequence as R23-11 (L98270) ⇒ no Rule 0030 parser/writer override. |
+
+**Note:** Synced 2026-12-19 from R4.2.1 Table 6.153 (p.296 confirmed with `pdf_page.py`), the newest corpus carrying the class table. Class header `Class`; Base `ARObject` (XSD complexType sequence AR-OBJECT → own group agrees). Class Note and both member Notes copied verbatim from the R4.2.1 PDF (programmatic diff 4/4 VERBATIM MATCH). Reader/writer entry points call `readARObject`/`writeARObject` exactly once; aggregated by `ApplicationEndpoint`, so parent dispatch covers the round-trip. Marker withheld pending explicit 9b confirmation.
