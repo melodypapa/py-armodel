@@ -46,8 +46,11 @@ def test_other_tests_only_use_ARXMLWriter_for_types():
             if not isinstance(node, ast.Name) or node.id != "ARXMLWriter":
                 continue
             parent = parents.get(node)
-            allowed = isinstance(parent, (ast.arg, ast.FunctionDef, ast.AsyncFunctionDef, ast.AnnAssign)) or (
-                isinstance(parent, ast.Subscript) and isinstance(parent.value, ast.Name) and parent.value.id == "Type"
+            grandparent = parents.get(parent)
+            allowed = (
+                isinstance(parent, (ast.arg, ast.FunctionDef, ast.AsyncFunctionDef, ast.AnnAssign))
+                or (isinstance(parent, ast.Subscript) and isinstance(parent.value, ast.Name) and parent.value.id == "Type")
+                or (type(parent).__name__ == "Index" and isinstance(grandparent, ast.Subscript) and isinstance(grandparent.value, ast.Name) and grandparent.value.id == "Type")
             )
             assert allowed, "%s:%s still uses ARXMLWriter as a value" % (path, node.lineno)
 
