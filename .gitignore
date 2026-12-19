@@ -83,7 +83,9 @@ worktrees/
 coverage_*.xml
 uv.lock
 .codebuddy
+.workbuddy
 # pdf_page.py per-PDF table cache
 .pdf_table_cache.json
 .zcodeignore
 .zcode
+.venv
