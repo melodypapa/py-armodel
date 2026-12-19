@@ -12,13 +12,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 896 | 45.3% |
+| [x] Done | 897 | 45.4% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
 | [ ] Implemented | 96 | 4.9% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 32 | 1.6% |
+| [ ] Pending | 31 | 1.6% |
 
 | Class Name                                              | Standard / XSD       | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -1523,7 +1523,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `RelativeTolerance`                                     | R23-11               | [ ] Deferred| 358656e2a4                               | Group31          |
 | `RemotingTechnology`                                    | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
 | `RemotingTechnologyEnum`                                | R4.1.3               | [ ] Pending | N/A                                      | Group37          |
-| `ReportBehaviorEnum`                                    | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
+| `ReportBehaviorEnum`                                    | R4.3.1               | [ ] Pending | d53292f510                               | Group37          |
 | `RequestResponseDelay`                                  | R23-11               | [x] Done    | 1c556f35b4                               | Group16          |
 | `ResolutionPolicyEnum`                                  | R23-11               | [x] Done    | f0a7460898                               | Group3           |
 | `ResourceConsumption`                                   | R23-11               | [x] Done    | 0404020952                               | Group1           |
@@ -1664,7 +1664,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ShowResourceShortNameEnum`                             | R23-11               | [x] Done    | e2e2c300e5                               | Group3           |
 | `ShowResourceTypeEnum`                                  | R23-11               | [x] Done    | 447709b7f1                               | Group3           |
 | `ShowSeeEnum`                                           | R23-11               | [x] Done    | 5d48c2a6f3                               | Group3           |
-| `SignalBasedMethodToISignalTriggeringMapping`           | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `SignalBasedMethodToISignalTriggeringMapping`           | R22-11               | [x] Done    | d53292f510                               | Group37          |
 | `SignalFanEnum`                                         | R23-11               | [ ] Deferred| 332ce34385                               | Group27          |
 | `SignalIPduCounter`                                     | R4.3.1               | [x] Done    | 395f8f8ffb                               | Group37          |
 | `SignalIPduReplication`                                 | R4.3.1               | [x] Done    | 0d90b5a95c                               | Group37          |
