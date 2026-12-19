@@ -2178,7 +2178,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **23/59** completed
+Status: **24/59** completed
 
 | Class Name                                             | Standard / XSD    | Status          | Commit ID  |
 | ------------------------------------------------------ | ----------------- | --------------- | ---------- |
@@ -2231,7 +2231,7 @@ Status: **23/59** completed
 | `SequenceCounterMapping`                               | R4.1.3            | [x] Done        | 4e623c2775 |
 | `SerializationTechnology`                              | R4.1.3            | [ ] Pending     | N/A        |
 | `SignalBasedMethodToISignalTriggeringMapping`          | R23-11            | [ ] Pending     | N/A        |
-| `SignalIPduCounter`                                    | R4.3.1            | [ ] Pending     | N/A        |
+| `SignalIPduCounter`                                    | R4.3.1            | [x] Done        | 395f8f8ffb |
 | `SignalIPduReplication`                                | R4.3.1            | [x] Done        | 0d90b5a95c |
 | `SoAdConnectorType`                                    | R4.0.3            | [x] Done        | 7a6988e197 |
 | `SoAdProtocolType`                                     | R4.0.3            | [x] Done        | c0af49ef6c |
