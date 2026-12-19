@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 898 | 45.4% |
+| [x] Done | 899 | 45.5% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
-| [ ] Implemented | 96 | 4.9% |
+| [ ] Implemented | 95 | 4.8% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 30 | 1.5% |
 
@@ -1688,7 +1688,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SocketConnectionBundle`                                | R4.3.1               | [x] Done    | 01f37f105c                               | Group16          |
 | `SocketConnectionIpduIdentifier`                        | R4.3.1               | [ ] Implemented| c02cad3bb9                               | Group16          |
 | `SocketConnectionIpduIdentifierSet`                     | R23-11               | [ ] Deferred| N/A                                      | Group32          |
-| `SoftwareClusterDoipDiagnosticAddress`                  | AUTOSAR_00052.xsd    | [ ] Implemented| f433dec79d                               | Group37          |
+| `SoftwareClusterDoipDiagnosticAddress`                  | R22-11               | [x] Done    | 4704967b69                               | Group37          |
 | `SoftwareContext`                                       | R23-11               | [x] Done    | 45cf952f36                               | Group20          |
 | `SomeipProtocolRule`                                    | AUTOSAR_00052.xsd    | [ ] Implemented| ebb82db445                               | Group20          |
 | `SomeipSdClientEventGroupTimingConfig`                  | R23-11               | [ ] Deferred| N/A                                      | Group32          |

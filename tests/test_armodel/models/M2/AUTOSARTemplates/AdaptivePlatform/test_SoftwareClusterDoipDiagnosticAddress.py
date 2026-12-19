@@ -1,6 +1,6 @@
-"""Model tests for SoftwareClusterDoipDiagnosticAddress (XSD-only legacy; last live
-release R22-11; removed in R23-11). Own group declares one DIAGNOSTIC-ADDRESS element
-(PositiveInteger, 0..1).
+"""Model tests for SoftwareClusterDoipDiagnosticAddress (R22-11
+AUTOSAR_TPS_ManifestSpecification.pdf Table 15.10, p.744; legacy removed in R23-11).
+Own group declares one DIAGNOSTIC-ADDRESS element (PositiveInteger, 0..1).
 """
 
 import typing

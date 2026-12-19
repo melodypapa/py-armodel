@@ -1,6 +1,6 @@
 """SoftwareDistribution package classes (AdaptivePlatform).
 
-XSD-only concrete diagnostic address classes. Kept in a separate module to avoid the
+Concrete diagnostic address classes. Kept in a separate module to avoid the
 ARPackage import cycle; re-exported from ARPackage's lazy bottom-import block.
 """
 
@@ -18,8 +18,8 @@ class SoftwareClusterDoipDiagnosticAddress(ARObject):
     """
 
     # SoftwareClusterDoipDiagnosticAddress method parity checklist:
-    # Spec: AUTOSAR_00051.xsd, group SOFTWARE-CLUSTER-DOIP-DIAGNOSTIC-ADDRESS line 103919 (XSD-only; last live release R22-11)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: AUTOSAR_TPS_ManifestSpecification.pdf (R22-11), Table 15.10, p.744
+    # Spec verified: R22-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R22-11
     # [x] getDiagnosticAddress  [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R22-11
