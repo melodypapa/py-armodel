@@ -2178,7 +2178,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **30/59** completed
+Status: **31/59** completed
 
 | Class Name                                             | Standard / XSD    | Status          | Commit ID  |
 | ------------------------------------------------------ | ----------------- | --------------- | ---------- |
@@ -2224,7 +2224,7 @@ Status: **30/59** completed
 | `LinNmCluster`                                         | R4.3.1            | [ ] Pending     | N/A        |
 | `LogicAddress`                                         | R4.1.3            | [ ] Pending     | N/A        |
 | `ModeDeclarationGroupPrototypeInExecutableInstanceRef` | R22-11            | [ ] Pending     | N/A        |
-| `NameTokenValueVariationPoint`                         | R23-11            | [ ] Pending     | N/A        |
+| `NameTokenValueVariationPoint`                         | R19-11            | [x] Done        | d9f28902af |
 | `RemotingTechnology`                                   | R4.2.1            | [x] Done        | d6479f2387 |
 | `RemotingTechnologyEnum`                               | R4.2.1            | [x] Done        | 791b99810f |
 | `ReportBehaviorEnum`                                   | R4.3.1            | [x] Done        | b9737a7285 |

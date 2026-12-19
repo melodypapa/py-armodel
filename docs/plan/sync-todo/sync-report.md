@@ -12,13 +12,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 902 | 45.6% |
+| [x] Done | 903 | 45.7% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
 | [ ] Implemented | 95 | 4.8% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 27 | 1.4% |
+| [ ] Pending | 26 | 1.3% |
 
 | Class Name                                              | Standard / XSD       | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -1365,7 +1365,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `MultiplexedPart`                                       | R23-11               | [x] Done    | 9ed9d78782                               | Group15          |
 | `MultiplicityRestrictionWithSeverity`                   | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `NPdu`                                                  | R23-11               | [x] Deferred| 5cff010b1a                               | Group31          |
-| `NameTokenValueVariationPoint`                          | R23-11               | [ ] Pending | N/A                                      | Group37          |
+| `NameTokenValueVariationPoint`                          | R19-11               | [x] Done    | d9f28902af                               | Group37          |
 | `NameTokens`                                            | R23-11               | [x] Done    | c8a3ff507d                               | Group3           |
 | `NetworkEndpoint`                                       | R23-11               | [x] Done    | 84587c11f6                               | Group16          |
 | `NetworkEndpointAddress`                                | R23-11               | [x] Done    | c052de0226                               | Group6           |
