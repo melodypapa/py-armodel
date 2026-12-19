@@ -5884,3 +5884,17 @@ No deviations — all four Table 4.2 `Attribute` rows modeled 1:1 in displayed o
 | — *(package-level element)* | — | — | — | class | `SERIALIZATION-TECHNOLOGY` is in the AR-PACKAGE choice (L5441), so `ARPackage.createSerializationTechnology` + parser/writer AR-PACKAGE dispatch were added (like `XcpPdu`); no parent combine member. |
 
 **Note:** Synced 2026-12-19 from R4.2.1 Table 6.143 (p.292 confirmed with `pdf_page.py`), the newest corpus carrying the class table. Class header `Class`; Base most-derived `ARElement` (standing decision #4). Class Note and both member Notes copied verbatim from the R4.2.1 PDF (programmatic diff 5/5 VERBATIM MATCH). Reader/writer entry points call `readARElement`/`writeARElement` exactly once; package-level dispatch both ways; round-trip covered by standalone parser/writer tests plus a document-level save/load with XSD validation ON. Marker withheld pending explicit 9b confirmation.
+
+
+## `ReportBehaviorEnum`
+- **PDF:** `AUTOSAR_TPS_BSWModuleDescriptionTemplate.pdf` (R4.3.1)  | **page:** 260 (Table 13.38)
+- **Package:** `M2::AUTOSARTemplates::CommonStructure::ServiceNeeds`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/CommonStructure/ServiceNeeds.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `ReportBehaviorEnum` (class) | `AREnum` | `ReportBehaviorEnum` | Enumeration | class | `legacy (R4.3.1 Table 13.38, p.260); removed in R23-11, kept because the R23-11 XSD still declares it` — complexType `REPORT-BEHAVIOR-ENUM` (`AUTOSAR_00052.xsd` L141627) + simpleType `--SIMPLE` (L141639) both `atp.Status="removed"`; R4.2.1 Table 6.81 also carries the enum (R4.3.1 is newer, Rule 0016.3). |
+| `REPORT_AFTER_INIT` / `REPORT_BEFORE_INIT` | str wire tokens | `reportAfterInit` / `reportBeforeInit` | — | literal | Active in the R4.3.1 PDF table and R4.3.1 XSD (`atp.EnumerationValue=0/1`); `atp.Status="removed"` in R23-11 XSD (`atp.EnumerationLiteralIndex=0/1`) — both stay in the active tuple per Rule 0011. Python values are the XSD wire tokens `REPORT-AFTER-INIT`/`REPORT-BEFORE-INIT` (Rule 0031), not the PDF camelCase names. `test_enum_xsd_gate.py` green. |
+| — *(module)* | — | — | — | class | Queue hint "resolve at Step 3 (XSD carries no spec-package comment)" resolved from the R4.3.1 PDF Package row `M2::AUTOSARTemplates::CommonStructure::ServiceNeeds` ⇒ existing `ServiceNeeds.py` (Rule 0007). |
+
+**Note:** Synced 2026-12-19 from R4.3.1 Table 13.38 (p.260 confirmed with `pdf_page.py`), the newest corpus carrying the table; table body renders as an image in markdown and was extracted from the PDF via `pypdf`. Header `Enumeration` ⇒ `AREnum` (backlog `ARObject` hint overridden, Rule 0015). Class Note and both literal descriptions copied verbatim (programmatic diff MATCH). Standalone enum ⇒ Steps 5/6 N/A. Marker withheld pending explicit 9b confirmation.
