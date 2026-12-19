@@ -753,6 +753,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling.Attribu
     FloatValueVariationPoint,
     IntegerValueVariationPoint,
     LimitValueVariationPoint,
+    NameTokenValueVariationPoint,
     NumericalValueVariationPoint,
     PositiveIntegerValueVariationPoint,
     TimeValueValueVariationPoint,
@@ -6331,6 +6332,10 @@ class ARXMLWriter(AbstractARXMLWriter):
             element.text = text
         if isinstance(avp, SwSystemconstDependentFormula):
             self.writeSwSystemconstDependentFormula(element, avp)
+
+    def writeNameTokenValueVariationPoint(self, element: ET.Element, obj: NameTokenValueVariationPoint, tag: str = "NAME-TOKEN-VALUE-VARIATION-POINT"):
+        child_element = ET.SubElement(element, tag)
+        self.writeAttributeValueVariationPoint(child_element, obj)
 
     def writeAbstractEnumerationValueVariationPoint(self, element: ET.Element, obj: AbstractEnumerationValueVariationPoint):
         self.writeARObject(element, obj)
@@ -18856,6 +18861,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticIumprGroup %s" % group.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-IUMPR-GROUP")
         self.writeIdentifiable(child_element, group)
+        group_identifier = group.getGroupIdentifier()
+        if group_identifier is not None:
+            self.writeNameTokenValueVariationPoint(child_element, group_identifier, "GROUP-IDENTIFIER")
         identifier = group.getIumprGroupIdentifier()
         if identifier is not None:
             identifiers_tag = ET.SubElement(child_element, "IUMPR-GROUP-IDENTIFIERS")

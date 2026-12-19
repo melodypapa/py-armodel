@@ -5489,6 +5489,9 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import 
     PredefinedVariant,
     SwSystemconstantValueSet,
 )
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling.AttributeValueVariationPoints import (  # noqa: E402
+    NameTokenValueVariationPoint,
+)
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import (  # noqa: E402
     ApplicationSwComponentType,
     AtomicSwComponentType,
@@ -8541,15 +8544,21 @@ class DiagnosticIumprGroup(ARElement):
 
     # DiagnosticIumprGroup method parity checklist:
     # Spec: AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.209, p.210
+    # Spec: AUTOSAR_00052.xsd line 38735 (XSD-only legacy combine member GROUP-IDENTIFIER, atp.Status="removed")
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] addIumprRef              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getIumprRefs             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] getGroupIdentifier       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] setGroupIdentifier       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getIumprGroupIdentifier  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setIumprGroupIdentifier  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
+
+        # This attribute shall be taken to define an identifier for the IUMPR group.
+        self.groupIdentifier: Optional[NameTokenValueVariationPoint] = None
 
         # This reference collects DiagnosticIumpr to a Diagnostic IumprGroup. Stereotypes: atpSplitable Tags: atp.Splitkey=iumpr
         self.iumprRefs: List[RefType] = []
@@ -8572,6 +8581,19 @@ class DiagnosticIumprGroup(ARElement):
         This reference collects DiagnosticIumpr to a Diagnostic IumprGroup. Stereotypes: atpSplitable Tags: atp.Splitkey=iumpr
         """
         return self.iumprRefs
+
+    def getGroupIdentifier(self) -> Optional[NameTokenValueVariationPoint]:
+        """This attribute shall be taken to define an identifier for the IUMPR group."""
+        return self.groupIdentifier
+
+    def setGroupIdentifier(self, value: Optional[NameTokenValueVariationPoint]) -> DiagnosticIumprGroup:
+        """This attribute shall be taken to define an identifier for the IUMPR group.
+
+        A None value is a no-op and does not overwrite an existing groupIdentifier.
+        """
+        if value is not None:
+            self.groupIdentifier = value
+        return self
 
     def getIumprGroupIdentifier(self) -> Optional[DiagnosticIumprGroupIdentifier]:
         """

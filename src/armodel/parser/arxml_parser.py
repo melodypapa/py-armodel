@@ -1003,6 +1003,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling.Attribu
     FloatValueVariationPoint,
     IntegerValueVariationPoint,
     LimitValueVariationPoint,
+    NameTokenValueVariationPoint,
     NumericalValueVariationPoint,
     PositiveIntegerValueVariationPoint,
     TimeValueValueVariationPoint,
@@ -4610,6 +4611,10 @@ class ARXMLParser(AbstractARXMLParser):
         if isinstance(avp, SwSystemconstDependentFormula):
             self.readSwSystemconstDependentFormula(element, avp)
         return avp
+
+    def readNameTokenValueVariationPoint(self, element: ET.Element, obj: NameTokenValueVariationPoint):
+        self.logger.debug("Read NameTokenValueVariationPoint")
+        self.readAttributeValueVariationPoint(element, obj)
 
     def readAbstractEnumerationValueVariationPoint(self, element: ET.Element, obj: AbstractEnumerationValueVariationPoint) -> AbstractEnumerationValueVariationPoint:
         self.readARObject(element, obj)
@@ -12945,6 +12950,11 @@ class ARXMLParser(AbstractARXMLParser):
     def readDiagnosticIumprGroup(self, element: ET.Element, group: DiagnosticIumprGroup):
         self.logger.debug("Read DiagnosticIumprGroup <%s>" % group.getShortName())
         self.readIdentifiable(element, group)
+        group_identifier_element = self.find(element, "GROUP-IDENTIFIER")
+        if group_identifier_element is not None:
+            group_identifier = NameTokenValueVariationPoint()
+            self.readNameTokenValueVariationPoint(group_identifier_element, group_identifier)
+            group.setGroupIdentifier(group_identifier)
         identifier_element = self.find(element, "IUMPR-GROUP-IDENTIFIERS/DIAGNOSTIC-IUMPR-GROUP-IDENTIFIER")
         if identifier_element is not None:
             identifier = DiagnosticIumprGroupIdentifier()
