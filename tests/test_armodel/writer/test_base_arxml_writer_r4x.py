@@ -50,3 +50,19 @@ def test_other_tests_only_use_ARXMLWriter_for_types():
                 isinstance(parent, ast.Subscript) and isinstance(parent.value, ast.Name) and parent.value.id == "Type"
             )
             assert allowed, "%s:%s still uses ARXMLWriter as a value" % (path, node.lineno)
+
+
+def test_base_writer_is_abstract():
+    with pytest.raises(TypeError, match="ARXMLWriter is an abstract class."):
+        ARXMLWriter()
+
+
+def test_no_method_is_defined_in_both_writer_classes():
+    def method_names(path):
+        tree = ast.parse(Path(path).read_text(encoding="utf-8"))
+        cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name in ("ARXMLWriter", "BaseARXMLWriterR4x"))
+        return {n.name for n in cls.body if isinstance(n, ast.FunctionDef)} - {"__init__"}
+
+    writer = Path(__file__).resolve().parents[3] / "src/armodel/writer/arxml_writer.py"
+    base = writer.with_name("base_arxml_writer_r4x.py")
+    assert not (method_names(writer) & method_names(base))

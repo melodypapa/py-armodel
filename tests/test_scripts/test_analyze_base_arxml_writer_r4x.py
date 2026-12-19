@@ -104,10 +104,13 @@ def test_selection_is_deterministic(synthetic):
 
 def test_real_tree_has_disjoint_non_empty_lists():
     move, stay = analyzer.selection()
-    assert len(move) > 900
-    assert len(stay) > 900
     assert not (set(move) & set(stay))
-    assert len(move) + len(stay) == 1965
+    writer = analyzer._methods(analyzer.WRITER_PATH.read_text(encoding="utf-8"))
+    assert len(move) + len(stay) == len(writer)
+    base = analyzer._methods(analyzer.BASE_PATH.read_text(encoding="utf-8"), "BaseARXMLWriterR4x")
+    assert len(writer) > 900
+    assert len(base) > 900
+    assert not ((set(writer) & set(base)) - {"__init__"})
 
 
 def test_analysis_does_not_modify_the_writer_file():

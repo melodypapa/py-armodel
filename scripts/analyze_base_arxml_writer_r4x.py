@@ -45,9 +45,9 @@ def _r4_tags() -> Tuple[Set[str], Set[str]]:
     return tags, groups
 
 
-def _methods(source: str) -> Dict[str, ast.FunctionDef]:
+def _methods(source: str, class_name: str = "ARXMLWriter") -> Dict[str, ast.FunctionDef]:
     tree = ast.parse(source)
-    cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "ARXMLWriter")
+    cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == class_name)
     return {node.name: node for node in cls.body if isinstance(node, ast.FunctionDef)}
 
 
@@ -189,7 +189,7 @@ def _against(ref: str) -> int:
     old_move = {name for name in old_methods if name in reached and name not in SPECIAL and (qualifies(name) or name in ROOTS)}
 
     current_writer = set(_methods(WRITER_PATH.read_text(encoding="utf-8")))
-    current_base = set(_methods(BASE_PATH.read_text(encoding="utf-8"))) if BASE_PATH.exists() else set()
+    current_base = set(_methods(BASE_PATH.read_text(encoding="utf-8"), "BaseARXMLWriterR4x")) if BASE_PATH.exists() else set()
     still_in_writer = sorted(old_move & current_writer)
     wrongly_in_base = sorted(current_base - old_move)
     print("ref %s selects %d methods" % (ref, len(old_move)))

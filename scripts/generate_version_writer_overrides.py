@@ -188,6 +188,11 @@ def _class_element(body: List[str], class_tag: str) -> Tuple[Optional[str], int]
     return (parameters[0] if parameters else None), -1
 
 
+def _base_tree() -> ast.Module:
+    source = "\n".join(path.read_text() for path in (BASE_WRITER, BASE_WRITER_R4X))
+    return ast.parse(source)
+
+
 _BASE_FUNCTIONS: Optional[Dict[str, ast.FunctionDef]] = None
 
 
@@ -279,7 +284,7 @@ def compute_overrides() -> Dict[str, List[Tuple[str, str, str, List[str]]]]:
     groups = {release: load_group_definitions(path) for release, path in RELEASE_XSDS.items()}
     group_lookup = class_to_group_map(groups)
     audit = _audit_module()
-    base_tree = ast.parse(BASE_WRITER.read_text())
+    base_tree = _base_tree()
     method_names = _writer_method_names(base_tree)
     classes: Set[str] = set()
     for name in method_names:
@@ -682,7 +687,7 @@ def _merge_imports(text: str, needed: Set[str], path: Path) -> str:
 def build_all() -> Dict[str, str]:
     overrides = compute_overrides()
     audit = _audit_module()
-    base_tree = ast.parse(BASE_WRITER.read_text())
+    base_tree = _base_tree()
     base_bindings = _base_bindings(base_tree)
     outputs: Dict[str, str] = {}
     for release, path in VERSION_WRITERS.items():
