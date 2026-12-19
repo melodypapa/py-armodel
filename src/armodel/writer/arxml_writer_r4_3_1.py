@@ -16,7 +16,6 @@ from armodel.writer.arxml_writer import (
     ARElement,
     ARLiteral,
     ArrayValueSpecification,
-    ARXMLWriter,
     BswDataSendPolicy,
     BswInternalBehavior,
     BswTriggerDirectImplementation,
@@ -170,9 +169,10 @@ from armodel.writer.arxml_writer import (
     TtcanAbsolutelyScheduledTiming,
     UdpNmNode,
 )
+from armodel.writer.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 
-class ARXMLWriterR4_3_1(ARXMLWriter):
+class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
     """Writer for AUTOSAR R4.3.1."""
 
     def writeDiagnosticEventNeeds(self, element: ET.Element, needs: DiagnosticEventNeeds):
