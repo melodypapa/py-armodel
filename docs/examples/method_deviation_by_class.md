@@ -204,6 +204,18 @@ both directions, document round-trip test.
 
 **Note:** Re-synced 2026-12-19 from **R26-11 `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf` Table 5.7, p.70** (page-split: Note/Base/Aggregated-by at markdown l.1952–1957, attribute row l.1969, caption l.1965). The original sync concluded "XSD-only, no own table in any corpus" because the R26-11 corpus arrived later. No model-shape change — only the member Note's `Tags: atp.Splitkey=...` tail was restored verbatim per the settled tails rule (Rule 0012.2.5.3) and the `# XSD verified: AUTOSAR_00052.xsd` marker is replaced by `# Spec verified: R26-11`. The class is live in R26-11, so no Rule 0019 legacy merge.
 
+## `BswClientPolicy`
+- **PDF:** `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf` (R26-11)  | **page:** 69 (Table 5.3)
+- **Package:** `M2::AUTOSARTemplates::BswModuleTemplate::BswBehavior` (R26-11 table has no Package row; XSD comment L9615 + source module)
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/BswModuleTemplate/BswBehavior.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `BswClientPolicy` (class) | `BswApiOptions, VariationPointCapable` | `BswClientPolicy` | `Class` (Base `ARObject, BswApiOptions`) | class | provenance change only: XSD-only → R26-11 Table 5.3, p.69. Class Note unchanged; VARIATION-POINT is the XSD atpVariation artifact handled by the mixin, not a table attribute. |
+| `requiredClientServerEntryRef` | `Optional[RefType]` | `requiredClient ServerEntry` (space-wrap normalized) | `BswModuleClientServerEntry` | attribute (`0..1`, `ref`) | `0..1` ⇒ `Optional[RefType]`; no short name ⇒ `get/set` (Rule 0001.6). Note re-copied verbatim from Table 5.3 incl. `Tags: atp.Splitkey=requiredClientServerEntry` (Rule 0012.2.5.3). |
+
+**Note:** Re-synced 2026-12-19 from **R26-11 `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf` Table 5.3, p.69** (page-split: Class/Note/Base l.1901–1905, attribute row l.1915–1918, caption l.1920). The original sync concluded "XSD-only" because the R26-11 corpus arrived later. No model-shape change — only the member Note's `Tags: atp.Splitkey=...` tail was restored verbatim; `# XSD verified: AUTOSAR_00052.xsd` is replaced by `# Spec verified: R26-11`. Live in R26-11 ⇒ no Rule 0019 legacy merge.
+
 ## `BswExclusiveAreaPolicy`
 - **PDF:** `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf`  | **page:** 82
 - **Package:** `M2::AUTOSARTemplates::BswModuleTemplate::BswBehavior`
