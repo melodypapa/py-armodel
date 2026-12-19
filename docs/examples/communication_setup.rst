@@ -9,7 +9,7 @@ Example 1: Create Sender-Receiver Interface
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
    from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import TRefType
 
    # Initialize AUTOSAR
@@ -35,7 +35,7 @@ Example 1: Create Sender-Receiver Interface
    data_element.setTypeTRef(type_ref)
 
    # Write to file
-   writer = ARXMLWriter()
+   writer = ARXMLWriterFactory.create_for_document(document)
    writer.save('sender_receiver_interface.arxml', document)
 
    print("Created sender-receiver interface")
@@ -46,7 +46,7 @@ Example 2: Create Client-Server Interface
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
    from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean
 
    # Initialize AUTOSAR
@@ -69,7 +69,7 @@ Example 2: Create Client-Server Interface
    operation = interface.createOperation('MyOperation')
 
    # Write to file
-   writer = ARXMLWriter()
+   writer = ARXMLWriterFactory.create_for_document(document)
    writer.save('client_server_interface.arxml', document)
 
    print("Created client-server interface")
@@ -80,7 +80,7 @@ Example 3: Create System Signal
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
 
    # Initialize AUTOSAR
    document = AUTOSAR.getInstance()
@@ -97,7 +97,7 @@ Example 3: Create System Signal
    group = package.createSystemSignalGroup('MySystemSignalGroup')
 
    # Write to file
-   writer = ARXMLWriter()
+   writer = ARXMLWriterFactory.create_for_document(document)
    writer.save('system_signal.arxml', document)
 
    print("Created system signal")
@@ -108,7 +108,7 @@ Example 4: Create Assembly Connector
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
    from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
    from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition.InstanceRefs import (
        PPortInCompositionInstanceRef,
@@ -160,7 +160,7 @@ Example 4: Create Assembly Connector
    connector.setRequesterIRef(requester_ref)
 
    # Write to file
-   writer = ARXMLWriter()
+   writer = ARXMLWriterFactory.create_for_document(document)
    writer.save('assembly_connector.arxml', document)
 
    print("Created assembly connector")
@@ -258,7 +258,7 @@ Example 8: Reference an Interface from a Port
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
    from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import TRefType
 
    # Initialize AUTOSAR
@@ -280,7 +280,7 @@ Example 8: Reference an Interface from a Port
    port.setProvidedInterfaceTRef(interface_ref)
 
    # Write to file
-   writer = ARXMLWriter()
+   writer = ARXMLWriterFactory.create_for_document(document)
    writer.save('communication_spec.arxml', document)
 
    print("Created communication specification")

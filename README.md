@@ -106,7 +106,7 @@ For more details, see [tests/integration_tests/README.md](tests/integration_test
 ```python
 from armodel.models import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.arxml_io import ARXMLWriterFactory
 
 # Set AUTOSAR version before parsing/writing
 document = AUTOSAR.getInstance()
@@ -123,7 +123,7 @@ for pkg in packages:
     print(f"Package: {pkg.getShortName()}")
 
 # Write to ARXML file
-writer = ARXMLWriter()
+writer = ARXMLWriterFactory.create_for_document(document)
 writer.save("output.arxml", document)
 ```
 
@@ -137,13 +137,13 @@ per violation; in strict mode the load/save then aborts with a `ValueError`.
 
 ```python
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.arxml_io import ARXMLWriterFactory
 
 parser = ARXMLParser()                              # invalid file -> ValueError with per-error log lines
 parser = ARXMLParser(options={"warning": True})     # log schema errors as warnings, parse anyway
 parser = ARXMLParser(options={"validate": False})   # disable validation entirely
 
-writer = ARXMLWriter(options={"validate": False})   # same option on save()
+writer = ARXMLWriterFactory.create_for_document(document, options={"validate": False})   # same option on save()
 ```
 
 To validate against a schema that is not bundled, register it before loading:

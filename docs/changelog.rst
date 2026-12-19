@@ -4,6 +4,11 @@ Changelog
 Version 1.9.10 (Unreleased)
 ---------------------------
 
+* Added the abstract ``BaseARXMLWriterR4x`` and a concrete
+  ``ARXMLWriterR4_0_3``; R4.0.3 documents now use a dedicated writer.
+  ``ARXMLWriter`` is abstract: code that constructed it directly must use
+  ``ARXMLWriterFactory.create_for_document(document)`` or a release-specific
+  writer instead
 * Bundled and registered the R19-03 ``AUTOSAR_00047.xsd``, R26-11
   ``AUTOSAR_00055.xsd`` and the plain R25-11 ``AUTOSAR_00054.xsd`` variants for
   XSD validation, so ``setARRelease()`` and release sniffing work for those
