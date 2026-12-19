@@ -24,7 +24,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Ethe
     SwitchStreamIdentification,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -62,7 +62,7 @@ def _full_modification() -> SwitchStreamFilterActionDestPortModification:
 
 def _write(modification):
     element = ET.Element("SWITCH-STREAM-FILTER-ACTION-DEST-PORT-MODIFICATION")
-    ARXMLWriter().writeSwitchStreamFilterActionDestPortModification(element, modification)
+    ARXMLWriterR4_0_3().writeSwitchStreamFilterActionDestPortModification(element, modification)
     return element
 
 
@@ -109,7 +109,7 @@ class TestWriteSwitchStreamFilterActionDestPortModification:
         modification.setModification(_enum(SwitchStreamFilterActionPortModificationEnum.EXTEND))
 
         element = ET.Element("COUPLING-ELEMENT-SWITCH-DETAILS")
-        ARXMLWriter().writeSwitchStreamIdentification(element, stream_identification)
+        ARXMLWriterR4_0_3().writeSwitchStreamIdentification(element, stream_identification)
 
         child = element.find("SWITCH-STREAM-IDENTIFICATION/FILTER-ACTION-DEST-PORT-MODIFICATION")
         assert child is not None

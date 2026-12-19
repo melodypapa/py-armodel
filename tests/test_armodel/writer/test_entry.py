@@ -4,7 +4,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock, Entry
 from armodel.models.M2.MSR.Documentation.BlockElements.OasisExchangeTable import AlignEnum, TableSeparatorString, ValignEnum
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -30,7 +30,7 @@ def test_write_entry_all_attributes():
     entry = _populated_entry()
     element = ET.Element("ENTRY")
 
-    ARXMLWriter().writeEntry(element, entry)
+    ARXMLWriterR4_0_3().writeEntry(element, entry)
 
     assert element.attrib == {
         "ALIGN": "CENTER",
@@ -53,7 +53,7 @@ def test_write_entry_minimal():
     entry.setEntryContents(DocumentationBlock())
     element = ET.Element("ENTRY")
 
-    ARXMLWriter().writeEntry(element, entry)
+    ARXMLWriterR4_0_3().writeEntry(element, entry)
 
     assert element.attrib == {}
     assert element.find("DOCUMENTATION-BLOCK") is not None
@@ -62,7 +62,7 @@ def test_write_entry_minimal():
 def test_entry_roundtrip():
     entry = _populated_entry()
     element = ET.Element("ENTRY")
-    ARXMLWriter().writeEntry(element, entry)
+    ARXMLWriterR4_0_3().writeEntry(element, entry)
 
     written = ET.tostring(element, encoding="unicode").replace("<ENTRY", '<ENTRY xmlns="{ns}"'.format(ns=NS), 1)
     reparsed_element = ET.fromstring(written)

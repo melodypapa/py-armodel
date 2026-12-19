@@ -24,7 +24,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopology import CanControllerConfigurationRequirements, TtcanCommunicationController
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreTopology import EcuInstance
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -78,7 +78,7 @@ def _full_controller():
 
 def _write_ttcan_controller(controller):
     parent = _parent()
-    ARXMLWriter().writeTtcanCommunicationController(parent, controller)
+    ARXMLWriterR4_0_3().writeTtcanCommunicationController(parent, controller)
     return parent
 
 
@@ -136,7 +136,7 @@ class TestWriteTtcanCommunicationController:
         ecu = EcuInstance(AUTOSAR.getInstance(), "Ecu")
         ecu.createTtcanCommunicationController("TtcanCtl")
         parent = _parent()
-        ARXMLWriter().writeEcuInstanceCommControllers(parent, ecu)
+        ARXMLWriterR4_0_3().writeEcuInstanceCommControllers(parent, ecu)
 
         comm_controllers = parent.find("COMM-CONTROLLERS")
         controller_element = comm_controllers.find("TTCAN-COMMUNICATION-CONTROLLER")

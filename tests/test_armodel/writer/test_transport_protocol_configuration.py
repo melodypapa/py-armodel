@@ -28,7 +28,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Ethe
     UdpTp,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -58,7 +58,7 @@ def _new_tp():
 class TestWriteTransportProtocolConfiguration:
     def test_write_generic_tp(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTransportProtocolConfiguration(parent, _new_tp())
+        ARXMLWriterR4_0_3().writeTransportProtocolConfiguration(parent, _new_tp())
         node = parent.find("TP-CONFIGURATION/GENERIC-TP")
         assert node is not None
         assert node.find("TP-ADDRESS").text == "30490"
@@ -66,12 +66,12 @@ class TestWriteTransportProtocolConfiguration:
 
     def test_write_none_omits_element(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTransportProtocolConfiguration(parent, None)
+        ARXMLWriterR4_0_3().writeTransportProtocolConfiguration(parent, None)
         assert parent.find("TP-CONFIGURATION") is None
 
     def test_round_trip_preserves_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTransportProtocolConfiguration(parent, _new_tp())
+        ARXMLWriterR4_0_3().writeTransportProtocolConfiguration(parent, _new_tp())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 
@@ -95,7 +95,7 @@ def _new_rtp_tp():
 class TestWriteRtpTp:
     def test_write_rtp_tp(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTransportProtocolConfiguration(parent, _new_rtp_tp())
+        ARXMLWriterR4_0_3().writeTransportProtocolConfiguration(parent, _new_rtp_tp())
         node = parent.find("TP-CONFIGURATION/RTP-TP")
         assert node is not None
         assert node.find("SSRC").text == "1234"
@@ -105,7 +105,7 @@ class TestWriteRtpTp:
 
     def test_write_rtp_tp_empty_fields_omits_optional_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTransportProtocolConfiguration(parent, RtpTp())
+        ARXMLWriterR4_0_3().writeTransportProtocolConfiguration(parent, RtpTp())
         node = parent.find("TP-CONFIGURATION/RTP-TP")
         assert node is not None
         assert node.find("SSRC") is None
@@ -113,7 +113,7 @@ class TestWriteRtpTp:
 
     def test_round_trip_rtp_tp_preserves_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTransportProtocolConfiguration(parent, _new_rtp_tp())
+        ARXMLWriterR4_0_3().writeTransportProtocolConfiguration(parent, _new_rtp_tp())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 
@@ -131,7 +131,7 @@ class TestWriteRtpTp:
         tp.setTcpUdpConfig(tcp_tp)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTransportProtocolConfiguration(parent, tp)
+        ARXMLWriterR4_0_3().writeTransportProtocolConfiguration(parent, tp)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 
@@ -154,7 +154,7 @@ def _new_ieee_1722_tp():
 class TestWriteIeee1722Tp:
     def test_write_ieee_1722_tp(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTransportProtocolConfiguration(parent, _new_ieee_1722_tp())
+        ARXMLWriterR4_0_3().writeTransportProtocolConfiguration(parent, _new_ieee_1722_tp())
         node = parent.find("TP-CONFIGURATION/IEEE-1722-TP")
         assert node is not None
         assert node.find("RELATIVE-REPRESENTATION-TIME").text == "0.5"
@@ -164,7 +164,7 @@ class TestWriteIeee1722Tp:
 
     def test_write_ieee_1722_tp_empty_fields_omits_optional_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTransportProtocolConfiguration(parent, Ieee1722Tp())
+        ARXMLWriterR4_0_3().writeTransportProtocolConfiguration(parent, Ieee1722Tp())
         node = parent.find("TP-CONFIGURATION/IEEE-1722-TP")
         assert node is not None
         assert node.find("RELATIVE-REPRESENTATION-TIME") is None
@@ -174,7 +174,7 @@ class TestWriteIeee1722Tp:
 
     def test_round_trip_ieee_1722_tp_preserves_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTransportProtocolConfiguration(parent, _new_ieee_1722_tp())
+        ARXMLWriterR4_0_3().writeTransportProtocolConfiguration(parent, _new_ieee_1722_tp())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 
@@ -204,7 +204,7 @@ def _new_http_tp():
 class TestWriteHttpTp:
     def test_write_http_tp(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTransportProtocolConfiguration(parent, _new_http_tp())
+        ARXMLWriterR4_0_3().writeTransportProtocolConfiguration(parent, _new_http_tp())
         node = parent.find("TP-CONFIGURATION/HTTP-TP")
         assert node is not None
         assert node.find("CONTENT-TYPE").text == "application/soap+xml"
@@ -218,7 +218,7 @@ class TestWriteHttpTp:
 
     def test_write_http_tp_empty_fields_omits_optional_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTransportProtocolConfiguration(parent, HttpTp())
+        ARXMLWriterR4_0_3().writeTransportProtocolConfiguration(parent, HttpTp())
         node = parent.find("TP-CONFIGURATION/HTTP-TP")
         assert node is not None
         assert node.find("CONTENT-TYPE") is None
@@ -229,7 +229,7 @@ class TestWriteHttpTp:
 
     def test_round_trip_http_tp_preserves_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTransportProtocolConfiguration(parent, _new_http_tp())
+        ARXMLWriterR4_0_3().writeTransportProtocolConfiguration(parent, _new_http_tp())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 

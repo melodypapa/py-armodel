@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
     ISignalProps,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -53,7 +53,7 @@ class TestWriteISignalProps:
         signal.setISignalProps(props)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignalProps(parent, signal)
+        ARXMLWriterR4_0_3().writeISignalProps(parent, signal)
 
         node = parent.find("I-SIGNAL-PROPS")
         assert node is not None
@@ -66,7 +66,7 @@ class TestWriteISignalProps:
         signal.setISignalProps(ISignalProps())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignalProps(parent, signal)
+        ARXMLWriterR4_0_3().writeISignalProps(parent, signal)
 
         node = parent.find("I-SIGNAL-PROPS")
         assert node is not None
@@ -76,7 +76,7 @@ class TestWriteISignalProps:
         signal = ISignal(None, "ISig1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignalProps(parent, signal)
+        ARXMLWriterR4_0_3().writeISignalProps(parent, signal)
 
         assert parent.find("I-SIGNAL-PROPS") is None
 
@@ -87,7 +87,7 @@ class TestWriteISignalProps:
         signal.setISignalProps(props)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignalProps(parent, signal)
+        ARXMLWriterR4_0_3().writeISignalProps(parent, signal)
 
         reloaded = ISignal(None, "ISig1")
         ARXMLParser().readISignalProps(_with_ns(parent), reloaded)
@@ -104,7 +104,7 @@ class TestWriteISignalProps:
         signal.setISignalProps(ISignalProps())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignalProps(parent, signal)
+        ARXMLWriterR4_0_3().writeISignalProps(parent, signal)
 
         reloaded = ISignal(None, "ISig1")
         ARXMLParser().readISignalProps(_with_ns(parent), reloaded)

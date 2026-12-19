@@ -6,7 +6,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import FMFeatureSelectionSet
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriteFMFeatureSelectionSet:
@@ -27,7 +27,7 @@ class TestWriteFMFeatureSelectionSet:
         selection_set = self._build_full()
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeFMFeatureSelectionSet(container, selection_set)
+        ARXMLWriterR4_0_3().writeFMFeatureSelectionSet(container, selection_set)
         element = container.find("FM-FEATURE-SELECTION-SET")
 
         assert element.find("SHORT-NAME").text == "SelectionSet"
@@ -42,7 +42,7 @@ class TestWriteFMFeatureSelectionSet:
         selection_set = FMFeatureSelectionSet(self._parent(), "SelectionSet")
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeFMFeatureSelectionSet(container, selection_set)
+        ARXMLWriterR4_0_3().writeFMFeatureSelectionSet(container, selection_set)
         element = container.find("FM-FEATURE-SELECTION-SET")
 
         assert element.find("FEATURE-MODEL-REFS") is None
@@ -53,7 +53,7 @@ class TestWriteFMFeatureSelectionSet:
         selection_set = self._build_full()
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeFMFeatureSelectionSet(container, selection_set)
+        ARXMLWriterR4_0_3().writeFMFeatureSelectionSet(container, selection_set)
         element = container.find("FM-FEATURE-SELECTION-SET")
 
         xml_str = ET.tostring(element).decode()

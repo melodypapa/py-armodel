@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LVerbatim
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageVerbatim
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_l_verbatim() -> LVerbatim:
@@ -20,7 +20,7 @@ class TestLVerbatimWriter:
         """The l5 aggregation must serialize as the L-5 element with the L XML attribute and the text content (XSD 00052 L-VERBATIM, mixed=true)."""
         element = ET.Element("MULTI-LANGUAGE-VERBATIM")
 
-        ARXMLWriter().setMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(_build_l_verbatim()))
+        ARXMLWriterR4_0_3().setMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(_build_l_verbatim()))
 
         written = element.find("MULTI-LANGUAGE-VERBATIM/L-5")
         assert written is not None
@@ -32,7 +32,7 @@ class TestLVerbatimWriter:
         l5 = LVerbatim()
         l5.setValue("no language")
 
-        ARXMLWriter().setMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(l5))
+        ARXMLWriterR4_0_3().setMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(l5))
 
         written = element.find("MULTI-LANGUAGE-VERBATIM/L-5")
         assert written is not None
@@ -42,7 +42,7 @@ class TestLVerbatimWriter:
     def test_write_empty_wrapper_has_no_l5_children(self):
         element = ET.Element("ROOT")
 
-        ARXMLWriter().setMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim())
+        ARXMLWriterR4_0_3().setMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim())
 
         written = element.find("MULTI-LANGUAGE-VERBATIM")
         assert written is not None
@@ -50,7 +50,7 @@ class TestLVerbatimWriter:
 
     def test_l_verbatim_write_read_roundtrip(self):
         writer_element = ET.Element("ROOT")
-        ARXMLWriter().setMultiLanguageVerbatim(writer_element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(_build_l_verbatim()))
+        ARXMLWriterR4_0_3().setMultiLanguageVerbatim(writer_element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(_build_l_verbatim()))
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(writer_element, encoding="unicode"))
 

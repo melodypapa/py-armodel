@@ -9,7 +9,7 @@ from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryP1, MsrQueryPro
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_full_topic_content_or_msr_query() -> TopicContentOrMsrQuery:
@@ -30,7 +30,7 @@ class TestTopicContentOrMsrQueryWriter:
         """The msrQueryP1 role element must be written as MSR-QUERY-P-1 (XSD 00052 group TOPIC-CONTENT-OR-MSR-QUERY)."""
         element = ET.Element("PARENT")
 
-        ARXMLWriter().writeTopicContentOrMsrQuery(element, _build_full_topic_content_or_msr_query())
+        ARXMLWriterR4_0_3().writeTopicContentOrMsrQuery(element, _build_full_topic_content_or_msr_query())
 
         written = element.find("MSR-QUERY-P-1")
         assert written is not None
@@ -41,7 +41,7 @@ class TestTopicContentOrMsrQueryWriter:
     def test_write_topic_content_payload(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().writeTopicContentOrMsrQuery(element, _build_full_topic_content_or_msr_query())
+        ARXMLWriterR4_0_3().writeTopicContentOrMsrQuery(element, _build_full_topic_content_or_msr_query())
 
         written = element
         l1 = written.find("P/L-1")
@@ -52,13 +52,13 @@ class TestTopicContentOrMsrQueryWriter:
     def test_write_empty_writes_nothing(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().writeTopicContentOrMsrQuery(element, TopicContentOrMsrQuery())
+        ARXMLWriterR4_0_3().writeTopicContentOrMsrQuery(element, TopicContentOrMsrQuery())
 
         assert list(element) == []
 
     def test_topic_content_or_msr_query_write_read_roundtrip(self):
         writer_element = ET.Element("PARENT")
-        ARXMLWriter().writeTopicContentOrMsrQuery(writer_element, _build_full_topic_content_or_msr_query())
+        ARXMLWriterR4_0_3().writeTopicContentOrMsrQuery(writer_element, _build_full_topic_content_or_msr_query())
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(writer_element, encoding="unicode"))
 

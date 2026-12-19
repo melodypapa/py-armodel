@@ -20,7 +20,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticAuthenticationClass
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -41,7 +41,7 @@ class TestWriteDiagnosticAuthenticationClass:
         package.createDiagnosticAuthenticationClass("AuthClass1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticAuthenticationClass(parent, package.getReferrableElement("AuthClass1", DiagnosticAuthenticationClass))
+        ARXMLWriterR4_0_3().writeDiagnosticAuthenticationClass(parent, package.getReferrableElement("AuthClass1", DiagnosticAuthenticationClass))
 
         child = parent.find("DIAGNOSTIC-AUTHENTICATION-CLASS")
         assert child is not None
@@ -54,7 +54,7 @@ class TestWriteDiagnosticAuthenticationClass:
         package.createDiagnosticAuthenticationClass("AuthClass1")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, package.getReferrableElement("AuthClass1", DiagnosticAuthenticationClass))
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, package.getReferrableElement("AuthClass1", DiagnosticAuthenticationClass))
 
         child = parent.find("DIAGNOSTIC-AUTHENTICATION-CLASS")
         assert child is not None
@@ -68,7 +68,7 @@ class TestWriteDiagnosticAuthenticationClass:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

@@ -83,14 +83,14 @@ def test_parse_crypto_key_slot():
 
 
 def test_parse_crypto_key_slot_round_trip():
-    from armodel.writer.arxml_writer import ARXMLWriter
+    from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
     slot = CryptoKeySlot(_MockParent(), "KeySlot1")
     root = ET.fromstring(_key_slot_fragment())
     ARXMLParser().readCryptoKeySlot(root, slot)
 
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeCryptoKeySlot(parent, slot)
+    ARXMLWriterR4_0_3().writeCryptoKeySlot(parent, slot)
     reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<ROOT>", "<ROOT xmlns='%s'>" % NS, 1))
     reloaded = CryptoKeySlot(_MockParent(), "KeySlot1")
     ARXMLParser().readCryptoKeySlot(reparsed[0], reloaded)

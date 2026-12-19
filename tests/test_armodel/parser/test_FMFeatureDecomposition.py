@@ -62,7 +62,7 @@ class TestFMFeatureDecompositionSTAttributes:
         element.attrib["S"] = "CHECKSUM-1"
         element.attrib["T"] = "2026-10-09T12:00:00+01:00"
 
-        from armodel.writer.arxml_writer import ARXMLWriter
+        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         parsed = ARXMLParser().readFMFeatureDecomposition(_round_trip(element), FMFeatureDecomposition())
         assert parsed.getChecksum() is not None
@@ -70,7 +70,7 @@ class TestFMFeatureDecompositionSTAttributes:
         assert parsed.getTimestamp() is not None
 
         container = ET.Element("DECOMPOSITIONS")
-        ARXMLWriter().writeFMFeatureDecomposition(container, parsed)
+        ARXMLWriterR4_0_3().writeFMFeatureDecomposition(container, parsed)
         child = container.find("FM-FEATURE-DECOMPOSITION")
         assert child.attrib["S"] == "CHECKSUM-1"
         assert child.attrib["T"] == "2026-10-09T12:00:00+01:00"

@@ -7,7 +7,7 @@ from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Br,
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LVerbatim
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageVerbatim
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_l5_with_mixed_content() -> LVerbatim:
@@ -26,7 +26,7 @@ class TestMixedContentForVerbatimWriter:
         """The Table 9.6 members must be emitted on the L-5 element (BR/E/TT/XREF child elements) in the family display order."""
         element = ET.Element("MULTI-LANGUAGE-VERBATIM")
 
-        ARXMLWriter().setMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(_build_l5_with_mixed_content()))
+        ARXMLWriterR4_0_3().setMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(_build_l5_with_mixed_content()))
 
         written = element.find("MULTI-LANGUAGE-VERBATIM/L-5")
         assert written is not None
@@ -41,7 +41,7 @@ class TestMixedContentForVerbatimWriter:
         l5.setL("DE")
         l5.setValue("plain verbatim")
 
-        ARXMLWriter().setMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(l5))
+        ARXMLWriterR4_0_3().setMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(l5))
 
         written = element.find("MULTI-LANGUAGE-VERBATIM/L-5")
         assert written is not None
@@ -52,7 +52,7 @@ class TestMixedContentForVerbatimWriter:
         l5 = _build_l5_with_mixed_content()
 
         writer_element = ET.Element("ROOT")
-        ARXMLWriter().setMultiLanguageVerbatim(writer_element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(l5))
+        ARXMLWriterR4_0_3().setMultiLanguageVerbatim(writer_element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(l5))
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(writer_element, encoding="unicode"))
 

@@ -18,7 +18,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics impo
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticInfoType
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -49,7 +49,7 @@ class TestWriteDiagnosticInfoType:
         package.createDiagnosticInfoType("InfoType1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticInfoType(parent, package.getReferrableElement("InfoType1", DiagnosticInfoType))
+        ARXMLWriterR4_0_3().writeDiagnosticInfoType(parent, package.getReferrableElement("InfoType1", DiagnosticInfoType))
 
         child = parent.find("DIAGNOSTIC-INFO-TYPE")
         assert child is not None
@@ -63,7 +63,7 @@ class TestWriteDiagnosticInfoType:
         info_type.setId(PositiveInteger().setValue("6"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticInfoType(parent, info_type)
+        ARXMLWriterR4_0_3().writeDiagnosticInfoType(parent, info_type)
 
         child = parent.find("DIAGNOSTIC-INFO-TYPE")
         assert [c.tag for c in child] == ["SHORT-NAME", "ID"]
@@ -74,7 +74,7 @@ class TestWriteDiagnosticInfoType:
         info_type = _make_full_info_type()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticInfoType(parent, info_type)
+        ARXMLWriterR4_0_3().writeDiagnosticInfoType(parent, info_type)
 
         child = parent.find("DIAGNOSTIC-INFO-TYPE")
         assert [c.tag for c in child] == ["SHORT-NAME", "DATA-ELEMENTS", "ID"]
@@ -88,7 +88,7 @@ class TestWriteDiagnosticInfoType:
         info_type = _make_full_info_type()
 
         parent = ET.Element("PARENT", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeDiagnosticInfoType(parent, info_type)
+        ARXMLWriterR4_0_3().writeDiagnosticInfoType(parent, info_type)
         xml_text = ET.tostring(parent, encoding="unicode")
 
         reloaded = DiagnosticInfoType(AUTOSAR.getInstance(), "InfoType1")

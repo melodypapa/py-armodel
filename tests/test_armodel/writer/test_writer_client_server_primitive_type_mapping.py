@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerPrimitiveTypeMapping
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -30,12 +30,12 @@ def _populated() -> ClientServerPrimitiveTypeMapping:
 
 class TestWriteClientServerPrimitiveTypeMapping:
     def test_validation_is_on(self):
-        assert ARXMLWriter().options["validate"] is not False
+        assert ARXMLWriterR4_0_3().options["validate"] is not False
         assert ARXMLParser().options["validate"] is not False
 
     def test_write_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeClientServerPrimitiveTypeMapping(parent, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING", _populated())
+        ARXMLWriterR4_0_3().writeClientServerPrimitiveTypeMapping(parent, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING", _populated())
         element = parent.find("CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING")
         assert [child.tag for child in element] == ["ARGUMENT-REF", "SYSTEM-SIGNAL-REF"]
         assert element.find("ARGUMENT-REF").attrib["DEST"] == "ARGUMENT-DATA-PROTOTYPE"
@@ -43,12 +43,12 @@ class TestWriteClientServerPrimitiveTypeMapping:
 
     def test_write_unset_fields_omit_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeClientServerPrimitiveTypeMapping(parent, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING", ClientServerPrimitiveTypeMapping())
+        ARXMLWriterR4_0_3().writeClientServerPrimitiveTypeMapping(parent, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING", ClientServerPrimitiveTypeMapping())
         assert len(list(parent.find("CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING"))) == 0
 
     def test_write_then_read_preserves_field_values(self):
         parent = ET.Element("PARENT", {"xmlns": NS})
-        ARXMLWriter().writeClientServerPrimitiveTypeMapping(parent, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING", _populated())
+        ARXMLWriterR4_0_3().writeClientServerPrimitiveTypeMapping(parent, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING", _populated())
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
         mapping = ARXMLParser().readClientServerPrimitiveTypeMapping(reparsed.find("{%s}CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING" % NS))
         assert mapping.getArgument().getDest() == "ARGUMENT-DATA-PROTOTYPE"

@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.FeatureModelTemplate import FMConditionByFeaturesAndAttributes
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriteFMFormulaByFeaturesAndAttributes:
@@ -33,7 +33,7 @@ class TestWriteFMFormulaByFeaturesAndAttributes:
         formula.setFeatureRef(feature_ref)
 
         element = ET.Element("PARENT")
-        ARXMLWriter().writeFMFormulaByFeaturesAndAttributes(element, formula)
+        ARXMLWriterR4_0_3().writeFMFormulaByFeaturesAndAttributes(element, formula)
 
         attribute_element = element.find("ATTRIBUTE-REF")
         assert attribute_element is not None
@@ -53,14 +53,14 @@ class TestWriteFMFormulaByFeaturesAndAttributes:
         formula.setAttributeRef(attribute_ref)
 
         element = ET.Element("PARENT")
-        ARXMLWriter().writeFMFormulaByFeaturesAndAttributes(element, formula)
+        ARXMLWriterR4_0_3().writeFMFormulaByFeaturesAndAttributes(element, formula)
 
         assert element.find("ATTRIBUTE-REF") is not None
         assert element.find("FEATURE-REF") is None
 
     def test_write_no_refs_emits_no_children(self):
         element = ET.Element("PARENT")
-        ARXMLWriter().writeFMFormulaByFeaturesAndAttributes(element, FMConditionByFeaturesAndAttributes())
+        ARXMLWriterR4_0_3().writeFMFormulaByFeaturesAndAttributes(element, FMConditionByFeaturesAndAttributes())
 
         assert len(element) == 0
 
@@ -79,7 +79,7 @@ class TestWriteFMFormulaByFeaturesAndAttributes:
         formula.setFeatureRef(feature_ref)
 
         element = ET.Element("PARENT")
-        ARXMLWriter().writeFMConditionByFeaturesAndAttributes(element, formula)
+        ARXMLWriterR4_0_3().writeFMConditionByFeaturesAndAttributes(element, formula)
 
         written = element.find("FM-COND")
         assert written is not None

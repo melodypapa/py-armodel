@@ -24,7 +24,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Ethe
     FlowMeteringColorModeEnum,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -72,7 +72,7 @@ def _full_coupling_element():
 
 def _write_coupling_element(coupling_element):
     parent = ET.Element("PARENT")
-    ARXMLWriter().writeCouplingElement(parent, coupling_element)
+    ARXMLWriterR4_0_3().writeCouplingElement(parent, coupling_element)
     return parent
 
 
@@ -170,7 +170,7 @@ class TestCouplingElementRoundTrip:
         coupling_element.addFirewallRuleRef(_ref("/Pkg/Firewalls/Rule1", "STATE-DEPENDENT-FIREWALL"))
 
         out_file = str(tmp_path / "coupling_element.arxml")
-        ARXMLWriter().save(out_file, document)
+        ARXMLWriterR4_0_3().save(out_file, document)
 
         reloaded_document = AUTOSAR.getInstance().new()
         reloaded_document = AUTOSAR.getInstance()

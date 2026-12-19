@@ -22,7 +22,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LOverviewParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageOverviewParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -55,7 +55,7 @@ class TestWriteDiagnosticFunctionIdentifier:
         identifier = self._populate_desc(self._make_identifier())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticFunctionIdentifier(parent, identifier)
+        ARXMLWriterR4_0_3().writeDiagnosticFunctionIdentifier(parent, identifier)
 
         child = parent.find("DIAGNOSTIC-FUNCTION-IDENTIFIER")
         assert child is not None
@@ -69,7 +69,7 @@ class TestWriteDiagnosticFunctionIdentifier:
 
         parent = ET.Element("PARENT")
         identifier = AUTOSAR.getInstance().getARPackages()[0].getReferrableElement("FID1", DiagnosticFunctionIdentifier)
-        ARXMLWriter().writeDiagnosticFunctionIdentifier(parent, identifier)
+        ARXMLWriterR4_0_3().writeDiagnosticFunctionIdentifier(parent, identifier)
 
         child = parent.find("DIAGNOSTIC-FUNCTION-IDENTIFIER")
         assert child is not None
@@ -81,7 +81,7 @@ class TestWriteDiagnosticFunctionIdentifier:
         identifier = self._populate_desc(self._make_identifier())
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, identifier)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, identifier)
 
         child = parent.find("DIAGNOSTIC-FUNCTION-IDENTIFIER")
         assert child is not None
@@ -96,7 +96,7 @@ class TestWriteDiagnosticFunctionIdentifier:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)
@@ -118,7 +118,7 @@ class TestWriteDiagnosticFunctionIdentifier:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

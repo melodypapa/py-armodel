@@ -54,15 +54,13 @@ class TestReadCollection:
     def test_read_optional_attributes(self, parser):
         """Test that AUTO-COLLECT, COLLECTION-SEMANTICS and ELEMENT-ROLE populate the model."""
         collection = _make_collection()
-        element = ET.fromstring(
-            f"""<COLLECTION xmlns='{NS}'>
+        element = ET.fromstring(f"""<COLLECTION xmlns='{NS}'>
                 <SHORT-NAME>MyCollection</SHORT-NAME>
                 <CATEGORY>RELATION</CATEGORY>
                 <AUTO-COLLECT>REF-ALL</AUTO-COLLECT>
                 <COLLECTION-SEMANTICS>DECLINATION_OF</COLLECTION-SEMANTICS>
                 <ELEMENT-ROLE>PART_OF_SUBSET</ELEMENT-ROLE>
-            </COLLECTION>"""
-        )
+            </COLLECTION>""")
 
         parser.readCollection(element, collection)
 
@@ -76,11 +74,9 @@ class TestReadCollection:
     def test_read_absent_optional_attributes(self, parser):
         """Test that absent optional attribute elements leave the fields untouched."""
         collection = _make_collection()
-        element = ET.fromstring(
-            f"""<COLLECTION xmlns='{NS}'>
+        element = ET.fromstring(f"""<COLLECTION xmlns='{NS}'>
                 <SHORT-NAME>MyCollection</SHORT-NAME>
-            </COLLECTION>"""
-        )
+            </COLLECTION>""")
 
         parser.readCollection(element, collection)
 
@@ -91,15 +87,13 @@ class TestReadCollection:
     def test_read_element_refs(self, parser):
         """Test that the ELEMENT-REFS wrapper populates elementRefs with DEST and value."""
         collection = _make_collection()
-        element = ET.fromstring(
-            f"""<COLLECTION xmlns='{NS}'>
+        element = ET.fromstring(f"""<COLLECTION xmlns='{NS}'>
                 <SHORT-NAME>MyCollection</SHORT-NAME>
                 <ELEMENT-REFS>
                     <ELEMENT-REF DEST="PORT-PROTOTYPE-BLUEPRINT">/AUTOSAR/EngN</ELEMENT-REF>
                     <ELEMENT-REF DEST="COLLECTION">/AUTOSAR/ExpandedView</ELEMENT-REF>
                 </ELEMENT-REFS>
-            </COLLECTION>"""
-        )
+            </COLLECTION>""")
 
         parser.readCollection(element, collection)
 
@@ -113,14 +107,12 @@ class TestReadCollection:
     def test_read_source_element_refs(self, parser):
         """Test that the SOURCE-ELEMENT-REFS wrapper populates sourceElementRefs."""
         collection = _make_collection()
-        element = ET.fromstring(
-            f"""<COLLECTION xmlns='{NS}'>
+        element = ET.fromstring(f"""<COLLECTION xmlns='{NS}'>
                 <SHORT-NAME>MyCollection</SHORT-NAME>
                 <SOURCE-ELEMENT-REFS>
                     <SOURCE-ELEMENT-REF DEST="COLLECTION">/AUTOSAR/DefinedView</SOURCE-ELEMENT-REF>
                 </SOURCE-ELEMENT-REFS>
-            </COLLECTION>"""
-        )
+            </COLLECTION>""")
 
         parser.readCollection(element, collection)
 
@@ -132,8 +124,7 @@ class TestReadCollection:
     def test_read_collected_instance_irefs(self, parser):
         """Test that COLLECTED-INSTANCE-IREFS/COLLECTED-INSTANCE-IREF populates collectedInstanceIRefs."""
         collection = _make_collection()
-        element = ET.fromstring(
-            f"""<COLLECTION xmlns='{NS}'>
+        element = ET.fromstring(f"""<COLLECTION xmlns='{NS}'>
                 <SHORT-NAME>MyCollection</SHORT-NAME>
                 <COLLECTED-INSTANCE-IREFS>
                     <COLLECTED-INSTANCE-IREF>
@@ -142,8 +133,7 @@ class TestReadCollection:
                         <TARGET-REF DEST="IDENTIFIABLE">/AUTOSAR/Target</TARGET-REF>
                     </COLLECTED-INSTANCE-IREF>
                 </COLLECTED-INSTANCE-IREFS>
-            </COLLECTION>"""
-        )
+            </COLLECTION>""")
 
         parser.readCollection(element, collection)
 
@@ -156,16 +146,14 @@ class TestReadCollection:
     def test_read_source_instance_irefs(self, parser):
         """Test that SOURCE-INSTANCE-IREFS/SOURCE-INSTANCE-IREF populates sourceInstanceIRefs."""
         collection = _make_collection()
-        element = ET.fromstring(
-            f"""<COLLECTION xmlns='{NS}'>
+        element = ET.fromstring(f"""<COLLECTION xmlns='{NS}'>
                 <SHORT-NAME>MyCollection</SHORT-NAME>
                 <SOURCE-INSTANCE-IREFS>
                     <SOURCE-INSTANCE-IREF>
                         <TARGET-REF DEST="IDENTIFIABLE">/AUTOSAR/Target</TARGET-REF>
                     </SOURCE-INSTANCE-IREF>
                 </SOURCE-INSTANCE-IREFS>
-            </COLLECTION>"""
-        )
+            </COLLECTION>""")
 
         parser.readCollection(element, collection)
 
@@ -236,9 +224,9 @@ class TestReadCollection:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            from armodel.writer.arxml_writer import ARXMLWriter
+            from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()

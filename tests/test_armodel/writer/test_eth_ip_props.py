@@ -27,7 +27,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Ethe
     Ipv6Props,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -58,7 +58,7 @@ def _full_eth_ip_props():
 
 def _write_eth_ip_props(eth_ip_props):
     parent = ET.Element("PARENT")
-    ARXMLWriter().writeEthIpProps(parent, eth_ip_props)
+    ARXMLWriterR4_0_3().writeEthIpProps(parent, eth_ip_props)
     return parent
 
 
@@ -157,7 +157,7 @@ class TestEthIpPropsRoundTrip:
         eth_ip_props.setIpv6Props(Ipv6Props())
 
         out_file = str(tmp_path / "eth_ip_props.arxml")
-        ARXMLWriter().save(out_file, document)
+        ARXMLWriterR4_0_3().save(out_file, document)
 
         reloaded_document = AUTOSAR.getInstance().new()
         reloaded_document = AUTOSAR.getInstance()

@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LanguageSpecific
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 TIMESTAMP = "2024-01-01T00:00:00+00:00"
 
@@ -34,7 +34,7 @@ class TestLanguageSpecificHelpers:
     def test_write_emits_l_attribute_and_text_under_caller_key(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setLanguageSpecific(element, "L-2", _build())
+        ARXMLWriterR4_0_3().setLanguageSpecific(element, "L-2", _build())
 
         written = element.find("L-2")
         assert written is not None
@@ -45,7 +45,7 @@ class TestLanguageSpecificHelpers:
     def test_write_without_l_omits_attribute(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setLanguageSpecific(element, "L-2", _ConcreteLanguageSpecific().setValue("text"))
+        ARXMLWriterR4_0_3().setLanguageSpecific(element, "L-2", _ConcreteLanguageSpecific().setValue("text"))
 
         written = element.find("L-2")
         assert written is not None
@@ -54,7 +54,7 @@ class TestLanguageSpecificHelpers:
 
     def test_language_specific_write_read_roundtrip(self):
         element = ET.Element("PARENT")
-        ARXMLWriter().setLanguageSpecific(element, "L-2", _build())
+        ARXMLWriterR4_0_3().setLanguageSpecific(element, "L-2", _build())
 
         result = _parse(element)
 
@@ -64,7 +64,7 @@ class TestLanguageSpecificHelpers:
 
     def test_arobject_level_round_trips(self):
         element = ET.Element("PARENT")
-        ARXMLWriter().setLanguageSpecific(element, "L-2", _build())
+        ARXMLWriterR4_0_3().setLanguageSpecific(element, "L-2", _build())
 
         assert element.find("L-2").attrib["T"] == TIMESTAMP
 

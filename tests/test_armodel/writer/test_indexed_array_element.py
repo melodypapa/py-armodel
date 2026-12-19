@@ -12,7 +12,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, Integer, RefType, String
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import IndexedArrayElement, SenderRecArrayElementMapping
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -49,7 +49,7 @@ def _indexed(application_ref=None, implementation_ref=None, index=None):
 
 def _write(mapping):
     parent = ET.Element("PARENT")
-    ARXMLWriter().writeSenderRecArrayElementMapping(parent, mapping)
+    ARXMLWriterR4_0_3().writeSenderRecArrayElementMapping(parent, mapping)
     return parent.find("SENDER-REC-ARRAY-ELEMENT-MAPPING/INDEXED-ARRAY-ELEMENT")
 
 
@@ -85,7 +85,7 @@ class TestWriteIndexedArrayElement:
         mapping.setIndexedArrayElement(None)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSenderRecArrayElementMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSenderRecArrayElementMapping(parent, mapping)
         assert parent.find("SENDER-REC-ARRAY-ELEMENT-MAPPING/INDEXED-ARRAY-ELEMENT") is None
 
     def test_round_trip_preserves_all_values(self):
@@ -93,7 +93,7 @@ class TestWriteIndexedArrayElement:
         mapping.setIndexedArrayElement(_indexed("/Types/Array1/Elem", "/Types/ImplArray1/Elem", 3))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSenderRecArrayElementMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSenderRecArrayElementMapping(parent, mapping)
         reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
         parsed = SenderRecArrayElementMapping()
         ARXMLParser().readSenderRecArrayElementMapping(reparsed[0], parsed)

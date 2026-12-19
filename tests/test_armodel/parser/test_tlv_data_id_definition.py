@@ -67,14 +67,14 @@ def test_parse_tlv_data_id_definition_empty_element():
 
 
 def test_parse_tlv_data_id_definition_round_trip():
-    from armodel.writer.arxml_writer import ARXMLWriter
+    from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
     tlv = TlvDataIdDefinition()
     root = ET.fromstring(_definition_fragment())
     ARXMLParser().readTlvDataIdDefinition(root, tlv)
 
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeTlvDataIdDefinition(parent, tlv)
+    ARXMLWriterR4_0_3().writeTlvDataIdDefinition(parent, tlv)
     reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<ROOT>", "<ROOT xmlns='%s'>" % NS, 1))
     tlv2 = TlvDataIdDefinition()
     ARXMLParser().readTlvDataIdDefinition(reparsed[0], tlv2)

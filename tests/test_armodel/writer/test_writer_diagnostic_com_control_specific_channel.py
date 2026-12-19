@@ -20,7 +20,7 @@ import pytest
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import DiagnosticComControlSpecificChannel
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -52,7 +52,7 @@ class TestWriteDiagnosticComControlSpecificChannel:
 
     def _write(self, channel: DiagnosticComControlSpecificChannel) -> ET.Element:
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticComControlSpecificChannel(parent, channel)
+        ARXMLWriterR4_0_3().writeDiagnosticComControlSpecificChannel(parent, channel)
         return parent.find("DIAGNOSTIC-COM-CONTROL-SPECIFIC-CHANNEL")
 
     def test_write_specific_channel_ref(self):

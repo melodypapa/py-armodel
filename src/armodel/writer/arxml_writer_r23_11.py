@@ -4,7 +4,6 @@ from typing import Optional
 
 from armodel.writer.arxml_writer import (
     ET,
-    ARXMLWriter,
     CanTpChannel,
     ClientServerArrayElementMapping,
     ClientServerRecordElementMapping,
@@ -31,9 +30,10 @@ from armodel.writer.arxml_writer import (
     UdpNmEcu,
     cast,
 )
+from armodel.writer.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 
-class ARXMLWriterR23_11(ARXMLWriter):
+class ARXMLWriterR23_11(BaseARXMLWriterR4x):
     """Writer for AUTOSAR R23-11.
 
     The base class implements the union of all releases. The generated overrides

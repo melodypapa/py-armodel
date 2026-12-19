@@ -15,7 +15,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Multiplatform import FrameMapping, Gateway, IPduMapping, ISignalMapping
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -61,7 +61,7 @@ def _full_gateway() -> Gateway:
 class TestWriteGateway:
     def test_write_full_gateway_wrapper_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeGateway(parent, _full_gateway())
+        ARXMLWriterR4_0_3().writeGateway(parent, _full_gateway())
 
         gateway = parent.find("GATEWAY")
         children = [child.tag for child in gateway]
@@ -69,7 +69,7 @@ class TestWriteGateway:
 
     def test_write_gateway_field_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeGateway(parent, _full_gateway())
+        ARXMLWriterR4_0_3().writeGateway(parent, _full_gateway())
 
         gateway = parent.find("GATEWAY")
         ecu_ref = gateway.find("ECU-REF")
@@ -93,7 +93,7 @@ class TestWriteGateway:
         gateway.setEcuRef(_ref("ECU-INSTANCE", "/EcuTest/GatewayEcu"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeGateway(parent, gateway)
+        ARXMLWriterR4_0_3().writeGateway(parent, gateway)
 
         gateway_element = parent.find("GATEWAY")
         assert gateway_element.find("FRAME-MAPPINGS") is None
@@ -105,7 +105,7 @@ class TestWriteGateway:
 
     def test_round_trip_mixed_gateway(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeGateway(parent, _full_gateway())
+        ARXMLWriterR4_0_3().writeGateway(parent, _full_gateway())
         reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 
         gateway = Gateway(None, "Gateway")

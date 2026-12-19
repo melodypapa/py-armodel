@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.EndToEndProtection import EndToEndProtection
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.EndToEndProtection import EndToEndProtectionISignalIPdu
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -63,13 +63,13 @@ def _with_ns(element: ET.Element) -> ET.Element:
 class TestWriteEndToEndProtectionISignalIPdu:
     def test_none(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeEndToEndProtectionISignalIPdu(parent, None)
+        ARXMLWriterR4_0_3().writeEndToEndProtectionISignalIPdu(parent, None)
         assert len(parent) == 0
 
     def test_empty(self):
         ipdu = EndToEndProtectionISignalIPdu()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeEndToEndProtectionISignalIPdu(parent, ipdu)
+        ARXMLWriterR4_0_3().writeEndToEndProtectionISignalIPdu(parent, ipdu)
 
         node = parent.find("END-TO-END-PROTECTION-I-SIGNAL-I-PDU")
         assert node is not None
@@ -81,7 +81,7 @@ class TestWriteEndToEndProtectionISignalIPdu:
     def test_full_element_order_and_values(self):
         ipdu = _new_ipdu()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeEndToEndProtectionISignalIPdu(parent, ipdu)
+        ARXMLWriterR4_0_3().writeEndToEndProtectionISignalIPdu(parent, ipdu)
 
         node = parent.find("END-TO-END-PROTECTION-I-SIGNAL-I-PDU")
         assert node is not None
@@ -97,7 +97,7 @@ class TestWriteEndToEndProtectionISignalIPdu:
     def test_round_trip(self):
         ipdu = _new_ipdu()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeEndToEndProtectionISignalIPdu(parent, ipdu)
+        ARXMLWriterR4_0_3().writeEndToEndProtectionISignalIPdu(parent, ipdu)
 
         reloaded = EndToEndProtectionISignalIPdu()
         ARXMLParser().readEndToEndProtectionISignalIPdu(_with_ns(parent)[0], reloaded)
@@ -113,7 +113,7 @@ class TestWriteEndToEndProtectionEndToEndProtectionISignalIPdus:
     def test_empty_list_omits_wrapper(self):
         protection = EndToEndProtection(MockParent(), "Protection")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeEndToEndProtectionEndToEndProtectionISignalIPdus(parent, protection)
+        ARXMLWriterR4_0_3().writeEndToEndProtectionEndToEndProtectionISignalIPdus(parent, protection)
         assert len(parent) == 0
         assert parent.find("END-TO-END-PROTECTION-I-SIGNAL-I-PDUS") is None
 
@@ -125,7 +125,7 @@ class TestWriteEndToEndProtectionEndToEndProtectionISignalIPdus:
         protection.addEndToEndProtectionISignalIPdu(second)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeEndToEndProtectionEndToEndProtectionISignalIPdus(parent, protection)
+        ARXMLWriterR4_0_3().writeEndToEndProtectionEndToEndProtectionISignalIPdus(parent, protection)
 
         wrapper = parent.find("END-TO-END-PROTECTION-I-SIGNAL-I-PDUS")
         assert wrapper is not None

@@ -18,7 +18,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticParameterElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -51,7 +51,7 @@ class TestWriteDiagnosticParameterElement:
         parameter_element.createSubElement("Sub1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticParameterElement(parent, parameter_element)
+        ARXMLWriterR4_0_3().writeDiagnosticParameterElement(parent, parameter_element)
 
         child = parent.find("DIAGNOSTIC-PARAMETER-ELEMENT")
         assert child is not None
@@ -72,7 +72,7 @@ class TestWriteDiagnosticParameterElement:
         parameter_element = self._make_element()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticParameterElement(parent, parameter_element)
+        ARXMLWriterR4_0_3().writeDiagnosticParameterElement(parent, parameter_element)
 
         child = parent.find("DIAGNOSTIC-PARAMETER-ELEMENT")
         assert child is not None
@@ -85,7 +85,7 @@ class TestWriteDiagnosticParameterElement:
         parameter_element.createSubElement("Sub1").createSubElement("Leaf")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticParameterElement(parent, parameter_element)
+        ARXMLWriterR4_0_3().writeDiagnosticParameterElement(parent, parameter_element)
 
         child = parent.find("DIAGNOSTIC-PARAMETER-ELEMENT")
         sub1 = child.find("SUB-ELEMENTS/DIAGNOSTIC-PARAMETER-ELEMENT")

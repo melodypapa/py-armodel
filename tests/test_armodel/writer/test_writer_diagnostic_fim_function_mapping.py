@@ -12,7 +12,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticFimFunctionMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -33,7 +33,7 @@ class TestWriteDiagnosticFimFunctionMapping:
         package.createDiagnosticFimFunctionMapping("M1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticFimFunctionMapping(parent, package.getReferrableElement("M1", DiagnosticFimFunctionMapping))
+        ARXMLWriterR4_0_3().writeDiagnosticFimFunctionMapping(parent, package.getReferrableElement("M1", DiagnosticFimFunctionMapping))
 
         child = parent.find("DIAGNOSTIC-FIM-FUNCTION-MAPPING")
         assert child is not None
@@ -50,7 +50,7 @@ class TestWriteDiagnosticFimFunctionMapping:
         mapping.setMappedSwcServiceDependencyRef(RefType().setValue("/AUTOSAR/MappedSwcServiceDependency1"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticFimFunctionMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeDiagnosticFimFunctionMapping(parent, mapping)
 
         child = parent.find("DIAGNOSTIC-FIM-FUNCTION-MAPPING")
         assert [c.tag for c in child] == ["SHORT-NAME", "MAPPED-BSW-SERVICE-DEPENDENCY-REF", "MAPPED-FLAT-SWC-SERVICE-DEPENDENCY-REF", "MAPPED-FUNCTION-REF", "MAPPED-SWC-SERVICE-DEPENDENCY-IREF"]

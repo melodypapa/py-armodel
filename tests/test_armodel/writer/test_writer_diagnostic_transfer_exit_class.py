@@ -16,7 +16,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticTransferExitClass
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -37,7 +37,7 @@ class TestWriteDiagnosticTransferExitClass:
         package.createDiagnosticTransferExitClass("Tea1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticTransferExitClass(parent, package.getReferrableElement("Tea1", DiagnosticTransferExitClass))
+        ARXMLWriterR4_0_3().writeDiagnosticTransferExitClass(parent, package.getReferrableElement("Tea1", DiagnosticTransferExitClass))
 
         child = parent.find("DIAGNOSTIC-TRANSFER-EXIT-CLASS")
         assert child is not None
@@ -50,7 +50,7 @@ class TestWriteDiagnosticTransferExitClass:
         package.createDiagnosticTransferExitClass("Tea1")
 
         parent = ET.Element("PARENT", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeARPackageElementRest(parent, package.getReferrableElement("Tea1", DiagnosticTransferExitClass))
+        ARXMLWriterR4_0_3().writeARPackageElementRest(parent, package.getReferrableElement("Tea1", DiagnosticTransferExitClass))
         xml_text = ET.tostring(parent, encoding="unicode")
 
         parser = ARXMLParser()

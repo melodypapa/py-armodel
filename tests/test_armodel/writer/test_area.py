@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
 from armodel.models.M2.MSR.Documentation.BlockElements.Figure import Area, AreaEnumNohref, AreaEnumShape
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_full_area() -> Area:
@@ -39,7 +39,7 @@ class TestAreaWriter:
     def test_set_area_writes_all_attributes(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setArea(element, "AREA", _build_full_area())
+        ARXMLWriterR4_0_3().setArea(element, "AREA", _build_full_area())
 
         written = element.find("AREA")
         assert written is not None
@@ -69,7 +69,7 @@ class TestAreaWriter:
     def test_set_area_omits_unset_attributes(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setArea(element, "AREA", Area())
+        ARXMLWriterR4_0_3().setArea(element, "AREA", Area())
 
         written = element.find("AREA")
         assert written is not None
@@ -78,13 +78,13 @@ class TestAreaWriter:
     def test_set_area_none_is_noop(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setArea(element, "AREA", None)
+        ARXMLWriterR4_0_3().setArea(element, "AREA", None)
 
         assert element.find("AREA") is None
 
     def test_area_write_read_roundtrip(self):
         writer_element = ET.Element("PARENT")
-        ARXMLWriter().setArea(writer_element, "AREA", _build_full_area())
+        ARXMLWriterR4_0_3().setArea(writer_element, "AREA", _build_full_area())
 
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         xml_bytes = ET.tostring(writer_element, encoding="unicode")

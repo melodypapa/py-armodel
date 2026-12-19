@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticReadDataByIdentifier
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -48,7 +48,7 @@ class TestWriteDiagnosticDataByIdentifier:
         obj.setDataIdentifier(_ref("DIAGNOSTIC-DATA-IDENTIFIER", "/AUTOSAR/DiagnosticDataIdentifiers/VIN_DID"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticDataByIdentifier(parent, obj)
+        ARXMLWriterR4_0_3().writeDiagnosticDataByIdentifier(parent, obj)
 
         ref = parent.find("DATA-IDENTIFIER-REF")
         assert ref is not None
@@ -60,7 +60,7 @@ class TestWriteDiagnosticDataByIdentifier:
         obj = DiagnosticReadDataByIdentifier(parent=MagicMock(), short_name="ReadDataByIdentifier")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticDataByIdentifier(parent, obj)
+        ARXMLWriterR4_0_3().writeDiagnosticDataByIdentifier(parent, obj)
 
         assert len(list(parent)) == 0
         assert parent.find("DATA-IDENTIFIER-REF") is None
@@ -71,7 +71,7 @@ class TestWriteDiagnosticDataByIdentifier:
         obj.setDataIdentifier(_ref("DIAGNOSTIC-DATA-IDENTIFIER", "/AUTOSAR/DiagnosticDataIdentifiers/VIN_DID"))
 
         parent = ET.Element("DIAGNOSTIC-READ-DATA-BY-IDENTIFIER", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeDiagnosticDataByIdentifier(parent, obj)
+        ARXMLWriterR4_0_3().writeDiagnosticDataByIdentifier(parent, obj)
         xml_text = ET.tostring(parent, encoding="unicode")
 
         reloaded = DiagnosticReadDataByIdentifier(parent=MagicMock(), short_name="ReadDataByIdentifier")

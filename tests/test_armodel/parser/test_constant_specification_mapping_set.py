@@ -50,8 +50,7 @@ class TestReadConstantSpecificationMappingSet:
     def test_read_mappings(self, parser):
         """Test that MAPPINGS/CONSTANT-SPECIFICATION-MAPPING populates the mappings list with both refs."""
         csms = _make_constant_specification_mapping_set()
-        element = ET.fromstring(
-            f"""<CONSTANT-SPECIFICATION-MAPPING-SET xmlns='{NS}'>
+        element = ET.fromstring(f"""<CONSTANT-SPECIFICATION-MAPPING-SET xmlns='{NS}'>
                 <SHORT-NAME>MySet</SHORT-NAME>
                 <MAPPINGS>
                     <CONSTANT-SPECIFICATION-MAPPING>
@@ -59,8 +58,7 @@ class TestReadConstantSpecificationMappingSet:
                         <IMPL-CONSTANT-REF DEST="CONSTANT-SPECIFICATION">/Pkg/ImplConst</IMPL-CONSTANT-REF>
                     </CONSTANT-SPECIFICATION-MAPPING>
                 </MAPPINGS>
-            </CONSTANT-SPECIFICATION-MAPPING-SET>"""
-        )
+            </CONSTANT-SPECIFICATION-MAPPING-SET>""")
 
         parser.readConstantSpecificationMappingSet(element, csms)
 
@@ -79,11 +77,9 @@ class TestReadConstantSpecificationMappingSet:
     def test_read_empty_mappings(self, parser):
         """Test that an absent MAPPINGS wrapper leaves the list empty."""
         csms = _make_constant_specification_mapping_set()
-        element = ET.fromstring(
-            f"""<CONSTANT-SPECIFICATION-MAPPING-SET xmlns='{NS}'>
+        element = ET.fromstring(f"""<CONSTANT-SPECIFICATION-MAPPING-SET xmlns='{NS}'>
                 <SHORT-NAME>MySet</SHORT-NAME>
-            </CONSTANT-SPECIFICATION-MAPPING-SET>"""
-        )
+            </CONSTANT-SPECIFICATION-MAPPING-SET>""")
 
         parser.readConstantSpecificationMappingSet(element, csms)
 
@@ -110,9 +106,9 @@ class TestReadConstantSpecificationMappingSet:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            from armodel.writer.arxml_writer import ARXMLWriter
+            from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()

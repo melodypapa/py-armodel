@@ -2,7 +2,7 @@ import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements import ArVariableInImplementationDataInstanceRef, AutosarVariableRef
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _ref(value: str) -> RefType:
@@ -10,7 +10,7 @@ def _ref(value: str) -> RefType:
 
 
 def test_write_ar_variable_implementation_data_instance_ref_in_xsd_order():
-    writer = ARXMLWriter()
+    writer = ARXMLWriterR4_0_3()
     implementation_ref = ArVariableInImplementationDataInstanceRef()
     implementation_ref.setPortPrototypeRef(_ref("/Port"))
     implementation_ref.setRootVariableDataPrototypeRef(_ref("/Root"))

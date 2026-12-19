@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import DdsDeadline
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, Float, String
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -41,7 +41,7 @@ class TestWriteDdsDeadline:
     def test_write_emits_element_and_member(self):
         """Test that the writer emits the object element with the DEADLINE-PERIOD member."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsDeadline(parent, _new_deadline())
+        ARXMLWriterR4_0_3().writeDdsDeadline(parent, _new_deadline())
         node = parent.find("DEADLINE")
         assert node is not None
         assert node.find("DEADLINE-PERIOD").text == "0.5"
@@ -49,7 +49,7 @@ class TestWriteDdsDeadline:
     def test_write_emits_ar_object_attributes(self):
         """Test that the S/T attributeGroup is emitted via the base helper."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsDeadline(parent, _new_deadline())
+        ARXMLWriterR4_0_3().writeDdsDeadline(parent, _new_deadline())
         node = parent.find("DEADLINE")
         assert node.attrib["S"] == "5"
         assert node.attrib["T"] == "2025-04-04T00:00:00Z"
@@ -57,7 +57,7 @@ class TestWriteDdsDeadline:
     def test_write_empty_omits_member(self):
         """Test that an empty object emits no member element."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsDeadline(parent, DdsDeadline())
+        ARXMLWriterR4_0_3().writeDdsDeadline(parent, DdsDeadline())
         node = parent.find("DEADLINE")
         assert node is not None
         assert node.find("DEADLINE-PERIOD") is None
@@ -65,7 +65,7 @@ class TestWriteDdsDeadline:
     def test_round_trip_preserves_values(self):
         """Test the full write → parse round-trip preserves field values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsDeadline(parent, _new_deadline())
+        ARXMLWriterR4_0_3().writeDdsDeadline(parent, _new_deadline())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 

@@ -190,12 +190,16 @@ The dedicated review `arxml_parser_code_review.md` already documents parser-side
 The model always keeps the union (maximal set) of all supported releases: a class
 declares every member from every release and is never split into version subclasses.
 
-`ARXMLParser` and `ARXMLWriter` are the base implementations and carry the default
-(R23-11) behaviour (Template Method). Release-specific classes override the same
-`readXxx` / `writeXxx` method for the members that differ:
+`ARXMLParser` is the base reader and carries the default (R23-11) behaviour.
+`ARXMLWriter` is abstract: it holds the methods shared by no single release,
+including `save()` and `_validateDocument()`. The 4.x release writers inherit it
+through `armodel.writer.base_arxml_writer_r4x.BaseARXMLWriterR4x`.
+Release-specific classes override the same `readXxx` / `writeXxx` method for the
+members that differ:
 
 - `armodel.parser.arxml_parser_r23_11.ARXMLParserR23_11`
 - `armodel.parser.arxml_parser_r4_3_1.ARXMLParserR4_3_1`
+- `armodel.writer.arxml_writer_r4_0_3.ARXMLWriterR4_0_3`
 - `armodel.writer.arxml_writer_r23_11.ARXMLWriterR23_11`
 - `armodel.writer.arxml_writer_r4_3_1.ARXMLWriterR4_3_1`
 
@@ -211,10 +215,11 @@ save("output.arxml", document)   # picks the writer from the document release
 
 `load()` keeps XSD validation: `_validateARXML` still validates the bytes against the
 schema detected from the file. An unknown or missing release falls back to the base
-(R23-11) class. The release/XSD map lives in `src/armodel/release.py` and covers every
-release through R26-11; a release that ships only newer XSDs (no parser/writer override
-module) is loaded and written by the base classes, i.e. the union model minus that
-release's own overrides. Spec corpora are discovered from `autosar/<release>/`
+(R23-11) parser and to `ARXMLWriterR4_0_3` for writing. The release/XSD map lives in
+`src/armodel/release.py` and covers every release through R26-11; a release that ships
+only newer XSDs (no parser/writer override module) is loaded by the base parser and
+written by `ARXMLWriterR4_0_3`, i.e. the union model minus that release's own overrides.
+Spec corpora are discovered from `autosar/<release>/`
 (`markdown/`, `pdf/`, `xsd/`), and the bundled validation schemas mirror them under
 `src/armodel/validation/schemas/<release>/`.
 
@@ -223,3 +228,16 @@ release group sequences (the R4.3.1/R23-11 pair by default) before deciding whic
 to override. A subclass
 method must keep the base method's name and signature so polymorphic dispatch continues
 to work.
+
+### Writer hierarchy and where a new method goes
+
+`ARXMLWriter` is abstract and holds the methods shared by no single release,
+including `save()` and `_validateDocument()`. `BaseARXMLWriterR4x` inherits it
+and holds the methods used by AUTOSAR 4.0.3. The concrete writers
+`ARXMLWriterR4_0_3`, `ARXMLWriterR4_3_1` and `ARXMLWriterR23_11` inherit that
+base; the last two add only overrides that drop members removed by their XSD.
+
+A new writer method for a class declared by the 4.0.3 XSD goes into
+`src/armodel/writer/base_arxml_writer_r4x.py`. Every other new writer method
+goes into `src/armodel/writer/arxml_writer.py`. Writer tests construct
+`ARXMLWriterR4_0_3()`.

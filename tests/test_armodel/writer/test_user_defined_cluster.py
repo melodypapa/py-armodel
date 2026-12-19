@@ -26,7 +26,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.CddSupport import UserDefinedCluster
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -49,7 +49,7 @@ def writer():
     AUTOSAR.getInstance().new()
     document = AUTOSAR.getInstance()
     document.setARRelease("R23-11")
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 @pytest.fixture
@@ -87,7 +87,7 @@ def _new_cluster(name):
 
 def _write_user_defined_cluster(cluster):
     parent = ET.Element("PARENT")
-    ARXMLWriter().writeUserDefinedCluster(parent, cluster)
+    ARXMLWriterR4_0_3().writeUserDefinedCluster(parent, cluster)
     return parent
 
 

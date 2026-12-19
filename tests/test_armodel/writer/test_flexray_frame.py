@@ -12,7 +12,7 @@ import pytest
 from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Flexray.FlexrayCommunication import FlexrayFrame
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -35,7 +35,7 @@ def test_write_flexray_frame_xml():
     frame = document.find("/Frames/FrFrame")
 
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeFlexrayFrame(parent, frame)
+    ARXMLWriterR4_0_3().writeFlexrayFrame(parent, frame)
 
     elem = parent.find("FLEXRAY-FRAME")
     assert elem is not None
@@ -45,7 +45,7 @@ def test_write_flexray_frame_xml():
 def test_write_flexray_frame_round_trip(tmp_path):
     document = _build_document()
     path = tmp_path / "flexray_frame.arxml"
-    ARXMLWriter().save(str(path), document)
+    ARXMLWriterR4_0_3().save(str(path), document)
 
     AUTOSAR.getInstance().new()
     reloaded = AUTOSAR.getInstance()

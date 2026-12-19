@@ -24,7 +24,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticMemoryAddressableRangeAccess
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -59,7 +59,7 @@ class TestWriteDiagnosticMemoryAddressableRangeAccess:
         obj.addMemoryRange(_ref("DIAGNOSTIC-MEMORY-IDENTIFIER", "/AUTOSAR/DiagnosticMemoryIdentifiers/Segment2"))
 
         parent = ET.Element("DIAGNOSTIC-REQUEST-DOWNLOAD")
-        ARXMLWriter().writeDiagnosticMemoryAddressableRangeAccess(parent, obj)
+        ARXMLWriterR4_0_3().writeDiagnosticMemoryAddressableRangeAccess(parent, obj)
 
         wrapper = parent.find("MEMORY-RANGE-REFS")
         assert wrapper is not None
@@ -74,7 +74,7 @@ class TestWriteDiagnosticMemoryAddressableRangeAccess:
         obj = _MemoryAddressableRangeAccessStub(parent=MagicMock(), short_name="RangeAccess")
 
         parent = ET.Element("DIAGNOSTIC-REQUEST-DOWNLOAD")
-        ARXMLWriter().writeDiagnosticMemoryAddressableRangeAccess(parent, obj)
+        ARXMLWriterR4_0_3().writeDiagnosticMemoryAddressableRangeAccess(parent, obj)
 
         assert parent.find("MEMORY-RANGE-REFS") is None
         assert len(list(parent)) == 0
@@ -86,7 +86,7 @@ class TestWriteDiagnosticMemoryAddressableRangeAccess:
         obj.addMemoryRange(_ref("DIAGNOSTIC-MEMORY-IDENTIFIER", "/AUTOSAR/DiagnosticMemoryIdentifiers/Segment2"))
 
         parent = ET.Element("DIAGNOSTIC-REQUEST-DOWNLOAD", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeDiagnosticMemoryAddressableRangeAccess(parent, obj)
+        ARXMLWriterR4_0_3().writeDiagnosticMemoryAddressableRangeAccess(parent, obj)
         xml_text = ET.tostring(parent, encoding="unicode")
 
         reloaded = _MemoryAddressableRangeAccessStub(parent=MagicMock(), short_name="RangeAccess")

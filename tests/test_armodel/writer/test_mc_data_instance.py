@@ -25,7 +25,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     String,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_document(display_identifier):
@@ -51,7 +51,7 @@ def _first_instance(document):
 def _save_and_reload(document):
     file_path = tempfile.mktemp(suffix=".arxml")
     try:
-        ARXMLWriter().save(file_path, document)
+        ARXMLWriterR4_0_3().save(file_path, document)
         written = open(file_path, encoding="utf-8").read()
 
         document_2 = AUTOSAR.getInstance()

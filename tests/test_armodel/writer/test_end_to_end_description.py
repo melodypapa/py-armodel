@@ -20,7 +20,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import NameToken, PositiveInteger
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.EndToEndProtection import EndToEndDescription, EndToEndProtectionSet
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -37,7 +37,7 @@ def writer():
     """Create ARXML writer instance."""
     AUTOSAR.getInstance().new()
     AUTOSAR.getInstance().setARRelease("R23-11")
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 def _positive_int(value):

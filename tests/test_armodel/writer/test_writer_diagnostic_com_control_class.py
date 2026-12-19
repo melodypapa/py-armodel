@@ -26,7 +26,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -50,7 +50,7 @@ class TestWriteDiagnosticComControlClass:
 
     def _write(self, com_control_class: DiagnosticComControlClass) -> ET.Element:
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticComControlClass(parent, com_control_class)
+        ARXMLWriterR4_0_3().writeDiagnosticComControlClass(parent, com_control_class)
         return parent.find("DIAGNOSTIC-COM-CONTROL-CLASS")
 
     def test_write_empty_wrapper(self):
@@ -143,7 +143,7 @@ class TestWriteDiagnosticComControlClass:
         package.createDiagnosticComControlClass("ComControlClass1")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, package.getReferrableElement("ComControlClass1", DiagnosticComControlClass))
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, package.getReferrableElement("ComControlClass1", DiagnosticComControlClass))
 
         child = parent.find("DIAGNOSTIC-COM-CONTROL-CLASS")
         assert child is not None
@@ -169,7 +169,7 @@ class TestWriteDiagnosticComControlClass:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

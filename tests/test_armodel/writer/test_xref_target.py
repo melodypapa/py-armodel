@@ -4,7 +4,7 @@ import xml.etree.ElementTree as ET
 
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import XrefTarget
 from armodel.models.M2.MSR.Documentation.TextModel.SingleLanguageData import SingleLanguageLongName
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestXrefTargetWriter:
@@ -13,7 +13,7 @@ class TestXrefTargetWriter:
         target.setLongName1(SingleLanguageLongName().setMixedString("Target label"))
         parent = ET.Element("PARENT")
 
-        ARXMLWriter().setXrefTarget(parent, "XREF-TARGET", target)
+        ARXMLWriterR4_0_3().setXrefTarget(parent, "XREF-TARGET", target)
 
         written = parent.find("XREF-TARGET")
         assert written is not None
@@ -23,6 +23,6 @@ class TestXrefTargetWriter:
     def test_write_xref_target_omits_none(self):
         parent = ET.Element("PARENT")
 
-        ARXMLWriter().setXrefTarget(parent, "XREF-TARGET", None)
+        ARXMLWriterR4_0_3().setXrefTarget(parent, "XREF-TARGET", None)
 
         assert parent.find("XREF-TARGET") is None

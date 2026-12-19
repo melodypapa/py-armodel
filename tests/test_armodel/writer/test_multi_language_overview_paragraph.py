@@ -6,7 +6,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LOverviewParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageOverviewParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 TIMESTAMP = "2024-01-01T00:00:00+00:00"
 KEY = "DESC"
@@ -34,7 +34,7 @@ class TestMultiLanguageOverviewParagraphWriter:
     def test_write_emits_wrapper_with_l2_children(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setMultiLanguageOverviewParagraph(element, KEY, _build_paragraph())
+        ARXMLWriterR4_0_3().setMultiLanguageOverviewParagraph(element, KEY, _build_paragraph())
 
         written = element.find(KEY)
         assert written is not None
@@ -43,7 +43,7 @@ class TestMultiLanguageOverviewParagraphWriter:
     def test_write_empty_omits_l2_children(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setMultiLanguageOverviewParagraph(element, KEY, MultiLanguageOverviewParagraph())
+        ARXMLWriterR4_0_3().setMultiLanguageOverviewParagraph(element, KEY, MultiLanguageOverviewParagraph())
 
         written = element.find(KEY)
         assert written is not None
@@ -52,13 +52,13 @@ class TestMultiLanguageOverviewParagraphWriter:
     def test_write_none_emits_nothing(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setMultiLanguageOverviewParagraph(element, KEY, None)
+        ARXMLWriterR4_0_3().setMultiLanguageOverviewParagraph(element, KEY, None)
 
         assert list(element) == []
 
     def test_roundtrip_preserves_field_values_and_arobject_level(self):
         element = ET.Element("PARENT")
-        ARXMLWriter().setMultiLanguageOverviewParagraph(element, KEY, _build_paragraph())
+        ARXMLWriterR4_0_3().setMultiLanguageOverviewParagraph(element, KEY, _build_paragraph())
 
         assert element.find(KEY).attrib["T"] == TIMESTAMP
         result = _parse(element)

@@ -12,7 +12,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticTroubleCodeUdsToTroubleCodeObdMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -33,7 +33,7 @@ class TestWriteDiagnosticTroubleCodeUdsToTroubleCodeObdMapping:
         package.createDiagnosticTroubleCodeUdsToTroubleCodeObdMapping("M1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticTroubleCodeUdsToTroubleCodeObdMapping(parent, package.getReferrableElement("M1", DiagnosticTroubleCodeUdsToTroubleCodeObdMapping))
+        ARXMLWriterR4_0_3().writeDiagnosticTroubleCodeUdsToTroubleCodeObdMapping(parent, package.getReferrableElement("M1", DiagnosticTroubleCodeUdsToTroubleCodeObdMapping))
 
         child = parent.find("DIAGNOSTIC-TROUBLE-CODE-UDS-TO-TROUBLE-CODE-OBD-MAPPING")
         assert child is not None
@@ -48,7 +48,7 @@ class TestWriteDiagnosticTroubleCodeUdsToTroubleCodeObdMapping:
         mapping.setTroubleCodeUdsRef(RefType().setValue("/AUTOSAR/TroubleCodeUds1"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticTroubleCodeUdsToTroubleCodeObdMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeDiagnosticTroubleCodeUdsToTroubleCodeObdMapping(parent, mapping)
 
         child = parent.find("DIAGNOSTIC-TROUBLE-CODE-UDS-TO-TROUBLE-CODE-OBD-MAPPING")
         assert [c.tag for c in child] == ["SHORT-NAME", "TROUBLE-CODE-OBD-REF", "TROUBLE-CODE-UDS-REF"]

@@ -11,7 +11,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RefType,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -28,7 +28,7 @@ class TestWriteTDEventBswModule:
         event = TDEventBswModule(parent, "BswModule1")
         event.setBswModuleEntryRef(RefType().setValue("/AUTOSAR/BswModuleEntry1").setDest("BSW-MODULE-ENTRY"))
         element = ET.Element("TD-EVENT-BSW-MODULE")
-        ARXMLWriter().writeTDEventBswModule(element, event)
+        ARXMLWriterR4_0_3().writeTDEventBswModule(element, event)
         ref = element.find("BSW-MODULE-ENTRY-REF")
         assert ref is not None
         assert ref.text == "/AUTOSAR/BswModuleEntry1"
@@ -41,7 +41,7 @@ class TestWriteTDEventBswModule:
         enum.setValue(TDEventBswModuleTypeEnum.BSW_M_ENTRY_CALL_RETURNED)
         event.setTdEventBswModuleType(enum)
         element = ET.Element("TD-EVENT-BSW-MODULE")
-        ARXMLWriter().writeTDEventBswModule(element, event)
+        ARXMLWriterR4_0_3().writeTDEventBswModule(element, event)
         type_el = element.find("TD-EVENT-BSW-MODULE-TYPE")
         assert type_el is not None
         assert type_el.text == "BSW-M-ENTRY-CALL-RETURNED"
@@ -50,7 +50,7 @@ class TestWriteTDEventBswModule:
         parent = self._parent()
         event = TDEventBswModule(parent, "BswModule1")
         element = ET.Element("TD-EVENT-BSW-MODULE")
-        ARXMLWriter().writeTDEventBswModule(element, event)
+        ARXMLWriterR4_0_3().writeTDEventBswModule(element, event)
         assert element.find("BSW-MODULE-ENTRY-REF") is None
         assert element.find("TD-EVENT-BSW-MODULE-TYPE") is None
 
@@ -62,7 +62,7 @@ class TestWriteTDEventBswModule:
         enum.setValue(TDEventBswModuleTypeEnum.BSW_M_ENTRY_CALLED)
         event.setTdEventBswModuleType(enum)
         element = ET.Element("TD-EVENT-BSW-MODULE", {"xmlns": NS})
-        ARXMLWriter().writeTDEventBswModule(element, event)
+        ARXMLWriterR4_0_3().writeTDEventBswModule(element, event)
         reparsed_el = ET.fromstring(ET.tostring(element))
         reparsed = TDEventBswModule(parent, "BswModule1")
         ARXMLParser().readTDEventBswModule(reparsed_el, reparsed)

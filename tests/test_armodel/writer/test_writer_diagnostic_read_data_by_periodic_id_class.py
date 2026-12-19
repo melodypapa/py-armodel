@@ -29,7 +29,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     TimeValue,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -57,7 +57,7 @@ class TestWriteDiagnosticReadDataByPeriodicIDClass:
 
     def _write(self, cls: DiagnosticReadDataByPeriodicIDClass) -> ET.Element:
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticReadDataByPeriodicIDClass(parent, cls)
+        ARXMLWriterR4_0_3().writeDiagnosticReadDataByPeriodicIDClass(parent, cls)
         return parent.find("DIAGNOSTIC-READ-DATA-BY-PERIODIC-ID-CLASS")
 
     def test_write_empty_wrapper(self):
@@ -129,7 +129,7 @@ class TestWriteDiagnosticReadDataByPeriodicIDClass:
         package.createDiagnosticReadDataByPeriodicIDClass("Rdbpidc1")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, package.getReferrableElement("Rdbpidc1", DiagnosticReadDataByPeriodicIDClass))
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, package.getReferrableElement("Rdbpidc1", DiagnosticReadDataByPeriodicIDClass))
 
         child = parent.find("DIAGNOSTIC-READ-DATA-BY-PERIODIC-ID-CLASS")
         assert child is not None
@@ -147,7 +147,7 @@ class TestWriteDiagnosticReadDataByPeriodicIDClass:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

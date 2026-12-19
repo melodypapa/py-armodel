@@ -23,7 +23,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticCommonProps 
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution import DiagnosticContributionSet
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -54,7 +54,7 @@ class TestWriteDiagnosticContributionSet:
         contribution_set.addServiceTableRef(_ref("DIAGNOSTIC-SERVICE-TABLE", "/AUTOSAR/DiagnosticServiceTables/Table"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticContributionSet(parent, contribution_set)
+        ARXMLWriterR4_0_3().writeDiagnosticContributionSet(parent, contribution_set)
 
         child = parent.find("DIAGNOSTIC-CONTRIBUTION-SET")
         assert child is not None
@@ -79,7 +79,7 @@ class TestWriteDiagnosticContributionSet:
         contribution_set = DiagnosticContributionSet(parent=AUTOSAR.getInstance(), short_name="Dcs")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticContributionSet(parent, contribution_set)
+        ARXMLWriterR4_0_3().writeDiagnosticContributionSet(parent, contribution_set)
 
         child = parent.find("DIAGNOSTIC-CONTRIBUTION-SET")
         assert child is not None
@@ -95,7 +95,7 @@ class TestWriteDiagnosticContributionSet:
         contribution_set.addElementRef(_ref("DIAGNOSTIC-COMMON-ELEMENT", "/AUTOSAR/DiagnosticCommonElements/Did"))
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, contribution_set)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, contribution_set)
 
         child = parent.find("DIAGNOSTIC-CONTRIBUTION-SET")
         assert child is not None
@@ -114,7 +114,7 @@ class TestWriteDiagnosticContributionSet:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)
@@ -143,7 +143,7 @@ class TestWriteDiagnosticContributionSet:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Referrable, ShortNameFragment
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, Identifier, String
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class _Derived(Referrable):
@@ -32,7 +32,7 @@ class TestWriteReferrable:
         """
         referrable = _Derived(None, "App")
 
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("ELEMENT")
         writer.writeReferrable(element, referrable)
 
@@ -48,7 +48,7 @@ class TestWriteReferrable:
         fragment.setFragment(Identifier().setValue("PFX"))
         referrable.addShortNameFragment(fragment)
 
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("ELEMENT")
         writer.writeReferrable(element, referrable)
 
@@ -65,7 +65,7 @@ class TestWriteReferrable:
         """
         referrable = _Derived(None, "App")
 
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("ELEMENT")
         writer.writeReferrable(element, referrable)
 
@@ -77,7 +77,7 @@ class TestWriteReferrable:
         referrable.setChecksum(String().setValue("cs-1"))
         referrable.setTimestamp(DateTime().setValue("2026-10-11T10:00:00Z"))
 
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("ELEMENT")
         writer.writeReferrable(element, referrable)
 
@@ -94,7 +94,7 @@ class TestWriteReferrable:
         fragment.setFragment(Identifier().setValue("PFX"))
         referrable.addShortNameFragment(fragment)
 
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("ELEMENT")
         writer.writeReferrable(element, referrable)
 
@@ -129,7 +129,7 @@ class TestReferrableRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()

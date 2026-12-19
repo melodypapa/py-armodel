@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import 
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import RptHook
 from armodel.models.M2.MSR.AsamHdo.SpecialData import Sd, Sdg, SdgContents
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -69,7 +69,7 @@ def _full_hook():
 
 def _write_rpt_hook(hook):
     parent = ET.Element("PARENT")
-    ARXMLWriter().writeRptHook(parent, hook)
+    ARXMLWriterR4_0_3().writeRptHook(parent, hook)
     return parent
 
 

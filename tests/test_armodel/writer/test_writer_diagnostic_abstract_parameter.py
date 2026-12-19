@@ -24,7 +24,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticDataIdentifier, DiagnosticParameter, DiagnosticParameterElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -53,7 +53,7 @@ class TestWriteDiagnosticAbstractParameter:
         parameter.setParameterSize(parameter_size)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticAbstractParameter(parent, parameter)
+        ARXMLWriterR4_0_3().writeDiagnosticAbstractParameter(parent, parameter)
 
         assert parent.find("BIT-OFFSET").text == "8"
         assert parent.find("DATA-ELEMENTS/DIAGNOSTIC-DATA-ELEMENT/SHORT-NAME").text == "De1"
@@ -66,7 +66,7 @@ class TestWriteDiagnosticAbstractParameter:
         parameter = DiagnosticParameter()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticAbstractParameter(parent, parameter)
+        ARXMLWriterR4_0_3().writeDiagnosticAbstractParameter(parent, parameter)
 
         assert [c.tag for c in parent] == []
 
@@ -79,7 +79,7 @@ class TestWriteDiagnosticAbstractParameter:
         parameter.createIdent("Pid1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticParameter(parent, parameter)
+        ARXMLWriterR4_0_3().writeDiagnosticParameter(parent, parameter)
 
         child = parent.find("DIAGNOSTIC-PARAMETER")
         assert [c.tag for c in child] == ["BIT-OFFSET", "IDENT"]
@@ -96,7 +96,7 @@ class TestWriteDiagnosticAbstractParameter:
         parameter_element.createSubElement("Sub1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticParameterElement(parent, parameter_element)
+        ARXMLWriterR4_0_3().writeDiagnosticParameterElement(parent, parameter_element)
 
         child = parent.find("DIAGNOSTIC-PARAMETER-ELEMENT")
         assert [c.tag for c in child] == ["SHORT-NAME", "BIT-OFFSET", "PARAMETER-SIZE", "SUB-ELEMENTS"]
@@ -121,7 +121,7 @@ class TestDiagnosticAbstractParameterRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)
@@ -156,7 +156,7 @@ class TestDiagnosticAbstractParameterRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

@@ -21,7 +21,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import (
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, RefType
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.ServiceMapping import RoleBasedPortAssignment
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -42,7 +42,7 @@ def _make_dependency(short_name: str = "Dep"):
 
 def _write_to_string(dependency) -> str:
     parent = ET.Element("PARENT")
-    ARXMLWriter().writeSwcServiceDependency(parent, dependency)
+    ARXMLWriterR4_0_3().writeSwcServiceDependency(parent, dependency)
     return ET.tostring(parent, encoding="unicode")
 
 
@@ -118,7 +118,7 @@ class TestWriteSwcServiceDependency:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

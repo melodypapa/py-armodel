@@ -34,7 +34,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
 )
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -123,7 +123,7 @@ class TestWriteISignal:
     def test_write_empty(self):
         signal = ISignal(None, "ISig1")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignal(parent, signal)
+        ARXMLWriterR4_0_3().writeISignal(parent, signal)
 
         node = parent.find("I-SIGNAL")
         assert node.find("DATA-TRANSFORMATIONS") is None
@@ -142,7 +142,7 @@ class TestWriteISignal:
         _populate(signal)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignal(parent, signal)
+        ARXMLWriterR4_0_3().writeISignal(parent, signal)
 
         node = parent.find("I-SIGNAL")
         tags = [child.tag for child in node]
@@ -153,7 +153,7 @@ class TestWriteISignal:
         _populate(signal)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignal(parent, signal)
+        ARXMLWriterR4_0_3().writeISignal(parent, signal)
 
         node = parent.find("I-SIGNAL")
         ref = node.find("DATA-TRANSFORMATIONS/DATA-TRANSFORMATION-REF-CONDITIONAL/DATA-TRANSFORMATION-REF")
@@ -181,7 +181,7 @@ class TestWriteISignal:
         _populate(signal)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignal(parent, signal)
+        ARXMLWriterR4_0_3().writeISignal(parent, signal)
 
         reloaded = ISignal(None, "ISig1")
         ARXMLParser().readISignal(_with_ns(parent)[0], reloaded)
@@ -212,7 +212,7 @@ class TestWriteISignal:
         signal = ISignal(None, "ISig1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignal(parent, signal)
+        ARXMLWriterR4_0_3().writeISignal(parent, signal)
 
         reloaded = ISignal(None, "ISig1")
         ARXMLParser().readISignal(_with_ns(parent)[0], reloaded)

@@ -58,7 +58,7 @@ from armodel.models.M2.MSR.DataDictionary.RecordLayout import (
     SwRecordLayoutGroupContent,
     SwRecordLayoutV,
 )
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -71,13 +71,13 @@ def reset_autosar():
 @pytest.fixture
 def writer():
     AUTOSAR.getInstance().new()
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 @pytest.fixture
 def warning_writer():
     AUTOSAR.getInstance().new()
-    return ARXMLWriter(options={"warning": True})
+    return ARXMLWriterR4_0_3(options={"warning": True})
 
 
 def _parent():
@@ -341,7 +341,7 @@ class TestSwcBswMappingHeritageRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             document.setARRelease("R23-11")
             ARXMLParser().load(file_path, document)
@@ -1826,7 +1826,7 @@ class TestSensorActuatorSwComponentTypeRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             document.setARRelease("R23-11")
             ARXMLParser().load(file_path, document)
@@ -1857,7 +1857,7 @@ class TestSensorActuatorSwComponentTypeRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             swc_element = next(e for e in saved.iter() if e.tag.endswith("SENSOR-ACTUATOR-SW-COMPONENT-TYPE"))
@@ -1892,7 +1892,7 @@ class TestEcuAbstractionSwComponentTypeRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             document.setARRelease("R23-11")
             ARXMLParser().load(file_path, document)
@@ -1925,7 +1925,7 @@ class TestEcuAbstractionSwComponentTypeRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             swc_element = next(e for e in saved.iter() if e.tag.endswith("ECU-ABSTRACTION-SW-COMPONENT-TYPE"))
@@ -1960,7 +1960,7 @@ class TestComplexDeviceDriverSwComponentTypeRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             document.setARRelease("R23-11")
             ARXMLParser().load(file_path, document)
@@ -1993,7 +1993,7 @@ class TestComplexDeviceDriverSwComponentTypeRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             swc_element = next(e for e in saved.iter() if e.tag.endswith("COMPLEX-DEVICE-DRIVER-SW-COMPONENT-TYPE"))
@@ -2027,7 +2027,7 @@ class TestServiceSwComponentTypeRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             document.setARRelease("R23-11")
             ARXMLParser().load(file_path, document)
@@ -2056,7 +2056,7 @@ class TestServiceSwComponentTypeRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             swc_element = next(e for e in saved.iter() if e.tag.endswith("SERVICE-SW-COMPONENT-TYPE"))
@@ -2094,7 +2094,7 @@ class TestNvBlockSwComponentTypeRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             document.setARRelease("R23-11")
             ARXMLParser().load(file_path, document)
@@ -2127,7 +2127,7 @@ class TestNvBlockSwComponentTypeRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             swc_element = next(e for e in saved.iter() if e.tag.endswith("NV-BLOCK-SW-COMPONENT-TYPE"))

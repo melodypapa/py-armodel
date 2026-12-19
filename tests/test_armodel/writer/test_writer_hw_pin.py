@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwElement, Hw
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, Integer
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _make_variation_point(short_label: str) -> VariationPoint:
@@ -44,7 +44,7 @@ class TestWriteHwPinVariationPoint:
         hw_pin.setVariationPoint(_make_variation_point("vp1"))
 
         root = ET.Element("ROOT")
-        ARXMLWriter().writeHwPin(root, hw_pin)
+        ARXMLWriterR4_0_3().writeHwPin(root, hw_pin)
 
         hw_pin_element = root.find("HW-PIN")
         child_tags = [child.tag for child in hw_pin_element]
@@ -61,7 +61,7 @@ class TestWriteHwPinVariationPoint:
         hw_pin.addFunctionName("CLK")
 
         root = ET.Element("ROOT")
-        ARXMLWriter().writeHwPin(root, hw_pin)
+        ARXMLWriterR4_0_3().writeHwPin(root, hw_pin)
 
         assert root.find("HW-PIN/VARIATION-POINT") is None
 
@@ -76,7 +76,7 @@ class TestWriteHwPinVariationPoint:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, _build_document(element))
+            ARXMLWriterR4_0_3().save(file_path, _build_document(element))
 
             document = AUTOSAR.getInstance()
             document.clear()

@@ -25,7 +25,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticSecurityAccess
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType, TimeValue
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -61,7 +61,7 @@ class TestWriteDiagnosticSecurityAccess:
         security_access.setSecurityLevel(_ref("DIAGNOSTIC-SECURITY-LEVEL", "/AUTOSAR/DiagnosticSecurityLevels/Level1"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticSecurityAccess(parent, security_access)
+        ARXMLWriterR4_0_3().writeDiagnosticSecurityAccess(parent, security_access)
 
         child = parent.find("DIAGNOSTIC-SECURITY-ACCESS")
         assert child is not None
@@ -85,7 +85,7 @@ class TestWriteDiagnosticSecurityAccess:
         package.createDiagnosticSecurityAccess("SecAccess1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticSecurityAccess(parent, package.getReferrableElement("SecAccess1", DiagnosticSecurityAccess))
+        ARXMLWriterR4_0_3().writeDiagnosticSecurityAccess(parent, package.getReferrableElement("SecAccess1", DiagnosticSecurityAccess))
 
         child = parent.find("DIAGNOSTIC-SECURITY-ACCESS")
         assert child is not None
@@ -102,7 +102,7 @@ class TestWriteDiagnosticSecurityAccess:
         security_access.setSecurityLevel(_ref("DIAGNOSTIC-SECURITY-LEVEL", "/AUTOSAR/DiagnosticSecurityLevels/Level1"))
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, security_access)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, security_access)
 
         child = parent.find("DIAGNOSTIC-SECURITY-ACCESS")
         assert child is not None
@@ -125,7 +125,7 @@ class TestWriteDiagnosticSecurityAccess:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)
@@ -154,7 +154,7 @@ class TestWriteDiagnosticSecurityAccess:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

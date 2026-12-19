@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import NameToken
 from armodel.models.M2.MSR.Documentation.BlockElements.Figure import Graphic, LGraphic, Map
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_full_l_graphic() -> LGraphic:
@@ -24,7 +24,7 @@ class TestLGraphicWriter:
     def test_set_l_graphic_writes_attributes_and_children(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setLGraphic(element, "L-GRAPHIC", _build_full_l_graphic())
+        ARXMLWriterR4_0_3().setLGraphic(element, "L-GRAPHIC", _build_full_l_graphic())
 
         written = element.find("L-GRAPHIC")
         assert written is not None
@@ -41,7 +41,7 @@ class TestLGraphicWriter:
     def test_set_l_graphic_omits_unset_members(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setLGraphic(element, "L-GRAPHIC", LGraphic())
+        ARXMLWriterR4_0_3().setLGraphic(element, "L-GRAPHIC", LGraphic())
 
         written = element.find("L-GRAPHIC")
         assert written is not None
@@ -52,13 +52,13 @@ class TestLGraphicWriter:
     def test_set_l_graphic_none_is_noop(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setLGraphic(element, "L-GRAPHIC", None)
+        ARXMLWriterR4_0_3().setLGraphic(element, "L-GRAPHIC", None)
 
         assert element.find("L-GRAPHIC") is None
 
     def test_l_graphic_write_read_roundtrip(self):
         writer_element = ET.Element("PARENT")
-        ARXMLWriter().setLGraphic(writer_element, "L-GRAPHIC", _build_full_l_graphic())
+        ARXMLWriterR4_0_3().setLGraphic(writer_element, "L-GRAPHIC", _build_full_l_graphic())
 
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         xml_bytes = ET.tostring(writer_element, encoding="unicode")

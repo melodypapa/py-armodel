@@ -8,7 +8,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, Identifier, RefType
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps, SwPointerTargetProps
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 T = "2024-01-01T00:00:00+00:00"
@@ -45,7 +45,7 @@ class TestSwPointerTargetPropsWriter:
         """XSD complexType SW-POINTER-TARGET-PROPS includes group AR-OBJECT, so S/T must be emitted on the element itself."""
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setSwPointerTargetProps(element, "SW-POINTER-TARGET-PROPS", _build_full_props())
+        ARXMLWriterR4_0_3().setSwPointerTargetProps(element, "SW-POINTER-TARGET-PROPS", _build_full_props())
 
         written = element.find("SW-POINTER-TARGET-PROPS")
         assert written is not None
@@ -74,7 +74,7 @@ class TestSwPointerTargetPropsWriter:
 
     def test_payload_fields_round_trip(self):
         element = ET.Element("PARENT")
-        ARXMLWriter().setSwPointerTargetProps(element, "SW-POINTER-TARGET-PROPS", _build_full_props())
+        ARXMLWriterR4_0_3().setSwPointerTargetProps(element, "SW-POINTER-TARGET-PROPS", _build_full_props())
 
         result = _parse(element)
 
@@ -85,7 +85,7 @@ class TestSwPointerTargetPropsWriter:
     def test_payload_element_order(self):
         """XSD group order is TARGET-CATEGORY(5) -> SW-DATA-DEF-PROPS(30) -> FUNCTION-POINTER-SIGNATURE-REF(40)."""
         element = ET.Element("PARENT")
-        ARXMLWriter().setSwPointerTargetProps(element, "SW-POINTER-TARGET-PROPS", _build_full_props())
+        ARXMLWriterR4_0_3().setSwPointerTargetProps(element, "SW-POINTER-TARGET-PROPS", _build_full_props())
 
         written = element.find("SW-POINTER-TARGET-PROPS")
         assert written is not None

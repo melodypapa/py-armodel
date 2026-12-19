@@ -21,7 +21,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, String
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Dds import DdsCpConfig
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -47,7 +47,7 @@ class TestWriteDdsCpConfig:
     def test_write_emits_members_in_xsd_order(self):
         """Test that the writer emits SHORT-NAME, DDS-DOMAINS then DDS-QOS-PROFILES with child values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpConfig(parent, _new_config())
+        ARXMLWriterR4_0_3().writeDdsCpConfig(parent, _new_config())
 
         child = parent.find("DDS-CP-CONFIG")
         assert child is not None
@@ -63,7 +63,7 @@ class TestWriteDdsCpConfig:
     def test_write_empty_omits_members(self):
         """Test that an empty config emits only the SHORT-NAME (wrapper lists omitted when empty)."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpConfig(parent, DdsCpConfig(AUTOSAR.getInstance(), "Empty"))
+        ARXMLWriterR4_0_3().writeDdsCpConfig(parent, DdsCpConfig(AUTOSAR.getInstance(), "Empty"))
         child = parent.find("DDS-CP-CONFIG")
         assert [c.tag for c in child] == ["SHORT-NAME"]
 
@@ -74,7 +74,7 @@ class TestWriteDdsCpConfig:
         package.createDdsConfig("DdsCpConfig1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeARPackageElements(parent, package)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, package)
         node = parent.find("ELEMENTS/DDS-CP-CONFIG")
         assert node is not None
         assert node.find("SHORT-NAME").text == "DdsCpConfig1"
@@ -82,7 +82,7 @@ class TestWriteDdsCpConfig:
     def test_round_trip_via_file(self, tmp_path):
         """Element-level round-trip: write, reload, read back via readDdsCpConfig, assert field values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpConfig(parent, _new_config())
+        ARXMLWriterR4_0_3().writeDdsCpConfig(parent, _new_config())
         inner = ET.tostring(parent[0]).decode("utf-8")
 
         out_file = str(tmp_path / "dds_cp_config.arxml")

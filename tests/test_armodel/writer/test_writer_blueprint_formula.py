@@ -19,7 +19,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LVerbatim
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageVerbatim
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_verbatim(text: str) -> MultiLanguageVerbatim:
@@ -38,7 +38,7 @@ class TestWriteBlueprintFormula:
         formula.setSyscRef(RefType().setValue("/SystemConstants/MyConst").setDest("SW-SYSTEMCONST"))
 
         element = ET.Element("PARENT")
-        ARXMLWriter().writeBlueprintFormula(element, formula)
+        ARXMLWriterR4_0_3().writeBlueprintFormula(element, formula)
 
         written = element.find("BLUEPRINT-FORMULA")
         assert written is not None
@@ -61,7 +61,7 @@ class TestWriteBlueprintFormula:
         formula.setEcucRef(RefType().setValue("/EcucDefs/MyModule/MyParam").setDest("ECUC-PARAMETER-DEF"))
 
         element = ET.Element("PARENT")
-        ARXMLWriter().writeBlueprintFormula(element, formula)
+        ARXMLWriterR4_0_3().writeBlueprintFormula(element, formula)
 
         written = element.find("BLUEPRINT-FORMULA")
         assert written is not None
@@ -72,7 +72,7 @@ class TestWriteBlueprintFormula:
 
     def test_write_empty_formula_emits_bare_element(self):
         element = ET.Element("PARENT")
-        ARXMLWriter().writeBlueprintFormula(element, BlueprintFormula())
+        ARXMLWriterR4_0_3().writeBlueprintFormula(element, BlueprintFormula())
 
         written = element.find("BLUEPRINT-FORMULA")
         assert written is not None
@@ -81,6 +81,6 @@ class TestWriteBlueprintFormula:
 
     def test_write_none_formula_emits_no_element(self):
         element = ET.Element("PARENT")
-        ARXMLWriter().writeBlueprintFormula(element, None)
+        ARXMLWriterR4_0_3().writeBlueprintFormula(element, None)
 
         assert element.find("BLUEPRINT-FORMULA") is None

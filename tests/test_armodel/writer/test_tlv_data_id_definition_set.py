@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import TlvDataIdDefinition, TlvDataIdDefinitionSet
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -59,7 +59,7 @@ class TestTlvDataIdDefinitionSetWriter:
     def test_dispatch_emits_tlv_data_id_definition_set(self):
         pkg = _make_package()
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, pkg)
 
         assert len(parent) == 1
         elements_tag = parent[0]
@@ -69,7 +69,7 @@ class TestTlvDataIdDefinitionSetWriter:
     def test_write_element_order_short_name_then_wrapper(self):
         pkg = _make_package()
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, pkg)
 
         tlv_set_element = parent[0][0]
         children = list(tlv_set_element)
@@ -79,7 +79,7 @@ class TestTlvDataIdDefinitionSetWriter:
     def test_write_nested_member_values(self):
         pkg = _make_package()
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, pkg)
 
         wrapper = parent[0][0][1]
         definitions = list(wrapper)
@@ -103,7 +103,7 @@ class TestTlvDataIdDefinitionSetWriter:
         pkg.createTlvDataIdDefinitionSet("EmptySet")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, pkg)
 
         tlv_set_element = parent[0][0]
         assert tlv_set_element.tag == "TLV-DATA-ID-DEFINITION-SET"
@@ -123,7 +123,7 @@ class TestTlvDataIdDefinitionSetWriter:
     def test_write_reparse_round_trip(self):
         pkg = _make_package()
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, pkg)
         reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<AR-PACKAGE>", "<AR-PACKAGE xmlns='%s'>" % NS, 1))
 
         reloaded = ARPackage(parent=AUTOSAR.getInstance(), short_name="TlvDataIdDefinitionSets")

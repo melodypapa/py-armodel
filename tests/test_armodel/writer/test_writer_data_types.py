@@ -73,7 +73,7 @@ from armodel.models.M2.MSR.DataDictionary.DataDefProperties import (
 )
 from armodel.models.M2.MSR.DataDictionary.DatadictionaryProxies import SwCalprmRefProxy, SwVariableRefProxy
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Superscript
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -86,7 +86,7 @@ def reset_autosar():
 @pytest.fixture
 def writer():
     AUTOSAR.getInstance().new()
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 def _parent():
@@ -300,7 +300,7 @@ class TestSwCalprmRefProxyRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
@@ -354,7 +354,7 @@ class TestSwVariableRefProxyRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
@@ -401,7 +401,7 @@ class TestSwVariableRefProxyRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             xml = open(file_path, encoding="utf-8").read()
             assert 'SW-HOST-VARIABLE S="4321"' in xml
@@ -484,7 +484,7 @@ class TestSwGenericAxisParamRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
@@ -556,7 +556,7 @@ class TestSwCalprmAxisWriter:
         assert child.find("SW-AXIS-GROUPED/SHARED-AXIS-TYPE-REF").text == "/g"
 
     def test_set_sw_calprm_axis_unsupported_props_warning(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
 
         class FakeProps:
             pass
@@ -822,7 +822,7 @@ class TestApplicationArrayElementRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = _AUTOSAR.getInstance()
             document_2.clear()
@@ -875,7 +875,7 @@ class TestApplicationRecordDataTypeWriter:
         assert child.find("ELEMENTS") is None
 
     def test_write_application_record_data_type_unsupported_element_warning(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
         autosar = AUTOSAR.getInstance()
         pkg = autosar.createARPackage("AppPkg")
         record = pkg.createApplicationRecordDataType("WithBad")
@@ -933,7 +933,7 @@ class TestApplicationRecordDataTypeWriter:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = _AUTOSAR.getInstance()
             document_2.clear()
@@ -967,7 +967,7 @@ class TestApplicationRecordDataTypeWriter:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = _AUTOSAR.getInstance()
             document_2.clear()
@@ -1007,7 +1007,7 @@ class TestWriteApplicationDataTypesWriter:
         assert "APPLICATION-RECORD-DATA-TYPE" in tags
 
     def test_write_application_data_types_unsupported_warning(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
         autosar = AUTOSAR.getInstance()
         pkg = autosar.createARPackage("AppPkg")
         pkg.createApplicationArrayDataType("Array")
@@ -1194,7 +1194,7 @@ class TestCompuScaleContentsWriter:
         assert parent.find("COMPU-RATIONAL-COEFFS/COMPU-NUMERATOR/V").text == "1.0"
 
     def test_write_compu_scale_contents_unsupported_warning(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
         scale = CompuScale()
         scale.compuScaleContents = None
 
@@ -1231,7 +1231,7 @@ class TestSetCompuConstContentWriter:
         assert parent.find("VT").text == "ON"
 
     def test_set_compu_const_content_unsupported_warning(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
 
         class Fake:
             pass
@@ -1745,7 +1745,7 @@ class TestRecordValueSpecificationWriter:
         assert child.find("FIELDS/ARRAY-VALUE-SPECIFICATION/SHORT-LABEL").text == "Arr"
 
     def test_write_record_value_specification_unsupported_field_warning(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
         rec = RecordValueSpecification()
         rec.setShortLabel(_literal("WithBad"))
 
@@ -2117,7 +2117,7 @@ class TestUnitWriter:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = _AUTOSAR.getInstance()
             document_2.clear()

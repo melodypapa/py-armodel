@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SecureCommunication impor
     TlsPskIdentity,
     TlsVersionEnum,
 )
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -93,7 +93,7 @@ def _new_mapping_with_suite():
 
 def _write(mapping):
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeSystemMapping(parent, mapping)
+    ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
     return parent.find("SYSTEM-MAPPING")
 
 

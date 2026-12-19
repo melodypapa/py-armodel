@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import IdsmProperties
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriteIdsmProperties:
@@ -25,7 +25,7 @@ class TestWriteIdsmProperties:
         idsm_properties = self._build_full()
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeIdsmProperties(container, idsm_properties)
+        ARXMLWriterR4_0_3().writeIdsmProperties(container, idsm_properties)
         element = container.find("IDSM-PROPERTIES")
 
         assert element.find("SHORT-NAME").text == "IdsmProperties"
@@ -36,7 +36,7 @@ class TestWriteIdsmProperties:
         idsm_properties = IdsmProperties(self._parent(), "IdsmProperties")
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeIdsmProperties(container, idsm_properties)
+        ARXMLWriterR4_0_3().writeIdsmProperties(container, idsm_properties)
         element = container.find("IDSM-PROPERTIES")
 
         assert element.find("RATE-LIMITATION-FILTERS") is None
@@ -46,7 +46,7 @@ class TestWriteIdsmProperties:
         idsm_properties = self._build_full()
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeIdsmProperties(container, idsm_properties)
+        ARXMLWriterR4_0_3().writeIdsmProperties(container, idsm_properties)
         element = container.find("IDSM-PROPERTIES")
 
         xml_str = ET.tostring(element).decode()

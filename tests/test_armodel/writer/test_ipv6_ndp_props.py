@@ -19,7 +19,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, PositiveInteger, String, TimeValue
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import Ipv6NdpProps, Ipv6Props
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -93,7 +93,7 @@ def _full_ipv6_ndp_props():
 
 def _write_ipv6_ndp_props(props):
     parent = ET.Element("PARENT")
-    ARXMLWriter().writeIpv6NdpProps(parent, props)
+    ARXMLWriterR4_0_3().writeIpv6NdpProps(parent, props)
     return parent
 
 
@@ -228,7 +228,7 @@ class TestIpv6NdpPropsRoundTrip:
         ipv6_props = Ipv6Props()
         ipv6_props.setNdpProps(_full_ipv6_ndp_props())
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeIpv6Props(parent, ipv6_props)
+        ARXMLWriterR4_0_3().writeIpv6Props(parent, ipv6_props)
 
         ndp_props_element = parent.find("IPV-6-PROPS/NDP-PROPS")
         xml_text = ET.tostring(parent.find("IPV-6-PROPS"), encoding="unicode")
@@ -257,7 +257,7 @@ class TestIpv6NdpPropsRoundTrip:
         eth_ip_props.setIpv6Props(ipv6_props)
 
         out_file = str(tmp_path / "ipv6_ndp_props.arxml")
-        ARXMLWriter().save(out_file, document)
+        ARXMLWriterR4_0_3().save(out_file, document)
 
         reloaded_document = AUTOSAR.getInstance()
         reloaded_document.setARRelease("R23-11")

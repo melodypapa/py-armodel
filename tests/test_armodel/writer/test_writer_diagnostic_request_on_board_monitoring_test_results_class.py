@@ -18,7 +18,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticRequestOnBoardMonitoringTestResultsClass
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -39,7 +39,7 @@ class TestWriteDiagnosticRequestOnBoardMonitoringTestResultsClass:
         package.createDiagnosticRequestOnBoardMonitoringTestResultsClass("Obd061")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticRequestOnBoardMonitoringTestResultsClass(parent, package.getReferrableElement("Obd061", DiagnosticRequestOnBoardMonitoringTestResultsClass))
+        ARXMLWriterR4_0_3().writeDiagnosticRequestOnBoardMonitoringTestResultsClass(parent, package.getReferrableElement("Obd061", DiagnosticRequestOnBoardMonitoringTestResultsClass))
 
         child = parent.find("DIAGNOSTIC-REQUEST-ON-BOARD-MONITORING-TEST-RESULTS-CLASS")
         assert child is not None
@@ -52,7 +52,7 @@ class TestWriteDiagnosticRequestOnBoardMonitoringTestResultsClass:
         package.createDiagnosticRequestOnBoardMonitoringTestResultsClass("Obd061")
 
         parent = ET.Element("PARENT", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeARPackageElementRest(parent, package.getReferrableElement("Obd061", DiagnosticRequestOnBoardMonitoringTestResultsClass))
+        ARXMLWriterR4_0_3().writeARPackageElementRest(parent, package.getReferrableElement("Obd061", DiagnosticRequestOnBoardMonitoringTestResultsClass))
         xml_text = ET.tostring(parent, encoding="unicode")
 
         parser = ARXMLParser()

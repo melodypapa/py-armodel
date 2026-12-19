@@ -13,7 +13,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARPackage
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SecureCommunication import CryptoCertificateAlgorithmFamilyEnum, CryptoCertificateFormatEnum, CryptoServiceCertificate
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -63,7 +63,7 @@ class TestCryptoServiceCertificateWriter:
     def test_write_dispatch_creates_correct_tag(self):
         certificate = _new_certificate()
         parent = ET.Element("ELEMENTS")
-        ARXMLWriter().writeARPackageElement(parent, certificate)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, certificate)
 
         assert len(parent) == 1
         child = parent.find("CRYPTO-SERVICE-CERTIFICATE")
@@ -73,7 +73,7 @@ class TestCryptoServiceCertificateWriter:
     def test_write_field_values_and_xsd_element_order(self):
         certificate = _new_certificate()
         parent = ET.Element("ELEMENTS")
-        ARXMLWriter().writeARPackageElement(parent, certificate)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, certificate)
 
         child = parent.find("CRYPTO-SERVICE-CERTIFICATE")
         assert child.find("ALGORITHM-FAMILY").text == "RSA"
@@ -90,7 +90,7 @@ class TestCryptoServiceCertificateWriter:
         pkg = AUTOSAR.getInstance().createARPackage("CryptoServiceCertificate")
         pkg.createCryptoServiceCertificate("Empty")
         parent = ET.Element("ELEMENTS")
-        ARXMLWriter().writeARPackageElement(parent, pkg.getReferrableElement("Empty", CryptoServiceCertificate))
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, pkg.getReferrableElement("Empty", CryptoServiceCertificate))
 
         child = parent.find("CRYPTO-SERVICE-CERTIFICATE")
         assert child is not None
@@ -119,7 +119,7 @@ class TestCryptoServiceCertificateWriter:
         certificate.setServerNameIdentification(_string("example.com"))
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, pkg)
 
         reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<AR-PACKAGE>", "<AR-PACKAGE xmlns='%s'>" % NS, 1))
         reloaded = ARPackage(parent=AUTOSAR.getInstance(), short_name="CryptoServiceCertificate")

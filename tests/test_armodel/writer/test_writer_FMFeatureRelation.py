@@ -7,7 +7,7 @@ from armodel.models.M2.AUTOSARTemplates.FeatureModelTemplate import FMConditionB
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import FMFeatureRelation
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriteFMFeatureRelation:
@@ -29,7 +29,7 @@ class TestWriteFMFeatureRelation:
         relation = self._build_full()
 
         container = ET.Element("RELATIONS")
-        ARXMLWriter().writeFMFeatureRelation(container, relation)
+        ARXMLWriterR4_0_3().writeFMFeatureRelation(container, relation)
         element = container.find("FM-FEATURE-RELATION")
 
         assert element.find("SHORT-NAME").text == "Relation"
@@ -43,7 +43,7 @@ class TestWriteFMFeatureRelation:
         relation = FMFeatureRelation(self._parent(), "Relation")
 
         container = ET.Element("RELATIONS")
-        ARXMLWriter().writeFMFeatureRelation(container, relation)
+        ARXMLWriterR4_0_3().writeFMFeatureRelation(container, relation)
         element = container.find("FM-FEATURE-RELATION")
 
         assert element.find("FEATURE-REFS") is None
@@ -53,7 +53,7 @@ class TestWriteFMFeatureRelation:
         relation = self._build_full()
 
         container = ET.Element("RELATIONS")
-        ARXMLWriter().writeFMFeatureRelation(container, relation)
+        ARXMLWriterR4_0_3().writeFMFeatureRelation(container, relation)
         element = container.find("FM-FEATURE-RELATION")
 
         xml_str = ET.tostring(element).decode()

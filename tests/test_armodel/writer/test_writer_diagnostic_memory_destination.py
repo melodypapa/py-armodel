@@ -37,7 +37,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     PositiveInteger,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -78,7 +78,7 @@ class TestWriteDiagnosticMemoryDestination:
         parent = ET.Element("DIAGNOSTIC-MEMORY-DESTINATION-PRIMARY")
         destination = _make_destination()
 
-        ARXMLWriter().writeDiagnosticMemoryDestination(parent, destination)
+        ARXMLWriterR4_0_3().writeDiagnosticMemoryDestination(parent, destination)
 
         assert [c.tag for c in parent] == [
             "AGING-REQUIRES-TESTED-CYCLE",
@@ -106,14 +106,14 @@ class TestWriteDiagnosticMemoryDestination:
         parent = ET.Element("DIAGNOSTIC-MEMORY-DESTINATION-USER-DEFINED")
         destination = _ConcreteDiagnosticMemoryDestination()
 
-        ARXMLWriter().writeDiagnosticMemoryDestination(parent, destination)
+        ARXMLWriterR4_0_3().writeDiagnosticMemoryDestination(parent, destination)
 
         assert [c.tag for c in parent] == []
 
     def test_round_trip_preserves_field_values(self):
         """Test the write → serialize → re-parse → read-back cycle preserving all nine field values."""
         parent = ET.Element("DIAGNOSTIC-MEMORY-DESTINATION-PRIMARY", {"xmlns": NS})
-        ARXMLWriter().writeDiagnosticMemoryDestination(parent, _make_destination())
+        ARXMLWriterR4_0_3().writeDiagnosticMemoryDestination(parent, _make_destination())
         xml_text = ET.tostring(parent, encoding="unicode")
 
         reloaded = _ConcreteDiagnosticMemoryDestination()

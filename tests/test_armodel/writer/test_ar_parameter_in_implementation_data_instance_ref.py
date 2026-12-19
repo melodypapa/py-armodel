@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements import ArParameterInImplementationDataInstanceRef
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -36,7 +36,7 @@ class TestArParameterInImplementationDataInstanceRefWriter:
         iref.setTargetDataPrototypeRef(_make_ref("/DataTypes/TargetElement", "IMPLEMENTATION-DATA-TYPE-ELEMENT"))
 
         parent = ET.Element("PARAMETER-IMPLEMENTATION-DATA-TYPE-ELEMENT")
-        ARXMLWriter().writeArParameterInImplementationDataInstanceRef(parent, iref)
+        ARXMLWriterR4_0_3().writeArParameterInImplementationDataInstanceRef(parent, iref)
 
         wrapper = parent.find("CONTEXT-DATA-PROTOTYPE-REFS")
         assert wrapper is not None
@@ -66,7 +66,7 @@ class TestArParameterInImplementationDataInstanceRefWriter:
         iref.setTargetDataPrototypeRef(_make_ref("/DataTypes/TargetElement", "IMPLEMENTATION-DATA-TYPE-ELEMENT"))
 
         parent = ET.Element("PARAMETER-IMPLEMENTATION-DATA-TYPE-ELEMENT")
-        ARXMLWriter().writeArParameterInImplementationDataInstanceRef(parent, iref)
+        ARXMLWriterR4_0_3().writeArParameterInImplementationDataInstanceRef(parent, iref)
 
         assert parent.find("CONTEXT-DATA-PROTOTYPE-REFS") is None
         assert parent.find("PORT-PROTOTYPE-REF") is None
@@ -77,7 +77,7 @@ class TestArParameterInImplementationDataInstanceRefWriter:
         iref = ArParameterInImplementationDataInstanceRef()
 
         parent = ET.Element("PARAMETER-IMPLEMENTATION-DATA-TYPE-ELEMENT")
-        ARXMLWriter().writeArParameterInImplementationDataInstanceRef(parent, iref)
+        ARXMLWriterR4_0_3().writeArParameterInImplementationDataInstanceRef(parent, iref)
 
         assert len(list(parent)) == 0
 
@@ -90,7 +90,7 @@ class TestArParameterInImplementationDataInstanceRefWriter:
         iref.setTargetDataPrototypeRef(_make_ref("/DataTypes/TargetElement", "IMPLEMENTATION-DATA-TYPE-ELEMENT"))
 
         parent = ET.Element("PARAMETER-IMPLEMENTATION-DATA-TYPE-ELEMENT")
-        ARXMLWriter().writeArParameterInImplementationDataInstanceRef(parent, iref)
+        ARXMLWriterR4_0_3().writeArParameterInImplementationDataInstanceRef(parent, iref)
         xml = f"""<AUTOSAR xmlns='{NS}'>{ET.tostring(parent, encoding="unicode")}</AUTOSAR>"""  # xsd-skip: runtime writer output, static scan cannot resolve
 
         element = ET.fromstring(xml)[0]

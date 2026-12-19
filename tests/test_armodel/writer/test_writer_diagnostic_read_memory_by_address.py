@@ -18,7 +18,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticReadMemoryByAddress
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -50,7 +50,7 @@ class TestWriteDiagnosticReadMemoryByAddress:
         package.createDiagnosticReadMemoryByAddress("ReadMem1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticReadMemoryByAddress(parent, package.getReferrableElement("ReadMem1", DiagnosticReadMemoryByAddress))
+        ARXMLWriterR4_0_3().writeDiagnosticReadMemoryByAddress(parent, package.getReferrableElement("ReadMem1", DiagnosticReadMemoryByAddress))
 
         child = parent.find("DIAGNOSTIC-READ-MEMORY-BY-ADDRESS")
         assert child is not None
@@ -62,7 +62,7 @@ class TestWriteDiagnosticReadMemoryByAddress:
         read_memory = _make_full_read_memory()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticReadMemoryByAddress(parent, read_memory)
+        ARXMLWriterR4_0_3().writeDiagnosticReadMemoryByAddress(parent, read_memory)
 
         child = parent.find("DIAGNOSTIC-READ-MEMORY-BY-ADDRESS")
         assert [c.tag for c in child] == ["SHORT-NAME", "MEMORY-RANGE-REFS", "READ-CLASS-REF"]
@@ -81,7 +81,7 @@ class TestWriteDiagnosticReadMemoryByAddress:
         read_memory.setReadClassRef(RefType().setDest("DIAGNOSTIC-READ-MEMORY-BY-ADDRESS-CLASS").setValue("/AUTOSAR/DiagnosticReadMemoryByAddressClasses/Class1"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticReadMemoryByAddress(parent, read_memory)
+        ARXMLWriterR4_0_3().writeDiagnosticReadMemoryByAddress(parent, read_memory)
 
         child = parent.find("DIAGNOSTIC-READ-MEMORY-BY-ADDRESS")
         assert child.find("MEMORY-RANGE-REFS") is None
@@ -92,7 +92,7 @@ class TestWriteDiagnosticReadMemoryByAddress:
         read_memory = _make_full_read_memory()
 
         parent = ET.Element("PARENT", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeDiagnosticReadMemoryByAddress(parent, read_memory)
+        ARXMLWriterR4_0_3().writeDiagnosticReadMemoryByAddress(parent, read_memory)
         xml_text = ET.tostring(parent, encoding="unicode")
 
         reloaded = DiagnosticReadMemoryByAddress(AUTOSAR.getInstance(), "ReadMem1")

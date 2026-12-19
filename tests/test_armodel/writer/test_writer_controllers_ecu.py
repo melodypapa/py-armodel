@@ -26,7 +26,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Ethe
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreTopology import EcuInstance
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SWmapping import EcuPartition
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -41,7 +41,7 @@ def writer():
     AUTOSAR.getInstance().new()
     document = AUTOSAR.getInstance()
     document.setARRelease("R23-11")
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 @pytest.fixture
@@ -1019,7 +1019,7 @@ class TestWriterEcuInstance:
             assert ecu.find(tag) is None
 
     def test_ecu_instance_full_round_trip(self, tmp_path):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parser = ARXMLParser()
         _fill_ecu_instance(_make_ecu_instance())
 

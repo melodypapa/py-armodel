@@ -8,7 +8,7 @@ from armodel.models.M2.MSR.Documentation.Chapters import ChapterContent, Chapter
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _full_predefined_chapter() -> PredefinedChapter:
@@ -29,27 +29,27 @@ class TestPredefinedChapterWriter:
         """PredefinedChapter owns no wrapper element: writePredefinedChapter emits the ARObject attributes and the
         CHAPTER-MODEL payload straight into the caller's element (XSD group PREDEFINED-CHAPTER, 00052 L8739)."""
         element = ET.Element("DOCUMENTATION-CONTENT")
-        ARXMLWriter().writePredefinedChapter(element, _full_predefined_chapter())
+        ARXMLWriterR4_0_3().writePredefinedChapter(element, _full_predefined_chapter())
 
         assert [child.tag for child in element] == ["P"]
 
     def test_write_empty_predefined_chapter(self):
         """An empty PredefinedChapter writes nothing — no CHAPTER-MODEL wrapper for an unset attribute."""
         element = ET.Element("DOCUMENTATION-CONTENT")
-        ARXMLWriter().writePredefinedChapter(element, PredefinedChapter())
+        ARXMLWriterR4_0_3().writePredefinedChapter(element, PredefinedChapter())
 
         assert list(element) == []
 
     def test_write_none_is_a_no_op(self):
         """writePredefinedChapter returns early on None (the 0..1 aggregator slot is unset)."""
         element = ET.Element("DOCUMENTATION-CONTENT")
-        ARXMLWriter().writePredefinedChapter(element, None)
+        ARXMLWriterR4_0_3().writePredefinedChapter(element, None)
 
         assert list(element) == []
 
     def test_predefined_chapter_write_read_roundtrip(self):
         element = ET.Element("DOCUMENTATION-CONTENT")
-        ARXMLWriter().writePredefinedChapter(element, _full_predefined_chapter())
+        ARXMLWriterR4_0_3().writePredefinedChapter(element, _full_predefined_chapter())
         element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(element, encoding="unicode"))
 

@@ -13,7 +13,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.MSR.Documentation.Chapters import ChapterModel, ChapterOrMsrQuery, TopicOrMsrQuery
 from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryChapter, MsrQueryProps
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _parent():
@@ -40,7 +40,7 @@ class TestChapterOrMsrQueryWriter:
         """ChapterOrMsrQuery owns no wrapper element: XSD complexType CHAPTER-OR-MSR-QUERY is an inline
         choice, so writeChapterModel splices CHAPTER / MSR-QUERY-CHAPTER into the owning element."""
         element = ET.Element("CHAPTER")
-        ARXMLWriter().writeChapterModel(element, ChapterModel().setChapter(_full_query()))
+        ARXMLWriterR4_0_3().writeChapterModel(element, ChapterModel().setChapter(_full_query()))
 
         assert [child.tag for child in element] == ["CHAPTER", "CHAPTER", "MSR-QUERY-CHAPTER"]
         assert [c.find("SHORT-NAME").text for c in element.findall("CHAPTER")] == ["NestedA", "NestedB"]
@@ -48,7 +48,7 @@ class TestChapterOrMsrQueryWriter:
     def test_write_empty_chapter_or_msr_query(self):
         """An empty ChapterOrMsrQuery contributes no payload children."""
         element = ET.Element("CHAPTER")
-        ARXMLWriter().writeChapterModel(element, ChapterModel().setChapter(ChapterOrMsrQuery()))
+        ARXMLWriterR4_0_3().writeChapterModel(element, ChapterModel().setChapter(ChapterOrMsrQuery()))
 
         assert list(element) == []
 
@@ -56,7 +56,7 @@ class TestChapterOrMsrQueryWriter:
         """ChapterOrMsrQuery's inherited ARObject level is deliberately NOT written: the owning
         CHAPTER element already carries its own AR-OBJECT attributes."""
         element = ET.Element("CHAPTER")
-        ARXMLWriter().writeChapterModel(element, ChapterModel().setChapter(_full_query()))
+        ARXMLWriterR4_0_3().writeChapterModel(element, ChapterModel().setChapter(_full_query()))
 
         assert element.get("T") is None
         assert element.get("S") is None
@@ -72,13 +72,13 @@ class TestChapterOrMsrQueryWriter:
         topic_query.createTopic1("TopicA")
 
         element = ET.Element("CHAPTER")
-        ARXMLWriter().writeChapterModel(element, ChapterModel().setChapter(query).setTopic1(topic_query))
+        ARXMLWriterR4_0_3().writeChapterModel(element, ChapterModel().setChapter(query).setTopic1(topic_query))
 
         assert element.get("T") is None
 
     def test_chapter_or_msr_query_write_read_roundtrip(self):
         element = ET.Element("CHAPTER")
-        ARXMLWriter().writeChapterModel(element, ChapterModel().setChapter(_full_query()))
+        ARXMLWriterR4_0_3().writeChapterModel(element, ChapterModel().setChapter(_full_query()))
 
         result = _reparse(element)
 

@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import FMFeatureMap
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriteFMFeatureMap:
@@ -20,7 +20,7 @@ class TestWriteFMFeatureMap:
         feature_map.createMapping("Mapping")
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeFMFeatureMap(container, feature_map)
+        ARXMLWriterR4_0_3().writeFMFeatureMap(container, feature_map)
         element = container.find("FM-FEATURE-MAP")
 
         assert element.find("SHORT-NAME").text == "FeatureMap"
@@ -30,7 +30,7 @@ class TestWriteFMFeatureMap:
         feature_map = FMFeatureMap(self._parent(), "FeatureMap")
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeFMFeatureMap(container, feature_map)
+        ARXMLWriterR4_0_3().writeFMFeatureMap(container, feature_map)
         element = container.find("FM-FEATURE-MAP")
 
         assert element.find("MAPPINGS") is None
@@ -40,7 +40,7 @@ class TestWriteFMFeatureMap:
         feature_map.createMapping("Mapping")
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeFMFeatureMap(container, feature_map)
+        ARXMLWriterR4_0_3().writeFMFeatureMap(container, feature_map)
         element = container.find("FM-FEATURE-MAP")
 
         xml_str = ET.tostring(element).decode()

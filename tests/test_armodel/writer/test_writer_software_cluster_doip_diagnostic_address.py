@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SoftwareDistribution import SoftwareClusterDoipDiagnosticAddress
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _positive(value):
@@ -18,14 +18,14 @@ def _positive(value):
 
 class TestWriteSoftwareClusterDoipDiagnosticAddress:
     def test_validation_is_on(self):
-        assert ARXMLWriter().options["validate"] is not False
+        assert ARXMLWriterR4_0_3().options["validate"] is not False
         assert ARXMLParser().options["validate"] is not False
 
     def test_write_field_value(self):
         address = SoftwareClusterDoipDiagnosticAddress()
         address.setDiagnosticAddress(_positive("1234"))
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSoftwareClusterDoipDiagnosticAddress(parent, address)
+        ARXMLWriterR4_0_3().writeSoftwareClusterDoipDiagnosticAddress(parent, address)
         element = parent.find("SOFTWARE-CLUSTER-DOIP-DIAGNOSTIC-ADDRESS")
         assert element is not None
         assert element.find("DIAGNOSTIC-ADDRESS").text == "1234"
@@ -33,7 +33,7 @@ class TestWriteSoftwareClusterDoipDiagnosticAddress:
     def test_unset_field_omits_element(self):
         address = SoftwareClusterDoipDiagnosticAddress()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSoftwareClusterDoipDiagnosticAddress(parent, address)
+        ARXMLWriterR4_0_3().writeSoftwareClusterDoipDiagnosticAddress(parent, address)
         element = parent.find("SOFTWARE-CLUSTER-DOIP-DIAGNOSTIC-ADDRESS")
         assert element is not None
         assert element.find("DIAGNOSTIC-ADDRESS") is None

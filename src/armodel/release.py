@@ -5,8 +5,9 @@ from typing import Dict, Optional, Tuple
 R4_NAMESPACE = "http://autosar.org/schema/r4.0"
 LEGACY_NAMESPACE = "http://autosar.org"
 
-#: Release whose behaviour the base ARXMLParser/ARXMLWriter implement; documents
-#: without an explicit release fall back to it.
+#: Release whose behaviour the base ARXMLParser implements; the base
+#: ARXMLWriter is abstract and documents without a release fall back to
+#: ARXMLWriterR4_0_3 instead.
 DEFAULT_RELEASE = "R23-11"
 
 RELEASE_XSD_MAPPINGS: Dict[str, str] = {

@@ -21,7 +21,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopolo
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import CommunicationDirectionType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreTopology import EcuInstance, PncGatewayTypeEnum
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -78,7 +78,7 @@ def _new_instance_with_connector(full):
 
 def _write_instance(instance):
     parent = ET.Element("ECU-INSTANCE")
-    ARXMLWriter().writeEcuInstanceConnectors(parent, instance)
+    ARXMLWriterR4_0_3().writeEcuInstanceConnectors(parent, instance)
     return parent
 
 
@@ -96,7 +96,7 @@ class TestWriteTtcanCommunicationConnector:
 
         parent = ET.Element("PARENT")
         child_element = ET.SubElement(parent, "TTCAN-COMMUNICATION-CONNECTOR")
-        ARXMLWriter().writeTtcanCommunicationConnector(child_element, connector)
+        ARXMLWriterR4_0_3().writeTtcanCommunicationConnector(child_element, connector)
         connector_tag = parent.find("TTCAN-COMMUNICATION-CONNECTOR")
 
         assert connector_tag is not None
@@ -107,7 +107,7 @@ class TestWriteTtcanCommunicationConnector:
 
         parent = ET.Element("PARENT")
         child_element = ET.SubElement(parent, "TTCAN-COMMUNICATION-CONNECTOR")
-        ARXMLWriter().writeTtcanCommunicationConnector(child_element, connector)
+        ARXMLWriterR4_0_3().writeTtcanCommunicationConnector(child_element, connector)
         connector_tag = parent.find("TTCAN-COMMUNICATION-CONNECTOR")
 
         ref = connector_tag.find("COMM-CONTROLLER-REF")
@@ -125,7 +125,7 @@ class TestWriteTtcanCommunicationConnector:
 
         parent = ET.Element("PARENT")
         child_element = ET.SubElement(parent, "TTCAN-COMMUNICATION-CONNECTOR")
-        ARXMLWriter().writeTtcanCommunicationConnector(child_element, connector)
+        ARXMLWriterR4_0_3().writeTtcanCommunicationConnector(child_element, connector)
         connector_tag = parent.find("TTCAN-COMMUNICATION-CONNECTOR")
 
         assert connector_tag is not None

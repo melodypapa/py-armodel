@@ -27,7 +27,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
     SignalIPduReplication,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -66,13 +66,13 @@ def _populate(replication: SignalIPduReplication):
 
 def _write(replication: SignalIPduReplication) -> ET.Element:
     parent = ET.Element("AR-PACKAGE")
-    ARXMLWriter().writeSignalIPduReplication(parent, replication)
+    ARXMLWriterR4_0_3().writeSignalIPduReplication(parent, replication)
     return parent.find("SIGNAL-I-PDU-REPLICATION")
 
 
 class TestWriteSignalIPduReplication:
     def test_validation_is_on(self):
-        assert ARXMLWriter().options["validate"] is not False
+        assert ARXMLWriterR4_0_3().options["validate"] is not False
         assert ARXMLParser().options["validate"] is not False
 
     def test_write_empty(self):
@@ -144,7 +144,7 @@ class TestWriteSignalIPduReplication:
         ipdu.setUnusedBitPattern(Integer().setValue("255"))
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeISignalIPdu(parent, ipdu)
+        ARXMLWriterR4_0_3().writeISignalIPdu(parent, ipdu)
 
         node = parent.find("I-SIGNAL-I-PDU")
         wrapper = node.find("PDU-REPLICATIONS")
@@ -171,7 +171,7 @@ class TestSignalIPduReplicationDocumentRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()

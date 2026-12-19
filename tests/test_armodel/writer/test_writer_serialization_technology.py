@@ -22,7 +22,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import SerializationTechnology
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -56,13 +56,13 @@ def _populate(tech: SerializationTechnology):
 
 def _write(tech: SerializationTechnology) -> ET.Element:
     parent = ET.Element("AR-PACKAGE")
-    ARXMLWriter().writeSerializationTechnology(parent, tech)
+    ARXMLWriterR4_0_3().writeSerializationTechnology(parent, tech)
     return parent.find("SERIALIZATION-TECHNOLOGY")
 
 
 class TestWriteSerializationTechnology:
     def test_validation_is_on(self):
-        assert ARXMLWriter().options["validate"] is not False
+        assert ARXMLWriterR4_0_3().options["validate"] is not False
         assert ARXMLParser().options["validate"] is not False
 
     def test_write_empty(self):
@@ -131,7 +131,7 @@ class TestSerializationTechnologyDocumentRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

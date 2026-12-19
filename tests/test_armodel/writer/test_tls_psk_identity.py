@@ -11,7 +11,7 @@ import pytest
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType, String
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SecureCommunication import TlsPskIdentity
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -45,7 +45,7 @@ def test_write_tls_psk_identity_full():
     psk.setPskIdentityHint(_string("hint_1"))
 
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeTlsPskIdentity(parent, psk)
+    ARXMLWriterR4_0_3().writeTlsPskIdentity(parent, psk)
 
     assert parent[0].tag == "PSK-IDENTITY"
     children = list(parent[0])
@@ -59,6 +59,6 @@ def test_write_tls_psk_identity_full():
 def test_write_tls_psk_identity_empty_omits_children():
     psk = TlsPskIdentity()
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeTlsPskIdentity(parent, psk)
+    ARXMLWriterR4_0_3().writeTlsPskIdentity(parent, psk)
 
     assert len(list(parent[0])) == 0

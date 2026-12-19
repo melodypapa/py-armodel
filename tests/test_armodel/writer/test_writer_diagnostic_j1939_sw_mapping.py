@@ -12,7 +12,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticJ1939SwMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -33,7 +33,7 @@ class TestWriteDiagnosticJ1939SwMapping:
         package.createDiagnosticJ1939SwMapping("M1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticJ1939SwMapping(parent, package.getReferrableElement("M1", DiagnosticJ1939SwMapping))
+        ARXMLWriterR4_0_3().writeDiagnosticJ1939SwMapping(parent, package.getReferrableElement("M1", DiagnosticJ1939SwMapping))
 
         child = parent.find("DIAGNOSTIC-J-1939-SW-MAPPING")
         assert child is not None
@@ -48,7 +48,7 @@ class TestWriteDiagnosticJ1939SwMapping:
         mapping.setSwComponentPrototypeRef(RefType().setValue("/AUTOSAR/SwComponentPrototype1"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticJ1939SwMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeDiagnosticJ1939SwMapping(parent, mapping)
 
         child = parent.find("DIAGNOSTIC-J-1939-SW-MAPPING")
         assert [c.tag for c in child] == ["SHORT-NAME", "NODE-REF", "SW-COMPONENT-PROTOTYPE-IREF"]

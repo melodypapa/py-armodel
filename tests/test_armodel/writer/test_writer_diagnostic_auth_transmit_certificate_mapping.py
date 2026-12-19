@@ -12,7 +12,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticAuthTransmitCertificateMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -33,7 +33,7 @@ class TestWriteDiagnosticAuthTransmitCertificateMapping:
         package.createDiagnosticAuthTransmitCertificateMapping("M1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticAuthTransmitCertificateMapping(parent, package.getReferrableElement("M1", DiagnosticAuthTransmitCertificateMapping))
+        ARXMLWriterR4_0_3().writeDiagnosticAuthTransmitCertificateMapping(parent, package.getReferrableElement("M1", DiagnosticAuthTransmitCertificateMapping))
 
         child = parent.find("DIAGNOSTIC-AUTH-TRANSMIT-CERTIFICATE-MAPPING")
         assert child is not None
@@ -48,7 +48,7 @@ class TestWriteDiagnosticAuthTransmitCertificateMapping:
         mapping.setServiceInstanceRef(RefType().setValue("/AUTOSAR/ServiceInstance1"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticAuthTransmitCertificateMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeDiagnosticAuthTransmitCertificateMapping(parent, mapping)
 
         child = parent.find("DIAGNOSTIC-AUTH-TRANSMIT-CERTIFICATE-MAPPING")
         assert [c.tag for c in child] == ["SHORT-NAME", "CRYPTO-SERVICE-CERTIFICATE-REFS", "SERVICE-INSTANCE-REF"]

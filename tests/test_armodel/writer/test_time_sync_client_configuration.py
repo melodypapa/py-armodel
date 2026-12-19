@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Ethe
     TimeSyncTechnologyEnum,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -61,7 +61,7 @@ def _new_sync():
 class TestWriteTimeSyncClientConfiguration:
     def test_write_client_element_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().setTimeSynchronization(parent, "TIME-SYNCHRONIZATION", _new_sync())
+        ARXMLWriterR4_0_3().setTimeSynchronization(parent, "TIME-SYNCHRONIZATION", _new_sync())
         client = parent.find("TIME-SYNCHRONIZATION/TIME-SYNC-CLIENT")
         assert client is not None
         children = [child.tag for child in client]
@@ -80,7 +80,7 @@ class TestWriteTimeSyncClientConfiguration:
         sync = TimeSynchronization()
         sync.setTimeSyncClient(TimeSyncClientConfiguration())
         parent = ET.Element("PARENT")
-        ARXMLWriter().setTimeSynchronization(parent, "TIME-SYNCHRONIZATION", sync)
+        ARXMLWriterR4_0_3().setTimeSynchronization(parent, "TIME-SYNCHRONIZATION", sync)
         client = parent.find("TIME-SYNCHRONIZATION/TIME-SYNC-CLIENT")
         assert client is not None
         assert client.find("ORDERED-MASTER-LIST") is None
@@ -88,7 +88,7 @@ class TestWriteTimeSyncClientConfiguration:
 
     def test_round_trip_preserves_all_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().setTimeSynchronization(parent, "TIME-SYNCHRONIZATION", _new_sync())
+        ARXMLWriterR4_0_3().setTimeSynchronization(parent, "TIME-SYNCHRONIZATION", _new_sync())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 

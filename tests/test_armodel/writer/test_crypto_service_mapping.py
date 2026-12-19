@@ -13,7 +13,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate import SystemMapping
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -49,7 +49,7 @@ def _new_mapping():
 def test_write_crypto_service_mappings_wrapper():
     mapping = _new_mapping()
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeSystemMapping(parent, mapping)
+    ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
     node = parent.find("SYSTEM-MAPPING")
     wrapper = node.find("CRYPTO-SERVICE-MAPPINGS")
@@ -68,7 +68,7 @@ def test_write_wrapper_position_between_com_management_and_data_mappings():
     mapping = _new_mapping()
     mapping.createComManagementMapping("ComMap")
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeSystemMapping(parent, mapping)
+    ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
     node = parent.find("SYSTEM-MAPPING")
     children = [child.tag for child in node]
@@ -78,7 +78,7 @@ def test_write_wrapper_position_between_com_management_and_data_mappings():
 def test_write_empty_crypto_service_mappings_omits_wrapper():
     mapping = SystemMapping(_MockParent(), "Mapping")
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeSystemMapping(parent, mapping)
+    ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
     node = parent.find("SYSTEM-MAPPING")
     assert node.find("CRYPTO-SERVICE-MAPPINGS") is None
@@ -88,7 +88,7 @@ def test_write_sec_oc_mapping_without_refs_omits_ref_elements():
     mapping = SystemMapping(_MockParent(), "Mapping")
     mapping.createSecOcCryptoServiceMapping("SecOcMap")
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeSystemMapping(parent, mapping)
+    ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
     sec_oc_element = parent.find("SYSTEM-MAPPING/CRYPTO-SERVICE-MAPPINGS/SEC-OC-CRYPTO-SERVICE-MAPPING")
     assert sec_oc_element is not None

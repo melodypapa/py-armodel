@@ -25,7 +25,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopolo
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreTopology import EcuInstance
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -71,7 +71,7 @@ def _new_configuration():
 
 def _write_and_reread(instance):
     parent = ET.Element("ECU-INSTANCE")
-    ARXMLWriter().writeEcuInstanceCommControllers(parent, instance)
+    ARXMLWriterR4_0_3().writeEcuInstanceCommControllers(parent, instance)
     root = ET.fromstring("<ROOT xmlns='%s'>%s</ROOT>" % (NS, ET.tostring(parent).decode("utf-8")))
 
     pkg = AUTOSAR.getInstance().createARPackage("Parsed")
@@ -86,7 +86,7 @@ class TestWriteCanCommunicationController:
         controller.setWakeUpByControllerSupported(_boolean(True))
 
         parent = _parent()
-        ARXMLWriter().writeCanCommunicationController(parent, controller)
+        ARXMLWriterR4_0_3().writeCanCommunicationController(parent, controller)
 
         written = parent.find("CAN-COMMUNICATION-CONTROLLER")
         assert written is not None
@@ -103,7 +103,7 @@ class TestWriteCanCommunicationController:
         controller.setCanControllerAttributes(_new_configuration())
 
         parent = _parent()
-        ARXMLWriter().writeCanCommunicationController(parent, controller)
+        ARXMLWriterR4_0_3().writeCanCommunicationController(parent, controller)
 
         conditional = parent.find("CAN-COMMUNICATION-CONTROLLER/CAN-COMMUNICATION-CONTROLLER-VARIANTS/CAN-COMMUNICATION-CONTROLLER-CONDITIONAL")
         assert conditional.find("WAKE-UP-BY-CONTROLLER-SUPPORTED").text == "true"
@@ -125,7 +125,7 @@ class TestWriteCanCommunicationController:
         controller.setCanControllerAttributes(requirements)
 
         parent = _parent()
-        ARXMLWriter().writeCanCommunicationController(parent, controller)
+        ARXMLWriterR4_0_3().writeCanCommunicationController(parent, controller)
 
         conditional = parent.find("CAN-COMMUNICATION-CONTROLLER/CAN-COMMUNICATION-CONTROLLER-VARIANTS/CAN-COMMUNICATION-CONTROLLER-CONDITIONAL")
         written = conditional.find("CAN-CONTROLLER-ATTRIBUTES/CAN-CONTROLLER-CONFIGURATION-REQUIREMENTS")
@@ -137,7 +137,7 @@ class TestWriteCanCommunicationController:
         _, controller = _new_instance_with_controller("empty_ctrl")
 
         parent = _parent()
-        ARXMLWriter().writeCanCommunicationController(parent, controller)
+        ARXMLWriterR4_0_3().writeCanCommunicationController(parent, controller)
 
         written = parent.find("CAN-COMMUNICATION-CONTROLLER")
         assert written.find("SHORT-NAME").text == "empty_ctrl"

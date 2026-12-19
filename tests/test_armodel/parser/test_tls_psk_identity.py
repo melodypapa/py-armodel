@@ -57,14 +57,14 @@ def test_parse_tls_psk_identity_empty_element():
 
 
 def test_parse_tls_psk_identity_round_trip():
-    from armodel.writer.arxml_writer import ARXMLWriter
+    from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
     psk = TlsPskIdentity()
     root = ET.fromstring(_psk_fragment())
     ARXMLParser().readTlsPskIdentity(root, psk)
 
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeTlsPskIdentity(parent, psk)
+    ARXMLWriterR4_0_3().writeTlsPskIdentity(parent, psk)
     reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<ROOT>", "<ROOT xmlns='%s'>" % NS, 1))
     psk2 = TlsPskIdentity()
     ARXMLParser().readTlsPskIdentity(reparsed[0], psk2)

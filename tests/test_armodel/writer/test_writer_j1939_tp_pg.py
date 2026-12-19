@@ -8,7 +8,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, Integer, RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import J1939TpPg
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -64,7 +64,7 @@ class TestWriteJ1939TpPg:
         pg = _fill_pg(J1939TpPg())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeJ1939TpPg(parent, pg)
+        ARXMLWriterR4_0_3().writeJ1939TpPg(parent, pg)
 
         child = parent.find("J-1939-TP-PG")
         assert child is not None
@@ -76,7 +76,7 @@ class TestWriteJ1939TpPg:
         pg = J1939TpPg()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeJ1939TpPg(parent, pg)
+        ARXMLWriterR4_0_3().writeJ1939TpPg(parent, pg)
 
         child = parent.find("J-1939-TP-PG")
         assert child is not None
@@ -86,7 +86,7 @@ class TestWriteJ1939TpPg:
         pg = _fill_pg(J1939TpPg())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeJ1939TpPg(parent, pg)
+        ARXMLWriterR4_0_3().writeJ1939TpPg(parent, pg)
 
         reloaded = J1939TpPg()
         ARXMLParser().readJ1939TpPg(_with_ns(parent)[0], reloaded)
@@ -103,7 +103,7 @@ class TestWriteJ1939TpPg:
         pg = J1939TpPg()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeJ1939TpPg(parent, pg)
+        ARXMLWriterR4_0_3().writeJ1939TpPg(parent, pg)
 
         reloaded = J1939TpPg()
         ARXMLParser().readJ1939TpPg(_with_ns(parent)[0], reloaded)

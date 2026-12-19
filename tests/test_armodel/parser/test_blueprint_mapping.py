@@ -44,12 +44,10 @@ class TestReadBlueprintMapping:
     def test_read_blueprint_mapping_refs(self, parser):
         """Test that BLUEPRINT-REF and DERIVED-OBJECT-REF populate both fields with values and DEST."""
         mapping = BlueprintMapping()
-        element = ET.fromstring(
-            f"""<BLUEPRINT-MAPPING xmlns='{NS}'>
+        element = ET.fromstring(f"""<BLUEPRINT-MAPPING xmlns='{NS}'>
                 <BLUEPRINT-REF DEST="ECUC-MODULE-DEF">/Pkg/Blueprint</BLUEPRINT-REF>
                 <DERIVED-OBJECT-REF DEST="COMPU-METHOD">/Pkg/Derived</DERIVED-OBJECT-REF>
-            </BLUEPRINT-MAPPING>"""
-        )
+            </BLUEPRINT-MAPPING>""")
 
         parser.readBlueprintMapping(element, mapping)
 
@@ -77,8 +75,7 @@ class TestReadBlueprintMapping:
         AUTOSAR.getInstance().new()
         ar_root = AUTOSAR.getInstance().createARPackage("AUTOSAR")
         bms = ar_root.createBlueprintMappingSet("MySet")
-        element = ET.fromstring(
-            f"""<BLUEPRINT-MAPPING-SET xmlns='{NS}'>
+        element = ET.fromstring(f"""<BLUEPRINT-MAPPING-SET xmlns='{NS}'>
                 <SHORT-NAME>MySet</SHORT-NAME>
                 <BLUEPRINT-MAPS>
                     <BLUEPRINT-MAPPING>
@@ -86,8 +83,7 @@ class TestReadBlueprintMapping:
                         <DERIVED-OBJECT-REF DEST="COMPU-METHOD">/Pkg/Derived</DERIVED-OBJECT-REF>
                     </BLUEPRINT-MAPPING>
                 </BLUEPRINT-MAPS>
-            </BLUEPRINT-MAPPING-SET>"""
-        )
+            </BLUEPRINT-MAPPING-SET>""")
 
         parser.readBlueprintMappingSet(element, bms)
 
@@ -100,7 +96,7 @@ class TestReadBlueprintMapping:
     def test_round_trip_with_refs(self):
         """Write a set holding a BlueprintMapping with both refs, reparse, assert the values survive."""
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-        from armodel.writer.arxml_writer import ARXMLWriter
+        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         AUTOSAR.getInstance().setARRelease("R23-11")
         document = AUTOSAR.getInstance()
@@ -121,7 +117,7 @@ class TestReadBlueprintMapping:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()

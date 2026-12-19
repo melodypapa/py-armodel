@@ -21,7 +21,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticClearDiagnosticInformationClass
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -38,7 +38,7 @@ class TestWriteDiagnosticClearDiagnosticInformationClass:
 
     def _write(self, clear_diagnostic_information_class: DiagnosticClearDiagnosticInformationClass) -> ET.Element:
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticClearDiagnosticInformationClass(parent, clear_diagnostic_information_class)
+        ARXMLWriterR4_0_3().writeDiagnosticClearDiagnosticInformationClass(parent, clear_diagnostic_information_class)
         return parent.find("DIAGNOSTIC-CLEAR-DIAGNOSTIC-INFORMATION-CLASS")
 
     def test_write_empty_wrapper(self):
@@ -57,7 +57,7 @@ class TestWriteDiagnosticClearDiagnosticInformationClass:
         package.createDiagnosticClearDiagnosticInformationClass("Cdci1")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, package.getReferrableElement("Cdci1", DiagnosticClearDiagnosticInformationClass))
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, package.getReferrableElement("Cdci1", DiagnosticClearDiagnosticInformationClass))
 
         child = parent.find("DIAGNOSTIC-CLEAR-DIAGNOSTIC-INFORMATION-CLASS")
         assert child is not None
@@ -71,7 +71,7 @@ class TestWriteDiagnosticClearDiagnosticInformationClass:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

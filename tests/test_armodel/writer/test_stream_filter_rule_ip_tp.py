@@ -24,7 +24,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Ethe
     StreamFilterRuleIpTp,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -85,7 +85,7 @@ def _full_rule() -> StreamFilterRuleIpTp:
 
 def _write(rule):
     element = ET.Element("STREAM-FILTER-RULE-IP-TP")
-    ARXMLWriter().writeStreamFilterRuleIpTp(element, rule)
+    ARXMLWriterR4_0_3().writeStreamFilterRuleIpTp(element, rule)
     return element
 
 

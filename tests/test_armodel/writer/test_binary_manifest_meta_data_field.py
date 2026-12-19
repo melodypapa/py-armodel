@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import BinaryManifestMetaDataField
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, VerbatimString
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -41,7 +41,7 @@ class TestWriteBinaryManifestMetaDataField:
     def test_write_emits_element_short_name_and_members(self):
         """Test that the writer emits the element with SHORT-NAME and both members in XSD order."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeBinaryManifestMetaDataField(parent, _new_field())
+        ARXMLWriterR4_0_3().writeBinaryManifestMetaDataField(parent, _new_field())
         node = parent.find("BINARY-MANIFEST-META-DATA-FIELD")
         assert node is not None
         children = [child.tag for child in node]
@@ -56,7 +56,7 @@ class TestWriteBinaryManifestMetaDataField:
         field.setValue(VerbatimString().setValue("CHECKSUM_TABLE_V1"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeBinaryManifestMetaDataField(parent, field)
+        ARXMLWriterR4_0_3().writeBinaryManifestMetaDataField(parent, field)
         node = parent.find("BINARY-MANIFEST-META-DATA-FIELD")
 
         assert node.find("SIZE") is None
@@ -64,7 +64,7 @@ class TestWriteBinaryManifestMetaDataField:
 
     def test_write_empty_emits_identifiable_level_only(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeBinaryManifestMetaDataField(parent, BinaryManifestMetaDataField(AUTOSAR.getInstance(), "Empty"))
+        ARXMLWriterR4_0_3().writeBinaryManifestMetaDataField(parent, BinaryManifestMetaDataField(AUTOSAR.getInstance(), "Empty"))
         node = parent.find("BINARY-MANIFEST-META-DATA-FIELD")
 
         assert node.find("SHORT-NAME").text == "Empty"
@@ -73,7 +73,7 @@ class TestWriteBinaryManifestMetaDataField:
 
     def test_round_trip_preserves_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeBinaryManifestMetaDataField(parent, _new_field())
+        ARXMLWriterR4_0_3().writeBinaryManifestMetaDataField(parent, _new_field())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 

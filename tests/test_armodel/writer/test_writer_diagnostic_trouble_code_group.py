@@ -29,7 +29,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticTroubleCodeGroup
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -64,7 +64,7 @@ class TestWriteDiagnosticTroubleCodeGroup:
         group.setGroupNumber(self._group_number(3))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticTroubleCodeGroup(parent, group)
+        ARXMLWriterR4_0_3().writeDiagnosticTroubleCodeGroup(parent, group)
 
         child = parent.find("DIAGNOSTIC-TROUBLE-CODE-GROUP")
         assert child is not None
@@ -91,7 +91,7 @@ class TestWriteDiagnosticTroubleCodeGroup:
         package.createDiagnosticTroubleCodeGroup("TroubleCodeGroup1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticTroubleCodeGroup(parent, package.getReferrableElement("TroubleCodeGroup1", DiagnosticTroubleCodeGroup))
+        ARXMLWriterR4_0_3().writeDiagnosticTroubleCodeGroup(parent, package.getReferrableElement("TroubleCodeGroup1", DiagnosticTroubleCodeGroup))
 
         child = parent.find("DIAGNOSTIC-TROUBLE-CODE-GROUP")
         assert child is not None
@@ -107,7 +107,7 @@ class TestWriteDiagnosticTroubleCodeGroup:
         group.setGroupNumber(self._group_number(3))
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, group)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, group)
 
         child = parent.find("DIAGNOSTIC-TROUBLE-CODE-GROUP")
         assert child is not None
@@ -126,7 +126,7 @@ class TestWriteDiagnosticTroubleCodeGroup:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)
@@ -154,7 +154,7 @@ class TestWriteDiagnosticTroubleCodeGroup:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

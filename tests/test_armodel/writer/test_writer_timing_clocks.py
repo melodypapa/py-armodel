@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RefType,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class ConcreteTimingConstraint(TimingConstraint):
@@ -47,7 +47,7 @@ class TestWriteTimingConstraint:
         constraint.setTimingConditionRef(RefType().setValue("/AUTOSAR/Condition").setDest("TIMING-CONDITION"))
 
         element = ET.Element("EXECUTION-TIME-CONSTRAINT")
-        ARXMLWriter().writeTimingConstraint(element, constraint)
+        ARXMLWriterR4_0_3().writeTimingConstraint(element, constraint)
         assert element.find("SHORT-NAME").text == "Constraint1"
         condition_ref = element.find("TIMING-CONDITION-REF")
         assert condition_ref is not None
@@ -70,7 +70,7 @@ class TestWriteTimingConstraint:
         constraint = ConcreteTimingConstraint(parent, "Constraint1")
 
         element = ET.Element("EXECUTION-TIME-CONSTRAINT")
-        ARXMLWriter().writeTimingConstraint(element, constraint)
+        ARXMLWriterR4_0_3().writeTimingConstraint(element, constraint)
         assert element.find("SHORT-NAME").text == "Constraint1"
         assert element.find("TIMING-CONDITION-REF") is None
         assert element.find("TRACE-REFS") is None
@@ -104,7 +104,7 @@ class TestWriteTimingClocks:
         clock.setAccuracyInt(self._mdt("0", "50"))
 
         element = ET.Element("TDLET-ZONE-CLOCK")
-        ARXMLWriter().writeTDLETZoneClock(element, clock)
+        ARXMLWriterR4_0_3().writeTDLETZoneClock(element, clock)
         assert element.find("SHORT-NAME").text == "Zone1"
         platform_time_bases = element.find("PLATFORM-TIME-BASES")
         assert platform_time_bases is not None
@@ -133,7 +133,7 @@ class TestWriteTimingClocks:
         clock = TDLETZoneClock(parent, "Zone1")
 
         element = ET.Element("TDLET-ZONE-CLOCK")
-        ARXMLWriter().writeTDLETZoneClock(element, clock)
+        ARXMLWriterR4_0_3().writeTDLETZoneClock(element, clock)
         assert element.find("SHORT-NAME").text == "Zone1"
         assert element.find("PLATFORM-TIME-BASES") is None
         assert element.find("ACCURACY-EXT") is None
@@ -154,7 +154,7 @@ class TestWriteTimingClocks:
         accuracy.setUpperRef(RefType().setValue("/AUTOSAR/SourceClock").setDest("TDLET-ZONE-CLOCK"))
 
         element = ET.Element("TIMING-CLOCK-SYNC-ACCURACY")
-        ARXMLWriter().writeTimingClockSyncAccuracy(element, accuracy)
+        ARXMLWriterR4_0_3().writeTimingClockSyncAccuracy(element, accuracy)
         assert element.find("SHORT-NAME").text == "Sync1"
         accuracy_tag = element.find("ACCURACY")
         assert accuracy_tag is not None
@@ -179,7 +179,7 @@ class TestWriteTimingClocks:
         accuracy = TimingClockSyncAccuracy(parent, "Sync1")
 
         element = ET.Element("TIMING-CLOCK-SYNC-ACCURACY")
-        ARXMLWriter().writeTimingClockSyncAccuracy(element, accuracy)
+        ARXMLWriterR4_0_3().writeTimingClockSyncAccuracy(element, accuracy)
         assert element.find("SHORT-NAME").text == "Sync1"
         assert element.find("ACCURACY") is None
         assert element.find("LOWER-REF") is None
@@ -210,7 +210,7 @@ class TestWriteTimingClockBase:
         clock.setPlatformTimeBaseRef(RefType().setValue("/AUTOSAR/TimeDomain").setDest("GLOBAL-TIME-DOMAIN"))
 
         element = ET.Element("TDLET-ZONE-CLOCK")
-        ARXMLWriter().writeTimingClock(element, clock)
+        ARXMLWriterR4_0_3().writeTimingClock(element, clock)
         assert element.find("SHORT-NAME").text == "Clock1"
         platform_time_bases = element.find("PLATFORM-TIME-BASES")
         assert platform_time_bases is not None
@@ -232,7 +232,7 @@ class TestWriteTimingClockBase:
         clock = TestClock(parent, "Clock1")
 
         element = ET.Element("TDLET-ZONE-CLOCK")
-        ARXMLWriter().writeTimingClock(element, clock)
+        ARXMLWriterR4_0_3().writeTimingClock(element, clock)
         assert element.find("PLATFORM-TIME-BASES") is None
 
         reloaded = TestClock(parent, "Clock1")

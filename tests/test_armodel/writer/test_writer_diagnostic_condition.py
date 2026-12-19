@@ -23,7 +23,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticEnableCondition
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -45,7 +45,7 @@ class TestWriteDiagnosticCondition:
         condition = DiagnosticEnableCondition(AUTOSAR.getInstance(), "Cond1")
         condition.setInitValue(Boolean().setValue("true"))
 
-        ARXMLWriter().writeDiagnosticCondition(parent, condition)
+        ARXMLWriterR4_0_3().writeDiagnosticCondition(parent, condition)
 
         assert [c.tag for c in parent] == ["INIT-VALUE"]
         assert parent.find("INIT-VALUE").text == "true"
@@ -55,7 +55,7 @@ class TestWriteDiagnosticCondition:
         parent = ET.Element("DIAGNOSTIC-ENABLE-CONDITION")
         condition = DiagnosticEnableCondition(AUTOSAR.getInstance(), "Cond1")
 
-        ARXMLWriter().writeDiagnosticCondition(parent, condition)
+        ARXMLWriterR4_0_3().writeDiagnosticCondition(parent, condition)
 
         assert [c.tag for c in parent] == []
 
@@ -65,7 +65,7 @@ class TestWriteDiagnosticCondition:
         condition.setInitValue(Boolean().setValue("false"))
 
         parent = ET.Element("DIAGNOSTIC-ENABLE-CONDITION", {"xmlns": NS})
-        ARXMLWriter().writeDiagnosticCondition(parent, condition)
+        ARXMLWriterR4_0_3().writeDiagnosticCondition(parent, condition)
         xml_text = ET.tostring(parent, encoding="unicode")
 
         reloaded = DiagnosticEnableCondition(AUTOSAR.getInstance(), "Cond1")

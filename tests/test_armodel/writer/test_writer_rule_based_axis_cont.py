@@ -16,7 +16,7 @@ from armodel.models.M2.MSR.DataDictionary.CalibrationParameter import CalprmAxis
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import Numerical, ValueList
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import AxisIndexType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -32,7 +32,7 @@ def reset_autosar():
 
 @pytest.fixture
 def writer():
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 @pytest.fixture
@@ -147,7 +147,7 @@ class TestDocumentRoundTrip:
         import os
         import tempfile
 
-        from armodel.writer.arxml_writer import ARXMLWriter as Writer
+        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3 as Writer
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:

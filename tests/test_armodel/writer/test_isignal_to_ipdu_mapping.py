@@ -21,7 +21,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
     TransferPropertyEnum,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -100,7 +100,7 @@ class TestWriteISignalToIPduMapping:
     def test_write_empty(self):
         mapping = ISignalToIPduMapping(None, "Mapping1")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignalToIPduMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeISignalToIPduMapping(parent, mapping)
 
         node = parent.find("I-SIGNAL-TO-I-PDU-MAPPING")
         for tag in XSD_CHILD_ORDER:
@@ -111,7 +111,7 @@ class TestWriteISignalToIPduMapping:
         _populate(mapping)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignalToIPduMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeISignalToIPduMapping(parent, mapping)
 
         node = parent.find("I-SIGNAL-TO-I-PDU-MAPPING")
         tags = [child.tag for child in node]
@@ -122,7 +122,7 @@ class TestWriteISignalToIPduMapping:
         _populate(mapping)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignalToIPduMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeISignalToIPduMapping(parent, mapping)
 
         node = parent.find("I-SIGNAL-TO-I-PDU-MAPPING")
         group_ref = node.find("I-SIGNAL-GROUP-REF")
@@ -142,7 +142,7 @@ class TestWriteISignalToIPduMapping:
         _populate(mapping)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignalToIPduMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeISignalToIPduMapping(parent, mapping)
 
         reloaded = ISignalToIPduMapping(None, "Mapping1")
         ARXMLParser().readISignalToIPduMapping(_with_ns(parent)[0], reloaded)
@@ -153,7 +153,7 @@ class TestWriteISignalToIPduMapping:
         mapping = ISignalToIPduMapping(None, "Mapping1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignalToIPduMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeISignalToIPduMapping(parent, mapping)
 
         reloaded = ISignalToIPduMapping(None, "Mapping1")
         ARXMLParser().readISignalToIPduMapping(_with_ns(parent)[0], reloaded)

@@ -8,7 +8,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import CanNmNode, NmCoordinatorRoleEnum
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -86,7 +86,7 @@ _XSD_ELEMENT_ORDER = [
 class TestWriteNmNode:
     def test_write_nm_node_element_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmNode(parent, _new_node())
+        ARXMLWriterR4_0_3().writeNmNode(parent, _new_node())
         tags = [child.tag for child in parent if child.tag != "SHORT-NAME"]
         assert tags == _XSD_ELEMENT_ORDER
         rx_element = parent.find("RX-NM-PDU-REFS")
@@ -96,7 +96,7 @@ class TestWriteNmNode:
 
     def test_write_nm_node_empty(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmNode(parent, CanNmNode(MockParent(), "Empty"))
+        ARXMLWriterR4_0_3().writeNmNode(parent, CanNmNode(MockParent(), "Empty"))
         tags = [child.tag for child in parent if child.tag != "SHORT-NAME"]
         assert tags == []
 
@@ -107,14 +107,14 @@ class TestWriteNmNode:
         parent = ET.Element("PARENT")
         node = CanNmNode(MockParent(), "NoRefs")
         node.setNmNodeId(_integer(16))
-        ARXMLWriter().writeNmNode(parent, node)
+        ARXMLWriterR4_0_3().writeNmNode(parent, node)
         assert parent.find("RX-NM-PDU-REFS") is None
         assert parent.find("TX-NM-PDU-REFS") is None
         assert parent.find("NM-NODE-ID").text == "16"
 
     def test_write_nm_node_round_trip_field_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmNode(parent, _new_node())
+        ARXMLWriterR4_0_3().writeNmNode(parent, _new_node())
         parent.set("xmlns", NS)
         root = ET.fromstring(ET.tostring(parent, encoding="unicode"))
         parsed = CanNmNode(MockParent(), "CanNmNode")
@@ -137,7 +137,7 @@ class TestWriteNmNode:
         node = _new_node()
         node.setVariationPoint(_vp("VP1"))
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCanNmNode(parent, node)
+        ARXMLWriterR4_0_3().writeCanNmNode(parent, node)
         node_element = parent.find("CAN-NM-NODE")
         tags = [child.tag for child in node_element if child.tag != "SHORT-NAME"]
         assert tags == _XSD_ELEMENT_ORDER + ["VARIATION-POINT"]
@@ -147,7 +147,7 @@ class TestWriteNmNode:
         node = _new_node()
         node.setVariationPoint(_vp("VP1"))
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCanNmNode(parent, node)
+        ARXMLWriterR4_0_3().writeCanNmNode(parent, node)
         parent.set("xmlns", NS)
         root = ET.fromstring(ET.tostring(parent, encoding="unicode")).find("{%s}CAN-NM-NODE" % NS)
         parsed = CanNmNode(MockParent(), "CanNmNode")

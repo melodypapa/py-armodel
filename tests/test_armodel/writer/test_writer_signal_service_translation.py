@@ -7,7 +7,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ARLiteral, Boolean, RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -66,7 +66,7 @@ def _build_document():
 
 
 def _reload(tmp_path, document):
-    writer = ARXMLWriter()
+    writer = ARXMLWriterR4_0_3()
     out_file = tmp_path / "signal_service_translation_out.arxml"
     writer.save(str(out_file), document)
 
@@ -116,7 +116,7 @@ class TestSignalServiceTranslationElementPropsWriter:
         element_props = self._element_props()
         element_props.setElement(self._port_interface_ref())
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSignalServiceTranslationElementProps(parent, element_props)
+        ARXMLWriterR4_0_3().writeSignalServiceTranslationElementProps(parent, element_props)
         elem = parent.find("SIGNAL-SERVICE-TRANSLATION-ELEMENT-PROPS/ELEMENT")
         assert elem is not None
         assert elem.find("DATA-PROTOTYPE-IN-PORT-INTERFACE-REF") is not None
@@ -146,7 +146,7 @@ class TestSignalServiceTranslationElementPropsWriter:
         element_props = self._element_props()
         element_props.setElement(self._port_interface_ref())
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSignalServiceTranslationElementProps(parent, element_props)
+        ARXMLWriterR4_0_3().writeSignalServiceTranslationElementProps(parent, element_props)
         written = ET.tostring(parent, encoding="unicode")
         source = ET.fromstring(
             written.replace("<PARENT>", '<PARENT xmlns="http://autosar.org/schema/r4.0">'),
@@ -167,7 +167,7 @@ class TestSignalServiceTranslationWriter:
     def test_round_trip_full(self, tmp_path):
         document = _build_document()
         out_file = tmp_path / "signal_service_translation_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -211,7 +211,7 @@ class TestSignalServiceTranslationWriter:
     def test_no_wrapper_when_empty(self, tmp_path):
         document = _build_document()
         out_file = tmp_path / "no_wrapper.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
         content = out_file.read_text(encoding="utf-8")
         assert "CONTROL-CONSUMED-EVENT-GROUP-REFS" in content
         assert "FILTER" in content

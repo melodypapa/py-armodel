@@ -19,7 +19,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics impo
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import DiagnosticParameterSupportInfo
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -40,7 +40,7 @@ class TestWriteDiagnosticParameterSupportInfo:
         support_info.setSupportInfoBit(PositiveInteger().setValue("3"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticParameterSupportInfo(parent, support_info)
+        ARXMLWriterR4_0_3().writeDiagnosticParameterSupportInfo(parent, support_info)
 
         child = parent.find("SUPPORT-INFO")
         assert child is not None
@@ -52,7 +52,7 @@ class TestWriteDiagnosticParameterSupportInfo:
         support_info = DiagnosticParameterSupportInfo()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticParameterSupportInfo(parent, support_info)
+        ARXMLWriterR4_0_3().writeDiagnosticParameterSupportInfo(parent, support_info)
 
         child = parent.find("SUPPORT-INFO")
         assert child is not None
@@ -66,7 +66,7 @@ class TestWriteDiagnosticParameterSupportInfo:
         parameter.setSupportInfo(support_info)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticParameter(parent, parameter)
+        ARXMLWriterR4_0_3().writeDiagnosticParameter(parent, parameter)
 
         child = parent.find("DIAGNOSTIC-PARAMETER")
         assert child.find("SUPPORT-INFO/SUPPORT-INFO-BIT").text == "5"
@@ -79,7 +79,7 @@ class TestWriteDiagnosticParameterSupportInfo:
         parameter.setSupportInfo(support_info)
 
         parent = ET.Element("PARENT", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeDiagnosticParameter(parent, parameter)
+        ARXMLWriterR4_0_3().writeDiagnosticParameter(parent, parameter)
         xml_text = ET.tostring(parent, encoding="unicode")
 
         reloaded = DiagnosticParameter()

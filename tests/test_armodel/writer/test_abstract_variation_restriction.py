@@ -15,7 +15,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DateTime,
     String,
 )
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class _Derived(AbstractVariationRestriction):
@@ -34,7 +34,7 @@ class TestWriteAbstractVariationRestriction:
         restriction.addValidBindingTime(FullBindingTimeEnum().setValue(FullBindingTimeEnum.POST_BUILD))
         restriction.addValidBindingTime(FullBindingTimeEnum().setValue(FullBindingTimeEnum.PRE_COMPILE_TIME))
 
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("RESTRICTION")
         writer.writeAbstractVariationRestriction(element, restriction)
 
@@ -45,7 +45,7 @@ class TestWriteAbstractVariationRestriction:
 
     def test_write_empty(self):
         restriction = _Derived()
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("RESTRICTION")
         writer.writeAbstractVariationRestriction(element, restriction)
 
@@ -58,7 +58,7 @@ class TestWriteAbstractVariationRestriction:
         restriction.setTimestamp(DateTime().setValue("2023-02-02T00:00:00Z"))
 
         element = ET.Element("RESTRICTION")
-        ARXMLWriter().writeAbstractVariationRestriction(element, restriction)
+        ARXMLWriterR4_0_3().writeAbstractVariationRestriction(element, restriction)
 
         assert element.attrib["S"] == "cs-2"
         assert element.attrib["T"] == "2023-02-02T00:00:00Z"

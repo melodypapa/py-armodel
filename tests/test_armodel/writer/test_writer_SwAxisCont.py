@@ -21,7 +21,7 @@ from armodel.models.M2.MSR.DataDictionary.CalibrationParameter import CalprmAxis
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import ValueList
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import AxisIndexType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -66,7 +66,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 class TestWriteSwAxisCont:
     def test_write_element_order_matches_xsd_group(self):
         parent_element = ET.Element("SW-AXIS-CONTS")
-        ARXMLWriter().writeSwAxisCont(parent_element, _build_axis_cont())
+        ARXMLWriterR4_0_3().writeSwAxisCont(parent_element, _build_axis_cont())
 
         child_element = parent_element.find("SW-AXIS-CONT")
         assert child_element is not None
@@ -86,7 +86,7 @@ class TestWriteSwAxisCont:
 
     def test_write_unset_fields_omit_elements(self):
         parent_element = ET.Element("SW-AXIS-CONTS")
-        ARXMLWriter().writeSwAxisCont(parent_element, SwAxisCont())
+        ARXMLWriterR4_0_3().writeSwAxisCont(parent_element, SwAxisCont())
 
         child_element = parent_element.find("SW-AXIS-CONT")
         assert child_element is not None
@@ -106,7 +106,7 @@ class TestSwAxisContRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             reloaded = AUTOSAR.getInstance()
             reloaded.clear()
             ARXMLParser().load(file_path, reloaded)

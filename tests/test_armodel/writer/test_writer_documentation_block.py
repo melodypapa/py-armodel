@@ -19,7 +19,7 @@ from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryArg, MsrQueryP2
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LLongName, LOverviewParagraph, LParagraph, LVerbatim
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName, MultiLanguageOverviewParagraph, MultiLanguageParagraph, MultiLanguageVerbatim
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestDocumentationBlockRoundTrip:
@@ -129,7 +129,7 @@ class TestDocumentationBlockRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
@@ -201,7 +201,7 @@ class TestDocumentationBlockRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
@@ -231,7 +231,7 @@ class TestDocumentationBlockArObjectState:
         block.setTimestamp(DateTime().setValue("2023-04-04T00:00:00Z"))
 
         element = ET.Element("ROOT")
-        ARXMLWriter().writeDocumentationBlock(element, "INTRODUCTION", block)
+        ARXMLWriterR4_0_3().writeDocumentationBlock(element, "INTRODUCTION", block)
 
         written = element.find("INTRODUCTION")
         assert written is not None
@@ -272,7 +272,7 @@ class TestSetNote:
         note.setVariationPoint(variation_point)
 
         parent = ET.Element("ROOT")
-        ARXMLWriter().setNote(parent, note)
+        ARXMLWriterR4_0_3().setNote(parent, note)
 
         written = parent[0]
         assert written.tag == "NOTE"
@@ -288,5 +288,5 @@ class TestSetNote:
 
     def test_none_note_writes_nothing(self):
         parent = ET.Element("ROOT")
-        ARXMLWriter().setNote(parent, None)
+        ARXMLWriterR4_0_3().setNote(parent, None)
         assert len(parent) == 0

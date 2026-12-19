@@ -51,7 +51,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     VerbatimString,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -64,7 +64,7 @@ def reset_autosar():
 @pytest.fixture
 def writer():
     AUTOSAR.getInstance().new()
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 def _parent():
@@ -316,7 +316,7 @@ class TestWriterEcucBooleanParamDef:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, autosar)
+            ARXMLWriterR4_0_3().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
@@ -384,7 +384,7 @@ class TestWriterEcucStringParamDef:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, autosar)
+            ARXMLWriterR4_0_3().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
@@ -434,7 +434,7 @@ class TestWriterEcucIntegerParamDef:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, autosar)
+            ARXMLWriterR4_0_3().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
@@ -485,7 +485,7 @@ class TestWriterEcucFloatParamDef:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, autosar)
+            ARXMLWriterR4_0_3().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
@@ -537,7 +537,7 @@ class TestWriterEcucEnumerationLiteralDef:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, autosar)
+            ARXMLWriterR4_0_3().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
@@ -609,7 +609,7 @@ class TestWriterEcucEnumerationParamDef:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, autosar)
+            ARXMLWriterR4_0_3().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
@@ -658,7 +658,7 @@ class TestWriterEcucFunctionNameDef:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, autosar)
+            ARXMLWriterR4_0_3().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
@@ -710,7 +710,7 @@ class TestWriterEcucMultilineStringParamDef:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, autosar)
+            ARXMLWriterR4_0_3().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
@@ -819,7 +819,7 @@ class TestWriterEcucAbstractReferenceDef:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, autosar)
+            ARXMLWriterR4_0_3().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
@@ -926,7 +926,7 @@ class TestWriterEcucChoiceReferenceDef:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, autosar)
+            ARXMLWriterR4_0_3().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
@@ -981,7 +981,7 @@ class TestWriterEcucInstanceReferenceDef:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, autosar)
+            ARXMLWriterR4_0_3().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
@@ -1027,7 +1027,7 @@ class TestWriterEcucForeignReferenceDef:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, autosar)
+            ARXMLWriterR4_0_3().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
@@ -1239,7 +1239,7 @@ class TestWriterEcucQuery:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, autosar)
+            ARXMLWriterR4_0_3().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
@@ -1302,7 +1302,7 @@ class TestEcucDestinationUriPolicyWriter:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, autosar)
+            ARXMLWriterR4_0_3().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
@@ -1339,7 +1339,7 @@ class TestEcucDestinationUriPolicyWriter:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, autosar)
+            ARXMLWriterR4_0_3().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
@@ -1510,7 +1510,7 @@ class TestWriterEcucDerivationSpecification:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, autosar)
+            ARXMLWriterR4_0_3().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
@@ -1704,7 +1704,7 @@ class TestWriterEcucValidationCondition:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, autosar)
+            ARXMLWriterR4_0_3().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
@@ -1740,7 +1740,7 @@ class TestWriterEcucAddInfoParamDef:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, AUTOSAR.getInstance())
+            ARXMLWriterR4_0_3().save(tmp_path, AUTOSAR.getInstance())
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
@@ -1805,7 +1805,7 @@ class TestWriterEcucLinkerSymbolDef:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, autosar)
+            ARXMLWriterR4_0_3().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())
@@ -1875,7 +1875,7 @@ class TestWriterEcucDestinationUriRefs:
         with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
             tmp_path = tmp.name
         try:
-            ARXMLWriter().save(tmp_path, autosar)
+            ARXMLWriterR4_0_3().save(tmp_path, autosar)
             AUTOSAR.getInstance().new()
             AUTOSAR.getInstance().setARRelease("R23-11")
             ARXMLParser().load(tmp_path, AUTOSAR.getInstance())

@@ -12,7 +12,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticEventToSecurityEventMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -33,7 +33,7 @@ class TestWriteDiagnosticEventToSecurityEventMapping:
         package.createDiagnosticEventToSecurityEventMapping("M1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEventToSecurityEventMapping(parent, package.getReferrableElement("M1", DiagnosticEventToSecurityEventMapping))
+        ARXMLWriterR4_0_3().writeDiagnosticEventToSecurityEventMapping(parent, package.getReferrableElement("M1", DiagnosticEventToSecurityEventMapping))
 
         child = parent.find("DIAGNOSTIC-EVENT-TO-SECURITY-EVENT-MAPPING")
         assert child is not None
@@ -48,7 +48,7 @@ class TestWriteDiagnosticEventToSecurityEventMapping:
         mapping.setSecurityEventPropsRef(RefType().setValue("/AUTOSAR/SecurityEventProps1"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEventToSecurityEventMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeDiagnosticEventToSecurityEventMapping(parent, mapping)
 
         child = parent.find("DIAGNOSTIC-EVENT-TO-SECURITY-EVENT-MAPPING")
         assert [c.tag for c in child] == ["SHORT-NAME", "DIAGNOSTIC-EVENT-REF", "SECURITY-EVENT-PROPS-REF"]

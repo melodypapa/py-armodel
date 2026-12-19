@@ -21,7 +21,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticDataIdentifier, DiagnosticParameter, DiagnosticParameterElement, DiagnosticParameterIdent
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -47,7 +47,7 @@ class TestWriteDiagnosticParameterIdent:
         sub_element.setArraySize(array_size)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticParameterIdent(parent, ident)
+        ARXMLWriterR4_0_3().writeDiagnosticParameterIdent(parent, ident)
 
         child = parent.find("IDENT")
         assert child is not None
@@ -66,7 +66,7 @@ class TestWriteDiagnosticParameterIdent:
         ident = DiagnosticParameterIdent(AUTOSAR.getInstance(), "Pid1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticParameterIdent(parent, ident)
+        ARXMLWriterR4_0_3().writeDiagnosticParameterIdent(parent, ident)
 
         child = parent.find("IDENT")
         assert child is not None
@@ -82,7 +82,7 @@ class TestWriteDiagnosticParameterIdent:
         did.addDataElement(parameter)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticDataIdentifier(parent, did)
+        ARXMLWriterR4_0_3().writeDiagnosticDataIdentifier(parent, did)
 
         child = parent.find("DIAGNOSTIC-DATA-IDENTIFIER")
         ident_element = child.find("DATA-ELEMENTS/DIAGNOSTIC-PARAMETER/IDENT")
@@ -115,7 +115,7 @@ class TestDiagnosticParameterIdentRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

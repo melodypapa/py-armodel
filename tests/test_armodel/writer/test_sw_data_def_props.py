@@ -54,7 +54,7 @@ from armodel.models.M2.MSR.DataDictionary.DatadictionaryProxies import SwCalprmR
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import AxisIndexType
 from armodel.models.M2.MSR.Documentation.Annotation import Annotation
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 XSD_CONDITIONAL_ORDER = [
     "DISPLAY-PRESENTATION",
@@ -177,7 +177,7 @@ def _save_and_reload():
     with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
         tmp_path = tmp.name
     try:
-        ARXMLWriter().save(tmp_path, AUTOSAR.getInstance())
+        ARXMLWriterR4_0_3().save(tmp_path, AUTOSAR.getInstance())
         with open(tmp_path, encoding="utf-8") as f:
             raw = f.read()
         AUTOSAR.getInstance().new()

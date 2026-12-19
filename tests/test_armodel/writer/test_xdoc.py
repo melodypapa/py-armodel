@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, String, UriString
 from armodel.models.M2.MSR.Documentation.BlockElements import Url
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Xdoc
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 XDOC_MEMBERS = ("NUMBER", "STATE", "DATE", "PUBLISHER", "URL", "POSITION")
 
@@ -21,7 +21,7 @@ class TestXdocWriter:
         xdoc.setUrl(Url().setValue(UriString().setValue("https://example.com/doc")))
         parent = ET.Element("PARENT")
 
-        ARXMLWriter().setXdoc(parent, "XDOC", xdoc)
+        ARXMLWriterR4_0_3().setXdoc(parent, "XDOC", xdoc)
 
         written = parent.find("XDOC")
         assert written is not None
@@ -39,7 +39,7 @@ class TestXdocWriter:
         xdoc.setPublisher(String().setValue("Publisher"))
         parent = ET.Element("PARENT")
 
-        ARXMLWriter().setXdoc(parent, "XDOC", xdoc)
+        ARXMLWriterR4_0_3().setXdoc(parent, "XDOC", xdoc)
 
         written = parent.find("XDOC")
         assert [child.tag for child in written if child.tag in XDOC_MEMBERS] == ["PUBLISHER"]
@@ -47,6 +47,6 @@ class TestXdocWriter:
     def test_write_xdoc_omits_none(self):
         parent = ET.Element("PARENT")
 
-        ARXMLWriter().setXdoc(parent, "XDOC", None)
+        ARXMLWriterR4_0_3().setXdoc(parent, "XDOC", None)
 
         assert parent.find("XDOC") is None

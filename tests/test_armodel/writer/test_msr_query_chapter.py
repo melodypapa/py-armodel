@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
 from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryChapter, MsrQueryProps, MsrQueryResultChapter
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_full_msr_query_chapter() -> MsrQueryChapter:
@@ -23,7 +23,7 @@ class TestMsrQueryChapterWriter:
     def test_write_msr_query_chapter_writes_members_in_xsd_order(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().writeMsrQueryChapter(element, _build_full_msr_query_chapter())
+        ARXMLWriterR4_0_3().writeMsrQueryChapter(element, _build_full_msr_query_chapter())
 
         written = element.find("MSR-QUERY-CHAPTER")
         assert written is not None
@@ -37,7 +37,7 @@ class TestMsrQueryChapterWriter:
     def test_write_msr_query_chapter_empty_omits_members(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().writeMsrQueryChapter(element, MsrQueryChapter())
+        ARXMLWriterR4_0_3().writeMsrQueryChapter(element, MsrQueryChapter())
 
         written = element.find("MSR-QUERY-CHAPTER")
         assert written is not None
@@ -45,7 +45,7 @@ class TestMsrQueryChapterWriter:
 
     def test_msr_query_chapter_write_read_roundtrip(self):
         writer_element = ET.Element("PARENT")
-        ARXMLWriter().writeMsrQueryChapter(writer_element, _build_full_msr_query_chapter())
+        ARXMLWriterR4_0_3().writeMsrQueryChapter(writer_element, _build_full_msr_query_chapter())
 
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         xml_bytes = ET.tostring(writer_element, encoding="unicode")

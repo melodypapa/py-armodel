@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import PhysicalDimensionMappingSet
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -55,7 +55,7 @@ def _build_set(document):
 
 
 def _write_set_element(mapping_set):
-    writer = ARXMLWriter()
+    writer = ARXMLWriterR4_0_3()
     writer.nsmap = {"xmlns": "http://autosar.org/schema/r4.0"}
     parent = ET.Element("ELEMENTS")
     writer.writePhysicalDimensionMappingSet(parent, mapping_set)
@@ -65,7 +65,7 @@ def _write_set_element(mapping_set):
 def _save_and_reload(document):
     file_path = tempfile.mktemp(suffix=".arxml")
     try:
-        ARXMLWriter().save(file_path, document)
+        ARXMLWriterR4_0_3().save(file_path, document)
         document_2 = _make_document()
         ARXMLParser().load(file_path, document_2)
         return document_2

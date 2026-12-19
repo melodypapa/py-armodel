@@ -7,7 +7,7 @@ from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Emp
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LLongName
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_l_long_name() -> LLongName:
@@ -47,7 +47,7 @@ class TestLLongNameWriter:
         """blueprintValue must be written as the BLUEPRINT-VALUE XML attribute (XSD 00052 attributeGroup L-LONG-NAME, xml.attribute=true)."""
         element = ET.Element("MULTI-LANGUAGE-LONG-NAME")
 
-        ARXMLWriter().setMultiLongName(element, "MULTI-LANGUAGE-LONG-NAME", MultilanguageLongName().addL4(_build_l_long_name()))
+        ARXMLWriterR4_0_3().setMultiLongName(element, "MULTI-LANGUAGE-LONG-NAME", MultilanguageLongName().addL4(_build_l_long_name()))
 
         written = element.find("MULTI-LANGUAGE-LONG-NAME/L-4")
         assert written is not None
@@ -61,7 +61,7 @@ class TestLLongNameWriter:
         l4.setL("DE")
         l4.setValue("ohne blueprint")
 
-        ARXMLWriter().setMultiLongName(element, "MULTI-LANGUAGE-LONG-NAME", MultilanguageLongName().addL4(l4))
+        ARXMLWriterR4_0_3().setMultiLongName(element, "MULTI-LANGUAGE-LONG-NAME", MultilanguageLongName().addL4(l4))
 
         written = element.find("MULTI-LANGUAGE-LONG-NAME/L-4")
         assert written is not None
@@ -70,7 +70,7 @@ class TestLLongNameWriter:
 
     def test_l_long_name_write_read_roundtrip(self):
         writer_element = ET.Element("ROOT")
-        ARXMLWriter().setMultiLongName(writer_element, "MULTI-LANGUAGE-LONG-NAME", MultilanguageLongName().addL4(_build_l_long_name()))
+        ARXMLWriterR4_0_3().setMultiLongName(writer_element, "MULTI-LANGUAGE-LONG-NAME", MultilanguageLongName().addL4(_build_l_long_name()))
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(writer_element, encoding="unicode"))
 
@@ -90,7 +90,7 @@ class TestMixedContentForLongNameWriter:
 
     def _write(self, l4: LLongName) -> ET.Element:
         element = ET.Element("ROOT")
-        ARXMLWriter().setMultiLongName(element, "MULTI-LANGUAGE-LONG-NAME", MultilanguageLongName().addL4(l4))
+        ARXMLWriterR4_0_3().setMultiLongName(element, "MULTI-LANGUAGE-LONG-NAME", MultilanguageLongName().addL4(l4))
         written = element.find("MULTI-LANGUAGE-LONG-NAME/L-4")
         assert written is not None
         return written
@@ -119,7 +119,7 @@ class TestMixedContentForLongNameWriter:
 
     def test_mixed_content_write_read_roundtrip(self):
         writer_element = ET.Element("ROOT")
-        ARXMLWriter().setMultiLongName(writer_element, "MULTI-LANGUAGE-LONG-NAME", MultilanguageLongName().addL4(_build_mixed_content_l_long_name()))
+        ARXMLWriterR4_0_3().setMultiLongName(writer_element, "MULTI-LANGUAGE-LONG-NAME", MultilanguageLongName().addL4(_build_mixed_content_l_long_name()))
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(writer_element, encoding="unicode"))
 

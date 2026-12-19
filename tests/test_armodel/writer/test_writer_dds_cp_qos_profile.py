@@ -45,7 +45,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     String,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -116,7 +116,7 @@ class TestWriteDdsCpQosProfile:
     def test_write_emits_children_in_xsd_order(self):
         """Test that the writer emits the children in XSD sequenceOffset order."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpQosProfile(parent, _new_profile())
+        ARXMLWriterR4_0_3().writeDdsCpQosProfile(parent, _new_profile())
         node = parent.find("DDS-CP-QOS-PROFILE")
         assert node is not None
         children = [child.tag for child in node if child.tag != "SHORT-NAME"]
@@ -127,7 +127,7 @@ class TestWriteDdsCpQosProfile:
         """Test that the synced DdsResourceLimits child serializes with its values (was identity-only)."""
         profile = _new_profile()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpQosProfile(parent, profile)
+        ARXMLWriterR4_0_3().writeDdsCpQosProfile(parent, profile)
         node = parent.find("DDS-CP-QOS-PROFILE")
         resource_limits_node = node.find("RESOURCE-LIMITS")
         assert resource_limits_node is not None
@@ -138,7 +138,7 @@ class TestWriteDdsCpQosProfile:
     def test_write_emits_history_fully(self):
         """Test that the synced DdsHistory child serializes with its values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpQosProfile(parent, _new_profile())
+        ARXMLWriterR4_0_3().writeDdsCpQosProfile(parent, _new_profile())
         node = parent.find("DDS-CP-QOS-PROFILE")
         history_node = node.find("HISTORY")
         assert history_node is not None
@@ -148,7 +148,7 @@ class TestWriteDdsCpQosProfile:
     def test_write_emits_deadline_fully(self):
         """Test that the synced DdsDeadline child serializes with its values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpQosProfile(parent, _new_profile())
+        ARXMLWriterR4_0_3().writeDdsCpQosProfile(parent, _new_profile())
         node = parent.find("DDS-CP-QOS-PROFILE")
         deadline_node = node.find("DEADLINE")
         assert deadline_node is not None
@@ -157,7 +157,7 @@ class TestWriteDdsCpQosProfile:
     def test_write_emits_liveliness_fully(self):
         """Test that the synced DdsLiveliness child serializes with its values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpQosProfile(parent, _new_profile())
+        ARXMLWriterR4_0_3().writeDdsCpQosProfile(parent, _new_profile())
         node = parent.find("DDS-CP-QOS-PROFILE")
         liveliness_node = node.find("LIVELINESS")
         assert liveliness_node is not None
@@ -167,7 +167,7 @@ class TestWriteDdsCpQosProfile:
     def test_write_emits_reliability_fully(self):
         """Test that the synced DdsReliability child serializes with its values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpQosProfile(parent, _new_profile())
+        ARXMLWriterR4_0_3().writeDdsCpQosProfile(parent, _new_profile())
         node = parent.find("DDS-CP-QOS-PROFILE")
         reliability_node = node.find("RELIABILITY")
         assert reliability_node is not None
@@ -177,7 +177,7 @@ class TestWriteDdsCpQosProfile:
     def test_write_emits_transport_priority_fully(self):
         """Test that the synced DdsTransportPriority child serializes with its values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpQosProfile(parent, _new_profile())
+        ARXMLWriterR4_0_3().writeDdsCpQosProfile(parent, _new_profile())
         node = parent.find("DDS-CP-QOS-PROFILE")
         transport_priority_node = node.find("TRANSPORT-PRIORITY")
         assert transport_priority_node is not None
@@ -186,7 +186,7 @@ class TestWriteDdsCpQosProfile:
     def test_write_emits_lifespan_fully(self):
         """Test that the synced DdsLifespan child serializes with its values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpQosProfile(parent, _new_profile())
+        ARXMLWriterR4_0_3().writeDdsCpQosProfile(parent, _new_profile())
         node = parent.find("DDS-CP-QOS-PROFILE")
         lifespan_node = node.find("LIFESPAN")
         assert lifespan_node is not None
@@ -195,7 +195,7 @@ class TestWriteDdsCpQosProfile:
     def test_write_emits_destination_order_fully(self):
         """Test that the synced DdsDestinationOrder child serializes with its values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpQosProfile(parent, _new_profile())
+        ARXMLWriterR4_0_3().writeDdsCpQosProfile(parent, _new_profile())
         node = parent.find("DDS-CP-QOS-PROFILE")
         destination_order_node = node.find("DESTINATION-ORDER")
         assert destination_order_node is not None
@@ -204,7 +204,7 @@ class TestWriteDdsCpQosProfile:
     def test_write_emits_ownership_strength_fully(self):
         """Test that the synced DdsOwnershipStrength child serializes with its values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpQosProfile(parent, _new_profile())
+        ARXMLWriterR4_0_3().writeDdsCpQosProfile(parent, _new_profile())
         node = parent.find("DDS-CP-QOS-PROFILE")
         ownership_strength_node = node.find("OWNERSHIP-STRENGTH")
         assert ownership_strength_node is not None
@@ -213,7 +213,7 @@ class TestWriteDdsCpQosProfile:
     def test_write_emits_ownership_fully(self):
         """Test that the synced DdsOwnership child serializes with its values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpQosProfile(parent, _new_profile())
+        ARXMLWriterR4_0_3().writeDdsCpQosProfile(parent, _new_profile())
         node = parent.find("DDS-CP-QOS-PROFILE")
         ownership_node = node.find("OWNERSHIP")
         assert ownership_node is not None
@@ -222,7 +222,7 @@ class TestWriteDdsCpQosProfile:
     def test_write_emits_latency_budget_fully(self):
         """Test that the synced DdsLatencyBudget child serializes with its values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpQosProfile(parent, _new_profile())
+        ARXMLWriterR4_0_3().writeDdsCpQosProfile(parent, _new_profile())
         node = parent.find("DDS-CP-QOS-PROFILE")
         latency_budget_node = node.find("LATENCY-BUDGET")
         assert latency_budget_node is not None
@@ -231,7 +231,7 @@ class TestWriteDdsCpQosProfile:
     def test_write_emits_durability_fully(self):
         """Test that the synced DdsDurability child serializes with its values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpQosProfile(parent, _new_profile())
+        ARXMLWriterR4_0_3().writeDdsCpQosProfile(parent, _new_profile())
         node = parent.find("DDS-CP-QOS-PROFILE")
         durability_node = node.find("DURABILITY")
         assert durability_node is not None
@@ -240,7 +240,7 @@ class TestWriteDdsCpQosProfile:
     def test_write_emits_durability_service_fully(self):
         """Test that the synced DdsDurabilityService child serializes with its values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpQosProfile(parent, _new_profile())
+        ARXMLWriterR4_0_3().writeDdsCpQosProfile(parent, _new_profile())
         node = parent.find("DDS-CP-QOS-PROFILE")
         durability_service_node = node.find("DURABILITY-SERVICE")
         assert durability_service_node is not None
@@ -251,7 +251,7 @@ class TestWriteDdsCpQosProfile:
     def test_write_emits_topic_data_fully(self):
         """Test that the synced DdsTopicData child serializes with its values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpQosProfile(parent, _new_profile())
+        ARXMLWriterR4_0_3().writeDdsCpQosProfile(parent, _new_profile())
         node = parent.find("DDS-CP-QOS-PROFILE")
         topic_data_node = node.find("TOPIC-DATA")
         assert topic_data_node is not None
@@ -260,7 +260,7 @@ class TestWriteDdsCpQosProfile:
     def test_write_empty_omits_children(self):
         """Test that an empty profile emits only the SHORT-NAME."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpQosProfile(parent, DdsCpQosProfile(AUTOSAR.getInstance(), "Empty"))
+        ARXMLWriterR4_0_3().writeDdsCpQosProfile(parent, DdsCpQosProfile(AUTOSAR.getInstance(), "Empty"))
         node = parent.find("DDS-CP-QOS-PROFILE")
         assert node is not None
         assert node.find("SHORT-NAME").text == "Empty"
@@ -270,7 +270,7 @@ class TestWriteDdsCpQosProfile:
     def test_round_trip_preserves_values(self):
         """Test the full write → parse round-trip preserves field values (DdsTopicData child one level down)."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpQosProfile(parent, _new_profile())
+        ARXMLWriterR4_0_3().writeDdsCpQosProfile(parent, _new_profile())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 

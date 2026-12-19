@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate import System
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.RteEventToOsTaskMapping import AppOsTaskProxyToEcuTaskProxyMapping
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -49,7 +49,7 @@ class TestWriteAppOsTaskProxyToEcuTaskProxyMapping:
     def test_empty(self):
         mapping = AppOsTaskProxyToEcuTaskProxyMapping(MockParent(), "Map")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeAppOsTaskProxyToEcuTaskProxyMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeAppOsTaskProxyToEcuTaskProxyMapping(parent, mapping)
 
         node = parent.find("APP-OS-TASK-PROXY-TO-ECU-TASK-PROXY-MAPPING")
         assert node is not None
@@ -68,7 +68,7 @@ class TestWriteAppOsTaskProxyToEcuTaskProxyMapping:
         mapping.setOffset(offset)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeAppOsTaskProxyToEcuTaskProxyMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeAppOsTaskProxyToEcuTaskProxyMapping(parent, mapping)
 
         node = parent.find("APP-OS-TASK-PROXY-TO-ECU-TASK-PROXY-MAPPING")
         tags = [child.tag for child in node]
@@ -91,7 +91,7 @@ class TestWriteAppOsTaskProxyToEcuTaskProxyMapping:
         mapping.setOffset(offset)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeAppOsTaskProxyToEcuTaskProxyMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeAppOsTaskProxyToEcuTaskProxyMapping(parent, mapping)
 
         reloaded = AppOsTaskProxyToEcuTaskProxyMapping(MockParent(), "Map")
         ARXMLParser().readAppOsTaskProxyToEcuTaskProxyMapping(_with_ns(parent)[0], reloaded)
@@ -110,7 +110,7 @@ class TestWriteAppOsTaskProxyToEcuTaskProxyMapping:
         mapping.setAppTaskProxyRef(_ref("/SwProxies/AppTaskProxy", "OS-TASK-PROXY"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMappingAppOsTaskProxyToEcuTaskProxyMappings(parent, system_mapping)
+        ARXMLWriterR4_0_3().writeSystemMappingAppOsTaskProxyToEcuTaskProxyMappings(parent, system_mapping)
 
         wrapper = parent.find("APP-OS-TASK-PROXY-TO-ECU-TASK-PROXY-MAPPINGS")
         assert wrapper is not None
@@ -129,6 +129,6 @@ class TestWriteAppOsTaskProxyToEcuTaskProxyMapping:
         system_mapping = system.createSystemMapping("sm")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMappingAppOsTaskProxyToEcuTaskProxyMappings(parent, system_mapping)
+        ARXMLWriterR4_0_3().writeSystemMappingAppOsTaskProxyToEcuTaskProxyMappings(parent, system_mapping)
 
         assert parent.find("APP-OS-TASK-PROXY-TO-ECU-TASK-PROXY-MAPPINGS") is None

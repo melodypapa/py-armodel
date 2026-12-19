@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import NameToken, String
 from armodel.models.M2.MSR.Documentation.BlockElements.Figure import Area, AreaEnumShape, Map
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_full_map() -> Map:
@@ -40,7 +40,7 @@ class TestMapWriter:
     def test_set_map_writes_attributes_and_area_children(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setMap(element, "MAP", _build_full_map())
+        ARXMLWriterR4_0_3().setMap(element, "MAP", _build_full_map())
 
         written = element.find("MAP")
         assert written is not None
@@ -68,7 +68,7 @@ class TestMapWriter:
     def test_set_map_omits_unset_members(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setMap(element, "MAP", Map())
+        ARXMLWriterR4_0_3().setMap(element, "MAP", Map())
 
         written = element.find("MAP")
         assert written is not None
@@ -78,13 +78,13 @@ class TestMapWriter:
     def test_set_map_none_is_noop(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setMap(element, "MAP", None)
+        ARXMLWriterR4_0_3().setMap(element, "MAP", None)
 
         assert element.find("MAP") is None
 
     def test_map_write_read_roundtrip(self):
         writer_element = ET.Element("PARENT")
-        ARXMLWriter().setMap(writer_element, "MAP", _build_full_map())
+        ARXMLWriterR4_0_3().setMap(writer_element, "MAP", _build_full_map())
 
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         xml_bytes = ET.tostring(writer_element, encoding="unicode")

@@ -19,7 +19,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import ComponentInSystemInstanceRef
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SWmapping import J1939ControllerApplication
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -52,7 +52,7 @@ def _full_application() -> J1939ControllerApplication:
 
 def _write_application(controller_application):
     parent = ET.Element("PARENT")
-    ARXMLWriter().writeJ1939ControllerApplication(parent, controller_application)
+    ARXMLWriterR4_0_3().writeJ1939ControllerApplication(parent, controller_application)
     return parent
 
 
@@ -90,7 +90,7 @@ class TestJ1939ControllerApplicationRoundTrip:
         source = _full_application()
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, AUTOSAR.getInstance())
+            ARXMLWriterR4_0_3().save(file_path, AUTOSAR.getInstance())
 
             document = AUTOSAR.getInstance()
             document.clear()
@@ -116,7 +116,7 @@ class TestJ1939ControllerApplicationRoundTrip:
         AUTOSAR.getInstance().createARPackage("EmptyPkg")
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, AUTOSAR.getInstance())
+            ARXMLWriterR4_0_3().save(file_path, AUTOSAR.getInstance())
 
             tree = ET.parse(file_path)
             assert tree.getroot().find(".//J-1939-CONTROLLER-APPLICATION") is None

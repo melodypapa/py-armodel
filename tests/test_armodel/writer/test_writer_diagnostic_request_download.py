@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticRequestDownload
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -45,7 +45,7 @@ class TestWriteDiagnosticRequestDownload:
         package.createDiagnosticRequestDownload("RequestDownload1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticRequestDownload(parent, package.getReferrableElement("RequestDownload1", DiagnosticRequestDownload))
+        ARXMLWriterR4_0_3().writeDiagnosticRequestDownload(parent, package.getReferrableElement("RequestDownload1", DiagnosticRequestDownload))
 
         child = parent.find("DIAGNOSTIC-REQUEST-DOWNLOAD")
         assert child is not None
@@ -57,7 +57,7 @@ class TestWriteDiagnosticRequestDownload:
         request_download = _make_full_request_download()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticRequestDownload(parent, request_download)
+        ARXMLWriterR4_0_3().writeDiagnosticRequestDownload(parent, request_download)
 
         child = parent.find("DIAGNOSTIC-REQUEST-DOWNLOAD")
         assert [c.tag for c in child] == ["SHORT-NAME", "REQUEST-DOWNLOAD-CLASS-REF"]
@@ -69,7 +69,7 @@ class TestWriteDiagnosticRequestDownload:
         request_download = _make_full_request_download()
 
         parent = ET.Element("PARENT", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeDiagnosticRequestDownload(parent, request_download)
+        ARXMLWriterR4_0_3().writeDiagnosticRequestDownload(parent, request_download)
         xml_text = ET.tostring(parent, encoding="unicode")
 
         reloaded = DiagnosticRequestDownload(AUTOSAR.getInstance(), "RequestDownload1")

@@ -12,7 +12,7 @@ from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswImplementation import BswImplementation
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -38,12 +38,12 @@ class TestWriteBswDebugInfo:
     """Field-value tests for writeBswDebugInfo via the BswImplementation DEBUG-INFOS wrapper."""
 
     def test_validation_is_on(self):
-        assert ARXMLWriter().options["validate"] is not False
+        assert ARXMLWriterR4_0_3().options["validate"] is not False
         assert ARXMLParser().options["validate"] is not False
 
     def test_write_field_values_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeBswImplementation(parent, _impl_with_debug_info())
+        ARXMLWriterR4_0_3().writeBswImplementation(parent, _impl_with_debug_info())
         debug_info_element = parent.find("BSW-IMPLEMENTATION/DEBUG-INFOS/BSW-DEBUG-INFO")
         assert debug_info_element is not None
         assert [child.tag for child in debug_info_element] == [
@@ -68,7 +68,7 @@ class TestWriteBswDebugInfo:
         parent = ET.Element("PARENT")
         impl = _impl_with_debug_info()
         impl.setBehaviorRef(_ref("BSW-BEHAVIOR", "/AUTOSAR/Behavior"))
-        ARXMLWriter().writeBswImplementation(parent, impl)
+        ARXMLWriterR4_0_3().writeBswImplementation(parent, impl)
         assert [child.tag for child in parent.find("BSW-IMPLEMENTATION")] == [
             "SHORT-NAME",
             "BEHAVIOR-REF",
@@ -78,7 +78,7 @@ class TestWriteBswDebugInfo:
     def test_write_unset_debug_info_omits_wrapper(self):
         parent = ET.Element("PARENT")
         ar_root = AUTOSAR.getInstance().createARPackage("AUTOSAR")
-        ARXMLWriter().writeBswImplementation(parent, BswImplementation(ar_root, "test_bsw_implementation"))
+        ARXMLWriterR4_0_3().writeBswImplementation(parent, BswImplementation(ar_root, "test_bsw_implementation"))
         assert parent.find("BSW-IMPLEMENTATION/DEBUG-INFOS") is None
 
     def test_write_empty_debug_info_omits_group_tags(self):
@@ -86,14 +86,14 @@ class TestWriteBswDebugInfo:
         ar_root = AUTOSAR.getInstance().createARPackage("AUTOSAR")
         impl = BswImplementation(ar_root, "test_bsw_implementation")
         impl.createDebugInfo("DebugInfo")
-        ARXMLWriter().writeBswImplementation(parent, impl)
+        ARXMLWriterR4_0_3().writeBswImplementation(parent, impl)
         debug_info_element = parent.find("BSW-IMPLEMENTATION/DEBUG-INFOS/BSW-DEBUG-INFO")
         assert debug_info_element is not None
         assert [child.tag for child in debug_info_element] == ["SHORT-NAME"]
 
     def test_write_then_read_preserves_field_values(self):
         parent = ET.Element("PARENT", {"xmlns": NS})
-        ARXMLWriter().writeBswImplementation(parent, _impl_with_debug_info())
+        ARXMLWriterR4_0_3().writeBswImplementation(parent, _impl_with_debug_info())
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
         ar_root = AUTOSAR.getInstance().createARPackage("AUTOSAR")
         impl = BswImplementation(ar_root, "test_bsw_implementation")

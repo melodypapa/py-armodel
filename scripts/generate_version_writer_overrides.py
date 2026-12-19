@@ -33,6 +33,7 @@ except ImportError:  # Python 3.8
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BASE_WRITER = REPO_ROOT / "src/armodel/writer/arxml_writer.py"
+BASE_WRITER_R4X = REPO_ROOT / "src/armodel/writer/base_arxml_writer_r4x.py"
 VERSION_WRITERS: Dict[str, Path] = {
     "R4.3.1": REPO_ROOT / "src/armodel/writer/arxml_writer_r4_3_1.py",
     "R23-11": REPO_ROOT / "src/armodel/writer/arxml_writer_r23_11.py",
@@ -187,13 +188,23 @@ def _class_element(body: List[str], class_tag: str) -> Tuple[Optional[str], int]
     return (parameters[0] if parameters else None), -1
 
 
+def _base_tree() -> ast.Module:
+    source = "\n".join(path.read_text() for path in (BASE_WRITER, BASE_WRITER_R4X))
+    return ast.parse(source)
+
+
 _BASE_FUNCTIONS: Optional[Dict[str, ast.FunctionDef]] = None
 
 
 def _base_functions() -> Dict[str, ast.FunctionDef]:
     global _BASE_FUNCTIONS
     if _BASE_FUNCTIONS is None:
-        _BASE_FUNCTIONS = {node.name: node for node in ast.walk(ast.parse(BASE_WRITER.read_text())) if isinstance(node, ast.FunctionDef)}
+        functions: Dict[str, ast.FunctionDef] = {}
+        for path in (BASE_WRITER, BASE_WRITER_R4X):
+            for node in ast.walk(ast.parse(path.read_text())):
+                if isinstance(node, ast.FunctionDef):
+                    functions[node.name] = node
+        _BASE_FUNCTIONS = functions
     return _BASE_FUNCTIONS
 
 
@@ -273,7 +284,7 @@ def compute_overrides() -> Dict[str, List[Tuple[str, str, str, List[str]]]]:
     groups = {release: load_group_definitions(path) for release, path in RELEASE_XSDS.items()}
     group_lookup = class_to_group_map(groups)
     audit = _audit_module()
-    base_tree = ast.parse(BASE_WRITER.read_text())
+    base_tree = _base_tree()
     method_names = _writer_method_names(base_tree)
     classes: Set[str] = set()
     for name in method_names:
@@ -676,7 +687,7 @@ def _merge_imports(text: str, needed: Set[str], path: Path) -> str:
 def build_all() -> Dict[str, str]:
     overrides = compute_overrides()
     audit = _audit_module()
-    base_tree = ast.parse(BASE_WRITER.read_text())
+    base_tree = _base_tree()
     base_bindings = _base_bindings(base_tree)
     outputs: Dict[str, str] = {}
     for release, path in VERSION_WRITERS.items():

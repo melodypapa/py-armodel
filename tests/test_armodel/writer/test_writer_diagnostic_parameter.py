@@ -22,7 +22,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics impo
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import DiagnosticParameterSupportInfo
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -45,7 +45,7 @@ class TestWriteDiagnosticParameter:
         parameter.setVariationPoint(VariationPoint())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticParameter(parent, parameter)
+        ARXMLWriterR4_0_3().writeDiagnosticParameter(parent, parameter)
 
         child = parent.find("DIAGNOSTIC-PARAMETER")
         assert child is not None
@@ -60,7 +60,7 @@ class TestWriteDiagnosticParameter:
         parameter = DiagnosticParameter()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticParameter(parent, parameter)
+        ARXMLWriterR4_0_3().writeDiagnosticParameter(parent, parameter)
 
         child = parent.find("DIAGNOSTIC-PARAMETER")
         assert child is not None
@@ -74,7 +74,7 @@ class TestWriteDiagnosticParameter:
         did.addDataElement(parameter)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticDataIdentifier(parent, did)
+        ARXMLWriterR4_0_3().writeDiagnosticDataIdentifier(parent, did)
 
         child = parent.find("DIAGNOSTIC-DATA-IDENTIFIER")
         data_elements = child.find("DATA-ELEMENTS")
@@ -96,7 +96,7 @@ class TestWriteDiagnosticParameter:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

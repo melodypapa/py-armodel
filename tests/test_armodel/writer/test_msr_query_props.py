@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
 from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryArg, MsrQueryProps
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_full_props() -> MsrQueryProps:
@@ -26,7 +26,7 @@ class TestMsrQueryPropsWriter:
     def test_write_msr_query_props_writes_members_in_xsd_order(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setMsrQueryProps(element, _build_full_props())
+        ARXMLWriterR4_0_3().setMsrQueryProps(element, _build_full_props())
 
         written = element.find("MSR-QUERY-PROPS")
         assert written is not None
@@ -35,14 +35,14 @@ class TestMsrQueryPropsWriter:
     def test_write_msr_query_props_none_emits_nothing(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setMsrQueryProps(element, None)
+        ARXMLWriterR4_0_3().setMsrQueryProps(element, None)
 
         assert list(element) == []
 
     def test_write_msr_query_props_empty_omits_optional_children(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setMsrQueryProps(element, MsrQueryProps())
+        ARXMLWriterR4_0_3().setMsrQueryProps(element, MsrQueryProps())
 
         written = element.find("MSR-QUERY-PROPS")
         assert written is not None
@@ -50,7 +50,7 @@ class TestMsrQueryPropsWriter:
 
     def test_msr_query_props_write_read_roundtrip(self):
         element = ET.Element("PARENT")
-        ARXMLWriter().setMsrQueryProps(element, _build_full_props())
+        ARXMLWriterR4_0_3().setMsrQueryProps(element, _build_full_props())
 
         result = _parse(element)
 
@@ -59,13 +59,11 @@ class TestMsrQueryPropsWriter:
         assert [(arg.getSi().getValue(), arg.getArg().getValue()) for arg in result.getMsrQueryArgs()] == [("a1", "v1"), ("a2", "v2")]
 
     def test_incoming_wire_order_is_read(self):
-        element = ET.fromstring(
-            """<MSR-QUERY-PROPS xmlns="http://autosar.org/schema/r4.0">
+        element = ET.fromstring("""<MSR-QUERY-PROPS xmlns="http://autosar.org/schema/r4.0">
 <MSR-QUERY-NAME>MyQuery</MSR-QUERY-NAME>
 <MSR-QUERY-ARG SI="a1">v1</MSR-QUERY-ARG>
 <MSR-QUERY-ARG SI="a2">v2</MSR-QUERY-ARG>
-<COMMENT>a comment</COMMENT></MSR-QUERY-PROPS>"""
-        )
+<COMMENT>a comment</COMMENT></MSR-QUERY-PROPS>""")
 
         result = ARXMLParser().getMsrQueryProps(element)
 

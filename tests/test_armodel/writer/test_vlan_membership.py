@@ -12,7 +12,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import DhcpServerConfiguration, Ipv4DhcpServerConfiguration, VlanMembership
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -57,7 +57,7 @@ def _new_membership():
 class TestWriteVlanMembership:
     def test_write_all_fields(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeVlanMembership(parent, _new_membership())
+        ARXMLWriterR4_0_3().writeVlanMembership(parent, _new_membership())
         node = parent.find("VLAN-MEMBERSHIP")
         assert node is not None
         assert node.find("DEFAULT-PRIORITY").text == "5"
@@ -73,7 +73,7 @@ class TestWriteVlanMembership:
 
     def test_write_empty_fields_omits_optional_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeVlanMembership(parent, VlanMembership())
+        ARXMLWriterR4_0_3().writeVlanMembership(parent, VlanMembership())
         node = parent.find("VLAN-MEMBERSHIP")
         assert node is not None
         assert len(list(node)) == 0
@@ -81,7 +81,7 @@ class TestWriteVlanMembership:
     def test_round_trip_preserves_all_values(self):
         membership = _new_membership()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeVlanMembership(parent, membership)
+        ARXMLWriterR4_0_3().writeVlanMembership(parent, membership)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
         parsed = VlanMembership()

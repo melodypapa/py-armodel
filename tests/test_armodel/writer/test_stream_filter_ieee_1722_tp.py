@@ -17,7 +17,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveUnlimitedInteger
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import StreamFilterIEEE1722Tp
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -43,7 +43,7 @@ def _full_tp_rule() -> StreamFilterIEEE1722Tp:
 
 def _write(tp_rule):
     element = ET.Element("IEEE-1722-TP-RULE")
-    ARXMLWriter().writeStreamFilterIEEE1722Tp(element, tp_rule)
+    ARXMLWriterR4_0_3().writeStreamFilterIEEE1722Tp(element, tp_rule)
     return element
 
 

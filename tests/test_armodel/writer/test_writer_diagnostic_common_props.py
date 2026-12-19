@@ -32,7 +32,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     TimeValue,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -77,7 +77,7 @@ class TestWriteDiagnosticCommonProps:
         common_props.setTypeOfEventCombinationSupported(DiagnosticEventCombinationBehaviorEnum().setValue(DiagnosticEventCombinationBehaviorEnum.EVENT_COMBINATION_ON_STORAGE))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticCommonProps(parent, common_props)
+        ARXMLWriterR4_0_3().writeDiagnosticCommonProps(parent, common_props)
 
         child = parent.find("COMMON-PROPERTIES")
         assert child is not None
@@ -115,7 +115,7 @@ class TestWriteDiagnosticCommonProps:
         common_props = DiagnosticCommonProps()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticCommonProps(parent, common_props)
+        ARXMLWriterR4_0_3().writeDiagnosticCommonProps(parent, common_props)
 
         child = parent.find("COMMON-PROPERTIES")
         assert child is not None
@@ -148,7 +148,7 @@ class TestWriteDiagnosticCommonProps:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)
@@ -184,7 +184,7 @@ class TestWriteDiagnosticCommonProps:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

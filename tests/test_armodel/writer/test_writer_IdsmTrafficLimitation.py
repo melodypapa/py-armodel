@@ -6,7 +6,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import IdsmTrafficLimitation
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Float, PositiveInteger
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriteIdsmTrafficLimitation:
@@ -30,7 +30,7 @@ class TestWriteIdsmTrafficLimitation:
         obj = self._build_full()
 
         container = ET.Element("FILTERS")
-        ARXMLWriter().writeIdsmTrafficLimitation(container, obj)
+        ARXMLWriterR4_0_3().writeIdsmTrafficLimitation(container, obj)
         element = container.find("IDSM-TRAFFIC-LIMITATION")
 
         assert element.find("SHORT-NAME").text == "Limitation"
@@ -41,7 +41,7 @@ class TestWriteIdsmTrafficLimitation:
         obj = IdsmTrafficLimitation(self._parent(), "Limitation")
 
         container = ET.Element("FILTERS")
-        ARXMLWriter().writeIdsmTrafficLimitation(container, obj)
+        ARXMLWriterR4_0_3().writeIdsmTrafficLimitation(container, obj)
         element = container.find("IDSM-TRAFFIC-LIMITATION")
         assert element.find("MAX-BYTES-IN-INTERVAL") is None
         assert element.find("TIME-INTERVAL") is None
@@ -50,7 +50,7 @@ class TestWriteIdsmTrafficLimitation:
         obj = self._build_full()
 
         container = ET.Element("FILTERS")
-        ARXMLWriter().writeIdsmTrafficLimitation(container, obj)
+        ARXMLWriterR4_0_3().writeIdsmTrafficLimitation(container, obj)
         element = container.find("IDSM-TRAFFIC-LIMITATION")
 
         xml_str = ET.tostring(element).decode()

@@ -9,7 +9,7 @@ from armodel.models.M2.MSR.Documentation.BlockElements.OasisExchangeTable import
     TableSeparatorString,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestTable:
@@ -29,7 +29,7 @@ class TestTable:
         table.addTgroup(Tgroup().setCols(Integer().setValue(1)).setTbody(Tbody().addRow(Row())))
         element = ET.Element("TABLE")
 
-        ARXMLWriter().writeTable(element, table)
+        ARXMLWriterR4_0_3().writeTable(element, table)
 
         assert element.attrib["S"] == "checksum"
         assert element.attrib["T"] == "timestamp"
@@ -47,7 +47,7 @@ class TestTable:
     def test_write_table_without_optional_content(self):
         element = ET.Element("TABLE")
 
-        ARXMLWriter().writeTable(element, Table())
+        ARXMLWriterR4_0_3().writeTable(element, Table())
 
         assert element.attrib == {}
         assert list(element) == []
@@ -61,7 +61,7 @@ class TestTable:
         table.createTableCaption("cap")
         table.addTgroup(Tgroup().setCols(Integer().setValue(2)).setTbody(Tbody().addRow(Row())))
         element = ET.Element("TABLE")
-        ARXMLWriter().writeTable(element, table)
+        ARXMLWriterR4_0_3().writeTable(element, table)
 
         wrapped = '<ROOT xmlns="http://autosar.org/schema/r4.0">' + ET.tostring(element, encoding="unicode") + "</ROOT>"
         reparsed_element = ET.fromstring(wrapped).find("{http://autosar.org/schema/r4.0}TABLE")

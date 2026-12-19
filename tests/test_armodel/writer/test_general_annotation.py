@@ -15,7 +15,7 @@ from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LEnum, LLongName, LParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName, MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -59,20 +59,20 @@ def _new_annotation():
 class TestWriteGeneralAnnotation:
     def test_write_all_fields(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeGeneralAnnotation(parent, _new_annotation())
+        ARXMLWriterR4_0_3().writeGeneralAnnotation(parent, _new_annotation())
         assert [child.tag for child in parent] == ["LABEL", "ANNOTATION-ORIGIN", "ANNOTATION-TEXT"]
         assert parent.find("ANNOTATION-ORIGIN").text == "manual"
         assert parent.find("ANNOTATION-TEXT/P/L-1").text == "note text"
 
     def test_write_empty_annotation_omits_optional_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeGeneralAnnotation(parent, Annotation())
+        ARXMLWriterR4_0_3().writeGeneralAnnotation(parent, Annotation())
         assert len(list(parent)) == 0
 
     def test_round_trip_preserves_all_values(self):
         annotation = _new_annotation()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeGeneralAnnotation(parent, annotation)
+        ARXMLWriterR4_0_3().writeGeneralAnnotation(parent, annotation)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
 

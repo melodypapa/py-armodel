@@ -24,7 +24,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import Da
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ARLiteral, PositiveInteger, RefType
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -72,7 +72,7 @@ class TestWriteDiagnosticEnvDataElementCondition:
 
     def test_validation_is_on(self):
         """The round-trip relies on XSD validation being enabled by default."""
-        assert ARXMLWriter().options["validate"] is not False
+        assert ARXMLWriterR4_0_3().options["validate"] is not False
         assert ARXMLParser().options["validate"] is not False
 
     def test_write_field_values_in_xsd_order(self):
@@ -84,7 +84,7 @@ class TestWriteDiagnosticEnvDataElementCondition:
         condition.setSwDataDefProps(_sw_data_def_props("/DataTypes/BaseTypes/uint8"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEnvDataElementCondition(parent, condition)
+        ARXMLWriterR4_0_3().writeDiagnosticEnvDataElementCondition(parent, condition)
 
         child = parent.find("DIAGNOSTIC-ENV-DATA-ELEMENT-CONDITION")
         assert child is not None
@@ -109,7 +109,7 @@ class TestWriteDiagnosticEnvDataElementCondition:
         condition = DiagnosticEnvDataElementCondition()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEnvDataElementCondition(parent, condition)
+        ARXMLWriterR4_0_3().writeDiagnosticEnvDataElementCondition(parent, condition)
 
         child = parent.find("DIAGNOSTIC-ENV-DATA-ELEMENT-CONDITION")
         assert child is not None
@@ -124,7 +124,7 @@ class TestWriteDiagnosticEnvDataElementCondition:
         formula.addPart(condition)
 
         parent = ET.Element("DIAGNOSTIC-ENV-CONDITION-FORMULA")
-        ARXMLWriter().writeDiagnosticEnvConditionFormula(parent, formula)
+        ARXMLWriterR4_0_3().writeDiagnosticEnvConditionFormula(parent, formula)
 
         part = parent.find("PARTS/DIAGNOSTIC-ENV-DATA-ELEMENT-CONDITION")
         assert part is not None
@@ -152,7 +152,7 @@ class TestWriteDiagnosticEnvDataElementCondition:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

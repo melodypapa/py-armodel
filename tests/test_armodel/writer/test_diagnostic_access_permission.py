@@ -15,7 +15,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm import DiagnosticAccessPermission, DiagnosticAuthRoleProxy
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -50,7 +50,7 @@ def _new_permission():
 class TestWriteDiagnosticAccessPermission:
     def test_write_all_fields_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticAccessPermission(parent, _new_permission())
+        ARXMLWriterR4_0_3().writeDiagnosticAccessPermission(parent, _new_permission())
         node = parent.find("DIAGNOSTIC-ACCESS-PERMISSION")
         assert node is not None
         assert [child.tag for child in node] == ["SHORT-NAME", "AUTHENTICATION-ENABLED", "DIAGNOSTIC-SESSION-REFS", "ENVIRONMENTAL-CONDITION-REF", "SECURITY-LEVEL-REFS"]
@@ -73,14 +73,14 @@ class TestWriteDiagnosticAccessPermission:
         pkg = AUTOSAR.getInstance().createARPackage("DiagPkg")
         permission = pkg.createDiagnosticAccessPermission("Ap2")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticAccessPermission(parent, permission)
+        ARXMLWriterR4_0_3().writeDiagnosticAccessPermission(parent, permission)
         node = parent.find("DIAGNOSTIC-ACCESS-PERMISSION")
         assert node is not None
         assert [child.tag for child in node] == ["SHORT-NAME"]
 
     def test_round_trip_preserves_all_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticAccessPermission(parent, _new_permission())
+        ARXMLWriterR4_0_3().writeDiagnosticAccessPermission(parent, _new_permission())
         root = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
         parsed = DiagnosticAccessPermission(AUTOSAR.getInstance(), "Ap3")
         ARXMLParser().readDiagnosticAccessPermission(root[0], parsed)

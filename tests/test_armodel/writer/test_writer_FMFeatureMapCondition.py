@@ -6,7 +6,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.FeatureModelTemplate import FMConditionByFeaturesAndAttributes
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import FMFeatureMapCondition
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriteFMFeatureMapCondition:
@@ -23,7 +23,7 @@ class TestWriteFMFeatureMapCondition:
         obj.setFmCond(formula)
 
         container = ET.Element("CONDITIONS")
-        ARXMLWriter().writeFMFeatureMapCondition(container, obj)
+        ARXMLWriterR4_0_3().writeFMFeatureMapCondition(container, obj)
         element = container.find("FM-FEATURE-MAP-CONDITION")
 
         assert element.find("SHORT-NAME").text == "MapElement"
@@ -33,7 +33,7 @@ class TestWriteFMFeatureMapCondition:
         obj = FMFeatureMapCondition(self._parent(), "MapElement")
 
         container = ET.Element("CONDITIONS")
-        ARXMLWriter().writeFMFeatureMapCondition(container, obj)
+        ARXMLWriterR4_0_3().writeFMFeatureMapCondition(container, obj)
         element = container.find("FM-FEATURE-MAP-CONDITION")
 
         assert element.find("FM-COND") is None
@@ -45,7 +45,7 @@ class TestWriteFMFeatureMapCondition:
         obj.setFmCond(formula)
 
         container = ET.Element("CONDITIONS")
-        ARXMLWriter().writeFMFeatureMapCondition(container, obj)
+        ARXMLWriterR4_0_3().writeFMFeatureMapCondition(container, obj)
         element = container.find("FM-FEATURE-MAP-CONDITION")
 
         xml_str = ET.tostring(element).decode()

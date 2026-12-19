@@ -24,7 +24,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticResponseOnEventClass
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, PositiveInteger, TimeValue
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -47,7 +47,7 @@ class TestWriteDiagnosticResponseOnEventClass:
 
     def _write(self, response_on_event_class: DiagnosticResponseOnEventClass) -> ET.Element:
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticResponseOnEventClass(parent, response_on_event_class)
+        ARXMLWriterR4_0_3().writeDiagnosticResponseOnEventClass(parent, response_on_event_class)
         return parent.find("DIAGNOSTIC-RESPONSE-ON-EVENT-CLASS")
 
     def test_write_empty_wrapper(self):
@@ -161,7 +161,7 @@ class TestWriteDiagnosticResponseOnEventClass:
         package.createDiagnosticResponseOnEventClass("Roec1")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, package.getReferrableElement("Roec1", DiagnosticResponseOnEventClass))
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, package.getReferrableElement("Roec1", DiagnosticResponseOnEventClass))
 
         child = parent.find("DIAGNOSTIC-RESPONSE-ON-EVENT-CLASS")
         assert child is not None
@@ -185,7 +185,7 @@ class TestWriteDiagnosticResponseOnEventClass:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

@@ -18,7 +18,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticRequestVehicleInfo
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -47,7 +47,7 @@ class TestWriteDiagnosticRequestVehicleInfo:
         package.createDiagnosticRequestVehicleInfo("Mode09")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticRequestVehicleInfo(parent, package.getReferrableElement("Mode09", DiagnosticRequestVehicleInfo))
+        ARXMLWriterR4_0_3().writeDiagnosticRequestVehicleInfo(parent, package.getReferrableElement("Mode09", DiagnosticRequestVehicleInfo))
 
         child = parent.find("DIAGNOSTIC-REQUEST-VEHICLE-INFO")
         assert child is not None
@@ -59,7 +59,7 @@ class TestWriteDiagnosticRequestVehicleInfo:
         mode09 = _make_full_mode09()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticRequestVehicleInfo(parent, mode09)
+        ARXMLWriterR4_0_3().writeDiagnosticRequestVehicleInfo(parent, mode09)
 
         child = parent.find("DIAGNOSTIC-REQUEST-VEHICLE-INFO")
         assert [c.tag for c in child] == ["SHORT-NAME", "INFO-TYPE-REF", "REQUEST-VEHICLE-INFORMATION-CLASS-REF"]
@@ -73,7 +73,7 @@ class TestWriteDiagnosticRequestVehicleInfo:
         mode09 = _make_full_mode09()
 
         parent = ET.Element("PARENT", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeDiagnosticRequestVehicleInfo(parent, mode09)
+        ARXMLWriterR4_0_3().writeDiagnosticRequestVehicleInfo(parent, mode09)
         xml_text = ET.tostring(parent, encoding="unicode")
 
         reloaded = DiagnosticRequestVehicleInfo(AUTOSAR.getInstance(), "Mode09")

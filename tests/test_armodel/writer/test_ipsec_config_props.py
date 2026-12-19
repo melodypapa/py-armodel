@@ -12,7 +12,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, String, TimeValue
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SecureCommunication import IPSecConfigProps, IPsecDpdActionEnum
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -88,7 +88,7 @@ def _full_props() -> IPSecConfigProps:
 class TestWriteIPSecConfigProps:
     def _write(self, props: IPSecConfigProps) -> ET.Element:
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeIPSecConfigProps(parent, props)
+        ARXMLWriterR4_0_3().writeIPSecConfigProps(parent, props)
         return parent.find("IP-SEC-CONFIG-PROPS")
 
     def test_write_element_order(self):

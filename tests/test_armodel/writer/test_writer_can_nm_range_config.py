@@ -12,7 +12,7 @@ from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, TimeValue
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import CanNmNode, CanNmRangeConfig
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -37,12 +37,12 @@ class TestWriteCanNmRangeConfig:
     """Field-value tests for writeCanNmRangeConfig via CanNmNode.NM-RANGE-CONFIG."""
 
     def test_validation_is_on(self):
-        assert ARXMLWriter().options["validate"] is not False
+        assert ARXMLWriterR4_0_3().options["validate"] is not False
         assert ARXMLParser().options["validate"] is not False
 
     def test_write_field_values_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCanNmNode(parent, _node_with_config())
+        ARXMLWriterR4_0_3().writeCanNmNode(parent, _node_with_config())
         config_element = parent.find("CAN-NM-NODE/NM-RANGE-CONFIG")
         assert config_element is not None
         assert [child.tag for child in config_element] == ["LOWER-CAN-ID", "UPPER-CAN-ID"]
@@ -53,14 +53,14 @@ class TestWriteCanNmRangeConfig:
         parent = ET.Element("PARENT")
         node = _node_with_config()
         node.setNmMsgCycleOffset(TimeValue().setValue("0.02"))
-        ARXMLWriter().writeCanNmNode(parent, node)
+        ARXMLWriterR4_0_3().writeCanNmNode(parent, node)
         tags = [child.tag for child in parent.find("CAN-NM-NODE")]
         assert tags[-1] == "NM-RANGE-CONFIG"
 
     def test_write_unset_config_omits_element(self):
         parent = ET.Element("PARENT")
         ar_root = AUTOSAR.getInstance().createARPackage("AUTOSAR")
-        ARXMLWriter().writeCanNmNode(parent, CanNmNode(ar_root, "CanNmNode"))
+        ARXMLWriterR4_0_3().writeCanNmNode(parent, CanNmNode(ar_root, "CanNmNode"))
         assert parent.find("CAN-NM-NODE/NM-RANGE-CONFIG") is None
 
     def test_write_empty_config_emits_no_group_tags(self):
@@ -68,13 +68,13 @@ class TestWriteCanNmRangeConfig:
         ar_root = AUTOSAR.getInstance().createARPackage("AUTOSAR")
         node = CanNmNode(ar_root, "CanNmNode")
         node.setNmRangeConfig(CanNmRangeConfig())
-        ARXMLWriter().writeCanNmNode(parent, node)
+        ARXMLWriterR4_0_3().writeCanNmNode(parent, node)
         assert parent.find("CAN-NM-NODE/NM-RANGE-CONFIG") is not None
         assert list(parent.find("CAN-NM-NODE/NM-RANGE-CONFIG")) == []
 
     def test_write_then_read_preserves_field_values(self):
         parent = ET.Element("PARENT", {"xmlns": NS})
-        ARXMLWriter().writeCanNmNode(parent, _node_with_config())
+        ARXMLWriterR4_0_3().writeCanNmNode(parent, _node_with_config())
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
         ar_root = AUTOSAR.getInstance().createARPackage("AUTOSAR")
         node = CanNmNode(ar_root, "CanNmNode")

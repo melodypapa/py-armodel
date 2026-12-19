@@ -26,7 +26,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.MSR.CalibrationData.CalibrationValue import NumericalOrText
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -51,7 +51,7 @@ def _build_arguments() -> RuleArguments:
 class TestWriteRuleArguments:
     def test_write_full(self):
         parent = ET.Element("ARGUMENTSS")
-        ARXMLWriter().writeRuleArguments(parent, _build_arguments())
+        ARXMLWriterR4_0_3().writeRuleArguments(parent, _build_arguments())
 
         child = parent.find("RULE-ARGUMENTS")
         assert child is not None
@@ -62,12 +62,12 @@ class TestWriteRuleArguments:
 
     def test_write_none_no_element(self):
         parent = ET.Element("ARGUMENTSS")
-        ARXMLWriter().writeRuleArguments(parent, None)
+        ARXMLWriterR4_0_3().writeRuleArguments(parent, None)
         assert len(parent) == 0
 
     def test_write_unset_fields_omit_elements(self):
         parent = ET.Element("ARGUMENTSS")
-        ARXMLWriter().writeRuleArguments(parent, RuleArguments())
+        ARXMLWriterR4_0_3().writeRuleArguments(parent, RuleArguments())
 
         child = parent.find("RULE-ARGUMENTS")
         assert child is not None
@@ -88,7 +88,7 @@ class TestRuleArgumentsRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             reloaded = AUTOSAR.getInstance()
             reloaded.clear()
             ARXMLParser().load(file_path, reloaded)

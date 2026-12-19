@@ -25,7 +25,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.SessionControl import DiagnosticSessionControl
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -55,7 +55,7 @@ class TestWriteDiagnosticSessionControl:
         session_control.setSessionControlClassRef(_ref("DIAGNOSTIC-SESSION-CONTROL-CLASS", "/AUTOSAR/DiagnosticSessionControls/SessionControlClass"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticSessionControl(parent, session_control)
+        ARXMLWriterR4_0_3().writeDiagnosticSessionControl(parent, session_control)
 
         child = parent.find("DIAGNOSTIC-SESSION-CONTROL")
         assert child is not None
@@ -78,7 +78,7 @@ class TestWriteDiagnosticSessionControl:
         session_control.setAccessPermissionRef(_ref("DIAGNOSTIC-ACCESS-PERMISSION", "/AUTOSAR/DiagnosticAccessPermissions/AP1"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticSessionControl(parent, session_control)
+        ARXMLWriterR4_0_3().writeDiagnosticSessionControl(parent, session_control)
 
         child = parent.find("DIAGNOSTIC-SESSION-CONTROL")
         assert child is not None
@@ -95,7 +95,7 @@ class TestWriteDiagnosticSessionControl:
         package.createDiagnosticSessionControl("SessionCtrl")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticSessionControl(parent, package.getReferrableElement("SessionCtrl", DiagnosticSessionControl))
+        ARXMLWriterR4_0_3().writeDiagnosticSessionControl(parent, package.getReferrableElement("SessionCtrl", DiagnosticSessionControl))
 
         child = parent.find("DIAGNOSTIC-SESSION-CONTROL")
         assert child is not None
@@ -110,7 +110,7 @@ class TestWriteDiagnosticSessionControl:
         session_control.setDiagnosticSessionRef(_ref("DIAGNOSTIC-SESSION", "/AUTOSAR/DiagnosticSessions/DefaultSession"))
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, session_control)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, session_control)
 
         child = parent.find("DIAGNOSTIC-SESSION-CONTROL")
         assert child is not None
@@ -128,7 +128,7 @@ class TestWriteDiagnosticSessionControl:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)
@@ -156,7 +156,7 @@ class TestWriteDiagnosticSessionControl:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

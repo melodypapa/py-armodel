@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import IntervalTypeEnum, Limit, MonotonyEnum, Numerical, RefType
 from armodel.models.M2.MSR.AsamHdo.Constraints.GlobalConstraints import DataConstrRule, PhysConstrs, ScaleConstr
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _identifier(value):
@@ -61,7 +61,7 @@ def _build_phys_constrs() -> PhysConstrs:
 class TestWritePhysConstrs:
     def test_write_element_order_matches_xsd_group(self):
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().setPhysConstrs(parent_element, _build_phys_constrs())
+        ARXMLWriterR4_0_3().setPhysConstrs(parent_element, _build_phys_constrs())
 
         constrs_element = parent_element.find("PHYS-CONSTRS")
         assert constrs_element is not None
@@ -70,7 +70,7 @@ class TestWritePhysConstrs:
 
     def test_write_monotony_token(self):
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().setPhysConstrs(parent_element, _build_phys_constrs())
+        ARXMLWriterR4_0_3().setPhysConstrs(parent_element, _build_phys_constrs())
 
         constrs_element = parent_element.find("PHYS-CONSTRS")
         assert constrs_element.find("MONOTONY").text == "INCREASING"
@@ -80,7 +80,7 @@ class TestWritePhysConstrs:
 
     def test_write_empty_omits_element(self):
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().setPhysConstrs(parent_element, None)
+        ARXMLWriterR4_0_3().setPhysConstrs(parent_element, None)
         assert len(parent_element) == 0
 
 
@@ -98,7 +98,7 @@ class TestPhysConstrsRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
@@ -142,7 +142,7 @@ class TestPhysConstrsRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()

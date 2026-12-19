@@ -16,7 +16,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticEventToOperationCycleMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -37,7 +37,7 @@ class TestWriteDiagnosticEventToOperationCycleMapping:
         package.createDiagnosticEventToOperationCycleMapping("M1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEventToOperationCycleMapping(parent, package.getReferrableElement("M1", DiagnosticEventToOperationCycleMapping))
+        ARXMLWriterR4_0_3().writeDiagnosticEventToOperationCycleMapping(parent, package.getReferrableElement("M1", DiagnosticEventToOperationCycleMapping))
 
         child = parent.find("DIAGNOSTIC-EVENT-TO-OPERATION-CYCLE-MAPPING")
         assert child is not None
@@ -52,7 +52,7 @@ class TestWriteDiagnosticEventToOperationCycleMapping:
         mapping.setOperationCycleRef(RefType().setValue("/AUTOSAR/OperationCycle1").setDest("DEST"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEventToOperationCycleMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeDiagnosticEventToOperationCycleMapping(parent, mapping)
 
         child = parent.find("DIAGNOSTIC-EVENT-TO-OPERATION-CYCLE-MAPPING")
         assert [c.tag for c in child] == ["SHORT-NAME", "DIAGNOSTIC-EVENT-REF", "OPERATION-CYCLE-REF"]

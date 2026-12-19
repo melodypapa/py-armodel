@@ -30,12 +30,12 @@ Basic Writing
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
 
    document = AUTOSAR.getInstance()
 
    # Save the document to a file
-   writer = ARXMLWriter()
+   writer = ARXMLWriterFactory.create_for_document(document)
    writer.save('output.arxml', document)
 
 Error Handling
@@ -44,9 +44,9 @@ Error Handling
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
 
-   writer = ARXMLWriter()
+   writer = ARXMLWriterFactory.create_for_document(document)
 
    try:
        writer.save('output.arxml', document)
@@ -63,14 +63,14 @@ document after each processing step:
 
    from armodel import AUTOSAR
    from armodel.parser import ARXMLParser
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
 
    document = AUTOSAR.getInstance()
    document.clear()
    document.setARRelease('R23-11')
 
    parser = ARXMLParser()
-   writer = ARXMLWriter()
+   writer = ARXMLWriterFactory.create_for_document(document)
 
    for input_file in ['file1.arxml', 'file2.arxml', 'file3.arxml']:
        document.clear()

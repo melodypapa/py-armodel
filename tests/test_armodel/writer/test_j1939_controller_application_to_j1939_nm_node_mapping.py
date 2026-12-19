@@ -15,7 +15,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate import SystemMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SWmapping import J1939ControllerApplicationToJ1939NmNodeMapping
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -48,7 +48,7 @@ class TestWriteJ1939ControllerApplicationToJ1939NmNodeMapping:
         mapping.addJ1939ControllerApplicationToJ1939NmNodeMapping(j1939_mapping)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
         node = parent.find("SYSTEM-MAPPING")
         assert node is not None
@@ -86,7 +86,7 @@ class TestWriteJ1939ControllerApplicationToJ1939NmNodeMapping:
         """Test that a childless SystemMapping emits no J-1939-...-MAPPINGS wrapper"""
         mapping = SystemMapping(AUTOSAR.getInstance(), "SystemMapping")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
         node = parent.find("SYSTEM-MAPPING")
         assert node is not None
@@ -98,7 +98,7 @@ class TestWriteJ1939ControllerApplicationToJ1939NmNodeMapping:
         mapping.addJ1939ControllerApplicationToJ1939NmNodeMapping(J1939ControllerApplicationToJ1939NmNodeMapping())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
         j1939_node = parent.find("SYSTEM-MAPPING/J-1939-CONTROLLER-APPLICATION-TO-J-1939-NM-NODE-MAPPINGS/J-1939-CONTROLLER-APPLICATION-TO-J-1939-NM-NODE-MAPPING")
         assert j1939_node is not None

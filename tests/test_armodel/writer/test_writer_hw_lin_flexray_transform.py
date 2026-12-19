@@ -57,7 +57,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
     EndToEndTransformationDescription,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -70,7 +70,7 @@ def reset_autosar():
 @pytest.fixture
 def writer():
     AUTOSAR.getInstance().new()
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 def _parent():
@@ -290,7 +290,7 @@ class TestLinCommunicationControllerRoundTrip:
         master = instance.createLinMaster("Master")
         master.setProtocolVersion(_literal("LIN22"))
         out_file = tmp_path / "lin_master.arxml"
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         writer.save(str(out_file), autosar)
         reload = AUTOSAR.getInstance()
         reload.clear()
@@ -1044,7 +1044,7 @@ class TestE2EProfileCompatibilityPropsRoundTrip:
         pkg = autosar.createARPackage("Pkg")
         pkg.addReferrableElement(props)
         out_file = tmp_path / "e2e_compat.arxml"
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         writer.save(str(out_file), autosar)
         reload = AUTOSAR.getInstance()
         reload.clear()
@@ -1129,7 +1129,7 @@ class TestEndToEndTransformationDescriptionRoundTrip:
 
     def _round_trip(self, autosar, tmp_path):
         out_file = tmp_path / "e2e_desc.arxml"
-        ARXMLWriter().save(str(out_file), autosar)
+        ARXMLWriterR4_0_3().save(str(out_file), autosar)
         reload = AUTOSAR.getInstance()
         reload.clear()
         ARXMLParser().load(str(out_file), reload)

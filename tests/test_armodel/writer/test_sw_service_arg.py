@@ -11,7 +11,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import 
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps, SwImplPolicyEnum, ValueList
 from armodel.models.M2.MSR.DataDictionary.ServiceProcessTask import SwServiceArg
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -53,7 +53,7 @@ class TestSwServiceArgWriter:
         SW-DATA-DEF-PROPS(30) -> VARIATION-POINT(10000); VARIATION-POINT must be last (Rule 0001.11/0013.1)."""
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setSwServiceArg(element, "SW-SERVICE-ARG", _build_full_arg())
+        ARXMLWriterR4_0_3().setSwServiceArg(element, "SW-SERVICE-ARG", _build_full_arg())
 
         written = element.find("SW-SERVICE-ARG")
         assert written is not None
@@ -69,7 +69,7 @@ class TestSwServiceArgWriter:
         element = ET.Element("PARENT")
         arg = _build_full_arg(with_variation_point=False)
 
-        ARXMLWriter().setSwServiceArg(element, "SW-SERVICE-ARG", arg)
+        ARXMLWriterR4_0_3().setSwServiceArg(element, "SW-SERVICE-ARG", arg)
 
         written = element.find("SW-SERVICE-ARG")
         assert written is not None
@@ -78,7 +78,7 @@ class TestSwServiceArgWriter:
     def test_empty_arg_emits_short_name_only(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setSwServiceArg(element, "SW-SERVICE-ARG", SwServiceArg(ARPackage(None, "pkg"), "arg"))
+        ARXMLWriterR4_0_3().setSwServiceArg(element, "SW-SERVICE-ARG", SwServiceArg(ARPackage(None, "pkg"), "arg"))
 
         written = element.find("SW-SERVICE-ARG")
         assert written is not None
@@ -86,7 +86,7 @@ class TestSwServiceArgWriter:
 
     def test_write_read_roundtrip_asserts_field_values(self):
         element = ET.Element("PARENT")
-        ARXMLWriter().setSwServiceArg(element, "SW-SERVICE-ARG", _build_full_arg())
+        ARXMLWriterR4_0_3().setSwServiceArg(element, "SW-SERVICE-ARG", _build_full_arg())
 
         result = _parse(element)
 
@@ -97,12 +97,10 @@ class TestSwServiceArgWriter:
         assert result.getVariationPoint() is not None
 
     def test_incoming_variation_point_is_read(self):
-        element = ET.fromstring(
-            f"""<SW-SERVICE-ARG xmlns="{NS}">
+        element = ET.fromstring(f"""<SW-SERVICE-ARG xmlns="{NS}">
 <SHORT-NAME>arg</SHORT-NAME>
 <DIRECTION>IN</DIRECTION>
-<VARIATION-POINT/></SW-SERVICE-ARG>"""
-        )
+<VARIATION-POINT/></SW-SERVICE-ARG>""")
 
         arg = SwServiceArg(ARPackage(None, "pkg"), "arg")
         ARXMLParser().readSwServiceArg(element, arg)

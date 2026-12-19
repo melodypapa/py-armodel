@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import LogAndTraceMessageCollectionSet
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriteLogAndTraceMessageCollectionSet:
@@ -20,7 +20,7 @@ class TestWriteLogAndTraceMessageCollectionSet:
         value_set.createDltMessage("Message")
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeLogAndTraceMessageCollectionSet(container, value_set)
+        ARXMLWriterR4_0_3().writeLogAndTraceMessageCollectionSet(container, value_set)
         element = container.find("LOG-AND-TRACE-MESSAGE-COLLECTION-SET")
 
         assert element.find("SHORT-NAME").text == "ValueSet"
@@ -30,7 +30,7 @@ class TestWriteLogAndTraceMessageCollectionSet:
         value_set = LogAndTraceMessageCollectionSet(self._parent(), "ValueSet")
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeLogAndTraceMessageCollectionSet(container, value_set)
+        ARXMLWriterR4_0_3().writeLogAndTraceMessageCollectionSet(container, value_set)
         element = container.find("LOG-AND-TRACE-MESSAGE-COLLECTION-SET")
 
         assert element.find("DLT-MESSAGES") is None
@@ -40,7 +40,7 @@ class TestWriteLogAndTraceMessageCollectionSet:
         value_set.createDltMessage("Message")
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeLogAndTraceMessageCollectionSet(container, value_set)
+        ARXMLWriterR4_0_3().writeLogAndTraceMessageCollectionSet(container, value_set)
         element = container.find("LOG-AND-TRACE-MESSAGE-COLLECTION-SET")
 
         xml_str = ET.tostring(element).decode()

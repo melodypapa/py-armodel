@@ -4,7 +4,7 @@ import xml.etree.ElementTree as ET
 from unittest.mock import MagicMock
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriterDispatchElseBranches:
@@ -12,7 +12,7 @@ class TestWriterDispatchElseBranches:
 
     def setup_method(self):
         AUTOSAR.getInstance().new()
-        self.writer = ARXMLWriter(options={"warning": True})
+        self.writer = ARXMLWriterR4_0_3(options={"warning": True})
 
     def test_timing_event_disabled_mode_irefs_empty(self):
         pkg = AUTOSAR.getInstance().createARPackage("Pkg")

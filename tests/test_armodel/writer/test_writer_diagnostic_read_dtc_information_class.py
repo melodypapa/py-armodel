@@ -20,7 +20,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticReadDTCInformationClass
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -37,7 +37,7 @@ class TestWriteDiagnosticReadDTCInformationClass:
 
     def _write(self, read_dtc_information_class: DiagnosticReadDTCInformationClass) -> ET.Element:
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticReadDTCInformationClass(parent, read_dtc_information_class)
+        ARXMLWriterR4_0_3().writeDiagnosticReadDTCInformationClass(parent, read_dtc_information_class)
         return parent.find("DIAGNOSTIC-READ-DTC-INFORMATION-CLASS")
 
     def test_write_empty_wrapper(self):
@@ -56,7 +56,7 @@ class TestWriteDiagnosticReadDTCInformationClass:
         package.createDiagnosticReadDTCInformationClass("Rdtci1")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, package.getReferrableElement("Rdtci1", DiagnosticReadDTCInformationClass))
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, package.getReferrableElement("Rdtci1", DiagnosticReadDTCInformationClass))
 
         child = parent.find("DIAGNOSTIC-READ-DTC-INFORMATION-CLASS")
         assert child is not None
@@ -70,7 +70,7 @@ class TestWriteDiagnosticReadDTCInformationClass:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

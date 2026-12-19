@@ -19,7 +19,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ImplicitCommunicatio
     VariableDataPrototypeInCompositionInstanceRef,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def make_ref(value: str, dest: str = "DATA-PROTOTYPE-GROUP") -> RefType:
@@ -83,7 +83,7 @@ class TestWriteConsistencyNeeds:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, _build_document(consistency_needs))
+            ARXMLWriterR4_0_3().save(file_path, _build_document(consistency_needs))
             consistency_needs_2 = _reload(file_path)
             assert consistency_needs_2.getShortName() == "ConsistencyNeeds"
 
@@ -127,7 +127,7 @@ class TestWriteConsistencyNeeds:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, _build_document(consistency_needs))
+            ARXMLWriterR4_0_3().save(file_path, _build_document(consistency_needs))
             with open(file_path, "r", encoding="utf-8") as file_handle:
                 content = file_handle.read()
             assert "DPG-DOES-NOT-REQUIRE-COHERENCYS" not in content
@@ -163,7 +163,7 @@ class TestWriteConsistencyNeedsVariationPoint:
         consistency_needs.setVariationPoint(variation_point)
 
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().writeConsistencyNeeds(parent_element, consistency_needs)
+        ARXMLWriterR4_0_3().writeConsistencyNeeds(parent_element, consistency_needs)
 
         child = parent_element[0]
         assert child.tag == "CONSISTENCY-NEEDS"
@@ -179,7 +179,7 @@ class TestWriteConsistencyNeedsVariationPoint:
         consistency_needs = ConsistencyNeeds(ar_root, "ConsistencyNeeds")
 
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().writeConsistencyNeeds(parent_element, consistency_needs)
+        ARXMLWriterR4_0_3().writeConsistencyNeeds(parent_element, consistency_needs)
 
         child = parent_element[0]
         assert child.find("VARIATION-POINT") is None
@@ -197,7 +197,7 @@ class TestWriteConsistencyNeedsVariationPoint:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, _build_document(consistency_needs))
+            ARXMLWriterR4_0_3().save(file_path, _build_document(consistency_needs))
             consistency_needs_2 = _reload(file_path)
             assert consistency_needs_2.getVariationPoint() is not None
             assert consistency_needs_2.getVariationPoint().getShortLabel().getValue() == "VP2"

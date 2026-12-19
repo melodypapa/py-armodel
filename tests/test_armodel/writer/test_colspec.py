@@ -3,7 +3,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
 from armodel.models.M2.MSR.Documentation.BlockElements import Colspec
 from armodel.models.M2.MSR.Documentation.BlockElements.OasisExchangeTable import AlignEnum, TableSeparatorString
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def test_write_colspec_attributes():
@@ -16,6 +16,6 @@ def test_write_colspec_attributes():
     colspec.setRowsep(TableSeparatorString().setValue("0"))
     element = ET.Element("COLSPEC")
 
-    ARXMLWriter().writeColspec(element, colspec)
+    ARXMLWriterR4_0_3().writeColspec(element, colspec)
 
     assert element.attrib == {"ALIGN": "CENTER", "COLNAME": "name", "COLNUM": "1", "COLSEP": "1", "COLWIDTH": "2*", "ROWSEP": "0"}

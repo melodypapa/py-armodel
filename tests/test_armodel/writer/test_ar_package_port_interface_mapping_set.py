@@ -22,7 +22,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import
     PortInterfaceMappingSet,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -39,7 +39,7 @@ def reset_autosar():
 def writer():
     """Create ARXML writer instance."""
     AUTOSAR.getInstance().new()
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 def _mapping_set() -> PortInterfaceMappingSet:
@@ -468,7 +468,7 @@ class TestWriteClientServerInterfaceMapping:
         _, csim = self._make_mapping()
 
         element = ET.Element("PARENT")
-        ARXMLWriter().writeClientServerInterfaceMapping(element, csim)
+        ARXMLWriterR4_0_3().writeClientServerInterfaceMapping(element, csim)
 
         written = element.find("CLIENT-SERVER-INTERFACE-MAPPING")
         assert written is not None
@@ -485,7 +485,7 @@ class TestWriteClientServerInterfaceMapping:
         csim = mapping_set.createClientServerInterfaceMapping("csim")
 
         element = ET.Element("PARENT")
-        ARXMLWriter().writeClientServerInterfaceMapping(element, csim)
+        ARXMLWriterR4_0_3().writeClientServerInterfaceMapping(element, csim)
 
         written = element.find("CLIENT-SERVER-INTERFACE-MAPPING")
         assert written is not None
@@ -496,7 +496,7 @@ class TestWriteClientServerInterfaceMapping:
         mapping_set, _ = self._make_mapping()
 
         element = ET.Element("PARENT")
-        ARXMLWriter().writeClientServerInterfaceMapping(element, mapping_set.getPortInterfaceMappings()[0])
+        ARXMLWriterR4_0_3().writeClientServerInterfaceMapping(element, mapping_set.getPortInterfaceMappings()[0])
 
         xml_str = ET.tostring(element).decode().replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1)
         reparsed = ET.fromstring(xml_str)

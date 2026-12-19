@@ -8,7 +8,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetFrame import AbstractEthernetFrame, UserDefinedEthernetFrame
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -37,7 +37,7 @@ def test_write_user_defined_ethernet_frame_xml():
     frame = document.find("/Frames/UserFrame")
 
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeUserDefinedEthernetFrame(parent, frame)
+    ARXMLWriterR4_0_3().writeUserDefinedEthernetFrame(parent, frame)
 
     elem = parent.find("USER-DEFINED-ETHERNET-FRAME")
     assert elem is not None
@@ -48,7 +48,7 @@ def test_write_user_defined_ethernet_frame_xml():
 def test_write_user_defined_ethernet_frame_round_trip(tmp_path):
     document = _build_document()
     path = tmp_path / "user_defined_frame.arxml"
-    ARXMLWriter().save(str(path), document)
+    ARXMLWriterR4_0_3().save(str(path), document)
 
     AUTOSAR.getInstance().new()
     reloaded = AUTOSAR.getInstance()
@@ -70,7 +70,7 @@ def test_write_user_defined_ethernet_frame_empty(tmp_path):
     pkg.createUserDefinedEthernetFrame("EmptyFrame")
 
     path = tmp_path / "empty_user_frame.arxml"
-    ARXMLWriter().save(str(path), document)
+    ARXMLWriterR4_0_3().save(str(path), document)
 
     with open(path, "r", encoding="utf-8") as f:
         content = f.read()

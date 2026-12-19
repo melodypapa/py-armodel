@@ -18,7 +18,7 @@ import logging
 from unittest.mock import MagicMock
 
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticAudienceEnum
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 from tests.test_armodel.parser._helpers import _autosar_root, _snip
 
 
@@ -311,7 +311,7 @@ class TestDiagnosticCapabilityElementHandlers:
             PositiveInteger,
         )
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer import ARXMLWriter
+        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         needs = DiagnosticCommunicationManagerNeeds(parent=_autosar_root(), short_name="cmn")
         needs.addAudience(DiagnosticAudienceEnum().setValue(DiagnosticAudienceEnum.DEVELOPMENT))
@@ -320,7 +320,7 @@ class TestDiagnosticCapabilityElementHandlers:
         needs.setSecurityAccessLevel(PositiveInteger().setValue(2))
 
         parent = ET.Element("ROOT")
-        ARXMLWriter().writeDiagnosticCapabilityElement(parent, needs)
+        ARXMLWriterR4_0_3().writeDiagnosticCapabilityElement(parent, needs)
         assert parent.find("AUDIENCES") is not None
         audiences = parent.findall("AUDIENCES/AUDIENCE")
         assert [a.text for a in audiences] == ["DEVELOPMENT", "AFTER-SALES"]
@@ -343,7 +343,7 @@ class TestDiagnosticCapabilityElementHandlers:
 
         needs = DiagnosticCommunicationManagerNeeds(parent=_autosar_root(), short_name="cmn")
         parent = ET.Element("ROOT")
-        ARXMLWriter().writeDiagnosticCapabilityElement(parent, needs)
+        ARXMLWriterR4_0_3().writeDiagnosticCapabilityElement(parent, needs)
         assert parent.find("AUDIENCES") is None
         assert parent.find("DIAG-REQUIREMENT") is None
         assert parent.find("SECURITY-ACCESS-LEVEL") is None
@@ -368,13 +368,13 @@ class TestDtcStatusChangeNotificationNeedsHandlers:
             DtcStatusChangeNotificationNeeds,
         )
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer import ARXMLWriter
+        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         needs = DtcStatusChangeNotificationNeeds(parent=_autosar_root(), short_name="dtcNeeds")
         needs.setNotificationTime(DiagnosticClearDtcNotificationEnum().setValue(DiagnosticClearDtcNotificationEnum.FINISH))
 
         parent = ET.Element("ROOT")
-        ARXMLWriter().writeDtcStatusChangeNotificationNeeds(parent, needs)
+        ARXMLWriterR4_0_3().writeDtcStatusChangeNotificationNeeds(parent, needs)
         assert parent.find("DTC-STATUS-CHANGE-NOTIFICATION-NEEDS/NOTIFICATION-TIME").text == "FINISH"
 
         xml_text = "".join(ET.tostring(child, encoding="unicode") for child in parent)
@@ -388,11 +388,11 @@ class TestDtcStatusChangeNotificationNeedsHandlers:
 
         from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DtcStatusChangeNotificationNeeds
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer import ARXMLWriter
+        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         needs = DtcStatusChangeNotificationNeeds(parent=_autosar_root(), short_name="dtcNeeds")
         parent = ET.Element("ROOT")
-        ARXMLWriter().writeDtcStatusChangeNotificationNeeds(parent, needs)
+        ARXMLWriterR4_0_3().writeDtcStatusChangeNotificationNeeds(parent, needs)
         assert parent.find("DTC-STATUS-CHANGE-NOTIFICATION-NEEDS/NOTIFICATION-TIME") is None
 
         xml_text = "".join(ET.tostring(child, encoding="unicode") for child in parent)
@@ -413,13 +413,13 @@ class TestDiagnosticValueNeedsHandlers:
             DiagnosticValueNeeds,
         )
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer import ARXMLWriter
+        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         needs = DiagnosticValueNeeds(parent=_autosar_root(), short_name="valueNeeds")
         needs.setProcessingStyle(DiagnosticProcessingStyleEnum().setValue(DiagnosticProcessingStyleEnum.PROCESSING_STYLE_ASYNCHRONOUS_WITH_ERROR))
 
         parent = ET.Element("ROOT")
-        ARXMLWriter().writeDiagnosticValueNeeds(parent, needs)
+        ARXMLWriterR4_0_3().writeDiagnosticValueNeeds(parent, needs)
         assert parent.find("DIAGNOSTIC-VALUE-NEEDS/PROCESSING-STYLE").text == "PROCESSING-STYLE-ASYNCHRONOUS-WITH-ERROR"
 
         xml_text = "".join(ET.tostring(child, encoding="unicode") for child in parent)
@@ -433,11 +433,11 @@ class TestDiagnosticValueNeedsHandlers:
 
         from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticValueNeeds
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer import ARXMLWriter
+        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         needs = DiagnosticValueNeeds(parent=_autosar_root(), short_name="valueNeeds")
         parent = ET.Element("ROOT")
-        ARXMLWriter().writeDiagnosticValueNeeds(parent, needs)
+        ARXMLWriterR4_0_3().writeDiagnosticValueNeeds(parent, needs)
         assert parent.find("DIAGNOSTIC-VALUE-NEEDS/PROCESSING-STYLE") is None
 
         xml_text = "".join(ET.tostring(child, encoding="unicode") for child in parent)

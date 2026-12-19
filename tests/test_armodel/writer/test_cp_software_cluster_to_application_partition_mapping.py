@@ -14,7 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate import System
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SoftwareCluster import CpSoftwareClusterToApplicationPartitionMapping
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -42,7 +42,7 @@ class TestWriteCpSoftwareClusterToApplicationPartitionMapping:
     def test_empty(self):
         mapping = CpSoftwareClusterToApplicationPartitionMapping(None, "mapping")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCpSoftwareClusterToApplicationPartitionMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeCpSoftwareClusterToApplicationPartitionMapping(parent, mapping)
 
         node = parent.find("CP-SOFTWARE-CLUSTER-TO-APPLICATION-PARTITION-MAPPING")
         assert node is not None
@@ -56,7 +56,7 @@ class TestWriteCpSoftwareClusterToApplicationPartitionMapping:
         mapping.setSoftwareClusterRef(_ref("/Clusters/MyCluster", "CP-SOFTWARE-CLUSTER"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCpSoftwareClusterToApplicationPartitionMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeCpSoftwareClusterToApplicationPartitionMapping(parent, mapping)
 
         node = parent.find("CP-SOFTWARE-CLUSTER-TO-APPLICATION-PARTITION-MAPPING")
         children = [child.tag for child in node]
@@ -72,7 +72,7 @@ class TestWriteCpSoftwareClusterToApplicationPartitionMapping:
         mapping.setSoftwareClusterRef(_ref("/Clusters/MyCluster", "CP-SOFTWARE-CLUSTER"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCpSoftwareClusterToApplicationPartitionMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeCpSoftwareClusterToApplicationPartitionMapping(parent, mapping)
 
         reloaded = CpSoftwareClusterToApplicationPartitionMapping(None, "mapping")
         ARXMLParser().readCpSoftwareClusterToApplicationPartitionMapping(_with_ns(parent)[0], reloaded)
@@ -88,7 +88,7 @@ class TestWriteCpSoftwareClusterToApplicationPartitionMapping:
         mapping.setSoftwareClusterRef(_ref("/Clusters/MyCluster", "CP-SOFTWARE-CLUSTER"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMappingSoftwareClusterToApplicationPartitionMappings(parent, system_mapping)
+        ARXMLWriterR4_0_3().writeSystemMappingSoftwareClusterToApplicationPartitionMappings(parent, system_mapping)
 
         wrapper = parent.find("SOFTWARE-CLUSTER-TO-APPLICATION-PARTITION-MAPPINGS")
         assert wrapper is not None

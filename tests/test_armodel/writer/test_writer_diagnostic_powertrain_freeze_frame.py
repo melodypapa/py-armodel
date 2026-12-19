@@ -18,7 +18,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticPowertrainFreezeFrame
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -47,7 +47,7 @@ class TestWriteDiagnosticPowertrainFreezeFrame:
         package.createDiagnosticPowertrainFreezeFrame("Frame1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticPowertrainFreezeFrame(parent, package.getReferrableElement("Frame1", DiagnosticPowertrainFreezeFrame))
+        ARXMLWriterR4_0_3().writeDiagnosticPowertrainFreezeFrame(parent, package.getReferrableElement("Frame1", DiagnosticPowertrainFreezeFrame))
 
         child = parent.find("DIAGNOSTIC-POWERTRAIN-FREEZE-FRAME")
         assert child is not None
@@ -62,7 +62,7 @@ class TestWriteDiagnosticPowertrainFreezeFrame:
         freeze_frame.pidRefs.clear()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticPowertrainFreezeFrame(parent, freeze_frame)
+        ARXMLWriterR4_0_3().writeDiagnosticPowertrainFreezeFrame(parent, freeze_frame)
 
         child = parent.find("DIAGNOSTIC-POWERTRAIN-FREEZE-FRAME")
         assert [c.tag for c in child] == ["SHORT-NAME"]
@@ -73,7 +73,7 @@ class TestWriteDiagnosticPowertrainFreezeFrame:
         freeze_frame = _make_full_freeze_frame()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticPowertrainFreezeFrame(parent, freeze_frame)
+        ARXMLWriterR4_0_3().writeDiagnosticPowertrainFreezeFrame(parent, freeze_frame)
 
         child = parent.find("DIAGNOSTIC-POWERTRAIN-FREEZE-FRAME")
         assert [c.tag for c in child] == ["SHORT-NAME", "PID-REFS"]
@@ -88,7 +88,7 @@ class TestWriteDiagnosticPowertrainFreezeFrame:
         freeze_frame = _make_full_freeze_frame()
 
         parent = ET.Element("PARENT", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeDiagnosticPowertrainFreezeFrame(parent, freeze_frame)
+        ARXMLWriterR4_0_3().writeDiagnosticPowertrainFreezeFrame(parent, freeze_frame)
         xml_text = ET.tostring(parent, encoding="unicode")
 
         reloaded = DiagnosticPowertrainFreezeFrame(AUTOSAR.getInstance(), "Frame1")

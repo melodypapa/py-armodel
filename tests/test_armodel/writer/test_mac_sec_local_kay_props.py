@@ -21,7 +21,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, MacAddressString, PositiveInteger, RefType, String
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SecureCommunication import MacSecLocalKayProps, MacSecProps, MacSecRoleEnum
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -36,7 +36,7 @@ def reset_autosar():
 @pytest.fixture
 def writer():
     AUTOSAR.getInstance().new()
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 @pytest.fixture
@@ -194,7 +194,7 @@ class TestSetMacSecLocalKayPropsWrapper:
 class TestMacSecLocalKayPropsRoundTrip:
     def test_write_and_reparse_round_trip_dedicated_level(self, parser):
         element = ET.Element("MAC-SEC-KAY-CONFIG")
-        ARXMLWriter().writeMacSecLocalKayProps(element, _new_mac_sec_local_kay_props())
+        ARXMLWriterR4_0_3().writeMacSecLocalKayProps(element, _new_mac_sec_local_kay_props())
 
         inner = ET.tostring(element).decode("utf-8")
         namespaced = ET.fromstring(inner.replace(element.tag, "%s xmlns='%s'" % (element.tag, NS), 1))
@@ -209,7 +209,7 @@ class TestMacSecLocalKayPropsRoundTrip:
         props.setTimestamp(DateTime().setValue("2009-07-23T13:38:00Z"))
         props.setKeyServerPriority(_pos_int("16"))
         element = ET.Element("MAC-SEC-KAY-CONFIG")
-        ARXMLWriter().writeMacSecLocalKayProps(element, props)
+        ARXMLWriterR4_0_3().writeMacSecLocalKayProps(element, props)
 
         inner = ET.tostring(element).decode("utf-8")
         namespaced = ET.fromstring(inner.replace(element.tag, "%s xmlns='%s'" % (element.tag, NS), 1))
@@ -224,7 +224,7 @@ class TestMacSecLocalKayPropsRoundTrip:
         props = MacSecProps()
         props.setMacSecKayConfig(_new_mac_sec_local_kay_props())
         element = ET.Element("MAC-SEC-PROPS")
-        ARXMLWriter().writeMacSecProps(element, props)
+        ARXMLWriterR4_0_3().writeMacSecProps(element, props)
 
         inner = ET.tostring(element).decode("utf-8")
         namespaced = ET.fromstring(inner.replace(element.tag, "%s xmlns='%s'" % (element.tag, NS), 1))

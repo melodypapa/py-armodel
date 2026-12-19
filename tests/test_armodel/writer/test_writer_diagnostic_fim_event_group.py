@@ -16,7 +16,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Fim import DiagnosticFimEventGroup
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -37,7 +37,7 @@ class TestWriteDiagnosticFimEventGroup:
         package.createDiagnosticFimEventGroup("FimGroup1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticFimEventGroup(parent, package.getReferrableElement("FimGroup1", DiagnosticFimEventGroup))
+        ARXMLWriterR4_0_3().writeDiagnosticFimEventGroup(parent, package.getReferrableElement("FimGroup1", DiagnosticFimEventGroup))
 
         child = parent.find("DIAGNOSTIC-FIM-EVENT-GROUP")
         assert child is not None
@@ -58,7 +58,7 @@ class TestWriteDiagnosticFimEventGroup:
         fim_event_group.addEventRef(ref2)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticFimEventGroup(parent, fim_event_group)
+        ARXMLWriterR4_0_3().writeDiagnosticFimEventGroup(parent, fim_event_group)
 
         child = parent.find("DIAGNOSTIC-FIM-EVENT-GROUP")
         refs_tag = child.find("EVENT-REFS")

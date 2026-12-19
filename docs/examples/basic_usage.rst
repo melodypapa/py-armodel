@@ -48,7 +48,7 @@ Example 2: Create Simple Component
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
 
    # Initialize AUTOSAR
    document = AUTOSAR.getInstance()
@@ -63,7 +63,7 @@ Example 2: Create Simple Component
    component.setCategory('APPLICATION')
 
    # Write to file
-   writer = ARXMLWriter()
+   writer = ARXMLWriterFactory.create_for_document(document)
    writer.save('simple_component.arxml', document)
 
    print("Created simple_component.arxml")
@@ -74,7 +74,7 @@ Example 3: Add Ports to Component
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
    from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import TRefType
 
    # Initialize AUTOSAR
@@ -113,7 +113,7 @@ Example 3: Add Ports to Component
    required_port.setRequiredInterfaceTRef(interface_ref)
 
    # Write to file
-   writer = ARXMLWriter()
+   writer = ARXMLWriterFactory.create_for_document(document)
    writer.save('component_with_ports.arxml', document)
 
    print("Created component_with_ports.arxml")
@@ -205,7 +205,7 @@ Example 6: Read and Write ARXML
 
    from armodel import AUTOSAR
    from armodel.parser import ARXMLParser
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
 
    document = AUTOSAR.getInstance()
    document.clear()
@@ -219,7 +219,7 @@ Example 6: Read and Write ARXML
    # ... modifications ...
 
    # Write ARXML
-   writer = ARXMLWriter()
+   writer = ARXMLWriterFactory.create_for_document(document)
    writer.save('output.arxml', document)
 
    print("Read from input.arxml and wrote to output.arxml")
@@ -299,7 +299,7 @@ Reading a file and writing it back with py-armodel normalizes the XML layout:
 
    from armodel import AUTOSAR
    from armodel.parser import ARXMLParser
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
 
    document = AUTOSAR.getInstance()
    document.clear()
@@ -310,7 +310,7 @@ Reading a file and writing it back with py-armodel normalizes the XML layout:
    parser.load('input.arxml', document)
 
    # Write it back (the ``arxml-format`` CLI tool does the same)
-   writer = ARXMLWriter()
+   writer = ARXMLWriterFactory.create_for_document(document)
    writer.save('formatted.arxml', document)
 
    print("Formatted ARXML written to formatted.arxml")

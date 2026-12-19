@@ -14,7 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import VariableDataPrototypeInSystemInstanceRef
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SignalPaths import SwcToSwcSignal
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -42,7 +42,7 @@ class TestWriteSwcToSwcSignal:
     def test_empty_no_wrapper(self):
         signal = SwcToSwcSignal()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSwcToSwcSignal(parent, signal)
+        ARXMLWriterR4_0_3().writeSwcToSwcSignal(parent, signal)
 
         node = parent.find("SWC-TO-SWC-SIGNAL")
         assert node is not None
@@ -59,7 +59,7 @@ class TestWriteSwcToSwcSignal:
         signal.addDataElementIRef(iref2)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSwcToSwcSignal(parent, signal)
+        ARXMLWriterR4_0_3().writeSwcToSwcSignal(parent, signal)
 
         node = parent.find("SWC-TO-SWC-SIGNAL")
         wrapper = node.find("DATA-ELEMENT-IREFS")
@@ -81,7 +81,7 @@ class TestWriteSwcToSwcSignal:
         signal.addDataElementIRef(iref2)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSwcToSwcSignal(parent, signal)
+        ARXMLWriterR4_0_3().writeSwcToSwcSignal(parent, signal)
 
         reloaded = SwcToSwcSignal()
         ARXMLParser().readSwcToSwcSignal(_with_ns(parent)[0], reloaded)
@@ -96,7 +96,7 @@ class TestWriteSwcToSwcSignal:
     def test_round_trip_empty(self):
         signal = SwcToSwcSignal()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSwcToSwcSignal(parent, signal)
+        ARXMLWriterR4_0_3().writeSwcToSwcSignal(parent, signal)
 
         reloaded = SwcToSwcSignal()
         ARXMLParser().readSwcToSwcSignal(_with_ns(parent)[0], reloaded)

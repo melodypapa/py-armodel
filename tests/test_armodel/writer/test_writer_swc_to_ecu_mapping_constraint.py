@@ -20,7 +20,7 @@ from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -62,7 +62,7 @@ def _constraint_type(value: str) -> SwcToEcuMappingConstraintType:
 
 class TestWriteSwcToEcuMappingConstraint:
     def test_validation_is_on(self):
-        assert ARXMLWriter().options["validate"] is not False
+        assert ARXMLWriterR4_0_3().options["validate"] is not False
         assert ARXMLParser().options["validate"] is not False
 
     def test_round_trip_via_system_mapping(self):
@@ -79,7 +79,7 @@ class TestWriteSwcToEcuMappingConstraint:
         mapping.addMappingConstraint(constraint)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
         node = parent.find("SYSTEM-MAPPING/MAPPING-CONSTRAINTS/SWC-TO-ECU-MAPPING-CONSTRAINT")
         assert node is not None
@@ -116,7 +116,7 @@ class TestWriteSwcToEcuMappingConstraint:
         mapping.addMappingConstraint(SwcToEcuMappingConstraint())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
         node = parent.find("SYSTEM-MAPPING/MAPPING-CONSTRAINTS/SWC-TO-ECU-MAPPING-CONSTRAINT")
         assert node is not None

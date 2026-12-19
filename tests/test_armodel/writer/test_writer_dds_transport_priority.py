@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import DdsTransportPriority
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, PositiveInteger, String
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -41,7 +41,7 @@ class TestWriteDdsTransportPriority:
     def test_write_emits_element_and_member(self):
         """Test that the writer emits the object element with the group member."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsTransportPriority(parent, _new_transport_priority())
+        ARXMLWriterR4_0_3().writeDdsTransportPriority(parent, _new_transport_priority())
         node = parent.find("TRANSPORT-PRIORITY")
         assert node is not None
         assert node.find("TRANSPORT-PRIORITY").text == "4"
@@ -49,7 +49,7 @@ class TestWriteDdsTransportPriority:
     def test_write_emits_ar_object_attributes(self):
         """Test that the S/T attributeGroup is emitted via the base helper."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsTransportPriority(parent, _new_transport_priority())
+        ARXMLWriterR4_0_3().writeDdsTransportPriority(parent, _new_transport_priority())
         node = parent.find("TRANSPORT-PRIORITY")
         assert node.attrib["S"] == "5"
         assert node.attrib["T"] == "2025-04-04T00:00:00Z"
@@ -57,7 +57,7 @@ class TestWriteDdsTransportPriority:
     def test_write_empty_omits_members(self):
         """Test that an empty object emits no member elements."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsTransportPriority(parent, DdsTransportPriority())
+        ARXMLWriterR4_0_3().writeDdsTransportPriority(parent, DdsTransportPriority())
         node = parent.find("TRANSPORT-PRIORITY")
         assert node is not None
         assert len(list(node)) == 0
@@ -65,7 +65,7 @@ class TestWriteDdsTransportPriority:
     def test_round_trip_preserves_values(self):
         """Test the full write → parse round-trip preserves field values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsTransportPriority(parent, _new_transport_priority())
+        ARXMLWriterR4_0_3().writeDdsTransportPriority(parent, _new_transport_priority())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 

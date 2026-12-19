@@ -8,7 +8,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import NmCoordinator, NmEcu
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -95,7 +95,7 @@ _SPEC_ELEMENT_ORDER = [
 class TestWriteNmEcu:
     def test_write_nm_ecu_element_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmEcu(parent, _new_ecu())
+        ARXMLWriterR4_0_3().writeNmEcu(parent, _new_ecu())
         nm_ecu_element = parent.find("NM-ECU")
         tags = [child.tag for child in nm_ecu_element if child.tag != "SHORT-NAME"]
         assert tags == _SPEC_ELEMENT_ORDER
@@ -105,7 +105,7 @@ class TestWriteNmEcu:
 
     def test_write_nm_ecu_round_trip_field_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmEcu(parent, _new_ecu())
+        ARXMLWriterR4_0_3().writeNmEcu(parent, _new_ecu())
         parent.set("xmlns", NS)
         root = ET.fromstring(ET.tostring(parent, encoding="unicode")).find("{%s}NM-ECU" % NS)
         ecu = NmEcu(MockParent(), "NmEcu")
@@ -131,7 +131,7 @@ class TestWriteNmEcu:
         ecu = _new_ecu()
         ecu.setVariationPoint(_vp("VP1"))
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmEcu(parent, ecu)
+        ARXMLWriterR4_0_3().writeNmEcu(parent, ecu)
         nm_ecu_element = parent.find("NM-ECU")
         tags = [child.tag for child in nm_ecu_element if child.tag != "SHORT-NAME"]
         assert tags == _SPEC_ELEMENT_ORDER + ["VARIATION-POINT"]
@@ -141,7 +141,7 @@ class TestWriteNmEcu:
         ecu = _new_ecu()
         ecu.setVariationPoint(_vp("VP1"))
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmEcu(parent, ecu)
+        ARXMLWriterR4_0_3().writeNmEcu(parent, ecu)
         parent.set("xmlns", NS)
         root = ET.fromstring(ET.tostring(parent, encoding="unicode")).find("{%s}NM-ECU" % NS)
         parsed = NmEcu(MockParent(), "NmEcu")

@@ -23,7 +23,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticDataIdentifierSet
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -53,7 +53,7 @@ class TestWriteDiagnosticDataIdentifierSet:
         data_identifier_set.addDataIdentifierRef(_data_identifier_ref("/AUTOSAR/DiagnosticDataIdentifiers/DID2"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticDataIdentifierSet(parent, data_identifier_set)
+        ARXMLWriterR4_0_3().writeDiagnosticDataIdentifierSet(parent, data_identifier_set)
 
         child = parent.find("DIAGNOSTIC-DATA-IDENTIFIER-SET")
         assert child is not None
@@ -72,7 +72,7 @@ class TestWriteDiagnosticDataIdentifierSet:
         package.createDiagnosticDataIdentifierSet("Set1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticDataIdentifierSet(parent, package.getReferrableElement("Set1", DiagnosticDataIdentifierSet))
+        ARXMLWriterR4_0_3().writeDiagnosticDataIdentifierSet(parent, package.getReferrableElement("Set1", DiagnosticDataIdentifierSet))
 
         child = parent.find("DIAGNOSTIC-DATA-IDENTIFIER-SET")
         assert child is not None
@@ -86,7 +86,7 @@ class TestWriteDiagnosticDataIdentifierSet:
         data_identifier_set.addDataIdentifierRef(_data_identifier_ref("/AUTOSAR/DiagnosticDataIdentifiers/DID1"))
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, data_identifier_set)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, data_identifier_set)
 
         child = parent.find("DIAGNOSTIC-DATA-IDENTIFIER-SET")
         assert child is not None
@@ -103,7 +103,7 @@ class TestWriteDiagnosticDataIdentifierSet:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)
@@ -128,7 +128,7 @@ class TestWriteDiagnosticDataIdentifierSet:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

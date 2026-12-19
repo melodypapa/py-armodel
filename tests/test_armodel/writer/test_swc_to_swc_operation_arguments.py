@@ -14,7 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import OperationInSystemInstanceRef
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SignalPaths import SwcToSwcOperationArguments, SwcToSwcOperationArgumentsDirectionEnum
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -42,7 +42,7 @@ class TestWriteSwcToSwcOperationArguments:
     def test_empty(self):
         arguments = SwcToSwcOperationArguments()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSwcToSwcOperationArguments(parent, arguments)
+        ARXMLWriterR4_0_3().writeSwcToSwcOperationArguments(parent, arguments)
 
         node = parent.find("SWC-TO-SWC-OPERATION-ARGUMENTS")
         assert node is not None
@@ -63,7 +63,7 @@ class TestWriteSwcToSwcOperationArguments:
         arguments.addOperationIRef(iref2)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSwcToSwcOperationArguments(parent, arguments)
+        ARXMLWriterR4_0_3().writeSwcToSwcOperationArguments(parent, arguments)
 
         node = parent.find("SWC-TO-SWC-OPERATION-ARGUMENTS")
         assert node.find("DIRECTION").text == "IN"
@@ -88,7 +88,7 @@ class TestWriteSwcToSwcOperationArguments:
         arguments.addOperationIRef(iref2)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSwcToSwcOperationArguments(parent, arguments)
+        ARXMLWriterR4_0_3().writeSwcToSwcOperationArguments(parent, arguments)
 
         reloaded = SwcToSwcOperationArguments()
         ARXMLParser().readSwcToSwcOperationArguments(_with_ns(parent)[0], reloaded)
@@ -104,7 +104,7 @@ class TestWriteSwcToSwcOperationArguments:
     def test_round_trip_empty(self):
         arguments = SwcToSwcOperationArguments()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSwcToSwcOperationArguments(parent, arguments)
+        ARXMLWriterR4_0_3().writeSwcToSwcOperationArguments(parent, arguments)
 
         reloaded = SwcToSwcOperationArguments()
         ARXMLParser().readSwcToSwcOperationArguments(_with_ns(parent)[0], reloaded)

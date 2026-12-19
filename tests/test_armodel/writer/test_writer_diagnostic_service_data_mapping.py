@@ -19,7 +19,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticParameterElementAccess, DiagnosticServiceDataMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -40,7 +40,7 @@ class TestWriteDiagnosticServiceDataMapping:
         package.createDiagnosticServiceDataMapping("Mapping1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticServiceDataMapping(parent, package.getReferrableElement("Mapping1", DiagnosticServiceDataMapping))
+        ARXMLWriterR4_0_3().writeDiagnosticServiceDataMapping(parent, package.getReferrableElement("Mapping1", DiagnosticServiceDataMapping))
 
         child = parent.find("DIAGNOSTIC-SERVICE-DATA-MAPPING")
         assert child is not None
@@ -61,7 +61,7 @@ class TestWriteDiagnosticServiceDataMapping:
         mapping.setDiagnosticParameterRef(RefType().setValue("/AUTOSAR/ParamIdents/Ident1").setDest("DIAGNOSTIC-PARAMETER-IDENT"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticServiceDataMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeDiagnosticServiceDataMapping(parent, mapping)
 
         child = parent.find("DIAGNOSTIC-SERVICE-DATA-MAPPING")
         assert [c.tag for c in child] == [

@@ -22,7 +22,7 @@ import pytest
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import DiagnosticControlEnableMaskBit
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -54,7 +54,7 @@ class TestWriteDiagnosticControlEnableMaskBit:
 
     def _write(self, mask_bit: DiagnosticControlEnableMaskBit) -> ET.Element:
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticControlEnableMaskBit(parent, mask_bit)
+        ARXMLWriterR4_0_3().writeDiagnosticControlEnableMaskBit(parent, mask_bit)
         return parent.find("DIAGNOSTIC-CONTROL-ENABLE-MASK-BIT")
 
     def test_write_bit_number(self):

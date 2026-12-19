@@ -13,7 +13,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import J1939NmEcu, NmEcu
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -33,7 +33,7 @@ class MockParent(ARObject):
 class TestWriteJ1939NmEcu:
     def test_write_empty_element(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeJ1939NmEcu(parent, J1939NmEcu())
+        ARXMLWriterR4_0_3().writeJ1939NmEcu(parent, J1939NmEcu())
         node = parent.find("J-1939-NM-ECU")
         assert node is not None
         assert len(list(node)) == 0
@@ -42,14 +42,14 @@ class TestWriteJ1939NmEcu:
         nm_ecu = NmEcu(MockParent(), "NmEcu1")
         nm_ecu.addBusDependentNmEcu(J1939NmEcu())
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeBusDependentNmEcus(parent, nm_ecu)
+        ARXMLWriterR4_0_3().writeBusDependentNmEcus(parent, nm_ecu)
         assert parent.find("BUS-DEPENDENT-NM-ECUS/J-1939-NM-ECU") is not None
 
     def test_round_trip_preserves_type(self):
         nm_ecu = NmEcu(MockParent(), "NmEcu1")
         nm_ecu.addBusDependentNmEcu(J1939NmEcu())
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeBusDependentNmEcus(parent, nm_ecu)
+        ARXMLWriterR4_0_3().writeBusDependentNmEcus(parent, nm_ecu)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
 

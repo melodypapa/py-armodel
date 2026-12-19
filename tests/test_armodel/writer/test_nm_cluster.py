@@ -15,7 +15,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, Integer, PositiveInteger, RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import CanNmCluster, NmNode
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -81,13 +81,13 @@ def _new_cluster():
 class TestWriteNmCluster:
     def test_write_all_fields_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmCluster(parent, _new_cluster())
+        ARXMLWriterR4_0_3().writeNmCluster(parent, _new_cluster())
         tags = [child.tag for child in parent]
         assert tags[tags.index("COMMUNICATION-CLUSTER-REF") :] == NM_ELEMENT_ORDER
 
     def test_write_field_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmCluster(parent, _new_cluster())
+        ARXMLWriterR4_0_3().writeNmCluster(parent, _new_cluster())
 
         ref = parent.find("COMMUNICATION-CLUSTER-REF")
         assert ref.text == "/Clusters/Can1"
@@ -105,14 +105,14 @@ class TestWriteNmCluster:
 
     def test_write_empty_cluster_omits_optional_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmCluster(parent, CanNmCluster(MockParent(), "Empty"))
+        ARXMLWriterR4_0_3().writeNmCluster(parent, CanNmCluster(MockParent(), "Empty"))
         tags = [child.tag for child in parent]
         for element_name in NM_ELEMENT_ORDER:
             assert element_name not in tags
 
     def test_round_trip_preserves_all_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmCluster(parent, _new_cluster())
+        ARXMLWriterR4_0_3().writeNmCluster(parent, _new_cluster())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
 

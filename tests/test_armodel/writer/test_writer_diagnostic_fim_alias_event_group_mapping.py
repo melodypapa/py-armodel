@@ -12,7 +12,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticFimAliasEventGroupMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -33,7 +33,7 @@ class TestWriteDiagnosticFimAliasEventGroupMapping:
         package.createDiagnosticFimAliasEventGroupMapping("M1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticFimAliasEventGroupMapping(parent, package.getReferrableElement("M1", DiagnosticFimAliasEventGroupMapping))
+        ARXMLWriterR4_0_3().writeDiagnosticFimAliasEventGroupMapping(parent, package.getReferrableElement("M1", DiagnosticFimAliasEventGroupMapping))
 
         child = parent.find("DIAGNOSTIC-FIM-ALIAS-EVENT-GROUP-MAPPING")
         assert child is not None
@@ -48,7 +48,7 @@ class TestWriteDiagnosticFimAliasEventGroupMapping:
         mapping.setAliasEventRef(RefType().setValue("/AUTOSAR/AliasEvent1"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticFimAliasEventGroupMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeDiagnosticFimAliasEventGroupMapping(parent, mapping)
 
         child = parent.find("DIAGNOSTIC-FIM-ALIAS-EVENT-GROUP-MAPPING")
         assert [c.tag for c in child] == ["SHORT-NAME", "ACTUAL-EVENT-REF", "ALIAS-EVENT-REF"]

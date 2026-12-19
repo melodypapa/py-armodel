@@ -15,7 +15,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import ModuleCon
 from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import ConfigurationVariant
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.validation.validator import ARXMLValidator
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 R3_XSD = Path(__file__).resolve().parents[3] / "src/armodel/validation/schemas/R3.2.3/AUTOSAR.xsd"
 _XS = "{http://www.w3.org/2001/XMLSchema}"
@@ -53,7 +53,7 @@ def _write_variant(path, token):
     package = document.createARPackage("CvPkg")
     module_configuration = package.createModuleConfiguration("Os")
     module_configuration.setImplementationConfigVariant(ConfigurationVariant().setValue(token))
-    ARXMLWriter().save(str(path), document)
+    ARXMLWriterR4_0_3().save(str(path), document)
     return path.read_bytes()
 
 

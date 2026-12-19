@@ -51,7 +51,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition.InstanceRefs import ComponentInCompositionInstanceRef
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _round_trip(element: ET.Element) -> ET.Element:
@@ -86,7 +86,7 @@ class TestWriteAgeConstraint:
         constraint.setScopeRef(RefType().setValue("/AUTOSAR/TdEvent").setDest("TIMING-DESCRIPTION-EVENT"))
 
         element = ET.Element("AGE-CONSTRAINT")
-        ARXMLWriter().writeAgeConstraint(element, constraint)
+        ARXMLWriterR4_0_3().writeAgeConstraint(element, constraint)
         maximum_idx = list(element).index(element.find("MAXIMUM"))
         minimum_idx = list(element).index(element.find("MINIMUM"))
         assert maximum_idx < minimum_idx
@@ -110,7 +110,7 @@ class TestWriteAgeConstraint:
         constraint = AgeConstraint(parent, "Age1")
 
         element = ET.Element("AGE-CONSTRAINT")
-        ARXMLWriter().writeAgeConstraint(element, constraint)
+        ARXMLWriterR4_0_3().writeAgeConstraint(element, constraint)
         assert element.find("MAXIMUM") is None
         assert element.find("MINIMUM") is None
         assert element.find("SCOPE-REF") is None
@@ -128,7 +128,7 @@ class TestWriteAgeConstraint:
         constraint.setTimingConditionRef(RefType().setValue("/AUTOSAR/Cond1").setDest("TIMING-CONDITION"))
 
         element = ET.Element("AGE-CONSTRAINT")
-        ARXMLWriter().writeAgeConstraint(element, constraint)
+        ARXMLWriterR4_0_3().writeAgeConstraint(element, constraint)
 
         reloaded = AgeConstraint(parent, "Age1")
         ARXMLParser().readAgeConstraint(_round_trip(element), reloaded)
@@ -153,7 +153,7 @@ class TestWriteLatencyTimingConstraint:
         constraint.setScopeRef(RefType().setValue("/AUTOSAR/Chain").setDest("TIMING-DESCRIPTION-EVENT-CHAIN"))
 
         element = ET.Element("LATENCY-TIMING-CONSTRAINT")
-        ARXMLWriter().writeLatencyTimingConstraint(element, constraint)
+        ARXMLWriterR4_0_3().writeLatencyTimingConstraint(element, constraint)
         type_idx = list(element).index(element.find("LATENCY-CONSTRAINT-TYPE"))
         scope_idx = list(element).index(element.find("SCOPE-REF"))
         min_idx = list(element).index(element.find("MINIMUM"))
@@ -178,7 +178,7 @@ class TestWriteLatencyTimingConstraint:
         constraint = LatencyTimingConstraint(parent, "Latency1")
 
         element = ET.Element("LATENCY-TIMING-CONSTRAINT")
-        ARXMLWriter().writeLatencyTimingConstraint(element, constraint)
+        ARXMLWriterR4_0_3().writeLatencyTimingConstraint(element, constraint)
         assert element.find("LATENCY-CONSTRAINT-TYPE") is None
         assert element.find("SCOPE-REF") is None
         assert element.find("MINIMUM") is None
@@ -210,7 +210,7 @@ class TestWriteOffsetTimingConstraint:
         constraint.setTargetRef(RefType().setValue("/AUTOSAR/TgtEvent").setDest("TIMING-DESCRIPTION-EVENT"))
 
         element = ET.Element("OFFSET-TIMING-CONSTRAINT")
-        ARXMLWriter().writeOffsetTimingConstraint(element, constraint)
+        ARXMLWriterR4_0_3().writeOffsetTimingConstraint(element, constraint)
         source_idx = list(element).index(element.find("SOURCE-REF"))
         target_idx = list(element).index(element.find("TARGET-REF"))
         min_idx = list(element).index(element.find("MINIMUM"))
@@ -232,7 +232,7 @@ class TestWriteOffsetTimingConstraint:
         constraint = OffsetTimingConstraint(parent, "Offset1")
 
         element = ET.Element("OFFSET-TIMING-CONSTRAINT")
-        ARXMLWriter().writeOffsetTimingConstraint(element, constraint)
+        ARXMLWriterR4_0_3().writeOffsetTimingConstraint(element, constraint)
         assert element.find("SOURCE-REF") is None
         assert element.find("TARGET-REF") is None
         assert element.find("MINIMUM") is None
@@ -261,7 +261,7 @@ class TestWriteOffsetTimingConstraint:
         extension.addTimingRequirement(requirement)
 
         element = ET.Element("SWC-TIMING")
-        ARXMLWriter().writeTimingExtension(element, extension)
+        ARXMLWriterR4_0_3().writeTimingExtension(element, extension)
         guarantees_tag = element.find("TIMING-GUARANTEES")
         assert guarantees_tag is not None
         assert guarantees_tag.find("OFFSET-TIMING-CONSTRAINT") is not None
@@ -306,7 +306,7 @@ class TestWriteSynchronizationTimingConstraint:
         constraint.setTolerance(_mdt("0", "500"))
 
         element = ET.Element("SYNCHRONIZATION-TIMING-CONSTRAINT")
-        ARXMLWriter().writeSynchronizationTimingConstraint(element, constraint)
+        ARXMLWriterR4_0_3().writeSynchronizationTimingConstraint(element, constraint)
         kind_idx = list(element).index(element.find("EVENT-OCCURRENCE-KIND"))
         scope_events_idx = list(element).index(element.find("SCOPE-EVENT-REFS"))
         scopes_idx = list(element).index(element.find("SCOPE-REFS"))
@@ -348,7 +348,7 @@ class TestWriteSynchronizationTimingConstraint:
         constraint = SynchronizationTimingConstraint(parent, "Sync1")
 
         element = ET.Element("SYNCHRONIZATION-TIMING-CONSTRAINT")
-        ARXMLWriter().writeSynchronizationTimingConstraint(element, constraint)
+        ARXMLWriterR4_0_3().writeSynchronizationTimingConstraint(element, constraint)
         assert element.find("EVENT-OCCURRENCE-KIND") is None
         assert element.find("SCOPE-EVENT-REFS") is None
         assert element.find("SCOPE-REFS") is None
@@ -380,7 +380,7 @@ class TestWriteSynchronizationTimingConstraint:
         extension.addTimingRequirement(requirement)
 
         element = ET.Element("SWC-TIMING")
-        ARXMLWriter().writeTimingExtension(element, extension)
+        ARXMLWriterR4_0_3().writeTimingExtension(element, extension)
         guarantees_tag = element.find("TIMING-GUARANTEES")
         assert guarantees_tag is not None
         assert guarantees_tag.find("SYNCHRONIZATION-TIMING-CONSTRAINT") is not None
@@ -426,7 +426,7 @@ class TestWritePeriodicEventTriggering:
         constraint.setEventRef(RefType().setValue("/AUTOSAR/TdEvent").setDest("TIMING-DESCRIPTION-EVENT"))
 
         element = ET.Element("PERIODIC-EVENT-TRIGGERING")
-        ARXMLWriter().writePeriodicEventTriggering(element, constraint)
+        ARXMLWriterR4_0_3().writePeriodicEventTriggering(element, constraint)
         event_ref_idx = list(element).index(element.find("EVENT-REF"))
         min_iat_idx = list(element).index(element.find("MINIMUM-INTER-ARRIVAL-TIME"))
         jitter_idx = list(element).index(element.find("JITTER"))
@@ -452,7 +452,7 @@ class TestWritePeriodicEventTriggering:
         constraint = PeriodicEventTriggering(parent, "Periodic1")
 
         element = ET.Element("PERIODIC-EVENT-TRIGGERING")
-        ARXMLWriter().writePeriodicEventTriggering(element, constraint)
+        ARXMLWriterR4_0_3().writePeriodicEventTriggering(element, constraint)
         assert element.find("EVENT-REF") is None
         assert element.find("MINIMUM-INTER-ARRIVAL-TIME") is None
         assert element.find("JITTER") is None
@@ -482,7 +482,7 @@ class TestWriteSporadicEventTriggering:
         constraint.setPeriod(_mdt("0", "40"))
 
         element = ET.Element("SPORADIC-EVENT-TRIGGERING")
-        ARXMLWriter().writeSporadicEventTriggering(element, constraint)
+        ARXMLWriterR4_0_3().writeSporadicEventTriggering(element, constraint)
         min_iat_idx = list(element).index(element.find("MINIMUM-INTER-ARRIVAL-TIME"))
         max_iat_idx = list(element).index(element.find("MAXIMUM-INTER-ARRIVAL-TIME"))
         jitter_idx = list(element).index(element.find("JITTER"))
@@ -503,7 +503,7 @@ class TestWriteSporadicEventTriggering:
         constraint = SporadicEventTriggering(parent, "Sporadic1")
 
         element = ET.Element("SPORADIC-EVENT-TRIGGERING")
-        ARXMLWriter().writeSporadicEventTriggering(element, constraint)
+        ARXMLWriterR4_0_3().writeSporadicEventTriggering(element, constraint)
         assert element.find("MINIMUM-INTER-ARRIVAL-TIME") is None
         assert element.find("MAXIMUM-INTER-ARRIVAL-TIME") is None
         assert element.find("JITTER") is None
@@ -534,7 +534,7 @@ class TestWriteConcretePatternEventTriggering:
         constraint.setPatternPeriod(_mdt("0", "200"))
 
         element = ET.Element("CONCRETE-PATTERN-EVENT-TRIGGERING")
-        ARXMLWriter().writeConcretePatternEventTriggering(element, constraint)
+        ARXMLWriterR4_0_3().writeConcretePatternEventTriggering(element, constraint)
         pattern_jitter_idx = list(element).index(element.find("PATTERN-JITTER"))
         pattern_period_idx = list(element).index(element.find("PATTERN-PERIOD"))
         offsets_idx = list(element).index(element.find("OFFSETS"))
@@ -562,7 +562,7 @@ class TestWriteConcretePatternEventTriggering:
         constraint = ConcretePatternEventTriggering(parent, "Concrete1")
 
         element = ET.Element("CONCRETE-PATTERN-EVENT-TRIGGERING")
-        ARXMLWriter().writeConcretePatternEventTriggering(element, constraint)
+        ARXMLWriterR4_0_3().writeConcretePatternEventTriggering(element, constraint)
         assert element.find("OFFSETS") is None
         assert element.find("PATTERN-JITTER") is None
         assert element.find("PATTERN-LENGTH") is None
@@ -594,7 +594,7 @@ class TestWriteBurstPatternEventTriggering:
         constraint.setPatternPeriod(_mdt("0", "80"))
 
         element = ET.Element("BURST-PATTERN-EVENT-TRIGGERING")
-        ARXMLWriter().writeBurstPatternEventTriggering(element, constraint)
+        ARXMLWriterR4_0_3().writeBurstPatternEventTriggering(element, constraint)
         max_occ_idx = list(element).index(element.find("MAX-NUMBER-OF-OCCURRENCES"))
         min_iat_idx = list(element).index(element.find("MINIMUM-INTER-ARRIVAL-TIME"))
         pattern_jitter_idx = list(element).index(element.find("PATTERN-JITTER"))
@@ -620,7 +620,7 @@ class TestWriteBurstPatternEventTriggering:
         constraint = BurstPatternEventTriggering(parent, "Burst1")
 
         element = ET.Element("BURST-PATTERN-EVENT-TRIGGERING")
-        ARXMLWriter().writeBurstPatternEventTriggering(element, constraint)
+        ARXMLWriterR4_0_3().writeBurstPatternEventTriggering(element, constraint)
         assert element.find("MAX-NUMBER-OF-OCCURRENCES") is None
         assert element.find("MINIMUM-INTER-ARRIVAL-TIME") is None
         assert element.find("MIN-NUMBER-OF-OCCURRENCES") is None
@@ -664,7 +664,7 @@ class TestWriteArbitraryEventTriggering:
         constraint.setEventRef(RefType().setValue("/AUTOSAR/TdEvent").setDest("TIMING-DESCRIPTION-EVENT"))
 
         element = ET.Element("ARBITRARY-EVENT-TRIGGERING")
-        ARXMLWriter().writeArbitraryEventTriggering(element, constraint)
+        ARXMLWriterR4_0_3().writeArbitraryEventTriggering(element, constraint)
         minimum_distances_idx = list(element).index(element.find("MINIMUM-DISTANCES"))
         maximum_distances_idx = list(element).index(element.find("MAXIMUM-DISTANCES"))
         confidence_intervals_idx = list(element).index(element.find("CONFIDENCE-INTERVALS"))
@@ -709,7 +709,7 @@ class TestWriteArbitraryEventTriggering:
         constraint = ArbitraryEventTriggering(parent, "Arbitrary1")
 
         element = ET.Element("ARBITRARY-EVENT-TRIGGERING")
-        ARXMLWriter().writeArbitraryEventTriggering(element, constraint)
+        ARXMLWriterR4_0_3().writeArbitraryEventTriggering(element, constraint)
         assert element.find("MINIMUM-DISTANCES") is None
         assert element.find("MAXIMUM-DISTANCES") is None
         assert element.find("CONFIDENCE-INTERVALS") is None
@@ -746,7 +746,7 @@ class TestWriteExecutionOrderConstraint:
         constraint.setPermitMultipleReferencesToEE(Boolean().setValue("true"))
 
         root = ET.Element("TIMING-REQUIREMENTS")
-        ARXMLWriter().writeExecutionOrderConstraint(root, constraint)
+        ARXMLWriterR4_0_3().writeExecutionOrderConstraint(root, constraint)
         element = root.find("EXECUTION-ORDER-CONSTRAINT")
         base_idx = list(element).index(element.find("BASE-COMPOSITION-REF"))
         type_idx = list(element).index(element.find("EXECUTION-ORDER-CONSTRAINT-TYPE"))
@@ -793,7 +793,7 @@ class TestWriteExecutionOrderConstraint:
         constraint.setPermitMultipleReferencesToEE(Boolean().setValue("true"))
 
         root = ET.Element("TIMING-REQUIREMENTS")
-        ARXMLWriter().writeExecutionOrderConstraint(root, constraint)
+        ARXMLWriterR4_0_3().writeExecutionOrderConstraint(root, constraint)
         element = root.find("EXECUTION-ORDER-CONSTRAINT")
 
         reloaded_element = _round_trip(element)
@@ -812,7 +812,7 @@ class TestWriteExecutionOrderConstraint:
         constraint = ExecutionOrderConstraint(parent, "Eoc1")
 
         root = ET.Element("TIMING-REQUIREMENTS")
-        ARXMLWriter().writeExecutionOrderConstraint(root, constraint)
+        ARXMLWriterR4_0_3().writeExecutionOrderConstraint(root, constraint)
         element = root.find("EXECUTION-ORDER-CONSTRAINT")
         assert element.find("BASE-COMPOSITION-REF") is None
         assert element.find("EXECUTION-ORDER-CONSTRAINT-TYPE") is None
@@ -851,7 +851,7 @@ class TestWriteExecutionTimeConstraint:
         constraint.setMinimum(_mdt("0", "20"))
 
         element = ET.Element("EXECUTION-TIME-CONSTRAINT")
-        ARXMLWriter().writeExecutionTimeConstraint(element, constraint)
+        ARXMLWriterR4_0_3().writeExecutionTimeConstraint(element, constraint)
         iref_idx = list(element).index(element.find("COMPONENT-IREF"))
         exec_idx = list(element).index(element.find("EXECUTABLE-REF"))
         type_idx = list(element).index(element.find("EXECUTION-TIME-TYPE"))
@@ -881,7 +881,7 @@ class TestWriteExecutionTimeConstraint:
         constraint = ExecutionTimeConstraint(parent, "ExecTime1")
 
         element = ET.Element("EXECUTION-TIME-CONSTRAINT")
-        ARXMLWriter().writeExecutionTimeConstraint(element, constraint)
+        ARXMLWriterR4_0_3().writeExecutionTimeConstraint(element, constraint)
         assert element.find("COMPONENT-IREF") is None
         assert element.find("EXECUTABLE-REF") is None
         assert element.find("EXECUTION-TIME-TYPE") is None
@@ -915,7 +915,7 @@ class TestWriteSynchronizationPointConstraint:
         constraint.addTargetEventRef(RefType().setValue("/AUTOSAR/Evt3").setDest("TIMING-DESCRIPTION-EVENT"))
 
         element = ET.Element("SYNCHRONIZATION-POINT-CONSTRAINT")
-        ARXMLWriter().writeSynchronizationPointConstraint(element, constraint)
+        ARXMLWriterR4_0_3().writeSynchronizationPointConstraint(element, constraint)
         source_eec_idx = list(element).index(element.find("SOURCE-EEC-REFS"))
         source_event_idx = list(element).index(element.find("SOURCE-EVENT-REFS"))
         target_eec_idx = list(element).index(element.find("TARGET-EEC-REFS"))
@@ -954,7 +954,7 @@ class TestWriteSynchronizationPointConstraint:
         constraint = SynchronizationPointConstraint(parent, "SyncPoint1")
 
         element = ET.Element("SYNCHRONIZATION-POINT-CONSTRAINT")
-        ARXMLWriter().writeSynchronizationPointConstraint(element, constraint)
+        ARXMLWriterR4_0_3().writeSynchronizationPointConstraint(element, constraint)
         assert element.find("SOURCE-EEC-REFS") is None
         assert element.find("SOURCE-EVENT-REFS") is None
         assert element.find("TARGET-EEC-REFS") is None
@@ -993,7 +993,7 @@ class TestWriteSwcTiming:
         timing.setBehaviorRef(RefType().setValue("/AUTOSAR/Swc/IB").setDest("SWC-INTERNAL-BEHAVIOR"))
 
         wrapper = ET.Element("ROOT")
-        ARXMLWriter().writeSwcTiming(wrapper, timing)
+        ARXMLWriterR4_0_3().writeSwcTiming(wrapper, timing)
         element = wrapper[0]
         assert element.tag == "SWC-TIMING"
         assert element.find("SHORT-NAME").text == "Timing1"
@@ -1048,7 +1048,7 @@ class TestWriteSwcTiming:
         timing = SwcTiming(parent, "Timing1")
 
         element = ET.Element("SWC-TIMING")
-        ARXMLWriter().writeSwcTiming(element, timing)
+        ARXMLWriterR4_0_3().writeSwcTiming(element, timing)
         assert element.find("TIMING-CLOCKS") is None
         assert element.find("TIMING-CLOCK-SYNC-ACCURACYS") is None
         assert element.find("TIMING-CONDITIONS") is None
@@ -1084,7 +1084,7 @@ class TestWriteTimingDescriptionEventChain:
         chain = self._chain(parent)
 
         element = ET.Element("TIMING-DESCRIPTION-EVENT-CHAIN")
-        ARXMLWriter().writeTimingDescriptionEventChain(element, chain)
+        ARXMLWriterR4_0_3().writeTimingDescriptionEventChain(element, chain)
         children = [child.tag for child in element if child.tag != "SHORT-NAME"]
         assert children.index("IS-PIPELINING-PERMITTED") < children.index("STIMULUS-REF")
         assert children.index("STIMULUS-REF") < children.index("RESPONSE-REF")
@@ -1116,7 +1116,7 @@ class TestWriteTimingDescriptionEventChain:
         chain = TimingDescriptionEventChain(parent, "Chain1")
 
         element = ET.Element("TIMING-DESCRIPTION-EVENT-CHAIN")
-        ARXMLWriter().writeTimingDescriptionEventChain(element, chain)
+        ARXMLWriterR4_0_3().writeTimingDescriptionEventChain(element, chain)
         assert element.find("IS-PIPELINING-PERMITTED") is None
         assert element.find("STIMULUS-REF") is None
         assert element.find("RESPONSE-REF") is None
@@ -1137,7 +1137,7 @@ class TestWriteTimingDescriptionEventChain:
         extension.addTimingDescription(chain)
 
         element = ET.Element("SWC-TIMING")
-        ARXMLWriter().writeTimingExtension(element, extension)
+        ARXMLWriterR4_0_3().writeTimingExtension(element, extension)
         descriptions_tag = element.find("TIMING-DESCRIPTIONS")
         assert descriptions_tag is not None
         chain_tag = descriptions_tag.find("TIMING-DESCRIPTION-EVENT-CHAIN")

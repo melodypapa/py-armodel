@@ -15,7 +15,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.ECUResourceMapping import CommunicationControllerMapping, ECUMapping, HwPortMapping
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -63,7 +63,7 @@ def _new_mapping():
 class TestWriteEcuMapping:
     def test_write_all_fields(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeEcuMapping(parent, _new_mapping())
+        ARXMLWriterR4_0_3().writeEcuMapping(parent, _new_mapping())
         node = parent.find("ECU-MAPPING")
         assert node is not None
         children = [child.tag for child in node]
@@ -97,7 +97,7 @@ class TestWriteEcuMapping:
 
     def test_write_empty_fields_omits_optional_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeEcuMapping(parent, ECUMapping(MockParent(), "EcuMap1"))
+        ARXMLWriterR4_0_3().writeEcuMapping(parent, ECUMapping(MockParent(), "EcuMap1"))
         node = parent.find("ECU-MAPPING")
         assert node is not None
         assert [child.tag for child in node] == ["SHORT-NAME"]
@@ -111,7 +111,7 @@ class TestWriteEcuMapping:
         mapping.setVariationPoint(variation_point)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeEcuMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeEcuMapping(parent, mapping)
         root = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
         node = root[0]
         assert [child.tag.split("}")[-1] for child in node] == [

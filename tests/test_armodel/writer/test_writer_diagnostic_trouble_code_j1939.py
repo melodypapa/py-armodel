@@ -19,7 +19,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticTroubleCodeJ1939
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DiagnosticTroubleCodeJ1939DtcKindEnum, PositiveInteger, RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -40,7 +40,7 @@ class TestWriteDiagnosticTroubleCodeJ1939:
         package.createDiagnosticTroubleCodeJ1939("Dtc1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticTroubleCodeJ1939(parent, package.getReferrableElement("Dtc1", DiagnosticTroubleCodeJ1939))
+        ARXMLWriterR4_0_3().writeDiagnosticTroubleCodeJ1939(parent, package.getReferrableElement("Dtc1", DiagnosticTroubleCodeJ1939))
 
         child = parent.find("DIAGNOSTIC-TROUBLE-CODE-J-1939")
         assert child is not None
@@ -62,7 +62,7 @@ class TestWriteDiagnosticTroubleCodeJ1939:
         trouble_code.setSpnRef(RefType().setValue("/AUTOSAR/Spns/Spn1").setDest("DIAGNOSTIC-J-1939-SPN"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticTroubleCodeJ1939(parent, trouble_code)
+        ARXMLWriterR4_0_3().writeDiagnosticTroubleCodeJ1939(parent, trouble_code)
 
         child = parent.find("DIAGNOSTIC-TROUBLE-CODE-J-1939")
         assert [c.tag for c in child] == ["SHORT-NAME", "DTC-PROPS-REF", "FMI", "KIND", "NODE-REF", "SPN-REF"]

@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.BusMirror import BusMirrorChannel, BusMirrorChannelMapping, MirroringProtocolEnum
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class _ConcreteMapping(BusMirrorChannelMapping):
@@ -39,7 +39,7 @@ def _checksum(value):
 
 class TestBusMirrorChannelMappingWriter:
     def test_write_full_element_order_and_values(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         mapping = _ConcreteMapping(None, "Mapping")
         _populate(mapping)
 
@@ -56,7 +56,7 @@ class TestBusMirrorChannelMappingWriter:
         assert parent.find("TARGET-PDU-TRIGGERINGS/PDU-TRIGGERING-REF-CONDITIONAL/PDU-TRIGGERING-REF").attrib["DEST"] == "PDU-TRIGGERING"
 
     def test_write_empty_wrappers_omitted(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         mapping = _ConcreteMapping(None, "Mapping")
 
         parent = ET.Element("PARENT")

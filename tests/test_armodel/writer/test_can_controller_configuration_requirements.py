@@ -22,7 +22,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopolo
     CanControllerConfigurationRequirements,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -79,7 +79,7 @@ class TestWriteCanControllerConfigurationRequirements:
     def test_write_none_requirements_omits_element(self):
         controller = CanCommunicationController(parent=_autosar_root(), short_name="ctrl")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeAbstractCanCommunicationControllerCanControllerAttributes(parent, controller)
+        ARXMLWriterR4_0_3().writeAbstractCanCommunicationControllerCanControllerAttributes(parent, controller)
         assert len(parent) == 0
 
     def test_write_all_six_fields_in_xsd_order(self):
@@ -87,7 +87,7 @@ class TestWriteCanControllerConfigurationRequirements:
         controller.setCanControllerAttributes(_new_requirements())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeAbstractCanCommunicationControllerCanControllerAttributes(parent, controller)
+        ARXMLWriterR4_0_3().writeAbstractCanCommunicationControllerCanControllerAttributes(parent, controller)
         wrapper = parent.find("CAN-CONTROLLER-ATTRIBUTES")
         assert wrapper is not None
         tag = wrapper.find("CAN-CONTROLLER-CONFIGURATION-REQUIREMENTS")
@@ -99,7 +99,7 @@ class TestWriteCanControllerConfigurationRequirements:
         controller.setCanControllerAttributes(_new_requirements())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeAbstractCanCommunicationControllerCanControllerAttributes(parent, controller)
+        ARXMLWriterR4_0_3().writeAbstractCanCommunicationControllerCanControllerAttributes(parent, controller)
         tag = parent.find("CAN-CONTROLLER-ATTRIBUTES").find("CAN-CONTROLLER-CONFIGURATION-REQUIREMENTS")
         assert tag.find("MAX-NUMBER-OF-TIME-QUANTA-PER-BIT").text == "32"
         assert tag.find("MAX-SAMPLE-POINT").text == "0.8"
@@ -113,7 +113,7 @@ class TestWriteCanControllerConfigurationRequirements:
         controller.setCanControllerAttributes(CanControllerConfigurationRequirements())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeAbstractCanCommunicationControllerCanControllerAttributes(parent, controller)
+        ARXMLWriterR4_0_3().writeAbstractCanCommunicationControllerCanControllerAttributes(parent, controller)
         tag = parent.find("CAN-CONTROLLER-ATTRIBUTES").find("CAN-CONTROLLER-CONFIGURATION-REQUIREMENTS")
         assert tag is not None
         assert len(tag) == 0
@@ -125,7 +125,7 @@ class TestCanControllerConfigurationRequirementsRoundTrip:
         controller.setCanControllerAttributes(_new_requirements())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeAbstractCanCommunicationControllerCanControllerAttributes(parent, controller)
+        ARXMLWriterR4_0_3().writeAbstractCanCommunicationControllerCanControllerAttributes(parent, controller)
         inner = ET.tostring(parent).decode("utf-8")
 
         parsed_controller = CanCommunicationController(parent=_autosar_root(), short_name="ctrl")

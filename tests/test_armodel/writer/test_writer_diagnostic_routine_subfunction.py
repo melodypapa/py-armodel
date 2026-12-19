@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import DiagnosticStartRoutine
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -48,7 +48,7 @@ class TestWriteDiagnosticRoutineSubfunction:
         obj.setAccessPermission(_ref("DIAGNOSTIC-ACCESS-PERMISSION", "/AUTOSAR/DiagnosticAccessPermissions/Level1"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticRoutineSubfunction(parent, obj)
+        ARXMLWriterR4_0_3().writeDiagnosticRoutineSubfunction(parent, obj)
 
         ref = parent.find("ACCESS-PERMISSION-REF")
         assert ref is not None
@@ -60,7 +60,7 @@ class TestWriteDiagnosticRoutineSubfunction:
         obj = DiagnosticStartRoutine(parent=MagicMock(), short_name="StartRoutine1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticRoutineSubfunction(parent, obj)
+        ARXMLWriterR4_0_3().writeDiagnosticRoutineSubfunction(parent, obj)
 
         assert len(list(parent)) == 0
         assert parent.find("ACCESS-PERMISSION-REF") is None
@@ -71,7 +71,7 @@ class TestWriteDiagnosticRoutineSubfunction:
         obj.setAccessPermission(_ref("DIAGNOSTIC-ACCESS-PERMISSION", "/AUTOSAR/DiagnosticAccessPermissions/Level1"))
 
         parent = ET.Element("DIAGNOSTIC-START-ROUTINE", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeDiagnosticRoutineSubfunction(parent, obj)
+        ARXMLWriterR4_0_3().writeDiagnosticRoutineSubfunction(parent, obj)
         xml_text = ET.tostring(parent, encoding="unicode")
 
         reloaded = DiagnosticStartRoutine(parent=MagicMock(), short_name="StartRoutine1")

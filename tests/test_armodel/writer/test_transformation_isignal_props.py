@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
     EndToEndTransformationISignalProps,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -50,7 +50,7 @@ def _new_props():
 class TestWriteTransformationISignalProps:
     def test_write_content_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTransformationISignalProps(parent, _new_props())
+        ARXMLWriterR4_0_3().writeTransformationISignalProps(parent, _new_props())
         children = [child.tag for child in parent]
         assert children == ["CS-ERROR-REACTION", "DATA-PROTOTYPE-TRANSFORMATION-PROPSS"]
         assert parent.find("CS-ERROR-REACTION").text == "AUTONOMOUS"
@@ -60,13 +60,13 @@ class TestWriteTransformationISignalProps:
 
     def test_write_empty_omits_optional_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTransformationISignalProps(parent, EndToEndTransformationISignalProps())
+        ARXMLWriterR4_0_3().writeTransformationISignalProps(parent, EndToEndTransformationISignalProps())
         assert len(list(parent)) == 0
 
     def test_round_trip_preserves_all_values(self):
         props = _new_props()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeEndToEndTransformationISignalProps(parent, props)
+        ARXMLWriterR4_0_3().writeEndToEndTransformationISignalProps(parent, props)
         root = ET.fromstring("<ROOT xmlns='%s'>%s</ROOT>" % (NS, ET.tostring(parent).decode("utf-8")))
         parsed = EndToEndTransformationISignalProps()
         ARXMLParser().readEndToEndTransformationISignalProps(root[0][0], parsed)

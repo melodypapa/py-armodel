@@ -21,7 +21,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.MSR.Documentation.Annotation import Annotation
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -50,7 +50,7 @@ def reset_autosar():
 def writer():
     AUTOSAR.getInstance().new()
     AUTOSAR.getInstance().setARRelease("R23-11")
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 @pytest.fixture
@@ -133,7 +133,7 @@ class TestEcucNumericalParamValueReadWrite:
     def test_spec_typed_leaf_helper_pair(self):
         """Reader and writer must use the matched Numerical leaf pair (Rule 0013.2)."""
         assert "getChildElementOptionalNumerical" in inspect.getsource(ARXMLParser.readEcucNumericalParamValue)
-        assert "setChildElementOptionalNumerical(" in inspect.getsource(ARXMLWriter.writeEcucNumericalParamValue)
+        assert "setChildElementOptionalNumerical(" in inspect.getsource(ARXMLWriterR4_0_3.writeEcucNumericalParamValue)
 
 
 if __name__ == "__main__":

@@ -16,7 +16,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucConditionSpecification, EcucDefinitionElement, EcucScopeEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, PositiveInteger, RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class _Concrete(EcucDefinitionElement):
@@ -41,7 +41,7 @@ class TestWriteEcucDefinitionElement:
     def test_write_empty(self):
         """Test that an EcucDefinitionElement without attributes emits only the IDENTIFIABLE content."""
         element = ET.Element("ECUC-VALIDATION-CONDITION")
-        ARXMLWriter().writeEcucDefinitionElement(element, self._make())
+        ARXMLWriterR4_0_3().writeEcucDefinitionElement(element, self._make())
 
         assert element.find("SHORT-NAME").text == "Holder"
         assert [c.tag for c in element] == ["SHORT-NAME"]
@@ -65,7 +65,7 @@ class TestWriteEcucDefinitionElement:
         holder.setScope(EcucScopeEnum().setValue(EcucScopeEnum.LOCAL))
 
         element = ET.Element("ECUC-VALIDATION-CONDITION")
-        ARXMLWriter().writeEcucDefinitionElement(element, holder)
+        ARXMLWriterR4_0_3().writeEcucDefinitionElement(element, holder)
 
         assert [c.tag for c in element] == [
             "SHORT-NAME",

@@ -8,7 +8,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Enumerations import BindingTimeEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import CategoryString
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriteFMFeature:
@@ -40,7 +40,7 @@ class TestWriteFMFeature:
         feature = self._build_full()
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeFMFeature(container, feature)
+        ARXMLWriterR4_0_3().writeFMFeature(container, feature)
         element = container.find("FM-FEATURE")
 
         assert element.find("SHORT-NAME").text == "Feature"
@@ -55,7 +55,7 @@ class TestWriteFMFeature:
         feature = FMFeature(self._parent(), "Feature")
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeFMFeature(container, feature)
+        ARXMLWriterR4_0_3().writeFMFeature(container, feature)
         element = container.find("FM-FEATURE")
 
         assert element.find("ATTRIBUTE-DEFS") is None
@@ -70,7 +70,7 @@ class TestWriteFMFeature:
         feature.createAttributeDef("AttrDef")
 
         pkg_element = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(pkg_element, feature)
+        ARXMLWriterR4_0_3().writeARPackageElement(pkg_element, feature)
         element = pkg_element.find("FM-FEATURE")
 
         xml_str = ET.tostring(element).decode()

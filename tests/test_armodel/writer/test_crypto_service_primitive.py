@@ -12,7 +12,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARPackage
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SecureCommunication import CryptoServicePrimitive
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -45,7 +45,7 @@ class TestCryptoServicePrimitiveWriter:
     def test_write_dispatch_creates_correct_tag(self):
         primitive = _new_primitive()
         parent = ET.Element("ELEMENTS")
-        ARXMLWriter().writeARPackageElement(parent, primitive)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, primitive)
 
         assert len(parent) == 1
         child = parent.find("CRYPTO-SERVICE-PRIMITIVE")
@@ -55,7 +55,7 @@ class TestCryptoServicePrimitiveWriter:
     def test_write_field_values_and_xsd_element_order(self):
         primitive = _new_primitive()
         parent = ET.Element("ELEMENTS")
-        ARXMLWriter().writeARPackageElement(parent, primitive)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, primitive)
 
         child = parent.find("CRYPTO-SERVICE-PRIMITIVE")
         assert child.find("ALGORITHM-FAMILY").text == "AES"
@@ -68,7 +68,7 @@ class TestCryptoServicePrimitiveWriter:
         pkg = AUTOSAR.getInstance().createARPackage("CryptoPrimitives")
         pkg.createCryptoServicePrimitive("Empty")
         parent = ET.Element("ELEMENTS")
-        ARXMLWriter().writeARPackageElement(parent, pkg.getReferrableElement("Empty", CryptoServicePrimitive))
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, pkg.getReferrableElement("Empty", CryptoServicePrimitive))
 
         child = parent.find("CRYPTO-SERVICE-PRIMITIVE")
         assert child is not None
@@ -93,7 +93,7 @@ class TestCryptoServicePrimitiveWriter:
         primitive.setAlgorithmSecondaryFamily(_string("SHA2"))
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, pkg)
 
         reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<AR-PACKAGE>", "<AR-PACKAGE xmlns='%s'>" % NS, 1))
         reloaded = ARPackage(parent=AUTOSAR.getInstance(), short_name="CryptoPrimitives")

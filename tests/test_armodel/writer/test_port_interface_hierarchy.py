@@ -31,7 +31,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import
 )
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwCalibrationAccessEnum
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -45,7 +45,7 @@ def reset_autosar():
 
 
 def _serialize(element: ET.Element, obj) -> ET.Element:
-    ARXMLWriter().writeARPackageElements(element, obj.parent)
+    ARXMLWriterR4_0_3().writeARPackageElements(element, obj.parent)
     inner = ET.tostring(element).decode("utf-8")
     return ET.fromstring("<ROOT xmlns='%s'>%s</ROOT>" % (NS, inner))
 
@@ -250,7 +250,7 @@ class TestDataPrototypeMappingRoundTrip:
         mapping.addDataMapping(data_mapping)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeVariableAndParameterInterfaceMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeVariableAndParameterInterfaceMapping(parent, mapping)
         xml_text = ET.tostring(parent, encoding="unicode")
         reparsed = ET.fromstring(xml_text.replace("PARENT", "PARENT xmlns='%s'" % NS, 1))
         dpm = reparsed.find("{%s}VARIABLE-AND-PARAMETER-INTERFACE-MAPPING/{%s}DATA-MAPPINGS/{%s}DATA-PROTOTYPE-MAPPING" % (NS, NS, NS))
@@ -287,7 +287,7 @@ class TestDataPrototypeMappingRoundTrip:
         mapping.addDataMapping(DataPrototypeMapping())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeVariableAndParameterInterfaceMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeVariableAndParameterInterfaceMapping(parent, mapping)
         xml_text = ET.tostring(parent, encoding="unicode")
         reparsed = ET.fromstring(xml_text.replace("PARENT", "PARENT xmlns='%s'" % NS, 1))
         dpm = reparsed.find("{%s}VARIABLE-AND-PARAMETER-INTERFACE-MAPPING/{%s}DATA-MAPPINGS/{%s}DATA-PROTOTYPE-MAPPING" % (NS, NS, NS))
@@ -395,7 +395,7 @@ class TestImplementationDataTypeSubElementRefRoundTrip:
         mapping.addDataMapping(data_mapping)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeVariableAndParameterInterfaceMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeVariableAndParameterInterfaceMapping(parent, mapping)
         xml_text = ET.tostring(parent, encoding="unicode")
         reparsed = ET.fromstring(xml_text.replace("PARENT", "PARENT xmlns='%s'" % NS, 1))
 
@@ -468,7 +468,7 @@ class TestImplementationDataTypeSubElementRefRoundTrip:
         mapping.addDataMapping(data_mapping)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeVariableAndParameterInterfaceMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeVariableAndParameterInterfaceMapping(parent, mapping)
         xml_text = ET.tostring(parent, encoding="unicode")
         reparsed = ET.fromstring(xml_text.replace("PARENT", "PARENT xmlns='%s'" % NS, 1))
 

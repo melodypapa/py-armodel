@@ -9,7 +9,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components.InstanceR
     InnerPortGroupInCompositionInstanceRef,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build():
@@ -47,7 +47,7 @@ def test_port_group_round_trip(tmp_path):
     """PortGroup inner-group-iref and outer-port-ref values survive a write -> reload round-trip."""
     document = _build()
     path = os.path.join(str(tmp_path), "pg.arxml")
-    ARXMLWriter().save(path, document)
+    ARXMLWriterR4_0_3().save(path, document)
 
     reloaded = _reload(path)
     comp = reloaded.find("/Pkg/Comp")
@@ -68,7 +68,7 @@ def test_port_group_empty_wrapper_round_trip(tmp_path):
     pkg.createCompositionSwComponentType("Comp").createPortGroup("PG")
 
     path = os.path.join(str(tmp_path), "pg_empty.arxml")
-    ARXMLWriter().save(path, document)
+    ARXMLWriterR4_0_3().save(path, document)
 
     reloaded = _reload(path)
     comp = reloaded.find("/Pkg/Comp")
@@ -101,7 +101,7 @@ def test_port_group_context_refs_round_trip(tmp_path):
     pg.addInnerGroupIRef(iref)
 
     path = os.path.join(str(tmp_path), "pg_ctx.arxml")
-    ARXMLWriter().save(path, document)
+    ARXMLWriterR4_0_3().save(path, document)
 
     # CONTEXT-REF must be written before TARGET-REF (xml.sequenceOffset 20 < 30)
     raw = ET.parse(path).getroot()

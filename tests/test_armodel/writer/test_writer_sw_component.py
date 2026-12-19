@@ -91,7 +91,7 @@ from armodel.models.M2.MSR.Documentation.Chapters import (
 )
 from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryChapter, MsrQueryP1, MsrQueryTopic1
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -104,7 +104,7 @@ def reset_autosar():
 @pytest.fixture
 def writer():
     AUTOSAR.getInstance().new()
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 def _parent():
@@ -978,7 +978,7 @@ class TestSwComponentTypeRoundTrip:
         consistency_needs.createRegRequiresStability("RegGroup")
 
         out_file = tmp_path / "sw_component_type_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -1021,7 +1021,7 @@ class TestSwComponentTypeRoundTrip:
         pkg.createApplicationSwComponentType("App")
 
         out_file = tmp_path / "sw_component_type_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -1053,7 +1053,7 @@ class TestSwComponentTypeDocumentationRoundTrip:
         self._build(pkg)
 
         out_file = tmp_path / "sw_component_documentation_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -1091,7 +1091,7 @@ class TestSwComponentTypeDocumentationRoundTrip:
         app.setSwComponentDocumentation(documentation)
 
         out_file = tmp_path / "sw_component_msr_query_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -1129,7 +1129,7 @@ class TestSwComponentTypeDocumentationRoundTrip:
         app.setSwComponentDocumentation(documentation)
 
         out_file = tmp_path / "sw_component_topic_content_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -1151,7 +1151,7 @@ class TestSwComponentTypeDocumentationRoundTrip:
         pkg.createApplicationSwComponentType("App")
 
         out_file = tmp_path / "sw_component_no_documentation_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -1592,7 +1592,7 @@ class TestSetValueSpecifications:
         assert parent[0].find("ELEMENTS").find("RECORD-VALUE-SPECIFICATION") is not None
 
     def test_write_array_value_specification_unsupported_warning(self):
-        writer = ARXMLWriter(options={"warning": True})
+        writer = ARXMLWriterR4_0_3(options={"warning": True})
         spec = ArrayValueSpecification()
         spec.addElement(_FakeValueSpecification())
         parent = _parent()
@@ -1641,7 +1641,7 @@ class TestSetValueSpecifications:
         assert parent[0].find("RECORD-VALUE-SPECIFICATION") is not None
 
     def test_set_child_value_specification_unsupported_warning(self):
-        writer = ARXMLWriter(options={"warning": True})
+        writer = ARXMLWriterR4_0_3(options={"warning": True})
         parent = _parent()
         writer.setChildValueSpecification(parent, "INIT-VALUE", _FakeValueSpecification())
         assert parent[0].tag == "INIT-VALUE"
@@ -1649,7 +1649,7 @@ class TestSetValueSpecifications:
 
 class TestWriteErrorBranches:
     def test_write_server_comspec_transformation_props_unsupported_warning(self):
-        writer = ARXMLWriter(options={"warning": True})
+        writer = ARXMLWriterR4_0_3(options={"warning": True})
         com_spec = ServerComSpec()
         com_spec.addTransformationComSpecProps(_FakeTransformationComSpecProps())
         parent = _parent()
@@ -1657,13 +1657,13 @@ class TestWriteErrorBranches:
         assert parent[0].tag == "TRANSFORMATION-COM-SPEC-PROPSS"
 
     def test_write_p_port_comspec_unsupported_warning(self):
-        writer = ARXMLWriter(options={"warning": True})
+        writer = ARXMLWriterR4_0_3(options={"warning": True})
         parent = _parent()
         writer.writePPortComSpec(parent, _FakePPortComSpec())
         assert len(parent) == 0
 
     def test_write_sw_component_type_ports_unsupported_warning(self):
-        writer = ARXMLWriter(options={"warning": True})
+        writer = ARXMLWriterR4_0_3(options={"warning": True})
         autosar = AUTOSAR.getInstance()
         pkg = autosar.createARPackage("Pkg")
         app = pkg.createApplicationSwComponentType("App")
@@ -1673,7 +1673,7 @@ class TestWriteErrorBranches:
         assert parent.find("PORTS") is not None
 
     def test_write_composition_components_unsupported_warning(self):
-        writer = ARXMLWriter(options={"warning": True})
+        writer = ARXMLWriterR4_0_3(options={"warning": True})
         autosar = AUTOSAR.getInstance()
         pkg = autosar.createARPackage("Pkg")
         comp = pkg.createCompositionSwComponentType("Comp")
@@ -1683,7 +1683,7 @@ class TestWriteErrorBranches:
         assert parent.find("COMPONENTS") is not None
 
     def test_write_delegation_sw_connector_invalid_inner_port_warning(self):
-        writer = ARXMLWriter(options={"warning": True})
+        writer = ARXMLWriterR4_0_3(options={"warning": True})
         autosar = AUTOSAR.getInstance()
         pkg = autosar.createARPackage("Pkg")
         comp = pkg.createCompositionSwComponentType("Comp")
@@ -1694,7 +1694,7 @@ class TestWriteErrorBranches:
         assert parent[0].tag == "DELEGATION-SW-CONNECTOR"
 
     def test_write_composition_sw_connectors_unsupported_warning(self):
-        writer = ARXMLWriter(options={"warning": True})
+        writer = ARXMLWriterR4_0_3(options={"warning": True})
         autosar = AUTOSAR.getInstance()
         pkg = autosar.createARPackage("Pkg")
         comp = pkg.createCompositionSwComponentType("Comp")
@@ -1712,7 +1712,7 @@ class TestWriteRPortComSpecUnsupported:
             writer.writeRPortComSpec(parent, _FakeRPortComSpec())
 
     def test_raises_value_error_warning_mode(self):
-        writer = ARXMLWriter(options={"warning": True})
+        writer = ARXMLWriterR4_0_3(options={"warning": True})
         parent = _parent()
         with pytest.raises(ValueError):
             writer.writeRPortComSpec(parent, _FakeRPortComSpec())

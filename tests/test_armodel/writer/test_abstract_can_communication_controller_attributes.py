@@ -25,7 +25,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopolo
     CanControllerXlConfigurationRequirements,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -94,12 +94,12 @@ def _new_group() -> CanControllerConfigurationRequirements:
 class TestWriteAbstractCanCommunicationControllerAttributes:
     def test_write_none_members_omits_children(self):
         parent = _parent()
-        ARXMLWriter().writeAbstractCanCommunicationControllerAttributes(parent, CanControllerConfigurationRequirements())
+        ARXMLWriterR4_0_3().writeAbstractCanCommunicationControllerAttributes(parent, CanControllerConfigurationRequirements())
         assert len(parent) == 0
 
     def test_write_all_four_children_in_xsd_order(self):
         parent = _parent()
-        ARXMLWriter().writeAbstractCanCommunicationControllerAttributes(parent, _new_group())
+        ARXMLWriterR4_0_3().writeAbstractCanCommunicationControllerAttributes(parent, _new_group())
         tags = [child.tag for child in parent]
         assert tags == [
             "CAN-CONTROLLER-FD-ATTRIBUTES",
@@ -110,7 +110,7 @@ class TestWriteAbstractCanCommunicationControllerAttributes:
 
     def test_write_field_values(self):
         parent = _parent()
-        ARXMLWriter().writeAbstractCanCommunicationControllerAttributes(parent, _new_group())
+        ARXMLWriterR4_0_3().writeAbstractCanCommunicationControllerAttributes(parent, _new_group())
         assert parent.get("S") == "1234"
         assert parent.get("T") == "2024-01-01T00:00:00Z"
 
@@ -146,7 +146,7 @@ class TestAbstractCanCommunicationControllerAttributesRoundTrip:
         config.setCanControllerXlRequirements(_new_group().getCanControllerXlRequirements())
 
         wrapper = ET.SubElement(_parent(), "CAN-CONTROLLER-CONFIGURATION")
-        ARXMLWriter().writeCanControllerConfiguration(wrapper, config)
+        ARXMLWriterR4_0_3().writeCanControllerConfiguration(wrapper, config)
         root = ET.fromstring("<ROOT xmlns='%s'>%s</ROOT>" % (NS, ET.tostring(wrapper).decode("utf-8")))
 
         parsed = CanControllerConfiguration()

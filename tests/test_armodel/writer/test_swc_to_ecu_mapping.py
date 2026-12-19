@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate import SwcToEcuMapping, System
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import ComponentInSystemInstanceRef
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -55,7 +55,7 @@ class TestWriteSwcToEcuMapping:
     def test_empty(self):
         mapping = SwcToEcuMapping(MockParent(), "Map")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSwcToEcuMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSwcToEcuMapping(parent, mapping)
 
         node = parent.find("SWC-TO-ECU-MAPPING")
         assert node is not None
@@ -74,7 +74,7 @@ class TestWriteSwcToEcuMapping:
         mapping.setEcuInstanceRef(_ref("/CanSystem/ECUINSTANCES/EcuTestNode", "ECU-INSTANCE"))
         mapping.setProcessingUnitRef(_ref("/HwElements/Core0", "HW-ELEMENT"))
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSwcToEcuMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSwcToEcuMapping(parent, mapping)
 
         node = parent.find("SWC-TO-ECU-MAPPING")
         tags = [child.tag for child in node]
@@ -111,7 +111,7 @@ class TestWriteSwcToEcuMapping:
         assert mapping.getVariationPoint() is not None
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSwcToEcuMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSwcToEcuMapping(parent, mapping)
         node = parent.find("SWC-TO-ECU-MAPPING")
         tags = [child.tag for child in node]
         assert "VARIATION-POINT" in tags
@@ -129,7 +129,7 @@ class TestWriteSwcToEcuMapping:
         mapping.setProcessingUnitRef(_ref("/HwElements/Core0", "HW-ELEMENT"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSwcToEcuMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSwcToEcuMapping(parent, mapping)
 
         reloaded = SwcToEcuMapping(MockParent(), "Map")
         ARXMLParser().readSwcToEcuMapping(_with_ns(parent)[0], reloaded)
@@ -153,7 +153,7 @@ class TestWriteSwcToEcuMapping:
         mapping.setEcuInstanceRef(_ref("/CanSystem/ECUINSTANCES/EcuTestNode", "ECU-INSTANCE"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMappingSwMappings(parent, system_mapping)
+        ARXMLWriterR4_0_3().writeSystemMappingSwMappings(parent, system_mapping)
 
         wrapper = parent.find("SW-MAPPINGS")
         assert wrapper is not None

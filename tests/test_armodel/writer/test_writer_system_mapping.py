@@ -61,7 +61,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
     EndToEndTransformationISignalProps,
 )
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -74,7 +74,7 @@ def reset_autosar():
 @pytest.fixture
 def writer():
     AUTOSAR.getInstance().new()
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 def _parent():
@@ -682,7 +682,7 @@ class TestSystemFullRoundTrip:
         system.setSystemVersion(_revision("2.0.0"))
 
         file_path = str(tmp_path / "system_full.arxml")
-        ARXMLWriter().save(file_path, document)
+        ARXMLWriterR4_0_3().save(file_path, document)
 
         document_2 = AUTOSAR.getInstance()
         document_2.clear()
@@ -807,7 +807,7 @@ class TestFlatInstanceDescriptorRoundTrip:
         desc.setEcuExtractReferenceIRef(_any_iref())
 
         file_path = str(tmp_path / "flat_instance_descriptor.arxml")
-        ARXMLWriter().save(file_path, document)
+        ARXMLWriterR4_0_3().save(file_path, document)
 
         document_2 = AUTOSAR.getInstance()
         document_2.clear()
@@ -844,7 +844,7 @@ class TestFlatMapRoundTrip:
         fm.setVariationPoint(vp)
 
         file_path = str(tmp_path / "flat_map.arxml")
-        ARXMLWriter().save(file_path, document)
+        ARXMLWriterR4_0_3().save(file_path, document)
 
         document_2 = AUTOSAR.getInstance()
         document_2.clear()
@@ -868,7 +868,7 @@ class TestFlatMapRoundTrip:
         document.createARPackage("Pkg").createFlatMap("FM")
 
         file_path = str(tmp_path / "flat_map_empty.arxml")
-        ARXMLWriter().save(file_path, document)
+        ARXMLWriterR4_0_3().save(file_path, document)
 
         tree = ET.parse(file_path)
         instances_elements = [e for e in tree.iter() if e.tag.endswith("INSTANCES")]
@@ -1318,7 +1318,7 @@ class TestWriterJ1939SharedAddressCluster:
         system, _cluster = self._make_cluster()
 
         file_path = str(tmp_path / "j1939_cluster_round_trip.arxml")
-        ARXMLWriter().save(file_path, document)
+        ARXMLWriterR4_0_3().save(file_path, document)
 
         document_2 = AUTOSAR.getInstance()
         document_2.clear()
@@ -1418,7 +1418,7 @@ class TestWriterComManagementMapping:
         system, _com_mapping = self._make_com_mapping()
 
         file_path = str(tmp_path / "com_management_mapping_round_trip.arxml")
-        ARXMLWriter().save(file_path, document)
+        ARXMLWriterR4_0_3().save(file_path, document)
 
         document_2 = AUTOSAR.getInstance()
         document_2.clear()
@@ -1597,7 +1597,7 @@ class TestWriterClientIdDefinitionSet:
         package.createClientIdDefinitionSet("IDS1").createClientIdDefinition("CID1")
 
         file_path = str(tmp_path / "client_id_definition_set_round_trip.arxml")
-        ARXMLWriter().save(file_path, document)
+        ARXMLWriterR4_0_3().save(file_path, document)
 
         document_2 = AUTOSAR.getInstance()
         document_2.clear()

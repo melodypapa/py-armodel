@@ -12,7 +12,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, Integer, String
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import J1939NodeName
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -56,7 +56,7 @@ def _new_node_name():
 class TestWriteJ1939NodeName:
     def test_write_field_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().setJ1939NodeName(parent, "NODE-NAME", _new_node_name())
+        ARXMLWriterR4_0_3().setJ1939NodeName(parent, "NODE-NAME", _new_node_name())
         node = parent.find("NODE-NAME")
         assert node is not None
         assert node.find("ARBITRARY-ADDRESS-CAPABLE").text == "true"
@@ -71,18 +71,18 @@ class TestWriteJ1939NodeName:
 
     def test_write_s_t_attributes(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().setJ1939NodeName(parent, "NODE-NAME", _new_node_name())
+        ARXMLWriterR4_0_3().setJ1939NodeName(parent, "NODE-NAME", _new_node_name())
         node = parent.find("NODE-NAME")
         assert node.attrib["S"] == "42"
 
     def test_write_none_emits_nothing(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().setJ1939NodeName(parent, "NODE-NAME", None)
+        ARXMLWriterR4_0_3().setJ1939NodeName(parent, "NODE-NAME", None)
         assert parent.find("NODE-NAME") is None
 
     def test_round_trip_preserves_field_values_and_s_t(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().setJ1939NodeName(parent, "NODE-NAME", _new_node_name())
+        ARXMLWriterR4_0_3().setJ1939NodeName(parent, "NODE-NAME", _new_node_name())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
 

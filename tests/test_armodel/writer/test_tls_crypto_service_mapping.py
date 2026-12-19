@@ -13,7 +13,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate import SystemMapping
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -58,7 +58,7 @@ def _new_mapping():
 def test_write_tls_crypto_service_mapping_xml():
     mapping = _new_mapping()
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeSystemMapping(parent, mapping)
+    ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
     node = parent.find("SYSTEM-MAPPING")
     tls = node.find("CRYPTO-SERVICE-MAPPINGS/TLS-CRYPTO-SERVICE-MAPPING")
@@ -78,7 +78,7 @@ def test_write_empty_tls_crypto_service_mapping_omits_optional_tags():
     mapping.createTlsCryptoServiceMapping("EmptyTlsMap")
 
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeSystemMapping(parent, mapping)
+    ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
     node = parent.find("SYSTEM-MAPPING")
     tls_elem = node.find("CRYPTO-SERVICE-MAPPINGS/TLS-CRYPTO-SERVICE-MAPPING")

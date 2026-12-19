@@ -9,12 +9,12 @@ import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import BusMirrorLinPidToCanIdMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestBusMirrorLinPidToCanIdMappingWriter:
     def test_write_full_element_order_and_values(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         mapping = BusMirrorLinPidToCanIdMapping()
         mapping.setRemappedCanId(PositiveInteger().setValue("768"))
         ref = RefType().setValue("/Lin/FrameTriggering")
@@ -33,7 +33,7 @@ class TestBusMirrorLinPidToCanIdMappingWriter:
         assert child.find("SOURCE-LIN-PID-REF").attrib["DEST"] == "LIN-FRAME-TRIGGERING"
 
     def test_write_empty_omits_all_elements(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         mapping = BusMirrorLinPidToCanIdMapping()
 
         parent = ET.Element("PARENT")

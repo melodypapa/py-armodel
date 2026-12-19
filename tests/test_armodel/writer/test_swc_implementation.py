@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcImplementation import PerInstanceMemorySize, SwcImplementation
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -37,7 +37,7 @@ def writer():
     """Create ARXML writer instance."""
     AUTOSAR.getInstance().new()
     AUTOSAR.getInstance().setARRelease("R23-11")
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 def _build_memory_size(alignment, memory_ref, size, variation_label=None):
@@ -75,7 +75,7 @@ def _save_and_reload():
     with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
         tmp_path = tmp.name
     try:
-        ARXMLWriter().save(tmp_path, AUTOSAR.getInstance())
+        ARXMLWriterR4_0_3().save(tmp_path, AUTOSAR.getInstance())
         AUTOSAR.getInstance().new()
         AUTOSAR.getInstance().setARRelease("R23-11")
         ARXMLParser().load(tmp_path, AUTOSAR.getInstance())

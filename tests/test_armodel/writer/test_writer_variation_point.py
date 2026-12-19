@@ -37,7 +37,7 @@ from armodel.models.M2.MSR.Documentation.Annotation import Annotation
 from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LLongName, LOverviewParagraph, LParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName, MultiLanguageOverviewParagraph, MultiLanguageParagraph
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -46,7 +46,7 @@ def _write_vp_to_element(vp: VariationPoint) -> ET.Element:
     document = AUTOSAR.getInstance()
     document.clear()
     document.setARRelease("R23-11")
-    writer = ARXMLWriter()
+    writer = ARXMLWriterR4_0_3()
     element = ET.Element("PARENT")
     writer.writeVariationPoint(element, vp)
     return element
@@ -115,7 +115,7 @@ class TestWriteVariationPoint:
         document = AUTOSAR.getInstance()
         document.clear()
         document.setARRelease("R23-11")
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("PARENT")
         writer.writeVariationPoint(element, vp)
 
@@ -237,7 +237,7 @@ class TestWriteBlueprintGenerator:
         document = AUTOSAR.getInstance()
         document.clear()
         document.setARRelease("R23-11")
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
 
         generator = BlueprintGenerator()
         generator.setIntroduction(self._new_introduction("Resolve the derivation with the formal expression."))
@@ -257,7 +257,7 @@ class TestWriteBlueprintGenerator:
         document = AUTOSAR.getInstance()
         document.clear()
         document.setARRelease("R23-11")
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
 
         element = ET.Element("PARENT")
         writer.writeBlueprintGenerator(element, BlueprintGenerator())
@@ -270,7 +270,7 @@ class TestWriteBlueprintGenerator:
         document = AUTOSAR.getInstance()
         document.clear()
         document.setARRelease("R23-11")
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
 
         element = ET.Element("PARENT")
         writer.writeBlueprintGenerator(element, None)
@@ -290,7 +290,7 @@ class TestWriteBlueprintGenerator:
         generator.setExpression(VerbatimString().setValue('LET Name = "Example";'))
         vp.setFormalBlueprintGenerator(generator)
 
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("PARENT")
         writer.writeVariationPoint(element, vp)
         xml_text = ET.tostring(element.find("VARIATION-POINT"), encoding="unicode")
@@ -318,7 +318,7 @@ class TestWriteBlueprintGenerator:
         vp.setShortLabel(Identifier().setValue("VP_Country"))
         port.setVariationPoint(vp)
 
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("PR-PORT-PROTOTYPE")
         writer.writeIdentifiable(element, port)
 
@@ -336,7 +336,7 @@ class TestWritePostBuildVariantCondition:
         document = AUTOSAR.getInstance()
         document.clear()
         document.setARRelease("R23-11")
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
 
         condition = PostBuildVariantCondition()
         condition.setMatchingCriterionRef(RefType().setValue("/Demo/Criterions/Country").setDest("POST-BUILD-VARIANT-CRITERION"))
@@ -360,7 +360,7 @@ class TestWritePostBuildVariantCondition:
         document = AUTOSAR.getInstance()
         document.clear()
         document.setARRelease("R23-11")
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
 
         element = ET.Element("PARENT")
         writer.writePostBuildVariantCondition(element, PostBuildVariantCondition())
@@ -382,7 +382,7 @@ class TestWritePostBuildVariantCriterion:
         document = AUTOSAR.getInstance()
         document.clear()
         document.setARRelease("R23-11")
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
 
         criterion = PostBuildVariantCriterion(ARPackage(None, "Pkg"), "Country")
         criterion.setCompuMethodRef(RefType().setValue("/Demo/CompuMethods/CountryEnum").setDest("COMPU-METHOD"))
@@ -408,7 +408,7 @@ class TestWritePostBuildVariantCriterion:
         document = AUTOSAR.getInstance()
         document.clear()
         document.setARRelease("R23-11")
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
 
         criterion = PostBuildVariantCriterion(ARPackage(None, "Pkg"), "Country")
 
@@ -429,7 +429,7 @@ class TestWritePostBuildVariantCriterionValue:
         document = AUTOSAR.getInstance()
         document.clear()
         document.setARRelease("R23-11")
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
 
         value = PostBuildVariantCriterionValue()
         value.setVariantCriterionRef(RefType().setValue("/Demo/Criterions/Country").setDest("POST-BUILD-VARIANT-CRITERION"))
@@ -465,7 +465,7 @@ class TestWritePostBuildVariantCriterionValue:
         document = AUTOSAR.getInstance()
         document.clear()
         document.setARRelease("R23-11")
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
 
         element = ET.Element("PARENT")
         writer.writePostBuildVariantCriterionValue(element, PostBuildVariantCriterionValue())
@@ -501,7 +501,7 @@ class TestWriteConditionByFormula:
         document = AUTOSAR.getInstance()
         document.clear()
         document.setARRelease("R23-11")
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("PARENT")
         proxy = VariationPointProxy(None, "vpp1")
         syscond = ConditionByFormula()
@@ -534,7 +534,7 @@ class TestWriteAttributeValueVariationPoint:
         document = AUTOSAR.getInstance()
         document.clear()
         document.setARRelease("R23-11")
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("PARENT")
         writer.writeAttributeValueVariationPoint(element, avp)
         return element
@@ -596,7 +596,7 @@ class TestWriteAttributeValueVariationPointRoundTrip:
 
         document = self._build_document()
         output = str(tmp_path / "value_access_roundtrip.arxml")
-        ARXMLWriter().save(output, document)
+        ARXMLWriterR4_0_3().save(output, document)
 
         document_2 = AUTOSAR.getInstance()
         document_2.clear()
@@ -626,7 +626,7 @@ class TestWriteAttributeValueVariationPointRoundTrip:
         behavior.createVariationPointProxy("vpp_empty")
 
         output = tempfile.mktemp(suffix=".arxml")
-        ARXMLWriter().save(output, document)
+        ARXMLWriterR4_0_3().save(output, document)
         try:
             tree = ET.parse(output)
             ns = {"ar": "http://autosar.org/schema/r4.0"}
@@ -664,7 +664,7 @@ class TestVariationPointProxyRoundTrip:
 
         from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR as _AUTOSAR
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer import ARXMLWriter
+        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         _AUTOSAR.getInstance().setARRelease("R23-11")
         document = _AUTOSAR.getInstance()
@@ -673,7 +673,7 @@ class TestVariationPointProxyRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = _AUTOSAR.getInstance()
             document_2.clear()
@@ -704,7 +704,7 @@ class TestVariationPointProxyRoundTrip:
 
         from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR as _AUTOSAR
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer import ARXMLWriter
+        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         _AUTOSAR.getInstance().setARRelease("R23-11")
         document = _AUTOSAR.getInstance()
@@ -715,7 +715,7 @@ class TestVariationPointProxyRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = _AUTOSAR.getInstance()
             document_2.clear()
@@ -733,7 +733,7 @@ class TestVariationPointProxyRoundTrip:
 
         from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR as _AUTOSAR
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer import ARXMLWriter
+        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         _AUTOSAR.getInstance().setARRelease("R23-11")
         document = _AUTOSAR.getInstance()
@@ -754,7 +754,7 @@ class TestVariationPointProxyRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = _AUTOSAR.getInstance()
             document_2.clear()
@@ -800,7 +800,7 @@ class TestConditionByFormulaRoundTrip:
 
         document = self._build_document()
         output = str(tmp_path / "condition_by_formula_roundtrip.arxml")
-        ARXMLWriter().save(output, document)
+        ARXMLWriterR4_0_3().save(output, document)
 
         document_2 = AUTOSAR.getInstance()
         document_2.clear()
@@ -833,7 +833,7 @@ class TestPostBuildVariantCriterionRoundTrip:
         criterion.setCompuMethodRef(RefType().setValue("/Demo/CompuMethods/CountryEnum").setDest("COMPU-METHOD"))
 
         file_path = str(tmp_path / "post_build_variant_criterion_roundtrip.arxml")
-        ARXMLWriter().save(file_path, document)
+        ARXMLWriterR4_0_3().save(file_path, document)
 
         document_2 = AUTOSAR.getInstance()
         document_2.clear()
@@ -859,7 +859,7 @@ class TestPostBuildVariantCriterionValueRoundTrip:
         document = AUTOSAR.getInstance()
         document.clear()
         document.setARRelease("R23-11")
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
 
         value = PostBuildVariantCriterionValue()
         value.setVariantCriterionRef(RefType().setValue("/Demo/Criterions/Country").setDest("POST-BUILD-VARIANT-CRITERION"))
@@ -902,7 +902,7 @@ class TestWriteSwSystemconstDependentFormula:
 
     def _write(self, probe) -> ET.Element:
         element = ET.Element("PARENT")
-        ARXMLWriter().writeSwSystemconstDependentFormula(element, probe)
+        ARXMLWriterR4_0_3().writeSwSystemconstDependentFormula(element, probe)
         return element
 
     def test_write_sysc_refs(self):
@@ -941,7 +941,7 @@ class TestWriteAbstractEnumerationValueVariationPoint:
 
     def _write(self, probe) -> ET.Element:
         element = ET.Element("PARENT")
-        ARXMLWriter().writeAbstractEnumerationValueVariationPoint(element, probe)
+        ARXMLWriterR4_0_3().writeAbstractEnumerationValueVariationPoint(element, probe)
         return element
 
     def test_write_base_and_enum_table(self):
@@ -995,7 +995,7 @@ class TestVariationPointProxyElementOrder:
         return proxy
 
     def test_write_element_order_follows_xsd(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("PARENT")
         writer.writeVariationPointProxy(element, self._build_proxy("vpp_order"))
 
@@ -1028,7 +1028,7 @@ class TestVariationPointProxyElementOrder:
         proxy = self._build_proxy("vpp_empty")
         proxy.getPostBuildVariantConditions().clear()
 
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("PARENT")
         writer.writeVariationPointProxy(element, proxy)
 

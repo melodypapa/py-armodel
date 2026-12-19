@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate import System
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import RteEventInSystemInstanceRef
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.RteEventToOsTaskMapping import RteEventInSystemToOsTaskProxyMapping
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -50,7 +50,7 @@ class TestWriteRteEventInSystemToOsTaskProxyMapping:
     def test_empty(self):
         mapping = RteEventInSystemToOsTaskProxyMapping(MockParent(), "Map")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeRteEventInSystemToOsTaskProxyMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeRteEventInSystemToOsTaskProxyMapping(parent, mapping)
 
         node = parent.find("RTE-EVENT-IN-SYSTEM-TO-OS-TASK-PROXY-MAPPING")
         assert node is not None
@@ -72,7 +72,7 @@ class TestWriteRteEventInSystemToOsTaskProxyMapping:
         mapping.setRteEventIRef(iref)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeRteEventInSystemToOsTaskProxyMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeRteEventInSystemToOsTaskProxyMapping(parent, mapping)
 
         node = parent.find("RTE-EVENT-IN-SYSTEM-TO-OS-TASK-PROXY-MAPPING")
         tags = [child.tag for child in node]
@@ -95,7 +95,7 @@ class TestWriteRteEventInSystemToOsTaskProxyMapping:
         mapping.setRteEventIRef(iref)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeRteEventInSystemToOsTaskProxyMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeRteEventInSystemToOsTaskProxyMapping(parent, mapping)
 
         reloaded = RteEventInSystemToOsTaskProxyMapping(MockParent(), "Map")
         ARXMLParser().readRteEventInSystemToOsTaskProxyMapping(_with_ns(parent)[0], reloaded)
@@ -119,7 +119,7 @@ class TestWriteRteEventInSystemToOsTaskProxyMapping:
         mapping.setOsTaskProxyRef(_ref("/OsTaskProxies/TaskProxy2", "OS-TASK-PROXY"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMappingRteEventToOsTaskProxyMappings(parent, system_mapping)
+        ARXMLWriterR4_0_3().writeSystemMappingRteEventToOsTaskProxyMappings(parent, system_mapping)
 
         wrapper = parent.find("RTE-EVENT-TO-OS-TASK-PROXY-MAPPINGS")
         assert wrapper is not None
@@ -139,6 +139,6 @@ class TestWriteRteEventInSystemToOsTaskProxyMapping:
         system_mapping = system.createSystemMapping("sm")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMappingRteEventToOsTaskProxyMappings(parent, system_mapping)
+        ARXMLWriterR4_0_3().writeSystemMappingRteEventToOsTaskProxyMappings(parent, system_mapping)
 
         assert parent.find("RTE-EVENT-TO-OS-TASK-PROXY-MAPPINGS") is None

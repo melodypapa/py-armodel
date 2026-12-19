@@ -23,7 +23,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import DiagnosticConnectedIndicator
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DiagnosticConnectedIndicatorBehaviorEnum, PositiveInteger, RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -59,7 +59,7 @@ class TestWriteDiagnosticConnectedIndicator:
     def test_write_fields_in_xsd_order(self):
         """Test that the five own elements are emitted in XSD sequence order with the spec values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticConnectedIndicator(parent, _make_connected_indicator())
+        ARXMLWriterR4_0_3().writeDiagnosticConnectedIndicator(parent, _make_connected_indicator())
 
         child = parent.find("DIAGNOSTIC-CONNECTED-INDICATOR")
         assert child is not None
@@ -76,7 +76,7 @@ class TestWriteDiagnosticConnectedIndicator:
     def test_write_unset_fields_emit_no_children(self):
         """Test that unset fields emit the required SHORT-NAME only."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticConnectedIndicator(parent, DiagnosticConnectedIndicator(AUTOSAR.getInstance(), "Indicator1"))
+        ARXMLWriterR4_0_3().writeDiagnosticConnectedIndicator(parent, DiagnosticConnectedIndicator(AUTOSAR.getInstance(), "Indicator1"))
 
         child = parent.find("DIAGNOSTIC-CONNECTED-INDICATOR")
         assert child is not None
@@ -85,7 +85,7 @@ class TestWriteDiagnosticConnectedIndicator:
     def test_round_trip_preserves_field_values(self):
         """Test the write → serialize → re-parse → read-back cycle preserving the field values."""
         parent = ET.Element("PARENT", {"xmlns": NS})
-        ARXMLWriter().writeDiagnosticConnectedIndicator(parent, _make_connected_indicator())
+        ARXMLWriterR4_0_3().writeDiagnosticConnectedIndicator(parent, _make_connected_indicator())
         xml_text = ET.tostring(parent, encoding="unicode")
 
         reloaded = DiagnosticConnectedIndicator(AUTOSAR.getInstance(), "Indicator1")

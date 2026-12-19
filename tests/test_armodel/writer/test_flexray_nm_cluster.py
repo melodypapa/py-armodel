@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, Integer, PositiveInteger, TimeValue
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import FlexrayNmCluster, NmConfig
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -88,7 +88,7 @@ def _new_cluster(short_name="FrCluster"):
 class TestWriteFlexrayNmCluster:
     def test_write_all_fields_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeFlexrayNmCluster(parent, _new_cluster())
+        ARXMLWriterR4_0_3().writeFlexrayNmCluster(parent, _new_cluster())
         node = parent.find("FLEXRAY-NM-CLUSTER")
         assert node is not None
         tags = [child.tag for child in node]
@@ -96,7 +96,7 @@ class TestWriteFlexrayNmCluster:
 
     def test_write_field_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeFlexrayNmCluster(parent, _new_cluster())
+        ARXMLWriterR4_0_3().writeFlexrayNmCluster(parent, _new_cluster())
         node = parent.find("FLEXRAY-NM-CLUSTER")
         assert node.find("NM-CAR-WAKE-UP-BIT-POSITION").text == "5"
         assert node.find("NM-CAR-WAKE-UP-FILTER-ENABLED").text == "true"
@@ -111,7 +111,7 @@ class TestWriteFlexrayNmCluster:
 
     def test_write_empty_cluster_omits_optional_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeFlexrayNmCluster(parent, FlexrayNmCluster(MockParent(), "Empty"))
+        ARXMLWriterR4_0_3().writeFlexrayNmCluster(parent, FlexrayNmCluster(MockParent(), "Empty"))
         node = parent.find("FLEXRAY-NM-CLUSTER")
         assert node is not None
         tags = [child.tag for child in node]
@@ -122,7 +122,7 @@ class TestWriteFlexrayNmCluster:
         config = NmConfig(MockParent(), "Cfg")
         config.createFlexrayNmCluster("Fr1")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmConfigNmClusters(parent, config)
+        ARXMLWriterR4_0_3().writeNmConfigNmClusters(parent, config)
         assert parent.find("NM-CLUSTERS/FLEXRAY-NM-CLUSTER") is not None
 
     def test_round_trip_preserves_all_values(self):
@@ -140,7 +140,7 @@ class TestWriteFlexrayNmCluster:
         cluster.setNmVotingCycle(_int(1))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmConfigNmClusters(parent, config)
+        ARXMLWriterR4_0_3().writeNmConfigNmClusters(parent, config)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
 

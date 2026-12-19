@@ -6,7 +6,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import IdsmRateLimitation
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Float, PositiveInteger
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriteIdsmRateLimitation:
@@ -30,7 +30,7 @@ class TestWriteIdsmRateLimitation:
         obj = self._build_full()
 
         container = ET.Element("FILTERS")
-        ARXMLWriter().writeIdsmRateLimitation(container, obj)
+        ARXMLWriterR4_0_3().writeIdsmRateLimitation(container, obj)
         element = container.find("IDSM-RATE-LIMITATION")
 
         assert element.find("SHORT-NAME").text == "Limitation"
@@ -41,7 +41,7 @@ class TestWriteIdsmRateLimitation:
         obj = IdsmRateLimitation(self._parent(), "Limitation")
 
         container = ET.Element("FILTERS")
-        ARXMLWriter().writeIdsmRateLimitation(container, obj)
+        ARXMLWriterR4_0_3().writeIdsmRateLimitation(container, obj)
         element = container.find("IDSM-RATE-LIMITATION")
         assert element.find("MAX-EVENTS-IN-INTERVAL") is None
         assert element.find("TIME-INTERVAL") is None
@@ -50,7 +50,7 @@ class TestWriteIdsmRateLimitation:
         obj = self._build_full()
 
         container = ET.Element("FILTERS")
-        ARXMLWriter().writeIdsmRateLimitation(container, obj)
+        ARXMLWriterR4_0_3().writeIdsmRateLimitation(container, obj)
         element = container.find("IDSM-RATE-LIMITATION")
 
         xml_str = ET.tostring(element).decode()

@@ -13,7 +13,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RefType,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -40,7 +40,7 @@ class TestWriteTDEventFrameEthernet:
     def test_write_full(self):
         event = _build_event()
         element = ET.Element("TD-EVENT-FRAME-ETHERNET", xmlns=NS)
-        ARXMLWriter().writeTDEventFrameEthernet(element, event)
+        ARXMLWriterR4_0_3().writeTDEventFrameEthernet(element, event)
         out = ET.tostring(element, encoding="unicode")
         assert "STATIC-SOCKET-CONNECTION-REF" in out
         assert "TD-EVENT-TYPE" in out
@@ -52,7 +52,7 @@ class TestWriteTDEventFrameEthernet:
     def test_round_trip(self):
         event = _build_event()
         element = ET.Element("TD-EVENT-FRAME-ETHERNET", xmlns=NS)
-        ARXMLWriter().writeTDEventFrameEthernet(element, event)
+        ARXMLWriterR4_0_3().writeTDEventFrameEthernet(element, event)
         reparsed = ET.fromstring(ET.tostring(element, encoding="unicode"))
         read_back = TDEventFrameEthernet(AUTOSAR.getInstance().createARPackage("AUTOSAR"), "tmp")
         ARXMLParser().readTDEventFrameEthernet(reparsed, read_back)
@@ -70,7 +70,7 @@ class TestWriteTDEventFrameEthernet:
         parent = AUTOSAR.getInstance().createARPackage("AUTOSAR")
         event = TDEventFrameEthernet(parent, "Eth1")
         element = ET.Element("TD-EVENT-FRAME-ETHERNET", xmlns=NS)
-        ARXMLWriter().writeTDEventFrameEthernet(element, event)
+        ARXMLWriterR4_0_3().writeTDEventFrameEthernet(element, event)
         out = ET.tostring(element, encoding="unicode")
         assert "STATIC-SOCKET-CONNECTION-REF" not in out
         assert "TD-HEADER-ID-FILTERS" not in out

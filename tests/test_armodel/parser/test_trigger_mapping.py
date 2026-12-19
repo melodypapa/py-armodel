@@ -23,8 +23,7 @@ class TestReadTriggerMapping:
     def test_read_field_values(self, parser):
         """Test that FIRST-TRIGGER-REF/SECOND-TRIGGER-REF populate both refs with DEST."""
         tim = TriggerInterfaceMapping(AUTOSAR.getInstance(), "tim")
-        element = ET.fromstring(
-            f"""<TRIGGER-INTERFACE-MAPPING xmlns='{NS}'>
+        element = ET.fromstring(f"""<TRIGGER-INTERFACE-MAPPING xmlns='{NS}'>
                 <SHORT-NAME>tim</SHORT-NAME>
                 <TRIGGER-MAPPINGS>
                     <TRIGGER-MAPPING>
@@ -35,8 +34,7 @@ class TestReadTriggerMapping:
                         <FIRST-TRIGGER-REF DEST='TRIGGER'>/pkg/trigger3</FIRST-TRIGGER-REF>
                     </TRIGGER-MAPPING>
                 </TRIGGER-MAPPINGS>
-            </TRIGGER-INTERFACE-MAPPING>"""
-        )
+            </TRIGGER-INTERFACE-MAPPING>""")
 
         parser.readTriggerInterfaceMapping(element, tim)
 
@@ -56,14 +54,12 @@ class TestReadTriggerMapping:
     def test_read_absent_refs(self, parser):
         """Test that a TRIGGER-MAPPING without ref elements leaves both refs None."""
         tim = TriggerInterfaceMapping(AUTOSAR.getInstance(), "tim")
-        element = ET.fromstring(
-            f"""<TRIGGER-INTERFACE-MAPPING xmlns='{NS}'>
+        element = ET.fromstring(f"""<TRIGGER-INTERFACE-MAPPING xmlns='{NS}'>
                 <SHORT-NAME>tim</SHORT-NAME>
                 <TRIGGER-MAPPINGS>
                     <TRIGGER-MAPPING/>
                 </TRIGGER-MAPPINGS>
-            </TRIGGER-INTERFACE-MAPPING>"""
-        )
+            </TRIGGER-INTERFACE-MAPPING>""")
 
         parser.readTriggerInterfaceMapping(element, tim)
 
@@ -93,9 +89,9 @@ class TestReadTriggerMapping:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            from armodel.writer.arxml_writer import ARXMLWriter
+            from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()

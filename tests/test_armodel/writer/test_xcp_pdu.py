@@ -31,7 +31,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
     XcpPdu,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -82,13 +82,13 @@ def _populate(pdu: XcpPdu):
 
 def _write(pdu: XcpPdu) -> ET.Element:
     parent = ET.Element("AR-PACKAGE")
-    ARXMLWriter().writeXcpPdu(parent, pdu)
+    ARXMLWriterR4_0_3().writeXcpPdu(parent, pdu)
     return parent.find("XCP-PDU")
 
 
 class TestWriteXcpPdu:
     def test_validation_is_on(self):
-        assert ARXMLWriter().options["validate"] is not False
+        assert ARXMLWriterR4_0_3().options["validate"] is not False
         assert ARXMLParser().options["validate"] is not False
 
     def test_write_empty(self):
@@ -169,7 +169,7 @@ class TestWriteXcpPdu:
         _populate(pdu)
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, pdu)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, pdu)
 
         node = parent.find("XCP-PDU")
         assert node is not None
@@ -190,7 +190,7 @@ class TestXcpPduDocumentRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()

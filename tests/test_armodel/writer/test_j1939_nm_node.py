@@ -15,7 +15,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, Integer
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import J1939NmAddressConfigurationCapabilityEnum, J1939NmCluster, J1939NmNode, J1939NodeName
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -68,7 +68,7 @@ class TestWriteJ1939NmNode:
         cluster = J1939NmCluster(MockParent(), "J1939NmCluster")
         _new_node(cluster)
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmClusterNmNodes(parent, cluster)
+        ARXMLWriterR4_0_3().writeNmClusterNmNodes(parent, cluster)
         node_element = parent.find("NM-NODES/J-1939-NM-NODE")
         assert node_element is not None
         assert [child.tag for child in node_element if child.tag in ("ADDRESS-CONFIGURATION-CAPABILITY", "NODE-NAME")] == ["ADDRESS-CONFIGURATION-CAPABILITY", "NODE-NAME"]
@@ -79,7 +79,7 @@ class TestWriteJ1939NmNode:
         cluster = J1939NmCluster(MockParent(), "J1939NmCluster")
         _new_node(cluster)
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmClusterNmNodes(parent, cluster)
+        ARXMLWriterR4_0_3().writeNmClusterNmNodes(parent, cluster)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
 
@@ -109,7 +109,7 @@ class TestWriteJ1939NmNode:
         cluster = J1939NmCluster(MockParent(), "J1939NmCluster")
         cluster.createJ1939NmNode("Node1")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmClusterNmNodes(parent, cluster)
+        ARXMLWriterR4_0_3().writeNmClusterNmNodes(parent, cluster)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
 

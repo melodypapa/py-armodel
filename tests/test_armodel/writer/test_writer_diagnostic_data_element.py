@@ -25,7 +25,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -66,7 +66,7 @@ class TestWriteDiagnosticDataElement:
         data_element = _make_data_element("De1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticDataElement(parent, data_element)
+        ARXMLWriterR4_0_3().writeDiagnosticDataElement(parent, data_element)
 
         child = parent.find("DIAGNOSTIC-DATA-ELEMENT")
         assert child is not None
@@ -84,7 +84,7 @@ class TestWriteDiagnosticDataElement:
         data_element = DiagnosticDataElement(AUTOSAR.getInstance(), "De1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticDataElement(parent, data_element)
+        ARXMLWriterR4_0_3().writeDiagnosticDataElement(parent, data_element)
 
         child = parent.find("DIAGNOSTIC-DATA-ELEMENT")
         assert child is not None
@@ -96,7 +96,7 @@ class TestWriteDiagnosticDataElement:
         parameter.createDataElement("De1").setMaxNumberOfElements(PositiveInteger().setValue("4"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticAbstractParameter(parent, parameter)
+        ARXMLWriterR4_0_3().writeDiagnosticAbstractParameter(parent, parameter)
 
         data_elements = parent.find("DATA-ELEMENTS")
         assert data_elements is not None
@@ -134,7 +134,7 @@ class TestDiagnosticDataElementRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

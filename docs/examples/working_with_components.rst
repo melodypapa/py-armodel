@@ -9,7 +9,7 @@ Example 1: Create Application Component
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
 
    # Initialize AUTOSAR
    document = AUTOSAR.getInstance()
@@ -24,7 +24,7 @@ Example 1: Create Application Component
    component.setCategory('APPLICATION')
 
    # Write to file
-   writer = ARXMLWriter()
+   writer = ARXMLWriterFactory.create_for_document(document)
    writer.save('application_component.arxml', document)
 
    print("Created application component")
@@ -35,7 +35,7 @@ Example 2: Create Composition Component
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
    from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import TRefType
 
    # Initialize AUTOSAR
@@ -74,7 +74,7 @@ Example 2: Create Composition Component
    prototype2 = composition.createSwComponentPrototype('Prototype2')
 
    # Write to file
-   writer = ARXMLWriter()
+   writer = ARXMLWriterFactory.create_for_document(document)
    writer.save('composition_component.arxml', document)
 
    print("Created composition component")
@@ -85,7 +85,7 @@ Example 3: Create Service Component
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
 
    # Initialize AUTOSAR
    document = AUTOSAR.getInstance()
@@ -100,7 +100,7 @@ Example 3: Create Service Component
    service.setCategory('SERVICE')
 
    # Write to file
-   writer = ARXMLWriter()
+   writer = ARXMLWriterFactory.create_for_document(document)
    writer.save('service_component.arxml', document)
 
    print("Created service component")
@@ -111,7 +111,7 @@ Example 4: Add Behavior to Component
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
    from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import TRefType
 
    # Initialize AUTOSAR
@@ -140,7 +140,7 @@ Example 4: Add Behavior to Component
    init_event.setStartOnEventRef(start_ref)
 
    # Write to file
-   writer = ARXMLWriter()
+   writer = ARXMLWriterFactory.create_for_document(document)
    writer.save('component_with_behavior.arxml', document)
 
    print("Created component with behavior")

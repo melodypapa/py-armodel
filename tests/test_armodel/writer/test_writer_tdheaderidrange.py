@@ -9,7 +9,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     Integer,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -25,7 +25,7 @@ class TestWriteTDHeaderIdRange:
     def test_write_full(self):
         rng = _build_range()
         element = ET.Element("TD-HEADER-ID-RANGE", xmlns=NS)
-        ARXMLWriter().writeTDHeaderIdRange(element, rng)
+        ARXMLWriterR4_0_3().writeTDHeaderIdRange(element, rng)
         out = ET.tostring(element, encoding="unicode")
         assert "MAX-HEADER-ID" in out
         assert "MIN-HEADER-ID" in out
@@ -35,7 +35,7 @@ class TestWriteTDHeaderIdRange:
     def test_round_trip(self):
         rng = _build_range()
         element = ET.Element("TD-HEADER-ID-RANGE", xmlns=NS)
-        ARXMLWriter().writeTDHeaderIdRange(element, rng)
+        ARXMLWriterR4_0_3().writeTDHeaderIdRange(element, rng)
         reparsed = ET.fromstring(ET.tostring(element, encoding="unicode"))
         read_back = TDHeaderIdRange()
         ARXMLParser().readTDHeaderIdRange(reparsed, read_back)
@@ -45,7 +45,7 @@ class TestWriteTDHeaderIdRange:
     def test_write_minimal(self):
         rng = TDHeaderIdRange()
         element = ET.Element("TD-HEADER-ID-RANGE", xmlns=NS)
-        ARXMLWriter().writeTDHeaderIdRange(element, rng)
+        ARXMLWriterR4_0_3().writeTDHeaderIdRange(element, rng)
         out = ET.tostring(element, encoding="unicode")
         assert "MAX-HEADER-ID" not in out
         assert "MIN-HEADER-ID" not in out

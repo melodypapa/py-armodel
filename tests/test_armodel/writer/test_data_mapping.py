@@ -21,7 +21,7 @@ from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -72,7 +72,7 @@ def _new_mapping_full() -> DataMapping:
 
 def _write(mapping: DataMapping) -> ET.Element:
     element = ET.Element("CONCRETE-MAPPING")
-    ARXMLWriter().writeDataMapping(element, mapping)
+    ARXMLWriterR4_0_3().writeDataMapping(element, mapping)
     return element
 
 
@@ -123,7 +123,7 @@ class TestWriteDataMapping:
 
     def test_round_trip_field_values(self):
         source = ET.Element("CONCRETE-MAPPING")
-        ARXMLWriter().writeDataMapping(source, _new_mapping_full())
+        ARXMLWriterR4_0_3().writeDataMapping(source, _new_mapping_full())
 
         # namespaced reparse, as a file load provides (children inherit the root xmlns)
         wrapped = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, ET.tostring(source, encoding="unicode")))
@@ -133,7 +133,7 @@ class TestWriteDataMapping:
         assert mapping.getCommunicationDirection().getValue() == "IN"
 
         target = ET.Element("CONCRETE-MAPPING")
-        ARXMLWriter().writeDataMapping(target, mapping)
+        ARXMLWriterR4_0_3().writeDataMapping(target, mapping)
 
         assert target.find("COMMUNICATION-DIRECTION").text == "IN"
         assert target.find("INTRODUCTION/P/L-1").text == "Mapping intro"

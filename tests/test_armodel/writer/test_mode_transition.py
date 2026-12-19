@@ -8,7 +8,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ModeDeclaration import ModeDeclarationGroup
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType, String
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -39,7 +39,7 @@ class TestModeTransitionWriter:
     def test_write_element_order(self):
         """XSD MODE-TRANSITION group sequences the two refs after the Identifiable level."""
         element = ET.Element("PARENT")
-        ARXMLWriter().writeModeDeclarationGroupModeTransition(element, _build_full())
+        ARXMLWriterR4_0_3().writeModeDeclarationGroupModeTransition(element, _build_full())
 
         assert [child.tag for child in element[0][0]] == ["SHORT-NAME", "CATEGORY", "ENTERED-MODE-REF", "EXITED-MODE-REF"]
 
@@ -64,7 +64,7 @@ class TestModeTransitionWriter:
 
     def test_round_trip_preserves_identifiable_and_refs(self):
         element = ET.Element("PARENT")
-        ARXMLWriter().writeModeDeclarationGroupModeTransition(element, _build_full())
+        ARXMLWriterR4_0_3().writeModeDeclarationGroupModeTransition(element, _build_full())
         wire = ET.fromstring(ET.tostring(element, encoding="unicode").replace("<PARENT", '<PARENT xmlns="%s"' % NS, 1))
 
         reparsed = _group()

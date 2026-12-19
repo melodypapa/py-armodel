@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeploymen
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -47,7 +47,7 @@ def _new_instance() -> IdsmModuleInstantiation:
 
 def test_write_ids_platform_instantiation_content_order():
     parent = ET.Element("IDSM-MODULE-INSTANTIATION")
-    ARXMLWriter().writeIdsPlatformInstantiation(parent, _new_instance())
+    ARXMLWriterR4_0_3().writeIdsPlatformInstantiation(parent, _new_instance())
 
     assert parent.find("SHORT-NAME").text == "IdsmInst"
     children = [child.tag for child in parent]
@@ -69,14 +69,14 @@ def test_write_ids_platform_instantiation_empty_omits_optional_tags():
     package = AUTOSAR.getInstance().createARPackage("IdsM")
     instance = IdsmModuleInstantiation(package, "EmptyInst")
     parent = ET.Element("IDSM-MODULE-INSTANTIATION")
-    ARXMLWriter().writeIdsPlatformInstantiation(parent, instance)
+    ARXMLWriterR4_0_3().writeIdsPlatformInstantiation(parent, instance)
 
     assert [child.tag for child in parent] == ["SHORT-NAME"]
 
 
 def test_round_trip_preserves_all_values():
     parent = ET.Element("IDSM-MODULE-INSTANTIATION")
-    ARXMLWriter().writeIdsPlatformInstantiation(parent, _new_instance())
+    ARXMLWriterR4_0_3().writeIdsPlatformInstantiation(parent, _new_instance())
     inner = ET.tostring(parent).decode("utf-8")
     root = ET.fromstring(inner.replace("<IDSM-MODULE-INSTANTIATION>", "<IDSM-MODULE-INSTANTIATION xmlns='%s'>" % NS, 1))
 

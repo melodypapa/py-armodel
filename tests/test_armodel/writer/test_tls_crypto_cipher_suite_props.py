@@ -12,7 +12,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SecureCommunication import TlsCryptoCipherSuiteProps
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -42,7 +42,7 @@ def test_write_tls_crypto_cipher_suite_props_full():
     props.setTcpIpTlsUseSecurityExtensionForceEncryptThenMac(_bool(True))
 
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeTlsCryptoCipherSuiteProps(parent, props)
+    ARXMLWriterR4_0_3().writeTlsCryptoCipherSuiteProps(parent, props)
 
     assert parent[0].tag == "PROPS"
     children = list(parent[0])
@@ -54,7 +54,7 @@ def test_write_tls_crypto_cipher_suite_props_full():
 def test_write_tls_crypto_cipher_suite_props_empty_omits_optional_children():
     props = TlsCryptoCipherSuiteProps(_MockParent(), "Props")
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeTlsCryptoCipherSuiteProps(parent, props)
+    ARXMLWriterR4_0_3().writeTlsCryptoCipherSuiteProps(parent, props)
 
     children = list(parent[0])
     assert [c.tag for c in children] == ["SHORT-NAME"]

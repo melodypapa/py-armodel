@@ -41,7 +41,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.MSR.AsamHdo.AdminData import AdminData
 from armodel.models.M2.MSR.AsamHdo.SpecialData import Sd, Sdg, SdgContents
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_document(value, xml_space=False, set_value=True):
@@ -75,7 +75,7 @@ def _save_and_reload(document):
     """Save then re-load with the bundled XSD validation gates left ON (Rule 0027)."""
     file_path = tempfile.mktemp(suffix=".arxml")
     try:
-        ARXMLWriter().save(file_path, document)
+        ARXMLWriterR4_0_3().save(file_path, document)
         written = open(file_path, encoding="utf-8").read()
 
         document_2 = AUTOSAR.getInstance()

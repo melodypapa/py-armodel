@@ -19,7 +19,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RefType,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -45,7 +45,7 @@ def _new_configuration() -> PlatformModuleEthernetEndpointConfiguration:
 
 def test_write_platform_module_ethernet_endpoint_configuration_order():
     parent = ET.Element("ROOT")
-    ARXMLWriter().writePlatformModuleEthernetEndpointConfiguration(parent, _new_configuration())
+    ARXMLWriterR4_0_3().writePlatformModuleEthernetEndpointConfiguration(parent, _new_configuration())
 
     node = parent.find("PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION")
     assert node is not None
@@ -66,7 +66,7 @@ def test_write_platform_module_ethernet_endpoint_configuration_empty_omits_optio
     package = AUTOSAR.getInstance().createARPackage("EndpointConfigs")
     config = PlatformModuleEthernetEndpointConfiguration(package, "EmptyCfg")
     parent = ET.Element("ROOT")
-    ARXMLWriter().writePlatformModuleEthernetEndpointConfiguration(parent, config)
+    ARXMLWriterR4_0_3().writePlatformModuleEthernetEndpointConfiguration(parent, config)
 
     node = parent.find("PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION")
     assert node is not None
@@ -75,7 +75,7 @@ def test_write_platform_module_ethernet_endpoint_configuration_empty_omits_optio
 
 def test_round_trip_preserves_all_values():
     parent = ET.Element("ROOT")
-    ARXMLWriter().writePlatformModuleEthernetEndpointConfiguration(parent, _new_configuration())
+    ARXMLWriterR4_0_3().writePlatformModuleEthernetEndpointConfiguration(parent, _new_configuration())
     inner = ET.tostring(parent).decode("utf-8")
     root = ET.fromstring(inner.replace("<ROOT>", "<ROOT xmlns='%s'>" % NS, 1))
 

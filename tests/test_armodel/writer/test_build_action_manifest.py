@@ -34,7 +34,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.models.M2.MSR.AsamHdo.SpecialData import Sd, Sdg, SdgContents
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -57,7 +57,7 @@ def reset_autosar():
 
 class TestWriteBuildActionInvocator:
     def test_write_command_and_sdgs(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         invocator = BuildActionInvocator()
         command = VerbatimString()
         command.setValue("make all")
@@ -71,7 +71,7 @@ class TestWriteBuildActionInvocator:
         assert element.find("SDGS/SDG") is not None
 
     def test_write_empty_invocator_omits_optional_children(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         invocator = BuildActionInvocator()
 
         element = ET.Element("INVOCATION")
@@ -83,7 +83,7 @@ class TestWriteBuildActionInvocator:
 
 class TestWriteBuildActionEntityInvocation:
     def test_write_invocation_dispatch(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         entity = ConcreteBuildActionEntity(AUTOSAR.getInstance(), "Entity")
         invocator = BuildActionInvocator()
         command = VerbatimString()
@@ -97,7 +97,7 @@ class TestWriteBuildActionEntityInvocation:
         assert element.find("INVOCATION/COMMAND").text == "make all"
 
     def test_write_no_invocation_omits_element(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         entity = ConcreteBuildActionEntity(AUTOSAR.getInstance(), "Entity")
 
         element = ET.Element("BUILD-ACTION-ENTITY")
@@ -128,7 +128,7 @@ def _artifact(short_label: str, category: str = None, revision_label: str = None
 
 class TestWriteBuildActionEntityDeliveryArtifacts:
     def test_write_delivery_artifacts(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         entity = ConcreteBuildActionEntity(AUTOSAR.getInstance(), "Entity")
         entity.addDeliveryArtifact(_artifact("generated", category="SWSRC", revision_label="1.0.0", domain="SW"))
         entity.addDeliveryArtifact(_artifact("documentation"))
@@ -145,7 +145,7 @@ class TestWriteBuildActionEntityDeliveryArtifacts:
         assert artifacts[1].find("SHORT-LABEL").text == "documentation"
 
     def test_write_empty_delivery_artifacts_omits_wrapper(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         entity = ConcreteBuildActionEntity(AUTOSAR.getInstance(), "Entity")
 
         element = ET.Element("BUILD-ACTION-ENTITY")
@@ -156,7 +156,7 @@ class TestWriteBuildActionEntityDeliveryArtifacts:
 
 class TestWriteBuildActionEntityIdentifiableMembers:
     def test_write_identifiable_members(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         entity = ConcreteBuildActionEntity(AUTOSAR.getInstance(), "Entity")
         category = NameToken()
         category.setValue("BUILD")
@@ -175,7 +175,7 @@ class TestWriteBuildActionEntityIdentifiableMembers:
 
 class TestBuildActionEntityRoundTrip:
     def test_round_trip_preserves_values(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parser = ARXMLParser(options={"warning": True})
         entity = ConcreteBuildActionEntity(AUTOSAR.getInstance(), "Entity")
         category = NameToken()
@@ -206,7 +206,7 @@ class TestBuildActionEntityRoundTrip:
         assert str(reloaded.getInvocation().getCommand()) == "make all"
 
     def test_round_trip_empty_entity_omits_wrappers(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parser = ARXMLParser(options={"warning": True})
         entity = ConcreteBuildActionEntity(AUTOSAR.getInstance(), "Entity")
 
@@ -228,7 +228,7 @@ class TestBuildActionEntityRoundTrip:
 
 class TestWriteBuildEngineeringObject:
     def test_write_all_attributes(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         obj = BuildEngineeringObject()
         file_type = NameToken()
         file_type.setValue("C")
@@ -260,7 +260,7 @@ class TestWriteBuildEngineeringObject:
         assert element.find("SHORT-LABEL-PATTERN").text == "output_.*"
 
     def test_write_empty_object(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("ENGINEERING-OBJECT")
         writer.writeBuildEngineeringObject(element, BuildEngineeringObject())
 
@@ -269,7 +269,7 @@ class TestWriteBuildEngineeringObject:
 
 class TestWriteBuildActionIoElement:
     def test_write_active_attributes_without_skipped_foreign_reference(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         obj = BuildActionIoElement()
         category = NameToken()
         category.setValue("ARTIFACT")
@@ -305,7 +305,7 @@ class TestWriteBuildActionIoElement:
         assert element.find("FOREIGN-MODEL-REFERENCE") is None
 
     def test_write_empty_element(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("BUILD-ACTION-IO-ELEMENT")
         writer.writeBuildActionIoElement(element, BuildActionIoElement())
 
@@ -314,7 +314,7 @@ class TestWriteBuildActionIoElement:
 
 class TestBuildActionIoElementRoundTrip:
     def test_round_trip_preserves_values_and_types(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parser = ARXMLParser(options={"warning": True})
         obj = BuildActionIoElement()
         category = NameToken()
@@ -363,7 +363,7 @@ class TestBuildActionIoElementRoundTrip:
         assert str(sdgs[0].getSdgContentsType().getSds()[0].getValue()) == "PROCESSOR"
 
     def test_round_trip_empty_element_omits_wrappers(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parser = ARXMLParser(options={"warning": True})
         element = ET.Element("BUILD-ACTION-IO-ELEMENT")
         writer.writeBuildActionIoElement(element, BuildActionIoElement())
@@ -386,7 +386,7 @@ class TestBuildActionIoElementRoundTrip:
 
 class TestWriteBuildActionManifest:
     def test_write_all_members_in_xsd_order(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         manifest = BuildActionManifest(AUTOSAR.getInstance(), "Manifest")
         start = RefType()
         start.setValue("/Start")
@@ -407,7 +407,7 @@ class TestWriteBuildActionManifest:
         assert element.find("BUILD-ACTIONS/BUILD-ACTION/SHORT-NAME").text == "Action"
 
     def test_write_empty_manifest_omits_wrappers(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("ELEMENTS")
         writer.writeBuildActionManifest(parent, BuildActionManifest(AUTOSAR.getInstance(), "Manifest"))
         element = parent.find("BUILD-ACTION-MANIFEST")
@@ -438,7 +438,7 @@ class TestBuildActionManifestRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             document.setARRelease("R23-11")
             ARXMLParser().load(file_path, document)
@@ -475,7 +475,7 @@ def _sdg(gid: str, sd_gid: str, sd_value: str) -> Sdg:
 
 class TestWriteBuildActionEnvironment:
     def test_write_sdgs_and_identifiable_members(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         environment = BuildActionEnvironment(AUTOSAR.getInstance(), "Environment")
         category = NameToken()
         category.setValue("BUILD")
@@ -498,7 +498,7 @@ class TestWriteBuildActionEnvironment:
         assert [sdg.find("SD").text for sdg in sdgs] == ["PROCESSOR", "LINKER"]
 
     def test_write_variation_point_after_sdgs(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         environment = BuildActionEnvironment(AUTOSAR.getInstance(), "Environment")
         environment.addSdg(_sdg("FIRST", "ROLE", "PROCESSOR"))
         variation_point = VariationPoint()
@@ -513,7 +513,7 @@ class TestWriteBuildActionEnvironment:
         assert element.find("VARIATION-POINT/SHORT-LABEL").text == "VP_ENV"
 
     def test_write_empty_environment_omits_sdgs_wrapper(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         environment = BuildActionEnvironment(AUTOSAR.getInstance(), "Environment")
 
         element = ET.Element("BUILD-ACTION-ENVIRONMENT")
@@ -524,7 +524,7 @@ class TestWriteBuildActionEnvironment:
 
 class TestBuildActionEnvironmentRoundTrip:
     def test_round_trip_preserves_values(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parser = ARXMLParser(options={"warning": True})
         environment = BuildActionEnvironment(AUTOSAR.getInstance(), "Environment")
         category = NameToken()
@@ -551,7 +551,7 @@ class TestBuildActionEnvironmentRoundTrip:
         assert str(sdgs[0].getSdgContentsType().getSds()[0].getValue()) == "PROCESSOR"
 
     def test_round_trip_preserves_variation_point(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parser = ARXMLParser(options={"warning": True})
         environment = BuildActionEnvironment(AUTOSAR.getInstance(), "Environment")
         environment.addSdg(_sdg("FIRST", "ROLE", "PROCESSOR"))
@@ -570,7 +570,7 @@ class TestBuildActionEnvironmentRoundTrip:
         assert [str(sdg.getGID()) for sdg in reloaded.getSdgs()] == ["FIRST"]
 
     def test_round_trip_empty_environment_omits_wrapper(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parser = ARXMLParser(options={"warning": True})
         environment = BuildActionEnvironment(AUTOSAR.getInstance(), "Environment")
 
@@ -604,7 +604,7 @@ def _ref(value: str) -> RefType:
 
 class TestWriteBuildAction:
     def test_write_all_members(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         action = BuildAction(AUTOSAR.getInstance(), "Action")
         action.addPredecessorActionRef(_ref("/first"))
         action.addPredecessorActionRef(_ref("/second"))
@@ -631,7 +631,7 @@ class TestWriteBuildAction:
         assert element.find("REQUIRED-ENVIRONMENT-REF").text == "/Environment"
 
     def test_write_empty_action_omits_wrappers(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         action = BuildAction(AUTOSAR.getInstance(), "Action")
 
         element = ET.Element("BUILD-ACTION")
@@ -648,7 +648,7 @@ class TestWriteBuildAction:
 
 class TestBuildActionRoundTrip:
     def test_round_trip_preserves_values(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parser = ARXMLParser(options={"warning": True})
         action = BuildAction(AUTOSAR.getInstance(), "Action")
         action.addPredecessorActionRef(_ref("/first"))
@@ -676,7 +676,7 @@ class TestBuildActionRoundTrip:
         assert reloaded.getRequiredEnvironmentRef().getValue() == "/Environment"
 
     def test_round_trip_empty_action_omits_wrappers(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parser = ARXMLParser(options={"warning": True})
         action = BuildAction(AUTOSAR.getInstance(), "Action")
 
@@ -719,7 +719,7 @@ def _model_reference(base: str = None, dest: str = None, value: str = None) -> G
 
 class TestWriteGenericModelReference:
     def test_write_base_dest_and_ref(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("MODEL-OBJECT-REFERENCE")
         writer.writeGenericModelReference(element, _model_reference("model", "WorkflowElement", "/Workflow/Element"))
 
@@ -729,7 +729,7 @@ class TestWriteGenericModelReference:
         assert element.find("REF").text == "/Workflow/Element"
 
     def test_write_empty_model_reference_omits_attributes_and_children(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("MODEL-OBJECT-REFERENCE")
         writer.writeGenericModelReference(element, GenericModelReference())
 
@@ -739,7 +739,7 @@ class TestWriteGenericModelReference:
 
 class TestGenericModelReferenceRoundTrip:
     def test_round_trip_preserves_values(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parser = ARXMLParser(options={"warning": True})
         model_reference = _model_reference("model", "WorkflowElement", "/Workflow/Element")
 
@@ -758,7 +758,7 @@ class TestGenericModelReferenceRoundTrip:
         assert str(reloaded.getRef()) == "/Workflow/Element"
 
     def test_round_trip_empty_model_reference_omits_attributes_and_children(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parser = ARXMLParser(options={"warning": True})
 
         element = ET.Element("MODEL-OBJECT-REFERENCE")

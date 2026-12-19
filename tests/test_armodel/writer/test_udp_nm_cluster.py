@@ -8,7 +8,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import UdpNmCluster
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -90,7 +90,7 @@ _XSD_ELEMENT_ORDER = [
 class TestWriteUdpNmCluster:
     def test_write_udp_nm_cluster_element_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeUdpNmCluster(parent, _new_cluster())
+        ARXMLWriterR4_0_3().writeUdpNmCluster(parent, _new_cluster())
         cluster_element = parent.find("UDP-NM-CLUSTER")
         tags = [child.tag for child in cluster_element if child.tag != "SHORT-NAME"]
         assert tags == _XSD_ELEMENT_ORDER
@@ -101,14 +101,14 @@ class TestWriteUdpNmCluster:
 
     def test_write_udp_nm_cluster_empty(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeUdpNmCluster(parent, UdpNmCluster(MockParent(), "Empty"))
+        ARXMLWriterR4_0_3().writeUdpNmCluster(parent, UdpNmCluster(MockParent(), "Empty"))
         cluster_element = parent.find("UDP-NM-CLUSTER")
         tags = [child.tag for child in cluster_element if child.tag != "SHORT-NAME"]
         assert tags == []
 
     def test_write_udp_nm_cluster_round_trip_field_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeUdpNmCluster(parent, _new_cluster())
+        ARXMLWriterR4_0_3().writeUdpNmCluster(parent, _new_cluster())
         parent.set("xmlns", NS)
         root = ET.fromstring(ET.tostring(parent, encoding="unicode")).find("{%s}UDP-NM-CLUSTER" % NS)
         cluster = UdpNmCluster(MockParent(), "UdpNmCluster")
@@ -129,7 +129,7 @@ class TestWriteUdpNmCluster:
         cluster = _new_cluster()
         cluster.setVariationPoint(_vp("VP1"))
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeUdpNmCluster(parent, cluster)
+        ARXMLWriterR4_0_3().writeUdpNmCluster(parent, cluster)
         cluster_element = parent.find("UDP-NM-CLUSTER")
         tags = [child.tag for child in cluster_element if child.tag != "SHORT-NAME"]
         assert tags == _XSD_ELEMENT_ORDER + ["VARIATION-POINT"]
@@ -139,7 +139,7 @@ class TestWriteUdpNmCluster:
         cluster = _new_cluster()
         cluster.setVariationPoint(_vp("VP1"))
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeUdpNmCluster(parent, cluster)
+        ARXMLWriterR4_0_3().writeUdpNmCluster(parent, cluster)
         parent.set("xmlns", NS)
         root = ET.fromstring(ET.tostring(parent, encoding="unicode")).find("{%s}UDP-NM-CLUSTER" % NS)
         parsed = UdpNmCluster(MockParent(), "UdpNmCluster")

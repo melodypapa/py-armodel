@@ -26,7 +26,7 @@ from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -75,7 +75,7 @@ class TestWriteMappingConstraint:
         mapping.addMappingConstraint(clustering)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
         node = parent.find("SYSTEM-MAPPING")
         assert node is not None
@@ -106,7 +106,7 @@ class TestWriteMappingConstraint:
         mapping.addMappingConstraint(separation)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
         separation_node = parent.find("SYSTEM-MAPPING/MAPPING-CONSTRAINTS/COMPONENT-SEPARATION")
         assert separation_node is not None
@@ -124,7 +124,7 @@ class TestWriteMappingConstraint:
         """Test that a childless SystemMapping emits no MAPPING-CONSTRAINTS wrapper"""
         mapping = SystemMapping(AUTOSAR.getInstance(), "SystemMapping")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
         node = parent.find("SYSTEM-MAPPING")
         assert node is not None
@@ -136,7 +136,7 @@ class TestWriteMappingConstraint:
         mapping.addMappingConstraint(ComponentClustering())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
         clustering_node = parent.find("SYSTEM-MAPPING/MAPPING-CONSTRAINTS/COMPONENT-CLUSTERING")
         assert clustering_node is not None
@@ -162,7 +162,7 @@ class TestWriteComponentClustering:
         mapping.addMappingConstraint(clustering)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
         clustering_node = parent.find("SYSTEM-MAPPING/MAPPING-CONSTRAINTS/COMPONENT-CLUSTERING")
         assert clustering_node is not None
@@ -203,7 +203,7 @@ class TestWriteComponentClustering:
         mapping.addMappingConstraint(clustering)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
         clustering_node = parent.find("SYSTEM-MAPPING/MAPPING-CONSTRAINTS/COMPONENT-CLUSTERING")
         assert clustering_node is not None
@@ -238,7 +238,7 @@ class TestWriteComponentSeparation:
         mapping.addMappingConstraint(separation)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
         separation_node = parent.find("SYSTEM-MAPPING/MAPPING-CONSTRAINTS/COMPONENT-SEPARATION")
         assert separation_node is not None
@@ -279,7 +279,7 @@ class TestWriteComponentSeparation:
         mapping.addMappingConstraint(separation)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
         separation_node = parent.find("SYSTEM-MAPPING/MAPPING-CONSTRAINTS/COMPONENT-SEPARATION")
         assert separation_node is not None

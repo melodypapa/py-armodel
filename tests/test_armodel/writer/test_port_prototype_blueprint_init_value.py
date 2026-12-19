@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.
     PortPrototypeBlueprintInitValue,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ARLiteral, RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -45,7 +45,7 @@ def _new_init_value():
 class TestWritePortPrototypeBlueprintInitValue:
     def test_write_all_fields(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writePortPrototypeBlueprintInitValue(parent, _new_init_value())
+        ARXMLWriterR4_0_3().writePortPrototypeBlueprintInitValue(parent, _new_init_value())
         node = parent.find("PORT-PROTOTYPE-BLUEPRINT-INIT-VALUE")
         assert node is not None
         data_ref = node.find("DATA-PROTOTYPE-REF")
@@ -58,7 +58,7 @@ class TestWritePortPrototypeBlueprintInitValue:
 
     def test_write_empty_fields_omits_optional_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writePortPrototypeBlueprintInitValue(parent, PortPrototypeBlueprintInitValue())
+        ARXMLWriterR4_0_3().writePortPrototypeBlueprintInitValue(parent, PortPrototypeBlueprintInitValue())
         node = parent.find("PORT-PROTOTYPE-BLUEPRINT-INIT-VALUE")
         assert node is not None
         assert len(list(node)) == 0

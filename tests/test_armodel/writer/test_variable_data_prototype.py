@@ -11,13 +11,13 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure import NumericalValueSpecification
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Numerical, RefType
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.DataPrototypes import VariableDataPrototype
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestVariableDataPrototypeWriter:
     def test_write_field_values(self):
         AUTOSAR.getInstance().new()
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         ar_root = AUTOSAR.getInstance().createARPackage("Pkg")
         prototype = VariableDataPrototype(ar_root, "DE")
 
@@ -48,7 +48,7 @@ class TestVariableDataPrototypeWriter:
 
     def test_write_no_init_value(self):
         AUTOSAR.getInstance().new()
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         ar_root = AUTOSAR.getInstance().createARPackage("Pkg")
         prototype = VariableDataPrototype(ar_root, "DE")
 

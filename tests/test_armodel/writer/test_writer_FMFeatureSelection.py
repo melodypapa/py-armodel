@@ -8,7 +8,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import FMFeatureSelection
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import FMFeatureSelectionState, Numerical, RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriteFMFeatureSelection:
@@ -41,7 +41,7 @@ class TestWriteFMFeatureSelection:
         selection = self._build_full()
 
         container = ET.Element("SELECTIONS")
-        ARXMLWriter().writeFMFeatureSelection(container, selection)
+        ARXMLWriterR4_0_3().writeFMFeatureSelection(container, selection)
         element = container.find("FM-FEATURE-SELECTION")
 
         assert element.find("SHORT-NAME").text == "Selection"
@@ -60,7 +60,7 @@ class TestWriteFMFeatureSelection:
         selection = FMFeatureSelection(self._parent(), "Selection")
 
         container = ET.Element("SELECTIONS")
-        ARXMLWriter().writeFMFeatureSelection(container, selection)
+        ARXMLWriterR4_0_3().writeFMFeatureSelection(container, selection)
         element = container.find("FM-FEATURE-SELECTION")
 
         assert element.find("FEATURE-REF") is None
@@ -71,7 +71,7 @@ class TestWriteFMFeatureSelection:
         selection = self._build_full()
 
         container = ET.Element("SELECTIONS")
-        ARXMLWriter().writeFMFeatureSelection(container, selection)
+        ARXMLWriterR4_0_3().writeFMFeatureSelection(container, selection)
         element = container.find("FM-FEATURE-SELECTION")
 
         xml_str = ET.tostring(element).decode()

@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition.InstanceRefs import ComponentInCompositionInstanceRef
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _round_trip(element: ET.Element) -> ET.Element:
@@ -50,7 +50,7 @@ class TestWriteEOCExecutableEntityRefs:
         entity_ref.addSuccessorRef(RefType().setValue("/AUTOSAR/Entity2").setDest("EOC-EXECUTABLE-ENTITY-REF"))
 
         wrapper = ET.Element("ROOT")
-        ARXMLWriter().writeEOCExecutableEntityRef(wrapper, entity_ref)
+        ARXMLWriterR4_0_3().writeEOCExecutableEntityRef(wrapper, entity_ref)
         element = wrapper[0]
         assert element.tag == "EOC-EXECUTABLE-ENTITY-REF"
         assert element.find("BSW-MODULE-INSTANCE-REF") is not None
@@ -81,7 +81,7 @@ class TestWriteEOCExecutableEntityRefs:
         entity_ref = EOCExecutableEntityRef(parent, "Entity1")
 
         wrapper = ET.Element("ROOT")
-        ARXMLWriter().writeEOCExecutableEntityRef(wrapper, entity_ref)
+        ARXMLWriterR4_0_3().writeEOCExecutableEntityRef(wrapper, entity_ref)
         element = wrapper[0]
         assert element.find("DIRECT-SUCCESSOR-REFS") is None
         assert element.find("BSW-MODULE-INSTANCE-REF") is None
@@ -115,7 +115,7 @@ class TestWriteEOCExecutableEntityRefs:
         group.setTriggeringEventRef(RefType().setValue("/AUTOSAR/TimingEvent").setDest("TIMING-DESCRIPTION-EVENT"))
 
         wrapper = ET.Element("ROOT")
-        ARXMLWriter().writeEOCExecutableEntityRefGroup(wrapper, group)
+        ARXMLWriterR4_0_3().writeEOCExecutableEntityRefGroup(wrapper, group)
         element = wrapper[0]
         assert element.tag == "EOC-EXECUTABLE-ENTITY-REF-GROUP"
         assert element.find("LET-DATA-EXCHANGE-PARADIGM") is not None
@@ -149,7 +149,7 @@ class TestWriteEOCExecutableEntityRefs:
         group = EOCExecutableEntityRefGroup(parent, "Group1")
 
         wrapper = ET.Element("ROOT")
-        ARXMLWriter().writeEOCExecutableEntityRefGroup(wrapper, group)
+        ARXMLWriterR4_0_3().writeEOCExecutableEntityRefGroup(wrapper, group)
         element = wrapper[0]
         assert element.find("DIRECT-SUCCESSOR-REFS") is None
         assert element.find("LET-DATA-EXCHANGE-PARADIGM") is None
@@ -186,7 +186,7 @@ class TestWriteEOCExecutableEntityRefs:
         event_ref.addSuccessorRef(RefType().setValue("/AUTOSAR/Entity2").setDest("EOC-EVENT-REF"))
 
         wrapper = ET.Element("ROOT")
-        ARXMLWriter().writeEOCEventRef(wrapper, event_ref)
+        ARXMLWriterR4_0_3().writeEOCEventRef(wrapper, event_ref)
         element = wrapper[0]
         assert element.tag == "EOC-EVENT-REF"
         assert element.find("EVENT-REF") is not None
@@ -220,7 +220,7 @@ class TestWriteEOCExecutableEntityRefs:
         group.addNestedElementRef(RefType().setValue("/AUTOSAR/Entity1").setDest("EOC-EXECUTABLE-ENTITY-REF"))
 
         wrapper = ET.Element("EXECUTION-ORDER-CONSTRAINT")
-        ARXMLWriter().writeExecutionOrderConstraintOrderedElement(wrapper, constraint)
+        ARXMLWriterR4_0_3().writeExecutionOrderConstraintOrderedElement(wrapper, constraint)
         ordered_element_tag = wrapper.find("ORDERED-ELEMENTS")
         assert ordered_element_tag is not None
         assert len(ordered_element_tag) == 3

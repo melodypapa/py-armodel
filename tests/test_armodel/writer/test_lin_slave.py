@@ -30,7 +30,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommun
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinTopology import LinSlave
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreTopology import EcuInstance
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -45,7 +45,7 @@ def writer():
     AUTOSAR.getInstance().new()
     document = AUTOSAR.getInstance()
     document.setARRelease("R23-11")
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 @pytest.fixture
@@ -177,7 +177,7 @@ def test_round_trip_empty_wrapper_list(writer, parser, tmp_path):
 class TestWriteLinSlaveXmlShape:
     def _write_slave(self, slave):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeLinSlave(parent, slave)
+        ARXMLWriterR4_0_3().writeLinSlave(parent, slave)
         return parent.find("LIN-SLAVE")
 
     def test_write_conditional_children_in_xsd_order(self):

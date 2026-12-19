@@ -67,7 +67,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.
     ExternalTriggeringPoint,
 )
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwCalibrationAccessEnum, SwDataDefProps, SwImplPolicyEnum
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -80,7 +80,7 @@ def reset_autosar():
 @pytest.fixture
 def writer():
     AUTOSAR.getInstance().new()
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 def _parent():
@@ -855,7 +855,7 @@ class TestParameterAccessRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             ARXMLParser().load(file_path, document)
             package = document.getARPackages()[0]
@@ -891,7 +891,7 @@ class TestParameterAccessRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             ARXMLParser().load(file_path, document)
             package = document.getARPackages()[0]
@@ -930,7 +930,7 @@ class TestVariableAccessRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             ARXMLParser().load(file_path, document)
             package = document.getARPackages()[0]
@@ -965,7 +965,7 @@ class TestVariableAccessRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             ARXMLParser().load(file_path, document)
             package = document.getARPackages()[0]
@@ -1052,7 +1052,7 @@ class TestInternalTriggeringPointRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             ARXMLParser().load(file_path, document)
             package = document.getARPackages()[0]
@@ -1084,7 +1084,7 @@ class TestInternalTriggeringPointRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             assert saved.find(".//INTERNAL-TRIGGERING-POINT/SW-IMPL-POLICY") is None
@@ -2033,7 +2033,7 @@ class TestWriterServiceNeeds:
         algo.setCounterPassedThreshold(_int(7))
 
         out_file = tmp_path / "cb_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
         document.clear()
         ARXMLParser().load(str(out_file), document)
         needs_2 = document.getARPackages()[0].getReferrableElements()[0].getInternalBehavior().getSwcServiceDependencies()[0].getServiceNeeds()
@@ -2565,7 +2565,7 @@ class TestWriterSwcServiceDependencyServiceNeeds:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             ARXMLParser().load(file_path, document)
             package = document.getARPackages()[0]
@@ -2821,7 +2821,7 @@ class TestAsynchronousServerCallReturnsEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             ARXMLParser().load(file_path, document)
             package = document.getARPackages()[0]
@@ -2858,7 +2858,7 @@ class TestAsynchronousServerCallReturnsEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             evt = next(e for e in saved.iter() if e.tag.endswith("ASYNCHRONOUS-SERVER-CALL-RETURNS-EVENT"))
@@ -2898,7 +2898,7 @@ class TestDataReceiveErrorEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             ARXMLParser().load(file_path, document)
             package = document.getARPackages()[0]
@@ -2937,7 +2937,7 @@ class TestDataReceiveErrorEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             evt = next(e for e in saved.iter() if e.tag.endswith("DATA-RECEIVE-ERROR-EVENT"))
@@ -2977,7 +2977,7 @@ class TestDataReceivedEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             ARXMLParser().load(file_path, document)
             package = document.getARPackages()[0]
@@ -3016,7 +3016,7 @@ class TestDataReceivedEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             evt = next(e for e in saved.iter() if e.tag.endswith("DATA-RECEIVED-EVENT"))
@@ -3053,7 +3053,7 @@ class TestDataSendCompletedEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             ARXMLParser().load(file_path, document)
             package = document.getARPackages()[0]
@@ -3090,7 +3090,7 @@ class TestDataSendCompletedEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             evt = next(e for e in saved.iter() if e.tag.endswith("DATA-SEND-COMPLETED-EVENT"))
@@ -3127,7 +3127,7 @@ class TestDataWriteCompletedEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             ARXMLParser().load(file_path, document)
             package = document.getARPackages()[0]
@@ -3164,7 +3164,7 @@ class TestDataWriteCompletedEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             evt = next(e for e in saved.iter() if e.tag.endswith("DATA-WRITE-COMPLETED-EVENT"))
@@ -3206,7 +3206,7 @@ class TestSwcModeSwitchEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             document.setARRelease("R23-11")
             ARXMLParser().load(file_path, document)
@@ -3249,7 +3249,7 @@ class TestSwcModeSwitchEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             evt = next(e for e in saved.iter() if e.tag.endswith("SWC-MODE-SWITCH-EVENT"))
@@ -3288,7 +3288,7 @@ class TestModeSwitchedAckEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             document.setARRelease("R23-11")
             ARXMLParser().load(file_path, document)
@@ -3326,7 +3326,7 @@ class TestModeSwitchedAckEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             evt = next(e for e in saved.iter() if e.tag.endswith("MODE-SWITCHED-ACK-EVENT"))
@@ -3370,7 +3370,7 @@ class TestExternalTriggerOccurredEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             document.setARRelease("R23-11")
             ARXMLParser().load(file_path, document)
@@ -3414,7 +3414,7 @@ class TestExternalTriggerOccurredEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             evt = next(e for e in saved.iter() if e.tag.endswith("EXTERNAL-TRIGGER-OCCURRED-EVENT"))
@@ -3460,7 +3460,7 @@ class TestTransformerHardErrorEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             document.setARRelease("R23-11")
             ARXMLParser().load(file_path, document)
@@ -3501,7 +3501,7 @@ class TestTransformerHardErrorEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             evt = next(e for e in saved.iter() if e.tag.endswith("TRANSFORMER-HARD-ERROR-EVENT"))
@@ -3541,7 +3541,7 @@ class TestOsTaskExecutionEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             document.setARRelease("R23-11")
             ARXMLParser().load(file_path, document)
@@ -3576,7 +3576,7 @@ class TestOsTaskExecutionEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             evt = next(e for e in saved.iter() if e.tag.endswith("OS-TASK-EXECUTION-EVENT"))
@@ -3633,7 +3633,7 @@ class TestWaitPointRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             document.setARRelease("R23-11")
             ARXMLParser().load(file_path, document)
@@ -3673,7 +3673,7 @@ class TestWaitPointRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             wp = next(e for e in saved.iter() if e.tag.endswith("WAIT-POINT"))
@@ -3718,7 +3718,7 @@ class TestIncludedDataTypeSetRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             idts = next(e for e in saved.iter() if e.tag.endswith("INCLUDED-DATA-TYPE-SET"))
@@ -3760,7 +3760,7 @@ class TestIncludedDataTypeSetRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             assert next((e for e in saved.iter() if e.tag.endswith("INCLUDED-DATA-TYPE-SETS")), None) is None
@@ -3799,7 +3799,7 @@ class TestSwcModeManagerErrorEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document.clear()
             document.setARRelease("R23-11")
             ARXMLParser().load(file_path, document)
@@ -3841,7 +3841,7 @@ class TestSwcModeManagerErrorEventRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             with open(file_path, "r", encoding="utf-8") as f:
                 saved = ET.parse(f).getroot()
             evt = next(e for e in saved.iter() if e.tag.endswith("SWC-MODE-MANAGER-ERROR-EVENT"))

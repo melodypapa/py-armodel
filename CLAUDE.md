@@ -478,14 +478,14 @@ parser.load('example.arxml', document)
 ### Writer Usage
 ```python
 from armodel.models import AUTOSAR
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.arxml_io import ARXMLWriterFactory
 
 # MUST set AUTOSAR version first
 document = AUTOSAR.getInstance()
 document.setARRelease('R23-11')
 
 # Write to ARXML file
-writer = ARXMLWriter()
+writer = ARXMLWriterFactory.create_for_document(document)
 writer.save('output.arxml', document)
 ```
 

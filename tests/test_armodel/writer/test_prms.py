@@ -18,7 +18,7 @@ from armodel.models.M2.MSR.Documentation.Chapters import ChapterContent
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LLongName
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_full_prms() -> Prms:
@@ -50,7 +50,7 @@ def _build_full_prms() -> Prms:
 class TestPrmsWriter:
     def test_write_prms_element_structure(self):
         """The parameter table serializes as <PRMS> with XSD order LABEL → PRM and the numerical choice inlined."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("CHAPTER-CONTENT")
         writer.writePrms(element, _build_full_prms())
 
@@ -70,7 +70,7 @@ class TestPrmsWriter:
 
     def test_write_min_typ_max_and_textual(self):
         """The MIN/TYP/MAX alternative plus PRM-UNIT and the textual TEXT alternative serialize in group order."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("CHAPTER-CONTENT")
 
         numerical = PrmCharNumericalContents()
@@ -99,7 +99,7 @@ class TestPrmsWriter:
 
     def test_write_minimal_omits_empty_children(self):
         """An empty parameter table serializes a bare <PRMS> element (no LABEL, no PRM)."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("CHAPTER-CONTENT")
         writer.writePrms(element, Prms())
 
@@ -109,7 +109,7 @@ class TestPrmsWriter:
 
     def test_round_trip_through_chapter_content(self):
         """Write → parse round-trip preserves the parameter table through CHAPTER-CONTENT."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         chapter_content = ChapterContent().setPrms(_build_full_prms())
         element = ET.Element("CHAPTER-MODEL")
         writer.writeChapterContent(element, chapter_content)

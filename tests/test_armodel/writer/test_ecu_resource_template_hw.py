@@ -19,7 +19,7 @@ from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwElement, Hw
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate.HwElementCategory import HwAttributeValue
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer, Numerical, RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def make_ref(value: str, dest: str) -> RefType:
@@ -43,7 +43,7 @@ def _save_and_reload(element: HwElement) -> HwElement:
     ar_root.addReferrableElement(element)
     file_path = tempfile.mktemp(suffix=".arxml")
     try:
-        ARXMLWriter().save(file_path, document)
+        ARXMLWriterR4_0_3().save(file_path, document)
         document_2 = AUTOSAR.getInstance()
         document_2.clear()
         ARXMLParser().load(file_path, document_2)
@@ -72,7 +72,7 @@ class TestHwDescriptionEntityReadWrite:
         element.addHwAttributeValue(attribute_value)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeHwElement(parent, element)
+        ARXMLWriterR4_0_3().writeHwElement(parent, element)
         hw_element = parent.find("HW-ELEMENT")
         assert [_strip_ns(e.tag) for e in hw_element] == ["SHORT-NAME", "HW-TYPE-REF", "HW-CATEGORY-REFS", "HW-ATTRIBUTE-VALUES"]
         attribute_values_element = hw_element.find("HW-ATTRIBUTE-VALUES")
@@ -116,7 +116,7 @@ class TestHwPinGroupContentReadWrite:
         self._make_pin(pin_group, "Pin1", "CLK")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeHwElement(parent, element)
+        ARXMLWriterR4_0_3().writeHwElement(parent, element)
         hw_element = parent.find("HW-ELEMENT")
         pin_groups_element = hw_element.find("HW-PIN-GROUPS")
         pin_group_element = pin_groups_element.find("HW-PIN-GROUP")
@@ -182,7 +182,7 @@ class TestHwElementConnectorReadWrite:
         element.addHwElementConnection(connector)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeHwElement(parent, element)
+        ARXMLWriterR4_0_3().writeHwElement(parent, element)
         connector_element = parent.find("HW-ELEMENT").find("HW-ELEMENT-CONNECTIONS").find("HW-ELEMENT-CONNECTOR")
         assert [_strip_ns(e.tag) for e in connector_element] == ["HW-ELEMENT-REFS", "HW-PIN-GROUP-CONNECTIONS", "HW-PIN-CONNECTIONS"]
         assert [_strip_ns(e.tag) for e in connector_element.find("HW-ELEMENT-REFS")] == ["HW-ELEMENT-REF", "HW-ELEMENT-REF"]
@@ -201,7 +201,7 @@ class TestHwElementConnectorReadWrite:
         element.addHwElementConnection(connector)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeHwElement(parent, element)
+        ARXMLWriterR4_0_3().writeHwElement(parent, element)
         connector_element = parent.find("HW-ELEMENT").find("HW-ELEMENT-CONNECTIONS").find("HW-ELEMENT-CONNECTOR")
         assert [_strip_ns(e.tag) for e in connector_element] == []
 
@@ -227,7 +227,7 @@ class TestHwPinGroupConnectorReadWrite:
         element.addHwElementConnection(connector)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeHwElement(parent, element)
+        ARXMLWriterR4_0_3().writeHwElement(parent, element)
         group_element = parent.find("HW-ELEMENT").find("HW-ELEMENT-CONNECTIONS").find("HW-ELEMENT-CONNECTOR").find("HW-PIN-GROUP-CONNECTIONS").find("HW-PIN-GROUP-CONNECTOR")
         assert [_strip_ns(e.tag) for e in group_element] == ["HW-PIN-CONNECTIONS", "HW-PIN-GROUP-REFS"]
         assert [_strip_ns(e.tag) for e in group_element.find("HW-PIN-GROUP-REFS")] == ["HW-PIN-GROUP-REF", "HW-PIN-GROUP-REF"]
@@ -246,7 +246,7 @@ class TestHwPinGroupConnectorReadWrite:
         element.addHwElementConnection(connector)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeHwElement(parent, element)
+        ARXMLWriterR4_0_3().writeHwElement(parent, element)
         group_element = parent.find("HW-ELEMENT").find("HW-ELEMENT-CONNECTIONS").find("HW-ELEMENT-CONNECTOR").find("HW-PIN-GROUP-CONNECTIONS").find("HW-PIN-GROUP-CONNECTOR")
         assert [_strip_ns(e.tag) for e in group_element] == []
 
@@ -268,7 +268,7 @@ class TestHwPinConnectorReadWrite:
         element.addHwElementConnection(connector)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeHwElement(parent, element)
+        ARXMLWriterR4_0_3().writeHwElement(parent, element)
         pin_element = parent.find("HW-ELEMENT").find("HW-ELEMENT-CONNECTIONS").find("HW-ELEMENT-CONNECTOR").find("HW-PIN-CONNECTIONS").find("HW-PIN-CONNECTOR")
         assert [_strip_ns(e.tag) for e in pin_element] == ["HW-PIN-REFS"]
         assert [_strip_ns(e.tag) for e in pin_element.find("HW-PIN-REFS")] == ["HW-PIN-REF", "HW-PIN-REF"]
@@ -286,7 +286,7 @@ class TestHwPinConnectorReadWrite:
         element.addHwElementConnection(connector)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeHwElement(parent, element)
+        ARXMLWriterR4_0_3().writeHwElement(parent, element)
         pin_element = parent.find("HW-ELEMENT").find("HW-ELEMENT-CONNECTIONS").find("HW-ELEMENT-CONNECTOR").find("HW-PIN-CONNECTIONS").find("HW-PIN-CONNECTOR")
         assert [_strip_ns(e.tag) for e in pin_element] == []
 

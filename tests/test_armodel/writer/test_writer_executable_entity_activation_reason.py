@@ -18,7 +18,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.InternalBehavior import 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior import RunnableEntity
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -41,7 +41,7 @@ def test_write_activation_reason_field_values():
     reason.setBitPosition(PositiveInteger().setValue("7"))
 
     element = ET.Element("RUNNABLE-ENTITY")
-    ARXMLWriter().writeActivationReasons(element, runnable)
+    ARXMLWriterR4_0_3().writeActivationReasons(element, runnable)
 
     wrapper = element.find("ACTIVATION-REASONS")
     assert wrapper is not None
@@ -55,7 +55,7 @@ def test_write_activation_reason_field_values():
 def test_write_activation_reasons_empty_wrapper():
     runnable = _make_runnable()
     element = ET.Element("RUNNABLE-ENTITY")
-    ARXMLWriter().writeActivationReasons(element, runnable)
+    ARXMLWriterR4_0_3().writeActivationReasons(element, runnable)
     assert element.find("ACTIVATION-REASONS") is None
 
 
@@ -66,7 +66,7 @@ def test_round_trip_preserves_field_values():
 
     file_path = tempfile.mktemp(suffix=".arxml")
     try:
-        ARXMLWriter().save(file_path, AUTOSAR.getInstance())
+        ARXMLWriterR4_0_3().save(file_path, AUTOSAR.getInstance())
         document_2 = AUTOSAR.getInstance()
         document_2.clear()
         ARXMLParser().load(file_path, document_2)

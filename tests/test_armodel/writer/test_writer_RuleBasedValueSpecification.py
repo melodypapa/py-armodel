@@ -26,7 +26,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     Numerical,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -53,7 +53,7 @@ def _build_spec() -> RuleBasedValueSpecification:
 class TestWriteRuleBasedValueSpecification:
     def test_write_element_order_matches_xsd_group(self):
         parent = ET.Element("RULE-BASED-AXIS-CONT")
-        ARXMLWriter().writeRuleBasedValueSpecification(parent, "RULE-BASED-VALUES", _build_spec())
+        ARXMLWriterR4_0_3().writeRuleBasedValueSpecification(parent, "RULE-BASED-VALUES", _build_spec())
 
         child = parent.find("RULE-BASED-VALUES")
         assert child is not None
@@ -67,12 +67,12 @@ class TestWriteRuleBasedValueSpecification:
 
     def test_write_none_no_element(self):
         parent = ET.Element("RULE-BASED-AXIS-CONT")
-        ARXMLWriter().writeRuleBasedValueSpecification(parent, "RULE-BASED-VALUES", None)
+        ARXMLWriterR4_0_3().writeRuleBasedValueSpecification(parent, "RULE-BASED-VALUES", None)
         assert len(parent) == 0
 
     def test_write_empty_arguments_omit_wrapper(self):
         parent = ET.Element("RULE-BASED-AXIS-CONT")
-        ARXMLWriter().writeRuleBasedValueSpecification(parent, "RULE-BASED-VALUES", RuleBasedValueSpecification())
+        ARXMLWriterR4_0_3().writeRuleBasedValueSpecification(parent, "RULE-BASED-VALUES", RuleBasedValueSpecification())
 
         child = parent.find("RULE-BASED-VALUES")
         assert child is not None
@@ -92,7 +92,7 @@ class TestRuleBasedValueSpecificationRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             reloaded = AUTOSAR.getInstance()
             reloaded.clear()
             ARXMLParser().load(file_path, reloaded)

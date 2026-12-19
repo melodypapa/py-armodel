@@ -41,7 +41,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import
     NetworkTargetAddressType,
     TpAddress,
 )
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -54,7 +54,7 @@ def reset_autosar():
 @pytest.fixture
 def writer():
     AUTOSAR.getInstance().new()
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 def _parent():
@@ -151,7 +151,7 @@ class TestWriteNmPduISignalToIPduMappings:
         assert len(parent[0]) == 1
 
     def test_unsupported_warns(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
         pdu = MagicMock()
         pdu.getISignalToIPduMappings.return_value = ["unsupported"]
         parent = _parent()
@@ -494,7 +494,7 @@ class TestWriteCanTpConfigTpAddresses:
         assert len(parent[0]) == 1
 
     def test_unsupported_warns(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
         cfg = MagicMock()
         cfg.getTpAddresses.return_value = ["unsupported"]
         parent = _parent()
@@ -600,7 +600,7 @@ class TestWriteCanTpConfigTpChannels:
         assert len(parent[0]) == 1
 
     def test_unsupported_warns(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
         cfg = MagicMock()
         cfg.getTpChannels.return_value = ["unsupported"]
         parent = _parent()
@@ -819,7 +819,7 @@ class TestWriteCanTpConfigTpConnections:
         assert reloaded.getTpNodes()[0].getMaxFcWait().getValue() == 10
 
     def test_unsupported_warns(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
         cfg = MagicMock()
         cfg.getTpConnections.return_value = ["unsupported"]
         parent = _parent()
@@ -896,7 +896,7 @@ class TestWriteCanTpConfigTpEcus:
         assert len(parent[0]) == 1
 
     def test_unsupported_warns(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
         cfg = MagicMock()
         cfg.getTpEcus.return_value = ["unsupported"]
         parent = _parent()
@@ -997,7 +997,7 @@ class TestWriteCanTpConfigTpNodes:
         assert len(parent[0]) == 1
 
     def test_unsupported_warns(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
         cfg = MagicMock()
         cfg.getTpNodes.return_value = ["unsupported"]
         parent = _parent()
@@ -1068,7 +1068,7 @@ class TestWriteLinTpConfigTpAddresses:
         assert len(parent[0]) == 1
 
     def test_unsupported_warns(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
         cfg = MagicMock()
         cfg.getTpAddresses.return_value = [CanTpAddress(_pkg(), "X")]
         parent = _parent()
@@ -1129,7 +1129,7 @@ class TestWriteLinTpConfigTpConnections:
         assert len(parent[0]) == 1
 
     def test_unsupported_warns(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
         cfg = MagicMock()
         cfg.getTpConnections.return_value = ["unsupported"]
         parent = _parent()
@@ -1230,7 +1230,7 @@ class TestWriteLinTpConfigTpNodes:
         assert len(parent[0]) == 1
 
     def test_unsupported_warns(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
         cfg = MagicMock()
         cfg.getTpNodes.return_value = ["unsupported"]
         parent = _parent()

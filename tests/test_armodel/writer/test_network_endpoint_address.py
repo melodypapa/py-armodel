@@ -18,7 +18,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Ethe
     NetworkEndpointAddress,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -71,7 +71,7 @@ class TestWriteNetworkEndpointAddress:
     def test_write_ipv4_configuration(self):
         endpoint = _new_endpoint()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNetworkEndPointNetworkEndPointAddresses(parent, endpoint.getNetworkEndpointAddresses())
+        ARXMLWriterR4_0_3().writeNetworkEndPointNetworkEndPointAddresses(parent, endpoint.getNetworkEndpointAddresses())
         wrapper = parent.find("NETWORK-ENDPOINT-ADDRESSES")
         assert wrapper is not None
         node = wrapper.find("IPV-4-CONFIGURATION")
@@ -95,7 +95,7 @@ class TestWriteNetworkEndpointAddress:
         config.addDnsServerAddress(None)
         endpoint.addNetworkEndpointAddress(config)
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNetworkEndPointNetworkEndPointAddresses(parent, endpoint.getNetworkEndpointAddresses())
+        ARXMLWriterR4_0_3().writeNetworkEndPointNetworkEndPointAddresses(parent, endpoint.getNetworkEndpointAddresses())
         node = parent.find("NETWORK-ENDPOINT-ADDRESSES/IPV-4-CONFIGURATION")
         assert node is not None
         assert node.find("DNS-SERVER-ADDRESSES") is None
@@ -110,7 +110,7 @@ class TestWriteNetworkEndpointAddress:
     def test_round_trip_preserves_values(self):
         endpoint = _new_endpoint()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNetworkEndPointNetworkEndPointAddresses(parent, endpoint.getNetworkEndpointAddresses())
+        ARXMLWriterR4_0_3().writeNetworkEndPointNetworkEndPointAddresses(parent, endpoint.getNetworkEndpointAddresses())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 
@@ -147,7 +147,7 @@ class TestWriteMacMulticastConfiguration:
         endpoint = NetworkEndpoint(parent=AUTOSAR.getInstance(), short_name="Ep1")
         endpoint.addNetworkEndpointAddress(_new_mac_multicast_configuration())
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNetworkEndPointNetworkEndPointAddresses(parent, endpoint.getNetworkEndpointAddresses())
+        ARXMLWriterR4_0_3().writeNetworkEndPointNetworkEndPointAddresses(parent, endpoint.getNetworkEndpointAddresses())
         node = parent.find("NETWORK-ENDPOINT-ADDRESSES/MAC-MULTICAST-CONFIGURATION")
         assert node is not None
         ref_node = node.find("MAC-MULTICAST-GROUP-REF")
@@ -159,7 +159,7 @@ class TestWriteMacMulticastConfiguration:
         endpoint = NetworkEndpoint(parent=AUTOSAR.getInstance(), short_name="Ep1")
         endpoint.addNetworkEndpointAddress(MacMulticastConfiguration())
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNetworkEndPointNetworkEndPointAddresses(parent, endpoint.getNetworkEndpointAddresses())
+        ARXMLWriterR4_0_3().writeNetworkEndPointNetworkEndPointAddresses(parent, endpoint.getNetworkEndpointAddresses())
         node = parent.find("NETWORK-ENDPOINT-ADDRESSES/MAC-MULTICAST-CONFIGURATION")
         assert node is not None
         assert node.find("MAC-MULTICAST-GROUP-REF") is None
@@ -168,7 +168,7 @@ class TestWriteMacMulticastConfiguration:
         endpoint = NetworkEndpoint(parent=AUTOSAR.getInstance(), short_name="Ep1")
         endpoint.addNetworkEndpointAddress(_new_mac_multicast_configuration())
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNetworkEndPointNetworkEndPointAddresses(parent, endpoint.getNetworkEndpointAddresses())
+        ARXMLWriterR4_0_3().writeNetworkEndPointNetworkEndPointAddresses(parent, endpoint.getNetworkEndpointAddresses())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 

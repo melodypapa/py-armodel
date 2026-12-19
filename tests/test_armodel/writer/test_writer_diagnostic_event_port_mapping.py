@@ -16,7 +16,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticEventPortMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -37,7 +37,7 @@ class TestWriteDiagnosticEventPortMapping:
         package.createDiagnosticEventPortMapping("M1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEventPortMapping(parent, package.getReferrableElement("M1", DiagnosticEventPortMapping))
+        ARXMLWriterR4_0_3().writeDiagnosticEventPortMapping(parent, package.getReferrableElement("M1", DiagnosticEventPortMapping))
 
         child = parent.find("DIAGNOSTIC-EVENT-PORT-MAPPING")
         assert child is not None
@@ -54,7 +54,7 @@ class TestWriteDiagnosticEventPortMapping:
         mapping.setSwcServiceDependencyInSystemIRef(RefType().setValue("/AUTOSAR/SwcServiceDependencyInSystem1"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEventPortMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeDiagnosticEventPortMapping(parent, mapping)
 
         child = parent.find("DIAGNOSTIC-EVENT-PORT-MAPPING")
         assert [c.tag for c in child] == ["SHORT-NAME", "BSW-SERVICE-DEPENDENCY-REF", "DIAGNOSTIC-EVENT-REF", "SWC-FLAT-SERVICE-DEPENDENCY-REF", "SWC-SERVICE-DEPENDENCY-IN-SYSTEM-IREF"]

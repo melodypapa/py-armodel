@@ -11,7 +11,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RefType,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -31,7 +31,7 @@ class TestWriteTDEventSLLET:
         parent = self._parent()
         event = _ConcreteTDEventSLLET(parent, "SLLET1")
         element = ET.Element("TD-EVENT-SLLET", {"xmlns": NS})
-        ARXMLWriter().writeTDEventSLLET(element, event)
+        ARXMLWriterR4_0_3().writeTDEventSLLET(element, event)
         reparsed_el = ET.fromstring(ET.tostring(element))
         reparsed = _ConcreteTDEventSLLET(parent, "SLLET1")
         ARXMLParser().readTDEventSLLET(reparsed_el, reparsed)
@@ -53,7 +53,7 @@ class TestWriteTDEventSLLETPort:
         ref.setValue("/Path/To/Port")
         event.setPortRef(ref)
         element = ET.Element("TD-EVENT-SLLET-PORT", {"xmlns": NS})
-        ARXMLWriter().writeTDEventSLLETPort(element, event)
+        ARXMLWriterR4_0_3().writeTDEventSLLETPort(element, event)
         port_ref_el = element.find("PORT-REF")
         assert port_ref_el is not None
         assert port_ref_el.text == "/Path/To/Port"
@@ -70,7 +70,7 @@ class TestWriteTDEventSLLETPort:
         parent = self._parent()
         event = TDEventSLLETPort(parent, "SLLETPort1")
         element = ET.Element("TD-EVENT-SLLET-PORT", {"xmlns": NS})
-        ARXMLWriter().writeTDEventSLLETPort(element, event)
+        ARXMLWriterR4_0_3().writeTDEventSLLETPort(element, event)
         assert element.find("PORT-REF") is None
         reparsed_el = ET.fromstring(ET.tostring(element))
         reparsed = TDEventSLLETPort(parent, "SLLETPort1")

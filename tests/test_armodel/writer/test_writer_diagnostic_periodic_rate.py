@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     TimeValue,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriteDiagnosticPeriodicRate:
@@ -28,7 +28,7 @@ class TestWriteDiagnosticPeriodicRate:
 
     def _write(self, rate: DiagnosticPeriodicRate) -> ET.Element:
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticPeriodicRate(parent, rate)
+        ARXMLWriterR4_0_3().writeDiagnosticPeriodicRate(parent, rate)
         return parent.find("DIAGNOSTIC-PERIODIC-RATE")
 
     def test_write_empty_wrapper(self):

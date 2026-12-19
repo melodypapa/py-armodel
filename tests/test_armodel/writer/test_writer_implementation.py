@@ -23,7 +23,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RevisionLabelString,
     String,
 )
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 from tests.test_armodel import xsd_validation
 
 
@@ -39,7 +39,7 @@ def reset_autosar():
 def writer():
     AUTOSAR.getInstance().new()
     AUTOSAR.getInstance().setARRelease("R23-11")
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 def _ref(value, dest=None):
@@ -99,7 +99,7 @@ def _saved_xml():
     with tempfile.NamedTemporaryFile(suffix=".arxml", delete=False) as tmp:
         tmp_path = tmp.name
     try:
-        ARXMLWriter().save(tmp_path, AUTOSAR.getInstance())
+        ARXMLWriterR4_0_3().save(tmp_path, AUTOSAR.getInstance())
         with open(tmp_path, encoding="utf-8") as fh:
             return fh.read()
     finally:

@@ -16,7 +16,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.J1939 import DiagnosticJ1939Spn
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -37,7 +37,7 @@ class TestWriteDiagnosticJ1939Spn:
         package.createDiagnosticJ1939Spn("Spn1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticJ1939Spn(parent, package.getReferrableElement("Spn1", DiagnosticJ1939Spn))
+        ARXMLWriterR4_0_3().writeDiagnosticJ1939Spn(parent, package.getReferrableElement("Spn1", DiagnosticJ1939Spn))
 
         child = parent.find("DIAGNOSTIC-J-1939-SPN")
         assert child is not None
@@ -53,7 +53,7 @@ class TestWriteDiagnosticJ1939Spn:
         spn.setSpn(value)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticJ1939Spn(parent, spn)
+        ARXMLWriterR4_0_3().writeDiagnosticJ1939Spn(parent, spn)
 
         child = parent.find("DIAGNOSTIC-J-1939-SPN")
         spn_element = child.find("SPN")

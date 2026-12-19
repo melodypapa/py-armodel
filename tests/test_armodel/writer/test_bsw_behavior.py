@@ -1,6 +1,6 @@
 """Writer tests for BswBehavior classes (BswVariableAccess, BSW events, BSW policies).
 
-Builds the model via the model API, saves with ARXMLWriter, reloads with ARXMLParser
+Builds the model via the model API, saves with ARXMLWriterR4_0_3, reloads with ARXMLParser
 and asserts field values round-trip.
 
 Round-trip counterpart: tests/test_armodel/parser/test_bsw_behavior.py
@@ -27,7 +27,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -61,7 +61,7 @@ def _make_behavior():
 
 def _reload(tmp_path, document, filename: str):
     out_file = tmp_path / filename
-    ARXMLWriter().save(str(out_file), document)
+    ARXMLWriterR4_0_3().save(str(out_file), document)
     reloaded = AUTOSAR.getInstance()
     reloaded.clear()
     reloaded.setARRelease("R23-11")
@@ -162,7 +162,7 @@ class TestBswExclusiveAreaPolicy:
         behavior.addExclusiveAreaPolicy(policy)
 
         out_file = tmp_path / "eap.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
         reloaded.setARRelease("R23-11")

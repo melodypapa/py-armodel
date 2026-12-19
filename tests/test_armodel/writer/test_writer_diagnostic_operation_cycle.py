@@ -26,7 +26,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticOperationCycle
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DiagnosticOperationCycleTypeEnum
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -53,7 +53,7 @@ class TestWriteDiagnosticOperationCycle:
         cycle = _make_cycle(package)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticOperationCycle(parent, cycle)
+        ARXMLWriterR4_0_3().writeDiagnosticOperationCycle(parent, cycle)
 
         child = parent.find("DIAGNOSTIC-OPERATION-CYCLE")
         assert child is not None
@@ -66,7 +66,7 @@ class TestWriteDiagnosticOperationCycle:
         package.createDiagnosticOperationCycle("OperationCycle1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticOperationCycle(parent, package.getReferrableElement("OperationCycle1", DiagnosticOperationCycle))
+        ARXMLWriterR4_0_3().writeDiagnosticOperationCycle(parent, package.getReferrableElement("OperationCycle1", DiagnosticOperationCycle))
 
         child = parent.find("DIAGNOSTIC-OPERATION-CYCLE")
         assert child is not None
@@ -78,7 +78,7 @@ class TestWriteDiagnosticOperationCycle:
         cycle = _make_cycle(package)
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, cycle)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, cycle)
 
         child = parent.find("DIAGNOSTIC-OPERATION-CYCLE")
         assert child is not None
@@ -92,7 +92,7 @@ class TestWriteDiagnosticOperationCycle:
         cycle.setType(DiagnosticOperationCycleTypeEnum().setValue(DiagnosticOperationCycleTypeEnum.OBD_DRIVING_CYCLE))
 
         parent = ET.Element("AR-PACKAGE")
-        assert ARXMLWriter().writeDiagnosticElement(parent, cycle) is True
+        assert ARXMLWriterR4_0_3().writeDiagnosticElement(parent, cycle) is True
 
         child = parent.find("DIAGNOSTIC-OPERATION-CYCLE")
         assert child is not None
@@ -106,7 +106,7 @@ class TestWriteDiagnosticOperationCycle:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)
@@ -129,7 +129,7 @@ class TestWriteDiagnosticOperationCycle:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

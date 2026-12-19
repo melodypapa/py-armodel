@@ -6,7 +6,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.MSR.Documentation.TextModel.InlineAttributeEnums import ResolutionPolicyEnum, ShowContentEnum
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Xref
 from armodel.models.M2.MSR.Documentation.TextModel.SingleLanguageData import SingleLanguageLongName
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestXrefWriter:
@@ -18,7 +18,7 @@ class TestXrefWriter:
         xref.setShowContent(ShowContentEnum().setValue("SHOW-CONTENT"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().setXref(parent, "XREF", xref)
+        ARXMLWriterR4_0_3().setXref(parent, "XREF", xref)
         written = parent.find("XREF")
 
         assert written.find("LABEL-1").text == "Replacement"

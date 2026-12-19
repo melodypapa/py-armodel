@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
     UserDefinedTransformationISignalProps,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -70,7 +70,7 @@ class TestWriteISignalGroup:
     def test_write_empty(self):
         group = ISignalGroup(None, "ISigGroup1")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignalGroup(parent, group)
+        ARXMLWriterR4_0_3().writeISignalGroup(parent, group)
 
         node = parent.find("I-SIGNAL-GROUP")
         assert node.find("COM-BASED-SIGNAL-GROUP-TRANSFORMATIONS") is None
@@ -83,7 +83,7 @@ class TestWriteISignalGroup:
         _populate(group)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignalGroup(parent, group)
+        ARXMLWriterR4_0_3().writeISignalGroup(parent, group)
 
         node = parent.find("I-SIGNAL-GROUP")
         tags = [child.tag for child in node]
@@ -94,7 +94,7 @@ class TestWriteISignalGroup:
         _populate(group)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignalGroup(parent, group)
+        ARXMLWriterR4_0_3().writeISignalGroup(parent, group)
 
         node = parent.find("I-SIGNAL-GROUP")
         ref = node.find("COM-BASED-SIGNAL-GROUP-TRANSFORMATIONS/DATA-TRANSFORMATION-REF-CONDITIONAL/DATA-TRANSFORMATION-REF")
@@ -124,7 +124,7 @@ class TestWriteISignalGroup:
         _populate(group)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignalGroup(parent, group)
+        ARXMLWriterR4_0_3().writeISignalGroup(parent, group)
 
         reloaded = ISignalGroup(None, "ISigGroup1")
         ARXMLParser().readISignalGroup(_with_ns(parent)[0], reloaded)
@@ -154,7 +154,7 @@ class TestWriteISignalGroup:
         group = ISignalGroup(None, "ISigGroup1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignalGroup(parent, group)
+        ARXMLWriterR4_0_3().writeISignalGroup(parent, group)
 
         reloaded = ISignalGroup(None, "ISigGroup1")
         ARXMLParser().readISignalGroup(_with_ns(parent)[0], reloaded)

@@ -13,7 +13,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, Integer, String
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Multiplatform import DefaultValueElement
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -44,7 +44,7 @@ def _element(byte_value=None, position=None):
 class TestWriteDefaultValueElement:
     def test_write_content_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDefaultValueElement(parent, _element(171, 0))
+        ARXMLWriterR4_0_3().writeDefaultValueElement(parent, _element(171, 0))
 
         node = parent.find("DEFAULT-VALUE-ELEMENT")
         assert node is not None
@@ -55,7 +55,7 @@ class TestWriteDefaultValueElement:
 
     def test_write_omits_absent_elements(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDefaultValueElement(parent, _element())
+        ARXMLWriterR4_0_3().writeDefaultValueElement(parent, _element())
 
         node = parent.find("DEFAULT-VALUE-ELEMENT")
         assert node is not None
@@ -63,7 +63,7 @@ class TestWriteDefaultValueElement:
 
     def test_write_partial_element(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDefaultValueElement(parent, _element(position=5))
+        ARXMLWriterR4_0_3().writeDefaultValueElement(parent, _element(position=5))
 
         node = parent.find("DEFAULT-VALUE-ELEMENT")
         assert node.find("ELEMENT-BYTE-VALUE") is None
@@ -79,7 +79,7 @@ class TestWriteDefaultValueElement:
         element.setTimestamp(timestamp)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDefaultValueElement(parent, element)
+        ARXMLWriterR4_0_3().writeDefaultValueElement(parent, element)
 
         node = parent.find("DEFAULT-VALUE-ELEMENT")
         assert node.attrib["S"] == "17"
@@ -87,7 +87,7 @@ class TestWriteDefaultValueElement:
 
     def test_round_trip_preserves_all_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDefaultValueElement(parent, _element(204, 7))
+        ARXMLWriterR4_0_3().writeDefaultValueElement(parent, _element(204, 7))
         reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 
         parser = ARXMLParser()
@@ -108,7 +108,7 @@ class TestWriteDefaultValueElementDispatch:
         target.setDefaultValue(default_value)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().setTargetIPduRef(parent, "TARGET-I-PDU", target)
+        ARXMLWriterR4_0_3().setTargetIPduRef(parent, "TARGET-I-PDU", target)
 
         elements = parent.findall("TARGET-I-PDU/DEFAULT-VALUE/DEFAULT-VALUE-ELEMENTS/DEFAULT-VALUE-ELEMENT")
         assert len(elements) == 1

@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Serv
     SocketConnectionIpduIdentifierSet,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -63,7 +63,7 @@ class TestWriteSocketConnectionIpduIdentifierSet:
         package = AUTOSAR.getInstance().createARPackage("Pkg")
         package.addReferrableElement(_new_set())
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeARPackageElements(parent, package)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, package)
 
         node = parent.find("ELEMENTS/SOCKET-CONNECTION-IPDU-IDENTIFIER-SET")
         assert node is not None
@@ -82,14 +82,14 @@ class TestWriteSocketConnectionIpduIdentifierSet:
         package = AUTOSAR.getInstance().createARPackage("Pkg")
         package.addReferrableElement(SocketConnectionIpduIdentifierSet(None, "EmptySet"))
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeARPackageElements(parent, package)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, package)
 
         node = parent.find("ELEMENTS/SOCKET-CONNECTION-IPDU-IDENTIFIER-SET")
         assert node is not None
         assert node.find("I-PDU-IDENTIFIERS") is None
 
     def test_round_trip_preserves_child_field_values(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parser = ARXMLParser()
         package = AUTOSAR.getInstance().createARPackage("Pkg")
         package.addReferrableElement(_new_set())
