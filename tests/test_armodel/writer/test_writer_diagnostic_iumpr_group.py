@@ -30,7 +30,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticIumprGroup
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -71,7 +71,7 @@ class TestWriteDiagnosticIumprGroup:
         group = self._populate(self._make_group())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticIumprGroup(parent, group)
+        ARXMLWriterR4_0_3().writeDiagnosticIumprGroup(parent, group)
 
         child = parent.find("DIAGNOSTIC-IUMPR-GROUP")
         assert child is not None
@@ -102,7 +102,7 @@ class TestWriteDiagnosticIumprGroup:
 
         parent = ET.Element("PARENT")
         group = AUTOSAR.getInstance().getARPackages()[0].getReferrableElement("IumprGroup1", DiagnosticIumprGroup)
-        ARXMLWriter().writeDiagnosticIumprGroup(parent, group)
+        ARXMLWriterR4_0_3().writeDiagnosticIumprGroup(parent, group)
 
         child = parent.find("DIAGNOSTIC-IUMPR-GROUP")
         assert child is not None
@@ -115,7 +115,7 @@ class TestWriteDiagnosticIumprGroup:
         group = self._populate(self._make_group())
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, group)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, group)
 
         child = parent.find("DIAGNOSTIC-IUMPR-GROUP")
         assert child is not None
@@ -130,7 +130,7 @@ class TestWriteDiagnosticIumprGroup:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)
@@ -160,7 +160,7 @@ class TestWriteDiagnosticIumprGroup:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

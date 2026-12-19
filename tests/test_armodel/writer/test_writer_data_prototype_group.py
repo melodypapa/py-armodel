@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ImplicitCommunicatio
     VariableDataPrototypeInCompositionInstanceRef,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def make_ref(value: str, dest: str = "DATA-PROTOTYPE-GROUP") -> RefType:
@@ -74,7 +74,7 @@ class TestWriteDataPrototypeGroup:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, _build_document(group))
+            ARXMLWriterR4_0_3().save(file_path, _build_document(group))
             group_2 = _reload(file_path)
             assert group_2.getShortName() == "ImplicitDataGroup"
             inner_refs = group_2.getDataPrototypeGroupIRefs()
@@ -98,7 +98,7 @@ class TestWriteDataPrototypeGroup:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, _build_document(group))
+            ARXMLWriterR4_0_3().save(file_path, _build_document(group))
             with open(file_path, "r", encoding="utf-8") as file_handle:
                 content = file_handle.read()
             assert "DATA-PROTOTYPE-GROUP-IREFS" not in content
@@ -133,7 +133,7 @@ class TestWriteDataPrototypeGroupVariationPoint:
         data_group.setVariationPoint(variation_point)
 
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().writeDataPrototypeGroup(parent_element, data_group)
+        ARXMLWriterR4_0_3().writeDataPrototypeGroup(parent_element, data_group)
 
         child = parent_element[0]
         assert child.tag == "DATA-PROTOTYPE-GROUP"
@@ -149,7 +149,7 @@ class TestWriteDataPrototypeGroupVariationPoint:
         data_group = DataPrototypeGroup(ar_root, "ImplicitDataGroup")
 
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().writeDataPrototypeGroup(parent_element, data_group)
+        ARXMLWriterR4_0_3().writeDataPrototypeGroup(parent_element, data_group)
 
         child = parent_element[0]
         assert child.find("VARIATION-POINT") is None
@@ -169,7 +169,7 @@ class TestWriteDataPrototypeGroupVariationPoint:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, _build_document(data_group))
+            ARXMLWriterR4_0_3().save(file_path, _build_document(data_group))
             group_2 = _reload(file_path)
             assert group_2.getVariationPoint() is not None
             assert group_2.getVariationPoint().getShortLabel().getValue() == "VP2"

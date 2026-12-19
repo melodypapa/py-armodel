@@ -18,7 +18,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ARLiteral, RefType
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Communication import NonqueuedReceiverComSpec, NonqueuedSenderComSpec
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -61,7 +61,7 @@ def _new_blueprint():
 class TestWritePortPrototypeBlueprint:
     def test_write_all_fields(self):
         parent = ET.Element("ROOT")
-        ARXMLWriter().writePortPrototypeBlueprint(parent, _new_blueprint())
+        ARXMLWriterR4_0_3().writePortPrototypeBlueprint(parent, _new_blueprint())
         node = parent.find("PORT-PROTOTYPE-BLUEPRINT")
         assert node is not None
         children = [child.tag for child in node]
@@ -80,7 +80,7 @@ class TestWritePortPrototypeBlueprint:
 
     def test_write_empty_fields_omits_optional_tags(self):
         parent = ET.Element("ROOT")
-        ARXMLWriter().writePortPrototypeBlueprint(parent, PortPrototypeBlueprint(_MockParent(), "Empty1"))
+        ARXMLWriterR4_0_3().writePortPrototypeBlueprint(parent, PortPrototypeBlueprint(_MockParent(), "Empty1"))
         node = parent.find("PORT-PROTOTYPE-BLUEPRINT")
         assert node is not None
         assert [child.tag for child in node] == ["SHORT-NAME"]

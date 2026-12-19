@@ -15,7 +15,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate import System
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import PortGroupInSystemInstanceRef
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.PncMapping import PncMapping
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -43,7 +43,7 @@ class TestWritePncMapping:
     def test_empty(self):
         mapping = PncMapping()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writePncMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writePncMapping(parent, mapping)
 
         node = parent.find("PNC-MAPPING")
         assert node is not None
@@ -76,7 +76,7 @@ class TestWritePncMapping:
         mapping.addWakeupFrameRef(_ref("/Frames/Frame1", "CAN-FRAME-TRIGGERING"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writePncMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writePncMapping(parent, mapping)
 
         node = parent.find("PNC-MAPPING")
         children = [child.tag for child in node]
@@ -124,7 +124,7 @@ class TestWritePncMapping:
         mapping.addWakeupFrameRef(_ref("/Frames/Frame1", "CAN-FRAME-TRIGGERING"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writePncMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writePncMapping(parent, mapping)
 
         reloaded = PncMapping()
         ARXMLParser().readPncMapping(_with_ns(parent)[0], reloaded)
@@ -149,7 +149,7 @@ class TestWritePncMapping:
         system_mapping.addPncMapping(mapping)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMappingPncMappings(parent, system_mapping)
+        ARXMLWriterR4_0_3().writeSystemMappingPncMappings(parent, system_mapping)
 
         wrapper = parent.find("PNC-MAPPINGS")
         assert wrapper is not None
@@ -167,6 +167,6 @@ class TestWritePncMapping:
         system_mapping = system.createSystemMapping("sm")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMappingPncMappings(parent, system_mapping)
+        ARXMLWriterR4_0_3().writeSystemMappingPncMappings(parent, system_mapping)
 
         assert parent.find("PNC-MAPPINGS") is None

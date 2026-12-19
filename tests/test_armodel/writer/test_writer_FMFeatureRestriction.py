@@ -6,7 +6,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.FeatureModelTemplate import FMConditionByFeaturesAndAttributes
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import FMFeatureRestriction
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriteFMFeatureRestriction:
@@ -23,7 +23,7 @@ class TestWriteFMFeatureRestriction:
         restriction.setRestriction(condition)
 
         container = ET.Element("RESTRICTIONS")
-        ARXMLWriter().writeFMFeatureRestriction(container, restriction)
+        ARXMLWriterR4_0_3().writeFMFeatureRestriction(container, restriction)
         element = container.find("FM-FEATURE-RESTRICTION")
 
         assert element.find("SHORT-NAME").text == "Restriction"
@@ -33,7 +33,7 @@ class TestWriteFMFeatureRestriction:
         restriction = FMFeatureRestriction(self._parent(), "Restriction")
 
         container = ET.Element("RESTRICTIONS")
-        ARXMLWriter().writeFMFeatureRestriction(container, restriction)
+        ARXMLWriterR4_0_3().writeFMFeatureRestriction(container, restriction)
         element = container.find("FM-FEATURE-RESTRICTION")
 
         assert element.find("RESTRICTION") is None
@@ -45,7 +45,7 @@ class TestWriteFMFeatureRestriction:
         restriction.setRestriction(condition)
 
         container = ET.Element("RESTRICTIONS")
-        ARXMLWriter().writeFMFeatureRestriction(container, restriction)
+        ARXMLWriterR4_0_3().writeFMFeatureRestriction(container, restriction)
         element = container.find("FM-FEATURE-RESTRICTION")
 
         xml_str = ET.tostring(element).decode()

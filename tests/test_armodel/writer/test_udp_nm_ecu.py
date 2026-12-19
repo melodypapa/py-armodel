@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import NmEcu, UdpNmEcu
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -48,7 +48,7 @@ def _new_ecu():
 class TestWriteUdpNmEcu:
     def test_write_legacy_attribute(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeUdpNmEcu(parent, _new_ecu())
+        ARXMLWriterR4_0_3().writeUdpNmEcu(parent, _new_ecu())
         node = parent.find("UDP-NM-ECU")
         assert node is not None
         assert node.find("NM-SYNCHRONIZATION-POINT-ENABLED").text == "true"
@@ -56,7 +56,7 @@ class TestWriteUdpNmEcu:
 
     def test_write_empty_ecu_omits_optional_tag(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeUdpNmEcu(parent, UdpNmEcu())
+        ARXMLWriterR4_0_3().writeUdpNmEcu(parent, UdpNmEcu())
         node = parent.find("UDP-NM-ECU")
         assert node is not None
         assert len(list(node)) == 0
@@ -65,14 +65,14 @@ class TestWriteUdpNmEcu:
         nm_ecu = NmEcu(MockParent(), "NmEcu1")
         nm_ecu.addBusDependentNmEcu(_new_ecu())
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeBusDependentNmEcus(parent, nm_ecu)
+        ARXMLWriterR4_0_3().writeBusDependentNmEcus(parent, nm_ecu)
         assert parent.find("BUS-DEPENDENT-NM-ECUS/UDP-NM-ECU") is not None
 
     def test_round_trip_preserves_value(self):
         nm_ecu = NmEcu(MockParent(), "NmEcu1")
         nm_ecu.addBusDependentNmEcu(_new_ecu())
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeBusDependentNmEcus(parent, nm_ecu)
+        ARXMLWriterR4_0_3().writeBusDependentNmEcus(parent, nm_ecu)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
 

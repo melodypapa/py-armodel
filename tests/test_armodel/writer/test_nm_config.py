@@ -21,7 +21,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import 
     UdpNmClusterCoupling,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -84,7 +84,7 @@ def _new_config(short_name="NmConfig1"):
 class TestWriteNmConfig:
     def test_write_wrapper_order_matches_xsd(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmConfig(parent, _new_config())
+        ARXMLWriterR4_0_3().writeNmConfig(parent, _new_config())
         node = parent.find("NM-CONFIG")
         assert node is not None
         tags = [child.tag for child in node]
@@ -92,7 +92,7 @@ class TestWriteNmConfig:
 
     def test_write_clusters_of_all_modeled_subtypes(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmConfig(parent, _new_config())
+        ARXMLWriterR4_0_3().writeNmConfig(parent, _new_config())
         clusters = parent.find("NM-CONFIG/NM-CLUSTERS")
         assert clusters.find("CAN-NM-CLUSTER/SHORT-NAME").text == "CanCluster1"
         assert clusters.find("FLEXRAY-NM-CLUSTER/SHORT-NAME").text == "FrCluster1"
@@ -100,7 +100,7 @@ class TestWriteNmConfig:
 
     def test_write_empty_config_omits_wrappers(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmConfig(parent, NmConfig(MockParent(), "Empty"))
+        ARXMLWriterR4_0_3().writeNmConfig(parent, NmConfig(MockParent(), "Empty"))
         node = parent.find("NM-CONFIG")
         assert node is not None
         tags = [child.tag for child in node]
@@ -109,7 +109,7 @@ class TestWriteNmConfig:
 
     def test_round_trip_preserves_config(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmConfig(parent, _new_config())
+        ARXMLWriterR4_0_3().writeNmConfig(parent, _new_config())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
 

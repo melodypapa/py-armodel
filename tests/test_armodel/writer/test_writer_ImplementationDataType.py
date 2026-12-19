@@ -15,7 +15,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ImplementationDataTypes import ArraySizeSemanticsEnum, ImplementationDataType
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, CIdentifier, NameToken, PositiveInteger, String
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_implementation_data_type() -> ImplementationDataType:
@@ -54,7 +54,7 @@ class TestWriteImplementationDataType:
         data_type.setTypeEmitter(NameToken().setValue("RTE"))
 
         parent_element = ET.Element("ELEMENTS")
-        ARXMLWriter().writeImplementationDataType(parent_element, data_type)
+        ARXMLWriterR4_0_3().writeImplementationDataType(parent_element, data_type)
 
         child_element = parent_element.find("IMPLEMENTATION-DATA-TYPE")
         assert child_element is not None
@@ -73,7 +73,7 @@ class TestWriteImplementationDataType:
         data_type = ImplementationDataType(document, "PlainType")
 
         parent_element = ET.Element("ELEMENTS")
-        ARXMLWriter().writeImplementationDataType(parent_element, data_type)
+        ARXMLWriterR4_0_3().writeImplementationDataType(parent_element, data_type)
 
         child_element = parent_element.find("IMPLEMENTATION-DATA-TYPE")
         assert child_element is not None
@@ -91,7 +91,7 @@ class TestImplementationDataTypeRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             xml = open(file_path, encoding="utf-8").read()
             assert "IMPLEMENTATION-DATA-TYPE" in xml
@@ -134,7 +134,7 @@ class TestImplementationDataTypeRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             xml = open(file_path, encoding="utf-8").read()
             assert "IMPLEMENTATION-DATA-TYPE" in xml

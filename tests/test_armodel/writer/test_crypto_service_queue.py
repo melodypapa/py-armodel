@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     PositiveInteger,
     String,
 )
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -43,7 +43,7 @@ def _populate(queue: CryptoServiceQueue):
 
 def _write_ar_package_element(queue: CryptoServiceQueue) -> ET.Element:
     parent = ET.Element("ELEMENTS")
-    ARXMLWriter().writeARPackageElement(parent, queue)
+    ARXMLWriterR4_0_3().writeARPackageElement(parent, queue)
     return parent
 
 
@@ -94,7 +94,7 @@ class TestCryptoServiceQueueWriter:
         _populate(queue)
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, pkg)
 
         reloaded = ARPackage(parent=AUTOSAR.getInstance(), short_name="CryptoQueues")
         ARXMLParser().readARPackageElements(_with_ns(parent), reloaded)
@@ -115,7 +115,7 @@ class TestCryptoServiceQueueWriter:
         queue.setCategory("CRYPTO")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, pkg)
         node = _with_ns(parent).find("{%s}ELEMENTS" % NS).find("{%s}CRYPTO-SERVICE-QUEUE" % NS)
         assert node.attrib["UUID"] == UUID_VALUE
         assert node.attrib["S"] == "7"
@@ -137,7 +137,7 @@ class TestCryptoServiceQueueWriter:
         pkg.createCryptoServiceQueue("Queue1")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, pkg)
 
         reloaded = ARPackage(parent=AUTOSAR.getInstance(), short_name="CryptoQueues")
         ARXMLParser().readARPackageElements(_with_ns(parent), reloaded)

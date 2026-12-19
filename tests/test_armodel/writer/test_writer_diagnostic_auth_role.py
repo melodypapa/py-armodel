@@ -21,7 +21,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm import DiagnosticAuthRole
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, PositiveInteger
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -56,7 +56,7 @@ class TestWriteDiagnosticAuthRole:
         auth_role.setIsDefault(_is_default(True))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticAuthRole(parent, auth_role)
+        ARXMLWriterR4_0_3().writeDiagnosticAuthRole(parent, auth_role)
 
         child = parent.find("DIAGNOSTIC-AUTH-ROLE")
         assert child is not None
@@ -72,7 +72,7 @@ class TestWriteDiagnosticAuthRole:
         package.createDiagnosticAuthRole("Role1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticAuthRole(parent, package.getReferrableElement("Role1", DiagnosticAuthRole))
+        ARXMLWriterR4_0_3().writeDiagnosticAuthRole(parent, package.getReferrableElement("Role1", DiagnosticAuthRole))
 
         child = parent.find("DIAGNOSTIC-AUTH-ROLE")
         assert child is not None
@@ -87,7 +87,7 @@ class TestWriteDiagnosticAuthRole:
         auth_role.setBitPosition(_bit_position("7"))
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, auth_role)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, auth_role)
 
         child = parent.find("DIAGNOSTIC-AUTH-ROLE")
         assert child is not None
@@ -104,7 +104,7 @@ class TestWriteDiagnosticAuthRole:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)
@@ -127,7 +127,7 @@ class TestWriteDiagnosticAuthRole:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

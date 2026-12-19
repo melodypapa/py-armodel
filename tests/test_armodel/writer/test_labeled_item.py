@@ -19,7 +19,7 @@ from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import Label
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LOverviewParagraph, LParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageOverviewParagraph, MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _parent():
@@ -35,7 +35,7 @@ class TestLabeledItemWriter:
         labeled_item.setVariationPoint(vp)
 
         parent = _parent()
-        ARXMLWriter().setLabeledItem(parent, labeled_item)
+        ARXMLWriterR4_0_3().setLabeledItem(parent, labeled_item)
 
         element = parent[0]
         assert element.tag == "LABELED-ITEM"
@@ -48,7 +48,7 @@ class TestLabeledItemWriter:
     def test_write_empty_labeled_item_emits_bare_element(self):
         """An empty LabeledItem emits a bare <LABELED-ITEM/> (all members are optional)."""
         parent = _parent()
-        ARXMLWriter().setLabeledItem(parent, LabeledItem())
+        ARXMLWriterR4_0_3().setLabeledItem(parent, LabeledItem())
 
         assert len(parent) == 1
         assert parent[0].tag == "LABELED-ITEM"
@@ -77,7 +77,7 @@ class TestLabeledItemWriter:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()

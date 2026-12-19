@@ -18,7 +18,7 @@ from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -63,7 +63,7 @@ def _mapping(source=None, target=None, with_introduction=False):
 class TestWriteFrameMapping:
     def test_write_content_in_xsd_order(self):
         element = ET.Element("FRAME-MAPPING")
-        ARXMLWriter().writeFrameMapping(element, _mapping("/CanCluster/FrameTriggering_A", "/CanCluster/FrameTriggering_B", with_introduction=True))
+        ARXMLWriterR4_0_3().writeFrameMapping(element, _mapping("/CanCluster/FrameTriggering_A", "/CanCluster/FrameTriggering_B", with_introduction=True))
 
         children = [child.tag for child in element]
         assert children == ["INTRODUCTION", "SOURCE-FRAME-REF", "TARGET-FRAME-REF"]
@@ -73,20 +73,20 @@ class TestWriteFrameMapping:
 
     def test_write_omits_absent_elements(self):
         element = ET.Element("FRAME-MAPPING")
-        ARXMLWriter().writeFrameMapping(element, _mapping())
+        ARXMLWriterR4_0_3().writeFrameMapping(element, _mapping())
 
         assert len(list(element)) == 0
 
     def test_write_partial_element(self):
         element = ET.Element("FRAME-MAPPING")
-        ARXMLWriter().writeFrameMapping(element, _mapping(target="/Cluster/T"))
+        ARXMLWriterR4_0_3().writeFrameMapping(element, _mapping(target="/Cluster/T"))
 
         assert element.find("INTRODUCTION") is None
         assert element.find("SOURCE-FRAME-REF") is None
         assert element.find("TARGET-FRAME-REF").text == "/Cluster/T"
 
     def test_set_frame_mappings_wrapper_and_empty_omission(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         gateway_element = ET.Element("GATEWAY")
         writer.setFrameMappings(gateway_element, [])
         assert gateway_element.find("FRAME-MAPPINGS") is None
@@ -108,7 +108,7 @@ class TestWriteFrameMapping:
         gateway.addIPduMapping(IPduMapping())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeGateway(parent, gateway)
+        ARXMLWriterR4_0_3().writeGateway(parent, gateway)
 
         node = parent.find("GATEWAY")
         children = [child.tag for child in node]
@@ -116,7 +116,7 @@ class TestWriteFrameMapping:
 
     def test_round_trip_preserves_all_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeFrameMapping(parent, _mapping("/C/S", "/C/T", with_introduction=True))
+        ARXMLWriterR4_0_3().writeFrameMapping(parent, _mapping("/C/S", "/C/T", with_introduction=True))
         reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 
         parser = ARXMLParser()
@@ -139,7 +139,7 @@ class TestWriteFrameMapping:
         mapping.setVariationPoint(variation_point)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeFrameMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeFrameMapping(parent, mapping)
         reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 
         parsed = FrameMapping()

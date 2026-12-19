@@ -59,14 +59,12 @@ class TestReadBlueprintMappingSet:
     def test_read_blueprint_maps(self, parser):
         """Test that BLUEPRINT-MAPS/BLUEPRINT-MAPPING populates the blueprintMaps list."""
         bms = _make_blueprint_mapping_set()
-        element = ET.fromstring(
-            f"""<BLUEPRINT-MAPPING-SET xmlns='{NS}'>
+        element = ET.fromstring(f"""<BLUEPRINT-MAPPING-SET xmlns='{NS}'>
                 <SHORT-NAME>MySet</SHORT-NAME>
                 <BLUEPRINT-MAPS>
                     <BLUEPRINT-MAPPING></BLUEPRINT-MAPPING>
                 </BLUEPRINT-MAPS>
-            </BLUEPRINT-MAPPING-SET>"""
-        )
+            </BLUEPRINT-MAPPING-SET>""")
 
         parser.readBlueprintMappingSet(element, bms)
 
@@ -78,11 +76,9 @@ class TestReadBlueprintMappingSet:
     def test_read_empty_blueprint_maps(self, parser):
         """Test that an absent BLUEPRINT-MAPS wrapper leaves the list empty."""
         bms = _make_blueprint_mapping_set()
-        element = ET.fromstring(
-            f"""<BLUEPRINT-MAPPING-SET xmlns='{NS}'>
+        element = ET.fromstring(f"""<BLUEPRINT-MAPPING-SET xmlns='{NS}'>
                 <SHORT-NAME>MySet</SHORT-NAME>
-            </BLUEPRINT-MAPPING-SET>"""
-        )
+            </BLUEPRINT-MAPPING-SET>""")
 
         parser.readBlueprintMappingSet(element, bms)
 
@@ -91,8 +87,7 @@ class TestReadBlueprintMappingSet:
     def test_read_port_interface_blueprint_mapping(self, parser):
         """Test that BLUEPRINT-MAPS/PORT-INTERFACE-BLUEPRINT-MAPPING populates a PortInterfaceBlueprintMapping with both refs."""
         bms = _make_blueprint_mapping_set()
-        element = ET.fromstring(
-            f"""<BLUEPRINT-MAPPING-SET xmlns='{NS}'>
+        element = ET.fromstring(f"""<BLUEPRINT-MAPPING-SET xmlns='{NS}'>
                 <SHORT-NAME>MySet</SHORT-NAME>
                 <BLUEPRINT-MAPS>
                     <PORT-INTERFACE-BLUEPRINT-MAPPING>
@@ -100,8 +95,7 @@ class TestReadBlueprintMappingSet:
                         <DERIVED-PORT-INTERFACE-REF DEST="PORT-INTERFACE">/Pkg/DerivedIf</DERIVED-PORT-INTERFACE-REF>
                     </PORT-INTERFACE-BLUEPRINT-MAPPING>
                 </BLUEPRINT-MAPS>
-            </BLUEPRINT-MAPPING-SET>"""
-        )
+            </BLUEPRINT-MAPPING-SET>""")
 
         parser.readBlueprintMappingSet(element, bms)
 
@@ -121,8 +115,7 @@ class TestReadBlueprintMappingSet:
     def test_read_port_prototype_blueprint_mapping(self, parser):
         """Test that BLUEPRINT-MAPS/PORT-PROTOTYPE-BLUEPRINT-MAPPING populates a PortPrototypeBlueprintMapping with both refs."""
         bms = _make_blueprint_mapping_set()
-        element = ET.fromstring(
-            f"""<BLUEPRINT-MAPPING-SET xmlns='{NS}'>
+        element = ET.fromstring(f"""<BLUEPRINT-MAPPING-SET xmlns='{NS}'>
                 <SHORT-NAME>MySet</SHORT-NAME>
                 <BLUEPRINT-MAPS>
                     <PORT-PROTOTYPE-BLUEPRINT-MAPPING>
@@ -130,8 +123,7 @@ class TestReadBlueprintMappingSet:
                         <DERIVED-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/Pkg/Swc/DerivedPort</DERIVED-PORT-PROTOTYPE-REF>
                     </PORT-PROTOTYPE-BLUEPRINT-MAPPING>
                 </BLUEPRINT-MAPS>
-            </BLUEPRINT-MAPPING-SET>"""
-        )
+            </BLUEPRINT-MAPPING-SET>""")
 
         parser.readBlueprintMappingSet(element, bms)
 
@@ -159,9 +151,9 @@ class TestReadBlueprintMappingSet:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            from armodel.writer.arxml_writer import ARXMLWriter
+            from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
@@ -195,9 +187,9 @@ class TestReadBlueprintMappingSet:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            from armodel.writer.arxml_writer import ARXMLWriter
+            from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
@@ -233,9 +225,9 @@ class TestReadBlueprintMappingSet:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            from armodel.writer.arxml_writer import ARXMLWriter
+            from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()

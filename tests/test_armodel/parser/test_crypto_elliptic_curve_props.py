@@ -75,14 +75,14 @@ class TestCryptoEllipticCurvePropsParser:
         assert props.getNamedCurveId() is None
 
     def test_parse_write_reparse_round_trip(self):
-        from armodel.writer.arxml_writer import ARXMLWriter
+        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         pkg = ARPackage(parent=AUTOSAR.getInstance(), short_name="CryptoEllipticCurveProps")
         pkg_element = ET.fromstring(_fragment())
         ARXMLParser().readARPackageElements(pkg_element, pkg)
 
         writer_parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(writer_parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(writer_parent, pkg)
         reparsed = ET.fromstring(ET.tostring(writer_parent).decode("utf-8").replace("<AR-PACKAGE>", "<AR-PACKAGE xmlns='%s'>" % NS, 1))
 
         reloaded = ARPackage(parent=AUTOSAR.getInstance(), short_name="CryptoEllipticCurveProps")

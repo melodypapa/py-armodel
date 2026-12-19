@@ -16,7 +16,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticRequestUploadClass
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -37,7 +37,7 @@ class TestWriteDiagnosticRequestUploadClass:
         package.createDiagnosticRequestUploadClass("Rqu1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticRequestUploadClass(parent, package.getReferrableElement("Rqu1", DiagnosticRequestUploadClass))
+        ARXMLWriterR4_0_3().writeDiagnosticRequestUploadClass(parent, package.getReferrableElement("Rqu1", DiagnosticRequestUploadClass))
 
         child = parent.find("DIAGNOSTIC-REQUEST-UPLOAD-CLASS")
         assert child is not None
@@ -50,7 +50,7 @@ class TestWriteDiagnosticRequestUploadClass:
         package.createDiagnosticRequestUploadClass("Rqu1")
 
         parent = ET.Element("PARENT", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeARPackageElementRest(parent, package.getReferrableElement("Rqu1", DiagnosticRequestUploadClass))
+        ARXMLWriterR4_0_3().writeARPackageElementRest(parent, package.getReferrableElement("Rqu1", DiagnosticRequestUploadClass))
         xml_text = ET.tostring(parent, encoding="unicode")
 
         parser = ARXMLParser()

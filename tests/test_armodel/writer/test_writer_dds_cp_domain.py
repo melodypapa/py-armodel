@@ -21,7 +21,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import DdsCpDomain
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, String
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -48,7 +48,7 @@ class TestWriteDdsCpDomain:
     def test_write_emits_members_in_xsd_order(self):
         """Test that the writer emits SHORT-NAME and its own members in XSD order."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpDomain(parent, _new_domain())
+        ARXMLWriterR4_0_3().writeDdsCpDomain(parent, _new_domain())
 
         child = parent.find("DDS-CP-DOMAIN")
         assert child is not None
@@ -67,14 +67,14 @@ class TestWriteDdsCpDomain:
     def test_write_empty_omits_members(self):
         """Test that an empty domain emits only the SHORT-NAME (wrapper lists omitted when empty)."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpDomain(parent, DdsCpDomain(AUTOSAR.getInstance(), "Empty"))
+        ARXMLWriterR4_0_3().writeDdsCpDomain(parent, DdsCpDomain(AUTOSAR.getInstance(), "Empty"))
         child = parent.find("DDS-CP-DOMAIN")
         assert [c.tag for c in child] == ["SHORT-NAME"]
 
     def test_round_trip_via_file(self, tmp_path):
         """Element-level round-trip: write, reload, read back via readDdsCpDomain, assert field values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpDomain(parent, _new_domain())
+        ARXMLWriterR4_0_3().writeDdsCpDomain(parent, _new_domain())
         inner = ET.tostring(parent[0]).decode("utf-8")
 
         out_file = str(tmp_path / "dds_cp_domain.arxml")

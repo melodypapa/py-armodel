@@ -18,7 +18,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition import InstantiationTimingEventProps
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition.InstanceRefs import InstanceEventInCompositionInstanceRef
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -48,7 +48,7 @@ class TestPassThroughSwConnectorRoundTrip:
         connector.setProvidedOuterPortRef(_ref("/Pkg/Comp/OuterProvided", "P-PORT-PROTOTYPE"))
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, composition.parent)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, composition.parent)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<ROOT xmlns='%s'>%s</ROOT>" % (NS, inner))
 
@@ -71,7 +71,7 @@ class TestPassThroughSwConnectorRoundTrip:
         composition.createPassThroughSwConnector("Pass")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, composition.parent)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, composition.parent)
         raw = ET.tostring(parent).decode("utf-8")
         assert "PROVIDED-OUTER-PORT-REF" not in raw
         assert "REQUIRED-OUTER-PORT-REF" not in raw
@@ -85,7 +85,7 @@ class TestSwConnectorBaseRoundTrip:
         connector.setMappingRef(_ref("/Pkg/PortInterfaceMappings/Map1", "PORT-INTERFACE-MAPPING"))
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, composition.parent)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, composition.parent)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<ROOT xmlns='%s'>%s</ROOT>" % (NS, inner))
         parser = ARXMLParser(options={"warning": True})
@@ -105,7 +105,7 @@ class TestSwConnectorBaseRoundTrip:
         composition.createPassThroughSwConnector("Pass")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, composition.parent)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, composition.parent)
         raw = ET.tostring(parent).decode("utf-8")
         assert "MAPPING-REF" not in raw
 
@@ -127,7 +127,7 @@ class TestInstantiationRTEEventPropsRoundTrip:
         composition, props = self._build()
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, composition.parent)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, composition.parent)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<ROOT xmlns='%s'>%s</ROOT>" % (NS, inner))
         parser = ARXMLParser(options={"warning": True})
@@ -155,7 +155,7 @@ class TestInstantiationRTEEventPropsRoundTrip:
         composition.addInstantiationRTEEventProps(props)
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, composition.parent)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, composition.parent)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<ROOT xmlns='%s'>%s</ROOT>" % (NS, inner))
         parser = ARXMLParser(options={"warning": True})
@@ -172,7 +172,7 @@ class TestInstantiationRTEEventPropsRoundTrip:
         composition = pkg.createCompositionSwComponentType("Comp")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, composition.parent)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, composition.parent)
         raw = ET.tostring(parent).decode("utf-8")
         assert "INSTANTIATION-RTE-EVENT-PROPSS" not in raw
 
@@ -180,7 +180,7 @@ class TestInstantiationRTEEventPropsRoundTrip:
         composition, _ = self._build()
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, composition.parent)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, composition.parent)
         raw = ET.tostring(parent).decode("utf-8")
         assert "VARIATION-POINT" not in raw
 

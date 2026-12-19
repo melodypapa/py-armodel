@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LPlainText
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguagePlainText
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_l_plain_text() -> LPlainText:
@@ -20,7 +20,7 @@ class TestLPlainTextWriter:
         """The l10 aggregation must serialize as the L-10 element with the L XML attribute and the text content (XSD 00052 L-PLAIN-TEXT, mixed=true)."""
         element = ET.Element("MULTI-LANGUAGE-PLAIN-TEXT")
 
-        ARXMLWriter().setMultiLanguagePlainText(element, "MULTI-LANGUAGE-PLAIN-TEXT", MultiLanguagePlainText().addL10(_build_l_plain_text()))
+        ARXMLWriterR4_0_3().setMultiLanguagePlainText(element, "MULTI-LANGUAGE-PLAIN-TEXT", MultiLanguagePlainText().addL10(_build_l_plain_text()))
 
         written = element.find("MULTI-LANGUAGE-PLAIN-TEXT/L-10")
         assert written is not None
@@ -32,7 +32,7 @@ class TestLPlainTextWriter:
         l10 = LPlainText()
         l10.setValue("no language")
 
-        ARXMLWriter().setMultiLanguagePlainText(element, "MULTI-LANGUAGE-PLAIN-TEXT", MultiLanguagePlainText().addL10(l10))
+        ARXMLWriterR4_0_3().setMultiLanguagePlainText(element, "MULTI-LANGUAGE-PLAIN-TEXT", MultiLanguagePlainText().addL10(l10))
 
         written = element.find("MULTI-LANGUAGE-PLAIN-TEXT/L-10")
         assert written is not None
@@ -42,7 +42,7 @@ class TestLPlainTextWriter:
     def test_write_empty_wrapper_has_no_l10_children(self):
         element = ET.Element("ROOT")
 
-        ARXMLWriter().setMultiLanguagePlainText(element, "MULTI-LANGUAGE-PLAIN-TEXT", MultiLanguagePlainText())
+        ARXMLWriterR4_0_3().setMultiLanguagePlainText(element, "MULTI-LANGUAGE-PLAIN-TEXT", MultiLanguagePlainText())
 
         written = element.find("MULTI-LANGUAGE-PLAIN-TEXT")
         assert written is not None
@@ -50,7 +50,7 @@ class TestLPlainTextWriter:
 
     def test_l_plain_text_write_read_roundtrip(self):
         writer_element = ET.Element("ROOT")
-        ARXMLWriter().setMultiLanguagePlainText(writer_element, "MULTI-LANGUAGE-PLAIN-TEXT", MultiLanguagePlainText().addL10(_build_l_plain_text()))
+        ARXMLWriterR4_0_3().setMultiLanguagePlainText(writer_element, "MULTI-LANGUAGE-PLAIN-TEXT", MultiLanguagePlainText().addL10(_build_l_plain_text()))
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(writer_element, encoding="unicode"))
 

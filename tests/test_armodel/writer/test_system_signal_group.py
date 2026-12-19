@@ -12,7 +12,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import SystemSignalGroup
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -51,7 +51,7 @@ class TestWriteSystemSignalGroup:
     def test_write_empty(self):
         group = SystemSignalGroup(None, "SigGroup1")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemSignalGroup(parent, group)
+        ARXMLWriterR4_0_3().writeSystemSignalGroup(parent, group)
 
         node = parent.find("SYSTEM-SIGNAL-GROUP")
         assert node.find("SYSTEM-SIGNAL-REFS") is None
@@ -62,7 +62,7 @@ class TestWriteSystemSignalGroup:
         _populate(group)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemSignalGroup(parent, group)
+        ARXMLWriterR4_0_3().writeSystemSignalGroup(parent, group)
 
         node = parent.find("SYSTEM-SIGNAL-GROUP")
         tags = [child.tag for child in node]
@@ -73,7 +73,7 @@ class TestWriteSystemSignalGroup:
         _populate(group)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemSignalGroup(parent, group)
+        ARXMLWriterR4_0_3().writeSystemSignalGroup(parent, group)
 
         node = parent.find("SYSTEM-SIGNAL-GROUP")
         signal_refs = node.findall("SYSTEM-SIGNAL-REFS/SYSTEM-SIGNAL-REF")
@@ -92,7 +92,7 @@ class TestWriteSystemSignalGroup:
         _populate(group)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemSignalGroup(parent, group)
+        ARXMLWriterR4_0_3().writeSystemSignalGroup(parent, group)
 
         reloaded = SystemSignalGroup(None, "SigGroup1")
         ARXMLParser().readSystemSignalGroup(_with_ns(parent)[0], reloaded)
@@ -111,7 +111,7 @@ class TestWriteSystemSignalGroup:
         group = SystemSignalGroup(None, "SigGroup1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemSignalGroup(parent, group)
+        ARXMLWriterR4_0_3().writeSystemSignalGroup(parent, group)
 
         reloaded = SystemSignalGroup(None, "SigGroup1")
         ARXMLParser().readSystemSignalGroup(_with_ns(parent)[0], reloaded)

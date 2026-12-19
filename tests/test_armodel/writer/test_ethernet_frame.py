@@ -10,7 +10,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer, RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetFrame import AbstractEthernetFrame
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -46,7 +46,7 @@ def test_write_generic_ethernet_frame_xml():
     frame = document.find("/Frames/GenFrame")
 
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeGenericEthernetFrame(parent, frame)
+    ARXMLWriterR4_0_3().writeGenericEthernetFrame(parent, frame)
 
     elem = parent.find("GENERIC-ETHERNET-FRAME")
     assert elem is not None
@@ -67,7 +67,7 @@ def test_write_generic_ethernet_frame_xml():
 def test_write_generic_ethernet_frame_round_trip(tmp_path):
     document = _build_document()
     path = tmp_path / "ethernet_frame.arxml"
-    ARXMLWriter().save(str(path), document)
+    ARXMLWriterR4_0_3().save(str(path), document)
 
     AUTOSAR.getInstance().new()
     reloaded = AUTOSAR.getInstance()
@@ -95,7 +95,7 @@ def test_write_generic_ethernet_frame_empty_wrapper(tmp_path):
     pkg.createGenericEthernetFrame("EmptyFrame")
 
     path = tmp_path / "empty_frame.arxml"
-    ARXMLWriter().save(str(path), document)
+    ARXMLWriterR4_0_3().save(str(path), document)
 
     with open(path, "r", encoding="utf-8") as f:
         content = f.read()

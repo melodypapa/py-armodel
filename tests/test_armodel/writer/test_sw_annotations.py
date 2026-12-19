@@ -15,7 +15,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttribute
 )
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import PPortPrototype
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -41,7 +41,7 @@ def _configure_base(annotation):
 
 
 def _serialize(prototype):
-    writer = ARXMLWriter()
+    writer = ARXMLWriterR4_0_3()
     parent = ET.Element("P-PORT-PROTOTYPE")
     writer.setPortPrototype(parent, prototype)
     return ET.tostring(parent).decode("utf-8")

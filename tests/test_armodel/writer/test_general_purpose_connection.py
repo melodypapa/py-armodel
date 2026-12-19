@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RefType,
     String,
 )
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -43,7 +43,7 @@ def _populate(connection: GeneralPurposeConnection):
 
 def _write_ar_package_element(connection: GeneralPurposeConnection) -> ET.Element:
     parent = ET.Element("ELEMENTS")
-    ARXMLWriter().writeARPackageElement(parent, connection)
+    ARXMLWriterR4_0_3().writeARPackageElement(parent, connection)
     return parent
 
 
@@ -101,7 +101,7 @@ class TestGeneralPurposeConnectionWriter:
         _populate(connection)
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, pkg)
 
         reloaded = ARPackage(parent=AUTOSAR.getInstance(), short_name="Connections")
         ARXMLParser().readARPackageElements(_with_ns(parent), reloaded)
@@ -127,7 +127,7 @@ class TestGeneralPurposeConnectionWriter:
         connection.setCategory("CONN")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, pkg)
         node = _with_ns(parent).find("{%s}ELEMENTS" % NS).find("{%s}GENERAL-PURPOSE-CONNECTION" % NS)
         assert node.attrib["UUID"] == UUID_VALUE
         assert node.attrib["S"] == "7"
@@ -149,7 +149,7 @@ class TestGeneralPurposeConnectionWriter:
         pkg.createGeneralPurposeConnection("Connection1")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, pkg)
 
         reloaded = ARPackage(parent=AUTOSAR.getInstance(), short_name="Connections")
         ARXMLParser().readARPackageElements(_with_ns(parent), reloaded)

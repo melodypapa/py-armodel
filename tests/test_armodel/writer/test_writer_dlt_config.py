@@ -13,7 +13,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Dlt import DltConfig
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreTopology import EcuInstance
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 XSD_CHILD_ORDER = [
     "DLT-ECU-REF",
@@ -37,7 +37,7 @@ def reset_autosar():
 def writer():
     AUTOSAR.getInstance().new()
     AUTOSAR.getInstance().setARRelease("R23-11")
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 @pytest.fixture

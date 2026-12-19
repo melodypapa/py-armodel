@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.ModeDeclarationGroup import ModeSwitchPoint
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.Trigger import InternalTriggeringPoint
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -58,12 +58,12 @@ class TestWriteAbstractAccessPoint:
         point = _new_point(InternalTriggeringPoint)
         point.setReturnValueProvision(_provision(RteApiReturnValueProvisionEnum.RETURN_VALUE_PROVIDED))
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeAbstractAccessPoint(parent, point)
+        ARXMLWriterR4_0_3().writeAbstractAccessPoint(parent, point)
         assert parent.find("RETURN-VALUE-PROVISION").text == "RETURN-VALUE-PROVIDED"
 
     def test_helper_emits_no_return_value_provision_for_bare_point(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeAbstractAccessPoint(parent, _new_point(InternalTriggeringPoint))
+        ARXMLWriterR4_0_3().writeAbstractAccessPoint(parent, _new_point(InternalTriggeringPoint))
         assert parent.find("SHORT-NAME") is not None
         assert parent.find("RETURN-VALUE-PROVISION") is None
 
@@ -90,7 +90,7 @@ class TestConcreteAccessPointRoundTrip:
         point.setReturnValueProvision(_provision(RteApiReturnValueProvisionEnum.RETURN_VALUE_PROVIDED))
 
         parent = ET.Element("PARENT")
-        getattr(ARXMLWriter(), write_method)(parent, point)
+        getattr(ARXMLWriterR4_0_3(), write_method)(parent, point)
         written = parent[0]
         assert written.find("RETURN-VALUE-PROVISION").text == "RETURN-VALUE-PROVIDED"
 
@@ -113,7 +113,7 @@ class TestServerCallPointRoundTrip:
         point.setReturnValueProvision(_provision(RteApiReturnValueProvisionEnum.RETURN_VALUE_PROVIDED))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeRunnableEntityServerCallPoints(parent, entity)
+        ARXMLWriterR4_0_3().writeRunnableEntityServerCallPoints(parent, entity)
         wrapper = parent[0]
         assert any(child.find("RETURN-VALUE-PROVISION") is not None for child in wrapper)
 
@@ -129,7 +129,7 @@ class TestServerCallPointRoundTrip:
         point.setReturnValueProvision(_provision(RteApiReturnValueProvisionEnum.RETURN_VALUE_PROVIDED))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeRunnableEntityAsynchronousServerCallResultPoint(parent, entity)
+        ARXMLWriterR4_0_3().writeRunnableEntityAsynchronousServerCallResultPoint(parent, entity)
         wrapper = parent[0]
         assert wrapper[0].find("RETURN-VALUE-PROVISION").text == "RETURN-VALUE-PROVIDED"
 

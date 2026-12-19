@@ -18,7 +18,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticRequestControlOfOnBoardDeviceClass
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -39,7 +39,7 @@ class TestWriteDiagnosticRequestControlOfOnBoardDeviceClass:
         package.createDiagnosticRequestControlOfOnBoardDeviceClass("Coob1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticRequestControlOfOnBoardDeviceClass(parent, package.getReferrableElement("Coob1", DiagnosticRequestControlOfOnBoardDeviceClass))
+        ARXMLWriterR4_0_3().writeDiagnosticRequestControlOfOnBoardDeviceClass(parent, package.getReferrableElement("Coob1", DiagnosticRequestControlOfOnBoardDeviceClass))
 
         child = parent.find("DIAGNOSTIC-REQUEST-CONTROL-OF-ON-BOARD-DEVICE-CLASS")
         assert child is not None
@@ -52,7 +52,7 @@ class TestWriteDiagnosticRequestControlOfOnBoardDeviceClass:
         package.createDiagnosticRequestControlOfOnBoardDeviceClass("Coob1")
 
         parent = ET.Element("PARENT", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeARPackageElementRest(parent, package.getReferrableElement("Coob1", DiagnosticRequestControlOfOnBoardDeviceClass))
+        ARXMLWriterR4_0_3().writeARPackageElementRest(parent, package.getReferrableElement("Coob1", DiagnosticRequestControlOfOnBoardDeviceClass))
         xml_text = ET.tostring(parent, encoding="unicode")
 
         parser = ARXMLParser()

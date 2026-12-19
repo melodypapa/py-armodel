@@ -8,7 +8,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, TimeValue
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetFrame import AbstractEthernetFrame, Ieee1722TpEthernetFrame
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -36,7 +36,7 @@ def test_write_ieee1722_tp_ethernet_frame_xml():
     frame = document.find("/Frames/IeeeFrame")
 
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeIeee1722TpEthernetFrame(parent, frame)
+    ARXMLWriterR4_0_3().writeIeee1722TpEthernetFrame(parent, frame)
 
     elem = parent.find("IEEE-1722-TP-ETHERNET-FRAME")
     assert elem is not None
@@ -54,7 +54,7 @@ def test_write_ieee1722_tp_ethernet_frame_xml():
 def test_write_ieee1722_tp_ethernet_frame_round_trip(tmp_path):
     document = _build_document()
     path = tmp_path / "ieee1722_tp_frame.arxml"
-    ARXMLWriter().save(str(path), document)
+    ARXMLWriterR4_0_3().save(str(path), document)
 
     AUTOSAR.getInstance().new()
     reloaded = AUTOSAR.getInstance()
@@ -82,7 +82,7 @@ def test_write_ieee1722_tp_ethernet_frame_empty(tmp_path):
     pkg.createIeee1722TpEthernetFrame("EmptyFrame")
 
     path = tmp_path / "empty_ieee_frame.arxml"
-    ARXMLWriter().save(str(path), document)
+    ARXMLWriterR4_0_3().save(str(path), document)
 
     with open(path, "r", encoding="utf-8") as f:
         content = f.read()

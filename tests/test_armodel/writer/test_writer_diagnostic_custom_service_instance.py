@@ -22,7 +22,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CustomServiceInstance import DiagnosticCustomServiceInstance
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -52,7 +52,7 @@ class TestWriteDiagnosticCustomServiceInstance:
         instance.setCustomServiceClassRef(_ref("DIAGNOSTIC-CUSTOM-SERVICE-CLASS", "/AUTOSAR/DiagnosticCustomInstances/CustomServiceClass"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticCustomServiceInstance(parent, instance)
+        ARXMLWriterR4_0_3().writeDiagnosticCustomServiceInstance(parent, instance)
 
         child = parent.find("DIAGNOSTIC-CUSTOM-SERVICE-INSTANCE")
         assert child is not None
@@ -71,7 +71,7 @@ class TestWriteDiagnosticCustomServiceInstance:
         instance = package.createDiagnosticCustomServiceInstance("Csi")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticCustomServiceInstance(parent, instance)
+        ARXMLWriterR4_0_3().writeDiagnosticCustomServiceInstance(parent, instance)
 
         child = parent.find("DIAGNOSTIC-CUSTOM-SERVICE-INSTANCE")
         assert child is not None
@@ -87,7 +87,7 @@ class TestWriteDiagnosticCustomServiceInstance:
         instance.setCustomServiceClassRef(_ref("DIAGNOSTIC-CUSTOM-SERVICE-CLASS", "/AUTOSAR/DiagnosticCustomInstances/CustomServiceClass"))
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, instance)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, instance)
 
         child = parent.find("DIAGNOSTIC-CUSTOM-SERVICE-INSTANCE")
         assert child is not None
@@ -104,7 +104,7 @@ class TestWriteDiagnosticCustomServiceInstance:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)
@@ -129,7 +129,7 @@ class TestWriteDiagnosticCustomServiceInstance:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

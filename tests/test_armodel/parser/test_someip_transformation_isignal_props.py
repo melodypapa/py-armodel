@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
     SOMEIPTransformationISignalProps,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -133,7 +133,7 @@ class TestSOMEIPTransformationISignalPropsRoundTrip:
         ARXMLParser().readSOMEIPTransformationISignalProps(root, parsed_first)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSOMEIPTransformationISignalProps(parent, parsed_first)
+        ARXMLWriterR4_0_3().writeSOMEIPTransformationISignalProps(parent, parsed_first)
         written = ET.tostring(parent).decode("utf-8")
         reparse_root = ET.fromstring("<ROOT xmlns='%s'>%s</ROOT>" % (NS, written))
 

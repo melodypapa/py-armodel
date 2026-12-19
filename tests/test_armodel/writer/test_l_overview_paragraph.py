@@ -6,7 +6,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LOverviewParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageOverviewParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_l_overview_paragraph() -> LOverviewParagraph:
@@ -22,7 +22,7 @@ class TestLOverviewParagraphWriter:
         """blueprintValue must be written as the BLUEPRINT-VALUE XML attribute (XSD 00052 attributeGroup L-OVERVIEW-PARAGRAPH, xml.attribute=true)."""
         element = ET.Element("MULTI-LANGUAGE-OVERVIEW-PARAGRAPH")
 
-        ARXMLWriter().setMultiLanguageOverviewParagraph(element, "MULTI-LANGUAGE-OVERVIEW-PARAGRAPH", MultiLanguageOverviewParagraph().addL2(_build_l_overview_paragraph()))
+        ARXMLWriterR4_0_3().setMultiLanguageOverviewParagraph(element, "MULTI-LANGUAGE-OVERVIEW-PARAGRAPH", MultiLanguageOverviewParagraph().addL2(_build_l_overview_paragraph()))
 
         written = element.find("MULTI-LANGUAGE-OVERVIEW-PARAGRAPH/L-2")
         assert written is not None
@@ -36,7 +36,7 @@ class TestLOverviewParagraphWriter:
         l2.setL("DE")
         l2.setValue("ohne blueprint")
 
-        ARXMLWriter().setMultiLanguageOverviewParagraph(element, "MULTI-LANGUAGE-OVERVIEW-PARAGRAPH", MultiLanguageOverviewParagraph().addL2(l2))
+        ARXMLWriterR4_0_3().setMultiLanguageOverviewParagraph(element, "MULTI-LANGUAGE-OVERVIEW-PARAGRAPH", MultiLanguageOverviewParagraph().addL2(l2))
 
         written = element.find("MULTI-LANGUAGE-OVERVIEW-PARAGRAPH/L-2")
         assert written is not None
@@ -45,7 +45,7 @@ class TestLOverviewParagraphWriter:
 
     def test_l_overview_paragraph_write_read_roundtrip(self):
         writer_element = ET.Element("ROOT")
-        ARXMLWriter().setMultiLanguageOverviewParagraph(writer_element, "MULTI-LANGUAGE-OVERVIEW-PARAGRAPH", MultiLanguageOverviewParagraph().addL2(_build_l_overview_paragraph()))
+        ARXMLWriterR4_0_3().setMultiLanguageOverviewParagraph(writer_element, "MULTI-LANGUAGE-OVERVIEW-PARAGRAPH", MultiLanguageOverviewParagraph().addL2(_build_l_overview_paragraph()))
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(writer_element, encoding="unicode"))
 

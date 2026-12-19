@@ -26,7 +26,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics impo
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import DiagnosticStopRoutine
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -50,7 +50,7 @@ class TestWriteDiagnosticStopRoutine:
 
     def _write(self, stop_routine: DiagnosticStopRoutine) -> ET.Element:
         parent = ET.Element("DIAGNOSTIC-STOP-ROUTINE", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeDiagnosticStopRoutine(parent, stop_routine)
+        ARXMLWriterR4_0_3().writeDiagnosticStopRoutine(parent, stop_routine)
         return parent
 
     def test_write_empty_wrapper(self):
@@ -121,7 +121,7 @@ class TestWriteDiagnosticStopRoutine:
         obj.addResponse(response_parameter)
 
         parent = ET.Element("DIAGNOSTIC-STOP-ROUTINE", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeDiagnosticStopRoutine(parent, obj)
+        ARXMLWriterR4_0_3().writeDiagnosticStopRoutine(parent, obj)
         xml_text = ET.tostring(parent, encoding="unicode")
 
         reloaded = DiagnosticStopRoutine(parent=MagicMock(), short_name="StopRoutine1")

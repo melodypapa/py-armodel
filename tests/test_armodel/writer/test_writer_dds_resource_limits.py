@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import DdsResourceLimits
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -42,7 +42,7 @@ class TestWriteDdsResourceLimits:
     def test_write_emits_members_in_xsd_order(self):
         """Test that the writer emits the three members with their values in XSD order."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsResourceLimits(parent, _new_resource_limits())
+        ARXMLWriterR4_0_3().writeDdsResourceLimits(parent, _new_resource_limits())
 
         child = parent.find("RESOURCE-LIMITS")
         assert child is not None
@@ -56,7 +56,7 @@ class TestWriteDdsResourceLimits:
     def test_write_empty_omits_members(self):
         """Test that an empty resource limits element emits no members."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsResourceLimits(parent, DdsResourceLimits())
+        ARXMLWriterR4_0_3().writeDdsResourceLimits(parent, DdsResourceLimits())
         child = parent.find("RESOURCE-LIMITS")
         assert child is not None
         assert len(list(child)) == 0
@@ -64,7 +64,7 @@ class TestWriteDdsResourceLimits:
     def test_round_trip_via_file(self, tmp_path):
         """Element-level round-trip: write, reload, read back via readDdsResourceLimits, assert field values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsResourceLimits(parent, _new_resource_limits())
+        ARXMLWriterR4_0_3().writeDdsResourceLimits(parent, _new_resource_limits())
         inner = ET.tostring(parent[0]).decode("utf-8")
 
         out_file = str(tmp_path / "dds_resource_limits.arxml")

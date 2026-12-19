@@ -10,7 +10,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RefType,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -31,7 +31,7 @@ class TestWriteTDEventBsw:
         event = _ConcreteTDEventBsw(parent, "Bsw1")
         event.setBswModuleDescriptionRef(RefType().setValue("/AUTOSAR/BswModuleDescription1").setDest("BSW-MODULE-DESCRIPTION"))
         element = ET.Element("TD-EVENT-BSW")
-        ARXMLWriter().writeTDEventBsw(element, event)
+        ARXMLWriterR4_0_3().writeTDEventBsw(element, event)
         ref = element.find("BSW-MODULE-DESCRIPTION-REF")
         assert ref is not None
         assert ref.text == "/AUTOSAR/BswModuleDescription1"
@@ -41,7 +41,7 @@ class TestWriteTDEventBsw:
         parent = self._parent()
         event = _ConcreteTDEventBsw(parent, "Bsw1")
         element = ET.Element("TD-EVENT-BSW")
-        ARXMLWriter().writeTDEventBsw(element, event)
+        ARXMLWriterR4_0_3().writeTDEventBsw(element, event)
         assert element.find("BSW-MODULE-DESCRIPTION-REF") is None
 
     def test_write_roundtrip(self):
@@ -49,7 +49,7 @@ class TestWriteTDEventBsw:
         event = _ConcreteTDEventBsw(parent, "Bsw1")
         event.setBswModuleDescriptionRef(RefType().setValue("/AUTOSAR/BswModuleDescription1").setDest("BSW-MODULE-DESCRIPTION"))
         element = ET.Element("TD-EVENT-BSW", {"xmlns": NS})
-        ARXMLWriter().writeTDEventBsw(element, event)
+        ARXMLWriterR4_0_3().writeTDEventBsw(element, event)
         reparsed_el = ET.fromstring(ET.tostring(element))
         reparsed = _ConcreteTDEventBsw(parent, "Bsw1")
         ARXMLParser().readTDEventBsw(reparsed_el, reparsed)

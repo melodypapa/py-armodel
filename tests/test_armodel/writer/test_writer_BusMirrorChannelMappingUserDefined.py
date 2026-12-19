@@ -15,7 +15,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, RefType, String, TimeValue
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.BusMirror import BusMirrorChannel, BusMirrorChannelMappingUserDefined, MirroringProtocolEnum
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -49,7 +49,7 @@ def _timestamp(value="2024-01-01T00:00:00Z"):
 
 class TestBusMirrorChannelMappingUserDefinedWriter:
     def test_write_full_element_order_and_values(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         package = AUTOSAR.getInstance().createARPackage("Pkg")
         package.addReferrableElement(BusMirrorChannelMappingUserDefined(package, "UserDefinedMapping"))
         mapping = package.getReferrableElement("UserDefinedMapping", BusMirrorChannelMappingUserDefined)
@@ -66,7 +66,7 @@ class TestBusMirrorChannelMappingUserDefinedWriter:
         assert child.find("TRANSMISSION-DEADLINE").text == "0.5"
 
     def test_write_empty_wrappers_omitted(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         package = AUTOSAR.getInstance().createARPackage("Pkg")
         package.addReferrableElement(BusMirrorChannelMappingUserDefined(package, "UserDefinedMapping"))
 
@@ -103,7 +103,7 @@ class TestBusMirrorChannelMappingUserDefinedRoundTrip:
         return recovered
 
     def test_round_trip_preserves_field_values(self, tmp_path):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parser = ARXMLParser()
         recovered = self._round_trip(writer, parser, tmp_path)
 

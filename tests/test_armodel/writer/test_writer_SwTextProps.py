@@ -14,7 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.ImplementationDataTypes 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer, RefType
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps, SwTextProps
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_base_type_ref(value: str = "/DataTypes/BaseTypes/uint8") -> RefType:
@@ -36,7 +36,7 @@ def _build_text_props() -> SwTextProps:
 class TestWriteSwTextProps:
     def test_write_element_order_matches_xsd_group(self):
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().setSwTextProps(parent_element, _build_text_props())
+        ARXMLWriterR4_0_3().setSwTextProps(parent_element, _build_text_props())
 
         child_element = parent_element.find("SW-TEXT-PROPS")
         assert child_element is not None
@@ -51,7 +51,7 @@ class TestWriteSwTextProps:
 
     def test_write_unset_props_omits_element(self):
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().setSwTextProps(parent_element, None)
+        ARXMLWriterR4_0_3().setSwTextProps(parent_element, None)
         assert parent_element.find("SW-TEXT-PROPS") is None
 
 
@@ -68,7 +68,7 @@ class TestSwTextPropsRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             xml = open(file_path, encoding="utf-8").read()
             assert "SW-TEXT-PROPS" in xml
@@ -99,7 +99,7 @@ class TestSwTextPropsRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             xml = open(file_path, encoding="utf-8").read()
             assert "SW-TEXT-PROPS" not in xml

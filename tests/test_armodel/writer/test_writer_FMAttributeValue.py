@@ -6,7 +6,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import FMAttributeValue
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Numerical, RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriteFMAttributeValue:
@@ -29,7 +29,7 @@ class TestWriteFMAttributeValue:
         value = self._build_full()
 
         container = ET.Element("ATTRIBUTE-VALUES")
-        ARXMLWriter().writeFMAttributeValue(container, value)
+        ARXMLWriterR4_0_3().writeFMAttributeValue(container, value)
         element = container.find("FM-ATTRIBUTE-VALUE")
 
         definition_ref = element.find("DEFINITION-REF")
@@ -43,7 +43,7 @@ class TestWriteFMAttributeValue:
         value = FMAttributeValue()
 
         container = ET.Element("ATTRIBUTE-VALUES")
-        ARXMLWriter().writeFMAttributeValue(container, value)
+        ARXMLWriterR4_0_3().writeFMAttributeValue(container, value)
         element = container.find("FM-ATTRIBUTE-VALUE")
 
         assert element.find("DEFINITION-REF") is None
@@ -54,7 +54,7 @@ class TestWriteFMAttributeValue:
         value = self._build_full()
 
         container = ET.Element("ATTRIBUTE-VALUES")
-        ARXMLWriter().writeFMAttributeValue(container, value)
+        ARXMLWriterR4_0_3().writeFMAttributeValue(container, value)
         element = container.find("FM-ATTRIBUTE-VALUE")
 
         xml_str = ET.tostring(element).decode()

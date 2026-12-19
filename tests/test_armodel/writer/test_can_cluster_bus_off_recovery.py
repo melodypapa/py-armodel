@@ -14,7 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopology import CanClusterBusOffRecovery
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreTopology import CanCluster
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -58,12 +58,12 @@ def _new_recovery():
 class TestWriteCanClusterBusOffRecovery:
     def test_write_none_recovery_omits_wrapper(self):
         parent = _parent()
-        ARXMLWriter().setCanClusterBusOffRecovery(parent, "BUS-OFF-RECOVERY", None)
+        ARXMLWriterR4_0_3().setCanClusterBusOffRecovery(parent, "BUS-OFF-RECOVERY", None)
         assert len(parent) == 0
 
     def test_write_all_five_fields_in_xsd_order(self):
         parent = _parent()
-        ARXMLWriter().setCanClusterBusOffRecovery(parent, "BUS-OFF-RECOVERY", _new_recovery())
+        ARXMLWriterR4_0_3().setCanClusterBusOffRecovery(parent, "BUS-OFF-RECOVERY", _new_recovery())
         tag = parent.find("BUS-OFF-RECOVERY")
         assert tag is not None
         tags = [child.tag for child in tag]
@@ -71,7 +71,7 @@ class TestWriteCanClusterBusOffRecovery:
 
     def test_write_field_values(self):
         parent = _parent()
-        ARXMLWriter().setCanClusterBusOffRecovery(parent, "BUS-OFF-RECOVERY", _new_recovery())
+        ARXMLWriterR4_0_3().setCanClusterBusOffRecovery(parent, "BUS-OFF-RECOVERY", _new_recovery())
         tag = parent.find("BUS-OFF-RECOVERY")
         assert tag.find("BOR-COUNTER-L-1-TO-L-2").text == "8"
         assert tag.find("BOR-TIME-L-1").text == "0.1"
@@ -83,7 +83,7 @@ class TestWriteCanClusterBusOffRecovery:
 
     def test_write_empty_recovery_omits_child_tags(self):
         parent = _parent()
-        ARXMLWriter().setCanClusterBusOffRecovery(parent, "BUS-OFF-RECOVERY", CanClusterBusOffRecovery())
+        ARXMLWriterR4_0_3().setCanClusterBusOffRecovery(parent, "BUS-OFF-RECOVERY", CanClusterBusOffRecovery())
         tag = parent.find("BUS-OFF-RECOVERY")
         assert tag is not None
         assert len(tag) == 0
@@ -94,7 +94,7 @@ class TestWriteCanClusterBusOffRecovery:
         cluster.setBusOffRecovery(_new_recovery())
 
         parent = _parent()
-        ARXMLWriter().writeAbstractCanCluster(parent, cluster)
+        ARXMLWriterR4_0_3().writeAbstractCanCluster(parent, cluster)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<ROOT xmlns='%s'>%s</ROOT>" % (NS, inner))
 

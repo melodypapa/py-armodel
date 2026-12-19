@@ -18,7 +18,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.
     BlueprintPolicy,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class ConcreteBlueprintPolicy(BlueprintPolicy):
@@ -31,7 +31,7 @@ class TestBlueprintPolicyReaderWriter:
 
     def test_no_dedicated_reader_writer_methods(self):
         assert not hasattr(ARXMLParser, "readBlueprintPolicy")
-        assert not hasattr(ARXMLWriter, "writeBlueprintPolicy")
+        assert not hasattr(ARXMLWriterR4_0_3, "writeBlueprintPolicy")
 
     def test_abstract_class(self):
         """Table C.18: BlueprintPolicy is abstract (Base = ARObject only)."""

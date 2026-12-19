@@ -19,7 +19,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucParamConfContainerDef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -46,7 +46,7 @@ class TestWriteEcucParamConfContainerDef:
 
     def _write(self, container) -> ET.Element:
         parent = ET.Element("ELEMENTS")
-        ARXMLWriter().writeEcucParamConfContainerDef(parent, container)
+        ARXMLWriterR4_0_3().writeEcucParamConfContainerDef(parent, container)
         return parent.find("ECUC-PARAM-CONF-CONTAINER-DEF")
 
     def test_write_empty(self):
@@ -92,6 +92,6 @@ class TestWriteEcucParamConfContainerDef:
         assert reloaded.getMultipleConfigurationContainer().getValue() is True
 
         parent = ET.Element("ELEMENTS")
-        ARXMLWriter().writeEcucParamConfContainerDef(parent, reloaded)
+        ARXMLWriterR4_0_3().writeEcucParamConfContainerDef(parent, reloaded)
         rewritten = parent.find("ECUC-PARAM-CONF-CONTAINER-DEF")
         assert [c.tag for c in rewritten] == [c.tag for c in child_element]

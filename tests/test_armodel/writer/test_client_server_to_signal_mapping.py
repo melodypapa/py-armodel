@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate import System
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerToSignalMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import OperationInSystemInstanceRef
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -51,7 +51,7 @@ def _new_mapping():
 
 def _write_direct(mapping):
     parent = ET.Element("PARENT")
-    ARXMLWriter().writeClientServerToSignalMapping(parent, mapping)
+    ARXMLWriterR4_0_3().writeClientServerToSignalMapping(parent, mapping)
     return parent.find("CLIENT-SERVER-TO-SIGNAL-MAPPING")
 
 
@@ -60,7 +60,7 @@ def _write_via_system_mapping(mapping):
     system_mapping = system.createSystemMapping("sm")
     system_mapping.addDataMapping(mapping)
     parent = ET.Element("PARENT")
-    ARXMLWriter().writeSystemMappingDataMappings(parent, system_mapping)
+    ARXMLWriterR4_0_3().writeSystemMappingDataMappings(parent, system_mapping)
     return parent.find("DATA-MAPPINGS/CLIENT-SERVER-TO-SIGNAL-MAPPING")
 
 

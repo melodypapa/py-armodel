@@ -21,7 +21,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.MSR.DataDictionary.CalibrationParameter import SwCalprmAxisSet
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps
 from armodel.writer.abstract_arxml_writer import AbstractARXMLWriter
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class ConcreteARXMLWriter(AbstractARXMLWriter):
@@ -445,20 +445,20 @@ class TestAbstractARXMLWriter:
 
 
 class TestARXMLWriterIntegration:
-    """Integration tests using the actual ARXMLWriter implementation"""
+    """Integration tests using the actual ARXMLWriterR4_0_3 implementation"""
 
     def test_arxml_writer_initialization(self):
-        """Test ARXMLWriter initialization"""
-        writer = ARXMLWriter()
+        """Test ARXMLWriterR4_0_3 initialization"""
+        writer = ARXMLWriterR4_0_3()
         assert writer.options["warning"] is False
 
     def test_arxml_writer_with_warning_option(self):
-        """Test ARXMLWriter with warning option"""
-        writer = ARXMLWriter(options={"warning": True})
+        """Test ARXMLWriterR4_0_3 with warning option"""
+        writer = ARXMLWriterR4_0_3(options={"warning": True})
         assert writer.options["warning"] is True
 
     def test_arxml_writer_write_to_file(self):
-        """Test ARXMLWriter writes valid ARXML file"""
+        """Test ARXMLWriterR4_0_3 writes valid ARXML file"""
         autosar = AUTOSAR.getInstance()
         autosar.clear()
 
@@ -469,7 +469,7 @@ class TestARXMLWriterIntegration:
             tmp_path = tmp.name
 
         try:
-            writer = ARXMLWriter()
+            writer = ARXMLWriterR4_0_3()
             writer.save(tmp_path, autosar)
 
             assert os.path.exists(tmp_path)
@@ -486,7 +486,7 @@ class TestARXMLWriterIntegration:
             autosar.clear()
 
     def test_arxml_writer_write_sw_systemconst_to_file(self):
-        """Test ARXMLWriter serializes SW-SYSTEMCONST content."""
+        """Test ARXMLWriterR4_0_3 serializes SW-SYSTEMCONST content."""
         autosar = AUTOSAR.getInstance()
         autosar.clear()
 
@@ -509,7 +509,7 @@ class TestARXMLWriterIntegration:
             tmp_path = tmp.name
 
         try:
-            writer = ARXMLWriter()
+            writer = ARXMLWriterR4_0_3()
             writer.save(tmp_path, autosar)
 
             with open(tmp_path, "r", encoding="utf-8") as f:

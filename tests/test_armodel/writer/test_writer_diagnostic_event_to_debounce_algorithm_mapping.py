@@ -16,7 +16,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticEventToDebounceAlgorithmMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -37,7 +37,7 @@ class TestWriteDiagnosticEventToDebounceAlgorithmMapping:
         package.createDiagnosticEventToDebounceAlgorithmMapping("M1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEventToDebounceAlgorithmMapping(parent, package.getReferrableElement("M1", DiagnosticEventToDebounceAlgorithmMapping))
+        ARXMLWriterR4_0_3().writeDiagnosticEventToDebounceAlgorithmMapping(parent, package.getReferrableElement("M1", DiagnosticEventToDebounceAlgorithmMapping))
 
         child = parent.find("DIAGNOSTIC-EVENT-TO-DEBOUNCE-ALGORITHM-MAPPING")
         assert child is not None
@@ -52,7 +52,7 @@ class TestWriteDiagnosticEventToDebounceAlgorithmMapping:
         mapping.setDiagnosticEventRef(RefType().setValue("/AUTOSAR/DiagnosticEvent1").setDest("DEST"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEventToDebounceAlgorithmMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeDiagnosticEventToDebounceAlgorithmMapping(parent, mapping)
 
         child = parent.find("DIAGNOSTIC-EVENT-TO-DEBOUNCE-ALGORITHM-MAPPING")
         assert [c.tag for c in child] == ["SHORT-NAME", "DEBOUNCE-ALGORITHM-REF", "DIAGNOSTIC-EVENT-REF"]

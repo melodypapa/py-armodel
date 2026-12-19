@@ -35,7 +35,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RefType,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -75,7 +75,7 @@ class TestWriteDiagnosticEvent:
         event = self._populate(self._make_event())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEvent(parent, event)
+        ARXMLWriterR4_0_3().writeDiagnosticEvent(parent, event)
 
         child = parent.find("DIAGNOSTIC-EVENT")
         assert child is not None
@@ -111,7 +111,7 @@ class TestWriteDiagnosticEvent:
         self._make_event()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEvent(parent, AUTOSAR.getInstance().getARPackages()[0].getReferrableElement("Event1", DiagnosticEvent))
+        ARXMLWriterR4_0_3().writeDiagnosticEvent(parent, AUTOSAR.getInstance().getARPackages()[0].getReferrableElement("Event1", DiagnosticEvent))
 
         child = parent.find("DIAGNOSTIC-EVENT")
         assert child is not None
@@ -123,7 +123,7 @@ class TestWriteDiagnosticEvent:
         event = self._populate(self._make_event())
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, event)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, event)
 
         child = parent.find("DIAGNOSTIC-EVENT")
         assert child is not None
@@ -138,7 +138,7 @@ class TestWriteDiagnosticEvent:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)
@@ -173,7 +173,7 @@ class TestWriteDiagnosticEvent:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

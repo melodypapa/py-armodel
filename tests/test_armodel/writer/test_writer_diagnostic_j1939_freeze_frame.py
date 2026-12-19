@@ -17,7 +17,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.J1939 import DiagnosticJ1939FreezeFrame
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -38,7 +38,7 @@ class TestWriteDiagnosticJ1939FreezeFrame:
         package.createDiagnosticJ1939FreezeFrame("FreezeFrame1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticJ1939FreezeFrame(parent, package.getReferrableElement("FreezeFrame1", DiagnosticJ1939FreezeFrame))
+        ARXMLWriterR4_0_3().writeDiagnosticJ1939FreezeFrame(parent, package.getReferrableElement("FreezeFrame1", DiagnosticJ1939FreezeFrame))
 
         child = parent.find("DIAGNOSTIC-J-1939-FREEZE-FRAME")
         assert child is not None
@@ -54,7 +54,7 @@ class TestWriteDiagnosticJ1939FreezeFrame:
         freeze_frame.addSpnRef(RefType().setValue("/AUTOSAR/Spns/Spn2").setDest("DIAGNOSTIC-J-1939-SPN"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticJ1939FreezeFrame(parent, freeze_frame)
+        ARXMLWriterR4_0_3().writeDiagnosticJ1939FreezeFrame(parent, freeze_frame)
 
         child = parent.find("DIAGNOSTIC-J-1939-FREEZE-FRAME")
         assert [c.tag for c in child] == ["SHORT-NAME", "NODE-REF", "SPN-REFS"]

@@ -27,7 +27,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticEcuInstanceProps
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DiagnosticObdSupportEnum, RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -63,7 +63,7 @@ class TestWriteDiagnosticEcuInstanceProps:
         props = self._populate(self._make_props())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEcuInstanceProps(parent, props)
+        ARXMLWriterR4_0_3().writeDiagnosticEcuInstanceProps(parent, props)
 
         child = parent.find("DIAGNOSTIC-ECU-INSTANCE-PROPS")
         assert child is not None
@@ -83,7 +83,7 @@ class TestWriteDiagnosticEcuInstanceProps:
         props.setObdSupport(DiagnosticObdSupportEnum().setValue(DiagnosticObdSupportEnum.NO_OBD_SUPPORT))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEcuInstanceProps(parent, props)
+        ARXMLWriterR4_0_3().writeDiagnosticEcuInstanceProps(parent, props)
 
         child = parent.find("DIAGNOSTIC-ECU-INSTANCE-PROPS")
         assert child is not None
@@ -96,7 +96,7 @@ class TestWriteDiagnosticEcuInstanceProps:
 
         parent = ET.Element("PARENT")
         props = AUTOSAR.getInstance().getARPackages()[0].getReferrableElement("EcuInstanceProps1", DiagnosticEcuInstanceProps)
-        ARXMLWriter().writeDiagnosticEcuInstanceProps(parent, props)
+        ARXMLWriterR4_0_3().writeDiagnosticEcuInstanceProps(parent, props)
 
         child = parent.find("DIAGNOSTIC-ECU-INSTANCE-PROPS")
         assert child is not None
@@ -108,7 +108,7 @@ class TestWriteDiagnosticEcuInstanceProps:
         props = self._populate(self._make_props())
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, props)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, props)
 
         child = parent.find("DIAGNOSTIC-ECU-INSTANCE-PROPS")
         assert child is not None
@@ -124,7 +124,7 @@ class TestWriteDiagnosticEcuInstanceProps:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)
@@ -152,7 +152,7 @@ class TestWriteDiagnosticEcuInstanceProps:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

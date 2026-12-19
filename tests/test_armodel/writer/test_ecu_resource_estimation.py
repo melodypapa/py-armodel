@@ -15,7 +15,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate import System
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SWmapping import EcuResourceEstimation
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -43,7 +43,7 @@ class TestWriteEcuResourceEstimation:
     def test_empty(self):
         estimation = EcuResourceEstimation()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeEcuResourceEstimation(parent, estimation)
+        ARXMLWriterR4_0_3().writeEcuResourceEstimation(parent, estimation)
 
         node = parent.find("ECU-RESOURCE-ESTIMATION")
         assert node is not None
@@ -61,7 +61,7 @@ class TestWriteEcuResourceEstimation:
         estimation.addSwCompToEcuMappingRef(_ref("/System/Mappings/SwcToEcu1", "SWC-TO-ECU-MAPPING"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeEcuResourceEstimation(parent, estimation)
+        ARXMLWriterR4_0_3().writeEcuResourceEstimation(parent, estimation)
 
         node = parent.find("ECU-RESOURCE-ESTIMATION")
         children = [child.tag for child in node]
@@ -79,7 +79,7 @@ class TestWriteEcuResourceEstimation:
         estimation.addSwCompToEcuMappingRef(_ref("/System/Mappings/SwcToEcu1", "SWC-TO-ECU-MAPPING"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeEcuResourceEstimation(parent, estimation)
+        ARXMLWriterR4_0_3().writeEcuResourceEstimation(parent, estimation)
 
         reloaded = EcuResourceEstimation()
         ARXMLParser().readEcuResourceEstimation(_with_ns(parent)[0], reloaded)
@@ -100,7 +100,7 @@ class TestWriteEcuResourceEstimation:
         system_mapping.addResourceEstimation(estimation)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMappingResourceEstimations(parent, system_mapping)
+        ARXMLWriterR4_0_3().writeSystemMappingResourceEstimations(parent, system_mapping)
 
         wrapper = parent.find("RESOURCE-ESTIMATIONS")
         assert wrapper is not None
@@ -118,6 +118,6 @@ class TestWriteEcuResourceEstimation:
         system_mapping = system.createSystemMapping("sm")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMappingResourceEstimations(parent, system_mapping)
+        ARXMLWriterR4_0_3().writeSystemMappingResourceEstimations(parent, system_mapping)
 
         assert parent.find("RESOURCE-ESTIMATIONS") is None

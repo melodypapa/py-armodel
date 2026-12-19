@@ -22,7 +22,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticStorageCondition
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -46,7 +46,7 @@ class TestWriteDiagnosticStorageCondition:
         storage_condition.setInitValue(Boolean().setValue("true"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticStorageCondition(parent, storage_condition)
+        ARXMLWriterR4_0_3().writeDiagnosticStorageCondition(parent, storage_condition)
 
         child = parent.find("DIAGNOSTIC-STORAGE-CONDITION")
         assert child is not None
@@ -59,7 +59,7 @@ class TestWriteDiagnosticStorageCondition:
         package.createDiagnosticStorageCondition("StorageCondition1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticStorageCondition(parent, package.getReferrableElement("StorageCondition1", DiagnosticStorageCondition))
+        ARXMLWriterR4_0_3().writeDiagnosticStorageCondition(parent, package.getReferrableElement("StorageCondition1", DiagnosticStorageCondition))
 
         child = parent.find("DIAGNOSTIC-STORAGE-CONDITION")
         assert child is not None
@@ -73,7 +73,7 @@ class TestWriteDiagnosticStorageCondition:
         storage_condition.setInitValue(Boolean().setValue("false"))
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, storage_condition)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, storage_condition)
 
         child = parent.find("DIAGNOSTIC-STORAGE-CONDITION")
         assert child is not None
@@ -89,7 +89,7 @@ class TestWriteDiagnosticStorageCondition:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)
@@ -111,7 +111,7 @@ class TestWriteDiagnosticStorageCondition:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

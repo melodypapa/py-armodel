@@ -7,7 +7,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription
     TDEventComplex,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -23,7 +23,7 @@ class TestWriteTDEventComplex:
         parent = self._parent()
         event = TDEventComplex(parent, "Complex1")
         element = ET.Element("TD-EVENT-COMPLEX", {"xmlns": NS})
-        ARXMLWriter().writeTDEventComplex(element, event)
+        ARXMLWriterR4_0_3().writeTDEventComplex(element, event)
         reparsed_el = ET.fromstring(ET.tostring(element))
         reparsed = TDEventComplex(parent, "Complex1")
         ARXMLParser().readTDEventComplex(reparsed_el, reparsed)

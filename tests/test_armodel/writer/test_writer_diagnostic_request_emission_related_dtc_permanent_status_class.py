@@ -17,7 +17,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticRequestEmissionRelatedDTCPermanentStatusClass
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -38,7 +38,7 @@ class TestWriteDiagnosticRequestEmissionRelatedDTCPermanentStatusClass:
         package.createDiagnosticRequestEmissionRelatedDTCPermanentStatusClass("Redps1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticRequestEmissionRelatedDTCPermanentStatusClass(parent, package.getReferrableElement("Redps1", DiagnosticRequestEmissionRelatedDTCPermanentStatusClass))
+        ARXMLWriterR4_0_3().writeDiagnosticRequestEmissionRelatedDTCPermanentStatusClass(parent, package.getReferrableElement("Redps1", DiagnosticRequestEmissionRelatedDTCPermanentStatusClass))
 
         child = parent.find("DIAGNOSTIC-REQUEST-EMISSION-RELATED-DTC-PERMANENT-STATUS-CLASS")
         assert child is not None
@@ -51,7 +51,7 @@ class TestWriteDiagnosticRequestEmissionRelatedDTCPermanentStatusClass:
         package.createDiagnosticRequestEmissionRelatedDTCPermanentStatusClass("Redps1")
 
         parent = ET.Element("PARENT", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeARPackageElementRest(parent, package.getReferrableElement("Redps1", DiagnosticRequestEmissionRelatedDTCPermanentStatusClass))
+        ARXMLWriterR4_0_3().writeARPackageElementRest(parent, package.getReferrableElement("Redps1", DiagnosticRequestEmissionRelatedDTCPermanentStatusClass))
         xml_text = ET.tostring(parent, encoding="unicode")
 
         parser = ARXMLParser()

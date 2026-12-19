@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticRequestOnBoardMonitoringTestResults
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -51,7 +51,7 @@ class TestWriteDiagnosticRequestOnBoardMonitoringTestResults:
         package.createDiagnosticRequestOnBoardMonitoringTestResults("Mode06")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticRequestOnBoardMonitoringTestResults(parent, package.getReferrableElement("Mode06", DiagnosticRequestOnBoardMonitoringTestResults))
+        ARXMLWriterR4_0_3().writeDiagnosticRequestOnBoardMonitoringTestResults(parent, package.getReferrableElement("Mode06", DiagnosticRequestOnBoardMonitoringTestResults))
 
         child = parent.find("DIAGNOSTIC-REQUEST-ON-BOARD-MONITORING-TEST-RESULTS")
         assert child is not None
@@ -67,7 +67,7 @@ class TestWriteDiagnosticRequestOnBoardMonitoringTestResults:
         )
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticRequestOnBoardMonitoringTestResults(parent, mode06)
+        ARXMLWriterR4_0_3().writeDiagnosticRequestOnBoardMonitoringTestResults(parent, mode06)
 
         child = parent.find("DIAGNOSTIC-REQUEST-ON-BOARD-MONITORING-TEST-RESULTS")
         assert [c.tag for c in child] == ["SHORT-NAME", "REQUEST-ON-BOARD-MONITORING-TEST-RESULTS-CLASS-REF"]
@@ -78,7 +78,7 @@ class TestWriteDiagnosticRequestOnBoardMonitoringTestResults:
         mode06 = _make_full_mode06()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticRequestOnBoardMonitoringTestResults(parent, mode06)
+        ARXMLWriterR4_0_3().writeDiagnosticRequestOnBoardMonitoringTestResults(parent, mode06)
 
         child = parent.find("DIAGNOSTIC-REQUEST-ON-BOARD-MONITORING-TEST-RESULTS")
         assert [c.tag for c in child] == ["SHORT-NAME", "DIAGNOSTIC-TEST-RESULT-REFS", "REQUEST-ON-BOARD-MONITORING-TEST-RESULTS-CLASS-REF"]
@@ -94,7 +94,7 @@ class TestWriteDiagnosticRequestOnBoardMonitoringTestResults:
         mode06 = _make_full_mode06()
 
         parent = ET.Element("PARENT", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeDiagnosticRequestOnBoardMonitoringTestResults(parent, mode06)
+        ARXMLWriterR4_0_3().writeDiagnosticRequestOnBoardMonitoringTestResults(parent, mode06)
         xml_text = ET.tostring(parent, encoding="unicode")
 
         reloaded = DiagnosticRequestOnBoardMonitoringTestResults(AUTOSAR.getInstance(), "Mode06")

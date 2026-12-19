@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType, TimeValue
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import LinTpConfig, LinTpConnection
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -78,13 +78,13 @@ def _with_ns(parent: ET.Element) -> ET.Element:
 class TestWriteLinTpConnection:
     def test_none(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeLinTpConnection(parent, None)
+        ARXMLWriterR4_0_3().writeLinTpConnection(parent, None)
         assert len(parent) == 0
 
     def test_empty(self):
         connection = LinTpConnection()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeLinTpConnection(parent, connection)
+        ARXMLWriterR4_0_3().writeLinTpConnection(parent, connection)
 
         node = parent.find("LIN-TP-CONNECTION")
         assert node is not None
@@ -97,7 +97,7 @@ class TestWriteLinTpConnection:
     def test_full_element_order_and_values(self):
         connection = _new_connection()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeLinTpConnection(parent, connection)
+        ARXMLWriterR4_0_3().writeLinTpConnection(parent, connection)
 
         node = parent.find("LIN-TP-CONNECTION")
         assert node is not None
@@ -134,7 +134,7 @@ class TestWriteLinTpConnection:
     def test_round_trip(self):
         connection = _new_connection()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeLinTpConnection(parent, connection)
+        ARXMLWriterR4_0_3().writeLinTpConnection(parent, connection)
 
         reloaded = LinTpConnection()
         ARXMLParser().readLinTpConnection(_with_ns(parent)[0], reloaded)
@@ -157,7 +157,7 @@ class TestWriteLinTpConfigTpConnectionsRoundTrip:
         config.addTpConnection(_new_connection())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeLinTpConfigTpConnections(parent, config)
+        ARXMLWriterR4_0_3().writeLinTpConfigTpConnections(parent, config)
 
         wrapper = parent.find("TP-CONNECTIONS")
         assert wrapper is not None

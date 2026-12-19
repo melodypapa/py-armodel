@@ -19,7 +19,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import MacAddressString, PositiveInteger
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import StreamFilterMACAddress, StreamFilterRuleDataLinkLayer
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -57,7 +57,7 @@ def _full_rule() -> StreamFilterRuleDataLinkLayer:
 
 def _write(rule):
     element = ET.Element("STREAM-FILTER-RULE-DATA-LINK-LAYER")
-    ARXMLWriter().writeStreamFilterRuleDataLinkLayer(element, rule)
+    ARXMLWriterR4_0_3().writeStreamFilterRuleDataLinkLayer(element, rule)
     return element
 
 

@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopology import CanCommunicationController, CanControllerConfiguration, CanXlProps
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -58,19 +58,19 @@ def _wrap(inner):
 class TestWriteCanControllerConfiguration:
     def test_write_none_config_omits_element(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().setCanControllerConfiguration(parent, "CAN-CONFIG", None)
+        ARXMLWriterR4_0_3().setCanControllerConfiguration(parent, "CAN-CONFIG", None)
         assert len(parent) == 0
 
     def test_write_all_four_fields_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().setCanControllerConfiguration(parent, "CAN-CONFIG", _new_config())
+        ARXMLWriterR4_0_3().setCanControllerConfiguration(parent, "CAN-CONFIG", _new_config())
         tag = parent.find("CAN-CONFIG")
         assert tag is not None
         assert [child.tag for child in tag] == CONFIG_TAGS
 
     def test_write_field_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().setCanControllerConfiguration(parent, "CAN-CONFIG", _new_config())
+        ARXMLWriterR4_0_3().setCanControllerConfiguration(parent, "CAN-CONFIG", _new_config())
         tag = parent.find("CAN-CONFIG")
         assert tag.find("PROP-SEG").text == "8"
         assert tag.find("SYNC-JUMP-WIDTH").text == "1"
@@ -79,7 +79,7 @@ class TestWriteCanControllerConfiguration:
 
     def test_write_empty_config_omits_child_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().setCanControllerConfiguration(parent, "CAN-CONFIG", CanControllerConfiguration())
+        ARXMLWriterR4_0_3().setCanControllerConfiguration(parent, "CAN-CONFIG", CanControllerConfiguration())
         tag = parent.find("CAN-CONFIG")
         assert tag is not None
         assert len(tag) == 0
@@ -89,7 +89,7 @@ class TestWriteCanControllerConfiguration:
         controller.setCanControllerAttributes(_new_config("4", "2", "6", "3"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeAbstractCanCommunicationControllerCanControllerAttributes(parent, controller)
+        ARXMLWriterR4_0_3().writeAbstractCanCommunicationControllerCanControllerAttributes(parent, controller)
         wrapper = parent.find("CAN-CONTROLLER-ATTRIBUTES")
         assert wrapper is not None
         tag = wrapper.find("CAN-CONTROLLER-CONFIGURATION")
@@ -103,7 +103,7 @@ class TestWriteCanControllerConfiguration:
     def test_write_none_controller_attributes_omits_wrapper(self):
         controller = CanCommunicationController(parent=_autosar_root(), short_name="ctrl")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeAbstractCanCommunicationControllerCanControllerAttributes(parent, controller)
+        ARXMLWriterR4_0_3().writeAbstractCanCommunicationControllerCanControllerAttributes(parent, controller)
         assert len(parent) == 0
 
 
@@ -113,7 +113,7 @@ class TestCanControllerConfigurationRoundTrip:
         props.setCanConfig(_new_config())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCanXlProps(parent, props)
+        ARXMLWriterR4_0_3().writeCanXlProps(parent, props)
         inner = ET.tostring(parent).decode("utf-8")
 
         parsed_props = CanXlProps(_autosar_root(), "Parsed")
@@ -132,7 +132,7 @@ class TestCanControllerConfigurationRoundTrip:
         controller.setCanControllerAttributes(_new_config("4", "2", "6", "3"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeAbstractCanCommunicationControllerCanControllerAttributes(parent, controller)
+        ARXMLWriterR4_0_3().writeAbstractCanCommunicationControllerCanControllerAttributes(parent, controller)
         inner = ET.tostring(parent).decode("utf-8")
 
         parsed_controller = CanCommunicationController(parent=_autosar_root(), short_name="ctrl")

@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondi
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import DiagnosticEnvConditionFormula
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -51,7 +51,7 @@ class TestWriteDiagnosticEnvModeCondition:
         condition.setModeElementRef(_ref("DIAGNOSTIC-ENV-BSW-MODE-ELEMENT", "/AUTOSAR/DiagEnvConditions/Env1/ModeElements/BswMode1"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEnvModeCondition(parent, condition)
+        ARXMLWriterR4_0_3().writeDiagnosticEnvModeCondition(parent, condition)
 
         child = parent.find("DIAGNOSTIC-ENV-MODE-CONDITION")
         assert child is not None
@@ -65,7 +65,7 @@ class TestWriteDiagnosticEnvModeCondition:
         condition = DiagnosticEnvModeCondition()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEnvModeCondition(parent, condition)
+        ARXMLWriterR4_0_3().writeDiagnosticEnvModeCondition(parent, condition)
 
         child = parent.find("DIAGNOSTIC-ENV-MODE-CONDITION")
         assert child is not None
@@ -81,7 +81,7 @@ class TestWriteDiagnosticEnvModeCondition:
         formula.addPart(condition)
 
         parent = ET.Element("DIAGNOSTIC-ENV-CONDITION-FORMULA")
-        ARXMLWriter().writeDiagnosticEnvConditionFormula(parent, formula)
+        ARXMLWriterR4_0_3().writeDiagnosticEnvConditionFormula(parent, formula)
 
         parts = parent.find("PARTS")
         assert parts is not None
@@ -104,7 +104,7 @@ class TestWriteDiagnosticEnvModeCondition:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter(options={"validate": True}).save(file_path, document)
+            ARXMLWriterR4_0_3(options={"validate": True}).save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser(options={"validate": True}).load(file_path, document_2)

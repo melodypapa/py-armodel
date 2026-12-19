@@ -30,7 +30,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, RefType, String
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class _Concrete(EcucCommonAttributes):
@@ -62,7 +62,7 @@ class TestWriteEcucCommonAttributes:
     def test_write_empty(self):
         """Test that an EcucCommonAttributes without own attributes emits only the inherited content."""
         element = ET.Element("ECUC-INTEGER-PARAM-DEF")
-        ARXMLWriter().writeEcucCommonAttributes(element, self._make())
+        ARXMLWriterR4_0_3().writeEcucCommonAttributes(element, self._make())
 
         assert element.find("CONFIGURATION-CLASS-AFFECTION") is None
         assert element.find("IMPLEMENTATION-CONFIG-CLASSES") is None
@@ -103,7 +103,7 @@ class TestWriteEcucCommonAttributes:
         holder.addValueConfigClass(EcucValueConfigurationClass())
 
         element = ET.Element("ECUC-INTEGER-PARAM-DEF")
-        ARXMLWriter().writeEcucCommonAttributes(element, holder)
+        ARXMLWriterR4_0_3().writeEcucCommonAttributes(element, holder)
 
         tags = [c.tag for c in element]
         assert tags == [
@@ -148,7 +148,7 @@ class TestWriteEcucCommonAttributes:
         holder.addImplementationConfigClass(impl_cfg_class)
 
         element = ET.Element("ECUC-INTEGER-PARAM-DEF")
-        ARXMLWriter().writeEcucCommonAttributes(element, holder)
+        ARXMLWriterR4_0_3().writeEcucCommonAttributes(element, holder)
         tags = [c.tag for c in element]
 
         reloaded = _Concrete(AUTOSAR.getInstance(), "Holder")
@@ -164,5 +164,5 @@ class TestWriteEcucCommonAttributes:
         assert reloaded.getImplementationConfigClasses()[0].getConfigVariant().getValue() == "VARIANT-LINK-TIME"
 
         rewritten = ET.Element("ECUC-INTEGER-PARAM-DEF")
-        ARXMLWriter().writeEcucCommonAttributes(rewritten, reloaded)
+        ARXMLWriterR4_0_3().writeEcucCommonAttributes(rewritten, reloaded)
         assert [c.tag for c in rewritten] == tags

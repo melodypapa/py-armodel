@@ -14,7 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, String, TRefType
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.Datatypes import ApplicationArrayDataType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_array_data_type() -> ApplicationArrayDataType:
@@ -44,7 +44,7 @@ class TestWriteApplicationArrayDataType:
         data_type.createApplicationArrayElement("Elem")
 
         parent_element = ET.Element("ELEMENTS")
-        ARXMLWriter().writeApplicationArrayDataType(parent_element, data_type)
+        ARXMLWriterR4_0_3().writeApplicationArrayDataType(parent_element, data_type)
 
         child_element = parent_element.find("APPLICATION-ARRAY-DATA-TYPE")
         assert child_element is not None
@@ -61,7 +61,7 @@ class TestWriteApplicationArrayDataType:
         data_type = ApplicationArrayDataType(document, "ArrayType")
 
         parent_element = ET.Element("ELEMENTS")
-        ARXMLWriter().writeApplicationArrayDataType(parent_element, data_type)
+        ARXMLWriterR4_0_3().writeApplicationArrayDataType(parent_element, data_type)
 
         child_element = parent_element.find("APPLICATION-ARRAY-DATA-TYPE")
         assert child_element is not None
@@ -76,7 +76,7 @@ class TestApplicationArrayDataTypeRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             xml = open(file_path, encoding="utf-8").read()
             assert "APPLICATION-ARRAY-DATA-TYPE" in xml
@@ -111,7 +111,7 @@ class TestApplicationArrayDataTypeRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             xml = open(file_path, encoding="utf-8").read()
             assert "APPLICATION-ARRAY-DATA-TYPE" in xml

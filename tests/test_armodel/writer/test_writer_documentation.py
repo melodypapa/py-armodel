@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.MSR.Documentation.Chapters import ChapterModel, PredefinedChapter
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -29,7 +29,7 @@ def reset_autosar():
 @pytest.fixture
 def writer():
     AUTOSAR.getInstance().new()
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 def _parent():
@@ -122,7 +122,7 @@ class TestDocumentationRoundTrip:
         documentation.setDocumentationContent(predefined)
 
         out_file = tmp_path / "documentation_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
         assert "BASE-REF" not in out_file.read_text()
 
         reloaded = AUTOSAR.getInstance()
@@ -149,7 +149,7 @@ class TestDocumentationRoundTrip:
         pkg.createDocumentation("Doc1")
 
         out_file = tmp_path / "documentation_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()

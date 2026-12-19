@@ -6,7 +6,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import FMFeatureDecomposition
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import CategoryString, PositiveInteger, RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriteFMFeatureDecomposition:
@@ -35,7 +35,7 @@ class TestWriteFMFeatureDecomposition:
         decomposition = self._build_full()
 
         container = ET.Element("DECOMPOSITIONS")
-        ARXMLWriter().writeFMFeatureDecomposition(container, decomposition)
+        ARXMLWriterR4_0_3().writeFMFeatureDecomposition(container, decomposition)
         element = container.find("FM-FEATURE-DECOMPOSITION")
 
         assert element.find("CATEGORY").text == "MULTIPLEFEATURE"
@@ -51,7 +51,7 @@ class TestWriteFMFeatureDecomposition:
         decomposition = FMFeatureDecomposition()
 
         container = ET.Element("DECOMPOSITIONS")
-        ARXMLWriter().writeFMFeatureDecomposition(container, decomposition)
+        ARXMLWriterR4_0_3().writeFMFeatureDecomposition(container, decomposition)
         element = container.find("FM-FEATURE-DECOMPOSITION")
 
         assert element.find("CATEGORY") is None
@@ -64,7 +64,7 @@ class TestWriteFMFeatureDecomposition:
         decomposition = self._build_full()
 
         container = ET.Element("DECOMPOSITIONS")
-        ARXMLWriter().writeFMFeatureDecomposition(container, decomposition)
+        ARXMLWriterR4_0_3().writeFMFeatureDecomposition(container, decomposition)
         element = container.find("FM-FEATURE-DECOMPOSITION")
 
         xml_str = ET.tostring(element).decode()

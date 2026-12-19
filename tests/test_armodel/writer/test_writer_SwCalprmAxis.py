@@ -18,7 +18,7 @@ from armodel.models.M2.MSR.DataDictionary.CalibrationParameter import CalprmAxis
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwCalibrationAccessEnum, SwDataDefProps
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import AxisIndexType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_shared_axis_type_ref() -> RefType:
@@ -47,7 +47,7 @@ def _build_axis() -> SwCalprmAxis:
 class TestWriteSwCalprmAxis:
     def test_write_element_order_matches_xsd_group(self):
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().setSwCalprmAxis(parent_element, _build_axis())
+        ARXMLWriterR4_0_3().setSwCalprmAxis(parent_element, _build_axis())
 
         axis_element = parent_element.find("SW-CALPRM-AXIS")
         assert axis_element is not None
@@ -65,7 +65,7 @@ class TestWriteSwCalprmAxis:
         axis = SwCalprmAxis()
         axis.setCategory(CalprmAxisCategoryEnum().setValue(CalprmAxisCategoryEnum.FIX_AXIS))
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().setSwCalprmAxis(parent_element, axis)
+        ARXMLWriterR4_0_3().setSwCalprmAxis(parent_element, axis)
 
         axis_element = parent_element.find("SW-CALPRM-AXIS")
         assert axis_element is not None
@@ -74,11 +74,11 @@ class TestWriteSwCalprmAxis:
 
     def test_write_empty_set_omits_wrapper(self):
         parent_element = ET.Element("SW-DATA-DEF-PROPS-CONDITIONAL")
-        ARXMLWriter().setSwCalprmAxisSet(parent_element, "SW-CALPRM-AXIS-SET", SwCalprmAxisSet())
+        ARXMLWriterR4_0_3().setSwCalprmAxisSet(parent_element, "SW-CALPRM-AXIS-SET", SwCalprmAxisSet())
         assert parent_element.find("SW-CALPRM-AXIS-SET") is None
 
         parent_element = ET.Element("SW-DATA-DEF-PROPS-CONDITIONAL")
-        ARXMLWriter().setSwCalprmAxisSet(parent_element, "SW-CALPRM-AXIS-SET", None)
+        ARXMLWriterR4_0_3().setSwCalprmAxisSet(parent_element, "SW-CALPRM-AXIS-SET", None)
         assert parent_element.find("SW-CALPRM-AXIS-SET") is None
 
 
@@ -97,7 +97,7 @@ class TestSwCalprmAxisRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             xml = open(file_path, encoding="utf-8").read()
             assert "SW-CALPRM-AXIS-SET" in xml
@@ -136,7 +136,7 @@ class TestSwCalprmAxisRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             xml = open(file_path, encoding="utf-8").read()
             assert "SW-CALPRM-AXIS-SET" not in xml
@@ -171,7 +171,7 @@ class TestWriteSwCalprmAxisTypeProps:
         props.setMaxGradient(gradient)
         props.setMonotony(MonotonyEnum().setValue(MonotonyEnum.STRICTLY_INCREASING))
         parent = ET.Element("SW-AXIS-GROUPED")
-        ARXMLWriter().writeSwCalprmAxisTypeProps(parent, props)
+        ARXMLWriterR4_0_3().writeSwCalprmAxisTypeProps(parent, props)
 
         assert [child.tag for child in parent] == ["MAX-GRADIENT", "MONOTONY"]
         assert parent.find("MAX-GRADIENT").text == "2.5"
@@ -180,7 +180,7 @@ class TestWriteSwCalprmAxisTypeProps:
     def test_write_helper_omits_unset_attrs(self):
         props = SwAxisGrouped()
         parent = ET.Element("SW-AXIS-GROUPED")
-        ARXMLWriter().writeSwCalprmAxisTypeProps(parent, props)
+        ARXMLWriterR4_0_3().writeSwCalprmAxisTypeProps(parent, props)
         assert len(list(parent)) == 0
 
     def test_write_base_attrs_lead_grouped_choice_branch(self):
@@ -196,7 +196,7 @@ class TestWriteSwCalprmAxisTypeProps:
         axis.setSwCalprmAxisTypeProps(props)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().setSwCalprmAxis(parent, axis)
+        ARXMLWriterR4_0_3().setSwCalprmAxis(parent, axis)
 
         grouped = parent.find("SW-CALPRM-AXIS/SW-AXIS-GROUPED")
         assert grouped is not None
@@ -234,7 +234,7 @@ class TestWriteSwAxisGeneric:
         generic = self._build_generic_axis()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().setSwAxisGeneric(parent, generic)
+        ARXMLWriterR4_0_3().setSwAxisGeneric(parent, generic)
 
         generic_el = parent.find("SW-AXIS-GENERIC")
         assert generic_el is not None
@@ -265,7 +265,7 @@ class TestWriteSwAxisGeneric:
         generic.setSwAxisTypeRef(axis_type_ref)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().setSwAxisGeneric(parent, generic)
+        ARXMLWriterR4_0_3().setSwAxisGeneric(parent, generic)
 
         generic_el = parent.find("SW-AXIS-GENERIC")
         assert generic_el is not None

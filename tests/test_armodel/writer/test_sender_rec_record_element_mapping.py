@@ -19,7 +19,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     SenderRecRecordTypeMapping,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -68,14 +68,14 @@ def _new_record_element_mapping():
 def _write(holder, mapping):
     holder.addRecordElementMapping(mapping)
     parent = ET.Element("PARENT")
-    ARXMLWriter().writeSenderRecRecordTypeMapping(parent, holder)
+    ARXMLWriterR4_0_3().writeSenderRecRecordTypeMapping(parent, holder)
     return parent.find("SENDER-REC-RECORD-TYPE-MAPPING/RECORD-ELEMENT-MAPPINGS/SENDER-REC-RECORD-ELEMENT-MAPPING")
 
 
 def _write_parent(holder, mapping):
     holder.addRecordElementMapping(mapping)
     parent = ET.Element("PARENT")
-    ARXMLWriter().writeSenderRecRecordTypeMapping(parent, holder)
+    ARXMLWriterR4_0_3().writeSenderRecRecordTypeMapping(parent, holder)
     return parent
 
 

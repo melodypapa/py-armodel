@@ -11,7 +11,7 @@ from armodel.models.M2.MSR.Documentation.BlockElements import Row, Table, Tbody,
 from armodel.models.M2.MSR.Documentation.BlockElements.PaginationAndView import ChapterEnumBreak, KeepWithPreviousEnum
 from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import TraceableTable
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestTraceableTable:
@@ -33,7 +33,7 @@ class TestTraceableTable:
         traceable_table.setTable(table)
         root = ET.Element("ROOT")
 
-        ARXMLWriter().setTraceableTable(root, "TRACEABLE-TABLE", traceable_table)
+        ARXMLWriterR4_0_3().setTraceableTable(root, "TRACEABLE-TABLE", traceable_table)
         element = root.find("TRACEABLE-TABLE")
 
         assert element is not None
@@ -53,7 +53,7 @@ class TestTraceableTable:
     def test_write_traceable_table_without_optional_content(self):
         root = ET.Element("ROOT")
 
-        ARXMLWriter().setTraceableTable(root, "TRACEABLE-TABLE", TraceableTable(None, "tt"))
+        ARXMLWriterR4_0_3().setTraceableTable(root, "TRACEABLE-TABLE", TraceableTable(None, "tt"))
         element = root.find("TRACEABLE-TABLE")
 
         assert element.find("SHORT-NAME").text == "tt"
@@ -78,7 +78,7 @@ class TestTraceableTable:
         table.addTgroup(Tgroup().setCols(Integer().setValue(2)).setTbody(Tbody().addRow(Row())))
         traceable_table.setTable(table)
         root = ET.Element("ROOT")
-        ARXMLWriter().setTraceableTable(root, "TRACEABLE-TABLE", traceable_table)
+        ARXMLWriterR4_0_3().setTraceableTable(root, "TRACEABLE-TABLE", traceable_table)
 
         wrapped = '<ROOT xmlns="http://autosar.org/schema/r4.0">' + ET.tostring(root.find("TRACEABLE-TABLE"), encoding="unicode") + "</ROOT>"
         reparsed_element = ET.fromstring(wrapped).find("{http://autosar.org/schema/r4.0}TRACEABLE-TABLE")

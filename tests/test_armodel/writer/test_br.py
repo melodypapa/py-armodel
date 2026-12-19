@@ -4,7 +4,7 @@ import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, String
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Br
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestBrWriter:
@@ -14,7 +14,7 @@ class TestBrWriter:
         br.setTimestamp(DateTime().setValue("2024-01-01"))
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setBr(element, "BR", br)
+        ARXMLWriterR4_0_3().setBr(element, "BR", br)
 
         written = element.find("BR")
         assert written is not None
@@ -23,6 +23,6 @@ class TestBrWriter:
     def test_write_br_omits_none(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setBr(element, "BR", None)
+        ARXMLWriterR4_0_3().setBr(element, "BR", None)
 
         assert element.find("BR") is None

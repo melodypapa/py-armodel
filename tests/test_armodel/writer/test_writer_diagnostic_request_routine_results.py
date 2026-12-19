@@ -27,7 +27,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics impo
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import DiagnosticRequestRoutineResults
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -51,7 +51,7 @@ class TestWriteDiagnosticRequestRoutineResults:
 
     def _write(self, request_results: DiagnosticRequestRoutineResults) -> ET.Element:
         parent = ET.Element("DIAGNOSTIC-REQUEST-ROUTINE-RESULTS", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeDiagnosticRequestRoutineResults(parent, request_results)
+        ARXMLWriterR4_0_3().writeDiagnosticRequestRoutineResults(parent, request_results)
         return parent
 
     def test_write_empty_wrapper(self):
@@ -122,7 +122,7 @@ class TestWriteDiagnosticRequestRoutineResults:
         obj.addResponse(response_parameter)
 
         parent = ET.Element("DIAGNOSTIC-REQUEST-ROUTINE-RESULTS", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeDiagnosticRequestRoutineResults(parent, obj)
+        ARXMLWriterR4_0_3().writeDiagnosticRequestRoutineResults(parent, obj)
         xml_text = ET.tostring(parent, encoding="unicode")
 
         reloaded = DiagnosticRequestRoutineResults(parent=MagicMock(), short_name="RequestResults1")

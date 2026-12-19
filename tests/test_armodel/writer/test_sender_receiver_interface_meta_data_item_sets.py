@@ -22,7 +22,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import
     MetaDataItemSet,
     SenderReceiverInterface,
 )
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -37,7 +37,7 @@ def reset_autosar():
 def writer():
     """Create ARXML writer instance."""
     AUTOSAR.getInstance().new()
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 def _ref(value: str, dest: str = "VARIABLE-DATA-PROTOTYPE") -> RefType:

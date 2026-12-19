@@ -21,7 +21,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.models.M2.MSR.Documentation.Annotation import Annotation
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -63,7 +63,7 @@ def _new_attribute_value():
 
 def test_write_hw_attribute_value_xml():
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeHwAttributeValue(parent, _new_attribute_value())
+    ARXMLWriterR4_0_3().writeHwAttributeValue(parent, _new_attribute_value())
 
     node = parent.find("HW-ATTRIBUTE-VALUE")
     assert node is not None
@@ -77,7 +77,7 @@ def test_write_hw_attribute_value_xml():
 
 def test_write_empty_hw_attribute_value_omits_optional_tags():
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeHwAttributeValue(parent, HwAttributeValue())
+    ARXMLWriterR4_0_3().writeHwAttributeValue(parent, HwAttributeValue())
 
     node = parent.find("HW-ATTRIBUTE-VALUE")
     assert node is not None
@@ -91,7 +91,7 @@ def test_round_trip_preserves_all_values():
     attribute_value.setVariationPoint(variation_point)
 
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeHwAttributeValue(parent, attribute_value)
+    ARXMLWriterR4_0_3().writeHwAttributeValue(parent, attribute_value)
     inner = ET.tostring(parent).decode("utf-8")
     root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
 

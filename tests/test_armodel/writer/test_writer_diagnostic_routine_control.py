@@ -22,7 +22,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticRoutineControl
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -46,7 +46,7 @@ class TestWriteDiagnosticRoutineControl:
 
     def _write(self, routine_control: DiagnosticRoutineControl) -> ET.Element:
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticRoutineControl(parent, routine_control)
+        ARXMLWriterR4_0_3().writeDiagnosticRoutineControl(parent, routine_control)
         return parent.find("DIAGNOSTIC-ROUTINE-CONTROL")
 
     def test_write_empty_wrapper(self):
@@ -101,7 +101,7 @@ class TestWriteDiagnosticRoutineControl:
         package.createDiagnosticRoutineControl("RoutineControl1")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, package.getReferrableElement("RoutineControl1", DiagnosticRoutineControl))
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, package.getReferrableElement("RoutineControl1", DiagnosticRoutineControl))
 
         child = parent.find("DIAGNOSTIC-ROUTINE-CONTROL")
         assert child is not None
@@ -117,7 +117,7 @@ class TestWriteDiagnosticRoutineControl:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

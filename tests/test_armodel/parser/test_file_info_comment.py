@@ -14,7 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import FileInfo
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import NameToken
 from armodel.models.M2.MSR.AsamHdo.SpecialData import Sdg
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -50,7 +50,7 @@ def test_file_info_comment_round_trips_multiple_sdgs(parser, tmp_path):
     document.setFileInfoComment(_build_comment_with_sdgs())
 
     out = tmp_path / "out.arxml"
-    ARXMLWriter().save(str(out), document)
+    ARXMLWriterR4_0_3().save(str(out), document)
 
     document2 = AUTOSAR.getInstance()
     document2.new()
@@ -76,7 +76,7 @@ def test_file_info_comment_round_trips_empty_sdgs(parser, tmp_path):
     document.setFileInfoComment(comment)
 
     out = tmp_path / "out.arxml"
-    ARXMLWriter().save(str(out), document)
+    ARXMLWriterR4_0_3().save(str(out), document)
 
     raw = out.read_text(encoding="utf-8")
     assert "<SDGS" not in raw

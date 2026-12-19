@@ -14,7 +14,7 @@ from armodel.models.M2.MSR.Documentation.Chapters import ChapterContent, Chapter
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _parent():
@@ -45,7 +45,7 @@ class TestChapterModelWriter:
     def test_write_inlines_into_owning_element(self):
         """There is no CHAPTER-MODEL wrapper; members go directly under the owning CHAPTER element."""
         element = ET.Element("CHAPTER")
-        ARXMLWriter().writeChapterModel(element, _full_model())
+        ARXMLWriterR4_0_3().writeChapterModel(element, _full_model())
 
         assert element.find("CHAPTER-MODEL") is None
         assert element.find("CHAPTER-CONTENT") is None
@@ -54,21 +54,21 @@ class TestChapterModelWriter:
     def test_write_empty_chapter_model(self):
         """An empty ChapterModel writes no children."""
         element = ET.Element("CHAPTER")
-        ARXMLWriter().writeChapterModel(element, ChapterModel())
+        ARXMLWriterR4_0_3().writeChapterModel(element, ChapterModel())
 
         assert list(element) == []
 
     def test_arobject_is_not_written(self):
         """ChapterModel has no element of its own, so its S/T must not leak onto the owning element."""
         element = ET.Element("CHAPTER")
-        ARXMLWriter().writeChapterModel(element, _full_model())
+        ARXMLWriterR4_0_3().writeChapterModel(element, _full_model())
 
         assert element.get("T") is None
 
     def test_incoming_arobject_is_not_claimed(self):
         """The owning element's T belongs to CHAPTER, not to the inlined ChapterModel."""
         element = ET.Element("CHAPTER")
-        ARXMLWriter().writeChapterModel(element, ChapterModel())
+        ARXMLWriterR4_0_3().writeChapterModel(element, ChapterModel())
         element.set("T", "2024-05-05T00:00:00+00:00")
 
         result = _reparse(element)
@@ -81,11 +81,11 @@ class TestChapterModelWriter:
         for name in ("readChapterModelChapterContent", "readChapterModelTopic1", "readChapterModelChapter"):
             assert callable(getattr(ARXMLParser, name)), name
         for name in ("writeChapterModelChapterContent", "writeChapterModelTopic1", "writeChapterModelChapter"):
-            assert callable(getattr(ARXMLWriter, name)), name
+            assert callable(getattr(ARXMLWriterR4_0_3, name)), name
 
     def test_chapter_model_write_read_roundtrip(self):
         element = ET.Element("CHAPTER")
-        ARXMLWriter().writeChapterModel(element, _full_model())
+        ARXMLWriterR4_0_3().writeChapterModel(element, _full_model())
 
         result = _reparse(element)
 

@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RefType,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _round_trip(element: ET.Element) -> ET.Element:
@@ -49,7 +49,7 @@ class TestWriteTimingCondition:
         condition.setTimingConditionFormula(formula)
 
         element = ET.Element("TIMING-CONDITION")
-        ARXMLWriter().writeTimingCondition(element, condition)
+        ARXMLWriterR4_0_3().writeTimingCondition(element, condition)
         assert element.find("SHORT-NAME").text == "Cond1"
         assert element.find("TIMING-CONDITION-FORMULA") is not None
 
@@ -67,7 +67,7 @@ class TestWriteTimingCondition:
         condition = TimingCondition(parent, "Cond1")
 
         element = ET.Element("TIMING-CONDITION")
-        ARXMLWriter().writeTimingCondition(element, condition)
+        ARXMLWriterR4_0_3().writeTimingCondition(element, condition)
         assert element.find("SHORT-NAME").text == "Cond1"
         assert element.find("TIMING-CONDITION-FORMULA") is None
 
@@ -91,7 +91,7 @@ class TestWriteConfidenceInterval:
         interval.setUpperBound(self._mdt("0", "100"))
 
         element = ET.Element("CONFIDENCE-INTERVAL")
-        ARXMLWriter().writeConfidenceInterval(element, interval)
+        ARXMLWriterR4_0_3().writeConfidenceInterval(element, interval)
         assert element.find("LOWER-BOUND") is not None
         assert element.find("PROPABILITY") is not None
         assert element.find("UPPER-BOUND") is not None
@@ -111,7 +111,7 @@ class TestWriteConfidenceInterval:
         interval = ConfidenceInterval()
 
         element = ET.Element("CONFIDENCE-INTERVAL")
-        ARXMLWriter().writeConfidenceInterval(element, interval)
+        ARXMLWriterR4_0_3().writeConfidenceInterval(element, interval)
         assert len(element.findall("*")) == 0
 
         reloaded = ConfidenceInterval()

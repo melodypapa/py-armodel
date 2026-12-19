@@ -1,4 +1,4 @@
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestArxmlFormatCli:
@@ -8,7 +8,7 @@ class TestArxmlFormatCli:
         """Test that without --unescape-entities option, entities in attributes remain escaped"""
         # The XML parser unescapes during parsing, but minidom re-escapes quotes in attributes
         # Test verifies that the patch_xml doesn't unescape them when flag is False
-        writer = ARXMLWriter(options={"unescape_entities": False})
+        writer = ARXMLWriterR4_0_3(options={"unescape_entities": False})
         xml_input = '<ELEMENT ATTR="test&quot;value"/>'
         result = writer.patch_xml(xml_input)
         # Without flag, quote entities in attributes should remain escaped
@@ -17,7 +17,7 @@ class TestArxmlFormatCli:
     def test_unescape_entities_in_attributes(self):
         """Test that unescape_entities unescapes quotes in attribute values"""
         # Minodm keeps quotes escaped in attributes, patch_xml should unescape them when flag is True
-        writer = ARXMLWriter(options={"unescape_entities": True})
+        writer = ARXMLWriterR4_0_3(options={"unescape_entities": True})
         xml_input = '<ELEMENT ATTR="test&quot;value&quot;"/>'
         result = writer.patch_xml(xml_input)
         # With flag, quote entities in attributes should be unescaped
@@ -26,7 +26,7 @@ class TestArxmlFormatCli:
 
     def test_unescape_entities_flag_enabled(self):
         """Test that with unescape_entities option, entities are unescaped"""
-        writer = ARXMLWriter(options={"unescape_entities": True})
+        writer = ARXMLWriterR4_0_3(options={"unescape_entities": True})
         xml_input = '<ELEMENT ATTR="test&quot;value&apos;123&apos;end"/>'
         result = writer.patch_xml(xml_input)
         # With flag, both quote types should be unescaped
@@ -36,7 +36,7 @@ class TestArxmlFormatCli:
 
     def test_unescape_entities_both_types(self):
         """Test that both quote entity types are unescaped correctly"""
-        writer = ARXMLWriter(options={"unescape_entities": True})
+        writer = ARXMLWriterR4_0_3(options={"unescape_entities": True})
         xml_input = '<ELEMENT NAME="Test&quot;Both&apos;Quotes&quot;"/>'
         result = writer.patch_xml(xml_input)
         # Both quote types should be unescaped
@@ -46,7 +46,7 @@ class TestArxmlFormatCli:
 
     def test_unescape_entities_with_warning_mode(self):
         """Test that unescape_entities works with warning mode"""
-        writer = ARXMLWriter(options={"unescape_entities": True, "warning": True})
+        writer = ARXMLWriterR4_0_3(options={"unescape_entities": True, "warning": True})
         xml_input = '<ELEMENT ATTR="test&quot;value"/>'
         result = writer.patch_xml(xml_input)
         # Should unescape even with warning mode enabled

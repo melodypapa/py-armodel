@@ -29,7 +29,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import DiagnosticDebounceAlgorithmProps
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, DiagnosticDebounceBehaviorEnum, Integer, TimeValue
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -62,7 +62,7 @@ class TestWriteDiagnosticDebounceAlgorithmProps:
         debounce_props.setDebounceCounterStorage(storage)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticDebounceAlgorithmProps(parent, debounce_props)
+        ARXMLWriterR4_0_3().writeDiagnosticDebounceAlgorithmProps(parent, debounce_props)
 
         child = parent.find("DIAGNOSTIC-DEBOUNCE-ALGORITHM-PROPS")
         assert child is not None
@@ -80,7 +80,7 @@ class TestWriteDiagnosticDebounceAlgorithmProps:
         debounce_props.createDiagEventDebounceMonitorInternal("MonitorInternal")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticDebounceAlgorithmProps(parent, debounce_props)
+        ARXMLWriterR4_0_3().writeDiagnosticDebounceAlgorithmProps(parent, debounce_props)
 
         child = parent.find("DIAGNOSTIC-DEBOUNCE-ALGORITHM-PROPS")
         algorithm_element = child.find("DEBOUNCE-ALGORITHM/DIAG-EVENT-DEBOUNCE-MONITOR-INTERNAL")
@@ -96,7 +96,7 @@ class TestWriteDiagnosticDebounceAlgorithmProps:
         algorithm.setTimeFailedThreshold(failed_threshold)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticDebounceAlgorithmProps(parent, debounce_props)
+        ARXMLWriterR4_0_3().writeDiagnosticDebounceAlgorithmProps(parent, debounce_props)
 
         child = parent.find("DIAGNOSTIC-DEBOUNCE-ALGORITHM-PROPS")
         algorithm_element = child.find("DEBOUNCE-ALGORITHM/DIAG-EVENT-DEBOUNCE-TIME-BASED")
@@ -110,7 +110,7 @@ class TestWriteDiagnosticDebounceAlgorithmProps:
         debounce_props.setDebounceBehavior(_behavior())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticDebounceAlgorithmProps(parent, debounce_props)
+        ARXMLWriterR4_0_3().writeDiagnosticDebounceAlgorithmProps(parent, debounce_props)
 
         child = parent.find("DIAGNOSTIC-DEBOUNCE-ALGORITHM-PROPS")
         assert child.find("DEBOUNCE-BEHAVIOR").text == "FREEZE"
@@ -120,7 +120,7 @@ class TestWriteDiagnosticDebounceAlgorithmProps:
         debounce_props = DiagnosticDebounceAlgorithmProps(AUTOSAR.getInstance(), "DebounceProps1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticDebounceAlgorithmProps(parent, debounce_props)
+        ARXMLWriterR4_0_3().writeDiagnosticDebounceAlgorithmProps(parent, debounce_props)
 
         child = parent.find("DIAGNOSTIC-DEBOUNCE-ALGORITHM-PROPS")
         assert child is not None
@@ -138,7 +138,7 @@ class TestWriteDiagnosticDebounceAlgorithmProps:
         debounce_props.setDebounceCounterStorage(storage)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticCommonProps(parent, common_props)
+        ARXMLWriterR4_0_3().writeDiagnosticCommonProps(parent, common_props)
 
         conditional = parent.find("COMMON-PROPERTIES/DIAGNOSTIC-COMMON-PROPS-VARIANTS/DIAGNOSTIC-COMMON-PROPS-CONDITIONAL")
         assert conditional is not None
@@ -167,7 +167,7 @@ class TestWriteDiagnosticDebounceAlgorithmProps:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)
@@ -200,7 +200,7 @@ class TestWriteDiagnosticDebounceAlgorithmProps:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

@@ -6,7 +6,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, Integer, RefType, TimeValue
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import NmCoordinator
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -55,7 +55,7 @@ def _new_coordinator():
 class TestWriteNmCoordinator:
     def test_write_nm_coordinator_element_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmCoordinator(parent, _new_coordinator())
+        ARXMLWriterR4_0_3().writeNmCoordinator(parent, _new_coordinator())
         coordinator_element = parent.find("NM-COORDINATOR")
         tags = [child.tag for child in coordinator_element]
         assert tags == ["INDEX", "NM-COORD-SYNC-SUPPORT", "NM-GLOBAL-COORDINATOR-TIME", "NM-NODE-REFS"]
@@ -64,13 +64,13 @@ class TestWriteNmCoordinator:
 
     def test_write_nm_coordinator_empty(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmCoordinator(parent, NmCoordinator())
+        ARXMLWriterR4_0_3().writeNmCoordinator(parent, NmCoordinator())
         coordinator_element = parent.find("NM-COORDINATOR")
         assert list(coordinator_element) == []
 
     def test_write_nm_coordinator_round_trip_field_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmCoordinator(parent, _new_coordinator())
+        ARXMLWriterR4_0_3().writeNmCoordinator(parent, _new_coordinator())
         wrapper = ET.Element("WRAPPER")
         wrapper.append(parent.find("NM-COORDINATOR"))
         wrapper.set("xmlns", NS)

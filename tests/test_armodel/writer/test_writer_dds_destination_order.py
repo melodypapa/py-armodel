@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import DdsDestinationOrder
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, DdsDestinationOrderKindEnum, String
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -42,7 +42,7 @@ class TestWriteDdsDestinationOrder:
     def test_write_emits_element_and_member(self):
         """Test that the writer emits the object element with the group member."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsDestinationOrder(parent, _new_destination_order())
+        ARXMLWriterR4_0_3().writeDdsDestinationOrder(parent, _new_destination_order())
         node = parent.find("DESTINATION-ORDER")
         assert node is not None
         assert node.find("DESTINATION-ORDER-KIND").text == "BY-SOURCE-TIMESTAMP"
@@ -50,7 +50,7 @@ class TestWriteDdsDestinationOrder:
     def test_write_emits_ar_object_attributes(self):
         """Test that the S/T attributeGroup is emitted via the base helper."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsDestinationOrder(parent, _new_destination_order())
+        ARXMLWriterR4_0_3().writeDdsDestinationOrder(parent, _new_destination_order())
         node = parent.find("DESTINATION-ORDER")
         assert node.attrib["S"] == "5"
         assert node.attrib["T"] == "2025-04-04T00:00:00Z"
@@ -58,7 +58,7 @@ class TestWriteDdsDestinationOrder:
     def test_write_empty_omits_members(self):
         """Test that an empty object emits no member elements."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsDestinationOrder(parent, DdsDestinationOrder())
+        ARXMLWriterR4_0_3().writeDdsDestinationOrder(parent, DdsDestinationOrder())
         node = parent.find("DESTINATION-ORDER")
         assert node is not None
         assert len(list(node)) == 0
@@ -66,7 +66,7 @@ class TestWriteDdsDestinationOrder:
     def test_round_trip_preserves_values(self):
         """Test the full write → parse round-trip preserves field values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsDestinationOrder(parent, _new_destination_order())
+        ARXMLWriterR4_0_3().writeDdsDestinationOrder(parent, _new_destination_order())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 

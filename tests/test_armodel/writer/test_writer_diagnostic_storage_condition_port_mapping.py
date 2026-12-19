@@ -16,7 +16,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticStorageConditionPortMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -37,7 +37,7 @@ class TestWriteDiagnosticStorageConditionPortMapping:
         package.createDiagnosticStorageConditionPortMapping("M1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticStorageConditionPortMapping(parent, package.getReferrableElement("M1", DiagnosticStorageConditionPortMapping))
+        ARXMLWriterR4_0_3().writeDiagnosticStorageConditionPortMapping(parent, package.getReferrableElement("M1", DiagnosticStorageConditionPortMapping))
 
         child = parent.find("DIAGNOSTIC-STORAGE-CONDITION-PORT-MAPPING")
         assert child is not None
@@ -53,7 +53,7 @@ class TestWriteDiagnosticStorageConditionPortMapping:
         mapping.setSwcServiceDependencyInSystemIRef(RefType().setValue("/AUTOSAR/SwcServiceDependencyInSystem1"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticStorageConditionPortMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeDiagnosticStorageConditionPortMapping(parent, mapping)
 
         child = parent.find("DIAGNOSTIC-STORAGE-CONDITION-PORT-MAPPING")
         assert [c.tag for c in child] == ["SHORT-NAME", "DIAGNOSTIC-STORAGE-CONDITION-REF", "SWC-FLAT-SERVICE-DEPENDENCY-REF", "SWC-SERVICE-DEPENDENCY-IN-SYSTEM-IREF"]

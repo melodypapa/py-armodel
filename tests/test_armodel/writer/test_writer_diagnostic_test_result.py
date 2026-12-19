@@ -31,7 +31,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RefType,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -73,7 +73,7 @@ class TestWriteDiagnosticTestResult:
         package.createDiagnosticTestResult("TestResult1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticTestResult(parent, package.getReferrableElement("TestResult1", DiagnosticTestResult))
+        ARXMLWriterR4_0_3().writeDiagnosticTestResult(parent, package.getReferrableElement("TestResult1", DiagnosticTestResult))
 
         child = parent.find("DIAGNOSTIC-TEST-RESULT")
         assert child is not None
@@ -86,7 +86,7 @@ class TestWriteDiagnosticTestResult:
         test_result = _populate(package.createDiagnosticTestResult("TestResult1"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticTestResult(parent, test_result)
+        ARXMLWriterR4_0_3().writeDiagnosticTestResult(parent, test_result)
 
         child = parent.find("DIAGNOSTIC-TEST-RESULT")
         assert [c.tag for c in child] == ["SHORT-NAME", "DIAGNOSTIC-EVENTS", "MONITORED-IDENTIFIER-REF", "TEST-IDENTIFIER", "UPDATE-KIND"]
@@ -111,7 +111,7 @@ class TestWriteDiagnosticTestResult:
         _populate(package.createDiagnosticTestResult("TestResult1"))
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, package.getReferrableElement("TestResult1", DiagnosticTestResult))
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, package.getReferrableElement("TestResult1", DiagnosticTestResult))
 
         child = parent.find("DIAGNOSTIC-TEST-RESULT")
         assert child is not None
@@ -126,7 +126,7 @@ class TestWriteDiagnosticTestResult:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)
@@ -163,7 +163,7 @@ class TestWriteDiagnosticTestResult:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

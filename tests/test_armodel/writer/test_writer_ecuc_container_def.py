@@ -25,7 +25,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, String
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class _Concrete(EcucContainerDef):
@@ -57,7 +57,7 @@ class TestWriteEcucContainerDef:
     def test_write_empty(self):
         """Test that an EcucContainerDef without own attributes emits only the inherited content."""
         element = ET.Element("ECUC-PARAM-CONF-CONTAINER-DEF")
-        ARXMLWriter().writeEcucContainerDef(element, self._make())
+        ARXMLWriterR4_0_3().writeEcucContainerDef(element, self._make())
 
         assert element.find("SHORT-NAME").text == "Holder"
         assert element.find("DESTINATION-URI-REFS") is None
@@ -89,7 +89,7 @@ class TestWriteEcucContainerDef:
         holder.setRequiresIndex(ri)
 
         element = ET.Element("ECUC-PARAM-CONF-CONTAINER-DEF")
-        ARXMLWriter().writeEcucContainerDef(element, holder)
+        ARXMLWriterR4_0_3().writeEcucContainerDef(element, holder)
 
         tags = [c.tag for c in element]
         assert tags[:6] == ["SHORT-NAME", "DESTINATION-URI-REFS", "MULTIPLICITY-CONFIG-CLASSES", "ORIGIN", "POST-BUILD-CHANGEABLE", "POST-BUILD-VARIANT-MULTIPLICITY"]
@@ -111,13 +111,13 @@ class TestWriteEcucContainerDef:
         holder.setPostBuildChangeable(pbc)
 
         element = ET.Element("ECUC-PARAM-CONF-CONTAINER-DEF")
-        ARXMLWriter().writeEcucContainerDef(element, holder)
+        ARXMLWriterR4_0_3().writeEcucContainerDef(element, holder)
 
         reloaded = _Concrete(AUTOSAR.getInstance(), "Holder")
         ARXMLParser().readEcucContainerDef(_ns(element), reloaded)
         assert reloaded.getPostBuildChangeable().getValue() is True
 
         rewritten = ET.Element("ECUC-PARAM-CONF-CONTAINER-DEF")
-        ARXMLWriter().writeEcucContainerDef(rewritten, reloaded)
+        ARXMLWriterR4_0_3().writeEcucContainerDef(rewritten, reloaded)
         assert [c.tag for c in rewritten] == [c.tag for c in element]
         assert rewritten.find("POST-BUILD-CHANGEABLE").text == "true"

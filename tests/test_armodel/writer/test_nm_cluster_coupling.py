@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import 
     NmConfig,
     UdpNmClusterCoupling,
 )
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -66,7 +66,7 @@ def _new_config():
 class TestWriteNmClusterCoupling:
     def test_can_nm_cluster_coupling_element_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmConfigNmClusterCouplings(parent, _new_config())
+        ARXMLWriterR4_0_3().writeNmConfigNmClusterCouplings(parent, _new_config())
         wrapper = parent.find("NM-CLUSTER-COUPLINGS")
         assert wrapper is not None
         can_coupling = wrapper.find("CAN-NM-CLUSTER-COUPLING")
@@ -80,7 +80,7 @@ class TestWriteNmClusterCoupling:
 
     def test_udp_nm_cluster_coupling_element_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeNmConfigNmClusterCouplings(parent, _new_config())
+        ARXMLWriterR4_0_3().writeNmConfigNmClusterCouplings(parent, _new_config())
         wrapper = parent.find("NM-CLUSTER-COUPLINGS")
         udp_coupling = wrapper.find("UDP-NM-CLUSTER-COUPLING")
         assert udp_coupling is not None
@@ -92,5 +92,5 @@ class TestWriteNmClusterCoupling:
     def test_write_empty_couplings_omits_wrapper(self):
         parent = ET.Element("PARENT")
         config = NmConfig(MockParent(), "NmConfig")
-        ARXMLWriter().writeNmConfigNmClusterCouplings(parent, config)
+        ARXMLWriterR4_0_3().writeNmConfigNmClusterCouplings(parent, config)
         assert parent.find("NM-CLUSTER-COUPLINGS") is None

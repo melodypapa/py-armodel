@@ -25,7 +25,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticDeAuthentication
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -46,7 +46,7 @@ class TestWriteDiagnosticDeAuthentication:
         package.createDiagnosticDeAuthentication("DeAuth1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticDeAuthentication(parent, package.getReferrableElement("DeAuth1", DiagnosticDeAuthentication))
+        ARXMLWriterR4_0_3().writeDiagnosticDeAuthentication(parent, package.getReferrableElement("DeAuth1", DiagnosticDeAuthentication))
 
         child = parent.find("DIAGNOSTIC-DE-AUTHENTICATION")
         assert child is not None
@@ -63,7 +63,7 @@ class TestWriteDiagnosticDeAuthentication:
         de_authentication.setAuthenticationClass(ref)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticDeAuthentication(parent, de_authentication)
+        ARXMLWriterR4_0_3().writeDiagnosticDeAuthentication(parent, de_authentication)
 
         child = parent.find("DIAGNOSTIC-DE-AUTHENTICATION")
         assert child is not None
@@ -78,7 +78,7 @@ class TestWriteDiagnosticDeAuthentication:
         package.createDiagnosticDeAuthentication("DeAuth1")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, package.getReferrableElement("DeAuth1", DiagnosticDeAuthentication))
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, package.getReferrableElement("DeAuth1", DiagnosticDeAuthentication))
 
         child = parent.find("DIAGNOSTIC-DE-AUTHENTICATION")
         assert child is not None
@@ -96,7 +96,7 @@ class TestWriteDiagnosticDeAuthentication:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

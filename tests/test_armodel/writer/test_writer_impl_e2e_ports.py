@@ -48,7 +48,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import (  # 
     VariableDataPrototypeInSystemInstanceRef,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -61,7 +61,7 @@ def reset_autosar():
 @pytest.fixture
 def writer():
     AUTOSAR.getInstance().new()
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 def _parent():
@@ -165,7 +165,7 @@ class TestWriteCodeDescriptors:
         assert descs[0].tag == "CODE"
 
     def test_write_code_descriptors_unsupported_warns(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
         impl = MagicMock()
         impl.getCodeDescriptors.return_value = ["not_a_code"]
         parent = _parent()
@@ -280,7 +280,7 @@ class TestWriteStackUsages:
         assert usages_tag[0].tag == "ROUGH-ESTIMATE-STACK-USAGE"
 
     def test_write_stack_usages_unsupported_warns(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
         parent = _parent()
         w.writeStackUsages(parent, ["unsupported"])
         assert len(parent) == 1
@@ -545,7 +545,7 @@ class TestWriteEndToEndProtectionVariablePrototypes:
         assert parent[0].tag == "END-TO-END-PROTECTION-VARIABLE-PROTOTYPES"
 
     def test_write_e2e_prototypes_unsupported_warns(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
         autosar = AUTOSAR.getInstance()
         pkg = autosar.createARPackage("Pkg")
         set_ = pkg.createEndToEndProtectionSet("Set")
@@ -601,7 +601,7 @@ class TestWriteEndToEndProtectionISignalIPdus:
         assert parent[0].tag == "END-TO-END-PROTECTION-I-SIGNAL-I-PDUS"
 
     def test_write_e2e_ipdus_unsupported_warns(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
         autosar = AUTOSAR.getInstance()
         pkg = autosar.createARPackage("Pkg")
         set_ = pkg.createEndToEndProtectionSet("Set")
@@ -764,7 +764,7 @@ class TestWriteSenderReceiverInterfaceDataElements:
         assert elements[0].tag == "VARIABLE-DATA-PROTOTYPE"
 
     def test_write_sr_data_elements_unsupported_warns(self):
-        w = ARXMLWriter(options={"warning": True})
+        w = ARXMLWriterR4_0_3(options={"warning": True})
         sr = MagicMock()
         sr.getDataElements.return_value = ["unsupported"]
         parent = _parent()

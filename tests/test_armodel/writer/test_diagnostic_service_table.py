@@ -13,7 +13,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution import DiagnosticServiceTable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import NameToken, RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -46,7 +46,7 @@ def _new_table():
 class TestWriteDiagnosticServiceTable:
     def test_write_all_fields_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticServiceTable(parent, _new_table())
+        ARXMLWriterR4_0_3().writeDiagnosticServiceTable(parent, _new_table())
         node = parent.find("DIAGNOSTIC-SERVICE-TABLE")
         assert node is not None
         children = [child.tag for child in node]
@@ -69,14 +69,14 @@ class TestWriteDiagnosticServiceTable:
         pkg = AUTOSAR.getInstance().createARPackage("DiagPkg")
         table = pkg.createDiagnosticServiceTable("Dst")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticServiceTable(parent, table)
+        ARXMLWriterR4_0_3().writeDiagnosticServiceTable(parent, table)
         node = parent.find("DIAGNOSTIC-SERVICE-TABLE")
         assert node is not None
         assert [child.tag for child in node] == ["SHORT-NAME"]
 
     def test_round_trip_preserves_all_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticServiceTable(parent, _new_table())
+        ARXMLWriterR4_0_3().writeDiagnosticServiceTable(parent, _new_table())
         root = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
         parsed = DiagnosticServiceTable(AUTOSAR.getInstance(), "Dst2")
         ARXMLParser().readDiagnosticServiceTable(root[0], parsed)

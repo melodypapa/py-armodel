@@ -57,7 +57,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.
 )
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwImplPolicyEnum
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -70,7 +70,7 @@ def reset_autosar():
 @pytest.fixture
 def writer():
     AUTOSAR.getInstance().new()
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 def _writer_ar_root():
@@ -461,7 +461,7 @@ class TestWriterBswModuleCallPointRoundTrip:
         point.setVariationPoint(variation_point)
 
         out_file = tmp_path / "acp_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -499,7 +499,7 @@ class TestWriterBswModuleCallPointRoundTrip:
         entity.createBswAsynchronousServerCallPoint("acp")
 
         out_file = tmp_path / "acp_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -573,7 +573,7 @@ class TestWriterBswDirectCallPointRoundTrip:
         point.setCalledFromWithinExclusiveAreaRef(_ref("/mod/Nesting", "EXCLUSIVE-AREA-NESTING-ORDER"))
 
         out_file = tmp_path / "dcp_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -604,7 +604,7 @@ class TestWriterBswDirectCallPointRoundTrip:
         entity.createBswDirectCallPoint("dcp")
 
         out_file = tmp_path / "dcp_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -739,7 +739,7 @@ class TestWriterBswEntryRelationshipSetRoundTrip:
         entry_set.addBswEntryRelationship(relationship)
 
         out_file = tmp_path / "set_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -769,7 +769,7 @@ class TestWriterBswModuleClientServerEntryRoundTrip:
         entry.setIsSynchronous(_bool(False))
 
         out_file = tmp_path / "cse_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -794,7 +794,7 @@ class TestWriterBswModuleClientServerEntryRoundTrip:
         entry.setVariationPoint(variation_point)
 
         out_file = tmp_path / "cse_vp_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -819,7 +819,7 @@ class TestWriterBswModuleDependencyRoundTrip:
         dependency.setTargetModuleRef(_ref("/mod/target", "BSW-MODULE-DESCRIPTION"))
 
         out_file = tmp_path / "dep_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         raw = out_file.read_text()
         assert "TARGET-MODULE-REFS" in raw
@@ -847,7 +847,7 @@ class TestWriterBswModuleDependencyRoundTrip:
         desc.createBswModuleDependency("dep")
 
         out_file = tmp_path / "dep_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         raw = out_file.read_text()
         assert "TARGET-MODULE-ID" not in raw
@@ -879,7 +879,7 @@ class TestWriterBswSynchronousServerCallPointRoundTrip:
         point.setCalledFromWithinExclusiveAreaRef(_ref("/mod/Nesting", "EXCLUSIVE-AREA-NESTING-ORDER"))
 
         out_file = tmp_path / "scp_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -910,7 +910,7 @@ class TestWriterBswSynchronousServerCallPointRoundTrip:
         entity.createBswSynchronousServerCallPoint("scp")
 
         out_file = tmp_path / "scp_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -1079,7 +1079,7 @@ class TestWriterBswInterruptEntityRoundTrip:
         entity.setInterruptSource(String().setValue("CAN interrupt"))
 
         out_file = tmp_path / "ie_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -1107,7 +1107,7 @@ class TestWriterBswInterruptEntityRoundTrip:
         entity.setImplementedEntryRef(_ref("/mod/Entry", "BSW-MODULE-ENTRY"))
 
         out_file = tmp_path / "ie_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -1133,7 +1133,7 @@ class TestWriterBswAsynchronousServerCallReturnsEventRoundTrip:
         event.setEventSourceRef(_ref("/cp", "BSW-ASYNCHRONOUS-SERVER-CALL-RESULT-POINT"))
 
         out_file = tmp_path / "ascr_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -1158,7 +1158,7 @@ class TestWriterBswAsynchronousServerCallReturnsEventRoundTrip:
         behavior.createBswAsynchronousServerCallReturnsEvent("ascr")
 
         out_file = tmp_path / "ascr_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         raw = out_file.read_text()
         assert "EVENT-SOURCE-REF" not in raw
@@ -1189,7 +1189,7 @@ class TestWriterBswDataReceivedEventRoundTrip:
         event.setDataRef(_ref("/d", "VARIABLE-DATA-PROTOTYPE"))
 
         out_file = tmp_path / "dre_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -1214,7 +1214,7 @@ class TestWriterBswDataReceivedEventRoundTrip:
         behavior.createBswDataReceivedEvent("dre")
 
         out_file = tmp_path / "dre_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         raw = out_file.read_text()
         assert "DATA-REF" not in raw
@@ -1245,7 +1245,7 @@ class TestWriterBswInternalTriggerOccurredEventRoundTrip:
         event.setEventSourceRef(_ref("/s", "BSW-INTERNAL-TRIGGERING-POINT"))
 
         out_file = tmp_path / "ito_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -1270,7 +1270,7 @@ class TestWriterBswInternalTriggerOccurredEventRoundTrip:
         behavior.createBswInternalTriggerOccurredEvent("ito")
 
         out_file = tmp_path / "ito_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         raw = out_file.read_text()
         assert "EVENT-SOURCE-REF" not in raw
@@ -1301,7 +1301,7 @@ class TestWriterBswModeManagerErrorEventRoundTrip:
         event.setModeGroupRef(_ref("/mg", "MODE-DECLARATION-GROUP-PROTOTYPE"))
 
         out_file = tmp_path / "mme_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -1326,7 +1326,7 @@ class TestWriterBswModeManagerErrorEventRoundTrip:
         behavior.createBswModeManagerErrorEvent("mme")
 
         out_file = tmp_path / "mme_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         raw = out_file.read_text()
         assert "MODE-GROUP-REF" not in raw
@@ -1357,7 +1357,7 @@ class TestWriterBswModeSwitchedAckEventRoundTrip:
         event.setModeGroupRef(_ref("/mg", "MODE-DECLARATION-GROUP-PROTOTYPE"))
 
         out_file = tmp_path / "msa_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -1382,7 +1382,7 @@ class TestWriterBswModeSwitchedAckEventRoundTrip:
         behavior.createBswModeSwitchedAckEvent("msa")
 
         out_file = tmp_path / "msa_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         raw = out_file.read_text()
         assert "MODE-GROUP-REF" not in raw
@@ -1411,7 +1411,7 @@ class TestWriterBswTimingEventRoundTrip:
         event.setPeriod(_time(0.5))
 
         out_file = tmp_path / "te_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -1435,7 +1435,7 @@ class TestWriterBswTimingEventRoundTrip:
         behavior.createBswTimingEvent("te")
 
         out_file = tmp_path / "te_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         raw = out_file.read_text()
         assert "<PERIOD>" not in raw
@@ -1671,7 +1671,7 @@ class TestWriterBswModeSwitchAckRequestRoundTrip:
         behavior.addModeSenderPolicy(policy)
 
         out_file = tmp_path / "ack_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -1698,7 +1698,7 @@ class TestWriterBswModeSwitchAckRequestRoundTrip:
         behavior.addModeSenderPolicy(BswModeSenderPolicy())
 
         out_file = tmp_path / "ack_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         raw = out_file.read_text()
         assert "ACK-REQUEST" not in raw
@@ -1833,7 +1833,7 @@ class TestWriterBswQueuedDataReceptionPolicyRoundTrip:
         behavior.addReceptionPolicy(policy)
 
         out_file = tmp_path / "reception_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -1859,7 +1859,7 @@ class TestWriterBswQueuedDataReceptionPolicyRoundTrip:
         behavior.addReceptionPolicy(BswQueuedDataReceptionPolicy())
 
         out_file = tmp_path / "reception_unset_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         raw = out_file.read_text()
         assert "ENABLE-TAKE-ADDRESS" not in raw
@@ -1953,7 +1953,7 @@ class TestWriterBswPerInstanceMemoryPolicyRoundTrip:
         behavior.addBswPerInstanceMemoryPolicy(policy)
 
         out_file = tmp_path / "pimp_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -1980,7 +1980,7 @@ class TestWriterBswPerInstanceMemoryPolicyRoundTrip:
         behavior.addBswPerInstanceMemoryPolicy(BswPerInstanceMemoryPolicy())
 
         out_file = tmp_path / "pimp_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -2059,7 +2059,7 @@ class TestWriterBswClientPolicyRoundTrip:
         behavior.addClientPolicy(policy)
 
         out_file = tmp_path / "cp_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -2086,7 +2086,7 @@ class TestWriterBswClientPolicyRoundTrip:
         behavior.addClientPolicy(BswClientPolicy())
 
         out_file = tmp_path / "cp_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -2165,7 +2165,7 @@ class TestWriterBswInternalTriggeringPointPolicyRoundTrip:
         behavior.addInternalTriggeringPointPolicy(policy)
 
         out_file = tmp_path / "itpp_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -2192,7 +2192,7 @@ class TestWriterBswInternalTriggeringPointPolicyRoundTrip:
         behavior.addInternalTriggeringPointPolicy(BswInternalTriggeringPointPolicy())
 
         out_file = tmp_path / "itpp_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -2222,7 +2222,7 @@ class TestWriterBswInternalTriggeringPointRoundTrip:
         point.setVariationPoint(variation_point)
 
         out_file = tmp_path / "itp_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -2250,7 +2250,7 @@ class TestWriterBswInternalTriggeringPointRoundTrip:
         behavior.createBswInternalTriggeringPoint("tp")
 
         out_file = tmp_path / "itp_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -2330,7 +2330,7 @@ class TestWriterBswParameterPolicyRoundTrip:
         behavior.addParameterPolicy(policy)
 
         out_file = tmp_path / "pp_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -2357,7 +2357,7 @@ class TestWriterBswParameterPolicyRoundTrip:
         behavior.addParameterPolicy(BswParameterPolicy())
 
         out_file = tmp_path / "pp_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -2436,7 +2436,7 @@ class TestWriterBswReleasedTriggerPolicyRoundTrip:
         behavior.addReleasedTriggerPolicy(policy)
 
         out_file = tmp_path / "rtp_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -2463,7 +2463,7 @@ class TestWriterBswReleasedTriggerPolicyRoundTrip:
         behavior.addReleasedTriggerPolicy(BswReleasedTriggerPolicy())
 
         out_file = tmp_path / "rtp_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -2546,7 +2546,7 @@ class TestWriterBswDataSendPolicyRoundTrip:
         behavior.addSendPolicy(policy)
 
         out_file = tmp_path / "dsp_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -2573,7 +2573,7 @@ class TestWriterBswDataSendPolicyRoundTrip:
         behavior.addSendPolicy(BswDataSendPolicy())
 
         out_file = tmp_path / "dsp_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -2642,7 +2642,7 @@ class TestWriterBswInternalBehaviorVariationPoint:
         partition.setVariationPoint(vp2)
 
         out_file = tmp_path / "bsw_vp_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
         document.clear()
         ARXMLParser().load(str(out_file), document)
         behavior_2 = document.getARPackages()[0].getReferrableElements()[0].getInternalBehaviors()[0]
@@ -2765,7 +2765,7 @@ class TestWriterBswInternalBehaviorFullSync:
         behavior.createVariationPointProxy("vpx")
 
         out_file = tmp_path / "bib_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -3546,7 +3546,7 @@ class TestWriterModeInBswModuleDescriptionInstanceRefRoundTrip:
         event.addModeIRef(iref)
 
         out_file = tmp_path / "mode_iref_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -3571,7 +3571,7 @@ class TestWriterModeInBswModuleDescriptionInstanceRefRoundTrip:
         behavior.createBswModeSwitchEvent("Ev")
 
         out_file = tmp_path / "mode_iref_empty_out.arxml"
-        ARXMLWriter().save(str(out_file), document)
+        ARXMLWriterR4_0_3().save(str(out_file), document)
 
         reloaded = AUTOSAR.getInstance()
         reloaded.clear()
@@ -3610,7 +3610,7 @@ class TestSwServiceArgRoundTrip:
 
         from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR as _AUTOSAR
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer import ARXMLWriter
+        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         _AUTOSAR.getInstance().setARRelease("R23-11")
         document = _AUTOSAR.getInstance()
@@ -3619,7 +3619,7 @@ class TestSwServiceArgRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = _AUTOSAR.getInstance()
             document_2.clear()

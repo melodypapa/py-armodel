@@ -19,7 +19,7 @@ from armodel.models.M2.MSR.Documentation.BlockElements.PaginationAndView import 
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _parent():
@@ -56,7 +56,7 @@ class TestDefListWriter:
     def test_write_emits_children_in_xsd_order(self):
         """DEF-ITEM children emit in XSD order (sequenceOffset 20) and the inherited attributes land on DEF-LIST."""
         parent = _parent()
-        ARXMLWriter().writeDefList(parent, _build_def_list())
+        ARXMLWriterR4_0_3().writeDefList(parent, _build_def_list())
 
         element = parent[0]
         assert element.tag == "DEF-LIST"
@@ -76,7 +76,7 @@ class TestDefListWriter:
         def_list.setVariationPoint(variation_point)
 
         parent = _parent()
-        ARXMLWriter().writeDefList(parent, def_list)
+        ARXMLWriterR4_0_3().writeDefList(parent, def_list)
 
         assert [child.tag for child in parent[0]] == ["DEF-ITEM", "DEF-ITEM", "VARIATION-POINT"]
         assert parent[0][2].find("SHORT-LABEL").text == "LISTVP"
@@ -84,7 +84,7 @@ class TestDefListWriter:
     def test_write_empty_def_list_emits_bare_element(self):
         """An empty DefList emits a bare <DEF-LIST/> (the entry list is minOccurs=0 and the attributes are optional)."""
         parent = _parent()
-        ARXMLWriter().writeDefList(parent, DefList())
+        ARXMLWriterR4_0_3().writeDefList(parent, DefList())
 
         assert len(parent) == 1
         assert parent[0].tag == "DEF-LIST"
@@ -94,7 +94,7 @@ class TestDefListWriter:
     def test_write_omits_wrapper_when_none(self):
         """writeDefList(element, None) emits nothing."""
         parent = _parent()
-        ARXMLWriter().writeDefList(parent, None)
+        ARXMLWriterR4_0_3().writeDefList(parent, None)
 
         assert len(parent) == 0
 
@@ -117,7 +117,7 @@ class TestDefListWriter:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()

@@ -11,7 +11,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RefType,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -30,7 +30,7 @@ class TestWriteTDEventBswModeDeclaration:
         event.setExitModeDeclarationRef(RefType().setValue("/AUTOSAR/ExitMode").setDest("MODE-DECLARATION"))
         event.setModeDeclarationRef(RefType().setValue("/AUTOSAR/ModeGroup").setDest("MODE-DECLARATION-GROUP-PROTOTYPE"))
         element = ET.Element("TD-EVENT-BSW-MODE-DECLARATION")
-        ARXMLWriter().writeTDEventBswModeDeclaration(element, event)
+        ARXMLWriterR4_0_3().writeTDEventBswModeDeclaration(element, event)
         assert element.find("ENTRY-MODE-DECLARATION-REF").text == "/AUTOSAR/EntryMode"
         assert element.find("EXIT-MODE-DECLARATION-REF").text == "/AUTOSAR/ExitMode"
         mode_ref = element.find("MODE-DECLARATION-REF")
@@ -44,7 +44,7 @@ class TestWriteTDEventBswModeDeclaration:
         enum.setValue(TDEventBswModeDeclarationTypeEnum.MODE_DECLARATION_SWITCH_INITIATED)
         event.setTdEventBswModeDeclarationType(enum)
         element = ET.Element("TD-EVENT-BSW-MODE-DECLARATION")
-        ARXMLWriter().writeTDEventBswModeDeclaration(element, event)
+        ARXMLWriterR4_0_3().writeTDEventBswModeDeclaration(element, event)
         type_el = element.find("TD-EVENT-BSW-MODE-DECLARATION-TYPE")
         assert type_el is not None
         assert type_el.text == "MODE-DECLARATION-SWITCH-INITIATED"
@@ -53,7 +53,7 @@ class TestWriteTDEventBswModeDeclaration:
         parent = self._parent()
         event = TDEventBswModeDeclaration(parent, "BswMode1")
         element = ET.Element("TD-EVENT-BSW-MODE-DECLARATION")
-        ARXMLWriter().writeTDEventBswModeDeclaration(element, event)
+        ARXMLWriterR4_0_3().writeTDEventBswModeDeclaration(element, event)
         assert element.find("ENTRY-MODE-DECLARATION-REF") is None
         assert element.find("EXIT-MODE-DECLARATION-REF") is None
         assert element.find("MODE-DECLARATION-REF") is None
@@ -68,7 +68,7 @@ class TestWriteTDEventBswModeDeclaration:
         enum.setValue(TDEventBswModeDeclarationTypeEnum.MODE_DECLARATION_REQUESTED)
         event.setTdEventBswModeDeclarationType(enum)
         element = ET.Element("TD-EVENT-BSW-MODE-DECLARATION", {"xmlns": NS})
-        ARXMLWriter().writeTDEventBswModeDeclaration(element, event)
+        ARXMLWriterR4_0_3().writeTDEventBswModeDeclaration(element, event)
         reparsed_el = ET.fromstring(ET.tostring(element))
         reparsed = TDEventBswModeDeclaration(parent, "BswMode1")
         ARXMLParser().readTDEventBswModeDeclaration(reparsed_el, reparsed)

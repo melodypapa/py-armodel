@@ -12,7 +12,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARPackage
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SecureCommunication import CryptoSignatureScheme
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -43,7 +43,7 @@ class TestCryptoSignatureSchemeWriter:
     def test_write_dispatch_creates_correct_tag(self):
         scheme = _new_scheme()
         parent = ET.Element("ELEMENTS")
-        ARXMLWriter().writeARPackageElement(parent, scheme)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, scheme)
 
         assert len(parent) == 1
         child = parent.find("CRYPTO-SIGNATURE-SCHEME")
@@ -53,7 +53,7 @@ class TestCryptoSignatureSchemeWriter:
     def test_write_field_values_and_xsd_element_order(self):
         scheme = _new_scheme()
         parent = ET.Element("ELEMENTS")
-        ARXMLWriter().writeARPackageElement(parent, scheme)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, scheme)
 
         child = parent.find("CRYPTO-SIGNATURE-SCHEME")
         assert child.find("SIGNATURE-SCHEME-ID").text == "7"
@@ -64,7 +64,7 @@ class TestCryptoSignatureSchemeWriter:
         pkg = AUTOSAR.getInstance().createARPackage("CryptoSignatureScheme")
         pkg.createCryptoSignatureScheme("Empty")
         parent = ET.Element("ELEMENTS")
-        ARXMLWriter().writeARPackageElement(parent, pkg.getReferrableElement("Empty", CryptoSignatureScheme))
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, pkg.getReferrableElement("Empty", CryptoSignatureScheme))
 
         child = parent.find("CRYPTO-SIGNATURE-SCHEME")
         assert child is not None
@@ -85,7 +85,7 @@ class TestCryptoSignatureSchemeWriter:
         scheme.setSignatureSchemeId(_pos_int("7"))
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, pkg)
 
         reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<AR-PACKAGE>", "<AR-PACKAGE xmlns='%s'>" % NS, 1))
         reloaded = ARPackage(parent=AUTOSAR.getInstance(), short_name="CryptoSignatureScheme")

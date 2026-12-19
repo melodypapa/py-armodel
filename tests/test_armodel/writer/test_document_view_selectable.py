@@ -3,7 +3,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import NameTokens, ViewTokens
 from armodel.models.M2.MSR.Documentation.BlockElements.PaginationAndView import DocumentViewSelectable
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class ConcreteSelectable(DocumentViewSelectable):
@@ -19,7 +19,7 @@ def test_write_document_view_selectable_attributes():
     selectable.setView(ViewTokens().setValue("DETAILED"))
     element = ET.Element("SELECTABLE")
 
-    ARXMLWriter().writeDocumentViewSelectable(element, selectable)
+    ARXMLWriterR4_0_3().writeDocumentViewSelectable(element, selectable)
 
     assert element.attrib["SI"] == "INTERNAL"
     assert element.attrib["VIEW"] == "DETAILED"
@@ -31,6 +31,6 @@ def test_write_document_view_selectable_without_optional_view():
     selectable = ConcreteSelectable().setSi(NameTokens().setValue("INTERNAL"))
     element = ET.Element("SELECTABLE")
 
-    ARXMLWriter().writeDocumentViewSelectable(element, selectable)
+    ARXMLWriterR4_0_3().writeDocumentViewSelectable(element, selectable)
 
     assert element.attrib == {"SI": "INTERNAL"}

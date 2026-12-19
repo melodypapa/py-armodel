@@ -11,7 +11,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriteSecurityExtractElements:
@@ -33,7 +33,7 @@ class TestWriteSecurityExtractElements:
         filter_chain.createThreshold("Threshold")
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeSecurityEventFilterChain(container, filter_chain)
+        ARXMLWriterR4_0_3().writeSecurityEventFilterChain(container, filter_chain)
         element = container.find("SECURITY-EVENT-FILTER-CHAIN")
 
         assert element.find("SHORT-NAME").text == "Chain"
@@ -58,7 +58,7 @@ class TestWriteSecurityExtractElements:
         mapping.setFilterChainRef(RefType().setValue("/Pkg/Chain").setDest("SECURITY-EVENT-FILTER-CHAIN"))
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeSecurityEventContextMappingBswModule(container, mapping)
+        ARXMLWriterR4_0_3().writeSecurityEventContextMappingBswModule(container, mapping)
         element = container.find("SECURITY-EVENT-CONTEXT-MAPPING-BSW-MODULE")
 
         assert element.find("FILTER-CHAINS/SECURITY-EVENT-FILTER-CHAIN-REF-CONDITIONAL/SECURITY-EVENT-FILTER-CHAIN-REF").text == "/Pkg/Chain"
@@ -76,7 +76,7 @@ class TestWriteSecurityExtractElements:
         ids_design.addElementRef(RefType().setValue("/Pkg/Definition").setDest("SECURITY-EVENT-DEFINITION"))
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeIdsDesign(container, ids_design)
+        ARXMLWriterR4_0_3().writeIdsDesign(container, ids_design)
         element = container.find("IDS-DESIGN")
 
         assert element.find("ELEMENTS/IDS-COMMON-ELEMENT-REF-CONDITIONAL/IDS-COMMON-ELEMENT-REF").text == "/Pkg/Definition"
@@ -96,7 +96,7 @@ class TestWriteSecurityExtractElements:
         definition.setId(security_event_id)
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeSecurityEventDefinition(container, definition)
+        ARXMLWriterR4_0_3().writeSecurityEventDefinition(container, definition)
         element = container.find("SECURITY-EVENT-DEFINITION")
 
         assert element.find("ID").text == "42"

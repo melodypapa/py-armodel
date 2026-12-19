@@ -14,7 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, String
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import CanNmEcu, NmEcu
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -45,12 +45,12 @@ def _new_ecu():
 class TestWriteCanNmEcu:
     def test_write_emits_can_nm_ecu_element(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCanNmEcu(parent, CanNmEcu())
+        ARXMLWriterR4_0_3().writeCanNmEcu(parent, CanNmEcu())
         assert parent.find("CAN-NM-ECU") is not None
 
     def test_write_base_s_t_attributes(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCanNmEcu(parent, _new_ecu())
+        ARXMLWriterR4_0_3().writeCanNmEcu(parent, _new_ecu())
         node = parent.find("CAN-NM-ECU")
         assert node.attrib["S"] == "42"
         assert node.attrib["T"] == "2023-01-01T00:00:00+02:00"
@@ -59,14 +59,14 @@ class TestWriteCanNmEcu:
         nm_ecu = NmEcu(MockParent(), "NmEcu1")
         nm_ecu.addBusDependentNmEcu(_new_ecu())
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeBusDependentNmEcus(parent, nm_ecu)
+        ARXMLWriterR4_0_3().writeBusDependentNmEcus(parent, nm_ecu)
         assert parent.find("BUS-DEPENDENT-NM-ECUS/CAN-NM-ECU") is not None
 
     def test_round_trip_preserves_base_s_t(self):
         nm_ecu = NmEcu(MockParent(), "NmEcu1")
         nm_ecu.addBusDependentNmEcu(_new_ecu())
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeBusDependentNmEcus(parent, nm_ecu)
+        ARXMLWriterR4_0_3().writeBusDependentNmEcus(parent, nm_ecu)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
 

@@ -37,7 +37,7 @@ from armodel.models.M2.MSR.DataDictionary.DataDefProperties import (
     SwVariableRefProxy,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestSwDataDefPropsRoundTrip:
@@ -106,7 +106,7 @@ class TestSwDataDefPropsRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
@@ -157,7 +157,7 @@ class TestSwDataDefPropsRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
@@ -189,7 +189,7 @@ class TestDataPrototypeSwDataDefPropsRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
@@ -219,7 +219,7 @@ class TestDataPrototypeSwDataDefPropsRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
@@ -258,7 +258,7 @@ class TestSwDataDependencyFormulaRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             written = ET.parse(file_path).getroot()
             formula_element = next(el for el in written.iter() if el.tag.endswith("SW-DATA-DEPENDENCY-FORMULA"))
@@ -293,7 +293,7 @@ class TestSwDataDependencyFormulaRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             written = ET.parse(file_path).getroot()
             formula_element = next(el for el in written.iter() if el.tag.endswith("SW-DATA-DEPENDENCY-FORMULA"))
@@ -322,7 +322,7 @@ class TestSwDataDependencyFormulaRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             written = ET.parse(file_path).getroot()
             formula_element = next(el for el in written.iter() if el.tag.endswith("SW-DATA-DEPENDENCY-FORMULA"))
@@ -347,7 +347,7 @@ class TestSwDataDependencyFormulaRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()

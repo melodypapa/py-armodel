@@ -21,7 +21,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticWriteDataByIdentifierClass
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -38,7 +38,7 @@ class TestWriteDiagnosticWriteDataByIdentifierClass:
 
     def _write(self, write_data_by_identifier_class: DiagnosticWriteDataByIdentifierClass) -> ET.Element:
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticWriteDataByIdentifierClass(parent, write_data_by_identifier_class)
+        ARXMLWriterR4_0_3().writeDiagnosticWriteDataByIdentifierClass(parent, write_data_by_identifier_class)
         return parent.find("DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS")
 
     def test_write_empty_wrapper(self):
@@ -57,7 +57,7 @@ class TestWriteDiagnosticWriteDataByIdentifierClass:
         package.createDiagnosticWriteDataByIdentifierClass("Wdibc1")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, package.getReferrableElement("Wdibc1", DiagnosticWriteDataByIdentifierClass))
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, package.getReferrableElement("Wdibc1", DiagnosticWriteDataByIdentifierClass))
 
         child = parent.find("DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS")
         assert child is not None
@@ -71,7 +71,7 @@ class TestWriteDiagnosticWriteDataByIdentifierClass:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

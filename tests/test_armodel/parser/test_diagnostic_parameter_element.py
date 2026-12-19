@@ -19,7 +19,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticParameterElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -103,7 +103,7 @@ def test_write_read_round_trip_via_element(parser):
     sub_element.setArraySize(sub_array_size)
 
     parent_element = ET.Element("PARENT")
-    ARXMLWriter().writeDiagnosticParameterElement(parent_element, parameter_element)
+    ARXMLWriterR4_0_3().writeDiagnosticParameterElement(parent_element, parameter_element)
     serialized = ET.tostring(parent_element, encoding="unicode")
 
     reparsed = DiagnosticParameterElement(AUTOSAR.getInstance(), "Elem1")

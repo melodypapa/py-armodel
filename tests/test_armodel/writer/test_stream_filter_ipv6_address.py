@@ -18,7 +18,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Ip6AddressString
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import StreamFilterIpv6Address
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -45,7 +45,7 @@ def _full_ipv6_address() -> StreamFilterIpv6Address:
 
 def _write(ipv6_address):
     element = ET.Element("DESTINATION-IPV-6-ADDRESS")
-    ARXMLWriter().writeStreamFilterIpv6Address(element, ipv6_address)
+    ARXMLWriterR4_0_3().writeStreamFilterIpv6Address(element, ipv6_address)
     return element
 
 

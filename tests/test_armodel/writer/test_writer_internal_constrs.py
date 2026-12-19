@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, IntervalTypeEnum, Limit, MonotonyEnum, Numerical
 from armodel.models.M2.MSR.AsamHdo.Constraints.GlobalConstraints import DataConstrRule, InternalConstrs, ScaleConstr
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_internal_constrs() -> InternalConstrs:
@@ -51,7 +51,7 @@ def _build_internal_constrs() -> InternalConstrs:
 class TestWriteInternalConstrs:
     def test_write_element_order_matches_xsd_group(self):
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().setInternalConstrs(parent_element, _build_internal_constrs())
+        ARXMLWriterR4_0_3().setInternalConstrs(parent_element, _build_internal_constrs())
 
         constrs_element = parent_element.find("INTERNAL-CONSTRS")
         assert constrs_element is not None
@@ -60,7 +60,7 @@ class TestWriteInternalConstrs:
 
     def test_write_monotony_token(self):
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().setInternalConstrs(parent_element, _build_internal_constrs())
+        ARXMLWriterR4_0_3().setInternalConstrs(parent_element, _build_internal_constrs())
 
         constrs_element = parent_element.find("INTERNAL-CONSTRS")
         assert constrs_element.find("MONOTONY").text == "STRICTLY-INCREASING"
@@ -68,7 +68,7 @@ class TestWriteInternalConstrs:
 
     def test_write_empty_omits_element(self):
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().setInternalConstrs(parent_element, None)
+        ARXMLWriterR4_0_3().setInternalConstrs(parent_element, None)
         assert len(parent_element) == 0
 
 
@@ -86,7 +86,7 @@ class TestInternalConstrsRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
@@ -128,7 +128,7 @@ class TestInternalConstrsRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()

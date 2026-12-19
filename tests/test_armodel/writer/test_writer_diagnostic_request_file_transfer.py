@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticRequestFileTransfer
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -45,7 +45,7 @@ class TestWriteDiagnosticRequestFileTransfer:
         package.createDiagnosticRequestFileTransfer("RequestFileTransfer1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticRequestFileTransfer(parent, package.getReferrableElement("RequestFileTransfer1", DiagnosticRequestFileTransfer))
+        ARXMLWriterR4_0_3().writeDiagnosticRequestFileTransfer(parent, package.getReferrableElement("RequestFileTransfer1", DiagnosticRequestFileTransfer))
 
         child = parent.find("DIAGNOSTIC-REQUEST-FILE-TRANSFER")
         assert child is not None
@@ -57,7 +57,7 @@ class TestWriteDiagnosticRequestFileTransfer:
         request_file_transfer = _make_full_request_file_transfer()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticRequestFileTransfer(parent, request_file_transfer)
+        ARXMLWriterR4_0_3().writeDiagnosticRequestFileTransfer(parent, request_file_transfer)
 
         child = parent.find("DIAGNOSTIC-REQUEST-FILE-TRANSFER")
         assert [c.tag for c in child] == ["SHORT-NAME", "REQUEST-FILE-TRANSFER-CLASS-REF"]
@@ -69,7 +69,7 @@ class TestWriteDiagnosticRequestFileTransfer:
         request_file_transfer = _make_full_request_file_transfer()
 
         parent = ET.Element("PARENT", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeDiagnosticRequestFileTransfer(parent, request_file_transfer)
+        ARXMLWriterR4_0_3().writeDiagnosticRequestFileTransfer(parent, request_file_transfer)
         xml_text = ET.tostring(parent, encoding="unicode")
 
         reloaded = DiagnosticRequestFileTransfer(AUTOSAR.getInstance(), "RequestFileTransfer1")

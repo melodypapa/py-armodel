@@ -13,7 +13,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate.HwElementCategory import HwAttributeLiteralDef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -32,7 +32,7 @@ class _MockParent(ARObject):
 
 def test_write_hw_attribute_literal_def_xml():
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeHwAttributeLiteralDef(parent, HwAttributeLiteralDef(_MockParent(), "LITERAL_1"))
+    ARXMLWriterR4_0_3().writeHwAttributeLiteralDef(parent, HwAttributeLiteralDef(_MockParent(), "LITERAL_1"))
 
     node = parent.find("HW-ATTRIBUTE-LITERAL-DEF")
     assert node is not None
@@ -43,7 +43,7 @@ def test_write_hw_attribute_literal_def_xml():
 def test_round_trip_preserves_short_name():
     literal_def = HwAttributeLiteralDef(_MockParent(), "LITERAL_1")
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeHwAttributeLiteralDef(parent, literal_def)
+    ARXMLWriterR4_0_3().writeHwAttributeLiteralDef(parent, literal_def)
     inner = ET.tostring(parent).decode("utf-8")
     root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
 

@@ -19,7 +19,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Numerical
 from armodel.models.M2.MSR.AsamHdo.Units import PhysicalDimension
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 XSD_DIMENSION_ORDER = [
     "LENGTH-EXP",
@@ -60,7 +60,7 @@ def _build_dimension(document):
 
 
 def _write_dimension_element(dimension):
-    writer = ARXMLWriter()
+    writer = ARXMLWriterR4_0_3()
     writer.nsmap = {"xmlns": "http://autosar.org/schema/r4.0"}
     parent = ET.Element("ELEMENTS")
     writer.writePhysicalDimension(parent, dimension)
@@ -92,7 +92,7 @@ class TestPhysicalDimensionWriter:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = _make_document()
             ARXMLParser().load(file_path, document_2)
@@ -120,7 +120,7 @@ class TestPhysicalDimensionWriter:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = _make_document()
             ARXMLParser().load(file_path, document_2)

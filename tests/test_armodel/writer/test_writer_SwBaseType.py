@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.MSR.AsamHdo.BaseTypes import BaseTypeDirectDefinition, SwBaseType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_sw_base_type(short_name: str = "uint8") -> SwBaseType:
@@ -37,7 +37,7 @@ def _build_sw_base_type(short_name: str = "uint8") -> SwBaseType:
 class TestBaseTypeWriter:
     def test_write_base_type_definition_elements(self):
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().writeSwBaseType(parent_element, _build_sw_base_type())
+        ARXMLWriterR4_0_3().writeSwBaseType(parent_element, _build_sw_base_type())
 
         element = parent_element.find("SW-BASE-TYPE")
         assert element is not None
@@ -50,7 +50,7 @@ class TestBaseTypeWriter:
 
     def test_write_unset_definition_omits_elements(self):
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().writeSwBaseType(parent_element, SwBaseType(None, "void"))
+        ARXMLWriterR4_0_3().writeSwBaseType(parent_element, SwBaseType(None, "void"))
 
         element = parent_element.find("SW-BASE-TYPE")
         assert element is not None
@@ -67,7 +67,7 @@ class TestSwBaseTypeWriter:
         """SHORT-NAME (IDENTIFIABLE group) first, then the flattened BASE-TYPE group in
         sequenceOffset order (70, 90, 100, 110, 120)."""
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().writeSwBaseType(parent_element, _build_sw_base_type())
+        ARXMLWriterR4_0_3().writeSwBaseType(parent_element, _build_sw_base_type())
 
         element = parent_element.find("SW-BASE-TYPE")
         tags = [child.tag for child in element]
@@ -89,7 +89,7 @@ class TestBaseTypeDirectDefinitionWriter:
         base_type = SwBaseType(None, "u8")
         configure(base_type.getBaseTypeDefinition())
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().writeSwBaseType(parent_element, base_type)
+        ARXMLWriterR4_0_3().writeSwBaseType(parent_element, base_type)
         return parent_element.find("SW-BASE-TYPE")
 
     def test_write_base_type_size_alone(self):
@@ -150,7 +150,7 @@ class TestSwBaseTypeRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
@@ -179,7 +179,7 @@ class TestSwBaseTypeRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()

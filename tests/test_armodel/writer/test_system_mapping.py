@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Dds 
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.PncMapping import PncMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SWmapping import ComponentClustering, ComponentSeparation, EcuResourceEstimation, J1939ControllerApplicationToJ1939NmNodeMapping
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -41,7 +41,7 @@ class TestWriteSystemMapping:
         """Test that a childless SystemMapping emits only the SHORT-NAME, no empty wrappers"""
         mapping = SystemMapping(AUTOSAR.getInstance(), "Map")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
         node = parent.find("SYSTEM-MAPPING")
         assert node is not None
@@ -74,7 +74,7 @@ class TestWriteSystemMapping:
         swc_mapping.setEcuInstanceRef(_ref("/CanSystem/ECUINSTANCES/EcuTestNode", "ECU-INSTANCE"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
         node = parent.find("SYSTEM-MAPPING")
         tags = [child.tag for child in node]
@@ -118,7 +118,7 @@ class TestWriteSystemMapping:
         mapping.createSwcToApplicationPartitionMapping("SwcPartitionMapping")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
         xml = ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1)
         root = ET.fromstring(xml)
@@ -138,12 +138,12 @@ class TestWriteSystemMapping:
         """Test the System aggregator emits MAPPINGS only when non-empty"""
         system = System(AUTOSAR.getInstance(), "CanSystem")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMappings(parent, system)
+        ARXMLWriterR4_0_3().writeSystemMappings(parent, system)
         assert parent.find("MAPPINGS") is None
 
         system.createSystemMapping("SystemMapping")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMappings(parent, system)
+        ARXMLWriterR4_0_3().writeSystemMappings(parent, system)
         mappings_tag = parent.find("MAPPINGS")
         assert mappings_tag is not None
         assert mappings_tag.find("SYSTEM-MAPPING") is not None

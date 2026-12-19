@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommunication import LinScheduleTable
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinTopology import LinCluster, LinPhysicalChannel
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -42,7 +42,7 @@ def reset_autosar():
 
 @pytest.fixture
 def writer():
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 @pytest.fixture
@@ -78,7 +78,7 @@ def _bare_channel():
 
 def _write_channel(channel):
     parent = ET.Element("PARENT")
-    ARXMLWriter().writeLinPhysicalChannel(parent, channel)
+    ARXMLWriterR4_0_3().writeLinPhysicalChannel(parent, channel)
     return parent
 
 

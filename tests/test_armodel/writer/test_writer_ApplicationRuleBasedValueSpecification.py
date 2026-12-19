@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import ValueList
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -58,7 +58,7 @@ def _axis_index(value: str):
 class TestWriteApplicationRuleBasedValueSpecification:
     def test_write_element_order_matches_xsd_group(self):
         parent = ET.Element("VALUE-SPEC")
-        ARXMLWriter().writeApplicationRuleBasedValueSpecification(parent, _build_spec())
+        ARXMLWriterR4_0_3().writeApplicationRuleBasedValueSpecification(parent, _build_spec())
 
         child = parent.find("APPLICATION-RULE-BASED-VALUE-SPECIFICATION")
         assert child is not None
@@ -70,7 +70,7 @@ class TestWriteApplicationRuleBasedValueSpecification:
 
     def test_write_unset_fields_omit_elements(self):
         parent = ET.Element("VALUE-SPEC")
-        ARXMLWriter().writeApplicationRuleBasedValueSpecification(parent, ApplicationRuleBasedValueSpecification())
+        ARXMLWriterR4_0_3().writeApplicationRuleBasedValueSpecification(parent, ApplicationRuleBasedValueSpecification())
 
         child = parent.find("APPLICATION-RULE-BASED-VALUE-SPECIFICATION")
         assert child is not None
@@ -90,7 +90,7 @@ class TestApplicationRuleBasedValueSpecificationRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             reloaded = AUTOSAR.getInstance()
             reloaded.clear()
             ARXMLParser().load(file_path, reloaded)

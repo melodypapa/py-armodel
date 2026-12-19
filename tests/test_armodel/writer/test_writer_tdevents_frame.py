@@ -11,7 +11,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RefType,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -34,7 +34,7 @@ class TestWriteTDEventFrame:
     def test_write_full(self):
         event = _build_event()
         element = ET.Element("TD-EVENT-FRAME", xmlns=NS)
-        ARXMLWriter().writeTDEventFrame(element, event)
+        ARXMLWriterR4_0_3().writeTDEventFrame(element, event)
         out = ET.tostring(element, encoding="unicode")
         assert "FRAME-REF" in out
         assert "PHYSICAL-CHANNEL-REF" in out
@@ -44,7 +44,7 @@ class TestWriteTDEventFrame:
     def test_round_trip(self):
         event = _build_event()
         element = ET.Element("TD-EVENT-FRAME", xmlns=NS)
-        ARXMLWriter().writeTDEventFrame(element, event)
+        ARXMLWriterR4_0_3().writeTDEventFrame(element, event)
         reparsed = ET.fromstring(ET.tostring(element, encoding="unicode"))
         read_back = TDEventFrame(AUTOSAR.getInstance().createARPackage("AUTOSAR"), "tmp")
         ARXMLParser().readTDEventFrame(reparsed, read_back)
@@ -59,7 +59,7 @@ class TestWriteTDEventFrame:
         parent = AUTOSAR.getInstance().createARPackage("AUTOSAR")
         event = TDEventFrame(parent, "Frame1")
         element = ET.Element("TD-EVENT-FRAME", xmlns=NS)
-        ARXMLWriter().writeTDEventFrame(element, event)
+        ARXMLWriterR4_0_3().writeTDEventFrame(element, event)
         out = ET.tostring(element, encoding="unicode")
         assert "TD-EVENT-TYPE" not in out
         assert "FRAME-REF" not in out

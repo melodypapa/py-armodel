@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import MimeTypeString, UriString
 from armodel.models.M2.MSR.Documentation.BlockElements import Url
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestUrlWriter:
@@ -18,7 +18,7 @@ class TestUrlWriter:
         assert checksum is None
 
         element = ET.Element("PARENT")
-        ARXMLWriter().setUrl(element, "URL", url)
+        ARXMLWriterR4_0_3().setUrl(element, "URL", url)
 
         written = element.find("URL")
         assert written is not None
@@ -28,7 +28,7 @@ class TestUrlWriter:
     def test_set_url_omits_none(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setUrl(element, "URL", None)
+        ARXMLWriterR4_0_3().setUrl(element, "URL", None)
 
         assert element.find("URL") is None
 
@@ -41,7 +41,7 @@ class TestUrlWriter:
         url.setTimestamp(String().setValue("2026-01-01"))
 
         element = ET.Element("PARENT")
-        ARXMLWriter().setUrl(element, "URL", url)
+        ARXMLWriterR4_0_3().setUrl(element, "URL", url)
 
         written = element.find("URL")
         assert written.attrib["S"] == "abc123"
@@ -58,7 +58,7 @@ class TestUrlWriter:
         url.setTimestamp(String().setValue("2026-02-02"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().setUrl(parent, "URL", url)
+        ARXMLWriterR4_0_3().setUrl(parent, "URL", url)
         wrapped = '<PARENT xmlns="http://autosar.org/schema/r4.0">' + ET.tostring(parent.find("URL"), encoding="unicode") + "</PARENT>"
         parsed = ARXMLParser().getUrl(ET.fromstring(wrapped), "URL")
 

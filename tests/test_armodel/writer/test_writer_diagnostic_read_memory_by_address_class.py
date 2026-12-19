@@ -20,7 +20,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticReadMemoryByAddressClass
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -37,7 +37,7 @@ class TestWriteDiagnosticReadMemoryByAddressClass:
 
     def _write(self, read_memory_by_address_class: DiagnosticReadMemoryByAddressClass) -> ET.Element:
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticReadMemoryByAddressClass(parent, read_memory_by_address_class)
+        ARXMLWriterR4_0_3().writeDiagnosticReadMemoryByAddressClass(parent, read_memory_by_address_class)
         return parent.find("DIAGNOSTIC-READ-MEMORY-BY-ADDRESS-CLASS")
 
     def test_write_empty_wrapper(self):
@@ -56,7 +56,7 @@ class TestWriteDiagnosticReadMemoryByAddressClass:
         package.createDiagnosticReadMemoryByAddressClass("Rmba1")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElementRest(parent, package.getReferrableElement("Rmba1", DiagnosticReadMemoryByAddressClass))
+        ARXMLWriterR4_0_3().writeARPackageElementRest(parent, package.getReferrableElement("Rmba1", DiagnosticReadMemoryByAddressClass))
 
         child = parent.find("DIAGNOSTIC-READ-MEMORY-BY-ADDRESS-CLASS")
         assert child is not None
@@ -70,7 +70,7 @@ class TestWriteDiagnosticReadMemoryByAddressClass:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

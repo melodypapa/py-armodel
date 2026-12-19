@@ -6,7 +6,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import PostBuildVariantCriterionValueSet
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import PostBuildVariantCriterionValue
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWritePostBuildVariantCriterionValueSet:
@@ -21,7 +21,7 @@ class TestWritePostBuildVariantCriterionValueSet:
         value_set.addPostBuildVariantCriterionValue(PostBuildVariantCriterionValue())
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writePostBuildVariantCriterionValueSet(container, value_set)
+        ARXMLWriterR4_0_3().writePostBuildVariantCriterionValueSet(container, value_set)
         element = container.find("POST-BUILD-VARIANT-CRITERION-VALUE-SET")
 
         assert element.find("SHORT-NAME").text == "ValueSet"
@@ -31,7 +31,7 @@ class TestWritePostBuildVariantCriterionValueSet:
         value_set = PostBuildVariantCriterionValueSet(self._parent(), "ValueSet")
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writePostBuildVariantCriterionValueSet(container, value_set)
+        ARXMLWriterR4_0_3().writePostBuildVariantCriterionValueSet(container, value_set)
         element = container.find("POST-BUILD-VARIANT-CRITERION-VALUE-SET")
 
         assert element.find("POST-BUILD-VARIANT-CRITERION-VALUES") is None
@@ -41,7 +41,7 @@ class TestWritePostBuildVariantCriterionValueSet:
         value_set.addPostBuildVariantCriterionValue(PostBuildVariantCriterionValue())
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writePostBuildVariantCriterionValueSet(container, value_set)
+        ARXMLWriterR4_0_3().writePostBuildVariantCriterionValueSet(container, value_set)
         element = container.find("POST-BUILD-VARIANT-CRITERION-VALUE-SET")
 
         xml_str = ET.tostring(element).decode()

@@ -8,7 +8,7 @@ from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -33,13 +33,13 @@ def _make():
 
 class TestWriteComFindServiceGrantDesign:
     def test_validation_is_on(self):
-        assert ARXMLWriter().options["validate"] is not False
+        assert ARXMLWriterR4_0_3().options["validate"] is not False
         assert ARXMLParser().options["validate"] is not False
 
     def test_round_trip(self):
         root, design = _make()
         parent = ET.Element("AR-PACKAGE", {"xmlns": NS})
-        ARXMLWriter().writeARPackageElements(parent, root)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, root)
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
         d = AUTOSAR.getInstance()
         d.clear()

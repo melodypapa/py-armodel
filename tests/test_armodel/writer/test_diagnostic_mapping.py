@@ -16,7 +16,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import CpSwClusterToDiagEventMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -46,7 +46,7 @@ def _new_mapping() -> CpSwClusterToDiagEventMapping:
 class TestWriteDiagnosticMapping:
     def test_write_refs_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticMapping(parent, _new_mapping())
+        ARXMLWriterR4_0_3().writeDiagnosticMapping(parent, _new_mapping())
         assert [child.tag for child in parent] == ["SHORT-NAME", "PROVIDER-SOFTWARE-CLUSTER-REF", "REQUESTER-SOFTWARE-CLUSTER-REF"]
         provider = parent.find("PROVIDER-SOFTWARE-CLUSTER-REF")
         assert provider.attrib["DEST"] == "CP-SOFTWARE-CLUSTER"
@@ -58,14 +58,14 @@ class TestWriteDiagnosticMapping:
     def test_write_empty_refs_omits_optional_tags(self):
         mapping = CpSwClusterToDiagEventMapping(AUTOSAR.getInstance(), "Map2")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeDiagnosticMapping(parent, mapping)
         assert [child.tag for child in parent] == ["SHORT-NAME"]
         assert parent.find("PROVIDER-SOFTWARE-CLUSTER-REF") is None
         assert parent.find("REQUESTER-SOFTWARE-CLUSTER-REF") is None
 
     def test_round_trip_preserves_all_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticMapping(parent, _new_mapping())
+        ARXMLWriterR4_0_3().writeDiagnosticMapping(parent, _new_mapping())
         root = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
         parsed = CpSwClusterToDiagEventMapping(AUTOSAR.getInstance(), "Map3")
         ARXMLParser().readDiagnosticMapping(root, parsed)

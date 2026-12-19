@@ -12,7 +12,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import CpSwClusterResourceToDiagFunctionIdMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -33,7 +33,7 @@ class TestWriteCpSwClusterResourceToDiagFunctionIdMapping:
         package.createCpSwClusterResourceToDiagFunctionIdMapping("M1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCpSwClusterResourceToDiagFunctionIdMapping(parent, package.getReferrableElement("M1", CpSwClusterResourceToDiagFunctionIdMapping))
+        ARXMLWriterR4_0_3().writeCpSwClusterResourceToDiagFunctionIdMapping(parent, package.getReferrableElement("M1", CpSwClusterResourceToDiagFunctionIdMapping))
 
         child = parent.find("CP-SW-CLUSTER-RESOURCE-TO-DIAG-FUNCTION-ID-MAPPING")
         assert child is not None
@@ -48,7 +48,7 @@ class TestWriteCpSwClusterResourceToDiagFunctionIdMapping:
         mapping.setFunctionIdentifierRef(RefType().setValue("/AUTOSAR/FunctionIdentifier1"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCpSwClusterResourceToDiagFunctionIdMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeCpSwClusterResourceToDiagFunctionIdMapping(parent, mapping)
 
         child = parent.find("CP-SW-CLUSTER-RESOURCE-TO-DIAG-FUNCTION-ID-MAPPING")
         assert [c.tag for c in child] == ["SHORT-NAME", "CP-SOFTWARE-CLUSTER-RESOURCE-REF", "FUNCTION-IDENTIFIER-REF"]

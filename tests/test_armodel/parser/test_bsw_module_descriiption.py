@@ -2,9 +2,10 @@ import filecmp
 import logging
 from pathlib import Path
 
-from armodel import AUTOSAR, ARXMLParser, ARXMLWriter
+from armodel import AUTOSAR, ARXMLParser
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import BswInternalBehavior
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswImplementation import BswImplementation
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def get_test_file_path(filename: str) -> str:
@@ -201,7 +202,7 @@ class TestBswMD:
         parser = ARXMLParser()
         parser.load(get_test_file_path("SoftwareComponents.arxml"), document)
 
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         writer.save("data/generated.arxml", document)
 
         assert filecmp.cmp(get_test_file_path("SoftwareComponents.arxml"), "data/generated.arxml", shallow=False) is True
@@ -212,7 +213,7 @@ class TestBswMD:
         parser = ARXMLParser()
         parser.load(get_test_file_path("BswM_Bswmd.arxml"), document)
 
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         writer.save("data/generated_BswM_Bswmd.arxml", document)
 
         assert filecmp.cmp(get_test_file_path("BswM_Bswmd.arxml"), "data/generated_BswM_Bswmd.arxml", shallow=False) is True
@@ -263,7 +264,7 @@ class TestReadWriteBswModuleEntryRoundTrip:
         entry.setCallType(ARLiteral().setValue("SCHEDULED"))
         entry.setBswEntryKind(ARLiteral().setValue("CONCRETE"))
 
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         root = ET.Element("{http://autosar.org/schema/r4.0}AR-PACKAGES")
         writer.writeBswModuleEntry(root, entry)
         reparsed = ET.fromstring(ET.tostring(root))
@@ -302,7 +303,7 @@ class TestReadWriteBswModuleDescriptionRoundTrip:
 
         desc.createRequiredModeGroup("rmg1")
 
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         root = ET.Element("{http://autosar.org/schema/r4.0}AR-PACKAGES")
         writer.writeBswModuleDescription(root, desc)
         reparsed = ET.fromstring(ET.tostring(root))

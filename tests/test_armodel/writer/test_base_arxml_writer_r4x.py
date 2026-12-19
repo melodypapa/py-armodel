@@ -1,5 +1,8 @@
 """Tests for the R4.x writer hierarchy before any methods are moved."""
 
+import ast
+from pathlib import Path
+
 import pytest
 
 from armodel.writer.abstract_arxml_writer import AbstractARXMLWriter
@@ -30,3 +33,20 @@ def test_r4_0_3_writer_saves_a_small_document(tmp_path):
     target = tmp_path / "small.arxml"
     ARXMLWriterR4_0_3(options={"validate": False}).save(str(target), document)
     assert target.exists()
+
+
+def test_other_tests_only_use_ARXMLWriter_for_types():
+    tests_root = Path(__file__).resolve().parents[3] / "tests"
+    for path in sorted(tests_root.rglob("*.py")):
+        if path == Path(__file__):
+            continue
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        parents = {child: parent for parent in ast.walk(tree) for child in ast.iter_child_nodes(parent)}
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Name) or node.id != "ARXMLWriter":
+                continue
+            parent = parents.get(node)
+            allowed = isinstance(parent, (ast.arg, ast.FunctionDef, ast.AsyncFunctionDef, ast.AnnAssign)) or (
+                isinstance(parent, ast.Subscript) and isinstance(parent.value, ast.Name) and parent.value.id == "Type"
+            )
+            assert allowed, "%s:%s still uses ARXMLWriter as a value" % (path, node.lineno)

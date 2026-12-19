@@ -15,7 +15,7 @@ from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import IndentSample, ItemLabelPosEnum, LabeledList
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LOverviewParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _parent():
@@ -28,7 +28,7 @@ class TestIndentSampleWriter:
         indent_sample = _build_indent_sample("NEWLINE", ["sample1", "sample2"])
 
         parent = _parent()
-        ARXMLWriter().setIndentSample(parent, indent_sample)
+        ARXMLWriterR4_0_3().setIndentSample(parent, indent_sample)
 
         element = parent[0]
         assert element.tag == "INDENT-SAMPLE"
@@ -39,7 +39,7 @@ class TestIndentSampleWriter:
     def test_write_empty_indent_sample_emits_bare_element(self):
         """An empty IndentSample emits a bare <INDENT-SAMPLE/> (both members are optional)."""
         parent = _parent()
-        ARXMLWriter().setIndentSample(parent, IndentSample())
+        ARXMLWriterR4_0_3().setIndentSample(parent, IndentSample())
 
         assert len(parent) == 1
         assert parent[0].tag == "INDENT-SAMPLE"
@@ -63,7 +63,7 @@ class TestIndentSampleWriter:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()

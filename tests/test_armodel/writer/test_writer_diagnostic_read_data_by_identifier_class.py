@@ -22,7 +22,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticReadDataByIdentifierClass
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -45,7 +45,7 @@ class TestWriteDiagnosticReadDataByIdentifierClass:
 
     def _write(self, read_data_by_identifier_class: DiagnosticReadDataByIdentifierClass) -> ET.Element:
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticReadDataByIdentifierClass(parent, read_data_by_identifier_class)
+        ARXMLWriterR4_0_3().writeDiagnosticReadDataByIdentifierClass(parent, read_data_by_identifier_class)
         return parent.find("DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS")
 
     def test_write_empty_wrapper(self):
@@ -75,7 +75,7 @@ class TestWriteDiagnosticReadDataByIdentifierClass:
         package.createDiagnosticReadDataByIdentifierClass("Rdibc1")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, package.getReferrableElement("Rdibc1", DiagnosticReadDataByIdentifierClass))
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, package.getReferrableElement("Rdibc1", DiagnosticReadDataByIdentifierClass))
 
         child = parent.find("DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS")
         assert child is not None
@@ -90,7 +90,7 @@ class TestWriteDiagnosticReadDataByIdentifierClass:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

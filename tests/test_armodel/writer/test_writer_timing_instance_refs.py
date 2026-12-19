@@ -19,7 +19,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition.InstanceRefs import ComponentInCompositionInstanceRef
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _round_trip(element: ET.Element) -> ET.Element:
@@ -60,7 +60,7 @@ class TestWriteTimingInstanceRefs:
         iref = self._build_bsw_iref()
 
         element = ET.Element("MODE-IN-BSW-INSTANCE-REF")
-        ARXMLWriter().writeModeInBswInstanceRef(element, iref)
+        ARXMLWriterR4_0_3().writeModeInBswInstanceRef(element, iref)
         assert element.find("CONTEXT-BSW-IMPLEMENTATION-REF") is not None
 
         reloaded = ARXMLParser().readModeInBswInstanceRef(_round_trip(element))
@@ -76,7 +76,7 @@ class TestWriteTimingInstanceRefs:
         iref = self._build_swc_iref()
 
         element = ET.Element("MODE-IN-SWC-INSTANCE-REF")
-        ARXMLWriter().writeModeInSwcInstanceRef(element, iref)
+        ARXMLWriterR4_0_3().writeModeInSwcInstanceRef(element, iref)
 
         component_refs = element.findall("CONTEXT-COMPONENT-REF")
         assert len(component_refs) == 2
@@ -101,7 +101,7 @@ class TestWriteTimingInstanceRefs:
         iref = self._build_swc_iref()
 
         element = ET.Element("MODE-IN-SWC-INSTANCE-REF")
-        ARXMLWriter().writeModeInSwcInstanceRef(element, iref)
+        ARXMLWriterR4_0_3().writeModeInSwcInstanceRef(element, iref)
         assert len(element.findall("*")) == 5
         assert element.find("BASE-REF") is None
 
@@ -109,7 +109,7 @@ class TestWriteTimingInstanceRefs:
         iref = self._build_swc_iref()
 
         element = ET.Element("MODE-IN-SWC-INSTANCE-REF")
-        ARXMLWriter().writeModeInSwcInstanceRef(element, iref)
+        ARXMLWriterR4_0_3().writeModeInSwcInstanceRef(element, iref)
         assert [child.tag for child in element] == [
             "CONTEXT-COMPONENT-REF",
             "CONTEXT-COMPONENT-REF",
@@ -128,7 +128,7 @@ class TestWriteTimingInstanceRefs:
         iref = ModeInSwcInstanceRef()
 
         element = ET.Element("MODE-IN-SWC-INSTANCE-REF")
-        ARXMLWriter().writeModeInSwcInstanceRef(element, iref)
+        ARXMLWriterR4_0_3().writeModeInSwcInstanceRef(element, iref)
         assert len(element.findall("*")) == 0
         assert element.find("BASE-REF") is None
 
@@ -147,7 +147,7 @@ class TestWriteTimingInstanceRefs:
         instance.setModeInstance(swc_iref)
 
         element = ET.Element("TIMING-MODE-INSTANCE")
-        ARXMLWriter().writeTimingModeInstance(element, instance)
+        ARXMLWriterR4_0_3().writeTimingModeInstance(element, instance)
         mode_instance_tag = element.find("MODE-INSTANCE")
         assert mode_instance_tag is not None
         assert mode_instance_tag.find("MODE-IN-SWC-INSTANCE-REF") is not None
@@ -168,7 +168,7 @@ class TestWriteTimingInstanceRefs:
         instance.setModeInstance(bsw_iref)
 
         element = ET.Element("TIMING-MODE-INSTANCE")
-        ARXMLWriter().writeTimingModeInstance(element, instance)
+        ARXMLWriterR4_0_3().writeTimingModeInstance(element, instance)
         mode_instance_tag = element.find("MODE-INSTANCE")
         assert mode_instance_tag is not None
         assert mode_instance_tag.find("MODE-IN-BSW-INSTANCE-REF") is not None
@@ -187,7 +187,7 @@ class TestWriteTimingInstanceRefs:
         instance = TimingModeInstance(parent, "ModeInstance1")
 
         element = ET.Element("TIMING-MODE-INSTANCE")
-        ARXMLWriter().writeTimingModeInstance(element, instance)
+        ARXMLWriterR4_0_3().writeTimingModeInstance(element, instance)
         assert element.find("MODE-INSTANCE") is None
         assert element.find("SHORT-NAME").text == "ModeInstance1"
 
@@ -199,7 +199,7 @@ class TestWriteTimingInstanceRefs:
         mode.setModeInstance(bsw_iref)
 
         element = ET.Element("TIMING-EXTENSION-RESOURCE")
-        ARXMLWriter().writeTimingExtensionResource(element, resource)
+        ARXMLWriterR4_0_3().writeTimingExtensionResource(element, resource)
         modes_tag = element.find("TIMING-MODES")
         assert modes_tag is not None
         mode_tag = modes_tag.find("TIMING-MODE-INSTANCE")
@@ -233,7 +233,7 @@ class TestWriteTimingInstanceRefs:
         variable.setVariableInstanceIRef(var_iref)
 
         element = ET.Element("TIMING-EXTENSION-RESOURCE")
-        ARXMLWriter().writeTimingExtensionResource(element, resource)
+        ARXMLWriterR4_0_3().writeTimingExtensionResource(element, resource)
         arguments_tag = element.find("TIMING-ARGUMENTS")
         assert arguments_tag is not None
         argument_tag = arguments_tag.find("AUTOSAR-OPERATION-ARGUMENT-INSTANCE")
@@ -264,7 +264,7 @@ class TestWriteTimingInstanceRefs:
         resource = TimingExtensionResource(parent, "Resource1")
 
         element = ET.Element("TIMING-EXTENSION-RESOURCE")
-        ARXMLWriter().writeTimingExtensionResource(element, resource)
+        ARXMLWriterR4_0_3().writeTimingExtensionResource(element, resource)
         assert element.find("TIMING-MODES") is None
         assert element.find("TIMING-ARGUMENTS") is None
         assert element.find("TIMING-VARIABLES") is None
@@ -292,7 +292,7 @@ class TestWriteAutosarOperationArgumentInstance:
         instance.setOperationArgumentInstanceIRef(iref)
 
         element = ET.Element("AUTOSAR-OPERATION-ARGUMENT-INSTANCE")
-        ARXMLWriter().writeAutosarOperationArgumentInstance(element, instance)
+        ARXMLWriterR4_0_3().writeAutosarOperationArgumentInstance(element, instance)
         iref_tag = element.find("OPERATION-ARGUMENT-INSTANCE-IREF")
         assert iref_tag is not None
         assert iref_tag.find("CONTEXT-COMPONENT-REF").text == "/Pkg/SwcProto"
@@ -315,7 +315,7 @@ class TestWriteAutosarOperationArgumentInstance:
         instance = AutosarOperationArgumentInstance(parent, "Arg1")
 
         element = ET.Element("AUTOSAR-OPERATION-ARGUMENT-INSTANCE")
-        ARXMLWriter().writeAutosarOperationArgumentInstance(element, instance)
+        ARXMLWriterR4_0_3().writeAutosarOperationArgumentInstance(element, instance)
         assert element.find("OPERATION-ARGUMENT-INSTANCE-IREF") is None
 
 
@@ -336,7 +336,7 @@ class TestWriteAutosarVariableInstance:
         instance.setVariableInstanceIRef(iref)
 
         element = ET.Element("AUTOSAR-VARIABLE-INSTANCE")
-        ARXMLWriter().writeAutosarVariableInstance(element, instance)
+        ARXMLWriterR4_0_3().writeAutosarVariableInstance(element, instance)
         iref_tag = element.find("VARIABLE-INSTANCE-IREF")
         assert iref_tag is not None
         assert iref_tag.find("CONTEXT-COMPONENT-REF").text == "/Pkg/SwcProto"
@@ -359,7 +359,7 @@ class TestWriteAutosarVariableInstance:
         instance = AutosarVariableInstance(parent, "Var1")
 
         element = ET.Element("AUTOSAR-VARIABLE-INSTANCE")
-        ARXMLWriter().writeAutosarVariableInstance(element, instance)
+        ARXMLWriterR4_0_3().writeAutosarVariableInstance(element, instance)
         assert element.find("VARIABLE-INSTANCE-IREF") is None
 
 
@@ -372,7 +372,7 @@ class TestWriteComponentInCompositionInstanceRef:
         iref.setTargetComponentRef(RefType().setValue("/Pkg/Comp/SwcProtoTarget").setDest("SW-COMPONENT-PROTOTYPE"))
 
         element = ET.Element("COMPONENT-IN-COMPOSITION-INSTANCE-REF")
-        ARXMLWriter().writeComponentInCompositionInstanceRef(element, iref)
+        ARXMLWriterR4_0_3().writeComponentInCompositionInstanceRef(element, iref)
         assert [child.tag for child in element] == ["BASE-REF", "CONTEXT-COMPONENT-REF", "CONTEXT-COMPONENT-REF", "TARGET-COMPONENT-REF"]
         base = element.find("BASE-REF")
         assert base is not None
@@ -400,7 +400,7 @@ class TestWriteComponentInCompositionInstanceRef:
         iref = ComponentInCompositionInstanceRef()
 
         element = ET.Element("COMPONENT-IN-COMPOSITION-INSTANCE-REF")
-        ARXMLWriter().writeComponentInCompositionInstanceRef(element, iref)
+        ARXMLWriterR4_0_3().writeComponentInCompositionInstanceRef(element, iref)
         assert element.find("BASE-REF") is None
         assert element.find("TARGET-COMPONENT-REF") is None
         assert len(element.findall("*")) == 0
@@ -417,7 +417,7 @@ class TestWriteOperationArgumentInComponentInstanceRef:
         iref.setTargetDataPrototypeRef(RefType().setValue("/Pkg/DP").setDest("DATA-PROTOTYPE"))
 
         element = ET.Element("OPERATION-ARGUMENT-INSTANCE-IREF")
-        ARXMLWriter().writeOperationArgumentInComponentInstanceRef(element, iref)
+        ARXMLWriterR4_0_3().writeOperationArgumentInComponentInstanceRef(element, iref)
         context_components = element.findall("CONTEXT-COMPONENT-REF")
         assert len(context_components) == 2
         assert context_components[0].text == "/Pkg/SwcProto1"
@@ -437,7 +437,7 @@ class TestWriteOperationArgumentInComponentInstanceRef:
     def test_write_empty(self):
         iref = OperationArgumentInComponentInstanceRef()
         element = ET.Element("OPERATION-ARGUMENT-INSTANCE-IREF")
-        ARXMLWriter().writeOperationArgumentInComponentInstanceRef(element, iref)
+        ARXMLWriterR4_0_3().writeOperationArgumentInComponentInstanceRef(element, iref)
         assert len(element.findall("*")) == 0
 
 
@@ -452,7 +452,7 @@ class TestWriteVariableInComponentInstanceRef:
         iref.setTargetDataPrototypeRef(RefType().setValue("/Pkg/DP").setDest("DATA-PROTOTYPE"))
 
         element = ET.Element("VARIABLE-INSTANCE-IREF")
-        ARXMLWriter().writeVariableInComponentInstanceRef(element, iref)
+        ARXMLWriterR4_0_3().writeVariableInComponentInstanceRef(element, iref)
         context_components = element.findall("CONTEXT-COMPONENT-REF")
         assert len(context_components) == 2
         assert context_components[0].text == "/Pkg/SwcProto1"
@@ -472,5 +472,5 @@ class TestWriteVariableInComponentInstanceRef:
     def test_write_empty(self):
         iref = VariableInComponentInstanceRef()
         element = ET.Element("VARIABLE-INSTANCE-IREF")
-        ARXMLWriter().writeVariableInComponentInstanceRef(element, iref)
+        ARXMLWriterR4_0_3().writeVariableInComponentInstanceRef(element, iref)
         assert len(element.findall("*")) == 0

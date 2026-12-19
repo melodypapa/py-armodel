@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components.InstanceRefs import RModeInAtomicSwcInstanceRef
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.RTEEvents import DataSendCompletedEvent
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -60,7 +60,7 @@ class TestWriteRTEEvent:
     def test_write_field_values(self):
         event = _event_with_members()
 
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("DATA-SEND-COMPLETED-EVENT")
         writer.writeRTEEvent(element, event)
 
@@ -96,7 +96,7 @@ class TestWriteRTEEvent:
     def test_write_empty_event(self):
         event = _event_with_members(with_members=False)
 
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("DATA-SEND-COMPLETED-EVENT")
         writer.writeRTEEvent(element, event)
 

@@ -9,7 +9,7 @@ from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryP1, MsrQueryPro
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_full_chapter_content() -> ChapterContent:
@@ -30,7 +30,7 @@ class TestChapterContentWriter:
         """The CHAPTER-CONTENT XSD group is inlined into the owning element — there is no wrapper element."""
         element = ET.Element("CHAPTER-MODEL")
 
-        ARXMLWriter().writeChapterContent(element, _build_full_chapter_content())
+        ARXMLWriterR4_0_3().writeChapterContent(element, _build_full_chapter_content())
 
         assert element.find("CHAPTER-CONTENT") is None
         assert element.find("MSR-QUERY-P-1/MSR-QUERY-PROPS/MSR-QUERY-NAME").text == "chapter-query"
@@ -40,7 +40,7 @@ class TestChapterContentWriter:
         """XSD group CHAPTER-CONTENT order: the TOPIC-CONTENT-OR-MSR-QUERY payload alternatives come first (MSR-QUERY-P-1 before the inlined TOPIC-CONTENT members)."""
         element = ET.Element("CHAPTER-MODEL")
 
-        ARXMLWriter().writeChapterContent(element, _build_full_chapter_content())
+        ARXMLWriterR4_0_3().writeChapterContent(element, _build_full_chapter_content())
 
         assert [child.tag for child in element] == ["MSR-QUERY-P-1", "P"]
 
@@ -48,13 +48,13 @@ class TestChapterContentWriter:
         """An empty ChapterContent writes no payload children."""
         element = ET.Element("CHAPTER-MODEL")
 
-        ARXMLWriter().writeChapterContent(element, ChapterContent())
+        ARXMLWriterR4_0_3().writeChapterContent(element, ChapterContent())
 
         assert list(element) == []
 
     def test_chapter_content_write_read_roundtrip(self):
         writer_element = ET.Element("CHAPTER-MODEL")
-        ARXMLWriter().writeChapterContent(writer_element, _build_full_chapter_content())
+        ARXMLWriterR4_0_3().writeChapterContent(writer_element, _build_full_chapter_content())
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         content_element = ET.fromstring(ET.tostring(writer_element, encoding="unicode"))
 

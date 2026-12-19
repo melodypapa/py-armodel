@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingExtensions 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, RefType
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition.InstanceRefs import ComponentInCompositionInstanceRef
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class ConcreteTimingDescriptionEvent(TimingDescriptionEvent):
@@ -48,7 +48,7 @@ class TestWriteTDEventOccurrenceExpressionFormula:
         formula = self._build_full(parent)
 
         element = ET.Element("FORMULA")
-        ARXMLWriter().writeTDEventOccurrenceExpressionFormula(element, formula)
+        ARXMLWriterR4_0_3().writeTDEventOccurrenceExpressionFormula(element, formula)
 
         assert element.text == "TIMEX_count(E1) > 3"
         argument_ref = element.find("ARGUMENT-REF")
@@ -65,7 +65,7 @@ class TestWriteTDEventOccurrenceExpressionFormula:
         formula = TDEventOccurrenceExpressionFormula()
 
         element = ET.Element("FORMULA")
-        ARXMLWriter().writeTDEventOccurrenceExpressionFormula(element, formula)
+        ARXMLWriterR4_0_3().writeTDEventOccurrenceExpressionFormula(element, formula)
 
         assert element.text is None
         assert element.find("ARGUMENT-REF") is None
@@ -78,7 +78,7 @@ class TestWriteTDEventOccurrenceExpressionFormula:
         formula = self._build_full(parent)
 
         element = ET.Element("FORMULA")
-        ARXMLWriter().writeTDEventOccurrenceExpressionFormula(element, formula)
+        ARXMLWriterR4_0_3().writeTDEventOccurrenceExpressionFormula(element, formula)
 
         xml_str = ET.tostring(element).decode()
         idx = xml_str.find(">")
@@ -115,7 +115,7 @@ class TestWriteTDEventOccurrenceExpression:
         expression = self._build_full(parent)
 
         element = ET.Element("OCCURRENCE-EXPRESSION")
-        ARXMLWriter().writeTDEventOccurrenceExpression(element, expression)
+        ARXMLWriterR4_0_3().writeTDEventOccurrenceExpression(element, expression)
 
         arguments_tag = element.find("ARGUMENTS")
         assert arguments_tag is not None
@@ -131,7 +131,7 @@ class TestWriteTDEventOccurrenceExpression:
 
     def test_write_empty_omits_wrappers(self):
         element = ET.Element("OCCURRENCE-EXPRESSION")
-        ARXMLWriter().writeTDEventOccurrenceExpression(element, TDEventOccurrenceExpression())
+        ARXMLWriterR4_0_3().writeTDEventOccurrenceExpression(element, TDEventOccurrenceExpression())
 
         assert element.find("ARGUMENTS") is None
         assert element.find("FORMULA") is None
@@ -143,7 +143,7 @@ class TestWriteTDEventOccurrenceExpression:
         expression = self._build_full(parent)
 
         element = ET.Element("OCCURRENCE-EXPRESSION")
-        ARXMLWriter().writeTDEventOccurrenceExpression(element, expression)
+        ARXMLWriterR4_0_3().writeTDEventOccurrenceExpression(element, expression)
 
         xml_str = ET.tostring(element).decode()
         idx = xml_str.find(">")
@@ -184,7 +184,7 @@ class TestWriteTDEventOccurrenceExpression:
         argument.setOperationArgumentInstanceIRef(iref)
 
         element = ET.Element("OCCURRENCE-EXPRESSION")
-        ARXMLWriter().writeTDEventOccurrenceExpression(element, expression)
+        ARXMLWriterR4_0_3().writeTDEventOccurrenceExpression(element, expression)
 
         arguments_tag = element.find("ARGUMENTS")
         assert arguments_tag is not None
@@ -244,7 +244,7 @@ class TestWriteTimingDescriptionEvent:
         event = self._build_full(parent)
 
         element = ET.Element("TD-EVENT-VFB")
-        ARXMLWriter().writeTimingDescriptionEvent(element, event)
+        ARXMLWriterR4_0_3().writeTimingDescriptionEvent(element, event)
 
         assert element.find("SHORT-NAME").text == "TDEvent1"
         clock_ref = element.find("CLOCK-REFERENCE-REF")
@@ -259,7 +259,7 @@ class TestWriteTimingDescriptionEvent:
         event = self._build_full(parent)
 
         element = ET.Element("TD-EVENT-VFB")
-        ARXMLWriter().writeTimingDescriptionEvent(element, event)
+        ARXMLWriterR4_0_3().writeTimingDescriptionEvent(element, event)
 
         xml_str = ET.tostring(element).decode()
         idx = xml_str.find(">")
@@ -294,7 +294,7 @@ class TestWriteTimingDescriptionEventChain:
         chain = self._build_full(parent)
 
         element = ET.Element("TIMING-DESCRIPTION-EVENT-CHAIN")
-        ARXMLWriter().writeTimingDescriptionEventChain(element, chain)
+        ARXMLWriterR4_0_3().writeTimingDescriptionEventChain(element, chain)
 
         assert element.find("SHORT-NAME").text == "Chain1"
         assert element.find("IS-PIPELINING-PERMITTED").text == "true"
@@ -310,7 +310,7 @@ class TestWriteTimingDescriptionEventChain:
         chain = self._build_full(parent)
 
         element = ET.Element("TIMING-DESCRIPTION-EVENT-CHAIN")
-        ARXMLWriter().writeTimingDescriptionEventChain(element, chain)
+        ARXMLWriterR4_0_3().writeTimingDescriptionEventChain(element, chain)
 
         xml_str = ET.tostring(element).decode()
         idx = xml_str.find(">")
@@ -359,7 +359,7 @@ class TestWriteTDEventVfbDirectUse:
         extension = self._build_full(parent)
 
         element = ET.Element("SWC-TIMING")
-        ARXMLWriter().writeTimingExtension(element, extension)
+        ARXMLWriterR4_0_3().writeTimingExtension(element, extension)
 
         descriptions_tag = element.find("TIMING-DESCRIPTIONS")
         assert descriptions_tag is not None
@@ -379,7 +379,7 @@ class TestWriteTDEventVfbDirectUse:
         extension.addTimingDescription(event)
 
         element = ET.Element("SWC-TIMING")
-        ARXMLWriter().writeTimingExtension(element, extension)
+        ARXMLWriterR4_0_3().writeTimingExtension(element, extension)
 
         event_tag = element.find("TIMING-DESCRIPTIONS/TD-EVENT-VFB")
         assert event_tag is not None
@@ -391,7 +391,7 @@ class TestWriteTDEventVfbDirectUse:
         extension = self._build_full(parent)
 
         element = ET.Element("SWC-TIMING")
-        ARXMLWriter().writeTimingExtension(element, extension)
+        ARXMLWriterR4_0_3().writeTimingExtension(element, extension)
 
         reloaded = SwcTiming(parent, "Timing")
         ARXMLParser().readTimingExtension(self._round_trip(element), reloaded)

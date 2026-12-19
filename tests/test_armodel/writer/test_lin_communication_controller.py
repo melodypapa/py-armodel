@@ -21,7 +21,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, String
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreTopology import EcuInstance
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -58,7 +58,7 @@ def _new_instance_with_master(short_name="ctrl"):
 
 def _write_and_reread(instance):
     parent = ET.Element("ECU-INSTANCE")
-    ARXMLWriter().writeEcuInstanceCommControllers(parent, instance)
+    ARXMLWriterR4_0_3().writeEcuInstanceCommControllers(parent, instance)
     root = ET.fromstring("<ROOT xmlns='%s'>%s</ROOT>" % (NS, ET.tostring(parent).decode("utf-8")))
 
     pkg = AUTOSAR.getInstance().createARPackage("Parsed")
@@ -72,7 +72,7 @@ class TestWriteLinCommunicationController:
         _, controller = _new_instance_with_master()
 
         parent = _parent()
-        ARXMLWriter().writeLinCommunicationController(parent, controller)
+        ARXMLWriterR4_0_3().writeLinCommunicationController(parent, controller)
 
         assert len(parent) == 0
 
@@ -82,7 +82,7 @@ class TestWriteLinCommunicationController:
         controller.setProtocolVersion(_string("LIN22"))
 
         parent = _parent()
-        ARXMLWriter().writeLinCommunicationController(parent, controller)
+        ARXMLWriterR4_0_3().writeLinCommunicationController(parent, controller)
 
         assert parent.find("PROTOCOL-VERSION").text == "LIN22"
         children = [child.tag for child in parent]
@@ -93,7 +93,7 @@ class TestWriteLinCommunicationController:
         controller.setWakeUpByControllerSupported(_boolean(True))
 
         parent = _parent()
-        ARXMLWriter().writeLinCommunicationController(parent, controller)
+        ARXMLWriterR4_0_3().writeLinCommunicationController(parent, controller)
 
         assert len(parent.findall("WAKE-UP-BY-CONTROLLER-SUPPORTED")) == 1
 

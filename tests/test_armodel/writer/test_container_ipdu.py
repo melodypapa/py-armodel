@@ -19,7 +19,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
     RxAcceptContainedIPduEnum,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -53,7 +53,7 @@ class TestWriteContainerIPdu:
     def test_empty(self):
         ipdu = ContainerIPdu(None, "CIP1")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeContainerIPdu(parent, ipdu)
+        ARXMLWriterR4_0_3().writeContainerIPdu(parent, ipdu)
 
         node = parent.find("CONTAINER-I-PDU")
         assert node is not None
@@ -85,7 +85,7 @@ class TestWriteContainerIPdu:
         ipdu.setUnusedBitPattern(_positive(255))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeContainerIPdu(parent, ipdu)
+        ARXMLWriterR4_0_3().writeContainerIPdu(parent, ipdu)
 
         node = parent.find("CONTAINER-I-PDU")
         tags = [child.tag for child in node]
@@ -118,7 +118,7 @@ class TestWriteContainerIPdu:
         ipdu.setThresholdSize(_positive(100))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeContainerIPdu(parent, ipdu)
+        ARXMLWriterR4_0_3().writeContainerIPdu(parent, ipdu)
 
         reloaded = ContainerIPdu(None, "CIP1")
         ARXMLParser().readContainerIPdu(_with_ns(parent)[0], reloaded)
@@ -137,7 +137,7 @@ class TestWriteContainerIPdu:
         ipdu.setRxAcceptContainedIPdu(rx_accept)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeARPackageElements(parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, pkg)
 
         node = parent.find("ELEMENTS/CONTAINER-I-PDU")
         assert node is not None

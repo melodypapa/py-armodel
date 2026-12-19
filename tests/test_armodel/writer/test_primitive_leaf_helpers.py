@@ -37,7 +37,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     UriString,
 )
 from armodel.validation.validator import ARXMLValidator
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -49,7 +49,7 @@ class TestCategoryStringLeaf:
         value.timestamp = "2023-05-05T00:00:00Z"
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalCategoryString(element, "CATEGORY", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalCategoryString(element, "CATEGORY", value)
 
         written = element.find("CATEGORY")
         assert written is not None
@@ -58,7 +58,7 @@ class TestCategoryStringLeaf:
 
     def test_none_emits_nothing(self):
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalCategoryString(element, "CATEGORY", None)
+        ARXMLWriterR4_0_3().setChildElementOptionalCategoryString(element, "CATEGORY", None)
 
         assert element.find("CATEGORY") is None
 
@@ -70,7 +70,7 @@ class TestMcdIdentifierLeaf:
         value.timestamp = "2023-06-06T00:00:00Z"
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalMcdIdentifier(element, "DISPLAY-IDENTIFIER", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalMcdIdentifier(element, "DISPLAY-IDENTIFIER", value)
 
         written = element.find("DISPLAY-IDENTIFIER")
         assert written is not None
@@ -79,7 +79,7 @@ class TestMcdIdentifierLeaf:
 
     def test_none_emits_nothing(self):
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalMcdIdentifier(element, "DISPLAY-IDENTIFIER", None)
+        ARXMLWriterR4_0_3().setChildElementOptionalMcdIdentifier(element, "DISPLAY-IDENTIFIER", None)
 
         assert element.find("DISPLAY-IDENTIFIER") is None
 
@@ -92,7 +92,7 @@ class TestSymbolStringLeaf:
         value.timestamp = "2023-07-07T00:00:00Z"
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalSymbolString(element, "SYMBOL", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalSymbolString(element, "SYMBOL", value)
 
         written = element.find("SYMBOL")
         assert written is not None
@@ -105,7 +105,7 @@ class TestSymbolStringLeaf:
         value.setValue("Sym")
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalSymbolString(element, "SYMBOL", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalSymbolString(element, "SYMBOL", value)
 
         written = element.find("SYMBOL")
         assert written is not None
@@ -113,7 +113,7 @@ class TestSymbolStringLeaf:
 
     def test_none_emits_nothing(self):
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalSymbolString(element, "SYMBOL", None)
+        ARXMLWriterR4_0_3().setChildElementOptionalSymbolString(element, "SYMBOL", None)
 
         assert element.find("SYMBOL") is None
 
@@ -125,7 +125,7 @@ class TestDiagRequirementIdStringLeaf:
         value.timestamp = "2023-08-08T00:00:00Z"
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalDiagRequirementIdString(element, "DIAG-REQUIREMENT", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalDiagRequirementIdString(element, "DIAG-REQUIREMENT", value)
 
         written = element.find("DIAG-REQUIREMENT")
         assert written is not None
@@ -134,7 +134,7 @@ class TestDiagRequirementIdStringLeaf:
 
     def test_none_emits_nothing(self):
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalDiagRequirementIdString(element, "DIAG-REQUIREMENT", None)
+        ARXMLWriterR4_0_3().setChildElementOptionalDiagRequirementIdString(element, "DIAG-REQUIREMENT", None)
 
         assert element.find("DIAG-REQUIREMENT") is None
 
@@ -146,7 +146,7 @@ class TestIpAddressStringLeaf:
         value.timestamp = "2023-10-10T00:00:00Z"
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalIp4AddressString(element, "IPV-4-ADDRESS", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalIp4AddressString(element, "IPV-4-ADDRESS", value)
 
         written = element.find("IPV-4-ADDRESS")
         assert written is not None
@@ -155,7 +155,7 @@ class TestIpAddressStringLeaf:
 
     def test_none_emits_nothing_ip4(self):
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalIp4AddressString(element, "IPV-4-ADDRESS", None)
+        ARXMLWriterR4_0_3().setChildElementOptionalIp4AddressString(element, "IPV-4-ADDRESS", None)
 
         assert element.find("IPV-4-ADDRESS") is None
 
@@ -165,7 +165,7 @@ class TestIpAddressStringLeaf:
         value.timestamp = "2023-10-10T00:00:00Z"
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalIp6AddressString(element, "IPV-6-ADDRESS", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalIp6AddressString(element, "IPV-6-ADDRESS", value)
 
         written = element.find("IPV-6-ADDRESS")
         assert written is not None
@@ -174,7 +174,7 @@ class TestIpAddressStringLeaf:
 
     def test_none_emits_nothing(self):
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalIp6AddressString(element, "IPV-6-ADDRESS", None)
+        ARXMLWriterR4_0_3().setChildElementOptionalIp6AddressString(element, "IPV-6-ADDRESS", None)
 
         assert element.find("IPV-6-ADDRESS") is None
 
@@ -186,7 +186,7 @@ class TestDateTimeLeaf:
         value.timestamp = "2023-11-11T00:00:00Z"
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalDateTime(element, "DATE", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalDateTime(element, "DATE", value)
 
         written = element.find("DATE")
         assert written is not None
@@ -198,7 +198,7 @@ class TestDateTimeLeaf:
         value = DateTime().setValue("2009-07-23")
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalDateTime(element, "DATE", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalDateTime(element, "DATE", value)
 
         written = element.find("DATE")
         assert written is not None
@@ -206,7 +206,7 @@ class TestDateTimeLeaf:
 
     def test_none_emits_nothing(self):
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalDateTime(element, "DATE", None)
+        ARXMLWriterR4_0_3().setChildElementOptionalDateTime(element, "DATE", None)
 
         assert element.find("DATE") is None
 
@@ -218,7 +218,7 @@ class TestRegularExpressionLeaf:
         value.timestamp = "2023-12-12T00:00:00Z"
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalRegularExpression(element, "PATTERN", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalRegularExpression(element, "PATTERN", value)
 
         written = element.find("PATTERN")
         assert written is not None
@@ -230,7 +230,7 @@ class TestRegularExpressionLeaf:
         value = RegularExpression().setValue("critical|significant|minor|low")
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalRegularExpression(element, "REGULAR-EXPRESSION", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalRegularExpression(element, "REGULAR-EXPRESSION", value)
 
         written = element.find("REGULAR-EXPRESSION")
         assert written is not None
@@ -238,7 +238,7 @@ class TestRegularExpressionLeaf:
 
     def test_none_emits_nothing(self):
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalRegularExpression(element, "PATTERN", None)
+        ARXMLWriterR4_0_3().setChildElementOptionalRegularExpression(element, "PATTERN", None)
 
         assert element.find("PATTERN") is None
 
@@ -250,7 +250,7 @@ class TestRevisionLabelStringLeaf:
         value.timestamp = "2024-01-14T00:00:00Z"
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalRevisionLabelString(element, "REVISION-LABEL", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalRevisionLabelString(element, "REVISION-LABEL", value)
 
         written = element.find("REVISION-LABEL")
         assert written is not None
@@ -262,7 +262,7 @@ class TestRevisionLabelStringLeaf:
         value = RevisionLabelString().setValue("4.0.0;12")
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalRevisionLabelString(element, "REVISION-LABEL", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalRevisionLabelString(element, "REVISION-LABEL", value)
 
         written = element.find("REVISION-LABEL")
         assert written is not None
@@ -270,7 +270,7 @@ class TestRevisionLabelStringLeaf:
 
     def test_none_emits_nothing(self):
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalRevisionLabelString(element, "REVISION-LABEL", None)
+        ARXMLWriterR4_0_3().setChildElementOptionalRevisionLabelString(element, "REVISION-LABEL", None)
 
         assert element.find("REVISION-LABEL") is None
 
@@ -282,7 +282,7 @@ class TestStrongRevisionLabelStringLeaf:
         value.timestamp = "2026-10-14T00:00:00Z"
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalStrongRevisionLabelString(element, "VERSION", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalStrongRevisionLabelString(element, "VERSION", value)
 
         written = element.find("VERSION")
         assert written is not None
@@ -294,7 +294,7 @@ class TestStrongRevisionLabelStringLeaf:
         value = StrongRevisionLabelString().setValue("1.0.0+20130313144700")
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalStrongRevisionLabelString(element, "VERSION", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalStrongRevisionLabelString(element, "VERSION", value)
 
         written = element.find("VERSION")
         assert written is not None
@@ -305,7 +305,7 @@ class TestStrongRevisionLabelStringLeaf:
         value = StrongRevisionLabelString().setValue("1.0.0-beta+exp.sha.5114f85")
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalStrongRevisionLabelString(element, "VERSION", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalStrongRevisionLabelString(element, "VERSION", value)
 
         written = element.find("VERSION")
         assert written is not None
@@ -313,7 +313,7 @@ class TestStrongRevisionLabelStringLeaf:
 
     def test_none_emits_nothing(self):
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalStrongRevisionLabelString(element, "VERSION", None)
+        ARXMLWriterR4_0_3().setChildElementOptionalStrongRevisionLabelString(element, "VERSION", None)
 
         assert element.find("VERSION") is None
 
@@ -325,7 +325,7 @@ class TestCseCodeTypeLeaf:
         value.timestamp = "2026-10-17T00:00:00Z"
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalCseCodeType(element, "CSE-CODE", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalCseCodeType(element, "CSE-CODE", value)
 
         written = element.find("CSE-CODE")
         assert written is not None
@@ -335,7 +335,7 @@ class TestCseCodeTypeLeaf:
     def test_writes_zero_value(self):
         """`0` is the unsignedInt lower bound and the value the existing MultidimensionalTime fixtures use."""
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalCseCodeType(element, "CSE-CODE", CseCodeType().setValue("0"))
+        ARXMLWriterR4_0_3().setChildElementOptionalCseCodeType(element, "CSE-CODE", CseCodeType().setValue("0"))
 
         written = element.find("CSE-CODE")
         assert written is not None
@@ -344,7 +344,7 @@ class TestCseCodeTypeLeaf:
     def test_writes_unsigned_int_max_value(self):
         """`4294967295` is xsd:unsignedInt's inclusive upper bound — the constraint CSE-CODE-TYPE-STRING--SIMPLE actually applies."""
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalCseCodeType(element, "CSE-CODE", CseCodeType().setValue("4294967295"))
+        ARXMLWriterR4_0_3().setChildElementOptionalCseCodeType(element, "CSE-CODE", CseCodeType().setValue("4294967295"))
 
         written = element.find("CSE-CODE")
         assert written is not None
@@ -352,7 +352,7 @@ class TestCseCodeTypeLeaf:
 
     def test_none_emits_nothing(self):
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalCseCodeType(element, "CSE-CODE", None)
+        ARXMLWriterR4_0_3().setChildElementOptionalCseCodeType(element, "CSE-CODE", None)
 
         assert element.find("CSE-CODE") is None
 
@@ -396,7 +396,7 @@ class TestCseCodeTypeXsdValidation:
         package = ET.Element("AR-PACKAGE")
         short_name = ET.SubElement(package, "SHORT-NAME")
         short_name.text = "P"
-        ARXMLWriter().writeEcuTiming(ET.SubElement(package, "ELEMENTS"), timing)
+        ARXMLWriterR4_0_3().writeEcuTiming(ET.SubElement(package, "ELEMENTS"), timing)
         return package
 
     def test_emitted_cse_code_shape_validates_against_bundled_schema(self):
@@ -432,7 +432,7 @@ class TestUriStringLeaf:
         value.timestamp = "2026-10-15T00:00:00Z"
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalUriString(element, "URI", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalUriString(element, "URI", value)
 
         written = element.find("URI")
         assert written is not None
@@ -444,7 +444,7 @@ class TestUriStringLeaf:
         value = UriString().setValue("ldap://example.com/Role")
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalUriString(element, "LDAP-URL", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalUriString(element, "LDAP-URL", value)
 
         written = element.find("LDAP-URL")
         assert written is not None
@@ -452,7 +452,7 @@ class TestUriStringLeaf:
 
     def test_none_emits_nothing(self):
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalUriString(element, "URI", None)
+        ARXMLWriterR4_0_3().setChildElementOptionalUriString(element, "URI", None)
 
         assert element.find("URI") is None
 
@@ -464,7 +464,7 @@ class TestEnumLeaf:
         value.timestamp = "2024-01-01T00:00:00Z"
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalEnumValue(element, "DTC-KIND", value)
+        ARXMLWriterR4_0_3().setChildElementOptionalEnumValue(element, "DTC-KIND", value)
 
         written = element.find("DTC-KIND")
         assert written is not None
@@ -473,6 +473,6 @@ class TestEnumLeaf:
 
     def test_none_emits_nothing(self):
         element = ET.Element("ROOT")
-        ARXMLWriter().setChildElementOptionalEnumValue(element, "DTC-KIND", None)
+        ARXMLWriterR4_0_3().setChildElementOptionalEnumValue(element, "DTC-KIND", None)
 
         assert element.find("DTC-KIND") is None

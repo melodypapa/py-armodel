@@ -12,7 +12,7 @@ import pytest
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import TlvDataIdDefinition
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -41,7 +41,7 @@ def test_write_tlv_data_id_definition_full():
     tlv.setTlvRecordElementRef(_ref("/DataType/record", "APPLICATION-RECORD-ELEMENT"))
 
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeTlvDataIdDefinition(parent, tlv)
+    ARXMLWriterR4_0_3().writeTlvDataIdDefinition(parent, tlv)
 
     assert parent[0].tag == "TLV-DATA-ID-DEFINITION"
     children = list(parent[0])
@@ -63,7 +63,7 @@ def test_write_tlv_data_id_definition_full():
 def test_write_tlv_data_id_definition_empty_omits_children():
     tlv = TlvDataIdDefinition()
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeTlvDataIdDefinition(parent, tlv)
+    ARXMLWriterR4_0_3().writeTlvDataIdDefinition(parent, tlv)
 
     assert parent[0].tag == "TLV-DATA-ID-DEFINITION"
     assert len(list(parent[0])) == 0

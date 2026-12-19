@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import DataPrototypeInSystemInstanceRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _ref(dest: str, value: str) -> RefType:
@@ -37,12 +37,12 @@ class TestWriteDataPrototypeInSystemInstanceRef:
     """Field-value tests for writeDataPrototypeInSystemInstanceRef."""
 
     def test_validation_is_on(self):
-        assert ARXMLWriter().options["validate"] is not False
+        assert ARXMLWriterR4_0_3().options["validate"] is not False
         assert ARXMLParser().options["validate"] is not False
 
     def test_write_field_values_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDataPrototypeInSystemInstanceRef(parent, "DATA-PROTOTYPE-IREF", _populated_iref())
+        ARXMLWriterR4_0_3().writeDataPrototypeInSystemInstanceRef(parent, "DATA-PROTOTYPE-IREF", _populated_iref())
 
         iref_element = parent.find("DATA-PROTOTYPE-IREF")
         assert iref_element is not None
@@ -66,7 +66,7 @@ class TestWriteDataPrototypeInSystemInstanceRef:
 
     def test_write_unset_fields_omits_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDataPrototypeInSystemInstanceRef(parent, "DATA-PROTOTYPE-IREF", DataPrototypeInSystemInstanceRef())
+        ARXMLWriterR4_0_3().writeDataPrototypeInSystemInstanceRef(parent, "DATA-PROTOTYPE-IREF", DataPrototypeInSystemInstanceRef())
         iref_element = parent.find("DATA-PROTOTYPE-IREF")
         assert iref_element is not None
         assert len(list(iref_element)) == 0
@@ -74,7 +74,7 @@ class TestWriteDataPrototypeInSystemInstanceRef:
     def test_write_then_read_preserves_field_values(self):
         ns = "http://autosar.org/schema/r4.0"
         parent = ET.Element("PARENT", {"xmlns": ns})
-        ARXMLWriter().writeDataPrototypeInSystemInstanceRef(parent, "DATA-PROTOTYPE-IREF", _populated_iref())
+        ARXMLWriterR4_0_3().writeDataPrototypeInSystemInstanceRef(parent, "DATA-PROTOTYPE-IREF", _populated_iref())
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
         iref = ARXMLParser().readDataPrototypeInSystemInstanceRef(reparsed.find("{%s}DATA-PROTOTYPE-IREF" % ns))
         assert iref.getContextRootCompositionRef().getValue() == "/AUTOSAR/System/RootSwComposition"

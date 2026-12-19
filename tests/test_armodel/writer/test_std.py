@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, String, UriString
 from armodel.models.M2.MSR.Documentation.BlockElements import Url
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Std
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 STD_MEMBERS = ("SUBTITLE", "STATE", "DATE", "URL", "POSITION")
 
@@ -20,7 +20,7 @@ class TestStdWriter:
         std.setUrl(Url().setValue(UriString().setValue("https://example.com/std")))
         parent = ET.Element("PARENT")
 
-        ARXMLWriter().setStd(parent, "STD", std)
+        ARXMLWriterR4_0_3().setStd(parent, "STD", std)
 
         written = parent.find("STD")
         assert written is not None
@@ -37,7 +37,7 @@ class TestStdWriter:
         std.setState(String().setValue("final"))
         parent = ET.Element("PARENT")
 
-        ARXMLWriter().setStd(parent, "STD", std)
+        ARXMLWriterR4_0_3().setStd(parent, "STD", std)
 
         written = parent.find("STD")
         assert [child.tag for child in written if child.tag in STD_MEMBERS] == ["STATE"]
@@ -45,6 +45,6 @@ class TestStdWriter:
     def test_write_std_omits_none(self):
         parent = ET.Element("PARENT")
 
-        ARXMLWriter().setStd(parent, "STD", None)
+        ARXMLWriterR4_0_3().setStd(parent, "STD", None)
 
         assert parent.find("STD") is None

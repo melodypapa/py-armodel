@@ -9,12 +9,12 @@ import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.BusMirror import BusMirrorChannel
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestBusMirrorChannelWriter:
     def test_write_full_element_order_and_values(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         channel = BusMirrorChannel()
         channel.setBusMirrorNetworkId(PositiveInteger().setValue("512"))
         ref = RefType().setValue("/BusMirror/CanPhysicalChannel")
@@ -34,7 +34,7 @@ class TestBusMirrorChannelWriter:
         assert ref_element.attrib["DEST"] == "CAN-PHYSICAL-CHANNEL"
 
     def test_write_none_channel_omitted(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
 
         parent = ET.Element("PARENT")
         writer.setBusMirrorChannel(parent, "SOURCE-CHANNEL", None)
@@ -42,7 +42,7 @@ class TestBusMirrorChannelWriter:
         assert parent.find("SOURCE-CHANNEL") is None
 
     def test_write_channels_wrapper_omitted_when_ref_unset(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         channel = BusMirrorChannel()
         channel.setBusMirrorNetworkId(PositiveInteger().setValue("1"))
 

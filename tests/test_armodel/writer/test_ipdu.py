@@ -22,7 +22,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
     IPdu,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -75,7 +75,7 @@ def _populate(ipdu: IPdu):
 
 def _write(ipdu: IPdu) -> ET.Element:
     parent = ET.Element("I-PDU")
-    ARXMLWriter().writeIPdu(parent, ipdu)
+    ARXMLWriterR4_0_3().writeIPdu(parent, ipdu)
     return parent
 
 

@@ -1,5 +1,5 @@
 """
-Tests for ARXMLWriter class
+Tests for ARXMLWriterR4_0_3 class
 """
 
 import xml.etree.cElementTree as ET
@@ -49,26 +49,26 @@ from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LLon
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName, MultiLanguageOverviewParagraph, MultiLanguagePlainText
 from armodel.models.M2.MSR.Documentation.TextModel.SingleLanguageData import SingleLanguageLongName
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestARXMLWriterBasicMethods:
-    """Test basic ARXMLWriter methods"""
+    """Test basic ARXMLWriterR4_0_3 methods"""
 
     def test_initialization(self):
-        """Test ARXMLWriter initialization"""
-        writer = ARXMLWriter()
+        """Test ARXMLWriterR4_0_3 initialization"""
+        writer = ARXMLWriterR4_0_3()
         assert writer is not None
         assert writer.options["warning"] is False
 
     def test_initialization_with_warning_option(self):
-        """Test ARXMLWriter initialization with warning option"""
-        writer = ARXMLWriter(options={"warning": True})
+        """Test ARXMLWriterR4_0_3 initialization with warning option"""
+        writer = ARXMLWriterR4_0_3(options={"warning": True})
         assert writer.options["warning"] is True
 
     def test_set_short_name(self):
         """Test setShortName method"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         result = writer.setShortName(parent, "TestName")
@@ -81,7 +81,7 @@ class TestARXMLWriterBasicMethods:
 
     def test_set_child_limit_element_with_limit(self):
         """Test setChildLimitElement with a valid Limit"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         limit = Limit()
@@ -98,7 +98,7 @@ class TestARXMLWriterBasicMethods:
 
     def test_set_child_limit_element_without_interval_type(self):
         """Test setChildLimitElement without interval type"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         limit = Limit()
@@ -114,7 +114,7 @@ class TestARXMLWriterBasicMethods:
 
     def test_set_child_limit_element_none(self):
         """Test setChildLimitElement with None"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         writer.setChildLimitElement(parent, "TEST-LIMIT", None)
@@ -123,7 +123,7 @@ class TestARXMLWriterBasicMethods:
 
     def test_write_referrable(self):
         """Test writeReferrable method"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         autosar = AUTOSAR.getInstance()
 
         pkg = autosar.createARPackage("TestPackage")
@@ -144,7 +144,7 @@ class TestARXMLWriterSdgMethods:
 
     def test_write_sds_with_single_sd(self):
         """Test writeSds with a single SD"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         contents = SdgContents()
@@ -163,7 +163,7 @@ class TestARXMLWriterSdgMethods:
 
     def test_write_sds_with_multiple_sds(self):
         """Test writeSds with multiple SDs"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         contents = SdgContents()
@@ -182,7 +182,7 @@ class TestARXMLWriterSdgMethods:
 
     def test_write_sdg_caption_with_caption(self):
         """Test writeSdgCaption with caption"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         sdg = Sdg()
@@ -196,7 +196,7 @@ class TestARXMLWriterSdgMethods:
 
     def test_write_sdg_sdx_refs_with_refs(self):
         """Test writeSdgSdxRefs with references"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         contents = SdgContents()
@@ -213,7 +213,7 @@ class TestARXMLWriterSdgMethods:
 
     def test_set_sdg_basic(self):
         """Test setSdg with basic SDG"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         sdg = Sdg()
@@ -233,7 +233,7 @@ class TestARXMLWriterSdgMethods:
 
     def test_set_sdg_none(self):
         """Test setSdg with None"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         writer.setSdg(parent, None)
@@ -242,7 +242,7 @@ class TestARXMLWriterSdgMethods:
 
     def test_set_sdg_empty_gid(self):
         """Test setSdg with empty GID"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         sdg = Sdg()
@@ -260,7 +260,7 @@ class TestARXMLWriterSdgMethods:
 
     def test_write_admin_data_sdgs_with_sdgs(self):
         """Test writeAdminDataSdgs with SDGs"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         admin_data = AdminData()
@@ -281,7 +281,7 @@ class TestARXMLWriterSdgMethods:
 
     def test_write_admin_data_sdgs_empty(self):
         """Test writeAdminDataSdgs with empty SDGs list"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         admin_data = AdminData()
@@ -293,11 +293,11 @@ class TestARXMLWriterSdgMethods:
 
 
 class TestARXMLWriterIntegration:
-    """Integration tests for ARXMLWriter"""
+    """Integration tests for ARXMLWriterR4_0_3"""
 
     def test_write_simple_arxml_structure(self):
         """Test writing a simple ARXML structure"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
 
         autosar = AUTOSAR.getInstance()
         autosar.clear()
@@ -314,7 +314,7 @@ class TestARXMLWriterIntegration:
 
     def test_write_multiple_elements(self):
         """Test writing multiple elements"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
 
         autosar = AUTOSAR.getInstance()
         autosar.clear()
@@ -340,7 +340,7 @@ class TestARXMLWriterIntegration:
 
     def test_write_nv_data_interface(self):
         """Test writing NV-DATA-INTERFACE structure."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
 
         autosar = AUTOSAR.getInstance()
         autosar.clear()
@@ -371,7 +371,7 @@ class TestARXMLWriterLanguageSpecificMethods:
 
     def test_set_language_specific_with_l_attribute(self):
         """Test setLanguageSpecific with L attribute"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         specific = LPlainText()  # Use concrete subclass instead of abstract base class
@@ -388,7 +388,7 @@ class TestARXMLWriterLanguageSpecificMethods:
 
     def test_set_language_specific_without_l_attribute(self):
         """Test setLanguageSpecific without L attribute"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         specific = LPlainText()  # Use concrete subclass instead of abstract base class
@@ -405,7 +405,7 @@ class TestARXMLWriterLanguageSpecificMethods:
 
     def test_set_l_long_name(self):
         """Test setLLongName method"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         name = LLongName()
@@ -422,7 +422,7 @@ class TestARXMLWriterLanguageSpecificMethods:
 
     def test_set_multi_long_name(self):
         """Test setMultiLongName method"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         long_name = MultilanguageLongName()
@@ -448,7 +448,7 @@ class TestARXMLWriterLanguageSpecificMethods:
 
     def test_set_multi_long_name_roundtrip(self):
         """Write a MultilanguageLongName, reparse it, and assert field values survive."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         long_name = MultilanguageLongName()
@@ -471,7 +471,7 @@ class TestARXMLWriterLanguageSpecificMethods:
 
     def test_set_multi_long_name_none(self):
         """Test setMultiLongName with None"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         writer.setMultiLongName(parent, "LONG-NAME", None)
@@ -480,7 +480,7 @@ class TestARXMLWriterLanguageSpecificMethods:
 
     def test_set_single_language_long_name(self):
         """Test setSingleLanguageLongName method"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         name = SingleLanguageLongName()
@@ -495,7 +495,7 @@ class TestARXMLWriterLanguageSpecificMethods:
 
     def test_set_single_language_long_name_roundtrip(self):
         """Write a SingleLanguageLongName, reparse it, and assert field values survive."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         name = SingleLanguageLongName()
@@ -512,7 +512,7 @@ class TestARXMLWriterLanguageSpecificMethods:
 
     def test_set_single_language_long_name_inline_roundtrip(self):
         """SUP/SUB attributes and E/IE/TT inline elements survive a round-trip."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         name = SingleLanguageLongName()
@@ -536,7 +536,7 @@ class TestARXMLWriterLanguageSpecificMethods:
 
     def test_set_single_language_long_name_optional_attributes_absent(self):
         """An optional-attribute-free name serializes no inline child elements."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         name = SingleLanguageLongName()
@@ -560,7 +560,7 @@ class TestARXMLWriterLanguageSpecificMethods:
 
     def test_set_l_overview_paragraph(self):
         """Test setLOverviewParagraph method"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         name = LOverviewParagraph()
@@ -577,7 +577,7 @@ class TestARXMLWriterLanguageSpecificMethods:
 
     def test_set_multi_language_overview_paragraph(self):
         """Test setMultiLanguageOverviewParagraph method"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         paragraph = MultiLanguageOverviewParagraph()
@@ -603,7 +603,7 @@ class TestARXMLWriterLanguageSpecificMethods:
 
     def test_set_multi_language_overview_paragraph_none(self):
         """Test setMultiLanguageOverviewParagraph with None"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         writer.setMultiLanguageOverviewParagraph(parent, "PARAGRAPH", None)
@@ -612,7 +612,7 @@ class TestARXMLWriterLanguageSpecificMethods:
 
     def test_write_multilanguage_referrable(self):
         """Test writeMultilanguageReferrable method"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         autosar = AUTOSAR.getInstance()
 
         pkg = autosar.createARPackage("TestPackage")
@@ -630,7 +630,7 @@ class TestARXMLWriterLanguageSpecificMethods:
 
     def test_write_single_language_referrable(self):
         """Test writeSingleLanguageReferrable method and LONG-NAME-1 round-trip."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         class ConcreteSingleLanguageReferrable(SingleLanguageReferrable):
@@ -659,7 +659,7 @@ class TestARXMLWriterLanguageSpecificMethods:
 
     def test_write_single_language_referrable_without_long_name1(self):
         """No LONG-NAME-1 element is emitted when longName1 is None."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         class ConcreteSingleLanguageReferrable(SingleLanguageReferrable):
@@ -674,7 +674,7 @@ class TestARXMLWriterLanguageSpecificMethods:
 
     def test_set_l_plain_text(self):
         """Test setLPlainText method"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         text = LPlainText()
@@ -691,7 +691,7 @@ class TestARXMLWriterLanguageSpecificMethods:
 
     def test_set_multi_language_plain_text(self):
         """Test setMultiLanguagePlainText method"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         paragraph = MultiLanguagePlainText()
@@ -717,7 +717,7 @@ class TestARXMLWriterLanguageSpecificMethods:
 
     def test_set_multi_language_plain_text_none(self):
         """Test setMultiLanguagePlainText with None"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         writer.setMultiLanguagePlainText(parent, "TEXT", None)
@@ -730,7 +730,7 @@ class TestARXMLWriterDocRevisionMethods:
 
     def test_write_modification(self):
         """Test writeModification method"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         modification = Modification()
@@ -763,7 +763,7 @@ class TestARXMLWriterDocRevisionMethods:
 
     def test_write_modification_none(self):
         """Test writeModification with None"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         writer.writeModification(parent, None)
@@ -772,7 +772,7 @@ class TestARXMLWriterDocRevisionMethods:
 
     def test_write_doc_revision(self):
         """Test writeDocRevision method"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         revision = DocRevision()
@@ -801,7 +801,7 @@ class TestARXMLWriterDocRevisionMethods:
 
     def test_write_doc_revision_none(self):
         """Test writeDocRevision with None"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         writer.writeDocRevision(parent, None)
@@ -810,7 +810,7 @@ class TestARXMLWriterDocRevisionMethods:
 
     def test_set_admin_data(self):
         """Test setAdminData method"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         admin_data = AdminData()
@@ -830,7 +830,7 @@ class TestARXMLWriterDocRevisionMethods:
 
     def test_set_admin_data_none(self):
         """Test setAdminData with None"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         writer.setAdminData(parent, None)
@@ -843,7 +843,7 @@ class TestARXMLWriterValueSpecMethods:
 
     def test_write_text_value_specification(self):
         """Test writeTextValueSpecification method"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         value_spec = TextValueSpecification()
@@ -862,7 +862,7 @@ class TestARXMLWriterValueSpecMethods:
 
     def test_write_text_value_specification_none(self):
         """Test writeTextValueSpecification with None"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         writer.writeTextValueSpecification(parent, None)
@@ -871,7 +871,7 @@ class TestARXMLWriterValueSpecMethods:
 
     def test_write_numerical_value_specification(self):
         """Test writeNumericalValueSpecification method"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         value_spec = NumericalValueSpecification()
@@ -892,7 +892,7 @@ class TestARXMLWriterValueSpecMethods:
 
     def test_write_numerical_value_specification_none(self):
         """Test writeNumericalValueSpecification with None"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         writer.writeNumericalValueSpecification(parent, None)
@@ -901,7 +901,7 @@ class TestARXMLWriterValueSpecMethods:
 
     def test_set_constant_reference(self):
         """Test setConstantReference method"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         value_spec = ConstantReference()
@@ -920,7 +920,7 @@ class TestARXMLWriterValueSpecMethods:
 
     def test_write_reference_value_specification(self):
         """Test writeReferenceValueSpecification method"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         value_spec = ReferenceValueSpecification()
@@ -952,7 +952,7 @@ class TestARXMLWriterValueSpecMethods:
 
     def test_write_numerical_rule_based_value_specification(self):
         """Test writeNumericalRuleBasedValueSpecification method"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         value_spec = NumericalRuleBasedValueSpecification()
@@ -974,7 +974,7 @@ class TestARXMLWriterValueSpecMethods:
 
     def test_write_numerical_rule_based_value_specification_empty(self):
         """Test writeNumericalRuleBasedValueSpecification without ruleBasedValues"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         value_spec = NumericalRuleBasedValueSpecification()
@@ -988,7 +988,7 @@ class TestARXMLWriterValueSpecMethods:
 
     def test_set_child_value_specification_numerical_rule_based_dispatch(self):
         """Test setChildValueSpecification dispatches NumericalRuleBasedValueSpecification"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         value_spec = NumericalRuleBasedValueSpecification()
@@ -1003,7 +1003,7 @@ class TestARXMLWriterValueSpecMethods:
         assert spec_element.find("RULE-BASED-VALUES/RULE").text == "FILL_UNTIL_END"
 
     def test_write_array_value_specification_writes_partial_initialization_count(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
         array_spec = ArrayValueSpecification()
         array_spec.setIntendedPartialInitializationCount(PositiveInteger().setValue(3))
@@ -1014,7 +1014,7 @@ class TestARXMLWriterValueSpecMethods:
 
     def test_write_array_value_specification_numerical_rule_based_dispatch(self):
         """Test writeArrayValueSpecification dispatches NumericalRuleBasedValueSpecification elements"""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
         array_spec = ArrayValueSpecification()
@@ -1036,7 +1036,7 @@ class TestARXMLWriterSwSystemconstMethods:
 
     def test_write_sw_systemconst_basic(self):
         """Test writeSwSystemconst with only short name."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         autosar = AUTOSAR.getInstance()
         autosar.clear()
 
@@ -1058,7 +1058,7 @@ class TestARXMLWriterSwSystemconstMethods:
 
     def test_write_sw_systemconst_with_sw_data_def_props(self):
         """Test writeSwSystemconst with SW-DATA-DEF-PROPS content."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         autosar = AUTOSAR.getInstance()
         autosar.clear()
 
@@ -1120,7 +1120,7 @@ class TestARXMLWriterSwCalprmAxisMethods:
 
     def test_setSwCalprmAxis_individual_type_props(self):
         """MAX-GRADIENT and MONOTONY shall be written inside SW-AXIS-INDIVIDUAL (MONOTONY as the UPPERCASE XSD wire token)."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         root = ET.Element("SW-CALPRM-AXIS-SET")
         writer.setSwCalprmAxis(root, self._build_individual_axis())
 
@@ -1135,7 +1135,7 @@ class TestARXMLWriterSwCalprmAxisMethods:
 
     def test_setSwCalprmAxis_type_props_roundtrip(self):
         """Write then re-parse: maxGradient and monotony survive a round-trip."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         root = ET.Element("SW-CALPRM-AXIS-SET")
         writer.setSwCalprmAxis(root, self._build_individual_axis())
 
@@ -1149,7 +1149,7 @@ class TestARXMLWriterSwCalprmAxisMethods:
 
     def test_setSwCalprmAxis_generic_axis_roundtrip(self):
         """SW-AXIS-GENERIC with type ref and generic params shall be written and round-trip."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         axis = SwCalprmAxis()
         props = SwAxisIndividual()
         generic = SwAxisGeneric()
@@ -1201,7 +1201,7 @@ class TestARXMLWriterSwCalprmAxisMethods:
 
     def test_setSwCalprmAxis_access_and_display_format(self):
         """SW-CALIBRATION-ACCESS and DISPLAY-FORMAT shall be written in XSD sequence order."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         axis = SwCalprmAxis()
         access = SwCalibrationAccessEnum()
         access.setValue(SwCalibrationAccessEnum.READ_ONLY)
@@ -1228,7 +1228,7 @@ class TestARXMLWriterSwSystemconstantValueSetMethods:
 
     def test_write_sw_systemconstant_value_set_basic(self):
         """Test writing SW-SYSTEMCONSTANT-VALUE-SET with one value."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         autosar = AUTOSAR.getInstance()
         autosar.clear()
 
@@ -1272,7 +1272,7 @@ class TestARXMLWriterSwSystemconstantValueSetMethods:
 
     def test_write_sw_systemconstant_value_set_with_annotation(self):
         """Test writing ANNOTATIONS under SW-SYSTEMCONST-VALUE."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         autosar = AUTOSAR.getInstance()
         autosar.clear()
 
@@ -1297,7 +1297,7 @@ class TestARXMLWriterSwSystemconstantValueSetMethods:
     def test_write_sw_systemconst_value_element_order(self):
         """Test that SW-SYSTEMCONST-VALUE children follow the XSD element order
         SW-SYSTEMCONST-REF (sequenceOffset=10) -> VALUE (20) -> ANNOTATIONS (30)."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         autosar = AUTOSAR.getInstance()
         autosar.clear()
 
@@ -1326,7 +1326,7 @@ class TestARXMLWriterSwSystemconstantValueSetMethods:
 
     def test_write_sw_systemconst_value_without_annotations_omits_wrapper(self):
         """Test that a SW-SYSTEMCONST-VALUE without annotations writes no ANNOTATIONS wrapper."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         autosar = AUTOSAR.getInstance()
         autosar.clear()
 
@@ -1381,7 +1381,7 @@ class TestSwSystemconstantValueSetRoundTrip:
     def test_round_trip_fields_preserved(self, tmp_path):
         document = self._build_document()
         output = str(tmp_path / "sw_systemconst_value_roundtrip.arxml")
-        ARXMLWriter().save(output, document)
+        ARXMLWriterR4_0_3().save(output, document)
 
         document_2 = AUTOSAR.getInstance()
         document_2.clear()
@@ -1415,7 +1415,7 @@ class TestARXMLWriterPredefinedVariantMethods:
 
     def test_write_predefined_variant_with_refs(self):
         """Test writing PREDEFINED-VARIANT with all reference groups."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         autosar = AUTOSAR.getInstance()
         autosar.clear()
 
@@ -1466,7 +1466,7 @@ class TestShortNameFragmentsWriting:
     """Test writing of Referrable.shortNameFragments."""
 
     def test_write_referrable_with_short_name_fragments(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
         autosar = AUTOSAR.getInstance()
 
@@ -1498,7 +1498,7 @@ class TestShortNameFragmentsWriting:
         assert fragment_value_el.text == "PFX"
 
     def test_write_referrable_without_short_name_fragments(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
         autosar = AUTOSAR.getInstance()
 

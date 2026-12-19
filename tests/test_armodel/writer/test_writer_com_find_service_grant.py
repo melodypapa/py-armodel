@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -19,7 +19,7 @@ def _ref(dest: str, value: str) -> RefType:
 
 class TestWriteComFindServiceGrant:
     def test_validation_is_on(self):
-        assert ARXMLWriter().options["validate"] is not False
+        assert ARXMLWriterR4_0_3().options["validate"] is not False
         assert ARXMLParser().options["validate"] is not False
 
     def test_write_in_xsd_order(self):
@@ -27,7 +27,7 @@ class TestWriteComFindServiceGrant:
         grant = ComFindServiceGrant(None, "Grant1")
         grant.setDesignRef(_ref("COM-FIND-SERVICE-GRANT-DESIGN", "/AUTOSAR/Platform/Design/GrantDesign"))
         grant.setServiceInstanceRef(_ref("ADAPTIVE-PLATFORM-SERVICE-INSTANCE", "/AUTOSAR/Platform/Services/Instance"))
-        ARXMLWriter().writeComFindServiceGrant(parent, "COM-FIND-SERVICE-GRANT", grant)
+        ARXMLWriterR4_0_3().writeComFindServiceGrant(parent, "COM-FIND-SERVICE-GRANT", grant)
         element = parent.find("COM-FIND-SERVICE-GRANT")
         tags = [child.tag for child in element]
         assert [t for t in tags if t in ("DESIGN-REF", "SERVICE-INSTANCE-REF")] == ["DESIGN-REF", "SERVICE-INSTANCE-REF"]
@@ -35,7 +35,7 @@ class TestWriteComFindServiceGrant:
 
     def test_write_unset_fields_omit_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeComFindServiceGrant(parent, "COM-FIND-SERVICE-GRANT", ComFindServiceGrant(None, "Grant1"))
+        ARXMLWriterR4_0_3().writeComFindServiceGrant(parent, "COM-FIND-SERVICE-GRANT", ComFindServiceGrant(None, "Grant1"))
         tags = [child.tag for child in parent.find("COM-FIND-SERVICE-GRANT")]
         assert "DESIGN-REF" not in tags and "SERVICE-INSTANCE-REF" not in tags
 
@@ -44,7 +44,7 @@ class TestWriteComFindServiceGrant:
         grant = ComFindServiceGrant(None, "Grant1")
         grant.setDesignRef(_ref("COM-FIND-SERVICE-GRANT-DESIGN", "/AUTOSAR/Platform/Design/GrantDesign"))
         grant.setServiceInstanceRef(_ref("ADAPTIVE-PLATFORM-SERVICE-INSTANCE", "/AUTOSAR/Platform/Services/Instance"))
-        ARXMLWriter().writeComFindServiceGrant(parent, "COM-FIND-SERVICE-GRANT", grant)
+        ARXMLWriterR4_0_3().writeComFindServiceGrant(parent, "COM-FIND-SERVICE-GRANT", grant)
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
         result = ARXMLParser().readComFindServiceGrant(reparsed.find("{%s}COM-FIND-SERVICE-GRANT" % NS))
         assert result.getDesignRef().getValue() == "/AUTOSAR/Platform/Design/GrantDesign"

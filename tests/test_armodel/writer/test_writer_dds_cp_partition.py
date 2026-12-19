@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import DdsCpPartition
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -39,7 +39,7 @@ class TestWriteDdsCpPartition:
     def test_write_emits_partition_name(self):
         """Test that the writer emits SHORT-NAME then PARTITION-NAME with its value."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpPartition(parent, _new_partition())
+        ARXMLWriterR4_0_3().writeDdsCpPartition(parent, _new_partition())
 
         child = parent.find("DDS-CP-PARTITION")
         assert child is not None
@@ -51,14 +51,14 @@ class TestWriteDdsCpPartition:
     def test_write_empty_omits_members(self):
         """Test that an empty partition emits only the SHORT-NAME (Identifiable level)."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpPartition(parent, DdsCpPartition(AUTOSAR.getInstance(), "Empty"))
+        ARXMLWriterR4_0_3().writeDdsCpPartition(parent, DdsCpPartition(AUTOSAR.getInstance(), "Empty"))
         child = parent.find("DDS-CP-PARTITION")
         assert [c.tag for c in child] == ["SHORT-NAME"]
 
     def test_round_trip_via_file(self, tmp_path):
         """Element-level round-trip: write, reload, read back via readDdsCpPartition, assert field values."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpPartition(parent, _new_partition())
+        ARXMLWriterR4_0_3().writeDdsCpPartition(parent, _new_partition())
         inner = ET.tostring(parent[0]).decode("utf-8")
 
         out_file = str(tmp_path / "dds_cp_partition.arxml")

@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer, String
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import UserDefinedIPdu
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -53,7 +53,7 @@ def _new_package(with_cdd_type=True):
 class TestUserDefinedIPduWriter:
     def test_write_content_in_xsd_order(self):
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, _new_package())
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, _new_package())
 
         node = parent.find("ELEMENTS/USER-DEFINED-I-PDU")
         assert node is not None
@@ -65,7 +65,7 @@ class TestUserDefinedIPduWriter:
 
     def test_write_none_cdd_type_is_omitted(self):
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, _new_package(with_cdd_type=False))
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, _new_package(with_cdd_type=False))
 
         node = parent.find("ELEMENTS/USER-DEFINED-I-PDU")
         assert node.find("CDD-TYPE") is None
@@ -73,7 +73,7 @@ class TestUserDefinedIPduWriter:
 
     def test_write_reparse_round_trip_preserves_values(self):
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, _new_package())
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, _new_package())
         reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<AR-PACKAGE>", "<AR-PACKAGE xmlns='%s'>" % NS, 1))
 
         reloaded = ARPackage(parent=AutosarDocument.getInstance(), short_name="Pdus")

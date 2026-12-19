@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import (
 from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucConfigurationVariantEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, Limit, RefType, RevisionLabelString, VerbatimString
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -34,7 +34,7 @@ def reset_autosar():
 def writer():
     AUTOSAR.getInstance().new()
     AUTOSAR.getInstance().setARRelease("R23-11")
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 @pytest.fixture
@@ -138,13 +138,13 @@ class TestEcucModuleConfigurationValuesReadWrite:
     def test_ecuc_def_edition_uses_revision_label_string_helper(self, writer, monkeypatch):
         """ECUC-DEF-EDITION is written through the spec-typed RevisionLabelString helper (Rule 0013.2 pair of getChildElementOptionalRevisionLabelString)."""
         calls = []
-        original = ARXMLWriter.setChildElementOptionalRevisionLabelString
+        original = ARXMLWriterR4_0_3.setChildElementOptionalRevisionLabelString
 
         def recorded(w, element, key, literal):
             calls.append(key)
             return original(w, element, key, literal)
 
-        monkeypatch.setattr(ARXMLWriter, "setChildElementOptionalRevisionLabelString", recorded)
+        monkeypatch.setattr(ARXMLWriterR4_0_3, "setChildElementOptionalRevisionLabelString", recorded)
 
         values = EcucModuleConfigurationValues(Limit(), "mcv")
         values.setEcucDefEdition(RevisionLabelString().setValue("2.0.0"))

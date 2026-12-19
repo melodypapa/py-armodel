@@ -13,7 +13,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Multiplatform import IPduMapping, TargetIPduRef
 from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -71,7 +71,7 @@ def _paragraph():
 class TestWriteIPduMapping:
     def test_write_content_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().setIPduMappings(parent, [_new_mapping()])
+        ARXMLWriterR4_0_3().setIPduMappings(parent, [_new_mapping()])
         mappings_tag = parent.find("I-PDU-MAPPINGS")
         assert mappings_tag is not None
         node = mappings_tag.find("I-PDU-MAPPING")
@@ -86,13 +86,13 @@ class TestWriteIPduMapping:
 
     def test_write_empty_omits_optional_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().setIPduMappings(parent, [])
+        ARXMLWriterR4_0_3().setIPduMappings(parent, [])
         assert len(list(parent)) == 0
 
     def test_round_trip_preserves_all_values(self):
         mapping = _new_mapping()
         parent = ET.Element("PARENT")
-        ARXMLWriter().setIPduMappings(parent, [mapping])
+        ARXMLWriterR4_0_3().setIPduMappings(parent, [mapping])
         reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
         mappings = ARXMLParser().getIPduMappings(reparsed)
 

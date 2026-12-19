@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticTransferExit
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -45,7 +45,7 @@ class TestWriteDiagnosticTransferExit:
         package.createDiagnosticTransferExit("TransferExit1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticTransferExit(parent, package.getReferrableElement("TransferExit1", DiagnosticTransferExit))
+        ARXMLWriterR4_0_3().writeDiagnosticTransferExit(parent, package.getReferrableElement("TransferExit1", DiagnosticTransferExit))
 
         child = parent.find("DIAGNOSTIC-TRANSFER-EXIT")
         assert child is not None
@@ -57,7 +57,7 @@ class TestWriteDiagnosticTransferExit:
         transfer_exit = _make_full_transfer_exit()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticTransferExit(parent, transfer_exit)
+        ARXMLWriterR4_0_3().writeDiagnosticTransferExit(parent, transfer_exit)
 
         child = parent.find("DIAGNOSTIC-TRANSFER-EXIT")
         assert [c.tag for c in child] == ["SHORT-NAME", "TRANSFER-EXIT-CLASS-REF"]
@@ -69,7 +69,7 @@ class TestWriteDiagnosticTransferExit:
         transfer_exit = _make_full_transfer_exit()
 
         parent = ET.Element("PARENT", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeDiagnosticTransferExit(parent, transfer_exit)
+        ARXMLWriterR4_0_3().writeDiagnosticTransferExit(parent, transfer_exit)
         xml_text = ET.tostring(parent, encoding="unicode")
 
         reloaded = DiagnosticTransferExit(AUTOSAR.getInstance(), "TransferExit1")

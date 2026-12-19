@@ -14,7 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate import System
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SoftwareCluster import SystemSignalToCommunicationResourceMapping
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -42,7 +42,7 @@ class TestWriteSystemSignalToCommunicationResourceMapping:
     def test_empty(self):
         mapping = SystemSignalToCommunicationResourceMapping(None, "mapping")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemSignalToCommunicationResourceMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemSignalToCommunicationResourceMapping(parent, mapping)
 
         node = parent.find("SYSTEM-SIGNAL-TO-COMMUNICATION-RESOURCE-MAPPING")
         assert node is not None
@@ -55,7 +55,7 @@ class TestWriteSystemSignalToCommunicationResourceMapping:
         mapping.setSystemSignalRef(_ref("/Signals/MySignal", "SYSTEM-SIGNAL"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemSignalToCommunicationResourceMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemSignalToCommunicationResourceMapping(parent, mapping)
 
         node = parent.find("SYSTEM-SIGNAL-TO-COMMUNICATION-RESOURCE-MAPPING")
         children = [child.tag for child in node]
@@ -69,7 +69,7 @@ class TestWriteSystemSignalToCommunicationResourceMapping:
         mapping.setSystemSignalRef(_ref("/Signals/MySignal", "SYSTEM-SIGNAL"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemSignalToCommunicationResourceMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemSignalToCommunicationResourceMapping(parent, mapping)
 
         reloaded = SystemSignalToCommunicationResourceMapping(None, "mapping")
         ARXMLParser().readSystemSignalToCommunicationResourceMapping(_with_ns(parent)[0], reloaded)
@@ -82,7 +82,7 @@ class TestWriteSystemSignalToCommunicationResourceMapping:
         system_mapping = system.createSystemMapping("sm")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMappingSystemSignalToComResourceMappings(parent, system_mapping)
+        ARXMLWriterR4_0_3().writeSystemMappingSystemSignalToComResourceMappings(parent, system_mapping)
 
         assert parent.find("SYSTEM-SIGNAL-TO-COM-RESOURCE-MAPPINGS") is None
 
@@ -93,7 +93,7 @@ class TestWriteSystemSignalToCommunicationResourceMapping:
         mapping.setSystemSignalRef(_ref("/Signals/MySignal", "SYSTEM-SIGNAL"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMappingSystemSignalToComResourceMappings(parent, system_mapping)
+        ARXMLWriterR4_0_3().writeSystemMappingSystemSignalToComResourceMappings(parent, system_mapping)
 
         wrapper = parent.find("SYSTEM-SIGNAL-TO-COM-RESOURCE-MAPPINGS")
         assert wrapper is not None

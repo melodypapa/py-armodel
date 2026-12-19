@@ -14,7 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RefType,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -39,7 +39,7 @@ class TestWriteTDEventCom:
         event = ConcreteTDEventCom(parent, "Com1")
         event.setEcuInstanceRef(RefType().setValue("/AUTOSAR/Ecu1").setDest("ECU-INSTANCE"))
         element = ET.Element("TD-EVENT-COM")
-        ARXMLWriter().writeTDEventCom(element, event)
+        ARXMLWriterR4_0_3().writeTDEventCom(element, event)
         ref = element.find("ECU-INSTANCE-REF")
         assert ref is not None
         assert ref.text == "/AUTOSAR/Ecu1"
@@ -50,7 +50,7 @@ class TestWriteTDEventCom:
         event = ConcreteTDEventCom(parent, "Com1")
         event.setEcuInstanceRef(RefType().setValue("/AUTOSAR/Ecu1").setDest("ECU-INSTANCE"))
         element = ET.Element("TD-EVENT-COM", {"xmlns": NS})
-        ARXMLWriter().writeTDEventCom(element, event)
+        ARXMLWriterR4_0_3().writeTDEventCom(element, event)
         reparsed_el = ET.fromstring(ET.tostring(element))
         reparsed = ConcreteTDEventCom(parent, "Com1")
         ARXMLParser().readTDEventCom(reparsed_el, reparsed)
@@ -61,7 +61,7 @@ class TestWriteTDEventCom:
         parent = self._parent()
         event = ConcreteTDEventCom(parent, "Com1")
         element = ET.Element("TD-EVENT-COM")
-        ARXMLWriter().writeTDEventCom(element, event)
+        ARXMLWriterR4_0_3().writeTDEventCom(element, event)
         assert element.find("ECU-INSTANCE-REF") is None
 
 
@@ -77,7 +77,7 @@ class TestWriteTDEventCycleStart:
         event = ConcreteTDEventCycleStart(parent, "Cyc1")
         event.setCycleRepetition(Integer().setValue(4))
         element = ET.Element("TD-EVENT-CYCLE-START")
-        ARXMLWriter().writeTDEventCycleStart(element, event)
+        ARXMLWriterR4_0_3().writeTDEventCycleStart(element, event)
         rep = element.find("CYCLE-REPETITION")
         assert rep is not None
         assert rep.text == "4"
@@ -87,7 +87,7 @@ class TestWriteTDEventCycleStart:
         event = ConcreteTDEventCycleStart(parent, "Cyc1")
         event.setCycleRepetition(Integer().setValue(4))
         element = ET.Element("TD-EVENT-CYCLE-START", {"xmlns": NS})
-        ARXMLWriter().writeTDEventCycleStart(element, event)
+        ARXMLWriterR4_0_3().writeTDEventCycleStart(element, event)
         reparsed_el = ET.fromstring(ET.tostring(element))
         reparsed = ConcreteTDEventCycleStart(parent, "Cyc1")
         ARXMLParser().readTDEventCycleStart(reparsed_el, reparsed)
@@ -97,7 +97,7 @@ class TestWriteTDEventCycleStart:
         parent = self._parent()
         event = ConcreteTDEventCycleStart(parent, "Cyc1")
         element = ET.Element("TD-EVENT-CYCLE-START")
-        ARXMLWriter().writeTDEventCycleStart(element, event)
+        ARXMLWriterR4_0_3().writeTDEventCycleStart(element, event)
         assert element.find("CYCLE-REPETITION") is None
 
 
@@ -113,7 +113,7 @@ class TestWriteTDEventFrClusterCycleStart:
         event = TDEventFrClusterCycleStart(parent, "FrCyc1")
         event.setFrClusterRef(RefType().setValue("/AUTOSAR/FrCluster1").setDest("FLEXRAY-CLUSTER"))
         element = ET.Element("TD-EVENT-FR-CLUSTER-CYCLE-START")
-        ARXMLWriter().writeTDEventFrClusterCycleStart(element, event)
+        ARXMLWriterR4_0_3().writeTDEventFrClusterCycleStart(element, event)
         ref = element.find("FR-CLUSTER-REF")
         assert ref is not None
         assert ref.text == "/AUTOSAR/FrCluster1"
@@ -124,7 +124,7 @@ class TestWriteTDEventFrClusterCycleStart:
         event = TDEventFrClusterCycleStart(parent, "FrCyc1")
         event.setCycleRepetition(Integer().setValue(4))
         element = ET.Element("TD-EVENT-FR-CLUSTER-CYCLE-START")
-        ARXMLWriter().writeTDEventFrClusterCycleStart(element, event)
+        ARXMLWriterR4_0_3().writeTDEventFrClusterCycleStart(element, event)
         assert element.find("CYCLE-REPETITION").text == "4"
 
     def test_write_roundtrip(self):
@@ -133,7 +133,7 @@ class TestWriteTDEventFrClusterCycleStart:
         event.setFrClusterRef(RefType().setValue("/AUTOSAR/FrCluster1").setDest("FLEXRAY-CLUSTER"))
         event.setCycleRepetition(Integer().setValue(4))
         element = ET.Element("TD-EVENT-FR-CLUSTER-CYCLE-START", {"xmlns": NS})
-        ARXMLWriter().writeTDEventFrClusterCycleStart(element, event)
+        ARXMLWriterR4_0_3().writeTDEventFrClusterCycleStart(element, event)
         reparsed_el = ET.fromstring(ET.tostring(element))
         reparsed = TDEventFrClusterCycleStart(parent, "FrCyc1")
         ARXMLParser().readTDEventFrClusterCycleStart(reparsed_el, reparsed)
@@ -145,7 +145,7 @@ class TestWriteTDEventFrClusterCycleStart:
         parent = self._parent()
         event = TDEventFrClusterCycleStart(parent, "FrCyc1")
         element = ET.Element("TD-EVENT-FR-CLUSTER-CYCLE-START")
-        ARXMLWriter().writeTDEventFrClusterCycleStart(element, event)
+        ARXMLWriterR4_0_3().writeTDEventFrClusterCycleStart(element, event)
         assert element.find("FR-CLUSTER-REF") is None
 
 
@@ -161,7 +161,7 @@ class TestWriteTDEventTTCanCycleStart:
         event = TDEventTTCanCycleStart(parent, "TtCyc1")
         event.setTtCanClusterRef(RefType().setValue("/AUTOSAR/TtCanCluster1").setDest("TTCAN-CLUSTER"))
         element = ET.Element("TD-EVENT-TT-CAN-CYCLE-START")
-        ARXMLWriter().writeTDEventTTCanCycleStart(element, event)
+        ARXMLWriterR4_0_3().writeTDEventTTCanCycleStart(element, event)
         ref = element.find("TT-CAN-CLUSTER-REF")
         assert ref is not None
         assert ref.text == "/AUTOSAR/TtCanCluster1"
@@ -172,7 +172,7 @@ class TestWriteTDEventTTCanCycleStart:
         event = TDEventTTCanCycleStart(parent, "TtCyc1")
         event.setCycleRepetition(Integer().setValue(4))
         element = ET.Element("TD-EVENT-TT-CAN-CYCLE-START")
-        ARXMLWriter().writeTDEventTTCanCycleStart(element, event)
+        ARXMLWriterR4_0_3().writeTDEventTTCanCycleStart(element, event)
         assert element.find("CYCLE-REPETITION").text == "4"
 
     def test_write_roundtrip(self):
@@ -181,7 +181,7 @@ class TestWriteTDEventTTCanCycleStart:
         event.setTtCanClusterRef(RefType().setValue("/AUTOSAR/TtCanCluster1").setDest("TTCAN-CLUSTER"))
         event.setCycleRepetition(Integer().setValue(4))
         element = ET.Element("TD-EVENT-TT-CAN-CYCLE-START", {"xmlns": NS})
-        ARXMLWriter().writeTDEventTTCanCycleStart(element, event)
+        ARXMLWriterR4_0_3().writeTDEventTTCanCycleStart(element, event)
         reparsed_el = ET.fromstring(ET.tostring(element))
         reparsed = TDEventTTCanCycleStart(parent, "TtCyc1")
         ARXMLParser().readTDEventTTCanCycleStart(reparsed_el, reparsed)
@@ -193,5 +193,5 @@ class TestWriteTDEventTTCanCycleStart:
         parent = self._parent()
         event = TDEventTTCanCycleStart(parent, "TtCyc1")
         element = ET.Element("TD-EVENT-TT-CAN-CYCLE-START")
-        ARXMLWriter().writeTDEventTTCanCycleStart(element, event)
+        ARXMLWriterR4_0_3().writeTDEventTTCanCycleStart(element, event)
         assert element.find("TT-CAN-CLUSTER-REF") is None

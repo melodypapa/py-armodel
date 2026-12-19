@@ -25,7 +25,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import Ipv4FragmentationProps, Ipv4Props
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -55,7 +55,7 @@ def _full_ipv4_fragmentation_props():
 
 def _write_ipv4_fragmentation_props(props):
     parent = ET.Element("PARENT")
-    ARXMLWriter().writeIpv4FragmentationProps(parent, props)
+    ARXMLWriterR4_0_3().writeIpv4FragmentationProps(parent, props)
     return parent
 
 
@@ -124,7 +124,7 @@ class TestIpv4FragmentationPropsRoundTrip:
         ipv4_props = Ipv4Props()
         ipv4_props.setFragmentationProps(_full_ipv4_fragmentation_props())
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeIpv4Props(parent, ipv4_props)
+        ARXMLWriterR4_0_3().writeIpv4Props(parent, ipv4_props)
 
         fragmentation_props_element = parent.find("IPV-4-PROPS/FRAGMENTATION-PROPS")
         xml_text = ET.tostring(parent.find("IPV-4-PROPS"), encoding="unicode")
@@ -154,7 +154,7 @@ class TestIpv4FragmentationPropsRoundTrip:
         eth_ip_props.setIpv4Props(ipv4_props)
 
         out_file = str(tmp_path / "ipv4_fragmentation_props.arxml")
-        ARXMLWriter().save(out_file, document)
+        ARXMLWriterR4_0_3().save(out_file, document)
 
         reloaded_document = AUTOSAR.getInstance()
         reloaded_document.setARRelease("R23-11")

@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticParameterIdentifier
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -53,7 +53,7 @@ class TestWriteDiagnosticParameterIdentifier:
         package.createDiagnosticParameterIdentifier("Pid1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticParameterIdentifier(parent, package.getReferrableElement("Pid1", DiagnosticParameterIdentifier))
+        ARXMLWriterR4_0_3().writeDiagnosticParameterIdentifier(parent, package.getReferrableElement("Pid1", DiagnosticParameterIdentifier))
 
         child = parent.find("DIAGNOSTIC-PARAMETER-IDENTIFIER")
         assert child is not None
@@ -67,7 +67,7 @@ class TestWriteDiagnosticParameterIdentifier:
         parameter_identifier.setId(PositiveInteger().setValue("4"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticParameterIdentifier(parent, parameter_identifier)
+        ARXMLWriterR4_0_3().writeDiagnosticParameterIdentifier(parent, parameter_identifier)
 
         child = parent.find("DIAGNOSTIC-PARAMETER-IDENTIFIER")
         assert [c.tag for c in child] == ["SHORT-NAME", "ID"]
@@ -78,7 +78,7 @@ class TestWriteDiagnosticParameterIdentifier:
         parameter_identifier = _make_full_parameter_identifier()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticParameterIdentifier(parent, parameter_identifier)
+        ARXMLWriterR4_0_3().writeDiagnosticParameterIdentifier(parent, parameter_identifier)
 
         child = parent.find("DIAGNOSTIC-PARAMETER-IDENTIFIER")
         assert [c.tag for c in child] == ["SHORT-NAME", "DATA-ELEMENTS", "ID", "PID-SIZE", "SUPPORT-INFO-BYTE"]
@@ -94,7 +94,7 @@ class TestWriteDiagnosticParameterIdentifier:
         parameter_identifier = _make_full_parameter_identifier()
 
         parent = ET.Element("PARENT", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeDiagnosticParameterIdentifier(parent, parameter_identifier)
+        ARXMLWriterR4_0_3().writeDiagnosticParameterIdentifier(parent, parameter_identifier)
         xml_text = ET.tostring(parent, encoding="unicode")
 
         reloaded = DiagnosticParameterIdentifier(AUTOSAR.getInstance(), "Pid1")

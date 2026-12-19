@@ -146,12 +146,12 @@ def test_parse_tls_crypto_cipher_suite_empty_wrapper():
 
 
 def test_parse_tls_crypto_cipher_suite_round_trip():
-    from armodel.writer.arxml_writer import ARXMLWriter
+    from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
     mapping = _parse_mapping(_cipher_suite_fragment())
 
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeSystemMapping(parent, mapping)
+    ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
     reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<ROOT>", "<ROOT xmlns='%s'>" % NS, 1))
     remapping = SystemMapping(_MockParent(), "Mapping")
     ARXMLParser().readSystemMapping(reparsed[0], remapping)

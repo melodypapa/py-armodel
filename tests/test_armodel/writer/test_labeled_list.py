@@ -19,7 +19,7 @@ from armodel.models.M2.MSR.Documentation.BlockElements.PaginationAndView import 
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LOverviewParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageOverviewParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _parent():
@@ -39,7 +39,7 @@ class TestLabeledListWriter:
         labeled_list.setVariationPoint(vp)
 
         parent = _parent()
-        ARXMLWriter().setLabeledList(parent, labeled_list)
+        ARXMLWriterR4_0_3().setLabeledList(parent, labeled_list)
 
         assert [child.tag for child in parent[0]] == ["INDENT-SAMPLE", "LABELED-ITEM", "LABELED-ITEM", "VARIATION-POINT"]
         assert parent[0][0].attrib["ITEM-LABEL-POS"] == "NEWLINE"
@@ -49,14 +49,14 @@ class TestLabeledListWriter:
     def test_write_omits_wrapper_when_none(self):
         """setLabeledList(element, None) emits nothing."""
         parent = _parent()
-        ARXMLWriter().setLabeledList(parent, None)
+        ARXMLWriterR4_0_3().setLabeledList(parent, None)
 
         assert len(parent) == 0
 
     def test_write_empty_list_emits_wrapper_only(self):
         """An empty LabeledList emits the bare wrapper (legal per the XSD: both elements are minOccurs=0)."""
         parent = _parent()
-        ARXMLWriter().setLabeledList(parent, LabeledList())
+        ARXMLWriterR4_0_3().setLabeledList(parent, LabeledList())
 
         assert len(parent) == 1
         assert parent[0].tag == "LABELED-LIST"
@@ -88,7 +88,7 @@ class TestLabeledListWriter:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()

@@ -14,7 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import RoleBasedResourceDependency
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import CpSoftwareClusterResource
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, Identifier, PositiveInteger, RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -35,7 +35,7 @@ class TestWriteCpSoftwareClusterResource:
         resource = CpSoftwareClusterResource(package, "Res1")
 
         child = ET.Element("CP-SOFTWARE-CLUSTER-RESOURCE")
-        ARXMLWriter().writeCpSoftwareClusterResource(child, resource)
+        ARXMLWriterR4_0_3().writeCpSoftwareClusterResource(child, resource)
 
         assert child.find("SHORT-NAME").text == "Res1"
         assert [c.tag for c in child] == ["SHORT-NAME"]
@@ -56,7 +56,7 @@ class TestWriteCpSoftwareClusterResource:
         resource.setIsMandatory(mandatory)
 
         child = ET.Element("CP-SOFTWARE-CLUSTER-RESOURCE")
-        ARXMLWriter().writeCpSoftwareClusterResource(child, resource)
+        ARXMLWriterR4_0_3().writeCpSoftwareClusterResource(child, resource)
 
         assert [c.tag for c in child] == ["SHORT-NAME", "DEPENDENT-RESOURCES", "GLOBAL-RESOURCE-ID", "IS-MANDATORY"]
         dep_element = child.find("DEPENDENT-RESOURCES/ROLE-BASED-RESOURCE-DEPENDENCY")

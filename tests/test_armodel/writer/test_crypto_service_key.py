@@ -21,7 +21,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     String,
     VerbatimString,
 )
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -62,7 +62,7 @@ def _populate(key: CryptoServiceKey):
 
 def _write_ar_package_element(key: CryptoServiceKey) -> ET.Element:
     parent = ET.Element("ELEMENTS")
-    ARXMLWriter().writeARPackageElement(parent, key)
+    ARXMLWriterR4_0_3().writeARPackageElement(parent, key)
     return parent
 
 
@@ -117,7 +117,7 @@ class TestCryptoServiceKeyWriter:
         _populate(key)
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, pkg)
 
         reparsed = _with_ns(parent)
         reloaded = ARPackage(parent=AUTOSAR.getInstance(), short_name="CryptoKeys")
@@ -143,7 +143,7 @@ class TestCryptoServiceKeyWriter:
         key.setCategory("CRYPTO")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, pkg)
         node = _with_ns(parent).find("{%s}ELEMENTS" % NS).find("{%s}CRYPTO-SERVICE-KEY" % NS)
         assert node.attrib["UUID"] == UUID_VALUE
         assert node.attrib["S"] == "7"
@@ -165,7 +165,7 @@ class TestCryptoServiceKeyWriter:
         pkg.createCryptoServiceKey("Key1")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, pkg)
 
         reloaded = ARPackage(parent=AUTOSAR.getInstance(), short_name="CryptoKeys")
         ARXMLParser().readARPackageElements(_with_ns(parent), reloaded)

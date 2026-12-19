@@ -25,7 +25,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
     TransformerClassEnum,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -47,7 +47,7 @@ def _build_document():
 
 def _serialize_package(package: ARPackage) -> str:
     element = ET.Element("ROOT")
-    ARXMLWriter().writeARPackageElements(element, package)
+    ARXMLWriterR4_0_3().writeARPackageElements(element, package)
     return ET.tostring(element).decode("utf-8")
 
 
@@ -65,7 +65,7 @@ class TestDataTransformationRoundTrip:
         tech.setProtocol(String().setValue("SOME/IP"))
 
         file_name = str(tmp_path / "transformer.arxml")
-        ARXMLWriter().save(file_name, document)
+        ARXMLWriterR4_0_3().save(file_name, document)
 
         reload = AUTOSAR.getInstance()
         reload.clear()
@@ -117,7 +117,7 @@ class TestTransformationTechnologyRoundTrip:
         tech.setVersion(String().setValue("2.0"))
 
         file_name = str(tmp_path / "technology.arxml")
-        ARXMLWriter().save(file_name, document)
+        ARXMLWriterR4_0_3().save(file_name, document)
 
         reload = AUTOSAR.getInstance()
         reload.clear()

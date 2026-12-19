@@ -26,7 +26,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import ValueList
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -54,7 +54,7 @@ def _build_cont() -> RuleBasedValueCont:
 class TestWriteRuleBasedValueCont:
     def test_write_element_order_matches_xsd_group(self):
         parent = ET.Element("APPLICATION-RULE-BASED-VALUE-SPECIFICATION")
-        ARXMLWriter().writeRuleBasedValueCont(parent, _build_cont())
+        ARXMLWriterR4_0_3().writeRuleBasedValueCont(parent, _build_cont())
 
         child = parent.find("SW-VALUE-CONT")
         assert child is not None
@@ -66,12 +66,12 @@ class TestWriteRuleBasedValueCont:
 
     def test_write_none_no_element(self):
         parent = ET.Element("APPLICATION-RULE-BASED-VALUE-SPECIFICATION")
-        ARXMLWriter().writeRuleBasedValueCont(parent, None)
+        ARXMLWriterR4_0_3().writeRuleBasedValueCont(parent, None)
         assert len(parent) == 0
 
     def test_write_unset_fields_omit_elements(self):
         parent = ET.Element("APPLICATION-RULE-BASED-VALUE-SPECIFICATION")
-        ARXMLWriter().writeRuleBasedValueCont(parent, RuleBasedValueCont())
+        ARXMLWriterR4_0_3().writeRuleBasedValueCont(parent, RuleBasedValueCont())
 
         child = parent.find("SW-VALUE-CONT")
         assert child is not None
@@ -91,7 +91,7 @@ class TestRuleBasedValueContRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             reloaded = AUTOSAR.getInstance()
             reloaded.clear()
             ARXMLParser().load(file_path, reloaded)

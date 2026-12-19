@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RegularExpression,
     String,
 )
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class _Derived(AbstractValueRestriction):
@@ -36,7 +36,7 @@ class TestWriteAbstractValueRestriction:
         restriction.setMinLength(PositiveInteger().setValue(1))
         restriction.setPattern(RegularExpression().setValue("[0-9]+"))
 
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("RESTRICTION")
         writer.writeAbstractValueRestriction(element, restriction)
 
@@ -48,7 +48,7 @@ class TestWriteAbstractValueRestriction:
 
     def test_write_empty(self):
         restriction = _Derived()
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         element = ET.Element("RESTRICTION")
         writer.writeAbstractValueRestriction(element, restriction)
 
@@ -61,7 +61,7 @@ class TestWriteAbstractValueRestriction:
         restriction.setTimestamp(DateTime().setValue("2023-01-01T00:00:00Z"))
 
         element = ET.Element("RESTRICTION")
-        ARXMLWriter().writeAbstractValueRestriction(element, restriction)
+        ARXMLWriterR4_0_3().writeAbstractValueRestriction(element, restriction)
 
         assert element.attrib["S"] == "cs-1"
         assert element.attrib["T"] == "2023-01-01T00:00:00Z"

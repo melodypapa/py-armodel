@@ -11,7 +11,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RefType,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -34,7 +34,7 @@ class TestWriteTDEventISignal:
     def test_write_full(self):
         event = _build_event()
         element = ET.Element("TD-EVENT-I-SIGNAL", xmlns=NS)
-        ARXMLWriter().writeTDEventISignal(element, event)
+        ARXMLWriterR4_0_3().writeTDEventISignal(element, event)
         out = ET.tostring(element, encoding="unicode")
         assert "I-SIGNAL-REF" in out
         assert "PHYSICAL-CHANNEL-REF" in out
@@ -44,7 +44,7 @@ class TestWriteTDEventISignal:
     def test_round_trip(self):
         event = _build_event()
         element = ET.Element("TD-EVENT-I-SIGNAL", xmlns=NS)
-        ARXMLWriter().writeTDEventISignal(element, event)
+        ARXMLWriterR4_0_3().writeTDEventISignal(element, event)
         reparsed = ET.fromstring(ET.tostring(element, encoding="unicode"))
         read_back = TDEventISignal(AUTOSAR.getInstance().createARPackage("AUTOSAR"), "tmp")
         ARXMLParser().readTDEventISignal(reparsed, read_back)
@@ -59,7 +59,7 @@ class TestWriteTDEventISignal:
         parent = AUTOSAR.getInstance().createARPackage("AUTOSAR")
         event = TDEventISignal(parent, "ISig1")
         element = ET.Element("TD-EVENT-I-SIGNAL", xmlns=NS)
-        ARXMLWriter().writeTDEventISignal(element, event)
+        ARXMLWriterR4_0_3().writeTDEventISignal(element, event)
         out = ET.tostring(element, encoding="unicode")
         assert "TD-EVENT-TYPE" not in out
         assert "I-SIGNAL-REF" not in out

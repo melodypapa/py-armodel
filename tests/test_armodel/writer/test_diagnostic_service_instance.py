@@ -15,7 +15,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticServiceInstance
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -49,7 +49,7 @@ def _new_instance():
 class TestWriteDiagnosticServiceInstance:
     def test_write_all_fields_in_xsd_order(self):
         parent = ET.Element("DIAGNOSTIC-ECU-RESET")
-        ARXMLWriter().writeDiagnosticServiceInstance(parent, _new_instance())
+        ARXMLWriterR4_0_3().writeDiagnosticServiceInstance(parent, _new_instance())
         children = [child.tag for child in parent]
         assert children == ["ACCESS-PERMISSION-REF", "SERVICE-CLASS-REF"]
         access_ref = parent.find("ACCESS-PERMISSION-REF")
@@ -62,12 +62,12 @@ class TestWriteDiagnosticServiceInstance:
     def test_write_empty_fields_omits_optional_tags(self):
         parent = ET.Element("DIAGNOSTIC-ECU-RESET")
         empty = _ConcreteServiceInstance(AUTOSAR.getInstance(), "Dsi")
-        ARXMLWriter().writeDiagnosticServiceInstance(parent, empty)
+        ARXMLWriterR4_0_3().writeDiagnosticServiceInstance(parent, empty)
         assert len(list(parent)) == 0
 
     def test_round_trip_preserves_all_values(self):
         parent = ET.Element("DIAGNOSTIC-ECU-RESET")
-        ARXMLWriter().writeDiagnosticServiceInstance(parent, _new_instance())
+        ARXMLWriterR4_0_3().writeDiagnosticServiceInstance(parent, _new_instance())
         root = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<DIAGNOSTIC-ECU-RESET>", "<DIAGNOSTIC-ECU-RESET xmlns='%s'>" % NS, 1))
         parsed = _ConcreteServiceInstance(AUTOSAR.getInstance(), "Dsi2")
         ARXMLParser().readDiagnosticServiceInstance(root, parsed)

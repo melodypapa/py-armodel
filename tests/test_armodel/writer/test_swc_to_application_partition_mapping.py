@@ -14,7 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate import SystemMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import ComponentInSystemInstanceRef
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -48,7 +48,7 @@ class TestWriteSwcToApplicationPartitionMapping:
         swc_mapping.setSwComponentPrototypeIRef(iref)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
         node = parent.find("SYSTEM-MAPPING")
         assert node is not None
@@ -85,7 +85,7 @@ class TestWriteSwcToApplicationPartitionMapping:
         """Test that a childless SystemMapping emits no SWC-TO-APPLICATION-PARTITION-MAPPINGS wrapper"""
         mapping = SystemMapping(AUTOSAR.getInstance(), "SystemMapping")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
         node = parent.find("SYSTEM-MAPPING")
         assert node is not None
@@ -97,7 +97,7 @@ class TestWriteSwcToApplicationPartitionMapping:
         mapping.createSwcToApplicationPartitionMapping("BareMapping")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeSystemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
 
         swc_node = parent.find("SYSTEM-MAPPING/SWC-TO-APPLICATION-PARTITION-MAPPINGS/SWC-TO-APPLICATION-PARTITION-MAPPING")
         assert swc_node is not None

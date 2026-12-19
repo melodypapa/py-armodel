@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType, TimeValue
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.RTEEvents import TimingEvent
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -49,7 +49,7 @@ def test_write_element_order_matches_xsd_group():
     event.setPeriod(period)
 
     parent = ET.Element("EVENTS")
-    ARXMLWriter().writeTimingEvent(parent, event)
+    ARXMLWriterR4_0_3().writeTimingEvent(parent, event)
 
     element = parent.find("TIMING-EVENT")
     expected = ["ACTIVATION-REASON-REPRESENTATION-REF", "START-ON-EVENT-REF", "OFFSET", "PERIOD"]
@@ -70,7 +70,7 @@ def test_round_trip_preserves_field_values():
 
     file_path = tempfile.mktemp(suffix=".arxml")
     try:
-        ARXMLWriter().save(file_path, AUTOSAR.getInstance())
+        ARXMLWriterR4_0_3().save(file_path, AUTOSAR.getInstance())
         document_2 = AUTOSAR.getInstance()
         document_2.clear()
         ARXMLParser().load(file_path, document_2)
@@ -95,7 +95,7 @@ def test_round_trip_empty_timing_event():
 
     file_path = tempfile.mktemp(suffix=".arxml")
     try:
-        ARXMLWriter().save(file_path, AUTOSAR.getInstance())
+        ARXMLWriterR4_0_3().save(file_path, AUTOSAR.getInstance())
         raw = open(file_path, encoding="utf-8").read()
         assert "<OFFSET" not in raw
         assert "<PERIOD" not in raw

@@ -6,7 +6,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import FMFeatureModel
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriteFMFeatureModel:
@@ -26,7 +26,7 @@ class TestWriteFMFeatureModel:
         feature_model = self._build_full()
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeFMFeatureModel(container, feature_model)
+        ARXMLWriterR4_0_3().writeFMFeatureModel(container, feature_model)
         element = container.find("FM-FEATURE-MODEL")
 
         assert element.find("SHORT-NAME").text == "FeatureModel"
@@ -41,7 +41,7 @@ class TestWriteFMFeatureModel:
         feature_model = FMFeatureModel(self._parent(), "FeatureModel")
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeFMFeatureModel(container, feature_model)
+        ARXMLWriterR4_0_3().writeFMFeatureModel(container, feature_model)
         element = container.find("FM-FEATURE-MODEL")
 
         assert element.find("FEATURE-REFS") is None
@@ -51,7 +51,7 @@ class TestWriteFMFeatureModel:
         feature_model = self._build_full()
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriter().writeFMFeatureModel(container, feature_model)
+        ARXMLWriterR4_0_3().writeFMFeatureModel(container, feature_model)
         element = container.find("FM-FEATURE-MODEL")
 
         xml_str = ET.tostring(element).decode()

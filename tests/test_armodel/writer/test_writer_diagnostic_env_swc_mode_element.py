@@ -29,7 +29,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.InstanceRefs import PModeInSystemInstanceRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -62,7 +62,7 @@ class TestWriteDiagnosticEnvSwcModeElement:
         mode_element = DiagnosticEnvSwcModeElement(AUTOSAR.getInstance(), "SwcMode1")
 
         parent = ET.Element("MODE-ELEMENTS")
-        ARXMLWriter().writeDiagnosticEnvSwcModeElement(parent, mode_element)
+        ARXMLWriterR4_0_3().writeDiagnosticEnvSwcModeElement(parent, mode_element)
 
         child = parent.find("DIAGNOSTIC-ENV-SWC-MODE-ELEMENT")
         assert child is not None
@@ -81,7 +81,7 @@ class TestWriteDiagnosticEnvSwcModeElement:
         mode_element.setModeIRef(iref)
 
         parent = ET.Element("MODE-ELEMENTS")
-        ARXMLWriter().writeDiagnosticEnvSwcModeElement(parent, mode_element)
+        ARXMLWriterR4_0_3().writeDiagnosticEnvSwcModeElement(parent, mode_element)
 
         child = parent.find("DIAGNOSTIC-ENV-SWC-MODE-ELEMENT")
         assert child is not None
@@ -102,7 +102,7 @@ class TestWriteDiagnosticEnvSwcModeElement:
         env_condition.addModeElement(mode_element)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEnvironmentalCondition(parent, env_condition)
+        ARXMLWriterR4_0_3().writeDiagnosticEnvironmentalCondition(parent, env_condition)
 
         child = parent.find("DIAGNOSTIC-ENVIRONMENTAL-CONDITION")
         assert child is not None
@@ -117,7 +117,7 @@ class TestWriteDiagnosticEnvSwcModeElement:
         env_condition = DiagnosticEnvironmentalCondition(AUTOSAR.getInstance(), "Env1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEnvironmentalCondition(parent, env_condition)
+        ARXMLWriterR4_0_3().writeDiagnosticEnvironmentalCondition(parent, env_condition)
 
         child = parent.find("DIAGNOSTIC-ENVIRONMENTAL-CONDITION")
         assert child is not None
@@ -141,7 +141,7 @@ class TestWriteDiagnosticEnvSwcModeElement:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

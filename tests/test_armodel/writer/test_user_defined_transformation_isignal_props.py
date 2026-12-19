@@ -18,7 +18,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
     UserDefinedTransformationISignalProps,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -51,7 +51,7 @@ EXPECTED_CONDITIONAL_ORDER = [
 class TestWriteUserDefinedTransformationISignalProps:
     def test_write_wrapper_form_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeUserDefinedTransformationISignalProps(parent, _new_props())
+        ARXMLWriterR4_0_3().writeUserDefinedTransformationISignalProps(parent, _new_props())
 
         assert parent[0].tag == "USER-DEFINED-TRANSFORMATION-I-SIGNAL-PROPS"
         assert parent[0][0].tag == "USER-DEFINED-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS"
@@ -68,7 +68,7 @@ class TestWriteUserDefinedTransformationISignalProps:
 
     def test_write_empty_omits_optional_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeUserDefinedTransformationISignalProps(parent, UserDefinedTransformationISignalProps())
+        ARXMLWriterR4_0_3().writeUserDefinedTransformationISignalProps(parent, UserDefinedTransformationISignalProps())
 
         assert parent[0].tag == "USER-DEFINED-TRANSFORMATION-I-SIGNAL-PROPS"
         conditional = parent[0][0][0]
@@ -78,7 +78,7 @@ class TestWriteUserDefinedTransformationISignalProps:
     def test_round_trip_preserves_all_values(self):
         props = _new_props()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeUserDefinedTransformationISignalProps(parent, props)
+        ARXMLWriterR4_0_3().writeUserDefinedTransformationISignalProps(parent, props)
         root = ET.fromstring("<ROOT xmlns='%s'>%s</ROOT>" % (NS, ET.tostring(parent).decode("utf-8")))
 
         parsed = UserDefinedTransformationISignalProps()
@@ -96,7 +96,7 @@ class TestWriteUserDefinedTransformationISignalProps:
         group.addTransformationISignalProps(_new_props())
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeISignalGroupTransformationISignalProps(parent, group)
+        ARXMLWriterR4_0_3().writeISignalGroupTransformationISignalProps(parent, group)
 
         assert parent[0].tag == "TRANSFORMATION-I-SIGNAL-PROPSS"
         assert parent[0][0].tag == "USER-DEFINED-TRANSFORMATION-I-SIGNAL-PROPS"

@@ -6,7 +6,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.FeatureModelTemplate import FMConditionByFeaturesAndSwSystemconsts
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import FMFeatureMapAssertion
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriteFMFeatureMapAssertion:
@@ -23,7 +23,7 @@ class TestWriteFMFeatureMapAssertion:
         obj.setFmSyscond(formula)
 
         container = ET.Element("CONDITIONS")
-        ARXMLWriter().writeFMFeatureMapAssertion(container, obj)
+        ARXMLWriterR4_0_3().writeFMFeatureMapAssertion(container, obj)
         element = container.find("FM-FEATURE-MAP-ASSERTION")
 
         assert element.find("SHORT-NAME").text == "MapElement"
@@ -33,7 +33,7 @@ class TestWriteFMFeatureMapAssertion:
         obj = FMFeatureMapAssertion(self._parent(), "MapElement")
 
         container = ET.Element("CONDITIONS")
-        ARXMLWriter().writeFMFeatureMapAssertion(container, obj)
+        ARXMLWriterR4_0_3().writeFMFeatureMapAssertion(container, obj)
         element = container.find("FM-FEATURE-MAP-ASSERTION")
 
         assert element.find("FM-SYSCOND") is None
@@ -45,7 +45,7 @@ class TestWriteFMFeatureMapAssertion:
         obj.setFmSyscond(formula)
 
         container = ET.Element("CONDITIONS")
-        ARXMLWriter().writeFMFeatureMapAssertion(container, obj)
+        ARXMLWriterR4_0_3().writeFMFeatureMapAssertion(container, obj)
         element = container.find("FM-FEATURE-MAP-ASSERTION")
 
         xml_str = ET.tostring(element).decode()

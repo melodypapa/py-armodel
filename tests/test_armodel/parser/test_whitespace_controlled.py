@@ -9,7 +9,7 @@ from armodel.models.M2.MSR.AsamHdo.SpecialData import Sd, Sdg, SdgContents
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LPlainText, LVerbatim
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguagePlainText, MultiLanguageVerbatim
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWhitespaceControlledParser:
@@ -58,7 +58,7 @@ class TestWhitespaceControlledParser:
         l10.setXmlSpace(XmlSpaceEnum().setValue(XmlSpaceEnum.PRESERVE))
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setMultiLanguagePlainText(element, "MULTI-LANGUAGE-PLAIN-TEXT", MultiLanguagePlainText().addL10(l10))
+        ARXMLWriterR4_0_3().setMultiLanguagePlainText(element, "MULTI-LANGUAGE-PLAIN-TEXT", MultiLanguagePlainText().addL10(l10))
         element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(element, encoding="unicode"))
 
@@ -72,7 +72,7 @@ class TestWhitespaceControlledParser:
         l5.setXmlSpace(XmlSpaceEnum().setValue(XmlSpaceEnum.DEFAULT))
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(l5))
+        ARXMLWriterR4_0_3().setMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(l5))
         element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(element, encoding="unicode"))
 
@@ -106,7 +106,7 @@ class TestWhitespaceControlledParser:
         admin_data = AdminData()
         admin_data.addSdg(sdg)
         element = ET.Element("ROOT")
-        ARXMLWriter().setAdminData(element, admin_data)
+        ARXMLWriterR4_0_3().setAdminData(element, admin_data)
         element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(element, encoding="unicode"))
 

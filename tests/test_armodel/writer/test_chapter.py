@@ -10,7 +10,7 @@ from armodel.models.M2.MSR.Documentation.Chapters import Chapter, ChapterContent
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _parent():
@@ -46,7 +46,7 @@ class TestChapterWriter:
     def test_write_wraps_in_tag_name_element(self):
         """writeChapter emits under the caller-supplied tag name (CHAPTER for ChapterOrMsrQuery.chapter, the SW-*-NOTES tags for the SwComponentDocumentation pre-defined slots)."""
         element = ET.Element("CHAPTER")
-        ARXMLWriter().writeChapter(element, _build_full_chapter(), "SW-FEATURE-DEF")
+        ARXMLWriterR4_0_3().writeChapter(element, _build_full_chapter(), "SW-FEATURE-DEF")
 
         written = element.find("SW-FEATURE-DEF")
         assert written is not None
@@ -57,7 +57,7 @@ class TestChapterWriter:
         """XSD group CHAPTER (00052 L16355) inlines the CHAPTER-MODEL group then VARIATION-POINT (sequenceOffset=10000);
         VARIATION-POINT must therefore be emitted after the inlined chapter model, not at the Identifiable level."""
         element = ET.Element("CHAPTER")
-        ARXMLWriter().writeChapter(element, _build_full_chapter(), "CHAPTER")
+        ARXMLWriterR4_0_3().writeChapter(element, _build_full_chapter(), "CHAPTER")
 
         written = element.find("CHAPTER")
         assert [child.tag for child in written] == ["SHORT-NAME", "P", "VARIATION-POINT"]
@@ -65,14 +65,14 @@ class TestChapterWriter:
     def test_write_empty_chapter(self):
         """An empty Chapter still writes the wrapper with only SHORT-NAME — no chapter model payload, no VARIATION-POINT."""
         element = ET.Element("CHAPTER")
-        ARXMLWriter().writeChapter(element, Chapter(_parent(), "BareChapter"), "CHAPTER")
+        ARXMLWriterR4_0_3().writeChapter(element, Chapter(_parent(), "BareChapter"), "CHAPTER")
 
         written = element.find("CHAPTER")
         assert [child.tag for child in written] == ["SHORT-NAME"]
 
     def test_chapter_write_read_roundtrip(self):
         element = ET.Element("SW-COMPONENT-DOCUMENTATION")
-        ARXMLWriter().writeChapter(element, _build_full_chapter(), "CHAPTER")
+        ARXMLWriterR4_0_3().writeChapter(element, _build_full_chapter(), "CHAPTER")
 
         result = _reparse(element)
 
@@ -84,7 +84,7 @@ class TestChapterWriter:
     def test_incoming_variation_point_is_read(self):
         """A VARIATION-POINT arriving on the wire is read onto the Chapter, not only written from the model."""
         element = ET.Element("SW-COMPONENT-DOCUMENTATION")
-        ARXMLWriter().writeChapter(element, Chapter(_parent(), "IncomingVP"), "CHAPTER")
+        ARXMLWriterR4_0_3().writeChapter(element, Chapter(_parent(), "IncomingVP"), "CHAPTER")
         written = element.find("CHAPTER")
         vp_element = ET.SubElement(written, "VARIATION-POINT")
         ET.SubElement(vp_element, "SHORT-LABEL").text = "incoming_variation_point"

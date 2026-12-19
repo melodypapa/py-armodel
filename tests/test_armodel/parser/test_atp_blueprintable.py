@@ -28,6 +28,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class ConcreteAtpBlueprintable(AtpBlueprintable):
@@ -36,7 +37,7 @@ class ConcreteAtpBlueprintable(AtpBlueprintable):
 
 
 def _make_writer() -> ARXMLWriter:
-    writer = ARXMLWriter.__new__(ARXMLWriter)
+    writer = ARXMLWriterR4_0_3.__new__(ARXMLWriterR4_0_3)
     writer.logger = logging.getLogger("test.writer")
     writer.nsmap = {"xmlns": "http://autosar.org/schema/r4.0"}
     return writer
@@ -51,7 +52,7 @@ class TestAtpBlueprintableReaderWriter:
 
     def test_no_dedicated_reader_writer_methods(self):
         assert not hasattr(ARXMLParser, "readAtpBlueprintable")
-        assert not hasattr(ARXMLWriter, "writeAtpBlueprintable")
+        assert not hasattr(ARXMLWriterR4_0_3, "writeAtpBlueprintable")
 
     def test_identifiable_in_heritage(self):
         """Table C.14 Base closure includes Identifiable (most-derived base)."""

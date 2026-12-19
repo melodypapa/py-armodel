@@ -12,7 +12,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticDemProvidedDataMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import NameToken, RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -33,7 +33,7 @@ class TestWriteDiagnosticDemProvidedDataMapping:
         package.createDiagnosticDemProvidedDataMapping("M1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticDemProvidedDataMapping(parent, package.getReferrableElement("M1", DiagnosticDemProvidedDataMapping))
+        ARXMLWriterR4_0_3().writeDiagnosticDemProvidedDataMapping(parent, package.getReferrableElement("M1", DiagnosticDemProvidedDataMapping))
 
         child = parent.find("DIAGNOSTIC-DEM-PROVIDED-DATA-MAPPING")
         assert child is not None
@@ -48,7 +48,7 @@ class TestWriteDiagnosticDemProvidedDataMapping:
         mapping.setDataProvider(NameToken().setValue("provider"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticDemProvidedDataMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeDiagnosticDemProvidedDataMapping(parent, mapping)
 
         child = parent.find("DIAGNOSTIC-DEM-PROVIDED-DATA-MAPPING")
         assert [c.tag for c in child] == ["SHORT-NAME", "DATA-ELEMENT-REF", "DATA-PROVIDER"]

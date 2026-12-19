@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String, UriString
 from armodel.models.M2.MSR.Documentation.BlockElements import Url
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Xfile
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestXfileWriter:
@@ -16,7 +16,7 @@ class TestXfileWriter:
         xfile.setUrl(Url().setValue(UriString().setValue("https://example.com/file")))
         parent = ET.Element("PARENT")
 
-        ARXMLWriter().setXfile(parent, "XFILE", xfile)
+        ARXMLWriterR4_0_3().setXfile(parent, "XFILE", xfile)
 
         written = parent.find("XFILE")
         assert written is not None
@@ -28,6 +28,6 @@ class TestXfileWriter:
     def test_write_xfile_omits_none(self):
         parent = ET.Element("PARENT")
 
-        ARXMLWriter().setXfile(parent, "XFILE", None)
+        ARXMLWriterR4_0_3().setXfile(parent, "XFILE", None)
 
         assert parent.find("XFILE") is None

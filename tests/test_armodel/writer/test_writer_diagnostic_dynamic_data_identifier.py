@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticDynamicDataIdentifier
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -47,7 +47,7 @@ class TestWriteDiagnosticDynamicDataIdentifier:
         did.setId(_positive_integer("9"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticDynamicDataIdentifier(parent, did)
+        ARXMLWriterR4_0_3().writeDiagnosticDynamicDataIdentifier(parent, did)
 
         child = parent.find("DIAGNOSTIC-DYNAMIC-DATA-IDENTIFIER")
         assert child is not None
@@ -59,7 +59,7 @@ class TestWriteDiagnosticDynamicDataIdentifier:
         did = DiagnosticDynamicDataIdentifier(parent=AUTOSAR.getInstance(), short_name="Ddi")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticDynamicDataIdentifier(parent, did)
+        ARXMLWriterR4_0_3().writeDiagnosticDynamicDataIdentifier(parent, did)
 
         child = parent.find("DIAGNOSTIC-DYNAMIC-DATA-IDENTIFIER")
         assert child is not None
@@ -72,7 +72,7 @@ class TestWriteDiagnosticDynamicDataIdentifier:
         did.setId(_positive_integer("9"))
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, did)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, did)
 
         child = parent.find("DIAGNOSTIC-DYNAMIC-DATA-IDENTIFIER")
         assert child is not None
@@ -88,7 +88,7 @@ class TestWriteDiagnosticDynamicDataIdentifier:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)
@@ -110,7 +110,7 @@ class TestWriteDiagnosticDynamicDataIdentifier:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

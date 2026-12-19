@@ -15,7 +15,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import IntervalTypeEnum, Limit
 from armodel.models.M2.MSR.AsamHdo.Constraints.GlobalConstraints import DataConstrRule, PhysConstrs
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_lower_limit() -> Limit:
@@ -28,7 +28,7 @@ def _build_lower_limit() -> Limit:
 class TestWriteLimit:
     def test_write_interval_type_token(self):
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().setChildLimitElement(parent_element, "LOWER-LIMIT", _build_lower_limit())
+        ARXMLWriterR4_0_3().setChildLimitElement(parent_element, "LOWER-LIMIT", _build_lower_limit())
 
         limit_element = parent_element.find("LOWER-LIMIT")
         assert limit_element is not None
@@ -39,7 +39,7 @@ class TestWriteLimit:
         parent_element = ET.Element("PARENT")
         limit = Limit()
         limit.setValue("INF")
-        ARXMLWriter().setChildLimitElement(parent_element, "UPPER-LIMIT", limit)
+        ARXMLWriterR4_0_3().setChildLimitElement(parent_element, "UPPER-LIMIT", limit)
 
         limit_element = parent_element.find("UPPER-LIMIT")
         assert limit_element is not None
@@ -66,7 +66,7 @@ class TestLimitRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             xml = open(file_path, encoding="utf-8").read()
             assert 'INTERVAL-TYPE="CLOSED"' in xml

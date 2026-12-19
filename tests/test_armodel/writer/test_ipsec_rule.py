@@ -19,7 +19,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SecureCommunication impor
     IPSecRule,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -104,7 +104,7 @@ def _full_rule() -> IPSecRule:
 class TestWriteIPSecRule:
     def _write(self, rule: IPSecRule) -> ET.Element:
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeIPSecRule(parent, rule)
+        ARXMLWriterR4_0_3().writeIPSecRule(parent, rule)
         return parent.find("IP-SEC-RULE")
 
     def test_write_element_order(self):

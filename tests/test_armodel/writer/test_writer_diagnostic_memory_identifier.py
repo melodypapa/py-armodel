@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticMemoryIdentifier
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType, String
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -53,7 +53,7 @@ class TestWriteDiagnosticMemoryIdentifier:
         package.createDiagnosticMemoryIdentifier("Segment1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticMemoryIdentifier(parent, package.getReferrableElement("Segment1", DiagnosticMemoryIdentifier))
+        ARXMLWriterR4_0_3().writeDiagnosticMemoryIdentifier(parent, package.getReferrableElement("Segment1", DiagnosticMemoryIdentifier))
 
         child = parent.find("DIAGNOSTIC-MEMORY-IDENTIFIER")
         assert child is not None
@@ -65,7 +65,7 @@ class TestWriteDiagnosticMemoryIdentifier:
         identifier = _make_full_identifier()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticMemoryIdentifier(parent, identifier)
+        ARXMLWriterR4_0_3().writeDiagnosticMemoryIdentifier(parent, identifier)
 
         child = parent.find("DIAGNOSTIC-MEMORY-IDENTIFIER")
         assert [c.tag for c in child] == ["SHORT-NAME", "ACCESS-PERMISSION-REF", "ID", "MEMORY-HIGH-ADDRESS", "MEMORY-HIGH-ADDRESS-LABEL", "MEMORY-LOW-ADDRESS", "MEMORY-LOW-ADDRESS-LABEL"]
@@ -82,7 +82,7 @@ class TestWriteDiagnosticMemoryIdentifier:
         identifier = _make_full_identifier()
 
         parent = ET.Element("PARENT", {"xmlns": "http://autosar.org/schema/r4.0"})
-        ARXMLWriter().writeDiagnosticMemoryIdentifier(parent, identifier)
+        ARXMLWriterR4_0_3().writeDiagnosticMemoryIdentifier(parent, identifier)
         xml_text = ET.tostring(parent, encoding="unicode")
 
         reloaded = DiagnosticMemoryIdentifier(AUTOSAR.getInstance(), "Segment1")

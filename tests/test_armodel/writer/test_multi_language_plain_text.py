@@ -6,7 +6,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LPlainText
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguagePlainText
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 TIMESTAMP = "2024-01-01T00:00:00+00:00"
 KEY = "USED-LANGUAGES"
@@ -34,7 +34,7 @@ class TestMultiLanguagePlainTextWriter:
     def test_write_emits_wrapper_with_l10_children(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setMultiLanguagePlainText(element, KEY, _build_paragraph())
+        ARXMLWriterR4_0_3().setMultiLanguagePlainText(element, KEY, _build_paragraph())
 
         written = element.find(KEY)
         assert written is not None
@@ -43,7 +43,7 @@ class TestMultiLanguagePlainTextWriter:
     def test_write_empty_omits_l10_children(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setMultiLanguagePlainText(element, KEY, MultiLanguagePlainText())
+        ARXMLWriterR4_0_3().setMultiLanguagePlainText(element, KEY, MultiLanguagePlainText())
 
         written = element.find(KEY)
         assert written is not None
@@ -52,13 +52,13 @@ class TestMultiLanguagePlainTextWriter:
     def test_write_none_emits_nothing(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setMultiLanguagePlainText(element, KEY, None)
+        ARXMLWriterR4_0_3().setMultiLanguagePlainText(element, KEY, None)
 
         assert list(element) == []
 
     def test_roundtrip_preserves_field_values_and_arobject_level(self):
         element = ET.Element("PARENT")
-        ARXMLWriter().setMultiLanguagePlainText(element, KEY, _build_paragraph())
+        ARXMLWriterR4_0_3().setMultiLanguagePlainText(element, KEY, _build_paragraph())
 
         assert element.find(KEY).attrib["T"] == TIMESTAMP
         result = _parse(element)

@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import 
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopology import CanPhysicalChannel
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import PduTriggering, TriggerIPduSendCondition
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -63,7 +63,7 @@ class TestWritePduTriggering:
     def test_empty(self):
         triggering = PduTriggering(None, "PT1")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writePduTriggering(parent, triggering)
+        ARXMLWriterR4_0_3().writePduTriggering(parent, triggering)
 
         node = parent.find("PDU-TRIGGERING")
         assert node is not None
@@ -77,7 +77,7 @@ class TestWritePduTriggering:
     def test_full_element_order(self):
         triggering = _new_triggering()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writePduTriggering(parent, triggering)
+        ARXMLWriterR4_0_3().writePduTriggering(parent, triggering)
 
         node = parent.find("PDU-TRIGGERING")
         tags = [child.tag for child in node]
@@ -99,7 +99,7 @@ class TestWritePduTriggering:
     def test_round_trip_full(self):
         triggering = _new_triggering()
         parent = ET.Element("PARENT")
-        ARXMLWriter().writePduTriggering(parent, triggering)
+        ARXMLWriterR4_0_3().writePduTriggering(parent, triggering)
 
         reloaded = PduTriggering(None, "PT1")
         ARXMLParser().readPduTriggering(_with_ns(parent)[0], reloaded)
@@ -123,7 +123,7 @@ class TestWritePduTriggering:
         triggering.addISignalTriggeringRef(_ref("/Cluster/ST1", "I-SIGNAL-TRIGGERING"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writePhysicalChannelPduTriggerings(parent, channel)
+        ARXMLWriterR4_0_3().writePhysicalChannelPduTriggerings(parent, channel)
 
         node = parent.find("PDU-TRIGGERINGS/PDU-TRIGGERING")
         assert node is not None

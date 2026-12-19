@@ -22,7 +22,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.MSR.CalibrationData.CalibrationValue import SwAxisCont, SwValueCont, SwValues, ValueList
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -63,7 +63,7 @@ def _ref(value: str):
 class TestWriteApplicationValueSpecification:
     def test_write_element_order_matches_xsd_group(self):
         parent_element = ET.Element("VALUE-SPEC")
-        ARXMLWriter().writeApplicationValueSpecification(parent_element, _build_spec())
+        ARXMLWriterR4_0_3().writeApplicationValueSpecification(parent_element, _build_spec())
 
         child_element = parent_element.find("APPLICATION-VALUE-SPECIFICATION")
         assert child_element is not None
@@ -79,7 +79,7 @@ class TestWriteApplicationValueSpecification:
 
     def test_write_unset_fields_omit_elements(self):
         parent_element = ET.Element("VALUE-SPEC")
-        ARXMLWriter().writeApplicationValueSpecification(parent_element, ApplicationValueSpecification())
+        ARXMLWriterR4_0_3().writeApplicationValueSpecification(parent_element, ApplicationValueSpecification())
 
         child_element = parent_element.find("APPLICATION-VALUE-SPECIFICATION")
         assert child_element is not None
@@ -99,7 +99,7 @@ class TestApplicationValueSpecificationRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             reloaded = AUTOSAR.getInstance()
             reloaded.clear()
             ARXMLParser().load(file_path, reloaded)
@@ -127,7 +127,7 @@ class TestApplicationValueSpecificationRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             reloaded = AUTOSAR.getInstance()
             reloaded.clear()
             ARXMLParser().load(file_path, reloaded)

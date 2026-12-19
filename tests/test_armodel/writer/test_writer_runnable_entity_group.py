@@ -17,7 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ImplicitCommunicatio
     RunnableEntityInCompositionInstanceRef,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def make_ref(value: str, dest: str = "RUNNABLE-ENTITY-GROUP") -> RefType:
@@ -73,7 +73,7 @@ class TestWriteRunnableEntityGroup:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, _build_document(group))
+            ARXMLWriterR4_0_3().save(file_path, _build_document(group))
             group_2 = _reload(file_path)
             assert group_2.getShortName() == "RunnableGroup"
             inner_refs = group_2.getRunnableEntityGroupIRefs()
@@ -96,7 +96,7 @@ class TestWriteRunnableEntityGroup:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, _build_document(group))
+            ARXMLWriterR4_0_3().save(file_path, _build_document(group))
             with open(file_path, "r", encoding="utf-8") as file_handle:
                 content = file_handle.read()
             assert "RUNNABLE-ENTITY-GROUP-IREFS" not in content
@@ -128,7 +128,7 @@ class TestWriteRunnableEntityGroupVariationPoint:
         runnable_group.setVariationPoint(variation_point)
 
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().writeRunnableEntityGroup(parent_element, runnable_group)
+        ARXMLWriterR4_0_3().writeRunnableEntityGroup(parent_element, runnable_group)
 
         child = parent_element[0]
         assert child.tag == "RUNNABLE-ENTITY-GROUP"
@@ -143,7 +143,7 @@ class TestWriteRunnableEntityGroupVariationPoint:
         runnable_group = RunnableEntityGroup(ar_root, "RunnableGroup")
 
         parent_element = ET.Element("PARENT")
-        ARXMLWriter().writeRunnableEntityGroup(parent_element, runnable_group)
+        ARXMLWriterR4_0_3().writeRunnableEntityGroup(parent_element, runnable_group)
 
         child = parent_element[0]
         assert child.find("VARIATION-POINT") is None
@@ -163,7 +163,7 @@ class TestWriteRunnableEntityGroupVariationPoint:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, _build_document(runnable_group))
+            ARXMLWriterR4_0_3().save(file_path, _build_document(runnable_group))
             group_2 = _reload(file_path)
             assert group_2.getVariationPoint() is not None
             assert group_2.getVariationPoint().getShortLabel().getValue() == "VP2"

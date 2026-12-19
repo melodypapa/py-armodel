@@ -20,7 +20,7 @@ from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import (
     Tt,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestEmphasisTextState:
@@ -30,7 +30,7 @@ class TestEmphasisTextState:
         emphasis.setTimestamp(DateTime().setValue("2023-01-01T00:00:00Z"))
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setEmphasisText(element, "E", emphasis)
+        ARXMLWriterR4_0_3().setEmphasisText(element, "E", emphasis)
 
         written = element.find("E")
         assert written is not None
@@ -39,7 +39,7 @@ class TestEmphasisTextState:
 
     def test_set_emphasistext_without_s_and_t(self):
         element = ET.Element("ROOT")
-        ARXMLWriter().setEmphasisText(element, "E", EmphasisText())
+        ARXMLWriterR4_0_3().setEmphasisText(element, "E", EmphasisText())
 
         written = element.find("E")
         assert written is not None
@@ -54,7 +54,7 @@ class TestIndexEntryState:
         index_entry.setTimestamp(DateTime().setValue("2023-02-02T00:00:00Z"))
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setIndexEntry(element, "IE", index_entry)
+        ARXMLWriterR4_0_3().setIndexEntry(element, "IE", index_entry)
 
         written = element.find("IE")
         assert written is not None
@@ -63,7 +63,7 @@ class TestIndexEntryState:
 
     def test_set_indexentry_without_s_and_t(self):
         element = ET.Element("ROOT")
-        ARXMLWriter().setIndexEntry(element, "IE", IndexEntry())
+        ARXMLWriterR4_0_3().setIndexEntry(element, "IE", IndexEntry())
 
         written = element.find("IE")
         assert written is not None
@@ -78,7 +78,7 @@ class TestTtState:
         tt.setTimestamp(DateTime().setValue("2023-03-03T00:00:00Z"))
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setTt(element, "TT", tt)
+        ARXMLWriterR4_0_3().setTt(element, "TT", tt)
 
         written = element.find("TT")
         assert written is not None
@@ -87,7 +87,7 @@ class TestTtState:
 
     def test_set_tt_without_s_and_t(self):
         element = ET.Element("ROOT")
-        ARXMLWriter().setTt(element, "TT", Tt())
+        ARXMLWriterR4_0_3().setTt(element, "TT", Tt())
 
         written = element.find("TT")
         assert written is not None
@@ -102,7 +102,7 @@ class TestEmphasisTextFontType:
         emphasis.setType(EEnum().setValue(EEnum.ITALIC))
 
         element = ET.Element("ROOT")
-        ARXMLWriter().setEmphasisText(element, "E", emphasis)
+        ARXMLWriterR4_0_3().setEmphasisText(element, "E", emphasis)
 
         written = element.find("E")
         assert written is not None
@@ -115,7 +115,7 @@ class TestEmphasisTextFontType:
         emphasis.setType(EEnum().setValue(EEnum.ITALIC))
 
         element = ET.Element("ROOT")
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         writer.setEmphasisText(element, "E", emphasis)
         element.find("E").set("xmlns", "http://autosar.org/schema/r4.0")
 

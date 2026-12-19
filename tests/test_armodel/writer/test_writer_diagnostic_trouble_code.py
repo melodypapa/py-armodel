@@ -23,7 +23,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticTroubleCode, DiagnosticTroubleCodeJ1939
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -46,7 +46,7 @@ class TestWriteDiagnosticTroubleCode:
 
         parent = ET.Element("AR-PACKAGE")
         with pytest.raises(NotImplementedError):
-            ARXMLWriter().writeARPackageElement(parent, trouble_code)
+            ARXMLWriterR4_0_3().writeARPackageElement(parent, trouble_code)
         assert parent.find("DIAGNOSTIC-TROUBLE-CODE") is None
 
     def test_j1939_dispatch_not_shadowed_by_base(self):
@@ -58,7 +58,7 @@ class TestWriteDiagnosticTroubleCode:
         trouble_code.setFmi(fmi)
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, trouble_code)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, trouble_code)
 
         child = parent.find("DIAGNOSTIC-TROUBLE-CODE-J-1939")
         assert child is not None
@@ -74,7 +74,7 @@ class TestWriteDiagnosticTroubleCode:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)
@@ -97,7 +97,7 @@ class TestWriteDiagnosticTroubleCode:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

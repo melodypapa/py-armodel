@@ -24,7 +24,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Serv
     SomeipSdServerServiceInstanceConfig,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -62,7 +62,7 @@ class TestWriteSomeipSdServerServiceInstanceConfig:
         package = AUTOSAR.getInstance().createARPackage("Pkg")
         package.addReferrableElement(_new_config())
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeARPackageElements(parent, package)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, package)
 
         node = parent.find("ELEMENTS/SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG")
         assert node is not None
@@ -79,7 +79,7 @@ class TestWriteSomeipSdServerServiceInstanceConfig:
         package = AUTOSAR.getInstance().createARPackage("Pkg")
         package.addReferrableElement(SomeipSdServerServiceInstanceConfig(None, "EmptyConfig"))
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeARPackageElements(parent, package)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, package)
 
         node = parent.find("ELEMENTS/SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG")
         assert node is not None
@@ -90,7 +90,7 @@ class TestWriteSomeipSdServerServiceInstanceConfig:
         assert node.find("SERVICE-OFFER-TIME-TO-LIVE") is None
 
     def test_round_trip_preserves_field_values(self):
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parser = ARXMLParser()
         package = AUTOSAR.getInstance().createARPackage("Pkg")
         package.addReferrableElement(_new_config())
@@ -113,7 +113,7 @@ class TestWriteSomeipSdServerServiceInstanceConfig:
 
     def test_provided_service_instance_sd_server_timer_config_ref_round_trip(self):
         """Rule 0001.7 identity-debt upgrade: the sdServerTimerConfigRef target carries real field values."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         parser = ARXMLParser()
         package = AUTOSAR.getInstance().createARPackage("Pkg")
         package.addReferrableElement(_new_config("sd1"))

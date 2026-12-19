@@ -10,7 +10,7 @@ from armodel.models.M2.MSR.Documentation.Chapters import Topic1, TopicContent, T
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _parent():
@@ -44,7 +44,7 @@ class TestTopic1Writer:
     def test_write_wraps_in_topic_1_element(self):
         """writeTopic1 owns its TOPIC-1 wrapper element (XSD group TOPIC-1 is referenced from a parent choice)."""
         element = ET.Element("CHAPTER-MODEL")
-        ARXMLWriter().writeTopic1(element, _full_topic())
+        ARXMLWriterR4_0_3().writeTopic1(element, _full_topic())
 
         written = element.find("TOPIC-1")
         assert written is not None
@@ -56,7 +56,7 @@ class TestTopic1Writer:
         (sequenceOffset=10000); VARIATION-POINT must therefore be emitted after the content payload, not at the
         Identifiable level."""
         element = ET.Element("CHAPTER-MODEL")
-        ARXMLWriter().writeTopic1(element, _full_topic())
+        ARXMLWriterR4_0_3().writeTopic1(element, _full_topic())
 
         written = element.find("TOPIC-1")
         assert [child.tag for child in written] == ["SHORT-NAME", "P", "VARIATION-POINT"]
@@ -64,14 +64,14 @@ class TestTopic1Writer:
     def test_write_empty_topic(self):
         """An empty Topic1 still writes the TOPIC-1 wrapper with only SHORT-NAME — no content, no VARIATION-POINT."""
         element = ET.Element("CHAPTER-MODEL")
-        ARXMLWriter().writeTopic1(element, Topic1(_parent(), "BareTopic"))
+        ARXMLWriterR4_0_3().writeTopic1(element, Topic1(_parent(), "BareTopic"))
 
         written = element.find("TOPIC-1")
         assert [child.tag for child in written] == ["SHORT-NAME"]
 
     def test_topic1_write_read_roundtrip(self):
         element = ET.Element("CHAPTER-MODEL")
-        ARXMLWriter().writeTopic1(element, _full_topic())
+        ARXMLWriterR4_0_3().writeTopic1(element, _full_topic())
 
         result = _reparse(element)
 
@@ -84,7 +84,7 @@ class TestTopic1Writer:
     def test_incoming_variation_point_is_read(self):
         """A VARIATION-POINT arriving on the wire is read onto the Topic1, not only written from the model."""
         element = ET.Element("CHAPTER-MODEL")
-        ARXMLWriter().writeTopic1(
+        ARXMLWriterR4_0_3().writeTopic1(
             element,
             Topic1(_parent(), "IncomingVP"),
         )

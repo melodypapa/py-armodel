@@ -12,7 +12,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import CpSwClusterResourceToDiagDataElemMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -33,7 +33,7 @@ class TestWriteCpSwClusterResourceToDiagDataElemMapping:
         package.createCpSwClusterResourceToDiagDataElemMapping("M1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCpSwClusterResourceToDiagDataElemMapping(parent, package.getReferrableElement("M1", CpSwClusterResourceToDiagDataElemMapping))
+        ARXMLWriterR4_0_3().writeCpSwClusterResourceToDiagDataElemMapping(parent, package.getReferrableElement("M1", CpSwClusterResourceToDiagDataElemMapping))
 
         child = parent.find("CP-SW-CLUSTER-RESOURCE-TO-DIAG-DATA-ELEM-MAPPING")
         assert child is not None
@@ -48,7 +48,7 @@ class TestWriteCpSwClusterResourceToDiagDataElemMapping:
         mapping.setDiagnosticDataElementRef(RefType().setValue("/AUTOSAR/DiagnosticDataElement1"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCpSwClusterResourceToDiagDataElemMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeCpSwClusterResourceToDiagDataElemMapping(parent, mapping)
 
         child = parent.find("CP-SW-CLUSTER-RESOURCE-TO-DIAG-DATA-ELEM-MAPPING")
         assert [c.tag for c in child] == ["SHORT-NAME", "CP-SOFTWARE-CLUSTER-RESOURCE-REF", "DIAGNOSTIC-DATA-ELEMENT-REF"]

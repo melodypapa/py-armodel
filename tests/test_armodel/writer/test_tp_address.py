@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import LinTpConfig, TpAddress
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -47,13 +47,13 @@ def _with_ns(parent: ET.Element) -> ET.Element:
 class TestWriteTpAddress:
     def test_none(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTpAddress(parent, None)
+        ARXMLWriterR4_0_3().writeTpAddress(parent, None)
         assert len(parent) == 0
 
     def test_empty(self):
         address = TpAddress(MockParent(), "Addr")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTpAddress(parent, address)
+        ARXMLWriterR4_0_3().writeTpAddress(parent, address)
 
         node = parent.find("TP-ADDRESS")
         assert node is not None
@@ -65,7 +65,7 @@ class TestWriteTpAddress:
         address = TpAddress(MockParent(), "Addr")
         address.setTpAddress(_int(2047))
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTpAddress(parent, address)
+        ARXMLWriterR4_0_3().writeTpAddress(parent, address)
 
         node = parent.find("TP-ADDRESS")
         assert node is not None
@@ -77,7 +77,7 @@ class TestWriteTpAddress:
         address.setTpAddress(_int(2047))
         address.setVariationPoint(VariationPoint())
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTpAddress(parent, address)
+        ARXMLWriterR4_0_3().writeTpAddress(parent, address)
 
         node = parent.find("TP-ADDRESS")
         assert node is not None
@@ -88,7 +88,7 @@ class TestWriteTpAddress:
         address.setTpAddress(_int(2047))
         address.setVariationPoint(VariationPoint())
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTpAddress(parent, address)
+        ARXMLWriterR4_0_3().writeTpAddress(parent, address)
 
         reloaded = TpAddress(MockParent(), "Addr")
         ARXMLParser().readTpAddress(_with_ns(parent)[0], reloaded)
@@ -99,7 +99,7 @@ class TestWriteTpAddress:
         address = TpAddress(MockParent(), "Addr")
         address.setTpAddress(_int(2047))
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeTpAddress(parent, address)
+        ARXMLWriterR4_0_3().writeTpAddress(parent, address)
 
         reloaded = TpAddress(MockParent(), "Addr")
         ARXMLParser().readTpAddress(_with_ns(parent)[0], reloaded)
@@ -115,7 +115,7 @@ class TestWriteLinTpConfigTpAddressesRoundTrip:
         addr2.setTpAddress(_int(2))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeLinTpConfigTpAddresses(parent, config)
+        ARXMLWriterR4_0_3().writeLinTpConfigTpAddresses(parent, config)
 
         wrapper = parent.find("TP-ADDRESSS")
         assert wrapper is not None

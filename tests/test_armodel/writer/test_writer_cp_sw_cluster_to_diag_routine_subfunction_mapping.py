@@ -12,7 +12,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import CpSwClusterToDiagRoutineSubfunctionMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -33,7 +33,7 @@ class TestWriteCpSwClusterToDiagRoutineSubfunctionMapping:
         package.createCpSwClusterToDiagRoutineSubfunctionMapping("M1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCpSwClusterToDiagRoutineSubfunctionMapping(parent, package.getReferrableElement("M1", CpSwClusterToDiagRoutineSubfunctionMapping))
+        ARXMLWriterR4_0_3().writeCpSwClusterToDiagRoutineSubfunctionMapping(parent, package.getReferrableElement("M1", CpSwClusterToDiagRoutineSubfunctionMapping))
 
         child = parent.find("CP-SW-CLUSTER-TO-DIAG-ROUTINE-SUBFUNCTION-MAPPING")
         assert child is not None
@@ -48,7 +48,7 @@ class TestWriteCpSwClusterToDiagRoutineSubfunctionMapping:
         mapping.setRoutineSubfunctionRef(RefType().setValue("/AUTOSAR/RoutineSubfunction1"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCpSwClusterToDiagRoutineSubfunctionMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeCpSwClusterToDiagRoutineSubfunctionMapping(parent, mapping)
 
         child = parent.find("CP-SW-CLUSTER-TO-DIAG-ROUTINE-SUBFUNCTION-MAPPING")
         assert [c.tag for c in child] == ["SHORT-NAME", "CP-SOFTWARE-CLUSTER-RESOURCE-REF", "ROUTINE-SUBFUNCTION-REF"]

@@ -12,7 +12,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.Keyword import KeywordSet
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import NameToken
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -42,7 +42,7 @@ def _new_keyword_set():
 class TestWriteKeywordSet:
     def test_write_all_fields(self):
         parent = ET.Element("ROOT")
-        ARXMLWriter().writeKeywordSet(parent, _new_keyword_set())
+        ARXMLWriterR4_0_3().writeKeywordSet(parent, _new_keyword_set())
         node = parent.find("KEYWORD-SET")
         assert node is not None
         children = [child.tag for child in node]
@@ -55,7 +55,7 @@ class TestWriteKeywordSet:
 
     def test_write_empty_fields_omits_optional_tags(self):
         parent = ET.Element("ROOT")
-        ARXMLWriter().writeKeywordSet(parent, KeywordSet(_MockParent(), "Empty1"))
+        ARXMLWriterR4_0_3().writeKeywordSet(parent, KeywordSet(_MockParent(), "Empty1"))
         node = parent.find("KEYWORD-SET")
         assert node is not None
         assert [child.tag for child in node] == ["SHORT-NAME"]

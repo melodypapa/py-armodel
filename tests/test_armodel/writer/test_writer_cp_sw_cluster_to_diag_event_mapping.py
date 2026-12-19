@@ -12,7 +12,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import CpSwClusterToDiagEventMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -33,7 +33,7 @@ class TestWriteCpSwClusterToDiagEventMapping:
         package.createCpSwClusterToDiagEventMapping("M1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCpSwClusterToDiagEventMapping(parent, package.getReferrableElement("M1", CpSwClusterToDiagEventMapping))
+        ARXMLWriterR4_0_3().writeCpSwClusterToDiagEventMapping(parent, package.getReferrableElement("M1", CpSwClusterToDiagEventMapping))
 
         child = parent.find("CP-SW-CLUSTER-TO-DIAG-EVENT-MAPPING")
         assert child is not None
@@ -48,7 +48,7 @@ class TestWriteCpSwClusterToDiagEventMapping:
         mapping.setDiagnosticEventRef(RefType().setValue("/AUTOSAR/DiagnosticEvent1"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCpSwClusterToDiagEventMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeCpSwClusterToDiagEventMapping(parent, mapping)
 
         child = parent.find("CP-SW-CLUSTER-TO-DIAG-EVENT-MAPPING")
         assert [c.tag for c in child] == ["SHORT-NAME", "CP-SOFTWARE-CLUSTER-RESOURCE-REF", "DIAGNOSTIC-EVENT-REF"]

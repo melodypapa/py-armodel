@@ -16,7 +16,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, Integer, String, TimeValue
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication.Timing import RelativeTolerance, TimeRangeType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -54,7 +54,7 @@ def _set_base_level_attributes(tolerance: RelativeTolerance):
 class TestWriteRelativeTolerance:
     def test_write_dispatch_creates_correct_tag(self):
         parent = ET.Element("ROOT")
-        ARXMLWriter().setTimeRangeType(parent, "TIME-PERIOD", _build_time_range())
+        ARXMLWriterR4_0_3().setTimeRangeType(parent, "TIME-PERIOD", _build_time_range())
 
         tolerance_element = parent.find("TIME-PERIOD/TOLERANCE")
         assert tolerance_element is not None
@@ -63,7 +63,7 @@ class TestWriteRelativeTolerance:
 
     def test_write_field_values_and_xsd_element_order(self):
         parent = ET.Element("ROOT")
-        ARXMLWriter().setTimeRangeType(parent, "TIME-PERIOD", _build_time_range())
+        ARXMLWriterR4_0_3().setTimeRangeType(parent, "TIME-PERIOD", _build_time_range())
 
         time_range_element = parent.find("TIME-PERIOD")
         assert [child.tag for child in time_range_element] == ["TOLERANCE", "VALUE"]
@@ -76,7 +76,7 @@ class TestWriteRelativeTolerance:
         _set_base_level_attributes(time_range.getTolerance())
 
         parent = ET.Element("ROOT")
-        ARXMLWriter().setTimeRangeType(parent, "TIME-PERIOD", time_range)
+        ARXMLWriterR4_0_3().setTimeRangeType(parent, "TIME-PERIOD", time_range)
 
         relative_tolerance_element = parent.find("TIME-PERIOD/TOLERANCE/RELATIVE-TOLERANCE")
         assert relative_tolerance_element.attrib["S"] == "9"
@@ -87,7 +87,7 @@ class TestWriteRelativeTolerance:
         time_range.setTolerance(RelativeTolerance())
 
         parent = ET.Element("ROOT")
-        ARXMLWriter().setTimeRangeType(parent, "TIME-PERIOD", time_range)
+        ARXMLWriterR4_0_3().setTimeRangeType(parent, "TIME-PERIOD", time_range)
 
         relative_tolerance_element = parent.find("TIME-PERIOD/TOLERANCE/RELATIVE-TOLERANCE")
         assert relative_tolerance_element is not None
@@ -97,7 +97,7 @@ class TestWriteRelativeTolerance:
         time_range = TimeRangeType()
 
         parent = ET.Element("ROOT")
-        ARXMLWriter().setTimeRangeType(parent, "TIME-PERIOD", time_range)
+        ARXMLWriterR4_0_3().setTimeRangeType(parent, "TIME-PERIOD", time_range)
 
         assert parent.find("TIME-PERIOD/TOLERANCE") is None
 
@@ -105,7 +105,7 @@ class TestWriteRelativeTolerance:
 class TestRelativeToleranceRoundTrip:
     def _round_trip(self, time_range: TimeRangeType) -> TimeRangeType:
         parent = ET.Element("ROOT")
-        ARXMLWriter().setTimeRangeType(parent, "TIME-PERIOD", time_range)
+        ARXMLWriterR4_0_3().setTimeRangeType(parent, "TIME-PERIOD", time_range)
         root = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<ROOT>", "<ROOT xmlns='%s'>" % NS, 1))
         return ARXMLParser().getTimeRangeType(root, "TIME-PERIOD")
 

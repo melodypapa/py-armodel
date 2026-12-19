@@ -13,7 +13,7 @@ from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate.HwElementCategory im
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -54,7 +54,7 @@ def _new_attribute_def():
 
 def test_write_hw_attribute_def_xml():
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeHwAttributeDef(parent, _new_attribute_def())
+    ARXMLWriterR4_0_3().writeHwAttributeDef(parent, _new_attribute_def())
 
     node = parent.find("HW-ATTRIBUTE-DEF")
     assert node is not None
@@ -75,7 +75,7 @@ def test_write_hw_attribute_def_xml():
 
 def test_write_empty_hw_attribute_def_omits_optional_tags():
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeHwAttributeDef(parent, HwAttributeDef(_MockParent(), "EmptyDef"))
+    ARXMLWriterR4_0_3().writeHwAttributeDef(parent, HwAttributeDef(_MockParent(), "EmptyDef"))
 
     node = parent.find("HW-ATTRIBUTE-DEF")
     assert node is not None
@@ -85,7 +85,7 @@ def test_write_empty_hw_attribute_def_omits_optional_tags():
 def test_round_trip_preserves_all_values():
     attribute_def = _new_attribute_def()
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeHwAttributeDef(parent, attribute_def)
+    ARXMLWriterR4_0_3().writeHwAttributeDef(parent, attribute_def)
     inner = ET.tostring(parent).decode("utf-8")
     root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
 

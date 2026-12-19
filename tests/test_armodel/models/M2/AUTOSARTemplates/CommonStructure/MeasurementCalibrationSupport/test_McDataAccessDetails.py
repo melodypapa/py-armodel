@@ -5,7 +5,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.MeasurementCalibrationSupport import McDataAccessDetails, McSupportData, RteEventInEcuInstanceRef, VariableAccessInEcuInstanceRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def make_ref(value: str, dest: str) -> RefType:
@@ -91,7 +91,7 @@ class TestMcDataAccessDetailsRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, self._build_document(details))
+            ARXMLWriterR4_0_3().save(file_path, self._build_document(details))
             instance_2 = self._reload(file_path)
             details_2 = instance_2.getMcDataAccessDetails()
             assert details_2 is not None
@@ -107,7 +107,7 @@ class TestMcDataAccessDetailsRoundTrip:
         """Test empty rteEventIRefs/variableAccessIRefs round-trip to no wrapper elements."""
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, self._build_document(McDataAccessDetails()))
+            ARXMLWriterR4_0_3().save(file_path, self._build_document(McDataAccessDetails()))
             with open(file_path, "r", encoding="utf-8") as file_handle:
                 content = file_handle.read()
             assert "RTE-EVENT-IREFS" not in content

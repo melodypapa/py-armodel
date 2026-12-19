@@ -16,7 +16,7 @@ import pytest
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticEventToTroubleCodeUdsMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -37,7 +37,7 @@ class TestWriteDiagnosticEventToTroubleCodeUdsMapping:
         package.createDiagnosticEventToTroubleCodeUdsMapping("M1")
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEventToTroubleCodeUdsMapping(parent, package.getReferrableElement("M1", DiagnosticEventToTroubleCodeUdsMapping))
+        ARXMLWriterR4_0_3().writeDiagnosticEventToTroubleCodeUdsMapping(parent, package.getReferrableElement("M1", DiagnosticEventToTroubleCodeUdsMapping))
 
         child = parent.find("DIAGNOSTIC-EVENT-TO-TROUBLE-CODE-UDS-MAPPING")
         assert child is not None
@@ -52,7 +52,7 @@ class TestWriteDiagnosticEventToTroubleCodeUdsMapping:
         mapping.setTroubleCodeUdsRef(RefType().setValue("/AUTOSAR/TroubleCodeUds1").setDest("DEST"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticEventToTroubleCodeUdsMapping(parent, mapping)
+        ARXMLWriterR4_0_3().writeDiagnosticEventToTroubleCodeUdsMapping(parent, mapping)
 
         child = parent.find("DIAGNOSTIC-EVENT-TO-TROUBLE-CODE-UDS-MAPPING")
         assert [c.tag for c in child] == ["SHORT-NAME", "DIAGNOSTIC-EVENT-REF", "TROUBLE-CODE-UDS-REF"]

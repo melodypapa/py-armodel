@@ -27,7 +27,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import (
 )
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.InstantiationDataDefProps import InstantiationDataDefProps
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -64,7 +64,7 @@ class TestSwComponentTypeBaseRoundTrip:
 
     def _write_read(self, swc):
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, swc.parent)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, swc.parent)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<ROOT xmlns='%s'>%s</ROOT>" % (NS, inner))
         parsed_pkg = AUTOSAR.getInstance().createARPackage("Parsed")
@@ -99,7 +99,7 @@ class TestSwComponentTypeBaseRoundTrip:
     def test_xsd_element_order(self):
         swc = self._build()
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, swc.parent)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, swc.parent)
         swc_tag = parent.find("ELEMENTS/APPLICATION-SW-COMPONENT-TYPE")
         children = [child.tag for child in swc_tag]
         assert children.index("SHORT-NAME") < children.index("PORTS")
@@ -119,7 +119,7 @@ class TestSwComponentTypeBaseRoundTrip:
         assert parsed.getConsistencyNeeds() == []
         assert parsed.getSwComponentDocumentation() is None
         wrapper = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(wrapper, swc.parent)
+        ARXMLWriterR4_0_3().writeARPackageElements(wrapper, swc.parent)
         swc_tag = wrapper.find("ELEMENTS/APPLICATION-SW-COMPONENT-TYPE")
         assert swc_tag.find("PORTS") is None
         assert swc_tag.find("PORT-GROUPS") is None
@@ -142,7 +142,7 @@ class TestParameterSwComponentTypeRoundTrip:
 
     def _write_read(self, swc):
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, swc.parent)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, swc.parent)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<ROOT xmlns='%s'>%s</ROOT>" % (NS, inner))
         parsed_pkg = AUTOSAR.getInstance().createARPackage("Parsed")
@@ -169,7 +169,7 @@ class TestParameterSwComponentTypeRoundTrip:
     def test_xsd_element_order(self):
         swc = self._build()
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, swc.parent)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, swc.parent)
         swc_tag = parent.find("ELEMENTS/PARAMETER-SW-COMPONENT-TYPE")
         children = [child.tag for child in swc_tag]
         assert children.index("CONSTANT-MAPPING-REFS") < children.index("DATA-TYPE-MAPPING-REFS")
@@ -184,7 +184,7 @@ class TestParameterSwComponentTypeRoundTrip:
         assert parsed.getDataTypeMappingRefs() == []
         assert parsed.getInstantiationDataDefProps() == []
         wrapper = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(wrapper, swc.parent)
+        ARXMLWriterR4_0_3().writeARPackageElements(wrapper, swc.parent)
         swc_tag = wrapper.find("ELEMENTS/PARAMETER-SW-COMPONENT-TYPE")
         assert swc_tag.find("CONSTANT-MAPPING-REFS") is None
         assert swc_tag.find("DATA-TYPE-MAPPING-REFS") is None
@@ -203,7 +203,7 @@ class TestAtomicSwComponentTypeRoundTrip:
 
     def _write_read(self, swc):
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, swc.parent)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, swc.parent)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<ROOT xmlns='%s'>%s</ROOT>" % (NS, inner))
         parsed_pkg = AUTOSAR.getInstance().createARPackage("Parsed")
@@ -225,7 +225,7 @@ class TestAtomicSwComponentTypeRoundTrip:
     def test_xsd_element_order_behavior_before_symbol_props(self):
         swc = self._build()
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, swc.parent)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, swc.parent)
         swc_tag = parent.find("ELEMENTS/APPLICATION-SW-COMPONENT-TYPE")
         children = [child.tag for child in swc_tag]
         assert children.index("INTERNAL-BEHAVIORS") < children.index("SYMBOL-PROPS")
@@ -246,7 +246,7 @@ class TestApplicationSwComponentTypeRoundTrip:
         assert port is not None
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, swc.parent)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, swc.parent)
         swc_tag = parent.find("ELEMENTS/APPLICATION-SW-COMPONENT-TYPE")
         assert swc_tag is not None
         assert swc_tag.find("SHORT-NAME").text == "App"

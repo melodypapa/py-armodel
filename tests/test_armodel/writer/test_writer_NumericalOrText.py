@@ -21,7 +21,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import (
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Numerical, String
 from armodel.models.M2.MSR.CalibrationData.CalibrationValue import SwValueCont, SwValues
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -58,7 +58,7 @@ def _build_document():
 class TestWriteNumericalOrText:
     def test_write_element_order_matches_xsd_group(self):
         parent_element = ET.Element("SW-VALUES-PHYS")
-        ARXMLWriter().writeNumericalOrText(parent_element, "VTF", _build_vtf())
+        ARXMLWriterR4_0_3().writeNumericalOrText(parent_element, "VTF", _build_vtf())
 
         child_element = parent_element.find("VTF")
         assert child_element is not None
@@ -69,7 +69,7 @@ class TestWriteNumericalOrText:
 
     def test_write_unset_fields_omit_elements(self):
         parent_element = ET.Element("SW-VALUES-PHYS")
-        ARXMLWriter().writeNumericalOrText(parent_element, "VTF", NumericalOrText())
+        ARXMLWriterR4_0_3().writeNumericalOrText(parent_element, "VTF", NumericalOrText())
 
         child_element = parent_element.find("VTF")
         assert child_element is not None
@@ -83,7 +83,7 @@ class TestNumericalOrTextRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             reloaded = AUTOSAR.getInstance()
             reloaded.clear()
             ARXMLParser().load(file_path, reloaded)

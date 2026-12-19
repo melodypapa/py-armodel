@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, NameToken, String
 from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryArg
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 TIMESTAMP = "2024-01-01T00:00:00+00:00"
 
@@ -27,7 +27,7 @@ class TestMsrQueryArgWriter:
     def test_write_msr_query_arg_emits_text_and_si_attribute(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setMsrQueryArg(element, _build_arg())
+        ARXMLWriterR4_0_3().setMsrQueryArg(element, _build_arg())
 
         written = element.find("MSR-QUERY-ARG")
         assert written is not None
@@ -38,7 +38,7 @@ class TestMsrQueryArgWriter:
     def test_write_msr_query_arg_empty_omits_text_and_si(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriter().setMsrQueryArg(element, MsrQueryArg())
+        ARXMLWriterR4_0_3().setMsrQueryArg(element, MsrQueryArg())
 
         written = element.find("MSR-QUERY-ARG")
         assert written is not None
@@ -48,7 +48,7 @@ class TestMsrQueryArgWriter:
 
     def test_msr_query_arg_write_read_roundtrip(self):
         element = ET.Element("PARENT")
-        ARXMLWriter().setMsrQueryArg(element, _build_arg())
+        ARXMLWriterR4_0_3().setMsrQueryArg(element, _build_arg())
 
         result = _parse(element)
 
@@ -58,7 +58,7 @@ class TestMsrQueryArgWriter:
 
     def test_msr_query_arg_arobject_level_round_trips(self):
         element = ET.Element("PARENT")
-        ARXMLWriter().setMsrQueryArg(element, _build_arg())
+        ARXMLWriterR4_0_3().setMsrQueryArg(element, _build_arg())
 
         assert element.find("MSR-QUERY-ARG").attrib["T"] == TIMESTAMP
 

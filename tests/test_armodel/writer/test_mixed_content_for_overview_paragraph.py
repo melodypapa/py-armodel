@@ -8,7 +8,7 @@ from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LOve
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageOverviewParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.SingleLanguageData import SlOverviewParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_l2_with_mixed_content() -> LOverviewParagraph:
@@ -29,7 +29,7 @@ class TestMixedContentForOverviewParagraphWriter:
         """The Table 9.3 members must be emitted on the L-2 element as child elements (BR/E/IE/SUP/SUB/TT, the XSD MIXED-CONTENT-FOR-OVERVIEW-PARAGRAPH order)."""
         element = ET.Element("MULTI-LANGUAGE-OVERVIEW-PARAGRAPH")
 
-        ARXMLWriter().setMultiLanguageOverviewParagraph(element, "MULTI-LANGUAGE-OVERVIEW-PARAGRAPH", MultiLanguageOverviewParagraph().addL2(_build_l2_with_mixed_content()))
+        ARXMLWriterR4_0_3().setMultiLanguageOverviewParagraph(element, "MULTI-LANGUAGE-OVERVIEW-PARAGRAPH", MultiLanguageOverviewParagraph().addL2(_build_l2_with_mixed_content()))
 
         written = element.find("MULTI-LANGUAGE-OVERVIEW-PARAGRAPH/L-2")
         assert written is not None
@@ -47,7 +47,7 @@ class TestMixedContentForOverviewParagraphWriter:
         l2.setL("DE")
         l2.setValue("plain overview")
 
-        ARXMLWriter().setMultiLanguageOverviewParagraph(element, "MULTI-LANGUAGE-OVERVIEW-PARAGRAPH", MultiLanguageOverviewParagraph().addL2(l2))
+        ARXMLWriterR4_0_3().setMultiLanguageOverviewParagraph(element, "MULTI-LANGUAGE-OVERVIEW-PARAGRAPH", MultiLanguageOverviewParagraph().addL2(l2))
 
         written = element.find("MULTI-LANGUAGE-OVERVIEW-PARAGRAPH/L-2")
         assert written is not None
@@ -66,7 +66,7 @@ class TestMixedContentForOverviewParagraphWriter:
         l2.setTraceRef(trace_ref)
 
         writer_element = ET.Element("ROOT")
-        ARXMLWriter().setMultiLanguageOverviewParagraph(writer_element, "MULTI-LANGUAGE-OVERVIEW-PARAGRAPH", MultiLanguageOverviewParagraph().addL2(l2))
+        ARXMLWriterR4_0_3().setMultiLanguageOverviewParagraph(writer_element, "MULTI-LANGUAGE-OVERVIEW-PARAGRAPH", MultiLanguageOverviewParagraph().addL2(l2))
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(writer_element, encoding="unicode"))
 
@@ -98,7 +98,7 @@ class TestWriteSlOverviewParagraph:
         l2.setFt(footnote)
 
         element = ET.Element("MULTI-LANGUAGE-OVERVIEW-PARAGRAPH")
-        ARXMLWriter().setMultiLanguageOverviewParagraph(element, "MULTI-LANGUAGE-OVERVIEW-PARAGRAPH", MultiLanguageOverviewParagraph().addL2(l2))
+        ARXMLWriterR4_0_3().setMultiLanguageOverviewParagraph(element, "MULTI-LANGUAGE-OVERVIEW-PARAGRAPH", MultiLanguageOverviewParagraph().addL2(l2))
 
         written = element.find("MULTI-LANGUAGE-OVERVIEW-PARAGRAPH/L-2")
         assert written is not None
@@ -112,7 +112,7 @@ class TestWriteSlOverviewParagraph:
         l2 = _build_l2_with_mixed_content()
 
         element = ET.Element("MULTI-LANGUAGE-OVERVIEW-PARAGRAPH")
-        ARXMLWriter().setMultiLanguageOverviewParagraph(element, "MULTI-LANGUAGE-OVERVIEW-PARAGRAPH", MultiLanguageOverviewParagraph().addL2(l2))
+        ARXMLWriterR4_0_3().setMultiLanguageOverviewParagraph(element, "MULTI-LANGUAGE-OVERVIEW-PARAGRAPH", MultiLanguageOverviewParagraph().addL2(l2))
 
         written = element.find("MULTI-LANGUAGE-OVERVIEW-PARAGRAPH/L-2")
         assert written is not None
@@ -129,7 +129,7 @@ class TestWriteSlOverviewParagraph:
         l2.setFt(footnote)
 
         writer_element = ET.Element("ROOT")
-        ARXMLWriter().setMultiLanguageOverviewParagraph(writer_element, "MULTI-LANGUAGE-OVERVIEW-PARAGRAPH", MultiLanguageOverviewParagraph().addL2(l2))
+        ARXMLWriterR4_0_3().setMultiLanguageOverviewParagraph(writer_element, "MULTI-LANGUAGE-OVERVIEW-PARAGRAPH", MultiLanguageOverviewParagraph().addL2(l2))
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(writer_element, encoding="unicode"))
 

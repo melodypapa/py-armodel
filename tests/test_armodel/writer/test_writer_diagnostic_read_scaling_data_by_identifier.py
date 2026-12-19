@@ -27,7 +27,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticReadScalingDataByIdentifier
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -51,7 +51,7 @@ class TestWriteDiagnosticReadScalingDataByIdentifier:
 
     def _write(self, read_scaling_data_by_identifier: DiagnosticReadScalingDataByIdentifier) -> ET.Element:
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticReadScalingDataByIdentifier(parent, read_scaling_data_by_identifier)
+        ARXMLWriterR4_0_3().writeDiagnosticReadScalingDataByIdentifier(parent, read_scaling_data_by_identifier)
         return parent.find("DIAGNOSTIC-READ-SCALING-DATA-BY-IDENTIFIER")
 
     def test_write_empty_wrapper(self):
@@ -92,7 +92,7 @@ class TestWriteDiagnosticReadScalingDataByIdentifier:
         package.createDiagnosticReadScalingDataByIdentifier("ReadScalingDataByIdentifier1")
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElement(parent, package.getReferrableElement("ReadScalingDataByIdentifier1", DiagnosticReadScalingDataByIdentifier))
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, package.getReferrableElement("ReadScalingDataByIdentifier1", DiagnosticReadScalingDataByIdentifier))
 
         child = parent.find("DIAGNOSTIC-READ-SCALING-DATA-BY-IDENTIFIER")
         assert child is not None
@@ -108,7 +108,7 @@ class TestWriteDiagnosticReadScalingDataByIdentifier:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

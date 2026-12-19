@@ -8,7 +8,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetFrame import EthernetFrameTriggering
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -44,7 +44,7 @@ def _bare_triggering():
 def test_write_ethernet_frame_triggering_xml():
     triggering = _full_triggering()
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeEthernetFrameTriggering(parent, triggering)
+    ARXMLWriterR4_0_3().writeEthernetFrameTriggering(parent, triggering)
 
     elem = parent.find("ETHERNET-FRAME-TRIGGERING")
     assert elem is not None
@@ -70,7 +70,7 @@ def test_write_ethernet_frame_triggering_xml():
 
 def test_write_omits_empty_wrappers_and_optional_elements():
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeEthernetFrameTriggering(parent, _bare_triggering())
+    ARXMLWriterR4_0_3().writeEthernetFrameTriggering(parent, _bare_triggering())
 
     elem = parent.find("ETHERNET-FRAME-TRIGGERING")
     assert elem is not None
@@ -82,7 +82,7 @@ def test_write_omits_empty_wrappers_and_optional_elements():
 
 def test_round_trip_full():
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeEthernetFrameTriggering(parent, _full_triggering())
+    ARXMLWriterR4_0_3().writeEthernetFrameTriggering(parent, _full_triggering())
 
     xml_text = ET.tostring(parent[0], encoding="unicode")
     namespaced = ET.fromstring(xml_text.replace(parent[0].tag, "%s xmlns='%s'" % (parent[0].tag, NS), 1))

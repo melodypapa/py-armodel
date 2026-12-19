@@ -3,7 +3,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
 from armodel.models.M2.MSR.Documentation.BlockElements import Row, Tbody
 from armodel.models.M2.MSR.Documentation.BlockElements.OasisExchangeTable import ValignEnum
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestTbody:
@@ -15,7 +15,7 @@ class TestTbody:
         tbody.addRow(Row()).addRow(Row())
         element = ET.Element("TBODY")
 
-        ARXMLWriter().writeTbody(element, tbody)
+        ARXMLWriterR4_0_3().writeTbody(element, tbody)
 
         assert element.attrib["S"] == "checksum"
         assert element.attrib["T"] == "timestamp"
@@ -25,7 +25,7 @@ class TestTbody:
     def test_write_tbody_without_optional_content(self):
         element = ET.Element("TBODY")
 
-        ARXMLWriter().writeTbody(element, Tbody())
+        ARXMLWriterR4_0_3().writeTbody(element, Tbody())
 
         assert element.attrib == {}
         assert list(element) == []

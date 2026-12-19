@@ -11,7 +11,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.TriggerDeclaration import TriggerMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import TriggerInterfaceMapping
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _ref(value: str, dest: str = "TRIGGER") -> RefType:
@@ -39,7 +39,7 @@ class TestWriteTriggerMapping:
 
     def test_write_field_values(self):
         """Test that both refs are written in XSD order with DEST and values."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         tim = self._mapping_with_refs()
 
         element = ET.Element("PARENT")
@@ -66,7 +66,7 @@ class TestWriteTriggerMapping:
 
     def test_write_absent_refs(self):
         """Test that a TriggerMapping without refs emits a TRIGGER-MAPPING element with no ref children."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         AUTOSAR.getInstance().new()
         ar_root = AUTOSAR.getInstance().createARPackage("AUTOSAR")
         pims = ar_root.createPortInterfaceMappingSet("Pims")
@@ -83,7 +83,7 @@ class TestWriteTriggerMapping:
 
     def test_write_empty_wrapper_list(self):
         """Test that no TRIGGER-MAPPINGS wrapper is written when the list is empty."""
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         AUTOSAR.getInstance().new()
         ar_root = AUTOSAR.getInstance().createARPackage("AUTOSAR")
         pims = ar_root.createPortInterfaceMappingSet("Pims")

@@ -12,7 +12,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.ECUResourceMapping import CommunicationControllerMapping
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -41,7 +41,7 @@ def _new_mapping():
 class TestWriteCommunicationControllerMapping:
     def test_write_all_fields(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCommunicationControllerMapping(parent, _new_mapping())
+        ARXMLWriterR4_0_3().writeCommunicationControllerMapping(parent, _new_mapping())
         node = parent.find("COMMUNICATION-CONTROLLER-MAPPING")
         assert node is not None
         controller_ref = node.find("COMMUNICATION-CONTROLLER-REF")
@@ -55,14 +55,14 @@ class TestWriteCommunicationControllerMapping:
 
     def test_write_empty_fields_omits_optional_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCommunicationControllerMapping(parent, CommunicationControllerMapping())
+        ARXMLWriterR4_0_3().writeCommunicationControllerMapping(parent, CommunicationControllerMapping())
         node = parent.find("COMMUNICATION-CONTROLLER-MAPPING")
         assert node is not None
         assert len(list(node)) == 0
 
     def test_round_trip_preserves_all_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeCommunicationControllerMapping(parent, _new_mapping())
+        ARXMLWriterR4_0_3().writeCommunicationControllerMapping(parent, _new_mapping())
         root = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
         parsed = ARXMLParser().readCommunicationControllerMapping(root[0])
         assert parsed.getCommunicationControllerRef().getValue() == "/System/Controllers/Ctrl1"

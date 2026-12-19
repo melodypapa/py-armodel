@@ -12,7 +12,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARPackage
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SecureCommunication import CryptoEllipticCurveProps
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -43,7 +43,7 @@ class TestCryptoEllipticCurvePropsWriter:
     def test_write_dispatch_creates_correct_tag(self):
         props = _new_props()
         parent = ET.Element("ELEMENTS")
-        ARXMLWriter().writeARPackageElement(parent, props)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, props)
 
         assert len(parent) == 1
         child = parent.find("CRYPTO-ELLIPTIC-CURVE-PROPS")
@@ -53,7 +53,7 @@ class TestCryptoEllipticCurvePropsWriter:
     def test_write_field_values_and_xsd_element_order(self):
         props = _new_props()
         parent = ET.Element("ELEMENTS")
-        ARXMLWriter().writeARPackageElement(parent, props)
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, props)
 
         child = parent.find("CRYPTO-ELLIPTIC-CURVE-PROPS")
         assert child.find("NAMED-CURVE-ID").text == "23"
@@ -64,7 +64,7 @@ class TestCryptoEllipticCurvePropsWriter:
         pkg = AUTOSAR.getInstance().createARPackage("CryptoEllipticCurveProps")
         pkg.createCryptoEllipticCurveProps("Empty")
         parent = ET.Element("ELEMENTS")
-        ARXMLWriter().writeARPackageElement(parent, pkg.getReferrableElement("Empty", CryptoEllipticCurveProps))
+        ARXMLWriterR4_0_3().writeARPackageElement(parent, pkg.getReferrableElement("Empty", CryptoEllipticCurveProps))
 
         child = parent.find("CRYPTO-ELLIPTIC-CURVE-PROPS")
         assert child is not None
@@ -85,7 +85,7 @@ class TestCryptoEllipticCurvePropsWriter:
         props.setNamedCurveId(_pos_int("23"))
 
         parent = ET.Element("AR-PACKAGE")
-        ARXMLWriter().writeARPackageElements(parent, pkg)
+        ARXMLWriterR4_0_3().writeARPackageElements(parent, pkg)
 
         reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<AR-PACKAGE>", "<AR-PACKAGE xmlns='%s'>" % NS, 1))
         reloaded = ARPackage(parent=AUTOSAR.getInstance(), short_name="CryptoEllipticCurveProps")

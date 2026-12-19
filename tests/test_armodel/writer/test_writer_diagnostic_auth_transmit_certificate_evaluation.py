@@ -24,7 +24,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticAuthTransmitCertificate
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, String
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -50,7 +50,7 @@ class TestWriteDiagnosticAuthTransmitCertificateEvaluation:
         evaluation = _make_evaluation()
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticAuthTransmitCertificateEvaluation(parent, evaluation)
+        ARXMLWriterR4_0_3().writeDiagnosticAuthTransmitCertificateEvaluation(parent, evaluation)
 
         child = parent.find("DIAGNOSTIC-AUTH-TRANSMIT-CERTIFICATE-EVALUATION")
         assert child is not None
@@ -65,7 +65,7 @@ class TestWriteDiagnosticAuthTransmitCertificateEvaluation:
         evaluation.setEvaluationId(evaluation_id)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticAuthTransmitCertificateEvaluation(parent, evaluation)
+        ARXMLWriterR4_0_3().writeDiagnosticAuthTransmitCertificateEvaluation(parent, evaluation)
 
         child = parent.find("DIAGNOSTIC-AUTH-TRANSMIT-CERTIFICATE-EVALUATION")
         assert child is not None
@@ -81,7 +81,7 @@ class TestWriteDiagnosticAuthTransmitCertificateEvaluation:
         evaluation.setFunction(function)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticAuthTransmitCertificateEvaluation(parent, evaluation)
+        ARXMLWriterR4_0_3().writeDiagnosticAuthTransmitCertificateEvaluation(parent, evaluation)
 
         child = parent.find("DIAGNOSTIC-AUTH-TRANSMIT-CERTIFICATE-EVALUATION")
         assert child is not None
@@ -100,7 +100,7 @@ class TestWriteDiagnosticAuthTransmitCertificateEvaluation:
         evaluation.setFunction(function)
 
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticAuthTransmitCertificateEvaluation(parent, evaluation)
+        ARXMLWriterR4_0_3().writeDiagnosticAuthTransmitCertificateEvaluation(parent, evaluation)
 
         child = parent.find("DIAGNOSTIC-AUTH-TRANSMIT-CERTIFICATE-EVALUATION")
         assert child is not None
@@ -121,7 +121,7 @@ class TestWriteDiagnosticAuthTransmitCertificateEvaluation:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
             ARXMLParser().load(file_path, document_2)

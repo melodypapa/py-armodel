@@ -13,7 +13,7 @@ from armodel.models.M2.MSR.CalibrationData.CalibrationValue import SwValues, Val
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LLongName
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -26,7 +26,7 @@ def reset_autosar():
 
 @pytest.fixture
 def writer():
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 def _parent():
@@ -139,7 +139,7 @@ def _label(text: str) -> MultilanguageLongName:
 class TestWriteValueGroup:
     def test_write_element_order_matches_xsd_group(self):
         parent_element = ET.Element("SW-VALUES-PHYS")
-        ARXMLWriter().setValueGroup(parent_element, "VG", _build_populated_value_group())
+        ARXMLWriterR4_0_3().setValueGroup(parent_element, "VG", _build_populated_value_group())
 
         child_element = parent_element.find("VG")
         assert child_element is not None
@@ -151,7 +151,7 @@ class TestWriteValueGroup:
 
     def test_write_unset_fields_omit_elements(self):
         parent_element = ET.Element("SW-VALUES-PHYS")
-        ARXMLWriter().setValueGroup(parent_element, "VG", ValueGroup())
+        ARXMLWriterR4_0_3().setValueGroup(parent_element, "VG", ValueGroup())
 
         child_element = parent_element.find("VG")
         assert child_element is not None
@@ -159,7 +159,7 @@ class TestWriteValueGroup:
 
     def test_write_none_is_noop(self):
         parent_element = ET.Element("SW-VALUES-PHYS")
-        ARXMLWriter().setValueGroup(parent_element, "VG", None)
+        ARXMLWriterR4_0_3().setValueGroup(parent_element, "VG", None)
         assert parent_element.find("VG") is None
 
 
@@ -192,7 +192,7 @@ class TestValueGroupRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
             reloaded = AUTOSAR.getInstance()
             reloaded.clear()
             ARXMLParser().load(file_path, reloaded)

@@ -22,7 +22,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, PositiveInteger, RefType, String
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -57,7 +57,7 @@ class TestWriteDdsCpProvidedServiceInstance:
     def test_write_emits_element_and_children_in_xsd_order(self):
         """Test that the writer emits the element with all members in XSD sequenceOffset order."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpProvidedServiceInstance(parent, _new_instance())
+        ARXMLWriterR4_0_3().writeDdsCpProvidedServiceInstance(parent, _new_instance())
         node = parent.find("DDS-CP-PROVIDED-SERVICE-INSTANCE")
         assert node is not None
         children = [child.tag for child in node]
@@ -84,7 +84,7 @@ class TestWriteDdsCpProvidedServiceInstance:
     def test_write_emits_ar_object_attributes(self):
         """Test that the S/T attributeGroup is emitted via the base helper."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpProvidedServiceInstance(parent, _new_instance())
+        ARXMLWriterR4_0_3().writeDdsCpProvidedServiceInstance(parent, _new_instance())
         node = parent.find("DDS-CP-PROVIDED-SERVICE-INSTANCE")
         assert node.attrib["S"] == "42"
         assert node.attrib["T"] == "2025-05-05T00:00:00Z"
@@ -92,7 +92,7 @@ class TestWriteDdsCpProvidedServiceInstance:
     def test_write_empty_omits_wrappers(self):
         """Test that an empty instance emits no wrapper elements (wrapper only when non-empty)."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpProvidedServiceInstance(parent, DdsCpProvidedServiceInstance())
+        ARXMLWriterR4_0_3().writeDdsCpProvidedServiceInstance(parent, DdsCpProvidedServiceInstance())
         node = parent.find("DDS-CP-PROVIDED-SERVICE-INSTANCE")
         assert node is not None
         assert len(list(node)) == 0
@@ -100,7 +100,7 @@ class TestWriteDdsCpProvidedServiceInstance:
     def test_round_trip_preserves_values(self):
         """Test the full write → parse round-trip preserves field values one level down."""
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDdsCpProvidedServiceInstance(parent, _new_instance())
+        ARXMLWriterR4_0_3().writeDdsCpProvidedServiceInstance(parent, _new_instance())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 

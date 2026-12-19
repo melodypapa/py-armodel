@@ -3,7 +3,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer, String
 from armodel.models.M2.MSR.Documentation.BlockElements import Colspec, Row, Tbody, Tgroup
 from armodel.models.M2.MSR.Documentation.BlockElements.OasisExchangeTable import AlignEnum, TableSeparatorString
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestTgroup:
@@ -21,7 +21,7 @@ class TestTgroup:
         tgroup.setTbody(Tbody().addRow(Row()))
         element = ET.Element("TGROUP")
 
-        ARXMLWriter().writeTgroup(element, tgroup)
+        ARXMLWriterR4_0_3().writeTgroup(element, tgroup)
 
         assert element.attrib["S"] == "checksum"
         assert element.attrib["T"] == "timestamp"
@@ -32,7 +32,7 @@ class TestTgroup:
     def test_write_tgroup_without_optional_content(self):
         element = ET.Element("TGROUP")
 
-        ARXMLWriter().writeTgroup(element, Tgroup())
+        ARXMLWriterR4_0_3().writeTgroup(element, Tgroup())
 
         assert element.attrib == {}
         assert list(element) == []

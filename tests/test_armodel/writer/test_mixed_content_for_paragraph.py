@@ -4,7 +4,7 @@ from xml.etree import ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, String
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Br, Std, Tt, Xdoc
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class ConcreteContent:
@@ -60,7 +60,7 @@ class TestMixedContentForParagraphWriter:
         content.tt = Tt().setTerm(String().setValue("term"))
         parent = ET.Element("P")
 
-        ARXMLWriter().writeMixedContentForParagraph(parent, content)
+        ARXMLWriterR4_0_3().writeMixedContentForParagraph(parent, content)
 
         assert parent.find("BR") is not None
         assert parent.find("TT").text == "term"
@@ -71,7 +71,7 @@ class TestMixedContentForParagraphWriter:
         content.xdoc = Xdoc(None, "XDOC").setNumber(String().setValue("DOC-1")).setPublisher(String().setValue("Publisher"))
         parent = ET.Element("P")
 
-        ARXMLWriter().writeMixedContentForParagraph(parent, content)
+        ARXMLWriterR4_0_3().writeMixedContentForParagraph(parent, content)
 
         written_std = parent.find("STD")
         assert written_std.attrib == {}

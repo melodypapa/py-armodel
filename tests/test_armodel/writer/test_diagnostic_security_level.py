@@ -14,7 +14,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm import DiagnosticSecurityLevel
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, TimeValue
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -40,7 +40,7 @@ def _new_level():
 class TestWriteDiagnosticSecurityLevel:
     def test_write_all_fields_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticSecurityLevel(parent, _new_level())
+        ARXMLWriterR4_0_3().writeDiagnosticSecurityLevel(parent, _new_level())
         node = parent.find("DIAGNOSTIC-SECURITY-LEVEL")
         assert node is not None
         assert [child.tag for child in node] == [
@@ -61,14 +61,14 @@ class TestWriteDiagnosticSecurityLevel:
         pkg = AUTOSAR.getInstance().createARPackage("DiagPkg")
         level = pkg.createDiagnosticSecurityLevel("Sec2")
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticSecurityLevel(parent, level)
+        ARXMLWriterR4_0_3().writeDiagnosticSecurityLevel(parent, level)
         node = parent.find("DIAGNOSTIC-SECURITY-LEVEL")
         assert node is not None
         assert [child.tag for child in node] == ["SHORT-NAME"]
 
     def test_round_trip_preserves_all_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriter().writeDiagnosticSecurityLevel(parent, _new_level())
+        ARXMLWriterR4_0_3().writeDiagnosticSecurityLevel(parent, _new_level())
         root = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
         parsed = DiagnosticSecurityLevel(AUTOSAR.getInstance(), "Sec3")
         ARXMLParser().readDiagnosticSecurityLevel(root[0], parsed)

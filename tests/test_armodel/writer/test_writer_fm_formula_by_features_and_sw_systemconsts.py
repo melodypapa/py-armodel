@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.FeatureModelTemplate import FMFormulaByFeaturesAndSwSystemconsts
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class _ConcreteFormula(FMFormulaByFeaturesAndSwSystemconsts):
@@ -32,7 +32,7 @@ class TestWriteFMFormulaByFeaturesAndSwSystemconsts:
         formula.setFeatureRef(feature_ref)
 
         element = ET.Element("PARENT")
-        ARXMLWriter().writeFMFormulaByFeaturesAndSwSystemconsts(element, formula)
+        ARXMLWriterR4_0_3().writeFMFormulaByFeaturesAndSwSystemconsts(element, formula)
 
         feature_element = element.find("FEATURE-REF")
         assert feature_element is not None
@@ -42,6 +42,6 @@ class TestWriteFMFormulaByFeaturesAndSwSystemconsts:
 
     def test_write_no_feature_ref_emits_no_children(self):
         element = ET.Element("PARENT")
-        ARXMLWriter().writeFMFormulaByFeaturesAndSwSystemconsts(element, _ConcreteFormula())
+        ARXMLWriterR4_0_3().writeFMFormulaByFeaturesAndSwSystemconsts(element, _ConcreteFormula())
 
         assert len(element) == 0

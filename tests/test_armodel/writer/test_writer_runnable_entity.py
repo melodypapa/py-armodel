@@ -23,7 +23,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.RunnableEntityArgument import RunnableEntityArgument
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.Trigger import ExternalTriggeringPoint
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -67,7 +67,7 @@ def test_write_element_order_matches_xsd_group():
     runnable = _populate_all_wrappers(_make_runnable())
 
     parent = ET.Element("RUNNABLES")
-    ARXMLWriter().writeRunnableEntity(parent, runnable)
+    ARXMLWriterR4_0_3().writeRunnableEntity(parent, runnable)
 
     element = parent.find("RUNNABLE-ENTITY")
     expected = [
@@ -99,7 +99,7 @@ def test_round_trip_preserves_field_values():
 
     file_path = tempfile.mktemp(suffix=".arxml")
     try:
-        ARXMLWriter().save(file_path, AUTOSAR.getInstance())
+        ARXMLWriterR4_0_3().save(file_path, AUTOSAR.getInstance())
         document_2 = AUTOSAR.getInstance()
         document_2.clear()
         ARXMLParser().load(file_path, document_2)
@@ -149,7 +149,7 @@ def test_round_trip_empty_runnable_has_no_wrappers():
 
     file_path = tempfile.mktemp(suffix=".arxml")
     try:
-        ARXMLWriter().save(file_path, AUTOSAR.getInstance())
+        ARXMLWriterR4_0_3().save(file_path, AUTOSAR.getInstance())
         raw = open(file_path, encoding="utf-8").read()
         for tag in ["ARGUMENTS", "ASYNCHRONOUS-SERVER-CALL-RESULT-POINTS", "DATA-READ-ACCESSS", "DATA-SEND-POINTS", "SERVER-CALL-POINTS", "SYMBOL", "WAIT-POINTS", "WRITTEN-LOCAL-VARIABLES"]:
             assert "<%s" % tag not in raw
@@ -176,7 +176,7 @@ def test_symbol_time_value_values_survive():
 
     file_path = tempfile.mktemp(suffix=".arxml")
     try:
-        ARXMLWriter().save(file_path, AUTOSAR.getInstance())
+        ARXMLWriterR4_0_3().save(file_path, AUTOSAR.getInstance())
         document_2 = AUTOSAR.getInstance()
         document_2.clear()
         ARXMLParser().load(file_path, document_2)

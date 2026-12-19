@@ -23,7 +23,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
 from armodel.models.M2.MSR.Documentation.BlockElements import (
     DocumentationBlock,
 )
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -36,7 +36,7 @@ def reset_autosar():
 @pytest.fixture
 def writer():
     AUTOSAR.getInstance().new()
-    return ARXMLWriter()
+    return ARXMLWriterR4_0_3()
 
 
 def _parent():
@@ -215,7 +215,7 @@ class TestWriterISignalGroupTransformationISignalProps:
         assert len(parent) == 0
 
     def test_unsupported_props_warns(self, caplog):
-        warn_writer = ARXMLWriter(options={"warning": True})
+        warn_writer = ARXMLWriterR4_0_3(options={"warning": True})
 
         class _OtherProps(TransformationISignalProps):
             def __init__(self):

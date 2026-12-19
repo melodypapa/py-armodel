@@ -17,7 +17,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import EthernetCluster, EthernetPhysicalChannel
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import ISignalTriggering, PduTriggering
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 SHORT_NAME = "Triggering"
 PACKAGE_NAME = "SameShortNamePkg"
@@ -105,7 +105,7 @@ class TestSameShortNameDifferentType:
         the pairs survive load -> save -> load."""
         document = build_document()
         first_file = tmp_path / "same_short_name.arxml"
-        ARXMLWriter().save(str(first_file), document)
+        ARXMLWriterR4_0_3().save(str(first_file), document)
 
         assert_xml_structure(first_file)
 
@@ -113,7 +113,7 @@ class TestSameShortNameDifferentType:
         isignal, pdu = assert_coexistence(channel)
 
         second_file = tmp_path / "same_short_name_resaved.arxml"
-        ARXMLWriter().save(str(second_file), document)
+        ARXMLWriterR4_0_3().save(str(second_file), document)
 
         channel = load_channel(second_file)
         reparsed_isignal, reparsed_pdu = assert_coexistence(channel)
