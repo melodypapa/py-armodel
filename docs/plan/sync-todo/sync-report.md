@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 897 | 45.4% |
+| [x] Done | 898 | 45.4% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
-| [ ] Implemented | 94 | 4.8% |
+| [ ] Implemented | 93 | 4.7% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 33 | 1.7% |
 
@@ -1896,7 +1896,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `TpConnectionIdent`                                     | R23-11               | [x] Done    | 99f16acc57                               | Group23          |
 | `TpPort`                                                | R23-11               | [x] Done    | 0f6b1c9bfd                               | Group16          |
 | `Traceable`                                             | R23-11               | [x] Done    | 842b840835                               | Group21          |
-| `TraceableTable`                                        | AUTOSAR_00052.xsd    | [ ] Implemented| fa79c73df5                               | Group3           |
+| `TraceableTable`                                        | R26-11               | [x] Done    | fa79c73df5                               | Group3           |
 | `TraceableText`                                         | R23-11               | [x] Done    | 9e80479bda                               | Group1           |
 | `TracedFailure`                                         | R23-11               | [x] Done    | 8d3c14f9ce                               | Group23          |
 | `TransferPropertyEnum`                                  | R23-11               | [x] Done    | f3a9dc08dd                               | Group15          |

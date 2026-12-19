@@ -143,7 +143,7 @@ Status: **44/44** completed
 
 ## Group3
 
-Status: **93/95** completed
+Status: **94/95** completed
 
 | Class Name                             | Standard / XSD    | Status          | Commit ID  |
 | -------------------------------------- | ----------------- | --------------- | ---------- |
@@ -191,7 +191,7 @@ Status: **93/95** completed
 | `Tbody`                                | R23-11            | [x] Done        | 004d3f1259 |
 | `Tgroup`                               | R23-11            | [x] Done        | 278d4674f3 |
 | `Table`                                | R23-11            | [x] Done        | e347fbbfa2 |
-| `TraceableTable`                       | AUTOSAR_00052.xsd | [ ] Implemented | fa79c73df5 |
+| `TraceableTable`                       | R26-11            | [x] Done        | fa79c73df5 |
 | `TopicContent`                         | R23-11            | [x] Done        | 6d7e325736 |
 | `MultiLanguageParagraph`               | R23-11            | [x] Done        | 77074563dc |
 | `AreaEnumNohref`                       | R23-11            | [x] Done        | 1d6f8c0aa9 |
