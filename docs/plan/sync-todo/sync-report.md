@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 896 | 45.3% |
+| [x] Done | 897 | 45.4% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
-| [ ] Implemented | 95 | 4.8% |
+| [ ] Implemented | 94 | 4.8% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 33 | 1.7% |
 
@@ -1471,7 +1471,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `PortPrototype`                                         | R23-11               | [x] Done    | 74e4c8242f                               | Group1           |
 | `PortPrototypeBlueprint`                                | R23-11               | [x] Done    | 8782a8ffe8                               | Group7           |
 | `PortPrototypeBlueprintInitValue`                       | R23-11               | [x] Done    | 57509a2e7d                               | Group7           |
-| `PortPrototypeBlueprintMapping`                         | AUTOSAR_00052.xsd    | [ ] Implemented| f87babf31b                               | Group1           |
+| `PortPrototypeBlueprintMapping`                         | R4.1.3               | [x] Done    | f87babf31b                               | Group1           |
 | `PositiveIntegerValueVariationPoint`                    | R23-11               | [x] Done    | d5c96fd954                               | Group8           |
 | `PostBuildVariantCondition`                             | R23-11               | [x] Done    | 5333bec027                               | Group8           |
 | `PostBuildVariantCriterion`                             | R23-11               | [ ] Deferred| 5333bec027                               | Group8           |
