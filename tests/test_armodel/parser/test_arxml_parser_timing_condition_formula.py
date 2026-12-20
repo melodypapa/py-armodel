@@ -61,7 +61,7 @@ class TestTimingConditionFormulaSTAttributes:
         element.attrib["S"] = "CHECKSUM-1"
         element.attrib["T"] = "2026-10-08T12:00:00+01:00"
 
-        from armodel.writer.arxml_writer import ARXMLWriter
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         parsed = ARXMLParser().readTimingConditionFormula(_round_trip(element))
         assert parsed.getChecksum() is not None
@@ -69,6 +69,6 @@ class TestTimingConditionFormulaSTAttributes:
         assert parsed.getTimestamp() is not None
 
         out = ET.Element("TIMING-CONDITION-FORMULA")
-        ARXMLWriter().writeTimingConditionFormula(out, parsed)
+        ARXMLWriterR4_0_3().writeTimingConditionFormula(out, parsed)
         assert out.attrib["S"] == "CHECKSUM-1"
         assert out.attrib["T"] == "2026-10-08T12:00:00+01:00"

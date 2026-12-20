@@ -297,7 +297,7 @@ class Test_DiagnosticEnvCompareCondition:
         import xml.etree.cElementTree as ET
 
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer import ARXMLWriter
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         class _ConcreteCompareCondition(DiagnosticEnvCompareCondition):
             pass
@@ -311,7 +311,7 @@ class Test_DiagnosticEnvCompareCondition:
         # (DIAGNOSTIC-ENV-DATA-CONDITION etc.); the abstract CompareCondition has no own
         # element, so the reusable helpers are exercised directly here.
         parent = ET.Element("DIAGNOSTIC-ENV-COMPARE-CONDITION")
-        ARXMLWriter().writeDiagnosticEnvCompareCondition(parent, condition)
+        ARXMLWriterR4_0_3().writeDiagnosticEnvCompareCondition(parent, condition)
         assert parent.find("COMPARE-TYPE").text == "IS-EQUAL"
 
         xml_text = ET.tostring(parent, encoding="unicode")

@@ -12,7 +12,7 @@ import pytest
 
 from armodel.models import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -88,7 +88,7 @@ def test_save_root_round_trips_all_four_attributes(parser, tmp_path):
     parser.load(_write_doc(tmp_path, ROOT_INNER), document)
 
     out = tmp_path / "out.arxml"
-    ARXMLWriter(options={"warning": True}).save(str(out), document)
+    ARXMLWriterR4_0_3(options={"warning": True}).save(str(out), document)
 
     document2 = AUTOSAR.getInstance()
     document2.new()

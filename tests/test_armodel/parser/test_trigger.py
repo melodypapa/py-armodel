@@ -45,15 +45,13 @@ class TestReadTrigger:
     def test_read_sw_impl_policy_and_trigger_period(self, parser):
         """Test that SW-IMPL-POLICY and TRIGGER-PERIOD populate the model fields."""
         trigger = _make_trigger()
-        element = ET.fromstring(
-            f"""<TRIGGER xmlns='{NS}'>
+        element = ET.fromstring(f"""<TRIGGER xmlns='{NS}'>
                 <SHORT-NAME>MyTrigger</SHORT-NAME>
                 <SW-IMPL-POLICY>QUEUED</SW-IMPL-POLICY>
                 <TRIGGER-PERIOD>
                     <CSE-CODE>1</CSE-CODE>
                 </TRIGGER-PERIOD>
-            </TRIGGER>"""
-        )
+            </TRIGGER>""")
 
         parser.readTrigger(element, trigger)
 
@@ -68,11 +66,9 @@ class TestReadTrigger:
     def test_read_absent_attributes(self, parser):
         """Test that absent SW-IMPL-POLICY / TRIGGER-PERIOD leave the fields None."""
         trigger = _make_trigger()
-        element = ET.fromstring(
-            f"""<TRIGGER xmlns='{NS}'>
+        element = ET.fromstring(f"""<TRIGGER xmlns='{NS}'>
                 <SHORT-NAME>MyTrigger</SHORT-NAME>
-            </TRIGGER>"""
-        )
+            </TRIGGER>""")
 
         parser.readTrigger(element, trigger)
 
@@ -95,9 +91,9 @@ class TestReadTrigger:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            from armodel.writer.arxml_writer import ARXMLWriter
+            from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()

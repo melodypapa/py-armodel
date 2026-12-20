@@ -7,7 +7,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import PortG
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SWmapping import EcuPartition
 from armodel.models.M2.MSR.Documentation.Chapters import Chapter
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 FULL_SYSTEM_ARXML = """<?xml version="1.0" encoding="UTF-8"?>
 <AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00052.xsd">
@@ -156,7 +156,7 @@ class TestSystemTemplate:
         test_file = Path(__file__).parent.parent.parent / "integration_tests" / "test_files" / "CanSystem.arxml"
         parser.load(str(test_file), document)
 
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         output_file = Path(__file__).parent.parent.parent / "test_armodel" / "parser" / "data" / "generated_CanSystem.arxml"
         output_file.parent.mkdir(parents=True, exist_ok=True)
         writer.save(str(output_file), document)
@@ -224,7 +224,7 @@ class TestSystemTemplate:
         assert system.getSystemVersion().getValue() == "2.0.0"
 
         saved_file = tmp_path / "full_system_saved.arxml"
-        ARXMLWriter().save(str(saved_file), document)
+        ARXMLWriterR4_0_3().save(str(saved_file), document)
 
         document_2 = AUTOSAR.getInstance()
         document_2.clear()
@@ -396,7 +396,7 @@ class TestEcuInstancePartitions:
         assert ecu.getPnResetTime() is not None
 
         saved_file = tmp_path / "ecu_instance_partitions_saved.arxml"
-        ARXMLWriter(options={"warning": True}).save(str(saved_file), document)
+        ARXMLWriterR4_0_3(options={"warning": True}).save(str(saved_file), document)
 
         document_2 = AUTOSAR.getInstance()
         document_2.clear()

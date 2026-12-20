@@ -32,10 +32,11 @@ except ImportError:  # Python 3.8
     from astunparse import unparse as _unparse  # type: ignore[import-not-found]
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-BASE_WRITER = REPO_ROOT / "src/armodel/writer/arxml_writer.py"
+BASE_WRITER = REPO_ROOT / "src/armodel/writer/base/arxml_writer.py"
+BASE_WRITER_R4X = REPO_ROOT / "src/armodel/writer/r4x/base_arxml_writer_r4x.py"
 VERSION_WRITERS: Dict[str, Path] = {
-    "R4.3.1": REPO_ROOT / "src/armodel/writer/arxml_writer_r4_3_1.py",
-    "R23-11": REPO_ROOT / "src/armodel/writer/arxml_writer_r23_11.py",
+    "R4.3.1": REPO_ROOT / "src/armodel/writer/r4x/arxml_writer_r4_3_1.py",
+    "R23-11": REPO_ROOT / "src/armodel/writer/r4x/arxml_writer_r23_11.py",
 }
 RELEASE_XSDS: Dict[str, Path] = {
     "R4.3.1": REPO_ROOT / "src/armodel/validation/schemas/R4.3.1/AUTOSAR_00044.xsd",
@@ -187,13 +188,23 @@ def _class_element(body: List[str], class_tag: str) -> Tuple[Optional[str], int]
     return (parameters[0] if parameters else None), -1
 
 
+def _base_tree() -> ast.Module:
+    source = "\n".join(path.read_text() for path in (BASE_WRITER, BASE_WRITER_R4X))
+    return ast.parse(source)
+
+
 _BASE_FUNCTIONS: Optional[Dict[str, ast.FunctionDef]] = None
 
 
 def _base_functions() -> Dict[str, ast.FunctionDef]:
     global _BASE_FUNCTIONS
     if _BASE_FUNCTIONS is None:
-        _BASE_FUNCTIONS = {node.name: node for node in ast.walk(ast.parse(BASE_WRITER.read_text())) if isinstance(node, ast.FunctionDef)}
+        functions: Dict[str, ast.FunctionDef] = {}
+        for path in (BASE_WRITER, BASE_WRITER_R4X):
+            for node in ast.walk(ast.parse(path.read_text())):
+                if isinstance(node, ast.FunctionDef):
+                    functions[node.name] = node
+        _BASE_FUNCTIONS = functions
     return _BASE_FUNCTIONS
 
 
@@ -273,7 +284,7 @@ def compute_overrides() -> Dict[str, List[Tuple[str, str, str, List[str]]]]:
     groups = {release: load_group_definitions(path) for release, path in RELEASE_XSDS.items()}
     group_lookup = class_to_group_map(groups)
     audit = _audit_module()
-    base_tree = ast.parse(BASE_WRITER.read_text())
+    base_tree = _base_tree()
     method_names = _writer_method_names(base_tree)
     classes: Set[str] = set()
     for name in method_names:
@@ -636,6 +647,49 @@ def _referenced_names(tree: ast.AST) -> Set[str]:
     return {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
 
 
+def _direct_import_lines(names: Set[str]) -> List[str]:
+    """Render names as direct imports from the modules that define them."""
+    tree = ast.parse(BASE_WRITER.read_text())
+    sources: Dict[str, str] = {}
+    order: List[str] = []
+    defined: Set[str] = set()
+    for node in tree.body:
+        if isinstance(node, ast.ImportFrom):
+            module = node.module or ""
+            for alias in node.names:
+                sources[alias.asname or alias.name] = module
+            if module and module not in order:
+                order.append(module)
+        elif isinstance(node, ast.Import):
+            for alias in node.names:
+                key = alias.asname or alias.name.split(".")[0]
+                source = "import:" + alias.name
+                sources[key] = source
+                if source not in order:
+                    order.append(source)
+        elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            for target in targets:
+                if isinstance(target, ast.Name):
+                    defined.add(target.id)
+        elif isinstance(node, (ast.ClassDef, ast.FunctionDef)):
+            defined.add(node.name)
+    order.append("armodel.writer.base.arxml_writer")
+    rendered: List[str] = []
+    for module in order:
+        group = sorted(
+            {name for name in names if sources.get(name, "armodel.writer.base.arxml_writer") == module},
+            key=_import_sort_key,
+        )
+        if not group:
+            continue
+        if module.startswith("import:"):
+            rendered.append("import %s as %s" % (module.split(":", 1)[1], group[0]))
+        else:
+            rendered.append("from %s import %s" % (module, ", ".join(group)))
+    return rendered
+
+
 def _merge_imports(text: str, needed: Set[str], path: Path) -> str:
     tree = ast.parse(text)
     bound = _module_bound_names(tree)
@@ -644,13 +698,13 @@ def _merge_imports(text: str, needed: Set[str], path: Path) -> str:
     lines = text.splitlines()
     merge_at = None
     for index, line in enumerate(lines):
-        if line.startswith("from armodel.writer.arxml_writer import "):
+        if line.startswith("from armodel.writer.base.arxml_writer import "):
             merge_at = index
             break
     if merge_at is None:
         if not extra:
             return text
-        insertion = ["from armodel.writer.arxml_writer import ("] + ["    %s," % name for name in sorted(extra, key=_import_sort_key)] + [")"]
+        insertion = _direct_import_lines(extra)
         last_import = 0
         for index, line in enumerate(lines):
             if line.startswith(("import ", "from ")):
@@ -669,14 +723,14 @@ def _merge_imports(text: str, needed: Set[str], path: Path) -> str:
     else:
         existing = [name.strip() for name in lines[merge_at].split("import", 1)[1].split(",") if name.strip()]
     combined = sorted({name for name in existing if name in referenced} | set(extra), key=_import_sort_key)
-    replacement = ["from armodel.writer.arxml_writer import ("] + ["    %s," % name for name in combined] + [")"]
+    replacement = ["from armodel.writer.base.arxml_writer import ("] + ["    %s," % name for name in combined] + [")"]
     return "\n".join(lines[:merge_at] + replacement + lines[end + 1 :]) + "\n"
 
 
 def build_all() -> Dict[str, str]:
     overrides = compute_overrides()
     audit = _audit_module()
-    base_tree = ast.parse(BASE_WRITER.read_text())
+    base_tree = _base_tree()
     base_bindings = _base_bindings(base_tree)
     outputs: Dict[str, str] = {}
     for release, path in VERSION_WRITERS.items():

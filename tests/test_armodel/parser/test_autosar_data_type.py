@@ -11,7 +11,7 @@ import tempfile
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestAutosarDataTypeSwDataDefPropsRoundTrip:
@@ -25,7 +25,7 @@ class TestAutosarDataTypeSwDataDefPropsRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             xml = open(file_path, encoding="utf-8").read()
             assert "SW-DATA-DEF-PROPS" in xml
@@ -50,7 +50,7 @@ class TestAutosarDataTypeSwDataDefPropsRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             xml = open(file_path, encoding="utf-8").read()
             assert "SW-DATA-DEF-PROPS" not in xml

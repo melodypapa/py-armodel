@@ -1,0 +1,255 @@
+"""Generate and validate the combined ARXML writer model checklist."""
+
+import argparse
+import ast
+import difflib
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Dict, List, Optional, Set, Tuple
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+
+import analyze_base_arxml_writer_r4x as analyzer  # noqa: E402
+from generate_version_writer_overrides import _subelement_target  # noqa: E402
+
+from armodel.release import RELEASE_XSD_MAPPINGS, RELEASES  # noqa: E402
+
+DOC_PATH = REPO_ROOT / "docs/plan/writer/base-arxml-writer-r4x-model-checklist.md"
+BASE_PATH = REPO_ROOT / "src/armodel/writer/r4x/base_arxml_writer_r4x.py"
+OLD_PATH = REPO_ROOT / "src/armodel/writer/base/arxml_writer.py"
+SCHEMAS_ROOT = REPO_ROOT / "src/armodel/validation/schemas"
+MODELS_ROOT = REPO_ROOT / "src/armodel/models"
+XSD_NS = "{http://www.w3.org/2001/XMLSchema}"
+REVIEWED = {"writeCanNmEcu", "writeFlexrayNmEcu", "writeUdpNmEcu", "setCanControllerConfiguration"}
+NON_MODEL_TYPES = {"ET", "Element", "Optional", "List", "Dict", "Set", "Tuple", "Type", "Union", "Any", "Callable"}
+REFERENCE_TYPES = {"Ref", "RefType", "TRefType"}
+SPEC_VERIFIED = re.compile(r"#\s*Spec verified:\s*([A-Za-z0-9.\-]+)")
+CHECKLIST_RELEASE = re.compile(r"\[[x —-]\]\s+writer\s+([A-Za-z0-9.\-]+)\s*$")
+
+
+def _xsd_path(release: str) -> Optional[Path]:
+    directory = SCHEMAS_ROOT / (release if release.startswith("R") else "R" + release)
+    path = directory / RELEASE_XSD_MAPPINGS[release]
+    if path.exists():
+        return path
+    matches = [candidate for candidate in directory.glob("*.xsd") if candidate.name.lower() == RELEASE_XSD_MAPPINGS[release].lower()]
+    return matches[0] if matches else None
+
+
+def _xsd_maps() -> Tuple[Dict[str, List[str]], Dict[str, List[str]], Set[str]]:
+    groups: Dict[str, List[str]] = {}
+    elements: Dict[str, List[str]] = {}
+    r403_groups: Set[str] = set()
+    for release in RELEASES:
+        path = _xsd_path(release)
+        if path is None:
+            continue
+        for node in ET.parse(str(path)).getroot().iter():
+            name = node.get("name")
+            if not name:
+                continue
+            if node.tag in (XSD_NS + "group", XSD_NS + "element"):
+                elements.setdefault(name, []).append(release)
+            if node.tag == XSD_NS + "group":
+                groups.setdefault(name, []).append(release)
+                if release == "4.0.3":
+                    r403_groups.add(name)
+    return groups, elements, r403_groups
+
+
+def _canonical_release(token: str) -> str:
+    if token in RELEASES:
+        return token
+    if token.startswith("R") and token[1:] in RELEASES:
+        return token[1:]
+    if "R" + token in RELEASES:
+        return "R" + token
+    return token
+
+
+def _release_sort_key(token: str) -> Tuple[int, str]:
+    canonical = _canonical_release(token)
+    return (RELEASES.index(canonical) if canonical in RELEASES else len(RELEASES), token)
+
+
+def _model_versions() -> Dict[str, Set[str]]:
+    """Collect release tokens from the model class parity checklists."""
+    result: Dict[str, Set[str]] = {}
+    for path in MODELS_ROOT.rglob("*.py"):
+        text = path.read_text(encoding="utf-8")
+        lines = text.splitlines()
+        try:
+            tree = ast.parse(text)
+        except SyntaxError:
+            continue
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.ClassDef):
+                continue
+            versions: Set[str] = set()
+            for line in lines[node.lineno - 1 : node.end_lineno or node.lineno]:
+                match = SPEC_VERIFIED.search(line)
+                if match:
+                    versions.add(match.group(1))
+                match = CHECKLIST_RELEASE.search(line)
+                if match:
+                    versions.add(match.group(1))
+            if versions:
+                result.setdefault(node.name, set()).update(versions)
+    return result
+
+
+def _model_class(node: ast.FunctionDef) -> str:
+    """Prefer the instance parameter's annotation; keep Ref/RefType as reference types."""
+    fallback = analyzer._class_of(node.name) or "—"
+    for arg in reversed(node.args.args):
+        if arg.annotation is None:
+            continue
+        names = [child.id for child in ast.walk(arg.annotation) if isinstance(child, ast.Name) and child.id[:1].isupper()]
+        candidates = [name for name in names if name not in NON_MODEL_TYPES]
+        if not candidates:
+            continue
+        references = [name for name in candidates if name in REFERENCE_TYPES]
+        return (references or candidates)[0]
+    return fallback
+
+
+def _writer_methods(path: Path, class_name: str) -> Dict[str, ast.FunctionDef]:
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == class_name)
+    return {node.name: node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name.startswith(("write", "set"))}
+
+
+def build_rows() -> List[Tuple[str, str, str, str, str, str]]:
+    groups, elements, r403_groups = _xsd_maps()
+    normalized = {group.replace("-", "").upper(): group for group in r403_groups}
+    model_versions = _model_versions()
+    base_methods = _writer_methods(BASE_PATH, "BaseARXMLWriterR4x")
+    old_methods = _writer_methods(OLD_PATH, "ARXMLWriter")
+
+    rows: List[Tuple[str, str, str, str, str, str]] = []
+    for name in sorted(set(base_methods) | set(old_methods)):
+        node = base_methods.get(name) or old_methods[name]
+        params = [arg.arg for arg in node.args.args if arg.arg != "self"]
+        container = params[0] if params else None
+        tags: Set[str] = set()
+        for sub in ast.walk(node):
+            if isinstance(sub, ast.Call):
+                target = _subelement_target(sub)
+                if target is not None and target[0] == container:
+                    tags.add(target[1])
+        candidate = analyzer._class_of(name)
+        group = normalized.get(candidate.replace("-", "").upper(), "") if candidate else ""
+        xsd_element = ", ".join("`%s`" % tag for tag in sorted(tags)) if tags else ("`%s` (group)" % group if group else "—")
+
+        versions: Set[str] = set(model_versions.get(candidate or "", set()))
+
+        xsd_releases: Set[str] = set(groups.get(group, [])) | set(elements.get(group, []))
+        for tag in tags:
+            xsd_releases |= set(elements.get(tag, []))
+        min_xsd = sorted(xsd_releases, key=_release_sort_key)[0] if xsd_releases else "—"
+
+        in_base = name in base_methods
+        in_old = name in old_methods
+        if name in REVIEWED:
+            status = "other"
+        elif in_base and in_old:
+            status = "incorrect"
+        elif in_base == (min_xsd == "4.0.3" and bool(group)):
+            status = "correct"
+        else:
+            status = "incorrect"
+
+        rows.append(
+            (
+                xsd_element,
+                "`%s()`" % name,
+                "`%s`" % _model_class(node),
+                ", ".join(sorted(versions, key=_release_sort_key)) if versions else "—",
+                min_xsd,
+                status,
+            )
+        )
+    return rows
+
+
+def render_document() -> str:
+    rows = build_rows()
+    counts: Dict[str, int] = {}
+    for row in rows:
+        counts[row[5]] = counts.get(row[5], 0) + 1
+    lines = [
+        "# BaseARXMLWriterR4x writer model checklist (AUTOSAR 4.0.3)",
+        "",
+        "Generated by `scripts/generate_writer_checklist.py` from the current writer files,",
+        "the model class parity checklists and the bundled XSDs. Do not edit by hand; run the",
+        "script with `--write` instead.",
+        "",
+        "Status values:",
+        "",
+        "- `correct` — the method is in the expected file: a 4.0.3 class writer in",
+        "  `BaseARXMLWriterR4x`, and 3.x, later-release or helper/container writers in",
+        "  `ARXMLWriter`.",
+        "- `incorrect` — the method is in the other file, or is defined in both files.",
+        "- `other` — a reviewed exception moved to the base by request.",
+        "",
+        "Versions come from the model class parity checklists: the `# Spec verified:` stamp and",
+        "the trailing release token on each method line. All releases found for a class are",
+        "listed (for example `R4.3.1, R23-11`). A class with no checklist version shows `—`.",
+        "",
+        "Model class comes from the instance parameter's type annotation, falling back to the",
+        "method-name suffix when no annotation names a class. `Ref` and `RefType` are kept as",
+        "special reference types rather than being replaced by a guessed model class.",
+        "",
+        "`Minimum XSD release` is the earliest bundled XSD that declares the emitted element or",
+        "the class group. It is independent of the model checklist version: `XcpPdu` is stamped",
+        "`R4.1.3` in the model, but `XCP-PDU` is already in the 4.0.3 XSD.",
+        "",
+        "## Summary",
+        "",
+        "| Item | Count |",
+        "|---|---:|",
+        "| Writer methods checked | %d |" % len(rows),
+    ]
+    for status in ("correct", "incorrect", "other"):
+        lines.append("| `%s` | %d |" % (status, counts.get(status, 0)))
+    lines += [
+        "",
+        "## Model checklist",
+        "",
+        "| XSD element | Method | Model class | Versions | Minimum XSD release | Status |",
+        "|---|---|---|---|---|---|",
+    ]
+    lines += ["| %s | %s | %s | %s | %s | %s |" % row for row in rows]
+    lines += ["", ""]
+    return "\n".join(lines)
+
+
+def validate(path: Path = DOC_PATH) -> Tuple[bool, str]:
+    expected = render_document()
+    actual = path.read_text(encoding="utf-8")
+    if actual == expected:
+        return True, "%s matches (%d methods)." % (path, len(build_rows()))
+    diff = list(difflib.unified_diff(actual.splitlines(), expected.splitlines(), fromfile=str(path), tofile="generated", n=1))
+    return False, "\n".join(diff[:40])
+
+
+def main(argv: List[str]) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="regenerate the document")
+    parser.add_argument("--path", type=Path, default=DOC_PATH, help="document to validate")
+    args = parser.parse_args(argv[1:])
+    if args.write:
+        args.path.parent.mkdir(parents=True, exist_ok=True)
+        args.path.write_text(render_document(), encoding="utf-8")
+        print("wrote", args.path)
+        return 0
+    ok, message = validate(args.path)
+    print(message)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

@@ -20,7 +20,7 @@ from armodel.models.M2.MSR.Documentation.Annotation import Annotation
 from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageOverviewParagraph
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 from tests.test_armodel.parser._helpers import _snip
 
 NS = "http://autosar.org/schema/r4.0"
@@ -500,7 +500,7 @@ class TestVariationPointRoundTrip:
         assert conditions[0].getMatchingCriterionRef().getValue() == "/Demo/Criterions/Country"
 
         output = str(tmp_path / "VariationPoint_roundtrip.arxml")
-        writer = ARXMLWriter(options={"warning": True})
+        writer = ARXMLWriterR4_0_3(options={"warning": True})
         writer.save(output, document)
 
         document2 = AUTOSAR.getInstance()
@@ -584,7 +584,7 @@ class TestReadSwSystemconstDependentFormula:
         import xml.etree.ElementTree as ET
 
         element = ET.Element("PARENT")
-        ARXMLWriter().writeSwSystemconstDependentFormula(element, probe)
+        ARXMLWriterR4_0_3().writeSwSystemconstDependentFormula(element, probe)
         namespaced = _snip(ET.tostring(element, encoding="unicode")).find("{%s}PARENT" % NS)
         reparsed = _Probe()
         parser.readSwSystemconstDependentFormula(namespaced, reparsed)
@@ -660,7 +660,7 @@ class TestReadAbstractEnumerationValueVariationPoint:
         import xml.etree.ElementTree as ET
 
         element = ET.Element("PARENT")
-        ARXMLWriter().writeAbstractEnumerationValueVariationPoint(element, probe)
+        ARXMLWriterR4_0_3().writeAbstractEnumerationValueVariationPoint(element, probe)
         namespaced = _snip(ET.tostring(element, encoding="unicode")).find("{%s}PARENT" % NS)
         reparsed = _Probe()
         parser.readAbstractEnumerationValueVariationPoint(namespaced, reparsed)

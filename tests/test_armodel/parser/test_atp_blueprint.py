@@ -39,7 +39,8 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ImplicitCommunicatio
 )
 from armodel.models.M2.MSR.AsamHdo.AdminData import AdminData
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.base.arxml_writer import ARXMLWriter
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class ConcreteAtpBlueprint(AtpBlueprint):
@@ -48,7 +49,7 @@ class ConcreteAtpBlueprint(AtpBlueprint):
 
 
 def _make_writer() -> ARXMLWriter:
-    writer = ARXMLWriter.__new__(ARXMLWriter)
+    writer = ARXMLWriterR4_0_3.__new__(ARXMLWriterR4_0_3)
     writer.logger = logging.getLogger("test.writer")
     writer.nsmap = {"xmlns": "http://autosar.org/schema/r4.0"}
     return writer
@@ -69,7 +70,7 @@ class TestAtpBlueprintReaderWriter:
         concrete BlueprintPolicy subtypes are unsynced.
         """
         assert not hasattr(ARXMLParser, "readAtpBlueprint")
-        assert not hasattr(ARXMLWriter, "writeAtpBlueprint")
+        assert not hasattr(ARXMLWriterR4_0_3, "writeAtpBlueprint")
 
     def test_identifiable_in_heritage(self):
         """Table C.12 Base closure includes Identifiable (most-derived base)."""

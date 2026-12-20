@@ -50,10 +50,10 @@ class TestBuildActionEntity:
 
     def test_base_reader_writer_helpers_exist(self):
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer import ARXMLWriter
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         assert hasattr(ARXMLParser, "readBuildActionEntity")
-        assert hasattr(ARXMLWriter, "writeBuildActionEntity")
+        assert hasattr(ARXMLWriterR4_0_3, "writeBuildActionEntity")
 
 
 class TestBuildActionInvocator:

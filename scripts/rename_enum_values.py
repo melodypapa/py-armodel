@@ -14,6 +14,7 @@ MAP_FILES = [
     os.path.join("src", "armodel", "parser", "arxml_parser.py"),
     os.path.join("src", "armodel", "parser", "abstract_arxml_parser.py"),
     os.path.join("src", "armodel", "writer", "arxml_writer.py"),
+    os.path.join("src", "armodel", "writer", "base_arxml_writer_r4x.py"),
     os.path.join("src", "armodel", "writer", "abstract_arxml_writer.py"),
 ]
 

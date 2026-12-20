@@ -1338,9 +1338,9 @@ Verify (must return nothing):
 
 ```bash
 grep -nE '(^|[^.a-zA-Z_])([a-zA-Z_][a-zA-Z0-9_]*)\.(set|create|add)[A-Z][a-zA-Z0-9_]*\([^)]*\)\.(set|create|add)' \
-    src/armodel/parser/arxml_parser.py src/armodel/writer/arxml_writer.py
+    src/armodel/parser/arxml_parser.py src/armodel/writer/base/arxml_writer.py
 grep -nE 'AUTOSAR\.getInstance\(\)\.' \
-    src/armodel/parser/arxml_parser.py src/armodel/writer/arxml_writer.py
+    src/armodel/parser/arxml_parser.py src/armodel/writer/base/arxml_writer.py
 ```
 
 After any reader/writer edit, run `npm run ruff-check`, `npm run black-check`, and the
@@ -2746,7 +2746,7 @@ group whose release has no module yet is reported as an INFO hand-off.
 
 ### 30.1 Class layout
 
-- `src/armodel/parser/arxml_parser.py` / `src/armodel/writer/arxml_writer.py` remain the shared
+- `src/armodel/parser/arxml_parser.py` / `src/armodel/writer/base/arxml_writer.py` remain the shared
   base classes.
 - Release subclasses: `ARXMLParserR4_3_1`, `ARXMLParserR23_11`,
   `ARXMLWriterR4_3_1`, `ARXMLWriterR23_11` in `arxml_parser_r4_3_1.py`,

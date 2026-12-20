@@ -65,9 +65,9 @@ def test_round_trip_preserves_all_values():
     ARXMLParser().readHwAttributeValue(root, attribute_value)
 
     parent = ET.Element("ROOT")
-    from armodel.writer.arxml_writer import ARXMLWriter
+    from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
-    ARXMLWriter().writeHwAttributeValue(parent, attribute_value)
+    ARXMLWriterR4_0_3().writeHwAttributeValue(parent, attribute_value)
     inner = ET.tostring(parent).decode("utf-8")
     reparsed_root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
 

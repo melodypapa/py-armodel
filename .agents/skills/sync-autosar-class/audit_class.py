@@ -191,15 +191,17 @@ _REPO_ROOT = Path(__file__).resolve().parents[3]
 MODELS_DIR = Path("src/armodel/models")
 PARSER = Path("src/armodel/parser/arxml_parser.py")
 ABSTRACT_PARSER = Path("src/armodel/parser/abstract_arxml_parser.py")
-WRITER = Path("src/armodel/writer/arxml_writer.py")
+WRITER = Path("src/armodel/writer/base/arxml_writer.py")
+BASE_WRITER_R4X = Path("src/armodel/writer/r4x/base_arxml_writer_r4x.py")
+WRITER_FILES = (WRITER, BASE_WRITER_R4X)
 # The shared base helpers (`readARObject` / `writeARObject` and friends) live on
 # the abstract classes, so helper *existence* has to consider both modules —
 # otherwise an `ARObject` subclass looks like it has no inherited level to call.
 ABSTRACT_PARSER = Path("src/armodel/parser/abstract_arxml_parser.py")
-ABSTRACT_WRITER = Path("src/armodel/writer/abstract_arxml_writer.py")
+ABSTRACT_WRITER = Path("src/armodel/writer/base/abstract_arxml_writer.py")
 VERSION_WRITERS = {
-    "R4.3.1": Path("src/armodel/writer/arxml_writer_r4_3_1.py"),
-    "R23-11": Path("src/armodel/writer/arxml_writer_r23_11.py"),
+    "R4.3.1": Path("src/armodel/writer/r4x/arxml_writer_r4_3_1.py"),
+    "R23-11": Path("src/armodel/writer/r4x/arxml_writer_r23_11.py"),
 }
 VERSION_PARSERS = {
     "R4.3.1": Path("src/armodel/parser/arxml_parser_r4_3_1.py"),
@@ -323,6 +325,7 @@ def _corpus_of(doc: str, blk_lines: Sequence[str], line: str) -> str:
         if doc in (_spec_tables().get(corpus) or {}):
             return corpus
     return BASE_RELEASE
+
 
 ROW_RE = re.compile(r"^#\s*\[([ x—])\]\s+(\S+)\s+\[([ x—])\]\s*impl\s+\[([ x—])\]\s*docstring\s+\[([ x—])\]\s*test\s+\[([ x—])\]\s*reader\s+\[([ x—])\]\s*writer\s+(\S+)\s*$")
 ANY_ROW_RE = re.compile(r"^#\s*\[[ x—]\]\s+(\S+)\s+\[([ x—])\]\s*impl\s+\[([ x—])\]\s*docstring\s+\[([ x—])\]\s*test\b")
@@ -1319,7 +1322,12 @@ def check_xsd_base(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
     if model_base == parent:
         rep.ok("XSD-BASE", "derives %s — the parent group the complexType sequences before the class's own" % parent)
         return
-    msg = "%s derives %s but the release schema sequences %s (→ %s) as the parent group — the model hierarchy contradicts the schema, so members sit one level away from where the class owns them" % (cls, model_base, parent_tag, parent)
+    msg = "%s derives %s but the release schema sequences %s (→ %s) as the parent group — the model hierarchy contradicts the schema, so members sit one level away from where the class owns them" % (
+        cls,
+        model_base,
+        parent_tag,
+        parent,
+    )
     if model_base not in base_map:
         rep.warn("XSD-BASE", msg + "; the modeled base is not a repo class — verify by hand")
     elif any(x.startswith(("# Spec verified:", "# XSD verified:")) for x in blk_lines):
@@ -1563,7 +1571,7 @@ def _reaches(side: str, fn: str, targets: frozenset, depth: int = _REACH_DEPTH) 
     """
     if fn in targets:
         return True
-    graph = collect_calls(PARSER) if side == "parser" else collect_calls(WRITER)
+    graph = collect_calls(PARSER) if side == "parser" else collect_calls(WRITER) | collect_calls(BASE_WRITER_R4X)
     seen = {fn}
     frontier = [(fn, 0)]
     while frontier:
@@ -1594,7 +1602,7 @@ def check_base(rep: Report, cls: str, node: ast.ClassDef, enum: bool) -> None:
         return
     base_map = _model_base_map()
     pcalls = collect_calls(PARSER)
-    wcalls = collect_calls(WRITER)
+    wcalls = collect_calls(WRITER) | collect_calls(BASE_WRITER_R4X)
     if not pcalls or not wcalls:
         rep.warn("BASE", "parser/writer source not found — skipped")
         return
@@ -1617,7 +1625,7 @@ def check_base(rep: Report, cls: str, node: ast.ClassDef, enum: bool) -> None:
         # Float, RefType all fail the same way). Mirror the AREnum exemption:
         # pass when the typed leaf pair exists, warn (never fail) otherwise so
         # an attribute/text-carried primitive is not blocked — Rule 0013.2.
-        known_w = known_helper_names(WRITER, ABSTRACT_WRITER)
+        known_w = known_helper_names(WRITER, BASE_WRITER_R4X, ABSTRACT_WRITER)
         r_name = "getChildElementOptional" + cls
         w_name = "setChildElementOptional" + cls
         if r_name in known or w_name in known_w:
@@ -1752,7 +1760,10 @@ def _xsd_group_declares(cls: str, element: str) -> str:
 
 @lru_cache(maxsize=None)
 def _writer_lines() -> Tuple[str, ...]:
-    return tuple(read(WRITER).splitlines())
+    lines = tuple(read(WRITER).splitlines())
+    if BASE_WRITER_R4X.exists():
+        lines += tuple(read(BASE_WRITER_R4X).splitlines())
+    return lines
 
 
 @lru_cache(maxsize=None)
@@ -2556,12 +2567,12 @@ def check_members(rep: Report, cls: str, node: ast.ClassDef, enum: bool) -> None
         return
     _check_create_shape(rep, members, base_map)
     pcalls = collect_calls(PARSER)
-    wcalls = collect_calls(WRITER)
+    wcalls = collect_calls(WRITER) | collect_calls(BASE_WRITER_R4X)
     if not pcalls or not wcalls:
         rep.warn("MEMBER", "parser/writer source not found — skipped")
         return
     known_r = known_helper_names(PARSER, ABSTRACT_PARSER)
-    known_w = known_helper_names(WRITER, ABSTRACT_WRITER)
+    known_w = known_helper_names(WRITER, BASE_WRITER_R4X, ABSTRACT_WRITER)
     confirmed_r = [f for f in ("read" + cls, "get" + cls) if f in pcalls]
     confirmed_w = [f for f in ("write" + cls, "set" + cls) if f in wcalls]
     r_pts = confirmed_r or _entry_points(pcalls, ("read" + cls, "get" + cls), (cls, "create" + cls, "get" + cls), cls)
@@ -2637,7 +2648,7 @@ def check_members(rep: Report, cls: str, node: ast.ClassDef, enum: bool) -> None
                     dormant.append(m)
                 else:
                     missing.append(m)
-            elif frozen & collect_calls(PARSER if side == "parser" else WRITER)[hit_fn]:
+            elif frozen & (collect_calls(PARSER) if side == "parser" else (collect_calls(WRITER) | collect_calls(BASE_WRITER_R4X)))[hit_fn]:
                 reached_direct.append(m)
             else:
                 reached_indirect.append(m)

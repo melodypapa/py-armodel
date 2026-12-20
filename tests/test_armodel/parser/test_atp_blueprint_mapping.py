@@ -13,7 +13,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestAtpBlueprintMappingReaderWriter:
@@ -32,4 +32,4 @@ class TestAtpBlueprintMappingReaderWriter:
     def test_base_delegating_handlers_exist(self):
         """read/writeAtpBlueprintMapping exist and delegate to the ARObject base chain."""
         assert hasattr(ARXMLParser, "readAtpBlueprintMapping")
-        assert hasattr(ARXMLWriter, "writeAtpBlueprintMapping")
+        assert hasattr(ARXMLWriterR4_0_3, "writeAtpBlueprintMapping")

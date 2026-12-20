@@ -24,8 +24,7 @@ class TestReadTriggerInterface:
     def test_read_triggers(self, parser):
         """Test that TRIGGERS/TRIGGER children populate the triggers list."""
         trigger_if = TriggerInterface(AUTOSAR.getInstance(), "MyTriggerInterface")
-        element = ET.fromstring(
-            f"""<TRIGGER-INTERFACE xmlns='{NS}'>
+        element = ET.fromstring(f"""<TRIGGER-INTERFACE xmlns='{NS}'>
                 <SHORT-NAME>MyTriggerInterface</SHORT-NAME>
                 <TRIGGERS>
                     <TRIGGER>
@@ -36,8 +35,7 @@ class TestReadTriggerInterface:
                         <SHORT-NAME>Trig2</SHORT-NAME>
                     </TRIGGER>
                 </TRIGGERS>
-            </TRIGGER-INTERFACE>"""
-        )
+            </TRIGGER-INTERFACE>""")
 
         parser.readTriggerInterface(element, trigger_if)
 
@@ -53,11 +51,9 @@ class TestReadTriggerInterface:
     def test_read_absent_triggers(self, parser):
         """Test that an absent TRIGGERS wrapper leaves the triggers list empty."""
         trigger_if = TriggerInterface(AUTOSAR.getInstance(), "MyTriggerInterface")
-        element = ET.fromstring(
-            f"""<TRIGGER-INTERFACE xmlns='{NS}'>
+        element = ET.fromstring(f"""<TRIGGER-INTERFACE xmlns='{NS}'>
                 <SHORT-NAME>MyTriggerInterface</SHORT-NAME>
-            </TRIGGER-INTERFACE>"""
-        )
+            </TRIGGER-INTERFACE>""")
 
         parser.readTriggerInterface(element, trigger_if)
 
@@ -78,9 +74,9 @@ class TestReadTriggerInterface:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            from armodel.writer.arxml_writer import ARXMLWriter
+            from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
-            ARXMLWriter().save(file_path, document)
+            ARXMLWriterR4_0_3().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()

@@ -1,6 +1,6 @@
 # Parser/Writer Naming Conventions
 
-Source of truth: `src/armodel/parser/arxml_parser.py` (1051 methods), `src/armodel/writer/arxml_writer.py` (1054 methods), and their abstract bases `parser/abstract_arxml_parser.py` / `writer/abstract_arxml_writer.py`. Statistics and deviations below were derived from a static scan of the current tree.
+Source of truth: `src/armodel/parser/arxml_parser.py` (1051 methods), `src/armodel/writer/base/arxml_writer.py` (1054 methods), and their abstract bases `parser/abstract_arxml_parser.py` / `writer/abstract_arxml_writer.py`. Statistics and deviations below were derived from a static scan of the current tree.
 
 ## 1. Method-Naming Matrix
 
@@ -86,10 +86,10 @@ For a class `C(P)` serialized as element `TAG`:
 
 1. **Element creation** — `writeC(element, instance)` creates its own element: `child = ET.SubElement(element, "TAG")`. The caller owns the parent element.
 2. **Root chain** — `writeIdentifiable(child, instance)` → `writeMultilanguageReferrable()` → `writeReferrable()`, emitting SHORT-NAME / SHORT-NAME-FRAGMENTS / LONG-NAME, then CATEGORY, DESC / PARENT-REF / INTRODUCTION, ADMIN-DATA, VARIATION-POINT.
-3. **Parent field fragments** — if the parent class defines fields of its own (e.g. `writeCommunicationController` writes WAKE-UP-BY-CONTROLLER-SUPPORTED, [writer:8897](../../src/armodel/writer/arxml_writer.py#L8897)), the derived writer calls the parent's writer before its own fields.
+3. **Parent field fragments** — if the parent class defines fields of its own (e.g. `writeCommunicationController` writes WAKE-UP-BY-CONTROLLER-SUPPORTED, [writer:8897](../../src/armodel/writer/base/arxml_writer.py#L8897)), the derived writer calls the parent's writer before its own fields.
 4. **Own fields** — in XSD/spec order.
 
-Invariant: *element creation → root chain → parent fragments → own fields*. Example: `writeCanCommunicationController` → `writeIdentifiable` → (conditional) → `writeAbstractCanCommunicationController` → `writeCommunicationController` → CAN attributes ([writer:8994-9030](../../src/armodel/writer/arxml_writer.py#L8994)).
+Invariant: *element creation → root chain → parent fragments → own fields*. Example: `writeCanCommunicationController` → `writeIdentifiable` → (conditional) → `writeAbstractCanCommunicationController` → `writeCommunicationController` → CAN attributes ([writer:8994-9030](../../src/armodel/writer/base/arxml_writer.py#L8994)).
 
 ### 3.2 The standard parser chain
 
@@ -97,13 +97,13 @@ Mirror image of the writer: `readC(element, instance)` calls `readIdentifiable` 
 
 ### 3.3 Polymorphic dispatch
 
-- **Writer**: isinstance chains at the container level — `writePPortComSpec` ([writer:1297-1311](../../src/armodel/writer/arxml_writer.py#L1297)), `writeEcuInstanceCommControllers` ([writer:9348](../../src/armodel/writer/arxml_writer.py#L9348)), `writeEthernetCommunicationControllerCouplingPorts` ([writer:9323](../../src/armodel/writer/arxml_writer.py#L9323)), communication-connector ports ([writer:8880-8895](../../src/armodel/writer/arxml_writer.py#L8880)). Unknown types hit `notImplemented` (warning, not exception).
+- **Writer**: isinstance chains at the container level — `writePPortComSpec` ([writer:1297-1311](../../src/armodel/writer/base/arxml_writer.py#L1297)), `writeEcuInstanceCommControllers` ([writer:9348](../../src/armodel/writer/base/arxml_writer.py#L9348)), `writeEthernetCommunicationControllerCouplingPorts` ([writer:9323](../../src/armodel/writer/base/arxml_writer.py#L9323)), communication-connector ports ([writer:8880-8895](../../src/armodel/writer/base/arxml_writer.py#L8880)). Unknown types hit `notImplemented` (warning, not exception).
 - **Parser**: XML tag-name dispatch that mirrors the writer branch-for-branch — `readEcuInstanceCommControllers` ([parser:10090-10107](../../src/armodel/parser/arxml_parser.py#L10090)), coupling ports ([parser:9985](../../src/armodel/parser/arxml_parser.py#L9985)), communication connectors ([parser:10154-10169](../../src/armodel/parser/arxml_parser.py#L10154)). Unknown tags hit `notImplemented`.
 - **Symmetry requirement**: every isinstance branch in a writer must have a tag-name counterpart in the parser, and vice versa.
 
 ### 3.4 Audit result (2026-08-29)
 
-Verified symmetric end-to-end: the CAN controller family, the Ethernet controller family ([writer:9333-9346](../../src/armodel/writer/arxml_writer.py#L9333) ↔ [parser:9988-9995](../../src/armodel/parser/arxml_parser.py#L9988)), the communication-connector family, and the CouplingPort FIFO family. Chain ordering is structurally consistent (intermediate readers such as `readAbstractCanCommunicationController` deliberately skip `readIdentifiable` because the caller has already processed it on the outer element). Deviations found: D9.
+Verified symmetric end-to-end: the CAN controller family, the Ethernet controller family ([writer:9333-9346](../../src/armodel/writer/base/arxml_writer.py#L9333) ↔ [parser:9988-9995](../../src/armodel/parser/arxml_parser.py#L9988)), the communication-connector family, and the CouplingPort FIFO family. Chain ordering is structurally consistent (intermediate readers such as `readAbstractCanCommunicationController` deliberately skip `readIdentifiable` because the caller has already processed it on the outer element). Deviations found: D9.
 
 ## 4. Deviations Found
 
@@ -111,7 +111,7 @@ Each item: location, what violates which rule, impact.
 
 ### D1 — `writeInternalTriggerOccurredEvent` is a `pass` stub (round-trip data loss) — FIXED
 
-- [arxml_writer.py:2851](../../src/armodel/writer/arxml_writer.py#L2851): was `def writeInternalTriggerOccurredEvent(self, element, event: DataReceivedEvent): pass`
+- [arxml_writer.py:2851](../../src/armodel/writer/base/arxml_writer.py#L2851): was `def writeInternalTriggerOccurredEvent(self, element, event: DataReceivedEvent): pass`
 - Violated §1.2 (a class-level writer must serialize its instance) and used the **wrong type annotation** (`DataReceivedEvent` instead of `InternalTriggerOccurredEvent`).
 - It **is dispatched** by the SWC events writer (arxml_writer.py:2896-2897), while the parser reads the event normally (arxml_parser.py:4471, dispatched via `readSwcInternalBehaviorEvents` tag dispatch).
 - Impact: any SWC `INTERNAL-TRIGGER-OCCURRED-EVENT` was silently dropped on write — parse → write → re-parse lost the event.
@@ -137,24 +137,24 @@ Impact: low today (they build detached scratch elements), but they break the par
 The abstract bases own the `getChildElementOptional*` / `setChildElementOptional*` namespace (§1.4). Two concrete composite helpers squat in the same `getChildElement*`/`setChildElement*` namespace with a *class-name* suffix instead of following the `get<Name>`/`set<Name>` convention:
 
 - Parser: `getChildElementRxIdentifierRange` ([arxml_parser.py:868](../../src/armodel/parser/arxml_parser.py#L868)), `getChildElementJ1939NodeName` ([arxml_parser.py:877](../../src/armodel/parser/arxml_parser.py#L877))
-- Writer: `setChildElementRxIdentifierRange` ([arxml_writer.py:805](../../src/armodel/writer/arxml_writer.py#L805)), `setChildElementJ1939NodeName` ([arxml_writer.py:811](../../src/armodel/writer/arxml_writer.py#L811))
+- Writer: `setChildElementRxIdentifierRange` ([arxml_writer.py:805](../../src/armodel/writer/base/arxml_writer.py#L805)), `setChildElementJ1939NodeName` ([arxml_writer.py:811](../../src/armodel/writer/base/arxml_writer.py#L811))
 
 Should be `getRxIdentifierRange`/`setRxIdentifierRange`, `getJ1939NodeName`/`setJ1939NodeName`.
 
 ### D5 — `setTimeSynchronization` hardcodes its tag
 
-- [arxml_writer.py:7185](../../src/armodel/writer/arxml_writer.py#L7185): `setTimeSynchronization(self, element, sync)` writes a literal `"TIME-SYNCHRONIZATION"` tag, while every sibling composite helper takes the tag as `key` — including its parser counterpart `getTimeSynchronization(element, key)` and its own sibling `setDoIpEntity(element, key, entity)`.
+- [arxml_writer.py:7185](../../src/armodel/writer/base/arxml_writer.py#L7185): `setTimeSynchronization(self, element, sync)` writes a literal `"TIME-SYNCHRONIZATION"` tag, while every sibling composite helper takes the tag as `key` — including its parser counterpart `getTimeSynchronization(element, key)` and its own sibling `setDoIpEntity(element, key, entity)`.
 - Impact: signature asymmetry; callers cannot reuse the helper for a differently-keyed element.
 
 ### D6 — Short-name-fragment handling is asymmetric
 
-- Writer: dedicated helpers `setShortNameFragments` ([arxml_writer.py:970](../../src/armodel/writer/arxml_writer.py#L970)) / `setShortNameFragment`.
+- Writer: dedicated helpers `setShortNameFragments` ([arxml_writer.py:970](../../src/armodel/writer/base/arxml_writer.py#L970)) / `setShortNameFragment`.
 - Parser: `readReferrable` parses `SHORT-NAME-FRAGMENTS` **inline** — no `getShortNameFragments` helper exists.
 - Impact: the writer/reader mirror (§1.3) is broken for this member; refactors must touch two unrelated places.
 
 ### D7 — Minor abstract-base asymmetries
 
-- Writer has `setChildElementOptionalNumberValue` ([abstract_arxml_writer.py:85](../../src/armodel/writer/abstract_arxml_writer.py#L85)) but the parser has no `getChildElementOptionalNumberValue` (only `...NumericalValue`). One of the two names is superfluous.
+- Writer has `setChildElementOptionalNumberValue` ([abstract_arxml_writer.py:85](../../src/armodel/writer/base/abstract_arxml_writer.py#L85)) but the parser has no `getChildElementOptionalNumberValue` (only `...NumericalValue`). One of the two names is superfluous.
 - Both sides share the `DataTime` typo (`getChildElementOptionalDataTime` / `setChildElementOptionalDataTime`) — symmetric, but should be `DateTime`.
 
 ### D8 — Broken duplicate guards in `create<Name>()` factory methods (model-side, related to §2.3) — FIXED
@@ -172,7 +172,7 @@ Should be `getRxIdentifierRange`/`setRxIdentifierRange`, `getJ1939NodeName`/`set
 
 ### D9 — Wrong type annotation `ET.SubElement` (writer, §3)
 
-- [writeAbstractCanCommunicationControllerCanControllerAttributes](../../src/armodel/writer/arxml_writer.py#L8994) annotates its parameter as `element: ET.SubElement`. `ET.SubElement` is a *function* (a factory for elements), not a type — the annotation should be `ET.Element`. Cosmetic (annotation only; runtime unaffected).
+- [writeAbstractCanCommunicationControllerCanControllerAttributes](../../src/armodel/writer/base/arxml_writer.py#L8994) annotates its parameter as `element: ET.SubElement`. `ET.SubElement` is a *function* (a factory for elements), not a type — the annotation should be `ET.Element`. Cosmetic (annotation only; runtime unaffected).
 
 ### Related-but-previously-reported
 
@@ -190,14 +190,18 @@ The dedicated review `arxml_parser_code_review.md` already documents parser-side
 The model always keeps the union (maximal set) of all supported releases: a class
 declares every member from every release and is never split into version subclasses.
 
-`ARXMLParser` and `ARXMLWriter` are the base implementations and carry the default
-(R23-11) behaviour (Template Method). Release-specific classes override the same
-`readXxx` / `writeXxx` method for the members that differ:
+`ARXMLParser` is the base reader and carries the default (R23-11) behaviour.
+`ARXMLWriter` is abstract: it holds the methods shared by no single release,
+including `save()` and `_validateDocument()`. The 4.x release writers inherit it
+through `armodel.writer.r4x.base_arxml_writer_r4x.BaseARXMLWriterR4x`.
+Release-specific classes override the same `readXxx` / `writeXxx` method for the
+members that differ:
 
 - `armodel.parser.arxml_parser_r23_11.ARXMLParserR23_11`
 - `armodel.parser.arxml_parser_r4_3_1.ARXMLParserR4_3_1`
-- `armodel.writer.arxml_writer_r23_11.ARXMLWriterR23_11`
-- `armodel.writer.arxml_writer_r4_3_1.ARXMLWriterR4_3_1`
+- `armodel.writer.r4x.arxml_writer_r4_0_3.ARXMLWriterR4_0_3`
+- `armodel.writer.r4x.arxml_writer_r23_11.ARXMLWriterR23_11`
+- `armodel.writer.r4x.arxml_writer_r4_3_1.ARXMLWriterR4_3_1`
 
 The release always comes from the ARXML document, never from a caller-supplied value.
 Use the factory or the facade:
@@ -211,10 +215,11 @@ save("output.arxml", document)   # picks the writer from the document release
 
 `load()` keeps XSD validation: `_validateARXML` still validates the bytes against the
 schema detected from the file. An unknown or missing release falls back to the base
-(R23-11) class. The release/XSD map lives in `src/armodel/release.py` and covers every
-release through R26-11; a release that ships only newer XSDs (no parser/writer override
-module) is loaded and written by the base classes, i.e. the union model minus that
-release's own overrides. Spec corpora are discovered from `autosar/<release>/`
+(R23-11) parser and to `ARXMLWriterR4_0_3` for writing. The release/XSD map lives in
+`src/armodel/release.py` and covers every release through R26-11; a release that ships
+only newer XSDs (no parser/writer override module) is loaded by the base parser and
+written by `ARXMLWriterR4_0_3`, i.e. the union model minus that release's own overrides.
+Spec corpora are discovered from `autosar/<release>/`
 (`markdown/`, `pdf/`, `xsd/`), and the bundled validation schemas mirror them under
 `src/armodel/validation/schemas/<release>/`.
 
@@ -223,3 +228,16 @@ release group sequences (the R4.3.1/R23-11 pair by default) before deciding whic
 to override. A subclass
 method must keep the base method's name and signature so polymorphic dispatch continues
 to work.
+
+### Writer hierarchy and where a new method goes
+
+`ARXMLWriter` is abstract and holds the methods shared by no single release,
+including `save()` and `_validateDocument()`. `BaseARXMLWriterR4x` inherits it
+and holds the methods used by AUTOSAR 4.0.3. The concrete writers
+`ARXMLWriterR4_0_3`, `ARXMLWriterR4_3_1` and `ARXMLWriterR23_11` inherit that
+base; the last two add only overrides that drop members removed by their XSD.
+
+A new writer method for a class declared by the 4.0.3 XSD goes into
+`src/armodel/writer/r4x/base_arxml_writer_r4x.py`. Every other new writer method
+goes into `src/armodel/writer/base/arxml_writer.py`. Writer tests construct
+`ARXMLWriterR4_0_3()`.

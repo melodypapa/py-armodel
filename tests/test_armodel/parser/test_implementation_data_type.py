@@ -134,7 +134,7 @@ class TestImplementationDataTypeParser:
         assert sub_element.getSwDataDefProps().getCompuMethodRef() is None
 
         # root = ET.Element("AUTOSAR", parser.nsmap)
-        # writer = ARXMLWriter()
+        # writer = ARXMLWriterR4_0_3()
         # writer.writeARPackage(root, document)
         # xml_str = ET.tostring(root, encoding='utf-8')
         # assert xml_str == xml_content

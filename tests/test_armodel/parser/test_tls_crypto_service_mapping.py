@@ -69,14 +69,14 @@ def test_parse_tls_crypto_service_mapping_dispatch():
 
 
 def test_parse_tls_crypto_service_mapping_round_trip():
-    from armodel.writer.arxml_writer import ARXMLWriter
+    from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
     mapping = SystemMapping(_MockParent(), "Mapping")
     root = ET.fromstring(_tls_fragment())
     ARXMLParser().readSystemMapping(root, mapping)
 
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeSystemMapping(parent, mapping)
+    ARXMLWriterR4_0_3().writeSystemMapping(parent, mapping)
     reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<ROOT>", "<ROOT xmlns='%s'>" % NS, 1))
     remapping = SystemMapping(_MockParent(), "Mapping")
     ARXMLParser().readSystemMapping(reparsed[0], remapping)

@@ -10,9 +10,10 @@ import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSARDoc
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
-from armodel.writer.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
-from armodel.writer.arxml_writer_r23_11 import ARXMLWriterR23_11
+from armodel.writer.base.arxml_writer import ARXMLWriter
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
+from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
 
 XS = "{http://www.w3.org/2001/XMLSchema}"
 R4_NAMESPACE = "http://autosar.org/schema/r4.0"
@@ -76,7 +77,7 @@ def test_release_writer_drops_only_inactive_elements(release, writer_class, xsd_
         relabelled.write_bytes(_relabelled(source, xsd_name))
 
         reference = tmp_path / ("reference" + source.name)
-        ARXMLWriter(options={"validate": False}).save(str(reference), _load(relabelled))
+        ARXMLWriterR4_0_3(options={"validate": False}).save(str(reference), _load(relabelled))
 
         output = tmp_path / ("release" + source.name)
         writer_class().save(str(output), _load(relabelled))

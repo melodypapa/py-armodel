@@ -14,7 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeploymen
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestFirewallRulePlaceholders:
@@ -141,7 +141,7 @@ class TestFirewallRuleReadWrite:
     def test_write(self):
         rule = self._create_rule()
         parent = ET.Element("PARENT")
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         writer.writeFirewallRule(parent, rule)
         rule_tag = parent.find("FIREWALL-RULE")
         assert rule_tag is not None
@@ -160,7 +160,7 @@ class TestFirewallRuleReadWrite:
     def test_round_trip(self):
         rule = self._create_rule()
         parent = ET.Element("PARENT")
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         writer.writeFirewallRule(parent, rule)
 
         inner = ET.tostring(parent).decode("utf-8")

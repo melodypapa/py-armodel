@@ -9,9 +9,10 @@ from armodel.parser.arxml_parser import ARXMLParser
 from armodel.parser.arxml_parser_r4_3_1 import ARXMLParserR4_3_1
 from armodel.parser.arxml_parser_r23_11 import ARXMLParserR23_11
 from armodel.release import DEFAULT_RELEASE, release_from_schema_location
-from armodel.writer.arxml_writer import ARXMLWriter
-from armodel.writer.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
-from armodel.writer.arxml_writer_r23_11 import ARXMLWriterR23_11
+from armodel.writer.base.arxml_writer import ARXMLWriter
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
+from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
 
 logger = logging.getLogger(__name__)
 
@@ -23,6 +24,7 @@ _PARSERS: Dict[str, Type[ARXMLParser]] = {
 }
 
 _WRITERS: Dict[str, Type[ARXMLWriter]] = {
+    "4.0.3": ARXMLWriterR4_0_3,
     "4.3.1": ARXMLWriterR4_3_1,
     "R23-11": ARXMLWriterR23_11,
 }
@@ -60,13 +62,13 @@ class ARXMLParserFactory(object):
 
 
 class ARXMLWriterFactory(object):
-    """Simple factory: document release -> writer class, base class as fallback."""
+    """Simple factory: document release -> writer class, R4.0.3 writer as fallback."""
 
     @classmethod
     def create(cls, release: Optional[str], options: Optional[Dict] = None) -> ARXMLWriter:
-        writer_class = _WRITERS.get(release or "", ARXMLWriter)
-        if release is not None and writer_class is ARXMLWriter:
-            logger.warning("No dedicated ARXML writer for release <%s>; using the base writer (%s behaviour)" % (release, DEFAULT_RELEASE))
+        writer_class = _WRITERS.get(release or "", ARXMLWriterR4_0_3)
+        if release is not None and release not in _WRITERS:
+            logger.warning("No dedicated ARXML writer for release <%s>; using ARXMLWriterR4_0_3" % release)
         writer = writer_class(options)
         writer.release = release
         return writer

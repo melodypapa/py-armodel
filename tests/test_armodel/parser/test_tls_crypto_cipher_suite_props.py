@@ -58,14 +58,14 @@ def test_parse_tls_crypto_cipher_suite_props_empty_element():
 
 
 def test_parse_tls_crypto_cipher_suite_props_round_trip():
-    from armodel.writer.arxml_writer import ARXMLWriter
+    from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
     props = TlsCryptoCipherSuiteProps(_MockParent(), "Props")
     root = ET.fromstring(_props_fragment())
     ARXMLParser().readTlsCryptoCipherSuiteProps(root, props)
 
     parent = ET.Element("ROOT")
-    ARXMLWriter().writeTlsCryptoCipherSuiteProps(parent, props)
+    ARXMLWriterR4_0_3().writeTlsCryptoCipherSuiteProps(parent, props)
     reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<ROOT>", "<ROOT xmlns='%s'>" % NS, 1))
     props2 = TlsCryptoCipherSuiteProps(_MockParent(), "Props")
     ARXMLParser().readTlsCryptoCipherSuiteProps(reparsed[0], props2)

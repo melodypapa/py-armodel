@@ -84,7 +84,7 @@
 - `readSwAddrMethod`: enum conversion for `MEMORY-ALLOCATION-KEYWORD-POLICY`, `SECTION-INITIALIZATION-POLICY`, `SECTION-TYPE`.
 - Imports: `SectionInitializationPolicyType`, `VariationPointProxy`, `MemoryAllocationKeywordPolicyType`, `MemorySectionType`.
 
-## 4. Writer changes — [arxml_writer.py](../../src/armodel/writer/arxml_writer.py)
+## 4. Writer changes — [arxml_writer.py](../../src/armodel/writer/base/arxml_writer.py)
 - New: `writeVariationPointProxy`, `writeSwcInternalBehaviorVariationPointProxies` (+ hook).
 - `writeConditionByFormula`: configurable element key (`CONDITION-ACCESS` reuse).
 - `setSwServiceArg`: + `SW-ARRAYSIZE`.

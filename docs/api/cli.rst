@@ -153,7 +153,7 @@ Creating Custom CLI Tools
 
    from armodel import AUTOSAR
    from armodel.parser import ARXMLParser
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
    import argparse
 
    def custom_cli():
@@ -175,7 +175,7 @@ Creating Custom CLI Tools
        # ... custom processing ...
 
        # Write output
-       writer = ARXMLWriter()
+       writer = ARXMLWriterFactory.create_for_document(document)
        writer.save(args.OUTPUT, document)
 
    if __name__ == '__main__':

@@ -2945,7 +2945,7 @@ pending that confirmation.
       `StrongRevisionLabelString()`, calls `readARType` (so the inherited `T` survives) and
       `setValue`, including the house empty-element patch (`text is None ⇒ setValue("")`);
       `setChildElementOptionalStrongRevisionLabelString`
-      (`src/armodel/writer/abstract_arxml_writer.py`) is the **one-line delegation** to
+      (`src/armodel/writer/base/abstract_arxml_writer.py`) is the **one-line delegation** to
       `setChildElementOptionalLiteral` that Rule 0013.2 prescribes for the `ARLiteral`
       family (the rule names `RevisionLabelString` as its precedent). `StrongRevisionLabelString`
       added to the existing in-place `PrimitiveTypes` import lists in both files (no

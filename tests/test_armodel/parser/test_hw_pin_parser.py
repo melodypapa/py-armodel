@@ -3,7 +3,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwPin
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestHwPinParserWriter:
@@ -56,7 +56,7 @@ class TestHwPinParserWriter:
         hw_pin.setPackagingPinName("A03")
         hw_pin.setPinNumber(Integer().setValue("42"))
 
-        writer = ARXMLWriter()
+        writer = ARXMLWriterR4_0_3()
         root = ET.Element("ROOT")
         writer.writeHwPin(root, hw_pin)
 

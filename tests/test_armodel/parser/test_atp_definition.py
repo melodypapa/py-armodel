@@ -19,7 +19,8 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.RolesAndRights import AtpDefinition
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.base.arxml_writer import ARXMLWriter
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class ConcreteAtpDefinition(AtpDefinition):
@@ -28,7 +29,7 @@ class ConcreteAtpDefinition(AtpDefinition):
 
 
 def _make_writer() -> ARXMLWriter:
-    writer = ARXMLWriter.__new__(ARXMLWriter)
+    writer = ARXMLWriterR4_0_3.__new__(ARXMLWriterR4_0_3)
     writer.logger = logging.getLogger("test.writer")
     writer.nsmap = {"xmlns": "http://autosar.org/schema/r4.0"}
     return writer
@@ -43,7 +44,7 @@ class TestAtpDefinitionReaderWriter:
 
     def test_no_dedicated_reader_writer_methods(self):
         assert not hasattr(ARXMLParser, "readAtpDefinition")
-        assert not hasattr(ARXMLWriter, "writeAtpDefinition")
+        assert not hasattr(ARXMLWriterR4_0_3, "writeAtpDefinition")
 
     def test_identifiable_not_in_heritage(self):
         """Table 11.3 Base closure excludes Identifiable."""

@@ -9,7 +9,7 @@ Example 1: Create Diagnostic Connection
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
 
    # Initialize AUTOSAR
    document = AUTOSAR.getInstance()
@@ -23,7 +23,7 @@ Example 1: Create Diagnostic Connection
    diag_connection = package.createDiagnosticConnection('MyDiagConnection')
 
    # Write to file
-   writer = ARXMLWriter()
+   writer = ARXMLWriterFactory.create_for_document(document)
    writer.save('diagnostic_connection.arxml', document)
 
    print("Created diagnostic connection")
@@ -34,7 +34,7 @@ Example 2: Create Diagnostic Service Table
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
 
    # Initialize AUTOSAR
    document = AUTOSAR.getInstance()
@@ -48,7 +48,7 @@ Example 2: Create Diagnostic Service Table
    service_table = package.createDiagnosticServiceTable('MyServiceTable')
 
    # Write to file
-   writer = ARXMLWriter()
+   writer = ARXMLWriterFactory.create_for_document(document)
    writer.save('diagnostic_service_table.arxml', document)
 
    print("Created diagnostic service table")
@@ -119,7 +119,7 @@ Example 5: Complete Diagnostic Setup
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.writer import ARXMLWriter
+   from armodel.arxml_io import ARXMLWriterFactory
 
    # Initialize AUTOSAR
    document = AUTOSAR.getInstance()
@@ -136,7 +136,7 @@ Example 5: Complete Diagnostic Setup
    package.createDiagnosticServiceTable('MyServiceTable')
 
    # Write to file
-   writer = ARXMLWriter()
+   writer = ARXMLWriterFactory.create_for_document(document)
    writer.save('complete_diagnostics.arxml', document)
 
    print("Created complete diagnostic setup")

@@ -13,7 +13,7 @@ from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing impor
     Traceable,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestTraceable:
@@ -83,7 +83,7 @@ class TestTraceable:
         obj.addTraceRef(ref)
 
         elem = ET.Element("TEST")
-        ARXMLWriter().writeTraceable(elem, obj)
+        ARXMLWriterR4_0_3().writeTraceable(elem, obj)
 
         refs_tag = elem.find("TRACE-REFS")
         assert refs_tag is not None
@@ -107,7 +107,7 @@ class TestTraceable:
         tt.addTraceRef(ref)
 
         elem = ET.Element("TRACE")
-        ARXMLWriter().writeTraceable(elem, tt)
+        ARXMLWriterR4_0_3().writeTraceable(elem, tt)
         assert elem.find("TRACE-REFS/TRACE-REF").text == "/PKG/TARGET"
 
         parsed = self._round_trip(elem)
@@ -124,7 +124,7 @@ class TestTraceable:
         tt.addTraceRef(ref)
 
         elem = ET.Element("TRACE")
-        ARXMLWriter().writeTraceable(elem, tt)
+        ARXMLWriterR4_0_3().writeTraceable(elem, tt)
         ref_element = elem.find("TRACE-REFS/TRACE-REF")
         assert ref_element.attrib["DEST"] == "STRUCTURED-REQ"
         parsed = self._round_trip(elem)

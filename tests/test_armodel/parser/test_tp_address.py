@@ -13,7 +13,7 @@ from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import LinTpConfig, TpAddress
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -99,7 +99,7 @@ class TestReadLinTpConfigTpAddresses:
         ARXMLParser().readLinTpConfigTpAddresses(root[0], config)
 
         written = ET.Element("PARENT")
-        ARXMLWriter().writeLinTpConfigTpAddresses(written, config)
+        ARXMLWriterR4_0_3().writeLinTpConfigTpAddresses(written, config)
         reloaded = LinTpConfig(MockParent(), "LinTp")
         ARXMLParser().readLinTpConfigTpAddresses(_with_ns(written), reloaded)
 
