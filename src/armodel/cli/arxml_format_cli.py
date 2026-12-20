@@ -4,7 +4,7 @@ import os.path
 import sys
 
 from armodel import __version__
-from armodel.arxml_io import ARXMLParserFactory, ARXMLWriterFactory
+from armodel.factory import ARXMLParserFactory, ARXMLWriterFactory
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.transformer.admin_data import AdminDataTransformer
 

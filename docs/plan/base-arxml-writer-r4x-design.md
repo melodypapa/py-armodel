@@ -170,7 +170,7 @@ Each release writer changes in two lines: the class line (`class ARXMLWriterR4_3
 
 ## Factory
 
-`src/armodel/arxml_io.py`:
+`src/armodel/factory.py`:
 
 ```python
 _WRITERS: Dict[str, Type[ARXMLWriter]] = {
@@ -182,7 +182,7 @@ _WRITERS: Dict[str, Type[ARXMLWriter]] = {
 
 - `ARXMLWriterFactory.create` falls back to `ARXMLWriterR4_0_3` and warns only when the release is declared but not in the table: "No dedicated ARXML writer for release <4.2.2>; using ARXMLWriterR4_0_3". A document without a release stays silent.
 - Return annotations stay `ARXMLWriter`. The parser side does not change.
-- Two comments become untrue and are reworded: `release.py` line 8 (the base writer no longer implements the fallback) and the `create` docstring at `arxml_io.py` line 63.
+- Two comments become untrue and are reworded: `release.py` line 8 (the base writer no longer implements the fallback) and the `create` docstring at `factory.py` line 63.
 
 ## Tests
 

@@ -4,7 +4,7 @@ import os.path
 import sys
 
 from armodel import __version__
-from armodel.arxml_io import ARXMLParserFactory
+from armodel.factory import ARXMLParserFactory
 from armodel.lib.cli_args_parser import InputFileParser
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Referrable

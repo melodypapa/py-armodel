@@ -3,7 +3,7 @@ import logging
 import sys
 from typing import Optional
 
-from armodel.arxml_io import ARXMLParserFactory
+from armodel.factory import ARXMLParserFactory
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import BswInternalBehavior, BswModuleEntity
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import BswModuleEntry

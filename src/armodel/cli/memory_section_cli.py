@@ -3,7 +3,7 @@ import logging
 import os.path
 import sys
 
-from armodel.arxml_io import ARXMLParserFactory
+from armodel.factory import ARXMLParserFactory
 from armodel.lib import InputFileParser, SystemSignalAnalyzer
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 

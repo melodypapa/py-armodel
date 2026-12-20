@@ -208,7 +208,7 @@ The release always comes from the ARXML document, never from a caller-supplied v
 Use the factory or the facade:
 
 ```python
-from armodel.arxml_io import load, save
+from armodel.factory import load, save
 
 document = load("input.arxml")   # sniffs xsi:schemaLocation, picks the reader
 save("output.arxml", document)   # picks the writer from the document release

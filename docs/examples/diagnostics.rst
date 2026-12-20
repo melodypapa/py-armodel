@@ -9,7 +9,7 @@ Example 1: Create Diagnostic Connection
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.arxml_io import ARXMLWriterFactory
+   from armodel.factory import ARXMLWriterFactory
 
    # Initialize AUTOSAR
    document = AUTOSAR.getInstance()
@@ -34,7 +34,7 @@ Example 2: Create Diagnostic Service Table
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.arxml_io import ARXMLWriterFactory
+   from armodel.factory import ARXMLWriterFactory
 
    # Initialize AUTOSAR
    document = AUTOSAR.getInstance()
@@ -119,7 +119,7 @@ Example 5: Complete Diagnostic Setup
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.arxml_io import ARXMLWriterFactory
+   from armodel.factory import ARXMLWriterFactory
 
    # Initialize AUTOSAR
    document = AUTOSAR.getInstance()

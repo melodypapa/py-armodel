@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import pytest
 
-from armodel.arxml_io import ARXMLParserFactory, ARXMLWriterFactory
+from armodel.factory import ARXMLParserFactory, ARXMLWriterFactory
 from armodel.models import AUTOSAR
 
 # Set UTF-8 encoding for Windows console compatibility

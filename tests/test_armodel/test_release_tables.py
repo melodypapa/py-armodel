@@ -2,7 +2,7 @@
 
 from typing import Set
 
-from armodel.arxml_io import ARXMLWriterFactory
+from armodel.factory import ARXMLWriterFactory
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSARDoc
 from armodel.release import RELEASE_XSD_MAPPINGS, RELEASES
 from armodel.validation.validator import ARXMLValidator

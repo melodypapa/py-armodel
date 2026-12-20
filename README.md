@@ -106,7 +106,7 @@ For more details, see [tests/integration_tests/README.md](tests/integration_test
 ```python
 from armodel.models import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.arxml_io import ARXMLWriterFactory
+from armodel.factory import ARXMLWriterFactory
 
 # Set AUTOSAR version before parsing/writing
 document = AUTOSAR.getInstance()
@@ -137,7 +137,7 @@ per violation; in strict mode the load/save then aborts with a `ValueError`.
 
 ```python
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.arxml_io import ARXMLWriterFactory
+from armodel.factory import ARXMLWriterFactory
 
 parser = ARXMLParser()                              # invalid file -> ValueError with per-error log lines
 parser = ARXMLParser(options={"warning": True})     # log schema errors as warnings, parse anyway

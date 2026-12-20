@@ -92,7 +92,7 @@ Write an ARXML file:
 
 .. code-block:: python
 
-   from armodel.arxml_io import ARXMLWriterFactory
+   from armodel.factory import ARXMLWriterFactory
 
    writer = ARXMLWriterFactory.create_for_document(document)
    writer.save('output.arxml', document)

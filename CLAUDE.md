@@ -478,7 +478,7 @@ parser.load('example.arxml', document)
 ### Writer Usage
 ```python
 from armodel.models import AUTOSAR
-from armodel.arxml_io import ARXMLWriterFactory
+from armodel.factory import ARXMLWriterFactory
 
 # MUST set AUTOSAR version first
 document = AUTOSAR.getInstance()
