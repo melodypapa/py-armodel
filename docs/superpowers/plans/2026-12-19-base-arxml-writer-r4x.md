@@ -648,7 +648,7 @@ print("rewrote", changed, "test files")
 PY
 ```
 
-Expected: `rewrote ~1030 test files`. The word-boundary regex deliberately leaves `AbstractARXMLWriter` and `ConcreteARXMLWriter` in `tests/test_armodel/writer/test_abstract_arxml_writer.py` untouched. The 32 `-> ARXMLWriter` return annotations and the single `Type[ARXMLWriter]` in `tests/integration_tests/test_versioned_writer_loss.py` are protected and keep their original import.
+Expected: `rewrote ~1030 test files`. The word-boundary regex deliberately leaves `AbstractARXMLWriter` and `ConcreteARXMLWriter` in `tests/test_armodel/writer/r4x/test_abstract_arxml_writer.py` untouched. The 32 `-> ARXMLWriter` return annotations and the single `Type[ARXMLWriter]` in `tests/integration_tests/test_versioned_writer_loss.py` are protected and keep their original import.
 
 - [ ] **Step 4: Check the rewrite**
 

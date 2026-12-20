@@ -7,7 +7,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.validation.validator import ARXMLValidator
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
-DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "validation", "data")
+DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "validation", "data")
 TINY_XSD = os.path.join(DATA_DIR, "tiny_autosar.xsd")
 
 ARXMLValidator.register_schema_file("AUTOSAR_TINY.xsd", TINY_XSD)
