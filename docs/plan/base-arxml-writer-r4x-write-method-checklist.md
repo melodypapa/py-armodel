@@ -1,0 +1,1209 @@
+# BaseARXMLWriterR4x write-method checklist (AUTOSAR 4.0.3)
+
+Generated 2026-12-20 from `src/armodel/validation/schemas/R4.0.3/AUTOSAR_4-0-3.xsd`,
+`src/armodel/writer/base_arxml_writer_r4x.py` and `src/armodel/writer/arxml_writer.py`.
+
+A class matches a `writeX` method when `X.upper() == GROUP.replace("-", "").upper()` —
+the same normalization the selector uses. `setX` methods are counted separately because
+many of them write leaf helpers rather than a whole class.
+
+## Summary
+
+| Item | Count |
+|---|---:|
+| Groups declared by the 4.0.3 XSD | 866 |
+| `write*` methods in `BaseARXMLWriterR4x` | 857 |
+| of which map to a 4.0.3 class group | 577 |
+| of which are helpers / element writers with no class group | 280 |
+| `set*` methods in `BaseARXMLWriterR4x` | 171 |
+| 4.0.3 classes with a `write*` method in the base | 577 |
+| 4.0.3 classes whose `write*` method is still in `ARXMLWriter` | 0 |
+| 4.0.3 groups with no `write*` method in either file | 289 |
+
+## 1. 4.0.3 classes with a `write*` method in the base
+
+Each row is one XSD group. All listed methods are defined in the base file and none is in
+`arxml_writer.py`.
+
+- [ ] `ABSTRACT-CAN-CLUSTER` — `writeAbstractCanCluster()`
+- [ ] `ABSTRACT-CAN-COMMUNICATION-CONTROLLER` — `writeAbstractCanCommunicationController()`
+- [ ] `ABSTRACT-CAN-COMMUNICATION-CONTROLLER-ATTRIBUTES` — `writeAbstractCanCommunicationControllerAttributes()`
+- [ ] `AGE-CONSTRAINT` — `writeAgeConstraint()`
+- [ ] `ALIAS-NAME-ASSIGNMENT` — `writeAliasNameAssignment()`
+- [ ] `ALIAS-NAME-SET` — `writeAliasNameSet()`
+- [ ] `ANALYZED-EXECUTION-TIME` — `writeAnalyzedExecutionTime()`
+- [ ] `ANY-INSTANCE-REF` — `writeAnyInstanceRef()`
+- [ ] `APPLICATION-ARRAY-DATA-TYPE` — `writeApplicationArrayDataType()`
+- [ ] `APPLICATION-COMPOSITE-ELEMENT-DATA-PROTOTYPE` — `writeApplicationCompositeElementDataPrototype()`
+- [ ] `APPLICATION-ERROR` — `writeApplicationError()`
+- [ ] `APPLICATION-ERROR-MAPPING` — `writeApplicationErrorMapping()`
+- [ ] `APPLICATION-PRIMITIVE-DATA-TYPE` — `writeApplicationPrimitiveDataType()`
+- [ ] `APPLICATION-RECORD-DATA-TYPE` — `writeApplicationRecordDataType()`
+- [ ] `APPLICATION-RECORD-ELEMENT` — `writeApplicationRecordElement()`
+- [ ] `APPLICATION-SW-COMPONENT-TYPE` — `writeApplicationSwComponentType()`
+- [ ] `APPLICATION-VALUE-SPECIFICATION` — `writeApplicationValueSpecification()`
+- [ ] `AR-ELEMENT` — `writeARElement()`
+- [ ] `AR-PACKAGE` — `writeARPackage()`
+- [ ] `ARBITRARY-EVENT-TRIGGERING` — `writeArbitraryEventTriggering()`
+- [ ] `AREA` — `writeArea()`
+- [ ] `ARGUMENT-DATA-PROTOTYPE` — `writeArgumentDataPrototype()`
+- [ ] `ARRAY-VALUE-SPECIFICATION` — `writeArrayValueSpecification()`
+- [ ] `ASSEMBLY-SW-CONNECTOR` — `writeAssemblySwConnector()`
+- [ ] `ASYNCHRONOUS-SERVER-CALL-RETURNS-EVENT` — `writeAsynchronousServerCallReturnsEvent()`
+- [ ] `ATOMIC-SW-COMPONENT-TYPE` — `writeAtomicSwComponentType()`
+- [ ] `ATP-BLUEPRINT-MAPPING` — `writeAtpBlueprintMapping()`
+- [ ] `ATTRIBUTE-VALUE-VARIATION-POINT` — `writeAttributeValueVariationPoint()`
+- [ ] `AUTOSAR-DATA-PROTOTYPE` — `writeAutosarDataPrototype()`
+- [ ] `AUTOSAR-DATA-TYPE` — `writeAutosarDataType()`
+- [ ] `AUTOSAR-ENGINEERING-OBJECT` — `writeAutosarEngineeringObject()`
+- [ ] `AUTOSAR-OPERATION-ARGUMENT-INSTANCE` — `writeAutosarOperationArgumentInstance()`
+- [ ] `AUTOSAR-VARIABLE-INSTANCE` — `writeAutosarVariableInstance()`
+- [ ] `BACKGROUND-EVENT` — `writeBackgroundEvent()`
+- [ ] `BLUEPRINT-MAPPING` — `writeBlueprintMapping()`
+- [ ] `BLUEPRINT-MAPPING-SET` — `writeBlueprintMappingSet()`
+- [ ] `BSW-BACKGROUND-EVENT` — `writeBswBackgroundEvent()`
+- [ ] `BSW-CALLED-ENTITY` — `writeBswCalledEntity()`
+- [ ] `BSW-DEBUG-INFO` — `writeBswDebugInfo()`
+- [ ] `BSW-EVENT` — `writeBswEvent()`
+- [ ] `BSW-EXTERNAL-TRIGGER-OCCURRED-EVENT` — `writeBswExternalTriggerOccurredEvent()`
+- [ ] `BSW-IMPLEMENTATION` — `writeBswImplementation()`
+- [ ] `BSW-INTERNAL-BEHAVIOR` — `writeBswInternalBehavior()`
+- [ ] `BSW-INTERNAL-TRIGGER-OCCURRED-EVENT` — `writeBswInternalTriggerOccurredEvent()`
+- [ ] `BSW-INTERNAL-TRIGGERING-POINT` — `writeBswInternalTriggeringPoint()`
+- [ ] `BSW-INTERRUPT-ENTITY` — `writeBswInterruptEntity()`
+- [ ] `BSW-MGR-NEEDS` — `writeBswMgrNeeds()`
+- [ ] `BSW-MODE-SWITCH-EVENT` — `writeBswModeSwitchEvent()`
+- [ ] `BSW-MODE-SWITCHED-ACK-EVENT` — `writeBswModeSwitchedAckEvent()`
+- [ ] `BSW-MODULE-DESCRIPTION` — `writeBswModuleDescription()`
+- [ ] `BSW-MODULE-ENTITY` — `writeBswModuleEntity()`
+- [ ] `BSW-MODULE-ENTRY` — `writeBswModuleEntry()`
+- [ ] `BSW-MODULE-TIMING` — `writeBswModuleTiming()`
+- [ ] `BSW-SCHEDULABLE-ENTITY` — `writeBswSchedulableEntity()`
+- [ ] `BSW-SCHEDULER-NAME-PREFIX` — `writeBswSchedulerNamePrefix()`
+- [ ] `BSW-SERVICE-DEPENDENCY` — `writeBswServiceDependency()`
+- [ ] `BSW-TIMING-EVENT` — `writeBswTimingEvent()`
+- [ ] `BURST-PATTERN-EVENT-TRIGGERING` — `writeBurstPatternEventTriggering()`
+- [ ] `CALIBRATION-PARAMETER-VALUE` — `writeCalibrationParameterValue()`
+- [ ] `CALIBRATION-PARAMETER-VALUE-SET` — `writeCalibrationParameterValueSet()`
+- [ ] `CAN-CLUSTER` — `writeCanCluster()`
+- [ ] `CAN-COMMUNICATION-CONNECTOR` — `writeCanCommunicationConnector()`
+- [ ] `CAN-COMMUNICATION-CONTROLLER` — `writeCanCommunicationController()`
+- [ ] `CAN-CONTROLLER-CONFIGURATION` — `writeCanControllerConfiguration()`
+- [ ] `CAN-CONTROLLER-CONFIGURATION-REQUIREMENTS` — `writeCanControllerConfigurationRequirements()`
+- [ ] `CAN-FRAME` — `writeCanFrame()`
+- [ ] `CAN-FRAME-TRIGGERING` — `writeCanFrameTriggering()`
+- [ ] `CAN-NM-CLUSTER` — `writeCanNmCluster()`
+- [ ] `CAN-NM-CLUSTER-COUPLING` — `writeCanNmClusterCoupling()`
+- [ ] `CAN-NM-ECU` — `writeCanNmEcu()`
+- [ ] `CAN-NM-NODE` — `writeCanNmNode()`
+- [ ] `CAN-NM-RANGE-CONFIG` — `writeCanNmRangeConfig()`
+- [ ] `CAN-PHYSICAL-CHANNEL` — `writeCanPhysicalChannel()`
+- [ ] `CAN-TP-ADDRESS` — `writeCanTpAddress()`
+- [ ] `CAN-TP-CHANNEL` — `writeCanTpChannel()`
+- [ ] `CAN-TP-CONFIG` — `writeCanTpConfig()`
+- [ ] `CAN-TP-CONNECTION` — `writeCanTpConnection()`
+- [ ] `CAN-TP-ECU` — `writeCanTpEcu()`
+- [ ] `CAN-TP-NODE` — `writeCanTpNode()`
+- [ ] `CHAPTER` — `writeChapter()`
+- [ ] `CHAPTER-CONTENT` — `writeChapterContent()`
+- [ ] `CHAPTER-MODEL` — `writeChapterModel()`
+- [ ] `CHAPTER-OR-MSR-QUERY` — `writeChapterOrMsrQuery()`
+- [ ] `CLIENT-COM-SPEC` — `writeClientComSpec()`
+- [ ] `CLIENT-ID-MAPPING` — `writeClientIdMapping()`
+- [ ] `CLIENT-SERVER-ANNOTATION` — `writeClientServerAnnotation()`
+- [ ] `CLIENT-SERVER-ARRAY-ELEMENT-MAPPING` — `writeClientServerArrayElementMapping()`
+- [ ] `CLIENT-SERVER-ARRAY-TYPE-MAPPING` — `writeClientServerArrayTypeMapping()`
+- [ ] `CLIENT-SERVER-COMPOSITE-TYPE-MAPPING` — `writeClientServerCompositeTypeMapping()`
+- [ ] `CLIENT-SERVER-INTERFACE` — `writeClientServerInterface()`
+- [ ] `CLIENT-SERVER-INTERFACE-MAPPING` — `writeClientServerInterfaceMapping()`
+- [ ] `CLIENT-SERVER-OPERATION` — `writeClientServerOperation()`
+- [ ] `CLIENT-SERVER-OPERATION-MAPPING` — `writeClientServerOperationMapping()`
+- [ ] `CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING` — `writeClientServerPrimitiveTypeMapping()`
+- [ ] `CLIENT-SERVER-RECORD-ELEMENT-MAPPING` — `writeClientServerRecordElementMapping()`
+- [ ] `CLIENT-SERVER-RECORD-TYPE-MAPPING` — `writeClientServerRecordTypeMapping()`
+- [ ] `CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING` — `writeClientServerToSignalGroupMapping()`
+- [ ] `CODE` — `writeCode()`
+- [ ] `COLLECTION` — `writeCollection()`
+- [ ] `COLSPEC` — `writeColspec()`
+- [ ] `COM-MGR-USER-NEEDS` — `writeComMgrUserNeeds()`
+- [ ] `COMM-CONNECTOR-PORT` — `writeCommConnectorPort()`
+- [ ] `COMMON-SIGNAL-PATH` — `writeCommonSignalPath()`
+- [ ] `COMMUNICATION-CLUSTER` — `writeCommunicationCluster()`
+- [ ] `COMMUNICATION-CONNECTOR` — `writeCommunicationConnector()`
+- [ ] `COMMUNICATION-CONTROLLER` — `writeCommunicationController()`
+- [ ] `COMMUNICATION-CONTROLLER-MAPPING` — `writeCommunicationControllerMapping()`
+- [ ] `COMMUNICATION-CYCLE` — `writeCommunicationCycle()`
+- [ ] `COMPILER` — `writeCompiler()`
+- [ ] `COMPLEX-DEVICE-DRIVER-SW-COMPONENT-TYPE` — `writeComplexDeviceDriverSwComponentType()`
+- [ ] `COMPONENT-CLUSTERING` — `writeComponentClustering()`
+- [ ] `COMPONENT-IN-COMPOSITION-INSTANCE-REF` — `writeComponentInCompositionInstanceRef()`
+- [ ] `COMPONENT-SEPARATION` — `writeComponentSeparation()`
+- [ ] `COMPOSITION-SW-COMPONENT-TYPE` — `writeCompositionSwComponentType()`
+- [ ] `COMPU-METHOD` — `writeCompuMethod()`
+- [ ] `COMPU-NOMINATOR-DENOMINATOR` — `writeCompuNominatorDenominator()`
+- [ ] `COMPU-SCALE` — `writeCompuScale()`
+- [ ] `COMPU-SCALE-CONSTANT-CONTENTS` — `writeCompuScaleConstantContents()`
+- [ ] `COMPU-SCALE-CONTENTS` — `writeCompuScaleContents()`
+- [ ] `COMPU-SCALE-RATIONAL-FORMULA` — `writeCompuScaleRationalFormula()`
+- [ ] `CONCRETE-PATTERN-EVENT-TRIGGERING` — `writeConcretePatternEventTriggering()`
+- [ ] `CONDITION-BY-FORMULA` — `writeConditionByFormula()`
+- [ ] `CONFIDENCE-INTERVAL` — `writeConfidenceInterval()`
+- [ ] `CONSTANT-SPECIFICATION` — `writeConstantSpecification()`
+- [ ] `CONSTANT-SPECIFICATION-MAPPING` — `writeConstantSpecificationMapping()`
+- [ ] `CONSTANT-SPECIFICATION-MAPPING-SET` — `writeConstantSpecificationMappingSet()`
+- [ ] `CRYPTO-SERVICE-NEEDS` — `writeCryptoServiceNeeds()`
+- [ ] `CYCLE-COUNTER` — `writeCycleCounter()`
+- [ ] `CYCLE-REPETITION` — `writeCycleRepetition()`
+- [ ] `DATA-CONSTR` — `writeDataConstr()`
+- [ ] `DATA-INTERFACE` — `writeDataInterface()`
+- [ ] `DATA-MAPPING` — `writeDataMapping()`
+- [ ] `DATA-PROTOTYPE` — `writeDataPrototype()`
+- [ ] `DATA-RECEIVE-ERROR-EVENT` — `writeDataReceiveErrorEvent()`
+- [ ] `DATA-RECEIVED-EVENT` — `writeDataReceivedEvent()`
+- [ ] `DATA-SEND-COMPLETED-EVENT` — `writeDataSendCompletedEvent()`
+- [ ] `DATA-TYPE-MAPPING-SET` — `writeDataTypeMappingSet()`
+- [ ] `DATA-WRITE-COMPLETED-EVENT` — `writeDataWriteCompletedEvent()`
+- [ ] `DCM-I-PDU` — `writeDcmIPdu()`
+- [ ] `DEF-ITEM` — `writeDefItem()`
+- [ ] `DEF-LIST` — `writeDefList()`
+- [ ] `DEFAULT-VALUE-ELEMENT` — `writeDefaultValueElement()`
+- [ ] `DELEGATED-PORT-ANNOTATION` — `writeDelegatedPortAnnotation()`
+- [ ] `DELEGATION-SW-CONNECTOR` — `writeDelegationSwConnector()`
+- [ ] `DEPENDENCY-ON-ARTIFACT` — `writeDependencyOnArtifact()`
+- [ ] `DESCRIBABLE` — `writeDescribable()`
+- [ ] `DIAG-EVENT-DEBOUNCE-ALGORITHM` — `writeDiagEventDebounceAlgorithm()`
+- [ ] `DIAGNOSTIC-CAPABILITY-ELEMENT` — `writeDiagnosticCapabilityElement()`
+- [ ] `DIAGNOSTIC-COMMUNICATION-MANAGER-NEEDS` — `writeDiagnosticCommunicationManagerNeeds()`
+- [ ] `DIAGNOSTIC-EVENT-MANAGER-NEEDS` — `writeDiagnosticEventManagerNeeds()`
+- [ ] `DIAGNOSTIC-EVENT-NEEDS` — `writeDiagnosticEventNeeds()`
+- [ ] `DIAGNOSTIC-IO-CONTROL-NEEDS` — `writeDiagnosticIoControlNeeds()`
+- [ ] `DIAGNOSTIC-ROUTINE-NEEDS` — `writeDiagnosticRoutineNeeds()`
+- [ ] `DIAGNOSTIC-VALUE-NEEDS` — `writeDiagnosticValueNeeds()`
+- [ ] `DLT-USER-NEEDS` — `writeDltUserNeeds()`
+- [ ] `DOC-REVISION` — `writeDocRevision()`
+- [ ] `DOCUMENT-VIEW-SELECTABLE` — `writeDocumentViewSelectable()`
+- [ ] `DOCUMENTATION` — `writeDocumentation()`
+- [ ] `DOCUMENTATION-BLOCK` — `writeDocumentationBlock()`
+- [ ] `DOCUMENTATION-CONTEXT` — `writeDocumentationContext()`
+- [ ] `DYNAMIC-PART` — `writeDynamicPart()`
+- [ ] `DYNAMIC-PART-ALTERNATIVE` — `writeDynamicPartAlternative()`
+- [ ] `ECU-ABSTRACTION-SW-COMPONENT-TYPE` — `writeEcuAbstractionSwComponentType()`
+- [ ] `ECU-INSTANCE` — `writeEcuInstance()`
+- [ ] `ECU-MAPPING` — `writeEcuMapping()`
+- [ ] `ECU-PARTITION` — `writeEcuPartition()`
+- [ ] `ECU-RESOURCE-ESTIMATION` — `writeEcuResourceEstimation()`
+- [ ] `ECU-STATE-MGR-USER-NEEDS` — `writeEcuStateMgrUserNeeds()`
+- [ ] `ECU-TIMING` — `writeEcuTiming()`
+- [ ] `ECUC-ABSTRACT-REFERENCE-DEF` — `writeEcucAbstractReferenceDef()`
+- [ ] `ECUC-ABSTRACT-REFERENCE-VALUE` — `writeEcucAbstractReferenceValue()`
+- [ ] `ECUC-ABSTRACT-STRING-PARAM-DEF` — `writeEcucAbstractStringParamDef()`
+- [ ] `ECUC-ADD-INFO-PARAM-DEF` — `writeEcucAddInfoParamDef()`
+- [ ] `ECUC-ADD-INFO-PARAM-VALUE` — `writeEcucAddInfoParamValue()`
+- [ ] `ECUC-BOOLEAN-PARAM-DEF` — `writeEcucBooleanParamDef()`
+- [ ] `ECUC-CHOICE-CONTAINER-DEF` — `writeEcucChoiceContainerDef()`
+- [ ] `ECUC-CHOICE-REFERENCE-DEF` — `writeEcucChoiceReferenceDef()`
+- [ ] `ECUC-COMMON-ATTRIBUTES` — `writeEcucCommonAttributes()`
+- [ ] `ECUC-CONDITION-FORMULA` — `writeEcucConditionFormula()`
+- [ ] `ECUC-CONDITION-SPECIFICATION` — `writeEcucConditionSpecification()`
+- [ ] `ECUC-CONFIGURATION-CLASS-AFFECTION` — `writeEcucConfigurationClassAffection()`
+- [ ] `ECUC-CONTAINER-DEF` — `writeEcucContainerDef()`
+- [ ] `ECUC-DEFINITION-COLLECTION` — `writeEcucDefinitionCollection()`
+- [ ] `ECUC-DEFINITION-ELEMENT` — `writeEcucDefinitionElement()`
+- [ ] `ECUC-DERIVATION-SPECIFICATION` — `writeEcucDerivationSpecification()`
+- [ ] `ECUC-ENUMERATION-LITERAL-DEF` — `writeEcucEnumerationLiteralDef()`
+- [ ] `ECUC-ENUMERATION-PARAM-DEF` — `writeEcucEnumerationParamDef()`
+- [ ] `ECUC-FLOAT-PARAM-DEF` — `writeEcucFloatParamDef()`
+- [ ] `ECUC-FOREIGN-REFERENCE-DEF` — `writeEcucForeignReferenceDef()`
+- [ ] `ECUC-FUNCTION-NAME-DEF` — `writeEcucFunctionNameDef()`
+- [ ] `ECUC-IMPLEMENTATION-CONFIGURATION-CLASS` — `writeEcucImplementationConfigurationClass()`
+- [ ] `ECUC-INDEXABLE-VALUE` — `writeEcucIndexableValue()`
+- [ ] `ECUC-INSTANCE-REFERENCE-DEF` — `writeEcucInstanceReferenceDef()`
+- [ ] `ECUC-INSTANCE-REFERENCE-VALUE` — `writeEcucInstanceReferenceValue()`
+- [ ] `ECUC-INTEGER-PARAM-DEF` — `writeEcucIntegerParamDef()`
+- [ ] `ECUC-LINKER-SYMBOL-DEF` — `writeEcucLinkerSymbolDef()`
+- [ ] `ECUC-MODULE-CONFIGURATION-VALUES` — `writeEcucModuleConfigurationValues()`
+- [ ] `ECUC-MODULE-DEF` — `writeEcucModuleDef()`
+- [ ] `ECUC-MULTILINE-STRING-PARAM-DEF` — `writeEcucMultilineStringParamDef()`
+- [ ] `ECUC-NUMERICAL-PARAM-VALUE` — `writeEcucNumericalParamValue()`
+- [ ] `ECUC-PARAM-CONF-CONTAINER-DEF` — `writeEcucParamConfContainerDef()`
+- [ ] `ECUC-PARAMETER-DEF` — `writeEcucParameterDef()`
+- [ ] `ECUC-PARAMETER-DERIVATION-FORMULA` — `writeEcucParameterDerivationFormula()`
+- [ ] `ECUC-PARAMETER-VALUE` — `writeEcucParameterValue()`
+- [ ] `ECUC-QUERY` — `writeEcucQuery()`
+- [ ] `ECUC-REFERENCE-DEF` — `writeEcucReferenceDef()`
+- [ ] `ECUC-REFERENCE-VALUE` — `writeEcucReferenceValue()`
+- [ ] `ECUC-STRING-PARAM-DEF` — `writeEcucStringParamDef()`
+- [ ] `ECUC-SYMBOLIC-NAME-REFERENCE-DEF` — `writeEcucSymbolicNameReferenceDef()`
+- [ ] `ECUC-TEXTUAL-PARAM-VALUE` — `writeEcucTextualParamValue()`
+- [ ] `ECUC-VALUE-COLLECTION` — `writeEcucValueCollection()`
+- [ ] `EMPTY-SIGNAL-MAPPING` — `writeEmptySignalMapping()`
+- [ ] `END-TO-END-PROTECTION` — `writeEndToEndProtection()`
+- [ ] `END-TO-END-PROTECTION-I-SIGNAL-I-PDU` — `writeEndToEndProtectionISignalIPdu()`
+- [ ] `END-TO-END-PROTECTION-SET` — `writeEndToEndProtectionSet()`
+- [ ] `END-TO-END-PROTECTION-VARIABLE-PROTOTYPE` — `writeEndToEndProtectionVariablePrototype()`
+- [ ] `ENGINEERING-OBJECT` — `writeEngineeringObject()`
+- [ ] `ENTRY` — `writeEntry()`
+- [ ] `EOC-EXECUTABLE-ENTITY-REF` — `writeEOCExecutableEntityRef()`
+- [ ] `ETHERNET-CLUSTER` — `writeEthernetCluster()`
+- [ ] `ETHERNET-COMMUNICATION-CONNECTOR` — `writeEthernetCommunicationConnector()`
+- [ ] `ETHERNET-COMMUNICATION-CONTROLLER` — `writeEthernetCommunicationController()`
+- [ ] `ETHERNET-FRAME-TRIGGERING` — `writeEthernetFrameTriggering()`
+- [ ] `ETHERNET-PHYSICAL-CHANNEL` — `writeEthernetPhysicalChannel()`
+- [ ] `EVALUATED-VARIANT-SET` — `writeEvaluatedVariantSet()`
+- [ ] `EVENT-TRIGGERING-CONSTRAINT` — `writeEventTriggeringConstraint()`
+- [ ] `EXECUTABLE-ENTITY` — `writeExecutableEntity()`
+- [ ] `EXECUTION-ORDER-CONSTRAINT` — `writeExecutionOrderConstraint()`
+- [ ] `EXECUTION-TIME` — `writeExecutionTime()`
+- [ ] `EXECUTION-TIME-CONSTRAINT` — `writeExecutionTimeConstraint()`
+- [ ] `EXTERNAL-TRIGGER-OCCURRED-EVENT` — `writeExternalTriggerOccurredEvent()`
+- [ ] `FLAT-MAP` — `writeFlatMap()`
+- [ ] `FLEXRAY-ABSOLUTELY-SCHEDULED-TIMING` — `writeFlexrayAbsolutelyScheduledTiming()`
+- [ ] `FLEXRAY-AR-TP-CHANNEL` — `writeFlexrayArTpChannel()`
+- [ ] `FLEXRAY-AR-TP-CONFIG` — `writeFlexrayArTpConfig()`
+- [ ] `FLEXRAY-AR-TP-CONNECTION` — `writeFlexrayArTpConnection()`
+- [ ] `FLEXRAY-AR-TP-NODE` — `writeFlexrayArTpNode()`
+- [ ] `FLEXRAY-CLUSTER` — `writeFlexrayCluster()`
+- [ ] `FLEXRAY-COMMUNICATION-CONNECTOR` — `writeFlexrayCommunicationConnector()`
+- [ ] `FLEXRAY-COMMUNICATION-CONTROLLER` — `writeFlexrayCommunicationController()`
+- [ ] `FLEXRAY-FRAME` — `writeFlexrayFrame()`
+- [ ] `FLEXRAY-FRAME-TRIGGERING` — `writeFlexrayFrameTriggering()`
+- [ ] `FLEXRAY-NM-CLUSTER` — `writeFlexrayNmCluster()`
+- [ ] `FLEXRAY-NM-CLUSTER-COUPLING` — `writeFlexrayNmClusterCoupling()`
+- [ ] `FLEXRAY-NM-ECU` — `writeFlexrayNmEcu()`
+- [ ] `FLEXRAY-NM-NODE` — `writeFlexrayNmNode()`
+- [ ] `FLEXRAY-PHYSICAL-CHANNEL` — `writeFlexrayPhysicalChannel()`
+- [ ] `FLEXRAY-TP-CONFIG` — `writeFlexrayTpConfig()`
+- [ ] `FLEXRAY-TP-CONNECTION` — `writeFlexrayTpConnection()`
+- [ ] `FLEXRAY-TP-CONNECTION-CONTROL` — `writeFlexrayTpConnectionControl()`
+- [ ] `FLEXRAY-TP-ECU` — `writeFlexrayTpEcu()`
+- [ ] `FLEXRAY-TP-NODE` — `writeFlexrayTpNode()`
+- [ ] `FLEXRAY-TP-PDU-POOL` — `writeFlexrayTpPduPool()`
+- [ ] `FORBIDDEN-SIGNAL-PATH` — `writeForbiddenSignalPath()`
+- [ ] `FRAME` — `writeFrame()`
+- [ ] `FRAME-MAPPING` — `writeFrameMapping()`
+- [ ] `FRAME-PORT` — `writeFramePort()`
+- [ ] `FRAME-TRIGGERING` — `writeFrameTriggering()`
+- [ ] `FUNCTION-INHIBITION-NEEDS` — `writeFunctionInhibitionNeeds()`
+- [ ] `GATEWAY` — `writeGateway()`
+- [ ] `GENERAL-ANNOTATION` — `writeGeneralAnnotation()`
+- [ ] `GENERAL-PARAMETER` — `writeGeneralParameter()`
+- [ ] `HARDWARE-CONFIGURATION` — `writeHardwareConfiguration()`
+- [ ] `HEAP-USAGE` — `writeHeapUsage()`
+- [ ] `HW-ATTRIBUTE-DEF` — `writeHwAttributeDef()`
+- [ ] `HW-ATTRIBUTE-LITERAL-DEF` — `writeHwAttributeLiteralDef()`
+- [ ] `HW-ATTRIBUTE-VALUE` — `writeHwAttributeValue()`
+- [ ] `HW-CATEGORY` — `writeHwCategory()`
+- [ ] `HW-DESCRIPTION-ENTITY` — `writeHwDescriptionEntity()`
+- [ ] `HW-ELEMENT` — `writeHwElement()`
+- [ ] `HW-ELEMENT-CONNECTOR` — `writeHwElementConnector()`
+- [ ] `HW-PIN` — `writeHwPin()`
+- [ ] `HW-PIN-CONNECTOR` — `writeHwPinConnector()`
+- [ ] `HW-PIN-GROUP` — `writeHwPinGroup()`
+- [ ] `HW-PIN-GROUP-CONNECTOR` — `writeHwPinGroupConnector()`
+- [ ] `HW-PIN-GROUP-CONTENT` — `writeHwPinGroupContent()`
+- [ ] `HW-PORT-MAPPING` — `writeHwPortMapping()`
+- [ ] `HW-TYPE` — `writeHwType()`
+- [ ] `I-PDU` — `writeIPdu()`
+- [ ] `I-PDU-PORT` — `writeIPduPort()`
+- [ ] `I-PDU-TIMING` — `writeIPduTiming()`
+- [ ] `I-SIGNAL` — `writeISignal()`
+- [ ] `I-SIGNAL-GROUP` — `writeISignalGroup()`
+- [ ] `I-SIGNAL-I-PDU` — `writeISignalIPdu()`
+- [ ] `I-SIGNAL-I-PDU-GROUP` — `writeISignalIPduGroup()`
+- [ ] `I-SIGNAL-MAPPING` — `writeISignalMapping()`
+- [ ] `I-SIGNAL-PORT` — `writeISignalPort()`
+- [ ] `I-SIGNAL-PROPS` — `writeISignalProps()`
+- [ ] `I-SIGNAL-TO-I-PDU-MAPPING` — `writeISignalToIPduMapping()`
+- [ ] `I-SIGNAL-TRIGGERING` — `writeISignalTriggering()`
+- [ ] `IDENTIFIABLE` — `writeIdentifiable()`
+- [ ] `IMPLEMENTATION` — `writeImplementation()`
+- [ ] `IMPLEMENTATION-DATA-TYPE` — `writeImplementationDataType()`
+- [ ] `IMPLEMENTATION-DATA-TYPE-ELEMENT` — `writeImplementationDataTypeElement()`
+- [ ] `IMPLEMENTATION-PROPS` — `writeImplementationProps()`
+- [ ] `INCLUDED-MODE-DECLARATION-GROUP-SET` — `writeIncludedModeDeclarationGroupSet()`
+- [ ] `INTERNAL-BEHAVIOR` — `writeInternalBehavior()`
+- [ ] `INTERNAL-TRIGGER-OCCURRED-EVENT` — `writeInternalTriggerOccurredEvent()`
+- [ ] `INTERNAL-TRIGGERING-POINT` — `writeInternalTriggeringPoint()`
+- [ ] `INTERPOLATION-ROUTINE` — `writeInterpolationRoutine()`
+- [ ] `INTERPOLATION-ROUTINE-MAPPING` — `writeInterpolationRoutineMapping()`
+- [ ] `INTERPOLATION-ROUTINE-MAPPING-SET` — `writeInterpolationRoutineMappingSet()`
+- [ ] `IO-HW-ABSTRACTION-SERVER-ANNOTATION` — `writeIoHwAbstractionServerAnnotation()`
+- [ ] `J-1939-TP-CONFIG` — `writeJ1939TpConfig()`
+- [ ] `J-1939-TP-CONNECTION` — `writeJ1939TpConnection()`
+- [ ] `J-1939-TP-NODE` — `writeJ1939TpNode()`
+- [ ] `KEYWORD` — `writeKeyword()`
+- [ ] `KEYWORD-SET` — `writeKeywordSet()`
+- [ ] `L-GRAPHIC` — `writeLGraphic()`
+- [ ] `LATENCY-TIMING-CONSTRAINT` — `writeLatencyTimingConstraint()`
+- [ ] `LIN-CLUSTER` — `writeLinCluster()`
+- [ ] `LIN-COMMUNICATION-CONNECTOR` — `writeLinCommunicationConnector()`
+- [ ] `LIN-COMMUNICATION-CONTROLLER` — `writeLinCommunicationController()`
+- [ ] `LIN-CONFIGURATION-ENTRY` — `writeLinConfigurationEntry()`
+- [ ] `LIN-EVENT-TRIGGERED-FRAME` — `writeLinEventTriggeredFrame()`
+- [ ] `LIN-FRAME-TRIGGERING` — `writeLinFrameTriggering()`
+- [ ] `LIN-MASTER` — `writeLinMaster()`
+- [ ] `LIN-PHYSICAL-CHANNEL` — `writeLinPhysicalChannel()`
+- [ ] `LIN-SCHEDULE-TABLE` — `writeLinScheduleTable()`
+- [ ] `LIN-SLAVE` — `writeLinSlave()`
+- [ ] `LIN-SPORADIC-FRAME` — `writeLinSporadicFrame()`
+- [ ] `LIN-TP-CONFIG` — `writeLinTpConfig()`
+- [ ] `LIN-TP-CONNECTION` — `writeLinTpConnection()`
+- [ ] `LIN-TP-NODE` — `writeLinTpNode()`
+- [ ] `LIN-UNCONDITIONAL-FRAME` — `writeLinUnconditionalFrame()`
+- [ ] `LINKER` — `writeLinker()`
+- [ ] `MAP` — `writeMap()`
+- [ ] `MAPPING-CONSTRAINT` — `writeMappingConstraint()`
+- [ ] `MC-DATA-INSTANCE` — `writeMcDataInstance()`
+- [ ] `MC-PARAMETER-ELEMENT-GROUP` — `writeMcParameterElementGroup()`
+- [ ] `MC-SUPPORT-DATA` — `writeMcSupportData()`
+- [ ] `MC-SW-EMULATION-METHOD-SUPPORT` — `writeMcSwEmulationMethodSupport()`
+- [ ] `MEASURED-EXECUTION-TIME` — `writeMeasuredExecutionTime()`
+- [ ] `MEASURED-HEAP-USAGE` — `writeMeasuredHeapUsage()`
+- [ ] `MEASURED-STACK-USAGE` — `writeMeasuredStackUsage()`
+- [ ] `MIXED-CONTENT-FOR-LONG-NAME` — `writeMixedContentForLongName()`
+- [ ] `MIXED-CONTENT-FOR-OVERVIEW-PARAGRAPH` — `writeMixedContentForOverviewParagraph()`
+- [ ] `MIXED-CONTENT-FOR-PARAGRAPH` — `writeMixedContentForParagraph()`
+- [ ] `MIXED-CONTENT-FOR-UNIT-NAMES` — `writeMixedContentForUnitNames()`
+- [ ] `MIXED-CONTENT-FOR-VERBATIM` — `writeMixedContentForVerbatim()`
+- [ ] `ML-FIGURE` — `writeMlFigure()`
+- [ ] `MODE-ACCESS-POINT` — `writeModeAccessPoint()`
+- [ ] `MODE-DECLARATION-GROUP` — `writeModeDeclarationGroup()`
+- [ ] `MODE-DECLARATION-GROUP-PROTOTYPE` — `writeModeDeclarationGroupPrototype()`
+- [ ] `MODE-DRIVEN-TRANSMISSION-MODE-CONDITION` — `writeModeDrivenTransmissionModeCondition()`
+- [ ] `MODE-GROUP-IN-ATOMIC-SWC-INSTANCE-REF` — `writeModeGroupInAtomicSwcInstanceRef()`
+- [ ] `MODE-INTERFACE-MAPPING` — `writeModeInterfaceMapping()`
+- [ ] `MODE-PORT-ANNOTATION` — `writeModePortAnnotation()`
+- [ ] `MODE-SWITCH-INTERFACE` — `writeModeSwitchInterface()`
+- [ ] `MODE-SWITCH-POINT` — `writeModeSwitchPoint()`
+- [ ] `MODE-SWITCH-SENDER-COM-SPEC` — `writeModeSwitchSenderComSpec()`
+- [ ] `MODE-SWITCHED-ACK-EVENT` — `writeModeSwitchedAckEvent()`
+- [ ] `MODIFICATION` — `writeModification()`
+- [ ] `MSR-QUERY-CHAPTER` — `writeMsrQueryChapter()`
+- [ ] `MSR-QUERY-P-1` — `writeMsrQueryP1()`
+- [ ] `MSR-QUERY-TOPIC-1` — `writeMsrQueryTopic1()`
+- [ ] `MULTILANGUAGE-REFERRABLE` — `writeMultilanguageReferrable()`
+- [ ] `MULTIPLEXED-I-PDU` — `writeMultiplexedIPdu()`
+- [ ] `MULTIPLEXED-PART` — `writeMultiplexedPart()`
+- [ ] `N-PDU` — `writeNPdu()`
+- [ ] `NM-CLUSTER` — `writeNmCluster()`
+- [ ] `NM-CONFIG` — `writeNmConfig()`
+- [ ] `NM-COORDINATOR` — `writeNmCoordinator()`
+- [ ] `NM-ECU` — `writeNmEcu()`
+- [ ] `NM-NODE` — `writeNmNode()`
+- [ ] `NM-PDU` — `writeNmPdu()`
+- [ ] `NONQUEUED-RECEIVER-COM-SPEC` — `writeNonqueuedReceiverComSpec()`
+- [ ] `NONQUEUED-SENDER-COM-SPEC` — `writeNonqueuedSenderComSpec()`
+- [ ] `NUMERICAL-VALUE-SPECIFICATION` — `writeNumericalValueSpecification()`
+- [ ] `NV-BLOCK-DATA-MAPPING` — `writeNvBlockDataMapping()`
+- [ ] `NV-BLOCK-DESCRIPTOR` — `writeNvBlockDescriptor()`
+- [ ] `NV-BLOCK-NEEDS` — `writeNvBlockNeeds()`
+- [ ] `NV-BLOCK-SW-COMPONENT-TYPE` — `writeNvBlockSwComponentType()`
+- [ ] `NV-DATA-INTERFACE` — `writeNvDataInterface()`
+- [ ] `NV-DATA-PORT-ANNOTATION` — `writeNvDataPortAnnotation()`
+- [ ] `NV-PROVIDE-COM-SPEC` — `writeNvProvideComSpec()`
+- [ ] `NV-REQUIRE-COM-SPEC` — `writeNvRequireComSpec()`
+- [ ] `OBD-CONTROL-SERVICE-NEEDS` — `writeObdControlServiceNeeds()`
+- [ ] `OBD-INFO-SERVICE-NEEDS` — `writeObdInfoServiceNeeds()`
+- [ ] `OBD-MONITOR-SERVICE-NEEDS` — `writeObdMonitorServiceNeeds()`
+- [ ] `OBD-PID-SERVICE-NEEDS` — `writeObdPidServiceNeeds()`
+- [ ] `OBD-RATIO-SERVICE-NEEDS` — `writeObdRatioServiceNeeds()`
+- [ ] `OFFSET-TIMING-CONSTRAINT` — `writeOffsetTimingConstraint()`
+- [ ] `OPERATION-ARGUMENT-IN-COMPONENT-INSTANCE-REF` — `writeOperationArgumentInComponentInstanceRef()`
+- [ ] `OPERATION-INVOKED-EVENT` — `writeOperationInvokedEvent()`
+- [ ] `P-MODE-GROUP-IN-ATOMIC-SWC-INSTANCE-REF` — `writePModeGroupInAtomicSWCInstanceRef()`
+- [ ] `P-PORT-COM-SPEC` — `writePPortComSpec()`
+- [ ] `P-PORT-IN-COMPOSITION-INSTANCE-REF` — `writePPortInCompositionInstanceRef()`
+- [ ] `P-PORT-PROTOTYPE` — `writePPortPrototype()`
+- [ ] `P-TRIGGER-IN-ATOMIC-SWC-TYPE-INSTANCE-REF` — `writePTriggerInAtomicSwcTypeInstanceRef()`
+- [ ] `PAGINATEABLE` — `writePaginateable()`
+- [ ] `PARAMETER-ACCESS` — `writeParameterAccess()`
+- [ ] `PARAMETER-DATA-PROTOTYPE` — `writeParameterDataPrototype()`
+- [ ] `PARAMETER-INTERFACE` — `writeParameterInterface()`
+- [ ] `PARAMETER-PORT-ANNOTATION` — `writeParameterPortAnnotation()`
+- [ ] `PARAMETER-PROVIDE-COM-SPEC` — `writeParameterProvideComSpec()`
+- [ ] `PARAMETER-REQUIRE-COM-SPEC` — `writeParameterRequireComSpec()`
+- [ ] `PARAMETER-SW-COMPONENT-TYPE` — `writeParameterSwComponentType()`
+- [ ] `PDU` — `writePdu()`
+- [ ] `PDU-TRIGGERING` — `writePduTriggering()`
+- [ ] `PDUR-I-PDU-GROUP` — `writePdurIPduGroup()`
+- [ ] `PER-INSTANCE-MEMORY-SIZE` — `writePerInstanceMemorySize()`
+- [ ] `PERIODIC-EVENT-TRIGGERING` — `writePeriodicEventTriggering()`
+- [ ] `PERMISSIBLE-SIGNAL-PATH` — `writePermissibleSignalPath()`
+- [ ] `PHYSICAL-CHANNEL` — `writePhysicalChannel()`
+- [ ] `PHYSICAL-DIMENSION` — `writePhysicalDimension()`
+- [ ] `PNC-MAPPING` — `writePncMapping()`
+- [ ] `PORT-GROUP` — `writePortGroup()`
+- [ ] `PORT-INTERFACE` — `writePortInterface()`
+- [ ] `PORT-INTERFACE-BLUEPRINT-MAPPING` — `writePortInterfaceBlueprintMapping()`
+- [ ] `PORT-INTERFACE-MAPPING-SET` — `writePortInterfaceMappingSet()`
+- [ ] `PORT-PROTOTYPE-BLUEPRINT` — `writePortPrototypeBlueprint()`
+- [ ] `PORT-PROTOTYPE-BLUEPRINT-INIT-VALUE` — `writePortPrototypeBlueprintInitValue()`
+- [ ] `PORT-PROTOTYPE-BLUEPRINT-MAPPING` — `writePortPrototypeBlueprintMapping()`
+- [ ] `POST-BUILD-VARIANT-CONDITION` — `writePostBuildVariantCondition()`
+- [ ] `POST-BUILD-VARIANT-CRITERION` — `writePostBuildVariantCriterion()`
+- [ ] `POST-BUILD-VARIANT-CRITERION-VALUE` — `writePostBuildVariantCriterionValue()`
+- [ ] `POST-BUILD-VARIANT-CRITERION-VALUE-SET` — `writePostBuildVariantCriterionValueSet()`
+- [ ] `PREDEFINED-CHAPTER` — `writePredefinedChapter()`
+- [ ] `PREDEFINED-VARIANT` — `writePredefinedVariant()`
+- [ ] `PRM-CHAR` — `writePrmChar()`
+- [ ] `PRMS` — `writePrms()`
+- [ ] `QUEUED-RECEIVER-COM-SPEC` — `writeQueuedReceiverComSpec()`
+- [ ] `QUEUED-SENDER-COM-SPEC` — `writeQueuedSenderComSpec()`
+- [ ] `R-MODE-GROUP-IN-ATOMIC-SWC-INSTANCE-REF` — `writeRModeGroupInAtomicSWCInstanceRef()`
+- [ ] `R-PORT-COM-SPEC` — `writeRPortComSpec()`
+- [ ] `R-PORT-IN-COMPOSITION-INSTANCE-REF` — `writeRPortInCompositionInstanceRef()`
+- [ ] `R-PORT-PROTOTYPE` — `writeRPortPrototype()`
+- [ ] `R-TRIGGER-IN-ATOMIC-SWC-INSTANCE-REF` — `writeRTriggerInAtomicSwcInstanceRef()`
+- [ ] `RECEIVER-COM-SPEC` — `writeReceiverComSpec()`
+- [ ] `RECORD-VALUE-SPECIFICATION` — `writeRecordValueSpecification()`
+- [ ] `REFERENCE-VALUE-SPECIFICATION` — `writeReferenceValueSpecification()`
+- [ ] `REFERRABLE` — `writeReferrable()`
+- [ ] `ROLE-BASED-BSW-MODULE-ENTRY-ASSIGNMENT` — `writeRoleBasedBswModuleEntryAssignment()`
+- [ ] `ROLE-BASED-DATA-ASSIGNMENT` — `writeRoleBasedDataAssignment()`
+- [ ] `ROLE-BASED-PORT-ASSIGNMENT` — `writeRoleBasedPortAssignment()`
+- [ ] `ROOT-SW-COMPOSITION-PROTOTYPE` — `writeRootSwCompositionPrototype()`
+- [ ] `ROUGH-ESTIMATE-HEAP-USAGE` — `writeRoughEstimateHeapUsage()`
+- [ ] `ROUGH-ESTIMATE-OF-EXECUTION-TIME` — `writeRoughEstimateOfExecutionTime()`
+- [ ] `ROUGH-ESTIMATE-STACK-USAGE` — `writeRoughEstimateStackUsage()`
+- [ ] `ROW` — `writeRow()`
+- [ ] `RTE-EVENT` — `writeRTEEvent()`
+- [ ] `RUNNABLE-ENTITY` — `writeRunnableEntity()`
+- [ ] `SCHEDULE-TABLE-ENTRY` — `writeScheduleTableEntry()`
+- [ ] `SDG-CAPTION` — `writeSdgCaption()`
+- [ ] `SEGMENT-POSITION` — `writeSegmentPosition()`
+- [ ] `SENDER-COM-SPEC` — `writeSenderComSpec()`
+- [ ] `SENDER-REC-ARRAY-ELEMENT-MAPPING` — `writeSenderRecArrayElementMapping()`
+- [ ] `SENDER-REC-ARRAY-TYPE-MAPPING` — `writeSenderRecArrayTypeMapping()`
+- [ ] `SENDER-REC-COMPOSITE-TYPE-MAPPING` — `writeSenderRecCompositeTypeMapping()`
+- [ ] `SENDER-REC-RECORD-ELEMENT-MAPPING` — `writeSenderRecRecordElementMapping()`
+- [ ] `SENDER-REC-RECORD-TYPE-MAPPING` — `writeSenderRecRecordTypeMapping()`
+- [ ] `SENDER-RECEIVER-ANNOTATION` — `writeSenderReceiverAnnotation()`
+- [ ] `SENDER-RECEIVER-INTERFACE` — `writeSenderReceiverInterface()`
+- [ ] `SENDER-RECEIVER-TO-SIGNAL-GROUP-MAPPING` — `writeSenderReceiverToSignalGroupMapping()`
+- [ ] `SENDER-RECEIVER-TO-SIGNAL-MAPPING` — `writeSenderReceiverToSignalMapping()`
+- [ ] `SENSOR-ACTUATOR-SW-COMPONENT-TYPE` — `writeSensorActuatorSwComponentType()`
+- [ ] `SEPARATE-SIGNAL-PATH` — `writeSeparateSignalPath()`
+- [ ] `SEQUENCE-COUNTER-MAPPING` — `writeSequenceCounterMapping()`
+- [ ] `SERVER-COM-SPEC` — `writeServerComSpec()`
+- [ ] `SERVICE-DEPENDENCY` — `writeServiceDependency()`
+- [ ] `SERVICE-NEEDS` — `writeServiceNeeds()`
+- [ ] `SERVICE-PROXY-SW-COMPONENT-TYPE` — `writeServiceProxySwComponentType()`
+- [ ] `SERVICE-SW-COMPONENT-TYPE` — `writeServiceSwComponentType()`
+- [ ] `SIGNAL-I-PDU-COUNTER` — `writeSignalIPduCounter()`
+- [ ] `SIGNAL-I-PDU-REPLICATION` — `writeSignalIPduReplication()`
+- [ ] `SIGNAL-PATH-CONSTRAINT` — `writeSignalPathConstraint()`
+- [ ] `SIMULATED-EXECUTION-TIME` — `writeSimulatedExecutionTime()`
+- [ ] `SINGLE-LANGUAGE-REFERRABLE` — `writeSingleLanguageReferrable()`
+- [ ] `SO-AD-CONFIG` — `writeSoAdConfig()`
+- [ ] `SOCKET-ADDRESS` — `writeSocketAddress()`
+- [ ] `SOFTWARE-CONTEXT` — `writeSoftwareContext()`
+- [ ] `SPORADIC-EVENT-TRIGGERING` — `writeSporadicEventTriggering()`
+- [ ] `STACK-USAGE` — `writeStackUsage()`
+- [ ] `STATIC-PART` — `writeStaticPart()`
+- [ ] `SUPERVISED-ENTITY-NEEDS` — `writeSupervisedEntityNeeds()`
+- [ ] `SW-ADDR-METHOD` — `writeSwAddrMethod()`
+- [ ] `SW-AXIS-CONT` — `writeSwAxisCont()`
+- [ ] `SW-AXIS-TYPE` — `writeSwAxisType()`
+- [ ] `SW-BASE-TYPE` — `writeSwBaseType()`
+- [ ] `SW-CALPRM-AXIS-TYPE-PROPS` — `writeSwCalprmAxisTypeProps()`
+- [ ] `SW-COMPONENT-PROTOTYPE` — `writeSwComponentPrototype()`
+- [ ] `SW-COMPONENT-TYPE` — `writeSwComponentType()`
+- [ ] `SW-CONNECTOR` — `writeSwConnector()`
+- [ ] `SW-RECORD-LAYOUT` — `writeSwRecordLayout()`
+- [ ] `SW-SYSTEMCONST` — `writeSwSystemconst()`
+- [ ] `SW-SYSTEMCONST-DEPENDENT-FORMULA` — `writeSwSystemconstDependentFormula()`
+- [ ] `SW-SYSTEMCONST-VALUE` — `writeSwSystemconstValue()`
+- [ ] `SW-SYSTEMCONSTANT-VALUE-SET` — `writeSwSystemconstantValueSet()`
+- [ ] `SW-VALUE-CONT` — `writeSwValueCont()`
+- [ ] `SWC-BSW-MAPPING` — `writeSwcBswMapping()`
+- [ ] `SWC-BSW-SYNCHRONIZED-MODE-GROUP-PROTOTYPE` — `writeSwcBswSynchronizedModeGroupPrototype()`
+- [ ] `SWC-BSW-SYNCHRONIZED-TRIGGER` — `writeSwcBswSynchronizedTrigger()`
+- [ ] `SWC-IMPLEMENTATION` — `writeSwcImplementation()`
+- [ ] `SWC-INTERNAL-BEHAVIOR` — `writeSwcInternalBehavior()`
+- [ ] `SWC-MODE-SWITCH-EVENT` — `writeSwcModeSwitchEvent()`
+- [ ] `SWC-SERVICE-DEPENDENCY` — `writeSwcServiceDependency()`
+- [ ] `SWC-TIMING` — `writeSwcTiming()`
+- [ ] `SWC-TO-ECU-MAPPING` — `writeSwcToEcuMapping()`
+- [ ] `SWC-TO-ECU-MAPPING-CONSTRAINT` — `writeSwcToEcuMappingConstraint()`
+- [ ] `SWC-TO-IMPL-MAPPING` — `writeSwcToImplMapping()`
+- [ ] `SWC-TO-SWC-OPERATION-ARGUMENTS` — `writeSwcToSwcOperationArguments()`
+- [ ] `SWC-TO-SWC-SIGNAL` — `writeSwcToSwcSignal()`
+- [ ] `SYMBOL-PROPS` — `writeSymbolProps()`
+- [ ] `SYNC-TIME-BASE-MGR-USER-NEEDS` — `writeSyncTimeBaseMgrUserNeeds()`
+- [ ] `SYNCHRONIZATION-TIMING-CONSTRAINT` — `writeSynchronizationTimingConstraint()`
+- [ ] `SYSTEM` — `writeSystem()`
+- [ ] `SYSTEM-MAPPING` — `writeSystemMapping()`
+- [ ] `SYSTEM-SIGNAL` — `writeSystemSignal()`
+- [ ] `SYSTEM-SIGNAL-GROUP` — `writeSystemSignalGroup()`
+- [ ] `SYSTEM-TIMING` — `writeSystemTiming()`
+- [ ] `TABLE` — `writeTable()`
+- [ ] `TBODY` — `writeTbody()`
+- [ ] `TD-EVENT-BSW` — `writeTDEventBsw()`
+- [ ] `TD-EVENT-BSW-INTERNAL-BEHAVIOR` — `writeTDEventBswInternalBehavior()`
+- [ ] `TD-EVENT-BSW-MODE-DECLARATION` — `writeTDEventBswModeDeclaration()`
+- [ ] `TD-EVENT-BSW-MODULE` — `writeTDEventBswModule()`
+- [ ] `TD-EVENT-COM` — `writeTDEventCom()`
+- [ ] `TD-EVENT-COMPLEX` — `writeTDEventComplex()`
+- [ ] `TD-EVENT-CYCLE-START` — `writeTDEventCycleStart()`
+- [ ] `TD-EVENT-FR-CLUSTER-CYCLE-START` — `writeTDEventFrClusterCycleStart()`
+- [ ] `TD-EVENT-FRAME` — `writeTDEventFrame()`
+- [ ] `TD-EVENT-I-PDU` — `writeTDEventIPdu()`
+- [ ] `TD-EVENT-I-SIGNAL` — `writeTDEventISignal()`
+- [ ] `TD-EVENT-MODE-DECLARATION` — `writeTDEventModeDeclaration()`
+- [ ] `TD-EVENT-OCCURRENCE-EXPRESSION` — `writeTDEventOccurrenceExpression()`
+- [ ] `TD-EVENT-OCCURRENCE-EXPRESSION-FORMULA` — `writeTDEventOccurrenceExpressionFormula()`
+- [ ] `TD-EVENT-OPERATION` — `writeTDEventOperation()`
+- [ ] `TD-EVENT-SWC-INTERNAL-BEHAVIOR` — `writeTDEventSwcInternalBehavior()`
+- [ ] `TD-EVENT-TT-CAN-CYCLE-START` — `writeTDEventTTCanCycleStart()`
+- [ ] `TD-EVENT-VARIABLE-DATA-PROTOTYPE` — `writeTDEventVariableDataPrototype()`
+- [ ] `TD-EVENT-VFB` — `writeTDEventVfb()`
+- [ ] `TEXT-VALUE-SPECIFICATION` — `writeTextValueSpecification()`
+- [ ] `TGROUP` — `writeTgroup()`
+- [ ] `TIMING-CONSTRAINT` — `writeTimingConstraint()`
+- [ ] `TIMING-DESCRIPTION-EVENT` — `writeTimingDescriptionEvent()`
+- [ ] `TIMING-DESCRIPTION-EVENT-CHAIN` — `writeTimingDescriptionEventChain()`
+- [ ] `TIMING-EVENT` — `writeTimingEvent()`
+- [ ] `TIMING-EXTENSION` — `writeTimingExtension()`
+- [ ] `TOPIC-1` — `writeTopic1()`
+- [ ] `TOPIC-CONTENT` — `writeTopicContent()`
+- [ ] `TOPIC-CONTENT-OR-MSR-QUERY` — `writeTopicContentOrMsrQuery()`
+- [ ] `TOPIC-OR-MSR-QUERY` — `writeTopicOrMsrQuery()`
+- [ ] `TP-ADDRESS` — `writeTpAddress()`
+- [ ] `TP-CONFIG` — `writeTpConfig()`
+- [ ] `TRACEABLE` — `writeTraceable()`
+- [ ] `TRANSMISSION-ACKNOWLEDGEMENT-REQUEST` — `writeTransmissionAcknowledgementRequest()`
+- [ ] `TRIGGER` — `writeTrigger()`
+- [ ] `TRIGGER-INTERFACE` — `writeTriggerInterface()`
+- [ ] `TRIGGER-INTERFACE-MAPPING` — `writeTriggerInterfaceMapping()`
+- [ ] `TRIGGER-MAPPING` — `writeTriggerMapping()`
+- [ ] `TRIGGER-PORT-ANNOTATION` — `writeTriggerPortAnnotation()`
+- [ ] `TTCAN-ABSOLUTELY-SCHEDULED-TIMING` — `writeTtcanAbsolutelyScheduledTiming()`
+- [ ] `TTCAN-CLUSTER` — `writeTtcanCluster()`
+- [ ] `TTCAN-COMMUNICATION-CONNECTOR` — `writeTtcanCommunicationConnector()`
+- [ ] `TTCAN-COMMUNICATION-CONTROLLER` — `writeTtcanCommunicationController()`
+- [ ] `TTCAN-PHYSICAL-CHANNEL` — `writeTtcanPhysicalChannel()`
+- [ ] `UDP-NM-CLUSTER` — `writeUdpNmCluster()`
+- [ ] `UDP-NM-CLUSTER-COUPLING` — `writeUdpNmClusterCoupling()`
+- [ ] `UDP-NM-ECU` — `writeUdpNmEcu()`
+- [ ] `UDP-NM-NODE` — `writeUdpNmNode()`
+- [ ] `UNIT` — `writeUnit()`
+- [ ] `UNIT-GROUP` — `writeUnitGroup()`
+- [ ] `USER-DEFINED-I-PDU` — `writeUserDefinedIPdu()`
+- [ ] `USER-DEFINED-PDU` — `writeUserDefinedPdu()`
+- [ ] `VALUE-SPECIFICATION` — `writeValueSpecification()`
+- [ ] `VARIABLE-ACCESS` — `writeVariableAccess()`
+- [ ] `VARIABLE-AND-PARAMETER-INTERFACE-MAPPING` — `writeVariableAndParameterInterfaceMapping()`
+- [ ] `VARIABLE-DATA-PROTOTYPE` — `writeVariableDataPrototype()`
+- [ ] `VARIABLE-IN-COMPONENT-INSTANCE-REF` — `writeVariableInComponentInstanceRef()`
+- [ ] `VARIATION-POINT` — `writeVariationPoint()`
+- [ ] `VARIATION-POINT-PROXY` — `writeVariationPointProxy()`
+- [ ] `VFB-TIMING` — `writeVfbTiming()`
+- [ ] `WHITESPACE-CONTROLLED` — `writeWhitespaceControlled()`
+- [ ] `WORST-CASE-HEAP-USAGE` — `writeWorstCaseHeapUsage()`
+- [ ] `WORST-CASE-STACK-USAGE` — `writeWorstCaseStackUsage()`
+- [ ] `XCP-PDU` — `writeXcpPdu()`
+
+## 2. Reviewed exceptions moved to the base
+
+The design left these four methods in `ARXMLWriter` because their writer is reached only
+through a later-release container. They were moved to the base by request so that every
+4.0.3 class writer lives there; no method body changed and output is unchanged.
+
+- [x] `writeCanNmEcu()` — now in `BaseARXMLWriterR4x`, removed from `ARXMLWriter`
+- [x] `writeFlexrayNmEcu()` — now in `BaseARXMLWriterR4x`, removed from `ARXMLWriter`
+- [x] `writeUdpNmEcu()` — now in `BaseARXMLWriterR4x`, removed from `ARXMLWriter`
+- [x] `setCanControllerConfiguration()` — now in `BaseARXMLWriterR4x`, removed from `ARXMLWriter`
+
+Consequently `--against origin/main` reports these four as "in BaseARXMLWriterR4x but not
+selected by ref". That is expected for this reviewed exception.
+
+## 3. Base `write*` methods with no 4.0.3 class group
+
+These write 4.0.3 elements on a container, or are helpers. They are expected to stay on the
+base when the selector marks them reached; none should be re-added to `ARXMLWriter`.
+
+- [ ] `writeARPackageElement()`
+- [ ] `writeARPackageElementRest()`
+- [ ] `writeARPackageElements()`
+- [ ] `writeARPackages()`
+- [ ] `writeAbstractCanCommunicationControllerCanControllerAttributes()`
+- [ ] `writeAbstractImplementationDataTypeElement()`
+- [ ] `writeAdminDataDocRevisions()`
+- [ ] `writeAdminDataSdgs()`
+- [ ] `writeApplicationRecordDataTypeElements()`
+- [ ] `writeArtifactDescriptor()`
+- [ ] `writeAtomicSwComponentTypeInternalBehaviors()`
+- [ ] `writeBswImplementationPreconfiguredConfigurationRefs()`
+- [ ] `writeBswImplementationRecommendedConfigurationRefs()`
+- [ ] `writeBswImplementationVendorSpecificModuleDefRefs()`
+- [ ] `writeBswInternalBehaviorArTypedPerInstanceMemories()`
+- [ ] `writeBswInternalBehaviorEntities()`
+- [ ] `writeBswInternalBehaviorEvents()`
+- [ ] `writeBswInternalBehaviorIncludedDataTypeSets()`
+- [ ] `writeBswInternalBehaviorIncludedModeDeclarationGroupSets()`
+- [ ] `writeBswInternalBehaviorInternalTriggeringPoints()`
+- [ ] `writeBswInternalBehaviorModeReceiverPolicies()`
+- [ ] `writeBswInternalBehaviorModeSenderPolicy()`
+- [ ] `writeBswInternalBehaviorPerInstanceParameters()`
+- [ ] `writeBswInternalBehaviorSchedulerNamePrefixes()`
+- [ ] `writeBswInternalBehaviorServiceDependencies()`
+- [ ] `writeBswInternalBehaviorTriggerDirectImplementations()`
+- [ ] `writeBswInternalBehaviorVariationPointProxies()`
+- [ ] `writeBswModuleDescriptionBswModuleDependencies()`
+- [ ] `writeBswModuleDescriptionBswModuleDocumentation()`
+- [ ] `writeBswModuleDescriptionImplementedEntryRefs()`
+- [ ] `writeBswModuleDescriptionInternalBehaviors()`
+- [ ] `writeBswModuleDescriptionProvidedModeGroups()`
+- [ ] `writeBswModuleDescriptionReleasedTriggers()`
+- [ ] `writeBswModuleDescriptionRequiredModeGroups()`
+- [ ] `writeBswModuleDescriptionRequiredTriggers()`
+- [ ] `writeBswModuleEntityAccessedModeGroups()`
+- [ ] `writeBswModuleEntityActivationPointRefs()`
+- [ ] `writeBswModuleEntityDataSendPoints()`
+- [ ] `writeBswModuleEntityIssuedTriggerRefs()`
+- [ ] `writeBswModuleEntityManagedModeGroups()`
+- [ ] `writeBswModuleEntryArguments()`
+- [ ] `writeBswModuleEntryReturnType()`
+- [ ] `writeBswScheduleEvent()`
+- [ ] `writeBswServiceDependencyAssignedData()`
+- [ ] `writeBswServiceDependencyAssignedEntryRoles()`
+- [ ] `writeBswServiceDependencyServiceNeeds()`
+- [ ] `writeCanEnterRefs()`
+- [ ] `writeCanTpConfigTpAddresses()`
+- [ ] `writeCanTpConfigTpChannels()`
+- [ ] `writeCanTpConfigTpConnections()`
+- [ ] `writeCanTpConfigTpEcus()`
+- [ ] `writeCanTpConfigTpNodes()`
+- [ ] `writeChapterModelChapter()`
+- [ ] `writeChapterModelChapterContent()`
+- [ ] `writeChapterModelTopic1()`
+- [ ] `writeClientServerInterfaceMappingOperationMappings()`
+- [ ] `writeClientServerInterfaceOperations()`
+- [ ] `writeClientServerOperationArguments()`
+- [ ] `writeClientServerOperationPossibleErrorRefs()`
+- [ ] `writeCodeDescriptors()`
+- [ ] `writeCollectionElementRefs()`
+- [ ] `writeComFindServiceGrant()`
+- [ ] `writeComFindServiceGrantDesign()`
+- [ ] `writeCommunicationClusterPhysicalChannels()`
+- [ ] `writeCommunicationConnectorEcuCommPortInstances()`
+- [ ] `writeCompilers()`
+- [ ] `writeCompositionSwComponentTypeComponents()`
+- [ ] `writeCompositionSwComponentTypeConstantValueMappingSet()`
+- [ ] `writeCompositionSwComponentTypeDataTypeMappingSet()`
+- [ ] `writeCompositionSwComponentTypeSwConnectors()`
+- [ ] `writeDataConstrRules()`
+- [ ] `writeDataTypeMappingRefs()`
+- [ ] `writeDataTypeMaps()`
+- [ ] `writeDependencyOnArtifacts()`
+- [ ] `writeDiagnosticElement()`
+- [ ] `writeDocRevisionModifications()`
+- [ ] `writeDocumentationBlockContent()`
+- [ ] `writeDynamicPartDynamicPartAlternatives()`
+- [ ] `writeEOCComponentIRef()`
+- [ ] `writeEcuInstanceAssociatedComIPduGroupRefs()`
+- [ ] `writeEcuInstanceAssociatedPdurIPduGroupRefs()`
+- [ ] `writeEcuInstanceClientIdRange()`
+- [ ] `writeEcuInstanceCommControllers()`
+- [ ] `writeEcuInstanceConnectors()`
+- [ ] `writeEcuInstanceDltConfig()`
+- [ ] `writeEcuInstanceDoIpConfig()`
+- [ ] `writeEcuInstancePartitions()`
+- [ ] `writeEcucAbstractExternalReferenceDef()`
+- [ ] `writeEcucChoiceContainerDefChoices()`
+- [ ] `writeEcucContainValue()`
+- [ ] `writeEcucContainerDefParameters()`
+- [ ] `writeEcucContainerDefReferences()`
+- [ ] `writeEcucContainerDefSubContainers()`
+- [ ] `writeEcucContainerValueParameterValues()`
+- [ ] `writeEcucContainerValueReferenceValues()`
+- [ ] `writeEcucContainerValueSubContainers()`
+- [ ] `writeEcucDefinitionCollectionModuleRefs()`
+- [ ] `writeEcucEnumerationParamDefLiterals()`
+- [ ] `writeEcucModuleConfigurationValuesContainers()`
+- [ ] `writeEcucModuleDefContainers()`
+- [ ] `writeEcucModuleDefSupportedConfigVariants()`
+- [ ] `writeEcucValueCollectionEcucValues()`
+- [ ] `writeEndToEndDescriptionDataIds()`
+- [ ] `writeEndToEndProtectionEndToEndProtectionISignalIPdus()`
+- [ ] `writeEndToEndProtectionEndToEndProtectionVariablePrototypes()`
+- [ ] `writeEndToEndProtections()`
+- [ ] `writeEvaluatedVariantSetApprovalStatus()`
+- [ ] `writeEvaluatedVariantSetEvaluatedElementRefs()`
+- [ ] `writeEvaluatedVariantSetEvaluatedVariantRefs()`
+- [ ] `writeExclusiveAreas()`
+- [ ] `writeExecutionOrderConstraintOrderedElement()`
+- [ ] `writeExecutionTimes()`
+- [ ] `writeFlatMapInstances()`
+- [ ] `writeFlexrayAbsolutelyScheduledTimingCommunicationCycle()`
+- [ ] `writeFlexrayArTpChannelTpConnections()`
+- [ ] `writeFlexrayArTpConfigTpAddresses()`
+- [ ] `writeFlexrayArTpConfigTpChannels()`
+- [ ] `writeFlexrayArTpConfigTpNodes()`
+- [ ] `writeFlexrayFrameTriggeringAbsolutelyScheduledTimings()`
+- [ ] `writeFlexrayTpConfigPduPools()`
+- [ ] `writeFlexrayTpConfigTpAddresses()`
+- [ ] `writeFlexrayTpConfigTpConnectionControls()`
+- [ ] `writeFlexrayTpConfigTpConnections()`
+- [ ] `writeFlexrayTpConfigTpEcus()`
+- [ ] `writeFlexrayTpConfigTpNodes()`
+- [ ] `writeHardwareElementRefs()`
+- [ ] `writeHeapUsages()`
+- [ ] `writeHwAttributeDefHwAttributeLiterals()`
+- [ ] `writeHwCategoryHwAttributeDef()`
+- [ ] `writeHwDescriptionEntityHwAttributeValues()`
+- [ ] `writeHwDescriptionEntityHwCategoryRefs()`
+- [ ] `writeHwElementHwElementConnections()`
+- [ ] `writeHwElementHwNestedElementRefs()`
+- [ ] `writeHwElementHwPinGroups()`
+- [ ] `writeISignalGroupISignalRef()`
+- [ ] `writeISignalToPduMappings()`
+- [ ] `writeIdentifiableLevel()`
+- [ ] `writeImplementationDataTypeElementSubElements()`
+- [ ] `writeImplementationDataTypeSubElements()`
+- [ ] `writeImplementationDataTypeSymbolProps()`
+- [ ] `writeImplementationHwElementRefs()`
+- [ ] `writeInnerGroupIRef()`
+- [ ] `writeInternalBehaviorConstantValueMappingRefs()`
+- [ ] `writeInternalBehaviorStaticMemories()`
+- [ ] `writeJ1939TpConfigTpAddresses()`
+- [ ] `writeJ1939TpConfigTpConnections()`
+- [ ] `writeJ1939TpConfigTpNodes()`
+- [ ] `writeKeywordClassifications()`
+- [ ] `writeKeywordSetKeywords()`
+- [ ] `writeLParagraphs()`
+- [ ] `writeLinPhysicalChannelScheduleTables()`
+- [ ] `writeLinScheduleTableTableEntries()`
+- [ ] `writeLinTpConfigTpAddresses()`
+- [ ] `writeLinTpConfigTpConnections()`
+- [ ] `writeLinTpConfigTpNodes()`
+- [ ] `writeLinkers()`
+- [ ] `writeMcFunction()`
+- [ ] `writeMemorySectionExecutableEntityRefs()`
+- [ ] `writeMemorySections()`
+- [ ] `writeMixedStringText()`
+- [ ] `writeMlFigureLGraphics()`
+- [ ] `writeModeDeclarationGroupModeDeclaration()`
+- [ ] `writeModeErrorBehavior()`
+- [ ] `writeModeInterfaceMappingModeMapping()`
+- [ ] `writeModeRequestTypeMaps()`
+- [ ] `writeModeSwitchInterfaceModeGroup()`
+- [ ] `writeModeSwitchPointModeGroupIRef()`
+- [ ] `writeMultiplexedIPduDynamicParts()`
+- [ ] `writeMultiplexedIPduStaticParts()`
+- [ ] `writeMultiplexedPartSegmentPositions()`
+- [ ] `writeNmClusterNmNodes()`
+- [ ] `writeNmConfigNmClusterCouplings()`
+- [ ] `writeNmConfigNmClusters()`
+- [ ] `writeNmConfigNmIfEcus()`
+- [ ] `writeNmPduISignalToIPduMappings()`
+- [ ] `writeNumericalOrText()`
+- [ ] `writeNvDataInterfaceNvDatas()`
+- [ ] `writeParameterSwComponentTypeConstantMappingRefs()`
+- [ ] `writeParameterSwComponentTypeDataTypeMappingRefs()`
+- [ ] `writeParameterSwComponentTypeInstantiationDataDefProps()`
+- [ ] `writePduToFrameMappings()`
+- [ ] `writePhysicalChannelCommConnectorRefs()`
+- [ ] `writePhysicalChannelFrameTriggerings()`
+- [ ] `writePhysicalChannelISignalTriggerings()`
+- [ ] `writePhysicalChannelPduTriggerings()`
+- [ ] `writePortDefinedArgumentValues()`
+- [ ] `writePortGroupInnerGroupIRefs()`
+- [ ] `writePortGroupOuterPortRefs()`
+- [ ] `writePortInterfaceMappings()`
+- [ ] `writePortPrototypeBlueprintInitValues()`
+- [ ] `writePossibleErrors()`
+- [ ] `writePredefinedVariantIncludedVariantRefs()`
+- [ ] `writePredefinedVariantPostBuildVariantCriterionValueSetRefs()`
+- [ ] `writePredefinedVariantSwSystemconstantValueSetRefs()`
+- [ ] `writeReceiverReplaceWith()`
+- [ ] `writeReceptionComSpecProps()`
+- [ ] `writeReferenceBases()`
+- [ ] `writeRoleBasedMcDataAssignment()`
+- [ ] `writeRunnableEntityArguments()`
+- [ ] `writeRunnableEntityAsynchronousServerCallResultPoint()`
+- [ ] `writeRunnableEntityDataReadAccesses()`
+- [ ] `writeRunnableEntityDataReceivePointByArguments()`
+- [ ] `writeRunnableEntityDataReceivePointByValues()`
+- [ ] `writeRunnableEntityDataSendPoints()`
+- [ ] `writeRunnableEntityDataWriteAccesses()`
+- [ ] `writeRunnableEntityExternalTriggeringPoints()`
+- [ ] `writeRunnableEntityInternalTriggeringPoints()`
+- [ ] `writeRunnableEntityModeAccessPoints()`
+- [ ] `writeRunnableEntityModeSwitchPoints()`
+- [ ] `writeRunnableEntityParameterAccesses()`
+- [ ] `writeRunnableEntityReadLocalVariables()`
+- [ ] `writeRunnableEntityServerCallPoints()`
+- [ ] `writeRunnableEntityWaitPoints()`
+- [ ] `writeRunnableEntityWrittenLocalVariable()`
+- [ ] `writeRunsInsideRefs()`
+- [ ] `writeSdgSdxRefs()`
+- [ ] `writeSds()`
+- [ ] `writeSectionNamePrefixes()`
+- [ ] `writeSenderRecArrayTypeMappingRecordElementMapping()`
+- [ ] `writeSenderReceiverInterfaceDataElements()`
+- [ ] `writeSenderReceiverInterfaceInvalidationPolicies()`
+- [ ] `writeSenderReceiverToSignalGroupMappingTypeMapping()`
+- [ ] `writeServerComSpecTransformationComSpecProps()`
+- [ ] `writeSlOverviewParagraphContent()`
+- [ ] `writeSlParagraphContent()`
+- [ ] `writeSoAdConfigConnections()`
+- [ ] `writeSoAdConfigSocketAddresses()`
+- [ ] `writeStackUsages()`
+- [ ] `writeSwCalprmRefProxyContent()`
+- [ ] `writeSwComponentDocumentationElement()`
+- [ ] `writeSwComponentTypePortGroups()`
+- [ ] `writeSwComponentTypePorts()`
+- [ ] `writeSwComponentTypeSwComponentDocumentation()`
+- [ ] `writeSwRecordLayoutGroupSwRecordLayoutGroupContentType()`
+- [ ] `writeSwSystemconstantValueSetSwSystemconstantValues()`
+- [ ] `writeSwVariableRefProxyContent()`
+- [ ] `writeSwcBswRunnableMappings()`
+- [ ] `writeSwcBswSynchronizedModeGroups()`
+- [ ] `writeSwcBswSynchronizedTriggers()`
+- [ ] `writeSwcInternalBehaviorArTypedPerInstanceMemories()`
+- [ ] `writeSwcInternalBehaviorEvents()`
+- [ ] `writeSwcInternalBehaviorExplicitInterRunnableVariables()`
+- [ ] `writeSwcInternalBehaviorImplicitInterRunnableVariables()`
+- [ ] `writeSwcInternalBehaviorIncludedModeDeclarationGroupSets()`
+- [ ] `writeSwcInternalBehaviorInstantiationDataDefProps()`
+- [ ] `writeSwcInternalBehaviorParameterDataPrototypes()`
+- [ ] `writeSwcInternalBehaviorPerInstanceMemories()`
+- [ ] `writeSwcInternalBehaviorPortAPIOptions()`
+- [ ] `writeSwcInternalBehaviorRunnables()`
+- [ ] `writeSwcInternalBehaviorServiceDependencies()`
+- [ ] `writeSwcInternalBehaviorVariationPointProxies()`
+- [ ] `writeSwcServiceDependencyAssignedData()`
+- [ ] `writeSwcServiceDependencyAssignedPorts()`
+- [ ] `writeSwcServiceDependencyRepresentedPortGroup()`
+- [ ] `writeSwcServiceDependencyServiceNeeds()`
+- [ ] `writeSystemDocumentations()`
+- [ ] `writeSystemFibexElementRefs()`
+- [ ] `writeSystemMappingDataMappings()`
+- [ ] `writeSystemMappingEcuResourceMappings()`
+- [ ] `writeSystemMappingMappingConstraints()`
+- [ ] `writeSystemMappingPncMappings()`
+- [ ] `writeSystemMappingResourceEstimations()`
+- [ ] `writeSystemMappingSignalPathConstraints()`
+- [ ] `writeSystemMappingSwImplMappings()`
+- [ ] `writeSystemMappingSwMappings()`
+- [ ] `writeSystemMappings()`
+- [ ] `writeTDEventFrameEthernet()`
+- [ ] `writeTDEventSLLET()`
+- [ ] `writeTDEventSLLETPort()`
+- [ ] `writeTDEventSwc()`
+- [ ] `writeTDEventTrigger()`
+- [ ] `writeTDEventVfbPort()`
+- [ ] `writeTimingConstraintItem()`
+- [ ] `writeTpConnectionReceiverRefs()`
+- [ ] `writeTraceableLevel()`
+- [ ] `writeTriggerInterfaceMappingTriggerMappings()`
+- [ ] `writeTriggerInterfaceTriggers()`
+- [ ] `writeTtcanAbsolutelyScheduledTimingCommunicationCycle()`
+- [ ] `writeUserDefinedCommunicationConnector()`
+- [ ] `writeVariationPointCapable()`
+
+## 4. 4.0.3 groups with no `write*` method in either file
+
+Mostly abstract, conditional and `*CONTENT` groups that have no model class writer.
+Listed for completeness; no action unless a class writer is expected.
+
+- [ ] `ABSOLUTE-TOLERANCE`
+- [ ] `ABSTRACT-CAN-CLUSTER-CONTENT`
+- [ ] `ABSTRACT-CAN-COMMUNICATION-CONNECTOR`
+- [ ] `ABSTRACT-CAN-COMMUNICATION-CONTROLLER-CONTENT`
+- [ ] `ABSTRACT-CAN-PHYSICAL-CHANNEL`
+- [ ] `ABSTRACT-NUMERICAL-VARIATION-POINT`
+- [ ] `ADMIN-DATA`
+- [ ] `ANNOTATION`
+- [ ] `APPLICATION-ARRAY-ELEMENT`
+- [ ] `APPLICATION-COMPOSITE-DATA-TYPE`
+- [ ] `APPLICATION-COMPOSITE-DATA-TYPE-SUB-ELEMENT-REF`
+- [ ] `APPLICATION-COMPOSITE-ELEMENT-IN-PORT-INTERFACE-INSTANCE-REF`
+- [ ] `APPLICATION-DATA-TYPE`
+- [ ] `APPLICATION-ENTRY`
+- [ ] `AR-OBJECT`
+- [ ] `AR-VARIABLE-IN-IMPLEMENTATION-DATA-INSTANCE-REF`
+- [ ] `ASSIGN-FRAME-ID`
+- [ ] `ASSIGN-FRAME-ID-RANGE`
+- [ ] `ASSIGN-NAD`
+- [ ] `ASYNCHRONOUS-SERVER-CALL-POINT`
+- [ ] `ASYNCHRONOUS-SERVER-CALL-RESULT-POINT`
+- [ ] `ATP-BLUEPRINT`
+- [ ] `ATP-BLUEPRINTABLE`
+- [ ] `ATP-CLASSIFIER`
+- [ ] `ATP-FEATURE`
+- [ ] `ATP-INSTANCE-REF`
+- [ ] `ATP-PROTOTYPE`
+- [ ] `ATP-STRUCTURE-ELEMENT`
+- [ ] `ATP-TYPE`
+- [ ] `AUTOSAR`
+- [ ] `AUTOSAR-PARAMETER-REF`
+- [ ] `AUTOSAR-VARIABLE-REF`
+- [ ] `BASE-TYPE`
+- [ ] `BASE-TYPE-ABS-SIZE`
+- [ ] `BASE-TYPE-DEFINITION`
+- [ ] `BASE-TYPE-DIRECT-DEFINITION`
+- [ ] `BASE-TYPE-MAX-SIZE`
+- [ ] `BASE-TYPE-SIZE-DEFINITION`
+- [ ] `BOOLEAN-VALUE-VARIATION-POINT`
+- [ ] `BR`
+- [ ] `BSW-INTERNAL-TRIGGERING-POINT-REF-CONDITIONAL`
+- [ ] `BSW-MODE-RECEIVER-POLICY`
+- [ ] `BSW-MODE-SENDER-POLICY`
+- [ ] `BSW-MODE-SWITCH-ACK-REQUEST`
+- [ ] `BSW-MODULE-DEPENDENCY`
+- [ ] `BSW-MODULE-ENTRY-REF-CONDITIONAL`
+- [ ] `BSW-TRIGGER-DIRECT-IMPLEMENTATION`
+- [ ] `BUSSPECIFIC-NM-ECU`
+- [ ] `CAN-CLUSTER-CONDITIONAL`
+- [ ] `CAN-CLUSTER-CONTENT`
+- [ ] `CAN-COMMUNICATION-CONTROLLER-CONDITIONAL`
+- [ ] `CAN-COMMUNICATION-CONTROLLER-CONTENT`
+- [ ] `CAPTION`
+- [ ] `COLLECTABLE-ELEMENT`
+- [ ] `COMMUNICATION-CLUSTER-CONTENT`
+- [ ] `COMMUNICATION-CONNECTOR-REF-CONDITIONAL`
+- [ ] `COMMUNICATION-CONTROLLER-CONTENT`
+- [ ] `COMPONENT-IN-SYSTEM-INSTANCE-REF`
+- [ ] `COMPU`
+- [ ] `COMPU-CONST`
+- [ ] `COMPU-CONST-CONTENT`
+- [ ] `COMPU-CONST-FORMULA-CONTENT`
+- [ ] `COMPU-CONST-NUMERIC-CONTENT`
+- [ ] `COMPU-CONST-TEXT-CONTENT`
+- [ ] `COMPU-CONTENT`
+- [ ] `COMPU-GENERIC-MATH`
+- [ ] `COMPU-RATIONAL-COEFFS`
+- [ ] `COMPU-SCALES`
+- [ ] `CONDITIONAL-CHANGE-NAD`
+- [ ] `CONSTANT-REFERENCE`
+- [ ] `CYCLIC-TIMING`
+- [ ] `DATA-CONSTR-RULE`
+- [ ] `DATA-DUMP-ENTRY`
+- [ ] `DATA-FILTER`
+- [ ] `DATA-PROTOTYPE-MAPPING`
+- [ ] `DATA-TYPE-MAP`
+- [ ] `DIAG-EVENT-DEBOUNCE-COUNTER-BASED`
+- [ ] `DIAG-EVENT-DEBOUNCE-MONITOR-INTERNAL`
+- [ ] `DIAG-EVENT-DEBOUNCE-TIME-BASED`
+- [ ] `ECUC-ABSTRACT-STRING-PARAM-DEF-CONTENT`
+- [ ] `ECUC-CONTAINER-VALUE`
+- [ ] `ECUC-FUNCTION-NAME-DEF-CONDITIONAL`
+- [ ] `ECUC-FUNCTION-NAME-DEF-CONTENT`
+- [ ] `ECUC-LINKER-SYMBOL-DEF-CONDITIONAL`
+- [ ] `ECUC-LINKER-SYMBOL-DEF-CONTENT`
+- [ ] `ECUC-MODULE-CONFIGURATION-VALUES-REF-CONDITIONAL`
+- [ ] `ECUC-MULTILINE-STRING-PARAM-DEF-CONDITIONAL`
+- [ ] `ECUC-MULTILINE-STRING-PARAM-DEF-CONTENT`
+- [ ] `ECUC-QUERY-EXPRESSION`
+- [ ] `ECUC-STRING-PARAM-DEF-CONDITIONAL`
+- [ ] `ECUC-STRING-PARAM-DEF-CONTENT`
+- [ ] `EMPHASIS-TEXT`
+- [ ] `END-TO-END-DESCRIPTION`
+- [ ] `ETHERNET-CLUSTER-CONDITIONAL`
+- [ ] `ETHERNET-CLUSTER-CONTENT`
+- [ ] `ETHERNET-COMMUNICATION-CONTROLLER-CONDITIONAL`
+- [ ] `ETHERNET-COMMUNICATION-CONTROLLER-CONTENT`
+- [ ] `ETHERNET-FRAME`
+- [ ] `EVENT-CONTROLLED-TIMING`
+- [ ] `EXCLUSIVE-AREA`
+- [ ] `EXTERNAL-TRIGGERING-POINT`
+- [ ] `FIBEX-ELEMENT`
+- [ ] `FIBEX-ELEMENT-REF-CONDITIONAL`
+- [ ] `FLAT-INSTANCE-DESCRIPTOR`
+- [ ] `FLEXRAY-CLUSTER-CONDITIONAL`
+- [ ] `FLEXRAY-CLUSTER-CONTENT`
+- [ ] `FLEXRAY-COMMUNICATION-CONTROLLER-CONDITIONAL`
+- [ ] `FLEXRAY-COMMUNICATION-CONTROLLER-CONTENT`
+- [ ] `FLEXRAY-FIFO-CONFIGURATION`
+- [ ] `FLEXRAY-FIFO-RANGE`
+- [ ] `FLOAT-VALUE-VARIATION-POINT`
+- [ ] `FOOTNOTE-TEXT`
+- [ ] `FORMULA-EXPRESSION`
+- [ ] `FRAME-PID`
+- [ ] `FREE-FORMAT`
+- [ ] `FREE-FORMAT-ENTRY`
+- [ ] `GRAPHIC`
+- [ ] `HW-ELEMENT-REF-CONDITIONAL`
+- [ ] `I-PDU-MAPPING`
+- [ ] `I-SIGNAL-I-PDU-REF-CONDITIONAL`
+- [ ] `I-SIGNAL-TRIGGERING-REF-CONDITIONAL`
+- [ ] `IMPLEMENTATION-DATA-TYPE-SUB-ELEMENT-REF`
+- [ ] `IMPLEMENTATION-ELEMENT-IN-PARAMETER-INSTANCE-REF`
+- [ ] `INCLUDED-DATA-TYPE-SET`
+- [ ] `INDENT-SAMPLE`
+- [ ] `INDEX-ENTRY`
+- [ ] `INDEXED-ARRAY-ELEMENT`
+- [ ] `INNER-PORT-GROUP-IN-COMPOSITION-INSTANCE-REF`
+- [ ] `INSTANTIATION-DATA-DEF-PROPS`
+- [ ] `INTEGER-VALUE-VARIATION-POINT`
+- [ ] `INTERNAL-CONSTRS`
+- [ ] `INVALIDATION-POLICY`
+- [ ] `ITEM`
+- [ ] `L-LONG-NAME`
+- [ ] `L-OVERVIEW-PARAGRAPH`
+- [ ] `L-PARAGRAPH`
+- [ ] `L-PLAIN-TEXT`
+- [ ] `L-VERBATIM`
+- [ ] `LABELED-ITEM`
+- [ ] `LABELED-LIST`
+- [ ] `LANGUAGE-SPECIFIC`
+- [ ] `LIMIT`
+- [ ] `LIN-CLUSTER-CONDITIONAL`
+- [ ] `LIN-CLUSTER-CONTENT`
+- [ ] `LIN-COMMUNICATION-CONTROLLER-CONTENT`
+- [ ] `LIN-CONFIGURABLE-FRAME`
+- [ ] `LIN-ERROR-RESPONSE`
+- [ ] `LIN-FRAME`
+- [ ] `LIN-MASTER-CONDITIONAL`
+- [ ] `LIN-MASTER-CONTENT`
+- [ ] `LIN-ORDERED-CONFIGURABLE-FRAME`
+- [ ] `LIN-SLAVE-CONDITIONAL`
+- [ ] `LIN-SLAVE-CONTENT`
+- [ ] `LIST`
+- [ ] `LOGIC-ADDRESS`
+- [ ] `MEMORY-SECTION`
+- [ ] `MEMORY-SECTION-LOCATION`
+- [ ] `MIXED-CONTENT-FOR-PLAIN-TEXT`
+- [ ] `ML-FORMULA`
+- [ ] `MODE-DECLARATION`
+- [ ] `MODE-DECLARATION-GROUP-PROTOTYPE-MAPPING`
+- [ ] `MODE-DECLARATION-GROUP-PROTOTYPE-REF-CONDITIONAL`
+- [ ] `MODE-IN-BSW-MODULE-DESCRIPTION-INSTANCE-REF`
+- [ ] `MODE-REQUEST-TYPE-MAP`
+- [ ] `MODE-SWITCH-RECEIVER-COM-SPEC`
+- [ ] `MODE-SWITCHED-ACK-REQUEST`
+- [ ] `MSR-QUERY-ARG`
+- [ ] `MSR-QUERY-PROPS`
+- [ ] `MSR-QUERY-RESULT-CHAPTER`
+- [ ] `MSR-QUERY-RESULT-TOPIC-1`
+- [ ] `MULTI-LANGUAGE-OVERVIEW-PARAGRAPH`
+- [ ] `MULTI-LANGUAGE-PARAGRAPH`
+- [ ] `MULTI-LANGUAGE-PLAIN-TEXT`
+- [ ] `MULTI-LANGUAGE-VERBATIM`
+- [ ] `MULTIDIMENSIONAL-TIME`
+- [ ] `MULTILANGUAGE-LONG-NAME`
+- [ ] `NM-CLUSTER-COUPLING`
+- [ ] `NOTE`
+- [ ] `NUMERICAL-VALUE-VARIATION-POINT`
+- [ ] `OPERATION-IN-ATOMIC-SWC-INSTANCE-REF`
+- [ ] `OPERATION-IN-SYSTEM-INSTANCE-REF`
+- [ ] `P-OPERATION-IN-ATOMIC-SWC-INSTANCE-REF`
+- [ ] `P-VARIABLE-IN-ATOMIC-SWC-INSTANCE-REF`
+- [ ] `PACKAGEABLE-ELEMENT`
+- [ ] `PARAMETER-IN-ATOMIC-SWC-TYPE-INSTANCE-REF`
+- [ ] `PDU-MAPPING-DEFAULT-VALUE`
+- [ ] `PDU-TO-FRAME-MAPPING`
+- [ ] `PDU-TRIGGERING-REF-CONDITIONAL`
+- [ ] `PER-INSTANCE-MEMORY`
+- [ ] `PHYS-CONSTRS`
+- [ ] `PORT-API-OPTION`
+- [ ] `PORT-DEFINED-ARGUMENT-VALUE`
+- [ ] `PORT-GROUP-IN-SYSTEM-INSTANCE-REF`
+- [ ] `PORT-IN-COMPOSITION-TYPE-INSTANCE-REF`
+- [ ] `PORT-INTERFACE-MAPPING`
+- [ ] `PORT-PROTOTYPE`
+- [ ] `PORT-PROTOTYPE-REF-CONDITIONAL`
+- [ ] `POSITIVE-INTEGER-VALUE-VARIATION-POINT`
+- [ ] `PRM-CHAR-ABS-TOL`
+- [ ] `PRM-CHAR-CONTENTS`
+- [ ] `PRM-CHAR-MIN-TYP-MAX`
+- [ ] `PRM-CHAR-NUMERICAL-CONTENTS`
+- [ ] `PRM-CHAR-NUMERICAL-VALUE`
+- [ ] `PRM-CHAR-TEXTUAL-CONTENTS`
+- [ ] `R-MODE-IN-ATOMIC-SWC-INSTANCE-REF`
+- [ ] `R-OPERATION-IN-ATOMIC-SWC-INSTANCE-REF`
+- [ ] `R-VARIABLE-IN-ATOMIC-SWC-INSTANCE-REF`
+- [ ] `RECEIVER-ANNOTATION`
+- [ ] `REFERENCE-BASE`
+- [ ] `RELATIVE-TOLERANCE`
+- [ ] `RESOURCE-CONSUMPTION`
+- [ ] `RUNNABLE-ENTITY-ARGUMENT`
+- [ ] `RX-IDENTIFIER-RANGE`
+- [ ] `SAVE-CONFIGURATION-ENTRY`
+- [ ] `SCALE-CONSTR`
+- [ ] `SCALE-CONSTRS`
+- [ ] `SD`
+- [ ] `SDG`
+- [ ] `SDG-CONTENTS`
+- [ ] `SECTION-NAME-PREFIX`
+- [ ] `SENDER-ANNOTATION`
+- [ ] `SERVER-CALL-POINT`
+- [ ] `SINGLE-LANGUAGE-LONG-NAME`
+- [ ] `SINGLE-LANGUAGE-UNIT-NAMES`
+- [ ] `SOCKET-CONNECTION`
+- [ ] `SOCKET-CONNECTION-IPDU-IDENTIFIER`
+- [ ] `STD`
+- [ ] `STRUCTURED-REQ`
+- [ ] `SUB-ELEMENT-MAPPING`
+- [ ] `SUB-ELEMENT-REF`
+- [ ] `SW-AXIS-GENERIC`
+- [ ] `SW-AXIS-GROUPED`
+- [ ] `SW-AXIS-INDIVIDUAL`
+- [ ] `SW-BIT-REPRESENTATION`
+- [ ] `SW-CALPRM-AXIS`
+- [ ] `SW-CALPRM-AXIS-SET`
+- [ ] `SW-CALPRM-REF-PROXY`
+- [ ] `SW-CALPRM-VALUE-AXIS-LABELS`
+- [ ] `SW-COMPONENT-DOCUMENTATION`
+- [ ] `SW-DATA-DEF-PROPS`
+- [ ] `SW-DATA-DEF-PROPS-CONDITIONAL`
+- [ ] `SW-DATA-DEF-PROPS-CONTENT`
+- [ ] `SW-DATA-DEPENDENCY`
+- [ ] `SW-DATA-DEPENDENCY-ARGS`
+- [ ] `SW-GENERIC-AXIS-PARAM`
+- [ ] `SW-GENERIC-AXIS-PARAM-TYPE`
+- [ ] `SW-POINTER-TARGET-PROPS`
+- [ ] `SW-RECORD-LAYOUT-GROUP`
+- [ ] `SW-RECORD-LAYOUT-GROUP-CONTENT`
+- [ ] `SW-RECORD-LAYOUT-V`
+- [ ] `SW-SERVICE-ARG`
+- [ ] `SW-TEXT-PROPS`
+- [ ] `SW-VALUES`
+- [ ] `SW-VARIABLE-IMPL`
+- [ ] `SW-VARIABLE-REF-PROXY`
+- [ ] `SWC-BSW-RUNNABLE-MAPPING`
+- [ ] `SYN-ARGUMENT`
+- [ ] `SYNCHRONOUS-SERVER-CALL-POINT`
+- [ ] `TARGET-I-PDU-REF`
+- [ ] `TEXT-TABLE-MAPPING`
+- [ ] `TEXT-TABLE-VALUE-PAIR`
+- [ ] `TIME-RANGE-TYPE`
+- [ ] `TIME-RANGE-TYPE-TOLERANCE`
+- [ ] `TIMING-DESCRIPTION`
+- [ ] `TRACE-REFERRABLE`
+- [ ] `TRACEABLE-TEXT`
+- [ ] `TRANSMISSION-MODE-CONDITION`
+- [ ] `TRANSMISSION-MODE-DECLARATION`
+- [ ] `TRANSMISSION-MODE-TIMING`
+- [ ] `TRIGGER-IN-ATOMIC-SWC-INSTANCE-REF`
+- [ ] `TRIGGER-REF-CONDITIONAL`
+- [ ] `TT`
+- [ ] `TTCAN-CLUSTER-CONDITIONAL`
+- [ ] `TTCAN-CLUSTER-CONTENT`
+- [ ] `TTCAN-COMMUNICATION-CONTROLLER-CONDITIONAL`
+- [ ] `TTCAN-COMMUNICATION-CONTROLLER-CONTENT`
+- [ ] `UNASSIGN-FRAME-ID`
+- [ ] `UNLIMITED-INTEGER-VALUE-VARIATION-POINT`
+- [ ] `URL`
+- [ ] `VALUE-GROUP`
+- [ ] `VALUE-LIST`
+- [ ] `VARIABLE-DATA-PROTOTYPE-IN-SYSTEM-INSTANCE-REF`
+- [ ] `VARIABLE-IN-ATOMIC-SWC-INSTANCE-REF`
+- [ ] `VARIABLE-IN-ATOMIC-SWC-TYPE-INSTANCE-REF`
+- [ ] `WAIT-POINT`
+- [ ] `XDOC`
+- [ ] `XFILE`
+- [ ] `XREF`
+- [ ] `XREF-TARGET`
+
+## Verification
+
+```bash
+python scripts/analyze_base_arxml_writer_r4x.py --against origin/main
+# expected: 0 selected methods still in ARXMLWriter;
+#           __init__ plus the four reviewed exceptions in the base but not selected by ref
+python scripts/generate_version_writer_overrides.py --check
+pytest tests/test_armodel/writer/test_base_arxml_writer_r4x.py -q
+```

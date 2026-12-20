@@ -833,10 +833,12 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import (
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import (
     CanNmCluster,
     CanNmClusterCoupling,
+    CanNmEcu,
     CanNmNode,
     CanNmRangeConfig,
     FlexrayNmCluster,
     FlexrayNmClusterCoupling,
+    FlexrayNmEcu,
     FlexrayNmNode,
     J1939NmCluster,
     J1939NmNode,
@@ -847,6 +849,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import 
     NmNode,
     UdpNmCluster,
     UdpNmClusterCoupling,
+    UdpNmEcu,
     UdpNmNode,
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.PncMapping import PncMapping
@@ -12607,3 +12610,24 @@ class BaseARXMLWriterR4x(ARXMLWriter):
             refs_element = ET.SubElement(child_element, "REPLICA-PDUS-REFS")
             for replica_ref in replica_refs:
                 self.setChildElementOptionalRefType(refs_element, "REPLICA-PDUS-REF", replica_ref)
+
+    def writeCanNmEcu(self, element: ET.Element, ecu: CanNmEcu):
+        if ecu is not None:
+            child_element = ET.SubElement(element, "CAN-NM-ECU")
+            self.writeARObject(child_element, ecu)
+
+    def writeFlexrayNmEcu(self, element: ET.Element, ecu: FlexrayNmEcu):
+        if ecu is not None:
+            child_element = ET.SubElement(element, "FLEXRAY-NM-ECU")
+            self.setChildElementOptionalBooleanValue(child_element, "NM-HW-VOTE-ENABLED", ecu.getNmHwVoteEnabled())
+            self.setChildElementOptionalBooleanValue(child_element, "NM-MAIN-FUNCTION-ACROSS-FR-CYCLE", ecu.getNmMainFunctionAcrossFrCycle())
+
+    def writeUdpNmEcu(self, element: ET.Element, ecu: UdpNmEcu):
+        if ecu is not None:
+            child_element = ET.SubElement(element, "UDP-NM-ECU")
+            self.setChildElementOptionalBooleanValue(child_element, "NM-SYNCHRONIZATION-POINT-ENABLED", ecu.getNmSynchronizationPointEnabled())
+
+    def setCanControllerConfiguration(self, element: ET.Element, key: str, configuration: Optional[CanControllerConfiguration]):
+        if configuration is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeCanControllerConfiguration(child_element, configuration)

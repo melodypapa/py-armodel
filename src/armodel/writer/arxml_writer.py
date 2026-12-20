@@ -765,7 +765,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SecureCommunication impor
     TlsCryptoServiceMapping,
     TlsPskIdentity,
 )
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopology import CanControllerConfiguration, CanXlProps
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopology import CanXlProps
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import (
     ApplicationEndpoint,
     DoIpEntity,
@@ -3621,22 +3621,6 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalBooleanValue(child_element, "ADDRESS-CLAIM-ENABLED", cluster.getAddressClaimEnabled())
         self.setChildElementOptionalBooleanValue(child_element, "USES-DYNAMIC-ADDRESSING", cluster.getUsesDynamicAddressing())
         self.writeVariationPointCapable(child_element, cluster)
-
-    def writeUdpNmEcu(self, element: ET.Element, ecu: UdpNmEcu):
-        if ecu is not None:
-            child_element = ET.SubElement(element, "UDP-NM-ECU")
-            self.setChildElementOptionalBooleanValue(child_element, "NM-SYNCHRONIZATION-POINT-ENABLED", ecu.getNmSynchronizationPointEnabled())
-
-    def writeFlexrayNmEcu(self, element: ET.Element, ecu: FlexrayNmEcu):
-        if ecu is not None:
-            child_element = ET.SubElement(element, "FLEXRAY-NM-ECU")
-            self.setChildElementOptionalBooleanValue(child_element, "NM-HW-VOTE-ENABLED", ecu.getNmHwVoteEnabled())
-            self.setChildElementOptionalBooleanValue(child_element, "NM-MAIN-FUNCTION-ACROSS-FR-CYCLE", ecu.getNmMainFunctionAcrossFrCycle())
-
-    def writeCanNmEcu(self, element: ET.Element, ecu: CanNmEcu):
-        if ecu is not None:
-            child_element = ET.SubElement(element, "CAN-NM-ECU")
-            self.writeARObject(child_element, ecu)
 
     def writeJ1939NmEcu(self, element: ET.Element, ecu: J1939NmEcu):
         if ecu is not None:
@@ -10462,11 +10446,6 @@ class ARXMLWriter(AbstractARXMLWriter):
                 refs_element = ET.SubElement(conditional_element, "MC-DATA-INSTANCE-REFS")
                 for ref in mc_data_instance_refs:
                     self.setChildElementOptionalRefType(refs_element, "MC-DATA-INSTANCE-REF", ref)
-
-    def setCanControllerConfiguration(self, element: ET.Element, key: str, configuration: Optional[CanControllerConfiguration]):
-        if configuration is not None:
-            child_element = ET.SubElement(element, key)
-            self.writeCanControllerConfiguration(child_element, configuration)
 
     def writeCanXlProps(self, parent: ET.Element, can_xl_props: CanXlProps):
         self.logger.debug("Write CanXlProps %s" % can_xl_props.getShortName())
