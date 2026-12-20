@@ -51,6 +51,13 @@ def test_minimum_xsd_release_is_independent_of_model_version():
     assert xcp[4] == "4.0.3"
 
 
+def test_model_class_uses_annotation_and_preserves_reference_types():
+    rows = generator.build_rows()
+    xcp = next(row for row in rows if row[1] == "`writeSystemSwClusterRefs()`")
+    assert xcp[2] == "`System`"
+    assert any(row[2] == "`RefType`" for row in rows)
+
+
 def test_validate_detects_a_stale_status(tmp_path):
     path = tmp_path / "checklist.md"
     path.write_text(generator.render_document(), encoding="utf-8")

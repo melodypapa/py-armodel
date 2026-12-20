@@ -24,6 +24,8 @@ SCHEMAS_ROOT = REPO_ROOT / "src/armodel/validation/schemas"
 MODELS_ROOT = REPO_ROOT / "src/armodel/models"
 XSD_NS = "{http://www.w3.org/2001/XMLSchema}"
 REVIEWED = {"writeCanNmEcu", "writeFlexrayNmEcu", "writeUdpNmEcu", "setCanControllerConfiguration"}
+NON_MODEL_TYPES = {"ET", "Element", "Optional", "List", "Dict", "Set", "Tuple", "Type", "Union", "Any", "Callable"}
+REFERENCE_TYPES = {"Ref", "RefType", "TRefType"}
 SPEC_VERIFIED = re.compile(r"#\s*Spec verified:\s*([A-Za-z0-9.\-]+)")
 CHECKLIST_RELEASE = re.compile(r"\[[x —-]\]\s+writer\s+([A-Za-z0-9.\-]+)\s*$")
 
@@ -99,6 +101,21 @@ def _model_versions() -> Dict[str, Set[str]]:
     return result
 
 
+def _model_class(node: ast.FunctionDef) -> str:
+    """Prefer the instance parameter's annotation; keep Ref/RefType as reference types."""
+    fallback = analyzer._class_of(node.name) or "—"
+    for arg in reversed(node.args.args):
+        if arg.annotation is None:
+            continue
+        names = [child.id for child in ast.walk(arg.annotation) if isinstance(child, ast.Name) and child.id[:1].isupper()]
+        candidates = [name for name in names if name not in NON_MODEL_TYPES]
+        if not candidates:
+            continue
+        references = [name for name in candidates if name in REFERENCE_TYPES]
+        return (references or candidates)[0]
+    return fallback
+
+
 def _writer_methods(path: Path, class_name: str) -> Dict[str, ast.FunctionDef]:
     tree = ast.parse(path.read_text(encoding="utf-8"))
     cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == class_name)
@@ -149,7 +166,7 @@ def build_rows() -> List[Tuple[str, str, str, str, str, str]]:
             (
                 xsd_element,
                 "`%s()`" % name,
-                "`%s`" % (candidate or "—"),
+                "`%s`" % _model_class(node),
                 ", ".join(sorted(versions, key=_release_sort_key)) if versions else "—",
                 min_xsd,
                 status,
@@ -180,6 +197,10 @@ def render_document() -> str:
         "Versions come from the model class parity checklists: the `# Spec verified:` stamp and",
         "the trailing release token on each method line. All releases found for a class are",
         "listed (for example `R4.3.1, R23-11`). A class with no checklist version shows `—`.",
+        "",
+        "Model class comes from the instance parameter's type annotation, falling back to the",
+        "method-name suffix when no annotation names a class. `Ref` and `RefType` are kept as",
+        "special reference types rather than being replaced by a guessed model class.",
         "",
         "`Minimum XSD release` is the earliest bundled XSD that declares the emitted element or",
         "the class group. It is independent of the model checklist version: `XcpPdu` is stamped",
