@@ -7,10 +7,10 @@ import pytest
 
 from armodel.writer.abstract_arxml_writer import AbstractARXMLWriter
 from armodel.writer.arxml_writer import ARXMLWriter
-from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 from armodel.writer.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
 from armodel.writer.arxml_writer_r23_11 import ARXMLWriterR23_11
-from armodel.writer.base_arxml_writer_r4x import BaseARXMLWriterR4x
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 
 def test_mro_order():
@@ -67,5 +67,5 @@ def test_no_method_is_defined_in_both_writer_classes():
         return {n.name for n in cls.body if isinstance(n, ast.FunctionDef)} - {"__init__"}
 
     writer = Path(__file__).resolve().parents[3] / "src/armodel/writer/arxml_writer.py"
-    base = writer.with_name("base_arxml_writer_r4x.py")
+    base = writer.parent / "r4x" / "base_arxml_writer_r4x.py"
     assert not (method_names(writer) & method_names(base))

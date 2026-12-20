@@ -3,7 +3,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import NameTokens, ViewTokens
 from armodel.models.M2.MSR.Documentation.BlockElements.PaginationAndView import DocumentViewSelectable
-from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class ConcreteSelectable(DocumentViewSelectable):

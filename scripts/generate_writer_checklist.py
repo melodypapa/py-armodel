@@ -18,7 +18,7 @@ from generate_version_writer_overrides import _subelement_target  # noqa: E402
 from armodel.release import RELEASE_XSD_MAPPINGS, RELEASES  # noqa: E402
 
 DOC_PATH = REPO_ROOT / "docs/plan/writer/base-arxml-writer-r4x-model-checklist.md"
-BASE_PATH = REPO_ROOT / "src/armodel/writer/base_arxml_writer_r4x.py"
+BASE_PATH = REPO_ROOT / "src/armodel/writer/r4x/base_arxml_writer_r4x.py"
 OLD_PATH = REPO_ROOT / "src/armodel/writer/arxml_writer.py"
 SCHEMAS_ROOT = REPO_ROOT / "src/armodel/validation/schemas"
 MODELS_ROOT = REPO_ROOT / "src/armodel/models"

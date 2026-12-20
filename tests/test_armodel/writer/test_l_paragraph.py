@@ -7,7 +7,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Tt
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
-from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture

@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.MSR.AsamHdo.BaseTypes import BaseTypeDirectDefinition, SwBaseType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_sw_base_type(short_name: str = "uint8") -> SwBaseType:

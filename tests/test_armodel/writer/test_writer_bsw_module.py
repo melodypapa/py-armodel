@@ -57,7 +57,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.
 )
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwImplPolicyEnum
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 @pytest.fixture(autouse=True)
@@ -3610,7 +3610,7 @@ class TestSwServiceArgRoundTrip:
 
         from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR as _AUTOSAR
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         _AUTOSAR.getInstance().setARRelease("R23-11")
         document = _AUTOSAR.getInstance()

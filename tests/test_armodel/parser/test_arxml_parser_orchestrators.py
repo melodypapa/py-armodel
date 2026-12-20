@@ -1205,7 +1205,7 @@ class TestRunnableEntityOrchestrator:
         from armodel.models import ApplicationSwComponentType
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import ModeAccessPointIdent
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.ModeDeclarationGroup import ModeAccessPoint
-        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         swc = ApplicationSwComponentType(parent=_autosar_root(), short_name="swc")
         behavior = swc.createSwcInternalBehavior("bh")
@@ -1279,7 +1279,7 @@ class TestRunnableEntityOrchestrator:
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components.InstanceRefs import RModeGroupInAtomicSWCInstanceRef
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.ModeDeclarationGroup import ModeAccessPoint
-        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         swc = ApplicationSwComponentType(parent=_autosar_root(), short_name="swc")
         behavior = swc.createSwcInternalBehavior("bh")
@@ -1367,7 +1367,7 @@ class TestRunnableEntityOrchestrator:
         from armodel.models import ApplicationSwComponentType
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType, String
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components.InstanceRefs import PModeGroupInAtomicSwcInstanceRef
-        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         swc = ApplicationSwComponentType(parent=_autosar_root(), short_name="swc")
         behavior = swc.createSwcInternalBehavior("bh")

@@ -69,7 +69,7 @@ class TestUserDefinedPduParser:
         assert pdu.getLength().getValue() == 8
 
     def test_parse_write_reparse_round_trip(self):
-        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         pkg = ARPackage(parent=AUTOSAR.getInstance(), short_name="Pdus")
         ARXMLParser().readARPackageElements(ET.fromstring(_fragment()), pkg)

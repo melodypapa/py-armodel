@@ -12,7 +12,7 @@ from typing import Dict, List, Optional, Set, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 WRITER_PATH = REPO_ROOT / "src/armodel/writer/arxml_writer.py"
-BASE_PATH = REPO_ROOT / "src/armodel/writer/base_arxml_writer_r4x.py"
+BASE_PATH = REPO_ROOT / "src/armodel/writer/r4x/base_arxml_writer_r4x.py"
 XSD_PATH = REPO_ROOT / "src/armodel/validation/schemas/R4.0.3/AUTOSAR_4-0-3.xsd"
 GENERATOR_PATH = REPO_ROOT / "scripts/generate_version_writer_overrides.py"
 XSD_NS = "{http://www.w3.org/2001/XMLSchema}"

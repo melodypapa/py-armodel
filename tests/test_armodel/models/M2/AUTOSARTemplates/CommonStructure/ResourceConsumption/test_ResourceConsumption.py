@@ -34,7 +34,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.AccessCount import AccessCount, AccessCountSet
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 HW_CLASS_NOTE = "Describes in which mode the hardware is operating while needing this resource consumption."
 HW_ADDITIONAL_INFORMATION_NOTE = "Specifies additional information on the HardwareConfiguration."

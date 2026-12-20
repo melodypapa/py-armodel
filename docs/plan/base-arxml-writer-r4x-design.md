@@ -40,9 +40,9 @@ Measured on `main` at `b7cc77687`.
 AbstractARXMLWriter(ABC)
 └─ ARXMLWriter                  abstract
 │  │  keeps the 941 methods R4.0.3 does not use, plus __init__, save and _validateDocument
-│  └─ BaseARXMLWriterR4x        abstract   (src/armodel/writer/base_arxml_writer_r4x.py)
+│  └─ BaseARXMLWriterR4x        abstract   (src/armodel/writer/r4x/base_arxml_writer_r4x.py)
 │     │  the 1,021 methods R4.0.3 uses, moved verbatim
-│     ├─ ARXMLWriterR4_0_3      concrete, empty   (src/armodel/writer/arxml_writer_r4_0_3.py)
+│     ├─ ARXMLWriterR4_0_3      concrete, empty   (src/armodel/writer/r4x/arxml_writer_r4_0_3.py)
 │     ├─ ARXMLWriterR4_3_1      re-parented
 │     └─ ARXMLWriterR23_11      re-parented
 ```
@@ -155,7 +155,7 @@ Because staying methods now call methods defined in a subclass, `ty` reports `un
 
 ## ARXMLWriterR4_0_3
 
-An empty concrete class in `src/armodel/writer/arxml_writer_r4_0_3.py`:
+An empty concrete class in `src/armodel/writer/r4x/arxml_writer_r4_0_3.py`:
 
 ```python
 class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
@@ -189,7 +189,7 @@ _WRITERS: Dict[str, Type[ARXMLWriter]] = {
 Rewrite, mechanical, in step 1:
 
 1. Every reference to `ARXMLWriter` in `tests/` that builds or inspects a writer becomes `ARXMLWriterR4_0_3`: the 3,012 constructions, the 33 `__new__` sites, the 8 `hasattr(ARXMLWriter, ...)` checks, and the `monkeypatch` and `inspect.getsource` sites. For a `hasattr` check this is also the stronger statement, because it covers the whole hierarchy.
-2. `from armodel.writer.arxml_writer import ARXMLWriter` becomes `from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3` (1,047 lines, and the one test that imports the name from `armodel`).
+2. `from armodel.writer.arxml_writer import ARXMLWriter` becomes `from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3` (1,047 lines, and the one test that imports the name from `armodel`).
 3. A reference used as a type stays `ARXMLWriter`: the 32 `-> ARXMLWriter` return annotations and the one `Type[ARXMLWriter]`. Those files keep the old import next to the new one.
 4. `test_arxml_io.py`: the fallback assertion at line 60 expects `ARXMLWriterR4_0_3`; a new assertion checks `create("4.0.3")` returns `ARXMLWriterR4_0_3` without a warning. The existing warning test keeps its count.
 

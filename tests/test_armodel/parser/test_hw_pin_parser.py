@@ -3,7 +3,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwPin
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestHwPinParserWriter:

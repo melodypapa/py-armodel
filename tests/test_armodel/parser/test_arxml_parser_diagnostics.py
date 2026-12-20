@@ -18,7 +18,7 @@ import logging
 from unittest.mock import MagicMock
 
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticAudienceEnum
-from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 from tests.test_armodel.parser._helpers import _autosar_root, _snip
 
 
@@ -311,7 +311,7 @@ class TestDiagnosticCapabilityElementHandlers:
             PositiveInteger,
         )
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         needs = DiagnosticCommunicationManagerNeeds(parent=_autosar_root(), short_name="cmn")
         needs.addAudience(DiagnosticAudienceEnum().setValue(DiagnosticAudienceEnum.DEVELOPMENT))
@@ -368,7 +368,7 @@ class TestDtcStatusChangeNotificationNeedsHandlers:
             DtcStatusChangeNotificationNeeds,
         )
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         needs = DtcStatusChangeNotificationNeeds(parent=_autosar_root(), short_name="dtcNeeds")
         needs.setNotificationTime(DiagnosticClearDtcNotificationEnum().setValue(DiagnosticClearDtcNotificationEnum.FINISH))
@@ -388,7 +388,7 @@ class TestDtcStatusChangeNotificationNeedsHandlers:
 
         from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DtcStatusChangeNotificationNeeds
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         needs = DtcStatusChangeNotificationNeeds(parent=_autosar_root(), short_name="dtcNeeds")
         parent = ET.Element("ROOT")
@@ -413,7 +413,7 @@ class TestDiagnosticValueNeedsHandlers:
             DiagnosticValueNeeds,
         )
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         needs = DiagnosticValueNeeds(parent=_autosar_root(), short_name="valueNeeds")
         needs.setProcessingStyle(DiagnosticProcessingStyleEnum().setValue(DiagnosticProcessingStyleEnum.PROCESSING_STYLE_ASYNCHRONOUS_WITH_ERROR))
@@ -433,7 +433,7 @@ class TestDiagnosticValueNeedsHandlers:
 
         from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticValueNeeds
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         needs = DiagnosticValueNeeds(parent=_autosar_root(), short_name="valueNeeds")
         parent = ET.Element("ROOT")

@@ -33,7 +33,7 @@ except ImportError:  # Python 3.8
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BASE_WRITER = REPO_ROOT / "src/armodel/writer/arxml_writer.py"
-BASE_WRITER_R4X = REPO_ROOT / "src/armodel/writer/base_arxml_writer_r4x.py"
+BASE_WRITER_R4X = REPO_ROOT / "src/armodel/writer/r4x/base_arxml_writer_r4x.py"
 VERSION_WRITERS: Dict[str, Path] = {
     "R4.3.1": REPO_ROOT / "src/armodel/writer/arxml_writer_r4_3_1.py",
     "R23-11": REPO_ROOT / "src/armodel/writer/arxml_writer_r23_11.py",

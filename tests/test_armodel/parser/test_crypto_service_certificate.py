@@ -89,7 +89,7 @@ class TestCryptoServiceCertificateParser:
         assert certificate.getServerNameIdentification() is None
 
     def test_parse_write_reparse_round_trip(self):
-        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         pkg = ARPackage(parent=AUTOSAR.getInstance(), short_name="CryptoServiceCertificate")
         pkg_element = ET.fromstring(_fragment())

@@ -698,7 +698,7 @@ class Test_M2_AUTOSARTemplates_SWComponentTemplate_Components:
         import tempfile
 
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         AUTOSAR.getInstance().setARRelease("R23-11")
         document = AUTOSAR.getInstance()

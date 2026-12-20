@@ -53,7 +53,7 @@ class TestFMAttributeValueSTAttributes:
         element.attrib["S"] = "CHECKSUM-1"
         element.attrib["T"] = "2026-10-09T12:00:00+01:00"
 
-        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         parsed = ARXMLParser().readFMAttributeValue(_round_trip(element), FMAttributeValue())
         assert parsed.getChecksum() is not None

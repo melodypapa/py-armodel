@@ -18,7 +18,7 @@ from armodel.models.M2.MSR.DataDictionary.CalibrationParameter import CalprmAxis
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwCalibrationAccessEnum, SwDataDefProps
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import AxisIndexType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_shared_axis_type_ref() -> RefType:

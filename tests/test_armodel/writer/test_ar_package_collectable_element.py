@@ -36,7 +36,7 @@ def reset_autosar():
 
 
 def _make_writer():
-    from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+    from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
     writer = ARXMLWriterR4_0_3.__new__(ARXMLWriterR4_0_3)
     writer.logger = logging.getLogger("test.writer")
@@ -86,7 +86,7 @@ class TestWriteCollectableElementPath:
         element registry survive the round trip.
         """
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         _build_document()
 

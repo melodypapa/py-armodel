@@ -67,7 +67,7 @@ def test_parse_tlv_data_id_definition_empty_element():
 
 
 def test_parse_tlv_data_id_definition_round_trip():
-    from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+    from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
     tlv = TlvDataIdDefinition()
     root = ET.fromstring(_definition_fragment())

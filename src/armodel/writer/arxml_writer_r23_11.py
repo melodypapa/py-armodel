@@ -24,7 +24,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommu
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import NmCluster, UdpNmEcu
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import CanTpChannel
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import SwRecordLayoutV
-from armodel.writer.base_arxml_writer_r4x import BaseARXMLWriterR4x
+from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 
 class ARXMLWriterR23_11(BaseARXMLWriterR4x):

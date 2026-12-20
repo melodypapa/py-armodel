@@ -192,7 +192,7 @@ MODELS_DIR = Path("src/armodel/models")
 PARSER = Path("src/armodel/parser/arxml_parser.py")
 ABSTRACT_PARSER = Path("src/armodel/parser/abstract_arxml_parser.py")
 WRITER = Path("src/armodel/writer/arxml_writer.py")
-BASE_WRITER_R4X = Path("src/armodel/writer/base_arxml_writer_r4x.py")
+BASE_WRITER_R4X = Path("src/armodel/writer/r4x/base_arxml_writer_r4x.py")
 WRITER_FILES = (WRITER, BASE_WRITER_R4X)
 # The shared base helpers (`readARObject` / `writeARObject` and friends) live on
 # the abstract classes, so helper *existence* has to consider both modules —

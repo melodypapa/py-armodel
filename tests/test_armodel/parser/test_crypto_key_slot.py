@@ -83,7 +83,7 @@ def test_parse_crypto_key_slot():
 
 
 def test_parse_crypto_key_slot_round_trip():
-    from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+    from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
     slot = CryptoKeySlot(_MockParent(), "KeySlot1")
     root = ET.fromstring(_key_slot_fragment())

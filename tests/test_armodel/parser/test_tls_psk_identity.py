@@ -57,7 +57,7 @@ def test_parse_tls_psk_identity_empty_element():
 
 
 def test_parse_tls_psk_identity_round_trip():
-    from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+    from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
     psk = TlsPskIdentity()
     root = ET.fromstring(_psk_fragment())

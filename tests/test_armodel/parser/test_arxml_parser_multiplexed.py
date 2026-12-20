@@ -658,7 +658,7 @@ class TestSecuredIPduNewFields:
         from armodel.models import SecuredIPdu
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean
         from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import SecuredPduHeaderEnum
-        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         ipdu = SecuredIPdu(MagicMock(), "Sipdu")
         dynamic_length = Boolean()

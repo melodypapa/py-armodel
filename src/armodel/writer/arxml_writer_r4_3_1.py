@@ -149,7 +149,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import DoIpLogicAddress, LinTpNode, SomeipTpConfig, SomeipTpConnection
 from armodel.models.M2.MSR.AsamHdo.ComputationMethod import CompuScale
 from armodel.models.M2.MSR.Documentation.Chapters import TopicContent
-from armodel.writer.base_arxml_writer_r4x import BaseARXMLWriterR4x
+from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 
 class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):

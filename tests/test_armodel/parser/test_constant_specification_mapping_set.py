@@ -106,7 +106,7 @@ class TestReadConstantSpecificationMappingSet:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+            from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
             ARXMLWriterR4_0_3().save(file_path, document)
 

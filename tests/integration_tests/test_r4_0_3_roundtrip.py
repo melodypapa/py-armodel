@@ -6,7 +6,7 @@ import pytest
 
 from armodel.models import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = (

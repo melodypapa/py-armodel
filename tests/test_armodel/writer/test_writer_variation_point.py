@@ -37,7 +37,7 @@ from armodel.models.M2.MSR.Documentation.Annotation import Annotation
 from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LLongName, LOverviewParagraph, LParagraph
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName, MultiLanguageOverviewParagraph, MultiLanguageParagraph
-from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -664,7 +664,7 @@ class TestVariationPointProxyRoundTrip:
 
         from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR as _AUTOSAR
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         _AUTOSAR.getInstance().setARRelease("R23-11")
         document = _AUTOSAR.getInstance()
@@ -704,7 +704,7 @@ class TestVariationPointProxyRoundTrip:
 
         from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR as _AUTOSAR
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         _AUTOSAR.getInstance().setARRelease("R23-11")
         document = _AUTOSAR.getInstance()
@@ -733,7 +733,7 @@ class TestVariationPointProxyRoundTrip:
 
         from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR as _AUTOSAR
         from armodel.parser.arxml_parser import ARXMLParser
-        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         _AUTOSAR.getInstance().setARRelease("R23-11")
         document = _AUTOSAR.getInstance()

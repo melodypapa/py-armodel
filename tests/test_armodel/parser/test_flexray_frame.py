@@ -25,7 +25,7 @@ def test_parse_flexray_frame_dispatch(tmp_path):
     pkg = document.createARPackage("Frames")
     pkg.createFlexrayFrame("FrFrame")
 
-    from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+    from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
     path = tmp_path / "flexray_frame.arxml"
     ARXMLWriterR4_0_3().save(str(path), document)

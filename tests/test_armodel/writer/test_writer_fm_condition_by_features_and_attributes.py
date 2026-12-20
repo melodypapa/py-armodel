@@ -17,7 +17,7 @@ via the key parameter.
 import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.FeatureModelTemplate import FMConditionByFeaturesAndAttributes
-from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class TestWriteFMConditionByFeaturesAndAttributes:

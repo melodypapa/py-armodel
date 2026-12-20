@@ -64,7 +64,7 @@ class TestApplicationDeferredDataTypeParser:
 
     def test_round_trip_application_deferred_data_type(self):
         from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-        from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
         AUTOSAR.getInstance().setARRelease("R23-11")
         document = AUTOSAR.getInstance()

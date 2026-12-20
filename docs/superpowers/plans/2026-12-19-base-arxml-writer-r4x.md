@@ -18,8 +18,8 @@ Source of truth: `docs/plan/base-arxml-writer-r4x-design.md` (approved 2026-12-1
 ## File Structure
 
 New files:
-- `src/armodel/writer/base_arxml_writer_r4x.py` — abstract 4.x base; initially an `__init__` guard only, then the 1,021 moved methods.
-- `src/armodel/writer/arxml_writer_r4_0_3.py` — empty concrete R4.0.3 leaf.
+- `src/armodel/writer/r4x/base_arxml_writer_r4x.py` — abstract 4.x base; initially an `__init__` guard only, then the 1,021 moved methods.
+- `src/armodel/writer/r4x/arxml_writer_r4_0_3.py` — empty concrete R4.0.3 leaf.
 - `scripts/analyze_base_arxml_writer_r4x.py` — read-only selector/report; no write mode.
 - `tests/test_scripts/test_analyze_base_arxml_writer_r4x.py` — rule tests on synthetic and real sources.
 - `tests/test_armodel/writer/test_base_arxml_writer_r4x.py` — hierarchy, guards, save smoke test, no-overlap guard, rewrite guard.
@@ -184,7 +184,7 @@ from typing import Dict, List, Optional, Set, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 WRITER_PATH = REPO_ROOT / "src/armodel/writer/arxml_writer.py"
-BASE_PATH = REPO_ROOT / "src/armodel/writer/base_arxml_writer_r4x.py"
+BASE_PATH = REPO_ROOT / "src/armodel/writer/r4x/base_arxml_writer_r4x.py"
 XSD_PATH = REPO_ROOT / "src/armodel/validation/schemas/R4.0.3/AUTOSAR_4-0-3.xsd"
 GENERATOR_PATH = REPO_ROOT / "scripts/generate_version_writer_overrides.py"
 XSD_NS = "{http://www.w3.org/2001/XMLSchema}"
@@ -411,7 +411,7 @@ git commit -m "test: add read-only R4.0.3 writer-base selection analysis"
 ## Task 2: Empty new classes, re-parented release writers, factory, and unit tests
 
 **Files:**
-- Create: `src/armodel/writer/base_arxml_writer_r4x.py`, `src/armodel/writer/arxml_writer_r4_0_3.py`
+- Create: `src/armodel/writer/r4x/base_arxml_writer_r4x.py`, `src/armodel/writer/r4x/arxml_writer_r4_0_3.py`
 - Modify: `src/armodel/writer/arxml_writer_r4_3_1.py`, `src/armodel/writer/arxml_writer_r23_11.py`, `src/armodel/arxml_io.py`, `src/armodel/release.py`, `tests/test_armodel/test_arxml_io.py`
 - Test: `tests/test_armodel/writer/test_base_arxml_writer_r4x.py`
 
@@ -423,10 +423,10 @@ git commit -m "test: add read-only R4.0.3 writer-base selection analysis"
 import pytest
 
 from armodel.writer.arxml_writer import ARXMLWriter
-from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 from armodel.writer.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
 from armodel.writer.arxml_writer_r23_11 import ARXMLWriterR23_11
-from armodel.writer.base_arxml_writer_r4x import BaseARXMLWriterR4x
+from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 
 def test_mro_order():
@@ -458,7 +458,7 @@ Expected: `FAILED` with `ModuleNotFoundError` for `arxml_writer_r4_0_3` / `base_
 
 - [ ] **Step 3: Create the two classes**
 
-`src/armodel/writer/base_arxml_writer_r4x.py`:
+`src/armodel/writer/r4x/base_arxml_writer_r4x.py`:
 
 ```python
 """Abstract base for the AUTOSAR 4.x ARXML writers."""
@@ -475,12 +475,12 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         super().__init__(options)
 ```
 
-`src/armodel/writer/arxml_writer_r4_0_3.py`:
+`src/armodel/writer/r4x/arxml_writer_r4_0_3.py`:
 
 ```python
 """AUTOSAR R4.0.3 writer."""
 
-from armodel.writer.base_arxml_writer_r4x import BaseARXMLWriterR4x
+from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 
 class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
@@ -493,18 +493,18 @@ Do not export either class from `src/armodel/writer/__init__.py` or `src/armodel
 
 In `src/armodel/writer/arxml_writer_r4_3_1.py`:
 - Replace line 175 `class ARXMLWriterR4_3_1(ARXMLWriter):` with `class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):`.
-- Replace the bare `    ARXMLWriter,` entry at line 19 inside `from armodel.writer.arxml_writer import (` with `    BaseARXMLWriterR4x,` and move that name out: delete the line from the block and add `from armodel.writer.base_arxml_writer_r4x import BaseARXMLWriterR4x` immediately after the closing `)` at line 172. `ARXMLWriter` is used nowhere else in this file.
+- Replace the bare `    ARXMLWriter,` entry at line 19 inside `from armodel.writer.arxml_writer import (` with `    BaseARXMLWriterR4x,` and move that name out: delete the line from the block and add `from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x` immediately after the closing `)` at line 172. `ARXMLWriter` is used nowhere else in this file.
 
 In `src/armodel/writer/arxml_writer_r23_11.py`:
 - Replace line 34 `class ARXMLWriterR23_11(ARXMLWriter):` with `class ARXMLWriterR23_11(BaseARXMLWriterR4x):`.
-- Replace `    ARXMLWriter,` at line 7 in the import block with nothing and add `from armodel.writer.base_arxml_writer_r4x import BaseARXMLWriterR4x` after the closing `)` at line 31.
+- Replace `    ARXMLWriter,` at line 7 in the import block with nothing and add `from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x` after the closing `)` at line 31.
 
 Leave every override, model-name import and generated block byte-identical.
 
 - [ ] **Step 5: Update the factory and its two stale comments**
 
 In `src/armodel/arxml_io.py`:
-- Add after line 12: `from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3`.
+- Add after line 12: `from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3`.
 - Change `_WRITERS` at lines 25–28 to:
 
 ```python
@@ -540,7 +540,7 @@ In `src/armodel/release.py` lines 8–9, reword to:
 - [ ] **Step 6: Update `test_arxml_io.py`**
 
 Apply these exact edits to `tests/test_armodel/test_arxml_io.py`:
-- Add `from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3` after line 13.
+- Add `from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3` after line 13.
 - Line 60: `assert type(ARXMLWriterFactory.create("4.2.2")) is ARXMLWriterR4_0_3`.
 - Add a new test after `test_factory_is_silent_for_mapped_and_undeclared_releases`:
 
@@ -561,7 +561,7 @@ Expected: all pass. `ARXMLWriter()` still succeeds at this point — that change
 - [ ] **Step 8: Commit**
 
 ```bash
-git add src/armodel/writer/base_arxml_writer_r4x.py src/armodel/writer/arxml_writer_r4_0_3.py src/armodel/writer/arxml_writer_r4_3_1.py src/armodel/writer/arxml_writer_r23_11.py src/armodel/arxml_io.py src/armodel/release.py tests/test_armodel/writer/test_base_arxml_writer_r4x.py tests/test_armodel/test_arxml_io.py
+git add src/armodel/writer/r4x/base_arxml_writer_r4x.py src/armodel/writer/r4x/arxml_writer_r4_0_3.py src/armodel/writer/arxml_writer_r4_3_1.py src/armodel/writer/arxml_writer_r23_11.py src/armodel/arxml_io.py src/armodel/release.py tests/test_armodel/writer/test_base_arxml_writer_r4x.py tests/test_armodel/test_arxml_io.py
 git commit -m "feat: add abstract R4.x writer base and R4.0.3 concrete writer"
 ```
 
@@ -627,16 +627,16 @@ for path in sorted(Path("tests").rglob("*.py")):
     text = TOKEN.sub("ARXMLWriterR4_0_3", text)
     text = text.replace(
         "from armodel.writer.arxml_writer import ARXMLWriterR4_0_3",
-        "from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3",
+        "from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3",
     )
     text = text.replace(
         "from armodel import AUTOSAR, ARXMLParser, ARXMLWriterR4_0_3",
-        "from armodel import AUTOSAR, ARXMLParser\nfrom armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3",
+        "from armodel import AUTOSAR, ARXMLParser\nfrom armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3",
     )
     text = text.replace("__TYPE_ARXMLWRITER__", "ARXMLWriter")
     old_import = "from armodel.writer.arxml_writer import ARXMLWriter\n"
     if keep_type and old_import not in text:
-        marker = "from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3"
+        marker = "from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3"
         if marker in text:
             text = text.replace(marker, marker + "\n" + old_import, 1)
     elif not keep_type:
@@ -711,7 +711,7 @@ and holds the methods used by AUTOSAR 4.0.3. The concrete writers
 base; the last two add only overrides that drop members removed by their XSD.
 
 A new writer method for a class declared by the 4.0.3 XSD goes into
-`src/armodel/writer/base_arxml_writer_r4x.py`. Every other new writer method
+`src/armodel/writer/r4x/base_arxml_writer_r4x.py`. Every other new writer method
 goes into `src/armodel/writer/arxml_writer.py`. Writer tests construct
 `ARXMLWriterR4_0_3()`.
 ```
@@ -759,7 +759,7 @@ def test_base_functions_cover_the_r4x_base_file():
     base = generator._base_functions()
     assert generator._BASE_FUNCTIONS is not None
     assert "save" in base  # from arxml_writer.py
-    r4x_path = REPO_ROOT / "src/armodel/writer/base_arxml_writer_r4x.py"
+    r4x_path = REPO_ROOT / "src/armodel/writer/r4x/base_arxml_writer_r4x.py"
     tree = ast.parse(r4x_path.read_text(encoding="utf-8"))
     r4x_names = {node.name for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)}
     assert all(name in base for name in r4x_names)
@@ -777,7 +777,7 @@ Expected: `FAILED` (the generator does not know the new path).
 In `scripts/generate_version_writer_overrides.py`, add next to line 35:
 
 ```python
-BASE_WRITER_R4X = REPO_ROOT / "src/armodel/writer/base_arxml_writer_r4x.py"
+BASE_WRITER_R4X = REPO_ROOT / "src/armodel/writer/r4x/base_arxml_writer_r4x.py"
 ```
 
 Replace lines 193–197 with:
@@ -800,7 +800,7 @@ def _base_functions() -> Dict[str, ast.FunctionDef]:
 In `.agents/skills/sync-autosar-class/audit_class.py`, add after line 194:
 
 ```python
-BASE_WRITER_R4X = Path("src/armodel/writer/base_arxml_writer_r4x.py")
+BASE_WRITER_R4X = Path("src/armodel/writer/r4x/base_arxml_writer_r4x.py")
 WRITER_FILES = (WRITER, BASE_WRITER_R4X)
 ```
 
@@ -852,7 +852,7 @@ git commit -m "fix: writer-file tools read both the base and R4.x writer files"
 
 ## Task 6: Move the methods and make `ARXMLWriter` abstract
 
-**Files:** Modify `src/armodel/writer/arxml_writer.py`, `src/armodel/writer/base_arxml_writer_r4x.py`, `pyproject.toml`, and append two tests to `tests/test_armodel/writer/test_base_arxml_writer_r4x.py`.
+**Files:** Modify `src/armodel/writer/arxml_writer.py`, `src/armodel/writer/r4x/base_arxml_writer_r4x.py`, `pyproject.toml`, and append two tests to `tests/test_armodel/writer/test_base_arxml_writer_r4x.py`.
 
 - [ ] **Step 1: Confirm the ty override syntax against the pinned binary**
 
@@ -941,7 +941,7 @@ import analyze_base_arxml_writer_r4x as analyzer
 from generate_version_writer_overrides import _base_bindings, _import_sort_key, _needed_names, _subelement_target  # noqa: F401
 
 writer_path = Path("src/armodel/writer/arxml_writer.py")
-base_path = Path("src/armodel/writer/base_arxml_writer_r4x.py")
+base_path = Path("src/armodel/writer/r4x/base_arxml_writer_r4x.py")
 text = writer_path.read_text(encoding="utf-8")
 tree = ast.parse(text)
 cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "ARXMLWriter")
@@ -1035,7 +1035,7 @@ def bodies(source):
 
 old_bodies = bodies(old)
 new_bodies = {}
-for path in ("src/armodel/writer/arxml_writer.py", "src/armodel/writer/base_arxml_writer_r4x.py"):
+for path in ("src/armodel/writer/arxml_writer.py", "src/armodel/writer/r4x/base_arxml_writer_r4x.py"):
     new_bodies.update(bodies(Path(path).read_text(encoding="utf-8")))
 assert len(old_bodies) == len(new_bodies), (len(old_bodies), len(new_bodies))
 assert all(old_bodies[name] == new_bodies[name] for name in old_bodies)
@@ -1068,7 +1068,7 @@ Expected: suite green; lint green; black-check clean; import prints `<class 'arm
 - [ ] **Step 9: Commit**
 
 ```bash
-git add src/armodel/writer/arxml_writer.py src/armodel/writer/base_arxml_writer_r4x.py pyproject.toml tests/test_armodel/writer/test_base_arxml_writer_r4x.py
+git add src/armodel/writer/arxml_writer.py src/armodel/writer/r4x/base_arxml_writer_r4x.py pyproject.toml tests/test_armodel/writer/test_base_arxml_writer_r4x.py
 git commit -m "refactor: move R4.0.3 methods into BaseARXMLWriterR4x and make ARXMLWriter abstract"
 ```
 
@@ -1087,7 +1087,7 @@ Run this probe as a script first — do not add a failing test:
 from pathlib import Path
 from armodel.models import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 names = ["BswM_Bswmd.arxml", "SoftwareComponents.arxml", "BswMMode.arxml", "AUTOSAR_Datatypes.arxml", "CanSystem.arxml"]
 root = Path("tests/integration_tests/test_files")
@@ -1117,7 +1117,7 @@ import pytest
 
 from armodel.models import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = (
@@ -1154,7 +1154,7 @@ import xml.etree.ElementTree as ET
 
 from armodel.models import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 from armodel.writer.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
 from armodel.writer.arxml_writer_r23_11 import ARXMLWriterR23_11
 
@@ -1185,7 +1185,7 @@ Expected: all pass; no output difference is accepted. Then:
 python scripts/run_tests.py --no-coverage
 npm run lint
 npm run black-check
-uv run python -c "from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3; from armodel import AUTOSAR; print(ARXMLWriterR4_0_3, AUTOSAR)"
+uv run python -c "from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3; from armodel import AUTOSAR; print(ARXMLWriterR4_0_3, AUTOSAR)"
 ```
 
 - [ ] **Step 4: Commit (only if Step 2 created a test)**

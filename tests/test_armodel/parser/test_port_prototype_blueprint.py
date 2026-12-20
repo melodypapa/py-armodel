@@ -83,7 +83,7 @@ def test_round_trip_preserves_all_values():
     ARXMLParser().readPortPrototypeBlueprint(root, blueprint)
 
     parent = ET.Element("ROOT")
-    from armodel.writer.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+    from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
     ARXMLWriterR4_0_3().writePortPrototypeBlueprint(parent, blueprint)
     inner = ET.tostring(parent).decode("utf-8")
