@@ -1603,7 +1603,7 @@ class TestSetValueSpecifications:
         spec = ConstantReference()
         spec.setConstantRef(_ref(dest="CONSTANT-SPECIFICATION"))
         parent = _parent()
-        writer.setConstantReference(parent, spec)
+        writer.writeConstantReference(parent, spec)
         assert parent[0].tag == "CONSTANT-REFERENCE"
         assert parent[0].find("CONSTANT-REF") is not None
 

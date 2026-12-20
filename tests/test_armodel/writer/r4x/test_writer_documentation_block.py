@@ -231,7 +231,7 @@ class TestDocumentationBlockArObjectState:
         block.setTimestamp(DateTime().setValue("2023-04-04T00:00:00Z"))
 
         element = ET.Element("ROOT")
-        ARXMLWriterR4_0_3().writeDocumentationBlock(element, "INTRODUCTION", block)
+        ARXMLWriterR4_0_3().setDocumentationBlock(element, "INTRODUCTION", block)
 
         written = element.find("INTRODUCTION")
         assert written is not None
@@ -272,7 +272,7 @@ class TestSetNote:
         note.setVariationPoint(variation_point)
 
         parent = ET.Element("ROOT")
-        ARXMLWriterR4_0_3().setNote(parent, note)
+        ARXMLWriterR4_0_3().writeNote(parent, note)
 
         written = parent[0]
         assert written.tag == "NOTE"
@@ -288,5 +288,5 @@ class TestSetNote:
 
     def test_none_note_writes_nothing(self):
         parent = ET.Element("ROOT")
-        ARXMLWriterR4_0_3().setNote(parent, None)
+        ARXMLWriterR4_0_3().writeNote(parent, None)
         assert len(parent) == 0

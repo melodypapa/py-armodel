@@ -108,7 +108,7 @@ class TestDocumentationListItemHelpersWriter:
         labeled_item = LabeledItem()
         labeled_item.setHelpEntry(String().setValue("li-topic"))
 
-        writer.setLabeledItem(parent, labeled_item)
+        writer.writeLabeledItem(parent, labeled_item)
 
         assert parent.find("LABELED-ITEM").attrib["HELP-ENTRY"] == "li-topic"
 
@@ -146,7 +146,7 @@ class TestDocumentationListItemHelpersWriter:
         parent.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
 
-        reloaded = ARXMLParser().readDefList(parsed, "DEF-LIST").getDefItems()[0]
+        reloaded = ARXMLParser().getDefList(parsed, "DEF-LIST").getDefItems()[0]
         assert reloaded.getShortName() == "d1"
         assert reloaded.getLongName().getL4s()[0].getValue() == "Definition"
         assert reloaded.getSi().getValue() == "SIVAL"
@@ -217,7 +217,7 @@ class TestDocumentationListItemHelpersWriter:
         labeled_item.setHelpEntry(String().setValue("li-topic"))
         labeled_list.addLabeledItem(labeled_item)
 
-        writer.setLabeledList(parent, labeled_list)
+        writer.writeLabeledList(parent, labeled_list)
         parent.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
 

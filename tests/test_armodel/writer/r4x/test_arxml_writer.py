@@ -909,7 +909,7 @@ class TestARXMLWriterValueSpecMethods:
         ref.setValue("/path/to/constant")
         value_spec.setConstantRef(ref)
 
-        writer.setConstantReference(parent, value_spec)
+        writer.writeConstantReference(parent, value_spec)
 
         assert len(parent) == 1
         spec_element = parent[0]
@@ -1122,7 +1122,7 @@ class TestARXMLWriterSwCalprmAxisMethods:
         """MAX-GRADIENT and MONOTONY shall be written inside SW-AXIS-INDIVIDUAL (MONOTONY as the UPPERCASE XSD wire token)."""
         writer = ARXMLWriterR4_0_3()
         root = ET.Element("SW-CALPRM-AXIS-SET")
-        writer.setSwCalprmAxis(root, self._build_individual_axis())
+        writer.writeSwCalprmAxis(root, self._build_individual_axis())
 
         axis_el = root.find("SW-CALPRM-AXIS")
         assert axis_el is not None
@@ -1137,7 +1137,7 @@ class TestARXMLWriterSwCalprmAxisMethods:
         """Write then re-parse: maxGradient and monotony survive a round-trip."""
         writer = ARXMLWriterR4_0_3()
         root = ET.Element("SW-CALPRM-AXIS-SET")
-        writer.setSwCalprmAxis(root, self._build_individual_axis())
+        writer.writeSwCalprmAxis(root, self._build_individual_axis())
 
         wrapped = ET.fromstring("<WRAP xmlns='http://autosar.org/schema/r4.0'>%s</WRAP>" % ET.tostring(root.find("SW-CALPRM-AXIS"), encoding="unicode"))
         parser = ARXMLParser()
@@ -1170,7 +1170,7 @@ class TestARXMLWriterSwCalprmAxisMethods:
         axis.setSwCalprmAxisTypeProps(props)
 
         root = ET.Element("SW-CALPRM-AXIS-SET")
-        writer.setSwCalprmAxis(root, axis)
+        writer.writeSwCalprmAxis(root, axis)
 
         axis_el = root.find("SW-CALPRM-AXIS")
         individual = axis_el.find("SW-AXIS-INDIVIDUAL")
@@ -1211,7 +1211,7 @@ class TestARXMLWriterSwCalprmAxisMethods:
         axis.setDisplayFormat(display_format)
 
         root = ET.Element("SW-CALPRM-AXIS-SET")
-        writer.setSwCalprmAxis(root, axis)
+        writer.writeSwCalprmAxis(root, axis)
 
         axis_el = root.find("SW-CALPRM-AXIS")
         assert axis_el is not None

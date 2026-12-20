@@ -149,6 +149,18 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            too (they still ship in the release XSD, so a document carrying them
            must round-trip) and are additionally reported by XSD-REMOVED.
 
+  PREFIX  the class's reader/writer entry points carry the prefix their shape
+          requires: `write<Cls>(element, obj)` and `set<Cls>(element, key, value)`
+          on the writer, `read<Cls>(element, obj)` and `get<Cls>(element, key)` on
+          the parser (Rule 0033). A `set<Cls>` that writes a class-named child
+          without a key — the 29 methods renamed by f8b188792 — fails, as do
+          `write<Cls>`/`read<Cls>` carrying a key and `get<Cls>` filling a passed
+          instance. Fixed-tag singular setters (`setShortName`, `setAnnotations`,
+          `setApplicationArrayElement` writing `ELEMENT`) are legitimate and pass.
+          A self-contained `get<Cls>(element)` reader warns rather than failing:
+          renaming it changes construct-and-return into fill-a-passed-instance,
+          so it is a 9b call.
+
   XSD-REMOVED
            every `atp.Status="removed"` element of the class's XSD group is a
            **legacy member that must be modeled** (Rule 0015/0019): the release
@@ -185,7 +197,7 @@ import sys
 import xml.etree.ElementTree as ET
 from functools import lru_cache
 from pathlib import Path
-from typing import Callable, Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
+from typing import Callable, Dict, FrozenSet, List, NamedTuple, Optional, Sequence, Set, Tuple
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 MODELS_DIR = Path("src/armodel/models")
@@ -1956,6 +1968,114 @@ def _emitted_tags(method: str, cls: str, depth: int = 0, seen: Optional[Set[str]
     return out
 
 
+class _MethodShape(NamedTuple):
+    path: str
+    line: int
+    params: Tuple[str, ...]
+    tags: Tuple[str, ...]
+    annotations: Tuple[str, ...] = ()
+
+
+def _annotation_text(node: Optional[ast.AST]) -> str:
+    if node is None:
+        return ""
+    if isinstance(node, ast.Name):
+        return node.id
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    if isinstance(node, ast.Attribute):
+        return node.attr
+    return ""
+
+
+def _is_tag_key(param: str, annotation: str) -> bool:
+    """A `key` is the XML tag argument only when it is not a model instance."""
+    return param == "key" and annotation in ("", "str", "Optional[str]")
+
+
+def _tag_to_class(tag: str) -> str:
+    """`ADMIN-DATA` -> `AdminData`, for the class-named-child test of Rule 0033."""
+    return "".join(part.capitalize() for part in tag.split("-"))
+
+
+@lru_cache(maxsize=None)
+def _method_shapes() -> Dict[str, Tuple[_MethodShape, ...]]:
+    """Prefix/parameter-shape index of every parser and writer method, by name."""
+    paths: List[Path] = [PARSER, ABSTRACT_PARSER, WRITER, BASE_WRITER_R4X, ABSTRACT_WRITER]
+    paths += list(VERSION_PARSERS.values()) + list(VERSION_WRITERS.values())
+    legacy = Path("src/armodel/writer/legacy")
+    paths.append(legacy / "base_arxml_writer_legacy.py")
+    paths += sorted(p for p in legacy.glob("arxml_writer_r*.py") if p.is_file())
+    index: Dict[str, List[_MethodShape]] = {}
+    for path in paths:
+        if not path.is_file():
+            continue
+        try:
+            tree = ast.parse(read(path))
+        except SyntaxError:
+            continue
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.FunctionDef):
+                continue
+            params = tuple(a.arg for a in node.args.args[1:])
+            annotations = tuple(_annotation_text(a.annotation) for a in node.args.args[1:])
+            tags: List[str] = []
+            for sub in ast.walk(node):
+                if (
+                    isinstance(sub, ast.Call)
+                    and isinstance(sub.func, ast.Attribute)
+                    and sub.func.attr == "SubElement"
+                    and len(sub.args) >= 2
+                    and isinstance(sub.args[1], ast.Constant)
+                    and isinstance(sub.args[1].value, str)
+                ):
+                    tags.append(sub.args[1].value)
+            index.setdefault(node.name, []).append(_MethodShape(str(path), node.lineno, params, tuple(tags), annotations))
+    return {name: tuple(items) for name, items in index.items()}
+
+
+def check_prefix(rep: Report, cls: str, enum: bool, shapes: Optional[Dict[str, Tuple[_MethodShape, ...]]] = None) -> None:
+    """Rule 0033: a reader/writer entry point's prefix must match its shape.
+
+    `set<Cls>` is a keyed child helper, so a `set<Cls>` with no `key` that writes
+    a class-named child is a class writer and must be `write<Cls>` — the error
+    the 29 renames in f8b188792 fixed. The three mirror cases are checked too.
+    """
+    if enum:
+        rep.ok("PREFIX", "enum — serialized as an attribute value, no reader/writer helper")
+        return
+    index = _method_shapes() if shapes is None else shapes
+    before = len(rep.rows)
+    for side, prefixes in (("writer", ("set", "write")), ("parser", ("get", "read"))):
+        for prefix in prefixes:
+            name = prefix + cls
+            for shape in index.get(name, ()):
+                where = "%s:%d" % (shape.path, shape.line)
+                annotations = shape.annotations + ("",) * (len(shape.params) - len(shape.annotations))
+                has_key = any(_is_tag_key(param, ann) for param, ann in zip(shape.params, annotations))
+                if side == "writer" and prefix == "set" and not has_key and shape.tags and _tag_to_class(shape.tags[0]) == cls:
+                    rep.fail("PREFIX", "%s (%s) writes a class-named child without a key — rename to write%s (Rule 0033; f8b188792)" % (name, where, cls))
+                elif side == "writer" and prefix == "write" and has_key:
+                    rep.fail("PREFIX", "%s (%s) takes a key — rename to set%s (Rule 0033)" % (name, where, cls))
+                elif side == "parser" and prefix == "read" and has_key:
+                    rep.fail("PREFIX", "%s (%s) takes a key — rename to get%s (Rule 0033)" % (name, where, cls))
+                elif side == "parser" and prefix == "get" and not has_key:
+                    second = shape.params[1] if len(shape.params) > 1 else ""
+                    second_ann = annotations[1] if len(annotations) > 1 else ""
+                    tag_dispatch = second in ("key", "tag", "tag_name") or second_ann == "str"
+                    if len(shape.params) == 2 and not tag_dispatch:
+                        rep.fail("PREFIX", "%s (%s) fills a passed instance without a key — rename to read%s (Rule 0033)" % (name, where, cls))
+                    elif not tag_dispatch:
+                        rep.warn(
+                            "PREFIX",
+                            "%s (%s) is a self-contained reader without a key — prefer read%s; renaming changes construct-and-return into fill-a-passed-instance (Rule 0033; 9b call)"
+                            % (name, where, cls),
+                        )
+    if len(rep.rows) == before:
+        present = [prefix + cls for prefix in ("write", "set", "read", "get") if prefix + cls in index]
+        rep.ok("PREFIX", "reader/writer entry points match their prefix/shape: %s" % (", ".join(present) if present else "no named entry point — class is emitted/read inline by its aggregator"))
+
+
 def check_write_order(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
     """Rule 0001.11: writer XML emission order must follow the XSD group sequence."""
     if enum:
@@ -2899,6 +3019,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_type_comments(rep, lines, start, end)
     check_doc_tail(rep, node, lines, start, end)
     check_base(rep, cls, node, enum)
+    check_prefix(rep, cls, enum)
     check_write_order(rep, cls, enum, blk_lines)
     check_xsd_members(rep, cls, enum, blk_lines)
     check_xsd_removed(rep, cls, node, enum, blk_lines)

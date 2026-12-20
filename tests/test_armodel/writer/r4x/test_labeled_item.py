@@ -35,7 +35,7 @@ class TestLabeledItemWriter:
         labeled_item.setVariationPoint(vp)
 
         parent = _parent()
-        ARXMLWriterR4_0_3().setLabeledItem(parent, labeled_item)
+        ARXMLWriterR4_0_3().writeLabeledItem(parent, labeled_item)
 
         element = parent[0]
         assert element.tag == "LABELED-ITEM"
@@ -48,7 +48,7 @@ class TestLabeledItemWriter:
     def test_write_empty_labeled_item_emits_bare_element(self):
         """An empty LabeledItem emits a bare <LABELED-ITEM/> (all members are optional)."""
         parent = _parent()
-        ARXMLWriterR4_0_3().setLabeledItem(parent, LabeledItem())
+        ARXMLWriterR4_0_3().writeLabeledItem(parent, LabeledItem())
 
         assert len(parent) == 1
         assert parent[0].tag == "LABELED-ITEM"

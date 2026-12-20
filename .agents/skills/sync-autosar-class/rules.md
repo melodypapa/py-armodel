@@ -76,6 +76,7 @@ Rule 0016 use).
 - Rule 0030 — Version-deviation classes override the parser/writer: 30.1, 30.2, 30.3, 30.4
 - Rule 0031 — Enum values are XSD tokens
 - Rule 0032 — XSD member coverage (read + write)
+- Rule 0033 — Reader/writer entry-point prefix matches its parameter shape
 
 ---
 
@@ -873,6 +874,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 31 | A Rule 0019 legacy merge is confirmed explicitly by the user — combine case only | 0019 | — | 8 |
 | 32 | Every element declared by the class's XSD group is emitted by the writer entry point **and** looked up by the reader entry point — presence, not order (an element nobody reads is silently dropped on parse; one nobody writes vanishes on save); `atp.Status="removed"` group elements still ship in the schema, so they are **modeled** as Rule 0019 legacy members with a `legacy (…)` provenance row (unmodeled → FAIL, unrecorded → WARN) | 0032 | XSD-MEMBERS, XSD-REMOVED | 5, 6 |
 | 33 | The direct Python base is the class the release schema's complexType sequences as the parent group (`AR:AR-OBJECT` when the type lists no modeled parent) — the schema-side cross-check of row 2, independent of whether the citation resolved | 0001.2 | XSD-BASE | 3 |
+| 34 | The class's reader/writer entry points carry the prefix their parameter shape requires — `write<Cls>`/`set<Cls>(element, key, value)` on the writer and `read<Cls>`/`get<Cls>(element, key)` on the parser; a `set<Cls>` that writes a class-named child without a key is a misnamed class writer (0033) | 0033 | PREFIX | 5, 6 |
 
 **Reading the table:**
 
@@ -2890,4 +2892,61 @@ validate. `audit_class.py` enforces the coverage mechanically with the `XSD-MEMB
    XSD marks the elements removed only from R4.2.2 — both must still be modeled because
    the R23-11 schema declares them.
    Regression tests: `tests/test_scripts/test_audit_class_xsd_removed.py`.
+
+---
+
+## Rule 0033 — Reader/writer entry-point prefix matches its parameter shape *(added after the writer-method rename, PR #1134, 2026-12-20)*
+
+Rule 0013.2 makes the two sides of a helper pair carry the same *suffix*, but says
+nothing about the *prefix* — and the prefix is not arbitrary: it encodes the
+method's parameter shape. A mismatch is silent, because the method still emits or
+reads the right XML and the round-trip stays lossless; only the API lies to its
+callers. Commit `f8b188792` (PR #1134) fixed 29 such methods: class writers named
+`set<Name>` that create a class-named child **without a `key` parameter**.
+
+| Side | Whole object (no `key`) | Keyed child (`key` parameter) |
+|---|---|---|
+| Writer | `write<Name>(element, obj)` | `set<Name>(element, key, value)` |
+| Parser | `read<Name>(element, obj)` | `get<Name>(element, key)` |
+
+- A `set<Name>` with no `key` is valid **only** when it writes a fixed tag that is
+  not the class name: `setShortName` → `SHORT-NAME`, `setAnnotations` →
+  `ANNOTATIONS`, `setApplicationArrayElement` → `ELEMENT`, and the other 28
+  intentional fixed-tag singular setters. If its first literal child tag
+  normalizes to the method's own `<Name>` (`ADMIN-DATA` → `AdminData`), it is a
+  **class writer** and must be `write<Name>`. The commit's fixes:
+  `setAdminData` → `writeAdminData`, `setStructuredReq` → `writeStructuredReq`,
+  `setFileInfoComment` → `writeFileInfoComment`, `setShortNameFragment` →
+  `writeShortNameFragment`, plus the SDG / axis / constraint helpers — 29 names,
+  30 definitions including one release override.
+- The inverse holds too: a `write<Name>` carrying `key` is a keyed child helper and
+  must be `set<Name>`; a `read<Name>` carrying `key` is a keyed child reader and
+  must be `get<Name>`.
+- A `get<Name>` with no `key` that **fills a passed instance** is a class reader
+  and must be `read<Name>`. A self-contained `get<Name>(element)` that constructs
+  and returns the object is a legacy but working pattern — Rule 0025 names
+  `getTpPort`/`getDoIpEntity` reader helpers of this kind. Renaming it changes
+  construct-and-return into fill-a-passed-instance, so `audit_class.py` reports a
+  `WARN` and the rename is a 9b call, never a silent `ok`.
+- Rule 0025's "naming is not uniform" (`readXxx` *or* `getXxx`, `writeXxx` *or*
+  `setXxx`) is about **which ancestor's base helper is called**, not a licence for
+  a keyed helper to use the class-level prefix or the other way round.
+
+**Mechanical.** `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`
+emits `PREFIX`. It indexes every parser/writer method — base, abstract, release
+override, and the legacy base/leaf modules — by name, then checks the class's four
+entry points `write<Cls>` / `set<Cls>` / `read<Cls>` / `get<Cls>`. The
+class-named-child test uses the first literal `ET.SubElement` tag, normalized
+`ADMIN-DATA` → `AdminData`; a method whose child tag comes from a variable is left
+alone. `ok` quotes the entry points it found, and `WARN`/`FAIL` name the file and
+line plus the rename to apply. Regression tests:
+`tests/test_scripts/test_audit_class_prefix.py`.
+
+When a rename lands, update every caller and test in the same pass (the commit
+touched 34 files) and regenerate the writer table and checklist; writer output
+must remain byte-identical. Prove the old names are gone:
+
+```bash
+grep -nE '\b(setAdminData|setStructuredReq|setFileInfoComment|setShortNameFragment)\b' src/armodel/writer tests || echo "old writer names gone"
+```
 

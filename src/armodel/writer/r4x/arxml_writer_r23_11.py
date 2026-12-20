@@ -56,20 +56,20 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
         if affection.getAffectionKind() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "AFFECTION-KIND", "R23-11")
 
-    def writeComFindServiceGrant(self, element: ET.Element, key: str, grant: ComFindServiceGrant):
+    def setComFindServiceGrant(self, element: ET.Element, key: str, grant: ComFindServiceGrant):
         if grant is not None:
             child_element = ET.SubElement(element, key)
             self.writeIdentifiable(child_element, grant)
             for tag in ("DESIGN-REF", "SERVICE-INSTANCE-REF"):
                 self.logger.warning("%s is marked removed in %s; not written", tag, "R23-11")
 
-    def writeComFindServiceGrantDesign(self, element: ET.Element, key: str, design: ComFindServiceGrantDesign):
+    def setComFindServiceGrantDesign(self, element: ET.Element, key: str, design: ComFindServiceGrantDesign):
         if design is not None:
             child_element = ET.SubElement(element, key)
             self.writeARElement(child_element, design)
             self.logger.warning("%s is marked removed in %s; not written", "REQUIRED-SERVICE-PORT-IREF", "R23-11")
 
-    def writeClientServerArrayElementMapping(self, element: ET.Element, key: str, mapping: ClientServerArrayElementMapping):
+    def setClientServerArrayElementMapping(self, element: ET.Element, key: str, mapping: ClientServerArrayElementMapping):
         if mapping is not None:
             child_element = ET.SubElement(element, key)
             self.writeARObject(child_element, mapping)
@@ -78,7 +78,7 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
             self.setIndexedArrayElement(child_element, "INDEXED-ARRAY-ELEMENT", mapping.getIndexedArrayElement())
             self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
 
-    def writeClientServerRecordElementMapping(self, element: ET.Element, key: str, mapping: ClientServerRecordElementMapping):
+    def setClientServerRecordElementMapping(self, element: ET.Element, key: str, mapping: ClientServerRecordElementMapping):
         if mapping is not None:
             child_element = ET.SubElement(element, key)
             self.writeARObject(child_element, mapping)
@@ -88,7 +88,7 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
             self.setChildElementOptionalRefType(child_element, "IMPLEMENTATION-RECORD-ELEMENT-REF", mapping.getImplementationRecordElement())
             self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
 
-    def writeClientServerToSignalGroupMapping(self, element: ET.Element, key: str, mapping: ClientServerToSignalGroupMapping):
+    def setClientServerToSignalGroupMapping(self, element: ET.Element, key: str, mapping: ClientServerToSignalGroupMapping):
         if mapping is not None:
             child_element = ET.SubElement(element, key)
             self.writeDataMapping(child_element, mapping)
@@ -125,7 +125,7 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
         event_handler_refs = mapping.getEventHandlerRefs()
         if len(event_handler_refs) > 0:
             self.logger.warning("%s is marked removed in %s; not written", "EVENT-HANDLER-REFS", "R23-11")
-        self.writeDocumentationBlock(element, "INTRODUCTION", mapping.getIntroduction())
+        self.setDocumentationBlock(element, "INTRODUCTION", mapping.getIntroduction())
         service_instance_refs = mapping.getServiceInstanceRefs()
         if len(service_instance_refs) > 0:
             self.logger.warning("%s is marked removed in %s; not written", "SERVICE-INSTANCE-REFS", "R23-11")
@@ -279,7 +279,7 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
         if len(replica_refs) > 0:
             self.logger.warning("%s is marked removed in %s; not written", "REPLICA-PDUS-REFS", "R23-11")
 
-    def setSocketConnection(self, element: ET.Element, connection: SocketConnection):
+    def writeSocketConnection(self, element: ET.Element, connection: SocketConnection):
         if connection is not None:
             child_element = ET.SubElement(element, "SOCKET-CONNECTION")
             if connection.getAllowedIPv6ExtHeadersRef() is not None:

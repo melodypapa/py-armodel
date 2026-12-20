@@ -65,7 +65,7 @@ def _new_configuration():
 class TestWriteIpv6Configuration:
     def test_write_all_fields(self, writer):
         parent = ET.Element("PARENT")
-        writer.setIpv6Configuration(parent, _new_configuration())
+        writer.writeIpv6Configuration(parent, _new_configuration())
         node = parent.find("IPV-6-CONFIGURATION")
         assert node is not None
         assert node.find("ASSIGNMENT-PRIORITY").text == "1"
@@ -82,7 +82,7 @@ class TestWriteIpv6Configuration:
 
     def test_write_empty_fields_omits_optional_tags(self, writer):
         parent = ET.Element("PARENT")
-        writer.setIpv6Configuration(parent, Ipv6Configuration())
+        writer.writeIpv6Configuration(parent, Ipv6Configuration())
         node = parent.find("IPV-6-CONFIGURATION")
         assert node is not None
         assert len(list(node)) == 0
@@ -91,7 +91,7 @@ class TestWriteIpv6Configuration:
 class TestIpv6ConfigurationRoundTrip:
     def test_round_trip_preserves_all_values(self, writer, parser):
         parent = ET.Element("PARENT")
-        writer.setIpv6Configuration(parent, _new_configuration())
+        writer.writeIpv6Configuration(parent, _new_configuration())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
         parsed = parser.getIpv6Configuration(root[0][0])

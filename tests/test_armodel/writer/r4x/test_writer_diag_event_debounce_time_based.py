@@ -50,7 +50,7 @@ class TestWriteDiagEventDebounceTimeBased:
         algorithm.setTimePassedThreshold(_time_value("2.0"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setDiagEventDebounceTimeBased(parent, algorithm)
+        ARXMLWriterR4_0_3().writeDiagEventDebounceTimeBased(parent, algorithm)
 
         child = parent.find("DIAG-EVENT-DEBOUNCE-TIME-BASED")
         assert child is not None
@@ -68,7 +68,7 @@ class TestWriteDiagEventDebounceTimeBased:
         algorithm = DiagEventDebounceTimeBased(parent=MagicMock(), short_name="Di")
 
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setDiagEventDebounceTimeBased(parent, algorithm)
+        ARXMLWriterR4_0_3().writeDiagEventDebounceTimeBased(parent, algorithm)
 
         child = parent.find("DIAG-EVENT-DEBOUNCE-TIME-BASED")
         assert child is not None

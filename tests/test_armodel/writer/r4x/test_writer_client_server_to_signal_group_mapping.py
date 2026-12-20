@@ -54,14 +54,14 @@ class TestWriteClientServerToSignalGroupMapping:
 
     def test_write_children(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeEmptySignalMapping(parent, "EMPTY-SIGNAL", EmptySignalMapping().setSystemSignal(_ref("SYSTEM-SIGNAL", "/AUTOSAR/System/S/Empty")))
-        ARXMLWriterR4_0_3().writeSequenceCounterMapping(parent, "SEQUENCE-COUNTER", SequenceCounterMapping().setSystemSignal(_ref("SYSTEM-SIGNAL", "/AUTOSAR/System/S/SequenceCounter")))
+        ARXMLWriterR4_0_3().setEmptySignalMapping(parent, "EMPTY-SIGNAL", EmptySignalMapping().setSystemSignal(_ref("SYSTEM-SIGNAL", "/AUTOSAR/System/S/Empty")))
+        ARXMLWriterR4_0_3().setSequenceCounterMapping(parent, "SEQUENCE-COUNTER", SequenceCounterMapping().setSystemSignal(_ref("SYSTEM-SIGNAL", "/AUTOSAR/System/S/SequenceCounter")))
         assert [child.tag for child in parent] == ["EMPTY-SIGNAL", "SEQUENCE-COUNTER"]
         assert parent.find("EMPTY-SIGNAL/SYSTEM-SIGNAL-REF").attrib["DEST"] == "SYSTEM-SIGNAL"
 
     def test_write_parent_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeClientServerToSignalGroupMapping(parent, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING", _populated())
+        ARXMLWriterR4_0_3().setClientServerToSignalGroupMapping(parent, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING", _populated())
         element = parent.find("CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING")
         assert [child.tag for child in element] == [
             "APPLICATION-ERROR",
@@ -77,12 +77,12 @@ class TestWriteClientServerToSignalGroupMapping:
 
     def test_write_unset_fields_omit_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeClientServerToSignalGroupMapping(parent, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING", ClientServerToSignalGroupMapping())
+        ARXMLWriterR4_0_3().setClientServerToSignalGroupMapping(parent, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING", ClientServerToSignalGroupMapping())
         assert len(list(parent.find("CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING"))) == 0
 
     def test_write_then_read_preserves_field_values(self):
         parent = ET.Element("PARENT", {"xmlns": NS})
-        ARXMLWriterR4_0_3().writeClientServerToSignalGroupMapping(parent, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING", _populated())
+        ARXMLWriterR4_0_3().setClientServerToSignalGroupMapping(parent, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING", _populated())
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
         mapping = ARXMLParser().readClientServerToSignalGroupMapping(reparsed.find("{%s}CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING" % NS))
         assert mapping.getApplicationError().getSystemSignal().getValue() == "/AUTOSAR/System/S/AppErr"

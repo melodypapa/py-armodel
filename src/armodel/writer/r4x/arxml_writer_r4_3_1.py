@@ -232,7 +232,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
                 elif isinstance(sub_element, TextValueSpecification):
                     self.writeTextValueSpecification(elements_tag, sub_element)
                 elif isinstance(sub_element, ConstantReference):
-                    self.setConstantReference(elements_tag, sub_element)
+                    self.writeConstantReference(elements_tag, sub_element)
                 elif isinstance(sub_element, ArrayValueSpecification):
                     self.writeArrayValueSpecification(elements_tag, sub_element)
                 elif isinstance(sub_element, RecordValueSpecification):
@@ -422,7 +422,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
                     elif isinstance(argument, RecordValueSpecification):
                         self.writeRecordValueSpecification(arguments_tag, argument)
                     elif isinstance(argument, ConstantReference):
-                        self.setConstantReference(arguments_tag, argument)
+                        self.writeConstantReference(arguments_tag, argument)
                     else:
                         self.notImplemented("Unsupported argument type of <%s> of CompositeRuleBasedValueSpecification" % type(argument))
             compound_arguments = value_spec.getCompoundPrimitiveArguments()
@@ -440,7 +440,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.writeCompositionSwComponentTypeInstantiationRTEEventProps(child_element, sw_component)
         self.logger.warning("%s is marked removed in %s; not written", "PHYSICAL-DIMENSION-MAPPING-REF", "R4.3.1")
 
-    def writeCompuScale(self, element: ET.Element, key: str, compu_scale: CompuScale):
+    def setCompuScale(self, element: ET.Element, key: str, compu_scale: CompuScale):
         if compu_scale is not None:
             child_element = ET.SubElement(element, key)
             self.writeARObject(child_element, compu_scale)
@@ -644,7 +644,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             self.logger.warning("%s is marked removed in %s; not written", "CRYPTO-KEY-DESCRIPTION", "R4.3.1")
         self.setChildElementOptionalPositiveInteger(child_element, "MAXIMUM-KEY-LENGTH", cast(Integer, needs.getMaximumKeyLength()))
 
-    def writeDataPrototypeInSystemInstanceRef(self, element: ET.Element, key: str, iref: DataPrototypeInSystemInstanceRef):
+    def setDataPrototypeInSystemInstanceRef(self, element: ET.Element, key: str, iref: DataPrototypeInSystemInstanceRef):
         if iref is not None:
             child_element = ET.SubElement(element, key)
             self.writeARObject(child_element, iref)
@@ -658,7 +658,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
                 self.setChildElementOptionalRefType(child_element, "CONTEXT-DATA-PROTOTYPE-REF", ref)
             self.setChildElementOptionalRefType(child_element, "TARGET-DATA-PROTOTYPE-REF", iref.getTargetDataPrototypeRef())
 
-    def setDataPrototypeMapping(self, element: ET.Element, mapping: DataPrototypeMapping):
+    def writeDataPrototypeMapping(self, element: ET.Element, mapping: DataPrototypeMapping):
         child_element = ET.SubElement(element, "DATA-PROTOTYPE-MAPPING")
         self.setChildElementOptionalRefType(child_element, "FIRST-DATA-PROTOTYPE-REF", mapping.getFirstDataPrototypeRef())
         self.setChildElementOptionalRefType(child_element, "FIRST-TO-SECOND-DATA-TRANSFORMATION-REF", mapping.getFirstToSecondDataTransformationRef())
@@ -669,7 +669,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         if len(sub_elements) > 0:
             sub_tag = ET.SubElement(child_element, "SUB-ELEMENT-MAPPINGS")
             for sub_element in sub_elements:
-                self.setSubElementMapping(sub_tag, sub_element)
+                self.writeSubElementMapping(sub_tag, sub_element)
         text_tables = mapping.getTextTableMappings()
         if len(text_tables) > 0:
             text_tag = ET.SubElement(child_element, "TEXT-TABLE-MAPPINGS")
@@ -1769,7 +1769,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             self.logger.warning("%s is marked removed in %s; not written", "METHOD-REF", "R4.3.1")
         self.setChildElementOptionalRefType(child_element, "RETURN-SIGNAL-TRIGGERING-REF", mapping.getReturnSignalTriggeringRef())
 
-    def writeSoAdConfig(self, element: ET.Element, key: str, config: Optional[SoAdConfig]):
+    def setSoAdConfig(self, element: ET.Element, key: str, config: Optional[SoAdConfig]):
         if config is not None:
             child_element = ET.SubElement(element, key)
             self.writeARObject(child_element, config)

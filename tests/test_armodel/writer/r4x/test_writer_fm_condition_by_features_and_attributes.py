@@ -26,7 +26,7 @@ class TestWriteFMConditionByFeaturesAndAttributes:
         formula.setMixedString("feature_a and not feature_b")
 
         element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeFMConditionByFeaturesAndAttributes(element, formula)
+        ARXMLWriterR4_0_3().setFMConditionByFeaturesAndAttributes(element, formula)
 
         written = element.find("FM-COND")
         assert written is not None
@@ -38,7 +38,7 @@ class TestWriteFMConditionByFeaturesAndAttributes:
         formula.setMixedString("feature_a")
 
         element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeFMConditionByFeaturesAndAttributes(element, formula, "RESTRICTION")
+        ARXMLWriterR4_0_3().setFMConditionByFeaturesAndAttributes(element, formula, "RESTRICTION")
 
         assert element.find("RESTRICTION") is not None
         assert element.find("RESTRICTION").text == "feature_a"
@@ -46,7 +46,7 @@ class TestWriteFMConditionByFeaturesAndAttributes:
 
     def test_write_empty_formula_emits_bare_element(self):
         element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeFMConditionByFeaturesAndAttributes(element, FMConditionByFeaturesAndAttributes())
+        ARXMLWriterR4_0_3().setFMConditionByFeaturesAndAttributes(element, FMConditionByFeaturesAndAttributes())
 
         written = element.find("FM-COND")
         assert written is not None
@@ -55,6 +55,6 @@ class TestWriteFMConditionByFeaturesAndAttributes:
 
     def test_write_none_formula_emits_no_element(self):
         element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeFMConditionByFeaturesAndAttributes(element, None)
+        ARXMLWriterR4_0_3().setFMConditionByFeaturesAndAttributes(element, None)
 
         assert element.find("FM-COND") is None

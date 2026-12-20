@@ -37,7 +37,7 @@ class TestWriteClientIdMapping:
 
     def test_write_field_values_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeClientIdMapping(parent, "CLIENT-ID", _populated_mapping())
+        ARXMLWriterR4_0_3().setClientIdMapping(parent, "CLIENT-ID", _populated_mapping())
         mapping_element = parent.find("CLIENT-ID")
         assert mapping_element is not None
         assert [child.tag for child in mapping_element] == ["SYSTEM-SIGNAL-REF"]
@@ -47,14 +47,14 @@ class TestWriteClientIdMapping:
 
     def test_write_unset_field_omits_tag(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeClientIdMapping(parent, "CLIENT-ID", ClientIdMapping())
+        ARXMLWriterR4_0_3().setClientIdMapping(parent, "CLIENT-ID", ClientIdMapping())
         mapping_element = parent.find("CLIENT-ID")
         assert mapping_element is not None
         assert len(list(mapping_element)) == 0
 
     def test_write_then_read_preserves_field_values(self):
         parent = ET.Element("PARENT", {"xmlns": NS})
-        ARXMLWriterR4_0_3().writeClientIdMapping(parent, "CLIENT-ID", _populated_mapping())
+        ARXMLWriterR4_0_3().setClientIdMapping(parent, "CLIENT-ID", _populated_mapping())
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
         mapping = ARXMLParser().readClientIdMapping(reparsed.find("{%s}CLIENT-ID" % NS))
         assert mapping.getSystemSignal().getDest() == "SYSTEM-SIGNAL"

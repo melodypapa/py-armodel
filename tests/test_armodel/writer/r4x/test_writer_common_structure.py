@@ -878,7 +878,7 @@ class TestWriteDocumentationBlock:
         lg.setL("en")
         fig.addLGraphics(lg)
         block.addFigure(fig)
-        writer.writeDocumentationBlock(parent, "DOC", block)
+        writer.setDocumentationBlock(parent, "DOC", block)
         assert parent[0].tag == "DOC"
         assert parent[0].find("P") is not None
         assert parent[0].find("LIST") is not None
@@ -886,7 +886,7 @@ class TestWriteDocumentationBlock:
 
     def test_none(self, writer):
         parent = _parent()
-        writer.writeDocumentationBlock(parent, "DOC", None)
+        writer.setDocumentationBlock(parent, "DOC", None)
         assert len(parent) == 0
 
 

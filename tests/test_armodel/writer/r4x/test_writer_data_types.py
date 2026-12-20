@@ -515,7 +515,7 @@ class TestSwGenericAxisParamRoundTrip:
 class TestSwCalprmAxisWriter:
     def test_set_sw_calprm_axis_none(self, writer):
         parent = _parent()
-        writer.setSwCalprmAxis(parent, None)
+        writer.writeSwCalprmAxis(parent, None)
         assert len(parent) == 0
 
     def test_set_sw_calprm_axis_individual(self, writer):
@@ -527,7 +527,7 @@ class TestSwCalprmAxisWriter:
         axis.setSwCalprmAxisTypeProps(individual)
 
         parent = _parent()
-        writer.setSwCalprmAxis(parent, axis)
+        writer.writeSwCalprmAxis(parent, axis)
 
         assert len(parent) == 1
         child = parent[0]
@@ -546,7 +546,7 @@ class TestSwCalprmAxisWriter:
         axis.setSwCalprmAxisTypeProps(grouped)
 
         parent = _parent()
-        writer.setSwCalprmAxis(parent, axis)
+        writer.writeSwCalprmAxis(parent, axis)
 
         child = parent[0]
         assert child.tag == "SW-CALPRM-AXIS"
@@ -565,7 +565,7 @@ class TestSwCalprmAxisWriter:
         axis.setSwCalprmAxisTypeProps(FakeProps())
 
         parent = _parent()
-        w.setSwCalprmAxis(parent, axis)
+        w.writeSwCalprmAxis(parent, axis)
 
         assert len(parent) == 1
         child = parent[0]
@@ -1078,7 +1078,7 @@ class TestCompuNominatorDenominatorWriter:
         nd.addV(Numerical().setValue("2.0"))
 
         parent = _parent()
-        writer.writeCompuNominatorDenominator(parent, "COMPU-NUMERATOR", nd)
+        writer.setCompuNominatorDenominator(parent, "COMPU-NUMERATOR", nd)
 
         assert len(parent) == 1
         child = parent[0]
@@ -1091,7 +1091,7 @@ class TestCompuNominatorDenominatorWriter:
     def test_write_compu_nominator_denominator_empty(self, writer):
         nd = CompuNominatorDenominator()
         parent = _parent()
-        writer.writeCompuNominatorDenominator(parent, "COMPU-DENOMINATOR", nd)
+        writer.setCompuNominatorDenominator(parent, "COMPU-DENOMINATOR", nd)
 
         child = parent[0]
         assert child.tag == "COMPU-DENOMINATOR"
@@ -1244,7 +1244,7 @@ class TestSetCompuConstContentWriter:
 class TestWriteCompuScaleWriter:
     def test_write_compu_scale_none(self, writer):
         parent = _parent()
-        writer.writeCompuScale(parent, "COMPU-SCALE", None)
+        writer.setCompuScale(parent, "COMPU-SCALE", None)
         assert len(parent) == 0
 
     def test_write_compu_scale_full(self, writer):
@@ -1272,7 +1272,7 @@ class TestWriteCompuScaleWriter:
         scale.setCompuScaleContents(contents)
 
         parent = _parent()
-        writer.writeCompuScale(parent, "COMPU-SCALE", scale)
+        writer.setCompuScale(parent, "COMPU-SCALE", scale)
 
         assert len(parent) == 1
         child = parent[0]
@@ -1294,7 +1294,7 @@ class TestWriteCompuScaleWriter:
         scale.setCompuInverseValue(inverse)
 
         parent = _parent()
-        writer.writeCompuScale(parent, "COMPU-SCALE", scale)
+        writer.setCompuScale(parent, "COMPU-SCALE", scale)
 
         child = parent[0]
         assert child.find("A-2-L-DISPLAY-TEXT").text == "display"
@@ -1304,13 +1304,13 @@ class TestWriteCompuScaleWriter:
 class TestSetCompuScalesWriter:
     def test_set_compu_scales_none(self, writer):
         parent = _parent()
-        writer.setCompuScales(parent, None)
+        writer.writeCompuScales(parent, None)
         assert len(parent) == 0
 
     def test_set_compu_scales_empty(self, writer):
         scales = CompuScales()
         parent = _parent()
-        writer.setCompuScales(parent, scales)
+        writer.writeCompuScales(parent, scales)
         assert len(parent) == 1
         assert parent[0].tag == "COMPU-SCALES"
         assert parent[0].findall("COMPU-SCALE") == []
@@ -1327,7 +1327,7 @@ class TestSetCompuScalesWriter:
         scales.addCompuScale(s2)
 
         parent = _parent()
-        writer.setCompuScales(parent, scales)
+        writer.writeCompuScales(parent, scales)
 
         outer = parent[0]
         assert outer.tag == "COMPU-SCALES"
@@ -1596,14 +1596,14 @@ class TestCompositeRuleBasedValueSpecificationWriter:
 
     def test_write_rule_based_value_specification_none(self, writer):
         parent = _parent()
-        writer.writeRuleBasedValueSpecification(parent, "RULE-BASED-VALUES", None)
+        writer.setRuleBasedValueSpecification(parent, "RULE-BASED-VALUES", None)
         assert len(parent) == 0
 
     def test_write_rule_based_value_specification_empty_arguments_no_wrapper(self, writer):
         spec = RuleBasedValueSpecification()
         spec.setRule(_identifier("FILL_UNTIL_END"))
         parent = _parent()
-        writer.writeRuleBasedValueSpecification(parent, "RULE-BASED-VALUES", spec)
+        writer.setRuleBasedValueSpecification(parent, "RULE-BASED-VALUES", spec)
         child = parent[0]
         assert child.find("RULE").text == "FILL_UNTIL_END"
         assert child.find("ARGUMENTSS") is None
@@ -1656,7 +1656,7 @@ class TestCompositeRuleBasedValueSpecificationWriter:
         not_text.setVt(_literal("label"))
 
         parent = _parent()
-        writer.writeNumericalOrText(parent, "VTF", not_text)
+        writer.setNumericalOrText(parent, "VTF", not_text)
 
         child = parent[0]
         assert child.tag == "VTF"

@@ -79,7 +79,7 @@ class TestWriteFMFormulaByFeaturesAndAttributes:
         formula.setFeatureRef(feature_ref)
 
         element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeFMConditionByFeaturesAndAttributes(element, formula)
+        ARXMLWriterR4_0_3().setFMConditionByFeaturesAndAttributes(element, formula)
 
         written = element.find("FM-COND")
         assert written is not None
