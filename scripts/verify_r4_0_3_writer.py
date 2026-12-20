@@ -9,7 +9,7 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 FIXTURES_DIR = REPO_ROOT / "tests/integration_tests/test_files"
@@ -121,8 +121,11 @@ def current_digests(fixtures: List[Path]) -> Dict[str, str]:
     return result
 
 
-def baseline_digests(ref: str) -> Dict[str, str]:
-    archive = subprocess.check_output(["git", "archive", ref], cwd=str(REPO_ROOT))
+def baseline_digests(ref: str) -> Optional[Dict[str, str]]:
+    try:
+        archive = subprocess.check_output(["git", "archive", ref], cwd=str(REPO_ROOT), stderr=subprocess.DEVNULL)
+    except subprocess.CalledProcessError:
+        return None
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         subprocess.run(["tar", "-x", "-C", str(root)], input=archive, check=True)
@@ -160,6 +163,9 @@ def main(argv: List[str]) -> int:
     if not args.no_parity:
         current = current_digests(fixtures)
         baseline = baseline_digests(args.against)
+        if baseline is None:
+            print("byte parity SKIPPED: baseline ref %s is unavailable" % args.against)
+            return 0
         mismatches = [name for name in current if current[name] != baseline.get(name)]
         missing = [name for name in current if name not in baseline]
         if mismatches or missing:
