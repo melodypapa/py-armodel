@@ -1899,7 +1899,21 @@ class TestBswClientPolicy:
 
 
 class TestBswInternalTriggeringPointPolicy:
-    """Test cases for BswInternalTriggeringPointPolicy class - BSW internal triggering point policy (XSD-only class)."""
+    """Test cases for BswInternalTriggeringPointPolicy (R26-11 BSW TPS Table 5.5, p.69)."""
+
+    def test_docstring_verbatim_from_table(self):
+        """Class Note and member Note + Tags tail verbatim from Table 5.5 (Rule 0012.2.5.3)."""
+        note = "The internal triggering point for which the BSW Scheduler using this policy."
+        member = (
+            "The BswInternalTriggeringPoint for which the BSW Scheduler using this policy. Tags: atp.Splitkey=bswInternalTriggeringPoint This Attribute is only used by the AUTOSAR Classic Platform."
+        )
+        assert BswInternalTriggeringPointPolicy.__doc__.strip() == note
+        assert BswInternalTriggeringPointPolicy.__init__.__doc__ is None
+        assert " ".join(BswInternalTriggeringPointPolicy.getBswInternalTriggeringPointRef.__doc__.split()) == member
+        assert (
+            " ".join(BswInternalTriggeringPointPolicy.setBswInternalTriggeringPointRef.__doc__.split())
+            == member + " A None value is a no-op and does not overwrite an existing bswInternalTriggeringPointRef."
+        )
 
     def test_initialization(self):
         policy = BswInternalTriggeringPointPolicy()
@@ -1948,7 +1962,16 @@ class TestBswInternalTriggeringPointPolicy:
 
 
 class TestBswParameterPolicy:
-    """Test cases for BswParameterPolicy class - BSW parameter policy (XSD-only class)."""
+    """Test cases for BswParameterPolicy (R26-11 BSW TPS Table 5.6, p.69)."""
+
+    def test_docstring_verbatim_from_table(self):
+        """Class Note and member Note + Tags tail verbatim from Table 5.6 (Rule 0012.2.5.3)."""
+        note = "The perInstanceParameter for which the BSW Scheduler using this policy."
+        member = note + " Tags: atp.Splitkey=perInstanceParameter"
+        assert BswParameterPolicy.__doc__.strip() == note
+        assert BswParameterPolicy.__init__.__doc__ is None
+        assert " ".join(BswParameterPolicy.getPerInstanceParameterRef.__doc__.split()) == member
+        assert " ".join(BswParameterPolicy.setPerInstanceParameterRef.__doc__.split()) == member + " A None value is a no-op and does not overwrite an existing perInstanceParameterRef."
 
     def test_initialization(self):
         policy = BswParameterPolicy()
@@ -1997,7 +2020,16 @@ class TestBswParameterPolicy:
 
 
 class TestBswReleasedTriggerPolicy:
-    """Test cases for BswReleasedTriggerPolicy class - BSW released trigger policy (XSD-only class)."""
+    """Test cases for BswReleasedTriggerPolicy (R26-11 BSW TPS Table 5.8, p.70)."""
+
+    def test_docstring_verbatim_from_table(self):
+        """Class Note and member Note + Tags tail verbatim from Table 5.8 (Rule 0012.2.5.3)."""
+        note = "The Trigger for which the BSW Scheduler using this policy."
+        member = note + " Tags: atp.Splitkey=releasedTrigger"
+        assert BswReleasedTriggerPolicy.__doc__.strip() == note
+        assert BswReleasedTriggerPolicy.__init__.__doc__ is None
+        assert " ".join(BswReleasedTriggerPolicy.getReleasedTriggerRef.__doc__.split()) == member
+        assert " ".join(BswReleasedTriggerPolicy.setReleasedTriggerRef.__doc__.split()) == member + " A None value is a no-op and does not overwrite an existing releasedTriggerRef."
 
     def test_initialization(self):
         policy = BswReleasedTriggerPolicy()
@@ -2046,7 +2078,16 @@ class TestBswReleasedTriggerPolicy:
 
 
 class TestBswDataSendPolicy:
-    """Test cases for BswDataSendPolicy class - BSW data send policy (XSD-only class)."""
+    """Test cases for BswDataSendPolicy (R26-11 BSW TPS Table 5.4, p.69)."""
+
+    def test_docstring_verbatim_from_table(self):
+        """Class Note and providedData member Note + Tags tail verbatim from Table 5.4 (Rule 0012.2.5.3)."""
+        note = "The data sent over the BSW Scheduler using this policy."
+        member = note + " Tags: atp.Splitkey=providedData"
+        assert BswDataSendPolicy.__doc__.strip() == note
+        assert BswDataSendPolicy.__init__.__doc__ is None
+        assert " ".join(BswDataSendPolicy.getProvidedDataRef.__doc__.split()) == member
+        assert " ".join(BswDataSendPolicy.setProvidedDataRef.__doc__.split()) == member + " A None value is a no-op and does not overwrite an existing providedDataRef."
 
     def test_initialization(self):
         policy = BswDataSendPolicy()

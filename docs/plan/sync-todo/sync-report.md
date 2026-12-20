@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 908 | 46.0% |
+| [x] Done | 912 | 46.2% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
-| [ ] Implemented | 90 | 4.6% |
+| [ ] Implemented | 86 | 4.4% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 26 | 1.3% |
 
@@ -167,7 +167,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswCompositionTiming`                                  | R23-11               | [ ] Deferred| N/A                                      | Group35          |
 | `BswDataReceivedEvent`                                  | R23-11               | [x] Done    | e316f1e6ea                               | Group13          |
 | `BswDataReceptionPolicy`                                | R23-11               | [x] Done    | 893f5df32e                               | Group13          |
-| `BswDataSendPolicy`                                     | AUTOSAR_00052.xsd    | [ ] Implemented| ccacff4a64                               | Group4           |
+| `BswDataSendPolicy`                                     | R26-11               | [x] Done    | ccacff4a64                               | Group4           |
 | `BswDebugInfo`                                          | R4.1.3               | [x] Done    | 0949c1468b                               | Group37          |
 | `BswDirectCallPoint`                                    | R23-11               | [x] Done    | 518ebf6a09                               | Group13          |
 | `BswDistinguishedPartition`                             | R23-11               | [x] Done    | 80d341994f                               | Group22          |
@@ -183,7 +183,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswInternalBehavior`                                   | R23-11               | [x] Done    | 89a7231799                               | Group4           |
 | `BswInternalTriggerOccurredEvent`                       | R23-11               | [x] Done    | caffd21921                               | Group13          |
 | `BswInternalTriggeringPoint`                            | R23-11               | [x] Done    | f67e3865ef                               | Group13          |
-| `BswInternalTriggeringPointPolicy`                      | AUTOSAR_00052.xsd    | [ ] Implemented| 2bb8413910                               | Group4           |
+| `BswInternalTriggeringPointPolicy`                      | R26-11               | [x] Done    | 2bb8413910                               | Group4           |
 | `BswInterruptCategory`                                  | R23-11               | [x] Done    | 87a572d24b                               | Group22          |
 | `BswInterruptEntity`                                    | R23-11               | [x] Done    | f19be09d07                               | Group13          |
 | `BswInterruptEvent`                                     | R23-11               | [x] Done    | acf1e772ac                               | Group22          |
@@ -203,10 +203,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswModuleTiming`                                       | R23-11               | [ ] Deferred| N/A                                      | Group35          |
 | `BswOperationInvokedEvent`                              | R23-11               | [x] Done    | dc465f6b33                               | Group22          |
 | `BswOsTaskExecutionEvent`                               | R23-11               | [x] Done    | 2b4b89810a                               | Group22          |
-| `BswParameterPolicy`                                    | AUTOSAR_00052.xsd    | [ ] Implemented| eceaef9296                               | Group4           |
+| `BswParameterPolicy`                                    | R26-11               | [x] Done    | eceaef9296                               | Group4           |
 | `BswPerInstanceMemoryPolicy`                            | R26-11               | [x] Done    | b89ad783a3                               | Group4           |
 | `BswQueuedDataReceptionPolicy`                          | R23-11               | [x] Done    | 254de705ea                               | Group13          |
-| `BswReleasedTriggerPolicy`                              | AUTOSAR_00052.xsd    | [ ] Implemented| 04498e5b27                               | Group4           |
+| `BswReleasedTriggerPolicy`                              | R26-11               | [x] Done    | 04498e5b27                               | Group4           |
 | `BswSchedulableEntity`                                  | R23-11               | [x] Done    | d2e2d7903d                               | Group22          |
 | `BswScheduleEvent`                                      | R23-11               | [x] Done    | 46ce237162                               | Group22          |
 | `BswSchedulerNamePrefix`                                | R23-11               | [x] Done    | 2a4f60c8c4                               | Group22          |
