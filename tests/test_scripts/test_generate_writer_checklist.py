@@ -31,9 +31,9 @@ def test_every_writer_method_has_a_row():
 
 
 def test_status_values_are_limited_and_correct():
-    statuses = {row[4] for row in generator.build_rows()}
+    statuses = {row[5] for row in generator.build_rows()}
     assert statuses <= {"correct", "incorrect", "other"}
-    counts = {status: sum(1 for row in generator.build_rows() if row[4] == status) for status in statuses}
+    counts = {status: sum(1 for row in generator.build_rows() if row[5] == status) for status in statuses}
     assert counts.get("incorrect", 0) == 0
     assert counts.get("other") == 4
 
@@ -42,6 +42,13 @@ def test_versions_come_from_model_checklists_and_can_list_several():
     rows = generator.build_rows()
     assert any("R4.3.1, R23-11" in row[3] for row in rows)
     assert any(row[3] == "—" for row in rows)
+
+
+def test_minimum_xsd_release_is_independent_of_model_version():
+    rows = generator.build_rows()
+    xcp = next(row for row in rows if row[1] == "`writeXcpPdu()`")
+    assert xcp[3] == "R4.1.3"
+    assert xcp[4] == "4.0.3"
 
 
 def test_validate_detects_a_stale_status(tmp_path):

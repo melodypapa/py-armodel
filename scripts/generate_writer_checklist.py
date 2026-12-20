@@ -105,14 +105,14 @@ def _writer_methods(path: Path, class_name: str) -> Dict[str, ast.FunctionDef]:
     return {node.name: node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name.startswith(("write", "set"))}
 
 
-def build_rows() -> List[Tuple[str, str, str, str, str]]:
-    groups, _elements, r403_groups = _xsd_maps()
+def build_rows() -> List[Tuple[str, str, str, str, str, str]]:
+    groups, elements, r403_groups = _xsd_maps()
     normalized = {group.replace("-", "").upper(): group for group in r403_groups}
     model_versions = _model_versions()
     base_methods = _writer_methods(BASE_PATH, "BaseARXMLWriterR4x")
     old_methods = _writer_methods(OLD_PATH, "ARXMLWriter")
 
-    rows: List[Tuple[str, str, str, str, str]] = []
+    rows: List[Tuple[str, str, str, str, str, str]] = []
     for name in sorted(set(base_methods) | set(old_methods)):
         node = base_methods.get(name) or old_methods[name]
         params = [arg.arg for arg in node.args.args if arg.arg != "self"]
@@ -128,6 +128,11 @@ def build_rows() -> List[Tuple[str, str, str, str, str]]:
         xsd_element = ", ".join("`%s`" % tag for tag in sorted(tags)) if tags else ("`%s` (group)" % group if group else "—")
 
         versions: Set[str] = set(model_versions.get(candidate or "", set()))
+
+        xsd_releases: Set[str] = set(groups.get(group, [])) | set(elements.get(group, []))
+        for tag in tags:
+            xsd_releases |= set(elements.get(tag, []))
+        min_xsd = sorted(xsd_releases, key=_release_sort_key)[0] if xsd_releases else "—"
 
         in_base = name in base_methods
         in_old = name in old_methods
@@ -146,6 +151,7 @@ def build_rows() -> List[Tuple[str, str, str, str, str]]:
                 "`%s()`" % name,
                 "`%s`" % (candidate or "—"),
                 ", ".join(sorted(versions, key=_release_sort_key)) if versions else "—",
+                min_xsd,
                 status,
             )
         )
@@ -156,7 +162,7 @@ def render_document() -> str:
     rows = build_rows()
     counts: Dict[str, int] = {}
     for row in rows:
-        counts[row[4]] = counts.get(row[4], 0) + 1
+        counts[row[5]] = counts.get(row[5], 0) + 1
     lines = [
         "# BaseARXMLWriterR4x writer model checklist (AUTOSAR 4.0.3)",
         "",
@@ -173,7 +179,11 @@ def render_document() -> str:
         "",
         "Versions come from the model class parity checklists: the `# Spec verified:` stamp and",
         "the trailing release token on each method line. All releases found for a class are",
-        "listed (for example `R23-11, R4.3.1`). A class with no checklist version shows `—`.",
+        "listed (for example `R4.3.1, R23-11`). A class with no checklist version shows `—`.",
+        "",
+        "`Minimum XSD release` is the earliest bundled XSD that declares the emitted element or",
+        "the class group. It is independent of the model checklist version: `XcpPdu` is stamped",
+        "`R4.1.3` in the model, but `XCP-PDU` is already in the 4.0.3 XSD.",
         "",
         "## Summary",
         "",
@@ -187,10 +197,10 @@ def render_document() -> str:
         "",
         "## Model checklist",
         "",
-        "| XSD element | Method | Model class | Versions | Status |",
-        "|---|---|---|---|---|",
+        "| XSD element | Method | Model class | Versions | Minimum XSD release | Status |",
+        "|---|---|---|---|---|---|",
     ]
-    lines += ["| %s | %s | %s | %s | %s |" % row for row in rows]
+    lines += ["| %s | %s | %s | %s | %s | %s |" % row for row in rows]
     lines += ["", ""]
     return "\n".join(lines)
 
