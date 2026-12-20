@@ -38,6 +38,12 @@ def test_status_values_are_limited_and_correct():
     assert counts.get("other") == 4
 
 
+def test_versions_come_from_model_checklists_and_can_list_several():
+    rows = generator.build_rows()
+    assert any("R4.3.1, R23-11" in row[3] for row in rows)
+    assert any(row[3] == "—" for row in rows)
+
+
 def test_validate_detects_a_stale_status(tmp_path):
     path = tmp_path / "checklist.md"
     path.write_text(generator.render_document(), encoding="utf-8")
