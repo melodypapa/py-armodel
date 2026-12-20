@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-WRITER_PATH = REPO_ROOT / "src/armodel/writer/arxml_writer.py"
+WRITER_PATH = REPO_ROOT / "src/armodel/writer/base/arxml_writer.py"
 BASE_PATH = REPO_ROOT / "src/armodel/writer/r4x/base_arxml_writer_r4x.py"
 XSD_PATH = REPO_ROOT / "src/armodel/validation/schemas/R4.0.3/AUTOSAR_4-0-3.xsd"
 GENERATOR_PATH = REPO_ROOT / "scripts/generate_version_writer_overrides.py"
@@ -153,7 +153,7 @@ def _report(move: List[str], stay: List[str]) -> None:
 
 def _against(ref: str) -> int:
     source = subprocess.check_output(
-        ["git", "show", "%s:src/armodel/writer/arxml_writer.py" % ref],
+        ["git", "show", "%s:src/armodel/writer/base/arxml_writer.py" % ref],
         cwd=str(REPO_ROOT),
         text=True,
     )

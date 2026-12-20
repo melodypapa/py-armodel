@@ -4,7 +4,7 @@ Status: approved design, not yet implemented (2026-12-19).
 
 ## Why
 
-`ARXMLWriter` (`src/armodel/writer/arxml_writer.py`) is the union of every release the package supports: 1,965 methods, of which `ARXMLWriterR4_3_1` and `ARXMLWriterR23_11` override 127 and 21 to drop elements their XSD marks as removed. The first 4.x release, R4.0.3, has no writer, and there is no class to hold what the 4.x writers share.
+`ARXMLWriter` (`src/armodel/writer/base/arxml_writer.py`) is the union of every release the package supports: 1,965 methods, of which `ARXMLWriterR4_3_1` and `ARXMLWriterR23_11` override 127 and 21 to drop elements their XSD marks as removed. The first 4.x release, R4.0.3, has no writer, and there is no class to hold what the 4.x writers share.
 
 This design adds that class. `BaseARXMLWriterR4x` receives the methods R4.0.3 uses, `ARXMLWriterR4_0_3` is its concrete leaf, and the two existing release writers become its children. It is a move only: nothing is trimmed, and no output changes. The R4.3.1 and R23-11 overrides are untouched, and a method that also writes elements 4.0.3 does not define moves unchanged.
 
@@ -102,7 +102,7 @@ An exception is corrected by hand in the move and listed in the PR description.
 
 `scripts/analyze_base_arxml_writer_r4x.py` replaces nothing and writes nothing.
 
-- Reads `src/armodel/writer/arxml_writer.py` and the hard-coded 4.0.3 XSD with `ast` and `xml.etree.ElementTree`; Python 3.8 compatible.
+- Reads `src/armodel/writer/base/arxml_writer.py` and the hard-coded 4.0.3 XSD with `ast` and `xml.etree.ElementTree`; Python 3.8 compatible.
 - Loads the generator by path, the way the generator loads `audit_class.py`, so it works when run as a script and when imported by a test.
 - Default output: the counts above and the two review lists. `--list move` and `--list stay` print the method names. `--json` prints the same for a test.
 - `--against <git-ref>` computes the selection on `arxml_writer.py` at that ref and compares it with where each method is defined now. It lists methods the ref selects that are still in `ARXMLWriter`, and methods in `BaseARXMLWriterR4x` the ref does not select. This is how the hand move is checked afterwards.
@@ -119,12 +119,12 @@ Its test, `tests/test_scripts/test_analyze_base_arxml_writer_r4x.py`, covers the
 
 ## Imports: what stays as it is
 
-**Correction to the approved design.** The design as discussed pruned from `arxml_writer.py` the imports that only moved methods use. Measurement rules that out: 83 of the 181 names the release writers import through `armodel.writer.arxml_writer` are among them, so pruning breaks `arxml_writer_r4_3_1.py` and `arxml_writer_r23_11.py`.
+**Correction to the approved design.** The design as discussed pruned from `arxml_writer.py` the imports that only moved methods use. Measurement rules that out: 83 of the 181 names the release writers import through `armodel.writer.base.arxml_writer` are among them, so pruning breaks `arxml_writer_r4_3_1.py` and `arxml_writer_r23_11.py`.
 
 Therefore:
 
 - The import block of `arxml_writer.py` stays byte-identical. The file keeps its ruff per-file ignores (`I001`, `E402`) and gains `F401`, because 692 of its 1,583 names are then used only through re-export.
-- ~~The base imports the 1,084 names it needs the same way the release writers do: `from armodel.writer.arxml_writer import (...)`.~~
+- ~~The base imports the 1,084 names it needs the same way the release writers do: `from armodel.writer.base.arxml_writer import (...)`.~~
 - ~~The release writers' imports do not change.~~
 
 **Post-implementation correction (method placement).** A follow-up checklist cross-referenced every
@@ -189,7 +189,7 @@ _WRITERS: Dict[str, Type[ARXMLWriter]] = {
 Rewrite, mechanical, in step 1:
 
 1. Every reference to `ARXMLWriter` in `tests/` that builds or inspects a writer becomes `ARXMLWriterR4_0_3`: the 3,012 constructions, the 33 `__new__` sites, the 8 `hasattr(ARXMLWriter, ...)` checks, and the `monkeypatch` and `inspect.getsource` sites. For a `hasattr` check this is also the stronger statement, because it covers the whole hierarchy.
-2. `from armodel.writer.arxml_writer import ARXMLWriter` becomes `from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3` (1,047 lines, and the one test that imports the name from `armodel`).
+2. `from armodel.writer.base.arxml_writer import ARXMLWriter` becomes `from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3` (1,047 lines, and the one test that imports the name from `armodel`).
 3. A reference used as a type stays `ARXMLWriter`: the 32 `-> ARXMLWriter` return annotations and the one `Type[ARXMLWriter]`. Those files keep the old import next to the new one.
 4. `test_arxml_io.py`: the fallback assertion at line 60 expects `ARXMLWriterR4_0_3`; a new assertion checks `create("4.0.3")` returns `ARXMLWriterR4_0_3` without a warning. The existing warning test keeps its count.
 

@@ -915,7 +915,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols.IEEE17
 from armodel.models.M2.MSR.AsamHdo.SpecialData import SdgContents
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import SlParagraph
 from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryP2
-from armodel.writer.abstract_arxml_writer import AbstractARXMLWriter
+from armodel.writer.base.abstract_arxml_writer import AbstractARXMLWriter
 from armodel.release import DEFAULT_RELEASE, schema_location_for_release
 from armodel.validation import ARXMLValidator
 from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import ARList, Item, ListEnum

@@ -13,7 +13,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DateTime,
     String,
 )
-from armodel.writer.abstract_arxml_writer import AbstractARXMLWriter
+from armodel.writer.base.abstract_arxml_writer import AbstractARXMLWriter
 
 
 class ConcreteARObject(ARObject):

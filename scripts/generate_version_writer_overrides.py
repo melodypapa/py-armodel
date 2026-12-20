@@ -32,7 +32,7 @@ except ImportError:  # Python 3.8
     from astunparse import unparse as _unparse  # type: ignore[import-not-found]
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-BASE_WRITER = REPO_ROOT / "src/armodel/writer/arxml_writer.py"
+BASE_WRITER = REPO_ROOT / "src/armodel/writer/base/arxml_writer.py"
 BASE_WRITER_R4X = REPO_ROOT / "src/armodel/writer/r4x/base_arxml_writer_r4x.py"
 VERSION_WRITERS: Dict[str, Path] = {
     "R4.3.1": REPO_ROOT / "src/armodel/writer/r4x/arxml_writer_r4_3_1.py",
@@ -674,11 +674,11 @@ def _direct_import_lines(names: Set[str]) -> List[str]:
                     defined.add(target.id)
         elif isinstance(node, (ast.ClassDef, ast.FunctionDef)):
             defined.add(node.name)
-    order.append("armodel.writer.arxml_writer")
+    order.append("armodel.writer.base.arxml_writer")
     rendered: List[str] = []
     for module in order:
         group = sorted(
-            {name for name in names if sources.get(name, "armodel.writer.arxml_writer") == module},
+            {name for name in names if sources.get(name, "armodel.writer.base.arxml_writer") == module},
             key=_import_sort_key,
         )
         if not group:
@@ -698,7 +698,7 @@ def _merge_imports(text: str, needed: Set[str], path: Path) -> str:
     lines = text.splitlines()
     merge_at = None
     for index, line in enumerate(lines):
-        if line.startswith("from armodel.writer.arxml_writer import "):
+        if line.startswith("from armodel.writer.base.arxml_writer import "):
             merge_at = index
             break
     if merge_at is None:
@@ -723,7 +723,7 @@ def _merge_imports(text: str, needed: Set[str], path: Path) -> str:
     else:
         existing = [name.strip() for name in lines[merge_at].split("import", 1)[1].split(",") if name.strip()]
     combined = sorted({name for name in existing if name in referenced} | set(extra), key=_import_sort_key)
-    replacement = ["from armodel.writer.arxml_writer import ("] + ["    %s," % name for name in combined] + [")"]
+    replacement = ["from armodel.writer.base.arxml_writer import ("] + ["    %s," % name for name in combined] + [")"]
     return "\n".join(lines[:merge_at] + replacement + lines[end + 1 :]) + "\n"
 
 

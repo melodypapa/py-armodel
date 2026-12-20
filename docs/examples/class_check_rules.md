@@ -2600,7 +2600,7 @@ call is written as its own statement on the receiver.
 
 Check:
 - [ ] In `src/armodel/parser/arxml_parser.py` and
-      `src/armodel/writer/arxml_writer.py` (and the abstract bases / sibling
+      `src/armodel/writer/base/arxml_writer.py` (and the abstract bases / sibling
       parsers under `src/armodel/parser/`), no statement chains two or more
       `set`/`create`/`add` calls on one receiver. `obj.setA(x).setB(y)` is a
       violation, as is a multi-line chain that wraps an argument across lines
@@ -2659,12 +2659,12 @@ Verification:
 - Grep the parser and writer for the chain pattern (must return nothing):
   ```bash
   grep -nE '(^|[^.a-zA-Z_])([a-zA-Z_][a-zA-Z0-9_]*)\.(set|create|add)[A-Z][a-zA-Z0-9_]*\([^)]*\)\.(set|create|add)' \
-      src/armodel/parser/arxml_parser.py src/armodel/writer/arxml_writer.py
+      src/armodel/parser/arxml_parser.py src/armodel/writer/base/arxml_writer.py
   ```
 - Grep for the document-factory chain (must return nothing):
   ```bash
   grep -nE 'AUTOSAR\.getInstance\(\)\.' \
-      src/armodel/parser/arxml_parser.py src/armodel/writer/arxml_writer.py
+      src/armodel/parser/arxml_parser.py src/armodel/writer/base/arxml_writer.py
   ```
 - After any parser/writer edit, run `npm run ruff-check`, `npm run black-check`,
   and the full suite (`python scripts/run_tests.py`). Enforcing this rule is a

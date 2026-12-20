@@ -9,7 +9,7 @@ from armodel.parser.arxml_parser import ARXMLParser
 from armodel.parser.arxml_parser_r4_3_1 import ARXMLParserR4_3_1
 from armodel.parser.arxml_parser_r23_11 import ARXMLParserR23_11
 from armodel.release import DEFAULT_RELEASE, release_from_schema_location
-from armodel.writer.arxml_writer import ARXMLWriter
+from armodel.writer.base.arxml_writer import ARXMLWriter
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 from armodel.writer.r4x.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
 from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11

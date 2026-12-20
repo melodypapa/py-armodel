@@ -441,7 +441,7 @@ from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import (
 )
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageOverviewParagraph, MultiLanguagePlainText, MultiLanguageVerbatim
 from armodel.models.M2.MSR.Documentation.TextModel.SingleLanguageData import SingleLanguageLongName
-from armodel.writer.arxml_writer import VALUE_ACCESS_CLASS_TO_TAG, ARXMLWriter
+from armodel.writer.base.arxml_writer import VALUE_ACCESS_CLASS_TO_TAG, ARXMLWriter
 
 
 class BaseARXMLWriterR4x(ARXMLWriter):

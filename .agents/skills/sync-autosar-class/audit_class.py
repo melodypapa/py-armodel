@@ -191,14 +191,14 @@ _REPO_ROOT = Path(__file__).resolve().parents[3]
 MODELS_DIR = Path("src/armodel/models")
 PARSER = Path("src/armodel/parser/arxml_parser.py")
 ABSTRACT_PARSER = Path("src/armodel/parser/abstract_arxml_parser.py")
-WRITER = Path("src/armodel/writer/arxml_writer.py")
+WRITER = Path("src/armodel/writer/base/arxml_writer.py")
 BASE_WRITER_R4X = Path("src/armodel/writer/r4x/base_arxml_writer_r4x.py")
 WRITER_FILES = (WRITER, BASE_WRITER_R4X)
 # The shared base helpers (`readARObject` / `writeARObject` and friends) live on
 # the abstract classes, so helper *existence* has to consider both modules —
 # otherwise an `ARObject` subclass looks like it has no inherited level to call.
 ABSTRACT_PARSER = Path("src/armodel/parser/abstract_arxml_parser.py")
-ABSTRACT_WRITER = Path("src/armodel/writer/abstract_arxml_writer.py")
+ABSTRACT_WRITER = Path("src/armodel/writer/base/abstract_arxml_writer.py")
 VERSION_WRITERS = {
     "R4.3.1": Path("src/armodel/writer/r4x/arxml_writer_r4_3_1.py"),
     "R23-11": Path("src/armodel/writer/r4x/arxml_writer_r23_11.py"),

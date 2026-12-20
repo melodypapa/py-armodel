@@ -6,7 +6,7 @@ This section documents the writer API for generating ARXML files.
 Main Writer Class
 -----------------
 
-.. autoclass:: armodel.writer.arxml_writer.ARXMLWriter
+.. autoclass:: armodel.writer.base.arxml_writer.ARXMLWriter
    :no-index:
    :members:
    :undoc-members:
@@ -15,7 +15,7 @@ Main Writer Class
 Abstract Writer
 ---------------
 
-.. autoclass:: armodel.writer.abstract_arxml_writer.AbstractARXMLWriter
+.. autoclass:: armodel.writer.base.abstract_arxml_writer.AbstractARXMLWriter
    :no-index:
    :members:
    :undoc-members:
