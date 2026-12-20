@@ -2333,7 +2333,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 for map_element in mappings:
                     self.writeFMFeatureMapElement(mappings_tag, map_element)
 
-    def setShortNameFragment(self, element: ET.Element, fragment: ShortNameFragment):
+    def writeShortNameFragment(self, element: ET.Element, fragment: ShortNameFragment):
         if fragment is not None:
             child_element = ET.SubElement(element, "SHORT-NAME-FRAGMENT")
             self.writeARObject(child_element, fragment)
@@ -2344,13 +2344,13 @@ class ARXMLWriter(AbstractARXMLWriter):
         if fragments is not None and len(fragments) > 0:
             child_element = ET.SubElement(element, "SHORT-NAME-FRAGMENTS")
             for fragment in fragments:
-                self.setShortNameFragment(child_element, fragment)
+                self.writeShortNameFragment(child_element, fragment)
 
     def writeSlParagraph(self, parent: ET.Element, paragraph: SlParagraph):
         element = ET.SubElement(parent, "SL-PARAGRAPH")
         self.writeSlParagraphContent(element, paragraph)
 
-    def setFileInfoComment(self, element: ET.Element, file_info_comment: Optional[FileInfoComment]):
+    def writeFileInfoComment(self, element: ET.Element, file_info_comment: Optional[FileInfoComment]):
         if file_info_comment is not None:
             child_element = ET.SubElement(element, "FILE-INFO-COMMENT")
             self.writeARObject(child_element, file_info_comment)
@@ -2358,7 +2358,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             if len(sdgs) > 0:
                 sdgs_tag = ET.SubElement(child_element, "SDGS")
                 for sdg in sdgs:
-                    self.setSdg(sdgs_tag, sdg)
+                    self.writeSdg(sdgs_tag, sdg)
 
     def writeTransmissionComSpecProps(self, element: ET.Element, props: Optional[TransmissionComSpecProps]):
         if props is not None:
@@ -2504,7 +2504,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeARObject(child_element, msr_query_p2)
             msrQueryProps_value = msr_query_p2.getMsrQueryProps()
             if msrQueryProps_value is not None:
-                self.setMsrQueryProps(child_element, msrQueryProps_value)
+                self.writeMsrQueryProps(child_element, msrQueryProps_value)
             self.writeDocumentationBlock(child_element, "MSR-QUERY-RESULT-P-2", msr_query_p2.getMsrQueryResultP2())
 
     def setSwValueBlockSizeMults(self, element: ET.Element, mults: List[Numerical]):
@@ -3348,7 +3348,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "RUNTIME-ERROR")
         self.writeTracedFailure(child_element, failure)
 
-    def setPossibleErrorReaction(self, element: ET.Element, reaction: PossibleErrorReaction):
+    def writePossibleErrorReaction(self, element: ET.Element, reaction: PossibleErrorReaction):
         child_element = ET.SubElement(element, "POSSIBLE-ERROR-REACTION")
         self.writeIdentifiable(child_element, reaction)
         self.setChildElementOptionalPositiveInteger(child_element, "REACTION-CODE", cast(Integer, reaction.getReactionCode()))
@@ -3360,7 +3360,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if len(reactions) > 0:
             wrapper = ET.SubElement(child_element, "POSSIBLE-ERROR-REACTIONS")
             for reaction in reactions:
-                self.setPossibleErrorReaction(wrapper, reaction)
+                self.writePossibleErrorReaction(wrapper, reaction)
 
     def writeErrorTracerNeeds(self, element: ET.Element, needs: ErrorTracerNeeds):
         # self.logger.debug("Write ErrorTracerNeeds %s" % needs.getShortName())
@@ -3507,7 +3507,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             if len(sdgs) > 0:
                 sdgs_element = ET.SubElement(child_element, "SDGS")
                 for sdg in sdgs:
-                    self.setSdg(sdgs_element, sdg)
+                    self.writeSdg(sdgs_element, sdg)
             self.writeVariationPointCapable(child_element, hook)
 
     def writeRptProfile(self, element: ET.Element, profile: Optional[RptProfile]):
@@ -3639,7 +3639,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if sdgs:
             sdgs_element = ET.SubElement(element, "SDGS")
             for sdg in sdgs:
-                self.setSdg(sdgs_element, sdg)
+                self.writeSdg(sdgs_element, sdg)
 
     def writeGenericModelReference(self, element: ET.Element, model_reference: GenericModelReference):
         self.writeARObject(element, model_reference)
@@ -3669,7 +3669,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if sdgs:
             sdgs_element = ET.SubElement(element, "SDGS")
             for sdg in sdgs:
-                self.setSdg(sdgs_element, sdg)
+                self.writeSdg(sdgs_element, sdg)
         self.setChildElementOptionalRefType(element, "ECUC-DEFINITION-REF", io_element.getEcucDefinitionRef())
         engineering_object = io_element.getEngineeringObject()
         if engineering_object is not None:
@@ -3691,7 +3691,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if sdgs:
             sdgs_element = ET.SubElement(element, "SDGS")
             for sdg in sdgs:
-                self.setSdg(sdgs_element, sdg)
+                self.writeSdg(sdgs_element, sdg)
         self.writeVariationPoint(element, environment.getVariationPoint())
 
     def writeBuildAction(self, element: ET.Element, action: BuildAction):
@@ -5027,7 +5027,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             if len(groups) > 0:
                 wrapper = ET.SubElement(child_element, "PDU-ACTIVATION-ROUTING-GROUPS")
                 for activation_group in groups:
-                    self.setPduActivationRoutingGroup(wrapper, activation_group)
+                    self.writePduActivationRoutingGroup(wrapper, activation_group)
             self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", cast(Integer, group.getPriority()))
             self.writeConsumedEventGroupRoutingGroupRefs(child_element, group)
             self.setSdClientConfig(child_element, "SD-CLIENT-CONFIG", group.getSdClientConfig())
@@ -5071,7 +5071,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         group = instance.getMethodActivationRoutingGroup()
         if group is not None:
             wrapper = ET.SubElement(element, "METHOD-ACTIVATION-ROUTING-GROUPS")
-            self.setPduActivationRoutingGroup(wrapper, group)
+            self.writePduActivationRoutingGroup(wrapper, group)
 
     def writeConsumedProvidedServiceInstanceGroup(self, element: ET.Element, group: ConsumedProvidedServiceInstanceGroup):
         if group is not None:
@@ -5235,7 +5235,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             if len(groups) > 0:
                 groups_tag = ET.SubElement(child_element, "PDU-ACTIVATION-ROUTING-GROUPS")
                 for group in groups:
-                    self.setPduActivationRoutingGroup(groups_tag, group)
+                    self.writePduActivationRoutingGroup(groups_tag, group)
 
             refs = handler.getRoutingGroupRefs()
             if len(refs) > 0:
@@ -6857,7 +6857,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.setChildElementOptionalLiteral(dns_element, "DNS-SERVER-ADDRESS", address)
             self.setChildElementOptionalLiteral(child_element, "NETWORK-MASK", config.getNetworkMask())
 
-    def setPduActivationRoutingGroup(self, element: ET.Element, group: PduActivationRoutingGroup):
+    def writePduActivationRoutingGroup(self, element: ET.Element, group: PduActivationRoutingGroup):
         if group is not None:
             child_element = ET.SubElement(element, "PDU-ACTIVATION-ROUTING-GROUP")
             self.writeIdentifiable(child_element, group)
@@ -8358,7 +8358,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if algorithm is not None:
             debounce_algorithm_element = ET.SubElement(child_element, "DEBOUNCE-ALGORITHM")
             if isinstance(algorithm, DiagEventDebounceCounterBased):
-                self.setDiagEventDebounceCounterBased(debounce_algorithm_element, algorithm)
+                self.writeDiagEventDebounceCounterBased(debounce_algorithm_element, algorithm)
             elif isinstance(algorithm, DiagEventDebounceMonitorInternal):
                 self.setDiagEventDebounceMonitorInternal(debounce_algorithm_element, algorithm)
             elif isinstance(algorithm, DiagEventDebounceTimeBased):
@@ -11078,12 +11078,12 @@ class ARXMLWriter(AbstractARXMLWriter):
         root.attrib["xmlns:xsi"] = "http://www.w3.org/2001/XMLSchema-instance"
         root.attrib["xsi:schemaLocation"] = schema_location
 
-        self.setAdminData(root, document.getAdminData())
+        self.writeAdminData(root, document.getAdminData())
         if self._legacy_namespace:
             # Legacy R3.x root sequence is ADMIN-DATA -> TOP-LEVEL-PACKAGES only
             self.writeTopLevelARPackages(root, document.getARPackages())
         else:
-            self.setFileInfoComment(root, document.getFileInfoComment())
+            self.writeFileInfoComment(root, document.getFileInfoComment())
             self.writeDocumentationBlock(root, "INTRODUCTION", document.getIntroduction())
             self.writeARPackages(root, document.getARPackages())
 
@@ -11121,7 +11121,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if len(sdgs) > 0:
             sdgs_tag = ET.SubElement(parent, "SDGS")
             for sdg in sdgs:
-                self.setSdg(sdgs_tag, sdg)
+                self.writeSdg(sdgs_tag, sdg)
 
     def setChildLimitElement(self, element: ET.Element, key: str, limit: Optional[Limit]):
         if limit is not None:
@@ -11208,7 +11208,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             element.attrib["UUID"] = uuid_value.getValue()
         self.setMultiLanguageOverviewParagraph(element, "DESC", identifiable.getDesc())
         self.setChildElementOptionalCategoryString(element, "CATEGORY", identifiable.getCategory())
-        self.setAdminData(element, identifiable.getAdminData())
+        self.writeAdminData(element, identifiable.getAdminData())
         self.writeDocumentationBlock(element, "INTRODUCTION", identifiable.getIntroduction())
         self.setAnnotations(element, identifiable.getAnnotations())
         if write_variation_point and isinstance(identifiable, VariationPointCapable):
@@ -11504,7 +11504,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setMlFigures(element, "FIGURE", block.getFigures())
             self.setNote(element, block.getNote())
             self.setTraceableText(element, "TRACE", block.getTrace())
-            self.setStructuredReq(element, block.getStructuredReq())
+            self.writeStructuredReq(element, block.getStructuredReq())
 
     def setTraceableTable(self, element: ET.Element, key: str, traceable_table: Optional[TraceableTable]):
         if traceable_table is not None:
@@ -11586,8 +11586,8 @@ class ARXMLWriter(AbstractARXMLWriter):
                 child_element = ET.SubElement(rules_tag, "DATA-CONSTR-RULE")
                 self.writeARObject(child_element, rule)
                 self.setChildElementOptionalIntegerValue(child_element, "CONSTR-LEVEL", rule.getConstrLevel())
-                self.setPhysConstrs(child_element, rule.getPhysConstrs())
-                self.setInternalConstrs(child_element, rule.getInternalConstrs())
+                self.writePhysConstrs(child_element, rule.getPhysConstrs())
+                self.writeInternalConstrs(child_element, rule.getInternalConstrs())
 
     def writeSwcInternalBehaviorEvents(self, element: ET.Element, parent: SwcInternalBehavior):
         events = parent.getRteEvents()
@@ -12279,7 +12279,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 else:
                     self.notImplemented("Unsupported ServiceDependency <%s>" % type(dependency))
 
-    def setIncludedDataTypeSets(self, element: ET.Element, sets: List[IncludedDataTypeSet]):
+    def writeIncludedDataTypeSets(self, element: ET.Element, sets: List[IncludedDataTypeSet]):
         if len(sets) > 0:
             include_data_type_sets_tag = ET.SubElement(element, "INCLUDED-DATA-TYPE-SETS")
             for set in sets:
@@ -12668,7 +12668,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "MODE-SENDER-POLICYS")
             for policy in policies:
                 if isinstance(policy, BswModeSenderPolicy):
-                    self.setBswModeSenderPolicy(child_element, policy)
+                    self.writeBswModeSenderPolicy(child_element, policy)
                 else:
                     self.notImplemented("Unsupported ModeSenderPolicy type <%s>." % type(policy))
 
@@ -12722,7 +12722,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             policies_tag = ET.SubElement(element, "MODE-RECEIVER-POLICYS")
             for policy in policies:
                 if isinstance(policy, BswModeReceiverPolicy):
-                    self.setBswModeReceiverPolicy(policies_tag, policy)
+                    self.writeBswModeReceiverPolicy(policies_tag, policy)
                 else:
                     self.notImplemented("Unsupported ModeReceiverPolicy <%s>" % type(policy))
 
@@ -12742,7 +12742,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             implementations_tag = ET.SubElement(element, "TRIGGER-DIRECT-IMPLEMENTATIONS")
             for implementation in implementations:
                 if isinstance(implementation, BswTriggerDirectImplementation):
-                    self.setBswTriggerDirectImplementation(implementations_tag, implementation)
+                    self.writeBswTriggerDirectImplementation(implementations_tag, implementation)
                 else:
                     self.notImplemented("Unsupported TriggerDirectImplementation <%s>" % type(implementation))
 
@@ -13014,7 +13014,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if len(mode_declarations) > 0:
             child_element = ET.SubElement(element, "MODE-DECLARATIONS")
             for mode_declaration in mode_declarations:
-                self.setModeDeclaration(child_element, mode_declaration)
+                self.writeModeDeclaration(child_element, mode_declaration)
 
     def writeModeErrorBehavior(self, element: ET.Element, key: str, behavior: Optional[ModeErrorBehavior]):
         if behavior is None:
@@ -14027,7 +14027,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "INSTANCES")
             for instance in instances:
                 if isinstance(instance, FlatInstanceDescriptor):
-                    self.setFlatInstanceDescriptor(child_element, instance)
+                    self.writeFlatInstanceDescriptor(child_element, instance)
                 else:
                     self.notImplemented("Unsupported Flat Map Instances <%s>" % type(instance))
 
@@ -15383,7 +15383,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 else:
                     self.notImplemented("Unsupported ARPackage <%s>" % type(pkg))
 
-    def setAdminData(self, element: ET.Element, admin_data: Optional[AdminData]):
+    def writeAdminData(self, element: ET.Element, admin_data: Optional[AdminData]):
         if admin_data is not None:
             self.logger.debug("Write AdminData")
             child_element = ET.SubElement(element, "ADMIN-DATA")
@@ -15535,7 +15535,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalRefType(child_element, "IMPLEMENTATION-ARRAY-ELEMENT-REF", indexed.getImplementationArrayElementRef())
             self.setChildElementOptionalIntegerValue(child_element, "INDEX", indexed.getIndex())
 
-    def setInternalConstrs(self, element: ET.Element, constrs: Optional[InternalConstrs]):
+    def writeInternalConstrs(self, element: ET.Element, constrs: Optional[InternalConstrs]):
         if constrs is not None:
             constrs_tag = ET.SubElement(element, "INTERNAL-CONSTRS")
             self.writeARObject(constrs_tag, constrs)
@@ -15587,7 +15587,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeARObject(child_element, response)
             self.setChildElementOptionalRefType(child_element, "RESPONSE-ERROR-REF", response.getResponseErrorRef())
 
-    def setModeDeclaration(self, element: ET.Element, mode_declaration: ModeDeclaration):
+    def writeModeDeclaration(self, element: ET.Element, mode_declaration: ModeDeclaration):
         child_element = ET.SubElement(element, "MODE-DECLARATION")
         self.writeIdentifiable(child_element, mode_declaration, write_variation_point=False)
         self.setChildElementOptionalPositiveInteger(child_element, "VALUE", cast(Integer, mode_declaration.getValue()))
@@ -15599,7 +15599,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeARObject(child_element, request)
             self.setChildElementOptionalTimeValue(child_element, "TIMEOUT", request.getTimeout())
 
-    def setPhysConstrs(self, element: ET.Element, constrs: Optional[PhysConstrs]):
+    def writePhysConstrs(self, element: ET.Element, constrs: Optional[PhysConstrs]):
         if constrs is not None:
             child_element = ET.SubElement(element, "PHYS-CONSTRS")
             self.writeARObject(child_element, constrs)
@@ -15665,7 +15665,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalRefType(child_element, "CONTEXT-R-PORT-REF", iref.getContextRPortRef())
             self.setChildElementOptionalRefType(child_element, "TARGET-DATA-ELEMENT-REF", iref.getTargetDataElementRef())
 
-    def setResourceConsumption(self, element: ET.Element, consumption: Optional[ResourceConsumption]):
+    def writeResourceConsumption(self, element: ET.Element, consumption: Optional[ResourceConsumption]):
         if consumption is not None:
             child_element = ET.SubElement(element, "RESOURCE-CONSUMPTION")
             self.writeIdentifiable(child_element, consumption)
@@ -15703,7 +15703,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             if validity_value is not None:
                 child_element.set("VALIDITY", validity_value.getValue())
 
-    def setSdg(self, element: ET.Element, sdg: Optional[Sdg]):
+    def writeSdg(self, element: ET.Element, sdg: Optional[Sdg]):
         if sdg is not None:
             child_element = ET.SubElement(element, "SDG")
             self.writeARObject(child_element, sdg)
@@ -15714,7 +15714,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             contents = sdg.getSdgContentsType()
             if contents is not None:
                 for sdg_item in contents.getSdgs():
-                    self.setSdg(child_element, sdg_item)
+                    self.writeSdg(child_element, sdg_item)
                 self.writeSds(child_element, contents)
                 self.writeSdfs(child_element, contents)
                 self.writeSdgSdxRefs(child_element, contents)
@@ -15755,7 +15755,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         else:
             self.notImplemented("Unsupported SubElementRef <%s>" % type(sub_element_ref).__name__)
 
-    def setSwAxisGeneric(self, element: ET.Element, axis: Optional[SwAxisGeneric]):
+    def writeSwAxisGeneric(self, element: ET.Element, axis: Optional[SwAxisGeneric]):
         if axis is not None:
             child_element = ET.SubElement(element, "SW-AXIS-GENERIC")
             self.writeARObject(child_element, axis)
@@ -15763,9 +15763,9 @@ class ARXMLWriter(AbstractARXMLWriter):
             if axis.getSwGenericAxisParams():
                 params_wrapper = ET.SubElement(child_element, "SW-GENERIC-AXIS-PARAMS")
                 for param in axis.getSwGenericAxisParams():
-                    self.setSwGenericAxisParam(params_wrapper, param)
+                    self.writeSwGenericAxisParam(params_wrapper, param)
 
-    def setSwAxisGrouped(self, element: ET.Element, props: SwAxisGrouped):
+    def writeSwAxisGrouped(self, element: ET.Element, props: SwAxisGrouped):
         child_element = ET.SubElement(element, "SW-AXIS-GROUPED")
         self.writeARObject(child_element, props)
         self.writeSwCalprmAxisTypeProps(child_element, props)
@@ -15773,7 +15773,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalLiteral(child_element, "SW-AXIS-INDEX", props.getSwAxisIndex())
         self.writeSwCalprmRefProxyContent(child_element, props.getSwCalprmRef())
 
-    def setSwAxisIndividual(self, element: ET.Element, props: SwAxisIndividual):
+    def writeSwAxisIndividual(self, element: ET.Element, props: SwAxisIndividual):
         child_element = ET.SubElement(element, "SW-AXIS-INDIVIDUAL")
         self.writeARObject(child_element, props)
         self.writeSwCalprmAxisTypeProps(child_element, props)
@@ -15789,9 +15789,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalRefType(child_element, "DATA-CONSTR-REF", props.getDataConstrRef())
         swAxisGeneric_value = props.getSwAxisGeneric()
         if swAxisGeneric_value is not None:
-            self.setSwAxisGeneric(child_element, swAxisGeneric_value)
+            self.writeSwAxisGeneric(child_element, swAxisGeneric_value)
 
-    def setSwBitRepresentation(self, element: ET.Element, bit_representation: Optional[SwBitRepresentation]):
+    def writeSwBitRepresentation(self, element: ET.Element, bit_representation: Optional[SwBitRepresentation]):
         if bit_representation is not None:
             child_element = ET.SubElement(element, "SW-BIT-REPRESENTATION")
             self.writeARObject(child_element, bit_representation)
@@ -15806,9 +15806,9 @@ class ARXMLWriter(AbstractARXMLWriter):
             axis_props = axis.getSwCalprmAxisTypeProps()
             if axis_props is not None:
                 if isinstance(axis_props, SwAxisIndividual):
-                    self.setSwAxisIndividual(child_element, axis_props)
+                    self.writeSwAxisIndividual(child_element, axis_props)
                 elif isinstance(axis_props, SwAxisGrouped):
-                    self.setSwAxisGrouped(child_element, axis_props)
+                    self.writeSwAxisGrouped(child_element, axis_props)
                 else:
                     self.notImplemented("Unsupported SwCalprmAxisTypeProps %s" % type(axis_props))
             self.setChildElementOptionalEnumValue(child_element, "SW-CALIBRATION-ACCESS", axis.getSwCalibrationAccess())
@@ -15835,15 +15835,15 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalRefType(conditional_tag, "SW-ADDR-METHOD-REF", props.getSwAddrMethodRef())
             self.setChildElementOptionalLiteral(conditional_tag, "SW-ALIGNMENT", props.getSwAlignment())
             self.setChildElementOptionalRefType(conditional_tag, "BASE-TYPE-REF", props.getBaseTypeRef())
-            self.setSwBitRepresentation(conditional_tag, props.getSwBitRepresentation())
+            self.writeSwBitRepresentation(conditional_tag, props.getSwBitRepresentation())
             self.setChildElementOptionalEnumValue(conditional_tag, "SW-CALIBRATION-ACCESS", props.getSwCalibrationAccess())
             self.setChildElementOptionalNumericalValue(conditional_tag, "SW-VALUE-BLOCK-SIZE", props.getSwValueBlockSize())
             self.setSwCalprmAxisSet(conditional_tag, "SW-CALPRM-AXIS-SET", props.getSwCalprmAxisSet())
-            self.setSwTextProps(conditional_tag, props.getSwTextProps())
+            self.writeSwTextProps(conditional_tag, props.getSwTextProps())
             self.setSwComparisonVariables(conditional_tag, props.getSwComparisonVariables())
             self.setChildElementOptionalRefType(conditional_tag, "COMPU-METHOD-REF", props.getCompuMethodRef())
             self.setChildElementOptionalRefType(conditional_tag, "DATA-CONSTR-REF", props.getDataConstrRef())
-            self.setSwDataDependency(conditional_tag, props.getSwDataDependency())
+            self.writeSwDataDependency(conditional_tag, props.getSwDataDependency())
             self.setChildElementOptionalLiteral(conditional_tag, "DISPLAY-FORMAT", props.getDisplayFormat())
             self.setChildElementOptionalRefType(conditional_tag, "IMPLEMENTATION-DATA-TYPE-REF", props.getImplementationDataTypeRef())
             self.setSwHostVariable(conditional_tag, props.getSwHostVariable())
@@ -15859,7 +15859,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalRefType(conditional_tag, "UNIT-REF", props.getUnitRef())
             self.setChildElementOptionalRefType(conditional_tag, "VALUE-AXIS-DATA-TYPE-REF", props.getValueAxisDataTypeRef())
 
-    def setSwDataDependency(self, element: ET.Element, dependency: Optional[SwDataDependency]):
+    def writeSwDataDependency(self, element: ET.Element, dependency: Optional[SwDataDependency]):
         if dependency is not None:
             dependency_element = ET.SubElement(element, "SW-DATA-DEPENDENCY")
             self.writeARObject(dependency_element, dependency)
@@ -15878,14 +15878,14 @@ class ARXMLWriter(AbstractARXMLWriter):
                 self.writeSwCalprmRefProxyContent(args_element, args.getSwCalprmRef())
                 self.writeSwVariableRefProxyContent(args_element, args.getSwVariable())
 
-    def setSwGenericAxisParam(self, element: ET.Element, param: SwGenericAxisParam):
+    def writeSwGenericAxisParam(self, element: ET.Element, param: SwGenericAxisParam):
         param_element = ET.SubElement(element, "SW-GENERIC-AXIS-PARAM")
         self.writeARObject(param_element, param)
         self.setChildElementOptionalRefType(param_element, "SW-GENERIC-AXIS-PARAM-TYPE-REF", param.getSwGenericAxisParamTypeRef())
         for vf in param.getVfs():
             self.setChildElementOptionalNumericalValue(param_element, "VF", vf)
 
-    def setSwGenericAxisParamType(self, element: ET.Element, param_type: SwGenericAxisParamType):
+    def writeSwGenericAxisParamType(self, element: ET.Element, param_type: SwGenericAxisParamType):
         child_element = ET.SubElement(element, "SW-GENERIC-AXIS-PARAM-TYPE")
         self.writeIdentifiable(child_element, param_type)
         self.setChildElementOptionalRefType(child_element, "DATA-CONSTR-REF", param_type.getDataConstrRef())
@@ -15929,7 +15929,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setSwDataDefProps(child_element, "SW-DATA-DEF-PROPS", arg.getSwDataDefProps())
             self.writeVariationPointCapable(child_element, arg)
 
-    def setSwTextProps(self, element: ET.Element, props: Optional[SwTextProps]):
+    def writeSwTextProps(self, element: ET.Element, props: Optional[SwTextProps]):
         if props is not None:
             child_element = ET.SubElement(element, "SW-TEXT-PROPS")
             self.writeARObject(child_element, props)
@@ -16595,7 +16595,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setMultiLanguageOverviewParagraph(element, "DESC", desc.getDesc())
         self.setChildElementOptionalCategoryString(element, "CATEGORY", desc.getCategory())
         self.writeDocumentationBlock(element, "INTRODUCTION", desc.getIntroduction())
-        self.setAdminData(element, desc.getAdminData())
+        self.writeAdminData(element, desc.getAdminData())
 
     def writeDiagnosticEventNeeds(self, element: ET.Element, needs: DiagnosticEventNeeds):
         # self.logger.debug("Write DiagnosticEventNeeds %s" % needs.getShortName())
@@ -17254,7 +17254,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalLiteral(element, "PROGRAMMING-LANGUAGE", impl.getProgrammingLanguage())
         self.writeDependencyOnArtifacts(element, impl, "REQUIRED-ARTIFACTS", impl.getRequiredArtifacts())
         self.writeDependencyOnArtifacts(element, impl, "REQUIRED-GENERATOR-TOOLS", impl.getRequiredGeneratorTools())
-        self.setResourceConsumption(element, impl.getResourceConsumption())
+        self.writeResourceConsumption(element, impl.getResourceConsumption())
         self.setChildElementOptionalLiteral(element, "SW-VERSION", impl.getSwVersion())
         self.setChildElementOptionalRefType(element, "SWC-BSW-MAPPING-REF", impl.getSwcBswMappingRef())
         self.setChildElementOptionalLiteral(element, "USED-CODE-GENERATOR", impl.getUsedCodeGenerator())
@@ -18297,7 +18297,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             if len(param_types) > 0:
                 wrapper = ET.SubElement(child_element, "SW-GENERIC-AXIS-PARAM-TYPES")
                 for param_type in param_types:
-                    self.setSwGenericAxisParamType(wrapper, param_type)
+                    self.writeSwGenericAxisParamType(wrapper, param_type)
 
     def writeSwBaseType(self, element: ET.Element, base_type: SwBaseType):
         data_type_tag = ET.SubElement(element, "SW-BASE-TYPE")
@@ -18714,7 +18714,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 conditions_element = ET.SubElement(child_element, "POST-BUILD-VARIANT-CONDITIONS")
                 for condition in conditions:
                     self.writePostBuildVariantCondition(conditions_element, condition)
-            self.setSdg(child_element, variation_point.getSdg())
+            self.writeSdg(child_element, variation_point.getSdg())
 
     def writeTraceable(self, element: ET.Element, traceable: Traceable):
         self.writeMultilanguageReferrable(element, traceable)
@@ -19094,7 +19094,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildValueSpecification(child_element, "INIT-VALUE", com_spec.getInitValue())
         self.setChildValueSpecification(child_element, "TIMEOUT-SUBSTITUTION-VALUE", com_spec.getTimeoutSubstitutionValue())
 
-    def setModeSwitchReceiverComSpec(self, element: ET.Element, com_spec: ModeSwitchReceiverComSpec):
+    def writeModeSwitchReceiverComSpec(self, element: ET.Element, com_spec: ModeSwitchReceiverComSpec):
         self.logger.debug("writeModeSwitchReceiverComSpec")
         child_element = ET.SubElement(element, "MODE-SWITCH-RECEIVER-COM-SPEC")
         self.writeARObject(child_element, com_spec)
@@ -19110,7 +19110,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         elif isinstance(com_spec, ClientComSpec):
             self.writeClientComSpec(element, com_spec)
         elif isinstance(com_spec, ModeSwitchReceiverComSpec):
-            self.setModeSwitchReceiverComSpec(element, com_spec)
+            self.writeModeSwitchReceiverComSpec(element, com_spec)
         elif isinstance(com_spec, ParameterRequireComSpec):
             self.writeParameterRequireComSpec(element, com_spec)
         elif isinstance(com_spec, NvRequireComSpec):
@@ -19284,7 +19284,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writePaginateable(child_element, msr_query_p1)
             msrQueryProps_value = msr_query_p1.getMsrQueryProps()
             if msrQueryProps_value is not None:
-                self.setMsrQueryProps(child_element, msrQueryProps_value)
+                self.writeMsrQueryProps(child_element, msrQueryProps_value)
             msrQueryResultP1_value = msr_query_p1.getMsrQueryResultP1()
             if msrQueryResultP1_value is not None:
                 self.writeTopicContent(child_element, msrQueryResultP1_value)
@@ -19320,7 +19320,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writePaginateable(child_element, msr_query_topic1)
             msrQueryProps_value = msr_query_topic1.getMsrQueryProps()
             if msrQueryProps_value is not None:
-                self.setMsrQueryProps(child_element, msrQueryProps_value)
+                self.writeMsrQueryProps(child_element, msrQueryProps_value)
             msrQueryResultTopic1_value = msr_query_topic1.getMsrQueryResultTopic1()
             if msrQueryResultTopic1_value is not None:
                 self.setMsrQueryResultTopic1(child_element, "MSR-QUERY-RESULT-TOPIC-1", msrQueryResultTopic1_value)
@@ -19345,7 +19345,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writePaginateable(child_element, msr_query_chapter)
             msrQueryProps_value = msr_query_chapter.getMsrQueryProps()
             if msrQueryProps_value is not None:
-                self.setMsrQueryProps(child_element, msrQueryProps_value)
+                self.writeMsrQueryProps(child_element, msrQueryProps_value)
             msrQueryResultChapter_value = msr_query_chapter.getMsrQueryResultChapter()
             if msrQueryResultChapter_value is not None:
                 self.setMsrQueryResultChapter(child_element, "MSR-QUERY-RESULT-CHAPTER", msrQueryResultChapter_value)
@@ -19790,12 +19790,12 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writePaginateable(child_element, labeled_list)
             indentSample_value = labeled_list.getIndentSample()
             if indentSample_value is not None:
-                self.setIndentSample(child_element, indentSample_value)
+                self.writeIndentSample(child_element, indentSample_value)
             for labeled_item in labeled_list.getLabeledItems():
                 self.setLabeledItem(child_element, labeled_item)
             self.writeVariationPointCapable(child_element, labeled_list)
 
-    def setIndentSample(self, element: ET.Element, indent_sample: Optional[IndentSample]):
+    def writeIndentSample(self, element: ET.Element, indent_sample: Optional[IndentSample]):
         if indent_sample is not None:
             child_element = ET.SubElement(element, "INDENT-SAMPLE")
             self.writeARObject(child_element, indent_sample)
@@ -19843,7 +19843,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeTraceableLevel(child_element, traceable_text)
             self.writeDocumentationBlockContent(child_element, traceable_text.getText(), write_ar_object=False)
 
-    def setStructuredReq(self, element: ET.Element, structured_req: Optional[StructuredReq]):
+    def writeStructuredReq(self, element: ET.Element, structured_req: Optional[StructuredReq]):
         if structured_req is not None:
             child_element = ET.SubElement(element, "STRUCTURED-REQ")
             self.writeIdentifiable(child_element, structured_req, write_variation_point=False)
@@ -19896,16 +19896,16 @@ class ARXMLWriter(AbstractARXMLWriter):
                 self.setLVerbatim(child_element, l5)
             self.writeVariationPointCapable(child_element, verbatim)
 
-    def setMsrQueryProps(self, element: ET.Element, msr_query_props: Optional[MsrQueryProps]):
+    def writeMsrQueryProps(self, element: ET.Element, msr_query_props: Optional[MsrQueryProps]):
         if msr_query_props is not None:
             child_element = ET.SubElement(element, "MSR-QUERY-PROPS")
             self.writeARObject(child_element, msr_query_props)
             self.setChildElementOptionalLiteral(child_element, "MSR-QUERY-NAME", msr_query_props.getMsrQueryName())
             for msr_query_arg in msr_query_props.getMsrQueryArgs():
-                self.setMsrQueryArg(child_element, msr_query_arg)
+                self.writeMsrQueryArg(child_element, msr_query_arg)
             self.setChildElementOptionalLiteral(child_element, "COMMENT", msr_query_props.getComment())
 
-    def setMsrQueryArg(self, element: ET.Element, msr_query_arg: MsrQueryArg):
+    def writeMsrQueryArg(self, element: ET.Element, msr_query_arg: MsrQueryArg):
         # The XSD MSR-QUERY-ARG complexType is a simpleContent extension of
         # STRING--SIMPLE (AUTOSAR_00052.xsd): the arg value is the element TEXT and
         # si is an attribute — child elements are schema-invalid.
@@ -20513,7 +20513,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalBooleanValue(child_element, "FIXED-LENGTH", needs.getFixedLength())
         self.setChildElementOptionalEnumValue(child_element, "PROCESSING-STYLE", needs.getProcessingStyle())
 
-    def setDiagEventDebounceCounterBased(self, element: ET.Element, algorithm: DiagEventDebounceCounterBased):
+    def writeDiagEventDebounceCounterBased(self, element: ET.Element, algorithm: DiagEventDebounceCounterBased):
         child_element = ET.SubElement(element, "DIAG-EVENT-DEBOUNCE-COUNTER-BASED")
         self.writeIdentifiable(child_element, algorithm)
         self.setChildElementOptionalIntegerValue(child_element, "COUNTER-BASED-FDC-THRESHOLD-STORAGE-VALUE", algorithm.getCounterBasedFdcThresholdStorageValue())
@@ -20542,7 +20542,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if algorithm is not None:
             child_element = ET.SubElement(element, "DIAG-EVENT-DEBOUNCE-ALGORITHM")
             if isinstance(algorithm, DiagEventDebounceCounterBased):
-                self.setDiagEventDebounceCounterBased(child_element, algorithm)
+                self.writeDiagEventDebounceCounterBased(child_element, algorithm)
             elif isinstance(algorithm, DiagEventDebounceMonitorInternal):
                 self.setDiagEventDebounceMonitorInternal(child_element, algorithm)
             elif isinstance(algorithm, DiagEventDebounceTimeBased):
@@ -20612,7 +20612,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeSwcInternalBehaviorExplicitInterRunnableVariables(child_element, behavior)
         self.setChildElementOptionalEnumValue(child_element, "HANDLE-TERMINATION-AND-RESTART", behavior.getHandleTerminationAndRestart())
         self.writeSwcInternalBehaviorImplicitInterRunnableVariables(child_element, behavior)
-        self.setIncludedDataTypeSets(child_element, behavior.getIncludedDataTypeSets())
+        self.writeIncludedDataTypeSets(child_element, behavior.getIncludedDataTypeSets())
         self.writeSwcInternalBehaviorIncludedModeDeclarationGroupSets(child_element, behavior)
         self.writeSwcInternalBehaviorInstantiationDataDefProps(child_element, behavior)
         self.writeSwcInternalBehaviorPerInstanceMemories(child_element, behavior)
@@ -20762,7 +20762,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeBswScheduleEvent(child_element, event)
         self.setChildElementOptionalRefType(child_element, "MODE-GROUP-REF", event.getModeGroupRef())
 
-    def setBswModeSenderPolicy(self, element: ET.Element, policy: BswModeSenderPolicy):
+    def writeBswModeSenderPolicy(self, element: ET.Element, policy: BswModeSenderPolicy):
         child_element = ET.SubElement(element, "BSW-MODE-SENDER-POLICY")
         self.writeARObject(child_element, policy)
         self.setBswModeSwitchAckRequest(child_element, "ACK-REQUEST", policy.getAckRequest())
@@ -20786,7 +20786,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if isinstance(point, VariationPointCapable):
             self.writeVariationPoint(child_element, point.getVariationPoint())
 
-    def setBswModeReceiverPolicy(self, element: ET.Element, policy: BswModeReceiverPolicy):
+    def writeBswModeReceiverPolicy(self, element: ET.Element, policy: BswModeReceiverPolicy):
         child_element = ET.SubElement(element, "BSW-MODE-RECEIVER-POLICY")
         self.writeARObject(child_element, policy)
         self.setChildElementOptionalBooleanValue(child_element, "ENHANCED-MODE-API", policy.getEnhancedModeApi())
@@ -20794,7 +20794,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalBooleanValue(child_element, "SUPPORTS-ASYNCHRONOUS-MODE-SWITCH", policy.getSupportsAsynchronousModeSwitch())
         self.writeVariationPointCapable(child_element, policy)
 
-    def setBswTriggerDirectImplementation(self, element: ET.Element, implementation: BswTriggerDirectImplementation):
+    def writeBswTriggerDirectImplementation(self, element: ET.Element, implementation: BswTriggerDirectImplementation):
         child_element = ET.SubElement(element, "BSW-TRIGGER-DIRECT-IMPLEMENTATION")
         self.writeARObject(child_element, implementation)
         self.setChildElementOptionalIdentifier(child_element, "CAT-2-ISR", implementation.getCat2Isr())
@@ -22207,7 +22207,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             for mapping in mappings:
                 self.writeInterpolationRoutineMapping(mappings_tag, mapping)
 
-    def setFlatInstanceDescriptor(self, element: ET.Element, desc: FlatInstanceDescriptor):
+    def writeFlatInstanceDescriptor(self, element: ET.Element, desc: FlatInstanceDescriptor):
         self.logger.debug("Set FlatInstanceDescriptor %s" % desc.getShortName())
         child_element = ET.SubElement(element, "FLAT-INSTANCE-DESCRIPTOR")
         self.writeIdentifiable(child_element, desc)

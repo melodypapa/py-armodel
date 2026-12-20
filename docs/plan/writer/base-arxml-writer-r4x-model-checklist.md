@@ -39,7 +39,6 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 |---|---|---|---|---|---|
 | `PROVIDED-COM-SPECS` | `setAbstractProvidedPortPrototype()` | `AbstractProvidedPortPrototype` | R23-11 | 2.0 | correct |
 | `REQUIRED-COM-SPECS` | `setAbstractRequiredPortPrototype()` | `AbstractRequiredPortPrototype` | R23-11 | 2.0 | correct |
-| `ADMIN-DATA` | `setAdminData()` | `AdminData` | R23-11 | 2.0 | correct |
 | `ANNOTATIONS` | `setAnnotations()` | `Annotation` | — | 2.0 | correct |
 | `ANY-INSTANCE-REF` (group) | `setAnyInstanceRef()` | `AnyInstanceRef` | R23-11 | 4.0.3 | correct |
 | `ELEMENT` | `setApplicationArrayElement()` | `ApplicationArrayElement` | R23-11 | 2.1.20 | correct |
@@ -57,10 +56,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `BASE-TYPE-ENCODING`, `BASE-TYPE-SIZE`, `BYTE-ORDER`, `MEM-ALIGNMENT`, `NATIVE-DECLARATION` | `setBaseTypeDirectDefinition()` | `BaseTypeDirectDefinition` | R23-11 | 2.0 | correct |
 | `BR` (group) | `setBr()` | `Br` | R23-11 | 2.0 | correct |
 | `BSW-EXCLUSIVE-AREA-POLICY` | `setBswExclusiveAreaPolicy()` | `BswExclusiveAreaPolicy` | R23-11 | 4.2.1 | correct |
-| `BSW-MODE-RECEIVER-POLICY` | `setBswModeReceiverPolicy()` | `BswModeReceiverPolicy` | R23-11 | 4.0.3 | correct |
-| `BSW-MODE-SENDER-POLICY` | `setBswModeSenderPolicy()` | `BswModeSenderPolicy` | R23-11 | 4.0.3 | correct |
 | `BSW-MODE-SWITCH-ACK-REQUEST` (group) | `setBswModeSwitchAckRequest()` | `BswModeSwitchAckRequest` | R23-11 | 4.0.3 | correct |
-| `BSW-TRIGGER-DIRECT-IMPLEMENTATION` | `setBswTriggerDirectImplementation()` | `BswTriggerDirectImplementation` | R23-11 | 4.0.3 | correct |
 | — | `setBufferProperties()` | `BufferProperties` | R23-11 | — | correct |
 | — | `setBusMirrorChannel()` | `BusMirrorChannel` | R23-11 | — | correct |
 | — | `setCanClusterBusOffRecovery()` | `CanClusterBusOffRecovery` | R23-11 | — | correct |
@@ -88,7 +84,6 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | — | `setDataPrototypeMappings()` | `DataPrototypeMapping` | — | — | correct |
 | `DEVELOPMENT-ERROR` | `setDevelopmentError()` | `DevelopmentError` | R23-11 | 4.3.1 | correct |
 | — | `setDhcpServerConfiguration()` | `DhcpServerConfiguration` | R23-11 | — | correct |
-| `DIAG-EVENT-DEBOUNCE-COUNTER-BASED` | `setDiagEventDebounceCounterBased()` | `DiagEventDebounceCounterBased` | R23-11 | 4.0.3 | correct |
 | `DIAG-EVENT-DEBOUNCE-MONITOR-INTERNAL` | `setDiagEventDebounceMonitorInternal()` | `DiagEventDebounceMonitorInternal` | R23-11 | 4.0.3 | correct |
 | `DIAG-EVENT-DEBOUNCE-TIME-BASED` | `setDiagEventDebounceTimeBased()` | `DiagEventDebounceTimeBased` | R23-11 | 4.0.3 | correct |
 | — | `setDiagnosticTestIdentifier()` | `DiagnosticTestIdentifier` | R23-11 | — | correct |
@@ -101,8 +96,6 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `EMPHASIS-TEXT` (group) | `setEmphasisText()` | `EmphasisText` | R23-11 | 4.0.3 | correct |
 | `END-TO-END-DESCRIPTION` (group) | `setEndToEndDescription()` | `EndToEndDescription` | R23-11 | 3.2.1 | correct |
 | `EVENT-CONTROLLED-TIMING` (group) | `setEventControlledTiming()` | `EventControlledTiming` | R23-11 | 2.0 | correct |
-| `FILE-INFO-COMMENT` | `setFileInfoComment()` | `FileInfoComment` | R23-11 | 4.3.1 | correct |
-| `FLAT-INSTANCE-DESCRIPTOR` | `setFlatInstanceDescriptor()` | `FlatInstanceDescriptor` | R23-11 | 4.0.3 | correct |
 | `FLEXRAY-FIFO-CONFIGURATION` (group) | `setFlexrayFifoConfiguration()` | `FlexrayFifoConfiguration` | R23-11 | 3.2.1 | correct |
 | `FLEXRAY-FIFO-RANGE` (group) | `setFlexrayFifoRange()` | `FlexrayFifoRange` | R23-11 | 3.2.1 | correct |
 | `FRAME-MAPPINGS` | `setFrameMappings()` | `FrameMapping` | — | 3.0.0 | correct |
@@ -112,13 +105,10 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `I-PDU-MAPPINGS` | `setIPduMappings()` | `IPduMapping` | — | 3.0.0 | correct |
 | `I-PDU-TIMING-SPECIFICATIONS` | `setISignalIPduIPduTimingSpecification()` | `IPduTiming` | — | 4.0.3 | correct |
 | `SIGNAL-MAPPINGS` | `setISignalMappings()` | `ISignalMapping` | — | 3.0.0 | correct |
-| `INCLUDED-DATA-TYPE-SETS` | `setIncludedDataTypeSets()` | `IncludedDataTypeSet` | — | 4.0.3 | correct |
-| `INDENT-SAMPLE` | `setIndentSample()` | `IndentSample` | R23-11 | 4.0.3 | correct |
 | `INDEX-ENTRY` (group) | `setIndexEntry()` | `IndexEntry` | R23-11 | 4.0.3 | correct |
 | `INDEXED-ARRAY-ELEMENT` (group) | `setIndexedArrayElement()` | `IndexedArrayElement` | R23-11 | 2.1.20 | correct |
 | — | `setInfrastructureServices()` | `InfrastructureServices` | R23-11 | — | correct |
 | — | `setInitialSdDelayConfig()` | `InitialSdDelayConfig` | R23-11 | — | correct |
-| `INTERNAL-CONSTRS` | `setInternalConstrs()` | `InternalConstrs` | R23-11 | 2.1.20 | correct |
 | `IPV-4-CONFIGURATION` | `setIpv4Configuration()` | `Ipv4Configuration` | R23-11 | 4.1.1 | correct |
 | — | `setIpv4DhcpServerConfiguration()` | `Ipv4DhcpServerConfiguration` | R23-11 | — | correct |
 | `IPV-6-CONFIGURATION` | `setIpv6Configuration()` | `Ipv6Configuration` | R23-11 | 4.1.1 | correct |
@@ -144,15 +134,11 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `OPTIONS` | `setMemorySectionOptions()` | `Identifier` | — | 3.0.0 | correct |
 | — | `setMlFigures()` | `MlFigure` | — | — | correct |
 | `ML-FORMULA` (group) | `setMlFormula()` | `MlFormula` | R23-11 | 4.0.3 | correct |
-| `MODE-DECLARATION` | `setModeDeclaration()` | `ModeDeclaration` | R23-11 | 2.0 | correct |
 | — | `setModeDeclarationGroupPrototypeInSystemInstanceRef()` | `ModeDeclarationGroupPrototypeInSystemInstanceRef` | R23-11 | — | correct |
 | — | `setModeGroupIRef()` | `ModeGroupInAtomicSwcInstanceRef` | — | — | correct |
 | `MODE-IN-BSW-MODULE-DESCRIPTION-INSTANCE-REF` (group) | `setModeInBswModuleDescriptionInstanceRef()` | `ModeInBswModuleDescriptionInstanceRef` | R23-11 | 4.0.3 | correct |
-| `MODE-SWITCH-RECEIVER-COM-SPEC` | `setModeSwitchReceiverComSpec()` | `ModeSwitchReceiverComSpec` | R23-11 | 4.0.3 | correct |
 | `MODE-SWITCHED-ACK-REQUEST` (group) | `setModeSwitchedAckRequest()` | `ModeSwitchedAckRequest` | R23-11 | 2.1.20 | correct |
-| `MSR-QUERY-ARG` | `setMsrQueryArg()` | `MsrQueryArg` | R23-11 | 4.0.3 | correct |
 | `MSR-QUERY-P-2` | `setMsrQueryP2()` | `MsrQueryP2` | R23-11 | 4.2.2 | correct |
-| `MSR-QUERY-PROPS` | `setMsrQueryProps()` | `MsrQueryProps` | R23-11 | 4.0.3 | correct |
 | `MSR-QUERY-RESULT-CHAPTER` (group) | `setMsrQueryResultChapter()` | `MsrQueryResultChapter` | R23-11 | 4.0.3 | correct |
 | `MSR-QUERY-RESULT-TOPIC-1` (group) | `setMsrQueryResultTopic1()` | `MsrQueryResultTopic1` | R23-11 | 4.0.3 | correct |
 | `MULTI-LANGUAGE-OVERVIEW-PARAGRAPH` (group) | `setMultiLanguageOverviewParagraph()` | `MultiLanguageOverviewParagraph` | R23-11 | 4.0.3 | correct |
@@ -168,18 +154,14 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `P-OPERATION-IN-ATOMIC-SWC-INSTANCE-REF` (group) | `setPOperationInAtomicSwcInstanceRef()` | `POperationInAtomicSwcInstanceRef` | R23-11 | 4.0.3 | correct |
 | — | `setParameterDataPrototypeInSystemInstanceRef()` | `ParameterDataPrototypeInSystemInstanceRef` | R23-11 | — | correct |
 | `PARAMETER-IN-ATOMIC-SWC-TYPE-INSTANCE-REF` (group) | `setParameterInAtomicSWCTypeInstanceRef()` | `ParameterInAtomicSWCTypeInstanceRef` | R23-11 | 4.0.3 | correct |
-| `PDU-ACTIVATION-ROUTING-GROUP` | `setPduActivationRoutingGroup()` | `PduActivationRoutingGroup` | R23-11 | R19-11 | correct |
-| `PHYS-CONSTRS` | `setPhysConstrs()` | `PhysConstrs` | R23-11 | 2.1.20 | correct |
 | — | `setPlcaProps()` | `PlcaProps` | R23-11 | — | correct |
 | `PORT-GROUP-IN-SYSTEM-INSTANCE-REF` (group) | `setPortGroupInSystemInstanceRef()` | `PortGroupInSystemInstanceRef` | R23-11 | 4.0.3 | correct |
 | `CLIENT-SERVER-ANNOTATIONS`, `IO-HW-ABSTRACTION-SERVER-ANNOTATIONS`, `MODE-PORT-ANNOTATIONS`, `NV-DATA-PORT-ANNOTATIONS`, `PARAMETER-PORT-ANNOTATIONS`, `SENDER-RECEIVER-ANNOTATIONS`, `TRIGGER-PORT-ANNOTATIONS` | `setPortPrototype()` | `PortPrototype` | R23-11 | 2.0 | correct |
-| `POSSIBLE-ERROR-REACTION` | `setPossibleErrorReaction()` | `PossibleErrorReaction` | — | 4.3.1 | correct |
 | `R-MODE-IN-ATOMIC-SWC-INSTANCE-REF` (group) | `setRModeInAtomicSwcInstanceRef()` | `RModeInAtomicSwcInstanceRef` | R23-11 | 4.0.3 | correct |
 | `R-OPERATION-IN-ATOMIC-SWC-INSTANCE-REF` (group) | `setROperationInAtomicSwcInstanceRef()` | `ROperationInAtomicSwcInstanceRef` | R23-11 | 4.0.3 | correct |
 | — | `setRPortPrototypeInExecutableInstanceRef()` | `RPortPrototypeInExecutableInstanceRef` | R22-11 | — | correct |
 | `DATA-IREF` | `setRVariableInAtomicSwcInstanceRef()` | `RVariableInAtomicSwcInstanceRef` | R23-11 | 2.0 | correct |
 | — | `setRequestResponseDelay()` | `RequestResponseDelay` | R23-11 | — | correct |
-| `RESOURCE-CONSUMPTION` | `setResourceConsumption()` | `ResourceConsumption` | R23-11 | 2.0 | correct |
 | — | `setRteEventInCompositionInstanceRef()` | `RteEventInCompositionInstanceRef` | R23-11 | — | correct |
 | — | `setRteEventInSystemInstanceRef()` | `RteEventInSystemInstanceRef` | R23-11 | — | correct |
 | `RTE-PLUGIN-PROPS` | `setRtePluginProps()` | `RtePluginProps` | R23-11 | 4.4.0 | correct |
@@ -190,11 +172,9 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `SCALE-CONSTR` (group) | `setScaleConstr()` | `ScaleConstr` | R23-11 | 2.1.20 | correct |
 | — | `setSdClientConfig()` | `SdClientConfig` | R4.3.1 | — | correct |
 | — | `setSdServerConfig()` | `SdServerConfig` | R4.3.1 | — | correct |
-| `SDG` | `setSdg()` | `Sdg` | R23-11 | 2.0 | correct |
 | — | `setSecureCommunicationProps()` | `SecureCommunicationProps` | R23-11 | — | correct |
 | `OPERATION-IREF`, `TIMEOUT` | `setServerCallPoint()` | `ServerCallPoint` | R23-11 | 2.0 | correct |
 | `SHORT-NAME` | `setShortName()` | `ShortName` | — | 2.0 | correct |
-| `SHORT-NAME-FRAGMENT` | `setShortNameFragment()` | `ShortNameFragment` | R23-11 | 4.2.2 | correct |
 | `SHORT-NAME-FRAGMENTS` | `setShortNameFragments()` | `ShortNameFragment` | — | 4.2.2 | correct |
 | `PDU-COUNTERS` | `setSignalIPduCounter()` | `SignalIPduCounter` | R4.3.1 | 4.0.3 | correct |
 | `PDU-REPLICATIONS` | `setSignalIPduReplication()` | `SignalIPduReplication` | R4.3.1 | 4.0.3 | correct |
@@ -205,27 +185,18 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | — | `setSocketConnectionPdus()` | `SocketConnectionIpduIdentifier` | — | — | correct |
 | — | `setSomeipServiceVersions()` | `SomeipServiceVersion` | — | — | correct |
 | `STD` (group) | `setStd()` | `Std` | R23-11 | 2.0 | correct |
-| `STRUCTURED-REQ` | `setStructuredReq()` | `StructuredReq` | R23-11 | 4.0.3 | correct |
 | `SUB-ELEMENT-MAPPING` | `setSubElementMapping()` | `SubElementMapping` | R23-11 | 4.0.3 | correct |
 | `APPLICATION-COMPOSITE-DATA-TYPE-SUB-ELEMENT-REF`, `IMPLEMENTATION-DATA-TYPE-SUB-ELEMENT-REF` | `setSubElementRef()` | `SubElementRef` | R23-11 | 3.2.2 | correct |
 | — | `setSuperscriptText()` | `Superscript` | — | — | correct |
-| `SW-AXIS-GENERIC` | `setSwAxisGeneric()` | `SwAxisGeneric` | R23-11 | 2.1.20 | correct |
-| `SW-AXIS-GROUPED` | `setSwAxisGrouped()` | `SwAxisGrouped` | R23-11 | 2.1.20 | correct |
-| `SW-AXIS-INDIVIDUAL` | `setSwAxisIndividual()` | `SwAxisIndividual` | R23-11 | 2.1.20 | correct |
-| `SW-BIT-REPRESENTATION` | `setSwBitRepresentation()` | `SwBitRepresentation` | R23-11 | 2.1.20 | correct |
 | `SW-CALPRM-AXIS` | `setSwCalprmAxis()` | `SwCalprmAxis` | R23-11 | 2.1.20 | correct |
 | `SW-CALPRM-AXIS-SET` (group) | `setSwCalprmAxisSet()` | `SwCalprmAxisSet` | R23-11 | 2.1.20 | correct |
 | `SW-COMPARISON-VARIABLES` | `setSwComparisonVariables()` | `SwVariableRefProxy` | — | 2.1.20 | correct |
 | `SW-DATA-DEF-PROPS` (group) | `setSwDataDefProps()` | `SwDataDefProps` | R23-11 | 2.1.20 | correct |
-| `SW-DATA-DEPENDENCY` | `setSwDataDependency()` | `SwDataDependency` | R23-11 | 2.1.20 | correct |
-| `SW-GENERIC-AXIS-PARAM` | `setSwGenericAxisParam()` | `SwGenericAxisParam` | R23-11 | 2.1.20 | correct |
-| `SW-GENERIC-AXIS-PARAM-TYPE` | `setSwGenericAxisParamType()` | `SwGenericAxisParamType` | R23-11 | 2.1.20 | correct |
 | `SW-HOST-VARIABLE` | `setSwHostVariable()` | `SwVariableRefProxy` | — | 2.1.20 | correct |
 | `SW-POINTER-TARGET-PROPS` (group) | `setSwPointerTargetProps()` | `SwPointerTargetProps` | R23-11 | 4.0.3 | correct |
 | `SW-RECORD-LAYOUT-GROUP` (group) | `setSwRecordLayoutGroup()` | `SwRecordLayoutGroup` | R23-11 | 2.1.20 | correct |
 | `SW-RECORD-LAYOUT-V` (group) | `setSwRecordLayoutV()` | `SwRecordLayoutV` | R4.3.1, R23-11 | 2.1.20 | correct |
 | `SW-SERVICE-ARG` (group) | `setSwServiceArg()` | `SwServiceArg` | R23-11 | 3.0.0 | correct |
-| `SW-TEXT-PROPS` | `setSwTextProps()` | `SwTextProps` | R23-11 | 2.1.20 | correct |
 | `SW-VALUE-BLOCK-SIZE-MULTS` | `setSwValueBlockSizeMults()` | `Numerical` | — | 4.4.0 | correct |
 | `SW-VALUES` (group) | `setSwValues()` | `SwValues` | R23-11 | 4.0.3 | correct |
 | `SW-VARIABLE-REF-PROXY` (group) | `setSwVariableRefProxy()` | `SwVariableRefProxy` | R23-11 | 3.0.4 | correct |
@@ -282,6 +253,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `ACL-PERMISSION` | `writeAclPermission()` | `AclPermission` | R23-11 | 4.1.1 | correct |
 | `ACL-ROLE` | `writeAclRole()` | `AclRole` | R23-11 | 4.1.1 | correct |
 | `ACTIVATION-REASONS` | `writeActivationReasons()` | `ExecutableEntity` | — | 4.1.1 | correct |
+| `ADMIN-DATA` | `writeAdminData()` | `AdminData` | R23-11 | 2.0 | correct |
 | `DOC-REVISIONS` | `writeAdminDataDocRevisions()` | `AdminData` | — | 2.0 | correct |
 | `SDGS` | `writeAdminDataSdgs()` | `AdminData` | — | 2.0 | correct |
 | `MAXIMUM`, `MINIMUM`, `SCOPE-REF` | `writeAgeConstraint()` | `AgeConstraint` | R23-11 | 4.0.3 | correct |
@@ -397,6 +369,8 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `BSW-INTERRUPT-EVENT` | `writeBswInterruptEvent()` | `BswInterruptEvent` | R23-11 | R23-11 | correct |
 | `BSW-MGR-NEEDS` | `writeBswMgrNeeds()` | `BswMgrNeeds` | R23-11 | 4.0.3 | correct |
 | `BSW-MODE-MANAGER-ERROR-EVENT` | `writeBswModeManagerErrorEvent()` | `BswModeManagerErrorEvent` | R23-11 | 4.1.1 | correct |
+| `BSW-MODE-RECEIVER-POLICY` | `writeBswModeReceiverPolicy()` | `BswModeReceiverPolicy` | R23-11 | 4.0.3 | correct |
+| `BSW-MODE-SENDER-POLICY` | `writeBswModeSenderPolicy()` | `BswModeSenderPolicy` | R23-11 | 4.0.3 | correct |
 | `BSW-MODE-SWITCH-EVENT` | `writeBswModeSwitchEvent()` | `BswModeSwitchEvent` | R23-11 | 4.0.3 | correct |
 | `BSW-MODE-SWITCHED-ACK-EVENT` | `writeBswModeSwitchedAckEvent()` | `BswModeSwitchedAckEvent` | R23-11 | 4.0.3 | correct |
 | `CONTEXT-LIMITATION-REFS` | `writeBswModuleCallPoint()` | `BswModuleCallPoint` | R23-11 | 4.1.1 | correct |
@@ -443,6 +417,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `SERVICE-NEEDS` | `writeBswServiceDependencyServiceNeeds()` | `BswServiceDependency` | — | 2.1.20 | correct |
 | `BSW-SYNCHRONOUS-SERVER-CALL-POINT` | `writeBswSynchronousServerCallPoint()` | `BswSynchronousServerCallPoint` | R23-11 | 4.1.1 | correct |
 | `BSW-TIMING-EVENT` | `writeBswTimingEvent()` | `BswTimingEvent` | R23-11 | 4.0.3 | correct |
+| `BSW-TRIGGER-DIRECT-IMPLEMENTATION` | `writeBswTriggerDirectImplementation()` | `BswTriggerDirectImplementation` | R23-11 | 4.0.3 | correct |
 | `BSW-VARIABLE-ACCESS` | `writeBswVariableAccess()` | `BswVariableAccess` | R23-11 | 4.1.1 | correct |
 | `CREATED-DATAS`, `FOLLOW-UP-ACTION-REFS`, `INPUT-DATAS`, `MODIFIED-DATAS`, `PREDECESSOR-ACTION-REFS`, `REQUIRED-ENVIRONMENT-REF` | `writeBuildAction()` | `BuildAction` | R23-11 | 4.1.1 | correct |
 | `DELIVERY-ARTIFACTS`, `INVOCATION` | `writeBuildActionEntity()` | `BuildActionEntity` | R23-11 | 4.1.1 | correct |
@@ -705,6 +680,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `CATEGORY`, `DESC`, `INTRODUCTION` | `writeDescribable()` | `Describable` | R23-11 | 2.0 | correct |
 | `DHCP-PROPS` | `writeDhcpv6Props()` | `Dhcpv6Props` | R23-11 | R20-11 | correct |
 | `DIAG-EVENT-DEBOUNCE-ALGORITHM` | `writeDiagEventDebounceAlgorithm()` | `DiagnosticEventNeeds` | R23-11 | 4.0.3 | correct |
+| `DIAG-EVENT-DEBOUNCE-COUNTER-BASED` | `writeDiagEventDebounceCounterBased()` | `DiagEventDebounceCounterBased` | R23-11 | 4.0.3 | correct |
 | `ID` | `writeDiagnosticAbstractDataIdentifier()` | `DiagnosticAbstractDataIdentifier` | R23-11 | 4.0.3 | correct |
 | `BIT-OFFSET`, `DATA-ELEMENTS`, `PARAMETER-SIZE` | `writeDiagnosticAbstractParameter()` | `DiagnosticAbstractParameter` | R23-11 | 2.0 | correct |
 | `DIAGNOSTIC-ACCESS-PERMISSION` | `writeDiagnosticAccessPermission()` | `DiagnosticAccessPermission` | R23-11 | 4.2.1 | correct |
@@ -1109,8 +1085,10 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `FEATURE-REF` | `writeFMFormulaByFeaturesAndSwSystemconsts()` | `FMFormulaByFeaturesAndSwSystemconsts` | R23-11 | 4.1.1 | correct |
 | `FIELD` | `writeField()` | `Field` | R23-11 | 4.3.1 | correct |
 | `HAS-GETTER`, `HAS-NOTIFIER`, `HAS-SETTER` | `writeFieldContent()` | `Field` | — | 4.3.1 | correct |
+| `FILE-INFO-COMMENT` | `writeFileInfoComment()` | `FileInfoComment` | R23-11 | 4.3.1 | correct |
 | `FIREWALL-RULE` | `writeFirewallRule()` | `FirewallRule` | R23-11 | R22-11 | correct |
 | `FIREWALL-RULE-PROPS` | `writeFirewallRuleProps()` | `FirewallRuleProps` | R23-11 | R22-11 | correct |
+| `FLAT-INSTANCE-DESCRIPTOR` | `writeFlatInstanceDescriptor()` | `FlatInstanceDescriptor` | R23-11 | 4.0.3 | correct |
 | `FLAT-MAP` | `writeFlatMap()` | `FlatMap` | R23-11 | 4.0.3 | correct |
 | `INSTANCES` | `writeFlatMapInstances()` | `FlatMap` | — | 4.0.3 | correct |
 | `FLEXRAY-ABSOLUTELY-SCHEDULED-TIMING` | `writeFlexrayAbsolutelyScheduledTiming()` | `FlexrayAbsolutelyScheduledTiming` | R23-11 | 4.0.3 | correct |
@@ -1269,7 +1247,9 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | — | `writeImplementationDataTypeSymbolProps()` | `ImplementationDataType` | — | — | correct |
 | `HW-ELEMENT-REFS` | `writeImplementationHwElementRefs()` | `Implementation` | — | 4.0.3 | correct |
 | `SYMBOL` | `writeImplementationProps()` | `ImplementationProps` | R23-11 | 2.0 | correct |
+| `INCLUDED-DATA-TYPE-SETS` | `writeIncludedDataTypeSets()` | `IncludedDataTypeSet` | — | 4.0.3 | correct |
 | `INCLUDED-MODE-DECLARATION-GROUP-SET` | `writeIncludedModeDeclarationGroupSet()` | `IncludedModeDeclarationGroupSet` | R23-11 | 4.0.3 | correct |
+| `INDENT-SAMPLE` | `writeIndentSample()` | `IndentSample` | R23-11 | 4.0.3 | correct |
 | `INDICATOR-STATUS-NEEDS` | `writeIndicatorStatusNeeds()` | `IndicatorStatusNeeds` | R23-11 | 4.4.0 | correct |
 | `INIT-EVENT` | `writeInitEvent()` | `InitEvent` | R23-11 | 4.1.1 | correct |
 | — | `writeInnerDataPrototypeGroupInCompositionInstanceRef()` | `InnerDataPrototypeGroupInCompositionInstanceRef` | R23-11 | — | correct |
@@ -1282,6 +1262,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `CONSTANT-MEMORYS` | `writeInternalBehavior()` | `InternalBehavior` | R23-11 | 2.0 | correct |
 | `CONSTANT-VALUE-MAPPING-REFS` | `writeInternalBehaviorConstantValueMappingRefs()` | `InternalBehavior` | — | 4.0.3 | correct |
 | `STATIC-MEMORYS` | `writeInternalBehaviorStaticMemories()` | `InternalBehavior` | — | 4.0.3 | correct |
+| `INTERNAL-CONSTRS` | `writeInternalConstrs()` | `InternalConstrs` | R23-11 | 2.1.20 | correct |
 | `INTERNAL-TRIGGER-OCCURRED-EVENT` | `writeInternalTriggerOccurredEvent()` | `InternalTriggerOccurredEvent` | R23-11 | 4.0.3 | correct |
 | `INTERNAL-TRIGGERING-POINT` | `writeInternalTriggeringPoint()` | `InternalTriggeringPoint` | R23-11 | 4.0.3 | correct |
 | `INTERPOLATION-ROUTINE` | `writeInterpolationRoutine()` | `InterpolationRoutine` | R23-11 | 4.0.3 | correct |
@@ -1391,6 +1372,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `L-GRAPHIC` | `writeMlFigureLGraphics()` | `MlFigure` | — | 4.0.3 | correct |
 | `MODE-ACCESS-POINT` | `writeModeAccessPoint()` | `ModeAccessPoint` | R23-11 | 4.0.3 | correct |
 | `IDENT` | `writeModeAccessPointIdent()` | `ModeAccessPointIdent` | R23-11 | 4.1.2 | correct |
+| `MODE-DECLARATION` | `writeModeDeclaration()` | `ModeDeclaration` | R23-11 | 2.0 | correct |
 | `MODE-DECLARATION-GROUP` | `writeModeDeclarationGroup()` | `ModeDeclarationGroup` | R23-11 | 2.0 | correct |
 | `MODE-DECLARATIONS` | `writeModeDeclarationGroupModeDeclaration()` | `ModeDeclarationGroup` | — | 2.0 | correct |
 | `MODE-TRANSITIONS` | `writeModeDeclarationGroupModeTransition()` | `ModeDeclarationGroup` | — | 4.1.1 | correct |
@@ -1413,12 +1395,15 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `MODE-GROUP` | `writeModeSwitchInterfaceModeGroup()` | `ModeSwitchInterface` | — | 4.0.3 | correct |
 | `MODE-SWITCH-POINT` | `writeModeSwitchPoint()` | `ModeSwitchPoint` | R23-11 | 2.1.20 | correct |
 | `MODE-GROUP-IREF` | `writeModeSwitchPointModeGroupIRef()` | `ModeSwitchPoint` | — | 2.1.20 | correct |
+| `MODE-SWITCH-RECEIVER-COM-SPEC` | `writeModeSwitchReceiverComSpec()` | `ModeSwitchReceiverComSpec` | R23-11 | 4.0.3 | correct |
 | `MODE-SWITCH-SENDER-COM-SPEC` | `writeModeSwitchSenderComSpec()` | `ModeSwitchSenderComSpec` | R23-11 | 4.0.3 | correct |
 | `MODE-SWITCHED-ACK-EVENT` | `writeModeSwitchedAckEvent()` | `ModeSwitchedAckEvent` | R23-11 | 2.1.20 | correct |
 | `MODIFICATION` | `writeModification()` | `Modification` | R23-11 | 2.0 | correct |
 | `MODULE-CONFIGURATION` | `writeModuleConfiguration()` | `ModuleConfiguration` | R3.2.3 | 2.0 | correct |
+| `MSR-QUERY-ARG` | `writeMsrQueryArg()` | `MsrQueryArg` | R23-11 | 4.0.3 | correct |
 | `MSR-QUERY-CHAPTER` | `writeMsrQueryChapter()` | `MsrQueryChapter` | R23-11 | 4.0.3 | correct |
 | `MSR-QUERY-P-1` | `writeMsrQueryP1()` | `MsrQueryP1` | R23-11 | 4.0.3 | correct |
+| `MSR-QUERY-PROPS` | `writeMsrQueryProps()` | `MsrQueryProps` | R23-11 | 4.0.3 | correct |
 | `MSR-QUERY-TOPIC-1` | `writeMsrQueryTopic1()` | `MsrQueryTopic1` | R23-11 | 4.0.3 | correct |
 | `LONG-NAME` | `writeMultilanguageReferrable()` | `MultilanguageReferrable` | R23-11 | 2.0 | correct |
 | `MULTIPLEXED-I-PDU` | `writeMultiplexedIPdu()` | `MultiplexedIPdu` | R23-11 | 3.0.0 | correct |
@@ -1491,12 +1476,14 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `PAYLOAD-BYTE-PATTERN-RULE-PARTS` | `writePayloadBytePatternRule()` | `PayloadBytePatternRule` | R23-11 | R22-11 | correct |
 | `OFFSET`, `VALUE` | `writePayloadBytePatternRulePart()` | `PayloadBytePatternRulePart` | R23-11 | 2.0 | correct |
 | `HAS-DYNAMIC-LENGTH`, `LENGTH` | `writePdu()` | `Pdu` | R23-11 | 3.0.0 | correct |
+| `PDU-ACTIVATION-ROUTING-GROUP` | `writePduActivationRoutingGroup()` | `PduActivationRoutingGroup` | R23-11 | R19-11 | correct |
 | `PDU-TO-FRAME-MAPPINGS` | `writePduToFrameMappings()` | `Frame` | — | 3.0.0 | correct |
 | `PDU-TRIGGERING` | `writePduTriggering()` | `PduTriggering` | R23-11 | 4.0.3 | correct |
 | `PDUR-I-PDU-GROUP` | `writePdurIPduGroup()` | `PdurIPduGroup` | R23-11 | 3.2.1 | correct |
 | `PER-INSTANCE-MEMORY-SIZE` | `writePerInstanceMemorySize()` | `PerInstanceMemorySize` | R23-11 | 2.0 | correct |
 | `JITTER`, `MINIMUM-INTER-ARRIVAL-TIME`, `PERIOD` | `writePeriodicEventTriggering()` | `PeriodicEventTriggering` | R23-11 | 2.0 | correct |
 | `PERMISSIBLE-SIGNAL-PATH` | `writePermissibleSignalPath()` | `PermissibleSignalPath` | R23-11 | 2.0 | correct |
+| `PHYS-CONSTRS` | `writePhysConstrs()` | `PhysConstrs` | R23-11 | 2.1.20 | correct |
 | `PHYSICAL-CHANNEL` (group) | `writePhysicalChannel()` | `PhysicalChannel` | R23-11 | 2.0 | correct |
 | `COMM-CONNECTORS` | `writePhysicalChannelCommConnectorRefs()` | `PhysicalChannelCommConnectorRefs` | — | 4.0.3 | correct |
 | `FRAME-TRIGGERINGS` | `writePhysicalChannelFrameTriggerings()` | `PhysicalChannelFrameTriggerings` | — | 4.0.3 | correct |
@@ -1522,6 +1509,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `PORT-PROTOTYPE-BLUEPRINT-INIT-VALUE` | `writePortPrototypeBlueprintInitValue()` | `PortPrototypeBlueprintInitValue` | R23-11 | 4.0.3 | correct |
 | `INIT-VALUES` | `writePortPrototypeBlueprintInitValues()` | `PortPrototypeBlueprint` | — | 3.0.0 | correct |
 | `DERIVED-PORT-PROTOTYPE-REF`, `PORT-PROTOTYPE-BLUEPRINT-REF` | `writePortPrototypeBlueprintMapping()` | `PortPrototypeBlueprintMapping` | R4.1.3 | 4.0.3 | correct |
+| `POSSIBLE-ERROR-REACTION` | `writePossibleErrorReaction()` | `PossibleErrorReaction` | — | 4.3.1 | correct |
 | `POSSIBLE-ERRORS` | `writePossibleErrors()` | `ClientServerInterface` | — | 2.0 | correct |
 | `POST-BUILD-VARIANT-CONDITION` | `writePostBuildVariantCondition()` | `PostBuildVariantCondition` | R23-11 | 4.0.3 | correct |
 | `POST-BUILD-VARIANT-CRITERION` | `writePostBuildVariantCriterion()` | `PostBuildVariantCriterion` | R23-11 | 4.0.3 | correct |
@@ -1559,6 +1547,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `REFERENCE-VALUE-SPECIFICATION` | `writeReferenceValueSpecification()` | `ReferenceValueSpecification` | R23-11 | 4.0.3 | correct |
 | `REFERRABLE` (group) | `writeReferrable()` | `Referrable` | R23-11 | 4.0.3 | correct |
 | `REMOTING-TECHNOLOGY` | `writeRemotingTechnology()` | `RemotingTechnology` | R4.2.1 | 4.1.1 | correct |
+| `RESOURCE-CONSUMPTION` | `writeResourceConsumption()` | `ResourceConsumption` | R23-11 | 2.0 | correct |
 | `ROLE-BASED-BSW-MODULE-ENTRY-ASSIGNMENT` | `writeRoleBasedBswModuleEntryAssignment()` | `RoleBasedBswModuleEntryAssignment` | R23-11 | 4.0.3 | correct |
 | `ROLE-BASED-DATA-ASSIGNMENT` | `writeRoleBasedDataAssignment()` | `RoleBasedDataAssignment` | R23-11 | 4.0.3 | correct |
 | `ROLE-BASED-DATA-TYPE-ASSIGNMENT` | `writeRoleBasedDataTypeAssignment()` | `RoleBasedDataTypeAssignment` | R23-11 | 4.2.1 | correct |
@@ -1618,6 +1607,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `ALIGNMENT`, `SIZE-OF-ARRAY-LENGTH-FIELD`, `SIZE-OF-STRING-LENGTH-FIELD`, `SIZE-OF-STRUCT-LENGTH-FIELD`, `SIZE-OF-UNION-LENGTH-FIELD` | `writeSOMEIPTransformationProps()` | `SOMEIPTransformationProps` | R23-11 | 2.0 | correct |
 | `DELAY`, `INTRODUCTION`, `POSITION-IN-TABLE` | `writeScheduleTableEntry()` | `ScheduleTableEntry` | R23-11 | 2.0 | correct |
 | `SDF` | `writeSdfs()` | `SdgContents` | — | 4.2.1 | correct |
+| `SDG` | `writeSdg()` | `Sdg` | R23-11 | 2.0 | correct |
 | `SDG-AGGREGATION-WITH-VARIATION` | `writeSdgAggregationWithVariation()` | `SdgAggregationWithVariation` | R23-11 | 4.3.1 | correct |
 | `SDG-CAPTION` | `writeSdgCaption()` | `Sdg` | R23-11 | 2.0 | correct |
 | `SDG-CLASS` | `writeSdgClass()` | `SdgClass` | R23-11 | 4.3.1 | correct |
@@ -1684,6 +1674,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `SERVICE-NEEDS` (group) | `writeServiceNeeds()` | `ServiceNeeds` | R23-11 | 2.1.20 | correct |
 | `SERVICE-PROXY-SW-COMPONENT-TYPE` | `writeServiceProxySwComponentType()` | `ServiceProxySwComponentType` | R23-11 | 4.0.3 | correct |
 | `SERVICE-SW-COMPONENT-TYPE` | `writeServiceSwComponentType()` | `ServiceSwComponentType` | R23-11 | 4.0.3 | correct |
+| `SHORT-NAME-FRAGMENT` | `writeShortNameFragment()` | `ShortNameFragment` | R23-11 | 4.2.2 | correct |
 | `SIGNAL-BASED-METHOD-TO-I-SIGNAL-TRIGGERING-MAPPING` | `writeSignalBasedMethodToISignalTriggeringMapping()` | `SignalBasedMethodToISignalTriggeringMapping` | R22-11 | 4.3.1 | correct |
 | `SIGNAL-I-PDU-COUNTER` | `writeSignalIPduCounter()` | `SignalIPduCounter` | R4.3.1 | 4.0.3 | correct |
 | `SIGNAL-I-PDU-REPLICATION` | `writeSignalIPduReplication()` | `SignalIPduReplication` | R4.3.1 | 4.0.3 | correct |
@@ -1740,12 +1731,17 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `DESTINATION-MAC-ADDRESS`, `ETHER-TYPE`, `SOURCE-MAC-ADDRESS`, `VLAN-ID`, `VLAN-PRIORITY` | `writeStreamFilterRuleDataLinkLayer()` | `StreamFilterRuleDataLinkLayer` | R23-11 | 4.3.1 | correct |
 | `DESTINATION-IPV-4-ADDRESS`, `DESTINATION-IPV-6-ADDRESS`, `DESTINATION-PORTS`, `SOURCE-IPV-4-ADDRESS`, `SOURCE-IPV-6-ADDRESS`, `SOURCE-PORTS` | `writeStreamFilterRuleIpTp()` | `StreamFilterRuleIpTp` | R23-11 | R23-11 | correct |
 | `STRING-VALUE` | `writeStringValue()` | `StringValue` | R3.2.3 | 2.0 | correct |
+| `STRUCTURED-REQ` | `writeStructuredReq()` | `StructuredReq` | R23-11 | 4.0.3 | correct |
 | `SUPERVISED-ENTITY-CHECKPOINT-NEEDS` | `writeSupervisedEntityCheckpointNeeds()` | `SupervisedEntityCheckpointNeeds` | R23-11 | 4.3.1 | correct |
 | `SUPERVISED-ENTITY-NEEDS` | `writeSupervisedEntityNeeds()` | `SupervisedEntityNeeds` | R23-11 | 2.1.20 | correct |
 | `SW-ADDR-METHOD` | `writeSwAddrMethod()` | `SwAddrMethod` | R23-11 | 2.1.20 | correct |
 | `SW-AXIS-CONT` | `writeSwAxisCont()` | `SwAxisCont` | R23-11 | 4.0.3 | correct |
+| `SW-AXIS-GENERIC` | `writeSwAxisGeneric()` | `SwAxisGeneric` | R23-11 | 2.1.20 | correct |
+| `SW-AXIS-GROUPED` | `writeSwAxisGrouped()` | `SwAxisGrouped` | R23-11 | 2.1.20 | correct |
+| `SW-AXIS-INDIVIDUAL` | `writeSwAxisIndividual()` | `SwAxisIndividual` | R23-11 | 2.1.20 | correct |
 | `SW-AXIS-TYPE` | `writeSwAxisType()` | `SwAxisType` | R23-11 | 2.1.20 | correct |
 | `SW-BASE-TYPE` | `writeSwBaseType()` | `SwBaseType` | R23-11 | 2.1.20 | correct |
+| `SW-BIT-REPRESENTATION` | `writeSwBitRepresentation()` | `SwBitRepresentation` | R23-11 | 2.1.20 | correct |
 | `MAX-GRADIENT`, `MONOTONY` | `writeSwCalprmAxisTypeProps()` | `SwCalprmAxisTypeProps` | R23-11 | 3.0.4 | correct |
 | `AR-PARAMETER`, `MC-DATA-INSTANCE-REF` | `writeSwCalprmRefProxyContent()` | `SwCalprmRefProxy` | — | 4.0.3 | correct |
 | — | `writeSwComponentDocumentationElement()` | `SwComponentDocumentationElement` | — | — | correct |
@@ -1759,6 +1755,9 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `SWC-MAPPING-CONSTRAINT-REFS` | `writeSwComponentTypeSwcMappingConstraints()` | `SwComponentType` | — | R21-11 | correct |
 | `UNIT-GROUP-REFS` | `writeSwComponentTypeUnitGroups()` | `SwComponentType` | — | 4.1.1 | correct |
 | `MAPPING-REF` | `writeSwConnector()` | `SwConnector` | R23-11 | 4.0.3 | correct |
+| `SW-DATA-DEPENDENCY` | `writeSwDataDependency()` | `SwDataDependency` | R23-11 | 2.1.20 | correct |
+| `SW-GENERIC-AXIS-PARAM` | `writeSwGenericAxisParam()` | `SwGenericAxisParam` | R23-11 | 2.1.20 | correct |
+| `SW-GENERIC-AXIS-PARAM-TYPE` | `writeSwGenericAxisParamType()` | `SwGenericAxisParamType` | R23-11 | 2.1.20 | correct |
 | `SW-RECORD-LAYOUT` | `writeSwRecordLayout()` | `SwRecordLayout` | R23-11 | 2.1.20 | correct |
 | `SW-RECORD-LAYOUT-GROUP`, `SW-RECORD-LAYOUT-REF`, `SW-RECORD-LAYOUT-V` | `writeSwRecordLayoutGroupSwRecordLayoutGroupContentType()` | `SwRecordLayoutGroup` | — | 2.1.20 | correct |
 | `SW-SYSTEMCONST` | `writeSwSystemconst()` | `SwSystemconst` | R23-11 | 4.0.3 | correct |
@@ -1766,6 +1765,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `SW-SYSTEMCONST-VALUE` | `writeSwSystemconstValue()` | `SwSystemconstValue` | R23-11 | 4.0.3 | correct |
 | `SW-SYSTEMCONSTANT-VALUE-SET` | `writeSwSystemconstantValueSet()` | `SwSystemconstantValueSet` | R23-11 | 4.0.3 | correct |
 | `SW-SYSTEMCONSTANT-VALUES` | `writeSwSystemconstantValueSetSwSystemconstantValues()` | `SwSystemconstantValueSet` | — | 4.0.3 | correct |
+| `SW-TEXT-PROPS` | `writeSwTextProps()` | `SwTextProps` | R23-11 | 2.1.20 | correct |
 | `SW-VALUE-CONT` | `writeSwValueCont()` | `SwValueCont` | R23-11 | 4.0.3 | correct |
 | `AUTOSAR-VARIABLE`, `MC-DATA-INSTANCE-VAR-REF` | `writeSwVariableRefProxyContent()` | `SwVariableRefProxy` | — | 4.0.3 | correct |
 | `SWC-BSW-MAPPING` | `writeSwcBswMapping()` | `SwcBswMapping` | R23-11 | 4.0.3 | correct |

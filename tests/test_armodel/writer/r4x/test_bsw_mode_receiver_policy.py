@@ -47,7 +47,7 @@ def _full():
 
 def _emit(writer, policy):
     parent = ET.Element("PARENT")
-    writer.setBswModeReceiverPolicy(parent, policy)
+    writer.writeBswModeReceiverPolicy(parent, policy)
     return parent.find("BSW-MODE-RECEIVER-POLICY")
 
 

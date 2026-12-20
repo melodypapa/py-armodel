@@ -201,7 +201,7 @@ class TestSetSdg:
         contents = SdgContents()
         contents.addSd(sd)
         sdg.setSdgContentsType(contents)
-        writer.setSdg(parent, sdg)
+        writer.writeSdg(parent, sdg)
         assert parent[0].tag == "SDG"
         assert parent[0].attrib["GID"] == "gid1"
         sd_tag = parent[0].find("SD")
@@ -210,13 +210,13 @@ class TestSetSdg:
 
     def test_none(self, writer):
         parent = _parent()
-        writer.setSdg(parent, None)
+        writer.writeSdg(parent, None)
         assert len(parent) == 0
 
     def test_no_gid_not_written(self, writer):
         parent = _parent()
         sdg = Sdg()
-        writer.setSdg(parent, sdg)
+        writer.writeSdg(parent, sdg)
         assert "GID" not in parent[0].attrib
 
     def test_nested_sdg_contents(self, writer):
@@ -228,7 +228,7 @@ class TestSetSdg:
         contents = SdgContents()
         contents.addSdg(inner)
         sdg.setSdgContentsType(contents)
-        writer.setSdg(parent, sdg)
+        writer.writeSdg(parent, sdg)
         outer = parent[0]
         assert outer.tag == "SDG"
         inner_tag = outer.find("SDG")
@@ -245,7 +245,7 @@ class TestSetSdg:
         contents = SdgContents()
         contents.addSdxRef(ref)
         sdg.setSdgContentsType(contents)
-        writer.setSdg(parent, sdg)
+        writer.writeSdg(parent, sdg)
         sdg_tag = parent[0]
         assert sdg_tag.find("SDG-CAPTION") is not None
         assert sdg_tag.find("SDX-REF") is not None
@@ -472,7 +472,7 @@ class TestSetAdminData:
         admin.addSdg(Sdg())
         rev = DocRevision()
         admin.addDocRevision(rev)
-        writer.setAdminData(parent, admin)
+        writer.writeAdminData(parent, admin)
         assert parent[0].tag == "ADMIN-DATA"
         assert parent[0].find("LANGUAGE") is not None
         assert parent[0].find("USED-LANGUAGES") is not None
@@ -484,7 +484,7 @@ class TestSetAdminData:
 
     def test_none(self, writer):
         parent = _parent()
-        writer.setAdminData(parent, None)
+        writer.writeAdminData(parent, None)
         assert len(parent) == 0
 
 

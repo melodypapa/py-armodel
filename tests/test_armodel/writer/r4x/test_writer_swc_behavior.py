@@ -2730,7 +2730,7 @@ class TestWriterSetIncludedDataTypeSets:
         dt_set.addDataTypeRef(_ref("/dt2", "DATA-TYPE"))
         dt_set.setLiteralPrefix(_literal("CalVal_"))
         parent = _parent()
-        writer.setIncludedDataTypeSets(parent, [dt_set])
+        writer.writeIncludedDataTypeSets(parent, [dt_set])
         elem = parent.find("INCLUDED-DATA-TYPE-SETS")
         assert elem is not None
         assert elem[0].tag == "INCLUDED-DATA-TYPE-SET"
@@ -2741,7 +2741,7 @@ class TestWriterSetIncludedDataTypeSets:
 
     def test_setIncludedDataTypeSets_empty(self, writer):
         parent = _parent()
-        writer.setIncludedDataTypeSets(parent, [])
+        writer.writeIncludedDataTypeSets(parent, [])
         assert parent.find("INCLUDED-DATA-TYPE-SETS") is None
 
 

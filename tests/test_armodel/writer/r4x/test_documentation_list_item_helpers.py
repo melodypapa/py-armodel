@@ -119,7 +119,7 @@ class TestDocumentationListItemHelpersWriter:
         indent_sample = IndentSample()
         indent_sample.setItemLabelPos(ItemLabelPosEnum().setValue(ItemLabelPosEnum.NEWLINE))
 
-        writer.setIndentSample(parent, indent_sample)
+        writer.writeIndentSample(parent, indent_sample)
 
         assert parent.find("INDENT-SAMPLE").attrib["ITEM-LABEL-POS"] == "NEWLINE"
 

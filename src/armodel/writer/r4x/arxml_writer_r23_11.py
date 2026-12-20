@@ -322,7 +322,7 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
         if behavior.getHandleTerminationAndRestart() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "HANDLE-TERMINATION-AND-RESTART", "R23-11")
         self.writeSwcInternalBehaviorImplicitInterRunnableVariables(child_element, behavior)
-        self.setIncludedDataTypeSets(child_element, behavior.getIncludedDataTypeSets())
+        self.writeIncludedDataTypeSets(child_element, behavior.getIncludedDataTypeSets())
         self.writeSwcInternalBehaviorIncludedModeDeclarationGroupSets(child_element, behavior)
         self.writeSwcInternalBehaviorInstantiationDataDefProps(child_element, behavior)
         self.writeSwcInternalBehaviorPerInstanceMemories(child_element, behavior)

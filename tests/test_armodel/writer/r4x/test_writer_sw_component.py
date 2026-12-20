@@ -669,7 +669,7 @@ class TestWriteModeSwitchReceiverComSpec:
         com_spec.setModeGroupRef(_ref(dest="MODE-DECLARATION-GROUP"))
         com_spec.setSupportsAsynchronousModeSwitch(_boolean(False))
         parent = _parent()
-        writer.setModeSwitchReceiverComSpec(parent, com_spec)
+        writer.writeModeSwitchReceiverComSpec(parent, com_spec)
         assert parent[0].tag == "MODE-SWITCH-RECEIVER-COM-SPEC"
         assert parent[0].find("ENHANCED-MODE-API") is not None
         assert parent[0].find("MODE-GROUP-REF") is not None

@@ -234,7 +234,7 @@ class TestWriteSwAxisGeneric:
         generic = self._build_generic_axis()
 
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setSwAxisGeneric(parent, generic)
+        ARXMLWriterR4_0_3().writeSwAxisGeneric(parent, generic)
 
         generic_el = parent.find("SW-AXIS-GENERIC")
         assert generic_el is not None
@@ -265,7 +265,7 @@ class TestWriteSwAxisGeneric:
         generic.setSwAxisTypeRef(axis_type_ref)
 
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setSwAxisGeneric(parent, generic)
+        ARXMLWriterR4_0_3().writeSwAxisGeneric(parent, generic)
 
         generic_el = parent.find("SW-AXIS-GENERIC")
         assert generic_el is not None

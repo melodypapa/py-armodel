@@ -106,7 +106,7 @@ class TestWhitespaceControlledParser:
         admin_data = AdminData()
         admin_data.addSdg(sdg)
         element = ET.Element("ROOT")
-        ARXMLWriterR4_0_3().setAdminData(element, admin_data)
+        ARXMLWriterR4_0_3().writeAdminData(element, admin_data)
         element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(element, encoding="unicode"))
 

@@ -290,7 +290,7 @@ class TestWriteStackUsages:
 class TestSetResourceConsumption:
     def test_set_resource_consumption_none(self, writer):
         parent = _parent()
-        writer.setResourceConsumption(parent, None)
+        writer.writeResourceConsumption(parent, None)
         assert len(parent) == 0
 
     def test_set_resource_consumption_with_value(self, writer):
@@ -300,7 +300,7 @@ class TestSetResourceConsumption:
         consumption.createMemorySection("Sec")
         consumption.createRoughEstimateStackUsage("U")
         parent = _parent()
-        writer.setResourceConsumption(parent, consumption)
+        writer.writeResourceConsumption(parent, consumption)
         assert len(parent) == 1
         rc = parent[0]
         assert rc.tag == "RESOURCE-CONSUMPTION"

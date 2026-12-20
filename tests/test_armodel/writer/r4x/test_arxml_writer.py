@@ -224,7 +224,7 @@ class TestARXMLWriterSdgMethods:
         contents.addSd(sd)
         sdg.setSdgContentsType(contents)
 
-        writer.setSdg(parent, sdg)
+        writer.writeSdg(parent, sdg)
 
         assert len(parent) == 1
         sdg_tag = parent[0]
@@ -236,7 +236,7 @@ class TestARXMLWriterSdgMethods:
         writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
-        writer.setSdg(parent, None)
+        writer.writeSdg(parent, None)
 
         assert len(parent) == 0
 
@@ -252,7 +252,7 @@ class TestARXMLWriterSdgMethods:
         contents.addSd(sd)
         sdg.setSdgContentsType(contents)
 
-        writer.setSdg(parent, sdg)
+        writer.writeSdg(parent, sdg)
 
         assert len(parent) == 1
         sdg_tag = parent[0]
@@ -818,7 +818,7 @@ class TestARXMLWriterDocRevisionMethods:
         language.setValue("EN")
         admin_data.setLanguage(language)
 
-        writer.setAdminData(parent, admin_data)
+        writer.writeAdminData(parent, admin_data)
 
         assert len(parent) == 1
         admin_element = parent[0]
@@ -833,7 +833,7 @@ class TestARXMLWriterDocRevisionMethods:
         writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
-        writer.setAdminData(parent, None)
+        writer.writeAdminData(parent, None)
 
         assert len(parent) == 0
 

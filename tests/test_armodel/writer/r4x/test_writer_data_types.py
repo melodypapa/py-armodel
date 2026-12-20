@@ -150,7 +150,7 @@ class TestSwAxisIndividualWriter:
         props.setDataConstrRef(_ref("DATA-CONSTR", "/dc"))
 
         parent = _parent()
-        writer.setSwAxisIndividual(parent, props)
+        writer.writeSwAxisIndividual(parent, props)
 
         assert len(parent) == 1
         child = parent[0]
@@ -164,7 +164,7 @@ class TestSwAxisIndividualWriter:
     def test_set_sw_axis_individual_empty(self, writer):
         props = SwAxisIndividual()
         parent = _parent()
-        writer.setSwAxisIndividual(parent, props)
+        writer.writeSwAxisIndividual(parent, props)
 
         assert len(parent) == 1
         child = parent[0]
@@ -180,7 +180,7 @@ class TestSwAxisIndividualWriter:
         props.setUnitRef(_ref("UNIT", "/units/u"))
 
         parent = _parent()
-        writer.setSwAxisIndividual(parent, props)
+        writer.writeSwAxisIndividual(parent, props)
 
         child = parent[0]
         assert [proxy.text for proxy in child.findall("SW-VARIABLE-REFS/MC-DATA-INSTANCE-VAR-REF")] == ["/v1", "/v2"]
@@ -198,7 +198,7 @@ class TestSwAxisIndividualWriter:
         props.addSwVariableRef(first).addSwVariableRef(second)
 
         parent = _parent()
-        writer.setSwAxisIndividual(parent, props)
+        writer.writeSwAxisIndividual(parent, props)
 
         child = parent[0]
         variables_element = child.find("SW-VARIABLE-REFS")
@@ -224,7 +224,7 @@ class TestSwAxisGroupedWriter:
         props.setSwCalprmRef(SwCalprmRefProxy().setMcDataInstanceRef(_ref("MC-DATA-INSTANCE", "/calprm")))
 
         parent = _parent()
-        writer.setSwAxisGrouped(parent, props)
+        writer.writeSwAxisGrouped(parent, props)
 
         assert len(parent) == 1
         child = parent[0]
@@ -241,7 +241,7 @@ class TestSwAxisGroupedWriter:
         param_type.setDataConstrRef(_ref("DATA-CONSTR", "/constraints/axis"))
 
         parent = _parent()
-        writer.setSwGenericAxisParamType(parent, param_type)
+        writer.writeSwGenericAxisParamType(parent, param_type)
 
         child = parent[0]
         assert child.tag == "SW-GENERIC-AXIS-PARAM-TYPE"
@@ -257,7 +257,7 @@ class TestSwAxisGroupedWriter:
         props.setSwCalprmRef(proxy)
 
         parent = _parent()
-        writer.setSwAxisGrouped(parent, props)
+        writer.writeSwAxisGrouped(parent, props)
 
         child = parent[0]
         assert child.tag == "SW-AXIS-GROUPED"
@@ -433,7 +433,7 @@ class TestSwGenericAxisParamWriter:
         param.addVf(_numerical("-2.25e-3"))
 
         parent = _parent()
-        writer.setSwGenericAxisParam(parent, param)
+        writer.writeSwGenericAxisParam(parent, param)
 
         child = parent[0]
         assert child.tag == "SW-GENERIC-AXIS-PARAM"
@@ -446,7 +446,7 @@ class TestSwGenericAxisParamWriter:
     def test_set_sw_generic_axis_param_omits_unset_members(self, writer):
         param = SwGenericAxisParam()
         parent = _parent()
-        writer.setSwGenericAxisParam(parent, param)
+        writer.writeSwGenericAxisParam(parent, param)
 
         child = parent[0]
         assert child.tag == "SW-GENERIC-AXIS-PARAM"
@@ -1826,7 +1826,7 @@ class TestConstantSpecificationWriter:
 class TestInternalConstrsWriter:
     def test_set_internal_constrs_none(self, writer):
         parent = _parent()
-        writer.setInternalConstrs(parent, None)
+        writer.writeInternalConstrs(parent, None)
         assert len(parent) == 0
 
     def test_set_internal_constrs_with_limits(self, writer):
@@ -1841,7 +1841,7 @@ class TestInternalConstrsWriter:
         constrs.setUpperLimit(upper)
 
         parent = _parent()
-        writer.setInternalConstrs(parent, constrs)
+        writer.writeInternalConstrs(parent, constrs)
 
         assert len(parent) == 1
         child = parent[0]
@@ -1852,7 +1852,7 @@ class TestInternalConstrsWriter:
     def test_set_internal_constrs_no_limits(self, writer):
         constrs = InternalConstrs()
         parent = _parent()
-        writer.setInternalConstrs(parent, constrs)
+        writer.writeInternalConstrs(parent, constrs)
 
         child = parent[0]
         assert child.tag == "INTERNAL-CONSTRS"
@@ -1886,7 +1886,7 @@ class TestInternalConstrsWriter:
         constrs.addScaleConstr(scale)
 
         parent = _parent()
-        writer.setInternalConstrs(parent, constrs)
+        writer.writeInternalConstrs(parent, constrs)
 
         child = parent[0]
         assert child.tag == "INTERNAL-CONSTRS"
@@ -1907,7 +1907,7 @@ class TestInternalConstrsWriter:
 class TestPhysConstrsWriter:
     def test_set_phys_constrs_none(self, writer):
         parent = _parent()
-        writer.setPhysConstrs(parent, None)
+        writer.writePhysConstrs(parent, None)
         assert len(parent) == 0
 
     def test_set_phys_constrs_with_unit(self, writer):
@@ -1921,7 +1921,7 @@ class TestPhysConstrsWriter:
         constrs.setUnitRef(_ref("UNIT", "/units/c"))
 
         parent = _parent()
-        writer.setPhysConstrs(parent, constrs)
+        writer.writePhysConstrs(parent, constrs)
 
         assert len(parent) == 1
         child = parent[0]
@@ -1953,7 +1953,7 @@ class TestPhysConstrsWriter:
         constrs.addScaleConstr(scale)
 
         parent = _parent()
-        writer.setPhysConstrs(parent, constrs)
+        writer.writePhysConstrs(parent, constrs)
 
         child = parent[0]
         assert child.find("MAX-DIFF").text == "0.5"

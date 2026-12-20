@@ -280,7 +280,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.writeBswInternalBehaviorReceptionPolicies(child_element, behavior)
         self.writeBswInternalBehaviorDistinguishedPartitions(child_element, behavior)
 
-    def setBswTriggerDirectImplementation(self, element: ET.Element, implementation: BswTriggerDirectImplementation):
+    def writeBswTriggerDirectImplementation(self, element: ET.Element, implementation: BswTriggerDirectImplementation):
         child_element = ET.SubElement(element, "BSW-TRIGGER-DIRECT-IMPLEMENTATION")
         self.writeARObject(child_element, implementation)
         if implementation.getCat2Isr() is not None:

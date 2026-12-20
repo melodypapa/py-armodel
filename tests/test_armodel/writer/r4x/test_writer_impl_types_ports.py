@@ -1489,7 +1489,7 @@ class TestModeDeclarationWriter:
         decl.setValue(PositiveInteger().setValue("1"))
 
         parent = _parent()
-        writer.setModeDeclaration(parent, decl)
+        writer.writeModeDeclaration(parent, decl)
 
         assert len(parent) == 1
         child = parent[0]
@@ -1504,7 +1504,7 @@ class TestModeDeclarationWriter:
         decl = group.createModeDeclaration("Mode")
 
         parent = _parent()
-        writer.setModeDeclaration(parent, decl)
+        writer.writeModeDeclaration(parent, decl)
         assert parent[0].tag == "MODE-DECLARATION"
         assert parent[0].find("VALUE") is None
 

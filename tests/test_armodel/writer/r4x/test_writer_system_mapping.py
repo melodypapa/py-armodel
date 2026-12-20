@@ -735,7 +735,7 @@ class TestWriterSetFlatInstanceDescriptor:
         fm = _make_flat_map()
         desc = fm.createFlatInstanceDescriptor("Desc")
         parent = _parent()
-        writer.setFlatInstanceDescriptor(parent, desc)
+        writer.writeFlatInstanceDescriptor(parent, desc)
         d = parent[0]
         assert d.tag == "FLAT-INSTANCE-DESCRIPTOR"
         assert d.find("ROLE") is None
@@ -753,7 +753,7 @@ class TestWriterSetFlatInstanceDescriptor:
         desc.setUpstreamReferenceIRef(_any_iref())
         desc.setEcuExtractReferenceIRef(_any_iref())
         parent = _parent()
-        writer.setFlatInstanceDescriptor(parent, desc)
+        writer.writeFlatInstanceDescriptor(parent, desc)
         d = parent[0]
         assert d.tag == "FLAT-INSTANCE-DESCRIPTOR"
         tags = [c.tag for c in d]

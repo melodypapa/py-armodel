@@ -30,6 +30,10 @@ Version 1.10.0 (Current)
   ``ARXMLWriter`` is abstract: code that constructed it directly must use
   ``ARXMLWriterFactory.create_for_document(document)`` or a release-specific
   writer instead
+* Renamed 29 writer methods from ``set<Name>`` to ``write<Name>`` where the
+  method writes a class-named child element without a ``key`` parameter
+  (e.g. ``setStructuredReq`` → ``writeStructuredReq``, ``setAdminData`` →
+  ``writeAdminData``). Model setters are unchanged; writer output is identical
 * Added the abstract ``BaseARXMLWriterLegacy`` and a concrete writer for every
   AUTOSAR 2.x and 3.x release (2.0–3.2.3), registered in ``ARXMLWriterFactory``.
   The 13 writer methods for the classes exclusive to 2.x/3.x (the ECUC value and
