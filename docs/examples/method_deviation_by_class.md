@@ -216,6 +216,55 @@ both directions, document round-trip test.
 
 **Note:** Re-synced 2026-12-19 from **R26-11 `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf` Table 5.3, p.69** (page-split: Class/Note/Base l.1901–1905, attribute row l.1915–1918, caption l.1920). The original sync concluded "XSD-only" because the R26-11 corpus arrived later. No model-shape change — only the member Note's `Tags: atp.Splitkey=...` tail was restored verbatim; `# XSD verified: AUTOSAR_00052.xsd` is replaced by `# Spec verified: R26-11`. Live in R26-11 ⇒ no Rule 0019 legacy merge.
 
+## `BswInternalTriggeringPointPolicy`
+- **PDF:** `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf` (R26-11)  | **page:** 69 (Table 5.5)
+- **Package:** `M2::AUTOSARTemplates::BswModuleTemplate::BswBehavior` (R26-11 table has no Package row; XSD comment + source module)
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/BswModuleTemplate/BswBehavior.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `BswInternalTriggeringPointPolicy` (class) | `BswApiOptions, VariationPointCapable` | `BswInternalTriggeringPointPolicy` | `Class` (Base `ARObject, BswApiOptions`) | class | provenance change only: XSD-only → R26-11 Table 5.5, p.69. Class Note unchanged; VARIATION-POINT is the XSD atpVariation artifact handled by the `VariationPointCapable` mixin, not a table attribute. |
+| `bswInternalTriggeringPointRef` | `Optional[RefType]` | `bswInternal TriggeringPoint` (space-wrap normalized) | `BswInternalTriggeringPoint` | attribute (`0..1`, `ref`) | `0..1` ⇒ `Optional[RefType]`; no short name ⇒ `get/set` (Rule 0001.6). Note re-copied verbatim from Table 5.5 incl. `Tags: atp.Splitkey=bswInternalTriggeringPoint This Attribute is only used by the AUTOSAR Classic Platform.` (Rule 0012.2.5.3). |
+
+**Note:** Re-synced 2026-12-20 from **R26-11 `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf` Table 5.5, p.69** (markdown lines 1932–1940; caption l.1940). The original sync concluded "XSD-only, no own table in any corpus" because R26-11 arrived later. No model-shape change — only the member Note's `Tags:`/`This Attribute...` tail was restored verbatim and the `# XSD verified: AUTOSAR_00052.xsd` marker is replaced by `# Spec verified: R26-11`. Live in R26-11 ⇒ no Rule 0019 legacy merge.
+
+## `BswParameterPolicy`
+- **PDF:** `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf` (R26-11)  | **page:** 69 (Table 5.6)
+- **Package:** `M2::AUTOSARTemplates::BswModuleTemplate::BswBehavior` (R26-11 table has no Package row; XSD comment + source module)
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/BswModuleTemplate/BswBehavior.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `BswParameterPolicy` (class) | `BswApiOptions, VariationPointCapable` | `BswParameterPolicy` | `Class` (Base `ARObject, BswApiOptions`) | class | provenance change only: XSD-only → R26-11 Table 5.6, p.69. Class Note unchanged; VARIATION-POINT is the XSD atpVariation artifact handled by the `VariationPointCapable` mixin, not a table attribute. |
+| `perInstanceParameterRef` | `Optional[RefType]` | `perInstance Parameter` (space-wrap normalized) | `ParameterData Prototype` | attribute (`0..1`, `ref`) | `0..1` ⇒ `Optional[RefType]`; no short name ⇒ `get/set` (Rule 0001.6). Note re-copied verbatim from Table 5.6 incl. `Tags: atp.Splitkey=perInstanceParameter` (Rule 0012.2.5.3). |
+
+**Note:** Re-synced 2026-12-20 from **R26-11 `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf` Table 5.6, p.69** (markdown lines 1942–1950; caption l.1950). Original sync concluded "XSD-only" because R26-11 arrived later. No model-shape change — only the member Note's `Tags: atp.Splitkey=...` tail was restored verbatim and the XSD marker is replaced by `# Spec verified: R26-11`. Live in R26-11 ⇒ no Rule 0019 legacy merge.
+
+## `BswReleasedTriggerPolicy`
+- **PDF:** `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf` (R26-11)  | **page:** 70 (Table 5.8)
+- **Package:** `M2::AUTOSARTemplates::BswModuleTemplate::BswBehavior` (R26-11 table has no Package row; XSD comment + source module)
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/BswModuleTemplate/BswBehavior.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `BswReleasedTriggerPolicy` (class) | `BswApiOptions, VariationPointCapable` | `BswReleasedTriggerPolicy` | `Class` (Base `ARObject, BswApiOptions`) | class | provenance change only: XSD-only → R26-11 Table 5.8, p.70. Class Note unchanged; VARIATION-POINT is the XSD atpVariation artifact handled by the `VariationPointCapable` mixin, not a table attribute. |
+| `releasedTriggerRef` | `Optional[RefType]` | `releasedTrigger` | `Trigger` | attribute (`0..1`, `ref`) | `0..1` ⇒ `Optional[RefType]`; no short name ⇒ `get/set` (Rule 0001.6). Note re-copied verbatim from Table 5.8 incl. `Tags: atp.Splitkey=releasedTrigger` (Rule 0012.2.5.3). |
+
+**Note:** Re-synced 2026-12-20 from **R26-11 `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf` Table 5.8, p.70** (markdown lines 1973–1979; caption l.1971). Original sync concluded "XSD-only" because R26-11 arrived later. No model-shape change — only the member Note's `Tags: atp.Splitkey=...` tail was restored verbatim and the XSD marker is replaced by `# Spec verified: R26-11`. Live in R26-11 ⇒ no Rule 0019 legacy merge.
+
+## `BswDataSendPolicy`
+- **PDF:** `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf` (R26-11)  | **page:** 69 (Table 5.4)
+- **Package:** `M2::AUTOSARTemplates::BswModuleTemplate::BswBehavior` (R26-11 table has no Package row; XSD comment + source module)
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/BswModuleTemplate/BswBehavior.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `BswDataSendPolicy` (class) | `BswApiOptions, VariationPointCapable` | `BswDataSendPolicy` | `Class` (Base `ARObject, BswApiOptions`) | class | provenance change only: XSD-only → R26-11 Table 5.4, p.69. Class Note unchanged; VARIATION-POINT is the XSD atpVariation artifact handled by the `VariationPointCapable` mixin, not a table attribute. |
+| `providedDataRef` | `Optional[RefType]` | `providedData` | `VariableDataPrototype` | attribute (`0..1`, `ref`) | `0..1` ⇒ `Optional[RefType]`; no short name ⇒ `get/set` (Rule 0001.6). Note re-copied verbatim from Table 5.4 incl. `Tags: atp.Splitkey=providedData` (Rule 0012.2.5.3). |
+| `proviedeDataRef` | `Optional[RefType]` | `proviedeData` (absent from R26-11 table) | `VariableDataPrototype` | attribute (`0..1`, `ref`) | **accepted legacy** — misspelled `PROVIEDE-DATA-REF` is `atp.Status="obsolete"` in R23-11 and `"removed"` in R26-11 XSD (`AUTOSAR_00055.xsd` L12411), and is exercised by parser/writer tests; kept as an optional member with full coverage for legacy ARXML compatibility (Rule 0019 combine case, Rule 0015 fixture carve-out). |
+
+**Note:** Re-synced 2026-12-20 from **R26-11 `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf` Table 5.4, p.69** (markdown lines 1922–1930; caption l.1930). Original sync concluded "XSD-only" because R26-11 arrived later. No model-shape change — the `providedData` Note's `Tags: atp.Splitkey=providedData` tail was restored verbatim and the XSD marker is replaced by `# Spec verified: R26-11`; the legacy `proviedeData` member stays as an accepted deviation (still in `method_deviation_by_class_v2.md` §BswDataSendPolicy).
+
 ## `BswExclusiveAreaPolicy`
 - **PDF:** `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf`  | **page:** 82
 - **Package:** `M2::AUTOSARTemplates::BswModuleTemplate::BswBehavior`

@@ -1646,29 +1646,28 @@ class BswInternalTriggeringPointPolicy(BswApiOptions, VariationPointCapable):
     """
 
     # BswInternalTriggeringPointPolicy method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate (BSW behavior policies), class BswInternalTriggeringPointPolicy, AUTOSAR_00052.xsd line 10850 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.5, p.69
+    # Spec verified: R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getBswInternalTriggeringPointRef  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setBswInternalTriggeringPointRef  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getBswInternalTriggeringPointRef  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setBswInternalTriggeringPointRef  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # The BswInternalTriggeringPoint for which the BSW Scheduler using this policy.
+        # The BswInternalTriggeringPoint for which the BSW Scheduler using this policy. Tags: atp.Splitkey=bswInternalTriggeringPoint This Attribute is only used by the AUTOSAR Classic Platform.
         self.bswInternalTriggeringPointRef: Optional[RefType] = None
 
     def getBswInternalTriggeringPointRef(self) -> Optional[RefType]:
         """
-        The BswInternalTriggeringPoint for which the BSW Scheduler using this policy.
+        The BswInternalTriggeringPoint for which the BSW Scheduler using this policy. Tags: atp.Splitkey=bswInternalTriggeringPoint This Attribute is only used by the AUTOSAR Classic Platform.
         """
         return self.bswInternalTriggeringPointRef
 
     def setBswInternalTriggeringPointRef(self, value: Optional[RefType]) -> BswInternalTriggeringPointPolicy:
         """
-        The BswInternalTriggeringPoint for which the BSW Scheduler using this policy.
-
+        The BswInternalTriggeringPoint for which the BSW Scheduler using this policy. Tags: atp.Splitkey=bswInternalTriggeringPoint This Attribute is only used by the AUTOSAR Classic Platform.
         A None value is a no-op and does not overwrite an existing bswInternalTriggeringPointRef.
         """
         if value is not None:
@@ -1682,29 +1681,27 @@ class BswParameterPolicy(BswApiOptions, VariationPointCapable):
     """
 
     # BswParameterPolicy method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate (BSW behavior policies), class BswParameterPolicy, AUTOSAR_00052.xsd line 12325 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.6, p.69
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getPerInstanceParameterRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setPerInstanceParameterRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getPerInstanceParameterRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setPerInstanceParameterRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # The perInstanceParameter for which the BSW Scheduler using this policy.
+        # The perInstanceParameter for which the BSW Scheduler using this policy. Tags: atp.Splitkey=perInstanceParameter
         self.perInstanceParameterRef: Optional[RefType] = None
 
     def getPerInstanceParameterRef(self) -> Optional[RefType]:
         """
-        The perInstanceParameter for which the BSW Scheduler using this policy.
+        The perInstanceParameter for which the BSW Scheduler using this policy. Tags: atp.Splitkey=perInstanceParameter
         """
         return self.perInstanceParameterRef
 
     def setPerInstanceParameterRef(self, value: Optional[RefType]) -> BswParameterPolicy:
         """
-        The perInstanceParameter for which the BSW Scheduler using this policy.
-
+        The perInstanceParameter for which the BSW Scheduler using this policy. Tags: atp.Splitkey=perInstanceParameter
         A None value is a no-op and does not overwrite an existing perInstanceParameterRef.
         """
         if value is not None:
@@ -1718,29 +1715,27 @@ class BswReleasedTriggerPolicy(BswApiOptions, VariationPointCapable):
     """
 
     # BswReleasedTriggerPolicy method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate (BSW behavior policies), class BswReleasedTriggerPolicy, AUTOSAR_00052.xsd line 12446 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.8, p.70
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getReleasedTriggerRef     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setReleasedTriggerRef     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getReleasedTriggerRef     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setReleasedTriggerRef     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # The Trigger for which the BSW Scheduler using this policy.
+        # The Trigger for which the BSW Scheduler using this policy. Tags: atp.Splitkey=releasedTrigger
         self.releasedTriggerRef: Optional[RefType] = None
 
     def getReleasedTriggerRef(self) -> Optional[RefType]:
         """
-        The Trigger for which the BSW Scheduler using this policy.
+        The Trigger for which the BSW Scheduler using this policy. Tags: atp.Splitkey=releasedTrigger
         """
         return self.releasedTriggerRef
 
     def setReleasedTriggerRef(self, value: Optional[RefType]) -> BswReleasedTriggerPolicy:
         """
-        The Trigger for which the BSW Scheduler using this policy.
-
+        The Trigger for which the BSW Scheduler using this policy. Tags: atp.Splitkey=releasedTrigger
         A None value is a no-op and does not overwrite an existing releasedTriggerRef.
         """
         if value is not None:
@@ -1754,36 +1749,34 @@ class BswDataSendPolicy(BswApiOptions, VariationPointCapable):
     """
 
     # BswDataSendPolicy method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate (BSW behavior policies), class BswDataSendPolicy, AUTOSAR_00052.xsd line 9802 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 5.4, p.69
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getProvidedDataRef       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setProvidedDataRef       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getProviedeDataRef       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setProviedeDataRef       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getProvidedDataRef       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setProvidedDataRef       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getProviedeDataRef       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setProviedeDataRef       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
     # note: getProviedeDataRef/setProviedeDataRef model the legacy misspelled PROVIEDE-DATA-REF
-    #       (atp.Status="obsolete" in R23-11) — accepted legacy member, see the deviation tracker.
+    #       (atp.Status="obsolete" in R23-11, "removed" in R26-11) — accepted legacy member, see the deviation tracker.
 
     def __init__(self):
         super().__init__()
 
-        # The data sent over the BSW Scheduler using this policy.
+        # The data sent over the BSW Scheduler using this policy. Tags: atp.Splitkey=providedData
         self.providedDataRef: Optional[RefType] = None
 
-        # The data sent over the BSW Scheduler using this policy. (obsolete, PROVIEDE-DATA-REF)
+        # The data sent over the BSW Scheduler using this policy. (obsolete in R23-11, removed in R26-11, PROVIEDE-DATA-REF)
         self.proviedeDataRef: Optional[RefType] = None
 
     def getProvidedDataRef(self) -> Optional[RefType]:
         """
-        The data sent over the BSW Scheduler using this policy.
+        The data sent over the BSW Scheduler using this policy. Tags: atp.Splitkey=providedData
         """
         return self.providedDataRef
 
     def setProvidedDataRef(self, value: Optional[RefType]) -> BswDataSendPolicy:
         """
-        The data sent over the BSW Scheduler using this policy.
-
+        The data sent over the BSW Scheduler using this policy. Tags: atp.Splitkey=providedData
         A None value is a no-op and does not overwrite an existing providedDataRef.
         """
         if value is not None:
