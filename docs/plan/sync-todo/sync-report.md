@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 911 | 46.1% |
-| [x] Deferred | 17 | 0.9% |
+| [x] Done | 912 | 46.2% |
+| [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
 | [ ] Implemented | 86 | 4.4% |
@@ -167,7 +167,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswCompositionTiming`                                  | R23-11               | [ ] Deferred| N/A                                      | Group35          |
 | `BswDataReceivedEvent`                                  | R23-11               | [x] Done    | e316f1e6ea                               | Group13          |
 | `BswDataReceptionPolicy`                                | R23-11               | [x] Done    | 893f5df32e                               | Group13          |
-| `BswDataSendPolicy`                                     | R26-11               | [x] Deferred| ccacff4a64                               | Group4           |
+| `BswDataSendPolicy`                                     | R26-11               | [x] Done    | ccacff4a64                               | Group4           |
 | `BswDebugInfo`                                          | R4.1.3               | [x] Done    | 0949c1468b                               | Group37          |
 | `BswDirectCallPoint`                                    | R23-11               | [x] Done    | 518ebf6a09                               | Group13          |
 | `BswDistinguishedPartition`                             | R23-11               | [x] Done    | 80d341994f                               | Group22          |

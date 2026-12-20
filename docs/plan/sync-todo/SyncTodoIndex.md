@@ -247,37 +247,37 @@ Status: **95/95** completed
 
 Status: **29/29** completed
 
-| Class Name                              | Standard / XSD | Status    | Commit ID  |
-| --------------------------------------- | -------------- | --------- | ---------- |
-| `BswPerInstanceMemoryPolicy`            | R26-11         | [x] Done  | b89ad783a3 |
-| `BswClientPolicy`                       | R26-11         | [x] Done  | 3141824107 |
-| `BswInternalTriggeringPointPolicy`      | R26-11         | [x] Done  | 2bb8413910 |
-| `BswParameterPolicy`                    | R26-11         | [x] Done  | eceaef9296 |
-| `BswReleasedTriggerPolicy`              | R26-11         | [x] Done  | 04498e5b27 |
-| `BswDataSendPolicy`                     | R26-11         | [x] Done* | ccacff4a64 |
-| `BswInternalBehavior`                   | R23-11         | [x] Done  | 89a7231799 |
-| `ServiceNeeds`                          | R23-11         | [x] Done  | 5fd6271d70 |
-| `DiagEventDebounceAlgorithm`            | R23-11         | [x] Done  | 4f246ae62d |
-| `DiagEventDebounceMonitorInternal`      | R23-11         | [x] Done  | 103cfd4316 |
-| `EcuStateMgrUserNeeds`                  | R23-11         | [x] Done  | 6b31696dff |
-| `DltUserNeeds`                          | R23-11         | [x] Done  | cc86c1002b |
-| `DiagnosticComponentNeeds`              | R23-11         | [x] Done  | 5c4c0963af |
-| `DiagnosticUploadDownloadNeeds`         | R23-11         | [x] Done  | fe8a0a1a6d |
-| `DiagnosticsCommunicationSecurityNeeds` | R23-11         | [x] Done  | d24a66632e |
-| `FunctionInhibitionNeeds`               | R23-11         | [x] Done  | 5c4c0963af |
-| `GlobalSupervisionNeeds`                | R23-11         | [x] Done  | 5c4c0963af |
-| `HardwareTestNeeds`                     | R23-11         | [x] Done  | 5c4c0963af |
-| `SupervisedEntityCheckpointNeeds`       | R23-11         | [x] Done  | 67640c8035 |
-| `SyncTimeBaseMgrUserNeeds`              | R23-11         | [x] Done  | 609f148a93 |
-| `BswMgrNeeds`                           | R23-11         | [x] Done  | 73f290c310 |
-| `CryptoKeyManagementNeeds`              | R23-11         | [x] Done  | dc49a71665 |
-| `CryptoServiceJobNeeds`                 | R23-11         | [x] Done  | 2ec474677a |
-| `DiagnosticControlNeeds`                | R23-11         | [x] Done  | d0a1134e3b |
-| `DiagnosticEventManagerNeeds`           | R23-11         | [x] Done  | dc34774429 |
-| `DiagnosticRequestFileTransferNeeds`    | R23-11         | [x] Done  | f084c4328c |
-| `DoIpActivationLineNeeds`               | R23-11         | [x] Done  | bf846cce70 |
-| `DoIpGidNeeds`                          | R23-11         | [x] Done  | 6c31e0057f |
-| `DoIpGidSynchronizationNeeds`           | R23-11         | [x] Done  | c64cb6318c |
+| Class Name                              | Standard / XSD | Status   | Commit ID  |
+| --------------------------------------- | -------------- | -------- | ---------- |
+| `BswPerInstanceMemoryPolicy`            | R26-11         | [x] Done | b89ad783a3 |
+| `BswClientPolicy`                       | R26-11         | [x] Done | 3141824107 |
+| `BswInternalTriggeringPointPolicy`      | R26-11         | [x] Done | 2bb8413910 |
+| `BswParameterPolicy`                    | R26-11         | [x] Done | eceaef9296 |
+| `BswReleasedTriggerPolicy`              | R26-11         | [x] Done | 04498e5b27 |
+| `BswDataSendPolicy`                     | R26-11         | [x] Done | ccacff4a64 |
+| `BswInternalBehavior`                   | R23-11         | [x] Done | 89a7231799 |
+| `ServiceNeeds`                          | R23-11         | [x] Done | 5fd6271d70 |
+| `DiagEventDebounceAlgorithm`            | R23-11         | [x] Done | 4f246ae62d |
+| `DiagEventDebounceMonitorInternal`      | R23-11         | [x] Done | 103cfd4316 |
+| `EcuStateMgrUserNeeds`                  | R23-11         | [x] Done | 6b31696dff |
+| `DltUserNeeds`                          | R23-11         | [x] Done | cc86c1002b |
+| `DiagnosticComponentNeeds`              | R23-11         | [x] Done | 5c4c0963af |
+| `DiagnosticUploadDownloadNeeds`         | R23-11         | [x] Done | fe8a0a1a6d |
+| `DiagnosticsCommunicationSecurityNeeds` | R23-11         | [x] Done | d24a66632e |
+| `FunctionInhibitionNeeds`               | R23-11         | [x] Done | 5c4c0963af |
+| `GlobalSupervisionNeeds`                | R23-11         | [x] Done | 5c4c0963af |
+| `HardwareTestNeeds`                     | R23-11         | [x] Done | 5c4c0963af |
+| `SupervisedEntityCheckpointNeeds`       | R23-11         | [x] Done | 67640c8035 |
+| `SyncTimeBaseMgrUserNeeds`              | R23-11         | [x] Done | 609f148a93 |
+| `BswMgrNeeds`                           | R23-11         | [x] Done | 73f290c310 |
+| `CryptoKeyManagementNeeds`              | R23-11         | [x] Done | dc49a71665 |
+| `CryptoServiceJobNeeds`                 | R23-11         | [x] Done | 2ec474677a |
+| `DiagnosticControlNeeds`                | R23-11         | [x] Done | d0a1134e3b |
+| `DiagnosticEventManagerNeeds`           | R23-11         | [x] Done | dc34774429 |
+| `DiagnosticRequestFileTransferNeeds`    | R23-11         | [x] Done | f084c4328c |
+| `DoIpActivationLineNeeds`               | R23-11         | [x] Done | bf846cce70 |
+| `DoIpGidNeeds`                          | R23-11         | [x] Done | 6c31e0057f |
+| `DoIpGidSynchronizationNeeds`           | R23-11         | [x] Done | c64cb6318c |
 
 ## Group5
 
