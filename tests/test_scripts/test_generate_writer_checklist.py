@@ -1,0 +1,55 @@
+"""Tests for the generated ARXML writer model checklist."""
+
+import ast
+from pathlib import Path
+
+from scripts import generate_writer_checklist as generator
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_committed_checklist_matches_current_state():
+    ok, message = generator.validate()
+    assert ok, message
+
+
+def test_build_rows_is_deterministic():
+    assert generator.build_rows() == generator.build_rows()
+
+
+def test_every_writer_method_has_a_row():
+    expected = set()
+    for path, class_name in (
+        (generator.BASE_PATH, "BaseARXMLWriterR4x"),
+        (generator.OLD_PATH, "ARXMLWriter"),
+    ):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == class_name)
+        expected |= {node.name for node in cls.body if isinstance(node, ast.FunctionDef) and node.name.startswith(("write", "set"))}
+    actual = {row[1].strip("`()") for row in generator.build_rows()}
+    assert actual == expected
+
+
+def test_status_values_are_limited_and_correct():
+    statuses = {row[4] for row in generator.build_rows()}
+    assert statuses <= {"correct", "incorrect", "other"}
+    counts = {status: sum(1 for row in generator.build_rows() if row[4] == status) for status in statuses}
+    assert counts.get("incorrect", 0) == 0
+    assert counts.get("other") == 4
+
+
+def test_validate_detects_a_stale_status(tmp_path):
+    path = tmp_path / "checklist.md"
+    path.write_text(generator.render_document(), encoding="utf-8")
+    assert generator.validate(path)[0]
+    text = path.read_text(encoding="utf-8").replace("| correct |", "| incorrect |", 1)
+    path.write_text(text, encoding="utf-8")
+    ok, message = generator.validate(path)
+    assert not ok
+    assert "incorrect" in message
+
+
+def test_write_regenerates_the_document(tmp_path):
+    path = tmp_path / "nested" / "checklist.md"
+    assert generator.main(["generate_writer_checklist.py", "--write", "--path", str(path)]) == 0
+    assert path.read_text(encoding="utf-8") == generator.render_document()
