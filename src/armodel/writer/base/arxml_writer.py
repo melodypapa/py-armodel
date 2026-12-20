@@ -212,18 +212,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition
     DiagnosticEnvironmentalCondition,
 )
 from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import (
-    BooleanValue,
-    Container,
-    ReferenceValue,
-    EnumerationValue,
-    FloatValue,
-    FunctionNameValue,
-    InstanceReferenceValue,
-    IntegerValue,
-    LinkerSymbolValue,
     ModuleConfiguration,
-    ParameterValue,
-    StringValue,
 )
 from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucAbstractConfigurationClass,
@@ -7871,111 +7860,6 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.writeUserDefinedTransformationISignalProps(child_element, props)
                 else:
                     self.notImplemented("Unsupported TransformationISignalProps %s" % type(props))
-
-    def writeParameterValue(self, element: ET.Element, param_value: ParameterValue):
-        """Write the R3.2.3 abstract ParameterValue members (DEFINITION-REF without a forced DEST attribute)."""
-        self.setChildElementOptionalRefType(element, "DEFINITION-REF", param_value.getDefinitionRef())
-
-    def writeIntegerValue(self, element: ET.Element, integer_value: IntegerValue):
-        """Write an R3.2.3 <INTEGER-VALUE> element (Table 3.34): DEFINITION-REF followed by VALUE."""
-        child_element = ET.SubElement(element, "INTEGER-VALUE")
-        self.writeParameterValue(child_element, integer_value)
-        self.setChildElementOptionalIntegerValue(child_element, "VALUE", integer_value.getValue())
-
-    def writeBooleanValue(self, element: ET.Element, boolean_value: BooleanValue):
-        """Write an R3.2.3 <BOOLEAN-VALUE> element (Table 3.33): DEFINITION-REF followed by VALUE."""
-        child_element = ET.SubElement(element, "BOOLEAN-VALUE")
-        self.writeParameterValue(child_element, boolean_value)
-        self.setChildElementOptionalBooleanValue(child_element, "VALUE", boolean_value.getValue())
-
-    def writeFloatValue(self, element: ET.Element, float_value: FloatValue):
-        """Write an R3.2.3 <FLOAT-VALUE> element (Table 3.35): DEFINITION-REF followed by VALUE."""
-        child_element = ET.SubElement(element, "FLOAT-VALUE")
-        self.writeParameterValue(child_element, float_value)
-        self.setChildElementOptionalFloatValue(child_element, "VALUE", float_value.getValue())
-
-    def writeStringValue(self, element: ET.Element, string_value: StringValue):
-        """Write an R3.2.3 <STRING-VALUE> element (Table 3.36): DEFINITION-REF followed by VALUE."""
-        child_element = ET.SubElement(element, "STRING-VALUE")
-        self.writeParameterValue(child_element, string_value)
-        self.setChildElementOptionalString(child_element, "VALUE", string_value.getValue())
-
-    def writeLinkerSymbolValue(self, element: ET.Element, linker_symbol_value: LinkerSymbolValue):
-        """Write an R3.2.3 <LINKER-SYMBOL-VALUE> element (Table 3.37): DEFINITION-REF followed by VALUE."""
-        child_element = ET.SubElement(element, "LINKER-SYMBOL-VALUE")
-        self.writeParameterValue(child_element, linker_symbol_value)
-        self.setChildElementOptionalString(child_element, "VALUE", linker_symbol_value.getValue())
-
-    def writeFunctionNameValue(self, element: ET.Element, function_name_value: FunctionNameValue):
-        """Write an R3.2.3 <FUNCTION-NAME-VALUE> element (Table 3.38): DEFINITION-REF followed by VALUE."""
-        child_element = ET.SubElement(element, "FUNCTION-NAME-VALUE")
-        self.writeParameterValue(child_element, function_name_value)
-        self.setChildElementOptionalString(child_element, "VALUE", function_name_value.getValue())
-
-    def writeEnumerationValue(self, element: ET.Element, enumeration_value: EnumerationValue):
-        """Write an R3.2.3 <ENUMERATION-VALUE> element (Table 3.39): DEFINITION-REF followed by VALUE."""
-        child_element = ET.SubElement(element, "ENUMERATION-VALUE")
-        self.writeParameterValue(child_element, enumeration_value)
-        self.setChildElementOptionalString(child_element, "VALUE", enumeration_value.getValue())
-
-    def writeReferenceValue(self, element: ET.Element, reference_value: ReferenceValue):
-        """Write an R3.2.3 <REFERENCE-VALUE> element (Table 3.41): DEFINITION-REF followed by VALUE-REF."""
-        child_element = ET.SubElement(element, "REFERENCE-VALUE")
-        self.writeConfigReferenceValue(child_element, reference_value)
-        self.setChildElementOptionalRefType(child_element, "VALUE-REF", reference_value.getValueRef())
-
-    def writeInstanceReferenceValue(self, element: ET.Element, instance_reference_value: InstanceReferenceValue):
-        """Write an R3.2.3 <INSTANCE-REFERENCE-VALUE> element (Table 3.42): DEFINITION-REF followed by VALUE-IREF (CONTEXT-REF* then VALUE-REF)."""
-        child_element = ET.SubElement(element, "INSTANCE-REFERENCE-VALUE")
-        self.writeConfigReferenceValue(child_element, instance_reference_value)
-        iref = instance_reference_value.getValueIRef()
-        if iref is not None:
-            value_iref_element = ET.SubElement(child_element, "VALUE-IREF")
-            for ref in iref.getContextElementRefs():
-                self.setChildElementOptionalRefType(value_iref_element, "CONTEXT-REF", ref)
-            self.setChildElementOptionalRefType(value_iref_element, "VALUE-REF", iref.getTargetRef())
-
-    def writeContainer(self, element: ET.Element, container: Container):
-        """Write an R3.2.3 <CONTAINER> element (Table 3.31): SHORT-NAME, DEFINITION-REF, PARAMETER-VALUES, REFERENCE-VALUES, SUB-CONTAINERS."""
-        if container is not None:
-            child_element = ET.SubElement(element, "CONTAINER")
-            self.writeIdentifiable(child_element, container)
-            self.setChildElementOptionalRefType(child_element, "DEFINITION-REF", container.getDefinitionRef())
-            param_values = container.getParameterValues()
-            if len(param_values) > 0:
-                wrapper_element = ET.SubElement(child_element, "PARAMETER-VALUES")
-                for param_value in param_values:
-                    if isinstance(param_value, BooleanValue):
-                        self.writeBooleanValue(wrapper_element, param_value)
-                    elif isinstance(param_value, EnumerationValue):
-                        self.writeEnumerationValue(wrapper_element, param_value)
-                    elif isinstance(param_value, FloatValue):
-                        self.writeFloatValue(wrapper_element, param_value)
-                    elif isinstance(param_value, FunctionNameValue):
-                        self.writeFunctionNameValue(wrapper_element, param_value)
-                    elif isinstance(param_value, LinkerSymbolValue):
-                        self.writeLinkerSymbolValue(wrapper_element, param_value)
-                    elif isinstance(param_value, IntegerValue):
-                        self.writeIntegerValue(wrapper_element, param_value)
-                    elif isinstance(param_value, StringValue):
-                        self.writeStringValue(wrapper_element, param_value)
-                    else:
-                        self.notImplemented("Unsupported Container parameter value <%s>" % type(param_value))
-            reference_values = container.getReferenceValues()
-            if len(reference_values) > 0:
-                wrapper_element = ET.SubElement(child_element, "REFERENCE-VALUES")
-                for reference_value in reference_values:
-                    if isinstance(reference_value, ReferenceValue):
-                        self.writeReferenceValue(wrapper_element, reference_value)
-                    elif isinstance(reference_value, InstanceReferenceValue):
-                        self.writeInstanceReferenceValue(wrapper_element, reference_value)
-                    else:
-                        self.notImplemented("Unsupported Container reference value <%s>" % type(reference_value))
-            sub_containers = container.getSubContainers()
-            if len(sub_containers) > 0:
-                wrapper_element = ET.SubElement(child_element, "SUB-CONTAINERS")
-                for sub_container in sub_containers:
-                    self.writeContainer(wrapper_element, sub_container)
 
     def writeAbstractVariationRestriction(self, element: ET.Element, restriction: AbstractVariationRestriction):
         self.writeARObject(element, restriction)
