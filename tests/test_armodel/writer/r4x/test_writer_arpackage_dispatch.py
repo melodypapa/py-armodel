@@ -141,7 +141,6 @@ ELEMENT_TYPES_AND_TAGS = [
     ("EcucModuleDef", "ECUC-MODULE-DEF"),
     ("EcucDefinitionCollection", "ECUC-DEFINITION-COLLECTION"),
     ("EcucModuleConfigurationValues", "ECUC-MODULE-CONFIGURATION-VALUES"),
-    ("ModuleConfiguration", "MODULE-CONFIGURATION"),
     ("EthTcpIpProps", "ETH-TCP-IP-PROPS"),
     ("EthTcpIpIcmpProps", "ETH-TCP-IP-ICMP-PROPS"),
     ("SwSystemConst", "SW-SYSTEMCONST"),

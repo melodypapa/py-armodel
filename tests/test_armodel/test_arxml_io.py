@@ -10,6 +10,8 @@ from armodel.parser.arxml_parser import ARXMLParser
 from armodel.parser.arxml_parser_r4_3_1 import ARXMLParserR4_3_1
 from armodel.parser.arxml_parser_r23_11 import ARXMLParserR23_11
 from armodel.release import release_from_schema_location, schema_location_for_release
+from armodel.writer.r3x.arxml_writer_r3_0_1 import ARXMLWriterR3_0_1
+from armodel.writer.r3x.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 from armodel.writer.r4x.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
 
@@ -77,6 +79,19 @@ def test_factory_selects_the_r4_0_3_writer_without_warning(caplog):
     with caplog.at_level(logging.WARNING, logger="armodel.arxml_io"):
         assert type(ARXMLWriterFactory.create("4.0.3")) is ARXMLWriterR4_0_3
     assert caplog.records == []
+
+
+def test_factory_selects_r3_writers_without_warning(caplog):
+    with caplog.at_level(logging.WARNING, logger="armodel.arxml_io"):
+        assert type(ARXMLWriterFactory.create("3.0.1")) is ARXMLWriterR3_0_1
+        assert type(ARXMLWriterFactory.create("3.2.3")) is ARXMLWriterR3_2_3
+    assert caplog.records == []
+
+
+def test_r3_schema_location_sniffs_as_3_2_3():
+    # All 3.x releases share one schema filename, so sniffing resolves to the last of them.
+    location = schema_location_for_release("3.0.1")
+    assert release_from_schema_location(location) == "3.2.3"
 
 
 def test_schema_location_for_release_round_trips_through_the_sniffer():

@@ -89,7 +89,7 @@ def test_base_writer_method_with_empty_input(method, args):
 
 
 def _make_instance(class_name):
-    klass = getattr(importlib.import_module("armodel.writer.r4x.base_arxml_writer_r4x"), class_name)
+    klass = getattr(importlib.import_module("armodel.writer.base.arxml_writer"), class_name)
     sig = inspect.signature(klass.__init__)
     args = []
     for param in list(sig.parameters.values())[1:]:

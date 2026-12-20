@@ -191,14 +191,15 @@ The model always keeps the union (maximal set) of all supported releases: a clas
 declares every member from every release and is never split into version subclasses.
 
 `ARXMLParser` is the base reader and carries the default (R23-11) behaviour.
-`ARXMLWriter` is abstract: it holds the methods shared by no single release,
-including `save()` and `_validateDocument()`. The 4.x release writers inherit it
-through `armodel.writer.r4x.base_arxml_writer_r4x.BaseARXMLWriterR4x`.
-Release-specific classes override the same `readXxx` / `writeXxx` method for the
-members that differ:
+`ARXMLWriter` is abstract: it holds `save()`, `_validateDocument()` and the writer
+methods shared across releases. `BaseARXMLWriterR3x` and `BaseARXMLWriterR4x`
+are siblings, both inheriting `ARXMLWriter` directly; the 3.x-only writers live in
+the first, and the second is currently empty. Release-specific classes override the
+same `readXxx` / `writeXxx` method for the members that differ:
 
 - `armodel.parser.arxml_parser_r23_11.ARXMLParserR23_11`
 - `armodel.parser.arxml_parser_r4_3_1.ARXMLParserR4_3_1`
+- `armodel.writer.r3x.arxml_writer_r3_0_1.ARXMLWriterR3_0_1` … `armodel.writer.r3x.arxml_writer_r3_2_3.ARXMLWriterR3_2_3`
 - `armodel.writer.r4x.arxml_writer_r4_0_3.ARXMLWriterR4_0_3`
 - `armodel.writer.r4x.arxml_writer_r23_11.ARXMLWriterR23_11`
 - `armodel.writer.r4x.arxml_writer_r4_3_1.ARXMLWriterR4_3_1`
@@ -231,13 +232,19 @@ to work.
 
 ### Writer hierarchy and where a new method goes
 
-`ARXMLWriter` is abstract and holds the methods shared by no single release,
-including `save()` and `_validateDocument()`. `BaseARXMLWriterR4x` inherits it
-and holds the methods used by AUTOSAR 4.0.3. The concrete writers
-`ARXMLWriterR4_0_3`, `ARXMLWriterR4_3_1` and `ARXMLWriterR23_11` inherit that
-base; the last two add only overrides that drop members removed by their XSD.
+`ARXMLWriter` is abstract and holds `save()`, `_validateDocument()` and every
+writer method shared across releases. `BaseARXMLWriterR3x` and
+`BaseARXMLWriterR4x` are siblings below it: the first holds writers for classes
+that exist only in AUTOSAR 3.0.0–3.2.3 (`writeConfigReferenceValue` and
+`writeModuleConfiguration` today), the second currently holds no methods of its
+own. The concrete writers inherit one of the two bases; `ARXMLWriterR4_3_1` and
+`ARXMLWriterR23_11` add only overrides that drop members removed by their XSD.
 
-A new writer method for a class declared by the 4.0.3 XSD goes into
-`src/armodel/writer/r4x/base_arxml_writer_r4x.py`. Every other new writer method
-goes into `src/armodel/writer/base/arxml_writer.py`. Writer tests construct
-`ARXMLWriterR4_0_3()`.
+A new writer method for a class declared only by a 3.x XSD goes into
+`src/armodel/writer/r3x/base_arxml_writer_r3x.py`. Every shared or later-release
+method goes into `src/armodel/writer/base/arxml_writer.py`. Writer tests construct
+`ARXMLWriterR4_0_3()` or, for a 3.x-only method, an `ARXMLWriterR3_*` leaf.
+
+All 3.x releases are registered in `ARXMLWriterFactory`, but their schemas share
+one filename, so schema-location sniffing resolves every 3.x document to `3.2.3`;
+use `setARRelease()` to select an earlier 3.x writer explicitly.

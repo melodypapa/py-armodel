@@ -30,6 +30,13 @@ Version 1.10.0 (Current)
   ``ARXMLWriter`` is abstract: code that constructed it directly must use
   ``ARXMLWriterFactory.create_for_document(document)`` or a release-specific
   writer instead
+* Added the abstract ``BaseARXMLWriterR3x`` and a concrete writer for every
+  AUTOSAR 3.x release (3.0.0–3.2.3), registered in ``ARXMLWriterFactory``. The
+  two classes exclusive to 3.x (``ConfigReferenceValue`` and
+  ``ModuleConfiguration``) are written by the new base; shared helpers were
+  moved back into ``ARXMLWriter`` so both the 3.x and 4.x writers see them.
+  Schema-location sniffing cannot distinguish the 3.0.x releases, so use
+  ``setARRelease()`` to select one explicitly
 * Bundled and registered the R19-03 ``AUTOSAR_00047.xsd``, R26-11
   ``AUTOSAR_00055.xsd`` and the plain R25-11 ``AUTOSAR_00054.xsd`` variants for
   XSD validation, so ``setARRelease()`` and release sniffing work for those
