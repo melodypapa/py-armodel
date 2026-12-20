@@ -10,7 +10,7 @@ py-armodel provides a comprehensive ARXML writer that generates AUTOSAR XML file
 
 .. code-block:: python
 
-   from armodel.arxml_io import ARXMLWriterFactory
+   from armodel.factory import ARXMLWriterFactory
 
 Basic Writing
 -------------
@@ -21,7 +21,7 @@ Writing a Model to File
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.arxml_io import ARXMLWriterFactory
+   from armodel.factory import ARXMLWriterFactory
 
    document = AUTOSAR.getInstance()
 
@@ -281,7 +281,7 @@ Example: Complete Creation Workflow
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.arxml_io import ARXMLWriterFactory
+   from armodel.factory import ARXMLWriterFactory
    from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import TRefType
 
    def create_sample_model():

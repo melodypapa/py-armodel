@@ -5,7 +5,7 @@ from xml.etree import ElementTree as ET
 
 import pytest
 
-from armodel.arxml_io import _WRITERS, ARXMLWriterFactory
+from armodel.factory import _WRITERS, ARXMLWriterFactory
 from armodel.release import RELEASES
 from scripts import generate_version_writer_class_table as generator
 

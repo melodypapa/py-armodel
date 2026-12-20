@@ -4,7 +4,7 @@ import logging
 
 import pytest
 
-from armodel.arxml_io import ARXMLParserFactory, ARXMLWriterFactory, load, sniff_release
+from armodel.factory import ARXMLParserFactory, ARXMLWriterFactory, load
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.parser.arxml_parser_r4_3_1 import ARXMLParserR4_3_1
@@ -39,7 +39,7 @@ def _write(tmp_path, name, content):
 
 
 def test_sniff_release_reads_the_schema_location(tmp_path):
-    assert sniff_release(str(_write(tmp_path, "a.arxml", VALID_R4_3_1))) == "4.3.1"
+    assert ARXMLParserFactory.sniff_release(str(_write(tmp_path, "a.arxml", VALID_R4_3_1))) == "4.3.1"
 
 
 def test_factory_selects_by_release_with_base_fallback():
@@ -60,7 +60,7 @@ def test_factory_records_the_release_on_the_instance():
 
 
 def test_factory_warns_when_a_declared_release_has_no_dedicated_class(caplog):
-    with caplog.at_level(logging.WARNING, logger="armodel.arxml_io"):
+    with caplog.at_level(logging.WARNING, logger="armodel.factory"):
         assert type(ARXMLParserFactory.create("4.2.2")) is ARXMLParser
         assert type(ARXMLWriterFactory.create("4.2.2")) is ARXMLWriterR4_0_3
     parser_warnings = [r for r in caplog.records if "parser" in r.message and "4.2.2" in r.message]
@@ -70,7 +70,7 @@ def test_factory_warns_when_a_declared_release_has_no_dedicated_class(caplog):
 
 
 def test_factory_is_silent_for_mapped_and_undeclared_releases(caplog):
-    with caplog.at_level(logging.WARNING, logger="armodel.arxml_io"):
+    with caplog.at_level(logging.WARNING, logger="armodel.factory"):
         ARXMLParserFactory.create("4.3.1")
         ARXMLParserFactory.create(None)
         ARXMLWriterFactory.create("R23-11")
@@ -79,13 +79,13 @@ def test_factory_is_silent_for_mapped_and_undeclared_releases(caplog):
 
 
 def test_factory_selects_the_r4_0_3_writer_without_warning(caplog):
-    with caplog.at_level(logging.WARNING, logger="armodel.arxml_io"):
+    with caplog.at_level(logging.WARNING, logger="armodel.factory"):
         assert type(ARXMLWriterFactory.create("4.0.3")) is ARXMLWriterR4_0_3
     assert caplog.records == []
 
 
 def test_factory_selects_legacy_writers_without_warning(caplog):
-    with caplog.at_level(logging.WARNING, logger="armodel.arxml_io"):
+    with caplog.at_level(logging.WARNING, logger="armodel.factory"):
         assert type(ARXMLWriterFactory.create("2.0")) is ARXMLWriterR2_0
         assert type(ARXMLWriterFactory.create("2.1.18")) is ARXMLWriterR2_1_18
         assert type(ARXMLWriterFactory.create("2.1.20")) is ARXMLWriterR2_1_20

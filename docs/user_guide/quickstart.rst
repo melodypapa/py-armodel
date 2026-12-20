@@ -139,7 +139,7 @@ After creating or modifying a model, you can write it to an ARXML file:
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.arxml_io import ARXMLWriterFactory
+   from armodel.factory import ARXMLWriterFactory
 
    document = AUTOSAR.getInstance()
 

@@ -26,7 +26,7 @@ New files:
 - `tests/integration_tests/test_r4_0_3_roundtrip.py` — added only if all five real 4.0.3 fixtures pass validation (Task 7 step 1).
 
 Modified files (grouped by task):
-- Task 2: `arxml_writer_r4_3_1.py`, `arxml_writer_r23_11.py`, `arxml_io.py`, `release.py`, `test_arxml_io.py`.
+- Task 2: `arxml_writer_r4_3_1.py`, `arxml_writer_r23_11.py`, `factory.py`, `release.py`, `test_arxml_io.py`.
 - Task 3: ~1,006 `.py` files under `tests/`.
 - Task 4: `README.md`, `CLAUDE.md`, `docs/index.rst`, `docs/api/writer.rst`, `docs/api/cli.rst`, `docs/examples/*.rst`, `docs/user_guide/*.rst`, `docs/development/parser_writer_conventions.md`, `docs/changelog.rst`.
 - Task 5: `scripts/generate_version_writer_overrides.py`, `.agents/skills/sync-autosar-class/audit_class.py`, `scripts/audit_legacy_checklists.py`, `scripts/rename_enum_values.py`.
@@ -412,7 +412,7 @@ git commit -m "test: add read-only R4.0.3 writer-base selection analysis"
 
 **Files:**
 - Create: `src/armodel/writer/r4x/base_arxml_writer_r4x.py`, `src/armodel/writer/r4x/arxml_writer_r4_0_3.py`
-- Modify: `src/armodel/writer/r4x/arxml_writer_r4_3_1.py`, `src/armodel/writer/r4x/arxml_writer_r23_11.py`, `src/armodel/arxml_io.py`, `src/armodel/release.py`, `tests/test_armodel/test_arxml_io.py`
+- Modify: `src/armodel/writer/r4x/arxml_writer_r4_3_1.py`, `src/armodel/writer/r4x/arxml_writer_r23_11.py`, `src/armodel/factory.py`, `src/armodel/release.py`, `tests/test_armodel/test_arxml_io.py`
 - Test: `tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py`
 
 - [ ] **Step 1: Write the failing test**
@@ -503,7 +503,7 @@ Leave every override, model-name import and generated block byte-identical.
 
 - [ ] **Step 5: Update the factory and its two stale comments**
 
-In `src/armodel/arxml_io.py`:
+In `src/armodel/factory.py`:
 - Add after line 12: `from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3`.
 - Change `_WRITERS` at lines 25–28 to:
 
@@ -546,7 +546,7 @@ Apply these exact edits to `tests/test_armodel/test_arxml_io.py`:
 
 ```python
 def test_factory_selects_the_r4_0_3_writer_without_warning(caplog):
-    with caplog.at_level(logging.WARNING, logger="armodel.arxml_io"):
+    with caplog.at_level(logging.WARNING, logger="armodel.factory"):
         assert type(ARXMLWriterFactory.create("4.0.3")) is ARXMLWriterR4_0_3
     assert caplog.records == []
 ```
@@ -561,7 +561,7 @@ Expected: all pass. `ARXMLWriter()` still succeeds at this point — that change
 - [ ] **Step 8: Commit**
 
 ```bash
-git add src/armodel/writer/r4x/base_arxml_writer_r4x.py src/armodel/writer/r4x/arxml_writer_r4_0_3.py src/armodel/writer/r4x/arxml_writer_r4_3_1.py src/armodel/writer/r4x/arxml_writer_r23_11.py src/armodel/arxml_io.py src/armodel/release.py tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py tests/test_armodel/test_arxml_io.py
+git add src/armodel/writer/r4x/base_arxml_writer_r4x.py src/armodel/writer/r4x/arxml_writer_r4_0_3.py src/armodel/writer/r4x/arxml_writer_r4_3_1.py src/armodel/writer/r4x/arxml_writer_r23_11.py src/armodel/factory.py src/armodel/release.py tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py tests/test_armodel/test_arxml_io.py
 git commit -m "feat: add abstract R4.x writer base and R4.0.3 concrete writer"
 ```
 
@@ -683,7 +683,7 @@ Expected: 27 `writer = ARXMLWriter(...)` code snippets plus prose mentions in pl
 
 - [ ] **Step 2: Replace each snippet with the factory**
 
-For every code snippet, change the import to `from armodel.arxml_io import ARXMLWriterFactory` (keep any other imports on the same line) and change the construction to:
+For every code snippet, change the import to `from armodel.factory import ARXMLWriterFactory` (keep any other imports on the same line) and change the construction to:
 
 ```python
 writer = ARXMLWriterFactory.create_for_document(document)

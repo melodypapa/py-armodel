@@ -9,7 +9,7 @@ Example 1: Create Sender-Receiver Interface
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.arxml_io import ARXMLWriterFactory
+   from armodel.factory import ARXMLWriterFactory
    from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import TRefType
 
    # Initialize AUTOSAR
@@ -46,7 +46,7 @@ Example 2: Create Client-Server Interface
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.arxml_io import ARXMLWriterFactory
+   from armodel.factory import ARXMLWriterFactory
    from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean
 
    # Initialize AUTOSAR
@@ -80,7 +80,7 @@ Example 3: Create System Signal
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.arxml_io import ARXMLWriterFactory
+   from armodel.factory import ARXMLWriterFactory
 
    # Initialize AUTOSAR
    document = AUTOSAR.getInstance()
@@ -108,7 +108,7 @@ Example 4: Create Assembly Connector
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.arxml_io import ARXMLWriterFactory
+   from armodel.factory import ARXMLWriterFactory
    from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
    from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition.InstanceRefs import (
        PPortInCompositionInstanceRef,
@@ -258,7 +258,7 @@ Example 8: Reference an Interface from a Port
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.arxml_io import ARXMLWriterFactory
+   from armodel.factory import ARXMLWriterFactory
    from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import TRefType
 
    # Initialize AUTOSAR

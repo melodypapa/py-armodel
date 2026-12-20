@@ -5,7 +5,7 @@ Status: approved by user
 
 ## Context
 
-`src/armodel/arxml_io.py` exposes `sniff_release(filename)` as a module-level
+`src/armodel/factory.py` exposes `sniff_release(filename)` as a module-level
 function. It walks the ARXML with `ET.iterparse`, finds the `AUTOSAR` root and
 resolves its `xsi:schemaLocation` through `release_from_schema_location()` from
 `src/armodel/release.py`. Its only caller is
@@ -49,7 +49,7 @@ class ARXMLParserFactory(object):
 ### Tests
 
 - `tests/test_armodel/test_arxml_io.py`: replace
-  `from armodel.arxml_io import ... sniff_release` with only the factory imports
+  `from armodel.factory import ... sniff_release` with only the factory imports
   and change `sniff_release(path)` to `ARXMLParserFactory.sniff_release(path)`.
 - Keep all existing assertions about sniff results, factory selection, warnings
   and `load`/`save` unchanged.

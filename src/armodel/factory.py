@@ -68,22 +68,22 @@ _WRITERS: Dict[str, Type[ARXMLWriter]] = {
 }
 
 
-def sniff_release(filename: str) -> Optional[str]:
-    """Reads the release from the document's own xsi:schemaLocation."""
-    for _, element in ET.iterparse(filename, events=("start",)):
-        local_name = element.tag.rsplit("}", 1)[-1]
-        if local_name != "AUTOSAR":
-            logger.debug("No AUTOSAR root element found in <%s>" % filename)
-            break
-        release = release_from_schema_location(element.get(XSI_SCHEMA_LOCATION))
-        if release is None:
-            logger.debug("No known AUTOSAR release declared in <%s>" % filename)
-        return release
-    return None
-
-
 class ARXMLParserFactory(object):
     """Simple factory: release -> reader class, base class as fallback."""
+
+    @classmethod
+    def sniff_release(cls, filename: str) -> Optional[str]:
+        """Reads the release from the document's own xsi:schemaLocation."""
+        for _, element in ET.iterparse(filename, events=("start",)):
+            local_name = element.tag.rsplit("}", 1)[-1]
+            if local_name != "AUTOSAR":
+                logger.debug("No AUTOSAR root element found in <%s>" % filename)
+                break
+            release = release_from_schema_location(element.get(XSI_SCHEMA_LOCATION))
+            if release is None:
+                logger.debug("No known AUTOSAR release declared in <%s>" % filename)
+            return release
+        return None
 
     @classmethod
     def create(cls, release: Optional[str], options: Optional[Dict] = None) -> ARXMLParser:
@@ -96,7 +96,7 @@ class ARXMLParserFactory(object):
 
     @classmethod
     def create_from_file(cls, filename: str, options: Optional[Dict] = None) -> ARXMLParser:
-        return cls.create(sniff_release(filename), options)
+        return cls.create(cls.sniff_release(filename), options)
 
 
 class ARXMLWriterFactory(object):

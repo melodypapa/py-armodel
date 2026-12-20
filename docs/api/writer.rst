@@ -30,7 +30,7 @@ Basic Writing
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.arxml_io import ARXMLWriterFactory
+   from armodel.factory import ARXMLWriterFactory
 
    document = AUTOSAR.getInstance()
 
@@ -44,7 +44,7 @@ Error Handling
 .. code-block:: python
 
    from armodel import AUTOSAR
-   from armodel.arxml_io import ARXMLWriterFactory
+   from armodel.factory import ARXMLWriterFactory
 
    writer = ARXMLWriterFactory.create_for_document(document)
 
@@ -63,7 +63,7 @@ document after each processing step:
 
    from armodel import AUTOSAR
    from armodel.parser import ARXMLParser
-   from armodel.arxml_io import ARXMLWriterFactory
+   from armodel.factory import ARXMLWriterFactory
 
    document = AUTOSAR.getInstance()
    document.clear()

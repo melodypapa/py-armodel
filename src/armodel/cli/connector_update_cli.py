@@ -3,7 +3,7 @@ import logging
 import os.path
 import sys
 
-from armodel.arxml_io import ARXMLParserFactory, ARXMLWriterFactory
+from armodel.factory import ARXMLParserFactory, ARXMLWriterFactory
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.parser.connector_xlsx_parser import ConnectorXlsReader
 
