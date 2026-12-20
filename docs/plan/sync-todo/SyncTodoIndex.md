@@ -253,7 +253,7 @@ Status: **29/29** completed
 | `BswClientPolicy`                       | R26-11         | [x] Done  | 3141824107 |
 | `BswInternalTriggeringPointPolicy`      | R26-11         | [x] Done  | 2bb8413910 |
 | `BswParameterPolicy`                    | R26-11         | [x] Done  | eceaef9296 |
-| `BswReleasedTriggerPolicy`              | R26-11         | [x] Done* | 04498e5b27 |
+| `BswReleasedTriggerPolicy`              | R26-11         | [x] Done  | 04498e5b27 |
 | `BswDataSendPolicy`                     | R26-11         | [x] Done* | ccacff4a64 |
 | `BswInternalBehavior`                   | R23-11         | [x] Done  | 89a7231799 |
 | `ServiceNeeds`                          | R23-11         | [x] Done  | 5fd6271d70 |
