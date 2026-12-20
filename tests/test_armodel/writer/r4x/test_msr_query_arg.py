@@ -27,7 +27,7 @@ class TestMsrQueryArgWriter:
     def test_write_msr_query_arg_emits_text_and_si_attribute(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setMsrQueryArg(element, _build_arg())
+        ARXMLWriterR4_0_3().writeMsrQueryArg(element, _build_arg())
 
         written = element.find("MSR-QUERY-ARG")
         assert written is not None
@@ -38,7 +38,7 @@ class TestMsrQueryArgWriter:
     def test_write_msr_query_arg_empty_omits_text_and_si(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setMsrQueryArg(element, MsrQueryArg())
+        ARXMLWriterR4_0_3().writeMsrQueryArg(element, MsrQueryArg())
 
         written = element.find("MSR-QUERY-ARG")
         assert written is not None
@@ -48,7 +48,7 @@ class TestMsrQueryArgWriter:
 
     def test_msr_query_arg_write_read_roundtrip(self):
         element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setMsrQueryArg(element, _build_arg())
+        ARXMLWriterR4_0_3().writeMsrQueryArg(element, _build_arg())
 
         result = _parse(element)
 
@@ -58,7 +58,7 @@ class TestMsrQueryArgWriter:
 
     def test_msr_query_arg_arobject_level_round_trips(self):
         element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setMsrQueryArg(element, _build_arg())
+        ARXMLWriterR4_0_3().writeMsrQueryArg(element, _build_arg())
 
         assert element.find("MSR-QUERY-ARG").attrib["T"] == TIMESTAMP
 

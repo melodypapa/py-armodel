@@ -51,7 +51,7 @@ def _full():
 
 def _emit(writer, impl):
     parent = ET.Element("PARENT")
-    writer.setBswTriggerDirectImplementation(parent, impl)
+    writer.writeBswTriggerDirectImplementation(parent, impl)
     return parent.find("BSW-TRIGGER-DIRECT-IMPLEMENTATION")
 
 

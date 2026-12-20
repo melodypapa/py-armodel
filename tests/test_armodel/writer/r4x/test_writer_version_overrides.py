@@ -86,10 +86,10 @@ def test_r4_3_1_drops_r23_only_members():
     contents.addSdxfRef(RefType().setValue("/A/B/F"))
     sdg.setSdgContentsType(contents)
     sdg.createSdgCaption("Caption")
-    writer.setSdg(parent, sdg)
+    writer.writeSdg(parent, sdg)
     assert _children(parent, "SDG") == ["SDG-CAPTION", "SDX-REF", "SDXF"]
 
-    writer.writeCompuScale(parent, "COMPU-SCALE", CompuScale().setA2lDisplayText(String().setValue("A2L")).setShortLabel(String().setValue("Label")))
+    writer.setCompuScale(parent, "COMPU-SCALE", CompuScale().setA2lDisplayText(String().setValue("A2L")).setShortLabel(String().setValue("Label")))
     assert _children(parent, "COMPU-SCALE") == ["SHORT-LABEL"]
 
     writer.writeDiagnosticEventNeeds(parent, _needs())

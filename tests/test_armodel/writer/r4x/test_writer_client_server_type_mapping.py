@@ -55,14 +55,14 @@ class TestWriteClientServerTypeMappings:
         parent = ET.Element("PARENT")
         mapping = ClientServerArrayTypeMapping()
         mapping.setArgument(_ref("ARGUMENT-DATA-PROTOTYPE", "/AUTOSAR/PortInterfaces/I/Op/arg"))
-        ARXMLWriterR4_0_3().writeClientServerArrayTypeMapping(parent, "CLIENT-SERVER-ARRAY-TYPE-MAPPING", mapping)
+        ARXMLWriterR4_0_3().setClientServerArrayTypeMapping(parent, "CLIENT-SERVER-ARRAY-TYPE-MAPPING", mapping)
         element = parent.find("CLIENT-SERVER-ARRAY-TYPE-MAPPING")
         assert [child.tag for child in element] == ["ARGUMENT-REF"]
         assert element.find("ARGUMENT-REF").attrib["DEST"] == "ARGUMENT-DATA-PROTOTYPE"
 
     def test_write_array_element_mapping_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeClientServerArrayElementMapping(parent, "CLIENT-SERVER-ARRAY-ELEMENT-MAPPING", _populated_array_element())
+        ARXMLWriterR4_0_3().setClientServerArrayElementMapping(parent, "CLIENT-SERVER-ARRAY-ELEMENT-MAPPING", _populated_array_element())
         element = parent.find("CLIENT-SERVER-ARRAY-ELEMENT-MAPPING")
         assert [child.tag for child in element] == ["COMPLEX-TYPE-MAPPING", "INDEXED-ARRAY-ELEMENT", "SYSTEM-SIGNAL-REF"]
         wrapper = element.find("COMPLEX-TYPE-MAPPING")
@@ -70,12 +70,12 @@ class TestWriteClientServerTypeMappings:
 
     def test_write_unset_fields_omit_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeClientServerArrayElementMapping(parent, "CLIENT-SERVER-ARRAY-ELEMENT-MAPPING", ClientServerArrayElementMapping())
+        ARXMLWriterR4_0_3().setClientServerArrayElementMapping(parent, "CLIENT-SERVER-ARRAY-ELEMENT-MAPPING", ClientServerArrayElementMapping())
         assert len(list(parent.find("CLIENT-SERVER-ARRAY-ELEMENT-MAPPING"))) == 0
 
     def test_write_then_read_preserves_field_values(self):
         parent = ET.Element("PARENT", {"xmlns": NS})
-        ARXMLWriterR4_0_3().writeClientServerArrayElementMapping(parent, "CLIENT-SERVER-ARRAY-ELEMENT-MAPPING", _populated_array_element())
+        ARXMLWriterR4_0_3().setClientServerArrayElementMapping(parent, "CLIENT-SERVER-ARRAY-ELEMENT-MAPPING", _populated_array_element())
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
         mapping = ARXMLParser().readClientServerArrayElementMapping(reparsed.find("{%s}CLIENT-SERVER-ARRAY-ELEMENT-MAPPING" % NS))
         assert mapping.getSystemSignal().getValue() == "/AUTOSAR/System/S/Sig"
@@ -92,7 +92,7 @@ class TestWriteClientServerTypeMappings:
         record_type = ClientServerRecordTypeMapping()
         record_type.addRecordElementMapping(record)
         parent = ET.Element("PARENT", {"xmlns": NS})
-        ARXMLWriterR4_0_3().writeClientServerRecordTypeMapping(parent, "CLIENT-SERVER-RECORD-TYPE-MAPPING", record_type)
+        ARXMLWriterR4_0_3().setClientServerRecordTypeMapping(parent, "CLIENT-SERVER-RECORD-TYPE-MAPPING", record_type)
         element = parent.find("CLIENT-SERVER-RECORD-TYPE-MAPPING")
         assert [child.tag for child in element] == ["RECORD-ELEMENT-MAPPINGS"]
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
@@ -108,7 +108,7 @@ class TestWriteClientServerTypeMappings:
         from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
 
         parent = ET.Element("PARENT", {"xmlns": NS})
-        ARXMLWriterR23_11().writeClientServerArrayElementMapping(parent, "CLIENT-SERVER-ARRAY-ELEMENT-MAPPING", _populated_array_element())
+        ARXMLWriterR23_11().setClientServerArrayElementMapping(parent, "CLIENT-SERVER-ARRAY-ELEMENT-MAPPING", _populated_array_element())
         element = parent.find("CLIENT-SERVER-ARRAY-ELEMENT-MAPPING")
         assert [child.tag for child in element] == ["INDEXED-ARRAY-ELEMENT", "SYSTEM-SIGNAL-REF"]
 
@@ -117,7 +117,7 @@ class TestWriteClientServerTypeMappings:
         mapping = ClientServerPrimitiveTypeMapping()
         mapping.setArgument(_ref("ARGUMENT-DATA-PROTOTYPE", "/AUTOSAR/PortInterfaces/I/Op/arg"))
         mapping.setSystemSignal(_ref("SYSTEM-SIGNAL", "/AUTOSAR/System/S/Sig"))
-        ARXMLWriterR4_0_3().writeClientServerPrimitiveTypeMapping(parent, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING", mapping)
+        ARXMLWriterR4_0_3().setClientServerPrimitiveTypeMapping(parent, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING", mapping)
         element = parent.find("CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING")
         assert [child.tag for child in element] == ["ARGUMENT-REF", "SYSTEM-SIGNAL-REF"]
         assert element.find("ARGUMENT-REF").attrib["DEST"] == "ARGUMENT-DATA-PROTOTYPE"
@@ -126,7 +126,7 @@ class TestWriteClientServerTypeMappings:
 
     def test_write_primitive_type_mapping_unset_fields_omit_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeClientServerPrimitiveTypeMapping(parent, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING", ClientServerPrimitiveTypeMapping())
+        ARXMLWriterR4_0_3().setClientServerPrimitiveTypeMapping(parent, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING", ClientServerPrimitiveTypeMapping())
         assert len(list(parent.find("CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING"))) == 0
 
     def test_write_primitive_type_mapping_then_read_preserves_fields(self):
@@ -134,7 +134,7 @@ class TestWriteClientServerTypeMappings:
         mapping = ClientServerPrimitiveTypeMapping()
         mapping.setArgument(_ref("ARGUMENT-DATA-PROTOTYPE", "/AUTOSAR/PortInterfaces/I/Op/arg"))
         mapping.setSystemSignal(_ref("SYSTEM-SIGNAL", "/AUTOSAR/System/S/Sig"))
-        ARXMLWriterR4_0_3().writeClientServerPrimitiveTypeMapping(parent, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING", mapping)
+        ARXMLWriterR4_0_3().setClientServerPrimitiveTypeMapping(parent, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING", mapping)
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
         result = ARXMLParser().readClientServerPrimitiveTypeMapping(reparsed.find("{%s}CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING" % NS))
         assert result.getArgument().getValue() == "/AUTOSAR/PortInterfaces/I/Op/arg"

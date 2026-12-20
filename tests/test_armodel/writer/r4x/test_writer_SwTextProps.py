@@ -36,7 +36,7 @@ def _build_text_props() -> SwTextProps:
 class TestWriteSwTextProps:
     def test_write_element_order_matches_xsd_group(self):
         parent_element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setSwTextProps(parent_element, _build_text_props())
+        ARXMLWriterR4_0_3().writeSwTextProps(parent_element, _build_text_props())
 
         child_element = parent_element.find("SW-TEXT-PROPS")
         assert child_element is not None
@@ -51,7 +51,7 @@ class TestWriteSwTextProps:
 
     def test_write_unset_props_omits_element(self):
         parent_element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setSwTextProps(parent_element, None)
+        ARXMLWriterR4_0_3().writeSwTextProps(parent_element, None)
         assert parent_element.find("SW-TEXT-PROPS") is None
 
 

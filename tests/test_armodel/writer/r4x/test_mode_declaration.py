@@ -40,13 +40,13 @@ class TestModeDeclarationWriter:
     def test_write_element_order(self):
         """XSD group MODE-DECLARATION sequences VALUE then VARIATION-POINT (offset 10000)."""
         element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setModeDeclaration(element, _build_full())
+        ARXMLWriterR4_0_3().writeModeDeclaration(element, _build_full())
 
         assert [child.tag for child in element[0]] == ["SHORT-NAME", "CATEGORY", "VALUE", "VARIATION-POINT"]
 
     def test_write_identifiable_attributes(self):
         element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setModeDeclaration(element, _build_full())
+        ARXMLWriterR4_0_3().writeModeDeclaration(element, _build_full())
 
         written = element[0]
         assert written.attrib.get("UUID") == "u1"
@@ -71,6 +71,6 @@ class TestModeDeclarationWriter:
 
     def test_value_round_trip(self):
         element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setModeDeclaration(element, _build_full())
+        ARXMLWriterR4_0_3().writeModeDeclaration(element, _build_full())
         value = element[0].find("VALUE")
         assert value is not None and value.text == "7"

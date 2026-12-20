@@ -77,7 +77,7 @@ class TestWhitespaceControlledWriter:
         sdg.getSdgContentsType().addSd(sd)
 
         element = ET.Element("ROOT")
-        ARXMLWriterR4_0_3().setAdminData(element, AdminData().addSdg(sdg))
+        ARXMLWriterR4_0_3().writeAdminData(element, AdminData().addSdg(sdg))
 
         written = element.find("ADMIN-DATA/SDGS/SDG/SD")
         assert written is not None
@@ -93,7 +93,7 @@ class TestWhitespaceControlledWriter:
         sdg.getSdgContentsType().addSd(sd)
 
         element = ET.Element("ROOT")
-        ARXMLWriterR4_0_3().setAdminData(element, AdminData().addSdg(sdg))
+        ARXMLWriterR4_0_3().writeAdminData(element, AdminData().addSdg(sdg))
 
         written = element.find("ADMIN-DATA/SDGS/SDG/SD")
         assert written is not None

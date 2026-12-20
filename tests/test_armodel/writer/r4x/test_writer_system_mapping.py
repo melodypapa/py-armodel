@@ -735,7 +735,7 @@ class TestWriterSetFlatInstanceDescriptor:
         fm = _make_flat_map()
         desc = fm.createFlatInstanceDescriptor("Desc")
         parent = _parent()
-        writer.setFlatInstanceDescriptor(parent, desc)
+        writer.writeFlatInstanceDescriptor(parent, desc)
         d = parent[0]
         assert d.tag == "FLAT-INSTANCE-DESCRIPTOR"
         assert d.find("ROLE") is None
@@ -753,7 +753,7 @@ class TestWriterSetFlatInstanceDescriptor:
         desc.setUpstreamReferenceIRef(_any_iref())
         desc.setEcuExtractReferenceIRef(_any_iref())
         parent = _parent()
-        writer.setFlatInstanceDescriptor(parent, desc)
+        writer.writeFlatInstanceDescriptor(parent, desc)
         d = parent[0]
         assert d.tag == "FLAT-INSTANCE-DESCRIPTOR"
         tags = [c.tag for c in d]
@@ -778,7 +778,7 @@ class TestWriterSetRtePluginProps:
         props.setAssociatedRtePluginRef(_ref("/local", "ECUC-CONTAINER-VALUE"))
         parent = _parent()
 
-        writer.setRtePluginProps(parent, props)
+        writer.writeRtePluginProps(parent, props)
 
         element = parent[0]
         assert element.tag == "RTE-PLUGIN-PROPS"
@@ -920,7 +920,7 @@ class TestWriterSetDataPrototypeMapping:
         mapping.setSecondDataPrototypeRef(_ref("/s", "VARIABLE-DATA-PROTOTYPE"))
         mapping.setSecondToFirstDataTransformationRef(_ref("/t2", "DATA-TRANSFORMATION"))
         parent = _parent()
-        writer.setDataPrototypeMapping(parent, mapping)
+        writer.writeDataPrototypeMapping(parent, mapping)
         m = parent[0]
         assert m.tag == "DATA-PROTOTYPE-MAPPING"
         assert m.find("FIRST-DATA-PROTOTYPE-REF") is not None
@@ -954,7 +954,7 @@ class TestWriterSetDataPrototypeMapping:
         text.setMappingDirection(_literal("BIDIRECTIONAL"))
         mapping.addTextTableMapping(text)
         parent = _parent()
-        writer.setDataPrototypeMapping(parent, mapping)
+        writer.writeDataPrototypeMapping(parent, mapping)
         m = parent[0]
         sub_elements = m.find("SUB-ELEMENT-MAPPINGS")
         assert sub_elements is not None
@@ -978,7 +978,7 @@ class TestWriterSetDataPrototypeMapping:
     def test_empty_wrapper_lists_not_emitted(self, writer):
         mapping = DataPrototypeMapping()
         parent = _parent()
-        writer.setDataPrototypeMapping(parent, mapping)
+        writer.writeDataPrototypeMapping(parent, mapping)
         m = parent[0]
         assert m.find("SUB-ELEMENT-MAPPINGS") is None
         assert m.find("TEXT-TABLE-MAPPINGS") is None

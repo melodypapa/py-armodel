@@ -28,7 +28,7 @@ class TestIndentSampleWriter:
         indent_sample = _build_indent_sample("NEWLINE", ["sample1", "sample2"])
 
         parent = _parent()
-        ARXMLWriterR4_0_3().setIndentSample(parent, indent_sample)
+        ARXMLWriterR4_0_3().writeIndentSample(parent, indent_sample)
 
         element = parent[0]
         assert element.tag == "INDENT-SAMPLE"
@@ -39,7 +39,7 @@ class TestIndentSampleWriter:
     def test_write_empty_indent_sample_emits_bare_element(self):
         """An empty IndentSample emits a bare <INDENT-SAMPLE/> (both members are optional)."""
         parent = _parent()
-        ARXMLWriterR4_0_3().setIndentSample(parent, IndentSample())
+        ARXMLWriterR4_0_3().writeIndentSample(parent, IndentSample())
 
         assert len(parent) == 1
         assert parent[0].tag == "INDENT-SAMPLE"

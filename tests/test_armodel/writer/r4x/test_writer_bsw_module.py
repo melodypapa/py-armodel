@@ -1596,7 +1596,7 @@ class TestWriterBswModeSenderPolicy:
         ack.setTimeout(_time(5.0))
         policy.setAckRequest(ack)
         parent = _parent()
-        writer.setBswModeSenderPolicy(parent, policy)
+        writer.writeBswModeSenderPolicy(parent, policy)
         assert parent[0].tag == "BSW-MODE-SENDER-POLICY"
         assert parent[0].find("PROVIDED-MODE-GROUP-REF") is not None
         assert parent[0].find("QUEUE-LENGTH") is not None

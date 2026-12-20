@@ -2737,18 +2737,17 @@ class ARXMLParser(AbstractARXMLParser):
             else:
                 self.notImplemented("Unsupported DocRevision <%s>" % tag_name)
 
-    def getAdminData(self, element: ET.Element, key: str) -> Optional[AdminData]:
-        admin_data = None
-        child_element = self.find(element, key)
-        if child_element is not None:
-            # self.logger.debug("Read AdminData")
-            admin_data = AdminData()
-            self.readARObject(child_element, admin_data)
-            admin_data.setLanguage(cast(Optional[LEnum], self.getChildElementOptionalLiteral(child_element, "LANGUAGE")))
-            admin_data.setUsedLanguages(self.getMultiLanguagePlainText(child_element, "USED-LANGUAGES"))
+    def readAdminData(self, element: ET.Element, admin_data: AdminData) -> Optional[AdminData]:
+        child_element = self.find(element, "ADMIN-DATA")
+        if child_element is None:
+            return None
+        # self.logger.debug("Read AdminData")
+        self.readARObject(child_element, admin_data)
+        admin_data.setLanguage(cast(Optional[LEnum], self.getChildElementOptionalLiteral(child_element, "LANGUAGE")))
+        admin_data.setUsedLanguages(self.getMultiLanguagePlainText(child_element, "USED-LANGUAGES"))
 
-            self.readAdminDataSdgs(child_element, admin_data)
-            self.readAdminDataDocRevisions(child_element, admin_data)
+        self.readAdminDataSdgs(child_element, admin_data)
+        self.readAdminDataDocRevisions(child_element, admin_data)
         return admin_data
 
     def getFileInfoComment(self, element: ET.Element, key: str) -> Optional[FileInfoComment]:
@@ -2811,7 +2810,7 @@ class ARXMLParser(AbstractARXMLParser):
         identifiable.setDesc(self.getMultiLanguageOverviewParagraph(element, "DESC"))
         identifiable.setIntroduction(self.getDocumentationBlock(element, "INTRODUCTION"))
 
-        identifiable.setAdminData(self.getAdminData(element, "ADMIN-DATA"))
+        identifiable.setAdminData(self.readAdminData(element, AdminData()))
 
         variation_point_element = self.find(element, "VARIATION-POINT")
         if variation_point_element is not None:
@@ -3675,7 +3674,7 @@ class ARXMLParser(AbstractARXMLParser):
         dependency.setDiagnosticRelevance(cast(Optional[ServiceDiagnosticRelevanceEnum], self.getChildElementOptionalLiteral(element, "DIAGNOSTIC-RELEVANCE")))
         self.readSymbolicNameProps(element, dependency)
 
-    def getBswServiceDependencyIdent(self, element: ET.Element, dependency: BswServiceDependency) -> Optional[BswServiceDependencyIdent]:
+    def readBswServiceDependencyIdent(self, element: ET.Element, dependency: BswServiceDependency) -> Optional[BswServiceDependencyIdent]:
         ident_element = self.find(element, "IDENT")
         if ident_element is not None:
             return dependency.createIdent(self.getShortName(ident_element))
@@ -3952,7 +3951,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readBswServiceDependency(self, element: ET.Element, dependency: BswServiceDependency):
         self.readARObject(element, dependency)
-        self.getBswServiceDependencyIdent(element, dependency)
+        self.readBswServiceDependencyIdent(element, dependency)
         for child_element in self.findall(element, "ASSIGNED-DATA-TYPES/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "ROLE-BASED-DATA-TYPE-ASSIGNMENT":
@@ -6107,7 +6106,7 @@ class ARXMLParser(AbstractARXMLParser):
                 linker_obj.setVendor(cast(Optional[String], self.getChildElementOptionalLiteral(linker, "VENDOR")))
                 linker_obj.setVersion(cast(Optional[String], self.getChildElementOptionalLiteral(linker, "VERSION")))
 
-    def readDependencyOnArtifact(self, element: ET.Element, impl: Implementation, key: str, create):
+    def getDependencyOnArtifact(self, element: ET.Element, impl: Implementation, key: str, create):
         child_element = self.find(element, key)
         if child_element is not None:
             for dependency_element in self.findall(child_element, "DEPENDENCY-ON-ARTIFACT"):
@@ -6395,9 +6394,9 @@ class ARXMLParser(AbstractARXMLParser):
         self.readBuildActionManifests(element, impl)
         self.readCompiler(element, impl)
         self.readLinker(element, impl)
-        self.readDependencyOnArtifact(element, impl, "GENERATED-ARTIFACTS", impl.createGeneratedArtifact)
-        self.readDependencyOnArtifact(element, impl, "REQUIRED-ARTIFACTS", impl.createRequiredArtifact)
-        self.readDependencyOnArtifact(element, impl, "REQUIRED-GENERATOR-TOOLS", impl.createRequiredGeneratorTool)
+        self.getDependencyOnArtifact(element, impl, "GENERATED-ARTIFACTS", impl.createGeneratedArtifact)
+        self.getDependencyOnArtifact(element, impl, "REQUIRED-ARTIFACTS", impl.createRequiredArtifact)
+        self.getDependencyOnArtifact(element, impl, "REQUIRED-GENERATOR-TOOLS", impl.createRequiredGeneratorTool)
         for ref in self.getChildElementRefTypeList(element, "HW-ELEMENT-REFS/HW-ELEMENT-REF"):
             impl.addHwElementRef(ref)
         impl.setBuildActionManifestRef(self.getChildElementOptionalRefType(element, "BUILD-ACTION-MANIFESTS/BUILD-ACTION-MANIFEST-REF-CONDITIONAL/BUILD-ACTION-MANIFEST-REF"))
@@ -8054,7 +8053,7 @@ class ARXMLParser(AbstractARXMLParser):
             def_item.setHelpEntry(String().setValue(element.attrib["HELP-ENTRY"]))
         self.readVariationPointCapable(element, def_item)
 
-    def readDefList(self, element: ET.Element, key: str) -> Optional[DefList]:
+    def getDefList(self, element: ET.Element, key: str) -> Optional[DefList]:
         def_list = None
         child_element = self.find(element, key)
         if child_element is not None:
@@ -8202,7 +8201,7 @@ class ARXMLParser(AbstractARXMLParser):
             block.addList(list)
         for figure in self.getMlFigures(element, "FIGURE"):
             block.addFigure(figure)
-        block.setDefList(self.readDefList(element, "DEF-LIST"))
+        block.setDefList(self.getDefList(element, "DEF-LIST"))
         block.setFormula(self.getMlFormula(element, "FORMULA"))
         block.setLabeledList(self.getLabeledList(element, "LABELED-LIST"))
         block.setMsrQueryP2(self.getMsrQueryP2(element, "MSR-QUERY-P-2"))
@@ -9909,7 +9908,7 @@ class ARXMLParser(AbstractARXMLParser):
             contents.compuConst.compuConstContentType.vt.setValue(child_element.text)
             parent.compuScaleContents = contents
 
-    def readCompuNominatorDenominator(self, element: ET.Element, key: str, parent: CompuNominatorDenominator):
+    def getCompuNominatorDenominator(self, element: ET.Element, key: str, parent: CompuNominatorDenominator):
         coeffs_element = self.find(element, key)
         if coeffs_element is not None:
             self.readARObject(coeffs_element, parent)
@@ -9925,8 +9924,8 @@ class ARXMLParser(AbstractARXMLParser):
             contents.compuRationalCoeffs = CompuRationalCoeffs()
             contents.compuRationalCoeffs.compuDenominator = CompuNominatorDenominator()
             contents.compuRationalCoeffs.compuNumerator = CompuNominatorDenominator()
-            self.readCompuNominatorDenominator(child_element, "COMPU-DENOMINATOR", contents.compuRationalCoeffs.compuDenominator)
-            self.readCompuNominatorDenominator(child_element, "COMPU-NUMERATOR", contents.compuRationalCoeffs.compuNumerator)
+            self.getCompuNominatorDenominator(child_element, "COMPU-DENOMINATOR", contents.compuRationalCoeffs.compuDenominator)
+            self.getCompuNominatorDenominator(child_element, "COMPU-NUMERATOR", contents.compuRationalCoeffs.compuNumerator)
             parent.compuScaleContents = contents
 
     def readCompuScaleContents(self, element: ET.Element, parent: CompuScale):
@@ -15869,7 +15868,7 @@ class ARXMLParser(AbstractARXMLParser):
         desc.setDesc(self.getMultiLanguageOverviewParagraph(element, "DESC"))
         desc.setCategory(self.getChildElementOptionalCategoryString(element, "CATEGORY"))
         desc.setIntroduction(self.getDocumentationBlock(element, "INTRODUCTION"))
-        desc.setAdminData(self.getAdminData(element, "ADMIN-DATA"))
+        desc.setAdminData(self.readAdminData(element, AdminData()))
 
     def readTransformationDescription(self, element: ET.Element, desc: TransformationDescription):
         self.readDescribable(element, desc)
@@ -22565,7 +22564,7 @@ class ARXMLParser(AbstractARXMLParser):
 
             self.detectNamespace(root)
             self.getAUTOSARInfo(root, document)
-            document.setAdminData(self.getAdminData(root, "ADMIN-DATA"))
+            document.setAdminData(self.readAdminData(root, AdminData()))
             document.setFileInfoComment(self.getFileInfoComment(root, "FILE-INFO-COMMENT"))
             document.setIntroduction(self.getDocumentationBlock(root, "INTRODUCTION"))
             self.readARPackages(root, cast(ARPackage, document))

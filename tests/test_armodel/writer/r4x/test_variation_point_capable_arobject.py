@@ -207,7 +207,7 @@ class TestWriteVariationPointCapableARObjectWriters:
         policy.setVariationPoint(_variation_point())
 
         parent = ET.Element("PARENT")
-        writer.setBswModeSenderPolicy(parent, policy)
+        writer.writeBswModeSenderPolicy(parent, policy)
 
         element = parent.find("BSW-MODE-SENDER-POLICY")
         assert element[-1].tag == "VARIATION-POINT"

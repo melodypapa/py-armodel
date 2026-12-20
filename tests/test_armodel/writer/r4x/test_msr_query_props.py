@@ -26,7 +26,7 @@ class TestMsrQueryPropsWriter:
     def test_write_msr_query_props_writes_members_in_xsd_order(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setMsrQueryProps(element, _build_full_props())
+        ARXMLWriterR4_0_3().writeMsrQueryProps(element, _build_full_props())
 
         written = element.find("MSR-QUERY-PROPS")
         assert written is not None
@@ -35,14 +35,14 @@ class TestMsrQueryPropsWriter:
     def test_write_msr_query_props_none_emits_nothing(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setMsrQueryProps(element, None)
+        ARXMLWriterR4_0_3().writeMsrQueryProps(element, None)
 
         assert list(element) == []
 
     def test_write_msr_query_props_empty_omits_optional_children(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setMsrQueryProps(element, MsrQueryProps())
+        ARXMLWriterR4_0_3().writeMsrQueryProps(element, MsrQueryProps())
 
         written = element.find("MSR-QUERY-PROPS")
         assert written is not None
@@ -50,7 +50,7 @@ class TestMsrQueryPropsWriter:
 
     def test_msr_query_props_write_read_roundtrip(self):
         element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setMsrQueryProps(element, _build_full_props())
+        ARXMLWriterR4_0_3().writeMsrQueryProps(element, _build_full_props())
 
         result = _parse(element)
 
@@ -59,11 +59,13 @@ class TestMsrQueryPropsWriter:
         assert [(arg.getSi().getValue(), arg.getArg().getValue()) for arg in result.getMsrQueryArgs()] == [("a1", "v1"), ("a2", "v2")]
 
     def test_incoming_wire_order_is_read(self):
-        element = ET.fromstring("""<MSR-QUERY-PROPS xmlns="http://autosar.org/schema/r4.0">
+        element = ET.fromstring(
+            """<MSR-QUERY-PROPS xmlns="http://autosar.org/schema/r4.0">
 <MSR-QUERY-NAME>MyQuery</MSR-QUERY-NAME>
 <MSR-QUERY-ARG SI="a1">v1</MSR-QUERY-ARG>
 <MSR-QUERY-ARG SI="a2">v2</MSR-QUERY-ARG>
-<COMMENT>a comment</COMMENT></MSR-QUERY-PROPS>""")
+<COMMENT>a comment</COMMENT></MSR-QUERY-PROPS>"""
+        )
 
         result = ARXMLParser().getMsrQueryProps(element)
 

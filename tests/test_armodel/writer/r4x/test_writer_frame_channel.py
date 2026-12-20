@@ -1183,7 +1183,7 @@ class TestWriteLinPhysicalChannel:
 class TestWriteNetworkEndPoint:
     def test_set_ipv6_configuration_none(self, writer):
         parent = _parent()
-        writer.setIpv6Configuration(parent, None)
+        writer.writeIpv6Configuration(parent, None)
         assert len(parent) == 0
 
     def test_set_ipv6_configuration_full(self, writer):
@@ -1196,7 +1196,7 @@ class TestWriteNetworkEndPoint:
         cfg.setIpv6Address(_literal("::1"))
         cfg.setIpv6AddressSource(Ipv6AddressSourceEnum().setValue(Ipv6AddressSourceEnum.FIXED))
         parent = _parent()
-        writer.setIpv6Configuration(parent, cfg)
+        writer.writeIpv6Configuration(parent, cfg)
         tag = parent.find("IPV-6-CONFIGURATION")
         assert tag is not None
         assert tag.find("ASSIGNMENT-PRIORITY").text == "1"
@@ -1310,7 +1310,7 @@ class TestWriteNetworkEndPoint:
 class TestWriteSocketConnection:
     def test_set_socket_connection_ipdu_identifier_none(self, writer):
         parent = _parent()
-        writer.setSocketConnectionIpduIdentifier(parent, None)
+        writer.writeSocketConnectionIpduIdentifier(parent, None)
         assert len(parent) == 0
 
     def test_set_socket_connection_ipdu_identifier_full(self, writer):
@@ -1320,7 +1320,7 @@ class TestWriteSocketConnection:
         ident.setPduCollectionTrigger(_literal("TRIGGER"))
         ident.setPduTriggeringRef(_ref("PDU-TRIGGERING", "/pt"))
         parent = _parent()
-        writer.setSocketConnectionIpduIdentifier(parent, ident)
+        writer.writeSocketConnectionIpduIdentifier(parent, ident)
         tag = parent.find("SOCKET-CONNECTION-IPDU-IDENTIFIER")
         assert tag is not None
         assert tag.find("HEADER-ID").text == "100"
@@ -1333,7 +1333,7 @@ class TestWriteSocketConnection:
         ident.addRoutingGroupRef(_ref("SO-AD-ROUTING-GROUP", "/Pkg/Rg1"))
         ident.addRoutingGroupRef(_ref("SO-AD-ROUTING-GROUP", "/Pkg/Rg2"))
         parent = _parent()
-        writer.setSocketConnectionIpduIdentifier(parent, ident)
+        writer.writeSocketConnectionIpduIdentifier(parent, ident)
         tag = parent.find("SOCKET-CONNECTION-IPDU-IDENTIFIER")
         refs = tag.findall("ROUTING-GROUP-REFS/ROUTING-GROUP-REF")
         assert [ref.text for ref in refs] == ["/Pkg/Rg1", "/Pkg/Rg2"]
@@ -1342,7 +1342,7 @@ class TestWriteSocketConnection:
         ident = SocketConnectionIpduIdentifier()
         ident.setHeaderId(_pos_int("100"))
         parent = _parent()
-        writer.setSocketConnectionIpduIdentifier(parent, ident)
+        writer.writeSocketConnectionIpduIdentifier(parent, ident)
         tag = parent.find("SOCKET-CONNECTION-IPDU-IDENTIFIER")
         assert tag.find("ROUTING-GROUP-REFS") is None
 
@@ -1368,7 +1368,7 @@ class TestWriteSocketConnection:
 
     def test_set_socket_connection_none(self, writer):
         parent = _parent()
-        writer.setSocketConnection(parent, None)
+        writer.writeSocketConnection(parent, None)
         assert len(parent) == 0
 
     def test_set_socket_connection_full(self, writer):
@@ -1376,7 +1376,7 @@ class TestWriteSocketConnection:
         conn.setRuntimePortConfiguration(RuntimeAddressConfigurationEnum().setValue(RuntimeAddressConfigurationEnum.SD))
         conn.setShortLabel(Identifier().setValue("lbl"))
         parent = _parent()
-        writer.setSocketConnection(parent, conn)
+        writer.writeSocketConnection(parent, conn)
         sc = parent.find("SOCKET-CONNECTION")
         assert sc is not None
         assert sc.find("RUNTIME-PORT-CONFIGURATION").text == "SD"
@@ -1957,7 +1957,7 @@ class TestWriteSocketAddress:
 
     def test_write_soad_config_none(self, writer):
         parent = _parent()
-        writer.writeSoAdConfig(parent, "SO-AD-CONFIG", None)
+        writer.setSoAdConfig(parent, "SO-AD-CONFIG", None)
         assert len(parent) == 0
 
     def test_write_soad_config_full(self, writer):
@@ -1968,7 +1968,7 @@ class TestWriteSocketAddress:
         addr = SocketAddress(pkg, "Addr")
         cfg.socketAddresses.append(addr)
         parent = _parent()
-        writer.writeSoAdConfig(parent, "SO-AD-CONFIG", cfg)
+        writer.setSoAdConfig(parent, "SO-AD-CONFIG", cfg)
         tag = parent.find("SO-AD-CONFIG")
         assert tag is not None
         assert tag.find("CONNECTION-BUNDLES") is not None

@@ -10,6 +10,25 @@ from armodel.parser.arxml_parser_r4_3_1 import ARXMLParserR4_3_1
 from armodel.parser.arxml_parser_r23_11 import ARXMLParserR23_11
 from armodel.release import DEFAULT_RELEASE, release_from_schema_location
 from armodel.writer.base.arxml_writer import ARXMLWriter
+from armodel.writer.legacy.arxml_writer_r2_0 import ARXMLWriterR2_0
+from armodel.writer.legacy.arxml_writer_r2_1_18 import ARXMLWriterR2_1_18
+from armodel.writer.legacy.arxml_writer_r2_1_20 import ARXMLWriterR2_1_20
+from armodel.writer.legacy.arxml_writer_r3_0_0 import ARXMLWriterR3_0_0
+from armodel.writer.legacy.arxml_writer_r3_0_1 import ARXMLWriterR3_0_1
+from armodel.writer.legacy.arxml_writer_r3_0_2 import ARXMLWriterR3_0_2
+from armodel.writer.legacy.arxml_writer_r3_0_3 import ARXMLWriterR3_0_3
+from armodel.writer.legacy.arxml_writer_r3_0_4 import ARXMLWriterR3_0_4
+from armodel.writer.legacy.arxml_writer_r3_0_5 import ARXMLWriterR3_0_5
+from armodel.writer.legacy.arxml_writer_r3_0_6 import ARXMLWriterR3_0_6
+from armodel.writer.legacy.arxml_writer_r3_0_7 import ARXMLWriterR3_0_7
+from armodel.writer.legacy.arxml_writer_r3_1_1 import ARXMLWriterR3_1_1
+from armodel.writer.legacy.arxml_writer_r3_1_2 import ARXMLWriterR3_1_2
+from armodel.writer.legacy.arxml_writer_r3_1_3 import ARXMLWriterR3_1_3
+from armodel.writer.legacy.arxml_writer_r3_1_4 import ARXMLWriterR3_1_4
+from armodel.writer.legacy.arxml_writer_r3_1_5 import ARXMLWriterR3_1_5
+from armodel.writer.legacy.arxml_writer_r3_2_1 import ARXMLWriterR3_2_1
+from armodel.writer.legacy.arxml_writer_r3_2_2 import ARXMLWriterR3_2_2
+from armodel.writer.legacy.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 from armodel.writer.r4x.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
 from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
@@ -24,6 +43,25 @@ _PARSERS: Dict[str, Type[ARXMLParser]] = {
 }
 
 _WRITERS: Dict[str, Type[ARXMLWriter]] = {
+    "2.0": ARXMLWriterR2_0,
+    "2.1.18": ARXMLWriterR2_1_18,
+    "2.1.20": ARXMLWriterR2_1_20,
+    "3.0.0": ARXMLWriterR3_0_0,
+    "3.0.1": ARXMLWriterR3_0_1,
+    "3.0.2": ARXMLWriterR3_0_2,
+    "3.0.3": ARXMLWriterR3_0_3,
+    "3.0.4": ARXMLWriterR3_0_4,
+    "3.0.5": ARXMLWriterR3_0_5,
+    "3.0.6": ARXMLWriterR3_0_6,
+    "3.0.7": ARXMLWriterR3_0_7,
+    "3.1.1": ARXMLWriterR3_1_1,
+    "3.1.2": ARXMLWriterR3_1_2,
+    "3.1.3": ARXMLWriterR3_1_3,
+    "3.1.4": ARXMLWriterR3_1_4,
+    "3.1.5": ARXMLWriterR3_1_5,
+    "3.2.1": ARXMLWriterR3_2_1,
+    "3.2.2": ARXMLWriterR3_2_2,
+    "3.2.3": ARXMLWriterR3_2_3,
     "4.0.3": ARXMLWriterR4_0_3,
     "4.3.1": ARXMLWriterR4_3_1,
     "R23-11": ARXMLWriterR23_11,

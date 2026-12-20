@@ -119,7 +119,7 @@ class TestSwcBswMappingWriter:
         mapping.setSwcRunnableRef(_make_ref("/Swc/Run", "RUNNABLE"))
 
         parent = _parent()
-        writer.setSwcBswRunnableMapping(parent, mapping)
+        writer.writeSwcBswRunnableMapping(parent, mapping)
 
         assert len(parent) == 1
         child = parent[0]
@@ -134,7 +134,7 @@ class TestSwcBswMappingWriter:
     def test_set_swc_bsw_runnable_mapping_no_refs(self, writer):
         mapping = SwcBswRunnableMapping()
         parent = _parent()
-        writer.setSwcBswRunnableMapping(parent, mapping)
+        writer.writeSwcBswRunnableMapping(parent, mapping)
 
         child = parent[0]
         assert child.tag == "SWC-BSW-RUNNABLE-MAPPING"
@@ -153,7 +153,7 @@ class TestSwcBswMappingWriter:
         mapping.setVariationPoint(variation_point)
 
         parent = _parent()
-        writer.setSwcBswRunnableMapping(parent, mapping)
+        writer.writeSwcBswRunnableMapping(parent, mapping)
 
         child = parent[0]
         vp_element = child.find("VARIATION-POINT")
@@ -1489,7 +1489,7 @@ class TestModeDeclarationWriter:
         decl.setValue(PositiveInteger().setValue("1"))
 
         parent = _parent()
-        writer.setModeDeclaration(parent, decl)
+        writer.writeModeDeclaration(parent, decl)
 
         assert len(parent) == 1
         child = parent[0]
@@ -1504,7 +1504,7 @@ class TestModeDeclarationWriter:
         decl = group.createModeDeclaration("Mode")
 
         parent = _parent()
-        writer.setModeDeclaration(parent, decl)
+        writer.writeModeDeclaration(parent, decl)
         assert parent[0].tag == "MODE-DECLARATION"
         assert parent[0].find("VALUE") is None
 

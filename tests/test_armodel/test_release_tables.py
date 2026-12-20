@@ -11,7 +11,8 @@ from armodel.validation.validator import ARXMLValidator
 RELEASES_WITHOUT_BUNDLED_SCHEMA = frozenset({"4.1.0"})
 
 #: Releases whose written documents the bundled validator cannot validate.
-KNOWN_UNVALIDATED_RELEASES = frozenset({"3.2.3", "4.1.0"})
+#: All 2.x and 3.x documents use the legacy namespace, which the validator skips.
+KNOWN_UNVALIDATED_RELEASES = frozenset(set(release for release in RELEASES if release.startswith(("2.", "3."))) | {"4.1.0"})
 
 
 def _releases_without_validator(tmp_path) -> Set[str]:

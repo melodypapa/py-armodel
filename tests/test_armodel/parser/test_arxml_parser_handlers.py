@@ -175,7 +175,7 @@ class TestPortInterfaceAndCompuHandlers:
             "<COMPU-NUMERATOR><V>1</V><V>2</V><V>3</V></COMPU-NUMERATOR>",
             root_tag="PARENT",
         )
-        parser.readCompuNominatorDenominator(element, "COMPU-NUMERATOR", cnd)
+        parser.getCompuNominatorDenominator(element, "COMPU-NUMERATOR", cnd)
         assert [str(v) for v in cnd.getVs()] == ["1", "2", "3"]
 
     def test_readCompuNominatorDenominator_empty(self, parser):
@@ -183,7 +183,7 @@ class TestPortInterfaceAndCompuHandlers:
 
         cnd = CompuNominatorDenominator()
         element = _snip("<COMPU-NUMERATOR/>", root_tag="PARENT")
-        parser.readCompuNominatorDenominator(element, "COMPU-NUMERATOR", cnd)
+        parser.getCompuNominatorDenominator(element, "COMPU-NUMERATOR", cnd)
         assert cnd.getVs() == []
 
     def test_readCompuRationCoeffs_populates_contents(self, parser):
@@ -233,7 +233,9 @@ class TestAdminDataAndReferrableHandlers:
             "</ADMIN-DATA>",
             root_tag="PARENT",
         )
-        admin = parser.getAdminData(element, "ADMIN-DATA")
+        from armodel.models.M2.MSR.AsamHdo.AdminData import AdminData
+
+        admin = parser.readAdminData(element, AdminData())
         assert admin is not None
         assert admin.getLanguage().getValue() == "EN"
         assert len(admin.getSdgs()) == 1
@@ -241,7 +243,9 @@ class TestAdminDataAndReferrableHandlers:
 
     def test_getAdminData_missing_returns_None(self, parser):
         element = _snip("<X/>")
-        assert parser.getAdminData(element, "ADMIN-DATA") is None
+        from armodel.models.M2.MSR.AsamHdo.AdminData import AdminData
+
+        assert parser.readAdminData(element, AdminData()) is None
 
     def test_readDocRevision_sets_revision_label_predecessors(self, parser):
         from armodel.models.M2.MSR.AsamHdo.AdminData import DocRevision

@@ -30,6 +30,27 @@ Version 1.10.0 (Current)
   ``ARXMLWriter`` is abstract: code that constructed it directly must use
   ``ARXMLWriterFactory.create_for_document(document)`` or a release-specific
   writer instead
+* Renamed 29 writer methods from ``set<Name>`` to ``write<Name>`` where the
+  method writes a class-named child element without a ``key`` parameter
+  (e.g. ``setStructuredReq`` → ``writeStructuredReq``, ``setAdminData`` →
+  ``writeAdminData``). Model setters are unchanged; writer output is identical
+* Completed the reader/writer naming alignment: the remaining class writers
+  named ``set<Name>`` became ``write<Name>``, keyed child helpers named
+  ``write<Name>(element, key, value)`` became ``set<Name>``, the four mismatched
+  parser helpers were renamed (``readDefList`` → ``getDefList``,
+  ``readCompuNominatorDenominator`` → ``getCompuNominatorDenominator``,
+  ``readDependencyOnArtifact`` → ``getDependencyOnArtifact`` and
+  ``getBswServiceDependencyIdent`` → ``readBswServiceDependencyIdent``), and
+  ``getAdminData(element, key)`` became ``readAdminData(element, adminData)``
+  to mirror ``writeAdminData``. The sync audit enforces the four prefix/shape
+  pairs mechanically (Rule 0033). Writer output is unchanged
+* Added the abstract ``BaseARXMLWriterLegacy`` and a concrete writer for every
+  AUTOSAR 2.x and 3.x release (2.0–3.2.3), registered in ``ARXMLWriterFactory``.
+  The 13 writer methods for the classes exclusive to 2.x/3.x (the ECUC value and
+  container family, ``ModuleConfiguration`` and ``ConfigReferenceValue``) live in
+  the new base; shared helpers were moved back into ``ARXMLWriter`` so both the
+  legacy and 4.x writers see them. Schema-location sniffing cannot distinguish
+  the 2.x/3.x releases, so use ``setARRelease()`` to select one explicitly
 * Bundled and registered the R19-03 ``AUTOSAR_00047.xsd``, R26-11
   ``AUTOSAR_00055.xsd`` and the plain R25-11 ``AUTOSAR_00054.xsd`` variants for
   XSD validation, so ``setARRelease()`` and release sniffing work for those

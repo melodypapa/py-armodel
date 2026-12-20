@@ -61,7 +61,7 @@ def _new_group(short_name="Group1"):
 class TestWritePduActivationRoutingGroup:
     def test_write_all_fields(self, writer):
         parent = ET.Element("PARENT")
-        writer.setPduActivationRoutingGroup(parent, _new_group())
+        writer.writePduActivationRoutingGroup(parent, _new_group())
         node = parent.find("PDU-ACTIVATION-ROUTING-GROUP")
         assert node is not None
         assert node.find("EVENT-GROUP-CONTROL-TYPE").text == "ACTIVATION-AND-TRIGGER-UNICAST"
@@ -75,7 +75,7 @@ class TestWritePduActivationRoutingGroup:
 
     def test_write_empty_fields_omits_optional_tags(self, writer):
         parent = ET.Element("PARENT")
-        writer.setPduActivationRoutingGroup(parent, PduActivationRoutingGroup(MockParent(), "Empty"))
+        writer.writePduActivationRoutingGroup(parent, PduActivationRoutingGroup(MockParent(), "Empty"))
         node = parent.find("PDU-ACTIVATION-ROUTING-GROUP")
         assert node is not None
         assert node.find("SHORT-NAME").text == "Empty"
@@ -87,7 +87,7 @@ class TestWritePduActivationRoutingGroup:
 class TestPduActivationRoutingGroupRoundTrip:
     def test_round_trip_preserves_all_values(self, writer, parser):
         parent = ET.Element("PARENT")
-        writer.setPduActivationRoutingGroup(parent, _new_group())
+        writer.writePduActivationRoutingGroup(parent, _new_group())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
         parsed = parser.getPduActivationRoutingGroup(root[0][0])

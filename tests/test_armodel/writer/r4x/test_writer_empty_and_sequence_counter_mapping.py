@@ -29,7 +29,7 @@ class TestWriteEmptyAndSequenceCounterMapping:
         parent = ET.Element("PARENT")
         mapping = EmptySignalMapping()
         mapping.setSystemSignal(_ref("/AUTOSAR/System/S/Sig"))
-        ARXMLWriterR4_0_3().writeEmptySignalMapping(parent, "EMPTY-SIGNAL", mapping)
+        ARXMLWriterR4_0_3().setEmptySignalMapping(parent, "EMPTY-SIGNAL", mapping)
         element = parent.find("EMPTY-SIGNAL")
         assert [child.tag for child in element] == ["SYSTEM-SIGNAL-REF"]
         assert element.find("SYSTEM-SIGNAL-REF").attrib["DEST"] == "SYSTEM-SIGNAL"
@@ -38,21 +38,21 @@ class TestWriteEmptyAndSequenceCounterMapping:
         parent = ET.Element("PARENT")
         mapping = SequenceCounterMapping()
         mapping.setSystemSignal(_ref("/AUTOSAR/System/S/Sig"))
-        ARXMLWriterR4_0_3().writeSequenceCounterMapping(parent, "SEQUENCE-COUNTER", mapping)
+        ARXMLWriterR4_0_3().setSequenceCounterMapping(parent, "SEQUENCE-COUNTER", mapping)
         element = parent.find("SEQUENCE-COUNTER")
         assert [child.tag for child in element] == ["SYSTEM-SIGNAL-REF"]
         assert element.find("SYSTEM-SIGNAL-REF").attrib["DEST"] == "SYSTEM-SIGNAL"
 
     def test_write_empty_omits_tag(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeEmptySignalMapping(parent, "EMPTY-SIGNAL", EmptySignalMapping())
+        ARXMLWriterR4_0_3().setEmptySignalMapping(parent, "EMPTY-SIGNAL", EmptySignalMapping())
         assert len(list(parent.find("EMPTY-SIGNAL"))) == 0
 
     def test_round_trip_empty_signal(self):
         parent = ET.Element("PARENT", {"xmlns": NS})
         mapping = EmptySignalMapping()
         mapping.setSystemSignal(_ref("/AUTOSAR/System/S/Sig"))
-        ARXMLWriterR4_0_3().writeEmptySignalMapping(parent, "EMPTY-SIGNAL", mapping)
+        ARXMLWriterR4_0_3().setEmptySignalMapping(parent, "EMPTY-SIGNAL", mapping)
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
         result = ARXMLParser().readEmptySignalMapping(reparsed.find("{%s}EMPTY-SIGNAL" % NS))
         assert result.getSystemSignal().getValue() == "/AUTOSAR/System/S/Sig"
@@ -61,7 +61,7 @@ class TestWriteEmptyAndSequenceCounterMapping:
         parent = ET.Element("PARENT", {"xmlns": NS})
         mapping = SequenceCounterMapping()
         mapping.setSystemSignal(_ref("/AUTOSAR/System/S/Sig"))
-        ARXMLWriterR4_0_3().writeSequenceCounterMapping(parent, "SEQUENCE-COUNTER", mapping)
+        ARXMLWriterR4_0_3().setSequenceCounterMapping(parent, "SEQUENCE-COUNTER", mapping)
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
         result = ARXMLParser().readSequenceCounterMapping(reparsed.find("{%s}SEQUENCE-COUNTER" % NS))
         assert result.getSystemSignal().getValue() == "/AUTOSAR/System/S/Sig"

@@ -29,7 +29,7 @@ class TestDocumentationListItemHelpersReader:
             "</DEF-ITEM></DEF-LIST>"
         )
 
-        def_item = parser.readDefList(element, "DEF-LIST").getDefItems()[0]
+        def_item = parser.getDefList(element, "DEF-LIST").getDefItems()[0]
 
         assert def_item.getShortName() == "d1"
         assert def_item.getHelpEntry().getValue() == "def-topic"
@@ -68,7 +68,7 @@ class TestDocumentationListItemHelpersReader:
             "</DEF-ITEM></DEF-LIST>"
         )
 
-        def_item = parser.readDefList(element, "DEF-LIST").getDefItems()[0]
+        def_item = parser.getDefList(element, "DEF-LIST").getDefItems()[0]
 
         assert def_item.getLongName().getL4s()[0].getValue() == "Definition"
         assert def_item.getSi().getValue() == "SIVAL"
@@ -81,7 +81,7 @@ class TestDocumentationListItemHelpersReader:
         parser = ARXMLParser()
         element = _block('<DEF-LIST><DEF-ITEM><SHORT-NAME>d2</SHORT-NAME><DEF><P><L-1 L="EN">x</L-1></P></DEF></DEF-ITEM></DEF-LIST>')
 
-        def_item = parser.readDefList(element, "DEF-LIST").getDefItems()[0]
+        def_item = parser.getDefList(element, "DEF-LIST").getDefItems()[0]
 
         assert def_item.getHelpEntry() is None
         assert def_item.getShortName() == "d2"
@@ -92,7 +92,7 @@ class TestDocumentationListItemHelpersReader:
         parser = ARXMLParser()
         element = _block("<DEF-LIST></DEF-LIST>")
 
-        def_list = parser.readDefList(element, "DEF-LIST")
+        def_list = parser.getDefList(element, "DEF-LIST")
 
         assert def_list is not None
         assert def_list.getDefItems() == []

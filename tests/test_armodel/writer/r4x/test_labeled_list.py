@@ -39,7 +39,7 @@ class TestLabeledListWriter:
         labeled_list.setVariationPoint(vp)
 
         parent = _parent()
-        ARXMLWriterR4_0_3().setLabeledList(parent, labeled_list)
+        ARXMLWriterR4_0_3().writeLabeledList(parent, labeled_list)
 
         assert [child.tag for child in parent[0]] == ["INDENT-SAMPLE", "LABELED-ITEM", "LABELED-ITEM", "VARIATION-POINT"]
         assert parent[0][0].attrib["ITEM-LABEL-POS"] == "NEWLINE"
@@ -49,14 +49,14 @@ class TestLabeledListWriter:
     def test_write_omits_wrapper_when_none(self):
         """setLabeledList(element, None) emits nothing."""
         parent = _parent()
-        ARXMLWriterR4_0_3().setLabeledList(parent, None)
+        ARXMLWriterR4_0_3().writeLabeledList(parent, None)
 
         assert len(parent) == 0
 
     def test_write_empty_list_emits_wrapper_only(self):
         """An empty LabeledList emits the bare wrapper (legal per the XSD: both elements are minOccurs=0)."""
         parent = _parent()
-        ARXMLWriterR4_0_3().setLabeledList(parent, LabeledList())
+        ARXMLWriterR4_0_3().writeLabeledList(parent, LabeledList())
 
         assert len(parent) == 1
         assert parent[0].tag == "LABELED-LIST"

@@ -90,7 +90,7 @@ def _identifier(header_id):
 
 def _write_and_parse(writer, parser, config):
     parent = ET.Element("ETHERNET-PHYSICAL-CHANNEL")
-    writer.writeSoAdConfig(parent, "SO-AD-CONFIG", config)
+    writer.setSoAdConfig(parent, "SO-AD-CONFIG", config)
     inner = ET.tostring(parent).decode("utf-8")
     root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
     return parser.getSoAdConfig(root[0], "SO-AD-CONFIG")
@@ -117,7 +117,7 @@ class TestSoAdConfigRoundTrip:
         config.addConnection(_connection())
         config.createSocketConnectionBundle("Bundle1")
         config.createSocketAddress("SA1")
-        writer.writeSoAdConfig(parent, "SO-AD-CONFIG", config)
+        writer.setSoAdConfig(parent, "SO-AD-CONFIG", config)
 
         node = parent.find("SO-AD-CONFIG")
         assert node.find("CONNECTIONS/SOCKET-CONNECTION") is not None
@@ -233,7 +233,7 @@ class TestSoAdConfigRoundTrip:
         config.createSocketConnectionBundle("Bundle1")
 
         parent = ET.Element("ETHERNET-PHYSICAL-CHANNEL")
-        writer.writeSoAdConfig(parent, "SO-AD-CONFIG", config)
+        writer.setSoAdConfig(parent, "SO-AD-CONFIG", config)
         node = parent.find("SO-AD-CONFIG/CONNECTION-BUNDLES/SOCKET-CONNECTION-BUNDLE")
         assert node.find("BUNDLED-CONNECTIONS") is None
         assert node.find("PDUS") is None
@@ -265,7 +265,7 @@ class TestSoAdConfigRoundTrip:
         re_identifier = parsed.getConnectionBundles()[0].getPdus()[0]
         assert re_identifier.getRoutingGroupRefs() == []
         parent = ET.Element("ETHERNET-PHYSICAL-CHANNEL")
-        writer.writeSoAdConfig(parent, "SO-AD-CONFIG", config)
+        writer.setSoAdConfig(parent, "SO-AD-CONFIG", config)
         assert parent.find("SO-AD-CONFIG/CONNECTION-BUNDLES/SOCKET-CONNECTION-BUNDLE/PDUS/SOCKET-CONNECTION-IPDU-IDENTIFIER/ROUTING-GROUP-REFS") is None
 
     def test_round_trip_variation_point_is_last_element(self, writer, parser):
@@ -285,7 +285,7 @@ class TestSoAdConfigRoundTrip:
         assert re_bundle.getVariationPoint().getShortLabel().getValue() == "vp1"
 
         parent = ET.Element("ETHERNET-PHYSICAL-CHANNEL")
-        writer.writeSoAdConfig(parent, "SO-AD-CONFIG", config)
+        writer.setSoAdConfig(parent, "SO-AD-CONFIG", config)
         bundle_element = parent.find("SO-AD-CONFIG/CONNECTION-BUNDLES/SOCKET-CONNECTION-BUNDLE")
         assert bundle_element[-1].tag == "VARIATION-POINT"
 

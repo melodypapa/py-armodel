@@ -64,7 +64,7 @@ class TestWriteModeSwitchReceiverComSpec:
         com_spec.setSupportsAsynchronousModeSwitch(_boolean(False))
         parent = ET.Element("PARENT")
 
-        writer.setModeSwitchReceiverComSpec(parent, com_spec)
+        writer.writeModeSwitchReceiverComSpec(parent, com_spec)
 
         child = parent.find("MODE-SWITCH-RECEIVER-COM-SPEC")
         assert child is not None
@@ -81,7 +81,7 @@ class TestWriteModeSwitchReceiverComSpec:
         com_spec.setSupportsAsynchronousModeSwitch(_boolean(False))
         parent = ET.Element("PARENT")
 
-        writer.setModeSwitchReceiverComSpec(parent, com_spec)
+        writer.writeModeSwitchReceiverComSpec(parent, com_spec)
 
         child = parent.find("MODE-SWITCH-RECEIVER-COM-SPEC")
         assert [elem.tag for elem in child] == ["ENHANCED-MODE-API", "MODE-GROUP-REF", "SUPPORTS-ASYNCHRONOUS-MODE-SWITCH"]
@@ -91,7 +91,7 @@ class TestWriteModeSwitchReceiverComSpec:
         com_spec = ModeSwitchReceiverComSpec()
         parent = ET.Element("PARENT")
 
-        writer.setModeSwitchReceiverComSpec(parent, com_spec)
+        writer.writeModeSwitchReceiverComSpec(parent, com_spec)
 
         child = parent.find("MODE-SWITCH-RECEIVER-COM-SPEC")
         assert child is not None
@@ -109,7 +109,7 @@ class TestModeSwitchReceiverComSpecRoundTrip:
         com_spec.setSupportsAsynchronousModeSwitch(_boolean(False))
 
         parent = ET.Element("PARENT")
-        writer.setModeSwitchReceiverComSpec(parent, com_spec)
+        writer.writeModeSwitchReceiverComSpec(parent, com_spec)
         element = parent.find("MODE-SWITCH-RECEIVER-COM-SPEC")
 
         xml_text = ET.tostring(element, encoding="unicode")
@@ -137,7 +137,7 @@ class TestModeSwitchReceiverComSpecRoundTrip:
         com_spec.setTimestamp(timestamp)
 
         parent = ET.Element("PARENT")
-        writer.setModeSwitchReceiverComSpec(parent, com_spec)
+        writer.writeModeSwitchReceiverComSpec(parent, com_spec)
         element = parent.find("MODE-SWITCH-RECEIVER-COM-SPEC")
         assert element is not None
         assert element.attrib.get("S") is not None

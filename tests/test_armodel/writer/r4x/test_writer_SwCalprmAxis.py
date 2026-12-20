@@ -47,7 +47,7 @@ def _build_axis() -> SwCalprmAxis:
 class TestWriteSwCalprmAxis:
     def test_write_element_order_matches_xsd_group(self):
         parent_element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setSwCalprmAxis(parent_element, _build_axis())
+        ARXMLWriterR4_0_3().writeSwCalprmAxis(parent_element, _build_axis())
 
         axis_element = parent_element.find("SW-CALPRM-AXIS")
         assert axis_element is not None
@@ -65,7 +65,7 @@ class TestWriteSwCalprmAxis:
         axis = SwCalprmAxis()
         axis.setCategory(CalprmAxisCategoryEnum().setValue(CalprmAxisCategoryEnum.FIX_AXIS))
         parent_element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setSwCalprmAxis(parent_element, axis)
+        ARXMLWriterR4_0_3().writeSwCalprmAxis(parent_element, axis)
 
         axis_element = parent_element.find("SW-CALPRM-AXIS")
         assert axis_element is not None
@@ -196,7 +196,7 @@ class TestWriteSwCalprmAxisTypeProps:
         axis.setSwCalprmAxisTypeProps(props)
 
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setSwCalprmAxis(parent, axis)
+        ARXMLWriterR4_0_3().writeSwCalprmAxis(parent, axis)
 
         grouped = parent.find("SW-CALPRM-AXIS/SW-AXIS-GROUPED")
         assert grouped is not None
@@ -234,7 +234,7 @@ class TestWriteSwAxisGeneric:
         generic = self._build_generic_axis()
 
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setSwAxisGeneric(parent, generic)
+        ARXMLWriterR4_0_3().writeSwAxisGeneric(parent, generic)
 
         generic_el = parent.find("SW-AXIS-GENERIC")
         assert generic_el is not None
@@ -265,7 +265,7 @@ class TestWriteSwAxisGeneric:
         generic.setSwAxisTypeRef(axis_type_ref)
 
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setSwAxisGeneric(parent, generic)
+        ARXMLWriterR4_0_3().writeSwAxisGeneric(parent, generic)
 
         generic_el = parent.find("SW-AXIS-GENERIC")
         assert generic_el is not None

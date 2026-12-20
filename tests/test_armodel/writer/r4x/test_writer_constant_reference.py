@@ -45,7 +45,7 @@ def test_write_constant_reference(writer):
     spec.setShortLabel(Identifier().setValue("crs"))
     spec.setConstantRef(_ref())
 
-    writer.setConstantReference(parent, spec)
+    writer.writeConstantReference(parent, spec)
 
     tag = parent.find("CONSTANT-REFERENCE")
     assert tag is not None
@@ -58,7 +58,7 @@ def test_write_constant_reference(writer):
 
 def test_write_constant_reference_empty(writer):
     parent = _parent()
-    writer.setConstantReference(parent, ConstantReference())
+    writer.writeConstantReference(parent, ConstantReference())
 
     tag = parent.find("CONSTANT-REFERENCE")
     assert tag is not None
@@ -71,7 +71,7 @@ def test_constant_reference_round_trip(writer):
     spec.setConstantRef(_ref())
 
     parent = _parent()
-    writer.setConstantReference(parent, spec)
+    writer.writeConstantReference(parent, spec)
 
     xml_text = ET.tostring(parent, encoding="unicode")
     reparsed = ET.fromstring(xml_text.replace("PARENT", "PARENT xmlns='%s'" % NS, 1))

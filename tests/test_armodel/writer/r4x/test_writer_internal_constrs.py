@@ -51,7 +51,7 @@ def _build_internal_constrs() -> InternalConstrs:
 class TestWriteInternalConstrs:
     def test_write_element_order_matches_xsd_group(self):
         parent_element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setInternalConstrs(parent_element, _build_internal_constrs())
+        ARXMLWriterR4_0_3().writeInternalConstrs(parent_element, _build_internal_constrs())
 
         constrs_element = parent_element.find("INTERNAL-CONSTRS")
         assert constrs_element is not None
@@ -60,7 +60,7 @@ class TestWriteInternalConstrs:
 
     def test_write_monotony_token(self):
         parent_element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setInternalConstrs(parent_element, _build_internal_constrs())
+        ARXMLWriterR4_0_3().writeInternalConstrs(parent_element, _build_internal_constrs())
 
         constrs_element = parent_element.find("INTERNAL-CONSTRS")
         assert constrs_element.find("MONOTONY").text == "STRICTLY-INCREASING"
@@ -68,7 +68,7 @@ class TestWriteInternalConstrs:
 
     def test_write_empty_omits_element(self):
         parent_element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setInternalConstrs(parent_element, None)
+        ARXMLWriterR4_0_3().writeInternalConstrs(parent_element, None)
         assert len(parent_element) == 0
 
 

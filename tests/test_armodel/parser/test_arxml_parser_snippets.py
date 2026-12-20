@@ -332,14 +332,18 @@ class TestReadMethods:
             </ADMIN-DATA>
         </AUTOSAR>"""
         )
-        admin_data = parser.getAdminData(element, "ADMIN-DATA")
+        from armodel.models.M2.MSR.AsamHdo.AdminData import AdminData
+
+        admin_data = parser.readAdminData(element, AdminData())
         assert admin_data is not None
         assert admin_data.getLanguage().getValue() == "EN"
 
     def test_getAdminData_missing(self, parser):
         """Test getAdminData with missing ADMIN-DATA."""
         element = ET.fromstring(f"<AUTOSAR xmlns='{NS}'><AR-PACKAGES></AR-PACKAGES></AUTOSAR>")
-        admin_data = parser.getAdminData(element, "ADMIN-DATA")
+        from armodel.models.M2.MSR.AsamHdo.AdminData import AdminData
+
+        admin_data = parser.readAdminData(element, AdminData())
         assert admin_data is None
 
     def test_readElementOptionalAttrib_present(self, parser):

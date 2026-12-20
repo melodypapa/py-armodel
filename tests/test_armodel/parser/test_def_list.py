@@ -27,7 +27,7 @@ class TestDefListParser:
             "</DEF-LIST>"
         )
 
-        def_list = parser.readDefList(element, "DEF-LIST")
+        def_list = parser.getDefList(element, "DEF-LIST")
 
         assert isinstance(def_list, DefList)
         assert def_list.getChecksum().getValue() == "CSUM"
@@ -45,7 +45,7 @@ class TestDefListParser:
         parser = ARXMLParser()
         element = _block("<DEF-LIST><VARIATION-POINT><SHORT-LABEL>LISTVP</SHORT-LABEL></VARIATION-POINT></DEF-LIST>")
 
-        def_list = parser.readDefList(element, "DEF-LIST")
+        def_list = parser.getDefList(element, "DEF-LIST")
 
         assert def_list.getVariationPoint().getShortLabel().getValue() == "LISTVP"
         assert def_list.getDefItems() == []
@@ -54,7 +54,7 @@ class TestDefListParser:
         """An empty <DEF-LIST/> reads with no entries and unset inherited attributes (all are minOccurs=0 in the XSD)."""
         parser = ARXMLParser()
 
-        def_list = parser.readDefList(_block("<DEF-LIST/>"), "DEF-LIST")
+        def_list = parser.getDefList(_block("<DEF-LIST/>"), "DEF-LIST")
 
         assert isinstance(def_list, DefList)
         assert def_list.getDefItems() == []
@@ -71,7 +71,7 @@ class TestDefListParser:
         parser = ARXMLParser()
         element = _block('<P><L-1 L="EN">text</L-1></P>')
 
-        assert parser.readDefList(element, "DEF-LIST") is None
+        assert parser.getDefList(element, "DEF-LIST") is None
 
     def test_read_def_list_through_documentation_block(self):
         """The consumer path DocumentationBlock.defList populates the DEF-LIST through readDefList (Rule 0001.7)."""

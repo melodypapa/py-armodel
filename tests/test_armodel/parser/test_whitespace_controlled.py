@@ -86,7 +86,7 @@ class TestWhitespaceControlledParser:
             '<ROOT xmlns="http://autosar.org/schema/r4.0">' '<ADMIN-DATA><SDGS><SDG GID="demo">' '<SD GID="purpose" xml:space="preserve">special   data</SD>' "</SDG></SDGS></ADMIN-DATA>" "</ROOT>"
         )
 
-        admin_data = parser.getAdminData(element, "ADMIN-DATA")
+        admin_data = parser.readAdminData(element, AdminData())
 
         sd = admin_data.getSdgs()[0].getSdgContentsType().getSds()[0]
         assert sd.getXmlSpace().getValue() == "preserve"
@@ -106,9 +106,9 @@ class TestWhitespaceControlledParser:
         admin_data = AdminData()
         admin_data.addSdg(sdg)
         element = ET.Element("ROOT")
-        ARXMLWriterR4_0_3().setAdminData(element, admin_data)
+        ARXMLWriterR4_0_3().writeAdminData(element, admin_data)
         element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(element, encoding="unicode"))
 
-        result = ARXMLParser().getAdminData(parsed, "ADMIN-DATA")
+        result = ARXMLParser().readAdminData(parsed, AdminData())
         assert result.getSdgs()[0].getSdgContentsType().getSds()[0].getXmlSpace().getValue() == "preserve"

@@ -34,7 +34,7 @@ class TestWriteFMConditionByFeaturesAndSwSystemconsts:
         formula.setSyscRef(sysc_ref)
 
         element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeFMConditionByFeaturesAndSwSystemconsts(element, formula)
+        ARXMLWriterR4_0_3().setFMConditionByFeaturesAndSwSystemconsts(element, formula)
 
         written = element.find("FM-SYSCOND")
         assert written is not None
@@ -49,7 +49,7 @@ class TestWriteFMConditionByFeaturesAndSwSystemconsts:
 
     def test_write_none_emits_nothing(self):
         element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeFMConditionByFeaturesAndSwSystemconsts(element, None)
+        ARXMLWriterR4_0_3().setFMConditionByFeaturesAndSwSystemconsts(element, None)
 
         assert len(element) == 0
 
@@ -62,7 +62,7 @@ class TestWriteFMConditionByFeaturesAndSwSystemconsts:
         formula.setFeatureRef(feature_ref)
 
         element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeFMConditionByFeaturesAndSwSystemconsts(element, formula)
+        ARXMLWriterR4_0_3().setFMConditionByFeaturesAndSwSystemconsts(element, formula)
 
         # the parser matches namespace-qualified tags; re-parse the written tree
         # with the ARXML namespace injected into the root (writer tests emit none)
