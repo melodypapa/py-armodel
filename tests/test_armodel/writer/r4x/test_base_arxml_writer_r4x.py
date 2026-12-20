@@ -36,7 +36,7 @@ def test_r4_0_3_writer_saves_a_small_document(tmp_path):
 
 
 def test_other_tests_only_use_ARXMLWriter_for_types():
-    tests_root = Path(__file__).resolve().parents[3] / "tests"
+    tests_root = Path(__file__).resolve().parents[4] / "tests"
     for path in sorted(tests_root.rglob("*.py")):
         if path == Path(__file__):
             continue
@@ -66,6 +66,6 @@ def test_no_method_is_defined_in_both_writer_classes():
         cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name in ("ARXMLWriter", "BaseARXMLWriterR4x"))
         return {n.name for n in cls.body if isinstance(n, ast.FunctionDef)} - {"__init__"}
 
-    writer = Path(__file__).resolve().parents[3] / "src/armodel/writer/arxml_writer.py"
+    writer = Path(__file__).resolve().parents[4] / "src/armodel/writer/arxml_writer.py"
     base = writer.parent / "r4x" / "base_arxml_writer_r4x.py"
     assert not (method_names(writer) & method_names(base))

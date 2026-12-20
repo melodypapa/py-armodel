@@ -197,7 +197,7 @@ A test that subclasses `ARXMLWriter` would re-parent to `ARXMLWriterR4_0_3`; non
 
 New tests:
 
-- `tests/test_armodel/writer/test_base_arxml_writer_r4x.py`: the MRO order; `ARXMLWriter()` and `BaseARXMLWriterR4x()` raise `TypeError`; `ARXMLWriterR4_0_3()` saves a small document; no method except `__init__` is defined in both `ARXMLWriter` and `BaseARXMLWriterR4x`.
+- `tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py`: the MRO order; `ARXMLWriter()` and `BaseARXMLWriterR4x()` raise `TypeError`; `ARXMLWriterR4_0_3()` saves a small document; no method except `__init__` is defined in both `ARXMLWriter` and `BaseARXMLWriterR4x`.
 - A guard in the same file: in every other file under `tests/`, the only uses of the name `ARXMLWriter` are imports and type annotations. The guard reads the parsed code, so comments and docstrings are not touched by the rewrite.
 - The analysis script test described above.
 - R4.0.3 round-trip: the five real 4.0.3 fixtures (`BswM_Bswmd.arxml`, `SoftwareComponents.arxml`, `BswMMode.arxml`, `AUTOSAR_Datatypes.arxml`, `CanSystem.arxml`) are saved through `ARXMLWriterR4_0_3` with schema validation on. It is added as an `integration`-marked test only if all five pass; otherwise the failures are reported and become part of the trimming to-do list, and no failing test is merged.

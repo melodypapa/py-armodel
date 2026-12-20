@@ -22,7 +22,7 @@ New files:
 - `src/armodel/writer/r4x/arxml_writer_r4_0_3.py` — empty concrete R4.0.3 leaf.
 - `scripts/analyze_base_arxml_writer_r4x.py` — read-only selector/report; no write mode.
 - `tests/test_scripts/test_analyze_base_arxml_writer_r4x.py` — rule tests on synthetic and real sources.
-- `tests/test_armodel/writer/test_base_arxml_writer_r4x.py` — hierarchy, guards, save smoke test, no-overlap guard, rewrite guard.
+- `tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py` — hierarchy, guards, save smoke test, no-overlap guard, rewrite guard.
 - `tests/integration_tests/test_r4_0_3_roundtrip.py` — added only if all five real 4.0.3 fixtures pass validation (Task 7 step 1).
 
 Modified files (grouped by task):
@@ -413,7 +413,7 @@ git commit -m "test: add read-only R4.0.3 writer-base selection analysis"
 **Files:**
 - Create: `src/armodel/writer/r4x/base_arxml_writer_r4x.py`, `src/armodel/writer/r4x/arxml_writer_r4_0_3.py`
 - Modify: `src/armodel/writer/r4x/arxml_writer_r4_3_1.py`, `src/armodel/writer/r4x/arxml_writer_r23_11.py`, `src/armodel/arxml_io.py`, `src/armodel/release.py`, `tests/test_armodel/test_arxml_io.py`
-- Test: `tests/test_armodel/writer/test_base_arxml_writer_r4x.py`
+- Test: `tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py`
 
 - [ ] **Step 1: Write the failing test**
 
@@ -453,7 +453,7 @@ def test_r4_0_3_writer_saves_a_small_document(tmp_path):
 
 - [ ] **Step 2: Run the test to verify it fails**
 
-Run: `uv run pytest tests/test_armodel/writer/test_base_arxml_writer_r4x.py -v`
+Run: `uv run pytest tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py -v`
 Expected: `FAILED` with `ModuleNotFoundError` for `arxml_writer_r4_0_3` / `base_arxml_writer_r4x`.
 
 - [ ] **Step 3: Create the two classes**
@@ -555,13 +555,13 @@ def test_factory_selects_the_r4_0_3_writer_without_warning(caplog):
 
 - [ ] **Step 7: Run the tests to verify they pass**
 
-Run: `uv run pytest tests/test_armodel/writer/test_base_arxml_writer_r4x.py tests/test_armodel/test_arxml_io.py -v`
+Run: `uv run pytest tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py tests/test_armodel/test_arxml_io.py -v`
 Expected: all pass. `ARXMLWriter()` still succeeds at this point — that changes in Task 6.
 
 - [ ] **Step 8: Commit**
 
 ```bash
-git add src/armodel/writer/r4x/base_arxml_writer_r4x.py src/armodel/writer/r4x/arxml_writer_r4_0_3.py src/armodel/writer/r4x/arxml_writer_r4_3_1.py src/armodel/writer/r4x/arxml_writer_r23_11.py src/armodel/arxml_io.py src/armodel/release.py tests/test_armodel/writer/test_base_arxml_writer_r4x.py tests/test_armodel/test_arxml_io.py
+git add src/armodel/writer/r4x/base_arxml_writer_r4x.py src/armodel/writer/r4x/arxml_writer_r4_0_3.py src/armodel/writer/r4x/arxml_writer_r4_3_1.py src/armodel/writer/r4x/arxml_writer_r23_11.py src/armodel/arxml_io.py src/armodel/release.py tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py tests/test_armodel/test_arxml_io.py
 git commit -m "feat: add abstract R4.x writer base and R4.0.3 concrete writer"
 ```
 
@@ -569,11 +569,11 @@ git commit -m "feat: add abstract R4.x writer base and R4.0.3 concrete writer"
 
 ## Task 3: Mechanical test rewrite and the remaining-reference guard
 
-**Files:** Modify ~1,006 `.py` files under `tests/`; append to `tests/test_armodel/writer/test_base_arxml_writer_r4x.py`.
+**Files:** Modify ~1,006 `.py` files under `tests/`; append to `tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py`.
 
 - [ ] **Step 1: Write the failing guard**
 
-Append to `tests/test_armodel/writer/test_base_arxml_writer_r4x.py`:
+Append to `tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py`:
 
 ```python
 def test_other_tests_only_use_ARXMLWriter_for_types():
@@ -601,7 +601,7 @@ Add `from pathlib import Path` at the top of the file.
 
 - [ ] **Step 2: Run the guard to verify it fails**
 
-Run: `uv run pytest tests/test_armodel/writer/test_base_arxml_writer_r4x.py::test_other_tests_only_use_ARXMLWriter_for_types -q`
+Run: `uv run pytest tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py::test_other_tests_only_use_ARXMLWriter_for_types -q`
 Expected: `FAILED`, pointing at a test file that constructs `ARXMLWriter`.
 
 - [ ] **Step 3: Run the one-off mechanical rewrite**
@@ -652,7 +652,7 @@ Expected: `rewrote ~1030 test files`. The word-boundary regex deliberately leave
 
 - [ ] **Step 4: Check the rewrite**
 
-Run: `uv run pytest tests/test_armodel/writer/test_base_arxml_writer_r4x.py::test_other_tests_only_use_ARXMLWriter_for_types -q`
+Run: `uv run pytest tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py::test_other_tests_only_use_ARXMLWriter_for_types -q`
 Expected: `1 passed`.
 
 Run: `npm run black-check`
@@ -852,7 +852,7 @@ git commit -m "fix: writer-file tools read both the base and R4.x writer files"
 
 ## Task 6: Move the methods and make `ARXMLWriter` abstract
 
-**Files:** Modify `src/armodel/writer/arxml_writer.py`, `src/armodel/writer/r4x/base_arxml_writer_r4x.py`, `pyproject.toml`, and append two tests to `tests/test_armodel/writer/test_base_arxml_writer_r4x.py`.
+**Files:** Modify `src/armodel/writer/arxml_writer.py`, `src/armodel/writer/r4x/base_arxml_writer_r4x.py`, `pyproject.toml`, and append two tests to `tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py`.
 
 - [ ] **Step 1: Confirm the ty override syntax against the pinned binary**
 
@@ -861,7 +861,7 @@ Expected: `ty 1.1.0 (...)`. The file-scoped override is `[[tool.ty.overrides]]` 
 
 - [ ] **Step 2: Add the failing abstract-guard and no-overlap tests**
 
-Append to `tests/test_armodel/writer/test_base_arxml_writer_r4x.py`:
+Append to `tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py`:
 
 ```python
 def test_base_writer_is_abstract():
@@ -886,7 +886,7 @@ Note `parents[4]` is the repository root from `tests/test_armodel/writer/<file>.
 
 - [ ] **Step 3: Run the guard tests to verify they fail**
 
-Run: `uv run pytest tests/test_armodel/writer/test_base_arxml_writer_r4x.py -q`
+Run: `uv run pytest tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py -q`
 Expected: `2 failed` — `ARXMLWriter()` is still concrete, and the base has no methods yet.
 
 - [ ] **Step 4: Record the pre-move commit and baseline output hashes**
@@ -1068,7 +1068,7 @@ Expected: suite green; lint green; black-check clean; import prints `<class 'arm
 - [ ] **Step 9: Commit**
 
 ```bash
-git add src/armodel/writer/arxml_writer.py src/armodel/writer/r4x/base_arxml_writer_r4x.py pyproject.toml tests/test_armodel/writer/test_base_arxml_writer_r4x.py
+git add src/armodel/writer/arxml_writer.py src/armodel/writer/r4x/base_arxml_writer_r4x.py pyproject.toml tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py
 git commit -m "refactor: move R4.0.3 methods into BaseARXMLWriterR4x and make ARXMLWriter abstract"
 ```
 
