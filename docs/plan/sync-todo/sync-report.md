@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 909 | 46.0% |
-| [x] Deferred | 19 | 1.0% |
+| [x] Done | 910 | 46.1% |
+| [x] Deferred | 18 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 936 | 47.4% |
 | [ ] Implemented | 86 | 4.4% |
@@ -203,7 +203,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BswModuleTiming`                                       | R23-11               | [ ] Deferred| N/A                                      | Group35          |
 | `BswOperationInvokedEvent`                              | R23-11               | [x] Done    | dc465f6b33                               | Group22          |
 | `BswOsTaskExecutionEvent`                               | R23-11               | [x] Done    | 2b4b89810a                               | Group22          |
-| `BswParameterPolicy`                                    | R26-11               | [x] Deferred| eceaef9296                               | Group4           |
+| `BswParameterPolicy`                                    | R26-11               | [x] Done    | eceaef9296                               | Group4           |
 | `BswPerInstanceMemoryPolicy`                            | R26-11               | [x] Done    | b89ad783a3                               | Group4           |
 | `BswQueuedDataReceptionPolicy`                          | R23-11               | [x] Done    | 254de705ea                               | Group13          |
 | `BswReleasedTriggerPolicy`                              | R26-11               | [x] Deferred| 04498e5b27                               | Group4           |
