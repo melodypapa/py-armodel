@@ -200,8 +200,8 @@ members that differ:
 - `armodel.parser.arxml_parser_r23_11.ARXMLParserR23_11`
 - `armodel.parser.arxml_parser_r4_3_1.ARXMLParserR4_3_1`
 - `armodel.writer.r4x.arxml_writer_r4_0_3.ARXMLWriterR4_0_3`
-- `armodel.writer.arxml_writer_r23_11.ARXMLWriterR23_11`
-- `armodel.writer.arxml_writer_r4_3_1.ARXMLWriterR4_3_1`
+- `armodel.writer.r4x.arxml_writer_r23_11.ARXMLWriterR23_11`
+- `armodel.writer.r4x.arxml_writer_r4_3_1.ARXMLWriterR4_3_1`
 
 The release always comes from the ARXML document, never from a caller-supplied value.
 Use the factory or the facade:

@@ -17,8 +17,8 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommun
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import UdpNmEcu
 from armodel.models.M2.MSR.AsamHdo.ComputationMethod import CompuScale
 from armodel.models.M2.MSR.AsamHdo.SpecialData import Sdg, SdgContents
-from armodel.writer.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
-from armodel.writer.arxml_writer_r23_11 import ARXMLWriterR23_11
+from armodel.writer.r4x.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
+from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
 from scripts import generate_version_writer_overrides as generator
 
 RELEASES = {"R4.3.1": ARXMLWriterR4_3_1, "R23-11": ARXMLWriterR23_11}

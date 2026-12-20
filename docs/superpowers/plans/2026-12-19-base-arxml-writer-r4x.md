@@ -412,7 +412,7 @@ git commit -m "test: add read-only R4.0.3 writer-base selection analysis"
 
 **Files:**
 - Create: `src/armodel/writer/r4x/base_arxml_writer_r4x.py`, `src/armodel/writer/r4x/arxml_writer_r4_0_3.py`
-- Modify: `src/armodel/writer/arxml_writer_r4_3_1.py`, `src/armodel/writer/arxml_writer_r23_11.py`, `src/armodel/arxml_io.py`, `src/armodel/release.py`, `tests/test_armodel/test_arxml_io.py`
+- Modify: `src/armodel/writer/r4x/arxml_writer_r4_3_1.py`, `src/armodel/writer/r4x/arxml_writer_r23_11.py`, `src/armodel/arxml_io.py`, `src/armodel/release.py`, `tests/test_armodel/test_arxml_io.py`
 - Test: `tests/test_armodel/writer/test_base_arxml_writer_r4x.py`
 
 - [ ] **Step 1: Write the failing test**
@@ -424,8 +424,8 @@ import pytest
 
 from armodel.writer.arxml_writer import ARXMLWriter
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
-from armodel.writer.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
-from armodel.writer.arxml_writer_r23_11 import ARXMLWriterR23_11
+from armodel.writer.r4x.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
+from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
 from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 
@@ -491,11 +491,11 @@ Do not export either class from `src/armodel/writer/__init__.py` or `src/armodel
 
 - [ ] **Step 4: Re-parent the two release writers**
 
-In `src/armodel/writer/arxml_writer_r4_3_1.py`:
+In `src/armodel/writer/r4x/arxml_writer_r4_3_1.py`:
 - Replace line 175 `class ARXMLWriterR4_3_1(ARXMLWriter):` with `class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):`.
 - Replace the bare `    ARXMLWriter,` entry at line 19 inside `from armodel.writer.arxml_writer import (` with `    BaseARXMLWriterR4x,` and move that name out: delete the line from the block and add `from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x` immediately after the closing `)` at line 172. `ARXMLWriter` is used nowhere else in this file.
 
-In `src/armodel/writer/arxml_writer_r23_11.py`:
+In `src/armodel/writer/r4x/arxml_writer_r23_11.py`:
 - Replace line 34 `class ARXMLWriterR23_11(ARXMLWriter):` with `class ARXMLWriterR23_11(BaseARXMLWriterR4x):`.
 - Replace `    ARXMLWriter,` at line 7 in the import block with nothing and add `from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x` after the closing `)` at line 31.
 
@@ -561,7 +561,7 @@ Expected: all pass. `ARXMLWriter()` still succeeds at this point — that change
 - [ ] **Step 8: Commit**
 
 ```bash
-git add src/armodel/writer/r4x/base_arxml_writer_r4x.py src/armodel/writer/r4x/arxml_writer_r4_0_3.py src/armodel/writer/arxml_writer_r4_3_1.py src/armodel/writer/arxml_writer_r23_11.py src/armodel/arxml_io.py src/armodel/release.py tests/test_armodel/writer/test_base_arxml_writer_r4x.py tests/test_armodel/test_arxml_io.py
+git add src/armodel/writer/r4x/base_arxml_writer_r4x.py src/armodel/writer/r4x/arxml_writer_r4_0_3.py src/armodel/writer/r4x/arxml_writer_r4_3_1.py src/armodel/writer/r4x/arxml_writer_r23_11.py src/armodel/arxml_io.py src/armodel/release.py tests/test_armodel/writer/test_base_arxml_writer_r4x.py tests/test_armodel/test_arxml_io.py
 git commit -m "feat: add abstract R4.x writer base and R4.0.3 concrete writer"
 ```
 
@@ -907,8 +907,8 @@ import xml.etree.ElementTree as ET
 from armodel.models import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.arxml_writer import ARXMLWriter
-from armodel.writer.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
-from armodel.writer.arxml_writer_r23_11 import ARXMLWriterR23_11
+from armodel.writer.r4x.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
+from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
 
 root = Path("tests/integration_tests/test_files")
 files = sorted(path for path in root.glob("*.arxml") if ET.parse(str(path)).getroot().tag == "{http://autosar.org/schema/r4.0}AUTOSAR")
@@ -1155,8 +1155,8 @@ import xml.etree.ElementTree as ET
 from armodel.models import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
-from armodel.writer.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
-from armodel.writer.arxml_writer_r23_11 import ARXMLWriterR23_11
+from armodel.writer.r4x.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
+from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
 
 root = Path("tests/integration_tests/test_files")
 files = sorted(path for path in root.glob("*.arxml") if ET.parse(str(path)).getroot().tag == "{http://autosar.org/schema/r4.0}AUTOSAR")

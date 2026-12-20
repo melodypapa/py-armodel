@@ -7,9 +7,9 @@ import pytest
 
 from armodel.writer.abstract_arxml_writer import AbstractARXMLWriter
 from armodel.writer.arxml_writer import ARXMLWriter
-from armodel.writer.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
-from armodel.writer.arxml_writer_r23_11 import ARXMLWriterR23_11
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
+from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
 from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 

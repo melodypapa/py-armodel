@@ -200,8 +200,8 @@ WRITER_FILES = (WRITER, BASE_WRITER_R4X)
 ABSTRACT_PARSER = Path("src/armodel/parser/abstract_arxml_parser.py")
 ABSTRACT_WRITER = Path("src/armodel/writer/abstract_arxml_writer.py")
 VERSION_WRITERS = {
-    "R4.3.1": Path("src/armodel/writer/arxml_writer_r4_3_1.py"),
-    "R23-11": Path("src/armodel/writer/arxml_writer_r23_11.py"),
+    "R4.3.1": Path("src/armodel/writer/r4x/arxml_writer_r4_3_1.py"),
+    "R23-11": Path("src/armodel/writer/r4x/arxml_writer_r23_11.py"),
 }
 VERSION_PARSERS = {
     "R4.3.1": Path("src/armodel/parser/arxml_parser_r4_3_1.py"),

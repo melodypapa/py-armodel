@@ -6,8 +6,8 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticEventNeeds, DtcKindEnum
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.SignalServiceTranslation import SignalServiceTranslationPropsSet
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, PositiveInteger
-from armodel.writer.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
-from armodel.writer.arxml_writer_r23_11 import ARXMLWriterR23_11
+from armodel.writer.r4x.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
+from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
 
 
 def _needs():

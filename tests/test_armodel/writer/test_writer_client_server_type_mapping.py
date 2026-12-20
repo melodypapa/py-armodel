@@ -105,7 +105,7 @@ class TestWriteClientServerTypeMappings:
         assert restored.getSystemSignal().getValue() == "/AUTOSAR/System/S/Sig"
 
     def test_r23_11_writer_omits_removed_complex_type_mapping(self):
-        from armodel.writer.arxml_writer_r23_11 import ARXMLWriterR23_11
+        from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
 
         parent = ET.Element("PARENT", {"xmlns": NS})
         ARXMLWriterR23_11().writeClientServerArrayElementMapping(parent, "CLIENT-SERVER-ARRAY-ELEMENT-MAPPING", _populated_array_element())
