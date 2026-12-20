@@ -3,6 +3,7 @@
 import argparse
 import ast
 import difflib
+import functools
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -40,6 +41,7 @@ def _xsd_path(release: str) -> Optional[Path]:
     return matches[0] if matches else None
 
 
+@functools.lru_cache(maxsize=None)
 def _xsd_maps() -> Tuple[Dict[str, List[str]], Dict[str, List[str]], Set[str]]:
     groups: Dict[str, List[str]] = {}
     elements: Dict[str, List[str]] = {}
@@ -76,6 +78,7 @@ def _release_sort_key(token: str) -> Tuple[int, str]:
     return (RELEASES.index(canonical) if canonical in RELEASES else len(RELEASES), token)
 
 
+@functools.lru_cache(maxsize=None)
 def _model_versions() -> Dict[str, Set[str]]:
     """Collect release tokens from the model class parity checklists."""
     result: Dict[str, Set[str]] = {}
