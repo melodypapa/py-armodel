@@ -21,7 +21,7 @@ def test_every_writer_method_has_a_row():
     expected = set()
     for path, class_name in (
         (generator.BASE_PATH, "BaseARXMLWriterR4x"),
-        (generator.R3_PATH, "BaseARXMLWriterR3x"),
+        (generator.LEGACY_PATH, "BaseARXMLWriterLegacy"),
         (generator.OLD_PATH, "ARXMLWriter"),
     ):
         tree = ast.parse(path.read_text(encoding="utf-8"))

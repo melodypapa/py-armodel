@@ -19,7 +19,7 @@ from armodel.release import RELEASE_XSD_MAPPINGS, RELEASES  # noqa: E402
 
 DOC_PATH = REPO_ROOT / "docs/plan/writer/base-arxml-writer-r4x-model-checklist.md"
 BASE_PATH = REPO_ROOT / "src/armodel/writer/r4x/base_arxml_writer_r4x.py"
-R3_PATH = REPO_ROOT / "src/armodel/writer/r3x/base_arxml_writer_r3x.py"
+LEGACY_PATH = REPO_ROOT / "src/armodel/writer/legacy/base_arxml_writer_legacy.py"
 OLD_PATH = REPO_ROOT / "src/armodel/writer/base/arxml_writer.py"
 SCHEMAS_ROOT = REPO_ROOT / "src/armodel/validation/schemas"
 MODELS_ROOT = REPO_ROOT / "src/armodel/models"
@@ -128,7 +128,7 @@ def build_rows() -> List[Tuple[str, str, str, str, str, str]]:
     normalized = {group.replace("-", "").upper(): group for group in r403_groups}
     model_versions = _model_versions()
     base_methods = _writer_methods(BASE_PATH, "BaseARXMLWriterR4x")
-    r3_methods = _writer_methods(R3_PATH, "BaseARXMLWriterR3x")
+    r3_methods = _writer_methods(LEGACY_PATH, "BaseARXMLWriterLegacy")
     old_methods = _writer_methods(OLD_PATH, "ARXMLWriter")
 
     rows: List[Tuple[str, str, str, str, str, str]] = []
@@ -189,7 +189,7 @@ def render_document() -> str:
         "Status values:",
         "",
         "- `correct` — the method is defined in exactly one writer file: shared writers in",
-        "  `ARXMLWriter`, 3.x-only writers in `BaseARXMLWriterR3x`, and 4.x-only writers in",
+        "  `ARXMLWriter`, 2.x/3.x legacy writers in `BaseARXMLWriterLegacy`, and 4.x-only writers in",
         "  `BaseARXMLWriterR4x`.",
         "- `incorrect` — the method is missing or defined in more than one writer file.",
         "- `other` — a reviewed exception moved to the base by request.",

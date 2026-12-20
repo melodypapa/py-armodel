@@ -26,6 +26,9 @@ INDEX_SECTION = re.compile(r"^## (.+)$")
 INDEX_ROW = re.compile(r"^\| `([^`]+)`\s*\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|")
 #: Release -> concrete writer class, the table ``ARXMLWriterFactory`` dispatches on.
 VERSION_WRITERS: Tuple[Tuple[str, str], ...] = (
+    ("2.0", "ARXMLWriterR2_0"),
+    ("2.1.18", "ARXMLWriterR2_1_18"),
+    ("2.1.20", "ARXMLWriterR2_1_20"),
     ("3.0.1", "ARXMLWriterR3_0_1"),
     ("3.0.2", "ARXMLWriterR3_0_2"),
     ("3.0.3", "ARXMLWriterR3_0_3"),

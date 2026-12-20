@@ -5,7 +5,7 @@ import xml.etree.cElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.writer.r3x.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3
+from armodel.writer.legacy.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3
 
 
 @pytest.fixture(autouse=True)

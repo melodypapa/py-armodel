@@ -10,8 +10,11 @@ from armodel.parser.arxml_parser import ARXMLParser
 from armodel.parser.arxml_parser_r4_3_1 import ARXMLParserR4_3_1
 from armodel.parser.arxml_parser_r23_11 import ARXMLParserR23_11
 from armodel.release import release_from_schema_location, schema_location_for_release
-from armodel.writer.r3x.arxml_writer_r3_0_1 import ARXMLWriterR3_0_1
-from armodel.writer.r3x.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3
+from armodel.writer.legacy.arxml_writer_r2_0 import ARXMLWriterR2_0
+from armodel.writer.legacy.arxml_writer_r2_1_18 import ARXMLWriterR2_1_18
+from armodel.writer.legacy.arxml_writer_r2_1_20 import ARXMLWriterR2_1_20
+from armodel.writer.legacy.arxml_writer_r3_0_1 import ARXMLWriterR3_0_1
+from armodel.writer.legacy.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 from armodel.writer.r4x.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
 
@@ -81,8 +84,11 @@ def test_factory_selects_the_r4_0_3_writer_without_warning(caplog):
     assert caplog.records == []
 
 
-def test_factory_selects_r3_writers_without_warning(caplog):
+def test_factory_selects_legacy_writers_without_warning(caplog):
     with caplog.at_level(logging.WARNING, logger="armodel.arxml_io"):
+        assert type(ARXMLWriterFactory.create("2.0")) is ARXMLWriterR2_0
+        assert type(ARXMLWriterFactory.create("2.1.18")) is ARXMLWriterR2_1_18
+        assert type(ARXMLWriterFactory.create("2.1.20")) is ARXMLWriterR2_1_20
         assert type(ARXMLWriterFactory.create("3.0.1")) is ARXMLWriterR3_0_1
         assert type(ARXMLWriterFactory.create("3.2.3")) is ARXMLWriterR3_2_3
     assert caplog.records == []

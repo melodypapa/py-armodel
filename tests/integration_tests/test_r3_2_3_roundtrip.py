@@ -6,7 +6,7 @@ import pytest
 
 from armodel.models import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.r3x.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3
+from armodel.writer.legacy.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = "Os_ECUC.arxml"

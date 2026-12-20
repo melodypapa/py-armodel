@@ -41,7 +41,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import 
     SwSystemconstValue,
 )
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.r3x.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3
+from armodel.writer.legacy.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3
 
 NS = "http://autosar.org/schema/r4.0"
 

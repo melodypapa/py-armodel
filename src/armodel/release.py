@@ -7,12 +7,15 @@ LEGACY_NAMESPACE = "http://autosar.org"
 
 #: Release whose behaviour the base ARXMLParser implements; the base
 #: ARXMLWriter is abstract and documents without a release fall back to
-#: ARXMLWriterR4_0_3 instead. The 3.x releases share one schema filename,
-#: so schema-location sniffing resolves them to 3.2.3; use setARRelease()
-#: to select an earlier 3.x writer explicitly.
+#: ARXMLWriterR4_0_3 instead. The 2.x and 3.x releases share one schema
+#: filename, so schema-location sniffing resolves them to 3.2.3; use
+#: setARRelease() to select an earlier legacy writer explicitly.
 DEFAULT_RELEASE = "R23-11"
 
 RELEASE_XSD_MAPPINGS: Dict[str, str] = {
+    "2.0": "AUTOSAR.xsd",
+    "2.1.18": "AUTOSAR.xsd",
+    "2.1.20": "AUTOSAR.xsd",
     "3.0.0": "AUTOSAR.xsd",
     "3.0.1": "AUTOSAR.xsd",
     "3.0.2": "AUTOSAR.xsd",
@@ -72,5 +75,5 @@ def release_from_schema_location(schema_location: Optional[str]) -> Optional[str
 
 
 def schema_location_for_release(release: str) -> str:
-    namespace = LEGACY_NAMESPACE if release.startswith("3.") else R4_NAMESPACE
+    namespace = LEGACY_NAMESPACE if release.startswith(("2.", "3.")) else R4_NAMESPACE
     return "%s %s" % (namespace, RELEASE_XSD_MAPPINGS[release])

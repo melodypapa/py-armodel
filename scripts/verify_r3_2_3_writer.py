@@ -28,11 +28,14 @@ from armodel.models import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
 
 try:
-    from armodel.writer.r3x.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3 as Writer
+    from armodel.writer.legacy.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3 as Writer
 except ImportError:
-    # Before the R3 writer existed, the two R3-only methods still lived on
-    # ARXMLWriter, so any concrete release writer could write the R3 fixture.
-    from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3 as Writer
+    try:
+        from armodel.writer.r3x.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3 as Writer
+    except ImportError:
+        # Before any R3 writer existed, the R3-only methods lived on
+        # ARXMLWriter, so any concrete release writer could write the fixture.
+        from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3 as Writer
 
 fixtures_dir = Path(sys.argv[1])
 output = Path(sys.argv[2])
@@ -81,7 +84,7 @@ def verify_xsd(fixtures: List[Path]) -> Tuple[bool, List[str]]:
     from armodel.models import AUTOSAR
     from armodel.parser.arxml_parser import ARXMLParser
     from armodel.validation.validator import ARXMLValidator
-    from armodel.writer.r3x.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3
+    from armodel.writer.legacy.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3
 
     validator = ARXMLValidator(str(XSD_PATH))
     writer = ARXMLWriterR3_2_3(options={"validate": False})
@@ -119,7 +122,7 @@ def verify_xsd(fixtures: List[Path]) -> Tuple[bool, List[str]]:
 def current_digests(fixtures: List[Path]) -> Dict[str, str]:
     from armodel.models import AUTOSAR
     from armodel.parser.arxml_parser import ARXMLParser
-    from armodel.writer.r3x.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3
+    from armodel.writer.legacy.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3
 
     writer = ARXMLWriterR3_2_3(options={"validate": False})
     result: Dict[str, str] = {}
