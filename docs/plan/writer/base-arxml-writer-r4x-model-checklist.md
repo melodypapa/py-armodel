@@ -345,7 +345,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `BSW-COMPOSITION-TIMING` | `writeBswCompositionTiming()` | `BswCompositionTiming` | R23-11 | 4.4.0 | correct |
 | `BSW-DATA-RECEIVED-EVENT` | `writeBswDataReceivedEvent()` | `BswDataReceivedEvent` | R23-11 | 4.1.1 | correct |
 | `RECEIVED-DATA-REF` | `writeBswDataReceptionPolicy()` | `BswDataReceptionPolicy` | R23-11 | 4.1.1 | correct |
-| `BSW-DATA-SEND-POLICY` | `writeBswDataSendPolicy()` | `BswDataSendPolicy` | R23-11 | 4.2.1 | correct |
+| `BSW-DATA-SEND-POLICY` | `writeBswDataSendPolicy()` | `BswDataSendPolicy` | R26-11 | 4.2.1 | correct |
 | `BSW-DEBUG-INFO` | `writeBswDebugInfo()` | `BswDebugInfo` | R4.1.3 | 4.0.3 | correct |
 | `BSW-DIRECT-CALL-POINT` | `writeBswDirectCallPoint()` | `BswDirectCallPoint` | R23-11 | 4.1.1 | correct |
 | — | `writeBswDistinguishedPartition()` | `BswDistinguishedPartition` | R23-11 | — | correct |
@@ -383,7 +383,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `VARIATION-POINT-PROXYS` | `writeBswInternalBehaviorVariationPointProxies()` | `BswInternalBehavior` | — | 4.0.3 | correct |
 | `BSW-INTERNAL-TRIGGER-OCCURRED-EVENT` | `writeBswInternalTriggerOccurredEvent()` | `BswInternalTriggerOccurredEvent` | R23-11 | 4.0.3 | correct |
 | `BSW-INTERNAL-TRIGGERING-POINT` | `writeBswInternalTriggeringPoint()` | `BswInternalTriggeringPoint` | R23-11 | 4.0.3 | correct |
-| `BSW-INTERNAL-TRIGGERING-POINT-POLICY` | `writeBswInternalTriggeringPointPolicy()` | `BswInternalTriggeringPointPolicy` | R23-11 | 4.2.1 | correct |
+| `BSW-INTERNAL-TRIGGERING-POINT-POLICY` | `writeBswInternalTriggeringPointPolicy()` | `BswInternalTriggeringPointPolicy` | R26-11 | 4.2.1 | correct |
 | `BSW-INTERRUPT-ENTITY` | `writeBswInterruptEntity()` | `BswInterruptEntity` | R23-11 | 3.0.0 | correct |
 | `BSW-INTERRUPT-EVENT` | `writeBswInterruptEvent()` | `BswInterruptEvent` | R23-11 | R23-11 | correct |
 | `BSW-MGR-NEEDS` | `writeBswMgrNeeds()` | `BswMgrNeeds` | R23-11 | 4.0.3 | correct |
@@ -422,10 +422,10 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `BSW-MODULE-TIMING` | `writeBswModuleTiming()` | `BswModuleTiming` | R23-11 | 4.0.3 | correct |
 | `BSW-OPERATION-INVOKED-EVENT` | `writeBswOperationInvokedEvent()` | `BswOperationInvokedEvent` | R23-11 | 4.1.1 | correct |
 | `BSW-OS-TASK-EXECUTION-EVENT` | `writeBswOsTaskExecutionEvent()` | `BswOsTaskExecutionEvent` | R23-11 | R20-11 | correct |
-| `BSW-PARAMETER-POLICY` | `writeBswParameterPolicy()` | `BswParameterPolicy` | R23-11 | 4.2.1 | correct |
+| `BSW-PARAMETER-POLICY` | `writeBswParameterPolicy()` | `BswParameterPolicy` | R26-11 | 4.2.1 | correct |
 | `BSW-PER-INSTANCE-MEMORY-POLICY` | `writeBswPerInstanceMemoryPolicy()` | `BswPerInstanceMemoryPolicy` | R26-11 | 4.2.2 | correct |
 | `BSW-QUEUED-DATA-RECEPTION-POLICY` | `writeBswQueuedDataReceptionPolicy()` | `BswQueuedDataReceptionPolicy` | R23-11 | 4.1.1 | correct |
-| `BSW-RELEASED-TRIGGER-POLICY` | `writeBswReleasedTriggerPolicy()` | `BswReleasedTriggerPolicy` | R23-11 | 4.2.1 | correct |
+| `BSW-RELEASED-TRIGGER-POLICY` | `writeBswReleasedTriggerPolicy()` | `BswReleasedTriggerPolicy` | R26-11 | 4.2.1 | correct |
 | `BSW-SCHEDULABLE-ENTITY` | `writeBswSchedulableEntity()` | `BswSchedulableEntity` | R23-11 | 3.0.0 | correct |
 | — | `writeBswScheduleEvent()` | `BswScheduleEvent` | R23-11 | — | correct |
 | `BSW-SCHEDULER-NAME-PREFIX` (group) | `writeBswSchedulerNamePrefix()` | `BswSchedulerNamePrefix` | R23-11 | 4.0.3 | correct |
