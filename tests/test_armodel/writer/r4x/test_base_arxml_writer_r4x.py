@@ -69,3 +69,14 @@ def test_no_method_is_defined_in_both_writer_classes():
     writer = Path(__file__).resolve().parents[4] / "src/armodel/writer/arxml_writer.py"
     base = writer.parent / "r4x" / "base_arxml_writer_r4x.py"
     assert not (method_names(writer) & method_names(base))
+
+
+def test_every_base_writer_method_has_a_test_reference():
+    repo_root = Path(__file__).resolve().parents[4]
+    base = repo_root / "src/armodel/writer/r4x/base_arxml_writer_r4x.py"
+    tree = ast.parse(base.read_text(encoding="utf-8"))
+    cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "BaseARXMLWriterR4x")
+    methods = {node.name for node in cls.body if isinstance(node, ast.FunctionDef) and node.name.startswith(("write", "set"))}
+    tests = "\n".join(path.read_text(encoding="utf-8") for path in (repo_root / "tests").rglob("*.py"))
+    missing = sorted(name for name in methods if name not in tests)
+    assert not missing
