@@ -132,7 +132,7 @@ writer method with the 4.0.3 XSD. The 280 `write*` and 33 `set*` methods that ha
 group were returned to `arxml_writer.py`; they are container writers and helpers, not class
 writers. `BaseARXMLWriterR4x` now holds the 707 class writer methods (`577 write*`, `138 set*`,
 with some classes having both), plus the four reviewed exceptions moved by request. See
-`docs/plan/base-arxml-writer-r4x-write-method-checklist.md`.
+`docs/plan/writer/base-arxml-writer-r4x-write-method-checklist.md`.
 
 **Post-implementation correction.** The re-export import chain was replaced with direct imports. `base_arxml_writer_r4x.py`, `arxml_writer_r4_3_1.py` and `arxml_writer_r23_11.py` now import model classes from their defining modules, in the order `arxml_writer.py` uses to avoid circular imports. With nothing re-exported, 696 unused imports were removed from `arxml_writer.py` and its `F401` ruff ignore was dropped. The override generator emits direct imports for newly needed names.
 

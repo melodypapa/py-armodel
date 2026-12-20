@@ -16,7 +16,7 @@ from generate_version_writer_overrides import _subelement_target  # noqa: E402
 
 from armodel.release import RELEASE_XSD_MAPPINGS, RELEASES  # noqa: E402
 
-DOC_PATH = REPO_ROOT / "docs/plan/base-arxml-writer-r4x-method-xsd-mapping.md"
+DOC_PATH = REPO_ROOT / "docs/plan/writer/base-arxml-writer-r4x-method-xsd-mapping.md"
 BASE_PATH = REPO_ROOT / "src/armodel/writer/base_arxml_writer_r4x.py"
 SCHEMAS_ROOT = REPO_ROOT / "src/armodel/validation/schemas"
 XSD_NS = "{http://www.w3.org/2001/XMLSchema}"
@@ -35,7 +35,12 @@ def _xsd_version_maps() -> Tuple[Dict[str, List[str]], Dict[str, List[str]]]:
         directory = SCHEMAS_ROOT / (release if release.startswith("R") else "R" + release)
         path = directory / xsd
         if not path.exists():
-            continue
+            # The 3.2.3 mapping spells `autosar.xsd` but the bundled file is
+            # `AUTOSAR.xsd`; macOS hides the mismatch, Linux does not.
+            matches = [candidate for candidate in directory.glob("*.xsd") if candidate.name.lower() == xsd.lower()]
+            if not matches:
+                continue
+            path = matches[0]
         for node in ET.parse(str(path)).getroot().iter():
             name = node.get("name")
             if not name:
