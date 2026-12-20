@@ -7,7 +7,8 @@ script with `--write` instead.
 Status values:
 
 - `correct` — the method is in the expected file: a 4.0.3 class writer in
-  `BaseARXMLWriterR4x`, or a helper/container writer in `ARXMLWriter`.
+  `BaseARXMLWriterR4x`, and 3.x, later-release or helper/container writers in
+  `ARXMLWriter`.
 - `incorrect` — the method is in the other file, or is defined in both files.
 - `other` — a reviewed exception moved to the base by request.
 

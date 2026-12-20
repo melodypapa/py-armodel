@@ -58,11 +58,11 @@ def test_model_class_uses_annotation_and_preserves_reference_types():
     assert any(row[2] == "`RefType`" for row in rows)
 
 
-def test_base_holds_only_4_0_3_or_earlier_xsd_content():
+def test_base_holds_only_4_0_3_xsd_content():
     base = generator._writer_methods(generator.BASE_PATH, "BaseARXMLWriterR4x")
     for row in generator.build_rows():
         if row[1].strip("`()") in base:
-            assert row[4] in ("4.0.3", "3.2.3")
+            assert row[4] == "4.0.3"
 
 
 def test_validate_detects_a_stale_status(tmp_path):

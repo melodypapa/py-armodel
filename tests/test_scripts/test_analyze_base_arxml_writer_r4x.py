@@ -109,7 +109,7 @@ def test_real_tree_has_disjoint_non_empty_lists():
     assert len(move) + len(stay) == len(writer)
     base = analyzer._methods(analyzer.BASE_PATH.read_text(encoding="utf-8"), "BaseARXMLWriterR4x")
     assert len(writer) > 900
-    assert len(base) > 600
+    assert len(base) > 300
     assert not ((set(writer) & set(base)) - {"__init__"})
 
 

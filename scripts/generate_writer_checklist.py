@@ -157,7 +157,7 @@ def build_rows() -> List[Tuple[str, str, str, str, str, str]]:
             status = "other"
         elif in_base and in_old:
             status = "incorrect"
-        elif bool(group) == in_base:
+        elif in_base == (min_xsd == "4.0.3" and bool(group)):
             status = "correct"
         else:
             status = "incorrect"
@@ -190,7 +190,8 @@ def render_document() -> str:
         "Status values:",
         "",
         "- `correct` — the method is in the expected file: a 4.0.3 class writer in",
-        "  `BaseARXMLWriterR4x`, or a helper/container writer in `ARXMLWriter`.",
+        "  `BaseARXMLWriterR4x`, and 3.x, later-release or helper/container writers in",
+        "  `ARXMLWriter`.",
         "- `incorrect` — the method is in the other file, or is defined in both files.",
         "- `other` — a reviewed exception moved to the base by request.",
         "",
