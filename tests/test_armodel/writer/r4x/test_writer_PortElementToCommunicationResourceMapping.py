@@ -49,7 +49,7 @@ def _ref(value: str, dest: str) -> RefType:
 
 
 def _new_mapping(short_name: str = "mapping1") -> PortElementToCommunicationResourceMapping:
-    mapping = PortElementToCommunicationResourceMapping(None, short_name)
+    mapping = PortElementToCommunicationResourceMapping(AUTOSAR.getInstance(), short_name)
 
     op_iref = OperationInSystemInstanceRef()
     op_iref.setContextCompositionRef(_ref("/Root", "ROOT-SW-COMPOSITION-PROTOTYPE"))
@@ -152,7 +152,7 @@ class TestWritePortElementToCommunicationResourceMapping:
         A mapping without members emits no reference/instance-ref elements.
         """
         element = ET.Element("PORT-ELEMENT-TO-COMMUNICATION-RESOURCE-MAPPING")
-        writer.writePortElementToCommunicationResourceMapping(element, PortElementToCommunicationResourceMapping(None, "mapping2"))
+        writer.writePortElementToCommunicationResourceMapping(element, PortElementToCommunicationResourceMapping(AUTOSAR.getInstance(), "mapping2"))
 
         tags = [child.tag for child in element]
         assert tags == ["SHORT-NAME"]
@@ -164,7 +164,7 @@ class TestPortElementToCommunicationResourceMappingRoundTrip:
         Write -> serialize -> re-parse through the CpSoftwareClusterMappingSet parent
         dispatch keeps every field value.
         """
-        mapping_set = CpSoftwareClusterMappingSet(None, "mapping_set")
+        mapping_set = CpSoftwareClusterMappingSet(AUTOSAR.getInstance(), "mapping_set")
         mapping_set.createPortElementToComResourceMapping("port_mapping")
         mapping = mapping_set.getPortElementToComResourceMappings()[0]
         populated = _new_mapping("port_mapping")
@@ -180,7 +180,7 @@ class TestPortElementToCommunicationResourceMappingRoundTrip:
         xml = ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1)
         root = ET.fromstring(xml)
 
-        reloaded = CpSoftwareClusterMappingSet(None, "mapping_set")
+        reloaded = CpSoftwareClusterMappingSet(AUTOSAR.getInstance(), "mapping_set")
         parser.readCpSoftwareClusterMappingSet(root[0], reloaded)
 
         port_mappings = reloaded.getPortElementToComResourceMappings()
@@ -223,22 +223,22 @@ class TestPortElementToCommunicationResourceMappingRoundTrip:
         PORT-ELEMENT-TO-COM-RESOURCE-MAPPINGS wrapper, and a mapping without members
         re-parses to unset fields.
         """
-        mapping_set = CpSoftwareClusterMappingSet(None, "mapping_set")
+        mapping_set = CpSoftwareClusterMappingSet(AUTOSAR.getInstance(), "mapping_set")
         parent = ET.Element("PARENT")
         writer.writeCpSoftwareClusterMappingSet(parent, mapping_set)
         xml = ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1)
         root = ET.fromstring(xml)
 
-        reloaded = CpSoftwareClusterMappingSet(None, "mapping_set")
+        reloaded = CpSoftwareClusterMappingSet(AUTOSAR.getInstance(), "mapping_set")
         parser.readCpSoftwareClusterMappingSet(root[0], reloaded)
         assert reloaded.getPortElementToComResourceMappings() == []
 
         element = ET.Element("PORT-ELEMENT-TO-COMMUNICATION-RESOURCE-MAPPING")
-        writer.writePortElementToCommunicationResourceMapping(element, PortElementToCommunicationResourceMapping(None, "mapping2"))
+        writer.writePortElementToCommunicationResourceMapping(element, PortElementToCommunicationResourceMapping(AUTOSAR.getInstance(), "mapping2"))
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
-        mapping = parser.readPortElementToCommunicationResourceMapping(parsed_element, PortElementToCommunicationResourceMapping(None, "mapping2"))
+        mapping = parser.readPortElementToCommunicationResourceMapping(parsed_element, PortElementToCommunicationResourceMapping(AUTOSAR.getInstance(), "mapping2"))
         assert mapping.getClientServerOperationIRef() is None
         assert mapping.getCommunicationResourceRef() is None
         assert mapping.getModeDeclarationGroupPrototypeIRef() is None

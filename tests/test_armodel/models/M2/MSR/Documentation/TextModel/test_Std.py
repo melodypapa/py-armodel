@@ -2,6 +2,7 @@
 
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, String, UriString
 from armodel.models.M2.MSR.Documentation.BlockElements import Url
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Std
@@ -10,7 +11,7 @@ from armodel.models.M2.MSR.Documentation.TextModel.SingleLanguageData import Sin
 
 class TestStd:
     def test_std_initialization(self):
-        std = Std(None, "STD")
+        std = Std(AUTOSAR.getInstance(), "STD")
 
         assert std.getDate() is None
         assert std.getPosition() is None
@@ -20,7 +21,7 @@ class TestStd:
         assert std.getLongName1() is None
 
     def test_std_get_set_attributes(self):
-        std = Std(None, "STD")
+        std = Std(AUTOSAR.getInstance(), "STD")
         date = DateTime().setValue("2026-09-12")
         position = String().setValue("section 1")
         state = String().setValue("final")
@@ -50,7 +51,7 @@ class TestStd:
         assert std.getUrl() is url
 
     def test_std_inherited_long_name(self):
-        std = Std(None, "STD")
+        std = Std(AUTOSAR.getInstance(), "STD")
         long_name = SingleLanguageLongName().setMixedString("Standard")
 
         assert std.setLongName1(long_name) is std

@@ -89,14 +89,14 @@ def _write(pdu: DcmIPdu) -> ET.Element:
 
 class TestWriteDcmIPdu:
     def test_write_empty(self):
-        pdu = DcmIPdu(None, "DcmIPdu1")
+        pdu = DcmIPdu(AUTOSAR.getInstance(), "DcmIPdu1")
         node = _write(pdu)
 
         for tag in XSD_CHILD_ORDER:
             assert node.find(tag) is None, tag
 
     def test_write_full_child_order_matches_xsd(self):
-        pdu = DcmIPdu(None, "DcmIPdu1")
+        pdu = DcmIPdu(AUTOSAR.getInstance(), "DcmIPdu1")
         _populate(pdu)
 
         node = _write(pdu)
@@ -104,7 +104,7 @@ class TestWriteDcmIPdu:
         assert [tag for tag in tags if tag in XSD_CHILD_ORDER] == XSD_CHILD_ORDER
 
     def test_write_full_field_values(self):
-        pdu = DcmIPdu(None, "DcmIPdu1")
+        pdu = DcmIPdu(AUTOSAR.getInstance(), "DcmIPdu1")
         _populate(pdu)
 
         node = _write(pdu)
@@ -117,11 +117,11 @@ class TestWriteDcmIPdu:
         assert props_node.find("HEADER-ID-SHORT-HEADER").text == "4"
 
     def test_round_trip_full(self):
-        pdu = DcmIPdu(None, "DcmIPdu1")
+        pdu = DcmIPdu(AUTOSAR.getInstance(), "DcmIPdu1")
         _populate(pdu)
 
         node = _write(pdu)
-        reloaded = DcmIPdu(None, "DcmIPdu1")
+        reloaded = DcmIPdu(AUTOSAR.getInstance(), "DcmIPdu1")
         ARXMLParser().readDcmIPdu(_with_ns(node), reloaded)
 
         assert reloaded.getShortName() == "DcmIPdu1"
@@ -137,7 +137,7 @@ class TestWriteDcmIPdu:
         assert reloaded.getDiagPduType().getValue() == DiagPduType.DIAG_REQUEST
 
     def test_round_trip_base_level_attributes(self):
-        pdu = DcmIPdu(None, "DcmIPdu1")
+        pdu = DcmIPdu(AUTOSAR.getInstance(), "DcmIPdu1")
         pdu.setUuid(String().setValue(UUID_VALUE))
         pdu.setChecksum(String().setValue("5"))
         pdu.setTimestamp(DateTime().setValue("2025-04-04T00:00:00Z"))
@@ -147,7 +147,7 @@ class TestWriteDcmIPdu:
         assert node.attrib["S"] == "5"
         assert node.attrib["T"] == "2025-04-04T00:00:00Z"
 
-        reloaded = DcmIPdu(None, "DcmIPdu1")
+        reloaded = DcmIPdu(AUTOSAR.getInstance(), "DcmIPdu1")
         ARXMLParser().readDcmIPdu(_with_ns(node), reloaded)
 
         assert reloaded.getUuid().getValue() == UUID_VALUE
@@ -155,10 +155,10 @@ class TestWriteDcmIPdu:
         assert reloaded.getTimestamp().getValue() == "2025-04-04T00:00:00Z"
 
     def test_round_trip_empty(self):
-        pdu = DcmIPdu(None, "DcmIPdu1")
+        pdu = DcmIPdu(AUTOSAR.getInstance(), "DcmIPdu1")
 
         node = _write(pdu)
-        reloaded = DcmIPdu(None, "DcmIPdu1")
+        reloaded = DcmIPdu(AUTOSAR.getInstance(), "DcmIPdu1")
         ARXMLParser().readDcmIPdu(_with_ns(node), reloaded)
 
         assert reloaded.getHasDynamicLength() is None

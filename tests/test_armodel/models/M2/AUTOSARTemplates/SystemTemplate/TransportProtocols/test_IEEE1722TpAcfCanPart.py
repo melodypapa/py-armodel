@@ -2,6 +2,7 @@ import typing
 from inspect import cleandoc
 from typing import Optional
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Boolean,
     PositiveInteger,
@@ -42,12 +43,12 @@ class TestIEEE1722TpAcfCanPart:
         assert cleandoc(IEEE1722TpAcfCanPart.__doc__) == "Definition of one CAN part (frame or frame range) transported over the IEEE1722Tp channel. Tags: atp.Status=candidate"
 
     def test_concrete_and_heritage(self):
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         assert part.getShortName() == "CanPart1"
         assert issubclass(IEEE1722TpAcfCanPart, IEEE1722TpAcfBusPart)
 
     def test_initialization(self):
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         assert part.getCanAddressingMode() is None
         assert part.getCanBitRateSwitch() is None
         assert part.getCanFrameTxBehavior() is None
@@ -59,7 +60,7 @@ class TestIEEE1722TpAcfCanPart:
         assert part.getVariationPoint() is None
 
     def test_get_set_can_addressing_mode(self):
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         value = _enum(CanAddressingModeType, CanAddressingModeType.ENUM_EXTENDED)
         assert part.setCanAddressingMode(value) is part
         assert part.getCanAddressingMode() is value
@@ -67,7 +68,7 @@ class TestIEEE1722TpAcfCanPart:
         assert part.getCanAddressingMode() is value
 
     def test_get_set_can_bit_rate_switch(self):
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         value = _bool(True)
         assert part.setCanBitRateSwitch(value) is part
         assert part.getCanBitRateSwitch() is value
@@ -75,7 +76,7 @@ class TestIEEE1722TpAcfCanPart:
         assert part.getCanBitRateSwitch() is value
 
     def test_get_set_can_frame_tx_behavior(self):
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         value = _enum(CanFrameTxBehaviorEnum, CanFrameTxBehaviorEnum.ENUM_CAN_FD)
         assert part.setCanFrameTxBehavior(value) is part
         assert part.getCanFrameTxBehavior() is value
@@ -83,7 +84,7 @@ class TestIEEE1722TpAcfCanPart:
         assert part.getCanFrameTxBehavior() is value
 
     def test_get_set_can_identifier(self):
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         value = _pos_int(23)
         assert part.setCanIdentifier(value) is part
         assert part.getCanIdentifier() is value
@@ -91,7 +92,7 @@ class TestIEEE1722TpAcfCanPart:
         assert part.getCanIdentifier() is value
 
     def test_get_set_can_identifier_mask(self):
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         value = _pos_int(4095)
         assert part.setCanIdentifierMask(value) is part
         assert part.getCanIdentifierMask() is value
@@ -99,7 +100,7 @@ class TestIEEE1722TpAcfCanPart:
         assert part.getCanIdentifierMask() is value
 
     def test_get_set_can_identifier_range(self):
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         value = RxIdentifierRange()
         value.setLowerCanId(_pos_int(0))
         value.setUpperCanId(_pos_int(3000))
@@ -110,7 +111,7 @@ class TestIEEE1722TpAcfCanPart:
         assert part.getCanIdentifierRange() is value
 
     def test_get_set_sdu_ref(self):
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         value = RefType()
         value.setDest("PDU-TRIGGERING-REF")
         value.setValue("/Pkg/PduTriggering")

@@ -104,7 +104,7 @@ class TestWriteAppOsTaskProxyToEcuTaskProxyMapping:
         assert reloaded.getOffset().getValue() == 3
 
     def test_round_trip_via_system_mapping(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         mapping = system_mapping.createAppOsTaskProxyToEcuTaskProxyMapping("Map1")
         mapping.setAppTaskProxyRef(_ref("/SwProxies/AppTaskProxy", "OS-TASK-PROXY"))
@@ -116,7 +116,7 @@ class TestWriteAppOsTaskProxyToEcuTaskProxyMapping:
         assert wrapper is not None
         assert len(wrapper.findall("APP-OS-TASK-PROXY-TO-ECU-TASK-PROXY-MAPPING")) == 1
 
-        reloaded_system = System(parent=None, short_name="sys")
+        reloaded_system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         reloaded_mapping = reloaded_system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingAppOsTaskProxyToEcuTaskProxyMappings(_with_ns(parent), reloaded_mapping)
         mappings = reloaded_mapping.getAppOsTaskProxyToEcuTaskProxyMappings()
@@ -125,7 +125,7 @@ class TestWriteAppOsTaskProxyToEcuTaskProxyMapping:
         assert mappings[0].getAppTaskProxyRef().getValue() == "/SwProxies/AppTaskProxy"
 
     def test_empty_aggregation_no_wrapper(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
 
         parent = ET.Element("PARENT")

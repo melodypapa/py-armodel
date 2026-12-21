@@ -91,7 +91,7 @@ class TestAbstractARXMLWriter:
         """Test writeARObjectAttributes with timestamp"""
         writer = ConcreteARXMLWriter()
         parent = ET.Element("parent")
-        ar_obj = ConcreteTestARObject(None, "TestObj")
+        ar_obj = ConcreteTestARObject(AUTOSAR.getInstance(), "TestObj")
         timestamp = DateTime()
         timestamp.setValue("2024-01-01T00:00:00Z")
         ar_obj.setTimestamp(timestamp)
@@ -107,7 +107,7 @@ class TestAbstractARXMLWriter:
         """
         writer = ConcreteARXMLWriter()
         parent = ET.Element("parent")
-        ar_obj = ConcreteTestARObject(None, "TestObj")
+        ar_obj = ConcreteTestARObject(AUTOSAR.getInstance(), "TestObj")
         ar_obj.setUuid("12345678-1234-1234-1234-123456789012")
 
         writer.writeARObject(parent, ar_obj)
@@ -117,7 +117,7 @@ class TestAbstractARXMLWriter:
         """Test writeARObjectAttributes with timestamp; UUID stays out (Identifiable-owned)."""
         writer = ConcreteARXMLWriter()
         parent = ET.Element("parent")
-        ar_obj = ConcreteTestARObject(None, "TestObj")
+        ar_obj = ConcreteTestARObject(AUTOSAR.getInstance(), "TestObj")
         timestamp = DateTime()
         timestamp.setValue("2024-01-01T00:00:00Z")
         ar_obj.setTimestamp(timestamp)
@@ -131,7 +131,7 @@ class TestAbstractARXMLWriter:
         """Test writeARObjectAttributes without timestamp or UUID"""
         writer = ConcreteARXMLWriter()
         parent = ET.Element("parent")
-        ar_obj = ConcreteTestARObject(None, "TestObj")
+        ar_obj = ConcreteTestARObject(AUTOSAR.getInstance(), "TestObj")
 
         writer.writeARObject(parent, ar_obj)
         assert "T" not in parent.attrib

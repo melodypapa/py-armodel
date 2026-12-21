@@ -8,6 +8,7 @@ consumed by DiagnosticIumprGroup.groupIdentifier (XSD l.38735, atp.Status="remov
 
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticIumprGroup
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import AtpMixedString
@@ -42,7 +43,7 @@ class TestNameTokenValueVariationPoint:
 
 class TestDiagnosticIumprGroupCombineMember:
     def test_group_identifier_default_and_round_trip(self):
-        group = DiagnosticIumprGroup(None, "IUM1")
+        group = DiagnosticIumprGroup(AUTOSAR.getInstance(), "IUM1")
         assert group.getGroupIdentifier() is None
 
         value = NameTokenValueVariationPoint()

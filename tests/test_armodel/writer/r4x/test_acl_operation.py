@@ -43,7 +43,7 @@ class TestWriteAclOperation:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        acl_operation = AclOperation(None, "MyAclOperation")
+        acl_operation = AclOperation(AUTOSAR.getInstance(), "MyAclOperation")
         acl_operation.addImpliedOperationRef(_ref("ACL-OPERATION", "/AUTOSAR/ImpliedOperation"))
 
         writer.writeAclOperation(element, acl_operation)
@@ -62,7 +62,7 @@ class TestWriteAclOperation:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        acl_operation = AclOperation(None, "MyAclOperation")
+        acl_operation = AclOperation(AUTOSAR.getInstance(), "MyAclOperation")
         writer.writeAclOperation(element, acl_operation)
 
         acl_operation_tag = element.find("ACL-OPERATION")

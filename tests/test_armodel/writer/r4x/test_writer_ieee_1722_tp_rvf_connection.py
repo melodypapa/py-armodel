@@ -111,7 +111,7 @@ class TestWriteIEEE1722TpRvfConnection:
     """Tests for writeIEEE1722TpRvfConnection handler (R23-11 IEEE1722TpRvfConnection, Table 6.285, p.650)."""
 
     def test_children_in_xsd_order(self, writer):
-        connection = _fill_connection(IEEE1722TpRvfConnection(None, "RvfStream"))
+        connection = _fill_connection(IEEE1722TpRvfConnection(AUTOSAR.getInstance(), "RvfStream"))
 
         parent = _parent()
         writer.writeIEEE1722TpRvfConnection(parent, connection)
@@ -121,7 +121,7 @@ class TestWriteIEEE1722TpRvfConnection:
         assert child_tags == XSD_CHILD_ORDER
 
     def test_field_values_in_xml(self, writer):
-        connection = _fill_connection(IEEE1722TpRvfConnection(None, "RvfStream"))
+        connection = _fill_connection(IEEE1722TpRvfConnection(AUTOSAR.getInstance(), "RvfStream"))
 
         parent = _parent()
         writer.writeIEEE1722TpRvfConnection(parent, connection)
@@ -136,7 +136,7 @@ class TestWriteIEEE1722TpRvfConnection:
         assert child.find("RVF-TOTAL-LINES").text == "1080"
 
     def test_empty_connection_writes_only_identifiable(self, writer):
-        connection = IEEE1722TpRvfConnection(None, "RvfStream")
+        connection = IEEE1722TpRvfConnection(AUTOSAR.getInstance(), "RvfStream")
 
         parent = _parent()
         writer.writeIEEE1722TpRvfConnection(parent, connection)
@@ -145,13 +145,13 @@ class TestWriteIEEE1722TpRvfConnection:
         assert [element.tag for element in child] == ["SHORT-NAME"]
 
     def test_round_trip(self, writer, parser):
-        connection = _fill_connection(IEEE1722TpRvfConnection(None, "RvfStream"))
+        connection = _fill_connection(IEEE1722TpRvfConnection(AUTOSAR.getInstance(), "RvfStream"))
 
         parent = _parent()
         writer.writeIEEE1722TpRvfConnection(parent, connection)
         element = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))[0]
 
-        reloaded = IEEE1722TpRvfConnection(None, "RvfStream")
+        reloaded = IEEE1722TpRvfConnection(AUTOSAR.getInstance(), "RvfStream")
         parser.readIEEE1722TpRvfConnection(element, reloaded)
         assert reloaded.getMaxTransitTime().getValue() == 0.002
         assert reloaded.getSduRefs()[0].getValue() == "/Pkgs/Pt1"

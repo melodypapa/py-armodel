@@ -39,7 +39,7 @@ class TestWriteCollection:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        collection = Collection(None, "MyCollection")
+        collection = Collection(AUTOSAR.getInstance(), "MyCollection")
         collection.setAutoCollect(AutoCollectEnum().setValue(AutoCollectEnum.REF_ALL))
         collection.setCollectionSemantics(NameToken().setValue("DECLINATION_OF"))
         collection.setElementRole(Identifier().setValue("PART_OF_SUBSET"))
@@ -62,7 +62,7 @@ class TestWriteCollection:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        collection = Collection(None, "MyCollection")
+        collection = Collection(AUTOSAR.getInstance(), "MyCollection")
         writer.writeCollection(element, collection)
 
         collection_tag = element.find("COLLECTION")
@@ -78,7 +78,7 @@ class TestWriteCollection:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        collection = Collection(None, "MyCollection")
+        collection = Collection(AUTOSAR.getInstance(), "MyCollection")
         ref = RefType()
         ref.setDest("PORT-PROTOTYPE-BLUEPRINT")
         ref.setValue("/AUTOSAR/EngN")
@@ -99,7 +99,7 @@ class TestWriteCollection:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        collection = Collection(None, "MyCollection")
+        collection = Collection(AUTOSAR.getInstance(), "MyCollection")
         ref = RefType()
         ref.setDest("COLLECTION")
         ref.setValue("/AUTOSAR/DefinedView")
@@ -124,7 +124,7 @@ class TestWriteCollection:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        collection = Collection(None, "MyCollection")
+        collection = Collection(AUTOSAR.getInstance(), "MyCollection")
         iref = AnyInstanceRef()
         target = RefType()
         target.setDest("IDENTIFIABLE")

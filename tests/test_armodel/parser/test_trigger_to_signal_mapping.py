@@ -32,8 +32,7 @@ def _parse(xml: str) -> ET.Element:
 
 class TestReadTriggerToSignalMapping:
     def test_read_full(self):
-        xml = (
-            """
+        xml = """
         <TRIGGER-TO-SIGNAL-MAPPING xmlns="%s">
             <TRIGGER-IREF>
                 <CONTEXT-COMPOSITION-REF DEST="ROOT-SW-COMPOSITION-PROTOTYPE">/Root</CONTEXT-COMPOSITION-REF>
@@ -42,9 +41,7 @@ class TestReadTriggerToSignalMapping:
             </TRIGGER-IREF>
             <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/TrigSignal</SYSTEM-SIGNAL-REF>
         </TRIGGER-TO-SIGNAL-MAPPING>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
         mapping = TriggerToSignalMapping()
         ARXMLParser().readTriggerToSignalMapping(element, mapping)
@@ -67,8 +64,7 @@ class TestReadTriggerToSignalMapping:
         assert mapping.getSystemSignalRef() is None
 
     def test_read_via_system_mapping(self):
-        xml = (
-            """
+        xml = """
         <PARENT xmlns="%s">
             <DATA-MAPPINGS>
                 <TRIGGER-TO-SIGNAL-MAPPING>
@@ -76,11 +72,9 @@ class TestReadTriggerToSignalMapping:
                 </TRIGGER-TO-SIGNAL-MAPPING>
             </DATA-MAPPINGS>
         </PARENT>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         mapping = system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingDataMappings(element, mapping)
 

@@ -2,6 +2,7 @@
 
 import xml.etree.ElementTree as ET
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, String, UriString
 from armodel.models.M2.MSR.Documentation.BlockElements import Url
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Std
@@ -15,7 +16,7 @@ TIMESTAMP = "2024-01-01T00:00:00+00:00"
 
 class TestStdWriter:
     def test_write_std_emits_all_child_elements_in_sequence_order(self):
-        std = Std(None, "STD")
+        std = Std(AUTOSAR.getInstance(), "STD")
         std.setDate(DateTime().setValue("2026-09-12"))
         std.setPosition(String().setValue("section 1"))
         std.setState(String().setValue("final"))
@@ -36,7 +37,7 @@ class TestStdWriter:
         assert written.find("POSITION").text == "section 1"
 
     def test_write_std_omits_absent_members(self):
-        std = Std(None, "STD")
+        std = Std(AUTOSAR.getInstance(), "STD")
         std.setState(String().setValue("final"))
         parent = ET.Element("PARENT")
 
@@ -53,7 +54,7 @@ class TestStdWriter:
         assert parent.find("STD") is None
 
     def test_write_read_r26_11_roundtrip_preserves_members_and_base(self):
-        std = Std(None, "STD")
+        std = Std(AUTOSAR.getInstance(), "STD")
         std.setDate(DateTime().setValue("2026-09-12"))
         std.setPosition(String().setValue("section 1"))
         std.setState(String().setValue("final"))
@@ -70,7 +71,7 @@ class TestStdWriter:
         wrapped = ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0">%s</PARENT>' % ET.tostring(written, encoding="unicode"))
         parser = ARXMLParser()
         std_element = parser.find(wrapped, "STD")
-        reparsed = Std(None, parser.getShortName(std_element))
+        reparsed = Std(AUTOSAR.getInstance(), parser.getShortName(std_element))
         parser.readStd(std_element, reparsed)
 
         assert reparsed.getShortName() == "STD"

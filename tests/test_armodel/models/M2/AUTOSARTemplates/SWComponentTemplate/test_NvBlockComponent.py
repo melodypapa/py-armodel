@@ -1,3 +1,5 @@
+from armodel import AUTOSAR
+
 CLASS_NOTE = (
     "Defines the mapping between the VariableDataPrototypes in the NvBlockComponents ports and the VariableDataPrototypes of the RAM Block. "
     "The data types of the referenced VariableDataPrototypes in the ports and the referenced sub-element (inside a CompositeDataType) of the VariableDataPrototype representing the RAM Block shall be compatible."
@@ -251,7 +253,7 @@ class TestBulkNvDataDescriptor:
         """Test BulkNvDataDescriptor initialization"""
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import BulkNvDataDescriptor
 
-        descriptor = BulkNvDataDescriptor(None, "BulkDescriptor")
+        descriptor = BulkNvDataDescriptor(AUTOSAR.getInstance(), "BulkDescriptor")
 
         assert descriptor is not None
         assert descriptor.shortName == "BulkDescriptor"
@@ -262,7 +264,7 @@ class TestBulkNvDataDescriptor:
         """Test createBulkNvBlock and getBulkNvBlock methods (duplicate short name returns the existing element)"""
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import BulkNvDataDescriptor
 
-        descriptor = BulkNvDataDescriptor(None, "BulkDescriptor")
+        descriptor = BulkNvDataDescriptor(AUTOSAR.getInstance(), "BulkDescriptor")
 
         assert descriptor.getBulkNvBlock() is None
         block = descriptor.createBulkNvBlock("RamBlock")
@@ -275,7 +277,7 @@ class TestBulkNvDataDescriptor:
         """Test addNvBlockDataMapping and getNvBlockDataMappings methods"""
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import BulkNvDataDescriptor, NvBlockDataMapping
 
-        descriptor = BulkNvDataDescriptor(None, "BulkDescriptor")
+        descriptor = BulkNvDataDescriptor(AUTOSAR.getInstance(), "BulkDescriptor")
 
         assert descriptor.getNvBlockDataMappings() == []
         mapping = NvBlockDataMapping()
@@ -377,7 +379,7 @@ class TestNvBlockDescriptor:
         assert issubclass(NvBlockDescriptor, AtpStructureElement)
         assert issubclass(NvBlockDescriptor, VariationPointCapable)
 
-        descriptor = NvBlockDescriptor(None, "NvBlockDesc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "NvBlockDesc")
         assert descriptor.getShortName() == "NvBlockDesc"
 
         field_types = {
@@ -422,7 +424,7 @@ class TestNvBlockDescriptor:
         """Test NvBlockDescriptor initialization"""
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import NvBlockDescriptor
 
-        descriptor = NvBlockDescriptor(None, "NvBlockDesc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "NvBlockDesc")
 
         assert descriptor is not None
         assert descriptor.shortName == "NvBlockDesc"
@@ -438,7 +440,7 @@ class TestNvBlockDescriptor:
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import NvBlockDescriptor
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.ServiceMapping import RoleBasedPortAssignment
 
-        descriptor = NvBlockDescriptor(None, "NvBlockDesc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "NvBlockDesc")
 
         assert descriptor.getClientServerPorts() == []
         assignment = RoleBasedPortAssignment()
@@ -454,7 +456,7 @@ class TestNvBlockDescriptor:
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import NvBlockDescriptor
 
-        descriptor = NvBlockDescriptor(None, "NvBlockDesc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "NvBlockDesc")
 
         assert descriptor.getConstantValueMappingRefs() == []
         ref = RefType()
@@ -471,7 +473,7 @@ class TestNvBlockDescriptor:
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import NvBlockDescriptor
 
-        descriptor = NvBlockDescriptor(None, "NvBlockDesc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "NvBlockDesc")
 
         assert descriptor.getDataTypeMappingRefs() == []
         ref = RefType()
@@ -488,7 +490,7 @@ class TestNvBlockDescriptor:
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import NvBlockDescriptor
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.InstantiationDataDefProps import InstantiationDataDefProps
 
-        descriptor = NvBlockDescriptor(None, "NvBlockDesc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "NvBlockDesc")
 
         assert descriptor.getInstantiationDataDefProps() == []
         props = InstantiationDataDefProps()
@@ -503,7 +505,7 @@ class TestNvBlockDescriptor:
         """Test addModeSwitchEventTriggeredActivity and getModeSwitchEventTriggeredActivities methods"""
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import ModeSwitchEventTriggeredActivity, NvBlockDescriptor
 
-        descriptor = NvBlockDescriptor(None, "NvBlockDesc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "NvBlockDesc")
 
         assert descriptor.getModeSwitchEventTriggeredActivities() == []
         activity = ModeSwitchEventTriggeredActivity()
@@ -518,7 +520,7 @@ class TestNvBlockDescriptor:
         """Test addNvBlockDataMapping and getNvBlockDataMappings methods"""
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import NvBlockDataMapping, NvBlockDescriptor
 
-        descriptor = NvBlockDescriptor(None, "NvBlockDesc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "NvBlockDesc")
 
         assert descriptor.getNvBlockDataMappings() == []
         mapping = NvBlockDataMapping()
@@ -534,7 +536,7 @@ class TestNvBlockDescriptor:
         from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import RoleBasedDataAssignment
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import NvBlockDescriptor
 
-        descriptor = NvBlockDescriptor(None, "NvBlockDesc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "NvBlockDesc")
 
         assert descriptor.getWritingStrategies() == []
         strategy = RoleBasedDataAssignment()
@@ -550,7 +552,7 @@ class TestNvBlockDescriptor:
         from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import NvBlockNeeds
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import NvBlockDescriptor
 
-        descriptor = NvBlockDescriptor(None, "NvBlockDesc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "NvBlockDesc")
 
         assert descriptor.getNvBlockNeeds() is None
         needs = descriptor.createNvBlockNeeds("NvNeeds")
@@ -565,7 +567,7 @@ class TestNvBlockDescriptor:
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.DataPrototypes import VariableDataPrototype
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import NvBlockDescriptor
 
-        descriptor = NvBlockDescriptor(None, "NvBlockDesc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "NvBlockDesc")
 
         assert descriptor.getRamBlock() is None
         block = descriptor.createRamBlock("RamBlock")
@@ -580,7 +582,7 @@ class TestNvBlockDescriptor:
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.DataPrototypes import ParameterDataPrototype
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import NvBlockDescriptor
 
-        descriptor = NvBlockDescriptor(None, "NvBlockDesc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "NvBlockDesc")
 
         assert descriptor.getRomBlock() is None
         block = descriptor.createRomBlock("RomBlock")
@@ -595,7 +597,7 @@ class TestNvBlockDescriptor:
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import NvBlockDescriptor
 
-        descriptor = NvBlockDescriptor(None, "NvBlockDesc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "NvBlockDesc")
 
         assert descriptor.getSupportDirtyFlag() is None
         value = Boolean().setValue(True)
@@ -612,7 +614,7 @@ class TestNvBlockDescriptor:
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import NvBlockDescriptor
 
-        descriptor = NvBlockDescriptor(None, "NvBlockDesc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "NvBlockDesc")
 
         assert descriptor.getTimingEventRef() is None
         ref = RefType()

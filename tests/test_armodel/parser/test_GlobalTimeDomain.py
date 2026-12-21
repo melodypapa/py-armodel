@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import (
     CanGlobalTimeDomainProps,
     EthGlobalTimeDomainProps,
@@ -90,7 +91,7 @@ class TestReadGlobalTimeDomain:
             "</GLOBAL-TIME-DOMAIN>" % NS
         )
 
-        domain = parser.readGlobalTimeDomain(element, GlobalTimeDomain(None, "domain1"))
+        domain = parser.readGlobalTimeDomain(element, GlobalTimeDomain(AUTOSAR.getInstance(), "domain1"))
 
         assert domain.getShortName() == "domain1"
         assert domain.getUuid().getValue() == "1a2b3c4d-5e6f-4aaa-bbbc-2e3f4a5b6c7d"
@@ -156,7 +157,7 @@ class TestReadGlobalTimeDomain:
             "</GLOBAL-TIME-DOMAIN>" % NS
         )
 
-        domain = parser.readGlobalTimeDomain(element, GlobalTimeDomain(None, "domain2"))
+        domain = parser.readGlobalTimeDomain(element, GlobalTimeDomain(AUTOSAR.getInstance(), "domain2"))
 
         props = domain.getGlobalTimeDomainProperty()
         assert isinstance(props, EthGlobalTimeDomainProps)
@@ -173,7 +174,7 @@ class TestReadGlobalTimeDomain:
         """
         element = ET.fromstring("<GLOBAL-TIME-DOMAIN xmlns='%s'><SHORT-NAME>domain3</SHORT-NAME></GLOBAL-TIME-DOMAIN>" % NS)
 
-        domain = parser.readGlobalTimeDomain(element, GlobalTimeDomain(None, "domain3"))
+        domain = parser.readGlobalTimeDomain(element, GlobalTimeDomain(AUTOSAR.getInstance(), "domain3"))
 
         assert domain.getDebounceTime() is None
         assert domain.getDomainId() is None

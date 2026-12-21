@@ -31,8 +31,7 @@ def _parse(xml: str) -> ET.Element:
     return ET.fromstring(xml)
 
 
-FULL_XML = (
-    """
+FULL_XML = """
 <PDU-TRIGGERING xmlns="%s" UUID="11111111-2222-3333-4444-555555555555">
     <SHORT-NAME>PT1</SHORT-NAME>
     <I-PDU-PORT-REFS>
@@ -60,15 +59,13 @@ FULL_XML = (
         <SHORT-LABEL>vpPt</SHORT-LABEL>
     </VARIATION-POINT>
 </PDU-TRIGGERING>
-"""
-    % NS
-)
+""" % NS
 
 
 class TestReadPduTriggering:
     def test_read_full(self):
         element = _parse(FULL_XML)
-        triggering = PduTriggering(None, "PT1")
+        triggering = PduTriggering(AUTOSAR.getInstance(), "PT1")
         ARXMLParser().readPduTriggering(element, triggering)
 
         assert triggering.getUuid() is not None
@@ -104,7 +101,7 @@ class TestReadPduTriggering:
     def test_read_empty(self):
         xml = '<PDU-TRIGGERING xmlns="%s"><SHORT-NAME>PT1</SHORT-NAME></PDU-TRIGGERING>' % NS
         element = _parse(xml)
-        triggering = PduTriggering(None, "PT1")
+        triggering = PduTriggering(AUTOSAR.getInstance(), "PT1")
         ARXMLParser().readPduTriggering(element, triggering)
 
         assert triggering.getIPduRef() is None
@@ -115,8 +112,7 @@ class TestReadPduTriggering:
         assert triggering.getVariationPoint() is None
 
     def test_read_via_physical_channel_dispatch(self):
-        xml = (
-            """
+        xml = """
         <CAN-PHYSICAL-CHANNEL xmlns="%s">
             <SHORT-NAME>CanCh</SHORT-NAME>
             <PDU-TRIGGERINGS>
@@ -126,11 +122,9 @@ class TestReadPduTriggering:
                 </PDU-TRIGGERING>
             </PDU-TRIGGERINGS>
         </CAN-PHYSICAL-CHANNEL>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        channel = CanPhysicalChannel(None, "CanCh")
+        channel = CanPhysicalChannel(AUTOSAR.getInstance(), "CanCh")
         ARXMLParser().readPhysicalChannelPduTriggerings(element, channel)
 
         triggerings = channel.getPduTriggerings()

@@ -37,7 +37,7 @@ def reset_autosar():
 
 class TestReadISignalTriggering:
     def test_read_full(self):
-        triggering = ISignalTriggering(None, "Triggering1")
+        triggering = ISignalTriggering(AUTOSAR.getInstance(), "Triggering1")
         ARXMLParser().readISignalTriggering(ET.fromstring(FULL_XML), triggering)
 
         assert triggering.getShortName() == "Triggering1"
@@ -56,7 +56,7 @@ class TestReadISignalTriggering:
         assert triggering.getVariationPoint().getShortLabel().getValue() == "vp_label"
 
     def test_read_minimal(self):
-        triggering = ISignalTriggering(None, "Triggering1")
+        triggering = ISignalTriggering(AUTOSAR.getInstance(), "Triggering1")
         element = ET.fromstring(f"<I-SIGNAL-TRIGGERING xmlns='{NS}'><SHORT-NAME>Triggering1</SHORT-NAME></I-SIGNAL-TRIGGERING>")
         ARXMLParser().readISignalTriggering(element, triggering)
 
@@ -67,14 +67,12 @@ class TestReadISignalTriggering:
         assert triggering.getVariationPoint() is None
 
     def test_read_empty_wrapper_list(self):
-        triggering = ISignalTriggering(None, "Triggering1")
-        element = ET.fromstring(
-            f"""<I-SIGNAL-TRIGGERING xmlns='{NS}'>
+        triggering = ISignalTriggering(AUTOSAR.getInstance(), "Triggering1")
+        element = ET.fromstring(f"""<I-SIGNAL-TRIGGERING xmlns='{NS}'>
             <SHORT-NAME>Triggering1</SHORT-NAME>
             <I-SIGNAL-PORT-REFS/>
             <I-SIGNAL-REF DEST='I-SIGNAL'>/AUTOSAR/ISignals/Signal1</I-SIGNAL-REF>
-        </I-SIGNAL-TRIGGERING>"""
-        )
+        </I-SIGNAL-TRIGGERING>""")
         ARXMLParser().readISignalTriggering(element, triggering)
 
         assert triggering.getISignalPortRefs() == []

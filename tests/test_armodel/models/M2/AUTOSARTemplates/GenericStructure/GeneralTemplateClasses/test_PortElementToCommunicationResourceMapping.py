@@ -38,7 +38,7 @@ class TestPortElementToCommunicationResourceMapping:
     VARIABLE_DATA_PROTOTYPE_NOTE = "VariableDataPrototype instance qualifying the communication resource InstanceRef implemented by: VariableDataPrototypeInSystemInstanceRef"
 
     def _create_mapping(self) -> PortElementToCommunicationResourceMapping:
-        return PortElementToCommunicationResourceMapping(None, "mapping1")
+        return PortElementToCommunicationResourceMapping(AUTOSAR.getInstance(), "mapping1")
 
     def test_is_identifiable_subclass(self):
         """

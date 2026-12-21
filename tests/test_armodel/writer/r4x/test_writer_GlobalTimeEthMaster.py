@@ -39,7 +39,7 @@ def parser():
 
 
 def _new_master():
-    master = GlobalTimeEthMaster(None, "ethMaster")
+    master = GlobalTimeEthMaster(AUTOSAR.getInstance(), "ethMaster")
     master.setUuid(String().setValue("5e6f7a8b-9c0d-4bcc-ddee-4a5b6c7d8e9f"))
     ref = RefType()
     ref.setValue("/Clusters/Cluster1/Connector1")
@@ -90,7 +90,7 @@ class TestWriteGlobalTimeEthMaster:
         An unset master emits no group content beyond the SHORT-NAME and no VARIATION-POINT.
         """
         element = ET.Element("GLOBAL-TIME-ETH-MASTER")
-        writer.writeGlobalTimeEthMaster(element, GlobalTimeEthMaster(None, "ethMaster"))
+        writer.writeGlobalTimeEthMaster(element, GlobalTimeEthMaster(AUTOSAR.getInstance(), "ethMaster"))
 
         assert [child.tag for child in element] == ["SHORT-NAME"]
         assert element.find("CRC-SECURED") is None
@@ -110,7 +110,7 @@ class TestGlobalTimeEthMasterRoundTrip:
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
-        master = parser.readGlobalTimeEthMaster(parsed_element, GlobalTimeEthMaster(None, "ethMaster"))
+        master = parser.readGlobalTimeEthMaster(parsed_element, GlobalTimeEthMaster(AUTOSAR.getInstance(), "ethMaster"))
 
         assert master.getShortName() == "ethMaster"
         assert master.getUuid().getValue() == "5e6f7a8b-9c0d-4bcc-ddee-4a5b6c7d8e9f"
@@ -129,14 +129,14 @@ class TestGlobalTimeEthMasterRoundTrip:
         to None fields (no empty SUB-TLV-CONFIG element is emitted).
         """
         element = ET.Element("GLOBAL-TIME-ETH-MASTER")
-        writer.writeGlobalTimeEthMaster(element, GlobalTimeEthMaster(None, "ethMaster"))
+        writer.writeGlobalTimeEthMaster(element, GlobalTimeEthMaster(AUTOSAR.getInstance(), "ethMaster"))
         xml = ET.tostring(element, encoding="unicode")
 
         assert "SUB-TLV-CONFIG" not in xml
         assert "CRC-SECURED" not in xml
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
-        master = parser.readGlobalTimeEthMaster(parsed_element, GlobalTimeEthMaster(None, "ethMaster"))
+        master = parser.readGlobalTimeEthMaster(parsed_element, GlobalTimeEthMaster(AUTOSAR.getInstance(), "ethMaster"))
 
         assert master.getCrcSecured() is None
         assert master.getHoldOverTime() is None

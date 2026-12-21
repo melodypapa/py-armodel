@@ -6,6 +6,7 @@ import inspect
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure import AtpStructureElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition import (
@@ -24,14 +25,14 @@ class TestSwConnector:
     """Spec-contract tests for the abstract SwConnector base."""
 
     def _make(self, name="conn"):
-        return PassThroughSwConnector(None, name)
+        return PassThroughSwConnector(AUTOSAR.getInstance(), name)
 
     def test_base_class(self):
         assert issubclass(SwConnector, AtpStructureElement)
 
     def test_abstract_guard(self):
         with pytest.raises(TypeError, match="SwConnector is an abstract class"):
-            SwConnector(None, "abstract")
+            SwConnector(AUTOSAR.getInstance(), "abstract")
 
     def test_class_docstring_note(self):
         assert inspect.cleandoc(SwConnector.__doc__) == SW_CONNECTOR_CLASS_NOTE

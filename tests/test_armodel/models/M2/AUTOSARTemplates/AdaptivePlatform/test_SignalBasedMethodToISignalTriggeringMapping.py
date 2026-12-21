@@ -5,6 +5,7 @@ SIGNAL-BASED-METHOD-TO-I-SIGNAL-TRIGGERING-MAPPING, atp.Status="removed")."""
 import inspect
 import typing
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SignalBasedCommunication import (
     SignalBasedMethodToISignalTriggeringMapping,
 )
@@ -46,14 +47,14 @@ class TestSignalBasedMethodToISignalTriggeringMapping:
         assert issubclass(SignalBasedMethodToISignalTriggeringMapping, Identifiable)
 
     def test_initialization(self):
-        mapping = SignalBasedMethodToISignalTriggeringMapping(None, "Mapping1")
+        mapping = SignalBasedMethodToISignalTriggeringMapping(AUTOSAR.getInstance(), "Mapping1")
         assert mapping.getShortName() == "Mapping1"
         assert mapping.getCallSignalTriggeringRef() is None
         assert mapping.getMethodRef() is None
         assert mapping.getReturnSignalTriggeringRef() is None
 
     def test_get_set_call_signal_triggering_ref(self):
-        mapping = SignalBasedMethodToISignalTriggeringMapping(None, "Mapping1")
+        mapping = SignalBasedMethodToISignalTriggeringMapping(AUTOSAR.getInstance(), "Mapping1")
         value = _ref("/Triggerings/Call")
         assert mapping.setCallSignalTriggeringRef(value) is mapping
         assert mapping.getCallSignalTriggeringRef() is value
@@ -61,7 +62,7 @@ class TestSignalBasedMethodToISignalTriggeringMapping:
         assert mapping.getCallSignalTriggeringRef() is value
 
     def test_get_set_method_ref(self):
-        mapping = SignalBasedMethodToISignalTriggeringMapping(None, "Mapping1")
+        mapping = SignalBasedMethodToISignalTriggeringMapping(AUTOSAR.getInstance(), "Mapping1")
         value = _ref("/Interfaces/Svc/Operations/op")
         assert mapping.setMethodRef(value) is mapping
         assert mapping.getMethodRef() is value
@@ -69,7 +70,7 @@ class TestSignalBasedMethodToISignalTriggeringMapping:
         assert mapping.getMethodRef() is value
 
     def test_get_set_return_signal_triggering_ref(self):
-        mapping = SignalBasedMethodToISignalTriggeringMapping(None, "Mapping1")
+        mapping = SignalBasedMethodToISignalTriggeringMapping(AUTOSAR.getInstance(), "Mapping1")
         value = _ref("/Triggerings/Return")
         assert mapping.setReturnSignalTriggeringRef(value) is mapping
         assert mapping.getReturnSignalTriggeringRef() is value

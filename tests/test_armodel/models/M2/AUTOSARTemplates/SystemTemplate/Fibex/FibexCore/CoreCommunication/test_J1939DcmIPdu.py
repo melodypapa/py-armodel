@@ -1,6 +1,7 @@
 import inspect
 import typing
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     PositiveInteger,
 )
@@ -25,18 +26,18 @@ class TestJ1939DcmIPdu:
         assert issubclass(J1939DcmIPdu, Pdu)
 
     def test_concrete_instantiation(self):
-        pdu = J1939DcmIPdu(None, "J1939DcmIPdu1")
+        pdu = J1939DcmIPdu(AUTOSAR.getInstance(), "J1939DcmIPdu1")
         assert pdu.getShortName() == "J1939DcmIPdu1"
 
     def test_initialization_defaults(self):
-        pdu = J1939DcmIPdu(None, "J1939DcmIPdu1")
+        pdu = J1939DcmIPdu(AUTOSAR.getInstance(), "J1939DcmIPdu1")
         assert pdu.getDiagnosticMessageType() is None
         assert pdu.getHasDynamicLength() is None
         assert pdu.getLength() is None
         assert pdu.getContainedIPduProps() is None
 
     def test_get_set_diagnostic_message_type(self):
-        pdu = J1939DcmIPdu(None, "J1939DcmIPdu1")
+        pdu = J1939DcmIPdu(AUTOSAR.getInstance(), "J1939DcmIPdu1")
 
         value = PositiveInteger().setValue("1")
         assert pdu.setDiagnosticMessageType(value) is pdu
@@ -56,7 +57,7 @@ class TestJ1939DcmIPdu:
         assert inspect.cleandoc(J1939DcmIPdu.__doc__) == CLASS_NOTE + "\n\n" + "\n".join(CLASS_CONSTRAINTS)
 
     def test_accessor_docstrings_verbatim(self):
-        pdu = J1939DcmIPdu(None, "J1939DcmIPdu1")
+        pdu = J1939DcmIPdu(AUTOSAR.getInstance(), "J1939DcmIPdu1")
         getter = getattr(pdu, "getDiagnosticMessageType")
         setter = getattr(pdu, "setDiagnosticMessageType")
         assert inspect.cleandoc(getter.__doc__) == NOTES["diagnosticMessageType"]

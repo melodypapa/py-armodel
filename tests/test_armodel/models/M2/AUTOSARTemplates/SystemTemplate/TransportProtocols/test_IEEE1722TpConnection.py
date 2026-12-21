@@ -4,6 +4,7 @@ from typing import Optional
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     MacAddressString,
@@ -39,7 +40,7 @@ class TestIEEE1722TpConnection:
 
     def test_abstract(self):
         with pytest.raises(TypeError):
-            IEEE1722TpConnection(None, "Conn")
+            IEEE1722TpConnection(AUTOSAR.getInstance(), "Conn")
 
     def test_heritage(self):
         assert issubclass(IEEE1722TpConnection, ARElement)
@@ -48,7 +49,7 @@ class TestIEEE1722TpConnection:
         class _Conn(IEEE1722TpConnection):
             pass
 
-        connection = _Conn(None, "Conn")
+        connection = _Conn(AUTOSAR.getInstance(), "Conn")
         assert connection.getDestinationMacAddress() is None
         assert connection.getMacAddressStreamId() is None
         assert connection.getPduRef() is None
@@ -60,7 +61,7 @@ class TestIEEE1722TpConnection:
         class _Conn(IEEE1722TpConnection):
             pass
 
-        connection = _Conn(None, "Conn")
+        connection = _Conn(AUTOSAR.getInstance(), "Conn")
 
         mac = _mac("00:11:22:33:44:55")
         assert connection.setDestinationMacAddress(mac) is connection

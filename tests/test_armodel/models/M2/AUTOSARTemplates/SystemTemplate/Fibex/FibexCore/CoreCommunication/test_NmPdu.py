@@ -1,5 +1,6 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Boolean,
     Integer,
@@ -30,7 +31,7 @@ class TestNmPdu:
         assert issubclass(NmPdu, Pdu)
 
     def test_initialization_defaults(self):
-        pdu = NmPdu(None, "NmPdu1")
+        pdu = NmPdu(AUTOSAR.getInstance(), "NmPdu1")
         assert pdu.getShortName() == "NmPdu1"
         assert pdu.getISignalToIPduMappings() == []
         assert pdu.getNmDataInformation() is None
@@ -38,7 +39,7 @@ class TestNmPdu:
         assert pdu.getUnusedBitPattern() is None
 
     def test_create_isignal_to_ipdu_mapping(self):
-        pdu = NmPdu(None, "NmPdu1")
+        pdu = NmPdu(AUTOSAR.getInstance(), "NmPdu1")
 
         mapping = pdu.createISignalToIPduMapping("mapping1")
         assert isinstance(mapping, ISignalToIPduMapping)
@@ -46,7 +47,7 @@ class TestNmPdu:
         assert pdu.createISignalToIPduMapping("mapping1") is mapping
 
     def test_get_set_nm_data_information(self):
-        pdu = NmPdu(None, "NmPdu1")
+        pdu = NmPdu(AUTOSAR.getInstance(), "NmPdu1")
 
         value = Boolean()
         value.setValue(True)
@@ -57,7 +58,7 @@ class TestNmPdu:
         assert pdu.getNmDataInformation() is value
 
     def test_get_set_nm_vote_information(self):
-        pdu = NmPdu(None, "NmPdu1")
+        pdu = NmPdu(AUTOSAR.getInstance(), "NmPdu1")
 
         value = Boolean()
         value.setValue(False)
@@ -68,7 +69,7 @@ class TestNmPdu:
         assert pdu.getNmVoteInformation() is value
 
     def test_get_set_unused_bit_pattern(self):
-        pdu = NmPdu(None, "NmPdu1")
+        pdu = NmPdu(AUTOSAR.getInstance(), "NmPdu1")
 
         pattern = Integer().setValue("255")
         assert pdu.setUnusedBitPattern(pattern) is pdu
@@ -81,7 +82,7 @@ class TestNmPdu:
         assert inspect.cleandoc(NmPdu.__doc__) == CLASS_NOTE + "\n\n" + "\n".join(CLASS_CONSTRAINTS)
 
     def test_accessor_docstrings_verbatim(self):
-        pdu = NmPdu(None, "NmPdu1")
+        pdu = NmPdu(AUTOSAR.getInstance(), "NmPdu1")
         pairs = (
             ("createISignalToIPduMapping", "getISignalToIPduMappings", "iSignalToIPduMapping"),
             ("setNmDataInformation", "getNmDataInformation", "nmDataInformation"),

@@ -52,7 +52,7 @@ def reset_autosar():
 
 class TestReadNmPdu:
     def test_read_full(self):
-        pdu = NmPdu(None, "NmPdu1")
+        pdu = NmPdu(AUTOSAR.getInstance(), "NmPdu1")
         ARXMLParser().readNmPdu(ET.fromstring(FULL_XML), pdu)
 
         assert pdu.getShortName() == "NmPdu1"
@@ -77,7 +77,7 @@ class TestReadNmPdu:
         assert pdu.getUnusedBitPattern().getValue() == 255
 
     def test_read_minimal(self):
-        pdu = NmPdu(None, "NmPdu1")
+        pdu = NmPdu(AUTOSAR.getInstance(), "NmPdu1")
         element = ET.fromstring(f"<NM-PDU xmlns='{NS}'><SHORT-NAME>NmPdu1</SHORT-NAME></NM-PDU>")
         ARXMLParser().readNmPdu(element, pdu)
 

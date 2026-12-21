@@ -10,6 +10,7 @@ children via the model mutators.
 
 import xml.etree.cElementTree as ET
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanCommunication import CanFrame
 
@@ -24,7 +25,7 @@ def _snip(inner: str) -> ET.Element:
 
 def test_read_frame_frame_length(parser):
     element = _snip("<SHORT-NAME>MyFrame</SHORT-NAME>" "<FRAME-LENGTH>100</FRAME-LENGTH>")
-    frame = CanFrame(None, "MyFrame")
+    frame = CanFrame(AUTOSAR.getInstance(), "MyFrame")
     parser.readCanFrame(element, frame)
     assert isinstance(frame.getFrameLength(), Integer)
     assert frame.getFrameLength().getValue() == 100
@@ -32,7 +33,7 @@ def test_read_frame_frame_length(parser):
 
 def test_read_frame_frame_length_absent(parser):
     element = _snip("<SHORT-NAME>MyFrame</SHORT-NAME>")
-    frame = CanFrame(None, "MyFrame")
+    frame = CanFrame(AUTOSAR.getInstance(), "MyFrame")
     parser.readCanFrame(element, frame)
     assert frame.getFrameLength() is None
     assert frame.getPduToFrameMappings() == []
@@ -48,7 +49,7 @@ def test_read_frame_pdu_to_frame_mapping(parser):
         "</PDU-TO-FRAME-MAPPING>"
         "</PDU-TO-FRAME-MAPPINGS>"
     )
-    frame = CanFrame(None, "MyFrame")
+    frame = CanFrame(AUTOSAR.getInstance(), "MyFrame")
     parser.readCanFrame(element, frame)
     mappings = frame.getPduToFrameMappings()
     assert len(mappings) == 1
@@ -69,7 +70,7 @@ def test_read_frame_mapping_full(parser):
         "</PDU-TO-FRAME-MAPPING>"
         "</PDU-TO-FRAME-MAPPINGS>"
     )
-    frame = CanFrame(None, "MyFrame")
+    frame = CanFrame(AUTOSAR.getInstance(), "MyFrame")
     parser.readCanFrame(element, frame)
     mapping = frame.getPduToFrameMappings()[0]
     assert mapping.getPackingByteOrder().getValue() == "MOST-SIGNIFICANT-BYTE-FIRST"
@@ -81,7 +82,7 @@ def test_read_frame_mapping_full(parser):
 
 def test_read_frame_empty_wrapper_list(parser):
     element = _snip("<SHORT-NAME>MyFrame</SHORT-NAME>" "<PDU-TO-FRAME-MAPPINGS/>")
-    frame = CanFrame(None, "MyFrame")
+    frame = CanFrame(AUTOSAR.getInstance(), "MyFrame")
     parser.readCanFrame(element, frame)
     assert frame.getPduToFrameMappings() == []
 
@@ -90,7 +91,7 @@ def test_read_frame_base_level_attributes(parser):
     element = ET.fromstring(
         "<CAN-FRAME xmlns='%s' UUID='%s' S='5' T='2025-04-04T00:00:00Z'>" "<SHORT-NAME>MyFrame</SHORT-NAME>" "<CATEGORY>someCategory</CATEGORY>" "</CAN-FRAME>" % (_NS, _UUID_VALUE)
     )
-    frame = CanFrame(None, "MyFrame")
+    frame = CanFrame(AUTOSAR.getInstance(), "MyFrame")
     parser.readCanFrame(element, frame)
     assert frame.getUuid().getValue() == _UUID_VALUE
     assert frame.getChecksum().getValue() == "5"
@@ -110,7 +111,7 @@ def test_read_frame_mapping_document_order(parser):
         "</PDU-TO-FRAME-MAPPING>"
         "</PDU-TO-FRAME-MAPPINGS>"
     )
-    frame = CanFrame(None, "MyFrame")
+    frame = CanFrame(AUTOSAR.getInstance(), "MyFrame")
     parser.readCanFrame(element, frame)
     mappings = frame.getPduToFrameMappings()
     assert [m.getShortName() for m in mappings] == ["Bravo", "Alpha"]

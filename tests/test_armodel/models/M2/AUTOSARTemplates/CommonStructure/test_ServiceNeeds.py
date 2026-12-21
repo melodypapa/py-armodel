@@ -546,7 +546,7 @@ class TestNvBlockNeeds:
         assert issubclass(NvBlockNeeds, ServiceNeeds)
         assert issubclass(ServiceNeeds, Identifiable)
 
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
         assert needs.getShortName() == "TestNvBlock"
 
         for attr, field_type in NVBN_FIELD_TYPES.items():
@@ -560,7 +560,7 @@ class TestNvBlockNeeds:
 
     def test_initialization(self):
         """Test NvBlockNeeds initialization"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs is not None
         for attr in NVBN_ATTR_NOTES:
@@ -568,7 +568,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_calc_ram_block_crc(self):
         """Test getCalcRamBlockCrc and setCalcRamBlockCrc methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getCalcRamBlockCrc() is None
         value = Boolean().setValue(True)
@@ -581,7 +581,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_check_static_block_id(self):
         """Test getCheckStaticBlockId and setCheckStaticBlockId methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getCheckStaticBlockId() is None
         value = Boolean().setValue(False)
@@ -594,7 +594,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_cyclic_writing_period(self):
         """Test getCyclicWritingPeriod and setCyclicWritingPeriod methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getCyclicWritingPeriod() is None
         value = TimeValue().setValue(0.005)
@@ -608,7 +608,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_n_data_sets(self):
         """Test getNDataSets and setNDataSets methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getNDataSets() is None
         value = PositiveInteger().setValue("4")
@@ -622,7 +622,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_n_rom_blocks(self):
         """Test getNRomBlocks and setNRomBlocks methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getNRomBlocks() is None
         value = PositiveInteger().setValue("3")
@@ -636,7 +636,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_ram_block_status_control(self):
         """Test getRamBlockStatusControl and setRamBlockStatusControl methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getRamBlockStatusControl() is None
         value = RamBlockStatusControlEnum().setValue(RamBlockStatusControlEnum.NV_RAM_MANAGER)
@@ -649,7 +649,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_readonly(self):
         """Test getReadonly and setReadonly methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getReadonly() is None
         value = Boolean().setValue(True)
@@ -662,7 +662,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_reliability(self):
         """Test getReliability and setReliability methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getReliability() is None
         value = NvBlockNeedsReliabilityEnum().setValue(NvBlockNeedsReliabilityEnum.ERROR_DETECTION)
@@ -675,7 +675,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_resistant_to_changed_sw(self):
         """Test getResistantToChangedSw and setResistantToChangedSw methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getResistantToChangedSw() is None
         value = Boolean().setValue(True)
@@ -688,7 +688,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_restore_at_start(self):
         """Test getRestoreAtStart and setRestoreAtStart methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getRestoreAtStart() is None
         value = Boolean().setValue(False)
@@ -701,7 +701,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_select_block_for_first_init_all(self):
         """Test getSelectBlockForFirstInitAll and setSelectBlockForFirstInitAll methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getSelectBlockForFirstInitAll() is None
         value = Boolean().setValue(True)
@@ -714,7 +714,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_store_at_shutdown(self):
         """Test getStoreAtShutdown and setStoreAtShutdown methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getStoreAtShutdown() is None
         value = Boolean().setValue(True)
@@ -727,7 +727,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_store_cyclic(self):
         """Test getStoreCyclic and setStoreCyclic methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getStoreCyclic() is None
         value = Boolean().setValue(True)
@@ -740,7 +740,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_store_emergency(self):
         """Test getStoreEmergency and setStoreEmergency methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getStoreEmergency() is None
         value = Boolean().setValue(True)
@@ -753,7 +753,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_store_immediate(self):
         """Test getStoreImmediate and setStoreImmediate methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getStoreImmediate() is None
         value = Boolean().setValue(False)
@@ -766,7 +766,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_store_on_change(self):
         """Test getStoreOnChange and setStoreOnChange methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getStoreOnChange() is None
         value = Boolean().setValue(True)
@@ -779,7 +779,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_use_auto_validation_at_shut_down(self):
         """Test getUseAutoValidationAtShutDown and setUseAutoValidationAtShutDown methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getUseAutoValidationAtShutDown() is None
         value = Boolean().setValue(True)
@@ -792,7 +792,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_use_crc_comp_mechanism(self):
         """Test getUseCRCCompMechanism and setUseCRCCompMechanism methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getUseCRCCompMechanism() is None
         value = Boolean().setValue(False)
@@ -805,7 +805,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_write_only_once(self):
         """Test getWriteOnlyOnce and setWriteOnlyOnce methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getWriteOnlyOnce() is None
         value = Boolean().setValue(True)
@@ -818,7 +818,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_write_verification(self):
         """Test getWriteVerification and setWriteVerification methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getWriteVerification() is None
         value = Boolean().setValue(True)
@@ -831,7 +831,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_writing_frequency(self):
         """Test getWritingFrequency and setWritingFrequency methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getWritingFrequency() is None
         value = PositiveInteger().setValue("10")
@@ -845,7 +845,7 @@ class TestNvBlockNeeds:
 
     def test_get_set_writing_priority(self):
         """Test getWritingPriority and setWritingPriority methods"""
-        needs = NvBlockNeeds(None, "TestNvBlock")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "TestNvBlock")
 
         assert needs.getWritingPriority() is None
         value = NvBlockNeedsWritingPriorityEnum().setValue(NvBlockNeedsWritingPriorityEnum.HIGH)
@@ -4023,32 +4023,32 @@ class TestNewServiceNeedsSwcRoundTrip:
                 os.remove(file_path)
 
     def test_round_trip_swc_obd_ratio_service(self):
-        needs_2 = self._round_trip(ObdRatioServiceNeeds(None, "RatioSwcNeeds"))
+        needs_2 = self._round_trip(ObdRatioServiceNeeds(AUTOSAR.getInstance(), "RatioSwcNeeds"))
         assert isinstance(needs_2, ObdRatioServiceNeeds)
         assert needs_2.getShortName() == "RatioSwcNeeds"
 
     def test_round_trip_swc_obd_ratio_denominator(self):
-        needs_2 = self._round_trip(ObdRatioDenominatorNeeds(None, "DenomSwcNeeds"))
+        needs_2 = self._round_trip(ObdRatioDenominatorNeeds(AUTOSAR.getInstance(), "DenomSwcNeeds"))
         assert isinstance(needs_2, ObdRatioDenominatorNeeds)
         assert needs_2.getShortName() == "DenomSwcNeeds"
 
     def test_round_trip_swc_doip_auth(self):
-        needs_2 = self._round_trip(DoIpRoutingActivationAuthenticationNeeds(None, "AuthSwcNeeds"))
+        needs_2 = self._round_trip(DoIpRoutingActivationAuthenticationNeeds(AUTOSAR.getInstance(), "AuthSwcNeeds"))
         assert isinstance(needs_2, DoIpRoutingActivationAuthenticationNeeds)
         assert needs_2.getShortName() == "AuthSwcNeeds"
 
     def test_round_trip_swc_doip_conf(self):
-        needs_2 = self._round_trip(DoIpRoutingActivationConfirmationNeeds(None, "ConfSwcNeeds"))
+        needs_2 = self._round_trip(DoIpRoutingActivationConfirmationNeeds(AUTOSAR.getInstance(), "ConfSwcNeeds"))
         assert isinstance(needs_2, DoIpRoutingActivationConfirmationNeeds)
         assert needs_2.getShortName() == "ConfSwcNeeds"
 
     def test_round_trip_swc_secure_on_board(self):
-        needs_2 = self._round_trip(SecureOnBoardCommunicationNeeds(None, "SecOcSwcNeeds"))
+        needs_2 = self._round_trip(SecureOnBoardCommunicationNeeds(AUTOSAR.getInstance(), "SecOcSwcNeeds"))
         assert isinstance(needs_2, SecureOnBoardCommunicationNeeds)
         assert needs_2.getShortName() == "SecOcSwcNeeds"
 
     def test_round_trip_swc_ids_mgr(self):
-        needs_2 = self._round_trip(IdsMgrNeeds(None, "IdsSwcNeeds"))
+        needs_2 = self._round_trip(IdsMgrNeeds(AUTOSAR.getInstance(), "IdsSwcNeeds"))
         assert isinstance(needs_2, IdsMgrNeeds)
         assert needs_2.getShortName() == "IdsSwcNeeds"
 

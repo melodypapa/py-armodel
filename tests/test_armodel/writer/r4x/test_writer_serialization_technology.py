@@ -66,37 +66,37 @@ class TestWriteSerializationTechnology:
         assert ARXMLParser().options["validate"] is not False
 
     def test_write_empty(self):
-        tech = SerializationTechnology(None, "Tech1")
+        tech = SerializationTechnology(AUTOSAR.getInstance(), "Tech1")
         node = _write(tech)
         for tag in XSD_CHILD_ORDER:
             assert node.find(tag) is None, tag
 
     def test_write_full_child_order_matches_xsd(self):
-        tech = SerializationTechnology(None, "Tech1")
+        tech = SerializationTechnology(AUTOSAR.getInstance(), "Tech1")
         _populate(tech)
         node = _write(tech)
         tags = [child.tag for child in node]
         assert [tag for tag in tags if tag in XSD_CHILD_ORDER] == XSD_CHILD_ORDER
 
     def test_write_full_field_values(self):
-        tech = SerializationTechnology(None, "Tech1")
+        tech = SerializationTechnology(AUTOSAR.getInstance(), "Tech1")
         _populate(tech)
         node = _write(tech)
         assert node.find("PROTOCOL").text == "SOMEIP"
         assert node.find("VERSION").text == "1.0"
 
     def test_round_trip_full(self):
-        tech = SerializationTechnology(None, "Tech1")
+        tech = SerializationTechnology(AUTOSAR.getInstance(), "Tech1")
         _populate(tech)
         node = _write(tech)
-        reloaded = SerializationTechnology(None, "Tech1")
+        reloaded = SerializationTechnology(AUTOSAR.getInstance(), "Tech1")
         ARXMLParser().readSerializationTechnology(_with_ns(node), reloaded)
         assert reloaded.getShortName() == "Tech1"
         assert reloaded.getProtocol().getValue() == "SOMEIP"
         assert reloaded.getVersion().getValue() == "1.0"
 
     def test_round_trip_base_level_attributes(self):
-        tech = SerializationTechnology(None, "Tech1")
+        tech = SerializationTechnology(AUTOSAR.getInstance(), "Tech1")
         tech.setUuid(String().setValue(UUID_VALUE))
         tech.setChecksum(String().setValue("5"))
         tech.setTimestamp(DateTime().setValue("2025-04-04T00:00:00Z"))
@@ -104,16 +104,16 @@ class TestWriteSerializationTechnology:
         assert node.attrib["UUID"] == UUID_VALUE
         assert node.attrib["S"] == "5"
         assert node.attrib["T"] == "2025-04-04T00:00:00Z"
-        reloaded = SerializationTechnology(None, "Tech1")
+        reloaded = SerializationTechnology(AUTOSAR.getInstance(), "Tech1")
         ARXMLParser().readSerializationTechnology(_with_ns(node), reloaded)
         assert reloaded.getUuid().getValue() == UUID_VALUE
         assert reloaded.getChecksum().getValue() == "5"
         assert reloaded.getTimestamp().getValue() == "2025-04-04T00:00:00Z"
 
     def test_round_trip_empty(self):
-        tech = SerializationTechnology(None, "Tech1")
+        tech = SerializationTechnology(AUTOSAR.getInstance(), "Tech1")
         node = _write(tech)
-        reloaded = SerializationTechnology(None, "Tech1")
+        reloaded = SerializationTechnology(AUTOSAR.getInstance(), "Tech1")
         ARXMLParser().readSerializationTechnology(_with_ns(node), reloaded)
         assert reloaded.getProtocol() is None
         assert reloaded.getVersion() is None

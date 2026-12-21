@@ -2793,7 +2793,7 @@ class ARXMLParser(AbstractARXMLParser):
         caption = None
         child_element = self.find(element, key)
         if child_element is not None:
-            caption = Caption(None, self.getShortName(child_element))
+            caption = Caption(AUTOSAR.getInstance(), self.getShortName(child_element))
             self.readCaption(child_element, caption)
         return caption
 
@@ -7981,7 +7981,7 @@ class ARXMLParser(AbstractARXMLParser):
         if child_element is not None:
             short_name_element = self.find(child_element, "SHORT-NAME")
             short_name = short_name_element.text if short_name_element is not None else key
-            traceable_table = TraceableTable(parent, cast(str, short_name))
+            traceable_table = TraceableTable(parent if parent is not None else AUTOSAR.getInstance(), cast(str, short_name))
             self.readTraceableTable(child_element, traceable_table)
         return traceable_table
 
@@ -14677,7 +14677,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readComFindServiceGrant(self, element: ET.Element, grant: Optional[ComFindServiceGrant] = None) -> ComFindServiceGrant:
         if grant is None:
-            grant = ComFindServiceGrant(cast(ARObject, None), "")
+            grant = ComFindServiceGrant(AUTOSAR.getInstance(), "")
         self.readIdentifiable(element, grant)
         grant.setDesignRef(self.getChildElementOptionalRefType(element, "DESIGN-REF"))
         grant.setServiceInstanceRef(self.getChildElementOptionalRefType(element, "SERVICE-INSTANCE-REF"))
@@ -17793,7 +17793,7 @@ class ARXMLParser(AbstractARXMLParser):
     def getPduActivationRoutingGroup(self, element: ET.Element) -> Optional[PduActivationRoutingGroup]:
         group = None
         if element is not None:
-            group = PduActivationRoutingGroup(cast(ARObject, None), self.getShortName(element))
+            group = PduActivationRoutingGroup(AUTOSAR.getInstance(), self.getShortName(element))
             self.readPduActivationRoutingGroup(element, group)
         return group
 

@@ -2,6 +2,7 @@ import inspect
 import sys
 import typing
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import PackageableElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import (
@@ -46,17 +47,17 @@ class TestSecureCommunicationPropsSet:
         assert SecureCommunicationPropsSet.__init__.__doc__ is None
 
     def test_initialization_defaults(self):
-        props_set = SecureCommunicationPropsSet(None, "PropsSet")
+        props_set = SecureCommunicationPropsSet(AUTOSAR.getInstance(), "PropsSet")
         assert props_set.getAuthenticationProps() == []
         assert props_set.getFreshnessProps() == []
 
     def test_member_order(self):
-        props_set = SecureCommunicationPropsSet(None, "PropsSet")
+        props_set = SecureCommunicationPropsSet(AUTOSAR.getInstance(), "PropsSet")
         members = [k for k in vars(props_set) if k in set(self.MEMBERS)]
         assert members == self.MEMBERS
 
     def test_create_authentication_props(self):
-        props_set = SecureCommunicationPropsSet(None, "PropsSet")
+        props_set = SecureCommunicationPropsSet(AUTOSAR.getInstance(), "PropsSet")
 
         props = props_set.createSecureCommunicationAuthenticationProps("authProps")
         assert isinstance(props, SecureCommunicationAuthenticationProps)
@@ -75,7 +76,7 @@ class TestSecureCommunicationPropsSet:
         assert getter_hints.get("return") == typing.List[SecureCommunicationAuthenticationProps]
 
     def test_create_freshness_props(self):
-        props_set = SecureCommunicationPropsSet(None, "PropsSet")
+        props_set = SecureCommunicationPropsSet(AUTOSAR.getInstance(), "PropsSet")
 
         props = props_set.createSecureCommunicationFreshnessProps("freshProps")
         assert isinstance(props, SecureCommunicationFreshnessProps)

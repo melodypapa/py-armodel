@@ -32,7 +32,7 @@ def reset_autosar():
 
 
 def _new_collection_set():
-    collection_set = ServiceInstanceCollectionSet(None, "ServiceInstances")
+    collection_set = ServiceInstanceCollectionSet(AUTOSAR.getInstance(), "ServiceInstances")
 
     consumed = collection_set.createConsumedServiceInstance("Consumed_1")
     consumed.setMajorVersion(PositiveInteger().setValue("2"))
@@ -113,7 +113,7 @@ class TestWriteServiceInstanceCollectionSet:
 
     def test_write_empty_omits_wrapper(self):
         package = AUTOSAR.getInstance().createARPackage("Pkg")
-        package.addReferrableElement(ServiceInstanceCollectionSet(None, "EmptySet"))
+        package.addReferrableElement(ServiceInstanceCollectionSet(AUTOSAR.getInstance(), "EmptySet"))
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeARPackageElements(parent, package)
 

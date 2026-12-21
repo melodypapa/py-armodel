@@ -42,7 +42,7 @@ def _ref(value: str, dest: str) -> RefType:
 
 
 def _new_triggering() -> PduTriggering:
-    triggering = PduTriggering(None, "PT1")
+    triggering = PduTriggering(AUTOSAR.getInstance(), "PT1")
     triggering.setUuid(String().setValue("11111111-2222-3333-4444-555555555555"))
     triggering.addIPduPortRef(_ref("/Cluster/Ecu1/Port1", "I-PDU-PORT"))
     triggering.addIPduPortRef(_ref("/Cluster/Ecu2/Port2", "I-PDU-PORT"))
@@ -61,7 +61,7 @@ def _new_triggering() -> PduTriggering:
 
 class TestWritePduTriggering:
     def test_empty(self):
-        triggering = PduTriggering(None, "PT1")
+        triggering = PduTriggering(AUTOSAR.getInstance(), "PT1")
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writePduTriggering(parent, triggering)
 
@@ -101,7 +101,7 @@ class TestWritePduTriggering:
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writePduTriggering(parent, triggering)
 
-        reloaded = PduTriggering(None, "PT1")
+        reloaded = PduTriggering(AUTOSAR.getInstance(), "PT1")
         ARXMLParser().readPduTriggering(_with_ns(parent)[0], reloaded)
 
         assert reloaded.getUuid() is not None
@@ -117,7 +117,7 @@ class TestWritePduTriggering:
         assert reloaded.getVariationPoint().getShortLabel().getValue() == "vpPt"
 
     def test_round_trip_via_physical_channel_dispatch(self):
-        channel = CanPhysicalChannel(None, "CanCh")
+        channel = CanPhysicalChannel(AUTOSAR.getInstance(), "CanCh")
         triggering = channel.createPduTriggering("PT1")
         triggering.setIPduRef(_ref("/Cluster/Pdus/Ipdu1", "PDU"))
         triggering.addISignalTriggeringRef(_ref("/Cluster/ST1", "I-SIGNAL-TRIGGERING"))
@@ -129,7 +129,7 @@ class TestWritePduTriggering:
         assert node is not None
         assert node.find("SHORT-NAME").text == "PT1"
 
-        reloaded_channel = CanPhysicalChannel(None, "CanCh")
+        reloaded_channel = CanPhysicalChannel(AUTOSAR.getInstance(), "CanCh")
         ARXMLParser().readPhysicalChannelPduTriggerings(_with_ns(parent), reloaded_channel)
         triggerings = reloaded_channel.getPduTriggerings()
         assert len(triggerings) == 1

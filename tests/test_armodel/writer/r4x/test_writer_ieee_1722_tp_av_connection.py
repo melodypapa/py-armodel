@@ -73,7 +73,7 @@ class TestWriteIEEE1722TpAvConnection:
     """Tests for writeIEEE1722TpAvConnection handler (R23-11 IEEE1722TpAvConnection, Table 6.276, p.639)."""
 
     def test_children_in_xsd_order(self, writer):
-        connection = _fill_connection(_AvConn(None, "AvStream"))
+        connection = _fill_connection(_AvConn(AUTOSAR.getInstance(), "AvStream"))
 
         parent = _parent()
         writer.writeIEEE1722TpAvConnection(parent, connection)
@@ -81,7 +81,7 @@ class TestWriteIEEE1722TpAvConnection:
         assert child_tags == XSD_CHILD_ORDER
 
     def test_field_values_in_xml(self, writer):
-        connection = _fill_connection(_AvConn(None, "AvStream"))
+        connection = _fill_connection(_AvConn(AUTOSAR.getInstance(), "AvStream"))
 
         parent = _parent()
         writer.writeIEEE1722TpAvConnection(parent, connection)
@@ -93,7 +93,7 @@ class TestWriteIEEE1722TpAvConnection:
         assert sdu_refs[1].text == "/Pkgs/Pt2"
 
     def test_empty_connection_writes_only_short_name(self, writer):
-        connection = _AvConn(None, "AvStream")
+        connection = _AvConn(AUTOSAR.getInstance(), "AvStream")
 
         parent = _parent()
         writer.writeIEEE1722TpAvConnection(parent, connection)
@@ -101,13 +101,13 @@ class TestWriteIEEE1722TpAvConnection:
         assert parent.find("SDU-REFS") is None
 
     def test_round_trip(self, writer, parser):
-        connection = _fill_connection(_AvConn(None, "AvStream"))
+        connection = _fill_connection(_AvConn(AUTOSAR.getInstance(), "AvStream"))
 
         parent = _parent()
         writer.writeIEEE1722TpAvConnection(parent, connection)
         element = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 
-        reloaded = _AvConn(None, "AvStream")
+        reloaded = _AvConn(AUTOSAR.getInstance(), "AvStream")
         parser.readIEEE1722TpAvConnection(element, reloaded)
         assert reloaded.getMaxTransitTime().getValue() == 0.001
         sdu_refs = reloaded.getSduRefs()

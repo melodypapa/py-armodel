@@ -49,7 +49,7 @@ def _populate(group: SystemSignalGroup):
 
 class TestWriteSystemSignalGroup:
     def test_write_empty(self):
-        group = SystemSignalGroup(None, "SigGroup1")
+        group = SystemSignalGroup(AUTOSAR.getInstance(), "SigGroup1")
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeSystemSignalGroup(parent, group)
 
@@ -58,7 +58,7 @@ class TestWriteSystemSignalGroup:
         assert node.find("TRANSFORMING-SYSTEM-SIGNAL-REF") is None
 
     def test_write_full_child_order_matches_xsd(self):
-        group = SystemSignalGroup(None, "SigGroup1")
+        group = SystemSignalGroup(AUTOSAR.getInstance(), "SigGroup1")
         _populate(group)
 
         parent = ET.Element("PARENT")
@@ -69,7 +69,7 @@ class TestWriteSystemSignalGroup:
         assert [tag for tag in tags if tag in XSD_CHILD_ORDER] == XSD_CHILD_ORDER
 
     def test_write_full_field_values(self):
-        group = SystemSignalGroup(None, "SigGroup1")
+        group = SystemSignalGroup(AUTOSAR.getInstance(), "SigGroup1")
         _populate(group)
 
         parent = ET.Element("PARENT")
@@ -88,13 +88,13 @@ class TestWriteSystemSignalGroup:
         assert transforming_ref.get("DEST") == "SYSTEM-SIGNAL"
 
     def test_round_trip_full(self):
-        group = SystemSignalGroup(None, "SigGroup1")
+        group = SystemSignalGroup(AUTOSAR.getInstance(), "SigGroup1")
         _populate(group)
 
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeSystemSignalGroup(parent, group)
 
-        reloaded = SystemSignalGroup(None, "SigGroup1")
+        reloaded = SystemSignalGroup(AUTOSAR.getInstance(), "SigGroup1")
         ARXMLParser().readSystemSignalGroup(_with_ns(parent)[0], reloaded)
 
         assert reloaded.getShortName() == "SigGroup1"
@@ -108,12 +108,12 @@ class TestWriteSystemSignalGroup:
         assert reloaded.getTransformingSystemSignalRef().getDest() == "SYSTEM-SIGNAL"
 
     def test_round_trip_empty(self):
-        group = SystemSignalGroup(None, "SigGroup1")
+        group = SystemSignalGroup(AUTOSAR.getInstance(), "SigGroup1")
 
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeSystemSignalGroup(parent, group)
 
-        reloaded = SystemSignalGroup(None, "SigGroup1")
+        reloaded = SystemSignalGroup(AUTOSAR.getInstance(), "SigGroup1")
         ARXMLParser().readSystemSignalGroup(_with_ns(parent)[0], reloaded)
 
         assert reloaded.getSystemSignalRefs() == []

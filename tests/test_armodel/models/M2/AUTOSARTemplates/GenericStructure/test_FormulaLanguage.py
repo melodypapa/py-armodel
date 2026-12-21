@@ -2,6 +2,7 @@ from abc import ABC
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.FormulaLanguage import FormulaExpression
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Referrable
@@ -31,7 +32,7 @@ class TestFormulaExpression:
 
     def test_add_atp_reference(self):
         formula = _ConcreteFormulaExpression()
-        ref = _RefProbe(None, "ref")
+        ref = _RefProbe(AUTOSAR.getInstance(), "ref")
         assert formula.addAtpReferenceRef(ref) is formula
         assert formula.getAtpReferenceRefs() == [ref]
         formula.addAtpReferenceRef(None)
@@ -39,7 +40,7 @@ class TestFormulaExpression:
 
     def test_add_atp_string_reference(self):
         formula = _ConcreteFormulaExpression()
-        ref = _RefProbe(None, "ref")
+        ref = _RefProbe(AUTOSAR.getInstance(), "ref")
         assert formula.addAtpStringReferenceRef(ref) is formula
         assert formula.getAtpStringReferenceRefs() == [ref]
         formula.addAtpStringReferenceRef(None)
@@ -47,8 +48,8 @@ class TestFormulaExpression:
 
     def test_multiple_references_appended(self):
         formula = _ConcreteFormulaExpression()
-        ref1 = _RefProbe(None, "ref1")
-        ref2 = _RefProbe(None, "ref2")
+        ref1 = _RefProbe(AUTOSAR.getInstance(), "ref1")
+        ref2 = _RefProbe(AUTOSAR.getInstance(), "ref2")
         formula.addAtpReferenceRef(ref1).addAtpStringReferenceRef(ref2)
         assert formula.getAtpReferenceRefs() == [ref1]
         assert formula.getAtpStringReferenceRefs() == [ref2]

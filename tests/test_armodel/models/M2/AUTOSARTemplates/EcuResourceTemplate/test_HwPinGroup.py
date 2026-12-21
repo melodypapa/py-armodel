@@ -1,3 +1,4 @@
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwDescriptionEntity, HwPinGroup, HwPinGroupContent
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable, MultilanguageReferrable, Referrable
@@ -8,13 +9,13 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 class TestHwPinGroup:
     def test_initialization(self):
         """Test HwPinGroup initialization"""
-        group = HwPinGroup(None, "TestGroup")
+        group = HwPinGroup(AUTOSAR.getInstance(), "TestGroup")
         assert group.getShortName() == "TestGroup"
         assert group.getHwPinGroupContent() is None
 
     def test_set_get_hw_pin_group_content(self):
         """Test setHwPinGroupContent / getHwPinGroupContent round-trip"""
-        group = HwPinGroup(None, "TestGroup")
+        group = HwPinGroup(AUTOSAR.getInstance(), "TestGroup")
         content = HwPinGroupContent()
         result = group.setHwPinGroupContent(content)
         assert result is group
@@ -22,7 +23,7 @@ class TestHwPinGroup:
 
     def test_set_hw_pin_group_content_none_noop(self):
         """Test setHwPinGroupContent with None is a no-op"""
-        group = HwPinGroup(None, "TestGroup")
+        group = HwPinGroup(AUTOSAR.getInstance(), "TestGroup")
         content = HwPinGroupContent()
         group.setHwPinGroupContent(content)
         result = group.setHwPinGroupContent(None)
@@ -31,7 +32,7 @@ class TestHwPinGroup:
 
     def test_method_chaining(self):
         """Test method chaining for setHwPinGroupContent"""
-        group = HwPinGroup(None, "TestGroup")
+        group = HwPinGroup(AUTOSAR.getInstance(), "TestGroup")
         content = HwPinGroupContent()
         result = group.setHwPinGroupContent(content)
         assert result is group
@@ -39,7 +40,7 @@ class TestHwPinGroup:
 
     def test_content_with_pin(self):
         """Test a HwPinGroupContent carrying a nested HwPin"""
-        group = HwPinGroup(None, "TestGroup")
+        group = HwPinGroup(AUTOSAR.getInstance(), "TestGroup")
         content = HwPinGroupContent()
         pin = content.createHwPin("P1")
         group.setHwPinGroupContent(content)
@@ -48,7 +49,7 @@ class TestHwPinGroup:
 
     def test_inherited_hw_description_entity_methods(self):
         """Test inherited HwDescriptionEntity methods"""
-        group = HwPinGroup(None, "TestGroup")
+        group = HwPinGroup(AUTOSAR.getInstance(), "TestGroup")
         ref = RefType()
         result = group.addHwCategoryRef(ref)
         assert result is group
@@ -61,7 +62,7 @@ class TestHwPinGroup:
         assert mro[:6] == (HwPinGroup, HwDescriptionEntity, Identifiable, MultilanguageReferrable, Referrable, ARObject)
         assert len(mro) == len(set(mro))
 
-        group = HwPinGroup(None, "TestGroup")
+        group = HwPinGroup(AUTOSAR.getInstance(), "TestGroup")
         assert isinstance(group, HwDescriptionEntity)
         assert isinstance(group, Identifiable)
         assert isinstance(group, VariationPointCapable)

@@ -1272,7 +1272,7 @@ class TestSwRecordLayoutWriter:
         assert parent.find("SW-RECORD-LAYOUT-GROUP") is not None
 
     def test_write_sw_record_layout_group_value(self, writer):
-        layout = SwRecordLayout(parent=ARPackage(None, "parent"), short_name="layout")
+        layout = SwRecordLayout(parent=ARPackage(AUTOSAR.getInstance(), "parent"), short_name="layout")
         group = SwRecordLayoutGroup().setShortLabel(_make_literal("group"))
         group.setSwRecordLayoutGroupContentType(SwRecordLayoutGroupContent())
         layout.setSwRecordLayoutGroup(group)

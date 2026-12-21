@@ -40,7 +40,7 @@ def _ref(value: str, dest: str) -> RefType:
 
 class TestWriteSystemSignalToCommunicationResourceMapping:
     def test_empty(self):
-        mapping = SystemSignalToCommunicationResourceMapping(None, "mapping")
+        mapping = SystemSignalToCommunicationResourceMapping(AUTOSAR.getInstance(), "mapping")
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeSystemSignalToCommunicationResourceMapping(parent, mapping)
 
@@ -50,7 +50,7 @@ class TestWriteSystemSignalToCommunicationResourceMapping:
         assert node.find("SYSTEM-SIGNAL-REF") is None
 
     def test_full(self):
-        mapping = SystemSignalToCommunicationResourceMapping(None, "mapping")
+        mapping = SystemSignalToCommunicationResourceMapping(AUTOSAR.getInstance(), "mapping")
         mapping.setSoftwareClusterComResourceRef(_ref("/Resources/MyComResource", "CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE"))
         mapping.setSystemSignalRef(_ref("/Signals/MySignal", "SYSTEM-SIGNAL"))
 
@@ -64,21 +64,21 @@ class TestWriteSystemSignalToCommunicationResourceMapping:
         assert node.find("SYSTEM-SIGNAL-REF").text == "/Signals/MySignal"
 
     def test_round_trip_full(self):
-        mapping = SystemSignalToCommunicationResourceMapping(None, "mapping")
+        mapping = SystemSignalToCommunicationResourceMapping(AUTOSAR.getInstance(), "mapping")
         mapping.setSoftwareClusterComResourceRef(_ref("/Resources/MyComResource", "CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE"))
         mapping.setSystemSignalRef(_ref("/Signals/MySignal", "SYSTEM-SIGNAL"))
 
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeSystemSignalToCommunicationResourceMapping(parent, mapping)
 
-        reloaded = SystemSignalToCommunicationResourceMapping(None, "mapping")
+        reloaded = SystemSignalToCommunicationResourceMapping(AUTOSAR.getInstance(), "mapping")
         ARXMLParser().readSystemSignalToCommunicationResourceMapping(_with_ns(parent)[0], reloaded)
 
         assert reloaded.getSoftwareClusterComResourceRef().getValue() == "/Resources/MyComResource"
         assert reloaded.getSystemSignalRef().getValue() == "/Signals/MySignal"
 
     def test_round_trip_via_system_mapping_empty_wrapper(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
 
         parent = ET.Element("PARENT")
@@ -87,7 +87,7 @@ class TestWriteSystemSignalToCommunicationResourceMapping:
         assert parent.find("SYSTEM-SIGNAL-TO-COM-RESOURCE-MAPPINGS") is None
 
     def test_round_trip_via_system_mapping(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         mapping = system_mapping.createSystemSignalToComResourceMapping("mapping")
         mapping.setSystemSignalRef(_ref("/Signals/MySignal", "SYSTEM-SIGNAL"))
@@ -98,7 +98,7 @@ class TestWriteSystemSignalToCommunicationResourceMapping:
         wrapper = parent.find("SYSTEM-SIGNAL-TO-COM-RESOURCE-MAPPINGS")
         assert wrapper is not None
 
-        reloaded_system = System(parent=None, short_name="sys")
+        reloaded_system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         reloaded_mapping = reloaded_system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingSystemSignalToComResourceMappings(_with_ns(parent), reloaded_mapping)
         mappings = reloaded_mapping.getSystemSignalToComResourceMappings()

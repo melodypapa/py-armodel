@@ -41,7 +41,7 @@ class TestReadSecureCommunicationFreshnessProps:
             <USE-FRESHNESS-TIMESTAMP>true</USE-FRESHNESS-TIMESTAMP>
         </SECURE-COMMUNICATION-FRESHNESS-PROPS>"""
         element = ET.fromstring(xml)
-        props = SecureCommunicationFreshnessProps(None, "fresh1")
+        props = SecureCommunicationFreshnessProps(AUTOSAR.getInstance(), "fresh1")
         ARXMLParser().readSecureCommunicationFreshnessProps(element, props)
 
         assert props.getShortName() == "fresh1"
@@ -53,7 +53,7 @@ class TestReadSecureCommunicationFreshnessProps:
 
     def test_read_empty(self):
         element = ET.fromstring(f"<SECURE-COMMUNICATION-FRESHNESS-PROPS xmlns='{NS}'><SHORT-NAME>fresh1</SHORT-NAME></SECURE-COMMUNICATION-FRESHNESS-PROPS>")
-        props = SecureCommunicationFreshnessProps(None, "fresh1")
+        props = SecureCommunicationFreshnessProps(AUTOSAR.getInstance(), "fresh1")
         ARXMLParser().readSecureCommunicationFreshnessProps(element, props)
 
         assert props.getFreshnessCounterSyncAttempts() is None
@@ -68,7 +68,7 @@ class TestReadSecureCommunicationFreshnessProps:
             % NS
         )
         element = ET.fromstring(xml)
-        props = SecureCommunicationFreshnessProps(None, "fresh1")
+        props = SecureCommunicationFreshnessProps(AUTOSAR.getInstance(), "fresh1")
         ARXMLParser().readSecureCommunicationFreshnessProps(element, props)
 
         assert props.getChecksum().getValue() == "7"

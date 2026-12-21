@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import CpSoftwareClusterServiceResource
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -44,7 +45,7 @@ class TestReadCpSoftwareClusterServiceResource:
             "</CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE>" % NS
         )
 
-        resource = parser.readCpSoftwareClusterServiceResource(element, CpSoftwareClusterServiceResource(None, "service1"))
+        resource = parser.readCpSoftwareClusterServiceResource(element, CpSoftwareClusterServiceResource(AUTOSAR.getInstance(), "service1"))
 
         assert resource.getShortName() == "service1"
         assert resource.getUuid().getValue() == "1a2b3c4d-5e6f-4aaa-bbbc-2e3f4a5b6c7d"
@@ -63,7 +64,7 @@ class TestReadCpSoftwareClusterServiceResource:
         """
         element = ET.fromstring("<CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE xmlns='%s'><SHORT-NAME>service2</SHORT-NAME></CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE>" % NS)
 
-        resource = parser.readCpSoftwareClusterServiceResource(element, CpSoftwareClusterServiceResource(None, "service2"))
+        resource = parser.readCpSoftwareClusterServiceResource(element, CpSoftwareClusterServiceResource(AUTOSAR.getInstance(), "service2"))
 
         assert resource.getResourceNeedsRefs() == []
         assert resource.getGlobalResourceId() is None

@@ -43,7 +43,7 @@ class TestReadSomeipTpChannel:
             """,
             root_tag="SOMEIP-TP-CHANNEL",
         )
-        channel = SomeipTpChannel(None, "Chan1")
+        channel = SomeipTpChannel(AUTOSAR.getInstance(), "Chan1")
         parser.readSomeipTpChannel(element, channel)
         assert channel.getShortName() == "Chan1"
         assert channel.getBurstSize() is not None
@@ -60,7 +60,7 @@ class TestReadSomeipTpChannel:
             """,
             root_tag="SOMEIP-TP-CHANNEL",
         )
-        channel = SomeipTpChannel(None, "Chan1")
+        channel = SomeipTpChannel(AUTOSAR.getInstance(), "Chan1")
         parser.readSomeipTpChannel(element, channel)
         assert channel.getBurstSize().getValue() == 4
         assert channel.getRxTimeoutTime() is None
@@ -68,7 +68,7 @@ class TestReadSomeipTpChannel:
 
     def test_read_someip_tp_channel_empty(self, parser):
         element = _snip("", root_tag="SOMEIP-TP-CHANNEL")
-        channel = SomeipTpChannel(None, "Chan1")
+        channel = SomeipTpChannel(AUTOSAR.getInstance(), "Chan1")
         parser.readSomeipTpChannel(element, channel)
         assert channel.getBurstSize() is None
         assert channel.getRxTimeoutTime() is None

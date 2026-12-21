@@ -61,7 +61,7 @@ def _strip_ns(tag: str) -> str:
 class TestHwDescriptionEntityReadWrite:
     def test_round_trip_attribute_values_with_nested_value(self):
         """hwTypeRef, hwCategoryRefs and hwAttributeValues survive a write/read cycle with field values asserted (Table 2.1)."""
-        element = HwElement(None, "TestEntity")
+        element = HwElement(AUTOSAR.getInstance(), "TestEntity")
         element.setHwTypeRef(make_ref("/HwTypes/TestType", "HW-TYPE"))
         element.addHwCategoryRef(make_ref("/HwCategories/Cat1", "HW-CATEGORY"))
         attribute_value = HwAttributeValue()
@@ -90,7 +90,7 @@ class TestHwDescriptionEntityReadWrite:
 
     def test_round_trip_unset_emits_no_wrappers(self):
         """An entity with no attribute values emits no HW-TYPE-REF/HW-CATEGORY-REFS/HW-ATTRIBUTE-VALUES elements and reloads empty."""
-        element = HwElement(None, "TestEntity")
+        element = HwElement(AUTOSAR.getInstance(), "TestEntity")
 
         element_2 = _save_and_reload(element)
         assert element_2.getHwTypeRef() is None
@@ -111,7 +111,7 @@ class TestHwPinGroupContentReadWrite:
 
     def test_round_trip_nested_pin_group_content(self):
         """HW-PIN-GROUP-CONTENT with a nested HwPin survives a write/read cycle with field values asserted (Table 2.6 via HwPinGroup Table 2.5)."""
-        element = HwElement(None, "TestEntity")
+        element = HwElement(AUTOSAR.getInstance(), "TestEntity")
         pin_group = element.createHwPinGroup("Group1")
         self._make_pin(pin_group, "Pin1", "CLK")
 
@@ -139,7 +139,7 @@ class TestHwPinGroupContentReadWrite:
 
     def test_round_trip_nested_pin_group_in_content(self):
         """A HwPinGroup nested inside HwPinGroupContent survives a write/read cycle (Table 2.6 hwPinGroup 0..1)."""
-        element = HwElement(None, "TestEntity")
+        element = HwElement(AUTOSAR.getInstance(), "TestEntity")
         outer_group = element.createHwPinGroup("OuterGroup")
         outer_group.setHwPinGroupContent(HwPinGroupContent())
         inner_group = outer_group.getHwPinGroupContent().createHwPinGroup("InnerGroup")
@@ -157,7 +157,7 @@ class TestHwPinGroupContentReadWrite:
 
     def test_round_trip_empty_content(self):
         """A HwPinGroup without content emits no HW-PIN-GROUP-CONTENT element; an empty content reloads with both slots None."""
-        element = HwElement(None, "TestEntity")
+        element = HwElement(AUTOSAR.getInstance(), "TestEntity")
         element.createHwPinGroup("EmptyGroup")
 
         element_2 = _save_and_reload(element)
@@ -178,7 +178,7 @@ class TestHwElementConnectorReadWrite:
         group_connector = HwPinGroupConnector()
         group_connector.addHwPinGroupRef(make_ref("/Elements/ElemA/Group1", "HW-PIN-GROUP"))
         connector.addHwPinGroupConnection(group_connector)
-        element = HwElement(None, "TestEntity")
+        element = HwElement(AUTOSAR.getInstance(), "TestEntity")
         element.addHwElementConnection(connector)
 
         parent = ET.Element("PARENT")
@@ -197,7 +197,7 @@ class TestHwElementConnectorReadWrite:
     def test_round_trip_empty_connector_wrappers(self):
         """A connector with no content emits no HW-ELEMENT-REFS/HW-PIN-CONNECTIONS/HW-PIN-GROUP-CONNECTIONS wrappers and reloads empty."""
         connector = HwElementConnector()
-        element = HwElement(None, "TestEntity")
+        element = HwElement(AUTOSAR.getInstance(), "TestEntity")
         element.addHwElementConnection(connector)
 
         parent = ET.Element("PARENT")
@@ -223,7 +223,7 @@ class TestHwPinGroupConnectorReadWrite:
         group_connector.addHwPinGroupRef(make_ref("/Elements/ElemA/Group2", "HW-PIN-GROUP"))
         connector = HwElementConnector()
         connector.addHwPinGroupConnection(group_connector)
-        element = HwElement(None, "TestEntity")
+        element = HwElement(AUTOSAR.getInstance(), "TestEntity")
         element.addHwElementConnection(connector)
 
         parent = ET.Element("PARENT")
@@ -242,7 +242,7 @@ class TestHwPinGroupConnectorReadWrite:
         """A group connector with no content emits no HW-PIN-CONNECTIONS/HW-PIN-GROUP-REFS wrappers and reloads empty."""
         connector = HwElementConnector()
         connector.addHwPinGroupConnection(HwPinGroupConnector())
-        element = HwElement(None, "TestEntity")
+        element = HwElement(AUTOSAR.getInstance(), "TestEntity")
         element.addHwElementConnection(connector)
 
         parent = ET.Element("PARENT")
@@ -264,7 +264,7 @@ class TestHwPinConnectorReadWrite:
         pin_connector.addHwPinRef(make_ref("/Elements/ElemA/Pin2", "HW-PIN"))
         connector = HwElementConnector()
         connector.addHwPinConnection(pin_connector)
-        element = HwElement(None, "TestEntity")
+        element = HwElement(AUTOSAR.getInstance(), "TestEntity")
         element.addHwElementConnection(connector)
 
         parent = ET.Element("PARENT")
@@ -282,7 +282,7 @@ class TestHwPinConnectorReadWrite:
         """A pin connector with no refs emits no HW-PIN-REFS wrapper and reloads empty."""
         connector = HwElementConnector()
         connector.addHwPinConnection(HwPinConnector())
-        element = HwElement(None, "TestEntity")
+        element = HwElement(AUTOSAR.getInstance(), "TestEntity")
         element.addHwElementConnection(connector)
 
         parent = ET.Element("PARENT")

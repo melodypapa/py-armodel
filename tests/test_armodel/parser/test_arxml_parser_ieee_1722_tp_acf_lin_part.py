@@ -44,7 +44,7 @@ class TestReadIEEE1722TpAcfLinPart:
             """,
             root_tag="IEEE-1722-TP-ACF-LIN-PART",
         )
-        part = IEEE1722TpAcfLinPart(None, "LinPart1")
+        part = IEEE1722TpAcfLinPart(AUTOSAR.getInstance(), "LinPart1")
         parser.readIEEE1722TpAcfLinPart(element, part)
         assert part.getLinIdentifier() is not None
         assert part.getLinIdentifier().getValue() == 63
@@ -62,7 +62,7 @@ class TestReadIEEE1722TpAcfLinPart:
             """,
             root_tag="IEEE-1722-TP-ACF-LIN-PART",
         )
-        part = IEEE1722TpAcfLinPart(None, "LinPart1")
+        part = IEEE1722TpAcfLinPart(AUTOSAR.getInstance(), "LinPart1")
         parser.readIEEE1722TpAcfLinPart(element, part)
         assert part.getShortName() == "LinPart1"
         assert part.getCollectionTrigger() is not None
@@ -77,7 +77,7 @@ class TestReadIEEE1722TpAcfLinPart:
             """,
             root_tag="IEEE-1722-TP-ACF-LIN-PART",
         )
-        part = IEEE1722TpAcfLinPart(None, "LinPart1")
+        part = IEEE1722TpAcfLinPart(AUTOSAR.getInstance(), "LinPart1")
         parser.readIEEE1722TpAcfLinPart(element, part)
         assert part.getLinIdentifier() is None
         assert part.getSduRef() is None

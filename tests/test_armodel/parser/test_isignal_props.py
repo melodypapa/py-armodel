@@ -25,7 +25,7 @@ def reset_autosar():
 
 class TestReadISignalProps:
     def test_read_full(self):
-        signal = ISignal(None, "ISig1")
+        signal = ISignal(AUTOSAR.getInstance(), "ISig1")
         element = ET.fromstring(f"<I-SIGNAL xmlns='{NS}'><I-SIGNAL-PROPS S='cs1' T='2024-01-01T00:00:00Z'>" "<HANDLE-OUT-OF-RANGE>SATURATE</HANDLE-OUT-OF-RANGE>" "</I-SIGNAL-PROPS></I-SIGNAL>")
         ARXMLParser().readISignalProps(element, signal)
 
@@ -37,7 +37,7 @@ class TestReadISignalProps:
         assert props.getTimestamp().getValue() == "2024-01-01T00:00:00Z"
 
     def test_read_empty_wrapper(self):
-        signal = ISignal(None, "ISig1")
+        signal = ISignal(AUTOSAR.getInstance(), "ISig1")
         element = ET.fromstring(f"<I-SIGNAL xmlns='{NS}'><I-SIGNAL-PROPS/></I-SIGNAL>")
         ARXMLParser().readISignalProps(element, signal)
 
@@ -48,7 +48,7 @@ class TestReadISignalProps:
         assert props.getTimestamp() is None
 
     def test_read_absent(self):
-        signal = ISignal(None, "ISig1")
+        signal = ISignal(AUTOSAR.getInstance(), "ISig1")
         element = ET.fromstring(f"<I-SIGNAL xmlns='{NS}'><SHORT-NAME>ISig1</SHORT-NAME></I-SIGNAL>")
         ARXMLParser().readISignalProps(element, signal)
 

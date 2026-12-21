@@ -81,14 +81,14 @@ def _write(ipdu: IPdu) -> ET.Element:
 
 class TestWriteIPdu:
     def test_write_empty(self):
-        ipdu = ConcreteIPdu(None, "IPdu1")
+        ipdu = ConcreteIPdu(AUTOSAR.getInstance(), "IPdu1")
         node = _write(ipdu)
 
         for tag in XSD_CHILD_ORDER:
             assert node.find(tag) is None, tag
 
     def test_write_full_child_order_matches_xsd(self):
-        ipdu = ConcreteIPdu(None, "IPdu1")
+        ipdu = ConcreteIPdu(AUTOSAR.getInstance(), "IPdu1")
         _populate(ipdu)
 
         node = _write(ipdu)
@@ -96,7 +96,7 @@ class TestWriteIPdu:
         assert [tag for tag in tags if tag in XSD_CHILD_ORDER] == XSD_CHILD_ORDER
 
     def test_write_full_field_values(self):
-        ipdu = ConcreteIPdu(None, "IPdu1")
+        ipdu = ConcreteIPdu(AUTOSAR.getInstance(), "IPdu1")
         _populate(ipdu)
 
         node = _write(ipdu)
@@ -108,11 +108,11 @@ class TestWriteIPdu:
         assert props_node.find("HEADER-ID-SHORT-HEADER").text == "4"
 
     def test_round_trip_full(self):
-        ipdu = ConcreteIPdu(None, "IPdu1")
+        ipdu = ConcreteIPdu(AUTOSAR.getInstance(), "IPdu1")
         _populate(ipdu)
 
         node = _write(ipdu)
-        reloaded = ConcreteIPdu(None, "IPdu1")
+        reloaded = ConcreteIPdu(AUTOSAR.getInstance(), "IPdu1")
         ARXMLParser().readIPdu(_with_ns(node), reloaded)
 
         assert reloaded.getShortName() == "IPdu1"
@@ -125,10 +125,10 @@ class TestWriteIPdu:
         assert props.getHeaderIdShortHeader().getValue() == 4
 
     def test_round_trip_empty(self):
-        ipdu = ConcreteIPdu(None, "IPdu1")
+        ipdu = ConcreteIPdu(AUTOSAR.getInstance(), "IPdu1")
 
         node = _write(ipdu)
-        reloaded = ConcreteIPdu(None, "IPdu1")
+        reloaded = ConcreteIPdu(AUTOSAR.getInstance(), "IPdu1")
         ARXMLParser().readIPdu(_with_ns(node), reloaded)
 
         assert reloaded.getHasDynamicLength() is None

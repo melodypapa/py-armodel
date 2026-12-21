@@ -1,5 +1,6 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore import FibexElement
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import ISignalGroup
@@ -41,14 +42,14 @@ class TestISignalGroup:
         assert issubclass(ISignalGroup, FibexElement)
 
     def test_initialization_defaults(self):
-        group = ISignalGroup(None, "Group")
+        group = ISignalGroup(AUTOSAR.getInstance(), "Group")
         assert group.getComBasedSignalGroupTransformationRef() is None
         assert group.getISignalRefs() == []
         assert group.getSystemSignalGroupRef() is None
         assert group.getTransformationISignalProps() == []
 
     def test_get_set_com_based_signal_group_transformation_ref(self):
-        group = ISignalGroup(None, "Group")
+        group = ISignalGroup(AUTOSAR.getInstance(), "Group")
 
         ref = RefType()
         ref.value = "/transformations/data_transformation"
@@ -58,7 +59,7 @@ class TestISignalGroup:
         assert group.getComBasedSignalGroupTransformationRef() is ref
 
     def test_get_set_system_signal_group_ref(self):
-        group = ISignalGroup(None, "Group")
+        group = ISignalGroup(AUTOSAR.getInstance(), "Group")
 
         ref = RefType()
         ref.value = "/system_signal_groups/ssg"
@@ -68,7 +69,7 @@ class TestISignalGroup:
         assert group.getSystemSignalGroupRef() is ref
 
     def test_add_refs_append_and_none_noop(self):
-        group = ISignalGroup(None, "Group")
+        group = ISignalGroup(AUTOSAR.getInstance(), "Group")
 
         ref = RefType()
         ref.value = "/isignals/signal1"
@@ -78,7 +79,7 @@ class TestISignalGroup:
         assert group.getISignalRefs() == [ref]
 
     def test_add_transformation_isignal_props_append_and_none_noop(self):
-        group = ISignalGroup(None, "Group")
+        group = ISignalGroup(AUTOSAR.getInstance(), "Group")
 
         props = EndToEndTransformationISignalProps()
         assert group.addTransformationISignalProps(props) is group
@@ -90,7 +91,7 @@ class TestISignalGroup:
         assert inspect.cleandoc(ISignalGroup.__doc__) == CLASS_NOTE + "\n\n" + CLASS_CONSTRAINTS
 
     def test_accessor_docstrings_verbatim(self):
-        group = ISignalGroup(None, "Group")
+        group = ISignalGroup(AUTOSAR.getInstance(), "Group")
         pairs = (
             ("getComBasedSignalGroupTransformationRef", "setComBasedSignalGroupTransformationRef", "comBasedSignalGroupTransformationRef"),
             ("getISignalRefs", "addISignalRef", "iSignalRefs"),

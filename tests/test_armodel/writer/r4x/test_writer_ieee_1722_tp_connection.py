@@ -90,7 +90,7 @@ class TestWriteIEEE1722TpConnection:
     """Tests for writeIEEE1722TpConnection handler (R23-11 IEEE1722TpConnection, Table 6.275, p.637)."""
 
     def test_children_in_xsd_order(self, writer):
-        connection = _fill_connection(_Conn(None, "StreamConn"))
+        connection = _fill_connection(_Conn(AUTOSAR.getInstance(), "StreamConn"))
 
         parent = _parent()
         writer.writeIEEE1722TpConnection(parent, connection)
@@ -98,7 +98,7 @@ class TestWriteIEEE1722TpConnection:
         assert child_tags == XSD_CHILD_ORDER
 
     def test_field_values_in_xml(self, writer):
-        connection = _fill_connection(_Conn(None, "StreamConn"))
+        connection = _fill_connection(_Conn(AUTOSAR.getInstance(), "StreamConn"))
 
         parent = _parent()
         writer.writeIEEE1722TpConnection(parent, connection)
@@ -111,20 +111,20 @@ class TestWriteIEEE1722TpConnection:
         assert parent.find("VLAN-PRIORITY").text == "5"
 
     def test_empty_connection_writes_no_own_elements(self, writer):
-        connection = _Conn(None, "StreamConn")
+        connection = _Conn(AUTOSAR.getInstance(), "StreamConn")
 
         parent = _parent()
         writer.writeIEEE1722TpConnection(parent, connection)
         assert [element.tag for element in parent] == ["SHORT-NAME"]
 
     def test_round_trip(self, writer, parser):
-        connection = _fill_connection(_Conn(None, "StreamConn"))
+        connection = _fill_connection(_Conn(AUTOSAR.getInstance(), "StreamConn"))
 
         parent = _parent()
         writer.writeIEEE1722TpConnection(parent, connection)
         element = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 
-        reloaded = _Conn(None, "StreamConn")
+        reloaded = _Conn(AUTOSAR.getInstance(), "StreamConn")
         parser.readIEEE1722TpConnection(element, reloaded)
         assert reloaded.getDestinationMacAddress().getValue() == "02:00:00:00:00:01"
         assert reloaded.getMacAddressStreamId().getValue() == "91:E0:F0:00:FE:00"

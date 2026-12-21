@@ -2,6 +2,7 @@ import inspect
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Boolean,
     UnlimitedInteger,
@@ -37,16 +38,16 @@ class TestPdu:
 
     def test_abstract(self):
         with pytest.raises(TypeError):
-            Pdu(None, "Pdu1")
+            Pdu(AUTOSAR.getInstance(), "Pdu1")
 
     def test_initialization_defaults(self):
-        pdu = ConcretePdu(None, "Pdu1")
+        pdu = ConcretePdu(AUTOSAR.getInstance(), "Pdu1")
         assert pdu.getShortName() == "Pdu1"
         assert pdu.getHasDynamicLength() is None
         assert pdu.getLength() is None
 
     def test_get_set_has_dynamic_length(self):
-        pdu = ConcretePdu(None, "Pdu1")
+        pdu = ConcretePdu(AUTOSAR.getInstance(), "Pdu1")
 
         value = Boolean()
         value.setValue(True)
@@ -57,7 +58,7 @@ class TestPdu:
         assert pdu.getHasDynamicLength() is value
 
     def test_get_set_length(self):
-        pdu = ConcretePdu(None, "Pdu1")
+        pdu = ConcretePdu(AUTOSAR.getInstance(), "Pdu1")
 
         length = UnlimitedInteger()
         length.setValue("8")
@@ -71,7 +72,7 @@ class TestPdu:
         assert inspect.cleandoc(Pdu.__doc__) == CLASS_NOTE + "\n\n" + "\n".join(CLASS_CONSTRAINTS)
 
     def test_accessor_docstrings_verbatim(self):
-        pdu = ConcretePdu(None, "Pdu1")
+        pdu = ConcretePdu(AUTOSAR.getInstance(), "Pdu1")
         pairs = (
             ("getHasDynamicLength", "setHasDynamicLength", "hasDynamicLength"),
             ("getLength", "setLength", "length"),

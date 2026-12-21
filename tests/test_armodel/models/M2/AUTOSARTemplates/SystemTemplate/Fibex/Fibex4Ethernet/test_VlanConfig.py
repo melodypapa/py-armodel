@@ -1,5 +1,6 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import (
     VlanConfig,
@@ -12,7 +13,7 @@ class TestVlanConfig:
     """Test cases for VlanConfig (Table 3.50, p.106)."""
 
     def _obj(self):
-        return VlanConfig(None, "Obj")
+        return VlanConfig(AUTOSAR.getInstance(), "Obj")
 
     def test_initialization_defaults(self):
         obj = self._obj()

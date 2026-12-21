@@ -4,6 +4,7 @@ Tests for GenericStructure VariantHandling model classes.
 
 import typing
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.BlueprintGenerator import (
     BlueprintGenerator,
 )
@@ -59,7 +60,7 @@ def test_sw_systemconst_value_getters_setters_and_chaining():
 
 
 def test_sw_systemconstant_value_set_add_and_get_values():
-    parent = ARPackage(None, "ParentPkg")
+    parent = ARPackage(AUTOSAR.getInstance(), "ParentPkg")
     value_set = SwSystemconstantValueSet(parent, "MyValueSet")
     value = SwSystemconstValue()
 
@@ -72,7 +73,7 @@ def test_sw_systemconstant_value_set_add_and_get_values():
 
 
 def test_predefined_variant_initial_state_and_adders():
-    parent = ARPackage(None, "ParentPkg")
+    parent = ARPackage(AUTOSAR.getInstance(), "ParentPkg")
     variant = PredefinedVariant(parent, "MyPredefinedVariant")
 
     included_variant = RefType().setValue("/RootPkg/Variants/IncludedVariant")
@@ -94,7 +95,7 @@ def test_predefined_variant_initial_state_and_adders():
 
 
 def test_predefined_variant_adders_ignore_none():
-    parent = ARPackage(None, "ParentPkg")
+    parent = ARPackage(AUTOSAR.getInstance(), "ParentPkg")
     variant = PredefinedVariant(parent, "MyPredefinedVariant")
 
     variant.addIncludedVariantRef(None)
@@ -293,19 +294,19 @@ def test_variation_point_all_new_attributes():
 
 class TestPostBuildVariantCriterion:
     def test_initialization(self):
-        parent = ARPackage(None, "ParentPkg")
+        parent = ARPackage(AUTOSAR.getInstance(), "ParentPkg")
         criterion = PostBuildVariantCriterion(parent, "MyCriterion")
         assert criterion.getCompuMethodRef() is None
 
     def test_set_get_compu_method_ref(self):
-        parent = ARPackage(None, "ParentPkg")
+        parent = ARPackage(AUTOSAR.getInstance(), "ParentPkg")
         criterion = PostBuildVariantCriterion(parent, "MyCriterion")
         compu_method_ref = RefType().setValue("/RootPkg/CompuMethods/MyCompuMethod")
         assert criterion.setCompuMethodRef(compu_method_ref) is criterion
         assert criterion.getCompuMethodRef() == compu_method_ref
 
     def test_set_compu_method_ref_none_is_noop(self):
-        parent = ARPackage(None, "ParentPkg")
+        parent = ARPackage(AUTOSAR.getInstance(), "ParentPkg")
         criterion = PostBuildVariantCriterion(parent, "MyCriterion")
         compu_method_ref = RefType().setValue("/RootPkg/CompuMethods/MyCompuMethod")
         criterion.setCompuMethodRef(compu_method_ref)
@@ -809,7 +810,7 @@ def test_criterion_holds_variation_point_via_mixin():
     # longer provided by Identifiable.
     from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARPackage
 
-    parent = ARPackage(None, "Pkg")
+    parent = ARPackage(AUTOSAR.getInstance(), "Pkg")
     criterion = PostBuildVariantCriterion(parent, "MyCriterion")
     variation_point = VariationPoint()
 

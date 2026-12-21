@@ -1,5 +1,6 @@
 """Tests for the Xfile inline text element."""
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String, UriString
 from armodel.models.M2.MSR.Documentation.BlockElements import Url
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Xfile
@@ -7,7 +8,7 @@ from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Xfi
 
 class TestXfile:
     def test_xfile_initialization(self):
-        xfile = Xfile(None, "XFILE")
+        xfile = Xfile(AUTOSAR.getInstance(), "XFILE")
 
         assert xfile.getTool() is None
         assert xfile.getToolVersion() is None
@@ -15,7 +16,7 @@ class TestXfile:
         assert xfile.getLongName1() is None
 
     def test_xfile_get_set_attributes(self):
-        xfile = Xfile(None, "XFILE")
+        xfile = Xfile(AUTOSAR.getInstance(), "XFILE")
         tool = String().setValue("generator")
         tool_version = String().setValue("1.2")
         url = Url().setValue(UriString().setValue("https://example.com/file"))

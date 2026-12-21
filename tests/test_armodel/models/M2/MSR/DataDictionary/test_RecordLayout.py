@@ -2,6 +2,7 @@
 This module contains tests for the RecordLayout module in MSR.DataDictionary.
 """
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARPackage
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ARLiteral, Identifier, Integer, NameToken, NameTokens, RefType
@@ -442,13 +443,13 @@ class TestSwRecordLayout:
 
     def test_sw_record_layout_initialization(self):
         """Test that a SwRecordLayout object can be initialized with default values."""
-        parent_obj = ARPackage(None, "parent_test")  # Using ARPackage as a concrete ARObject subclass
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")  # Using ARPackage as a concrete ARObject subclass
         sw_record_layout = SwRecordLayout(parent_obj, "test_name")
         assert sw_record_layout.swRecordLayoutGroup is None
 
     def test_sw_record_layout_group_methods(self):
         """Test the swRecordLayoutGroup getter and setter."""
-        parent_obj = ARPackage(None, "parent_test")  # Using ARPackage as a concrete ARObject subclass
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")  # Using ARPackage as a concrete ARObject subclass
         sw_record_layout = SwRecordLayout(parent_obj, "test_name")
         group = SwRecordLayoutGroup()
 

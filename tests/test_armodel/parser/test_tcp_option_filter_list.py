@@ -42,7 +42,7 @@ def _read(parser, xml, obj):
 
 class TestTcpOptionFilterListReader:
     def test_read_wrapper_list_values(self, parser):
-        obj = TcpOptionFilterList(None, "Filter")
+        obj = TcpOptionFilterList(AUTOSAR.getInstance(), "Filter")
         _read(
             parser,
             "<TCP-OPTION-FILTER-LIST %s>"
@@ -59,12 +59,12 @@ class TestTcpOptionFilterListReader:
         assert all(isinstance(option, PositiveInteger) for option in options)
 
     def test_read_without_wrapper_yields_empty(self, parser):
-        obj = TcpOptionFilterList(None, "Empty")
+        obj = TcpOptionFilterList(AUTOSAR.getInstance(), "Empty")
         _read(parser, "<TCP-OPTION-FILTER-LIST %s><SHORT-NAME>Empty</SHORT-NAME></TCP-OPTION-FILTER-LIST>" % NS, obj)
         assert obj.getAllowedTcpOptions() == []
 
     def test_read_empty_wrapper_yields_empty(self, parser):
-        obj = TcpOptionFilterList(None, "Empty")
+        obj = TcpOptionFilterList(AUTOSAR.getInstance(), "Empty")
         _read(
             parser,
             "<TCP-OPTION-FILTER-LIST %s><SHORT-NAME>Empty</SHORT-NAME>" "<ALLOWED-TCP-OPTIONS/></TCP-OPTION-FILTER-LIST>" % NS,
@@ -73,7 +73,7 @@ class TestTcpOptionFilterListReader:
         assert obj.getAllowedTcpOptions() == []
 
     def test_read_rejects_negative_positive_integer(self, parser):
-        obj = TcpOptionFilterList(None, "Bad")
+        obj = TcpOptionFilterList(AUTOSAR.getInstance(), "Bad")
         with pytest.raises(ValueError):
             _read(
                 parser,

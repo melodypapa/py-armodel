@@ -47,7 +47,7 @@ def _populate(props: ISignalProps):
 
 class TestWriteISignalProps:
     def test_write_full(self):
-        signal = ISignal(None, "ISig1")
+        signal = ISignal(AUTOSAR.getInstance(), "ISig1")
         props = ISignalProps()
         _populate(props)
         signal.setISignalProps(props)
@@ -62,7 +62,7 @@ class TestWriteISignalProps:
         assert node.get("T") == "2024-01-01T00:00:00Z"
 
     def test_write_unset_handle(self):
-        signal = ISignal(None, "ISig1")
+        signal = ISignal(AUTOSAR.getInstance(), "ISig1")
         signal.setISignalProps(ISignalProps())
 
         parent = ET.Element("PARENT")
@@ -73,7 +73,7 @@ class TestWriteISignalProps:
         assert node.find("HANDLE-OUT-OF-RANGE") is None
 
     def test_write_absent(self):
-        signal = ISignal(None, "ISig1")
+        signal = ISignal(AUTOSAR.getInstance(), "ISig1")
 
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeISignalProps(parent, signal)
@@ -81,7 +81,7 @@ class TestWriteISignalProps:
         assert parent.find("I-SIGNAL-PROPS") is None
 
     def test_round_trip_full(self):
-        signal = ISignal(None, "ISig1")
+        signal = ISignal(AUTOSAR.getInstance(), "ISig1")
         props = ISignalProps()
         _populate(props)
         signal.setISignalProps(props)
@@ -89,7 +89,7 @@ class TestWriteISignalProps:
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeISignalProps(parent, signal)
 
-        reloaded = ISignal(None, "ISig1")
+        reloaded = ISignal(AUTOSAR.getInstance(), "ISig1")
         ARXMLParser().readISignalProps(_with_ns(parent), reloaded)
 
         round_tripped = reloaded.getISignalProps()
@@ -100,13 +100,13 @@ class TestWriteISignalProps:
         assert round_tripped.getTimestamp().getValue() == "2024-01-01T00:00:00Z"
 
     def test_round_trip_empty(self):
-        signal = ISignal(None, "ISig1")
+        signal = ISignal(AUTOSAR.getInstance(), "ISig1")
         signal.setISignalProps(ISignalProps())
 
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeISignalProps(parent, signal)
 
-        reloaded = ISignal(None, "ISig1")
+        reloaded = ISignal(AUTOSAR.getInstance(), "ISig1")
         ARXMLParser().readISignalProps(_with_ns(parent), reloaded)
 
         round_tripped = reloaded.getISignalProps()

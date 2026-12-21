@@ -1,5 +1,6 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Boolean,
     UnlimitedInteger,
@@ -22,17 +23,17 @@ class TestNPdu:
         assert issubclass(NPdu, Pdu)
 
     def test_concrete_instantiation(self):
-        pdu = NPdu(None, "NPdu1")
+        pdu = NPdu(AUTOSAR.getInstance(), "NPdu1")
         assert pdu.getShortName() == "NPdu1"
 
     def test_initialization_defaults(self):
-        pdu = NPdu(None, "NPdu1")
+        pdu = NPdu(AUTOSAR.getInstance(), "NPdu1")
         assert pdu.getHasDynamicLength() is None
         assert pdu.getLength() is None
         assert pdu.getContainedIPduProps() is None
 
     def test_inherited_get_set_has_dynamic_length(self):
-        pdu = NPdu(None, "NPdu1")
+        pdu = NPdu(AUTOSAR.getInstance(), "NPdu1")
 
         value = Boolean()
         value.setValue(True)
@@ -43,7 +44,7 @@ class TestNPdu:
         assert pdu.getHasDynamicLength() is value
 
     def test_inherited_get_set_length(self):
-        pdu = NPdu(None, "NPdu1")
+        pdu = NPdu(AUTOSAR.getInstance(), "NPdu1")
 
         length = UnlimitedInteger()
         length.setValue("8")
@@ -54,7 +55,7 @@ class TestNPdu:
         assert pdu.getLength() is length
 
     def test_inherited_get_set_contained_ipdu_props(self):
-        pdu = NPdu(None, "NPdu1")
+        pdu = NPdu(AUTOSAR.getInstance(), "NPdu1")
 
         props = ContainedIPduProps()
         assert pdu.setContainedIPduProps(props) is pdu

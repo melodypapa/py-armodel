@@ -32,8 +32,7 @@ def _parse(xml: str) -> ET.Element:
 
 class TestReadPermissibleSignalPath:
     def test_read_full(self):
-        xml = (
-            """
+        xml = """
         <PERMISSIBLE-SIGNAL-PATH xmlns="%s">
             <OPERATIONS>
                 <SWC-TO-SWC-OPERATION-ARGUMENTS>
@@ -54,9 +53,7 @@ class TestReadPermissibleSignalPath:
                 </SWC-TO-SWC-SIGNAL>
             </SIGNALS>
         </PERMISSIBLE-SIGNAL-PATH>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
         path = PermissibleSignalPath()
         ARXMLParser().readPermissibleSignalPath(element, path)
@@ -83,8 +80,7 @@ class TestReadPermissibleSignalPath:
         assert path.getSignals() == []
 
     def test_read_via_system_mapping(self):
-        xml = (
-            """
+        xml = """
         <PARENT xmlns="%s">
             <SIGNAL-PATH-CONSTRAINTS>
                 <PERMISSIBLE-SIGNAL-PATH>
@@ -94,11 +90,9 @@ class TestReadPermissibleSignalPath:
                 </PERMISSIBLE-SIGNAL-PATH>
             </SIGNAL-PATH-CONSTRAINTS>
         </PARENT>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         mapping = system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingSignalPathConstraints(element, mapping)
 

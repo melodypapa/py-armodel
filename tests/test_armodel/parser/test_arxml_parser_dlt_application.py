@@ -53,7 +53,7 @@ class TestReadDltApplication:
             """,
             root_tag="DLT-APPLICATION",
         )
-        application = DltApplication(None, "app_one")
+        application = DltApplication(AUTOSAR.getInstance(), "app_one")
         parser.readDltApplication(element, application)
         assert application.getShortName() == "app_one"
         assert application.getApplicationDescription().getValue() == "Diagnostics application of the ECU"
@@ -70,7 +70,7 @@ class TestReadDltApplication:
             """,
             root_tag="DLT-APPLICATION",
         )
-        application = DltApplication(None, "app_empty")
+        application = DltApplication(AUTOSAR.getInstance(), "app_empty")
         parser.readDltApplication(element, application)
         assert application.getApplicationDescription() is None
         assert application.getApplicationId() is None

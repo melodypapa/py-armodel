@@ -52,7 +52,7 @@ class TestReadIEEE1722TpAcfCanPart:
             """,
             root_tag="IEEE-1722-TP-ACF-CAN-PART",
         )
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         parser.readIEEE1722TpAcfCanPart(element, part)
         assert part.getCanAddressingMode() is not None
         assert part.getCanAddressingMode().getValue() == "EXTENDED"
@@ -80,7 +80,7 @@ class TestReadIEEE1722TpAcfCanPart:
             """,
             root_tag="IEEE-1722-TP-ACF-CAN-PART",
         )
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         parser.readIEEE1722TpAcfCanPart(element, part)
         assert part.getCollectionTrigger() is not None
         assert part.getCollectionTrigger().getValue() == "ALWAYS"
@@ -94,7 +94,7 @@ class TestReadIEEE1722TpAcfCanPart:
             """,
             root_tag="IEEE-1722-TP-ACF-CAN-PART",
         )
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         parser.readIEEE1722TpAcfCanPart(element, part)
         assert part.getCanAddressingMode() is None
         assert part.getCanBitRateSwitch() is None
@@ -126,7 +126,7 @@ class TestReadIEEE1722TpAcfCanPart:
         class _Bus(IEEE1722TpAcfBus):
             pass
 
-        bus = _Bus(None, "CanBus")
+        bus = _Bus(AUTOSAR.getInstance(), "CanBus")
         parser.readIEEE1722TpAcfBus(element, bus)
         parts = bus.getAcfParts()
         assert len(parts) == 1

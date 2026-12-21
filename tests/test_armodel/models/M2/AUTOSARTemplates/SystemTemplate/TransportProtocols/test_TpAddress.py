@@ -2,6 +2,7 @@ import typing
 from inspect import cleandoc
 from typing import Optional
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
@@ -19,7 +20,7 @@ class Test_TpAddress:
     NOTE_TP_ADDRESS = "An ECUs TP address on the referenced channel. This represents the diagnostic Address."
     CONSTRAINS = "[constr_9227] Existence of TpAddress.tpAddress: For each TpAddress, the attribute tpAddress" " shall exist at the time when the System Description is complete."
 
-    def _make_address(self, parent=None):
+    def _make_address(self, parent=AUTOSAR.getInstance()):
         if parent is None:
             parent = MockParent()
         return TpAddress(parent, "TpAddr")

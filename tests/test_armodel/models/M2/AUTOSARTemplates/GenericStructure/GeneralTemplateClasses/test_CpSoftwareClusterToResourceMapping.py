@@ -28,7 +28,7 @@ class TestCpSoftwareClusterToResourceMapping:
     SERVICE_RESOURCE_NOTE = "Service resource for which the mapping applies."
 
     def _create_mapping(self) -> CpSoftwareClusterToResourceMapping:
-        return CpSoftwareClusterToResourceMapping(None, "mapping1")
+        return CpSoftwareClusterToResourceMapping(AUTOSAR.getInstance(), "mapping1")
 
     def test_is_identifiable_subclass(self):
         """

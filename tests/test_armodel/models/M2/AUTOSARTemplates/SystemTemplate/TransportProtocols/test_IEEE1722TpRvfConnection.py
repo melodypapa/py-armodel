@@ -2,6 +2,7 @@ import typing
 from inspect import cleandoc
 from typing import Optional
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Boolean,
     PositiveInteger,
@@ -39,7 +40,7 @@ class TestIEEE1722TpRvfConnection:
         assert issubclass(IEEE1722TpRvfConnection, IEEE1722TpAvConnection)
 
     def test_initialization(self):
-        connection = IEEE1722TpRvfConnection(None, "RvfStream")
+        connection = IEEE1722TpRvfConnection(AUTOSAR.getInstance(), "RvfStream")
         assert connection.getMaxTransitTime() is None
         assert connection.getSduRefs() == []
         assert connection.getRvfActivePixels() is None
@@ -52,7 +53,7 @@ class TestIEEE1722TpRvfConnection:
         assert connection.getRvfTotalLines() is None
 
     def test_get_set_own_attributes(self):
-        connection = IEEE1722TpRvfConnection(None, "RvfStream")
+        connection = IEEE1722TpRvfConnection(AUTOSAR.getInstance(), "RvfStream")
 
         active_pixels = _pos_int(1920)
         assert connection.setRvfActivePixels(active_pixels) is connection

@@ -49,7 +49,7 @@ def parser():
 
 
 def _new_domain():
-    domain = GlobalTimeDomain(None, "domain1")
+    domain = GlobalTimeDomain(AUTOSAR.getInstance(), "domain1")
     domain.setUuid(String().setValue("1a2b3c4d-5e6f-4aaa-bbbc-2e3f4a5b6c7d"))
     domain.setDebounceTime(TimeValue().setValue("0.5"))
     domain.setDomainId(PositiveInteger().setValue(8))
@@ -157,7 +157,7 @@ class TestWriteGlobalTimeDomain:
         A domain without members emits no aggregation wrappers.
         """
         parent = ET.Element("AR-PACKAGE")
-        writer.writeGlobalTimeDomain(parent, GlobalTimeDomain(None, "domain2"))
+        writer.writeGlobalTimeDomain(parent, GlobalTimeDomain(AUTOSAR.getInstance(), "domain2"))
 
         element = parent[0]
         assert element.find("GATEWAYS") is None
@@ -181,7 +181,7 @@ class TestGlobalTimeDomainRoundTrip:
         xml = ET.tostring(parent[0], encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
-        domain = parser.readGlobalTimeDomain(parsed_element, GlobalTimeDomain(None, "domain1"))
+        domain = parser.readGlobalTimeDomain(parsed_element, GlobalTimeDomain(AUTOSAR.getInstance(), "domain1"))
 
         assert domain.getShortName() == "domain1"
         assert domain.getUuid().getValue() == "1a2b3c4d-5e6f-4aaa-bbbc-2e3f4a5b6c7d"

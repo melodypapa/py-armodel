@@ -54,7 +54,7 @@ class TestReadIEEE1722TpIidcConnection:
             """,
             root_tag="IEEE-1722-TP-IIDC-CONNECTION",
         )
-        connection = IEEE1722TpIidcConnection(None, "IidcStream")
+        connection = IEEE1722TpIidcConnection(AUTOSAR.getInstance(), "IidcStream")
         parser.readIEEE1722TpIidcConnection(element, connection)
         assert connection.getShortName() == "IidcStream"
         assert connection.getMaxTransitTime().getValue() == 0.002
@@ -71,7 +71,7 @@ class TestReadIEEE1722TpIidcConnection:
 
     def test_read_ieee_1722_tp_iidc_connection_empty(self, parser):
         element = _snip("", root_tag="IEEE-1722-TP-IIDC-CONNECTION")
-        connection = IEEE1722TpIidcConnection(None, "IidcStream")
+        connection = IEEE1722TpIidcConnection(AUTOSAR.getInstance(), "IidcStream")
         parser.readIEEE1722TpIidcConnection(element, connection)
         assert connection.getIidcChannel() is None
         assert connection.getIidcDataBlockSize() is None

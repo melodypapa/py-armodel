@@ -29,8 +29,7 @@ def _parse(xml: str) -> ET.Element:
 
 class TestReadRteEventInSystemToOsTaskProxyMapping:
     def test_read_full(self):
-        xml = (
-            """
+        xml = """
         <RTE-EVENT-IN-SYSTEM-TO-OS-TASK-PROXY-MAPPING xmlns="%s">
             <SHORT-NAME>Map1</SHORT-NAME>
             <OFFSET>2</OFFSET>
@@ -41,11 +40,9 @@ class TestReadRteEventInSystemToOsTaskProxyMapping:
                 <TARGET-RTE-EVENT-REF DEST="RTE-EVENT">/Root/SwcA/Ev1</TARGET-RTE-EVENT-REF>
             </RTE-EVENT-IREF>
         </RTE-EVENT-IN-SYSTEM-TO-OS-TASK-PROXY-MAPPING>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        mapping = RteEventInSystemToOsTaskProxyMapping(None, "Map1")
+        mapping = RteEventInSystemToOsTaskProxyMapping(AUTOSAR.getInstance(), "Map1")
         ARXMLParser().readRteEventInSystemToOsTaskProxyMapping(element, mapping)
 
         assert mapping.getShortName() == "Map1"
@@ -59,16 +56,13 @@ class TestReadRteEventInSystemToOsTaskProxyMapping:
         assert iref.getTargetRteEventRef().getValue() == "/Root/SwcA/Ev1"
 
     def test_read_empty(self):
-        xml = (
-            """
+        xml = """
         <RTE-EVENT-IN-SYSTEM-TO-OS-TASK-PROXY-MAPPING xmlns="%s">
             <SHORT-NAME>Map1</SHORT-NAME>
         </RTE-EVENT-IN-SYSTEM-TO-OS-TASK-PROXY-MAPPING>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        mapping = RteEventInSystemToOsTaskProxyMapping(None, "Map1")
+        mapping = RteEventInSystemToOsTaskProxyMapping(AUTOSAR.getInstance(), "Map1")
         ARXMLParser().readRteEventInSystemToOsTaskProxyMapping(element, mapping)
 
         assert mapping.getOffset() is None

@@ -12,6 +12,7 @@ Rule 0025). The RapidPrototypingScenario.rptContainer dispatch is that class's
 own queued sync, so the helper is exercised directly.
 """
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import RptContainer
 from tests.test_armodel.parser._helpers import _snip
 
@@ -74,7 +75,7 @@ BARE_RPT_CONTAINER = "<RPT-CONTAINER/>"
 
 def _read_rpt_container(parser, xml):
     root = _snip(xml, root_tag="ROOT")
-    container = RptContainer(None, "RptContainer1")
+    container = RptContainer(AUTOSAR.getInstance(), "RptContainer1")
     parser.readRptContainer(root[0], container)
     return container
 

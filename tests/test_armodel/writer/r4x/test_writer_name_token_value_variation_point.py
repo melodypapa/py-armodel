@@ -75,7 +75,7 @@ class TestWriteNameTokenValueVariationPoint:
         assert el.text is None
 
     def test_write_diagnostic_iumpr_group_dispatch(self, writer):
-        group = DiagnosticIumprGroup(None, "IUM1")
+        group = DiagnosticIumprGroup(AUTOSAR.getInstance(), "IUM1")
         identifier = NameTokenValueVariationPoint()
         identifier.setMixedString("group-token")
         group.setGroupIdentifier(identifier)

@@ -1,5 +1,6 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, String, TimeValue
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import (
     TimeSyncServerConfiguration,
@@ -18,7 +19,7 @@ class TestTimeSyncServerConfiguration:
     """Test cases for TimeSyncServerConfiguration (Table 6.147, p.470)."""
 
     def _obj(self):
-        return TimeSyncServerConfiguration(None, "Obj")
+        return TimeSyncServerConfiguration(AUTOSAR.getInstance(), "Obj")
 
     def test_initialization_defaults(self):
         obj = self._obj()

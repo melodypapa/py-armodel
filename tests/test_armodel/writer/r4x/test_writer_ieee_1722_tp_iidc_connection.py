@@ -99,7 +99,7 @@ class TestWriteIEEE1722TpIidcConnection:
     """Tests for writeIEEE1722TpIidcConnection handler (R23-11 IEEE1722TpIidcConnection, Table 6.284, p.648)."""
 
     def test_children_in_xsd_order(self, writer):
-        connection = _fill_connection(IEEE1722TpIidcConnection(None, "IidcStream"))
+        connection = _fill_connection(IEEE1722TpIidcConnection(AUTOSAR.getInstance(), "IidcStream"))
 
         parent = _parent()
         writer.writeIEEE1722TpIidcConnection(parent, connection)
@@ -109,7 +109,7 @@ class TestWriteIEEE1722TpIidcConnection:
         assert child_tags == XSD_CHILD_ORDER
 
     def test_field_values_in_xml(self, writer):
-        connection = _fill_connection(IEEE1722TpIidcConnection(None, "IidcStream"))
+        connection = _fill_connection(IEEE1722TpIidcConnection(AUTOSAR.getInstance(), "IidcStream"))
 
         parent = _parent()
         writer.writeIEEE1722TpIidcConnection(parent, connection)
@@ -124,7 +124,7 @@ class TestWriteIEEE1722TpIidcConnection:
         assert child.find("IIDC-TAG").text == "8"
 
     def test_empty_connection_writes_only_identifiable(self, writer):
-        connection = IEEE1722TpIidcConnection(None, "IidcStream")
+        connection = IEEE1722TpIidcConnection(AUTOSAR.getInstance(), "IidcStream")
 
         parent = _parent()
         writer.writeIEEE1722TpIidcConnection(parent, connection)
@@ -133,13 +133,13 @@ class TestWriteIEEE1722TpIidcConnection:
         assert [element.tag for element in child] == ["SHORT-NAME"]
 
     def test_round_trip(self, writer, parser):
-        connection = _fill_connection(IEEE1722TpIidcConnection(None, "IidcStream"))
+        connection = _fill_connection(IEEE1722TpIidcConnection(AUTOSAR.getInstance(), "IidcStream"))
 
         parent = _parent()
         writer.writeIEEE1722TpIidcConnection(parent, connection)
         element = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))[0]
 
-        reloaded = IEEE1722TpIidcConnection(None, "IidcStream")
+        reloaded = IEEE1722TpIidcConnection(AUTOSAR.getInstance(), "IidcStream")
         parser.readIEEE1722TpIidcConnection(element, reloaded)
         assert reloaded.getMaxTransitTime().getValue() == 0.002
         assert reloaded.getSduRefs()[0].getValue() == "/Pkgs/Pt1"

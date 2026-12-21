@@ -49,7 +49,7 @@ class TestReadIEEE1722TpAvConnection:
             """,
             root_tag="IEEE-1722-TP-AV-CONNECTION",
         )
-        connection = _AvConn(None, "AvStream")
+        connection = _AvConn(AUTOSAR.getInstance(), "AvStream")
         parser.readIEEE1722TpAvConnection(element, connection)
         assert connection.getShortName() == "AvStream"
         assert connection.getMaxTransitTime().getValue() == 0.001
@@ -61,7 +61,7 @@ class TestReadIEEE1722TpAvConnection:
 
     def test_read_ieee_1722_tp_av_connection_empty(self, parser):
         element = _snip("", root_tag="IEEE-1722-TP-AV-CONNECTION")
-        connection = _AvConn(None, "AvStream")
+        connection = _AvConn(AUTOSAR.getInstance(), "AvStream")
         parser.readIEEE1722TpAvConnection(element, connection)
         assert connection.getMaxTransitTime() is None
         assert connection.getSduRefs() == []

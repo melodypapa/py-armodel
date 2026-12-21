@@ -8,6 +8,7 @@ import os
 import tempfile
 import xml.etree.ElementTree as ET
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Referrable, ShortNameFragment
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, Identifier, String
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
@@ -30,7 +31,7 @@ class TestWriteReferrable:
         """
         writeReferrable must emit SHORT-NAME from getShortName().
         """
-        referrable = _Derived(None, "App")
+        referrable = _Derived(AUTOSAR.getInstance(), "App")
 
         writer = ARXMLWriterR4_0_3()
         element = ET.Element("ELEMENT")
@@ -42,7 +43,7 @@ class TestWriteReferrable:
         """
         writeReferrable must emit the SHORT-NAME-FRAGMENTS wrapper and one SHORT-NAME-FRAGMENT per fragment.
         """
-        referrable = _Derived(None, "App")
+        referrable = _Derived(AUTOSAR.getInstance(), "App")
         fragment = ShortNameFragment()
         fragment.setRole(String().setValue("prefix"))
         fragment.setFragment(Identifier().setValue("PFX"))
@@ -63,7 +64,7 @@ class TestWriteReferrable:
         """
         An unset aggregation must emit no SHORT-NAME-FRAGMENTS wrapper.
         """
-        referrable = _Derived(None, "App")
+        referrable = _Derived(AUTOSAR.getInstance(), "App")
 
         writer = ARXMLWriterR4_0_3()
         element = ET.Element("ELEMENT")
@@ -73,7 +74,7 @@ class TestWriteReferrable:
 
     def test_write_s_and_t(self):
         """writeARObject must run so the inherited S/T state is emitted (Rule 0025)."""
-        referrable = _Derived(None, "App")
+        referrable = _Derived(AUTOSAR.getInstance(), "App")
         referrable.setChecksum(String().setValue("cs-1"))
         referrable.setTimestamp(DateTime().setValue("2026-10-11T10:00:00Z"))
 
@@ -88,7 +89,7 @@ class TestWriteReferrable:
         """
         SHORT-NAME must precede SHORT-NAME-FRAGMENTS (XSD group REFERRABLE sequence, AUTOSAR_00052.xsd l.96601).
         """
-        referrable = _Derived(None, "App")
+        referrable = _Derived(AUTOSAR.getInstance(), "App")
         fragment = ShortNameFragment()
         fragment.setRole(String().setValue("prefix"))
         fragment.setFragment(Identifier().setValue("PFX"))

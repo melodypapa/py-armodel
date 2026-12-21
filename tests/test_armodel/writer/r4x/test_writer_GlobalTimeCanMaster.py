@@ -37,7 +37,7 @@ def parser():
 
 
 def _new_master():
-    master = GlobalTimeCanMaster(None, "canMaster")
+    master = GlobalTimeCanMaster(AUTOSAR.getInstance(), "canMaster")
     master.setUuid(String().setValue("5e6f7a8b-9c0d-4bcc-ddee-4a5b6c7d8e9f"))
     ref = RefType()
     ref.setValue("/Clusters/Cluster1/Connector1")
@@ -80,7 +80,7 @@ class TestWriteGlobalTimeCanMaster:
         An unset master emits no group content beyond the SHORT-NAME and no VARIATION-POINT.
         """
         element = ET.Element("GLOBAL-TIME-CAN-MASTER")
-        writer.writeGlobalTimeCanMaster(element, GlobalTimeCanMaster(None, "canMaster"))
+        writer.writeGlobalTimeCanMaster(element, GlobalTimeCanMaster(AUTOSAR.getInstance(), "canMaster"))
 
         assert [child.tag for child in element] == ["SHORT-NAME"]
         assert element.find("CRC-SECURED") is None
@@ -97,7 +97,7 @@ class TestGlobalTimeCanMasterRoundTrip:
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
-        master = parser.readGlobalTimeCanMaster(parsed_element, GlobalTimeCanMaster(None, "canMaster"))
+        master = parser.readGlobalTimeCanMaster(parsed_element, GlobalTimeCanMaster(AUTOSAR.getInstance(), "canMaster"))
 
         assert master.getShortName() == "canMaster"
         assert master.getUuid().getValue() == "5e6f7a8b-9c0d-4bcc-ddee-4a5b6c7d8e9f"

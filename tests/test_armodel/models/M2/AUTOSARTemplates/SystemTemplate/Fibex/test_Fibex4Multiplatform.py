@@ -1,6 +1,7 @@
 import inspect
 from typing import List, Optional, get_type_hints
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer, RefType
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
@@ -530,7 +531,7 @@ class TestGateway:
     """Spec-synced tests for Gateway (AUTOSAR_CP_TPS_SystemTemplate Table 8.1)."""
 
     def _make(self) -> Gateway:
-        return Gateway(None, "Gateway")
+        return Gateway(AUTOSAR.getInstance(), "Gateway")
 
     def _assert_docstring(self, method, note, attr_name=None):
         expected = note if attr_name is None else note + "\nA None value is a no-op and does not overwrite an existing %s." % attr_name

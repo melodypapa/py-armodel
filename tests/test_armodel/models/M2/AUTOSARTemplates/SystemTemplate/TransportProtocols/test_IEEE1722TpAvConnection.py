@@ -4,6 +4,7 @@ from typing import List, Optional
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType, TimeValue
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols.IEEE1722Tp import (
     IEEE1722TpAvConnection,
@@ -31,7 +32,7 @@ class TestIEEE1722TpAvConnection:
 
     def test_abstract(self):
         with pytest.raises(TypeError):
-            IEEE1722TpAvConnection(None, "AvConn")
+            IEEE1722TpAvConnection(AUTOSAR.getInstance(), "AvConn")
 
     def test_heritage(self):
         assert issubclass(IEEE1722TpAvConnection, IEEE1722TpConnection)
@@ -40,7 +41,7 @@ class TestIEEE1722TpAvConnection:
         class _AvConn(IEEE1722TpAvConnection):
             pass
 
-        connection = _AvConn(None, "AvConn")
+        connection = _AvConn(AUTOSAR.getInstance(), "AvConn")
         assert connection.getMaxTransitTime() is None
         assert connection.getSduRefs() == []
 
@@ -48,7 +49,7 @@ class TestIEEE1722TpAvConnection:
         class _AvConn(IEEE1722TpAvConnection):
             pass
 
-        connection = _AvConn(None, "AvConn")
+        connection = _AvConn(AUTOSAR.getInstance(), "AvConn")
 
         max_transit_time = _time(0.001)
         assert connection.setMaxTransitTime(max_transit_time) is connection

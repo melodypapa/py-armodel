@@ -3,6 +3,7 @@ Test cases for the EcuResourceTemplate __init__.py module.
 These tests ensure 100% code coverage for the HwDescriptionEntity, HwPin, HwPinGroupContent, HwPinGroup, and HwElement classes.
 """
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwElement, HwElementConnector, HwPin, HwPinGroup, HwPinGroupContent
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 
@@ -43,7 +44,7 @@ def test_hw_pin_getters_and_setters():
     4. Test setting and getting pinNumber
     5. Verify method chaining (return self)
     """
-    hw_pin = HwPin(None, "test_hw_pin")
+    hw_pin = HwPin(AUTOSAR.getInstance(), "test_hw_pin")
 
     # Test functionNames setter and getter with list
     test_function_names = ["CLK", "DATA"]
@@ -164,7 +165,7 @@ def test_hw_pin_group_getters_and_setters():
     2. Test setting and getting hwPinGroupContent
     3. Verify method chaining (return self)
     """
-    hw_pin_group = HwPinGroup(None, "test_hw_pin_group")
+    hw_pin_group = HwPinGroup(AUTOSAR.getInstance(), "test_hw_pin_group")
 
     # Test hwPinGroupContent setter and getter
     from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwPinGroupContent
@@ -217,7 +218,7 @@ def test_hw_element_getters_and_setters():
     5. Verify method chaining (return self) and None no-op
     """
 
-    hw_element = HwElement(None, "test_hw_element")
+    hw_element = HwElement(AUTOSAR.getInstance(), "test_hw_element")
 
     # Test hwElementConnections adder and getter
     connection1 = HwElementConnector()

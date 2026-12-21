@@ -3,6 +3,7 @@ from inspect import cleandoc
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Numerical, String
@@ -65,7 +66,7 @@ class TestGeneralParameter:
         assert prm.prmChar == []
 
     def test_add_get_prm_char(self):
-        prm = GeneralParameter(None, "G1")
+        prm = GeneralParameter(AUTOSAR.getInstance(), "G1")
         char = PrmChar()
         assert prm.addPrmChar(char) is prm
         assert prm.getPrmChars() == [char]

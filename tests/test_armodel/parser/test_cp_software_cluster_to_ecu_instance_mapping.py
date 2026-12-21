@@ -32,8 +32,7 @@ def _parse(xml: str) -> ET.Element:
 
 class TestReadCpSoftwareClusterToEcuInstanceMapping:
     def test_read_full(self):
-        xml = (
-            """
+        xml = """
         <CP-SOFTWARE-CLUSTER-TO-ECU-INSTANCE-MAPPING xmlns="%s">
             <SHORT-NAME>mapping</SHORT-NAME>
             <ECU-INSTANCE-REF DEST="ECU-INSTANCE">/EcuInstances/MyEcu</ECU-INSTANCE-REF>
@@ -44,11 +43,9 @@ class TestReadCpSoftwareClusterToEcuInstanceMapping:
                 </CP-SOFTWARE-CLUSTER-REF-CONDITIONAL>
             </SW-CLUSTERS>
         </CP-SOFTWARE-CLUSTER-TO-ECU-INSTANCE-MAPPING>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        mapping = CpSoftwareClusterToEcuInstanceMapping(None, "mapping")
+        mapping = CpSoftwareClusterToEcuInstanceMapping(AUTOSAR.getInstance(), "mapping")
         ARXMLParser().readCpSoftwareClusterToEcuInstanceMapping(element, mapping)
 
         assert mapping.getEcuInstanceRef().getValue() == "/EcuInstances/MyEcu"
@@ -62,7 +59,7 @@ class TestReadCpSoftwareClusterToEcuInstanceMapping:
     def test_read_empty(self):
         xml = '<CP-SOFTWARE-CLUSTER-TO-ECU-INSTANCE-MAPPING xmlns="%s"/>' % NS
         element = _parse(xml)
-        mapping = CpSoftwareClusterToEcuInstanceMapping(None, "mapping")
+        mapping = CpSoftwareClusterToEcuInstanceMapping(AUTOSAR.getInstance(), "mapping")
         ARXMLParser().readCpSoftwareClusterToEcuInstanceMapping(element, mapping)
 
         assert mapping.getEcuInstanceRef() is None
@@ -70,8 +67,7 @@ class TestReadCpSoftwareClusterToEcuInstanceMapping:
         assert mapping.getSwClusterRefs() == []
 
     def test_read_via_system_mapping(self):
-        xml = (
-            """
+        xml = """
         <PARENT xmlns="%s">
             <SW-CLUSTER-MAPPINGS>
                 <CP-SOFTWARE-CLUSTER-TO-ECU-INSTANCE-MAPPING>
@@ -80,11 +76,9 @@ class TestReadCpSoftwareClusterToEcuInstanceMapping:
                 </CP-SOFTWARE-CLUSTER-TO-ECU-INSTANCE-MAPPING>
             </SW-CLUSTER-MAPPINGS>
         </PARENT>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         mapping = system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingSwClusterMappings(element, mapping)
 

@@ -60,7 +60,7 @@ class TestReadDltMessage:
             """,
             root_tag="DLT-MESSAGE",
         )
-        message = DltMessage(None, "top_message")
+        message = DltMessage(AUTOSAR.getInstance(), "top_message")
         parser.readDltMessage(element, message)
         assert message.getShortName() == "top_message"
         arguments = message.getDltArguments()
@@ -81,7 +81,7 @@ class TestReadDltMessage:
             """,
             root_tag="DLT-MESSAGE",
         )
-        message = DltMessage(None, "top_message")
+        message = DltMessage(AUTOSAR.getInstance(), "top_message")
         parser.readDltMessage(element, message)
         assert message.getDltArguments() == []
         assert message.getMessageId() is None

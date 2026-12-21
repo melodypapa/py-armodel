@@ -55,7 +55,7 @@ class TestReadIEEE1722TpAcfConnection:
             """,
             root_tag="IEEE-1722-TP-ACF-CONNECTION",
         )
-        connection = IEEE1722TpAcfConnection(None, "AcfStream")
+        connection = IEEE1722TpAcfConnection(AUTOSAR.getInstance(), "AcfStream")
         parser.readIEEE1722TpAcfConnection(element, connection)
         assert connection.getShortName() == "AcfStream"
         buses = connection.getAcfTransportedBuses()
@@ -70,7 +70,7 @@ class TestReadIEEE1722TpAcfConnection:
 
     def test_read_ieee_1722_tp_acf_connection_empty(self, parser):
         element = _snip("", root_tag="IEEE-1722-TP-ACF-CONNECTION")
-        connection = IEEE1722TpAcfConnection(None, "AcfStream")
+        connection = IEEE1722TpAcfConnection(AUTOSAR.getInstance(), "AcfStream")
         parser.readIEEE1722TpAcfConnection(element, connection)
         assert connection.getAcfTransportedBuses() == []
         assert connection.getCollectionThreshold() is None
@@ -85,7 +85,7 @@ class TestReadIEEE1722TpAcfConnection:
             """,
             root_tag="IEEE-1722-TP-ACF-CONNECTION",
         )
-        connection = IEEE1722TpAcfConnection(None, "AcfStream")
+        connection = IEEE1722TpAcfConnection(AUTOSAR.getInstance(), "AcfStream")
         parser.readIEEE1722TpAcfConnection(element, connection)
         assert connection.getAcfTransportedBuses() == []
 

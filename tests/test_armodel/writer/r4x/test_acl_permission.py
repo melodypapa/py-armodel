@@ -45,7 +45,7 @@ class TestWriteAclPermission:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        acl_permission = AclPermission(None, "MyAclPermission")
+        acl_permission = AclPermission(AUTOSAR.getInstance(), "MyAclPermission")
         acl_permission.addAclContext(NameToken().setValue("PRE-COMPILE"))
         acl_permission.addAclObjectRef(_ref("ACL-OBJECT-SET", "/AUTOSAR/MyObjectSet"))
         acl_permission.addAclOperationRef(_ref("ACL-OPERATION", "/AUTOSAR/MyOperation"))
@@ -75,7 +75,7 @@ class TestWriteAclPermission:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        acl_permission = AclPermission(None, "MyAclPermission")
+        acl_permission = AclPermission(AUTOSAR.getInstance(), "MyAclPermission")
         writer.writeAclPermission(element, acl_permission)
 
         acl_permission_tag = element.find("ACL-PERMISSION")

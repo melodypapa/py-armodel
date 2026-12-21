@@ -11198,7 +11198,7 @@ class TestPhysicalDimensionMappingSet:
     PHYSICAL_DIMENSION_MAPPING_NOTE = "This aggregation represents a concrete collections of PhysicalDimensionMappings in the context of one PhysicalDimensionMappingSet."
 
     def _make_obj(self) -> PhysicalDimensionMappingSet:
-        return PhysicalDimensionMappingSet(ARPackage(None, "Pkg"), "Mappings")
+        return PhysicalDimensionMappingSet(ARPackage(AUTOSAR.getInstance(), "Pkg"), "Mappings")
 
     def _make_mapping(self) -> PhysicalDimensionMapping:
         mapping = PhysicalDimensionMapping()
@@ -11333,7 +11333,7 @@ class TestCalibrationParameterValueSet:
     CALIBRATION_PARAMETER_VALUE_NOTE = "This represents single CalibrationParameterValues in the CalibrationParameterValueSet. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=calibrationParameterValue, calibrationParameterValue.variationPoint.shortLabel vh.latestBindingTime=preCompileTime"
 
     def _make_obj(self) -> CalibrationParameterValueSet:
-        return CalibrationParameterValueSet(ARPackage(None, "Pkg"), "CalprmValues")
+        return CalibrationParameterValueSet(ARPackage(AUTOSAR.getInstance(), "Pkg"), "CalprmValues")
 
     def _make_value(self) -> CalibrationParameterValue:
         value = CalibrationParameterValue()

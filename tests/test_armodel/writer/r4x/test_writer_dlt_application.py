@@ -72,7 +72,7 @@ class TestWriteDltApplication:
 
     def test_children_in_xsd_order(self, writer):
         parent = _parent()
-        writer.writeDltApplication(parent, _fill(DltApplication(None, "app_one")))
+        writer.writeDltApplication(parent, _fill(DltApplication(AUTOSAR.getInstance(), "app_one")))
         child = parent.find("DLT-APPLICATION")
         assert child is not None
         child_tags = [element.tag for element in child]
@@ -89,7 +89,7 @@ class TestWriteDltApplication:
 
     def test_empty_wrapper_list_omitted(self, writer):
         parent = _parent()
-        writer.writeDltApplication(parent, DltApplication(None, "app_empty"))
+        writer.writeDltApplication(parent, DltApplication(AUTOSAR.getInstance(), "app_empty"))
         child = parent.find("DLT-APPLICATION")
         assert child is not None
         assert child.find("APPLICATION-DESCRIPTION") is None
@@ -98,12 +98,12 @@ class TestWriteDltApplication:
 
     def test_round_trip_write_then_read(self, writer, parser):
         parent = _parent()
-        writer.writeDltApplication(parent, _fill(DltApplication(None, "app_one")))
+        writer.writeDltApplication(parent, _fill(DltApplication(AUTOSAR.getInstance(), "app_one")))
         child = parent.find("DLT-APPLICATION")
         fragment = ET.tostring(child, encoding="unicode")
 
         reloaded = ET.fromstring(f"<ROOT xmlns='{NS}'>{fragment}</ROOT>")
-        parsed = DltApplication(None, "app_one")
+        parsed = DltApplication(AUTOSAR.getInstance(), "app_one")
         parser.readDltApplication(reloaded.find(f"{{{NS}}}DLT-APPLICATION"), parsed)
         assert parsed.getShortName() == "app_one"
         assert parsed.getApplicationDescription().getValue() == "Diagnostics application of the ECU"

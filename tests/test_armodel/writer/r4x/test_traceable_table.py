@@ -1,5 +1,6 @@
 import xml.etree.ElementTree as ET
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Integer,
     NameTokens,
@@ -16,7 +17,7 @@ from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 class TestTraceableTable:
     def test_write_traceable_table(self):
-        traceable_table = TraceableTable(None, "tt")
+        traceable_table = TraceableTable(AUTOSAR.getInstance(), "tt")
         traceable_table.setChecksum(String().setValue("checksum"))
         traceable_table.setTimestamp(String().setValue("timestamp"))
         traceable_table.setUuid(String().setValue("uuid-tt-1"))
@@ -53,7 +54,7 @@ class TestTraceableTable:
     def test_write_traceable_table_without_optional_content(self):
         root = ET.Element("ROOT")
 
-        ARXMLWriterR4_0_3().setTraceableTable(root, "TRACEABLE-TABLE", TraceableTable(None, "tt"))
+        ARXMLWriterR4_0_3().setTraceableTable(root, "TRACEABLE-TABLE", TraceableTable(AUTOSAR.getInstance(), "tt"))
         element = root.find("TRACEABLE-TABLE")
 
         assert element.find("SHORT-NAME").text == "tt"
@@ -65,7 +66,7 @@ class TestTraceableTable:
         assert "KEEP-WITH-PREVIOUS" not in element.attrib
 
     def test_write_then_read_roundtrip(self):
-        traceable_table = TraceableTable(None, "tt")
+        traceable_table = TraceableTable(AUTOSAR.getInstance(), "tt")
         traceable_table.setSi(NameTokens().setValue("semantic"))
         traceable_table.setView(ViewTokens().setValue("view_a"))
         traceable_table.setBreak(ChapterEnumBreak().setValue(ChapterEnumBreak.NO_BREAK))
@@ -82,7 +83,7 @@ class TestTraceableTable:
 
         wrapped = '<ROOT xmlns="http://autosar.org/schema/r4.0">' + ET.tostring(root.find("TRACEABLE-TABLE"), encoding="unicode") + "</ROOT>"
         reparsed_element = ET.fromstring(wrapped).find("{http://autosar.org/schema/r4.0}TRACEABLE-TABLE")
-        reparsed = TraceableTable(None, "tt")
+        reparsed = TraceableTable(AUTOSAR.getInstance(), "tt")
         ARXMLParser().readTraceableTable(reparsed_element, reparsed)
 
         assert reparsed.getSi().getValue() == "semantic"

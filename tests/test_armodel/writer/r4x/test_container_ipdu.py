@@ -51,7 +51,7 @@ def _ref(value: str, dest: str) -> RefType:
 
 class TestWriteContainerIPdu:
     def test_empty(self):
-        ipdu = ContainerIPdu(None, "CIP1")
+        ipdu = ContainerIPdu(AUTOSAR.getInstance(), "CIP1")
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeContainerIPdu(parent, ipdu)
 
@@ -63,7 +63,7 @@ class TestWriteContainerIPdu:
         assert node.find("HEADER-TYPE") is None
 
     def test_full_element_order(self):
-        ipdu = ContainerIPdu(None, "CIP1")
+        ipdu = ContainerIPdu(AUTOSAR.getInstance(), "CIP1")
         props = ContainedIPduProps()
         ipdu.addContainedIPduTriggeringProps(props)
         ipdu.addContainedPduTriggeringRef(_ref("/Cluster/PT1", "PDU-TRIGGERING"))
@@ -108,7 +108,7 @@ class TestWriteContainerIPdu:
         assert node.find("UNUSED-BIT-PATTERN").text == "255"
 
     def test_round_trip_full(self):
-        ipdu = ContainerIPdu(None, "CIP1")
+        ipdu = ContainerIPdu(AUTOSAR.getInstance(), "CIP1")
         props = ContainedIPduProps()
         ipdu.addContainedIPduTriggeringProps(props)
         ipdu.addContainedPduTriggeringRef(_ref("/Cluster/PT1", "PDU-TRIGGERING"))
@@ -120,7 +120,7 @@ class TestWriteContainerIPdu:
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeContainerIPdu(parent, ipdu)
 
-        reloaded = ContainerIPdu(None, "CIP1")
+        reloaded = ContainerIPdu(AUTOSAR.getInstance(), "CIP1")
         ARXMLParser().readContainerIPdu(_with_ns(parent)[0], reloaded)
 
         assert len(reloaded.getContainedIPduTriggeringProps()) == 1
@@ -129,7 +129,7 @@ class TestWriteContainerIPdu:
         assert reloaded.getThresholdSize().getValue() == 100
 
     def test_round_trip_via_ar_package_dispatch(self):
-        pkg = ARPackage(parent=None, short_name="Pkg")
+        pkg = ARPackage(parent=AUTOSAR.getInstance(), short_name="Pkg")
         ipdu = pkg.createContainerIPdu("CIP1")
         ipdu.addContainedPduTriggeringRef(_ref("/Cluster/PT1", "PDU-TRIGGERING"))
         rx_accept = RxAcceptContainedIPduEnum()
@@ -142,7 +142,7 @@ class TestWriteContainerIPdu:
         node = parent.find("ELEMENTS/CONTAINER-I-PDU")
         assert node is not None
 
-        reloaded_pkg = ARPackage(parent=None, short_name="Pkg")
+        reloaded_pkg = ARPackage(parent=AUTOSAR.getInstance(), short_name="Pkg")
         ARXMLParser().readARPackageElements(_with_ns(parent), reloaded_pkg)
         ipdus = reloaded_pkg.getContainerIPdus()
         assert len(ipdus) == 1

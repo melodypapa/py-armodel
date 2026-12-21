@@ -2,6 +2,7 @@
 
 import xml.etree.ElementTree as ET
 
+from armodel import AUTOSAR
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Xdoc
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -13,7 +14,7 @@ class TestXdocParser:
         )
         parser = ARXMLParser()
         element = parser.find(parent, "XDOC")
-        xdoc = Xdoc(None, parser.getShortName(element))
+        xdoc = Xdoc(AUTOSAR.getInstance(), parser.getShortName(element))
 
         parser.readXdoc(element, xdoc)
 
@@ -29,7 +30,7 @@ class TestXdocParser:
         parent = ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0"><XDOC DATE="2026-09-12" NUMBER="DOC-1" POSITION="section 1" PUBLISHER="Publisher" STATE="final"/></PARENT>')
         parser = ARXMLParser()
         element = parser.find(parent, "XDOC")
-        xdoc = Xdoc(None, "XDOC")
+        xdoc = Xdoc(AUTOSAR.getInstance(), "XDOC")
 
         parser.readXdoc(element, xdoc)
 

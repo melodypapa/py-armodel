@@ -51,7 +51,7 @@ class TestReadJ1939DcmIPdu:
             </CONTAINED-I-PDU-PROPS>
             <DIAGNOSTIC-MESSAGE-TYPE>1</DIAGNOSTIC-MESSAGE-TYPE>
         </J-1939-DCM-I-PDU>"""
-        pdu = J1939DcmIPdu(None, "J1939DcmIPdu1")
+        pdu = J1939DcmIPdu(AUTOSAR.getInstance(), "J1939DcmIPdu1")
         ARXMLParser().readJ1939DcmIPdu(ET.fromstring(xml), pdu)
 
         assert pdu.getShortName() == "J1939DcmIPdu1"
@@ -72,7 +72,7 @@ class TestReadJ1939DcmIPdu:
         xml = f"""<J-1939-DCM-I-PDU xmlns='{NS}' UUID='{UUID_VALUE}' S='5' T='2025-04-04T00:00:00Z'>
             <SHORT-NAME>J1939DcmIPdu1</SHORT-NAME>
         </J-1939-DCM-I-PDU>"""
-        pdu = J1939DcmIPdu(None, "J1939DcmIPdu1")
+        pdu = J1939DcmIPdu(AUTOSAR.getInstance(), "J1939DcmIPdu1")
         ARXMLParser().readJ1939DcmIPdu(ET.fromstring(xml), pdu)
 
         assert pdu.getUuid().getValue() == UUID_VALUE
@@ -81,7 +81,7 @@ class TestReadJ1939DcmIPdu:
 
     def test_read_minimal(self):
         element = ET.fromstring(f"<J-1939-DCM-I-PDU xmlns='{NS}'><SHORT-NAME>J1939DcmIPdu1</SHORT-NAME></J-1939-DCM-I-PDU>")
-        pdu = J1939DcmIPdu(None, "J1939DcmIPdu1")
+        pdu = J1939DcmIPdu(AUTOSAR.getInstance(), "J1939DcmIPdu1")
         ARXMLParser().readJ1939DcmIPdu(element, pdu)
 
         assert pdu.getShortName() == "J1939DcmIPdu1"
@@ -102,7 +102,7 @@ class TestReadJ1939DcmIPduDispatch:
                 </J-1939-DCM-I-PDU>
             </ELEMENTS>
         </AR-PACKAGE>"""
-        package = ARPackage(None, "Pdus")
+        package = ARPackage(AUTOSAR.getInstance(), "Pdus")
         ARXMLParser().readARPackageElements(ET.fromstring(xml), package)
 
         pdu = package.getReferrableElement("J1939DcmIPdu1", J1939DcmIPdu)

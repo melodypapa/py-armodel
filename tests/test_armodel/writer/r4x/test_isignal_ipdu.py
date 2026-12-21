@@ -97,14 +97,14 @@ def _write(ipdu: ISignalIPdu) -> ET.Element:
 
 class TestWriteISignalIPdu:
     def test_write_empty(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         node = _write(ipdu)
 
         for tag in OWN_CHILD_ORDER:
             assert node.find(tag) is None, tag
 
     def test_write_full_child_order_matches_xsd(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         _populate(ipdu)
 
         node = _write(ipdu)
@@ -112,7 +112,7 @@ class TestWriteISignalIPdu:
         assert [tag for tag in tags if tag in XSD_CHILD_ORDER] == XSD_CHILD_ORDER
 
     def test_write_full_field_values(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         _populate(ipdu)
 
         node = _write(ipdu)
@@ -131,11 +131,11 @@ class TestWriteISignalIPdu:
         assert node.find("UNUSED-BIT-PATTERN").text == "255"
 
     def test_round_trip_full(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         _populate(ipdu)
 
         node = _write(ipdu)
-        reloaded = ISignalIPdu(None, "ISignalIPdu1")
+        reloaded = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         ARXMLParser().readISignalIPdu(_with_ns(node), reloaded)
 
         assert reloaded.getShortName() == "ISignalIPdu1"
@@ -158,7 +158,7 @@ class TestWriteISignalIPdu:
         assert reloaded.getUnusedBitPattern().getValue() == 255
 
     def test_round_trip_empty_wrapper_list(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         value = Boolean()
         value.setValue(True)
         ipdu.setHasDynamicLength(value)
@@ -166,7 +166,7 @@ class TestWriteISignalIPdu:
         node = _write(ipdu)
         assert node.find("I-SIGNAL-TO-PDU-MAPPINGS") is None
 
-        reloaded = ISignalIPdu(None, "ISignalIPdu1")
+        reloaded = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         ARXMLParser().readISignalIPdu(_with_ns(node), reloaded)
 
         assert reloaded.getISignalToPduMappings() == []

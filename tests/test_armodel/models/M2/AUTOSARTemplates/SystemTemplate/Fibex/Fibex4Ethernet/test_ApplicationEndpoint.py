@@ -1,5 +1,6 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType, String
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import (
     ApplicationEndpoint,
@@ -18,7 +19,7 @@ class TestApplicationEndpoint:
     """Test cases for ApplicationEndpoint (Table 6.124, p.458)."""
 
     def _obj(self):
-        return ApplicationEndpoint(None, "AEP")
+        return ApplicationEndpoint(AUTOSAR.getInstance(), "AEP")
 
     def _ref(self, value):
         ref = RefType()

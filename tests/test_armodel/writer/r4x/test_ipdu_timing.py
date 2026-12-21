@@ -123,13 +123,13 @@ def _write(ipdu: ISignalIPdu) -> ET.Element:
 
 class TestWriteIPduTiming:
     def test_write_absent_timing_omits_wrapper(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
 
         node = _write(ipdu)
         assert node.find("I-PDU-TIMING-SPECIFICATIONS") is None
 
     def test_write_full_child_order_matches_xsd(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         ipdu.setIPduTimingSpecification(_populate_timing())
 
         node = _write(ipdu)
@@ -138,7 +138,7 @@ class TestWriteIPduTiming:
         assert [tag for tag in tags if tag in XSD_CHILD_ORDER] == ["DESC", "CATEGORY", "MINIMUM-DELAY", "TRANSMISSION-MODE-DECLARATION"]
 
     def test_write_full_field_values(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         ipdu.setIPduTimingSpecification(_populate_timing())
 
         node = _write(ipdu)
@@ -156,11 +156,11 @@ class TestWriteIPduTiming:
         assert condition_node.find("I-SIGNAL-IN-I-PDU-REF").attrib["DEST"] == "I-SIGNAL-TO-I-PDU-MAPPING"
 
     def test_round_trip_full(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         ipdu.setIPduTimingSpecification(_populate_timing())
 
         node = _write(ipdu)
-        reloaded = ISignalIPdu(None, "ISignalIPdu1")
+        reloaded = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         ARXMLParser().readISignalIPdu(_with_ns(node), reloaded)
 
         timing = reloaded.getIPduTimingSpecification()
@@ -179,7 +179,7 @@ class TestWriteIPduTiming:
         assert decl.getTransmissionModeTrueTiming().getEventControlledTiming().getNumberOfRepetitions().getValue() == 1
 
     def test_round_trip_variation_point(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         timing = _populate_timing()
         variation_point = VariationPoint()
         label = Identifier()
@@ -192,6 +192,6 @@ class TestWriteIPduTiming:
         timing_node = node.find("I-PDU-TIMING-SPECIFICATIONS/I-PDU-TIMING")
         assert timing_node.find("VARIATION-POINT/SHORT-LABEL").text == "VP1"
 
-        reloaded = ISignalIPdu(None, "ISignalIPdu1")
+        reloaded = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         ARXMLParser().readISignalIPdu(_with_ns(node), reloaded)
         assert reloaded.getIPduTimingSpecification().getVariationPoint().getShortLabel().getValue() == "VP1"

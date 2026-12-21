@@ -4,6 +4,7 @@ Spec-contract tests for PassThroughSwConnector (SWC TPS Table 3.15, p.83).
 
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition import PassThroughSwConnector, SwConnector
 
@@ -19,7 +20,7 @@ class TestPassThroughSwConnector:
     """Spec-contract tests for PassThroughSwConnector."""
 
     def test_is_concrete_sw_connector(self):
-        connector = PassThroughSwConnector(None, "pass")
+        connector = PassThroughSwConnector(AUTOSAR.getInstance(), "pass")
         assert isinstance(connector, SwConnector)
 
     def test_class_docstring_note(self):
@@ -29,17 +30,17 @@ class TestPassThroughSwConnector:
         assert PassThroughSwConnector.__init__.__doc__ is None
 
     def test_initialization_defaults(self):
-        connector = PassThroughSwConnector(None, "pass")
+        connector = PassThroughSwConnector(AUTOSAR.getInstance(), "pass")
         assert connector.getProvidedOuterPortRef() is None
         assert connector.getRequiredOuterPortRef() is None
 
     def test_member_order(self):
-        connector = PassThroughSwConnector(None, "pass")
+        connector = PassThroughSwConnector(AUTOSAR.getInstance(), "pass")
         members = [k for k in vars(connector) if k in ("mappingRef", "providedOuterPortRef", "requiredOuterPortRef")]
         assert members == ["mappingRef", "providedOuterPortRef", "requiredOuterPortRef"]
 
     def test_get_set_provided_outer_port_ref(self):
-        connector = PassThroughSwConnector(None, "pass")
+        connector = PassThroughSwConnector(AUTOSAR.getInstance(), "pass")
         ref = RefType().setValue("/Pkg/Comp/OuterProvided")
         assert connector.setProvidedOuterPortRef(ref) is connector
         assert connector.getProvidedOuterPortRef() is ref
@@ -47,7 +48,7 @@ class TestPassThroughSwConnector:
         assert connector.getProvidedOuterPortRef() is ref
 
     def test_get_set_required_outer_port_ref(self):
-        connector = PassThroughSwConnector(None, "pass")
+        connector = PassThroughSwConnector(AUTOSAR.getInstance(), "pass")
         ref = RefType().setValue("/Pkg/Comp/OuterRequired")
         assert connector.setRequiredOuterPortRef(ref) is connector
         assert connector.getRequiredOuterPortRef() is ref

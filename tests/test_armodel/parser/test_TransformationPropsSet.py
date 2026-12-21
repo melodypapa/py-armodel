@@ -53,7 +53,7 @@ class TestReadTransformationPropsSet:
             "</TRANSFORMATION-PROPS-SET>" % NS
         )
 
-        props_set = parser.readTransformationPropsSet(element, TransformationPropsSet(None, "tps"))
+        props_set = parser.readTransformationPropsSet(element, TransformationPropsSet(AUTOSAR.getInstance(), "tps"))
 
         assert props_set.getShortName() == "tps"
         assert props_set.getUuid().getValue() == "5e6f7a8b-9c0d-4bcc-ddee-4a5b6c7d8e9f"
@@ -73,6 +73,6 @@ class TestReadTransformationPropsSet:
         """
         element = ET.fromstring("<TRANSFORMATION-PROPS-SET xmlns='%s'></TRANSFORMATION-PROPS-SET>" % NS)
 
-        props_set = parser.readTransformationPropsSet(element, TransformationPropsSet(None, "tps"))
+        props_set = parser.readTransformationPropsSet(element, TransformationPropsSet(AUTOSAR.getInstance(), "tps"))
 
         assert props_set.getTransformationProps() == []

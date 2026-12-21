@@ -36,7 +36,7 @@ class TestReadSerializationTechnology:
             <PROTOCOL>SOMEIP</PROTOCOL>
             <VERSION>1.0</VERSION>
         </SERIALIZATION-TECHNOLOGY>"""
-        tech = SerializationTechnology(None, "Tech1")
+        tech = SerializationTechnology(AUTOSAR.getInstance(), "Tech1")
         ARXMLParser().readSerializationTechnology(ET.fromstring(xml), tech)
 
         assert tech.getShortName() == "Tech1"
@@ -47,7 +47,7 @@ class TestReadSerializationTechnology:
         xml = f"""<SERIALIZATION-TECHNOLOGY xmlns='{NS}' UUID='{UUID_VALUE}' S='5' T='2025-04-04T00:00:00Z'>
             <SHORT-NAME>Tech1</SHORT-NAME>
         </SERIALIZATION-TECHNOLOGY>"""
-        tech = SerializationTechnology(None, "Tech1")
+        tech = SerializationTechnology(AUTOSAR.getInstance(), "Tech1")
         ARXMLParser().readSerializationTechnology(ET.fromstring(xml), tech)
 
         assert tech.getUuid().getValue() == UUID_VALUE
@@ -56,7 +56,7 @@ class TestReadSerializationTechnology:
 
     def test_read_minimal(self):
         xml = f"""<SERIALIZATION-TECHNOLOGY xmlns='{NS}'><SHORT-NAME>Tech1</SHORT-NAME></SERIALIZATION-TECHNOLOGY>"""
-        tech = SerializationTechnology(None, "Tech1")
+        tech = SerializationTechnology(AUTOSAR.getInstance(), "Tech1")
         ARXMLParser().readSerializationTechnology(ET.fromstring(xml), tech)
 
         assert tech.getProtocol() is None

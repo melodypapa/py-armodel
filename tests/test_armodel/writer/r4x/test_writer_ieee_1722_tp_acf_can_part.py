@@ -89,7 +89,7 @@ class TestWriteIEEE1722TpAcfCanPart:
     """Tests for writeIEEE1722TpAcfCanPart handler (R23-11 IEEE1722TpAcfCanPart, Table 6.294, p.661)."""
 
     def test_children_in_xsd_order(self, writer):
-        part = _fill_part(IEEE1722TpAcfCanPart(None, "CanPart1"))
+        part = _fill_part(IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1"))
 
         parent = _parent()
         writer.writeIEEE1722TpAcfCanPart(parent, part)
@@ -107,7 +107,7 @@ class TestWriteIEEE1722TpAcfCanPart:
         ]
 
     def test_field_values_in_xml(self, writer):
-        part = _fill_part(IEEE1722TpAcfCanPart(None, "CanPart1"))
+        part = _fill_part(IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1"))
 
         parent = _parent()
         writer.writeIEEE1722TpAcfCanPart(parent, part)
@@ -123,7 +123,7 @@ class TestWriteIEEE1722TpAcfCanPart:
         assert sdu_ref.attrib["DEST"] == "PDU-TRIGGERING-REF"
 
     def test_empty_part_writes_only_short_name(self, writer):
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
 
         parent = _parent()
         writer.writeIEEE1722TpAcfCanPart(parent, part)
@@ -131,13 +131,13 @@ class TestWriteIEEE1722TpAcfCanPart:
         assert [element.tag for element in child] == ["SHORT-NAME"]
 
     def test_round_trip(self, writer, parser):
-        part = _fill_part(IEEE1722TpAcfCanPart(None, "CanPart1"))
+        part = _fill_part(IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1"))
 
         parent = _parent()
         writer.writeIEEE1722TpAcfCanPart(parent, part)
         element = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))[0]
 
-        reloaded = IEEE1722TpAcfCanPart(None, "CanPart1")
+        reloaded = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         parser.readIEEE1722TpAcfCanPart(element, reloaded)
         assert reloaded.getCanAddressingMode().getValue() == "EXTENDED"
         assert reloaded.getCanBitRateSwitch().getValue() is True
@@ -157,7 +157,7 @@ class TestWriteIEEE1722TpAcfCanPart:
         class _Bus(IEEE1722TpAcfBus):
             pass
 
-        bus = _Bus(None, "CanBus")
+        bus = _Bus(AUTOSAR.getInstance(), "CanBus")
         part = bus.createIEEE1722TpAcfCanPart("CanPart1")
         part.setCanIdentifier(_pos_int(23))
         sdu_ref = RefType()
@@ -170,7 +170,7 @@ class TestWriteIEEE1722TpAcfCanPart:
         writer.writeIEEE1722TpAcfBus(parent, bus)
         element = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 
-        reloaded = _Bus(None, "CanBus")
+        reloaded = _Bus(AUTOSAR.getInstance(), "CanBus")
         parser.readIEEE1722TpAcfBus(element, reloaded)
         parts = reloaded.getAcfParts()
         assert len(parts) == 1

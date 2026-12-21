@@ -31,15 +31,12 @@ def _parse(xml: str) -> ET.Element:
 
 class TestReadDdsCpISignalToDdsTopicMapping:
     def test_read_full(self):
-        xml = (
-            """
+        xml = """
         <DDS-CP-I-SIGNAL-TO-DDS-TOPIC-MAPPING xmlns="%s">
             <DDS-TOPIC-REF DEST="DDS-CP-TOPIC">/Dds/MyTopic</DDS-TOPIC-REF>
             <I-SIGNAL-REF DEST="I-SIGNAL">/ISignals/MySignal</I-SIGNAL-REF>
         </DDS-CP-I-SIGNAL-TO-DDS-TOPIC-MAPPING>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
         mapping = DdsCpISignalToDdsTopicMapping()
         ARXMLParser().readDdsCpISignalToDdsTopicMapping(element, mapping)
@@ -59,8 +56,7 @@ class TestReadDdsCpISignalToDdsTopicMapping:
         assert mapping.getISignalRef() is None
 
     def test_read_via_system_mapping(self):
-        xml = (
-            """
+        xml = """
         <PARENT xmlns="%s">
             <DDS-I-SIGNAL-TO-TOPIC-MAPPINGS>
                 <DDS-CP-I-SIGNAL-TO-DDS-TOPIC-MAPPING>
@@ -68,11 +64,9 @@ class TestReadDdsCpISignalToDdsTopicMapping:
                 </DDS-CP-I-SIGNAL-TO-DDS-TOPIC-MAPPING>
             </DDS-I-SIGNAL-TO-TOPIC-MAPPINGS>
         </PARENT>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         mapping = system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingDdsISignalToTopicMappings(element, mapping)
 

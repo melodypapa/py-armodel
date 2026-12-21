@@ -99,7 +99,7 @@ class TestWriteFrameMapping:
     def test_gateway_dispatch_writes_frame_mappings_between_ecu_ref_and_ipdu_mappings(self):
         from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Multiplatform import Gateway, IPduMapping
 
-        gateway = Gateway(None, "Gateway")
+        gateway = Gateway(AUTOSAR.getInstance(), "Gateway")
         ecu_ref = RefType()
         ecu_ref.setDest("ECU-INSTANCE")
         ecu_ref.setValue("/Ecu/Ecu_A")

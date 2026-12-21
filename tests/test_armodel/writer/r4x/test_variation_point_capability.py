@@ -50,7 +50,7 @@ class TestVariationPointWriterGate:
         # A plain Identifiable is not VariationPointCapable (the IDENTIFIABLE group
         # carries no VARIATION-POINT and Identifiable adds no anchor): it has no
         # setVariationPoint any more and writeIdentifiable never emits one.
-        probe = _PlainIdentifiable(None, "Plain")
+        probe = _PlainIdentifiable(AUTOSAR.getInstance(), "Plain")
 
         with pytest.raises(AttributeError):
             probe.setVariationPoint(VariationPoint())

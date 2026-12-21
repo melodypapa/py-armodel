@@ -4,6 +4,7 @@ import inspect
 import typing
 from inspect import cleandoc
 
+from armodel import AUTOSAR
 from armodel.models.M2.MSR.Documentation.BlockElements import Caption
 from armodel.models.M2.MSR.Documentation.BlockElements.Figure import LGraphic
 from armodel.models.M2.MSR.Documentation.BlockElements.Formula import MlFormula
@@ -71,7 +72,7 @@ class TestMlFormula:
     def test_ml_formula_set_formula_caption_none_noop(self):
         """setFormulaCaption stores a Caption and ignores None (no overwrite)."""
         formula = MlFormula()
-        caption = Caption(None, "cap")
+        caption = Caption(AUTOSAR.getInstance(), "cap")
 
         result = formula.setFormulaCaption(caption)
         assert formula.getFormulaCaption() is caption

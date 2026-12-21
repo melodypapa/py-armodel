@@ -38,7 +38,7 @@ def parser():
 
 
 def _new_service_resource():
-    resource = CpSoftwareClusterServiceResource(None, "service1")
+    resource = CpSoftwareClusterServiceResource(AUTOSAR.getInstance(), "service1")
     resource.setUuid(String().setValue("1a2b3c4d-5e6f-4aaa-bbbc-2e3f4a5b6c7d"))
     resource.addResourceNeedsRef(RefType().setValue("/Config/Container1").setDest("ECUC-CONTAINER-VALUE"))
     resource.addResourceNeedsRef(RefType().setValue("/Config/Container2").setDest("ECUC-CONTAINER-VALUE"))
@@ -76,7 +76,7 @@ class TestWriteCpSoftwareClusterServiceResource:
         A resource without members emits no reference wrapper.
         """
         element = ET.Element("CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE")
-        writer.writeCpSoftwareClusterServiceResource(element, CpSoftwareClusterServiceResource(None, "service2"))
+        writer.writeCpSoftwareClusterServiceResource(element, CpSoftwareClusterServiceResource(AUTOSAR.getInstance(), "service2"))
 
         assert element.find("RESOURCE-NEEDS-REFS") is None
 
@@ -92,7 +92,7 @@ class TestCpSoftwareClusterServiceResourceRoundTrip:
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
-        resource = parser.readCpSoftwareClusterServiceResource(parsed_element, CpSoftwareClusterServiceResource(None, "service1"))
+        resource = parser.readCpSoftwareClusterServiceResource(parsed_element, CpSoftwareClusterServiceResource(AUTOSAR.getInstance(), "service1"))
 
         assert resource.getShortName() == "service1"
         assert resource.getUuid().getValue() == "1a2b3c4d-5e6f-4aaa-bbbc-2e3f4a5b6c7d"
@@ -110,11 +110,11 @@ class TestCpSoftwareClusterServiceResourceRoundTrip:
         re-parse to empty/None fields.
         """
         element = ET.Element("CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE")
-        writer.writeCpSoftwareClusterServiceResource(element, CpSoftwareClusterServiceResource(None, "service2"))
+        writer.writeCpSoftwareClusterServiceResource(element, CpSoftwareClusterServiceResource(AUTOSAR.getInstance(), "service2"))
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
-        resource = parser.readCpSoftwareClusterServiceResource(parsed_element, CpSoftwareClusterServiceResource(None, "service2"))
+        resource = parser.readCpSoftwareClusterServiceResource(parsed_element, CpSoftwareClusterServiceResource(AUTOSAR.getInstance(), "service2"))
 
         assert resource.getResourceNeedsRefs() == []
         assert resource.getGlobalResourceId() is None

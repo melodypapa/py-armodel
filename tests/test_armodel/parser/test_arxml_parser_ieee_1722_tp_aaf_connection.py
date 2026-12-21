@@ -59,7 +59,7 @@ class TestReadIEEE1722TpAafConnection:
             """,
             root_tag="IEEE-1722-TP-AAF-CONNECTION",
         )
-        connection = IEEE1722TpAafConnection(None, "AafStream")
+        connection = IEEE1722TpAafConnection(AUTOSAR.getInstance(), "AafStream")
         parser.readIEEE1722TpAafConnection(element, connection)
         assert connection.getShortName() == "AafStream"
         assert connection.getMaxTransitTime().getValue() == 0.002
@@ -78,7 +78,7 @@ class TestReadIEEE1722TpAafConnection:
 
     def test_read_ieee_1722_tp_aaf_connection_empty(self, parser):
         element = _snip("", root_tag="IEEE-1722-TP-AAF-CONNECTION")
-        connection = IEEE1722TpAafConnection(None, "AafStream")
+        connection = IEEE1722TpAafConnection(AUTOSAR.getInstance(), "AafStream")
         parser.readIEEE1722TpAafConnection(element, connection)
         assert connection.getAafAes3DataType() is None
         assert connection.getAafFormat() is None

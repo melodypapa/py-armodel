@@ -38,7 +38,7 @@ def _concrete_bus(short_name: str) -> IEEE1722TpAcfBus:
     class _Bus(IEEE1722TpAcfBus):
         pass
 
-    return _Bus(None, short_name)
+    return _Bus(AUTOSAR.getInstance(), short_name)
 
 
 class TestReadIEEE1722TpAcfBus:

@@ -98,7 +98,7 @@ def _assert_full_values(mapping: ISignalToIPduMapping):
 
 class TestWriteISignalToIPduMapping:
     def test_write_empty(self):
-        mapping = ISignalToIPduMapping(None, "Mapping1")
+        mapping = ISignalToIPduMapping(AUTOSAR.getInstance(), "Mapping1")
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeISignalToIPduMapping(parent, mapping)
 
@@ -107,7 +107,7 @@ class TestWriteISignalToIPduMapping:
             assert node.find(tag) is None, tag
 
     def test_write_full_child_order_matches_xsd(self):
-        mapping = ISignalToIPduMapping(None, "Mapping1")
+        mapping = ISignalToIPduMapping(AUTOSAR.getInstance(), "Mapping1")
         _populate(mapping)
 
         parent = ET.Element("PARENT")
@@ -118,7 +118,7 @@ class TestWriteISignalToIPduMapping:
         assert [tag for tag in tags if tag in XSD_CHILD_ORDER] == XSD_CHILD_ORDER
 
     def test_write_full_field_values(self):
-        mapping = ISignalToIPduMapping(None, "Mapping1")
+        mapping = ISignalToIPduMapping(AUTOSAR.getInstance(), "Mapping1")
         _populate(mapping)
 
         parent = ET.Element("PARENT")
@@ -138,24 +138,24 @@ class TestWriteISignalToIPduMapping:
         assert node.find("VARIATION-POINT/SHORT-LABEL").text == "vp_label"
 
     def test_round_trip_full(self):
-        mapping = ISignalToIPduMapping(None, "Mapping1")
+        mapping = ISignalToIPduMapping(AUTOSAR.getInstance(), "Mapping1")
         _populate(mapping)
 
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeISignalToIPduMapping(parent, mapping)
 
-        reloaded = ISignalToIPduMapping(None, "Mapping1")
+        reloaded = ISignalToIPduMapping(AUTOSAR.getInstance(), "Mapping1")
         ARXMLParser().readISignalToIPduMapping(_with_ns(parent)[0], reloaded)
 
         _assert_full_values(reloaded)
 
     def test_round_trip_empty(self):
-        mapping = ISignalToIPduMapping(None, "Mapping1")
+        mapping = ISignalToIPduMapping(AUTOSAR.getInstance(), "Mapping1")
 
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeISignalToIPduMapping(parent, mapping)
 
-        reloaded = ISignalToIPduMapping(None, "Mapping1")
+        reloaded = ISignalToIPduMapping(AUTOSAR.getInstance(), "Mapping1")
         ARXMLParser().readISignalToIPduMapping(_with_ns(parent)[0], reloaded)
 
         assert reloaded.getISignalRef() is None

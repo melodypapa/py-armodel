@@ -53,7 +53,7 @@ class TestReadIEEE1722TpCrfConnection:
             """,
             root_tag="IEEE-1722-TP-CRF-CONNECTION",
         )
-        connection = IEEE1722TpCrfConnection(None, "CrfStream")
+        connection = IEEE1722TpCrfConnection(AUTOSAR.getInstance(), "CrfStream")
         parser.readIEEE1722TpCrfConnection(element, connection)
         assert connection.getShortName() == "CrfStream"
         assert connection.getMaxTransitTime().getValue() == 0.002
@@ -67,7 +67,7 @@ class TestReadIEEE1722TpCrfConnection:
 
     def test_read_ieee_1722_tp_crf_connection_empty(self, parser):
         element = _snip("", root_tag="IEEE-1722-TP-CRF-CONNECTION")
-        connection = IEEE1722TpCrfConnection(None, "CrfStream")
+        connection = IEEE1722TpCrfConnection(AUTOSAR.getInstance(), "CrfStream")
         parser.readIEEE1722TpCrfConnection(element, connection)
         assert connection.getBaseFrequency() is None
         assert connection.getCrfPull() is None

@@ -2,6 +2,7 @@ import typing
 from inspect import cleandoc
 from typing import List, Optional
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, PositiveInteger
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols.IEEE1722Tp.IEEE1722TpAcf import (
@@ -30,7 +31,7 @@ class TestIEEE1722TpAcfLin:
         assert cleandoc(IEEE1722TpAcfLin.__doc__) == "ACF IEEE1722Tp bus used for LIN transport. Tags: atp.Status=candidate atp.recommendedPackage=IEEE1722TpConnections"
 
     def test_concrete(self):
-        bus = IEEE1722TpAcfLin(None, "LinBus")
+        bus = IEEE1722TpAcfLin(AUTOSAR.getInstance(), "LinBus")
         assert bus.getShortName() == "LinBus"
 
     def test_heritage(self):
@@ -38,7 +39,7 @@ class TestIEEE1722TpAcfLin:
         assert issubclass(IEEE1722TpAcfLin, VariationPointCapable)
 
     def test_initialization(self):
-        bus = IEEE1722TpAcfLin(None, "LinBus")
+        bus = IEEE1722TpAcfLin(AUTOSAR.getInstance(), "LinBus")
         assert bus.getBaseFrequency() is None
         assert bus.getFrameSyncEnabled() is None
         assert bus.getTimestampInterval() is None
@@ -47,7 +48,7 @@ class TestIEEE1722TpAcfLin:
         assert bus.getVariationPoint() is None
 
     def test_get_set_base_frequency(self):
-        bus = IEEE1722TpAcfLin(None, "LinBus")
+        bus = IEEE1722TpAcfLin(AUTOSAR.getInstance(), "LinBus")
         value = _pos_int(48000)
         assert bus.setBaseFrequency(value) is bus
         assert bus.getBaseFrequency() is value
@@ -56,7 +57,7 @@ class TestIEEE1722TpAcfLin:
         assert bus.getBaseFrequency() is value
 
     def test_get_set_frame_sync_enabled(self):
-        bus = IEEE1722TpAcfLin(None, "LinBus")
+        bus = IEEE1722TpAcfLin(AUTOSAR.getInstance(), "LinBus")
         value = _bool(True)
         assert bus.setFrameSyncEnabled(value) is bus
         assert bus.getFrameSyncEnabled() is value
@@ -64,7 +65,7 @@ class TestIEEE1722TpAcfLin:
         assert bus.getFrameSyncEnabled() is value
 
     def test_get_set_timestamp_interval(self):
-        bus = IEEE1722TpAcfLin(None, "LinBus")
+        bus = IEEE1722TpAcfLin(AUTOSAR.getInstance(), "LinBus")
         value = _pos_int(4)
         assert bus.setTimestampInterval(value) is bus
         assert bus.getTimestampInterval() is value
@@ -73,7 +74,7 @@ class TestIEEE1722TpAcfLin:
         assert bus.getTimestampInterval() is value
 
     def test_create_acf_part_inherited(self):
-        bus = IEEE1722TpAcfLin(None, "LinBus")
+        bus = IEEE1722TpAcfLin(AUTOSAR.getInstance(), "LinBus")
         part = bus.createIEEE1722TpAcfLinPart("LinPart1")
         assert isinstance(part, IEEE1722TpAcfLinPart)
         assert bus.getAcfParts() == [part]

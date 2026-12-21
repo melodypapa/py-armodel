@@ -63,7 +63,7 @@ class TestWriteIEEE1722TpConfig:
     """Tests for writeIEEE1722TpConfig handler (R23-11 IEEE1722TpConfig, Table 6.274, p.637)."""
 
     def test_children_in_xsd_order(self, writer):
-        config = _fill_config(IEEE1722TpConfig(None, "Ieee1722Config"))
+        config = _fill_config(IEEE1722TpConfig(AUTOSAR.getInstance(), "Ieee1722Config"))
 
         parent = _parent()
         writer.writeIEEE1722TpConfig(parent, config)
@@ -73,7 +73,7 @@ class TestWriteIEEE1722TpConfig:
         assert child_tags == XSD_CHILD_ORDER
 
     def test_field_values_in_xml(self, writer):
-        config = _fill_config(IEEE1722TpConfig(None, "Ieee1722Config"))
+        config = _fill_config(IEEE1722TpConfig(AUTOSAR.getInstance(), "Ieee1722Config"))
 
         parent = _parent()
         writer.writeIEEE1722TpConfig(parent, config)
@@ -86,7 +86,7 @@ class TestWriteIEEE1722TpConfig:
         assert refs[1].text == "/Pkgs/AvConn"
 
     def test_empty_config_writes_no_tp_connections(self, writer):
-        config = IEEE1722TpConfig(None, "Ieee1722Config")
+        config = IEEE1722TpConfig(AUTOSAR.getInstance(), "Ieee1722Config")
 
         parent = _parent()
         writer.writeIEEE1722TpConfig(parent, config)
@@ -95,13 +95,13 @@ class TestWriteIEEE1722TpConfig:
         assert child.find("TP-CONNECTIONS") is None
 
     def test_round_trip(self, writer, parser):
-        config = _fill_config(IEEE1722TpConfig(None, "Ieee1722Config"))
+        config = _fill_config(IEEE1722TpConfig(AUTOSAR.getInstance(), "Ieee1722Config"))
 
         parent = _parent()
         writer.writeIEEE1722TpConfig(parent, config)
         element = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))[0]
 
-        reloaded = IEEE1722TpConfig(None, "Ieee1722Config")
+        reloaded = IEEE1722TpConfig(AUTOSAR.getInstance(), "Ieee1722Config")
         parser.readIEEE1722TpConfig(element, reloaded)
         assert reloaded.getCommunicationClusterRef() is not None
         assert reloaded.getCommunicationClusterRef().getValue() == "/Clusters/EthCh"

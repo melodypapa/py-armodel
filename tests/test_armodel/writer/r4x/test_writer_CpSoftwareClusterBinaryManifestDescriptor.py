@@ -45,7 +45,7 @@ def parser():
 
 
 def _new_descriptor():
-    descriptor = CpSoftwareClusterBinaryManifestDescriptor(None, "manifest1")
+    descriptor = CpSoftwareClusterBinaryManifestDescriptor(AUTOSAR.getInstance(), "manifest1")
     descriptor.setUuid(String().setValue("1a2b3c4d-5e6f-4aaa-bbbc-2e3f4a5b6c7d"))
     descriptor.setCpSoftwareClusterRef(RefType().setValue("/Cluster/Cluster1").setDest("CP-SOFTWARE-CLUSTER"))
     field = descriptor.createMetaDataField("field1")
@@ -123,7 +123,7 @@ class TestWriteCpSoftwareClusterBinaryManifestDescriptor:
         A descriptor without members emits no aggregation wrappers.
         """
         parent = ET.Element("AR-PACKAGE")
-        writer.writeCpSoftwareClusterBinaryManifestDescriptor(parent, CpSoftwareClusterBinaryManifestDescriptor(None, "manifest2"))
+        writer.writeCpSoftwareClusterBinaryManifestDescriptor(parent, CpSoftwareClusterBinaryManifestDescriptor(AUTOSAR.getInstance(), "manifest2"))
 
         element = parent[0]
         assert element.find("CP-SOFTWARE-CLUSTER-REF") is None
@@ -145,7 +145,7 @@ class TestCpSoftwareClusterBinaryManifestDescriptorRoundTrip:
         xml = ET.tostring(parent[0], encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
-        descriptor = parser.readCpSoftwareClusterBinaryManifestDescriptor(parsed_element, CpSoftwareClusterBinaryManifestDescriptor(None, "manifest1"))
+        descriptor = parser.readCpSoftwareClusterBinaryManifestDescriptor(parsed_element, CpSoftwareClusterBinaryManifestDescriptor(AUTOSAR.getInstance(), "manifest1"))
 
         assert descriptor.getShortName() == "manifest1"
         assert descriptor.getUuid().getValue() == "1a2b3c4d-5e6f-4aaa-bbbc-2e3f4a5b6c7d"

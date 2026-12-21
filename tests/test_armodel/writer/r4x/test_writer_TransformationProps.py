@@ -35,7 +35,7 @@ def parser():
 
 
 def _new_props():
-    props = ConcreteTransformationProps(None, "someipProps")
+    props = ConcreteTransformationProps(AUTOSAR.getInstance(), "someipProps")
     props.setUuid(String().setValue("8b2f4e10-1f2a-4d3e-9c5b-0a1b2c3d4e5f"))
     props.setCategory(Identifier().setValue("someip"))
     return props
@@ -59,7 +59,7 @@ class TestWriteTransformationProps:
         An unset Identifiable state emits no content beyond the SHORT-NAME.
         """
         element = ET.Element("USER-DEFINED-TRANSFORMATION-PROPS")
-        writer.writeTransformationProps(element, ConcreteTransformationProps(None, "userDefinedProps"))
+        writer.writeTransformationProps(element, ConcreteTransformationProps(AUTOSAR.getInstance(), "userDefinedProps"))
 
         assert element.find("CATEGORY") is None
         assert element.find("DESC") is None
@@ -75,7 +75,7 @@ class TestTransformationPropsRoundTrip:
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
-        props = parser.readTransformationProps(parsed_element, ConcreteTransformationProps(None, "someipProps"))
+        props = parser.readTransformationProps(parsed_element, ConcreteTransformationProps(AUTOSAR.getInstance(), "someipProps"))
 
         assert props.getShortName() == "someipProps"
         assert props.getUuid().getValue() == "8b2f4e10-1f2a-4d3e-9c5b-0a1b2c3d4e5f"

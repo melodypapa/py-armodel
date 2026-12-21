@@ -37,7 +37,7 @@ def _build_document(element: HwElement):
 
 class TestWriteHwPinVariationPoint:
     def test_variation_point_is_emitted_last(self):
-        hw_pin = HwPin(None, "P1")
+        hw_pin = HwPin(AUTOSAR.getInstance(), "P1")
         hw_pin.addFunctionName("CLK")
         hw_pin.setPackagingPinName("A03")
         hw_pin.setPinNumber(Integer().setValue("42"))
@@ -57,7 +57,7 @@ class TestWriteHwPinVariationPoint:
         ]
 
     def test_no_variation_point_element_when_unset(self):
-        hw_pin = HwPin(None, "P1")
+        hw_pin = HwPin(AUTOSAR.getInstance(), "P1")
         hw_pin.addFunctionName("CLK")
 
         root = ET.Element("ROOT")

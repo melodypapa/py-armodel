@@ -82,7 +82,7 @@ class TestWriteApplicationPartitionToEcuPartitionMapping:
         assert ecu_ref.attrib["DEST"] == "ECU-PARTITION"
 
     def test_variation_point_written_last(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         mapping = system_mapping.createApplicationPartitionToEcuPartitionMapping("ApToEpMapping")
         mapping.setEcuPartitionRef(_ref("/EcuInstances/Ecu1/PARTITIONS/P1", "ECU-PARTITION"))
@@ -128,7 +128,7 @@ class TestWriteApplicationPartitionToEcuPartitionMapping:
         assert reloaded.getEcuPartitionRef().getDest() == "ECU-PARTITION"
 
     def test_round_trip_via_system_mapping(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         mapping = system_mapping.createApplicationPartitionToEcuPartitionMapping("ApToEp1")
         mapping.addApplicationPartitionRef(_ref("/ApplicationPartitions/AP1", "APPLICATION-PARTITION"))
@@ -144,7 +144,7 @@ class TestWriteApplicationPartitionToEcuPartitionMapping:
         assert wrapper is not None
         assert len(wrapper.findall("{%s}APPLICATION-PARTITION-TO-ECU-PARTITION-MAPPING" % NS)) == 1
 
-        reloaded_system = System(parent=None, short_name="sys")
+        reloaded_system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         reloaded_mapping = reloaded_system.createSystemMapping("sm")
         ARXMLParser().readSystemMapping(node, reloaded_mapping)
         mappings = reloaded_mapping.getApplicationPartitionToEcuPartitionMappings()

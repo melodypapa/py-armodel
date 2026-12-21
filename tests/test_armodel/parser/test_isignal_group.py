@@ -54,7 +54,7 @@ def reset_autosar():
 
 class TestReadISignalGroup:
     def test_read_full(self):
-        group = ISignalGroup(None, "ISigGroup1")
+        group = ISignalGroup(AUTOSAR.getInstance(), "ISigGroup1")
         ARXMLParser().readISignalGroup(ET.fromstring(FULL_XML), group)
 
         assert group.getShortName() == "ISigGroup1"
@@ -79,7 +79,7 @@ class TestReadISignalGroup:
         assert isinstance(props_list[2], UserDefinedTransformationISignalProps)
 
     def test_read_minimal(self):
-        group = ISignalGroup(None, "ISigGroup1")
+        group = ISignalGroup(AUTOSAR.getInstance(), "ISigGroup1")
         element = ET.fromstring(f"<I-SIGNAL-GROUP xmlns='{NS}'><SHORT-NAME>ISigGroup1</SHORT-NAME></I-SIGNAL-GROUP>")
         ARXMLParser().readISignalGroup(element, group)
 
@@ -90,7 +90,7 @@ class TestReadISignalGroup:
         assert group.getTransformationISignalProps() == []
 
     def test_read_empty_wrapper_lists(self):
-        group = ISignalGroup(None, "ISigGroup1")
+        group = ISignalGroup(AUTOSAR.getInstance(), "ISigGroup1")
         element = ET.fromstring(
             f"<I-SIGNAL-GROUP xmlns='{NS}'>"
             "<SHORT-NAME>ISigGroup1</SHORT-NAME>"

@@ -2,6 +2,7 @@
 This module contains tests for the AuxillaryObjects module in MSR.DataDictionary.
 """
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, SectionInitializationPolicyType
 from armodel.models.M2.MSR.DataDictionary.AuxillaryObjects import MemoryAllocationKeywordPolicyType, MemorySectionType, SwAddrMethod
 
@@ -72,14 +73,14 @@ class TestSwAddrMethod:
     """
 
     def test_initialization(self):
-        sw_addr_method = SwAddrMethod(None, "test_name")
+        sw_addr_method = SwAddrMethod(AUTOSAR.getInstance(), "test_name")
         assert sw_addr_method.memoryAllocationKeywordPolicy is None
         assert sw_addr_method.options == []
         assert sw_addr_method.sectionInitializationPolicy is None
         assert sw_addr_method.sectionType is None
 
     def test_get_set_memory_allocation_keyword_policy(self):
-        sw_addr_method = SwAddrMethod(None, "test_name")
+        sw_addr_method = SwAddrMethod(AUTOSAR.getInstance(), "test_name")
         policy = MemoryAllocationKeywordPolicyType().setValue(MemoryAllocationKeywordPolicyType.ADDR_METHOD_SHORT_NAME_AND_ALIGNMENT)
 
         result = sw_addr_method.setMemoryAllocationKeywordPolicy(policy)
@@ -91,7 +92,7 @@ class TestSwAddrMethod:
         assert result == sw_addr_method
 
     def test_get_add_options(self):
-        sw_addr_method = SwAddrMethod(None, "test_name")
+        sw_addr_method = SwAddrMethod(AUTOSAR.getInstance(), "test_name")
         option = Identifier().setValue("resetSafe")
 
         result = sw_addr_method.addOption(option)
@@ -99,7 +100,7 @@ class TestSwAddrMethod:
         assert result == sw_addr_method
 
     def test_get_set_section_initialization_policy(self):
-        sw_addr_method = SwAddrMethod(None, "test_name")
+        sw_addr_method = SwAddrMethod(AUTOSAR.getInstance(), "test_name")
         policy = SectionInitializationPolicyType().setValue(SectionInitializationPolicyType.INIT)
 
         result = sw_addr_method.setSectionInitializationPolicy(policy)
@@ -111,7 +112,7 @@ class TestSwAddrMethod:
         assert result == sw_addr_method
 
     def test_get_set_section_type(self):
-        sw_addr_method = SwAddrMethod(None, "test_name")
+        sw_addr_method = SwAddrMethod(AUTOSAR.getInstance(), "test_name")
         section_type = MemorySectionType().setValue(MemorySectionType.VAR)
 
         result = sw_addr_method.setSectionType(section_type)

@@ -76,21 +76,21 @@ def _populate(props: SecureCommunicationFreshnessProps):
 
 class TestWriteSecureCommunicationFreshnessProps:
     def test_write_empty(self):
-        node = _write(SecureCommunicationFreshnessProps(None, "fresh1")).find("SECURE-COMMUNICATION-FRESHNESS-PROPS")
+        node = _write(SecureCommunicationFreshnessProps(AUTOSAR.getInstance(), "fresh1")).find("SECURE-COMMUNICATION-FRESHNESS-PROPS")
 
         assert [child.tag for child in node] == ["SHORT-NAME"]
         for tag in XSD_CHILD_ORDER:
             assert node.find(tag) is None
 
     def test_write_child_order_matches_xsd(self):
-        props = SecureCommunicationFreshnessProps(None, "fresh1")
+        props = SecureCommunicationFreshnessProps(AUTOSAR.getInstance(), "fresh1")
         _populate(props)
 
         node = _write(props).find("SECURE-COMMUNICATION-FRESHNESS-PROPS")
         assert [child.tag for child in node] == ["SHORT-NAME"] + XSD_CHILD_ORDER
 
     def test_write_full_field_values(self):
-        props = SecureCommunicationFreshnessProps(None, "fresh1")
+        props = SecureCommunicationFreshnessProps(AUTOSAR.getInstance(), "fresh1")
         _populate(props)
 
         node = _write(props).find("SECURE-COMMUNICATION-FRESHNESS-PROPS")
@@ -101,11 +101,11 @@ class TestWriteSecureCommunicationFreshnessProps:
         assert node.find("USE-FRESHNESS-TIMESTAMP").text == "true"
 
     def test_round_trip_full(self):
-        props = SecureCommunicationFreshnessProps(None, "fresh1")
+        props = SecureCommunicationFreshnessProps(AUTOSAR.getInstance(), "fresh1")
         _populate(props)
 
         node = _with_ns(_write(props)).find("{%s}SECURE-COMMUNICATION-FRESHNESS-PROPS" % NS)
-        reloaded = SecureCommunicationFreshnessProps(None, "fresh1")
+        reloaded = SecureCommunicationFreshnessProps(AUTOSAR.getInstance(), "fresh1")
         ARXMLParser().readSecureCommunicationFreshnessProps(node, reloaded)
 
         assert reloaded.getShortName() == "fresh1"
@@ -116,7 +116,7 @@ class TestWriteSecureCommunicationFreshnessProps:
         assert reloaded.getUseFreshnessTimestamp().getValue() is True
 
     def test_round_trip_base_level_attributes(self):
-        props = SecureCommunicationFreshnessProps(None, "fresh1")
+        props = SecureCommunicationFreshnessProps(AUTOSAR.getInstance(), "fresh1")
         props.setChecksum(String().setValue("7"))
         props.setTimestamp(DateTime().setValue("2023-01-01T00:00:00+01:00"))
         props.setUuid(String().setValue("DCE:2fac1234-31f8-11b4-a222-08002b34c003"))
@@ -128,7 +128,7 @@ class TestWriteSecureCommunicationFreshnessProps:
         assert node.attrib["UUID"] == "DCE:2fac1234-31f8-11b4-a222-08002b34c003"
         assert node.find("{%s}CATEGORY" % NS).text == "DOIP"
 
-        reloaded = SecureCommunicationFreshnessProps(None, "fresh1")
+        reloaded = SecureCommunicationFreshnessProps(AUTOSAR.getInstance(), "fresh1")
         ARXMLParser().readSecureCommunicationFreshnessProps(node, reloaded)
         assert reloaded.getChecksum().getValue() == "7"
         assert reloaded.getTimestamp().getValue() == "2023-01-01T00:00:00+01:00"

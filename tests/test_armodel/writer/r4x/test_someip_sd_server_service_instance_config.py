@@ -37,7 +37,7 @@ def reset_autosar():
 
 
 def _new_config(short_name="ServerConfig"):
-    config = SomeipSdServerServiceInstanceConfig(None, short_name)
+    config = SomeipSdServerServiceInstanceConfig(AUTOSAR.getInstance(), short_name)
     behavior = InitialSdDelayConfig()
     behavior.setInitialDelayMaxValue(TimeValue().setValue("0.1"))
     behavior.setInitialRepetitionsMax(PositiveInteger().setValue("3"))
@@ -77,7 +77,7 @@ class TestWriteSomeipSdServerServiceInstanceConfig:
 
     def test_write_empty_omits_elements(self):
         package = AUTOSAR.getInstance().createARPackage("Pkg")
-        package.addReferrableElement(SomeipSdServerServiceInstanceConfig(None, "EmptyConfig"))
+        package.addReferrableElement(SomeipSdServerServiceInstanceConfig(AUTOSAR.getInstance(), "EmptyConfig"))
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeARPackageElements(parent, package)
 
@@ -118,7 +118,7 @@ class TestWriteSomeipSdServerServiceInstanceConfig:
         package = AUTOSAR.getInstance().createARPackage("Pkg")
         package.addReferrableElement(_new_config("sd1"))
 
-        address = SocketAddress(parent=None, short_name="sa")
+        address = SocketAddress(parent=AUTOSAR.getInstance(), short_name="sa")
         endpoint = ApplicationEndpoint(parent=address, short_name="ae")
         instance = ProvidedServiceInstance(parent=endpoint, short_name="psi")
         ref = RefType()

@@ -123,6 +123,10 @@ class Referrable(ARObject, ABC):
     def __init__(self, parent: ARObject, short_name: str):
         if type(self) is Referrable:
             raise TypeError("Referrable is an abstract class.")
+        if parent is None:
+            raise TypeError("Referrable requires a non-None parent.")
+        if short_name is None:
+            raise TypeError("Referrable requires a non-None short name.")
 
         super().__init__()
 

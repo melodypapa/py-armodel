@@ -1,5 +1,6 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import (
     EthernetPriorityRegeneration,
@@ -18,7 +19,7 @@ class TestEthernetPriorityRegeneration:
     """Test cases for EthernetPriorityRegeneration (Table 3.74, p.128)."""
 
     def _obj(self):
-        return EthernetPriorityRegeneration(None, "Obj")
+        return EthernetPriorityRegeneration(AUTOSAR.getInstance(), "Obj")
 
     def test_initialization_defaults(self):
         obj = self._obj()

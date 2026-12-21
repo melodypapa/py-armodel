@@ -2,6 +2,7 @@ import typing
 from inspect import cleandoc
 from typing import Optional
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Boolean,
     PositiveInteger,
@@ -32,7 +33,7 @@ class TestIEEE1722TpAafConnection:
         assert issubclass(IEEE1722TpAafConnection, IEEE1722TpAvConnection)
 
     def test_initialization(self):
-        connection = IEEE1722TpAafConnection(None, "AafStream")
+        connection = IEEE1722TpAafConnection(AUTOSAR.getInstance(), "AafStream")
         assert connection.getMaxTransitTime() is None
         assert connection.getSduRefs() == []
         assert connection.getAafAes3DataType() is None
@@ -47,7 +48,7 @@ class TestIEEE1722TpAafConnection:
         assert connection.getStreamsPerFrame() is None
 
     def test_get_set_own_attributes(self):
-        connection = IEEE1722TpAafConnection(None, "AafStream")
+        connection = IEEE1722TpAafConnection(AUTOSAR.getInstance(), "AafStream")
 
         aes3_data_type = IEEE1722TpAafAes3DataTypeEnum()
         aes3_data_type.setValue(IEEE1722TpAafAes3DataTypeEnum.ENUM_PCM)

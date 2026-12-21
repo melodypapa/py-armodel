@@ -39,7 +39,7 @@ class TestReadSignalBasedMethodToISignalTriggeringMapping:
             <METHOD-REF DEST='CLIENT-SERVER-OPERATION'>/Interfaces/Svc/Operations/op</METHOD-REF>
             <RETURN-SIGNAL-TRIGGERING-REF DEST='I-SIGNAL-TRIGGERING'>/Triggerings/Return</RETURN-SIGNAL-TRIGGERING-REF>
         </SIGNAL-BASED-METHOD-TO-I-SIGNAL-TRIGGERING-MAPPING>"""
-        mapping = SignalBasedMethodToISignalTriggeringMapping(None, "Mapping1")
+        mapping = SignalBasedMethodToISignalTriggeringMapping(AUTOSAR.getInstance(), "Mapping1")
         ARXMLParser().readSignalBasedMethodToISignalTriggeringMapping(ET.fromstring(xml), mapping)
 
         assert mapping.getShortName() == "Mapping1"
@@ -54,7 +54,7 @@ class TestReadSignalBasedMethodToISignalTriggeringMapping:
         xml = f"""<SIGNAL-BASED-METHOD-TO-I-SIGNAL-TRIGGERING-MAPPING xmlns='{NS}' UUID='{UUID_VALUE}' S='5' T='2025-04-04T00:00:00Z'>
             <SHORT-NAME>Mapping1</SHORT-NAME>
         </SIGNAL-BASED-METHOD-TO-I-SIGNAL-TRIGGERING-MAPPING>"""
-        mapping = SignalBasedMethodToISignalTriggeringMapping(None, "Mapping1")
+        mapping = SignalBasedMethodToISignalTriggeringMapping(AUTOSAR.getInstance(), "Mapping1")
         ARXMLParser().readSignalBasedMethodToISignalTriggeringMapping(ET.fromstring(xml), mapping)
 
         assert mapping.getUuid().getValue() == UUID_VALUE
@@ -65,7 +65,7 @@ class TestReadSignalBasedMethodToISignalTriggeringMapping:
         xml = f"""<SIGNAL-BASED-METHOD-TO-I-SIGNAL-TRIGGERING-MAPPING xmlns='{NS}'>
             <SHORT-NAME>Mapping1</SHORT-NAME>
         </SIGNAL-BASED-METHOD-TO-I-SIGNAL-TRIGGERING-MAPPING>"""
-        mapping = SignalBasedMethodToISignalTriggeringMapping(None, "Mapping1")
+        mapping = SignalBasedMethodToISignalTriggeringMapping(AUTOSAR.getInstance(), "Mapping1")
         ARXMLParser().readSignalBasedMethodToISignalTriggeringMapping(ET.fromstring(xml), mapping)
 
         assert mapping.getCallSignalTriggeringRef() is None

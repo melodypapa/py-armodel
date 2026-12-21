@@ -31,8 +31,7 @@ def _parse(xml: str) -> ET.Element:
 
 class TestReadEcuResourceEstimation:
     def test_read_full(self):
-        xml = (
-            """
+        xml = """
         <ECU-RESOURCE-ESTIMATION xmlns="%s">
             <INTRODUCTION>
                 <P>Intro text</P>
@@ -48,9 +47,7 @@ class TestReadEcuResourceEstimation:
                 <SW-COMP-TO-ECU-MAPPING-REF DEST="SWC-TO-ECU-MAPPING">/System/Mappings/SwcToEcu1</SW-COMP-TO-ECU-MAPPING-REF>
             </SW-COMP-TO-ECU-MAPPING-REFS>
         </ECU-RESOURCE-ESTIMATION>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
         estimation = EcuResourceEstimation()
         ARXMLParser().readEcuResourceEstimation(element, estimation)
@@ -82,8 +79,7 @@ class TestReadEcuResourceEstimation:
         assert estimation.getSwCompToEcuMappingRefs() == []
 
     def test_read_via_system_mapping(self):
-        xml = (
-            """
+        xml = """
         <PARENT xmlns="%s">
             <RESOURCE-ESTIMATIONS>
                 <ECU-RESOURCE-ESTIMATION>
@@ -91,11 +87,9 @@ class TestReadEcuResourceEstimation:
                 </ECU-RESOURCE-ESTIMATION>
             </RESOURCE-ESTIMATIONS>
         </PARENT>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         mapping = system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingResourceEstimations(element, mapping)
 

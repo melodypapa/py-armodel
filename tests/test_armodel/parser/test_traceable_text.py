@@ -2,6 +2,7 @@
 
 import xml.etree.ElementTree as ET
 
+from armodel import AUTOSAR
 from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import TraceableText
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -18,7 +19,7 @@ class TestTraceableTextReader:
             "</ROOT>"
         )
 
-        traceable_text = TraceableText(None, "REQ-1")
+        traceable_text = TraceableText(AUTOSAR.getInstance(), "REQ-1")
         parser = ARXMLParser()
         parser.readTraceableText(parser.find(element, "TRACE"), traceable_text)
 
@@ -43,7 +44,7 @@ class TestTraceableTextReader:
             "</ROOT>"
         )
 
-        traceable_text = TraceableText(None, "REQ-2")
+        traceable_text = TraceableText(AUTOSAR.getInstance(), "REQ-2")
         parser = ARXMLParser()
         parser.readTraceableText(parser.find(element, "TRACE"), traceable_text)
 

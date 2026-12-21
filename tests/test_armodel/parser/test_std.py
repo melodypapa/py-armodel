@@ -2,6 +2,7 @@
 
 import xml.etree.ElementTree as ET
 
+from armodel import AUTOSAR
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Std
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -13,7 +14,7 @@ class TestStdParser:
         )
         parser = ARXMLParser()
         element = parser.find(parent, "STD")
-        std = Std(None, parser.getShortName(element))
+        std = Std(AUTOSAR.getInstance(), parser.getShortName(element))
 
         parser.readStd(element, std)
 
@@ -28,7 +29,7 @@ class TestStdParser:
         parent = ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0"><STD DATE="2026-09-12" POSITION="section 1" STATE="final" SUBTITLE="standard"/></PARENT>')
         parser = ARXMLParser()
         element = parser.find(parent, "STD")
-        std = Std(None, "STD")
+        std = Std(AUTOSAR.getInstance(), "STD")
 
         parser.readStd(element, std)
 

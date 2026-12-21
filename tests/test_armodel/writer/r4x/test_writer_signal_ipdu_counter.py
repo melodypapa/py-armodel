@@ -129,7 +129,7 @@ class TestWriteSignalIPduCounter:
         assert reloaded.getPduCounterThreshold() is None
 
     def test_write_isignal_ipdu_pdu_counters_wrapper(self):
-        ipdu = ISignalIPdu(None, "IPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "IPdu1")
         counter = SignalIPduCounter()
         _populate(counter)
         ipdu.setPduCounter(counter)

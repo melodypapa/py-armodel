@@ -36,7 +36,7 @@ def parser():
 
 
 def _new_slave():
-    slave = UserDefinedGlobalTimeSlave(None, "userDefinedSlave")
+    slave = UserDefinedGlobalTimeSlave(AUTOSAR.getInstance(), "userDefinedSlave")
     slave.setUuid(String().setValue("5e6f7a8b-9c0d-4bcc-ddee-4a5b6c7d8e9f"))
     ref = RefType()
     ref.setValue("/Clusters/Cluster1/Connector6")
@@ -73,7 +73,7 @@ class TestWriteUserDefinedGlobalTimeSlave:
         An unset slave emits no group content beyond the SHORT-NAME and no VARIATION-POINT.
         """
         element = ET.Element("USER-DEFINED-GLOBAL-TIME-SLAVE")
-        writer.writeUserDefinedGlobalTimeSlave(element, UserDefinedGlobalTimeSlave(None, "userDefinedSlave"))
+        writer.writeUserDefinedGlobalTimeSlave(element, UserDefinedGlobalTimeSlave(AUTOSAR.getInstance(), "userDefinedSlave"))
 
         assert [child.tag for child in element] == ["SHORT-NAME"]
         assert element.find("VARIATION-POINT") is None
@@ -89,7 +89,7 @@ class TestUserDefinedGlobalTimeSlaveRoundTrip:
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
-        slave = parser.readUserDefinedGlobalTimeSlave(parsed_element, UserDefinedGlobalTimeSlave(None, "userDefinedSlave"))
+        slave = parser.readUserDefinedGlobalTimeSlave(parsed_element, UserDefinedGlobalTimeSlave(AUTOSAR.getInstance(), "userDefinedSlave"))
 
         assert slave.getShortName() == "userDefinedSlave"
         assert slave.getUuid().getValue() == "5e6f7a8b-9c0d-4bcc-ddee-4a5b6c7d8e9f"

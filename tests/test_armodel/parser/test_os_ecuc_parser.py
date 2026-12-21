@@ -104,7 +104,7 @@ def _copy_children(target, blueprint):
 
 
 def _container(short_name, definition_name, parameters=(), references=(), sub_containers=()):
-    container = Container(None, short_name)
+    container = Container(AUTOSAR.getInstance(), short_name)
     container.setDefinitionRef(_ref("/TS/Os/" + definition_name))
     for parameter in parameters:
         container.addParameterValue(parameter)

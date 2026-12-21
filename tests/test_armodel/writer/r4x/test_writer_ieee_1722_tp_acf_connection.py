@@ -84,7 +84,7 @@ class TestWriteIEEE1722TpAcfConnection:
     """Tests for writeIEEE1722TpAcfConnection handler (R23-11 IEEE1722TpAcfConnection, Table 6.290, p.657)."""
 
     def test_children_in_xsd_order(self, writer):
-        connection = _fill_connection(IEEE1722TpAcfConnection(None, "AcfStream"))
+        connection = _fill_connection(IEEE1722TpAcfConnection(AUTOSAR.getInstance(), "AcfStream"))
 
         parent = _parent()
         writer.writeIEEE1722TpAcfConnection(parent, connection)
@@ -94,7 +94,7 @@ class TestWriteIEEE1722TpAcfConnection:
         assert child_tags == XSD_CHILD_ORDER
 
     def test_field_values_in_xml(self, writer):
-        connection = _fill_connection(IEEE1722TpAcfConnection(None, "AcfStream"))
+        connection = _fill_connection(IEEE1722TpAcfConnection(AUTOSAR.getInstance(), "AcfStream"))
 
         parent = _parent()
         writer.writeIEEE1722TpAcfConnection(parent, connection)
@@ -111,7 +111,7 @@ class TestWriteIEEE1722TpAcfConnection:
         assert child.find("MIXED-BUS-TYPE-COLLECTION").text == "true"
 
     def test_empty_connection_writes_only_identifiable(self, writer):
-        connection = IEEE1722TpAcfConnection(None, "AcfStream")
+        connection = IEEE1722TpAcfConnection(AUTOSAR.getInstance(), "AcfStream")
 
         parent = _parent()
         writer.writeIEEE1722TpAcfConnection(parent, connection)
@@ -120,13 +120,13 @@ class TestWriteIEEE1722TpAcfConnection:
         assert [element.tag for element in child] == ["SHORT-NAME"]
 
     def test_round_trip(self, writer, parser):
-        connection = _fill_connection(IEEE1722TpAcfConnection(None, "AcfStream"))
+        connection = _fill_connection(IEEE1722TpAcfConnection(AUTOSAR.getInstance(), "AcfStream"))
 
         parent = _parent()
         writer.writeIEEE1722TpAcfConnection(parent, connection)
         element = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))[0]
 
-        reloaded = IEEE1722TpAcfConnection(None, "AcfStream")
+        reloaded = IEEE1722TpAcfConnection(AUTOSAR.getInstance(), "AcfStream")
         parser.readIEEE1722TpAcfConnection(element, reloaded)
         buses = reloaded.getAcfTransportedBuses()
         assert len(buses) == 2

@@ -1,12 +1,13 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import TimeValue
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.BusMirror import BusMirrorChannelMapping, BusMirrorChannelMappingFlexray
 
 
 class TestBusMirrorChannelMappingFlexray:
     def test_initialization(self):
-        mapping = BusMirrorChannelMappingFlexray(None, "FlexrayMapping")
+        mapping = BusMirrorChannelMappingFlexray(AUTOSAR.getInstance(), "FlexrayMapping")
 
         assert isinstance(mapping, BusMirrorChannelMapping)
         assert mapping.getShortName() == "FlexrayMapping"
@@ -14,7 +15,7 @@ class TestBusMirrorChannelMappingFlexray:
         assert mapping.getMirroringProtocol() is None
 
     def test_get_set_transmission_deadline(self):
-        mapping = BusMirrorChannelMappingFlexray(None, "FlexrayMapping")
+        mapping = BusMirrorChannelMappingFlexray(AUTOSAR.getInstance(), "FlexrayMapping")
         deadline = TimeValue().setValue("0.5")
 
         assert mapping.setTransmissionDeadline(deadline) is mapping

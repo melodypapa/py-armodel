@@ -92,7 +92,7 @@ class TestWritePermissibleSignalPath:
         assert len(reloaded.getSignals()) == 1
 
     def test_round_trip_via_system_mapping(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         path = PermissibleSignalPath()
         path.addPhysicalChannelRef(_ref("/Topology/Cluster/Lin1", "LIN-PHYSICAL-CHANNEL"))
@@ -105,7 +105,7 @@ class TestWritePermissibleSignalPath:
         assert wrapper is not None
         assert wrapper.find("PERMISSIBLE-SIGNAL-PATH") is not None
 
-        reloaded_system = System(parent=None, short_name="sys")
+        reloaded_system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         reloaded_mapping = reloaded_system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingSignalPathConstraints(_with_ns(parent), reloaded_mapping)
         constraints = reloaded_mapping.getSignalPathConstraints()

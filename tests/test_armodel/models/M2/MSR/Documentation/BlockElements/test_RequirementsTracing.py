@@ -1,5 +1,6 @@
 """This module contains tests for the RequirementsTracing module."""
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.DocumentationOnM1 import StandardNameEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, RefType, String
@@ -22,13 +23,13 @@ class TestTraceableText:
 
     def test_traceable_text_initialization(self):
         """Test that a TraceableText object can be initialized with default values."""
-        traceable_text = TraceableText(None, "TraceableText")
+        traceable_text = TraceableText(AUTOSAR.getInstance(), "TraceableText")
         assert traceable_text.text is None
         assert traceable_text.traceRefs == []
 
     def test_traceable_text_text_methods(self):
         """Test the text getter and setter."""
-        traceable_text = TraceableText(None, "TraceableText")
+        traceable_text = TraceableText(AUTOSAR.getInstance(), "TraceableText")
         text = DocumentationBlock()
 
         result = traceable_text.setText(text)
@@ -40,7 +41,7 @@ class TestTraceableText:
 
     def test_traceable_text_trace_refs_methods(self):
         """Test the traceRefs getter and addTraceRef."""
-        traceable_text = TraceableText(None, "TraceableText")
+        traceable_text = TraceableText(AUTOSAR.getInstance(), "TraceableText")
         trace_ref = RefType()
 
         result = traceable_text.addTraceRef(trace_ref)
@@ -56,7 +57,7 @@ class TestStructuredReq:
 
     def test_structured_req_initialization(self):
         """Test that a StructuredReq object can be initialized with default values."""
-        structured_req = StructuredReq(None, "StructuredReq")
+        structured_req = StructuredReq(AUTOSAR.getInstance(), "StructuredReq")
         assert structured_req.date is None
         assert structured_req.appliesTos == []
         assert structured_req.importance is None
@@ -73,7 +74,7 @@ class TestStructuredReq:
 
     def test_structured_req_date_methods(self):
         """Test the date getter and setter."""
-        structured_req = StructuredReq(None, "StructuredReq")
+        structured_req = StructuredReq(AUTOSAR.getInstance(), "StructuredReq")
         date = DateTime().setValue("2023-11-01")
 
         result = structured_req.setDate(date)
@@ -85,7 +86,7 @@ class TestStructuredReq:
 
     def test_structured_req_applies_to_methods(self):
         """Test the appliesTo getter and addAppliesTo."""
-        structured_req = StructuredReq(None, "StructuredReq")
+        structured_req = StructuredReq(AUTOSAR.getInstance(), "StructuredReq")
         applies_to = StandardNameEnum().setValue("AP")
 
         result = structured_req.addAppliesTo(applies_to)
@@ -97,7 +98,7 @@ class TestStructuredReq:
 
     def test_structured_req_description_methods(self):
         """Test the description getter and setter."""
-        structured_req = StructuredReq(None, "StructuredReq")
+        structured_req = StructuredReq(AUTOSAR.getInstance(), "StructuredReq")
         description = DocumentationBlock()
 
         result = structured_req.setDescription(description)
@@ -109,7 +110,7 @@ class TestStructuredReq:
 
     def test_structured_req_importance_methods(self):
         """Test the importance getter and setter."""
-        structured_req = StructuredReq(None, "StructuredReq")
+        structured_req = StructuredReq(AUTOSAR.getInstance(), "StructuredReq")
         importance = String().setValue("HIGH")
 
         result = structured_req.setImportance(importance)
@@ -121,7 +122,7 @@ class TestStructuredReq:
 
     def test_structured_req_issued_by_methods(self):
         """Test the issuedBy getter and setter."""
-        structured_req = StructuredReq(None, "StructuredReq")
+        structured_req = StructuredReq(AUTOSAR.getInstance(), "StructuredReq")
         issued_by = String().setValue("AUTOSAR")
 
         result = structured_req.setIssuedBy(issued_by)
@@ -133,7 +134,7 @@ class TestStructuredReq:
 
     def test_structured_req_type_methods(self):
         """Test the type getter and setter."""
-        structured_req = StructuredReq(None, "StructuredReq")
+        structured_req = StructuredReq(AUTOSAR.getInstance(), "StructuredReq")
         req_type = String().setValue("enhancement")
 
         result = structured_req.setType(req_type)
@@ -145,7 +146,7 @@ class TestStructuredReq:
 
     def test_structured_req_rationale_methods(self):
         """Test the rationale getter and setter."""
-        structured_req = StructuredReq(None, "StructuredReq")
+        structured_req = StructuredReq(AUTOSAR.getInstance(), "StructuredReq")
         rationale = DocumentationBlock()
 
         result = structured_req.setRationale(rationale)
@@ -157,7 +158,7 @@ class TestStructuredReq:
 
     def test_structured_req_dependencies_methods(self):
         """Test the dependencies getter and setter."""
-        structured_req = StructuredReq(None, "StructuredReq")
+        structured_req = StructuredReq(AUTOSAR.getInstance(), "StructuredReq")
         dependencies = DocumentationBlock()
 
         result = structured_req.setDependencies(dependencies)
@@ -169,7 +170,7 @@ class TestStructuredReq:
 
     def test_structured_req_use_case_methods(self):
         """Test the useCase getter and setter."""
-        structured_req = StructuredReq(None, "StructuredReq")
+        structured_req = StructuredReq(AUTOSAR.getInstance(), "StructuredReq")
         use_case = DocumentationBlock()
 
         result = structured_req.setUseCase(use_case)
@@ -181,7 +182,7 @@ class TestStructuredReq:
 
     def test_structured_req_conflicts_methods(self):
         """Test the conflicts getter and setter."""
-        structured_req = StructuredReq(None, "StructuredReq")
+        structured_req = StructuredReq(AUTOSAR.getInstance(), "StructuredReq")
         conflicts = DocumentationBlock()
 
         result = structured_req.setConflicts(conflicts)
@@ -193,7 +194,7 @@ class TestStructuredReq:
 
     def test_structured_req_supporting_material_methods(self):
         """Test the supportingMaterial getter and setter."""
-        structured_req = StructuredReq(None, "StructuredReq")
+        structured_req = StructuredReq(AUTOSAR.getInstance(), "StructuredReq")
         supporting_material = DocumentationBlock()
 
         result = structured_req.setSupportingMaterial(supporting_material)
@@ -205,7 +206,7 @@ class TestStructuredReq:
 
     def test_structured_req_remark_methods(self):
         """Test the remark getter and setter."""
-        structured_req = StructuredReq(None, "StructuredReq")
+        structured_req = StructuredReq(AUTOSAR.getInstance(), "StructuredReq")
         remark = DocumentationBlock()
 
         result = structured_req.setRemark(remark)
@@ -217,7 +218,7 @@ class TestStructuredReq:
 
     def test_structured_req_tested_item_refs_methods(self):
         """Test the testedItemRefs getter and addTestedItemRef."""
-        structured_req = StructuredReq(None, "StructuredReq")
+        structured_req = StructuredReq(AUTOSAR.getInstance(), "StructuredReq")
         tested_item_ref = RefType()
 
         result = structured_req.addTestedItemRef(tested_item_ref)
@@ -229,7 +230,7 @@ class TestStructuredReq:
 
     def test_structured_req_inherited_variation_point(self):
         """Test the inherited variationPoint member declared by the StructuredReq XSD group."""
-        structured_req = StructuredReq(None, "StructuredReq")
+        structured_req = StructuredReq(AUTOSAR.getInstance(), "StructuredReq")
         variation_point = VariationPoint()
 
         result = structured_req.setVariationPoint(variation_point)
@@ -266,8 +267,8 @@ class TestTraceableTable:
 
     def test_traceable_table_initialization(self):
         """Test that a TraceableTable object can be initialized with default values."""
-        traceable_table = TraceableTable(None, "TraceableTable")
-        assert traceable_table.parent is None
+        traceable_table = TraceableTable(AUTOSAR.getInstance(), "TraceableTable")
+        assert traceable_table.parent is AUTOSAR.getInstance()
         assert traceable_table.shortName == "TraceableTable"
         assert traceable_table.table is None
         assert traceable_table.traceRefs == []
@@ -278,7 +279,7 @@ class TestTraceableTable:
 
     def test_traceable_table_table_methods(self):
         """Test the table getter and setter."""
-        traceable_table = TraceableTable(None, "TraceableTable")
+        traceable_table = TraceableTable(AUTOSAR.getInstance(), "TraceableTable")
         table = Table()
 
         result = traceable_table.setTable(table)
@@ -290,7 +291,7 @@ class TestTraceableTable:
 
     def test_traceable_table_inherited_trace_refs_methods(self):
         """Test the inherited traceRefs getter and addTraceRef from Traceable."""
-        traceable_table = TraceableTable(None, "TraceableTable")
+        traceable_table = TraceableTable(AUTOSAR.getInstance(), "TraceableTable")
         trace_ref = RefType()
 
         result = traceable_table.addTraceRef(trace_ref)

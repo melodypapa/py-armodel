@@ -30,8 +30,7 @@ def _parse(xml: str) -> ET.Element:
 
 class TestReadRteEventInCompositionSeparation:
     def test_read_full(self):
-        xml = (
-            """
+        xml = """
         <RTE-EVENT-IN-COMPOSITION-SEPARATION xmlns="%s">
             <SHORT-NAME>Sep1</SHORT-NAME>
             <RTE-EVENT-IREFS>
@@ -44,11 +43,9 @@ class TestReadRteEventInCompositionSeparation:
                 </RTE-EVENT-IREF>
             </RTE-EVENT-IREFS>
         </RTE-EVENT-IN-COMPOSITION-SEPARATION>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        separation = RteEventInCompositionSeparation(None, "Sep1")
+        separation = RteEventInCompositionSeparation(AUTOSAR.getInstance(), "Sep1")
         ARXMLParser().readRteEventInCompositionSeparation(element, separation)
 
         assert separation.getShortName() == "Sep1"
@@ -59,16 +56,13 @@ class TestReadRteEventInCompositionSeparation:
         assert irefs[1].getTargetRteEventRef().getValue() == "/Comps/SwcB/Ev2"
 
     def test_read_empty(self):
-        xml = (
-            """
+        xml = """
         <RTE-EVENT-IN-COMPOSITION-SEPARATION xmlns="%s">
             <SHORT-NAME>Sep1</SHORT-NAME>
         </RTE-EVENT-IN-COMPOSITION-SEPARATION>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        separation = RteEventInCompositionSeparation(None, "Sep1")
+        separation = RteEventInCompositionSeparation(AUTOSAR.getInstance(), "Sep1")
         ARXMLParser().readRteEventInCompositionSeparation(element, separation)
 
         assert separation.getRteEventIRefs() == []

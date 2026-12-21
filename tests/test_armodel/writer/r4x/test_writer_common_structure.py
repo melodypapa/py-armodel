@@ -492,7 +492,7 @@ class TestSetMlFormula:
     def test_writes_full_formula(self, writer):
         parent = _parent()
         formula = MlFormula()
-        caption = Caption(None, "cap")
+        caption = Caption(AUTOSAR.getInstance(), "cap")
         formula.setFormulaCaption(caption)
         l_graphic = LGraphic()
         graphic = Graphic()
@@ -534,7 +534,7 @@ class TestSetMlFormula:
         """Rule 0020: the XSD group ML-FORMULA carries VARIATION-POINT at xml.sequenceOffset=10000, so setMlFormula must emit it after every attribute child (XSD order: 20, 30, 50, 60, 80, 10000)."""
         parent = _parent()
         formula = MlFormula()
-        formula.setFormulaCaption(Caption(None, "cap"))
+        formula.setFormulaCaption(Caption(AUTOSAR.getInstance(), "cap"))
         formula.addLGraphic(LGraphic())
         formula.setVerbatim(MultiLanguageVerbatim())
         formula.setTexMath(MultiLanguagePlainText())
@@ -577,7 +577,7 @@ class TestSetMlFormula:
 class TestSetCaption:
     def test_writes_full_caption(self, writer):
         parent = _parent()
-        caption = Caption(None, "cap")
+        caption = Caption(AUTOSAR.getInstance(), "cap")
         desc = MultiLanguageOverviewParagraph()
         l2 = LOverviewParagraph()
         l2.l = "en"

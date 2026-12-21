@@ -54,7 +54,7 @@ def _index(value):
 
 
 def _make_container(short_name):
-    values = EcucModuleConfigurationValues(None, "mcv")
+    values = EcucModuleConfigurationValues(AUTOSAR.getInstance(), "mcv")
     return values.createContainer(short_name)
 
 
@@ -93,7 +93,7 @@ class TestEcucIndexableValueReadWrite:
         assert "<INDEX>7</INDEX>" in inner
         assert inner.index("<INDEX>") < inner.index("<DEFINITION-REF")
 
-        reloaded = EcucContainerValue(None, "cv")
+        reloaded = EcucContainerValue(AUTOSAR.getInstance(), "cv")
         parser.readEcucContainerValue(_ns_wrap(parent)[0], reloaded)
         assert reloaded.getDefinitionRef() is not None
         assert reloaded.getDefinitionRef().getValue() == "/EcucDefs/Os/OsOS"
@@ -148,6 +148,6 @@ class TestEcucIndexableValueReadWrite:
         assert container_element is not None
         assert container_element.find("INDEX") is None
 
-        reloaded = EcucContainerValue(None, "cv")
+        reloaded = EcucContainerValue(AUTOSAR.getInstance(), "cv")
         parser.readEcucContainerValue(_ns_wrap(parent)[0], reloaded)
         assert reloaded.getIndex() is None

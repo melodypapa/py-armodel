@@ -95,7 +95,7 @@ class TestWriteTriggerToSignalMapping:
         assert reloaded.getSystemSignalRef().getValue() == "/System/TrigSignal"
 
     def test_round_trip_via_system_mapping(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         mapping = TriggerToSignalMapping()
         mapping.setSystemSignalRef(_ref("/System/TrigSignal", "SYSTEM-SIGNAL"))
@@ -108,7 +108,7 @@ class TestWriteTriggerToSignalMapping:
         assert wrapper is not None
         assert wrapper.find("TRIGGER-TO-SIGNAL-MAPPING") is not None
 
-        reloaded_system = System(parent=None, short_name="sys")
+        reloaded_system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         reloaded_mapping = reloaded_system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingDataMappings(_with_ns(parent), reloaded_mapping)
         data_mappings = reloaded_mapping.getDataMappings()

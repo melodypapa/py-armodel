@@ -8,6 +8,7 @@ Spec: AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 11.17, p.913
 import inspect
 import typing
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import (
     ARElement,
     ARPackage,
@@ -41,7 +42,7 @@ class TestCpSoftwareClusterBinaryManifestDescriptor:
     SOFTWARE_CLUSTER_ID_NOTE = "This attribute represents the value of the id of the corresponding CP software cluster. This id is assigned by an integrator, but may also be copied from CpSoftwareCluster.softwareClusterId if available."
 
     def _create_descriptor(self) -> CpSoftwareClusterBinaryManifestDescriptor:
-        return CpSoftwareClusterBinaryManifestDescriptor(None, "Manifest1")
+        return CpSoftwareClusterBinaryManifestDescriptor(AUTOSAR.getInstance(), "Manifest1")
 
     def test_is_arelement_subclass(self):
         """
@@ -252,7 +253,7 @@ class TestCpSoftwareClusterBinaryManifestDescriptor:
         Test the ARPackage.createCpSoftwareClusterBinaryManifestDescriptor factory
         registers the element and duplicate-protects by type.
         """
-        package = ARPackage(None, "Package1")
+        package = ARPackage(AUTOSAR.getInstance(), "Package1")
         descriptor = package.createCpSoftwareClusterBinaryManifestDescriptor("Manifest1")
         assert isinstance(descriptor, CpSoftwareClusterBinaryManifestDescriptor)
         assert descriptor.getParent() is package

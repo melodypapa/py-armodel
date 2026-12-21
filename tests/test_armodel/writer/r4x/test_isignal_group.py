@@ -68,7 +68,7 @@ def _populate(group: ISignalGroup):
 
 class TestWriteISignalGroup:
     def test_write_empty(self):
-        group = ISignalGroup(None, "ISigGroup1")
+        group = ISignalGroup(AUTOSAR.getInstance(), "ISigGroup1")
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeISignalGroup(parent, group)
 
@@ -79,7 +79,7 @@ class TestWriteISignalGroup:
         assert node.find("TRANSFORMATION-I-SIGNAL-PROPSS") is None
 
     def test_write_full_child_order_matches_xsd(self):
-        group = ISignalGroup(None, "ISigGroup1")
+        group = ISignalGroup(AUTOSAR.getInstance(), "ISigGroup1")
         _populate(group)
 
         parent = ET.Element("PARENT")
@@ -90,7 +90,7 @@ class TestWriteISignalGroup:
         assert [tag for tag in tags if tag in XSD_CHILD_ORDER] == XSD_CHILD_ORDER
 
     def test_write_full_field_values(self):
-        group = ISignalGroup(None, "ISigGroup1")
+        group = ISignalGroup(AUTOSAR.getInstance(), "ISigGroup1")
         _populate(group)
 
         parent = ET.Element("PARENT")
@@ -120,13 +120,13 @@ class TestWriteISignalGroup:
         assert wrapper.find("END-TO-END-TRANSFORMATION-I-SIGNAL-PROPS/END-TO-END-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS/END-TO-END-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL/DATA-LENGTH").text == "64"
 
     def test_round_trip_full(self):
-        group = ISignalGroup(None, "ISigGroup1")
+        group = ISignalGroup(AUTOSAR.getInstance(), "ISigGroup1")
         _populate(group)
 
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeISignalGroup(parent, group)
 
-        reloaded = ISignalGroup(None, "ISigGroup1")
+        reloaded = ISignalGroup(AUTOSAR.getInstance(), "ISigGroup1")
         ARXMLParser().readISignalGroup(_with_ns(parent)[0], reloaded)
 
         assert reloaded.getShortName() == "ISigGroup1"
@@ -151,12 +151,12 @@ class TestWriteISignalGroup:
         assert isinstance(props_list[2], UserDefinedTransformationISignalProps)
 
     def test_round_trip_empty(self):
-        group = ISignalGroup(None, "ISigGroup1")
+        group = ISignalGroup(AUTOSAR.getInstance(), "ISigGroup1")
 
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeISignalGroup(parent, group)
 
-        reloaded = ISignalGroup(None, "ISigGroup1")
+        reloaded = ISignalGroup(AUTOSAR.getInstance(), "ISigGroup1")
         ARXMLParser().readISignalGroup(_with_ns(parent)[0], reloaded)
 
         assert reloaded.getComBasedSignalGroupTransformationRef() is None

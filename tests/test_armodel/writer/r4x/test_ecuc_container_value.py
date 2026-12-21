@@ -70,7 +70,7 @@ def _ns_wrap(parent):
 class TestEcucContainerValueReadWrite:
     def test_full_nested_content_round_trip(self, writer, parser):
         """INDEX, DEFINITION-REF, PARAMETER-VALUES, REFERENCE-VALUES and SUB-CONTAINERS survive a write/read cycle in XSD order, with the nested content asserted one level down."""
-        container = EcucContainerValue(None, "RteGeneration")
+        container = EcucContainerValue(AUTOSAR.getInstance(), "RteGeneration")
         container.setDefinitionRef(_make_definition_ref("/AUTOSAR/EcucDefs/Rte/RteGeneration", "ECUC-PARAM-CONF-CONTAINER-DEF"))
         container.setIndex(_make_index(2))
 
@@ -108,7 +108,7 @@ class TestEcucContainerValueReadWrite:
         sub_containers_element = element.find("SUB-CONTAINERS")
         assert [elem.tag for elem in sub_containers_element] == ["ECUC-CONTAINER-VALUE"]
 
-        reloaded = EcucContainerValue(None, "RteGeneration")
+        reloaded = EcucContainerValue(AUTOSAR.getInstance(), "RteGeneration")
         parser.readEcucContainerValue(_ns_wrap(parent), reloaded)
         assert reloaded.getDefinitionRef() is not None
         assert reloaded.getDefinitionRef().getValue() == "/AUTOSAR/EcucDefs/Rte/RteGeneration"
@@ -144,7 +144,7 @@ class TestEcucContainerValueReadWrite:
 
     def test_minimal_content_round_trip(self, writer, parser):
         """A container without definition/index/aggregations emits none of those wrapper elements."""
-        container = EcucContainerValue(None, "EmptyContainer")
+        container = EcucContainerValue(AUTOSAR.getInstance(), "EmptyContainer")
 
         parent = ET.Element("PARENT")
         writer.writeEcucContainValue(parent, container)
@@ -152,7 +152,7 @@ class TestEcucContainerValueReadWrite:
         assert [elem.tag for elem in element] == ["SHORT-NAME"]
         assert "<VARIATION-POINT" not in ET.tostring(parent).decode("utf-8")
 
-        reloaded = EcucContainerValue(None, "EmptyContainer")
+        reloaded = EcucContainerValue(AUTOSAR.getInstance(), "EmptyContainer")
         parser.readEcucContainerValue(_ns_wrap(parent), reloaded)
         assert reloaded.getDefinitionRef() is None
         assert reloaded.getIndex() is None
@@ -162,7 +162,7 @@ class TestEcucContainerValueReadWrite:
 
     def test_add_info_param_value_round_trip(self, writer, parser):
         """An ECUC-ADD-INFO-PARAM-VALUE aggregation survives the write/read cycle with its DocumentationBlock value."""
-        container = EcucContainerValue(None, "WithAddInfo")
+        container = EcucContainerValue(AUTOSAR.getInstance(), "WithAddInfo")
         add_info = EcucAddInfoParamValue()
         add_info.setDefinitionRef(_make_definition_ref("/AUTOSAR/EcucDefs/Rte/RteGeneration/AddInfo", "ECUC-ADD-INFO-PARAM-DEF"))
         container.addParameterValue(add_info)
@@ -172,7 +172,7 @@ class TestEcucContainerValueReadWrite:
         inner = ET.tostring(parent).decode("utf-8")
         assert "<ECUC-ADD-INFO-PARAM-VALUE>" in inner
 
-        reloaded = EcucContainerValue(None, "WithAddInfo")
+        reloaded = EcucContainerValue(AUTOSAR.getInstance(), "WithAddInfo")
         parser.readEcucContainerValue(_ns_wrap(parent), reloaded)
         assert len(reloaded.getParameterValues()) == 1
         reloaded_add_info = reloaded.getParameterValues()[0]
@@ -181,7 +181,7 @@ class TestEcucContainerValueReadWrite:
 
     def test_no_variation_point_read_or_written(self, writer, parser):
         """Table 2.48 has no variationPoint row (Rule 0015): an incoming VARIATION-POINT is ignored and none is emitted."""
-        container = EcucContainerValue(None, "NoVp")
+        container = EcucContainerValue(AUTOSAR.getInstance(), "NoVp")
         container.setDefinitionRef(_make_definition_ref("/AUTOSAR/EcucDefs/Rte/RteGeneration", "ECUC-PARAM-CONF-CONTAINER-DEF"))
 
         parent = ET.Element("PARENT")
@@ -194,7 +194,7 @@ class TestEcucContainerValueReadWrite:
             % NS
         )
         namespaced = ET.fromstring(raw)[0]
-        reloaded = EcucContainerValue(None, "NoVp")
+        reloaded = EcucContainerValue(AUTOSAR.getInstance(), "NoVp")
         parser.readEcucContainerValue(namespaced, reloaded)
         assert reloaded.getDefinitionRef() is not None
         assert reloaded.getDefinitionRef().getValue() == "/Def"
@@ -202,7 +202,7 @@ class TestEcucContainerValueReadWrite:
 
     def test_nested_sub_container_duplicate_short_name_round_trip(self, writer, parser):
         """Two sibling sub-containers with distinct short names round-trip in order via the dedicated typed list."""
-        container = EcucContainerValue(None, "Parent")
+        container = EcucContainerValue(AUTOSAR.getInstance(), "Parent")
         first = container.createSubContainer("First")
         first.setDefinitionRef(_make_definition_ref("/EcucDefs/First", "ECUC-PARAM-CONF-CONTAINER-DEF"))
         second = container.createSubContainer("Second")
@@ -215,7 +215,7 @@ class TestEcucContainerValueReadWrite:
         sub_containers_element = parent.find("ECUC-CONTAINER-VALUE").find("SUB-CONTAINERS")
         assert [elem.tag for elem in sub_containers_element] == ["ECUC-CONTAINER-VALUE", "ECUC-CONTAINER-VALUE"]
 
-        reloaded = EcucContainerValue(None, "Parent")
+        reloaded = EcucContainerValue(AUTOSAR.getInstance(), "Parent")
         parser.readEcucContainerValue(_ns_wrap(parent), reloaded)
         assert [sub.shortName for sub in reloaded.getSubContainers()] == ["First", "Second"]
         assert reloaded.getSubContainers()[0].getDefinitionRef().getValue() == "/EcucDefs/First"

@@ -58,7 +58,7 @@ class TestReadPduToFrameMapping:
                 </PDU-TO-FRAME-MAPPING>
             </PDU-TO-FRAME-MAPPINGS>
         </CAN-FRAME>"""
-        frame = ConcreteFrame(None, "MyFrame")
+        frame = ConcreteFrame(AUTOSAR.getInstance(), "MyFrame")
         ARXMLParser().readPduToFrameMappings(ET.fromstring(xml), frame)
 
         mappings = frame.getPduToFrameMappings()
@@ -84,7 +84,7 @@ class TestReadPduToFrameMapping:
                 </PDU-TO-FRAME-MAPPING>
             </PDU-TO-FRAME-MAPPINGS>
         </CAN-FRAME>"""
-        frame = ConcreteFrame(None, "MyFrame")
+        frame = ConcreteFrame(AUTOSAR.getInstance(), "MyFrame")
         ARXMLParser().readPduToFrameMappings(ET.fromstring(xml), frame)
 
         mapping = frame.getPduToFrameMappings()[0]
@@ -95,7 +95,7 @@ class TestReadPduToFrameMapping:
 
     def test_read_empty_wrapper_list(self):
         xml = f"<CAN-FRAME xmlns='{NS}'><PDU-TO-FRAME-MAPPINGS/></CAN-FRAME>"
-        frame = ConcreteFrame(None, "MyFrame")
+        frame = ConcreteFrame(AUTOSAR.getInstance(), "MyFrame")
         ARXMLParser().readPduToFrameMappings(ET.fromstring(xml), frame)
 
         assert frame.getPduToFrameMappings() == []
@@ -109,7 +109,7 @@ class TestReadPduToFrameMapping:
                 </PDU-TO-FRAME-MAPPING>
             </PDU-TO-FRAME-MAPPINGS>
         </CAN-FRAME>"""
-        frame = ConcreteFrame(None, "MyFrame")
+        frame = ConcreteFrame(AUTOSAR.getInstance(), "MyFrame")
         ARXMLParser().readPduToFrameMappings(ET.fromstring(xml), frame)
 
         mapping = frame.getPduToFrameMappings()[0]

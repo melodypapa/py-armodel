@@ -1,5 +1,6 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import TextValueSpecification
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     RefType,
@@ -31,7 +32,7 @@ class TestISignal:
     """Test cases for ISignal class (Table 6.7, p.321)."""
 
     def test_initialization_defaults(self):
-        signal = ISignal(None, "ISignal")
+        signal = ISignal(AUTOSAR.getInstance(), "ISignal")
         from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore import FibexElement
 
         assert isinstance(signal, FibexElement)
@@ -47,7 +48,7 @@ class TestISignal:
         assert signal.getTransformationISignalProps() == []
 
     def test_get_set_data_transformation_ref(self):
-        signal = ISignal(None, "ISignal")
+        signal = ISignal(AUTOSAR.getInstance(), "ISignal")
 
         ref = RefType()
         ref.setValue("/FibexCore/DataTransformation")
@@ -57,7 +58,7 @@ class TestISignal:
         assert signal.getDataTransformationRef() is ref
 
     def test_get_set_data_type_policy(self):
-        signal = ISignal(None, "ISignal")
+        signal = ISignal(AUTOSAR.getInstance(), "ISignal")
 
         policy = DataTypePolicyEnum()
         policy.setValue(DataTypePolicyEnum.OVERRIDE)
@@ -67,7 +68,7 @@ class TestISignal:
         assert signal.getDataTypePolicy() is policy
 
     def test_get_set_init_value(self):
-        signal = ISignal(None, "ISignal")
+        signal = ISignal(AUTOSAR.getInstance(), "ISignal")
 
         value = TextValueSpecification()
         assert signal.setInitValue(value) is signal
@@ -76,7 +77,7 @@ class TestISignal:
         assert signal.getInitValue() is value
 
     def test_get_set_i_signal_props(self):
-        signal = ISignal(None, "ISignal")
+        signal = ISignal(AUTOSAR.getInstance(), "ISignal")
 
         props = ISignalProps()
         assert signal.setISignalProps(props) is signal
@@ -85,7 +86,7 @@ class TestISignal:
         assert signal.getISignalProps() is props
 
     def test_get_set_i_signal_type(self):
-        signal = ISignal(None, "ISignal")
+        signal = ISignal(AUTOSAR.getInstance(), "ISignal")
 
         signal_type = ISignalTypeEnum()
         signal_type.setValue(ISignalTypeEnum.PRIMITIVE)
@@ -95,7 +96,7 @@ class TestISignal:
         assert signal.getISignalType() is signal_type
 
     def test_get_set_length(self):
-        signal = ISignal(None, "ISignal")
+        signal = ISignal(AUTOSAR.getInstance(), "ISignal")
 
         length = UnlimitedInteger()
         length.setValue("8")
@@ -106,7 +107,7 @@ class TestISignal:
         assert signal.getLength() is length
 
     def test_get_set_network_representation_props(self):
-        signal = ISignal(None, "ISignal")
+        signal = ISignal(AUTOSAR.getInstance(), "ISignal")
 
         props = SwDataDefProps()
         assert signal.setNetworkRepresentationProps(props) is signal
@@ -115,7 +116,7 @@ class TestISignal:
         assert signal.getNetworkRepresentationProps() is props
 
     def test_get_set_system_signal_ref(self):
-        signal = ISignal(None, "ISignal")
+        signal = ISignal(AUTOSAR.getInstance(), "ISignal")
 
         ref = RefType()
         ref.setValue("/FibexCore/SystemSignal")
@@ -125,7 +126,7 @@ class TestISignal:
         assert signal.getSystemSignalRef() is ref
 
     def test_get_set_timeout_substitution_value(self):
-        signal = ISignal(None, "ISignal")
+        signal = ISignal(AUTOSAR.getInstance(), "ISignal")
 
         value = TextValueSpecification()
         assert signal.setTimeoutSubstitutionValue(value) is signal
@@ -134,7 +135,7 @@ class TestISignal:
         assert signal.getTimeoutSubstitutionValue() is value
 
     def test_add_get_transformation_i_signal_props(self):
-        signal = ISignal(None, "ISignal")
+        signal = ISignal(AUTOSAR.getInstance(), "ISignal")
 
         props = EndToEndTransformationISignalProps()
         assert signal.addTransformationISignalProps(props) is signal
@@ -149,7 +150,7 @@ class TestISignal:
         assert inspect.cleandoc(ISignal.__doc__) == CLASS_NOTE
 
     def test_accessor_docstrings_verbatim(self):
-        signal = ISignal(None, "ISignal")
+        signal = ISignal(AUTOSAR.getInstance(), "ISignal")
         assert inspect.cleandoc(signal.getDataTransformationRef.__doc__) == DATA_TRANSFORMATION_REF_NOTE
         assert inspect.cleandoc(signal.setDataTransformationRef.__doc__).split("\n")[0] == DATA_TRANSFORMATION_REF_NOTE
         assert inspect.cleandoc(signal.getDataTypePolicy.__doc__) == DATA_TYPE_POLICY_NOTE

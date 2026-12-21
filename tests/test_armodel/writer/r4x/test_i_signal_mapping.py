@@ -97,7 +97,7 @@ class TestWriteISignalMapping:
         assert mappings[0].find("SOURCE-SIGNAL-REF").text == "/C/S"
 
     def test_gateway_dispatch_writes_signal_mappings_last(self):
-        gateway = Gateway(None, "Gateway")
+        gateway = Gateway(AUTOSAR.getInstance(), "Gateway")
         ecu_ref = RefType()
         ecu_ref.setDest("ECU-INSTANCE")
         ecu_ref.setValue("/Ecu/Ecu_A")

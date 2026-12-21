@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import GlobalTimeCanSlave
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -42,7 +43,7 @@ class TestReadGlobalTimeCanSlave:
             "</GLOBAL-TIME-CAN-SLAVE>" % NS
         )
 
-        slave = parser.readGlobalTimeCanSlave(element, GlobalTimeCanSlave(None, "canSlave"))
+        slave = parser.readGlobalTimeCanSlave(element, GlobalTimeCanSlave(AUTOSAR.getInstance(), "canSlave"))
 
         assert slave.getShortName() == "canSlave"
         assert slave.getUuid().getValue() == "6f7a8b9c-0d1e-4cdd-eeef-5b6c7d8e9f0a"
@@ -58,7 +59,7 @@ class TestReadGlobalTimeCanSlave:
         """
         element = ET.fromstring("<GLOBAL-TIME-CAN-SLAVE xmlns='%s'></GLOBAL-TIME-CAN-SLAVE>" % NS)
 
-        slave = parser.readGlobalTimeCanSlave(element, GlobalTimeCanSlave(None, "canSlave"))
+        slave = parser.readGlobalTimeCanSlave(element, GlobalTimeCanSlave(AUTOSAR.getInstance(), "canSlave"))
 
         assert slave.getCrcValidated() is None
         assert slave.getSequenceCounterJumpWidth() is None

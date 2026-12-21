@@ -25,7 +25,7 @@ def reset_autosar():
 
 
 def _build_full_arg(with_variation_point: bool = True) -> SwServiceArg:
-    arg = SwServiceArg(ARPackage(None, "pkg"), "arg")
+    arg = SwServiceArg(ARPackage(AUTOSAR.getInstance(), "pkg"), "arg")
     arg.setDirection(ArgumentDirectionEnum().setValue(ArgumentDirectionEnum.IN))
     array_size = ValueList()
     array_size.setV(Numerical().setValue("4"))
@@ -42,7 +42,7 @@ def _parse(element: ET.Element) -> SwServiceArg:
     written = element.find("SW-SERVICE-ARG")
     assert written is not None
     written.attrib["xmlns"] = NS
-    arg = SwServiceArg(ARPackage(None, "pkg"), "arg")
+    arg = SwServiceArg(ARPackage(AUTOSAR.getInstance(), "pkg"), "arg")
     ARXMLParser().readSwServiceArg(ET.fromstring(ET.tostring(written, encoding="unicode")), arg)
     return arg
 
@@ -78,7 +78,7 @@ class TestSwServiceArgWriter:
     def test_empty_arg_emits_short_name_only(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setSwServiceArg(element, "SW-SERVICE-ARG", SwServiceArg(ARPackage(None, "pkg"), "arg"))
+        ARXMLWriterR4_0_3().setSwServiceArg(element, "SW-SERVICE-ARG", SwServiceArg(ARPackage(AUTOSAR.getInstance(), "pkg"), "arg"))
 
         written = element.find("SW-SERVICE-ARG")
         assert written is not None
@@ -102,7 +102,7 @@ class TestSwServiceArgWriter:
 <DIRECTION>IN</DIRECTION>
 <VARIATION-POINT/></SW-SERVICE-ARG>""")
 
-        arg = SwServiceArg(ARPackage(None, "pkg"), "arg")
+        arg = SwServiceArg(ARPackage(AUTOSAR.getInstance(), "pkg"), "arg")
         ARXMLParser().readSwServiceArg(element, arg)
 
         assert arg.getDirection().getValue() == "IN"

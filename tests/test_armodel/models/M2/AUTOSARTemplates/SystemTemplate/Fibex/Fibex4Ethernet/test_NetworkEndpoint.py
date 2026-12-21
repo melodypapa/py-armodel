@@ -2,6 +2,7 @@ import inspect
 import re
 import typing
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, String
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import (
     InfrastructureServices,
@@ -34,7 +35,7 @@ class TestNetworkEndpoint:
     """Test cases for NetworkEndpoint (Table 6.134, p.463)."""
 
     def _obj(self):
-        return NetworkEndpoint(None, "Obj")
+        return NetworkEndpoint(AUTOSAR.getInstance(), "Obj")
 
     def test_initialization_defaults(self):
         obj = self._obj()

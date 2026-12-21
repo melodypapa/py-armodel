@@ -83,7 +83,7 @@ class TestReadVariationPoint:
         )
         element = _snip(inner).find("{%s}POST-BUILD-VARIANT-CRITERION" % NS)
 
-        criterion = PostBuildVariantCriterion(ARPackage(None, "Pkg"), "Country")
+        criterion = PostBuildVariantCriterion(ARPackage(AUTOSAR.getInstance(), "Pkg"), "Country")
         parser.readIdentifiable(element, criterion)
 
         vp = criterion.getVariationPoint()
@@ -107,7 +107,7 @@ class TestReadVariationPoint:
         inner = "<IDENTIFIABLE>" "<SHORT-NAME>Plain</SHORT-NAME>" "<VARIATION-POINT><SHORT-LABEL>VP_Plain</SHORT-LABEL></VARIATION-POINT>" "</IDENTIFIABLE>"
         element = _snip(inner).find("{%s}IDENTIFIABLE" % NS)
 
-        probe = Probe(None, "Plain")
+        probe = Probe(AUTOSAR.getInstance(), "Plain")
         with caplog.at_level(logging.WARNING, logger=parser.logger.name):
             parser.readIdentifiable(element, probe)
 
@@ -149,7 +149,7 @@ class TestReadConditionByFormula:
         inner = "<VARIATION-POINT-PROXY>" '<CONDITION-ACCESS BINDING-TIME="SYSTEM-DESIGN-TIME">sysc &gt; 0</CONDITION-ACCESS>' "</VARIATION-POINT-PROXY>"
         element = _snip(inner).find("{%s}VARIATION-POINT-PROXY" % NS)
 
-        proxy = VariationPointProxy(None, "vpp1")
+        proxy = VariationPointProxy(AUTOSAR.getInstance(), "vpp1")
         parser.readVariationPointProxy(element, proxy)
 
         condition_access = proxy.getConditionAccess()
@@ -219,7 +219,7 @@ class TestReadPostBuildVariantCriterion:
         )
         element = _snip(inner).find("{%s}POST-BUILD-VARIANT-CRITERION" % NS)
 
-        criterion = PostBuildVariantCriterion(ARPackage(None, "Pkg"), "Country")
+        criterion = PostBuildVariantCriterion(ARPackage(AUTOSAR.getInstance(), "Pkg"), "Country")
         parser.readPostBuildVariantCriterion(element, criterion)
 
         ref = criterion.getCompuMethodRef()
@@ -234,7 +234,7 @@ class TestReadPostBuildVariantCriterion:
         inner = "<POST-BUILD-VARIANT-CRITERION>" "<SHORT-NAME>Country</SHORT-NAME>" "</POST-BUILD-VARIANT-CRITERION>"
         element = _snip(inner).find("{%s}POST-BUILD-VARIANT-CRITERION" % NS)
 
-        criterion = PostBuildVariantCriterion(ARPackage(None, "Pkg"), "Country")
+        criterion = PostBuildVariantCriterion(ARPackage(AUTOSAR.getInstance(), "Pkg"), "Country")
         parser.readPostBuildVariantCriterion(element, criterion)
 
         assert criterion.getCompuMethodRef() is None
@@ -257,7 +257,7 @@ class TestReadPostBuildVariantCriterion:
         )
         element = _snip(inner).find("{%s}AR-PACKAGE" % NS)
 
-        pkg = ARPackage(None, "Criterions")
+        pkg = ARPackage(AUTOSAR.getInstance(), "Criterions")
         parser.readARPackageElements(element, pkg)
 
         criterions = pkg.getPostBuildVariantCriterions()
@@ -336,7 +336,7 @@ class TestReadVariationPointProxy:
         inner = "<VARIATION-POINT-PROXY>" "<SHORT-NAME>vpp1</SHORT-NAME>" "<VALUE-ACCESS>" "<NUMERICAL-VALUE-VARIATION-POINT/>" "</VALUE-ACCESS>" "</VARIATION-POINT-PROXY>"
         element = _snip(inner).find("{%s}VARIATION-POINT-PROXY" % NS)
 
-        proxy = VariationPointProxy(None, "vpp1")
+        proxy = VariationPointProxy(AUTOSAR.getInstance(), "vpp1")
         parser.readVariationPointProxy(element, proxy)
 
         value_access = proxy.getValueAccess()
@@ -360,7 +360,7 @@ class TestReadVariationPointProxy:
         )
         element = _snip(inner).find("{%s}VARIATION-POINT-PROXY" % NS)
 
-        proxy = VariationPointProxy(None, "vpp1")
+        proxy = VariationPointProxy(AUTOSAR.getInstance(), "vpp1")
         parser.readVariationPointProxy(element, proxy)
 
         value_access = proxy.getValueAccess()
@@ -380,7 +380,7 @@ class TestReadVariationPointProxy:
         inner = "<VARIATION-POINT-PROXY>" "<SHORT-NAME>vpp3</SHORT-NAME>" "<VALUE-ACCESS/>" "</VARIATION-POINT-PROXY>"
         element = _snip(inner).find("{%s}VARIATION-POINT-PROXY" % NS)
 
-        proxy = VariationPointProxy(None, "vpp3")
+        proxy = VariationPointProxy(AUTOSAR.getInstance(), "vpp3")
         parser.readVariationPointProxy(element, proxy)
 
         assert proxy.getValueAccess() is None
@@ -396,7 +396,7 @@ class TestReadVariationPointProxy:
         inner = "<VARIATION-POINT-PROXY>" "<SHORT-NAME>vpp2</SHORT-NAME>" "<VALUE-ACCESS>" '<LIMIT INTERVAL-TYPE="CLOSED">42</LIMIT>' "</VALUE-ACCESS>" "</VARIATION-POINT-PROXY>"
         element = _snip(inner).find("{%s}VARIATION-POINT-PROXY" % NS)
 
-        proxy = VariationPointProxy(None, "vpp2")
+        proxy = VariationPointProxy(AUTOSAR.getInstance(), "vpp2")
         parser.readVariationPointProxy(element, proxy)
 
         value_access = proxy.getValueAccess()

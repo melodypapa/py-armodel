@@ -2,6 +2,7 @@
 
 import xml.etree.ElementTree as ET
 
+from armodel import AUTOSAR
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import XrefTarget
 from armodel.models.M2.MSR.Documentation.TextModel.SingleLanguageData import SingleLanguageLongName
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
@@ -9,7 +10,7 @@ from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 class TestXrefTargetWriter:
     def test_write_xref_target_emits_inherited_content(self):
-        target = XrefTarget(None, "TARGET")
+        target = XrefTarget(AUTOSAR.getInstance(), "TARGET")
         target.setLongName1(SingleLanguageLongName().setMixedString("Target label"))
         parent = ET.Element("PARENT")
 

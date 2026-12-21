@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import GlobalTimeFrMaster
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -41,7 +42,7 @@ class TestReadGlobalTimeFrMaster:
             "</GLOBAL-TIME-FR-MASTER>" % NS
         )
 
-        master = parser.readGlobalTimeFrMaster(element, GlobalTimeFrMaster(None, "frMaster"))
+        master = parser.readGlobalTimeFrMaster(element, GlobalTimeFrMaster(AUTOSAR.getInstance(), "frMaster"))
 
         assert master.getShortName() == "frMaster"
         assert master.getUuid().getValue() == "5e6f7a8b-9c0d-4bcc-ddee-4a5b6c7d8e9f"
@@ -56,7 +57,7 @@ class TestReadGlobalTimeFrMaster:
         """
         element = ET.fromstring("<GLOBAL-TIME-FR-MASTER xmlns='%s'></GLOBAL-TIME-FR-MASTER>" % NS)
 
-        master = parser.readGlobalTimeFrMaster(element, GlobalTimeFrMaster(None, "frMaster"))
+        master = parser.readGlobalTimeFrMaster(element, GlobalTimeFrMaster(AUTOSAR.getInstance(), "frMaster"))
 
         assert master.getCrcSecured() is None
         assert master.getCommunicationConnectorRef() is None

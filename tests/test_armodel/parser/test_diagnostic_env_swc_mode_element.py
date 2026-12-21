@@ -14,6 +14,7 @@ to readDiagnosticEnvSwcModeElement.
 Round-trip counterpart: tests/test_armodel/writer/test_writer_diagnostic_env_swc_mode_element.py
 """
 
+from armodel import AUTOSAR
 from tests.test_armodel.parser._helpers import _snip
 
 
@@ -63,7 +64,7 @@ class TestReadDiagnosticEnvSwcModeElement:
         from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import DiagnosticEnvironmentalCondition
 
         inner = "<SHORT-NAME>Env1</SHORT-NAME>" "<MODE-ELEMENTS>" "<DIAGNOSTIC-ENV-SWC-MODE-ELEMENT>" "<SHORT-NAME>SwcMode1</SHORT-NAME>" "</DIAGNOSTIC-ENV-SWC-MODE-ELEMENT>" "</MODE-ELEMENTS>"
-        condition = DiagnosticEnvironmentalCondition(None, "Env1")
+        condition = DiagnosticEnvironmentalCondition(AUTOSAR.getInstance(), "Env1")
         element = _snip(inner, root_tag="DIAGNOSTIC-ENVIRONMENTAL-CONDITION")
         parser.readDiagnosticEnvironmentalCondition(element, condition)
         mode_elements = condition.getModeElements()

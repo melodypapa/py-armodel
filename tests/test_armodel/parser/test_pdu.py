@@ -41,7 +41,7 @@ def reset_autosar():
 
 class TestReadPdu:
     def test_read_full(self):
-        pdu = ConcretePdu(None, "Pdu1")
+        pdu = ConcretePdu(AUTOSAR.getInstance(), "Pdu1")
         ARXMLParser().readPdu(ET.fromstring(FULL_XML), pdu)
 
         assert pdu.getShortName() == "Pdu1"
@@ -52,7 +52,7 @@ class TestReadPdu:
         assert pdu.getLength().getValue() == 8
 
     def test_read_minimal(self):
-        pdu = ConcretePdu(None, "Pdu1")
+        pdu = ConcretePdu(AUTOSAR.getInstance(), "Pdu1")
         element = ET.fromstring(f"<PDU xmlns='{NS}'><SHORT-NAME>Pdu1</SHORT-NAME></PDU>")
         ARXMLParser().readPdu(element, pdu)
 

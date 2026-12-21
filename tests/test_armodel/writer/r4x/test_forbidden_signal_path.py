@@ -110,7 +110,7 @@ class TestWriteForbiddenSignalPath:
         assert signals[0].getDataElementIRefs()[0].getTargetDataPrototypeRef().getValue() == "/Root/SwcA/Vdp1"
 
     def test_round_trip_via_system_mapping(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         path = ForbiddenSignalPath()
         path.addPhysicalChannelRef(_ref("/Topology/Cluster/Can1", "CAN-PHYSICAL-CHANNEL"))
@@ -123,7 +123,7 @@ class TestWriteForbiddenSignalPath:
         assert wrapper is not None
         assert wrapper.find("FORBIDDEN-SIGNAL-PATH") is not None
 
-        reloaded_system = System(parent=None, short_name="sys")
+        reloaded_system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         reloaded_mapping = reloaded_system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingSignalPathConstraints(_with_ns(parent), reloaded_mapping)
         constraints = reloaded_mapping.getSignalPathConstraints()

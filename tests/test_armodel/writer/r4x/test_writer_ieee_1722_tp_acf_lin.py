@@ -75,7 +75,7 @@ class TestWriteIEEE1722TpAcfLin:
     """Tests for writeIEEE1722TpAcfLin handler (R23-11 IEEE1722TpAcfLin, Table 6.296, p.667)."""
 
     def test_children_in_xsd_order(self, writer):
-        bus = _fill_bus(IEEE1722TpAcfLin(None, "LinBus"))
+        bus = _fill_bus(IEEE1722TpAcfLin(AUTOSAR.getInstance(), "LinBus"))
 
         parent = _parent()
         writer.writeIEEE1722TpAcfLin(parent, bus)
@@ -90,7 +90,7 @@ class TestWriteIEEE1722TpAcfLin:
         ]
 
     def test_field_values_in_xml(self, writer):
-        bus = _fill_bus(IEEE1722TpAcfLin(None, "LinBus"))
+        bus = _fill_bus(IEEE1722TpAcfLin(AUTOSAR.getInstance(), "LinBus"))
 
         parent = _parent()
         writer.writeIEEE1722TpAcfLin(parent, bus)
@@ -101,7 +101,7 @@ class TestWriteIEEE1722TpAcfLin:
         assert child.find("TIMESTAMP-INTERVAL").text == "4"
 
     def test_empty_bus_writes_only_short_name(self, writer):
-        bus = IEEE1722TpAcfLin(None, "LinBus")
+        bus = IEEE1722TpAcfLin(AUTOSAR.getInstance(), "LinBus")
 
         parent = _parent()
         writer.writeIEEE1722TpAcfLin(parent, bus)
@@ -112,13 +112,13 @@ class TestWriteIEEE1722TpAcfLin:
         assert child.find("TIMESTAMP-INTERVAL") is None
 
     def test_round_trip(self, writer, parser):
-        bus = _fill_bus(IEEE1722TpAcfLin(None, "LinBus"))
+        bus = _fill_bus(IEEE1722TpAcfLin(AUTOSAR.getInstance(), "LinBus"))
 
         parent = _parent()
         writer.writeIEEE1722TpAcfLin(parent, bus)
         element = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))[0]
 
-        reloaded = IEEE1722TpAcfLin(None, "LinBus")
+        reloaded = IEEE1722TpAcfLin(AUTOSAR.getInstance(), "LinBus")
         parser.readIEEE1722TpAcfLin(element, reloaded)
         parts = reloaded.getAcfParts()
         assert len(parts) == 1
@@ -134,7 +134,7 @@ class TestWriteIEEE1722TpAcfLin:
             IEEE1722TpAcfConnection,
         )
 
-        connection = IEEE1722TpAcfConnection(None, "AcfConnection")
+        connection = IEEE1722TpAcfConnection(AUTOSAR.getInstance(), "AcfConnection")
         bus = connection.createIEEE1722TpAcfLin("LinBus")
         part = bus.createIEEE1722TpAcfLinPart("LinPart1")
         part.setSduRef(_sdu_ref())
@@ -146,7 +146,7 @@ class TestWriteIEEE1722TpAcfLin:
         writer.writeIEEE1722TpAcfConnection(parent, connection)
         element = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))[0]
 
-        reloaded = IEEE1722TpAcfConnection(None, "AcfConnection")
+        reloaded = IEEE1722TpAcfConnection(AUTOSAR.getInstance(), "AcfConnection")
         parser.readIEEE1722TpAcfConnection(element, reloaded)
         buses = reloaded.getAcfTransportedBuses()
         assert len(buses) == 1

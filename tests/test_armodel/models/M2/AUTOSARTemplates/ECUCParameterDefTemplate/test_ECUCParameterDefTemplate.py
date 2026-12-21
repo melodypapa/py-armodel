@@ -1861,13 +1861,11 @@ class TestEcucLinkerSymbolDef:
         """
         Test the class docstring carries the Table 2.21 Note verbatim + the class requirement [TPS_ECUC_02031].
         """
-        expected = inspect.cleandoc(
-            """
+        expected = inspect.cleandoc("""
             Configuration parameter type for Linker Symbol Names like those used to specify memory locations of variables and constants.
 
             [TPS_ECUC_02031] Restriction on the length of EcucLinkerSymbolDef values and defaultValue The restriction on the length of the default value and the value of a EcucLinkerSymbolDef is set to 255 characters.
-            """
-        )
+            """)
         assert inspect.cleandoc(EcucLinkerSymbolDef.__doc__) == expected
 
 
@@ -2813,7 +2811,7 @@ class TestReferenceDefMemberAnnotations:
 
         assert typing.get_type_hints(EcucReferenceDef.getDestinationRef)["return"] == typing.Optional[RefType]
         assert typing.get_type_hints(EcucReferenceDef.setDestinationRef)["value"] == typing.Optional[RefType]
-        obj = EcucReferenceDef(None, "RefDef")
+        obj = EcucReferenceDef(AUTOSAR.getInstance(), "RefDef")
         assert obj.destinationRef is None
 
     def test_ecuc_uri_reference_def_annotations(self):
@@ -2821,7 +2819,7 @@ class TestReferenceDefMemberAnnotations:
 
         assert typing.get_type_hints(EcucUriReferenceDef.getDestinationUriRef)["return"] == typing.Optional[RefType]
         assert typing.get_type_hints(EcucUriReferenceDef.setDestinationUriRef)["value"] == typing.Optional[RefType]
-        obj = EcucUriReferenceDef(None, "UriRefDef")
+        obj = EcucUriReferenceDef(AUTOSAR.getInstance(), "UriRefDef")
         assert obj.destinationUriRef is None
         assert isinstance(obj.setDestinationUriRef(RefType().setValue("/X")), EcucUriReferenceDef)
 
@@ -2830,7 +2828,7 @@ class TestReferenceDefMemberAnnotations:
 
         assert typing.get_type_hints(EcucSymbolicNameReferenceDef.getDestinationRef)["return"] == typing.Optional[RefType]
         assert typing.get_type_hints(EcucSymbolicNameReferenceDef.setDestinationRef)["value"] == typing.Optional[RefType]
-        obj = EcucSymbolicNameReferenceDef(None, "SymRefDef")
+        obj = EcucSymbolicNameReferenceDef(AUTOSAR.getInstance(), "SymRefDef")
         assert obj.destinationRef is None
 
     def test_ecuc_container_def_destination_uri_refs_retyped(self):

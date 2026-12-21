@@ -174,7 +174,7 @@ class TestWriteRptContainer:
 
     def test_round_trip_full_through_rpt_container(self):
         parent = _write_rpt_container(_full_container())
-        reloaded = RptContainer(None, "RptContainer1")
+        reloaded = RptContainer(AUTOSAR.getInstance(), "RptContainer1")
         ARXMLParser().readRptContainer(_namespaced_first_child(parent), reloaded)
 
         irefs = reloaded.getByPassPointIRefs()
@@ -204,7 +204,7 @@ class TestWriteRptContainer:
 
     def test_round_trip_empty_through_rpt_container(self):
         parent = _write_rpt_container(RptContainer(AUTOSAR.getInstance(), "RptContainer1"))
-        reloaded = RptContainer(None, "RptContainer1")
+        reloaded = RptContainer(AUTOSAR.getInstance(), "RptContainer1")
         ARXMLParser().readRptContainer(_namespaced_first_child(parent), reloaded)
 
         assert reloaded.getByPassPointIRefs() == []

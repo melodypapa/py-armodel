@@ -40,7 +40,7 @@ def _ref(value: str, dest: str) -> RefType:
 
 class TestWriteCpSoftwareClusterResourceToApplicationPartitionMapping:
     def test_empty(self):
-        mapping = CpSoftwareClusterResourceToApplicationPartitionMapping(None, "mapping")
+        mapping = CpSoftwareClusterResourceToApplicationPartitionMapping(AUTOSAR.getInstance(), "mapping")
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeCpSoftwareClusterResourceToApplicationPartitionMapping(parent, mapping)
 
@@ -50,7 +50,7 @@ class TestWriteCpSoftwareClusterResourceToApplicationPartitionMapping:
         assert node.find("RESOURCE-REF") is None
 
     def test_full(self):
-        mapping = CpSoftwareClusterResourceToApplicationPartitionMapping(None, "mapping")
+        mapping = CpSoftwareClusterResourceToApplicationPartitionMapping(AUTOSAR.getInstance(), "mapping")
         mapping.setApplicationPartitionRef(_ref("/Partitions/MyPartition", "APPLICATION-PARTITION"))
         mapping.setResourceRef(_ref("/Resources/MyResource", "CP-SOFTWARE-CLUSTER-RESOURCE"))
 
@@ -64,7 +64,7 @@ class TestWriteCpSoftwareClusterResourceToApplicationPartitionMapping:
         assert node.find("RESOURCE-REF").get("DEST") == "CP-SOFTWARE-CLUSTER-RESOURCE"
 
     def test_element_order(self):
-        mapping = CpSoftwareClusterResourceToApplicationPartitionMapping(None, "mapping")
+        mapping = CpSoftwareClusterResourceToApplicationPartitionMapping(AUTOSAR.getInstance(), "mapping")
         mapping.setApplicationPartitionRef(_ref("/Partitions/MyPartition", "APPLICATION-PARTITION"))
         mapping.setResourceRef(_ref("/Resources/MyResource", "CP-SOFTWARE-CLUSTER-RESOURCE"))
 
@@ -76,21 +76,21 @@ class TestWriteCpSoftwareClusterResourceToApplicationPartitionMapping:
         assert children[-2:] == ["APPLICATION-PARTITION-REF", "RESOURCE-REF"]
 
     def test_round_trip_full(self):
-        mapping = CpSoftwareClusterResourceToApplicationPartitionMapping(None, "mapping")
+        mapping = CpSoftwareClusterResourceToApplicationPartitionMapping(AUTOSAR.getInstance(), "mapping")
         mapping.setApplicationPartitionRef(_ref("/Partitions/MyPartition", "APPLICATION-PARTITION"))
         mapping.setResourceRef(_ref("/Resources/MyResource", "CP-SOFTWARE-CLUSTER-RESOURCE"))
 
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeCpSoftwareClusterResourceToApplicationPartitionMapping(parent, mapping)
 
-        reloaded = CpSoftwareClusterResourceToApplicationPartitionMapping(None, "mapping")
+        reloaded = CpSoftwareClusterResourceToApplicationPartitionMapping(AUTOSAR.getInstance(), "mapping")
         ARXMLParser().readCpSoftwareClusterResourceToApplicationPartitionMapping(_with_ns(parent)[0], reloaded)
 
         assert reloaded.getApplicationPartitionRef().getValue() == "/Partitions/MyPartition"
         assert reloaded.getResourceRef().getValue() == "/Resources/MyResource"
 
     def test_round_trip_via_system_mapping(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         mapping = system_mapping.createResourceToApplicationPartitionMapping("mapping")
         mapping.setResourceRef(_ref("/Resources/MyResource", "CP-SOFTWARE-CLUSTER-RESOURCE"))
@@ -102,7 +102,7 @@ class TestWriteCpSoftwareClusterResourceToApplicationPartitionMapping:
         assert wrapper is not None
         assert wrapper.find("CP-SOFTWARE-CLUSTER-RESOURCE-TO-APPLICATION-PARTITION-MAPPING") is not None
 
-        reloaded_system = System(parent=None, short_name="sys")
+        reloaded_system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         reloaded_mapping = reloaded_system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingResourceToApplicationPartitionMappings(_with_ns(parent), reloaded_mapping)
         mappings = reloaded_mapping.getResourceToApplicationPartitionMappings()
@@ -111,7 +111,7 @@ class TestWriteCpSoftwareClusterResourceToApplicationPartitionMapping:
         assert mappings[0].getResourceRef().getValue() == "/Resources/MyResource"
 
     def test_round_trip_via_system_mapping_empty_wrapper(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
 
         parent = ET.Element("PARENT")

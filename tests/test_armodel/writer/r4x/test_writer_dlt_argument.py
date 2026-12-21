@@ -91,7 +91,7 @@ class TestWriteDltArgument:
 
     def test_children_in_xsd_order(self, writer):
         parent = _parent()
-        writer.writeDltArgument(parent, _fill(DltArgument(None, "top_arg")))
+        writer.writeDltArgument(parent, _fill(DltArgument(AUTOSAR.getInstance(), "top_arg")))
         child = parent.find("DLT-ARGUMENT")
         assert child is not None
         child_tags = [element.tag for element in child]
@@ -112,7 +112,7 @@ class TestWriteDltArgument:
 
     def test_empty_wrapper_list_omitted(self, writer):
         parent = _parent()
-        writer.writeDltArgument(parent, DltArgument(None, "empty_arg"))
+        writer.writeDltArgument(parent, DltArgument(AUTOSAR.getInstance(), "empty_arg"))
         child = parent.find("DLT-ARGUMENT")
         assert child is not None
         assert child.find("DLT-ARGUMENT-ENTRYS") is None
@@ -124,12 +124,12 @@ class TestWriteDltArgument:
 
     def test_round_trip_write_then_read(self, writer, parser):
         parent = _parent()
-        writer.writeDltArgument(parent, _fill(DltArgument(None, "top_arg")))
+        writer.writeDltArgument(parent, _fill(DltArgument(AUTOSAR.getInstance(), "top_arg")))
         child = parent.find("DLT-ARGUMENT")
         fragment = ET.tostring(child, encoding="unicode")
 
         reloaded = ET.fromstring(f"<ROOT xmlns='{NS}'>{fragment}</ROOT>")
-        parsed = DltArgument(None, "top_arg")
+        parsed = DltArgument(AUTOSAR.getInstance(), "top_arg")
         parser.readDltArgument(reloaded.find(f"{{{NS}}}DLT-ARGUMENT"), parsed)
         assert parsed.getShortName() == "top_arg"
         entries = parsed.getDltArgumentEntries()

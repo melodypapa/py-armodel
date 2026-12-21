@@ -45,7 +45,7 @@ class TestWriteIEEE1722TpAcfBusPart:
     """Tests for writeIEEE1722TpAcfBusPart handler (R23-11 IEEE1722TpAcfBusPart, Table 6.292, p.658)."""
 
     def test_children_in_xsd_order(self, writer):
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         part.setCollectionTrigger(_trigger(PduCollectionTriggerEnum.ALWAYS))
 
         parent = ET.Element("PARENT")
@@ -55,7 +55,7 @@ class TestWriteIEEE1722TpAcfBusPart:
         assert [element.tag for element in child] == ["SHORT-NAME", "COLLECTION-TRIGGER"]
 
     def test_empty_part_writes_only_short_name(self, writer):
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
 
         parent = ET.Element("PARENT")
         writer.writeIEEE1722TpAcfCanPart(parent, part)
@@ -66,7 +66,7 @@ class TestWriteIEEE1722TpAcfBusPart:
     def test_variation_point_written_last(self, writer):
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         part.setCollectionTrigger(_trigger(PduCollectionTriggerEnum.NEVER))
         part.setVariationPoint(VariationPoint())
 
@@ -77,14 +77,14 @@ class TestWriteIEEE1722TpAcfBusPart:
         assert len(child.findall("VARIATION-POINT")) == 1
 
     def test_round_trip(self, writer, parser):
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         part.setCollectionTrigger(_trigger(PduCollectionTriggerEnum.ALWAYS))
 
         parent = ET.Element("PARENT")
         writer.writeIEEE1722TpAcfCanPart(parent, part)
         element = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))[0]
 
-        reloaded = IEEE1722TpAcfCanPart(None, "CanPart1")
+        reloaded = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         parser.readIEEE1722TpAcfCanPart(element, reloaded)
         assert reloaded.getShortName() == "CanPart1"
         assert reloaded.getCollectionTrigger() is not None
@@ -97,7 +97,7 @@ class TestWriteIEEE1722TpAcfBusPart:
         class _Bus(IEEE1722TpAcfBus):
             pass
 
-        bus = _Bus(None, "CanBus")
+        bus = _Bus(AUTOSAR.getInstance(), "CanBus")
         can_part = bus.createIEEE1722TpAcfCanPart("CanPart1")
         can_part.setCollectionTrigger(_trigger(PduCollectionTriggerEnum.ALWAYS))
         lin_part = bus.createIEEE1722TpAcfLinPart("LinPart1")
@@ -110,7 +110,7 @@ class TestWriteIEEE1722TpAcfBusPart:
         writer.writeIEEE1722TpAcfBus(parent, bus)
         element = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 
-        reloaded = _Bus(None, "CanBus")
+        reloaded = _Bus(AUTOSAR.getInstance(), "CanBus")
         parser.readIEEE1722TpAcfBus(element, reloaded)
         parts = reloaded.getAcfParts()
         assert len(parts) == 2

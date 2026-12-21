@@ -93,7 +93,7 @@ class TestWriteEcuResourceEstimation:
         assert refs[0].getValue() == "/System/Mappings/SwcToEcu1"
 
     def test_round_trip_via_system_mapping(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         estimation = EcuResourceEstimation()
         estimation.setEcuInstanceRef(_ref("/Ecu/Ecu1", "ECU-INSTANCE"))
@@ -106,7 +106,7 @@ class TestWriteEcuResourceEstimation:
         assert wrapper is not None
         assert wrapper.find("ECU-RESOURCE-ESTIMATION") is not None
 
-        reloaded_system = System(parent=None, short_name="sys")
+        reloaded_system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         reloaded_mapping = reloaded_system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingResourceEstimations(_with_ns(parent), reloaded_mapping)
         estimations = reloaded_mapping.getResourceEstimations()
@@ -114,7 +114,7 @@ class TestWriteEcuResourceEstimation:
         assert estimations[0].getEcuInstanceRef().getValue() == "/Ecu/Ecu1"
 
     def test_empty_aggregation_no_wrapper(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
 
         parent = ET.Element("PARENT")

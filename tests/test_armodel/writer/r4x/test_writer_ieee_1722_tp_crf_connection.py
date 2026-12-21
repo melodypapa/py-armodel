@@ -99,7 +99,7 @@ class TestWriteIEEE1722TpCrfConnection:
     """Tests for writeIEEE1722TpCrfConnection handler (R23-11 IEEE1722TpCrfConnection, Table 6.277, p.640)."""
 
     def test_children_in_xsd_order(self, writer):
-        connection = _fill_connection(IEEE1722TpCrfConnection(None, "CrfStream"))
+        connection = _fill_connection(IEEE1722TpCrfConnection(AUTOSAR.getInstance(), "CrfStream"))
 
         parent = _parent()
         writer.writeIEEE1722TpCrfConnection(parent, connection)
@@ -109,7 +109,7 @@ class TestWriteIEEE1722TpCrfConnection:
         assert child_tags == XSD_CHILD_ORDER
 
     def test_field_values_in_xml(self, writer):
-        connection = _fill_connection(IEEE1722TpCrfConnection(None, "CrfStream"))
+        connection = _fill_connection(IEEE1722TpCrfConnection(AUTOSAR.getInstance(), "CrfStream"))
 
         parent = _parent()
         writer.writeIEEE1722TpCrfConnection(parent, connection)
@@ -121,7 +121,7 @@ class TestWriteIEEE1722TpCrfConnection:
         assert child.find("TIMESTAMP-INTERVAL").text == "4"
 
     def test_empty_connection_writes_only_identifiable(self, writer):
-        connection = IEEE1722TpCrfConnection(None, "CrfStream")
+        connection = IEEE1722TpCrfConnection(AUTOSAR.getInstance(), "CrfStream")
 
         parent = _parent()
         writer.writeIEEE1722TpCrfConnection(parent, connection)
@@ -130,13 +130,13 @@ class TestWriteIEEE1722TpCrfConnection:
         assert [element.tag for element in child] == ["SHORT-NAME"]
 
     def test_round_trip(self, writer, parser):
-        connection = _fill_connection(IEEE1722TpCrfConnection(None, "CrfStream"))
+        connection = _fill_connection(IEEE1722TpCrfConnection(AUTOSAR.getInstance(), "CrfStream"))
 
         parent = _parent()
         writer.writeIEEE1722TpCrfConnection(parent, connection)
         element = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))[0]
 
-        reloaded = IEEE1722TpCrfConnection(None, "CrfStream")
+        reloaded = IEEE1722TpCrfConnection(AUTOSAR.getInstance(), "CrfStream")
         parser.readIEEE1722TpCrfConnection(element, reloaded)
         assert reloaded.getMaxTransitTime().getValue() == 0.002
         assert reloaded.getSduRefs()[0].getValue() == "/Pkgs/Pt1"

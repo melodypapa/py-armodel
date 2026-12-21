@@ -8,6 +8,7 @@ Spec: AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 11.14, p.904
 import inspect
 import typing
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
     CpSoftwareClusterResource,
     CpSoftwareClusterServiceResource,
@@ -26,7 +27,7 @@ class TestCpSoftwareClusterServiceResource:
     RESOURCE_NEEDS_NOTE = "Refernce(s) to one or multiple EcucContainerValue(s) qualifying the characteristics of the resource."
 
     def _create_resource(self) -> CpSoftwareClusterServiceResource:
-        return CpSoftwareClusterServiceResource(None, "ServiceResource1")
+        return CpSoftwareClusterServiceResource(AUTOSAR.getInstance(), "ServiceResource1")
 
     def test_is_cp_software_cluster_resource_subclass(self):
         """

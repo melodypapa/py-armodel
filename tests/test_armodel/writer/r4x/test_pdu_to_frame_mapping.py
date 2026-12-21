@@ -84,13 +84,13 @@ def _write_mappings_element(frame: Frame) -> ET.Element:
 
 class TestWritePduToFrameMapping:
     def test_write_empty_wrapper_list(self):
-        frame = ConcreteFrame(None, "MyFrame")
+        frame = ConcreteFrame(AUTOSAR.getInstance(), "MyFrame")
 
         parent = _write_mappings_element(frame)
         assert parent.find("PDU-TO-FRAME-MAPPINGS") is None
 
     def test_write_full_child_order_matches_xsd(self):
-        frame = ConcreteFrame(None, "MyFrame")
+        frame = ConcreteFrame(AUTOSAR.getInstance(), "MyFrame")
         _populate(frame)
 
         parent = _write_mappings_element(frame)
@@ -101,7 +101,7 @@ class TestWritePduToFrameMapping:
         assert [tag for tag in tags if tag in XSD_CHILD_ORDER] == XSD_CHILD_ORDER
 
     def test_write_full_field_values(self):
-        frame = ConcreteFrame(None, "MyFrame")
+        frame = ConcreteFrame(AUTOSAR.getInstance(), "MyFrame")
         _populate(frame)
 
         parent = _write_mappings_element(frame)
@@ -114,11 +114,11 @@ class TestWritePduToFrameMapping:
         assert node.find("UPDATE-INDICATION-BIT-POSITION").text == "7"
 
     def test_round_trip_full(self):
-        frame = ConcreteFrame(None, "MyFrame")
+        frame = ConcreteFrame(AUTOSAR.getInstance(), "MyFrame")
         _populate(frame)
 
         parent = _write_mappings_element(frame)
-        reloaded = ConcreteFrame(None, "MyFrame")
+        reloaded = ConcreteFrame(AUTOSAR.getInstance(), "MyFrame")
         ARXMLParser().readPduToFrameMappings(_with_ns(parent), reloaded)
 
         mappings = reloaded.getPduToFrameMappings()
@@ -132,7 +132,7 @@ class TestWritePduToFrameMapping:
         assert mapping.getUpdateIndicationBitPosition().getValue() == 7
 
     def test_round_trip_base_level_attributes(self):
-        frame = ConcreteFrame(None, "MyFrame")
+        frame = ConcreteFrame(AUTOSAR.getInstance(), "MyFrame")
         mapping = _populate(frame)
         mapping.setUuid(String().setValue(UUID_VALUE))
         mapping.setChecksum(String().setValue("5"))
@@ -144,7 +144,7 @@ class TestWritePduToFrameMapping:
         assert node.attrib["S"] == "5"
         assert node.attrib["T"] == "2025-04-04T00:00:00Z"
 
-        reloaded = ConcreteFrame(None, "MyFrame")
+        reloaded = ConcreteFrame(AUTOSAR.getInstance(), "MyFrame")
         ARXMLParser().readPduToFrameMappings(_with_ns(parent), reloaded)
 
         reloaded_mapping = reloaded.getPduToFrameMappings()[0]
@@ -153,10 +153,10 @@ class TestWritePduToFrameMapping:
         assert reloaded_mapping.getTimestamp().getValue() == "2025-04-04T00:00:00Z"
 
     def test_round_trip_empty(self):
-        frame = ConcreteFrame(None, "MyFrame")
+        frame = ConcreteFrame(AUTOSAR.getInstance(), "MyFrame")
 
         parent = _write_mappings_element(frame)
-        reloaded = ConcreteFrame(None, "MyFrame")
+        reloaded = ConcreteFrame(AUTOSAR.getInstance(), "MyFrame")
         ARXMLParser().readPduToFrameMappings(_with_ns(parent), reloaded)
 
         assert reloaded.getPduToFrameMappings() == []

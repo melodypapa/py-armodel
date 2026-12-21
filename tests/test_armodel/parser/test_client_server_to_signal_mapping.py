@@ -32,8 +32,7 @@ def _parse(xml: str) -> ET.Element:
 
 class TestReadClientServerToSignalMapping:
     def test_read_full(self):
-        xml = (
-            """
+        xml = """
         <CLIENT-SERVER-TO-SIGNAL-MAPPING xmlns="%s">
             <CALL-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/CallSignal</CALL-SIGNAL-REF>
             <CLIENT-SERVER-OPERATION-IREF>
@@ -44,9 +43,7 @@ class TestReadClientServerToSignalMapping:
             </CLIENT-SERVER-OPERATION-IREF>
             <RETURN-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/ReturnSignal</RETURN-SIGNAL-REF>
         </CLIENT-SERVER-TO-SIGNAL-MAPPING>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
         mapping = ClientServerToSignalMapping()
         ARXMLParser().readClientServerToSignalMapping(element, mapping)
@@ -73,8 +70,7 @@ class TestReadClientServerToSignalMapping:
         assert mapping.getReturnSignalRef() is None
 
     def test_read_via_system_mapping(self):
-        xml = (
-            """
+        xml = """
         <PARENT xmlns="%s">
             <DATA-MAPPINGS>
                 <CLIENT-SERVER-TO-SIGNAL-MAPPING>
@@ -83,11 +79,9 @@ class TestReadClientServerToSignalMapping:
                 </CLIENT-SERVER-TO-SIGNAL-MAPPING>
             </DATA-MAPPINGS>
         </PARENT>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         mapping = system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingDataMappings(element, mapping)
 

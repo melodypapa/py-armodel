@@ -53,39 +53,39 @@ def _populate(props: SecureCommunicationAuthenticationProps):
 
 class TestWriteSecureCommunicationAuthenticationProps:
     def test_write_empty(self):
-        node = _write(SecureCommunicationAuthenticationProps(None, "auth1")).find("SECURE-COMMUNICATION-AUTHENTICATION-PROPS")
+        node = _write(SecureCommunicationAuthenticationProps(AUTOSAR.getInstance(), "auth1")).find("SECURE-COMMUNICATION-AUTHENTICATION-PROPS")
 
         assert [child.tag for child in node] == ["SHORT-NAME"]
         for tag in XSD_CHILD_ORDER:
             assert node.find(tag) is None
 
     def test_write_child_order_matches_xsd(self):
-        props = SecureCommunicationAuthenticationProps(None, "auth1")
+        props = SecureCommunicationAuthenticationProps(AUTOSAR.getInstance(), "auth1")
         _populate(props)
 
         node = _write(props).find("SECURE-COMMUNICATION-AUTHENTICATION-PROPS")
         assert [child.tag for child in node] == ["SHORT-NAME"] + XSD_CHILD_ORDER
 
     def test_write_full_field_values(self):
-        props = SecureCommunicationAuthenticationProps(None, "auth1")
+        props = SecureCommunicationAuthenticationProps(AUTOSAR.getInstance(), "auth1")
         _populate(props)
 
         node = _write(props).find("SECURE-COMMUNICATION-AUTHENTICATION-PROPS")
         assert node.find("AUTH-INFO-TX-LENGTH").text == "24"
 
     def test_round_trip_full(self):
-        props = SecureCommunicationAuthenticationProps(None, "auth1")
+        props = SecureCommunicationAuthenticationProps(AUTOSAR.getInstance(), "auth1")
         _populate(props)
 
         node = _with_ns(_write(props)).find("{%s}SECURE-COMMUNICATION-AUTHENTICATION-PROPS" % NS)
-        reloaded = SecureCommunicationAuthenticationProps(None, "auth1")
+        reloaded = SecureCommunicationAuthenticationProps(AUTOSAR.getInstance(), "auth1")
         ARXMLParser().readSecureCommunicationAuthenticationProps(node, reloaded)
 
         assert reloaded.getShortName() == "auth1"
         assert reloaded.getAuthInfoTxLength().getValue() == 24
 
     def test_round_trip_base_level_attributes(self):
-        props = SecureCommunicationAuthenticationProps(None, "auth1")
+        props = SecureCommunicationAuthenticationProps(AUTOSAR.getInstance(), "auth1")
         props.setChecksum(String().setValue("7"))
         props.setTimestamp(DateTime().setValue("2023-01-01T00:00:00+01:00"))
         props.setUuid(String().setValue("DCE:2fac1234-31f8-11b4-a222-08002b34c003"))
@@ -97,7 +97,7 @@ class TestWriteSecureCommunicationAuthenticationProps:
         assert node.attrib["UUID"] == "DCE:2fac1234-31f8-11b4-a222-08002b34c003"
         assert node.find("{%s}CATEGORY" % NS).text == "DOIP"
 
-        reloaded = SecureCommunicationAuthenticationProps(None, "auth1")
+        reloaded = SecureCommunicationAuthenticationProps(AUTOSAR.getInstance(), "auth1")
         ARXMLParser().readSecureCommunicationAuthenticationProps(node, reloaded)
         assert reloaded.getChecksum().getValue() == "7"
         assert reloaded.getTimestamp().getValue() == "2023-01-01T00:00:00+01:00"

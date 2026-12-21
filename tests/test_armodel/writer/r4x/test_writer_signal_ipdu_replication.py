@@ -137,7 +137,7 @@ class TestWriteSignalIPduReplication:
         assert reloaded.getReplicaPdusRefs() == []
 
     def test_write_isignal_ipdu_pdu_replications_wrapper(self):
-        ipdu = ISignalIPdu(None, "IPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "IPdu1")
         replication = SignalIPduReplication()
         _populate(replication)
         ipdu.setPduReplication(replication)

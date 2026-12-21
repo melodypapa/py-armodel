@@ -12,6 +12,7 @@ PositiveInteger.
 Round-trip counterpart: tests/test_armodel/writer/test_writer_diagnostic_routine.py
 """
 
+from armodel import AUTOSAR
 from tests.test_armodel.parser._helpers import _snip
 
 
@@ -21,7 +22,7 @@ class TestReadDiagnosticRoutine:
     def _read(self, parser, inner):
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticRoutine
 
-        routine = DiagnosticRoutine(parent=None, short_name="Routine1")
+        routine = DiagnosticRoutine(parent=AUTOSAR.getInstance(), short_name="Routine1")
         element = _snip(inner, root_tag="DIAGNOSTIC-ROUTINE")
         parser.readDiagnosticRoutine(element, routine)
         return routine

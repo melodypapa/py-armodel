@@ -2,6 +2,7 @@
 
 import xml.etree.ElementTree as ET
 
+from armodel import AUTOSAR
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import XrefTarget
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -11,7 +12,7 @@ class TestXrefTargetParser:
         parent = ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0"><XREF-TARGET><SHORT-NAME>TARGET</SHORT-NAME><LONG-NAME-1>Target label</LONG-NAME-1></XREF-TARGET></PARENT>')
         parser = ARXMLParser()
         element = parser.find(parent, "XREF-TARGET")
-        target = XrefTarget(None, parser.getShortName(element))
+        target = XrefTarget(AUTOSAR.getInstance(), parser.getShortName(element))
 
         parser.readXrefTarget(element, target)
 

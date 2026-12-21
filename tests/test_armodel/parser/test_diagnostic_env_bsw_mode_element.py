@@ -14,6 +14,7 @@ DIAGNOSTIC-ENV-BSW-MODE-ELEMENT to readDiagnosticEnvBswModeElement.
 Round-trip counterpart: tests/test_armodel/writer/test_writer_diagnostic_env_bsw_mode_element.py
 """
 
+from armodel import AUTOSAR
 from tests.test_armodel.parser._helpers import _snip
 
 
@@ -56,7 +57,7 @@ class TestReadDiagnosticEnvBswModeElement:
         from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import DiagnosticEnvironmentalCondition
 
         inner = "<SHORT-NAME>Env1</SHORT-NAME>" "<MODE-ELEMENTS>" "<DIAGNOSTIC-ENV-BSW-MODE-ELEMENT>" "<SHORT-NAME>BswMode1</SHORT-NAME>" "</DIAGNOSTIC-ENV-BSW-MODE-ELEMENT>" "</MODE-ELEMENTS>"
-        condition = DiagnosticEnvironmentalCondition(None, "Env1")
+        condition = DiagnosticEnvironmentalCondition(AUTOSAR.getInstance(), "Env1")
         element = _snip(inner, root_tag="DIAGNOSTIC-ENVIRONMENTAL-CONDITION")
         parser.readDiagnosticEnvironmentalCondition(element, condition)
         mode_elements = condition.getModeElements()

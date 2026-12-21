@@ -691,7 +691,7 @@ class TestTriggerInterfaceMapping:
 
     def test_trigger_interface_mapping_heritage(self):
         """TriggerInterfaceMapping's most-derived direct base is PortInterfaceMapping (Table 4.30 Base chain)."""
-        mapping = TriggerInterfaceMapping(None, "Tim")
+        mapping = TriggerInterfaceMapping(AUTOSAR.getInstance(), "Tim")
 
         assert type(mapping).__bases__ == (PortInterfaceMapping,)
         for ancestor in (PortInterfaceMapping, Identifiable, Referrable, ARObject):
@@ -703,7 +703,7 @@ class TestTriggerInterfaceMapping:
 
     def test_trigger_interface_mapping_get_add_round_trip(self):
         """getTriggerMappings / addTriggerMapping round-trip with chaining."""
-        mapping = TriggerInterfaceMapping(None, "Tim")
+        mapping = TriggerInterfaceMapping(AUTOSAR.getInstance(), "Tim")
         trigger_mapping = TriggerMapping()
 
         return_value = mapping.addTriggerMapping(trigger_mapping)
@@ -712,7 +712,7 @@ class TestTriggerInterfaceMapping:
 
     def test_trigger_interface_mapping_add_none_noop(self):
         """addTriggerMapping(None) is a no-op."""
-        mapping = TriggerInterfaceMapping(None, "Tim")
+        mapping = TriggerInterfaceMapping(AUTOSAR.getInstance(), "Tim")
 
         mapping.addTriggerMapping(None)
         assert mapping.getTriggerMappings() == []

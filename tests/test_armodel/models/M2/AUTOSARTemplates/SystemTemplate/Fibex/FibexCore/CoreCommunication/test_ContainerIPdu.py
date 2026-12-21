@@ -1,5 +1,6 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger, RefType, TimeValue
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import (
     ContainedIPduProps,
@@ -16,7 +17,7 @@ class TestContainerIPdu:
     """Test cases for ContainerIPdu (Table 6.35, p.354)."""
 
     def test_initialization_defaults(self):
-        ipdu = ContainerIPdu(None, "container")
+        ipdu = ContainerIPdu(AUTOSAR.getInstance(), "container")
         assert ipdu.getContainedIPduTriggeringProps() == []
         assert ipdu.getContainedPduTriggeringRefs() == []
         assert ipdu.getContainerTimeout() is None
@@ -29,7 +30,7 @@ class TestContainerIPdu:
         assert ipdu.getUnusedBitPattern() is None
 
     def test_add_contained_ipdu_triggering_props(self):
-        ipdu = ContainerIPdu(None, "container")
+        ipdu = ContainerIPdu(AUTOSAR.getInstance(), "container")
         props = ContainedIPduProps()
         assert ipdu.addContainedIPduTriggeringProps(props) is ipdu
         assert ipdu.getContainedIPduTriggeringProps() == [props]
@@ -37,7 +38,7 @@ class TestContainerIPdu:
         assert ipdu.getContainedIPduTriggeringProps() == [props]
 
     def test_add_contained_pdu_triggering_refs(self):
-        ipdu = ContainerIPdu(None, "container")
+        ipdu = ContainerIPdu(AUTOSAR.getInstance(), "container")
         ref = RefType()
         ref.setValue("/Cluster/PduTriggering")
         assert ipdu.addContainedPduTriggeringRef(ref) is ipdu
@@ -46,7 +47,7 @@ class TestContainerIPdu:
         assert ipdu.getContainedPduTriggeringRefs() == [ref]
 
     def test_get_set_round_trip_and_none_noop(self):
-        ipdu = ContainerIPdu(None, "container")
+        ipdu = ContainerIPdu(AUTOSAR.getInstance(), "container")
 
         timeout = TimeValue()
         timeout.setValue("0.01")

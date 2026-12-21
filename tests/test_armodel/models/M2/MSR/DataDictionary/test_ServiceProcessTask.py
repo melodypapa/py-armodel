@@ -5,6 +5,7 @@ This module contains tests for the ServiceProcessTask module in MSR.DataDictiona
 import inspect
 from typing import Optional, get_type_hints
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARPackage
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ArgumentDirectionEnum
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps, ValueList
@@ -16,7 +17,7 @@ class TestSwServiceArg:
 
     def test_sw_service_arg_initialization(self):
         """Test that a SwServiceArg object can be initialized with default values."""
-        parent_obj = ARPackage(None, "parent_test")  # Using ARPackage as a concrete ARObject subclass
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")  # Using ARPackage as a concrete ARObject subclass
         sw_service_arg = SwServiceArg(parent_obj, "test_name")
         assert sw_service_arg.direction is None
         assert sw_service_arg.swArraysize is None
@@ -24,7 +25,7 @@ class TestSwServiceArg:
 
     def test_sw_service_arg_direction_methods(self):
         """Test the direction getter and setter."""
-        parent_obj = ARPackage(None, "parent_test")  # Using ARPackage as a concrete ARObject subclass
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")  # Using ARPackage as a concrete ARObject subclass
         sw_service_arg = SwServiceArg(parent_obj, "test_name")
         direction = ArgumentDirectionEnum()
 
@@ -37,7 +38,7 @@ class TestSwServiceArg:
 
     def test_sw_service_arg_sw_array_size_methods(self):
         """Test the swArraysize getter and setter."""
-        parent_obj = ARPackage(None, "parent_test")  # Using ARPackage as a concrete ARObject subclass
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")  # Using ARPackage as a concrete ARObject subclass
         sw_service_arg = SwServiceArg(parent_obj, "test_name")
         array_size = ValueList()
 
@@ -50,7 +51,7 @@ class TestSwServiceArg:
 
     def test_sw_service_arg_sw_data_def_props_methods(self):
         """Test the swDataDefProps getter and setter."""
-        parent_obj = ARPackage(None, "parent_test")  # Using ARPackage as a concrete ARObject subclass
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")  # Using ARPackage as a concrete ARObject subclass
         sw_service_arg = SwServiceArg(parent_obj, "test_name")
         data_def_props = SwDataDefProps()
 

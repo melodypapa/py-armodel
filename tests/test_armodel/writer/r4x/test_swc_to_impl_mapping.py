@@ -84,7 +84,7 @@ class TestWriteSwcToImplMapping:
         assert irefs_wrapper.find("COMPONENT-IREF/TARGET-COMPONENT-REF").text == "/DemoApplication/SWC_ModifyEcho"
 
     def test_variation_point_written_last(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         mapping = system_mapping.createSwcToImplMapping("Map")
         mapping.setComponentImplementationRef(_ref("/SwcTypes/Engine/Impl", "SWC-IMPLEMENTATION"))
@@ -135,7 +135,7 @@ class TestWriteSwcToImplMapping:
         assert irefs[1].getTargetComponentRef().getValue() == "/DemoApplication/SWC_CyclicCounter"
 
     def test_round_trip_via_system_mapping(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         mapping = system_mapping.createSwcToImplMapping("ImplMapping")
         mapping.addComponentIRef(_iref("/DemoApplication/SWC_ModifyEcho"))
@@ -148,7 +148,7 @@ class TestWriteSwcToImplMapping:
         assert wrapper is not None
         assert len(wrapper.findall("SWC-TO-IMPL-MAPPING")) == 1
 
-        reloaded_system = System(parent=None, short_name="sys")
+        reloaded_system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         reloaded_mapping = reloaded_system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingSwImplMappings(_with_ns(parent), reloaded_mapping)
         sw_impl_mappings = reloaded_mapping.getSwImplMappings()

@@ -8,6 +8,7 @@ from abc import ABC
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement, ARPackage
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
@@ -191,12 +192,12 @@ class TestBaseType:
     def test_base_type_abstract_class(self):
         """Test that BaseType cannot be instantiated directly."""
         with pytest.raises(TypeError, match="BaseType is an abstract class"):
-            BaseType(None, "test_name")
+            BaseType(AUTOSAR.getInstance(), "test_name")
 
     def test_base_shape(self):
         """Base column most-derived class is ARElement (Table 5.26)."""
         assert BaseType.__bases__[0] is ARElement
-        parent_obj = ARPackage(None, "parent_test")
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")
         sw_base_type = SwBaseType(parent_obj, "test_type")
         assert isinstance(sw_base_type, BaseType)
         assert isinstance(sw_base_type, ARElement)
@@ -205,7 +206,7 @@ class TestBaseType:
 
     def test_initialization(self):
         """Defaults through the concrete subclass SwBaseType (Table 5.26 baseTypeDefinition row)."""
-        parent_obj = ARPackage(None, "parent_test")
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")
         sw_base_type = SwBaseType(parent_obj, "test_type")
 
         assert sw_base_type.parent is parent_obj
@@ -234,7 +235,7 @@ class TestBaseType:
 
     def test_get_set_base_type_definition(self):
         """Setter returns self, value round-trips, None is a no-op."""
-        parent_obj = ARPackage(None, "parent_test")
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")
         sw_base_type = SwBaseType(parent_obj, "test_type")
 
         definition = BaseTypeDirectDefinition()
@@ -248,7 +249,7 @@ class TestBaseType:
 
     def test_base_type_definition_value_round_trip(self):
         """Values set on the aggregated definition are visible one level up."""
-        parent_obj = ARPackage(None, "parent_test")
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")
         sw_base_type = SwBaseType(parent_obj, "test_type")
 
         definition = sw_base_type.getBaseTypeDefinition()
@@ -265,7 +266,7 @@ class TestSwBaseType:
     def test_base_shape(self):
         """Base column most-derived class is BaseType (Table 5.22)."""
         assert SwBaseType.__bases__[0] is BaseType
-        parent_obj = ARPackage(None, "parent_test")
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")
         sw_base_type = SwBaseType(parent_obj, "uint8")
         assert isinstance(sw_base_type, BaseType)
         assert isinstance(sw_base_type, ARElement)
@@ -274,7 +275,7 @@ class TestSwBaseType:
 
     def test_initialization(self):
         """SwBaseType declares no own attributes (Table 5.22 Attribute rows: none)."""
-        parent_obj = ARPackage(None, "parent_test")
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")
         sw_base_type = SwBaseType(parent_obj, "uint8")
 
         assert sw_base_type.parent is parent_obj
@@ -293,7 +294,7 @@ class TestSwBaseType:
 
     def test_set_base_type_definition_via_concrete_class(self):
         """Base accessors exercised through the concrete subclass; setter returns self; None no-op."""
-        parent_obj = ARPackage(None, "parent_test")
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")
         sw_base_type = SwBaseType(parent_obj, "uint8")
 
         definition = BaseTypeDirectDefinition()

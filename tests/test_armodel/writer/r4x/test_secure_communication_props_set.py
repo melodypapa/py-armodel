@@ -64,14 +64,14 @@ def _populate(props_set: SecureCommunicationPropsSet):
 
 class TestWriteSecureCommunicationPropsSet:
     def test_write_empty_wrapper_lists(self):
-        node = _write(SecureCommunicationPropsSet(None, "PropsSet")).find("SECURE-COMMUNICATION-PROPS-SET")
+        node = _write(SecureCommunicationPropsSet(AUTOSAR.getInstance(), "PropsSet")).find("SECURE-COMMUNICATION-PROPS-SET")
 
         assert [child.tag for child in node] == ["SHORT-NAME"]
         assert node.find("AUTHENTICATION-PROPSS") is None
         assert node.find("FRESHNESS-PROPSS") is None
 
     def test_write_child_order_matches_xsd(self):
-        props_set = SecureCommunicationPropsSet(None, "PropsSet")
+        props_set = SecureCommunicationPropsSet(AUTOSAR.getInstance(), "PropsSet")
         _populate(props_set)
 
         node = _write(props_set).find("SECURE-COMMUNICATION-PROPS-SET")
@@ -80,7 +80,7 @@ class TestWriteSecureCommunicationPropsSet:
         assert [child.tag for child in node.find("FRESHNESS-PROPSS")] == ["SECURE-COMMUNICATION-FRESHNESS-PROPS"]
 
     def test_write_full_field_values(self):
-        props_set = SecureCommunicationPropsSet(None, "PropsSet")
+        props_set = SecureCommunicationPropsSet(AUTOSAR.getInstance(), "PropsSet")
         _populate(props_set)
 
         node = _write(props_set).find("SECURE-COMMUNICATION-PROPS-SET")
@@ -91,11 +91,11 @@ class TestWriteSecureCommunicationPropsSet:
         assert fresh_node.find("FRESHNESS-VALUE-LENGTH").text == "64"
 
     def test_round_trip_full(self):
-        props_set = SecureCommunicationPropsSet(None, "PropsSet")
+        props_set = SecureCommunicationPropsSet(AUTOSAR.getInstance(), "PropsSet")
         _populate(props_set)
 
         node = _with_ns(_write(props_set)).find("{%s}SECURE-COMMUNICATION-PROPS-SET" % NS)
-        reloaded = SecureCommunicationPropsSet(None, "PropsSet")
+        reloaded = SecureCommunicationPropsSet(AUTOSAR.getInstance(), "PropsSet")
         ARXMLParser().readSecureCommunicationPropsSet(node, reloaded)
 
         auth_props = reloaded.getAuthenticationProps()
@@ -108,7 +108,7 @@ class TestWriteSecureCommunicationPropsSet:
         assert freshness_props[0].getFreshnessValueLength().getValue() == 64
 
     def test_round_trip_base_level_attributes(self):
-        props_set = SecureCommunicationPropsSet(None, "PropsSet")
+        props_set = SecureCommunicationPropsSet(AUTOSAR.getInstance(), "PropsSet")
         props_set.setUuid(String().setValue("DCE:2fac1234-31f8-11b4-a222-08002b34c003"))
         props_set.setCategory("DOIP")
 
@@ -116,7 +116,7 @@ class TestWriteSecureCommunicationPropsSet:
         assert node.attrib["UUID"] == "DCE:2fac1234-31f8-11b4-a222-08002b34c003"
         assert node.find("{%s}CATEGORY" % NS).text == "DOIP"
 
-        reloaded = SecureCommunicationPropsSet(None, "PropsSet")
+        reloaded = SecureCommunicationPropsSet(AUTOSAR.getInstance(), "PropsSet")
         ARXMLParser().readSecureCommunicationPropsSet(node, reloaded)
         assert reloaded.getUuid().getValue() == "DCE:2fac1234-31f8-11b4-a222-08002b34c003"
         assert reloaded.getCategory().getValue() == "DOIP"

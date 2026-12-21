@@ -230,7 +230,7 @@ class TestReadVariableAccessesBranches:
 
     @pytest.fixture
     def runnable(self):
-        return RunnableEntity(parent=None, short_name="R1")
+        return RunnableEntity(parent=AUTOSAR.getInstance(), short_name="R1")
 
     @pytest.mark.parametrize(
         "key,creator_attr",
@@ -275,7 +275,7 @@ class TestReadVariableAccessesBranches:
 
 class TestBswModuleDescriptionImplementedEntryRefs:
     def test_reads_implemented_entry_refs(self, parser):
-        bmd = BswModuleDescription(parent=None, short_name="Bmd1")
+        bmd = BswModuleDescription(parent=AUTOSAR.getInstance(), short_name="Bmd1")
         element = _snip(
             "<PROVIDED-ENTRYS>"
             "<BSW-MODULE-ENTRY-REF-CONDITIONAL>"
@@ -291,7 +291,7 @@ class TestBswModuleDescriptionImplementedEntryRefs:
         assert len(bmd.getImplementedEntryRefs()) == 2
 
     def test_skips_entries_without_ref(self, parser):
-        bmd = BswModuleDescription(parent=None, short_name="Bmd1")
+        bmd = BswModuleDescription(parent=AUTOSAR.getInstance(), short_name="Bmd1")
         element = _snip(
             "<PROVIDED-ENTRYS>"
             "<BSW-MODULE-ENTRY-REF-CONDITIONAL/>"

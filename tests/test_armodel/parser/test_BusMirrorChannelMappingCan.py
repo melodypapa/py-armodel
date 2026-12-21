@@ -6,13 +6,14 @@ LIN-PID-TO-CAN-ID-MAPPINGS) then the two scalars, per the XSD group
 BUS-MIRROR-CHANNEL-MAPPING-CAN (AUTOSAR_00052.xsd).
 """
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.BusMirror import BusMirrorChannelMappingCan
 from tests.test_armodel.parser._helpers import _snip
 
 
 class TestBusMirrorChannelMappingCanReader:
     def test_read_full_field_values(self, parser):
-        mapping = BusMirrorChannelMappingCan(None, "CanMapping")
+        mapping = BusMirrorChannelMappingCan(AUTOSAR.getInstance(), "CanMapping")
         element = _snip(
             """
             <SHORT-NAME>CanMapping</SHORT-NAME>
@@ -81,7 +82,7 @@ class TestBusMirrorChannelMappingCanReader:
         assert mapping.getMirrorStatusCanId().getValue() == 2048
 
     def test_read_empty(self, parser):
-        mapping = BusMirrorChannelMappingCan(None, "CanMapping")
+        mapping = BusMirrorChannelMappingCan(AUTOSAR.getInstance(), "CanMapping")
         element = _snip(
             """
             <SHORT-NAME>CanMapping</SHORT-NAME>

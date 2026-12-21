@@ -2,6 +2,7 @@
 
 import xml.etree.ElementTree as ET
 
+from armodel import AUTOSAR
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Xfile
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -13,7 +14,7 @@ class TestXfileParser:
         )
         parser = ARXMLParser()
         element = parser.find(parent, "XFILE")
-        xfile = Xfile(None, parser.getShortName(element))
+        xfile = Xfile(AUTOSAR.getInstance(), parser.getShortName(element))
 
         parser.readXfile(element, xfile)
 

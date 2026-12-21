@@ -2,6 +2,7 @@
 
 import xml.etree.ElementTree as ET
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
@@ -24,7 +25,7 @@ class TestWriteComFindServiceGrant:
 
     def test_write_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        grant = ComFindServiceGrant(None, "Grant1")
+        grant = ComFindServiceGrant(AUTOSAR.getInstance(), "Grant1")
         grant.setDesignRef(_ref("COM-FIND-SERVICE-GRANT-DESIGN", "/AUTOSAR/Platform/Design/GrantDesign"))
         grant.setServiceInstanceRef(_ref("ADAPTIVE-PLATFORM-SERVICE-INSTANCE", "/AUTOSAR/Platform/Services/Instance"))
         ARXMLWriterR4_0_3().setComFindServiceGrant(parent, "COM-FIND-SERVICE-GRANT", grant)
@@ -35,13 +36,13 @@ class TestWriteComFindServiceGrant:
 
     def test_write_unset_fields_omit_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setComFindServiceGrant(parent, "COM-FIND-SERVICE-GRANT", ComFindServiceGrant(None, "Grant1"))
+        ARXMLWriterR4_0_3().setComFindServiceGrant(parent, "COM-FIND-SERVICE-GRANT", ComFindServiceGrant(AUTOSAR.getInstance(), "Grant1"))
         tags = [child.tag for child in parent.find("COM-FIND-SERVICE-GRANT")]
         assert "DESIGN-REF" not in tags and "SERVICE-INSTANCE-REF" not in tags
 
     def test_write_then_read_preserves_field_values(self):
         parent = ET.Element("PARENT", {"xmlns": NS})
-        grant = ComFindServiceGrant(None, "Grant1")
+        grant = ComFindServiceGrant(AUTOSAR.getInstance(), "Grant1")
         grant.setDesignRef(_ref("COM-FIND-SERVICE-GRANT-DESIGN", "/AUTOSAR/Platform/Design/GrantDesign"))
         grant.setServiceInstanceRef(_ref("ADAPTIVE-PLATFORM-SERVICE-INSTANCE", "/AUTOSAR/Platform/Services/Instance"))
         ARXMLWriterR4_0_3().setComFindServiceGrant(parent, "COM-FIND-SERVICE-GRANT", grant)

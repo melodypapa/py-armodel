@@ -24,7 +24,7 @@ from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 def _build_sw_base_type(short_name: str = "uint8") -> SwBaseType:
-    base_type = SwBaseType(None, short_name)
+    base_type = SwBaseType(AUTOSAR.getInstance(), short_name)
     definition = base_type.getBaseTypeDefinition()
     definition.setBaseTypeSize(PositiveInteger().setValue("8"))
     definition.setBaseTypeEncoding(BaseTypeEncodingString().setValue("IEEE754"))
@@ -50,7 +50,7 @@ class TestBaseTypeWriter:
 
     def test_write_unset_definition_omits_elements(self):
         parent_element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeSwBaseType(parent_element, SwBaseType(None, "void"))
+        ARXMLWriterR4_0_3().writeSwBaseType(parent_element, SwBaseType(AUTOSAR.getInstance(), "void"))
 
         element = parent_element.find("SW-BASE-TYPE")
         assert element is not None
@@ -86,7 +86,7 @@ class TestBaseTypeDirectDefinitionWriter:
     (Swc TPS Table 5.24, p.291): one field set, only its element is emitted."""
 
     def _write_definition(self, configure) -> ET.Element:
-        base_type = SwBaseType(None, "u8")
+        base_type = SwBaseType(AUTOSAR.getInstance(), "u8")
         configure(base_type.getBaseTypeDefinition())
         parent_element = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeSwBaseType(parent_element, base_type)

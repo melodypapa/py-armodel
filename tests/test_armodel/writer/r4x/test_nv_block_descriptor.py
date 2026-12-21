@@ -66,7 +66,7 @@ class TestWriteNvBlockDescriptor:
 
     def test_scalar_members_emitted_in_xsd_order(self, writer):
         """Test that the scalar members are emitted after the aggregate wrappers, in XSD order."""
-        descriptor = NvBlockDescriptor(None, "Desc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "Desc")
         descriptor.createNvBlockNeeds("Needs")
         descriptor.createRamBlock("Ram")
         descriptor.createRomBlock("Rom")
@@ -82,7 +82,7 @@ class TestWriteNvBlockDescriptor:
 
     def test_scalar_member_values(self, writer):
         """Test that SUPPORT-DIRTY-FLAG and TIMING-EVENT-REF carry their values."""
-        descriptor = NvBlockDescriptor(None, "Desc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "Desc")
         descriptor.setSupportDirtyFlag(Boolean().setValue(True))
         descriptor.setTimingEventRef(_timing_event_ref())
 
@@ -97,7 +97,7 @@ class TestWriteNvBlockDescriptor:
 
     def test_wrappers_absent_when_empty(self, writer):
         """Test that an empty descriptor emits only the SHORT-NAME."""
-        descriptor = NvBlockDescriptor(None, "Desc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "Desc")
 
         root = ET.Element("ROOT")
         writer.writeNvBlockDescriptor(root, descriptor)

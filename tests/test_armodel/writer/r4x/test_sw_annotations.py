@@ -49,14 +49,14 @@ def _serialize(prototype):
 
 def _parse(xml):
     root = ET.fromstring("<AUTOSAR xmlns='http://autosar.org/schema/r4.0'>%s</AUTOSAR>" % xml)
-    prototype = PPortPrototype(None, "Port1")
+    prototype = PPortPrototype(AUTOSAR.getInstance(), "Port1")
     ARXMLParser().readPPortPrototype(root[0], prototype)
     return prototype
 
 
 class TestSenderReceiverAnnotationRoundTrip:
     def test_sender_annotation_round_trip(self):
-        prototype = PPortPrototype(None, "Port1")
+        prototype = PPortPrototype(AUTOSAR.getInstance(), "Port1")
         annotation = SenderAnnotation()
         _configure_base(annotation)
         prototype.addSenderReceiverAnnotation(annotation)
@@ -80,7 +80,7 @@ class TestSenderReceiverAnnotationRoundTrip:
         assert annotations[0].getProcessingKind().getValue() == ProcessingKindEnum.FILTERED
 
     def test_receiver_annotation_round_trip(self):
-        prototype = PPortPrototype(None, "Port1")
+        prototype = PPortPrototype(AUTOSAR.getInstance(), "Port1")
         annotation = ReceiverAnnotation()
         _configure_base(annotation)
         annotation.setSignalAge(MultidimensionalTime())
@@ -102,7 +102,7 @@ class TestSenderReceiverAnnotationRoundTrip:
     def test_client_server_annotation_round_trip(self):
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttributes import ClientServerAnnotation
 
-        prototype = PPortPrototype(None, "Port1")
+        prototype = PPortPrototype(AUTOSAR.getInstance(), "Port1")
         annotation = ClientServerAnnotation()
         annotation.setOperationRef(_ref("/If/Op", "CLIENT-SERVER-OPERATION"))
         prototype.addClientServerAnnotation(annotation)
@@ -121,7 +121,7 @@ class TestSenderReceiverAnnotationRoundTrip:
     def test_io_hw_abstraction_server_annotation_round_trip(self):
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttributes import FilterDebouncingEnum, IoHwAbstractionServerAnnotation
 
-        prototype = PPortPrototype(None, "Port1")
+        prototype = PPortPrototype(AUTOSAR.getInstance(), "Port1")
         annotation = IoHwAbstractionServerAnnotation()
         annotation.setAge(MultidimensionalTime())
         annotation.setArgumentRef(_ref("/AUTOSAR/Arg", "ARGUMENT-DATA-PROTOTYPE"))
@@ -149,7 +149,7 @@ class TestSenderReceiverAnnotationRoundTrip:
         assert annotations[0].getFilteringDebouncing().getValue() == FilterDebouncingEnum.DEBOUNCE_DATA
 
     def test_empty_wrapper_absent(self):
-        prototype = PPortPrototype(None, "Port1")
+        prototype = PPortPrototype(AUTOSAR.getInstance(), "Port1")
         xml = _serialize(prototype)
         assert "SENDER-RECEIVER-ANNOTATIONS" not in xml
         assert _parse(xml).getSenderReceiverAnnotations() == []
