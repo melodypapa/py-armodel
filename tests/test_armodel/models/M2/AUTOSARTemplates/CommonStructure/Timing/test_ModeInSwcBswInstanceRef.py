@@ -47,4 +47,4 @@ class TestModeInSwcBswInstanceRef:
             pass
 
         probe = _Probe()
-        assert set(vars(probe).keys()) == {"parent", "checksum", "timestamp"}
+        assert set(vars(probe).keys()) == {"checksum", "timestamp"}

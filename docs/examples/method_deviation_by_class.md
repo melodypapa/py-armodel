@@ -4106,6 +4106,18 @@ Base stays `Describable` per R4.3.1 Table 6.120 (DESCRIBABLE). The prior 19-memb
 |---|---|---|---|---|---|
 | — *(missing)* | `—` | `xmlSpace` | `?` | — | missing |
 
+## `Std`
+- **PDF:** `AUTOSAR_FO_TPS_GenericStructureTemplate.pdf` (R26-11)  | **page:** 339 (Table 9.37)
+- **Package:** `M2::MSR::Documentation::TextModel::InlineTextElements`
+- **Source:** `src/armodel/models/M2/MSR/Documentation/TextModel/InlineTextElements.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `Std` (class) | `SingleLanguageReferrable` | `Std` | `Class` (Base `ARObject, Referrable, SingleLanguageReferrable`) | class | provenance change only: R23-11 → R26-11 Table 9.37, p.339. Class Note, Base, aggregation (`MixedContentForParagraph.std`) and all five member types/order are unchanged; no model-shape change. |
+| `url` | `Optional[Url]` | `url` | `Url` | attribute (`0..1`, `aggr`) | R26-11 `Note` adds `atp.Splitkey=url` to the `Tags:` tail (R23-11 had only `xml.sequenceOffset=60`); re-copied verbatim into the inline comment + getter + setter (Rule 0012.2.5.3). No payload change: `atp.Splitkey` is a spec metadata tag, not an XML attribute, so reader/writer serialization is unchanged. |
+
+**Note:** Re-synced 2026-12-21 from **R26-11 `AUTOSAR_FO_TPS_GenericStructureTemplate.pdf` Table 9.37, p.339** — the newest corpus carrying the Class table (R23-11 Table 9.37, p.318 was the prior stamp; pdf_page.py also lists R22-11 Table 9.38 p.317 and the pre-split R4.1.3/R4.2.1/R4.3.1 tables). The single drift is the `atp.Splitkey=url` tag on `Std.url`, confirmed in both the R26-11 markdown cell and the R26-11 XSD `STD` group appinfo (`AUTOSAR_00055.xsd` L124993+: `atp.Splitkey="url";mmt.qualifiedName="Std.url";…`), which is absent from the R23-11 XSD (`AUTOSAR_00052.xsd` L113317+). All other spec text is byte-identical across the two corpora, and the STD XSD element sequence is identical (`SUBTITLE`, `STATE`, `DATE`, `URL`, `POSITION`) → no Rule 0030 version override. Reader/writer unchanged: `getStd`/`setStd` already call `readSingleLanguageReferrable`/`writeSingleLanguageReferrable` and emit all five elements in XSD order; the added value-asserting round-trip test pins the full member set plus the inherited S/T + LONG-NAME-1 levels. `# Spec verified: R26-11` replaces `# Spec verified: R23-11 (2026-10-18, user 9b confirmation)`. No to-fix deviations, no missing referenced classes.
+
 ## `MultiLanguageParagraph`
 - **PDF:** `AUTOSAR_FO_TPS_GenericStructureTemplate.pdf`  | **page:** 290
 - **Package:** `M2::MSR::Documentation::TextModel::MultilanguageData`

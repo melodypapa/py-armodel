@@ -217,7 +217,7 @@ class AbstractAUTOSAR(ARObject):
 
     def clear(self):
         # The root has no parent and no short name (it is the singleton top-level element).
-        self.parent: Optional[ARObject] = None
+        self.parent: ARObject = cast(ARObject, None)
         self.short_name: str = ""
 
         self.schema_location: Optional[str] = None

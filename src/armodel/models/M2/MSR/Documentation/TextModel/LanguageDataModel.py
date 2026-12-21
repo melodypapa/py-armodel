@@ -20,14 +20,16 @@ from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import (
     Br,
     EmphasisText,
     IndexEntry,
+    Std,
     Superscript,
     Tt,
+    Xdoc,
+    Xfile,
     Xref,
     XrefTarget,
 )
 
 if TYPE_CHECKING:
-    from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Std, Xdoc, Xfile
     from armodel.models.M2.MSR.Documentation.TextModel.SingleLanguageData import SlOverviewParagraph
 
 
@@ -547,7 +549,6 @@ class MixedContentForOverviewParagraph(ARObject, AtpMixedString, ABC):
     # [x] getXref            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setXref            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getXrefTarget      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setXrefTarget      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # (getMixedString/setMixedString inherited from the AtpMixedString mixin — stereotype-inherent, no spec rows)
 
     def __init__(self):
@@ -710,14 +711,6 @@ class MixedContentForOverviewParagraph(ARObject, AtpMixedString, ABC):
         """
         if value is not None:
             self.xref = value
-        return self
-
-    def setXrefTarget(self, value: Optional[XrefTarget]) -> MixedContentForOverviewParagraph:
-        """
-        This element specifies a reference target which can be scattered throughout the text. A None value is a no-op and does not overwrite an existing xrefTarget.
-        """
-        if value is not None:
-            self.xrefTarget = value
         return self
 
     def getXrefTarget(self) -> Optional[XrefTarget]:
@@ -984,7 +977,6 @@ class MixedContentForParagraph(ARObject, ABC):
     # [x] setIe  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getStd  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] createStd  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] setStd  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getSub  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setSub  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getSup  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -995,13 +987,10 @@ class MixedContentForParagraph(ARObject, ABC):
     # [x] setTt  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getXdoc  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] createXdoc  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] setXdoc  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getXfile  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] createXfile  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] setXfile  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getXref  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setXref  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] setXrefTarget  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getXrefTarget  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] createXrefTarget  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -1127,14 +1116,6 @@ class MixedContentForParagraph(ARObject, ABC):
         self.std = Std(self, short_name)
         return self.std
 
-    def setStd(self, value: Optional[Std]) -> MixedContentForParagraph:
-        """
-        This is a refeernce to a standard. A None value is a no-op and does not overwrite an existing std.
-        """
-        if value is not None:
-            self.std = value
-        return self
-
     def getSub(self) -> Optional[Superscript]:
         """
         This is subscript text.
@@ -1212,14 +1193,6 @@ class MixedContentForParagraph(ARObject, ABC):
         self.xdoc = Xdoc(self, short_name)
         return self.xdoc
 
-    def setXdoc(self, value: Optional[Xdoc]) -> MixedContentForParagraph:
-        """
-        This is a reference to a printable external document. A None value is a no-op and does not overwrite an existing xdoc.
-        """
-        if value is not None:
-            self.xdoc = value
-        return self
-
     def getXfile(self) -> Optional[Xfile]:
         """
         This represents a reference to an external file which usually cannot be printed.
@@ -1241,14 +1214,6 @@ class MixedContentForParagraph(ARObject, ABC):
         self.xfile = Xfile(self, short_name)
         return self.xfile
 
-    def setXfile(self, value: Optional[Xfile]) -> MixedContentForParagraph:
-        """
-        This represents a reference to an external file which usually cannot be printed. A None value is a no-op and does not overwrite an existing xfile.
-        """
-        if value is not None:
-            self.xfile = value
-        return self
-
     def getXref(self) -> Optional[Xref]:
         """
         This is a cross reference.
@@ -1261,14 +1226,6 @@ class MixedContentForParagraph(ARObject, ABC):
         """
         if value is not None:
             self.xref = value
-        return self
-
-    def setXrefTarget(self, value: Optional[XrefTarget]) -> MixedContentForParagraph:
-        """
-        This element specifies a reference target which can be scattered throughout the text. A None value is a no-op and does not overwrite an existing xrefTarget.
-        """
-        if value is not None:
-            self.xrefTarget = value
         return self
 
     def getXrefTarget(self) -> Optional[XrefTarget]:

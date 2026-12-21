@@ -11,7 +11,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Enumerations import XmlSpaceEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import AtpMixedString
-from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Br, EmphasisText, IndexEntry, Superscript, Tt, Xref, XrefTarget
+from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Br, EmphasisText, IndexEntry, Superscript, Tt, Xref
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import (
     LanguageSpecific,
     LEnum,
@@ -416,7 +416,6 @@ class TestMixedContentForOverviewParagraph:
             "TraceRef": object(),
             "Tt": Tt(),
             "Xref": Xref(),
-            "XrefTarget": object(),
         }
         for name, value in values.items():
             setter = getattr(content, "set" + name)
@@ -425,6 +424,8 @@ class TestMixedContentForOverviewParagraph:
             assert getter() is value
             assert setter(None) is content
             assert getter() is value
+        assert content.getXrefTarget() is None
+        assert content.createXrefTarget("T").parent is content
 
     def test_mixin_accessors(self):
         """getMixedString/setMixedString are stereotype-inherent (no spec rows) via the AtpMixedString mixin."""
@@ -448,7 +449,6 @@ class TestMixedContentForOverviewParagraph:
             "Sup": Optional[Superscript],
             "Tt": Optional[Tt],
             "Xref": Optional[Xref],
-            "XrefTarget": Optional[XrefTarget],
         }
         for name, expected in expected_hints.items():
             getter_hints = get_type_hints(getattr(MixedContentForOverviewParagraph, "get" + name))
@@ -458,6 +458,33 @@ class TestMixedContentForOverviewParagraph:
 
         assert MixedContentForOverviewParagraph.setFt.__annotations__["value"] == "Optional[SlOverviewParagraph]"
         assert MixedContentForOverviewParagraph.setTraceRef.__annotations__["value"] == "Optional[RefType]"
+
+
+class TestInlineReferrableFactories:
+    def test_create_inline_referrables_sets_parent_and_short_name(self):
+        content = SlParagraph()
+
+        std = content.createStd("S1")
+        xdoc = content.createXdoc("D1")
+        xfile = content.createXfile("F1")
+        xref_target = content.createXrefTarget("T1")
+
+        for created, short_name in ((std, "S1"), (xdoc, "D1"), (xfile, "F1"), (xref_target, "T1")):
+            assert created.parent is content
+            assert created.getShortName() == short_name
+
+    def test_create_returns_existing_on_same_short_name(self):
+        content = SlParagraph()
+
+        assert content.createStd("S1") is content.createStd("S1")
+        assert content.createXdoc("D1") is content.createXdoc("D1")
+        assert content.createXfile("F1") is content.createXfile("F1")
+        assert content.createXrefTarget("T1") is content.createXrefTarget("T1")
+
+    def test_no_setters_for_referrable_derived_children(self):
+        for name in ("Std", "Xdoc", "Xfile", "XrefTarget"):
+            assert not hasattr(MixedContentForParagraph, "set" + name)
+        assert not hasattr(MixedContentForOverviewParagraph, "setXrefTarget")
 
 
 class TestMixedContentForParagraph:
@@ -493,15 +520,11 @@ class TestMixedContentForParagraph:
             "E": object(),
             "Ft": object(),
             "Ie": object(),
-            "Std": object(),
             "Sub": object(),
             "Sup": object(),
             "TraceRef": object(),
             "Tt": object(),
-            "Xdoc": object(),
-            "Xfile": object(),
             "Xref": object(),
-            "XrefTarget": object(),
         }
         for name, value in values.items():
             setter = getattr(content, "set" + name)

@@ -260,7 +260,6 @@ class TestCompuScaleContents:
         assert CompuScaleContents.__bases__ == (ARObject, ABC)
         contents = CompuScaleConstantContents()
         assert isinstance(contents, CompuScaleContents)
-        assert contents.parent is None
         assert contents.timestamp is None
         assert "This abstract meta-class represents the content of one particular scale." in CompuScaleContents.__doc__
 

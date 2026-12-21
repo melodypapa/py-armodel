@@ -2875,55 +2875,31 @@ class ARXMLParser(AbstractARXMLParser):
         self.readARObject(child_element, br)
         return br
 
-    def getStd(self, element: ET.Element, key: str) -> Optional[Std]:
-        child_element = self.find(element, key)
-        if child_element is None:
-            return None
+    def readStd(self, element: ET.Element, std: Std):
+        self.readSingleLanguageReferrable(element, std)
+        std.setSubtitle(self.getChildElementOptionalString(element, "SUBTITLE"))
+        std.setState(self.getChildElementOptionalString(element, "STATE"))
+        std.setDate(self.getChildElementOptionalDateTime(element, "DATE"))
+        std.setUrl(self.getUrl(element, "URL"))
+        std.setPosition(self.getChildElementOptionalString(element, "POSITION"))
 
-        std = Std(cast(ARObject, None), "STD")
-        self.readSingleLanguageReferrable(child_element, std)
-        std.setSubtitle(self.getChildElementOptionalString(child_element, "SUBTITLE"))
-        std.setState(self.getChildElementOptionalString(child_element, "STATE"))
-        std.setDate(self.getChildElementOptionalDateTime(child_element, "DATE"))
-        std.setUrl(self.getUrl(child_element, "URL"))
-        std.setPosition(self.getChildElementOptionalString(child_element, "POSITION"))
-        return std
+    def readXdoc(self, element: ET.Element, xdoc: Xdoc):
+        self.readSingleLanguageReferrable(element, xdoc)
+        xdoc.setNumber(self.getChildElementOptionalString(element, "NUMBER"))
+        xdoc.setState(self.getChildElementOptionalString(element, "STATE"))
+        xdoc.setDate(self.getChildElementOptionalDateTime(element, "DATE"))
+        xdoc.setPublisher(self.getChildElementOptionalString(element, "PUBLISHER"))
+        xdoc.setUrl(self.getUrl(element, "URL"))
+        xdoc.setPosition(self.getChildElementOptionalString(element, "POSITION"))
 
-    def getXdoc(self, element: ET.Element, key: str) -> Optional[Xdoc]:
-        child_element = self.find(element, key)
-        if child_element is None:
-            return None
+    def readXfile(self, element: ET.Element, xfile: Xfile):
+        self.readSingleLanguageReferrable(element, xfile)
+        xfile.setUrl(self.getUrl(element, "URL"))
+        xfile.setTool(self.getChildElementOptionalString(element, "TOOL"))
+        xfile.setToolVersion(self.getChildElementOptionalString(element, "TOOL-VERSION"))
 
-        xdoc = Xdoc(cast(ARObject, None), "XDOC")
-        self.readSingleLanguageReferrable(child_element, xdoc)
-        xdoc.setNumber(self.getChildElementOptionalString(child_element, "NUMBER"))
-        xdoc.setState(self.getChildElementOptionalString(child_element, "STATE"))
-        xdoc.setDate(self.getChildElementOptionalDateTime(child_element, "DATE"))
-        xdoc.setPublisher(self.getChildElementOptionalString(child_element, "PUBLISHER"))
-        xdoc.setUrl(self.getUrl(child_element, "URL"))
-        xdoc.setPosition(self.getChildElementOptionalString(child_element, "POSITION"))
-        return xdoc
-
-    def getXfile(self, element: ET.Element, key: str) -> Optional[Xfile]:
-        child_element = self.find(element, key)
-        if child_element is None:
-            return None
-
-        xfile = Xfile(cast(ARObject, None), "XFILE")
-        self.readSingleLanguageReferrable(child_element, xfile)
-        xfile.setUrl(self.getUrl(child_element, "URL"))
-        xfile.setTool(self.getChildElementOptionalString(child_element, "TOOL"))
-        xfile.setToolVersion(self.getChildElementOptionalString(child_element, "TOOL-VERSION"))
-        return xfile
-
-    def getXrefTarget(self, element: ET.Element, key: str) -> Optional[XrefTarget]:
-        child_element = self.find(element, key)
-        if child_element is None:
-            return None
-
-        target = XrefTarget(cast(ARObject, None), self.getShortName(child_element))
-        self.readSingleLanguageReferrable(child_element, target)
-        return target
+    def readXrefTarget(self, element: ET.Element, target: XrefTarget):
+        self.readSingleLanguageReferrable(element, target)
 
     def getXref(self, element: ET.Element, key: str) -> Optional[Xref]:
         child_element = self.find(element, key) if key != "." else element
@@ -2971,9 +2947,9 @@ class ARXMLParser(AbstractARXMLParser):
         index_element = self.find(element, "IE")
         if index_element is not None:
             content.setIe(self.readIndexEntry(index_element))
-        std = self.getStd(element, "STD")
-        if std is not None:
-            content.setStd(std)
+        std_element = self.find(element, "STD")
+        if std_element is not None:
+            self.readStd(std_element, content.createStd(self.getShortName(std_element)))
         sub_element = self.find(element, "SUB")
         if sub_element is not None:
             content.setSub(Superscript().setValue(sub_element.text))
@@ -2984,18 +2960,18 @@ class ARXMLParser(AbstractARXMLParser):
         tt_element = self.find(element, "TT")
         if tt_element is not None:
             content.setTt(self.readTt(tt_element))
-        xdoc = self.getXdoc(element, "XDOC")
-        if xdoc is not None:
-            content.setXdoc(xdoc)
-        xfile = self.getXfile(element, "XFILE")
-        if xfile is not None:
-            content.setXfile(xfile)
+        xdoc_element = self.find(element, "XDOC")
+        if xdoc_element is not None:
+            self.readXdoc(xdoc_element, content.createXdoc(self.getShortName(xdoc_element)))
+        xfile_element = self.find(element, "XFILE")
+        if xfile_element is not None:
+            self.readXfile(xfile_element, content.createXfile(self.getShortName(xfile_element)))
         xref = self.getXref(element, "XREF")
         if xref is not None:
             content.setXref(xref)
-        xref_target = self.getXrefTarget(element, "XREF-TARGET")
-        if xref_target is not None:
-            content.setXrefTarget(xref_target)
+        xref_target_element = self.find(element, "XREF-TARGET")
+        if xref_target_element is not None:
+            self.readXrefTarget(xref_target_element, content.createXrefTarget(self.getShortName(xref_target_element)))
 
     def readSlParagraph(self, element: ET.Element, paragraph: SlParagraph):
         self.readARObject(element, paragraph)
@@ -3121,9 +3097,9 @@ class ARXMLParser(AbstractARXMLParser):
         xref = self.getXref(element, "XREF")
         if xref is not None:
             content.setXref(xref)
-        xref_target = self.getXrefTarget(element, "XREF-TARGET")
-        if xref_target is not None:
-            content.setXrefTarget(xref_target)
+        xref_target_element = self.find(element, "XREF-TARGET")
+        if xref_target_element is not None:
+            self.readXrefTarget(xref_target_element, content.createXrefTarget(self.getShortName(xref_target_element)))
 
     def readSlOverviewParagraph(self, element: ET.Element, paragraph: SlOverviewParagraph):
         self.readARObject(element, paragraph)

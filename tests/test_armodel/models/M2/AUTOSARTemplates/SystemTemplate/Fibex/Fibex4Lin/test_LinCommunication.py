@@ -72,7 +72,6 @@ class TestLinErrorResponse:
         obj = LinErrorResponse()
 
         assert isinstance(obj, ARObject)
-        assert obj.parent is None
         assert obj.getResponseErrorRef() is None
 
     def test_member_order_matches_spec(self):

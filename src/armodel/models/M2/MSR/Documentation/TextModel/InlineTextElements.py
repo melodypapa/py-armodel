@@ -46,20 +46,19 @@ class Std(SingleLanguageReferrable):
     """
 
     # Std method parity checklist:
-    # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.37, p.318
-    # Spec verified: R23-11 (2026-10-18, user 9b confirmation)
+    # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.37, p.339
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getDate      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDate      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getPosition  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setPosition  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getState     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setState     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSubtitle  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSubtitle  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getUrl       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setUrl       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getDate      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDate      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getPosition  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setPosition  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getState     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setState     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSubtitle  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSubtitle  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getUrl       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setUrl       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
@@ -76,7 +75,7 @@ class Std(SingleLanguageReferrable):
         # This represents the subtitle of the standard. Tags: xml.sequenceOffset=30
         self.subtitle: Optional[String] = None
 
-        # This represents the URL of the standard. Tags: xml.sequenceOffset=60
+        # This represents the URL of the standard. Tags: atp.Splitkey=url xml.sequenceOffset=60
         self.url: Optional[Url] = None
 
     def getDate(self) -> Optional[DateTime]:
@@ -137,13 +136,13 @@ class Std(SingleLanguageReferrable):
 
     def getUrl(self) -> Optional[Url]:
         """
-        This represents the URL of the standard. Tags: xml.sequenceOffset=60
+        This represents the URL of the standard. Tags: atp.Splitkey=url xml.sequenceOffset=60
         """
         return self.url
 
     def setUrl(self, value: Optional[Url]) -> Std:
         """
-        This represents the URL of the standard. Tags: xml.sequenceOffset=60. A None value is a no-op and does not overwrite an existing url.
+        This represents the URL of the standard. Tags: atp.Splitkey=url xml.sequenceOffset=60. A None value is a no-op and does not overwrite an existing url.
         """
         if value is not None:
             self.url = value

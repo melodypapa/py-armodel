@@ -1,5 +1,7 @@
 """Tests for the Std inline text element."""
 
+import inspect
+
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, String, UriString
 from armodel.models.M2.MSR.Documentation.BlockElements import Url
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Std
@@ -55,3 +57,27 @@ class TestStd:
         assert std.getLongName1() is long_name
         assert std.setLongName1(None) is std
         assert std.getLongName1() is long_name
+
+    def test_docstrings_verbatim_from_r26_11_table_9_37(self):
+        assert inspect.cleandoc(Std.__doc__) == "This represents a reference to external standards."
+
+        notes = {
+            "getDate": "This element specifies the release date of the external standard if applicable. Tags: xml.sequenceOffset=50",
+            "getPosition": "This represents the reference to the relevant positions of a standard. Kept as a string. Tags: xml.sequenceOffset=70",
+            "getState": "This represents version and state of a standard. Kept as a string. Tags: xml.sequenceOffset=40",
+            "getSubtitle": "This represents the subtitle of the standard. Tags: xml.sequenceOffset=30",
+            "getUrl": "This represents the URL of the standard. Tags: atp.Splitkey=url xml.sequenceOffset=60",
+        }
+        for method_name, note in notes.items():
+            assert inspect.cleandoc(getattr(Std, method_name).__doc__) == note
+
+        set_notes = {
+            "setDate": (notes["getDate"], "date"),
+            "setPosition": (notes["getPosition"], "position"),
+            "setState": (notes["getState"], "state"),
+            "setSubtitle": (notes["getSubtitle"], "subtitle"),
+            "setUrl": (notes["getUrl"], "url"),
+        }
+        for method_name, (note, field_name) in set_notes.items():
+            expected = note + ". A None value is a no-op and does not overwrite an existing %s." % field_name
+            assert inspect.cleandoc(getattr(Std, method_name).__doc__) == expected

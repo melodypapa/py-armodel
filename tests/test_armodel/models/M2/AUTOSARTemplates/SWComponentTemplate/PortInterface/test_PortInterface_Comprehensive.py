@@ -343,13 +343,14 @@ class TestSubElementRef:
         assert SubElementRef.__doc__.strip() == self.SPEC_NOTE
 
     def test_sub_element_ref_base_accessors_via_subclass(self):
-        """Base member (parent from ARObject) is initialised through a concrete subclass."""
+        """ARObject base accessors are initialised through a concrete subclass."""
 
         class ConcreteSubElementRef(SubElementRef):
             pass
 
         ref = ConcreteSubElementRef()
-        assert ref.parent is None
+        assert ref.getChecksum() is None
+        assert ref.getTimestamp() is None
 
 
 class TestApplicationCompositeDataTypeSubElementRef:

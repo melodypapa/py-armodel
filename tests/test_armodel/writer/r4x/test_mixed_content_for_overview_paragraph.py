@@ -59,7 +59,7 @@ class TestMixedContentForOverviewParagraphWriter:
         """Document-level parse -> write -> re-parse must preserve the mixed-content field values."""
         l2 = _build_l2_with_mixed_content()
         l2.setXref(Xref())
-        l2.setXrefTarget(XrefTarget(None, "TARGET"))
+        l2.createXrefTarget("TARGET")
         trace_ref = RefType()
         trace_ref.setValue("traceable-obj")
         trace_ref.setDest("TRACEABLE")
