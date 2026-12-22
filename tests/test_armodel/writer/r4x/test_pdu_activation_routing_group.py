@@ -90,7 +90,7 @@ class TestPduActivationRoutingGroupRoundTrip:
         writer.writePduActivationRoutingGroup(parent, _new_group())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-        parsed = parser.getPduActivationRoutingGroup(root[0][0])
+        parsed = parser.readPduActivationRoutingGroup(root[0][0], PduActivationRoutingGroup(AUTOSAR.getInstance(), "Group1"))
         assert isinstance(parsed, PduActivationRoutingGroup)
         assert parsed.getShortName() == "Group1"
         assert parsed.getEventGroupControlType().getValue() == EventGroupControlTypeEnum.ACTIVATION_AND_TRIGGER_UNICAST
@@ -104,7 +104,7 @@ class TestPduActivationRoutingGroupRoundTrip:
 
     def test_reader_empty_fields(self, parser):
         element = ET.fromstring("<PDU-ACTIVATION-ROUTING-GROUP xmlns='%s'><SHORT-NAME>Empty</SHORT-NAME></PDU-ACTIVATION-ROUTING-GROUP>" % NS)
-        parsed = parser.getPduActivationRoutingGroup(element)
+        parsed = parser.readPduActivationRoutingGroup(element, PduActivationRoutingGroup(AUTOSAR.getInstance(), "Empty"))
         assert isinstance(parsed, PduActivationRoutingGroup)
         assert parsed.getEventGroupControlType() is None
         assert parsed.getIPduIdentifierTcpRefs() == []

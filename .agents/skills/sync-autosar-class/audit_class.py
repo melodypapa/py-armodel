@@ -40,9 +40,11 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            its model MRO, directly or through `Identifiable` /
            `MultilanguageReferrable` / `ARElement`) must be created through
            `createXxx(short_name)` + `getXxxs()`, never `addXxx(value)` /
-           `setXxx(value)` (Rule 0001.6). Warns: many older stamped classes
-           still use the wrong shape, so this is a fix-this-class prompt, not a
-           repo-wide gate.
+           `setXxx(value)` (Rule 0001.6). Untyped legacy accessors are matched
+           by name against the stored member caps too, so an unannotated
+           `setXxx` cannot hide a missing factory. Warns: many older stamped
+           classes still use the wrong shape, so this is a fix-this-class
+           prompt, not a repo-wide gate.
 
   TREF     a Kind `tref` member is named `…TRef`/`…TRefs` and is typed
            `TRefType` (`Optional[TRefType]` single, `List[TRefType]` many), never
@@ -160,6 +162,18 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
           A self-contained `get<Cls>(element)` reader warns rather than failing:
           renaming it changes construct-and-return into fill-a-passed-instance,
           so it is a 9b call.
+
+  PAIRING the class's parser and writer helpers share a prefix family:
+          `read<Cls>` pairs with `write<Cls>` and `get<Cls>` pairs with `set<Cls>`
+          (Rule 0034). A cross pair or a stray double helper warns until the
+          backlog sweep lands.
+
+  PARENT  the parser never constructs a `Referrable`-derived class with
+          `AUTOSAR.getInstance()`, `None`, or an empty short name as the
+          parent/short-name arguments (Rule 0035). The document root is only
+          the parent of top-level ARPackages; nested children must be built by
+          the enclosing object's `createXxx(short_name)` factory so the
+          containment link and the real SHORT-NAME round-trip.
 
   XSD-REMOVED
            every `atp.Status="removed"` element of the class's XSD group is a
@@ -2123,6 +2137,62 @@ def check_pairing(rep: Report, cls: str, enum: bool, shapes: Optional[Dict[str, 
     rep.ok("PAIRING", "no cross-family pair — one-sided or inline helpers are legitimate (Rule 0025)")
 
 
+_BAD_PARENT_TEXTS = frozenset({"None", "cast(ARObject, None)"})
+_ROOT_PARENT_RE = re.compile(r"\bAUTOSAR\.getInstance\(\)")
+
+
+def _child_constructions_in(source: str, filename: str) -> Dict[str, List[str]]:
+    """Index constructions of Referrable children with a fabricated parent or short name.
+
+    Rule 0035: `AUTOSAR.getInstance()` is only the parent of top-level ARPackages;
+    nested Referrable children must be created by the enclosing object's
+    `createXxx(short_name)` factory so both the parent and the real SHORT-NAME
+    round-trip. `None` parents and empty short names are the same defect.
+    """
+    hits: Dict[str, List[str]] = {}
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return hits
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Name):
+            continue
+        kw = {k.arg: k.value for k in node.keywords}
+        parent = node.args[0] if node.args else kw.get("parent")
+        short = node.args[1] if len(node.args) > 1 else kw.get("short_name")
+        if parent is None or short is None:
+            continue
+        p_text = (ast.get_source_segment(source, parent) or "").strip()
+        s_text = (ast.get_source_segment(source, short) or "").strip()
+        bad_parent = p_text in _BAD_PARENT_TEXTS or bool(_ROOT_PARENT_RE.search(p_text))
+        bad_short = s_text in ("''", '""')
+        if bad_parent or bad_short:
+            hits.setdefault(node.func.id, []).append("%s:%d (parent=%s, short_name=%s)" % (filename, node.lineno, p_text, s_text))
+    return hits
+
+
+@lru_cache(maxsize=None)
+def _parser_child_constructions() -> Dict[str, List[str]]:
+    hits: Dict[str, List[str]] = {}
+    for path in (PARSER, ABSTRACT_PARSER):
+        if path.is_file():
+            for cls, places in _child_constructions_in(read(path), path.name).items():
+                hits.setdefault(cls, []).extend(places)
+    return hits
+
+
+def check_parent(rep: Report, cls: str, enum: bool, hits_index: Optional[Dict[str, List[str]]] = None) -> None:
+    """Rule 0035: a Referrable child's parser parent is the enclosing object, never the document root."""
+    if enum or not _has_short_name(cls, _model_base_map()):
+        rep.ok("PARENT", "enum or non-Referrable — no parent/short-name construction in the parser")
+        return
+    hits = (hits_index if hits_index is not None else _parser_child_constructions()).get(cls, [])
+    if hits:
+        rep.fail("PARENT", "parser constructs %s with a document-root/None parent or empty short name at %s; use create%s(short_name) + read%s with the enclosing object (Rule 0035)" % (cls, ", ".join(hits), cls, cls))
+    else:
+        rep.ok("PARENT", "no document-root/None parent on %s construction in the parser" % cls)
+
+
 def check_write_order(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
     """Rule 0001.11: writer XML emission order must follow the XSD group sequence."""
     if enum:
@@ -2592,6 +2662,20 @@ def _member_candidates(node: ast.ClassDef, base_map: Dict[str, List[str]]) -> Di
         for tn, acc in _model_class_accessors().get(cls_or_base, ()):
             if tn in caps:
                 caps[tn].add(acc)
+    # `_model_class_accessors` requires annotations, so an untyped legacy
+    # `setXxx`/`addXxx` (e.g. `MlFigure.setFigureCaption(self, value)`) is
+    # invisible to CREATE. Match own-class accessor names against the stored
+    # member caps so a missing `createXxx(short_name)` cannot hide behind an
+    # untyped setter (Rule 0001.6 / Rule 0003).
+    by_cap: Dict[str, Set[str]] = {}
+    for tn, cs in caps.items():
+        for c in cs:
+            by_cap.setdefault(c, set()).add(tn)
+    for fn in node.body:
+        if isinstance(fn, ast.FunctionDef) and fn.name.startswith(("set", "add", "create")):
+            cap = fn.name[6:] if fn.name.startswith("create") else fn.name[3:]
+            for tn in by_cap.get(cap, ()):
+                caps[tn].add(fn.name)
     out: Dict[str, Set[str]] = {}
     for name, cs in caps.items():
         if name in _TYPING_CONTAINERS or name not in base_map or _is_value_carried(name, base_map):
@@ -3068,6 +3152,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_base(rep, cls, node, enum)
     check_prefix(rep, cls, enum)
     check_pairing(rep, cls, enum)
+    check_parent(rep, cls, enum)
     check_write_order(rep, cls, enum, blk_lines)
     check_xsd_members(rep, cls, enum, blk_lines)
     check_xsd_removed(rep, cls, node, enum, blk_lines)

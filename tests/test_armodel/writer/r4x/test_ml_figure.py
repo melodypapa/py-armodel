@@ -2,7 +2,6 @@
 
 import xml.etree.ElementTree as ET
 
-from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import NameToken, String
 from armodel.models.M2.MSR.Documentation.BlockElements import Caption
 from armodel.models.M2.MSR.Documentation.BlockElements.Figure import Graphic, LGraphic, MlFigure
@@ -23,8 +22,8 @@ def _build_full_ml_figure() -> MlFigure:
     figure.setFrame(FrameEnum().setValue(FrameEnum.ALL))
     figure.setHelpEntry(String().setValue("help-topic"))
     figure.setPgwide(PgwideEnum().setValue(PgwideEnum.PGWIDE))
-    caption = Caption(AUTOSAR.getInstance(), "cap")
-    figure.setFigureCaption(caption)
+    caption = figure.createFigureCaption("cap")
+    assert isinstance(caption, Caption)
     l_graphic = LGraphic()
     l_graphic.setL("en")
     graphic = Graphic()
@@ -94,6 +93,7 @@ class TestMlFigureWriter:
         assert figure.getSi().getValue() == "si-tokens"
         assert figure.getView().getValue() == "view_tokens"
         assert figure.getFigureCaption().getShortName() == "cap"
+        assert figure.getFigureCaption().getParent() is figure
         assert figure.getLGraphics()[0].getGraphic().getFilename().getValue() == "image.png"
         assert figure.getVerbatim().getAllowBreak().getValue() == "1"
         assert figure.getVerbatim().getL5s()[0].getValue() == "keep  spacing"

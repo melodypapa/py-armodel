@@ -47,6 +47,6 @@ class TestWriteComFindServiceGrant:
         grant.setServiceInstanceRef(_ref("ADAPTIVE-PLATFORM-SERVICE-INSTANCE", "/AUTOSAR/Platform/Services/Instance"))
         ARXMLWriterR4_0_3().setComFindServiceGrant(parent, "COM-FIND-SERVICE-GRANT", grant)
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
-        result = ARXMLParser().readComFindServiceGrant(reparsed.find("{%s}COM-FIND-SERVICE-GRANT" % NS))
+        result = ARXMLParser().readComFindServiceGrant(reparsed.find("{%s}COM-FIND-SERVICE-GRANT" % NS), ComFindServiceGrant(AUTOSAR.getInstance(), "Grant1"))
         assert result.getDesignRef().getValue() == "/AUTOSAR/Platform/Design/GrantDesign"
         assert result.getServiceInstanceRef().getValue() == "/AUTOSAR/Platform/Services/Instance"

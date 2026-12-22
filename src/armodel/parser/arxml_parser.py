@@ -2789,14 +2789,6 @@ class ARXMLParser(AbstractARXMLParser):
         self.readReferrable(element, referrable)
         referrable.setLongName1(self.getSingleLanguageLongName(element, "LONG-NAME-1"))
 
-    def getCaption(self, element: ET.Element, key: str) -> Optional[Caption]:
-        caption = None
-        child_element = self.find(element, key)
-        if child_element is not None:
-            caption = Caption(AUTOSAR.getInstance(), self.getShortName(child_element))
-            self.readCaption(child_element, caption)
-        return caption
-
     def readCaption(self, element: ET.Element, caption: Caption) -> Caption:
         self.readMultilanguageReferrable(element, caption)
         caption.setDesc(self.getMultiLanguageOverviewParagraph(element, "DESC"))
@@ -7893,7 +7885,9 @@ class ARXMLParser(AbstractARXMLParser):
             figure.setHelpEntry(String().setValue(element.attrib["HELP-ENTRY"]))
         if "PGWIDE" in element.attrib:
             figure.setPgwide(PgwideEnum().setValue(element.attrib["PGWIDE"]))
-        figure.setFigureCaption(self.getCaption(element, "FIGURE-CAPTION"))
+        caption_element = self.find(element, "FIGURE-CAPTION")
+        if caption_element is not None:
+            self.readCaption(caption_element, figure.createFigureCaption(self.getShortName(caption_element)))
         self.readMlFigureLGraphics(element, figure)
         figure.setVerbatim(self.getMultiLanguageVerbatim(element, "VERBATIM"))
 
@@ -7974,16 +7968,6 @@ class ARXMLParser(AbstractARXMLParser):
             table = Table()
             self.readTable(table_element, table)
             traceable_table.setTable(table)
-
-    def getTraceableTable(self, element: ET.Element, key: str, parent: Optional[ARObject] = None) -> Optional[TraceableTable]:
-        traceable_table = None
-        child_element = self.find(element, key)
-        if child_element is not None:
-            short_name_element = self.find(child_element, "SHORT-NAME")
-            short_name = short_name_element.text if short_name_element is not None else key
-            traceable_table = TraceableTable(parent if parent is not None else AUTOSAR.getInstance(), cast(str, short_name))
-            self.readTraceableTable(child_element, traceable_table)
-        return traceable_table
 
     def readStructuredReq(self, element: ET.Element, structured_req: StructuredReq):
         self.readIdentifiable(element, structured_req)
@@ -14675,9 +14659,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.logger.debug("Read NPdu <%s>" % pdu.getShortName())
         self.readIPdu(element, pdu)
 
-    def readComFindServiceGrant(self, element: ET.Element, grant: Optional[ComFindServiceGrant] = None) -> ComFindServiceGrant:
-        if grant is None:
-            grant = ComFindServiceGrant(AUTOSAR.getInstance(), "")
+    def readComFindServiceGrant(self, element: ET.Element, grant: ComFindServiceGrant) -> ComFindServiceGrant:
         self.readIdentifiable(element, grant)
         grant.setDesignRef(self.getChildElementOptionalRefType(element, "DESIGN-REF"))
         grant.setServiceInstanceRef(self.getChildElementOptionalRefType(element, "SERVICE-INSTANCE-REF"))
@@ -17788,13 +17770,6 @@ class ARXMLParser(AbstractARXMLParser):
             group.addIPduIdentifierTcpRef(ref)
         for ref in self.getChildElementRefTypeList(element, "I-PDU-IDENTIFIER-UDP-REFS/I-PDU-IDENTIFIER-UDP-REF"):
             group.addIPduIdentifierUdpRef(ref)
-        return group
-
-    def getPduActivationRoutingGroup(self, element: ET.Element) -> Optional[PduActivationRoutingGroup]:
-        group = None
-        if element is not None:
-            group = PduActivationRoutingGroup(AUTOSAR.getInstance(), self.getShortName(element))
-            self.readPduActivationRoutingGroup(element, group)
         return group
 
     def readServiceInstanceCollectionSet(self, element: ET.Element, collection_set: ServiceInstanceCollectionSet):

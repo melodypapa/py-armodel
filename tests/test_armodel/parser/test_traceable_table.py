@@ -48,19 +48,6 @@ class TestTraceableTable:
         assert traceable_table.getTraceRefs() == []
         assert traceable_table.getTable() is None
 
-    def test_get_traceable_table(self):
-        element = ET.fromstring('<ROOT xmlns="http://autosar.org/schema/r4.0">' "<TRACEABLE-TABLE><SHORT-NAME>tt</SHORT-NAME></TRACEABLE-TABLE>" "</ROOT>")
-
-        traceable_table = ARXMLParser().getTraceableTable(element, "TRACEABLE-TABLE")
-
-        assert traceable_table is not None
-        assert traceable_table.getShortName() == "tt"
-
-    def test_get_traceable_table_missing_returns_none(self):
-        element = ET.fromstring('<ROOT xmlns="http://autosar.org/schema/r4.0" />')
-
-        assert ARXMLParser().getTraceableTable(element, "TRACEABLE-TABLE") is None
-
 
 class TestTraceableTableUuidRegistration:
     def test_read_traceable_table_registers_uuid_once(self):
