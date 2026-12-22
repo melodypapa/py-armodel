@@ -20,7 +20,7 @@ provided by the container class." The container class here is ``Sd``, whose spec
 Consequently this consumer round-trip is the **only** place the Rule 0013.2
 typed-preservation property can be pinned for this type: a regression that degraded the
 value to a bare ``ARLiteral``/plain ``str`` would pass every other test in the repo.
-``readSd`` constructs the concrete type directly, so the property is asserted here rather
+``readSds`` constructs the concrete type directly, so the property is asserted here rather
 than inferred.
 
 Leaf-helper coverage does not apply (no leaf pair exists); see the ``BASE`` warn on
@@ -178,7 +178,7 @@ class TestVerbatimStringPlainSdEmptyCases:
     def test_empty_string_value_emits_empty_sd_and_reparses_as_none(self):
         """
         An empty string is legal for xsd:string, but is indistinguishable from "absent"
-        once it is carried as SD element text (readSd skips blank text).
+        once it is carried as SD element text (readSds skips blank text).
 
         Documented rather than asserted as a defect: the blank-text mapping belongs to
         ``Sd``'s reader, not to VerbatimStringPlain, which is value-carried and never

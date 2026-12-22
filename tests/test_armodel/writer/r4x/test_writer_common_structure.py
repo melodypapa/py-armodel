@@ -318,13 +318,13 @@ class TestSetMultiLongName:
         l4.l = "en"
         l4.value = "N"
         ln.addL4(l4)
-        writer.setMultiLongName(parent, "LONG-NAME", ln)
+        writer.setMultilanguageLongName(parent, "LONG-NAME", ln)
         assert parent[0].tag == "LONG-NAME"
         assert parent[0][0].tag == "L-4"
 
     def test_none(self, writer):
         parent = _parent()
-        writer.setMultiLongName(parent, "LONG-NAME", None)
+        writer.setMultilanguageLongName(parent, "LONG-NAME", None)
         assert len(parent) == 0
 
 

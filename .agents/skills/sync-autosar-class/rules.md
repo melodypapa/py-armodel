@@ -2997,13 +2997,18 @@ lossless, only the naming lies to its callers. The families are:
     grows a `key` and becomes `set<Name>`, or the reader is reworked to `read<Name>`.
     These are 9b calls, tracked in the Rule 0034 pairing-backlog sweep — do not resolve
     them silently during an unrelated sync.
+- A tag dispatcher `get<Name>(element, tag_name)` that constructs the concrete subclass
+  selected by the XML tag (e.g. `getValueSpecification`) is a self-contained legacy
+  dispatch helper outside the keyed `get`/`set` family — it feeds the class's keyed
+  wrapper pair (e.g. `getChildValueSpecification` ↔ `setChildValueSpecification`) and
+  does not trigger `PAIRING`; the class's own `read<Name>` ↔ `write<Name>` pair stands.
 - A suffix carrying **both** writer helpers (`set<Name>` and `write<Name>`) keeps only
   the one its parser side pairs with; the stray helper is deleted or merged.
 - Rule 0025's "naming is not uniform" is about which ancestor's base helper is *called*,
   not a licence for cross prefixes — same caveat as Rule 0033's last bullet.
 
 **Mechanical.** `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`
-emits `PAIRING` (WARN until the backlog sweep lands; the sweep flips these to FAIL):
+emits `PAIRING` (FAIL since the backlog sweep landed):
 a cross pair names the rename with file:line on both sides, a stray double says
 delete-or-merge, a proper pair emits `ok`. Regression tests:
 `tests/test_scripts/test_audit_class_pairing.py` — its real-tree test pins the renamed

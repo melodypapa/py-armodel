@@ -173,7 +173,7 @@ Impact: low today (they build detached scratch elements), but they break the par
 
 ### D3 — Private method named like a public convention
 
-- `_readVariableAccesses` ([arxml_parser.py:1292](../../src/armodel/parser/arxml_parser.py#L1292)) — a `read*`-shaped method hidden behind a `_` prefix. Either rename to `readVariableAccesses` (if it is a normal helper) or restructure; the underscore hides it from the naming-based audits used above.
+- `_readVariableAccesses` ([arxml_parser.py:1292](../../src/armodel/parser/arxml_parser.py#L1292)) — a `read*`-shaped method hidden behind a `_` prefix. Either rename to `getVariableAccesses` (if it is a normal helper) or restructure; the underscore hides it from the naming-based audits used above.
 
 ### D4 — Concrete `getChildElement*/setChildElement*` names colliding with the primitive-helper namespace
 

@@ -77,11 +77,11 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | — | `setDoIpEntity()` | `DoIpEntity` | R23-11 | — | correct |
 | `DOCUMENTATION-BLOCK` (group) | `setDocumentationBlock()` | `DocumentationBlock` | R23-11 | 3.2.1 | correct |
 | `SUCCESSOR-REFS` | `setEOCExecutableEntityRefSuccessorRefs()` | `RefType` | — | 4.0.3 | correct |
-| `VALUE-CONFIG-CLASSES` | `setEcuValueConfigurationClasses()` | `EcucValueConfigurationClass` | — | 4.2.1 | correct |
+| `VALUE-CONFIG-CLASSES` | `writeEcucValueConfigurationClasses()` | `EcucValueConfigurationClass` | — | 4.2.1 | correct |
 | `ECUC-CONDITION-FORMULA` (group) | `setEcucConditionFormula()` | `EcucConditionFormula` | R23-11 | 4.0.3 | correct |
 | `DESTINATION-URI-REFS` | `setEcucDestinationUriRefs()` | `RefType` | — | 4.2.1 | correct |
-| `IMPLEMENTATION-CONFIG-CLASSES` | `setEcucImplementationConfigClasses()` | `EcucImplementationConfigurationClass` | — | 3.0.0 | correct |
-| `MULTIPLICITY-CONFIG-CLASSES` | `setEcucMultiplicityConfigClasses()` | `EcucMultiplicityConfigurationClass` | — | 4.2.1 | correct |
+| `IMPLEMENTATION-CONFIG-CLASSES` | `writeEcucImplementationConfigurationClasses()` | `EcucImplementationConfigurationClass` | — | 3.0.0 | correct |
+| `MULTIPLICITY-CONFIG-CLASSES` | `writeEcucMultiplicityConfigurationClasses()` | `EcucMultiplicityConfigurationClass` | — | 4.2.1 | correct |
 | `END-TO-END-DESCRIPTION` (group) | `setEndToEndDescription()` | `EndToEndDescription` | R23-11 | 3.2.1 | correct |
 | `EVENT-CONTROLLED-TIMING` (group) | `setEventControlledTiming()` | `EventControlledTiming` | R23-11 | 2.0 | correct |
 | — | `setFMConditionByFeaturesAndAttributes()` | `FMConditionByFeaturesAndAttributes` | R23-11 | — | correct |
@@ -122,7 +122,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | — | `setMultiLanguageParagraphs()` | `MultiLanguageParagraph` | — | — | correct |
 | `MULTI-LANGUAGE-PLAIN-TEXT` (group) | `setMultiLanguagePlainText()` | `MultiLanguagePlainText` | R23-11 | 4.0.3 | correct |
 | `MULTI-LANGUAGE-VERBATIM` (group) | `setMultiLanguageVerbatim()` | `MultiLanguageVerbatim` | R23-11 | 4.0.3 | correct |
-| — | `setMultiLongName()` | `MultilanguageLongName` | — | — | correct |
+| — | `setMultilanguageLongName()` | `MultilanguageLongName` | — | — | correct |
 | `MULTIDIMENSIONAL-TIME` (group) | `setMultidimensionalTime()` | `MultidimensionalTime` | R23-11 | 4.0.3 | correct |
 | — | `setNumericalOrText()` | `NumericalOrText` | R23-11 | — | correct |
 | `OPERATION-IN-SYSTEM-INSTANCE-REF` (group) | `setOperationInSystemInstanceRef()` | `OperationInSystemInstanceRef` | R23-11 | 4.0.3 | correct |
@@ -146,7 +146,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | — | `setSdClientConfig()` | `SdClientConfig` | R4.3.1 | — | correct |
 | — | `setSdServerConfig()` | `SdServerConfig` | R4.3.1 | — | correct |
 | — | `setSecureCommunicationProps()` | `SecureCommunicationProps` | R23-11 | — | correct |
-| `OPERATION-IREF`, `TIMEOUT` | `setServerCallPoint()` | `ServerCallPoint` | R23-11 | 2.0 | correct |
+| `OPERATION-IREF`, `TIMEOUT` | `writeServerCallPoint()` | `ServerCallPoint` | R23-11 | 2.0 | correct |
 | `SHORT-NAME` | `setShortName()` | `ShortName` | — | 2.0 | correct |
 | `SHORT-NAME-FRAGMENTS` | `setShortNameFragments()` | `ShortNameFragment` | — | 4.2.2 | correct |
 | `SINGLE-LANGUAGE-LONG-NAME` (group) | `setSingleLanguageLongName()` | `SingleLanguageLongName` | — | 4.0.3 | correct |
@@ -356,7 +356,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `ACCESSED-MODE-GROUPS` | `writeBswModuleEntityAccessedModeGroups()` | `BswModuleEntity` | — | 4.0.3 | correct |
 | `ACTIVATION-POINTS` | `writeBswModuleEntityActivationPointRefs()` | `BswModuleEntity` | — | 4.0.3 | correct |
 | `CALL-POINTS` | `writeBswModuleEntityCallPoints()` | `BswModuleEntity` | — | 4.1.1 | correct |
-| `DATA-RECEIVE-POINTS` | `writeBswModuleEntityDataReceivePoints()` | `BswModuleEntity` | — | 2.0 | correct |
+| `DATA-RECEIVE-POINTS` | `writeBswModuleEntityDataReceiverPoints()` | `BswModuleEntity` | — | 2.0 | correct |
 | `DATA-SEND-POINTS` | `writeBswModuleEntityDataSendPoints()` | `BswModuleEntity` | — | 2.0 | correct |
 | `ISSUED-TRIGGERS` | `writeBswModuleEntityIssuedTriggerRefs()` | `BswModuleEntity` | — | 4.0.3 | correct |
 | `MANAGED-MODE-GROUPS` | `writeBswModuleEntityManagedModeGroups()` | `BswModuleEntity` | — | 4.0.3 | correct |
@@ -509,7 +509,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `COMPU-SCALES` | `writeCompuScales()` | `CompuScales` | R23-11 | 2.0 | correct |
 | `OFFSETS`, `PATTERN-JITTER`, `PATTERN-LENGTH`, `PATTERN-PERIOD` | `writeConcretePatternEventTriggering()` | `ConcretePatternEventTriggering` | R23-11 | 4.0.3 | correct |
 | — | `writeConditionByFormulaContent()` | `ConditionByFormula` | — | — | correct |
-| — | `writeConditionByType()` | `ConditionByType` | — | — | correct |
+| — | `writeCondition()` | `ConditionByType` | — | — | correct |
 | `LOWER-BOUND`, `PROPABILITY`, `UPPER-BOUND` | `writeConfidenceInterval()` | `ConfidenceInterval` | R23-11 | 4.0.3 | correct |
 | `DEFINITION-REF` | `writeConfigReferenceValue()` | `ConfigReferenceValue` | R3.2.3 | 2.0 | correct |
 | `CONSISTENCY-NEEDS` | `writeConsistencyNeeds()` | `ConsistencyNeeds` | R23-11 | 4.1.1 | correct |
@@ -641,7 +641,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `DELEGATED-PORT-ANNOTATION` | `writeDelegatedPortAnnotation()` | `DelegatedPortAnnotation` | R23-11 | 3.0.0 | correct |
 | `DELEGATION-SW-CONNECTOR` | `writeDelegationSwConnector()` | `DelegationSwConnector` | R23-11 | 4.0.3 | correct |
 | `DEPENDENCY-ON-ARTIFACT` | `writeDependencyOnArtifact()` | `DependencyOnArtifact` | R23-11 | 4.0.3 | correct |
-| — | `writeDependencyOnArtifacts()` | `DependencyOnArtifact` | — | — | correct |
+| — | `setDependencyOnArtifacts()` | `DependencyOnArtifact` | — | — | correct |
 | `CATEGORY`, `DESC`, `INTRODUCTION` | `writeDescribable()` | `Describable` | R23-11 | 2.0 | correct |
 | `DEVELOPMENT-ERROR` | `writeDevelopmentError()` | `DevelopmentError` | R23-11 | 4.3.1 | correct |
 | `DHCP-PROPS` | `writeDhcpv6Props()` | `Dhcpv6Props` | R23-11 | R20-11 | correct |
@@ -1524,7 +1524,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `DATA-IREF` | `writeRVariableInAtomicSwcInstanceRef()` | `RVariableInAtomicSwcInstanceRef` | R23-11 | 2.0 | correct |
 | `RAPID-PROTOTYPING-SCENARIO` | `writeRapidPrototypingScenario()` | `RapidPrototypingScenario` | R23-11 | 4.1.1 | correct |
 | `COMPOSITE-NETWORK-REPRESENTATIONS`, `DATA-ELEMENT-REF`, `HANDLE-OUT-OF-RANGE`, `HANDLE-OUT-OF-RANGE-STATUS`, `MAX-DELTA-COUNTER-INIT`, `MAX-NO-NEW-OR-REPEATED-DATA`, `NETWORK-REPRESENTATION`, `RECEPTION-PROPS`, `REPLACE-WITH`, `SYNC-COUNTER-INIT`, `USES-END-TO-END-PROTECTION` | `writeReceiverComSpec()` | `ReceiverComSpec` | R23-11 | 2.0 | correct |
-| — | `writeReceiverReplaceWith()` | `VariableAccess` | — | — | correct |
+| — | `setReceiverReplaceWith()` | `VariableAccess` | — | — | correct |
 | `RECORD-VALUE-SPECIFICATION` | `writeRecordValueSpecification()` | `RecordValueSpecification` | R23-11 | 4.0.3 | correct |
 | `REFERENCE-BASES` | `writeReferenceBases()` | `ReferenceBase` | — | 4.0.3 | correct |
 | `REFERENCE-CONDITION` | `writeReferenceCondition()` | `ReferenceCondition` | R23-11 | 4.3.1 | correct |
@@ -1781,7 +1781,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `IMPLICIT-INTER-RUNNABLE-VARIABLES` | `writeSwcInternalBehaviorImplicitInterRunnableVariables()` | `SwcInternalBehavior` | — | 4.0.3 | correct |
 | `INCLUDED-MODE-DECLARATION-GROUP-SETS` | `writeSwcInternalBehaviorIncludedModeDeclarationGroupSets()` | `SwcInternalBehavior` | — | 4.0.3 | correct |
 | `INSTANTIATION-DATA-DEF-PROPSS` | `writeSwcInternalBehaviorInstantiationDataDefProps()` | `SwcInternalBehavior` | — | 4.0.3 | correct |
-| — | `writeSwcInternalBehaviorParameterDataPrototypes()` | `ParameterDataPrototype` | — | — | correct |
+| — | `setSwcInternalBehaviorParameterDataPrototypes()` | `ParameterDataPrototype` | — | — | correct |
 | `PER-INSTANCE-MEMORYS` | `writeSwcInternalBehaviorPerInstanceMemories()` | `SwcInternalBehavior` | — | 2.0 | correct |
 | `PORT-API-OPTIONS` | `writeSwcInternalBehaviorPortAPIOptions()` | `SwcInternalBehavior` | — | 2.1.20 | correct |
 | `RUNNABLES` | `writeSwcInternalBehaviorRunnables()` | `SwcInternalBehavior` | — | 2.0 | correct |

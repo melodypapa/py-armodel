@@ -7,7 +7,7 @@ tests in test_arxml_parser_dispatch.py only route around.
 Focus areas (from coverage report on arxml_parser.py):
 - SDG / Sd / SdgCaption / SdgSdxRefs parsing (lines 250-323)
 - DocRevision / Modification parsing (lines 293-323)
-- readVariableAccesses branching (lines 426-457)
+- getVariableAccesses branching (lines 426-457)
 """
 
 import logging
@@ -235,11 +235,11 @@ class TestJ1939NodeName:
         assert parser.getJ1939NodeName(element, "ABSENT") is None
 
 
-# ==================== readVariableAccesses branching ====================
+# ==================== getVariableAccesses branching ====================
 
 
 class TestReadVariableAccessesBranches:
-    """Exercise each branch of readVariableAccesses (arxml_parser.py:426)."""
+    """Exercise each branch of getVariableAccesses (arxml_parser.py:426)."""
 
     @pytest.fixture
     def runnable(self):
@@ -262,7 +262,7 @@ class TestReadVariableAccessesBranches:
             f"<{key}>" f"<VARIABLE-ACCESS>" f"<SHORT-NAME>va1</SHORT-NAME>" f"</VARIABLE-ACCESS>" f"</{key}>",
             root_tag=key,
         )
-        parser.readVariableAccesses(element, runnable, key)
+        parser.getVariableAccesses(element, runnable, key)
         # Each branch creates one variable access on the runnable.
         created = getattr(runnable, creator_attr)()
         assert len(created) == 1, f"{key} did not produce a variable access"
@@ -279,7 +279,7 @@ class TestReadVariableAccessesBranches:
             root_tag="ROOT",
         )
         with caplog.at_level(logging.ERROR):
-            p.readVariableAccesses(element, runnable, "BAD-KEY")
+            p.getVariableAccesses(element, runnable, "BAD-KEY")
         assert any("Unsupported Variable Access" in r.getMessage() for r in caplog.records)
 
 
@@ -978,7 +978,7 @@ class TestSdgDeepHandlers:
             root_tag="SDG",
         )
         contents = SdgContents()
-        parser.readSd(element, contents)
+        parser.readSds(element, contents)
         assert len(contents.getSds()) == 1
         assert contents.getSds()[0].getGID().getValue() == "key1"
         assert contents.getSds()[0].getValue().getValue() == "value1"
@@ -989,7 +989,7 @@ class TestSdgDeepHandlers:
             root_tag="SDG",
         )
         contents = SdgContents()
-        parser.readSd(element, contents)
+        parser.readSds(element, contents)
         assert len(contents.getSds()) == 2
 
     def test_readSdgCaption(self, parser):

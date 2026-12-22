@@ -3682,7 +3682,7 @@ pending that confirmation.
       `save` and `load` both validate against the bundled R23-11 schema).
       **Test strength proven by mutation, not asserted** — same technique the
       `RegularExpression` / `RevisionLabelString` / `StrongRevisionLabelString` / `UriString`
-      rows used: mutating `readSd` to construct `ARLiteral()` instead of `VerbatimStringPlain()`
+      rows used: mutating `readSds` to construct `ARLiteral()` instead of `VerbatimStringPlain()`
       turned **4 of the 7** new cases **Red** with
       `isinstance(<ARLiteral object>, VerbatimStringPlain)`. The 3 survivors are precisely the
       cases that assert only `.getValue()`, which is the point — the value-only asserts would
@@ -3693,7 +3693,7 @@ pending that confirmation.
     - note (Step 6, drift pass 2026-10-17): **no parser/writer change needed** — verified,
       not assumed. Reader and writer checked **separately** (Rule 0025 — the writer's presence
       was *not* used to infer the reader's), by AST call-count rather than by reading:
-      `readSd` → `{findall:1, Sd:1, readARObject:1, readWhitespaceControlled:1, addSd:1,
+      `readSds` → `{findall:1, Sd:1, readARObject:1, readWhitespaceControlled:1, addSd:1,
       setGID:1, setValue:3, strip:1, NameToken:1, VerbatimStringPlain:1}`; `writeSds` →
       `{getSds:1, SubElement:1, writeARObject:1, getGID:1, writeWhitespaceControlled:1,
       getValue:3}`. So **no Rule 0013.1 double-write** (`readARObject` / `writeARObject` /
@@ -3754,7 +3754,7 @@ pending that confirmation.
       4. **The Rule 0013.2 typed-preservation property is nevertheless satisfied**, verified by
          probe rather than assumed: parsing `<SD GID="purpose">special   data</SD>` yields
          `type(sd.getValue()) == VerbatimStringPlain` and
-         `isinstance(sd.getValue(), VerbatimStringPlain) is True`. `readSd` constructs the
+         `isinstance(sd.getValue(), VerbatimStringPlain) is True`. `readSds` constructs the
          concrete type directly. The Step 5 tests now **pin** this so it cannot regress.
       The only schema-consumer class that is **not** modeled is `SdgCaption`'s sibling `Sd`
       itself — but `Sd` **is** modeled, with exactly one field typed
@@ -3806,7 +3806,7 @@ pending that confirmation.
       `<SD>` carries a `<VALUE>` child** anywhere in the fixture set, so no round-trip test
       depends on the older shape.
       **Out of scope, recorded for another row — NOT touched here** (Rule 0017.1, one class per
-      session): (i) `readSd` maps a **blank** `<SD>` text to `None` via
+      session): (i) `readSds` maps a **blank** `<SD>` text to `None` via
       `child_element.text.strip() != ""`, so an *empty string* value — legal for `xsd:string`
       and arguably distinct from "absent" — is indistinguishable from unset after a
       save/load. That is `Sd`'s reader behaviour, not `VerbatimStringPlain`'s (this class is
@@ -3818,7 +3818,7 @@ pending that confirmation.
       substantive of the two.** R4.3.1's `Sd` carries a dedicated `<VALUE>` **child element**
       (l.72883, `type="AR:VERBATIM-STRING-PLAIN--SIMPLE"`, appinfo `mmt.qualifiedName="Sd.value"`),
       whereas R23-11's `complexType SD` has no such child and carries the value as its own
-      text. `readSd` (`arxml_parser.py` l.2395-2402) reads **only** `child_element.text` and
+      text. `readSds` (`arxml_parser.py` l.2395-2402) reads **only** `child_element.text` and
       never looks for a `<VALUE>` child, so an **R4.3.1-shaped** document
       (`<SD GID="…"><VALUE>…</VALUE></SD>`) would parse with `getValue() is None` — the value
       is silently dropped. `writeSds` likewise only ever writes `sd_tag.text`, so it emits the
@@ -3894,7 +3894,7 @@ pending that confirmation.
       no class-named submodule, no `X.py`+`X/` shadowing pair, absent from both exclusion lists
       in `tests/test_armodel/test_model_imports.py`, `armodel.VerbatimStringPlain is
       VerbatimStringPlain` → `True` by probe; (k) **0013.2 / 0025** — 35 reader / 35 writer
-      leaf pairs repo-wide, **zero** reader-only / writer-only; `readSd`/`writeSds` each call
+      leaf pairs repo-wide, **zero** reader-only / writer-only; `readSds`/`writeSds` each call
       their own base helper **exactly once** (`readARObject`/`writeARObject`, plus
       `read/writeWhitespaceControlled`) — counted by AST, and the writer's presence was **not**
       used to infer the reader's; no Rule 0013.1 double-write, no chained mutator on a
@@ -3930,7 +3930,7 @@ pending that confirmation.
       `<VALUE>` child element inside group `SD` (l.72883). The **decision is unchanged**
       (evidence points 1, 2 and 4 are release-independent, and Rule 0016.3 makes R23-11 the
       governing corpus), but the rationale is now explicitly release-scoped. It also yielded
-      a **new forward-looking finding** for the `Sd` consumer row: `readSd` reads only
+      a **new forward-looking finding** for the `Sd` consumer row: `readSds` reads only
       `child_element.text`, so an R4.3.1-shaped `<SD><VALUE>…</VALUE></SD>` would parse with
       `getValue() is None`, silently dropping the value — no fixture exercises it and the
       full suite is green, so nothing is broken today, but it is real cross-release debt.

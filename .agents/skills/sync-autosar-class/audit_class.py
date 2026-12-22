@@ -2108,36 +2108,45 @@ def _shape_where(shapes: Sequence[_MethodShape]) -> str:
     return ", ".join("%s:%d" % (shape.path, shape.line) for shape in shapes)
 
 
+def _is_tag_dispatcher(shape: _MethodShape) -> bool:
+    """A tag dispatcher (`get<Cls>(element, tag_name)`) selects a concrete subclass by XML tag, not by child key."""
+    if len(shape.params) < 2:
+        return False
+    second = shape.params[1]
+    second_ann = shape.annotations[1] if len(shape.annotations) > 1 else ""
+    return second in ("tag", "tag_name") or (second_ann == "str" and second != "key")
+
+
 def check_pairing(rep: Report, cls: str, enum: bool, shapes: Optional[Dict[str, Tuple[_MethodShape, ...]]] = None) -> None:
     """Rule 0034: the two sides of a helper pair must share the prefix family.
 
     parser `read<Cls>` pairs with writer `write<Cls>`; parser `get<Cls>` pairs with
     writer `set<Cls>` — Rule 0013.2 pairs 1:1 by suffix, Rule 0033 fixes the shape,
-    this rule fixes the family. WARN until the Rule 0034 backlog sweep lands; the
-    sweep flips these warnings to FAIL.
+    this rule fixes the family. Tag dispatchers (`get<Cls>(element, tag_name)`) are
+    self-contained legacy dispatch helpers outside the keyed `get`/`set` family.
     """
     if enum:
         rep.ok("PAIRING", "enum — serialized as an attribute value, no reader/writer helper")
         return
     index = _method_shapes() if shapes is None else shapes
     reads = index.get("read" + cls, ())
-    gets = index.get("get" + cls, ())
+    gets = tuple(shape for shape in index.get("get" + cls, ()) if not _is_tag_dispatcher(shape))
     writes = index.get("write" + cls, ())
     sets = index.get("set" + cls, ())
     if reads and sets and not writes:
-        rep.warn(
+        rep.fail(
             "PAIRING",
             "read%s (%s) pairs with write%s, not set%s (%s) — rename set%s → write%s (Rule 0034)" % (cls, _shape_where(reads), cls, cls, _shape_where(sets), cls, cls),
         )
         return
     if gets and writes and not sets:
-        rep.warn(
+        rep.fail(
             "PAIRING",
             "get%s (%s) pairs with set%s, not write%s (%s) — rename write%s → set%s (Rule 0034)" % (cls, _shape_where(gets), cls, cls, _shape_where(writes), cls, cls),
         )
         return
     if sets and writes:
-        rep.warn(
+        rep.fail(
             "PAIRING",
             "both set%s (%s) and write%s (%s) exist — delete or merge the stray helper (Rule 0034)" % (cls, _shape_where(sets), cls, _shape_where(writes)),
         )

@@ -1953,7 +1953,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             inner_condition = condition.getCondition()
             if inner_condition is not None:
                 conditions_tag = ET.SubElement(child_element, "CONDITIONS")
-                self.writeConditionByType(conditions_tag, inner_condition)
+                self.writeCondition(conditions_tag, inner_condition)
 
     def writePrimitiveAttributeCondition(self, element: ET.Element, condition: PrimitiveAttributeCondition):
         if condition is not None:
@@ -2058,7 +2058,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             condition = content.getCondition()
             if condition is not None:
                 conditions_tag = ET.SubElement(child_element, "CONDITIONS")
-                self.writeConditionByType(conditions_tag, condition)
+                self.writeCondition(conditions_tag, condition)
             attribute_tailorings = content.getAttributeTailorings()
             if len(attribute_tailorings) > 0:
                 tailorings_tag = ET.SubElement(child_element, "ATTRIBUTE-TAILORINGS")
@@ -2103,7 +2103,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "VALUE-RESTRICTION")
             self.writeARObject(child_element, restriction)
 
-    def writeConditionByType(self, parent_element: ET.Element, condition: Any) -> None:
+    def writeCondition(self, parent_element: ET.Element, condition: Any) -> None:
         if isinstance(condition, AggregationCondition):
             self.writeAggregationCondition(parent_element, condition)
         elif isinstance(condition, InvertCondition):
@@ -3825,7 +3825,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             if isinstance(access, VariationPointCapable):
                 self.writeVariationPoint(child_element, access.getVariationPoint())
 
-    def writeBswModuleEntityDataReceivePoints(self, element: ET.Element, entity: BswModuleEntity):
+    def writeBswModuleEntityDataReceiverPoints(self, element: ET.Element, entity: BswModuleEntity):
         points = entity.getDataReceivePoints()
         if len(points) > 0:
             child_element = ET.SubElement(element, "DATA-RECEIVE-POINTS")
@@ -5647,7 +5647,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "ECUC-MULTIPLICITY-CONFIGURATION-CLASS")
             self.writeEcucAbstractConfigurationClass(child_element, cfg_class)
 
-    def setEcucMultiplicityConfigClasses(self, element: ET.Element, cfg_classes: List[EcucMultiplicityConfigurationClass]):
+    def writeEcucMultiplicityConfigurationClasses(self, element: ET.Element, cfg_classes: List[EcucMultiplicityConfigurationClass]):
         if len(cfg_classes) > 0:
             child_element = ET.SubElement(element, "MULTIPLICITY-CONFIG-CLASSES")
             for cfg_class in cfg_classes:
@@ -5661,7 +5661,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "ECUC-VALUE-CONFIGURATION-CLASS")
             self.writeEcucAbstractConfigurationClass(child_element, cfg_class)
 
-    def setEcuValueConfigurationClasses(self, element: ET.Element, cfg_classes: List[EcucValueConfigurationClass]):
+    def writeEcucValueConfigurationClasses(self, element: ET.Element, cfg_classes: List[EcucValueConfigurationClass]):
         if len(cfg_classes) > 0:
             child_element = ET.SubElement(element, "VALUE-CONFIG-CLASSES")
             for cfg_class in cfg_classes:
@@ -11161,7 +11161,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, key)
             child_element.text = value.getValue()
 
-    def setMultiLongName(self, element: ET.Element, key: str, long_name: Optional[MultilanguageLongName]):
+    def setMultilanguageLongName(self, element: ET.Element, key: str, long_name: Optional[MultilanguageLongName]):
         if long_name is not None:
             child_element = ET.SubElement(element, key)
             self.writeARObject(child_element, long_name)
@@ -11212,7 +11212,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalTimeValue(child_element, "DATA-UPDATE-PERIOD", props.getDataUpdatePeriod())
             self.setChildElementOptionalTimeValue(child_element, "TIMEOUT", props.getTimeout())
 
-    def writeReceiverReplaceWith(self, element: ET.Element, key: str, access: Optional[VariableAccess]):
+    def setReceiverReplaceWith(self, element: ET.Element, key: str, access: Optional[VariableAccess]):
         if access is not None:
             child_element = ET.SubElement(element, key)
             self.writeIdentifiable(child_element, access)
@@ -11872,7 +11872,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 self.setChildElementOptionalLiteral(child_element, "TYPE", memory.getType())
                 self.setChildElementOptionalLiteral(child_element, "TYPE-DEFINITION", memory.getTypeDefinition())
 
-    def writeSwcInternalBehaviorParameterDataPrototypes(self, element: ET.Element, key: str, parameters: List[ParameterDataPrototype]):
+    def setSwcInternalBehaviorParameterDataPrototypes(self, element: ET.Element, key: str, parameters: List[ParameterDataPrototype]):
         if len(parameters) > 0:
             child_element = ET.SubElement(element, key)
             for parameter in parameters:
@@ -12446,7 +12446,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 else:
                     self.notImplemented("Unsupported Linker <%s>" % type(linker))
 
-    def writeDependencyOnArtifacts(self, element: ET.Element, impl: Implementation, key: str, dependencies: List[DependencyOnArtifact]):
+    def setDependencyOnArtifacts(self, element: ET.Element, key: str, dependencies: List[DependencyOnArtifact]):
         if len(dependencies) > 0:
             child_element = ET.SubElement(element, key)
             for dependency in dependencies:
@@ -13572,7 +13572,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             for variant in variants:
                 self.setChildElementOptionalEnumValue(child_element, "SUPPORTED-CONFIG-VARIANT", variant)
 
-    def setEcucImplementationConfigClasses(self, element: ET.Element, cfg_classes: List[EcucImplementationConfigurationClass]):
+    def writeEcucImplementationConfigurationClasses(self, element: ET.Element, cfg_classes: List[EcucImplementationConfigurationClass]):
         if len(cfg_classes) > 0:
             child_element = ET.SubElement(element, "IMPLEMENTATION-CONFIG-CLASSES")
             for cfg_class in cfg_classes:
@@ -15397,7 +15397,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeAsynchronousServerCallPoint(self, element: ET.Element, call_point: AsynchronousServerCallPoint):
         child_element = ET.SubElement(element, "ASYNCHRONOUS-SERVER-CALL-POINT")
         self.writeAbstractAccessPoint(child_element, call_point)
-        self.setServerCallPoint(child_element, call_point)
+        self.writeServerCallPoint(child_element, call_point)
 
     def writeBaseTypeDirectDefinition(self, element: ET.Element, base_type_definition: BaseTypeDirectDefinition):
         self.setChildElementOptionalPositiveInteger(element, "BASE-TYPE-SIZE", cast(Integer, base_type_definition.getBaseTypeSize()))
@@ -15716,7 +15716,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 self.writeSdgSdxRefs(child_element, contents)
                 self.writeSdgSdxfRefs(child_element, contents)
 
-    def setServerCallPoint(self, element: ET.Element, call_point: ServerCallPoint):
+    def writeServerCallPoint(self, element: ET.Element, call_point: ServerCallPoint):
         self.setROperationInAtomicSwcInstanceRef(element, "OPERATION-IREF", call_point.getOperationIRef())
         self.setChildElementOptionalTimeValue(element, "TIMEOUT", call_point.getTimeout())
 
@@ -15940,7 +15940,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeSynchronousServerCallPoint(self, element: ET.Element, call_point: SynchronousServerCallPoint):
         child_element = ET.SubElement(element, "SYNCHRONOUS-SERVER-CALL-POINT")
         self.writeAbstractAccessPoint(child_element, call_point)
-        self.setServerCallPoint(child_element, call_point)
+        self.writeServerCallPoint(child_element, call_point)
         self.setChildElementOptionalRefType(child_element, "CALLED-FROM-WITHIN-EXCLUSIVE-AREA-REF", call_point.getCalledFromWithinExclusiveAreaRef())
 
     def setTargetIPduRef(self, element: ET.Element, key: str, i_pdu_ref: Optional[TargetIPduRef]):
@@ -16023,7 +16023,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeAliasNameAssignment(self, element: ET.Element, assignment: AliasNameAssignment):
         self.setChildElementOptionalString(element, "SHORT-LABEL", assignment.getShortLabel())
-        self.setMultiLongName(element, "LABEL", assignment.getLabel())
+        self.setMultilanguageLongName(element, "LABEL", assignment.getLabel())
         self.setChildElementOptionalRefType(element, "IDENTIFIABLE-REF", assignment.getIdentifiableRef())
         self.setChildElementOptionalRefType(element, "FLAT-INSTANCE-REF", assignment.getFlatInstanceRef())
 
@@ -16120,7 +16120,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeBswModuleEntityAccessedModeGroups(element, entity)
         self.writeBswModuleEntityActivationPointRefs(element, entity)
         self.writeBswModuleEntityCallPoints(element, entity)
-        self.writeBswModuleEntityDataReceivePoints(element, entity)
+        self.writeBswModuleEntityDataReceiverPoints(element, entity)
         self.writeBswModuleEntityDataSendPoints(element, entity)
         self.setChildElementOptionalRefType(element, "IMPLEMENTED-ENTRY-REF", entity.implementedEntryRef)
         self.writeBswModuleEntityIssuedTriggerRefs(element, entity)
@@ -16734,13 +16734,13 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeEcucCommonAttributes(self, element: ET.Element, common_attrs: EcucCommonAttributes):
         self.writeEcucDefinitionElement(element, common_attrs)
         self.writeEcucConfigurationClassAffection(element, common_attrs.getConfigurationClassAffection())
-        self.setEcucImplementationConfigClasses(element, common_attrs.getImplementationConfigClasses())
-        self.setEcucMultiplicityConfigClasses(element, common_attrs.getMultiplicityConfigClasses())
+        self.writeEcucImplementationConfigurationClasses(element, common_attrs.getImplementationConfigClasses())
+        self.writeEcucMultiplicityConfigurationClasses(element, common_attrs.getMultiplicityConfigClasses())
         self.setChildElementOptionalString(element, "ORIGIN", common_attrs.getOrigin())
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY", common_attrs.getPostBuildVariantMultiplicity())
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-VALUE", common_attrs.getPostBuildVariantValue())
         self.setChildElementOptionalBooleanValue(element, "REQUIRES-INDEX", common_attrs.getRequiresIndex())
-        self.setEcuValueConfigurationClasses(element, common_attrs.getValueConfigClasses())
+        self.writeEcucValueConfigurationClasses(element, common_attrs.getValueConfigClasses())
 
     def writeEcucConfigurationClassAffection(self, element: ET.Element, affection: Optional[EcucConfigurationClassAffection]):
         if affection is None:
@@ -16766,7 +16766,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeEcucContainerDef(self, element: ET.Element, container_def: EcucContainerDef):
         self.writeEcucDefinitionElement(element, container_def)
         self.setEcucDestinationUriRefs(element, container_def.getDestinationUriRefs())
-        self.setEcucMultiplicityConfigClasses(element, container_def.getMultiplicityConfigClasses())
+        self.writeEcucMultiplicityConfigurationClasses(element, container_def.getMultiplicityConfigClasses())
         self.setChildElementOptionalString(element, "ORIGIN", container_def.getOrigin())
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-CHANGEABLE", container_def.getPostBuildChangeable())
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY", container_def.getPostBuildVariantMultiplicity())
@@ -17103,7 +17103,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setISignalMappings(child_element, gateway.getSignalMappings())
 
     def writeGeneralAnnotation(self, element: ET.Element, annotation: Annotation):
-        self.setMultiLongName(element, "LABEL", annotation.getLabel())
+        self.setMultilanguageLongName(element, "LABEL", annotation.getLabel())
         self.setChildElementOptionalString(element, "ANNOTATION-ORIGIN", annotation.getAnnotationOrigin())
         self.setDocumentationBlock(element, "ANNOTATION-TEXT", annotation.getAnnotationText())
 
@@ -17232,12 +17232,12 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeImplementationBuildActionManifests(element, impl)
         self.writeCodeDescriptors(element, impl)
         self.writeCompilers(element, impl)
-        self.writeDependencyOnArtifacts(element, impl, "GENERATED-ARTIFACTS", impl.getGeneratedArtifacts())
+        self.setDependencyOnArtifacts(element, "GENERATED-ARTIFACTS", impl.getGeneratedArtifacts())
         self.writeImplementationHwElementRefs(element, impl)
         self.writeLinkers(element, impl)
         self.setChildElementOptionalLiteral(element, "PROGRAMMING-LANGUAGE", impl.getProgrammingLanguage())
-        self.writeDependencyOnArtifacts(element, impl, "REQUIRED-ARTIFACTS", impl.getRequiredArtifacts())
-        self.writeDependencyOnArtifacts(element, impl, "REQUIRED-GENERATOR-TOOLS", impl.getRequiredGeneratorTools())
+        self.setDependencyOnArtifacts(element, "REQUIRED-ARTIFACTS", impl.getRequiredArtifacts())
+        self.setDependencyOnArtifacts(element, "REQUIRED-GENERATOR-TOOLS", impl.getRequiredGeneratorTools())
         self.writeResourceConsumption(element, impl.getResourceConsumption())
         self.setChildElementOptionalLiteral(element, "SW-VERSION", impl.getSwVersion())
         self.setChildElementOptionalRefType(element, "SWC-BSW-MAPPING-REF", impl.getSwcBswMappingRef())
@@ -17253,7 +17253,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeInternalBehavior(self, element: ET.Element, behavior: InternalBehavior):
         self.writeIdentifiable(element, behavior)
-        self.writeSwcInternalBehaviorParameterDataPrototypes(element, "CONSTANT-MEMORYS", behavior.getConstantMemories())
+        self.setSwcInternalBehaviorParameterDataPrototypes(element, "CONSTANT-MEMORYS", behavior.getConstantMemories())
         self.writeInternalBehaviorConstantValueMappingRefs(element, behavior)
         self.writeDataTypeMappingRefs(element, behavior)
         self.writeExclusiveAreas(element, behavior)
@@ -17528,7 +17528,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeReferrable(element, referrable)
         longName_value = referrable.getLongName()
         if longName_value is not None:
-            self.setMultiLongName(element, "LONG-NAME", longName_value)
+            self.setMultilanguageLongName(element, "LONG-NAME", longName_value)
 
     def writeMultiplexedIPdu(self, element: ET.Element, ipdu: MultiplexedIPdu):
         self.logger.debug("Write MultiplexedIPdu <%s>" % ipdu.getShortName())
@@ -17978,7 +17978,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalPositiveInteger(element, "MAX-NO-NEW-OR-REPEATED-DATA", cast(Integer, com_spec.getMaxNoNewOrRepeatedData()))
         self.setSwDataDefProps(element, "NETWORK-REPRESENTATION", com_spec.getNetworkRepresentation())
         self.setReceptionComSpecProps(element, "RECEPTION-PROPS", com_spec.getReceptionProps())
-        self.writeReceiverReplaceWith(element, "REPLACE-WITH", com_spec.getReplaceWith())
+        self.setReceiverReplaceWith(element, "REPLACE-WITH", com_spec.getReplaceWith())
         self.setChildElementOptionalPositiveInteger(element, "SYNC-COUNTER-INIT", com_spec.getSyncCounterInit())
         self.writeTransformationComSpecPropss(element, com_spec.getTransformationComSpecProps())
         self.setChildElementOptionalBooleanValue(element, "USES-END-TO-END-PROTECTION", com_spec.getUsesEndToEndProtection())
@@ -18996,7 +18996,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeValueGroupContent(self, element: ET.Element, value_group: ValueGroup):
         self.writeARObject(element, value_group)
-        self.setMultiLongName(element, "LABEL", value_group.getLabel())
+        self.setMultilanguageLongName(element, "LABEL", value_group.getLabel())
         contents = value_group.getVgContents()
         if contents is not None:
             for vf in contents.getVfs():
@@ -19212,7 +19212,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             return
         child_element = ET.SubElement(element, "PRMS")
         self.writePaginateable(child_element, prms)
-        self.setMultiLongName(child_element, "LABEL", prms.getLabel())
+        self.setMultilanguageLongName(child_element, "LABEL", prms.getLabel())
         for prm in prms.getPrms():
             self.writeGeneralParameter(child_element, prm)
 
@@ -19829,7 +19829,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             # XSD group NOTE (AUTOSAR_00052.xsd): LABEL, then the DOCUMENTATION-BLOCK
             # content INLINE via the choice (no NOTE-TEXT wrapper), then
             # VARIATION-POINT; the noteType is the NOTE-TYPE attribute.
-            self.setMultiLongName(child_element, "LABEL", note.getLabel())
+            self.setMultilanguageLongName(child_element, "LABEL", note.getLabel())
             self.writeDocumentationBlockContent(child_element, note.getNoteText(), write_ar_object=False)
             noteType_value = note.getNoteType()
             if noteType_value is not None:
@@ -20641,11 +20641,11 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeSwcInternalBehaviorIncludedModeDeclarationGroupSets(child_element, behavior)
         self.writeSwcInternalBehaviorInstantiationDataDefProps(child_element, behavior)
         self.writeSwcInternalBehaviorPerInstanceMemories(child_element, behavior)
-        self.writeSwcInternalBehaviorParameterDataPrototypes(child_element, "PER-INSTANCE-PARAMETERS", behavior.getPerInstanceParameters())
+        self.setSwcInternalBehaviorParameterDataPrototypes(child_element, "PER-INSTANCE-PARAMETERS", behavior.getPerInstanceParameters())
         self.writeSwcInternalBehaviorPortAPIOptions(child_element, behavior)
         self.writeSwcInternalBehaviorRunnables(child_element, behavior)
         self.writeSwcInternalBehaviorServiceDependencies(child_element, behavior)
-        self.writeSwcInternalBehaviorParameterDataPrototypes(child_element, "SHARED-PARAMETERS", behavior.getSharedParameters())
+        self.setSwcInternalBehaviorParameterDataPrototypes(child_element, "SHARED-PARAMETERS", behavior.getSharedParameters())
         self.setChildElementOptionalBooleanValue(child_element, "SUPPORTS-MULTIPLE-INSTANTIATION", behavior.getSupportsMultipleInstantiation())
         self.writeSwcInternalBehaviorVariationPointProxies(child_element, behavior)
 
@@ -20965,7 +20965,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write ParameterInterface %s" % interface.getShortName())
         child_element = ET.SubElement(element, "PARAMETER-INTERFACE")
         self.writeDataInterface(child_element, interface)
-        self.writeSwcInternalBehaviorParameterDataPrototypes(child_element, "PARAMETERS", interface.getParameters())
+        self.setSwcInternalBehaviorParameterDataPrototypes(child_element, "PARAMETERS", interface.getParameters())
 
     def writeApplicationSwComponentType(self, element: ET.Element, sw_component: ApplicationSwComponentType):
         self.logger.debug("writeApplicationSwComponentType %s" % sw_component.getShortName())

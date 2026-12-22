@@ -1079,7 +1079,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
     def writeEcucContainerDef(self, element: ET.Element, container_def: EcucContainerDef):
         self.writeEcucDefinitionElement(element, container_def)
         self.setEcucDestinationUriRefs(element, container_def.getDestinationUriRefs())
-        self.setEcucMultiplicityConfigClasses(element, container_def.getMultiplicityConfigClasses())
+        self.writeEcucMultiplicityConfigurationClasses(element, container_def.getMultiplicityConfigClasses())
         if container_def.getOrigin() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "ORIGIN", "R4.3.1")
         if container_def.getPostBuildChangeable() is not None:
@@ -1710,7 +1710,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setSwDataDefProps(element, "NETWORK-REPRESENTATION", com_spec.getNetworkRepresentation())
         if com_spec.getReceptionProps() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "RECEPTION-PROPS", "R4.3.1")
-        self.writeReceiverReplaceWith(element, "REPLACE-WITH", com_spec.getReplaceWith())
+        self.setReceiverReplaceWith(element, "REPLACE-WITH", com_spec.getReplaceWith())
         self.setChildElementOptionalPositiveInteger(element, "SYNC-COUNTER-INIT", com_spec.getSyncCounterInit())
         self.writeTransformationComSpecPropss(element, com_spec.getTransformationComSpecProps())
         self.setChildElementOptionalBooleanValue(element, "USES-END-TO-END-PROTECTION", com_spec.getUsesEndToEndProtection())

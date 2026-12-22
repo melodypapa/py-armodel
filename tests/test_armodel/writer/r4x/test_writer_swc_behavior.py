@@ -1651,13 +1651,13 @@ class TestWriterParameterAndPortApi:
         behavior.createPerInstanceParameter("pp1")
         behavior.createPerInstanceParameter("pp2")
         parent = _parent()
-        writer.writeSwcInternalBehaviorParameterDataPrototypes(parent, "PER-INSTANCE-PARAMETERS", behavior.getPerInstanceParameters())
+        writer.setSwcInternalBehaviorParameterDataPrototypes(parent, "PER-INSTANCE-PARAMETERS", behavior.getPerInstanceParameters())
         assert parent[0].tag == "PER-INSTANCE-PARAMETERS"
         assert len(parent[0]) == 2
 
     def test_writeSwcInternalBehaviorParameterDataPrototypes_empty(self, writer):
         parent = _parent()
-        writer.writeSwcInternalBehaviorParameterDataPrototypes(parent, "PER-INSTANCE-PARAMETERS", [])
+        writer.setSwcInternalBehaviorParameterDataPrototypes(parent, "PER-INSTANCE-PARAMETERS", [])
         assert len(parent) == 0
 
     def test_writePortDefinedArgumentValues(self, writer):

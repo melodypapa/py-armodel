@@ -130,7 +130,7 @@ Input: `Group 3 — Constants, CompuMethod, DataDictionary, Documentation` of `d
   - [x] Step 3 — Implement model class (Green)
   - [x] Step 4 — Sync docstrings (wipe + rewrite)
   - [x] Step 5 — Write reader/writer round-trip test (Red)  [reader helper getMultilanguageLongName+readLLongName already existed & covered; added value-asserting parser test; writer round-trip added]
-  - [x] Step 6 — Update parser & writer (Green)  [writer helper setMultiLongName+setLLongName already existed & covered; writer round-trip test added + namespace-wrap fix]
+  - [x] Step 6 — Update parser & writer (Green)  [writer helper setMultilanguageLongName+setLLongName already existed & covered; writer round-trip test added + namespace-wrap fix]
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations  [none: class already conformed to Table 4.6; only docstrings/checklist/tests were missing — now added]
   - [x] Step 9 — Verify (9a) + confirm (9b)  [marker # Spec verified: R23-11 written; commit 87855dea]

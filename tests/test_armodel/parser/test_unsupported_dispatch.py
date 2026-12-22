@@ -65,7 +65,7 @@ class TestUnsupportedDispatch:
 
     def test_unsupported_condition_raises(self):
         with pytest.raises(NotImplementedError, match="Unsupported Condition <NO-SUCH>"):
-            ARXMLParser().readConditionByTag(_element("<ROOT><NO-SUCH/></ROOT>")[0])
+            ARXMLParser().readCondition(_element("<ROOT><NO-SUCH/></ROOT>")[0])
 
     def test_unsupported_proxy_group_instance_raises(self):
         with pytest.raises(NotImplementedError, match="Unsupported SwVariableRefProxyGroupInstance <NO-SUCH>"):

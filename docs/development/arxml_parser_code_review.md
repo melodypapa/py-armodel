@@ -233,7 +233,7 @@ AR_PACKAGE_ELEMENT_READERS = {
 }
 ```
 
-and a ~10-line loop with `getattr(parent, creator)(...)` / `getattr(self, reader)(...)`. The existing `VALUE_ACCESS_TAG_TO_CLASS` (line 324) proves the pattern works well in this codebase. The same table-driven treatment would help the other mega-dispatches (`readSwcInternalBehaviorEvents`, `readBswServiceDependencyServiceNeeds`, `readEcucDestinationUriPolicy*`, timing constraints in `readTimingExtensionConstraint` — the latter even contains an unreachable duplicate `else` after an upfront whitelist check).
+and a ~10-line loop with `getattr(parent, creator)(...)` / `getattr(self, reader)(...)`. The existing `VALUE_ACCESS_TAG_TO_CLASS` (line 324) proves the pattern works well in this codebase. The same table-driven treatment would help the other mega-dispatches (`readSwcInternalBehaviorEvents`, `readBswServiceDependencyServiceNeeds`, `readEcucDestinationUriPolicy*`, timing constraints in `getTimingExtensionConstraint` — the latter even contains an unreachable duplicate `else` after an upfront whitelist check).
 
 ---
 

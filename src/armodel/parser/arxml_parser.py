@@ -1970,7 +1970,7 @@ class ARXMLParser(AbstractARXMLParser):
             node_name.setVehicleSystemInstance(self.getChildElementOptionalIntegerValue(child_element, "VEHICLE-SYSTEM-INSTANCE"))
         return node_name
 
-    def readSd(self, element: ET.Element, contents: SdgContents):
+    def readSds(self, element: ET.Element, contents: SdgContents):
         for child_element in self.findall(element, "./SD"):
             sd = Sd()
             self.readARObject(child_element, sd)
@@ -1981,7 +1981,7 @@ class ARXMLParser(AbstractARXMLParser):
                 sd.setValue(VerbatimStringPlain().setValue(child_element.text))
             contents.addSd(sd)
 
-    def readSdf(self, element: ET.Element, contents: SdgContents):
+    def readSdfs(self, element: ET.Element, contents: SdgContents):
         for child_element in self.findall(element, "./SDF"):
             sdf = Sdf()
             self.readARObject(child_element, sdf)
@@ -2010,8 +2010,8 @@ class ARXMLParser(AbstractARXMLParser):
             sdg.setGID(NameToken().setValue(element.attrib["GID"]))
         self.readSdgCaption(element, sdg)
         contents = SdgContents()
-        self.readSd(element, contents)
-        self.readSdf(element, contents)
+        self.readSds(element, contents)
+        self.readSdfs(element, contents)
         for child_element in self.findall(element, "SDG"):
             sdg_obj = Sdg()
             self.readSdg(child_element, sdg_obj)
@@ -2384,7 +2384,7 @@ class ARXMLParser(AbstractARXMLParser):
                 idsm_instance.addTrafficLimitationFilterRef(traffic_limitation_ref)
         return idsm_instance
 
-    def readConditionByTag(self, element: ET.Element) -> Optional[Any]:
+    def readCondition(self, element: ET.Element) -> Optional[Any]:
         tag_name = self.getTagName(element)
         condition: Any = None
         if tag_name == "AGGREGATION-CONDITION":
@@ -2432,7 +2432,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readInvertCondition(self, element: ET.Element, condition: InvertCondition) -> InvertCondition:
         self.readARObject(element, condition)
         for child_element in self.findall(element, "CONDITIONS/*"):
-            condition.setCondition(self.readConditionByTag(child_element))
+            condition.setCondition(self.readCondition(child_element))
         return condition
 
     def readBaseline(self, element: ET.Element, baseline: Baseline) -> Baseline:
@@ -2496,7 +2496,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readClassContentConditional(self, element: ET.Element, content: ClassContentConditional) -> ClassContentConditional:
         self.readIdentifiable(element, content)
         for child_element in self.findall(element, "CONDITIONS/*"):
-            content.setCondition(self.readConditionByTag(child_element))
+            content.setCondition(self.readCondition(child_element))
         for child_element in self.findall(element, "ATTRIBUTE-TAILORINGS/*"):
             tag_name = self.getTagName(child_element)
             tailoring: Any = None
@@ -3060,7 +3060,7 @@ class ARXMLParser(AbstractARXMLParser):
         ft_element = self.find(element, "FT")
         if ft_element is not None:
             footnote = SlOverviewParagraph()
-            self.readSlOverviewParagraph(ft_element, footnote)
+            self.readSlOverviewParagraphContent(ft_element, footnote)
             content.setFt(footnote)
         emphasis_element = self.find(element, "E")
         if emphasis_element is not None:
@@ -3085,7 +3085,7 @@ class ARXMLParser(AbstractARXMLParser):
         if xref_target_element is not None:
             self.readXrefTarget(xref_target_element, content.createXrefTarget(self.getShortName(xref_target_element)))
 
-    def readSlOverviewParagraph(self, element: ET.Element, paragraph: SlOverviewParagraph):
+    def readSlOverviewParagraphContent(self, element: ET.Element, paragraph: SlOverviewParagraph):
         self.readARObject(element, paragraph)
         self.readMixedContentForOverviewParagraph(element, paragraph)
         self.readMixedStringText(element, paragraph)
@@ -3356,7 +3356,7 @@ class ARXMLParser(AbstractARXMLParser):
             else:
                 self.notImplemented("Unsupported writing strategy <%s>" % tag_name)
 
-    def readVariableAccesses(self, element: ET.Element, parent: RunnableEntity, key: str):
+    def getVariableAccesses(self, element: ET.Element, parent: RunnableEntity, key: str):
         for child_element in self.findall(element, "%s/VARIABLE-ACCESS" % key):
             short_name = self.getShortName(child_element)
 
@@ -4752,7 +4752,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readTDEventVfb(self, element: ET.Element, event: TDEventVfb):
         self.readTimingDescriptionEvent(element, event)
-        event.setComponentIRef(self.readEOCComponentIRef(element, "COMPONENT-IREF"))
+        event.setComponentIRef(self.getEOCComponentIRef(element, "COMPONENT-IREF"))
 
     def readTDEventVfbReference(self, element: ET.Element, event: TDEventVfbReference):
         self.readTDEventVfb(element, event)
@@ -4790,7 +4790,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readTDEventSwc(self, element: ET.Element, event: TDEventSwc):
         self.readTimingDescriptionEvent(element, event)
-        event.setComponentIRef(self.readEOCComponentIRef(element, "COMPONENT-IREF"))
+        event.setComponentIRef(self.getEOCComponentIRef(element, "COMPONENT-IREF"))
 
     def readTDEventSwcInternalBehavior(self, element: ET.Element, event: TDEventSwcInternalBehavior):
         self.readTDEventSwc(element, event)
@@ -5019,7 +5019,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readExecutionTimeConstraint(self, element: ET.Element, constraint: ExecutionTimeConstraint):
         self.logger.debug("readExecutionTimeConstraint %s" % self.getShortName(element))
         self.readTimingConstraint(element, constraint)
-        constraint.setComponentIRef(self.readEOCComponentIRef(element, "COMPONENT-IREF"))
+        constraint.setComponentIRef(self.getEOCComponentIRef(element, "COMPONENT-IREF"))
         constraint.setExecutableRef(self.getChildElementOptionalRefType(element, "EXECUTABLE-REF"))
         literal = self.getChildElementOptionalLiteral(element, "EXECUTION-TIME-TYPE")
         if literal is not None:
@@ -5234,7 +5234,7 @@ class ARXMLParser(AbstractARXMLParser):
         for ref in self.getChildElementRefTypeList(element, "DIRECT-SUCCESSOR-REFS/DIRECT-SUCCESSOR-REF"):
             obj.addDirectSuccessorRef(ref)
 
-    def readEOCComponentIRef(self, element: ET.Element, key: str) -> Optional[ComponentInCompositionInstanceRef]:
+    def getEOCComponentIRef(self, element: ET.Element, key: str) -> Optional[ComponentInCompositionInstanceRef]:
         component_iref_element = self.find(element, key)
         if component_iref_element is not None:
             return self.readComponentInCompositionInstanceRef(component_iref_element)
@@ -5243,7 +5243,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readEOCExecutableEntityRef(self, element: ET.Element, entity_ref: EOCExecutableEntityRef):
         self.readEOCExecutableEntityRefAbstract(element, entity_ref)
         entity_ref.setBswModuleInstanceRef(self.getChildElementOptionalRefType(element, "BSW-MODULE-INSTANCE-REF"))
-        entity_ref.setComponentIRef(self.readEOCComponentIRef(element, "COMPONENT-IREF"))
+        entity_ref.setComponentIRef(self.getEOCComponentIRef(element, "COMPONENT-IREF"))
         entity_ref.setExecutableRef(self.getChildElementOptionalRefType(element, "EXECUTABLE-REF"))
         for ref in self.getChildElementRefTypeList(element, "SUCCESSOR-REFS/SUCCESSOR-REF"):
             entity_ref.addSuccessorRef(ref)
@@ -5251,7 +5251,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readEOCEventRef(self, element: ET.Element, event_ref: EOCEventRef):
         self.readEOCExecutableEntityRefAbstract(element, event_ref)
         event_ref.setBswModuleInstanceRef(self.getChildElementOptionalRefType(element, "BSW-MODULE-INSTANCE-REF"))
-        event_ref.setComponentIRef(self.readEOCComponentIRef(element, "COMPONENT-IREF"))
+        event_ref.setComponentIRef(self.getEOCComponentIRef(element, "COMPONENT-IREF"))
         event_ref.setEventRef(self.getChildElementOptionalRefType(element, "EVENT-REF"))
         for ref in self.getChildElementRefTypeList(element, "SUCCESSOR-REFS/SUCCESSOR-REF"):
             event_ref.addSuccessorRef(ref)
@@ -6847,19 +6847,19 @@ class ARXMLParser(AbstractARXMLParser):
             document.addImplementationBehaviorMap(impl.getFullName(), behavior_ref.getValue())
 
     def readRunnableEntityDataReceivePointByArguments(self, element, parent: RunnableEntity):
-        self.readVariableAccesses(element, parent, "DATA-RECEIVE-POINT-BY-ARGUMENTS")
+        self.getVariableAccesses(element, parent, "DATA-RECEIVE-POINT-BY-ARGUMENTS")
 
     def readRunnableEntityDataReceivePointByValues(self, element: ET.Element, parent: RunnableEntity):
-        self.readVariableAccesses(element, parent, "DATA-RECEIVE-POINT-BY-VALUES")
+        self.getVariableAccesses(element, parent, "DATA-RECEIVE-POINT-BY-VALUES")
 
     def readRunnableEntityDataReadAccesses(self, element: ET.Element, parent: RunnableEntity):
-        self.readVariableAccesses(element, parent, "DATA-READ-ACCESSS")
+        self.getVariableAccesses(element, parent, "DATA-READ-ACCESSS")
 
     def readRunnableEntityDataWriteAccesses(self, element: ET.Element, parent: RunnableEntity):
-        self.readVariableAccesses(element, parent, "DATA-WRITE-ACCESSS")
+        self.getVariableAccesses(element, parent, "DATA-WRITE-ACCESSS")
 
     def readRunnableEntityDataSendPoints(self, element: ET.Element, parent: RunnableEntity):
-        self.readVariableAccesses(element, parent, "DATA-SEND-POINTS")
+        self.getVariableAccesses(element, parent, "DATA-SEND-POINTS")
 
     def readRunnableEntityArgument(self, element: ET.Element, argument: RunnableEntityArgument):
         argument.setSymbol(cast(Optional[CIdentifier], self.getChildElementOptionalLiteral(element, "SYMBOL")))
@@ -6903,13 +6903,13 @@ class ARXMLParser(AbstractARXMLParser):
             self.readParameterAccess(child_element, parameter_access)
 
     def readRunnableEntityWrittenLocalVariables(self, element: ET.Element, parent: RunnableEntity):
-        self.readVariableAccesses(element, parent, "WRITTEN-LOCAL-VARIABLES")
+        self.getVariableAccesses(element, parent, "WRITTEN-LOCAL-VARIABLES")
 
     def readRunnableEntityReadLocalVariables(self, element: ET.Element, parent: RunnableEntity):
-        self.readVariableAccesses(element, parent, "READ-LOCAL-VARIABLES")
+        self.getVariableAccesses(element, parent, "READ-LOCAL-VARIABLES")
 
-    def readROperationIRef(self, element: ET.Element, key: str, parent: ServerCallPoint):
-        child_element = self.find(element, key)
+    def readROperationIRef(self, element: ET.Element, parent: ServerCallPoint):
+        child_element = self.find(element, "OPERATION-IREF")
         if child_element is not None:
             operation_iref = ROperationInAtomicSwcInstanceRef()
             self.readARObject(child_element, operation_iref)
@@ -6938,7 +6938,7 @@ class ARXMLParser(AbstractARXMLParser):
         server_call_point = parent.createSynchronousServerCallPoint(short_name)
         self.readAbstractAccessPoint(element, server_call_point)
         server_call_point.setTimeout(self.getChildElementOptionalTimeValue(element, "TIMEOUT"))
-        self.readROperationIRef(element, "OPERATION-IREF", server_call_point)
+        self.readROperationIRef(element, server_call_point)
         server_call_point.setCalledFromWithinExclusiveAreaRef(self.getChildElementOptionalRefType(element, "CALLED-FROM-WITHIN-EXCLUSIVE-AREA-REF"))
 
     def readAsynchronousServerCallPoint(self, element: ET.Element, parent: RunnableEntity):
@@ -6947,7 +6947,7 @@ class ARXMLParser(AbstractARXMLParser):
         server_call_point = parent.createAsynchronousServerCallPoint(short_name)
         self.readAbstractAccessPoint(element, server_call_point)
         server_call_point.setTimeout(self.getChildElementOptionalTimeValue(element, "TIMEOUT"))
-        self.readROperationIRef(element, "OPERATION-IREF", server_call_point)
+        self.readROperationIRef(element, server_call_point)
 
     def readRunnableEntityInternalBehaviorServerCallPoint(self, element: ET.Element, parent: RunnableEntity):
         for child_element in self.findall(element, "SERVER-CALL-POINTS/*"):
@@ -7276,8 +7276,8 @@ class ARXMLParser(AbstractARXMLParser):
             self.readRModeInAtomicSwcInstanceRefContent(child_element, iref)
             event.addDisabledModeIRef(iref)
 
-    def readPOperationIRef(self, element: ET.Element, key: str, parent: OperationInvokedEvent):
-        child_element = self.find(element, key)
+    def readPOperationIRef(self, element: ET.Element, parent: OperationInvokedEvent):
+        child_element = self.find(element, "OPERATION-IREF")
         if child_element is not None:
             operation_iref = POperationInAtomicSwcInstanceRef()
             self.readARObject(child_element, operation_iref)
@@ -7287,7 +7287,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readOperationInvokedEvent(self, element: ET.Element, event: OperationInvokedEvent):
         # self.logger.debug("Read OperationInvokedEvent <%s>" % event.getShortName())
-        self.readPOperationIRef(element, "OPERATION-IREF", event)
+        self.readPOperationIRef(element, event)
         self.readRTEEvent(element, event)
 
     def readVariableDataPrototype(self, element: ET.Element, prototype: VariableDataPrototype):
@@ -7453,7 +7453,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readTransformerHardErrorEvent(self, element: ET.Element, event: TransformerHardErrorEvent):
         # self.logger.debug("Read TransformerHardErrorEvent <%s>" % event.getShortName())
         self.readRTEEvent(element, event)
-        self.readPOperationIRef(element, "OPERATION-IREF", cast(OperationInvokedEvent, event))
+        self.readPOperationIRef(element, cast(OperationInvokedEvent, event))
         child_element = self.find(element, "REQUIRED-TRIGGER-IREF")
         if child_element is not None:
             instance_ref = RTriggerInAtomicSwcInstanceRef()
@@ -8572,22 +8572,6 @@ class ARXMLParser(AbstractARXMLParser):
                 self.notImplemented("Unsupported SCOPE <%s>" % literal.getText())
             else:
                 access.setScope(camel_enum)
-
-    def getTransformationComSpecProps(self, element: ET.Element) -> Optional[TransformationComSpecProps]:
-        child = self.find(element, "*")
-        if child is None:
-            return None
-        tag_name = self.getTagName(child)
-        if tag_name == "END-TO-END-TRANSFORMATION-COM-SPEC-PROPS":
-            props: TransformationComSpecProps = EndToEndTransformationComSpecProps()
-            self.readTransformationComSpecProps(child, props)
-            return props
-        elif tag_name == "USER-DEFINED-TRANSFORMATION-COM-SPEC-PROPS":
-            props = UserDefinedTransformationComSpecProps()
-            self.readUserDefinedTransformationComSpecProps(child, props)
-            return props
-        self.notImplemented("Unsupported TransformationComSpecProps <%s>" % tag_name)
-        return None
 
     def getSwValues(self, element: ET.Element, key: str) -> Optional[SwValues]:
         child_element = self.find(element, key)
@@ -10564,7 +10548,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readExecutionOrderConstraintOrderedElement(element, constraint)
         constraint.setPermitMultipleReferencesToEE(self.getChildElementOptionalBooleanValue(element, "PERMIT-MULTIPLE-REFERENCES-TO-EE"))
 
-    def readTimingExtensionConstraint(self, element: ET.Element, extension: TimingExtension, key: str):
+    def getTimingExtensionConstraint(self, element: ET.Element, extension: TimingExtension, key: str):
         tag_name = self.getTagName(element)
         if tag_name not in (
             "AGE-CONSTRAINT",
@@ -10645,9 +10629,9 @@ class ARXMLParser(AbstractARXMLParser):
             self.readTimingCondition(child_element, condition)
         self.readTimingDescriptions(element, extension)
         for child_element in self.findall(element, "TIMING-GUARANTEES/*"):
-            self.readTimingExtensionConstraint(child_element, extension, "TIMING-GUARANTEES")
+            self.getTimingExtensionConstraint(child_element, extension, "TIMING-GUARANTEES")
         for child_element in self.findall(element, "TIMING-REQUIREMENTS/*"):
-            self.readTimingExtensionConstraint(child_element, extension, "TIMING-REQUIREMENTS")
+            self.getTimingExtensionConstraint(child_element, extension, "TIMING-REQUIREMENTS")
         resource_element = self.find(element, "TIMING-RESOURCE")
         if resource_element is not None:
             resource = extension.createTimingResource(self.getShortName(resource_element))
