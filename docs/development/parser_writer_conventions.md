@@ -32,6 +32,40 @@ Source of truth: `src/armodel/parser/arxml_parser.py` (1051 methods), `src/armod
 - Writer `set<Name>(element, key, value)`: if `value is None`, writes nothing; otherwise creates `ET.SubElement(element, key)` and fills it. Example: `setInfrastructureServices(element, key, services)` (writer:7210).
 - Naming is mirrored: `getDoIpEntity` ↔ `setDoIpEntity`, `getCouplingPortDetails` ↔ `setCouplingPortDetails`, etc.
 
+### 1.5 Multi-tag SHORT-NAME classes: `read<Cls>Content`
+
+This is an exception to Rule 0037: the class **has** a SHORT-NAME, but the
+`key` argument of the writer is not that short name — it is the **wrapper XML
+tag** selected by the caller, and the same class is emitted under several
+tags. The short name remains the `SHORT-NAME` child inside the object.
+
+| Class | Wrapper tags (`key`) | Writer | Parser content helper |
+|---|---|---|---|
+| `Caption` | `FIGURE-CAPTION`, `TABLE-CAPTION`, `FORMULA-CAPTION` | `setCaption(element, key, caption)` | `readCaptionContent(element, caption)` |
+| `SwServiceArg` | `SW-SERVICE-ARG`, `RETURN-TYPE` | `setSwServiceArg(element, key, arg)` | `readSwServiceArgContent(element, arg)` |
+
+Keep the keyed writer (the key varies, so it is a real dispatch key per Rule
+0033). Do **not** name the parser helper `read<Cls>` (cross pair with the keyed
+writer, Rule 0034) or `get<Cls>` (construct-and-return would fabricate a parent
+/ short name, Rule 0035). Name it `read<Cls>Content(element, obj)` and have it
+fill an instance created by the enclosing object's factory:
+
+```python
+# writer (key varies)
+self.setCaption(element, "FIGURE-CAPTION", figure.getFigureCaption())
+self.setCaption(element, "TABLE-CAPTION", table.getTableCaption())
+
+# parser (content-level fill helper)
+def readCaptionContent(self, element, caption):
+    self.readMultilanguageReferrable(element, caption)
+    caption.setDesc(self.getMultiLanguageOverviewParagraph(element, "DESC"))
+
+# caller keeps the factory-created parent/short-name
+self.readCaptionContent(child_element, figure.createFigureCaption(self.getShortName(child_element)))
+```
+
+See sync-autosar-class Rules 0037 (multi-key exemption) and 0038 (this rule).
+
 ### 1.4 Primitive helpers (abstract bases)
 
 - Parser `getChildElementOptionalLiteral/RefType/IntegerValue/BooleanValue/TimeValue/...` return a parsed value or `None`.

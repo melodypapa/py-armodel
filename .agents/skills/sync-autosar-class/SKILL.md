@@ -60,7 +60,7 @@ document = AUTOSAR.getInstance()
 document.setARRelease('R23-11')  # DEFAULT_RELEASE; use the synced release when newer
 ```
 
-Detailed rules live in **`rules.md`** (*Rule 0001*–*Rule 0037*); this skill is
+Detailed rules live in **`rules.md`** (*Rule 0001*–*Rule 0038*); this skill is
 self-contained (no external rules document). Each step below points into `rules.md` for
 the detail — do not re-derive it here.
 
@@ -264,7 +264,7 @@ as each step finishes (*Rule 0018*).
 | **3** | **Implement the model class** | 0001 (§§1.6, 1.8, 1.10), 0003, 0004, 0005, 0008, 0009, 0010, 0011, 0020, 0021, 0022, 0028 | **Green** |
 | 4 | Sync descriptions/comments — **wipe all old docstrings**, rewrite from markdown; add per-literal enum release provenance | 0011, 0012 (§§2–4; the tails rule 0012.2.5.3 keeps a `Tags:` tail verbatim) | — |
 | **5** | **Write the reader/writer round-trip test** | 0006, 0025 | **Red** |
-| **6** | **Update the parser (reader) & writer** | 0001 (§1.7), 0013, 0025, 0027, 0029, 0030, 0031, 0032, 0033, 0034, 0035, 0036, 0037 | **Green** |
+| **6** | **Update the parser (reader) & writer** | 0001 (§1.7), 0013, 0025, 0027, 0029, 0030, 0031, 0032, 0033, 0034, 0035, 0036, 0037, 0038 | **Green** |
 | 7 | Update checklist comment (`# Spec:` + rows; **marker deferred to 9b**) | 0002, 0023, 0024 | — |
 | 8 | Deviations ⇒ no `# Spec verified:` stamp | 0001 (§1.9), 0012 (§1), 0014 | — |
 | 9 | Verify (9a) + confirm (9b) ⇒ **write `# Spec verified:`** | 0006, 0022, 0026 (batch/deferred 9b) | — |
@@ -333,9 +333,8 @@ Rules that apply outside a single step:
   - A dispatch loop over tags/types must report an unsupported case with
     `self.notImplemented(...)` — never `else: continue` or a silent fallthrough
     (*Rule 0036*).
-  - Keyed `getXxx(element, key)` / `setXxx(element, key, value)` helpers are
-    only for classes with no SHORT-NAME; short-name children use `createXxx`
-    + `readXxx`/`writeXxx` (*Rule 0037*).
+  - Keyed `getXxx(element, key)`/`setXxx(element, key, value)` only for classes with no SHORT-NAME (*Rule 0037*).
+  - SHORT-NAME classes emitted under multiple tags keep keyed `setXxx` and use `read<Cls>Content` (*Rule 0038*).
   - The entry point that builds the class must also call **one base reader/writer
     helper** for an ancestor, or the inherited level is silently dropped —
     `readARObject`/`writeARObject` for `ARObject`, `readReferrable`/`writeReferrable`,
@@ -367,6 +366,7 @@ Rules that apply outside a single step:
   - package location: what `LOCATION` hands off, the import chain, the export lists (*0007*)
   - quota shape vs the table's multiplicity column; annotation == getter return type (*0022*)
   - deviations resolved and removed (*0014*)
+  - multi-tag SHORT-NAME classes keep keyed `setXxx` and use `read<Cls>Content` (*0038*)
   - stamp decision (*0012.1*)
   - per-row `release` column + marker release = the corpus actually read — the newest corpus carrying the table, or the older fallback (*0002*, *0016.3*)
   - a Rule 0019 legacy merge is confirmed explicitly by the user — combine case only (*0019*)
@@ -483,7 +483,7 @@ mutator/getter row convention. Full detail: *Rule 0002*.
 
 ## References
 
-- **Rules (self-contained):** `rules.md` in this skill folder — *Rule 0001*–*Rule 0037*;
+- **Rules (self-contained):** `rules.md` in this skill folder — *Rule 0001*–*Rule 0038*;
   its table of contents lists every rule and sub-rule.
 - **Checklist examples:** `checklist-examples.md` in this skill folder.
 - **Audit script help:** `python .agents/skills/sync-autosar-class/audit_class.py --help`

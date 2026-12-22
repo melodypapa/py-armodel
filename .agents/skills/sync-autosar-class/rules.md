@@ -81,6 +81,7 @@ Rule 0016 use).
 - Rule 0035 — Parser parent is the enclosing object
 - Rule 0036 — Unsupported dispatch must be reported
 - Rule 0037 — Keyed get/set only for classes without SHORT-NAME
+- Rule 0038 — Multi-tag SHORT-NAME classes: keyed writer + read<Cls>Content
 
 ---
 
@@ -889,6 +890,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 36 | The parser never constructs a `Referrable` child with `AUTOSAR.getInstance()`, `None`, or an empty short name; `createXxx(short_name)` from the enclosing object sets the parent and the real SHORT-NAME | 0035 | PARENT | 5 |
 | 37 | A dispatch loop over tags/types reaches `self.notImplemented(...)` for an unsupported case — no `else: continue` or silent fallthrough | 0036 | DISPATCH | 5, 6 |
 | 38 | Keyed `get<Cls>(element, key)` / `set<Cls>(element, key, value)` helpers are used only for classes with no SHORT-NAME; short-name children use `createXxx(short_name)` + `readXxx`/`writeXxx` | 0037 | KEYED | 5, 6 |
+| 39 | A SHORT-NAME class emitted under multiple wrapper tags keeps keyed `set<Cls>` and uses `read<Cls>Content` (not `read<Cls>`/`get<Cls>`) to fill the factory-created instance | 0038 | — | 5 |
 
 **Reading the table:**
 
@@ -3116,3 +3118,41 @@ emits `KEYED` (WARN while the backlog remains) with file:line when a keyed
 `get<Cls>`/`set<Cls>` helper targets a class whose MRO reaches `Referrable`;
 a clean class emits `ok`. Regression tests:
 `tests/test_scripts/test_audit_class_keyed.py`.
+
+
+---
+
+## Rule 0038 — Multi-tag SHORT-NAME classes: keep keyed writer, use `read<Cls>Content` *(added after the pairing sweep, 2026-12-22)*
+
+This is an **explicit exception to Rule 0037**, which says keyed `get<Cls>` /
+`set<Cls>` helpers are for classes with no SHORT-NAME. Here the class **does**
+have a SHORT-NAME (`Referrable` in MRO), and the key is **not** the short name —
+it is the **wrapper XML tag** chosen by the caller. The same class is emitted
+under several different tags, e.g. `Caption` as `FIGURE-CAPTION` /
+`TABLE-CAPTION` / `FORMULA-CAPTION`, `SwServiceArg` as `SW-SERVICE-ARG` /
+`RETURN-TYPE`. The short name still lives inside the object as its `SHORT-NAME`
+child.
+
+Because the key varies, the writer must stay keyed `set<Cls>(element, key, value)`
+(Rule 0033). The parser side then has no class-named `read<Cls>` (cross pair with
+the keyed writer, Rule 0034) and no `get<Cls>` construct-and-return (would
+fabricate a parent / short name for a class that has one, Rule 0035). Name the
+parser helper **`read<Cls>Content(element, obj)`** instead:
+
+- it fills an instance created by the enclosing object's factory
+  (`entry.createArgument(short_name)`, `table.createTableCaption(short_name)`,
+  `figure.createFigureCaption(short_name)`, …), so parent and SHORT-NAME stay
+  correct;
+- the `Content` suffix marks it as a content-level fill helper, not a class
+  reader — no cross pair is formed, and `PAIRING` sees only the keyed writer;
+- it calls the heritage chain (`readIdentifiable` / `readMultilanguageReferrable`)
+  on the passed instance like any class-level reader.
+
+Concrete examples: `readCaptionContent` (key = FIGURE-/TABLE-/FORMULA-CAPTION),
+`readSwServiceArgContent` (key = SW-SERVICE-ARG / RETURN-TYPE). Rule 0037's
+multi-key exemption covers the writer side; this rule covers the reader side.
+
+**Verification.** No mechanical check enforces the suffix; confirm at 9b that
+(a) the class has a SHORT-NAME, (b) the writer key genuinely varies across call
+sites, and (c) the reader fills a factory-created instance. See
+`docs/development/parser_writer_conventions.md` §1.5.
