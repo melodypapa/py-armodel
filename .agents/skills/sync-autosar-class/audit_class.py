@@ -2076,6 +2076,53 @@ def check_prefix(rep: Report, cls: str, enum: bool, shapes: Optional[Dict[str, T
         rep.ok("PREFIX", "reader/writer entry points match their prefix/shape: %s" % (", ".join(present) if present else "no named entry point — class is emitted/read inline by its aggregator"))
 
 
+def _shape_where(shapes: Sequence[_MethodShape]) -> str:
+    return ", ".join("%s:%d" % (shape.path, shape.line) for shape in shapes)
+
+
+def check_pairing(rep: Report, cls: str, enum: bool, shapes: Optional[Dict[str, Tuple[_MethodShape, ...]]] = None) -> None:
+    """Rule 0034: the two sides of a helper pair must share the prefix family.
+
+    parser `read<Cls>` pairs with writer `write<Cls>`; parser `get<Cls>` pairs with
+    writer `set<Cls>` — Rule 0013.2 pairs 1:1 by suffix, Rule 0033 fixes the shape,
+    this rule fixes the family. WARN until the Rule 0034 backlog sweep lands; the
+    sweep flips these warnings to FAIL.
+    """
+    if enum:
+        rep.ok("PAIRING", "enum — serialized as an attribute value, no reader/writer helper")
+        return
+    index = _method_shapes() if shapes is None else shapes
+    reads = index.get("read" + cls, ())
+    gets = index.get("get" + cls, ())
+    writes = index.get("write" + cls, ())
+    sets = index.get("set" + cls, ())
+    if reads and sets and not writes:
+        rep.warn(
+            "PAIRING",
+            "read%s (%s) pairs with write%s, not set%s (%s) — rename set%s → write%s (Rule 0034)" % (cls, _shape_where(reads), cls, cls, _shape_where(sets), cls, cls),
+        )
+        return
+    if gets and writes and not sets:
+        rep.warn(
+            "PAIRING",
+            "get%s (%s) pairs with set%s, not write%s (%s) — rename write%s → set%s (Rule 0034)" % (cls, _shape_where(gets), cls, cls, _shape_where(writes), cls, cls),
+        )
+        return
+    if sets and writes:
+        rep.warn(
+            "PAIRING",
+            "both set%s (%s) and write%s (%s) exist — delete or merge the stray helper (Rule 0034)" % (cls, _shape_where(sets), cls, _shape_where(writes)),
+        )
+        return
+    if reads and writes:
+        rep.ok("PAIRING", "read%s ↔ write%s" % (cls, cls))
+        return
+    if gets and sets:
+        rep.ok("PAIRING", "get%s ↔ set%s" % (cls, cls))
+        return
+    rep.ok("PAIRING", "no cross-family pair — one-sided or inline helpers are legitimate (Rule 0025)")
+
+
 def check_write_order(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
     """Rule 0001.11: writer XML emission order must follow the XSD group sequence."""
     if enum:
@@ -3020,6 +3067,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_doc_tail(rep, node, lines, start, end)
     check_base(rep, cls, node, enum)
     check_prefix(rep, cls, enum)
+    check_pairing(rep, cls, enum)
     check_write_order(rep, cls, enum, blk_lines)
     check_xsd_members(rep, cls, enum, blk_lines)
     check_xsd_removed(rep, cls, node, enum, blk_lines)

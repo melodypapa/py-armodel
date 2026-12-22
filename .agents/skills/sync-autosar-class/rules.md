@@ -2950,3 +2950,53 @@ must remain byte-identical. Prove the old names are gone:
 grep -nE '\b(setAdminData|setStructuredReq|setFileInfoComment|setShortNameFragment)\b' src/armodel/writer tests || echo "old writer names gone"
 ```
 
+---
+
+## Rule 0034 — Cross-side prefix parity: `readXxx` pairs with `writeXxx`, `getXxx` pairs with `setXxx` *(added after the inline-content pairing fix, 2026-12-22)*
+
+Rule 0013.2 pairs helpers 1:1 by *suffix* and Rule 0033 fixes each side's *prefix against
+its own parameter shape*; neither says the two sides of one pair must sit in the same
+prefix family — and a cross pair is silent: both sides work, the round-trip stays
+lossless, only the naming lies to its callers. The families are:
+
+| Family | Parser side | Writer side | Shape |
+|---|---|---|---|
+| Whole object | `read<Name>(element, obj)` — fills the passed instance | `write<Name>(element, obj)` — creates its own child tag | no `key` |
+| Keyed child | `get<Name>(element, key)` | `set<Name>(element, key, value)` | `key` parameter |
+
+- A **cross pair** (`readXxx` + `setXxx`, or `getXxx` + `writeXxx`) is a defect and is
+  fixed by moving one side into the family the conformant side already occupies — never
+  by documenting the mismatch:
+  - Parser side already whole-object → the writer loses its `key`, hard-codes its tag
+    internally (`writeAdminData` is the precedent), and every call site drops the tag
+    argument. Worked example (2026-12-22): the inline-content cluster
+    `setStd`→`writeStd`, `setXdoc`→`writeXdoc`, `setXfile`→`writeXfile`,
+    `setXrefTarget`→`writeXrefTarget`, `setEmphasisText`→`writeEmphasisText`,
+    `setIndexEntry`→`writeIndexEntry`, `setTt`→`writeTt` — seven keyed setters whose
+    parser counterparts are `readXxx(element, obj)`; the call sites live in
+    `writeMixedContentForParagraph` and its LongName/OverviewParagraph/Verbatim
+    siblings, and writer output stayed byte-identical.
+  - Parser side already keyed (a `get<Name>(element, key)` construct-and-return reader
+    paired with a whole-object `write<Name>`) → per-case arbitration: either the writer
+    grows a `key` and becomes `set<Name>`, or the reader is reworked to `read<Name>`.
+    These are 9b calls, tracked in the Rule 0034 pairing-backlog sweep — do not resolve
+    them silently during an unrelated sync.
+- A suffix carrying **both** writer helpers (`set<Name>` and `write<Name>`) keeps only
+  the one its parser side pairs with; the stray helper is deleted or merged.
+- Rule 0025's "naming is not uniform" is about which ancestor's base helper is *called*,
+  not a licence for cross prefixes — same caveat as Rule 0033's last bullet.
+
+**Mechanical.** `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`
+emits `PAIRING` (WARN until the backlog sweep lands; the sweep flips these to FAIL):
+a cross pair names the rename with file:line on both sides, a stray double says
+delete-or-merge, a proper pair emits `ok`. Regression tests:
+`tests/test_scripts/test_audit_class_pairing.py` — its real-tree test pins the renamed
+cluster and asserts `Sdg` still warns until the sweep.
+
+Verify the cluster rename landed (model accessors such as `content.setTt(...)` are
+Rule 0013.2 model-row setters and stay):
+
+```bash
+grep -rnE '\.set(Std|Xdoc|Xfile|XrefTarget|EmphasisText|IndexEntry|Tt)\(' src/armodel/writer tests/test_armodel/writer || echo "old writer names gone"
+```
+
