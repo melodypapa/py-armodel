@@ -2052,6 +2052,8 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
                 elif isinstance(description, TDEventVfb):
                     description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VFB")
                     self.writeTDEventVfb(description_tag, description)
+                else:
+                    self.notImplemented("Unsupported TIMING-DESCRIPTIONS item <%s>" % type(description).__name__)
         guarantees = extension.getTimingGuarantees()
         if len(guarantees) > 0:
             guarantees_tag = ET.SubElement(element, "TIMING-GUARANTEES")

@@ -2076,6 +2076,8 @@ class ARXMLWriter(AbstractARXMLWriter):
                         self.writeAggregationTailoring(tailorings_tag, attribute_tailoring_item)
                     elif isinstance(attribute_tailoring_item, ReferenceTailoring):
                         self.writeReferenceTailoring(tailorings_tag, attribute_tailoring_item)
+                    else:
+                        self.notImplemented("Unsupported AttributeTailoring <%s>" % type(attribute_tailoring_item).__name__)
             constraint_tailorings = content.getConstraintTailorings()
             if len(constraint_tailorings) > 0:
                 tailorings_tag = ET.SubElement(child_element, "CONSTRAINT-TAILORINGS")
@@ -2119,6 +2121,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeReferenceCondition(parent_element, condition)
         elif isinstance(condition, TextualCondition):
             self.writeTextualCondition(parent_element, condition)
+        else:
+            self.notImplemented("Unsupported Condition <%s>" % type(condition).__name__)
 
     def writeClassTailoringByType(self, parent_element: ET.Element, class_tailoring: Any) -> None:
         if isinstance(class_tailoring, AbstractClassTailoring):
@@ -2126,6 +2130,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         elif isinstance(class_tailoring, ConcreteClassTailoring):
             child_element = ET.SubElement(parent_element, "CONCRETE-CLASS-TAILORING")
         else:
+            self.notImplemented("Unsupported ClassTailoring <%s>" % type(class_tailoring).__name__)
             return
         self.writeIdentifiable(child_element, class_tailoring)
         self.writeClassTailoringContents(child_element, class_tailoring)
@@ -6889,6 +6894,8 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.writeDdsCpProvidedServiceInstance(wrapper, instance)
                 elif isinstance(instance, ProvidedServiceInstance):
                     self.writeProvidedServiceInstance(wrapper, instance)
+                else:
+                    self.notImplemented("Unsupported ServiceInstance <%s>" % type(instance).__name__)
 
     def writeSocketConnectionIpduIdentifierSet(self, element: ET.Element, identifier_set: SocketConnectionIpduIdentifierSet):
         self.logger.debug("Write SocketConnectionIpduIdentifierSet <%s>" % identifier_set.getShortName())
@@ -7918,6 +7925,8 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.writeSdgPrimitiveAttribute(attributes_element, attribute)
                 elif isinstance(attribute, SdgReference):
                     self.writeSdgReference(attributes_element, attribute)
+                else:
+                    self.notImplemented("Unsupported Sdg attribute <%s>" % type(attribute).__name__)
 
     def writeSdgClassSdgConstraintRefs(self, element: ET.Element, sdg_class: SdgClass):
         refs = sdg_class.getSdgConstraintRefs()
@@ -21085,6 +21094,8 @@ class ARXMLWriter(AbstractARXMLWriter):
                 elif isinstance(description, TDEventVfb):
                     description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VFB")
                     self.writeTDEventVfb(description_tag, description)
+                else:
+                    self.notImplemented("Unsupported TIMING-DESCRIPTIONS item <%s>" % type(description).__name__)
         guarantees = extension.getTimingGuarantees()
         if len(guarantees) > 0:
             guarantees_tag = ET.SubElement(element, "TIMING-GUARANTEES")

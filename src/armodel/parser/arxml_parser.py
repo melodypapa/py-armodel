@@ -2417,6 +2417,7 @@ class ARXMLParser(AbstractARXMLParser):
             condition = TextualCondition()
             self.readTextualCondition(element, condition)
             return condition
+        self.notImplemented("Unsupported Condition <%s>" % tag_name)
         return None
 
     def readAggregationCondition(self, element: ET.Element, condition: AggregationCondition) -> AggregationCondition:
@@ -2518,7 +2519,9 @@ class ARXMLParser(AbstractARXMLParser):
             elif tag_name == "REFERENCE-TAILORING":
                 tailoring = content.createReferenceTailoring(self.getShortName(child_element))
                 self.readReferenceTailoring(child_element, tailoring)
-            if tailoring is not None:
+            if tailoring is None:
+                self.notImplemented("Unsupported AttributeTailoring <%s>" % tag_name)
+            else:
                 self.readIdentifiable(child_element, tailoring)
         for child_element in self.findall(element, "CONSTRAINT-TAILORINGS/CONSTRAINT-TAILORING"):
             tailoring = content.createConstraintTailoring(self.getShortName(child_element))
@@ -2555,7 +2558,7 @@ class ARXMLParser(AbstractARXMLParser):
             elif tag_name == "CONCRETE-CLASS-TAILORING":
                 class_tailoring = tailoring.createConcreteClassTailoring(self.getShortName(child_element))
             else:
-                continue
+                self.notImplemented("Unsupported ClassTailoring <%s>" % tag_name)
             self.readClassTailoringContents(child_element, class_tailoring)
         return tailoring
 
@@ -2569,7 +2572,7 @@ class ARXMLParser(AbstractARXMLParser):
             elif tag_name == "CONCRETE-CLASS-TAILORING":
                 class_tailoring = tailoring.createConcreteClassTailoring(self.getShortName(child_element))
             else:
-                continue
+                self.notImplemented("Unsupported ClassTailoring <%s>" % tag_name)
             self.readClassTailoringContents(child_element, class_tailoring)
         return tailoring
 
@@ -2599,7 +2602,7 @@ class ARXMLParser(AbstractARXMLParser):
             elif tag_name == "CONCRETE-CLASS-TAILORING":
                 class_tailoring = tailoring.createConcreteClassTailoring(self.getShortName(child_element))
             else:
-                continue
+                self.notImplemented("Unsupported ClassTailoring <%s>" % tag_name)
             self.readClassTailoringContents(child_element, class_tailoring)
         for child_element in self.findall(element, "CONSTRAINT-TAILORINGS/CONSTRAINT-TAILORING"):
             constraint_tailoring = tailoring.createConstraintTailoring(self.getShortName(child_element))
@@ -8384,6 +8387,8 @@ class ARXMLParser(AbstractARXMLParser):
                     proxies.append(proxy)
                 proxy.setMcDataInstanceVarRef(self._getChildElementRefTypeDestAndValue(child))
                 proxy = None
+            else:
+                self.notImplemented("Unsupported SwVariableRefProxyGroupInstance <%s>" % tag)
         return proxies
 
     def readSwHostVariable(self, element: ET.Element, props: SwDataDefProps):
@@ -14450,6 +14455,8 @@ class ARXMLParser(AbstractARXMLParser):
             elif tag_name == "HW-PIN-GROUP":
                 child_group = content.createHwPinGroup(self.getShortName(child_element))
                 self.readHwPinGroup(child_element, child_group)
+            else:
+                self.notImplemented("Unsupported HwPinGroupContent <%s>" % tag_name)
 
     def readHwPin(self, element: ET.Element, hw_pin: HwPin):
         self.readHwDescriptionEntity(element, hw_pin)
@@ -16640,7 +16647,7 @@ class ARXMLParser(AbstractARXMLParser):
                     attribute = sdg_class.createSdgReference(short_name)
                     self.readSdgReference(child_element, attribute)
                 else:
-                    continue
+                    self.notImplemented("Unsupported Sdg attribute <%s>" % tag_name)
 
     def readSdgClassSdgConstraintRefs(self, element: ET.Element, sdg_class: SdgClass):
         for ref in self.getChildElementRefTypeList(
@@ -22140,6 +22147,8 @@ class ARXMLParser(AbstractARXMLParser):
                     blueprint_map = PortPrototypeBlueprintMapping()
                     self.readPortPrototypeBlueprintMapping(map_element, blueprint_map)
                     blueprint_mapping_set.addBlueprintMap(blueprint_map)
+                else:
+                    self.notImplemented("Unsupported BlueprintMap <%s>" % tag_name)
 
     def readConstantSpecificationMappingSet(self, element: ET.Element, constant_specification_mapping_set: ConstantSpecificationMappingSet):
         self.readIdentifiable(element, constant_specification_mapping_set)
