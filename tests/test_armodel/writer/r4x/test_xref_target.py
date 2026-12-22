@@ -14,7 +14,7 @@ class TestXrefTargetWriter:
         target.setLongName1(SingleLanguageLongName().setMixedString("Target label"))
         parent = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setXrefTarget(parent, "XREF-TARGET", target)
+        ARXMLWriterR4_0_3().writeXrefTarget(parent, target)
 
         written = parent.find("XREF-TARGET")
         assert written is not None
@@ -24,6 +24,6 @@ class TestXrefTargetWriter:
     def test_write_xref_target_omits_none(self):
         parent = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setXrefTarget(parent, "XREF-TARGET", None)
+        ARXMLWriterR4_0_3().writeXrefTarget(parent, None)
 
         assert parent.find("XREF-TARGET") is None

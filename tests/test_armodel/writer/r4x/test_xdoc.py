@@ -22,7 +22,7 @@ class TestXdocWriter:
         xdoc.setUrl(Url().setValue(UriString().setValue("https://example.com/doc")))
         parent = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setXdoc(parent, "XDOC", xdoc)
+        ARXMLWriterR4_0_3().writeXdoc(parent, xdoc)
 
         written = parent.find("XDOC")
         assert written is not None
@@ -40,7 +40,7 @@ class TestXdocWriter:
         xdoc.setPublisher(String().setValue("Publisher"))
         parent = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setXdoc(parent, "XDOC", xdoc)
+        ARXMLWriterR4_0_3().writeXdoc(parent, xdoc)
 
         written = parent.find("XDOC")
         assert [child.tag for child in written if child.tag in XDOC_MEMBERS] == ["PUBLISHER"]
@@ -48,6 +48,6 @@ class TestXdocWriter:
     def test_write_xdoc_omits_none(self):
         parent = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setXdoc(parent, "XDOC", None)
+        ARXMLWriterR4_0_3().writeXdoc(parent, None)
 
         assert parent.find("XDOC") is None

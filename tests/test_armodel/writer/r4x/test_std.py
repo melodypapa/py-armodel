@@ -24,7 +24,7 @@ class TestStdWriter:
         std.setUrl(Url().setValue(UriString().setValue("https://example.com/std")))
         parent = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setStd(parent, "STD", std)
+        ARXMLWriterR4_0_3().writeStd(parent, std)
 
         written = parent.find("STD")
         assert written is not None
@@ -41,7 +41,7 @@ class TestStdWriter:
         std.setState(String().setValue("final"))
         parent = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setStd(parent, "STD", std)
+        ARXMLWriterR4_0_3().writeStd(parent, std)
 
         written = parent.find("STD")
         assert [child.tag for child in written if child.tag in STD_MEMBERS] == ["STATE"]
@@ -49,7 +49,7 @@ class TestStdWriter:
     def test_write_std_omits_none(self):
         parent = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setStd(parent, "STD", None)
+        ARXMLWriterR4_0_3().writeStd(parent, None)
 
         assert parent.find("STD") is None
 
@@ -64,7 +64,7 @@ class TestStdWriter:
         std.setTimestamp(DateTime().setValue(TIMESTAMP))
         parent = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setStd(parent, "STD", std)
+        ARXMLWriterR4_0_3().writeStd(parent, std)
 
         written = parent.find("STD")
         assert [child.tag for child in written if child.tag in STD_MEMBERS] == list(STD_MEMBERS)

@@ -103,7 +103,6 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `DESTINATION-URI-REFS` | `setEcucDestinationUriRefs()` | `RefType` | — | 4.2.1 | correct |
 | `IMPLEMENTATION-CONFIG-CLASSES` | `setEcucImplementationConfigClasses()` | `EcucImplementationConfigurationClass` | — | 3.0.0 | correct |
 | `MULTIPLICITY-CONFIG-CLASSES` | `setEcucMultiplicityConfigClasses()` | `EcucMultiplicityConfigurationClass` | — | 4.2.1 | correct |
-| `EMPHASIS-TEXT` (group) | `setEmphasisText()` | `EmphasisText` | R23-11 | 4.0.3 | correct |
 | `EMPTY-SIGNAL-MAPPING` (group) | `setEmptySignalMapping()` | `EmptySignalMapping` | R4.1.3 | 2.1.20 | correct |
 | `END-TO-END-DESCRIPTION` (group) | `setEndToEndDescription()` | `EndToEndDescription` | R23-11 | 3.2.1 | correct |
 | `EVENT-CONTROLLED-TIMING` (group) | `setEventControlledTiming()` | `EventControlledTiming` | R23-11 | 2.0 | correct |
@@ -120,7 +119,6 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `SIGNAL-MAPPINGS` | `setISignalMappings()` | `ISignalMapping` | — | 3.0.0 | correct |
 | — | `setIdsmSignatureSupportAp()` | `IdsmSignatureSupportAp` | R23-11 | — | correct |
 | — | `setIdsmSignatureSupportCp()` | `IdsmSignatureSupportCp` | R23-11 | — | correct |
-| `INDEX-ENTRY` (group) | `setIndexEntry()` | `IndexEntry` | R23-11 | 4.0.3 | correct |
 | `INDEXED-ARRAY-ELEMENT` (group) | `setIndexedArrayElement()` | `IndexedArrayElement` | R23-11 | 2.1.20 | correct |
 | — | `setInfrastructureServices()` | `InfrastructureServices` | R23-11 | — | correct |
 | — | `setInitialSdDelayConfig()` | `InitialSdDelayConfig` | R23-11 | — | correct |
@@ -205,7 +203,6 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | — | `setSocketConnectionPdus()` | `SocketConnectionIpduIdentifier` | — | — | correct |
 | — | `setSomeipServiceVersions()` | `SomeipServiceVersion` | — | — | correct |
 | — | `setSpecificationScope()` | `SpecificationScope` | R23-11 | — | correct |
-| `STD` (group) | `setStd()` | `Std` | R26-11 | 2.0 | correct |
 | `APPLICATION-COMPOSITE-DATA-TYPE-SUB-ELEMENT-REF`, `IMPLEMENTATION-DATA-TYPE-SUB-ELEMENT-REF` | `setSubElementRef()` | `SubElementRef` | R23-11 | 3.2.2 | correct |
 | — | `setSuperscriptText()` | `Superscript` | — | — | correct |
 | `SW-CALPRM-AXIS-SET` (group) | `setSwCalprmAxisSet()` | `SwCalprmAxisSet` | R23-11 | 2.1.20 | correct |
@@ -233,7 +230,6 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `TRANSMISSION-MODE-DECLARATION` (group) | `setTransmissionModeDeclaration()` | `TransmissionModeDeclaration` | R23-11 | 3.0.0 | correct |
 | `TRANSMISSION-MODE-TIMING` (group) | `setTransmissionModeTiming()` | `TransmissionModeTiming` | R23-11 | 4.0.3 | correct |
 | — | `setTriggerInSystemInstanceRef()` | `TriggerInSystemInstanceRef` | R23-11 | — | correct |
-| `TT` (group) | `setTt()` | `Tt` | R23-11 | 2.0 | correct |
 | `UNASSIGN-FRAME-ID` (group) | `setUnassignFrameId()` | `UnassignFrameId` | R23-11 | 4.0.3 | correct |
 | `URL` (group) | `setUrl()` | `Url` | R26-11 | 2.0 | correct |
 | `VALUE-GROUP` (group) | `setValueGroup()` | `ValueGroup` | R23-11 | 4.0.3 | correct |
@@ -243,10 +239,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `VARIABLE-DATA-PROTOTYPE-IN-SYSTEM-INSTANCE-REF` (group) | `setVariableDataPrototypeInSystemInstanceRef()` | `VariableDataPrototypeInSystemInstanceRef` | R23-11 | 4.0.3 | correct |
 | `VARIABLE-IN-ATOMIC-SWC-TYPE-INSTANCE-REF` (group) | `setVariableInAtomicSWCTypeInstanceRef()` | `VariableInAtomicSWCTypeInstanceRef` | R23-11 | 4.0.3 | correct |
 | — | `setVariationRestrictionWithSeverity()` | `VariationRestrictionWithSeverity` | R23-11 | — | correct |
-| `XDOC` (group) | `setXdoc()` | `Xdoc` | R23-11 | 2.0 | correct |
-| `XFILE` (group) | `setXfile()` | `Xfile` | R23-11 | 2.0 | correct |
 | `XREF` (group) | `setXref()` | `Xref` | R23-11 | 2.0 | correct |
-| `XREF-TARGET` (group) | `setXrefTarget()` | `XrefTarget` | R23-11 | 2.0 | correct |
 | `AR-ELEMENT` (group) | `writeARElement()` | `ARElement` | R23-11 | 3.0.4 | correct |
 | `AR-PACKAGE` | `writeARPackage()` | `ARPackage` | R23-11 | 2.0 | correct |
 | `COM-FIND-SERVICE-GRANT`, `COM-FIND-SERVICE-GRANT-DESIGN` | `writeARPackageElement()` | `Referrable` | — | R19-03 | correct |
@@ -1018,6 +1011,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `ECUC-VALUE-COLLECTION` | `writeEcucValueCollection()` | `EcucValueCollection` | R23-11 | 4.0.3 | correct |
 | `ECUC-VALUES` | `writeEcucValueCollectionEcucValues()` | `EcucValueCollection` | — | 4.0.3 | correct |
 | `ECUC-VALUE-CONFIGURATION-CLASS` | `writeEcucValueConfigurationClass()` | `EcucValueConfigurationClass` | R23-11 | 4.2.1 | correct |
+| `E` | `writeEmphasisText()` | `EmphasisText` | R23-11 | 2.0 | correct |
 | `DATA-IDS` | `writeEndToEndDescriptionDataIds()` | `EndToEndDescription` | — | 3.2.1 | correct |
 | `END-TO-END-PROTECTION` | `writeEndToEndProtection()` | `EndToEndProtection` | R23-11 | 3.2.1 | correct |
 | `END-TO-END-PROTECTION-I-SIGNAL-I-PDUS` | `writeEndToEndProtectionEndToEndProtectionISignalIPdus()` | `EndToEndProtection` | — | 3.2.1 | correct |
@@ -1254,6 +1248,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `INCLUDED-DATA-TYPE-SETS` | `writeIncludedDataTypeSets()` | `IncludedDataTypeSet` | — | 4.0.3 | correct |
 | `INCLUDED-MODE-DECLARATION-GROUP-SET` | `writeIncludedModeDeclarationGroupSet()` | `IncludedModeDeclarationGroupSet` | R23-11 | 4.0.3 | correct |
 | `INDENT-SAMPLE` | `writeIndentSample()` | `IndentSample` | R23-11 | 4.0.3 | correct |
+| `IE` | `writeIndexEntry()` | `IndexEntry` | R23-11 | 2.0 | correct |
 | `INDICATOR-STATUS-NEEDS` | `writeIndicatorStatusNeeds()` | `IndicatorStatusNeeds` | R23-11 | 4.4.0 | correct |
 | `INIT-EVENT` | `writeInitEvent()` | `InitEvent` | R23-11 | 4.1.1 | correct |
 | `INNER-GROUP-IREF` | `writeInnerGroupIRef()` | `InnerPortGroupInCompositionInstanceRef` | — | 3.2.1 | correct |
@@ -1368,11 +1363,11 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `MEMORY-SECTIONS` | `writeMemorySections()` | `ResourceConsumption` | — | 4.0.3 | correct |
 | `META-DATA-ITEM` | `writeMetaDataItem()` | `MetaDataItem` | R23-11 | R19-11 | correct |
 | `META-DATA-ITEM-SET` | `writeMetaDataItemSet()` | `MetaDataItemSet` | R23-11 | R19-11 | correct |
-| `E`, `IE`, `SUB`, `SUP`, `TT` | `writeMixedContentForLongName()` | `MixedContentForLongName` | R23-11 | 2.0 | correct |
-| `BR`, `E`, `FT`, `IE`, `SUB`, `SUP`, `TRACE-REF`, `TT`, `XREF`, `XREF-TARGET` | `writeMixedContentForOverviewParagraph()` | `MixedContentForOverviewParagraph` | R23-11 | 2.0 | correct |
-| `BR`, `E`, `FT`, `IE`, `STD`, `SUB`, `SUP`, `TRACE-REF`, `TT`, `XDOC`, `XFILE`, `XREF`, `XREF-TARGET` | `writeMixedContentForParagraph()` | `MixedContentForParagraph` | R23-11 | 2.0 | correct |
+| `SUB`, `SUP` | `writeMixedContentForLongName()` | `MixedContentForLongName` | R23-11 | 2.0 | correct |
+| `BR`, `FT`, `SUB`, `SUP`, `TRACE-REF`, `XREF` | `writeMixedContentForOverviewParagraph()` | `MixedContentForOverviewParagraph` | R23-11 | 2.0 | correct |
+| `BR`, `FT`, `SUB`, `SUP`, `TRACE-REF`, `XREF` | `writeMixedContentForParagraph()` | `MixedContentForParagraph` | R23-11 | 2.0 | correct |
 | `SUB`, `SUP` | `writeMixedContentForUnitNames()` | `MixedContentForUnitNames` | R23-11 | 2.0 | correct |
-| `BR`, `E`, `TT`, `XREF` | `writeMixedContentForVerbatim()` | `MixedContentForVerbatim` | R23-11 | 2.0 | correct |
+| `BR`, `XREF` | `writeMixedContentForVerbatim()` | `MixedContentForVerbatim` | R23-11 | 2.0 | correct |
 | — | `writeMixedStringText()` | `AtpMixedString` | — | — | correct |
 | `FIGURE-CAPTION`, `VERBATIM` | `writeMlFigure()` | `MlFigure` | R23-11 | 3.0.0 | correct |
 | `L-GRAPHIC` | `writeMlFigureLGraphics()` | `MlFigure` | — | 4.0.3 | correct |
@@ -1721,6 +1716,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `STATE-DEPENDENT-FIREWALL` | `writeStateDependentFirewall()` | `StateDependentFirewall` | R23-11 | R22-11 | correct |
 | `STATIC-PART` | `writeStaticPart()` | `StaticPart` | R23-11 | 3.0.0 | correct |
 | `STATIC-SOCKET-CONNECTION` | `writeStaticSocketConnection()` | `StaticSocketConnection` | R23-11 | R19-11 | correct |
+| `STD` | `writeStd()` | `Std` | R26-11 | 2.0 | correct |
 | `STREAM-ID` | `writeStreamFilterIEEE1722Tp()` | `StreamFilterIEEE1722Tp` | R23-11 | R23-11 | correct |
 | `IPV-4-ADDRESS`, `IPV-4-ADDRESS-MASK` | `writeStreamFilterIpv4Address()` | `StreamFilterIpv4Address` | R23-11 | 4.1.1 | correct |
 | `IPV-6-ADDRESS`, `IPV-6-ADDRESS-MASK` | `writeStreamFilterIpv6Address()` | `StreamFilterIpv6Address` | R23-11 | 4.1.1 | correct |
@@ -1957,6 +1953,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `FIRST-TRIGGER-REF`, `SECOND-TRIGGER-REF` | `writeTriggerMapping()` | `TriggerMapping` | R23-11 | 4.0.3 | correct |
 | `TRIGGER-PORT-ANNOTATION` | `writeTriggerPortAnnotation()` | `TriggerPortAnnotation` | R23-11 | 4.0.3 | correct |
 | `TRIGGER-TO-SIGNAL-MAPPING` | `writeTriggerToSignalMapping()` | `TriggerToSignalMapping` | R23-11 | 4.1.1 | correct |
+| `TT` | `writeTt()` | `Tt` | R23-11 | 2.0 | correct |
 | `TTCAN-ABSOLUTELY-SCHEDULED-TIMING` | `writeTtcanAbsolutelyScheduledTiming()` | `TtcanAbsolutelyScheduledTiming` | R23-11 | 4.0.3 | correct |
 | `COMMUNICATION-CYCLE` | `writeTtcanAbsolutelyScheduledTimingCommunicationCycle()` | `TtcanAbsolutelyScheduledTiming` | — | 3.0.0 | correct |
 | `TTCAN-CLUSTER` | `writeTtcanCluster()` | `TtcanCluster` | R23-11 | 4.0.3 | correct |
@@ -2008,4 +2005,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `WORST-CASE-HEAP-USAGE` | `writeWorstCaseHeapUsage()` | `WorstCaseHeapUsage` | R23-11 | 2.0 | correct |
 | `WORST-CASE-STACK-USAGE` | `writeWorstCaseStackUsage()` | `WorstCaseStackUsage` | R23-11 | 2.0 | correct |
 | `XCP-PDU` | `writeXcpPdu()` | `XcpPdu` | R4.1.3 | 4.0.3 | correct |
+| `XDOC` | `writeXdoc()` | `Xdoc` | R23-11 | 2.0 | correct |
+| `XFILE` | `writeXfile()` | `Xfile` | R23-11 | 2.0 | correct |
+| `XREF-TARGET` | `writeXrefTarget()` | `XrefTarget` | R23-11 | 2.0 | correct |
 
