@@ -71,7 +71,7 @@ class TestWriteMultidimensionalTime:
         """Test parse -> write -> re-parse preserves field values."""
         element = ET.fromstring(f"<MAXIMUM xmlns='{NS}'>" "<CSE-CODE>100</CSE-CODE>" "<CSE-CODE-FACTOR>360</CSE-CODE-FACTOR>" "</MAXIMUM>")
         parsed = MultidimensionalTime()
-        parser.readMultidimensionalTime(element, parsed)
+        parser.readMultidimensionalTimeContent(element, parsed)
 
         parent = ET.Element("PARENT")
         writer.setMultidimensionalTime(parent, "MAXIMUM", parsed)
@@ -80,7 +80,7 @@ class TestWriteMultidimensionalTime:
         assert wrapper.find("CSE-CODE-FACTOR").text == "360"
 
         reparsed = MultidimensionalTime()
-        parser.readMultidimensionalTime(_round_trip(wrapper), reparsed)
+        parser.readMultidimensionalTimeContent(_round_trip(wrapper), reparsed)
         assert reparsed.getCseCode().getValue() == "100"
         assert reparsed.getCseCodeFactor().getValue() == 360
         assert isinstance(reparsed.getCseCode(), CseCodeType)

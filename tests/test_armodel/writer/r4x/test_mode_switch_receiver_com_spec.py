@@ -161,7 +161,7 @@ class TestModeSwitchReceiverComSpecRoundTrip:
         r_port.addRequiredComSpec(com_spec)
 
         element = ET.Element("R-PORT-PROTOTYPE")
-        writer.setAbstractRequiredPortPrototype(element, r_port)
+        writer.writeAbstractRequiredPortPrototype(element, r_port)
         wrapper = element.find("REQUIRED-COM-SPECS")
         assert wrapper is not None
         assert wrapper.find("MODE-SWITCH-RECEIVER-COM-SPEC") is not None

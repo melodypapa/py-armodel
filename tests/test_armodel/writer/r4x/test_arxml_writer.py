@@ -412,7 +412,7 @@ class TestARXMLWriterLanguageSpecificMethods:
         name.setL("EN")
         name.setValue("Long name")
 
-        writer.setLLongName(parent, name)
+        writer.writeLLongName(parent, name)
 
         assert len(parent) == 1
         child = parent[0]
@@ -567,7 +567,7 @@ class TestARXMLWriterLanguageSpecificMethods:
         name.setL("EN")
         name.setValue("Overview paragraph")
 
-        writer.setLOverviewParagraph(parent, name)
+        writer.writeLOverviewParagraph(parent, name)
 
         assert len(parent) == 1
         child = parent[0]

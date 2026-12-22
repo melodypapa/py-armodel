@@ -2029,7 +2029,7 @@ class ARXMLParser(AbstractARXMLParser):
             generator.setExpression(VerbatimString().setValue(expression_element.text))
         return generator
 
-    def readConditionByFormula(self, element: ET.Element, condition: ConditionByFormula) -> ConditionByFormula:
+    def readConditionByFormulaContent(self, element: ET.Element, condition: ConditionByFormula):
         self.readARObject(element, condition)
         if "BINDING-TIME" in element.attrib:
             binding_time_enum = BindingTimeEnum()
@@ -2079,7 +2079,7 @@ class ARXMLParser(AbstractARXMLParser):
             self.readSwSystemconstDependentFormula(element, formula)
         return formula
 
-    def readFMConditionByFeaturesAndAttributes(self, element: ET.Element, formula: FMConditionByFeaturesAndAttributes) -> FMConditionByFeaturesAndAttributes:
+    def readFMConditionByFeaturesAndAttributesContent(self, element: ET.Element, formula: FMConditionByFeaturesAndAttributes):
         self.readARObject(element, formula)
         if element.text is not None and element.text.strip() != "":
             self.readMixedStringText(element, formula)
@@ -2113,7 +2113,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIdentifiable(element, restriction)
         restriction_element = self.find(element, "RESTRICTION")
         if restriction_element is not None:
-            restriction.setRestriction(self.readFMConditionByFeaturesAndAttributes(restriction_element, FMConditionByFeaturesAndAttributes()))
+            restriction.setRestriction(self.readFMConditionByFeaturesAndAttributesContent(restriction_element, FMConditionByFeaturesAndAttributes()))
         return restriction
 
     def readFMFeatureRelation(self, element: ET.Element, relation: FMFeatureRelation) -> FMFeatureRelation:
@@ -2122,7 +2122,7 @@ class ARXMLParser(AbstractARXMLParser):
             relation.addFeatureRef(ref)
         restriction_element = self.find(element, "RESTRICTION")
         if restriction_element is not None:
-            relation.setRestriction(self.readFMConditionByFeaturesAndAttributes(restriction_element, FMConditionByFeaturesAndAttributes()))
+            relation.setRestriction(self.readFMConditionByFeaturesAndAttributesContent(restriction_element, FMConditionByFeaturesAndAttributes()))
         return relation
 
     def readFMFeatureSelection(self, element: ET.Element, selection: FMFeatureSelection) -> FMFeatureSelection:
@@ -2141,7 +2141,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIdentifiable(element, condition)
         cond_element = self.find(element, "FM-COND")
         if cond_element is not None:
-            condition.setFmCond(self.readFMConditionByFeaturesAndAttributes(cond_element, FMConditionByFeaturesAndAttributes()))
+            condition.setFmCond(self.readFMConditionByFeaturesAndAttributesContent(cond_element, FMConditionByFeaturesAndAttributes()))
         return condition
 
     def readFMFeatureMapAssertion(self, element: ET.Element, assertion: FMFeatureMapAssertion) -> FMFeatureMapAssertion:
@@ -2665,7 +2665,7 @@ class ARXMLParser(AbstractARXMLParser):
             variation_point.setFormalBlueprintGenerator(self.readBlueprintGenerator(formal_element, BlueprintGenerator()))
         sw_syscond_element = self.find(element, "SW-SYSCOND")
         if sw_syscond_element is not None:
-            variation_point.setSwSyscond(self.readConditionByFormula(sw_syscond_element, ConditionByFormula()))
+            variation_point.setSwSyscond(self.readConditionByFormulaContent(sw_syscond_element, ConditionByFormula()))
         for child_element in self.findall(element, "POST-BUILD-VARIANT-CONDITIONS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "POST-BUILD-VARIANT-CONDITION":
@@ -3019,7 +3019,7 @@ class ARXMLParser(AbstractARXMLParser):
             self.readLLongName(child_element, long_name)
         return long_name
 
-    def readSingleLanguageLongName(self, element: ET.Element, long_name: SingleLanguageLongName):
+    def readSingleLanguageLongNameContent(self, element: ET.Element, long_name: SingleLanguageLongName):
         self.readMixedStringText(element, long_name)
         self.readMixedContentForLongName(element, long_name)
 
@@ -3028,10 +3028,10 @@ class ARXMLParser(AbstractARXMLParser):
         child_element = self.find(element, key)
         if child_element is not None:
             long_name = SingleLanguageLongName()
-            self.readSingleLanguageLongName(child_element, long_name)
+            self.readSingleLanguageLongNameContent(child_element, long_name)
         return long_name
 
-    def readSingleLanguageUnitNames(self, element: ET.Element, unit_names: SingleLanguageUnitNames):
+    def readSingleLanguageUnitNamesContent(self, element: ET.Element, unit_names: SingleLanguageUnitNames):
         self.readMixedStringText(element, unit_names)
         self.readMixedContentForUnitNames(element, unit_names)
 
@@ -3040,7 +3040,7 @@ class ARXMLParser(AbstractARXMLParser):
         child_element = self.find(element, key)
         if child_element is not None:
             unit_names = SingleLanguageUnitNames()
-            self.readSingleLanguageUnitNames(child_element, unit_names)
+            self.readSingleLanguageUnitNamesContent(child_element, unit_names)
         return unit_names
 
     def readMixedContentForUnitNames(self, element: ET.Element, content: MixedContentForUnitNames):
@@ -4525,7 +4525,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIdentifiable(element, proxy)
         condition_element = self.find(element, "CONDITION-ACCESS")
         if condition_element is not None:
-            proxy.setConditionAccess(self.readConditionByFormula(condition_element, ConditionByFormula()))
+            proxy.setConditionAccess(self.readConditionByFormulaContent(condition_element, ConditionByFormula()))
         proxy.setImplementationDataTypeRef(self.getChildElementOptionalRefType(element, "IMPLEMENTATION-DATA-TYPE-REF"))
         proxy.setPostBuildValueAccessRef(self.getChildElementOptionalRefType(element, "POST-BUILD-VALUE-ACCESS-REF"))
         for child_element in self.findall(element, "POST-BUILD-VARIANT-CONDITIONS/POST-BUILD-VARIANT-CONDITION"):
@@ -4989,7 +4989,7 @@ class ARXMLParser(AbstractARXMLParser):
         tolerance_element = self.find(element, "TOLERANCE")
         if tolerance_element is not None:
             tolerance = MultidimensionalTime()
-            self.readMultidimensionalTime(tolerance_element, tolerance)
+            self.readMultidimensionalTimeContent(tolerance_element, tolerance)
             constraint.setTolerance(tolerance)
 
     def readLatencyTimingConstraint(self, element: ET.Element, constraint: LatencyTimingConstraint):
@@ -5002,17 +5002,17 @@ class ARXMLParser(AbstractARXMLParser):
         minimum_element = self.find(element, "MINIMUM")
         if minimum_element is not None:
             minimum = MultidimensionalTime()
-            self.readMultidimensionalTime(minimum_element, minimum)
+            self.readMultidimensionalTimeContent(minimum_element, minimum)
             constraint.setMinimum(minimum)
         maximum_element = self.find(element, "MAXIMUM")
         if maximum_element is not None:
             maximum = MultidimensionalTime()
-            self.readMultidimensionalTime(maximum_element, maximum)
+            self.readMultidimensionalTimeContent(maximum_element, maximum)
             constraint.setMaximum(maximum)
         nominal_element = self.find(element, "NOMINAL")
         if nominal_element is not None:
             nominal = MultidimensionalTime()
-            self.readMultidimensionalTime(nominal_element, nominal)
+            self.readMultidimensionalTimeContent(nominal_element, nominal)
             constraint.setNominal(nominal)
 
     def readExecutionTimeConstraint(self, element: ET.Element, constraint: ExecutionTimeConstraint):
@@ -5026,12 +5026,12 @@ class ARXMLParser(AbstractARXMLParser):
         maximum_element = self.find(element, "MAXIMUM")
         if maximum_element is not None:
             maximum = MultidimensionalTime()
-            self.readMultidimensionalTime(maximum_element, maximum)
+            self.readMultidimensionalTimeContent(maximum_element, maximum)
             constraint.setMaximum(maximum)
         minimum_element = self.find(element, "MINIMUM")
         if minimum_element is not None:
             minimum = MultidimensionalTime()
-            self.readMultidimensionalTime(minimum_element, minimum)
+            self.readMultidimensionalTimeContent(minimum_element, minimum)
             constraint.setMinimum(minimum)
 
     def readSynchronizationPointConstraint(self, element: ET.Element, constraint: SynchronizationPointConstraint):
@@ -5054,12 +5054,12 @@ class ARXMLParser(AbstractARXMLParser):
         minimum_element = self.find(element, "MINIMUM")
         if minimum_element is not None:
             minimum = MultidimensionalTime()
-            self.readMultidimensionalTime(minimum_element, minimum)
+            self.readMultidimensionalTimeContent(minimum_element, minimum)
             constraint.setMinimum(minimum)
         maximum_element = self.find(element, "MAXIMUM")
         if maximum_element is not None:
             maximum = MultidimensionalTime()
-            self.readMultidimensionalTime(maximum_element, maximum)
+            self.readMultidimensionalTimeContent(maximum_element, maximum)
             constraint.setMaximum(maximum)
 
     def readAgeConstraint(self, element: ET.Element, constraint: AgeConstraint):
@@ -5068,12 +5068,12 @@ class ARXMLParser(AbstractARXMLParser):
         maximum_element = self.find(element, "MAXIMUM")
         if maximum_element is not None:
             maximum = MultidimensionalTime()
-            self.readMultidimensionalTime(maximum_element, maximum)
+            self.readMultidimensionalTimeContent(maximum_element, maximum)
             constraint.setMaximum(maximum)
         minimum_element = self.find(element, "MINIMUM")
         if minimum_element is not None:
             minimum = MultidimensionalTime()
-            self.readMultidimensionalTime(minimum_element, minimum)
+            self.readMultidimensionalTimeContent(minimum_element, minimum)
             constraint.setMinimum(minimum)
         constraint.setScopeRef(self.getChildElementOptionalRefType(element, "SCOPE-REF"))
 
@@ -5087,17 +5087,17 @@ class ARXMLParser(AbstractARXMLParser):
         jitter_element = self.find(element, "JITTER")
         if jitter_element is not None:
             jitter = MultidimensionalTime()
-            self.readMultidimensionalTime(jitter_element, jitter)
+            self.readMultidimensionalTimeContent(jitter_element, jitter)
             constraint.setJitter(jitter)
         minimum_inter_arrival_time_element = self.find(element, "MINIMUM-INTER-ARRIVAL-TIME")
         if minimum_inter_arrival_time_element is not None:
             minimum_inter_arrival_time = MultidimensionalTime()
-            self.readMultidimensionalTime(minimum_inter_arrival_time_element, minimum_inter_arrival_time)
+            self.readMultidimensionalTimeContent(minimum_inter_arrival_time_element, minimum_inter_arrival_time)
             constraint.setMinimumInterArrivalTime(minimum_inter_arrival_time)
         period_element = self.find(element, "PERIOD")
         if period_element is not None:
             period = MultidimensionalTime()
-            self.readMultidimensionalTime(period_element, period)
+            self.readMultidimensionalTimeContent(period_element, period)
             constraint.setPeriod(period)
 
     def readSporadicEventTriggering(self, element: ET.Element, constraint: SporadicEventTriggering):
@@ -5106,22 +5106,22 @@ class ARXMLParser(AbstractARXMLParser):
         jitter_element = self.find(element, "JITTER")
         if jitter_element is not None:
             jitter = MultidimensionalTime()
-            self.readMultidimensionalTime(jitter_element, jitter)
+            self.readMultidimensionalTimeContent(jitter_element, jitter)
             constraint.setJitter(jitter)
         maximum_inter_arrival_time_element = self.find(element, "MAXIMUM-INTER-ARRIVAL-TIME")
         if maximum_inter_arrival_time_element is not None:
             maximum_inter_arrival_time = MultidimensionalTime()
-            self.readMultidimensionalTime(maximum_inter_arrival_time_element, maximum_inter_arrival_time)
+            self.readMultidimensionalTimeContent(maximum_inter_arrival_time_element, maximum_inter_arrival_time)
             constraint.setMaximumInterArrivalTime(maximum_inter_arrival_time)
         minimum_inter_arrival_time_element = self.find(element, "MINIMUM-INTER-ARRIVAL-TIME")
         if minimum_inter_arrival_time_element is not None:
             minimum_inter_arrival_time = MultidimensionalTime()
-            self.readMultidimensionalTime(minimum_inter_arrival_time_element, minimum_inter_arrival_time)
+            self.readMultidimensionalTimeContent(minimum_inter_arrival_time_element, minimum_inter_arrival_time)
             constraint.setMinimumInterArrivalTime(minimum_inter_arrival_time)
         period_element = self.find(element, "PERIOD")
         if period_element is not None:
             period = MultidimensionalTime()
-            self.readMultidimensionalTime(period_element, period)
+            self.readMultidimensionalTimeContent(period_element, period)
             constraint.setPeriod(period)
 
     def readConcretePatternEventTriggering(self, element: ET.Element, constraint: ConcretePatternEventTriggering):
@@ -5131,22 +5131,22 @@ class ARXMLParser(AbstractARXMLParser):
         if offsets_element is not None:
             for time_value_element in self.findall(offsets_element, "TIME-VALUE"):
                 offset = MultidimensionalTime()
-                self.readMultidimensionalTime(time_value_element, offset)
+                self.readMultidimensionalTimeContent(time_value_element, offset)
                 constraint.addOffset(offset)
         pattern_jitter_element = self.find(element, "PATTERN-JITTER")
         if pattern_jitter_element is not None:
             pattern_jitter = MultidimensionalTime()
-            self.readMultidimensionalTime(pattern_jitter_element, pattern_jitter)
+            self.readMultidimensionalTimeContent(pattern_jitter_element, pattern_jitter)
             constraint.setPatternJitter(pattern_jitter)
         pattern_length_element = self.find(element, "PATTERN-LENGTH")
         if pattern_length_element is not None:
             pattern_length = MultidimensionalTime()
-            self.readMultidimensionalTime(pattern_length_element, pattern_length)
+            self.readMultidimensionalTimeContent(pattern_length_element, pattern_length)
             constraint.setPatternLength(pattern_length)
         pattern_period_element = self.find(element, "PATTERN-PERIOD")
         if pattern_period_element is not None:
             pattern_period = MultidimensionalTime()
-            self.readMultidimensionalTime(pattern_period_element, pattern_period)
+            self.readMultidimensionalTimeContent(pattern_period_element, pattern_period)
             constraint.setPatternPeriod(pattern_period)
 
     def readBurstPatternEventTriggering(self, element: ET.Element, constraint: BurstPatternEventTriggering):
@@ -5156,23 +5156,23 @@ class ARXMLParser(AbstractARXMLParser):
         minimum_inter_arrival_time_element = self.find(element, "MINIMUM-INTER-ARRIVAL-TIME")
         if minimum_inter_arrival_time_element is not None:
             minimum_inter_arrival_time = MultidimensionalTime()
-            self.readMultidimensionalTime(minimum_inter_arrival_time_element, minimum_inter_arrival_time)
+            self.readMultidimensionalTimeContent(minimum_inter_arrival_time_element, minimum_inter_arrival_time)
             constraint.setMinimumInterArrivalTime(minimum_inter_arrival_time)
         constraint.setMinNumberOfOccurrences(self.getChildElementOptionalPositiveInteger(element, "MIN-NUMBER-OF-OCCURRENCES"))
         pattern_jitter_element = self.find(element, "PATTERN-JITTER")
         if pattern_jitter_element is not None:
             pattern_jitter = MultidimensionalTime()
-            self.readMultidimensionalTime(pattern_jitter_element, pattern_jitter)
+            self.readMultidimensionalTimeContent(pattern_jitter_element, pattern_jitter)
             constraint.setPatternJitter(pattern_jitter)
         pattern_length_element = self.find(element, "PATTERN-LENGTH")
         if pattern_length_element is not None:
             pattern_length = MultidimensionalTime()
-            self.readMultidimensionalTime(pattern_length_element, pattern_length)
+            self.readMultidimensionalTimeContent(pattern_length_element, pattern_length)
             constraint.setPatternLength(pattern_length)
         pattern_period_element = self.find(element, "PATTERN-PERIOD")
         if pattern_period_element is not None:
             pattern_period = MultidimensionalTime()
-            self.readMultidimensionalTime(pattern_period_element, pattern_period)
+            self.readMultidimensionalTimeContent(pattern_period_element, pattern_period)
             constraint.setPatternPeriod(pattern_period)
 
     def readArbitraryEventTriggering(self, element: ET.Element, constraint: ArbitraryEventTriggering):
@@ -5182,13 +5182,13 @@ class ARXMLParser(AbstractARXMLParser):
         if minimum_distances_element is not None:
             for time_value_element in self.findall(minimum_distances_element, "TIME-VALUE"):
                 distance = MultidimensionalTime()
-                self.readMultidimensionalTime(time_value_element, distance)
+                self.readMultidimensionalTimeContent(time_value_element, distance)
                 constraint.addMinimumDistance(distance)
         maximum_distances_element = self.find(element, "MAXIMUM-DISTANCES")
         if maximum_distances_element is not None:
             for time_value_element in self.findall(maximum_distances_element, "TIME-VALUE"):
                 distance = MultidimensionalTime()
-                self.readMultidimensionalTime(time_value_element, distance)
+                self.readMultidimensionalTimeContent(time_value_element, distance)
                 constraint.addMaximumDistance(distance)
         confidence_intervals_element = self.find(element, "CONFIDENCE-INTERVALS")
         if confidence_intervals_element is not None:
@@ -5210,12 +5210,12 @@ class ARXMLParser(AbstractARXMLParser):
         accuracy_ext_element = self.find(element, "ACCURACY-EXT")
         if accuracy_ext_element is not None:
             accuracy_ext = MultidimensionalTime()
-            self.readMultidimensionalTime(accuracy_ext_element, accuracy_ext)
+            self.readMultidimensionalTimeContent(accuracy_ext_element, accuracy_ext)
             clock.setAccuracyExt(accuracy_ext)
         accuracy_int_element = self.find(element, "ACCURACY-INT")
         if accuracy_int_element is not None:
             accuracy_int = MultidimensionalTime()
-            self.readMultidimensionalTime(accuracy_int_element, accuracy_int)
+            self.readMultidimensionalTimeContent(accuracy_int_element, accuracy_int)
             clock.setAccuracyInt(accuracy_int)
 
     def readTimingClockSyncAccuracy(self, element: ET.Element, sync_accuracy: TimingClockSyncAccuracy):
@@ -5223,7 +5223,7 @@ class ARXMLParser(AbstractARXMLParser):
         accuracy_element = self.find(element, "ACCURACY")
         if accuracy_element is not None:
             accuracy = MultidimensionalTime()
-            self.readMultidimensionalTime(accuracy_element, accuracy)
+            self.readMultidimensionalTimeContent(accuracy_element, accuracy)
             sync_accuracy.setAccuracy(accuracy)
         sync_accuracy.setLowerRef(self.getChildElementOptionalRefType(element, "LOWER-REF"))
         sync_accuracy.setUpperRef(self.getChildElementOptionalRefType(element, "UPPER-REF"))
@@ -5860,7 +5860,7 @@ class ARXMLParser(AbstractARXMLParser):
         period_element = self.find(element, "TRIGGER-PERIOD")
         if period_element is not None:
             period = MultidimensionalTime()
-            self.readMultidimensionalTime(period_element, period)
+            self.readMultidimensionalTimeContent(period_element, period)
             trigger.setTriggerPeriod(period)
 
     def readBswModuleDescriptionReleasedTriggers(self, element: ET.Element, desc: BswModuleDescription):
@@ -6130,7 +6130,7 @@ class ARXMLParser(AbstractARXMLParser):
             memory_section.setSymbol(self.getChildElementOptionalIdentifier(child_element, "SYMBOL"))
             # self.logger.debug("read MemorySections %s" % memory_section.getShortName())
 
-    def readMultidimensionalTime(self, element: ET.Element, time: MultidimensionalTime):
+    def readMultidimensionalTimeContent(self, element: ET.Element, time: MultidimensionalTime):
         time.setCseCode(self.getChildElementOptionalCseCodeType(element, "CSE-CODE"))
         time.setCseCodeFactor(self.getChildElementOptionalIntegerValue(element, "CSE-CODE-FACTOR"))
 
@@ -6139,13 +6139,13 @@ class ARXMLParser(AbstractARXMLParser):
         lower_bound_element = self.find(element, "LOWER-BOUND")
         if lower_bound_element is not None:
             lower_bound = MultidimensionalTime()
-            self.readMultidimensionalTime(lower_bound_element, lower_bound)
+            self.readMultidimensionalTimeContent(lower_bound_element, lower_bound)
             interval.setLowerBound(lower_bound)
         interval.setPropability(self.getChildElementOptionalFloatValue(element, "PROPABILITY"))
         upper_bound_element = self.find(element, "UPPER-BOUND")
         if upper_bound_element is not None:
             upper_bound = MultidimensionalTime()
-            self.readMultidimensionalTime(upper_bound_element, upper_bound)
+            self.readMultidimensionalTimeContent(upper_bound_element, upper_bound)
             interval.setUpperBound(upper_bound)
 
     def readHardwareConfiguration(self, element: ET.Element, config: HardwareConfiguration):
@@ -6190,12 +6190,12 @@ class ARXMLParser(AbstractARXMLParser):
         best_element = self.find(element, "BEST-CASE-EXECUTION-TIME")
         if best_element is not None:
             best = MultidimensionalTime()
-            self.readMultidimensionalTime(best_element, best)
+            self.readMultidimensionalTimeContent(best_element, best)
             execution_time.setBestCaseExecutionTime(best)
         worst_element = self.find(element, "WORST-CASE-EXECUTION-TIME")
         if worst_element is not None:
             worst = MultidimensionalTime()
-            self.readMultidimensionalTime(worst_element, worst)
+            self.readMultidimensionalTimeContent(worst_element, worst)
             execution_time.setWorstCaseExecutionTime(worst)
 
     def readMeasuredExecutionTime(self, element: ET.Element, execution_time: MeasuredExecutionTime):
@@ -6208,7 +6208,7 @@ class ARXMLParser(AbstractARXMLParser):
             child_element = self.find(element, key)
             if child_element is not None:
                 value = MultidimensionalTime()
-                self.readMultidimensionalTime(child_element, value)
+                self.readMultidimensionalTimeContent(child_element, value)
                 setter(value)
 
     def readSimulatedExecutionTime(self, element: ET.Element, execution_time: SimulatedExecutionTime):
@@ -6221,7 +6221,7 @@ class ARXMLParser(AbstractARXMLParser):
             child_element = self.find(element, key)
             if child_element is not None:
                 value = MultidimensionalTime()
-                self.readMultidimensionalTime(child_element, value)
+                self.readMultidimensionalTimeContent(child_element, value)
                 setter(value)
 
     def readRoughEstimateOfExecutionTime(self, element: ET.Element, execution_time: RoughEstimateOfExecutionTime):
@@ -6230,7 +6230,7 @@ class ARXMLParser(AbstractARXMLParser):
         estimated_element = self.find(element, "ESTIMATED-EXECUTION-TIME")
         if estimated_element is not None:
             estimated = MultidimensionalTime()
-            self.readMultidimensionalTime(estimated_element, estimated)
+            self.readMultidimensionalTimeContent(estimated_element, estimated)
             execution_time.setEstimatedExecutionTime(estimated)
 
     def readExecutionTimes(self, element: ET.Element, consumption: ResourceConsumption):
@@ -6914,13 +6914,12 @@ class ARXMLParser(AbstractARXMLParser):
             data_iref.setTargetDataElementRef(self.getChildElementOptionalRefType(child_element, "TARGET-DATA-ELEMENT-REF"))
             parent.setDataIRef(data_iref)
 
-    def readRModeInAtomicSwcInstanceRef(self, element: ET.Element, parent: SwcModeSwitchEvent):
-        for child_element in self.findall(element, "MODE-IREFS/MODE-IREF"):
-            mode_iref = RModeInAtomicSwcInstanceRef()
-            mode_iref.setContextPortRef(self.getChildElementOptionalRefType(child_element, "CONTEXT-PORT-REF"))
-            mode_iref.setContextModeDeclarationGroupPrototypeRef(self.getChildElementOptionalRefType(child_element, "CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF"))
-            mode_iref.setTargetModeDeclarationRef(self.getChildElementOptionalRefType(child_element, "TARGET-MODE-DECLARATION-REF"))  # NOQA E501
-            parent.addModeIRef(mode_iref)
+    def readRModeInAtomicSwcInstanceRefContent(self, element: ET.Element, instance_ref: RModeInAtomicSwcInstanceRef):
+        self.readARObject(element, instance_ref)
+        instance_ref.setBaseRef(self.getChildElementOptionalRefType(element, "BASE-REF"))
+        instance_ref.setContextPortRef(self.getChildElementOptionalRefType(element, "CONTEXT-PORT-REF"))
+        instance_ref.setContextModeDeclarationGroupPrototypeRef(self.getChildElementOptionalRefType(element, "CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF"))
+        instance_ref.setTargetModeDeclarationRef(self.getChildElementOptionalRefType(element, "TARGET-MODE-DECLARATION-REF"))
 
     def readSynchronousServerCallPoint(self, element: ET.Element, parent: RunnableEntity):
         # self.logger.debug("readSynchronousServerCallPoint %s" % short_name)
@@ -6981,7 +6980,7 @@ class ARXMLParser(AbstractARXMLParser):
             trigger_element = self.find(child_element, "TRIGGER-IREF")
             if trigger_element is not None:
                 trigger = PTriggerInAtomicSwcTypeInstanceRef()
-                self.readPTriggerInAtomicSwcTypeInstanceRef(trigger_element, trigger)
+                self.readPTriggerInAtomicSwcTypeInstanceRefContent(trigger_element, trigger)
                 point.setTrigger(trigger)
             self.readVariationPointCapable(child_element, point)
             parent.addExternalTriggeringPoint(point)
@@ -7000,7 +6999,7 @@ class ARXMLParser(AbstractARXMLParser):
         instance_ref.setContextPPortRef(self.getChildElementOptionalRefType(element, "CONTEXT-P-PORT-REF"))
         instance_ref.setTargetModeGroupRef(self.getChildElementOptionalRefType(element, "TARGET-MODE-GROUP-REF"))
 
-    def readPTriggerInAtomicSwcTypeInstanceRef(self, element: ET.Element, instance_ref: PTriggerInAtomicSwcTypeInstanceRef):
+    def readPTriggerInAtomicSwcTypeInstanceRefContent(self, element: ET.Element, instance_ref: PTriggerInAtomicSwcTypeInstanceRef):
         instance_ref.setContextPPortRef(self.getChildElementOptionalRefType(element, "CONTEXT-P-PORT-REF"))
         instance_ref.setTargetTriggerRef(self.getChildElementOptionalRefType(element, "TARGET-TRIGGER-REF"))
 
@@ -7198,14 +7197,6 @@ class ARXMLParser(AbstractARXMLParser):
             else:
                 self.notImplemented("Unsupported Runnables <%s>" % tag_name)
 
-    def getRModeInAtomicSwcInstanceRef(self, element: ET.Element) -> RModeInAtomicSwcInstanceRef:
-        instance_ref = RModeInAtomicSwcInstanceRef()
-        instance_ref.setBaseRef(self.getChildElementOptionalRefType(element, "BASE-REF"))
-        instance_ref.setContextPortRef(self.getChildElementOptionalRefType(element, "CONTEXT-PORT-REF"))
-        instance_ref.setContextModeDeclarationGroupPrototypeRef(self.getChildElementOptionalRefType(element, "CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF"))
-        instance_ref.setTargetModeDeclarationRef(self.getChildElementOptionalRefType(element, "TARGET-MODE-DECLARATION-REF"))  # NOQA E501
-        return instance_ref
-
     def getModeInBswModuleDescriptionInstanceRef(self, element: ET.Element) -> ModeInBswModuleDescriptionInstanceRef:
         instance_ref = ModeInBswModuleDescriptionInstanceRef()
         self.readARObject(element, instance_ref)
@@ -7268,7 +7259,8 @@ class ARXMLParser(AbstractARXMLParser):
         self.readAbstractEvent(element, event)
         event.setStartOnEventRef(self.getChildElementOptionalRefType(element, "START-ON-EVENT-REF"))
         for child_element in self.findall(element, "DISABLED-MODE-IREFS/DISABLED-MODE-IREF"):
-            iref = self.getRModeInAtomicSwcInstanceRef(child_element)
+            iref = RModeInAtomicSwcInstanceRef()
+            self.readRModeInAtomicSwcInstanceRefContent(child_element, iref)
             event.addDisabledModeIRef(iref)
 
     def readPOperationIRef(self, element: ET.Element, key: str, parent: OperationInvokedEvent):
@@ -7384,7 +7376,10 @@ class ARXMLParser(AbstractARXMLParser):
         # self.logger.debug("Read SwcModeSwitchEvent <%s>" % event.getShortName())
         self.readRTEEvent(element, event)
         event.setActivation(self.getChildElementOptionalEnumValue(element, "ACTIVATION", ModeActivationKind))
-        self.readRModeInAtomicSwcInstanceRef(element, event)
+        for child_element in self.findall(element, "MODE-IREFS/MODE-IREF"):
+            mode_iref = RModeInAtomicSwcInstanceRef()
+            self.readRModeInAtomicSwcInstanceRefContent(child_element, mode_iref)
+            event.addModeIRef(mode_iref)
 
     def readSwcModeManagerErrorEvent(self, element: ET.Element, event: SwcModeManagerErrorEvent):
         # self.logger.debug("Read SwcModeManagerErrorEvent <%s>" % event.getShortName())
@@ -7508,7 +7503,7 @@ class ARXMLParser(AbstractARXMLParser):
             props.setFunctionPointerSignatureRef(self.getChildElementOptionalRefType(child_element, "FUNCTION-POINTER-SIGNATURE-REF"))
         return props
 
-    def readSwPointerTargetProps(self, element: ET.Element, parent: SwDataDefProps):
+    def readSwPointerTargetPropsGroup(self, element: ET.Element, parent: SwDataDefProps):
         child_element = self.find(element, "SW-POINTER-TARGET-PROPS")
         if child_element is not None:
             sw_pointer_target_props = SwPointerTargetProps()
@@ -7529,7 +7524,7 @@ class ARXMLParser(AbstractARXMLParser):
             props.setSwFillCharacter(self.getChildElementOptionalIntegerValue(child_element, "SW-FILL-CHARACTER"))
         return props
 
-    def readLanguageSpecific(self, element: ET.Element, specific: LanguageSpecific):
+    def readLanguageSpecificContent(self, element: ET.Element, specific: LanguageSpecific):
         self.readARObject(element, specific)
         specific.setValue(cast(str, element.text))
         if "L" in element.attrib:
@@ -7569,7 +7564,7 @@ class ARXMLParser(AbstractARXMLParser):
         results = []
         for child_element in self.findall(element, key):
             l10 = LPlainText()
-            self.readLanguageSpecific(child_element, l10)
+            self.readLanguageSpecificContent(child_element, l10)
             self.readWhitespaceControlled(child_element, l10)
             results.append(l10)
         return results
@@ -7588,7 +7583,8 @@ class ARXMLParser(AbstractARXMLParser):
                 item = Item()
                 self.readPaginateable(item_element, item)
                 block = DocumentationBlock()
-                self.readDocumentationBlock(item_element, block)
+                self.readARObject(item_element, block)
+                self.readDocumentationBlockContent(item_element, block)
                 item.setItemContents(block)
                 self.readVariationPointCapable(item_element, item)
                 list.addItem(item)
@@ -8063,7 +8059,7 @@ class ARXMLParser(AbstractARXMLParser):
         results = []
         for child_element in self.findall(element, key):
             l2 = LOverviewParagraph()
-            self.readLanguageSpecific(child_element, l2)
+            self.readLanguageSpecificContent(child_element, l2)
             if "BLUEPRINT-VALUE" in child_element.attrib:
                 l2.setBlueprintValue(String().setValue(child_element.attrib["BLUEPRINT-VALUE"]))
             self.readMixedContentForOverviewParagraph(child_element, l2)
@@ -8086,7 +8082,7 @@ class ARXMLParser(AbstractARXMLParser):
                 verbatim.setPgwide(PgwideEnum().setValue(child_element.attrib["PGWIDE"]))
             for l5 in self.findall(child_element, "L-5"):
                 verbatim_l5 = LVerbatim()
-                self.readLanguageSpecific(l5, verbatim_l5)
+                self.readLanguageSpecificContent(l5, verbatim_l5)
                 self.readWhitespaceControlled(l5, verbatim_l5)
                 self.readMixedContentForVerbatim(l5, verbatim_l5)
                 verbatim.addL5(verbatim_l5)
@@ -8143,11 +8139,6 @@ class ARXMLParser(AbstractARXMLParser):
             self.readVariationPointCapable(child_element, formula)
         return formula
 
-    def readDocumentationBlock(self, element: ET.Element, block: DocumentationBlock):
-        # Wrapper shape: the block's S/T live on the wrapper element.
-        self.readARObject(element, block)
-        self.readDocumentationBlockContent(element, block)
-
     def readDocumentationBlockContent(self, element: ET.Element, block: DocumentationBlock):
         # Inline-shape reader: the block's S/T stay on the wrapper element when
         # one exists; the inline groups (NOTE, TRACEABLE-TEXT) have no attribute
@@ -8190,7 +8181,8 @@ class ARXMLParser(AbstractARXMLParser):
         blocks = []
         for child_element in self.findall(element, key):
             block = DocumentationBlock()
-            self.readDocumentationBlock(child_element, block)
+            self.readARObject(child_element, block)
+            self.readDocumentationBlockContent(child_element, block)
             blocks.append(block)
         return blocks
 
@@ -8443,7 +8435,7 @@ class ARXMLParser(AbstractARXMLParser):
         refresh_timing_element = self.find(element, "SW-REFRESH-TIMING")
         if refresh_timing_element is not None:
             refresh_timing = MultidimensionalTime()
-            self.readMultidimensionalTime(refresh_timing_element, refresh_timing)
+            self.readMultidimensionalTimeContent(refresh_timing_element, refresh_timing)
             props.setSwRefreshTiming(refresh_timing)
 
     def readAutosarDataType(self, element: ET.Element, data_type: AutosarDataType):
@@ -8616,11 +8608,11 @@ class ARXMLParser(AbstractARXMLParser):
         value_group = None
         child_element = self.find(element, key)
         if child_element is not None:
-            value_group = self.readValueGroup(child_element)
+            value_group = ValueGroup()
+            self.readValueGroupContent(child_element, value_group)
         return value_group
 
-    def readValueGroup(self, element: ET.Element) -> ValueGroup:
-        value_group = ValueGroup()
+    def readValueGroupContent(self, element: ET.Element, value_group: ValueGroup):
         self.readARObject(element, value_group)
         value_group.setLabel(self.getMultilanguageLongName(element, "LABEL"))
         has_v = self.find(element, "V") is not None
@@ -8637,26 +8629,22 @@ class ARXMLParser(AbstractARXMLParser):
                 contents.addV(v)
             for vtf_element in self.findall(element, "VTF"):
                 contents.addVtf(self.getNumericalOrText(vtf_element))
-            nested_element = self.find(element, "VG")
-            if nested_element is not None:
-                contents.setVg(self.readValueGroup(nested_element))
+            contents.setVg(self.getValueGroup(element, "VG"))
             value_group.setVgContents(contents)
-        return value_group
 
     def getValueList(self, element: ET.Element, key: str) -> Optional[ValueList]:
         value_list = None
         child_element = self.find(element, key)
         if child_element is not None:
-            value_list = self.readValueList(child_element)
+            value_list = ValueList()
+            self.readValueListContent(child_element, value_list)
         return value_list
 
-    def readValueList(self, element: ET.Element) -> ValueList:
-        value_list = ValueList()
+    def readValueListContent(self, element: ET.Element, value_list: ValueList):
         self.readARObject(element, value_list)
         value_list.setV(self.getChildElementOptionalNumerical(element, "V"))
         for vf in self.getChildElementNumericalList(element, "VF"):
             value_list.addVf(vf)
-        return value_list
 
     def getSwValueCont(self, element: ET.Element) -> Optional[SwValueCont]:
         cont = None
@@ -8813,7 +8801,7 @@ class ARXMLParser(AbstractARXMLParser):
             age_element = self.find(child, "AGE")
             if age_element is not None:
                 age = MultidimensionalTime()
-                self.readMultidimensionalTime(age_element, age)
+                self.readMultidimensionalTimeContent(age_element, age)
                 io_annotation.setAge(age)
             io_annotation.setArgumentRef(self.getChildElementOptionalRefType(child, "ARGUMENT-REF"))
             io_annotation.setBswResolution(self.getChildElementOptionalFloatValue(child, "BSW-RESOLUTION"))
@@ -8860,7 +8848,7 @@ class ARXMLParser(AbstractARXMLParser):
         signal_age_element = self.find(element, "SIGNAL-AGE")
         if signal_age_element is not None:
             signal_age = MultidimensionalTime()
-            self.readMultidimensionalTime(signal_age_element, signal_age)
+            self.readMultidimensionalTimeContent(signal_age_element, signal_age)
             annotation.setSignalAge(signal_age)
 
     def readParameterSwComponentTypeConstantMappings(self, element: ET.Element, parent: ParameterSwComponentType):
@@ -9395,7 +9383,7 @@ class ARXMLParser(AbstractARXMLParser):
         if msr_query_result_topic1 is not None:
             result = MsrQueryResultTopic1()
             msr_query_topic1.setMsrQueryResultTopic1(result)
-            self.readMsrQueryResultTopic1(msr_query_result_topic1, msr_query_topic1, result)
+            self.readMsrQueryResultTopic1Content(msr_query_result_topic1, result)
         return msr_query_topic1
 
     def getMsrQueryTopic1(self, element: ET.Element, key: str) -> Optional[MsrQueryTopic1]:
@@ -9405,13 +9393,13 @@ class ARXMLParser(AbstractARXMLParser):
             result = self.readMsrQueryTopic1(child_element, cast(Chapter, None))
         return result
 
-    def readMsrQueryResultChapter(self, element: ET.Element, parent: ARObject, result: MsrQueryResultChapter):
+    def readMsrQueryResultChapterContent(self, element: ET.Element, result: MsrQueryResultChapter):
         self.readARObject(element, result)
         for child_element in self.findall(element, "CHAPTER"):
             chapter = result.createChapter(self.getShortName(child_element))
             self.readChapterBody(child_element, chapter)
 
-    def readMsrQueryResultTopic1(self, element: ET.Element, parent: ARObject, result: MsrQueryResultTopic1):
+    def readMsrQueryResultTopic1Content(self, element: ET.Element, result: MsrQueryResultTopic1):
         self.readARObject(element, result)
         for child_element in self.findall(element, "TOPIC-1"):
             self.readTopic1(child_element, result.createTopic1(self.getShortName(child_element)))
@@ -9421,7 +9409,7 @@ class ARXMLParser(AbstractARXMLParser):
         child_element = self.find(element, key)
         if child_element is not None:
             result = MsrQueryResultChapter()
-            self.readMsrQueryResultChapter(child_element, result, result)
+            self.readMsrQueryResultChapterContent(child_element, result)
         return result
 
     def getMsrQueryResultTopic1(self, element: ET.Element, key: str) -> Optional[MsrQueryResultTopic1]:
@@ -9429,7 +9417,7 @@ class ARXMLParser(AbstractARXMLParser):
         child_element = self.find(element, key)
         if child_element is not None:
             result = MsrQueryResultTopic1()
-            self.readMsrQueryResultTopic1(child_element, result, result)
+            self.readMsrQueryResultTopic1Content(child_element, result)
         return result
 
     def readMsrQueryChapter(self, element: ET.Element, parent: Chapter) -> MsrQueryChapter:
@@ -9442,7 +9430,7 @@ class ARXMLParser(AbstractARXMLParser):
         if msr_query_result_chapter is not None:
             result = MsrQueryResultChapter()
             msr_query_chapter.setMsrQueryResultChapter(result)
-            self.readMsrQueryResultChapter(msr_query_result_chapter, msr_query_chapter, result)
+            self.readMsrQueryResultChapterContent(msr_query_result_chapter, result)
         return msr_query_chapter
 
     def readSwComponentType(self, element: ET.Element, parent: SwComponentType):
@@ -9856,7 +9844,7 @@ class ARXMLParser(AbstractARXMLParser):
             compu_const.setCompuConstContentType(self.getCompuConstContent(child_element))
         return compu_const
 
-    def readCompuConst(self, element: ET.Element, parent: CompuScale):
+    def readCompuScaleConstantContents(self, element: ET.Element, parent: CompuScale):
         child_element = self.find(element, "COMPU-CONST/VT")
         if child_element is not None:
             # self.logger.debug("Read CompuConst VT: %s" % child_element.text)
@@ -9888,7 +9876,7 @@ class ARXMLParser(AbstractARXMLParser):
             parent.compuScaleContents = contents
 
     def readCompuScaleContents(self, element: ET.Element, parent: CompuScale):
-        self.readCompuConst(element, parent)
+        self.readCompuScaleConstantContents(element, parent)
         self.readCompuRationCoeffs(element, parent)
 
     def readCompuScale(self, element: ET.Element, compu_scale: CompuScale):
@@ -9967,7 +9955,7 @@ class ARXMLParser(AbstractARXMLParser):
         child_element = self.find(element, "SWC-TRIGGER-IREF")
         if child_element is not None:
             instance_ref = PTriggerInAtomicSwcTypeInstanceRef()
-            self.readPTriggerInAtomicSwcTypeInstanceRef(child_element, instance_ref)
+            self.readPTriggerInAtomicSwcTypeInstanceRefContent(child_element, instance_ref)
             trigger.setSwcTriggerIRef(instance_ref)
         variation_point_element = self.find(element, "VARIATION-POINT")
         if variation_point_element is not None:
@@ -10524,8 +10512,7 @@ class ARXMLParser(AbstractARXMLParser):
             self.readIdentifiable(child_element, declaration)
             declaration.setValue(self.getChildElementOptionalPositiveInteger(child_element, "VALUE"))
 
-    def readModeErrorBehavior(self, element: ET.Element) -> ModeErrorBehavior:
-        behavior = ModeErrorBehavior()
+    def readModeErrorBehaviorContent(self, element: ET.Element, behavior: ModeErrorBehavior):
         self.readARObject(element, behavior)
         behavior.setDefaultModeRef(self.getChildElementOptionalRefType(element, "DEFAULT-MODE-REF"))
         error_reaction_policy = self.getChildElementOptionalLiteral(element, "ERROR-REACTION-POLICY")
@@ -10548,11 +10535,15 @@ class ARXMLParser(AbstractARXMLParser):
         group.setInitialModeRef(self.getChildElementOptionalRefType(element, "INITIAL-MODE-REF"))
         mode_manager_error_behavior = self.find(element, "MODE-MANAGER-ERROR-BEHAVIOR")
         if mode_manager_error_behavior is not None:
-            group.setModeManagerErrorBehavior(self.readModeErrorBehavior(mode_manager_error_behavior))
+            behavior = ModeErrorBehavior()
+            self.readModeErrorBehaviorContent(mode_manager_error_behavior, behavior)
+            group.setModeManagerErrorBehavior(behavior)
         self.readModeDeclarationGroupModeTransition(element, group)
         mode_user_error_behavior = self.find(element, "MODE-USER-ERROR-BEHAVIOR")
         if mode_user_error_behavior is not None:
-            group.setModeUserErrorBehavior(self.readModeErrorBehavior(mode_user_error_behavior))
+            behavior = ModeErrorBehavior()
+            self.readModeErrorBehaviorContent(mode_user_error_behavior, behavior)
+            group.setModeUserErrorBehavior(behavior)
         group.setOnTransitionValue(self.getChildElementOptionalPositiveInteger(element, "ON-TRANSITION-VALUE"))
 
     def readModeSwitchInterfaceModeGroup(self, element: ET.Element, parent: ModeSwitchInterface):
@@ -16257,8 +16248,7 @@ class ARXMLParser(AbstractARXMLParser):
         formula.setEcucQueryStringRef(cast(RefType, self.getChildElementOptionalRefType(element, "ECUC-QUERY-STRING-REF")))
         return formula
 
-    def readEcucConditionFormula(self, element: ET.Element) -> EcucConditionFormula:
-        formula = EcucConditionFormula()
+    def readEcucConditionFormulaContent(self, element: ET.Element, formula: EcucConditionFormula):
         self.readARObject(element, formula)
         formula.setEcucQueryRef(self.getChildElementOptionalRefType(element, "ECUC-QUERY-REF"))
         formula.setEcucQueryStringRef(self.getChildElementOptionalRefType(element, "ECUC-QUERY-STRING-REF"))
@@ -16271,7 +16261,9 @@ class ARXMLParser(AbstractARXMLParser):
         cond = EcucConditionSpecification()
         formula_element = self.find(child_element, "CONDITION-FORMULA")
         if formula_element is not None:
-            cond.setConditionFormula(self.readEcucConditionFormula(formula_element))
+            formula = EcucConditionFormula()
+            self.readEcucConditionFormulaContent(formula_element, formula)
+            cond.setConditionFormula(formula)
         for query_element in self.findall(child_element, "ECUC-QUERYS/ECUC-QUERY"):
             query = cond.createEcucQuery(self.getShortName(query_element))
             self.readEcucQuery(query_element, query)
@@ -16286,7 +16278,9 @@ class ARXMLParser(AbstractARXMLParser):
             self.readEcucQuery(query_element, query)
         formula_element = self.find(element, "VALIDATION-FORMULA")
         if formula_element is not None:
-            vc.setValidationFormula(self.readEcucConditionFormula(formula_element))
+            formula = EcucConditionFormula()
+            self.readEcucConditionFormulaContent(formula_element, formula)
+            vc.setValidationFormula(formula)
         return vc
 
     def readEcucValidationConditions(self, element: ET.Element, def_element: EcucDefinitionElement):
@@ -17922,7 +17916,9 @@ class ARXMLParser(AbstractARXMLParser):
             slaves_wrapper = self.find(child_element, "LIN-SLAVES")
             if slaves_wrapper is not None:
                 for slave_element in self.findall(slaves_wrapper, "LIN-SLAVE-CONFIG"):
-                    controller.addLinSlave(self.readLinSlaveConfig(slave_element))
+                    slave_config = LinSlaveConfig()
+                    self.readLinSlaveConfigContent(slave_element, slave_config)
+                    controller.addLinSlave(slave_config)
             controller.setTimeBase(self.getChildElementOptionalTimeValue(child_element, "TIME-BASE"))
             controller.setTimeBaseJitter(self.getChildElementOptionalTimeValue(child_element, "TIME-BASE-JITTER"))
 
@@ -17954,60 +17950,61 @@ class ARXMLParser(AbstractARXMLParser):
         frame = None
         child_element = self.find(element, key)
         if child_element is not None:
-            frame = self.readLinConfigurableFrame(child_element)
+            frame = LinConfigurableFrame()
+            self.readLinConfigurableFrameContent(child_element, frame)
         return frame
 
-    def readLinConfigurableFrame(self, child_element: ET.Element) -> LinConfigurableFrame:
-        frame = LinConfigurableFrame()
-        self.readARObject(child_element, frame)
-        frame.setFrameRef(self.getChildElementOptionalRefType(child_element, "FRAME-REF"))
-        frame.setMessageId(self.getChildElementOptionalPositiveInteger(child_element, "MESSAGE-ID"))
-        return frame
+    def readLinConfigurableFrameContent(self, element: ET.Element, frame: LinConfigurableFrame):
+        self.readARObject(element, frame)
+        frame.setFrameRef(self.getChildElementOptionalRefType(element, "FRAME-REF"))
+        frame.setMessageId(self.getChildElementOptionalPositiveInteger(element, "MESSAGE-ID"))
 
     def getLinOrderedConfigurableFrame(self, element: ET.Element, key: str) -> Optional[LinOrderedConfigurableFrame]:
         frame = None
         child_element = self.find(element, key)
         if child_element is not None:
-            frame = self.readLinOrderedConfigurableFrame(child_element)
+            frame = LinOrderedConfigurableFrame()
+            self.readLinOrderedConfigurableFrameContent(child_element, frame)
         return frame
 
-    def readLinOrderedConfigurableFrame(self, child_element: ET.Element) -> LinOrderedConfigurableFrame:
-        frame = LinOrderedConfigurableFrame()
-        self.readARObject(child_element, frame)
-        frame.setFrameRef(self.getChildElementOptionalRefType(child_element, "FRAME-REF"))
-        frame.setIndex(self.getChildElementOptionalIntegerValue(child_element, "INDEX"))
-        return frame
+    def readLinOrderedConfigurableFrameContent(self, element: ET.Element, frame: LinOrderedConfigurableFrame):
+        self.readARObject(element, frame)
+        frame.setFrameRef(self.getChildElementOptionalRefType(element, "FRAME-REF"))
+        frame.setIndex(self.getChildElementOptionalIntegerValue(element, "INDEX"))
 
     def getLinSlaveConfig(self, element: ET.Element, key: str) -> Optional[LinSlaveConfig]:
         config = None
         child_element = self.find(element, key)
         if child_element is not None:
-            config = self.readLinSlaveConfig(child_element)
+            config = LinSlaveConfig()
+            self.readLinSlaveConfigContent(child_element, config)
         return config
 
-    def readLinSlaveConfig(self, child_element: ET.Element) -> LinSlaveConfig:
-        config = LinSlaveConfig()
-        self.readARObject(child_element, config)
-        config.setConfiguredNad(self.getChildElementOptionalIntegerValue(child_element, "CONFIGURED-NAD"))
-        config.setFunctionId(self.getChildElementOptionalPositiveInteger(child_element, "FUNCTION-ID"))
-        ident_element = self.find(child_element, "IDENT")
+    def readLinSlaveConfigContent(self, element: ET.Element, config: LinSlaveConfig):
+        self.readARObject(element, config)
+        config.setConfiguredNad(self.getChildElementOptionalIntegerValue(element, "CONFIGURED-NAD"))
+        config.setFunctionId(self.getChildElementOptionalPositiveInteger(element, "FUNCTION-ID"))
+        ident_element = self.find(element, "IDENT")
         if ident_element is not None:
             ident = config.createIdent(self.getShortName(ident_element))
             self.readReferrable(ident_element, ident)
-        config.setInitialNad(self.getChildElementOptionalIntegerValue(child_element, "INITIAL-NAD"))
-        frames_wrapper = self.find(child_element, "LIN-CONFIGURABLE-FRAMES")
+        config.setInitialNad(self.getChildElementOptionalIntegerValue(element, "INITIAL-NAD"))
+        frames_wrapper = self.find(element, "LIN-CONFIGURABLE-FRAMES")
         if frames_wrapper is not None:
             for frame_element in self.findall(frames_wrapper, "LIN-CONFIGURABLE-FRAME"):
-                config.addLinConfigurableFrame(self.readLinConfigurableFrame(frame_element))
-        config.setLinErrorResponse(self.getLinErrorResponse(child_element, "LIN-ERROR-RESPONSE"))
-        ordered_wrapper = self.find(child_element, "LIN-ORDERED-CONFIGURABLE-FRAMES")
+                frame = LinConfigurableFrame()
+                self.readLinConfigurableFrameContent(frame_element, frame)
+                config.addLinConfigurableFrame(frame)
+        config.setLinErrorResponse(self.getLinErrorResponse(element, "LIN-ERROR-RESPONSE"))
+        ordered_wrapper = self.find(element, "LIN-ORDERED-CONFIGURABLE-FRAMES")
         if ordered_wrapper is not None:
             for frame_element in self.findall(ordered_wrapper, "LIN-ORDERED-CONFIGURABLE-FRAME"):
-                config.addLinOrderedConfigurableFrame(self.readLinOrderedConfigurableFrame(frame_element))
-        config.setProtocolVersion(cast(Optional[String], self.getChildElementOptionalLiteral(child_element, "PROTOCOL-VERSION")))
-        config.setSupplierId(self.getChildElementOptionalPositiveInteger(child_element, "SUPPLIER-ID"))
-        config.setVariantId(self.getChildElementOptionalPositiveInteger(child_element, "VARIANT-ID"))
-        return config
+                frame = LinOrderedConfigurableFrame()
+                self.readLinOrderedConfigurableFrameContent(frame_element, frame)
+                config.addLinOrderedConfigurableFrame(frame)
+        config.setProtocolVersion(cast(Optional[String], self.getChildElementOptionalLiteral(element, "PROTOCOL-VERSION")))
+        config.setSupplierId(self.getChildElementOptionalPositiveInteger(element, "SUPPLIER-ID"))
+        config.setVariantId(self.getChildElementOptionalPositiveInteger(element, "VARIANT-ID"))
 
     def readEcuInstanceCommControllers(self, element: ET.Element, instance: EcuInstance):
         self.logger.debug("readEcuInstanceCommControllers %s" % instance.getShortName())
@@ -18110,11 +18107,15 @@ class ARXMLParser(AbstractARXMLParser):
         frames_wrapper = self.find(element, "LIN-CONFIGURABLE-FRAMES")
         if frames_wrapper is not None:
             for frame_element in self.findall(frames_wrapper, "LIN-CONFIGURABLE-FRAME"):
-                connector.addLinConfigurableFrame(self.readLinConfigurableFrame(frame_element))
+                frame = LinConfigurableFrame()
+                self.readLinConfigurableFrameContent(frame_element, frame)
+                connector.addLinConfigurableFrame(frame)
         ordered_wrapper = self.find(element, "LIN-ORDERED-CONFIGURABLE-FRAMES")
         if ordered_wrapper is not None:
             for frame_element in self.findall(ordered_wrapper, "LIN-ORDERED-CONFIGURABLE-FRAME"):
-                connector.addLinOrderedConfigurableFrame(self.readLinOrderedConfigurableFrame(frame_element))
+                frame = LinOrderedConfigurableFrame()
+                self.readLinOrderedConfigurableFrameContent(frame_element, frame)
+                connector.addLinOrderedConfigurableFrame(frame)
         connector.setScheduleChangeNextTimeBase(self.getChildElementOptionalBooleanValue(element, "SCHEDULE-CHANGE-NEXT-TIME-BASE"))
 
     def readFlexrayCommunicationConnector(self, element: ET.Element, connector: FlexrayCommunicationConnector):

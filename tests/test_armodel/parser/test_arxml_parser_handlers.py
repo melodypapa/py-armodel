@@ -139,7 +139,7 @@ class TestPortInterfaceAndCompuHandlers:
             "<COMPU-CONST><VT>label</VT></COMPU-CONST>",
             root_tag="SCALE",
         )
-        parser.readCompuConst(element, scale)
+        parser.readCompuScaleConstantContents(element, scale)
         assert scale.compuScaleContents is not None
         contents = scale.compuScaleContents
         assert contents.compuConst is not None
@@ -151,7 +151,7 @@ class TestPortInterfaceAndCompuHandlers:
         scale = CompuScale()
         scale.compuScaleContents = None  # ensure starting state
         element = _snip("", root_tag="SCALE")
-        parser.readCompuConst(element, scale)
+        parser.readCompuScaleConstantContents(element, scale)
         # compuScaleContents should remain unset (None).
         assert scale.compuScaleContents is None
 

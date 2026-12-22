@@ -3773,7 +3773,7 @@ class TestSwPointerTargetProps:
             </SW-POINTER-TARGET-PROPS>
             """,
         )
-        parser.readSwPointerTargetProps(element, parent)
+        parser.readSwPointerTargetPropsGroup(element, parent)
         assert parent.swPointerTargetProps is not None
         assert parent.swPointerTargetProps.getTargetCategory() is not None
 
@@ -3785,7 +3785,7 @@ class TestSwPointerTargetProps:
         AUTOSAR.getInstance().setARRelease("R23-11")
         parent = SwDataDefProps()
         element = _snip("")
-        parser.readSwPointerTargetProps(element, parent)
+        parser.readSwPointerTargetPropsGroup(element, parent)
         assert parent.swPointerTargetProps is None
 
 

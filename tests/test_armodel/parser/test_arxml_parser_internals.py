@@ -316,7 +316,7 @@ class TestDocumentationBlockHandlers:
             root_tag="DOCUMENTATION-BLOCK",
         )
         block = DocumentationBlock()
-        parser.readDocumentationBlock(element, block)
+        parser.readDocumentationBlockContent(element, block)
         assert len(block.getPs()) == 1
 
     def test_readDocumentationBlock_with_list(self, parser):
@@ -325,7 +325,7 @@ class TestDocumentationBlockHandlers:
             root_tag="DOCUMENTATION-BLOCK",
         )
         block = DocumentationBlock()
-        parser.readDocumentationBlock(element, block)
+        parser.readDocumentationBlockContent(element, block)
         assert len(block.getLists()) == 1
 
     def test_readDocumentationBlock_with_figure(self, parser):
@@ -334,7 +334,7 @@ class TestDocumentationBlockHandlers:
             root_tag="DOCUMENTATION-BLOCK",
         )
         block = DocumentationBlock()
-        parser.readDocumentationBlock(element, block)
+        parser.readDocumentationBlockContent(element, block)
         assert len(block.getFigures()) == 1
 
     def test_getDocumentationBlock_present(self, parser):

@@ -165,7 +165,7 @@ class TestNvProvideComSpecRoundTrip:
         p_port.addProvidedComSpec(com_spec)
 
         element = ET.Element("P-PORT-PROTOTYPE")
-        writer.setAbstractProvidedPortPrototype(element, p_port)
+        writer.writeAbstractProvidedPortPrototype(element, p_port)
         wrapper = element.find("PROVIDED-COM-SPECS")
         assert wrapper is not None
         assert wrapper.find("NV-PROVIDE-COM-SPEC") is not None

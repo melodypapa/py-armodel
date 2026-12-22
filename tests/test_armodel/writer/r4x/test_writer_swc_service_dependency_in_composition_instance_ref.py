@@ -40,7 +40,7 @@ class TestWriteSwcServiceDependencyInCompositionInstanceRef:
 
     def test_write_field_values_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setSwcServiceDependencyInCompositionInstanceRef(parent, "SWC-SERVICE-DEPENDENCY-IREF", _populated_iref())
+        ARXMLWriterR4_0_3().writeSwcServiceDependencyInCompositionInstanceRef(parent, _populated_iref())
 
         iref_element = parent.find("SWC-SERVICE-DEPENDENCY-IREF")
         assert iref_element is not None
@@ -63,7 +63,7 @@ class TestWriteSwcServiceDependencyInCompositionInstanceRef:
 
     def test_write_unset_fields_omits_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setSwcServiceDependencyInCompositionInstanceRef(parent, "SWC-SERVICE-DEPENDENCY-IREF", SwcServiceDependencyInCompositionInstanceRef())
+        ARXMLWriterR4_0_3().writeSwcServiceDependencyInCompositionInstanceRef(parent, SwcServiceDependencyInCompositionInstanceRef())
         iref_element = parent.find("SWC-SERVICE-DEPENDENCY-IREF")
         assert iref_element is not None
         assert len(list(iref_element)) == 0
@@ -71,7 +71,7 @@ class TestWriteSwcServiceDependencyInCompositionInstanceRef:
     def test_write_then_read_preserves_field_values(self):
         ns = "http://autosar.org/schema/r4.0"
         parent = ET.Element("PARENT", {"xmlns": ns})
-        ARXMLWriterR4_0_3().setSwcServiceDependencyInCompositionInstanceRef(parent, "SWC-SERVICE-DEPENDENCY-IREF", _populated_iref())
+        ARXMLWriterR4_0_3().writeSwcServiceDependencyInCompositionInstanceRef(parent, _populated_iref())
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
         iref = ARXMLParser().readSwcServiceDependencyInCompositionInstanceRef(reparsed.find("{%s}SWC-SERVICE-DEPENDENCY-IREF" % ns))
         assert iref.getBaseRef().getDest() == "COMPOSITION-SW-COMPONENT-TYPE"

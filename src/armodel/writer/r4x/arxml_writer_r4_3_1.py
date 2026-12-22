@@ -440,9 +440,9 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.writeCompositionSwComponentTypeInstantiationRTEEventProps(child_element, sw_component)
         self.logger.warning("%s is marked removed in %s; not written", "PHYSICAL-DIMENSION-MAPPING-REF", "R4.3.1")
 
-    def setCompuScale(self, element: ET.Element, key: str, compu_scale: CompuScale):
+    def writeCompuScale(self, element: ET.Element, compu_scale: CompuScale):
         if compu_scale is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "COMPU-SCALE")
             self.writeARObject(child_element, compu_scale)
             if compu_scale.getA2lDisplayText() is not None:
                 self.logger.warning("%s is marked removed in %s; not written", "A-2-L-DISPLAY-TEXT", "R4.3.1")
@@ -643,9 +643,9 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             self.logger.warning("%s is marked removed in %s; not written", "CRYPTO-KEY-DESCRIPTION", "R4.3.1")
         self.setChildElementOptionalPositiveInteger(child_element, "MAXIMUM-KEY-LENGTH", cast(Integer, needs.getMaximumKeyLength()))
 
-    def setDataPrototypeInSystemInstanceRef(self, element: ET.Element, key: str, iref: DataPrototypeInSystemInstanceRef):
+    def writeDataPrototypeInSystemInstanceRef(self, element: ET.Element, iref: DataPrototypeInSystemInstanceRef):
         if iref is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "DATA-PROTOTYPE-IREF")
             self.writeARObject(child_element, iref)
             self.setChildElementOptionalRefType(child_element, "CONTEXT-ROOT-COMPOSITION-REF", iref.getContextRootCompositionRef())
             for ref in iref.getContextComponentRefs():
@@ -1690,11 +1690,11 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.logger.debug("write RPortPrototype %s" % prototype.getShortName())
         prototype_tag = ET.SubElement(ports_tag, "R-PORT-PROTOTYPE")
         self.writeIdentifiable(prototype_tag, prototype)
-        self.setAbstractRequiredPortPrototype(prototype_tag, prototype)
+        self.writeAbstractRequiredPortPrototype(prototype_tag, prototype)
         if prototype.getMayBeUnconnected() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "MAY-BE-UNCONNECTED", "R4.3.1")
         self.setChildElementOptionalRefType(prototype_tag, "REQUIRED-INTERFACE-TREF", prototype.getRequiredInterfaceTRef())
-        self.setPortPrototype(prototype_tag, prototype)
+        self.writePortPrototype(prototype_tag, prototype)
 
     def writeReceiverComSpec(self, element: ET.Element, com_spec: ReceiverComSpec):
         representations = com_spec.getCompositeNetworkRepresentations()

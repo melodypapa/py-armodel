@@ -1127,7 +1127,7 @@ class TestSwComponentWriter:
         elem.setMaxNumberOfElements(_make_float(8, "8"))
 
         parent = _parent()
-        writer.setApplicationArrayElement(parent, elem)
+        writer.writeApplicationArrayElement(parent, elem)
 
         assert len(parent) == 1
         child = parent[0]
@@ -1139,7 +1139,7 @@ class TestSwComponentWriter:
 
     def test_set_application_array_element_none(self, writer):
         parent = _parent()
-        writer.setApplicationArrayElement(parent, None)
+        writer.writeApplicationArrayElement(parent, None)
         assert len(parent) == 0
 
     def test_write_application_array_data_type(self, writer):

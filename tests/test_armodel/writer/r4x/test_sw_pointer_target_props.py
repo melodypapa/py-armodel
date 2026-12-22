@@ -65,7 +65,7 @@ class TestSwPointerTargetPropsWriter:
         element = ET.fromstring(f'<PARENT xmlns="{NS}"><SW-POINTER-TARGET-PROPS T="{T}"/></PARENT>')
         parent = SwDataDefProps()
 
-        ARXMLParser().readSwPointerTargetProps(element, parent)
+        ARXMLParser().readSwPointerTargetPropsGroup(element, parent)
 
         result = parent.getSwPointerTargetProps()
         assert result is not None

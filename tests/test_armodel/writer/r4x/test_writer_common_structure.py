@@ -305,7 +305,7 @@ class TestSetLLongName:
         name = LLongName()
         name.l = "en"
         name.value = "Name"
-        writer.setLLongName(parent, name)
+        writer.writeLLongName(parent, name)
         assert parent[0].tag == "L-4"
         assert parent[0].text == "Name"
 

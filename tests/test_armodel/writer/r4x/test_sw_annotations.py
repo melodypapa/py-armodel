@@ -43,7 +43,7 @@ def _configure_base(annotation):
 def _serialize(prototype):
     writer = ARXMLWriterR4_0_3()
     parent = ET.Element("P-PORT-PROTOTYPE")
-    writer.setPortPrototype(parent, prototype)
+    writer.writePortPrototype(parent, prototype)
     return ET.tostring(parent).decode("utf-8")
 
 

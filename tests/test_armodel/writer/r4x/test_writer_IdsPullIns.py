@@ -17,7 +17,7 @@ class TestWriteIdsPullIns:
         obj.setKeySlotRef(RefType().setValue("/Pkg/KeySlot").setDest("CRYPTO-KEY-SLOT"))
 
         container = ET.Element("CONTAINER")
-        ARXMLWriterR4_0_3().setIdsmSignatureSupportAp(container, obj)
+        ARXMLWriterR4_0_3().writeIdsmSignatureSupportAp(container, obj)
         element = container.find("SIGNATURE-SUPPORT-AP")
 
         assert element.find("CRYPTO-PRIMITIVE").text == "TLS-AES-128-GCM"
@@ -31,7 +31,7 @@ class TestWriteIdsPullIns:
         obj.setCryptoServiceKeyRef(RefType().setValue("/Pkg/Key").setDest("CRYPTO-SERVICE-KEY"))
 
         container = ET.Element("CONTAINER")
-        ARXMLWriterR4_0_3().setIdsmSignatureSupportCp(container, obj)
+        ARXMLWriterR4_0_3().writeIdsmSignatureSupportCp(container, obj)
         element = container.find("SIGNATURE-SUPPORT-CP")
 
         assert element.find("AUTHENTICATION-REF").text == "/Pkg/Primitive"
@@ -54,7 +54,7 @@ class TestWriteIdsPullIns:
         obj.setKeySlotRef(RefType().setValue("/Pkg/KeySlot").setDest("CRYPTO-KEY-SLOT"))
 
         container = ET.Element("CONTAINER")
-        ARXMLWriterR4_0_3().setIdsmSignatureSupportAp(container, obj)
+        ARXMLWriterR4_0_3().writeIdsmSignatureSupportAp(container, obj)
         element = container.find("SIGNATURE-SUPPORT-AP")
 
         xml_str = ET.tostring(element).decode()

@@ -37,7 +37,7 @@ class TestWriteApplicationErrorMapping:
 
     def test_write_field_values_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setApplicationErrorMapping(parent, "APPLICATION-ERROR", _populated_mapping())
+        ARXMLWriterR4_0_3().writeApplicationErrorMapping(parent, _populated_mapping())
         mapping_element = parent.find("APPLICATION-ERROR")
         assert mapping_element is not None
         assert [child.tag for child in mapping_element] == ["SYSTEM-SIGNAL-REF"]
@@ -47,14 +47,14 @@ class TestWriteApplicationErrorMapping:
 
     def test_write_unset_field_omits_tag(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setApplicationErrorMapping(parent, "APPLICATION-ERROR", ApplicationErrorMapping())
+        ARXMLWriterR4_0_3().writeApplicationErrorMapping(parent, ApplicationErrorMapping())
         mapping_element = parent.find("APPLICATION-ERROR")
         assert mapping_element is not None
         assert len(list(mapping_element)) == 0
 
     def test_write_then_read_preserves_field_values(self):
         parent = ET.Element("PARENT", {"xmlns": NS})
-        ARXMLWriterR4_0_3().setApplicationErrorMapping(parent, "APPLICATION-ERROR", _populated_mapping())
+        ARXMLWriterR4_0_3().writeApplicationErrorMapping(parent, _populated_mapping())
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
         mapping = ARXMLParser().readApplicationErrorMapping(reparsed.find("{%s}APPLICATION-ERROR" % NS))
         assert mapping.getSystemSignal().getDest() == "SYSTEM-SIGNAL"

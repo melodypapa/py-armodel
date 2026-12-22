@@ -42,7 +42,7 @@ class TestWriteDataPrototypeInSystemInstanceRef:
 
     def test_write_field_values_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setDataPrototypeInSystemInstanceRef(parent, "DATA-PROTOTYPE-IREF", _populated_iref())
+        ARXMLWriterR4_0_3().writeDataPrototypeInSystemInstanceRef(parent, _populated_iref())
 
         iref_element = parent.find("DATA-PROTOTYPE-IREF")
         assert iref_element is not None
@@ -66,7 +66,7 @@ class TestWriteDataPrototypeInSystemInstanceRef:
 
     def test_write_unset_fields_omits_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setDataPrototypeInSystemInstanceRef(parent, "DATA-PROTOTYPE-IREF", DataPrototypeInSystemInstanceRef())
+        ARXMLWriterR4_0_3().writeDataPrototypeInSystemInstanceRef(parent, DataPrototypeInSystemInstanceRef())
         iref_element = parent.find("DATA-PROTOTYPE-IREF")
         assert iref_element is not None
         assert len(list(iref_element)) == 0
@@ -74,7 +74,7 @@ class TestWriteDataPrototypeInSystemInstanceRef:
     def test_write_then_read_preserves_field_values(self):
         ns = "http://autosar.org/schema/r4.0"
         parent = ET.Element("PARENT", {"xmlns": ns})
-        ARXMLWriterR4_0_3().setDataPrototypeInSystemInstanceRef(parent, "DATA-PROTOTYPE-IREF", _populated_iref())
+        ARXMLWriterR4_0_3().writeDataPrototypeInSystemInstanceRef(parent, _populated_iref())
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
         iref = ARXMLParser().readDataPrototypeInSystemInstanceRef(reparsed.find("{%s}DATA-PROTOTYPE-IREF" % ns))
         assert iref.getContextRootCompositionRef().getValue() == "/AUTOSAR/System/RootSwComposition"
