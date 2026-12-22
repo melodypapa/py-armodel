@@ -42,6 +42,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
 from armodel.models.M2.MSR.Documentation.BlockElements import Colspec
 from armodel.models.M2.MSR.Documentation.BlockElements.Note import Note, NoteTypeEnum
 from armodel.models.M2.MSR.Documentation.BlockElements.PaginationAndView import ChapterEnumBreak, KeepWithPreviousEnum
+from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "http://autosar.org/schema/r4.0"
@@ -374,8 +375,9 @@ class TestDocumentationBlockHandlers:
         element = _snip(
             "<L-1 L='en'>para1</L-1>" "<L-1 L='de'>para2</L-1>",
         )
-        paragraphs = parser.getLParagraphs(element, "L-1")
-        assert len(paragraphs) == 2
+        paragraph = MultiLanguageParagraph()
+        parser.readLParagraphs(element, paragraph)
+        assert len(paragraph.getL1s()) == 2
 
     def test_getMultiLanguageParagraphs(self, parser):
         element = _snip(
@@ -465,7 +467,8 @@ class TestDocumentationBlockHandlers:
             "<VARIATION-POINT><SHORT-LABEL>VP1</SHORT-LABEL></VARIATION-POINT>"
             "</NOTE>",
         )
-        note = parser.getNote(element, "NOTE")
+        note = Note()
+        parser.readNote(parser.find(element, "NOTE"), note)
         assert isinstance(note, Note)
         assert note.getLabel() is not None
         assert note.getLabel().getL4s()[0].getValue() == "the label"
@@ -481,12 +484,15 @@ class TestDocumentationBlockHandlers:
 
     def test_getNote_missing(self, parser):
         element = _snip("<X/>")
-        assert parser.getNote(element, "NOTE") is None
+        block = DocumentationBlock()
+        parser.readDocumentationBlockContent(element, block)
+        assert block.getNote() is None
 
     def test_getNote_without_optional_members(self, parser):
         """LABEL, NOTE-TYPE and VARIATION-POINT are 0..1: a NOTE with only inline text reads them as None."""
         element = _snip("<NOTE><P><L-1 L='EN'>body</L-1></P></NOTE>")
-        note = parser.getNote(element, "NOTE")
+        note = Note()
+        parser.readNote(parser.find(element, "NOTE"), note)
         assert note is not None
         assert note.getLabel() is None
         assert note.getNoteType() is None

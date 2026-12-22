@@ -146,7 +146,10 @@ class TestDocumentationListItemHelpersWriter:
         parent.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
 
-        reloaded = ARXMLParser().getDefList(parsed, "DEF-LIST").getDefItems()[0]
+        parser = ARXMLParser()
+        reloaded_def_list = DefList()
+        parser.readDefList(parser.find(parsed, "DEF-LIST"), reloaded_def_list)
+        reloaded = reloaded_def_list.getDefItems()[0]
         assert reloaded.getShortName() == "d1"
         assert reloaded.getLongName().getL4s()[0].getValue() == "Definition"
         assert reloaded.getSi().getValue() == "SIVAL"
@@ -221,6 +224,8 @@ class TestDocumentationListItemHelpersWriter:
         parent.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
 
-        reloaded = ARXMLParser().getLabeledList(parsed, "LABELED-LIST")
+        parser = ARXMLParser()
+        reloaded = LabeledList()
+        parser.readLabeledList(parser.find(parsed, "LABELED-LIST"), reloaded)
         assert reloaded.getIndentSample().getItemLabelPos().getValue() == ItemLabelPosEnum.NEWLINE
         assert reloaded.getLabeledItems()[0].getHelpEntry().getValue() == "li-topic"

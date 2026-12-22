@@ -1519,14 +1519,13 @@ class TestWriteTransportProtocols:
 
     def test_write_tp_configuration_none(self, writer):
         parent = _parent()
-        result = writer.writeTransportProtocolConfiguration(parent, None)
-        assert result is None
+        writer.setTransportProtocolConfiguration(parent, "TP-CONFIGURATION", None)
         assert len(parent) == 0
 
     def test_write_tp_configuration_udp(self, writer):
         tp = UdpTp()
         parent = _parent()
-        writer.writeTransportProtocolConfiguration(parent, tp)
+        writer.setTransportProtocolConfiguration(parent, "TP-CONFIGURATION", tp)
         cfg = parent.find("TP-CONFIGURATION")
         assert cfg is not None
         assert cfg.find("UDP-TP") is not None
@@ -1534,7 +1533,7 @@ class TestWriteTransportProtocols:
     def test_write_tp_configuration_tcp(self, writer):
         tp = TcpTp()
         parent = _parent()
-        writer.writeTransportProtocolConfiguration(parent, tp)
+        writer.setTransportProtocolConfiguration(parent, "TP-CONFIGURATION", tp)
         cfg = parent.find("TP-CONFIGURATION")
         assert cfg is not None
         assert cfg.find("TCP-TP") is not None
@@ -1542,7 +1541,7 @@ class TestWriteTransportProtocols:
     def test_write_tp_configuration_generic(self, writer):
         tp = GenericTp()
         parent = _parent()
-        writer.writeTransportProtocolConfiguration(parent, tp)
+        writer.setTransportProtocolConfiguration(parent, "TP-CONFIGURATION", tp)
         cfg = parent.find("TP-CONFIGURATION")
         assert cfg is not None
         assert cfg.find("GENERIC-TP") is not None
@@ -1550,7 +1549,7 @@ class TestWriteTransportProtocols:
     def test_write_tp_configuration_warns(self):
         w = _warning_writer()
         parent = _parent()
-        w.writeTransportProtocolConfiguration(parent, "not_a_tp")
+        w.setTransportProtocolConfiguration(parent, "TP-CONFIGURATION", "not_a_tp")
         assert len(parent) == 1
 
 

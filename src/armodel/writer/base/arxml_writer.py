@@ -4963,9 +4963,9 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeTcpTpContent(config_element, config)
         self.setChildElementOptionalUriString(child_element, "URI", tp.getUri())
 
-    def writeTransportProtocolConfiguration(self, element: ET.Element, configuration: Optional[TransportProtocolConfiguration]):
+    def setTransportProtocolConfiguration(self, element: ET.Element, key: str, configuration: Optional[TransportProtocolConfiguration]):
         if configuration is not None:
-            child_element = ET.SubElement(element, "TP-CONFIGURATION")
+            child_element = ET.SubElement(element, key)
             if isinstance(configuration, UdpTp):
                 self.writeUdpTp(child_element, configuration)
             elif isinstance(configuration, TcpTp):
@@ -4980,8 +4980,6 @@ class ARXMLWriter(AbstractARXMLWriter):
                 self.writeHttpTp(child_element, configuration)
             else:
                 self.notImplemented("Unsupported TransportProtocolConfiguration <%s>" % type(configuration))
-
-        return configuration
 
     def writeConsumedEventGroupRoutingGroupRefs(self, element: ET.Element, group: ConsumedEventGroup):
         refs = group.getRoutingGroupRefs()
@@ -5323,7 +5321,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeSocketAddressApplicationEndpointProvidedServiceInstance(child_element, end_point)
             self.writeRemotingTechnology(child_element, end_point.getRemotingTechnology())
             self.setChildElementOptionalRefType(child_element, "TLS-CRYPTO-MAPPING-REF", end_point.getTlsCryptoMappingRef())
-            self.writeTransportProtocolConfiguration(child_element, end_point.getTpConfiguration())
+            self.setTransportProtocolConfiguration(child_element, "TP-CONFIGURATION", end_point.getTpConfiguration())
 
     def writeSocketAddressMulticastConnectorRefs(self, element: ET.Element, address: SocketAddress):
         refs = address.getMulticastConnectorRefs()

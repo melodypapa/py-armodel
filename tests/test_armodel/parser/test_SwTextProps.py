@@ -1,10 +1,11 @@
 """Reader tests for SwTextProps (Swc TPS Table 5.7, p.250).
 
-getSwTextProps populates the model via the four mutators. Element order per the
+readSwTextProps populates the model via the four mutators. Element order per the
 XSD group SW-TEXT-PROPS (AUTOSAR_00052.xsd): ARRAY-SIZE-SEMANTICS,
 SW-MAX-TEXT-SIZE (sequenceOffset 20), BASE-TYPE-REF (30), SW-FILL-CHARACTER (40).
 """
 
+from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwTextProps
 from tests.test_armodel.parser._helpers import _snip
 
 
@@ -21,8 +22,8 @@ class TestSwTextPropsReader:
             """,
             root_tag="SW-DATA-DEF-PROPS-CONDITIONAL",
         )
-        props = parser.getSwTextProps(element, "SW-TEXT-PROPS")
-        assert props is not None
+        props = SwTextProps()
+        parser.readSwTextProps(parser.find(element, "SW-TEXT-PROPS"), props)
         assert props.getArraySizeSemantics().getValue() == "FIXED-SIZE"
         assert props.getSwMaxTextSize().getValue() == 200
         assert props.getBaseTypeRef().getValue() == "/DataTypes/BaseTypes/uint8"
@@ -34,8 +35,8 @@ class TestSwTextPropsReader:
             "<SW-TEXT-PROPS/>",
             root_tag="SW-DATA-DEF-PROPS-CONDITIONAL",
         )
-        props = parser.getSwTextProps(element, "SW-TEXT-PROPS")
-        assert props is not None
+        props = SwTextProps()
+        parser.readSwTextProps(parser.find(element, "SW-TEXT-PROPS"), props)
         assert props.getArraySizeSemantics() is None
         assert props.getSwMaxTextSize() is None
         assert props.getBaseTypeRef() is None
@@ -43,7 +44,8 @@ class TestSwTextPropsReader:
 
     def test_read_absent_wrapper_returns_none(self, parser):
         element = _snip(
-            "",
-            root_tag="SW-DATA-DEF-PROPS-CONDITIONAL",
+            "<SW-DATA-DEF-PROPS><SW-DATA-DEF-PROPS-VARIANTS><SW-DATA-DEF-PROPS-CONDITIONAL/></SW-DATA-DEF-PROPS-VARIANTS></SW-DATA-DEF-PROPS>",
         )
-        assert parser.getSwTextProps(element, "SW-TEXT-PROPS") is None
+        props = parser.getSwDataDefProps(element, "SW-DATA-DEF-PROPS")
+        assert props is not None
+        assert props.getSwTextProps() is None

@@ -1,12 +1,13 @@
 """Reader tests for LabeledList (AUTOSAR_FO_TPS_GenericStructureTemplate, Table 9.11).
 
-The reader entry point getLabeledList must populate indentSample, the LABELED-ITEM list,
+The reader entry point readLabeledList must populate indentSample, the LABELED-ITEM list,
 the inherited Paginateable attributes and the VariationPointCapable mixin — asserting
 field values and the concrete type, not just wrapper presence.
 """
 
 import xml.etree.ElementTree as ET
 
+from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import ItemLabelPosEnum, LabeledList
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -30,7 +31,8 @@ class TestLabeledListParser:
             "</LABELED-LIST>"
         )
 
-        labeled_list = parser.getLabeledList(element, "LABELED-LIST")
+        labeled_list = LabeledList()
+        parser.readLabeledList(parser.find(element, "LABELED-LIST"), labeled_list)
 
         assert isinstance(labeled_list, LabeledList)
         assert labeled_list.getSi().getValue() == "SIVAL"
@@ -53,7 +55,8 @@ class TestLabeledListParser:
         parser = ARXMLParser()
         element = _block("<LABELED-LIST/>")
 
-        labeled_list = parser.getLabeledList(element, "LABELED-LIST")
+        labeled_list = LabeledList()
+        parser.readLabeledList(parser.find(element, "LABELED-LIST"), labeled_list)
 
         assert isinstance(labeled_list, LabeledList)
         assert labeled_list.getIndentSample() is None
@@ -61,8 +64,11 @@ class TestLabeledListParser:
         assert labeled_list.getVariationPoint() is None
 
     def test_read_absent_wrapper_returns_none(self):
-        """No LABELED-LIST child ⇒ None (the optional-aggregate contract)."""
+        """No LABELED-LIST child ⇒ the DocumentationBlock aggregate stays None (the optional-aggregate contract)."""
         parser = ARXMLParser()
         element = _block('<P><L-1 L="EN">text</L-1></P>')
 
-        assert parser.getLabeledList(element, "LABELED-LIST") is None
+        block = DocumentationBlock()
+        parser.readDocumentationBlockContent(element, block)
+
+        assert block.getLabeledList() is None

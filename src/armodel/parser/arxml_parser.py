@@ -2744,21 +2744,16 @@ class ARXMLParser(AbstractARXMLParser):
         self.readAdminDataDocRevisions(child_element, admin_data)
         return admin_data
 
-    def getFileInfoComment(self, element: ET.Element, key: str) -> Optional[FileInfoComment]:
-        file_info_comment = None
-        child_element = self.find(element, key)
-        if child_element is not None:
-            file_info_comment = FileInfoComment()
-            self.readARObject(child_element, file_info_comment)
-            for sdg_element in self.findall(child_element, "SDGS/*"):
-                tag_name = self.getTagName(sdg_element)
-                if tag_name == "SDG":
-                    sdg_obj_4 = Sdg()
-                    self.readSdg(sdg_element, sdg_obj_4)
-                    file_info_comment.addSdg(sdg_obj_4)
-                else:
-                    self.notImplemented("Unsupported SDG <%s>" % tag_name)
-        return file_info_comment
+    def readFileInfoComment(self, element: ET.Element, file_info_comment: FileInfoComment):
+        self.readARObject(element, file_info_comment)
+        for sdg_element in self.findall(element, "SDGS/*"):
+            tag_name = self.getTagName(sdg_element)
+            if tag_name == "SDG":
+                sdg_obj_4 = Sdg()
+                self.readSdg(sdg_element, sdg_obj_4)
+                file_info_comment.addSdg(sdg_obj_4)
+            else:
+                self.notImplemented("Unsupported SDG <%s>" % tag_name)
 
     def getShortNameFragments(self, element: ET.Element, key: str) -> List[ShortNameFragment]:
         fragments = []
@@ -3281,14 +3276,6 @@ class ARXMLParser(AbstractARXMLParser):
         instance_ref.setPortPrototypeRef(self.getChildElementOptionalRefType(element, "PORT-PROTOTYPE-REF"))
         instance_ref.setRootParameterDataPrototypeRef(self.getChildElementOptionalRefType(element, "ROOT-PARAMETER-DATA-PROTOTYPE-REF"))
         instance_ref.setTargetDataPrototypeRef(self.getChildElementOptionalRefType(element, "TARGET-DATA-PROTOTYPE-REF"))
-
-    def getNvBlockDataMapping(self, element: ET.Element, key: str) -> Optional[NvBlockDataMapping]:
-        child_element = self.find(element, key)
-        mapping = None
-        if child_element is not None:
-            mapping = NvBlockDataMapping()
-            self.readNvBlockDataMapping(child_element, mapping)
-        return mapping
 
     def readNvBlockDataMapping(self, element: ET.Element, mapping: NvBlockDataMapping):
         self.readARObject(element, mapping)
@@ -7539,16 +7526,12 @@ class ARXMLParser(AbstractARXMLParser):
             sw_pointer_target_props.setFunctionPointerSignatureRef(self.getChildElementOptionalRefType(child_element, "FUNCTION-POINTER-SIGNATURE-REF"))
             parent.swPointerTargetProps = sw_pointer_target_props
 
-    def getSwTextProps(self, element: ET.Element, key: str) -> Optional[SwTextProps]:
-        child_element = self.find(element, key)
-        props = None
-        if child_element is not None:
-            props = SwTextProps()
-            props.setArraySizeSemantics(self.getChildElementOptionalEnumValue(child_element, "ARRAY-SIZE-SEMANTICS", ArraySizeSemanticsEnum))
-            props.setSwMaxTextSize(self.getChildElementOptionalIntegerValue(child_element, "SW-MAX-TEXT-SIZE"))
-            props.setBaseTypeRef(self.getChildElementOptionalRefType(child_element, "BASE-TYPE-REF"))
-            props.setSwFillCharacter(self.getChildElementOptionalIntegerValue(child_element, "SW-FILL-CHARACTER"))
-        return props
+    def readSwTextProps(self, element: ET.Element, props: SwTextProps):
+        self.readARObject(element, props)
+        props.setArraySizeSemantics(self.getChildElementOptionalEnumValue(element, "ARRAY-SIZE-SEMANTICS", ArraySizeSemanticsEnum))
+        props.setSwMaxTextSize(self.getChildElementOptionalIntegerValue(element, "SW-MAX-TEXT-SIZE"))
+        props.setBaseTypeRef(self.getChildElementOptionalRefType(element, "BASE-TYPE-REF"))
+        props.setSwFillCharacter(self.getChildElementOptionalIntegerValue(element, "SW-FILL-CHARACTER"))
 
     def readLanguageSpecificContent(self, element: ET.Element, specific: LanguageSpecific):
         self.readARObject(element, specific)
@@ -7561,17 +7544,15 @@ class ARXMLParser(AbstractARXMLParser):
         if xml_space is not None:
             specific.setXmlSpace(XmlSpaceEnum().setValue(xml_space))
 
-    def getLParagraphs(self, element: ET.Element, key: str) -> List[LParagraph]:
-        results = []
-        for child_element in self.findall(element, key):
+    def readLParagraphs(self, element: ET.Element, paragraph: MultiLanguageParagraph):
+        for child_element in self.findall(element, "L-1"):
             l1 = LParagraph()
             self.readARObject(child_element, l1)
             self.readMixedContentForParagraph(child_element, l1)
             l1.setValue(child_element.text or "")
             if "L" in child_element.attrib:
                 l1.setL(cast(Optional[LEnum], child_element.attrib["L"]))  # noqa E741
-            results.append(l1)
-        return results
+            paragraph.addL1(l1)
 
     def getMultiLanguageParagraphs(self, element: ET.Element, key: str) -> List[MultiLanguageParagraph]:
         paragraphs = []
@@ -7581,8 +7562,7 @@ class ARXMLParser(AbstractARXMLParser):
             help_entry = child_element.get("HELP-ENTRY")
             if help_entry is not None:
                 paragraph.setHelpEntry(String().setValue(help_entry))
-            for l1 in self.getLParagraphs(child_element, "L-1"):
-                paragraph.addL1(l1)
+            self.readLParagraphs(child_element, paragraph)
             paragraphs.append(paragraph)
         return paragraphs
 
@@ -7928,23 +7908,18 @@ class ARXMLParser(AbstractARXMLParser):
                 paragraph.addL10(l10)
         return paragraph
 
-    def getNote(self, element: ET.Element, key: str) -> Optional[Note]:
-        note = None
-        child_element = self.find(element, key)
-        if child_element is not None:
-            note = Note()
-            self.readPaginateable(child_element, note)
-            note.setLabel(self.getMultilanguageLongName(child_element, "LABEL"))
-            # The NOTE group embeds the DOCUMENTATION-BLOCK content INLINE (no
-            # NOTE-TEXT wrapper) and carries the note type as the NOTE-TYPE
-            # attribute (Rule 0027).
-            block = DocumentationBlock()
-            self.readDocumentationBlockContent(child_element, block)
-            note.setNoteText(block)
-            if "NOTE-TYPE" in child_element.attrib:
-                note.setNoteType(NoteTypeEnum().setValue(child_element.attrib["NOTE-TYPE"]))
-            self.readVariationPointCapable(child_element, note)
-        return note
+    def readNote(self, element: ET.Element, note: Note):
+        self.readPaginateable(element, note)
+        note.setLabel(self.getMultilanguageLongName(element, "LABEL"))
+        # The NOTE group embeds the DOCUMENTATION-BLOCK content INLINE (no
+        # NOTE-TEXT wrapper) and carries the note type as the NOTE-TYPE
+        # attribute (Rule 0027).
+        block = DocumentationBlock()
+        self.readDocumentationBlockContent(element, block)
+        note.setNoteText(block)
+        if "NOTE-TYPE" in element.attrib:
+            note.setNoteType(NoteTypeEnum().setValue(element.attrib["NOTE-TYPE"]))
+        self.readVariationPointCapable(element, note)
 
     def readTraceableLevel(self, element: ET.Element, traceable: Traceable):
         for trace_ref in self.findall(element, "TRACE-REFS/TRACE-REF"):
@@ -8032,17 +8007,12 @@ class ARXMLParser(AbstractARXMLParser):
             def_item.setHelpEntry(String().setValue(element.attrib["HELP-ENTRY"]))
         self.readVariationPointCapable(element, def_item)
 
-    def getDefList(self, element: ET.Element, key: str) -> Optional[DefList]:
-        def_list = None
-        child_element = self.find(element, key)
-        if child_element is not None:
-            def_list = DefList()
-            self.readPaginateable(child_element, def_list)
-            for def_item_element in self.findall(child_element, "DEF-ITEM"):
-                def_item = def_list.createDefItem(self.getShortName(def_item_element))
-                self.readDefItem(def_item_element, def_item)
-            self.readVariationPointCapable(child_element, def_list)
-        return def_list
+    def readDefList(self, element: ET.Element, def_list: DefList):
+        self.readPaginateable(element, def_list)
+        for def_item_element in self.findall(element, "DEF-ITEM"):
+            def_item = def_list.createDefItem(self.getShortName(def_item_element))
+            self.readDefItem(def_item_element, def_item)
+        self.readVariationPointCapable(element, def_list)
 
     def readIndentSample(self, element: ET.Element, indent_sample: IndentSample):
         self.readARObject(element, indent_sample)
@@ -8063,23 +8033,18 @@ class ARXMLParser(AbstractARXMLParser):
         labeled_item.setItemLabel(self.getMultiLanguageOverviewParagraph(element, "ITEM-LABEL"))
         self.readVariationPointCapable(element, labeled_item)
 
-    def getLabeledList(self, element: ET.Element, key: str) -> Optional[LabeledList]:
-        labeled_list = None
-        child_element = self.find(element, key)
-        if child_element is not None:
-            labeled_list = LabeledList()
-            self.readPaginateable(child_element, labeled_list)
-            indent_sample = self.find(child_element, "INDENT-SAMPLE")
-            if indent_sample is not None:
-                indent_sample_obj = IndentSample()
-                self.readIndentSample(indent_sample, indent_sample_obj)
-                labeled_list.setIndentSample(indent_sample_obj)
-            for labeled_item in self.findall(child_element, "LABELED-ITEM"):
-                labeled_item_obj = LabeledItem()
-                self.readLabeledItem(labeled_item, labeled_item_obj)
-                labeled_list.addLabeledItem(labeled_item_obj)
-            self.readVariationPointCapable(child_element, labeled_list)
-        return labeled_list
+    def readLabeledList(self, element: ET.Element, labeled_list: LabeledList):
+        self.readPaginateable(element, labeled_list)
+        indent_sample = self.find(element, "INDENT-SAMPLE")
+        if indent_sample is not None:
+            indent_sample_obj = IndentSample()
+            self.readIndentSample(indent_sample, indent_sample_obj)
+            labeled_list.setIndentSample(indent_sample_obj)
+        for labeled_item in self.findall(element, "LABELED-ITEM"):
+            labeled_item_obj = LabeledItem()
+            self.readLabeledItem(labeled_item, labeled_item_obj)
+            labeled_list.addLabeledItem(labeled_item_obj)
+        self.readVariationPointCapable(element, labeled_list)
 
     def getLOverviewParagraphs(self, element: ET.Element, key: str) -> List[LOverviewParagraph]:
         results = []
@@ -8131,19 +8096,14 @@ class ARXMLParser(AbstractARXMLParser):
             self.readMsrQueryArg(msr_query_arg, msr_query_arg_obj)
             msr_query_props.addMsrQueryArg(msr_query_arg_obj)
 
-    def getMsrQueryP2(self, element: ET.Element, key: str) -> Optional[MsrQueryP2]:
-        msr_query_p2 = None
-        child_element = self.find(element, key)
-        if child_element is not None:
-            msr_query_p2 = MsrQueryP2()
-            self.readARObject(child_element, msr_query_p2)
-            msr_query_props = self.find(child_element, "MSR-QUERY-PROPS")
-            if msr_query_props is not None:
-                msr_query_props_obj = MsrQueryProps()
-                self.readMsrQueryProps(msr_query_props, msr_query_props_obj)
-                msr_query_p2.setMsrQueryProps(msr_query_props_obj)
-            msr_query_p2.setMsrQueryResultP2(self.getDocumentationBlock(child_element, "MSR-QUERY-RESULT-P-2"))
-        return msr_query_p2
+    def readMsrQueryP2(self, element: ET.Element, msr_query_p2: MsrQueryP2):
+        self.readARObject(element, msr_query_p2)
+        msr_query_props = self.find(element, "MSR-QUERY-PROPS")
+        if msr_query_props is not None:
+            msr_query_props_obj = MsrQueryProps()
+            self.readMsrQueryProps(msr_query_props, msr_query_props_obj)
+            msr_query_p2.setMsrQueryProps(msr_query_props_obj)
+        msr_query_p2.setMsrQueryResultP2(self.getDocumentationBlock(element, "MSR-QUERY-RESULT-P-2"))
 
     def getMlFormula(self, element: ET.Element, key: str) -> Optional[MlFormula]:
         formula = None
@@ -8174,11 +8134,27 @@ class ARXMLParser(AbstractARXMLParser):
             block.addList(list)
         for figure in self.getMlFigures(element, "FIGURE"):
             block.addFigure(figure)
-        block.setDefList(self.getDefList(element, "DEF-LIST"))
+        def_list_element = self.find(element, "DEF-LIST")
+        if def_list_element is not None:
+            def_list = DefList()
+            self.readDefList(def_list_element, def_list)
+            block.setDefList(def_list)
         block.setFormula(self.getMlFormula(element, "FORMULA"))
-        block.setLabeledList(self.getLabeledList(element, "LABELED-LIST"))
-        block.setMsrQueryP2(self.getMsrQueryP2(element, "MSR-QUERY-P-2"))
-        block.setNote(self.getNote(element, "NOTE"))
+        labeled_list_element = self.find(element, "LABELED-LIST")
+        if labeled_list_element is not None:
+            labeled_list = LabeledList()
+            self.readLabeledList(labeled_list_element, labeled_list)
+            block.setLabeledList(labeled_list)
+        msr_query_p2_element = self.find(element, "MSR-QUERY-P-2")
+        if msr_query_p2_element is not None:
+            msr_query_p2 = MsrQueryP2()
+            self.readMsrQueryP2(msr_query_p2_element, msr_query_p2)
+            block.setMsrQueryP2(msr_query_p2)
+        note_element = self.find(element, "NOTE")
+        if note_element is not None:
+            note = Note()
+            self.readNote(note_element, note)
+            block.setNote(note)
         structured_req_element = self.find(element, "STRUCTURED-REQ")
         if structured_req_element is not None:
             short_name_element = self.find(structured_req_element, "SHORT-NAME")
@@ -8340,7 +8316,11 @@ class ARXMLParser(AbstractARXMLParser):
                 sw_data_def_props.setBaseTypeRef(self.getChildElementOptionalRefType(conditional_tag, "BASE-TYPE-REF"))
                 sw_data_def_props.setSwCalibrationAccess(self.getChildElementOptionalEnumValue(conditional_tag, "SW-CALIBRATION-ACCESS", SwCalibrationAccessEnum))
                 sw_data_def_props.setSwCalprmAxisSet(self.getSwCalprmAxisSet(conditional_tag, "SW-CALPRM-AXIS-SET"))
-                sw_data_def_props.setSwTextProps(self.getSwTextProps(conditional_tag, "SW-TEXT-PROPS"))
+                sw_text_props_element = self.find(conditional_tag, "SW-TEXT-PROPS")
+                if sw_text_props_element is not None:
+                    sw_text_props = SwTextProps()
+                    self.readSwTextProps(sw_text_props_element, sw_text_props)
+                    sw_data_def_props.setSwTextProps(sw_text_props)
                 self.readSwComparisonVariables(conditional_tag, sw_data_def_props)
                 sw_data_def_props.setCompuMethodRef(self.getChildElementOptionalRefType(conditional_tag, "COMPU-METHOD-REF"))
                 sw_data_def_props.setDataConstrRef(self.getChildElementOptionalRefType(conditional_tag, "DATA-CONSTR-REF"))
@@ -8904,16 +8884,11 @@ class ARXMLParser(AbstractARXMLParser):
             return acknowledge
         return None
 
-    def getTransmissionComSpecProps(self, element: ET.Element, key: str) -> Optional[TransmissionComSpecProps]:
-        child_element = self.find(element, key)
-        if child_element is not None:
-            props = TransmissionComSpecProps()
-            self.readARObject(child_element, props)
-            props.setDataUpdatePeriod(self.getChildElementOptionalTimeValue(child_element, "DATA-UPDATE-PERIOD"))
-            props.setMinimumSendInterval(self.getChildElementOptionalTimeValue(child_element, "MINIMUM-SEND-INTERVAL"))
-            props.setTransmissionMode(self.getChildElementOptionalEnumValue(child_element, "TRANSMISSION-MODE", TransmissionModeDefinitionEnum))
-            return props
-        return None
+    def readTransmissionComSpecProps(self, element: ET.Element, props: TransmissionComSpecProps):
+        self.readARObject(element, props)
+        props.setDataUpdatePeriod(self.getChildElementOptionalTimeValue(element, "DATA-UPDATE-PERIOD"))
+        props.setMinimumSendInterval(self.getChildElementOptionalTimeValue(element, "MINIMUM-SEND-INTERVAL"))
+        props.setTransmissionMode(self.getChildElementOptionalEnumValue(element, "TRANSMISSION-MODE", TransmissionModeDefinitionEnum))
 
     def readSenderComSpec(self, element: ET.Element, com_spec: SenderComSpec):
         self.readPPortComSpec(element, com_spec)
@@ -8925,7 +8900,11 @@ class ARXMLParser(AbstractARXMLParser):
         com_spec.setHandleOutOfRange(self.getChildElementOptionalEnumValue(element, "HANDLE-OUT-OF-RANGE", HandleOutOfRangeEnum))
         com_spec.setNetworkRepresentation(self.getSwDataDefProps(element, "NETWORK-REPRESENTATION"))
         com_spec.setTransmissionAcknowledge(self.readTransmissionAcknowledgementRequest(element))
-        com_spec.setTransmissionProps(self.getTransmissionComSpecProps(element, "TRANSMISSION-PROPS"))
+        transmission_props_element = self.find(element, "TRANSMISSION-PROPS")
+        if transmission_props_element is not None:
+            transmission_props = TransmissionComSpecProps()
+            self.readTransmissionComSpecProps(transmission_props_element, transmission_props)
+            com_spec.setTransmissionProps(transmission_props)
         com_spec.setUsesEndToEndProtection(self.getChildElementOptionalBooleanValue(element, "USES-END-TO-END-PROTECTION"))
 
     def readNonqueuedSenderComSpec(self, element: ET.Element, com_spec: NonqueuedSenderComSpec):
@@ -9191,7 +9170,9 @@ class ARXMLParser(AbstractARXMLParser):
             self.readTopic1(topic_element, topic1)
         msr_query_topic1_element = self.find(element, "MSR-QUERY-TOPIC-1")
         if msr_query_topic1_element is not None:
-            topic_or_msr_query.setMsrQueryTopic1(self.readMsrQueryTopic1(msr_query_topic1_element, parent))
+            msr_query_topic1 = MsrQueryTopic1()
+            self.readMsrQueryTopic1(msr_query_topic1_element, msr_query_topic1)
+            topic_or_msr_query.setMsrQueryTopic1(msr_query_topic1)
         return topic_or_msr_query
 
     def readPredefinedChapter(self, element: ET.Element) -> PredefinedChapter:
@@ -9325,15 +9306,16 @@ class ARXMLParser(AbstractARXMLParser):
         if msr_query_p1_element is not None or topic_content_element is not None or has_inline_topic_content:
             result = TopicContentOrMsrQuery()
             if msr_query_p1_element is not None:
-                result.setMsrQueryP1(self.readMsrQueryP1(msr_query_p1_element, parent))
+                msr_query_p1 = MsrQueryP1()
+                self.readMsrQueryP1(msr_query_p1_element, msr_query_p1)
+                result.setMsrQueryP1(msr_query_p1)
             if topic_content_element is not None:
                 result.setTopicContent(self.readTopicContent(topic_content_element, parent))
             elif has_inline_topic_content:
                 result.setTopicContent(self.readTopicContent(element, parent))
         return result
 
-    def readMsrQueryP1(self, element: ET.Element, parent: ARObject) -> MsrQueryP1:
-        msr_query_p1 = MsrQueryP1()
+    def readMsrQueryP1(self, element: ET.Element, msr_query_p1: MsrQueryP1):
         self.readPaginateable(element, msr_query_p1)
         msr_query_props = self.find(element, "MSR-QUERY-PROPS")
         if msr_query_props is not None:
@@ -9345,13 +9327,6 @@ class ARXMLParser(AbstractARXMLParser):
             msr_query_p1.setMsrQueryResultP1(self.readTopicContent(topic_content, msr_query_p1))
         elif self._hasTopicContent(element):
             msr_query_p1.setMsrQueryResultP1(self.readTopicContent(element, msr_query_p1))
-        return msr_query_p1
-
-    def getMsrQueryP1(self, element: ET.Element, key: str) -> Optional[MsrQueryP1]:
-        child_element = self.find(element, key)
-        if child_element is None:
-            return None
-        return self.readMsrQueryP1(child_element, cast(ARObject, None))
 
     def readTopicContent(self, element: ET.Element, parent: ARObject) -> TopicContent:
         topic_content = TopicContent()
@@ -9383,8 +9358,7 @@ class ARXMLParser(AbstractARXMLParser):
             topic1.setTopicContent(topic_content_or_msr_query)
         return topic1
 
-    def readMsrQueryTopic1(self, element: ET.Element, parent: Chapter) -> MsrQueryTopic1:
-        msr_query_topic1 = MsrQueryTopic1()
+    def readMsrQueryTopic1(self, element: ET.Element, msr_query_topic1: MsrQueryTopic1):
         self.readPaginateable(element, msr_query_topic1)
         msr_query_props = self.find(element, "MSR-QUERY-PROPS")
         if msr_query_props is not None:
@@ -9396,14 +9370,6 @@ class ARXMLParser(AbstractARXMLParser):
             result = MsrQueryResultTopic1()
             msr_query_topic1.setMsrQueryResultTopic1(result)
             self.readMsrQueryResultTopic1Content(msr_query_result_topic1, result)
-        return msr_query_topic1
-
-    def getMsrQueryTopic1(self, element: ET.Element, key: str) -> Optional[MsrQueryTopic1]:
-        result = None
-        child_element = self.find(element, key)
-        if child_element is not None:
-            result = self.readMsrQueryTopic1(child_element, cast(Chapter, None))
-        return result
 
     def readMsrQueryResultChapterContent(self, element: ET.Element, result: MsrQueryResultChapter):
         self.readARObject(element, result)
@@ -13858,18 +13824,14 @@ class ARXMLParser(AbstractARXMLParser):
                 else:
                     self.notImplemented("Unsupported DiagnosticEnvConditionFormulaPart <%s>" % tag_name)
 
-    def getDiagnosticEnvConditionFormula(self, element: ET.Element, key: str) -> Optional[DiagnosticEnvConditionFormula]:
-        formula = None
-        child_element = self.find(element, key)
-        if child_element is not None:
-            formula = DiagnosticEnvConditionFormula()
-            self.readDiagnosticEnvConditionFormula(child_element, formula)
-        return formula
-
     def readDiagnosticEnvironmentalCondition(self, element: ET.Element, condition: DiagnosticEnvironmentalCondition):
         self.logger.debug("Read DiagnosticEnvironmentalCondition <%s>" % condition.getShortName())
         self.readIdentifiable(element, condition)
-        condition.setFormula(self.getDiagnosticEnvConditionFormula(element, "FORMULA"))
+        formula_element = self.find(element, "FORMULA")
+        if formula_element is not None:
+            formula = DiagnosticEnvConditionFormula()
+            self.readDiagnosticEnvConditionFormula(formula_element, formula)
+            condition.setFormula(formula)
         mode_elements_element = self.find(element, "MODE-ELEMENTS")
         if mode_elements_element is not None:
             for child_element in mode_elements_element:
@@ -22489,7 +22451,11 @@ class ARXMLParser(AbstractARXMLParser):
             self.detectNamespace(root)
             self.getAUTOSARInfo(root, document)
             document.setAdminData(self.readAdminData(root, AdminData()))
-            document.setFileInfoComment(self.getFileInfoComment(root, "FILE-INFO-COMMENT"))
+            file_info_comment_element = self.find(root, "FILE-INFO-COMMENT")
+            if file_info_comment_element is not None:
+                file_info_comment = FileInfoComment()
+                self.readFileInfoComment(file_info_comment_element, file_info_comment)
+                document.setFileInfoComment(file_info_comment)
             document.setIntroduction(self.getDocumentationBlock(root, "INTRODUCTION"))
             self.readARPackages(root, cast(ARPackage, document))
 

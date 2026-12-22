@@ -8,6 +8,7 @@ presence.
 
 import xml.etree.ElementTree as ET
 
+from armodel.models.M2.MSR.Documentation.BlockElements import DocumentationBlock
 from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import DefList
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -27,7 +28,8 @@ class TestDefListParser:
             "</DEF-LIST>"
         )
 
-        def_list = parser.getDefList(element, "DEF-LIST")
+        def_list = DefList()
+        parser.readDefList(parser.find(element, "DEF-LIST"), def_list)
 
         assert isinstance(def_list, DefList)
         assert def_list.getChecksum().getValue() == "CSUM"
@@ -45,7 +47,8 @@ class TestDefListParser:
         parser = ARXMLParser()
         element = _block("<DEF-LIST><VARIATION-POINT><SHORT-LABEL>LISTVP</SHORT-LABEL></VARIATION-POINT></DEF-LIST>")
 
-        def_list = parser.getDefList(element, "DEF-LIST")
+        def_list = DefList()
+        parser.readDefList(parser.find(element, "DEF-LIST"), def_list)
 
         assert def_list.getVariationPoint().getShortLabel().getValue() == "LISTVP"
         assert def_list.getDefItems() == []
@@ -54,7 +57,9 @@ class TestDefListParser:
         """An empty <DEF-LIST/> reads with no entries and unset inherited attributes (all are minOccurs=0 in the XSD)."""
         parser = ARXMLParser()
 
-        def_list = parser.getDefList(_block("<DEF-LIST/>"), "DEF-LIST")
+        element = _block("<DEF-LIST/>")
+        def_list = DefList()
+        parser.readDefList(parser.find(element, "DEF-LIST"), def_list)
 
         assert isinstance(def_list, DefList)
         assert def_list.getDefItems() == []
@@ -67,11 +72,14 @@ class TestDefListParser:
         assert def_list.getVariationPoint() is None
 
     def test_read_absent_def_list_returns_none(self):
-        """No DEF-LIST child ⇒ None (the optional-aggregate contract)."""
+        """No DEF-LIST child ⇒ the DocumentationBlock aggregate stays None (the optional-aggregate contract)."""
         parser = ARXMLParser()
         element = _block('<P><L-1 L="EN">text</L-1></P>')
 
-        assert parser.getDefList(element, "DEF-LIST") is None
+        block = DocumentationBlock()
+        parser.readDocumentationBlockContent(element, block)
+
+        assert block.getDefList() is None
 
     def test_read_def_list_through_documentation_block(self):
         """The consumer path DocumentationBlock.defList populates the DEF-LIST through readDefList (Rule 0001.7)."""

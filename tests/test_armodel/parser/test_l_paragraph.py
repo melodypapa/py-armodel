@@ -1,13 +1,16 @@
 import xml.etree.ElementTree as ET
 
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LParagraph
+from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 
 
 class TestReadLParagraph:
     def test_reads_value_language_and_mixed_content(self, parser):
         element = ET.fromstring('<P xmlns="http://autosar.org/schema/r4.0">' '<L-1 L="en">text<TT>term</TT></L-1>' "</P>")
 
-        paragraphs = parser.getLParagraphs(element, "L-1")
+        paragraph = MultiLanguageParagraph()
+        parser.readLParagraphs(element, paragraph)
+        paragraphs = paragraph.getL1s()
 
         assert len(paragraphs) == 1
         l1 = paragraphs[0]
@@ -20,7 +23,9 @@ class TestReadLParagraph:
     def test_reads_footnote(self, parser):
         element = ET.fromstring('<P xmlns="http://autosar.org/schema/r4.0">' "<L-1>text<FT>footnote</FT></L-1>" "</P>")
 
-        paragraphs = parser.getLParagraphs(element, "L-1")
+        paragraph = MultiLanguageParagraph()
+        parser.readLParagraphs(element, paragraph)
+        paragraphs = paragraph.getL1s()
 
         assert len(paragraphs) == 1
         assert paragraphs[0].getFt() is not None
@@ -29,7 +34,9 @@ class TestReadLParagraph:
     def test_reads_empty_optional_content(self, parser):
         element = ET.fromstring('<P xmlns="http://autosar.org/schema/r4.0"><L-1/></P>')
 
-        paragraphs = parser.getLParagraphs(element, "L-1")
+        paragraph = MultiLanguageParagraph()
+        parser.readLParagraphs(element, paragraph)
+        paragraphs = paragraph.getL1s()
 
         assert len(paragraphs) == 1
         l1 = paragraphs[0]

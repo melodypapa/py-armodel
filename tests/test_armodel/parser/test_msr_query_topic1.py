@@ -2,6 +2,8 @@
 
 import xml.etree.ElementTree as ET
 
+from armodel.models.M2.MSR.Documentation.Chapters import TopicOrMsrQuery
+from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryTopic1
 from armodel.parser.arxml_parser import ARXMLParser
 
 
@@ -16,7 +18,8 @@ class TestMsrQueryTopic1Parser:
             "</MSR-QUERY-TOPIC-1></PARENT>"
         )
 
-        result = parser.getMsrQueryTopic1(element, "MSR-QUERY-TOPIC-1")
+        result = MsrQueryTopic1()
+        parser.readMsrQueryTopic1(parser.find(element, "MSR-QUERY-TOPIC-1"), result)
 
         assert result is not None
         assert result.getChecksum().getValue() == "checksum"
@@ -32,7 +35,8 @@ class TestMsrQueryTopic1Parser:
         parser = ARXMLParser()
         element = ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0"><MSR-QUERY-TOPIC-1/></PARENT>')
 
-        result = parser.getMsrQueryTopic1(element, "MSR-QUERY-TOPIC-1")
+        result = MsrQueryTopic1()
+        parser.readMsrQueryTopic1(parser.find(element, "MSR-QUERY-TOPIC-1"), result)
 
         assert result is not None
         assert result.getMsrQueryProps() is None
@@ -42,4 +46,6 @@ class TestMsrQueryTopic1Parser:
         parser = ARXMLParser()
         element = ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0"/>')
 
-        assert parser.getMsrQueryTopic1(element, "MSR-QUERY-TOPIC-1") is None
+        query = TopicOrMsrQuery()
+        parser.readTopicOrMsrQuery(element, None, query)
+        assert query.getMsrQueryTopic1() is None

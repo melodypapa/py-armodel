@@ -7,7 +7,7 @@ mixin — asserting field values and the concrete type, not just wrapper presenc
 
 import xml.etree.ElementTree as ET
 
-from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import LabeledItem
+from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import LabeledItem, LabeledList
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "{http://autosar.org/schema/r4.0}"
@@ -58,11 +58,13 @@ class TestLabeledItemParser:
         assert contents.getPs() == []
 
     def test_read_labeled_item_through_labeled_list(self):
-        """The consumer path getLabeledList populates each LABELED-ITEM through getLabeledItem (Rule 0001.7)."""
+        """The consumer path readLabeledList populates each LABELED-ITEM through readLabeledItem (Rule 0001.7)."""
         parser = ARXMLParser()
         element = _block('<LABELED-LIST><LABELED-ITEM HELP-ENTRY="li1"><ITEM-LABEL><L-2 L="EN">lbl1</L-2></ITEM-LABEL>' '<P><L-1 L="EN">c1</L-1></P></LABELED-ITEM></LABELED-LIST>')
 
-        items = parser.getLabeledList(element, "LABELED-LIST").getLabeledItems()
+        labeled_list = LabeledList()
+        parser.readLabeledList(parser.find(element, "LABELED-LIST"), labeled_list)
+        items = labeled_list.getLabeledItems()
 
         assert len(items) == 1
         assert items[0].getHelpEntry().getValue() == "li1"
