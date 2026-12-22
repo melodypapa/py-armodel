@@ -181,6 +181,12 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
           `notImplemented` anywhere in the loop body counts. Warns while the
           backlog remains.
 
+  KEYED    keyed `get<Cls>(element, key)` / `set<Cls>(element, key, value)`
+          helpers in the parser/writer are only for classes with no SHORT-NAME
+          (Rule 0037). A `Referrable` child is created by its aggregator's
+          `createXxx(short_name)` and filled/emitted by `read<Cls>` /
+          `write<Cls>`. Fixed-tag setters without a `key` are exempt.
+
   XSD-REMOVED
            every `atp.Status="removed"` element of the class's XSD group is a
            **legacy member that must be modeled** (Rule 0015/0019): the release
@@ -2273,6 +2279,57 @@ def check_dispatch(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, 
         rep.ok("DISPATCH", "no silent-skip dispatch helper for %s" % cls)
 
 
+
+def _keyed_in(source: str, filename: str) -> Dict[str, List[str]]:
+    """Index keyed get/set helpers whose class has a SHORT-NAME in this source."""
+    hits: Dict[str, List[str]] = {}
+    bm = _model_base_map()
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return hits
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.FunctionDef):
+            continue
+        for prefix in ("get", "set"):
+            if not node.name.startswith(prefix):
+                continue
+            cls_name = node.name[len(prefix) :]
+            if not cls_name or cls_name not in bm or not _has_short_name(cls_name, bm):
+                continue
+            if any(a.arg == "key" for a in node.args.args[1:]):
+                hits.setdefault(cls_name, []).append("%s:%d (%s)" % (filename, node.lineno, node.name))
+    return hits
+
+
+@lru_cache(maxsize=None)
+def _keyed_short_name_helpers() -> Dict[str, List[str]]:
+    """Rule 0037: keyed get<Cls>/set<Cls> helpers are only for classes without a SHORT-NAME.
+
+    A `Referrable` child is created by its aggregator's `createXxx(short_name)`
+    and filled/emitted by `read<Cls>` / `write<Cls>` (Rule 0001.6 / 0033).
+    Fixed-tag setters (`setShortName`, `setApplicationArrayElement`) have no
+    `key` parameter and are not keyed children.
+    """
+    hits: Dict[str, List[str]] = {}
+    for path in (PARSER, WRITER, BASE_WRITER_R4X, ABSTRACT_PARSER):
+        if path.is_file():
+            for cls_name, places in _keyed_in(read(path), path.name).items():
+                hits.setdefault(cls_name, []).extend(places)
+    return hits
+
+
+def check_keyed(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, List[str]]] = None) -> None:
+    """Rule 0037: keyed get/set helpers are only for classes without a short name."""
+    if enum or not _has_short_name(cls, _model_base_map()):
+        rep.ok("KEYED", "enum or class without SHORT-NAME — keyed get/set is the correct family")
+        return
+    hits = (index if index is not None else _keyed_short_name_helpers()).get(cls, [])
+    if hits:
+        rep.warn("KEYED", "%s has a SHORT-NAME but uses keyed get/set helper(s) at %s; keyed get/set is only for classes with no short name — use create%s(short_name) + read%s/write%s (Rule 0037)" % (cls, ", ".join(hits), cls, cls, cls))
+    else:
+        rep.ok("KEYED", "no keyed get/set helper on short-name class %s" % cls)
+
 def check_write_order(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
     """Rule 0001.11: writer XML emission order must follow the XSD group sequence."""
     if enum:
@@ -3234,6 +3291,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_pairing(rep, cls, enum)
     check_parent(rep, cls, enum)
     check_dispatch(rep, cls, enum)
+    check_keyed(rep, cls, enum)
     check_write_order(rep, cls, enum, blk_lines)
     check_xsd_members(rep, cls, enum, blk_lines)
     check_xsd_removed(rep, cls, node, enum, blk_lines)

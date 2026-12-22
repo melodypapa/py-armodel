@@ -80,6 +80,7 @@ Rule 0016 use).
 - Rule 0034 — Cross-side prefix parity
 - Rule 0035 — Parser parent is the enclosing object
 - Rule 0036 — Unsupported dispatch must be reported
+- Rule 0037 — Keyed get/set only for classes without SHORT-NAME
 
 ---
 
@@ -887,6 +888,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 35 | The parser and writer helpers share a prefix family — `read<Cls>` ↔ `write<Cls>` and `get<Cls>` ↔ `set<Cls>`; a cross pair or stray double helper is fixed | 0034 | PAIRING | 5, 6 |
 | 36 | The parser never constructs a `Referrable` child with `AUTOSAR.getInstance()`, `None`, or an empty short name; `createXxx(short_name)` from the enclosing object sets the parent and the real SHORT-NAME | 0035 | PARENT | 5 |
 | 37 | A dispatch loop over tags/types reaches `self.notImplemented(...)` for an unsupported case — no `else: continue` or silent fallthrough | 0036 | DISPATCH | 5, 6 |
+| 38 | Keyed `get<Cls>(element, key)` / `set<Cls>(element, key, value)` helpers are used only for classes with no SHORT-NAME; short-name children use `createXxx(short_name)` + `readXxx`/`writeXxx` | 0037 | KEYED | 5, 6 |
 
 **Reading the table:**
 
@@ -3085,3 +3087,32 @@ tag/type dispatch chains that contain no `notImplemented`; a clean class emits
 Parser/writer raise-mode and warning-mode coverage:
 `tests/test_armodel/parser/test_unsupported_dispatch.py` and
 `tests/test_armodel/writer/test_unsupported_dispatch.py`.
+
+
+---
+
+## Rule 0037 — Keyed get/set only for classes without SHORT-NAME *(added after the helper-shape sweep, 2026-12-22)*
+
+The keyed child family is defined by its parameter shape (Rule 0033):
+
+| Family | Parser side | Writer side | Applies to |
+|---|---|---|---|
+| Whole object | `read<Cls>(element, obj)` | `write<Cls>(element, obj)` | classes with a SHORT-NAME (`Referrable` in MRO) |
+| Keyed child | `get<Cls>(element, key)` | `set<Cls>(element, key, value)` | classes with **no** SHORT-NAME (plain `ARObject`/value object) |
+
+A `Referrable` child gets its parent and real `SHORT-NAME` from its aggregator's
+`createXxx(short_name)` factory (Rule 0001.6), then `read<Cls>` / `write<Cls>`
+fill or emit it. A keyed `get<Cls>`/`set<Cls>` for such a class drops the
+containment link and fabricates a root-level `fullName` — the same defect class
+as Rule 0035, reached from the other side.
+
+Fixed-tag setters (`setShortName` → `SHORT-NAME`, `setApplicationArrayElement`
+→ `ELEMENT`) have no `key` parameter and are exempt; they are not keyed child
+helpers. A `get<Cls>` with a `key` that fills a passed instance is a fill helper
+misnamed `get` (Rule 0033) and is reported by `PREFIX`, not `KEYED`.
+
+**Mechanical.** `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`
+emits `KEYED` (WARN while the backlog remains) with file:line when a keyed
+`get<Cls>`/`set<Cls>` helper targets a class whose MRO reaches `Referrable`;
+a clean class emits `ok`. Regression tests:
+`tests/test_scripts/test_audit_class_keyed.py`.
