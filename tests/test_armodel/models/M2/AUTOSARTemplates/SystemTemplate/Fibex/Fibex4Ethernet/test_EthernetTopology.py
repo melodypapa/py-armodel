@@ -19,7 +19,9 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.TagWithOptionalValue import TagWithOptionalValue
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import (
     CouplingPort,
+    CouplingPortAsynchronousTrafficShaper,
     CouplingPortConnection,
+    CouplingPortCreditBasedShaper,
     CouplingPortDetails,
     CouplingPortFifo,
     CouplingPortRatePolicy,
@@ -200,15 +202,17 @@ class TestEthernetTopology:
         result = fifo.setMinimumFifoLength(None)
         assert fifo.getMinimumFifoLength() == 1024
 
-        # Test setting shaper with method chaining
-        shaper = MockParent()
-        result = fifo.setShaper(shaper)
+        # Test the concrete shaper factories
+        shaper = fifo.createCouplingPortCreditBasedShaper("Cbs1")
+        assert isinstance(shaper, CouplingPortCreditBasedShaper)
         assert fifo.getShaper() is shaper
-        assert result == fifo  # Test method chaining
-
-        # None no-op for shaper
-        result = fifo.setShaper(None)
-        assert fifo.getShaper() is shaper
+        assert shaper.getParent() is fifo
+        assert shaper.getShortName() == "Cbs1"
+        assert fifo.createCouplingPortCreditBasedShaper("Cbs1") is shaper
+        ats = fifo.createCouplingPortAsynchronousTrafficShaper("Ats1")
+        assert isinstance(ats, CouplingPortAsynchronousTrafficShaper)
+        assert ats.getParent() is fifo
+        assert fifo.createCouplingPortAsynchronousTrafficShaper("Ats1") is ats
 
     def test_coupling_port_fifo_removed_members(self):
         """
@@ -229,7 +233,13 @@ class TestEthernetTopology:
         assert inspect.cleandoc(CouplingPortFifo.getMinimumFifoLength.__doc__).strip() == minimum_note
         assert inspect.cleandoc(CouplingPortFifo.setMinimumFifoLength.__doc__).strip() == minimum_note + "\nA None value is a no-op and does not overwrite an existing minimumFifoLength."
         assert inspect.cleandoc(CouplingPortFifo.getShaper.__doc__).strip() == shaper_note
-        assert inspect.cleandoc(CouplingPortFifo.setShaper.__doc__).strip() == shaper_note + "\nA None value is a no-op and does not overwrite an existing shaper."
+        for factory, subtype in (
+            (CouplingPortFifo.createCouplingPortAsynchronousTrafficShaper, "CouplingPortAsynchronousTrafficShaper"),
+            (CouplingPortFifo.createCouplingPortCreditBasedShaper, "CouplingPortCreditBasedShaper"),
+        ):
+            assert inspect.cleandoc(factory.__doc__).strip() == (
+                shaper_note + "\n\nArgs:\n    short_name: The short name of the %s\n\nReturns:\n    The created (or existing) CouplingPortAbstractShaper" % subtype
+            )
 
     def test_coupling_port_fifo_member_order_matches_spec(self):
         """Member order matches the Table 3.68 (p.124) displayed order."""

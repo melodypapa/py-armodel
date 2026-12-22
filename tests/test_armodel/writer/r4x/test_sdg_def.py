@@ -22,14 +22,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RefType,
     RegularExpression,
 )
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.SpecialDataDef import (
-    SdgAggregationWithVariation,
-    SdgForeignReference,
-    SdgForeignReferenceWithVariation,
-    SdgPrimitiveAttribute,
-    SdgPrimitiveAttributeWithVariation,
-    SdgReference,
-)
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
@@ -58,34 +50,28 @@ class TestSdgDefRoundTrip:
         sdg_class.setExtendsMetaClass(MetaClassName().setValue("ArPackage"))
         sdg_class.setCaption(Boolean().setValue(True))
 
-        prim = SdgPrimitiveAttribute(sdg_class, "Severity")
+        prim = sdg_class.createSdgPrimitiveAttribute("Severity")
         prim.setGid(NameToken().setValue("SEVERITY"))
         prim.setMax(Limit().setValue("3"))
         prim.setMaxLength(PositiveInteger().setValue(16))
         prim.setPattern(RegularExpression().setValue("critical|significant|minor|low"))
-        sdg_class.addAttribute(prim)
 
-        prim_wv = SdgPrimitiveAttributeWithVariation(sdg_class, "VarAttr")
+        prim_wv = sdg_class.createSdgPrimitiveAttributeWithVariation("VarAttr")
         prim_wv.setVariation(Boolean().setValue(False))
         prim_wv.addValidBindingTime(FullBindingTimeEnum().setValue(FullBindingTimeEnum.POST_BUILD))
-        sdg_class.addAttribute(prim_wv)
 
-        sdg_ref = SdgReference(sdg_class, "ClassRef")
+        sdg_ref = sdg_class.createSdgReference("ClassRef")
         sdg_ref.setDestSdgRef(RefType().setValue("/AUTOSAR/SdgDefs/MySdgDef/MySdgClass").setDest("SDG-CLASS"))
-        sdg_class.addAttribute(sdg_ref)
 
-        agg = SdgAggregationWithVariation(sdg_class, "SubSdg")
+        agg = sdg_class.createSdgAggregationWithVariation("SubSdg")
         agg.setGid(NameToken().setValue("SUB-SDG"))
         agg.setSubSdgRef(RefType().setValue("/AUTOSAR/SdgDefs/MySdgDef/MySdgClass").setDest("SDG-CLASS"))
-        sdg_class.addAttribute(agg)
 
-        fref = SdgForeignReference(sdg_class, "PackageRef")
+        fref = sdg_class.createSdgForeignReference("PackageRef")
         fref.setDestMetaClass(MetaClassName().setValue("ARPackage"))
-        sdg_class.addAttribute(fref)
 
-        fref_wv = SdgForeignReferenceWithVariation(sdg_class, "PackageRefWV")
+        fref_wv = sdg_class.createSdgForeignReferenceWithVariation("PackageRefWV")
         fref_wv.setDestMetaClass(MetaClassName().setValue("ARPackage"))
-        sdg_class.addAttribute(fref_wv)
 
         sdg_class.addSdgConstraintRef(RefType().setValue("/AUTOSAR/MyConstraint").setDest("TRACEABLE-TEXT"))
 

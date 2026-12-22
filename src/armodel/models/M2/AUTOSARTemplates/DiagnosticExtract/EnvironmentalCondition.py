@@ -9,7 +9,11 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import AREnum, PositiveInteger
 
 if TYPE_CHECKING:
-    from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import DiagnosticCompareTypeEnum
+    from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import (
+        DiagnosticCompareTypeEnum,
+        DiagnosticEnvBswModeElement,
+        DiagnosticEnvSwcModeElement,
+    )
 
 
 class DiagnosticLogicalOperatorEnum(AREnum):
@@ -192,8 +196,10 @@ class DiagnosticEnvironmentalCondition(DiagnosticCommonElement):
     # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getFormula        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setFormula        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getModeElements   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11  (MODE-ELEMENTS choice dispatch; DIAGNOSTIC-ENV-BSW-MODE-ELEMENT alternative pending its own sync)
-    # [x] addModeElement    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11  (ditto)
+    # [x] getModeElements   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] createDiagnosticEnvSwcModeElement [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createDiagnosticEnvBswModeElement [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # MODE-ELEMENTS is a choice dispatch; both concrete alternatives are synced.
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
@@ -226,12 +232,40 @@ class DiagnosticEnvironmentalCondition(DiagnosticCommonElement):
         """
         return self.modeElements
 
-    def addModeElement(self, mode_element: Optional[DiagnosticEnvModeElement]):
+    def createDiagnosticEnvSwcModeElement(self, short_name: str) -> DiagnosticEnvSwcModeElement:
         """
         This aggregation contains a representation of ModeDeclarations in the context of a DiagnosticEnvironmentalCondition.
 
-        A None value is a no-op and does not extend the modeElements list.
+        Args:
+            short_name: The short name of the DiagnosticEnvSwcModeElement
+
+        Returns:
+            The created (or existing) DiagnosticEnvModeElement
         """
-        if mode_element is not None:
-            self.modeElements.append(mode_element)
-        return self
+        from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import DiagnosticEnvSwcModeElement
+
+        for mode_element in self.modeElements:
+            if isinstance(mode_element, DiagnosticEnvSwcModeElement) and mode_element.getShortName() == short_name:
+                return mode_element
+        mode_element = DiagnosticEnvSwcModeElement(self, short_name)
+        self.modeElements.append(mode_element)
+        return mode_element
+
+    def createDiagnosticEnvBswModeElement(self, short_name: str) -> DiagnosticEnvBswModeElement:
+        """
+        This aggregation contains a representation of ModeDeclarations in the context of a DiagnosticEnvironmentalCondition.
+
+        Args:
+            short_name: The short name of the DiagnosticEnvBswModeElement
+
+        Returns:
+            The created (or existing) DiagnosticEnvModeElement
+        """
+        from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import DiagnosticEnvBswModeElement
+
+        for mode_element in self.modeElements:
+            if isinstance(mode_element, DiagnosticEnvBswModeElement) and mode_element.getShortName() == short_name:
+                return mode_element
+        mode_element = DiagnosticEnvBswModeElement(self, short_name)
+        self.modeElements.append(mode_element)
+        return mode_element

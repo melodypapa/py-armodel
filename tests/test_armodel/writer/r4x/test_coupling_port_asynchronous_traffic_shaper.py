@@ -44,11 +44,11 @@ def parser():
 def _new_details_with_ats_shaper():
     details = CouplingPortDetails()
     fifo = details.createCouplingPortFifo("Fifo1")
-    shaper = CouplingPortAsynchronousTrafficShaper(fifo, "AtsShaper")
+    shaper = fifo.createCouplingPortAsynchronousTrafficShaper("AtsShaper")
+    assert isinstance(shaper, CouplingPortAsynchronousTrafficShaper)
     shaper.setCommittedBurstSize(PositiveInteger().setValue("12500"))
     shaper.setCommittedInformationRate(PositiveInteger().setValue("1000000"))
     shaper.setTrafficShaperGroupRef(RefType().setValue("/Cluster/SwitchAsynchronousTrafficShaperGroupEntry").setDest("SWITCH-ASYNCHRONOUS-TRAFFIC-SHAPER-GROUP-ENTRY"))
-    fifo.setShaper(shaper)
     return details
 
 
@@ -79,7 +79,7 @@ class TestCouplingPortAsynchronousTrafficShaperRoundTrip:
     def test_ats_shaper_empty_fields_round_trip(self, writer, parser):
         details = CouplingPortDetails()
         fifo = details.createCouplingPortFifo("Fifo1")
-        fifo.setShaper(CouplingPortAsynchronousTrafficShaper(fifo, "EmptyAts"))
+        fifo.createCouplingPortAsynchronousTrafficShaper("EmptyAts")
         parent = ET.Element("PARENT")
         writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", details)
         inner = ET.tostring(parent).decode("utf-8")

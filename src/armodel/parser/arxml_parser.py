@@ -489,7 +489,6 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition
     DiagnosticEnvCompareCondition,
     DiagnosticEnvConditionFormula,
     DiagnosticEnvConditionFormulaPart,
-    DiagnosticEnvModeElement,
     DiagnosticEnvironmentalCondition,
     DiagnosticLogicalOperatorEnum,
 )
@@ -653,7 +652,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.SpecialDataDef import (
     SdgAggregationWithVariation,
-    SdgAttribute,
     SdgClass,
     SdgDef,
     SdgForeignReference,
@@ -1370,7 +1368,6 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Ethe
     CouplingElementAbstractDetails,
     CouplingElementSwitchDetails,
     CouplingPort,
-    CouplingPortAbstractShaper,
     CouplingPortAsynchronousTrafficShaper,
     CouplingPortConnection,
     CouplingPortCreditBasedShaper,
@@ -12587,9 +12584,8 @@ class ARXMLParser(AbstractARXMLParser):
         event.setClearEventAllowedBehavior(self.getChildElementOptionalEnumValue(element, "CLEAR-EVENT-ALLOWED-BEHAVIOR", DiagnosticClearEventAllowedBehaviorEnum))
         event.setConfirmationThreshold(self.getChildElementOptionalPositiveInteger(element, "CONFIRMATION-THRESHOLD"))
         for indicator_element in self.findall(element, "CONNECTED-INDICATORS/DIAGNOSTIC-CONNECTED-INDICATOR"):
-            indicator = DiagnosticConnectedIndicator(event, self.getShortName(indicator_element))
+            indicator = event.createConnectedIndicator(self.getShortName(indicator_element))
             self.readDiagnosticConnectedIndicator(indicator_element, indicator)
-            event.addConnectedIndicator(indicator)
         event.setEventClearAllowed(self.getChildElementOptionalEnumValue(element, "EVENT-CLEAR-ALLOWED", DiagnosticEventClearAllowedEnum))
         event.setEventKind(self.getChildElementOptionalEnumValue(element, "EVENT-KIND", DiagnosticEventKindEnum))
         event.setPrestorageFreezeFrame(self.getChildElementOptionalBooleanValue(element, "PRESTORAGE-FREEZE-FRAME"))
@@ -13885,15 +13881,13 @@ class ARXMLParser(AbstractARXMLParser):
                 if tag_name == "DIAGNOSTIC-ENV-SWC-MODE-ELEMENT":
                     short_name_element = self.find(child_element, "SHORT-NAME")
                     short_name = short_name_element.text if short_name_element is not None else "DIAGNOSTIC-ENV-SWC-MODE-ELEMENT"
-                    mode_element: ARObject = DiagnosticEnvSwcModeElement(condition, cast(str, short_name))
+                    mode_element = condition.createDiagnosticEnvSwcModeElement(cast(str, short_name))
                     self.readDiagnosticEnvSwcModeElement(child_element, mode_element)
-                    condition.addModeElement(cast(Optional[DiagnosticEnvModeElement], mode_element))
                 elif tag_name == "DIAGNOSTIC-ENV-BSW-MODE-ELEMENT":
                     short_name_element = self.find(child_element, "SHORT-NAME")
                     short_name = short_name_element.text if short_name_element is not None else "DIAGNOSTIC-ENV-BSW-MODE-ELEMENT"
-                    mode_element = DiagnosticEnvBswModeElement(condition, cast(str, short_name))
+                    mode_element = condition.createDiagnosticEnvBswModeElement(cast(str, short_name))
                     self.readDiagnosticEnvBswModeElement(child_element, mode_element)
-                    condition.addModeElement(mode_element)
                 else:
                     self.notImplemented("Unsupported DiagnosticEnvironmentalCondition modeElement <%s>" % tag_name)
 
@@ -16628,26 +16622,25 @@ class ARXMLParser(AbstractARXMLParser):
                 tag_name = self.getTagName(child_element)
                 short_name = self.getShortName(child_element)
                 if tag_name == "SDG-AGGREGATION-WITH-VARIATION":
-                    attribute: ARObject = SdgAggregationWithVariation(sdg_class, short_name)
+                    attribute = sdg_class.createSdgAggregationWithVariation(short_name)
                     self.readSdgAggregationWithVariation(child_element, attribute)
                 elif tag_name == "SDG-FOREIGN-REFERENCE-WITH-VARIATION":
-                    attribute = SdgForeignReferenceWithVariation(sdg_class, short_name)
+                    attribute = sdg_class.createSdgForeignReferenceWithVariation(short_name)
                     self.readSdgForeignReferenceWithVariation(child_element, attribute)
                 elif tag_name == "SDG-FOREIGN-REFERENCE":
-                    attribute = SdgForeignReference(sdg_class, short_name)
+                    attribute = sdg_class.createSdgForeignReference(short_name)
                     self.readSdgForeignReference(child_element, attribute)
                 elif tag_name == "SDG-PRIMITIVE-ATTRIBUTE-WITH-VARIATION":
-                    attribute = SdgPrimitiveAttributeWithVariation(sdg_class, short_name)
+                    attribute = sdg_class.createSdgPrimitiveAttributeWithVariation(short_name)
                     self.readSdgPrimitiveAttributeWithVariation(child_element, attribute)
                 elif tag_name == "SDG-PRIMITIVE-ATTRIBUTE":
-                    attribute = SdgPrimitiveAttribute(sdg_class, short_name)
+                    attribute = sdg_class.createSdgPrimitiveAttribute(short_name)
                     self.readSdgPrimitiveAttribute(child_element, attribute)
                 elif tag_name == "SDG-REFERENCE":
-                    attribute = SdgReference(sdg_class, short_name)
+                    attribute = sdg_class.createSdgReference(short_name)
                     self.readSdgReference(child_element, attribute)
                 else:
                     continue
-                sdg_class.addAttribute(cast(SdgAttribute, attribute))
 
     def readSdgClassSdgConstraintRefs(self, element: ET.Element, sdg_class: SdgClass):
         for ref in self.getChildElementRefTypeList(
@@ -16929,21 +16922,17 @@ class ARXMLParser(AbstractARXMLParser):
         if shaper_element is not None:
             for child in shaper_element:
                 tag = self.getTagName(child)
-                shaper: Optional[CouplingPortAbstractShaper] = None
                 if tag == "COUPLING-PORT-ASYNCHRONOUS-TRAFFIC-SHAPER":
-                    ats = CouplingPortAsynchronousTrafficShaper(fifo, self.getShortName(child))
+                    ats = fifo.createCouplingPortAsynchronousTrafficShaper(self.getShortName(child))
                     self.readIdentifiable(child, ats)
                     self.readCouplingPortAsynchronousTrafficShaper(child, ats)
-                    shaper = ats
                 elif tag == "COUPLING-PORT-CREDIT-BASED-SHAPER":
-                    cbs = CouplingPortCreditBasedShaper(fifo, self.getShortName(child))
+                    cbs = fifo.createCouplingPortCreditBasedShaper(self.getShortName(child))
                     self.readIdentifiable(child, cbs)
                     self.readCouplingPortCreditBasedShaper(child, cbs)
-                    shaper = cbs
                 else:
                     self.notImplemented("Unsupported CouplingPort shaper <%s>" % tag)
                     continue
-                fifo.setShaper(shaper)
 
     def readCouplingPortAsynchronousTrafficShaper(self, element: ET.Element, shaper: CouplingPortAsynchronousTrafficShaper):
         shaper.setCommittedBurstSize(self.getChildElementOptionalPositiveInteger(element, "COMMITTED-BURST-SIZE"))

@@ -10,7 +10,11 @@ import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticCommonElement
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import DiagnosticCompareTypeEnum
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.EnvironmentalCondition import (
+    DiagnosticCompareTypeEnum,
+    DiagnosticEnvBswModeElement,
+    DiagnosticEnvSwcModeElement,
+)
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import (
     DiagnosticEnvCompareCondition,
     DiagnosticEnvConditionFormula,
@@ -106,24 +110,28 @@ class Test_DiagnosticEnvironmentalCondition:
         assert condition.setFormula(None) is condition
         assert condition.getFormula() is formula
 
-    def test_add_mode_element_appends_and_returns_self(self):
+    def test_create_mode_element_factories(self):
         condition = DiagnosticEnvironmentalCondition(_pkg(), "Cond1")
-        mode_element = _ConcreteModeElement(condition, "Mode1")
-        assert condition.addModeElement(mode_element) is condition
-        assert condition.getModeElements() == [mode_element]
-
-    def test_add_mode_element_none_is_no_op(self):
-        condition = DiagnosticEnvironmentalCondition(_pkg(), "Cond1")
-        mode_element = _ConcreteModeElement(condition, "Mode1")
-        condition.addModeElement(mode_element)
-        assert condition.addModeElement(None) is condition
-        assert condition.getModeElements() == [mode_element]
+        swc = condition.createDiagnosticEnvSwcModeElement("SwcMode1")
+        bsw = condition.createDiagnosticEnvBswModeElement("BswMode1")
+        assert isinstance(swc, DiagnosticEnvSwcModeElement)
+        assert isinstance(bsw, DiagnosticEnvBswModeElement)
+        assert swc.getParent() is condition and bsw.getParent() is condition
+        assert swc.getShortName() == "SwcMode1" and bsw.getShortName() == "BswMode1"
+        assert condition.getModeElements() == [swc, bsw]
+        assert condition.createDiagnosticEnvSwcModeElement("SwcMode1") is swc
+        assert condition.createDiagnosticEnvBswModeElement("BswMode1") is bsw
 
     def test_accessor_docstrings_are_spec_notes_verbatim(self):
         assert _norm(DiagnosticEnvironmentalCondition.getFormula.__doc__) == FORMULA_ATTR_NOTE
         assert _norm(DiagnosticEnvironmentalCondition.setFormula.__doc__) == (FORMULA_ATTR_NOTE + " A None value is a no-op and does not overwrite an existing formula.")
         assert _norm(DiagnosticEnvironmentalCondition.getModeElements.__doc__) == MODE_ELEMENT_ATTR_NOTE
-        assert _norm(DiagnosticEnvironmentalCondition.addModeElement.__doc__) == (MODE_ELEMENT_ATTR_NOTE + " A None value is a no-op and does not extend the modeElements list.")
+        assert _norm(DiagnosticEnvironmentalCondition.createDiagnosticEnvSwcModeElement.__doc__) == (
+            MODE_ELEMENT_ATTR_NOTE + " Args: short_name: The short name of the DiagnosticEnvSwcModeElement Returns: The created (or existing) DiagnosticEnvModeElement"
+        )
+        assert _norm(DiagnosticEnvironmentalCondition.createDiagnosticEnvBswModeElement.__doc__) == (
+            MODE_ELEMENT_ATTR_NOTE + " Args: short_name: The short name of the DiagnosticEnvBswModeElement Returns: The created (or existing) DiagnosticEnvModeElement"
+        )
 
 
 class Test_DiagnosticEnvConditionFormula:

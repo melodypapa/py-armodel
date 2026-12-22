@@ -9690,27 +9690,24 @@ class TestDiagnosticEvent:
         assert result is obj  # method chaining with None
         assert obj.getConfirmationThreshold() is value  # None is a no-op
 
-    def test_add_get_connected_indicators(self):
+    def test_create_get_connected_indicators(self):
         """
-        Round-trips the connectedIndicator aggregation; None is a no-op and chaining returns self.
+        Round-trips the connectedIndicator aggregation through the create factory.
         """
         obj = self._make_obj()
 
-        indicator1 = DiagnosticConnectedIndicator(obj, "Indicator1")
-        indicator2 = DiagnosticConnectedIndicator(obj, "Indicator2")
-
-        result = obj.addConnectedIndicator(indicator1)
-        assert result is obj  # method chaining
-        obj.addConnectedIndicator(indicator2)
+        indicator1 = obj.createConnectedIndicator("Indicator1")
+        indicator2 = obj.createConnectedIndicator("Indicator2")
+        assert isinstance(indicator1, DiagnosticConnectedIndicator)
+        assert indicator1.getParent() is obj
+        assert indicator1.getShortName() == "Indicator1"
 
         indicators = obj.getConnectedIndicators()
         assert len(indicators) == 2
         assert indicators[0] is indicator1
         assert indicators[1] is indicator2
 
-        result = obj.addConnectedIndicator(None)
-        assert result is obj  # method chaining with None
-        assert len(obj.getConnectedIndicators()) == 2  # None is a no-op
+        assert obj.createConnectedIndicator("Indicator1") is indicator1  # duplicate returns existing
 
     def test_get_set_event_clear_allowed(self):
         """
@@ -9808,7 +9805,9 @@ class TestDiagnosticEvent:
         assert inspect.cleandoc(DiagnosticEvent.setConfirmationThreshold.__doc__) == (
             self.CONFIRMATION_THRESHOLD_NOTE + "\n\nA None value is a no-op and does not overwrite an existing confirmationThreshold."
         )
-        assert inspect.cleandoc(DiagnosticEvent.addConnectedIndicator.__doc__) == (self.CONNECTED_INDICATOR_NOTE + "\n\nA None value is a no-op and does not extend the connectedIndicators list.")
+        assert inspect.cleandoc(DiagnosticEvent.createConnectedIndicator.__doc__) == (
+            self.CONNECTED_INDICATOR_NOTE + "\n\nArgs:\n    short_name: The short name of the DiagnosticConnectedIndicator\n\nReturns:\n    The created (or existing) DiagnosticConnectedIndicator"
+        )
         assert inspect.cleandoc(DiagnosticEvent.getConnectedIndicators.__doc__) == self.CONNECTED_INDICATOR_NOTE
         assert inspect.cleandoc(DiagnosticEvent.getEventClearAllowed.__doc__) == self.EVENT_CLEAR_ALLOWED_NOTE
         assert inspect.cleandoc(DiagnosticEvent.setEventClearAllowed.__doc__) == (self.EVENT_CLEAR_ALLOWED_NOTE + "\n\nA None value is a no-op and does not overwrite an existing eventClearAllowed.")
