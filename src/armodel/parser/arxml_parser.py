@@ -489,7 +489,6 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition
     DiagnosticEnvCompareCondition,
     DiagnosticEnvConditionFormula,
     DiagnosticEnvConditionFormulaPart,
-    DiagnosticEnvModeElement,
     DiagnosticEnvironmentalCondition,
     DiagnosticLogicalOperatorEnum,
 )
@@ -653,7 +652,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.SpecialDataDef import (
     SdgAggregationWithVariation,
-    SdgAttribute,
     SdgClass,
     SdgDef,
     SdgForeignReference,
@@ -1370,7 +1368,6 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Ethe
     CouplingElementAbstractDetails,
     CouplingElementSwitchDetails,
     CouplingPort,
-    CouplingPortAbstractShaper,
     CouplingPortAsynchronousTrafficShaper,
     CouplingPortConnection,
     CouplingPortCreditBasedShaper,
@@ -2420,6 +2417,7 @@ class ARXMLParser(AbstractARXMLParser):
             condition = TextualCondition()
             self.readTextualCondition(element, condition)
             return condition
+        self.notImplemented("Unsupported Condition <%s>" % tag_name)
         return None
 
     def readAggregationCondition(self, element: ET.Element, condition: AggregationCondition) -> AggregationCondition:
@@ -2521,7 +2519,9 @@ class ARXMLParser(AbstractARXMLParser):
             elif tag_name == "REFERENCE-TAILORING":
                 tailoring = content.createReferenceTailoring(self.getShortName(child_element))
                 self.readReferenceTailoring(child_element, tailoring)
-            if tailoring is not None:
+            if tailoring is None:
+                self.notImplemented("Unsupported AttributeTailoring <%s>" % tag_name)
+            else:
                 self.readIdentifiable(child_element, tailoring)
         for child_element in self.findall(element, "CONSTRAINT-TAILORINGS/CONSTRAINT-TAILORING"):
             tailoring = content.createConstraintTailoring(self.getShortName(child_element))
@@ -2558,7 +2558,7 @@ class ARXMLParser(AbstractARXMLParser):
             elif tag_name == "CONCRETE-CLASS-TAILORING":
                 class_tailoring = tailoring.createConcreteClassTailoring(self.getShortName(child_element))
             else:
-                continue
+                self.notImplemented("Unsupported ClassTailoring <%s>" % tag_name)
             self.readClassTailoringContents(child_element, class_tailoring)
         return tailoring
 
@@ -2572,7 +2572,7 @@ class ARXMLParser(AbstractARXMLParser):
             elif tag_name == "CONCRETE-CLASS-TAILORING":
                 class_tailoring = tailoring.createConcreteClassTailoring(self.getShortName(child_element))
             else:
-                continue
+                self.notImplemented("Unsupported ClassTailoring <%s>" % tag_name)
             self.readClassTailoringContents(child_element, class_tailoring)
         return tailoring
 
@@ -2602,7 +2602,7 @@ class ARXMLParser(AbstractARXMLParser):
             elif tag_name == "CONCRETE-CLASS-TAILORING":
                 class_tailoring = tailoring.createConcreteClassTailoring(self.getShortName(child_element))
             else:
-                continue
+                self.notImplemented("Unsupported ClassTailoring <%s>" % tag_name)
             self.readClassTailoringContents(child_element, class_tailoring)
         for child_element in self.findall(element, "CONSTRAINT-TAILORINGS/CONSTRAINT-TAILORING"):
             constraint_tailoring = tailoring.createConstraintTailoring(self.getShortName(child_element))
@@ -2789,14 +2789,6 @@ class ARXMLParser(AbstractARXMLParser):
         self.readReferrable(element, referrable)
         referrable.setLongName1(self.getSingleLanguageLongName(element, "LONG-NAME-1"))
 
-    def getCaption(self, element: ET.Element, key: str) -> Optional[Caption]:
-        caption = None
-        child_element = self.find(element, key)
-        if child_element is not None:
-            caption = Caption(AUTOSAR.getInstance(), self.getShortName(child_element))
-            self.readCaption(child_element, caption)
-        return caption
-
     def readCaption(self, element: ET.Element, caption: Caption) -> Caption:
         self.readMultilanguageReferrable(element, caption)
         caption.setDesc(self.getMultiLanguageOverviewParagraph(element, "DESC"))
@@ -2851,20 +2843,21 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readMixedContentForLongName(self, element: ET.Element, content: MixedContentForLongName):
         self.readARObject(element, content)
+        tt_element = self.find(element, "TT")
+        if tt_element is not None:
+            content.setTt(self.readTt(tt_element))
+        e_element = self.find(element, "E")
+        if e_element is not None:
+            content.setE(self.readEmphasisText(e_element))
         sup_element = self.find(element, "SUP")
         if sup_element is not None:
             content.setSup(Superscript().setValue(sup_element.text))
         sub_element = self.find(element, "SUB")
         if sub_element is not None:
             content.setSub(Superscript().setValue(sub_element.text))
-        for inline in element:
-            tag_name = self.getTagName(inline)
-            if tag_name == "E":
-                content.setE(self.readEmphasisText(inline))
-            elif tag_name == "IE":
-                content.setIe(self.readIndexEntry(inline))
-            elif tag_name == "TT":
-                content.setTt(self.readTt(inline))
+        ie_element = self.find(element, "IE")
+        if ie_element is not None:
+            content.setIe(self.readIndexEntry(ie_element))
 
     def getBr(self, element: ET.Element, key: str) -> Optional[Br]:
         child_element = self.find(element, key)
@@ -7893,7 +7886,9 @@ class ARXMLParser(AbstractARXMLParser):
             figure.setHelpEntry(String().setValue(element.attrib["HELP-ENTRY"]))
         if "PGWIDE" in element.attrib:
             figure.setPgwide(PgwideEnum().setValue(element.attrib["PGWIDE"]))
-        figure.setFigureCaption(self.getCaption(element, "FIGURE-CAPTION"))
+        caption_element = self.find(element, "FIGURE-CAPTION")
+        if caption_element is not None:
+            self.readCaption(caption_element, figure.createFigureCaption(self.getShortName(caption_element)))
         self.readMlFigureLGraphics(element, figure)
         figure.setVerbatim(self.getMultiLanguageVerbatim(element, "VERBATIM"))
 
@@ -7974,16 +7969,6 @@ class ARXMLParser(AbstractARXMLParser):
             table = Table()
             self.readTable(table_element, table)
             traceable_table.setTable(table)
-
-    def getTraceableTable(self, element: ET.Element, key: str, parent: Optional[ARObject] = None) -> Optional[TraceableTable]:
-        traceable_table = None
-        child_element = self.find(element, key)
-        if child_element is not None:
-            short_name_element = self.find(child_element, "SHORT-NAME")
-            short_name = short_name_element.text if short_name_element is not None else key
-            traceable_table = TraceableTable(parent if parent is not None else AUTOSAR.getInstance(), cast(str, short_name))
-            self.readTraceableTable(child_element, traceable_table)
-        return traceable_table
 
     def readStructuredReq(self, element: ET.Element, structured_req: StructuredReq):
         self.readIdentifiable(element, structured_req)
@@ -8403,6 +8388,8 @@ class ARXMLParser(AbstractARXMLParser):
                     proxies.append(proxy)
                 proxy.setMcDataInstanceVarRef(self._getChildElementRefTypeDestAndValue(child))
                 proxy = None
+            else:
+                self.notImplemented("Unsupported SwVariableRefProxyGroupInstance <%s>" % tag)
         return proxies
 
     def readSwHostVariable(self, element: ET.Element, props: SwDataDefProps):
@@ -12603,9 +12590,8 @@ class ARXMLParser(AbstractARXMLParser):
         event.setClearEventAllowedBehavior(self.getChildElementOptionalEnumValue(element, "CLEAR-EVENT-ALLOWED-BEHAVIOR", DiagnosticClearEventAllowedBehaviorEnum))
         event.setConfirmationThreshold(self.getChildElementOptionalPositiveInteger(element, "CONFIRMATION-THRESHOLD"))
         for indicator_element in self.findall(element, "CONNECTED-INDICATORS/DIAGNOSTIC-CONNECTED-INDICATOR"):
-            indicator = DiagnosticConnectedIndicator(event, self.getShortName(indicator_element))
+            indicator = event.createConnectedIndicator(self.getShortName(indicator_element))
             self.readDiagnosticConnectedIndicator(indicator_element, indicator)
-            event.addConnectedIndicator(indicator)
         event.setEventClearAllowed(self.getChildElementOptionalEnumValue(element, "EVENT-CLEAR-ALLOWED", DiagnosticEventClearAllowedEnum))
         event.setEventKind(self.getChildElementOptionalEnumValue(element, "EVENT-KIND", DiagnosticEventKindEnum))
         event.setPrestorageFreezeFrame(self.getChildElementOptionalBooleanValue(element, "PRESTORAGE-FREEZE-FRAME"))
@@ -13901,15 +13887,13 @@ class ARXMLParser(AbstractARXMLParser):
                 if tag_name == "DIAGNOSTIC-ENV-SWC-MODE-ELEMENT":
                     short_name_element = self.find(child_element, "SHORT-NAME")
                     short_name = short_name_element.text if short_name_element is not None else "DIAGNOSTIC-ENV-SWC-MODE-ELEMENT"
-                    mode_element: ARObject = DiagnosticEnvSwcModeElement(condition, cast(str, short_name))
+                    mode_element = condition.createDiagnosticEnvSwcModeElement(cast(str, short_name))
                     self.readDiagnosticEnvSwcModeElement(child_element, mode_element)
-                    condition.addModeElement(cast(Optional[DiagnosticEnvModeElement], mode_element))
                 elif tag_name == "DIAGNOSTIC-ENV-BSW-MODE-ELEMENT":
                     short_name_element = self.find(child_element, "SHORT-NAME")
                     short_name = short_name_element.text if short_name_element is not None else "DIAGNOSTIC-ENV-BSW-MODE-ELEMENT"
-                    mode_element = DiagnosticEnvBswModeElement(condition, cast(str, short_name))
+                    mode_element = condition.createDiagnosticEnvBswModeElement(cast(str, short_name))
                     self.readDiagnosticEnvBswModeElement(child_element, mode_element)
-                    condition.addModeElement(mode_element)
                 else:
                     self.notImplemented("Unsupported DiagnosticEnvironmentalCondition modeElement <%s>" % tag_name)
 
@@ -14472,6 +14456,8 @@ class ARXMLParser(AbstractARXMLParser):
             elif tag_name == "HW-PIN-GROUP":
                 child_group = content.createHwPinGroup(self.getShortName(child_element))
                 self.readHwPinGroup(child_element, child_group)
+            else:
+                self.notImplemented("Unsupported HwPinGroupContent <%s>" % tag_name)
 
     def readHwPin(self, element: ET.Element, hw_pin: HwPin):
         self.readHwDescriptionEntity(element, hw_pin)
@@ -14675,9 +14661,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.logger.debug("Read NPdu <%s>" % pdu.getShortName())
         self.readIPdu(element, pdu)
 
-    def readComFindServiceGrant(self, element: ET.Element, grant: Optional[ComFindServiceGrant] = None) -> ComFindServiceGrant:
-        if grant is None:
-            grant = ComFindServiceGrant(AUTOSAR.getInstance(), "")
+    def readComFindServiceGrant(self, element: ET.Element, grant: ComFindServiceGrant) -> ComFindServiceGrant:
         self.readIdentifiable(element, grant)
         grant.setDesignRef(self.getChildElementOptionalRefType(element, "DESIGN-REF"))
         grant.setServiceInstanceRef(self.getChildElementOptionalRefType(element, "SERVICE-INSTANCE-REF"))
@@ -16646,26 +16630,25 @@ class ARXMLParser(AbstractARXMLParser):
                 tag_name = self.getTagName(child_element)
                 short_name = self.getShortName(child_element)
                 if tag_name == "SDG-AGGREGATION-WITH-VARIATION":
-                    attribute: ARObject = SdgAggregationWithVariation(sdg_class, short_name)
+                    attribute = sdg_class.createSdgAggregationWithVariation(short_name)
                     self.readSdgAggregationWithVariation(child_element, attribute)
                 elif tag_name == "SDG-FOREIGN-REFERENCE-WITH-VARIATION":
-                    attribute = SdgForeignReferenceWithVariation(sdg_class, short_name)
+                    attribute = sdg_class.createSdgForeignReferenceWithVariation(short_name)
                     self.readSdgForeignReferenceWithVariation(child_element, attribute)
                 elif tag_name == "SDG-FOREIGN-REFERENCE":
-                    attribute = SdgForeignReference(sdg_class, short_name)
+                    attribute = sdg_class.createSdgForeignReference(short_name)
                     self.readSdgForeignReference(child_element, attribute)
                 elif tag_name == "SDG-PRIMITIVE-ATTRIBUTE-WITH-VARIATION":
-                    attribute = SdgPrimitiveAttributeWithVariation(sdg_class, short_name)
+                    attribute = sdg_class.createSdgPrimitiveAttributeWithVariation(short_name)
                     self.readSdgPrimitiveAttributeWithVariation(child_element, attribute)
                 elif tag_name == "SDG-PRIMITIVE-ATTRIBUTE":
-                    attribute = SdgPrimitiveAttribute(sdg_class, short_name)
+                    attribute = sdg_class.createSdgPrimitiveAttribute(short_name)
                     self.readSdgPrimitiveAttribute(child_element, attribute)
                 elif tag_name == "SDG-REFERENCE":
-                    attribute = SdgReference(sdg_class, short_name)
+                    attribute = sdg_class.createSdgReference(short_name)
                     self.readSdgReference(child_element, attribute)
                 else:
-                    continue
-                sdg_class.addAttribute(cast(SdgAttribute, attribute))
+                    self.notImplemented("Unsupported Sdg attribute <%s>" % tag_name)
 
     def readSdgClassSdgConstraintRefs(self, element: ET.Element, sdg_class: SdgClass):
         for ref in self.getChildElementRefTypeList(
@@ -16947,21 +16930,17 @@ class ARXMLParser(AbstractARXMLParser):
         if shaper_element is not None:
             for child in shaper_element:
                 tag = self.getTagName(child)
-                shaper: Optional[CouplingPortAbstractShaper] = None
                 if tag == "COUPLING-PORT-ASYNCHRONOUS-TRAFFIC-SHAPER":
-                    ats = CouplingPortAsynchronousTrafficShaper(fifo, self.getShortName(child))
+                    ats = fifo.createCouplingPortAsynchronousTrafficShaper(self.getShortName(child))
                     self.readIdentifiable(child, ats)
                     self.readCouplingPortAsynchronousTrafficShaper(child, ats)
-                    shaper = ats
                 elif tag == "COUPLING-PORT-CREDIT-BASED-SHAPER":
-                    cbs = CouplingPortCreditBasedShaper(fifo, self.getShortName(child))
+                    cbs = fifo.createCouplingPortCreditBasedShaper(self.getShortName(child))
                     self.readIdentifiable(child, cbs)
                     self.readCouplingPortCreditBasedShaper(child, cbs)
-                    shaper = cbs
                 else:
                     self.notImplemented("Unsupported CouplingPort shaper <%s>" % tag)
                     continue
-                fifo.setShaper(shaper)
 
     def readCouplingPortAsynchronousTrafficShaper(self, element: ET.Element, shaper: CouplingPortAsynchronousTrafficShaper):
         shaper.setCommittedBurstSize(self.getChildElementOptionalPositiveInteger(element, "COMMITTED-BURST-SIZE"))
@@ -17788,13 +17767,6 @@ class ARXMLParser(AbstractARXMLParser):
             group.addIPduIdentifierTcpRef(ref)
         for ref in self.getChildElementRefTypeList(element, "I-PDU-IDENTIFIER-UDP-REFS/I-PDU-IDENTIFIER-UDP-REF"):
             group.addIPduIdentifierUdpRef(ref)
-        return group
-
-    def getPduActivationRoutingGroup(self, element: ET.Element) -> Optional[PduActivationRoutingGroup]:
-        group = None
-        if element is not None:
-            group = PduActivationRoutingGroup(AUTOSAR.getInstance(), self.getShortName(element))
-            self.readPduActivationRoutingGroup(element, group)
         return group
 
     def readServiceInstanceCollectionSet(self, element: ET.Element, collection_set: ServiceInstanceCollectionSet):
@@ -22176,6 +22148,8 @@ class ARXMLParser(AbstractARXMLParser):
                     blueprint_map = PortPrototypeBlueprintMapping()
                     self.readPortPrototypeBlueprintMapping(map_element, blueprint_map)
                     blueprint_mapping_set.addBlueprintMap(blueprint_map)
+                else:
+                    self.notImplemented("Unsupported BlueprintMap <%s>" % tag_name)
 
     def readConstantSpecificationMappingSet(self, element: ET.Element, constant_specification_mapping_set: ConstantSpecificationMappingSet):
         self.readIdentifiable(element, constant_specification_mapping_set)

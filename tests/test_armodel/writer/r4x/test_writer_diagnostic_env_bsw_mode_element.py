@@ -90,8 +90,7 @@ class TestWriteDiagnosticEnvBswModeElement:
     def test_mode_elements_dispatch_writes_element(self):
         """Test that writeDiagnosticEnvironmentalCondition emits the MODE-ELEMENTS wrapper with the DIAGNOSTIC-ENV-BSW-MODE-ELEMENT item."""
         env_condition = DiagnosticEnvironmentalCondition(AUTOSAR.getInstance(), "Env1")
-        mode_element = DiagnosticEnvBswModeElement(env_condition, "BswMode1")
-        env_condition.addModeElement(mode_element)
+        env_condition.createDiagnosticEnvBswModeElement("BswMode1")
 
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeDiagnosticEnvironmentalCondition(parent, env_condition)
@@ -123,12 +122,11 @@ class TestWriteDiagnosticEnvBswModeElement:
         formula = DiagnosticEnvConditionFormula()
         formula.setNrcValue(_positive_integer("49"))
         env_condition.setFormula(formula)
-        mode_element = DiagnosticEnvBswModeElement(env_condition, "BswMode1")
+        mode_element = env_condition.createDiagnosticEnvBswModeElement("BswMode1")
         iref = ModeInBswModuleDescriptionInstanceRef()
         iref.setContextModeDeclarationGroupRef(_ref("MODE-DECLARATION-GROUP-PROTOTYPE", "/AUTOSAR/BswM/MDGP"))
         iref.setTargetModeRef(_ref("MODE-DECLARATION", "/AUTOSAR/BswM/MDGP/Normal"))
         mode_element.setModeIRef(iref)
-        env_condition.addModeElement(mode_element)
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:

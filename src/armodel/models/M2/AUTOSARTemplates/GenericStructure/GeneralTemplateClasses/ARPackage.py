@@ -7039,7 +7039,7 @@ class DiagnosticEvent(ARElement):
     # [x] setClearEventAllowedBehavior       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getConfirmationThreshold           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setConfirmationThreshold           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] addConnectedIndicator              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createConnectedIndicator           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getConnectedIndicators             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] getEventClearAllowed               [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setEventClearAllowed               [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -7130,15 +7130,22 @@ class DiagnosticEvent(ARElement):
             self.confirmationThreshold = value
         return self
 
-    def addConnectedIndicator(self, indicator: Optional[DiagnosticConnectedIndicator]) -> DiagnosticEvent:
+    def createConnectedIndicator(self, short_name: str) -> DiagnosticConnectedIndicator:
         """
         Event specific description of Indicators. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=connectedIndicator.shortName, connectedIndicator.variationPoint.shortLabel vh.latestBindingTime=postBuild
 
-        A None value is a no-op and does not extend the connectedIndicators list.
+        Args:
+            short_name: The short name of the DiagnosticConnectedIndicator
+
+        Returns:
+            The created (or existing) DiagnosticConnectedIndicator
         """
-        if indicator is not None:
-            self.connectedIndicators.append(indicator)
-        return self
+        for indicator in self.connectedIndicators:
+            if indicator.getShortName() == short_name:
+                return indicator
+        indicator = DiagnosticConnectedIndicator(self, short_name)
+        self.connectedIndicators.append(indicator)
+        return indicator
 
     def getConnectedIndicators(self) -> List[DiagnosticConnectedIndicator]:
         """

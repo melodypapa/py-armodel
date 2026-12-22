@@ -107,12 +107,25 @@ class TestSdgClass:
         assert sdg_class.setGid(NameToken().setValue("MY-GID")) is sdg_class
         assert sdg_class.getGid().getValue() == "MY-GID"
 
-    def test_add_attribute(self):
+    def test_create_attribute_factories(self):
         sdg_def = _make_sdg_def()
         sdg_class = SdgClass(sdg_def, "MySdgClass")
-        attribute = SdgPrimitiveAttribute(sdg_class, "Attr")
-        assert sdg_class.addAttribute(attribute) is sdg_class
-        assert sdg_class.getAttributes() == [attribute]
+        factories = (
+            "createSdgAggregationWithVariation",
+            "createSdgForeignReferenceWithVariation",
+            "createSdgForeignReference",
+            "createSdgPrimitiveAttributeWithVariation",
+            "createSdgPrimitiveAttribute",
+            "createSdgReference",
+        )
+        attributes = []
+        for name in factories:
+            attribute = getattr(sdg_class, name)(name)
+            assert attribute.getParent() is sdg_class
+            assert attribute.getShortName() == name
+            attributes.append(attribute)
+            assert getattr(sdg_class, name)(name) is attribute  # duplicate returns existing
+        assert sdg_class.getAttributes() == attributes
 
     def test_add_sdg_constraint_ref(self):
         sdg_def = _make_sdg_def()

@@ -98,7 +98,12 @@ class SdgClass(Identifiable, SdgElementWithGid):
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.26, p.100
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__              [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
-    # [x] addAttribute          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createSdgAggregationWithVariation [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createSdgForeignReferenceWithVariation [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createSdgForeignReference [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createSdgPrimitiveAttributeWithVariation [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createSdgPrimitiveAttribute [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createSdgReference      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getAttributes         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] getCaption            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setCaption            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -126,15 +131,107 @@ class SdgClass(Identifiable, SdgElementWithGid):
         # Semantic constraints that restrict the structure of the special data group. Tags: xml.sequenceOffset=40
         self.sdgConstraintRefs: List[RefType] = []
 
-    def addAttribute(self, value: SdgAttribute):
+    def createSdgAggregationWithVariation(self, short_name: str) -> "SdgAggregationWithVariation":
         """
         Defintion of the structure of the Sdg Tags: xml.sequenceOffset=30
 
-        A None value is a no-op and does not append anything.
+        Args:
+            short_name: The short name of the SdgAggregationWithVariation
+
+        Returns:
+            The created (or existing) SdgAttribute
         """
-        if value is not None:
-            self.attributes.append(value)
-        return self
+        for attribute in self.attributes:
+            if isinstance(attribute, SdgAggregationWithVariation) and attribute.getShortName() == short_name:
+                return attribute
+        attribute = SdgAggregationWithVariation(self, short_name)
+        self.attributes.append(attribute)
+        return attribute
+
+    def createSdgForeignReferenceWithVariation(self, short_name: str) -> "SdgForeignReferenceWithVariation":
+        """
+        Defintion of the structure of the Sdg Tags: xml.sequenceOffset=30
+
+        Args:
+            short_name: The short name of the SdgForeignReferenceWithVariation
+
+        Returns:
+            The created (or existing) SdgAttribute
+        """
+        for attribute in self.attributes:
+            if isinstance(attribute, SdgForeignReferenceWithVariation) and attribute.getShortName() == short_name:
+                return attribute
+        attribute = SdgForeignReferenceWithVariation(self, short_name)
+        self.attributes.append(attribute)
+        return attribute
+
+    def createSdgForeignReference(self, short_name: str) -> "SdgForeignReference":
+        """
+        Defintion of the structure of the Sdg Tags: xml.sequenceOffset=30
+
+        Args:
+            short_name: The short name of the SdgForeignReference
+
+        Returns:
+            The created (or existing) SdgAttribute
+        """
+        for attribute in self.attributes:
+            if isinstance(attribute, SdgForeignReference) and attribute.getShortName() == short_name:
+                return attribute
+        attribute = SdgForeignReference(self, short_name)
+        self.attributes.append(attribute)
+        return attribute
+
+    def createSdgPrimitiveAttributeWithVariation(self, short_name: str) -> "SdgPrimitiveAttributeWithVariation":
+        """
+        Defintion of the structure of the Sdg Tags: xml.sequenceOffset=30
+
+        Args:
+            short_name: The short name of the SdgPrimitiveAttributeWithVariation
+
+        Returns:
+            The created (or existing) SdgAttribute
+        """
+        for attribute in self.attributes:
+            if isinstance(attribute, SdgPrimitiveAttributeWithVariation) and attribute.getShortName() == short_name:
+                return attribute
+        attribute = SdgPrimitiveAttributeWithVariation(self, short_name)
+        self.attributes.append(attribute)
+        return attribute
+
+    def createSdgPrimitiveAttribute(self, short_name: str) -> "SdgPrimitiveAttribute":
+        """
+        Defintion of the structure of the Sdg Tags: xml.sequenceOffset=30
+
+        Args:
+            short_name: The short name of the SdgPrimitiveAttribute
+
+        Returns:
+            The created (or existing) SdgAttribute
+        """
+        for attribute in self.attributes:
+            if isinstance(attribute, SdgPrimitiveAttribute) and attribute.getShortName() == short_name:
+                return attribute
+        attribute = SdgPrimitiveAttribute(self, short_name)
+        self.attributes.append(attribute)
+        return attribute
+
+    def createSdgReference(self, short_name: str) -> "SdgReference":
+        """
+        Defintion of the structure of the Sdg Tags: xml.sequenceOffset=30
+
+        Args:
+            short_name: The short name of the SdgReference
+
+        Returns:
+            The created (or existing) SdgAttribute
+        """
+        for attribute in self.attributes:
+            if isinstance(attribute, SdgReference) and attribute.getShortName() == short_name:
+                return attribute
+        attribute = SdgReference(self, short_name)
+        self.attributes.append(attribute)
+        return attribute
 
     def getAttributes(self) -> List[SdgAttribute]:
         """

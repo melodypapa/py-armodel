@@ -1379,7 +1379,7 @@ class MlFigure(Paginateable):
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__           [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getFigureCaption   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setFigureCaption   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createFigureCaption [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getFrame           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setFrame           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getHelpEntry       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -1418,16 +1418,20 @@ class MlFigure(Paginateable):
         """
         return self.figureCaption
 
-    def setFigureCaption(self, value):
+    def createFigureCaption(self, short_name: str) -> Caption:
         """
-        This element specifies the title of an illustration. A None value is a no-op and does not overwrite an existing figureCaption.
+        This element specifies the title of an illustration.
+
+        Args:
+            short_name: The short name of the Caption
 
         Returns:
-            self for method chaining
+            The created (or existing) Caption
         """
-        if value is not None:
-            self.figureCaption = value
-        return self
+        if self.figureCaption is not None and self.figureCaption.getShortName() == short_name:
+            return self.figureCaption
+        self.figureCaption = Caption(self, short_name)
+        return self.figureCaption
 
     def getFrame(self):
         """

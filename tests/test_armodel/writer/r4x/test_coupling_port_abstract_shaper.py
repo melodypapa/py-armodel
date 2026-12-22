@@ -55,10 +55,15 @@ def _roundtrip(writer, parser, details):
 def _new_details_with_shaper(shaper_cls, **attrs):
     details = CouplingPortDetails()
     fifo = details.createCouplingPortFifo("Fifo1")
-    shaper = shaper_cls(fifo, "Shaper1")
+    if shaper_cls is CouplingPortAsynchronousTrafficShaper:
+        shaper = fifo.createCouplingPortAsynchronousTrafficShaper("Shaper1")
+    elif shaper_cls is CouplingPortCreditBasedShaper:
+        shaper = fifo.createCouplingPortCreditBasedShaper("Shaper1")
+    else:
+        shaper = shaper_cls(fifo, "Shaper1")
+        fifo.shaper = shaper  # test-only unsupported subtype has no public factory
     for name, value in attrs.items():
         getattr(shaper, "set" + name)(value)
-    fifo.setShaper(shaper)
     return details
 
 

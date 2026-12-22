@@ -485,18 +485,24 @@ class TestDocumentationBlockHandlers:
         assert note.getKeepWithPrevious() is None
         assert note.getNoteText().getPs()[0].getL1s()[0].getValue() == "body"
 
-    def test_getCaption(self, parser):
+    def test_readMlFigure_caption_parent_and_short_name(self, parser):
         element = _snip(
-            "<FORMULA-CAPTION>" "<SHORT-NAME>cap</SHORT-NAME>" "<DESC><L-2 L='en'>desc</L-2></DESC>" "</FORMULA-CAPTION>",
+            "<FIGURE-CAPTION>" "<SHORT-NAME>cap</SHORT-NAME>" "<DESC><L-2 L='en'>desc</L-2></DESC>" "</FIGURE-CAPTION>",
+            root_tag="FIGURE",
         )
-        caption = parser.getCaption(element, "FORMULA-CAPTION")
+        figure = MlFigure()
+        parser.readMlFigure(element, figure)
+        caption = figure.getFigureCaption()
         assert caption is not None
+        assert caption.getParent() is figure
+        assert caption.getShortName() == "cap"
         assert [l2.value for l2 in caption.getDesc().getL2s()] == ["desc"]
 
-    def test_getCaption_missing(self, parser):
-        element = _snip("<X/>")
-        caption = parser.getCaption(element, "MISSING")
-        assert caption is None
+    def test_readMlFigure_without_caption(self, parser):
+        element = _snip("<FIGURE/>")
+        figure = MlFigure()
+        parser.readMlFigure(element, figure)
+        assert figure.getFigureCaption() is None
 
     def test_getListElements(self, parser):
         element = _snip(

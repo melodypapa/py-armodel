@@ -98,8 +98,7 @@ class TestWriteDiagnosticEnvSwcModeElement:
     def test_mode_elements_dispatch_writes_element(self):
         """Test that writeDiagnosticEnvironmentalCondition emits the MODE-ELEMENTS wrapper with the DIAGNOSTIC-ENV-SWC-MODE-ELEMENT item."""
         env_condition = DiagnosticEnvironmentalCondition(AUTOSAR.getInstance(), "Env1")
-        mode_element = DiagnosticEnvSwcModeElement(env_condition, "SwcMode1")
-        env_condition.addModeElement(mode_element)
+        env_condition.createDiagnosticEnvSwcModeElement("SwcMode1")
 
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeDiagnosticEnvironmentalCondition(parent, env_condition)
@@ -131,13 +130,12 @@ class TestWriteDiagnosticEnvSwcModeElement:
         formula = DiagnosticEnvConditionFormula()
         formula.setNrcValue(_positive_integer("49"))
         env_condition.setFormula(formula)
-        mode_element = DiagnosticEnvSwcModeElement(env_condition, "SwcMode1")
+        mode_element = env_condition.createDiagnosticEnvSwcModeElement("SwcMode1")
         iref = PModeInSystemInstanceRef()
         iref.setContextCompositionRef(_ref("ROOT-SW-COMPOSITION-PROTOTYPE", "/AUTOSAR/System/RootSwComposition"))
         iref.addContextComponentRef(_ref("SW-COMPONENT-PROTOTYPE", "/AUTOSAR/System/Comp1"))
         iref.setTargetModeRef(_ref("MODE-DECLARATION", "/AUTOSAR/ModeDcls/MDG1/Normal"))
         mode_element.setModeIRef(iref)
-        env_condition.addModeElement(mode_element)
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:

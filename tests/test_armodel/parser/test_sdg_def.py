@@ -6,6 +6,7 @@ Round-trip counterpart: tests/test_armodel/writer/test_sdg_def.py
 
 import os
 import tempfile
+import xml.etree.ElementTree as ET
 
 import pytest
 
@@ -144,3 +145,19 @@ class TestReadSdgDef:
             assert refs[0].getDest() == "TRACEABLE-TEXT"
         finally:
             os.remove(file_path)
+
+    def _unknown_attribute_element(self):
+        return ET.fromstring('<SDG-CLASS xmlns="%s"><SHORT-NAME>C</SHORT-NAME><ATTRIBUTES><NO-SUCH-ATTRIBUTE><SHORT-NAME>X</SHORT-NAME></NO-SUCH-ATTRIBUTE></ATTRIBUTES></SDG-CLASS>' % NS)
+
+    def _sdg_class(self):
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.SpecialDataDef import SdgClass
+
+        return SdgClass(AUTOSAR.getInstance().createARPackage("Pkg"), "C")
+
+    def test_unknown_attribute_tag_raises(self):
+        with pytest.raises(NotImplementedError, match="Unsupported Sdg attribute <NO-SUCH-ATTRIBUTE>"):
+            ARXMLParser().readSdgClassAttributes(self._unknown_attribute_element(), self._sdg_class())
+
+    def test_unknown_attribute_tag_warning_mode_logs(self, caplog):
+        ARXMLParser(options={"warning": True}).readSdgClassAttributes(self._unknown_attribute_element(), self._sdg_class())
+        assert "Unsupported Sdg attribute <NO-SUCH-ATTRIBUTE>" in caplog.text

@@ -77,6 +77,9 @@ Rule 0016 use).
 - Rule 0031 — Enum values are XSD tokens
 - Rule 0032 — XSD member coverage (read + write)
 - Rule 0033 — Reader/writer entry-point prefix matches its parameter shape
+- Rule 0034 — Cross-side prefix parity
+- Rule 0035 — Parser parent is the enclosing object
+- Rule 0036 — Unsupported dispatch must be reported
 
 ---
 
@@ -285,8 +288,14 @@ all agree; Rule 0001.3). Do not stop at the field default:
   from armodel.models... import Child
   assert issubclass(Child, Referrable)   # True → createXxx(short_name) + getXxxs()
   ```
-  `audit_class.py` now reports a `CREATE` warning for a `Referrable` child reached
-  through `addXxx`/`setXxx` with no `createXxx` factory.
+  `audit_class.py` reports a `CREATE` warning for a `Referrable` child reached
+  through `addXxx`/`setXxx` with no `createXxx` factory. The check matches both
+  **typed** accessors (`_model_class_accessors`) and **untyped legacy** own-class
+  accessors by name against the stored member caps — a stamped class with
+  `setFigureCaption(self, value)` (no annotations) used to slip past `CREATE`
+  even though Rule 0003 requires annotations, so a `# Spec verified:` marker is
+  no evidence that every `Referrable` child has a `createXxx` factory. Regression
+  tests: `tests/test_scripts/test_audit_class_create.py`.
 - A working `setXxx`/`getXxx` pair for a `0..1` `Referrable` child is a **violation
   even when implemented/tested** — migrate to `createXxx(short_name)` + `getXxx()`.
 - For a `*` non-Identifiable child: `addXxx(value)` + `getXxxs()` — do **not** invent a
@@ -845,7 +854,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 2 | Python base is the most-derived modeled class of the spec `Base` chain; `__init__` signature matches (`ARObject`→`(self)`, `Referrable`/`Identifiable`→`(self, parent, short_name)`) — compare the **direct** base; "the chain eventually reaches `ARObject`" does not satisfy a `Base` row of `ARObject` | 0001.2 | SPEC-BASE | 3 |
 | 3 | No N:1 collapse, shadowing rename, whole-class stub, or flattened inherited members; field, parser and writer types are exactly the PDF's (no `ARNumerical` where the PDF says `PositiveInteger`, no `ARLiteral` where it says an enum); no untyped accessors | 0001.3 | — | 1, 3 |
 | 4 | Field base name verbatim from the `Attribute` column with the Kind suffix (`ref`→`Ref`/`Refs`, `tref`→`TRef`, `iref`→`IRef`/`IRefs`); a singular spec-`*` name still maps to a plural list + plural accessors | 0001.5 | NAME, TREF | 1, 3 |
-| 5 | `createXxx(short_name)` for every child whose model MRO reaches `Referrable` | 0001.6 | CREATE | 3 |
+| 5 | `createXxx(short_name)` for every child whose model MRO reaches `Referrable` — caught even when the legacy `setXxx`/`addXxx` is untyped (the `CREATE` check matches accessor names against stored member caps, not just annotated accessors) | 0001.6 | CREATE | 3 |
 | 6 | `setXxx` (`0..1`) / `addXxx` (`*`) only for children with no short name; one `createXxx<Subtype>` per concrete subtype of an abstract child | 0001.6 | — | 3 |
 | 7 | Every kept attribute has **both** a reader element and a writer element, and the names form matched pairs at every layer (0013.2) — a cross pair (`setX1` ↔ `getX2`) fails | 0001.7 | — | 5, 6 |
 | 8 | The reader and the writer entry points reach the helper of every aggregated class | 0001.7 | MEMBER | 5, 6 |
@@ -875,6 +884,9 @@ exactly these rows, and the ask reports each one with what was compared.
 | 32 | Every element declared by the class's XSD group is emitted by the writer entry point **and** looked up by the reader entry point — presence, not order (an element nobody reads is silently dropped on parse; one nobody writes vanishes on save); `atp.Status="removed"` group elements still ship in the schema, so they are **modeled** as Rule 0019 legacy members with a `legacy (…)` provenance row (unmodeled → FAIL, unrecorded → WARN) | 0032 | XSD-MEMBERS, XSD-REMOVED | 5, 6 |
 | 33 | The direct Python base is the class the release schema's complexType sequences as the parent group (`AR:AR-OBJECT` when the type lists no modeled parent) — the schema-side cross-check of row 2, independent of whether the citation resolved | 0001.2 | XSD-BASE | 3 |
 | 34 | The class's reader/writer entry points carry the prefix their parameter shape requires — `write<Cls>`/`set<Cls>(element, key, value)` on the writer and `read<Cls>`/`get<Cls>(element, key)` on the parser; a `set<Cls>` that writes a class-named child without a key is a misnamed class writer (0033) | 0033 | PREFIX | 5, 6 |
+| 35 | The parser and writer helpers share a prefix family — `read<Cls>` ↔ `write<Cls>` and `get<Cls>` ↔ `set<Cls>`; a cross pair or stray double helper is fixed | 0034 | PAIRING | 5, 6 |
+| 36 | The parser never constructs a `Referrable` child with `AUTOSAR.getInstance()`, `None`, or an empty short name; `createXxx(short_name)` from the enclosing object sets the parent and the real SHORT-NAME | 0035 | PARENT | 5 |
+| 37 | A dispatch loop over tags/types reaches `self.notImplemented(...)` for an unsupported case — no `else: continue` or silent fallthrough | 0036 | DISPATCH | 5, 6 |
 
 **Reading the table:**
 
@@ -3000,3 +3012,76 @@ Rule 0013.2 model-row setters and stay):
 grep -rnE '\.set(Std|Xdoc|Xfile|XrefTarget|EmphasisText|IndexEntry|Tt)\(' src/armodel/writer tests/test_armodel/writer || echo "old writer names gone"
 ```
 
+---
+
+## Rule 0035 — Parser parent is the enclosing object, never `AUTOSAR.getInstance()` *(added after the root-parent constructor sweep, 2026-12-22)*
+
+`Referrable.parent` is non-Optional (Rule 0001.6): the containment link and the
+short name are set once at construction and `fullName` derives the qualified path
+from them. The document root (`AUTOSAR.getInstance()`) is the parent **only** of
+top-level `ARPackage`s; every nested `Referrable` child must be constructed by
+the enclosing object's `createXxx(short_name)` factory, which passes `self` as
+the parent and the real `SHORT-NAME` as the short name.
+
+A legacy `get<Cls>(element, key)` construct-and-return helper that reaches for
+`AUTOSAR.getInstance()`, `None`, or `""` as a stand-in parent/short name silently
+disconnects the child from its container and fabricates a root-level `fullName`.
+The same defect hides in an optional `read<Cls>(element, obj=None)` fallback that
+constructs `Cls(AUTOSAR.getInstance(), "")`. Neither is a shortcut:
+
+- Delete the legacy `get<Cls>` helper and construct the child in the enclosing
+  reader via `obj.createXxx(short_name)` + `self.readXxx(child_element, child)`
+  (the pattern `Table.createTableCaption`, `MlFormula.createFormulaCaption`,
+  `MlFigure.createFigureCaption`, `MixedContentForParagraph.createStd` all use).
+- If the model has no `createXxx` factory yet, add one (`self.xxx = Xxx(self, short_name)`)
+  with the verbatim spec `Note` docstring, a checklist row, and a test asserting
+  `getParent() is container` and `getShortName() == short_name`; drop the
+  `setXxx` setter for that `Referrable` child (Rule 0001.6).
+- Make `read<Cls>(element, obj)` take the instance created by the caller's
+  `createXxx` factory — no `obj=None` fallback that fabricates a parent.
+
+`AUTOSAR.getInstance()` calls that populate **document-level registries** rather
+than a parent (`addARObject` for UUID registration, `addImplementationBehaviorMap`,
+`addCompositionSwComponentType`, `addDataTypeMap`, `setRootSwCompositionPrototype`,
+`addSystem`) are legitimate and are not flagged.
+
+**Mechanical.** `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`
+emits `PARENT` (FAIL) with file:line whenever the parser constructs that
+`Referrable`-derived class with `AUTOSAR.getInstance()`, `None`,
+`cast(ARObject, None)`, or an empty short name as the parent/short-name arguments;
+a clean class emits `ok`. Regression tests:
+`tests/test_scripts/test_audit_class_parent.py`. Verify the parser tree directly:
+
+```bash
+grep -nE 'AUTOSAR\.getInstance\(\)' src/armodel/parser/arxml_parser.py
+```
+
+
+
+---
+
+## Rule 0036 — Unsupported dispatch must be reported *(added after the silent-skip dispatch sweep, 2026-12-22)*
+
+A parser reader that loops over `findall(element, "CHILDREN/*")` and dispatches
+on `getTagName`, and a writer that loops over a member collection and dispatches
+on `isinstance`, must **report** an unrecognized tag/type. `else: continue` (or
+a missing `else`) silently drops the element on parse or write: both sides stay
+green while the ARXML loses data.
+
+The required terminal shape is `self.notImplemented("Unsupported <X> <%s>" % tag_name)`
+(or `% type(obj).__name__` on the writer side). `notImplemented` raises
+`NotImplementedError` by default and logs an error in `warning=True` mode, so
+the two modes are covered. A `notImplemented` anywhere in the loop body counts
+— e.g. `if target is None: self.notImplemented(...)` after the dispatch chain.
+
+Do not apply this to loops that legitimately skip tags handled elsewhere
+(e.g. `SUP`/`SUB` in `readMixedContentForLongName` are consumed by `find`
+before the inline loop) — make the skip explicit if such a loop is audited.
+
+**Mechanical.** `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`
+emits `DISPATCH` (WARN while the backlog remains) with file:line for in-loop
+tag/type dispatch chains that contain no `notImplemented`; a clean class emits
+`ok`. Regression tests: `tests/test_scripts/test_audit_class_dispatch.py`.
+Parser/writer raise-mode and warning-mode coverage:
+`tests/test_armodel/parser/test_unsupported_dispatch.py` and
+`tests/test_armodel/writer/test_unsupported_dispatch.py`.

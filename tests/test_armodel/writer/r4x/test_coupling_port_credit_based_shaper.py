@@ -44,11 +44,11 @@ def parser():
 def _new_details_with_cbs_shaper():
     details = CouplingPortDetails()
     fifo = details.createCouplingPortFifo("Fifo1")
-    shaper = CouplingPortCreditBasedShaper(fifo, "CbsShaper")
+    shaper = fifo.createCouplingPortCreditBasedShaper("CbsShaper")
+    assert isinstance(shaper, CouplingPortCreditBasedShaper)
     shaper.setIdleSlope(PositiveInteger().setValue("1000000"))
     shaper.setLowerBoundary(PositiveInteger().setValue("2000"))
     shaper.setUpperBoundary(PositiveInteger().setValue("8000"))
-    fifo.setShaper(shaper)
     return details
 
 
@@ -76,7 +76,7 @@ class TestCouplingPortCreditBasedShaperRoundTrip:
     def test_cbs_shaper_empty_fields_round_trip(self, writer, parser):
         details = CouplingPortDetails()
         fifo = details.createCouplingPortFifo("Fifo1")
-        fifo.setShaper(CouplingPortCreditBasedShaper(fifo, "EmptyCbs"))
+        fifo.createCouplingPortCreditBasedShaper("EmptyCbs")
         parent = ET.Element("PARENT")
         writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", details)
         inner = ET.tostring(parent).decode("utf-8")

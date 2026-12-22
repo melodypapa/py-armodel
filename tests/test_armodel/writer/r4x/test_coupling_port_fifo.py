@@ -48,9 +48,8 @@ def _new_fifo():
     fifo.addAssignedTrafficClass(PositiveInteger().setValue(3))
     fifo.addAssignedTrafficClass(PositiveInteger().setValue(5))
     fifo.setMinimumFifoLength(PositiveInteger().setValue(1522))
-    cbs = CouplingPortCreditBasedShaper(fifo, "Cbs1")
+    cbs = fifo.createCouplingPortCreditBasedShaper("Cbs1")
     cbs.setIdleSlope(PositiveInteger().setValue(300))
-    fifo.setShaper(cbs)
     return fifo
 
 

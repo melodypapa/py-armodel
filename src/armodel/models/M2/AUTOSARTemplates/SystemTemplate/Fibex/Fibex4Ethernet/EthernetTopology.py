@@ -1896,7 +1896,8 @@ class CouplingPortFifo(CouplingPortStructuralElement):
     # [x] getMinimumFifoLength         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     # [x] setMinimumFifoLength         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
     # [x] getShaper                    [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
-    # [x] setShaper                    [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
+    # [x] createCouplingPortAsynchronousTrafficShaper [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] createCouplingPortCreditBasedShaper [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
@@ -1946,14 +1947,35 @@ class CouplingPortFifo(CouplingPortStructuralElement):
         """
         return self.shaper
 
-    def setShaper(self, value: Optional[CouplingPortAbstractShaper]) -> CouplingPortFifo:
+    def createCouplingPortAsynchronousTrafficShaper(self, short_name: str) -> CouplingPortAsynchronousTrafficShaper:
         """
         Definition of the shaper to be used for the processing of this FIFO. Tags: atp.Status=candidate
-        A None value is a no-op and does not overwrite an existing shaper.
+
+        Args:
+            short_name: The short name of the CouplingPortAsynchronousTrafficShaper
+
+        Returns:
+            The created (or existing) CouplingPortAbstractShaper
         """
-        if value is not None:
-            self.shaper = value
-        return self
+        if isinstance(self.shaper, CouplingPortAsynchronousTrafficShaper) and self.shaper.getShortName() == short_name:
+            return self.shaper
+        self.shaper = CouplingPortAsynchronousTrafficShaper(self, short_name)
+        return self.shaper
+
+    def createCouplingPortCreditBasedShaper(self, short_name: str) -> CouplingPortCreditBasedShaper:
+        """
+        Definition of the shaper to be used for the processing of this FIFO. Tags: atp.Status=candidate
+
+        Args:
+            short_name: The short name of the CouplingPortCreditBasedShaper
+
+        Returns:
+            The created (or existing) CouplingPortAbstractShaper
+        """
+        if isinstance(self.shaper, CouplingPortCreditBasedShaper) and self.shaper.getShortName() == short_name:
+            return self.shaper
+        self.shaper = CouplingPortCreditBasedShaper(self, short_name)
+        return self.shaper
 
 
 class CouplingPortScheduler(CouplingPortStructuralElement):
