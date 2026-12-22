@@ -2779,7 +2779,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readReferrable(element, referrable)
         referrable.setLongName1(self.getSingleLanguageLongName(element, "LONG-NAME-1"))
 
-    def readCaption(self, element: ET.Element, caption: Caption) -> Caption:
+    def readCaptionContent(self, element: ET.Element, caption: Caption) -> Caption:
         self.readMultilanguageReferrable(element, caption)
         caption.setDesc(self.getMultiLanguageOverviewParagraph(element, "DESC"))
         return caption
@@ -5997,7 +5997,7 @@ class ARXMLParser(AbstractARXMLParser):
             return
         parent.setBswModuleDocumentation(self.readSwComponentDocumentationElement(child_element))
 
-    def readSwServiceArg(self, element: ET.Element, arg: SwServiceArg):
+    def readSwServiceArgContent(self, element: ET.Element, arg: SwServiceArg):
         self.readIdentifiable(element, arg)
         arg.setDirection(cast(Optional[ArgumentDirectionEnum], self.getChildElementOptionalLiteral(element, "DIRECTION")))
         arg.setSwArraysize(self.getValueList(element, "SW-ARRAYSIZE"))
@@ -6008,7 +6008,7 @@ class ARXMLParser(AbstractARXMLParser):
             tag_name = self.getTagName(child_element)
             if tag_name == "SW-SERVICE-ARG":
                 arg = entry.createArgument(self.getShortName(child_element))
-                self.readSwServiceArg(child_element, arg)
+                self.readSwServiceArgContent(child_element, arg)
             else:
                 self.notImplemented("Unsupported Argument <%s>" % tag_name)
 
@@ -6017,7 +6017,7 @@ class ARXMLParser(AbstractARXMLParser):
         if child_element is not None:
             self.logger.debug("Read ReturnType of BswModuleEntry <%s>" % entry.getShortName())
             return_type = entry.createReturnType(self.getShortName(child_element))
-            self.readSwServiceArg(child_element, return_type)
+            self.readSwServiceArgContent(child_element, return_type)
 
     def readBswModuleEntry(self, element: ET.Element, entry: BswModuleEntry):
         self.logger.debug("Read BswModuleEntry <%s>" % entry.getShortName())
@@ -6093,7 +6093,7 @@ class ARXMLParser(AbstractARXMLParser):
                 linker_obj.setVendor(cast(Optional[String], self.getChildElementOptionalLiteral(linker, "VENDOR")))
                 linker_obj.setVersion(cast(Optional[String], self.getChildElementOptionalLiteral(linker, "VERSION")))
 
-    def getDependencyOnArtifact(self, element: ET.Element, impl: Implementation, key: str, create):
+    def readDependencyOnArtifactGroup(self, element: ET.Element, impl: Implementation, key: str, create):
         child_element = self.find(element, key)
         if child_element is not None:
             for dependency_element in self.findall(child_element, "DEPENDENCY-ON-ARTIFACT"):
@@ -6381,9 +6381,9 @@ class ARXMLParser(AbstractARXMLParser):
         self.readBuildActionManifests(element, impl)
         self.readCompiler(element, impl)
         self.readLinker(element, impl)
-        self.getDependencyOnArtifact(element, impl, "GENERATED-ARTIFACTS", impl.createGeneratedArtifact)
-        self.getDependencyOnArtifact(element, impl, "REQUIRED-ARTIFACTS", impl.createRequiredArtifact)
-        self.getDependencyOnArtifact(element, impl, "REQUIRED-GENERATOR-TOOLS", impl.createRequiredGeneratorTool)
+        self.readDependencyOnArtifactGroup(element, impl, "GENERATED-ARTIFACTS", impl.createGeneratedArtifact)
+        self.readDependencyOnArtifactGroup(element, impl, "REQUIRED-ARTIFACTS", impl.createRequiredArtifact)
+        self.readDependencyOnArtifactGroup(element, impl, "REQUIRED-GENERATOR-TOOLS", impl.createRequiredGeneratorTool)
         for ref in self.getChildElementRefTypeList(element, "HW-ELEMENT-REFS/HW-ELEMENT-REF"):
             impl.addHwElementRef(ref)
         impl.setBuildActionManifestRef(self.getChildElementOptionalRefType(element, "BUILD-ACTION-MANIFESTS/BUILD-ACTION-MANIFEST-REF-CONDITIONAL/BUILD-ACTION-MANIFEST-REF"))
@@ -7845,7 +7845,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readPaginateable(element, table)
         caption_element = self.find(element, "TABLE-CAPTION")
         if caption_element is not None:
-            self.readCaption(caption_element, table.createTableCaption(self.getShortName(caption_element)))
+            self.readCaptionContent(caption_element, table.createTableCaption(self.getShortName(caption_element)))
         for child_element in self.findall(element, "TGROUP"):
             tgroup = Tgroup()
             self.readTgroup(child_element, tgroup)
@@ -7884,7 +7884,7 @@ class ARXMLParser(AbstractARXMLParser):
             figure.setPgwide(PgwideEnum().setValue(element.attrib["PGWIDE"]))
         caption_element = self.find(element, "FIGURE-CAPTION")
         if caption_element is not None:
-            self.readCaption(caption_element, figure.createFigureCaption(self.getShortName(caption_element)))
+            self.readCaptionContent(caption_element, figure.createFigureCaption(self.getShortName(caption_element)))
         self.readMlFigureLGraphics(element, figure)
         figure.setVerbatim(self.getMultiLanguageVerbatim(element, "VERBATIM"))
 
@@ -8132,7 +8132,7 @@ class ARXMLParser(AbstractARXMLParser):
             self.readPaginateable(child_element, formula)
             caption_element = self.find(child_element, "FORMULA-CAPTION")
             if caption_element is not None:
-                self.readCaption(caption_element, formula.createFormulaCaption(self.getShortName(caption_element)))
+                self.readCaptionContent(caption_element, formula.createFormulaCaption(self.getShortName(caption_element)))
             for l_graphic in self.findall(child_element, "L-GRAPHIC"):
                 graphic = LGraphic()
                 self.readLGraphic(l_graphic, graphic)

@@ -75,8 +75,6 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `CLIENT-SERVER-RECORD-ELEMENT-MAPPING` (group) | `setClientServerRecordElementMapping()` | `ClientServerRecordElementMapping` | R4.1.3 | 2.1.20 | correct |
 | `CLIENT-SERVER-RECORD-TYPE-MAPPING` (group) | `setClientServerRecordTypeMapping()` | `ClientServerRecordTypeMapping` | R4.1.3 | 2.1.20 | correct |
 | `CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING` (group) | `setClientServerToSignalGroupMapping()` | `ClientServerToSignalGroupMapping` | R4.1.3 | 2.1.20 | correct |
-| — | `setComFindServiceGrant()` | `ComFindServiceGrant` | R22-11, R23-11 | — | correct |
-| — | `setComFindServiceGrantDesign()` | `ComFindServiceGrantDesign` | R22-11 | — | correct |
 | `COMPONENT-IN-SYSTEM-INSTANCE-REF` (group) | `setComponentInSystemInstanceRef()` | `ComponentInSystemInstanceRef` | R23-11 | 4.0.3 | correct |
 | `COMPU` (group) | `setCompu()` | `Compu` | R23-11 | 2.0 | correct |
 | `COMPU-CONST` (group) | `setCompuConst()` | `CompuConst` | R23-11 | 2.0 | correct |
@@ -181,10 +179,6 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | — | `setSdClientConfig()` | `SdClientConfig` | R4.3.1 | — | correct |
 | — | `setSdServerConfig()` | `SdServerConfig` | R4.3.1 | — | correct |
 | — | `setSecureCommunicationProps()` | `SecureCommunicationProps` | R23-11 | — | correct |
-| — | `setSecurityEventAggregationFilter()` | `SecurityEventAggregationFilter` | R23-11 | — | correct |
-| — | `setSecurityEventOneEveryNFilter()` | `SecurityEventOneEveryNFilter` | R23-11 | — | correct |
-| — | `setSecurityEventStateFilter()` | `SecurityEventStateFilter` | R23-11 | — | correct |
-| — | `setSecurityEventThresholdFilter()` | `SecurityEventThresholdFilter` | R23-11 | — | correct |
 | `SEQUENCE-COUNTER-MAPPING` (group) | `setSequenceCounterMapping()` | `SequenceCounterMapping` | R4.1.3 | 2.1.20 | correct |
 | `OPERATION-IREF`, `TIMEOUT` | `setServerCallPoint()` | `ServerCallPoint` | R23-11 | 2.0 | correct |
 | `SHORT-NAME` | `setShortName()` | `ShortName` | — | 2.0 | correct |
@@ -216,8 +210,6 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `TIME-RANGE-TYPE` (group) | `setTimeRangeType()` | `TimeRangeType` | R23-11 | 3.0.0 | correct |
 | — | `setTimeSynchronization()` | `TimeSynchronization` | R23-11 | — | correct |
 | — | `setTpPort()` | `TpPort` | R23-11 | — | correct |
-| — | `setTraceableTable()` | `TraceableTable` | R26-11 | — | correct |
-| `TRACEABLE-TEXT` (group) | `setTraceableText()` | `TraceableText` | R23-11 | 4.0.3 | correct |
 | — | `setTransmissionModeConditions()` | `TransmissionModeCondition` | — | — | correct |
 | `TRANSMISSION-MODE-DECLARATION` (group) | `setTransmissionModeDeclaration()` | `TransmissionModeDeclaration` | R23-11 | 3.0.0 | correct |
 | `TRANSMISSION-MODE-TIMING` (group) | `setTransmissionModeTiming()` | `TransmissionModeTiming` | R23-11 | 4.0.3 | correct |
@@ -234,7 +226,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `XREF` (group) | `setXref()` | `Xref` | R23-11 | 2.0 | correct |
 | `AR-ELEMENT` (group) | `writeARElement()` | `ARElement` | R23-11 | 3.0.4 | correct |
 | `AR-PACKAGE` | `writeARPackage()` | `ARPackage` | R23-11 | 2.0 | correct |
-| `COM-FIND-SERVICE-GRANT`, `COM-FIND-SERVICE-GRANT-DESIGN` | `writeARPackageElement()` | `Referrable` | — | R19-03 | correct |
+| — | `writeARPackageElement()` | `Referrable` | — | — | correct |
 | — | `writeARPackageElementRest()` | `Referrable` | — | — | correct |
 | `ELEMENTS` | `writeARPackageElements()` | `ARPackage` | — | 2.0 | correct |
 | `AR-PACKAGES`, `SUB-PACKAGES` | `writeARPackages()` | `ARPackage` | — | 2.0 | correct |
@@ -503,6 +495,8 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `ELEMENT-REFS` | `writeCollectionElementRefs()` | `Collection` | — | 4.0.3 | correct |
 | `SOURCE-ELEMENT-REFS` | `writeCollectionSourceElementRefs()` | `Collection` | — | 4.1.1 | correct |
 | `COLSPEC` (group) | `writeColspec()` | `Colspec` | R23-11 | 4.0.3 | correct |
+| `COM-FIND-SERVICE-GRANT` | `writeComFindServiceGrant()` | `ComFindServiceGrant` | R22-11, R23-11 | R19-03 | correct |
+| `COM-FIND-SERVICE-GRANT-DESIGN` | `writeComFindServiceGrantDesign()` | `ComFindServiceGrantDesign` | R22-11 | R19-03 | correct |
 | `COM-MANAGEMENT-GROUP-REFS`, `COM-MANAGEMENT-PORT-GROUP-IREFS`, `PHYSICAL-CHANNEL-REFS` | `writeComManagementMapping()` | `ComManagementMapping` | R23-11 | 3.0.0 | correct |
 | `COM-MGR-USER-NEEDS` | `writeComMgrUserNeeds()` | `ComMgrUserNeeds` | R23-11 | 3.0.0 | correct |
 | `COMMUNICATION-DIRECTION` | `writeCommConnectorPort()` | `CommConnectorPort` | R23-11 | 3.0.0 | correct |
@@ -903,7 +897,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `DOCUMENT-ELEMENT-SCOPE` | `writeDocumentElementScope()` | `DocumentElementScope` | R23-11 | 4.3.1 | correct |
 | `DOCUMENT-VIEW-SELECTABLE` (group) | `writeDocumentViewSelectable()` | `DocumentViewSelectable` | R23-11 | 4.0.3 | correct |
 | `DOCUMENTATION` | `writeDocumentation()` | `Documentation` | R23-11 | 4.0.3 | correct |
-| `FIGURE`, `FORMULA`, `LIST`, `P`, `TRACE`, `VERBATIM` | `writeDocumentationBlockContent()` | `DocumentationBlock` | — | 3.0.0 | correct |
+| `FIGURE`, `FORMULA`, `LIST`, `P`, `VERBATIM` | `writeDocumentationBlockContent()` | `DocumentationBlock` | — | 3.0.0 | correct |
 | `FEATURE-IREF`, `IDENTIFIABLE-REF` | `writeDocumentationContext()` | `DocumentationContext` | R23-11 | 4.0.3 | correct |
 | `DTC-STATUS-CHANGE-NOTIFICATION-NEEDS` | `writeDtcStatusChangeNotificationNeeds()` | `DtcStatusChangeNotificationNeeds` | R4.3.1, R23-11 | 4.1.2 | correct |
 | `DYNAMIC-PART` | `writeDynamicPart()` | `DynamicPart` | R23-11 | 3.0.0 | correct |
@@ -1620,6 +1614,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `FRESHNESS-PROPSS` | `writeSecureCommunicationPropsSetFreshnessProps()` | `SecureCommunicationPropsSet` | — | 4.3.1 | correct |
 | `SECURE-ON-BOARD-COMMUNICATION-NEEDS` | `writeSecureOnBoardCommunicationNeeds()` | `SecureOnBoardCommunicationNeeds` | R23-11 | 4.3.1 | correct |
 | `SECURED-I-PDU` | `writeSecuredIPdu()` | `SecuredIPdu` | R23-11 | 4.2.1 | correct |
+| `AGGREGATION` | `writeSecurityEventAggregationFilter()` | `SecurityEventAggregationFilter` | R23-11 | R20-11 | correct |
 | `SECURITY-EVENT-CONTEXT-DATA` | `writeSecurityEventContextData()` | `SecurityEventContextData` | R23-11 | R20-11 | correct |
 | `SECURITY-EVENT-CONTEXT-MAPPING-APPLICATION` | `writeSecurityEventContextMappingApplication()` | `SecurityEventContextMappingApplication` | R23-11 | R20-11 | correct |
 | `SECURITY-EVENT-CONTEXT-MAPPING-BSW-MODULE` | `writeSecurityEventContextMappingBswModule()` | `SecurityEventContextMappingBswModule` | R23-11 | R20-11 | correct |
@@ -1629,6 +1624,9 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `SECURITY-EVENT-CONTEXT-PROPS` | `writeSecurityEventContextProps()` | `SecurityEventContextProps` | R23-11 | R20-11 | correct |
 | `SECURITY-EVENT-DEFINITION` | `writeSecurityEventDefinition()` | `SecurityEventDefinition` | R23-11 | R20-11 | correct |
 | `SECURITY-EVENT-FILTER-CHAIN` | `writeSecurityEventFilterChain()` | `SecurityEventFilterChain` | R23-11 | R20-11 | correct |
+| `ONE-EVERY-N` | `writeSecurityEventOneEveryNFilter()` | `SecurityEventOneEveryNFilter` | R23-11 | 2.0 | correct |
+| `STATE` | `writeSecurityEventStateFilter()` | `SecurityEventStateFilter` | R23-11 | 2.0 | correct |
+| `THRESHOLD` | `writeSecurityEventThresholdFilter()` | `SecurityEventThresholdFilter` | R23-11 | 4.2.1 | correct |
 | `SEGMENT-POSITION` | `writeSegmentPosition()` | `SegmentPosition` | R23-11 | 3.0.0 | correct |
 | `COMPOSITE-NETWORK-REPRESENTATIONS`, `DATA-ELEMENT-REF`, `HANDLE-OUT-OF-RANGE`, `NETWORK-REPRESENTATION`, `USES-END-TO-END-PROTECTION` | `writeSenderComSpec()` | `SenderComSpec` | R23-11 | 2.0 | correct |
 | `SENDER-REC-ARRAY-ELEMENT-MAPPING` | `writeSenderRecArrayElementMapping()` | `SenderRecArrayElementMapping` | R23-11 | 2.1.20 | correct |
@@ -1910,7 +1908,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `TLV-DATA-ID-DEFINITIONS` | `writeTlvDataIdDefinitionSetTlvDataIdDefinitions()` | `TlvDataIdDefinitionSet` | — | R19-11 | correct |
 | `TOP-LEVEL-PACKAGES` | `writeTopLevelARPackages()` | `ARPackage` | — | 2.0 | correct |
 | `TOPIC-1` | `writeTopic1()` | `Topic1` | R23-11 | 4.0.3 | correct |
-| `TABLE`, `TRACEABLE-TABLE` | `writeTopicContent()` | `TopicContent` | R23-11 | 4.0.3 | correct |
+| `TABLE` | `writeTopicContent()` | `TopicContent` | R23-11 | 4.0.3 | correct |
 | `TOPIC-CONTENT-OR-MSR-QUERY` (group) | `writeTopicContentOrMsrQuery()` | `TopicContentOrMsrQuery` | R23-11 | 4.0.3 | correct |
 | `TOPIC-OR-MSR-QUERY` (group) | `writeTopicOrMsrQuery()` | `TopicOrMsrQuery` | R23-11 | 4.0.3 | correct |
 | `TP-ADDRESS` | `writeTpAddress()` | `TpAddress` | R23-11 | 3.0.0 | correct |
@@ -1919,6 +1917,8 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `RECEIVER-REFS` | `writeTpConnectionReceiverRefs()` | `CanTpConnection` | — | 3.2.1 | correct |
 | `TRACEABLE` (group) | `writeTraceable()` | `Traceable` | R23-11 | 4.0.3 | correct |
 | `TRACE-REFS` | `writeTraceableLevel()` | `Traceable` | — | 4.0.3 | correct |
+| `TRACEABLE-TABLE` | `writeTraceableTable()` | `TraceableTable` | R26-11 | R19-11 | correct |
+| `TRACE` | `writeTraceableText()` | `TraceableText` | R23-11 | 4.0.3 | correct |
 | `ID` | `writeTracedFailure()` | `TracedFailure` | R23-11 | 4.0.3 | correct |
 | — | `writeTransformationComSpecProps()` | `TransformationComSpecProps` | R23-11 | — | correct |
 | `TRANSFORMATION-COM-SPEC-PROPSS` | `writeTransformationComSpecPropss()` | `TransformationComSpecPropss` | — | 4.2.1 | correct |

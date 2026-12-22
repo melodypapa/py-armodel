@@ -34,7 +34,7 @@ class TestTraceableTable:
         traceable_table.setTable(table)
         root = ET.Element("ROOT")
 
-        ARXMLWriterR4_0_3().setTraceableTable(root, "TRACEABLE-TABLE", traceable_table)
+        ARXMLWriterR4_0_3().writeTraceableTable(root, traceable_table)
         element = root.find("TRACEABLE-TABLE")
 
         assert element is not None
@@ -54,7 +54,7 @@ class TestTraceableTable:
     def test_write_traceable_table_without_optional_content(self):
         root = ET.Element("ROOT")
 
-        ARXMLWriterR4_0_3().setTraceableTable(root, "TRACEABLE-TABLE", TraceableTable(AUTOSAR.getInstance(), "tt"))
+        ARXMLWriterR4_0_3().writeTraceableTable(root, TraceableTable(AUTOSAR.getInstance(), "tt"))
         element = root.find("TRACEABLE-TABLE")
 
         assert element.find("SHORT-NAME").text == "tt"
@@ -79,7 +79,7 @@ class TestTraceableTable:
         table.addTgroup(Tgroup().setCols(Integer().setValue(2)).setTbody(Tbody().addRow(Row())))
         traceable_table.setTable(table)
         root = ET.Element("ROOT")
-        ARXMLWriterR4_0_3().setTraceableTable(root, "TRACEABLE-TABLE", traceable_table)
+        ARXMLWriterR4_0_3().writeTraceableTable(root, traceable_table)
 
         wrapped = '<ROOT xmlns="http://autosar.org/schema/r4.0">' + ET.tostring(root.find("TRACEABLE-TABLE"), encoding="unicode") + "</ROOT>"
         reparsed_element = ET.fromstring(wrapped).find("{http://autosar.org/schema/r4.0}TRACEABLE-TABLE")

@@ -49,6 +49,10 @@ class TestCheckKeyed:
         MODULE.check_keyed(report, "SomeEnum", True, {})
         assert any(level == "ok" for level, code, _ in report.rows if code == "KEYED")
 
-    def test_real_tree_has_known_backlog(self):
-        index = MODULE._keyed_short_name_helpers()
-        assert "Caption" in index and "TraceableTable" in index
+    def test_multi_key_helper_is_exempt(self):
+        """A helper emitted under different tags is a genuine keyed writer (Rule 0033)."""
+        assert len(MODULE._key_literals_for("setCaption")) >= 2
+        assert "Caption" not in MODULE._keyed_short_name_helpers()
+
+    def test_real_tree_is_clean(self):
+        assert MODULE._keyed_short_name_helpers() == {}

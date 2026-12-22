@@ -362,7 +362,7 @@ class TestBswModuleEntryHandlers:
             "<SHORT-NAME>arg</SHORT-NAME>" "<DIRECTION>IN</DIRECTION>",
             root_tag="SW-SERVICE-ARG",
         )
-        parser.readSwServiceArg(element, arg)
+        parser.readSwServiceArgContent(element, arg)
         assert arg.getDirection().getValue() == "IN"
 
     def test_readBswModuleEntryArguments_creates_arg(self, parser):

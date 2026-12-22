@@ -56,16 +56,16 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
         if affection.getAffectionKind() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "AFFECTION-KIND", "R23-11")
 
-    def setComFindServiceGrant(self, element: ET.Element, key: str, grant: ComFindServiceGrant):
+    def writeComFindServiceGrant(self, element: ET.Element, grant: ComFindServiceGrant):
         if grant is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT")
             self.writeIdentifiable(child_element, grant)
             for tag in ("DESIGN-REF", "SERVICE-INSTANCE-REF"):
                 self.logger.warning("%s is marked removed in %s; not written", tag, "R23-11")
 
-    def setComFindServiceGrantDesign(self, element: ET.Element, key: str, design: ComFindServiceGrantDesign):
+    def writeComFindServiceGrantDesign(self, element: ET.Element, design: ComFindServiceGrantDesign):
         if design is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT-DESIGN")
             self.writeARElement(child_element, design)
             self.logger.warning("%s is marked removed in %s; not written", "REQUIRED-SERVICE-PORT-IREF", "R23-11")
 

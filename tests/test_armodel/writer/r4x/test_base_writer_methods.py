@@ -63,7 +63,7 @@ def test_write_sw_systemconst_dependent_formula():
         ("setSingleLanguageUnitNames", ("KEY", None)),
         ("writeStructuredReq", (None,)),
         ("setSwVariableRefProxy", ("KEY", None)),
-        ("setTraceableText", ("KEY", None)),
+        ("writeTraceableText", (None,)),
         ("setUnassignFrameId", ("KEY", None)),
         ("writeAliasNameSet", (None,)),
         ("setConditionByFormula", (None, None)),

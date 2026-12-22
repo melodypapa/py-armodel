@@ -2303,19 +2303,39 @@ def _keyed_in(source: str, filename: str) -> Dict[str, List[str]]:
 
 
 @lru_cache(maxsize=None)
+def _key_literals_for(method: str) -> Set[str]:
+    """Distinct literal keys used at this helper's call sites (Rule 0033)."""
+    keys: Set[str] = set()
+    for path in (PARSER, WRITER, BASE_WRITER_R4X, ABSTRACT_PARSER):
+        if not path.is_file():
+            continue
+        for line in read(path).splitlines():
+            if re.search(r"\b%s\(" % re.escape(method), line) and ("def %s" % method) not in line:
+                keys.update(re.findall(r'"([A-Z][A-Z0-9-]*)"', line))
+    return keys
+
+
+@lru_cache(maxsize=None)
 def _keyed_short_name_helpers() -> Dict[str, List[str]]:
     """Rule 0037: keyed get<Cls>/set<Cls> helpers are only for classes without a SHORT-NAME.
 
     A `Referrable` child is created by its aggregator's `createXxx(short_name)`
     and filled/emitted by `read<Cls>` / `write<Cls>` (Rule 0001.6 / 0033).
     Fixed-tag setters (`setShortName`, `setApplicationArrayElement`) have no
-    `key` parameter and are not keyed children.
+    `key` parameter and are not keyed children. A helper whose `key` varies
+    across call sites is a genuine multi-tag writer/reader (Rule 0033) and is
+    exempt — e.g. `setCaption` emits FIGURE-/TABLE-/FORMULA-CAPTION.
     """
     hits: Dict[str, List[str]] = {}
     for path in (PARSER, WRITER, BASE_WRITER_R4X, ABSTRACT_PARSER):
-        if path.is_file():
-            for cls_name, places in _keyed_in(read(path), path.name).items():
-                hits.setdefault(cls_name, []).extend(places)
+        if not path.is_file():
+            continue
+        for cls_name, places in _keyed_in(read(path), path.name).items():
+            for place in places:
+                method = re.search(r"\((\w+)\)$", place)
+                if method and len(_key_literals_for(method.group(1))) >= 2:
+                    continue
+                hits.setdefault(cls_name, []).append(place)
     return hits
 
 

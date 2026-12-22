@@ -1757,9 +1757,9 @@ class ARXMLWriter(AbstractARXMLWriter):
                 for message in messages:
                     self.writeDltMessage(messages_tag, message)
 
-    def setSecurityEventStateFilter(self, element: ET.Element, state_filter: SecurityEventStateFilter, key: str = "SECURITY-EVENT-STATE-FILTER"):
+    def writeSecurityEventStateFilter(self, element: ET.Element, state_filter: SecurityEventStateFilter):
         if state_filter is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "STATE")
             self.writeIdentifiable(child_element, state_filter)
             irefs = state_filter.getBlockIfStateActiveApIrefs()
             if len(irefs) > 0:
@@ -1774,22 +1774,22 @@ class ARXMLWriter(AbstractARXMLWriter):
                 for ref in refs:
                     self.setChildElementOptionalRefType(refs_tag, "BLOCK-IF-STATE-ACTIVE-CP-REF", ref)
 
-    def setSecurityEventOneEveryNFilter(self, element: ET.Element, one_every_n_filter: SecurityEventOneEveryNFilter, key: str = "SECURITY-EVENT-ONE-EVERY-N-FILTER"):
+    def writeSecurityEventOneEveryNFilter(self, element: ET.Element, one_every_n_filter: SecurityEventOneEveryNFilter):
         if one_every_n_filter is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "ONE-EVERY-N")
             self.writeIdentifiable(child_element, one_every_n_filter)
             self.setChildElementOptionalPositiveInteger(child_element, "N", one_every_n_filter.getN())
 
-    def setSecurityEventAggregationFilter(self, element: ET.Element, aggregation_filter: SecurityEventAggregationFilter, key: str = "SECURITY-EVENT-AGGREGATION-FILTER"):
+    def writeSecurityEventAggregationFilter(self, element: ET.Element, aggregation_filter: SecurityEventAggregationFilter):
         if aggregation_filter is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "AGGREGATION")
             self.writeIdentifiable(child_element, aggregation_filter)
             self.setChildElementOptionalLiteral(child_element, "CONTEXT-DATA-SOURCE", aggregation_filter.getContextDataSource())
             self.setChildElementOptionalTimeValue(child_element, "MINIMUM-INTERVAL-LENGTH", aggregation_filter.getMinimumIntervalLength())
 
-    def setSecurityEventThresholdFilter(self, element: ET.Element, threshold_filter: SecurityEventThresholdFilter, key: str = "SECURITY-EVENT-THRESHOLD-FILTER"):
+    def writeSecurityEventThresholdFilter(self, element: ET.Element, threshold_filter: SecurityEventThresholdFilter):
         if threshold_filter is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "THRESHOLD")
             self.writeIdentifiable(child_element, threshold_filter)
             self.setChildElementOptionalTimeValue(child_element, "INTERVAL-LENGTH", threshold_filter.getIntervalLength())
             self.setChildElementOptionalPositiveInteger(child_element, "THRESHOLD-NUMBER", threshold_filter.getThresholdNumber())
@@ -1881,16 +1881,16 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeIdentifiable(child_element, filter_chain)
             aggregation = filter_chain.getAggregation()
             if aggregation is not None:
-                self.setSecurityEventAggregationFilter(child_element, aggregation, key="AGGREGATION")
+                self.writeSecurityEventAggregationFilter(child_element, aggregation)
             one_every_n = filter_chain.getOneEveryN()
             if one_every_n is not None:
-                self.setSecurityEventOneEveryNFilter(child_element, one_every_n, key="ONE-EVERY-N")
+                self.writeSecurityEventOneEveryNFilter(child_element, one_every_n)
             state = filter_chain.getState()
             if state is not None:
-                self.setSecurityEventStateFilter(child_element, state, key="STATE")
+                self.writeSecurityEventStateFilter(child_element, state)
             threshold = filter_chain.getThreshold()
             if threshold is not None:
-                self.setSecurityEventThresholdFilter(child_element, threshold, key="THRESHOLD")
+                self.writeSecurityEventThresholdFilter(child_element, threshold)
 
     def writeIdsDesign(self, element: ET.Element, ids_design: IdsDesign):
         if ids_design is not None:
@@ -11489,12 +11489,12 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setMlFormula(element, "FORMULA", block.getFormula())
             self.setMlFigures(element, "FIGURE", block.getFigures())
             self.writeNote(element, block.getNote())
-            self.setTraceableText(element, "TRACE", block.getTrace())
+            self.writeTraceableText(element, block.getTrace())
             self.writeStructuredReq(element, block.getStructuredReq())
 
-    def setTraceableTable(self, element: ET.Element, key: str, traceable_table: Optional[TraceableTable]):
+    def writeTraceableTable(self, element: ET.Element, traceable_table: Optional[TraceableTable]):
         if traceable_table is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "TRACEABLE-TABLE")
             # SI/VIEW (DOCUMENT-VIEW-SELECTABLE) and BREAK/KEEP-WITH-PREVIOUS (PAGINATEABLE) are
             # written as plain attributes: writeDocumentViewSelectable/writePaginateable would
             # re-invoke writeARObject on top of the explicit writeIdentifiable call (Rule 0013.1).
@@ -13136,16 +13136,16 @@ class ARXMLWriter(AbstractARXMLWriter):
                 else:
                     self.notImplemented("Unsupported ISignalToIPduMapping <%s>" % type(mapping))
 
-    def setComFindServiceGrant(self, element: ET.Element, key: str, grant: ComFindServiceGrant):
+    def writeComFindServiceGrant(self, element: ET.Element, grant: ComFindServiceGrant):
         if grant is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT")
             self.writeIdentifiable(child_element, grant)
             self.setChildElementOptionalRefType(child_element, "DESIGN-REF", grant.getDesignRef())
             self.setChildElementOptionalRefType(child_element, "SERVICE-INSTANCE-REF", grant.getServiceInstanceRef())
 
-    def setComFindServiceGrantDesign(self, element: ET.Element, key: str, design: ComFindServiceGrantDesign):
+    def writeComFindServiceGrantDesign(self, element: ET.Element, design: ComFindServiceGrantDesign):
         if design is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT-DESIGN")
             self.writeARElement(child_element, design)
             self.setRPortPrototypeInExecutableInstanceRef(child_element, "REQUIRED-SERVICE-PORT-IREF", design.getRequiredServicePort())
 
@@ -14535,9 +14535,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         elif isinstance(ar_element, NPdu):
             self.writeNPdu(element, ar_element)
         elif isinstance(ar_element, ComFindServiceGrant):
-            self.setComFindServiceGrant(element, "COM-FIND-SERVICE-GRANT", ar_element)
+            self.writeComFindServiceGrant(element, ar_element)
         elif isinstance(ar_element, ComFindServiceGrantDesign):
-            self.setComFindServiceGrantDesign(element, "COM-FIND-SERVICE-GRANT-DESIGN", ar_element)
+            self.writeComFindServiceGrantDesign(element, ar_element)
         elif isinstance(ar_element, XcpPdu):
             self.writeXcpPdu(element, ar_element)
         elif isinstance(ar_element, SerializationTechnology):
@@ -19274,7 +19274,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 self.writeTable(table_element, table_value)
             traceableTable_value = topic_content.getTraceableTable()
             if traceableTable_value is not None:
-                self.setTraceableTable(element, "TRACEABLE-TABLE", traceableTable_value)
+                self.writeTraceableTable(element, traceableTable_value)
 
     def writeTopic1(self, element: ET.Element, topic1: Topic1):
         child_element = ET.SubElement(element, "TOPIC-1")
@@ -19799,9 +19799,9 @@ class ARXMLWriter(AbstractARXMLWriter):
                 child_element.attrib["NOTE-TYPE"] = noteType_value.getValue()
             self.writeVariationPointCapable(child_element, note)
 
-    def setTraceableText(self, element: ET.Element, key: str, traceable_text: Optional[TraceableText]):
+    def writeTraceableText(self, element: ET.Element, traceable_text: Optional[TraceableText]):
         if traceable_text is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "TRACE")
             # XSD group TRACEABLE-TEXT (AUTOSAR_00052.xsd): the class is a full
             # Identifiable (writeIdentifiable called explicitly below) and the
             # DOCUMENTATION-BLOCK content follows INLINE — the TEXT wrapper is a

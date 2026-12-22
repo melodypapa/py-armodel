@@ -28,7 +28,7 @@ class TestWriteComFindServiceGrant:
         grant = ComFindServiceGrant(AUTOSAR.getInstance(), "Grant1")
         grant.setDesignRef(_ref("COM-FIND-SERVICE-GRANT-DESIGN", "/AUTOSAR/Platform/Design/GrantDesign"))
         grant.setServiceInstanceRef(_ref("ADAPTIVE-PLATFORM-SERVICE-INSTANCE", "/AUTOSAR/Platform/Services/Instance"))
-        ARXMLWriterR4_0_3().setComFindServiceGrant(parent, "COM-FIND-SERVICE-GRANT", grant)
+        ARXMLWriterR4_0_3().writeComFindServiceGrant(parent, grant)
         element = parent.find("COM-FIND-SERVICE-GRANT")
         tags = [child.tag for child in element]
         assert [t for t in tags if t in ("DESIGN-REF", "SERVICE-INSTANCE-REF")] == ["DESIGN-REF", "SERVICE-INSTANCE-REF"]
@@ -36,7 +36,7 @@ class TestWriteComFindServiceGrant:
 
     def test_write_unset_fields_omit_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setComFindServiceGrant(parent, "COM-FIND-SERVICE-GRANT", ComFindServiceGrant(AUTOSAR.getInstance(), "Grant1"))
+        ARXMLWriterR4_0_3().writeComFindServiceGrant(parent, ComFindServiceGrant(AUTOSAR.getInstance(), "Grant1"))
         tags = [child.tag for child in parent.find("COM-FIND-SERVICE-GRANT")]
         assert "DESIGN-REF" not in tags and "SERVICE-INSTANCE-REF" not in tags
 
@@ -45,7 +45,7 @@ class TestWriteComFindServiceGrant:
         grant = ComFindServiceGrant(AUTOSAR.getInstance(), "Grant1")
         grant.setDesignRef(_ref("COM-FIND-SERVICE-GRANT-DESIGN", "/AUTOSAR/Platform/Design/GrantDesign"))
         grant.setServiceInstanceRef(_ref("ADAPTIVE-PLATFORM-SERVICE-INSTANCE", "/AUTOSAR/Platform/Services/Instance"))
-        ARXMLWriterR4_0_3().setComFindServiceGrant(parent, "COM-FIND-SERVICE-GRANT", grant)
+        ARXMLWriterR4_0_3().writeComFindServiceGrant(parent, grant)
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
         result = ARXMLParser().readComFindServiceGrant(reparsed.find("{%s}COM-FIND-SERVICE-GRANT" % NS), ComFindServiceGrant(AUTOSAR.getInstance(), "Grant1"))
         assert result.getDesignRef().getValue() == "/AUTOSAR/Platform/Design/GrantDesign"

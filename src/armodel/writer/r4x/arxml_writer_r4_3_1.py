@@ -2068,18 +2068,6 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             resource_tag = ET.SubElement(element, "TIMING-RESOURCE")
             self.writeTimingExtensionResource(resource_tag, resource)
 
-    def writeTopicContent(self, element: ET.Element, topic_content: Optional[TopicContent]):
-        if topic_content is not None:
-            self.writeDocumentationBlockContent(element, topic_content.getBlockLevelContent(), write_ar_object=False)
-            table_value = topic_content.getTable()
-            if table_value is not None:
-                table_element = ET.SubElement(element, "TABLE")
-                self.writeTable(table_element, table_value)
-            traceableTable_value = topic_content.getTraceableTable()
-            if traceableTable_value is not None:
-                if traceableTable_value is not None:
-                    self.logger.warning("%s is marked removed in %s; not written", "TRACEABLE-TABLE", "R4.3.1")
-
     def writeTransformerHardErrorEvent(self, element: ET.Element, event: TransformerHardErrorEvent):
         if event is not None:
             child_element = ET.SubElement(element, "TRANSFORMER-HARD-ERROR-EVENT")
@@ -2099,3 +2087,13 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.writeVariationPointCapable(child_element, nm_node)
 
     # END GENERATED VERSION OVERRIDES
+    def writeTopicContent(self, element: ET.Element, topic_content: Optional[TopicContent]):
+        if topic_content is not None:
+            self.writeDocumentationBlockContent(element, topic_content.getBlockLevelContent(), write_ar_object=False)
+            table_value = topic_content.getTable()
+            if table_value is not None:
+                table_element = ET.SubElement(element, "TABLE")
+                self.writeTable(table_element, table_value)
+            traceableTable_value = topic_content.getTraceableTable()
+            if traceableTable_value is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "TRACEABLE-TABLE", "R4.3.1")

@@ -43,7 +43,7 @@ def _parse(element: ET.Element) -> SwServiceArg:
     assert written is not None
     written.attrib["xmlns"] = NS
     arg = SwServiceArg(ARPackage(AUTOSAR.getInstance(), "pkg"), "arg")
-    ARXMLParser().readSwServiceArg(ET.fromstring(ET.tostring(written, encoding="unicode")), arg)
+    ARXMLParser().readSwServiceArgContent(ET.fromstring(ET.tostring(written, encoding="unicode")), arg)
     return arg
 
 
@@ -97,13 +97,15 @@ class TestSwServiceArgWriter:
         assert result.getVariationPoint() is not None
 
     def test_incoming_variation_point_is_read(self):
-        element = ET.fromstring(f"""<SW-SERVICE-ARG xmlns="{NS}">
+        element = ET.fromstring(
+            f"""<SW-SERVICE-ARG xmlns="{NS}">
 <SHORT-NAME>arg</SHORT-NAME>
 <DIRECTION>IN</DIRECTION>
-<VARIATION-POINT/></SW-SERVICE-ARG>""")
+<VARIATION-POINT/></SW-SERVICE-ARG>"""
+        )
 
         arg = SwServiceArg(ARPackage(AUTOSAR.getInstance(), "pkg"), "arg")
-        ARXMLParser().readSwServiceArg(element, arg)
+        ARXMLParser().readSwServiceArgContent(element, arg)
 
         assert arg.getDirection().getValue() == "IN"
         assert arg.getVariationPoint() is not None
