@@ -31,6 +31,7 @@ Source of truth: `src/armodel/parser/arxml_parser.py` (1051 methods), `src/armod
 - Parser `get<Name>(element, key) -> Optional[Model]`: finds child `key`; if present, constructs the model object (see §2 for the short-name argument) and returns it, otherwise returns `None`. Example: `getInfrastructureServices(element, key)` (parser:6901).
 - Writer `set<Name>(element, key, value)`: if `value is None`, writes nothing; otherwise creates `ET.SubElement(element, key)` and fills it. Example: `setInfrastructureServices(element, key, services)` (writer:7210).
 - Naming is mirrored: `getDoIpEntity` ↔ `setDoIpEntity`, `getCouplingPortDetails` ↔ `setCouplingPortDetails`, etc.
+- Keyed helpers are reserved for classes with **no** SHORT-NAME whose XML tag varies or is caller-selected (Rule 0037). A no-SHORT-NAME class emitted under one fixed tag uses the whole-object `read<Cls>` / `write<Cls>` pair with the tag hardcoded in the writer.
 
 ### 1.5 Multi-tag SHORT-NAME classes: `read<Cls>Content`
 

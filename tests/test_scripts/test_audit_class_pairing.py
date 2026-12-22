@@ -85,8 +85,8 @@ class TestCheckPairing:
             check_pairing(report, cls, False, shapes)
             assert not any(level == "WARN" for level, _ in _pairing(report)), cls
 
-    def test_backlog_suffix_still_warns_in_the_real_tree(self):
+    def test_backlog_suffix_is_clean_in_the_real_tree(self):
         report = Report()
         check_pairing(report, "Sdg", False, MODULE._method_shapes())
         assert not report.failed
-        assert any(level == "WARN" and "rename writeSdg → setSdg" in msg for level, msg in _pairing(report))
+        assert any(level == "ok" and "readSdg ↔ writeSdg" in msg for level, msg in _pairing(report))

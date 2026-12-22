@@ -333,7 +333,7 @@ Rules that apply outside a single step:
   - A dispatch loop over tags/types must report an unsupported case with
     `self.notImplemented(...)` — never `else: continue` or a silent fallthrough
     (*Rule 0036*).
-  - Keyed `getXxx(element, key)`/`setXxx(element, key, value)` only for classes with no SHORT-NAME (*Rule 0037*).
+  - Keyed `getXxx(element, key)`/`setXxx(element, key, value)` only for classes with no SHORT-NAME whose tag varies across call sites; a single fixed-tag class uses whole-object `readXxx`/`writeXxx` with the tag hardcoded (*Rule 0037*).
   - SHORT-NAME classes emitted under multiple tags keep keyed `setXxx` and use `read<Cls>Content` (*Rule 0038*).
   - The entry point that builds the class must also call **one base reader/writer
     helper** for an ancestor, or the inherited level is silently dropped —

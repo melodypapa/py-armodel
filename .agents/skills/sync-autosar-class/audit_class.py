@@ -183,9 +183,11 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
 
   KEYED    keyed `get<Cls>(element, key)` / `set<Cls>(element, key, value)`
           helpers in the parser/writer are only for classes with no SHORT-NAME
-          (Rule 0037). A `Referrable` child is created by its aggregator's
-          `createXxx(short_name)` and filled/emitted by `read<Cls>` /
-          `write<Cls>`. Fixed-tag setters without a `key` are exempt.
+          whose XML tag varies across call sites (Rule 0037). A `Referrable`
+          child is created by its aggregator's `createXxx(short_name)` and
+          filled/emitted by `read<Cls>` / `write<Cls>`; a single fixed-tag
+          no-SHORT-NAME class uses whole-object `read<Cls>` / `write<Cls>` with
+          the tag hardcoded. Fixed-tag setters without a `key` are exempt.
 
   XSD-REMOVED
            every `atp.Status="removed"` element of the class's XSD group is a
@@ -2342,7 +2344,7 @@ def _keyed_short_name_helpers() -> Dict[str, List[str]]:
 def check_keyed(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, List[str]]] = None) -> None:
     """Rule 0037: keyed get/set helpers are only for classes without a short name."""
     if enum or not _has_short_name(cls, _model_base_map()):
-        rep.ok("KEYED", "enum or class without SHORT-NAME — keyed get/set is the correct family")
+        rep.ok("KEYED", "enum or class without SHORT-NAME — keyed get/set is allowed (required only when the tag varies)")
         return
     hits = (index if index is not None else _keyed_short_name_helpers()).get(cls, [])
     if hits:
