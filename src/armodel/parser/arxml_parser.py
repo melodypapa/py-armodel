@@ -1008,16 +1008,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling.Attribu
     UnlimitedIntegerValueVariationPoint,
 )
 
-VALUE_ACCESS_TAG_TO_CLASS = {
-    "LIMIT": LimitValueVariationPoint,
-    "NUMERICAL-VALUE-VARIATION-POINT": NumericalValueVariationPoint,
-    "BOOLEAN-VALUE-VARIATION-POINT": BooleanValueVariationPoint,
-    "FLOAT-VALUE-VARIATION-POINT": FloatValueVariationPoint,
-    "INTEGER-VALUE-VARIATION-POINT": IntegerValueVariationPoint,
-    "POSITIVE-INTEGER-VALUE-VARIATION-POINT": PositiveIntegerValueVariationPoint,
-    "TIME-VALUE-VARIATION-POINT": TimeValueValueVariationPoint,
-    "UNLIMITED-INTEGER-VALUE-VARIATION-POINT": UnlimitedIntegerValueVariationPoint,
-}
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttributes import (
     ClientServerAnnotation,
     DataLimitKindEnum,
@@ -4544,13 +4534,42 @@ class ARXMLParser(AbstractARXMLParser):
         if value_access_element is not None:
             for child_element in value_access_element:
                 tag = self.getTagName(child_element)
-                avp_class = VALUE_ACCESS_TAG_TO_CLASS.get(tag)
-                if avp_class is not None:
-                    proxy.setValueAccess(self.readAttributeValueVariationPoint(child_element, avp_class()))
+                if tag == "LIMIT":
+                    avp = LimitValueVariationPoint()
+                    self.readAttributeValueVariationPoint(child_element, avp)
+                    proxy.setValueAccess(avp)
+                elif tag == "NUMERICAL-VALUE-VARIATION-POINT":
+                    avp = NumericalValueVariationPoint()
+                    self.readAttributeValueVariationPoint(child_element, avp)
+                    proxy.setValueAccess(avp)
+                elif tag == "BOOLEAN-VALUE-VARIATION-POINT":
+                    avp = BooleanValueVariationPoint()
+                    self.readAttributeValueVariationPoint(child_element, avp)
+                    proxy.setValueAccess(avp)
+                elif tag == "FLOAT-VALUE-VARIATION-POINT":
+                    avp = FloatValueVariationPoint()
+                    self.readAttributeValueVariationPoint(child_element, avp)
+                    proxy.setValueAccess(avp)
+                elif tag == "INTEGER-VALUE-VARIATION-POINT":
+                    avp = IntegerValueVariationPoint()
+                    self.readAttributeValueVariationPoint(child_element, avp)
+                    proxy.setValueAccess(avp)
+                elif tag == "POSITIVE-INTEGER-VALUE-VARIATION-POINT":
+                    avp = PositiveIntegerValueVariationPoint()
+                    self.readAttributeValueVariationPoint(child_element, avp)
+                    proxy.setValueAccess(avp)
+                elif tag == "TIME-VALUE-VARIATION-POINT":
+                    avp = TimeValueValueVariationPoint()
+                    self.readAttributeValueVariationPoint(child_element, avp)
+                    proxy.setValueAccess(avp)
+                elif tag == "UNLIMITED-INTEGER-VALUE-VARIATION-POINT":
+                    avp = UnlimitedIntegerValueVariationPoint()
+                    self.readAttributeValueVariationPoint(child_element, avp)
+                    proxy.setValueAccess(avp)
                 else:
                     self.notImplemented("Unsupported VALUE-ACCESS content <%s>" % tag)
 
-    def readAttributeValueVariationPoint(self, element: ET.Element, avp: AttributeValueVariationPoint) -> AttributeValueVariationPoint:
+    def readAttributeValueVariationPoint(self, element: ET.Element, avp: AttributeValueVariationPoint):
         self.readARObject(element, avp)
         if "BINDING-TIME" in element.attrib:
             binding_time_enum = BindingTimeEnum()
@@ -4578,7 +4597,6 @@ class ARXMLParser(AbstractARXMLParser):
             self.readMixedStringText(element, avp)
         if isinstance(avp, SwSystemconstDependentFormula):
             self.readSwSystemconstDependentFormula(element, avp)
-        return avp
 
     def readNameTokenValueVariationPoint(self, element: ET.Element, obj: NameTokenValueVariationPoint):
         self.logger.debug("Read NameTokenValueVariationPoint")

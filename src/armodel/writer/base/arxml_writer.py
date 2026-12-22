@@ -544,6 +544,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.LifeCycles import LifeC
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import SwSystemconstDependentFormula
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling.AttributeValueVariationPoints import (
     AbstractEnumerationValueVariationPoint,
+    AttributeValueVariationPoint,
     BooleanValueVariationPoint,
     FloatValueVariationPoint,
     IntegerValueVariationPoint,
@@ -563,16 +564,6 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingCondition i
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventVfb import TDEventVfbReference
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingDescription.TimingDescriptionEvents.TDEventSwcInternalBehavior import TDEventSwcInternalBehaviorReference
 
-VALUE_ACCESS_CLASS_TO_TAG = {
-    LimitValueVariationPoint: "LIMIT",
-    NumericalValueVariationPoint: "NUMERICAL-VALUE-VARIATION-POINT",
-    BooleanValueVariationPoint: "BOOLEAN-VALUE-VARIATION-POINT",
-    FloatValueVariationPoint: "FLOAT-VALUE-VARIATION-POINT",
-    IntegerValueVariationPoint: "INTEGER-VALUE-VARIATION-POINT",
-    PositiveIntegerValueVariationPoint: "POSITIVE-INTEGER-VALUE-VARIATION-POINT",
-    TimeValueValueVariationPoint: "TIME-VALUE-VARIATION-POINT",
-    UnlimitedIntegerValueVariationPoint: "UNLIMITED-INTEGER-VALUE-VARIATION-POINT",
-}
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Communication import (
     CompositeNetworkRepresentation,
     TransformationComSpecProps,
@@ -1449,7 +1440,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import 
     VariationPoint,
 )
 
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling.AttributeValueVariationPoints import AttributeValueVariationPoint, LimitValueVariationPoint
 
 from armodel.models.M2.AUTOSARTemplates.StandardizationTemplate.BlueprintDedicated.PortInterfaceBlueprint import PortInterfaceBlueprintMapping
 
@@ -20260,12 +20250,27 @@ class ARXMLWriter(AbstractARXMLWriter):
         value_access = proxy.getValueAccess()
         if value_access is not None:
             value_access_element = ET.SubElement(child_element, "VALUE-ACCESS")
-            tag = VALUE_ACCESS_CLASS_TO_TAG.get(type(value_access))
-            if tag is not None:
-                sub_element = ET.SubElement(value_access_element, tag)
-                self.writeAttributeValueVariationPoint(sub_element, value_access)
+            if isinstance(value_access, LimitValueVariationPoint):
+                tag = "LIMIT"
+            elif isinstance(value_access, NumericalValueVariationPoint):
+                tag = "NUMERICAL-VALUE-VARIATION-POINT"
+            elif isinstance(value_access, BooleanValueVariationPoint):
+                tag = "BOOLEAN-VALUE-VARIATION-POINT"
+            elif isinstance(value_access, FloatValueVariationPoint):
+                tag = "FLOAT-VALUE-VARIATION-POINT"
+            elif isinstance(value_access, IntegerValueVariationPoint):
+                tag = "INTEGER-VALUE-VARIATION-POINT"
+            elif isinstance(value_access, PositiveIntegerValueVariationPoint):
+                tag = "POSITIVE-INTEGER-VALUE-VARIATION-POINT"
+            elif isinstance(value_access, TimeValueValueVariationPoint):
+                tag = "TIME-VALUE-VARIATION-POINT"
+            elif isinstance(value_access, UnlimitedIntegerValueVariationPoint):
+                tag = "UNLIMITED-INTEGER-VALUE-VARIATION-POINT"
             else:
                 self.notImplemented("Unsupported VALUE-ACCESS type <%s>" % type(value_access).__name__)
+                return
+            sub_element = ET.SubElement(value_access_element, tag)
+            self.writeAttributeValueVariationPoint(sub_element, value_access)
 
     def writeAttributeValueVariationPoint(self, element: ET.Element, avp: AttributeValueVariationPoint):
         self.writeARObject(element, avp)
