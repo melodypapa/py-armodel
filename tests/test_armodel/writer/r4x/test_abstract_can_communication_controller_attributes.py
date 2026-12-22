@@ -145,12 +145,12 @@ class TestAbstractCanCommunicationControllerAttributesRoundTrip:
         config.setCanControllerFdAttributes(_new_group().getCanControllerFdAttributes())
         config.setCanControllerXlRequirements(_new_group().getCanControllerXlRequirements())
 
-        wrapper = ET.SubElement(_parent(), "CAN-CONTROLLER-CONFIGURATION")
-        ARXMLWriterR4_0_3().writeCanControllerConfiguration(wrapper, config)
+        parent = _parent()
+        ARXMLWriterR4_0_3().setCanControllerConfiguration(parent, "CAN-CONTROLLER-CONFIGURATION", config)
+        wrapper = parent.find("CAN-CONTROLLER-CONFIGURATION")
         root = ET.fromstring("<ROOT xmlns='%s'>%s</ROOT>" % (NS, ET.tostring(wrapper).decode("utf-8")))
 
-        parsed = CanControllerConfiguration()
-        ARXMLParser().readCanControllerConfiguration(root[0], parsed)
+        parsed = ARXMLParser().getCanControllerConfiguration(root, "CAN-CONTROLLER-CONFIGURATION")
 
         assert parsed.getChecksum().getValue() == "4321"
         assert parsed.getTimestamp().getValue() == "2024-06-01T12:00:00Z"

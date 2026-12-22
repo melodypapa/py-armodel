@@ -30,7 +30,7 @@ class TestReadFMConditionByFeaturesAndAttributes:
         xml = "<FM-COND xmlns='%s'>feature_a and not feature_b</FM-COND>" % NS
         element = ET.fromstring(xml)
 
-        formula = ARXMLParser().readFMConditionByFeaturesAndAttributes(element, FMConditionByFeaturesAndAttributes())
+        formula = ARXMLParser().readFMConditionByFeaturesAndAttributesContent(element, FMConditionByFeaturesAndAttributes())
 
         assert isinstance(formula, FMConditionByFeaturesAndAttributes)
         assert formula.getMixedString() == "feature_a and not feature_b"
@@ -41,7 +41,7 @@ class TestReadFMConditionByFeaturesAndAttributes:
         xml = "<FM-COND xmlns='%s'/>" % NS
         element = ET.fromstring(xml)
 
-        formula = ARXMLParser().readFMConditionByFeaturesAndAttributes(element, FMConditionByFeaturesAndAttributes())
+        formula = ARXMLParser().readFMConditionByFeaturesAndAttributesContent(element, FMConditionByFeaturesAndAttributes())
 
         assert isinstance(formula, FMConditionByFeaturesAndAttributes)
         assert formula.getMixedString() is None
@@ -50,7 +50,7 @@ class TestReadFMConditionByFeaturesAndAttributes:
         xml = "<FM-COND xmlns='%s'>   </FM-COND>" % NS
         element = ET.fromstring(xml)
 
-        formula = ARXMLParser().readFMConditionByFeaturesAndAttributes(element, FMConditionByFeaturesAndAttributes())
+        formula = ARXMLParser().readFMConditionByFeaturesAndAttributesContent(element, FMConditionByFeaturesAndAttributes())
 
         assert formula.getMixedString() is None
 
@@ -63,7 +63,7 @@ class TestReadFMConditionByFeaturesAndAttributes:
         xml = "<FM-COND xmlns='%s'>feature_a" "<FEATURE-REF DEST='FM-FEATURE'>/FMFeatureModels/Model/FeatureA</FEATURE-REF>" "</FM-COND>" % NS
         element = ET.fromstring(xml)
 
-        formula = ARXMLParser().readFMConditionByFeaturesAndAttributes(element, FMConditionByFeaturesAndAttributes())
+        formula = ARXMLParser().readFMConditionByFeaturesAndAttributesContent(element, FMConditionByFeaturesAndAttributes())
 
         assert formula.getMixedString() == "feature_a"
         assert formula.getFeatureRef().getValue() == "/FMFeatureModels/Model/FeatureA"

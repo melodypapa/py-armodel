@@ -62,7 +62,7 @@ def _serialize_and_wrap(parent: ET.Element) -> ET.Element:
 class TestWriteInnerDataPrototypeGroupInCompositionInstanceRef:
     def test_write_none(self, writer):
         parent = _parent()
-        writer.setInnerDataPrototypeGroupInCompositionInstanceRef(parent, "DATA-PROTOTYPE-GROUP-IN-COMPOSITION-INSTANCE-REF", None)
+        writer.writeInnerDataPrototypeGroupInCompositionInstanceRef(parent, None)
         assert len(parent) == 0
 
     def test_write_iref_with_context_and_target(self, writer):
@@ -72,9 +72,9 @@ class TestWriteInnerDataPrototypeGroupInCompositionInstanceRef:
         iref.setTargetDataPrototypeGroupRef(_ref("/Comp/Prototype/Group", "DATA-PROTOTYPE-GROUP"))
 
         parent = _parent()
-        writer.setInnerDataPrototypeGroupInCompositionInstanceRef(parent, "INNER-DATA-PROTOTYPE-GROUP-IN-COMPOSITION-INSTANCE-REF", iref)
+        writer.writeInnerDataPrototypeGroupInCompositionInstanceRef(parent, iref)
         child = parent[0]
-        assert child.tag == "INNER-DATA-PROTOTYPE-GROUP-IN-COMPOSITION-INSTANCE-REF"
+        assert child.tag == "DATA-PROTOTYPE-GROUP-IREF"
         assert child.find("CONTEXT-SW-COMPONENT-PROTOTYPE-REF") is not None
         assert child.find("CONTEXT-SW-COMPONENT-PROTOTYPE-REF").text == "/Comp/Prototype"
         assert child.find("TARGET-DATA-PROTOTYPE-GROUP-REF") is not None
@@ -87,7 +87,7 @@ class TestWriteInnerDataPrototypeGroupInCompositionInstanceRef:
         iref.setTargetDataPrototypeGroupRef(_ref("/Comp/A/Group", "DATA-PROTOTYPE-GROUP"))
 
         parent = _parent()
-        writer.setInnerDataPrototypeGroupInCompositionInstanceRef(parent, "INNER-DATA-PROTOTYPE-GROUP-IN-COMPOSITION-INSTANCE-REF", iref)
+        writer.writeInnerDataPrototypeGroupInCompositionInstanceRef(parent, iref)
         element = _serialize_and_wrap(parent)
         recovered = InnerDataPrototypeGroupInCompositionInstanceRef()
         parser.readInnerDataPrototypeGroupInCompositionInstanceRef(element, recovered)
@@ -98,7 +98,7 @@ class TestWriteInnerDataPrototypeGroupInCompositionInstanceRef:
 class TestWriteInnerRunnableEntityGroupInCompositionInstanceRef:
     def test_write_none(self, writer):
         parent = _parent()
-        writer.setInnerRunnableEntityGroupInCompositionInstanceRef(parent, "INNER-RUNNABLE-ENTITY-GROUP-IN-COMPOSITION-INSTANCE-REF", None)
+        writer.writeInnerRunnableEntityGroupInCompositionInstanceRef(parent, None)
         assert len(parent) == 0
 
     def test_round_trip(self, writer, parser):
@@ -108,9 +108,9 @@ class TestWriteInnerRunnableEntityGroupInCompositionInstanceRef:
         iref.setTargetRunnableEntityGroupRef(_ref("/Comp/A/Group", "RUNNABLE-ENTITY-GROUP"))
 
         parent = _parent()
-        writer.setInnerRunnableEntityGroupInCompositionInstanceRef(parent, "INNER-RUNNABLE-ENTITY-GROUP-IN-COMPOSITION-INSTANCE-REF", iref)
+        writer.writeInnerRunnableEntityGroupInCompositionInstanceRef(parent, iref)
         child = parent[0]
-        assert child.tag == "INNER-RUNNABLE-ENTITY-GROUP-IN-COMPOSITION-INSTANCE-REF"
+        assert child.tag == "RUNNABLE-ENTITY-GROUP-IREF"
         assert child.find("CONTEXT-SW-COMPONENT-PROTOTYPE-REF") is not None
         assert child.find("TARGET-RUNNABLE-ENTITY-GROUP-REF") is not None
 
@@ -124,7 +124,7 @@ class TestWriteInnerRunnableEntityGroupInCompositionInstanceRef:
 class TestWriteRunnableEntityInCompositionInstanceRef:
     def test_write_none(self, writer):
         parent = _parent()
-        writer.setRunnableEntityInCompositionInstanceRef(parent, "RUNNABLE-ENTITY-IN-COMPOSITION-INSTANCE-REF", None)
+        writer.writeRunnableEntityInCompositionInstanceRef(parent, None)
         assert len(parent) == 0
 
     def test_round_trip(self, writer, parser):
@@ -133,9 +133,9 @@ class TestWriteRunnableEntityInCompositionInstanceRef:
         iref.setTargetRunnableEntityRef(_ref("/Comp/A/Behavior/Entity", "RUNNABLE-ENTITY"))
 
         parent = _parent()
-        writer.setRunnableEntityInCompositionInstanceRef(parent, "RUNNABLE-ENTITY-IN-COMPOSITION-INSTANCE-REF", iref)
+        writer.writeRunnableEntityInCompositionInstanceRef(parent, iref)
         child = parent[0]
-        assert child.tag == "RUNNABLE-ENTITY-IN-COMPOSITION-INSTANCE-REF"
+        assert child.tag == "RUNNABLE-ENTITY-IREF"
         assert child.find("CONTEXT-SW-COMPONENT-PROTOTYPE-REF") is not None
         assert child.find("TARGET-RUNNABLE-ENTITY-REF") is not None
 
@@ -149,7 +149,7 @@ class TestWriteRunnableEntityInCompositionInstanceRef:
 class TestWriteVariableDataPrototypeInCompositionInstanceRef:
     def test_write_none(self, writer):
         parent = _parent()
-        writer.setVariableDataPrototypeInCompositionInstanceRef(parent, "VARIABLE-DATA-PROTOTYPE-IN-COMPOSITION-INSTANCE-REF", None)
+        writer.writeVariableDataPrototypeInCompositionInstanceRef(parent, None)
         assert len(parent) == 0
 
     def test_round_trip(self, writer, parser):
@@ -159,9 +159,9 @@ class TestWriteVariableDataPrototypeInCompositionInstanceRef:
         iref.setTargetVariableDataPrototypeRef(_ref("/Comp/A/PPort/Data", "VARIABLE-DATA-PROTOTYPE"))
 
         parent = _parent()
-        writer.setVariableDataPrototypeInCompositionInstanceRef(parent, "VARIABLE-DATA-PROTOTYPE-IN-COMPOSITION-INSTANCE-REF", iref)
+        writer.writeVariableDataPrototypeInCompositionInstanceRef(parent, iref)
         child = parent[0]
-        assert child.tag == "VARIABLE-DATA-PROTOTYPE-IN-COMPOSITION-INSTANCE-REF"
+        assert child.tag == "IMPLICIT-DATA-ACCESS-IREF"
         assert child.find("CONTEXT-PORT-PROTOTYPE-REF") is not None
         assert child.find("CONTEXT-SW-COMPONENT-PROTOTYPE-REF") is not None
         assert child.find("TARGET-VARIABLE-DATA-PROTOTYPE-REF") is not None
@@ -176,7 +176,7 @@ class TestWriteVariableDataPrototypeInCompositionInstanceRef:
     def test_round_trip_empty_wrapper(self, writer, parser):
         iref = VariableDataPrototypeInCompositionInstanceRef()
         parent = _parent()
-        writer.setVariableDataPrototypeInCompositionInstanceRef(parent, "VARIABLE-DATA-PROTOTYPE-IN-COMPOSITION-INSTANCE-REF", iref)
+        writer.writeVariableDataPrototypeInCompositionInstanceRef(parent, iref)
         element = _serialize_and_wrap(parent)
         recovered = VariableDataPrototypeInCompositionInstanceRef()
         parser.readVariableDataPrototypeInCompositionInstanceRef(element, recovered)

@@ -114,7 +114,9 @@ class TestModeSwitchReceiverComSpecRoundTrip:
 
         xml_text = ET.tostring(element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("MODE-SWITCH-RECEIVER-COM-SPEC", "MODE-SWITCH-RECEIVER-COM-SPEC xmlns='http://autosar.org/schema/r4.0'", 1))
-        reloaded = ARXMLParser().getModeSwitchReceiverComSpec(reloaded_element)
+        mode_switch_receiver_com_spec_obj = ModeSwitchReceiverComSpec()
+        ARXMLParser().readModeSwitchReceiverComSpec(reloaded_element, mode_switch_receiver_com_spec_obj)
+        reloaded = mode_switch_receiver_com_spec_obj
         assert reloaded is not None
         assert reloaded.getEnhancedModeApi() is not None
         assert reloaded.getEnhancedModeApi().getValue() is True
@@ -145,7 +147,9 @@ class TestModeSwitchReceiverComSpecRoundTrip:
 
         xml_text = ET.tostring(element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("MODE-SWITCH-RECEIVER-COM-SPEC", "MODE-SWITCH-RECEIVER-COM-SPEC xmlns='http://autosar.org/schema/r4.0'", 1))
-        reloaded = ARXMLParser().getModeSwitchReceiverComSpec(reloaded_element)
+        mode_switch_receiver_com_spec_obj_2 = ModeSwitchReceiverComSpec()
+        ARXMLParser().readModeSwitchReceiverComSpec(reloaded_element, mode_switch_receiver_com_spec_obj_2)
+        reloaded = mode_switch_receiver_com_spec_obj_2
         assert reloaded is not None
         assert reloaded.getChecksum() is not None
         assert reloaded.getChecksum().getValue() == "abc123"
@@ -161,7 +165,7 @@ class TestModeSwitchReceiverComSpecRoundTrip:
         r_port.addRequiredComSpec(com_spec)
 
         element = ET.Element("R-PORT-PROTOTYPE")
-        writer.setAbstractRequiredPortPrototype(element, r_port)
+        writer.writeAbstractRequiredPortPrototype(element, r_port)
         wrapper = element.find("REQUIRED-COM-SPECS")
         assert wrapper is not None
         assert wrapper.find("MODE-SWITCH-RECEIVER-COM-SPEC") is not None

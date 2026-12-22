@@ -35,7 +35,7 @@ class TestWriteClientServerPrimitiveTypeMapping:
 
     def test_write_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setClientServerPrimitiveTypeMapping(parent, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING", _populated())
+        ARXMLWriterR4_0_3().writeClientServerPrimitiveTypeMapping(parent, _populated())
         element = parent.find("CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING")
         assert [child.tag for child in element] == ["ARGUMENT-REF", "SYSTEM-SIGNAL-REF"]
         assert element.find("ARGUMENT-REF").attrib["DEST"] == "ARGUMENT-DATA-PROTOTYPE"
@@ -43,12 +43,12 @@ class TestWriteClientServerPrimitiveTypeMapping:
 
     def test_write_unset_fields_omit_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setClientServerPrimitiveTypeMapping(parent, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING", ClientServerPrimitiveTypeMapping())
+        ARXMLWriterR4_0_3().writeClientServerPrimitiveTypeMapping(parent, ClientServerPrimitiveTypeMapping())
         assert len(list(parent.find("CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING"))) == 0
 
     def test_write_then_read_preserves_field_values(self):
         parent = ET.Element("PARENT", {"xmlns": NS})
-        ARXMLWriterR4_0_3().setClientServerPrimitiveTypeMapping(parent, "CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING", _populated())
+        ARXMLWriterR4_0_3().writeClientServerPrimitiveTypeMapping(parent, _populated())
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
         mapping = ARXMLParser().readClientServerPrimitiveTypeMapping(reparsed.find("{%s}CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING" % NS))
         assert mapping.getArgument().getDest() == "ARGUMENT-DATA-PROTOTYPE"

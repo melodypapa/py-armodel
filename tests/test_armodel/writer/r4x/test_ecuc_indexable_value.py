@@ -81,13 +81,13 @@ class TestEcucIndexableValueReadWrite:
         assert reloaded.getIndex().getValue() == 4
 
     def test_container_value_index_round_trip(self, writer, parser):
-        """readEcucContainerValue/writeEcucContainValue go through the shared indexable helpers."""
+        """readEcucContainerValue/writeEcucContainerValue go through the shared indexable helpers."""
         container = _make_container("cv")
         container.setDefinitionRef(RefType().setValue("/EcucDefs/Os/OsOS").setDest("ECUC-PARAM-CONF-CONTAINER-DEF"))
         container.setIndex(_index(7))
 
         parent = ET.Element("PARENT")
-        writer.writeEcucContainValue(parent, container)
+        writer.writeEcucContainerValue(parent, container)
         inner = ET.tostring(parent).decode("utf-8")
         assert "<ECUC-CONTAINER-VALUE>" in inner
         assert "<INDEX>7</INDEX>" in inner
@@ -143,7 +143,7 @@ class TestEcucIndexableValueReadWrite:
         container = _make_container("cv")
 
         parent = ET.Element("PARENT")
-        writer.writeEcucContainValue(parent, container)
+        writer.writeEcucContainerValue(parent, container)
         container_element = parent.find("ECUC-CONTAINER-VALUE")
         assert container_element is not None
         assert container_element.find("INDEX") is None

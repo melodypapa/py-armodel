@@ -50,7 +50,9 @@ class TestMsrQueryP1Writer:
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(writer_element, encoding="unicode"))
 
-        result = ARXMLParser().getMsrQueryP1(parsed, "MSR-QUERY-P-1")
+        parser = ARXMLParser()
+        result = MsrQueryP1()
+        parser.readMsrQueryP1(parser.find(parsed, "MSR-QUERY-P-1"), result)
 
         assert result.getMsrQueryProps().getMsrQueryName().getValue() == "paragraph-query"
         assert result.getMsrQueryResultP1().getBlockLevelContent().getPs()[0].getL1s()[0].getValue() == "paragraph content"

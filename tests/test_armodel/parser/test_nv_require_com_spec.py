@@ -34,7 +34,9 @@ class TestGetNvRequireComSpec:
             """,
             root_tag="NV-REQUIRE-COM-SPEC",
         )
-        result = parser.getNvRequireComSpec(element)
+        nv_require_com_spec_obj = NvRequireComSpec()
+        parser.readNvRequireComSpec(element, nv_require_com_spec_obj)
+        result = nv_require_com_spec_obj
         assert result is not None
         assert isinstance(result.getInitValue(), TextValueSpecification)
         assert result.getInitValue().getValue().getValue() == "0"
@@ -45,7 +47,9 @@ class TestGetNvRequireComSpec:
     def test_empty_element(self, parser):
         """Test that an empty NV-REQUIRE-COM-SPEC element yields an instance with all fields None."""
         element = _snip("", root_tag="NV-REQUIRE-COM-SPEC")
-        result = parser.getNvRequireComSpec(element)
+        nv_require_com_spec_obj_2 = NvRequireComSpec()
+        parser.readNvRequireComSpec(element, nv_require_com_spec_obj_2)
+        result = nv_require_com_spec_obj_2
         assert result is not None
         assert result.getInitValue() is None
         assert result.getVariableRef() is None
@@ -55,7 +59,9 @@ class TestGetNvRequireComSpec:
         element = ET.fromstring(
             '<NV-REQUIRE-COM-SPEC xmlns="http://autosar.org/schema/r4.0" S="abc123" T="2024-01-01T12:00:00+00:00"><VARIABLE-REF DEST="VARIABLE-DATA-PROTOTYPE">/vdp/Var</VARIABLE-REF></NV-REQUIRE-COM-SPEC>'
         )
-        result = parser.getNvRequireComSpec(element)
+        nv_require_com_spec_obj_3 = NvRequireComSpec()
+        parser.readNvRequireComSpec(element, nv_require_com_spec_obj_3)
+        result = nv_require_com_spec_obj_3
         assert result is not None
         assert result.getChecksum() is not None
         assert result.getChecksum().getValue() == "abc123"
@@ -66,8 +72,7 @@ class TestGetNvRequireComSpec:
         AUTOSAR.getInstance().setARRelease("R23-11")
         app = ApplicationSwComponentType(parent=_autosar_root(), short_name="App")
         r_port = app.createRPortPrototype("RPort")
-        element = _snip(
-            """
+        element = _snip("""
             <REQUIRED-COM-SPECS>
                 <NV-REQUIRE-COM-SPEC>
                     <INIT-VALUE>
@@ -78,8 +83,7 @@ class TestGetNvRequireComSpec:
                     <VARIABLE-REF DEST="VARIABLE-DATA-PROTOTYPE">/pkg/NvDataInterface/Var</VARIABLE-REF>
                 </NV-REQUIRE-COM-SPEC>
             </REQUIRED-COM-SPECS>
-            """
-        )
+            """)
         parser.readRequiredComSpec(element, r_port)
         specs = r_port.getRequiredComSpecs()
         assert len(specs) == 1

@@ -77,7 +77,7 @@ class TestReadFMFormulaByFeaturesAndAttributes:
         xml = "<FM-COND xmlns='%s'>feature_a" "<FEATURE-REF DEST='FM-FEATURE'>/FMFeatureModels/Model/FeatureA</FEATURE-REF>" "</FM-COND>" % NS
         element = ET.fromstring(xml)
 
-        formula = ARXMLParser().readFMConditionByFeaturesAndAttributes(element, FMConditionByFeaturesAndAttributes())
+        formula = ARXMLParser().readFMConditionByFeaturesAndAttributesContent(element, FMConditionByFeaturesAndAttributes())
 
         assert formula.getMixedString() == "feature_a"
         assert formula.getFeatureRef().getValue() == "/FMFeatureModels/Model/FeatureA"

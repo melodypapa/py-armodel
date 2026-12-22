@@ -60,7 +60,7 @@ class TestCheckPrefix:
         assert any(level == "ok" and "writeAdminData" in msg for level, msg in _prefix(report))
 
     def test_fixed_tag_setter_passes(self):
-        report = _report("ApplicationArrayElement", 'def setApplicationArrayElement(self, element, array_element):\n    child = ET.SubElement(element, "ELEMENT")\n')
+        report = _report("ApplicationArrayElement", 'def writeApplicationArrayElement(self, element, array_element):\n    child = ET.SubElement(element, "ELEMENT")\n')
         assert not report.failed
         assert any(level == "ok" for level, _ in _prefix(report))
 

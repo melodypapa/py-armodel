@@ -31,6 +31,49 @@ Source of truth: `src/armodel/parser/arxml_parser.py` (1051 methods), `src/armod
 - Parser `get<Name>(element, key) -> Optional[Model]`: finds child `key`; if present, constructs the model object (see §2 for the short-name argument) and returns it, otherwise returns `None`. Example: `getInfrastructureServices(element, key)` (parser:6901).
 - Writer `set<Name>(element, key, value)`: if `value is None`, writes nothing; otherwise creates `ET.SubElement(element, key)` and fills it. Example: `setInfrastructureServices(element, key, services)` (writer:7210).
 - Naming is mirrored: `getDoIpEntity` ↔ `setDoIpEntity`, `getCouplingPortDetails` ↔ `setCouplingPortDetails`, etc.
+- Keyed helpers are reserved for classes with **no** SHORT-NAME whose XML tag varies or is caller-selected (Rule 0037). A no-SHORT-NAME class emitted under one fixed tag uses the whole-object `read<Cls>` / `write<Cls>` pair with the tag hardcoded in the writer.
+
+### 1.5 Multi-tag SHORT-NAME classes: `read<Cls>Content`
+
+This is an exception to Rule 0037: the class **has** a SHORT-NAME, but the
+`key` argument of the writer is not that short name — it is the **wrapper XML
+tag** selected by the caller, and the same class is emitted under several
+tags. The short name remains the `SHORT-NAME` child inside the object.
+
+| Class | Wrapper tags (`key`) | Keyed writer (wrapper) | Content pair (Rule 0013.2) |
+|---|---|---|---|
+| `Caption` | `FIGURE-CAPTION`, `TABLE-CAPTION`, `FORMULA-CAPTION` | `setCaption(element, key, caption)` | `readCaptionContent` ↔ `writeCaptionContent` |
+| `SwServiceArg` | `SW-SERVICE-ARG`, `RETURN-TYPE` | `setSwServiceArg(element, key, arg)` | `readSwServiceArgContent` ↔ `writeSwServiceArgContent` |
+
+Keep the keyed writer (the key varies, so it is a real dispatch key per Rule
+0033). Do **not** name the parser helper `read<Cls>` (cross pair with the keyed
+writer, Rule 0034) or `get<Cls>` (construct-and-return would fabricate a parent
+/ short name, Rule 0035). Name it `read<Cls>Content(element, obj)` and have it
+fill an instance created by the enclosing object's factory:
+
+```python
+# writer: keyed wrapper + content writer
+def setCaption(self, element, key, caption):
+    child = ET.SubElement(element, key)
+    self.writeCaptionContent(child, caption)
+
+def writeCaptionContent(self, element, caption):
+    self.writeMultilanguageReferrable(element, caption)
+    self.setMultiLanguageOverviewParagraph(element, "DESC", caption.getDesc())
+
+self.setCaption(element, "FIGURE-CAPTION", figure.getFigureCaption())
+self.setCaption(element, "TABLE-CAPTION", table.getTableCaption())
+
+# parser: content reader pairs with writeCaptionContent
+def readCaptionContent(self, element, caption):
+    self.readMultilanguageReferrable(element, caption)
+    caption.setDesc(self.getMultiLanguageOverviewParagraph(element, "DESC"))
+
+# caller keeps the factory-created parent/short-name
+self.readCaptionContent(child_element, figure.createFigureCaption(self.getShortName(child_element)))
+```
+
+See sync-autosar-class Rules 0037 (multi-key exemption) and 0038 (this rule).
 
 ### 1.4 Primitive helpers (abstract bases)
 
@@ -130,7 +173,7 @@ Impact: low today (they build detached scratch elements), but they break the par
 
 ### D3 — Private method named like a public convention
 
-- `_readVariableAccesses` ([arxml_parser.py:1292](../../src/armodel/parser/arxml_parser.py#L1292)) — a `read*`-shaped method hidden behind a `_` prefix. Either rename to `readVariableAccesses` (if it is a normal helper) or restructure; the underscore hides it from the naming-based audits used above.
+- `_readVariableAccesses` ([arxml_parser.py:1292](../../src/armodel/parser/arxml_parser.py#L1292)) — a `read*`-shaped method hidden behind a `_` prefix. Either rename to `getVariableAccesses` (if it is a normal helper) or restructure; the underscore hides it from the naming-based audits used above.
 
 ### D4 — Concrete `getChildElement*/setChildElement*` names colliding with the primitive-helper namespace
 

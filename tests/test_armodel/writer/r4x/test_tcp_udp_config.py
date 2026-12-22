@@ -68,14 +68,14 @@ def _new_tcp_tp():
 class TestTcpUdpConfigDispatch:
     def test_write_udp_tp(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeTransportProtocolConfiguration(parent, _new_udp_tp())
+        ARXMLWriterR4_0_3().setTransportProtocolConfiguration(parent, "TP-CONFIGURATION", _new_udp_tp())
         node = parent.find("TP-CONFIGURATION/UDP-TP")
         assert node is not None
         assert node.find("UDP-TP-PORT/PORT-NUMBER").text == "30490"
 
     def test_round_trip_preserves_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeTransportProtocolConfiguration(parent, _new_udp_tp())
+        ARXMLWriterR4_0_3().setTransportProtocolConfiguration(parent, "TP-CONFIGURATION", _new_udp_tp())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 
@@ -89,14 +89,14 @@ class TestTcpUdpConfigDispatch:
 
     def test_write_tcp_tp(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeTransportProtocolConfiguration(parent, _new_tcp_tp())
+        ARXMLWriterR4_0_3().setTransportProtocolConfiguration(parent, "TP-CONFIGURATION", _new_tcp_tp())
         node = parent.find("TP-CONFIGURATION/TCP-TP")
         assert node is not None
         assert node.find("TCP-TP-PORT/PORT-NUMBER").text == "5000"
 
     def test_round_trip_tcp_tp_preserves_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeTransportProtocolConfiguration(parent, _new_tcp_tp())
+        ARXMLWriterR4_0_3().setTransportProtocolConfiguration(parent, "TP-CONFIGURATION", _new_tcp_tp())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 

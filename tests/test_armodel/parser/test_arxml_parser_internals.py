@@ -7,7 +7,7 @@ tests in test_arxml_parser_dispatch.py only route around.
 Focus areas (from coverage report on arxml_parser.py):
 - SDG / Sd / SdgCaption / SdgSdxRefs parsing (lines 250-323)
 - DocRevision / Modification parsing (lines 293-323)
-- readVariableAccesses branching (lines 426-457)
+- getVariableAccesses branching (lines 426-457)
 """
 
 import logging
@@ -19,12 +19,16 @@ from armodel.models import (
     AdminData,
     Annotation,
     BswModuleDescription,
+    CompositeNetworkRepresentation,
     DocRevision,
     DocumentationBlock,
     MlFigure,
     RunnableEntity,
     Sdg,
     SdgContents,
+    SwAxisGrouped,
+    SwAxisIndividual,
+    SwCalprmAxis,
     SwDataDefProps,
 )
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
@@ -38,6 +42,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
 from armodel.models.M2.MSR.Documentation.BlockElements import Colspec
 from armodel.models.M2.MSR.Documentation.BlockElements.Note import Note, NoteTypeEnum
 from armodel.models.M2.MSR.Documentation.BlockElements.PaginationAndView import ChapterEnumBreak, KeepWithPreviousEnum
+from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "http://autosar.org/schema/r4.0"
@@ -70,7 +75,9 @@ class TestSdgParsing:
             "<SD GID='MyGroup'>value1</SD>",
             root_tag="SDG",
         )
-        sdg = parser.getSdg(element)
+        sdg_obj = Sdg()
+        parser.readSdg(element, sdg_obj)
+        sdg = sdg_obj
         assert isinstance(sdg, Sdg)
 
     def test_getSdg_with_caption(self, parser):
@@ -78,7 +85,9 @@ class TestSdgParsing:
             "<SDG-CAPTION><SHORT-NAME>Caption1</SHORT-NAME></SDG-CAPTION>",
             root_tag="SDG",
         )
-        sdg = parser.getSdg(element)
+        sdg_obj_2 = Sdg()
+        parser.readSdg(element, sdg_obj_2)
+        sdg = sdg_obj_2
         assert sdg is not None
 
     def test_getSdg_with_nested_sdg(self, parser):
@@ -86,7 +95,9 @@ class TestSdgParsing:
             "<SDG GID='Inner'><SD>x</SD></SDG>",
             root_tag="SDG",
         )
-        sdg = parser.getSdg(element)
+        sdg_obj_3 = Sdg()
+        parser.readSdg(element, sdg_obj_3)
+        sdg = sdg_obj_3
         assert sdg is not None
 
     def test_getSdg_with_sdx_refs(self, parser):
@@ -94,7 +105,9 @@ class TestSdgParsing:
             "<SDX-REF DEST='SOMETHING'>/path/to/ref</SDX-REF>",
             root_tag="SDG",
         )
-        sdg = parser.getSdg(element)
+        sdg_obj_4 = Sdg()
+        parser.readSdg(element, sdg_obj_4)
+        sdg = sdg_obj_4
         assert sdg is not None
 
     def test_readAdminDataSdgs(self, parser):
@@ -222,11 +235,11 @@ class TestJ1939NodeName:
         assert parser.getJ1939NodeName(element, "ABSENT") is None
 
 
-# ==================== readVariableAccesses branching ====================
+# ==================== getVariableAccesses branching ====================
 
 
 class TestReadVariableAccessesBranches:
-    """Exercise each branch of readVariableAccesses (arxml_parser.py:426)."""
+    """Exercise each branch of getVariableAccesses (arxml_parser.py:426)."""
 
     @pytest.fixture
     def runnable(self):
@@ -249,7 +262,7 @@ class TestReadVariableAccessesBranches:
             f"<{key}>" f"<VARIABLE-ACCESS>" f"<SHORT-NAME>va1</SHORT-NAME>" f"</VARIABLE-ACCESS>" f"</{key}>",
             root_tag=key,
         )
-        parser.readVariableAccesses(element, runnable, key)
+        parser.getVariableAccesses(element, runnable, key)
         # Each branch creates one variable access on the runnable.
         created = getattr(runnable, creator_attr)()
         assert len(created) == 1, f"{key} did not produce a variable access"
@@ -266,7 +279,7 @@ class TestReadVariableAccessesBranches:
             root_tag="ROOT",
         )
         with caplog.at_level(logging.ERROR):
-            p.readVariableAccesses(element, runnable, "BAD-KEY")
+            p.getVariableAccesses(element, runnable, "BAD-KEY")
         assert any("Unsupported Variable Access" in r.getMessage() for r in caplog.records)
 
 
@@ -316,7 +329,7 @@ class TestDocumentationBlockHandlers:
             root_tag="DOCUMENTATION-BLOCK",
         )
         block = DocumentationBlock()
-        parser.readDocumentationBlock(element, block)
+        parser.readDocumentationBlockContent(element, block)
         assert len(block.getPs()) == 1
 
     def test_readDocumentationBlock_with_list(self, parser):
@@ -325,7 +338,7 @@ class TestDocumentationBlockHandlers:
             root_tag="DOCUMENTATION-BLOCK",
         )
         block = DocumentationBlock()
-        parser.readDocumentationBlock(element, block)
+        parser.readDocumentationBlockContent(element, block)
         assert len(block.getLists()) == 1
 
     def test_readDocumentationBlock_with_figure(self, parser):
@@ -334,7 +347,7 @@ class TestDocumentationBlockHandlers:
             root_tag="DOCUMENTATION-BLOCK",
         )
         block = DocumentationBlock()
-        parser.readDocumentationBlock(element, block)
+        parser.readDocumentationBlockContent(element, block)
         assert len(block.getFigures()) == 1
 
     def test_getDocumentationBlock_present(self, parser):
@@ -362,8 +375,9 @@ class TestDocumentationBlockHandlers:
         element = _snip(
             "<L-1 L='en'>para1</L-1>" "<L-1 L='de'>para2</L-1>",
         )
-        paragraphs = parser.getLParagraphs(element, "L-1")
-        assert len(paragraphs) == 2
+        paragraph = MultiLanguageParagraph()
+        parser.readLParagraphs(element, paragraph)
+        assert len(paragraph.getL1s()) == 2
 
     def test_getMultiLanguageParagraphs(self, parser):
         element = _snip(
@@ -453,7 +467,8 @@ class TestDocumentationBlockHandlers:
             "<VARIATION-POINT><SHORT-LABEL>VP1</SHORT-LABEL></VARIATION-POINT>"
             "</NOTE>",
         )
-        note = parser.getNote(element, "NOTE")
+        note = Note()
+        parser.readNote(parser.find(element, "NOTE"), note)
         assert isinstance(note, Note)
         assert note.getLabel() is not None
         assert note.getLabel().getL4s()[0].getValue() == "the label"
@@ -469,12 +484,15 @@ class TestDocumentationBlockHandlers:
 
     def test_getNote_missing(self, parser):
         element = _snip("<X/>")
-        assert parser.getNote(element, "NOTE") is None
+        block = DocumentationBlock()
+        parser.readDocumentationBlockContent(element, block)
+        assert block.getNote() is None
 
     def test_getNote_without_optional_members(self, parser):
         """LABEL, NOTE-TYPE and VARIATION-POINT are 0..1: a NOTE with only inline text reads them as None."""
         element = _snip("<NOTE><P><L-1 L='EN'>body</L-1></P></NOTE>")
-        note = parser.getNote(element, "NOTE")
+        note = Note()
+        parser.readNote(parser.find(element, "NOTE"), note)
         assert note is not None
         assert note.getLabel() is None
         assert note.getNoteType() is None
@@ -764,7 +782,9 @@ class TestSwDataDefPropsHandlers:
             "<SW-MAX-AXIS-POINTS>100</SW-MAX-AXIS-POINTS>" "<SW-MIN-AXIS-POINTS>2</SW-MIN-AXIS-POINTS>",
             root_tag="SW-AXIS-INDIVIDUAL",
         )
-        props = parser.getSwAxisIndividual(element)
+        sw_axis_individual_obj = SwAxisIndividual()
+        parser.readSwAxisIndividual(element, sw_axis_individual_obj)
+        props = sw_axis_individual_obj
         assert props is not None
         assert props.getSwMaxAxisPoints() is not None
         assert props.getSwMinAxisPoints() is not None
@@ -776,7 +796,9 @@ class TestSwDataDefPropsHandlers:
             "<MC-DATA-INSTANCE-REF DEST='MC-DATA-INSTANCE'>/axis/calprm</MC-DATA-INSTANCE-REF>",
             root_tag="SW-AXIS-GROUPED",
         )
-        props = parser.getSwAxisGrouped(element)
+        sw_axis_grouped_obj = SwAxisGrouped()
+        parser.readSwAxisGrouped(element, sw_axis_grouped_obj)
+        props = sw_axis_grouped_obj
         assert props is not None
         assert props.getSharedAxisTypeRef() is not None
         assert props.getSwAxisIndex().getValue() == "1"
@@ -798,7 +820,9 @@ class TestSwDataDefPropsHandlers:
             "</SW-AXIS-INDIVIDUAL>",
             root_tag="SW-CALPRM-AXIS",
         )
-        axis = parser.getSwCalprmAxis(element)
+        sw_calprm_axis_obj = SwCalprmAxis()
+        parser.readSwCalprmAxis(element, sw_calprm_axis_obj)
+        axis = sw_calprm_axis_obj
         props = axis.getSwCalprmAxisTypeProps()
         assert props is not None
         generic = props.getSwAxisGeneric()
@@ -822,7 +846,9 @@ class TestSwDataDefPropsHandlers:
             root_tag="SW-AXIS-INDIVIDUAL",
         )
 
-        props = parser.getSwAxisIndividual(element)
+        sw_axis_individual_obj_2 = SwAxisIndividual()
+        parser.readSwAxisIndividual(element, sw_axis_individual_obj_2)
+        props = sw_axis_individual_obj_2
 
         assert [proxy.getMcDataInstanceVarRef().getValue() for proxy in props.getSwVariableRefs()] == ["/v1", "/v2"]
         assert props.getUnitRef().getValue() == "/units/u"
@@ -832,7 +858,9 @@ class TestSwDataDefPropsHandlers:
             "<SW-AXIS-INDEX>0</SW-AXIS-INDEX>" "<CATEGORY>FIX_AXIS</CATEGORY>" "<SW-AXIS-INDIVIDUAL>" "<SW-MAX-AXIS-POINTS>10</SW-MAX-AXIS-POINTS>" "</SW-AXIS-INDIVIDUAL>",
             root_tag="SW-CALPRM-AXIS",
         )
-        axis = parser.getSwCalprmAxis(element)
+        sw_calprm_axis_obj_2 = SwCalprmAxis()
+        parser.readSwCalprmAxis(element, sw_calprm_axis_obj_2)
+        axis = sw_calprm_axis_obj_2
         assert axis is not None
         assert axis.getSwCalprmAxisTypeProps() is not None
 
@@ -841,7 +869,9 @@ class TestSwDataDefPropsHandlers:
             "<SW-AXIS-INDEX>1</SW-AXIS-INDEX>" "<CATEGORY>FIX_AXIS</CATEGORY>" "<SW-AXIS-GROUPED>" "<SHARED-AXIS-TYPE-REF DEST='SW-AXIS-TYPE'>/axis/shared</SHARED-AXIS-TYPE-REF>" "</SW-AXIS-GROUPED>",
             root_tag="SW-CALPRM-AXIS",
         )
-        axis = parser.getSwCalprmAxis(element)
+        sw_calprm_axis_obj_3 = SwCalprmAxis()
+        parser.readSwCalprmAxis(element, sw_calprm_axis_obj_3)
+        axis = sw_calprm_axis_obj_3
         assert axis is not None
         assert axis.getSwCalprmAxisTypeProps() is not None
 
@@ -856,7 +886,9 @@ class TestSwDataDefPropsHandlers:
             "</SW-AXIS-INDIVIDUAL>",
             root_tag="SW-CALPRM-AXIS",
         )
-        axis = parser.getSwCalprmAxis(element)
+        sw_calprm_axis_obj_4 = SwCalprmAxis()
+        parser.readSwCalprmAxis(element, sw_calprm_axis_obj_4)
+        axis = sw_calprm_axis_obj_4
         props = axis.getSwCalprmAxisTypeProps()
         assert props is not None
         assert props.getMaxGradient() is not None
@@ -869,7 +901,9 @@ class TestSwDataDefPropsHandlers:
             "<SW-AXIS-INDEX>1</SW-AXIS-INDEX>" "<CATEGORY>STD_AXIS</CATEGORY>" "<SW-CALIBRATION-ACCESS>READ-ONLY</SW-CALIBRATION-ACCESS>" "<DISPLAY-FORMAT>%.2f</DISPLAY-FORMAT>",
             root_tag="SW-CALPRM-AXIS",
         )
-        axis = parser.getSwCalprmAxis(element)
+        sw_calprm_axis_obj_5 = SwCalprmAxis()
+        parser.readSwCalprmAxis(element, sw_calprm_axis_obj_5)
+        axis = sw_calprm_axis_obj_5
         assert axis.getSwCalibrationAccess() is not None
         assert axis.getSwCalibrationAccess().getValue() == "READ-ONLY"
         assert axis.getDisplayFormat() is not None
@@ -886,7 +920,9 @@ class TestSwDataDefPropsHandlers:
             "</SW-AXIS-GROUPED>",
             root_tag="SW-CALPRM-AXIS",
         )
-        axis = parser.getSwCalprmAxis(element)
+        sw_calprm_axis_obj_6 = SwCalprmAxis()
+        parser.readSwCalprmAxis(element, sw_calprm_axis_obj_6)
+        axis = sw_calprm_axis_obj_6
         props = axis.getSwCalprmAxisTypeProps()
         assert props is not None
         assert props.getMaxGradient().getValue() == 0.75
@@ -925,7 +961,9 @@ class TestSwDataDefPropsHandlers:
             "</LEAF-ELEMENT-IREF>",
             root_tag="COMPOSITE-NETWORK-REPRESENTATION",
         )
-        rep = parser.getCompositeNetworkRepresentation(element)
+        composite_network_representation_obj = CompositeNetworkRepresentation()
+        parser.readCompositeNetworkRepresentation(element, composite_network_representation_obj)
+        rep = composite_network_representation_obj
         assert rep is not None
         assert rep.getLeafElementIRef() is not None
 
@@ -940,7 +978,7 @@ class TestSdgDeepHandlers:
             root_tag="SDG",
         )
         contents = SdgContents()
-        parser.readSd(element, contents)
+        parser.readSds(element, contents)
         assert len(contents.getSds()) == 1
         assert contents.getSds()[0].getGID().getValue() == "key1"
         assert contents.getSds()[0].getValue().getValue() == "value1"
@@ -951,7 +989,7 @@ class TestSdgDeepHandlers:
             root_tag="SDG",
         )
         contents = SdgContents()
-        parser.readSd(element, contents)
+        parser.readSds(element, contents)
         assert len(contents.getSds()) == 2
 
     def test_readSdgCaption(self, parser):
@@ -978,7 +1016,9 @@ class TestSdgDeepHandlers:
             root_tag="SDG",
         )
         element.attrib["GID"] = "MyGroup"
-        sdg = parser.getSdg(element)
+        sdg_obj_5 = Sdg()
+        parser.readSdg(element, sdg_obj_5)
+        sdg = sdg_obj_5
         assert sdg.getGID().getValue() == "MyGroup"
 
     def test_readAdminDataSdgs_nested_sdg(self, parser):
@@ -1054,7 +1094,7 @@ class TestSwDataDefProsInvalidValue:
 
         props = SwDataDefProps()
         element = _snip("<INVALID-VALUE>" "<NUMERICAL-VALUE-SPECIFICATION>" "<VALUE>42</VALUE>" "</NUMERICAL-VALUE-SPECIFICATION>" "</INVALID-VALUE>")
-        parser.readSwDataDefProsInvalidValue(element, props)
+        parser.readSwDataDefPropsInvalidValue(element, props)
         assert props.getInvalidValue() is not None
 
 

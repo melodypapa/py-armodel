@@ -48,7 +48,9 @@ def test_read_full(parser):
         "<SW-VALUES-PHYS><V>1.5</V><V>2.5</V></SW-VALUES-PHYS>"
         "</SW-VALUE-CONT>"
     )
-    spec = parser.getApplicationValueSpecification(element)
+    application_value_specification_obj = ApplicationValueSpecification()
+    parser.readApplicationValueSpecification(element, application_value_specification_obj)
+    spec = application_value_specification_obj
     assert spec is not None
     assert spec.getCategory() is not None
     assert spec.getCategory().getValue() == "VALUE"
@@ -67,7 +69,9 @@ def test_read_full(parser):
 
 def test_read_without_axis_conts(parser):
     element = _wrap("<CATEGORY>BOOLEAN</CATEGORY>" "<SW-VALUE-CONT><SW-VALUES-PHYS><V>1</V></SW-VALUES-PHYS></SW-VALUE-CONT>")
-    spec = parser.getApplicationValueSpecification(element)
+    application_value_specification_obj_2 = ApplicationValueSpecification()
+    parser.readApplicationValueSpecification(element, application_value_specification_obj_2)
+    spec = application_value_specification_obj_2
     assert spec is not None
     assert spec.getSwAxisConts() == []
     assert float(spec.getSwValueCont().getSwValuesPhys().getVs()[0].getValue()) == 1.0
@@ -75,7 +79,9 @@ def test_read_without_axis_conts(parser):
 
 def test_read_empty_element(parser):
     element = _wrap("")
-    spec = parser.getApplicationValueSpecification(element)
+    application_value_specification_obj_3 = ApplicationValueSpecification()
+    parser.readApplicationValueSpecification(element, application_value_specification_obj_3)
+    spec = application_value_specification_obj_3
     assert spec is not None
     assert spec.getCategory() is None
     assert spec.getSwAxisConts() == []

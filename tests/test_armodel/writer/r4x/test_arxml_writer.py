@@ -412,7 +412,7 @@ class TestARXMLWriterLanguageSpecificMethods:
         name.setL("EN")
         name.setValue("Long name")
 
-        writer.setLLongName(parent, name)
+        writer.writeLLongName(parent, name)
 
         assert len(parent) == 1
         child = parent[0]
@@ -421,7 +421,7 @@ class TestARXMLWriterLanguageSpecificMethods:
         assert child.text == "Long name"
 
     def test_set_multi_long_name(self):
-        """Test setMultiLongName method"""
+        """Test setMultilanguageLongName method"""
         writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
@@ -435,7 +435,7 @@ class TestARXMLWriterLanguageSpecificMethods:
         long_name.addL4(name1)
         long_name.addL4(name2)
 
-        writer.setMultiLongName(parent, "LONG-NAME", long_name)
+        writer.setMultilanguageLongName(parent, "LONG-NAME", long_name)
 
         assert len(parent) == 1
         child = parent[0]
@@ -456,7 +456,7 @@ class TestARXMLWriterLanguageSpecificMethods:
         name1.setL("EN")
         name1.setValue("Engine")
         long_name.addL4(name1)
-        writer.setMultiLongName(parent, "LONG-NAME", long_name)
+        writer.setMultilanguageLongName(parent, "LONG-NAME", long_name)
 
         # The writer emits un-namespaced tags; wrap in the AUTOSAR NS so the
         # namespace-aware parser can locate the LONG-NAME element.
@@ -470,11 +470,11 @@ class TestARXMLWriterLanguageSpecificMethods:
         assert l4s[0].getL() == "EN"
 
     def test_set_multi_long_name_none(self):
-        """Test setMultiLongName with None"""
+        """Test setMultilanguageLongName with None"""
         writer = ARXMLWriterR4_0_3()
         parent = ET.Element("parent")
 
-        writer.setMultiLongName(parent, "LONG-NAME", None)
+        writer.setMultilanguageLongName(parent, "LONG-NAME", None)
 
         assert len(parent) == 0
 
@@ -567,7 +567,7 @@ class TestARXMLWriterLanguageSpecificMethods:
         name.setL("EN")
         name.setValue("Overview paragraph")
 
-        writer.setLOverviewParagraph(parent, name)
+        writer.writeLOverviewParagraph(parent, name)
 
         assert len(parent) == 1
         child = parent[0]
@@ -1141,7 +1141,9 @@ class TestARXMLWriterSwCalprmAxisMethods:
 
         wrapped = ET.fromstring("<WRAP xmlns='http://autosar.org/schema/r4.0'>%s</WRAP>" % ET.tostring(root.find("SW-CALPRM-AXIS"), encoding="unicode"))
         parser = ARXMLParser()
-        axis = parser.getSwCalprmAxis(wrapped[0])
+        sw_calprm_axis_obj = SwCalprmAxis()
+        parser.readSwCalprmAxis(wrapped[0], sw_calprm_axis_obj)
+        axis = sw_calprm_axis_obj
         props = axis.getSwCalprmAxisTypeProps()
         assert props.getMaxGradient().getValue() == 2.5
         assert isinstance(props.getMonotony(), MonotonyEnum)
@@ -1188,7 +1190,9 @@ class TestARXMLWriterSwCalprmAxisMethods:
 
         wrapped = ET.fromstring("<WRAP xmlns='http://autosar.org/schema/r4.0'>%s</WRAP>" % ET.tostring(axis_el, encoding="unicode"))
         parser = ARXMLParser()
-        reparsed = parser.getSwCalprmAxis(wrapped[0])
+        sw_calprm_axis_obj_2 = SwCalprmAxis()
+        parser.readSwCalprmAxis(wrapped[0], sw_calprm_axis_obj_2)
+        reparsed = sw_calprm_axis_obj_2
         reparsed_props = reparsed.getSwCalprmAxisTypeProps()
         reparsed_generic = reparsed_props.getSwAxisGeneric()
         assert reparsed_generic is not None

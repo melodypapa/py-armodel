@@ -97,7 +97,7 @@ class TestEcucContainerValueReadWrite:
         sub_container.addReferenceValue(sub_reference)
 
         parent = ET.Element("PARENT")
-        writer.writeEcucContainValue(parent, container)
+        writer.writeEcucContainerValue(parent, container)
         element = parent.find("ECUC-CONTAINER-VALUE")
         assert [elem.tag for elem in element] == ["SHORT-NAME", "INDEX", "DEFINITION-REF", "PARAMETER-VALUES", "REFERENCE-VALUES", "SUB-CONTAINERS"]
 
@@ -147,7 +147,7 @@ class TestEcucContainerValueReadWrite:
         container = EcucContainerValue(AUTOSAR.getInstance(), "EmptyContainer")
 
         parent = ET.Element("PARENT")
-        writer.writeEcucContainValue(parent, container)
+        writer.writeEcucContainerValue(parent, container)
         element = parent.find("ECUC-CONTAINER-VALUE")
         assert [elem.tag for elem in element] == ["SHORT-NAME"]
         assert "<VARIATION-POINT" not in ET.tostring(parent).decode("utf-8")
@@ -168,7 +168,7 @@ class TestEcucContainerValueReadWrite:
         container.addParameterValue(add_info)
 
         parent = ET.Element("PARENT")
-        writer.writeEcucContainValue(parent, container)
+        writer.writeEcucContainerValue(parent, container)
         inner = ET.tostring(parent).decode("utf-8")
         assert "<ECUC-ADD-INFO-PARAM-VALUE>" in inner
 
@@ -185,7 +185,7 @@ class TestEcucContainerValueReadWrite:
         container.setDefinitionRef(_make_definition_ref("/AUTOSAR/EcucDefs/Rte/RteGeneration", "ECUC-PARAM-CONF-CONTAINER-DEF"))
 
         parent = ET.Element("PARENT")
-        writer.writeEcucContainValue(parent, container)
+        writer.writeEcucContainerValue(parent, container)
         inner = ET.tostring(parent).decode("utf-8")
         assert "<VARIATION-POINT" not in inner
 
@@ -211,7 +211,7 @@ class TestEcucContainerValueReadWrite:
         assert duplicate is first
 
         parent = ET.Element("PARENT")
-        writer.writeEcucContainValue(parent, container)
+        writer.writeEcucContainerValue(parent, container)
         sub_containers_element = parent.find("ECUC-CONTAINER-VALUE").find("SUB-CONTAINERS")
         assert [elem.tag for elem in sub_containers_element] == ["ECUC-CONTAINER-VALUE", "ECUC-CONTAINER-VALUE"]
 

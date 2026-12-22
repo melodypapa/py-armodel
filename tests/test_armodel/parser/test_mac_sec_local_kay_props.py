@@ -109,20 +109,16 @@ class TestReadMacSecLocalKayProps:
 
         assert props.getMkaParticipantRefs() == []
 
-    def test_get_mac_sec_local_kay_props_helper(self):
+    def test_read_mac_sec_local_kay_props_helper(self):
         parser = ARXMLParser(options={"warning": True})
         element = _snip(_full_inner())
-        props = parser.getMacSecLocalKayProps(element)
+        props = MacSecLocalKayProps()
+        parser.readMacSecLocalKayProps(element, props)
 
         assert props is not None
         assert props.getDestinationMacAddress().getValue() == "00:11:22:33:44:55"
         assert props.getKeyServerPriority().getValue() == 16
         assert props.getRole().getValue() == "KEY-SERVER"
-
-    def test_get_helper_none_element(self):
-        parser = ARXMLParser(options={"warning": True})
-
-        assert parser.getMacSecLocalKayProps(None) is None
 
 
 class TestMacSecPropsMacSecKayConfigDispatch:

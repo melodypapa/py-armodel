@@ -314,7 +314,7 @@ class TestWriterBswModuleEntityFamily:
         entity = behavior.createBswSchedulableEntity("ent")
         entity.createDataReceivePoint("drp")
         parent = _parent()
-        writer.writeBswModuleEntityDataReceivePoints(parent, entity)
+        writer.writeBswModuleEntityDataReceiverPoints(parent, entity)
         assert parent[0].tag == "DATA-RECEIVE-POINTS"
 
     def test_issued_trigger_refs(self, writer):

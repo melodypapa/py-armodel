@@ -30,7 +30,9 @@ class TestGetModeSwitchEventTriggeredActivity:
             root_tag="MODE-SWITCH-EVENT-TRIGGERED-ACTIVITY",
         )
 
-        activity = parser.getModeSwitchEventTriggeredActivity(element)
+        mode_switch_event_triggered_activity_obj = ModeSwitchEventTriggeredActivity()
+        parser.readModeSwitchEventTriggeredActivity(element, mode_switch_event_triggered_activity_obj)
+        activity = mode_switch_event_triggered_activity_obj
 
         assert activity is not None
         assert isinstance(activity, ModeSwitchEventTriggeredActivity)
@@ -44,7 +46,9 @@ class TestGetModeSwitchEventTriggeredActivity:
         """Test that an empty element yields an instance with all fields unset."""
         element = _snip("", root_tag="MODE-SWITCH-EVENT-TRIGGERED-ACTIVITY")
 
-        activity = parser.getModeSwitchEventTriggeredActivity(element)
+        mode_switch_event_triggered_activity_obj_2 = ModeSwitchEventTriggeredActivity()
+        parser.readModeSwitchEventTriggeredActivity(element, mode_switch_event_triggered_activity_obj_2)
+        activity = mode_switch_event_triggered_activity_obj_2
 
         assert activity is not None
         assert activity.getRole() is None
@@ -57,7 +61,9 @@ class TestGetModeSwitchEventTriggeredActivity:
             root_tag="MODE-SWITCH-EVENT-TRIGGERED-ACTIVITY",
         )
 
-        activity = parser.getModeSwitchEventTriggeredActivity(element)
+        mode_switch_event_triggered_activity_obj_3 = ModeSwitchEventTriggeredActivity()
+        parser.readModeSwitchEventTriggeredActivity(element, mode_switch_event_triggered_activity_obj_3)
+        activity = mode_switch_event_triggered_activity_obj_3
 
         assert activity.getRole() is None
         assert activity.getSwcModeSwitchEventRef().getValue() == "/SwcModeSwitchEvent"
@@ -69,7 +75,9 @@ class TestGetModeSwitchEventTriggeredActivity:
             root_tag="MODE-SWITCH-EVENT-TRIGGERED-ACTIVITY",
         )
 
-        activity = parser.getModeSwitchEventTriggeredActivity(element)
+        mode_switch_event_triggered_activity_obj_4 = ModeSwitchEventTriggeredActivity()
+        parser.readModeSwitchEventTriggeredActivity(element, mode_switch_event_triggered_activity_obj_4)
+        activity = mode_switch_event_triggered_activity_obj_4
 
         assert activity.getRole().getValue() == "WriteBlock"
         assert activity.getSwcModeSwitchEventRef() is None
@@ -78,7 +86,9 @@ class TestGetModeSwitchEventTriggeredActivity:
         """Test that the ARObject base attributes (S checksum, T timestamp) are read."""
         element = ET.fromstring("<MODE-SWITCH-EVENT-TRIGGERED-ACTIVITY xmlns='%s' S='abc123' T='2024-01-01T12:00:00+00:00'></MODE-SWITCH-EVENT-TRIGGERED-ACTIVITY>" % NS)
 
-        activity = parser.getModeSwitchEventTriggeredActivity(element)
+        mode_switch_event_triggered_activity_obj_5 = ModeSwitchEventTriggeredActivity()
+        parser.readModeSwitchEventTriggeredActivity(element, mode_switch_event_triggered_activity_obj_5)
+        activity = mode_switch_event_triggered_activity_obj_5
 
         assert activity is not None
         assert activity.getChecksum() is not None

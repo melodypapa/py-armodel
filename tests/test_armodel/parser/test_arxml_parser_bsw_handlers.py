@@ -17,7 +17,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from armodel.models import AUTOSAR
+from armodel.models import AUTOSAR, BswModeSenderPolicy
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "http://autosar.org/schema/r4.0"
@@ -332,7 +332,7 @@ class TestBswModuleDescriptionHandlers:
             "<INTERNAL-BEHAVIORS>" "<BSW-INTERNAL-BEHAVIOR>" "<SHORT-NAME>BH</SHORT-NAME>" "</BSW-INTERNAL-BEHAVIOR>" "</INTERNAL-BEHAVIORS>",
             root_tag="BSW-MODULE-DESCRIPTION",
         )
-        parser.readBswModuleDescriptionBswInternalBehaviors(element, desc)
+        parser.readBswModuleDescriptionInternalBehaviors(element, desc)
         assert len(desc.getInternalBehaviors()) == 1
 
     def test_readBswModuleDescriptionBswInternalBehaviors_unsupported_warns(self, warning_parser, caplog):
@@ -344,7 +344,7 @@ class TestBswModuleDescriptionHandlers:
             root_tag="BSW-MODULE-DESCRIPTION",
         )
         with caplog.at_level(logging.ERROR):
-            warning_parser.readBswModuleDescriptionBswInternalBehaviors(element, desc)
+            warning_parser.readBswModuleDescriptionInternalBehaviors(element, desc)
         assert any("Unsupported Internal Behavior" in r.getMessage() for r in caplog.records)
 
 
@@ -362,7 +362,7 @@ class TestBswModuleEntryHandlers:
             "<SHORT-NAME>arg</SHORT-NAME>" "<DIRECTION>IN</DIRECTION>",
             root_tag="SW-SERVICE-ARG",
         )
-        parser.readSwServiceArg(element, arg)
+        parser.readSwServiceArgContent(element, arg)
         assert arg.getDirection().getValue() == "IN"
 
     def test_readBswModuleEntryArguments_creates_arg(self, parser):
@@ -1634,7 +1634,6 @@ class TestBswReceptionAndApiOptions:
     points, getBswModeSenderPolicy, and readBswInternalBehaviorModeSenderPolicy."""
 
     def test_getBswModeSenderPolicy_full(self, parser):
-        from armodel.models import BswModeSenderPolicy
 
         element = _snip(
             "<ACK-REQUEST><TIMEOUT>2.5</TIMEOUT></ACK-REQUEST>"
@@ -1643,7 +1642,9 @@ class TestBswReceptionAndApiOptions:
             "<QUEUE-LENGTH>3</QUEUE-LENGTH>",
             root_tag="BSW-MODE-SENDER-POLICY",
         )
-        policy = parser.getBswModeSenderPolicy(element)
+        bsw_mode_sender_policy_obj = BswModeSenderPolicy()
+        parser.readBswModeSenderPolicy(element, bsw_mode_sender_policy_obj)
+        policy = bsw_mode_sender_policy_obj
         assert isinstance(policy, BswModeSenderPolicy)
         assert policy.getAckRequest() is not None
         assert policy.getAckRequest().getTimeout().getValue() == 2.5
@@ -2982,7 +2983,7 @@ class TestCodeAndResourceConsumption:
         code = Code(parent=_autosar_root(), short_name="Code")
         element = _snip("<ARTIFACT-DESCRIPTORS><BAD/></ARTIFACT-DESCRIPTORS>")
         with caplog.at_level(logging.ERROR):
-            warning_parser.readArtifactDescriptor(element, code)
+            warning_parser.readArtifactDescriptors(element, code)
         assert any("Unsupported Artifact Descriptor" in r.getMessage() for r in caplog.records)
 
     def test_readMemorySectionOptions_adds_options(self, parser):

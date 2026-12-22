@@ -51,7 +51,9 @@ class TestGetRoleBasedDataAssignment:
         """Test that all four attribute elements are read with their field values."""
         element = _wrap(ASSIGNMENT_XML)[0]
 
-        assignment = parser.getRoleBasedDataAssignment(element)
+        role_based_data_assignment_obj = RoleBasedDataAssignment()
+        parser.readRoleBasedDataAssignment(element, role_based_data_assignment_obj)
+        assignment = role_based_data_assignment_obj
 
         assert assignment is not None
         assert isinstance(assignment, RoleBasedDataAssignment)
@@ -76,7 +78,9 @@ class TestGetRoleBasedDataAssignment:
         """Test that an empty element yields an instance with all fields unset."""
         element = _wrap("<ROLE-BASED-DATA-ASSIGNMENT></ROLE-BASED-DATA-ASSIGNMENT>")[0]
 
-        assignment = parser.getRoleBasedDataAssignment(element)
+        role_based_data_assignment_obj_2 = RoleBasedDataAssignment()
+        parser.readRoleBasedDataAssignment(element, role_based_data_assignment_obj_2)
+        assignment = role_based_data_assignment_obj_2
 
         assert assignment is not None
         assert assignment.getRole() is None
@@ -88,7 +92,9 @@ class TestGetRoleBasedDataAssignment:
         """Test that an element with only some children leaves the absent fields unset."""
         element = _wrap("<ROLE-BASED-DATA-ASSIGNMENT><ROLE>ramBlock</ROLE></ROLE-BASED-DATA-ASSIGNMENT>")[0]
 
-        assignment = parser.getRoleBasedDataAssignment(element)
+        role_based_data_assignment_obj_3 = RoleBasedDataAssignment()
+        parser.readRoleBasedDataAssignment(element, role_based_data_assignment_obj_3)
+        assignment = role_based_data_assignment_obj_3
 
         assert assignment.getRole().getValue() == "ramBlock"
         assert assignment.getUsedDataElement() is None
@@ -99,7 +105,9 @@ class TestGetRoleBasedDataAssignment:
         """Test that the ARObject base attributes (S checksum, T timestamp) are read."""
         element = _wrap("<ROLE-BASED-DATA-ASSIGNMENT S='ck1' T='2024-01-01T12:00:00+00:00'></ROLE-BASED-DATA-ASSIGNMENT>")[0]
 
-        assignment = parser.getRoleBasedDataAssignment(element)
+        role_based_data_assignment_obj_4 = RoleBasedDataAssignment()
+        parser.readRoleBasedDataAssignment(element, role_based_data_assignment_obj_4)
+        assignment = role_based_data_assignment_obj_4
 
         assert assignment is not None
         assert assignment.getChecksum() is not None

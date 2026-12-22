@@ -120,7 +120,9 @@ class TestNvProvideComSpecRoundTrip:
 
         xml_text = ET.tostring(element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("NV-PROVIDE-COM-SPEC", "NV-PROVIDE-COM-SPEC xmlns='http://autosar.org/schema/r4.0'", 1))
-        reloaded = ARXMLParser().getNvProvideComSpec(reloaded_element)
+        nv_provide_com_spec_obj = NvProvideComSpec()
+        ARXMLParser().readNvProvideComSpec(reloaded_element, nv_provide_com_spec_obj)
+        reloaded = nv_provide_com_spec_obj
         assert reloaded is not None
         assert isinstance(reloaded.getRamBlockInitValue(), TextValueSpecification)
         assert reloaded.getRamBlockInitValue().getValue().getValue() == "0"
@@ -149,7 +151,9 @@ class TestNvProvideComSpecRoundTrip:
 
         xml_text = ET.tostring(element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("NV-PROVIDE-COM-SPEC", "NV-PROVIDE-COM-SPEC xmlns='http://autosar.org/schema/r4.0'", 1))
-        reloaded = ARXMLParser().getNvProvideComSpec(reloaded_element)
+        nv_provide_com_spec_obj_2 = NvProvideComSpec()
+        ARXMLParser().readNvProvideComSpec(reloaded_element, nv_provide_com_spec_obj_2)
+        reloaded = nv_provide_com_spec_obj_2
         assert reloaded is not None
         assert reloaded.getChecksum() is not None
         assert reloaded.getChecksum().getValue() == "abc123"
@@ -165,7 +169,7 @@ class TestNvProvideComSpecRoundTrip:
         p_port.addProvidedComSpec(com_spec)
 
         element = ET.Element("P-PORT-PROTOTYPE")
-        writer.setAbstractProvidedPortPrototype(element, p_port)
+        writer.writeAbstractProvidedPortPrototype(element, p_port)
         wrapper = element.find("PROVIDED-COM-SPECS")
         assert wrapper is not None
         assert wrapper.find("NV-PROVIDE-COM-SPEC") is not None

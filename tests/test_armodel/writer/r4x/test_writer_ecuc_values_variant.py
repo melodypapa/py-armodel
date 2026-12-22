@@ -563,7 +563,7 @@ class TestWriterEcucContainValue:
         container.addReferenceValue(ref_val)
         container.createSubContainer("sub")
         parent = _parent()
-        writer.writeEcucContainValue(parent, container)
+        writer.writeEcucContainerValue(parent, container)
         assert parent[0].tag == "ECUC-CONTAINER-VALUE"
         assert parent[0].find("SHORT-NAME").text == "cv"
         assert parent[0].find("DEFINITION-REF") is not None
@@ -576,7 +576,7 @@ class TestWriterEcucContainValue:
     def test_minimal(self, writer):
         container = _make_container()
         parent = _parent()
-        writer.writeEcucContainValue(parent, container)
+        writer.writeEcucContainerValue(parent, container)
         assert parent[0].tag == "ECUC-CONTAINER-VALUE"
         assert parent[0].find("DEFINITION-REF") is None
         assert parent[0].find("INDEX") is None
@@ -602,7 +602,7 @@ class TestWriterEcucContainerValueRoundTrip:
         container.createSubContainer("sub")
 
         parent = _parent()
-        writer.writeEcucContainValue(parent, container)
+        writer.writeEcucContainerValue(parent, container)
         written = parent[0]
         assert written.tag == "ECUC-CONTAINER-VALUE"
 

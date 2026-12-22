@@ -165,7 +165,7 @@ class TestSwcBswMappingWriter:
         xml_text = ET.tostring(child, encoding="unicode")
         reloaded = ET.fromstring("<ROOT xmlns='http://autosar.org/schema/r4.0'><RUNNABLE-MAPPINGS>%s</RUNNABLE-MAPPINGS></ROOT>" % xml_text)
         holder = AUTOSAR.getInstance().createARPackage("Pkg2").createSwcBswMapping("Map2")
-        ARXMLParser().readSwcBswMappingSwcBswRunnableMappings(reloaded, holder)
+        ARXMLParser().readSwcBswRunnableMappings(reloaded, holder)
         parsed = holder.getRunnableMappings()[0]
         assert parsed.getVariationPoint() is not None
         assert parsed.getVariationPoint().getShortLabel().getValue() == "lbl"
@@ -1127,7 +1127,7 @@ class TestSwComponentWriter:
         elem.setMaxNumberOfElements(_make_float(8, "8"))
 
         parent = _parent()
-        writer.setApplicationArrayElement(parent, elem)
+        writer.writeApplicationArrayElement(parent, elem)
 
         assert len(parent) == 1
         child = parent[0]
@@ -1139,7 +1139,7 @@ class TestSwComponentWriter:
 
     def test_set_application_array_element_none(self, writer):
         parent = _parent()
-        writer.setApplicationArrayElement(parent, None)
+        writer.writeApplicationArrayElement(parent, None)
         assert len(parent) == 0
 
     def test_write_application_array_data_type(self, writer):

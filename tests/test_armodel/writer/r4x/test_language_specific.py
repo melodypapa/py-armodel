@@ -26,7 +26,7 @@ def _parse(element: ET.Element) -> _ConcreteLanguageSpecific:
     assert written is not None
     written.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
     result = _ConcreteLanguageSpecific()
-    ARXMLParser().readLanguageSpecific(ET.fromstring(ET.tostring(written, encoding="unicode")), result)
+    ARXMLParser().readLanguageSpecificContent(ET.fromstring(ET.tostring(written, encoding="unicode")), result)
     return result
 
 
@@ -72,7 +72,7 @@ class TestLanguageSpecificHelpers:
         element = ET.fromstring('<L-2 xmlns="http://autosar.org/schema/r4.0" T="2024-01-01T00:00:00+00:00" L="DE">Hallo</L-2>')
 
         result = _ConcreteLanguageSpecific()
-        ARXMLParser().readLanguageSpecific(element, result)
+        ARXMLParser().readLanguageSpecificContent(element, result)
 
         assert result.getL() == "DE"
         assert result.getValue() == "Hallo"

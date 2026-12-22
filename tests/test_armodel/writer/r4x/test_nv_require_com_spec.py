@@ -114,7 +114,9 @@ class TestNvRequireComSpecRoundTrip:
 
         xml_text = ET.tostring(element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("NV-REQUIRE-COM-SPEC", "NV-REQUIRE-COM-SPEC xmlns='http://autosar.org/schema/r4.0'", 1))
-        reloaded = ARXMLParser().getNvRequireComSpec(reloaded_element)
+        nv_require_com_spec_obj = NvRequireComSpec()
+        ARXMLParser().readNvRequireComSpec(reloaded_element, nv_require_com_spec_obj)
+        reloaded = nv_require_com_spec_obj
         assert reloaded is not None
         assert isinstance(reloaded.getInitValue(), TextValueSpecification)
         assert reloaded.getInitValue().getValue().getValue() == "0"
@@ -141,7 +143,9 @@ class TestNvRequireComSpecRoundTrip:
 
         xml_text = ET.tostring(element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("NV-REQUIRE-COM-SPEC", "NV-REQUIRE-COM-SPEC xmlns='http://autosar.org/schema/r4.0'", 1))
-        reloaded = ARXMLParser().getNvRequireComSpec(reloaded_element)
+        nv_require_com_spec_obj_2 = NvRequireComSpec()
+        ARXMLParser().readNvRequireComSpec(reloaded_element, nv_require_com_spec_obj_2)
+        reloaded = nv_require_com_spec_obj_2
         assert reloaded is not None
         assert reloaded.getChecksum() is not None
         assert reloaded.getChecksum().getValue() == "abc123"
@@ -157,7 +161,7 @@ class TestNvRequireComSpecRoundTrip:
         r_port.addRequiredComSpec(com_spec)
 
         element = ET.Element("R-PORT-PROTOTYPE")
-        writer.setAbstractRequiredPortPrototype(element, r_port)
+        writer.writeAbstractRequiredPortPrototype(element, r_port)
         wrapper = element.find("REQUIRED-COM-SPECS")
         assert wrapper is not None
         assert wrapper.find("NV-REQUIRE-COM-SPEC") is not None

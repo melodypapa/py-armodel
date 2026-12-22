@@ -36,7 +36,9 @@ class TestGetRoleBasedPortAssignment:
         """Test that both attribute elements are read with their field values."""
         element = _wrap(PORT_ASSIGNMENT_XML)
 
-        assignment = parser.getRoleBasedPortAssignment(element[0])
+        role_based_port_assignment_obj = RoleBasedPortAssignment()
+        parser.readRoleBasedPortAssignment(element[0], role_based_port_assignment_obj)
+        assignment = role_based_port_assignment_obj
 
         assert assignment is not None
         assert isinstance(assignment, RoleBasedPortAssignment)
@@ -52,7 +54,9 @@ class TestGetRoleBasedPortAssignment:
         """Test that an empty element yields an instance with all fields unset."""
         element = _wrap("<ROLE-BASED-PORT-ASSIGNMENT></ROLE-BASED-PORT-ASSIGNMENT>")
 
-        assignment = parser.getRoleBasedPortAssignment(element[0])
+        role_based_port_assignment_obj_2 = RoleBasedPortAssignment()
+        parser.readRoleBasedPortAssignment(element[0], role_based_port_assignment_obj_2)
+        assignment = role_based_port_assignment_obj_2
 
         assert assignment is not None
         assert assignment.getPortPrototypeRef() is None
@@ -62,7 +66,9 @@ class TestGetRoleBasedPortAssignment:
         """Test that an absent PORT-PROTOTYPE-REF element leaves the reference unset while the role is read."""
         element = _wrap("<ROLE-BASED-PORT-ASSIGNMENT><ROLE>NvMService</ROLE></ROLE-BASED-PORT-ASSIGNMENT>")
 
-        assignment = parser.getRoleBasedPortAssignment(element[0])
+        role_based_port_assignment_obj_3 = RoleBasedPortAssignment()
+        parser.readRoleBasedPortAssignment(element[0], role_based_port_assignment_obj_3)
+        assignment = role_based_port_assignment_obj_3
 
         assert assignment.getPortPrototypeRef() is None
         assert assignment.getRole().getValue() == "NvMService"
@@ -71,7 +77,9 @@ class TestGetRoleBasedPortAssignment:
         """Test that an absent ROLE element leaves the role unset while the reference is read."""
         element = _wrap("<ROLE-BASED-PORT-ASSIGNMENT><PORT-PROTOTYPE-REF DEST='R-PORT-PROTOTYPE'>/Swc/PortPrototype</PORT-PROTOTYPE-REF></ROLE-BASED-PORT-ASSIGNMENT>")
 
-        assignment = parser.getRoleBasedPortAssignment(element[0])
+        role_based_port_assignment_obj_4 = RoleBasedPortAssignment()
+        parser.readRoleBasedPortAssignment(element[0], role_based_port_assignment_obj_4)
+        assignment = role_based_port_assignment_obj_4
 
         assert assignment.getRole() is None
         assert assignment.getPortPrototypeRef().getValue() == "/Swc/PortPrototype"
@@ -80,7 +88,9 @@ class TestGetRoleBasedPortAssignment:
         """Test that the ARObject base attributes (S checksum, T timestamp) are read."""
         element = ET.fromstring(f"<ROOT xmlns='{NS}'><ROLE-BASED-PORT-ASSIGNMENT S='abc123' T='2024-01-01T12:00:00+00:00'></ROLE-BASED-PORT-ASSIGNMENT></ROOT>")
 
-        assignment = parser.getRoleBasedPortAssignment(element[0])
+        role_based_port_assignment_obj_5 = RoleBasedPortAssignment()
+        parser.readRoleBasedPortAssignment(element[0], role_based_port_assignment_obj_5)
+        assignment = role_based_port_assignment_obj_5
 
         assert assignment is not None
         assert assignment.getChecksum() is not None

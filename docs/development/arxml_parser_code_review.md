@@ -183,11 +183,11 @@ Duplicates `getSwPointerTargetProps()` (line 4127) which is the live implementat
 ### 13. Two parallel implementations of CompuScale contents parsing
 
 **Severity: Duplication / encapsulation (medium)**
-**Location:** `getCompuConst()` (5735), `getCompuScales()` (5800) vs `readCompuConst()` (5751) and `readCompuRationCoeffs()` (5767)
+**Location:** `getCompuConst()` (5735), `getCompuScales()` (5800) vs `readCompuConst()` (5751) and `readCompuScaleRationalFormula()` (5767)
 
-The `get*` family builds `CompuConst`/`CompuConstContent` polymorphically with setters; the `read*` family hand-assembles the same object graph with direct attribute writes (`contents.compuConst.compuConstContentType.vt = ARLiteral()`). Both run on every `COMPU-SCALE` (`readCompuScaleContents`, line 5784) for different sub-elements. Besides duplication, the direct writes make future validation impossible. Also note the typo `readCompuRationCoeffs` → "Rational".
+The `get*` family builds `CompuConst`/`CompuConstContent` polymorphically with setters; the `read*` family hand-assembles the same object graph with direct attribute writes (`contents.compuConst.compuConstContentType.vt = ARLiteral()`). Both run on every `COMPU-SCALE` (`readCompuScaleContents`, line 5784) for different sub-elements. Besides duplication, the direct writes make future validation impossible. Also note the typo `readCompuScaleRationalFormula` → "Rational".
 
-**Fix:** rewrite `readCompuConst`/`readCompuRationCoeffs` on top of the `get*` builders and delete the attribute-poking.
+**Fix:** rewrite `readCompuConst`/`readCompuScaleRationalFormula` on top of the `get*` builders and delete the attribute-poking.
 
 ---
 
@@ -233,7 +233,7 @@ AR_PACKAGE_ELEMENT_READERS = {
 }
 ```
 
-and a ~10-line loop with `getattr(parent, creator)(...)` / `getattr(self, reader)(...)`. The existing `VALUE_ACCESS_TAG_TO_CLASS` (line 324) proves the pattern works well in this codebase. The same table-driven treatment would help the other mega-dispatches (`readSwcInternalBehaviorEvents`, `readBswServiceDependencyServiceNeeds`, `readEcucDestinationUriPolicy*`, timing constraints in `readTimingExtensionConstraint` — the latter even contains an unreachable duplicate `else` after an upfront whitelist check).
+and a ~10-line loop with `getattr(parent, creator)(...)` / `getattr(self, reader)(...)`. The existing `VALUE_ACCESS_TAG_TO_CLASS` (line 324) proves the pattern works well in this codebase. The same table-driven treatment would help the other mega-dispatches (`readSwcInternalBehaviorEvents`, `readBswServiceDependencyServiceNeeds`, `readEcucDestinationUriPolicy*`, timing constraints in `getTimingExtensionConstraint` — the latter even contains an unreachable duplicate `else` after an upfront whitelist check).
 
 ---
 
@@ -267,8 +267,8 @@ Several readers call `AUTOSAR.getInstance()` mid-parse to register cross-cutting
 For the same class of problem (unknown sibling tag) the file uses three different behaviors:
 
 - `notImplemented` (most common; raises `NotImplementedError` or logs in warning mode)
-- `raiseError` (raises `ValueError`): `readSwcServiceDependencyAssignedData` (1746), `readRunnableEntityInternalBehaviorServerCallPoint` (3727), `readRequiredComSpec` (4930), `readProvidedComSpec` (5167), `readNmConfigNmClusters`, ...
-- **silence**: `readPossibleErrors` (5560) has no `else` at all; `readSwcBswMappingSwcBswRunnableMappings` likewise.
+- `raiseError` (raises `ValueError`): `readSwcServiceDependencyAssignedData` (1746), `readRunnableEntityServerCallPoints` (3727), `readRequiredComSpec` (4930), `readProvidedComSpec` (5167), `readNmConfigNmClusters`, ...
+- **silence**: `readPossibleErrors` (5560) has no `else` at all; `readSwcBswRunnableMappings` likewise.
 
 A user cannot predict whether an unexpected tag aborts, warns, or is ignored. Also note `notImplemented` conflates "unsupported data" with "unfinished code", which makes triage of warnings harder.
 

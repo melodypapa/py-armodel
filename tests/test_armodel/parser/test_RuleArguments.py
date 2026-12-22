@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
+from armodel.models import RuleArguments
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Numerical, VerbatimString
 from armodel.models.M2.MSR.CalibrationData.CalibrationValue import NumericalOrText
@@ -35,7 +36,8 @@ def _wrap(content: str) -> ET.Element:
 
 
 def test_read_v(parser):
-    arguments = parser.getRuleArguments(_wrap("<V>1.5</V>"))
+    arguments = RuleArguments()
+    parser.readRuleArguments(_wrap("<V>1.5</V>"), arguments)
     assert arguments is not None
     assert isinstance(arguments.getV(), Numerical)
     assert float(arguments.getV().getValue()) == 1.5
@@ -45,7 +47,8 @@ def test_read_v(parser):
 
 
 def test_read_vf(parser):
-    arguments = parser.getRuleArguments(_wrap("<VF>2.5</VF>"))
+    arguments = RuleArguments()
+    parser.readRuleArguments(_wrap("<VF>2.5</VF>"), arguments)
     assert arguments is not None
     assert isinstance(arguments.getVf(), Numerical)
     assert float(arguments.getVf().getValue()) == 2.5
@@ -53,14 +56,16 @@ def test_read_vf(parser):
 
 
 def test_read_vt(parser):
-    arguments = parser.getRuleArguments(_wrap("<VT>open|closed</VT>"))
+    arguments = RuleArguments()
+    parser.readRuleArguments(_wrap("<VT>open|closed</VT>"), arguments)
     assert arguments is not None
     assert isinstance(arguments.getVt(), VerbatimString)
     assert arguments.getVt().getValue() == "open|closed"
 
 
 def test_read_vtf(parser):
-    arguments = parser.getRuleArguments(_wrap("<VTF><VF>3.5</VF></VTF>"))
+    arguments = RuleArguments()
+    parser.readRuleArguments(_wrap("<VTF><VF>3.5</VF></VTF>"), arguments)
     assert arguments is not None
     vtf = arguments.getVtf()
     assert isinstance(vtf, NumericalOrText)
@@ -69,7 +74,8 @@ def test_read_vtf(parser):
 
 
 def test_read_empty(parser):
-    arguments = parser.getRuleArguments(_wrap(""))
+    arguments = RuleArguments()
+    parser.readRuleArguments(_wrap(""), arguments)
     assert arguments is not None
     assert arguments.getV() is None
     assert arguments.getVf() is None

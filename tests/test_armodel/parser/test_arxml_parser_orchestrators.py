@@ -13,9 +13,23 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from armodel.models import AUTOSAR, ApplicationSwComponentType, CompositionSwComponentType
+from armodel.models import (
+    AUTOSAR,
+    ApplicationSwComponentType,
+    ApplicationValueSpecification,
+    ArrayValueSpecification,
+    CompositionSwComponentType,
+    ConstantReference,
+    NumericalRuleBasedValueSpecification,
+    NumericalValueSpecification,
+    RecordValueSpecification,
+    ReferenceValueSpecification,
+    RoleBasedDataTypeAssignment,
+    TextValueSpecification,
+)
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier, Integer, NameToken, NameTokens
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import ApplicationCompositeDataTypeSubElementRef
+from armodel.models.M2.MSR.DataDictionary.Axis import SwGenericAxisParamType
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import AsamRecordLayoutSemantics, AxisIndexType
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -2453,7 +2467,8 @@ class TestDataTypeAndCompuHandlers:
             root_tag="SW-GENERIC-AXIS-PARAM-TYPE",
         )
 
-        param_type = parser.getSwGenericAxisParamType(element, _autosar_root(), "param")
+        param_type = SwGenericAxisParamType(_autosar_root(), "param")
+        parser.readSwGenericAxisParamType(element, param_type)
 
         assert param_type.getShortName() == "param"
         assert param_type.getDataConstrRef().getValue() == "/constraints/axis"
@@ -2494,7 +2509,9 @@ class TestValueSpecificationHandlers:
             "</SW-VALUE-CONT>",
             root_tag="APPLICATION-VALUE-SPECIFICATION",
         )
-        spec = parser.getApplicationValueSpecification(element)
+        application_value_specification_obj = ApplicationValueSpecification()
+        parser.readApplicationValueSpecification(element, application_value_specification_obj)
+        spec = application_value_specification_obj
         assert spec.getCategory().getValue() == "cat"
 
     def test_getNumericalValueSpecification_full(self, parser):
@@ -2502,7 +2519,9 @@ class TestValueSpecificationHandlers:
             "<SHORT-LABEL>nvs</SHORT-LABEL>" "<VALUE>42</VALUE>",
             root_tag="NUMERICAL-VALUE-SPECIFICATION",
         )
-        spec = parser.getNumericalValueSpecification(element)
+        numerical_value_specification_obj = NumericalValueSpecification()
+        parser.readNumericalValueSpecification(element, numerical_value_specification_obj)
+        spec = numerical_value_specification_obj
         assert spec.getValue().getValue() == 42
 
     def test_getTextValueSpecification_full(self, parser):
@@ -2510,7 +2529,9 @@ class TestValueSpecificationHandlers:
             "<SHORT-LABEL>tvs</SHORT-LABEL>" "<VALUE>text</VALUE>",
             root_tag="TEXT-VALUE-SPECIFICATION",
         )
-        spec = parser.getTextValueSpecification(element)
+        text_value_specification_obj = TextValueSpecification()
+        parser.readTextValueSpecification(element, text_value_specification_obj)
+        spec = text_value_specification_obj
         assert spec.getValue().getValue() == "text"
 
     def test_getArrayValueSpecification_full(self, parser):
@@ -2523,7 +2544,9 @@ class TestValueSpecificationHandlers:
             "<INTENDED-PARTIAL-INITIALIZATION-COUNT>3</INTENDED-PARTIAL-INITIALIZATION-COUNT>",
             root_tag="ARRAY-VALUE-SPECIFICATION",
         )
-        spec = parser.getArrayValueSpecification(element)
+        array_value_specification_obj = ArrayValueSpecification()
+        parser.readArrayValueSpecification(element, array_value_specification_obj)
+        spec = array_value_specification_obj
         assert len(spec.getElements()) == 2
         assert spec.getIntendedPartialInitializationCount().getValue() == 3
 
@@ -2532,7 +2555,9 @@ class TestValueSpecificationHandlers:
             "<SHORT-LABEL>cr</SHORT-LABEL>" "<CONSTANT-REF DEST='CONSTANT-SPECIFICATION'>/const</CONSTANT-REF>",
             root_tag="CONSTANT-REFERENCE",
         )
-        spec = parser.getConstantReference(element)
+        constant_reference_obj = ConstantReference()
+        parser.readConstantReference(element, constant_reference_obj)
+        spec = constant_reference_obj
         assert spec.getConstantRef().getValue() == "/const"
 
     def test_getReferenceValueSpecification_full(self, parser):
@@ -2540,7 +2565,9 @@ class TestValueSpecificationHandlers:
             "<SHORT-LABEL>rvs</SHORT-LABEL>" "<REFERENCE-VALUE-REF DEST='DATA-PROTOTYPE'>/dp</REFERENCE-VALUE-REF>",
             root_tag="REFERENCE-VALUE-SPECIFICATION",
         )
-        spec = parser.getReferenceValueSpecification(element)
+        reference_value_specification_obj = ReferenceValueSpecification()
+        parser.readReferenceValueSpecification(element, reference_value_specification_obj)
+        spec = reference_value_specification_obj
         assert spec.getReferenceValueRef().getValue() == "/dp"
 
     def test_getRecordValueSpecification_full(self, parser):
@@ -2548,7 +2575,9 @@ class TestValueSpecificationHandlers:
             "<SHORT-LABEL>rvs</SHORT-LABEL>" "<FIELDS>" "<NUMERICAL-VALUE-SPECIFICATION><SHORT-LABEL>f1</SHORT-LABEL><VALUE>1</VALUE></NUMERICAL-VALUE-SPECIFICATION>" "</FIELDS>",
             root_tag="RECORD-VALUE-SPECIFICATION",
         )
-        spec = parser.getRecordValueSpecification(element)
+        record_value_specification_obj = RecordValueSpecification()
+        parser.readRecordValueSpecification(element, record_value_specification_obj)
+        spec = record_value_specification_obj
         assert spec.getShortLabel().getValue() == "rvs"
         assert len(spec.getFields()) == 1
         assert spec.getFields()[0].getShortLabel().getValue() == "f1"
@@ -2556,7 +2585,9 @@ class TestValueSpecificationHandlers:
 
     def test_getRecordValueSpecification_empty_fields(self, parser):
         element = _snip("<SHORT-LABEL>empty</SHORT-LABEL>", root_tag="RECORD-VALUE-SPECIFICATION")
-        spec = parser.getRecordValueSpecification(element)
+        record_value_specification_obj_2 = RecordValueSpecification()
+        parser.readRecordValueSpecification(element, record_value_specification_obj_2)
+        spec = record_value_specification_obj_2
         assert spec.getShortLabel().getValue() == "empty"
         assert spec.getFields() == []
 
@@ -2570,7 +2601,9 @@ class TestValueSpecificationHandlers:
             "</RULE-BASED-VALUES>",
             root_tag="NUMERICAL-RULE-BASED-VALUE-SPECIFICATION",
         )
-        spec = parser.getNumericalRuleBasedValueSpecification(element)
+        numerical_rule_based_value_specification_obj = NumericalRuleBasedValueSpecification()
+        parser.readNumericalRuleBasedValueSpecification(element, numerical_rule_based_value_specification_obj)
+        spec = numerical_rule_based_value_specification_obj
         assert spec.getShortLabel().getValue() == "rb"
         rule_based = spec.getRuleBasedValues()
         assert rule_based is not None
@@ -2581,7 +2614,9 @@ class TestValueSpecificationHandlers:
 
     def test_getNumericalRuleBasedValueSpecification_empty(self, parser):
         element = _snip("", root_tag="NUMERICAL-RULE-BASED-VALUE-SPECIFICATION")
-        spec = parser.getNumericalRuleBasedValueSpecification(element)
+        numerical_rule_based_value_specification_obj_2 = NumericalRuleBasedValueSpecification()
+        parser.readNumericalRuleBasedValueSpecification(element, numerical_rule_based_value_specification_obj_2)
+        spec = numerical_rule_based_value_specification_obj_2
         assert spec.getRuleBasedValues() is None
 
 
@@ -2982,7 +3017,7 @@ class TestImplementationsHandlers:
             "</CODE-DESCRIPTORS>",
             root_tag="SWC-IMPLEMENTATION",
         )
-        parser.readCodeDescriptor(element, impl)
+        parser.readCodeDescriptors(element, impl)
         assert len(impl.getCodeDescriptors()) == 1
 
     def test_readSwcImplementation_full(self, parser):
@@ -3371,7 +3406,7 @@ class TestAdditionalOrchestratorCoverage:
             root_tag="RUNNABLE-ENTITY",
         )
         with caplog.at_level(logging.ERROR):
-            warning_parser.readRunnableEntityInternalBehaviorServerCallPoint(element, runnable)
+            warning_parser.readRunnableEntityServerCallPoints(element, runnable)
         assert "Unsupported" in caplog.text
 
     def test_readSystemMappingDataMappings_unsupported_warns(self, warning_parser, caplog):
@@ -3773,7 +3808,7 @@ class TestSwPointerTargetProps:
             </SW-POINTER-TARGET-PROPS>
             """,
         )
-        parser.readSwPointerTargetProps(element, parent)
+        parser.readSwPointerTargetPropsGroup(element, parent)
         assert parent.swPointerTargetProps is not None
         assert parent.swPointerTargetProps.getTargetCategory() is not None
 
@@ -3785,7 +3820,7 @@ class TestSwPointerTargetProps:
         AUTOSAR.getInstance().setARRelease("R23-11")
         parent = SwDataDefProps()
         element = _snip("")
-        parser.readSwPointerTargetProps(element, parent)
+        parser.readSwPointerTargetPropsGroup(element, parent)
         assert parent.swPointerTargetProps is None
 
 
@@ -4253,7 +4288,9 @@ class TestRoleBasedDataTypeAssignment:
             "<ROLE>MyRole</ROLE>" "<USED-IMPLEMENTATION-DATA-TYPE-REF " 'DEST="IMPLEMENTATION-DATA-TYPE">/dt/Impl</USED-IMPLEMENTATION-DATA-TYPE-REF>',
             root_tag="ROLE-BASED-DATA-TYPE-ASSIGNMENT",
         )
-        result = parser.getRoleBasedDataTypeAssignment(element)
+        role_based_data_type_assignment_obj = RoleBasedDataTypeAssignment()
+        parser.readRoleBasedDataTypeAssignment(element, role_based_data_type_assignment_obj)
+        result = role_based_data_type_assignment_obj
         assert result.getRole() is not None
         assert result.getRole().getValue() == "MyRole"
         assert result.getUsedImplementationDataTypeRef() is not None
@@ -4261,7 +4298,9 @@ class TestRoleBasedDataTypeAssignment:
 
     def test_getRoleBasedDataTypeAssignment_empty(self, parser):
         element = _snip("", root_tag="ROLE-BASED-DATA-TYPE-ASSIGNMENT")
-        result = parser.getRoleBasedDataTypeAssignment(element)
+        role_based_data_type_assignment_obj_2 = RoleBasedDataTypeAssignment()
+        parser.readRoleBasedDataTypeAssignment(element, role_based_data_type_assignment_obj_2)
+        result = role_based_data_type_assignment_obj_2
         assert result.getRole() is None
         assert result.getUsedImplementationDataTypeRef() is None
 
@@ -4387,7 +4426,7 @@ class TestSwcInternalBehaviorIncludedModeDeclaration:
         app = ApplicationSwComponentType(parent=_autosar_root(), short_name="App")
         element = _snip("<INTERNAL-BEHAVIORS><BAD/></INTERNAL-BEHAVIORS>")
         with caplog.at_level(logging.ERROR):
-            warning_parser.readAtomicSwComponentTypeSwcInternalBehavior(element, app)
+            warning_parser.readAtomicSwComponentTypeInternalBehaviors(element, app)
         assert any("Unsupported Internal Behaviors" in r.getMessage() for r in caplog.records)
 
     def test_getIncludedModeDeclarationGroupSets_returns_groups(self, parser):

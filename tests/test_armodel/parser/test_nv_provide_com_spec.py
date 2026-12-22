@@ -40,7 +40,9 @@ class TestGetNvProvideComSpec:
             """,
             root_tag="NV-PROVIDE-COM-SPEC",
         )
-        result = parser.getNvProvideComSpec(element)
+        nv_provide_com_spec_obj = NvProvideComSpec()
+        parser.readNvProvideComSpec(element, nv_provide_com_spec_obj)
+        result = nv_provide_com_spec_obj
         assert result is not None
         assert isinstance(result.getRamBlockInitValue(), TextValueSpecification)
         assert result.getRamBlockInitValue().getValue().getValue() == "0"
@@ -53,7 +55,9 @@ class TestGetNvProvideComSpec:
     def test_empty_element(self, parser):
         """Test that an empty NV-PROVIDE-COM-SPEC element yields an instance with all fields None."""
         element = _snip("", root_tag="NV-PROVIDE-COM-SPEC")
-        result = parser.getNvProvideComSpec(element)
+        nv_provide_com_spec_obj_2 = NvProvideComSpec()
+        parser.readNvProvideComSpec(element, nv_provide_com_spec_obj_2)
+        result = nv_provide_com_spec_obj_2
         assert result is not None
         assert result.getRamBlockInitValue() is None
         assert result.getRomBlockInitValue() is None
@@ -64,7 +68,9 @@ class TestGetNvProvideComSpec:
         element = ET.fromstring(
             '<NV-PROVIDE-COM-SPEC xmlns="http://autosar.org/schema/r4.0" S="abc123" T="2024-01-01T12:00:00+00:00"><VARIABLE-REF DEST="VARIABLE-DATA-PROTOTYPE">/vdp/Var</VARIABLE-REF></NV-PROVIDE-COM-SPEC>'
         )
-        result = parser.getNvProvideComSpec(element)
+        nv_provide_com_spec_obj_3 = NvProvideComSpec()
+        parser.readNvProvideComSpec(element, nv_provide_com_spec_obj_3)
+        result = nv_provide_com_spec_obj_3
         assert result is not None
         assert result.getChecksum() is not None
         assert result.getChecksum().getValue() == "abc123"
@@ -75,8 +81,7 @@ class TestGetNvProvideComSpec:
         AUTOSAR.getInstance().setARRelease("R23-11")
         app = ApplicationSwComponentType(parent=_autosar_root(), short_name="App")
         p_port = app.createPPortPrototype("PPort")
-        element = _snip(
-            """
+        element = _snip("""
             <PROVIDED-COM-SPECS>
                 <NV-PROVIDE-COM-SPEC>
                     <RAM-BLOCK-INIT-VALUE>
@@ -87,8 +92,7 @@ class TestGetNvProvideComSpec:
                     <VARIABLE-REF DEST="VARIABLE-DATA-PROTOTYPE">/pkg/NvDataInterface/Var</VARIABLE-REF>
                 </NV-PROVIDE-COM-SPEC>
             </PROVIDED-COM-SPECS>
-            """
-        )
+            """)
         parser.readProvidedComSpec(element, p_port)
         specs = p_port.getProvidedComSpecs()
         assert len(specs) == 1

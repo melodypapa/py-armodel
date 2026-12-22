@@ -6,7 +6,7 @@ element values and the XSD sequence order (PLCA-LOCAL-NODE-ID, PLCA-MAX-BURST-CO
 PLCA-MAX-BURST-TIMER per group PLCA-PROPS, AUTOSAR_00052.xsd), the partial-emission case,
 the wrapper-absent/empty-wrapper cases and the write→parse round-trip — both at the
 dedicated writePlcaProps/readPlcaProps level and dispatched through the aggregating
-CouplingPort (setPlcaProps/getPlcaProps).
+CouplingPort (writePlcaProps/readPlcaProps).
 
 Reader counterpart: tests/test_armodel/parser/test_plca_props.py
 """
@@ -81,46 +81,50 @@ class TestWritePlcaProps:
         props = PlcaProps()
         props.setChecksum(String().setValue("chk-1"))
         props.setTimestamp(DateTime().setValue("2009-07-23T13:38:00Z"))
-        element = ET.Element("PLCA-PROPS")
+        element = ET.Element("PARENT")
         writer.writePlcaProps(element, props)
 
-        assert element.attrib["S"] == "chk-1"
-        assert element.attrib["T"] == "2009-07-23T13:38:00Z"
+        written = element.find("PLCA-PROPS")
+        assert written.attrib["S"] == "chk-1"
+        assert written.attrib["T"] == "2009-07-23T13:38:00Z"
 
     def test_write_all_children_in_xsd_order(self, writer):
-        element = ET.Element("PLCA-PROPS")
+        element = ET.Element("PARENT")
         writer.writePlcaProps(element, _full_props())
 
-        assert [child.tag for child in element] == [
+        written = element.find("PLCA-PROPS")
+        assert [child.tag for child in written] == [
             "PLCA-LOCAL-NODE-ID",
             "PLCA-MAX-BURST-COUNT",
             "PLCA-MAX-BURST-TIMER",
         ]
-        assert element.find("PLCA-LOCAL-NODE-ID").text == "2"
-        assert element.find("PLCA-MAX-BURST-COUNT").text == "5"
-        assert element.find("PLCA-MAX-BURST-TIMER").text == "42"
+        assert written.find("PLCA-LOCAL-NODE-ID").text == "2"
+        assert written.find("PLCA-MAX-BURST-COUNT").text == "5"
+        assert written.find("PLCA-MAX-BURST-TIMER").text == "42"
 
     def test_write_partial_emission(self, writer):
         props = PlcaProps()
         props.setPlcaLocalNodeId(_pos_int("7"))
         props.setPlcaMaxBurstTimer(_pos_int("9"))
 
-        element = ET.Element("PLCA-PROPS")
+        element = ET.Element("PARENT")
         writer.writePlcaProps(element, props)
 
-        assert [child.tag for child in element] == ["PLCA-LOCAL-NODE-ID", "PLCA-MAX-BURST-TIMER"]
-        assert element.find("PLCA-LOCAL-NODE-ID").text == "7"
-        assert element.find("PLCA-MAX-BURST-TIMER").text == "9"
+        written = element.find("PLCA-PROPS")
+        assert [child.tag for child in written] == ["PLCA-LOCAL-NODE-ID", "PLCA-MAX-BURST-TIMER"]
+        assert written.find("PLCA-LOCAL-NODE-ID").text == "7"
+        assert written.find("PLCA-MAX-BURST-TIMER").text == "9"
 
     def test_write_empty_emits_no_props_children(self, writer):
-        element = ET.Element("PLCA-PROPS")
+        element = ET.Element("PARENT")
         writer.writePlcaProps(element, PlcaProps())
 
-        assert [child.tag for child in element] == []
+        written = element.find("PLCA-PROPS")
+        assert [child.tag for child in written] == []
 
     def test_write_coupling_port_wrapper_emission(self, writer):
         parent = ET.Element("COUPLING-PORT")
-        writer.setPlcaProps(parent, "PLCA-PROPS", _full_props())
+        writer.writePlcaProps(parent, _full_props())
 
         wrapper = parent.find("PLCA-PROPS")
         assert wrapper is not None
@@ -132,7 +136,7 @@ class TestWritePlcaProps:
 
     def test_write_coupling_port_wrapper_absent(self, writer):
         parent = ET.Element("COUPLING-PORT")
-        writer.setPlcaProps(parent, "PLCA-PROPS", None)
+        writer.writePlcaProps(parent, None)
 
         assert parent.find("PLCA-PROPS") is None
 
@@ -151,11 +155,12 @@ class TestWritePlcaProps:
 
 class TestPlcaPropsRoundTrip:
     def test_write_and_reparse_round_trip(self, parser):
-        element = ET.Element("PLCA-PROPS")
+        element = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writePlcaProps(element, _full_props())
 
-        inner = ET.tostring(element).decode("utf-8")
-        namespaced = ET.fromstring(inner.replace(element.tag, "%s xmlns='%s'" % (element.tag, NS), 1))
+        plca = element.find("PLCA-PROPS")
+        inner = ET.tostring(plca).decode("utf-8")
+        namespaced = ET.fromstring(inner.replace(plca.tag, "%s xmlns='%s'" % (plca.tag, NS), 1))
         recovered = PlcaProps()
         parser.readPlcaProps(namespaced, recovered)
 

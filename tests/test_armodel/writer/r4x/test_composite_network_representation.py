@@ -127,7 +127,9 @@ class TestCompositeNetworkRepresentationRoundTrip:
 
         xml_text = ET.tostring(com_spec_element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("QUEUED-RECEIVER-COM-SPEC", "QUEUED-RECEIVER-COM-SPEC xmlns='http://autosar.org/schema/r4.0'", 1))
-        reloaded = ARXMLParser().getQueuedReceiverComSpec(reloaded_element)
+        queued_receiver_com_spec_obj = QueuedReceiverComSpec()
+        ARXMLParser().readQueuedReceiverComSpec(reloaded_element, queued_receiver_com_spec_obj)
+        reloaded = queued_receiver_com_spec_obj
         assert reloaded is not None
         representations = reloaded.getCompositeNetworkRepresentations()
         assert len(representations) == 1
@@ -161,7 +163,9 @@ class TestCompositeNetworkRepresentationRoundTrip:
 
         xml_text = ET.tostring(element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("COMPOSITE-NETWORK-REPRESENTATION", "COMPOSITE-NETWORK-REPRESENTATION xmlns='http://autosar.org/schema/r4.0'", 1))
-        reloaded = ARXMLParser().getCompositeNetworkRepresentation(reloaded_element)
+        composite_network_representation_obj = CompositeNetworkRepresentation()
+        ARXMLParser().readCompositeNetworkRepresentation(reloaded_element, composite_network_representation_obj)
+        reloaded = composite_network_representation_obj
         assert reloaded is not None
         assert reloaded.getChecksum() is not None
         assert reloaded.getChecksum().getValue() == "abc123"
@@ -178,6 +182,8 @@ class TestCompositeNetworkRepresentationRoundTrip:
 
         xml_text = ET.tostring(com_spec_element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("QUEUED-RECEIVER-COM-SPEC", "QUEUED-RECEIVER-COM-SPEC xmlns='http://autosar.org/schema/r4.0'", 1))
-        reloaded = ARXMLParser().getQueuedReceiverComSpec(reloaded_element)
+        queued_receiver_com_spec_obj_2 = QueuedReceiverComSpec()
+        ARXMLParser().readQueuedReceiverComSpec(reloaded_element, queued_receiver_com_spec_obj_2)
+        reloaded = queued_receiver_com_spec_obj_2
         assert reloaded is not None
         assert reloaded.getCompositeNetworkRepresentations() == []

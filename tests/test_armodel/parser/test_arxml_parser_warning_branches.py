@@ -16,6 +16,7 @@ import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps
+from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageParagraph
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "http://autosar.org/schema/r4.0"
@@ -451,14 +452,15 @@ class TestOptionalGetterDefensivePaths:
         result = parser.getMultiLanguageParagraphs(element, "P")
         assert len(result) == 1
 
-    def test_getLParagraphs_empty_returns_empty_list(self, parser):
-        """Test getLParagraphs returns empty list for missing element."""
+    def test_readLParagraphs_empty_returns_empty_list(self, parser):
+        """Test readLParagraphs leaves the paragraph empty for missing element."""
         element = _snip("<SHORT-NAME>X</SHORT-NAME>")
-        result = parser.getLParagraphs(element, "L-1")
-        assert result == []
+        paragraph = MultiLanguageParagraph()
+        parser.readLParagraphs(element, paragraph)
+        assert paragraph.getL1s() == []
 
-    def test_getLParagraphs_present(self, parser):
-        """Test getLParagraphs with elements."""
+    def test_readLParagraphs_present(self, parser):
+        """Test readLParagraphs with elements."""
         element = _snip(
             """
             <CONTAINER>
@@ -467,8 +469,9 @@ class TestOptionalGetterDefensivePaths:
             </CONTAINER>
         """
         )
-        result = parser.getLParagraphs(element, "CONTAINER/L-1")
-        assert len(result) == 2
+        paragraph = MultiLanguageParagraph()
+        parser.readLParagraphs(parser.find(element, "CONTAINER"), paragraph)
+        assert len(paragraph.getL1s()) == 2
 
     def test_getSwValues_missing_returns_None(self, parser):
         """Test getSwValues returns None for missing element."""

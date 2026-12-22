@@ -30,7 +30,7 @@ class TestReadMultidimensionalTime:
         """Test that CSE-CODE is read into a CseCodeType-typed cseCode."""
         time = MultidimensionalTime()
         element = ET.fromstring(f"<MAXIMUM xmlns='{NS}'>" "<CSE-CODE>100</CSE-CODE>" "<CSE-CODE-FACTOR>360</CSE-CODE-FACTOR>" "</MAXIMUM>")
-        parser.readMultidimensionalTime(element, time)
+        parser.readMultidimensionalTimeContent(element, time)
         assert time.getCseCode() is not None
         assert isinstance(time.getCseCode(), CseCodeType)
         assert time.getCseCode().getValue() == "100"
@@ -39,7 +39,7 @@ class TestReadMultidimensionalTime:
         """Test that CSE-CODE-FACTOR is read into an Integer-typed cseCodeFactor."""
         time = MultidimensionalTime()
         element = ET.fromstring(f"<MAXIMUM xmlns='{NS}'>" "<CSE-CODE>100</CSE-CODE>" "<CSE-CODE-FACTOR>360</CSE-CODE-FACTOR>" "</MAXIMUM>")
-        parser.readMultidimensionalTime(element, time)
+        parser.readMultidimensionalTimeContent(element, time)
         assert time.getCseCodeFactor() is not None
         assert isinstance(time.getCseCodeFactor(), Integer)
         assert time.getCseCodeFactor().getValue() == 360
@@ -48,6 +48,6 @@ class TestReadMultidimensionalTime:
         """Test that an empty wrapper element leaves both fields None."""
         time = MultidimensionalTime()
         element = ET.fromstring(f"<MAXIMUM xmlns='{NS}'/>")
-        parser.readMultidimensionalTime(element, time)
+        parser.readMultidimensionalTimeContent(element, time)
         assert time.getCseCode() is None
         assert time.getCseCodeFactor() is None

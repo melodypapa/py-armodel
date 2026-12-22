@@ -851,7 +851,7 @@ enums → ARObject/Identifiable leaf members → members with their own member t
   - [x] Step 3 — Implement model class (Green) — existing Identifiable heritage and four Optional[String] fields/accessors conform; no structural implementation change required.
   - [x] Step 4 — Sync docstrings (wipe + rewrite) — class and accessor docs now use the verbatim Table 7.7 Notes; init docstring removed; None-no-op sentence retained on setters.
   - [x] Step 5 — Write reader/writer round-trip test (Red) — existing compiler field parser/writer coverage exercised; XML shape is covered through the Implementation writer tests.
-  - [x] Step 6 — Update parser & writer (Green) — existing `readCompiler`/`writeCompiler` paths cover Identifiable and NAME/OPTIONS/VENDOR/VERSION in XSD order; no source changes required.
+  - [x] Step 6 — Update parser & writer (Green) — existing `readCompilers`/`writeCompiler` paths cover Identifiable and NAME/OPTIONS/VENDOR/VERSION in XSD order; no source changes required.
   - [x] Step 7 — Update checklist comment — replaced legacy checklist with six-column parity rows and unified R23-11 citation.
   - [x] Step 8 — Deviations — none; all four Table 7.7 attributes, base, naming, types, docstrings, and reader/writer coverage conform.
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: focused Compiler/model/parser/writer tests passed (96); lint, touched-file Black, ruff, and AST method/member order checks passed; 29/29 integration round-trip passed. 9b user-confirmed (Rules 0001/0002/0003/0007/0011/0012/0014 pass); the prior `Identifiable` blocker (gated every Identifiable-derived row) is now resolved by commit c17bfbf6, so item 11 is cleared; stamped `# Spec verified: R23-11`.
@@ -862,7 +862,7 @@ enums → ARObject/Identifiable leaf members → members with their own member t
    - [x] Step 3 — Implement model class (Green) — existing Identifiable heritage and four Optional[String] fields/accessors already matched the spec; no structural model change required.
    - [x] Step 4 — Sync docstrings (wipe + rewrite) — class and accessor docs now use verbatim Table 7.8 Notes; setter docs append the None no-op sentence; stale Args/Returns paraphrases removed.
    - [x] Step 5 — Write reader/writer round-trip test (Red) — expanded existing parser/writer tests to assert all four Linker field values and XML values; Red target was missing field assertions, not missing infrastructure.
-   - [x] Step 6 — Update parser & writer (Green) — N/A source change: existing readLinker/writeLinker already read/write all four fields in XSD order NAME, OPTIONS, VENDOR, VERSION through the LINKERS/LINKER wrapper.
+   - [x] Step 6 — Update parser & writer (Green) — N/A source change: existing readLinkers/writeLinker already read/write all four fields in XSD order NAME, OPTIONS, VENDOR, VERSION through the LINKERS/LINKER wrapper.
    - [x] Step 7 — Update checklist comment — replaced legacy checklist with six-column parity rows and unified R23-11 citation; reader marked on setters and writer on getters.
    - [x] Step 8 — Deviations — none; all four spec attributes, base, types, order, docstrings, and reader/writer coverage conform. Member type Identifiable is stamped R23-11.
    - [x] Step 9 — Verify (9a) + confirm (9b) — focused Linker/model/parser/writer tests and lint/format checks pass; 9b user-confirmed (Rules 0001/0002/0003/0007/0011/0012/0014 pass); `# Spec verified: R23-11` written, commit hash recorded below.
@@ -874,7 +874,7 @@ enums → ARObject/Identifiable leaf members → members with their own member t
    - [x] Step 3 — Implement model class (Green) — existing Identifiable heritage, typed lists, add/get accessors, None guards, and chaining already matched the spec; no structural model change required.
    - [x] Step 4 — Sync docstrings (wipe + rewrite) — class and attribute docs now use verbatim Table 7.2 Notes; adder docs append the None no-op sentence; stale constructor and Args/Returns paraphrases removed.
    - [x] Step 5 — Write reader/writer round-trip test (Red) — expanded parser/writer coverage to assert callback reference value and `DEST`, alongside existing wrapper and artifact coverage.
-   - [x] Step 6 — Update parser & writer (Green) — N/A source change: existing `readArtifactDescriptor`/`writeArtifactDescriptor` and `readCallbackHeaderRefs`/`writeCodeCallbackHeaderRefs` cover both attributes and wrappers.
+   - [x] Step 6 — Update parser & writer (Green) — N/A source change: existing `readArtifactDescriptors`/`writeArtifactDescriptor` and `readCodeCallbackHeaderRefs`/`writeCodeCallbackHeaderRefs` cover both attributes and wrappers.
    - [x] Step 7 — Update checklist comment — replaced legacy checklist with six-column parity rows and unified R23-11 citation; reader marked on adders and writer on getters.
    - [x] Step 8 — Deviations — none; both spec attributes, base, types, order, docstrings, and reader/writer coverage conform. Referenced `AutosarEngineeringObject` and `Identifiable` are stamped; `ServiceNeeds` remains a queued dependency but is not a blocker for this class.
    - [x] Step 9 — Verify (9a) + confirm (9b) — 338 focused tests passed, Ruff/Black/diff checks clean; 9b user-confirmed (Rules 0001/0002/0003/0007/0011/0012/0014 pass); `# Spec verified: R23-11` written, commit hash recorded below.

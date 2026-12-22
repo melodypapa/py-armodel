@@ -13,6 +13,16 @@ sequenceOffset 10000 — emitted after all own group members.
 Round-trip counterpart: tests/test_armodel/writer/test_variation_point_capable_arobject.py
 """
 
+from armodel.models import (
+    BswExclusiveAreaPolicy,
+    BswModeReceiverPolicy,
+    BswModeSenderPolicy,
+    BswTriggerDirectImplementation,
+    ModeSwitchEventTriggeredActivity,
+    RoleBasedBswModuleEntryAssignment,
+    RoleBasedDataAssignment,
+    RuleArguments,
+)
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import ApplicationValueSpecification
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.MeasurementCalibrationSupport import (
     McSwEmulationMethodSupport,
@@ -40,7 +50,9 @@ class TestVariationPointCapableARObjectReaders:
     def test_mode_switch_event_triggered_activity(self, parser):
         element = _snip("<ROLE>WriteBlock</ROLE>" + VP_SNIPPET, root_tag="MODE-SWITCH-EVENT-TRIGGERED-ACTIVITY")
 
-        activity = parser.getModeSwitchEventTriggeredActivity(element)
+        mode_switch_event_triggered_activity_obj = ModeSwitchEventTriggeredActivity()
+        parser.readModeSwitchEventTriggeredActivity(element, mode_switch_event_triggered_activity_obj)
+        activity = mode_switch_event_triggered_activity_obj
 
         _assert_variation_point(activity)
         assert activity.getRole().getValue() == "WriteBlock"
@@ -56,42 +68,54 @@ class TestVariationPointCapableARObjectReaders:
     def test_role_based_data_assignment(self, parser):
         element = _snip(VP_SNIPPET, root_tag="ROLE-BASED-DATA-ASSIGNMENT")
 
-        assignment = parser.getRoleBasedDataAssignment(element)
+        role_based_data_assignment_obj = RoleBasedDataAssignment()
+        parser.readRoleBasedDataAssignment(element, role_based_data_assignment_obj)
+        assignment = role_based_data_assignment_obj
 
         _assert_variation_point(assignment)
 
     def test_role_based_bsw_module_entry_assignment(self, parser):
         element = _snip(VP_SNIPPET, root_tag="ROLE-BASED-BSW-MODULE-ENTRY-ASSIGNMENT")
 
-        assignment = parser.getRoleBasedBswModuleEntryAssignment(element)
+        role_based_bsw_module_entry_assignment_obj = RoleBasedBswModuleEntryAssignment()
+        parser.readRoleBasedBswModuleEntryAssignment(element, role_based_bsw_module_entry_assignment_obj)
+        assignment = role_based_bsw_module_entry_assignment_obj
 
         _assert_variation_point(assignment)
 
     def test_bsw_mode_sender_policy(self, parser):
         element = _snip(VP_SNIPPET, root_tag="BSW-MODE-SENDER-POLICY")
 
-        policy = parser.getBswModeSenderPolicy(element)
+        bsw_mode_sender_policy_obj = BswModeSenderPolicy()
+        parser.readBswModeSenderPolicy(element, bsw_mode_sender_policy_obj)
+        policy = bsw_mode_sender_policy_obj
 
         _assert_variation_point(policy)
 
     def test_bsw_mode_receiver_policy(self, parser):
         element = _snip(VP_SNIPPET, root_tag="BSW-MODE-RECEIVER-POLICY")
 
-        policy = parser.getBswModeReceiverPolicy(element)
+        bsw_mode_receiver_policy_obj = BswModeReceiverPolicy()
+        parser.readBswModeReceiverPolicy(element, bsw_mode_receiver_policy_obj)
+        policy = bsw_mode_receiver_policy_obj
 
         _assert_variation_point(policy)
 
     def test_bsw_exclusive_area_policy(self, parser):
         element = _snip(VP_SNIPPET, root_tag="BSW-EXCLUSIVE-AREA-POLICY")
 
-        policy = parser.getBswExclusiveAreaPolicy(element)
+        bsw_exclusive_area_policy_obj = BswExclusiveAreaPolicy()
+        parser.readBswExclusiveAreaPolicy(element, bsw_exclusive_area_policy_obj)
+        policy = bsw_exclusive_area_policy_obj
 
         _assert_variation_point(policy)
 
     def test_bsw_trigger_direct_implementation(self, parser):
         element = _snip(VP_SNIPPET, root_tag="BSW-TRIGGER-DIRECT-IMPLEMENTATION")
 
-        implementation = parser.getBswTriggerDirectImplementation(element)
+        bsw_trigger_direct_implementation_obj = BswTriggerDirectImplementation()
+        parser.readBswTriggerDirectImplementation(element, bsw_trigger_direct_implementation_obj)
+        implementation = bsw_trigger_direct_implementation_obj
 
         _assert_variation_point(implementation)
 
@@ -153,7 +177,9 @@ class TestVariationPointCapableARObjectReaders:
     def test_value_specification_family(self, parser):
         element = _snip(VP_SNIPPET, root_tag="APPLICATION-VALUE-SPECIFICATION")
 
-        value_spec = parser.getApplicationValueSpecification(element)
+        application_value_specification_obj = ApplicationValueSpecification()
+        parser.readApplicationValueSpecification(element, application_value_specification_obj)
+        value_spec = application_value_specification_obj
 
         assert isinstance(value_spec, ApplicationValueSpecification)
         _assert_variation_point(value_spec)
@@ -168,7 +194,9 @@ class TestVariationPointCapableARObjectReaders:
     def test_rule_arguments(self, parser):
         element = _snip(VP_SNIPPET, root_tag="RULE-ARGUMENTS")
 
-        arguments = parser.getRuleArguments(element)
+        rule_arguments_obj = RuleArguments()
+        parser.readRuleArguments(element, rule_arguments_obj)
+        arguments = rule_arguments_obj
 
         _assert_variation_point(arguments)
 
@@ -215,6 +243,8 @@ class TestVariationPointCapableARObjectReaders:
     def test_absent_variation_point_leaves_field_unset(self, parser):
         element = _snip("<ROLE>WriteBlock</ROLE>", root_tag="MODE-SWITCH-EVENT-TRIGGERED-ACTIVITY")
 
-        activity = parser.getModeSwitchEventTriggeredActivity(element)
+        mode_switch_event_triggered_activity_obj_2 = ModeSwitchEventTriggeredActivity()
+        parser.readModeSwitchEventTriggeredActivity(element, mode_switch_event_triggered_activity_obj_2)
+        activity = mode_switch_event_triggered_activity_obj_2
 
         assert activity.getVariationPoint() is None

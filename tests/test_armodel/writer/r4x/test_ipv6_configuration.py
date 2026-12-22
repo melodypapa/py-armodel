@@ -94,7 +94,8 @@ class TestIpv6ConfigurationRoundTrip:
         writer.writeIpv6Configuration(parent, _new_configuration())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-        parsed = parser.getIpv6Configuration(root[0][0])
+        parsed = Ipv6Configuration()
+        parser.readIpv6Configuration(root[0][0], parsed)
         assert isinstance(parsed, Ipv6Configuration)
         assert parsed.getChecksum().getValue() == "4321"
         assert parsed.getTimestamp().getValue() == "2024-01-01T00:00:00Z"
@@ -114,7 +115,8 @@ class TestIpv6ConfigurationRoundTrip:
 
     def test_reader_empty_fields(self, parser):
         element = ET.fromstring("<IPV-6-CONFIGURATION xmlns='%s'></IPV-6-CONFIGURATION>" % NS)
-        parsed = parser.getIpv6Configuration(element)
+        parsed = Ipv6Configuration()
+        parser.readIpv6Configuration(element, parsed)
         assert isinstance(parsed, Ipv6Configuration)
         assert parsed.getDnsServerAddresses() == []
         assert parsed.getIpAddressKeepBehavior() is None

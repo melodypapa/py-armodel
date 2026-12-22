@@ -58,7 +58,7 @@ def test_read_ipv4_configuration_address(parser):
         "</NETWORK-ENDPOINT-ADDRESSES>"
     )
     endpoint = NetworkEndpoint(parent=AUTOSAR.getInstance(), short_name="Ep1")
-    parser.readNetworkEndPointNetworkEndPointAddress(root, endpoint)
+    parser.readNetworkEndPointNetworkEndPointAddresses(root, endpoint)
 
     addresses = endpoint.getNetworkEndpointAddresses()
     assert len(addresses) == 1
@@ -88,7 +88,7 @@ def test_read_ipv4_configuration_address(parser):
 def test_read_ipv4_configuration_empty_optional_attributes(parser):
     root = _snip("<NETWORK-ENDPOINT-ADDRESSES><IPV-4-CONFIGURATION/></NETWORK-ENDPOINT-ADDRESSES>")
     endpoint = NetworkEndpoint(parent=AUTOSAR.getInstance(), short_name="Ep1")
-    parser.readNetworkEndPointNetworkEndPointAddress(root, endpoint)
+    parser.readNetworkEndPointNetworkEndPointAddresses(root, endpoint)
 
     addresses = endpoint.getNetworkEndpointAddresses()
     assert len(addresses) == 1
@@ -112,7 +112,7 @@ def test_read_mac_multicast_configuration(parser):
         "</NETWORK-ENDPOINT-ADDRESSES>"
     )
     endpoint = NetworkEndpoint(parent=AUTOSAR.getInstance(), short_name="Ep1")
-    parser.readNetworkEndPointNetworkEndPointAddress(root, endpoint)
+    parser.readNetworkEndPointNetworkEndPointAddresses(root, endpoint)
 
     addresses = endpoint.getNetworkEndpointAddresses()
     assert len(addresses) == 1
@@ -130,7 +130,7 @@ def test_read_mac_multicast_configuration(parser):
 def test_read_mac_multicast_configuration_empty(parser):
     root = _snip("<NETWORK-ENDPOINT-ADDRESSES><MAC-MULTICAST-CONFIGURATION/></NETWORK-ENDPOINT-ADDRESSES>")
     endpoint = NetworkEndpoint(parent=AUTOSAR.getInstance(), short_name="Ep1")
-    parser.readNetworkEndPointNetworkEndPointAddress(root, endpoint)
+    parser.readNetworkEndPointNetworkEndPointAddresses(root, endpoint)
 
     addresses = endpoint.getNetworkEndpointAddresses()
     assert len(addresses) == 1

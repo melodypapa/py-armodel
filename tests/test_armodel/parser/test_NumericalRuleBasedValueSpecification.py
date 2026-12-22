@@ -35,7 +35,9 @@ def _wrap(content: str) -> ET.Element:
 
 def test_read_rule_based_values(parser):
     element = _wrap("<RULE-BASED-VALUES><RULE>FILL_UNTIL_END</RULE>" "<ARGUMENTSS><RULE-ARGUMENTS><V>4</V></RULE-ARGUMENTS></ARGUMENTSS>" "</RULE-BASED-VALUES>")
-    spec = parser.getNumericalRuleBasedValueSpecification(element)
+    numerical_rule_based_value_specification_obj = NumericalRuleBasedValueSpecification()
+    parser.readNumericalRuleBasedValueSpecification(element, numerical_rule_based_value_specification_obj)
+    spec = numerical_rule_based_value_specification_obj
     assert spec is not None
     rule = spec.getRuleBasedValues()
     assert rule is not None
@@ -53,6 +55,8 @@ def test_read_dispatch_via_get_value_specification(parser):
 
 def test_read_empty(parser):
     element = _wrap("")
-    spec = parser.getNumericalRuleBasedValueSpecification(element)
+    numerical_rule_based_value_specification_obj_2 = NumericalRuleBasedValueSpecification()
+    parser.readNumericalRuleBasedValueSpecification(element, numerical_rule_based_value_specification_obj_2)
+    spec = numerical_rule_based_value_specification_obj_2
     assert spec is not None
     assert spec.getRuleBasedValues() is None

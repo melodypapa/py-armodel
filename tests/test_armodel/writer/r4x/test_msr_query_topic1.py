@@ -43,7 +43,9 @@ class TestMsrQueryTopic1Writer:
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(writer_element, encoding="unicode"))
 
-        result = ARXMLParser().getMsrQueryTopic1(parsed, "MSR-QUERY-TOPIC-1")
+        parser = ARXMLParser()
+        result = MsrQueryTopic1()
+        parser.readMsrQueryTopic1(parser.find(parsed, "MSR-QUERY-TOPIC-1"), result)
 
         assert result.getMsrQueryProps().getMsrQueryName().getValue() == "topic-query"
         assert result.getMsrQueryResultTopic1().getTopic1s()[0].getShortName() == "topic-1"

@@ -2,11 +2,12 @@
 
 import xml.etree.ElementTree as ET
 
+from armodel.models.M2.MSR.Documentation.BlockElements.Figure import Area, AreaEnumNohref, AreaEnumShape
 from armodel.parser.arxml_parser import ARXMLParser
 
 
 class TestAreaParser:
-    def test_get_area_reads_all_typed_attributes(self):
+    def test_read_area_reads_all_typed_attributes(self):
         parser = ARXMLParser()
         element = ET.fromstring(
             '<PARENT xmlns="http://autosar.org/schema/r4.0">'
@@ -18,8 +19,9 @@ class TestAreaParser:
             ' SHAPE="RECT" STYLE="color:red" TABINDEX="5" TITLE="area title">'
             "</AREA></PARENT>"
         )
+        area = Area()
 
-        area = parser.getArea(element, "AREA")
+        parser.readArea(element[0], area)
 
         assert area.getChecksum().getValue() == "checksum"
         assert area.getTimestamp().getValue() == "2024-01-01"
@@ -46,19 +48,12 @@ class TestAreaParser:
         assert area.getTabindex().getValue() == "5"
         assert area.getTitle().getValue() == "area title"
 
-    def test_get_area_parses_enum_attribute_values(self):
+    def test_read_area_parses_enum_attribute_values(self):
         parser = ARXMLParser()
         element = ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0">' '<AREA NOHREF="NOHREF" SHAPE="CIRCLE"></AREA></PARENT>')
+        area = Area()
 
-        area = parser.getArea(element, "AREA")
-
-        from armodel.models.M2.MSR.Documentation.BlockElements.Figure import AreaEnumNohref, AreaEnumShape
+        parser.readArea(element[0], area)
 
         assert area.getNohref().getValue() == AreaEnumNohref.NOHREF
         assert area.getShape().getValue() == AreaEnumShape.CIRCLE
-
-    def test_get_area_missing_returns_none(self):
-        parser = ARXMLParser()
-        element = ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0"/>')
-
-        assert parser.getArea(element, "AREA") is None

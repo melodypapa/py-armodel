@@ -183,9 +183,11 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
 
   KEYED    keyed `get<Cls>(element, key)` / `set<Cls>(element, key, value)`
           helpers in the parser/writer are only for classes with no SHORT-NAME
-          (Rule 0037). A `Referrable` child is created by its aggregator's
-          `createXxx(short_name)` and filled/emitted by `read<Cls>` /
-          `write<Cls>`. Fixed-tag setters without a `key` are exempt.
+          whose XML tag varies across call sites (Rule 0037). A `Referrable`
+          child is created by its aggregator's `createXxx(short_name)` and
+          filled/emitted by `read<Cls>` / `write<Cls>`; a single fixed-tag
+          no-SHORT-NAME class uses whole-object `read<Cls>` / `write<Cls>` with
+          the tag hardcoded. Fixed-tag setters without a `key` are exempt.
 
   XSD-REMOVED
            every `atp.Status="removed"` element of the class's XSD group is a
@@ -2106,36 +2108,45 @@ def _shape_where(shapes: Sequence[_MethodShape]) -> str:
     return ", ".join("%s:%d" % (shape.path, shape.line) for shape in shapes)
 
 
+def _is_tag_dispatcher(shape: _MethodShape) -> bool:
+    """A tag dispatcher (`get<Cls>(element, tag_name)`) selects a concrete subclass by XML tag, not by child key."""
+    if len(shape.params) < 2:
+        return False
+    second = shape.params[1]
+    second_ann = shape.annotations[1] if len(shape.annotations) > 1 else ""
+    return second in ("tag", "tag_name") or (second_ann == "str" and second != "key")
+
+
 def check_pairing(rep: Report, cls: str, enum: bool, shapes: Optional[Dict[str, Tuple[_MethodShape, ...]]] = None) -> None:
     """Rule 0034: the two sides of a helper pair must share the prefix family.
 
     parser `read<Cls>` pairs with writer `write<Cls>`; parser `get<Cls>` pairs with
     writer `set<Cls>` — Rule 0013.2 pairs 1:1 by suffix, Rule 0033 fixes the shape,
-    this rule fixes the family. WARN until the Rule 0034 backlog sweep lands; the
-    sweep flips these warnings to FAIL.
+    this rule fixes the family. Tag dispatchers (`get<Cls>(element, tag_name)`) are
+    self-contained legacy dispatch helpers outside the keyed `get`/`set` family.
     """
     if enum:
         rep.ok("PAIRING", "enum — serialized as an attribute value, no reader/writer helper")
         return
     index = _method_shapes() if shapes is None else shapes
     reads = index.get("read" + cls, ())
-    gets = index.get("get" + cls, ())
+    gets = tuple(shape for shape in index.get("get" + cls, ()) if not _is_tag_dispatcher(shape))
     writes = index.get("write" + cls, ())
     sets = index.get("set" + cls, ())
     if reads and sets and not writes:
-        rep.warn(
+        rep.fail(
             "PAIRING",
             "read%s (%s) pairs with write%s, not set%s (%s) — rename set%s → write%s (Rule 0034)" % (cls, _shape_where(reads), cls, cls, _shape_where(sets), cls, cls),
         )
         return
     if gets and writes and not sets:
-        rep.warn(
+        rep.fail(
             "PAIRING",
             "get%s (%s) pairs with set%s, not write%s (%s) — rename write%s → set%s (Rule 0034)" % (cls, _shape_where(gets), cls, cls, _shape_where(writes), cls, cls),
         )
         return
     if sets and writes:
-        rep.warn(
+        rep.fail(
             "PAIRING",
             "both set%s (%s) and write%s (%s) exist — delete or merge the stray helper (Rule 0034)" % (cls, _shape_where(sets), cls, _shape_where(writes)),
         )
@@ -2303,26 +2314,46 @@ def _keyed_in(source: str, filename: str) -> Dict[str, List[str]]:
 
 
 @lru_cache(maxsize=None)
+def _key_literals_for(method: str) -> Set[str]:
+    """Distinct literal keys used at this helper's call sites (Rule 0033)."""
+    keys: Set[str] = set()
+    for path in (PARSER, WRITER, BASE_WRITER_R4X, ABSTRACT_PARSER):
+        if not path.is_file():
+            continue
+        for line in read(path).splitlines():
+            if re.search(r"\b%s\(" % re.escape(method), line) and ("def %s" % method) not in line:
+                keys.update(re.findall(r'"([A-Z][A-Z0-9-]*)"', line))
+    return keys
+
+
+@lru_cache(maxsize=None)
 def _keyed_short_name_helpers() -> Dict[str, List[str]]:
     """Rule 0037: keyed get<Cls>/set<Cls> helpers are only for classes without a SHORT-NAME.
 
     A `Referrable` child is created by its aggregator's `createXxx(short_name)`
     and filled/emitted by `read<Cls>` / `write<Cls>` (Rule 0001.6 / 0033).
     Fixed-tag setters (`setShortName`, `setApplicationArrayElement`) have no
-    `key` parameter and are not keyed children.
+    `key` parameter and are not keyed children. A helper whose `key` varies
+    across call sites is a genuine multi-tag writer/reader (Rule 0033) and is
+    exempt — e.g. `setCaption` emits FIGURE-/TABLE-/FORMULA-CAPTION.
     """
     hits: Dict[str, List[str]] = {}
     for path in (PARSER, WRITER, BASE_WRITER_R4X, ABSTRACT_PARSER):
-        if path.is_file():
-            for cls_name, places in _keyed_in(read(path), path.name).items():
-                hits.setdefault(cls_name, []).extend(places)
+        if not path.is_file():
+            continue
+        for cls_name, places in _keyed_in(read(path), path.name).items():
+            for place in places:
+                method = re.search(r"\((\w+)\)$", place)
+                if method and len(_key_literals_for(method.group(1))) >= 2:
+                    continue
+                hits.setdefault(cls_name, []).append(place)
     return hits
 
 
 def check_keyed(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, List[str]]] = None) -> None:
     """Rule 0037: keyed get/set helpers are only for classes without a short name."""
     if enum or not _has_short_name(cls, _model_base_map()):
-        rep.ok("KEYED", "enum or class without SHORT-NAME — keyed get/set is the correct family")
+        rep.ok("KEYED", "enum or class without SHORT-NAME — keyed get/set is allowed (required only when the tag varies)")
         return
     hits = (index if index is not None else _keyed_short_name_helpers()).get(cls, [])
     if hits:

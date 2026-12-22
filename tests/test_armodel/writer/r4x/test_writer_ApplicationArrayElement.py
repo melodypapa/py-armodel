@@ -45,7 +45,7 @@ class TestWriteApplicationArrayElement:
         _build_array_element(data_type)
 
         parent_element = ET.Element("ELEMENTS")
-        ARXMLWriterR4_0_3().setApplicationArrayElement(parent_element, data_type.getApplicationArrayElement())
+        ARXMLWriterR4_0_3().writeApplicationArrayElement(parent_element, data_type.getApplicationArrayElement())
 
         child_element = parent_element.find("ELEMENT")
         assert child_element is not None
@@ -70,7 +70,7 @@ class TestWriteApplicationArrayElement:
         data_type.createApplicationArrayElement("Elem")
 
         parent_element = ET.Element("ELEMENTS")
-        ARXMLWriterR4_0_3().setApplicationArrayElement(parent_element, data_type.getApplicationArrayElement())
+        ARXMLWriterR4_0_3().writeApplicationArrayElement(parent_element, data_type.getApplicationArrayElement())
 
         child_element = parent_element.find("ELEMENT")
         assert child_element is not None

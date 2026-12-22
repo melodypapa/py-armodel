@@ -21,7 +21,9 @@ class TestConstantSpecificationMappingReader:
             """,
             root_tag="PARENT",
         )
-        mapping = parser.getConstantSpecificationMapping(root[0])
+        constant_specification_mapping_obj = ConstantSpecificationMapping()
+        parser.readConstantSpecificationMapping(root[0], constant_specification_mapping_obj)
+        mapping = constant_specification_mapping_obj
 
         assert isinstance(mapping, ConstantSpecificationMapping)
         assert mapping.getApplConstantRef() is not None
@@ -33,7 +35,9 @@ class TestConstantSpecificationMappingReader:
 
     def test_read_absent_refs_are_none(self, parser):
         root = _snip("<CONSTANT-SPECIFICATION-MAPPING/>", root_tag="PARENT")
-        mapping = parser.getConstantSpecificationMapping(root[0])
+        constant_specification_mapping_obj_2 = ConstantSpecificationMapping()
+        parser.readConstantSpecificationMapping(root[0], constant_specification_mapping_obj_2)
+        mapping = constant_specification_mapping_obj_2
 
         assert isinstance(mapping, ConstantSpecificationMapping)
         assert mapping.getApplConstantRef() is None

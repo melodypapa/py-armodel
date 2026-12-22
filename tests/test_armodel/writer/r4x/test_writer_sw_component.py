@@ -354,7 +354,9 @@ class TestWriteTransformationComSpec:
 
         xml_text = ET.tostring(com_spec_element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("NONQUEUED-RECEIVER-COM-SPEC", "NONQUEUED-RECEIVER-COM-SPEC xmlns='http://autosar.org/schema/r4.0'", 1))
-        reloaded = ARXMLParser().getNonqueuedReceiverComSpec(reloaded_element)
+        nonqueued_receiver_com_spec_obj = NonqueuedReceiverComSpec()
+        ARXMLParser().readNonqueuedReceiverComSpec(reloaded_element, nonqueued_receiver_com_spec_obj)
+        reloaded = nonqueued_receiver_com_spec_obj
         assert reloaded is not None
         props = reloaded.getTransformationComSpecProps()
         assert len(props) == 1

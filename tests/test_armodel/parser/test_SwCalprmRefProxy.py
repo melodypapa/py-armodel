@@ -9,6 +9,7 @@ its aggregators — SW-AXIS-GROUPED (complexType, L114488) and SW-DATA-DEPENDENC
 ``getSwAxisGrouped``.
 """
 
+from armodel.models import SwAxisGrouped
 from tests.test_armodel.parser._helpers import _snip
 
 
@@ -28,7 +29,9 @@ class TestSwCalprmRefProxyReader:
             "</AR-PARAMETER>"
             "<MC-DATA-INSTANCE-REF DEST='MC-DATA-INSTANCE'>/mc/instances/axis1</MC-DATA-INSTANCE-REF>"
         )
-        props = parser.getSwAxisGrouped(element)
+        sw_axis_grouped_obj = SwAxisGrouped()
+        parser.readSwAxisGrouped(element, sw_axis_grouped_obj)
+        props = sw_axis_grouped_obj
 
         proxy = props.getSwCalprmRef()
         assert proxy is not None
@@ -46,7 +49,9 @@ class TestSwCalprmRefProxyReader:
     def test_read_mc_data_instance_ref_only(self, parser):
         """A proxy with only MC-DATA-INSTANCE-REF leaves arParameter unset."""
         element = _grouped_snip("<MC-DATA-INSTANCE-REF DEST='MC-DATA-INSTANCE'>/mc/instances/axis1</MC-DATA-INSTANCE-REF>")
-        props = parser.getSwAxisGrouped(element)
+        sw_axis_grouped_obj_2 = SwAxisGrouped()
+        parser.readSwAxisGrouped(element, sw_axis_grouped_obj_2)
+        props = sw_axis_grouped_obj_2
 
         proxy = props.getSwCalprmRef()
         assert proxy is not None
@@ -63,7 +68,9 @@ class TestSwCalprmRefProxyReader:
             "</AUTOSAR-PARAMETER-IREF>"
             "</AR-PARAMETER>"
         )
-        props = parser.getSwAxisGrouped(element)
+        sw_axis_grouped_obj_3 = SwAxisGrouped()
+        parser.readSwAxisGrouped(element, sw_axis_grouped_obj_3)
+        props = sw_axis_grouped_obj_3
 
         proxy = props.getSwCalprmRef()
         assert proxy is not None
@@ -76,6 +83,8 @@ class TestSwCalprmRefProxyReader:
     def test_read_without_proxy_members_leaves_sw_calprm_ref_none(self, parser):
         """SW-AXIS-GROUPED without either group member leaves swCalprmRef unset (no empty proxy)."""
         element = _grouped_snip("<SHARED-AXIS-TYPE-REF DEST='SW-AXIS-TYPE'>/axis/types/shared</SHARED-AXIS-TYPE-REF>" "<SW-AXIS-INDEX>1</SW-AXIS-INDEX>")
-        props = parser.getSwAxisGrouped(element)
+        sw_axis_grouped_obj_4 = SwAxisGrouped()
+        parser.readSwAxisGrouped(element, sw_axis_grouped_obj_4)
+        props = sw_axis_grouped_obj_4
 
         assert props.getSwCalprmRef() is None

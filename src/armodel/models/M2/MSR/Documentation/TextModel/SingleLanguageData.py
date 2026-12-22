@@ -45,7 +45,7 @@ class SlOverviewParagraph(MixedContentForOverviewParagraph):
     #  the same own-attribute shape in R4.3.1 (00044 L77362), R4.4.0 (00046 L83727) and R23-11 (00052 L107508).
     #  Rule 0019-style optional legacy member; the mixed text rides the AtpMixedString mixin (mixedString) via
     #  readMixedStringText/writeMixedStringText; Table 9.3 base members serialize on the consuming L-2
-    #  element's FT child via readSlOverviewParagraph/writeSlOverviewParagraphContent)
+    #  element's FT child via readSlOverviewParagraphContent/writeSlOverviewParagraphContent)
 
     def __init__(self):
         super().__init__()

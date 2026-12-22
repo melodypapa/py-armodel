@@ -9,6 +9,7 @@ mapped to the model members via CALPRM_AXIS_CATEGORY_XML_MAP and
 SW_CALIBRATION_ACCESS_XML_MAP.
 """
 
+from armodel.models import SwAxisGeneric, SwCalprmAxis
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DisplayFormatString, MonotonyEnum
 from armodel.models.M2.MSR.DataDictionary.Axis import SwAxisGrouped, SwAxisIndividual
 from armodel.models.M2.MSR.DataDictionary.CalibrationParameter import CalprmAxisCategoryEnum
@@ -31,7 +32,9 @@ class TestSwCalprmAxisReader:
             """,
             root_tag="SW-CALPRM-AXIS",
         )
-        axis = parser.getSwCalprmAxis(element)
+        sw_calprm_axis_obj = SwCalprmAxis()
+        parser.readSwCalprmAxis(element, sw_calprm_axis_obj)
+        axis = sw_calprm_axis_obj
         assert axis is not None
         assert isinstance(axis.getSwAxisIndex(), AxisIndexType)
         assert axis.getSwAxisIndex().getValue() == "1"
@@ -53,7 +56,9 @@ class TestSwCalprmAxisReader:
             """,
             root_tag="SW-CALPRM-AXIS",
         )
-        axis = parser.getSwCalprmAxis(element)
+        sw_calprm_axis_obj_2 = SwCalprmAxis()
+        parser.readSwCalprmAxis(element, sw_calprm_axis_obj_2)
+        axis = sw_calprm_axis_obj_2
         assert isinstance(axis.getCategory(), CalprmAxisCategoryEnum)
         assert axis.getCategory().getValue() == CalprmAxisCategoryEnum.COM_AXIS
 
@@ -67,7 +72,9 @@ class TestSwCalprmAxisReader:
             """,
             root_tag="SW-CALPRM-AXIS",
         )
-        axis = parser.getSwCalprmAxis(element)
+        sw_calprm_axis_obj_3 = SwCalprmAxis()
+        parser.readSwCalprmAxis(element, sw_calprm_axis_obj_3)
+        axis = sw_calprm_axis_obj_3
         props = axis.getSwCalprmAxisTypeProps()
         assert isinstance(props, SwAxisIndividual)
         assert props.getSwMaxAxisPoints().getValue() == 10
@@ -80,7 +87,9 @@ class TestSwCalprmAxisReader:
             "<SW-CALPRM-AXIS/>",
             root_tag="SW-CALPRM-AXIS",
         )
-        axis = parser.getSwCalprmAxis(element)
+        sw_calprm_axis_obj_4 = SwCalprmAxis()
+        parser.readSwCalprmAxis(element, sw_calprm_axis_obj_4)
+        axis = sw_calprm_axis_obj_4
         assert axis is not None
         assert axis.getSwAxisIndex() is None
         assert axis.getCategory() is None
@@ -120,7 +129,9 @@ class TestSwCalprmAxisTypePropsReader:
             "<SHARED-AXIS-TYPE-REF DEST='SW-AXIS-TYPE'>/axis/types/shared</SHARED-AXIS-TYPE-REF></SW-AXIS-GROUPED>",
             root_tag="SW-CALPRM-AXIS",
         )
-        axis = parser.getSwCalprmAxis(element)
+        sw_calprm_axis_obj_5 = SwCalprmAxis()
+        parser.readSwCalprmAxis(element, sw_calprm_axis_obj_5)
+        axis = sw_calprm_axis_obj_5
         props = axis.getSwCalprmAxisTypeProps()
         assert isinstance(props, SwAxisGrouped)
         assert props.getMaxGradient().getValue() == 1.5
@@ -134,7 +145,9 @@ class TestSwCalprmAxisTypePropsReader:
             "<SW-AXIS-INDIVIDUAL><MAX-GRADIENT>2.5</MAX-GRADIENT><MONOTONY>DECREASING</MONOTONY>" "<SW-MAX-AXIS-POINTS>10</SW-MAX-AXIS-POINTS></SW-AXIS-INDIVIDUAL>",
             root_tag="SW-CALPRM-AXIS",
         )
-        axis = parser.getSwCalprmAxis(element)
+        sw_calprm_axis_obj_6 = SwCalprmAxis()
+        parser.readSwCalprmAxis(element, sw_calprm_axis_obj_6)
+        axis = sw_calprm_axis_obj_6
         props = axis.getSwCalprmAxisTypeProps()
         assert isinstance(props, SwAxisIndividual)
         assert props.getMaxGradient().getValue() == 2.5
@@ -146,7 +159,9 @@ class TestSwCalprmAxisTypePropsReader:
             "<SW-AXIS-GROUPED/>",
             root_tag="SW-CALPRM-AXIS",
         )
-        axis = parser.getSwCalprmAxis(element)
+        sw_calprm_axis_obj_7 = SwCalprmAxis()
+        parser.readSwCalprmAxis(element, sw_calprm_axis_obj_7)
+        axis = sw_calprm_axis_obj_7
         props = axis.getSwCalprmAxisTypeProps()
         assert isinstance(props, SwAxisGrouped)
         assert props.getMaxGradient() is None
@@ -178,7 +193,9 @@ class TestSwAxisGenericReader:
             "</SW-GENERIC-AXIS-PARAMS>",
             root_tag="SW-AXIS-GENERIC",
         )
-        generic = parser.getSwAxisGeneric(element)
+        sw_axis_generic_obj = SwAxisGeneric()
+        parser.readSwAxisGeneric(element, sw_axis_generic_obj)
+        generic = sw_axis_generic_obj
         assert generic is not None
         assert generic.getSwAxisTypeRef() is not None
         assert generic.getSwAxisTypeRef().getValue() == "/axis/types/fixed"
@@ -195,13 +212,17 @@ class TestSwAxisGenericReader:
             "<SW-AXIS-TYPE-REF DEST='SW-AXIS-TYPE'>/axis/types/fixed</SW-AXIS-TYPE-REF>" "<SW-GENERIC-AXIS-PARAMS/>",
             root_tag="SW-AXIS-GENERIC",
         )
-        generic = parser.getSwAxisGeneric(element)
+        sw_axis_generic_obj_2 = SwAxisGeneric()
+        parser.readSwAxisGeneric(element, sw_axis_generic_obj_2)
+        generic = sw_axis_generic_obj_2
         assert generic.getSwAxisTypeRef().getValue() == "/axis/types/fixed"
         assert generic.getSwGenericAxisParams() == []
 
     def test_read_sw_axis_generic_minimal_defaults(self, parser):
         element = _snip("", root_tag="SW-AXIS-GENERIC")
-        generic = parser.getSwAxisGeneric(element)
+        sw_axis_generic_obj_3 = SwAxisGeneric()
+        parser.readSwAxisGeneric(element, sw_axis_generic_obj_3)
+        generic = sw_axis_generic_obj_3
         assert generic is not None
         assert generic.getSwAxisTypeRef() is None
         assert generic.getSwGenericAxisParams() == []

@@ -104,7 +104,7 @@ class TestWriteNetworkEndpointAddress:
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
         reloaded = NetworkEndpoint(parent=AUTOSAR.getInstance(), short_name="Ep1")
-        ARXMLParser().readNetworkEndPointNetworkEndPointAddress(root, reloaded)
+        ARXMLParser().readNetworkEndPointNetworkEndPointAddresses(root, reloaded)
         assert reloaded.getNetworkEndpointAddresses()[0].getDnsServerAddresses() == []
 
     def test_round_trip_preserves_values(self):
@@ -115,7 +115,7 @@ class TestWriteNetworkEndpointAddress:
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 
         reloaded = NetworkEndpoint(parent=AUTOSAR.getInstance(), short_name="Ep1")
-        ARXMLParser().readNetworkEndPointNetworkEndPointAddress(root, reloaded)
+        ARXMLParser().readNetworkEndPointNetworkEndPointAddresses(root, reloaded)
 
         addresses = reloaded.getNetworkEndpointAddresses()
         assert len(addresses) == 1
@@ -173,7 +173,7 @@ class TestWriteMacMulticastConfiguration:
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 
         reloaded = NetworkEndpoint(parent=AUTOSAR.getInstance(), short_name="Ep1")
-        ARXMLParser().readNetworkEndPointNetworkEndPointAddress(root, reloaded)
+        ARXMLParser().readNetworkEndPointNetworkEndPointAddresses(root, reloaded)
 
         addresses = reloaded.getNetworkEndpointAddresses()
         assert len(addresses) == 1

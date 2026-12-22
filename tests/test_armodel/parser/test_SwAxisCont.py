@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
+from armodel.models import ApplicationValueSpecification
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.MSR.CalibrationData.CalibrationValue import SwAxisCont
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import AxisIndexType
@@ -43,7 +44,9 @@ def test_read_full_fields(parser):
         "<SW-ARRAYSIZE><V>3</V></SW-ARRAYSIZE>"
         "<SW-VALUES-PHYS><V>0.5</V><V>1.5</V></SW-VALUES-PHYS>"
     )
-    axis_cont = parser.getSwAxisCont(element)
+    sw_axis_cont_obj = SwAxisCont()
+    parser.readSwAxisCont(element, sw_axis_cont_obj)
+    axis_cont = sw_axis_cont_obj
     assert axis_cont is not None
     assert axis_cont.getCategory() is not None
     assert axis_cont.getCategory().getValue() == "STD_AXIS"
@@ -59,7 +62,8 @@ def test_read_full_fields(parser):
 
 
 def test_read_empty(parser):
-    axis_cont = parser.getSwAxisCont(_wrap(""))
+    axis_cont = SwAxisCont()
+    parser.readSwAxisCont(_wrap(""), axis_cont)
     assert axis_cont is not None
     assert axis_cont.getCategory() is None
     assert axis_cont.getSwArraysize() is None
@@ -74,7 +78,9 @@ def test_read_through_application_value_specification(parser):
         "</SW-AXIS-CONTS>"
         "</APPLICATION-VALUE-SPECIFICATION>" % NS
     )
-    spec = parser.getApplicationValueSpecification(element)
+    application_value_specification_obj = ApplicationValueSpecification()
+    parser.readApplicationValueSpecification(element, application_value_specification_obj)
+    spec = application_value_specification_obj
     axis_conts = spec.getSwAxisConts()
     assert len(axis_conts) == 1
     assert isinstance(axis_conts[0], SwAxisCont)

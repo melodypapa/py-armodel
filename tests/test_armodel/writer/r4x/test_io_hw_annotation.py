@@ -47,7 +47,7 @@ class TestIoHwAbstractionServerAnnotationRoundTrip:
         prototype.addIoHwAbstractionServerAnnotation(annotation)
 
         parent = ET.Element("P-PORT-PROTOTYPE")
-        writer.setPortPrototype(parent, prototype)
+        writer.writePortPrototype(parent, prototype)
         inner = ET.tostring(parent).decode("utf-8")
         assert "<AGE" in inner
         assert 'ARGUMENT-REF DEST="ARGUMENT-DATA-PROTOTYPE"' in inner

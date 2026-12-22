@@ -9,13 +9,25 @@ not the enclosing DEF-LIST.
 
 import xml.etree.ElementTree as ET
 
-from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import ItemLabelPosEnum
+from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import DefList, ItemLabelPosEnum, LabeledList
 from armodel.models.M2.MSR.Documentation.BlockElements.PaginationAndView import ChapterEnumBreak, KeepWithPreviousEnum
 from armodel.parser.arxml_parser import ARXMLParser
 
 
 def _block(inner):
     return ET.fromstring('<DOCUMENTATION-BLOCK xmlns="http://autosar.org/schema/r4.0">' + inner + "</DOCUMENTATION-BLOCK>")
+
+
+def _read_def_list(parser, element):
+    def_list = DefList()
+    parser.readDefList(parser.find(element, "DEF-LIST"), def_list)
+    return def_list
+
+
+def _read_labeled_list(parser, element):
+    labeled_list = LabeledList()
+    parser.readLabeledList(parser.find(element, "LABELED-LIST"), labeled_list)
+    return labeled_list
 
 
 class TestDocumentationListItemHelpersReader:
@@ -29,7 +41,7 @@ class TestDocumentationListItemHelpersReader:
             "</DEF-ITEM></DEF-LIST>"
         )
 
-        def_item = parser.getDefList(element, "DEF-LIST").getDefItems()[0]
+        def_item = _read_def_list(parser, element).getDefItems()[0]
 
         assert def_item.getShortName() == "d1"
         assert def_item.getHelpEntry().getValue() == "def-topic"
@@ -41,7 +53,7 @@ class TestDocumentationListItemHelpersReader:
         parser = ARXMLParser()
         element = _block('<LABELED-LIST><LABELED-ITEM HELP-ENTRY="li-topic">' '<ITEM-LABEL><L-2 L="EN">lbl</L-2></ITEM-LABEL>' '<P><L-1 L="EN">c</L-1></P>' "</LABELED-ITEM></LABELED-LIST>")
 
-        labeled_item = parser.getLabeledList(element, "LABELED-LIST").getLabeledItems()[0]
+        labeled_item = _read_labeled_list(parser, element).getLabeledItems()[0]
 
         assert labeled_item.getHelpEntry().getValue() == "li-topic"
         assert labeled_item.getItemLabel().getL2s()[0].getValue() == "lbl"
@@ -52,7 +64,7 @@ class TestDocumentationListItemHelpersReader:
         parser = ARXMLParser()
         element = _block('<LABELED-LIST><INDENT-SAMPLE ITEM-LABEL-POS="NEWLINE"><L-2 L="EN">sample</L-2></INDENT-SAMPLE></LABELED-LIST>')
 
-        indent_sample = parser.getLabeledList(element, "LABELED-LIST").getIndentSample()
+        indent_sample = _read_labeled_list(parser, element).getIndentSample()
 
         assert indent_sample.getItemLabelPos().getValue() == ItemLabelPosEnum.NEWLINE
         assert indent_sample.getL2s()[0].getValue() == "sample"
@@ -68,7 +80,7 @@ class TestDocumentationListItemHelpersReader:
             "</DEF-ITEM></DEF-LIST>"
         )
 
-        def_item = parser.getDefList(element, "DEF-LIST").getDefItems()[0]
+        def_item = _read_def_list(parser, element).getDefItems()[0]
 
         assert def_item.getLongName().getL4s()[0].getValue() == "Definition"
         assert def_item.getSi().getValue() == "SIVAL"
@@ -81,7 +93,7 @@ class TestDocumentationListItemHelpersReader:
         parser = ARXMLParser()
         element = _block('<DEF-LIST><DEF-ITEM><SHORT-NAME>d2</SHORT-NAME><DEF><P><L-1 L="EN">x</L-1></P></DEF></DEF-ITEM></DEF-LIST>')
 
-        def_item = parser.getDefList(element, "DEF-LIST").getDefItems()[0]
+        def_item = _read_def_list(parser, element).getDefItems()[0]
 
         assert def_item.getHelpEntry() is None
         assert def_item.getShortName() == "d2"
@@ -92,7 +104,7 @@ class TestDocumentationListItemHelpersReader:
         parser = ARXMLParser()
         element = _block("<DEF-LIST></DEF-LIST>")
 
-        def_list = parser.getDefList(element, "DEF-LIST")
+        def_list = _read_def_list(parser, element)
 
         assert def_list is not None
         assert def_list.getDefItems() == []

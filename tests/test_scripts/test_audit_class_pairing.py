@@ -38,15 +38,25 @@ def _pairing(report):
 
 
 class TestCheckPairing:
-    def test_read_paired_with_set_warns(self):
+    def test_read_paired_with_set_fails(self):
         report = _report("Std", "def readStd(self, element, std):\n    pass\n", "def setStd(self, element, key, std):\n    pass\n")
-        assert not report.failed
-        assert any(level == "WARN" and "rename setStd → writeStd" in msg for level, msg in _pairing(report))
+        assert report.failed
+        assert any(level == "FAIL" and "rename setStd → writeStd" in msg for level, msg in _pairing(report))
 
-    def test_get_paired_with_write_warns(self):
+    def test_get_paired_with_write_fails(self):
         report = _report("Sdg", "def getSdg(self, element):\n    pass\n", "def writeSdg(self, element, sdg):\n    pass\n")
+        assert report.failed
+        assert any(level == "FAIL" and "rename writeSdg → setSdg" in msg for level, msg in _pairing(report))
+
+    def test_tag_dispatcher_is_outside_the_keyed_family(self):
+        report = _report(
+            "ValueSpecification",
+            "def getValueSpecification(self, element, tag_name):\n    pass\n",
+            "def readValueSpecification(self, element, value_spec):\n    pass\n",
+            "def writeValueSpecification(self, element, value_spec):\n    pass\n",
+        )
         assert not report.failed
-        assert any(level == "WARN" and "rename writeSdg → setSdg" in msg for level, msg in _pairing(report))
+        assert any(level == "ok" and "readValueSpecification ↔ writeValueSpecification" in msg for level, msg in _pairing(report))
 
     def test_read_write_pair_is_ok(self):
         report = _report("Std", "def readStd(self, element, std):\n    pass\n", "def writeStd(self, element, std):\n    pass\n")
@@ -58,13 +68,13 @@ class TestCheckPairing:
         assert not report.failed
         assert any(level == "ok" and "getBr ↔ setBr" in msg for level, msg in _pairing(report))
 
-    def test_stray_double_helper_warns(self):
+    def test_stray_double_helper_fails(self):
         report = _report("Area", "def readArea(self, element, area):\n    pass\n", "def writeArea(self, element, area):\n    pass\n", "def setArea(self, element, area):\n    pass\n")
-        assert not report.failed
-        assert any(level == "WARN" and "delete or merge the stray" in msg for level, msg in _pairing(report))
+        assert report.failed
+        assert any(level == "FAIL" and "delete or merge the stray" in msg for level, msg in _pairing(report))
 
     def test_one_sided_helper_is_legitimate(self):
-        report = _report("Sd", "def readSd(self, element, sd):\n    pass\n")
+        report = _report("Sd", "def readSds(self, element, sd):\n    pass\n")
         assert not report.failed
         assert any(level == "ok" and "no cross-family pair" in msg for level, msg in _pairing(report))
 
@@ -85,8 +95,8 @@ class TestCheckPairing:
             check_pairing(report, cls, False, shapes)
             assert not any(level == "WARN" for level, _ in _pairing(report)), cls
 
-    def test_backlog_suffix_still_warns_in_the_real_tree(self):
+    def test_backlog_suffix_is_clean_in_the_real_tree(self):
         report = Report()
         check_pairing(report, "Sdg", False, MODULE._method_shapes())
         assert not report.failed
-        assert any(level == "WARN" and "rename writeSdg → setSdg" in msg for level, msg in _pairing(report))
+        assert any(level == "ok" and "readSdg ↔ writeSdg" in msg for level, msg in _pairing(report))

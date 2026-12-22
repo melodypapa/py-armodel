@@ -36,7 +36,7 @@ class TestUnsupportedDispatch:
 
     def test_condition(self):
         with pytest.raises(NotImplementedError, match="Unsupported Condition <object>"):
-            ARXMLWriterR4_0_3().writeConditionByType(ET.Element("PARENT"), object())
+            ARXMLWriterR4_0_3().writeCondition(ET.Element("PARENT"), object())
 
     def test_class_tailoring(self):
         with pytest.raises(NotImplementedError, match="Unsupported ClassTailoring <object>"):
@@ -56,5 +56,5 @@ class TestUnsupportedDispatch:
 
     def test_warning_mode_logs_instead_of_raising(self, caplog):
         writer = ARXMLWriterR4_0_3(options={"warning": True})
-        writer.writeConditionByType(ET.Element("PARENT"), object())
+        writer.writeCondition(ET.Element("PARENT"), object())
         assert "Unsupported Condition <object>" in caplog.text

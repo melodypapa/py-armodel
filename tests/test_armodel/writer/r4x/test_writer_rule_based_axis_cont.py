@@ -115,7 +115,9 @@ def test_rule_based_axis_cont_round_trip(writer, parser):
     writer.writeRuleBasedAxisCont(parent, _full_cont())
 
     reparsed = _namespaced(parent)
-    reloaded = parser.getRuleBasedAxisCont(reparsed[0])
+    rule_based_axis_cont_obj = RuleBasedAxisCont()
+    parser.readRuleBasedAxisCont(reparsed[0], rule_based_axis_cont_obj)
+    reloaded = rule_based_axis_cont_obj
 
     assert isinstance(reloaded, RuleBasedAxisCont)
     assert isinstance(reloaded.getCategory(), CalprmAxisCategoryEnum)

@@ -41,7 +41,9 @@ def test_read_full(parser):
         "<SW-AXIS-INDEX>2</SW-AXIS-INDEX>"
         "<RULE-BASED-VALUES><RULE>FILL_UNTIL_END</RULE></RULE-BASED-VALUES>"
     )
-    cont = parser.getRuleBasedAxisCont(element)
+    rule_based_axis_cont_obj = RuleBasedAxisCont()
+    parser.readRuleBasedAxisCont(element, rule_based_axis_cont_obj)
+    cont = rule_based_axis_cont_obj
     assert cont is not None
     assert isinstance(cont, RuleBasedAxisCont)
     assert cont.getCategory().getValue() == "COM_AXIS"
@@ -54,7 +56,9 @@ def test_read_full(parser):
 
 def test_read_empty(parser):
     element = _wrap("")
-    cont = parser.getRuleBasedAxisCont(element)
+    rule_based_axis_cont_obj_2 = RuleBasedAxisCont()
+    parser.readRuleBasedAxisCont(element, rule_based_axis_cont_obj_2)
+    cont = rule_based_axis_cont_obj_2
     assert cont is not None
     assert cont.getCategory() is None
     assert cont.getUnitRef() is None

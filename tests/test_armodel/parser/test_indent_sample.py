@@ -7,7 +7,7 @@ just wrapper presence.
 
 import xml.etree.ElementTree as ET
 
-from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import IndentSample, ItemLabelPosEnum
+from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import IndentSample, ItemLabelPosEnum, LabeledList
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "{http://autosar.org/schema/r4.0}"
@@ -28,7 +28,9 @@ class TestIndentSampleParser:
         parser = ARXMLParser()
         element = _indent_sample_element('ITEM-LABEL-POS="NEWLINE" S="CKS"', '<L-2 L="EN">sample1</L-2><L-2 L="DE">sample2</L-2>')
 
-        indent_sample = parser.getIndentSample(element)
+        indent_sample_obj = IndentSample()
+        parser.readIndentSample(element, indent_sample_obj)
+        indent_sample = indent_sample_obj
 
         assert isinstance(indent_sample, IndentSample)
         assert indent_sample.getItemLabelPos().getValue() == ItemLabelPosEnum.NEWLINE
@@ -39,18 +41,21 @@ class TestIndentSampleParser:
         """An empty <INDENT-SAMPLE/> reads with itemLabelPos unset and an empty L-2 list (both are minOccurs=0 in the XSD)."""
         parser = ARXMLParser()
 
-        indent_sample = parser.getIndentSample(_indent_sample_element())
+        indent_sample = IndentSample()
+        parser.readIndentSample(_indent_sample_element(), indent_sample)
 
         assert isinstance(indent_sample, IndentSample)
         assert indent_sample.getItemLabelPos() is None
         assert indent_sample.getL2s() == []
 
     def test_read_indent_sample_through_labeled_list(self):
-        """The consumer path getLabeledList populates the INDENT-SAMPLE through getIndentSample (Rule 0001.7)."""
+        """The consumer path readLabeledList populates the INDENT-SAMPLE through readIndentSample (Rule 0001.7)."""
         parser = ARXMLParser()
         element = _block('<LABELED-LIST><INDENT-SAMPLE ITEM-LABEL-POS="NO-NEWLINE"><L-2 L="EN">sample1</L-2></INDENT-SAMPLE></LABELED-LIST>')
 
-        indent_sample = parser.getLabeledList(element, "LABELED-LIST").getIndentSample()
+        labeled_list = LabeledList()
+        parser.readLabeledList(parser.find(element, "LABELED-LIST"), labeled_list)
+        indent_sample = labeled_list.getIndentSample()
 
         assert indent_sample.getItemLabelPos().getValue() == "NO-NEWLINE"
         assert indent_sample.getL2s()[0].getValue() == "sample1"

@@ -440,9 +440,9 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.writeCompositionSwComponentTypeInstantiationRTEEventProps(child_element, sw_component)
         self.logger.warning("%s is marked removed in %s; not written", "PHYSICAL-DIMENSION-MAPPING-REF", "R4.3.1")
 
-    def setCompuScale(self, element: ET.Element, key: str, compu_scale: CompuScale):
+    def writeCompuScale(self, element: ET.Element, compu_scale: CompuScale):
         if compu_scale is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "COMPU-SCALE")
             self.writeARObject(child_element, compu_scale)
             if compu_scale.getA2lDisplayText() is not None:
                 self.logger.warning("%s is marked removed in %s; not written", "A-2-L-DISPLAY-TEXT", "R4.3.1")
@@ -572,8 +572,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         if len(props_list) > 0:
             self.logger.warning("%s is marked removed in %s; not written", "MAC-SEC-PROPSS", "R4.3.1")
         self.setChildElementOptionalLiteral(child_element, "PHYSICAL-LAYER-TYPE", port.getPhysicalLayerType())
-        if port.getPlcaProps() is not None:
-            self.logger.warning("%s is marked removed in %s; not written", "PLCA-PROPS", "R4.3.1")
+        self.writePlcaProps(child_element, port.getPlcaProps())
         refs = port.getPncMappingRefs()
         if len(refs) > 0:
             refs_element = ET.SubElement(child_element, "PNC-MAPPING-REFS")
@@ -644,9 +643,9 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             self.logger.warning("%s is marked removed in %s; not written", "CRYPTO-KEY-DESCRIPTION", "R4.3.1")
         self.setChildElementOptionalPositiveInteger(child_element, "MAXIMUM-KEY-LENGTH", cast(Integer, needs.getMaximumKeyLength()))
 
-    def setDataPrototypeInSystemInstanceRef(self, element: ET.Element, key: str, iref: DataPrototypeInSystemInstanceRef):
+    def writeDataPrototypeInSystemInstanceRef(self, element: ET.Element, iref: DataPrototypeInSystemInstanceRef):
         if iref is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "DATA-PROTOTYPE-IREF")
             self.writeARObject(child_element, iref)
             self.setChildElementOptionalRefType(child_element, "CONTEXT-ROOT-COMPOSITION-REF", iref.getContextRootCompositionRef())
             for ref in iref.getContextComponentRefs():
@@ -1080,7 +1079,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
     def writeEcucContainerDef(self, element: ET.Element, container_def: EcucContainerDef):
         self.writeEcucDefinitionElement(element, container_def)
         self.setEcucDestinationUriRefs(element, container_def.getDestinationUriRefs())
-        self.setEcucMultiplicityConfigClasses(element, container_def.getMultiplicityConfigClasses())
+        self.writeEcucMultiplicityConfigurationClasses(element, container_def.getMultiplicityConfigClasses())
         if container_def.getOrigin() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "ORIGIN", "R4.3.1")
         if container_def.getPostBuildChangeable() is not None:
@@ -1691,11 +1690,11 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.logger.debug("write RPortPrototype %s" % prototype.getShortName())
         prototype_tag = ET.SubElement(ports_tag, "R-PORT-PROTOTYPE")
         self.writeIdentifiable(prototype_tag, prototype)
-        self.setAbstractRequiredPortPrototype(prototype_tag, prototype)
+        self.writeAbstractRequiredPortPrototype(prototype_tag, prototype)
         if prototype.getMayBeUnconnected() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "MAY-BE-UNCONNECTED", "R4.3.1")
         self.setChildElementOptionalRefType(prototype_tag, "REQUIRED-INTERFACE-TREF", prototype.getRequiredInterfaceTRef())
-        self.setPortPrototype(prototype_tag, prototype)
+        self.writePortPrototype(prototype_tag, prototype)
 
     def writeReceiverComSpec(self, element: ET.Element, com_spec: ReceiverComSpec):
         representations = com_spec.getCompositeNetworkRepresentations()
@@ -1711,7 +1710,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setSwDataDefProps(element, "NETWORK-REPRESENTATION", com_spec.getNetworkRepresentation())
         if com_spec.getReceptionProps() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "RECEPTION-PROPS", "R4.3.1")
-        self.writeReceiverReplaceWith(element, "REPLACE-WITH", com_spec.getReplaceWith())
+        self.setReceiverReplaceWith(element, "REPLACE-WITH", com_spec.getReplaceWith())
         self.setChildElementOptionalPositiveInteger(element, "SYNC-COUNTER-INIT", com_spec.getSyncCounterInit())
         self.writeTransformationComSpecPropss(element, com_spec.getTransformationComSpecProps())
         self.setChildElementOptionalBooleanValue(element, "USES-END-TO-END-PROTECTION", com_spec.getUsesEndToEndProtection())
@@ -2069,18 +2068,6 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             resource_tag = ET.SubElement(element, "TIMING-RESOURCE")
             self.writeTimingExtensionResource(resource_tag, resource)
 
-    def writeTopicContent(self, element: ET.Element, topic_content: Optional[TopicContent]):
-        if topic_content is not None:
-            self.writeDocumentationBlockContent(element, topic_content.getBlockLevelContent(), write_ar_object=False)
-            table_value = topic_content.getTable()
-            if table_value is not None:
-                table_element = ET.SubElement(element, "TABLE")
-                self.writeTable(table_element, table_value)
-            traceableTable_value = topic_content.getTraceableTable()
-            if traceableTable_value is not None:
-                if traceableTable_value is not None:
-                    self.logger.warning("%s is marked removed in %s; not written", "TRACEABLE-TABLE", "R4.3.1")
-
     def writeTransformerHardErrorEvent(self, element: ET.Element, event: TransformerHardErrorEvent):
         if event is not None:
             child_element = ET.SubElement(element, "TRANSFORMER-HARD-ERROR-EVENT")
@@ -2100,3 +2087,13 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.writeVariationPointCapable(child_element, nm_node)
 
     # END GENERATED VERSION OVERRIDES
+    def writeTopicContent(self, element: ET.Element, topic_content: Optional[TopicContent]):
+        if topic_content is not None:
+            self.writeDocumentationBlockContent(element, topic_content.getBlockLevelContent(), write_ar_object=False)
+            table_value = topic_content.getTable()
+            if table_value is not None:
+                table_element = ET.SubElement(element, "TABLE")
+                self.writeTable(table_element, table_value)
+            traceableTable_value = topic_content.getTraceableTable()
+            if traceableTable_value is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "TRACEABLE-TABLE", "R4.3.1")

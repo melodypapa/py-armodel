@@ -919,7 +919,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
 
 - [ ] `EOCExecutableEntityRef` — EOCExecutableEntityRefAbstract — R23-11 CP_TPS_TimingExtensions Table 3.72, p.120
   - module: M2/AUTOSARTemplates/CommonStructure/Timing/TimingConstraint/ExecutionOrderConstraint.py
-  - Note: Rule-0023 re-sync — 6-column block. component is an iref (ComponentInCompositionInstanceRef via readEOCComponentIRef/writeEOCComponentIRef); XSD order BSW-MODULE-INSTANCE-REF, COMPONENT-IREF, EXECUTABLE-REF, SUCCESSOR-REFS verified.
+  - Note: Rule-0023 re-sync — 6-column block. component is an iref (ComponentInCompositionInstanceRef via getEOCComponentIRef/writeEOCComponentIRef); XSD order BSW-MODULE-INSTANCE-REF, COMPONENT-IREF, EXECUTABLE-REF, SUCCESSOR-REFS verified.
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
   - [x] Step 3 — Implement model class (Green)

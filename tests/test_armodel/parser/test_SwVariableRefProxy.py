@@ -10,6 +10,7 @@ element typed by the SW-VARIABLE-REF-PROXY complexType (L116718), which carries
 the AR-OBJECT attributeGroup (S/T).
 """
 
+from armodel.models import SwAxisIndividual
 from tests.test_armodel.parser._helpers import _snip
 
 
@@ -31,7 +32,9 @@ class TestSwVariableRefProxyReader:
             "</SW-VARIABLE-REFS>",
             root_tag="SW-AXIS-INDIVIDUAL",
         )
-        props = parser.getSwAxisIndividual(element)
+        sw_axis_individual_obj = SwAxisIndividual()
+        parser.readSwAxisIndividual(element, sw_axis_individual_obj)
+        props = sw_axis_individual_obj
 
         refs = props.getSwVariableRefs()
         assert len(refs) == 2
@@ -50,7 +53,9 @@ class TestSwVariableRefProxyReader:
             "<SW-VARIABLE-REFS>" "<AUTOSAR-VARIABLE>" "<LOCAL-VARIABLE-REF DEST='VARIABLE-DATA-PROTOTYPE'>/variables/temp</LOCAL-VARIABLE-REF>" "</AUTOSAR-VARIABLE>" "</SW-VARIABLE-REFS>",
             root_tag="SW-AXIS-INDIVIDUAL",
         )
-        props = parser.getSwAxisIndividual(element)
+        sw_axis_individual_obj_2 = SwAxisIndividual()
+        parser.readSwAxisIndividual(element, sw_axis_individual_obj_2)
+        props = sw_axis_individual_obj_2
 
         refs = props.getSwVariableRefs()
         assert len(refs) == 1
@@ -60,7 +65,9 @@ class TestSwVariableRefProxyReader:
     def test_read_empty_variable_refs_wrapper(self, parser):
         """An empty SW-VARIABLE-REFS wrapper parses to an empty list."""
         element = _snip("<SW-VARIABLE-REFS></SW-VARIABLE-REFS>", root_tag="SW-AXIS-INDIVIDUAL")
-        props = parser.getSwAxisIndividual(element)
+        sw_axis_individual_obj_3 = SwAxisIndividual()
+        parser.readSwAxisIndividual(element, sw_axis_individual_obj_3)
+        props = sw_axis_individual_obj_3
 
         assert props.getSwVariableRefs() == []
 

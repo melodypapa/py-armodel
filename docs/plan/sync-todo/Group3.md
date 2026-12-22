@@ -130,7 +130,7 @@ Input: `Group 3 — Constants, CompuMethod, DataDictionary, Documentation` of `d
   - [x] Step 3 — Implement model class (Green)
   - [x] Step 4 — Sync docstrings (wipe + rewrite)
   - [x] Step 5 — Write reader/writer round-trip test (Red)  [reader helper getMultilanguageLongName+readLLongName already existed & covered; added value-asserting parser test; writer round-trip added]
-  - [x] Step 6 — Update parser & writer (Green)  [writer helper setMultiLongName+setLLongName already existed & covered; writer round-trip test added + namespace-wrap fix]
+  - [x] Step 6 — Update parser & writer (Green)  [writer helper setMultilanguageLongName+setLLongName already existed & covered; writer round-trip test added + namespace-wrap fix]
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations  [none: class already conformed to Table 4.6; only docstrings/checklist/tests were missing — now added]
   - [x] Step 9 — Verify (9a) + confirm (9b)  [marker # Spec verified: R23-11 written; commit 87855dea]
@@ -774,7 +774,7 @@ Input: `Group 3 — Constants, CompuMethod, DataDictionary, Documentation` of `d
    - [x] Step 3 — Implement model class (Green)  [typed Optional[CompuNominatorDenominator] members and None-preserving setters]
    - [x] Step 4 — Sync docstrings (wipe + rewrite)  [class and both attribute Notes copied verbatim from Table 5.69, including sequence-offset Tags]
    - [x] Step 5 — Write reader/writer round-trip test (Red)  [existing rational-formula parser/writer tests assert both denominator and numerator values and XML order]
-   - [x] Step 6 — Update parser & writer (Green)  [existing readCompuRationCoeffs/writeCompuScaleRationalFormula coverage uses get/set accessors and preserves numerator-before-denominator XML order]
+   - [x] Step 6 — Update parser & writer (Green)  [existing readCompuScaleRationalFormula/writeCompuScaleRationalFormula coverage uses get/set accessors and preserves numerator-before-denominator XML order]
    - [x] Step 7 — Update checklist comment  [Table 5.69, p.389; init/get/set rows for denominator then numerator with six columns and R23-11 release]
    - [x] Step 8 — Deviations  [none: ARObject base, both PDF aggregates typed and ordered, verbatim docs, and existing reader/writer coverage match]
    - [x] Step 9 — Verify (9a) + confirm (9b)  [9a: 300 focused model/parser/writer tests, lint, Black check, and diff check pass; 9b: user-confirmed ARObject base, typed denominator/numerator aggregates, API naming, verbatim docs, reader/writer coverage, XML order, package location, and no deviations; marker `# Spec verified: R23-11` written]
@@ -784,7 +784,7 @@ Input: `Group 3 — Constants, CompuMethod, DataDictionary, Documentation` of `d
    - [x] Step 3 — Implement model class (Green)  [typed Optional[CompuRationalCoeffs] member and None-preserving setter]
    - [x] Step 4 — Sync docstrings (wipe + rewrite)  [class and compuRationalCoeffs Notes copied verbatim from Table 5.73, including sequence-offset Tag]
    - [x] Step 5 — Write reader/writer round-trip test (Red)  [existing rational-formula parser/writer tests assert the aggregate and serialized numerator/denominator values]
-   - [x] Step 6 — Update parser & writer (Green)  [existing readCompuRationCoeffs/writeCompuScaleRationalFormula coverage uses the synced accessor pair]
+   - [x] Step 6 — Update parser & writer (Green)  [existing readCompuScaleRationalFormula/writeCompuScaleRationalFormula coverage uses the synced accessor pair]
    - [x] Step 7 — Update checklist comment  [Table 5.73, p.390; init/get/set rows with six columns and R23-11 release]
    - [x] Step 8 — Deviations  [none: CompuScaleContents base, one PDF aggregate, verbatim docs, and existing reader/writer coverage match]
    - [x] Step 9 — Verify (9a) + confirm (9b)  [9a: 300 focused model/parser/writer tests, lint, Black check, and diff check pass; 9b: user-confirmed CompuScaleContents base, typed aggregate, API naming, verbatim docs, reader/writer coverage, package location, and no deviations; marker `# Spec verified: R23-11` written]
@@ -844,7 +844,7 @@ Input: `Group 3 — Constants, CompuMethod, DataDictionary, Documentation` of `d
   - [x] Step 3 — Implement model class (Green)  [typed Optional members, six accessors, and guarded setters]
   - [x] Step 4 — Sync docstrings (wipe + rewrite)  [class and all three member Notes copied verbatim from Table 5.83; inline comments and accessor docstrings include required no-op wording]
   - [x] Step 5 — Write reader/writer round-trip test (Red)  [parser asserts constrLevel through accessor; writer setup uses all three accessor pairs; existing XML helpers cover rule serialization]
-  - [x] Step 6 — Update parser & writer (Green)  [existing readDataConstrRule/writeDataConstrRules paths serialize all three members; no helper changes required]
+  - [x] Step 6 — Update parser & writer (Green)  [existing readDataConstrRules/writeDataConstrRules paths serialize all three members; no helper changes required]
   - [x] Step 7 — Update checklist comment  [Table 5.83, p.406; init + 6 accessor rows with six columns and R23-11 release]
   - [x] Step 8 — Deviations  [none: all three PDF members modeled with PDF types, names/order/docs match, and existing parser/writer coverage exists]
    - [x] Step 9 — Verify (9a) + confirm (9b)  [9a: focused DataConstrRule model/parser/writer tests, lint, and Black check pass; 9b: user-confirmed matched base, members, naming, docstrings, reader/writer coverage, XML order, package location, and no deviations; marker `# Spec verified: R23-11` written; commit fa640a0d]

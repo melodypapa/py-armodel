@@ -723,7 +723,7 @@ class TestApplicationPrimitiveDataTypeWriter:
         data_type = pkg.createApplicationPrimitiveDataType("Speed")
 
         parent = _parent()
-        writer.setApplicationDataType(parent, data_type)
+        writer.writeApplicationDataType(parent, data_type)
 
         assert parent.find("SHORT-NAME").text == "Speed"
         assert parent.find("SW-DATA-DEF-PROPS") is None
@@ -987,7 +987,7 @@ class TestSetApplicationCompositeDataTypeWriter:
         record = pkg.createApplicationRecordDataType("Comp")
 
         parent = ET.Element("WRAPPER")
-        writer.setApplicationCompositeDataType(parent, record)
+        writer.writeApplicationCompositeDataType(parent, record)
 
         assert parent.find("SW-DATA-DEF-PROPS") is None
 
@@ -1028,7 +1028,7 @@ class TestBaseTypeDirectDefinitionWriter:
         btd.setNativeDeclaration(_literal("FLOAT"))
 
         parent = _parent()
-        writer.setBaseTypeDirectDefinition(parent, btd)
+        writer.writeBaseTypeDirectDefinition(parent, btd)
 
         assert parent.find("BASE-TYPE-SIZE").text == "32"
         assert parent.find("BASE-TYPE-ENCODING").text == "IEEE754"
@@ -1048,7 +1048,7 @@ class TestBaseTypeDirectDefinitionWriter:
     def test_set_base_type_direct_definition_empty(self, writer):
         btd = BaseTypeDirectDefinition()
         parent = _parent()
-        writer.setBaseTypeDirectDefinition(parent, btd)
+        writer.writeBaseTypeDirectDefinition(parent, btd)
         assert len(parent) == 0
 
 
@@ -1244,7 +1244,7 @@ class TestSetCompuConstContentWriter:
 class TestWriteCompuScaleWriter:
     def test_write_compu_scale_none(self, writer):
         parent = _parent()
-        writer.setCompuScale(parent, "COMPU-SCALE", None)
+        writer.writeCompuScale(parent, None)
         assert len(parent) == 0
 
     def test_write_compu_scale_full(self, writer):
@@ -1272,7 +1272,7 @@ class TestWriteCompuScaleWriter:
         scale.setCompuScaleContents(contents)
 
         parent = _parent()
-        writer.setCompuScale(parent, "COMPU-SCALE", scale)
+        writer.writeCompuScale(parent, scale)
 
         assert len(parent) == 1
         child = parent[0]
@@ -1294,7 +1294,7 @@ class TestWriteCompuScaleWriter:
         scale.setCompuInverseValue(inverse)
 
         parent = _parent()
-        writer.setCompuScale(parent, "COMPU-SCALE", scale)
+        writer.writeCompuScale(parent, scale)
 
         child = parent[0]
         assert child.find("A-2-L-DISPLAY-TEXT").text == "display"

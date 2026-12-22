@@ -119,7 +119,7 @@ class TestWriterDispatchElseBranches:
         entity = MagicMock()
         entity.getDataReceivePoints.return_value = [MagicMock(spec=object)]
         element = ET.Element("BSW-MODULE-ENTITY")
-        self.writer.writeBswModuleEntityDataReceivePoints(element, entity)
+        self.writer.writeBswModuleEntityDataReceiverPoints(element, entity)
         assert True
 
     def test_bsw_module_entity_call_points_unsupported_type(self):
@@ -224,7 +224,7 @@ class TestWriterDispatchElseBranches:
         common_attrs = MagicMock()
         common_attrs.getMultiplicityConfigClasses.return_value = [MagicMock(spec=object)]
         element = ET.Element("ECUC-COMMON-ATTRIBUTES")
-        self.writer.setEcucMultiplicityConfigClasses(element, common_attrs.getMultiplicityConfigClasses())
+        self.writer.writeEcucMultiplicityConfigurationClasses(element, common_attrs.getMultiplicityConfigClasses())
         assert True
 
     def test_enumeration_literal_def_unsupported_type(self):

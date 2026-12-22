@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior import SwcInternalBehavior
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerArrayElementMapping, ClientServerRecordElementMapping, ClientServerToSignalGroupMapping, DataMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.ObsoleteModel import SocketConnection
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import SignalIPduReplication
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import ISignalIPdu, SignalIPduReplication
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import NmCluster, UdpNmEcu
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import CanTpChannel
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import SwRecordLayoutV
@@ -56,31 +56,31 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
         if affection.getAffectionKind() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "AFFECTION-KIND", "R23-11")
 
-    def setComFindServiceGrant(self, element: ET.Element, key: str, grant: ComFindServiceGrant):
+    def writeComFindServiceGrant(self, element: ET.Element, grant: ComFindServiceGrant):
         if grant is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT")
             self.writeIdentifiable(child_element, grant)
             for tag in ("DESIGN-REF", "SERVICE-INSTANCE-REF"):
                 self.logger.warning("%s is marked removed in %s; not written", tag, "R23-11")
 
-    def setComFindServiceGrantDesign(self, element: ET.Element, key: str, design: ComFindServiceGrantDesign):
+    def writeComFindServiceGrantDesign(self, element: ET.Element, design: ComFindServiceGrantDesign):
         if design is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT-DESIGN")
             self.writeARElement(child_element, design)
             self.logger.warning("%s is marked removed in %s; not written", "REQUIRED-SERVICE-PORT-IREF", "R23-11")
 
-    def setClientServerArrayElementMapping(self, element: ET.Element, key: str, mapping: ClientServerArrayElementMapping):
+    def writeClientServerArrayElementMapping(self, element: ET.Element, mapping: ClientServerArrayElementMapping):
         if mapping is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "CLIENT-SERVER-ARRAY-ELEMENT-MAPPING")
             self.writeARObject(child_element, mapping)
             if mapping.getComplexTypeMapping() is not None:
                 self.logger.warning("%s is marked removed in %s; not written", "COMPLEX-TYPE-MAPPING", "R23-11")
-            self.setIndexedArrayElement(child_element, "INDEXED-ARRAY-ELEMENT", mapping.getIndexedArrayElement())
+            self.writeIndexedArrayElement(child_element, mapping.getIndexedArrayElement())
             self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
 
-    def setClientServerRecordElementMapping(self, element: ET.Element, key: str, mapping: ClientServerRecordElementMapping):
+    def writeClientServerRecordElementMapping(self, element: ET.Element, mapping: ClientServerRecordElementMapping):
         if mapping is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "CLIENT-SERVER-RECORD-ELEMENT-MAPPING")
             self.writeARObject(child_element, mapping)
             self.setChildElementOptionalRefType(child_element, "APPLICATION-RECORD-ELEMENT-REF", mapping.getApplicationRecordElement())
             if mapping.getComplexTypeMapping() is not None:
@@ -88,9 +88,9 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
             self.setChildElementOptionalRefType(child_element, "IMPLEMENTATION-RECORD-ELEMENT-REF", mapping.getImplementationRecordElement())
             self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
 
-    def setClientServerToSignalGroupMapping(self, element: ET.Element, key: str, mapping: ClientServerToSignalGroupMapping):
+    def writeClientServerToSignalGroupMapping(self, element: ET.Element, mapping: ClientServerToSignalGroupMapping):
         if mapping is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING")
             self.writeDataMapping(child_element, mapping)
             for tag in (
                 "APPLICATION-ERROR",
@@ -188,7 +188,7 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
     def writeEcucContainerDef(self, element: ET.Element, container_def: EcucContainerDef):
         self.writeEcucDefinitionElement(element, container_def)
         self.setEcucDestinationUriRefs(element, container_def.getDestinationUriRefs())
-        self.setEcucMultiplicityConfigClasses(element, container_def.getMultiplicityConfigClasses())
+        self.writeEcucMultiplicityConfigurationClasses(element, container_def.getMultiplicityConfigClasses())
         self.setChildElementOptionalString(element, "ORIGIN", container_def.getOrigin())
         if container_def.getPostBuildChangeable() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "POST-BUILD-CHANGEABLE", "R23-11")
@@ -243,6 +243,20 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
                 self.logger.warning("%s is marked removed in %s; not written", "TIME-SUB-TLV", "R23-11")
             if sub_tlv_config.getUserDataSubTlv() is not None:
                 self.logger.warning("%s is marked removed in %s; not written", "USER-DATA-SUB-TLV", "R23-11")
+
+    def writeISignalIPdu(self, element: ET.Element, ipdu: ISignalIPdu):
+        self.logger.debug("ISignalIPdu %s" % ipdu.getShortName())
+        child_element = ET.SubElement(element, "I-SIGNAL-I-PDU")
+        self.writeIPdu(child_element, ipdu)
+        self.setISignalIPduIPduTimingSpecification(child_element, ipdu.getIPduTimingSpecification())
+        self.writeISignalToPduMappings(child_element, ipdu)
+        counter = ipdu.getPduCounter()
+        if counter is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "PDU-COUNTERS", "R23-11")
+        replication = ipdu.getPduReplication()
+        if replication is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "PDU-REPLICATIONS", "R23-11")
+        self.setChildElementOptionalIntegerValue(child_element, "UNUSED-BIT-PATTERN", ipdu.getUnusedBitPattern())
 
     def writeNmCluster(self, element: ET.Element, cluster: NmCluster):
         self.logger.debug("Write NmCluster <%s>" % cluster.getShortName())
@@ -326,11 +340,11 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
         self.writeSwcInternalBehaviorIncludedModeDeclarationGroupSets(child_element, behavior)
         self.writeSwcInternalBehaviorInstantiationDataDefProps(child_element, behavior)
         self.writeSwcInternalBehaviorPerInstanceMemories(child_element, behavior)
-        self.writeSwcInternalBehaviorParameterDataPrototypes(child_element, "PER-INSTANCE-PARAMETERS", behavior.getPerInstanceParameters())
+        self.setSwcInternalBehaviorParameterDataPrototypes(child_element, "PER-INSTANCE-PARAMETERS", behavior.getPerInstanceParameters())
         self.writeSwcInternalBehaviorPortAPIOptions(child_element, behavior)
         self.writeSwcInternalBehaviorRunnables(child_element, behavior)
         self.writeSwcInternalBehaviorServiceDependencies(child_element, behavior)
-        self.writeSwcInternalBehaviorParameterDataPrototypes(child_element, "SHARED-PARAMETERS", behavior.getSharedParameters())
+        self.setSwcInternalBehaviorParameterDataPrototypes(child_element, "SHARED-PARAMETERS", behavior.getSharedParameters())
         self.setChildElementOptionalBooleanValue(child_element, "SUPPORTS-MULTIPLE-INSTANTIATION", behavior.getSupportsMultipleInstantiation())
         self.writeSwcInternalBehaviorVariationPointProxies(child_element, behavior)
 

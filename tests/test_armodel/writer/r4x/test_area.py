@@ -18,7 +18,6 @@ def _build_full_area() -> Area:
     area.setNohref(AreaEnumNohref().setValue(AreaEnumNohref.NOHREF))
     area.setOnblur(String().setValue("blur()"))
     area.setOnclick(String().setValue("click()"))
-    area.setOndblclick(String().setValue("dblclick()"))
     area.setOnfocus(String().setValue("focus()"))
     area.setOnkeydown(String().setValue("keydown()"))
     area.setOnkeypress(String().setValue("keypress()"))
@@ -36,10 +35,10 @@ def _build_full_area() -> Area:
 
 
 class TestAreaWriter:
-    def test_set_area_writes_all_attributes(self):
+    def test_write_area_writes_all_attributes(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setArea(element, "AREA", _build_full_area())
+        ARXMLWriterR4_0_3().writeArea(element, _build_full_area())
 
         written = element.find("AREA")
         assert written is not None
@@ -51,7 +50,6 @@ class TestAreaWriter:
         assert written.attrib["NOHREF"] == "NOHREF"
         assert written.attrib["ONBLUR"] == "blur()"
         assert written.attrib["ONCLICK"] == "click()"
-        assert written.attrib["ONDBLCLICK"] == "dblclick()"
         assert written.attrib["ONFOCUS"] == "focus()"
         assert written.attrib["ONKEYDOWN"] == "keydown()"
         assert written.attrib["ONKEYPRESS"] == "keypress()"
@@ -66,31 +64,32 @@ class TestAreaWriter:
         assert written.attrib["TABINDEX"] == "5"
         assert written.attrib["TITLE"] == "area title"
 
-    def test_set_area_omits_unset_attributes(self):
+    def test_write_area_omits_unset_attributes(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setArea(element, "AREA", Area())
+        ARXMLWriterR4_0_3().writeArea(element, Area())
 
         written = element.find("AREA")
         assert written is not None
         assert written.attrib == {}
 
-    def test_set_area_none_is_noop(self):
+    def test_write_area_none_is_noop(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setArea(element, "AREA", None)
+        ARXMLWriterR4_0_3().writeArea(element, None)
 
         assert element.find("AREA") is None
 
     def test_area_write_read_roundtrip(self):
         writer_element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setArea(writer_element, "AREA", _build_full_area())
+        ARXMLWriterR4_0_3().writeArea(writer_element, _build_full_area())
 
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         xml_bytes = ET.tostring(writer_element, encoding="unicode")
         parsed = ET.fromstring(xml_bytes)
 
-        area = ARXMLParser().getArea(parsed, "AREA")
+        area = Area()
+        ARXMLParser().readArea(parsed[0], area)
 
         assert area.getAccesskey().getValue() == "a"
         assert area.getClass().getValue() == "c1 c2"

@@ -80,7 +80,8 @@ Rule 0016 use).
 - Rule 0034 — Cross-side prefix parity
 - Rule 0035 — Parser parent is the enclosing object
 - Rule 0036 — Unsupported dispatch must be reported
-- Rule 0037 — Keyed get/set only for classes without SHORT-NAME
+- Rule 0037 — Keyed get/set reserved for no-SHORT-NAME classes whose tag varies
+- Rule 0038 — Multi-tag SHORT-NAME classes: keyed writer + read<Cls>Content
 
 ---
 
@@ -888,7 +889,8 @@ exactly these rows, and the ask reports each one with what was compared.
 | 35 | The parser and writer helpers share a prefix family — `read<Cls>` ↔ `write<Cls>` and `get<Cls>` ↔ `set<Cls>`; a cross pair or stray double helper is fixed | 0034 | PAIRING | 5, 6 |
 | 36 | The parser never constructs a `Referrable` child with `AUTOSAR.getInstance()`, `None`, or an empty short name; `createXxx(short_name)` from the enclosing object sets the parent and the real SHORT-NAME | 0035 | PARENT | 5 |
 | 37 | A dispatch loop over tags/types reaches `self.notImplemented(...)` for an unsupported case — no `else: continue` or silent fallthrough | 0036 | DISPATCH | 5, 6 |
-| 38 | Keyed `get<Cls>(element, key)` / `set<Cls>(element, key, value)` helpers are used only for classes with no SHORT-NAME; short-name children use `createXxx(short_name)` + `readXxx`/`writeXxx` | 0037 | KEYED | 5, 6 |
+| 38 | Keyed `get<Cls>(element, key)` / `set<Cls>(element, key, value)` helpers are reserved for classes with no SHORT-NAME whose XML tag varies or is caller-selected; short-name children use `createXxx(short_name)` + `readXxx`/`writeXxx`, and single fixed-tag no-SHORT-NAME classes use whole-object `read<Cls>`/`write<Cls>` with the tag hardcoded | 0037 | KEYED | 5, 6 |
+| 39 | A SHORT-NAME class emitted under multiple wrapper tags keeps keyed `set<Cls>` and uses `read<Cls>Content` (not `read<Cls>`/`get<Cls>`) to fill the factory-created instance | 0038 | — | 5 |
 
 **Reading the table:**
 
@@ -2995,17 +2997,22 @@ lossless, only the naming lies to its callers. The families are:
     grows a `key` and becomes `set<Name>`, or the reader is reworked to `read<Name>`.
     These are 9b calls, tracked in the Rule 0034 pairing-backlog sweep — do not resolve
     them silently during an unrelated sync.
+- A tag dispatcher `get<Name>(element, tag_name)` that constructs the concrete subclass
+  selected by the XML tag (e.g. `getValueSpecification`) is a self-contained legacy
+  dispatch helper outside the keyed `get`/`set` family — it feeds the class's keyed
+  wrapper pair (e.g. `getChildValueSpecification` ↔ `setChildValueSpecification`) and
+  does not trigger `PAIRING`; the class's own `read<Name>` ↔ `write<Name>` pair stands.
 - A suffix carrying **both** writer helpers (`set<Name>` and `write<Name>`) keeps only
   the one its parser side pairs with; the stray helper is deleted or merged.
 - Rule 0025's "naming is not uniform" is about which ancestor's base helper is *called*,
   not a licence for cross prefixes — same caveat as Rule 0033's last bullet.
 
 **Mechanical.** `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`
-emits `PAIRING` (WARN until the backlog sweep lands; the sweep flips these to FAIL):
+emits `PAIRING` (FAIL since the backlog sweep landed):
 a cross pair names the rename with file:line on both sides, a stray double says
 delete-or-merge, a proper pair emits `ok`. Regression tests:
 `tests/test_scripts/test_audit_class_pairing.py` — its real-tree test pins the renamed
-cluster and asserts `Sdg` still warns until the sweep.
+cluster and asserts the swept `Sdg` pair is clean (`readSdg` ↔ `writeSdg`).
 
 Verify the cluster rename landed (model accessors such as `content.setTt(...)` are
 Rule 0013.2 model-row setters and stay):
@@ -3091,20 +3098,43 @@ Parser/writer raise-mode and warning-mode coverage:
 
 ---
 
-## Rule 0037 — Keyed get/set only for classes without SHORT-NAME *(added after the helper-shape sweep, 2026-12-22)*
+## Rule 0037 — Keyed get/set reserved for no-SHORT-NAME classes whose tag varies *(added after the helper-shape sweep, 2026-12-22; clarified 2026-12-22)*
 
 The keyed child family is defined by its parameter shape (Rule 0033):
 
 | Family | Parser side | Writer side | Applies to |
 |---|---|---|---|
-| Whole object | `read<Cls>(element, obj)` | `write<Cls>(element, obj)` | classes with a SHORT-NAME (`Referrable` in MRO) |
-| Keyed child | `get<Cls>(element, key)` | `set<Cls>(element, key, value)` | classes with **no** SHORT-NAME (plain `ARObject`/value object) |
+| Whole object | `read<Cls>(element, obj)` | `write<Cls>(element, obj)` | any class — SHORT-NAME or no SHORT-NAME |
+| Keyed child | `get<Cls>(element, key)` | `set<Cls>(element, key, value)` | classes with **no** SHORT-NAME whose XML tag varies or is caller-selected |
 
-A `Referrable` child gets its parent and real `SHORT-NAME` from its aggregator's
-`createXxx(short_name)` factory (Rule 0001.6), then `read<Cls>` / `write<Cls>`
-fill or emit it. A keyed `get<Cls>`/`set<Cls>` for such a class drops the
-containment link and fabricates a root-level `fullName` — the same defect class
-as Rule 0035, reached from the other side.
+The restriction is **one-directional**: keyed `get<Cls>`/`set<Cls>` is never
+allowed for a `Referrable` child, but a no-SHORT-NAME class does **not** have to
+be keyed. The `key` exists because the XML tag is chosen by the caller and may
+differ across call sites; when the class is always emitted under one fixed tag,
+the key is a constant repeated at every call site and buys nothing.
+
+- **SHORT-NAME child** — a `Referrable` child gets its parent and real
+  `SHORT-NAME` from its aggregator's `createXxx(short_name)` factory (Rule
+  0001.6), then `read<Cls>` / `write<Cls>` fill or emit it. A keyed
+  `get<Cls>`/`set<Cls>` for such a class drops the containment link and
+  fabricates a root-level `fullName` — the same defect class as Rule 0035,
+  reached from the other side. (Rule 0038 covers the multi-wrapper-tag
+  exception.)
+- **No-SHORT-NAME, tag varies** — the same class is emitted under different
+  tags selected by the caller (e.g. `AutosarVariableRef` under
+  `USED-DATA-ELEMENT`, `ACCESSED-VARIABLE`, `NV-RAM-BLOCK-ELEMENT`, …). Use
+  keyed `get<Cls>(element, key)` / `set<Cls>(element, key, value)`; the key
+  must be a genuine dispatch key (two or more literal tags across call sites).
+- **No-SHORT-NAME, single fixed tag** — when the class is always emitted under
+  one fixed tag (e.g. `BswModeReceiverPolicy`, `SpecificationScope`,
+  `RuleArguments`), use whole-object `read<Cls>(element, obj)` /
+  `write<Cls>(element, obj)` with the tag hardcoded in the writer (Rule 0033's
+  `writeAdminData` precedent; section A converted the single-key setters this
+  way, and the section-B non-star classes stay `read`/`write`). A keyless
+  `get<Cls>(element)` construct-and-return is the legacy form of this case —
+  Rule 0033 warns on it; prefer `read<Cls>`. Pre-existing single-key keyed
+  helpers (`SwTextProps`, `ReceptionComSpecProps`, `BswModeSwitchAckRequest`, …)
+  are legacy and are not a template for new code.
 
 Fixed-tag setters (`setShortName` → `SHORT-NAME`, `setApplicationArrayElement`
 → `ELEMENT`) have no `key` parameter and are exempt; they are not keyed child
@@ -3114,5 +3144,49 @@ misnamed `get` (Rule 0033) and is reported by `PREFIX`, not `KEYED`.
 **Mechanical.** `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`
 emits `KEYED` (WARN while the backlog remains) with file:line when a keyed
 `get<Cls>`/`set<Cls>` helper targets a class whose MRO reaches `Referrable`;
-a clean class emits `ok`. Regression tests:
+a clean class emits `ok`. Whole-object `read`/`write` on a no-SHORT-NAME class
+is always `ok`. Regression tests:
 `tests/test_scripts/test_audit_class_keyed.py`.
+
+
+---
+
+## Rule 0038 — Multi-tag SHORT-NAME classes: keep keyed writer, use `read<Cls>Content` *(added after the pairing sweep, 2026-12-22)*
+
+This is an **explicit exception to Rule 0037**, which says keyed `get<Cls>` /
+`set<Cls>` helpers are for classes with no SHORT-NAME. Here the class **does**
+have a SHORT-NAME (`Referrable` in MRO), and the key is **not** the short name —
+it is the **wrapper XML tag** chosen by the caller. The same class is emitted
+under several different tags, e.g. `Caption` as `FIGURE-CAPTION` /
+`TABLE-CAPTION` / `FORMULA-CAPTION`, `SwServiceArg` as `SW-SERVICE-ARG` /
+`RETURN-TYPE`. The short name still lives inside the object as its `SHORT-NAME`
+child.
+
+Because the key varies, the writer keeps a keyed wrapper
+`set<Cls>(element, key, value)` (Rule 0033) that creates the wrapper tag and
+delegates to a content writer **`write<Cls>Content(element, obj)`**. The parser
+side has no class-named `read<Cls>` (cross pair with the keyed writer, Rule 0034)
+and no `get<Cls>` construct-and-return (would fabricate a parent / short name for
+a class that has one, Rule 0035). Name the parser helper
+**`read<Cls>Content(element, obj)`** to pair with the content writer:
+
+- it fills an instance created by the enclosing object's factory
+  (`entry.createArgument(short_name)`, `table.createTableCaption(short_name)`,
+  `figure.createFigureCaption(short_name)`, …), so parent and SHORT-NAME stay
+  correct;
+- the `Content` suffix marks it as a content-level fill helper, not a class
+  reader — no cross pair is formed, and `PAIRING` sees only the keyed writer;
+- it calls the heritage chain (`readIdentifiable` / `readMultilanguageReferrable`)
+  on the passed instance like any class-level reader;
+- the writer's `write<Cls>Content` mirrors it exactly, so the two content
+  helpers carry the same suffix and satisfy Rule 0013.2.
+
+Concrete examples: `readCaptionContent` (key = FIGURE-/TABLE-/FORMULA-CAPTION),
+`readSwServiceArgContent` (key = SW-SERVICE-ARG / RETURN-TYPE). Rule 0037's
+multi-key exemption covers the writer side; this rule covers the reader side.
+
+**Verification.** No mechanical check enforces the suffix; confirm at 9b that
+(a) the class has a SHORT-NAME, (b) the writer key genuinely varies across call
+sites, (c) the reader fills a factory-created instance, and (d) the content
+helpers are named `read<Cls>Content` / `write<Cls>Content`. See
+`docs/development/parser_writer_conventions.md` §1.5.

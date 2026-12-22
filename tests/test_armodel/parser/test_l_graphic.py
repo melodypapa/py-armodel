@@ -2,11 +2,12 @@
 
 import xml.etree.ElementTree as ET
 
+from armodel.models.M2.MSR.Documentation.BlockElements.Figure import LGraphic
 from armodel.parser.arxml_parser import ARXMLParser
 
 
 class TestLGraphicParser:
-    def test_get_l_graphic_reads_attributes_and_children(self):
+    def test_read_l_graphic_reads_attributes_and_children(self):
         parser = ARXMLParser()
         element = ET.fromstring(
             '<PARENT xmlns="http://autosar.org/schema/r4.0">'
@@ -15,8 +16,9 @@ class TestLGraphicParser:
             '<MAP NAME="map1"><AREA SHAPE="RECT" COORDS="0,0,10,10"/></MAP>'
             "</L-GRAPHIC></PARENT>"
         )
+        l_graphic = LGraphic()
 
-        l_graphic = parser.getLGraphic(element, "L-GRAPHIC")
+        parser.readLGraphic(element[0], l_graphic)
 
         assert l_graphic.getChecksum().getValue() == "checksum"
         assert l_graphic.getTimestamp().getValue() == "2024-01-01"
@@ -25,19 +27,13 @@ class TestLGraphicParser:
         assert l_graphic.getMap().getName().getValue() == "map1"
         assert len(l_graphic.getMap().getAreas()) == 1
 
-    def test_get_l_graphic_empty_returns_object_without_members(self):
+    def test_read_l_graphic_empty_leaves_members_unset(self):
         parser = ARXMLParser()
         element = ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0"><L-GRAPHIC/></PARENT>')
+        l_graphic = LGraphic()
 
-        l_graphic = parser.getLGraphic(element, "L-GRAPHIC")
+        parser.readLGraphic(element[0], l_graphic)
 
-        assert l_graphic is not None
         assert l_graphic.getL() is None
         assert l_graphic.getGraphic() is None
         assert l_graphic.getMap() is None
-
-    def test_get_l_graphic_missing_returns_none(self):
-        parser = ARXMLParser()
-        element = ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0"/>')
-
-        assert parser.getLGraphic(element, "L-GRAPHIC") is None

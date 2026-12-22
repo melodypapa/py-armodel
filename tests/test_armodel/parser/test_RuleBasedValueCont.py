@@ -45,8 +45,10 @@ def test_read_full(parser):
         "</RULE-BASED-VALUES>"
         "</SW-VALUE-CONT>"
     )
-    cont = parser.getRuleBasedValueCont(element)
-    assert cont is not None
+    cont_element = parser.find(element, "SW-VALUE-CONT")
+    assert cont_element is not None
+    cont = RuleBasedValueCont()
+    parser.readRuleBasedValueCont(cont_element, cont)
     assert isinstance(cont, RuleBasedValueCont)
     assert cont.getUnitRef().getValue() == "/Units/N"
     assert cont.getUnitRef().getDest() == "UNIT"
@@ -57,5 +59,4 @@ def test_read_full(parser):
 
 def test_read_absent_returns_none(parser):
     element = _wrap_application_spec("<CATEGORY>VAL_BLK</CATEGORY>")
-    cont = parser.getRuleBasedValueCont(element)
-    assert cont is None
+    assert parser.find(element, "SW-VALUE-CONT") is None

@@ -80,7 +80,7 @@ class TestWhitespaceControlledParser:
         assert result.getL5s()[0].getXmlSpace().getValue() == "default"
 
     def test_read_sd_reads_xml_space(self):
-        """The optional xml:space attribute of the SD attributeGroup (Sd, XSD 00052 SD attributeGroup) must parse into xmlSpace — readSd drops it otherwise (writeSds has always written it)."""
+        """The optional xml:space attribute of the SD attributeGroup (Sd, XSD 00052 SD attributeGroup) must parse into xmlSpace — readSds drops it otherwise (writeSds has always written it)."""
         parser = ARXMLParser()
         element = ET.fromstring(
             '<ROOT xmlns="http://autosar.org/schema/r4.0">' '<ADMIN-DATA><SDGS><SDG GID="demo">' '<SD GID="purpose" xml:space="preserve">special   data</SD>' "</SDG></SDGS></ADMIN-DATA>" "</ROOT>"
@@ -93,7 +93,7 @@ class TestWhitespaceControlledParser:
         assert sd.getValue().getValue() == "special   data"
 
     def test_round_trip_sd_preserves_xml_space(self):
-        """SD xml:space write -> parse round-trip (readSd/writeSds helper-pair contract via the shared WhitespaceControlled helpers)."""
+        """SD xml:space write -> parse round-trip (readSds/writeSds helper-pair contract via the shared WhitespaceControlled helpers)."""
         sd = Sd()
         sd.setGID(NameToken().setValue("purpose"))
         sd.setValue(VerbatimStringPlain().setValue("special   data"))

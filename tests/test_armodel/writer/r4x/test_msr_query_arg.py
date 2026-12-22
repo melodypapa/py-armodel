@@ -20,7 +20,10 @@ def _parse(element: ET.Element) -> MsrQueryArg:
     written = element.find("MSR-QUERY-ARG")
     assert written is not None
     written.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
-    return ARXMLParser().getMsrQueryArg(ET.fromstring(ET.tostring(written, encoding="unicode")))
+    parser = ARXMLParser()
+    msr_query_arg = MsrQueryArg()
+    parser.readMsrQueryArg(ET.fromstring(ET.tostring(written, encoding="unicode")), msr_query_arg)
+    return msr_query_arg
 
 
 class TestMsrQueryArgWriter:
@@ -65,7 +68,9 @@ class TestMsrQueryArgWriter:
     def test_incoming_wire_is_read(self):
         element = ET.fromstring('<MSR-QUERY-ARG xmlns="http://autosar.org/schema/r4.0" T="2024-01-01T00:00:00+00:00" SI="a1">v1</MSR-QUERY-ARG>')
 
-        result = ARXMLParser().getMsrQueryArg(element)
+        msr_query_arg_obj = MsrQueryArg()
+        ARXMLParser().readMsrQueryArg(element, msr_query_arg_obj)
+        result = msr_query_arg_obj
 
         assert result.getArg().getValue() == "v1"
         assert result.getSi().getValue() == "a1"
