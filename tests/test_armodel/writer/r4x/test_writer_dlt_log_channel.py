@@ -95,7 +95,7 @@ class TestWriteDltLogChannel:
 
     def test_children_in_xsd_order(self, writer):
         parent = _parent()
-        writer.writeDltLogChannel(parent, _fill(DltLogChannel(None, "channel_one")))
+        writer.writeDltLogChannel(parent, _fill(DltLogChannel(AUTOSAR.getInstance(), "channel_one")))
         child = parent.find("DLT-LOG-CHANNEL")
         assert child is not None
         child_tags = [element.tag for element in child]
@@ -126,7 +126,7 @@ class TestWriteDltLogChannel:
 
     def test_empty_wrapper_list_omitted(self, writer):
         parent = _parent()
-        writer.writeDltLogChannel(parent, DltLogChannel(None, "channel_empty"))
+        writer.writeDltLogChannel(parent, DltLogChannel(AUTOSAR.getInstance(), "channel_empty"))
         child = parent.find("DLT-LOG-CHANNEL")
         assert child is not None
         assert child.find("APPLICATION-CONTEXT-REFS") is None
@@ -141,12 +141,12 @@ class TestWriteDltLogChannel:
 
     def test_round_trip_write_then_read(self, writer, parser):
         parent = _parent()
-        writer.writeDltLogChannel(parent, _fill(DltLogChannel(None, "channel_one")))
+        writer.writeDltLogChannel(parent, _fill(DltLogChannel(AUTOSAR.getInstance(), "channel_one")))
         child = parent.find("DLT-LOG-CHANNEL")
         fragment = ET.tostring(child, encoding="unicode")
 
         reloaded = ET.fromstring(f"<ROOT xmlns='{NS}'>{fragment}</ROOT>")
-        parsed = DltLogChannel(None, "channel_one")
+        parsed = DltLogChannel(AUTOSAR.getInstance(), "channel_one")
         parser.readDltLogChannel(reloaded.find(f"{{{NS}}}DLT-LOG-CHANNEL"), parsed)
         assert parsed.getShortName() == "channel_one"
         context_refs = parsed.getApplicationContextRefs()

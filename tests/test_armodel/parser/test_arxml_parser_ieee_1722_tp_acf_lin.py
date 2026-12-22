@@ -46,7 +46,7 @@ class TestReadIEEE1722TpAcfLin:
             """,
             root_tag="IEEE-1722-TP-ACF-LIN",
         )
-        bus = IEEE1722TpAcfLin(None, "LinBus")
+        bus = IEEE1722TpAcfLin(AUTOSAR.getInstance(), "LinBus")
         parser.readIEEE1722TpAcfLin(element, bus)
         assert bus.getBaseFrequency() is not None
         assert bus.getBaseFrequency().getValue() == 48000
@@ -73,7 +73,7 @@ class TestReadIEEE1722TpAcfLin:
             """,
             root_tag="IEEE-1722-TP-ACF-LIN",
         )
-        bus = IEEE1722TpAcfLin(None, "LinBus")
+        bus = IEEE1722TpAcfLin(AUTOSAR.getInstance(), "LinBus")
         parser.readIEEE1722TpAcfLin(element, bus)
         assert bus.getShortName() == "LinBus"
         assert len(bus.getAcfParts()) == 1
@@ -94,7 +94,7 @@ class TestReadIEEE1722TpAcfLin:
             """,
             root_tag="IEEE-1722-TP-ACF-LIN",
         )
-        bus = IEEE1722TpAcfLin(None, "LinBus")
+        bus = IEEE1722TpAcfLin(AUTOSAR.getInstance(), "LinBus")
         parser.readIEEE1722TpAcfLin(element, bus)
         assert bus.getBaseFrequency() is None
         assert bus.getFrameSyncEnabled() is None
@@ -119,7 +119,7 @@ class TestReadIEEE1722TpAcfLin:
             IEEE1722TpAcfConnection,
         )
 
-        connection = IEEE1722TpAcfConnection(None, "AcfConnection")
+        connection = IEEE1722TpAcfConnection(AUTOSAR.getInstance(), "AcfConnection")
         parser.readIEEE1722TpAcfConnection(element, connection)
         buses = connection.getAcfTransportedBuses()
         assert len(buses) == 1

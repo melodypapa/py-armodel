@@ -8,6 +8,7 @@ canFdConfig, canXlBaudrate, canXlConfig and canXlConfigReqs.
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopology import (
     CanControllerConfiguration,
@@ -20,7 +21,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopolo
 
 @pytest.fixture
 def props():
-    return CanXlProps(None, "CanXlProps_1")
+    return CanXlProps(AUTOSAR.getInstance(), "CanXlProps_1")
 
 
 class TestCanXlProps:

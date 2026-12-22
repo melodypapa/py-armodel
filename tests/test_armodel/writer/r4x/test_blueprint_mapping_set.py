@@ -41,7 +41,7 @@ class TestWriteBlueprintMappingSet:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        bms = BlueprintMappingSet(None, "MySet")
+        bms = BlueprintMappingSet(AUTOSAR.getInstance(), "MySet")
         bms.addBlueprintMap(BlueprintMapping())
 
         writer.writeBlueprintMappingSet(element, bms)
@@ -57,7 +57,7 @@ class TestWriteBlueprintMappingSet:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        bms = BlueprintMappingSet(None, "MySet")
+        bms = BlueprintMappingSet(AUTOSAR.getInstance(), "MySet")
         writer.writeBlueprintMappingSet(element, bms)
 
         bms_tag = element.find("BLUEPRINT-MAPPING-SET")
@@ -69,7 +69,7 @@ class TestWriteBlueprintMappingSet:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        bms = BlueprintMappingSet(None, "MySet")
+        bms = BlueprintMappingSet(AUTOSAR.getInstance(), "MySet")
         pibm = PortInterfaceBlueprintMapping()
         blueprint_ref = RefType()
         blueprint_ref.setDest("PORT-INTERFACE")
@@ -103,7 +103,7 @@ class TestWriteBlueprintMappingSet:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        bms = BlueprintMappingSet(None, "MySet")
+        bms = BlueprintMappingSet(AUTOSAR.getInstance(), "MySet")
         ppbm = PortPrototypeBlueprintMapping()
         blueprint_ref = RefType()
         blueprint_ref.setDest("PORT-PROTOTYPE-BLUEPRINT")

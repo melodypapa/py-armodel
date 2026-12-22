@@ -38,7 +38,7 @@ def _read(parser, xml, obj):
 
 class TestIPv6ExtHeaderFilterListReader:
     def test_read_wrapper_list_values(self, parser):
-        obj = IPv6ExtHeaderFilterList(None, "Filter")
+        obj = IPv6ExtHeaderFilterList(AUTOSAR.getInstance(), "Filter")
         _read(
             parser,
             "<I-PV-6-EXT-HEADER-FILTER-LIST %s>"
@@ -53,12 +53,12 @@ class TestIPv6ExtHeaderFilterListReader:
         assert [int(value.getValue()) for value in obj.getAllowedIPv6ExtHeaders()] == [0, 60]
 
     def test_read_without_wrapper_yields_empty(self, parser):
-        obj = IPv6ExtHeaderFilterList(None, "Empty")
+        obj = IPv6ExtHeaderFilterList(AUTOSAR.getInstance(), "Empty")
         _read(parser, "<I-PV-6-EXT-HEADER-FILTER-LIST %s><SHORT-NAME>Empty</SHORT-NAME></I-PV-6-EXT-HEADER-FILTER-LIST>" % NS, obj)
         assert obj.getAllowedIPv6ExtHeaders() == []
 
     def test_read_empty_wrapper_yields_empty(self, parser):
-        obj = IPv6ExtHeaderFilterList(None, "Empty")
+        obj = IPv6ExtHeaderFilterList(AUTOSAR.getInstance(), "Empty")
         _read(
             parser,
             "<I-PV-6-EXT-HEADER-FILTER-LIST %s><SHORT-NAME>Empty</SHORT-NAME>" "<ALLOWED-I-PV-6-EXT-HEADERS/></I-PV-6-EXT-HEADER-FILTER-LIST>" % NS,

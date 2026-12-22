@@ -32,18 +32,15 @@ def _parse(xml: str) -> ET.Element:
 
 class TestReadCpSoftwareClusterResourceToApplicationPartitionMapping:
     def test_read_full(self):
-        xml = (
-            """
+        xml = """
         <CP-SOFTWARE-CLUSTER-RESOURCE-TO-APPLICATION-PARTITION-MAPPING xmlns="%s">
             <SHORT-NAME>mapping</SHORT-NAME>
             <APPLICATION-PARTITION-REF DEST="APPLICATION-PARTITION">/Partitions/MyPartition</APPLICATION-PARTITION-REF>
             <RESOURCE-REF DEST="CP-SOFTWARE-CLUSTER-RESOURCE">/Resources/MyResource</RESOURCE-REF>
         </CP-SOFTWARE-CLUSTER-RESOURCE-TO-APPLICATION-PARTITION-MAPPING>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        mapping = CpSoftwareClusterResourceToApplicationPartitionMapping(None, "mapping")
+        mapping = CpSoftwareClusterResourceToApplicationPartitionMapping(AUTOSAR.getInstance(), "mapping")
         ARXMLParser().readCpSoftwareClusterResourceToApplicationPartitionMapping(element, mapping)
 
         assert mapping.getApplicationPartitionRef().getValue() == "/Partitions/MyPartition"
@@ -54,15 +51,14 @@ class TestReadCpSoftwareClusterResourceToApplicationPartitionMapping:
     def test_read_empty(self):
         xml = '<CP-SOFTWARE-CLUSTER-RESOURCE-TO-APPLICATION-PARTITION-MAPPING xmlns="%s"/>' % NS
         element = _parse(xml)
-        mapping = CpSoftwareClusterResourceToApplicationPartitionMapping(None, "mapping")
+        mapping = CpSoftwareClusterResourceToApplicationPartitionMapping(AUTOSAR.getInstance(), "mapping")
         ARXMLParser().readCpSoftwareClusterResourceToApplicationPartitionMapping(element, mapping)
 
         assert mapping.getApplicationPartitionRef() is None
         assert mapping.getResourceRef() is None
 
     def test_read_via_system_mapping(self):
-        xml = (
-            """
+        xml = """
         <PARENT xmlns="%s">
             <RESOURCE-TO-APPLICATION-PARTITION-MAPPINGS>
                 <CP-SOFTWARE-CLUSTER-RESOURCE-TO-APPLICATION-PARTITION-MAPPING>
@@ -71,11 +67,9 @@ class TestReadCpSoftwareClusterResourceToApplicationPartitionMapping:
                 </CP-SOFTWARE-CLUSTER-RESOURCE-TO-APPLICATION-PARTITION-MAPPING>
             </RESOURCE-TO-APPLICATION-PARTITION-MAPPINGS>
         </PARENT>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         mapping = system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingResourceToApplicationPartitionMappings(element, mapping)
 

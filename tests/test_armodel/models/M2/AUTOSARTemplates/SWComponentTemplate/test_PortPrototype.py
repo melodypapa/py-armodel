@@ -1,5 +1,6 @@
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure import AtpPrototype
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Communication import PPortComSpec, RPortComSpec
@@ -21,7 +22,7 @@ class Test_PortPrototype:
 class TestPortPrototypeHeritage:
     def test_abstract_initialization(self):
         with pytest.raises(TypeError) as err:
-            PortPrototype(None, "pp")
+            PortPrototype(AUTOSAR.getInstance(), "pp")
         assert str(err.value) == "PortPrototype is an abstract class."
 
     def test_mro_reaches_atp_prototype_first(self):

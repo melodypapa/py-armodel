@@ -1,6 +1,7 @@
 import inspect
 import typing
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     ByteOrderEnum,
@@ -27,11 +28,11 @@ class TestPduToFrameMapping:
         assert issubclass(PduToFrameMapping, VariationPointCapable)
 
     def test_concrete_instantiation(self):
-        mapping = PduToFrameMapping(None, "PduToFrameMapping1")
+        mapping = PduToFrameMapping(AUTOSAR.getInstance(), "PduToFrameMapping1")
         assert mapping.getShortName() == "PduToFrameMapping1"
 
     def test_initialization_defaults(self):
-        mapping = PduToFrameMapping(None, "PduToFrameMapping1")
+        mapping = PduToFrameMapping(AUTOSAR.getInstance(), "PduToFrameMapping1")
         assert mapping.getPackingByteOrder() is None
         assert mapping.getPduRef() is None
         assert mapping.getStartPosition() is None
@@ -39,7 +40,7 @@ class TestPduToFrameMapping:
         assert mapping.getVariationPoint() is None
 
     def test_get_set_packing_byte_order(self):
-        mapping = PduToFrameMapping(None, "PduToFrameMapping1")
+        mapping = PduToFrameMapping(AUTOSAR.getInstance(), "PduToFrameMapping1")
 
         value = ByteOrderEnum()
         value.setValue(ByteOrderEnum.MOST_SIGNIFICANT_BYTE_FIRST)
@@ -50,7 +51,7 @@ class TestPduToFrameMapping:
         assert mapping.getPackingByteOrder() is value
 
     def test_get_set_pdu_ref(self):
-        mapping = PduToFrameMapping(None, "PduToFrameMapping1")
+        mapping = PduToFrameMapping(AUTOSAR.getInstance(), "PduToFrameMapping1")
 
         value = RefType()
         value.setValue("/pdus/NmPdu1")
@@ -63,7 +64,7 @@ class TestPduToFrameMapping:
         assert mapping.getPduRef() is value
 
     def test_get_set_start_position(self):
-        mapping = PduToFrameMapping(None, "PduToFrameMapping1")
+        mapping = PduToFrameMapping(AUTOSAR.getInstance(), "PduToFrameMapping1")
 
         value = Integer().setValue("8")
         assert mapping.setStartPosition(value) is mapping
@@ -73,7 +74,7 @@ class TestPduToFrameMapping:
         assert mapping.getStartPosition() is value
 
     def test_get_set_update_indication_bit_position(self):
-        mapping = PduToFrameMapping(None, "PduToFrameMapping1")
+        mapping = PduToFrameMapping(AUTOSAR.getInstance(), "PduToFrameMapping1")
 
         value = Integer().setValue("7")
         assert mapping.setUpdateIndicationBitPosition(value) is mapping
@@ -100,7 +101,7 @@ class TestPduToFrameMapping:
         assert inspect.cleandoc(PduToFrameMapping.__doc__) == CLASS_NOTE
 
     def test_accessor_docstrings_verbatim(self):
-        mapping = PduToFrameMapping(None, "PduToFrameMapping1")
+        mapping = PduToFrameMapping(AUTOSAR.getInstance(), "PduToFrameMapping1")
         for attr, note in NOTES.items():
             getter = getattr(mapping, "get%s%s" % (attr[0].upper(), attr[1:]))
             setter = getattr(mapping, "set%s%s" % (attr[0].upper(), attr[1:]))

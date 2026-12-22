@@ -105,7 +105,7 @@ def _fill_needs(needs: NvBlockNeeds) -> NvBlockNeeds:
 
 
 def _filled_needs() -> NvBlockNeeds:
-    return _fill_needs(NvBlockNeeds(None, "nv"))
+    return _fill_needs(NvBlockNeeds(AUTOSAR.getInstance(), "nv"))
 
 
 class TestWriteNvBlockNeeds:
@@ -151,7 +151,7 @@ class TestWriteNvBlockNeeds:
 
     def test_absent_elements_not_emitted(self, writer):
         """Test that a needs with no set field emits none of the attribute elements."""
-        elem = self._write(writer, NvBlockNeeds(None, "nv"))
+        elem = self._write(writer, NvBlockNeeds(AUTOSAR.getInstance(), "nv"))
 
         assert elem is not None
         emitted = {child.tag for child in elem}
@@ -161,7 +161,7 @@ class TestWriteNvBlockNeeds:
 class TestNvBlockDescriptorDispatch:
     def test_write_nv_block_descriptor_nv_block_needs_field_values(self, writer):
         """Test the NvBlockDescriptor.nvBlockNeeds dispatch emits field values one level down."""
-        descriptor = NvBlockDescriptor(None, "desc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "desc")
         _fill_needs(descriptor.createNvBlockNeeds("nv"))
 
         parent = ET.Element("ROOT")
@@ -184,7 +184,7 @@ class TestWriteReadRoundTrip:
         element = ET.fromstring(f"<ROOT xmlns='{NS}'>{xml}</ROOT>")
 
         parser = ARXMLParser()
-        reloaded = NvBlockNeeds(None, "nv")
+        reloaded = NvBlockNeeds(AUTOSAR.getInstance(), "nv")
         parser.readNvBlockNeeds(element[0], reloaded)
 
         assert reloaded.getCalcRamBlockCrc().getValue() is True
@@ -213,12 +213,12 @@ class TestWriteReadRoundTrip:
     def test_round_trip_absent_elements(self, writer):
         """Test that a needs with no set fields round-trips to all-None."""
         parent = ET.Element("ROOT")
-        writer.writeNvBlockNeeds(parent, NvBlockNeeds(None, "nv"))
+        writer.writeNvBlockNeeds(parent, NvBlockNeeds(AUTOSAR.getInstance(), "nv"))
         xml = ET.tostring(parent.find("NV-BLOCK-NEEDS"), encoding="unicode")
         element = ET.fromstring(f"<ROOT xmlns='{NS}'>{xml}</ROOT>")
 
         parser = ARXMLParser()
-        reloaded = NvBlockNeeds(None, "nv")
+        reloaded = NvBlockNeeds(AUTOSAR.getInstance(), "nv")
         parser.readNvBlockNeeds(element[0], reloaded)
 
         assert reloaded.getCalcRamBlockCrc() is None
@@ -229,7 +229,7 @@ class TestWriteReadRoundTrip:
 
     def test_round_trip_through_nv_block_descriptor(self, writer):
         """Test the NvBlockDescriptor dispatch write → re-parse round-trip with field values."""
-        descriptor = NvBlockDescriptor(None, "desc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "desc")
         _fill_needs(descriptor.createNvBlockNeeds("nv"))
 
         parent = ET.Element("ROOT")
@@ -238,7 +238,7 @@ class TestWriteReadRoundTrip:
         element = ET.fromstring(f"<ROOT xmlns='{NS}'>{xml}</ROOT>")
 
         parser = ARXMLParser()
-        reloaded_descriptor = NvBlockDescriptor(None, "desc")
+        reloaded_descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "desc")
         parser.readNvBlockDescriptor(element[0], reloaded_descriptor)
 
         needs = reloaded_descriptor.getNvBlockNeeds()

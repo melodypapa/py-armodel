@@ -1,12 +1,13 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import TimeValue
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.BusMirror import BusMirrorChannelMapping, BusMirrorChannelMappingUserDefined
 
 
 class TestBusMirrorChannelMappingUserDefined:
     def test_initialization(self):
-        mapping = BusMirrorChannelMappingUserDefined(None, "UserDefinedMapping")
+        mapping = BusMirrorChannelMappingUserDefined(AUTOSAR.getInstance(), "UserDefinedMapping")
 
         assert isinstance(mapping, BusMirrorChannelMapping)
         assert mapping.getShortName() == "UserDefinedMapping"
@@ -14,7 +15,7 @@ class TestBusMirrorChannelMappingUserDefined:
         assert mapping.getMirroringProtocol() is None
 
     def test_get_set_transmission_deadline(self):
-        mapping = BusMirrorChannelMappingUserDefined(None, "UserDefinedMapping")
+        mapping = BusMirrorChannelMappingUserDefined(AUTOSAR.getInstance(), "UserDefinedMapping")
         deadline = TimeValue().setValue("0.5")
 
         assert mapping.setTransmissionDeadline(deadline) is mapping

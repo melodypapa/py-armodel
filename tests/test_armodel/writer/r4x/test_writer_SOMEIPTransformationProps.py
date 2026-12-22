@@ -31,7 +31,7 @@ def parser():
 
 
 def _new_props():
-    props = SOMEIPTransformationProps(None, "someipProps")
+    props = SOMEIPTransformationProps(AUTOSAR.getInstance(), "someipProps")
     props.setUuid(String().setValue("1a2b3c4d-5e6f-4789-8a9b-0c1d2e3f4a5b"))
     props.setCategory(Identifier().setValue("someip"))
     props.setAlignment(PositiveInteger().setValue("8"))
@@ -73,7 +73,7 @@ class TestWriteSOMEIPTransformationProps:
         An unset instance emits no group content beyond the SHORT-NAME.
         """
         element = ET.Element("SOMEIP-TRANSFORMATION-PROPS")
-        writer.writeSOMEIPTransformationProps(element, SOMEIPTransformationProps(None, "someipProps"))
+        writer.writeSOMEIPTransformationProps(element, SOMEIPTransformationProps(AUTOSAR.getInstance(), "someipProps"))
 
         assert [child.tag for child in element] == ["SHORT-NAME"]
         assert element.find("ALIGNMENT") is None
@@ -90,7 +90,7 @@ class TestSOMEIPTransformationPropsRoundTrip:
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
-        props = parser.readSOMEIPTransformationProps(parsed_element, SOMEIPTransformationProps(None, "someipProps"))
+        props = parser.readSOMEIPTransformationProps(parsed_element, SOMEIPTransformationProps(AUTOSAR.getInstance(), "someipProps"))
 
         assert props.getShortName() == "someipProps"
         assert props.getUuid().getValue() == "1a2b3c4d-5e6f-4789-8a9b-0c1d2e3f4a5b"

@@ -10,6 +10,7 @@ import typing
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import (
     AbstractGlobalTimeDomainProps,
     CanGlobalTimeDomainProps,
@@ -64,7 +65,7 @@ class TestGlobalTimeDomain:
     SYNC_LOSS_TIMEOUT_NOTE = "This attribute describes the timeout for the situation that the time synchronization gets lost in the scope of the time domain."
 
     def _create_domain(self) -> GlobalTimeDomain:
-        return GlobalTimeDomain(None, "Domain1")
+        return GlobalTimeDomain(AUTOSAR.getInstance(), "Domain1")
 
     def test_is_arelement_subclass(self):
         """

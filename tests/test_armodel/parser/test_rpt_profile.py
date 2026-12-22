@@ -10,6 +10,7 @@ RapidPrototypingScenario dispatch is that class's own queued sync, so the
 helper is exercised directly.
 """
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import RptProfile
 from tests.test_armodel.parser._helpers import _snip
 
@@ -34,7 +35,7 @@ BARE_RPT_PROFILE = "<RPT-PROFILE/>"
 
 def _read_rpt_profile(parser, xml):
     root = _snip(xml, root_tag="ROOT")
-    profile = RptProfile(None, "RptProfile1")
+    profile = RptProfile(AUTOSAR.getInstance(), "RptProfile1")
     parser.readRptProfile(root[0], profile)
     return profile
 

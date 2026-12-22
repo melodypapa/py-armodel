@@ -8,6 +8,7 @@ import typing
 from inspect import cleandoc, getsource
 from typing import List
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement, ARPackage
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Float,
@@ -27,7 +28,7 @@ class TestPhysicalDimension:
     """Test class for PhysicalDimension class."""
 
     def _make(self) -> PhysicalDimension:
-        parent_obj = ARPackage(None, "parent_test")
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")
         return PhysicalDimension(parent_obj, "test_name")
 
     def test_physical_dimension_initialization(self):
@@ -141,7 +142,7 @@ class TestUnit:
     """Test class for Unit class."""
 
     def _make(self) -> Unit:
-        parent_obj = ARPackage(None, "parent_test")
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")
         return Unit(parent_obj, "test_name")
 
     def test_unit_initialization(self):
@@ -201,7 +202,7 @@ class TestUnitGroup:
     """Test class for UnitGroup class (Table 5.81)."""
 
     def _make(self) -> UnitGroup:
-        parent_obj = ARPackage(None, "parent_test")
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")
         return UnitGroup(parent_obj, "test_name")
 
     def test_unit_group_inheritance_is_arelement(self):

@@ -2,6 +2,7 @@ import typing
 from inspect import cleandoc
 from typing import List, Optional
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import TpConfig
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols.IEEE1722Tp import IEEE1722TpConfig
@@ -23,11 +24,11 @@ class TestIEEE1722TpConfig:
         assert issubclass(IEEE1722TpConfig, TpConfig)
 
     def test_initialization(self):
-        config = IEEE1722TpConfig(None, "IEEE1722TpConfig")
+        config = IEEE1722TpConfig(AUTOSAR.getInstance(), "IEEE1722TpConfig")
         assert config.getTpConnectionRefs() == []
 
     def test_get_set_tp_connection_refs(self):
-        config = IEEE1722TpConfig(None, "IEEE1722TpConfig")
+        config = IEEE1722TpConfig(AUTOSAR.getInstance(), "IEEE1722TpConfig")
 
         result = config.addTpConnectionRef(_ref("/Tp/Conn1", "IEEE-1722-TP-CONNECTION"))
         assert result is config

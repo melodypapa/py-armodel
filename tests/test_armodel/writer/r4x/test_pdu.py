@@ -60,14 +60,14 @@ def _write(pdu: Pdu) -> ET.Element:
 
 class TestWritePdu:
     def test_write_empty(self):
-        pdu = ConcretePdu(None, "Pdu1")
+        pdu = ConcretePdu(AUTOSAR.getInstance(), "Pdu1")
         node = _write(pdu)
 
         for tag in XSD_CHILD_ORDER:
             assert node.find(tag) is None, tag
 
     def test_write_full_child_order_matches_xsd(self):
-        pdu = ConcretePdu(None, "Pdu1")
+        pdu = ConcretePdu(AUTOSAR.getInstance(), "Pdu1")
         _populate(pdu)
 
         node = _write(pdu)
@@ -75,7 +75,7 @@ class TestWritePdu:
         assert [tag for tag in tags if tag in XSD_CHILD_ORDER] == XSD_CHILD_ORDER
 
     def test_write_full_field_values(self):
-        pdu = ConcretePdu(None, "Pdu1")
+        pdu = ConcretePdu(AUTOSAR.getInstance(), "Pdu1")
         _populate(pdu)
 
         node = _write(pdu)
@@ -83,11 +83,11 @@ class TestWritePdu:
         assert node.find("LENGTH").text == "8"
 
     def test_round_trip_full(self):
-        pdu = ConcretePdu(None, "Pdu1")
+        pdu = ConcretePdu(AUTOSAR.getInstance(), "Pdu1")
         _populate(pdu)
 
         node = _write(pdu)
-        reloaded = ConcretePdu(None, "Pdu1")
+        reloaded = ConcretePdu(AUTOSAR.getInstance(), "Pdu1")
         ARXMLParser().readPdu(_with_ns(node), reloaded)
 
         assert reloaded.getShortName() == "Pdu1"
@@ -95,10 +95,10 @@ class TestWritePdu:
         assert reloaded.getLength().getValue() == 8
 
     def test_round_trip_empty(self):
-        pdu = ConcretePdu(None, "Pdu1")
+        pdu = ConcretePdu(AUTOSAR.getInstance(), "Pdu1")
 
         node = _write(pdu)
-        reloaded = ConcretePdu(None, "Pdu1")
+        reloaded = ConcretePdu(AUTOSAR.getInstance(), "Pdu1")
         ARXMLParser().readPdu(_with_ns(node), reloaded)
 
         assert reloaded.getHasDynamicLength() is None

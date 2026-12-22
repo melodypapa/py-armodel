@@ -45,7 +45,7 @@ def _fill_identifier(identifier, header_id):
 
 
 def _new_set():
-    identifier_set = SocketConnectionIpduIdentifierSet(None, "IpduSet")
+    identifier_set = SocketConnectionIpduIdentifierSet(AUTOSAR.getInstance(), "IpduSet")
     identifier1 = identifier_set.createIPduIdentifier("ipdu_id1")
     _fill_identifier(identifier1, 4)
     identifier2 = identifier_set.createIPduIdentifier("ipdu_id2")
@@ -80,7 +80,7 @@ class TestWriteSocketConnectionIpduIdentifierSet:
 
     def test_write_empty_omits_wrapper(self):
         package = AUTOSAR.getInstance().createARPackage("Pkg")
-        package.addReferrableElement(SocketConnectionIpduIdentifierSet(None, "EmptySet"))
+        package.addReferrableElement(SocketConnectionIpduIdentifierSet(AUTOSAR.getInstance(), "EmptySet"))
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeARPackageElements(parent, package)
 

@@ -50,7 +50,7 @@ class TestReadIEEE1722TpConnection:
             """,
             root_tag="IEEE-1722-TP-CONNECTION",
         )
-        connection = _Conn(None, "StreamConn")
+        connection = _Conn(AUTOSAR.getInstance(), "StreamConn")
         parser.readIEEE1722TpConnection(element, connection)
         assert connection.getShortName() == "StreamConn"
         assert connection.getDestinationMacAddress().getValue() == "02:00:00:00:00:01"
@@ -63,7 +63,7 @@ class TestReadIEEE1722TpConnection:
 
     def test_read_ieee_1722_tp_connection_empty(self, parser):
         element = _snip("", root_tag="IEEE-1722-TP-CONNECTION")
-        connection = _Conn(None, "StreamConn")
+        connection = _Conn(AUTOSAR.getInstance(), "StreamConn")
         parser.readIEEE1722TpConnection(element, connection)
         assert connection.getDestinationMacAddress() is None
         assert connection.getMacAddressStreamId() is None

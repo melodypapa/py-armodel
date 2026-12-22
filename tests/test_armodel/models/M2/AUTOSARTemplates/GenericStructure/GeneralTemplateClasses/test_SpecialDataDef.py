@@ -56,11 +56,11 @@ class TestAbstractRejection:
         with pytest.raises(TypeError):
             SdgElementWithGid()
         with pytest.raises(TypeError):
-            SdgAttribute(None, "A")
+            SdgAttribute(AUTOSAR.getInstance(), "A")
         with pytest.raises(TypeError):
-            SdgAbstractPrimitiveAttribute(None, "A")
+            SdgAbstractPrimitiveAttribute(AUTOSAR.getInstance(), "A")
         with pytest.raises(TypeError):
-            SdgAbstractForeignReference(None, "A")
+            SdgAbstractForeignReference(AUTOSAR.getInstance(), "A")
 
 
 class TestSdgDef:

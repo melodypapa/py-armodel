@@ -6,6 +6,7 @@ TARGET-PDU-TRIGGERINGS wrapper list last per the XSD group
 BUS-MIRROR-CHANNEL-MAPPING (AUTOSAR_00052.xsd).
 """
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.BusMirror import BusMirrorChannelMapping, MirroringProtocolEnum
 from tests.test_armodel.parser._helpers import _snip
 
@@ -16,7 +17,7 @@ class _ConcreteMapping(BusMirrorChannelMapping):
 
 class TestBusMirrorChannelMappingReader:
     def test_read_full_field_values(self, parser):
-        mapping = _ConcreteMapping(None, "Mapping")
+        mapping = _ConcreteMapping(AUTOSAR.getInstance(), "Mapping")
         element = _snip(
             """
             <SHORT-NAME>Mapping</SHORT-NAME>
@@ -51,7 +52,7 @@ class TestBusMirrorChannelMappingReader:
         assert refs[0].getDest() == "PDU-TRIGGERING"
 
     def test_read_empty(self, parser):
-        mapping = _ConcreteMapping(None, "Mapping")
+        mapping = _ConcreteMapping(AUTOSAR.getInstance(), "Mapping")
         element = _snip(
             """
             <SHORT-NAME>Mapping</SHORT-NAME>

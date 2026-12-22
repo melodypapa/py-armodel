@@ -36,7 +36,7 @@ def parser():
 
 
 def _new_master():
-    master = UserDefinedGlobalTimeMaster(None, "userDefinedMaster")
+    master = UserDefinedGlobalTimeMaster(AUTOSAR.getInstance(), "userDefinedMaster")
     master.setUuid(String().setValue("5e6f7a8b-9c0d-4bcc-ddee-4a5b6c7d8e9f"))
     ref = RefType()
     ref.setValue("/Clusters/Cluster1/Connector5")
@@ -73,7 +73,7 @@ class TestWriteUserDefinedGlobalTimeMaster:
         An unset master emits no group content beyond the SHORT-NAME and no VARIATION-POINT.
         """
         element = ET.Element("USER-DEFINED-GLOBAL-TIME-MASTER")
-        writer.writeUserDefinedGlobalTimeMaster(element, UserDefinedGlobalTimeMaster(None, "userDefinedMaster"))
+        writer.writeUserDefinedGlobalTimeMaster(element, UserDefinedGlobalTimeMaster(AUTOSAR.getInstance(), "userDefinedMaster"))
 
         assert [child.tag for child in element] == ["SHORT-NAME"]
         assert element.find("VARIATION-POINT") is None
@@ -89,7 +89,7 @@ class TestUserDefinedGlobalTimeMasterRoundTrip:
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
-        master = parser.readUserDefinedGlobalTimeMaster(parsed_element, UserDefinedGlobalTimeMaster(None, "userDefinedMaster"))
+        master = parser.readUserDefinedGlobalTimeMaster(parsed_element, UserDefinedGlobalTimeMaster(AUTOSAR.getInstance(), "userDefinedMaster"))
 
         assert master.getShortName() == "userDefinedMaster"
         assert master.getUuid().getValue() == "5e6f7a8b-9c0d-4bcc-ddee-4a5b6c7d8e9f"

@@ -111,7 +111,7 @@ class TestWriteRptProfile:
 
     def test_round_trip_full_through_rpt_profile(self):
         parent = _write_rpt_profile(_full_profile())
-        reloaded = RptProfile(None, "RptProfile1")
+        reloaded = RptProfile(AUTOSAR.getInstance(), "RptProfile1")
         ARXMLParser().readRptProfile(_namespaced_first_child(parent), reloaded)
 
         assert reloaded.getMaxServicePointId().getValue() == 4
@@ -122,7 +122,7 @@ class TestWriteRptProfile:
 
     def test_round_trip_empty_through_rpt_profile(self):
         parent = _write_rpt_profile(RptProfile(AUTOSAR.getInstance(), "RptProfile1"))
-        reloaded = RptProfile(None, "RptProfile1")
+        reloaded = RptProfile(AUTOSAR.getInstance(), "RptProfile1")
         ARXMLParser().readRptProfile(_namespaced_first_child(parent), reloaded)
 
         assert reloaded.getMaxServicePointId() is None

@@ -100,7 +100,7 @@ class TestWriteCommonSignalPath:
         assert signals[0].getDataElementIRefs()[0].getTargetDataPrototypeRef().getDest() == "VARIABLE-DATA-PROTOTYPE"
 
     def test_round_trip_via_system_mapping(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         path = CommonSignalPath()
         signal = SwcToSwcSignal()
@@ -117,7 +117,7 @@ class TestWriteCommonSignalPath:
         assert wrapper is not None
         assert wrapper.find("COMMON-SIGNAL-PATH") is not None
 
-        reloaded_system = System(parent=None, short_name="sys")
+        reloaded_system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         reloaded_mapping = reloaded_system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingSignalPathConstraints(_with_ns(parent), reloaded_mapping)
         constraints = reloaded_mapping.getSignalPathConstraints()
@@ -126,7 +126,7 @@ class TestWriteCommonSignalPath:
         assert constraints[0].getSignals()[0].getDataElementIRefs()[0].getTargetDataPrototypeRef().getValue() == "/Root/SwcA/Vdp1"
 
     def test_empty_aggregation_no_wrapper(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
 
         parent = ET.Element("PARENT")

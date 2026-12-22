@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import CpSoftwareClusterResourcePool
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
     CpSoftwareClusterCommunicationResource,
@@ -51,7 +52,7 @@ class TestReadCpSoftwareClusterResourcePool:
             "</CP-SOFTWARE-CLUSTER-RESOURCE-POOL>" % NS
         )
 
-        pool = parser.readCpSoftwareClusterResourcePool(element, CpSoftwareClusterResourcePool(None, "pool1"))
+        pool = parser.readCpSoftwareClusterResourcePool(element, CpSoftwareClusterResourcePool(AUTOSAR.getInstance(), "pool1"))
 
         assert pool.getShortName() == "pool1"
         assert pool.getUuid().getValue() == "1a2b3c4d-5e6f-4aaa-bbbc-2e3f4a5b6c7d"
@@ -76,7 +77,7 @@ class TestReadCpSoftwareClusterResourcePool:
         """
         element = ET.fromstring("<CP-SOFTWARE-CLUSTER-RESOURCE-POOL xmlns='%s'><SHORT-NAME>pool2</SHORT-NAME></CP-SOFTWARE-CLUSTER-RESOURCE-POOL>" % NS)
 
-        pool = parser.readCpSoftwareClusterResourcePool(element, CpSoftwareClusterResourcePool(None, "pool2"))
+        pool = parser.readCpSoftwareClusterResourcePool(element, CpSoftwareClusterResourcePool(AUTOSAR.getInstance(), "pool2"))
 
         assert pool.getEcuScopeRefs() == []
         assert pool.getResources() == []

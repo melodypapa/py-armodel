@@ -1,5 +1,6 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
@@ -26,14 +27,14 @@ class TestISignalTriggering:
         assert issubclass(ISignalTriggering, VariationPointCapable)
 
     def test_initialization_defaults(self):
-        triggering = ISignalTriggering(None, "Triggering")
+        triggering = ISignalTriggering(AUTOSAR.getInstance(), "Triggering")
         assert triggering.getISignalRef() is None
         assert triggering.getISignalGroupRef() is None
         assert triggering.getISignalPortRefs() == []
         assert triggering.getVariationPoint() is None
 
     def test_get_set_i_signal_ref(self):
-        triggering = ISignalTriggering(None, "Triggering")
+        triggering = ISignalTriggering(AUTOSAR.getInstance(), "Triggering")
 
         ref = RefType()
         ref.value = "/ISignals/ISignal1"
@@ -43,7 +44,7 @@ class TestISignalTriggering:
         assert triggering.getISignalRef() is ref
 
     def test_get_set_i_signal_group_ref(self):
-        triggering = ISignalTriggering(None, "Triggering")
+        triggering = ISignalTriggering(AUTOSAR.getInstance(), "Triggering")
 
         ref = RefType()
         ref.value = "/ISignalGroups/ISignalGroup1"
@@ -53,7 +54,7 @@ class TestISignalTriggering:
         assert triggering.getISignalGroupRef() is ref
 
     def test_add_i_signal_port_refs(self):
-        triggering = ISignalTriggering(None, "Triggering")
+        triggering = ISignalTriggering(AUTOSAR.getInstance(), "Triggering")
 
         ref1 = RefType()
         ref1.value = "/ECUs/Ecu1/ISignalPorts/Port1"
@@ -69,7 +70,7 @@ class TestISignalTriggering:
         assert inspect.cleandoc(ISignalTriggering.__doc__) == CLASS_NOTE
 
     def test_accessor_docstrings_verbatim(self):
-        triggering = ISignalTriggering(None, "Triggering")
+        triggering = ISignalTriggering(AUTOSAR.getInstance(), "Triggering")
         pairs = (
             ("getISignalRef", "setISignalRef", "iSignalRef"),
             ("getISignalGroupRef", "setISignalGroupRef", "iSignalGroupRef"),

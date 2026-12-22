@@ -38,7 +38,7 @@ def parser():
 
 
 def _new_slave():
-    slave = GlobalTimeFrSlave(None, "frSlave")
+    slave = GlobalTimeFrSlave(AUTOSAR.getInstance(), "frSlave")
     slave.setUuid(String().setValue("5e6f7a8b-9c0d-4bcc-ddee-4a5b6c7d8e9f"))
     ref = RefType()
     ref.setValue("/Clusters/Cluster1/Connector4")
@@ -82,7 +82,7 @@ class TestWriteGlobalTimeFrSlave:
         An unset slave emits no group content beyond the SHORT-NAME and no VARIATION-POINT.
         """
         element = ET.Element("GLOBAL-TIME-FR-SLAVE")
-        writer.writeGlobalTimeFrSlave(element, GlobalTimeFrSlave(None, "frSlave"))
+        writer.writeGlobalTimeFrSlave(element, GlobalTimeFrSlave(AUTOSAR.getInstance(), "frSlave"))
 
         assert [child.tag for child in element] == ["SHORT-NAME"]
         assert element.find("CRC-VALIDATED") is None
@@ -100,7 +100,7 @@ class TestGlobalTimeFrSlaveRoundTrip:
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
-        slave = parser.readGlobalTimeFrSlave(parsed_element, GlobalTimeFrSlave(None, "frSlave"))
+        slave = parser.readGlobalTimeFrSlave(parsed_element, GlobalTimeFrSlave(AUTOSAR.getInstance(), "frSlave"))
 
         assert slave.getShortName() == "frSlave"
         assert slave.getUuid().getValue() == "5e6f7a8b-9c0d-4bcc-ddee-4a5b6c7d8e9f"

@@ -967,7 +967,7 @@ class TestAbstractProvidedPortPrototypeSpecContract:
 
     def test_abstract_guard(self):
         with pytest.raises(TypeError):
-            AbstractProvidedPortPrototype(None, "abstract")
+            AbstractProvidedPortPrototype(AUTOSAR.getInstance(), "abstract")
 
     def test_abstract_class_declared_abc(self):
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import PortPrototype
@@ -1040,7 +1040,7 @@ class TestAbstractRequiredPortPrototypeSpecContract:
 
     def test_abstract_guard(self):
         with pytest.raises(TypeError):
-            AbstractRequiredPortPrototype(None, "abstract")
+            AbstractRequiredPortPrototype(AUTOSAR.getInstance(), "abstract")
 
     def test_abstract_class_declared_abc(self):
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import PortPrototype

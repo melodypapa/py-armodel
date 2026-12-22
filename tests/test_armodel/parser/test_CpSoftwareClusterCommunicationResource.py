@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import (
     ClientServerOperationComProps,
     DataComProps,
@@ -50,7 +51,7 @@ class TestReadCpSoftwareClusterCommunicationResource:
             "</CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE>" % NS
         )
 
-        resource = parser.readCpSoftwareClusterCommunicationResource(element, CpSoftwareClusterCommunicationResource(None, "commResource"))
+        resource = parser.readCpSoftwareClusterCommunicationResource(element, CpSoftwareClusterCommunicationResource(AUTOSAR.getInstance(), "commResource"))
 
         assert resource.getShortName() == "commResource"
         assert resource.getGlobalResourceId().getValue() == 7
@@ -76,7 +77,7 @@ class TestReadCpSoftwareClusterCommunicationResource:
             "</CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE>" % NS
         )
 
-        resource = parser.readCpSoftwareClusterCommunicationResource(element, CpSoftwareClusterCommunicationResource(None, "csResource"))
+        resource = parser.readCpSoftwareClusterCommunicationResource(element, CpSoftwareClusterCommunicationResource(AUTOSAR.getInstance(), "csResource"))
 
         props = resource.getCommunicationResourceProps()
         assert isinstance(props, ClientServerOperationComProps)
@@ -89,7 +90,7 @@ class TestReadCpSoftwareClusterCommunicationResource:
         """
         element = ET.fromstring("<CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE xmlns='%s'></CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE>" % NS)
 
-        resource = parser.readCpSoftwareClusterCommunicationResource(element, CpSoftwareClusterCommunicationResource(None, "commResource"))
+        resource = parser.readCpSoftwareClusterCommunicationResource(element, CpSoftwareClusterCommunicationResource(AUTOSAR.getInstance(), "commResource"))
 
         assert resource.getGlobalResourceId() is None
         assert resource.getIsMandatory() is None
@@ -109,6 +110,6 @@ class TestReadCpSoftwareClusterCommunicationResource:
             "</CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE>" % NS
         )
 
-        resource = parser.readCpSoftwareClusterCommunicationResource(element, CpSoftwareClusterCommunicationResource(None, "commResource"))
+        resource = parser.readCpSoftwareClusterCommunicationResource(element, CpSoftwareClusterCommunicationResource(AUTOSAR.getInstance(), "commResource"))
 
         assert resource.getCommunicationResourceProps() is None

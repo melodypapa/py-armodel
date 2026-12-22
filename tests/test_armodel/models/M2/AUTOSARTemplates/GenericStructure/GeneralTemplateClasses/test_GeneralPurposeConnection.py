@@ -1,6 +1,7 @@
 import inspect
 import typing
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement, GeneralPurposeConnection
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 
@@ -21,15 +22,15 @@ class TestGeneralPurposeConnection:
         assert issubclass(GeneralPurposeConnection, ARElement)
 
     def test_concrete_instantiation(self):
-        connection = GeneralPurposeConnection(None, "GeneralPurposeConnection1")
+        connection = GeneralPurposeConnection(AUTOSAR.getInstance(), "GeneralPurposeConnection1")
         assert connection.getShortName() == "GeneralPurposeConnection1"
 
     def test_initialization_defaults(self):
-        connection = GeneralPurposeConnection(None, "GeneralPurposeConnection1")
+        connection = GeneralPurposeConnection(AUTOSAR.getInstance(), "GeneralPurposeConnection1")
         assert connection.getPduTriggeringRefs() == []
 
     def test_add_get_pdu_triggering_refs(self):
-        connection = GeneralPurposeConnection(None, "GeneralPurposeConnection1")
+        connection = GeneralPurposeConnection(AUTOSAR.getInstance(), "GeneralPurposeConnection1")
 
         ref1 = RefType().setDest("PDU-TRIGGERING-SUBTYPES-ENUM").setValue("/PduTriggerings/RequestTriggering")
         ref2 = RefType().setDest("PDU-TRIGGERING-SUBTYPES-ENUM").setValue("/PduTriggerings/ResponseTriggering")

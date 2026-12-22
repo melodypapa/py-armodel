@@ -49,7 +49,7 @@ def _ref(value, dest):
 
 class TestEcucValidationConditionRoundTrip:
     def test_full_validation_condition_round_trip(self, writer, parser):
-        validation_condition = EcucValidationCondition(None, "VC1")
+        validation_condition = EcucValidationCondition(AUTOSAR.getInstance(), "VC1")
         query = validation_condition.createEcucQuery("GetSpeedLimit")
         expr = EcucQueryExpression()
         expr.setConfigElementDefGlobalRef(_ref("/EcucDefs/Mod/Param", "ECUC-INTEGER-PARAM-DEF"))
@@ -69,7 +69,7 @@ class TestEcucValidationConditionRoundTrip:
         assert inner.index("<ECUC-QUERYS>") < inner.index("<VALIDATION-FORMULA>")
 
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-        reloaded_owner = EcucParamConfContainerDef(None, "Ct")
+        reloaded_owner = EcucParamConfContainerDef(AUTOSAR.getInstance(), "Ct")
         reloaded = parser.readEcucValidationCondition(root[0][0], reloaded_owner)
         assert reloaded is not None
         assert reloaded.getShortName() == "VC1"
@@ -87,7 +87,7 @@ class TestEcucValidationConditionRoundTrip:
         assert reloaded_formula.getEcucQueryStringRef().getDest() == "ECUC-QUERY"
 
     def test_aggregated_validation_conditions_round_trip(self, writer, parser):
-        container = EcucParamConfContainerDef(None, "Ct")
+        container = EcucParamConfContainerDef(AUTOSAR.getInstance(), "Ct")
         validation_condition = container.createEcucValidationCond("VC2")
         query = validation_condition.createEcucQuery("GetAngle")
         expr = EcucQueryExpression()
@@ -101,7 +101,7 @@ class TestEcucValidationConditionRoundTrip:
         assert "<ECUC-VALIDATION-CONDS>" in inner
 
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-        reloaded_container = EcucParamConfContainerDef(None, "Ct")
+        reloaded_container = EcucParamConfContainerDef(AUTOSAR.getInstance(), "Ct")
         parser.readEcucValidationConditions(root[0], reloaded_container)
         conds = reloaded_container.getEcucValidationConds()
         assert len(conds) == 1
@@ -113,7 +113,7 @@ class TestEcucValidationConditionRoundTrip:
         assert conds[0].getValidationFormula() is None
 
     def test_empty_validation_conditions_no_wrapper(self, writer):
-        container = EcucParamConfContainerDef(None, "Ct")
+        container = EcucParamConfContainerDef(AUTOSAR.getInstance(), "Ct")
         parent = ET.Element("ECUC-PARAM-CONF-CONTAINER-DEF")
         writer.writeEcucValidationConditions(parent, container.getEcucValidationConds())
         assert len(parent) == 0

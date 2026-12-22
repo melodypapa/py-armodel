@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import GlobalTimeGateway
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -40,7 +41,7 @@ class TestReadGlobalTimeGateway:
             "</GLOBAL-TIME-GATEWAY>" % NS
         )
 
-        gateway = parser.readGlobalTimeGateway(element, GlobalTimeGateway(None, "gateway1"))
+        gateway = parser.readGlobalTimeGateway(element, GlobalTimeGateway(AUTOSAR.getInstance(), "gateway1"))
 
         assert gateway.getShortName() == "gateway1"
         assert gateway.getUuid().getValue() == "4d5e6f7a-8b9c-4abb-ccdd-3f4a5b6c7d8e"
@@ -58,7 +59,7 @@ class TestReadGlobalTimeGateway:
         """
         element = ET.fromstring("<GLOBAL-TIME-GATEWAY xmlns='%s'></GLOBAL-TIME-GATEWAY>" % NS)
 
-        gateway = parser.readGlobalTimeGateway(element, GlobalTimeGateway(None, "gateway2"))
+        gateway = parser.readGlobalTimeGateway(element, GlobalTimeGateway(AUTOSAR.getInstance(), "gateway2"))
 
         assert gateway.getHostRef() is None
         assert gateway.getMasterRef() is None

@@ -1,5 +1,6 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import (
     IPdu,
@@ -23,14 +24,14 @@ class TestISignalIPdu:
         assert issubclass(ISignalIPdu, IPdu)
 
     def test_initialization_defaults(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         assert ipdu.getShortName() == "ISignalIPdu1"
         assert ipdu.getIPduTimingSpecification() is None
         assert ipdu.getISignalToPduMappings() == []
         assert ipdu.getUnusedBitPattern() is None
 
     def test_get_set_ipdu_timing_specification(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
 
         timing = IPduTiming()
         assert ipdu.setIPduTimingSpecification(timing) is ipdu
@@ -39,7 +40,7 @@ class TestISignalIPdu:
         assert ipdu.getIPduTimingSpecification() is timing
 
     def test_create_isignal_to_pdu_mapping(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
 
         mapping = ipdu.createISignalToPduMapping("mapping1")
         assert isinstance(mapping, ISignalToIPduMapping)
@@ -47,7 +48,7 @@ class TestISignalIPdu:
         assert ipdu.createISignalToPduMapping("mapping1") is mapping
 
     def test_get_set_unused_bit_pattern(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
 
         pattern = Integer().setValue("255")
         assert ipdu.setUnusedBitPattern(pattern) is ipdu
@@ -60,7 +61,7 @@ class TestISignalIPdu:
         assert inspect.cleandoc(ISignalIPdu.__doc__) == CLASS_NOTE
 
     def test_accessor_docstrings_verbatim(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         pairs = (
             ("getIPduTimingSpecification", "setIPduTimingSpecification", "iPduTimingSpecification"),
             ("getISignalToPduMappings", "createISignalToPduMapping", "iSignalToPduMapping"),
@@ -79,7 +80,7 @@ class TestISignalIPdu:
         """Rule 0019 legacy combine member (R4.3.1 Table 6.21; R23-11 XSD PDU-REPLICATIONS, atp.Status="removed")."""
         from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import SignalIPduReplication
 
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         replication = SignalIPduReplication()
         assert ipdu.setPduReplication(replication) is ipdu
         assert ipdu.getPduReplication() is replication
@@ -100,7 +101,7 @@ class TestISignalIPdu:
         """Rule 0019 legacy combine member (R4.3.1 Table 6.21; R23-11 XSD PDU-COUNTERS, atp.Status="removed")."""
         from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import SignalIPduCounter
 
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         counter = SignalIPduCounter()
         assert ipdu.setPduCounter(counter) is ipdu
         assert ipdu.getPduCounter() is counter

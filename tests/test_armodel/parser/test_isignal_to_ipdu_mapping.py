@@ -38,7 +38,7 @@ def reset_autosar():
 
 class TestReadISignalToIPduMapping:
     def test_read_full(self):
-        mapping = ISignalToIPduMapping(None, "Mapping1")
+        mapping = ISignalToIPduMapping(AUTOSAR.getInstance(), "Mapping1")
         ARXMLParser().readISignalToIPduMapping(ET.fromstring(FULL_XML), mapping)
 
         assert mapping.getShortName() == "Mapping1"
@@ -57,7 +57,7 @@ class TestReadISignalToIPduMapping:
         assert mapping.getVariationPoint().getShortLabel().getValue() == "vp_label"
 
     def test_read_minimal(self):
-        mapping = ISignalToIPduMapping(None, "Mapping1")
+        mapping = ISignalToIPduMapping(AUTOSAR.getInstance(), "Mapping1")
         element = ET.fromstring(f"<I-SIGNAL-TO-I-PDU-MAPPING xmlns='{NS}'><SHORT-NAME>Mapping1</SHORT-NAME></I-SIGNAL-TO-I-PDU-MAPPING>")
         ARXMLParser().readISignalToIPduMapping(element, mapping)
 

@@ -384,7 +384,7 @@ class TestWritePostBuildVariantCriterion:
         document.setARRelease("R23-11")
         writer = ARXMLWriterR4_0_3()
 
-        criterion = PostBuildVariantCriterion(ARPackage(None, "Pkg"), "Country")
+        criterion = PostBuildVariantCriterion(ARPackage(AUTOSAR.getInstance(), "Pkg"), "Country")
         criterion.setCompuMethodRef(RefType().setValue("/Demo/CompuMethods/CountryEnum").setDest("COMPU-METHOD"))
 
         element = ET.Element("PARENT")
@@ -410,7 +410,7 @@ class TestWritePostBuildVariantCriterion:
         document.setARRelease("R23-11")
         writer = ARXMLWriterR4_0_3()
 
-        criterion = PostBuildVariantCriterion(ARPackage(None, "Pkg"), "Country")
+        criterion = PostBuildVariantCriterion(ARPackage(AUTOSAR.getInstance(), "Pkg"), "Country")
 
         element = ET.Element("PARENT")
         writer.writePostBuildVariantCriterion(element, criterion)
@@ -503,7 +503,7 @@ class TestWriteConditionByFormula:
         document.setARRelease("R23-11")
         writer = ARXMLWriterR4_0_3()
         element = ET.Element("PARENT")
-        proxy = VariationPointProxy(None, "vpp1")
+        proxy = VariationPointProxy(AUTOSAR.getInstance(), "vpp1")
         syscond = ConditionByFormula()
         syscond.setBindingTime(BindingTimeEnum().setValue("SYSTEM-DESIGN-TIME"))
         syscond.setMixedString("sysc > 0")
@@ -1036,6 +1036,6 @@ class TestVariationPointProxyElementOrder:
         assert proxy_element is not None
         assert proxy_element.find("POST-BUILD-VARIANT-CONDITIONS") is None
 
-        proxy_2 = VariationPointProxy(None, "vpp_empty")
+        proxy_2 = VariationPointProxy(AUTOSAR.getInstance(), "vpp_empty")
         ARXMLParser().readVariationPointProxy(proxy_element, proxy_2)
         assert proxy_2.getPostBuildVariantConditions() == []

@@ -75,7 +75,7 @@ def reset_autosar():
 
 class TestReadIPduTiming:
     def test_read_full_field_values(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         ARXMLParser().readISignalIPdu(ET.fromstring(FULL_XML), ipdu)
 
         timing = ipdu.getIPduTimingSpecification()
@@ -96,7 +96,7 @@ class TestReadIPduTiming:
         assert event_timing.getRepetitionPeriod().getValue().getValue() == 1.0
 
     def test_read_describable_level(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         ARXMLParser().readISignalIPdu(ET.fromstring(FULL_XML), ipdu)
 
         timing = ipdu.getIPduTimingSpecification()
@@ -111,7 +111,7 @@ class TestReadIPduTiming:
         assert timing.getAdminData() is None
 
     def test_read_variation_point(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         ARXMLParser().readISignalIPdu(ET.fromstring(FULL_XML), ipdu)
 
         timing = ipdu.getIPduTimingSpecification()
@@ -120,7 +120,7 @@ class TestReadIPduTiming:
         assert variation_point.getShortLabel().getValue() == "VP1"
 
     def test_read_empty_timing(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         ARXMLParser().readISignalIPdu(ET.fromstring(EMPTY_TIMING_XML), ipdu)
 
         timing = ipdu.getIPduTimingSpecification()
@@ -136,7 +136,7 @@ class TestReadIPduTiming:
         xml = f"""<I-SIGNAL-I-PDU xmlns='{NS}'>
     <SHORT-NAME>ISignalIPdu1</SHORT-NAME>
 </I-SIGNAL-I-PDU>"""
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         ARXMLParser().readISignalIPdu(ET.fromstring(xml), ipdu)
 
         assert ipdu.getIPduTimingSpecification() is None

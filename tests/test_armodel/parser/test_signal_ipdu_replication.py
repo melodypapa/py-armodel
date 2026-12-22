@@ -76,7 +76,7 @@ class TestReadSignalIPduReplication:
                 </SIGNAL-I-PDU-REPLICATION>
             </PDU-REPLICATIONS>
         </I-SIGNAL-I-PDU>"""
-        ipdu = ISignalIPdu(None, "IPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "IPdu1")
         ARXMLParser().readISignalIPdu(ET.fromstring(xml), ipdu)
 
         replication = ipdu.getPduReplication()

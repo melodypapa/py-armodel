@@ -1,6 +1,7 @@
 import inspect
 import typing
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     DiagPduType,
 )
@@ -25,18 +26,18 @@ class TestDcmIPdu:
         assert issubclass(DcmIPdu, Pdu)
 
     def test_concrete_instantiation(self):
-        pdu = DcmIPdu(None, "DcmIPdu1")
+        pdu = DcmIPdu(AUTOSAR.getInstance(), "DcmIPdu1")
         assert pdu.getShortName() == "DcmIPdu1"
 
     def test_initialization_defaults(self):
-        pdu = DcmIPdu(None, "DcmIPdu1")
+        pdu = DcmIPdu(AUTOSAR.getInstance(), "DcmIPdu1")
         assert pdu.getDiagPduType() is None
         assert pdu.getHasDynamicLength() is None
         assert pdu.getLength() is None
         assert pdu.getContainedIPduProps() is None
 
     def test_get_set_diag_pdu_type(self):
-        pdu = DcmIPdu(None, "DcmIPdu1")
+        pdu = DcmIPdu(AUTOSAR.getInstance(), "DcmIPdu1")
 
         value = DiagPduType().setValue(DiagPduType.DIAG_REQUEST)
         assert pdu.setDiagPduType(value) is pdu
@@ -56,7 +57,7 @@ class TestDcmIPdu:
         assert inspect.cleandoc(DcmIPdu.__doc__) == CLASS_NOTE + "\n\n" + "\n".join(CLASS_CONSTRAINTS)
 
     def test_accessor_docstrings_verbatim(self):
-        pdu = DcmIPdu(None, "DcmIPdu1")
+        pdu = DcmIPdu(AUTOSAR.getInstance(), "DcmIPdu1")
         getter = getattr(pdu, "getDiagPduType")
         setter = getattr(pdu, "setDiagPduType")
         assert inspect.cleandoc(getter.__doc__) == NOTES["diagPduType"]

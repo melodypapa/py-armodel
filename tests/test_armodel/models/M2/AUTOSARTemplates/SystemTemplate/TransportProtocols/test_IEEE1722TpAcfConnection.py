@@ -2,6 +2,7 @@ import typing
 from inspect import cleandoc
 from typing import List, Optional
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Boolean,
     PositiveInteger,
@@ -44,14 +45,14 @@ class TestIEEE1722TpAcfConnection:
         assert issubclass(IEEE1722TpAcfConnection, IEEE1722TpConnection)
 
     def test_initialization(self):
-        connection = IEEE1722TpAcfConnection(None, "AcfConnection")
+        connection = IEEE1722TpAcfConnection(AUTOSAR.getInstance(), "AcfConnection")
         assert connection.getAcfTransportedBuses() == []
         assert connection.getCollectionThreshold() is None
         assert connection.getCollectionTimeout() is None
         assert connection.getMixedBusTypeCollection() is None
 
     def test_create_acf_transported_buses(self):
-        connection = IEEE1722TpAcfConnection(None, "AcfConnection")
+        connection = IEEE1722TpAcfConnection(AUTOSAR.getInstance(), "AcfConnection")
 
         can_bus = connection.createIEEE1722TpAcfCan("CanBus")
         assert isinstance(can_bus, IEEE1722TpAcfCan)
@@ -71,7 +72,7 @@ class TestIEEE1722TpAcfConnection:
         assert buses[1] is lin_bus
 
     def test_get_set_collection_threshold(self):
-        connection = IEEE1722TpAcfConnection(None, "AcfConnection")
+        connection = IEEE1722TpAcfConnection(AUTOSAR.getInstance(), "AcfConnection")
 
         result = connection.setCollectionThreshold(_pos_int(900))
         assert result is connection
@@ -81,7 +82,7 @@ class TestIEEE1722TpAcfConnection:
         assert connection.getCollectionThreshold().getValue() == 900
 
     def test_get_set_collection_timeout(self):
-        connection = IEEE1722TpAcfConnection(None, "AcfConnection")
+        connection = IEEE1722TpAcfConnection(AUTOSAR.getInstance(), "AcfConnection")
 
         result = connection.setCollectionTimeout(_time(0.01))
         assert result is connection
@@ -91,7 +92,7 @@ class TestIEEE1722TpAcfConnection:
         assert connection.getCollectionTimeout().getValue() == 0.01
 
     def test_get_set_mixed_bus_type_collection(self):
-        connection = IEEE1722TpAcfConnection(None, "AcfConnection")
+        connection = IEEE1722TpAcfConnection(AUTOSAR.getInstance(), "AcfConnection")
 
         result = connection.setMixedBusTypeCollection(_bool(True))
         assert result is connection

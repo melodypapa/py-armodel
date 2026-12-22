@@ -104,7 +104,7 @@ def _so_con_snip(inner: str) -> ET.Element:
 
 class TestReadSoConIPduIdentifier:
     def _identifier(self):
-        return SoConIPduIdentifier(parent=None, short_name="ipdu_id1")
+        return SoConIPduIdentifier(parent=AUTOSAR.getInstance(), short_name="ipdu_id1")
 
     def test_read_so_con_ipdu_identifier_all_attrs(self, parser):
         identifier = self._identifier()
@@ -137,7 +137,7 @@ class TestReadSoConIPduIdentifier:
 
 class TestReadEventHandler:
     def _handler(self):
-        return EventHandler(parent=None, short_name="eh1")
+        return EventHandler(parent=AUTOSAR.getInstance(), short_name="eh1")
 
     def test_read_event_handler_all_attrs(self, parser):
         handler = self._handler()

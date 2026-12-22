@@ -1,5 +1,6 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     ByteOrderEnum,
@@ -71,7 +72,7 @@ class TestISignalToIPduMapping:
         assert issubclass(ISignalToIPduMapping, VariationPointCapable)
 
     def test_initialization_defaults(self):
-        mapping = ISignalToIPduMapping(None, "Mapping")
+        mapping = ISignalToIPduMapping(AUTOSAR.getInstance(), "Mapping")
         assert mapping.getISignalRef() is None
         assert mapping.getISignalGroupRef() is None
         assert mapping.getPackingByteOrder() is None
@@ -81,7 +82,7 @@ class TestISignalToIPduMapping:
         assert mapping.getVariationPoint() is None
 
     def test_get_set_i_signal_ref(self):
-        mapping = ISignalToIPduMapping(None, "Mapping")
+        mapping = ISignalToIPduMapping(AUTOSAR.getInstance(), "Mapping")
 
         ref = RefType()
         ref.value = "/ISignals/ISignal1"
@@ -91,7 +92,7 @@ class TestISignalToIPduMapping:
         assert mapping.getISignalRef() is ref
 
     def test_get_set_i_signal_group_ref(self):
-        mapping = ISignalToIPduMapping(None, "Mapping")
+        mapping = ISignalToIPduMapping(AUTOSAR.getInstance(), "Mapping")
 
         ref = RefType()
         ref.value = "/ISignalGroups/ISignalGroup1"
@@ -101,7 +102,7 @@ class TestISignalToIPduMapping:
         assert mapping.getISignalGroupRef() is ref
 
     def test_get_set_packing_byte_order(self):
-        mapping = ISignalToIPduMapping(None, "Mapping")
+        mapping = ISignalToIPduMapping(AUTOSAR.getInstance(), "Mapping")
 
         byte_order = ByteOrderEnum()
         byte_order.setValue(ByteOrderEnum.MOST_SIGNIFICANT_BYTE_LAST)
@@ -111,7 +112,7 @@ class TestISignalToIPduMapping:
         assert mapping.getPackingByteOrder() is byte_order
 
     def test_get_set_start_position(self):
-        mapping = ISignalToIPduMapping(None, "Mapping")
+        mapping = ISignalToIPduMapping(AUTOSAR.getInstance(), "Mapping")
 
         position = UnlimitedInteger()
         position.setValue("8")
@@ -122,7 +123,7 @@ class TestISignalToIPduMapping:
         assert mapping.getStartPosition() is position
 
     def test_get_set_transfer_property(self):
-        mapping = ISignalToIPduMapping(None, "Mapping")
+        mapping = ISignalToIPduMapping(AUTOSAR.getInstance(), "Mapping")
 
         prop = TransferPropertyEnum()
         prop.setValue(TransferPropertyEnum.TRIGGERED)
@@ -132,7 +133,7 @@ class TestISignalToIPduMapping:
         assert mapping.getTransferProperty() is prop
 
     def test_get_set_update_indication_bit_position(self):
-        mapping = ISignalToIPduMapping(None, "Mapping")
+        mapping = ISignalToIPduMapping(AUTOSAR.getInstance(), "Mapping")
 
         position = UnlimitedInteger()
         position.setValue("3")
@@ -146,7 +147,7 @@ class TestISignalToIPduMapping:
         assert inspect.cleandoc(ISignalToIPduMapping.__doc__) == CLASS_NOTE + "\n\n" + "\n".join(CLASS_CONSTRAINTS)
 
     def test_accessor_docstrings_verbatim(self):
-        mapping = ISignalToIPduMapping(None, "Mapping")
+        mapping = ISignalToIPduMapping(AUTOSAR.getInstance(), "Mapping")
         pairs = (
             ("getISignalRef", "setISignalRef", "iSignalRef"),
             ("getISignalGroupRef", "setISignalGroupRef", "iSignalGroupRef"),

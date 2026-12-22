@@ -42,7 +42,7 @@ class TestReadIEEE1722TpAcfBusPart:
             """,
             root_tag="IEEE-1722-TP-ACF-CAN-PART",
         )
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         parser.readIEEE1722TpAcfCanPart(element, part)
         assert part.getShortName() == "CanPart1"
         assert part.getCollectionTrigger() is not None
@@ -56,7 +56,7 @@ class TestReadIEEE1722TpAcfBusPart:
             """,
             root_tag="IEEE-1722-TP-ACF-CAN-PART",
         )
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         parser.readIEEE1722TpAcfCanPart(element, part)
         assert part.getCollectionTrigger().getValue() == PduCollectionTriggerEnum.NEVER
 
@@ -67,7 +67,7 @@ class TestReadIEEE1722TpAcfBusPart:
             """,
             root_tag="IEEE-1722-TP-ACF-CAN-PART",
         )
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         parser.readIEEE1722TpAcfCanPart(element, part)
         assert part.getCollectionTrigger() is None
         assert part.getVariationPoint() is None
@@ -81,7 +81,7 @@ class TestReadIEEE1722TpAcfBusPart:
             """,
             root_tag="IEEE-1722-TP-ACF-CAN-PART",
         )
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         parser.readIEEE1722TpAcfCanPart(element, part)
         assert part.getCollectionTrigger().getValue() == PduCollectionTriggerEnum.ALWAYS
         assert part.getVariationPoint() is not None

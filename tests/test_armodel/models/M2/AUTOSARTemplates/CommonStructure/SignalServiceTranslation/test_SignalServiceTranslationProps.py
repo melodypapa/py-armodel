@@ -3,6 +3,7 @@ This module contains tests for the SignalServiceTranslationProps class in the
 AUTOSAR CommonStructure.SignalServiceTranslation module.
 """
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.SignalServiceTranslation import (
     SignalServiceTranslationControlEnum,
     SignalServiceTranslationEventProps,
@@ -17,7 +18,7 @@ class TestSignalServiceTranslationProps:
     """
 
     def test_initialization(self):
-        obj = SignalServiceTranslationProps(None, "Test")
+        obj = SignalServiceTranslationProps(AUTOSAR.getInstance(), "Test")
         assert isinstance(obj, SignalServiceTranslationProps)
         assert obj.getControlConsumedEventGroupRefs() == []
         assert obj.getControlPncRefs() == []
@@ -26,7 +27,7 @@ class TestSignalServiceTranslationProps:
         assert obj.getSignalServiceTranslationEventProps() == []
 
     def test_add_control_consumed_event_group_ref(self):
-        obj = SignalServiceTranslationProps(None, "Test")
+        obj = SignalServiceTranslationProps(AUTOSAR.getInstance(), "Test")
         ref = RefType().setValue("/Sys/ConsumedEveMsgGrp")
         assert obj.addControlConsumedEventGroupRef(ref) is obj
         assert obj.getControlConsumedEventGroupRefs() == [ref]
@@ -34,7 +35,7 @@ class TestSignalServiceTranslationProps:
         assert obj.getControlConsumedEventGroupRefs() == [ref]
 
     def test_add_control_pnc_ref(self):
-        obj = SignalServiceTranslationProps(None, "Test")
+        obj = SignalServiceTranslationProps(AUTOSAR.getInstance(), "Test")
         ref = RefType().setValue("/Sys/PncMap")
         assert obj.addControlPncRef(ref) is obj
         assert obj.getControlPncRefs() == [ref]
@@ -42,7 +43,7 @@ class TestSignalServiceTranslationProps:
         assert obj.getControlPncRefs() == [ref]
 
     def test_add_control_provided_event_group_ref(self):
-        obj = SignalServiceTranslationProps(None, "Test")
+        obj = SignalServiceTranslationProps(AUTOSAR.getInstance(), "Test")
         ref = RefType().setValue("/Sys/EventHandler")
         assert obj.addControlProvidedEventGroupRef(ref) is obj
         assert obj.getControlProvidedEventGroupRefs() == [ref]
@@ -50,7 +51,7 @@ class TestSignalServiceTranslationProps:
         assert obj.getControlProvidedEventGroupRefs() == [ref]
 
     def test_set_service_control(self):
-        obj = SignalServiceTranslationProps(None, "Test")
+        obj = SignalServiceTranslationProps(AUTOSAR.getInstance(), "Test")
         value = SignalServiceTranslationControlEnum()
         value.setValue(SignalServiceTranslationControlEnum.TRANSLATION_START)
         assert obj.setServiceControl(value) is obj
@@ -59,7 +60,7 @@ class TestSignalServiceTranslationProps:
         assert obj.getServiceControl() is value
 
     def test_create_signal_service_translation_event_props(self):
-        obj = SignalServiceTranslationProps(None, "Test")
+        obj = SignalServiceTranslationProps(AUTOSAR.getInstance(), "Test")
         child = obj.createSignalServiceTranslationEventProps("Event1")
         assert isinstance(child, SignalServiceTranslationEventProps)
         assert child.getParent() is obj

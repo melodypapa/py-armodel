@@ -49,7 +49,7 @@ class TestReadDcmIPdu:
             </CONTAINED-I-PDU-PROPS>
             <DIAG-PDU-TYPE>DIAG-REQUEST</DIAG-PDU-TYPE>
         </DCM-I-PDU>"""
-        pdu = DcmIPdu(None, "DcmIPdu1")
+        pdu = DcmIPdu(AUTOSAR.getInstance(), "DcmIPdu1")
         ARXMLParser().readDcmIPdu(ET.fromstring(xml), pdu)
 
         assert pdu.getShortName() == "DcmIPdu1"
@@ -70,7 +70,7 @@ class TestReadDcmIPdu:
         xml = f"""<DCM-I-PDU xmlns='{NS}' UUID='{UUID_VALUE}' S='5' T='2025-04-04T00:00:00Z'>
             <SHORT-NAME>DcmIPdu1</SHORT-NAME>
         </DCM-I-PDU>"""
-        pdu = DcmIPdu(None, "DcmIPdu1")
+        pdu = DcmIPdu(AUTOSAR.getInstance(), "DcmIPdu1")
         ARXMLParser().readDcmIPdu(ET.fromstring(xml), pdu)
 
         assert pdu.getUuid().getValue() == UUID_VALUE
@@ -79,7 +79,7 @@ class TestReadDcmIPdu:
 
     def test_read_minimal(self):
         element = ET.fromstring(f"<DCM-I-PDU xmlns='{NS}'><SHORT-NAME>DcmIPdu1</SHORT-NAME></DCM-I-PDU>")
-        pdu = DcmIPdu(None, "DcmIPdu1")
+        pdu = DcmIPdu(AUTOSAR.getInstance(), "DcmIPdu1")
         ARXMLParser().readDcmIPdu(element, pdu)
 
         assert pdu.getShortName() == "DcmIPdu1"

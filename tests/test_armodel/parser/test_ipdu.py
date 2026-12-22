@@ -51,7 +51,7 @@ def reset_autosar():
 
 class TestReadIPdu:
     def test_read_full(self):
-        ipdu = ConcreteIPdu(None, "IPdu1")
+        ipdu = ConcreteIPdu(AUTOSAR.getInstance(), "IPdu1")
         ARXMLParser().readIPdu(ET.fromstring(FULL_XML), ipdu)
 
         assert ipdu.getShortName() == "IPdu1"
@@ -68,7 +68,7 @@ class TestReadIPdu:
         assert props.getPriority().getValue() == 5
 
     def test_read_minimal(self):
-        ipdu = ConcreteIPdu(None, "IPdu1")
+        ipdu = ConcreteIPdu(AUTOSAR.getInstance(), "IPdu1")
         element = ET.fromstring(f"<I-PDU xmlns='{NS}'><SHORT-NAME>IPdu1</SHORT-NAME></I-PDU>")
         ARXMLParser().readIPdu(element, ipdu)
 

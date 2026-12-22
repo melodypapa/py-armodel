@@ -32,8 +32,7 @@ def _parse(xml: str) -> ET.Element:
     return ET.fromstring(xml)
 
 
-FULL_XML = (
-    """
+FULL_XML = """
 <CONTAINER-I-PDU xmlns="%s">
     <SHORT-NAME>CIP1</SHORT-NAME>
     <LENGTH>16</LENGTH>
@@ -59,15 +58,13 @@ FULL_XML = (
     <THRESHOLD-SIZE>100</THRESHOLD-SIZE>
     <UNUSED-BIT-PATTERN>255</UNUSED-BIT-PATTERN>
 </CONTAINER-I-PDU>
-"""
-    % NS
-)
+""" % NS
 
 
 class TestReadContainerIPdu:
     def test_read_full(self):
         element = _parse(FULL_XML)
-        ipdu = ContainerIPdu(None, "CIP1")
+        ipdu = ContainerIPdu(AUTOSAR.getInstance(), "CIP1")
         ARXMLParser().readContainerIPdu(element, ipdu)
 
         props_list = ipdu.getContainedIPduTriggeringProps()
@@ -94,7 +91,7 @@ class TestReadContainerIPdu:
     def test_read_empty(self):
         xml = '<CONTAINER-I-PDU xmlns="%s"><SHORT-NAME>CIP1</SHORT-NAME></CONTAINER-I-PDU>' % NS
         element = _parse(xml)
-        ipdu = ContainerIPdu(None, "CIP1")
+        ipdu = ContainerIPdu(AUTOSAR.getInstance(), "CIP1")
         ARXMLParser().readContainerIPdu(element, ipdu)
 
         assert ipdu.getContainedIPduTriggeringProps() == []
@@ -109,8 +106,7 @@ class TestReadContainerIPdu:
         assert ipdu.getUnusedBitPattern() is None
 
     def test_read_via_ar_package_dispatch(self):
-        xml = (
-            """
+        xml = """
         <AR-PACKAGE xmlns="%s">
             <ELEMENTS>
                 <CONTAINER-I-PDU>
@@ -119,11 +115,9 @@ class TestReadContainerIPdu:
                 </CONTAINER-I-PDU>
             </ELEMENTS>
         </AR-PACKAGE>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        parent = ARPackage(parent=None, short_name="Pkg")
+        parent = ARPackage(parent=AUTOSAR.getInstance(), short_name="Pkg")
         ARXMLParser().readARPackageElements(element, parent)
 
         ipdus = parent.getContainerIPdus()

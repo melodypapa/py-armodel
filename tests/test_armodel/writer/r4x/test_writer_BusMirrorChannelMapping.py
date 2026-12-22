@@ -7,6 +7,7 @@ MIRRORING-PROTOCOL, SOURCE-CHANNEL, TARGET-CHANNEL, TARGET-PDU-TRIGGERINGS.
 
 import xml.etree.ElementTree as ET
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.BusMirror import BusMirrorChannel, BusMirrorChannelMapping, MirroringProtocolEnum
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
@@ -40,7 +41,7 @@ def _checksum(value):
 class TestBusMirrorChannelMappingWriter:
     def test_write_full_element_order_and_values(self):
         writer = ARXMLWriterR4_0_3()
-        mapping = _ConcreteMapping(None, "Mapping")
+        mapping = _ConcreteMapping(AUTOSAR.getInstance(), "Mapping")
         _populate(mapping)
 
         parent = ET.Element("PARENT")
@@ -57,7 +58,7 @@ class TestBusMirrorChannelMappingWriter:
 
     def test_write_empty_wrappers_omitted(self):
         writer = ARXMLWriterR4_0_3()
-        mapping = _ConcreteMapping(None, "Mapping")
+        mapping = _ConcreteMapping(AUTOSAR.getInstance(), "Mapping")
 
         parent = ET.Element("PARENT")
         writer.writeBusMirrorChannelMapping(parent, mapping)

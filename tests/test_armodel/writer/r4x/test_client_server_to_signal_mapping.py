@@ -56,7 +56,7 @@ def _write_direct(mapping):
 
 
 def _write_via_system_mapping(mapping):
-    system = System(parent=None, short_name="sys")
+    system = System(parent=AUTOSAR.getInstance(), short_name="sys")
     system_mapping = system.createSystemMapping("sm")
     system_mapping.addDataMapping(mapping)
     parent = ET.Element("PARENT")

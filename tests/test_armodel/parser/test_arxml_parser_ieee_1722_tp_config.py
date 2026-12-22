@@ -51,7 +51,7 @@ class TestReadIEEE1722TpConfig:
             """,
             root_tag="IEEE-1722-TP-CONFIG",
         )
-        config = IEEE1722TpConfig(None, "Ieee1722Config")
+        config = IEEE1722TpConfig(AUTOSAR.getInstance(), "Ieee1722Config")
         parser.readIEEE1722TpConfig(element, config)
         assert config.getCommunicationClusterRef() is not None
         assert config.getCommunicationClusterRef().getValue() == "/Clusters/EthCh"
@@ -63,7 +63,7 @@ class TestReadIEEE1722TpConfig:
 
     def test_read_ieee_1722_tp_config_empty(self, parser):
         element = _snip("", root_tag="IEEE-1722-TP-CONFIG")
-        config = IEEE1722TpConfig(None, "Ieee1722Config")
+        config = IEEE1722TpConfig(AUTOSAR.getInstance(), "Ieee1722Config")
         parser.readIEEE1722TpConfig(element, config)
         assert config.getCommunicationClusterRef() is None
         assert config.getTpConnectionRefs() == []

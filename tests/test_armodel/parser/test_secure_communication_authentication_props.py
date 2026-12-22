@@ -36,7 +36,7 @@ class TestReadSecureCommunicationAuthenticationProps:
             <AUTH-INFO-TX-LENGTH>24</AUTH-INFO-TX-LENGTH>
         </SECURE-COMMUNICATION-AUTHENTICATION-PROPS>"""
         element = ET.fromstring(xml)
-        props = SecureCommunicationAuthenticationProps(None, "auth1")
+        props = SecureCommunicationAuthenticationProps(AUTOSAR.getInstance(), "auth1")
         ARXMLParser().readSecureCommunicationAuthenticationProps(element, props)
 
         assert props.getShortName() == "auth1"
@@ -44,7 +44,7 @@ class TestReadSecureCommunicationAuthenticationProps:
 
     def test_read_empty(self):
         element = ET.fromstring(f"<SECURE-COMMUNICATION-AUTHENTICATION-PROPS xmlns='{NS}'><SHORT-NAME>auth1</SHORT-NAME></SECURE-COMMUNICATION-AUTHENTICATION-PROPS>")
-        props = SecureCommunicationAuthenticationProps(None, "auth1")
+        props = SecureCommunicationAuthenticationProps(AUTOSAR.getInstance(), "auth1")
         ARXMLParser().readSecureCommunicationAuthenticationProps(element, props)
 
         assert props.getAuthInfoTxLength() is None
@@ -55,7 +55,7 @@ class TestReadSecureCommunicationAuthenticationProps:
             % NS
         )
         element = ET.fromstring(xml)
-        props = SecureCommunicationAuthenticationProps(None, "auth1")
+        props = SecureCommunicationAuthenticationProps(AUTOSAR.getInstance(), "auth1")
         ARXMLParser().readSecureCommunicationAuthenticationProps(element, props)
 
         assert props.getChecksum().getValue() == "7"

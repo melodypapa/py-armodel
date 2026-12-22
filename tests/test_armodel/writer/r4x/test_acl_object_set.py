@@ -49,7 +49,7 @@ class TestWriteAclObjectSet:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        acl_object_set = AclObjectSet(None, "MyAclObjectSet")
+        acl_object_set = AclObjectSet(AUTOSAR.getInstance(), "MyAclObjectSet")
         acl_object_set.addAclObjectClass(ReferrableSubtypesEnum().setValue("COLLECTION"))
         acl_object_set.setAclScope(AclScopeEnum().setValue(AclScopeEnum.EXPLICIT))
         acl_object_set.setCollectionRef(_ref("COLLECTION", "/AUTOSAR/MyCollection"))
@@ -85,7 +85,7 @@ class TestWriteAclObjectSet:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        acl_object_set = AclObjectSet(None, "MyAclObjectSet")
+        acl_object_set = AclObjectSet(AUTOSAR.getInstance(), "MyAclObjectSet")
         writer.writeAclObjectSet(element, acl_object_set)
 
         acl_object_set_tag = element.find("ACL-OBJECT-SET")

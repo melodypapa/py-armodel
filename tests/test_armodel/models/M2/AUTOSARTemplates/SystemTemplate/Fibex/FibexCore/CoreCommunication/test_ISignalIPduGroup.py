@@ -1,5 +1,6 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import (
     CommunicationDirectionType,
@@ -40,7 +41,7 @@ class TestISignalIPduGroup:
         assert issubclass(ISignalIPduGroup, FibexElement)
 
     def test_initialization_defaults(self):
-        group = ISignalIPduGroup(None, "Group")
+        group = ISignalIPduGroup(AUTOSAR.getInstance(), "Group")
         assert group.getCommunicationDirection() is None
         assert group.getCommunicationMode() is None
         assert group.getContainedISignalIPduGroupRefs() == []
@@ -48,7 +49,7 @@ class TestISignalIPduGroup:
         assert group.getNmPduRefs() == []
 
     def test_get_set_round_trip_and_none_noop(self):
-        group = ISignalIPduGroup(None, "Group")
+        group = ISignalIPduGroup(AUTOSAR.getInstance(), "Group")
 
         direction = CommunicationDirectionType().setValue(CommunicationDirectionType.IN)
         assert group.setCommunicationDirection(direction) is group
@@ -62,7 +63,7 @@ class TestISignalIPduGroup:
         assert group.getCommunicationMode() == "diagnostic"
 
     def test_add_refs_append_and_none_noop(self):
-        group = ISignalIPduGroup(None, "Group")
+        group = ISignalIPduGroup(AUTOSAR.getInstance(), "Group")
         ref = RefType()
         ref.value = "/groups/sub"
         assert group.addContainedISignalIPduGroupRef(ref) is group
@@ -88,7 +89,7 @@ class TestISignalIPduGroup:
         assert inspect.cleandoc(ISignalIPduGroup.__doc__).split("\n\n")[0] == CLASS_NOTE
 
     def test_accessor_docstrings_verbatim(self):
-        group = ISignalIPduGroup(None, "Group")
+        group = ISignalIPduGroup(AUTOSAR.getInstance(), "Group")
         pairs = (
             ("getCommunicationDirection", "setCommunicationDirection", "communicationDirection"),
             ("getCommunicationMode", "setCommunicationMode", "communicationMode"),

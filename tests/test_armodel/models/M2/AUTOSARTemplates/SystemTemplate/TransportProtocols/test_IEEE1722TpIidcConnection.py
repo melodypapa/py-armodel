@@ -2,6 +2,7 @@ import typing
 from inspect import cleandoc
 from typing import Optional
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Boolean,
     PositiveInteger,
@@ -27,7 +28,7 @@ class TestIEEE1722TpIidcConnection:
         assert issubclass(IEEE1722TpIidcConnection, IEEE1722TpAvConnection)
 
     def test_initialization(self):
-        connection = IEEE1722TpIidcConnection(None, "IidcStream")
+        connection = IEEE1722TpIidcConnection(AUTOSAR.getInstance(), "IidcStream")
         assert connection.getMaxTransitTime() is None
         assert connection.getSduRefs() == []
         assert connection.getIidcChannel() is None
@@ -40,7 +41,7 @@ class TestIEEE1722TpIidcConnection:
         assert connection.getIidcTCode() is None
 
     def test_get_set_own_attributes(self):
-        connection = IEEE1722TpIidcConnection(None, "IidcStream")
+        connection = IEEE1722TpIidcConnection(AUTOSAR.getInstance(), "IidcStream")
 
         channel = _pos_int(1)
         assert connection.setIidcChannel(channel) is connection

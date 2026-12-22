@@ -54,7 +54,7 @@ class TestReadIEEE1722TpRvfConnection:
             """,
             root_tag="IEEE-1722-TP-RVF-CONNECTION",
         )
-        connection = IEEE1722TpRvfConnection(None, "RvfStream")
+        connection = IEEE1722TpRvfConnection(AUTOSAR.getInstance(), "RvfStream")
         parser.readIEEE1722TpRvfConnection(element, connection)
         assert connection.getShortName() == "RvfStream"
         assert connection.getMaxTransitTime().getValue() == 0.002
@@ -71,7 +71,7 @@ class TestReadIEEE1722TpRvfConnection:
 
     def test_read_ieee_1722_tp_rvf_connection_empty(self, parser):
         element = _snip("", root_tag="IEEE-1722-TP-RVF-CONNECTION")
-        connection = IEEE1722TpRvfConnection(None, "RvfStream")
+        connection = IEEE1722TpRvfConnection(AUTOSAR.getInstance(), "RvfStream")
         parser.readIEEE1722TpRvfConnection(element, connection)
         assert connection.getRvfActivePixels() is None
         assert connection.getRvfColorSpace() is None

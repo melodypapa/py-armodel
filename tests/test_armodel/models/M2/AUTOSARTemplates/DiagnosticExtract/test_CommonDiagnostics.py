@@ -223,13 +223,13 @@ class TestDiagnosticParameterIdent:
 
     def test_diagnostic_parameter_ident_concrete(self):
         """DiagnosticParameterIdent is concrete (Table 4.7 header) — instantiable."""
-        ident = DiagnosticParameterIdent(None, "ident")
+        ident = DiagnosticParameterIdent(AUTOSAR.getInstance(), "ident")
 
         assert isinstance(ident, DiagnosticParameterIdent)
 
     def test_diagnostic_parameter_ident_heritage(self):
         """Most-derived direct base is IdentCaption (Table 4.7 Base chain)."""
-        ident = DiagnosticParameterIdent(None, "ident")
+        ident = DiagnosticParameterIdent(AUTOSAR.getInstance(), "ident")
 
         assert type(ident).__bases__ == (IdentCaption,)
         for ancestor in (IdentCaption, AtpStructureElement, Identifiable, Referrable, ARObject):
@@ -241,7 +241,7 @@ class TestDiagnosticParameterIdent:
 
     def test_initialization_defaults(self):
         """Test that DiagnosticParameterIdent is initialized with the spec defaults."""
-        ident = DiagnosticParameterIdent(None, "ident")
+        ident = DiagnosticParameterIdent(AUTOSAR.getInstance(), "ident")
 
         assert ident.getShortName() == "ident"
         assert ident.getSubElements() == []

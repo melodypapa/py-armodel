@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import GlobalTimeCanMaster
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -42,7 +43,7 @@ class TestReadGlobalTimeCanMaster:
             "</GLOBAL-TIME-CAN-MASTER>" % NS
         )
 
-        master = parser.readGlobalTimeCanMaster(element, GlobalTimeCanMaster(None, "canMaster"))
+        master = parser.readGlobalTimeCanMaster(element, GlobalTimeCanMaster(AUTOSAR.getInstance(), "canMaster"))
 
         assert master.getShortName() == "canMaster"
         assert master.getUuid().getValue() == "5e6f7a8b-9c0d-4bcc-ddee-4a5b6c7d8e9f"
@@ -58,7 +59,7 @@ class TestReadGlobalTimeCanMaster:
         """
         element = ET.fromstring("<GLOBAL-TIME-CAN-MASTER xmlns='%s'></GLOBAL-TIME-CAN-MASTER>" % NS)
 
-        master = parser.readGlobalTimeCanMaster(element, GlobalTimeCanMaster(None, "canMaster"))
+        master = parser.readGlobalTimeCanMaster(element, GlobalTimeCanMaster(AUTOSAR.getInstance(), "canMaster"))
 
         assert master.getCrcSecured() is None
         assert master.getSyncConfirmationTimeout() is None

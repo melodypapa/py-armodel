@@ -31,7 +31,7 @@ class TestIoHwAbstractionServerAnnotationRoundTrip:
     def test_annotation_full_round_trip(self):
         writer = ARXMLWriterR4_0_3()
         parser = ARXMLParser()
-        prototype = PPortPrototype(None, "Port1")
+        prototype = PPortPrototype(AUTOSAR.getInstance(), "Port1")
 
         from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttributes import IoHwAbstractionServerAnnotation
 
@@ -56,7 +56,7 @@ class TestIoHwAbstractionServerAnnotationRoundTrip:
         assert 'FAILURE-MONITORING-REF DEST="PORT-PROTOTYPE"' in inner
 
         root = ET.fromstring("<AUTOSAR xmlns='http://autosar.org/schema/r4.0'>%s</AUTOSAR>" % inner)
-        parsed = PPortPrototype(None, "Port1")
+        parsed = PPortPrototype(AUTOSAR.getInstance(), "Port1")
         parser.readPPortPrototype(root[0], parsed)
         annotations = parsed.getIoHwAbstractionServerAnnotations()
         assert len(annotations) == 1

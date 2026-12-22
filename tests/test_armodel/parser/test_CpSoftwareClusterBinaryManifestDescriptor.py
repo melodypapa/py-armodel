@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import CpSoftwareClusterBinaryManifestDescriptor
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
     BinaryManifestMetaDataField,
@@ -66,7 +67,7 @@ class TestReadCpSoftwareClusterBinaryManifestDescriptor:
             "</CP-SOFTWARE-CLUSTER-BINARY-MANIFEST-DESCRIPTOR>" % NS
         )
 
-        descriptor = parser.readCpSoftwareClusterBinaryManifestDescriptor(element, CpSoftwareClusterBinaryManifestDescriptor(None, "manifest1"))
+        descriptor = parser.readCpSoftwareClusterBinaryManifestDescriptor(element, CpSoftwareClusterBinaryManifestDescriptor(AUTOSAR.getInstance(), "manifest1"))
 
         assert descriptor.getShortName() == "manifest1"
         assert descriptor.getUuid().getValue() == "1a2b3c4d-5e6f-4aaa-bbbc-2e3f4a5b6c7d"
@@ -109,7 +110,7 @@ class TestReadCpSoftwareClusterBinaryManifestDescriptor:
         """
         element = ET.fromstring("<CP-SOFTWARE-CLUSTER-BINARY-MANIFEST-DESCRIPTOR xmlns='%s'><SHORT-NAME>manifest2</SHORT-NAME></CP-SOFTWARE-CLUSTER-BINARY-MANIFEST-DESCRIPTOR>" % NS)
 
-        descriptor = parser.readCpSoftwareClusterBinaryManifestDescriptor(element, CpSoftwareClusterBinaryManifestDescriptor(None, "manifest2"))
+        descriptor = parser.readCpSoftwareClusterBinaryManifestDescriptor(element, CpSoftwareClusterBinaryManifestDescriptor(AUTOSAR.getInstance(), "manifest2"))
 
         assert descriptor.getCpSoftwareClusterRef() is None
         assert descriptor.getMetaDataFields() == []

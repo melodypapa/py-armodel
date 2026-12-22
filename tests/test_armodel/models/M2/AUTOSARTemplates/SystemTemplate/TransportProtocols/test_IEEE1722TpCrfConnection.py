@@ -2,6 +2,7 @@ import typing
 from inspect import cleandoc
 from typing import Optional
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Boolean,
     PositiveInteger,
@@ -31,7 +32,7 @@ class TestIEEE1722TpCrfConnection:
         assert issubclass(IEEE1722TpCrfConnection, IEEE1722TpAvConnection)
 
     def test_initialization(self):
-        connection = IEEE1722TpCrfConnection(None, "CrfConn")
+        connection = IEEE1722TpCrfConnection(AUTOSAR.getInstance(), "CrfConn")
         assert connection.getMaxTransitTime() is None
         assert connection.getSduRefs() == []
         assert connection.getBaseFrequency() is None
@@ -41,7 +42,7 @@ class TestIEEE1722TpCrfConnection:
         assert connection.getTimestampInterval() is None
 
     def test_get_set_own_attributes(self):
-        connection = IEEE1722TpCrfConnection(None, "CrfConn")
+        connection = IEEE1722TpCrfConnection(AUTOSAR.getInstance(), "CrfConn")
 
         base_frequency = _pos_int(8000)
         assert connection.setBaseFrequency(base_frequency) is connection

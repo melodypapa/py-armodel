@@ -1,6 +1,7 @@
 import inspect
 import typing
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement, CryptoServiceQueue
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 
@@ -18,15 +19,15 @@ class TestCryptoServiceQueue:
         assert issubclass(CryptoServiceQueue, ARElement)
 
     def test_concrete_instantiation(self):
-        queue = CryptoServiceQueue(None, "CryptoServiceQueue1")
+        queue = CryptoServiceQueue(AUTOSAR.getInstance(), "CryptoServiceQueue1")
         assert queue.getShortName() == "CryptoServiceQueue1"
 
     def test_initialization_defaults(self):
-        queue = CryptoServiceQueue(None, "CryptoServiceQueue1")
+        queue = CryptoServiceQueue(AUTOSAR.getInstance(), "CryptoServiceQueue1")
         assert queue.getQueueSize() is None
 
     def test_get_set_queue_size(self):
-        queue = CryptoServiceQueue(None, "CryptoServiceQueue1")
+        queue = CryptoServiceQueue(AUTOSAR.getInstance(), "CryptoServiceQueue1")
 
         value = PositiveInteger().setValue("32")
         assert queue.setQueueSize(value) is queue
@@ -46,7 +47,7 @@ class TestCryptoServiceQueue:
         assert inspect.cleandoc(CryptoServiceQueue.__doc__) == CLASS_NOTE + "\n\n" + "\n".join(CLASS_CONSTRAINTS)
 
     def test_accessor_docstrings_verbatim(self):
-        queue = CryptoServiceQueue(None, "CryptoServiceQueue1")
+        queue = CryptoServiceQueue(AUTOSAR.getInstance(), "CryptoServiceQueue1")
         for attr, note in NOTES.items():
             getter = getattr(queue, "get" + attr[0].upper() + attr[1:])
             setter = getattr(queue, "set" + attr[0].upper() + attr[1:])

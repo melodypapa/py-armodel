@@ -6,6 +6,7 @@ import ast
 import typing
 from inspect import cleandoc, getsource
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARPackage
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
@@ -291,13 +292,13 @@ class TestDataConstr:
 
     def test_data_constr_initialization(self):
         """Test that a DataConstr object can be initialized with default values."""
-        parent_obj = ARPackage(None, "parent_test")  # Using ARPackage as a concrete ARObject subclass
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")  # Using ARPackage as a concrete ARObject subclass
         data_constr = DataConstr(parent_obj, "test_name")
         assert data_constr.dataConstrRules == []
 
     def test_data_constr_rule_methods(self):
         """Test adding and getting data constraint rules."""
-        parent_obj = ARPackage(None, "parent_test")  # Using ARPackage as a concrete ARObject subclass
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")  # Using ARPackage as a concrete ARObject subclass
         data_constr = DataConstr(parent_obj, "test_name")
         rule = DataConstrRule()
 

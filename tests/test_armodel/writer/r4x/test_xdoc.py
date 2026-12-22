@@ -2,6 +2,7 @@
 
 import xml.etree.ElementTree as ET
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, String, UriString
 from armodel.models.M2.MSR.Documentation.BlockElements import Url
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Xdoc
@@ -12,7 +13,7 @@ XDOC_MEMBERS = ("NUMBER", "STATE", "DATE", "PUBLISHER", "URL", "POSITION")
 
 class TestXdocWriter:
     def test_write_xdoc_emits_all_child_elements_in_sequence_order(self):
-        xdoc = Xdoc(None, "XDOC")
+        xdoc = Xdoc(AUTOSAR.getInstance(), "XDOC")
         xdoc.setDate(DateTime().setValue("2026-09-12"))
         xdoc.setNumber(String().setValue("DOC-1"))
         xdoc.setPosition(String().setValue("section 1"))
@@ -35,7 +36,7 @@ class TestXdocWriter:
         assert written.find("POSITION").text == "section 1"
 
     def test_write_xdoc_omits_absent_members(self):
-        xdoc = Xdoc(None, "XDOC")
+        xdoc = Xdoc(AUTOSAR.getInstance(), "XDOC")
         xdoc.setPublisher(String().setValue("Publisher"))
         parent = ET.Element("PARENT")
 

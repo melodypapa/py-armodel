@@ -6,6 +6,7 @@ Round-trip counterpart: tests/test_armodel/writer/test_referrable.py
 
 import xml.etree.ElementTree as ET
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Referrable, ShortNameFragment
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier
 from armodel.parser.arxml_parser import ARXMLParser
@@ -30,18 +31,16 @@ class TestReadReferrable:
         """
         readReferrable must populate shortNameFragments from the SHORT-NAME-FRAGMENTS wrapper.
         """
-        element = ET.fromstring(
-            f"""<ELEMENT xmlns='{NS}'>
+        element = ET.fromstring(f"""<ELEMENT xmlns='{NS}'>
                 <SHORT-NAME-FRAGMENTS>
                     <SHORT-NAME-FRAGMENT>
                         <ROLE>prefix</ROLE>
                         <FRAGMENT>PFX</FRAGMENT>
                     </SHORT-NAME-FRAGMENT>
                 </SHORT-NAME-FRAGMENTS>
-            </ELEMENT>"""
-        )
+            </ELEMENT>""")
 
-        referrable = _Derived(None, "App")
+        referrable = _Derived(AUTOSAR.getInstance(), "App")
         ARXMLParser().readReferrable(element, referrable)
 
         fragments = referrable.getShortNameFragments()
@@ -56,7 +55,7 @@ class TestReadReferrable:
         """
         element = ET.fromstring(f"<ELEMENT xmlns='{NS}'><SHORT-NAME-FRAGMENTS/></ELEMENT>")
 
-        referrable = _Derived(None, "App")
+        referrable = _Derived(AUTOSAR.getInstance(), "App")
         ARXMLParser().readReferrable(element, referrable)
 
         assert referrable.getShortNameFragments() == []
@@ -67,7 +66,7 @@ class TestReadReferrable:
         """
         element = ET.fromstring(f"<ELEMENT xmlns='{NS}'><SHORT-NAME>App</SHORT-NAME></ELEMENT>")
 
-        referrable = _Derived(None, "App")
+        referrable = _Derived(AUTOSAR.getInstance(), "App")
         ARXMLParser().readReferrable(element, referrable)
 
         assert referrable.getShortNameFragments() == []
@@ -76,7 +75,7 @@ class TestReadReferrable:
         """readARObject must run so the inherited S/T state is read (Rule 0025)."""
         element = ET.fromstring(f"""<ELEMENT xmlns='{NS}' S="cs-1" T="2026-10-11T10:00:00Z"/>""")
 
-        referrable = _Derived(None, "App")
+        referrable = _Derived(AUTOSAR.getInstance(), "App")
         ARXMLParser().readReferrable(element, referrable)
 
         assert referrable.getChecksum().getValue() == "cs-1"
@@ -86,16 +85,14 @@ class TestReadReferrable:
         """
         All SHORT-NAME-FRAGMENT children must be read, in document order.
         """
-        element = ET.fromstring(
-            f"""<ELEMENT xmlns='{NS}'>
+        element = ET.fromstring(f"""<ELEMENT xmlns='{NS}'>
                 <SHORT-NAME-FRAGMENTS>
                     <SHORT-NAME-FRAGMENT><ROLE>prefix</ROLE><FRAGMENT>PFX</FRAGMENT></SHORT-NAME-FRAGMENT>
                     <SHORT-NAME-FRAGMENT><ROLE>suffix</ROLE><FRAGMENT>SFX</FRAGMENT></SHORT-NAME-FRAGMENT>
                 </SHORT-NAME-FRAGMENTS>
-            </ELEMENT>"""
-        )
+            </ELEMENT>""")
 
-        referrable = _Derived(None, "App")
+        referrable = _Derived(AUTOSAR.getInstance(), "App")
         ARXMLParser().readReferrable(element, referrable)
 
         fragments = referrable.getShortNameFragments()

@@ -35,7 +35,7 @@ class TestTDEventCom:
         document.setARRelease("R23-11")
         raised = False
         try:
-            TDEventCom(None, "X")
+            TDEventCom(AUTOSAR.getInstance(), "X")
         except TypeError:
             raised = True
         assert raised, "TDEventCom should be abstract"
@@ -79,7 +79,7 @@ class TestTDEventCycleStart:
         document.setARRelease("R23-11")
         raised = False
         try:
-            TDEventCycleStart(None, "X")
+            TDEventCycleStart(AUTOSAR.getInstance(), "X")
         except TypeError:
             raised = True
         assert raised, "TDEventCycleStart should be abstract"

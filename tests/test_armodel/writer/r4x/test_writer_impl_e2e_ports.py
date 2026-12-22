@@ -176,13 +176,13 @@ class TestWriteCodeDescriptors:
 
 class TestSetMemorySectionOptions:
     def test_set_memory_section_options_empty(self, writer):
-        section = MemorySection(None, "Sec")
+        section = MemorySection(AUTOSAR.getInstance(), "Sec")
         parent = _parent()
         writer.setMemorySectionOptions(parent, section.getOptions())
         assert len(parent) == 0
 
     def test_set_memory_section_options_with_values(self, writer):
-        section = MemorySection(None, "Sec")
+        section = MemorySection(AUTOSAR.getInstance(), "Sec")
         section.addOption(Identifier().setValue("OPT1"))
         section.addOption(Identifier().setValue("OPT2"))
         parent = _parent()

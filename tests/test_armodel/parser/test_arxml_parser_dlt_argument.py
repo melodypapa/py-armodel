@@ -65,7 +65,7 @@ class TestReadDltArgument:
             """,
             root_tag="DLT-ARGUMENT",
         )
-        argument = DltArgument(None, "top_arg")
+        argument = DltArgument(AUTOSAR.getInstance(), "top_arg")
         parser.readDltArgument(element, argument)
         assert argument.getShortName() == "top_arg"
         entries = argument.getDltArgumentEntries()
@@ -88,7 +88,7 @@ class TestReadDltArgument:
             """,
             root_tag="DLT-ARGUMENT",
         )
-        argument = DltArgument(None, "top_arg")
+        argument = DltArgument(AUTOSAR.getInstance(), "top_arg")
         parser.readDltArgument(element, argument)
         assert argument.getDltArgumentEntries() == []
         assert argument.getLength() is None

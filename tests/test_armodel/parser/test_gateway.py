@@ -64,7 +64,7 @@ def _gateway_element(full=True):
 
 class TestReadGateway:
     def test_read_full_gateway(self):
-        gateway = Gateway(None, "Gateway")
+        gateway = Gateway(AUTOSAR.getInstance(), "Gateway")
         ARXMLParser().readGateway(_gateway_element().find("{%s}GATEWAY" % NS), gateway)
 
         assert gateway.getShortName() == "Gateway"
@@ -89,7 +89,7 @@ class TestReadGateway:
         assert signal_mappings[0].getTargetSignalRef().getValue() == "/Cluster/IST_Target"
 
     def test_read_gateway_without_members(self):
-        gateway = Gateway(None, "Gateway")
+        gateway = Gateway(AUTOSAR.getInstance(), "Gateway")
         ARXMLParser().readGateway(_gateway_element(full=False).find("{%s}GATEWAY" % NS), gateway)
 
         assert gateway.getShortName() == "Gateway"

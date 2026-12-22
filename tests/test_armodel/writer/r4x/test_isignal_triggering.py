@@ -76,7 +76,7 @@ def _assert_full_values(triggering: ISignalTriggering):
 
 class TestWriteISignalTriggering:
     def test_write_empty(self):
-        triggering = ISignalTriggering(None, "Triggering1")
+        triggering = ISignalTriggering(AUTOSAR.getInstance(), "Triggering1")
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeISignalTriggering(parent, triggering)
 
@@ -85,7 +85,7 @@ class TestWriteISignalTriggering:
             assert node.find(tag) is None, tag
 
     def test_write_full_child_order_matches_xsd(self):
-        triggering = ISignalTriggering(None, "Triggering1")
+        triggering = ISignalTriggering(AUTOSAR.getInstance(), "Triggering1")
         _populate(triggering)
 
         parent = ET.Element("PARENT")
@@ -96,7 +96,7 @@ class TestWriteISignalTriggering:
         assert [tag for tag in tags if tag in XSD_CHILD_ORDER] == XSD_CHILD_ORDER
 
     def test_write_full_field_values(self):
-        triggering = ISignalTriggering(None, "Triggering1")
+        triggering = ISignalTriggering(AUTOSAR.getInstance(), "Triggering1")
         _populate(triggering)
 
         parent = ET.Element("PARENT")
@@ -118,19 +118,19 @@ class TestWriteISignalTriggering:
         assert node.find("VARIATION-POINT/SHORT-LABEL").text == "vp_label"
 
     def test_round_trip_full(self):
-        triggering = ISignalTriggering(None, "Triggering1")
+        triggering = ISignalTriggering(AUTOSAR.getInstance(), "Triggering1")
         _populate(triggering)
 
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeISignalTriggering(parent, triggering)
 
-        reloaded = ISignalTriggering(None, "Triggering1")
+        reloaded = ISignalTriggering(AUTOSAR.getInstance(), "Triggering1")
         ARXMLParser().readISignalTriggering(_with_ns(parent)[0], reloaded)
 
         _assert_full_values(reloaded)
 
     def test_round_trip_empty_wrapper_list(self):
-        triggering = ISignalTriggering(None, "Triggering1")
+        triggering = ISignalTriggering(AUTOSAR.getInstance(), "Triggering1")
         triggering.setISignalRef(_ref("/AUTOSAR/ISignals/Signal1", "I-SIGNAL"))
 
         parent = ET.Element("PARENT")
@@ -139,7 +139,7 @@ class TestWriteISignalTriggering:
         node = parent.find("I-SIGNAL-TRIGGERING")
         assert node.find("I-SIGNAL-PORT-REFS") is None
 
-        reloaded = ISignalTriggering(None, "Triggering1")
+        reloaded = ISignalTriggering(AUTOSAR.getInstance(), "Triggering1")
         ARXMLParser().readISignalTriggering(_with_ns(parent)[0], reloaded)
 
         assert reloaded.getISignalPortRefs() == []

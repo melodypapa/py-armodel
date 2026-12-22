@@ -786,7 +786,6 @@ class TestLinConfigurableFrame:
         obj = LinConfigurableFrame()
 
         assert isinstance(obj, ARObject)
-        assert obj.parent is None
         assert obj.getFrameRef() is None
         assert obj.getMessageId() is None
 
@@ -877,7 +876,6 @@ class TestLinOrderedConfigurableFrame:
         obj = LinOrderedConfigurableFrame()
 
         assert isinstance(obj, ARObject)
-        assert obj.parent is None
         assert obj.getFrameRef() is None
         assert obj.getIndex() is None
 
@@ -970,7 +968,6 @@ class TestLinSlaveConfig:
         obj = LinSlaveConfig()
 
         assert isinstance(obj, ARObject)
-        assert obj.parent is None
         assert obj.getConfiguredNad() is None
         assert obj.getFunctionId() is None
         assert obj.getIdent() is None

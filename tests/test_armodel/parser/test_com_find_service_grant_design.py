@@ -2,6 +2,7 @@
 (XSD-only legacy; last live release R22-11, removed in R23-11).
 """
 
+from armodel import AUTOSAR
 from tests.test_armodel.parser._helpers import _snip
 
 
@@ -21,7 +22,6 @@ class TestReadRPortPrototypeInExecutableInstanceRef:
 
 class TestReadComFindServiceGrantDesign:
     def test_reads_design_with_iref(self, parser):
-        from armodel import AUTOSAR
 
         d = AUTOSAR.getInstance()
         d.clear()
@@ -41,7 +41,6 @@ class TestReadComFindServiceGrantDesign:
         assert design.getRequiredServicePort().getTargetRPortPrototype().getValue() == "/A/Port"
 
     def test_empty_leaves_unset(self, parser):
-        from armodel import AUTOSAR
 
         d = AUTOSAR.getInstance()
         d.clear()

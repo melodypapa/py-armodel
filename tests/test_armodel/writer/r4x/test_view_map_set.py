@@ -45,7 +45,7 @@ class TestWriteViewMapSet:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        view_map_set = ViewMapSet(None, "MyViewMapSet")
+        view_map_set = ViewMapSet(AUTOSAR.getInstance(), "MyViewMapSet")
         view_map_set.createViewMap("Map1")
         view_map_set.createViewMap("Map2")
 
@@ -65,7 +65,7 @@ class TestWriteViewMapSet:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        view_map_set = ViewMapSet(None, "MyViewMapSet")
+        view_map_set = ViewMapSet(AUTOSAR.getInstance(), "MyViewMapSet")
         writer.writeViewMapSet(element, view_map_set)
 
         view_map_set_tag = element.find("VIEW-MAP-SET")
@@ -113,7 +113,7 @@ class TestWriteViewMap:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        view_map = ViewMap(None, "Map1")
+        view_map = ViewMap(AUTOSAR.getInstance(), "Map1")
         view_map.setRole(Identifier().setValue("AR_SystemDescription_SystemExtract"))
         view_map.addFirstElementRef(_ref("COLLECTION", "/AUTOSAR/FirstColl"))
         view_map.addSecondElementRef(_ref("COLLECTION", "/AUTOSAR/SecondColl"))
@@ -133,7 +133,7 @@ class TestWriteViewMap:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        view_map = ViewMap(None, "Map1")
+        view_map = ViewMap(AUTOSAR.getInstance(), "Map1")
         writer.writeViewMap(element, view_map)
 
         view_map_tag = element.find("VIEW-MAP")

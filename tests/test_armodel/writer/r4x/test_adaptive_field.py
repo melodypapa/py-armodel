@@ -30,7 +30,7 @@ def writer():
 
 
 def _field() -> Field:
-    field = Field(None, "field")
+    field = Field(AUTOSAR.getInstance(), "field")
     field.setHasGetter(Boolean().setValue(True))
     field.setHasNotifier(Boolean().setValue(False))
     field.setHasSetter(Boolean().setValue(True))
@@ -49,7 +49,7 @@ class TestWriteField:
 
     def test_write_absent_flags_omit_elements(self, writer):
         element = ET.Element("PARENT")
-        writer.writeFieldContent(element, Field(None, "field"))
+        writer.writeFieldContent(element, Field(AUTOSAR.getInstance(), "field"))
 
         assert [c.tag for c in element] == ["SHORT-NAME"]
 
@@ -62,7 +62,7 @@ class TestWriteField:
         xml_text = ET.tostring(parent, encoding="unicode")
         reparsed = ET.fromstring(xml_text.replace("PARENT", "PARENT xmlns='%s'" % NS, 1))
 
-        field_2 = Field(None, "field")
+        field_2 = Field(AUTOSAR.getInstance(), "field")
         ARXMLParser().readField(reparsed, field_2)
         assert field_2.getHasGetter().getValue() is True
         assert field_2.getHasNotifier().getValue() is False

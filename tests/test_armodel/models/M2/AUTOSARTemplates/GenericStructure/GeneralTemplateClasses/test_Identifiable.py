@@ -125,6 +125,22 @@ class TestReferrable:
 
         return ConcreteReferrable(ar_root, "TestReferrable")
 
+    def test_rejects_none_parent(self):
+        class ConcreteReferrable(Referrable):
+            def __init__(self, parent, short_name):
+                super().__init__(parent, short_name)
+
+        with pytest.raises(TypeError, match="non-None parent"):
+            ConcreteReferrable(None, "X")
+
+    def test_rejects_none_short_name(self):
+        class ConcreteReferrable(Referrable):
+            def __init__(self, parent, short_name):
+                super().__init__(parent, short_name)
+
+        with pytest.raises(TypeError, match="non-None short name"):
+            ConcreteReferrable(AUTOSAR.getInstance().createARPackage("P"), None)
+
     def test_class_docstring_verbatim(self):
         """
         Test that the class docstring is the Table 4.10 Note verbatim.
@@ -300,18 +316,17 @@ class TestReferrable:
         with pytest.raises(TypeError, match="PlainARObject"):
             _ = obj.fullName
 
-    def test_fullName_rejects_none_parent(self):
+    def test_fullName_with_document_root_parent(self):
         """
-        Test that a None parent raises the same clear TypeError instead of an AttributeError.
+        A document-root parent is a valid fullName anchor.
         """
 
         class ConcreteReferrable(Referrable):
             def __init__(self, parent, short_name):
                 super().__init__(parent, short_name)
 
-        obj = ConcreteReferrable(None, "TestName")
-        with pytest.raises(TypeError, match="NoneType"):
-            _ = obj.fullName
+        obj = ConcreteReferrable(AUTOSAR.getInstance(), "TestName")
+        assert obj.fullName == "/TestName"
 
     def test_full_name_alias_is_deprecated(self):
         """

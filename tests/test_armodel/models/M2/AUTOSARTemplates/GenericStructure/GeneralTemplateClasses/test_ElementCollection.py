@@ -157,7 +157,7 @@ class TestCollectableElement:
         """
 
         class ConcreteCollectableElement(CollectableElement):
-            def __init__(self, parent=None, short_name="test"):
+            def __init__(self, parent=AUTOSAR.getInstance(), short_name="test"):
                 super().__init__(parent, short_name)
 
         obj = ConcreteCollectableElement()
@@ -181,7 +181,7 @@ class TestCollectableElement:
         """
 
         class ConcreteCollectableElement(CollectableElement):
-            def __init__(self, parent=None, short_name="test"):
+            def __init__(self, parent=AUTOSAR.getInstance(), short_name="test"):
                 super().__init__(parent, short_name)
 
         obj = ConcreteCollectableElement()
@@ -210,7 +210,7 @@ class TestCollectableElement:
         """
 
         class ConcreteCollectableElement(CollectableElement):
-            def __init__(self, parent=None, short_name="test"):
+            def __init__(self, parent=AUTOSAR.getInstance(), short_name="test"):
                 super().__init__(parent, short_name)
 
         obj = ConcreteCollectableElement()
@@ -243,7 +243,7 @@ class TestCollectableElement:
         """
 
         class ConcreteCollectableElement(CollectableElement):
-            def __init__(self, parent=None, short_name="test"):
+            def __init__(self, parent=AUTOSAR.getInstance(), short_name="test"):
                 super().__init__(parent, short_name)
 
         obj = ConcreteCollectableElement()
@@ -268,7 +268,7 @@ class TestCollectableElement:
         """
 
         class ConcreteCollectableElement(CollectableElement):
-            def __init__(self, parent=None, short_name="test"):
+            def __init__(self, parent=AUTOSAR.getInstance(), short_name="test"):
                 super().__init__(parent, short_name)
 
         obj = ConcreteCollectableElement()
@@ -296,7 +296,7 @@ class TestCollectableElement:
         """
 
         class ConcreteCollectableElement(CollectableElement):
-            def __init__(self, parent=None, short_name="test"):
+            def __init__(self, parent=AUTOSAR.getInstance(), short_name="test"):
                 super().__init__(parent, short_name)
 
         obj = ConcreteCollectableElement()
@@ -326,7 +326,7 @@ class TestCollectableElement:
         """
 
         class ConcreteCollectableElement(CollectableElement):
-            def __init__(self, parent=None, short_name="test"):
+            def __init__(self, parent=AUTOSAR.getInstance(), short_name="test"):
                 super().__init__(parent, short_name)
 
         obj = ConcreteCollectableElement()
@@ -361,7 +361,7 @@ class TestCollectableElement:
         """
 
         class ConcreteCollectableElement(CollectableElement):
-            def __init__(self, parent=None, short_name="test"):
+            def __init__(self, parent=AUTOSAR.getInstance(), short_name="test"):
                 super().__init__(parent, short_name)
 
         obj = ConcreteCollectableElement()
@@ -379,7 +379,7 @@ class TestCollectableElement:
         """
 
         class ConcreteCollectableElement(CollectableElement):
-            def __init__(self, parent=None, short_name="test"):
+            def __init__(self, parent=AUTOSAR.getInstance(), short_name="test"):
                 super().__init__(parent, short_name)
 
         obj = ConcreteCollectableElement()
@@ -457,7 +457,7 @@ class TestCollectableElement:
         """
 
         class ConcreteCollectableElement(CollectableElement):
-            def __init__(self, parent=None, short_name="test"):
+            def __init__(self, parent=AUTOSAR.getInstance(), short_name="test"):
                 super().__init__(parent, short_name)
 
         obj = ConcreteCollectableElement()
@@ -486,7 +486,7 @@ class TestCollectableElement:
         """
 
         class ConcreteCollectableElement(CollectableElement):
-            def __init__(self, parent=None, short_name="test"):
+            def __init__(self, parent=AUTOSAR.getInstance(), short_name="test"):
                 super().__init__(parent, short_name)
 
         obj = ConcreteCollectableElement()

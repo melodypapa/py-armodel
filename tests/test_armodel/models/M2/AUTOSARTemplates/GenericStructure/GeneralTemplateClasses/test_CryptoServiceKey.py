@@ -1,6 +1,7 @@
 import inspect
 import typing
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import TextValueSpecification, ValueSpecification
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement, CryptoServiceKey
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
@@ -31,11 +32,11 @@ class TestCryptoServiceKey:
         assert issubclass(CryptoServiceKey, ARElement)
 
     def test_concrete_instantiation(self):
-        key = CryptoServiceKey(None, "CryptoServiceKey1")
+        key = CryptoServiceKey(AUTOSAR.getInstance(), "CryptoServiceKey1")
         assert key.getShortName() == "CryptoServiceKey1"
 
     def test_initialization_defaults(self):
-        key = CryptoServiceKey(None, "CryptoServiceKey1")
+        key = CryptoServiceKey(AUTOSAR.getInstance(), "CryptoServiceKey1")
         assert key.getAlgorithmFamily() is None
         assert key.getDevelopmentValue() is None
         assert key.getKeyGeneration() is None
@@ -43,7 +44,7 @@ class TestCryptoServiceKey:
         assert key.getLength() is None
 
     def test_get_set_algorithm_family(self):
-        key = CryptoServiceKey(None, "CryptoServiceKey1")
+        key = CryptoServiceKey(AUTOSAR.getInstance(), "CryptoServiceKey1")
 
         value = String().setValue("AES")
         assert key.setAlgorithmFamily(value) is key
@@ -53,7 +54,7 @@ class TestCryptoServiceKey:
         assert key.getAlgorithmFamily() is value
 
     def test_get_set_development_value(self):
-        key = CryptoServiceKey(None, "CryptoServiceKey1")
+        key = CryptoServiceKey(AUTOSAR.getInstance(), "CryptoServiceKey1")
 
         value = TextValueSpecification().setValue(VerbatimString().setValue("0xAFFE"))
         assert key.setDevelopmentValue(value) is key
@@ -64,7 +65,7 @@ class TestCryptoServiceKey:
         assert key.getDevelopmentValue() is value
 
     def test_get_set_key_generation(self):
-        key = CryptoServiceKey(None, "CryptoServiceKey1")
+        key = CryptoServiceKey(AUTOSAR.getInstance(), "CryptoServiceKey1")
 
         value = CryptoServiceKeyGenerationEnum().setValue(CryptoServiceKeyGenerationEnum.KEY_DERIVATION)
         assert key.setKeyGeneration(value) is key
@@ -74,7 +75,7 @@ class TestCryptoServiceKey:
         assert key.getKeyGeneration() is value
 
     def test_get_set_key_storage_type(self):
-        key = CryptoServiceKey(None, "CryptoServiceKey1")
+        key = CryptoServiceKey(AUTOSAR.getInstance(), "CryptoServiceKey1")
 
         value = String().setValue("LOCAL")
         assert key.setKeyStorageType(value) is key
@@ -84,7 +85,7 @@ class TestCryptoServiceKey:
         assert key.getKeyStorageType() is value
 
     def test_get_set_length(self):
-        key = CryptoServiceKey(None, "CryptoServiceKey1")
+        key = CryptoServiceKey(AUTOSAR.getInstance(), "CryptoServiceKey1")
 
         value = PositiveInteger().setValue("256")
         assert key.setLength(value) is key
@@ -112,7 +113,7 @@ class TestCryptoServiceKey:
         assert inspect.cleandoc(CryptoServiceKey.__doc__) == CLASS_NOTE + "\n\n" + "\n".join(CLASS_CONSTRAINTS)
 
     def test_accessor_docstrings_verbatim(self):
-        key = CryptoServiceKey(None, "CryptoServiceKey1")
+        key = CryptoServiceKey(AUTOSAR.getInstance(), "CryptoServiceKey1")
         for attr, note in NOTES.items():
             getter = getattr(key, "get" + attr[0].upper() + attr[1:])
             setter = getattr(key, "set" + attr[0].upper() + attr[1:])

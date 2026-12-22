@@ -58,7 +58,7 @@ class TestReadDltLogChannel:
             """,
             root_tag="DLT-LOG-CHANNEL",
         )
-        channel = DltLogChannel(None, "channel_one")
+        channel = DltLogChannel(AUTOSAR.getInstance(), "channel_one")
         parser.readDltLogChannel(element, channel)
         assert channel.getShortName() == "channel_one"
         context_refs = channel.getApplicationContextRefs()
@@ -87,7 +87,7 @@ class TestReadDltLogChannel:
             """,
             root_tag="DLT-LOG-CHANNEL",
         )
-        channel = DltLogChannel(None, "channel_empty")
+        channel = DltLogChannel(AUTOSAR.getInstance(), "channel_empty")
         parser.readDltLogChannel(element, channel)
         assert channel.getApplicationContextRefs() == []
         assert channel.getDefaultTraceState() is None

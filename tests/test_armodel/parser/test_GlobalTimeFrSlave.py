@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import GlobalTimeFrSlave
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -42,7 +43,7 @@ class TestReadGlobalTimeFrSlave:
             "</GLOBAL-TIME-FR-SLAVE>" % NS
         )
 
-        slave = parser.readGlobalTimeFrSlave(element, GlobalTimeFrSlave(None, "frSlave"))
+        slave = parser.readGlobalTimeFrSlave(element, GlobalTimeFrSlave(AUTOSAR.getInstance(), "frSlave"))
 
         assert slave.getShortName() == "frSlave"
         assert slave.getUuid().getValue() == "5e6f7a8b-9c0d-4bcc-ddee-4a5b6c7d8e9f"
@@ -58,7 +59,7 @@ class TestReadGlobalTimeFrSlave:
         """
         element = ET.fromstring("<GLOBAL-TIME-FR-SLAVE xmlns='%s'></GLOBAL-TIME-FR-SLAVE>" % NS)
 
-        slave = parser.readGlobalTimeFrSlave(element, GlobalTimeFrSlave(None, "frSlave"))
+        slave = parser.readGlobalTimeFrSlave(element, GlobalTimeFrSlave(AUTOSAR.getInstance(), "frSlave"))
 
         assert slave.getCrcValidated() is None
         assert slave.getSequenceCounterJumpWidth() is None

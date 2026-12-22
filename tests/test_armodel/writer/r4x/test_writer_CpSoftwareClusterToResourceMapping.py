@@ -42,7 +42,7 @@ def _ref(value: str, dest: str) -> RefType:
 
 
 def _new_mapping(short_name: str = "mapping1") -> CpSoftwareClusterToResourceMapping:
-    mapping = CpSoftwareClusterToResourceMapping(None, short_name)
+    mapping = CpSoftwareClusterToResourceMapping(AUTOSAR.getInstance(), short_name)
 
     mapping.setProviderRef(_ref("/Clusters/ProvidingCluster", "CP-SOFTWARE-CLUSTER"))
     mapping.addRequesterRef(_ref("/Clusters/RequestingClusterA", "CP-SOFTWARE-CLUSTER"))
@@ -93,7 +93,7 @@ class TestWriteCpSoftwareClusterToResourceMapping:
         A mapping without members emits no reference elements and no REQUESTER-REFS wrapper.
         """
         element = ET.Element("CP-SOFTWARE-CLUSTER-TO-RESOURCE-MAPPING")
-        writer.writeCpSoftwareClusterToResourceMapping(element, CpSoftwareClusterToResourceMapping(None, "mapping2"))
+        writer.writeCpSoftwareClusterToResourceMapping(element, CpSoftwareClusterToResourceMapping(AUTOSAR.getInstance(), "mapping2"))
 
         tags = [child.tag for child in element]
         assert tags == ["SHORT-NAME"]
@@ -105,7 +105,7 @@ class TestCpSoftwareClusterToResourceMappingRoundTrip:
         Write -> serialize -> re-parse through the CpSoftwareClusterMappingSet parent
         dispatch keeps every field value.
         """
-        mapping_set = CpSoftwareClusterMappingSet(None, "mapping_set")
+        mapping_set = CpSoftwareClusterMappingSet(AUTOSAR.getInstance(), "mapping_set")
         mapping_set.createSoftwareClusterToResourceMapping("scr_mapping")
         mapping = mapping_set.getSoftwareClusterToResourceMappings()[0]
         populated = _new_mapping("scr_mapping")
@@ -119,7 +119,7 @@ class TestCpSoftwareClusterToResourceMappingRoundTrip:
         xml = ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1)
         root = ET.fromstring(xml)
 
-        reloaded = CpSoftwareClusterMappingSet(None, "mapping_set")
+        reloaded = CpSoftwareClusterMappingSet(AUTOSAR.getInstance(), "mapping_set")
         parser.readCpSoftwareClusterMappingSet(root[0], reloaded)
 
         scr_mappings = reloaded.getSoftwareClusterToResourceMappings()
@@ -160,21 +160,21 @@ class TestCpSoftwareClusterToResourceMappingRoundTrip:
         mappings emits no SOFTWARE-CLUSTER-TO-RESOURCE-MAPPINGS wrapper, and a mapping
         without members re-parses to unset fields.
         """
-        mapping_set = CpSoftwareClusterMappingSet(None, "mapping_set")
+        mapping_set = CpSoftwareClusterMappingSet(AUTOSAR.getInstance(), "mapping_set")
         parent = ET.Element("PARENT")
         writer.writeCpSoftwareClusterMappingSet(parent, mapping_set)
         xml = ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1)
         root = ET.fromstring(xml)
 
-        reloaded = CpSoftwareClusterMappingSet(None, "mapping_set")
+        reloaded = CpSoftwareClusterMappingSet(AUTOSAR.getInstance(), "mapping_set")
         parser.readCpSoftwareClusterMappingSet(root[0], reloaded)
         assert reloaded.getSoftwareClusterToResourceMappings() == []
 
         element = ET.Element("CP-SOFTWARE-CLUSTER-TO-RESOURCE-MAPPING")
-        writer.writeCpSoftwareClusterToResourceMapping(element, CpSoftwareClusterToResourceMapping(None, "mapping2"))
+        writer.writeCpSoftwareClusterToResourceMapping(element, CpSoftwareClusterToResourceMapping(AUTOSAR.getInstance(), "mapping2"))
         xml = ET.tostring(element).decode("utf-8").replace("<CP-SOFTWARE-CLUSTER-TO-RESOURCE-MAPPING>", "<CP-SOFTWARE-CLUSTER-TO-RESOURCE-MAPPING xmlns='%s'>" % NS, 1)
         parsed_element = ET.fromstring(xml)
-        mapping = parser.readCpSoftwareClusterToResourceMapping(parsed_element, CpSoftwareClusterToResourceMapping(None, "mapping2"))
+        mapping = parser.readCpSoftwareClusterToResourceMapping(parsed_element, CpSoftwareClusterToResourceMapping(AUTOSAR.getInstance(), "mapping2"))
         assert mapping.getProviderRef() is None
         assert mapping.getRequesterRefs() == []
         assert mapping.getServiceResourceRef() is None

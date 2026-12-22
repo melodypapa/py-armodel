@@ -8,6 +8,7 @@ Spec: AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 11.5, p.901
 import inspect
 import typing
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import (
     ARElement,
     CpSoftwareClusterResourcePool,
@@ -32,7 +33,7 @@ class TestCpSoftwareClusterResourcePool:
     RESOURCE_NOTE = "This aggregation represents the collection of resources in the enclosing resource pool. Stereotypes: atpSplitable Tags: atp.Splitkey=resource.shortName"
 
     def _create_pool(self) -> CpSoftwareClusterResourcePool:
-        return CpSoftwareClusterResourcePool(None, "Pool1")
+        return CpSoftwareClusterResourcePool(AUTOSAR.getInstance(), "Pool1")
 
     def test_is_arelement_subclass(self):
         """

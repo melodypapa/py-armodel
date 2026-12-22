@@ -174,7 +174,7 @@ class TestWriteProvidedServiceInstance:
 
 class TestWriteSoConIPduIdentifier:
     def test_write_and_read_back_so_con_ipdu_identifier(self, writer, parser):
-        identifier = SoConIPduIdentifier(parent=None, short_name="ipdu_id1")
+        identifier = SoConIPduIdentifier(parent=AUTOSAR.getInstance(), short_name="ipdu_id1")
         header_id = PositiveInteger()
         header_id.setValue("4")
         timeout = TimeValue()
@@ -202,7 +202,7 @@ class TestWriteSoConIPduIdentifier:
         assert triggering_ref.text == "/PduTriggerings/pt1"
         assert triggering_ref.get("DEST") == "PDU-TRIGGERING"
 
-        recovered = SoConIPduIdentifier(parent=None, short_name="ipdu_id1")
+        recovered = SoConIPduIdentifier(parent=AUTOSAR.getInstance(), short_name="ipdu_id1")
         parser.readSoConIPduIdentifier(element, recovered)
         assert recovered.getHeaderId().getValue() == 4
         assert recovered.getPduCollectionPduTimeout().getValue() == 0.5
@@ -212,7 +212,7 @@ class TestWriteSoConIPduIdentifier:
         assert recovered.getPduTriggeringRef().getDest() == "PDU-TRIGGERING"
 
     def test_write_so_con_ipdu_identifier_empty_omits_elements(self, writer, parser):
-        identifier = SoConIPduIdentifier(parent=None, short_name="ipdu_id1")
+        identifier = SoConIPduIdentifier(parent=AUTOSAR.getInstance(), short_name="ipdu_id1")
 
         parent = _parent()
         writer.writeSoConIPduIdentifier(parent, identifier)
@@ -224,7 +224,7 @@ class TestWriteSoConIPduIdentifier:
         assert element.find(f"{{{NS}}}PDU-COLLECTION-TRIGGER") is None
         assert element.find(f"{{{NS}}}PDU-TRIGGERING-REF") is None
 
-        recovered = SoConIPduIdentifier(parent=None, short_name="ipdu_id1")
+        recovered = SoConIPduIdentifier(parent=AUTOSAR.getInstance(), short_name="ipdu_id1")
         parser.readSoConIPduIdentifier(element, recovered)
         assert recovered.getHeaderId() is None
         assert recovered.getPduCollectionPduTimeout() is None
@@ -235,7 +235,7 @@ class TestWriteSoConIPduIdentifier:
 
 class TestWriteEventHandler:
     def test_write_and_read_back_event_handler(self, writer, parser):
-        handler = EventHandler(parent=None, short_name="eh1")
+        handler = EventHandler(parent=AUTOSAR.getInstance(), short_name="eh1")
         group_ref = RefType()
         group_ref.setDest("CONSUMED-EVENT-GROUP")
         group_ref.setValue("/ceg1")
@@ -269,7 +269,7 @@ class TestWriteEventHandler:
         control_type_tag = element.find(f"{{{NS}}}PDU-ACTIVATION-ROUTING-GROUPS/{{{NS}}}PDU-ACTIVATION-ROUTING-GROUP/{{{NS}}}EVENT-GROUP-CONTROL-TYPE")
         assert control_type_tag.text == "ACTIVATION-MULTICAST"
 
-        recovered = EventHandler(parent=None, short_name="eh1")
+        recovered = EventHandler(parent=AUTOSAR.getInstance(), short_name="eh1")
         parser.readEventHandler(element, recovered)
         assert [r.getValue() for r in recovered.getConsumedEventGroupRefs()] == ["/ceg1"]
         assert recovered.getEventGroupIdentifier().getValue() == 1
@@ -281,7 +281,7 @@ class TestWriteEventHandler:
         assert recovered.getSdServerEgTimingConfigRef().getValue() == "/timing1"
 
     def test_write_event_handler_empty_omits_elements(self, writer, parser):
-        handler = EventHandler(parent=None, short_name="eh1")
+        handler = EventHandler(parent=AUTOSAR.getInstance(), short_name="eh1")
 
         parent = _parent()
         writer.writeEventHandler(parent, handler)

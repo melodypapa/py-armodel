@@ -134,7 +134,7 @@ class TestCouplingPortFifoShaperRoundTrip:
         element = ET.fromstring(
             "<COUPLING-PORT-FIFO xmlns='%s'><SHORT-NAME>Fifo1</SHORT-NAME>" "<SHAPER><NO-SUCH-SHAPER><SHORT-NAME>Shaper1</SHORT-NAME></NO-SUCH-SHAPER></SHAPER>" "</COUPLING-PORT-FIFO>" % NS
         )
-        fifo = CouplingPortFifo(None, "Fifo1")
+        fifo = CouplingPortFifo(AUTOSAR.getInstance(), "Fifo1")
         parser.readCouplingPortFifo(element, fifo)
         assert fifo.getShaper() is None
         assert fifo.getShaper() is None

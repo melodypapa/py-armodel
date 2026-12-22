@@ -40,7 +40,7 @@ def parser():
 
 
 def _new_props_set():
-    props_set = TransformationPropsSet(None, "tps")
+    props_set = TransformationPropsSet(AUTOSAR.getInstance(), "tps")
     props_set.setUuid(String().setValue("5e6f7a8b-9c0d-4bcc-ddee-4a5b6c7d8e9f"))
     someip_props = props_set.createSOMEIPTransformationProps("someipProps")
     someip_props.setAlignment(PositiveInteger().setValue(8))
@@ -79,7 +79,7 @@ class TestWriteTransformationPropsSet:
         A set without transformation props emits no TRANSFORMATION-PROPSS wrapper.
         """
         parent = ET.Element("AR-PACKAGE")
-        writer.writeTransformationPropsSet(parent, TransformationPropsSet(None, "tps"))
+        writer.writeTransformationPropsSet(parent, TransformationPropsSet(AUTOSAR.getInstance(), "tps"))
 
         element = parent[0]
         assert element.find("TRANSFORMATION-PROPSS") is None
@@ -96,7 +96,7 @@ class TestTransformationPropsSetRoundTrip:
         xml = ET.tostring(parent[0], encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
-        props_set = parser.readTransformationPropsSet(parsed_element, TransformationPropsSet(None, "tps"))
+        props_set = parser.readTransformationPropsSet(parsed_element, TransformationPropsSet(AUTOSAR.getInstance(), "tps"))
 
         assert props_set.getShortName() == "tps"
         assert props_set.getUuid().getValue() == "5e6f7a8b-9c0d-4bcc-ddee-4a5b6c7d8e9f"

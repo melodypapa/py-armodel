@@ -2,6 +2,7 @@ import inspect
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import (
     ContainedIPduProps,
     IPdu,
@@ -26,15 +27,15 @@ class TestIPdu:
 
     def test_abstract(self):
         with pytest.raises(TypeError):
-            IPdu(None, "IPdu1")
+            IPdu(AUTOSAR.getInstance(), "IPdu1")
 
     def test_initialization_defaults(self):
-        ipdu = ConcreteIPdu(None, "IPdu1")
+        ipdu = ConcreteIPdu(AUTOSAR.getInstance(), "IPdu1")
         assert ipdu.getShortName() == "IPdu1"
         assert ipdu.getContainedIPduProps() is None
 
     def test_get_set_contained_ipdu_props(self):
-        ipdu = ConcreteIPdu(None, "IPdu1")
+        ipdu = ConcreteIPdu(AUTOSAR.getInstance(), "IPdu1")
 
         props = ContainedIPduProps()
         assert ipdu.setContainedIPduProps(props) is ipdu
@@ -46,7 +47,7 @@ class TestIPdu:
         assert inspect.cleandoc(IPdu.__doc__) == CLASS_NOTE
 
     def test_accessor_docstrings_verbatim(self):
-        ipdu = ConcreteIPdu(None, "IPdu1")
+        ipdu = ConcreteIPdu(AUTOSAR.getInstance(), "IPdu1")
         pairs = (("getContainedIPduProps", "setContainedIPduProps", "containedIPduProps"),)
         for getter_name, mutator_name, key in pairs:
             getter = getattr(ipdu, getter_name)

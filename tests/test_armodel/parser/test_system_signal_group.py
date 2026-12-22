@@ -33,7 +33,7 @@ def reset_autosar():
 
 class TestReadSystemSignalGroup:
     def test_read_full(self):
-        group = SystemSignalGroup(None, "SigGroup1")
+        group = SystemSignalGroup(AUTOSAR.getInstance(), "SigGroup1")
         ARXMLParser().readSystemSignalGroup(ET.fromstring(FULL_XML), group)
 
         assert group.getShortName() == "SigGroup1"
@@ -49,7 +49,7 @@ class TestReadSystemSignalGroup:
         assert group.getTransformingSystemSignalRef().getDest() == "SYSTEM-SIGNAL"
 
     def test_read_minimal(self):
-        group = SystemSignalGroup(None, "SigGroup1")
+        group = SystemSignalGroup(AUTOSAR.getInstance(), "SigGroup1")
         element = ET.fromstring(f"<SYSTEM-SIGNAL-GROUP xmlns='{NS}'><SHORT-NAME>SigGroup1</SHORT-NAME></SYSTEM-SIGNAL-GROUP>")
         ARXMLParser().readSystemSignalGroup(element, group)
 
@@ -58,7 +58,7 @@ class TestReadSystemSignalGroup:
         assert group.getTransformingSystemSignalRef() is None
 
     def test_read_empty_wrapper_list(self):
-        group = SystemSignalGroup(None, "SigGroup1")
+        group = SystemSignalGroup(AUTOSAR.getInstance(), "SigGroup1")
         element = ET.fromstring(f"<SYSTEM-SIGNAL-GROUP xmlns='{NS}'>" "<SHORT-NAME>SigGroup1</SHORT-NAME>" "<SYSTEM-SIGNAL-REFS/>" "</SYSTEM-SIGNAL-GROUP>")
         ARXMLParser().readSystemSignalGroup(element, group)
 

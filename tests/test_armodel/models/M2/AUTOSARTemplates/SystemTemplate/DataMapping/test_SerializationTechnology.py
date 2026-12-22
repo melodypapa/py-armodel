@@ -4,6 +4,7 @@ Table 6.143, p.292; R23-11 XSD SERIALIZATION-TECHNOLOGY, atp.Status="removed")."
 import inspect
 import typing
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import SerializationTechnology
@@ -43,13 +44,13 @@ class TestSerializationTechnology:
         assert issubclass(SerializationTechnology, ARElement)
 
     def test_initialization(self):
-        tech = SerializationTechnology(None, "Tech1")
+        tech = SerializationTechnology(AUTOSAR.getInstance(), "Tech1")
         assert tech.getShortName() == "Tech1"
         assert tech.getProtocol() is None
         assert tech.getVersion() is None
 
     def test_get_set_protocol(self):
-        tech = SerializationTechnology(None, "Tech1")
+        tech = SerializationTechnology(AUTOSAR.getInstance(), "Tech1")
         value = _string("SOMEIP")
         assert tech.setProtocol(value) is tech
         assert tech.getProtocol() is value
@@ -58,7 +59,7 @@ class TestSerializationTechnology:
         assert tech.getProtocol() is value
 
     def test_get_set_version(self):
-        tech = SerializationTechnology(None, "Tech1")
+        tech = SerializationTechnology(AUTOSAR.getInstance(), "Tech1")
         value = _string("1.0")
         assert tech.setVersion(value) is tech
         assert tech.getVersion() is value

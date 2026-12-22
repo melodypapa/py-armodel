@@ -112,7 +112,7 @@ class TestWriteIEEE1722TpAafConnection:
     """Tests for writeIEEE1722TpAafConnection handler (R23-11 IEEE1722TpAafConnection, Table 6.280, p.643)."""
 
     def test_children_in_xsd_order(self, writer):
-        connection = _fill_connection(IEEE1722TpAafConnection(None, "AafStream"))
+        connection = _fill_connection(IEEE1722TpAafConnection(AUTOSAR.getInstance(), "AafStream"))
 
         parent = _parent()
         writer.writeIEEE1722TpAafConnection(parent, connection)
@@ -122,7 +122,7 @@ class TestWriteIEEE1722TpAafConnection:
         assert child_tags == XSD_CHILD_ORDER
 
     def test_field_values_in_xml(self, writer):
-        connection = _fill_connection(IEEE1722TpAafConnection(None, "AafStream"))
+        connection = _fill_connection(IEEE1722TpAafConnection(AUTOSAR.getInstance(), "AafStream"))
 
         parent = _parent()
         writer.writeIEEE1722TpAafConnection(parent, connection)
@@ -139,7 +139,7 @@ class TestWriteIEEE1722TpAafConnection:
         assert child.find("STREAMS-PER-FRAME").text == "4"
 
     def test_empty_connection_writes_only_identifiable(self, writer):
-        connection = IEEE1722TpAafConnection(None, "AafStream")
+        connection = IEEE1722TpAafConnection(AUTOSAR.getInstance(), "AafStream")
 
         parent = _parent()
         writer.writeIEEE1722TpAafConnection(parent, connection)
@@ -148,13 +148,13 @@ class TestWriteIEEE1722TpAafConnection:
         assert [element.tag for element in child] == ["SHORT-NAME"]
 
     def test_round_trip(self, writer, parser):
-        connection = _fill_connection(IEEE1722TpAafConnection(None, "AafStream"))
+        connection = _fill_connection(IEEE1722TpAafConnection(AUTOSAR.getInstance(), "AafStream"))
 
         parent = _parent()
         writer.writeIEEE1722TpAafConnection(parent, connection)
         element = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))[0]
 
-        reloaded = IEEE1722TpAafConnection(None, "AafStream")
+        reloaded = IEEE1722TpAafConnection(AUTOSAR.getInstance(), "AafStream")
         parser.readIEEE1722TpAafConnection(element, reloaded)
         assert reloaded.getMaxTransitTime().getValue() == 0.002
         assert reloaded.getSduRefs()[0].getValue() == "/Pkgs/Pt1"

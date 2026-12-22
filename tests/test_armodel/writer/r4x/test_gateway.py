@@ -36,7 +36,7 @@ def _ref(dest, value):
 
 
 def _full_gateway() -> Gateway:
-    gateway = Gateway(None, "Gateway")
+    gateway = Gateway(AUTOSAR.getInstance(), "Gateway")
     gateway.setEcuRef(_ref("ECU-INSTANCE", "/EcuTest/GatewayEcu"))
 
     frame_mapping = FrameMapping()
@@ -89,7 +89,7 @@ class TestWriteGateway:
         assert signal_mapping.find("TARGET-SIGNAL-REF").text == "/Cluster/ISignalTriggering_Target"
 
     def test_write_omits_empty_wrappers(self):
-        gateway = Gateway(None, "Gateway")
+        gateway = Gateway(AUTOSAR.getInstance(), "Gateway")
         gateway.setEcuRef(_ref("ECU-INSTANCE", "/EcuTest/GatewayEcu"))
 
         parent = ET.Element("PARENT")
@@ -108,7 +108,7 @@ class TestWriteGateway:
         ARXMLWriterR4_0_3().writeGateway(parent, _full_gateway())
         reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 
-        gateway = Gateway(None, "Gateway")
+        gateway = Gateway(AUTOSAR.getInstance(), "Gateway")
         ARXMLParser().readGateway(reparsed.find("{%s}GATEWAY" % NS), gateway)
 
         assert gateway.getShortName() == "Gateway"

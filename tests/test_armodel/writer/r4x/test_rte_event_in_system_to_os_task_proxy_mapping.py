@@ -110,7 +110,7 @@ class TestWriteRteEventInSystemToOsTaskProxyMapping:
         assert reloaded_iref.getTargetRteEventRef().getValue() == "/Root/SwcA/Ev1"
 
     def test_round_trip_via_system_mapping(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         mapping = system_mapping.createRteEventToOsTaskProxyMapping("Map1")
         offset = Integer()
@@ -125,7 +125,7 @@ class TestWriteRteEventInSystemToOsTaskProxyMapping:
         assert wrapper is not None
         assert len(wrapper.findall("RTE-EVENT-IN-SYSTEM-TO-OS-TASK-PROXY-MAPPING")) == 1
 
-        reloaded_system = System(parent=None, short_name="sys")
+        reloaded_system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         reloaded_mapping = reloaded_system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingRteEventToOsTaskProxyMappings(_with_ns(parent), reloaded_mapping)
         mappings = reloaded_mapping.getRteEventToOsTaskProxyMappings()
@@ -135,7 +135,7 @@ class TestWriteRteEventInSystemToOsTaskProxyMapping:
         assert mappings[0].getOsTaskProxyRef().getValue() == "/OsTaskProxies/TaskProxy2"
 
     def test_empty_aggregation_no_wrapper(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
 
         parent = ET.Element("PARENT")

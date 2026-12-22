@@ -72,7 +72,7 @@ class TestWriteSomeipTpChannel:
     """Tests for writeSomeipTpChannel handler (R23-11 SomeipTpChannel, Table 6.266, p.620)."""
 
     def test_children_in_xsd_order(self, writer):
-        channel = _fill_channel(SomeipTpChannel(None, "Chan1"))
+        channel = _fill_channel(SomeipTpChannel(AUTOSAR.getInstance(), "Chan1"))
 
         parent = _parent()
         writer.writeSomeipTpChannel(parent, channel)
@@ -82,7 +82,7 @@ class TestWriteSomeipTpChannel:
         assert child_tags == XSD_CHILD_ORDER
 
     def test_field_values_in_xml(self, writer):
-        channel = _fill_channel(SomeipTpChannel(None, "Chan1"))
+        channel = _fill_channel(SomeipTpChannel(AUTOSAR.getInstance(), "Chan1"))
 
         parent = _parent()
         writer.writeSomeipTpChannel(parent, channel)
@@ -93,7 +93,7 @@ class TestWriteSomeipTpChannel:
         assert child.find("SEPARATION-TIME").text == "0.02"
 
     def test_empty_channel_writes_no_own_elements(self, writer):
-        channel = SomeipTpChannel(None, "Chan1")
+        channel = SomeipTpChannel(AUTOSAR.getInstance(), "Chan1")
 
         parent = _parent()
         writer.writeSomeipTpChannel(parent, channel)
@@ -103,13 +103,13 @@ class TestWriteSomeipTpChannel:
         assert child_tags == []
 
     def test_round_trip(self, writer, parser):
-        channel = _fill_channel(SomeipTpChannel(None, "Chan1"))
+        channel = _fill_channel(SomeipTpChannel(AUTOSAR.getInstance(), "Chan1"))
 
         parent = _parent()
         writer.writeSomeipTpChannel(parent, channel)
         element = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))[0]
 
-        reloaded = SomeipTpChannel(None, "Chan1")
+        reloaded = SomeipTpChannel(AUTOSAR.getInstance(), "Chan1")
         parser.readSomeipTpChannel(element, reloaded)
         assert reloaded.getShortName() == "Chan1"
         assert reloaded.getBurstSize() is not None

@@ -7,6 +7,7 @@ exercised through its real call path, readBusMirrorChannelMapping's
 SOURCE-CHANNEL / TARGET-CHANNEL branches.
 """
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.BusMirror import BusMirrorChannelMapping
 from tests.test_armodel.parser._helpers import _snip
 
@@ -17,7 +18,7 @@ class _ConcreteMapping(BusMirrorChannelMapping):
 
 class TestBusMirrorChannelReader:
     def test_read_full_field_values(self, parser):
-        mapping = _ConcreteMapping(None, "Mapping")
+        mapping = _ConcreteMapping(AUTOSAR.getInstance(), "Mapping")
         element = _snip(
             """
             <SHORT-NAME>Mapping</SHORT-NAME>
@@ -51,7 +52,7 @@ class TestBusMirrorChannelReader:
         assert target_channel.getChannelRef() is None
 
     def test_read_empty(self, parser):
-        mapping = _ConcreteMapping(None, "Mapping")
+        mapping = _ConcreteMapping(AUTOSAR.getInstance(), "Mapping")
         element = _snip(
             """
             <SHORT-NAME>Mapping</SHORT-NAME>

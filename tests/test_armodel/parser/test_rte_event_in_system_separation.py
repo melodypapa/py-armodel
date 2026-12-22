@@ -30,8 +30,7 @@ def _parse(xml: str) -> ET.Element:
 
 class TestReadRteEventInSystemSeparation:
     def test_read_full(self):
-        xml = (
-            """
+        xml = """
         <RTE-EVENT-IN-SYSTEM-SEPARATION xmlns="%s">
             <SHORT-NAME>Sep1</SHORT-NAME>
             <RTE-EVENT-IREFS>
@@ -44,11 +43,9 @@ class TestReadRteEventInSystemSeparation:
                 </RTE-EVENT-IREF>
             </RTE-EVENT-IREFS>
         </RTE-EVENT-IN-SYSTEM-SEPARATION>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        separation = RteEventInSystemSeparation(None, "Sep1")
+        separation = RteEventInSystemSeparation(AUTOSAR.getInstance(), "Sep1")
         ARXMLParser().readRteEventInSystemSeparation(element, separation)
 
         assert separation.getShortName() == "Sep1"
@@ -59,16 +56,13 @@ class TestReadRteEventInSystemSeparation:
         assert irefs[1].getTargetRteEventRef().getValue() == "/Root/SwcB/Ev2"
 
     def test_read_empty(self):
-        xml = (
-            """
+        xml = """
         <RTE-EVENT-IN-SYSTEM-SEPARATION xmlns="%s">
             <SHORT-NAME>Sep1</SHORT-NAME>
         </RTE-EVENT-IN-SYSTEM-SEPARATION>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        separation = RteEventInSystemSeparation(None, "Sep1")
+        separation = RteEventInSystemSeparation(AUTOSAR.getInstance(), "Sep1")
         ARXMLParser().readRteEventInSystemSeparation(element, separation)
 
         assert separation.getRteEventIRefs() == []

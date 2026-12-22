@@ -59,14 +59,14 @@ def _serialized(writer, obj):
 def _reload(parser, xml):
     element = ET.fromstring(xml).find(FILTER_LIST_TAG)
     assert element is not None
-    obj = TcpOptionFilterList(None, "RELOAD")
+    obj = TcpOptionFilterList(AUTOSAR.getInstance(), "RELOAD")
     parser.readTcpOptionFilterList(element, obj)
     return obj
 
 
 class TestTcpOptionFilterListWriter:
     def test_write_emits_wrapper_with_one_item_per_entry(self, writer):
-        obj = TcpOptionFilterList(None, "Filter")
+        obj = TcpOptionFilterList(AUTOSAR.getInstance(), "Filter")
         obj.addAllowedTcpOption(_option(7))
         obj.addAllowedTcpOption(_option(60))
         xml = _serialized(writer, obj)
@@ -76,20 +76,20 @@ class TestTcpOptionFilterListWriter:
         assert "<ALLOWED-TCP-OPTION>60</ALLOWED-TCP-OPTION>" in xml
 
     def test_empty_wrapper_is_not_emitted(self, writer):
-        obj = TcpOptionFilterList(None, "Empty")
+        obj = TcpOptionFilterList(AUTOSAR.getInstance(), "Empty")
         xml = _serialized(writer, obj)
         assert "ALLOWED-TCP-OPTIONS" not in xml
 
 
 class TestTcpOptionFilterListRoundTrip:
     def test_round_trip_preserves_values(self, writer, parser):
-        obj = TcpOptionFilterList(None, "Filter")
+        obj = TcpOptionFilterList(AUTOSAR.getInstance(), "Filter")
         obj.addAllowedTcpOption(_option(7))
         obj.addAllowedTcpOption(_option(60))
         reloaded = _reload(parser, _serialized(writer, obj))
         assert [int(option.getValue()) for option in reloaded.getAllowedTcpOptions()] == [7, 60]
 
     def test_round_trip_empty_yields_empty(self, writer, parser):
-        obj = TcpOptionFilterList(None, "Empty")
+        obj = TcpOptionFilterList(AUTOSAR.getInstance(), "Empty")
         reloaded = _reload(parser, _serialized(writer, obj))
         assert reloaded.getAllowedTcpOptions() == []

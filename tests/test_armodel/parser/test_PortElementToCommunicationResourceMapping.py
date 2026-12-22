@@ -68,7 +68,7 @@ class TestReadPortElementToCommunicationResourceMapping:
             "</PORT-ELEMENT-TO-COMMUNICATION-RESOURCE-MAPPING>" % {"ns": NS}
         )
 
-        mapping = parser.readPortElementToCommunicationResourceMapping(element, PortElementToCommunicationResourceMapping(None, "mapping1"))
+        mapping = parser.readPortElementToCommunicationResourceMapping(element, PortElementToCommunicationResourceMapping(AUTOSAR.getInstance(), "mapping1"))
 
         assert mapping.getShortName() == "mapping1"
         assert mapping.getUuid().getValue() == "1a2b3c4d-5e6f-4aaa-bbbc-2e3f4a5b6c7d"
@@ -117,7 +117,7 @@ class TestReadPortElementToCommunicationResourceMapping:
         """
         element = ET.fromstring("<PORT-ELEMENT-TO-COMMUNICATION-RESOURCE-MAPPING xmlns='%s'><SHORT-NAME>mapping2</SHORT-NAME></PORT-ELEMENT-TO-COMMUNICATION-RESOURCE-MAPPING>" % NS)
 
-        mapping = parser.readPortElementToCommunicationResourceMapping(element, PortElementToCommunicationResourceMapping(None, "mapping2"))
+        mapping = parser.readPortElementToCommunicationResourceMapping(element, PortElementToCommunicationResourceMapping(AUTOSAR.getInstance(), "mapping2"))
 
         assert mapping.getClientServerOperationIRef() is None
         assert mapping.getCommunicationResourceRef() is None

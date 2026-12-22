@@ -32,7 +32,7 @@ def parser():
 
 
 def _new_gateway():
-    gateway = GlobalTimeGateway(None, "gateway1")
+    gateway = GlobalTimeGateway(AUTOSAR.getInstance(), "gateway1")
     gateway.setUuid(String().setValue("4d5e6f7a-8b9c-4abb-ccdd-3f4a5b6c7d8e"))
     host = RefType()
     host.setValue("/ECUs/EcuInstance1")
@@ -84,7 +84,7 @@ class TestWriteGlobalTimeGateway:
         An unset gateway emits no group content beyond the SHORT-NAME and no VARIATION-POINT.
         """
         element = ET.Element("GLOBAL-TIME-GATEWAY")
-        writer.writeGlobalTimeGateway(element, GlobalTimeGateway(None, "gateway2"))
+        writer.writeGlobalTimeGateway(element, GlobalTimeGateway(AUTOSAR.getInstance(), "gateway2"))
 
         assert [child.tag for child in element] == ["SHORT-NAME"]
         assert element.find("VARIATION-POINT") is None
@@ -100,7 +100,7 @@ class TestGlobalTimeGatewayRoundTrip:
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
-        gateway = parser.readGlobalTimeGateway(parsed_element, GlobalTimeGateway(None, "gateway1"))
+        gateway = parser.readGlobalTimeGateway(parsed_element, GlobalTimeGateway(AUTOSAR.getInstance(), "gateway1"))
 
         assert gateway.getShortName() == "gateway1"
         assert gateway.getUuid().getValue() == "4d5e6f7a-8b9c-4abb-ccdd-3f4a5b6c7d8e"

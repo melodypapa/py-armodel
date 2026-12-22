@@ -60,7 +60,7 @@ def reset_autosar():
 
 class TestReadISignalIPdu:
     def test_read_full(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         ARXMLParser().readISignalIPdu(ET.fromstring(FULL_XML), ipdu)
 
         assert ipdu.getShortName() == "ISignalIPdu1"
@@ -89,7 +89,7 @@ class TestReadISignalIPdu:
         assert ipdu.getUnusedBitPattern().getValue() == 255
 
     def test_read_minimal(self):
-        ipdu = ISignalIPdu(None, "ISignalIPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "ISignalIPdu1")
         element = ET.fromstring(f"<I-SIGNAL-I-PDU xmlns='{NS}'><SHORT-NAME>ISignalIPdu1</SHORT-NAME></I-SIGNAL-I-PDU>")
         ARXMLParser().readISignalIPdu(element, ipdu)
 

@@ -44,7 +44,7 @@ class TestReadCpSoftwareClusterToResourceMapping:
             "</CP-SOFTWARE-CLUSTER-TO-RESOURCE-MAPPING>" % {"ns": NS}
         )
 
-        mapping = parser.readCpSoftwareClusterToResourceMapping(element, CpSoftwareClusterToResourceMapping(None, "mapping1"))
+        mapping = parser.readCpSoftwareClusterToResourceMapping(element, CpSoftwareClusterToResourceMapping(AUTOSAR.getInstance(), "mapping1"))
 
         assert mapping.getShortName() == "mapping1"
         assert mapping.getUuid().getValue() == "1a2b3c4d-5e6f-4aaa-bbbc-2e3f4a5b6c7d"
@@ -65,7 +65,7 @@ class TestReadCpSoftwareClusterToResourceMapping:
         """
         element = ET.fromstring("<CP-SOFTWARE-CLUSTER-TO-RESOURCE-MAPPING xmlns='%s'><SHORT-NAME>mapping2</SHORT-NAME></CP-SOFTWARE-CLUSTER-TO-RESOURCE-MAPPING>" % NS)
 
-        mapping = parser.readCpSoftwareClusterToResourceMapping(element, CpSoftwareClusterToResourceMapping(None, "mapping2"))
+        mapping = parser.readCpSoftwareClusterToResourceMapping(element, CpSoftwareClusterToResourceMapping(AUTOSAR.getInstance(), "mapping2"))
 
         assert mapping.getProviderRef() is None
         assert mapping.getRequesterRefs() == []

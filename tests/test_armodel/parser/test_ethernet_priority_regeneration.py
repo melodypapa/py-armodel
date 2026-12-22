@@ -1,5 +1,6 @@
 """Reader tests for EthernetPriorityRegeneration (Table 3.74, p.128)."""
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import (
     EthernetPriorityRegeneration,
 )
@@ -10,7 +11,7 @@ class TestEthernetPriorityRegenerationReader:
     """readEthernetPriorityRegeneration (Table 3.74, p.128)."""
 
     def _obj(self):
-        return EthernetPriorityRegeneration(None, "placeholder")
+        return EthernetPriorityRegeneration(AUTOSAR.getInstance(), "placeholder")
 
     def test_reads_attribute_values(self, parser):
         obj = self._obj()

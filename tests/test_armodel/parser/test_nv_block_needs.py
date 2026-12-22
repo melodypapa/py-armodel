@@ -72,7 +72,7 @@ def _snip(inner: str, root_tag: str = "ROOT") -> ET.Element:
 class TestReadNvBlockNeeds:
     def test_read_all_attribute_values(self, parser):
         """Test that readNvBlockNeeds populates every attribute with its field value."""
-        needs = NvBlockNeeds(None, "nv")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "nv")
         element = _snip(FULL_INNER, root_tag="NV-BLOCK-NEEDS")
 
         parser.readNvBlockNeeds(element, needs)
@@ -104,7 +104,7 @@ class TestReadNvBlockNeeds:
 
     def test_read_absent_elements(self, parser):
         """Test that absent attribute elements leave every field None."""
-        needs = NvBlockNeeds(None, "nv")
+        needs = NvBlockNeeds(AUTOSAR.getInstance(), "nv")
         element = _snip("<SHORT-NAME>nv</SHORT-NAME>", root_tag="NV-BLOCK-NEEDS")
 
         parser.readNvBlockNeeds(element, needs)
@@ -136,7 +136,7 @@ class TestReadNvBlockNeeds:
 class TestNvBlockDescriptorDispatch:
     def test_read_nv_block_descriptor_nv_block_needs_field_values(self, parser):
         """Test the NvBlockDescriptor.nvBlockNeeds dispatch populates field values one level down."""
-        descriptor = NvBlockDescriptor(None, "desc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "desc")
         element = _snip(
             "<SHORT-NAME>desc</SHORT-NAME>"
             "<NV-BLOCK-NEEDS>"
@@ -161,7 +161,7 @@ class TestNvBlockDescriptorDispatch:
 class TestSwcServiceDependencyDispatch:
     def test_read_swc_service_dependency_service_needs_field_values(self, parser):
         """Test the SwcServiceDependency.serviceNeeds dispatch populates field values one level down."""
-        dependency = SwcServiceDependency(None, "dep")
+        dependency = SwcServiceDependency(AUTOSAR.getInstance(), "dep")
         element = _snip(
             "<SERVICE-NEEDS>"
             "<NV-BLOCK-NEEDS>"

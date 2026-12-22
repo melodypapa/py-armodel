@@ -13,6 +13,7 @@ registry stays consistent.
 Round-trip counterpart: tests/test_armodel/writer/test_nv_block_descriptor.py
 """
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import NvBlockNeeds
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, RefType
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.DataPrototypes import ParameterDataPrototype, VariableDataPrototype
@@ -33,7 +34,7 @@ class TestReadNvBlockDescriptor:
             root_tag="NV-BLOCK-DESCRIPTOR",
         )
 
-        descriptor = NvBlockDescriptor(None, "Desc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "Desc")
         parser.readNvBlockDescriptor(element, descriptor)
 
         needs = descriptor.getNvBlockNeeds()
@@ -53,7 +54,7 @@ class TestReadNvBlockDescriptor:
             root_tag="NV-BLOCK-DESCRIPTOR",
         )
 
-        descriptor = NvBlockDescriptor(None, "Desc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "Desc")
         parser.readNvBlockDescriptor(element, descriptor)
 
         flag = descriptor.getSupportDirtyFlag()
@@ -72,7 +73,7 @@ class TestReadNvBlockDescriptor:
             root_tag="NV-BLOCK-DESCRIPTOR",
         )
 
-        descriptor = NvBlockDescriptor(None, "Desc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "Desc")
         parser.readNvBlockDescriptor(element, descriptor)
 
         assert len(descriptor.getConstantValueMappingRefs()) == 1
@@ -83,7 +84,7 @@ class TestReadNvBlockDescriptor:
         """Test that an empty element leaves every member at its default."""
         element = _snip("", root_tag="NV-BLOCK-DESCRIPTOR")
 
-        descriptor = NvBlockDescriptor(None, "Desc")
+        descriptor = NvBlockDescriptor(AUTOSAR.getInstance(), "Desc")
         parser.readNvBlockDescriptor(element, descriptor)
 
         assert descriptor.getClientServerPorts() == []

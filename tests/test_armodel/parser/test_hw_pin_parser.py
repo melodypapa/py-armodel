@@ -1,5 +1,6 @@
 import xml.etree.ElementTree as ET
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwPin
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
 from armodel.parser.arxml_parser import ARXMLParser
@@ -21,7 +22,7 @@ class TestHwPinParserWriter:
             </HW-PIN>
         """
         element = ET.fromstring(xml_content)
-        hw_pin = HwPin(None, "TestPin")
+        hw_pin = HwPin(AUTOSAR.getInstance(), "TestPin")
         parser.readHwPin(element, hw_pin)
 
         assert hw_pin.getShortName() == "TestPin"
@@ -40,7 +41,7 @@ class TestHwPinParserWriter:
             </HW-PIN>
         """
         element = ET.fromstring(xml_content)
-        hw_pin = HwPin(None, "SimplePin")
+        hw_pin = HwPin(AUTOSAR.getInstance(), "SimplePin")
         parser.readHwPin(element, hw_pin)
 
         assert hw_pin.getShortName() == "SimplePin"
@@ -50,7 +51,7 @@ class TestHwPinParserWriter:
 
     def test_write_hw_pin_with_function_names(self):
         """Test writing HwPin with multiple function names"""
-        hw_pin = HwPin(None, "TestPin")
+        hw_pin = HwPin(AUTOSAR.getInstance(), "TestPin")
         hw_pin.addFunctionName("CAN_TX")
         hw_pin.addFunctionName("CAN_RX")
         hw_pin.setPackagingPinName("A03")
@@ -85,7 +86,7 @@ class TestHwPinParserWriter:
 
     def test_hw_pin_round_trip_with_namespace(self):
         """Test HwPin round-trip with proper AUTOSAR namespace"""
-        hw_pin_original = HwPin(None, "RoundTripPin")
+        hw_pin_original = HwPin(AUTOSAR.getInstance(), "RoundTripPin")
         hw_pin_original.addFunctionName("GPIO_OUTPUT")
         hw_pin_original.addFunctionName("GPIO_INPUT")
         hw_pin_original.setPackagingPinName("B05")
@@ -103,7 +104,7 @@ class TestHwPinParserWriter:
             </HW-PIN>
         """
         element = ET.fromstring(xml_content)
-        hw_pin_restored = HwPin(None, "RoundTripPin")
+        hw_pin_restored = HwPin(AUTOSAR.getInstance(), "RoundTripPin")
         parser.readHwPin(element, hw_pin_restored)
 
         assert hw_pin_restored.getShortName() == "RoundTripPin"

@@ -1,5 +1,6 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import (
     UserDefinedIPdu,
 )
@@ -16,11 +17,11 @@ class TestUserDefinedIPdu:
     """Test cases for UserDefinedIPdu (Table 6.28, p.346)."""
 
     def test_initialization_defaults(self):
-        ipdu = UserDefinedIPdu(None, "Ipdu")
+        ipdu = UserDefinedIPdu(AUTOSAR.getInstance(), "Ipdu")
         assert ipdu.getCddType() is None
 
     def test_get_set_round_trip_and_none_noop(self):
-        ipdu = UserDefinedIPdu(None, "Ipdu")
+        ipdu = UserDefinedIPdu(AUTOSAR.getInstance(), "Ipdu")
         assert ipdu.setCddType("myCdd") is ipdu
         assert ipdu.getCddType() == "myCdd"
         ipdu.setCddType(None)
@@ -30,6 +31,6 @@ class TestUserDefinedIPdu:
         assert inspect.cleandoc(UserDefinedIPdu.__doc__).split("\n\n")[0] == CLASS_NOTE
 
     def test_accessor_docstrings_verbatim(self):
-        ipdu = UserDefinedIPdu(None, "Ipdu")
+        ipdu = UserDefinedIPdu(AUTOSAR.getInstance(), "Ipdu")
         assert inspect.cleandoc(ipdu.getCddType.__doc__) == CDD_TYPE_NOTE
         assert inspect.cleandoc(ipdu.setCddType.__doc__).split("\n")[0] == CDD_TYPE_NOTE

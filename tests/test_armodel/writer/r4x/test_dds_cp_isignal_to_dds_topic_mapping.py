@@ -79,7 +79,7 @@ class TestWriteDdsCpISignalToDdsTopicMapping:
         assert reloaded.getISignalRef().getValue() == "/ISignals/MySignal"
 
     def test_round_trip_via_system_mapping(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         mapping = DdsCpISignalToDdsTopicMapping()
         mapping.setISignalRef(_ref("/ISignals/MySignal", "I-SIGNAL"))
@@ -92,7 +92,7 @@ class TestWriteDdsCpISignalToDdsTopicMapping:
         assert wrapper is not None
         assert wrapper.find("DDS-CP-I-SIGNAL-TO-DDS-TOPIC-MAPPING") is not None
 
-        reloaded_system = System(parent=None, short_name="sys")
+        reloaded_system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         reloaded_mapping = reloaded_system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingDdsISignalToTopicMappings(_with_ns(parent), reloaded_mapping)
         mappings = reloaded_mapping.getDdsISignalToTopicMappings()

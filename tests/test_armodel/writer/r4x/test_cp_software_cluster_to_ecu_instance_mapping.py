@@ -40,7 +40,7 @@ def _ref(value: str, dest: str) -> RefType:
 
 class TestWriteCpSoftwareClusterToEcuInstanceMapping:
     def test_empty(self):
-        mapping = CpSoftwareClusterToEcuInstanceMapping(None, "mapping")
+        mapping = CpSoftwareClusterToEcuInstanceMapping(AUTOSAR.getInstance(), "mapping")
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeCpSoftwareClusterToEcuInstanceMapping(parent, mapping)
 
@@ -51,7 +51,7 @@ class TestWriteCpSoftwareClusterToEcuInstanceMapping:
         assert node.find("SW-CLUSTERS") is None
 
     def test_full(self):
-        mapping = CpSoftwareClusterToEcuInstanceMapping(None, "mapping")
+        mapping = CpSoftwareClusterToEcuInstanceMapping(AUTOSAR.getInstance(), "mapping")
         mapping.setEcuInstanceRef(_ref("/EcuInstances/MyEcu", "ECU-INSTANCE"))
         machine_id = PositiveInteger()
         machine_id.setValue(1)
@@ -73,7 +73,7 @@ class TestWriteCpSoftwareClusterToEcuInstanceMapping:
         assert ref.get("DEST") == "CP-SOFTWARE-CLUSTER"
 
     def test_element_order(self):
-        mapping = CpSoftwareClusterToEcuInstanceMapping(None, "mapping")
+        mapping = CpSoftwareClusterToEcuInstanceMapping(AUTOSAR.getInstance(), "mapping")
         mapping.setEcuInstanceRef(_ref("/EcuInstances/MyEcu", "ECU-INSTANCE"))
         machine_id = PositiveInteger()
         machine_id.setValue(1)
@@ -88,7 +88,7 @@ class TestWriteCpSoftwareClusterToEcuInstanceMapping:
         assert children[-3:] == ["ECU-INSTANCE-REF", "MACHINE-ID", "SW-CLUSTERS"]
 
     def test_round_trip_full(self):
-        mapping = CpSoftwareClusterToEcuInstanceMapping(None, "mapping")
+        mapping = CpSoftwareClusterToEcuInstanceMapping(AUTOSAR.getInstance(), "mapping")
         mapping.setEcuInstanceRef(_ref("/EcuInstances/MyEcu", "ECU-INSTANCE"))
         machine_id = PositiveInteger()
         machine_id.setValue(1)
@@ -98,7 +98,7 @@ class TestWriteCpSoftwareClusterToEcuInstanceMapping:
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeCpSoftwareClusterToEcuInstanceMapping(parent, mapping)
 
-        reloaded = CpSoftwareClusterToEcuInstanceMapping(None, "mapping")
+        reloaded = CpSoftwareClusterToEcuInstanceMapping(AUTOSAR.getInstance(), "mapping")
         ARXMLParser().readCpSoftwareClusterToEcuInstanceMapping(_with_ns(parent)[0], reloaded)
 
         assert reloaded.getEcuInstanceRef().getValue() == "/EcuInstances/MyEcu"
@@ -107,7 +107,7 @@ class TestWriteCpSoftwareClusterToEcuInstanceMapping:
         assert reloaded.getSwClusterRefs()[0].getValue() == "/Clusters/MyCluster"
 
     def test_round_trip_via_system_mapping(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         mapping = system_mapping.createSwClusterMapping("mapping")
         mapping.setEcuInstanceRef(_ref("/EcuInstances/MyEcu", "ECU-INSTANCE"))
@@ -119,7 +119,7 @@ class TestWriteCpSoftwareClusterToEcuInstanceMapping:
         assert wrapper is not None
         assert wrapper.find("CP-SOFTWARE-CLUSTER-TO-ECU-INSTANCE-MAPPING") is not None
 
-        reloaded_system = System(parent=None, short_name="sys")
+        reloaded_system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         reloaded_mapping = reloaded_system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingSwClusterMappings(_with_ns(parent), reloaded_mapping)
         mappings = reloaded_mapping.getSwClusterMappings()

@@ -55,7 +55,7 @@ class TestReadDltEcu:
             """,
             root_tag="DLT-ECU",
         )
-        ecu = DltEcu(None, "ecu_one")
+        ecu = DltEcu(AUTOSAR.getInstance(), "ecu_one")
         parser.readDltEcu(element, ecu)
         assert ecu.getShortName() == "ecu_one"
         applications = ecu.getApplications()
@@ -73,7 +73,7 @@ class TestReadDltEcu:
             """,
             root_tag="DLT-ECU",
         )
-        ecu = DltEcu(None, "ecu_empty")
+        ecu = DltEcu(AUTOSAR.getInstance(), "ecu_empty")
         parser.readDltEcu(element, ecu)
         assert ecu.getApplications() == []
         assert ecu.getEcuId() is None

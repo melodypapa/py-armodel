@@ -4,6 +4,7 @@ from typing import List, Optional
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import PositiveInteger
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols.IEEE1722Tp.IEEE1722TpAcf import (
@@ -27,7 +28,7 @@ class TestIEEE1722TpAcfBus:
 
     def test_abstract(self):
         with pytest.raises(TypeError):
-            IEEE1722TpAcfBus(None, "AcfBus")
+            IEEE1722TpAcfBus(AUTOSAR.getInstance(), "AcfBus")
 
     def test_heritage(self):
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
@@ -39,7 +40,7 @@ class TestIEEE1722TpAcfBus:
         class _Bus(IEEE1722TpAcfBus):
             pass
 
-        bus = _Bus(None, "CanBus")
+        bus = _Bus(AUTOSAR.getInstance(), "CanBus")
         assert bus.getAcfParts() == []
         assert bus.getBusId() is None
         assert bus.getVariationPoint() is None
@@ -48,7 +49,7 @@ class TestIEEE1722TpAcfBus:
         class _Bus(IEEE1722TpAcfBus):
             pass
 
-        bus = _Bus(None, "CanBus")
+        bus = _Bus(AUTOSAR.getInstance(), "CanBus")
 
         can_part = bus.createIEEE1722TpAcfCanPart("CanPart1")
         assert isinstance(can_part, IEEE1722TpAcfCanPart)
@@ -68,7 +69,7 @@ class TestIEEE1722TpAcfBus:
         class _Bus(IEEE1722TpAcfBus):
             pass
 
-        bus = _Bus(None, "CanBus")
+        bus = _Bus(AUTOSAR.getInstance(), "CanBus")
 
         bus_id = _pos_int(7)
         assert bus.setBusId(bus_id) is bus
@@ -82,7 +83,7 @@ class TestIEEE1722TpAcfBus:
         class _Bus(IEEE1722TpAcfBus):
             pass
 
-        bus = _Bus(None, "CanBus")
+        bus = _Bus(AUTOSAR.getInstance(), "CanBus")
 
         vp = VariationPoint()
         assert bus.setVariationPoint(vp) is bus

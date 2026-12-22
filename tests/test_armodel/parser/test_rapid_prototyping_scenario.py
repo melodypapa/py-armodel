@@ -56,7 +56,7 @@ BARE_SCENARIO = "<RAPID-PROTOTYPING-SCENARIO/>"
 
 def _read_scenario(parser, xml):
     root = _snip(xml, root_tag="ROOT")
-    scenario = RapidPrototypingScenario(None, "Scenario1")
+    scenario = RapidPrototypingScenario(AUTOSAR.getInstance(), "Scenario1")
     parser.readRapidPrototypingScenario(root[0], scenario)
     return scenario
 

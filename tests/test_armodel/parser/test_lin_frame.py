@@ -8,6 +8,7 @@ once for the inherited S/T, SHORT-NAME-FRAGMENTS, UUID, CATEGORY levels).
 
 import xml.etree.cElementTree as ET
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommunication import LinUnconditionalFrame
 
@@ -22,7 +23,7 @@ def _snip(inner: str, attrs: str = "") -> ET.Element:
 
 def test_read_lin_frame_frame_length(parser):
     element = _snip("<SHORT-NAME>MyLinFrame</SHORT-NAME>" "<FRAME-LENGTH>8</FRAME-LENGTH>")
-    frame = LinUnconditionalFrame(None, "MyLinFrame")
+    frame = LinUnconditionalFrame(AUTOSAR.getInstance(), "MyLinFrame")
     parser.readLinUnconditionalFrame(element, frame)
     assert isinstance(frame.getFrameLength(), Integer)
     assert frame.getFrameLength().getValue() == 8
@@ -30,7 +31,7 @@ def test_read_lin_frame_frame_length(parser):
 
 def test_read_lin_frame_frame_length_absent(parser):
     element = _snip("<SHORT-NAME>MyLinFrame</SHORT-NAME>")
-    frame = LinUnconditionalFrame(None, "MyLinFrame")
+    frame = LinUnconditionalFrame(AUTOSAR.getInstance(), "MyLinFrame")
     parser.readLinUnconditionalFrame(element, frame)
     assert frame.getFrameLength() is None
     assert frame.getPduToFrameMappings() == []
@@ -38,7 +39,7 @@ def test_read_lin_frame_frame_length_absent(parser):
 
 def test_read_lin_frame_base_levels(parser):
     element = _snip("<SHORT-NAME>MyLinFrame</SHORT-NAME>", " UUID='%s'" % _UUID_VALUE)
-    frame = LinUnconditionalFrame(None, "MyLinFrame")
+    frame = LinUnconditionalFrame(AUTOSAR.getInstance(), "MyLinFrame")
     parser.readLinUnconditionalFrame(element, frame)
     assert frame.getUuid().getValue() == _UUID_VALUE
     assert frame.getShortName() == "MyLinFrame"

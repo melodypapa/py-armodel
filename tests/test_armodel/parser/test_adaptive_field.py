@@ -29,13 +29,11 @@ def parser():
 
 
 def _parse_field(parser: ARXMLParser, inner: str) -> Field:
-    element = ET.fromstring(
-        f"""<FIELD xmlns='{NS}'>
+    element = ET.fromstring(f"""<FIELD xmlns='{NS}'>
             <SHORT-NAME>field</SHORT-NAME>
             {inner}
-        </FIELD>"""
-    )
-    field = Field(None, "field")
+        </FIELD>""")
+    field = Field(AUTOSAR.getInstance(), "field")
     parser.readField(element, field)
     return field
 

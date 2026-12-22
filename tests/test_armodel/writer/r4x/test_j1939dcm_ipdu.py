@@ -91,14 +91,14 @@ def _write(pdu: J1939DcmIPdu) -> ET.Element:
 
 class TestWriteJ1939DcmIPdu:
     def test_write_empty(self):
-        pdu = J1939DcmIPdu(None, "J1939DcmIPdu1")
+        pdu = J1939DcmIPdu(AUTOSAR.getInstance(), "J1939DcmIPdu1")
         node = _write(pdu)
 
         for tag in XSD_CHILD_ORDER:
             assert node.find(tag) is None, tag
 
     def test_write_full_child_order_matches_xsd(self):
-        pdu = J1939DcmIPdu(None, "J1939DcmIPdu1")
+        pdu = J1939DcmIPdu(AUTOSAR.getInstance(), "J1939DcmIPdu1")
         _populate(pdu)
 
         node = _write(pdu)
@@ -106,7 +106,7 @@ class TestWriteJ1939DcmIPdu:
         assert [tag for tag in tags if tag in XSD_CHILD_ORDER] == XSD_CHILD_ORDER
 
     def test_write_full_field_values(self):
-        pdu = J1939DcmIPdu(None, "J1939DcmIPdu1")
+        pdu = J1939DcmIPdu(AUTOSAR.getInstance(), "J1939DcmIPdu1")
         _populate(pdu)
 
         node = _write(pdu)
@@ -119,11 +119,11 @@ class TestWriteJ1939DcmIPdu:
         assert props_node.find("HEADER-ID-SHORT-HEADER").text == "4"
 
     def test_round_trip_full(self):
-        pdu = J1939DcmIPdu(None, "J1939DcmIPdu1")
+        pdu = J1939DcmIPdu(AUTOSAR.getInstance(), "J1939DcmIPdu1")
         _populate(pdu)
 
         node = _write(pdu)
-        reloaded = J1939DcmIPdu(None, "J1939DcmIPdu1")
+        reloaded = J1939DcmIPdu(AUTOSAR.getInstance(), "J1939DcmIPdu1")
         ARXMLParser().readJ1939DcmIPdu(_with_ns(node), reloaded)
 
         assert reloaded.getShortName() == "J1939DcmIPdu1"
@@ -139,7 +139,7 @@ class TestWriteJ1939DcmIPdu:
         assert reloaded.getDiagnosticMessageType().getValue() == 1
 
     def test_round_trip_base_level_attributes(self):
-        pdu = J1939DcmIPdu(None, "J1939DcmIPdu1")
+        pdu = J1939DcmIPdu(AUTOSAR.getInstance(), "J1939DcmIPdu1")
         pdu.setUuid(String().setValue(UUID_VALUE))
         pdu.setChecksum(String().setValue("5"))
         pdu.setTimestamp(DateTime().setValue("2025-04-04T00:00:00Z"))
@@ -149,7 +149,7 @@ class TestWriteJ1939DcmIPdu:
         assert node.attrib["S"] == "5"
         assert node.attrib["T"] == "2025-04-04T00:00:00Z"
 
-        reloaded = J1939DcmIPdu(None, "J1939DcmIPdu1")
+        reloaded = J1939DcmIPdu(AUTOSAR.getInstance(), "J1939DcmIPdu1")
         ARXMLParser().readJ1939DcmIPdu(_with_ns(node), reloaded)
 
         assert reloaded.getUuid().getValue() == UUID_VALUE
@@ -157,10 +157,10 @@ class TestWriteJ1939DcmIPdu:
         assert reloaded.getTimestamp().getValue() == "2025-04-04T00:00:00Z"
 
     def test_round_trip_empty(self):
-        pdu = J1939DcmIPdu(None, "J1939DcmIPdu1")
+        pdu = J1939DcmIPdu(AUTOSAR.getInstance(), "J1939DcmIPdu1")
 
         node = _write(pdu)
-        reloaded = J1939DcmIPdu(None, "J1939DcmIPdu1")
+        reloaded = J1939DcmIPdu(AUTOSAR.getInstance(), "J1939DcmIPdu1")
         ARXMLParser().readJ1939DcmIPdu(_with_ns(node), reloaded)
 
         assert reloaded.getHasDynamicLength() is None
@@ -173,7 +173,7 @@ class TestWriteJ1939DcmIPduDispatch:
     def test_write_arpackage_element_dispatch(self):
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARPackage
 
-        package = ARPackage(None, "Pdus")
+        package = ARPackage(AUTOSAR.getInstance(), "Pdus")
         pdu = package.createJ1939DcmIPdu("J1939DcmIPdu1")
         _populate(pdu)
 

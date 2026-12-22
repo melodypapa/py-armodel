@@ -101,7 +101,7 @@ class TestTraceable:
             TraceableText,
         )
 
-        tt = TraceableText(None, "TraceableText")
+        tt = TraceableText(AUTOSAR.getInstance(), "TraceableText")
         ref = RefType()
         ref.setValue("/PKG/TARGET")
         tt.addTraceRef(ref)
@@ -111,7 +111,7 @@ class TestTraceable:
         assert elem.find("TRACE-REFS/TRACE-REF").text == "/PKG/TARGET"
 
         parsed = self._round_trip(elem)
-        tt2 = TraceableText(None, "TraceableText")
+        tt2 = TraceableText(AUTOSAR.getInstance(), "TraceableText")
         ARXMLParser().readTraceable(parsed, tt2)
         assert len(tt2.getTraceRefs()) == 1
         assert tt2.getTraceRefs()[0].getValue() == "/PKG/TARGET"
@@ -119,7 +119,7 @@ class TestTraceable:
     def test_traceable_text_round_trip_preserves_trace_ref_destination(self):
         from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import TraceableText
 
-        tt = TraceableText(None, "TraceableText")
+        tt = TraceableText(AUTOSAR.getInstance(), "TraceableText")
         ref = RefType().setDest("STRUCTURED-REQ").setValue("/PKG/TARGET")
         tt.addTraceRef(ref)
 
@@ -128,7 +128,7 @@ class TestTraceable:
         ref_element = elem.find("TRACE-REFS/TRACE-REF")
         assert ref_element.attrib["DEST"] == "STRUCTURED-REQ"
         parsed = self._round_trip(elem)
-        tt2 = TraceableText(None, "TraceableText")
+        tt2 = TraceableText(AUTOSAR.getInstance(), "TraceableText")
         ARXMLParser().readTraceable(parsed, tt2)
 
         assert tt2.getTraceRefs()[0].getValue() == "/PKG/TARGET"

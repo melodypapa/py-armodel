@@ -1,5 +1,6 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import (
     SecureCommunicationProps,
@@ -43,7 +44,7 @@ class TestSecuredIPdu:
     """Test cases for SecuredIPdu (Table 6.42, p.368)."""
 
     def test_initialization_defaults(self):
-        ipdu = SecuredIPdu(None, "Ipdu")
+        ipdu = SecuredIPdu(AUTOSAR.getInstance(), "Ipdu")
         assert ipdu.getAuthenticationPropsRef() is None
         assert ipdu.getDynamicRuntimeLengthHandling() is None
         assert ipdu.getFreshnessPropsRef() is None
@@ -53,7 +54,7 @@ class TestSecuredIPdu:
         assert ipdu.getUseSecuredPduHeader() is None
 
     def test_get_set_round_trip_and_none_noop(self):
-        ipdu = SecuredIPdu(None, "Ipdu")
+        ipdu = SecuredIPdu(AUTOSAR.getInstance(), "Ipdu")
 
         ref = RefType()
         ref.value = "/props/auth"
@@ -76,7 +77,7 @@ class TestSecuredIPdu:
         assert inspect.cleandoc(SecuredIPdu.__doc__).split("\n\n")[0] == CLASS_NOTE
 
     def test_accessor_docstrings_verbatim(self):
-        ipdu = SecuredIPdu(None, "Ipdu")
+        ipdu = SecuredIPdu(AUTOSAR.getInstance(), "Ipdu")
         assert inspect.cleandoc(ipdu.getAuthenticationPropsRef.__doc__) == NOTES["authenticationPropsRef"], "authenticationPropsRef"
         assert inspect.cleandoc(ipdu.setAuthenticationPropsRef.__doc__).split("\n")[0] == NOTES["authenticationPropsRef"], "authenticationPropsRef"
         assert inspect.cleandoc(ipdu.getDynamicRuntimeLengthHandling.__doc__) == NOTES["dynamicRuntimeLengthHandling"], "dynamicRuntimeLengthHandling"

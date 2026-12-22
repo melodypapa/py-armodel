@@ -84,14 +84,14 @@ def _write(pdu: NPdu) -> ET.Element:
 
 class TestWriteNPdu:
     def test_write_empty(self):
-        pdu = NPdu(None, "NPdu1")
+        pdu = NPdu(AUTOSAR.getInstance(), "NPdu1")
         node = _write(pdu)
 
         for tag in XSD_CHILD_ORDER:
             assert node.find(tag) is None, tag
 
     def test_write_full_child_order_matches_xsd(self):
-        pdu = NPdu(None, "NPdu1")
+        pdu = NPdu(AUTOSAR.getInstance(), "NPdu1")
         _populate(pdu)
 
         node = _write(pdu)
@@ -99,7 +99,7 @@ class TestWriteNPdu:
         assert [tag for tag in tags if tag in XSD_CHILD_ORDER] == XSD_CHILD_ORDER
 
     def test_write_full_field_values(self):
-        pdu = NPdu(None, "NPdu1")
+        pdu = NPdu(AUTOSAR.getInstance(), "NPdu1")
         _populate(pdu)
 
         node = _write(pdu)
@@ -111,11 +111,11 @@ class TestWriteNPdu:
         assert props_node.find("HEADER-ID-SHORT-HEADER").text == "4"
 
     def test_round_trip_full(self):
-        pdu = NPdu(None, "NPdu1")
+        pdu = NPdu(AUTOSAR.getInstance(), "NPdu1")
         _populate(pdu)
 
         node = _write(pdu)
-        reloaded = NPdu(None, "NPdu1")
+        reloaded = NPdu(AUTOSAR.getInstance(), "NPdu1")
         ARXMLParser().readNPdu(_with_ns(node), reloaded)
 
         assert reloaded.getShortName() == "NPdu1"
@@ -128,7 +128,7 @@ class TestWriteNPdu:
         assert props.getHeaderIdShortHeader().getValue() == 4
 
     def test_round_trip_base_level_attributes(self):
-        pdu = NPdu(None, "NPdu1")
+        pdu = NPdu(AUTOSAR.getInstance(), "NPdu1")
         pdu.setUuid(String().setValue(UUID_VALUE))
         pdu.setChecksum(String().setValue("5"))
         pdu.setTimestamp(DateTime().setValue("2025-04-04T00:00:00Z"))
@@ -138,7 +138,7 @@ class TestWriteNPdu:
         assert node.attrib["S"] == "5"
         assert node.attrib["T"] == "2025-04-04T00:00:00Z"
 
-        reloaded = NPdu(None, "NPdu1")
+        reloaded = NPdu(AUTOSAR.getInstance(), "NPdu1")
         ARXMLParser().readNPdu(_with_ns(node), reloaded)
 
         assert reloaded.getUuid().getValue() == UUID_VALUE
@@ -146,10 +146,10 @@ class TestWriteNPdu:
         assert reloaded.getTimestamp().getValue() == "2025-04-04T00:00:00Z"
 
     def test_round_trip_empty(self):
-        pdu = NPdu(None, "NPdu1")
+        pdu = NPdu(AUTOSAR.getInstance(), "NPdu1")
 
         node = _write(pdu)
-        reloaded = NPdu(None, "NPdu1")
+        reloaded = NPdu(AUTOSAR.getInstance(), "NPdu1")
         ARXMLParser().readNPdu(_with_ns(node), reloaded)
 
         assert reloaded.getHasDynamicLength() is None

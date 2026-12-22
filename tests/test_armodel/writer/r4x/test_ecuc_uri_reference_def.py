@@ -67,7 +67,7 @@ class TestEcucUriReferenceDefRoundTrip:
         assert 'DEST="ECUC-DESTINATION-URI-DEF"' in inner
 
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-        reloaded_container = EcucParamConfContainerDef(None, "Ct")
+        reloaded_container = EcucParamConfContainerDef(AUTOSAR.getInstance(), "Ct")
         parser.readEcucContainerDefReferences(root[0], reloaded_container)
         references = reloaded_container.getReferences()
         assert len(references) == 1

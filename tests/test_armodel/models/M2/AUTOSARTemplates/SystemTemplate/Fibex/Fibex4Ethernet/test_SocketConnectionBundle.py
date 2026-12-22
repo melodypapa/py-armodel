@@ -1,5 +1,6 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, PositiveInteger, RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetCommunication import (
     SocketConnectionBundle,
@@ -17,7 +18,7 @@ class TestSocketConnectionBundle:
     """Test cases for SocketConnectionBundle (R4.3.1 Table 6.118, p.316)."""
 
     def _obj(self):
-        return SocketConnectionBundle(None, "Bundle")
+        return SocketConnectionBundle(AUTOSAR.getInstance(), "Bundle")
 
     def test_initialization_defaults(self):
         obj = self._obj()

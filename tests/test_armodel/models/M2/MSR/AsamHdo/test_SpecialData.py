@@ -2,6 +2,7 @@
 This module contains tests for the SpecialData module in MSR.AsamHdo.
 """
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARPackage
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Enumerations import XmlSpaceEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import NameToken, Numerical, RefType, VerbatimStringPlain
@@ -61,13 +62,13 @@ class TestSdgCaption:
 
     def test_sdg_caption_initialization(self):
         """Test that an SdgCaption object can be initialized with default values."""
-        parent_obj = ARPackage(None, "parent_test")  # Using ARPackage as a concrete ARObject subclass
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")  # Using ARPackage as a concrete ARObject subclass
         sdg_caption = SdgCaption(parent_obj, "test_name")
         assert sdg_caption.getDesc() is None
 
     def test_sdg_caption_desc_methods(self):
         """Test the desc getter and setter."""
-        parent_obj = ARPackage(None, "parent_test")  # Using ARPackage as a concrete ARObject subclass
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")  # Using ARPackage as a concrete ARObject subclass
         sdg_caption = SdgCaption(parent_obj, "test_name")
         desc = MultiLanguageOverviewParagraph()
 

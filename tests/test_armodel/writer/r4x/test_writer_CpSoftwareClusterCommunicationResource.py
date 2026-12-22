@@ -41,7 +41,7 @@ def parser():
 
 
 def _new_resource_with_data_com_props():
-    resource = CpSoftwareClusterCommunicationResource(None, "commResource")
+    resource = CpSoftwareClusterCommunicationResource(AUTOSAR.getInstance(), "commResource")
     resource.setUuid(String().setValue("1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d"))
     resource.setGlobalResourceId(PositiveInteger().setValue(7))
     resource.setIsMandatory(Boolean().setValue(True))
@@ -53,7 +53,7 @@ def _new_resource_with_data_com_props():
 
 
 def _new_resource_with_client_server_operation_com_props():
-    resource = CpSoftwareClusterCommunicationResource(None, "csResource")
+    resource = CpSoftwareClusterCommunicationResource(AUTOSAR.getInstance(), "csResource")
     props = ClientServerOperationComProps()
     props.setQueueLength(PositiveInteger().setValue(8))
     resource.setCommunicationResourceProps(props)
@@ -99,7 +99,7 @@ class TestWriteCpSoftwareClusterCommunicationResource:
         An unset resource emits no COMMUNICATION-RESOURCE-PROPS wrapper.
         """
         element = ET.Element("CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE")
-        writer.writeCpSoftwareClusterCommunicationResource(element, CpSoftwareClusterCommunicationResource(None, "commResource"))
+        writer.writeCpSoftwareClusterCommunicationResource(element, CpSoftwareClusterCommunicationResource(AUTOSAR.getInstance(), "commResource"))
 
         assert element.find("COMMUNICATION-RESOURCE-PROPS") is None
 
@@ -115,7 +115,7 @@ class TestCpSoftwareClusterCommunicationResourceRoundTrip:
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
-        resource = parser.readCpSoftwareClusterCommunicationResource(parsed_element, CpSoftwareClusterCommunicationResource(None, "commResource"))
+        resource = parser.readCpSoftwareClusterCommunicationResource(parsed_element, CpSoftwareClusterCommunicationResource(AUTOSAR.getInstance(), "commResource"))
 
         assert resource.getShortName() == "commResource"
         assert resource.getUuid().getValue() == "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d"
@@ -132,10 +132,10 @@ class TestCpSoftwareClusterCommunicationResourceRoundTrip:
         re-parse to None fields.
         """
         element = ET.Element("CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE")
-        writer.writeCpSoftwareClusterCommunicationResource(element, CpSoftwareClusterCommunicationResource(None, "commResource"))
+        writer.writeCpSoftwareClusterCommunicationResource(element, CpSoftwareClusterCommunicationResource(AUTOSAR.getInstance(), "commResource"))
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
-        resource = parser.readCpSoftwareClusterCommunicationResource(parsed_element, CpSoftwareClusterCommunicationResource(None, "commResource"))
+        resource = parser.readCpSoftwareClusterCommunicationResource(parsed_element, CpSoftwareClusterCommunicationResource(AUTOSAR.getInstance(), "commResource"))
 
         assert resource.getCommunicationResourceProps() is None

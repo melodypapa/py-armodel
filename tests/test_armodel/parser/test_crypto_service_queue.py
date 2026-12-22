@@ -36,7 +36,7 @@ class TestReadCryptoServiceQueue:
             <SHORT-NAME>CryptoServiceQueue1</SHORT-NAME>
             <QUEUE-SIZE>32</QUEUE-SIZE>
         </CRYPTO-SERVICE-QUEUE>"""
-        queue = CryptoServiceQueue(None, "CryptoServiceQueue1")
+        queue = CryptoServiceQueue(AUTOSAR.getInstance(), "CryptoServiceQueue1")
         ARXMLParser().readCryptoServiceQueue(ET.fromstring(xml), queue)
 
         assert queue.getShortName() == "CryptoServiceQueue1"
@@ -48,7 +48,7 @@ class TestReadCryptoServiceQueue:
             <SHORT-NAME>CryptoServiceQueue1</SHORT-NAME>
             <CATEGORY>CRYPTO</CATEGORY>
         </CRYPTO-SERVICE-QUEUE>"""
-        queue = CryptoServiceQueue(None, "CryptoServiceQueue1")
+        queue = CryptoServiceQueue(AUTOSAR.getInstance(), "CryptoServiceQueue1")
         ARXMLParser().readCryptoServiceQueue(ET.fromstring(xml), queue)
 
         assert queue.getUuid().getValue() == UUID_VALUE
@@ -58,7 +58,7 @@ class TestReadCryptoServiceQueue:
 
     def test_read_empty(self):
         element = ET.fromstring(f"<CRYPTO-SERVICE-QUEUE xmlns='{NS}'><SHORT-NAME>CryptoServiceQueue1</SHORT-NAME></CRYPTO-SERVICE-QUEUE>")
-        queue = CryptoServiceQueue(None, "CryptoServiceQueue1")
+        queue = CryptoServiceQueue(AUTOSAR.getInstance(), "CryptoServiceQueue1")
         ARXMLParser().readCryptoServiceQueue(element, queue)
 
         assert queue.getShortName() == "CryptoServiceQueue1"

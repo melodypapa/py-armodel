@@ -5,13 +5,14 @@ and reads TRANSMISSION-DEADLINE last per the XSD group
 BUS-MIRROR-CHANNEL-MAPPING-USER-DEFINED (AUTOSAR_00052.xsd).
 """
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.BusMirror import BusMirrorChannelMappingUserDefined
 from tests.test_armodel.parser._helpers import _snip
 
 
 class TestBusMirrorChannelMappingUserDefinedReader:
     def test_read_full_field_values(self, parser):
-        mapping = BusMirrorChannelMappingUserDefined(None, "UserDefinedMapping")
+        mapping = BusMirrorChannelMappingUserDefined(AUTOSAR.getInstance(), "UserDefinedMapping")
         element = _snip(
             """
             <SHORT-NAME>UserDefinedMapping</SHORT-NAME>
@@ -42,7 +43,7 @@ class TestBusMirrorChannelMappingUserDefinedReader:
         assert mapping.getTransmissionDeadline().getValue() == 0.5
 
     def test_read_empty(self, parser):
-        mapping = BusMirrorChannelMappingUserDefined(None, "UserDefinedMapping")
+        mapping = BusMirrorChannelMappingUserDefined(AUTOSAR.getInstance(), "UserDefinedMapping")
         element = _snip(
             """
             <SHORT-NAME>UserDefinedMapping</SHORT-NAME>

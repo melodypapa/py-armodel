@@ -3,6 +3,7 @@ This module contains tests for the SignalServiceTranslationEventProps class in t
 AUTOSAR CommonStructure.SignalServiceTranslation module.
 """
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.SignalServiceTranslation import (
     SignalServiceTranslationElementProps,
     SignalServiceTranslationEventProps,
@@ -16,7 +17,7 @@ class TestSignalServiceTranslationEventProps:
     """
 
     def test_initialization(self):
-        obj = SignalServiceTranslationEventProps(None, "Test")
+        obj = SignalServiceTranslationEventProps(AUTOSAR.getInstance(), "Test")
         assert isinstance(obj, SignalServiceTranslationEventProps)
         assert obj.getSignalServiceTranslationElementProps() == []
         assert obj.getSafeTranslation() is None
@@ -24,14 +25,14 @@ class TestSignalServiceTranslationEventProps:
         assert obj.getTranslationTarget() is None
 
     def test_create_signal_service_translation_element_props(self):
-        obj = SignalServiceTranslationEventProps(None, "Test")
+        obj = SignalServiceTranslationEventProps(AUTOSAR.getInstance(), "Test")
         child = obj.createSignalServiceTranslationElementProps("Element1")
         assert isinstance(child, SignalServiceTranslationElementProps)
         assert child.getParent() is obj
         assert obj.getSignalServiceTranslationElementProps() == [child]
 
     def test_set_safe_translation(self):
-        obj = SignalServiceTranslationEventProps(None, "Test")
+        obj = SignalServiceTranslationEventProps(AUTOSAR.getInstance(), "Test")
         safe = True
         assert obj.setSafeTranslation(safe) is obj
         assert obj.getSafeTranslation() is safe
@@ -39,7 +40,7 @@ class TestSignalServiceTranslationEventProps:
         assert obj.getSafeTranslation() is safe
 
     def test_set_secure_translation(self):
-        obj = SignalServiceTranslationEventProps(None, "Test")
+        obj = SignalServiceTranslationEventProps(AUTOSAR.getInstance(), "Test")
         secure = True
         assert obj.setSecureTranslation(secure) is obj
         assert obj.getSecureTranslation() is secure
@@ -47,7 +48,7 @@ class TestSignalServiceTranslationEventProps:
         assert obj.getSecureTranslation() is secure
 
     def test_set_translation_target(self):
-        obj = SignalServiceTranslationEventProps(None, "Test")
+        obj = SignalServiceTranslationEventProps(AUTOSAR.getInstance(), "Test")
         iref = VariableDataPrototypeInSystemInstanceRef()
         assert obj.setTranslationTarget(iref) is obj
         assert obj.getTranslationTarget() is iref

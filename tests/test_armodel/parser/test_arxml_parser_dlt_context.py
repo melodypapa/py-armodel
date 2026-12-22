@@ -54,7 +54,7 @@ class TestReadDltContext:
             """,
             root_tag="DLT-CONTEXT",
         )
-        context = DltContext(None, "ctx_one")
+        context = DltContext(AUTOSAR.getInstance(), "ctx_one")
         parser.readDltContext(element, context)
         assert context.getShortName() == "ctx_one"
         assert context.getContextDescription().getValue() == "Context of the diagnostics application"
@@ -71,7 +71,7 @@ class TestReadDltContext:
             """,
             root_tag="DLT-CONTEXT",
         )
-        context = DltContext(None, "ctx_empty")
+        context = DltContext(AUTOSAR.getInstance(), "ctx_empty")
         parser.readDltContext(element, context)
         assert context.getContextDescription() is None
         assert context.getContextId() is None

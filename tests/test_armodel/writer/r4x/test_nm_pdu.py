@@ -90,14 +90,14 @@ def _write(pdu: NmPdu) -> ET.Element:
 
 class TestWriteNmPdu:
     def test_write_empty(self):
-        pdu = NmPdu(None, "NmPdu1")
+        pdu = NmPdu(AUTOSAR.getInstance(), "NmPdu1")
         node = _write(pdu)
 
         for tag in OWN_CHILD_ORDER:
             assert node.find(tag) is None, tag
 
     def test_write_full_child_order_matches_xsd(self):
-        pdu = NmPdu(None, "NmPdu1")
+        pdu = NmPdu(AUTOSAR.getInstance(), "NmPdu1")
         _populate(pdu)
 
         node = _write(pdu)
@@ -105,7 +105,7 @@ class TestWriteNmPdu:
         assert [tag for tag in tags if tag in XSD_CHILD_ORDER] == XSD_CHILD_ORDER
 
     def test_write_full_field_values(self):
-        pdu = NmPdu(None, "NmPdu1")
+        pdu = NmPdu(AUTOSAR.getInstance(), "NmPdu1")
         _populate(pdu)
 
         node = _write(pdu)
@@ -120,11 +120,11 @@ class TestWriteNmPdu:
         assert node.find("UNUSED-BIT-PATTERN").text == "255"
 
     def test_round_trip_full(self):
-        pdu = NmPdu(None, "NmPdu1")
+        pdu = NmPdu(AUTOSAR.getInstance(), "NmPdu1")
         _populate(pdu)
 
         node = _write(pdu)
-        reloaded = NmPdu(None, "NmPdu1")
+        reloaded = NmPdu(AUTOSAR.getInstance(), "NmPdu1")
         ARXMLParser().readNmPdu(_with_ns(node), reloaded)
 
         assert reloaded.getShortName() == "NmPdu1"
@@ -141,7 +141,7 @@ class TestWriteNmPdu:
         assert reloaded.getUnusedBitPattern().getValue() == 255
 
     def test_round_trip_empty_wrapper_list(self):
-        pdu = NmPdu(None, "NmPdu1")
+        pdu = NmPdu(AUTOSAR.getInstance(), "NmPdu1")
         nm_data_information = Boolean()
         nm_data_information.setValue(True)
         pdu.setNmDataInformation(nm_data_information)
@@ -149,7 +149,7 @@ class TestWriteNmPdu:
         node = _write(pdu)
         assert node.find("I-SIGNAL-TO-I-PDU-MAPPINGS") is None
 
-        reloaded = NmPdu(None, "NmPdu1")
+        reloaded = NmPdu(AUTOSAR.getInstance(), "NmPdu1")
         ARXMLParser().readNmPdu(_with_ns(node), reloaded)
 
         assert reloaded.getISignalToIPduMappings() == []

@@ -37,8 +37,7 @@ def _parse(xml: str) -> ET.Element:
 
 class TestReadSenderReceiverCompositeElementToSignalMapping:
     def test_read_full(self):
-        xml = (
-            """
+        xml = """
         <SENDER-RECEIVER-COMPOSITE-ELEMENT-TO-SIGNAL-MAPPING xmlns="%s">
             <DATA-ELEMENT-IREF>
                 <CONTEXT-COMPOSITION-REF DEST="ROOT-SW-COMPOSITION-PROTOTYPE">/Root</CONTEXT-COMPOSITION-REF>
@@ -50,9 +49,7 @@ class TestReadSenderReceiverCompositeElementToSignalMapping:
                 <SENDER-REC-RECORD-TYPE-MAPPING/>
             </TYPE-MAPPING>
         </SENDER-RECEIVER-COMPOSITE-ELEMENT-TO-SIGNAL-MAPPING>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
         mapping = SenderReceiverCompositeElementToSignalMapping()
         ARXMLParser().readSenderReceiverCompositeElementToSignalMapping(element, mapping)
@@ -67,17 +64,14 @@ class TestReadSenderReceiverCompositeElementToSignalMapping:
         assert isinstance(mapping.getTypeMapping(), SenderRecRecordTypeMapping)
 
     def test_read_with_array_type_mapping(self):
-        xml = (
-            """
+        xml = """
         <SENDER-RECEIVER-COMPOSITE-ELEMENT-TO-SIGNAL-MAPPING xmlns="%s">
             <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal</SYSTEM-SIGNAL-REF>
             <TYPE-MAPPING>
                 <SENDER-REC-ARRAY-TYPE-MAPPING/>
             </TYPE-MAPPING>
         </SENDER-RECEIVER-COMPOSITE-ELEMENT-TO-SIGNAL-MAPPING>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
         mapping = SenderReceiverCompositeElementToSignalMapping()
         ARXMLParser().readSenderReceiverCompositeElementToSignalMapping(element, mapping)
@@ -96,8 +90,7 @@ class TestReadSenderReceiverCompositeElementToSignalMapping:
         assert mapping.getTypeMapping() is None
 
     def test_read_via_system_mapping(self):
-        xml = (
-            """
+        xml = """
         <PARENT xmlns="%s">
             <DATA-MAPPINGS>
                 <SENDER-RECEIVER-COMPOSITE-ELEMENT-TO-SIGNAL-MAPPING>
@@ -105,11 +98,9 @@ class TestReadSenderReceiverCompositeElementToSignalMapping:
                 </SENDER-RECEIVER-COMPOSITE-ELEMENT-TO-SIGNAL-MAPPING>
             </DATA-MAPPINGS>
         </PARENT>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         mapping = system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingDataMappings(element, mapping)
 

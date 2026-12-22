@@ -1,3 +1,4 @@
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwDescriptionEntity
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate.HwElementCategory import (
     HwAttributeDef,
@@ -66,7 +67,7 @@ def test_hw_type_heritage_diamond_matches_spec_base():
     assert mro[:6] == (HwType, HwDescriptionEntity, ARElement, PackageableElement, CollectableElement, Identifiable)
     assert len(mro) == len(set(mro))
 
-    hw_type = HwType(None, "typed")
+    hw_type = HwType(AUTOSAR.getInstance(), "typed")
     assert isinstance(hw_type, HwDescriptionEntity)
     assert isinstance(hw_type, ARElement)
     assert isinstance(hw_type, Identifiable)
@@ -81,7 +82,7 @@ def test_hw_type_inherited_members_round_trip():
     HwType inherits the HwDescriptionEntity aggregations/associations. Verify they
     round-trip through a HwType instance (herit/marker-subclass behavior).
     """
-    hw_type = HwType(None, "typed")
+    hw_type = HwType(AUTOSAR.getInstance(), "typed")
 
     attr_value = HwAttributeValue()
     attr_value.setHwAttributeDefRef(make_ref("/Hw/Cat/AttrDef", "HW-ATTRIBUTE-DEF")).setVt("v")
@@ -99,7 +100,7 @@ def test_hw_type_inherited_members_round_trip():
 
 def test_hw_type_inherited_members_none_noop():
     """Setters inherited from HwDescriptionEntity must ignore None (no-op)."""
-    hw_type = HwType(None, "typed")
+    hw_type = HwType(AUTOSAR.getInstance(), "typed")
 
     original_refs = hw_type.getHwCategoryRefs()
     hw_type.addHwCategoryRef(None)
@@ -128,7 +129,7 @@ def test_hw_attribute_def_init_doc_is_none():
 
 
 def test_hw_attribute_def_is_concrete_identifiable_subclass():
-    hw_attr_def = HwAttributeDef(None, "attr_def")
+    hw_attr_def = HwAttributeDef(AUTOSAR.getInstance(), "attr_def")
     assert isinstance(hw_attr_def, HwAttributeDef)
     assert issubclass(HwAttributeDef, Identifiable)
 
@@ -150,7 +151,7 @@ def test_hw_attribute_def_defaults():
 
 def test_hw_attribute_def_setters_round_trip():
     """Get/set round-trips must return the same instance and support chaining."""
-    hw_attr_def = HwAttributeDef(None, "test_hw_attr_def")
+    hw_attr_def = HwAttributeDef(AUTOSAR.getInstance(), "test_hw_attr_def")
 
     required = Boolean()
     required.setValue(True)
@@ -161,14 +162,14 @@ def test_hw_attribute_def_setters_round_trip():
     assert hw_attr_def.setUnitRef(unit_ref) is hw_attr_def
     assert hw_attr_def.getUnitRef() is unit_ref
 
-    literals = [HwAttributeLiteralDef(None, "literal1"), HwAttributeLiteralDef(None, "literal2")]
+    literals = [HwAttributeLiteralDef(AUTOSAR.getInstance(), "literal1"), HwAttributeLiteralDef(AUTOSAR.getInstance(), "literal2")]
     assert hw_attr_def.setHwAttributeLiterals(literals) is hw_attr_def
     assert hw_attr_def.getHwAttributeLiterals() is literals
 
 
 def test_hw_attribute_def_setters_none_noop():
     """A None value is a no-op and does not overwrite an existing value."""
-    hw_attr_def = HwAttributeDef(None, "test_hw_attr_def")
+    hw_attr_def = HwAttributeDef(AUTOSAR.getInstance(), "test_hw_attr_def")
 
     required = Boolean()
     required.setValue(True)
@@ -181,7 +182,7 @@ def test_hw_attribute_def_setters_none_noop():
     hw_attr_def.setUnitRef(None)
     assert hw_attr_def.getUnitRef() is unit_ref
 
-    literals = [HwAttributeLiteralDef(None, "literal1")]
+    literals = [HwAttributeLiteralDef(AUTOSAR.getInstance(), "literal1")]
     hw_attr_def.setHwAttributeLiterals(literals)
     hw_attr_def.setHwAttributeLiterals(None)
     assert hw_attr_def.getHwAttributeLiterals() is literals
@@ -189,13 +190,13 @@ def test_hw_attribute_def_setters_none_noop():
 
 def test_hw_attribute_def_add_hw_attribute_literal():
     """The * add accessor must append, ignore None and return self."""
-    hw_attr_def = HwAttributeDef(None, "test_hw_attr_def")
+    hw_attr_def = HwAttributeDef(AUTOSAR.getInstance(), "test_hw_attr_def")
 
-    literal1 = HwAttributeLiteralDef(None, "literal1")
+    literal1 = HwAttributeLiteralDef(AUTOSAR.getInstance(), "literal1")
     assert hw_attr_def.addHwAttributeLiteral(literal1) is hw_attr_def
     assert hw_attr_def.getHwAttributeLiterals() == [literal1]
 
-    literal2 = HwAttributeLiteralDef(None, "literal2")
+    literal2 = HwAttributeLiteralDef(AUTOSAR.getInstance(), "literal2")
     hw_attr_def.addHwAttributeLiteral(literal2)
     assert hw_attr_def.getHwAttributeLiterals() == [literal1, literal2]
 
@@ -205,7 +206,7 @@ def test_hw_attribute_def_add_hw_attribute_literal():
 
 def test_hw_attribute_def_create_hw_attribute_literal():
     """createHwAttributeLiteral must guard duplicates via IsElementExists."""
-    hw_attr_def = HwAttributeDef(None, "test_hw_attr_def")
+    hw_attr_def = HwAttributeDef(AUTOSAR.getInstance(), "test_hw_attr_def")
 
     literal = hw_attr_def.createHwAttributeLiteral("literal1")
     assert literal.shortName == "literal1"
@@ -229,7 +230,7 @@ def test_hw_category_init_doc_is_none():
 
 def test_hw_category_is_concrete_arelement_subclass():
     """Base closure (ARElement, AtpDefinition, CollectableElement, ...) collapses to ARElement."""
-    hw_category = HwCategory(None, "cat")
+    hw_category = HwCategory(AUTOSAR.getInstance(), "cat")
     assert isinstance(hw_category, HwCategory)
     assert issubclass(HwCategory, ARElement)
     assert issubclass(HwCategory, Identifiable)
@@ -248,13 +249,13 @@ def test_hw_category_defaults():
 
 def test_hw_category_add_hw_attribute_def():
     """The * add accessor must append, ignore None and return self."""
-    hw_category = HwCategory(None, "test_hw_category")
+    hw_category = HwCategory(AUTOSAR.getInstance(), "test_hw_category")
 
-    attr_def1 = HwAttributeDef(None, "attr_def1")
+    attr_def1 = HwAttributeDef(AUTOSAR.getInstance(), "attr_def1")
     assert hw_category.addHwAttributeDef(attr_def1) is hw_category
     assert hw_category.getHwAttributeDefs() == [attr_def1]
 
-    attr_def2 = HwAttributeDef(None, "attr_def2")
+    attr_def2 = HwAttributeDef(AUTOSAR.getInstance(), "attr_def2")
     hw_category.addHwAttributeDef(attr_def2)
     assert hw_category.getHwAttributeDefs() == [attr_def1, attr_def2]
 
@@ -264,7 +265,7 @@ def test_hw_category_add_hw_attribute_def():
 
 def test_hw_category_create_hw_attribute_def():
     """createHwAttributeDef must guard duplicates via IsElementExists."""
-    hw_category = HwCategory(None, "test_hw_category")
+    hw_category = HwCategory(AUTOSAR.getInstance(), "test_hw_category")
 
     attr_def = hw_category.createHwAttributeDef("attr_def1")
     assert attr_def.shortName == "attr_def1"
@@ -374,14 +375,14 @@ def test_hw_attribute_literal_def_init_doc_is_none():
 
 
 def test_hw_attribute_literal_def_is_concrete_identifiable_subclass():
-    hw_attr_literal = HwAttributeLiteralDef(None, "literal1")
+    hw_attr_literal = HwAttributeLiteralDef(AUTOSAR.getInstance(), "literal1")
     assert isinstance(hw_attr_literal, HwAttributeLiteralDef)
     assert issubclass(HwAttributeLiteralDef, Identifiable)
 
 
 def test_hw_attribute_literal_def_no_spec_attributes():
     """Table 2.14 defines no attributes (row '-') — the fabricated value/getValue/setValue must not exist."""
-    hw_attr_literal = HwAttributeLiteralDef(None, "literal1")
+    hw_attr_literal = HwAttributeLiteralDef(AUTOSAR.getInstance(), "literal1")
 
     assert not hasattr(hw_attr_literal, "value")
     assert not hasattr(HwAttributeLiteralDef, "getValue")

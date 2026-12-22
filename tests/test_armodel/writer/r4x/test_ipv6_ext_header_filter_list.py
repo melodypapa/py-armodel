@@ -59,14 +59,14 @@ def _serialized(writer, obj):
 def _reload(parser, xml):
     element = ET.fromstring(xml).find(FILTER_LIST_TAG)
     assert element is not None
-    obj = IPv6ExtHeaderFilterList(None, "RELOAD")
+    obj = IPv6ExtHeaderFilterList(AUTOSAR.getInstance(), "RELOAD")
     parser.readIPv6ExtHeaderFilterList(element, obj)
     return obj
 
 
 class TestIPv6ExtHeaderFilterListWriter:
     def test_write_emits_wrapper_with_one_item_per_entry(self, writer):
-        obj = IPv6ExtHeaderFilterList(None, "Filter")
+        obj = IPv6ExtHeaderFilterList(AUTOSAR.getInstance(), "Filter")
         obj.addAllowedIPv6ExtHeader(_option(0))
         obj.addAllowedIPv6ExtHeader(_option(60))
         xml = _serialized(writer, obj)
@@ -76,20 +76,20 @@ class TestIPv6ExtHeaderFilterListWriter:
         assert "<ALLOWED-I-PV-6-EXT-HEADER>60</ALLOWED-I-PV-6-EXT-HEADER>" in xml
 
     def test_empty_wrapper_is_not_emitted(self, writer):
-        obj = IPv6ExtHeaderFilterList(None, "Empty")
+        obj = IPv6ExtHeaderFilterList(AUTOSAR.getInstance(), "Empty")
         xml = _serialized(writer, obj)
         assert "ALLOWED-I-PV-6-EXT-HEADERS" not in xml
 
 
 class TestIPv6ExtHeaderFilterListRoundTrip:
     def test_round_trip_preserves_values(self, writer, parser):
-        obj = IPv6ExtHeaderFilterList(None, "Filter")
+        obj = IPv6ExtHeaderFilterList(AUTOSAR.getInstance(), "Filter")
         obj.addAllowedIPv6ExtHeader(_option(0))
         obj.addAllowedIPv6ExtHeader(_option(60))
         reloaded = _reload(parser, _serialized(writer, obj))
         assert [int(value.getValue()) for value in reloaded.getAllowedIPv6ExtHeaders()] == [0, 60]
 
     def test_round_trip_empty_yields_empty(self, writer, parser):
-        obj = IPv6ExtHeaderFilterList(None, "Empty")
+        obj = IPv6ExtHeaderFilterList(AUTOSAR.getInstance(), "Empty")
         reloaded = _reload(parser, _serialized(writer, obj))
         assert reloaded.getAllowedIPv6ExtHeaders() == []

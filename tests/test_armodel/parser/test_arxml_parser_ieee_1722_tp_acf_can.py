@@ -44,7 +44,7 @@ class TestReadIEEE1722TpAcfCan:
             """,
             root_tag="IEEE-1722-TP-ACF-CAN",
         )
-        bus = IEEE1722TpAcfCan(None, "CanBus")
+        bus = IEEE1722TpAcfCan(AUTOSAR.getInstance(), "CanBus")
         parser.readIEEE1722TpAcfCan(element, bus)
         assert bus.getMessageType() is not None
         assert isinstance(bus.getMessageType(), IEEE1722TpAcfCanMessageTypeEnum)
@@ -65,7 +65,7 @@ class TestReadIEEE1722TpAcfCan:
             """,
             root_tag="IEEE-1722-TP-ACF-CAN",
         )
-        bus = IEEE1722TpAcfCan(None, "CanBus")
+        bus = IEEE1722TpAcfCan(AUTOSAR.getInstance(), "CanBus")
         parser.readIEEE1722TpAcfCan(element, bus)
         assert bus.getShortName() == "CanBus"
         assert len(bus.getAcfParts()) == 1
@@ -82,7 +82,7 @@ class TestReadIEEE1722TpAcfCan:
             """,
             root_tag="IEEE-1722-TP-ACF-CAN",
         )
-        bus = IEEE1722TpAcfCan(None, "CanBus")
+        bus = IEEE1722TpAcfCan(AUTOSAR.getInstance(), "CanBus")
         parser.readIEEE1722TpAcfCan(element, bus)
         assert bus.getMessageType() is None
         assert bus.getBusId().getValue() == 3
@@ -105,7 +105,7 @@ class TestReadIEEE1722TpAcfCan:
             IEEE1722TpAcfConnection,
         )
 
-        connection = IEEE1722TpAcfConnection(None, "AcfConnection")
+        connection = IEEE1722TpAcfConnection(AUTOSAR.getInstance(), "AcfConnection")
         parser.readIEEE1722TpAcfConnection(element, connection)
         buses = connection.getAcfTransportedBuses()
         assert len(buses) == 1

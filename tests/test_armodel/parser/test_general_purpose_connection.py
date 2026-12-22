@@ -39,7 +39,7 @@ class TestReadGeneralPurposeConnection:
                 <PDU-TRIGGERING-REF DEST='PDU-TRIGGERING-SUBTYPES-ENUM'>/PduTriggerings/ResponseTriggering</PDU-TRIGGERING-REF>
             </PDU-TRIGGERING-REFS>
         </GENERAL-PURPOSE-CONNECTION>"""
-        connection = GeneralPurposeConnection(None, "GeneralPurposeConnection1")
+        connection = GeneralPurposeConnection(AUTOSAR.getInstance(), "GeneralPurposeConnection1")
         ARXMLParser().readGeneralPurposeConnection(ET.fromstring(xml), connection)
 
         assert connection.getShortName() == "GeneralPurposeConnection1"
@@ -55,7 +55,7 @@ class TestReadGeneralPurposeConnection:
             <SHORT-NAME>GeneralPurposeConnection1</SHORT-NAME>
             <CATEGORY>CONN</CATEGORY>
         </GENERAL-PURPOSE-CONNECTION>"""
-        connection = GeneralPurposeConnection(None, "GeneralPurposeConnection1")
+        connection = GeneralPurposeConnection(AUTOSAR.getInstance(), "GeneralPurposeConnection1")
         ARXMLParser().readGeneralPurposeConnection(ET.fromstring(xml), connection)
 
         assert connection.getUuid().getValue() == UUID_VALUE
@@ -65,7 +65,7 @@ class TestReadGeneralPurposeConnection:
 
     def test_read_empty(self):
         element = ET.fromstring(f"<GENERAL-PURPOSE-CONNECTION xmlns='{NS}'><SHORT-NAME>GeneralPurposeConnection1</SHORT-NAME></GENERAL-PURPOSE-CONNECTION>")
-        connection = GeneralPurposeConnection(None, "GeneralPurposeConnection1")
+        connection = GeneralPurposeConnection(AUTOSAR.getInstance(), "GeneralPurposeConnection1")
         ARXMLParser().readGeneralPurposeConnection(element, connection)
 
         assert connection.getShortName() == "GeneralPurposeConnection1"
@@ -76,7 +76,7 @@ class TestReadGeneralPurposeConnection:
             <SHORT-NAME>GeneralPurposeConnection1</SHORT-NAME>
             <PDU-TRIGGERING-REFS/>
         </GENERAL-PURPOSE-CONNECTION>"""
-        connection = GeneralPurposeConnection(None, "GeneralPurposeConnection1")
+        connection = GeneralPurposeConnection(AUTOSAR.getInstance(), "GeneralPurposeConnection1")
         ARXMLParser().readGeneralPurposeConnection(ET.fromstring(xml), connection)
 
         assert connection.getPduTriggeringRefs() == []

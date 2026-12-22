@@ -57,7 +57,7 @@ def _pos(value):
 
 
 def _new_props(short_name="CanXlProps_1"):
-    props = CanXlProps(None, short_name)
+    props = CanXlProps(AUTOSAR.getInstance(), short_name)
     props.setCanBaudrate(_pos(500000))
     props.setCanConfig(CanControllerConfiguration())
     props.setCanFdBaudrate(_pos(2000000))
@@ -96,7 +96,7 @@ class TestWriteCanXlProps:
         assert element.find("CAN-XL-CONFIG-REQS/MAX-NUMBER-OF-TIME-QUANTA-PER-BIT").text == "50"
 
     def test_write_empty_omits_elements(self, writer):
-        props = CanXlProps(None, "Empty")
+        props = CanXlProps(AUTOSAR.getInstance(), "Empty")
         parent = ET.Element("PARENT")
         writer.writeCanXlProps(parent, props)
         element = parent.find("CAN-XL-PROPS")
@@ -116,7 +116,7 @@ class TestCanXlPropsRoundTrip:
         parent = ET.Element("PARENT")
         writer.writeCanXlProps(parent, props)
         element = _serialize_and_wrap(parent)
-        parsed = CanXlProps(None, "dummy")
+        parsed = CanXlProps(AUTOSAR.getInstance(), "dummy")
         parser.readCanXlProps(element, parsed)
         assert parsed.getCanBaudrate().getValue() == 500000
         assert isinstance(parsed.getCanConfig(), CanControllerConfiguration)
@@ -128,7 +128,7 @@ class TestCanXlPropsRoundTrip:
 
     def test_reader_empty_fields(self, parser):
         element = ET.fromstring("<CAN-XL-PROPS xmlns='%s'><SHORT-NAME>x</SHORT-NAME></CAN-XL-PROPS>" % NS)
-        parsed = CanXlProps(None, "x")
+        parsed = CanXlProps(AUTOSAR.getInstance(), "x")
         parser.readCanXlProps(element, parsed)
         assert parsed.getCanBaudrate() is None
         assert parsed.getCanConfig() is None

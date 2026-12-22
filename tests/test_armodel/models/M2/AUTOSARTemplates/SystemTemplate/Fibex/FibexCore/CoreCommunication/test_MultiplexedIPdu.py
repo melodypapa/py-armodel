@@ -1,5 +1,6 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ByteOrderEnum
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import (
     DynamicPart,
@@ -78,7 +79,7 @@ class TestMultiplexedIPdu:
     """Test cases for MultiplexedIPdu (Table 6.72, p.410)."""
 
     def test_initialization_defaults(self):
-        ipdu = MultiplexedIPdu(None, "Ipdu")
+        ipdu = MultiplexedIPdu(AUTOSAR.getInstance(), "Ipdu")
         assert ipdu.getDynamicPart() is None
         assert ipdu.getSelectorFieldByteOrder() is None
         assert ipdu.getSelectorFieldLength() is None
@@ -88,7 +89,7 @@ class TestMultiplexedIPdu:
         assert ipdu.getUnusedBitPattern() is None
 
     def test_get_set_round_trip_and_none_noop(self):
-        ipdu = MultiplexedIPdu(None, "Ipdu")
+        ipdu = MultiplexedIPdu(AUTOSAR.getInstance(), "Ipdu")
 
         dynamic_part = DynamicPart()
         assert ipdu.setDynamicPart(dynamic_part) is ipdu
@@ -121,7 +122,7 @@ class TestMultiplexedIPdu:
         assert inspect.cleandoc(MultiplexedIPdu.__doc__).split("\n\n")[0] == CLASS_NOTE
 
     def test_accessor_docstrings_verbatim(self):
-        ipdu = MultiplexedIPdu(None, "Ipdu")
+        ipdu = MultiplexedIPdu(AUTOSAR.getInstance(), "Ipdu")
         for attr in (
             "dynamicPart",
             "selectorFieldByteOrder",

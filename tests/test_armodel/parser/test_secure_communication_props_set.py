@@ -42,7 +42,7 @@ class TestReadSecureCommunicationPropsSet:
             </FRESHNESS-PROPSS>
         </SECURE-COMMUNICATION-PROPS-SET>"""
         element = ET.fromstring(xml)
-        props_set = SecureCommunicationPropsSet(None, "PropsSet")
+        props_set = SecureCommunicationPropsSet(AUTOSAR.getInstance(), "PropsSet")
         ARXMLParser().readSecureCommunicationPropsSet(element, props_set)
 
         auth_props = props_set.getAuthenticationProps()
@@ -56,7 +56,7 @@ class TestReadSecureCommunicationPropsSet:
 
     def test_read_empty_wrapper_lists(self):
         element = ET.fromstring(f"<SECURE-COMMUNICATION-PROPS-SET xmlns='{NS}'/>")
-        props_set = SecureCommunicationPropsSet(None, "PropsSet")
+        props_set = SecureCommunicationPropsSet(AUTOSAR.getInstance(), "PropsSet")
         ARXMLParser().readSecureCommunicationPropsSet(element, props_set)
 
         assert props_set.getAuthenticationProps() == []
@@ -65,7 +65,7 @@ class TestReadSecureCommunicationPropsSet:
     def test_read_base_level_attributes(self):
         xml = "<SECURE-COMMUNICATION-PROPS-SET xmlns='%s' UUID='DCE:2fac1234-31f8-11b4-a222-08002b34c003'><CATEGORY>DOIP</CATEGORY></SECURE-COMMUNICATION-PROPS-SET>" % NS
         element = ET.fromstring(xml)
-        props_set = SecureCommunicationPropsSet(None, "PropsSet")
+        props_set = SecureCommunicationPropsSet(AUTOSAR.getInstance(), "PropsSet")
         ARXMLParser().readSecureCommunicationPropsSet(element, props_set)
 
         assert props_set.getUuid().getValue() == "DCE:2fac1234-31f8-11b4-a222-08002b34c003"

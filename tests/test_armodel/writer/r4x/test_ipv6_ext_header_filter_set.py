@@ -25,7 +25,7 @@ def reset_autosar():
 
 
 def _new_filter_set():
-    filter_set = IPv6ExtHeaderFilterSet(None, "FilterSet")
+    filter_set = IPv6ExtHeaderFilterSet(AUTOSAR.getInstance(), "FilterSet")
     filter_list = filter_set.createExtHeaderFilterList("FilterList")
     filter_list.addAllowedIPv6ExtHeader(PositiveInteger().setValue("0"))
     filter_list.addAllowedIPv6ExtHeader(PositiveInteger().setValue("60"))
@@ -52,7 +52,7 @@ class TestWriteIPv6ExtHeaderFilterSet:
 
     def test_write_ipv6_ext_header_filter_set_empty_omits_wrapper(self):
         package = AUTOSAR.getInstance().createARPackage("Pkg")
-        package.addReferrableElement(IPv6ExtHeaderFilterSet(None, "EmptySet"))
+        package.addReferrableElement(IPv6ExtHeaderFilterSet(AUTOSAR.getInstance(), "EmptySet"))
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeARPackageElements(parent, package)
 

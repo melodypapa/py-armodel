@@ -4,6 +4,7 @@ from typing import Optional
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.ServiceInstances import PduCollectionTriggerEnum
@@ -21,7 +22,7 @@ class TestIEEE1722TpAcfBusPart:
 
     def test_abstract(self):
         with pytest.raises(TypeError):
-            IEEE1722TpAcfBusPart(None, "AcfPart")
+            IEEE1722TpAcfBusPart(AUTOSAR.getInstance(), "AcfPart")
 
     def test_heritage(self):
         assert issubclass(IEEE1722TpAcfBusPart, Identifiable)
@@ -32,12 +33,12 @@ class TestIEEE1722TpAcfBusPart:
         assert issubclass(IEEE1722TpAcfLinPart, IEEE1722TpAcfBusPart)
 
     def test_initialization(self):
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
         assert part.getCollectionTrigger() is None
         assert part.getVariationPoint() is None
 
     def test_get_set_collection_trigger(self):
-        part = IEEE1722TpAcfCanPart(None, "CanPart1")
+        part = IEEE1722TpAcfCanPart(AUTOSAR.getInstance(), "CanPart1")
 
         trigger = PduCollectionTriggerEnum()
         trigger.setValue(PduCollectionTriggerEnum.ALWAYS)
@@ -50,7 +51,7 @@ class TestIEEE1722TpAcfBusPart:
     def test_variation_point(self):
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 
-        part = IEEE1722TpAcfLinPart(None, "LinPart1")
+        part = IEEE1722TpAcfLinPart(AUTOSAR.getInstance(), "LinPart1")
 
         vp = VariationPoint()
         assert part.setVariationPoint(vp) is part

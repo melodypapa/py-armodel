@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import SOMEIPTransformationProps
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -42,7 +43,7 @@ class TestReadSOMEIPTransformationProps:
             "</SOMEIP-TRANSFORMATION-PROPS>" % NS
         )
 
-        props = parser.readSOMEIPTransformationProps(element, SOMEIPTransformationProps(None, "someipProps"))
+        props = parser.readSOMEIPTransformationProps(element, SOMEIPTransformationProps(AUTOSAR.getInstance(), "someipProps"))
 
         assert props.getShortName() == "someipProps"
         assert props.getUuid().getValue() == "1a2b3c4d-5e6f-4789-8a9b-0c1d2e3f4a5b"
@@ -59,7 +60,7 @@ class TestReadSOMEIPTransformationProps:
         """
         element = ET.fromstring("<SOMEIP-TRANSFORMATION-PROPS xmlns='%s'></SOMEIP-TRANSFORMATION-PROPS>" % NS)
 
-        props = parser.readSOMEIPTransformationProps(element, SOMEIPTransformationProps(None, "someipProps"))
+        props = parser.readSOMEIPTransformationProps(element, SOMEIPTransformationProps(AUTOSAR.getInstance(), "someipProps"))
 
         assert props.getAlignment() is None
         assert props.getSizeOfArrayLengthField() is None

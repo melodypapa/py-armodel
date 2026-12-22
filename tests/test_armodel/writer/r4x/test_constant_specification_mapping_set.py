@@ -7,6 +7,7 @@ Round-trip counterpart: tests/test_armodel/parser/test_constant_specification_ma
 import logging
 import xml.etree.ElementTree as ET
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import (
     ConstantSpecificationMapping,
     ConstantSpecificationMappingSet,
@@ -32,7 +33,7 @@ class TestWriteConstantSpecificationMappingSet:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        csms = ConstantSpecificationMappingSet(None, "MySet")
+        csms = ConstantSpecificationMappingSet(AUTOSAR.getInstance(), "MySet")
         mapping = ConstantSpecificationMapping()
         appl_ref = RefType()
         appl_ref.setDest("CONSTANT-SPECIFICATION")
@@ -66,7 +67,7 @@ class TestWriteConstantSpecificationMappingSet:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        csms = ConstantSpecificationMappingSet(None, "MySet")
+        csms = ConstantSpecificationMappingSet(AUTOSAR.getInstance(), "MySet")
         writer.writeConstantSpecificationMappingSet(element, csms)
 
         csms_tag = element.find("CONSTANT-SPECIFICATION-MAPPING-SET")

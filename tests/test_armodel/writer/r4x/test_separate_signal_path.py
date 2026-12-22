@@ -79,7 +79,7 @@ class TestWriteSeparateSignalPath:
         assert len(reloaded.getSignals()) == 2
 
     def test_round_trip_via_system_mapping(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         path = SeparateSignalPath()
         path.addSignal(SwcToSwcSignal())
@@ -92,7 +92,7 @@ class TestWriteSeparateSignalPath:
         assert wrapper is not None
         assert wrapper.find("SEPARATE-SIGNAL-PATH") is not None
 
-        reloaded_system = System(parent=None, short_name="sys")
+        reloaded_system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         reloaded_mapping = reloaded_system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingSignalPathConstraints(_with_ns(parent), reloaded_mapping)
         constraints = reloaded_mapping.getSignalPathConstraints()

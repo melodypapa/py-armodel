@@ -65,7 +65,7 @@ class TestWriteIEEE1722TpAcfCan:
     """Tests for writeIEEE1722TpAcfCan handler (R23-11 IEEE1722TpAcfCan, Table 6.293, p.661)."""
 
     def test_children_in_xsd_order(self, writer):
-        bus = _fill_bus(IEEE1722TpAcfCan(None, "CanBus"))
+        bus = _fill_bus(IEEE1722TpAcfCan(AUTOSAR.getInstance(), "CanBus"))
 
         parent = _parent()
         writer.writeIEEE1722TpAcfCan(parent, bus)
@@ -73,7 +73,7 @@ class TestWriteIEEE1722TpAcfCan:
         assert child_tags == ["SHORT-NAME", "ACF-PARTS", "BUS-ID", "MESSAGE-TYPE"]
 
     def test_message_type_value_in_xml(self, writer):
-        bus = _fill_bus(IEEE1722TpAcfCan(None, "CanBus"))
+        bus = _fill_bus(IEEE1722TpAcfCan(AUTOSAR.getInstance(), "CanBus"))
 
         parent = _parent()
         writer.writeIEEE1722TpAcfCan(parent, bus)
@@ -82,7 +82,7 @@ class TestWriteIEEE1722TpAcfCan:
         assert child.find("BUS-ID").text == "4"
 
     def test_empty_bus_writes_only_short_name(self, writer):
-        bus = IEEE1722TpAcfCan(None, "CanBus")
+        bus = IEEE1722TpAcfCan(AUTOSAR.getInstance(), "CanBus")
 
         parent = _parent()
         writer.writeIEEE1722TpAcfCan(parent, bus)
@@ -91,13 +91,13 @@ class TestWriteIEEE1722TpAcfCan:
         assert child.find("MESSAGE-TYPE") is None
 
     def test_round_trip(self, writer, parser):
-        bus = _fill_bus(IEEE1722TpAcfCan(None, "CanBus"))
+        bus = _fill_bus(IEEE1722TpAcfCan(AUTOSAR.getInstance(), "CanBus"))
 
         parent = _parent()
         writer.writeIEEE1722TpAcfCan(parent, bus)
         element = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))[0]
 
-        reloaded = IEEE1722TpAcfCan(None, "CanBus")
+        reloaded = IEEE1722TpAcfCan(AUTOSAR.getInstance(), "CanBus")
         parser.readIEEE1722TpAcfCan(element, reloaded)
         parts = reloaded.getAcfParts()
         assert len(parts) == 1
@@ -111,7 +111,7 @@ class TestWriteIEEE1722TpAcfCan:
             IEEE1722TpAcfConnection,
         )
 
-        connection = IEEE1722TpAcfConnection(None, "AcfConnection")
+        connection = IEEE1722TpAcfConnection(AUTOSAR.getInstance(), "AcfConnection")
         bus = connection.createIEEE1722TpAcfCan("CanBus")
         bus.setBusId(_pos_int(4))
         bus.setMessageType(_message_type("CAN-BRIEF"))
@@ -120,7 +120,7 @@ class TestWriteIEEE1722TpAcfCan:
         writer.writeIEEE1722TpAcfConnection(parent, connection)
         element = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))[0]
 
-        reloaded = IEEE1722TpAcfConnection(None, "AcfConnection")
+        reloaded = IEEE1722TpAcfConnection(AUTOSAR.getInstance(), "AcfConnection")
         parser.readIEEE1722TpAcfConnection(element, reloaded)
         buses = reloaded.getAcfTransportedBuses()
         assert len(buses) == 1

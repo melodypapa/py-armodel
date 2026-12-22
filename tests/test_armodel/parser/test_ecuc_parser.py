@@ -85,7 +85,7 @@ def test_get_typed_value_converts_by_definition_dest():
 
 
 def test_iter_parameters_and_references_return_definition_names():
-    container = Container(None, "C")
+    container = Container(AUTOSAR.getInstance(), "C")
     container.addParameterValue(_numerical("Index", "3", "ECUC-INTEGER-PARAM-DEF"))
     container.addReferenceValue(_reference("TargetRef", "  /V/M/Outer  "))
     empty = EcucReferenceValue()

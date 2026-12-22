@@ -3,6 +3,7 @@ This module contains tests for the SignalServiceTranslationElementProps class in
 AUTOSAR CommonStructure.SignalServiceTranslation module.
 """
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Filter import DataFilter
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.SignalServiceTranslation import SignalServiceTranslationElementProps
 
@@ -13,14 +14,14 @@ class TestSignalServiceTranslationElementProps:
     """
 
     def test_initialization(self):
-        obj = SignalServiceTranslationElementProps(None, "Test")
+        obj = SignalServiceTranslationElementProps(AUTOSAR.getInstance(), "Test")
         assert isinstance(obj, SignalServiceTranslationElementProps)
         assert obj.getElement() is None
         assert obj.getFilter() is None
         assert obj.getTransmissionTrigger() is None
 
     def test_set_element_placeholder(self):
-        obj = SignalServiceTranslationElementProps(None, "Test")
+        obj = SignalServiceTranslationElementProps(AUTOSAR.getInstance(), "Test")
         placeholder = object()
         assert obj.setElement(placeholder) is obj
         assert obj.getElement() is placeholder
@@ -34,7 +35,7 @@ class TestSignalServiceTranslationElementProps:
             ImplementationDataTypeElementInPortInterfaceRef,
         )
 
-        obj = SignalServiceTranslationElementProps(None, "Test")
+        obj = SignalServiceTranslationElementProps(AUTOSAR.getInstance(), "Test")
         port_ref = DataPrototypeInPortInterfaceRef()
         assert obj.setElement(port_ref) is obj
         assert obj.getElement() is port_ref
@@ -43,7 +44,7 @@ class TestSignalServiceTranslationElementProps:
         assert obj.getElement() is impl_ref
 
     def test_set_filter(self):
-        obj = SignalServiceTranslationElementProps(None, "Test")
+        obj = SignalServiceTranslationElementProps(AUTOSAR.getInstance(), "Test")
         data_filter = DataFilter()
         assert obj.setFilter(data_filter) is obj
         assert obj.getFilter() is data_filter
@@ -51,7 +52,7 @@ class TestSignalServiceTranslationElementProps:
         assert obj.getFilter() is data_filter
 
     def test_set_transmission_trigger(self):
-        obj = SignalServiceTranslationElementProps(None, "Test")
+        obj = SignalServiceTranslationElementProps(AUTOSAR.getInstance(), "Test")
         trigger = True
         assert obj.setTransmissionTrigger(trigger) is obj
         assert obj.getTransmissionTrigger() is trigger

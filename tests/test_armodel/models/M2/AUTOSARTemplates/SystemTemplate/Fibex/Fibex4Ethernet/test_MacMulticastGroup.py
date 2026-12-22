@@ -1,5 +1,6 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import (
     MacAddressString,
     MacMulticastGroup,
@@ -12,7 +13,7 @@ class TestMacMulticastGroup:
     """Test cases for MacMulticastGroup (Table 3.48, p.104)."""
 
     def _obj(self):
-        return MacMulticastGroup(None, "Obj")
+        return MacMulticastGroup(AUTOSAR.getInstance(), "Obj")
 
     def test_initialization_defaults(self):
         obj = self._obj()

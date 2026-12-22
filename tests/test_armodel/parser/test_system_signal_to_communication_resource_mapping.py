@@ -32,18 +32,15 @@ def _parse(xml: str) -> ET.Element:
 
 class TestReadSystemSignalToCommunicationResourceMapping:
     def test_read_full(self):
-        xml = (
-            """
+        xml = """
         <SYSTEM-SIGNAL-TO-COMMUNICATION-RESOURCE-MAPPING xmlns="%s">
             <SHORT-NAME>mapping</SHORT-NAME>
             <SOFTWARE-CLUSTER-COM-RESOURCE-REF DEST="CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE">/Resources/MyComResource</SOFTWARE-CLUSTER-COM-RESOURCE-REF>
             <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/Signals/MySignal</SYSTEM-SIGNAL-REF>
         </SYSTEM-SIGNAL-TO-COMMUNICATION-RESOURCE-MAPPING>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        mapping = SystemSignalToCommunicationResourceMapping(None, "mapping")
+        mapping = SystemSignalToCommunicationResourceMapping(AUTOSAR.getInstance(), "mapping")
         ARXMLParser().readSystemSignalToCommunicationResourceMapping(element, mapping)
 
         assert mapping.getSoftwareClusterComResourceRef().getValue() == "/Resources/MyComResource"
@@ -54,15 +51,14 @@ class TestReadSystemSignalToCommunicationResourceMapping:
     def test_read_empty(self):
         xml = '<SYSTEM-SIGNAL-TO-COMMUNICATION-RESOURCE-MAPPING xmlns="%s"/>' % NS
         element = _parse(xml)
-        mapping = SystemSignalToCommunicationResourceMapping(None, "mapping")
+        mapping = SystemSignalToCommunicationResourceMapping(AUTOSAR.getInstance(), "mapping")
         ARXMLParser().readSystemSignalToCommunicationResourceMapping(element, mapping)
 
         assert mapping.getSoftwareClusterComResourceRef() is None
         assert mapping.getSystemSignalRef() is None
 
     def test_read_via_system_mapping(self):
-        xml = (
-            """
+        xml = """
         <PARENT xmlns="%s">
             <SYSTEM-SIGNAL-TO-COM-RESOURCE-MAPPINGS>
                 <SYSTEM-SIGNAL-TO-COMMUNICATION-RESOURCE-MAPPING>
@@ -71,11 +67,9 @@ class TestReadSystemSignalToCommunicationResourceMapping:
                 </SYSTEM-SIGNAL-TO-COMMUNICATION-RESOURCE-MAPPING>
             </SYSTEM-SIGNAL-TO-COM-RESOURCE-MAPPINGS>
         </PARENT>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         mapping = system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingSystemSignalToComResourceMappings(element, mapping)
 

@@ -272,7 +272,7 @@ class TestAdminDataAndReferrableHandlers:
             "</ECUC-ENUMERATION-LITERAL-DEF>",
             root_tag="PARENT",
         )
-        literal = EcucEnumerationLiteralDef(parent=None, short_name="Lit")
+        literal = EcucEnumerationLiteralDef(parent=AUTOSAR.getInstance(), short_name="Lit")
         child = parser.find(element, "ECUC-ENUMERATION-LITERAL-DEF")
         parser.readEcucEnumerationLiteral(child, literal)
         assert literal.getOrigin().getValue() == "AUTOSAR_ECUC"

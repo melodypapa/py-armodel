@@ -80,14 +80,14 @@ class TestWriteSignalBasedMethodToISignalTriggeringMapping:
         assert ARXMLParser().options["validate"] is not False
 
     def test_write_empty(self):
-        mapping = SignalBasedMethodToISignalTriggeringMapping(None, "Mapping1")
+        mapping = SignalBasedMethodToISignalTriggeringMapping(AUTOSAR.getInstance(), "Mapping1")
         node = _write(mapping)
 
         for tag in XSD_CHILD_ORDER:
             assert node.find(tag) is None, tag
 
     def test_write_full_child_order_matches_xsd(self):
-        mapping = SignalBasedMethodToISignalTriggeringMapping(None, "Mapping1")
+        mapping = SignalBasedMethodToISignalTriggeringMapping(AUTOSAR.getInstance(), "Mapping1")
         _populate(mapping)
 
         node = _write(mapping)
@@ -95,7 +95,7 @@ class TestWriteSignalBasedMethodToISignalTriggeringMapping:
         assert [tag for tag in tags if tag in XSD_CHILD_ORDER] == XSD_CHILD_ORDER
 
     def test_write_full_field_values(self):
-        mapping = SignalBasedMethodToISignalTriggeringMapping(None, "Mapping1")
+        mapping = SignalBasedMethodToISignalTriggeringMapping(AUTOSAR.getInstance(), "Mapping1")
         _populate(mapping)
 
         node = _write(mapping)
@@ -105,11 +105,11 @@ class TestWriteSignalBasedMethodToISignalTriggeringMapping:
         assert node.find("RETURN-SIGNAL-TRIGGERING-REF").text == "/Triggerings/Return"
 
     def test_round_trip_full(self):
-        mapping = SignalBasedMethodToISignalTriggeringMapping(None, "Mapping1")
+        mapping = SignalBasedMethodToISignalTriggeringMapping(AUTOSAR.getInstance(), "Mapping1")
         _populate(mapping)
 
         node = _write(mapping)
-        reloaded = SignalBasedMethodToISignalTriggeringMapping(None, "Mapping1")
+        reloaded = SignalBasedMethodToISignalTriggeringMapping(AUTOSAR.getInstance(), "Mapping1")
         ARXMLParser().readSignalBasedMethodToISignalTriggeringMapping(_with_ns(node), reloaded)
 
         assert reloaded.getShortName() == "Mapping1"
@@ -118,7 +118,7 @@ class TestWriteSignalBasedMethodToISignalTriggeringMapping:
         assert reloaded.getReturnSignalTriggeringRef().getValue() == "/Triggerings/Return"
 
     def test_round_trip_base_level_attributes(self):
-        mapping = SignalBasedMethodToISignalTriggeringMapping(None, "Mapping1")
+        mapping = SignalBasedMethodToISignalTriggeringMapping(AUTOSAR.getInstance(), "Mapping1")
         mapping.setUuid(String().setValue(UUID_VALUE))
         mapping.setChecksum(String().setValue("5"))
         mapping.setTimestamp(DateTime().setValue("2025-04-04T00:00:00Z"))
@@ -128,17 +128,17 @@ class TestWriteSignalBasedMethodToISignalTriggeringMapping:
         assert node.attrib["S"] == "5"
         assert node.attrib["T"] == "2025-04-04T00:00:00Z"
 
-        reloaded = SignalBasedMethodToISignalTriggeringMapping(None, "Mapping1")
+        reloaded = SignalBasedMethodToISignalTriggeringMapping(AUTOSAR.getInstance(), "Mapping1")
         ARXMLParser().readSignalBasedMethodToISignalTriggeringMapping(_with_ns(node), reloaded)
         assert reloaded.getUuid().getValue() == UUID_VALUE
         assert reloaded.getChecksum().getValue() == "5"
         assert reloaded.getTimestamp().getValue() == "2025-04-04T00:00:00Z"
 
     def test_round_trip_empty(self):
-        mapping = SignalBasedMethodToISignalTriggeringMapping(None, "Mapping1")
+        mapping = SignalBasedMethodToISignalTriggeringMapping(AUTOSAR.getInstance(), "Mapping1")
 
         node = _write(mapping)
-        reloaded = SignalBasedMethodToISignalTriggeringMapping(None, "Mapping1")
+        reloaded = SignalBasedMethodToISignalTriggeringMapping(AUTOSAR.getInstance(), "Mapping1")
         ARXMLParser().readSignalBasedMethodToISignalTriggeringMapping(_with_ns(node), reloaded)
 
         assert reloaded.getCallSignalTriggeringRef() is None

@@ -33,7 +33,7 @@ class TestWriteLifeCycleStateDefinitionGroup:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        group = LifeCycleStateDefinitionGroup(None, "MyLifeCycleStateDefinitionGroup")
+        group = LifeCycleStateDefinitionGroup(AUTOSAR.getInstance(), "MyLifeCycleStateDefinitionGroup")
         group.createLcState("STATE1")
         group.createLcState("STATE2")
 
@@ -53,7 +53,7 @@ class TestWriteLifeCycleStateDefinitionGroup:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        group = LifeCycleStateDefinitionGroup(None, "MyLifeCycleStateDefinitionGroup")
+        group = LifeCycleStateDefinitionGroup(AUTOSAR.getInstance(), "MyLifeCycleStateDefinitionGroup")
         writer.writeLifeCycleStateDefinitionGroup(element, group)
 
         group_tag = element.find("LIFE-CYCLE-STATE-DEFINITION-GROUP")

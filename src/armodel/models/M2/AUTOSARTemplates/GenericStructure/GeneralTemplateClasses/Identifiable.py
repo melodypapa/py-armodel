@@ -123,10 +123,14 @@ class Referrable(ARObject, ABC):
     def __init__(self, parent: ARObject, short_name: str):
         if type(self) is Referrable:
             raise TypeError("Referrable is an abstract class.")
+        if parent is None:
+            raise TypeError("Referrable requires a non-None parent.")
+        if short_name is None:
+            raise TypeError("Referrable requires a non-None short name.")
 
         super().__init__()
 
-        self.parent: Optional[ARObject] = parent
+        self.parent: ARObject = parent
 
         # This specifies an identifying shortName for the object. It needs to be unique within its context and is intended for humans but even more for technical reference. Stereotypes: atpIdentityContributor Tags: xml.enforceMinMultiplicity=true xml.sequenceOffset=-100
         self.shortName: str = short_name
@@ -172,7 +176,7 @@ class Referrable(ARObject, ABC):
         Returns:
             The parent ARObject
         """
-        return cast(ARObject, self.parent)
+        return self.parent
 
     @property
     def fullName(self) -> str:

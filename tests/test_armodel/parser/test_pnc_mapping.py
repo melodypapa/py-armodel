@@ -34,8 +34,7 @@ def _parse(xml: str) -> ET.Element:
 
 class TestReadPncMapping:
     def test_read_full(self):
-        xml = (
-            """
+        xml = """
         <PNC-MAPPING xmlns="%s">
             <SHORT-NAME>Pnc1</SHORT-NAME>
             <DESC><L-2 L="FOR-ALL">A partial network</L-2></DESC>
@@ -74,9 +73,7 @@ class TestReadPncMapping:
                 <WAKEUP-FRAME-REF DEST="CAN-FRAME-TRIGGERING">/Frames/Frame1</WAKEUP-FRAME-REF>
             </WAKEUP-FRAME-REFS>
         </PNC-MAPPING>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
         mapping = PncMapping()
         ARXMLParser().readPncMapping(element, mapping)
@@ -115,8 +112,7 @@ class TestReadPncMapping:
         assert mapping.getVfcIRefs() == []
 
     def test_read_via_system_mapping(self):
-        xml = (
-            """
+        xml = """
         <PARENT xmlns="%s">
             <PNC-MAPPINGS>
                 <PNC-MAPPING>
@@ -124,11 +120,9 @@ class TestReadPncMapping:
                 </PNC-MAPPING>
             </PNC-MAPPINGS>
         </PARENT>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         mapping = system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingPncMappings(element, mapping)
 

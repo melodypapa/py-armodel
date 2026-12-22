@@ -77,7 +77,7 @@ def reset_autosar():
 
 class TestReadISignal:
     def test_read_full(self):
-        signal = ISignal(None, "ISig1")
+        signal = ISignal(AUTOSAR.getInstance(), "ISig1")
         ARXMLParser().readISignal(ET.fromstring(FULL_XML), signal)
 
         assert signal.getShortName() == "ISig1"
@@ -104,7 +104,7 @@ class TestReadISignal:
         assert isinstance(props_list[2], UserDefinedTransformationISignalProps)
 
     def test_read_minimal(self):
-        signal = ISignal(None, "ISig1")
+        signal = ISignal(AUTOSAR.getInstance(), "ISig1")
         element = ET.fromstring(f"<I-SIGNAL xmlns='{NS}'><SHORT-NAME>ISig1</SHORT-NAME></I-SIGNAL>")
         ARXMLParser().readISignal(element, signal)
 
@@ -121,7 +121,7 @@ class TestReadISignal:
         assert signal.getTransformationISignalProps() == []
 
     def test_read_empty_wrapper_lists(self):
-        signal = ISignal(None, "ISig1")
+        signal = ISignal(AUTOSAR.getInstance(), "ISig1")
         element = ET.fromstring(f"<I-SIGNAL xmlns='{NS}'>" "<SHORT-NAME>ISig1</SHORT-NAME>" "<DATA-TRANSFORMATIONS/>" "<TRANSFORMATION-I-SIGNAL-PROPSS/>" "</I-SIGNAL>")
         ARXMLParser().readISignal(element, signal)
 

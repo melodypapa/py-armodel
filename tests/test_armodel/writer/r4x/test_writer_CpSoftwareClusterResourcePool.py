@@ -42,7 +42,7 @@ def parser():
 
 
 def _new_pool():
-    pool = CpSoftwareClusterResourcePool(None, "pool1")
+    pool = CpSoftwareClusterResourcePool(AUTOSAR.getInstance(), "pool1")
     pool.setUuid(String().setValue("1a2b3c4d-5e6f-4aaa-bbbc-2e3f4a5b6c7d"))
     pool.addEcuScopeRef(RefType().setValue("/Ecu/Ecu1").setDest("ECU-INSTANCE"))
     pool.addEcuScopeRef(RefType().setValue("/Ecu/Ecu2").setDest("ECU-INSTANCE"))
@@ -90,7 +90,7 @@ class TestWriteCpSoftwareClusterResourcePool:
         A pool without members emits no aggregation wrappers.
         """
         parent = ET.Element("AR-PACKAGE")
-        writer.writeCpSoftwareClusterResourcePool(parent, CpSoftwareClusterResourcePool(None, "pool2"))
+        writer.writeCpSoftwareClusterResourcePool(parent, CpSoftwareClusterResourcePool(AUTOSAR.getInstance(), "pool2"))
 
         element = parent[0]
         assert element.find("ECU-SCOPE-REFS") is None
@@ -108,7 +108,7 @@ class TestCpSoftwareClusterResourcePoolRoundTrip:
         xml = ET.tostring(parent[0], encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
-        pool = parser.readCpSoftwareClusterResourcePool(parsed_element, CpSoftwareClusterResourcePool(None, "pool1"))
+        pool = parser.readCpSoftwareClusterResourcePool(parsed_element, CpSoftwareClusterResourcePool(AUTOSAR.getInstance(), "pool1"))
 
         assert pool.getShortName() == "pool1"
         assert pool.getUuid().getValue() == "1a2b3c4d-5e6f-4aaa-bbbc-2e3f4a5b6c7d"

@@ -694,13 +694,13 @@ class TestModeDeclarationMappingSet:
 
     def test_mode_declaration_mapping_set_concrete(self):
         """ModeDeclarationMappingSet is concrete (Table 4.28 header) — instantiable."""
-        mode_decl_mapping_set = ModeDeclarationMappingSet(None, "mapping_set")
+        mode_decl_mapping_set = ModeDeclarationMappingSet(AUTOSAR.getInstance(), "mapping_set")
 
         assert isinstance(mode_decl_mapping_set, ModeDeclarationMappingSet)
 
     def test_mode_declaration_mapping_set_heritage(self):
         """Most-derived direct base is AtpType (Table 4.28 Base chain)."""
-        mode_decl_mapping_set = ModeDeclarationMappingSet(None, "mapping_set")
+        mode_decl_mapping_set = ModeDeclarationMappingSet(AUTOSAR.getInstance(), "mapping_set")
 
         assert type(mode_decl_mapping_set).__bases__ == (AtpType,)
         for ancestor in (AtpType, AtpClassifier, Identifiable, Referrable, ARObject):

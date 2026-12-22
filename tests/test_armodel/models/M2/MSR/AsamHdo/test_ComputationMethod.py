@@ -7,6 +7,7 @@ from inspect import cleandoc, getsource
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.FormulaLanguage import FormulaExpression
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
@@ -260,7 +261,6 @@ class TestCompuScaleContents:
         assert CompuScaleContents.__bases__ == (ARObject, ABC)
         contents = CompuScaleConstantContents()
         assert isinstance(contents, CompuScaleContents)
-        assert contents.parent is None
         assert contents.timestamp is None
         assert "This abstract meta-class represents the content of one particular scale." in CompuScaleContents.__doc__
 
@@ -529,7 +529,7 @@ class TestCompuMethod:
 
     def test_compu_method_initialization(self):
         """Test that a CompuMethod object can be initialized with default values."""
-        parent_obj = ARPackage(None, "parent_test")  # Using ARPackage as a concrete ARObject subclass
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")  # Using ARPackage as a concrete ARObject subclass
         compu_method = CompuMethod(parent_obj, "test_name")
         assert compu_method.compuInternalToPhys is None
         assert compu_method.compuPhysToInternal is None
@@ -538,7 +538,7 @@ class TestCompuMethod:
 
     def test_compu_method_internal_to_phys_methods(self):
         """Test the compuInternalToPhys getter and setter."""
-        parent_obj = ARPackage(None, "parent_test")  # Using ARPackage as a concrete ARObject subclass
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")  # Using ARPackage as a concrete ARObject subclass
         compu_method = CompuMethod(parent_obj, "test_name")
         compu = Compu()
 
@@ -548,7 +548,7 @@ class TestCompuMethod:
 
     def test_compu_method_phys_to_internal_methods(self):
         """Test the compuPhysToInternal getter and setter."""
-        parent_obj = ARPackage(None, "parent_test")  # Using ARPackage as a concrete ARObject subclass
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")  # Using ARPackage as a concrete ARObject subclass
         compu_method = CompuMethod(parent_obj, "test_name")
         compu = Compu()
 
@@ -558,7 +558,7 @@ class TestCompuMethod:
 
     def test_compu_method_display_format_methods(self):
         """Test the displayFormat getter and setter."""
-        parent_obj = ARPackage(None, "parent_test")  # Using ARPackage as a concrete ARObject subclass
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")  # Using ARPackage as a concrete ARObject subclass
         compu_method = CompuMethod(parent_obj, "test_name")
         display_format = "test_format"
 
@@ -568,7 +568,7 @@ class TestCompuMethod:
 
     def test_compu_method_unit_ref_methods(self):
         """Test the unitRef getter and setter."""
-        parent_obj = ARPackage(None, "parent_test")  # Using ARPackage as a concrete ARObject subclass
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")  # Using ARPackage as a concrete ARObject subclass
         compu_method = CompuMethod(parent_obj, "test_name")
         unit_ref = RefType()
 
@@ -577,7 +577,7 @@ class TestCompuMethod:
         assert result == compu_method
 
     def test_compu_method_setters_preserve_values_on_none(self):
-        parent_obj = ARPackage(None, "parent_test")
+        parent_obj = ARPackage(AUTOSAR.getInstance(), "parent_test")
         compu_method = CompuMethod(parent_obj, "test_name")
         internal = Compu()
         physical = Compu()

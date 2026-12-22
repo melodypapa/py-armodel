@@ -1,5 +1,6 @@
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import SystemSignalGroup
 
@@ -24,12 +25,12 @@ class TestSystemSignalGroup:
         assert issubclass(SystemSignalGroup, ARElement)
 
     def test_initialization_defaults(self):
-        group = SystemSignalGroup(None, "Group")
+        group = SystemSignalGroup(AUTOSAR.getInstance(), "Group")
         assert group.getSystemSignalRefs() == []
         assert group.getTransformingSystemSignalRef() is None
 
     def test_get_set_transforming_system_signal_ref(self):
-        group = SystemSignalGroup(None, "Group")
+        group = SystemSignalGroup(AUTOSAR.getInstance(), "Group")
 
         ref = RefType()
         ref.value = "/system_signals/transformed"
@@ -39,7 +40,7 @@ class TestSystemSignalGroup:
         assert group.getTransformingSystemSignalRef() is ref
 
     def test_add_refs_append_and_none_noop(self):
-        group = SystemSignalGroup(None, "Group")
+        group = SystemSignalGroup(AUTOSAR.getInstance(), "Group")
 
         ref = RefType()
         ref.value = "/system_signals/signal1"
@@ -52,7 +53,7 @@ class TestSystemSignalGroup:
         assert inspect.cleandoc(SystemSignalGroup.__doc__) == CLASS_NOTE
 
     def test_accessor_docstrings_verbatim(self):
-        group = SystemSignalGroup(None, "Group")
+        group = SystemSignalGroup(AUTOSAR.getInstance(), "Group")
         pairs = (
             ("getSystemSignalRefs", "addSystemSignalRef", "systemSignalRefs"),
             ("getTransformingSystemSignalRef", "setTransformingSystemSignalRef", "transformingSystemSignalRef"),

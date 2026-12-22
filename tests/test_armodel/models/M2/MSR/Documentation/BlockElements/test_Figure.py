@@ -4,6 +4,7 @@ This module contains tests for the Figure module in MSR.Documentation.BlockEleme
 
 import inspect
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import NameToken, String
 from armodel.models.M2.MSR.Documentation.BlockElements import Caption
@@ -490,7 +491,7 @@ class TestMlFigure:
     def test_ml_figure_figure_caption_methods(self):
         """Test the figureCaption getter and setter with chaining and None no-op."""
         ml_figure = MlFigure()
-        caption = Caption(None, "CAPTION")
+        caption = Caption(AUTOSAR.getInstance(), "CAPTION")
 
         result = ml_figure.setFigureCaption(caption)
         assert ml_figure.getFigureCaption() == caption

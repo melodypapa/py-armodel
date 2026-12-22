@@ -54,7 +54,7 @@ class TestHeapUsage:
     def test_abstract_class_cannot_be_instantiated(self):
         """Test that HeapUsage abstract class cannot be instantiated directly"""
         with pytest.raises(TypeError, match="HeapUsage is an abstract class."):
-            HeapUsage(None, "TestHeap")
+            HeapUsage(AUTOSAR.getInstance(), "TestHeap")
 
     def test_concrete_subclass_can_be_instantiated(self):
         """Test that a concrete subclass of HeapUsage can be instantiated and the condition evaluates to False"""
@@ -804,7 +804,7 @@ class TestExecutionTime:
     def test_abstract_class_cannot_be_instantiated(self):
         """Test that ExecutionTime abstract class cannot be instantiated directly"""
         with pytest.raises(TypeError, match="ExecutionTime is an abstract class."):
-            ExecutionTime(None, "TestET")
+            ExecutionTime(AUTOSAR.getInstance(), "TestET")
 
     def test_analyzed_execution_time(self):
         """Test AnalyzedExecutionTime properties"""

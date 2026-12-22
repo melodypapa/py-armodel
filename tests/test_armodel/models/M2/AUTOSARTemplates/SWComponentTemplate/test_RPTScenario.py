@@ -33,11 +33,11 @@ class TestIdentCaption:
     def test_ident_caption_abstract(self):
         """IdentCaption is abstract (Table 14.4 header) — direct instantiation must fail."""
         with pytest.raises(TypeError):
-            IdentCaption(None, "caption")
+            IdentCaption(AUTOSAR.getInstance(), "caption")
 
     def test_ident_caption_heritage(self):
         """Most-derived direct base is AtpStructureElement (Table 14.4 Base chain), verified via concrete subclass."""
-        ident = ExternalTriggeringPointIdent(None, "ident")
+        ident = ExternalTriggeringPointIdent(AUTOSAR.getInstance(), "ident")
 
         assert type(ident).__bases__ == (IdentCaption,)
         for ancestor in (IdentCaption, AtpStructureElement, Identifiable, Referrable, ARObject):
@@ -64,13 +64,13 @@ class TestModeAccessPointIdent:
 
     def test_mode_access_point_ident_concrete(self):
         """ModeAccessPointIdent is concrete (Table 14.5 header) — instantiable."""
-        ident = ModeAccessPointIdent(None, "ident")
+        ident = ModeAccessPointIdent(AUTOSAR.getInstance(), "ident")
 
         assert isinstance(ident, ModeAccessPointIdent)
 
     def test_mode_access_point_ident_heritage(self):
         """Most-derived direct base is IdentCaption (Table 14.5 Base chain)."""
-        ident = ModeAccessPointIdent(None, "ident")
+        ident = ModeAccessPointIdent(AUTOSAR.getInstance(), "ident")
 
         assert type(ident).__bases__ == (IdentCaption,)
         for ancestor in (IdentCaption, AtpStructureElement, Identifiable, Referrable, ARObject):

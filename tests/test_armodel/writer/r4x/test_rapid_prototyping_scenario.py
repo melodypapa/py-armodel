@@ -142,7 +142,7 @@ class TestWriteRapidPrototypingScenario:
 
     def test_round_trip_full_through_rapid_prototyping_scenario(self):
         parent = _write_scenario(_full_scenario())
-        reloaded = RapidPrototypingScenario(None, "Scenario1")
+        reloaded = RapidPrototypingScenario(AUTOSAR.getInstance(), "Scenario1")
         ARXMLParser().readRapidPrototypingScenario(_namespaced_first_child(parent), reloaded)
 
         assert reloaded.getHostSystemRef().getValue() == "/System/HostSystem"
@@ -164,7 +164,7 @@ class TestWriteRapidPrototypingScenario:
 
     def test_round_trip_empty_through_rapid_prototyping_scenario(self):
         parent = _write_scenario(RapidPrototypingScenario(AUTOSAR.getInstance(), "Scenario1"))
-        reloaded = RapidPrototypingScenario(None, "Scenario1")
+        reloaded = RapidPrototypingScenario(AUTOSAR.getInstance(), "Scenario1")
         ARXMLParser().readRapidPrototypingScenario(_namespaced_first_child(parent), reloaded)
 
         assert reloaded.getHostSystemRef() is None

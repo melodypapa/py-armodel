@@ -33,8 +33,7 @@ def _parse(xml: str) -> ET.Element:
 
 class TestReadCpSoftwareClusterToApplicationPartitionMapping:
     def test_read_full(self):
-        xml = (
-            """
+        xml = """
         <CP-SOFTWARE-CLUSTER-TO-APPLICATION-PARTITION-MAPPING xmlns="%s">
             <SHORT-NAME>mapping</SHORT-NAME>
             <APPLICATION-PARTITION-REFS>
@@ -43,11 +42,9 @@ class TestReadCpSoftwareClusterToApplicationPartitionMapping:
             </APPLICATION-PARTITION-REFS>
             <SOFTWARE-CLUSTER-REF DEST="CP-SOFTWARE-CLUSTER">/Clusters/MyCluster</SOFTWARE-CLUSTER-REF>
         </CP-SOFTWARE-CLUSTER-TO-APPLICATION-PARTITION-MAPPING>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        mapping = CpSoftwareClusterToApplicationPartitionMapping(None, "mapping")
+        mapping = CpSoftwareClusterToApplicationPartitionMapping(AUTOSAR.getInstance(), "mapping")
         ARXMLParser().readCpSoftwareClusterToApplicationPartitionMapping(element, mapping)
 
         refs = mapping.getApplicationPartitionRefs()
@@ -61,15 +58,14 @@ class TestReadCpSoftwareClusterToApplicationPartitionMapping:
     def test_read_empty(self):
         xml = '<CP-SOFTWARE-CLUSTER-TO-APPLICATION-PARTITION-MAPPING xmlns="%s"/>' % NS
         element = _parse(xml)
-        mapping = CpSoftwareClusterToApplicationPartitionMapping(None, "mapping")
+        mapping = CpSoftwareClusterToApplicationPartitionMapping(AUTOSAR.getInstance(), "mapping")
         ARXMLParser().readCpSoftwareClusterToApplicationPartitionMapping(element, mapping)
 
         assert mapping.getApplicationPartitionRefs() == []
         assert mapping.getSoftwareClusterRef() is None
 
     def test_read_via_system_mapping(self):
-        xml = (
-            """
+        xml = """
         <PARENT xmlns="%s">
             <SOFTWARE-CLUSTER-TO-APPLICATION-PARTITION-MAPPINGS>
                 <CP-SOFTWARE-CLUSTER-TO-APPLICATION-PARTITION-MAPPING>
@@ -78,11 +74,9 @@ class TestReadCpSoftwareClusterToApplicationPartitionMapping:
                 </CP-SOFTWARE-CLUSTER-TO-APPLICATION-PARTITION-MAPPING>
             </SOFTWARE-CLUSTER-TO-APPLICATION-PARTITION-MAPPINGS>
         </PARENT>
-        """
-            % NS
-        )
+        """ % NS
         element = _parse(xml)
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         mapping = system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingSoftwareClusterToApplicationPartitionMappings(element, mapping)
 

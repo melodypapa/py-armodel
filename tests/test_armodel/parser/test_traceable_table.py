@@ -1,5 +1,6 @@
 import xml.etree.ElementTree as ET
 
+from armodel import AUTOSAR
 from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import TraceableTable
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -14,7 +15,7 @@ class TestTraceableTable:
             '<TABLE><TGROUP COLS="1"><TBODY><ROW /></TBODY></TGROUP></TABLE>'
             "</TRACEABLE-TABLE>"
         )
-        traceable_table = TraceableTable(None, "tt")
+        traceable_table = TraceableTable(AUTOSAR.getInstance(), "tt")
 
         ARXMLParser().readTraceableTable(element, traceable_table)
 
@@ -33,7 +34,7 @@ class TestTraceableTable:
         assert len(traceable_table.getTable().getTgroups()) == 1
 
     def test_read_traceable_table_without_optional_content(self):
-        traceable_table = TraceableTable(None, "tt")
+        traceable_table = TraceableTable(AUTOSAR.getInstance(), "tt")
 
         ARXMLParser().readTraceableTable(
             ET.fromstring('<TRACEABLE-TABLE xmlns="http://autosar.org/schema/r4.0" />'),
@@ -69,7 +70,7 @@ class TestTraceableTableUuidRegistration:
         AUTOSAR.getInstance().clear()
         element = ET.fromstring('<TRACEABLE-TABLE xmlns="http://autosar.org/schema/r4.0" S="checksum" T="2024-01-01" UUID="uuid-tt-dup">' "<SHORT-NAME>tt</SHORT-NAME></TRACEABLE-TABLE>")
 
-        ARXMLParser().readTraceableTable(element, TraceableTable(None, "tt"))
+        ARXMLParser().readTraceableTable(element, TraceableTable(AUTOSAR.getInstance(), "tt"))
 
         objects = AUTOSAR.getInstance().getARObjectByUUID("uuid-tt-dup")
         assert len(objects) == 1

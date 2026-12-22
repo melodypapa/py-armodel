@@ -45,14 +45,11 @@ class ARObject(ABC):
     # [x] getTimestamp  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
     #
     # Internal members (no spec counterpart, cf. CollectableElement decision):
-    #   parent     — structural link to the owning object
     #   getTagName — parser helper for namespace-stripped tag names
 
     def __init__(self):
         if type(self) is ARObject:
             raise TypeError("ARObject is an abstract class.")
-
-        self.parent: Optional[ARObject] = None
 
         # Checksum calculated by the user's tool environment for an ArObject. May be used in an own tool environment to determine if an ArObject has changed. The checksum has no semantic meaning for an AUTOSAR model and there is no requirement for AUTOSAR tools to manage the checksum.
         self.checksum: Optional[String] = None

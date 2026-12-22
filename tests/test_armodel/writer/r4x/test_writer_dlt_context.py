@@ -72,7 +72,7 @@ class TestWriteDltContext:
 
     def test_children_in_xsd_order(self, writer):
         parent = _parent()
-        writer.writeDltContext(parent, _fill(DltContext(None, "ctx_one")))
+        writer.writeDltContext(parent, _fill(DltContext(AUTOSAR.getInstance(), "ctx_one")))
         child = parent.find("DLT-CONTEXT")
         assert child is not None
         child_tags = [element.tag for element in child]
@@ -89,7 +89,7 @@ class TestWriteDltContext:
 
     def test_empty_wrapper_list_omitted(self, writer):
         parent = _parent()
-        writer.writeDltContext(parent, DltContext(None, "ctx_empty"))
+        writer.writeDltContext(parent, DltContext(AUTOSAR.getInstance(), "ctx_empty"))
         child = parent.find("DLT-CONTEXT")
         assert child is not None
         assert child.find("CONTEXT-DESCRIPTION") is None
@@ -98,12 +98,12 @@ class TestWriteDltContext:
 
     def test_round_trip_write_then_read(self, writer, parser):
         parent = _parent()
-        writer.writeDltContext(parent, _fill(DltContext(None, "ctx_one")))
+        writer.writeDltContext(parent, _fill(DltContext(AUTOSAR.getInstance(), "ctx_one")))
         child = parent.find("DLT-CONTEXT")
         fragment = ET.tostring(child, encoding="unicode")
 
         reloaded = ET.fromstring(f"<ROOT xmlns='{NS}'>{fragment}</ROOT>")
-        parsed = DltContext(None, "ctx_one")
+        parsed = DltContext(AUTOSAR.getInstance(), "ctx_one")
         parser.readDltContext(reloaded.find(f"{{{NS}}}DLT-CONTEXT"), parsed)
         assert parsed.getShortName() == "ctx_one"
         assert parsed.getContextDescription().getValue() == "Context of the diagnostics application"
@@ -120,7 +120,7 @@ class TestWriteARPackageDltContextDispatch:
 
     def test_dispatch_emits_dlt_context_tag(self, writer):
         pkg_element = ET.Element("AR-PACKAGE")
-        context = DltContext(None, "DC1")
+        context = DltContext(AUTOSAR.getInstance(), "DC1")
         context.setContextId(_string("CTX8"))
         writer.writeARPackageElement(pkg_element, context)
         children = list(pkg_element)

@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import GlobalTimeSlave
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -47,7 +48,7 @@ class TestReadGlobalTimeSlave:
             "</GLOBAL-TIME-CAN-SLAVE>" % NS
         )
 
-        slave = parser.readGlobalTimeSlave(element, ConcreteGlobalTimeSlave(None, "slave1"))
+        slave = parser.readGlobalTimeSlave(element, ConcreteGlobalTimeSlave(AUTOSAR.getInstance(), "slave1"))
 
         assert slave.getShortName() == "slave1"
         assert slave.getUuid().getValue() == "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0"
@@ -66,7 +67,7 @@ class TestReadGlobalTimeSlave:
         """
         element = ET.fromstring("<USER-DEFINED-GLOBAL-TIME-SLAVE xmlns='%s'></USER-DEFINED-GLOBAL-TIME-SLAVE>" % NS)
 
-        slave = parser.readGlobalTimeSlave(element, ConcreteGlobalTimeSlave(None, "slave2"))
+        slave = parser.readGlobalTimeSlave(element, ConcreteGlobalTimeSlave(AUTOSAR.getInstance(), "slave2"))
 
         assert slave.getCommunicationConnectorRef() is None
         assert slave.getFollowUpTimeoutValue() is None

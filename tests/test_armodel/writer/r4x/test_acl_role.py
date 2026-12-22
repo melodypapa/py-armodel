@@ -36,7 +36,7 @@ class TestWriteAclRole:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        acl_role = AclRole(None, "MyAclRole")
+        acl_role = AclRole(AUTOSAR.getInstance(), "MyAclRole")
         acl_role.setLdapUrl(UriString().setValue("ldap://example.com/Role"))
 
         writer.writeAclRole(element, acl_role)
@@ -52,7 +52,7 @@ class TestWriteAclRole:
         writer = _make_writer()
         element = ET.Element("AR-PACKAGE")
 
-        acl_role = AclRole(None, "MyAclRole")
+        acl_role = AclRole(AUTOSAR.getInstance(), "MyAclRole")
         writer.writeAclRole(element, acl_role)
 
         acl_role_tag = element.find("ACL-ROLE")

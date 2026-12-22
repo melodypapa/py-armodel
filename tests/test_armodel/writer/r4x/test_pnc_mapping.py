@@ -140,7 +140,7 @@ class TestWritePncMapping:
         assert reloaded.getWakeupFrameRefs()[0].getValue() == "/Frames/Frame1"
 
     def test_round_trip_via_system_mapping(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         mapping = PncMapping()
         short_label = Identifier()
@@ -155,7 +155,7 @@ class TestWritePncMapping:
         assert wrapper is not None
         assert wrapper.find("PNC-MAPPING") is not None
 
-        reloaded_system = System(parent=None, short_name="sys")
+        reloaded_system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         reloaded_mapping = reloaded_system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingPncMappings(_with_ns(parent), reloaded_mapping)
         pnc_mappings = reloaded_mapping.getPncMappings()
@@ -163,7 +163,7 @@ class TestWritePncMapping:
         assert pnc_mappings[0].getShortLabel().getValue() == "PNC_3"
 
     def test_empty_aggregation_no_wrapper(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
 
         parent = ET.Element("PARENT")

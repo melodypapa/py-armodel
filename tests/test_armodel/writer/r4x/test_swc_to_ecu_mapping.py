@@ -93,7 +93,7 @@ class TestWriteSwcToEcuMapping:
         assert processing_ref.attrib["DEST"] == "HW-ELEMENT"
 
     def test_variation_point_written_last(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         mapping = system_mapping.createSwcToEcuMapping("Map")
         mapping.setEcuInstanceRef(_ref("/CanSystem/ECUINSTANCES/EcuTestNode", "ECU-INSTANCE"))
@@ -146,7 +146,7 @@ class TestWriteSwcToEcuMapping:
         assert reloaded.getProcessingUnitRef().getValue() == "/HwElements/Core0"
 
     def test_round_trip_via_system_mapping(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         mapping = system_mapping.createSwcToEcuMapping("EcuTestNodeMapping")
         mapping.addComponentIRef(_iref("/DemoApplication/SWC_ModifyEcho"))
@@ -159,7 +159,7 @@ class TestWriteSwcToEcuMapping:
         assert wrapper is not None
         assert len(wrapper.findall("SWC-TO-ECU-MAPPING")) == 1
 
-        reloaded_system = System(parent=None, short_name="sys")
+        reloaded_system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         reloaded_mapping = reloaded_system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingSwMappings(_with_ns(parent), reloaded_mapping)
         sw_mappings = reloaded_mapping.getSwMappings()

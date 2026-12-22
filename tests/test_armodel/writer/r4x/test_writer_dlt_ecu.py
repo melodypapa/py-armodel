@@ -64,7 +64,7 @@ class TestWriteDltEcu:
 
     def test_children_in_xsd_order(self, writer):
         parent = _parent()
-        writer.writeDltEcu(parent, _fill(DltEcu(None, "ecu_one")))
+        writer.writeDltEcu(parent, _fill(DltEcu(AUTOSAR.getInstance(), "ecu_one")))
         child = parent.find("DLT-ECU")
         assert child is not None
         child_tags = [element.tag for element in child]
@@ -81,7 +81,7 @@ class TestWriteDltEcu:
 
     def test_empty_wrapper_list_omitted(self, writer):
         parent = _parent()
-        writer.writeDltEcu(parent, DltEcu(None, "ecu_empty"))
+        writer.writeDltEcu(parent, DltEcu(AUTOSAR.getInstance(), "ecu_empty"))
         child = parent.find("DLT-ECU")
         assert child is not None
         assert child.find("APPLICATIONS") is None
@@ -89,12 +89,12 @@ class TestWriteDltEcu:
 
     def test_round_trip_write_then_read(self, writer, parser):
         parent = _parent()
-        writer.writeDltEcu(parent, _fill(DltEcu(None, "ecu_one")))
+        writer.writeDltEcu(parent, _fill(DltEcu(AUTOSAR.getInstance(), "ecu_one")))
         child = parent.find("DLT-ECU")
         fragment = ET.tostring(child, encoding="unicode")
 
         reloaded = ET.fromstring(f"<ROOT xmlns='{NS}'>{fragment}</ROOT>")
-        parsed = DltEcu(None, "ecu_one")
+        parsed = DltEcu(AUTOSAR.getInstance(), "ecu_one")
         parser.readDltEcu(reloaded.find(f"{{{NS}}}DLT-ECU"), parsed)
         assert parsed.getShortName() == "ecu_one"
         applications = parsed.getApplications()
@@ -111,7 +111,7 @@ class TestWriteARPackageDltEcuDispatch:
 
     def test_dispatch_emits_dlt_ecu_tag(self, writer):
         pkg_element = ET.Element("AR-PACKAGE")
-        ecu = DltEcu(None, "DE1")
+        ecu = DltEcu(AUTOSAR.getInstance(), "DE1")
         ecu.setEcuId(_string("ECU8"))
         writer.writeARPackageElement(pkg_element, ecu)
         children = list(pkg_element)

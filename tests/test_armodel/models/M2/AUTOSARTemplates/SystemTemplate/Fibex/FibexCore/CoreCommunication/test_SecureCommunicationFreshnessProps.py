@@ -2,6 +2,7 @@ import inspect
 import sys
 import typing
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, PositiveInteger
@@ -58,7 +59,7 @@ class TestSecureCommunicationFreshnessProps:
     ]
 
     def _create(self, short_name: str = "props") -> SecureCommunicationFreshnessProps:
-        return SecureCommunicationFreshnessProps(None, short_name)
+        return SecureCommunicationFreshnessProps(AUTOSAR.getInstance(), short_name)
 
     def test_inheritance(self):
         assert issubclass(SecureCommunicationFreshnessProps, ARObject)

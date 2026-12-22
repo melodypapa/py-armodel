@@ -75,7 +75,7 @@ class TestReadApplicationPartitionToEcuPartitionMapping:
     def test_read_via_system_mapping(self):
         from armodel.models.M2.AUTOSARTemplates.SystemTemplate import System
 
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         root = _snip(
             "<SYSTEM-MAPPING>"

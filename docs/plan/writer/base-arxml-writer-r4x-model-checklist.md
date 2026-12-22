@@ -205,7 +205,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | — | `setSocketConnectionPdus()` | `SocketConnectionIpduIdentifier` | — | — | correct |
 | — | `setSomeipServiceVersions()` | `SomeipServiceVersion` | — | — | correct |
 | — | `setSpecificationScope()` | `SpecificationScope` | R23-11 | — | correct |
-| `STD` (group) | `setStd()` | `Std` | R23-11 | 2.0 | correct |
+| `STD` (group) | `setStd()` | `Std` | R26-11 | 2.0 | correct |
 | `APPLICATION-COMPOSITE-DATA-TYPE-SUB-ELEMENT-REF`, `IMPLEMENTATION-DATA-TYPE-SUB-ELEMENT-REF` | `setSubElementRef()` | `SubElementRef` | R23-11 | 3.2.2 | correct |
 | — | `setSuperscriptText()` | `Superscript` | — | — | correct |
 | `SW-CALPRM-AXIS-SET` (group) | `setSwCalprmAxisSet()` | `SwCalprmAxisSet` | R23-11 | 2.1.20 | correct |

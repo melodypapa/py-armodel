@@ -50,7 +50,7 @@ class TestReadCryptoServiceKey:
             <KEY-STORAGE-TYPE>LOCAL</KEY-STORAGE-TYPE>
             <LENGTH>256</LENGTH>
         </CRYPTO-SERVICE-KEY>"""
-        key = CryptoServiceKey(None, "CryptoServiceKey1")
+        key = CryptoServiceKey(AUTOSAR.getInstance(), "CryptoServiceKey1")
         ARXMLParser().readCryptoServiceKey(ET.fromstring(xml), key)
 
         assert key.getShortName() == "CryptoServiceKey1"
@@ -80,7 +80,7 @@ class TestReadCryptoServiceKey:
                 </NUMERICAL-VALUE-SPECIFICATION>
             </DEVELOPMENT-VALUE>
         </CRYPTO-SERVICE-KEY>"""
-        key = CryptoServiceKey(None, "CryptoServiceKey1")
+        key = CryptoServiceKey(AUTOSAR.getInstance(), "CryptoServiceKey1")
         ARXMLParser().readCryptoServiceKey(ET.fromstring(xml), key)
 
         assert key.getDevelopmentValue() is not None
@@ -91,7 +91,7 @@ class TestReadCryptoServiceKey:
             <SHORT-NAME>CryptoServiceKey1</SHORT-NAME>
             <CATEGORY>CRYPTO</CATEGORY>
         </CRYPTO-SERVICE-KEY>"""
-        key = CryptoServiceKey(None, "CryptoServiceKey1")
+        key = CryptoServiceKey(AUTOSAR.getInstance(), "CryptoServiceKey1")
         ARXMLParser().readCryptoServiceKey(ET.fromstring(xml), key)
 
         assert key.getUuid().getValue() == UUID_VALUE
@@ -101,7 +101,7 @@ class TestReadCryptoServiceKey:
 
     def test_read_empty(self):
         element = ET.fromstring(f"<CRYPTO-SERVICE-KEY xmlns='{NS}'><SHORT-NAME>CryptoServiceKey1</SHORT-NAME></CRYPTO-SERVICE-KEY>")
-        key = CryptoServiceKey(None, "CryptoServiceKey1")
+        key = CryptoServiceKey(AUTOSAR.getInstance(), "CryptoServiceKey1")
         ARXMLParser().readCryptoServiceKey(element, key)
 
         assert key.getShortName() == "CryptoServiceKey1"

@@ -102,7 +102,7 @@ class TestWriteRteEventInSystemSeparation:
         assert irefs[1].getTargetRteEventRef().getValue() == "/Root/SwcB/Ev2"
 
     def test_round_trip_via_system_mapping(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
         separation = system_mapping.createRteEventSeparation("Sep1")
         iref = RteEventInSystemInstanceRef()
@@ -116,7 +116,7 @@ class TestWriteRteEventInSystemSeparation:
         assert wrapper is not None
         assert len(wrapper.findall("RTE-EVENT-IN-SYSTEM-SEPARATION")) == 1
 
-        reloaded_system = System(parent=None, short_name="sys")
+        reloaded_system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         reloaded_mapping = reloaded_system.createSystemMapping("sm")
         ARXMLParser().readSystemMappingRteEventSeparations(_with_ns(parent), reloaded_mapping)
         separations = reloaded_mapping.getRteEventSeparations()
@@ -125,7 +125,7 @@ class TestWriteRteEventInSystemSeparation:
         assert separations[0].getRteEventIRefs()[0].getTargetRteEventRef().getValue() == "/Root/SwcA/Ev1"
 
     def test_empty_aggregation_no_wrapper(self):
-        system = System(parent=None, short_name="sys")
+        system = System(parent=AUTOSAR.getInstance(), short_name="sys")
         system_mapping = system.createSystemMapping("sm")
 
         parent = ET.Element("PARENT")

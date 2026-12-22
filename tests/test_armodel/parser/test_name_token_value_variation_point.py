@@ -49,7 +49,7 @@ class TestReadNameTokenValueVariationPoint:
         xml = f"""<DIAGNOSTIC-IUMPR-GROUP xmlns='{NS}'><SHORT-NAME>IUM1</SHORT-NAME>
             <GROUP-IDENTIFIER>group-token</GROUP-IDENTIFIER>
         </DIAGNOSTIC-IUMPR-GROUP>"""
-        group = DiagnosticIumprGroup(None, "IUM1")
+        group = DiagnosticIumprGroup(AUTOSAR.getInstance(), "IUM1")
         ARXMLParser().readDiagnosticIumprGroup(ET.fromstring(xml), group)
 
         identifier = group.getGroupIdentifier()

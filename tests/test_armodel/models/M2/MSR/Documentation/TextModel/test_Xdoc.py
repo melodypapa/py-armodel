@@ -1,5 +1,6 @@
 """Tests for the Xdoc inline text element."""
 
+from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, String, UriString
 from armodel.models.M2.MSR.Documentation.BlockElements import Url
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Xdoc
@@ -8,7 +9,7 @@ from armodel.models.M2.MSR.Documentation.TextModel.SingleLanguageData import Sin
 
 class TestXdoc:
     def test_xdoc_initialization(self):
-        xdoc = Xdoc(None, "XDOC")
+        xdoc = Xdoc(AUTOSAR.getInstance(), "XDOC")
 
         assert xdoc.getDate() is None
         assert xdoc.getNumber() is None
@@ -19,7 +20,7 @@ class TestXdoc:
         assert xdoc.getLongName1() is None
 
     def test_xdoc_get_set_attributes(self):
-        xdoc = Xdoc(None, "XDOC")
+        xdoc = Xdoc(AUTOSAR.getInstance(), "XDOC")
         date = DateTime().setValue("2026-09-12")
         number = String().setValue("DOC-1")
         position = String().setValue("section 1")
@@ -54,7 +55,7 @@ class TestXdoc:
         assert xdoc.getUrl() is url
 
     def test_xdoc_inherited_long_name(self):
-        xdoc = Xdoc(None, "XDOC")
+        xdoc = Xdoc(AUTOSAR.getInstance(), "XDOC")
         long_name = SingleLanguageLongName().setMixedString("Document")
 
         assert xdoc.setLongName1(long_name) is xdoc

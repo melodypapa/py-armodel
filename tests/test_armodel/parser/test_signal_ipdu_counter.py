@@ -70,7 +70,7 @@ class TestReadSignalIPduCounter:
                 </SIGNAL-I-PDU-COUNTER>
             </PDU-COUNTERS>
         </I-SIGNAL-I-PDU>"""
-        ipdu = ISignalIPdu(None, "IPdu1")
+        ipdu = ISignalIPdu(AUTOSAR.getInstance(), "IPdu1")
         ARXMLParser().readISignalIPdu(ET.fromstring(xml), ipdu)
 
         counter = ipdu.getPduCounter()

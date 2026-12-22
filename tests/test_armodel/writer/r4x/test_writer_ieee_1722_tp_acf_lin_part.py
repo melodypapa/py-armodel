@@ -68,7 +68,7 @@ class TestWriteIEEE1722TpAcfLinPart:
     """Tests for writeIEEE1722TpAcfLinPart handler (R23-11 IEEE1722TpAcfLinPart, Table 6.297, p.667)."""
 
     def test_children_in_xsd_order(self, writer):
-        part = _fill_part(IEEE1722TpAcfLinPart(None, "LinPart1"))
+        part = _fill_part(IEEE1722TpAcfLinPart(AUTOSAR.getInstance(), "LinPart1"))
 
         parent = _parent()
         writer.writeIEEE1722TpAcfLinPart(parent, part)
@@ -77,7 +77,7 @@ class TestWriteIEEE1722TpAcfLinPart:
         assert child_tags == ["SHORT-NAME", "LIN-IDENTIFIER", "SDU-REF"]
 
     def test_field_values_in_xml(self, writer):
-        part = _fill_part(IEEE1722TpAcfLinPart(None, "LinPart1"))
+        part = _fill_part(IEEE1722TpAcfLinPart(AUTOSAR.getInstance(), "LinPart1"))
 
         parent = _parent()
         writer.writeIEEE1722TpAcfLinPart(parent, part)
@@ -88,7 +88,7 @@ class TestWriteIEEE1722TpAcfLinPart:
         assert sdu_ref.attrib["DEST"] == "PDU-TRIGGERING-REF"
 
     def test_empty_part_writes_only_short_name(self, writer):
-        part = IEEE1722TpAcfLinPart(None, "LinPart1")
+        part = IEEE1722TpAcfLinPart(AUTOSAR.getInstance(), "LinPart1")
 
         parent = _parent()
         writer.writeIEEE1722TpAcfLinPart(parent, part)
@@ -98,13 +98,13 @@ class TestWriteIEEE1722TpAcfLinPart:
         assert child.find("SDU-REF") is None
 
     def test_round_trip(self, writer, parser):
-        part = _fill_part(IEEE1722TpAcfLinPart(None, "LinPart1"))
+        part = _fill_part(IEEE1722TpAcfLinPart(AUTOSAR.getInstance(), "LinPart1"))
 
         parent = _parent()
         writer.writeIEEE1722TpAcfLinPart(parent, part)
         element = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))[0]
 
-        reloaded = IEEE1722TpAcfLinPart(None, "LinPart1")
+        reloaded = IEEE1722TpAcfLinPart(AUTOSAR.getInstance(), "LinPart1")
         parser.readIEEE1722TpAcfLinPart(element, reloaded)
         assert reloaded.getLinIdentifier().getValue() == 17
         assert reloaded.getSduRef().getValue() == "/Pkg/PduTriggering"
@@ -114,7 +114,7 @@ class TestWriteIEEE1722TpAcfLinPart:
         class _Bus(IEEE1722TpAcfBus):
             pass
 
-        bus = _Bus(None, "LinBus")
+        bus = _Bus(AUTOSAR.getInstance(), "LinBus")
         part = bus.createIEEE1722TpAcfLinPart("LinPart1")
         part.setLinIdentifier(_pos_int(63))
         part.setSduRef(_sdu_ref())
@@ -124,7 +124,7 @@ class TestWriteIEEE1722TpAcfLinPart:
         writer.writeIEEE1722TpAcfBus(parent, bus)
         element = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 
-        reloaded = _Bus(None, "LinBus")
+        reloaded = _Bus(AUTOSAR.getInstance(), "LinBus")
         parser.readIEEE1722TpAcfBus(element, reloaded)
         parts = reloaded.getAcfParts()
         assert len(parts) == 1

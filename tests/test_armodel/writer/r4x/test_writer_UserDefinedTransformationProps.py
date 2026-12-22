@@ -31,7 +31,7 @@ def parser():
 
 
 def _new_props():
-    props = UserDefinedTransformationProps(None, "userDefinedProps")
+    props = UserDefinedTransformationProps(AUTOSAR.getInstance(), "userDefinedProps")
     props.setUuid(String().setValue("2b3c4d5e-6f7a-4899-baab-1d2e3f4a5b6c"))
     props.setCategory(Identifier().setValue("custom"))
     return props
@@ -57,7 +57,7 @@ class TestWriteUserDefinedTransformationProps:
         An unset instance emits no content beyond the SHORT-NAME.
         """
         element = ET.Element("USER-DEFINED-TRANSFORMATION-PROPS")
-        writer.writeUserDefinedTransformationProps(element, UserDefinedTransformationProps(None, "userDefinedProps"))
+        writer.writeUserDefinedTransformationProps(element, UserDefinedTransformationProps(AUTOSAR.getInstance(), "userDefinedProps"))
 
         assert [child.tag for child in element] == ["SHORT-NAME"]
         assert element.find("CATEGORY") is None
@@ -74,7 +74,7 @@ class TestUserDefinedTransformationPropsRoundTrip:
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
-        props = parser.readUserDefinedTransformationProps(parsed_element, UserDefinedTransformationProps(None, "userDefinedProps"))
+        props = parser.readUserDefinedTransformationProps(parsed_element, UserDefinedTransformationProps(AUTOSAR.getInstance(), "userDefinedProps"))
 
         assert props.getShortName() == "userDefinedProps"
         assert props.getUuid().getValue() == "2b3c4d5e-6f7a-4899-baab-1d2e3f4a5b6c"
