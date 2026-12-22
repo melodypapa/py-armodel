@@ -88,7 +88,7 @@ class EcucIndexableValue(ARObject, ABC):
     # readEcucIndexableValue / writeEcucIndexableValue helpers (Rule 0001.7);
     # called by readEcucParameterValue, readEcucAbstractReferenceValue,
     # readEcucContainerValue / writeEcucParameterValue,
-    # writeEcucAbstractReferenceValue, writeEcucContainValue.
+    # writeEcucAbstractReferenceValue, writeEcucContainerValue.
 
     def __init__(self):
         if type(self) is EcucIndexableValue:

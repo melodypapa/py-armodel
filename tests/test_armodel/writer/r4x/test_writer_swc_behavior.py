@@ -1459,7 +1459,7 @@ class TestWriterRunnableEntity:
         entity = behavior.createRunnableEntity("re1")
         entity.createWrittenLocalVariable("wl1")
         parent = _parent()
-        writer.writeRunnableEntityWrittenLocalVariable(parent, entity)
+        writer.writeRunnableEntityWrittenLocalVariables(parent, entity)
         assert parent.find("WRITTEN-LOCAL-VARIABLES") is not None
 
     def test_writeRunnableEntityParameterAccesses(self, writer):

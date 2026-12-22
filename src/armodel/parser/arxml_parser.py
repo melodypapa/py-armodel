@@ -5335,7 +5335,7 @@ class ARXMLParser(AbstractARXMLParser):
             self.readVariationPointCapable(child_element, props)
             behavior.addInstantiationDataDefProps(props)
 
-    def readAtomicSwComponentTypeSwcInternalBehavior(self, element: ET.Element, parent: AtomicSwComponentType):
+    def readAtomicSwComponentTypeInternalBehaviors(self, element: ET.Element, parent: AtomicSwComponentType):
         for child_element in self.findall(element, "INTERNAL-BEHAVIORS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "SWC-INTERNAL-BEHAVIOR":
@@ -5838,7 +5838,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readReferrable(element, partition)
         self.readVariationPointCapable(element, partition)
 
-    def readBswModuleDescriptionBswInternalBehaviors(self, element: ET.Element, desc: BswModuleDescription):
+    def readBswModuleDescriptionInternalBehaviors(self, element: ET.Element, desc: BswModuleDescription):
         for child_element in self.findall(element, "INTERNAL-BEHAVIORS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "BSW-INTERNAL-BEHAVIOR":
@@ -5963,7 +5963,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readBswModuleDescriptionRequiredClientServerEntries(element, desc)
         self.readBswModuleDescriptionProvidedDatas(element, desc)
         self.readBswModuleDescriptionRequiredDatas(element, desc)
-        self.readBswModuleDescriptionBswInternalBehaviors(element, desc)
+        self.readBswModuleDescriptionInternalBehaviors(element, desc)
         self.readBswModuleDescriptionReleasedTriggers(element, desc)
         self.readBswModuleDescriptionRequiredTriggers(element, desc)
         self.readBswModuleDescriptionBswModuleDependencies(element, desc)
@@ -6047,7 +6047,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readEngineeringObject(element, obj)
         # self.logger.debug("Get AutosarEngineeringObject %s", obj.shortLabel)
 
-    def readArtifactDescriptor(self, element: ET.Element, code_desc: Code):
+    def readArtifactDescriptors(self, element: ET.Element, code_desc: Code):
         for child_element in self.findall(element, "ARTIFACT-DESCRIPTORS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "AUTOSAR-ENGINEERING-OBJECT":
@@ -6057,22 +6057,22 @@ class ARXMLParser(AbstractARXMLParser):
             else:
                 self.notImplemented("Unsupported Artifact Descriptor <%s>" % tag_name)
 
-    def readCodeDescriptor(self, element: ET.Element, impl: Implementation):
+    def readCodeDescriptors(self, element: ET.Element, impl: Implementation):
         for child_element in self.findall(element, "CODE-DESCRIPTORS/CODE"):
             short_name = self.getShortName(child_element)
             # self.logger.debug("Read CodeDescriptor %s" % short_name)
             code_desc = impl.createCodeDescriptor(short_name)
             self.readIdentifiable(child_element, code_desc)
-            self.readArtifactDescriptor(child_element, code_desc)
-            self.readCallbackHeaderRefs(child_element, code_desc)
+            self.readArtifactDescriptors(child_element, code_desc)
+            self.readCodeCallbackHeaderRefs(child_element, code_desc)
 
-    def readCallbackHeaderRefs(self, element: ET.Element, code_desc: Code):
+    def readCodeCallbackHeaderRefs(self, element: ET.Element, code_desc: Code):
         child_element = self.find(element, "CALLBACK-HEADER-REFS")
         if child_element is not None:
             for ref in self.getChildElementRefTypeList(child_element, "CALLBACK-HEADER-REF"):
                 code_desc.addCallbackHeaderRef(ref)
 
-    def readCompiler(self, element: ET.Element, impl: Implementation):
+    def readCompilers(self, element: ET.Element, impl: Implementation):
         child_element = self.find(element, "COMPILERS")
         if child_element is not None:
             for compiler_element in self.findall(child_element, "COMPILER"):
@@ -6083,7 +6083,7 @@ class ARXMLParser(AbstractARXMLParser):
                 compiler.setVendor(cast(Optional[String], self.getChildElementOptionalLiteral(compiler_element, "VENDOR")))
                 compiler.setVersion(cast(Optional[String], self.getChildElementOptionalLiteral(compiler_element, "VERSION")))
 
-    def readLinker(self, element: ET.Element, impl: Implementation):
+    def readLinkers(self, element: ET.Element, impl: Implementation):
         child_element = self.find(element, "LINKERS")
         if child_element is not None:
             for linker in self.findall(child_element, "LINKER"):
@@ -6094,7 +6094,7 @@ class ARXMLParser(AbstractARXMLParser):
                 linker_obj.setVendor(cast(Optional[String], self.getChildElementOptionalLiteral(linker, "VENDOR")))
                 linker_obj.setVersion(cast(Optional[String], self.getChildElementOptionalLiteral(linker, "VERSION")))
 
-    def readDependencyOnArtifactGroup(self, element: ET.Element, impl: Implementation, key: str, create):
+    def getDependencyOnArtifacts(self, element: ET.Element, impl: Implementation, key: str, create):
         child_element = self.find(element, key)
         if child_element is not None:
             for dependency_element in self.findall(child_element, "DEPENDENCY-ON-ARTIFACT"):
@@ -6374,7 +6374,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readImplementation(self, element: ET.Element, impl: Implementation):
         self.readIdentifiable(element, impl)
-        self.readCodeDescriptor(element, impl)
+        self.readCodeDescriptors(element, impl)
         programming_language = self.getChildElementOptionalLiteral(element, "PROGRAMMING-LANGUAGE")
         if programming_language is not None:
             enum_value = ProgramminglanguageEnum()
@@ -6382,11 +6382,11 @@ class ARXMLParser(AbstractARXMLParser):
             impl.setProgrammingLanguage(enum_value)
         self.readResourceConsumption(element, impl)
         self.readBuildActionManifests(element, impl)
-        self.readCompiler(element, impl)
-        self.readLinker(element, impl)
-        self.readDependencyOnArtifactGroup(element, impl, "GENERATED-ARTIFACTS", impl.createGeneratedArtifact)
-        self.readDependencyOnArtifactGroup(element, impl, "REQUIRED-ARTIFACTS", impl.createRequiredArtifact)
-        self.readDependencyOnArtifactGroup(element, impl, "REQUIRED-GENERATOR-TOOLS", impl.createRequiredGeneratorTool)
+        self.readCompilers(element, impl)
+        self.readLinkers(element, impl)
+        self.getDependencyOnArtifacts(element, impl, "GENERATED-ARTIFACTS", impl.createGeneratedArtifact)
+        self.getDependencyOnArtifacts(element, impl, "REQUIRED-ARTIFACTS", impl.createRequiredArtifact)
+        self.getDependencyOnArtifacts(element, impl, "REQUIRED-GENERATOR-TOOLS", impl.createRequiredGeneratorTool)
         for ref in self.getChildElementRefTypeList(element, "HW-ELEMENT-REFS/HW-ELEMENT-REF"):
             impl.addHwElementRef(ref)
         impl.setBuildActionManifestRef(self.getChildElementOptionalRefType(element, "BUILD-ACTION-MANIFESTS/BUILD-ACTION-MANIFEST-REF-CONDITIONAL/BUILD-ACTION-MANIFEST-REF"))
@@ -6949,7 +6949,7 @@ class ARXMLParser(AbstractARXMLParser):
         server_call_point.setTimeout(self.getChildElementOptionalTimeValue(element, "TIMEOUT"))
         self.readROperationIRef(element, server_call_point)
 
-    def readRunnableEntityInternalBehaviorServerCallPoint(self, element: ET.Element, parent: RunnableEntity):
+    def readRunnableEntityServerCallPoints(self, element: ET.Element, parent: RunnableEntity):
         for child_element in self.findall(element, "SERVER-CALL-POINTS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "SYNCHRONOUS-SERVER-CALL-POINT":
@@ -7196,7 +7196,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readRunnableEntityModeSwitchPoints(element, entity)
         self.readRunnableEntityParameterAccesses(element, entity)
         self.readRunnableEntityReadLocalVariables(element, entity)
-        self.readRunnableEntityInternalBehaviorServerCallPoint(element, entity)
+        self.readRunnableEntityServerCallPoints(element, entity)
         entity.setSymbol(self.getChildElementOptionalCIdentifier(element, "SYMBOL"))
         self.readRunnableEntityWaitPoints(element, entity)
         self.readRunnableEntityWrittenLocalVariables(element, entity)
@@ -8287,7 +8287,7 @@ class ARXMLParser(AbstractARXMLParser):
                 set.addSwCalprmAxis(sw_calprm_axis_obj)
         return set
 
-    def readSwDataDefProsInvalidValue(self, element: ET.Element, props: SwDataDefProps):
+    def readSwDataDefPropsInvalidValue(self, element: ET.Element, props: SwDataDefProps):
         child_element = self.find(element, "INVALID-VALUE/*")
         if child_element is not None:
             props.setInvalidValue(self.getValueSpecification(child_element, self.getTagName(child_element)))
@@ -8332,7 +8332,7 @@ class ARXMLParser(AbstractARXMLParser):
                 sw_data_def_props.setAdditionalNativeTypeQualifier(cast(Optional[NativeDeclarationString], self.getChildElementOptionalLiteral(conditional_tag, "ADDITIONAL-NATIVE-TYPE-QUALIFIER")))
                 sw_data_def_props.setSwIntendedResolution(self.getChildElementOptionalNumericalValue(conditional_tag, "SW-INTENDED-RESOLUTION"))
                 sw_data_def_props.setSwInterpolationMethod(cast(Optional[Identifier], self.getChildElementOptionalLiteral(conditional_tag, "SW-INTERPOLATION-METHOD")))
-                self.readSwDataDefProsInvalidValue(conditional_tag, sw_data_def_props)
+                self.readSwDataDefPropsInvalidValue(conditional_tag, sw_data_def_props)
                 sw_data_def_props.setSwIsVirtual(self.getChildElementOptionalBooleanValue(conditional_tag, "SW-IS-VIRTUAL"))
                 sw_data_def_props.setSwPointerTargetProps(self.getSwPointerTargetProps(conditional_tag, "SW-POINTER-TARGET-PROPS"))
                 sw_data_def_props.setSwRecordLayoutRef(self.getChildElementOptionalRefType(conditional_tag, "SW-RECORD-LAYOUT-REF"))
@@ -8821,11 +8821,11 @@ class ARXMLParser(AbstractARXMLParser):
             self.readMultidimensionalTimeContent(signal_age_element, signal_age)
             annotation.setSignalAge(signal_age)
 
-    def readParameterSwComponentTypeConstantMappings(self, element: ET.Element, parent: ParameterSwComponentType):
+    def readParameterSwComponentTypeConstantMappingRefs(self, element: ET.Element, parent: ParameterSwComponentType):
         for ref in self.getChildElementRefTypeList(element, "CONSTANT-MAPPING-REFS/CONSTANT-MAPPING-REF"):
             parent.addConstantMappingRef(ref)
 
-    def readParameterSwComponentTypeDataTypeMappings(self, element: ET.Element, parent: ParameterSwComponentType):
+    def readParameterSwComponentTypeDataTypeMappingRefs(self, element: ET.Element, parent: ParameterSwComponentType):
         for ref in self.getChildElementRefTypeList(element, "DATA-TYPE-MAPPING-REFS/DATA-TYPE-MAPPING-REF"):
             parent.addDataTypeMappingRef(ref)
 
@@ -8842,8 +8842,8 @@ class ARXMLParser(AbstractARXMLParser):
     def readParameterSwComponentType(self, element: ET.Element, parent: ParameterSwComponentType):
         self.logger.debug("Read ParameterSwComponentType <%s>" % parent.getShortName())
         self.readSwComponentType(element, parent)
-        self.readParameterSwComponentTypeConstantMappings(element, parent)
-        self.readParameterSwComponentTypeDataTypeMappings(element, parent)
+        self.readParameterSwComponentTypeConstantMappingRefs(element, parent)
+        self.readParameterSwComponentTypeDataTypeMappingRefs(element, parent)
         self.readParameterSwComponentTypeInstantiationDataDefProps(element, parent)
 
     def readSwComponentTypePorts(self, element: ET.Element, sw_component: SwComponentType):
@@ -9414,7 +9414,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readAtomicSwComponentType(self, element, parent: AtomicSwComponentType):
         self.readSwComponentType(element, parent)
-        self.readAtomicSwComponentTypeSwcInternalBehavior(element, parent)
+        self.readAtomicSwComponentTypeInternalBehaviors(element, parent)
         self.readAtomicSwComponentTypeSymbolProps(element, parent)
 
     def readEcuAbstractionSwComponentType(self, element, sw_component: EcuAbstractionSwComponentType):
@@ -9713,7 +9713,7 @@ class ARXMLParser(AbstractARXMLParser):
             else:
                 self.notImplemented("Unsupported Argument <%s>" % tag_name)
 
-    def readPossibleErrorRefs(self, element: ET.Element, parent: ClientServerOperation):
+    def readClientServerOperationPossibleErrorRefs(self, element: ET.Element, parent: ClientServerOperation):
         child_element = self.find(element, "POSSIBLE-ERROR-REFS")
         if child_element is not None:
             for ref in self.getChildElementRefTypeList(child_element, "POSSIBLE-ERROR-REF"):
@@ -9723,7 +9723,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIdentifiable(element, operation)
         self.readClientServerOperationArguments(element, operation)
         operation.setDiagArgIntegrity(self.getChildElementOptionalBooleanValue(element, "DIAG-ARG-INTEGRITY"))
-        self.readPossibleErrorRefs(element, operation)
+        self.readClientServerOperationPossibleErrorRefs(element, operation)
 
     def readClientServerInterfaceOperations(self, element: ET.Element, parent: ClientServerInterface):
         for child_element in self.findall(element, "OPERATIONS/*"):
@@ -9829,7 +9829,7 @@ class ARXMLParser(AbstractARXMLParser):
             # self.logger.debug("Read CompuNominatorDenominator - %s: %s" % (key, child_element.text))
             parent.addV(Numerical().setValue(child_element.text))
 
-    def readCompuRationCoeffs(self, element: ET.Element, parent: CompuScale):
+    def readCompuScaleRationalFormula(self, element: ET.Element, parent: CompuScale):
         child_element = self.find(element, "COMPU-RATIONAL-COEFFS")
         if child_element is not None:
             # self.logger.debug("Read CompuRationCoeffs")
@@ -9843,7 +9843,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readCompuScaleContents(self, element: ET.Element, parent: CompuScale):
         self.readCompuScaleConstantContents(element, parent)
-        self.readCompuRationCoeffs(element, parent)
+        self.readCompuScaleRationalFormula(element, parent)
 
     def readCompuScale(self, element: ET.Element, compu_scale: CompuScale):
         self.readARObject(element, compu_scale)
@@ -9885,7 +9885,7 @@ class ARXMLParser(AbstractARXMLParser):
         compu_method.setCompuInternalToPhys(self.getCompu(element, "COMPU-INTERNAL-TO-PHYS"))
         compu_method.setCompuPhysToInternal(self.getCompu(element, "COMPU-PHYS-TO-INTERNAL"))
 
-    def readSwcBswMappingSwcBswRunnableMappings(self, element: ET.Element, parent: SwcBswMapping):
+    def readSwcBswRunnableMappings(self, element: ET.Element, parent: SwcBswMapping):
         for child_element in self.findall(element, "RUNNABLE-MAPPINGS/SWC-BSW-RUNNABLE-MAPPING"):
             mapping = SwcBswRunnableMapping()
             mapping.setBswEntityRef(self.getChildElementOptionalRefType(child_element, "BSW-ENTITY-REF"))
@@ -9930,11 +9930,11 @@ class ARXMLParser(AbstractARXMLParser):
                 self.logger.warning("VARIATION-POINT on non-variant element <%s> ignored" % self.getPureTagName(element.tag))
         return trigger
 
-    def readSwcBswMappingSwcBswSynchronizedModeGroups(self, element: ET.Element, parent: SwcBswMapping):
+    def readSwcBswSynchronizedModeGroups(self, element: ET.Element, parent: SwcBswMapping):
         for child_element in self.findall(element, "SYNCHRONIZED-MODE-GROUPS/SWC-BSW-SYNCHRONIZED-MODE-GROUP-PROTOTYPE"):
             parent.addSynchronizedModeGroup(self.readSwcBswSynchronizedModeGroupPrototype(child_element))
 
-    def readSwcBswMappingSwcBswSynchronizedTriggers(self, element: ET.Element, parent: SwcBswMapping):
+    def readSwcBswSynchronizedTriggers(self, element: ET.Element, parent: SwcBswMapping):
         for child_element in self.findall(element, "SYNCHRONIZED-TRIGGERS/SWC-BSW-SYNCHRONIZED-TRIGGER"):
             parent.addSynchronizedTrigger(self.readSwcBswSynchronizedTrigger(child_element))
 
@@ -9942,9 +9942,9 @@ class ARXMLParser(AbstractARXMLParser):
         self.logger.debug("Read SwcBswMapping <%s>" % mapping.getShortName())
         self.readIdentifiable(element, mapping)
         mapping.setBswBehaviorRef(self.getChildElementOptionalRefType(element, "BSW-BEHAVIOR-REF"))
-        self.readSwcBswMappingSwcBswRunnableMappings(element, mapping)
-        self.readSwcBswMappingSwcBswSynchronizedModeGroups(element, mapping)
-        self.readSwcBswMappingSwcBswSynchronizedTriggers(element, mapping)
+        self.readSwcBswRunnableMappings(element, mapping)
+        self.readSwcBswSynchronizedModeGroups(element, mapping)
+        self.readSwcBswSynchronizedTriggers(element, mapping)
         mapping.setSwcBehaviorRef(self.getChildElementOptionalRefType(element, "SWC-BEHAVIOR-REF"))
 
     def readValueSpecification(self, element: ET.Element, value_spec: ValueSpecification):
@@ -10185,7 +10185,7 @@ class ARXMLParser(AbstractARXMLParser):
             constrs.setUnitRef(self.getChildElementOptionalRefType(child_element, "UNIT-REF"))
             parent.setPhysConstrs(constrs)
 
-    def readDataConstrRule(self, element: ET.Element, parent: DataConstr):
+    def readDataConstrRules(self, element: ET.Element, parent: DataConstr):
         for child_element in self.findall(element, "DATA-CONSTR-RULES/DATA-CONSTR-RULE"):
             # self.logger.debug("Read DataConstrRule")
             rule = DataConstrRule()
@@ -10198,7 +10198,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readDataConstr(self, element: ET.Element, constr: DataConstr):
         # self.logger.debug("Read DataConstr <%s>" % constr.getShortName())
         self.readIdentifiable(element, constr)
-        self.readDataConstrRule(element, constr)
+        self.readDataConstrRules(element, constr)
 
     def readUnit(self, element: ET.Element, unit: Unit):
         self.logger.debug("Read Unit <%s>" % unit.getShortName())
@@ -11190,7 +11190,7 @@ class ARXMLParser(AbstractARXMLParser):
             source.setValue(source_literal.getValue())
             configuration.setIpv6AddressSource(source)
 
-    def readNetworkEndPointNetworkEndPointAddress(self, element: ET.Element, end_point: NetworkEndpoint):
+    def readNetworkEndPointNetworkEndPointAddresses(self, element: ET.Element, end_point: NetworkEndpoint):
         for child_element in self.findall(element, "NETWORK-ENDPOINT-ADDRESSES/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "IPV-4-CONFIGURATION":
@@ -11282,7 +11282,7 @@ class ARXMLParser(AbstractARXMLParser):
             config = IPSecConfig()
             end_point.setIpSecConfig(config)
             self.readIPSecConfig(ip_sec_config_element, config)
-        self.readNetworkEndPointNetworkEndPointAddress(element, end_point)
+        self.readNetworkEndPointNetworkEndPointAddresses(element, end_point)
         end_point.setPriority(self.getChildElementOptionalPositiveInteger(element, "PRIORITY"))
 
     def readEthernetPhysicalChannelNetworkEndPoints(self, element: ET.Element, channel: EthernetPhysicalChannel):
@@ -16299,7 +16299,7 @@ class ARXMLParser(AbstractARXMLParser):
         param_def.setMax(self.getChildLimitElement(element, "MAX"))
         param_def.setMin(self.getChildLimitElement(element, "MIN"))
 
-    def readEcucEnumerationLiteral(self, element: ET.Element, literal: EcucEnumerationLiteralDef):
+    def readEcucEnumerationLiteralDef(self, element: ET.Element, literal: EcucEnumerationLiteralDef):
         self.readIdentifiable(element, literal)
         literal.setEcucCond(self.readEcucConditionSpecification(element))
         literal.setOrigin(cast(Optional[String], self.getChildElementOptionalLiteral(element, "ORIGIN")))
@@ -16309,7 +16309,7 @@ class ARXMLParser(AbstractARXMLParser):
             tag_name = self.getTagName(child_element)
             if tag_name == "ECUC-ENUMERATION-LITERAL-DEF":
                 literal = literal_def.createLiteral(self.getShortName(child_element))
-                self.readEcucEnumerationLiteral(child_element, literal)
+                self.readEcucEnumerationLiteralDef(child_element, literal)
             else:
                 self.notImplemented("Unsupported EnumerationLiteral <%s>" % tag_name)
 

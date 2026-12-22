@@ -11717,7 +11717,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 else:
                     self.notImplemented("Unsupported ServerCallPoint type <%s>" % type(call_point))
 
-    def writeRunnableEntityWrittenLocalVariable(self, element: ET.Element, entity: RunnableEntity):
+    def writeRunnableEntityWrittenLocalVariables(self, element: ET.Element, entity: RunnableEntity):
         variables = entity.getWrittenLocalVariables()
         if len(variables) > 0:
             child_element = ET.SubElement(element, "WRITTEN-LOCAL-VARIABLES")
@@ -14107,7 +14107,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             sub_containers_tag = ET.SubElement(element, "SUB-CONTAINERS")
             for sub_container in sub_containers:
                 if isinstance(sub_container, EcucContainerValue):
-                    self.writeEcucContainValue(sub_containers_tag, sub_container)
+                    self.writeEcucContainerValue(sub_containers_tag, sub_container)
                 else:
                     self.notImplemented("Unsupported Sub Container %s" % type(container))
 
@@ -14142,7 +14142,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 else:
                     self.notImplemented("Unsupported EcucParameterValue <%s>" % type(reference_value))
 
-    def writeEcucContainValue(self, element: ET.Element, container_value: EcucContainerValue):
+    def writeEcucContainerValue(self, element: ET.Element, container_value: EcucContainerValue):
         self.logger.debug("EcucContainerValue %s" % container_value.getShortName())
         child_element = ET.SubElement(element, "ECUC-CONTAINER-VALUE")
         self.writeIdentifiable(child_element, container_value)
@@ -14158,7 +14158,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             containers_tag = ET.SubElement(element, "CONTAINERS")
             for container in containers:
                 if isinstance(container, EcucContainerValue):
-                    self.writeEcucContainValue(containers_tag, container)
+                    self.writeEcucContainerValue(containers_tag, container)
                 else:
                     self.notImplemented("Unsupported Container %s" % type(container))
 
@@ -18027,7 +18027,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeRunnableEntityServerCallPoints(child_element, entity)
             self.setChildElementOptionalCIdentifier(child_element, "SYMBOL", entity.getSymbol())
             self.writeRunnableEntityWaitPoints(child_element, entity)
-            self.writeRunnableEntityWrittenLocalVariable(child_element, entity)
+            self.writeRunnableEntityWrittenLocalVariables(child_element, entity)
 
     def writeScheduleTableEntry(self, element: ET.Element, entry: ScheduleTableEntry):
         self.setDocumentationBlock(element, "INTRODUCTION", entry.getIntroduction())

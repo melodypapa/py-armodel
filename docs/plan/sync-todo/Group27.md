@@ -85,7 +85,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-04 (90 passed model+gate+round-trip; ecuc+VP subset 614; integration 11; ruff/black/mypy clean); 9b deferred to batch confirmation (user instruction); sync commit `319fcf708`
-  - note (Step 1): concrete Class, bases (Identifiable, EcucIndexableValue); attrs definition (0..1 ref), parameterValue (* aggr), referenceValue (* aggr), subContainer (* aggr → createSubContainer registry factory); variationPoint arbitration: Table 2.48 has NO variationPoint row → mixin removed per Rule 0015 (XSD VARIATION-POINT artifact "Applicable for: EcucModuleConfigurationValues.container / EcucContainerValue.subContainer"); reader/writer already helper-wired (verified, no change); writeEcucContainValue pre-existing spelling kept; no deviations; no stamp (batch 9b)
+  - note (Step 1): concrete Class, bases (Identifiable, EcucIndexableValue); attrs definition (0..1 ref), parameterValue (* aggr), referenceValue (* aggr), subContainer (* aggr → createSubContainer registry factory); variationPoint arbitration: Table 2.48 has NO variationPoint row → mixin removed per Rule 0015 (XSD VARIATION-POINT artifact "Applicable for: EcucModuleConfigurationValues.container / EcucContainerValue.subContainer"); reader/writer already helper-wired (verified, no change); writeEcucContainerValue pre-existing spelling kept; no deviations; no stamp (batch 9b)
 
 - [ ] `EcucParameterValue` — EcucIndexableValue — R23-11 CP_TPS_ECUConfiguration Table 2.49, p.125 (latest: R26-11 CP_TPS_ECUConfiguration Table 2.43, p.132)
   - module: M2/AUTOSARTemplates/ECUCDescriptionTemplate.py

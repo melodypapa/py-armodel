@@ -923,7 +923,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `ECUC-QUERY-REF`, `ECUC-QUERY-STRING-REF` | `writeEcucConditionFormulaContent()` | `EcucConditionFormula` | — | 4.0.3 | correct |
 | `ECUC-COND` | `writeEcucConditionSpecification()` | `EcucConditionSpecification` | R23-11 | 4.0.3 | correct |
 | `CONFIGURATION-CLASS-AFFECTION` | `writeEcucConfigurationClassAffection()` | `EcucConfigurationClassAffection` | R4.1.3 | 2.1.20 | correct |
-| `ECUC-CONTAINER-VALUE` | `writeEcucContainValue()` | `EcucContainerValue` | — | 4.0.3 | correct |
+| `ECUC-CONTAINER-VALUE` | `writeEcucContainerValue()` | `EcucContainerValue` | — | 4.0.3 | correct |
 | `ORIGIN`, `POST-BUILD-CHANGEABLE`, `POST-BUILD-VARIANT-MULTIPLICITY`, `REQUIRES-INDEX` | `writeEcucContainerDef()` | `EcucContainerDef` | R4.1.3, R23-11 | 2.0 | correct |
 | `PARAMETERS` | `writeEcucContainerDefParameters()` | `EcucParamConfContainerDef` | — | 2.0 | correct |
 | `REFERENCES` | `writeEcucContainerDefReferences()` | `EcucParamConfContainerDef` | — | 2.0 | correct |
@@ -1587,7 +1587,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `READ-LOCAL-VARIABLES` | `writeRunnableEntityReadLocalVariables()` | `RunnableEntity` | — | 4.0.3 | correct |
 | `SERVER-CALL-POINTS` | `writeRunnableEntityServerCallPoints()` | `RunnableEntity` | — | 2.0 | correct |
 | `WAIT-POINTS` | `writeRunnableEntityWaitPoints()` | `RunnableEntity` | — | 2.0 | correct |
-| `WRITTEN-LOCAL-VARIABLES` | `writeRunnableEntityWrittenLocalVariable()` | `RunnableEntity` | — | 4.0.3 | correct |
+| `WRITTEN-LOCAL-VARIABLES` | `writeRunnableEntityWrittenLocalVariables()` | `RunnableEntity` | — | 4.0.3 | correct |
 | `RUNS-INSIDE-EXCLUSIVE-AREA-REFS` | `writeRunsInsideRefs()` | `ExecutableEntity` | — | 3.0.0 | correct |
 | `RUNTIME-ERROR` | `writeRuntimeError()` | `RuntimeError` | R23-11 | 4.3.1 | correct |
 | `SOMEIP-TRANSFORMATION-DESCRIPTION` | `writeSOMEIPTransformationDescription()` | `SOMEIPTransformationDescription` | R23-11 | 4.2.1 | correct |

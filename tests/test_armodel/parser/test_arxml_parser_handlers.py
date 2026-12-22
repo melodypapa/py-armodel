@@ -201,7 +201,7 @@ class TestPortInterfaceAndCompuHandlers:
             "<COMPU-RATIONAL-COEFFS>" "<COMPU-DENOMINATOR><V>1</V></COMPU-DENOMINATOR>" "<COMPU-NUMERATOR><V>2</V><V>3</V></COMPU-NUMERATOR>" "</COMPU-RATIONAL-COEFFS>",
             root_tag="SCALE",
         )
-        parser.readCompuRationCoeffs(element, scale)
+        parser.readCompuScaleRationalFormula(element, scale)
         assert isinstance(scale.compuScaleContents, CompuScaleRationalFormula)
         coeffs = scale.compuScaleContents.compuRationalCoeffs
         assert coeffs is not None
@@ -214,7 +214,7 @@ class TestPortInterfaceAndCompuHandlers:
         scale = CompuScale()
         scale.compuScaleContents = None
         element = _snip("", root_tag="SCALE")
-        parser.readCompuRationCoeffs(element, scale)
+        parser.readCompuScaleRationalFormula(element, scale)
         assert scale.compuScaleContents is None
 
 
@@ -281,7 +281,7 @@ class TestAdminDataAndReferrableHandlers:
         )
         literal = EcucEnumerationLiteralDef(parent=AUTOSAR.getInstance(), short_name="Lit")
         child = parser.find(element, "ECUC-ENUMERATION-LITERAL-DEF")
-        parser.readEcucEnumerationLiteral(child, literal)
+        parser.readEcucEnumerationLiteralDef(child, literal)
         assert literal.getOrigin().getValue() == "AUTOSAR_ECUC"
         # Spec Table 2.24: ecucCond aggr must be read from ECUC-COND
         assert literal.getEcucCond() is not None

@@ -1094,7 +1094,7 @@ class TestSwDataDefProsInvalidValue:
 
         props = SwDataDefProps()
         element = _snip("<INVALID-VALUE>" "<NUMERICAL-VALUE-SPECIFICATION>" "<VALUE>42</VALUE>" "</NUMERICAL-VALUE-SPECIFICATION>" "</INVALID-VALUE>")
-        parser.readSwDataDefProsInvalidValue(element, props)
+        parser.readSwDataDefPropsInvalidValue(element, props)
         assert props.getInvalidValue() is not None
 
 

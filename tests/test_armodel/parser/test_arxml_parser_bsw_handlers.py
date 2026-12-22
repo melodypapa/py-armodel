@@ -332,7 +332,7 @@ class TestBswModuleDescriptionHandlers:
             "<INTERNAL-BEHAVIORS>" "<BSW-INTERNAL-BEHAVIOR>" "<SHORT-NAME>BH</SHORT-NAME>" "</BSW-INTERNAL-BEHAVIOR>" "</INTERNAL-BEHAVIORS>",
             root_tag="BSW-MODULE-DESCRIPTION",
         )
-        parser.readBswModuleDescriptionBswInternalBehaviors(element, desc)
+        parser.readBswModuleDescriptionInternalBehaviors(element, desc)
         assert len(desc.getInternalBehaviors()) == 1
 
     def test_readBswModuleDescriptionBswInternalBehaviors_unsupported_warns(self, warning_parser, caplog):
@@ -344,7 +344,7 @@ class TestBswModuleDescriptionHandlers:
             root_tag="BSW-MODULE-DESCRIPTION",
         )
         with caplog.at_level(logging.ERROR):
-            warning_parser.readBswModuleDescriptionBswInternalBehaviors(element, desc)
+            warning_parser.readBswModuleDescriptionInternalBehaviors(element, desc)
         assert any("Unsupported Internal Behavior" in r.getMessage() for r in caplog.records)
 
 
@@ -2983,7 +2983,7 @@ class TestCodeAndResourceConsumption:
         code = Code(parent=_autosar_root(), short_name="Code")
         element = _snip("<ARTIFACT-DESCRIPTORS><BAD/></ARTIFACT-DESCRIPTORS>")
         with caplog.at_level(logging.ERROR):
-            warning_parser.readArtifactDescriptor(element, code)
+            warning_parser.readArtifactDescriptors(element, code)
         assert any("Unsupported Artifact Descriptor" in r.getMessage() for r in caplog.records)
 
     def test_readMemorySectionOptions_adds_options(self, parser):

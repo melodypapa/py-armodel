@@ -165,7 +165,7 @@ class TestSwcBswMappingWriter:
         xml_text = ET.tostring(child, encoding="unicode")
         reloaded = ET.fromstring("<ROOT xmlns='http://autosar.org/schema/r4.0'><RUNNABLE-MAPPINGS>%s</RUNNABLE-MAPPINGS></ROOT>" % xml_text)
         holder = AUTOSAR.getInstance().createARPackage("Pkg2").createSwcBswMapping("Map2")
-        ARXMLParser().readSwcBswMappingSwcBswRunnableMappings(reloaded, holder)
+        ARXMLParser().readSwcBswRunnableMappings(reloaded, holder)
         parsed = holder.getRunnableMappings()[0]
         assert parsed.getVariationPoint() is not None
         assert parsed.getVariationPoint().getShortLabel().getValue() == "lbl"

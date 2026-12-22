@@ -3017,7 +3017,7 @@ class TestImplementationsHandlers:
             "</CODE-DESCRIPTORS>",
             root_tag="SWC-IMPLEMENTATION",
         )
-        parser.readCodeDescriptor(element, impl)
+        parser.readCodeDescriptors(element, impl)
         assert len(impl.getCodeDescriptors()) == 1
 
     def test_readSwcImplementation_full(self, parser):
@@ -3406,7 +3406,7 @@ class TestAdditionalOrchestratorCoverage:
             root_tag="RUNNABLE-ENTITY",
         )
         with caplog.at_level(logging.ERROR):
-            warning_parser.readRunnableEntityInternalBehaviorServerCallPoint(element, runnable)
+            warning_parser.readRunnableEntityServerCallPoints(element, runnable)
         assert "Unsupported" in caplog.text
 
     def test_readSystemMappingDataMappings_unsupported_warns(self, warning_parser, caplog):
@@ -4426,7 +4426,7 @@ class TestSwcInternalBehaviorIncludedModeDeclaration:
         app = ApplicationSwComponentType(parent=_autosar_root(), short_name="App")
         element = _snip("<INTERNAL-BEHAVIORS><BAD/></INTERNAL-BEHAVIORS>")
         with caplog.at_level(logging.ERROR):
-            warning_parser.readAtomicSwComponentTypeSwcInternalBehavior(element, app)
+            warning_parser.readAtomicSwComponentTypeInternalBehaviors(element, app)
         assert any("Unsupported Internal Behaviors" in r.getMessage() for r in caplog.records)
 
     def test_getIncludedModeDeclarationGroupSets_returns_groups(self, parser):

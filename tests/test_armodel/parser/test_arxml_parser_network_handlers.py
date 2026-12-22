@@ -1001,7 +1001,7 @@ class TestEthernetClusterHandlers:
             "<NETWORK-ENDPOINT-ADDRESSES>" "<IPV-6-CONFIGURATION>" "<IPV-6-ADDRESS>fe80:0:0:0:0:0:0:1</IPV-6-ADDRESS>" "</IPV-6-CONFIGURATION>" "</NETWORK-ENDPOINT-ADDRESSES>",
             root_tag="NETWORK-ENDPOINT",
         )
-        parser.readNetworkEndPointNetworkEndPointAddress(element, endpoint)
+        parser.readNetworkEndPointNetworkEndPointAddresses(element, endpoint)
         assert len(endpoint.getNetworkEndpointAddresses()) == 1
 
     def test_getInfrastructureServices_full(self, parser):
@@ -1063,7 +1063,7 @@ class TestEthernetClusterHandlers:
             root_tag="NETWORK-ENDPOINT",
         )
         with caplog.at_level(logging.ERROR):
-            warning_parser.readNetworkEndPointNetworkEndPointAddress(element, channel)
+            warning_parser.readNetworkEndPointNetworkEndPointAddresses(element, channel)
         assert any("Unsupported Network EndPoint Address" in r.getMessage() for r in caplog.records)
 
 
