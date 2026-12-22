@@ -16005,9 +16005,9 @@ class ARXMLWriter(AbstractARXMLWriter):
             if value_value is not None:
                 child_element.text = value_value.getText()
 
-    def setXfile(self, element: ET.Element, key: str, xfile: Xfile):
+    def writeXfile(self, element: ET.Element, xfile: Xfile):
         if xfile is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "XFILE")
             self.writeSingleLanguageReferrable(child_element, xfile)
             self.setUrl(child_element, "URL", xfile.getUrl())
             self.setChildElementOptionalString(child_element, "TOOL", xfile.getTool())
@@ -17458,31 +17458,31 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeSlParagraphContent(footnote, ft_value)
         e_value = content.getE()
         if e_value is not None:
-            self.setEmphasisText(element, "E", e_value)
+            self.writeEmphasisText(element, e_value)
         ie_value = content.getIe()
         if ie_value is not None:
-            self.setIndexEntry(element, "IE", ie_value)
+            self.writeIndexEntry(element, ie_value)
         std_value = content.getStd()
         if std_value is not None:
-            self.setStd(element, "STD", std_value)
+            self.writeStd(element, std_value)
         self.setSuperscriptText(element, "SUP", content.getSup())
         self.setSuperscriptText(element, "SUB", content.getSub())
         self.setChildElementOptionalRefType(element, "TRACE-REF", content.getTraceRef())
         tt_value = content.getTt()
         if tt_value is not None:
-            self.setTt(element, "TT", tt_value)
+            self.writeTt(element, tt_value)
         xdoc_value = content.getXdoc()
         if xdoc_value is not None:
-            self.setXdoc(element, "XDOC", xdoc_value)
+            self.writeXdoc(element, xdoc_value)
         xfile_value = content.getXfile()
         if xfile_value is not None:
-            self.setXfile(element, "XFILE", xfile_value)
+            self.writeXfile(element, xfile_value)
         xref_value = content.getXref()
         if xref_value is not None:
             self.setXref(element, "XREF", xref_value)
         xrefTarget_value = content.getXrefTarget()
         if xrefTarget_value is not None:
-            self.setXrefTarget(element, "XREF-TARGET", xrefTarget_value)
+            self.writeXrefTarget(element, xrefTarget_value)
 
     def writeMlFigure(self, element: ET.Element, figure: MlFigure):
         self.writePaginateable(element, figure)
@@ -18738,24 +18738,24 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeARObject(element, content)
         e_value = content.getE()
         if e_value is not None:
-            self.setEmphasisText(element, "E", e_value)
+            self.writeEmphasisText(element, e_value)
         self.setSuperscriptText(element, "SUP", content.getSup())
         self.setSuperscriptText(element, "SUB", content.getSub())
         ie_value = content.getIe()
         if ie_value is not None:
-            self.setIndexEntry(element, "IE", ie_value)
+            self.writeIndexEntry(element, ie_value)
         tt_value = content.getTt()
         if tt_value is not None:
-            self.setTt(element, "TT", tt_value)
+            self.writeTt(element, tt_value)
 
     def setBr(self, element: ET.Element, key: str, br: Optional[Br]):
         if br is not None:
             child_element = ET.SubElement(element, key)
             self.writeARObject(child_element, br)
 
-    def setStd(self, element: ET.Element, key: str, std: Std):
+    def writeStd(self, element: ET.Element, std: Std):
         if std is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "STD")
             self.writeSingleLanguageReferrable(child_element, std)
             self.setChildElementOptionalString(child_element, "SUBTITLE", std.getSubtitle())
             self.setChildElementOptionalString(child_element, "STATE", std.getState())
@@ -18763,9 +18763,9 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setUrl(child_element, "URL", std.getUrl())
             self.setChildElementOptionalString(child_element, "POSITION", std.getPosition())
 
-    def setXdoc(self, element: ET.Element, key: str, xdoc: Xdoc):
+    def writeXdoc(self, element: ET.Element, xdoc: Xdoc):
         if xdoc is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "XDOC")
             self.writeSingleLanguageReferrable(child_element, xdoc)
             self.setChildElementOptionalString(child_element, "NUMBER", xdoc.getNumber())
             self.setChildElementOptionalString(child_element, "STATE", xdoc.getState())
@@ -18774,9 +18774,9 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setUrl(child_element, "URL", xdoc.getUrl())
             self.setChildElementOptionalString(child_element, "POSITION", xdoc.getPosition())
 
-    def setXrefTarget(self, element: ET.Element, key: str, target: Optional[XrefTarget]):
+    def writeXrefTarget(self, element: ET.Element, target: Optional[XrefTarget]):
         if target is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "XREF-TARGET")
             self.writeSingleLanguageReferrable(child_element, target)
 
     def setXref(self, element: ET.Element, key: str, xref: Optional[Xref]):
@@ -18837,31 +18837,31 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeSlOverviewParagraphContent(footnote, ft_value)
         e_value = content.getE()
         if e_value is not None:
-            self.setEmphasisText(element, "E", e_value)
+            self.writeEmphasisText(element, e_value)
         ie_value = content.getIe()
         if ie_value is not None:
-            self.setIndexEntry(element, "IE", ie_value)
+            self.writeIndexEntry(element, ie_value)
         self.setSuperscriptText(element, "SUP", content.getSup())
         self.setSuperscriptText(element, "SUB", content.getSub())
         self.setChildElementOptionalRefType(element, "TRACE-REF", cast(RefType, content.getTraceRef()))
         tt_value = content.getTt()
         if tt_value is not None:
-            self.setTt(element, "TT", tt_value)
+            self.writeTt(element, tt_value)
         xref_value = content.getXref()
         if xref_value is not None:
             self.setXref(element, "XREF", xref_value)
         xrefTarget_value = content.getXrefTarget()
         if xrefTarget_value is not None:
-            self.setXrefTarget(element, "XREF-TARGET", xrefTarget_value)
+            self.writeXrefTarget(element, xrefTarget_value)
 
     def writeMixedContentForVerbatim(self, element: ET.Element, content: MixedContentForVerbatim):
         self.setBr(element, "BR", content.getBr())
         e_value = content.getE()
         if e_value is not None:
-            self.setEmphasisText(element, "E", e_value)
+            self.writeEmphasisText(element, e_value)
         tt_value = content.getTt()
         if tt_value is not None:
-            self.setTt(element, "TT", tt_value)
+            self.writeTt(element, tt_value)
         xref_value = content.getXref()
         if xref_value is not None:
             self.setXref(element, "XREF", xref_value)
@@ -18872,9 +18872,9 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeMixedStringText(child_element, name)
             self.writeMixedContentForUnitNames(child_element, name)
 
-    def setEmphasisText(self, element: ET.Element, key: str, emphasis: Optional[EmphasisText]):
+    def writeEmphasisText(self, element: ET.Element, emphasis: Optional[EmphasisText]):
         if emphasis is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "E")
             self.writeARObject(child_element, emphasis)
             color_value = emphasis.getColor()
             if color_value is not None:
@@ -18891,20 +18891,20 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element.text = emphasis_value.getValue() if emphasis_value is not None else None
             tt_value = emphasis.getTt()
             if tt_value is not None:
-                self.setTt(child_element, "TT", tt_value)
+                self.writeTt(child_element, tt_value)
 
-    def setIndexEntry(self, element: ET.Element, key: str, index_entry: Optional[IndexEntry]):
+    def writeIndexEntry(self, element: ET.Element, index_entry: Optional[IndexEntry]):
         if index_entry is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "IE")
             self.writeARObject(child_element, index_entry)
             self.setSuperscriptText(child_element, "SUP", index_entry.getSup())
             self.setSuperscriptText(child_element, "SUB", index_entry.getSub())
             index_value = index_entry.getValue()
             child_element.text = index_value.getValue() if index_value is not None else None
 
-    def setTt(self, element: ET.Element, key: str, tt: Optional[Tt]):
+    def writeTt(self, element: ET.Element, tt: Optional[Tt]):
         if tt is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "TT")
             self.writeARObject(child_element, tt)
             type_value = tt.getType()
             if type_value is not None:

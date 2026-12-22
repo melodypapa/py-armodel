@@ -17,7 +17,7 @@ class TestXfileWriter:
         xfile.setUrl(Url().setValue(UriString().setValue("https://example.com/file")))
         parent = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setXfile(parent, "XFILE", xfile)
+        ARXMLWriterR4_0_3().writeXfile(parent, xfile)
 
         written = parent.find("XFILE")
         assert written is not None
@@ -29,6 +29,6 @@ class TestXfileWriter:
     def test_write_xfile_omits_none(self):
         parent = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setXfile(parent, "XFILE", None)
+        ARXMLWriterR4_0_3().writeXfile(parent, None)
 
         assert parent.find("XFILE") is None

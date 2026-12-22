@@ -5,7 +5,7 @@ author: melodypapa
 repository: https://github.com/melodypapa/py-armodel
 license: MIT
 metadata:
-  version: "1.13.1"
+  version: "1.14.0"
   keywords:
     - AUTOSAR
     - model-class
@@ -38,7 +38,7 @@ marker and every row record the release actually read.
   each one's spec source (markdown → PDF → missing), resolve missing classes
   interactively (skip / derive from XSD), and write the persistent sync todo list
   (`docs/plan/sync-todo/<InputClassName>.md`) — the queue survives session death.
-- **Phase 1 — 9-step TDD per class (Rules 0001–0015, 0017–0031):** consume the queue
+- **Phase 1 — 9-step TDD per class (Rules 0001–0015, 0017–0034):** consume the queue
   one class at a time, **one class per fresh session** (Rule 0017). Two Red→Green
   pairs per class: model (2→3) and reader/writer (5→6). Write the failing test before
   the implementation. The 9 steps are mirrored into the session todo list — one todo
@@ -60,7 +60,7 @@ document = AUTOSAR.getInstance()
 document.setARRelease('R23-11')  # DEFAULT_RELEASE; use the synced release when newer
 ```
 
-Detailed rules live in **`rules.md`** (*Rule 0001*–*Rule 0033*); this skill is
+Detailed rules live in **`rules.md`** (*Rule 0001*–*Rule 0034*); this skill is
 self-contained (no external rules document). Each step below points into `rules.md` for
 the detail — do not re-derive it here.
 
