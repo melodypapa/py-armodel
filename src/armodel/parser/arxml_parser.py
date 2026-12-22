@@ -2843,20 +2843,21 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readMixedContentForLongName(self, element: ET.Element, content: MixedContentForLongName):
         self.readARObject(element, content)
+        tt_element = self.find(element, "TT")
+        if tt_element is not None:
+            content.setTt(self.readTt(tt_element))
+        e_element = self.find(element, "E")
+        if e_element is not None:
+            content.setE(self.readEmphasisText(e_element))
         sup_element = self.find(element, "SUP")
         if sup_element is not None:
             content.setSup(Superscript().setValue(sup_element.text))
         sub_element = self.find(element, "SUB")
         if sub_element is not None:
             content.setSub(Superscript().setValue(sub_element.text))
-        for inline in element:
-            tag_name = self.getTagName(inline)
-            if tag_name == "E":
-                content.setE(self.readEmphasisText(inline))
-            elif tag_name == "IE":
-                content.setIe(self.readIndexEntry(inline))
-            elif tag_name == "TT":
-                content.setTt(self.readTt(inline))
+        ie_element = self.find(element, "IE")
+        if ie_element is not None:
+            content.setIe(self.readIndexEntry(ie_element))
 
     def getBr(self, element: ET.Element, key: str) -> Optional[Br]:
         child_element = self.find(element, key)

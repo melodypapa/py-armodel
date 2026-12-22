@@ -79,6 +79,7 @@ Rule 0016 use).
 - Rule 0033 — Reader/writer entry-point prefix matches its parameter shape
 - Rule 0034 — Cross-side prefix parity
 - Rule 0035 — Parser parent is the enclosing object
+- Rule 0036 — Unsupported dispatch must be reported
 
 ---
 
@@ -885,6 +886,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 34 | The class's reader/writer entry points carry the prefix their parameter shape requires — `write<Cls>`/`set<Cls>(element, key, value)` on the writer and `read<Cls>`/`get<Cls>(element, key)` on the parser; a `set<Cls>` that writes a class-named child without a key is a misnamed class writer (0033) | 0033 | PREFIX | 5, 6 |
 | 35 | The parser and writer helpers share a prefix family — `read<Cls>` ↔ `write<Cls>` and `get<Cls>` ↔ `set<Cls>`; a cross pair or stray double helper is fixed | 0034 | PAIRING | 5, 6 |
 | 36 | The parser never constructs a `Referrable` child with `AUTOSAR.getInstance()`, `None`, or an empty short name; `createXxx(short_name)` from the enclosing object sets the parent and the real SHORT-NAME | 0035 | PARENT | 5 |
+| 37 | A dispatch loop over tags/types reaches `self.notImplemented(...)` for an unsupported case — no `else: continue` or silent fallthrough | 0036 | DISPATCH | 5, 6 |
 
 **Reading the table:**
 
@@ -3054,3 +3056,32 @@ a clean class emits `ok`. Regression tests:
 grep -nE 'AUTOSAR\.getInstance\(\)' src/armodel/parser/arxml_parser.py
 ```
 
+
+
+---
+
+## Rule 0036 — Unsupported dispatch must be reported *(added after the silent-skip dispatch sweep, 2026-12-22)*
+
+A parser reader that loops over `findall(element, "CHILDREN/*")` and dispatches
+on `getTagName`, and a writer that loops over a member collection and dispatches
+on `isinstance`, must **report** an unrecognized tag/type. `else: continue` (or
+a missing `else`) silently drops the element on parse or write: both sides stay
+green while the ARXML loses data.
+
+The required terminal shape is `self.notImplemented("Unsupported <X> <%s>" % tag_name)`
+(or `% type(obj).__name__` on the writer side). `notImplemented` raises
+`NotImplementedError` by default and logs an error in `warning=True` mode, so
+the two modes are covered. A `notImplemented` anywhere in the loop body counts
+— e.g. `if target is None: self.notImplemented(...)` after the dispatch chain.
+
+Do not apply this to loops that legitimately skip tags handled elsewhere
+(e.g. `SUP`/`SUB` in `readMixedContentForLongName` are consumed by `find`
+before the inline loop) — make the skip explicit if such a loop is audited.
+
+**Mechanical.** `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`
+emits `DISPATCH` (WARN while the backlog remains) with file:line for in-loop
+tag/type dispatch chains that contain no `notImplemented`; a clean class emits
+`ok`. Regression tests: `tests/test_scripts/test_audit_class_dispatch.py`.
+Parser/writer raise-mode and warning-mode coverage:
+`tests/test_armodel/parser/test_unsupported_dispatch.py` and
+`tests/test_armodel/writer/test_unsupported_dispatch.py`.

@@ -175,6 +175,12 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
           the enclosing object's `createXxx(short_name)` factory so the
           containment link and the real SHORT-NAME round-trip.
 
+  DISPATCH in-loop tag/type dispatch must reach `self.notImplemented(...)` for
+          an unsupported tag or model type (Rule 0036). An `else: continue` or
+          a missing else silently drops the element on parse/write; a
+          `notImplemented` anywhere in the loop body counts. Warns while the
+          backlog remains.
+
   XSD-REMOVED
            every `atp.Status="removed"` element of the class's XSD group is a
            **legacy member that must be modeled** (Rule 0015/0019): the release
@@ -2193,6 +2199,80 @@ def check_parent(rep: Report, cls: str, enum: bool, hits_index: Optional[Dict[st
         rep.ok("PARENT", "no document-root/None parent on %s construction in the parser" % cls)
 
 
+def _dispatch_silent_skips_in(source: str, filename: str) -> Dict[str, List[str]]:
+    """Index in-loop dispatch chains that silently skip an unsupported tag/type.
+
+    Rule 0036: a `for` loop dispatching on tag (`tag_name == "..."`) or type
+    (`isinstance(...)`) must reach `notImplemented` for the unsupported case —
+    an `else: continue` or a missing else drops the element without any signal.
+    A `notImplemented` anywhere in the loop body counts (it can follow the
+    chain as `if target is None: self.notImplemented(...)`).
+    """
+    hits: Dict[str, List[str]] = {}
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return hits
+    for fn in ast.walk(tree):
+        if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        for loop in ast.walk(fn):
+            if not isinstance(loop, (ast.For, ast.AsyncFor)):
+                continue
+            loop_source = ast.get_source_segment(source, loop) or ""
+            if "notImplemented" in loop_source:
+                continue
+            for node in loop.body:
+                if not isinstance(node, ast.If):
+                    continue
+                chain = [node]
+                cur = node
+                while len(cur.orelse) == 1 and isinstance(cur.orelse[0], ast.If):
+                    cur = cur.orelse[0]
+                    chain.append(cur)
+                if len(chain) < 2:
+                    continue
+                tail = cur.orelse
+                if tail and not (len(tail) == 1 and isinstance(tail[0], (ast.Continue, ast.Pass, ast.Return))):
+                    continue  # explicit else handles the unsupported case
+                tests = [(ast.get_source_segment(source, c.test) or "") for c in chain]
+                tag_dispatch = any("==" in t and ('"' in t or "'" in t) for t in tests)
+                type_dispatch = any("isinstance(" in t for t in tests)
+                if not (tag_dispatch or type_dispatch):
+                    continue
+                line = (ast.get_source_segment(source, node) or "").splitlines()[0]
+                hits.setdefault(fn.name, []).append("%s:%d (%s dispatch, no notImplemented) %s" % (filename, node.lineno, "tag" if tag_dispatch else "type", line.strip()[:60]))
+    return hits
+
+
+@lru_cache(maxsize=None)
+def _parser_dispatch_silent_skips() -> Dict[str, List[str]]:
+    hits: Dict[str, List[str]] = {}
+    for path in (PARSER, WRITER, BASE_WRITER_R4X, ABSTRACT_PARSER):
+        if path.is_file():
+            for name, places in _dispatch_silent_skips_in(read(path), path.name).items():
+                hits.setdefault(name, []).extend(places)
+    return hits
+
+
+def check_dispatch(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, List[str]]] = None) -> None:
+    """Rule 0036: in-loop tag/type dispatch must report unsupported cases."""
+    if enum:
+        rep.ok("DISPATCH", "enum — no reader/writer dispatch")
+        return
+    idx = index if index is not None else _parser_dispatch_silent_skips()
+    hits: List[str] = []
+    names: List[str] = []
+    for name, places in idx.items():
+        if any(name.startswith(prefix + cls) for prefix in ("read", "write", "get", "set")):
+            names.append(name)
+            hits.extend(places)
+    if hits:
+        rep.warn("DISPATCH", "%s silently skip unsupported tags/types at %s; call self.notImplemented(...) (Rule 0036)" % (", ".join(names), ", ".join(hits)))
+    else:
+        rep.ok("DISPATCH", "no silent-skip dispatch helper for %s" % cls)
+
+
 def check_write_order(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
     """Rule 0001.11: writer XML emission order must follow the XSD group sequence."""
     if enum:
@@ -3153,6 +3233,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_prefix(rep, cls, enum)
     check_pairing(rep, cls, enum)
     check_parent(rep, cls, enum)
+    check_dispatch(rep, cls, enum)
     check_write_order(rep, cls, enum, blk_lines)
     check_xsd_members(rep, cls, enum, blk_lines)
     check_xsd_removed(rep, cls, node, enum, blk_lines)
