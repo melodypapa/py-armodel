@@ -73,7 +73,9 @@ def test_constant_specification_mapping_round_trip(writer):
     reparsed = ET.fromstring(xml_text.replace("PARENT", "PARENT xmlns='%s'" % NS, 1))
 
     parser = ARXMLParser()
-    reloaded = parser.getConstantSpecificationMapping(reparsed[0])
+    constant_specification_mapping_obj = ConstantSpecificationMapping()
+    parser.readConstantSpecificationMapping(reparsed[0], constant_specification_mapping_obj)
+    reloaded = constant_specification_mapping_obj
     assert reloaded is not None
     assert reloaded.getApplConstantRef().getValue() == "/Appl/Const"
     assert reloaded.getImplConstantRef().getValue() == "/Impl/Const"

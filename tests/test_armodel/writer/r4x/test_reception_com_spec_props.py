@@ -111,7 +111,9 @@ class TestReceptionPropsRoundTrip:
 
         xml_text = ET.tostring(com_spec_element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("NONQUEUED-RECEIVER-COM-SPEC", "NONQUEUED-RECEIVER-COM-SPEC xmlns='http://autosar.org/schema/r4.0'", 1))
-        reloaded = ARXMLParser().getNonqueuedReceiverComSpec(reloaded_element)
+        nonqueued_receiver_com_spec_obj = NonqueuedReceiverComSpec()
+        ARXMLParser().readNonqueuedReceiverComSpec(reloaded_element, nonqueued_receiver_com_spec_obj)
+        reloaded = nonqueued_receiver_com_spec_obj
         assert reloaded is not None
         reloaded_props = reloaded.getReceptionProps()
         assert reloaded_props is not None
@@ -138,7 +140,9 @@ class TestReceptionPropsRoundTrip:
 
         xml_text = ET.tostring(com_spec_element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("NONQUEUED-RECEIVER-COM-SPEC", "NONQUEUED-RECEIVER-COM-SPEC xmlns='http://autosar.org/schema/r4.0'", 1))
-        reloaded = ARXMLParser().getNonqueuedReceiverComSpec(reloaded_element)
+        nonqueued_receiver_com_spec_obj_2 = NonqueuedReceiverComSpec()
+        ARXMLParser().readNonqueuedReceiverComSpec(reloaded_element, nonqueued_receiver_com_spec_obj_2)
+        reloaded = nonqueued_receiver_com_spec_obj_2
         reloaded_props = reloaded.getReceptionProps()
         assert reloaded_props is not None
         assert reloaded_props.getTimeout() is not None
@@ -156,6 +160,8 @@ class TestReceptionPropsRoundTrip:
 
         xml_text = ET.tostring(com_spec_element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("NONQUEUED-RECEIVER-COM-SPEC", "NONQUEUED-RECEIVER-COM-SPEC xmlns='http://autosar.org/schema/r4.0'", 1))
-        reloaded = ARXMLParser().getNonqueuedReceiverComSpec(reloaded_element)
+        nonqueued_receiver_com_spec_obj_3 = NonqueuedReceiverComSpec()
+        ARXMLParser().readNonqueuedReceiverComSpec(reloaded_element, nonqueued_receiver_com_spec_obj_3)
+        reloaded = nonqueued_receiver_com_spec_obj_3
         assert reloaded is not None
         assert reloaded.getReceptionProps() is None

@@ -8,6 +8,7 @@ read through getModeSwitchSenderComSpec → getModeSwitchedAckRequest.
 Round-trip counterpart: tests/test_armodel/writer/test_mode_switched_ack_request.py
 """
 
+from armodel.models import ModeSwitchSenderComSpec
 from tests.test_armodel.parser._helpers import _snip
 
 
@@ -50,7 +51,9 @@ class TestGetModeSwitchedAckRequest:
             "<MODE-SWITCHED-ACK><TIMEOUT>1.0</TIMEOUT></MODE-SWITCHED-ACK><QUEUE-LENGTH>5</QUEUE-LENGTH>",
             root_tag="MODE-SWITCH-SENDER-COM-SPEC",
         )
-        com_spec = parser.getModeSwitchSenderComSpec(element)
+        mode_switch_sender_com_spec_obj = ModeSwitchSenderComSpec()
+        parser.readModeSwitchSenderComSpec(element, mode_switch_sender_com_spec_obj)
+        com_spec = mode_switch_sender_com_spec_obj
         assert com_spec is not None
         ack = com_spec.getModeSwitchedAck()
         assert ack is not None

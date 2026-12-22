@@ -57,7 +57,9 @@ def test_writer_emits_arobject_timestamp(writer):
 
 def test_incoming_timestamp_is_read(parser):
     element = ET.fromstring(f'<BSW-MODE-RECEIVER-POLICY xmlns="{NS}" T="{TS}"><ENHANCED-MODE-API>true</ENHANCED-MODE-API></BSW-MODE-RECEIVER-POLICY>')
-    policy = parser.getBswModeReceiverPolicy(element)
+    bsw_mode_receiver_policy_obj = BswModeReceiverPolicy()
+    parser.readBswModeReceiverPolicy(element, bsw_mode_receiver_policy_obj)
+    policy = bsw_mode_receiver_policy_obj
     assert policy.getTimestamp().getValue() == TS
     assert policy.getEnhancedModeApi().getValue() is True
 
@@ -70,7 +72,9 @@ def test_writer_payload_in_xsd_order(writer):
 def test_full_round_trip(writer, parser):
     raw = ET.tostring(_emit(writer, _full())).decode("utf-8")
     element = ET.fromstring(f"<AUTOSAR xmlns='{NS}'>{raw}</AUTOSAR>")[0]
-    policy = parser.getBswModeReceiverPolicy(element)
+    bsw_mode_receiver_policy_obj_2 = BswModeReceiverPolicy()
+    parser.readBswModeReceiverPolicy(element, bsw_mode_receiver_policy_obj_2)
+    policy = bsw_mode_receiver_policy_obj_2
     assert policy.getEnhancedModeApi().getValue() is True
     assert policy.getRequiredModeGroupRef().getValue() == "/Pkg/Mg"
     assert policy.getRequiredModeGroupRef().getDest() == "MODE-DECLARATION-GROUP-PROTOTYPE"

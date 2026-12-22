@@ -10,6 +10,7 @@ dispatch (getQueuedReceiverComSpec / getNonqueuedReceiverComSpec → readReceive
 Round-trip counterpart: tests/test_armodel/writer/test_reception_com_spec_props.py
 """
 
+from armodel.models import QueuedReceiverComSpec
 from tests.test_armodel.parser._helpers import _snip
 
 
@@ -64,7 +65,9 @@ class TestGetReceptionComSpecProps:
             "<RECEPTION-PROPS>" "<DATA-UPDATE-PERIOD>0.5</DATA-UPDATE-PERIOD>" "<TIMEOUT>1.0</TIMEOUT>" "</RECEPTION-PROPS>" "<QUEUE-LENGTH>10</QUEUE-LENGTH>",
             root_tag="QUEUED-RECEIVER-COM-SPEC",
         )
-        com_spec = parser.getQueuedReceiverComSpec(element)
+        queued_receiver_com_spec_obj = QueuedReceiverComSpec()
+        parser.readQueuedReceiverComSpec(element, queued_receiver_com_spec_obj)
+        com_spec = queued_receiver_com_spec_obj
         assert com_spec is not None
         props = com_spec.getReceptionProps()
         assert props is not None

@@ -8,6 +8,9 @@ import pytest
 
 from armodel.models import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Communication import HandleOutOfRangeEnum
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetCommunication import SocketConnectionIpduIdentifier
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import Ipv6Configuration
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.ObsoleteModel import SocketConnection
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "http://autosar.org/schema/r4.0"
@@ -982,7 +985,8 @@ class TestEthernetClusterHandlers:
             "<IPV-6-ADDRESS>fe80:0:0:0:0:0:0:1</IPV-6-ADDRESS>" "<IPV-6-ADDRESS-SOURCE>FIXED</IPV-6-ADDRESS-SOURCE>" "<IP-ADDRESS-PREFIX-LENGTH>64</IP-ADDRESS-PREFIX-LENGTH>",
             root_tag="IPV-6-CONFIGURATION",
         )
-        config = parser.getIpv6Configuration(element)
+        config = Ipv6Configuration()
+        parser.readIpv6Configuration(element, config)
         assert config is not None
         assert config.getIpv6Address() is not None
         assert config.getIpv6Address().getValue() == "fe80:0:0:0:0:0:0:1"
@@ -1336,7 +1340,8 @@ class TestSoAdAndSocketHandlers:
             "<SHORT-LABEL>conn1</SHORT-LABEL>",
             root_tag="SOCKET-CONNECTION",
         )
-        conn = parser.getSocketConnection(element)
+        conn = SocketConnection()
+        parser.readSocketConnection(element, conn)
         assert conn is not None
         assert conn.getShortLabel() is not None
         assert conn.getShortLabel().getValue() == "conn1"
@@ -1346,7 +1351,8 @@ class TestSoAdAndSocketHandlers:
             "<HEADER-ID>100</HEADER-ID>" "<PDU-REF DEST='I-PDU'>/pdu</PDU-REF>",
             root_tag="SOCKET-CONNECTION-IPDU-IDENTIFIER",
         )
-        ident = parser.getSocketConnectionIpduIdentifier(element)
+        ident = SocketConnectionIpduIdentifier()
+        parser.readSocketConnectionIpduIdentifier(element, ident)
         assert ident is not None
         assert ident.getHeaderId() is not None
         assert ident.getHeaderId().getValue() == 100
@@ -1364,7 +1370,8 @@ class TestSoAdAndSocketHandlers:
             "</ROUTING-GROUP-REFS>",
             root_tag="SOCKET-CONNECTION-IPDU-IDENTIFIER",
         )
-        ident = parser.getSocketConnectionIpduIdentifier(element)
+        ident = SocketConnectionIpduIdentifier()
+        parser.readSocketConnectionIpduIdentifier(element, ident)
         assert ident is not None
         assert int(ident.getHeaderId().getValue()) == 42
         assert float(ident.getPduCollectionPduTimeout().getValue()) == 10.0
@@ -1376,7 +1383,8 @@ class TestSoAdAndSocketHandlers:
 
     def test_getSocketConnectionIpduIdentifier_empty_routing_groups(self, parser):
         element = _snip("<HEADER-ID>7</HEADER-ID>", root_tag="SOCKET-CONNECTION-IPDU-IDENTIFIER")
-        ident = parser.getSocketConnectionIpduIdentifier(element)
+        ident = SocketConnectionIpduIdentifier()
+        parser.readSocketConnectionIpduIdentifier(element, ident)
         assert ident.getRoutingGroupRefs() == []
 
     def test_getSocketConnectionPdus_returns_list(self, parser):
@@ -3995,7 +4003,8 @@ class TestSocketConnection:
 
     def test_getSocketConnection_parses_r43_members(self, parser):
         element = _snip("<RUNTIME-PORT-CONFIGURATION>SD</RUNTIME-PORT-CONFIGURATION>" "<SHORT-LABEL>conn</SHORT-LABEL>")
-        result = parser.getSocketConnection(element)
+        result = SocketConnection()
+        parser.readSocketConnection(element, result)
         assert result is not None
         assert result.getRuntimePortConfiguration().getValue() == "SD"
         assert result.getShortLabel().getValue() == "conn"

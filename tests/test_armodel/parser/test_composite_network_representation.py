@@ -12,6 +12,7 @@ COMPOSITE-NETWORK-REPRESENTATIONS wrapper) and read through the concrete comspec
 Round-trip counterpart: tests/test_armodel/writer/test_composite_network_representation.py
 """
 
+from armodel.models import CompositeNetworkRepresentation, QueuedReceiverComSpec
 from tests.test_armodel.parser._helpers import _snip
 
 
@@ -34,7 +35,9 @@ class TestGetCompositeNetworkRepresentation:
             "</NETWORK-REPRESENTATION>",
             root_tag="COMPOSITE-NETWORK-REPRESENTATION",
         )
-        result = parser.getCompositeNetworkRepresentation(element)
+        composite_network_representation_obj = CompositeNetworkRepresentation()
+        parser.readCompositeNetworkRepresentation(element, composite_network_representation_obj)
+        result = composite_network_representation_obj
         assert result is not None
         iref = result.getLeafElementIRef()
         assert iref is not None
@@ -56,7 +59,9 @@ class TestGetCompositeNetworkRepresentation:
             "</LEAF-ELEMENT-IREF>",
             root_tag="COMPOSITE-NETWORK-REPRESENTATION",
         )
-        result = parser.getCompositeNetworkRepresentation(element)
+        composite_network_representation_obj_2 = CompositeNetworkRepresentation()
+        parser.readCompositeNetworkRepresentation(element, composite_network_representation_obj_2)
+        result = composite_network_representation_obj_2
         iref = result.getLeafElementIRef()
         assert [ref.getValue() for ref in iref.getContextDataPrototypeRefs()] == ["/pkg/first", "/pkg/second"]
         assert result.getNetworkRepresentation() is None
@@ -67,14 +72,18 @@ class TestGetCompositeNetworkRepresentation:
             "<LEAF-ELEMENT-IREF>" "<TARGET-DATA-PROTOTYPE-REF DEST='APPLICATION-DATA-PROTOTYPE'>/pkg/leaf</TARGET-DATA-PROTOTYPE-REF>" "</LEAF-ELEMENT-IREF>",
             root_tag="COMPOSITE-NETWORK-REPRESENTATION",
         )
-        result = parser.getCompositeNetworkRepresentation(element)
+        composite_network_representation_obj_3 = CompositeNetworkRepresentation()
+        parser.readCompositeNetworkRepresentation(element, composite_network_representation_obj_3)
+        result = composite_network_representation_obj_3
         assert result.getLeafElementIRef() is not None
         assert result.getNetworkRepresentation() is None
 
     def test_minimal_empty_element(self, parser):
         """Test that both fields stay None when the element carries no child elements."""
         element = _snip("", root_tag="COMPOSITE-NETWORK-REPRESENTATION")
-        result = parser.getCompositeNetworkRepresentation(element)
+        composite_network_representation_obj_4 = CompositeNetworkRepresentation()
+        parser.readCompositeNetworkRepresentation(element, composite_network_representation_obj_4)
+        result = composite_network_representation_obj_4
         assert result is not None
         assert result.getLeafElementIRef() is None
         assert result.getNetworkRepresentation() is None
@@ -97,7 +106,9 @@ class TestGetCompositeNetworkRepresentation:
             "<QUEUE-LENGTH>10</QUEUE-LENGTH>",
             root_tag="QUEUED-RECEIVER-COM-SPEC",
         )
-        com_spec = parser.getQueuedReceiverComSpec(element)
+        queued_receiver_com_spec_obj = QueuedReceiverComSpec()
+        parser.readQueuedReceiverComSpec(element, queued_receiver_com_spec_obj)
+        com_spec = queued_receiver_com_spec_obj
         assert com_spec is not None
         representations = com_spec.getCompositeNetworkRepresentations()
         assert len(representations) == 1

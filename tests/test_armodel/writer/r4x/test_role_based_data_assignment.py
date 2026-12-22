@@ -140,7 +140,9 @@ class TestWriteReadRoundTrip:
         element = ET.fromstring(f"<ROOT xmlns='{NS}'>{xml}</ROOT>")[0]
 
         parser = ARXMLParser()
-        reloaded = parser.getRoleBasedDataAssignment(element)
+        role_based_data_assignment_obj = RoleBasedDataAssignment()
+        parser.readRoleBasedDataAssignment(element, role_based_data_assignment_obj)
+        reloaded = role_based_data_assignment_obj
 
         assert isinstance(reloaded.getRole(), Identifier)
         assert reloaded.getRole().getValue() == "ramBlock"
@@ -166,7 +168,9 @@ class TestWriteReadRoundTrip:
         element = ET.fromstring(f"<ROOT xmlns='{NS}'>{xml}</ROOT>")[0]
 
         parser = ARXMLParser()
-        reloaded = parser.getRoleBasedDataAssignment(element)
+        role_based_data_assignment_obj_2 = RoleBasedDataAssignment()
+        parser.readRoleBasedDataAssignment(element, role_based_data_assignment_obj_2)
+        reloaded = role_based_data_assignment_obj_2
 
         assert reloaded.getRole().getValue() == "ramBlock"
         assert reloaded.getUsedDataElement() is None

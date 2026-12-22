@@ -32,7 +32,9 @@ class TestSwGenericAxisParamReader:
             "</SW-GENERIC-AXIS-PARAMS>"
             "</SW-AXIS-GENERIC>"
         )
-        props = parser.getSwAxisIndividual(element)
+        sw_axis_individual_obj = SwAxisIndividual()
+        parser.readSwAxisIndividual(element, sw_axis_individual_obj)
+        props = sw_axis_individual_obj
 
         generic = props.getSwAxisGeneric()
         assert generic is not None
@@ -62,7 +64,9 @@ class TestSwGenericAxisParamReader:
             "</SW-GENERIC-AXIS-PARAMS>"
             "</SW-AXIS-GENERIC>"
         )
-        props = parser.getSwAxisIndividual(element)
+        sw_axis_individual_obj_2 = SwAxisIndividual()
+        parser.readSwAxisIndividual(element, sw_axis_individual_obj_2)
+        props = sw_axis_individual_obj_2
 
         params = props.getSwAxisGeneric().getSwGenericAxisParams()
         assert len(params) == 2
@@ -74,7 +78,9 @@ class TestSwGenericAxisParamReader:
     def test_read_empty_wrapper_yields_no_params(self, parser):
         """An empty SW-GENERIC-AXIS-PARAMS wrapper parses to an empty list."""
         element = _individual_snip("<SW-AXIS-GENERIC>" "<SW-GENERIC-AXIS-PARAMS></SW-GENERIC-AXIS-PARAMS>" "</SW-AXIS-GENERIC>")
-        props = parser.getSwAxisIndividual(element)
+        sw_axis_individual_obj_3 = SwAxisIndividual()
+        parser.readSwAxisIndividual(element, sw_axis_individual_obj_3)
+        props = sw_axis_individual_obj_3
 
         assert props.getSwAxisGeneric().getSwGenericAxisParams() == []
 
@@ -89,7 +95,9 @@ class TestSwGenericAxisParamReader:
             "</SW-GENERIC-AXIS-PARAMS>"
             "</SW-AXIS-GENERIC>"
         )
-        props = parser.getSwAxisIndividual(element)
+        sw_axis_individual_obj_4 = SwAxisIndividual()
+        parser.readSwAxisIndividual(element, sw_axis_individual_obj_4)
+        props = sw_axis_individual_obj_4
 
         param = props.getSwAxisGeneric().getSwGenericAxisParams()[0]
         assert param.getChecksum().getValue() == "1234"
@@ -99,7 +107,9 @@ class TestSwGenericAxisParamReader:
     def test_read_defaults_without_generic_axis(self, parser):
         """An SW-AXIS-INDIVIDUAL without SW-AXIS-GENERIC leaves swAxisGeneric unset."""
         element = _individual_snip("<UNIT-REF DEST='UNIT'>/units/u</UNIT-REF>")
-        props = parser.getSwAxisIndividual(element)
+        sw_axis_individual_obj_5 = SwAxisIndividual()
+        parser.readSwAxisIndividual(element, sw_axis_individual_obj_5)
+        props = sw_axis_individual_obj_5
 
         assert isinstance(props, SwAxisIndividual)
         assert props.getSwAxisGeneric() is None

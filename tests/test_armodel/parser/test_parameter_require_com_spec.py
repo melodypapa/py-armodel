@@ -34,7 +34,9 @@ class TestGetParameterRequireComSpec:
             """,
             root_tag="PARAMETER-REQUIRE-COM-SPEC",
         )
-        result = parser.getParameterRequireComSpec(element)
+        parameter_require_com_spec_obj = ParameterRequireComSpec()
+        parser.readParameterRequireComSpec(element, parameter_require_com_spec_obj)
+        result = parameter_require_com_spec_obj
         assert result is not None
         assert isinstance(result.getInitValue(), TextValueSpecification)
         assert result.getInitValue().getValue().getValue() == "0"
@@ -45,7 +47,9 @@ class TestGetParameterRequireComSpec:
     def test_empty_element(self, parser):
         """Test that an empty PARAMETER-REQUIRE-COM-SPEC element yields an instance with all fields None."""
         element = _snip("", root_tag="PARAMETER-REQUIRE-COM-SPEC")
-        result = parser.getParameterRequireComSpec(element)
+        parameter_require_com_spec_obj_2 = ParameterRequireComSpec()
+        parser.readParameterRequireComSpec(element, parameter_require_com_spec_obj_2)
+        result = parameter_require_com_spec_obj_2
         assert result is not None
         assert result.getInitValue() is None
         assert result.getParameterRef() is None
@@ -55,7 +59,9 @@ class TestGetParameterRequireComSpec:
         element = ET.fromstring(
             '<PARAMETER-REQUIRE-COM-SPEC xmlns="http://autosar.org/schema/r4.0" S="abc123" T="2024-01-01T12:00:00+00:00"><PARAMETER-REF DEST="PARAMETER-DATA-PROTOTYPE">/pdp/Param</PARAMETER-REF></PARAMETER-REQUIRE-COM-SPEC>'
         )
-        result = parser.getParameterRequireComSpec(element)
+        parameter_require_com_spec_obj_3 = ParameterRequireComSpec()
+        parser.readParameterRequireComSpec(element, parameter_require_com_spec_obj_3)
+        result = parameter_require_com_spec_obj_3
         assert result is not None
         assert result.getChecksum() is not None
         assert result.getChecksum().getValue() == "abc123"
@@ -66,8 +72,7 @@ class TestGetParameterRequireComSpec:
         AUTOSAR.getInstance().setARRelease("R23-11")
         app = ApplicationSwComponentType(parent=_autosar_root(), short_name="App")
         r_port = app.createRPortPrototype("RPort")
-        element = _snip(
-            """
+        element = _snip("""
             <REQUIRED-COM-SPECS>
                 <PARAMETER-REQUIRE-COM-SPEC>
                     <INIT-VALUE>
@@ -78,8 +83,7 @@ class TestGetParameterRequireComSpec:
                     <PARAMETER-REF DEST="PARAMETER-DATA-PROTOTYPE">/pkg/ParamInterface/Param</PARAMETER-REF>
                 </PARAMETER-REQUIRE-COM-SPEC>
             </REQUIRED-COM-SPECS>
-            """
-        )
+            """)
         parser.readRequiredComSpec(element, r_port)
         specs = r_port.getRequiredComSpecs()
         assert len(specs) == 1

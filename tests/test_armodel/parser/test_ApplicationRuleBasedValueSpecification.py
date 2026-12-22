@@ -46,7 +46,9 @@ def test_read_full(parser):
         "<SW-ARRAYSIZE><V>2</V></SW-ARRAYSIZE>"
         "</SW-VALUE-CONT>"
     )
-    spec = parser.getApplicationRuleBasedValueSpecification(element)
+    application_rule_based_value_specification_obj = ApplicationRuleBasedValueSpecification()
+    parser.readApplicationRuleBasedValueSpecification(element, application_rule_based_value_specification_obj)
+    spec = application_rule_based_value_specification_obj
     assert spec is not None
     assert isinstance(spec.getCategory(), Identifier)
     assert spec.getCategory().getValue() == "VAL_BLK"
@@ -70,7 +72,9 @@ def test_read_dispatch_via_get_value_specification(parser):
 
 def test_read_empty(parser):
     element = _wrap("")
-    spec = parser.getApplicationRuleBasedValueSpecification(element)
+    application_rule_based_value_specification_obj_2 = ApplicationRuleBasedValueSpecification()
+    parser.readApplicationRuleBasedValueSpecification(element, application_rule_based_value_specification_obj_2)
+    spec = application_rule_based_value_specification_obj_2
     assert spec is not None
     assert spec.getCategory() is None
     assert spec.getSwAxisConts() == []

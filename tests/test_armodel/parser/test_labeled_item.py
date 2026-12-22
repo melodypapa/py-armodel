@@ -31,7 +31,9 @@ class TestLabeledItemParser:
             '<ITEM-LABEL><L-2 L="EN">lbl1</L-2></ITEM-LABEL>' '<P><L-1 L="EN">c1</L-1></P>' "<VARIATION-POINT><SHORT-LABEL>DVP</SHORT-LABEL></VARIATION-POINT>",
         )
 
-        labeled_item = parser.getLabeledItem(element)
+        labeled_item_obj = LabeledItem()
+        parser.readLabeledItem(element, labeled_item_obj)
+        labeled_item = labeled_item_obj
 
         assert isinstance(labeled_item, LabeledItem)
         assert labeled_item.getHelpEntry().getValue() == "li1"
@@ -44,7 +46,8 @@ class TestLabeledItemParser:
         """An empty <LABELED-ITEM/> reads with helpEntry/itemLabel/variationPoint unset and an empty inline DocumentationBlock (the XSD choice is minOccurs=0, so the reader materializes a block — the NOTE/TRACEABLE-TEXT house behaviour)."""
         parser = ARXMLParser()
 
-        labeled_item = parser.getLabeledItem(_labeled_item_element())
+        labeled_item = LabeledItem()
+        parser.readLabeledItem(_labeled_item_element(), labeled_item)
 
         assert isinstance(labeled_item, LabeledItem)
         assert labeled_item.getHelpEntry() is None

@@ -107,7 +107,9 @@ class TestQueuedReceiverComSpecRoundTrip:
 
         xml_text = ET.tostring(element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("QUEUED-RECEIVER-COM-SPEC", "QUEUED-RECEIVER-COM-SPEC xmlns='http://autosar.org/schema/r4.0'", 1))
-        reloaded = ARXMLParser().getQueuedReceiverComSpec(reloaded_element)
+        queued_receiver_com_spec_obj = QueuedReceiverComSpec()
+        ARXMLParser().readQueuedReceiverComSpec(reloaded_element, queued_receiver_com_spec_obj)
+        reloaded = queued_receiver_com_spec_obj
         assert reloaded is not None
         assert isinstance(reloaded.getQueueLength(), PositiveInteger)
         assert reloaded.getQueueLength().getValue() == 5
@@ -131,7 +133,9 @@ class TestQueuedReceiverComSpecRoundTrip:
 
         xml_text = ET.tostring(element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("QUEUED-RECEIVER-COM-SPEC", "QUEUED-RECEIVER-COM-SPEC xmlns='http://autosar.org/schema/r4.0'", 1))
-        reloaded = ARXMLParser().getQueuedReceiverComSpec(reloaded_element)
+        queued_receiver_com_spec_obj_2 = QueuedReceiverComSpec()
+        ARXMLParser().readQueuedReceiverComSpec(reloaded_element, queued_receiver_com_spec_obj_2)
+        reloaded = queued_receiver_com_spec_obj_2
         assert reloaded is not None
         assert reloaded.getChecksum() is not None
         assert reloaded.getChecksum().getValue() == "abc123"

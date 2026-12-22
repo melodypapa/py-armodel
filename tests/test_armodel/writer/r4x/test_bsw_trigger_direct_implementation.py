@@ -73,7 +73,9 @@ def test_writer_empty_case(writer):
 
 def test_incoming_timestamp_is_read(parser):
     element = ET.fromstring(f'<BSW-TRIGGER-DIRECT-IMPLEMENTATION xmlns="{NS}" T="{TS}"><TASK>TaskA</TASK></BSW-TRIGGER-DIRECT-IMPLEMENTATION>')
-    impl = parser.getBswTriggerDirectImplementation(element)
+    bsw_trigger_direct_implementation_obj = BswTriggerDirectImplementation()
+    parser.readBswTriggerDirectImplementation(element, bsw_trigger_direct_implementation_obj)
+    impl = bsw_trigger_direct_implementation_obj
     assert impl.getTimestamp().getValue() == TS
     assert impl.getTask().getValue() == "TaskA"
 
@@ -81,7 +83,9 @@ def test_incoming_timestamp_is_read(parser):
 def test_full_round_trip(writer, parser):
     raw = ET.tostring(_emit(writer, _full())).decode("utf-8")
     element = ET.fromstring(f"<AUTOSAR xmlns='{NS}'>{raw}</AUTOSAR>")[0]
-    impl = parser.getBswTriggerDirectImplementation(element)
+    bsw_trigger_direct_implementation_obj_2 = BswTriggerDirectImplementation()
+    parser.readBswTriggerDirectImplementation(element, bsw_trigger_direct_implementation_obj_2)
+    impl = bsw_trigger_direct_implementation_obj_2
     assert impl.getCat2Isr().getValue() == "Isr2"
     assert impl.getMasteredTriggerRef().getValue() == "/Pkg/Trig"
     assert impl.getMasteredTriggerRef().getDest() == "TRIGGER"

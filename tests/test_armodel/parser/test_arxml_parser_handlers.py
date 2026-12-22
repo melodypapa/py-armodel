@@ -20,13 +20,20 @@ import pytest
 
 from armodel.models import (
     AUTOSAR,
+    ApplicationRuleBasedValueSpecification,
     ApplicationSwComponentType,
+    ApplicationValueSpecification,
+    CompositeRuleBasedValueSpecification,
     CompositionSwComponentType,
     InstanceEventInCompositionInstanceRef,
     InstantiationTimingEventProps,
+    RuleArguments,
+    RuleBasedAxisCont,
 )
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import ConstantSpecificationMapping, RuleBasedValueCont
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import EthTcpIpIcmpProps, EthTcpIpProps, TcpIpIcmpv4Props, TcpIpIcmpv6Props, TcpProps, UdpProps
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.RteEventToOsTaskMapping import OsTaskPreemptabilityEnum, OsTaskProxy
+from armodel.models.M2.MSR.CalibrationData.CalibrationValue import SwValueCont
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "http://autosar.org/schema/r4.0"
@@ -939,16 +946,11 @@ class TestDataTypeAndValueSpecHandlers:
 
     def test_getSwValueCont_full(self, parser):
         element = _snip(
-            "<SW-VALUE-CONT>"
-            "<UNIT-REF DEST='UNIT'>/u</UNIT-REF>"
-            "<SW-ARRAYSIZE><V>2</V></SW-ARRAYSIZE>"
-            "<SW-VALUES-PHYS><V>1.0</V></SW-VALUES-PHYS>"
-            "<UNIT-DISPLAY-NAME>display</UNIT-DISPLAY-NAME>"
-            "</SW-VALUE-CONT>",
-            root_tag="PARENT",
+            "<UNIT-REF DEST='UNIT'>/u</UNIT-REF>" "<SW-ARRAYSIZE><V>2</V></SW-ARRAYSIZE>" "<SW-VALUES-PHYS><V>1.0</V></SW-VALUES-PHYS>" "<UNIT-DISPLAY-NAME>display</UNIT-DISPLAY-NAME>",
+            root_tag="SW-VALUE-CONT",
         )
-        cont = parser.getSwValueCont(element)
-        assert cont is not None
+        cont = SwValueCont()
+        parser.readSwValueCont(element, cont)
         assert cont.getUnitRef().getValue() == "/u"
         assert cont.getSwArraysize() is not None
         assert cont.getSwArraysize().getV().getValue() == 2.0
@@ -959,10 +961,11 @@ class TestDataTypeAndValueSpecHandlers:
 
     def test_getSwValueCont_display_name_sub_sup(self, parser):
         element = _snip(
-            "<SW-VALUE-CONT>" "<UNIT-DISPLAY-NAME>m<SUB>2</SUB><SUP>n</SUP></UNIT-DISPLAY-NAME>" "</SW-VALUE-CONT>",
-            root_tag="PARENT",
+            "<UNIT-DISPLAY-NAME>m<SUB>2</SUB><SUP>n</SUP></UNIT-DISPLAY-NAME>",
+            root_tag="SW-VALUE-CONT",
         )
-        cont = parser.getSwValueCont(element)
+        cont = SwValueCont()
+        parser.readSwValueCont(element, cont)
         display_name = cont.getUnitDisplayName()
         assert display_name.getMixedString() == "m"
         assert display_name.getSub().getValue() == "2"
@@ -970,10 +973,11 @@ class TestDataTypeAndValueSpecHandlers:
 
     def test_getSwValueCont_display_name_without_sub_sup(self, parser):
         element = _snip(
-            "<SW-VALUE-CONT>" "<UNIT-DISPLAY-NAME>m</UNIT-DISPLAY-NAME>" "</SW-VALUE-CONT>",
-            root_tag="PARENT",
+            "<UNIT-DISPLAY-NAME>m</UNIT-DISPLAY-NAME>",
+            root_tag="SW-VALUE-CONT",
         )
-        cont = parser.getSwValueCont(element)
+        cont = SwValueCont()
+        parser.readSwValueCont(element, cont)
         display_name = cont.getUnitDisplayName()
         assert display_name.getMixedString() == "m"
         assert display_name.getSub() is None
@@ -981,7 +985,7 @@ class TestDataTypeAndValueSpecHandlers:
 
     def test_getSwValueCont_missing_returns_None(self, parser):
         element = _snip("<X/>")
-        assert parser.getSwValueCont(element) is None
+        assert parser.find(element, "SW-VALUE-CONT") is None
 
     def test_getValueGroup_with_label_and_contents(self, parser):
         element = _snip(
@@ -1069,20 +1073,23 @@ class TestDataTypeAndValueSpecHandlers:
             "</CONSTANT-SPECIFICATION-MAPPING>",
             root_tag="PARENT",
         )
-        mapping = parser.getConstantSpecificationMapping(root[0])
+        constant_specification_mapping_obj = ConstantSpecificationMapping()
+        parser.readConstantSpecificationMapping(root[0], constant_specification_mapping_obj)
+        mapping = constant_specification_mapping_obj
         assert isinstance(mapping, ConstantSpecificationMapping)
         assert mapping.getApplConstantRef().getValue() == "/Appl/Const"
         assert mapping.getImplConstantRef().getValue() == "/Impl/Const"
 
     def test_getConstantSpecificationMapping_without_refs(self, parser):
         root = _snip("<CONSTANT-SPECIFICATION-MAPPING/>", root_tag="PARENT")
-        mapping = parser.getConstantSpecificationMapping(root[0])
+        constant_specification_mapping_obj_2 = ConstantSpecificationMapping()
+        parser.readConstantSpecificationMapping(root[0], constant_specification_mapping_obj_2)
+        mapping = constant_specification_mapping_obj_2
         assert mapping is not None
         assert mapping.getApplConstantRef() is None
         assert mapping.getImplConstantRef() is None
 
     def test_readApplicationValueSpecification_populates_fields(self, parser):
-        from armodel.models import ApplicationValueSpecification
 
         value_spec = ApplicationValueSpecification()
         value_spec.shortName = "vs"  # required by readValueSpecification path
@@ -1138,7 +1145,9 @@ class TestRuleBasedValueSpecHandlers:
             "<V>1</V><VF>2</VF><VT>label</VT><VTF><VF>1.5</VF><VT>alt</VT></VTF>",
             root_tag="RULE-ARGUMENTS",
         )
-        arguments = parser.getRuleArguments(element)
+        rule_arguments_obj = RuleArguments()
+        parser.readRuleArguments(element, rule_arguments_obj)
+        arguments = rule_arguments_obj
         assert arguments is not None
         assert arguments.getV().getValue() == 1
         assert arguments.getVf().getValue() == 2
@@ -1178,7 +1187,9 @@ class TestRuleBasedValueSpecHandlers:
             "<RULE-BASED-VALUES><RULE>FILL_UNTIL_END</RULE></RULE-BASED-VALUES>",
             root_tag="RULE-BASED-AXIS-CONT",
         )
-        cont = parser.getRuleBasedAxisCont(element)
+        rule_based_axis_cont_obj = RuleBasedAxisCont()
+        parser.readRuleBasedAxisCont(element, rule_based_axis_cont_obj)
+        cont = rule_based_axis_cont_obj
         assert cont is not None
         assert cont.getCategory().getValue() == "STD_AXIS"
         assert cont.getUnitRef().getValue() == "/p/u"
@@ -1188,21 +1199,20 @@ class TestRuleBasedValueSpecHandlers:
 
     def test_getRuleBasedValueCont_full(self, parser):
         element = _snip(
-            "<SW-VALUE-CONT>" "<UNIT-REF DEST='UNIT'>/p/u</UNIT-REF>" "<SW-ARRAYSIZE><V>10</V></SW-ARRAYSIZE>" "<RULE-BASED-VALUES><RULE>FILL_UNTIL_END</RULE></RULE-BASED-VALUES>" "</SW-VALUE-CONT>",
-            root_tag="PARENT",
+            "<UNIT-REF DEST='UNIT'>/p/u</UNIT-REF>" "<SW-ARRAYSIZE><V>10</V></SW-ARRAYSIZE>" "<RULE-BASED-VALUES><RULE>FILL_UNTIL_END</RULE></RULE-BASED-VALUES>",
+            root_tag="SW-VALUE-CONT",
         )
-        cont = parser.getRuleBasedValueCont(element)
-        assert cont is not None
+        cont = RuleBasedValueCont()
+        parser.readRuleBasedValueCont(element, cont)
         assert cont.getUnitRef().getValue() == "/p/u"
         assert cont.getSwArraysize() is not None
         assert cont.getRuleBasedValues() is not None
 
     def test_getRuleBasedValueCont_missing_returns_None(self, parser):
         element = _snip("<X/>")
-        assert parser.getRuleBasedValueCont(element) is None
+        assert parser.find(element, "SW-VALUE-CONT") is None
 
     def test_getApplicationRuleBasedValueSpecification_full(self, parser):
-        from armodel.models import ApplicationRuleBasedValueSpecification
 
         element = _snip(
             "<CATEGORY>ARRAY</CATEGORY>"
@@ -1217,7 +1227,9 @@ class TestRuleBasedValueSpecHandlers:
             "</SW-VALUE-CONT>",
             root_tag="APPLICATION-RULE-BASED-VALUE-SPECIFICATION",
         )
-        value_spec = parser.getApplicationRuleBasedValueSpecification(element)
+        application_rule_based_value_specification_obj = ApplicationRuleBasedValueSpecification()
+        parser.readApplicationRuleBasedValueSpecification(element, application_rule_based_value_specification_obj)
+        value_spec = application_rule_based_value_specification_obj
         assert isinstance(value_spec, ApplicationRuleBasedValueSpecification)
         assert value_spec.getCategory().getValue() == "ARRAY"
         assert len(value_spec.getSwAxisConts()) == 1
@@ -1230,12 +1242,11 @@ class TestRuleBasedValueSpecHandlers:
             root_tag="APPLICATION-RULE-BASED-VALUE-SPECIFICATION",
         )
         value_spec = parser.getValueSpecification(element, "APPLICATION-RULE-BASED-VALUE-SPECIFICATION")
-        from armodel.models import ApplicationRuleBasedValueSpecification
 
         assert isinstance(value_spec, ApplicationRuleBasedValueSpecification)
 
     def test_getCompositeRuleBasedValueSpecification_full(self, parser):
-        from armodel.models import ApplicationRuleBasedValueSpecification, ArrayValueSpecification
+        from armodel.models import ArrayValueSpecification
 
         element = _snip(
             "<RULE>FILL_UNTIL_END</RULE>"
@@ -1252,7 +1263,9 @@ class TestRuleBasedValueSpecHandlers:
             "<MAX-SIZE-TO-FILL>16</MAX-SIZE-TO-FILL>",
             root_tag="COMPOSITE-RULE-BASED-VALUE-SPECIFICATION",
         )
-        value_spec = parser.getCompositeRuleBasedValueSpecification(element)
+        composite_rule_based_value_specification_obj = CompositeRuleBasedValueSpecification()
+        parser.readCompositeRuleBasedValueSpecification(element, composite_rule_based_value_specification_obj)
+        value_spec = composite_rule_based_value_specification_obj
         assert value_spec.getRule().getValue() == "FILL_UNTIL_END"
         assert len(value_spec.getArguments()) == 1
         assert isinstance(value_spec.getArguments()[0], ArrayValueSpecification)
@@ -1264,7 +1277,9 @@ class TestRuleBasedValueSpecHandlers:
 
     def test_getCompositeRuleBasedValueSpecification_empty_lists(self, parser):
         element = _snip("<RULE>FILL_UNTIL_END</RULE>", root_tag="COMPOSITE-RULE-BASED-VALUE-SPECIFICATION")
-        value_spec = parser.getCompositeRuleBasedValueSpecification(element)
+        composite_rule_based_value_specification_obj_2 = CompositeRuleBasedValueSpecification()
+        parser.readCompositeRuleBasedValueSpecification(element, composite_rule_based_value_specification_obj_2)
+        value_spec = composite_rule_based_value_specification_obj_2
         assert value_spec.getRule().getValue() == "FILL_UNTIL_END"
         assert value_spec.getArguments() == []
         assert value_spec.getCompoundPrimitiveArguments() == []
@@ -1282,7 +1297,6 @@ class TestRuleBasedValueSpecHandlers:
 
     def test_readConstantSpecification_nested_composite_rule_based(self, parser):
         from armodel.models import (
-            ApplicationRuleBasedValueSpecification,
             CompositeRuleBasedValueSpecification,
             ConstantSpecification,
             NumericalValueSpecification,

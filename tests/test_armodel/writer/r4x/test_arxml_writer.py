@@ -1141,7 +1141,9 @@ class TestARXMLWriterSwCalprmAxisMethods:
 
         wrapped = ET.fromstring("<WRAP xmlns='http://autosar.org/schema/r4.0'>%s</WRAP>" % ET.tostring(root.find("SW-CALPRM-AXIS"), encoding="unicode"))
         parser = ARXMLParser()
-        axis = parser.getSwCalprmAxis(wrapped[0])
+        sw_calprm_axis_obj = SwCalprmAxis()
+        parser.readSwCalprmAxis(wrapped[0], sw_calprm_axis_obj)
+        axis = sw_calprm_axis_obj
         props = axis.getSwCalprmAxisTypeProps()
         assert props.getMaxGradient().getValue() == 2.5
         assert isinstance(props.getMonotony(), MonotonyEnum)
@@ -1188,7 +1190,9 @@ class TestARXMLWriterSwCalprmAxisMethods:
 
         wrapped = ET.fromstring("<WRAP xmlns='http://autosar.org/schema/r4.0'>%s</WRAP>" % ET.tostring(axis_el, encoding="unicode"))
         parser = ARXMLParser()
-        reparsed = parser.getSwCalprmAxis(wrapped[0])
+        sw_calprm_axis_obj_2 = SwCalprmAxis()
+        parser.readSwCalprmAxis(wrapped[0], sw_calprm_axis_obj_2)
+        reparsed = sw_calprm_axis_obj_2
         reparsed_props = reparsed.getSwCalprmAxisTypeProps()
         reparsed_generic = reparsed_props.getSwAxisGeneric()
         assert reparsed_generic is not None

@@ -23,10 +23,26 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from armodel.models import AUTOSAR, ApplicationSwComponentType
+from armodel.models import (
+    AUTOSAR,
+    ApplicationSwComponentType,
+    ClientComSpec,
+    ModeSwitchReceiverComSpec,
+    ModeSwitchSenderComSpec,
+    NvProvideComSpec,
+    ParameterProvideComSpec,
+    ParameterRequireComSpec,
+)
 from armodel.models.M2.AUTOSARTemplates.CommonStructure import NumericalValueSpecification, TextValueSpecification
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import TimeValue
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Communication import QueuedSenderComSpec, UserDefinedTransformationComSpecProps
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Communication import (
+    NonqueuedReceiverComSpec,
+    NonqueuedSenderComSpec,
+    QueuedReceiverComSpec,
+    QueuedSenderComSpec,
+    ServerComSpec,
+    UserDefinedTransformationComSpecProps,
+)
 from tests.test_armodel.parser._helpers import _autosar_root, _snip
 
 
@@ -49,7 +65,9 @@ class TestGetClientComSpec:
             '<OPERATION-REF DEST="CLIENT-SERVER-OPERATION">/if/Op</OPERATION-REF>',
             root_tag="CLIENT-COM-SPEC",
         )
-        result = parser.getClientComSpec(element)
+        client_com_spec_obj = ClientComSpec()
+        parser.readClientComSpec(element, client_com_spec_obj)
+        result = client_com_spec_obj
         assert result is not None
         assert result.getOperationRef() is not None
         assert result.getOperationRef().getValue() == "/if/Op"
@@ -58,7 +76,9 @@ class TestGetClientComSpec:
     def test_without_operation_ref(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         element = _snip("", root_tag="CLIENT-COM-SPEC")
-        result = parser.getClientComSpec(element)
+        client_com_spec_obj_2 = ClientComSpec()
+        parser.readClientComSpec(element, client_com_spec_obj_2)
+        result = client_com_spec_obj_2
         assert result is not None
         assert result.getOperationRef() is None
 
@@ -70,7 +90,9 @@ class TestGetClientComSpec:
             """,
             root_tag="CLIENT-COM-SPEC",
         )
-        result = parser.getClientComSpec(element)
+        client_com_spec_obj_3 = ClientComSpec()
+        parser.readClientComSpec(element, client_com_spec_obj_3)
+        result = client_com_spec_obj_3
         assert result.getEndToEndCallResponseTimeout() is not None
         assert result.getEndToEndCallResponseTimeout().getValue() == 1.5
 
@@ -84,7 +106,9 @@ class TestGetClientComSpec:
             """,
             root_tag="CLIENT-COM-SPEC",
         )
-        result = parser.getClientComSpec(element)
+        client_com_spec_obj_4 = ClientComSpec()
+        parser.readClientComSpec(element, client_com_spec_obj_4)
+        result = client_com_spec_obj_4
         assert len(result.getTransformationComSpecProps()) == 1
         assert isinstance(result.getTransformationComSpecProps()[0], UserDefinedTransformationComSpecProps)
 
@@ -103,7 +127,9 @@ class TestGetNonqueuedSenderComSpec:
             """,
             root_tag="NONQUEUED-SENDER-COM-SPEC",
         )
-        result = parser.getNonqueuedSenderComSpec(element)
+        nonqueued_sender_com_spec_obj = NonqueuedSenderComSpec()
+        parser.readNonqueuedSenderComSpec(element, nonqueued_sender_com_spec_obj)
+        result = nonqueued_sender_com_spec_obj
         assert result.getDataFilter() is not None
         assert result.getDataFilter().getDataFilterType() is not None
         assert result.getDataElementRef().getValue() == "/if/De"
@@ -123,7 +149,9 @@ class TestGetNonqueuedSenderComSpec:
             """,
             root_tag="NONQUEUED-SENDER-COM-SPEC",
         )
-        result = parser.getNonqueuedSenderComSpec(element)
+        nonqueued_sender_com_spec_obj_2 = NonqueuedSenderComSpec()
+        parser.readNonqueuedSenderComSpec(element, nonqueued_sender_com_spec_obj_2)
+        result = nonqueued_sender_com_spec_obj_2
         props = result.getTransmissionProps()
         assert props is not None
         assert props.getDataUpdatePeriod().getValue() == 0.01
@@ -138,13 +166,17 @@ class TestGetNonqueuedSenderComSpec:
             "<TRANSMISSION-PROPS><TRANSMISSION-MODE>CYCLIC-AND-ON-CHANGE</TRANSMISSION-MODE></TRANSMISSION-PROPS>",
             root_tag="NONQUEUED-SENDER-COM-SPEC",
         )
-        result = parser.getNonqueuedSenderComSpec(element)
+        nonqueued_sender_com_spec_obj_3 = NonqueuedSenderComSpec()
+        parser.readNonqueuedSenderComSpec(element, nonqueued_sender_com_spec_obj_3)
+        result = nonqueued_sender_com_spec_obj_3
         assert result.getTransmissionProps().getTransmissionMode().getValue() == "CYCLIC-AND-ON-CHANGE"
 
     def test_without_transmission_props(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         element = _snip("", root_tag="NONQUEUED-SENDER-COM-SPEC")
-        result = parser.getNonqueuedSenderComSpec(element)
+        nonqueued_sender_com_spec_obj_4 = NonqueuedSenderComSpec()
+        parser.readNonqueuedSenderComSpec(element, nonqueued_sender_com_spec_obj_4)
+        result = nonqueued_sender_com_spec_obj_4
         assert result.getTransmissionProps() is None
         assert result.getTransmissionAcknowledge() is None
 
@@ -162,7 +194,9 @@ class TestGetNonqueuedSenderComSpec:
             """,
             root_tag="NONQUEUED-SENDER-COM-SPEC",
         )
-        result = parser.getNonqueuedSenderComSpec(element)
+        nonqueued_sender_com_spec_obj_5 = NonqueuedSenderComSpec()
+        parser.readNonqueuedSenderComSpec(element, nonqueued_sender_com_spec_obj_5)
+        result = nonqueued_sender_com_spec_obj_5
         init_value = result.getInitValue()
         assert isinstance(init_value, TextValueSpecification)
         assert init_value.getValue().getValue() == "init"
@@ -183,7 +217,9 @@ class TestGetServerComSpec:
             """,
             root_tag="SERVER-COM-SPEC",
         )
-        result = parser.getServerComSpec(element)
+        server_com_spec_obj = ServerComSpec()
+        parser.readServerComSpec(element, server_com_spec_obj)
+        result = server_com_spec_obj
         assert result.getOperationRef().getValue() == "/if/Op"
         assert result.getQueueLength().getValue() == 4
         assert len(result.getTransformationComSpecProps()) == 1
@@ -205,7 +241,9 @@ class TestGetParameterProvideComSpec:
             """,
             root_tag="PARAMETER-PROVIDE-COM-SPEC",
         )
-        result = parser.getParameterProvideComSpec(element)
+        parameter_provide_com_spec_obj = ParameterProvideComSpec()
+        parser.readParameterProvideComSpec(element, parameter_provide_com_spec_obj)
+        result = parameter_provide_com_spec_obj
         assert result.getInitValue() is not None
         assert result.getParameterRef() is not None
         assert result.getParameterRef().getValue() == "/if/Param"
@@ -214,7 +252,9 @@ class TestGetParameterProvideComSpec:
     def test_empty(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         element = _snip("", root_tag="PARAMETER-PROVIDE-COM-SPEC")
-        result = parser.getParameterProvideComSpec(element)
+        parameter_provide_com_spec_obj_2 = ParameterProvideComSpec()
+        parser.readParameterProvideComSpec(element, parameter_provide_com_spec_obj_2)
+        result = parameter_provide_com_spec_obj_2
         assert result.getInitValue() is None
         assert result.getParameterRef() is None
 
@@ -228,7 +268,9 @@ class TestGetParameterRequireComSpec:
             '<PARAMETER-REF DEST="PARAMETER-DATA-PROTOTYPE">/pdp/Param</PARAMETER-REF>',
             root_tag="PARAMETER-REQUIRE-COM-SPEC",
         )
-        result = parser.getParameterRequireComSpec(element)
+        parameter_require_com_spec_obj = ParameterRequireComSpec()
+        parser.readParameterRequireComSpec(element, parameter_require_com_spec_obj)
+        result = parameter_require_com_spec_obj
         assert result is not None
         assert result.getParameterRef() is not None
         assert result.getParameterRef().getDest() == "PARAMETER-DATA-PROTOTYPE"
@@ -237,7 +279,9 @@ class TestGetParameterRequireComSpec:
     def test_without_refs(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         element = _snip("", root_tag="PARAMETER-REQUIRE-COM-SPEC")
-        result = parser.getParameterRequireComSpec(element)
+        parameter_require_com_spec_obj_2 = ParameterRequireComSpec()
+        parser.readParameterRequireComSpec(element, parameter_require_com_spec_obj_2)
+        result = parameter_require_com_spec_obj_2
         assert result is not None
         assert result.getParameterRef() is None
         assert result.getInitValue() is None
@@ -252,7 +296,9 @@ class TestGetQueuedReceiverComSpec:
             "<QUEUE-LENGTH>10</QUEUE-LENGTH>",
             root_tag="QUEUED-RECEIVER-COM-SPEC",
         )
-        result = parser.getQueuedReceiverComSpec(element)
+        queued_receiver_com_spec_obj = QueuedReceiverComSpec()
+        parser.readQueuedReceiverComSpec(element, queued_receiver_com_spec_obj)
+        result = queued_receiver_com_spec_obj
         assert result is not None
         assert result.getQueueLength() is not None
         assert result.getQueueLength().getValue() == 10.0
@@ -260,7 +306,9 @@ class TestGetQueuedReceiverComSpec:
     def test_minimal(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         element = _snip("", root_tag="QUEUED-RECEIVER-COM-SPEC")
-        result = parser.getQueuedReceiverComSpec(element)
+        queued_receiver_com_spec_obj_2 = QueuedReceiverComSpec()
+        parser.readQueuedReceiverComSpec(element, queued_receiver_com_spec_obj_2)
+        result = queued_receiver_com_spec_obj_2
         assert result is not None
         assert result.getQueueLength() is None
 
@@ -278,7 +326,9 @@ class TestGetModeSwitchReceiverComSpec:
             """,
             root_tag="MODE-SWITCH-RECEIVER-COM-SPEC",
         )
-        result = parser.getModeSwitchReceiverComSpec(element)
+        mode_switch_receiver_com_spec_obj = ModeSwitchReceiverComSpec()
+        parser.readModeSwitchReceiverComSpec(element, mode_switch_receiver_com_spec_obj)
+        result = mode_switch_receiver_com_spec_obj
         assert result is not None
         assert result.getEnhancedModeApi() is not None
         assert result.getModeGroupRef() is not None
@@ -288,7 +338,9 @@ class TestGetModeSwitchReceiverComSpec:
     def test_minimal(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         element = _snip("", root_tag="MODE-SWITCH-RECEIVER-COM-SPEC")
-        result = parser.getModeSwitchReceiverComSpec(element)
+        mode_switch_receiver_com_spec_obj_2 = ModeSwitchReceiverComSpec()
+        parser.readModeSwitchReceiverComSpec(element, mode_switch_receiver_com_spec_obj_2)
+        result = mode_switch_receiver_com_spec_obj_2
         assert result is not None
         assert result.getEnhancedModeApi() is None
         assert result.getModeGroupRef() is None
@@ -311,7 +363,9 @@ class TestGetNonqueuedReceiverComSpec:
             """,
             root_tag="NONQUEUED-RECEIVER-COM-SPEC",
         )
-        result = parser.getNonqueuedReceiverComSpec(element)
+        nonqueued_receiver_com_spec_obj = NonqueuedReceiverComSpec()
+        parser.readNonqueuedReceiverComSpec(element, nonqueued_receiver_com_spec_obj)
+        result = nonqueued_receiver_com_spec_obj
         assert result is not None
         assert result.getDataElementRef() is not None
         assert result.getDataElementRef().getDest() == "VARIABLE-DATA-PROTOTYPE"
@@ -332,7 +386,9 @@ class TestGetNonqueuedReceiverComSpec:
             "<HANDLE-TIMEOUT-TYPE>REPLACE-BY-TIMEOUT-SUBSTITUTION-VALUE</HANDLE-TIMEOUT-TYPE>",
             root_tag="NONQUEUED-RECEIVER-COM-SPEC",
         )
-        result = parser.getNonqueuedReceiverComSpec(element)
+        nonqueued_receiver_com_spec_obj_2 = NonqueuedReceiverComSpec()
+        parser.readNonqueuedReceiverComSpec(element, nonqueued_receiver_com_spec_obj_2)
+        result = nonqueued_receiver_com_spec_obj_2
         assert result.getHandleTimeoutType().getValue() == "REPLACE-BY-TIMEOUT-SUBSTITUTION-VALUE"
 
     def test_handle_out_of_range_token_mapped_to_camel_literal(self, parser):
@@ -341,7 +397,9 @@ class TestGetNonqueuedReceiverComSpec:
             "<HANDLE-OUT-OF-RANGE>EXTERNAL-REPLACEMENT</HANDLE-OUT-OF-RANGE>",
             root_tag="NONQUEUED-RECEIVER-COM-SPEC",
         )
-        result = parser.getNonqueuedReceiverComSpec(element)
+        nonqueued_receiver_com_spec_obj_3 = NonqueuedReceiverComSpec()
+        parser.readNonqueuedReceiverComSpec(element, nonqueued_receiver_com_spec_obj_3)
+        result = nonqueued_receiver_com_spec_obj_3
         assert result.getHandleOutOfRange().getValue() == "EXTERNAL-REPLACEMENT"
 
     def test_with_own_aggregates(self, parser):
@@ -368,7 +426,9 @@ class TestGetNonqueuedReceiverComSpec:
             """,
             root_tag="NONQUEUED-RECEIVER-COM-SPEC",
         )
-        result = parser.getNonqueuedReceiverComSpec(element)
+        nonqueued_receiver_com_spec_obj_4 = NonqueuedReceiverComSpec()
+        parser.readNonqueuedReceiverComSpec(element, nonqueued_receiver_com_spec_obj_4)
+        result = nonqueued_receiver_com_spec_obj_4
         assert result.getFilter() is not None
         assert result.getFilter().getDataFilterType().getValue() == "ONE-EVERY-N"
         init_value = result.getInitValue()
@@ -381,7 +441,9 @@ class TestGetNonqueuedReceiverComSpec:
     def test_minimal(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         element = _snip("", root_tag="NONQUEUED-RECEIVER-COM-SPEC")
-        result = parser.getNonqueuedReceiverComSpec(element)
+        nonqueued_receiver_com_spec_obj_5 = NonqueuedReceiverComSpec()
+        parser.readNonqueuedReceiverComSpec(element, nonqueued_receiver_com_spec_obj_5)
+        result = nonqueued_receiver_com_spec_obj_5
         assert result is not None
         assert result.getDataElementRef() is None
         assert result.getAliveTimeout() is None
@@ -402,13 +464,11 @@ class TestReadRequiredComSpec:
     def test_branches(self, parser, tag):
         AUTOSAR.getInstance().setARRelease("R23-11")
         r_port = _make_r_port()
-        element = _snip(
-            f"""
+        element = _snip(f"""
             <REQUIRED-COM-SPECS>
                 <{tag}></{tag}>
             </REQUIRED-COM-SPECS>
-            """
-        )
+            """)
         parser.readRequiredComSpec(element, r_port)
         specs = r_port.getRequiredComSpecs()
         assert len(specs) == 1
@@ -416,13 +476,11 @@ class TestReadRequiredComSpec:
     def test_nv_require_branch_with_mock_parent(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         mock_parent = MagicMock()
-        element = _snip(
-            """
+        element = _snip("""
             <REQUIRED-COM-SPECS>
                 <NV-REQUIRE-COM-SPEC></NV-REQUIRE-COM-SPEC>
             </REQUIRED-COM-SPECS>
-            """
-        )
+            """)
         parser.readRequiredComSpec(element, mock_parent)
         assert mock_parent.addRequiredComSpec.called
         com_spec = mock_parent.addRequiredComSpec.call_args[0][0]
@@ -431,26 +489,22 @@ class TestReadRequiredComSpec:
     def test_unknown_branch_raises(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         r_port = _make_r_port()
-        element = _snip(
-            """
+        element = _snip("""
             <REQUIRED-COM-SPECS>
                 <UNKNOWN-COM-SPEC></UNKNOWN-COM-SPEC>
             </REQUIRED-COM-SPECS>
-            """
-        )
+            """)
         with pytest.raises(ValueError):
             parser.readRequiredComSpec(element, r_port)
 
     def test_unknown_branch_warning(self, warning_parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         r_port = _make_r_port()
-        element = _snip(
-            """
+        element = _snip("""
             <REQUIRED-COM-SPECS>
                 <UNKNOWN-COM-SPEC></UNKNOWN-COM-SPEC>
             </REQUIRED-COM-SPECS>
-            """
-        )
+            """)
         warning_parser.readRequiredComSpec(element, r_port)
         assert len(r_port.getRequiredComSpecs()) == 0
 
@@ -468,7 +522,9 @@ class TestGetQueuedSenderComSpec:
     def test_minimal(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         element = _snip("", root_tag="QUEUED-SENDER-COM-SPEC")
-        result = parser.getQueuedSenderComSpec(element)
+        queued_sender_com_spec_obj = QueuedSenderComSpec()
+        parser.readQueuedSenderComSpec(element, queued_sender_com_spec_obj)
+        result = queued_sender_com_spec_obj
         assert result is not None
 
     def test_with_data_element_ref(self, parser):
@@ -477,7 +533,9 @@ class TestGetQueuedSenderComSpec:
             '<DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/vdp/Elem</DATA-ELEMENT-REF>',
             root_tag="QUEUED-SENDER-COM-SPEC",
         )
-        result = parser.getQueuedSenderComSpec(element)
+        queued_sender_com_spec_obj_2 = QueuedSenderComSpec()
+        parser.readQueuedSenderComSpec(element, queued_sender_com_spec_obj_2)
+        result = queued_sender_com_spec_obj_2
         assert result is not None
         assert result.getDataElementRef() is not None
         assert result.getDataElementRef().getDest() == "VARIABLE-DATA-PROTOTYPE"
@@ -488,13 +546,11 @@ class TestGetModeSwitchedAckRequest:
 
     def test_with_element(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
-        element = _snip(
-            """
+        element = _snip("""
             <MODE-SWITCHED-ACK>
                 <TIMEOUT>0.5</TIMEOUT>
             </MODE-SWITCHED-ACK>
-            """
-        )
+            """)
         result = parser.getModeSwitchedAckRequest(element, "MODE-SWITCHED-ACK")
         assert result is not None
         assert result.getTimeout() is not None
@@ -521,7 +577,9 @@ class TestGetModeSwitchSenderComSpec:
             """,
             root_tag="MODE-SWITCH-SENDER-COM-SPEC",
         )
-        result = parser.getModeSwitchSenderComSpec(element)
+        mode_switch_sender_com_spec_obj = ModeSwitchSenderComSpec()
+        parser.readModeSwitchSenderComSpec(element, mode_switch_sender_com_spec_obj)
+        result = mode_switch_sender_com_spec_obj
         assert result is not None
         assert result.getModeGroupRef() is not None
         assert result.getModeGroupRef().getDest() == "MODE-DECLARATION-GROUP-PROTOTYPE"
@@ -532,7 +590,9 @@ class TestGetModeSwitchSenderComSpec:
     def test_minimal(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         element = _snip("", root_tag="MODE-SWITCH-SENDER-COM-SPEC")
-        result = parser.getModeSwitchSenderComSpec(element)
+        mode_switch_sender_com_spec_obj_2 = ModeSwitchSenderComSpec()
+        parser.readModeSwitchSenderComSpec(element, mode_switch_sender_com_spec_obj_2)
+        result = mode_switch_sender_com_spec_obj_2
         assert result is not None
         assert result.getModeGroupRef() is None
         assert result.getModeSwitchedAck() is None
@@ -548,7 +608,9 @@ class TestGetNvProvideComSpec:
             '<VARIABLE-REF DEST="VARIABLE-DATA-PROTOTYPE">/vdp/Var</VARIABLE-REF>',
             root_tag="NV-PROVIDE-COM-SPEC",
         )
-        result = parser.getNvProvideComSpec(element)
+        nv_provide_com_spec_obj = NvProvideComSpec()
+        parser.readNvProvideComSpec(element, nv_provide_com_spec_obj)
+        result = nv_provide_com_spec_obj
         assert result is not None
         assert result.getVariableRef() is not None
         assert result.getVariableRef().getDest() == "VARIABLE-DATA-PROTOTYPE"
@@ -557,7 +619,9 @@ class TestGetNvProvideComSpec:
     def test_minimal(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         element = _snip("", root_tag="NV-PROVIDE-COM-SPEC")
-        result = parser.getNvProvideComSpec(element)
+        nv_provide_com_spec_obj_2 = NvProvideComSpec()
+        parser.readNvProvideComSpec(element, nv_provide_com_spec_obj_2)
+        result = nv_provide_com_spec_obj_2
         assert result is not None
         assert result.getVariableRef() is None
         assert result.getRamBlockInitValue() is None
@@ -577,13 +641,11 @@ class TestReadProvidedComSpec:
     def test_branches(self, parser, tag):
         AUTOSAR.getInstance().setARRelease("R23-11")
         p_port = _make_p_port()
-        element = _snip(
-            f"""
+        element = _snip(f"""
             <PROVIDED-COM-SPECS>
                 <{tag}></{tag}>
             </PROVIDED-COM-SPECS>
-            """
-        )
+            """)
         parser.readProvidedComSpec(element, p_port)
         specs = p_port.getProvidedComSpecs()
         assert len(specs) == 1
@@ -591,15 +653,13 @@ class TestReadProvidedComSpec:
     def test_parameter_provide_branch(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         p_port = _make_p_port()
-        element = _snip(
-            """
+        element = _snip("""
             <PROVIDED-COM-SPECS>
                 <PARAMETER-PROVIDE-COM-SPEC>
                     <PARAMETER-REF DEST="PARAMETER-DATA-PROTOTYPE">/if/Param</PARAMETER-REF>
                 </PARAMETER-PROVIDE-COM-SPEC>
             </PROVIDED-COM-SPECS>
-            """
-        )
+            """)
         parser.readProvidedComSpec(element, p_port)
         specs = p_port.getProvidedComSpecs()
         assert len(specs) == 1
@@ -608,8 +668,7 @@ class TestReadProvidedComSpec:
     def test_queued_sender_branch_value(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         p_port = _make_p_port()
-        element = _snip(
-            """
+        element = _snip("""
             <PROVIDED-COM-SPECS>
                 <QUEUED-SENDER-COM-SPEC>
                     <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/vdp/QueuedElem</DATA-ELEMENT-REF>
@@ -617,8 +676,7 @@ class TestReadProvidedComSpec:
                     <USES-END-TO-END-PROTECTION>true</USES-END-TO-END-PROTECTION>
                 </QUEUED-SENDER-COM-SPEC>
             </PROVIDED-COM-SPECS>
-            """
-        )
+            """)
         parser.readProvidedComSpec(element, p_port)
         specs = p_port.getProvidedComSpecs()
         assert len(specs) == 1
@@ -631,13 +689,11 @@ class TestReadProvidedComSpec:
     def test_nv_provide_branch_with_mock_parent(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         mock_parent = MagicMock()
-        element = _snip(
-            """
+        element = _snip("""
             <PROVIDED-COM-SPECS>
                 <NV-PROVIDE-COM-SPEC></NV-PROVIDE-COM-SPEC>
             </PROVIDED-COM-SPECS>
-            """
-        )
+            """)
         parser.readProvidedComSpec(element, mock_parent)
         assert mock_parent.addProvidedComSpec.called
         com_spec = mock_parent.addProvidedComSpec.call_args[0][0]
@@ -646,26 +702,22 @@ class TestReadProvidedComSpec:
     def test_unknown_branch_raises(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         p_port = _make_p_port()
-        element = _snip(
-            """
+        element = _snip("""
             <PROVIDED-COM-SPECS>
                 <UNKNOWN-COM-SPEC></UNKNOWN-COM-SPEC>
             </PROVIDED-COM-SPECS>
-            """
-        )
+            """)
         with pytest.raises(ValueError):
             parser.readProvidedComSpec(element, p_port)
 
     def test_unknown_branch_warning(self, warning_parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         p_port = _make_p_port()
-        element = _snip(
-            """
+        element = _snip("""
             <PROVIDED-COM-SPECS>
                 <UNKNOWN-COM-SPEC></UNKNOWN-COM-SPEC>
             </PROVIDED-COM-SPECS>
-            """
-        )
+            """)
         warning_parser.readProvidedComSpec(element, p_port)
         assert len(p_port.getProvidedComSpecs()) == 0
 
@@ -764,7 +816,9 @@ class TestTransformationComSpecProps:
             """,
             root_tag="NONQUEUED-RECEIVER-COM-SPEC",
         )
-        com_spec = parser.getNonqueuedReceiverComSpec(element)
+        nonqueued_receiver_com_spec_obj_6 = NonqueuedReceiverComSpec()
+        parser.readNonqueuedReceiverComSpec(element, nonqueued_receiver_com_spec_obj_6)
+        com_spec = nonqueued_receiver_com_spec_obj_6
         assert com_spec is not None
         props = com_spec.getTransformationComSpecProps()
         assert len(props) == 1

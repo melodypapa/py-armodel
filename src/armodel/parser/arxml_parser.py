@@ -2004,8 +2004,7 @@ class ARXMLParser(AbstractARXMLParser):
         for ref in self.getChildElementRefTypeList(element, "SDXF"):
             contents.addSdxfRef(ref)
 
-    def getSdg(self, element: ET.Element) -> Sdg:
-        sdg = Sdg()
+    def readSdg(self, element: ET.Element, sdg: Sdg):
         self.readARObject(element, sdg)
         if "GID" in element.attrib:
             sdg.setGID(NameToken().setValue(element.attrib["GID"]))
@@ -2014,12 +2013,13 @@ class ARXMLParser(AbstractARXMLParser):
         self.readSd(element, contents)
         self.readSdf(element, contents)
         for child_element in self.findall(element, "SDG"):
-            contents.addSdg(self.getSdg(child_element))
+            sdg_obj = Sdg()
+            self.readSdg(child_element, sdg_obj)
+            contents.addSdg(sdg_obj)
         self.readSdgSdxRefs(element, contents)
         self.readSdgSdxfRefs(element, contents)
         if len(contents.getSds()) > 0 or len(contents.getSdfs()) > 0 or len(contents.getSdgs()) > 0 or len(contents.getSdxRefs()) > 0 or len(contents.getSdxfRefs()) > 0:
             sdg.setSdgContentsType(contents)
-        return sdg
 
     def readBlueprintGenerator(self, element: ET.Element, generator: BlueprintGenerator) -> BlueprintGenerator:
         self.readARObject(element, generator)
@@ -2674,7 +2674,9 @@ class ARXMLParser(AbstractARXMLParser):
                 self.notImplemented("Unsupported POST-BUILD-VARIANT-CONDITIONS content <%s>" % tag_name)
         sdg_element = self.find(element, "SDG")
         if sdg_element is not None:
-            variation_point.setSdg(self.getSdg(sdg_element))
+            sdg_obj_2 = Sdg()
+            self.readSdg(sdg_element, sdg_obj_2)
+            variation_point.setSdg(sdg_obj_2)
         return variation_point
 
     def readVariationPointCapable(self, element: ET.Element, obj):
@@ -2689,7 +2691,9 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "SDGS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "SDG":
-                admin_data.addSdg(self.getSdg(child_element))
+                sdg_obj_3 = Sdg()
+                self.readSdg(child_element, sdg_obj_3)
+                admin_data.addSdg(sdg_obj_3)
             else:
                 self.notImplemented("Unsupported SDG <%s>" % tag_name)
 
@@ -2749,7 +2753,9 @@ class ARXMLParser(AbstractARXMLParser):
             for sdg_element in self.findall(child_element, "SDGS/*"):
                 tag_name = self.getTagName(sdg_element)
                 if tag_name == "SDG":
-                    file_info_comment.addSdg(self.getSdg(sdg_element))
+                    sdg_obj_4 = Sdg()
+                    self.readSdg(sdg_element, sdg_obj_4)
+                    file_info_comment.addSdg(sdg_obj_4)
                 else:
                     self.notImplemented("Unsupported SDG <%s>" % tag_name)
         return file_info_comment
@@ -3311,7 +3317,9 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "CLIENT-SERVER-PORTS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "ROLE-BASED-PORT-ASSIGNMENT":
-                descriptor.addClientServerPort(self.getRoleBasedPortAssignment(child_element))
+                role_based_port_assignment_obj = RoleBasedPortAssignment()
+                self.readRoleBasedPortAssignment(child_element, role_based_port_assignment_obj)
+                descriptor.addClientServerPort(role_based_port_assignment_obj)
             else:
                 self.notImplemented("Unsupported client server port <%s>" % tag_name)
         for ref in self.getChildElementRefTypeList(element, "CONSTANT-VALUE-MAPPING-REFS/CONSTANT-VALUE-MAPPING-REF"):
@@ -3329,7 +3337,9 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "MODE-SWITCH-EVENT-TRIGGERED-ACTIVITYS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "MODE-SWITCH-EVENT-TRIGGERED-ACTIVITY":
-                descriptor.addModeSwitchEventTriggeredActivity(self.getModeSwitchEventTriggeredActivity(child_element))
+                modeSwitchEventTriggeredActivity_obj = ModeSwitchEventTriggeredActivity()
+                self.readModeSwitchEventTriggeredActivity(child_element, modeSwitchEventTriggeredActivity_obj)
+                descriptor.addModeSwitchEventTriggeredActivity(modeSwitchEventTriggeredActivity_obj)
             else:
                 self.notImplemented("Unsupported mode switch event triggered activity <%s>" % tag_name)
         for child_element in self.findall(element, "NV-BLOCK-DATA-MAPPINGS/NV-BLOCK-DATA-MAPPING"):
@@ -3353,7 +3363,9 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "WRITING-STRATEGYS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "ROLE-BASED-DATA-ASSIGNMENT":
-                descriptor.addWritingStrategy(self.getRoleBasedDataAssignment(child_element))
+                role_based_data_assignment_obj = RoleBasedDataAssignment()
+                self.readRoleBasedDataAssignment(child_element, role_based_data_assignment_obj)
+                descriptor.addWritingStrategy(role_based_data_assignment_obj)
             else:
                 self.notImplemented("Unsupported writing strategy <%s>" % tag_name)
 
@@ -3515,15 +3527,13 @@ class ARXMLParser(AbstractARXMLParser):
         self.readBswScheduleEvent(element, event)
         event.setEventSourceRef(self.getChildElementOptionalRefType(element, "EVENT-SOURCE-REF"))
 
-    def getBswModeSenderPolicy(self, element: ET.Element) -> BswModeSenderPolicy:
-        policy = BswModeSenderPolicy()
+    def readBswModeSenderPolicy(self, element: ET.Element, policy: BswModeSenderPolicy):
         self.readARObject(element, policy)
         policy.setAckRequest(self.getBswModeSwitchAckRequest(element, "ACK-REQUEST"))
         policy.setEnhancedModeApi(self.getChildElementOptionalBooleanValue(element, "ENHANCED-MODE-API"))
         policy.setProvidedModeGroupRef(self.getChildElementOptionalRefType(element, "PROVIDED-MODE-GROUP-REF"))
         policy.setQueueLength(self.getChildElementOptionalPositiveInteger(element, "QUEUE-LENGTH"))
         self.readVariationPointCapable(element, policy)
-        return policy
 
     def getBswModeSwitchAckRequest(self, element: ET.Element, key: str) -> Optional[BswModeSwitchAckRequest]:
         request = None
@@ -3537,7 +3547,9 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "MODE-SENDER-POLICYS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "BSW-MODE-SENDER-POLICY":
-                parent.addModeSenderPolicy(self.getBswModeSenderPolicy(child_element))
+                bsw_mode_sender_policy_obj = BswModeSenderPolicy()
+                self.readBswModeSenderPolicy(child_element, bsw_mode_sender_policy_obj)
+                parent.addModeSenderPolicy(bsw_mode_sender_policy_obj)
             else:
                 self.raiseError("Unsupported ModeSenderPolicy type <%s>." % tag_name)
 
@@ -3591,43 +3603,37 @@ class ARXMLParser(AbstractARXMLParser):
             for ref in self.getChildElementRefTypeList(child_element, "EXCLUSIVE-AREA-REFS/EXCLUSIVE-AREA-REF"):
                 nesting_order.addExclusiveAreaRef(ref)
 
-    def getRoleBasedDataAssignment(self, element: ET.Element) -> RoleBasedDataAssignment:
-        assignment = RoleBasedDataAssignment()
+    def readRoleBasedDataAssignment(self, element: ET.Element, assignment: RoleBasedDataAssignment):
         self.readARObject(element, assignment)
         assignment.setRole(self.getChildElementOptionalIdentifier(element, "ROLE"))
         assignment.setUsedDataElement(self.getAutosarVariableRef(element, "USED-DATA-ELEMENT"))
         assignment.setUsedParameterElement(self.getAutosarParameterRef(element, "USED-PARAMETER-ELEMENT"))
         assignment.setUsedPimRef(self.getChildElementOptionalRefType(element, "USED-PIM-REF"))
         self.readVariationPointCapable(element, assignment)
-        return assignment
 
-    def getModeSwitchEventTriggeredActivity(self, element: ET.Element) -> ModeSwitchEventTriggeredActivity:
-        activity = ModeSwitchEventTriggeredActivity()
+    def readModeSwitchEventTriggeredActivity(self, element: ET.Element, activity: ModeSwitchEventTriggeredActivity):
         self.readARObject(element, activity)
         activity.setRole(self.getChildElementOptionalIdentifier(element, "ROLE"))
         activity.setSwcModeSwitchEventRef(self.getChildElementOptionalRefType(element, "SWC-MODE-SWITCH-EVENT-REF"))
         self.readVariationPointCapable(element, activity)
-        return activity
 
-    def getRoleBasedPortAssignment(self, element: ET.Element) -> RoleBasedPortAssignment:
-        assignment = RoleBasedPortAssignment()
+    def readRoleBasedPortAssignment(self, element: ET.Element, assignment: RoleBasedPortAssignment):
         self.readARObject(element, assignment)
         assignment.setPortPrototypeRef(self.getChildElementOptionalRefType(element, "PORT-PROTOTYPE-REF"))
         assignment.setRole(self.getChildElementOptionalIdentifier(element, "ROLE"))
-        return assignment
 
-    def getRoleBasedDataTypeAssignment(self, element: ET.Element) -> RoleBasedDataTypeAssignment:
-        assignment = RoleBasedDataTypeAssignment()
+    def readRoleBasedDataTypeAssignment(self, element: ET.Element, assignment: RoleBasedDataTypeAssignment):
         assignment.setRole(cast(Optional[Identifier], self.getChildElementOptionalLiteral(element, "ROLE")))
         assignment.setUsedImplementationDataTypeRef(self.getChildElementOptionalRefType(element, "USED-IMPLEMENTATION-DATA-TYPE-REF"))
-        return assignment
 
     def readServiceDependency(self, element: ET.Element, dependency: ServiceDependency):
         self.readIdentifiable(element, cast(Identifiable, dependency))
         for child_element in self.findall(element, "ASSIGNED-DATA-TYPES/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "ROLE-BASED-DATA-TYPE-ASSIGNMENT":
-                dependency.setAssignedDataType(self.getRoleBasedDataTypeAssignment(child_element))
+                role_based_data_type_assignment_obj = RoleBasedDataTypeAssignment()
+                self.readRoleBasedDataTypeAssignment(child_element, role_based_data_type_assignment_obj)
+                dependency.setAssignedDataType(role_based_data_type_assignment_obj)
             else:
                 self.notImplemented("Unsupported assigned data type <%s>" % tag_name)
         dependency.setDiagnosticRelevance(cast(Optional[ServiceDiagnosticRelevanceEnum], self.getChildElementOptionalLiteral(element, "DIAGNOSTIC-RELEVANCE")))
@@ -3646,18 +3652,18 @@ class ARXMLParser(AbstractARXMLParser):
         props = dependency.createSymbolicNameProps(self.getShortName(props_element))
         self.readImplementationProps(props_element, props)
 
-    def getRoleBasedBswModuleEntryAssignment(self, element: ET.Element) -> RoleBasedBswModuleEntryAssignment:
-        assignment = RoleBasedBswModuleEntryAssignment()
+    def readRoleBasedBswModuleEntryAssignment(self, element: ET.Element, assignment: RoleBasedBswModuleEntryAssignment):
         assignment.setAssignedEntryRef(self.getChildElementOptionalRefType(element, "ASSIGNED-ENTRY-REF"))
         assignment.setRole(cast(Optional[Identifier], self.getChildElementOptionalLiteral(element, "ROLE")))
         self.readVariationPointCapable(element, assignment)
-        return assignment
 
     def readBswServiceDependencyAssignedData(self, element: ET.Element, dependency: BswServiceDependency):
         for child_element in self.findall(element, "ASSIGNED-DATAS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "ROLE-BASED-DATA-ASSIGNMENT":
-                dependency.addAssignedData(self.getRoleBasedDataAssignment(child_element))
+                role_based_data_assignment_obj_2 = RoleBasedDataAssignment()
+                self.readRoleBasedDataAssignment(child_element, role_based_data_assignment_obj_2)
+                dependency.addAssignedData(role_based_data_assignment_obj_2)
             else:
                 self.notImplemented("Unsupported assigned data <%s>" % tag_name)
 
@@ -3665,7 +3671,9 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "ASSIGNED-ENTRY-ROLES/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "ROLE-BASED-BSW-MODULE-ENTRY-ASSIGNMENT":
-                dependency.addAssignedEntryRole(self.getRoleBasedBswModuleEntryAssignment(child_element))
+                role_based_bsw_module_entry_assignment_obj = RoleBasedBswModuleEntryAssignment()
+                self.readRoleBasedBswModuleEntryAssignment(child_element, role_based_bsw_module_entry_assignment_obj)
+                dependency.addAssignedEntryRole(role_based_bsw_module_entry_assignment_obj)
             else:
                 self.notImplemented("Unsupported assigned entry role <%s>" % tag_name)
 
@@ -3914,7 +3922,9 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "ASSIGNED-DATA-TYPES/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "ROLE-BASED-DATA-TYPE-ASSIGNMENT":
-                dependency.setAssignedDataType(self.getRoleBasedDataTypeAssignment(child_element))
+                role_based_data_type_assignment_obj_2 = RoleBasedDataTypeAssignment()
+                self.readRoleBasedDataTypeAssignment(child_element, role_based_data_type_assignment_obj_2)
+                dependency.setAssignedDataType(role_based_data_type_assignment_obj_2)
             else:
                 self.notImplemented("Unsupported assigned data type <%s>" % tag_name)
         self.readBswServiceDependencyAssignedData(element, dependency)
@@ -3926,7 +3936,9 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "ASSIGNED-DATAS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "ROLE-BASED-DATA-ASSIGNMENT":
-                dependency.AddAssignedData(self.getRoleBasedDataAssignment(child_element))
+                role_based_data_assignment_obj_3 = RoleBasedDataAssignment()
+                self.readRoleBasedDataAssignment(child_element, role_based_data_assignment_obj_3)
+                dependency.AddAssignedData(role_based_data_assignment_obj_3)
             else:
                 self.raiseError("Unsupported assigned data <%s>" % tag_name)
 
@@ -3934,7 +3946,9 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "ASSIGNED-PORTS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "ROLE-BASED-PORT-ASSIGNMENT":
-                dependency.AddAssignedPort(self.getRoleBasedPortAssignment(child_element))
+                role_based_port_assignment_obj_2 = RoleBasedPortAssignment()
+                self.readRoleBasedPortAssignment(child_element, role_based_port_assignment_obj_2)
+                dependency.AddAssignedPort(role_based_port_assignment_obj_2)
             else:
                 self.raiseError("Unsupported assigned ports <%s>" % tag_name)
 
@@ -5687,19 +5701,19 @@ class ARXMLParser(AbstractARXMLParser):
             else:
                 self.notImplemented("Unsupported ArTypedPerInstanceMemory <%s>" % tag_name)
 
-    def getBswExclusiveAreaPolicy(self, element: ET.Element) -> BswExclusiveAreaPolicy:
-        policy = BswExclusiveAreaPolicy()
+    def readBswExclusiveAreaPolicy(self, element: ET.Element, policy: BswExclusiveAreaPolicy):
         self.readBswApiOptions(element, policy)
         policy.setApiPrinciple(cast(Optional[ApiPrincipleEnum], self.getChildElementOptionalLiteral(element, "API-PRINCIPLE")))
         policy.setExclusiveAreaRef(self.getChildElementOptionalRefType(element, "EXCLUSIVE-AREA-REF"))
         self.readVariationPointCapable(element, policy)
-        return policy
 
     def readBswInternalBehaviorExclusiveAreaPolicies(self, element: ET.Element, behavior: BswInternalBehavior):
         for child_element in self.findall(element, "EXCLUSIVE-AREA-POLICYS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "BSW-EXCLUSIVE-AREA-POLICY":
-                behavior.addExclusiveAreaPolicy(self.getBswExclusiveAreaPolicy(child_element))
+                bsw_exclusive_area_policy_obj = BswExclusiveAreaPolicy()
+                self.readBswExclusiveAreaPolicy(child_element, bsw_exclusive_area_policy_obj)
+                behavior.addExclusiveAreaPolicy(bsw_exclusive_area_policy_obj)
             else:
                 self.notImplemented("Unsupported ExclusiveAreaPolicy <%s>" % tag_name)
 
@@ -5707,20 +5721,20 @@ class ARXMLParser(AbstractARXMLParser):
         for data_type_set in self.getIncludedDataTypeSets(element):
             behavior.addIncludedDataTypeSet(data_type_set)
 
-    def getBswModeReceiverPolicy(self, element: ET.Element) -> BswModeReceiverPolicy:
-        policy = BswModeReceiverPolicy()
+    def readBswModeReceiverPolicy(self, element: ET.Element, policy: BswModeReceiverPolicy):
         self.readARObject(element, policy)
         policy.setEnhancedModeApi(self.getChildElementOptionalBooleanValue(element, "ENHANCED-MODE-API"))
         policy.setRequiredModeGroupRef(self.getChildElementOptionalRefType(element, "REQUIRED-MODE-GROUP-REF"))
         policy.setSupportsAsynchronousModeSwitch(self.getChildElementOptionalBooleanValue(element, "SUPPORTS-ASYNCHRONOUS-MODE-SWITCH"))
         self.readVariationPointCapable(element, policy)
-        return policy
 
     def readBswInternalBehaviorModeReceiverPolicies(self, element: ET.Element, behavior: BswInternalBehavior):
         for child_element in self.findall(element, "MODE-RECEIVER-POLICYS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "BSW-MODE-RECEIVER-POLICY":
-                behavior.addModeReceiverPolicy(self.getBswModeReceiverPolicy(child_element))
+                bsw_mode_receiver_policy_obj = BswModeReceiverPolicy()
+                self.readBswModeReceiverPolicy(child_element, bsw_mode_receiver_policy_obj)
+                behavior.addModeReceiverPolicy(bsw_mode_receiver_policy_obj)
             else:
                 self.notImplemented("Unsupported ModeReceiverPolicy <%s>" % tag_name)
 
@@ -5733,20 +5747,20 @@ class ARXMLParser(AbstractARXMLParser):
             else:
                 self.notImplemented("Unsupported PerInstanceParameter <%s>" % tag_name)
 
-    def getBswTriggerDirectImplementation(self, element: ET.Element) -> BswTriggerDirectImplementation:
-        implementation = BswTriggerDirectImplementation()
+    def readBswTriggerDirectImplementation(self, element: ET.Element, implementation: BswTriggerDirectImplementation):
         self.readARObject(element, implementation)
         implementation.setCat2Isr(self.getChildElementOptionalIdentifier(element, "CAT-2-ISR"))
         implementation.setMasteredTriggerRef(self.getChildElementOptionalRefType(element, "MASTERED-TRIGGER-REF"))
         implementation.setTask(self.getChildElementOptionalIdentifier(element, "TASK"))
         self.readVariationPointCapable(element, implementation)
-        return implementation
 
     def readBswInternalBehaviorTriggerDirectImplementations(self, element: ET.Element, behavior: BswInternalBehavior):
         for child_element in self.findall(element, "TRIGGER-DIRECT-IMPLEMENTATIONS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "BSW-TRIGGER-DIRECT-IMPLEMENTATION":
-                behavior.addTriggerDirectImplementation(self.getBswTriggerDirectImplementation(child_element))
+                bsw_trigger_direct_implementation_obj = BswTriggerDirectImplementation()
+                self.readBswTriggerDirectImplementation(child_element, bsw_trigger_direct_implementation_obj)
+                behavior.addTriggerDirectImplementation(bsw_trigger_direct_implementation_obj)
             else:
                 self.notImplemented("Unsupported TriggerDirectImplementation <%s>" % tag_name)
 
@@ -6042,17 +6056,17 @@ class ARXMLParser(AbstractARXMLParser):
             engineering_obj.addRevisionLabel(self.getChildElementOptionalRevisionLabelString(child_element, "."))
         engineering_obj.setDomain(cast(Optional[NameToken], self.getChildElementOptionalLiteral(element, "DOMAIN")))
 
-    def getAutosarEngineeringObject(self, element: ET.Element) -> AutosarEngineeringObject:
-        obj = AutosarEngineeringObject()
+    def readAutosarEngineeringObject(self, element: ET.Element, obj: AutosarEngineeringObject):
         self.readEngineeringObject(element, obj)
         # self.logger.debug("Get AutosarEngineeringObject %s", obj.shortLabel)
-        return obj
 
     def readArtifactDescriptor(self, element: ET.Element, code_desc: Code):
         for child_element in self.findall(element, "ARTIFACT-DESCRIPTORS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "AUTOSAR-ENGINEERING-OBJECT":
-                code_desc.addArtifactDescriptor(self.getAutosarEngineeringObject(child_element))
+                autosar_engineering_object_obj = AutosarEngineeringObject()
+                self.readAutosarEngineeringObject(child_element, autosar_engineering_object_obj)
+                code_desc.addArtifactDescriptor(autosar_engineering_object_obj)
             else:
                 self.notImplemented("Unsupported Artifact Descriptor <%s>" % tag_name)
 
@@ -6101,7 +6115,9 @@ class ARXMLParser(AbstractARXMLParser):
                 self.readIdentifiable(dependency_element, dependency)
                 descriptor_element = self.find(dependency_element, "ARTIFACT-DESCRIPTOR")
                 if descriptor_element is not None:
-                    dependency.setArtifactDescriptor(self.getAutosarEngineeringObject(descriptor_element))
+                    autosar_engineering_object_obj_2 = AutosarEngineeringObject()
+                    self.readAutosarEngineeringObject(descriptor_element, autosar_engineering_object_obj_2)
+                    dependency.setArtifactDescriptor(autosar_engineering_object_obj_2)
                 usages_element = self.find(dependency_element, "USAGES")
                 if usages_element is not None:
                     for usage_element in self.findall(usages_element, "USAGE"):
@@ -6558,7 +6574,9 @@ class ARXMLParser(AbstractARXMLParser):
         sdgs_element = self.find(element, "SDGS")
         if sdgs_element is not None:
             for child_element in self.findall(sdgs_element, "SDG"):
-                hook.addSdg(self.getSdg(child_element))
+                sdg_obj_5 = Sdg()
+                self.readSdg(child_element, sdg_obj_5)
+                hook.addSdg(sdg_obj_5)
         self.readVariationPointCapable(element, hook)
 
     def readRptProfile(self, element: ET.Element, profile: RptProfile):
@@ -6662,7 +6680,9 @@ class ARXMLParser(AbstractARXMLParser):
         sdgs_element = self.find(element, "SDGS")
         if sdgs_element is not None:
             for child in self.findall(sdgs_element, "SDG"):
-                invocator.addSdg(self.getSdg(child))
+                sdg_obj_6 = Sdg()
+                self.readSdg(child, sdg_obj_6)
+                invocator.addSdg(sdg_obj_6)
         return invocator
 
     def readGenericModelReference(self, element: ET.Element, model_reference: GenericModelReference) -> GenericModelReference:
@@ -6693,7 +6713,9 @@ class ARXMLParser(AbstractARXMLParser):
         sdgs_element = self.find(element, "SDGS")
         if sdgs_element is not None:
             for child in self.findall(sdgs_element, "SDG"):
-                io_element.addSdg(self.getSdg(child))
+                sdg_obj_7 = Sdg()
+                self.readSdg(child, sdg_obj_7)
+                io_element.addSdg(sdg_obj_7)
         io_element.setEcucDefinitionRef(self.getChildElementOptionalRefType(element, "ECUC-DEFINITION-REF"))
         engineering_object_element = self.find(element, "ENGINEERING-OBJECT")
         if engineering_object_element is not None:
@@ -6709,7 +6731,9 @@ class ARXMLParser(AbstractARXMLParser):
         sdgs_element = self.find(element, "SDGS")
         if sdgs_element is not None:
             for child in self.findall(sdgs_element, "SDG"):
-                environment.addSdg(self.getSdg(child))
+                sdg_obj_8 = Sdg()
+                self.readSdg(child, sdg_obj_8)
+                environment.addSdg(sdg_obj_8)
         return environment
 
     def readBuildAction(self, element: ET.Element, action: BuildAction) -> BuildAction:
@@ -6758,7 +6782,9 @@ class ARXMLParser(AbstractARXMLParser):
         delivery = self.find(element, "DELIVERY-ARTIFACTS")
         if delivery is not None:
             for child in self.findall(delivery, "AUTOSAR-ENGINEERING-OBJECT"):
-                entity.addDeliveryArtifact(self.getAutosarEngineeringObject(child))
+                autosar_engineering_object_obj_3 = AutosarEngineeringObject()
+                self.readAutosarEngineeringObject(child, autosar_engineering_object_obj_3)
+                entity.addDeliveryArtifact(autosar_engineering_object_obj_3)
         invocation_element = self.find(element, "INVOCATION")
         if invocation_element is not None:
             entity.setInvocation(self.readBuildActionInvocator(invocation_element, BuildActionInvocator()))
@@ -6848,10 +6874,8 @@ class ARXMLParser(AbstractARXMLParser):
     def readRunnableEntityDataSendPoints(self, element: ET.Element, parent: RunnableEntity):
         self.readVariableAccesses(element, parent, "DATA-SEND-POINTS")
 
-    def getRunnableEntityArgument(self, element: ET.Element) -> RunnableEntityArgument:
-        argument = RunnableEntityArgument()
+    def readRunnableEntityArgument(self, element: ET.Element, argument: RunnableEntityArgument):
         argument.setSymbol(cast(Optional[CIdentifier], self.getChildElementOptionalLiteral(element, "SYMBOL")))
-        return argument
 
     def getParameterInAtomicSWCTypeInstanceRef(self, element: ET.Element, key: str) -> Optional[ParameterInAtomicSWCTypeInstanceRef]:
         parameter_iref = None
@@ -7149,7 +7173,9 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "ARGUMENTS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "RUNNABLE-ENTITY-ARGUMENT":
-                entity.addArgument(self.getRunnableEntityArgument(child_element))
+                runnable_entity_argument_obj = RunnableEntityArgument()
+                self.readRunnableEntityArgument(child_element, runnable_entity_argument_obj)
+                entity.addArgument(runnable_entity_argument_obj)
             else:
                 self.notImplemented("Unsupported Arguments of runnable entity <%s>" % tag_name)
 
@@ -8018,17 +8044,14 @@ class ARXMLParser(AbstractARXMLParser):
             self.readVariationPointCapable(child_element, def_list)
         return def_list
 
-    def getIndentSample(self, element: ET.Element) -> IndentSample:
-        indent_sample = IndentSample()
+    def readIndentSample(self, element: ET.Element, indent_sample: IndentSample):
         self.readARObject(element, indent_sample)
         if "ITEM-LABEL-POS" in element.attrib:
             indent_sample.setItemLabelPos(ItemLabelPosEnum().setValue(element.attrib["ITEM-LABEL-POS"]))
         for l2 in self.getLOverviewParagraphs(element, "L-2"):
             indent_sample.addL2(l2)
-        return indent_sample
 
-    def getLabeledItem(self, element: ET.Element) -> LabeledItem:
-        labeled_item = LabeledItem()
+    def readLabeledItem(self, element: ET.Element, labeled_item: LabeledItem):
         self.readPaginateable(element, labeled_item)
         if "HELP-ENTRY" in element.attrib:
             labeled_item.setHelpEntry(String().setValue(element.attrib["HELP-ENTRY"]))
@@ -8039,7 +8062,6 @@ class ARXMLParser(AbstractARXMLParser):
         labeled_item.setItemContents(item_contents)
         labeled_item.setItemLabel(self.getMultiLanguageOverviewParagraph(element, "ITEM-LABEL"))
         self.readVariationPointCapable(element, labeled_item)
-        return labeled_item
 
     def getLabeledList(self, element: ET.Element, key: str) -> Optional[LabeledList]:
         labeled_list = None
@@ -8049,9 +8071,13 @@ class ARXMLParser(AbstractARXMLParser):
             self.readPaginateable(child_element, labeled_list)
             indent_sample = self.find(child_element, "INDENT-SAMPLE")
             if indent_sample is not None:
-                labeled_list.setIndentSample(self.getIndentSample(indent_sample))
+                indent_sample_obj = IndentSample()
+                self.readIndentSample(indent_sample, indent_sample_obj)
+                labeled_list.setIndentSample(indent_sample_obj)
             for labeled_item in self.findall(child_element, "LABELED-ITEM"):
-                labeled_list.addLabeledItem(self.getLabeledItem(labeled_item))
+                labeled_item_obj = LabeledItem()
+                self.readLabeledItem(labeled_item, labeled_item_obj)
+                labeled_list.addLabeledItem(labeled_item_obj)
             self.readVariationPointCapable(child_element, labeled_list)
         return labeled_list
 
@@ -8089,24 +8115,21 @@ class ARXMLParser(AbstractARXMLParser):
             self.readVariationPointCapable(child_element, verbatim)
         return verbatim
 
-    def getMsrQueryArg(self, element: ET.Element) -> MsrQueryArg:
-        # MSR-QUERY-ARG is a simpleContent element: arg is the TEXT, si an attribute.
-        msr_query_arg = MsrQueryArg()
+    def readMsrQueryArg(self, element: ET.Element, msr_query_arg: MsrQueryArg):
         self.readARObject(element, msr_query_arg)
         if element.text is not None:
             msr_query_arg.setArg(String().setValue(element.text))
         if "SI" in element.attrib:
             msr_query_arg.setSi(NameToken().setValue(element.attrib["SI"]))
-        return msr_query_arg
 
-    def getMsrQueryProps(self, element: ET.Element) -> MsrQueryProps:
-        msr_query_props = MsrQueryProps()
+    def readMsrQueryProps(self, element: ET.Element, msr_query_props: MsrQueryProps):
         self.readARObject(element, msr_query_props)
         msr_query_props.setComment(cast(Optional[String], self.getChildElementOptionalLiteral(element, "COMMENT")))
         msr_query_props.setMsrQueryName(cast(Optional[String], self.getChildElementOptionalLiteral(element, "MSR-QUERY-NAME")))
         for msr_query_arg in self.findall(element, "MSR-QUERY-ARG"):
-            msr_query_props.addMsrQueryArg(self.getMsrQueryArg(msr_query_arg))
-        return msr_query_props
+            msr_query_arg_obj = MsrQueryArg()
+            self.readMsrQueryArg(msr_query_arg, msr_query_arg_obj)
+            msr_query_props.addMsrQueryArg(msr_query_arg_obj)
 
     def getMsrQueryP2(self, element: ET.Element, key: str) -> Optional[MsrQueryP2]:
         msr_query_p2 = None
@@ -8116,7 +8139,9 @@ class ARXMLParser(AbstractARXMLParser):
             self.readARObject(child_element, msr_query_p2)
             msr_query_props = self.find(child_element, "MSR-QUERY-PROPS")
             if msr_query_props is not None:
-                msr_query_p2.setMsrQueryProps(self.getMsrQueryProps(msr_query_props))
+                msr_query_props_obj = MsrQueryProps()
+                self.readMsrQueryProps(msr_query_props, msr_query_props_obj)
+                msr_query_p2.setMsrQueryProps(msr_query_props_obj)
             msr_query_p2.setMsrQueryResultP2(self.getDocumentationBlock(child_element, "MSR-QUERY-RESULT-P-2"))
         return msr_query_p2
 
@@ -8207,8 +8232,7 @@ class ARXMLParser(AbstractARXMLParser):
         props.setMaxGradient(self.getChildElementOptionalFloatValue(element, "MAX-GRADIENT"))
         props.setMonotony(self.getChildElementOptionalEnumValue(element, "MONOTONY", MonotonyEnum))
 
-    def getSwAxisIndividual(self, element: ET.Element) -> SwAxisIndividual:
-        props = SwAxisIndividual()
+    def readSwAxisIndividual(self, element: ET.Element, props: SwAxisIndividual):
         self.readARObject(element, props)
         self.readSwCalprmAxisTypeProps(element, props)
         variables_wrapper = self.find(element, "SW-VARIABLE-REFS")
@@ -8223,35 +8247,31 @@ class ARXMLParser(AbstractARXMLParser):
         props.setDataConstrRef(self.getChildElementOptionalRefType(element, "DATA-CONSTR-REF"))
         child_element = self.find(element, "SW-AXIS-GENERIC")
         if child_element is not None:
-            props.setSwAxisGeneric(self.getSwAxisGeneric(child_element))
-        return props
+            sw_axis_generic_obj = SwAxisGeneric()
+            self.readSwAxisGeneric(child_element, sw_axis_generic_obj)
+            props.setSwAxisGeneric(sw_axis_generic_obj)
 
-    def getSwAxisGeneric(self, element: ET.Element) -> SwAxisGeneric:
-        axis = SwAxisGeneric()
+    def readSwAxisGeneric(self, element: ET.Element, axis: SwAxisGeneric):
         self.readARObject(element, axis)
         axis.setSwAxisTypeRef(self.getChildElementOptionalRefType(element, "SW-AXIS-TYPE-REF"))
         params_wrapper = self.find(element, "SW-GENERIC-AXIS-PARAMS")
         if params_wrapper is not None:
             for param_element in self.findall(params_wrapper, "SW-GENERIC-AXIS-PARAM"):
-                axis.addSwGenericAxisParam(self.getSwGenericAxisParam(param_element))
-        return axis
+                sw_generic_axis_param_obj = SwGenericAxisParam()
+                self.readSwGenericAxisParam(param_element, sw_generic_axis_param_obj)
+                axis.addSwGenericAxisParam(sw_generic_axis_param_obj)
 
-    def getSwGenericAxisParam(self, element: ET.Element) -> SwGenericAxisParam:
-        param = SwGenericAxisParam()
+    def readSwGenericAxisParam(self, element: ET.Element, param: SwGenericAxisParam):
         self.readARObject(element, param)
         param.setSwGenericAxisParamTypeRef(self.getChildElementOptionalRefType(element, "SW-GENERIC-AXIS-PARAM-TYPE-REF"))
         for vf in self.getChildElementNumericalValueList(element, "VF"):
             param.addVf(vf)
-        return param
 
-    def getSwGenericAxisParamType(self, element: ET.Element, parent: ET.Element, short_name: str) -> SwGenericAxisParamType:
-        param_type = SwGenericAxisParamType(parent, short_name)
+    def readSwGenericAxisParamType(self, element: ET.Element, param_type: SwGenericAxisParamType):
         self.readIdentifiable(element, param_type)
         param_type.setDataConstrRef(self.getChildElementOptionalRefType(element, "DATA-CONSTR-REF"))
-        return param_type
 
-    def getSwAxisGrouped(self, element: ET.Element) -> SwAxisGrouped:
-        props = SwAxisGrouped()
+    def readSwAxisGrouped(self, element: ET.Element, props: SwAxisGrouped):
         self.readARObject(element, props)
         self.readSwCalprmAxisTypeProps(element, props)
         props.setSharedAxisTypeRef(self.getChildElementOptionalRefType(element, "SHARED-AXIS-TYPE-REF"))
@@ -8260,33 +8280,35 @@ class ARXMLParser(AbstractARXMLParser):
         self.readSwCalprmRefProxyContent(element, calprm)
         if calprm.getArParameter() is not None or calprm.getMcDataInstanceRef() is not None:
             props.setSwCalprmRef(calprm)
-        return props
 
-    def getSwCalprmAxis(self, element: ET.Element) -> SwCalprmAxis:
-        axis = SwCalprmAxis()
+    def readSwCalprmAxis(self, element: ET.Element, axis: SwCalprmAxis):
         sw_axis_index = self.getChildElementOptionalLiteral(element, "SW-AXIS-INDEX")
         if sw_axis_index is not None:
             axis.setSwAxisIndex(AxisIndexType().setValue(sw_axis_index.getValue()))
         axis.setCategory(self.getChildElementOptionalEnumValue(element, "CATEGORY", CalprmAxisCategoryEnum))
         child_element = self.find(element, "SW-AXIS-INDIVIDUAL")
         if child_element is not None:
-            axis.setSwCalprmAxisTypeProps(self.getSwAxisIndividual(child_element))
+            sw_axis_individual_obj = SwAxisIndividual()
+            self.readSwAxisIndividual(child_element, sw_axis_individual_obj)
+            axis.setSwCalprmAxisTypeProps(sw_axis_individual_obj)
         child_element = self.find(element, "SW-AXIS-GROUPED")
         if child_element is not None:
-            axis.setSwCalprmAxisTypeProps(self.getSwAxisGrouped(child_element))
+            sw_axis_grouped_obj = SwAxisGrouped()
+            self.readSwAxisGrouped(child_element, sw_axis_grouped_obj)
+            axis.setSwCalprmAxisTypeProps(sw_axis_grouped_obj)
         axis.setSwCalibrationAccess(self.getChildElementOptionalEnumValue(element, "SW-CALIBRATION-ACCESS", SwCalibrationAccessEnum))
         display_format = self.getChildElementOptionalLiteral(element, "DISPLAY-FORMAT")
         if display_format is not None:
             axis.setDisplayFormat(DisplayFormatString().setValue(display_format.getValue()))
-
-        return axis
 
     def getSwCalprmAxisSet(self, element: ET.Element, key: str) -> SwCalprmAxisSet:
         set = SwCalprmAxisSet()
         for child_element in self.findall(element, "%s/*" % key):
             tag_name = self.getTagName(child_element)
             if tag_name == "SW-CALPRM-AXIS":
-                set.addSwCalprmAxis(self.getSwCalprmAxis(child_element))
+                sw_calprm_axis_obj = SwCalprmAxis()
+                self.readSwCalprmAxis(child_element, sw_calprm_axis_obj)
+                set.addSwCalprmAxis(sw_calprm_axis_obj)
         return set
 
     def readSwDataDefProsInvalidValue(self, element: ET.Element, props: SwDataDefProps):
@@ -8520,18 +8542,17 @@ class ARXMLParser(AbstractARXMLParser):
             iref.setTargetDataPrototypeRef(self.getChildElementOptionalRefType(child_element, "TARGET-DATA-PROTOTYPE-REF"))
         return iref
 
-    def getCompositeNetworkRepresentation(self, element: ET.Element) -> CompositeNetworkRepresentation:
-        # self.logger.debug("getCompositeNetworkRepresentation")
-        representation = CompositeNetworkRepresentation()
+    def readCompositeNetworkRepresentation(self, element: ET.Element, representation: CompositeNetworkRepresentation):
         self.readARObject(element, representation)
         representation.setLeafElementIRef(self.getApplicationCompositeElementInPortInterfaceInstanceRef(element, "LEAF-ELEMENT-IREF"))
         representation.setNetworkRepresentation(self.getSwDataDefProps(element, "NETWORK-REPRESENTATION"))
-        return representation
 
     def readReceiverComSpec(self, element: ET.Element, com_spec: ReceiverComSpec):
         self.readRPortComSpec(element, com_spec)
         for child_element in self.findall(element, "COMPOSITE-NETWORK-REPRESENTATIONS/COMPOSITE-NETWORK-REPRESENTATION"):
-            com_spec.addCompositeNetworkRepresentation(self.getCompositeNetworkRepresentation(child_element))
+            composite_network_representation_obj = CompositeNetworkRepresentation()
+            self.readCompositeNetworkRepresentation(child_element, composite_network_representation_obj)
+            com_spec.addCompositeNetworkRepresentation(composite_network_representation_obj)
         com_spec.setDataElementRef(self.getChildElementOptionalRefType(element, "DATA-ELEMENT-REF"))
         com_spec.setHandleOutOfRange(self.getChildElementOptionalEnumValue(element, "HANDLE-OUT-OF-RANGE", HandleOutOfRangeEnum))
         com_spec.setHandleOutOfRangeStatus(cast(Optional[HandleOutOfRangeStatusEnum], self.getChildElementOptionalLiteral(element, "HANDLE-OUT-OF-RANGE-STATUS")))
@@ -8646,27 +8667,12 @@ class ARXMLParser(AbstractARXMLParser):
         for vf in self.getChildElementNumericalList(element, "VF"):
             value_list.addVf(vf)
 
-    def getSwValueCont(self, element: ET.Element) -> Optional[SwValueCont]:
-        cont = None
-        child_element = self.find(element, "SW-VALUE-CONT")
-        if child_element is not None:
-            # self.logger.debug("Get SwValueCont")
-            cont = SwValueCont()
-            self.readARObject(child_element, cont)
-            cont.setUnitRef(self.getChildElementOptionalRefType(child_element, "UNIT-REF"))
-            cont.setSwArraysize(self.getValueList(child_element, "SW-ARRAYSIZE"))
-            cont.setSwValuesPhys(self.getSwValues(child_element, "SW-VALUES-PHYS"))
-            cont.setUnitDisplayName(self.getSingleLanguageUnitNames(child_element, "UNIT-DISPLAY-NAME"))
-        return cont
-
-    def readApplicationValueSpecification(self, element: ET.Element, value_spec: ApplicationValueSpecification):
-        self.readValueSpecification(element, value_spec)
-        value_spec.setCategory(self.getChildElementOptionalIdentifier(element, "CATEGORY"))
-        for child_element in self.findall(element, "SW-AXIS-CONTS/SW-AXIS-CONT"):
-            value_spec.addSwAxisCont(self.getSwAxisCont(child_element))
-        value_spec.setSwValueCont(self.getSwValueCont(element))
-
-        self.logger.debug("readApplicationValueSpecification Category %s" % value_spec.category)
+    def readSwValueCont(self, element: ET.Element, cont: SwValueCont):
+        self.readARObject(element, cont)
+        cont.setUnitRef(self.getChildElementOptionalRefType(element, "UNIT-REF"))
+        cont.setSwArraysize(self.getValueList(element, "SW-ARRAYSIZE"))
+        cont.setSwValuesPhys(self.getSwValues(element, "SW-VALUES-PHYS"))
+        cont.setUnitDisplayName(self.getSingleLanguageUnitNames(element, "UNIT-DISPLAY-NAME"))
 
     def getChildValueSpecification(self, element: ET.Element, key: str) -> Optional[ValueSpecification]:
         value_spec = None
@@ -8681,44 +8687,33 @@ class ARXMLParser(AbstractARXMLParser):
     def readRPortComSpec(self, element: ET.Element, com_spec: RPortComSpec):
         self.readARObject(element, com_spec)
 
-    def getClientComSpec(self, element: ET.Element) -> ClientComSpec:
-        com_spec = ClientComSpec()
+    def readClientComSpec(self, element: ET.Element, com_spec: ClientComSpec):
         self.readRPortComSpec(element, com_spec)
         com_spec.setEndToEndCallResponseTimeout(self.getChildElementOptionalTimeValue(element, "END-TO-END-CALL-RESPONSE-TIMEOUT"))
         com_spec.setOperationRef(self.getChildElementOptionalRefType(element, "OPERATION-REF"))
         self.readTransformationComSpecPropss(element, com_spec)
-        return com_spec
 
-    def getParameterRequireComSpec(self, element: ET.Element) -> ParameterRequireComSpec:
-        com_spec = ParameterRequireComSpec()
+    def readParameterRequireComSpec(self, element: ET.Element, com_spec: ParameterRequireComSpec):
         self.readRPortComSpec(element, com_spec)
         com_spec.setInitValue(self.getChildValueSpecification(element, "INIT-VALUE"))
         com_spec.setParameterRef(self.getChildElementOptionalRefType(element, "PARAMETER-REF"))
-        return com_spec
 
-    def getNvRequireComSpec(self, element: ET.Element) -> NvRequireComSpec:
-        com_spec = NvRequireComSpec()
+    def readNvRequireComSpec(self, element: ET.Element, com_spec: NvRequireComSpec):
         self.readRPortComSpec(element, com_spec)
         com_spec.setInitValue(self.getChildValueSpecification(element, "INIT-VALUE"))
         com_spec.setVariableRef(self.getChildElementOptionalRefType(element, "VARIABLE-REF"))
-        return com_spec
 
-    def getQueuedReceiverComSpec(self, element: ET.Element) -> QueuedReceiverComSpec:
-        com_spec = QueuedReceiverComSpec()
+    def readQueuedReceiverComSpec(self, element: ET.Element, com_spec: QueuedReceiverComSpec):
         self.readReceiverComSpec(element, com_spec)
         com_spec.setQueueLength(self.getChildElementOptionalPositiveInteger(element, "QUEUE-LENGTH"))
-        return com_spec
 
-    def getModeSwitchReceiverComSpec(self, element: ET.Element) -> ModeSwitchReceiverComSpec:
-        com_spec = ModeSwitchReceiverComSpec()
+    def readModeSwitchReceiverComSpec(self, element: ET.Element, com_spec: ModeSwitchReceiverComSpec):
         self.readRPortComSpec(element, com_spec)
         com_spec.setEnhancedModeApi(self.getChildElementOptionalBooleanValue(element, "ENHANCED-MODE-API"))
         com_spec.setModeGroupRef(self.getChildElementOptionalRefType(element, "MODE-GROUP-REF"))
         com_spec.setSupportsAsynchronousModeSwitch(self.getChildElementOptionalBooleanValue(element, "SUPPORTS-ASYNCHRONOUS-MODE-SWITCH"))
-        return com_spec
 
-    def getNonqueuedReceiverComSpec(self, element: ET.Element) -> NonqueuedReceiverComSpec:
-        com_spec = NonqueuedReceiverComSpec()
+    def readNonqueuedReceiverComSpec(self, element: ET.Element, com_spec: NonqueuedReceiverComSpec):
         self.readReceiverComSpec(element, com_spec)
         com_spec.setAliveTimeout(self.getChildElementOptionalTimeValue(element, "ALIVE-TIMEOUT"))
         com_spec.setEnableUpdate(self.getChildElementOptionalBooleanValue(element, "ENABLE-UPDATE"))
@@ -8728,23 +8723,34 @@ class ARXMLParser(AbstractARXMLParser):
         com_spec.setHandleTimeoutType(self.getChildElementOptionalEnumValue(element, "HANDLE-TIMEOUT-TYPE", HandleTimeoutEnum))
         com_spec.setInitValue(self.getInitValue(element))
         com_spec.setTimeoutSubstitutionValue(self.getChildValueSpecification(element, "TIMEOUT-SUBSTITUTION-VALUE"))
-        return com_spec
 
     def readRequiredComSpec(self, element: ET.Element, parent: RPortPrototype):
         for child_element in self.findall(element, "REQUIRED-COM-SPECS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "NONQUEUED-RECEIVER-COM-SPEC":
-                parent.addRequiredComSpec(self.getNonqueuedReceiverComSpec(child_element))
+                nonqueued_receiver_com_spec_obj = NonqueuedReceiverComSpec()
+                self.readNonqueuedReceiverComSpec(child_element, nonqueued_receiver_com_spec_obj)
+                parent.addRequiredComSpec(nonqueued_receiver_com_spec_obj)
             elif tag_name == "CLIENT-COM-SPEC":
-                parent.addRequiredComSpec(self.getClientComSpec(child_element))
+                client_com_spec_obj = ClientComSpec()
+                self.readClientComSpec(child_element, client_com_spec_obj)
+                parent.addRequiredComSpec(client_com_spec_obj)
             elif tag_name == "QUEUED-RECEIVER-COM-SPEC":
-                parent.addRequiredComSpec(self.getQueuedReceiverComSpec(child_element))
+                queued_receiver_com_spec_obj = QueuedReceiverComSpec()
+                self.readQueuedReceiverComSpec(child_element, queued_receiver_com_spec_obj)
+                parent.addRequiredComSpec(queued_receiver_com_spec_obj)
             elif tag_name == "MODE-SWITCH-RECEIVER-COM-SPEC":
-                parent.addRequiredComSpec(self.getModeSwitchReceiverComSpec(child_element))
+                modeSwitchReceiverComSpec_obj = ModeSwitchReceiverComSpec()
+                self.readModeSwitchReceiverComSpec(child_element, modeSwitchReceiverComSpec_obj)
+                parent.addRequiredComSpec(modeSwitchReceiverComSpec_obj)
             elif tag_name == "PARAMETER-REQUIRE-COM-SPEC":
-                parent.addRequiredComSpec(self.getParameterRequireComSpec(child_element))
+                parameter_require_com_spec_obj = ParameterRequireComSpec()
+                self.readParameterRequireComSpec(child_element, parameter_require_com_spec_obj)
+                parent.addRequiredComSpec(parameter_require_com_spec_obj)
             elif tag_name == "NV-REQUIRE-COM-SPEC":
-                parent.addRequiredComSpec(self.getNvRequireComSpec(child_element))
+                nv_require_com_spec_obj = NvRequireComSpec()
+                self.readNvRequireComSpec(child_element, nv_require_com_spec_obj)
+                parent.addRequiredComSpec(nv_require_com_spec_obj)
             else:
                 self.raiseError("Unsupported RequiredComSpec <%s>" % tag_name)
 
@@ -8912,7 +8918,9 @@ class ARXMLParser(AbstractARXMLParser):
     def readSenderComSpec(self, element: ET.Element, com_spec: SenderComSpec):
         self.readPPortComSpec(element, com_spec)
         for child_element in self.findall(element, "COMPOSITE-NETWORK-REPRESENTATIONS/COMPOSITE-NETWORK-REPRESENTATION"):
-            com_spec.addCompositeNetworkRepresentation(self.getCompositeNetworkRepresentation(child_element))
+            composite_network_representation_obj_2 = CompositeNetworkRepresentation()
+            self.readCompositeNetworkRepresentation(child_element, composite_network_representation_obj_2)
+            com_spec.addCompositeNetworkRepresentation(composite_network_representation_obj_2)
         com_spec.setDataElementRef(self.getChildElementOptionalRefType(element, "DATA-ELEMENT-REF"))
         com_spec.setHandleOutOfRange(self.getChildElementOptionalEnumValue(element, "HANDLE-OUT-OF-RANGE", HandleOutOfRangeEnum))
         com_spec.setNetworkRepresentation(self.getSwDataDefProps(element, "NETWORK-REPRESENTATION"))
@@ -8920,12 +8928,10 @@ class ARXMLParser(AbstractARXMLParser):
         com_spec.setTransmissionProps(self.getTransmissionComSpecProps(element, "TRANSMISSION-PROPS"))
         com_spec.setUsesEndToEndProtection(self.getChildElementOptionalBooleanValue(element, "USES-END-TO-END-PROTECTION"))
 
-    def getNonqueuedSenderComSpec(self, element: ET.Element) -> NonqueuedSenderComSpec:
-        com_spec = NonqueuedSenderComSpec()
+    def readNonqueuedSenderComSpec(self, element: ET.Element, com_spec: NonqueuedSenderComSpec):
         self.readSenderComSpec(element, com_spec)
         com_spec.setDataFilter(self.getDataFilter(element, "DATA-FILTER"))
         com_spec.setInitValue(self.getInitValue(element))
-        return com_spec
 
     def readTransformationComSpecProps(self, element: ET.Element, props: TransformationComSpecProps):
         self.readDescribable(element, props)
@@ -8969,25 +8975,19 @@ class ARXMLParser(AbstractARXMLParser):
     def readPPortComSpec(self, element: ET.Element, com_spec: PPortComSpec):
         self.readARObject(element, com_spec)
 
-    def getServerComSpec(self, element: ET.Element) -> ServerComSpec:
-        com_spec = ServerComSpec()
+    def readServerComSpec(self, element: ET.Element, com_spec: ServerComSpec):
         self.readPPortComSpec(element, com_spec)
         com_spec.setOperationRef(self.getChildElementOptionalRefType(element, "OPERATION-REF"))
         com_spec.setQueueLength(self.getChildElementOptionalPositiveInteger(element, "QUEUE-LENGTH"))
         self.readTransformationComSpecPropss(element, com_spec)
-        return com_spec
 
-    def getParameterProvideComSpec(self, element: ET.Element) -> ParameterProvideComSpec:
-        com_spec = ParameterProvideComSpec()
+    def readParameterProvideComSpec(self, element: ET.Element, com_spec: ParameterProvideComSpec):
         self.readPPortComSpec(element, com_spec)
         com_spec.setInitValue(self.getInitValue(element))
         com_spec.setParameterRef(self.getChildElementOptionalRefType(element, "PARAMETER-REF"))
-        return com_spec
 
-    def getQueuedSenderComSpec(self, element: ET.Element) -> QueuedSenderComSpec:
-        com_spec = QueuedSenderComSpec()
+    def readQueuedSenderComSpec(self, element: ET.Element, com_spec: QueuedSenderComSpec):
         self.readSenderComSpec(element, com_spec)
-        return com_spec
 
     def getModeSwitchedAckRequest(self, element: ET.Element, key: str) -> Optional[ModeSwitchedAckRequest]:
         request = None
@@ -8998,38 +8998,46 @@ class ARXMLParser(AbstractARXMLParser):
             request.setTimeout(self.getChildElementOptionalTimeValue(child_element, "TIMEOUT"))
         return request
 
-    def getModeSwitchSenderComSpec(self, element) -> ModeSwitchSenderComSpec:
-        com_spec = ModeSwitchSenderComSpec()
+    def readModeSwitchSenderComSpec(self, element, com_spec: ModeSwitchSenderComSpec):
         self.readPPortComSpec(element, com_spec)
         com_spec.setEnhancedModeApi(self.getChildElementOptionalBooleanValue(element, "ENHANCED-MODE-API"))
         com_spec.setModeGroupRef(self.getChildElementOptionalRefType(element, "MODE-GROUP-REF"))
         com_spec.setModeSwitchedAck(self.getModeSwitchedAckRequest(element, "MODE-SWITCHED-ACK"))
         com_spec.setQueueLength(self.getChildElementOptionalPositiveInteger(element, "QUEUE-LENGTH"))
-        return com_spec
 
-    def getNvProvideComSpec(self, element: ET.Element) -> NvProvideComSpec:
-        com_spec = NvProvideComSpec()
+    def readNvProvideComSpec(self, element: ET.Element, com_spec: NvProvideComSpec):
         self.readPPortComSpec(element, com_spec)
         com_spec.setRamBlockInitValue(self.getChildValueSpecification(element, "RAM-BLOCK-INIT-VALUE"))
         com_spec.setRomBlockInitValue(self.getChildValueSpecification(element, "ROM-BLOCK-INIT-VALUE"))
         com_spec.setVariableRef(self.getChildElementOptionalRefType(element, "VARIABLE-REF"))
-        return com_spec
 
     def readProvidedComSpec(self, element: ET.Element, parent: PPortPrototype):
         for child_element in self.findall(element, "PROVIDED-COM-SPECS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "NONQUEUED-SENDER-COM-SPEC":
-                parent.addProvidedComSpec(self.getNonqueuedSenderComSpec(child_element))
+                nonqueued_sender_com_spec_obj = NonqueuedSenderComSpec()
+                self.readNonqueuedSenderComSpec(child_element, nonqueued_sender_com_spec_obj)
+                parent.addProvidedComSpec(nonqueued_sender_com_spec_obj)
             elif tag_name == "SERVER-COM-SPEC":
-                parent.addProvidedComSpec(self.getServerComSpec(child_element))
+                server_com_spec_obj = ServerComSpec()
+                self.readServerComSpec(child_element, server_com_spec_obj)
+                parent.addProvidedComSpec(server_com_spec_obj)
             elif tag_name == "QUEUED-SENDER-COM-SPEC":
-                parent.addProvidedComSpec(self.getQueuedSenderComSpec(child_element))
+                queued_sender_com_spec_obj = QueuedSenderComSpec()
+                self.readQueuedSenderComSpec(child_element, queued_sender_com_spec_obj)
+                parent.addProvidedComSpec(queued_sender_com_spec_obj)
             elif tag_name == "MODE-SWITCH-SENDER-COM-SPEC":
-                parent.addProvidedComSpec(self.getModeSwitchSenderComSpec(child_element))
+                modeSwitchSenderComSpec_obj = ModeSwitchSenderComSpec()
+                self.readModeSwitchSenderComSpec(child_element, modeSwitchSenderComSpec_obj)
+                parent.addProvidedComSpec(modeSwitchSenderComSpec_obj)
             elif tag_name == "NV-PROVIDE-COM-SPEC":
-                parent.addProvidedComSpec(self.getNvProvideComSpec(child_element))
+                nv_provide_com_spec_obj = NvProvideComSpec()
+                self.readNvProvideComSpec(child_element, nv_provide_com_spec_obj)
+                parent.addProvidedComSpec(nv_provide_com_spec_obj)
             elif tag_name == "PARAMETER-PROVIDE-COM-SPEC":
-                parent.addProvidedComSpec(self.getParameterProvideComSpec(child_element))
+                parameter_provide_com_spec_obj = ParameterProvideComSpec()
+                self.readParameterProvideComSpec(child_element, parameter_provide_com_spec_obj)
+                parent.addProvidedComSpec(parameter_provide_com_spec_obj)
             else:
                 self.raiseError("Unsupported RequiredComSpec <%s>" % tag_name)
 
@@ -9329,7 +9337,9 @@ class ARXMLParser(AbstractARXMLParser):
         self.readPaginateable(element, msr_query_p1)
         msr_query_props = self.find(element, "MSR-QUERY-PROPS")
         if msr_query_props is not None:
-            msr_query_p1.setMsrQueryProps(self.getMsrQueryProps(msr_query_props))
+            msr_query_props_obj_2 = MsrQueryProps()
+            self.readMsrQueryProps(msr_query_props, msr_query_props_obj_2)
+            msr_query_p1.setMsrQueryProps(msr_query_props_obj_2)
         topic_content = self.find(element, "TOPIC-CONTENT")
         if topic_content is not None:
             msr_query_p1.setMsrQueryResultP1(self.readTopicContent(topic_content, msr_query_p1))
@@ -9378,7 +9388,9 @@ class ARXMLParser(AbstractARXMLParser):
         self.readPaginateable(element, msr_query_topic1)
         msr_query_props = self.find(element, "MSR-QUERY-PROPS")
         if msr_query_props is not None:
-            msr_query_topic1.setMsrQueryProps(self.getMsrQueryProps(msr_query_props))
+            msr_query_props_obj_3 = MsrQueryProps()
+            self.readMsrQueryProps(msr_query_props, msr_query_props_obj_3)
+            msr_query_topic1.setMsrQueryProps(msr_query_props_obj_3)
         msr_query_result_topic1 = self.find(element, "MSR-QUERY-RESULT-TOPIC-1")
         if msr_query_result_topic1 is not None:
             result = MsrQueryResultTopic1()
@@ -9425,7 +9437,9 @@ class ARXMLParser(AbstractARXMLParser):
         self.readPaginateable(element, msr_query_chapter)
         msr_query_props = self.find(element, "MSR-QUERY-PROPS")
         if msr_query_props is not None:
-            msr_query_chapter.setMsrQueryProps(self.getMsrQueryProps(msr_query_props))
+            msr_query_props_obj_4 = MsrQueryProps()
+            self.readMsrQueryProps(msr_query_props, msr_query_props_obj_4)
+            msr_query_chapter.setMsrQueryProps(msr_query_props_obj_4)
         msr_query_result_chapter = self.find(element, "MSR-QUERY-RESULT-CHAPTER")
         if msr_query_result_chapter is not None:
             result = MsrQueryResultChapter()
@@ -9724,7 +9738,9 @@ class ARXMLParser(AbstractARXMLParser):
         item.setLength(self.getChildElementOptionalPositiveInteger(element, "LENGTH"))
         type_element = self.find(element, "META-DATA-ITEM-TYPE")
         if type_element is not None:
-            item.setMetaDataItemType(self.getTextValueSpecification(type_element))
+            text_value_specification_obj = TextValueSpecification()
+            self.readTextValueSpecification(type_element, text_value_specification_obj)
+            item.setMetaDataItemType(text_value_specification_obj)
 
     def readSenderReceiverInterface(self, element, sr_interface: SenderReceiverInterface):
         self.logger.debug("Read SenderReceiverInterface <%s>" % sr_interface.getShortName())
@@ -9891,16 +9907,11 @@ class ARXMLParser(AbstractARXMLParser):
         compu_scale.setUpperLimit(cast(Limit, self.getChildLimitElement(element, "UPPER-LIMIT")))
         self.readCompuScaleContents(element, compu_scale)
 
-    def getCompuScales(self, element: ET.Element) -> Optional[CompuScales]:
-        compu_scales = None
-        compu_scales_tag = self.find(element, "COMPU-SCALES")
-        if compu_scales_tag is not None:
-            compu_scales = CompuScales()
-            for child_element in self.findall(compu_scales_tag, "COMPU-SCALE"):
-                compu_scale = CompuScale()
-                self.readCompuScale(child_element, compu_scale)
-                compu_scales.addCompuScale(compu_scale)
-        return compu_scales
+    def readCompuScales(self, element: ET.Element, compu_scales: CompuScales):
+        for child_element in self.findall(element, "COMPU-SCALE"):
+            compu_scale = CompuScale()
+            self.readCompuScale(child_element, compu_scale)
+            compu_scales.addCompuScale(compu_scale)
 
     def getCompu(self, element: ET.Element, key: str) -> Optional[Compu]:
         child_element = self.find(element, key)
@@ -9908,7 +9919,11 @@ class ARXMLParser(AbstractARXMLParser):
         if child_element is not None:
             compu = Compu()
             self.readARObject(child_element, compu)
-            compu.setCompuContent(self.getCompuScales(child_element))
+            compu_scales_element = self.find(child_element, "COMPU-SCALES")
+            if compu_scales_element is not None:
+                compu_scales = CompuScales()
+                self.readCompuScales(compu_scales_element, compu_scales)
+                compu.setCompuContent(compu_scales)
             compu.setCompuDefaultValue(self.getCompuConst(child_element, "COMPU-DEFAULT-VALUE"))
         return compu
 
@@ -9988,17 +10003,20 @@ class ARXMLParser(AbstractARXMLParser):
         self.readVariationPointCapable(element, value_spec)
         # self.logger.debug("read ValueSpecification")
 
-    def getApplicationValueSpecification(self, element: ET.Element) -> ApplicationValueSpecification:
-        value_spec = ApplicationValueSpecification()
+    def readApplicationValueSpecification(self, element: ET.Element, value_spec: ApplicationValueSpecification):
         self.readValueSpecification(element, value_spec)
         value_spec.setCategory(self.getChildElementOptionalIdentifier(element, "CATEGORY"))
         for child_element in self.findall(element, "SW-AXIS-CONTS/SW-AXIS-CONT"):
-            value_spec.addSwAxisCont(self.getSwAxisCont(child_element))
-        value_spec.setSwValueCont(self.getSwValueCont(element))
-        return value_spec
+            sw_axis_cont_obj = SwAxisCont()
+            self.readSwAxisCont(child_element, sw_axis_cont_obj)
+            value_spec.addSwAxisCont(sw_axis_cont_obj)
+        sw_value_cont_element = self.find(element, "SW-VALUE-CONT")
+        if sw_value_cont_element is not None:
+            sw_value_cont = SwValueCont()
+            self.readSwValueCont(sw_value_cont_element, sw_value_cont)
+            value_spec.setSwValueCont(sw_value_cont)
 
-    def getSwAxisCont(self, element: ET.Element) -> SwAxisCont:
-        axis_cont = SwAxisCont()
+    def readSwAxisCont(self, element: ET.Element, axis_cont: SwAxisCont):
         self.readARObject(element, axis_cont)
         axis_cont.setCategory(self.getChildElementOptionalEnumValue(element, "CATEGORY", CalprmAxisCategoryEnum))
         axis_cont.setUnitRef(self.getChildElementOptionalRefType(element, "UNIT-REF"))
@@ -10006,7 +10024,6 @@ class ARXMLParser(AbstractARXMLParser):
         axis_cont.setSwAxisIndex(self.getChildElementOptionalAxisIndexType(element, "SW-AXIS-INDEX"))
         axis_cont.setSwArraysize(self.getValueList(element, "SW-ARRAYSIZE"))
         axis_cont.setSwValuesPhys(self.getSwValues(element, "SW-VALUES-PHYS"))
-        return axis_cont
 
     def getNumericalOrText(self, element: ET.Element) -> NumericalOrText:
         not_text = NumericalOrText()
@@ -10016,8 +10033,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readVariationPointCapable(element, not_text)
         return not_text
 
-    def getRuleArguments(self, element: ET.Element) -> RuleArguments:
-        arguments = RuleArguments()
+    def readRuleArguments(self, element: ET.Element, arguments: RuleArguments):
         self.readARObject(element, arguments)
         arguments.setV(self.getChildElementOptionalNumericalValue(element, "V"))
         arguments.setVf(self.getChildElementOptionalNumericalValue(element, "VF"))
@@ -10026,7 +10042,6 @@ class ARXMLParser(AbstractARXMLParser):
         if vtf is not None:
             arguments.setVtf(self.getNumericalOrText(vtf))
         self.readVariationPointCapable(element, arguments)
-        return arguments
 
     def getRuleBasedValueSpecification(self, element: ET.Element) -> RuleBasedValueSpecification:
         if element is None:
@@ -10035,42 +10050,40 @@ class ARXMLParser(AbstractARXMLParser):
         self.readARObject(element, value_spec)
         value_spec.setRule(self.getChildElementOptionalIdentifier(element, "RULE"))
         for child_element in self.findall(element, "ARGUMENTSS/RULE-ARGUMENTS"):
-            value_spec.addArgument(self.getRuleArguments(child_element))
+            rule_arguments_obj = RuleArguments()
+            self.readRuleArguments(child_element, rule_arguments_obj)
+            value_spec.addArgument(rule_arguments_obj)
         value_spec.setMaxSizeToFill(self.getChildElementOptionalIntegerValue(element, "MAX-SIZE-TO-FILL"))
         return value_spec
 
-    def getRuleBasedAxisCont(self, element: ET.Element) -> RuleBasedAxisCont:
-        cont = RuleBasedAxisCont()
+    def readRuleBasedAxisCont(self, element: ET.Element, cont: RuleBasedAxisCont):
         self.readARObject(element, cont)
         cont.setCategory(self.getChildElementOptionalEnumValue(element, "CATEGORY", CalprmAxisCategoryEnum))
         cont.setUnitRef(self.getChildElementOptionalRefType(element, "UNIT-REF"))
         cont.setSwArraysize(self.getValueList(element, "SW-ARRAYSIZE"))
         cont.setSwAxisIndex(self.getChildElementOptionalAxisIndexType(element, "SW-AXIS-INDEX"))
         cont.setRuleBasedValues(self.getRuleBasedValueSpecification(cast(ET.Element, self.find(element, "RULE-BASED-VALUES"))))
-        return cont
 
-    def getRuleBasedValueCont(self, element: ET.Element) -> Optional[RuleBasedValueCont]:
-        cont = None
-        child_element = self.find(element, "SW-VALUE-CONT")
-        if child_element is not None:
-            cont = RuleBasedValueCont()
-            self.readARObject(child_element, cont)
-            cont.setUnitRef(self.getChildElementOptionalRefType(child_element, "UNIT-REF"))
-            cont.setSwArraysize(self.getValueList(child_element, "SW-ARRAYSIZE"))
-            cont.setRuleBasedValues(self.getRuleBasedValueSpecification(cast(ET.Element, self.find(child_element, "RULE-BASED-VALUES"))))
-        return cont
+    def readRuleBasedValueCont(self, element: ET.Element, cont: RuleBasedValueCont):
+        self.readARObject(element, cont)
+        cont.setUnitRef(self.getChildElementOptionalRefType(element, "UNIT-REF"))
+        cont.setSwArraysize(self.getValueList(element, "SW-ARRAYSIZE"))
+        cont.setRuleBasedValues(self.getRuleBasedValueSpecification(cast(ET.Element, self.find(element, "RULE-BASED-VALUES"))))
 
-    def getApplicationRuleBasedValueSpecification(self, element: ET.Element) -> ApplicationRuleBasedValueSpecification:
-        value_spec = ApplicationRuleBasedValueSpecification()
+    def readApplicationRuleBasedValueSpecification(self, element: ET.Element, value_spec: ApplicationRuleBasedValueSpecification):
         self.readValueSpecification(element, value_spec)
         value_spec.setCategory(self.getChildElementOptionalIdentifier(element, "CATEGORY"))
         for child_element in self.findall(element, "SW-AXIS-CONTS/RULE-BASED-AXIS-CONT"):
-            value_spec.addSwAxisCont(self.getRuleBasedAxisCont(child_element))
-        value_spec.setSwValueCont(self.getRuleBasedValueCont(element))
-        return value_spec
+            rule_based_axis_cont_obj = RuleBasedAxisCont()
+            self.readRuleBasedAxisCont(child_element, rule_based_axis_cont_obj)
+            value_spec.addSwAxisCont(rule_based_axis_cont_obj)
+        rule_based_value_cont_element = self.find(element, "SW-VALUE-CONT")
+        if rule_based_value_cont_element is not None:
+            rule_based_value_cont = RuleBasedValueCont()
+            self.readRuleBasedValueCont(rule_based_value_cont_element, rule_based_value_cont)
+            value_spec.setSwValueCont(rule_based_value_cont)
 
-    def getCompositeRuleBasedValueSpecification(self, element: ET.Element) -> CompositeRuleBasedValueSpecification:
-        value_spec = CompositeRuleBasedValueSpecification()
+    def readCompositeRuleBasedValueSpecification(self, element: ET.Element, value_spec: CompositeRuleBasedValueSpecification):
         self.readValueSpecification(element, value_spec)
         value_spec.setRule(self.getChildElementOptionalIdentifier(element, "RULE"))
         for child_element in self.findall(element, "ARGUMENTS/*"):
@@ -10078,89 +10091,91 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "COMPOUND-PRIMITIVE-ARGUMENTS/*"):
             value_spec.addCompoundPrimitiveArgument(cast(CompositeRuleBasedValueArgument, self.getValueSpecification(child_element, self.getTagName(child_element))))
         value_spec.setMaxSizeToFill(self.getChildElementOptionalPositiveInteger(element, "MAX-SIZE-TO-FILL"))
-        return value_spec
 
-    def getNumericalValueSpecification(self, element: ET.Element) -> NumericalValueSpecification:
-        value_spec = NumericalValueSpecification()
+    def readNumericalValueSpecification(self, element: ET.Element, value_spec: NumericalValueSpecification):
         self.readValueSpecification(element, value_spec)
         value_spec.setShortLabel(cast(Optional[Identifier], self.getChildElementOptionalLiteral(element, "SHORT-LABEL")))
         value_spec.setValue(self.getChildElementOptionalNumericalValue(element, "VALUE"))
-        return value_spec
 
-    def getTextValueSpecification(self, element: ET.Element) -> TextValueSpecification:
-        # self.logger.debug("Get TextValueSpecification")
-        value_spec = TextValueSpecification()
+    def readTextValueSpecification(self, element: ET.Element, value_spec: TextValueSpecification):
         self.readValueSpecification(element, value_spec)
         value_spec.setShortLabel(cast(Optional[Identifier], self.getChildElementOptionalLiteral(element, "SHORT-LABEL")))
         value_spec.setValue(self.getChildElementOptionalVerbatimString(element, "VALUE"))
-        return value_spec
 
-    def getArrayValueSpecification(self, element: ET.Element) -> ArrayValueSpecification:
-        # self.logger.debug("Get ArrayValueSpecification")
-        value_spec = ArrayValueSpecification()
+    def readArrayValueSpecification(self, element: ET.Element, value_spec: ArrayValueSpecification):
         self.readValueSpecification(element, value_spec)
         child_elements = element.findall("./xmlns:ELEMENTS/*", self.nsmap)
         for child_element in child_elements:
             value_spec.addElement(self.getValueSpecification(child_element, self.getTagName(child_element)))
         value_spec.setIntendedPartialInitializationCount(self.getChildElementOptionalPositiveInteger(element, "INTENDED-PARTIAL-INITIALIZATION-COUNT"))
-        return value_spec
 
-    def getConstantReference(self, element: ET.Element) -> ConstantReference:
-        # self.logger.debug("getConstantReference")
-        value_spec = ConstantReference()
+    def readConstantReference(self, element: ET.Element, value_spec: ConstantReference):
         self.readValueSpecification(element, value_spec)
         value_spec.setConstantRef(self.getChildElementOptionalRefType(element, "CONSTANT-REF"))
-        return value_spec
 
-    def getReferenceValueSpecification(self, element: ET.Element) -> ReferenceValueSpecification:
-        value_spec = ReferenceValueSpecification()
+    def readReferenceValueSpecification(self, element: ET.Element, value_spec: ReferenceValueSpecification):
         self.readValueSpecification(element, value_spec)
         value_spec.setReferenceValueRef(self.getChildElementOptionalRefType(element, "REFERENCE-VALUE-REF"))
-        return value_spec
 
-    def getNotAvailableValueSpecification(self, element: ET.Element) -> NotAvailableValueSpecification:
-        value_spec = NotAvailableValueSpecification()
+    def readNotAvailableValueSpecification(self, element: ET.Element, value_spec: NotAvailableValueSpecification):
         self.readValueSpecification(element, value_spec)
         value_spec.setDefaultPattern(self.getChildElementOptionalPositiveInteger(element, "DEFAULT-PATTERN"))
-        return value_spec
 
-    def getNumericalRuleBasedValueSpecification(self, element: ET.Element) -> NumericalRuleBasedValueSpecification:
-        value_spec = NumericalRuleBasedValueSpecification()
+    def readNumericalRuleBasedValueSpecification(self, element: ET.Element, value_spec: NumericalRuleBasedValueSpecification):
         self.readValueSpecification(element, value_spec)
         value_spec.setRuleBasedValues(self.getRuleBasedValueSpecification(cast(ET.Element, self.find(element, "RULE-BASED-VALUES"))))
-        return value_spec
 
-    def getConstantSpecificationMapping(self, element: ET.Element) -> ConstantSpecificationMapping:
-        mapping = ConstantSpecificationMapping()
+    def readConstantSpecificationMapping(self, element: ET.Element, mapping: ConstantSpecificationMapping):
         self.readARObject(element, mapping)
         mapping.setApplConstantRef(self.getChildElementOptionalRefType(element, "APPL-CONSTANT-REF"))
         mapping.setImplConstantRef(self.getChildElementOptionalRefType(element, "IMPL-CONSTANT-REF"))
-        return mapping
 
     def getValueSpecification(self, element: ET.Element, tag_name: str) -> Optional[ValueSpecification]:
         value_spec: Optional[ValueSpecification] = None
         if tag_name == "APPLICATION-VALUE-SPECIFICATION":
-            value_spec = self.getApplicationValueSpecification(element)
+            application_value_specification_obj = ApplicationValueSpecification()
+            self.readApplicationValueSpecification(element, application_value_specification_obj)
+            value_spec = application_value_specification_obj
         elif tag_name == "APPLICATION-RULE-BASED-VALUE-SPECIFICATION":
-            value_spec = self.getApplicationRuleBasedValueSpecification(element)
+            application_rule_based_value_specification_obj = ApplicationRuleBasedValueSpecification()
+            self.readApplicationRuleBasedValueSpecification(element, application_rule_based_value_specification_obj)
+            value_spec = application_rule_based_value_specification_obj
         elif tag_name == "COMPOSITE-RULE-BASED-VALUE-SPECIFICATION":
-            value_spec = self.getCompositeRuleBasedValueSpecification(element)
+            composite_rule_based_value_specification_obj = CompositeRuleBasedValueSpecification()
+            self.readCompositeRuleBasedValueSpecification(element, composite_rule_based_value_specification_obj)
+            value_spec = composite_rule_based_value_specification_obj
         elif tag_name == "RECORD-VALUE-SPECIFICATION":
-            value_spec = self.getRecordValueSpecification(element)
+            record_value_specification_obj = RecordValueSpecification()
+            self.readRecordValueSpecification(element, record_value_specification_obj)
+            value_spec = record_value_specification_obj
         elif tag_name == "NUMERICAL-VALUE-SPECIFICATION":
-            value_spec = self.getNumericalValueSpecification(element)
+            numerical_value_specification_obj = NumericalValueSpecification()
+            self.readNumericalValueSpecification(element, numerical_value_specification_obj)
+            value_spec = numerical_value_specification_obj
         elif tag_name == "ARRAY-VALUE-SPECIFICATION":
-            value_spec = self.getArrayValueSpecification(element)
+            array_value_specification_obj = ArrayValueSpecification()
+            self.readArrayValueSpecification(element, array_value_specification_obj)
+            value_spec = array_value_specification_obj
         elif tag_name == "TEXT-VALUE-SPECIFICATION":
-            value_spec = self.getTextValueSpecification(element)
+            text_value_specification_obj_2 = TextValueSpecification()
+            self.readTextValueSpecification(element, text_value_specification_obj_2)
+            value_spec = text_value_specification_obj_2
         elif tag_name == "CONSTANT-REFERENCE":
-            value_spec = self.getConstantReference(element)
+            constant_reference_obj = ConstantReference()
+            self.readConstantReference(element, constant_reference_obj)
+            value_spec = constant_reference_obj
         elif tag_name == "REFERENCE-VALUE-SPECIFICATION":
-            value_spec = self.getReferenceValueSpecification(element)
+            reference_value_specification_obj = ReferenceValueSpecification()
+            self.readReferenceValueSpecification(element, reference_value_specification_obj)
+            value_spec = reference_value_specification_obj
         elif tag_name == "NOT-AVAILABLE-VALUE-SPECIFICATION":
-            value_spec = self.getNotAvailableValueSpecification(element)
+            not_available_value_specification_obj = NotAvailableValueSpecification()
+            self.readNotAvailableValueSpecification(element, not_available_value_specification_obj)
+            value_spec = not_available_value_specification_obj
         elif tag_name == "NUMERICAL-RULE-BASED-VALUE-SPECIFICATION":
-            value_spec = self.getNumericalRuleBasedValueSpecification(element)
+            numerical_rule_based_value_specification_obj = NumericalRuleBasedValueSpecification()
+            self.readNumericalRuleBasedValueSpecification(element, numerical_rule_based_value_specification_obj)
+            value_spec = numerical_rule_based_value_specification_obj
         else:
             self.notImplemented("Unsupported RecordValueSpecificationField %s" % tag_name)
         return value_spec
@@ -10169,11 +10184,9 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in element.findall("./xmlns:FIELDS/*", self.nsmap):
             spec.addField(self.getValueSpecification(child_element, self.getTagName(child_element)))
 
-    def getRecordValueSpecification(self, element: ET.Element) -> RecordValueSpecification:
-        value_spec = RecordValueSpecification()
+    def readRecordValueSpecification(self, element: ET.Element, value_spec: RecordValueSpecification):
         self.readValueSpecification(element, value_spec)
         self.readRecordValueSpecificationFields(element, value_spec)
-        return value_spec
 
     def readConstantSpecification(self, element: ET.Element, spec: ConstantSpecification):
         self.logger.debug("Read ConstantSpecification <%s>" % spec.getShortName())
@@ -11181,67 +11194,63 @@ class ARXMLParser(AbstractARXMLParser):
         channel.setBusIdleTimeoutPeriod(self.getChildElementOptionalTimeValue(element, "BUS-IDLE-TIMEOUT-PERIOD"))
         self.readLinPhysicalChannelScheduleTables(element, channel)
 
-    def getIpv4Configuration(self, element: ET.Element) -> Ipv4Configuration:
-        configuration = None
-        if element is not None:
-            configuration = Ipv4Configuration()
-            configuration.setAssignmentPriority(self.getChildElementOptionalPositiveInteger(element, "ASSIGNMENT-PRIORITY"))
-            configuration.setDefaultGateway(self.getChildElementOptionalIp4AddressString(element, "DEFAULT-GATEWAY"))
-            for address in self.findall(element, "DNS-SERVER-ADDRESSES/DNS-SERVER-ADDRESS"):
-                dns_address = Ip4AddressString()
-                self.readARType(address, dns_address)
-                dns_address.setValue(address.text)
-                configuration.addDnsServerAddress(dns_address)
-            keep_literal = self.getChildElementOptionalLiteral(element, "IP-ADDRESS-KEEP-BEHAVIOR")
-            if keep_literal is not None:
-                keep = IpAddressKeepEnum()
-                keep.setValue(keep_literal.getValue())
-                configuration.setIpAddressKeepBehavior(keep)
-            configuration.setIpv4Address(self.getChildElementOptionalIp4AddressString(element, "IPV-4-ADDRESS"))
-            source_literal = self.getChildElementOptionalLiteral(element, "IPV-4-ADDRESS-SOURCE")
-            if source_literal is not None:
-                source = Ipv4AddressSourceEnum()
-                source.setValue(source_literal.getValue())
-                configuration.setIpv4AddressSource(source)
-            configuration.setNetworkMask(self.getChildElementOptionalIp4AddressString(element, "NETWORK-MASK"))
-            configuration.setTtl(self.getChildElementOptionalPositiveInteger(element, "TTL"))
-        return configuration
+    def readIpv4Configuration(self, element: ET.Element, configuration: Ipv4Configuration):
+        configuration.setAssignmentPriority(self.getChildElementOptionalPositiveInteger(element, "ASSIGNMENT-PRIORITY"))
+        configuration.setDefaultGateway(self.getChildElementOptionalIp4AddressString(element, "DEFAULT-GATEWAY"))
+        for address in self.findall(element, "DNS-SERVER-ADDRESSES/DNS-SERVER-ADDRESS"):
+            dns_address = Ip4AddressString()
+            self.readARType(address, dns_address)
+            dns_address.setValue(address.text)
+            configuration.addDnsServerAddress(dns_address)
+        keep_literal = self.getChildElementOptionalLiteral(element, "IP-ADDRESS-KEEP-BEHAVIOR")
+        if keep_literal is not None:
+            keep = IpAddressKeepEnum()
+            keep.setValue(keep_literal.getValue())
+            configuration.setIpAddressKeepBehavior(keep)
+        configuration.setIpv4Address(self.getChildElementOptionalIp4AddressString(element, "IPV-4-ADDRESS"))
+        source_literal = self.getChildElementOptionalLiteral(element, "IPV-4-ADDRESS-SOURCE")
+        if source_literal is not None:
+            source = Ipv4AddressSourceEnum()
+            source.setValue(source_literal.getValue())
+            configuration.setIpv4AddressSource(source)
+        configuration.setNetworkMask(self.getChildElementOptionalIp4AddressString(element, "NETWORK-MASK"))
+        configuration.setTtl(self.getChildElementOptionalPositiveInteger(element, "TTL"))
 
-    def getIpv6Configuration(self, element: ET.Element) -> Ipv6Configuration:
-        configuration = None
-        if element is not None:
-            configuration = Ipv6Configuration()
-            self.readARObject(element, configuration)
-            configuration.setAssignmentPriority(self.getChildElementOptionalPositiveInteger(element, "ASSIGNMENT-PRIORITY"))
-            configuration.setDefaultRouter(self.getChildElementOptionalIp6AddressString(element, "DEFAULT-ROUTER"))
-            for address in self.findall(element, "DNS-SERVER-ADDRESSES/DNS-SERVER-ADDRESS"):
-                dns_address = Ip6AddressString()
-                self.readARType(address, dns_address)
-                dns_address.setValue(address.text)
-                configuration.addDnsServerAddress(dns_address)
-            configuration.setEnableAnycast(self.getChildElementOptionalBooleanValue(element, "ENABLE-ANYCAST"))
-            configuration.setHopCount(self.getChildElementOptionalPositiveInteger(element, "HOP-COUNT"))
-            keep_literal = self.getChildElementOptionalLiteral(element, "IP-ADDRESS-KEEP-BEHAVIOR")
-            if keep_literal is not None:
-                keep = IpAddressKeepEnum()
-                keep.setValue(keep_literal.getValue())
-                configuration.setIpAddressKeepBehavior(keep)
-            configuration.setIpAddressPrefixLength(self.getChildElementOptionalPositiveInteger(element, "IP-ADDRESS-PREFIX-LENGTH"))
-            configuration.setIpv6Address(self.getChildElementOptionalIp6AddressString(element, "IPV-6-ADDRESS"))
-            source_literal = self.getChildElementOptionalLiteral(element, "IPV-6-ADDRESS-SOURCE")
-            if source_literal is not None:
-                source = Ipv6AddressSourceEnum()
-                source.setValue(source_literal.getValue())
-                configuration.setIpv6AddressSource(source)
-        return configuration
+    def readIpv6Configuration(self, element: ET.Element, configuration: Ipv6Configuration):
+        self.readARObject(element, configuration)
+        configuration.setAssignmentPriority(self.getChildElementOptionalPositiveInteger(element, "ASSIGNMENT-PRIORITY"))
+        configuration.setDefaultRouter(self.getChildElementOptionalIp6AddressString(element, "DEFAULT-ROUTER"))
+        for address in self.findall(element, "DNS-SERVER-ADDRESSES/DNS-SERVER-ADDRESS"):
+            dns_address = Ip6AddressString()
+            self.readARType(address, dns_address)
+            dns_address.setValue(address.text)
+            configuration.addDnsServerAddress(dns_address)
+        configuration.setEnableAnycast(self.getChildElementOptionalBooleanValue(element, "ENABLE-ANYCAST"))
+        configuration.setHopCount(self.getChildElementOptionalPositiveInteger(element, "HOP-COUNT"))
+        keep_literal = self.getChildElementOptionalLiteral(element, "IP-ADDRESS-KEEP-BEHAVIOR")
+        if keep_literal is not None:
+            keep = IpAddressKeepEnum()
+            keep.setValue(keep_literal.getValue())
+            configuration.setIpAddressKeepBehavior(keep)
+        configuration.setIpAddressPrefixLength(self.getChildElementOptionalPositiveInteger(element, "IP-ADDRESS-PREFIX-LENGTH"))
+        configuration.setIpv6Address(self.getChildElementOptionalIp6AddressString(element, "IPV-6-ADDRESS"))
+        source_literal = self.getChildElementOptionalLiteral(element, "IPV-6-ADDRESS-SOURCE")
+        if source_literal is not None:
+            source = Ipv6AddressSourceEnum()
+            source.setValue(source_literal.getValue())
+            configuration.setIpv6AddressSource(source)
 
     def readNetworkEndPointNetworkEndPointAddress(self, element: ET.Element, end_point: NetworkEndpoint):
         for child_element in self.findall(element, "NETWORK-ENDPOINT-ADDRESSES/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "IPV-4-CONFIGURATION":
-                end_point.addNetworkEndpointAddress(self.getIpv4Configuration(child_element))
+                configuration = Ipv4Configuration()
+                self.readIpv4Configuration(child_element, configuration)
+                end_point.addNetworkEndpointAddress(configuration)
             elif tag_name == "IPV-6-CONFIGURATION":
-                end_point.addNetworkEndpointAddress(self.getIpv6Configuration(child_element))
+                configuration = Ipv6Configuration()
+                self.readIpv6Configuration(child_element, configuration)
+                end_point.addNetworkEndpointAddress(configuration)
             elif tag_name == "MAC-MULTICAST-CONFIGURATION":
                 configuration = MacMulticastConfiguration()
                 self.readARObject(child_element, configuration)
@@ -11331,68 +11340,64 @@ class ARXMLParser(AbstractARXMLParser):
             end_point = channel.createNetworkEndpoint(self.getShortName(child_element))
             self.readNetworkEndPoint(child_element, end_point)
 
-    def getSocketConnectionIpduIdentifier(self, element: ET.Element) -> SocketConnectionIpduIdentifier:
-        identifier = None
-        if element is not None:
-            identifier = SocketConnectionIpduIdentifier()
-            identifier.setHeaderId(self.getChildElementOptionalPositiveInteger(element, "HEADER-ID"))
-            identifier.setPduCollectionPduTimeout(self.getChildElementOptionalTimeValue(element, "PDU-COLLECTION-PDU-TIMEOUT"))
-            semantics_literal = self.getChildElementOptionalLiteral(element, "PDU-COLLECTION-SEMANTICS")
-            if semantics_literal is not None:
-                from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.ServiceInstances import PduCollectionSemanticsEnum
+    def readSocketConnectionIpduIdentifier(self, element: ET.Element, identifier: SocketConnectionIpduIdentifier):
+        identifier.setHeaderId(self.getChildElementOptionalPositiveInteger(element, "HEADER-ID"))
+        identifier.setPduCollectionPduTimeout(self.getChildElementOptionalTimeValue(element, "PDU-COLLECTION-PDU-TIMEOUT"))
+        semantics_literal = self.getChildElementOptionalLiteral(element, "PDU-COLLECTION-SEMANTICS")
+        if semantics_literal is not None:
+            from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.ServiceInstances import PduCollectionSemanticsEnum
 
-                identifier.setPduCollectionSemantics(PduCollectionSemanticsEnum().setValue(semantics_literal.getValue()))
-            trigger_literal = self.getChildElementOptionalLiteral(element, "PDU-COLLECTION-TRIGGER")
-            if trigger_literal is not None:
-                from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.ServiceInstances import PduCollectionTriggerEnum
+            identifier.setPduCollectionSemantics(PduCollectionSemanticsEnum().setValue(semantics_literal.getValue()))
+        trigger_literal = self.getChildElementOptionalLiteral(element, "PDU-COLLECTION-TRIGGER")
+        if trigger_literal is not None:
+            from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.ServiceInstances import PduCollectionTriggerEnum
 
-                identifier.setPduCollectionTrigger(PduCollectionTriggerEnum().setValue(trigger_literal.getValue()))
-            identifier.setPduTriggeringRef(self.getChildElementOptionalRefType(element, "PDU-TRIGGERING-REF"))
-            for ref in self.getChildElementRefTypeList(element, "ROUTING-GROUP-REFS/ROUTING-GROUP-REF"):
-                identifier.addRoutingGroupRef(ref)
-        return identifier
+            identifier.setPduCollectionTrigger(PduCollectionTriggerEnum().setValue(trigger_literal.getValue()))
+        identifier.setPduTriggeringRef(self.getChildElementOptionalRefType(element, "PDU-TRIGGERING-REF"))
+        for ref in self.getChildElementRefTypeList(element, "ROUTING-GROUP-REFS/ROUTING-GROUP-REF"):
+            identifier.addRoutingGroupRef(ref)
 
     def getSocketConnectionPdus(self, element: ET.Element) -> List[SocketConnectionIpduIdentifier]:
         pdus = []
         for child_element in self.findall(element, "PDUS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "SOCKET-CONNECTION-IPDU-IDENTIFIER":
-                pdus.append(self.getSocketConnectionIpduIdentifier(child_element))
+                identifier = SocketConnectionIpduIdentifier()
+                self.readSocketConnectionIpduIdentifier(child_element, identifier)
+                pdus.append(identifier)
             else:
                 self.notImplemented("Unsupported Pdu <%s>" % tag_name)
         return pdus
 
-    def getSocketConnection(self, element: ET.Element) -> SocketConnection:
-        connection = None
-        if element is not None:
-            connection = SocketConnection()
-            runtime_port_configuration = self.getChildElementOptionalLiteral(element, "RUNTIME-PORT-CONFIGURATION")
-            if runtime_port_configuration is not None:
-                enum_value = RuntimeAddressConfigurationEnum()
-                enum_value.setValue(runtime_port_configuration.getValue())
-                connection.setRuntimePortConfiguration(enum_value)
-            connection.setShortLabel(cast(Optional[Identifier], self.getChildElementOptionalLiteral(element, "SHORT-LABEL")))
-            connection.setAllowedIPv6ExtHeadersRef(self.getChildElementOptionalRefType(element, "ALLOWED-I-PV-6-EXT-HEADERS-REF"))
-            connection.setAllowedTcpOptionsRef(self.getChildElementOptionalRefType(element, "ALLOWED-TCP-OPTIONS-REF"))
-            connection.setClientIpAddrFromConnectionRequest(self.getChildElementOptionalBooleanValue(element, "CLIENT-IP-ADDR-FROM-CONNECTION-REQUEST"))
-            connection.setClientPortRef(self.getChildElementOptionalRefType(element, "CLIENT-PORT-REF"))
-            connection.setClientPortFromConnectionRequest(self.getChildElementOptionalBooleanValue(element, "CLIENT-PORT-FROM-CONNECTION-REQUEST"))
-            for pdu in self.getSocketConnectionPdus(element):
-                connection.addPdu(pdu)
-            connection.setPduCollectionMaxBufferSize(self.getChildElementOptionalPositiveInteger(element, "PDU-COLLECTION-MAX-BUFFER-SIZE"))
-            connection.setPduCollectionTimeout(self.getChildElementOptionalTimeValue(element, "PDU-COLLECTION-TIMEOUT"))
-            runtime_ip_address_configuration = self.getChildElementOptionalLiteral(element, "RUNTIME-IP-ADDRESS-CONFIGURATION")
-            if runtime_ip_address_configuration is not None:
-                ip_enum = RuntimeAddressConfigurationEnum()
-                ip_enum.setValue(runtime_ip_address_configuration.getValue())
-                connection.setRuntimeIpAddressConfiguration(ip_enum)
-        return connection
+    def readSocketConnection(self, element: ET.Element, connection: SocketConnection):
+        runtime_port_configuration = self.getChildElementOptionalLiteral(element, "RUNTIME-PORT-CONFIGURATION")
+        if runtime_port_configuration is not None:
+            enum_value = RuntimeAddressConfigurationEnum()
+            enum_value.setValue(runtime_port_configuration.getValue())
+            connection.setRuntimePortConfiguration(enum_value)
+        connection.setShortLabel(cast(Optional[Identifier], self.getChildElementOptionalLiteral(element, "SHORT-LABEL")))
+        connection.setAllowedIPv6ExtHeadersRef(self.getChildElementOptionalRefType(element, "ALLOWED-I-PV-6-EXT-HEADERS-REF"))
+        connection.setAllowedTcpOptionsRef(self.getChildElementOptionalRefType(element, "ALLOWED-TCP-OPTIONS-REF"))
+        connection.setClientIpAddrFromConnectionRequest(self.getChildElementOptionalBooleanValue(element, "CLIENT-IP-ADDR-FROM-CONNECTION-REQUEST"))
+        connection.setClientPortRef(self.getChildElementOptionalRefType(element, "CLIENT-PORT-REF"))
+        connection.setClientPortFromConnectionRequest(self.getChildElementOptionalBooleanValue(element, "CLIENT-PORT-FROM-CONNECTION-REQUEST"))
+        for pdu in self.getSocketConnectionPdus(element):
+            connection.addPdu(pdu)
+        connection.setPduCollectionMaxBufferSize(self.getChildElementOptionalPositiveInteger(element, "PDU-COLLECTION-MAX-BUFFER-SIZE"))
+        connection.setPduCollectionTimeout(self.getChildElementOptionalTimeValue(element, "PDU-COLLECTION-TIMEOUT"))
+        runtime_ip_address_configuration = self.getChildElementOptionalLiteral(element, "RUNTIME-IP-ADDRESS-CONFIGURATION")
+        if runtime_ip_address_configuration is not None:
+            ip_enum = RuntimeAddressConfigurationEnum()
+            ip_enum.setValue(runtime_ip_address_configuration.getValue())
+            connection.setRuntimeIpAddressConfiguration(ip_enum)
 
     def readSocketConnectionBundleConnections(self, element: ET.Element, bundle: SocketConnectionBundle):
         for child_element in self.findall(element, "BUNDLED-CONNECTIONS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "SOCKET-CONNECTION":
-                bundle.addBundledConnection(self.getSocketConnection(child_element))
+                connection = SocketConnection()
+                self.readSocketConnection(child_element, connection)
+                bundle.addBundledConnection(connection)
             else:
                 self.notImplemented("Unsupported Bundled Connection <%s>" % tag_name)
 
@@ -11820,14 +11825,6 @@ class ARXMLParser(AbstractARXMLParser):
             else:
                 self.notImplemented("Unsupported ConsumedServiceInstances <%s>" % tag_name)
 
-    def getRemotingTechnology(self, element: ET.Element) -> Optional[RemotingTechnology]:
-        technology: Optional[RemotingTechnology] = None
-        child_element = self.find(element, "REMOTING-TECHNOLOGY")
-        if child_element is not None:
-            technology = RemotingTechnology()
-            self.readRemotingTechnology(child_element, technology)
-        return technology
-
     def readRemotingTechnology(self, element: ET.Element, technology: RemotingTechnology):
         self.logger.debug("Read RemotingTechnology")
         self.readARObject(element, technology)
@@ -11844,7 +11841,11 @@ class ARXMLParser(AbstractARXMLParser):
             end_point.setNetworkEndpointRef(self.getChildElementOptionalRefType(child_element, "NETWORK-ENDPOINT-REF"))
             end_point.setPriority(self.getChildElementOptionalPositiveInteger(child_element, "PRIORITY"))
             self.readSocketAddressApplicationEndpointProvidedServiceInstance(child_element, end_point)
-            end_point.setRemotingTechnology(self.getRemotingTechnology(child_element))
+            remoting_technology_element = self.find(child_element, "REMOTING-TECHNOLOGY")
+            if remoting_technology_element is not None:
+                remoting_technology = RemotingTechnology()
+                self.readRemotingTechnology(remoting_technology_element, remoting_technology)
+                end_point.setRemotingTechnology(remoting_technology)
             end_point.setTlsCryptoMappingRef(self.getChildElementOptionalRefType(child_element, "TLS-CRYPTO-MAPPING-REF"))
             end_point.setTpConfiguration(self.getTransportProtocolConfiguration(child_element, "TP-CONFIGURATION"))
 
@@ -11886,7 +11887,9 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, "CONNECTIONS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "SOCKET-CONNECTION":
-                config.addConnection(self.getSocketConnection(child_element))
+                connection = SocketConnection()
+                self.readSocketConnection(child_element, connection)
+                config.addConnection(connection)
             else:
                 self.notImplemented("Unsupported Connection <%s>" % tag_name)
 
@@ -20514,7 +20517,9 @@ class ARXMLParser(AbstractARXMLParser):
             mapping.setSecondDataPrototypeRef(self.getChildElementOptionalRefType(child_element, "SECOND-DATA-PROTOTYPE-REF"))
             mapping.setSecondToFirstDataTransformationRef(self.getChildElementOptionalRefType(child_element, "SECOND-TO-FIRST-DATA-TRANSFORMATION-REF"))
             for sub_element in self.findall(child_element, "SUB-ELEMENT-MAPPINGS/SUB-ELEMENT-MAPPING"):
-                mapping.addSubElementMapping(self.getSubElementMapping(sub_element))
+                sub_element_mapping_obj = SubElementMapping()
+                self.readSubElementMapping(sub_element, sub_element_mapping_obj)
+                mapping.addSubElementMapping(sub_element_mapping_obj)
             for text_table in self.findall(child_element, "TEXT-TABLE-MAPPINGS/TEXT-TABLE-MAPPING"):
                 mapping.addTextTableMapping(self.getTextTableMapping(text_table))
             mappings.append(mapping)
@@ -20540,8 +20545,7 @@ class ARXMLParser(AbstractARXMLParser):
             sub_element_ref.setParameterImplementationDataTypeElement(param_iref)
         return sub_element_ref
 
-    def getSubElementMapping(self, element: ET.Element) -> SubElementMapping:
-        mapping = SubElementMapping()
+    def readSubElementMapping(self, element: ET.Element, mapping: SubElementMapping):
         for ref_element in self.findall(element, "FIRST-ELEMENTS/*"):
             if self.getTagName(ref_element) == "APPLICATION-COMPOSITE-DATA-TYPE-SUB-ELEMENT-REF":
                 mapping.setFirstElement(self.getApplicationCompositeDataTypeSubElementRef(ref_element))
@@ -20558,7 +20562,6 @@ class ARXMLParser(AbstractARXMLParser):
                 self.notImplemented("Unsupported secondElement SubElementRef <%s>" % self.getTagName(ref_element))
         for text_table in self.findall(element, "TEXT-TABLE-MAPPINGS/TEXT-TABLE-MAPPING"):
             mapping.addTextTableMapping(self.getTextTableMapping(text_table))
-        return mapping
 
     def getApplicationCompositeDataTypeSubElementRef(self, element: ET.Element) -> ApplicationCompositeDataTypeSubElementRef:
         sub_element_ref = ApplicationCompositeDataTypeSubElementRef()
@@ -20572,14 +20575,14 @@ class ARXMLParser(AbstractARXMLParser):
         mapping.setIdenticalMapping(self.getChildElementOptionalBooleanValue(element, "IDENTICAL-MAPPING"))
         mapping.setMappingDirection(cast(Optional[MappingDirectionEnum], self.getChildElementOptionalLiteral(element, "MAPPING-DIRECTION")))
         for pair_element in self.findall(element, "VALUE-PAIRS/TEXT-TABLE-VALUE-PAIR"):
-            mapping.addValuePair(self.getTextTableValuePair(pair_element))
+            text_table_value_pair_obj = TextTableValuePair()
+            self.readTextTableValuePair(pair_element, text_table_value_pair_obj)
+            mapping.addValuePair(text_table_value_pair_obj)
         return mapping
 
-    def getTextTableValuePair(self, element: ET.Element) -> TextTableValuePair:
-        value_pair = TextTableValuePair()
+    def readTextTableValuePair(self, element: ET.Element, value_pair: TextTableValuePair):
         value_pair.setFirstValue(self.getChildElementOptionalNumerical(element, "FIRST-VALUE"))
         value_pair.setSecondValue(self.getChildElementOptionalNumerical(element, "SECOND-VALUE"))
-        return value_pair
 
     def readVariableAndParameterInterfaceMapping(self, element: ET.Element, mapping: VariableAndParameterInterfaceMapping):
         # self.logger.debug("Read VariableAndParameterInterfaceMapping %s" % mapping.getShortName())
@@ -22123,7 +22126,9 @@ class ARXMLParser(AbstractARXMLParser):
         mappings_parent = self.find(element, "MAPPINGS")
         if mappings_parent is not None:
             for map_element in self.findall(mappings_parent, "CONSTANT-SPECIFICATION-MAPPING"):
-                mapping = self.getConstantSpecificationMapping(map_element)
+                constant_specification_mapping_obj = ConstantSpecificationMapping()
+                self.readConstantSpecificationMapping(map_element, constant_specification_mapping_obj)
+                mapping = constant_specification_mapping_obj
                 constant_specification_mapping_set.addMapping(mapping)
 
     def readAtpBlueprintMapping(self, element: ET.Element, blueprint_map: AtpBlueprintMapping):
@@ -22319,7 +22324,9 @@ class ARXMLParser(AbstractARXMLParser):
         for blueprint_ref in self.getChildElementRefTypeList(element, "DERIVED-FROM-BLUEPRINT-REFS/DERIVED-FROM-BLUEPRINT-REF"):
             acl_object_set.addDerivedFromBlueprintRef(blueprint_ref)
         for child_element in self.findall(element, "ENGINEERING-OBJECTS/AUTOSAR-ENGINEERING-OBJECT"):
-            acl_object_set.addEngineeringObject(self.getAutosarEngineeringObject(child_element))
+            autosar_engineering_object_obj_4 = AutosarEngineeringObject()
+            self.readAutosarEngineeringObject(child_element, autosar_engineering_object_obj_4)
+            acl_object_set.addEngineeringObject(autosar_engineering_object_obj_4)
         for object_definition_ref in self.getChildElementRefTypeList(element, "OBJECT-DEFINITION-REFS/OBJECT-DEFINITION-REF"):
             acl_object_set.addObjectDefinitionRef(object_definition_ref)
         for object_ref in self.getChildElementRefTypeList(element, "OBJECT-REFS/OBJECT-REF"):

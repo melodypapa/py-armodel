@@ -95,7 +95,9 @@ class TestModeSwitchedAckRoundTrip:
 
         xml_text = ET.tostring(com_spec_element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("MODE-SWITCH-SENDER-COM-SPEC", "MODE-SWITCH-SENDER-COM-SPEC xmlns='http://autosar.org/schema/r4.0'", 1))
-        reloaded = ARXMLParser().getModeSwitchSenderComSpec(reloaded_element)
+        mode_switch_sender_com_spec_obj = ModeSwitchSenderComSpec()
+        ARXMLParser().readModeSwitchSenderComSpec(reloaded_element, mode_switch_sender_com_spec_obj)
+        reloaded = mode_switch_sender_com_spec_obj
         assert reloaded is not None
         reloaded_ack = reloaded.getModeSwitchedAck()
         assert reloaded_ack is not None
@@ -140,6 +142,8 @@ class TestModeSwitchedAckRoundTrip:
 
         xml_text = ET.tostring(com_spec_element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("MODE-SWITCH-SENDER-COM-SPEC", "MODE-SWITCH-SENDER-COM-SPEC xmlns='http://autosar.org/schema/r4.0'", 1))
-        reloaded = ARXMLParser().getModeSwitchSenderComSpec(reloaded_element)
+        mode_switch_sender_com_spec_obj_2 = ModeSwitchSenderComSpec()
+        ARXMLParser().readModeSwitchSenderComSpec(reloaded_element, mode_switch_sender_com_spec_obj_2)
+        reloaded = mode_switch_sender_com_spec_obj_2
         assert reloaded is not None
         assert reloaded.getModeSwitchedAck() is None

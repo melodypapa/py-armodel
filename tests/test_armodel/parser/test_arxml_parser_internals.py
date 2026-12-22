@@ -19,12 +19,16 @@ from armodel.models import (
     AdminData,
     Annotation,
     BswModuleDescription,
+    CompositeNetworkRepresentation,
     DocRevision,
     DocumentationBlock,
     MlFigure,
     RunnableEntity,
     Sdg,
     SdgContents,
+    SwAxisGrouped,
+    SwAxisIndividual,
+    SwCalprmAxis,
     SwDataDefProps,
 )
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
@@ -70,7 +74,9 @@ class TestSdgParsing:
             "<SD GID='MyGroup'>value1</SD>",
             root_tag="SDG",
         )
-        sdg = parser.getSdg(element)
+        sdg_obj = Sdg()
+        parser.readSdg(element, sdg_obj)
+        sdg = sdg_obj
         assert isinstance(sdg, Sdg)
 
     def test_getSdg_with_caption(self, parser):
@@ -78,7 +84,9 @@ class TestSdgParsing:
             "<SDG-CAPTION><SHORT-NAME>Caption1</SHORT-NAME></SDG-CAPTION>",
             root_tag="SDG",
         )
-        sdg = parser.getSdg(element)
+        sdg_obj_2 = Sdg()
+        parser.readSdg(element, sdg_obj_2)
+        sdg = sdg_obj_2
         assert sdg is not None
 
     def test_getSdg_with_nested_sdg(self, parser):
@@ -86,7 +94,9 @@ class TestSdgParsing:
             "<SDG GID='Inner'><SD>x</SD></SDG>",
             root_tag="SDG",
         )
-        sdg = parser.getSdg(element)
+        sdg_obj_3 = Sdg()
+        parser.readSdg(element, sdg_obj_3)
+        sdg = sdg_obj_3
         assert sdg is not None
 
     def test_getSdg_with_sdx_refs(self, parser):
@@ -94,7 +104,9 @@ class TestSdgParsing:
             "<SDX-REF DEST='SOMETHING'>/path/to/ref</SDX-REF>",
             root_tag="SDG",
         )
-        sdg = parser.getSdg(element)
+        sdg_obj_4 = Sdg()
+        parser.readSdg(element, sdg_obj_4)
+        sdg = sdg_obj_4
         assert sdg is not None
 
     def test_readAdminDataSdgs(self, parser):
@@ -764,7 +776,9 @@ class TestSwDataDefPropsHandlers:
             "<SW-MAX-AXIS-POINTS>100</SW-MAX-AXIS-POINTS>" "<SW-MIN-AXIS-POINTS>2</SW-MIN-AXIS-POINTS>",
             root_tag="SW-AXIS-INDIVIDUAL",
         )
-        props = parser.getSwAxisIndividual(element)
+        sw_axis_individual_obj = SwAxisIndividual()
+        parser.readSwAxisIndividual(element, sw_axis_individual_obj)
+        props = sw_axis_individual_obj
         assert props is not None
         assert props.getSwMaxAxisPoints() is not None
         assert props.getSwMinAxisPoints() is not None
@@ -776,7 +790,9 @@ class TestSwDataDefPropsHandlers:
             "<MC-DATA-INSTANCE-REF DEST='MC-DATA-INSTANCE'>/axis/calprm</MC-DATA-INSTANCE-REF>",
             root_tag="SW-AXIS-GROUPED",
         )
-        props = parser.getSwAxisGrouped(element)
+        sw_axis_grouped_obj = SwAxisGrouped()
+        parser.readSwAxisGrouped(element, sw_axis_grouped_obj)
+        props = sw_axis_grouped_obj
         assert props is not None
         assert props.getSharedAxisTypeRef() is not None
         assert props.getSwAxisIndex().getValue() == "1"
@@ -798,7 +814,9 @@ class TestSwDataDefPropsHandlers:
             "</SW-AXIS-INDIVIDUAL>",
             root_tag="SW-CALPRM-AXIS",
         )
-        axis = parser.getSwCalprmAxis(element)
+        sw_calprm_axis_obj = SwCalprmAxis()
+        parser.readSwCalprmAxis(element, sw_calprm_axis_obj)
+        axis = sw_calprm_axis_obj
         props = axis.getSwCalprmAxisTypeProps()
         assert props is not None
         generic = props.getSwAxisGeneric()
@@ -822,7 +840,9 @@ class TestSwDataDefPropsHandlers:
             root_tag="SW-AXIS-INDIVIDUAL",
         )
 
-        props = parser.getSwAxisIndividual(element)
+        sw_axis_individual_obj_2 = SwAxisIndividual()
+        parser.readSwAxisIndividual(element, sw_axis_individual_obj_2)
+        props = sw_axis_individual_obj_2
 
         assert [proxy.getMcDataInstanceVarRef().getValue() for proxy in props.getSwVariableRefs()] == ["/v1", "/v2"]
         assert props.getUnitRef().getValue() == "/units/u"
@@ -832,7 +852,9 @@ class TestSwDataDefPropsHandlers:
             "<SW-AXIS-INDEX>0</SW-AXIS-INDEX>" "<CATEGORY>FIX_AXIS</CATEGORY>" "<SW-AXIS-INDIVIDUAL>" "<SW-MAX-AXIS-POINTS>10</SW-MAX-AXIS-POINTS>" "</SW-AXIS-INDIVIDUAL>",
             root_tag="SW-CALPRM-AXIS",
         )
-        axis = parser.getSwCalprmAxis(element)
+        sw_calprm_axis_obj_2 = SwCalprmAxis()
+        parser.readSwCalprmAxis(element, sw_calprm_axis_obj_2)
+        axis = sw_calprm_axis_obj_2
         assert axis is not None
         assert axis.getSwCalprmAxisTypeProps() is not None
 
@@ -841,7 +863,9 @@ class TestSwDataDefPropsHandlers:
             "<SW-AXIS-INDEX>1</SW-AXIS-INDEX>" "<CATEGORY>FIX_AXIS</CATEGORY>" "<SW-AXIS-GROUPED>" "<SHARED-AXIS-TYPE-REF DEST='SW-AXIS-TYPE'>/axis/shared</SHARED-AXIS-TYPE-REF>" "</SW-AXIS-GROUPED>",
             root_tag="SW-CALPRM-AXIS",
         )
-        axis = parser.getSwCalprmAxis(element)
+        sw_calprm_axis_obj_3 = SwCalprmAxis()
+        parser.readSwCalprmAxis(element, sw_calprm_axis_obj_3)
+        axis = sw_calprm_axis_obj_3
         assert axis is not None
         assert axis.getSwCalprmAxisTypeProps() is not None
 
@@ -856,7 +880,9 @@ class TestSwDataDefPropsHandlers:
             "</SW-AXIS-INDIVIDUAL>",
             root_tag="SW-CALPRM-AXIS",
         )
-        axis = parser.getSwCalprmAxis(element)
+        sw_calprm_axis_obj_4 = SwCalprmAxis()
+        parser.readSwCalprmAxis(element, sw_calprm_axis_obj_4)
+        axis = sw_calprm_axis_obj_4
         props = axis.getSwCalprmAxisTypeProps()
         assert props is not None
         assert props.getMaxGradient() is not None
@@ -869,7 +895,9 @@ class TestSwDataDefPropsHandlers:
             "<SW-AXIS-INDEX>1</SW-AXIS-INDEX>" "<CATEGORY>STD_AXIS</CATEGORY>" "<SW-CALIBRATION-ACCESS>READ-ONLY</SW-CALIBRATION-ACCESS>" "<DISPLAY-FORMAT>%.2f</DISPLAY-FORMAT>",
             root_tag="SW-CALPRM-AXIS",
         )
-        axis = parser.getSwCalprmAxis(element)
+        sw_calprm_axis_obj_5 = SwCalprmAxis()
+        parser.readSwCalprmAxis(element, sw_calprm_axis_obj_5)
+        axis = sw_calprm_axis_obj_5
         assert axis.getSwCalibrationAccess() is not None
         assert axis.getSwCalibrationAccess().getValue() == "READ-ONLY"
         assert axis.getDisplayFormat() is not None
@@ -886,7 +914,9 @@ class TestSwDataDefPropsHandlers:
             "</SW-AXIS-GROUPED>",
             root_tag="SW-CALPRM-AXIS",
         )
-        axis = parser.getSwCalprmAxis(element)
+        sw_calprm_axis_obj_6 = SwCalprmAxis()
+        parser.readSwCalprmAxis(element, sw_calprm_axis_obj_6)
+        axis = sw_calprm_axis_obj_6
         props = axis.getSwCalprmAxisTypeProps()
         assert props is not None
         assert props.getMaxGradient().getValue() == 0.75
@@ -925,7 +955,9 @@ class TestSwDataDefPropsHandlers:
             "</LEAF-ELEMENT-IREF>",
             root_tag="COMPOSITE-NETWORK-REPRESENTATION",
         )
-        rep = parser.getCompositeNetworkRepresentation(element)
+        composite_network_representation_obj = CompositeNetworkRepresentation()
+        parser.readCompositeNetworkRepresentation(element, composite_network_representation_obj)
+        rep = composite_network_representation_obj
         assert rep is not None
         assert rep.getLeafElementIRef() is not None
 
@@ -978,7 +1010,9 @@ class TestSdgDeepHandlers:
             root_tag="SDG",
         )
         element.attrib["GID"] = "MyGroup"
-        sdg = parser.getSdg(element)
+        sdg_obj_5 = Sdg()
+        parser.readSdg(element, sdg_obj_5)
+        sdg = sdg_obj_5
         assert sdg.getGID().getValue() == "MyGroup"
 
     def test_readAdminDataSdgs_nested_sdg(self, parser):

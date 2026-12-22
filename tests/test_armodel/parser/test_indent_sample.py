@@ -28,7 +28,9 @@ class TestIndentSampleParser:
         parser = ARXMLParser()
         element = _indent_sample_element('ITEM-LABEL-POS="NEWLINE" S="CKS"', '<L-2 L="EN">sample1</L-2><L-2 L="DE">sample2</L-2>')
 
-        indent_sample = parser.getIndentSample(element)
+        indent_sample_obj = IndentSample()
+        parser.readIndentSample(element, indent_sample_obj)
+        indent_sample = indent_sample_obj
 
         assert isinstance(indent_sample, IndentSample)
         assert indent_sample.getItemLabelPos().getValue() == ItemLabelPosEnum.NEWLINE
@@ -39,7 +41,8 @@ class TestIndentSampleParser:
         """An empty <INDENT-SAMPLE/> reads with itemLabelPos unset and an empty L-2 list (both are minOccurs=0 in the XSD)."""
         parser = ARXMLParser()
 
-        indent_sample = parser.getIndentSample(_indent_sample_element())
+        indent_sample = IndentSample()
+        parser.readIndentSample(_indent_sample_element(), indent_sample)
 
         assert isinstance(indent_sample, IndentSample)
         assert indent_sample.getItemLabelPos() is None

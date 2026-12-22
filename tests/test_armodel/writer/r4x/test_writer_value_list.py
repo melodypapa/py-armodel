@@ -125,8 +125,10 @@ def test_sw_arraysize_vf_round_trip_preserves_order(writer, parser):
     parent = _parent()
     writer.writeSwValueCont(parent, cont)
 
-    reloaded_cont = parser.getSwValueCont(_namespaced(parent))
-    assert reloaded_cont is not None
+    cont_element = parser.find(_namespaced(parent), "SW-VALUE-CONT")
+    assert cont_element is not None
+    reloaded_cont = SwValueCont()
+    parser.readSwValueCont(cont_element, reloaded_cont)
     reloaded = reloaded_cont.getSwArraysize()
     assert reloaded is not None
     vfs = reloaded.getVfs()

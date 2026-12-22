@@ -114,7 +114,9 @@ class TestParameterRequireComSpecRoundTrip:
 
         xml_text = ET.tostring(element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("PARAMETER-REQUIRE-COM-SPEC", "PARAMETER-REQUIRE-COM-SPEC xmlns='http://autosar.org/schema/r4.0'", 1))
-        reloaded = ARXMLParser().getParameterRequireComSpec(reloaded_element)
+        parameter_require_com_spec_obj = ParameterRequireComSpec()
+        ARXMLParser().readParameterRequireComSpec(reloaded_element, parameter_require_com_spec_obj)
+        reloaded = parameter_require_com_spec_obj
         assert reloaded is not None
         assert isinstance(reloaded.getInitValue(), TextValueSpecification)
         assert reloaded.getInitValue().getValue().getValue() == "0"
@@ -141,7 +143,9 @@ class TestParameterRequireComSpecRoundTrip:
 
         xml_text = ET.tostring(element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("PARAMETER-REQUIRE-COM-SPEC", "PARAMETER-REQUIRE-COM-SPEC xmlns='http://autosar.org/schema/r4.0'", 1))
-        reloaded = ARXMLParser().getParameterRequireComSpec(reloaded_element)
+        parameter_require_com_spec_obj_2 = ParameterRequireComSpec()
+        ARXMLParser().readParameterRequireComSpec(reloaded_element, parameter_require_com_spec_obj_2)
+        reloaded = parameter_require_com_spec_obj_2
         assert reloaded is not None
         assert reloaded.getChecksum() is not None
         assert reloaded.getChecksum().getValue() == "abc123"

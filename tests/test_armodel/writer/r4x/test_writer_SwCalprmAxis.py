@@ -248,7 +248,9 @@ class TestWriteSwAxisGeneric:
         assert param_el.find("VF").text == "1.5"
 
         wrapped = ET.fromstring("<WRAP xmlns='http://autosar.org/schema/r4.0'>%s</WRAP>" % ET.tostring(generic_el, encoding="unicode"))
-        reparsed = ARXMLParser().getSwAxisGeneric(wrapped[0])
+        sw_axis_generic_obj = SwAxisGeneric()
+        ARXMLParser().readSwAxisGeneric(wrapped[0], sw_axis_generic_obj)
+        reparsed = sw_axis_generic_obj
         assert reparsed is not None
         assert reparsed.getSwAxisTypeRef().getValue() == "/axis/types/fixed"
         reparsed_params = reparsed.getSwGenericAxisParams()
@@ -273,6 +275,8 @@ class TestWriteSwAxisGeneric:
         assert generic_el.find("SW-GENERIC-AXIS-PARAMS") is None
 
         wrapped = ET.fromstring("<WRAP xmlns='http://autosar.org/schema/r4.0'>%s</WRAP>" % ET.tostring(generic_el, encoding="unicode"))
-        reparsed = ARXMLParser().getSwAxisGeneric(wrapped[0])
+        sw_axis_generic_obj_2 = SwAxisGeneric()
+        ARXMLParser().readSwAxisGeneric(wrapped[0], sw_axis_generic_obj_2)
+        reparsed = sw_axis_generic_obj_2
         assert reparsed.getSwAxisTypeRef().getValue() == "/axis/types/fixed"
         assert reparsed.getSwGenericAxisParams() == []

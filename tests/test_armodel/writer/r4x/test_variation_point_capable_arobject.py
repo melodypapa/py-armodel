@@ -233,7 +233,9 @@ class TestVariationPointCapableARObjectRoundTrip:
         xml_text = ET.tostring(element, encoding="unicode")
         reloaded_element = ET.fromstring(xml_text.replace("MODE-SWITCH-EVENT-TRIGGERED-ACTIVITY", "MODE-SWITCH-EVENT-TRIGGERED-ACTIVITY xmlns='http://autosar.org/schema/r4.0'", 1))
 
-        reloaded = ARXMLParser().getModeSwitchEventTriggeredActivity(reloaded_element)
+        mode_switch_event_triggered_activity_obj = ModeSwitchEventTriggeredActivity()
+        ARXMLParser().readModeSwitchEventTriggeredActivity(reloaded_element, mode_switch_event_triggered_activity_obj)
+        reloaded = mode_switch_event_triggered_activity_obj
 
         assert reloaded.getVariationPoint() is not None
         assert reloaded.getVariationPoint().getShortLabel().getValue() == "vp1"

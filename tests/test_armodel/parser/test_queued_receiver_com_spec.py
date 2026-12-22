@@ -24,7 +24,9 @@ class TestGetQueuedReceiverComSpec:
     def test_own_element_field_value(self, parser):
         """Test that QUEUE-LENGTH is read as a spec-typed PositiveInteger with its value."""
         element = _snip("<QUEUE-LENGTH>5</QUEUE-LENGTH>", root_tag="QUEUED-RECEIVER-COM-SPEC")
-        result = parser.getQueuedReceiverComSpec(element)
+        queued_receiver_com_spec_obj = QueuedReceiverComSpec()
+        parser.readQueuedReceiverComSpec(element, queued_receiver_com_spec_obj)
+        result = queued_receiver_com_spec_obj
         assert result is not None
         assert isinstance(result.getQueueLength(), PositiveInteger)
         assert result.getQueueLength().getValue() == 5
@@ -38,7 +40,9 @@ class TestGetQueuedReceiverComSpec:
             """,
             root_tag="QUEUED-RECEIVER-COM-SPEC",
         )
-        result = parser.getQueuedReceiverComSpec(element)
+        queued_receiver_com_spec_obj_2 = QueuedReceiverComSpec()
+        parser.readQueuedReceiverComSpec(element, queued_receiver_com_spec_obj_2)
+        result = queued_receiver_com_spec_obj_2
         assert result is not None
         assert result.getDataElementRef() is not None
         assert result.getDataElementRef().getValue() == "/pkg/Interface/Data"
@@ -49,14 +53,18 @@ class TestGetQueuedReceiverComSpec:
     def test_empty_element(self, parser):
         """Test that an empty QUEUED-RECEIVER-COM-SPEC element yields an instance with queueLength None."""
         element = _snip("", root_tag="QUEUED-RECEIVER-COM-SPEC")
-        result = parser.getQueuedReceiverComSpec(element)
+        queued_receiver_com_spec_obj_3 = QueuedReceiverComSpec()
+        parser.readQueuedReceiverComSpec(element, queued_receiver_com_spec_obj_3)
+        result = queued_receiver_com_spec_obj_3
         assert result is not None
         assert result.getQueueLength() is None
 
     def test_ar_object_attributes_read(self, parser):
         """Test that the ARObject base attributes (S checksum, T timestamp) are read."""
         element = ET.fromstring('<QUEUED-RECEIVER-COM-SPEC xmlns="http://autosar.org/schema/r4.0" S="abc123" T="2024-01-01T12:00:00+00:00"><QUEUE-LENGTH>5</QUEUE-LENGTH></QUEUED-RECEIVER-COM-SPEC>')
-        result = parser.getQueuedReceiverComSpec(element)
+        queued_receiver_com_spec_obj_4 = QueuedReceiverComSpec()
+        parser.readQueuedReceiverComSpec(element, queued_receiver_com_spec_obj_4)
+        result = queued_receiver_com_spec_obj_4
         assert result is not None
         assert result.getChecksum() is not None
         assert result.getChecksum().getValue() == "abc123"
@@ -67,15 +75,13 @@ class TestGetQueuedReceiverComSpec:
         AUTOSAR.getInstance().setARRelease("R23-11")
         app = ApplicationSwComponentType(parent=_autosar_root(), short_name="App")
         r_port = app.createRPortPrototype("RPort")
-        element = _snip(
-            """
+        element = _snip("""
             <REQUIRED-COM-SPECS>
                 <QUEUED-RECEIVER-COM-SPEC>
                     <QUEUE-LENGTH>5</QUEUE-LENGTH>
                 </QUEUED-RECEIVER-COM-SPEC>
             </REQUIRED-COM-SPECS>
-            """
-        )
+            """)
         parser.readRequiredComSpec(element, r_port)
         specs = r_port.getRequiredComSpecs()
         assert len(specs) == 1
