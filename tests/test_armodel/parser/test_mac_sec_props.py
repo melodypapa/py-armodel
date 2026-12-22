@@ -95,10 +95,11 @@ class TestReadMacSecProps:
         assert props.getOnFailPermissiveModeTimeout() is None
         assert props.getSakRekeyTimeSpan() is None
 
-    def test_get_mac_sec_props_helper(self):
+    def test_read_mac_sec_props_helper(self):
         parser = ARXMLParser(options={"warning": True})
         element = _snip(_full_inner())
-        props = parser.getMacSecProps(element)
+        props = MacSecProps()
+        parser.readMacSecProps(element, props)
 
         assert props is not None
         assert props.getAutoStart().getValue() is True

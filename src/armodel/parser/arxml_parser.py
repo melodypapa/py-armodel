@@ -7680,15 +7680,6 @@ class ARXMLParser(AbstractARXMLParser):
         if "TITLE" in element.attrib:
             area.setTitle(String().setValue(element.attrib["TITLE"]))
 
-    def getArea(self, element: ET.Element, key: str) -> Optional[Area]:
-        child_element = self.find(element, key)
-        if child_element is None:
-            return None
-
-        area = Area()
-        self.readArea(child_element, area)
-        return area
-
     def readMap(self, element: ET.Element, map_obj: Map):
         self.readARObject(element, map_obj)
         for child_element in self.findall(element, "AREA"):
@@ -7722,15 +7713,6 @@ class ARXMLParser(AbstractARXMLParser):
         if "TITLE" in element.attrib:
             map_obj.setTitle(String().setValue(element.attrib["TITLE"]))
 
-    def getMap(self, element: ET.Element, key: str) -> Optional[Map]:
-        child_element = self.find(element, key)
-        if child_element is None:
-            return None
-
-        map_obj = Map()
-        self.readMap(child_element, map_obj)
-        return map_obj
-
     def getUrl(self, element: ET.Element, key: str) -> Optional[Url]:
         child_element = self.find(element, key)
         if child_element is None:
@@ -7749,15 +7731,11 @@ class ARXMLParser(AbstractARXMLParser):
         if "L" in element.attrib:
             graphic.setL(cast(Optional[LEnum], element.attrib["L"]))  # noqa E741
         graphic.setGraphic(self.getGraphic(element, "GRAPHIC"))
-        graphic.setMap(self.getMap(element, "MAP"))
-
-    def getLGraphic(self, element: ET.Element, key: str) -> Optional[LGraphic]:
-        graphic = None
-        child_element = self.find(element, key)
-        if child_element is not None:
-            graphic = LGraphic()
-            self.readLGraphic(child_element, graphic)
-        return graphic
+        map_element = self.find(element, "MAP")
+        if map_element is not None:
+            map_obj = Map()
+            self.readMap(map_element, map_obj)
+            graphic.setMap(map_obj)
 
     def readMlFigureLGraphics(self, element: ET.Element, figure: MlFigure):
         for child_element in self.findall(element, "L-GRAPHIC"):
@@ -16824,15 +16802,12 @@ class ARXMLParser(AbstractARXMLParser):
         child_element = self.find(element, key)
         if child_element is not None:
             configuration = CanControllerConfiguration()
-            self.readCanControllerConfiguration(child_element, configuration)
+            self.readAbstractCanCommunicationControllerAttributes(child_element, configuration)
+            configuration.setPropSeg(self.getChildElementOptionalIntegerValue(child_element, "PROP-SEG"))
+            configuration.setSyncJumpWidth(self.getChildElementOptionalIntegerValue(child_element, "SYNC-JUMP-WIDTH"))
+            configuration.setTimeSeg1(self.getChildElementOptionalIntegerValue(child_element, "TIME-SEG-1"))
+            configuration.setTimeSeg2(self.getChildElementOptionalIntegerValue(child_element, "TIME-SEG-2"))
         return configuration
-
-    def readCanControllerConfiguration(self, element: ET.Element, configuration: CanControllerConfiguration):
-        self.readAbstractCanCommunicationControllerAttributes(element, configuration)
-        configuration.setPropSeg(self.getChildElementOptionalIntegerValue(element, "PROP-SEG"))
-        configuration.setSyncJumpWidth(self.getChildElementOptionalIntegerValue(element, "SYNC-JUMP-WIDTH"))
-        configuration.setTimeSeg1(self.getChildElementOptionalIntegerValue(element, "TIME-SEG-1"))
-        configuration.setTimeSeg2(self.getChildElementOptionalIntegerValue(element, "TIME-SEG-2"))
 
     def getCanControllerXlConfigurationRequirements(self, element: ET.Element, key: str) -> Optional[CanControllerXlConfigurationRequirements]:
         requirements = None
@@ -16892,9 +16867,7 @@ class ARXMLParser(AbstractARXMLParser):
                 self.readCanControllerConfigurationRequirements(child_element, requirements)
                 controller.setCanControllerAttributes(requirements)
             elif tag_name == "CAN-CONTROLLER-CONFIGURATION":
-                configuration = CanControllerConfiguration()
-                self.readCanControllerConfiguration(child_element, configuration)
-                controller.setCanControllerAttributes(configuration)
+                controller.setCanControllerAttributes(self.getCanControllerConfiguration(element, "CAN-CONTROLLER-ATTRIBUTES/CAN-CONTROLLER-CONFIGURATION"))
             else:
                 self.notImplemented("Unsupported CanControllerAttributes <%s>" % tag_name)
 
@@ -17054,14 +17027,6 @@ class ARXMLParser(AbstractARXMLParser):
         policy.setTimeInterval(self.getChildElementOptionalTimeValue(element, "TIME-INTERVAL"))
         for ref in self.getChildElementRefTypeList(element, "V-LAN-REFS/V-LAN-REF"):
             policy.addVlanRef(ref)
-
-    def getPlcaProps(self, element: ET.Element, key: str) -> Optional[PlcaProps]:
-        props = None
-        child_element = self.find(element, key)
-        if child_element is not None:
-            props = PlcaProps()
-            self.readPlcaProps(child_element, props)
-        return props
 
     def readPlcaProps(self, element: ET.Element, props: PlcaProps):
         self.readARObject(element, props)
@@ -17692,13 +17657,6 @@ class ARXMLParser(AbstractARXMLParser):
             participant.setCryptoAlgoConfig(config)
         participant.setSakRef(self.getChildElementOptionalRefType(element, "SAK-REF"))
 
-    def getMacSecLocalKayProps(self, element: ET.Element) -> Optional[MacSecLocalKayProps]:
-        props = None
-        if element is not None:
-            props = MacSecLocalKayProps()
-            self.readMacSecLocalKayProps(element, props)
-        return props
-
     def readMacSecLocalKayProps(self, element: ET.Element, props: MacSecLocalKayProps):
         self.readARObject(element, props)
         props.setDestinationMacAddress(self.getChildElementOptionalMacAddressString(element, "DESTINATION-MAC-ADDRESS"))
@@ -17713,17 +17671,14 @@ class ARXMLParser(AbstractARXMLParser):
             props.setRole(e)
         props.setSourceMacAddress(self.getChildElementOptionalMacAddressString(element, "SOURCE-MAC-ADDRESS"))
 
-    def getMacSecProps(self, element: ET.Element) -> Optional[MacSecProps]:
-        props = None
-        if element is not None:
-            props = MacSecProps()
-            self.readMacSecProps(element, props)
-        return props
-
     def readMacSecProps(self, element: ET.Element, props: MacSecProps):
         self.readARObject(element, props)
         props.setAutoStart(self.getChildElementOptionalBooleanValue(element, "AUTO-START"))
-        props.setMacSecKayConfig(self.getMacSecLocalKayProps(cast(ET.Element, self.find(element, "MAC-SEC-KAY-CONFIG"))))
+        kay_config_element = self.find(element, "MAC-SEC-KAY-CONFIG")
+        if kay_config_element is not None:
+            kay_config = MacSecLocalKayProps()
+            self.readMacSecLocalKayProps(kay_config_element, kay_config)
+            props.setMacSecKayConfig(kay_config)
         on_fail_permissive_mode = self.getChildElementOptionalLiteral(element, "ON-FAIL-PERMISSIVE-MODE")
         if on_fail_permissive_mode is not None:
             e = MacSecFailPermissiveModeEnum()
@@ -17888,11 +17843,15 @@ class ARXMLParser(AbstractARXMLParser):
             e.setValue(connection_negotiation_behavior.getValue())
             port.setConnectionNegotiationBehavior(cast(Optional[EthernetConnectionNegotiationEnum], e))
         port.setCouplingPortDetails(self.getCouplingPortDetails(element, "COUPLING-PORT-DETAILS"))
-        port.setPlcaProps(self.getPlcaProps(element, "PLCA-PROPS"))
+        plca_props_element = self.find(element, "PLCA-PROPS")
+        if plca_props_element is not None:
+            plca_props = PlcaProps()
+            self.readPlcaProps(plca_props_element, plca_props)
+            port.setPlcaProps(plca_props)
         for child_element in self.findall(element, "MAC-SEC-PROPSS/MAC-SEC-PROPS"):
-            props = self.getMacSecProps(child_element)
-            if props is not None:
-                port.addMacSecProps(props)
+            props = MacSecProps()
+            self.readMacSecProps(child_element, props)
+            port.addMacSecProps(props)
         coupling_port_role = self.getChildElementOptionalLiteral(element, "COUPLING-PORT-ROLE")
         if coupling_port_role is not None:
             e = CouplingPortRoleEnum()
@@ -18703,18 +18662,15 @@ class ARXMLParser(AbstractARXMLParser):
             instance_ref = self.getAnyInstanceRefFromElement(child_element)
         return instance_ref
 
-    def readAnyInstanceRef(self, element: ET.Element, instance_ref: AnyInstanceRef) -> AnyInstanceRef:
-        self.readARObject(element, instance_ref)
-        self.readVariationPointCapable(element, instance_ref)
-        instance_ref.setBaseRef(self.getChildElementOptionalRefType(element, "BASE-REF"))
-        for ref in self.getChildElementRefTypeList(element, "CONTEXT-ELEMENT-REF"):
-            instance_ref.addContextElementRef(ref)
-        instance_ref.setTargetRef(self.getChildElementOptionalRefType(element, "TARGET-REF"))
-        return instance_ref
-
     def getAnyInstanceRefFromElement(self, child_element: ET.Element) -> AnyInstanceRef:
         instance_ref = AnyInstanceRef()
-        return self.readAnyInstanceRef(child_element, instance_ref)
+        self.readARObject(child_element, instance_ref)
+        self.readVariationPointCapable(child_element, instance_ref)
+        instance_ref.setBaseRef(self.getChildElementOptionalRefType(child_element, "BASE-REF"))
+        for ref in self.getChildElementRefTypeList(child_element, "CONTEXT-ELEMENT-REF"):
+            instance_ref.addContextElementRef(ref)
+        instance_ref.setTargetRef(self.getChildElementOptionalRefType(child_element, "TARGET-REF"))
+        return instance_ref
 
     def readEcucInstanceReferenceValue(self, element: ET.Element, value: EcucInstanceReferenceValue):
         self.readEcucAbstractReferenceValue(element, value)
@@ -19129,28 +19085,12 @@ class ARXMLParser(AbstractARXMLParser):
             self.readIPduTiming(child_element, timing)
         return timing
 
-    def getSignalIPduCounter(self, element: ET.Element) -> Optional[SignalIPduCounter]:
-        counter = None
-        child_element = self.find(element, "PDU-COUNTERS/SIGNAL-I-PDU-COUNTER")
-        if child_element is not None:
-            counter = SignalIPduCounter()
-            self.readSignalIPduCounter(child_element, counter)
-        return counter
-
     def readSignalIPduCounter(self, element: ET.Element, counter: SignalIPduCounter):
         self.logger.debug("Read SignalIPduCounter")
         self.readARObject(element, counter)
         counter.setPduCounterSize(self.getChildElementOptionalIntegerValue(element, "PDU-COUNTER-SIZE"))
         counter.setPduCounterStartPosition(self.getChildElementOptionalIntegerValue(element, "PDU-COUNTER-START-POSITION"))
         counter.setPduCounterThreshold(self.getChildElementOptionalIntegerValue(element, "PDU-COUNTER-THRESHOLD"))
-
-    def getSignalIPduReplication(self, element: ET.Element) -> Optional[SignalIPduReplication]:
-        replication = None
-        child_element = self.find(element, "PDU-REPLICATIONS/SIGNAL-I-PDU-REPLICATION")
-        if child_element is not None:
-            replication = SignalIPduReplication()
-            self.readSignalIPduReplication(child_element, replication)
-        return replication
 
     def readSignalIPduReplication(self, element: ET.Element, replication: SignalIPduReplication):
         self.logger.debug("Read SignalIPduReplication")
@@ -19201,8 +19141,16 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIPdu(element, ipdu)
         ipdu.setIPduTimingSpecification(self.getISignalIPduIPduTimingSpecification(element))
         self.readISignalToPduMappings(element, ipdu)
-        ipdu.setPduCounter(self.getSignalIPduCounter(element))
-        ipdu.setPduReplication(self.getSignalIPduReplication(element))
+        counter_element = self.find(element, "PDU-COUNTERS/SIGNAL-I-PDU-COUNTER")
+        if counter_element is not None:
+            counter = SignalIPduCounter()
+            self.readSignalIPduCounter(counter_element, counter)
+            ipdu.setPduCounter(counter)
+        replication_element = self.find(element, "PDU-REPLICATIONS/SIGNAL-I-PDU-REPLICATION")
+        if replication_element is not None:
+            replication = SignalIPduReplication()
+            self.readSignalIPduReplication(replication_element, replication)
+            ipdu.setPduReplication(replication)
         ipdu.setUnusedBitPattern(self.getChildElementOptionalIntegerValue(element, "UNUSED-BIT-PATTERN"))
 
     def getISignalIPduRefs(self, element: ET.Element) -> Optional[List[RefType]]:

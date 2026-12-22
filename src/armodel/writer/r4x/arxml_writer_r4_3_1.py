@@ -572,8 +572,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         if len(props_list) > 0:
             self.logger.warning("%s is marked removed in %s; not written", "MAC-SEC-PROPSS", "R4.3.1")
         self.setChildElementOptionalLiteral(child_element, "PHYSICAL-LAYER-TYPE", port.getPhysicalLayerType())
-        if port.getPlcaProps() is not None:
-            self.logger.warning("%s is marked removed in %s; not written", "PLCA-PROPS", "R4.3.1")
+        self.writePlcaProps(child_element, port.getPlcaProps())
         refs = port.getPncMappingRefs()
         if len(refs) > 0:
             refs_element = ET.SubElement(child_element, "PNC-MAPPING-REFS")

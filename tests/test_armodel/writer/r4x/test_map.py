@@ -37,10 +37,10 @@ def _build_full_map() -> Map:
 
 
 class TestMapWriter:
-    def test_set_map_writes_attributes_and_area_children(self):
+    def test_write_map_writes_attributes_and_area_children(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setMap(element, "MAP", _build_full_map())
+        ARXMLWriterR4_0_3().writeMap(element, _build_full_map())
 
         written = element.find("MAP")
         assert written is not None
@@ -65,32 +65,33 @@ class TestMapWriter:
         assert areas[1].attrib["SHAPE"] == "CIRCLE"
         assert areas[1].attrib["ALT"] == "second"
 
-    def test_set_map_omits_unset_members(self):
+    def test_write_map_omits_unset_members(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setMap(element, "MAP", Map())
+        ARXMLWriterR4_0_3().writeMap(element, Map())
 
         written = element.find("MAP")
         assert written is not None
         assert written.attrib == {}
         assert written.findall("AREA") == []
 
-    def test_set_map_none_is_noop(self):
+    def test_write_map_none_is_noop(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setMap(element, "MAP", None)
+        ARXMLWriterR4_0_3().writeMap(element, None)
 
         assert element.find("MAP") is None
 
     def test_map_write_read_roundtrip(self):
         writer_element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setMap(writer_element, "MAP", _build_full_map())
+        ARXMLWriterR4_0_3().writeMap(writer_element, _build_full_map())
 
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         xml_bytes = ET.tostring(writer_element, encoding="unicode")
         parsed = ET.fromstring(xml_bytes)
 
-        map_obj = ARXMLParser().getMap(parsed, "MAP")
+        map_obj = Map()
+        ARXMLParser().readMap(parsed[0], map_obj)
 
         assert map_obj.getClass().getValue() == "c1 c2"
         assert map_obj.getName().getValue() == "map1"

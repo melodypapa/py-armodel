@@ -2,11 +2,12 @@
 
 import xml.etree.ElementTree as ET
 
+from armodel.models.M2.MSR.Documentation.BlockElements.Figure import Map
 from armodel.parser.arxml_parser import ARXMLParser
 
 
 class TestMapParser:
-    def test_get_map_reads_attributes_and_area_children(self):
+    def test_read_map_reads_attributes_and_area_children(self):
         parser = ARXMLParser()
         element = ET.fromstring(
             '<PARENT xmlns="http://autosar.org/schema/r4.0">'
@@ -18,8 +19,9 @@ class TestMapParser:
             '<AREA SHAPE="CIRCLE" COORDS="5,5,2" ALT="second"/>'
             "</MAP></PARENT>"
         )
+        map_obj = Map()
 
-        map_obj = parser.getMap(element, "MAP")
+        parser.readMap(element[0], map_obj)
 
         assert map_obj.getChecksum().getValue() == "checksum"
         assert map_obj.getTimestamp().getValue() == "2024-01-01"
@@ -44,18 +46,12 @@ class TestMapParser:
         assert areas[1].getShape().getValue() == "CIRCLE"
         assert areas[1].getAlt().getValue() == "second"
 
-    def test_get_map_empty_returns_object_without_areas(self):
+    def test_read_map_empty_leaves_members_unset(self):
         parser = ARXMLParser()
         element = ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0"><MAP/></PARENT>')
+        map_obj = Map()
 
-        map_obj = parser.getMap(element, "MAP")
+        parser.readMap(element[0], map_obj)
 
-        assert map_obj is not None
         assert map_obj.getAreas() == []
         assert map_obj.getClass() is None
-
-    def test_get_map_missing_returns_none(self):
-        parser = ARXMLParser()
-        element = ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0"/>')
-
-        assert parser.getMap(element, "MAP") is None

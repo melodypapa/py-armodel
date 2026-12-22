@@ -47,9 +47,9 @@ def parser():
     return ARXMLParser()
 
 
-def _ns_wrap(parent):
-    """Serialize the dummy PARENT's child under the AUTOSAR namespace and return that child."""
-    return ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, ET.tostring(parent).decode("utf-8")))[0][0]
+def _ns_root(parent):
+    """Serialize the dummy PARENT under the AUTOSAR namespace and return the AUTOSAR root."""
+    return ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, ET.tostring(parent).decode("utf-8")))
 
 
 def _full_instance_ref():
@@ -67,13 +67,12 @@ class TestAnyInstanceRefReadWrite:
         iref = _full_instance_ref()
 
         parent = ET.Element("PARENT")
-        iref_element = ET.SubElement(parent, "VALUE-IREF")
-        writer.writeAnyInstanceRef(iref_element, iref)
+        writer.setAnyInstanceRef(parent, "VALUE-IREF", iref)
+        iref_element = parent.find("VALUE-IREF")
 
         assert [child.tag for child in iref_element] == ["CONTEXT-ELEMENT-REF", "CONTEXT-ELEMENT-REF", "TARGET-REF"]
 
-        reloaded = AnyInstanceRef()
-        parser.readAnyInstanceRef(_ns_wrap(parent), reloaded)
+        reloaded = parser.getAnyInstanceRef(_ns_root(parent)[0], "VALUE-IREF")
 
         assert reloaded.getBaseRef() is None
         assert [ref.getValue() for ref in reloaded.getContextElementRefs()] == ["/Pkg/Base/Step1", "/Pkg/Base/Step2"]
@@ -86,12 +85,11 @@ class TestAnyInstanceRefReadWrite:
         iref.setTargetRef(RefType().setValue("/Pkg/Target").setDest("R-PORT-PROTOTYPE"))
 
         parent = ET.Element("PARENT")
-        iref_element = ET.SubElement(parent, "VALUE-IREF")
-        writer.writeAnyInstanceRef(iref_element, iref)
+        writer.setAnyInstanceRef(parent, "VALUE-IREF", iref)
+        iref_element = parent.find("VALUE-IREF")
         assert [child.tag for child in iref_element] == ["TARGET-REF"]
 
-        reloaded = AnyInstanceRef()
-        parser.readAnyInstanceRef(_ns_wrap(parent), reloaded)
+        reloaded = parser.getAnyInstanceRef(_ns_root(parent)[0], "VALUE-IREF")
         assert reloaded.getTargetRef().getValue() == "/Pkg/Target"
         assert reloaded.getBaseRef() is None
         assert reloaded.getContextElementRefs() == []
@@ -103,12 +101,11 @@ class TestAnyInstanceRefReadWrite:
         iref.setChecksum(String().setValue("csum-1"))
 
         parent = ET.Element("PARENT")
-        iref_element = ET.SubElement(parent, "VALUE-IREF")
-        writer.writeAnyInstanceRef(iref_element, iref)
+        writer.setAnyInstanceRef(parent, "VALUE-IREF", iref)
+        iref_element = parent.find("VALUE-IREF")
         assert iref_element.attrib.get("S") == "csum-1"
 
-        reloaded = AnyInstanceRef()
-        parser.readAnyInstanceRef(_ns_wrap(parent), reloaded)
+        reloaded = parser.getAnyInstanceRef(_ns_root(parent)[0], "VALUE-IREF")
         assert reloaded.getChecksum().getValue() == "csum-1"
 
     def test_variation_point_round_trips(self, writer, parser):
@@ -119,16 +116,15 @@ class TestAnyInstanceRefReadWrite:
         iref.setVariationPoint(variation_point)
 
         parent = ET.Element("PARENT")
-        iref_element = ET.SubElement(parent, "VALUE-IREF")
-        writer.writeAnyInstanceRef(iref_element, iref)
+        writer.setAnyInstanceRef(parent, "VALUE-IREF", iref)
+        iref_element = parent.find("VALUE-IREF")
 
         serialized = ET.tostring(parent).decode("utf-8")
         assert "<VARIATION-POINT" in serialized
         # sequenceOffset 10000 keeps VARIATION-POINT last
         assert [child.tag for child in iref_element][-1] == "VARIATION-POINT"
 
-        reloaded = AnyInstanceRef()
-        parser.readAnyInstanceRef(_ns_wrap(parent), reloaded)
+        reloaded = parser.getAnyInstanceRef(_ns_root(parent)[0], "VALUE-IREF")
         assert reloaded.getVariationPoint() is not None
         assert reloaded.getVariationPoint().getShortLabel().getValue() == "VP"
 
@@ -137,12 +133,10 @@ class TestAnyInstanceRefReadWrite:
         iref = _full_instance_ref()
 
         parent = ET.Element("PARENT")
-        iref_element = ET.SubElement(parent, "VALUE-IREF")
-        writer.writeAnyInstanceRef(iref_element, iref)
+        writer.setAnyInstanceRef(parent, "VALUE-IREF", iref)
         assert "<VARIATION-POINT" not in ET.tostring(parent).decode("utf-8")
 
-        reloaded = AnyInstanceRef()
-        parser.readAnyInstanceRef(_ns_wrap(parent), reloaded)
+        reloaded = parser.getAnyInstanceRef(_ns_root(parent)[0], "VALUE-IREF")
         assert reloaded.getVariationPoint() is None
 
     def test_incoming_variation_point_is_read(self, parser):
@@ -152,7 +146,6 @@ class TestAnyInstanceRefReadWrite:
             "<TARGET-REF DEST='R-PORT-PROTOTYPE'>/Pkg/Target</TARGET-REF>"
             "<VARIATION-POINT><SHORT-LABEL>VP</SHORT-LABEL></VARIATION-POINT></VALUE-IREF></AUTOSAR>" % NS
         )
-        reloaded = AnyInstanceRef()
-        parser.readAnyInstanceRef(ET.fromstring(raw)[0], reloaded)
+        reloaded = parser.getAnyInstanceRef(ET.fromstring(raw), "VALUE-IREF")
         assert reloaded.getVariationPoint() is not None
         assert reloaded.getVariationPoint().getShortLabel().getValue() == "VP"

@@ -21,10 +21,10 @@ def _build_full_l_graphic() -> LGraphic:
 
 
 class TestLGraphicWriter:
-    def test_set_l_graphic_writes_attributes_and_children(self):
+    def test_write_l_graphic_writes_attributes_and_children(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setLGraphic(element, "L-GRAPHIC", _build_full_l_graphic())
+        ARXMLWriterR4_0_3().writeLGraphic(element, _build_full_l_graphic())
 
         written = element.find("L-GRAPHIC")
         assert written is not None
@@ -38,10 +38,10 @@ class TestLGraphicWriter:
         # XSD sequenceOffset: GRAPHIC (20) before MAP (30)
         assert list(child.tag for child in written) == ["GRAPHIC", "MAP"]
 
-    def test_set_l_graphic_omits_unset_members(self):
+    def test_write_l_graphic_omits_unset_members(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setLGraphic(element, "L-GRAPHIC", LGraphic())
+        ARXMLWriterR4_0_3().writeLGraphic(element, LGraphic())
 
         written = element.find("L-GRAPHIC")
         assert written is not None
@@ -49,22 +49,23 @@ class TestLGraphicWriter:
         assert written.find("GRAPHIC") is None
         assert written.find("MAP") is None
 
-    def test_set_l_graphic_none_is_noop(self):
+    def test_write_l_graphic_none_is_noop(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setLGraphic(element, "L-GRAPHIC", None)
+        ARXMLWriterR4_0_3().writeLGraphic(element, None)
 
         assert element.find("L-GRAPHIC") is None
 
     def test_l_graphic_write_read_roundtrip(self):
         writer_element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setLGraphic(writer_element, "L-GRAPHIC", _build_full_l_graphic())
+        ARXMLWriterR4_0_3().writeLGraphic(writer_element, _build_full_l_graphic())
 
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         xml_bytes = ET.tostring(writer_element, encoding="unicode")
         parsed = ET.fromstring(xml_bytes)
 
-        l_graphic = ARXMLParser().getLGraphic(parsed, "L-GRAPHIC")
+        l_graphic = LGraphic()
+        ARXMLParser().readLGraphic(parsed[0], l_graphic)
 
         assert l_graphic.getL() == "en"
         assert l_graphic.getGraphic().getFilename().getValue() == "image.png"

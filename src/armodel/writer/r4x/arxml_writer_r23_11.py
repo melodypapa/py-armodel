@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior import SwcInternalBehavior
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerArrayElementMapping, ClientServerRecordElementMapping, ClientServerToSignalGroupMapping, DataMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.ObsoleteModel import SocketConnection
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import SignalIPduReplication
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import ISignalIPdu, SignalIPduReplication
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import NmCluster, UdpNmEcu
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import CanTpChannel
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import SwRecordLayoutV
@@ -243,6 +243,20 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
                 self.logger.warning("%s is marked removed in %s; not written", "TIME-SUB-TLV", "R23-11")
             if sub_tlv_config.getUserDataSubTlv() is not None:
                 self.logger.warning("%s is marked removed in %s; not written", "USER-DATA-SUB-TLV", "R23-11")
+
+    def writeISignalIPdu(self, element: ET.Element, ipdu: ISignalIPdu):
+        self.logger.debug("ISignalIPdu %s" % ipdu.getShortName())
+        child_element = ET.SubElement(element, "I-SIGNAL-I-PDU")
+        self.writeIPdu(child_element, ipdu)
+        self.setISignalIPduIPduTimingSpecification(child_element, ipdu.getIPduTimingSpecification())
+        self.writeISignalToPduMappings(child_element, ipdu)
+        counter = ipdu.getPduCounter()
+        if counter is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "PDU-COUNTERS", "R23-11")
+        replication = ipdu.getPduReplication()
+        if replication is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "PDU-REPLICATIONS", "R23-11")
+        self.setChildElementOptionalIntegerValue(child_element, "UNUSED-BIT-PATTERN", ipdu.getUnusedBitPattern())
 
     def writeNmCluster(self, element: ET.Element, cluster: NmCluster):
         self.logger.debug("Write NmCluster <%s>" % cluster.getShortName())

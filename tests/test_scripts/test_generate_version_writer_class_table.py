@@ -356,7 +356,7 @@ def test_method_names_are_matched_like_the_xsd_names(by_name):
     assert by_name["NetworkEndpoint"].methods == "`writeNetworkEndPoint()`"
     assert by_name["ECUMapping"].methods == "`writeEcuMapping()`"
     any_instance_ref = by_name["AnyInstanceRef"]
-    assert any_instance_ref.methods == "`writeAnyInstanceRef()`, `setAnyInstanceRef()`"
+    assert any_instance_ref.methods == "`setAnyInstanceRef()`"
     assert any_instance_ref.cells == ("—",) * 18 + ("ARXMLWriter",) * 3
     # The two classes exclusive to 3.x are written by the new sibling base.
     for name in ("ConfigReferenceValue", "ModuleConfiguration"):

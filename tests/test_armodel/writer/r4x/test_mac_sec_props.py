@@ -102,15 +102,17 @@ class TestWriteMacSecProps:
         props = MacSecProps()
         props.setChecksum(String().setValue("chk-1"))
         props.setTimestamp(DateTime().setValue("2009-07-23T13:38:00Z"))
-        element = ET.Element("MAC-SEC-PROPS")
-        writer.writeMacSecProps(element, props)
+        parent = ET.Element("PARENT")
+        writer.writeMacSecProps(parent, props)
+        element = parent.find("MAC-SEC-PROPS")
 
         assert element.attrib["S"] == "chk-1"
         assert element.attrib["T"] == "2009-07-23T13:38:00Z"
 
     def test_write_all_children_in_xsd_order(self, writer):
-        element = ET.Element("MAC-SEC-PROPS")
-        writer.writeMacSecProps(element, _full_props())
+        parent = ET.Element("PARENT")
+        writer.writeMacSecProps(parent, _full_props())
+        element = parent.find("MAC-SEC-PROPS")
 
         assert [child.tag for child in element] == [
             "AUTO-START",
@@ -130,22 +132,24 @@ class TestWriteMacSecProps:
         props.setAutoStart(_bool("false"))
         props.setSakRekeyTimeSpan(_time("60.0"))
 
-        element = ET.Element("MAC-SEC-PROPS")
-        writer.writeMacSecProps(element, props)
+        parent = ET.Element("PARENT")
+        writer.writeMacSecProps(parent, props)
+        element = parent.find("MAC-SEC-PROPS")
 
         assert [child.tag for child in element] == ["AUTO-START", "SAK-REKEY-TIME-SPAN"]
         assert element.find("AUTO-START").text == "false"
         assert element.find("SAK-REKEY-TIME-SPAN").text == "60.0"
 
     def test_write_empty_emits_no_props_children(self, writer):
-        element = ET.Element("MAC-SEC-PROPS")
-        writer.writeMacSecProps(element, MacSecProps())
+        parent = ET.Element("PARENT")
+        writer.writeMacSecProps(parent, MacSecProps())
+        element = parent.find("MAC-SEC-PROPS")
 
         assert [child.tag for child in element] == []
 
     def test_write_coupling_port_wrapper_emission(self, writer):
         parent = ET.Element("COUPLING-PORT")
-        writer.setMacSecProps(parent, "MAC-SEC-PROPS", _full_props())
+        writer.writeMacSecProps(parent, _full_props())
 
         wrapper = parent.find("MAC-SEC-PROPS")
         assert wrapper is not None
@@ -159,7 +163,7 @@ class TestWriteMacSecProps:
 
     def test_write_coupling_port_wrapper_absent(self, writer):
         parent = ET.Element("COUPLING-PORT")
-        writer.setMacSecProps(parent, "MAC-SEC-PROPS", None)
+        writer.writeMacSecProps(parent, None)
 
         assert parent.find("MAC-SEC-PROPS") is None
 
@@ -188,8 +192,9 @@ class TestWriteMacSecProps:
 
 class TestMacSecPropsRoundTrip:
     def test_write_and_reparse_round_trip(self, parser):
-        element = ET.Element("MAC-SEC-PROPS")
-        ARXMLWriterR4_0_3().writeMacSecProps(element, _full_props())
+        parent = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeMacSecProps(parent, _full_props())
+        element = parent.find("MAC-SEC-PROPS")
 
         inner = ET.tostring(element).decode("utf-8")
         namespaced = ET.fromstring(inner.replace(element.tag, "%s xmlns='%s'" % (element.tag, NS), 1))
@@ -206,8 +211,9 @@ class TestMacSecPropsRoundTrip:
         props = MacSecProps()
         props.setChecksum(String().setValue("chk-9"))
         props.setTimestamp(DateTime().setValue("2009-07-23T13:38:00Z"))
-        element = ET.Element("MAC-SEC-PROPS")
-        ARXMLWriterR4_0_3().writeMacSecProps(element, props)
+        parent = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeMacSecProps(parent, props)
+        element = parent.find("MAC-SEC-PROPS")
 
         inner = ET.tostring(element).decode("utf-8")
         namespaced = ET.fromstring(inner.replace(element.tag, "%s xmlns='%s'" % (element.tag, NS), 1))

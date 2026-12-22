@@ -100,15 +100,17 @@ class TestWriteMacSecLocalKayProps:
         props = MacSecLocalKayProps()
         props.setChecksum(String().setValue("chk-1"))
         props.setTimestamp(DateTime().setValue("2009-07-23T13:38:00Z"))
-        element = ET.Element("MAC-SEC-KAY-CONFIG")
-        writer.writeMacSecLocalKayProps(element, props)
+        parent = ET.Element("PARENT")
+        writer.writeMacSecLocalKayProps(parent, props)
+        element = parent.find("MAC-SEC-KAY-CONFIG")
 
         assert element.attrib["S"] == "chk-1"
         assert element.attrib["T"] == "2009-07-23T13:38:00Z"
 
     def test_write_all_children_in_xsd_order(self, writer):
-        element = ET.Element("MAC-SEC-KAY-CONFIG")
-        writer.writeMacSecLocalKayProps(element, _new_mac_sec_local_kay_props())
+        parent = ET.Element("PARENT")
+        writer.writeMacSecLocalKayProps(parent, _new_mac_sec_local_kay_props())
+        element = parent.find("MAC-SEC-KAY-CONFIG")
 
         assert [child.tag for child in element] == [
             "DESTINATION-MAC-ADDRESS",
@@ -131,16 +133,18 @@ class TestWriteMacSecLocalKayProps:
         props.setDestinationMacAddress(_mac("00:11:22:33:44:55"))
         props.setRole(_role(MacSecRoleEnum.PEER))
 
-        element = ET.Element("MAC-SEC-KAY-CONFIG")
-        writer.writeMacSecLocalKayProps(element, props)
+        parent = ET.Element("PARENT")
+        writer.writeMacSecLocalKayProps(parent, props)
+        element = parent.find("MAC-SEC-KAY-CONFIG")
 
         assert [child.tag for child in element] == ["DESTINATION-MAC-ADDRESS", "ROLE"]
         assert element.find("DESTINATION-MAC-ADDRESS").text == "00:11:22:33:44:55"
         assert element.find("ROLE").text == "PEER"
 
     def test_write_empty_emits_no_children(self, writer):
-        element = ET.Element("MAC-SEC-KAY-CONFIG")
-        writer.writeMacSecLocalKayProps(element, MacSecLocalKayProps())
+        parent = ET.Element("PARENT")
+        writer.writeMacSecLocalKayProps(parent, MacSecLocalKayProps())
+        element = parent.find("MAC-SEC-KAY-CONFIG")
 
         assert [child.tag for child in element] == []
 
@@ -148,17 +152,18 @@ class TestWriteMacSecLocalKayProps:
         props = MacSecLocalKayProps()
         props.setKeyServerPriority(_pos_int("16"))
 
-        element = ET.Element("MAC-SEC-KAY-CONFIG")
-        writer.writeMacSecLocalKayProps(element, props)
+        parent = ET.Element("PARENT")
+        writer.writeMacSecLocalKayProps(parent, props)
+        element = parent.find("MAC-SEC-KAY-CONFIG")
 
         assert [child.tag for child in element] == ["KEY-SERVER-PRIORITY"]
         assert element.find("MKA-PARTICIPANT-REFS") is None
 
 
-class TestSetMacSecLocalKayPropsWrapper:
+class TestWriteMacSecLocalKayPropsWrapper:
     def test_write_wrapper_level_all_fields(self, writer):
         parent = ET.Element("MAC-SEC-PROPS")
-        writer.setMacSecLocalKayProps(parent, "MAC-SEC-KAY-CONFIG", _new_mac_sec_local_kay_props())
+        writer.writeMacSecLocalKayProps(parent, _new_mac_sec_local_kay_props())
 
         node = parent.find("MAC-SEC-KAY-CONFIG")
         assert node is not None
@@ -170,7 +175,7 @@ class TestSetMacSecLocalKayPropsWrapper:
 
     def test_write_wrapper_level_none_props(self, writer):
         parent = ET.Element("MAC-SEC-PROPS")
-        writer.setMacSecLocalKayProps(parent, "MAC-SEC-KAY-CONFIG", None)
+        writer.writeMacSecLocalKayProps(parent, None)
 
         assert parent.find("MAC-SEC-KAY-CONFIG") is None
 
@@ -181,10 +186,10 @@ class TestSetMacSecLocalKayPropsWrapper:
         kay.setRole(_role(MacSecRoleEnum.KEY_SERVER))
         props.setMacSecKayConfig(kay)
 
-        element = ET.Element("MAC-SEC-PROPS")
-        writer.writeMacSecProps(element, props)
+        parent = ET.Element("PARENT")
+        writer.writeMacSecProps(parent, props)
 
-        node = element.find("MAC-SEC-KAY-CONFIG")
+        node = parent.find("MAC-SEC-PROPS").find("MAC-SEC-KAY-CONFIG")
         assert node is not None
         assert [child.tag for child in node] == ["KEY-SERVER-PRIORITY", "ROLE"]
         assert node.find("KEY-SERVER-PRIORITY").text == "16"
@@ -193,8 +198,9 @@ class TestSetMacSecLocalKayPropsWrapper:
 
 class TestMacSecLocalKayPropsRoundTrip:
     def test_write_and_reparse_round_trip_dedicated_level(self, parser):
-        element = ET.Element("MAC-SEC-KAY-CONFIG")
-        ARXMLWriterR4_0_3().writeMacSecLocalKayProps(element, _new_mac_sec_local_kay_props())
+        parent = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeMacSecLocalKayProps(parent, _new_mac_sec_local_kay_props())
+        element = parent.find("MAC-SEC-KAY-CONFIG")
 
         inner = ET.tostring(element).decode("utf-8")
         namespaced = ET.fromstring(inner.replace(element.tag, "%s xmlns='%s'" % (element.tag, NS), 1))
@@ -208,8 +214,9 @@ class TestMacSecLocalKayPropsRoundTrip:
         props.setChecksum(String().setValue("chk-9"))
         props.setTimestamp(DateTime().setValue("2009-07-23T13:38:00Z"))
         props.setKeyServerPriority(_pos_int("16"))
-        element = ET.Element("MAC-SEC-KAY-CONFIG")
-        ARXMLWriterR4_0_3().writeMacSecLocalKayProps(element, props)
+        parent = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeMacSecLocalKayProps(parent, props)
+        element = parent.find("MAC-SEC-KAY-CONFIG")
 
         inner = ET.tostring(element).decode("utf-8")
         namespaced = ET.fromstring(inner.replace(element.tag, "%s xmlns='%s'" % (element.tag, NS), 1))
@@ -223,8 +230,9 @@ class TestMacSecLocalKayPropsRoundTrip:
     def test_round_trip_through_mac_sec_props(self, parser):
         props = MacSecProps()
         props.setMacSecKayConfig(_new_mac_sec_local_kay_props())
-        element = ET.Element("MAC-SEC-PROPS")
-        ARXMLWriterR4_0_3().writeMacSecProps(element, props)
+        parent = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeMacSecProps(parent, props)
+        element = parent.find("MAC-SEC-PROPS")
 
         inner = ET.tostring(element).decode("utf-8")
         namespaced = ET.fromstring(inner.replace(element.tag, "%s xmlns='%s'" % (element.tag, NS), 1))
@@ -239,14 +247,15 @@ class TestMacSecLocalKayPropsRoundTrip:
         props = _new_mac_sec_local_kay_props()
 
         parent = ET.Element("MAC-SEC-PROPS")
-        writer.setMacSecLocalKayProps(parent, "MAC-SEC-KAY-CONFIG", props)
+        writer.writeMacSecLocalKayProps(parent, props)
 
         out_file = str(tmp_path / "mac_sec_local_kay_props.arxml")
         with open(out_file, "w", encoding="utf-8") as f:
             f.write(ET.tostring(_wrap(parent), encoding="unicode"))
 
         tree = ET.parse(out_file)
-        recovered = parser.getMacSecLocalKayProps(tree.getroot()[0][0])
+        recovered = MacSecLocalKayProps()
+        parser.readMacSecLocalKayProps(tree.getroot()[0][0], recovered)
 
         assert recovered is not None
         _assert_all_field_values(recovered)
@@ -254,7 +263,8 @@ class TestMacSecLocalKayPropsRoundTrip:
     def test_reader_empty_fields(self, parser):
         xml = "<AUTOSAR xmlns='%s'>" "<MAC-SEC-PROPS><MAC-SEC-KAY-CONFIG/></MAC-SEC-PROPS>" "</AUTOSAR>" % NS
         root = ET.fromstring(xml)
-        recovered = parser.getMacSecLocalKayProps(root[0][0])
+        recovered = MacSecLocalKayProps()
+        parser.readMacSecLocalKayProps(root[0][0], recovered)
 
         assert recovered is not None
         assert recovered.getDestinationMacAddress() is None
@@ -267,7 +277,8 @@ class TestMacSecLocalKayPropsRoundTrip:
     def test_reader_empty_wrapper_list(self, parser):
         xml = "<AUTOSAR xmlns='%s'>" "<MAC-SEC-PROPS><MAC-SEC-KAY-CONFIG><MKA-PARTICIPANT-REFS/></MAC-SEC-KAY-CONFIG></MAC-SEC-PROPS>" "</AUTOSAR>" % NS
         root = ET.fromstring(xml)
-        recovered = parser.getMacSecLocalKayProps(root[0][0])
+        recovered = MacSecLocalKayProps()
+        parser.readMacSecLocalKayProps(root[0][0], recovered)
 
         assert recovered is not None
         assert recovered.getMkaParticipantRefs() == []

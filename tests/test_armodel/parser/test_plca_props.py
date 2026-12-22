@@ -3,7 +3,7 @@ Reader tests for PlcaProps (CP_TPS_SystemTemplate Table 3.117, p.169, R23-11).
 
 Covers the AR-OBJECT base level (S/T checksum/timestamp attributes), the three optional
 PLCA-* children of the PLCA-PROPS element shape (AUTOSAR_00052.xsd group PLCA-PROPS —
-dispatched by the aggregating CouplingPort via getPlcaProps), the absent-wrapper case and
+dispatched by the aggregating CouplingPort via readCouplingPort), the absent-wrapper case and
 the empty-wrapper case.
 
 Round-trip counterpart: tests/test_armodel/writer/test_plca_props.py
@@ -14,7 +14,8 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from armodel.models import AUTOSAR
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import PlcaProps
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import CouplingPort, PlcaProps
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "http://autosar.org/schema/r4.0"
@@ -33,6 +34,11 @@ def _snip(inner: str) -> ET.Element:
 
 def _snip_with_attrs(attrs: str, inner: str) -> ET.Element:
     return ET.fromstring(f"<PLCA-PROPS xmlns='{NS}' {attrs}>{inner}</PLCA-PROPS>")
+
+
+class MockParent(ARObject):
+    def __init__(self):
+        super().__init__()
 
 
 def _full_inner() -> str:
@@ -82,8 +88,10 @@ class TestReadPlcaProps:
 
     def test_coupling_port_wrapper_dispatch(self):
         parser = ARXMLParser(options={"warning": True})
-        parent = ET.fromstring(f"<COUPLING-PORT xmlns='{NS}'><PLCA-PROPS>{_full_inner()}</PLCA-PROPS></COUPLING-PORT>")
-        props = parser.getPlcaProps(parent, "PLCA-PROPS")
+        parent = ET.fromstring(f"<COUPLING-PORT xmlns='{NS}'><SHORT-NAME>CP1</SHORT-NAME><PLCA-PROPS>{_full_inner()}</PLCA-PROPS></COUPLING-PORT>")
+        port = CouplingPort(MockParent(), "CP1")
+        parser.readCouplingPort(parent, port)
+        props = port.getPlcaProps()
 
         assert props is not None
         assert props.getPlcaLocalNodeId().getValue() == 2
@@ -92,6 +100,8 @@ class TestReadPlcaProps:
 
     def test_coupling_port_wrapper_absent(self):
         parser = ARXMLParser(options={"warning": True})
-        parent = ET.fromstring(f"<COUPLING-PORT xmlns='{NS}'></COUPLING-PORT>")
+        parent = ET.fromstring(f"<COUPLING-PORT xmlns='{NS}'><SHORT-NAME>CP1</SHORT-NAME></COUPLING-PORT>")
+        port = CouplingPort(MockParent(), "CP1")
+        parser.readCouplingPort(parent, port)
 
-        assert parser.getPlcaProps(parent, "PLCA-PROPS") is None
+        assert port.getPlcaProps() is None
