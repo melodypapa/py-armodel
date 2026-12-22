@@ -3133,11 +3133,13 @@ under several different tags, e.g. `Caption` as `FIGURE-CAPTION` /
 `RETURN-TYPE`. The short name still lives inside the object as its `SHORT-NAME`
 child.
 
-Because the key varies, the writer must stay keyed `set<Cls>(element, key, value)`
-(Rule 0033). The parser side then has no class-named `read<Cls>` (cross pair with
-the keyed writer, Rule 0034) and no `get<Cls>` construct-and-return (would
-fabricate a parent / short name for a class that has one, Rule 0035). Name the
-parser helper **`read<Cls>Content(element, obj)`** instead:
+Because the key varies, the writer keeps a keyed wrapper
+`set<Cls>(element, key, value)` (Rule 0033) that creates the wrapper tag and
+delegates to a content writer **`write<Cls>Content(element, obj)`**. The parser
+side has no class-named `read<Cls>` (cross pair with the keyed writer, Rule 0034)
+and no `get<Cls>` construct-and-return (would fabricate a parent / short name for
+a class that has one, Rule 0035). Name the parser helper
+**`read<Cls>Content(element, obj)`** to pair with the content writer:
 
 - it fills an instance created by the enclosing object's factory
   (`entry.createArgument(short_name)`, `table.createTableCaption(short_name)`,
@@ -3146,7 +3148,9 @@ parser helper **`read<Cls>Content(element, obj)`** instead:
 - the `Content` suffix marks it as a content-level fill helper, not a class
   reader — no cross pair is formed, and `PAIRING` sees only the keyed writer;
 - it calls the heritage chain (`readIdentifiable` / `readMultilanguageReferrable`)
-  on the passed instance like any class-level reader.
+  on the passed instance like any class-level reader;
+- the writer's `write<Cls>Content` mirrors it exactly, so the two content
+  helpers carry the same suffix and satisfy Rule 0013.2.
 
 Concrete examples: `readCaptionContent` (key = FIGURE-/TABLE-/FORMULA-CAPTION),
 `readSwServiceArgContent` (key = SW-SERVICE-ARG / RETURN-TYPE). Rule 0037's
@@ -3154,5 +3158,6 @@ multi-key exemption covers the writer side; this rule covers the reader side.
 
 **Verification.** No mechanical check enforces the suffix; confirm at 9b that
 (a) the class has a SHORT-NAME, (b) the writer key genuinely varies across call
-sites, and (c) the reader fills a factory-created instance. See
+sites, (c) the reader fills a factory-created instance, and (d) the content
+helpers are named `read<Cls>Content` / `write<Cls>Content`. See
 `docs/development/parser_writer_conventions.md` §1.5.

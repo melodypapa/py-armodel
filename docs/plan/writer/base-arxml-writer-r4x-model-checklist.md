@@ -28,8 +28,8 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 
 | Item | Count |
 |---|---:|
-| Writer methods checked | 1961 |
-| `correct` | 1957 |
+| Writer methods checked | 1963 |
+| `correct` | 1959 |
 | `incorrect` | 0 |
 | `other` | 4 |
 
@@ -460,6 +460,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `CAN-TP-ECU` | `writeCanTpEcu()` | `CanTpEcu` | R23-11 | 4.0.3 | correct |
 | `CAN-TP-NODE` | `writeCanTpNode()` | `CanTpNode` | R23-11 | 3.2.1 | correct |
 | `CAN-XL-PROPS` | `writeCanXlProps()` | `CanXlProps` | — | R22-11 | correct |
+| `DESC` | `writeCaptionContent()` | `Caption` | — | 2.0 | correct |
 | `CHAPTER` (group) | `writeChapter()` | `Chapter` | R23-11 | 4.0.3 | correct |
 | `CHAPTER-CONTENT` (group) | `writeChapterContent()` | `ChapterContent` | R23-11 | 4.0.3 | correct |
 | `CHAPTER-MODEL` (group) | `writeChapterModel()` | `ChapterModel` | R23-11 | 4.0.3 | correct |
@@ -1744,6 +1745,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `SW-GENERIC-AXIS-PARAM-TYPE` | `writeSwGenericAxisParamType()` | `SwGenericAxisParamType` | R23-11 | 2.1.20 | correct |
 | `SW-RECORD-LAYOUT` | `writeSwRecordLayout()` | `SwRecordLayout` | R23-11 | 2.1.20 | correct |
 | `SW-RECORD-LAYOUT-GROUP`, `SW-RECORD-LAYOUT-REF`, `SW-RECORD-LAYOUT-V` | `writeSwRecordLayoutGroupSwRecordLayoutGroupContentType()` | `SwRecordLayoutGroup` | — | 2.1.20 | correct |
+| `DIRECTION`, `SW-ARRAYSIZE`, `SW-DATA-DEF-PROPS` | `writeSwServiceArgContent()` | `SwServiceArg` | — | 2.0 | correct |
 | `SW-SYSTEMCONST` | `writeSwSystemconst()` | `SwSystemconst` | R23-11 | 4.0.3 | correct |
 | `SYSC-REF`, `SYSC-STRING-REF` | `writeSwSystemconstDependentFormula()` | `SwSystemconstDependentFormula` | R23-11 | 4.0.3 | correct |
 | `SW-SYSTEMCONST-VALUE` | `writeSwSystemconstValue()` | `SwSystemconstValue` | R23-11 | 4.0.3 | correct |

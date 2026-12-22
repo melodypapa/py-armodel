@@ -39,10 +39,10 @@ This is an exception to Rule 0037: the class **has** a SHORT-NAME, but the
 tag** selected by the caller, and the same class is emitted under several
 tags. The short name remains the `SHORT-NAME` child inside the object.
 
-| Class | Wrapper tags (`key`) | Writer | Parser content helper |
+| Class | Wrapper tags (`key`) | Keyed writer (wrapper) | Content pair (Rule 0013.2) |
 |---|---|---|---|
-| `Caption` | `FIGURE-CAPTION`, `TABLE-CAPTION`, `FORMULA-CAPTION` | `setCaption(element, key, caption)` | `readCaptionContent(element, caption)` |
-| `SwServiceArg` | `SW-SERVICE-ARG`, `RETURN-TYPE` | `setSwServiceArg(element, key, arg)` | `readSwServiceArgContent(element, arg)` |
+| `Caption` | `FIGURE-CAPTION`, `TABLE-CAPTION`, `FORMULA-CAPTION` | `setCaption(element, key, caption)` | `readCaptionContent` ↔ `writeCaptionContent` |
+| `SwServiceArg` | `SW-SERVICE-ARG`, `RETURN-TYPE` | `setSwServiceArg(element, key, arg)` | `readSwServiceArgContent` ↔ `writeSwServiceArgContent` |
 
 Keep the keyed writer (the key varies, so it is a real dispatch key per Rule
 0033). Do **not** name the parser helper `read<Cls>` (cross pair with the keyed
@@ -51,11 +51,19 @@ writer, Rule 0034) or `get<Cls>` (construct-and-return would fabricate a parent
 fill an instance created by the enclosing object's factory:
 
 ```python
-# writer (key varies)
+# writer: keyed wrapper + content writer
+def setCaption(self, element, key, caption):
+    child = ET.SubElement(element, key)
+    self.writeCaptionContent(child, caption)
+
+def writeCaptionContent(self, element, caption):
+    self.writeMultilanguageReferrable(element, caption)
+    self.setMultiLanguageOverviewParagraph(element, "DESC", caption.getDesc())
+
 self.setCaption(element, "FIGURE-CAPTION", figure.getFigureCaption())
 self.setCaption(element, "TABLE-CAPTION", table.getTableCaption())
 
-# parser (content-level fill helper)
+# parser: content reader pairs with writeCaptionContent
 def readCaptionContent(self, element, caption):
     self.readMultilanguageReferrable(element, caption)
     caption.setDesc(self.getMultiLanguageOverviewParagraph(element, "DESC"))

@@ -15912,11 +15912,14 @@ class ARXMLWriter(AbstractARXMLWriter):
         if arg is not None:
             self.logger.debug("Set SwServiceArg <%s>" % arg.getShortName())
             child_element = ET.SubElement(element, key)
-            self.writeIdentifiable(child_element, arg, write_variation_point=False)
-            self.setChildElementOptionalLiteral(child_element, "DIRECTION", arg.getDirection())
-            self.setValueList(child_element, "SW-ARRAYSIZE", arg.getSwArraysize())
-            self.setSwDataDefProps(child_element, "SW-DATA-DEF-PROPS", arg.getSwDataDefProps())
-            self.writeVariationPointCapable(child_element, arg)
+            self.writeSwServiceArgContent(child_element, arg)
+
+    def writeSwServiceArgContent(self, element: ET.Element, arg: SwServiceArg):
+        self.writeIdentifiable(element, arg, write_variation_point=False)
+        self.setChildElementOptionalLiteral(element, "DIRECTION", arg.getDirection())
+        self.setValueList(element, "SW-ARRAYSIZE", arg.getSwArraysize())
+        self.setSwDataDefProps(element, "SW-DATA-DEF-PROPS", arg.getSwDataDefProps())
+        self.writeVariationPointCapable(element, arg)
 
     def writeSwTextProps(self, element: ET.Element, props: Optional[SwTextProps]):
         if props is not None:
@@ -18899,8 +18902,11 @@ class ARXMLWriter(AbstractARXMLWriter):
     def setCaption(self, element: ET.Element, key: str, caption: Optional[Caption]):
         if caption is not None:
             child_element = ET.SubElement(element, key)
-            self.writeMultilanguageReferrable(child_element, caption)
-            self.setMultiLanguageOverviewParagraph(child_element, "DESC", caption.getDesc())
+            self.writeCaptionContent(child_element, caption)
+
+    def writeCaptionContent(self, element: ET.Element, caption: Caption):
+        self.writeMultilanguageReferrable(element, caption)
+        self.setMultiLanguageOverviewParagraph(element, "DESC", caption.getDesc())
 
     def setMultiLanguagePlainText(self, element: ET.Element, key: str, paragraph: Optional[MultiLanguagePlainText]):
         if paragraph is not None:
