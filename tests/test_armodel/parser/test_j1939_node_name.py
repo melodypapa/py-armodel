@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from armodel.models import AUTOSAR
+from armodel.models import AUTOSAR, J1939NodeName
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "http://autosar.org/schema/r4.0"
@@ -42,7 +42,7 @@ NODE_NAME_XML = (
 class TestParseJ1939NodeName:
     def test_parse_field_values(self):
         root = ET.fromstring(NODE_NAME_XML)
-        node_name = ARXMLParser().getJ1939NodeName(root, "NODE-NAME")
+        node_name = ARXMLParser().readJ1939NodeName(root, J1939NodeName())
         assert node_name is not None
         assert node_name.getArbitraryAddressCapable().getValue() is True
         assert node_name.getEcuInstance().getValue() == 3
@@ -56,7 +56,7 @@ class TestParseJ1939NodeName:
 
     def test_parse_s_t_attributes(self):
         root = ET.fromstring(NODE_NAME_XML)
-        node_name = ARXMLParser().getJ1939NodeName(root, "NODE-NAME")
+        node_name = ARXMLParser().readJ1939NodeName(root, J1939NodeName())
         assert node_name.getChecksum() is not None
         assert node_name.getChecksum().getValue() == "42"
         assert node_name.getTimestamp() is not None
@@ -64,4 +64,4 @@ class TestParseJ1939NodeName:
 
     def test_parse_missing_element_returns_none(self):
         root = ET.fromstring("<OTHER xmlns='%s'/>" % NS)
-        assert ARXMLParser().getJ1939NodeName(root, "NODE-NAME") is None
+        assert ARXMLParser().readJ1939NodeName(root, J1939NodeName()) is None

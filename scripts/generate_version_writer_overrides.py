@@ -73,8 +73,8 @@ R4_ONLY_MEMBERS: Dict[str, Tuple[str, ...]] = {
 # R4.3.1-only members that the base writer does not emit, so the generator must not
 # duplicate them.
 MANUAL_OVERRIDES: Dict[str, Set[str]] = {
-    "R4.3.1": {"DiagnosticEventNeeds", "SignalServiceTranslationPropsSet"},
-    "R23-11": {"EcucConfigurationClassAffection"},
+    "R4.3.1": {"DiagnosticEventNeeds", "SignalServiceTranslationPropsSet", "TopicContent"},
+    "R23-11": {"EcucConfigurationClassAffection", "ClientServerToSignalGroupMapping"},
 }
 # Class name -> XSD group holding the members emitted on the class element, for
 # classes whose content group is NOT the group sharing the class name (e.g. the
@@ -118,6 +118,42 @@ def load_group_definitions(xsd_path: Path) -> Dict[str, List[str]]:
         return list(dict.fromkeys(names))
 
     return {name: collect(group, 0, {name}) for name, group in groups.items()}
+
+
+@functools.lru_cache(maxsize=None)
+def load_class_definitions(xsd_path: Path) -> Dict[str, List[str]]:
+    """Map every complexType (and fallback group) name to the element names emitted on the class element, including inherited group sequences."""
+    groups = load_group_definitions(xsd_path)
+    root = ET.parse(str(xsd_path)).getroot()
+    definitions: Dict[str, List[str]] = dict(groups)
+
+    def collect(node: ET.Element, seen: Set[str]) -> List[str]:
+        names: List[str] = []
+        for child in node:
+            if child.tag == XSD_NS + "element":
+                if child.get("name"):
+                    if not _is_removed(child):
+                        names.append(child.get("name", ""))
+                elif child.get("ref"):
+                    names.append(child.get("ref", "").split(":")[-1])
+            elif child.tag == XSD_NS + "group" and child.get("ref"):
+                reference = child.get("ref", "").split(":")[-1]
+                if reference in groups and reference not in seen:
+                    names.extend(groups[reference])
+            elif child.tag in (XSD_NS + "sequence", XSD_NS + "choice", XSD_NS + "all", XSD_NS + "complexContent", XSD_NS + "extension"):
+                names.extend(collect(child, seen))
+        return names
+
+    for complex_type in root.iter(XSD_NS + "complexType"):
+        name = complex_type.get("name")
+        if not name:
+            continue
+        members: List[str] = []
+        for child in complex_type:
+            if child.tag in (XSD_NS + "sequence", XSD_NS + "choice", XSD_NS + "all", XSD_NS + "complexContent"):
+                members.extend(collect(child, set()))
+        definitions[name] = list(dict.fromkeys(members))
+    return definitions
 
 
 def class_to_group_map(groups: Dict[str, Dict[str, List[str]]]) -> Dict[str, str]:
@@ -216,7 +252,39 @@ def _statement_call(statement: ast.stmt) -> Optional[ast.Call]:
     return None
 
 
-def _helper_call(call: ast.Call, class_name: str, container: Optional[str]) -> Optional[str]:
+def _writes_directly_on_container(function: ast.FunctionDef) -> bool:
+    params = [arg.arg for arg in function.args.args if arg.arg != "self"]
+    if not params:
+        return False
+    container = params[0]
+    for node in ast.walk(function):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Name) and node.func.value.id == "self":
+            if node.args and isinstance(node.args[0], ast.Name) and node.args[0].id == container:
+                return True
+    return False
+
+
+def _writes_header(function: ast.FunctionDef, seen: Optional[Set[str]] = None) -> bool:
+    if seen is None:
+        seen = set()
+    params = [arg.arg for arg in function.args.args if arg.arg != "self"]
+    if not params:
+        return False
+    container = params[0]
+    for node in ast.walk(function):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Name) and node.func.value.id == "self":
+            if not node.args or not isinstance(node.args[0], ast.Name) or node.args[0].id != container:
+                continue
+            attr = node.func.attr
+            if attr in HEADER_CALLS or attr == "setShortName":
+                return True
+            helper = _base_functions().get(attr)
+            if helper is not None and attr not in seen and _writes_header(helper, seen | {attr}):
+                return True
+    return False
+
+
+def _helper_call(call: ast.Call, class_name: str, container: Optional[str], allow_content: bool = False) -> Optional[str]:
     func = call.func
     if not isinstance(func, ast.Attribute) or not isinstance(func.value, ast.Name) or func.value.id != "self":
         return None
@@ -224,6 +292,43 @@ def _helper_call(call: ast.Call, class_name: str, container: Optional[str]) -> O
         return None
     if func.attr.startswith("write" + class_name) or func.attr.startswith("set" + class_name):
         return func.attr
+    if allow_content:
+        helper = _base_functions().get(func.attr)
+        if helper is not None and _writes_directly_on_container(helper):
+            return func.attr
+    return None
+
+
+_SHARED_WRITER_HELPERS = frozenset({"writeIdentifiable", "writeReferrable", "writeMultilanguageReferrable", "writeARElement", "writePaginateable", "writeVariationPointCapable"})
+
+
+def _whole_object_writer_call(call: ast.Call, container: Optional[str]) -> Optional[str]:
+    """Return the helper name of a `self.write<Name>(container, obj)` call wrapping a child element."""
+    func = call.func
+    if not isinstance(func, ast.Attribute) or not isinstance(func.value, ast.Name) or func.value.id != "self":
+        return None
+    if not func.attr.startswith("write") or func.attr in _SHARED_WRITER_HELPERS:
+        return None
+    if len(call.args) < 2 or not isinstance(call.args[0], ast.Name) or call.args[0].id != container:
+        return None
+    helper = _base_functions().get(func.attr)
+    if helper is None:
+        return None
+    params = [arg.arg for arg in helper.args.args if arg.arg != "self"]
+    if len(params) < 2:
+        return None
+    for sub in ast.walk(helper):
+        if (
+            isinstance(sub, ast.Call)
+            and isinstance(sub.func, ast.Attribute)
+            and sub.func.attr == "SubElement"
+            and len(sub.args) >= 2
+            and isinstance(sub.args[0], ast.Name)
+            and sub.args[0].id == params[0]
+            and isinstance(sub.args[1], ast.Constant)
+            and isinstance(sub.args[1].value, str)
+        ):
+            return func.attr
     return None
 
 
@@ -246,7 +351,7 @@ def _ast_tags(function: ast.FunctionDef, class_name: str, container: Optional[st
                 target = _subelement_target(call)
                 if target is not None and target[0] == container:
                     tags.add(target[1])
-                helper = _helper_call(call, class_name, container)
+                helper = _helper_call(call, class_name, container) or _whole_object_writer_call(call, container)
                 if helper is not None:
                     helper_function = _base_functions().get(helper)
                     if helper_function is not None:
@@ -282,6 +387,7 @@ def _writer_method_names(tree: ast.AST) -> Set[str]:
 def compute_overrides() -> Dict[str, List[Tuple[str, str, str, List[str]]]]:
     """Return release -> [(class, group, method, dropped tags)] sorted by class."""
     groups = {release: load_group_definitions(path) for release, path in RELEASE_XSDS.items()}
+    class_definitions = {release: load_class_definitions(path) for release, path in RELEASE_XSDS.items()}
     group_lookup = class_to_group_map(groups)
     audit = _audit_module()
     base_tree = _base_tree()
@@ -298,14 +404,14 @@ def compute_overrides() -> Dict[str, List[Tuple[str, str, str, List[str]]]]:
         group = CLASS_GROUP_OVERRIDES.get(class_name, group_lookup.get(class_name.upper()))
         if group is None:
             continue
-        if groups["R4.3.1"][group] == groups["R23-11"][group]:
+        if class_definitions["R4.3.1"][group] == class_definitions["R23-11"][group]:
             continue
         method = "write" + class_name if "write" + class_name in method_names else ("set" + class_name if "set" + class_name in method_names else None)
         if method is None:
             continue
         emitted = _class_emitted_tags(method, class_name, group, audit)
-        drop_431 = sorted(emitted - set(groups["R4.3.1"][group]))
-        drop_2311 = sorted(emitted - set(groups["R23-11"][group]))
+        drop_431 = sorted(emitted - set(class_definitions["R4.3.1"][group]))
+        drop_2311 = sorted(emitted - set(class_definitions["R23-11"][group]))
         if drop_431:
             overrides["R4.3.1"].append((class_name, group, method, drop_431))
         if drop_2311:
@@ -344,52 +450,61 @@ class _NameSubstituter(ast.NodeTransformer):
 
 def _inline_helper(call: ast.Call, helper_function: ast.FunctionDef) -> List[ast.stmt]:
     parameters = [arg.arg for arg in helper_function.args.args if arg.arg != "self"]
+    defaults = helper_function.args.defaults
+    default_map = {parameter: default for parameter, default in zip(parameters[len(parameters) - len(defaults) :], defaults)}
     mapping: Dict[str, ast.expr] = {}
-    for parameter, argument in zip(parameters, call.args):
+    prefix: List[ast.stmt] = []
+    used_names = _node_names(call) | _node_names(helper_function)
+
+    def bind(parameter: str, argument: ast.expr) -> None:
         if isinstance(argument, (ast.Name, ast.Attribute, ast.Constant)):
             mapping[parameter] = argument
+        else:
+            local_name = "_inline_%s" % parameter
+            suffix = 1
+            while local_name in used_names:
+                local_name = "_inline_%s_%d" % (parameter, suffix)
+                suffix += 1
+            used_names.add(local_name)
+            mapping[parameter] = ast.Name(id=local_name, ctx=ast.Load())
+            prefix.append(ast.Assign(targets=[ast.Name(id=local_name, ctx=ast.Store())], value=copy.deepcopy(argument)))
+
+    for parameter, argument in zip(parameters, call.args):
+        bind(parameter, argument)
+    for keyword in call.keywords:
+        if keyword.arg is not None:
+            bind(keyword.arg, keyword.value)
+    for parameter in parameters:
+        if parameter not in mapping and parameter in default_map:
+            mapping[parameter] = copy.deepcopy(default_map[parameter])
     body = [copy.deepcopy(statement) for statement in helper_function.body]
     if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant) and isinstance(body[0].value.value, str):
         body = body[1:]
+    call_names = _node_names(call)
+    local_names = {node.id for node in ast.walk(helper_function) if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store)} - set(parameters)
+    renames: Dict[str, str] = {}
+    for name in sorted(local_names):
+        if name not in call_names:
+            continue
+        new_name = "_inline_%s" % name
+        suffix = 1
+        while new_name in used_names:
+            new_name = "_inline_%s_%d" % (name, suffix)
+            suffix += 1
+        used_names.add(new_name)
+        renames[name] = new_name
+    if renames:
+
+        class _LocalRenamer(ast.NodeTransformer):
+            def visit_Name(self, node: ast.Name) -> ast.expr:
+                if node.id in renames:
+                    node.id = renames[node.id]
+                return node
+
+        renamer = _LocalRenamer()
+        body = [renamer.visit(statement) for statement in body]
     substituter = _NameSubstituter(mapping)
-    return [substituter.visit(statement) for statement in body]
-
-
-def _emission_value(call: ast.Call) -> Optional[ast.expr]:
-    """Return the value argument of an emission call, if it has one."""
-    if len(call.args) >= 3:
-        return call.args[2]
-    return None
-
-
-def _constant(value) -> ast.Constant:
-    """Build a Constant that Python 3.8's astunparse can serialise."""
-    node = ast.Constant(value=value)
-    node.kind = None
-    return node
-
-
-def _removed_warnings(tags: List[str], value: Optional[ast.expr], release: str) -> List[ast.stmt]:
-    """Build logger warnings for members a release writer discards."""
-    body: List[ast.stmt] = []
-    for tag in sorted(set(tags)):
-        body.append(
-            ast.Expr(
-                value=ast.Call(
-                    func=ast.Attribute(
-                        value=ast.Attribute(value=ast.Name(id="self", ctx=ast.Load()), attr="logger", ctx=ast.Load()),
-                        attr="warning",
-                        ctx=ast.Load(),
-                    ),
-                    args=[_constant("%s is marked removed in %s; not written"), _constant(tag), _constant(release)],
-                    keywords=[],
-                )
-            )
-        )
-    if value is None:
-        return body
-    test = ast.Compare(left=copy.deepcopy(value), ops=[ast.IsNot()], comparators=[_constant(None)])
-    return [ast.If(test=test, body=body, orelse=[])]
+    return prefix + [substituter.visit(statement) for statement in body]
 
 
 def _filter_statements(statements: List[ast.stmt], container: Optional[str], drops: Set[str], removed: Set[str], class_name: str, release: str, inline_depth: int = 0) -> List[ast.stmt]:
@@ -407,28 +522,27 @@ def _filter_statements(statements: List[ast.stmt], container: Optional[str], dro
             target = _subelement_target(statement.value)
             if target is not None and target[1] in drops and target[0] == container:
                 removed.add(statement.targets[0].id)
-                result.extend(_removed_warnings([target[1]], None, release))
                 continue
         call = _statement_call(statement)
         if call is not None:
-            helper = _helper_call(call, class_name, container)
+            helper = _helper_call(call, class_name, container, allow_content=True)
+            if helper is None:
+                helper = _whole_object_writer_call(call, container)
             if helper is not None:
                 helper_function = _base_functions().get(helper)
                 if helper_function is not None:
                     helper_parameters = [arg.arg for arg in helper_function.args.args if arg.arg != "self"]
                     helper_tags = _ast_tags(helper_function, class_name, helper_parameters[0], None)
                     if helper_tags & drops:
-                        if not helper_tags <= drops:
+                        if not helper_tags <= drops or _writes_header(helper_function):
                             if inline_depth >= 3:
                                 raise RuntimeError("cannot drop %s from %s without splitting %s" % (sorted(helper_tags & drops), statement, helper))
                             inlined = _inline_helper(call, helper_function)
                             result.extend(_filter_statements(inlined, container, drops, removed, class_name, release, inline_depth + 1))
                             continue
-                        result.extend(_removed_warnings(sorted(helper_tags & drops), None, release))
                         continue
             target = _subelement_target(call)
             if target is not None and target[1] in drops and target[0] == container:
-                result.extend(_removed_warnings([target[1]], _emission_value(call), release))
                 continue
         if isinstance(statement, (ast.If, ast.For, ast.While, ast.With)):
             statement.body = _filter_statements(statement.body, container, drops, removed, class_name, release, inline_depth)
@@ -690,6 +804,49 @@ def _direct_import_lines(names: Set[str]) -> List[str]:
     return rendered
 
 
+def _merge_armodel_imports(lines: List[str], tree: ast.AST, extra: Set[str], referenced: Set[str]) -> List[str]:
+    modules: Dict[str, Set[str]] = {}
+    multiline: Set[str] = set()
+    remove_lines: Set[int] = set()
+    insert_at = len(lines)
+    for node in tree.body:
+        if isinstance(node, ast.ImportFrom) and node.module and node.module.startswith("armodel"):
+            modules.setdefault(node.module, set()).update(alias.name for alias in node.names)
+            insert_at = min(insert_at, node.lineno - 1)
+            for index in range(node.lineno - 1, node.end_lineno or node.lineno):
+                remove_lines.add(index)
+                if "(" in lines[index]:
+                    multiline.add(node.module)
+    for line in _direct_import_lines(extra):
+        if not line.startswith("from ") or " import " not in line:
+            continue
+        module, names = line.split(" import ", 1)
+        module = module[len("from ") :]
+        if not module.startswith("armodel"):
+            continue
+        modules.setdefault(module, set()).update(name.strip() for name in names.split(",") if name.strip())
+    rendered: List[str] = []
+    for module in sorted(modules, key=str.lower):
+        names = sorted((name for name in modules[module] if name in referenced), key=_import_sort_key)
+        if not names:
+            continue
+        single = "from %s import %s" % (module, ", ".join(names))
+        if module in multiline or len(single) > 200:
+            rendered.append("from %s import (" % module)
+            rendered.extend("    %s," % name for name in names)
+            rendered.append(")")
+        else:
+            rendered.append(single)
+    kept = [line for index, line in enumerate(lines) if index not in remove_lines]
+    kept[insert_at:insert_at] = rendered
+    start = insert_at + len(rendered)
+    end = start
+    while end < len(kept) and not kept[end].strip():
+        end += 1
+    kept[start:end] = ["", ""]
+    return kept
+
+
 def _merge_imports(text: str, needed: Set[str], path: Path) -> str:
     tree = ast.parse(text)
     bound = _module_bound_names(tree)
@@ -702,14 +859,8 @@ def _merge_imports(text: str, needed: Set[str], path: Path) -> str:
             merge_at = index
             break
     if merge_at is None:
-        if not extra:
-            return text
-        insertion = _direct_import_lines(extra)
-        last_import = 0
-        for index, line in enumerate(lines):
-            if line.startswith(("import ", "from ")):
-                last_import = index + 1
-        return "\n".join(lines[:last_import] + insertion + [""] + lines[last_import:]) + "\n"
+        merged = _merge_armodel_imports(lines, tree, extra, referenced | extra)
+        return "\n".join(merged) + "\n"
     existing: List[str] = []
     end = merge_at
     if lines[merge_at].rstrip().endswith("("):

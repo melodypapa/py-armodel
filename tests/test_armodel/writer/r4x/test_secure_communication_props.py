@@ -55,7 +55,7 @@ def _with_ns(parent: ET.Element) -> ET.Element:
 
 def _write(props: SecureCommunicationProps) -> ET.Element:
     parent = ET.Element("WRAP")
-    ARXMLWriterR4_0_3().setSecureCommunicationProps(parent, "SECURE-COMMUNICATION-PROPS", props)
+    ARXMLWriterR4_0_3().writeSecureCommunicationProps(parent, props)
     return parent
 
 
@@ -142,7 +142,7 @@ class TestSetSecureCommunicationProps:
         _populate(props)
 
         wrapper = _with_ns(_write(props))
-        reloaded = ARXMLParser().getSecureCommunicationProps(wrapper, "SECURE-COMMUNICATION-PROPS")
+        reloaded = ARXMLParser().readSecureCommunicationProps(wrapper, SecureCommunicationProps())
 
         assert reloaded.getAuthDataFreshnessLength().getValue() == 24
         assert reloaded.getAuthDataFreshnessStartPosition().getValue() == 16
@@ -166,15 +166,15 @@ class TestSetSecureCommunicationProps:
         assert node.attrib["S"] == "5"
         assert node.attrib["T"] == "2025-04-04T00:00:00Z"
 
-        reloaded = ARXMLParser().getSecureCommunicationProps(wrapper, "SECURE-COMMUNICATION-PROPS")
+        reloaded = ARXMLParser().readSecureCommunicationProps(wrapper, SecureCommunicationProps())
         assert reloaded.getChecksum().getValue() == "5"
         assert reloaded.getTimestamp().getValue() == "2025-04-04T00:00:00Z"
 
     def test_round_trip_absent_props(self):
         parent = ET.Element("WRAP")
-        ARXMLWriterR4_0_3().setSecureCommunicationProps(parent, "SECURE-COMMUNICATION-PROPS", None)
+        ARXMLWriterR4_0_3().writeSecureCommunicationProps(parent, None)
 
         assert parent.find("SECURE-COMMUNICATION-PROPS") is None
 
-        reloaded = ARXMLParser().getSecureCommunicationProps(_with_ns(parent), "SECURE-COMMUNICATION-PROPS")
+        reloaded = ARXMLParser().readSecureCommunicationProps(_with_ns(parent), SecureCommunicationProps())
         assert reloaded is None

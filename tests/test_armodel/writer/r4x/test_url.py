@@ -18,7 +18,7 @@ class TestUrlWriter:
         assert checksum is None
 
         element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setUrl(element, "URL", url)
+        ARXMLWriterR4_0_3().writeUrl(element, url)
 
         written = element.find("URL")
         assert written is not None
@@ -28,7 +28,7 @@ class TestUrlWriter:
     def test_set_url_omits_none(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setUrl(element, "URL", None)
+        ARXMLWriterR4_0_3().writeUrl(element, None)
 
         assert element.find("URL") is None
 
@@ -41,7 +41,7 @@ class TestUrlWriter:
         url.setTimestamp(String().setValue("2026-01-01"))
 
         element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setUrl(element, "URL", url)
+        ARXMLWriterR4_0_3().writeUrl(element, url)
 
         written = element.find("URL")
         assert written.attrib["S"] == "abc123"
@@ -58,9 +58,9 @@ class TestUrlWriter:
         url.setTimestamp(String().setValue("2026-02-02"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setUrl(parent, "URL", url)
+        ARXMLWriterR4_0_3().writeUrl(parent, url)
         wrapped = '<PARENT xmlns="http://autosar.org/schema/r4.0">' + ET.tostring(parent.find("URL"), encoding="unicode") + "</PARENT>"
-        parsed = ARXMLParser().getUrl(ET.fromstring(wrapped), "URL")
+        parsed = ARXMLParser().readUrl(ET.fromstring(wrapped), Url())
 
         assert parsed.getValue().getValue() == "urn:roundtrip"
         assert parsed.getMimeType().getValue() == "application/json"

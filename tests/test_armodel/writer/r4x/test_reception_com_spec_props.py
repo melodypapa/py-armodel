@@ -54,7 +54,7 @@ class TestWriteReceptionComSpecProps:
         props.setTimeout(_time_value(2.5))
         parent = ET.Element("PARENT")
 
-        writer.setReceptionComSpecProps(parent, "RECEPTION-PROPS", props)
+        writer.writeReceptionComSpecProps(parent, props)
 
         child = parent.find("RECEPTION-PROPS")
         assert child is not None
@@ -68,7 +68,7 @@ class TestWriteReceptionComSpecProps:
         props.setTimeout(_time_value(2.5))
         parent = ET.Element("PARENT")
 
-        writer.setReceptionComSpecProps(parent, "RECEPTION-PROPS", props)
+        writer.writeReceptionComSpecProps(parent, props)
 
         child = parent.find("RECEPTION-PROPS")
         tags = [c.tag for c in child]
@@ -78,7 +78,7 @@ class TestWriteReceptionComSpecProps:
         """Test that a None receptionProps emits no RECEPTION-PROPS element."""
         parent = ET.Element("PARENT")
 
-        writer.setReceptionComSpecProps(parent, "RECEPTION-PROPS", None)
+        writer.writeReceptionComSpecProps(parent, None)
 
         assert len(parent) == 0
 
@@ -87,7 +87,7 @@ class TestWriteReceptionComSpecProps:
         props = ReceptionComSpecProps()
         parent = ET.Element("PARENT")
 
-        writer.setReceptionComSpecProps(parent, "RECEPTION-PROPS", props)
+        writer.writeReceptionComSpecProps(parent, props)
 
         child = parent.find("RECEPTION-PROPS")
         assert child is not None

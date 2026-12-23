@@ -6,7 +6,22 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from armodel.models import AUTOSAR
+from armodel.models import (
+    AUTOSAR,
+    ApplicationEntry,
+    CanClusterBusOffRecovery,
+    CyclicTiming,
+    EndToEndDescription,
+    EventControlledTiming,
+    FlexrayFifoConfiguration,
+    FlexrayFifoRange,
+    InfrastructureServices,
+    RequestResponseDelay,
+    SdClientConfig,
+    SdServerConfig,
+    SoAdConfig,
+    TransmissionModeDeclaration,
+)
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Communication import HandleOutOfRangeEnum
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetCommunication import SocketConnectionIpduIdentifier
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import Ipv6Configuration
@@ -96,7 +111,7 @@ class TestCanClusterHandlers:
             "<BUS-OFF-RECOVERY>" "<BOR-TIME-L-1>0.1</BOR-TIME-L-1>" "</BUS-OFF-RECOVERY>",
             root_tag="ROOT",
         )
-        recovery = parser.getCanClusterBusOffRecovery(element, "BUS-OFF-RECOVERY")
+        recovery = parser.readCanClusterBusOffRecovery(element, CanClusterBusOffRecovery())
         assert recovery is not None
         assert recovery.getBorTimeL1() is not None
         assert recovery.getBorTimeL1().getValue() == 0.1
@@ -107,7 +122,7 @@ class TestCanClusterHandlers:
             "<BUS-OFF-RECOVERY>" "<BOR-TIME-L-2>0.2</BOR-TIME-L-2>" "</BUS-OFF-RECOVERY>",
             root_tag="ROOT",
         )
-        recovery = parser.getCanClusterBusOffRecovery(element, "BUS-OFF-RECOVERY")
+        recovery = parser.readCanClusterBusOffRecovery(element, CanClusterBusOffRecovery())
         assert recovery is not None
         assert recovery.getBorTimeL2() is not None
         assert recovery.getBorTimeL2().getValue() == 0.2
@@ -118,7 +133,7 @@ class TestCanClusterHandlers:
             "<BUS-OFF-RECOVERY>" "<BOR-COUNTER-L-1-TO-L-2>10</BOR-COUNTER-L-1-TO-L-2>" "</BUS-OFF-RECOVERY>",
             root_tag="ROOT",
         )
-        recovery = parser.getCanClusterBusOffRecovery(element, "BUS-OFF-RECOVERY")
+        recovery = parser.readCanClusterBusOffRecovery(element, CanClusterBusOffRecovery())
         assert recovery is not None
         assert recovery.getBorCounterL1ToL2() is not None
         assert recovery.getBorCounterL1ToL2().getValue() == 10
@@ -387,7 +402,7 @@ class TestLinClusterHandlers:
             "<DELAY>0.01</DELAY>" "<POSITION-IN-TABLE>1</POSITION-IN-TABLE>" "<FRAME-TRIGGERING-REF DEST='LIN-FRAME-TRIGGERING'>/ft</FRAME-TRIGGERING-REF>",
             root_tag="APPLICATION-ENTRY",
         )
-        entry = parser.getApplicationEntry(element, "APPLICATION-ENTRY")
+        entry = parser.readApplicationEntry(element, ApplicationEntry())
         assert entry is not None
         assert entry.getDelay() is not None
         assert entry.getDelay().getValue() == 0.01
@@ -400,13 +415,13 @@ class TestLinClusterHandlers:
     def test_getApplicationEntry_absent_frame_triggering_ref(self, parser):
 
         element = _snip("<DELAY>0.02</DELAY>", root_tag="APPLICATION-ENTRY")
-        entry = parser.getApplicationEntry(element, "APPLICATION-ENTRY")
+        entry = parser.readApplicationEntry(element, ApplicationEntry())
         assert entry is not None
         assert entry.getDelay().getValue() == 0.02
         assert entry.getFrameTriggeringRef() is None
 
     def test_getApplicationEntry_none_element_returns_none(self, parser):
-        assert parser.getApplicationEntry(None, "APPLICATION-ENTRY") is None
+        assert parser.readApplicationEntry(None, ApplicationEntry()) is None
 
     def test_getConditionalChangeNad_all_attrs(self, parser):
         from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommunication import ConditionalChangeNad
@@ -1008,7 +1023,7 @@ class TestEthernetClusterHandlers:
             "</INFRASTRUCTURE-SERVICES>",
             root_tag="ROOT",
         )
-        services = parser.getInfrastructureServices(element, "INFRASTRUCTURE-SERVICES")
+        services = parser.readInfrastructureServices(element, InfrastructureServices())
         assert services is not None
         assert services.getChecksum().getValue() == "555"
         assert services.getTimestamp().getValue() == "2024-01-01T00:00:00Z"
@@ -1021,7 +1036,7 @@ class TestEthernetClusterHandlers:
             "<INFRASTRUCTURE-SERVICES>" '<DO-IP-ENTITY S="1234" T="2024-01-01T00:00:00Z">' "<DO-IP-ENTITY-ROLE>GATEWAY</DO-IP-ENTITY-ROLE>" "</DO-IP-ENTITY>" "</INFRASTRUCTURE-SERVICES>",
             root_tag="ROOT",
         )
-        services = parser.getInfrastructureServices(element, "INFRASTRUCTURE-SERVICES")
+        services = parser.readInfrastructureServices(element, InfrastructureServices())
         assert services is not None
         assert services.getDoIpEntity() is not None
         assert services.getDoIpEntity().getDoIpEntityRole() is not None
@@ -1069,7 +1084,7 @@ class TestSoAdAndSocketHandlers:
             "<SO-AD-CONFIG>" "<CONNECTION-BUNDLES></CONNECTION-BUNDLES>" "<SOCKET-ADDRESSS></SOCKET-ADDRESSS>" "</SO-AD-CONFIG>",
             root_tag="ROOT",
         )
-        config = parser.getSoAdConfig(element, "SO-AD-CONFIG")
+        config = parser.readSoAdConfig(element, SoAdConfig())
         assert config is not None
 
     def test_readSoAdConfigSocketAddresses_creates_address(self, parser):
@@ -1182,7 +1197,7 @@ class TestSoAdAndSocketHandlers:
             "<SD-CLIENT-CONFIG>" "<TTL>3600</TTL>" "</SD-CLIENT-CONFIG>",
             root_tag="ROOT",
         )
-        config = parser.getSdClientConfig(element, "SD-CLIENT-CONFIG")
+        config = parser.readSdClientConfig(element, SdClientConfig())
         assert config is not None
         assert config.getTtl() is not None
         assert config.getTtl().getValue() == 3600
@@ -1192,7 +1207,7 @@ class TestSoAdAndSocketHandlers:
             "<SD-SERVER-CONFIG>" "<TTL>3600</TTL>" "</SD-SERVER-CONFIG>",
             root_tag="ROOT",
         )
-        config = parser.getSdServerConfig(element, "SD-SERVER-CONFIG")
+        config = parser.readSdServerConfig(element, SdServerConfig())
         assert config is not None
         assert config.getTtl() is not None
         assert config.getTtl().getValue() == 3600
@@ -1426,7 +1441,7 @@ class TestSoAdAndSocketHandlers:
             '<REQUEST-RESPONSE-DELAY S="1234" T="2024-01-01T00:00:00Z">' "<MAX-VALUE>0.1</MAX-VALUE>" "<MIN-VALUE>0.01</MIN-VALUE>" "</REQUEST-RESPONSE-DELAY>",
             root_tag="ROOT",
         )
-        delay = parser.getRequestResponseDelay(element, "REQUEST-RESPONSE-DELAY")
+        delay = parser.readRequestResponseDelay(element, RequestResponseDelay())
         assert delay is not None
         assert delay.getMaxValue() is not None
         assert delay.getMaxValue().getValue() == 0.1
@@ -2083,7 +2098,7 @@ class TestISignalAndGroupHandlers:
             '<CYCLIC-TIMING S="1234" T="2024-01-01T00:00:00Z">' "<TIME-PERIOD>" "<VALUE>" "<VALUE>0.1</VALUE>" "</VALUE>" "</TIME-PERIOD>" "</CYCLIC-TIMING>",
             root_tag="ROOT",
         )
-        timing = parser.getCyclicTiming(element, "CYCLIC-TIMING")
+        timing = parser.readCyclicTiming(element, CyclicTiming())
         assert timing is not None
         assert timing.getChecksum().getValue() == "1234"
         assert timing.getTimestamp().getValue() == "2024-01-01T00:00:00Z"
@@ -2093,7 +2108,7 @@ class TestISignalAndGroupHandlers:
             '<EVENT-CONTROLLED-TIMING S="1234" T="2024-01-01T00:00:00Z">' "<NUMBER-OF-REPETITIONS>5</NUMBER-OF-REPETITIONS>" "</EVENT-CONTROLLED-TIMING>",
             root_tag="ROOT",
         )
-        timing = parser.getEventControlledTiming(element, "EVENT-CONTROLLED-TIMING")
+        timing = parser.readEventControlledTiming(element, EventControlledTiming())
         assert timing is not None
         assert timing.getNumberOfRepetitions().getValue() == 5
         assert timing.getChecksum().getValue() == "1234"
@@ -2253,7 +2268,7 @@ class TestModeDrivenTransmissionModeCondition:
             "</TRANSMISSION-MODE-DECLARATION>",
             root_tag="ROOT",
         )
-        decl = parser.getTransmissionModeDeclaration(element, "TRANSMISSION-MODE-DECLARATION")
+        decl = parser.readTransmissionModeDeclaration(element, TransmissionModeDeclaration())
         assert decl is not None
         assert decl.getChecksum().getValue() == "1234"
         assert decl.getTimestamp().getValue() == "2024-01-01T00:00:00Z"
@@ -2276,7 +2291,7 @@ class TestEndToEndProtectionHandlers:
             "<END-TO-END-PROFILE>" "<CATEGORY>CRC8</CATEGORY>" "<DATA-ID-MODE>1</DATA-ID-MODE>" "<DATA-LENGTH>8</DATA-LENGTH>" "</END-TO-END-PROFILE>",
             root_tag="ROOT",
         )
-        desc = parser.getEndToEndDescription(element, "END-TO-END-PROFILE")
+        desc = parser.readEndToEndDescription(element, EndToEndDescription())
         assert desc is not None
         assert desc.getCategory().getValue() == "CRC8"
 
@@ -2285,7 +2300,7 @@ class TestEndToEndProtectionHandlers:
             "<END-TO-END-PROFILE>" "<DATA-ID-MODE>1</DATA-ID-MODE>" "</END-TO-END-PROFILE>",
             root_tag="ROOT",
         )
-        desc = parser.getEndToEndDescription(element, "END-TO-END-PROFILE")
+        desc = parser.readEndToEndDescription(element, EndToEndDescription())
         assert desc.getDataIdMode().getValue() == 1
 
     def test_readEndToEndDescriptionDataIds_adds_dataId(self, parser):
@@ -3866,14 +3881,13 @@ class TestFrameAndFlexrayTriggering:
             "<FLEXRAY-FIFO-RANGE>" "<RANGE-MAX>200</RANGE-MAX>" "<RANGE-MIN>100</RANGE-MIN>" "</FLEXRAY-FIFO-RANGE>",
             root_tag="ROOT",
         )
-        fifo_range = parser.getFlexrayFifoRange(element, "FLEXRAY-FIFO-RANGE")
+        fifo_range = parser.readFlexrayFifoRange(element[0], FlexrayFifoRange())
         assert fifo_range is not None
         assert fifo_range.getRangeMax().getValue() == 200
         assert fifo_range.getRangeMin().getValue() == 100
 
     def test_getFlexrayFifoRange_absent_returns_none(self, parser):
-        element = _snip("", root_tag="ROOT")
-        assert parser.getFlexrayFifoRange(element, "FLEXRAY-FIFO-RANGE") is None
+        assert parser.readFlexrayFifoRange(None, FlexrayFifoRange()) is None
 
     def test_getFlexrayFifoConfiguration_reads_fields(self, parser):
         element = _snip(
@@ -3889,7 +3903,7 @@ class TestFrameAndFlexrayTriggering:
             "</FLEXRAY-FIFO-CONFIGURATION>",
             root_tag="ROOT",
         )
-        config = parser.getFlexrayFifoConfiguration(element, "FLEXRAY-FIFO-CONFIGURATION")
+        config = parser.readFlexrayFifoConfiguration(element[0], FlexrayFifoConfiguration())
         assert config is not None
         assert config.getAdmitWithoutMessageId().getValue() is True
         assert config.getBaseCycle().getValue() == 2
@@ -3904,8 +3918,7 @@ class TestFrameAndFlexrayTriggering:
         assert config.getMsgIdMatch().getValue() == 32
 
     def test_getFlexrayFifoConfiguration_absent_returns_none(self, parser):
-        element = _snip("", root_tag="ROOT")
-        assert parser.getFlexrayFifoConfiguration(element, "FLEXRAY-FIFO-CONFIGURATION") is None
+        assert parser.readFlexrayFifoConfiguration(None, FlexrayFifoConfiguration()) is None
 
 
 # ==================== PduTriggering / PhysicalChannel (L3084, L3112, L3121, L3148-3152) ====================

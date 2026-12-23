@@ -64,7 +64,7 @@ def test_write_value_list_with_v(writer):
     value_list = ValueList()
     value_list.setV(Numerical().setValue("4"))
 
-    writer.setValueList(parent, "SW-ARRAYSIZE", value_list)
+    writer.writeValueList(parent, value_list)
 
     element = parent.find("SW-ARRAYSIZE")
     assert element is not None
@@ -79,7 +79,7 @@ def test_write_value_list_with_vf_list(writer):
     value_list.addVf(Numerical().setValue("1.5"))
     value_list.addVf(Numerical().setValue("2.5"))
 
-    writer.setValueList(parent, "SW-ARRAYSIZE", value_list)
+    writer.writeValueList(parent, value_list)
 
     element = parent.find("SW-ARRAYSIZE")
     assert element is not None
@@ -90,7 +90,7 @@ def test_write_value_list_with_vf_list(writer):
 
 def test_write_element_order_matches_xsd_group(writer):
     parent = _parent()
-    writer.setValueList(parent, "SW-ARRAYSIZE", _build_value_list())
+    writer.writeValueList(parent, _build_value_list())
 
     element = parent.find("SW-ARRAYSIZE")
     assert element is not None
@@ -101,7 +101,7 @@ def test_write_element_order_matches_xsd_group(writer):
 
 def test_write_unset_fields_omit_elements(writer):
     parent = _parent()
-    writer.setValueList(parent, "SW-ARRAYSIZE", ValueList())
+    writer.writeValueList(parent, ValueList())
 
     element = parent.find("SW-ARRAYSIZE")
     assert element is not None
@@ -110,7 +110,7 @@ def test_write_unset_fields_omit_elements(writer):
 
 def test_write_none_is_noop(writer):
     parent = _parent()
-    writer.setValueList(parent, "SW-ARRAYSIZE", None)
+    writer.writeValueList(parent, None)
     assert parent.find("SW-ARRAYSIZE") is None
 
 

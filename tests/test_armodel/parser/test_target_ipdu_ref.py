@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from armodel.models import AUTOSAR
+from armodel.models import AUTOSAR, TargetIPduRef
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "http://autosar.org/schema/r4.0"
@@ -46,7 +46,7 @@ def _target_ipdu_element(with_default_value=True):
 
 class TestGetTargetIPduRef:
     def test_read_all_elements(self):
-        target = ARXMLParser().getTargetIPduRef(_target_ipdu_element(), "TARGET-I-PDU")
+        target = ARXMLParser().readTargetIPduRef(_target_ipdu_element(), TargetIPduRef())
 
         ref = target.getTargetIPduRef()
         assert ref.getValue() == "/Cluster/PduTriggering_Target"
@@ -62,7 +62,7 @@ class TestGetTargetIPduRef:
         assert elements[1].getElementPosition().getValue() == 1
 
     def test_read_ref_only(self):
-        target = ARXMLParser().getTargetIPduRef(_target_ipdu_element(with_default_value=False), "TARGET-I-PDU")
+        target = ARXMLParser().readTargetIPduRef(_target_ipdu_element(with_default_value=False), TargetIPduRef())
 
         assert target.getTargetIPduRef().getValue() == "/Cluster/PduTriggering_Target"
         assert target.getTargetIPduRef().getDest() == "PDU-TRIGGERING"
@@ -71,7 +71,7 @@ class TestGetTargetIPduRef:
     def test_absent_element_returns_none(self):
         root = ET.fromstring("<OTHER xmlns='%s'/>" % NS)
 
-        assert ARXMLParser().getTargetIPduRef(root, "TARGET-I-PDU") is None
+        assert ARXMLParser().readTargetIPduRef(root, TargetIPduRef()) is None
 
     def test_dispatch_via_ipdu_mappings(self):
         gateway_xml = (

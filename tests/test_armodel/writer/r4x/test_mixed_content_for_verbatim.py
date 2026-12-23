@@ -24,11 +24,11 @@ def _build_l5_with_mixed_content() -> LVerbatim:
 class TestMixedContentForVerbatimWriter:
     def test_write_l5_writes_mixed_content_children(self):
         """The Table 9.6 members must be emitted on the L-5 element (BR/E/TT/XREF child elements) in the family display order."""
-        element = ET.Element("MULTI-LANGUAGE-VERBATIM")
+        element = ET.Element("VERBATIM")
 
-        ARXMLWriterR4_0_3().setMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(_build_l5_with_mixed_content()))
+        ARXMLWriterR4_0_3().writeMultiLanguageVerbatim(element, MultiLanguageVerbatim().addL5(_build_l5_with_mixed_content()))
 
-        written = element.find("MULTI-LANGUAGE-VERBATIM/L-5")
+        written = element.find("VERBATIM/L-5")
         assert written is not None
         assert written.attrib["L"] == "EN"
         assert [child.tag for child in written] == ["BR", "E", "TT", "XREF"]
@@ -36,14 +36,14 @@ class TestMixedContentForVerbatimWriter:
         assert written.find("TT").text == "technical term"
 
     def test_write_l5_without_mixed_content_omits_children(self):
-        element = ET.Element("MULTI-LANGUAGE-VERBATIM")
+        element = ET.Element("VERBATIM")
         l5 = LVerbatim()
         l5.setL("DE")
         l5.setValue("plain verbatim")
 
-        ARXMLWriterR4_0_3().setMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(l5))
+        ARXMLWriterR4_0_3().writeMultiLanguageVerbatim(element, MultiLanguageVerbatim().addL5(l5))
 
-        written = element.find("MULTI-LANGUAGE-VERBATIM/L-5")
+        written = element.find("VERBATIM/L-5")
         assert written is not None
         assert len(list(written)) == 0
 
@@ -52,11 +52,11 @@ class TestMixedContentForVerbatimWriter:
         l5 = _build_l5_with_mixed_content()
 
         writer_element = ET.Element("ROOT")
-        ARXMLWriterR4_0_3().setMultiLanguageVerbatim(writer_element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(l5))
+        ARXMLWriterR4_0_3().writeMultiLanguageVerbatim(writer_element, MultiLanguageVerbatim().addL5(l5))
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(writer_element, encoding="unicode"))
 
-        result = ARXMLParser().getMultiLanguageVerbatim(parsed, "MULTI-LANGUAGE-VERBATIM")
+        result = ARXMLParser().readMultiLanguageVerbatim(parsed, MultiLanguageVerbatim())
 
         assert result is not None
         reread = result.getL5s()[0]

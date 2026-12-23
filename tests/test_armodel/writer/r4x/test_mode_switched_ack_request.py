@@ -53,7 +53,7 @@ class TestWriteModeSwitchedAckRequest:
         request.setTimeout(_time_value(0.5))
         parent = ET.Element("PARENT")
 
-        writer.setModeSwitchedAckRequest(parent, "MODE-SWITCHED-ACK", request)
+        writer.writeModeSwitchedAckRequest(parent, request)
 
         child = parent.find("MODE-SWITCHED-ACK")
         assert child is not None
@@ -63,7 +63,7 @@ class TestWriteModeSwitchedAckRequest:
         """Test that a None modeSwitchedAck emits no MODE-SWITCHED-ACK element."""
         parent = ET.Element("PARENT")
 
-        writer.setModeSwitchedAckRequest(parent, "MODE-SWITCHED-ACK", None)
+        writer.writeModeSwitchedAckRequest(parent, None)
 
         assert len(parent) == 0
 
@@ -72,7 +72,7 @@ class TestWriteModeSwitchedAckRequest:
         request = ModeSwitchedAckRequest()
         parent = ET.Element("PARENT")
 
-        writer.setModeSwitchedAckRequest(parent, "MODE-SWITCHED-ACK", request)
+        writer.writeModeSwitchedAckRequest(parent, request)
 
         child = parent.find("MODE-SWITCHED-ACK")
         assert child is not None
@@ -117,7 +117,7 @@ class TestModeSwitchedAckRoundTrip:
         request.setTimestamp(timestamp)
 
         parent = ET.Element("PARENT")
-        writer.setModeSwitchedAckRequest(parent, "MODE-SWITCHED-ACK", request)
+        writer.writeModeSwitchedAckRequest(parent, request)
         element = parent.find("MODE-SWITCHED-ACK")
         assert element is not None
         assert element.attrib.get("S") is not None
@@ -125,7 +125,7 @@ class TestModeSwitchedAckRoundTrip:
 
         xml_text = ET.tostring(element, encoding="unicode")
         reloaded_element = ET.fromstring("<PARENT xmlns='http://autosar.org/schema/r4.0'>%s</PARENT>" % xml_text)
-        reloaded = ARXMLParser().getModeSwitchedAckRequest(reloaded_element, "MODE-SWITCHED-ACK")
+        reloaded = ARXMLParser().readModeSwitchedAckRequest(reloaded_element, ModeSwitchedAckRequest())
         assert reloaded is not None
         assert reloaded.getChecksum() is not None
         assert reloaded.getChecksum().getValue() == "abc123"

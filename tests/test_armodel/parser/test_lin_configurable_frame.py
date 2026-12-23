@@ -32,12 +32,12 @@ _ST_FRAME_IN_CONFIG = (
 class TestGetLinConfigurableFrame:
     def test_returns_none_when_child_absent(self, parser):
         element = _snip("<OTHER/>")
-        result = parser.getLinConfigurableFrame(element, "LIN-CONFIGURABLE-FRAME")
+        result = parser.readLinConfigurableFrame(element, LinConfigurableFrame())
         assert result is None
 
     def test_returns_frame_when_child_present(self, parser):
         element = _snip("<LIN-CONFIGURABLE-FRAME>" "<FRAME-REF>/System/LinFrame</FRAME-REF>" "<MESSAGE-ID>42</MESSAGE-ID>" "</LIN-CONFIGURABLE-FRAME>")
-        result = parser.getLinConfigurableFrame(element, "LIN-CONFIGURABLE-FRAME")
+        result = parser.readLinConfigurableFrame(element, LinConfigurableFrame())
         assert isinstance(result, LinConfigurableFrame)
         ref = result.getFrameRef()
         assert isinstance(ref, RefType)
@@ -46,7 +46,7 @@ class TestGetLinConfigurableFrame:
 
     def test_reads_checksum_and_timestamp_attributes(self, parser):
         element = _snip(_ST_FRAME)
-        result = parser.getLinConfigurableFrame(element, "LIN-CONFIGURABLE-FRAME")
+        result = parser.readLinConfigurableFrame(element, LinConfigurableFrame())
 
         assert isinstance(result, LinConfigurableFrame)
         assert result.getChecksum() is not None
@@ -56,7 +56,7 @@ class TestGetLinConfigurableFrame:
 
     def test_reads_empty_frame_to_default_fields(self, parser):
         element = _snip("<LIN-CONFIGURABLE-FRAME/>")
-        result = parser.getLinConfigurableFrame(element, "LIN-CONFIGURABLE-FRAME")
+        result = parser.readLinConfigurableFrame(element, LinConfigurableFrame())
 
         assert isinstance(result, LinConfigurableFrame)
         assert result.getFrameRef() is None
@@ -64,7 +64,7 @@ class TestGetLinConfigurableFrame:
 
     def test_reads_frame_st_through_lin_slave_config_consumer(self, parser):
         element = _snip(_ST_FRAME_IN_CONFIG)
-        config = parser.getLinSlaveConfig(element, "LIN-SLAVE-CONFIG")
+        config = parser.readLinSlaveConfig(element, LinSlaveConfig())
 
         assert isinstance(config, LinSlaveConfig)
         frames = config.getLinConfigurableFrames()

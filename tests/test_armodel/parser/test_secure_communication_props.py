@@ -43,7 +43,7 @@ class TestGetSecureCommunicationProps:
             <SECURED-AREA-OFFSET>8</SECURED-AREA-OFFSET>
         </SECURE-COMMUNICATION-PROPS>"""
         parent = ET.fromstring(f"<WRAP xmlns='{NS}'>{xml}</WRAP>")
-        props = ARXMLParser().getSecureCommunicationProps(parent, "SECURE-COMMUNICATION-PROPS")
+        props = ARXMLParser().readSecureCommunicationProps(parent, SecureCommunicationProps())
 
         assert isinstance(props, SecureCommunicationProps)
         assert props.getAuthDataFreshnessLength().getValue() == 24
@@ -61,14 +61,14 @@ class TestGetSecureCommunicationProps:
     def test_read_base_level_attributes(self):
         xml = "<SECURE-COMMUNICATION-PROPS xmlns='%s' S='5' T='2025-04-04T00:00:00Z'><DATA-ID>42</DATA-ID></SECURE-COMMUNICATION-PROPS>" % NS
         parent = ET.fromstring(f"<WRAP xmlns='{NS}'>{xml}</WRAP>")
-        props = ARXMLParser().getSecureCommunicationProps(parent, "SECURE-COMMUNICATION-PROPS")
+        props = ARXMLParser().readSecureCommunicationProps(parent, SecureCommunicationProps())
 
         assert props.getChecksum().getValue() == "5"
         assert props.getTimestamp().getValue() == "2025-04-04T00:00:00Z"
 
     def test_read_minimal(self):
         parent = ET.fromstring(f"<WRAP xmlns='{NS}'><SECURE-COMMUNICATION-PROPS/></WRAP>")
-        props = ARXMLParser().getSecureCommunicationProps(parent, "SECURE-COMMUNICATION-PROPS")
+        props = ARXMLParser().readSecureCommunicationProps(parent, SecureCommunicationProps())
 
         assert isinstance(props, SecureCommunicationProps)
         assert props.getAuthDataFreshnessLength() is None
@@ -85,6 +85,6 @@ class TestGetSecureCommunicationProps:
 
     def test_read_absent(self):
         parent = ET.fromstring(f"<SECURED-I-PDU xmlns='{NS}'/>")
-        props = ARXMLParser().getSecureCommunicationProps(parent, "SECURE-COMMUNICATION-PROPS")
+        props = ARXMLParser().readSecureCommunicationProps(parent, SecureCommunicationProps())
 
         assert props is None

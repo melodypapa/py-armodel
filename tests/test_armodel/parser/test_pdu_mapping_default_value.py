@@ -46,7 +46,7 @@ class TestReadPduMappingDefaultValue:
     def test_read_field_values(self):
         root = _snip(TARGET_IPDU_XML)
         parser = ARXMLParser()
-        target = parser.getTargetIPduRef(root, "TARGET-I-PDU")
+        target = parser.readTargetIPduRef(root, TargetIPduRef())
 
         assert isinstance(target, TargetIPduRef)
         assert target.getTargetIPduRef().getValue() == "/Cluster/PT_Target"
@@ -65,7 +65,7 @@ class TestReadPduMappingDefaultValue:
     def test_read_without_default_value(self):
         root = _snip("<TARGET-I-PDU>" '<TARGET-I-PDU-REF DEST="PDU-TRIGGERING">/Cluster/PT_Target</TARGET-I-PDU-REF>' "</TARGET-I-PDU>")
         parser = ARXMLParser()
-        target = parser.getTargetIPduRef(root, "TARGET-I-PDU")
+        target = parser.readTargetIPduRef(root, TargetIPduRef())
 
         assert target.getDefaultValue() is None
         assert target.getTargetIPduRef().getValue() == "/Cluster/PT_Target"

@@ -2,6 +2,7 @@
 
 import xml.etree.ElementTree as ET
 
+from armodel.models import Url
 from armodel.parser.arxml_parser import ARXMLParser
 
 
@@ -10,7 +11,7 @@ class TestUrlParser:
         parser = ARXMLParser()
         element = ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0"><URL S="checksum" T="2024-01-01" MIME-TYPE="text/plain">https://example.com</URL></PARENT>')
 
-        url = parser.getUrl(element, "URL")
+        url = parser.readUrl(element, Url())
 
         assert url.getValue().getValue() == "https://example.com"
         assert url.getMimeType().getValue() == "text/plain"
@@ -18,14 +19,14 @@ class TestUrlParser:
         assert url.getTimestamp().getValue() == "2024-01-01"
 
     def test_get_url_returns_empty_object_when_optional_content_is_absent(self):
-        url = ARXMLParser().getUrl(ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0"/>'), "URL")
+        url = ARXMLParser().readUrl(ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0"/>'), Url())
 
         assert url is None
 
     def test_get_url_without_mime_type_or_text(self):
         element = ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0"><URL S="s" T="2024-01-01"/></PARENT>')
 
-        url = ARXMLParser().getUrl(element, "URL")
+        url = ARXMLParser().readUrl(element, Url())
 
         assert url.getMimeType() is None
         assert url.getValue() is None

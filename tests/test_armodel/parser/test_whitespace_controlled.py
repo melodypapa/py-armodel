@@ -30,11 +30,9 @@ class TestWhitespaceControlledParser:
     def test_read_l5_reads_xml_space(self):
         """The xml:space attribute on L-5 (complexType L-VERBATIM composes the WHITESPACE-CONTROLLED attributeGroup) must parse into xmlSpace."""
         parser = ARXMLParser()
-        element = ET.fromstring(
-            '<ROOT xmlns="http://autosar.org/schema/r4.0">' "<MULTI-LANGUAGE-VERBATIM>" '<L-5 L="EN" xml:space="default">verbatim text</L-5>' "</MULTI-LANGUAGE-VERBATIM>" "</ROOT>"
-        )
+        element = ET.fromstring('<ROOT xmlns="http://autosar.org/schema/r4.0">' "<VERBATIM>" '<L-5 L="EN" xml:space="default">verbatim text</L-5>' "</VERBATIM>" "</ROOT>")
 
-        verbatim = parser.getMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM")
+        verbatim = parser.readMultiLanguageVerbatim(element, MultiLanguageVerbatim())
 
         l5 = verbatim.getL5s()[0]
         assert l5.getXmlSpace() is not None
@@ -72,11 +70,11 @@ class TestWhitespaceControlledParser:
         l5.setXmlSpace(XmlSpaceEnum().setValue(XmlSpaceEnum.DEFAULT))
 
         element = ET.Element("ROOT")
-        ARXMLWriterR4_0_3().setMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(l5))
+        ARXMLWriterR4_0_3().writeMultiLanguageVerbatim(element, MultiLanguageVerbatim().addL5(l5))
         element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         parsed = ET.fromstring(ET.tostring(element, encoding="unicode"))
 
-        result = ARXMLParser().getMultiLanguageVerbatim(parsed, "MULTI-LANGUAGE-VERBATIM")
+        result = ARXMLParser().readMultiLanguageVerbatim(parsed, MultiLanguageVerbatim())
         assert result.getL5s()[0].getXmlSpace().getValue() == "default"
 
     def test_read_sd_reads_xml_space(self):

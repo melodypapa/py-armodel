@@ -360,7 +360,7 @@ class TestWriteContainedIPduProps:
 class TestSetSecureCommunicationProps:
     def test_none(self, writer):
         parent = _parent()
-        writer.setSecureCommunicationProps(parent, "SECURE-PROPS", None)
+        writer.writeSecureCommunicationProps(parent, None)
         assert len(parent) == 0
 
     def test_full_props(self, writer):
@@ -377,10 +377,10 @@ class TestSetSecureCommunicationProps:
         props.setSecuredAreaLength(_pos_int("10"))
         props.setSecuredAreaOffset(_pos_int("11"))
         parent = _parent()
-        writer.setSecureCommunicationProps(parent, "SECURE-PROPS", props)
+        writer.writeSecureCommunicationProps(parent, props)
         assert len(parent) == 1
         child = parent[0]
-        assert child.tag == "SECURE-PROPS"
+        assert child.tag == "SECURE-COMMUNICATION-PROPS"
         assert child.find("AUTH-DATA-FRESHNESS-LENGTH").text == "8"
         assert child.find("DATA-ID").text == "1"
         assert child.find("MESSAGE-LINK-LENGTH").text == "6"

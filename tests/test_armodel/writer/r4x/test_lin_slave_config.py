@@ -46,6 +46,10 @@ def _namespaced_first_child(parent):
     return namespaced[0]
 
 
+def _namespaced_parent(parent):
+    return ET.fromstring("<ROOT xmlns='%s'>%s</ROOT>" % (NS, ET.tostring(parent[0], encoding="unicode")))
+
+
 def _int(value):
     n = Integer()
     n.setValue(value)
@@ -105,7 +109,7 @@ def _stamped_config():
 class TestSetLinSlaveConfig:
     def test_write_all_fields(self, writer):
         parent = _parent()
-        writer.setLinSlaveConfig(parent, "LIN-SLAVE-CONFIG", _full_config())
+        writer.writeLinSlaveConfig(parent, _full_config())
 
         el = parent.find("LIN-SLAVE-CONFIG")
         assert el is not None
@@ -145,7 +149,7 @@ class TestSetLinSlaveConfig:
         config = LinSlaveConfig()
         config.setConfiguredNad(_int(3))
 
-        writer.setLinSlaveConfig(parent, "LIN-SLAVE-CONFIG", config)
+        writer.writeLinSlaveConfig(parent, config)
 
         el = parent.find("LIN-SLAVE-CONFIG")
         assert el is not None
@@ -154,12 +158,12 @@ class TestSetLinSlaveConfig:
 
     def test_write_none_skips_element(self, writer):
         parent = _parent()
-        writer.setLinSlaveConfig(parent, "LIN-SLAVE-CONFIG", None)
+        writer.writeLinSlaveConfig(parent, None)
         assert parent.find("LIN-SLAVE-CONFIG") is None
 
     def test_writes_checksum_and_timestamp_attributes(self, writer):
         parent = _parent()
-        writer.setLinSlaveConfig(parent, "LIN-SLAVE-CONFIG", _stamped_config())
+        writer.writeLinSlaveConfig(parent, _stamped_config())
 
         el = parent.find("LIN-SLAVE-CONFIG")
         assert el is not None
@@ -168,7 +172,7 @@ class TestSetLinSlaveConfig:
 
     def test_write_without_checksum_omits_st_attributes(self, writer):
         parent = _parent()
-        writer.setLinSlaveConfig(parent, "LIN-SLAVE-CONFIG", LinSlaveConfig())
+        writer.writeLinSlaveConfig(parent, LinSlaveConfig())
 
         el = parent.find("LIN-SLAVE-CONFIG")
         assert el is not None
@@ -177,9 +181,9 @@ class TestSetLinSlaveConfig:
 
     def test_round_trip_through_set_lin_slave_config(self, writer):
         parent = _parent()
-        writer.setLinSlaveConfig(parent, "LIN-SLAVE-CONFIG", _stamped_config())
+        writer.writeLinSlaveConfig(parent, _stamped_config())
 
-        reloaded = ARXMLParser().getLinSlaveConfig(_namespaced_first_child(parent), ".")
+        reloaded = ARXMLParser().readLinSlaveConfig(_namespaced_parent(parent), LinSlaveConfig())
         assert isinstance(reloaded, LinSlaveConfig)
         assert reloaded.getConfiguredNad().getValue() == 3
         assert reloaded.getFunctionId().getValue() == 24
@@ -212,7 +216,7 @@ class TestSetLinSlaveConfig:
 
     def test_write_ident_referrable_payload(self, writer):
         parent = _parent()
-        writer.setLinSlaveConfig(parent, "LIN-SLAVE-CONFIG", self._config_with_referrable_ident())
+        writer.writeLinSlaveConfig(parent, self._config_with_referrable_ident())
 
         el = parent.find("LIN-SLAVE-CONFIG")
         ident_el = el.find("IDENT")
@@ -227,9 +231,9 @@ class TestSetLinSlaveConfig:
 
     def test_round_trip_ident_referrable_payload(self, writer):
         parent = _parent()
-        writer.setLinSlaveConfig(parent, "LIN-SLAVE-CONFIG", self._config_with_referrable_ident())
+        writer.writeLinSlaveConfig(parent, self._config_with_referrable_ident())
 
-        reloaded = ARXMLParser().getLinSlaveConfig(_namespaced_first_child(parent), ".")
+        reloaded = ARXMLParser().readLinSlaveConfig(_namespaced_parent(parent), LinSlaveConfig())
         ident = reloaded.getIdent()
         assert isinstance(ident, LinSlaveConfigIdent)
         assert ident.getShortName() == "SlaveIdent"
@@ -244,7 +248,7 @@ class TestSetLinSlaveConfig:
         ident = config.getIdent()
         ident.setChecksum(String().setValue("id-chk"))
         ident.setTimestamp(DateTime().setValue("2009-07-23T13:38:00Z"))
-        writer.setLinSlaveConfig(parent, "LIN-SLAVE-CONFIG", config)
+        writer.writeLinSlaveConfig(parent, config)
 
         ident_el = parent.find("LIN-SLAVE-CONFIG").find("IDENT")
         assert ident_el is not None
@@ -257,9 +261,9 @@ class TestSetLinSlaveConfig:
         ident = config.getIdent()
         ident.setChecksum(String().setValue("id-chk"))
         ident.setTimestamp(DateTime().setValue("2009-07-23T13:38:00Z"))
-        writer.setLinSlaveConfig(parent, "LIN-SLAVE-CONFIG", config)
+        writer.writeLinSlaveConfig(parent, config)
 
-        reloaded = ARXMLParser().getLinSlaveConfig(_namespaced_first_child(parent), ".")
+        reloaded = ARXMLParser().readLinSlaveConfig(_namespaced_parent(parent), LinSlaveConfig())
         reloaded_ident = reloaded.getIdent()
         assert reloaded_ident.getChecksum().getValue() == "id-chk"
         assert reloaded_ident.getTimestamp().getValue() == "2009-07-23T13:38:00Z"

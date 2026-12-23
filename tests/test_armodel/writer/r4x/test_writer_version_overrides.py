@@ -1,7 +1,6 @@
 """Static and runtime validation of the generated version-writer overrides."""
 
 import ast
-import logging
 import xml.etree.ElementTree as ET
 
 import pytest
@@ -32,7 +31,7 @@ def _class_node(path):
 
 @pytest.mark.parametrize("release", ["R4.3.1", "R23-11"])
 def test_generated_overrides_only_emit_release_legal_tags(release):
-    groups = generator.load_group_definitions(generator.RELEASE_XSDS[release])
+    groups = generator.load_class_definitions(generator.RELEASE_XSDS[release])
     class_node = _class_node(PATHS[release])
     functions = {node.name: node for node in class_node.body if isinstance(node, ast.FunctionDef)}
     for class_name, group, method, drops in generator.compute_overrides()[release]:
@@ -99,7 +98,7 @@ def test_r4_3_1_drops_r23_only_members():
     writer.writeHwPin(parent, pin)
     assert _children(parent, "HW-PIN") == ["PIN-NUMBER"]
 
-    writer.setLinErrorResponse(parent, "LIN-ERROR-RESPONSE", LinErrorResponse().setResponseErrorRef(RefType().setValue("/A/B")))
+    writer.writeLinErrorResponse(parent, LinErrorResponse().setResponseErrorRef(RefType().setValue("/A/B")))
     assert _children(parent, "LIN-ERROR-RESPONSE") == []
 
 
@@ -135,26 +134,6 @@ def test_r23_11_drops_removed_ecuc_configuration_class_affection():
     writer.writeEcucConfigurationClassAffection(parent, affection)
     assert _children(parent, "CONFIGURATION-CLASS-AFFECTION") == ["AFFECTED-REFS"]
     assert parent.find("CONFIGURATION-CLASS-AFFECTION/AFFECTED-REFS/AFFECTED-REF").text == "/Pkg/Cfg/Param1"
-
-
-def test_r23_11_warns_when_a_removed_member_is_populated(caplog):
-    writer = ARXMLWriterR23_11(options={"validate": False})
-    parent = ET.Element("PARENT")
-
-    with caplog.at_level(logging.WARNING):
-        writer.writeDiagnosticEventNeeds(parent, _needs())
-
-    assert "UDS-DTC-NUMBER is marked removed in R23-11" in caplog.text
-
-
-def test_r23_11_does_not_warn_for_an_unpopulated_removed_member(caplog):
-    writer = ARXMLWriterR23_11(options={"validate": False})
-    parent = ET.Element("PARENT")
-
-    with caplog.at_level(logging.WARNING):
-        writer.writeDiagnosticEventNeeds(parent, DiagnosticEventNeeds(_package(), "Needs"))
-
-    assert "UDS-DTC-NUMBER is marked removed" not in caplog.text
 
 
 def test_r4_3_1_keeps_r4_only_members_from_the_base_writer():

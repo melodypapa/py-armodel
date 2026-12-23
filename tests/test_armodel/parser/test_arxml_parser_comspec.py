@@ -27,6 +27,7 @@ from armodel.models import (
     AUTOSAR,
     ApplicationSwComponentType,
     ClientComSpec,
+    ModeSwitchedAckRequest,
     ModeSwitchReceiverComSpec,
     ModeSwitchSenderComSpec,
     NvProvideComSpec,
@@ -464,11 +465,13 @@ class TestReadRequiredComSpec:
     def test_branches(self, parser, tag):
         AUTOSAR.getInstance().setARRelease("R23-11")
         r_port = _make_r_port()
-        element = _snip(f"""
+        element = _snip(
+            f"""
             <REQUIRED-COM-SPECS>
                 <{tag}></{tag}>
             </REQUIRED-COM-SPECS>
-            """)
+            """
+        )
         parser.readRequiredComSpec(element, r_port)
         specs = r_port.getRequiredComSpecs()
         assert len(specs) == 1
@@ -476,11 +479,13 @@ class TestReadRequiredComSpec:
     def test_nv_require_branch_with_mock_parent(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         mock_parent = MagicMock()
-        element = _snip("""
+        element = _snip(
+            """
             <REQUIRED-COM-SPECS>
                 <NV-REQUIRE-COM-SPEC></NV-REQUIRE-COM-SPEC>
             </REQUIRED-COM-SPECS>
-            """)
+            """
+        )
         parser.readRequiredComSpec(element, mock_parent)
         assert mock_parent.addRequiredComSpec.called
         com_spec = mock_parent.addRequiredComSpec.call_args[0][0]
@@ -489,22 +494,26 @@ class TestReadRequiredComSpec:
     def test_unknown_branch_raises(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         r_port = _make_r_port()
-        element = _snip("""
+        element = _snip(
+            """
             <REQUIRED-COM-SPECS>
                 <UNKNOWN-COM-SPEC></UNKNOWN-COM-SPEC>
             </REQUIRED-COM-SPECS>
-            """)
+            """
+        )
         with pytest.raises(ValueError):
             parser.readRequiredComSpec(element, r_port)
 
     def test_unknown_branch_warning(self, warning_parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         r_port = _make_r_port()
-        element = _snip("""
+        element = _snip(
+            """
             <REQUIRED-COM-SPECS>
                 <UNKNOWN-COM-SPEC></UNKNOWN-COM-SPEC>
             </REQUIRED-COM-SPECS>
-            """)
+            """
+        )
         warning_parser.readRequiredComSpec(element, r_port)
         assert len(r_port.getRequiredComSpecs()) == 0
 
@@ -546,19 +555,21 @@ class TestGetModeSwitchedAckRequest:
 
     def test_with_element(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
-        element = _snip("""
+        element = _snip(
+            """
             <MODE-SWITCHED-ACK>
                 <TIMEOUT>0.5</TIMEOUT>
             </MODE-SWITCHED-ACK>
-            """)
-        result = parser.getModeSwitchedAckRequest(element, "MODE-SWITCHED-ACK")
+            """
+        )
+        result = parser.readModeSwitchedAckRequest(element, ModeSwitchedAckRequest())
         assert result is not None
         assert result.getTimeout() is not None
 
     def test_without_element(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         element = _snip("")
-        result = parser.getModeSwitchedAckRequest(element, "MODE-SWITCHED-ACK")
+        result = parser.readModeSwitchedAckRequest(element, ModeSwitchedAckRequest())
         assert result is None
 
 
@@ -641,11 +652,13 @@ class TestReadProvidedComSpec:
     def test_branches(self, parser, tag):
         AUTOSAR.getInstance().setARRelease("R23-11")
         p_port = _make_p_port()
-        element = _snip(f"""
+        element = _snip(
+            f"""
             <PROVIDED-COM-SPECS>
                 <{tag}></{tag}>
             </PROVIDED-COM-SPECS>
-            """)
+            """
+        )
         parser.readProvidedComSpec(element, p_port)
         specs = p_port.getProvidedComSpecs()
         assert len(specs) == 1
@@ -653,13 +666,15 @@ class TestReadProvidedComSpec:
     def test_parameter_provide_branch(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         p_port = _make_p_port()
-        element = _snip("""
+        element = _snip(
+            """
             <PROVIDED-COM-SPECS>
                 <PARAMETER-PROVIDE-COM-SPEC>
                     <PARAMETER-REF DEST="PARAMETER-DATA-PROTOTYPE">/if/Param</PARAMETER-REF>
                 </PARAMETER-PROVIDE-COM-SPEC>
             </PROVIDED-COM-SPECS>
-            """)
+            """
+        )
         parser.readProvidedComSpec(element, p_port)
         specs = p_port.getProvidedComSpecs()
         assert len(specs) == 1
@@ -668,7 +683,8 @@ class TestReadProvidedComSpec:
     def test_queued_sender_branch_value(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         p_port = _make_p_port()
-        element = _snip("""
+        element = _snip(
+            """
             <PROVIDED-COM-SPECS>
                 <QUEUED-SENDER-COM-SPEC>
                     <DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/vdp/QueuedElem</DATA-ELEMENT-REF>
@@ -676,7 +692,8 @@ class TestReadProvidedComSpec:
                     <USES-END-TO-END-PROTECTION>true</USES-END-TO-END-PROTECTION>
                 </QUEUED-SENDER-COM-SPEC>
             </PROVIDED-COM-SPECS>
-            """)
+            """
+        )
         parser.readProvidedComSpec(element, p_port)
         specs = p_port.getProvidedComSpecs()
         assert len(specs) == 1
@@ -689,11 +706,13 @@ class TestReadProvidedComSpec:
     def test_nv_provide_branch_with_mock_parent(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         mock_parent = MagicMock()
-        element = _snip("""
+        element = _snip(
+            """
             <PROVIDED-COM-SPECS>
                 <NV-PROVIDE-COM-SPEC></NV-PROVIDE-COM-SPEC>
             </PROVIDED-COM-SPECS>
-            """)
+            """
+        )
         parser.readProvidedComSpec(element, mock_parent)
         assert mock_parent.addProvidedComSpec.called
         com_spec = mock_parent.addProvidedComSpec.call_args[0][0]
@@ -702,22 +721,26 @@ class TestReadProvidedComSpec:
     def test_unknown_branch_raises(self, parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         p_port = _make_p_port()
-        element = _snip("""
+        element = _snip(
+            """
             <PROVIDED-COM-SPECS>
                 <UNKNOWN-COM-SPEC></UNKNOWN-COM-SPEC>
             </PROVIDED-COM-SPECS>
-            """)
+            """
+        )
         with pytest.raises(ValueError):
             parser.readProvidedComSpec(element, p_port)
 
     def test_unknown_branch_warning(self, warning_parser):
         AUTOSAR.getInstance().setARRelease("R23-11")
         p_port = _make_p_port()
-        element = _snip("""
+        element = _snip(
+            """
             <PROVIDED-COM-SPECS>
                 <UNKNOWN-COM-SPEC></UNKNOWN-COM-SPEC>
             </PROVIDED-COM-SPECS>
-            """)
+            """
+        )
         warning_parser.readProvidedComSpec(element, p_port)
         assert len(p_port.getProvidedComSpecs()) == 0
 

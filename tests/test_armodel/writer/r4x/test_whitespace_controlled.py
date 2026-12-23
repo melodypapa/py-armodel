@@ -46,10 +46,10 @@ class TestWhitespaceControlledWriter:
         l5.setValue("verbatim text")
         l5.setXmlSpace(XmlSpaceEnum().setValue(XmlSpaceEnum.DEFAULT))
 
-        element = ET.Element("MULTI-LANGUAGE-VERBATIM")
-        ARXMLWriterR4_0_3().setMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(l5))
+        element = ET.Element("VERBATIM")
+        ARXMLWriterR4_0_3().writeMultiLanguageVerbatim(element, MultiLanguageVerbatim().addL5(l5))
 
-        written = element.find("MULTI-LANGUAGE-VERBATIM/L-5")
+        written = element.find("VERBATIM/L-5")
         assert written is not None
         assert written.attrib[XML_SPACE] == "default"
         assert 'xml:space="default"' in ET.tostring(element, encoding="unicode")
@@ -58,10 +58,10 @@ class TestWhitespaceControlledWriter:
         l5 = LVerbatim()
         l5.setValue("verbatim text")
 
-        element = ET.Element("MULTI-LANGUAGE-VERBATIM")
-        ARXMLWriterR4_0_3().setMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM", MultiLanguageVerbatim().addL5(l5))
+        element = ET.Element("VERBATIM")
+        ARXMLWriterR4_0_3().writeMultiLanguageVerbatim(element, MultiLanguageVerbatim().addL5(l5))
 
-        written = element.find("MULTI-LANGUAGE-VERBATIM/L-5")
+        written = element.find("VERBATIM/L-5")
         assert written is not None
         assert XML_SPACE not in written.attrib
 

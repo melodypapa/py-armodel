@@ -37,7 +37,7 @@ def _parse(element: ET.Element) -> SwPointerTargetProps:
     written = element.find("SW-POINTER-TARGET-PROPS")
     assert written is not None
     written.attrib["xmlns"] = NS
-    return ARXMLParser().getSwPointerTargetProps(ET.fromstring(ET.tostring(element, encoding="unicode")), "SW-POINTER-TARGET-PROPS")
+    return ARXMLParser().readSwPointerTargetProps(ET.fromstring(ET.tostring(element, encoding="unicode")), SwPointerTargetProps())
 
 
 class TestSwPointerTargetPropsWriter:
@@ -45,7 +45,7 @@ class TestSwPointerTargetPropsWriter:
         """XSD complexType SW-POINTER-TARGET-PROPS includes group AR-OBJECT, so S/T must be emitted on the element itself."""
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setSwPointerTargetProps(element, "SW-POINTER-TARGET-PROPS", _build_full_props())
+        ARXMLWriterR4_0_3().writeSwPointerTargetProps(element, _build_full_props())
 
         written = element.find("SW-POINTER-TARGET-PROPS")
         assert written is not None
@@ -54,7 +54,7 @@ class TestSwPointerTargetPropsWriter:
     def test_incoming_timestamp_is_read(self):
         element = ET.fromstring(f'<PARENT xmlns="{NS}"><SW-POINTER-TARGET-PROPS T="{T}"><TARGET-CATEGORY>DATA</TARGET-CATEGORY></SW-POINTER-TARGET-PROPS></PARENT>')
 
-        result = ARXMLParser().getSwPointerTargetProps(element, "SW-POINTER-TARGET-PROPS")
+        result = ARXMLParser().readSwPointerTargetProps(element, SwPointerTargetProps())
 
         assert result is not None
         assert result.getTimestamp() is not None
@@ -74,7 +74,7 @@ class TestSwPointerTargetPropsWriter:
 
     def test_payload_fields_round_trip(self):
         element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setSwPointerTargetProps(element, "SW-POINTER-TARGET-PROPS", _build_full_props())
+        ARXMLWriterR4_0_3().writeSwPointerTargetProps(element, _build_full_props())
 
         result = _parse(element)
 
@@ -85,7 +85,7 @@ class TestSwPointerTargetPropsWriter:
     def test_payload_element_order(self):
         """XSD group order is TARGET-CATEGORY(5) -> SW-DATA-DEF-PROPS(30) -> FUNCTION-POINTER-SIGNATURE-REF(40)."""
         element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setSwPointerTargetProps(element, "SW-POINTER-TARGET-PROPS", _build_full_props())
+        ARXMLWriterR4_0_3().writeSwPointerTargetProps(element, _build_full_props())
 
         written = element.find("SW-POINTER-TARGET-PROPS")
         assert written is not None

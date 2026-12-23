@@ -1642,7 +1642,7 @@ class TestWriterBswModeSenderPolicy:
         ack = BswModeSwitchAckRequest()
         ack.setTimeout(_time(5.0))
         parent = _parent()
-        writer.setBswModeSwitchAckRequest(parent, "ACK-REQUEST", ack)
+        writer.writeBswModeSwitchAckRequest(parent, ack)
         assert parent[0].tag == "ACK-REQUEST"
         timeout_el = parent[0].find("TIMEOUT")
         assert timeout_el is not None
@@ -1650,7 +1650,7 @@ class TestWriterBswModeSenderPolicy:
 
     def test_set_bsw_mode_switch_ack_request_none_emits_nothing(self, writer):
         parent = _parent()
-        writer.setBswModeSwitchAckRequest(parent, "ACK-REQUEST", None)
+        writer.writeBswModeSwitchAckRequest(parent, None)
         assert len(parent) == 0
 
 

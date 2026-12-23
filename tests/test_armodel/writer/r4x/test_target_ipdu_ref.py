@@ -58,7 +58,7 @@ def _new_target(with_elements=True):
 class TestSetTargetIPduRef:
     def test_write_content_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setTargetIPduRef(parent, "TARGET-I-PDU", _new_target())
+        ARXMLWriterR4_0_3().writeTargetIPduRef(parent, _new_target())
 
         node = parent.find("TARGET-I-PDU")
         assert node is not None
@@ -76,7 +76,7 @@ class TestSetTargetIPduRef:
 
     def test_write_ref_only_omits_default_value(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setTargetIPduRef(parent, "TARGET-I-PDU", _new_target(with_elements=False))
+        ARXMLWriterR4_0_3().writeTargetIPduRef(parent, _new_target(with_elements=False))
 
         node = parent.find("TARGET-I-PDU")
         assert node.find("DEFAULT-VALUE") is None
@@ -84,16 +84,16 @@ class TestSetTargetIPduRef:
 
     def test_write_none_is_noop(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setTargetIPduRef(parent, "TARGET-I-PDU", None)
+        ARXMLWriterR4_0_3().writeTargetIPduRef(parent, None)
 
         assert len(list(parent)) == 0
 
     def test_round_trip_preserves_all_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setTargetIPduRef(parent, "TARGET-I-PDU", _new_target())
+        ARXMLWriterR4_0_3().writeTargetIPduRef(parent, _new_target())
         reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
 
-        target = ARXMLParser().getTargetIPduRef(reparsed, "TARGET-I-PDU")
+        target = ARXMLParser().readTargetIPduRef(reparsed, TargetIPduRef())
 
         assert target.getTargetIPduRef().getValue() == "/Cluster/PT_Target"
         assert target.getTargetIPduRef().getDest() == "PDU-TRIGGERING"

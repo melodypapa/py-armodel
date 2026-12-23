@@ -317,7 +317,7 @@ class TestApplicationEntryRoundTrip:
         entry.setFrameTriggeringRef(_ref("LIN-FRAME-TRIGGERING", "/cluster/ft"))
 
         parent = _parent()
-        writer.setApplicationEntry(parent, "APPLICATION-ENTRY", entry)
+        writer.writeApplicationEntry(parent, entry)
 
         entry_element = parent.find("APPLICATION-ENTRY")
         assert entry_element is not None
@@ -328,7 +328,7 @@ class TestApplicationEntryRoundTrip:
 
         xml_str = ET.tostring(parent, encoding="unicode").replace("<PARENT>", "<PARENT xmlns='http://autosar.org/schema/r4.0'>", 1)
         parser = ARXMLParser()
-        reloaded = parser.getApplicationEntry(ET.fromstring(xml_str)[0], "APPLICATION-ENTRY")
+        reloaded = parser.readApplicationEntry(ET.fromstring(xml_str)[0], ApplicationEntry())
         assert reloaded is not None
         assert reloaded.getDelay().getValue() == 0.03
         assert reloaded.getPositionInTable().getValue() == 5
@@ -341,7 +341,7 @@ class TestApplicationEntryRoundTrip:
         entry.setDelay(_time("0.01"))
 
         parent = _parent()
-        writer.setApplicationEntry(parent, "APPLICATION-ENTRY", entry)
+        writer.writeApplicationEntry(parent, entry)
 
         entry_element = parent.find("APPLICATION-ENTRY")
         assert entry_element is not None
@@ -351,7 +351,7 @@ class TestApplicationEntryRoundTrip:
 
     def test_omits_none_entry(self, writer):
         parent = _parent()
-        writer.setApplicationEntry(parent, "APPLICATION-ENTRY", None)
+        writer.writeApplicationEntry(parent, None)
         assert parent.find("APPLICATION-ENTRY") is None
 
 

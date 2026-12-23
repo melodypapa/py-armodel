@@ -33,7 +33,21 @@ def _is_removed(element: ET.Element) -> bool:
 
 def _active_tags(xsd_path: Path) -> Set[str]:
     """Element names the release still declares as active somewhere."""
-    return {element.get("name") for element in ET.parse(str(xsd_path)).getroot().iter(XS + "element") if element.get("name") and not _is_removed(element)}
+    active: Set[str] = set()
+
+    def visit(node: ET.Element) -> None:
+        for child in node:
+            if child.tag == XS + "element":
+                if _is_removed(child):
+                    continue
+                if child.get("name"):
+                    active.add(child.get("name", ""))
+                visit(child)
+            else:
+                visit(child)
+
+    visit(ET.parse(str(xsd_path)).getroot())
+    return active
 
 
 def _r4_fixtures() -> Tuple[Path, ...]:

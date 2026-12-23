@@ -2,6 +2,7 @@
 
 import xml.etree.ElementTree as ET
 
+from armodel.models import MsrQueryResultChapter
 from armodel.parser.arxml_parser import ARXMLParser
 
 
@@ -16,7 +17,7 @@ class TestMsrQueryResultChapterParser:
             "</MSR-QUERY-RESULT-CHAPTER></PARENT>"
         )
 
-        result = parser.getMsrQueryResultChapter(element, "MSR-QUERY-RESULT-CHAPTER")
+        result = parser.readMsrQueryResultChapter(element, MsrQueryResultChapter())
 
         assert result is not None
         assert result.getChecksum().getValue() == "checksum"
@@ -31,7 +32,7 @@ class TestMsrQueryResultChapterParser:
         parser = ARXMLParser()
         element = ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0"><MSR-QUERY-RESULT-CHAPTER/></PARENT>')
 
-        result = parser.getMsrQueryResultChapter(element, "MSR-QUERY-RESULT-CHAPTER")
+        result = parser.readMsrQueryResultChapter(element, MsrQueryResultChapter())
 
         assert result is not None
         assert result.getChapters() == []
@@ -40,4 +41,4 @@ class TestMsrQueryResultChapterParser:
         parser = ARXMLParser()
         element = ET.fromstring('<PARENT xmlns="http://autosar.org/schema/r4.0"/>')
 
-        assert parser.getMsrQueryResultChapter(element, "MSR-QUERY-RESULT-CHAPTER") is None
+        assert parser.readMsrQueryResultChapter(element, MsrQueryResultChapter()) is None

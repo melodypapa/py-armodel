@@ -14,7 +14,7 @@ class TestBrWriter:
         br.setTimestamp(DateTime().setValue("2024-01-01"))
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setBr(element, "BR", br)
+        ARXMLWriterR4_0_3().writeBr(element, br)
 
         written = element.find("BR")
         assert written is not None
@@ -23,6 +23,6 @@ class TestBrWriter:
     def test_write_br_omits_none(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setBr(element, "BR", None)
+        ARXMLWriterR4_0_3().writeBr(element, None)
 
         assert element.find("BR") is None

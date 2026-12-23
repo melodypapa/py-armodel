@@ -58,7 +58,7 @@ def _new_details():
 class TestWriteGlobalTimeCouplingPortProps:
     def test_write_all_fields(self, writer):
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", _new_details())
+        writer.writeCouplingPortDetails(parent, _new_details())
 
         node = parent.find("COUPLING-PORT-DETAILS")
         assert node is not None
@@ -70,14 +70,14 @@ class TestWriteGlobalTimeCouplingPortProps:
 class TestGlobalTimeCouplingPortPropsRoundTrip:
     def test_round_trip_preserves_all_values(self, writer, parser, tmp_path):
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", _new_details())
+        writer.writeCouplingPortDetails(parent, _new_details())
 
         out_file = str(tmp_path / "global_time_props.arxml")
         with open(out_file, "w", encoding="utf-8") as f:
             f.write(ET.tostring(_wrap(parent), encoding="unicode"))
 
         tree = ET.parse(out_file)
-        parsed = parser.getCouplingPortDetails(tree.getroot()[0], "COUPLING-PORT-DETAILS")
+        parsed = parser.readCouplingPortDetails(tree.getroot()[0], CouplingPortDetails())
         assert isinstance(parsed, CouplingPortDetails)
         gtp = parsed.getGlobalTimeProps()
         assert isinstance(gtp, GlobalTimeCouplingPortProps)
@@ -85,7 +85,7 @@ class TestGlobalTimeCouplingPortPropsRoundTrip:
 
     def test_reader_empty_fields(self, parser):
         element = ET.fromstring("<X xmlns='%s'><COUPLING-PORT-DETAILS></COUPLING-PORT-DETAILS></X>" % NS)
-        parsed = parser.getCouplingPortDetails(element, "COUPLING-PORT-DETAILS")
+        parsed = parser.readCouplingPortDetails(element, CouplingPortDetails())
         assert parsed.getGlobalTimeProps() is None
 
 

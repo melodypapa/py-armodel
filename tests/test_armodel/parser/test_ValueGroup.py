@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
+from armodel.models import ValueGroup
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -34,7 +35,7 @@ def _wrap(content: str) -> ET.Element:
 
 def test_read_label_and_contents(parser):
     element = _wrap('<LABEL><L-4 L="FOR-ALL">group</L-4></LABEL>' "<V>1.5</V><V>2.5</V>")
-    value_group = parser.getValueGroup(element, "VG")
+    value_group = parser.readValueGroup(element, ValueGroup())
     assert value_group is not None
     assert value_group.getLabel() is not None
     assert value_group.getLabel().getL4s()[0].getValue() == "group"
@@ -43,7 +44,7 @@ def test_read_label_and_contents(parser):
 
 def test_read_nested_vg_into_contents(parser):
     element = _wrap('<LABEL><L-4 L="FOR-ALL">outer</L-4></LABEL>' "<V>0.0</V>" '<VG><LABEL><L-4 L="FOR-ALL">inner</L-4></LABEL><V>9.5</V></VG>')
-    value_group = parser.getValueGroup(element, "VG")
+    value_group = parser.readValueGroup(element, ValueGroup())
     assert value_group is not None
     contents = value_group.getVgContents()
     assert [float(v.getValue()) for v in contents.getVs()] == [0.0]
@@ -55,7 +56,7 @@ def test_read_nested_vg_into_contents(parser):
 
 
 def test_read_empty_vg(parser):
-    value_group = parser.getValueGroup(_wrap(""), "VG")
+    value_group = parser.readValueGroup(_wrap(""), ValueGroup())
     assert value_group is not None
     assert value_group.getLabel() is None
     assert value_group.getVgContents() is None

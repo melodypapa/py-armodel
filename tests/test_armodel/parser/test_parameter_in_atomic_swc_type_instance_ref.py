@@ -44,7 +44,7 @@ class TestGetParameterInAtomicSWCTypeInstanceRef:
         """Test that all four ref attributes are read with their field values."""
         element = _wrap(IREFS_CONTENT)
 
-        iref = parser.getParameterInAtomicSWCTypeInstanceRef(element, "AUTOSAR-PARAMETER-IREF")
+        iref = parser.readParameterInAtomicSWCTypeInstanceRef(element, ParameterInAtomicSWCTypeInstanceRef())
 
         assert isinstance(iref, ParameterInAtomicSWCTypeInstanceRef)
         assert isinstance(iref, AtpInstanceRef)
@@ -62,7 +62,7 @@ class TestGetParameterInAtomicSWCTypeInstanceRef:
         """Test that an empty AUTOSAR-PARAMETER-IREF wrapper yields an instance with all fields unset."""
         element = _wrap("<AUTOSAR-PARAMETER-IREF></AUTOSAR-PARAMETER-IREF>")
 
-        iref = parser.getParameterInAtomicSWCTypeInstanceRef(element, "AUTOSAR-PARAMETER-IREF")
+        iref = parser.readParameterInAtomicSWCTypeInstanceRef(element, ParameterInAtomicSWCTypeInstanceRef())
 
         assert isinstance(iref, ParameterInAtomicSWCTypeInstanceRef)
         assert iref.getBaseRef() is None
@@ -75,13 +75,13 @@ class TestGetParameterInAtomicSWCTypeInstanceRef:
         """Test that an absent AUTOSAR-PARAMETER-IREF element yields None."""
         element = _wrap("<OTHER></OTHER>")
 
-        assert parser.getParameterInAtomicSWCTypeInstanceRef(element, "AUTOSAR-PARAMETER-IREF") is None
+        assert parser.readParameterInAtomicSWCTypeInstanceRef(element, ParameterInAtomicSWCTypeInstanceRef()) is None
 
     def test_atp_derived_base_has_no_xml_element(self, parser):
         """Test that no BASE-REF element is expected or read (atpDerived)."""
         element = _wrap("<AUTOSAR-PARAMETER-IREF><BASE-REF DEST='ATOMIC-SWC-TYPE'>/Swc</BASE-REF></AUTOSAR-PARAMETER-IREF>")
 
-        iref = parser.getParameterInAtomicSWCTypeInstanceRef(element, "AUTOSAR-PARAMETER-IREF")
+        iref = parser.readParameterInAtomicSWCTypeInstanceRef(element, ParameterInAtomicSWCTypeInstanceRef())
 
         assert isinstance(iref, ParameterInAtomicSWCTypeInstanceRef)
         assert iref.getBaseRef() is None

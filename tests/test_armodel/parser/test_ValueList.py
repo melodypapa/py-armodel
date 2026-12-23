@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
+from armodel.models import ValueList
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -34,14 +35,14 @@ def _wrap(content: str) -> ET.Element:
 
 def test_read_v_and_vf_text_entries(parser):
     element = _wrap("<VF>1.5</VF><VF>2.5</VF><V>4</V>")
-    value_list = parser.getValueList(element, "SW-ARRAYSIZE")
+    value_list = parser.readValueList(element, ValueList())
     assert value_list is not None
     assert float(value_list.getV().getValue()) == 4.0
     assert [float(vf.getValue()) for vf in value_list.getVfs()] == [1.5, 2.5]
 
 
 def test_read_empty(parser):
-    value_list = parser.getValueList(_wrap(""), "SW-ARRAYSIZE")
+    value_list = parser.readValueList(_wrap(""), ValueList())
     assert value_list is not None
     assert value_list.getV() is None
     assert value_list.getVfs() == []
@@ -49,4 +50,4 @@ def test_read_empty(parser):
 
 def test_read_missing_returns_none(parser):
     element = ET.fromstring('<PARENT xmlns="%s"/>' % NS)
-    assert parser.getValueList(element, "SW-ARRAYSIZE") is None
+    assert parser.readValueList(element, ValueList()) is None

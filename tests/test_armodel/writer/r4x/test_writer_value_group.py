@@ -53,7 +53,7 @@ def _build_value_group():
 
 def test_write_value_group_full(writer):
     parent = _parent()
-    writer.setValueGroup(parent, "VG", _build_value_group())
+    writer.writeValueGroup(parent, _build_value_group())
 
     vg_element = parent.find("VG")
     assert vg_element is not None
@@ -73,7 +73,7 @@ def test_write_value_group_full(writer):
 
 def test_write_value_group_empty(writer):
     parent = _parent()
-    writer.setValueGroup(parent, "VG", ValueGroup())
+    writer.writeValueGroup(parent, ValueGroup())
 
     vg_element = parent.find("VG")
     assert vg_element is not None
@@ -83,7 +83,7 @@ def test_write_value_group_empty(writer):
 
 def test_write_value_group_none_is_noop(writer):
     parent = _parent()
-    writer.setValueGroup(parent, "VG", None)
+    writer.writeValueGroup(parent, None)
     assert parent.find("VG") is None
 
 
@@ -96,14 +96,14 @@ def test_write_sw_values_with_nested_vg_round_trip(writer):
     sw_values.setVg(_build_value_group())
 
     parent = _parent()
-    writer.setSwValues(parent, "SW-VALUES-PHYS", sw_values)
+    writer.writeSwValues(parent, sw_values)
 
     NS = "http://autosar.org/schema/r4.0"
     xml_text = ET.tostring(parent, encoding="unicode")
     reparsed = ET.fromstring(xml_text.replace("PARENT", "PARENT xmlns='%s'" % NS, 1))
 
     parser = ARXMLParser()
-    reloaded = parser.getSwValues(reparsed, "SW-VALUES-PHYS")
+    reloaded = parser.readSwValues(reparsed, SwValues())
     assert reloaded is not None
     assert len(reloaded.getVs()) == 1
 
@@ -139,7 +139,7 @@ def _label(text: str) -> MultilanguageLongName:
 class TestWriteValueGroup:
     def test_write_element_order_matches_xsd_group(self):
         parent_element = ET.Element("SW-VALUES-PHYS")
-        ARXMLWriterR4_0_3().setValueGroup(parent_element, "VG", _build_populated_value_group())
+        ARXMLWriterR4_0_3().writeValueGroup(parent_element, _build_populated_value_group())
 
         child_element = parent_element.find("VG")
         assert child_element is not None
@@ -151,7 +151,7 @@ class TestWriteValueGroup:
 
     def test_write_unset_fields_omit_elements(self):
         parent_element = ET.Element("SW-VALUES-PHYS")
-        ARXMLWriterR4_0_3().setValueGroup(parent_element, "VG", ValueGroup())
+        ARXMLWriterR4_0_3().writeValueGroup(parent_element, ValueGroup())
 
         child_element = parent_element.find("VG")
         assert child_element is not None
@@ -159,7 +159,7 @@ class TestWriteValueGroup:
 
     def test_write_none_is_noop(self):
         parent_element = ET.Element("SW-VALUES-PHYS")
-        ARXMLWriterR4_0_3().setValueGroup(parent_element, "VG", None)
+        ARXMLWriterR4_0_3().writeValueGroup(parent_element, None)
         assert parent_element.find("VG") is None
 
 

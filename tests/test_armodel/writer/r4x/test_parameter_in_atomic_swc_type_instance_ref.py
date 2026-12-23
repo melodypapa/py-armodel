@@ -68,7 +68,7 @@ class TestSetParameterInAtomicSWCTypeInstanceRef:
         """Test that all four ref attributes are emitted with their values read through the getters."""
         parent = ET.Element("PARENT")
 
-        writer.setParameterInAtomicSWCTypeInstanceRef(parent, "AUTOSAR-PARAMETER-IREF", _filled_iref())
+        writer.writeParameterInAtomicSWCTypeInstanceRef(parent, _filled_iref())
 
         element = parent.find("AUTOSAR-PARAMETER-IREF")
         assert element is not None
@@ -85,7 +85,7 @@ class TestSetParameterInAtomicSWCTypeInstanceRef:
         """Test that the element order follows the XSD group sequenceOffset order (two context entries)."""
         parent = ET.Element("PARENT")
 
-        writer.setParameterInAtomicSWCTypeInstanceRef(parent, "AUTOSAR-PARAMETER-IREF", _filled_iref())
+        writer.writeParameterInAtomicSWCTypeInstanceRef(parent, _filled_iref())
 
         element = parent.find("AUTOSAR-PARAMETER-IREF")
         assert [elem.tag for elem in element] == [
@@ -100,7 +100,7 @@ class TestSetParameterInAtomicSWCTypeInstanceRef:
         """Test that a None iref emits no element at all."""
         parent = ET.Element("PARENT")
 
-        writer.setParameterInAtomicSWCTypeInstanceRef(parent, "AUTOSAR-PARAMETER-IREF", None)
+        writer.writeParameterInAtomicSWCTypeInstanceRef(parent, None)
 
         assert len(parent) == 0
 
@@ -108,7 +108,7 @@ class TestSetParameterInAtomicSWCTypeInstanceRef:
         """Test that a default iref emits the wrapper only, with no attribute children."""
         parent = ET.Element("PARENT")
 
-        writer.setParameterInAtomicSWCTypeInstanceRef(parent, "AUTOSAR-PARAMETER-IREF", ParameterInAtomicSWCTypeInstanceRef())
+        writer.writeParameterInAtomicSWCTypeInstanceRef(parent, ParameterInAtomicSWCTypeInstanceRef())
 
         element = parent.find("AUTOSAR-PARAMETER-IREF")
         assert element is not None
@@ -120,7 +120,7 @@ class TestSetParameterInAtomicSWCTypeInstanceRef:
         iref = _filled_iref()
         iref.setBaseRef(_ref("/Swc", "ATOMIC-SWC-TYPE"))
 
-        writer.setParameterInAtomicSWCTypeInstanceRef(parent, "AUTOSAR-PARAMETER-IREF", iref)
+        writer.writeParameterInAtomicSWCTypeInstanceRef(parent, iref)
 
         element = parent.find("AUTOSAR-PARAMETER-IREF")
         assert element.find("BASE-REF") is None
@@ -167,10 +167,10 @@ class TestParameterInAtomicSWCTypeInstanceRefRoundTrip:
     def test_round_trip_empty_wrapper(self, writer):
         """Test that an empty wrapper round-trips to an instance with all fields unset."""
         parent = ET.Element("PARENT")
-        writer.setParameterInAtomicSWCTypeInstanceRef(parent, "AUTOSAR-PARAMETER-IREF", ParameterInAtomicSWCTypeInstanceRef())
+        writer.writeParameterInAtomicSWCTypeInstanceRef(parent, ParameterInAtomicSWCTypeInstanceRef())
 
         reloaded_element = self._reparse(parent, "PARENT")
-        reloaded = ARXMLParser().getParameterInAtomicSWCTypeInstanceRef(reloaded_element, "AUTOSAR-PARAMETER-IREF")
+        reloaded = ARXMLParser().readParameterInAtomicSWCTypeInstanceRef(reloaded_element, ParameterInAtomicSWCTypeInstanceRef())
 
         assert isinstance(reloaded, ParameterInAtomicSWCTypeInstanceRef)
         assert reloaded.getBaseRef() is None

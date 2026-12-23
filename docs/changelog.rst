@@ -4,6 +4,17 @@ Changelog
 Version 1.10.0 (Current)
 ------------------------
 
+* Completed the single-key keyed-helper sweep (#1139): the remaining keyed
+  ``get<Cls>(element, key)`` / ``set<Cls>(element, key, value)`` helpers whose
+  ``key`` was the same literal tag at every call site were converted to
+  whole-object ``read<Cls>(element, obj)`` / ``write<Cls>(element, obj)`` with
+  the tag hardcoded (e.g. ``readUrl``/``writeUrl``, ``readDoIpEntity``/
+  ``writeDoIpEntity``, ``readTagWithOptionalValue``/``writeTagWithOptionalValue``).
+  ``audit_class.py`` gained the ``KEYCOUNT`` FAIL gate under Rule 0037, which
+  rejects any new single-literal-key class helper; writer output is unchanged.
+  ``generate_version_writer_overrides.py`` now resolves fixed-tag ``write<Cls>``
+  helper calls, so the regenerated R4.3.1/R23-11 overrides cover the elements
+  those releases removed
 * Synced a batch of Group37 legacy ``atp.Status="removed"`` classes against the
   newest spec corpus carrying each table (PR #1130): ``SoAdProtocolType`` and
   ``SoAdConnectorType`` (R4.0.3 external PDF-only corpus),

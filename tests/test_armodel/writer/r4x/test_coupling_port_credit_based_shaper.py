@@ -55,7 +55,7 @@ def _new_details_with_cbs_shaper():
 class TestCouplingPortCreditBasedShaperRoundTrip:
     def test_cbs_shaper_fields_round_trip(self, writer, parser):
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", _new_details_with_cbs_shaper())
+        writer.writeCouplingPortDetails(parent, _new_details_with_cbs_shaper())
         inner = ET.tostring(parent).decode("utf-8")
         assert "<COUPLING-PORT-CREDIT-BASED-SHAPER>" in inner
         assert "<IDLE-SLOPE>1000000</IDLE-SLOPE>" in inner
@@ -63,7 +63,7 @@ class TestCouplingPortCreditBasedShaperRoundTrip:
         assert "<UPPER-BOUNDARY>8000</UPPER-BOUNDARY>" in inner
 
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-        parsed = parser.getCouplingPortDetails(root[0], "COUPLING-PORT-DETAILS")
+        parsed = parser.readCouplingPortDetails(root[0], CouplingPortDetails())
         fifo = parsed.getCouplingPortStructuralElements()[0]
         assert isinstance(fifo, CouplingPortFifo)
         shaper = fifo.getShaper()
@@ -78,12 +78,12 @@ class TestCouplingPortCreditBasedShaperRoundTrip:
         fifo = details.createCouplingPortFifo("Fifo1")
         fifo.createCouplingPortCreditBasedShaper("EmptyCbs")
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", details)
+        writer.writeCouplingPortDetails(parent, details)
         inner = ET.tostring(parent).decode("utf-8")
         assert "IDLE-SLOPE" not in inner
 
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-        parsed = parser.getCouplingPortDetails(root[0], "COUPLING-PORT-DETAILS")
+        parsed = parser.readCouplingPortDetails(root[0], CouplingPortDetails())
         shaper = parsed.getCouplingPortStructuralElements()[0].getShaper()
         assert isinstance(shaper, CouplingPortCreditBasedShaper)
         assert shaper.getIdleSlope() is None

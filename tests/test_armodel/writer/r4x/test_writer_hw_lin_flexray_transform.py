@@ -419,7 +419,7 @@ class TestWriterEventControlledTiming:
         timing.setChecksum(String().setValue("1234"))
         timing.setTimestamp(DateTime().setValue("2024-01-01T00:00:00Z"))
         parent = _parent()
-        writer.setEventControlledTiming(parent, "EVENT-CONTROLLED-TIMING", timing)
+        writer.writeEventControlledTiming(parent, timing)
         assert parent[0].tag == "EVENT-CONTROLLED-TIMING"
         assert parent[0].find("NUMBER-OF-REPETITIONS") is not None
         assert parent[0].find("REPETITION-PERIOD") is not None
@@ -428,7 +428,7 @@ class TestWriterEventControlledTiming:
 
     def test_setEventControlledTiming_none(self, writer):
         parent = _parent()
-        writer.setEventControlledTiming(parent, "EVENT-CONTROLLED-TIMING", None)
+        writer.writeEventControlledTiming(parent, None)
         assert len(parent) == 0
 
 
@@ -444,7 +444,7 @@ class TestWriterCyclicTiming:
         timing.setChecksum(String().setValue("1234"))
         timing.setTimestamp(DateTime().setValue("2024-01-01T00:00:00Z"))
         parent = _parent()
-        writer.setCyclicTiming(parent, "CYCLIC-TIMING", timing)
+        writer.writeCyclicTiming(parent, timing)
         assert parent[0].tag == "CYCLIC-TIMING"
         assert parent[0].find("TIME-OFFSET") is not None
         assert parent[0].find("TIME-PERIOD") is not None
@@ -453,7 +453,7 @@ class TestWriterCyclicTiming:
 
     def test_setCyclicTiming_none(self, writer):
         parent = _parent()
-        writer.setCyclicTiming(parent, "CYCLIC-TIMING", None)
+        writer.writeCyclicTiming(parent, None)
         assert len(parent) == 0
 
 
@@ -510,7 +510,7 @@ class TestWriterTransmissionModeDeclaration:
         true_timing.setCyclicTiming(true_cyclic)
         decl.setTransmissionModeTrueTiming(true_timing)
         parent = _parent()
-        writer.setTransmissionModeDeclaration(parent, "TRANSMISSION-MODE-DECLARATION", decl)
+        writer.writeTransmissionModeDeclaration(parent, decl)
         assert parent[0].tag == "TRANSMISSION-MODE-DECLARATION"
         assert parent[0].find("TRANSMISSION-MODE-CONDITIONS") is not None
         assert parent[0].find("TRANSMISSION-MODE-FALSE-TIMING") is not None
@@ -518,7 +518,7 @@ class TestWriterTransmissionModeDeclaration:
 
     def test_setTransmissionModeDeclaration_none(self, writer):
         parent = _parent()
-        writer.setTransmissionModeDeclaration(parent, "TRANSMISSION-MODE-DECLARATION", None)
+        writer.writeTransmissionModeDeclaration(parent, None)
         assert len(parent) == 0
 
 
@@ -583,7 +583,7 @@ class TestWriterModeDrivenTransmissionModeCondition:
         true_timing.setCyclicTiming(true_cyclic)
         decl.setTransmissionModeTrueTiming(true_timing)
         parent = _parent()
-        writer.setTransmissionModeDeclaration(parent, "TRANSMISSION-MODE-DECLARATION", decl)
+        writer.writeTransmissionModeDeclaration(parent, decl)
         assert parent[0].tag == "TRANSMISSION-MODE-DECLARATION"
         tags = [child.tag for child in parent[0]]
         assert tags == [
@@ -601,7 +601,7 @@ class TestWriterModeDrivenTransmissionModeCondition:
     def test_setTransmissionModeDeclaration_skips_empty_modeDrivenWrappers(self, writer):
         decl = TransmissionModeDeclaration()
         parent = _parent()
-        writer.setTransmissionModeDeclaration(parent, "TRANSMISSION-MODE-DECLARATION", decl)
+        writer.writeTransmissionModeDeclaration(parent, decl)
         assert parent[0].find("MODE-DRIVEN-FALSE-CONDITIONS") is None
         assert parent[0].find("MODE-DRIVEN-TRUE-CONDITIONS") is None
 
@@ -625,10 +625,10 @@ class TestWriterModeDrivenTransmissionModeCondition:
         true_condition.addModeDeclarationRef(true_ref2)
         decl.addModeDrivenTrueCondition(true_condition)
         parent = _parent()
-        writer.setTransmissionModeDeclaration(parent, "TRANSMISSION-MODE-DECLARATION", decl)
+        writer.writeTransmissionModeDeclaration(parent, decl)
         xml = ET.tostring(parent, encoding="unicode")
         reparsed = ET.fromstring(f"<ROOT xmlns='http://autosar.org/schema/r4.0'>{xml}</ROOT>")
-        redecl = parser.getTransmissionModeDeclaration(reparsed[0], "TRANSMISSION-MODE-DECLARATION")
+        redecl = parser.readTransmissionModeDeclaration(reparsed[0], TransmissionModeDeclaration())
         assert redecl is not None
         assert len(redecl.getModeDrivenFalseConditions()) == 1
         re_false_refs = redecl.getModeDrivenFalseConditions()[0].getModeDeclarationRefs()
@@ -911,7 +911,7 @@ class TestWriterBufferProperties:
         props.setHeaderLength(Integer().setValue("4"))
         props.setInPlace(_bool(True))
         parent = _parent()
-        writer.setBufferProperties(parent, "BUFFER-PROPERTIES", props)
+        writer.writeBufferProperties(parent, props)
         assert parent[0].tag == "BUFFER-PROPERTIES"
         assert parent[0].find("HEADER-LENGTH").text == "4"
         assert parent[0].find("IN-PLACE").text == "true"
@@ -919,7 +919,7 @@ class TestWriterBufferProperties:
 
     def test_setBufferProperties_none(self, writer):
         parent = _parent()
-        writer.setBufferProperties(parent, "BUFFER-PROPERTIES", None)
+        writer.writeBufferProperties(parent, None)
         assert len(parent) == 0
 
 

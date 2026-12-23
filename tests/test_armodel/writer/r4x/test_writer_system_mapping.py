@@ -1172,14 +1172,14 @@ class TestWriterSetISignalMappings:
 class TestWriterSetTargetIPduRef:
     def test_none(self, writer):
         parent = _parent()
-        writer.setTargetIPduRef(parent, "TARGET-I-PDU", None)
+        writer.writeTargetIPduRef(parent, None)
         assert len(parent) == 0
 
     def test_with_ref(self, writer):
         ref = TargetIPduRef()
         ref.setTargetIPduRef(_ref("/p", "I-SIGNAL-I-PDU"))
         parent = _parent()
-        writer.setTargetIPduRef(parent, "TARGET-I-PDU", ref)
+        writer.writeTargetIPduRef(parent, ref)
         assert parent[0].tag == "TARGET-I-PDU"
         assert parent[0].find("TARGET-I-PDU-REF") is not None
 

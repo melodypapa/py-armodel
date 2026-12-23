@@ -17,7 +17,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from armodel.models import AUTOSAR, BswModeSenderPolicy
+from armodel.models import AUTOSAR, BswModeSenderPolicy, BswModeSwitchAckRequest
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "http://autosar.org/schema/r4.0"
@@ -1660,14 +1660,14 @@ class TestBswReceptionAndApiOptions:
             "<ACK-REQUEST><TIMEOUT>2.5</TIMEOUT></ACK-REQUEST>",
             root_tag="BSW-MODE-SWITCH-ACK-REQUEST",
         )
-        request = parser.getBswModeSwitchAckRequest(element, "ACK-REQUEST")
+        request = parser.readBswModeSwitchAckRequest(element, BswModeSwitchAckRequest())
         assert isinstance(request, BswModeSwitchAckRequest)
         assert isinstance(request.getTimeout(), TimeValue)
         assert request.getTimeout().getValue() == 2.5
 
     def test_getBswModeSwitchAckRequest_absent_returns_none(self, parser):
         element = _snip("", root_tag="BSW-MODE-SENDER-POLICY")
-        assert parser.getBswModeSwitchAckRequest(element, "ACK-REQUEST") is None
+        assert parser.readBswModeSwitchAckRequest(element, BswModeSwitchAckRequest()) is None
 
     def test_readBswInternalBehaviorModeSenderPolicy_adds_policy(self, parser):
         from armodel.models import BswInternalBehavior

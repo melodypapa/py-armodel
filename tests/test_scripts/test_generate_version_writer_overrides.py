@@ -1,5 +1,6 @@
 """Tests for the version-specific writer override generator."""
 
+import ast
 from pathlib import Path
 
 import pytest
@@ -36,8 +37,38 @@ def test_generation_is_deterministic():
     assert generator.build_all() == generator.build_all()
 
 
+def test_inline_helper_evaluates_call_arguments_once():
+    helper = ast.parse("def helper(self, parent, value):\n    if value is not None:\n        parent.append(value)\n").body[0]
+    call = ast.parse("self.helper(parent, port.get_value())").body[0].value
+    body = generator._inline_helper(call, helper)
+    function = ast.FunctionDef(
+        name="inlined",
+        args=ast.arguments(posonlyargs=[], args=[ast.arg(arg="parent"), ast.arg(arg="port")], kwonlyargs=[], kw_defaults=[], defaults=[]),
+        body=body,
+        decorator_list=[],
+    )
+    module = ast.fix_missing_locations(ast.Module(body=[function], type_ignores=[]))
+    namespace = {}
+    exec(compile(module, "<inline-helper-test>", "exec"), namespace)
+
+    class Port:
+        def __init__(self):
+            self.calls = 0
+
+        def get_value(self):
+            self.calls += 1
+            return "value"
+
+    port = Port()
+    parent = []
+    namespace["inlined"](parent, port)
+
+    assert port.calls == 1
+    assert parent == ["value"]
+
+
 def test_drop_lists_equal_the_xsd_difference():
-    groups = _groups()
+    definitions = {release: generator.load_class_definitions(path) for release, path in generator.RELEASE_XSDS.items()}
     overrides = generator.compute_overrides()
     assert overrides["R4.3.1"] or overrides["R23-11"]
     for release, entries in overrides.items():
@@ -45,7 +76,7 @@ def test_drop_lists_equal_the_xsd_difference():
             function = generator._base_functions()[method]
             container, creation_statement = generator._class_element_source(function, group)
             emitted = generator._ast_tags(function, class_name, container, creation_statement)
-            expected = sorted(emitted - set(groups[release][group]))
+            expected = sorted(emitted - set(definitions[release][group]))
             assert drops == expected, (release, class_name, drops, expected)
 
 

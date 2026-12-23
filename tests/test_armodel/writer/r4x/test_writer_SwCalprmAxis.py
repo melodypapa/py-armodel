@@ -74,11 +74,11 @@ class TestWriteSwCalprmAxis:
 
     def test_write_empty_set_omits_wrapper(self):
         parent_element = ET.Element("SW-DATA-DEF-PROPS-CONDITIONAL")
-        ARXMLWriterR4_0_3().setSwCalprmAxisSet(parent_element, "SW-CALPRM-AXIS-SET", SwCalprmAxisSet())
+        ARXMLWriterR4_0_3().writeSwCalprmAxisSet(parent_element, SwCalprmAxisSet())
         assert parent_element.find("SW-CALPRM-AXIS-SET") is None
 
         parent_element = ET.Element("SW-DATA-DEF-PROPS-CONDITIONAL")
-        ARXMLWriterR4_0_3().setSwCalprmAxisSet(parent_element, "SW-CALPRM-AXIS-SET", None)
+        ARXMLWriterR4_0_3().writeSwCalprmAxisSet(parent_element, None)
         assert parent_element.find("SW-CALPRM-AXIS-SET") is None
 
 
@@ -146,7 +146,7 @@ class TestSwCalprmAxisRoundTrip:
             ARXMLParser().load(file_path, document_2)
 
             data_type_2 = document_2.getARPackages()[0].getApplicationPrimitiveDataTypes()[0]
-            assert data_type_2.getSwDataDefProps().getSwCalprmAxisSet().getSwCalprmAxises() == []
+            assert data_type_2.getSwDataDefProps().getSwCalprmAxisSet() is None
         finally:
             if os.path.exists(file_path):
                 os.remove(file_path)

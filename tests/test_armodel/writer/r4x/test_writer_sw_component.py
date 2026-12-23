@@ -420,14 +420,14 @@ class TestWriteParameterProvideComSpec:
 class TestWriteModeSwitchSenderComSpec:
     def test_set_mode_switched_ack_none(self, writer):
         parent = _parent()
-        writer.setModeSwitchedAckRequest(parent, "MODE-SWITCHED-ACK", None)
+        writer.writeModeSwitchedAckRequest(parent, None)
         assert len(parent) == 0
 
     def test_set_mode_switched_ack(self, writer):
         parent = _parent()
         req = ModeSwitchedAckRequest()
         req.setTimeout(_time_value(1.0))
-        writer.setModeSwitchedAckRequest(parent, "MODE-SWITCHED-ACK", req)
+        writer.writeModeSwitchedAckRequest(parent, req)
         assert len(parent) == 1
         assert parent[0].tag == "MODE-SWITCHED-ACK"
         assert parent[0].find("TIMEOUT") is not None
@@ -1496,7 +1496,7 @@ class _FakeComponent:
 class TestSetValueSpecifications:
     def test_set_sw_values_none(self, writer):
         parent = _parent()
-        writer.setSwValues(parent, "SW-VALUES-PHYS", None)
+        writer.writeSwValues(parent, None)
         assert len(parent) == 0
 
     def test_set_sw_values_with_vs_and_vt(self, writer):
@@ -1505,7 +1505,7 @@ class TestSetValueSpecifications:
         sw_values.addV(_numerical(2))
         sw_values.vt = _literal("vt")
         parent = _parent()
-        writer.setSwValues(parent, "SW-VALUES-PHYS", sw_values)
+        writer.writeSwValues(parent, sw_values)
         assert parent[0].tag == "SW-VALUES-PHYS"
         vs = parent[0].findall("V")
         assert len(vs) == 2
@@ -1513,14 +1513,14 @@ class TestSetValueSpecifications:
 
     def test_set_value_list_none(self, writer):
         parent = _parent()
-        writer.setValueList(parent, "SW-ARRAYSIZE", None)
+        writer.writeValueList(parent, None)
         assert len(parent) == 0
 
     def test_set_value_list_with_v(self, writer):
         value_list = ValueList()
         value_list.setV(_float(2.5))
         parent = _parent()
-        writer.setValueList(parent, "SW-ARRAYSIZE", value_list)
+        writer.writeValueList(parent, value_list)
         assert parent[0].tag == "SW-ARRAYSIZE"
         assert parent[0].find("V") is not None
 

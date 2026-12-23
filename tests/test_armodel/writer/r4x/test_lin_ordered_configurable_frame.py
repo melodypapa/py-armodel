@@ -53,7 +53,7 @@ def test_write_lin_ordered_configurable_frame_all_fields(writer):
     frame.setFrameRef(ref)
     frame.setIndex(Integer().setValue(3))
 
-    writer.setLinOrderedConfigurableFrame(parent, "LIN-ORDERED-CONFIGURABLE-FRAME", frame)
+    writer.writeLinOrderedConfigurableFrame(parent, frame)
 
     el = parent.find("LIN-ORDERED-CONFIGURABLE-FRAME")
     assert el is not None
@@ -63,7 +63,7 @@ def test_write_lin_ordered_configurable_frame_all_fields(writer):
 
 def test_write_checksum_and_timestamp_attributes(writer):
     parent = _parent()
-    writer.setLinOrderedConfigurableFrame(parent, "LIN-ORDERED-CONFIGURABLE-FRAME", _stamped_frame())
+    writer.writeLinOrderedConfigurableFrame(parent, _stamped_frame())
 
     el = parent.find("LIN-ORDERED-CONFIGURABLE-FRAME")
     assert el is not None
@@ -73,7 +73,7 @@ def test_write_checksum_and_timestamp_attributes(writer):
 
 def test_write_empty_frame_emits_element_without_children(writer):
     parent = _parent()
-    writer.setLinOrderedConfigurableFrame(parent, "LIN-ORDERED-CONFIGURABLE-FRAME", LinOrderedConfigurableFrame())
+    writer.writeLinOrderedConfigurableFrame(parent, LinOrderedConfigurableFrame())
 
     el = parent.find("LIN-ORDERED-CONFIGURABLE-FRAME")
     assert el is not None
@@ -86,7 +86,7 @@ def test_write_frame_st_through_set_lin_slave_config(writer):
     config.addLinOrderedConfigurableFrame(_stamped_frame())
 
     parent = _parent()
-    writer.setLinSlaveConfig(parent, "LIN-SLAVE-CONFIG", config)
+    writer.writeLinSlaveConfig(parent, config)
 
     el = parent.find("LIN-SLAVE-CONFIG")
     assert el is not None
@@ -102,5 +102,5 @@ def test_write_frame_st_through_set_lin_slave_config(writer):
 
 def test_write_lin_ordered_configurable_frame_none(writer):
     parent = _parent()
-    writer.setLinOrderedConfigurableFrame(parent, "LIN-ORDERED-CONFIGURABLE-FRAME", None)
+    writer.writeLinOrderedConfigurableFrame(parent, None)
     assert parent.find("LIN-ORDERED-CONFIGURABLE-FRAME") is None

@@ -79,7 +79,7 @@ def _new_details():
 class TestWriteCouplingPortRatePolicy:
     def test_write_all_fields(self, writer):
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", _new_details())
+        writer.writeCouplingPortDetails(parent, _new_details())
         node = parent.find("COUPLING-PORT-DETAILS")
         assert node is not None
 
@@ -112,7 +112,7 @@ class TestWriteCouplingPortRatePolicy:
 
     def test_write_empty_omits_wrapper(self, writer):
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", CouplingPortDetails())
+        writer.writeCouplingPortDetails(parent, CouplingPortDetails())
         node = parent.find("COUPLING-PORT-DETAILS")
         assert node is not None
         assert node.find("RATE-POLICYS") is None
@@ -121,10 +121,10 @@ class TestWriteCouplingPortRatePolicy:
 class TestCouplingPortRatePolicyRoundTrip:
     def test_round_trip_preserves_all_values(self, writer, parser):
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", _new_details())
+        writer.writeCouplingPortDetails(parent, _new_details())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-        parsed = parser.getCouplingPortDetails(root[0], "COUPLING-PORT-DETAILS")
+        parsed = parser.readCouplingPortDetails(root[0], CouplingPortDetails())
 
         policies = parsed.getRatePolicies()
         assert len(policies) == 2
@@ -152,14 +152,14 @@ class TestCouplingPortRatePolicyRoundTrip:
         details.addRatePolicy(_full_policy())
 
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", details)
+        writer.writeCouplingPortDetails(parent, details)
         node = parent.find("COUPLING-PORT-DETAILS/RATE-POLICYS/COUPLING-PORT-RATE-POLICY")
         assert node is not None
         node.attrib["S"] = "4321"
         node.attrib["T"] = "2024-06-01T12:00:00Z"
 
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, ET.tostring(parent).decode("utf-8")))
-        parsed = parser.getCouplingPortDetails(root[0], "COUPLING-PORT-DETAILS")
+        parsed = parser.readCouplingPortDetails(root[0], CouplingPortDetails())
 
         first = parsed.getRatePolicies()[0]
         assert first.getChecksum().getValue() == "4321"
@@ -167,13 +167,13 @@ class TestCouplingPortRatePolicyRoundTrip:
         assert first.getDataLength().getValue() == 1500
 
         written = ET.Element("PARENT")
-        writer.setCouplingPortDetails(written, "COUPLING-PORT-DETAILS", parsed)
+        writer.writeCouplingPortDetails(written, parsed)
         written_node = written.find("COUPLING-PORT-DETAILS/RATE-POLICYS/COUPLING-PORT-RATE-POLICY")
         assert written_node.get("S") == "4321"
         assert written_node.get("T") == "2024-06-01T12:00:00Z"
 
     def test_reader_empty_fields(self, parser):
         parent = ET.fromstring("<PARENT xmlns='%s'><COUPLING-PORT-DETAILS/></PARENT>" % NS)
-        parsed = parser.getCouplingPortDetails(parent, "COUPLING-PORT-DETAILS")
+        parsed = parser.readCouplingPortDetails(parent, CouplingPortDetails())
         assert isinstance(parsed, CouplingPortDetails)
         assert parsed.getRatePolicies() == []
