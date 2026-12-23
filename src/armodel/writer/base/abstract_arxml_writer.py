@@ -1,12 +1,9 @@
 import logging
 import re
-import sys
-import xml.etree.cElementTree as ET
+import xml.etree.ElementTree as ET
 from abc import ABC
 from typing import Any, Dict, List, Optional
 from xml.dom import minidom
-
-from colorama import Fore
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
@@ -65,7 +62,7 @@ class AbstractARXMLWriter(ABC):
         self.options["unescape_entities"] = False
         self.options["validate"] = True
         self.release: Optional[str] = None
-        self.logger = logging.getLogger()
+        self.logger = logging.getLogger(__name__)
 
         self._processOptions(options=options)
 
@@ -75,6 +72,10 @@ class AbstractARXMLWriter(ABC):
 
     def _processOptions(self, options):
         if options:
+            known_options = {"warning", "unescape_entities", "validate"}
+            for key in options:
+                if key not in known_options:
+                    self.logger.warning("Unknown writer option <%s> ignored", key)
             if "warning" in options:
                 self.options["warning"] = options["warning"]
             if "unescape_entities" in options:
@@ -84,13 +85,13 @@ class AbstractARXMLWriter(ABC):
 
     def _raiseError(self, error_msg):
         if self.options["warning"] is True:
-            self.logger.error(Fore.RED + error_msg + Fore.WHITE)
+            self.logger.error(error_msg)
         else:
             raise ValueError(error_msg)
 
     def notImplemented(self, error_msg):
         if self.options["warning"] is True:
-            self.logger.error(Fore.RED + error_msg + Fore.WHITE)
+            self.logger.error(error_msg)
         else:
             raise NotImplementedError(error_msg)
 
@@ -117,12 +118,10 @@ class AbstractARXMLWriter(ABC):
         if ar_type.timestamp is not None:
             element.attrib["T"] = ar_type.timestamp
 
-    """
     def setChildElementOptionalValue(self, element: ET.Element, key: str, value: str):
         if value is not None:
             child_element = ET.SubElement(element, key)
             child_element.text = value
-    """
 
     def setChildElementOptionalStringValue(self, element: ET.Element, key: str, value: Optional[str]):
         if value is not None:
@@ -334,10 +333,7 @@ class AbstractARXMLWriter(ABC):
         return xml
 
     def saveToFile(self, filename, root: ET.Element):
-        if sys.version_info <= (3, 9):
-            xml = ET.tostring(root, encoding="UTF-8", short_empty_elements=False)
-        else:
-            xml = ET.tostring(root, encoding="UTF-8", xml_declaration=True, short_empty_elements=False)
+        xml = ET.tostring(root, encoding="UTF-8", xml_declaration=True, short_empty_elements=False)
 
         dom = minidom.parseString(xml.decode())
         xml = dom.toprettyxml(indent="  ", encoding="UTF-8")

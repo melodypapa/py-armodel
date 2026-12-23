@@ -24,6 +24,18 @@ def test_unknown_or_missing_schema_location_returns_none():
     assert release_from_schema_location(None) is None
 
 
+@pytest.mark.parametrize(
+    "location",
+    [
+        "http://autosar.org/schema/r4.0 ./schemas/AUTOSAR_00052.xsd",
+        "http://autosar.org/schema/r4.0 https://example.org/xsd/AUTOSAR_00052.xsd",
+        "http://autosar.org/schema/r4.0 C:\\schemas\\AUTOSAR_00052.xsd",
+    ],
+)
+def test_schema_location_with_path_prefix_maps_to_release(location):
+    assert release_from_schema_location(location) == "R23-11"
+
+
 def test_mapping_matches_known_xsd_names():
     assert RELEASE_XSD_MAPPINGS["4.3.1"] == "AUTOSAR_00044.xsd"
     assert RELEASE_XSD_MAPPINGS["R23-11"] == "AUTOSAR_00052.xsd"

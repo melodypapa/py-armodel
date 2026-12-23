@@ -8,7 +8,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.parser.arxml_parser_r4_3_1 import ARXMLParserR4_3_1
 from armodel.parser.arxml_parser_r23_11 import ARXMLParserR23_11
-from armodel.release import DEFAULT_RELEASE, release_from_schema_location
+from armodel.release import DEFAULT_RELEASE, release_from_schema_location, release_index
 from armodel.writer.base.arxml_writer import ARXMLWriter
 from armodel.writer.legacy.arxml_writer_r2_0 import ARXMLWriterR2_0
 from armodel.writer.legacy.arxml_writer_r2_1_18 import ARXMLWriterR2_1_18
@@ -100,13 +100,29 @@ class ARXMLParserFactory(object):
 
 
 class ARXMLWriterFactory(object):
-    """Simple factory: document release -> writer class, R4.0.3 writer as fallback."""
+    """Simple factory: document release -> writer class, falling back by release order."""
+
+    @classmethod
+    def _writer_class(cls, release: Optional[str]) -> Type[ARXMLWriter]:
+        if release is None:
+            return ARXMLWriterR4_0_3
+        if release in _WRITERS:
+            return _WRITERS[release]
+        try:
+            order = release_index(release)
+        except ValueError:
+            return ARXMLWriterR4_0_3
+        if order >= release_index("R23-11"):
+            return ARXMLWriterR23_11
+        if order >= release_index("4.3.1"):
+            return ARXMLWriterR4_3_1
+        return ARXMLWriterR4_0_3
 
     @classmethod
     def create(cls, release: Optional[str], options: Optional[Dict] = None) -> ARXMLWriter:
-        writer_class = _WRITERS.get(release or "", ARXMLWriterR4_0_3)
+        writer_class = cls._writer_class(release)
         if release is not None and release not in _WRITERS:
-            logger.warning("No dedicated ARXML writer for release <%s>; using ARXMLWriterR4_0_3" % release)
+            logger.warning("No dedicated ARXML writer for release <%s>; using %s" % (release, writer_class.__name__))
         writer = writer_class(options)
         writer.release = release
         return writer

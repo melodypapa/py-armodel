@@ -1,6 +1,6 @@
 """AUTOSAR R4.3.1 writer."""
 
-import xml.etree.cElementTree as ET
+import xml.etree.ElementTree as ET
 from typing import Optional, cast
 
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.CryptoDeployment import CryptoKeySlot
@@ -223,7 +223,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalPositiveInteger(child_element, "UDS-DTC-NUMBER", cast(Integer, needs.getUdsDtcNumber()))
 
     def writeSignalServiceTranslationPropsSet(self, element: ET.Element, props_set: SignalServiceTranslationPropsSet):
-        self.logger.warning("Skipping SignalServiceTranslationPropsSet <%s>: not defined in AUTOSAR R4.3.1" % props_set.getShortName())
+        self.logger.warning("Skipping SignalServiceTranslationPropsSet <%s>: not defined in AUTOSAR R4.3.1", props_set.getShortName())
 
     # BEGIN GENERATED VERSION OVERRIDES
     def writeAbstractAccessPoint(self, element: ET.Element, obj: AbstractAccessPoint):
@@ -311,7 +311,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.writeBswInternalBehaviorDistinguishedPartitions(child_element, behavior)
 
     def writeBswModuleTiming(self, element: ET.Element, timing: BswModuleTiming):
-        self.logger.debug("writeBswModuleTiming %s" % timing.getShortName())
+        self.logger.debug("writeBswModuleTiming %s", timing.getShortName())
         child_element = ET.SubElement(element, "BSW-MODULE-TIMING")
         self.writeIdentifiable(child_element, timing)
         conditions = timing.getTimingConditions()
@@ -410,7 +410,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.writeVariationPointCapable(child_element, implementation)
 
     def writeCanCommunicationConnector(self, element: ET.Element, connector: CanCommunicationConnector):
-        self.logger.debug("Write CanCommunicationConnector %s" % connector.getShortName())
+        self.logger.debug("Write CanCommunicationConnector %s", connector.getShortName())
         self.writeIdentifiable(element, connector)
         self.setChildElementOptionalRefType(element, "COMM-CONTROLLER-REF", connector.getCommControllerRef())
         self.writeCommunicationConnectorEcuCommPortInstances(element, connector)
@@ -433,7 +433,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             self.setChildElementOptionalBooleanValue(child_element, "TX-BIT-RATE-SWITCH", configuration.getTxBitRateSwitch())
 
     def writeCanFrameTriggering(self, element: ET.Element, triggering: CanFrameTriggering):
-        self.logger.debug("WRite CanFrameTriggering %s" % triggering.getShortName())
+        self.logger.debug("WRite CanFrameTriggering %s", triggering.getShortName())
         child_element = ET.SubElement(element, "CAN-FRAME-TRIGGERING")
         self.writeFrameTriggering(child_element, triggering)
         timings = triggering.getAbsolutelyScheduledTimings()
@@ -463,7 +463,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalPositiveInteger(child_element, "TX-MASK", cast(Integer, triggering.getTxMask()))
 
     def writeCanNmNode(self, element: ET.Element, nm_node: CanNmNode):
-        self.logger.debug("write CanNmNode %s" % nm_node.getShortName())
+        self.logger.debug("write CanNmNode %s", nm_node.getShortName())
         child_element = ET.SubElement(element, "CAN-NM-NODE")
         self.writeNmNode(child_element, nm_node)
         self.setChildElementOptionalBooleanValue(child_element, "NM-CAR-WAKE-UP-FILTER-ENABLED", nm_node.getNmCarWakeUpFilterEnabled())
@@ -480,7 +480,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.writeTransformationComSpecPropss(child_element, com_spec.getTransformationComSpecProps())
 
     def writeClientServerOperation(self, element: ET.Element, operation: ClientServerOperation):
-        self.logger.debug("writeClientServerOperation %s" % operation.getShortName())
+        self.logger.debug("writeClientServerOperation %s", operation.getShortName())
         child_element = ET.SubElement(element, "CLIENT-SERVER-OPERATION")
         self.writeIdentifiable(child_element, operation)
         self.writeClientServerOperationArguments(child_element, operation)
@@ -605,7 +605,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             self.setChildElementOptionalPositiveInteger(child_element, "UPDATE-INDICATION-BIT-POSITION", cast(Integer, props.getUpdateIndicationBitPosition()))
 
     def writeContainerIPdu(self, element: ET.Element, i_pdu: ContainerIPdu):
-        self.logger.debug("Write ContainerIPdu <%s>" % i_pdu.getShortName())
+        self.logger.debug("Write ContainerIPdu <%s>", i_pdu.getShortName())
         child_element = ET.SubElement(element, "CONTAINER-I-PDU")
         self.writeIPdu(child_element, i_pdu)
         refs = i_pdu.getContainedPduTriggeringRefs()
@@ -621,7 +621,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalPositiveInteger(child_element, "UNUSED-BIT-PATTERN", cast(Integer, i_pdu.getUnusedBitPattern()))
 
     def writeCouplingElement(self, element: ET.Element, coupling_element: CouplingElement):
-        self.logger.debug("Set CouplingElement %s" % coupling_element.getShortName())
+        self.logger.debug("Set CouplingElement %s", coupling_element.getShortName())
         child_element = ET.SubElement(element, "COUPLING-ELEMENT")
         self.writeIdentifiable(child_element, coupling_element)
         self.setChildElementOptionalRefType(child_element, "COMMUNICATION-CLUSTER-REF", coupling_element.getCommunicationClusterRef())
@@ -671,7 +671,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
 
     def writeCryptoKeySlot(self, element: ET.Element, key_slot: CryptoKeySlot):
         if key_slot is not None:
-            self.logger.debug("Write CryptoKeySlot <%s>" % key_slot.getShortName())
+            self.logger.debug("Write CryptoKeySlot <%s>", key_slot.getShortName())
             child_element = ET.SubElement(element, "CRYPTO-KEY-SLOT")
             self.writeIdentifiable(child_element, key_slot)
 
@@ -715,7 +715,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalRefType(child_element, "TRANSFORMATION-PROPS-REF", props.getTransformationPropsRef())
 
     def writeDiagnosticAccessPermission(self, element: ET.Element, permission: DiagnosticAccessPermission):
-        self.logger.debug("Write DiagnosticAccessPermission %s" % permission.getShortName())
+        self.logger.debug("Write DiagnosticAccessPermission %s", permission.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-ACCESS-PERMISSION")
         self.writeIdentifiable(child_element, permission)
         session_refs = permission.getDiagnosticSessionRefs()
@@ -731,7 +731,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
                 self.setChildElementOptionalRefType(refs_tag, "SECURITY-LEVEL-REF", ref)
 
     def writeDiagnosticComControlClass(self, element: ET.Element, com_control_class: DiagnosticComControlClass):
-        self.logger.debug("Write DiagnosticComControlClass %s" % com_control_class.getShortName())
+        self.logger.debug("Write DiagnosticComControlClass %s", com_control_class.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-COM-CONTROL-CLASS")
         self.writeIdentifiable(child_element, com_control_class)
         all_channels = com_control_class.getAllChannels()
@@ -761,7 +761,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalRefType(connected_indicator_element, "INDICATOR-REF", connected_indicator.getIndicatorRef())
 
     def writeDiagnosticDataElement(self, element: ET.Element, data_element: DiagnosticDataElement):
-        self.logger.debug("Write DiagnosticDataElement %s" % data_element.getShortName())
+        self.logger.debug("Write DiagnosticDataElement %s", data_element.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-DATA-ELEMENT")
         self.writeIdentifiable(child_element, data_element, write_variation_point=False)
         self.setChildElementOptionalEnumValue(child_element, "ARRAY-SIZE-SEMANTICS", data_element.getArraySizeSemantics())
@@ -770,7 +770,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.writeVariationPoint(child_element, data_element.getVariationPoint())
 
     def writeDiagnosticEvent(self, element: ET.Element, event: DiagnosticEvent):
-        self.logger.debug("Write DiagnosticEvent %s" % event.getShortName())
+        self.logger.debug("Write DiagnosticEvent %s", event.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-EVENT")
         self.writeIdentifiable(child_element, event)
         indicators = event.getConnectedIndicators()
@@ -784,7 +784,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalBooleanValue(child_element, "RECOVERABLE-IN-SAME-OPERATION-CYCLE", event.getRecoverableInSameOperationCycle())
 
     def writeDiagnosticExtendedDataRecord(self, element: ET.Element, record: DiagnosticExtendedDataRecord):
-        self.logger.debug("Write DiagnosticExtendedDataRecord %s" % record.getShortName())
+        self.logger.debug("Write DiagnosticExtendedDataRecord %s", record.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-EXTENDED-DATA-RECORD")
         self.writeIdentifiable(child_element, record)
         record_elements = record.getRecordElements()
@@ -797,7 +797,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalBooleanValue(child_element, "UPDATE", record.getUpdate())
 
     def writeDiagnosticFreezeFrame(self, element: ET.Element, freeze_frame: DiagnosticFreezeFrame):
-        self.logger.debug("Write DiagnosticFreezeFrame %s" % freeze_frame.getShortName())
+        self.logger.debug("Write DiagnosticFreezeFrame %s", freeze_frame.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-FREEZE-FRAME")
         self.writeIdentifiable(child_element, freeze_frame)
         self.setChildElementOptionalPositiveInteger(child_element, "RECORD-NUMBER", freeze_frame.getRecordNumber())
@@ -805,7 +805,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalBooleanValue(child_element, "UPDATE", freeze_frame.getUpdate())
 
     def writeDiagnosticIOControl(self, element: ET.Element, io_control: DiagnosticIOControl):
-        self.logger.debug("Write DiagnosticIOControl %s" % io_control.getShortName())
+        self.logger.debug("Write DiagnosticIOControl %s", io_control.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-IO-CONTROL")
         self.writeIdentifiable(child_element, io_control)
         self.setChildElementOptionalRefType(child_element, "DATA-IDENTIFIER-REF", io_control.getDataIdentifier())
@@ -815,13 +815,13 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalBooleanValue(child_element, "SHORT-TERM-ADJUSTMENT", io_control.getShortTermAdjustment())
 
     def writeDiagnosticIumpr(self, element: ET.Element, iumpr: DiagnosticIumpr):
-        self.logger.debug("Write DiagnosticIumpr %s" % iumpr.getShortName())
+        self.logger.debug("Write DiagnosticIumpr %s", iumpr.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-IUMPR")
         self.writeIdentifiable(child_element, iumpr)
         self.setChildElementOptionalRefType(child_element, "EVENT-REF", iumpr.getEventRef())
 
     def writeDiagnosticIumprGroup(self, element: ET.Element, group: DiagnosticIumprGroup):
-        self.logger.debug("Write DiagnosticIumprGroup %s" % group.getShortName())
+        self.logger.debug("Write DiagnosticIumprGroup %s", group.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-IUMPR-GROUP")
         self.writeIdentifiable(child_element, group)
         group_identifier = group.getGroupIdentifier()
@@ -840,7 +840,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         pass
 
     def writeDiagnosticMemoryDestinationPrimary(self, element: ET.Element, primary: DiagnosticMemoryDestinationPrimary):
-        self.logger.debug("Write DiagnosticMemoryDestinationPrimary %s" % primary.getShortName())
+        self.logger.debug("Write DiagnosticMemoryDestinationPrimary %s", primary.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-MEMORY-DESTINATION-PRIMARY")
         self.writeIdentifiable(child_element, primary)
         self.writeDiagnosticMemoryDestination(child_element, primary)
@@ -859,7 +859,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.writeVariationPointCapable(child_element, parameter)
 
     def writeDiagnosticRequestOnBoardMonitoringTestResults(self, element: ET.Element, request_on_board_monitoring_test_results: DiagnosticRequestOnBoardMonitoringTestResults):
-        self.logger.debug("Write DiagnosticRequestOnBoardMonitoringTestResults %s" % request_on_board_monitoring_test_results.getShortName())
+        self.logger.debug("Write DiagnosticRequestOnBoardMonitoringTestResults %s", request_on_board_monitoring_test_results.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-REQUEST-ON-BOARD-MONITORING-TEST-RESULTS")
         self.writeIdentifiable(child_element, request_on_board_monitoring_test_results)
         self.setChildElementOptionalRefType(
@@ -868,7 +868,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
 
     def writeDiagnosticRequestRoutineResults(self, element: ET.Element, request_results: Optional[DiagnosticRequestRoutineResults]):
         if request_results is not None:
-            self.logger.debug("Write DiagnosticRequestRoutineResults %s" % request_results.getShortName())
+            self.logger.debug("Write DiagnosticRequestRoutineResults %s", request_results.getShortName())
             self.writeIdentifiable(element, request_results)
             self.writeDiagnosticRoutineSubfunction(element, request_results)
             responses = request_results.getResponse()
@@ -878,7 +878,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
                     self.writeDiagnosticParameter(responses_tag, response)
 
     def writeDiagnosticResponseOnEvent(self, element: ET.Element, response_on_event: DiagnosticResponseOnEvent):
-        self.logger.debug("Write DiagnosticResponseOnEvent %s" % response_on_event.getShortName())
+        self.logger.debug("Write DiagnosticResponseOnEvent %s", response_on_event.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-RESPONSE-ON-EVENT")
         self.writeIdentifiable(child_element, response_on_event)
         event_windows = response_on_event.getEventWindows()
@@ -889,12 +889,12 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalRefType(child_element, "RESPONSE-ON-EVENT-CLASS-REF", response_on_event.getResponseOnEventClass())
 
     def writeDiagnosticResponseOnEventClass(self, element: ET.Element, response_on_event_class: DiagnosticResponseOnEventClass):
-        self.logger.debug("Write DiagnosticResponseOnEventClass %s" % response_on_event_class.getShortName())
+        self.logger.debug("Write DiagnosticResponseOnEventClass %s", response_on_event_class.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-RESPONSE-ON-EVENT-CLASS")
         self.writeIdentifiable(child_element, response_on_event_class)
 
     def writeDiagnosticSecurityAccess(self, element: ET.Element, security_access: DiagnosticSecurityAccess):
-        self.logger.debug("Write DiagnosticSecurityAccess %s" % security_access.getShortName())
+        self.logger.debug("Write DiagnosticSecurityAccess %s", security_access.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-SECURITY-ACCESS")
         self.writeIdentifiable(child_element, security_access)
         self.setChildElementOptionalPositiveInteger(child_element, "REQUEST-SEED-ID", cast(Integer, security_access.getRequestSeedId()))
@@ -902,14 +902,14 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalRefType(child_element, "SECURITY-LEVEL-REF", security_access.getSecurityLevel())
 
     def writeDiagnosticServiceDataMapping(self, element: ET.Element, service_data_mapping: DiagnosticServiceDataMapping):
-        self.logger.debug("Write DiagnosticServiceDataMapping %s" % service_data_mapping.getShortName())
+        self.logger.debug("Write DiagnosticServiceDataMapping %s", service_data_mapping.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-SERVICE-DATA-MAPPING")
         self.writeDiagnosticMapping(child_element, service_data_mapping)
         self.setChildElementOptionalRefType(child_element, "DIAGNOSTIC-DATA-ELEMENT-REF", service_data_mapping.getDiagnosticDataElementRef())
         self.setChildElementOptionalRefType(child_element, "MAPPED-DATA-ELEMENT-IREF", service_data_mapping.getMappedDataElementIRef())
 
     def writeDiagnosticServiceSwMapping(self, element: ET.Element, mapping: DiagnosticServiceSwMapping):
-        self.logger.debug("Write DiagnosticServiceSwMapping %s" % mapping.getShortName())
+        self.logger.debug("Write DiagnosticServiceSwMapping %s", mapping.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-SERVICE-SW-MAPPING")
         self.writeDiagnosticMapping(child_element, mapping)
         self.setChildElementOptionalRefType(child_element, "DIAGNOSTIC-DATA-ELEMENT-REF", mapping.getDiagnosticDataElementRef())
@@ -919,12 +919,12 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalRefType(child_element, "SERVICE-INSTANCE-REF", mapping.getServiceInstanceRef())
 
     def writeDiagnosticSessionControlClass(self, element: ET.Element, service_class: DiagnosticSessionControlClass):
-        self.logger.debug("Write DiagnosticSessionControlClass %s" % service_class.getShortName())
+        self.logger.debug("Write DiagnosticSessionControlClass %s", service_class.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-SESSION-CONTROL-CLASS")
         self.writeIdentifiable(child_element, service_class)
 
     def writeDiagnosticTestResult(self, element: ET.Element, test_result: DiagnosticTestResult):
-        self.logger.debug("Write DiagnosticTestResult %s" % test_result.getShortName())
+        self.logger.debug("Write DiagnosticTestResult %s", test_result.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-TEST-RESULT")
         self.writeIdentifiable(child_element, test_result)
         self.setChildElementOptionalRefType(child_element, "MONITORED-IDENTIFIER-REF", test_result.getMonitoredIdentifierRef())
@@ -951,7 +951,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalRefType(child_element, "TRIGGERING-EVENT-REF", group.getTriggeringEventRef())
 
     def writeEcuInstance(self, element: ET.Element, instance: EcuInstance):
-        self.logger.debug("EcuInstance %s" % instance.getShortName())
+        self.logger.debug("EcuInstance %s", instance.getShortName())
         child_element = ET.SubElement(element, "ECU-INSTANCE")
         self.writeIdentifiable(child_element, instance)
         self.writeEcuInstanceAssociatedComIPduGroupRefs(child_element, instance)
@@ -972,7 +972,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalBooleanValue(child_element, "WAKE-UP-OVER-BUS-SUPPORTED", instance.getWakeUpOverBusSupported())
 
     def writeEcuTiming(self, element: ET.Element, timing: EcuTiming):
-        self.logger.debug("writeEcuTiming %s" % timing.getShortName())
+        self.logger.debug("writeEcuTiming %s", timing.getShortName())
         child_element = ET.SubElement(element, "ECU-TIMING")
         self.writeIdentifiable(child_element, timing)
         conditions = timing.getTimingConditions()
@@ -1079,7 +1079,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalBooleanValue(element, "REQUIRES-INDEX", container_def.getRequiresIndex())
 
     def writeEcucModuleConfigurationValues(self, element: ET.Element, values: EcucModuleConfigurationValues):
-        self.logger.debug("EcucModuleConfigurationValues %s" % values.getShortName())
+        self.logger.debug("EcucModuleConfigurationValues %s", values.getShortName())
         child_element = ET.SubElement(element, "ECUC-MODULE-CONFIGURATION-VALUES")
         self.writeIdentifiable(child_element, values)
         self.setChildElementOptionalRefType(child_element, "DEFINITION-REF", values.getDefinitionRef())
@@ -1161,7 +1161,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalBooleanValue(child_element, "PDELAY-RESPONSE-ENABLED", port.getPdelayResponseEnabled())
 
     def writeEthernetCommunicationConnector(self, element: ET.Element, connector: EthernetCommunicationConnector):
-        self.logger.debug("Write EthernetCommunicationConnector %s" % connector.getShortName())
+        self.logger.debug("Write EthernetCommunicationConnector %s", connector.getShortName())
         self.writeIdentifiable(element, connector)
         self.setChildElementOptionalRefType(element, "COMM-CONTROLLER-REF", connector.getCommControllerRef())
         self.writeCommunicationConnectorEcuCommPortInstances(element, connector)
@@ -1189,7 +1189,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             self.writeSdServerConfig(child_element, handler.getSdServerConfig())
 
     def writeExecutionOrderConstraint(self, element: ET.Element, constraint: ExecutionOrderConstraint):
-        self.logger.debug("writeExecutionOrderConstraint %s" % constraint.getShortName())
+        self.logger.debug("writeExecutionOrderConstraint %s", constraint.getShortName())
         child_element = ET.SubElement(element, "EXECUTION-ORDER-CONSTRAINT")
         self.writeTimingConstraint(child_element, constraint)
         self.setChildElementOptionalRefType(child_element, "BASE-COMPOSITION-REF", constraint.getBaseCompositionRef())
@@ -1199,7 +1199,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalBooleanValue(child_element, "PERMIT-MULTIPLE-REFERENCES-TO-EE", constraint.getPermitMultipleReferencesToEE())
 
     def writeFlatInstanceDescriptor(self, element: ET.Element, desc: FlatInstanceDescriptor):
-        self.logger.debug("Set FlatInstanceDescriptor %s" % desc.getShortName())
+        self.logger.debug("Set FlatInstanceDescriptor %s", desc.getShortName())
         child_element = ET.SubElement(element, "FLAT-INSTANCE-DESCRIPTOR")
         self.writeIdentifiable(child_element, desc)
         self.setChildElementOptionalIdentifier(child_element, "ROLE", desc.getRole())
@@ -1208,7 +1208,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setAnyInstanceRef(child_element, "ECU-EXTRACT-REFERENCE-IREF", desc.getEcuExtractReferenceIRef())
 
     def writeFlexrayCommunicationConnector(self, element: ET.Element, connector: FlexrayCommunicationConnector):
-        self.logger.debug("Write FlexrayCommunicationConnector %s" % connector.getShortName())
+        self.logger.debug("Write FlexrayCommunicationConnector %s", connector.getShortName())
         self.writeIdentifiable(element, connector)
         self.setChildElementOptionalRefType(element, "COMM-CONTROLLER-REF", connector.getCommControllerRef())
         self.writeCommunicationConnectorEcuCommPortInstances(element, connector)
@@ -1217,7 +1217,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalBooleanValue(element, "WAKE-UP-CHANNEL", connector.getWakeUpChannel())
 
     def writeGlobalTimeDomain(self, element: ET.Element, domain: GlobalTimeDomain):
-        self.logger.debug("GlobalTimeDomain %s" % domain.getShortName())
+        self.logger.debug("GlobalTimeDomain %s", domain.getShortName())
         child_element = ET.SubElement(element, "GLOBAL-TIME-DOMAIN")
         self.writeIdentifiable(child_element, domain)
         self.setChildElementOptionalTimeValue(child_element, "DEBOUNCE-TIME", domain.getDebounceTime())
@@ -1275,7 +1275,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalTimeValue(child_element, "TIMEOUT", port.getTimeout())
 
     def writeImplementationDataType(self, element: ET.Element, data_type: ImplementationDataType):
-        self.logger.debug("writeImplementationDataType %s" % data_type.getShortName())
+        self.logger.debug("writeImplementationDataType %s", data_type.getShortName())
         child_element = ET.SubElement(element, "IMPLEMENTATION-DATA-TYPE")
         self.writeAutosarDataType(child_element, data_type)
         self.setChildElementOptionalLiteral(child_element, "DYNAMIC-ARRAY-SIZE-PROFILE", data_type.getDynamicArraySizeProfile())
@@ -1284,7 +1284,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalLiteral(child_element, "TYPE-EMITTER", data_type.getTypeEmitter())
 
     def writeImplementationDataTypeElement(self, element: ET.Element, impl_data_type_element: ImplementationDataTypeElement):
-        self.logger.debug("writeImplementationDataTypeElement %s" % impl_data_type_element.getShortName())
+        self.logger.debug("writeImplementationDataTypeElement %s", impl_data_type_element.getShortName())
         child_element = ET.SubElement(element, "IMPLEMENTATION-DATA-TYPE-ELEMENT")
         self.writeAbstractImplementationDataTypeElement(child_element, impl_data_type_element)
         self.setChildElementOptionalPositiveInteger(child_element, "ARRAY-SIZE", cast(Integer, impl_data_type_element.getArraySize()))
@@ -1294,21 +1294,21 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setSwDataDefProps(child_element, "SW-DATA-DEF-PROPS", impl_data_type_element.getSwDataDefProps())
 
     def writeJ1939NmCluster(self, element: ET.Element, cluster: J1939NmCluster):
-        self.logger.debug("Write J1939NmCluster <%s>" % cluster.getShortName())
+        self.logger.debug("Write J1939NmCluster <%s>", cluster.getShortName())
         child_element = ET.SubElement(element, "J-1939-NM-CLUSTER")
         self.writeNmCluster(child_element, cluster)
         self.setChildElementOptionalBooleanValue(child_element, "ADDRESS-CLAIM-ENABLED", cluster.getAddressClaimEnabled())
         self.writeVariationPointCapable(child_element, cluster)
 
     def writeJ1939NmNode(self, element: ET.Element, nm_node: J1939NmNode):
-        self.logger.debug("write J1939NmNode %s" % nm_node.getShortName())
+        self.logger.debug("write J1939NmNode %s", nm_node.getShortName())
         child_element = ET.SubElement(element, "J-1939-NM-NODE")
         self.writeNmNode(child_element, nm_node)
         self.writeJ1939NodeName(child_element, nm_node.getNodeName())
         self.writeVariationPointCapable(child_element, nm_node)
 
     def writeLinCommunicationConnector(self, element: ET.Element, connector: LinCommunicationConnector):
-        self.logger.debug("Write LinCommunicationConnector %s" % connector.getShortName())
+        self.logger.debug("Write LinCommunicationConnector %s", connector.getShortName())
         self.writeIdentifiable(element, connector)
         self.setChildElementOptionalRefType(element, "COMM-CONTROLLER-REF", connector.getCommControllerRef())
         self.writeCommunicationConnectorEcuCommPortInstances(element, connector)
@@ -1331,7 +1331,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             self.writeARObject(child_element, response)
 
     def writeLinPhysicalChannel(self, element: ET.Element, channel: LinPhysicalChannel):
-        self.logger.debug("Set LinPhysicalChannel %s" % channel.getShortName())
+        self.logger.debug("Set LinPhysicalChannel %s", channel.getShortName())
         child_element = ET.SubElement(element, "LIN-PHYSICAL-CHANNEL")
         self.writePhysicalChannel(child_element, channel)
         self.writeLinPhysicalChannelScheduleTables(child_element, channel)
@@ -1363,7 +1363,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             self.setChildElementOptionalRefType(child_element, "TP-ADDRESS-REF", tp_node.getTpAddressRef())
 
     def writeNetworkEndPoint(self, element: ET.Element, end_point: NetworkEndpoint):
-        self.logger.debug("Set NetworkEndpoint %s" % end_point.getShortName())
+        self.logger.debug("Set NetworkEndpoint %s", end_point.getShortName())
         child_element = ET.SubElement(element, "NETWORK-ENDPOINT")
         self.writeIdentifiable(child_element, end_point)
         self.setChildElementOptionalString(child_element, "FULLY-QUALIFIED-DOMAIN-NAME", end_point.getFullyQualifiedDomainName())
@@ -1372,7 +1372,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", cast(Integer, end_point.getPriority()))
 
     def writeNmCluster(self, element: ET.Element, cluster: NmCluster):
-        self.logger.debug("Write NmCluster <%s>" % cluster.getShortName())
+        self.logger.debug("Write NmCluster <%s>", cluster.getShortName())
         self.writeIdentifiable(element, cluster, write_variation_point=False)
         self.setChildElementOptionalRefType(element, "COMMUNICATION-CLUSTER-REF", cluster.getCommunicationClusterRef())
         self.setChildElementOptionalBooleanValue(element, "NM-CHANNEL-SLEEP-MASTER", cluster.getNmChannelSleepMaster())
@@ -1497,7 +1497,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
 
     def writeNvBlockNeeds(self, element: ET.Element, needs: NvBlockNeeds):
         child_element = ET.SubElement(element, "NV-BLOCK-NEEDS")
-        self.logger.debug("write NvBlockNeeds %s" % needs.getShortName())
+        self.logger.debug("write NvBlockNeeds %s", needs.getShortName())
         self.writeServiceNeeds(child_element, needs)
         self.setChildElementOptionalBooleanValue(child_element, "CALC-RAM-BLOCK-CRC", needs.getCalcRamBlockCrc())
         self.setChildElementOptionalBooleanValue(child_element, "CHECK-STATIC-BLOCK-ID", needs.getCheckStaticBlockId())
@@ -1522,13 +1522,13 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalLiteral(child_element, "WRITING-PRIORITY", needs.getWritingPriority())
 
     def writeNvBlockSwComponentType(self, element: ET.Element, sw_component: NvBlockSwComponentType):
-        self.logger.debug("writeNvBlockSwComponentType %s" % sw_component.getShortName())
+        self.logger.debug("writeNvBlockSwComponentType %s", sw_component.getShortName())
         child_element = ET.SubElement(element, "NV-BLOCK-SW-COMPONENT-TYPE")
         self.writeAtomicSwComponentType(child_element, sw_component)
 
     def writeObdMonitorServiceNeeds(self, element: ET.Element, needs: ObdMonitorServiceNeeds):
         child_element = ET.SubElement(element, "OBD-MONITOR-SERVICE-NEEDS")
-        self.logger.debug("write ObdMonitorServiceNeeds %s" % needs.getShortName())
+        self.logger.debug("write ObdMonitorServiceNeeds %s", needs.getShortName())
         self.writeDiagnosticCapabilityElement(child_element, needs)
         self.setChildElementOptionalPositiveInteger(child_element, "UNIT-AND-SCALING-ID", cast(Integer, needs.getUnitAndScalingId()))
 
@@ -1537,7 +1537,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalUnlimitedInteger(element, "LENGTH", pdu.getLength())
 
     def writePduTriggering(self, element: ET.Element, triggering: PduTriggering):
-        self.logger.debug("Write PduTriggering %s" % triggering.getShortName())
+        self.logger.debug("Write PduTriggering %s", triggering.getShortName())
         child_element = ET.SubElement(element, "PDU-TRIGGERING")
         self.writeIdentifiable(child_element, triggering, write_variation_point=False)
         ref_list = triggering.getIPduPortRefs()
@@ -1639,7 +1639,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalBooleanValue(child_element, "USES-END-TO-END-PROTECTION", com_spec.getUsesEndToEndProtection())
 
     def writeRPortPrototype(self, ports_tag: ET.Element, prototype: RPortPrototype):
-        self.logger.debug("write RPortPrototype %s" % prototype.getShortName())
+        self.logger.debug("write RPortPrototype %s", prototype.getShortName())
         prototype_tag = ET.SubElement(ports_tag, "R-PORT-PROTOTYPE")
         self.writeIdentifiable(prototype_tag, prototype)
         self.writeAbstractRequiredPortPrototype(prototype_tag, prototype)
@@ -1683,11 +1683,11 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
 
     def writeSecureOnBoardCommunicationNeeds(self, element: ET.Element, needs: SecureOnBoardCommunicationNeeds):
         child_element = ET.SubElement(element, "SECURE-ON-BOARD-COMMUNICATION-NEEDS")
-        self.logger.debug("write SecureOnBoardCommunicationNeeds %s" % needs.getShortName())
+        self.logger.debug("write SecureOnBoardCommunicationNeeds %s", needs.getShortName())
         self.writeServiceNeeds(child_element, needs)
 
     def writeSecuredIPdu(self, element: ET.Element, i_pdu: SecuredIPdu):
-        self.logger.debug("Write SecuredIPdu <%s>" % i_pdu.getShortName())
+        self.logger.debug("Write SecuredIPdu <%s>", i_pdu.getShortName())
         child_element = ET.SubElement(element, "SECURED-I-PDU")
         self.writeIPdu(child_element, i_pdu)
         self.setChildElementOptionalRefType(child_element, "AUTHENTICATION-PROPS-REF", i_pdu.getAuthenticationPropsRef())
@@ -1711,7 +1711,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalBooleanValue(element, "USES-END-TO-END-PROTECTION", com_spec.getUsesEndToEndProtection())
 
     def writeSenderReceiverInterface(self, element: ET.Element, sr_interface: SenderReceiverInterface):
-        self.logger.debug("writeSenderReceiverInterface %s" % sr_interface.getShortName())
+        self.logger.debug("writeSenderReceiverInterface %s", sr_interface.getShortName())
         child_element = ET.SubElement(element, "SENDER-RECEIVER-INTERFACE")
         self.writePortInterface(child_element, sr_interface)
         self.writeSenderReceiverInterfaceDataElements(child_element, sr_interface)
@@ -1723,7 +1723,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.writeSymbolicNameProps(element, dependency)
 
     def writeSignalBasedMethodToISignalTriggeringMapping(self, element: ET.Element, mapping: SignalBasedMethodToISignalTriggeringMapping):
-        self.logger.debug("Write SignalBasedMethodToISignalTriggeringMapping <%s>" % mapping.getShortName())
+        self.logger.debug("Write SignalBasedMethodToISignalTriggeringMapping <%s>", mapping.getShortName())
         child_element = ET.SubElement(element, "SIGNAL-BASED-METHOD-TO-I-SIGNAL-TRIGGERING-MAPPING")
         self.writeIdentifiable(child_element, mapping)
         self.setChildElementOptionalRefType(child_element, "CALL-SIGNAL-TRIGGERING-REF", mapping.getCallSignalTriggeringRef())
@@ -1744,21 +1744,21 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.writeSocketAddressMulticastConnectorRefs(child_element, address)
 
     def writeSomeipSdClientEventGroupTimingConfig(self, element: ET.Element, config: SomeipSdClientEventGroupTimingConfig):
-        self.logger.debug("Write SomeipSdClientEventGroupTimingConfig <%s>" % config.getShortName())
+        self.logger.debug("Write SomeipSdClientEventGroupTimingConfig <%s>", config.getShortName())
         child_element = ET.SubElement(element, "SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG")
         self.writeIdentifiable(child_element, config)
         self.writeRequestResponseDelay(child_element, config.getRequestResponseDelay())
         self.setChildElementOptionalPositiveInteger(child_element, "TIME-TO-LIVE", cast(Integer, config.getTimeToLive()))
 
     def writeSomeipSdClientServiceInstanceConfig(self, element: ET.Element, config: SomeipSdClientServiceInstanceConfig):
-        self.logger.debug("Write SomeipSdClientServiceInstanceConfig <%s>" % config.getShortName())
+        self.logger.debug("Write SomeipSdClientServiceInstanceConfig <%s>", config.getShortName())
         child_element = ET.SubElement(element, "SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG")
         self.writeIdentifiable(child_element, config)
         self.setInitialSdDelayConfig(child_element, "INITIAL-FIND-BEHAVIOR", config.getInitialFindBehavior())
         self.setChildElementOptionalPositiveInteger(child_element, "SERVICE-FIND-TIME-TO-LIVE", cast(Integer, config.getServiceFindTimeToLive()))
 
     def writeSomeipSdServerServiceInstanceConfig(self, element: ET.Element, config: SomeipSdServerServiceInstanceConfig):
-        self.logger.debug("Write SomeipSdServerServiceInstanceConfig <%s>" % config.getShortName())
+        self.logger.debug("Write SomeipSdServerServiceInstanceConfig <%s>", config.getShortName())
         child_element = ET.SubElement(element, "SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG")
         self.writeIdentifiable(child_element, config)
         self.setInitialSdDelayConfig(child_element, "INITIAL-OFFER-BEHAVIOR", config.getInitialOfferBehavior())
@@ -1767,7 +1767,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalPositiveInteger(child_element, "SERVICE-OFFER-TIME-TO-LIVE", cast(Integer, config.getServiceOfferTimeToLive()))
 
     def writeSomeipTpConfig(self, element: ET.Element, config: SomeipTpConfig):
-        self.logger.debug("Write SomeipTpConfig <%s>" % config.getShortName())
+        self.logger.debug("Write SomeipTpConfig <%s>", config.getShortName())
         child_element = ET.SubElement(element, "SOMEIP-TP-CONFIG")
         self.writeTpConfig(child_element, config)
         self.writeSomeipTpConfigTpConnections(child_element, config)
@@ -1788,7 +1788,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.writeSwComponentTypeUnitGroups(element, sw_component)
 
     def writeSwcTiming(self, element: ET.Element, timing: SwcTiming):
-        self.logger.debug("writeSWcTiming %s" % timing.getShortName())
+        self.logger.debug("writeSWcTiming %s", timing.getShortName())
         child_element = ET.SubElement(element, "SWC-TIMING")
         self.writeIdentifiable(child_element, timing)
         conditions = timing.getTimingConditions()
@@ -1880,7 +1880,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalRefType(child_element, "BEHAVIOR-REF", timing.getBehaviorRef())
 
     def writeSystem(self, element: ET.Element, system: System):
-        self.logger.debug("Write System %s" % system.getShortName())
+        self.logger.debug("Write System %s", system.getShortName())
         child_element = ET.SubElement(element, "SYSTEM")
         self.writeARElement(child_element, cast(ARElement, system))
         self.writeSystemDocumentations(child_element, system)
@@ -1896,7 +1896,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalRevisionLabelString(child_element, "SYSTEM-VERSION", system.getSystemVersion())
 
     def writeSystemMapping(self, element: ET.Element, mapping: SystemMapping):
-        self.logger.debug("Write SystemMapping <%s>" % mapping.getShortName())
+        self.logger.debug("Write SystemMapping <%s>", mapping.getShortName())
         child_element = ET.SubElement(element, "SYSTEM-MAPPING")
         self.writeIdentifiable(child_element, mapping)
         self.writeSystemMappingApplicationPartitionToEcuPartitionMappings(child_element, mapping)
@@ -1912,7 +1912,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.writeSystemMappingSwcToApplicationPartitionMappings(child_element, mapping)
 
     def writeSystemTiming(self, element: ET.Element, timing: SystemTiming):
-        self.logger.debug("writeSystemTiming %s" % timing.getShortName())
+        self.logger.debug("writeSystemTiming %s", timing.getShortName())
         child_element = ET.SubElement(element, "SYSTEM-TIMING")
         self.writeIdentifiable(child_element, timing)
         conditions = timing.getTimingConditions()
@@ -2186,21 +2186,21 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             self.writePOperationInAtomicSwcInstanceRef(child_element, event.getOperationIRef())
 
     def writeTtcanCommunicationConnector(self, element: ET.Element, connector: TtcanCommunicationConnector):
-        self.logger.debug("Write TtcanCommunicationConnector %s" % connector.getShortName())
+        self.logger.debug("Write TtcanCommunicationConnector %s", connector.getShortName())
         self.writeIdentifiable(element, connector)
         self.setChildElementOptionalRefType(element, "COMM-CONTROLLER-REF", connector.getCommControllerRef())
         self.writeCommunicationConnectorEcuCommPortInstances(element, connector)
         self.setChildElementOptionalLiteral(element, "PNC-GATEWAY-TYPE", connector.getPncGatewayType())
 
     def writeUdpNmNode(self, element: ET.Element, nm_node: UdpNmNode):
-        self.logger.debug("write UdpNmNode %s" % nm_node.getShortName())
+        self.logger.debug("write UdpNmNode %s", nm_node.getShortName())
         child_element = ET.SubElement(element, "UDP-NM-NODE")
         self.writeNmNode(child_element, nm_node)
         self.setChildElementOptionalTimeValue(child_element, "NM-MSG-CYCLE-OFFSET", nm_node.getNmMsgCycleOffset())
         self.writeVariationPointCapable(child_element, nm_node)
 
     def writeUserDefinedCommunicationConnector(self, element: ET.Element, connector: UserDefinedCommunicationConnector):
-        self.logger.debug("Write UserDefinedCommunicationConnector %s" % connector.getShortName())
+        self.logger.debug("Write UserDefinedCommunicationConnector %s", connector.getShortName())
         self.writeIdentifiable(element, connector)
         self.setChildElementOptionalRefType(element, "COMM-CONTROLLER-REF", connector.getCommControllerRef())
         self.writeCommunicationConnectorEcuCommPortInstances(element, connector)
@@ -2208,7 +2208,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
 
     def writeUserDefinedCommunicationController(self, element: ET.Element, controller: UserDefinedCommunicationController):
         if controller is not None:
-            self.logger.debug("Write UserDefinedCommunicationController %s" % controller.getShortName())
+            self.logger.debug("Write UserDefinedCommunicationController %s", controller.getShortName())
             child_element = ET.SubElement(element, "USER-DEFINED-COMMUNICATION-CONTROLLER")
             self.writeIdentifiable(child_element, controller)
             child_element = ET.SubElement(child_element, "USER-DEFINED-COMMUNICATION-CONTROLLER-VARIANTS")
@@ -2232,7 +2232,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             self.writeSdg(child_element, variation_point.getSdg())
 
     def writeVfbTiming(self, element: ET.Element, timing: VfbTiming):
-        self.logger.debug("writeVfbTiming %s" % timing.getShortName())
+        self.logger.debug("writeVfbTiming %s", timing.getShortName())
         child_element = ET.SubElement(element, "VFB-TIMING")
         self.writeIdentifiable(child_element, timing)
         conditions = timing.getTimingConditions()

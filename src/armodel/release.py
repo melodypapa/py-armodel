@@ -65,13 +65,20 @@ def release_index(release: str) -> int:
         raise ValueError("unknown AUTOSAR release <%s>" % release)
 
 
-def release_from_schema_location(schema_location: Optional[str]) -> Optional[str]:
+def schema_filename_from_location(schema_location: Optional[str]) -> Optional[str]:
     if not schema_location:
         return None
     tokens = schema_location.split()
     if not tokens:
         return None
-    return _XSD_TO_RELEASE.get(tokens[-1].lower())
+    return tokens[-1].replace("\\", "/").rsplit("/", 1)[-1].lower()
+
+
+def release_from_schema_location(schema_location: Optional[str]) -> Optional[str]:
+    filename = schema_filename_from_location(schema_location)
+    if filename is None:
+        return None
+    return _XSD_TO_RELEASE.get(filename)
 
 
 def schema_location_for_release(release: str) -> str:

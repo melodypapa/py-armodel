@@ -3,6 +3,7 @@ import xml.etree.ElementTree as ET
 from typing import Any, List, Optional, Type, TypeVar, Union, cast
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR, FileInfoComment
+from armodel.release import LEGACY_NAMESPACE
 from armodel.validation import ARXMLValidator, warning_mode
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
@@ -22482,7 +22483,8 @@ class ARXMLParser(AbstractARXMLParser):
         errors = validator.validate_bytes(data)
         if not errors:
             return
-        if self.options["warning"] is True:
+        _, namespace = ARXMLValidator.detect_schema_info(data)
+        if self.options["warning"] is True or namespace == LEGACY_NAMESPACE:
             for error in errors:
                 self.logger.warning("Schema error in <%s> line %s, col %s: %s" % (filename, error.line, error.column, error.message))
             return

@@ -526,3 +526,8 @@ class TestARXMLWriterIntegration:
             if os.path.exists(tmp_path):
                 os.remove(tmp_path)
             autosar.clear()
+
+    def test_unknown_option_warns(self, caplog):
+        with caplog.at_level("WARNING"):
+            ConcreteARXMLWriter(options={"warn": True})
+        assert any("Unknown writer option <warn>" in record.getMessage() for record in caplog.records)
