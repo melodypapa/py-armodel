@@ -193,7 +193,10 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            the same literal tag at every repo-wide call site is a fixed tag in
            disguise: drop `key`, hardcode the tag and use `read<Cls>` /
            `write<Cls>` (Rule 0037). Genuine multi-tag helpers, dispatchers,
-           and generic `ChildElement*` leaf helpers stay silent.
+           and generic `ChildElement*` leaf helpers stay silent. Fixed-tag
+           helpers that intentionally keep `key` under the 3-arg
+           `set<Name>(element, key, value)` convention are listed in
+           `FIXED_TAG_KEYED_HELPERS` and exempt.
 
   XSD-REMOVED
            every `atp.Status="removed"` element of the class's XSD group is a
@@ -2382,6 +2385,7 @@ def check_keyed(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, Lis
 
 
 POLYMORPHIC_TAG_DISPATCHERS = frozenset({"TransportProtocolConfiguration"})
+FIXED_TAG_KEYED_HELPERS = frozenset({"setLPlainText", "setLVerbatim"})
 
 
 def _literal_key(node: Optional[ast.expr]) -> Optional[str]:
@@ -2398,7 +2402,7 @@ def _keycount_hits() -> Dict[str, List[str]]:
     keyed: Dict[str, Tuple[str, str, int]] = {}
     for name, places in shapes.items():
         mm = re.match(r"^(get|set)([A-Z]\w+)$", name)
-        if not mm or mm.group(2) not in class_names:
+        if not mm or mm.group(2) not in class_names or name in FIXED_TAG_KEYED_HELPERS:
             continue
         for shape in places:
             annotations = shape.annotations + ("",) * len(shape.params)

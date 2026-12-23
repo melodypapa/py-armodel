@@ -126,6 +126,35 @@ def _writer_methods(path: Path, class_name: str) -> Dict[str, ast.FunctionDef]:
     return {node.name: node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name.startswith(("write", "set"))}
 
 
+def _fixed_tag_keys(targets: Dict[str, int]) -> Dict[str, str]:
+    """Recover tags for keyed helpers whose `key` is one literal at every call site."""
+    literal: Dict[str, Set[str]] = {name: set() for name in targets}
+    dynamic: Set[str] = set()
+    for path in REPO_ROOT.rglob("*.py"):
+        if any(part in (".venv", "build", ".git", "__pycache__") for part in path.parts):
+            continue
+        try:
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, SyntaxError):
+            continue
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call):
+                continue
+            func = node.func
+            called = func.attr if isinstance(func, ast.Attribute) else (func.id if isinstance(func, ast.Name) else None)
+            if called not in targets:
+                continue
+            pos = targets[called]
+            value = node.args[pos] if pos < len(node.args) else None
+            if value is None:
+                value = next((kw.value for kw in node.keywords if kw.arg == "key"), None)
+            if isinstance(value, ast.Constant) and isinstance(value.value, str):
+                literal[called].add(value.value)
+            else:
+                dynamic.add(called)
+    return {name: next(iter(tags)) for name, tags in literal.items() if name not in dynamic and len(tags) == 1}
+
+
 def build_rows() -> List[Tuple[str, str, str, str, str, str]]:
     groups, elements, r403_groups = _xsd_maps()
     normalized = {group.replace("-", "").upper(): group for group in r403_groups}
@@ -133,13 +162,18 @@ def build_rows() -> List[Tuple[str, str, str, str, str, str]]:
     base_methods = _writer_methods(BASE_PATH, "BaseARXMLWriterR4x")
     r3_methods = _writer_methods(LEGACY_PATH, "BaseARXMLWriterLegacy")
     old_methods = _writer_methods(OLD_PATH, "ARXMLWriter")
+    all_methods = {**old_methods, **r3_methods, **base_methods}
+    keyed_targets = {
+        name: [arg.arg for arg in node.args.args if arg.arg != "self"].index("key") for name, node in all_methods.items() if "key" in [arg.arg for arg in node.args.args if arg.arg != "self"]
+    }
+    fixed_tags = _fixed_tag_keys(keyed_targets)
 
     rows: List[Tuple[str, str, str, str, str, str]] = []
-    for name in sorted(set(base_methods) | set(r3_methods) | set(old_methods)):
-        node = base_methods.get(name) or r3_methods.get(name) or old_methods[name]
+    for name in sorted(all_methods):
+        node = all_methods[name]
         params = [arg.arg for arg in node.args.args if arg.arg != "self"]
         container = params[0] if params else None
-        tags: Set[str] = set()
+        tags: Set[str] = {fixed_tags[name]} if name in fixed_tags else set()
         for sub in ast.walk(node):
             if isinstance(sub, ast.Call):
                 target = _subelement_target(sub)
