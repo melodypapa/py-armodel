@@ -31,7 +31,7 @@ def _class_node(path):
 
 @pytest.mark.parametrize("release", ["R4.3.1", "R23-11"])
 def test_generated_overrides_only_emit_release_legal_tags(release):
-    groups = generator.load_group_definitions(generator.RELEASE_XSDS[release])
+    groups = generator.load_class_definitions(generator.RELEASE_XSDS[release])
     class_node = _class_node(PATHS[release])
     functions = {node.name: node for node in class_node.body if isinstance(node, ast.FunctionDef)}
     for class_name, group, method, drops in generator.compute_overrides()[release]:

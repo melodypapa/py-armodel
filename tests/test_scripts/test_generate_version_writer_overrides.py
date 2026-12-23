@@ -68,7 +68,7 @@ def test_inline_helper_evaluates_call_arguments_once():
 
 
 def test_drop_lists_equal_the_xsd_difference():
-    groups = _groups()
+    definitions = {release: generator.load_class_definitions(path) for release, path in generator.RELEASE_XSDS.items()}
     overrides = generator.compute_overrides()
     assert overrides["R4.3.1"] or overrides["R23-11"]
     for release, entries in overrides.items():
@@ -76,7 +76,7 @@ def test_drop_lists_equal_the_xsd_difference():
             function = generator._base_functions()[method]
             container, creation_statement = generator._class_element_source(function, group)
             emitted = generator._ast_tags(function, class_name, container, creation_statement)
-            expected = sorted(emitted - set(groups[release][group]))
+            expected = sorted(emitted - set(definitions[release][group]))
             assert drops == expected, (release, class_name, drops, expected)
 
 
