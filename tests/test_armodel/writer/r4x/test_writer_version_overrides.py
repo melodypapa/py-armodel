@@ -1,7 +1,6 @@
 """Static and runtime validation of the generated version-writer overrides."""
 
 import ast
-import logging
 import xml.etree.ElementTree as ET
 
 import pytest
@@ -135,26 +134,6 @@ def test_r23_11_drops_removed_ecuc_configuration_class_affection():
     writer.writeEcucConfigurationClassAffection(parent, affection)
     assert _children(parent, "CONFIGURATION-CLASS-AFFECTION") == ["AFFECTED-REFS"]
     assert parent.find("CONFIGURATION-CLASS-AFFECTION/AFFECTED-REFS/AFFECTED-REF").text == "/Pkg/Cfg/Param1"
-
-
-def test_r23_11_warns_when_a_removed_member_is_populated(caplog):
-    writer = ARXMLWriterR23_11(options={"validate": False})
-    parent = ET.Element("PARENT")
-
-    with caplog.at_level(logging.WARNING):
-        writer.writeDiagnosticEventNeeds(parent, _needs())
-
-    assert "UDS-DTC-NUMBER is marked removed in R23-11" in caplog.text
-
-
-def test_r23_11_does_not_warn_for_an_unpopulated_removed_member(caplog):
-    writer = ARXMLWriterR23_11(options={"validate": False})
-    parent = ET.Element("PARENT")
-
-    with caplog.at_level(logging.WARNING):
-        writer.writeDiagnosticEventNeeds(parent, DiagnosticEventNeeds(_package(), "Needs"))
-
-    assert "UDS-DTC-NUMBER is marked removed" not in caplog.text
 
 
 def test_r4_3_1_keeps_r4_only_members_from_the_base_writer():

@@ -399,43 +399,6 @@ def _inline_helper(call: ast.Call, helper_function: ast.FunctionDef) -> List[ast
     return prefix + [substituter.visit(statement) for statement in body]
 
 
-def _emission_value(call: ast.Call) -> Optional[ast.expr]:
-    """Return the value argument of an emission call, if it has one."""
-    if len(call.args) >= 3:
-        return call.args[2]
-    return None
-
-
-def _constant(value) -> ast.Constant:
-    """Build a Constant that Python 3.8's astunparse can serialise."""
-    node = ast.Constant(value=value)
-    node.kind = None
-    return node
-
-
-def _removed_warnings(tags: List[str], value: Optional[ast.expr], release: str) -> List[ast.stmt]:
-    """Build logger warnings for members a release writer discards."""
-    body: List[ast.stmt] = []
-    for tag in sorted(set(tags)):
-        body.append(
-            ast.Expr(
-                value=ast.Call(
-                    func=ast.Attribute(
-                        value=ast.Attribute(value=ast.Name(id="self", ctx=ast.Load()), attr="logger", ctx=ast.Load()),
-                        attr="warning",
-                        ctx=ast.Load(),
-                    ),
-                    args=[_constant("%s is marked removed in %s; not written"), _constant(tag), _constant(release)],
-                    keywords=[],
-                )
-            )
-        )
-    if value is None:
-        return body
-    test = ast.Compare(left=copy.deepcopy(value), ops=[ast.IsNot()], comparators=[_constant(None)])
-    return [ast.If(test=test, body=body, orelse=[])]
-
-
 def _filter_statements(statements: List[ast.stmt], container: Optional[str], drops: Set[str], removed: Set[str], class_name: str, release: str, inline_depth: int = 0) -> List[ast.stmt]:
     result: List[ast.stmt] = []
     for statement in statements:
@@ -451,16 +414,12 @@ def _filter_statements(statements: List[ast.stmt], container: Optional[str], dro
             target = _subelement_target(statement.value)
             if target is not None and target[1] in drops and target[0] == container:
                 removed.add(statement.targets[0].id)
-                result.extend(_removed_warnings([target[1]], None, release))
                 continue
         call = _statement_call(statement)
         if call is not None:
             helper = _helper_call(call, class_name, container)
-            helper_value = None
             if helper is None:
                 helper = _whole_object_writer_call(call, container)
-                if helper is not None and len(call.args) >= 2:
-                    helper_value = call.args[1]
             if helper is not None:
                 helper_function = _base_functions().get(helper)
                 if helper_function is not None:
@@ -473,11 +432,9 @@ def _filter_statements(statements: List[ast.stmt], container: Optional[str], dro
                             inlined = _inline_helper(call, helper_function)
                             result.extend(_filter_statements(inlined, container, drops, removed, class_name, release, inline_depth + 1))
                             continue
-                        result.extend(_removed_warnings(sorted(helper_tags & drops), helper_value, release))
                         continue
             target = _subelement_target(call)
             if target is not None and target[1] in drops and target[0] == container:
-                result.extend(_removed_warnings([target[1]], _emission_value(call), release))
                 continue
         if isinstance(statement, (ast.If, ast.For, ast.While, ast.With)):
             statement.body = _filter_statements(statement.body, container, drops, removed, class_name, release, inline_depth)
