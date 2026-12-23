@@ -3,8 +3,7 @@
 Fragment+helper pattern: DiagnosticServiceInstance is abstract and has no
 ARPackage-level dispatch (concrete subclasses own their XML tags); its group
 DIAGNOSTIC-SERVICE-INSTANCE carries ACCESS-PERMISSION-REF (the atpDerived
-serviceClass association is XSD-skipped but covered per the table-row family
-precedent).
+serviceClass association is XSD-skipped).
 """
 
 import xml.etree.ElementTree as ET
@@ -44,9 +43,7 @@ class TestReadDiagnosticServiceInstance:
         assert instance.getAccessPermissionRef() is not None
         assert instance.getAccessPermissionRef().getValue() == "/Diag/AccessPerms/Ap1"
         assert instance.getAccessPermissionRef().getDest() == "DIAGNOSTIC-ACCESS-PERMISSION"
-        assert instance.getServiceClassRef() is not None
-        assert instance.getServiceClassRef().getValue() == "/Diag/ServiceClasses/Sc1"
-        assert instance.getServiceClassRef().getDest() == "DIAGNOSTIC-SERVICE-CLASS"
+        assert instance.getServiceClassRef() is None
 
     def test_read_empty(self, parser):
         instance = _ConcreteServiceInstance(AUTOSAR.getInstance(), "Dsi")

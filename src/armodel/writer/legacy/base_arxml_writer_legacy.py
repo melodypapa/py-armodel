@@ -1,6 +1,6 @@
 """Abstract base for the AUTOSAR 2.x and 3.x (legacy-namespace) ARXML writers."""
 
-import xml.etree.cElementTree as ET
+import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import (
     BooleanValue,

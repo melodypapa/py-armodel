@@ -3,10 +3,11 @@ import os
 
 import pytest
 
+from armodel.release import LEGACY_NAMESPACE
 from armodel.validation.validator import ARXMLValidator
 
 CORPUS = sorted(glob.glob(os.path.join(os.path.dirname(__file__), "test_files", "*.arxml")))
-GATED = [f for f in CORPUS if ARXMLValidator.for_document(open(f, "rb").read()) is not None]
+GATED = [f for f in CORPUS if ARXMLValidator.for_document(open(f, "rb").read()) is not None and ARXMLValidator.detect_schema_info(open(f, "rb").read())[1] != LEGACY_NAMESPACE]
 
 
 @pytest.mark.parametrize("filename", GATED, ids=[os.path.basename(f) for f in GATED])

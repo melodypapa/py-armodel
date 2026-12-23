@@ -24,7 +24,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior 
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import SystemSignal, SystemSignalGroup
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import BswSchedulableEntity, BswCalledEntity
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import BswModuleEntry
-from armodel.release import RELEASE_XSD_MAPPINGS, schema_location_for_release
+from armodel.release import RELEASE_XSD_MAPPINGS, release_from_schema_location, schema_location_for_release
 
 
 class FileInfoComment(ARObject):
@@ -477,16 +477,9 @@ class AbstractAUTOSAR(ARObject):
     def setSchemaLocation(self, schema_location: Optional[str]):
         """Stores the document schema location and derives the release from the XSD filename."""
         self.schema_location = schema_location
-        if schema_location is None:
-            return self
-        tokens = schema_location.split()
-        if not tokens:
-            return self
-        filename = tokens[-1].lower()
-        for release, xsd in self.release_xsd_mappings.items():
-            if xsd.lower() == filename:
-                self.ar_release = release
-                break
+        release = release_from_schema_location(schema_location)
+        if release is not None:
+            self.ar_release = release
         return self
 
 

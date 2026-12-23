@@ -5,6 +5,8 @@ from typing import Dict, List, Optional, Tuple
 
 from lxml import etree
 
+from armodel.release import LEGACY_NAMESPACE, schema_filename_from_location
+
 XSI_SCHEMA_LOCATION = "{http://www.w3.org/2001/XMLSchema-instance}schemaLocation"
 
 SCHEMA_DIR = os.path.join(os.path.dirname(__file__), "schemas")
@@ -97,6 +99,13 @@ class ARXMLValidator(object):
             document = etree.fromstring(data, parser)
         except etree.XMLSyntaxError as e:
             return [ValidationError(line=e.lineno, column=e.offset, message="XML syntax error: %s" % e.msg, domain="syntax")]
+        target_namespace = self.get_schema_target_namespace(self.xsd_path)
+        if isinstance(document.tag, str) and document.tag.startswith("{" + LEGACY_NAMESPACE + "}") and target_namespace and target_namespace.startswith(LEGACY_NAMESPACE + "/"):
+            prefix = "{" + LEGACY_NAMESPACE + "}"
+            replacement = "{" + target_namespace + "}"
+            for element in document.iter():
+                if isinstance(element.tag, str) and element.tag.startswith(prefix):
+                    element.tag = replacement + element.tag[len(prefix) :]
         schema = self.get_schema(self.xsd_path)
         try:
             valid = schema.validate(document)
@@ -122,10 +131,8 @@ class ARXMLValidator(object):
         schema_location = root.attrib.get(XSI_SCHEMA_LOCATION)
         if not schema_location:
             return None, None
-        tokens = schema_location.split()
-        if len(tokens) < 2:
-            return None, None
-        xsd_path = cls._SCHEMA_PATHS.get(tokens[-1].lower())
+        filename = schema_filename_from_location(schema_location)
+        xsd_path = cls._SCHEMA_PATHS.get(filename or "")
         tag = root.tag
         namespace = tag[1 : tag.index("}")] if isinstance(tag, str) and tag.startswith("{") else None
         return xsd_path, namespace
@@ -163,9 +170,10 @@ class ARXMLValidator(object):
         xsd_path, namespace = cls.detect_schema_info(data)
         if xsd_path is None:
             return False
-        if namespace == "http://autosar.org":
-            return False
-        return namespace != cls.get_schema_target_namespace(xsd_path)
+        target_namespace = cls.get_schema_target_namespace(xsd_path)
+        if namespace == LEGACY_NAMESPACE:
+            return not (target_namespace or "").startswith(LEGACY_NAMESPACE + "/")
+        return namespace != target_namespace
 
     @classmethod
     def for_document(cls, data: bytes) -> Optional["ARXMLValidator"]:
@@ -173,6 +181,9 @@ class ARXMLValidator(object):
         xsd_path, namespace = cls.detect_schema_info(data)
         if xsd_path is None:
             return None
-        if namespace != cls.get_schema_target_namespace(xsd_path):
+        target_namespace = cls.get_schema_target_namespace(xsd_path)
+        if namespace == LEGACY_NAMESPACE and (target_namespace or "").startswith(LEGACY_NAMESPACE + "/"):
+            return cls(xsd_path)
+        if namespace != target_namespace:
             return None
         return cls(xsd_path)

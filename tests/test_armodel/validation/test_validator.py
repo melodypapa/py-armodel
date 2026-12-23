@@ -33,6 +33,10 @@ class TestDetectSchemaPath:
         assert xsd_path == TINY_XSD
         assert namespace == "http://autosar.org/schema/r4.0"
 
+    def test_schema_location_with_path_prefix_still_resolves(self):
+        doc = VALID_DOC.replace("AUTOSAR_TINY.xsd", "./schemas/AUTOSAR_TINY.xsd")
+        assert ARXMLValidator.detect_schema_path(doc.encode("utf-8")) == TINY_XSD
+
     def test_returns_none_without_schema_location(self):
         assert ARXMLValidator.detect_schema_path(b'<AUTOSAR xmlns="http://autosar.org/schema/r4.0"/>') is None
 

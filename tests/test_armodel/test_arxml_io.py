@@ -17,6 +17,7 @@ from armodel.writer.legacy.arxml_writer_r3_0_1 import ARXMLWriterR3_0_1
 from armodel.writer.legacy.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 from armodel.writer.r4x.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
+from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
 
 VALID_R4_3_1 = """<?xml version="1.0" encoding="UTF-8"?>
 <AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00044.xsd">
@@ -76,6 +77,35 @@ def test_factory_is_silent_for_mapped_and_undeclared_releases(caplog):
         ARXMLWriterFactory.create("R23-11")
         ARXMLWriterFactory.create(None)
     assert caplog.records == []
+
+
+def test_factory_falls_back_by_release_order(caplog):
+    with caplog.at_level(logging.WARNING, logger="armodel.factory"):
+        assert type(ARXMLWriterFactory.create("4.2.2")) is ARXMLWriterR4_0_3
+        assert type(ARXMLWriterFactory.create("4.4.0")) is ARXMLWriterR4_3_1
+        assert type(ARXMLWriterFactory.create("R25-11")) is ARXMLWriterR23_11
+    assert any("ARXMLWriterR4_3_1" in record.message for record in caplog.records)
+    assert any("ARXMLWriterR23_11" in record.message for record in caplog.records)
+
+
+def test_save_uses_writer_release_when_document_has_none(tmp_path):
+    document = AUTOSAR.getInstance()
+    document.clear()
+    writer = ARXMLWriterFactory.create("4.3.1", options={"validate": False})
+    target = tmp_path / "a.arxml"
+    writer.save(str(target), document)
+    assert "AUTOSAR_00044.xsd" in target.read_text(encoding="utf-8")
+
+
+def test_save_warns_when_writer_and_document_releases_differ(tmp_path, caplog):
+    document = AUTOSAR.getInstance()
+    document.clear()
+    document.setARRelease("4.3.1")
+    writer = ARXMLWriterFactory.create("R23-11", options={"validate": False})
+    target = tmp_path / "a.arxml"
+    with caplog.at_level(logging.WARNING):
+        writer.save(str(target), document)
+    assert any("differs from document release" in record.message for record in caplog.records)
 
 
 def test_factory_selects_the_r4_0_3_writer_without_warning(caplog):

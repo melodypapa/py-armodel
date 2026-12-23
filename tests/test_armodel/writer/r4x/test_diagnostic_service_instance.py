@@ -2,9 +2,8 @@
 
 DiagnosticServiceInstance is abstract: the helpers are content-only and the
 concrete subclass owns the XML tag. Child order per XSD group
-DIAGNOSTIC-SERVICE-INSTANCE: ACCESS-PERMISSION-REF, then SERVICE-CLASS-REF
-(the atpDerived serviceClass association is XSD-skipped but covered per the
-table-row family precedent).
+DIAGNOSTIC-SERVICE-INSTANCE: ACCESS-PERMISSION-REF only (the atpDerived
+serviceClass association is XSD-skipped).
 """
 
 import xml.etree.ElementTree as ET
@@ -51,13 +50,10 @@ class TestWriteDiagnosticServiceInstance:
         parent = ET.Element("DIAGNOSTIC-ECU-RESET")
         ARXMLWriterR4_0_3().writeDiagnosticServiceInstance(parent, _new_instance())
         children = [child.tag for child in parent]
-        assert children == ["ACCESS-PERMISSION-REF", "SERVICE-CLASS-REF"]
+        assert children == ["ACCESS-PERMISSION-REF"]
         access_ref = parent.find("ACCESS-PERMISSION-REF")
         assert access_ref.text == "/Diag/AccessPerms/Ap1"
         assert access_ref.attrib["DEST"] == "DIAGNOSTIC-ACCESS-PERMISSION"
-        class_ref = parent.find("SERVICE-CLASS-REF")
-        assert class_ref.text == "/Diag/ServiceClasses/Sc1"
-        assert class_ref.attrib["DEST"] == "DIAGNOSTIC-SERVICE-CLASS"
 
     def test_write_empty_fields_omits_optional_tags(self):
         parent = ET.Element("DIAGNOSTIC-ECU-RESET")
@@ -73,5 +69,4 @@ class TestWriteDiagnosticServiceInstance:
         ARXMLParser().readDiagnosticServiceInstance(root, parsed)
         assert parsed.getAccessPermissionRef().getValue() == "/Diag/AccessPerms/Ap1"
         assert parsed.getAccessPermissionRef().getDest() == "DIAGNOSTIC-ACCESS-PERMISSION"
-        assert parsed.getServiceClassRef().getValue() == "/Diag/ServiceClasses/Sc1"
-        assert parsed.getServiceClassRef().getDest() == "DIAGNOSTIC-SERVICE-CLASS"
+        assert parsed.getServiceClassRef() is None

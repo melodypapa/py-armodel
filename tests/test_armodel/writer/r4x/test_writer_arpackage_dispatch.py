@@ -7,6 +7,7 @@ import xml.etree.cElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
+from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import ModuleConfiguration
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import (
     DiagnosticFimAliasEvent,
     ReferenceBase,
@@ -613,3 +614,8 @@ class TestSave:
         finally:
             if os.path.exists(tmp_path):
                 os.unlink(tmp_path)
+
+    def test_module_configuration_reports_not_implemented_on_r4(self, writer):
+        module_configuration = ModuleConfiguration(_pkg(), "Os")
+        with pytest.raises(NotImplementedError, match="Unsupported ModuleConfiguration"):
+            writer.writeARPackageElementRest(_parent(), module_configuration)

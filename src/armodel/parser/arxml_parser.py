@@ -3,6 +3,7 @@ import xml.etree.ElementTree as ET
 from typing import Any, List, Optional, Type, TypeVar, Union, cast
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR, FileInfoComment
+from armodel.release import LEGACY_NAMESPACE
 from armodel.validation import ARXMLValidator, warning_mode
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
@@ -12079,7 +12080,7 @@ class ARXMLParser(AbstractARXMLParser):
         props.setTcpDelayedAckTimeout(self.getChildElementOptionalTimeValue(element, "TCP-DELAYED-ACK-TIMEOUT"))
         props.setTcpFastRecoveryEnabled(self.getChildElementOptionalBooleanValue(element, "TCP-FAST-RECOVERY-ENABLED"))
         props.setTcpFastRetransmitEnabled(self.getChildElementOptionalBooleanValue(element, "TCP-FAST-RETRANSMIT-ENABLED"))
-        props.setTcpFinWait2Timeout(self.getChildElementOptionalTimeValue(element, "TCP-FIN-WAIT2TIMEOUT"))
+        props.setTcpFinWait2Timeout(self.getChildElementOptionalTimeValue(element, "TCP-FIN-WAIT-2-TIMEOUT"))
         props.setTcpKeepAliveEnabled(self.getChildElementOptionalBooleanValue(element, "TCP-KEEP-ALIVE-ENABLED"))
         props.setTcpKeepAliveInterval(self.getChildElementOptionalTimeValue(element, "TCP-KEEP-ALIVE-INTERVAL"))
         props.setTcpKeepAliveProbesMax(self.getChildElementOptionalPositiveInteger(element, "TCP-KEEP-ALIVE-PROBES-MAX"))
@@ -12546,7 +12547,6 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readDiagnosticServiceInstance(self, element: ET.Element, instance: DiagnosticServiceInstance):
         instance.setAccessPermissionRef(self.getChildElementOptionalRefType(element, "ACCESS-PERMISSION-REF"))
-        instance.setServiceClassRef(self.getChildElementOptionalRefType(element, "SERVICE-CLASS-REF"))
 
     def readDiagnosticCustomServiceClass(self, element: ET.Element, service_class: DiagnosticCustomServiceClass):
         self.logger.debug("Read DiagnosticCustomServiceClass <%s>" % service_class.getShortName())
@@ -15442,7 +15442,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readSomeipTpConfigTpConnections(element, config)
 
     def readIEEE1722TpConfigTpConnectionRefs(self, element: ET.Element, config: IEEE1722TpConfig):
-        for ref in self.getChildElementRefTypeList(element, "TP-CONNECTIONS/IEEE-1722-TP-CONNECTION-REF-CONDITIONAL/IEEE-1722-TP-CONNECTION-REF"):
+        for ref in self.getChildElementRefTypeList(element, "TP-CONNECTIONS/IEEE-1722-TP-CONNECTION-REF-CONDITIONAL/IEE-E-1722-TP-CONNECTION-REF"):
             config.addTpConnectionRef(ref)
 
     def readIEEE1722TpConfig(self, element: ET.Element, config: IEEE1722TpConfig):
@@ -22483,7 +22483,8 @@ class ARXMLParser(AbstractARXMLParser):
         errors = validator.validate_bytes(data)
         if not errors:
             return
-        if self.options["warning"] is True:
+        _, namespace = ARXMLValidator.detect_schema_info(data)
+        if self.options["warning"] is True or namespace == LEGACY_NAMESPACE:
             for error in errors:
                 self.logger.warning("Schema error in <%s> line %s, col %s: %s" % (filename, error.line, error.column, error.message))
             return

@@ -1,6 +1,6 @@
 """AUTOSAR R23-11 writer."""
 
-import xml.etree.cElementTree as ET
+import xml.etree.ElementTree as ET
 from typing import Optional, cast
 
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
@@ -119,7 +119,7 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
 
     # BEGIN GENERATED VERSION OVERRIDES
     def writeCanNmNode(self, element: ET.Element, nm_node: CanNmNode):
-        self.logger.debug("write CanNmNode %s" % nm_node.getShortName())
+        self.logger.debug("write CanNmNode %s", nm_node.getShortName())
         child_element = ET.SubElement(element, "CAN-NM-NODE")
         self.writeNmNode(child_element, nm_node)
         self.setChildElementOptionalBooleanValue(child_element, "ALL-NM-MESSAGES-KEEP-AWAKE", nm_node.getAllNmMessagesKeepAwake())
@@ -209,13 +209,13 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
 
     def writeDiagnosticRoutineNeeds(self, element: ET.Element, needs: DiagnosticRoutineNeeds):
         child_element = ET.SubElement(element, "DIAGNOSTIC-ROUTINE-NEEDS")
-        self.logger.debug("write DiagnosticRoutineNeeds %s" % needs.getShortName())
+        self.logger.debug("write DiagnosticRoutineNeeds %s", needs.getShortName())
         self.writeDiagnosticCapabilityElement(child_element, needs)
         self.setChildElementOptionalEnumValue(child_element, "DIAG-ROUTINE-TYPE", needs.getDiagRoutineType())
 
     def writeDiagnosticValueNeeds(self, element: ET.Element, needs: DiagnosticValueNeeds):
         child_element = ET.SubElement(element, "DIAGNOSTIC-VALUE-NEEDS")
-        self.logger.debug("write DiagnosticValueNeeds %s" % needs.getShortName())
+        self.logger.debug("write DiagnosticValueNeeds %s", needs.getShortName())
         self.writeDiagnosticCapabilityElement(child_element, needs)
         self.setChildElementOptionalPositiveInteger(child_element, "DATA-LENGTH", cast(Integer, needs.getDataLength()))
         self.setChildElementOptionalEnumValue(child_element, "DIAGNOSTIC-VALUE-ACCESS", needs.getDiagnosticValueAccess())
@@ -281,7 +281,7 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
             self.writeARObject(sub_tlv_config_element, sub_tlv_config)
 
     def writeISignalIPdu(self, element: ET.Element, ipdu: ISignalIPdu):
-        self.logger.debug("ISignalIPdu %s" % ipdu.getShortName())
+        self.logger.debug("ISignalIPdu %s", ipdu.getShortName())
         child_element = ET.SubElement(element, "I-SIGNAL-I-PDU")
         self.writeIPdu(child_element, ipdu)
         self.setISignalIPduIPduTimingSpecification(child_element, ipdu.getIPduTimingSpecification())
@@ -289,7 +289,7 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
         self.setChildElementOptionalIntegerValue(child_element, "UNUSED-BIT-PATTERN", ipdu.getUnusedBitPattern())
 
     def writeNmCluster(self, element: ET.Element, cluster: NmCluster):
-        self.logger.debug("Write NmCluster <%s>" % cluster.getShortName())
+        self.logger.debug("Write NmCluster <%s>", cluster.getShortName())
         self.writeIdentifiable(element, cluster, write_variation_point=False)
         self.setChildElementOptionalRefType(element, "COMMUNICATION-CLUSTER-REF", cluster.getCommunicationClusterRef())
         self.setChildElementOptionalBooleanValue(element, "NM-CHANNEL-SLEEP-MASTER", cluster.getNmChannelSleepMaster())
@@ -342,7 +342,7 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
         self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignalRef())
 
     def writeSignalBasedMethodToISignalTriggeringMapping(self, element: ET.Element, mapping: SignalBasedMethodToISignalTriggeringMapping):
-        self.logger.debug("Write SignalBasedMethodToISignalTriggeringMapping <%s>" % mapping.getShortName())
+        self.logger.debug("Write SignalBasedMethodToISignalTriggeringMapping <%s>", mapping.getShortName())
         child_element = ET.SubElement(element, "SIGNAL-BASED-METHOD-TO-I-SIGNAL-TRIGGERING-MAPPING")
         self.writeIdentifiable(child_element, mapping)
 
@@ -379,7 +379,7 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
             self.setChildElementOptionalIntegerValue(child_element, "SW-RECORD-LAYOUT-V-FIX-VALUE", layout_v.getSwRecordLayoutVFixValue())
 
     def writeSwcInternalBehavior(self, element: ET.Element, behavior: SwcInternalBehavior):
-        self.logger.debug("writeSwInternalBehavior %s" % behavior.getShortName())
+        self.logger.debug("writeSwInternalBehavior %s", behavior.getShortName())
         child_element = ET.SubElement(element, "SWC-INTERNAL-BEHAVIOR")
         self.writeInternalBehavior(child_element, behavior)
         self.writeSwcInternalBehaviorArTypedPerInstanceMemories(child_element, behavior)
@@ -413,7 +413,7 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
 
     def writeUserDefinedCommunicationController(self, element: ET.Element, controller: UserDefinedCommunicationController):
         if controller is not None:
-            self.logger.debug("Write UserDefinedCommunicationController %s" % controller.getShortName())
+            self.logger.debug("Write UserDefinedCommunicationController %s", controller.getShortName())
             child_element = ET.SubElement(element, "USER-DEFINED-COMMUNICATION-CONTROLLER")
             self.writeIdentifiable(child_element, controller)
             child_element = ET.SubElement(child_element, "USER-DEFINED-COMMUNICATION-CONTROLLER-VARIANTS")
