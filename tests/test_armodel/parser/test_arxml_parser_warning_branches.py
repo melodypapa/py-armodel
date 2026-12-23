@@ -65,15 +65,13 @@ class TestWarningModeFallbackBranches:
         doc = AUTOSAR.getInstance()
         pkg = doc.createARPackage("Pkg")
         bsw = pkg.createBswModuleDescription("Bsw")
-        element = _snip(
-            """
+        element = _snip("""
             <PROVIDED-MODE-GROUPS>
                 <UNKNOWN-MODE-GROUP>
                     <SHORT-NAME>MG</SHORT-NAME>
                 </UNKNOWN-MODE-GROUP>
             </PROVIDED-MODE-GROUPS>
-        """
-        )
+        """)
         with caplog.at_level(logging.ERROR):
             warning_parser.readBswModuleDescriptionProvidedModeGroups(element, bsw)
         assert any("Unsupported ProvidedModeGroup" in rec.getMessage() for rec in caplog.records)
@@ -85,15 +83,13 @@ class TestWarningModeFallbackBranches:
         doc = AUTOSAR.getInstance()
         pkg = doc.createARPackage("Pkg")
         bsw = pkg.createBswModuleDescription("Bsw")
-        element = _snip(
-            """
+        element = _snip("""
             <REQUIRED-MODE-GROUPS>
                 <UNKNOWN-MODE-GROUP>
                     <SHORT-NAME>MG</SHORT-NAME>
                 </UNKNOWN-MODE-GROUP>
             </REQUIRED-MODE-GROUPS>
-        """
-        )
+        """)
         with caplog.at_level(logging.ERROR):
             warning_parser.readBswModuleDescriptionRequiredModeGroups(element, bsw)
         assert any("Unsupported RequiredModeGroup" in rec.getMessage() for rec in caplog.records)
@@ -105,15 +101,13 @@ class TestWarningModeFallbackBranches:
         doc = AUTOSAR.getInstance()
         pkg = doc.createARPackage("Pkg")
         iface = pkg.createSenderReceiverInterface("SRInterface")
-        element = _snip(
-            """
+        element = _snip("""
             <DATA-ELEMENTS>
                 <UNKNOWN-POINT>
                     <SHORT-NAME>DP</SHORT-NAME>
                 </UNKNOWN-POINT>
             </DATA-ELEMENTS>
-        """
-        )
+        """)
         with caplog.at_level(logging.ERROR):
             warning_parser.readSenderReceiverInterfaceDataElements(element, iface)
         assert any("Unsupported Data Element" in rec.getMessage() for rec in caplog.records)
@@ -126,15 +120,13 @@ class TestWarningModeFallbackBranches:
         pkg = doc.createARPackage("Pkg")
         swc = pkg.createApplicationSwComponentType("Swc")
         behavior = swc.createSwcInternalBehavior("Behavior")
-        element = _snip(
-            """
+        element = _snip("""
             <RUNNABLES>
                 <UNKNOWN-RUNNABLE>
                     <SHORT-NAME>Run</SHORT-NAME>
                 </UNKNOWN-RUNNABLE>
             </RUNNABLES>
-        """
-        )
+        """)
         with caplog.at_level(logging.ERROR):
             warning_parser.readSwcInternalBehavior(element, behavior)
         assert any("Unsupported Runnables" in rec.getMessage() for rec in caplog.records)
@@ -147,15 +139,13 @@ class TestWarningModeFallbackBranches:
         pkg = doc.createARPackage("Pkg")
         swc = pkg.createApplicationSwComponentType("Swc")
         behavior = swc.createSwcInternalBehavior("Behavior")
-        element = _snip(
-            """
+        element = _snip("""
             <EVENTS>
                 <UNKNOWN-EVENT>
                     <SHORT-NAME>Evt</SHORT-NAME>
                 </UNKNOWN-EVENT>
             </EVENTS>
-        """
-        )
+        """)
         with caplog.at_level(logging.ERROR):
             warning_parser.readSwcInternalBehavior(element, behavior)
         assert any("Unsupported SwcInternalBehavior Event" in rec.getMessage() for rec in caplog.records)
@@ -167,15 +157,13 @@ class TestWarningModeFallbackBranches:
         doc = AUTOSAR.getInstance()
         pkg = doc.createARPackage("Pkg")
         swc = pkg.createApplicationSwComponentType("Swc")
-        element = _snip(
-            """
+        element = _snip("""
             <PORTS>
                 <UNKNOWN-PORT>
                     <SHORT-NAME>Port</SHORT-NAME>
                 </UNKNOWN-PORT>
             </PORTS>
-        """
-        )
+        """)
         with caplog.at_level(logging.ERROR):
             warning_parser.readSwComponentTypePorts(element, swc)
         assert any("Unsupported Port Prototype" in rec.getMessage() for rec in caplog.records)
@@ -187,15 +175,13 @@ class TestWarningModeFallbackBranches:
         doc = AUTOSAR.getInstance()
         pkg = doc.createARPackage("Pkg")
         iface = pkg.createClientServerInterface("CSInterface")
-        element = _snip(
-            """
+        element = _snip("""
             <OPERATIONS>
                 <UNKNOWN-OPERATION>
                     <SHORT-NAME>Op</SHORT-NAME>
                 </UNKNOWN-OPERATION>
             </OPERATIONS>
-        """
-        )
+        """)
         with caplog.at_level(logging.ERROR):
             warning_parser.readClientServerInterface(element, iface)
         assert any("Unsupported Operation" in rec.getMessage() for rec in caplog.records)
@@ -207,15 +193,13 @@ class TestWarningModeFallbackBranches:
         doc = AUTOSAR.getInstance()
         pkg = doc.createARPackage("Pkg")
         iface = pkg.createParameterInterface("ParamInterface")
-        element = _snip(
-            """
+        element = _snip("""
             <PARAMETERS>
                 <UNKNOWN-PARAMETER>
                     <SHORT-NAME>Param</SHORT-NAME>
                 </UNKNOWN-PARAMETER>
             </PARAMETERS>
-        """
-        )
+        """)
         with caplog.at_level(logging.ERROR):
             warning_parser.readParameterInterface(element, iface)
         assert any("Unsupported Parameter" in rec.getMessage() for rec in caplog.records)
@@ -227,15 +211,13 @@ class TestWarningModeFallbackBranches:
         doc = AUTOSAR.getInstance()
         pkg = doc.createARPackage("Pkg")
         iface = pkg.createNvDataInterface("NVInterface")
-        element = _snip(
-            """
+        element = _snip("""
             <NV-DATAS>
                 <UNKNOWN-NV-DATA>
                     <SHORT-NAME>NV</SHORT-NAME>
                 </UNKNOWN-NV-DATA>
             </NV-DATAS>
-        """
-        )
+        """)
         with caplog.at_level(logging.ERROR):
             warning_parser.readNvDataInterface(element, iface)
         assert any("Unsupported NvData" in rec.getMessage() for rec in caplog.records)
@@ -247,15 +229,13 @@ class TestWarningModeFallbackBranches:
         doc = AUTOSAR.getInstance()
         pkg = doc.createARPackage("Pkg")
         data_type = pkg.createApplicationRecordDataType("RecordType")
-        element = _snip(
-            """
+        element = _snip("""
             <ELEMENTS>
                 <UNKNOWN-ELEMENT>
                     <SHORT-NAME>Elem</SHORT-NAME>
                 </UNKNOWN-ELEMENT>
             </ELEMENTS>
-        """
-        )
+        """)
         with caplog.at_level(logging.ERROR):
             warning_parser.readApplicationRecordDataTypeElements(element, data_type)
         assert any("Unsupported ApplicationRecordDataType Element" in rec.getMessage() for rec in caplog.records)
@@ -267,15 +247,13 @@ class TestWarningModeFallbackBranches:
         doc = AUTOSAR.getInstance()
         pkg = doc.createARPackage("Pkg")
         data_type = pkg.createImplementationDataType("ImplType")
-        element = _snip(
-            """
+        element = _snip("""
             <SUB-ELEMENTS>
                 <UNKNOWN-SUB-ELEMENT>
                     <SHORT-NAME>Sub</SHORT-NAME>
                 </UNKNOWN-SUB-ELEMENT>
             </SUB-ELEMENTS>
-        """
-        )
+        """)
         with caplog.at_level(logging.ERROR):
             warning_parser.readImplementationDataTypeSubElements(element, data_type)
         assert any("Unsupported ImplementationDataType SubElement" in rec.getMessage() for rec in caplog.records)
@@ -329,13 +307,11 @@ class TestOptionalGetterDefensivePaths:
 
     def test_getSwPointerTargetProps_present_returns_props(self, parser):
         """Test getSwPointerTargetProps returns props when element present."""
-        element = _snip(
-            """
+        element = _snip("""
             <SW-POINTER-TARGET-PROPS>
                 <TARGET-CATEGORY>DATA</TARGET-CATEGORY>
             </SW-POINTER-TARGET-PROPS>
-        """
-        )
+        """)
         result = parser.getSwPointerTargetProps(element, "SW-POINTER-TARGET-PROPS")
         assert result is not None
         assert result.targetCategory is not None
@@ -348,22 +324,19 @@ class TestOptionalGetterDefensivePaths:
 
     def test_getSwDataDefProps_no_conditional_returns_empty_props(self, parser):
         """Test getSwDataDefProps returns an empty SwDataDefProps when the element is present but has no conditional variant (element presence round-trips)."""
-        element = _snip(
-            """
+        element = _snip("""
             <SW-DATA-DEF-PROPS>
                 <SW-DATA-DEF-PROPS-VARIANTS>
                 </SW-DATA-DEF-PROPS-VARIANTS>
             </SW-DATA-DEF-PROPS>
-        """
-        )
+        """)
         result = parser.getSwDataDefProps(element, "SW-DATA-DEF-PROPS")
         assert result is not None
         assert isinstance(result, SwDataDefProps)
 
     def test_getSwDataDefProps_present_returns_props(self, parser):
         """Test getSwDataDefProps returns props when properly formed."""
-        element = _snip(
-            """
+        element = _snip("""
             <SW-DATA-DEF-PROPS>
                 <SW-DATA-DEF-PROPS-VARIANTS>
                     <SW-DATA-DEF-PROPS-CONDITIONAL>
@@ -371,47 +344,49 @@ class TestOptionalGetterDefensivePaths:
                     </SW-DATA-DEF-PROPS-CONDITIONAL>
                 </SW-DATA-DEF-PROPS-VARIANTS>
             </SW-DATA-DEF-PROPS>
-        """
-        )
+        """)
         result = parser.getSwDataDefProps(element, "SW-DATA-DEF-PROPS")
         assert result is not None
         assert result.baseTypeRef is not None
 
-    def test_getVariableInAtomicSWCTypeInstanceRef_none_element(self, parser):
-        """Test getVariableInAtomicSWCTypeInstanceRef with None element."""
-        result = parser.getVariableInAtomicSWCTypeInstanceRef(None)
-        assert result is None
+    def test_parseAutosarVariableRefElement_missing_iref(self, parser):
+        element = _snip("<SHORT-NAME>X</SHORT-NAME>")
+        result = parser.parseAutosarVariableRefElement(element)
+        assert result.getAutosarVariableIRef() is None
 
-    def test_getVariableInAtomicSWCTypeInstanceRef_present(self, parser):
-        """Test getVariableInAtomicSWCTypeInstanceRef with element."""
-        element = _snip(
-            """
+    def test_readVariableInAtomicSWCTypeInstanceRef_present(self, parser):
+        from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements.InstanceRefsUsage import VariableInAtomicSWCTypeInstanceRef
+
+        element = _snip("""
             <AUTOSAR-VARIABLE-IREF>
                 <PORT-PROTOTYPE-REF>/Port</PORT-PROTOTYPE-REF>
                 <TARGET-DATA-PROTOTYPE-REF>/Data</TARGET-DATA-PROTOTYPE-REF>
             </AUTOSAR-VARIABLE-IREF>
-        """
-        )
-        result = parser.getVariableInAtomicSWCTypeInstanceRef(element)
-        assert result is not None
+        """)
+        result = VariableInAtomicSWCTypeInstanceRef()
+        parser.readVariableInAtomicSWCTypeInstanceRef(parser.find(element, "AUTOSAR-VARIABLE-IREF"), result)
+        assert result.getPortPrototypeRef().getValue() == "/Port"
 
-    def test_getComponentInSystemInstanceRef_none_element(self, parser):
-        """Test getComponentInSystemInstanceRef with None element."""
-        result = parser.getComponentInSystemInstanceRef(None)
-        assert result is None
+    def test_readComponentInSystemInstanceRef_empty(self, parser):
+        from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import ComponentInSystemInstanceRef
 
-    def test_getComponentInSystemInstanceRef_present(self, parser):
-        """Test getComponentInSystemInstanceRef with element."""
-        element = _snip(
-            """
+        element = _snip("<COMPONENT-IREF/>")
+        result = ComponentInSystemInstanceRef()
+        parser.readComponentInSystemInstanceRefContent(element, result)
+        assert result.getTargetComponentRef() is None
+
+    def test_readComponentInSystemInstanceRef_present(self, parser):
+        from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import ComponentInSystemInstanceRef
+
+        element = _snip("""
             <COMPONENT-IREF>
                 <BASE-REF>/Base</BASE-REF>
                 <TARGET-COMPONENT-REF>/Target</TARGET-COMPONENT-REF>
             </COMPONENT-IREF>
-        """
-        )
-        result = parser.getComponentInSystemInstanceRef(element)
-        assert result is not None
+        """)
+        result = ComponentInSystemInstanceRef()
+        parser.readComponentInSystemInstanceRefContent(parser.find(element, "COMPONENT-IREF"), result)
+        assert result.getTargetComponentRef().getValue() == "/Target"
 
     def test_getAutosarVariableRef_missing_returns_None(self, parser):
         """Test getAutosarVariableRef returns None for missing element."""
@@ -421,16 +396,14 @@ class TestOptionalGetterDefensivePaths:
 
     def test_getAutosarVariableRef_present(self, parser):
         """Test getAutosarVariableRef with element."""
-        element = _snip(
-            """
+        element = _snip("""
             <ACCESSED-VARIABLE>
                 <AUTOSAR-VARIABLE-IREF>
                     <PORT-PROTOTYPE-REF>/Port</PORT-PROTOTYPE-REF>
                     <TARGET-DATA-PROTOTYPE-REF>/Data</TARGET-DATA-PROTOTYPE-REF>
                 </AUTOSAR-VARIABLE-IREF>
             </ACCESSED-VARIABLE>
-        """
-        )
+        """)
         result = parser.getAutosarVariableRef(element, "ACCESSED-VARIABLE")
         assert result is not None
 
@@ -442,13 +415,11 @@ class TestOptionalGetterDefensivePaths:
 
     def test_getMultiLanguageParagraphs_present(self, parser):
         """Test getMultiLanguageParagraphs with elements."""
-        element = _snip(
-            """
+        element = _snip("""
             <P>
                 <L-1 L="EN">Text</L-1>
             </P>
-        """
-        )
+        """)
         result = parser.getMultiLanguageParagraphs(element, "P")
         assert len(result) == 1
 
@@ -461,14 +432,12 @@ class TestOptionalGetterDefensivePaths:
 
     def test_readLParagraphs_present(self, parser):
         """Test readLParagraphs with elements."""
-        element = _snip(
-            """
+        element = _snip("""
             <CONTAINER>
                 <L-1 L="EN">Text</L-1>
                 <L-1 L="DE">Text</L-1>
             </CONTAINER>
-        """
-        )
+        """)
         paragraph = MultiLanguageParagraph()
         parser.readLParagraphs(parser.find(element, "CONTAINER"), paragraph)
         assert len(paragraph.getL1s()) == 2
@@ -481,14 +450,12 @@ class TestOptionalGetterDefensivePaths:
 
     def test_getSwValues_present(self, parser):
         """Test getSwValues with element."""
-        element = _snip(
-            """
+        element = _snip("""
             <SW-VALUES>
                 <V>1.0</V>
                 <V>2.0</V>
             </SW-VALUES>
-        """
-        )
+        """)
         result = parser.getSwValues(element, "SW-VALUES")
         assert result is not None
 
@@ -500,13 +467,11 @@ class TestOptionalGetterDefensivePaths:
 
     def test_getValueList_present(self, parser):
         """Test getValueList with element."""
-        element = _snip(
-            """
+        element = _snip("""
             <VALUE-LIST>
                 <V>1.0</V>
             </VALUE-LIST>
-        """
-        )
+        """)
         result = parser.getValueList(element, "VALUE-LIST")
         assert result is not None
 
@@ -518,14 +483,12 @@ class TestOptionalGetterDefensivePaths:
 
     def test_getApplicationCompositeElementInPortInterfaceInstanceRef_present(self, parser):
         """Test getApplicationCompositeElementInPortInterfaceInstanceRef with element."""
-        element = _snip(
-            """
+        element = _snip("""
             <LEAF-ELEMENT-IREF>
                 <ROOT-DATA-PROTOTYPE-REF>/Root</ROOT-DATA-PROTOTYPE-REF>
                 <TARGET-DATA-PROTOTYPE-REF>/Target</TARGET-DATA-PROTOTYPE-REF>
             </LEAF-ELEMENT-IREF>
-        """
-        )
+        """)
         result = parser.getApplicationCompositeElementInPortInterfaceInstanceRef(element, "LEAF-ELEMENT-IREF")
         assert result is not None
 
@@ -611,15 +574,13 @@ class TestRaiseWarningFallbacks:
         pkg = doc.createARPackage("Pkg")
         system = pkg.createSystem("System")
 
-        element = _snip(
-            """
+        element = _snip("""
             <ROOT-SOFTWARE-COMPOSITIONS>
                 <ROOT-SW-COMPOSITION-PROTOTYPE>
                     <SHORT-NAME>Root1</SHORT-NAME>
                 </ROOT-SW-COMPOSITION-PROTOTYPE>
             </ROOT-SOFTWARE-COMPOSITIONS>
-        """
-        )
+        """)
 
         with caplog.at_level(logging.WARNING):
             warning_parser.readRootSwCompositionPrototype(element, system)
@@ -649,16 +610,14 @@ class TestLoadAndDispatchBoundaries:
     def test_load_valid_minimal_arxml(self, parser):
         """Test load() with valid minimal ARXML document."""
         with tempfile.NamedTemporaryFile(mode="w", suffix=".arxml", delete=False) as f:
-            f.write(
-                f"""<?xml version='1.0'?>
+            f.write(f"""<?xml version='1.0'?>
 <AUTOSAR xmlns='{NS}'>
     <AR-PACKAGES>
         <AR-PACKAGE>
             <SHORT-NAME>TestPkg</SHORT-NAME>
         </AR-PACKAGE>
     </AR-PACKAGES>
-</AUTOSAR>"""
-            )
+</AUTOSAR>""")
             f.flush()
             temp_path = f.name
 
@@ -681,13 +640,11 @@ class TestLoadAndDispatchBoundaries:
     def test_load_empty_ar_packages(self, parser):
         """Test load() with empty AR-PACKAGES element."""
         with tempfile.NamedTemporaryFile(mode="w", suffix=".arxml", delete=False) as f:
-            f.write(
-                f"""<?xml version='1.0'?>
+            f.write(f"""<?xml version='1.0'?>
 <AUTOSAR xmlns='{NS}'>
     <AR-PACKAGES>
     </AR-PACKAGES>
-</AUTOSAR>"""
-            )
+</AUTOSAR>""")
             f.flush()
             temp_path = f.name
 
@@ -702,11 +659,9 @@ class TestLoadAndDispatchBoundaries:
     def test_load_no_ar_packages(self, parser):
         """Test load() with no AR-PACKAGES element."""
         with tempfile.NamedTemporaryFile(mode="w", suffix=".arxml", delete=False) as f:
-            f.write(
-                f"""<?xml version='1.0'?>
+            f.write(f"""<?xml version='1.0'?>
 <AUTOSAR xmlns='{NS}'>
-</AUTOSAR>"""
-            )
+</AUTOSAR>""")
             f.flush()
             temp_path = f.name
 
@@ -721,8 +676,7 @@ class TestLoadAndDispatchBoundaries:
     def test_load_with_reference_bases(self, parser):
         """Test load() with REFERENCE-BASES element."""
         with tempfile.NamedTemporaryFile(mode="w", suffix=".arxml", delete=False) as f:
-            f.write(
-                f"""<?xml version='1.0'?>
+            f.write(f"""<?xml version='1.0'?>
 <AUTOSAR xmlns='{NS}'>
     <AR-PACKAGES>
         <AR-PACKAGE>
@@ -735,8 +689,7 @@ class TestLoadAndDispatchBoundaries:
             </REFERENCE-BASES>
         </AR-PACKAGE>
     </AR-PACKAGES>
-</AUTOSAR>"""
-            )
+</AUTOSAR>""")
             f.flush()
             temp_path = f.name
 
@@ -753,8 +706,7 @@ class TestLoadAndDispatchBoundaries:
     def test_load_with_admin_data(self, parser):
         """Test load() with ADMIN-DATA element."""
         with tempfile.NamedTemporaryFile(mode="w", suffix=".arxml", delete=False) as f:
-            f.write(
-                f"""<?xml version='1.0'?>
+            f.write(f"""<?xml version='1.0'?>
 <AUTOSAR xmlns='{NS}'>
     <ADMIN-DATA>
         <DOC-REVISIONS>
@@ -768,8 +720,7 @@ class TestLoadAndDispatchBoundaries:
             <SHORT-NAME>TestPkg</SHORT-NAME>
         </AR-PACKAGE>
     </AR-PACKAGES>
-</AUTOSAR>"""
-            )
+</AUTOSAR>""")
             f.flush()
             temp_path = f.name
 
@@ -797,13 +748,11 @@ class TestLoadAndDispatchBoundaries:
         doc = AUTOSAR.getInstance()
         parent_pkg = doc.createARPackage("Parent")
 
-        element = _snip(
-            """
+        element = _snip("""
             <AR-PACKAGE>
                 <SHORT-NAME>Child</SHORT-NAME>
             </AR-PACKAGE>
-        """
-        )
+        """)
 
         child_pkg = parent_pkg.createARPackage("Child")
         parser.readARPackage(element, child_pkg)
@@ -838,13 +787,11 @@ class TestAdditionalErrorBranches:
 
     def test_find_with_wildcard(self, parser):
         """Test find method with wildcard."""
-        element = _snip(
-            """
+        element = _snip("""
             <CONTAINER>
                 <CHILD>Value</CHILD>
             </CONTAINER>
-        """
-        )
+        """)
         child = parser.find(element, "CONTAINER/*")
         assert child is not None
 
@@ -856,15 +803,13 @@ class TestAdditionalErrorBranches:
 
     def test_findall_multiple_elements(self, parser):
         """Test findall returns multiple elements."""
-        element = _snip(
-            """
+        element = _snip("""
             <CONTAINER>
                 <ITEM>1</ITEM>
                 <ITEM>2</ITEM>
                 <ITEM>3</ITEM>
             </CONTAINER>
-        """
-        )
+        """)
         result = parser.findall(element, "CONTAINER/ITEM")
         assert len(result) == 3
 

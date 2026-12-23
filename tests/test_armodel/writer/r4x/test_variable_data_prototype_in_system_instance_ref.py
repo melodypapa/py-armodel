@@ -115,9 +115,9 @@ class TestSetVariableDataPrototypeInSystemInstanceRef:
 
         reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
         parser = ARXMLParser()
-        iref2 = parser.getVariableDataPrototypeInSystemInstanceRef(reparsed[0])
+        iref2 = VariableDataPrototypeInSystemInstanceRef()
+        parser.readVariableDataPrototypeInSystemInstanceRefContent(reparsed[0], iref2)
 
-        assert iref2 is not None
         assert iref2.getBaseRef().getValue() == "/b"
         assert iref2.getBaseRef().getDest() == "COMPOSITION-SW-COMPONENT-TYPE"
         assert [r.getValue() for r in iref2.getContextComponentRefs()] == ["/c1"]

@@ -1206,28 +1206,28 @@ class TestCompuScaleContentsWriter:
 class TestSetCompuConstContentWriter:
     def test_set_compu_const_content_none(self, writer):
         parent = _parent()
-        writer.setCompuConstContent(parent, None)
+        writer.writeCompuConstContent(parent, None)
         assert len(parent) == 0
 
     def test_set_compu_const_content_formula(self, writer):
         content = CompuConstFormulaContent()
         content.setVf(_numerical("42"))
         parent = _parent()
-        writer.setCompuConstContent(parent, content)
+        writer.writeCompuConstContent(parent, content)
         assert parent.find("VF").text == "42"
 
     def test_set_compu_const_content_numeric(self, writer):
         content = CompuConstNumericContent()
         content.setV(_numerical("42"))
         parent = _parent()
-        writer.setCompuConstContent(parent, content)
+        writer.writeCompuConstContent(parent, content)
         assert parent.find("V").text == "42"
 
     def test_set_compu_const_content_text(self, writer):
         content = CompuConstTextContent()
         content.setVt(_literal("ON"))
         parent = _parent()
-        writer.setCompuConstContent(parent, content)
+        writer.writeCompuConstContent(parent, content)
         assert parent.find("VT").text == "ON"
 
     def test_set_compu_const_content_unsupported_warning(self):
@@ -1237,7 +1237,7 @@ class TestSetCompuConstContentWriter:
             pass
 
         parent = _parent()
-        w.setCompuConstContent(parent, Fake())
+        w.writeCompuConstContent(parent, Fake())
         assert len(parent) == 0
 
 
@@ -1596,14 +1596,14 @@ class TestCompositeRuleBasedValueSpecificationWriter:
 
     def test_write_rule_based_value_specification_none(self, writer):
         parent = _parent()
-        writer.setRuleBasedValueSpecification(parent, "RULE-BASED-VALUES", None)
+        writer.writeRuleBasedValueSpecification(parent, None)
         assert len(parent) == 0
 
     def test_write_rule_based_value_specification_empty_arguments_no_wrapper(self, writer):
         spec = RuleBasedValueSpecification()
         spec.setRule(_identifier("FILL_UNTIL_END"))
         parent = _parent()
-        writer.setRuleBasedValueSpecification(parent, "RULE-BASED-VALUES", spec)
+        writer.writeRuleBasedValueSpecification(parent, spec)
         child = parent[0]
         assert child.find("RULE").text == "FILL_UNTIL_END"
         assert child.find("ARGUMENTSS") is None
@@ -1656,7 +1656,7 @@ class TestCompositeRuleBasedValueSpecificationWriter:
         not_text.setVt(_literal("label"))
 
         parent = _parent()
-        writer.setNumericalOrText(parent, "VTF", not_text)
+        writer.writeNumericalOrText(parent, not_text)
 
         child = parent[0]
         assert child.tag == "VTF"

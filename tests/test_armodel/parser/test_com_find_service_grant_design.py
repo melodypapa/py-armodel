@@ -13,8 +13,10 @@ class TestReadRPortPrototypeInExecutableInstanceRef:
             '<CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/A/Comp</CONTEXT-COMPONENT-PROTOTYPE-REF>'
             '<TARGET-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/A/Port</TARGET-R-PORT-PROTOTYPE-REF>'
         )
-        ref = parser.getRPortPrototypeInExecutableInstanceRef(_snip(inner, root_tag="REQUIRED-SERVICE-PORT-IREF"))
-        assert ref is not None
+        from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
+
+        ref = RPortPrototypeInExecutableInstanceRef()
+        parser.readRPortPrototypeInExecutableInstanceRef(_snip(inner, root_tag="REQUIRED-SERVICE-PORT-IREF"), ref)
         assert ref.getContextRootSwComponentPrototype().getValue() == "/A/Root"
         assert ref.getContextComponentPrototypes()[0].getValue() == "/A/Comp"
         assert ref.getTargetRPortPrototype().getValue() == "/A/Port"

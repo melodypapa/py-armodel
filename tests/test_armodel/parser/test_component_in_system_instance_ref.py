@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import ComponentInSystemInstanceRef
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "http://autosar.org/schema/r4.0"
@@ -47,9 +48,9 @@ class TestGetComponentInSystemInstanceRef:
             "<TARGET-COMPONENT-REF DEST='SW-COMPONENT-PROTOTYPE'>/t</TARGET-COMPONENT-REF>"
             "</COMPONENT-IREF>"
         )
-        iref = parser.getComponentInSystemInstanceRef(parser.find(element, "COMPONENT-IREF"))
+        iref = ComponentInSystemInstanceRef()
+        parser.readComponentInSystemInstanceRefContent(parser.find(element, "COMPONENT-IREF"), iref)
 
-        assert iref is not None
         assert iref.getBaseRef().getValue() == "/b"
         assert iref.getBaseRef().getDest() == "COMPOSITION-SW-COMPONENT-TYPE"
         assert iref.getContextCompositionRef().getValue() == "/comp"
@@ -62,13 +63,10 @@ class TestGetComponentInSystemInstanceRef:
 
     def test_empty(self, parser):
         element = _snip("<COMPONENT-IREF>" "<TARGET-COMPONENT-REF DEST='SW-COMPONENT-PROTOTYPE'>/t</TARGET-COMPONENT-REF>" "</COMPONENT-IREF>")
-        iref = parser.getComponentInSystemInstanceRef(parser.find(element, "COMPONENT-IREF"))
+        iref = ComponentInSystemInstanceRef()
+        parser.readComponentInSystemInstanceRefContent(parser.find(element, "COMPONENT-IREF"), iref)
 
-        assert iref is not None
         assert iref.getBaseRef() is None
         assert iref.getContextCompositionRef() is None
         assert iref.getContextComponentRefs() == []
         assert iref.getTargetComponentRef().getValue() == "/t"
-
-    def test_none_element(self, parser):
-        assert parser.getComponentInSystemInstanceRef(None) is None

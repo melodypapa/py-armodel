@@ -649,13 +649,13 @@ class TestWriterVariableAccess:
         iref.setPortPrototypeRef(_ref("/pp", "P-PORT-PROTOTYPE"))
         iref.setTargetDataPrototypeRef(_ref("/dp", "VARIABLE-DATA-PROTOTYPE"))
         parent = _parent()
-        writer.setVariableInAtomicSWCTypeInstanceRef(parent, "VARIABLE-IREF", iref)
-        assert parent[0].tag == "VARIABLE-IREF"
+        writer.writeVariableInAtomicSWCTypeInstanceRef(parent, iref)
+        assert parent[0].tag == "AUTOSAR-VARIABLE-IREF"
         assert parent[0].find("PORT-PROTOTYPE-REF") is not None
 
     def test_setVariableInAtomicSWCTypeInstanceRef_none(self, writer):
         parent = _parent()
-        writer.setVariableInAtomicSWCTypeInstanceRef(parent, "VARIABLE-IREF", None)
+        writer.writeVariableInAtomicSWCTypeInstanceRef(parent, None)
         assert len(parent) == 0
 
     def test_setAutosarVariableRef(self, writer):

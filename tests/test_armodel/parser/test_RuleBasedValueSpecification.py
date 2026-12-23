@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import RuleBasedValueSpecification
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "http://autosar.org/schema/r4.0"
@@ -37,8 +38,8 @@ def test_read_full(parser):
     element = _wrap(
         "<RULE>FILL_UNTIL_END</RULE>" "<ARGUMENTSS><RULE-ARGUMENTS><V>1</V></RULE-ARGUMENTS><RULE-ARGUMENTS><V>2</V></RULE-ARGUMENTS></ARGUMENTSS>" "<MAX-SIZE-TO-FILL>8</MAX-SIZE-TO-FILL>"
     )
-    spec = parser.getRuleBasedValueSpecification(element)
-    assert spec is not None
+    spec = RuleBasedValueSpecification()
+    parser.readRuleBasedValueSpecification(element, spec)
     assert spec.getRule().getValue() == "FILL_UNTIL_END"
     arguments = spec.getArguments()
     assert len(arguments) == 2
@@ -49,16 +50,16 @@ def test_read_full(parser):
 
 def test_read_negative_max_size_to_fill(parser):
     element = _wrap("<RULE>FILL_UNTIL_MAX_SIZE</RULE><MAX-SIZE-TO-FILL>-1</MAX-SIZE-TO-FILL>")
-    spec = parser.getRuleBasedValueSpecification(element)
-    assert spec is not None
+    spec = RuleBasedValueSpecification()
+    parser.readRuleBasedValueSpecification(element, spec)
     assert spec.getRule().getValue() == "FILL_UNTIL_MAX_SIZE"
     assert spec.getMaxSizeToFill().getValue() == -1
 
 
 def test_read_empty(parser):
     element = _wrap("")
-    spec = parser.getRuleBasedValueSpecification(element)
-    assert spec is not None
+    spec = RuleBasedValueSpecification()
+    parser.readRuleBasedValueSpecification(element, spec)
     assert spec.getRule() is None
     assert spec.getArguments() == []
     assert spec.getMaxSizeToFill() is None

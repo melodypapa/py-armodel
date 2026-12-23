@@ -861,7 +861,10 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
                 break
     if doc not in docs:
         if _external_doc_exists(doc):
-            rep.info("CITATION", "cited document %s is not in the indexed corpora, but its PDF exists in an external PDF-only corpus — verify the citation by hand (Rule 0016.3 step 6; pdf_page.py --root)" % doc)
+            rep.info(
+                "CITATION",
+                "cited document %s is not in the indexed corpora, but its PDF exists in an external PDF-only corpus — verify the citation by hand (Rule 0016.3 step 6; pdf_page.py --root)" % doc,
+            )
         else:
             rep.info("CITATION", "cited document %s is not in the %s corpus — verify the citation by hand" % (doc, corpus))
         return
@@ -875,7 +878,11 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
                 break
     if table_id not in docs[doc]:
         if _external_doc_exists(doc):
-            rep.info("CITATION", "Table %s of %s is not in the indexed corpora, but %s.pdf exists in an external PDF-only corpus — verify the citation by hand (Rule 0016.3 step 6; pdf_page.py --root)" % (table_id, doc, doc))
+            rep.info(
+                "CITATION",
+                "Table %s of %s is not in the indexed corpora, but %s.pdf exists in an external PDF-only corpus — verify the citation by hand (Rule 0016.3 step 6; pdf_page.py --root)"
+                % (table_id, doc, doc),
+            )
             return
         rep.fail("CITATION", "`# Spec:` cites %s, Table %s, but that document has no such table — the citation cannot be verified" % (doc, table_id))
         return
@@ -2094,10 +2101,9 @@ def check_prefix(rep: Report, cls: str, enum: bool, shapes: Optional[Dict[str, T
                     if len(shape.params) == 2 and not tag_dispatch:
                         rep.fail("PREFIX", "%s (%s) fills a passed instance without a key — rename to read%s (Rule 0033)" % (name, where, cls))
                     elif not tag_dispatch:
-                        rep.warn(
+                        rep.fail(
                             "PREFIX",
-                            "%s (%s) is a self-contained reader without a key — prefer read%s; renaming changes construct-and-return into fill-a-passed-instance (Rule 0033; 9b call)"
-                            % (name, where, cls),
+                            "%s (%s) is a self-contained reader without a key — rename to read%s(element, obj) and construct the instance in the caller (Rule 0033)" % (name, where, cls),
                         )
     if len(rep.rows) == before:
         present = [prefix + cls for prefix in ("write", "set", "read", "get") if prefix + cls in index]
@@ -2211,7 +2217,11 @@ def check_parent(rep: Report, cls: str, enum: bool, hits_index: Optional[Dict[st
         return
     hits = (hits_index if hits_index is not None else _parser_child_constructions()).get(cls, [])
     if hits:
-        rep.fail("PARENT", "parser constructs %s with a document-root/None parent or empty short name at %s; use create%s(short_name) + read%s with the enclosing object (Rule 0035)" % (cls, ", ".join(hits), cls, cls))
+        rep.fail(
+            "PARENT",
+            "parser constructs %s with a document-root/None parent or empty short name at %s; use create%s(short_name) + read%s with the enclosing object (Rule 0035)"
+            % (cls, ", ".join(hits), cls, cls),
+        )
     else:
         rep.ok("PARENT", "no document-root/None parent on %s construction in the parser" % cls)
 
@@ -2290,7 +2300,6 @@ def check_dispatch(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, 
         rep.ok("DISPATCH", "no silent-skip dispatch helper for %s" % cls)
 
 
-
 def _keyed_in(source: str, filename: str) -> Dict[str, List[str]]:
     """Index keyed get/set helpers whose class has a SHORT-NAME in this source."""
     hits: Dict[str, List[str]] = {}
@@ -2357,9 +2366,14 @@ def check_keyed(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, Lis
         return
     hits = (index if index is not None else _keyed_short_name_helpers()).get(cls, [])
     if hits:
-        rep.warn("KEYED", "%s has a SHORT-NAME but uses keyed get/set helper(s) at %s; keyed get/set is only for classes with no short name — use create%s(short_name) + read%s/write%s (Rule 0037)" % (cls, ", ".join(hits), cls, cls, cls))
+        rep.warn(
+            "KEYED",
+            "%s has a SHORT-NAME but uses keyed get/set helper(s) at %s; keyed get/set is only for classes with no short name — use create%s(short_name) + read%s/write%s (Rule 0037)"
+            % (cls, ", ".join(hits), cls, cls, cls),
+        )
     else:
         rep.ok("KEYED", "no keyed get/set helper on short-name class %s" % cls)
+
 
 def check_write_order(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
     """Rule 0001.11: writer XML emission order must follow the XSD group sequence."""
