@@ -64,7 +64,7 @@ class TestWriteCouplingPortTrafficClassAssignment:
     def test_write_all_fields(self, writer):
         details, assignment = _new_assignment()
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", details)
+        writer.writeCouplingPortDetails(parent, details)
         details_element = parent.find("COUPLING-PORT-DETAILS")
         assert details_element is not None
         wrapper = details_element.find("ETHERNET-TRAFFIC-CLASS-ASSIGNMENTS")
@@ -86,7 +86,7 @@ class TestWriteCouplingPortTrafficClassAssignment:
         tc.setValue("5")
         assignment.setTrafficClass(tc)
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", details)
+        writer.writeCouplingPortDetails(parent, details)
         item = parent.find("COUPLING-PORT-DETAILS/ETHERNET-TRAFFIC-CLASS-ASSIGNMENTS/COUPLING-PORT-TRAFFIC-CLASS-ASSIGNMENT")
         assert item is not None
         assert item.find("PRIORITYS") is None
@@ -95,7 +95,7 @@ class TestWriteCouplingPortTrafficClassAssignment:
     def test_write_empty_omits_wrapper(self, writer):
         details = CouplingPortDetails()
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", details)
+        writer.writeCouplingPortDetails(parent, details)
         details_element = parent.find("COUPLING-PORT-DETAILS")
         assert details_element is not None
         assert details_element.find("ETHERNET-TRAFFIC-CLASS-ASSIGNMENTS") is None
@@ -105,9 +105,9 @@ class TestCouplingPortTrafficClassAssignmentRoundTrip:
     def test_round_trip_preserves_all_values(self, writer, parser):
         details, assignment = _new_assignment()
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", details)
+        writer.writeCouplingPortDetails(parent, details)
         details_element = _serialize_and_wrap(parent)
-        parsed = parser.getCouplingPortDetails(details_element, "COUPLING-PORT-DETAILS")
+        parsed = parser.readCouplingPortDetails(details_element, CouplingPortDetails())
         assignments = parsed.getEthernetTrafficClassAssignments()
         assert len(assignments) == 1
         result = assignments[0]
@@ -119,5 +119,5 @@ class TestCouplingPortTrafficClassAssignmentRoundTrip:
     def test_reader_empty_fields(self, writer, parser):
         parent = ET.Element("{%s}PARENT" % NS)
         ET.SubElement(parent, "{%s}COUPLING-PORT-DETAILS" % NS)
-        parsed = parser.getCouplingPortDetails(parent, "COUPLING-PORT-DETAILS")
+        parsed = parser.readCouplingPortDetails(parent, CouplingPortDetails())
         assert parsed.getEthernetTrafficClassAssignments() == []

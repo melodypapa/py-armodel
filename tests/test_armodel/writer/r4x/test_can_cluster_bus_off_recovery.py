@@ -58,12 +58,12 @@ def _new_recovery():
 class TestWriteCanClusterBusOffRecovery:
     def test_write_none_recovery_omits_wrapper(self):
         parent = _parent()
-        ARXMLWriterR4_0_3().setCanClusterBusOffRecovery(parent, "BUS-OFF-RECOVERY", None)
+        ARXMLWriterR4_0_3().writeCanClusterBusOffRecovery(parent, None)
         assert len(parent) == 0
 
     def test_write_all_five_fields_in_xsd_order(self):
         parent = _parent()
-        ARXMLWriterR4_0_3().setCanClusterBusOffRecovery(parent, "BUS-OFF-RECOVERY", _new_recovery())
+        ARXMLWriterR4_0_3().writeCanClusterBusOffRecovery(parent, _new_recovery())
         tag = parent.find("BUS-OFF-RECOVERY")
         assert tag is not None
         tags = [child.tag for child in tag]
@@ -71,7 +71,7 @@ class TestWriteCanClusterBusOffRecovery:
 
     def test_write_field_values(self):
         parent = _parent()
-        ARXMLWriterR4_0_3().setCanClusterBusOffRecovery(parent, "BUS-OFF-RECOVERY", _new_recovery())
+        ARXMLWriterR4_0_3().writeCanClusterBusOffRecovery(parent, _new_recovery())
         tag = parent.find("BUS-OFF-RECOVERY")
         assert tag.find("BOR-COUNTER-L-1-TO-L-2").text == "8"
         assert tag.find("BOR-TIME-L-1").text == "0.1"
@@ -83,7 +83,7 @@ class TestWriteCanClusterBusOffRecovery:
 
     def test_write_empty_recovery_omits_child_tags(self):
         parent = _parent()
-        ARXMLWriterR4_0_3().setCanClusterBusOffRecovery(parent, "BUS-OFF-RECOVERY", CanClusterBusOffRecovery())
+        ARXMLWriterR4_0_3().writeCanClusterBusOffRecovery(parent, CanClusterBusOffRecovery())
         tag = parent.find("BUS-OFF-RECOVERY")
         assert tag is not None
         assert len(tag) == 0

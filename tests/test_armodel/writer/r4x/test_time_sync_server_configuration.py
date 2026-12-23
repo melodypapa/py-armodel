@@ -87,7 +87,7 @@ def _sync_with_client():
 class TestWriteTimeSyncServerConfiguration:
     def test_write_server_element_order_and_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setTimeSynchronization(parent, "TIME-SYNCHRONIZATION", _sync_with_server())
+        ARXMLWriterR4_0_3().writeTimeSynchronization(parent, _sync_with_server())
         server = parent.find("TIME-SYNCHRONIZATION/TIME-SYNC-SERVER")
         assert server is not None
         children = [child.tag for child in server]
@@ -102,7 +102,7 @@ class TestWriteTimeSyncServerConfiguration:
         sync = TimeSynchronization()
         sync.createTimeSyncServer("Server")
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setTimeSynchronization(parent, "TIME-SYNCHRONIZATION", sync)
+        ARXMLWriterR4_0_3().writeTimeSynchronization(parent, sync)
         server_element = parent.find("TIME-SYNCHRONIZATION/TIME-SYNC-SERVER")
         assert server_element is not None
         for tag in SERVER_ELEMENTS:
@@ -110,10 +110,10 @@ class TestWriteTimeSyncServerConfiguration:
 
     def test_round_trip_preserves_all_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setTimeSynchronization(parent, "TIME-SYNCHRONIZATION", _sync_with_server())
+        ARXMLWriterR4_0_3().writeTimeSynchronization(parent, _sync_with_server())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
-        reloaded = ARXMLParser().getTimeSynchronization(root, "TIME-SYNCHRONIZATION")
+        reloaded = ARXMLParser().readTimeSynchronization(root, TimeSynchronization())
         assert reloaded is not None
         server = reloaded.getTimeSyncServer()
         assert server is not None
@@ -129,21 +129,21 @@ class TestWriteTimeSynchronization:
         sync = _sync_with_client()
         sync.createTimeSyncServer("Server")
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setTimeSynchronization(parent, "TIME-SYNCHRONIZATION", sync)
+        ARXMLWriterR4_0_3().writeTimeSynchronization(parent, sync)
         children = [child.tag for child in parent.find("TIME-SYNCHRONIZATION")]
         assert children.index("TIME-SYNC-CLIENT") < children.index("TIME-SYNC-SERVER")
 
     def test_write_time_synchronization_omits_absent_children(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setTimeSynchronization(parent, "TIME-SYNCHRONIZATION", TimeSynchronization())
+        ARXMLWriterR4_0_3().writeTimeSynchronization(parent, TimeSynchronization())
         assert list(parent.find("TIME-SYNCHRONIZATION")) == []
 
     def test_round_trip_preserves_client_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setTimeSynchronization(parent, "TIME-SYNCHRONIZATION", _sync_with_client())
+        ARXMLWriterR4_0_3().writeTimeSynchronization(parent, _sync_with_client())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring(inner.replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
-        reloaded = ARXMLParser().getTimeSynchronization(root, "TIME-SYNCHRONIZATION")
+        reloaded = ARXMLParser().readTimeSynchronization(root, TimeSynchronization())
         assert reloaded is not None
         client = reloaded.getTimeSyncClient()
         assert client is not None

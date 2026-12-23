@@ -27,8 +27,12 @@ from armodel.models import (
     CompositionSwComponentType,
     InstanceEventInCompositionInstanceRef,
     InstantiationTimingEventProps,
+    ParameterInAtomicSWCTypeInstanceRef,
     RuleArguments,
     RuleBasedAxisCont,
+    SwValues,
+    ValueGroup,
+    ValueList,
 )
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import ConstantSpecificationMapping, RuleBasedValueCont
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import EthTcpIpIcmpProps, EthTcpIpProps, TcpIpIcmpv4Props, TcpIpIcmpv6Props, TcpProps, UdpProps
@@ -490,7 +494,7 @@ class TestAdminDataAndReferrableHandlers:
             "</AUTOSAR-PARAMETER-IREF>",
             root_tag="PARENT",
         )
-        iref = parser.getParameterInAtomicSWCTypeInstanceRef(element, "AUTOSAR-PARAMETER-IREF")
+        iref = parser.readParameterInAtomicSWCTypeInstanceRef(element, ParameterInAtomicSWCTypeInstanceRef())
         assert iref is not None
         # base is <<atpDerived>> and must NOT be read from BASE-REF
         assert iref.getBaseRef() is None
@@ -501,7 +505,7 @@ class TestAdminDataAndReferrableHandlers:
         assert iref.getTargetDataPrototypeRef().getValue() == "/t1"
 
     def test_getParameterInAtomicSWCTypeInstanceRef_none_element(self, parser):
-        assert parser.getParameterInAtomicSWCTypeInstanceRef(_snip(""), "AUTOSAR-PARAMETER-IREF") is None
+        assert parser.readParameterInAtomicSWCTypeInstanceRef(_snip(""), ParameterInAtomicSWCTypeInstanceRef()) is None
 
     def test_getComponentInSystemInstanceRef_full(self, parser):
         element = _snip(
@@ -915,18 +919,18 @@ class TestDataTypeAndValueSpecHandlers:
             "<SW-VALUES-PHYS>" "<V>1.0</V>" "<V>2.0</V>" "<VT>label</VT>" "</SW-VALUES-PHYS>",
             root_tag="PARENT",
         )
-        sw_values = parser.getSwValues(element, "SW-VALUES-PHYS")
+        sw_values = parser.readSwValues(element, SwValues())
         assert sw_values is not None
         assert len(sw_values.getVs()) == 2
         assert sw_values.vt.getValue() == "label"
 
     def test_getSwValues_missing_returns_None(self, parser):
         element = _snip("<X/>")
-        assert parser.getSwValues(element, "SW-VALUES-PHYS") is None
+        assert parser.readSwValues(element, SwValues()) is None
 
     def test_getValueList_present(self, parser):
         element = _snip("<SW-ARRAYSIZE><V>4</V></SW-ARRAYSIZE>", root_tag="PARENT")
-        value_list = parser.getValueList(element, "SW-ARRAYSIZE")
+        value_list = parser.readValueList(element, ValueList())
         assert value_list is not None
         # ValueList stores a single V (Float).
         assert value_list.getV() is not None
@@ -934,14 +938,14 @@ class TestDataTypeAndValueSpecHandlers:
 
     def test_getValueList_missing_returns_None(self, parser):
         element = _snip("<X/>")
-        assert parser.getValueList(element, "SW-ARRAYSIZE") is None
+        assert parser.readValueList(element, ValueList()) is None
 
     def test_getValueList_with_vf_list(self, parser):
         element = _snip(
             "<SW-ARRAYSIZE>" "<VF>1.5</VF>" "<VF>2.5</VF>" "<V>4</V>" "</SW-ARRAYSIZE>",
             root_tag="PARENT",
         )
-        value_list = parser.getValueList(element, "SW-ARRAYSIZE")
+        value_list = parser.readValueList(element, ValueList())
         assert value_list is not None
         assert float(value_list.getV().getValue()) == 4.0
         vfs = value_list.getVfs()
@@ -997,7 +1001,7 @@ class TestDataTypeAndValueSpecHandlers:
             "<VG>" "<LABEL><L-4 L='FOR-ALL'>group label</L-4></LABEL>" "<V>1.5</V>" "<V>2.5</V>" "</VG>",
             root_tag="PARENT",
         )
-        vg = parser.getValueGroup(element, "VG")
+        vg = parser.readValueGroup(element, ValueGroup())
         assert vg is not None
         assert vg.getLabel() is not None
         l4s = vg.getLabel().getL4s()
@@ -1009,14 +1013,14 @@ class TestDataTypeAndValueSpecHandlers:
 
     def test_getValueGroup_missing_returns_None(self, parser):
         element = _snip("<X/>")
-        assert parser.getValueGroup(element, "VG") is None
+        assert parser.readValueGroup(element, ValueGroup()) is None
 
     def test_getSwValues_with_nested_VG(self, parser):
         element = _snip(
             "<SW-VALUES-PHYS>" "<V>0.0</V>" "<VG><V>1.5</V></VG>" "</SW-VALUES-PHYS>",
             root_tag="PARENT",
         )
-        sw_values = parser.getSwValues(element, "SW-VALUES-PHYS")
+        sw_values = parser.readSwValues(element, SwValues())
         assert sw_values is not None
         assert len(sw_values.getVs()) == 1
         assert sw_values.getVg() is not None
@@ -1029,7 +1033,7 @@ class TestDataTypeAndValueSpecHandlers:
             "<SW-VALUES-PHYS>" "<VF>0.5</VF>" "<VF>1.5</VF>" "<VT>a|b</VT>" "</SW-VALUES-PHYS>",
             root_tag="PARENT",
         )
-        sw_values = parser.getSwValues(element, "SW-VALUES-PHYS")
+        sw_values = parser.readSwValues(element, SwValues())
         assert sw_values is not None
         assert len(sw_values.getVfs()) == 2
         assert float(sw_values.getVfs()[0].getValue()) == 0.5
@@ -1042,7 +1046,7 @@ class TestDataTypeAndValueSpecHandlers:
             "<SW-VALUES-PHYS>" "<VTF><VF>7</VF></VTF>" "<VTF><VT>text</VT></VTF>" "</SW-VALUES-PHYS>",
             root_tag="PARENT",
         )
-        sw_values = parser.getSwValues(element, "SW-VALUES-PHYS")
+        sw_values = parser.readSwValues(element, SwValues())
         assert sw_values is not None
         vtfs = sw_values.getVtfs()
         assert len(vtfs) == 2

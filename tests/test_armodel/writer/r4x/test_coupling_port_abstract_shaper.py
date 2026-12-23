@@ -46,10 +46,10 @@ def parser():
 
 def _roundtrip(writer, parser, details):
     parent = ET.Element("PARENT")
-    writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", details)
+    writer.writeCouplingPortDetails(parent, details)
     inner = ET.tostring(parent).decode("utf-8")
     root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-    return parser.getCouplingPortDetails(root[0], "COUPLING-PORT-DETAILS")
+    return parser.readCouplingPortDetails(root[0], CouplingPortDetails())
 
 
 def _new_details_with_shaper(shaper_cls, **attrs):
@@ -95,7 +95,7 @@ class TestCouplingPortFifoShaperRoundTrip:
             UpperBoundary=PositiveInteger().setValue("500"),
         )
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", details)
+        writer.writeCouplingPortDetails(parent, details)
         inner = ET.tostring(parent).decode("utf-8")
         assert "COUPLING-PORT-CREDIT-BASED-SHAPER" in inner
         assert "COUPLING-PORT-ASYNCHRONOUS-TRAFFIC-SHAPER" not in inner
@@ -110,7 +110,7 @@ class TestCouplingPortFifoShaperRoundTrip:
     def test_asynchronous_traffic_shaper_uses_its_own_xsd_tag(self, writer):
         details = _new_details_with_shaper(CouplingPortAsynchronousTrafficShaper)
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", details)
+        writer.writeCouplingPortDetails(parent, details)
         inner = ET.tostring(parent).decode("utf-8")
         assert "COUPLING-PORT-ASYNCHRONOUS-TRAFFIC-SHAPER" in inner
         assert "COUPLING-PORT-CREDIT-BASED-SHAPER" not in inner
@@ -128,7 +128,7 @@ class TestCouplingPortFifoShaperRoundTrip:
         writer = ARXMLWriterR4_0_3(options={"warning": True})
         details = _new_details_with_shaper(UnregisteredShaper)
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", details)
+        writer.writeCouplingPortDetails(parent, details)
         inner = ET.tostring(parent).decode("utf-8")
         assert "<SHAPER" not in inner
 

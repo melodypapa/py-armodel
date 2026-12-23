@@ -58,7 +58,7 @@ def _full_tag(key="passreq", offset="3", value=""):
 class TestWriteTagWithOptionalValue:
     def test_write_all_fields(self, writer):
         parent = ET.Element("PARENT")
-        writer.setTagWithOptionalValue(parent, "TAG-WITH-OPTIONAL-VALUE", _full_tag(value="JPEG,MPEG2"))
+        writer.writeTagWithOptionalValue(parent, _full_tag(value="JPEG,MPEG2"))
         element = parent.find("TAG-WITH-OPTIONAL-VALUE")
         assert element is not None
         assert element.find("KEY").text == "passreq"
@@ -67,16 +67,16 @@ class TestWriteTagWithOptionalValue:
 
     def test_write_none_omits_element(self, writer):
         parent = ET.Element("PARENT")
-        writer.setTagWithOptionalValue(parent, "TAG-WITH-OPTIONAL-VALUE", None)
+        writer.writeTagWithOptionalValue(parent, None)
         assert parent.find("TAG-WITH-OPTIONAL-VALUE") is None
 
 
 class TestTagWithOptionalValueRoundTrip:
     def test_round_trip_preserves_all_values(self, writer, parser):
         parent = ET.Element("PARENT")
-        writer.setTagWithOptionalValue(parent, "TAG-WITH-OPTIONAL-VALUE", _full_tag(value="JPEG,MPEG2"))
+        writer.writeTagWithOptionalValue(parent, _full_tag(value="JPEG,MPEG2"))
         element = _serialize_and_wrap(parent)
-        result = parser.getTagWithOptionalValue(element, "TAG-WITH-OPTIONAL-VALUE")
+        result = parser.readTagWithOptionalValue(element, TagWithOptionalValue())
         assert isinstance(result, TagWithOptionalValue)
         assert result.getKey().getValue() == "passreq"
         assert result.getSequenceOffset().getValue() == 3
@@ -85,7 +85,7 @@ class TestTagWithOptionalValueRoundTrip:
     def test_reader_empty_fields(self, writer, parser):
         parent = ET.Element("{%s}PARENT" % NS)
         ET.SubElement(parent, "{%s}TAG-WITH-OPTIONAL-VALUE" % NS)
-        result = parser.getTagWithOptionalValue(parent, "TAG-WITH-OPTIONAL-VALUE")
+        result = parser.readTagWithOptionalValue(parent, TagWithOptionalValue())
         assert isinstance(result, TagWithOptionalValue)
         assert result.getKey() is None
         assert result.getSequenceOffset() is None

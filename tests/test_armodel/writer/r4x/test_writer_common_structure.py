@@ -736,14 +736,14 @@ class TestSetGraphic:
         parent = _parent()
         g = Graphic()
         g.setFilename(String().setValue("img.png"))
-        writer.setGraphic(parent, "GRAPHIC", g)
+        writer.writeGraphic(parent, g)
         assert parent[0].tag == "GRAPHIC"
         assert parent[0].attrib["FILENAME"] == "img.png"
 
     def test_without_filename(self, writer):
         parent = _parent()
         g = Graphic()
-        writer.setGraphic(parent, "GRAPHIC", g)
+        writer.writeGraphic(parent, g)
         assert "FILENAME" not in parent[0].attrib
 
     def test_with_all_attributes(self, writer):
@@ -765,7 +765,7 @@ class TestSetGraphic:
         g.setScale(String().setValue("0.7"))
         g.setWidth(String().setValue("21"))
 
-        writer.setGraphic(parent, "GRAPHIC", g)
+        writer.writeGraphic(parent, g)
 
         attrib = parent[0].attrib
         assert attrib["EDITFIT"] == "AS-IS"
@@ -786,7 +786,7 @@ class TestSetGraphic:
 
     def test_none(self, writer):
         parent = _parent()
-        writer.setGraphic(parent, "GRAPHIC", None)
+        writer.writeGraphic(parent, None)
         assert len(parent) == 0
 
 

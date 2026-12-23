@@ -18,7 +18,7 @@ class TestMsrQueryResultChapterWriter:
     def test_set_msr_query_result_chapter_writes_chapter_children(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setMsrQueryResultChapter(element, "MSR-QUERY-RESULT-CHAPTER", _build_full_result())
+        ARXMLWriterR4_0_3().writeMsrQueryResultChapter(element, _build_full_result())
 
         written = element.find("MSR-QUERY-RESULT-CHAPTER")
         assert written is not None
@@ -30,7 +30,7 @@ class TestMsrQueryResultChapterWriter:
     def test_set_msr_query_result_chapter_empty_omits_children(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setMsrQueryResultChapter(element, "MSR-QUERY-RESULT-CHAPTER", MsrQueryResultChapter())
+        ARXMLWriterR4_0_3().writeMsrQueryResultChapter(element, MsrQueryResultChapter())
 
         written = element.find("MSR-QUERY-RESULT-CHAPTER")
         assert written is not None
@@ -39,19 +39,19 @@ class TestMsrQueryResultChapterWriter:
     def test_set_msr_query_result_chapter_none_is_noop(self):
         element = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().setMsrQueryResultChapter(element, "MSR-QUERY-RESULT-CHAPTER", None)
+        ARXMLWriterR4_0_3().writeMsrQueryResultChapter(element, None)
 
         assert element.find("MSR-QUERY-RESULT-CHAPTER") is None
 
     def test_msr_query_result_chapter_write_read_roundtrip(self):
         writer_element = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setMsrQueryResultChapter(writer_element, "MSR-QUERY-RESULT-CHAPTER", _build_full_result())
+        ARXMLWriterR4_0_3().writeMsrQueryResultChapter(writer_element, _build_full_result())
 
         writer_element.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
         xml_bytes = ET.tostring(writer_element, encoding="unicode")
         parsed = ET.fromstring(xml_bytes)
 
-        result = ARXMLParser().getMsrQueryResultChapter(parsed, "MSR-QUERY-RESULT-CHAPTER")
+        result = ARXMLParser().readMsrQueryResultChapter(parsed, MsrQueryResultChapter())
 
         chapters = result.getChapters()
         assert len(chapters) == 2

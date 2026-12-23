@@ -18,13 +18,23 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure import (
     TextValueSpecification,
 )
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import NotAvailableValueSpecification, NumericalRuleBasedValueSpecification
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.FlatMap import FlatInstanceDescriptor
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ImplementationDataTypes import ImplementationDataType, ImplementationDataTypeElement
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import (
     CryptoServiceNeeds,
+    DiagnosticEventInfoNeeds,
     DiagnosticEventNeeds,
+    DiagnosticIoControlNeeds,
+    DiagnosticOperationCycleNeeds,
+    DiagnosticRoutineNeeds,
+    DiagnosticValueNeeds,
     DtcStatusChangeNotificationNeeds,
     NvBlockNeeds,
+    ObdControlServiceNeeds,
+    ObdInfoServiceNeeds,
     ObdMonitorServiceNeeds,
+    ObdPidServiceNeeds,
+    ObdRatioServiceNeeds,
     SecureOnBoardCommunicationNeeds,
     ServiceDependency,
 )
@@ -93,13 +103,15 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticConnectedIndicator,
     DiagnosticRequestRoutineResults,
     GlobalTimeEthMaster,
+    GlobalTimeGateway,
     GlobalTimeMaster,
     GlobalTimeSlave,
     Identifiable,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ARLiteral, Integer
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.TagWithOptionalValue import TagWithOptionalValue
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Communication import ClientComSpec, NonqueuedSenderComSpec, ReceiverComSpec
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Communication import ClientComSpec, NonqueuedSenderComSpec, ReceiverComSpec, SenderComSpec
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import NvBlockSwComponentType, RPortPrototype, SwComponentType
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition import CompositionSwComponentType
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.DataPrototypes import ApplicationRecordElement
@@ -110,6 +122,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.RTEEvents import TimingEvent, TransformerHardErrorEvent
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.ServiceMapping import RoleBasedPortAssignment
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate import System, SystemMapping
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import SenderReceiverToSignalMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanCommunication import CanFrameTriggering
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopology import AbstractCanCommunicationControllerAttributes, CanControllerFdConfiguration
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.EthernetTopology import (
@@ -118,6 +131,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Ethe
     CouplingPortConnection,
     CouplingPortFifo,
     EthernetCommunicationConnector,
+    NetworkEndpoint,
     TcpTp,
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.ServiceInstances import (
@@ -132,6 +146,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.Serv
     SomeipSdClientServiceInstanceConfig,
     SomeipSdServerServiceInstanceConfig,
 )
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Flexray.FlexrayTopology import FlexrayCommunicationConnector
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommunication import LinErrorResponse
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinTopology import LinCommunicationConnector, LinPhysicalChannel, LinSlaveConfig
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ttcan.TtcanCommunication import TtcanAbsolutelyScheduledTiming
@@ -146,9 +161,9 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
     EndToEndTransformationDescription,
     SOMEIPTransformationProps,
 )
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import DoIpLogicAddress, LinTpNode, SomeipTpConfig, SomeipTpConnection
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import DoIpLogicAddress, LinTpConnection, LinTpNode, SomeipTpConfig, SomeipTpConnection
 from armodel.models.M2.MSR.AsamHdo.ComputationMethod import CompuScale
-from armodel.models.M2.MSR.Documentation.Chapters import TopicContent
+from armodel.models.M2.MSR.Documentation.Chapters import TopicContent, TopicContentOrMsrQuery
 from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 
@@ -186,7 +201,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
     def writeAbstractCanCommunicationControllerAttributes(self, element: ET.Element, attributes: AbstractCanCommunicationControllerAttributes):
         self.writeARObject(element, attributes)
         self.setCanControllerFdConfiguration(element, "CAN-CONTROLLER-FD-ATTRIBUTES", attributes.getCanControllerFdAttributes())
-        self.setCanControllerFdConfigurationRequirements(element, "CAN-CONTROLLER-FD-REQUIREMENTS", attributes.getCanControllerFdRequirements())
+        self.writeCanControllerFdConfigurationRequirements(element, attributes.getCanControllerFdRequirements())
         if attributes.getCanControllerXlAttributes() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "CAN-CONTROLLER-XL-ATTRIBUTES", "R4.3.1")
         if attributes.getCanControllerXlRequirements() is not None:
@@ -305,7 +320,10 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
     def writeCanFrameTriggering(self, element: ET.Element, triggering: CanFrameTriggering):
         self.logger.debug("WRite CanFrameTriggering %s" % triggering.getShortName())
         child_element = ET.SubElement(element, "CAN-FRAME-TRIGGERING")
-        self.writeFrameTriggering(child_element, triggering)
+        if triggering is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "FRAME-PORT-REFS", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "FRAME-REF", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "PDU-TRIGGERINGS", "R4.3.1")
         timings = triggering.getAbsolutelyScheduledTimings()
         if len(timings) > 0:
             timings_element = ET.SubElement(child_element, "ABSOLUTELY-SCHEDULED-TIMINGS")
@@ -338,7 +356,15 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
     def writeCanNmNode(self, element: ET.Element, nm_node: CanNmNode):
         self.logger.debug("write CanNmNode %s" % nm_node.getShortName())
         child_element = ET.SubElement(element, "CAN-NM-NODE")
-        self.writeNmNode(child_element, nm_node)
+        if nm_node is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "CONTROLLER-REF", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "NM-COORD-CLUSTER", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "NM-COORDINATOR-ROLE", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "NM-IF-ECU-REF", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "NM-NODE-ID", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "NM-PASSIVE-MODE-ENABLED", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "RX-NM-PDU-REFS", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "TX-NM-PDU-REFS", "R4.3.1")
         if nm_node.getAllNmMessagesKeepAwake() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "ALL-NM-MESSAGES-KEEP-AWAKE", "R4.3.1")
         self.setChildElementOptionalBooleanValue(child_element, "NM-CAR-WAKE-UP-FILTER-ENABLED", nm_node.getNmCarWakeUpFilterEnabled())
@@ -347,7 +373,8 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalTimeValue(child_element, "NM-MSG-REDUCED-TIME", nm_node.getNmMsgReducedTime())
         nm_range_config = nm_node.getNmRangeConfig()
         if nm_range_config is not None:
-            self.writeCanNmRangeConfig(child_element, nm_range_config)
+            if nm_range_config is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "NM-RANGE-CONFIG", "R4.3.1")
         self.writeVariationPointCapable(child_element, nm_node)
 
     def writeClientComSpec(self, element: ET.Element, com_spec: ClientComSpec):
@@ -468,12 +495,16 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
                 self.logger.warning("%s is marked removed in %s; not written", "EVENT-MULTICAST-ADDRESSS", "R4.3.1")
             self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", cast(Integer, group.getPriority()))
             self.writeConsumedEventGroupRoutingGroupRefs(child_element, group)
-            self.setSdClientConfig(child_element, "SD-CLIENT-CONFIG", group.getSdClientConfig())
+            self.writeSdClientConfig(child_element, group.getSdClientConfig())
 
     def writeConsumedServiceInstance(self, element: ET.Element, instance: ConsumedServiceInstance):
         if instance is not None:
             child_element = ET.SubElement(element, "CONSUMED-SERVICE-INSTANCE")
-            self.writeAbstractServiceInstance(child_element, instance)
+            if instance is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "CAPABILITY-RECORDS", "R4.3.1")
+                self.logger.warning("%s is marked removed in %s; not written", "MAJOR-VERSION", "R4.3.1")
+                self.logger.warning("%s is marked removed in %s; not written", "METHOD-ACTIVATION-ROUTING-GROUPS", "R4.3.1")
+                self.logger.warning("%s is marked removed in %s; not written", "ROUTING-GROUP-REFS", "R4.3.1")
             refs = instance.getAllowedServiceProviderRefs()
             if len(refs) > 0:
                 self.logger.warning("%s is marked removed in %s; not written", "ALLOWED-SERVICE-PROVIDERS", "R4.3.1")
@@ -489,7 +520,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
                 self.logger.warning("%s is marked removed in %s; not written", "MINOR-VERSION", "R4.3.1")
             self.setChildElementOptionalRefType(child_element, "PROVIDED-SERVICE-INSTANCE-REF", instance.getProvidedServiceInstanceRef())
             refs = instance.getRemoteUnicastAddressRefs()
-            self.setSdClientConfig(child_element, "SD-CLIENT-CONFIG", instance.getSdClientConfig())
+            self.writeSdClientConfig(child_element, instance.getSdClientConfig())
             if instance.getServiceIdentifier() is not None:
                 self.logger.warning("%s is marked removed in %s; not written", "SERVICE-IDENTIFIER", "R4.3.1")
             if instance.getVersionDrivenFindBehavior() is not None:
@@ -559,7 +590,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         child_element = ET.SubElement(element, "COUPLING-PORT")
         self.writeIdentifiable(child_element, port, write_variation_point=False)
         self.setChildElementOptionalLiteral(child_element, "CONNECTION-NEGOTIATION-BEHAVIOR", port.getConnectionNegotiationBehavior())
-        self.setCouplingPortDetails(child_element, "COUPLING-PORT-DETAILS", port.getCouplingPortDetails())
+        self.writeCouplingPortDetails(child_element, port.getCouplingPortDetails())
         self.setChildElementOptionalLiteral(child_element, "COUPLING-PORT-ROLE", port.getCouplingPortRole())
         self.setChildElementOptionalRefType(child_element, "DEFAULT-VLAN-REF", port.getDefaultVlanRef())
         self.setChildElementOptionalLiteral(child_element, "MAC-LAYER-TYPE", port.getMacLayerType())
@@ -572,7 +603,11 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         if len(props_list) > 0:
             self.logger.warning("%s is marked removed in %s; not written", "MAC-SEC-PROPSS", "R4.3.1")
         self.setChildElementOptionalLiteral(child_element, "PHYSICAL-LAYER-TYPE", port.getPhysicalLayerType())
-        self.writePlcaProps(child_element, port.getPlcaProps())
+        if port.getPlcaProps() is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "PLCA-LOCAL-NODE-ID", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "PLCA-MAX-BURST-COUNT", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "PLCA-MAX-BURST-TIMER", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "PLCA-PROPS", "R4.3.1")
         refs = port.getPncMappingRefs()
         if len(refs) > 0:
             refs_element = ET.SubElement(child_element, "PNC-MAPPING-REFS")
@@ -777,6 +812,16 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             self.logger.warning("%s is marked removed in %s; not written", "PRESTORED-FREEZEFRAME-STORED-IN-NVM", "R4.3.1")
         self.setChildElementOptionalBooleanValue(child_element, "RECOVERABLE-IN-SAME-OPERATION-CYCLE", event.getRecoverableInSameOperationCycle())
 
+    def writeDiagnosticEventInfoNeeds(self, element: ET.Element, needs: DiagnosticEventInfoNeeds):
+        child_element = ET.SubElement(element, "DIAGNOSTIC-EVENT-INFO-NEEDS")
+        if needs is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "AUDIENCES", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "DIAG-REQUIREMENT", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "SECURITY-ACCESS-LEVEL", "R4.3.1")
+        self.setChildElementOptionalEnumValue(child_element, "DTC-KIND", needs.getDtcKind())
+        self.setChildElementOptionalPositiveInteger(child_element, "OBD-DTC-NUMBER", cast(Integer, needs.getObdDtcNumber()))
+        self.setChildElementOptionalPositiveInteger(child_element, "UDS-DTC-NUMBER", cast(Integer, needs.getUdsDtcNumber()))
+
     def writeDiagnosticExtendedDataRecord(self, element: ET.Element, record: DiagnosticExtendedDataRecord):
         self.logger.debug("Write DiagnosticExtendedDataRecord %s" % record.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-EXTENDED-DATA-RECORD")
@@ -814,6 +859,17 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalRefType(child_element, "IO-CONTROL-CLASS-REF", io_control.getIoControlClass())
         self.setChildElementOptionalBooleanValue(child_element, "RESET-TO-DEFAULT", io_control.getResetToDefault())
         self.setChildElementOptionalBooleanValue(child_element, "SHORT-TERM-ADJUSTMENT", io_control.getShortTermAdjustment())
+
+    def writeDiagnosticIoControlNeeds(self, element: ET.Element, needs: DiagnosticIoControlNeeds):
+        child_element = ET.SubElement(element, "DIAGNOSTIC-IO-CONTROL-NEEDS")
+        if needs is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "AUDIENCES", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "DIAG-REQUIREMENT", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "SECURITY-ACCESS-LEVEL", "R4.3.1")
+        self.setChildElementOptionalRefType(child_element, "CURRENT-VALUE-REF", needs.getCurrentValueRef())
+        self.setChildElementOptionalBooleanValue(child_element, "FREEZE-CURRENT-STATE-SUPPORTED", needs.getFreezeCurrentStateSupported())
+        self.setChildElementOptionalBooleanValue(child_element, "RESET-TO-DEFAULT-SUPPORTED", needs.getResetToDefaultSupported())
+        self.setChildElementOptionalBooleanValue(child_element, "SHORT-TERM-ADJUSTMENT-SUPPORTED", needs.getShortTermAdjustmentSupported())
 
     def writeDiagnosticIumpr(self, element: ET.Element, iumpr: DiagnosticIumpr):
         self.logger.debug("Write DiagnosticIumpr %s" % iumpr.getShortName())
@@ -874,9 +930,24 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         if primary.getTypeOfDtcSupported() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "TYPE-OF-DTC-SUPPORTED", "R4.3.1")
 
+    def writeDiagnosticOperationCycleNeeds(self, element: ET.Element, needs: DiagnosticOperationCycleNeeds):
+        child_element = ET.SubElement(element, "DIAGNOSTIC-OPERATION-CYCLE-NEEDS")
+        if needs is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "AUDIENCES", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "DIAG-REQUIREMENT", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "SECURITY-ACCESS-LEVEL", "R4.3.1")
+        self.setChildElementOptionalLiteral(child_element, "OPERATION-CYCLE", needs.getOperationCycle())
+
     def writeDiagnosticParameter(self, element: ET.Element, parameter: DiagnosticParameter):
         child_element = ET.SubElement(element, "DIAGNOSTIC-PARAMETER")
-        self.writeDiagnosticAbstractParameter(child_element, parameter)
+        self.writeARObject(child_element, parameter)
+        self.setChildElementOptionalPositiveInteger(child_element, "BIT-OFFSET", cast(Integer, parameter.getBitOffset()))
+        data_element = parameter.getDataElement()
+        if data_element is not None:
+            data_elements_tag = ET.SubElement(child_element, "DATA-ELEMENTS")
+            self.writeDiagnosticDataElement(data_elements_tag, data_element)
+        if cast(Integer, parameter.getParameterSize()) is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "PARAMETER-SIZE", "R4.3.1")
         ident = parameter.getIdent()
         if ident is not None:
             self.logger.warning("%s is marked removed in %s; not written", "IDENT", "R4.3.1")
@@ -940,6 +1011,16 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         if response_on_event_class.getStoreEventEnabled() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "STORE-EVENT-ENABLED", "R4.3.1")
 
+    def writeDiagnosticRoutineNeeds(self, element: ET.Element, needs: DiagnosticRoutineNeeds):
+        child_element = ET.SubElement(element, "DIAGNOSTIC-ROUTINE-NEEDS")
+        self.logger.debug("write DiagnosticRoutineNeeds %s" % needs.getShortName())
+        if needs is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "AUDIENCES", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "DIAG-REQUIREMENT", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "SECURITY-ACCESS-LEVEL", "R4.3.1")
+        self.setChildElementOptionalEnumValue(child_element, "DIAG-ROUTINE-TYPE", needs.getDiagRoutineType())
+        self.setChildElementOptionalIntegerValue(child_element, "RID-NUMBER", cast(Integer, needs.getRidNumber()))
+
     def writeDiagnosticSecurityAccess(self, element: ET.Element, security_access: DiagnosticSecurityAccess):
         self.logger.debug("Write DiagnosticSecurityAccess %s" % security_access.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-SECURITY-ACCESS")
@@ -997,6 +1078,19 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.writeDiagnosticTestIdentifier(child_element, test_result.getTestIdentifier())
         self.setChildElementOptionalLiteral(child_element, "UPDATE-KIND", test_result.getUpdateKind())
 
+    def writeDiagnosticValueNeeds(self, element: ET.Element, needs: DiagnosticValueNeeds):
+        child_element = ET.SubElement(element, "DIAGNOSTIC-VALUE-NEEDS")
+        self.logger.debug("write DiagnosticValueNeeds %s" % needs.getShortName())
+        if needs is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "AUDIENCES", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "DIAG-REQUIREMENT", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "SECURITY-ACCESS-LEVEL", "R4.3.1")
+        self.setChildElementOptionalPositiveInteger(child_element, "DATA-LENGTH", cast(Integer, needs.getDataLength()))
+        self.setChildElementOptionalEnumValue(child_element, "DIAGNOSTIC-VALUE-ACCESS", needs.getDiagnosticValueAccess())
+        self.setChildElementOptionalIntegerValue(child_element, "DID-NUMBER", cast(Integer, needs.getDidNumber()))
+        self.setChildElementOptionalBooleanValue(child_element, "FIXED-LENGTH", needs.getFixedLength())
+        self.setChildElementOptionalEnumValue(child_element, "PROCESSING-STYLE", needs.getProcessingStyle())
+
     def writeDoIpLogicAddress(self, element: ET.Element, address: DoIpLogicAddress):
         if address is not None:
             child_element = ET.SubElement(element, "DO-IP-LOGIC-ADDRESS")
@@ -1006,14 +1100,18 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
 
     def writeDtcStatusChangeNotificationNeeds(self, element: ET.Element, needs: DtcStatusChangeNotificationNeeds):
         child_element = ET.SubElement(element, "DTC-STATUS-CHANGE-NOTIFICATION-NEEDS")
-        self.writeDiagnosticCapabilityElement(child_element, needs)
+        if needs is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "AUDIENCES", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "DIAG-REQUIREMENT", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "SECURITY-ACCESS-LEVEL", "R4.3.1")
         self.setChildElementOptionalEnumValue(child_element, "DTC-FORMAT-TYPE", needs.getDtcFormatType())
         if needs.getNotificationTime() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "NOTIFICATION-TIME", "R4.3.1")
 
     def writeEOCExecutableEntityRefGroup(self, element: ET.Element, group: EOCExecutableEntityRefGroup):
         child_element = ET.SubElement(element, "EOC-EXECUTABLE-ENTITY-REF-GROUP")
-        self.writeEOCExecutableEntityRefAbstract(child_element, group)
+        if group is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "DIRECT-SUCCESSOR-REFS", "R4.3.1")
         if group.getLetDataExchangeParadigm() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "LET-DATA-EXCHANGE-PARADIGM", "R4.3.1")
         let_interval_refs = group.getLetIntervalRefs()
@@ -1044,8 +1142,8 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalBooleanValue(child_element, "COM-ENABLE-MDT-FOR-CYCLIC-TRANSMISSION", instance.getComEnableMDTForCyclicTransmission())
         self.writeEcuInstanceCommControllers(child_element, instance)
         self.writeEcuInstanceConnectors(child_element, instance)
-        self.writeEcuInstanceDltConfig(child_element, instance)
-        self.writeEcuInstanceDoIpConfig(child_element, instance)
+        self.logger.warning("%s is marked removed in %s; not written", "DLT-CONFIG", "R4.3.1")
+        self.logger.warning("%s is marked removed in %s; not written", "DO-IP-CONFIG", "R4.3.1")
         self.logger.warning("%s is marked removed in %s; not written", "ECU-TASK-PROXY-REFS", "R4.3.1")
         self.setChildElementOptionalBooleanValue(child_element, "ETH-SWITCH-PORT-GROUP-DERIVATION", instance.getEthSwitchPortGroupDerivation())
         self.logger.warning("%s is marked removed in %s; not written", "FIREWALL-RULE-REFS", "R4.3.1")
@@ -1207,7 +1305,13 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
 
     def writeEthernetCommunicationConnector(self, element: ET.Element, connector: EthernetCommunicationConnector):
         self.logger.debug("Write EthernetCommunicationConnector %s" % connector.getShortName())
-        self.writeCommunicationConnector(element, connector)
+        if connector is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "COMM-CONTROLLER-REF", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "CREATE-ECU-WAKEUP-SOURCE", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "DYNAMIC-PNC-TO-CHANNEL-MAPPING-ENABLED", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "ECU-COMM-PORT-INSTANCES", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "PNC-FILTER-ARRAY-MASKS", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "PNC-GATEWAY-TYPE", "R4.3.1")
         if connector.getEthIpPropsRef() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "ETH-IP-PROPS-REF", "R4.3.1")
         self.setChildElementOptionalPositiveInteger(element, "MAXIMUM-TRANSMISSION-UNIT", cast(Integer, connector.getMaximumTransmissionUnit()))
@@ -1238,7 +1342,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
                 refs_tag = ET.SubElement(child_element, "ROUTING-GROUP-REFS")
                 for ref in refs:
                     self.setChildElementOptionalRefType(refs_tag, "ROUTING-GROUP-REF", ref)
-            self.setSdServerConfig(child_element, "SD-SERVER-CONFIG", handler.getSdServerConfig())
+            self.writeSdServerConfig(child_element, handler.getSdServerConfig())
 
     def writeExecutionOrderConstraint(self, element: ET.Element, constraint: ExecutionOrderConstraint):
         self.logger.debug("writeExecutionOrderConstraint %s" % constraint.getShortName())
@@ -1251,6 +1355,31 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalBooleanValue(child_element, "IS-EVENT", constraint.getIsEvent())
         self.writeExecutionOrderConstraintOrderedElement(child_element, constraint)
         self.setChildElementOptionalBooleanValue(child_element, "PERMIT-MULTIPLE-REFERENCES-TO-EE", constraint.getPermitMultipleReferencesToEE())
+
+    def writeFlatInstanceDescriptor(self, element: ET.Element, desc: FlatInstanceDescriptor):
+        self.logger.debug("Set FlatInstanceDescriptor %s" % desc.getShortName())
+        child_element = ET.SubElement(element, "FLAT-INSTANCE-DESCRIPTOR")
+        self.writeIdentifiable(child_element, desc)
+        self.setChildElementOptionalIdentifier(child_element, "ROLE", desc.getRole())
+        rtePluginProps_value = desc.getRtePluginProps()
+        if rtePluginProps_value is not None:
+            if rtePluginProps_value is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "RTE-PLUGIN-PROPS", "R4.3.1")
+        self.setSwDataDefProps(child_element, "SW-DATA-DEF-PROPS", desc.getSwDataDefProps())
+        self.setAnyInstanceRef(child_element, "UPSTREAM-REFERENCE-IREF", desc.getUpstreamReferenceIRef())
+        self.setAnyInstanceRef(child_element, "ECU-EXTRACT-REFERENCE-IREF", desc.getEcuExtractReferenceIRef())
+
+    def writeFlexrayCommunicationConnector(self, element: ET.Element, connector: FlexrayCommunicationConnector):
+        self.logger.debug("Write FlexrayCommunicationConnector %s" % connector.getShortName())
+        if connector is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "COMM-CONTROLLER-REF", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "CREATE-ECU-WAKEUP-SOURCE", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "DYNAMIC-PNC-TO-CHANNEL-MAPPING-ENABLED", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "ECU-COMM-PORT-INSTANCES", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "PNC-FILTER-ARRAY-MASKS", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "PNC-GATEWAY-TYPE", "R4.3.1")
+        self.setChildElementOptionalFloatValue(element, "NM-READY-SLEEP-TIME", connector.getNmReadySleepTime())
+        self.setChildElementOptionalBooleanValue(element, "WAKE-UP-CHANNEL", connector.getWakeUpChannel())
 
     def writeGlobalTimeDomain(self, element: ET.Element, domain: GlobalTimeDomain):
         self.logger.debug("GlobalTimeDomain %s" % domain.getShortName())
@@ -1265,13 +1394,15 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
                 self.writeGlobalTimeGateway(ET.SubElement(wrapper_element, "GLOBAL-TIME-GATEWAY"), gateway)
         correction_props = domain.getGlobalTimeCorrectionProps()
         if correction_props is not None:
-            self.writeGlobalTimeCorrectionProps(child_element, correction_props)
+            if correction_props is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "GLOBAL-TIME-CORRECTION-PROPS", "R4.3.1")
         props = domain.getGlobalTimeDomainProperty()
         if props is not None:
             self.logger.warning("%s is marked removed in %s; not written", "GLOBAL-TIME-DOMAIN-PROPERTYS", "R4.3.1")
         segment_id = domain.getNetworkSegmentId()
         if segment_id is not None:
-            self.writeNetworkSegmentIdentification(child_element, segment_id)
+            if segment_id is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "NETWORK-SEGMENT-ID", "R4.3.1")
         self.setChildElementOptionalRefType(child_element, "OFFSET-TIME-DOMAIN-REF", domain.getOffsetTimeDomainRef())
         self.setChildElementOptionalTimeValue(child_element, "SYNC-LOSS-TIMEOUT", domain.getSyncLossTimeout())
 
@@ -1292,6 +1423,14 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             if sub_tlv_config.getUserDataSubTlv() is not None:
                 self.logger.warning("%s is marked removed in %s; not written", "USER-DATA-SUB-TLV", "R4.3.1")
 
+    def writeGlobalTimeGateway(self, element: ET.Element, gateway: GlobalTimeGateway):
+        self.writeIdentifiable(element, gateway, write_variation_point=False)
+        self.setChildElementOptionalRefType(element, "HOST-REF", gateway.getHostRef())
+        self.setChildElementOptionalRefType(element, "MASTER-REF", gateway.getMasterRef())
+        self.setChildElementOptionalRefType(element, "SLAVE-REF", gateway.getSlaveRef())
+        if gateway.getVariationPoint() is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "VARIATION-POINT", "R4.3.1")
+
     def writeGlobalTimeMaster(self, element: ET.Element, master: GlobalTimeMaster):
         self.writeIdentifiable(element, master, write_variation_point=False)
         self.setChildElementOptionalRefType(element, "COMMUNICATION-CONNECTOR-REF", master.getCommunicationConnectorRef())
@@ -1300,7 +1439,8 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalTimeValue(element, "IMMEDIATE-RESUME-TIME", master.getImmediateResumeTime())
         self.setChildElementOptionalBooleanValue(element, "IS-SYSTEM-WIDE-GLOBAL-TIME-MASTER", master.getIsSystemWideGlobalTimeMaster())
         self.setChildElementOptionalTimeValue(element, "SYNC-PERIOD", master.getSyncPeriod())
-        self.writeVariationPoint(element, master.getVariationPoint())
+        if master.getVariationPoint() is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "VARIATION-POINT", "R4.3.1")
 
     def writeGlobalTimeSlave(self, element: ET.Element, slave: GlobalTimeSlave):
         self.writeIdentifiable(element, slave, write_variation_point=False)
@@ -1311,7 +1451,8 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalTimeValue(element, "TIME-LEAP-FUTURE-THRESHOLD", slave.getTimeLeapFutureThreshold())
         self.setChildElementOptionalPositiveInteger(element, "TIME-LEAP-HEALING-COUNTER", cast(Integer, slave.getTimeLeapHealingCounter()))
         self.setChildElementOptionalTimeValue(element, "TIME-LEAP-PAST-THRESHOLD", slave.getTimeLeapPastThreshold())
-        self.writeVariationPoint(element, slave.getVariationPoint())
+        if slave.getVariationPoint() is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "VARIATION-POINT", "R4.3.1")
 
     def writeHwPin(self, parent: ET.Element, hw_pin: HwPin):
         if hw_pin is not None:
@@ -1374,32 +1515,46 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
     def writeJ1939NmNode(self, element: ET.Element, nm_node: J1939NmNode):
         self.logger.debug("write J1939NmNode %s" % nm_node.getShortName())
         child_element = ET.SubElement(element, "J-1939-NM-NODE")
-        self.writeNmNode(child_element, nm_node)
+        if nm_node is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "CONTROLLER-REF", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "NM-COORD-CLUSTER", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "NM-COORDINATOR-ROLE", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "NM-IF-ECU-REF", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "NM-NODE-ID", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "NM-PASSIVE-MODE-ENABLED", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "RX-NM-PDU-REFS", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "TX-NM-PDU-REFS", "R4.3.1")
         if nm_node.getAddressConfigurationCapability() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "ADDRESS-CONFIGURATION-CAPABILITY", "R4.3.1")
-        self.setJ1939NodeName(child_element, "NODE-NAME", nm_node.getNodeName())
+        self.writeJ1939NodeName(child_element, nm_node.getNodeName())
         self.writeVariationPointCapable(child_element, nm_node)
 
     def writeLinCommunicationConnector(self, element: ET.Element, connector: LinCommunicationConnector):
         self.logger.debug("Write LinCommunicationConnector %s" % connector.getShortName())
-        self.writeCommunicationConnector(element, connector)
+        if connector is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "COMM-CONTROLLER-REF", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "CREATE-ECU-WAKEUP-SOURCE", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "DYNAMIC-PNC-TO-CHANNEL-MAPPING-ENABLED", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "ECU-COMM-PORT-INSTANCES", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "PNC-FILTER-ARRAY-MASKS", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "PNC-GATEWAY-TYPE", "R4.3.1")
         self.setChildElementOptionalIntegerValue(element, "INITIAL-NAD", connector.getInitialNad())
         frames = connector.getLinConfigurableFrames()
         if len(frames) > 0:
             frames_tag = ET.SubElement(element, "LIN-CONFIGURABLE-FRAMES")
             for frame in frames:
-                self.setLinConfigurableFrame(frames_tag, "LIN-CONFIGURABLE-FRAME", frame)
+                self.writeLinConfigurableFrame(frames_tag, frame)
         ordered_frames = connector.getLinOrderedConfigurableFrames()
         if len(ordered_frames) > 0:
             ordered_tag = ET.SubElement(element, "LIN-ORDERED-CONFIGURABLE-FRAMES")
             for ordered_frame in ordered_frames:
-                self.setLinOrderedConfigurableFrame(ordered_tag, "LIN-ORDERED-CONFIGURABLE-FRAME", ordered_frame)
+                self.writeLinOrderedConfigurableFrame(ordered_tag, ordered_frame)
         if connector.getScheduleChangeNextTimeBase() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "SCHEDULE-CHANGE-NEXT-TIME-BASE", "R4.3.1")
 
-    def setLinErrorResponse(self, element: ET.Element, key: str, response: Optional[LinErrorResponse]):
+    def writeLinErrorResponse(self, element: ET.Element, response: Optional[LinErrorResponse]):
         if response is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "LIN-ERROR-RESPONSE")
             self.writeARObject(child_element, response)
             if response.getResponseErrorRef() is not None:
                 self.logger.warning("%s is marked removed in %s; not written", "RESPONSE-ERROR-REF", "R4.3.1")
@@ -1412,9 +1567,9 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             self.logger.warning("%s is marked removed in %s; not written", "BUS-IDLE-TIMEOUT-PERIOD", "R4.3.1")
         self.writeLinPhysicalChannelScheduleTables(child_element, channel)
 
-    def setLinSlaveConfig(self, element: ET.Element, key: str, config: LinSlaveConfig):
+    def writeLinSlaveConfig(self, element: ET.Element, config: LinSlaveConfig):
         if config is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "LIN-SLAVE-CONFIG")
             self.writeARObject(child_element, config)
             self.setChildElementOptionalIntegerValue(child_element, "CONFIGURED-NAD", config.getConfiguredNad())
             self.setChildElementOptionalPositiveInteger(child_element, "FUNCTION-ID", cast(Integer, config.getFunctionId()))
@@ -1426,13 +1581,29 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             frames = config.getLinConfigurableFrames()
             if len(frames) > 0:
                 self.logger.warning("%s is marked removed in %s; not written", "LIN-CONFIGURABLE-FRAMES", "R4.3.1")
-            self.setLinErrorResponse(child_element, "LIN-ERROR-RESPONSE", config.getLinErrorResponse())
+            self.writeLinErrorResponse(child_element, config.getLinErrorResponse())
             ordered_frames = config.getLinOrderedConfigurableFrames()
             if len(ordered_frames) > 0:
                 self.logger.warning("%s is marked removed in %s; not written", "LIN-ORDERED-CONFIGURABLE-FRAMES", "R4.3.1")
             self.setChildElementOptionalLiteral(child_element, "PROTOCOL-VERSION", config.getProtocolVersion())
             self.setChildElementOptionalPositiveInteger(child_element, "SUPPLIER-ID", cast(Integer, config.getSupplierId()))
             self.setChildElementOptionalPositiveInteger(child_element, "VARIANT-ID", cast(Integer, config.getVariantId()))
+
+    def writeLinTpConnection(self, element: ET.Element, connection: LinTpConnection):
+        if connection is not None:
+            child_element = ET.SubElement(element, "LIN-TP-CONNECTION")
+            if connection is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "IDENT", "R4.3.1")
+            self.setChildElementOptionalRefType(child_element, "DATA-PDU-REF", connection.getDataPduRef())
+            self.setChildElementOptionalRefType(child_element, "FLOW-CONTROL-REF", connection.getFlowControlRef())
+            self.setChildElementOptionalRefType(child_element, "LIN-TP-N-SDU-REF", connection.getLinTpNSduRef())
+            self.setChildElementOptionalRefType(child_element, "MULTICAST-REF", connection.getMulticastRef())
+            self.writeTpConnectionReceiverRefs(child_element, connection)
+            self.setChildElementOptionalTimeValue(child_element, "TIMEOUT-AS", connection.getTimeoutAs())
+            self.setChildElementOptionalTimeValue(child_element, "TIMEOUT-CR", connection.getTimeoutCr())
+            self.setChildElementOptionalTimeValue(child_element, "TIMEOUT-CS", connection.getTimeoutCs())
+            self.setChildElementOptionalRefType(child_element, "TRANSMITTER-REF", connection.getTransmitterRef())
+            self.writeVariationPointCapable(child_element, connection)
 
     def writeLinTpNode(self, element: ET.Element, tp_node: LinTpNode):
         if tp_node is not None:
@@ -1445,6 +1616,19 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             self.setChildElementOptionalTimeValue(child_element, "P-2-MAX", tp_node.getP2Max())
             self.setChildElementOptionalTimeValue(child_element, "P-2-TIMING", tp_node.getP2Timing())
             self.setChildElementOptionalRefType(child_element, "TP-ADDRESS-REF", tp_node.getTpAddressRef())
+
+    def writeNetworkEndPoint(self, element: ET.Element, end_point: NetworkEndpoint):
+        self.logger.debug("Set NetworkEndpoint %s" % end_point.getShortName())
+        child_element = ET.SubElement(element, "NETWORK-ENDPOINT")
+        self.writeIdentifiable(child_element, end_point)
+        self.setChildElementOptionalString(child_element, "FULLY-QUALIFIED-DOMAIN-NAME", end_point.getFullyQualifiedDomainName())
+        self.writeInfrastructureServices(child_element, end_point.getInfrastructureServices())
+        ip_sec_config = end_point.getIpSecConfig()
+        if ip_sec_config is not None and (ip_sec_config.getIpSecConfigPropsRef() is not None or len(ip_sec_config.getIPSecRules()) > 0):
+            if ip_sec_config is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "IP-SEC-CONFIG", "R4.3.1")
+        self.writeNetworkEndPointNetworkEndPointAddresses(child_element, end_point.getNetworkEndpointAddresses())
+        self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", cast(Integer, end_point.getPriority()))
 
     def writeNmCluster(self, element: ET.Element, cluster: NmCluster):
         self.logger.debug("Write NmCluster <%s>" % cluster.getShortName())
@@ -1464,7 +1648,14 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
 
     def writeNonqueuedSenderComSpec(self, element: ET.Element, com_spec: NonqueuedSenderComSpec):
         child_element = ET.SubElement(element, "NONQUEUED-SENDER-COM-SPEC")
-        self.writeSenderComSpec(child_element, com_spec)
+        if com_spec is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "COMPOSITE-NETWORK-REPRESENTATIONS", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "DATA-ELEMENT-REF", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "HANDLE-OUT-OF-RANGE", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "NETWORK-REPRESENTATION", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "TRANSMISSION-ACKNOWLEDGE", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "TRANSMISSION-PROPS", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "USES-END-TO-END-PROTECTION", "R4.3.1")
         if com_spec.getDataFilter() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "DATA-FILTER", "R4.3.1")
         self.setChildValueSpecification(child_element, "INIT-VALUE", com_spec.getInitValue())
@@ -1582,10 +1773,29 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         if len(bulk_descriptors) > 0:
             self.logger.warning("%s is marked removed in %s; not written", "BULK-NV-DATA-DESCRIPTORS", "R4.3.1")
 
+    def writeObdControlServiceNeeds(self, element: ET.Element, needs: ObdControlServiceNeeds):
+        ET.SubElement(element, "OBD-CONTROL-SERVICE-NEEDS")
+        self.logger.debug("write ObdControlServiceNeeds %s" % needs.getShortName())
+        if needs is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "AUDIENCES", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "DIAG-REQUIREMENT", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "SECURITY-ACCESS-LEVEL", "R4.3.1")
+
+    def writeObdInfoServiceNeeds(self, element: ET.Element, needs: ObdInfoServiceNeeds):
+        ET.SubElement(element, "OBD-INFO-SERVICE-NEEDS")
+        self.logger.debug("write ObdInfoServiceNeeds %s" % needs.getShortName())
+        if needs is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "AUDIENCES", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "DIAG-REQUIREMENT", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "SECURITY-ACCESS-LEVEL", "R4.3.1")
+
     def writeObdMonitorServiceNeeds(self, element: ET.Element, needs: ObdMonitorServiceNeeds):
         child_element = ET.SubElement(element, "OBD-MONITOR-SERVICE-NEEDS")
         self.logger.debug("write ObdMonitorServiceNeeds %s" % needs.getShortName())
-        self.writeDiagnosticCapabilityElement(child_element, needs)
+        if needs is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "AUDIENCES", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "DIAG-REQUIREMENT", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "SECURITY-ACCESS-LEVEL", "R4.3.1")
         if needs.getApplicationDataTypeRef() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "APPLICATION-DATA-TYPE-REF", "R4.3.1")
         if needs.getEventNeedsRef() is not None:
@@ -1593,6 +1803,25 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalPositiveInteger(child_element, "UNIT-AND-SCALING-ID", cast(Integer, needs.getUnitAndScalingId()))
         if needs.getUpdateKind() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "UPDATE-KIND", "R4.3.1")
+
+    def writeObdPidServiceNeeds(self, element: ET.Element, needs: ObdPidServiceNeeds):
+        ET.SubElement(element, "OBD-PID-SERVICE-NEEDS")
+        self.logger.debug("write ObdPidServiceNeeds %s" % needs.getShortName())
+        if needs is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "AUDIENCES", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "DIAG-REQUIREMENT", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "SECURITY-ACCESS-LEVEL", "R4.3.1")
+
+    def writeObdRatioServiceNeeds(self, element: ET.Element, needs: ObdRatioServiceNeeds):
+        child_element = ET.SubElement(element, "OBD-RATIO-SERVICE-NEEDS")
+        self.logger.debug("write ObdRatioServiceNeeds %s" % needs.getShortName())
+        if needs is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "AUDIENCES", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "DIAG-REQUIREMENT", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "SECURITY-ACCESS-LEVEL", "R4.3.1")
+        self.setChildElementOptionalLiteral(child_element, "CONNECTION-TYPE", needs.getConnectionType())
+        self.setChildElementOptionalRefType(child_element, "RATE-BASED-MONITORED-EVENT-REF", needs.getRateBasedMonitoredEventRef())
+        self.setChildElementOptionalRefType(child_element, "USED-FID-REF", needs.getUsedFidRef())
 
     def writePdu(self, element: ET.Element, pdu: Pdu):
         self.writeIdentifiable(element, pdu)
@@ -1668,7 +1897,11 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
     def writeProvidedServiceInstance(self, element: ET.Element, instance: ProvidedServiceInstance):
         if instance is not None:
             child_element = ET.SubElement(element, "PROVIDED-SERVICE-INSTANCE")
-            self.writeAbstractServiceInstance(child_element, instance)
+            if instance is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "CAPABILITY-RECORDS", "R4.3.1")
+                self.logger.warning("%s is marked removed in %s; not written", "MAJOR-VERSION", "R4.3.1")
+                self.logger.warning("%s is marked removed in %s; not written", "METHOD-ACTIVATION-ROUTING-GROUPS", "R4.3.1")
+                self.logger.warning("%s is marked removed in %s; not written", "ROUTING-GROUP-REFS", "R4.3.1")
             self.writeProvidedServiceInstanceEventHandlers(child_element, instance)
             self.setChildElementOptionalPositiveInteger(child_element, "INSTANCE-IDENTIFIER", instance.getInstanceIdentifier())
             if instance.getLoadBalancingPriority() is not None:
@@ -1683,18 +1916,27 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", instance.getPriority())
             refs = instance.getRemoteMulticastSubscriptionAddressRefs()
             refs = instance.getRemoteUnicastAddressRefs()
-            self.setSdServerConfig(child_element, "SD-SERVER-CONFIG", instance.getSdServerConfig())
+            self.writeSdServerConfig(child_element, instance.getSdServerConfig())
             self.setChildElementOptionalPositiveInteger(child_element, "SERVICE-IDENTIFIER", instance.getServiceIdentifier())
 
     def writeRPortPrototype(self, ports_tag: ET.Element, prototype: RPortPrototype):
         self.logger.debug("write RPortPrototype %s" % prototype.getShortName())
         prototype_tag = ET.SubElement(ports_tag, "R-PORT-PROTOTYPE")
         self.writeIdentifiable(prototype_tag, prototype)
-        self.writeAbstractRequiredPortPrototype(prototype_tag, prototype)
+        if prototype is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "REQUIRED-COM-SPECS", "R4.3.1")
         if prototype.getMayBeUnconnected() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "MAY-BE-UNCONNECTED", "R4.3.1")
         self.setChildElementOptionalRefType(prototype_tag, "REQUIRED-INTERFACE-TREF", prototype.getRequiredInterfaceTRef())
-        self.writePortPrototype(prototype_tag, prototype)
+        if prototype is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "CLIENT-SERVER-ANNOTATIONS", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "DELEGATED-PORT-ANNOTATION", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "IO-HW-ABSTRACTION-SERVER-ANNOTATIONS", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "MODE-PORT-ANNOTATIONS", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "NV-DATA-PORT-ANNOTATIONS", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "PARAMETER-PORT-ANNOTATIONS", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "SENDER-RECEIVER-ANNOTATIONS", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "TRIGGER-PORT-ANNOTATIONS", "R4.3.1")
 
     def writeReceiverComSpec(self, element: ET.Element, com_spec: ReceiverComSpec):
         representations = com_spec.getCompositeNetworkRepresentations()
@@ -1740,9 +1982,24 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             self.logger.warning("%s is marked removed in %s; not written", "DYNAMIC-RUNTIME-LENGTH-HANDLING", "R4.3.1")
         self.setChildElementOptionalRefType(child_element, "FRESHNESS-PROPS-REF", i_pdu.getFreshnessPropsRef())
         self.setChildElementOptionalRefType(child_element, "PAYLOAD-REF", i_pdu.getPayloadRef())
-        self.setSecureCommunicationProps(child_element, "SECURE-COMMUNICATION-PROPS", i_pdu.getSecureCommunicationProps())
+        self.writeSecureCommunicationProps(child_element, i_pdu.getSecureCommunicationProps())
         self.setChildElementOptionalBooleanValue(child_element, "USE-AS-CRYPTOGRAPHIC-I-PDU", i_pdu.getUseAsCryptographicIPdu())
         self.setChildElementOptionalLiteral(child_element, "USE-SECURED-PDU-HEADER", i_pdu.getUseSecuredPduHeader())
+
+    def writeSenderComSpec(self, element: ET.Element, com_spec: SenderComSpec):
+        self.writeARObject(element, com_spec)
+        representations = com_spec.getCompositeNetworkRepresentations()
+        if len(representations) > 0:
+            child_element = ET.SubElement(element, "COMPOSITE-NETWORK-REPRESENTATIONS")
+            for representation in representations:
+                self.writeCompositeNetworkRepresentation(child_element, representation)
+        self.setChildElementOptionalRefType(element, "DATA-ELEMENT-REF", com_spec.getDataElementRef())
+        self.setChildElementOptionalEnumValue(element, "HANDLE-OUT-OF-RANGE", com_spec.getHandleOutOfRange())
+        self.setSwDataDefProps(element, "NETWORK-REPRESENTATION", com_spec.getNetworkRepresentation())
+        self.writeTransmissionAcknowledgementRequest(element, com_spec.getTransmissionAcknowledge())
+        if com_spec.getTransmissionProps() is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "TRANSMISSION-PROPS", "R4.3.1")
+        self.setChildElementOptionalBooleanValue(element, "USES-END-TO-END-PROTECTION", com_spec.getUsesEndToEndProtection())
 
     def writeSenderReceiverInterface(self, element: ET.Element, sr_interface: SenderReceiverInterface):
         self.logger.debug("writeSenderReceiverInterface %s" % sr_interface.getShortName())
@@ -1751,6 +2008,24 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.writeSenderReceiverInterfaceDataElements(child_element, sr_interface)
         self.writeSenderReceiverInterfaceInvalidationPolicies(child_element, sr_interface)
         self.logger.warning("%s is marked removed in %s; not written", "META-DATA-ITEM-SETS", "R4.3.1")
+
+    def writeSenderReceiverToSignalMapping(self, element: ET.Element, mapping: SenderReceiverToSignalMapping):
+        child_element = ET.SubElement(element, "SENDER-RECEIVER-TO-SIGNAL-MAPPING")
+        if mapping is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "COMMUNICATION-DIRECTION", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "EVENT-GROUP-REFS", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "EVENT-HANDLER-REFS", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "INTRODUCTION", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "SERVICE-INSTANCE-REFS", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "VARIATION-POINT", "R4.3.1")
+        self.setVariableDataPrototypeInSystemInstanceRef(child_element, "DATA-ELEMENT-IREF", mapping.getDataElementIRef())
+        senderToSignalTextTableMapping_value = mapping.getSenderToSignalTextTableMapping()
+        if senderToSignalTextTableMapping_value is not None:
+            self.setTextTableMapping(child_element, senderToSignalTextTableMapping_value, "SENDER-TO-SIGNAL-TEXT-TABLE-MAPPING")
+        signalToReceiverTextTableMapping_value = mapping.getSignalToReceiverTextTableMapping()
+        if signalToReceiverTextTableMapping_value is not None:
+            self.setTextTableMapping(child_element, signalToReceiverTextTableMapping_value, "SIGNAL-TO-RECEIVER-TEXT-TABLE-MAPPING")
+        self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignalRef())
 
     def writeServiceDependency(self, element: ET.Element, dependency: ServiceDependency):
         self.writeIdentifiable(element, cast(Identifiable, dependency))
@@ -1768,9 +2043,9 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             self.logger.warning("%s is marked removed in %s; not written", "METHOD-REF", "R4.3.1")
         self.setChildElementOptionalRefType(child_element, "RETURN-SIGNAL-TRIGGERING-REF", mapping.getReturnSignalTriggeringRef())
 
-    def setSoAdConfig(self, element: ET.Element, key: str, config: Optional[SoAdConfig]):
+    def writeSoAdConfig(self, element: ET.Element, config: Optional[SoAdConfig]):
         if config is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "SO-AD-CONFIG")
             self.writeARObject(child_element, config)
             self.logger.warning("%s is marked removed in %s; not written", "CONNECTIONS", "R4.3.1")
             self.writeSoAdConfigConnectionBundles(child_element, config)
@@ -1806,7 +2081,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.logger.debug("Write SomeipSdClientEventGroupTimingConfig <%s>" % config.getShortName())
         child_element = ET.SubElement(element, "SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG")
         self.writeIdentifiable(child_element, config)
-        self.setRequestResponseDelay(child_element, "REQUEST-RESPONSE-DELAY", config.getRequestResponseDelay())
+        self.writeRequestResponseDelay(child_element, config.getRequestResponseDelay())
         if config.getSubscribeEventgroupRetryDelay() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "SUBSCRIBE-EVENTGROUP-RETRY-DELAY", "R4.3.1")
         if cast(Integer, config.getSubscribeEventgroupRetryMax()) is not None:
@@ -1830,7 +2105,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.setChildElementOptionalTimeValue(child_element, "OFFER-CYCLIC-DELAY", config.getOfferCyclicDelay())
         if cast(Integer, config.getPriority()) is not None:
             self.logger.warning("%s is marked removed in %s; not written", "PRIORITY", "R4.3.1")
-        self.setRequestResponseDelay(child_element, "REQUEST-RESPONSE-DELAY", config.getRequestResponseDelay())
+        self.writeRequestResponseDelay(child_element, config.getRequestResponseDelay())
         self.setChildElementOptionalPositiveInteger(child_element, "SERVICE-OFFER-TIME-TO-LIVE", cast(Integer, config.getServiceOfferTimeToLive()))
 
     def writeSomeipTpConfig(self, element: ET.Element, config: SomeipTpConfig):
@@ -1924,9 +2199,9 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             for ref in refs:
                 self.setChildElementOptionalRefType(refs_element, "TD-PDU-TRIGGERING-FILTER-REF", ref)
 
-    def setTagWithOptionalValue(self, element: ET.Element, key: str, tag: TagWithOptionalValue):
+    def writeTagWithOptionalValue(self, element: ET.Element, tag: TagWithOptionalValue):
         if tag is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "TAG-WITH-OPTIONAL-VALUE")
             self.writeARObject(child_element, tag)
             self.setChildElementOptionalString(child_element, "KEY", tag.getKey())
             if tag.getSequenceOffset() is not None:
@@ -1969,7 +2244,9 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
     def writeTimingEvent(self, element: ET.Element, event: TimingEvent):
         if event is not None:
             child_element = ET.SubElement(element, "TIMING-EVENT")
-            self.writeRTEEvent(child_element, event)
+            if event is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "DISABLED-MODE-IREFS", "R4.3.1")
+                self.logger.warning("%s is marked removed in %s; not written", "START-ON-EVENT-REF", "R4.3.1")
             if event.getOffset() is not None:
                 self.logger.warning("%s is marked removed in %s; not written", "OFFSET", "R4.3.1")
             self.setChildElementOptionalTimeValue(child_element, "PERIOD", event.getPeriod())
@@ -2068,11 +2345,32 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
             resource_tag = ET.SubElement(element, "TIMING-RESOURCE")
             self.writeTimingExtensionResource(resource_tag, resource)
 
+    def writeTopicContentOrMsrQuery(self, element: ET.Element, topic_content_or_msr_query: Optional[TopicContentOrMsrQuery]):
+        if topic_content_or_msr_query is None:
+            return
+        msrQueryP1_value = topic_content_or_msr_query.getMsrQueryP1()
+        if msrQueryP1_value is not None:
+            self.writeMsrQueryP1(element, msrQueryP1_value)
+        topicContent_value = topic_content_or_msr_query.getTopicContent()
+        if topicContent_value is not None:
+            if topicContent_value is not None:
+                self.writeDocumentationBlockContent(element, topicContent_value.getBlockLevelContent(), write_ar_object=False)
+                table_value = topicContent_value.getTable()
+                if table_value is not None:
+                    table_element = ET.SubElement(element, "TABLE")
+                    self.writeTable(table_element, table_value)
+                traceableTable_value = topicContent_value.getTraceableTable()
+                if traceableTable_value is not None:
+                    if traceableTable_value is not None:
+                        self.logger.warning("%s is marked removed in %s; not written", "TRACEABLE-TABLE", "R4.3.1")
+
     def writeTransformerHardErrorEvent(self, element: ET.Element, event: TransformerHardErrorEvent):
         if event is not None:
             child_element = ET.SubElement(element, "TRANSFORMER-HARD-ERROR-EVENT")
-            self.writeRTEEvent(child_element, event)
-            self.setPOperationInAtomicSwcInstanceRef(child_element, "OPERATION-IREF", event.getOperationIRef())
+            if event is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "DISABLED-MODE-IREFS", "R4.3.1")
+                self.logger.warning("%s is marked removed in %s; not written", "START-ON-EVENT-REF", "R4.3.1")
+            self.writePOperationInAtomicSwcInstanceRef(child_element, event.getOperationIRef())
             required_trigger_iref = event.getRequiredTriggerIRef()
             if required_trigger_iref is not None:
                 self.logger.warning("%s is marked removed in %s; not written", "REQUIRED-TRIGGER-IREF", "R4.3.1")
@@ -2080,11 +2378,39 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
     def writeUdpNmNode(self, element: ET.Element, nm_node: UdpNmNode):
         self.logger.debug("write UdpNmNode %s" % nm_node.getShortName())
         child_element = ET.SubElement(element, "UDP-NM-NODE")
-        self.writeNmNode(child_element, nm_node)
+        if nm_node is not None:
+            self.logger.warning("%s is marked removed in %s; not written", "CONTROLLER-REF", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "NM-COORD-CLUSTER", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "NM-COORDINATOR-ROLE", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "NM-IF-ECU-REF", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "NM-NODE-ID", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "NM-PASSIVE-MODE-ENABLED", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "RX-NM-PDU-REFS", "R4.3.1")
+            self.logger.warning("%s is marked removed in %s; not written", "TX-NM-PDU-REFS", "R4.3.1")
         if nm_node.getAllNmMessagesKeepAwake() is not None:
             self.logger.warning("%s is marked removed in %s; not written", "ALL-NM-MESSAGES-KEEP-AWAKE", "R4.3.1")
         self.setChildElementOptionalTimeValue(child_element, "NM-MSG-CYCLE-OFFSET", nm_node.getNmMsgCycleOffset())
         self.writeVariationPointCapable(child_element, nm_node)
+
+    def writeVariationPoint(self, element: ET.Element, variation_point: Optional[VariationPoint]):
+        if variation_point is not None:
+            child_element = ET.SubElement(element, "VARIATION-POINT")
+            self.writeARObject(child_element, variation_point)
+            short_label = variation_point.getShortLabel()
+            if short_label is not None:
+                label_element = ET.SubElement(child_element, "SHORT-LABEL")
+                label_element.text = short_label.getValue()
+            self.setMultiLanguageOverviewParagraph(child_element, "DESC", variation_point.getDesc())
+            self.setDocumentationBlock(child_element, "BLUEPRINT-CONDITION", variation_point.getBlueprintCondition())
+            if variation_point.getFormalBlueprintGenerator() is not None:
+                self.logger.warning("%s is marked removed in %s; not written", "FORMAL-BLUEPRINT-GENERATOR", "R4.3.1")
+            self.setConditionByFormula(child_element, variation_point.getSwSyscond())
+            conditions = variation_point.getPostBuildVariantConditions()
+            if len(conditions) > 0:
+                conditions_element = ET.SubElement(child_element, "POST-BUILD-VARIANT-CONDITIONS")
+                for condition in conditions:
+                    self.writePostBuildVariantCondition(conditions_element, condition)
+            self.writeSdg(child_element, variation_point.getSdg())
 
     # END GENERATED VERSION OVERRIDES
     def writeTopicContent(self, element: ET.Element, topic_content: Optional[TopicContent]):

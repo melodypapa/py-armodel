@@ -53,7 +53,7 @@ def test_write_lin_configurable_frame_all_fields(writer):
     frame.setFrameRef(ref)
     frame.setMessageId(PositiveInteger().setValue(42))
 
-    writer.setLinConfigurableFrame(parent, "LIN-CONFIGURABLE-FRAME", frame)
+    writer.writeLinConfigurableFrame(parent, frame)
 
     el = parent.find("LIN-CONFIGURABLE-FRAME")
     assert el is not None
@@ -63,7 +63,7 @@ def test_write_lin_configurable_frame_all_fields(writer):
 
 def test_write_checksum_and_timestamp_attributes(writer):
     parent = _parent()
-    writer.setLinConfigurableFrame(parent, "LIN-CONFIGURABLE-FRAME", _stamped_frame())
+    writer.writeLinConfigurableFrame(parent, _stamped_frame())
 
     el = parent.find("LIN-CONFIGURABLE-FRAME")
     assert el is not None
@@ -73,7 +73,7 @@ def test_write_checksum_and_timestamp_attributes(writer):
 
 def test_write_empty_frame_emits_element_without_children(writer):
     parent = _parent()
-    writer.setLinConfigurableFrame(parent, "LIN-CONFIGURABLE-FRAME", LinConfigurableFrame())
+    writer.writeLinConfigurableFrame(parent, LinConfigurableFrame())
 
     el = parent.find("LIN-CONFIGURABLE-FRAME")
     assert el is not None
@@ -83,7 +83,7 @@ def test_write_empty_frame_emits_element_without_children(writer):
 
 def test_write_lin_configurable_frame_none(writer):
     parent = _parent()
-    writer.setLinConfigurableFrame(parent, "LIN-CONFIGURABLE-FRAME", None)
+    writer.writeLinConfigurableFrame(parent, None)
     assert parent.find("LIN-CONFIGURABLE-FRAME") is None
 
 
@@ -92,7 +92,7 @@ def test_write_frame_st_through_set_lin_slave_config(writer):
     config.addLinConfigurableFrame(_stamped_frame())
 
     parent = _parent()
-    writer.setLinSlaveConfig(parent, "LIN-SLAVE-CONFIG", config)
+    writer.writeLinSlaveConfig(parent, config)
 
     el = parent.find("LIN-SLAVE-CONFIG")
     assert el is not None

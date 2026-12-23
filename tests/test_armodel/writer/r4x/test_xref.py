@@ -18,7 +18,7 @@ class TestXrefWriter:
         xref.setShowContent(ShowContentEnum().setValue("SHOW-CONTENT"))
 
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setXref(parent, "XREF", xref)
+        ARXMLWriterR4_0_3().writeXref(parent, xref)
         written = parent.find("XREF")
 
         assert written.find("LABEL-1").text == "Replacement"

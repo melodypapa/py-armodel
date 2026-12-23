@@ -22,6 +22,7 @@ from armodel.models import (
     CompositeNetworkRepresentation,
     DocRevision,
     DocumentationBlock,
+    Graphic,
     MlFigure,
     RunnableEntity,
     Sdg,
@@ -29,7 +30,9 @@ from armodel.models import (
     SwAxisGrouped,
     SwAxisIndividual,
     SwCalprmAxis,
+    SwCalprmAxisSet,
     SwDataDefProps,
+    SwPointerTargetProps,
 )
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import NameTokens
@@ -211,7 +214,7 @@ class TestJ1939NodeName:
             "</NODE-NAME>",
             root_tag="PARENT",
         )
-        node_name = parser.getJ1939NodeName(element, "NODE-NAME")
+        node_name = parser.readJ1939NodeName(element, J1939NodeName())
         assert isinstance(node_name, J1939NodeName)
         assert node_name.getArbitraryAddressCapable().getValue() is True
         assert node_name.getEcuInstance().getValue() == 1
@@ -225,14 +228,14 @@ class TestJ1939NodeName:
 
     def test_getJ1939NodeName_empty(self, parser):
         element = _snip("<NODE-NAME></NODE-NAME>", root_tag="PARENT")
-        node_name = parser.getJ1939NodeName(element, "NODE-NAME")
+        node_name = parser.readJ1939NodeName(element, J1939NodeName())
         assert isinstance(node_name, J1939NodeName)
         assert node_name.getArbitraryAddressCapable() is None
         assert node_name.getEcuInstance() is None
 
     def test_getJ1939NodeName_missing_returns_None(self, parser):
         element = _snip("<X/>")
-        assert parser.getJ1939NodeName(element, "ABSENT") is None
+        assert parser.readJ1939NodeName(element, J1939NodeName()) is None
 
 
 # ==================== getVariableAccesses branching ====================
@@ -544,19 +547,19 @@ class TestDocumentationBlockHandlers:
 class TestGraphicAndFigureHandlers:
     def test_getGraphic_with_filename(self, parser):
         element = _snip(
-            "<MY-GRAPHIC FILENAME='test.png'/>",
+            "<GRAPHIC FILENAME='test.png'/>",
         )
-        graphic = parser.getGraphic(element, "MY-GRAPHIC")
+        graphic = parser.readGraphic(element, Graphic())
         assert graphic is not None
         assert graphic.getFilename().getValue() == "test.png"
 
     def test_getGraphic_all_attributes(self, parser):
         element = _snip(
-            "<MY-GRAPHIC EDITFIT='AS-IS' EDIT-HEIGHT='10' EDITSCALE='0.5' EDIT-WIDTH='20' FILENAME='f.png' FIT='FIT-TO-PAGE'"
+            "<GRAPHIC EDITFIT='AS-IS' EDIT-HEIGHT='10' EDITSCALE='0.5' EDIT-WIDTH='20' FILENAME='f.png' FIT='FIT-TO-PAGE'"
             " GENERATOR='gen' HEIGHT='11' HTML-FIT='AS-IS' HTML-HEIGHT='12' HTML-SCALE='0.6' HTML-WIDTH='22'"
             " NOTATION='PNG' SCALE='0.7' WIDTH='21'/>",
         )
-        graphic = parser.getGraphic(element, "MY-GRAPHIC")
+        graphic = parser.readGraphic(element, Graphic())
         assert graphic.getEditfit().getValue() == "AS-IS"
         assert graphic.getEditHeight().getValue() == "10"
         assert graphic.getEditscale().getValue() == "0.5"
@@ -575,12 +578,12 @@ class TestGraphicAndFigureHandlers:
 
     def test_getGraphic_missing(self, parser):
         element = _snip("<X/>")
-        graphic = parser.getGraphic(element, "MISSING")
+        graphic = parser.readGraphic(element, Graphic())
         assert graphic is None
 
     def test_getGraphic_without_filename(self, parser):
-        element = _snip("<MY-GRAPHIC/>")
-        graphic = parser.getGraphic(element, "MY-GRAPHIC")
+        element = _snip("<GRAPHIC/>")
+        graphic = parser.readGraphic(element, Graphic())
         assert graphic is not None
         assert graphic.getFilename() is None
 
@@ -768,13 +771,13 @@ class TestSwDataDefPropsHandlers:
         element = _snip(
             "<SW-POINTER-TARGET-PROPS>" "<TARGET-CATEGORY>variable</TARGET-CATEGORY>" "</SW-POINTER-TARGET-PROPS>",
         )
-        props = parser.getSwPointerTargetProps(element, "SW-POINTER-TARGET-PROPS")
+        props = parser.readSwPointerTargetProps(element, SwPointerTargetProps())
         assert props is not None
         assert props.getTargetCategory().getValue() == "variable"
 
     def test_getSwPointerTargetProps_missing(self, parser):
         element = _snip("<X/>")
-        props = parser.getSwPointerTargetProps(element, "MISSING")
+        props = parser.readSwPointerTargetProps(element, SwPointerTargetProps())
         assert props is None
 
     def test_getSwAxisIndividual(self, parser):
@@ -941,7 +944,7 @@ class TestSwDataDefPropsHandlers:
             "</SW-CALPRM-AXIS>"
             "</SW-CALPRM-AXIS-SET>",
         )
-        set_obj = parser.getSwCalprmAxisSet(element, "SW-CALPRM-AXIS-SET")
+        set_obj = parser.readSwCalprmAxisSet(element, SwCalprmAxisSet())
         assert set_obj is not None
         assert len(set_obj.getSwCalprmAxises()) == 2
         assert set_obj.getSwCalprmAxises()[0].getSwAxisIndex().getValue() == "0"
@@ -949,7 +952,7 @@ class TestSwDataDefPropsHandlers:
 
     def test_getSwCalprmAxisSet_empty(self, parser):
         element = _snip("<SW-CALPRM-AXIS-SET/>")
-        set_obj = parser.getSwCalprmAxisSet(element, "SW-CALPRM-AXIS-SET")
+        set_obj = parser.readSwCalprmAxisSet(element, SwCalprmAxisSet())
         assert set_obj is not None
         assert set_obj.getSwCalprmAxises() == []
 

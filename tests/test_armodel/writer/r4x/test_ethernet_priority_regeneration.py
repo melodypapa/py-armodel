@@ -61,16 +61,16 @@ def _details_with_regen():
 
 def _reparse(writer, parser, details):
     parent = ET.Element("PARENT")
-    writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", details)
+    writer.writeCouplingPortDetails(parent, details)
     inner = ET.tostring(parent).decode("utf-8")
     root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-    return parser.getCouplingPortDetails(root[0], "COUPLING-PORT-DETAILS")
+    return parser.readCouplingPortDetails(root[0], CouplingPortDetails())
 
 
 class TestEthernetPriorityRegenerationWriter:
     def test_write_all_fields(self, writer):
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", _details_with_regen())
+        writer.writeCouplingPortDetails(parent, _details_with_regen())
         node = parent.find("COUPLING-PORT-DETAILS/ETHERNET-PRIORITY-REGENERATIONS/ETHERNET-PRIORITY-REGENERATION")
         assert node is not None
         assert node.find("SHORT-NAME").text == "Regen1"
@@ -93,7 +93,7 @@ class TestEthernetPriorityRegenerationRoundTrip:
 
     def test_round_trip_absent_optional_and_no_regenerations(self, writer, parser):
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", CouplingPortDetails())
+        writer.writeCouplingPortDetails(parent, CouplingPortDetails())
         assert parent.find("COUPLING-PORT-DETAILS/ETHERNET-PRIORITY-REGENERATIONS") is None
         parsed = _reparse(writer, parser, CouplingPortDetails())
         assert parsed.getEthernetPriorityRegenerations() == []

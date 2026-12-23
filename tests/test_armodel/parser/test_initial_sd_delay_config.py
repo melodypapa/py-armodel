@@ -8,6 +8,7 @@ INITIAL-REPETITIONS-MAX. The class is an ``ARObject``, so the element also carri
 ``AR:AR-OBJECT`` attribute group (``S`` checksum / ``T`` timestamp, XSD l.4900).
 """
 
+from armodel.models import SdClientConfig, SdServerConfig
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Ethernet.ServiceInstances import (
     InitialSdDelayConfig,
@@ -59,7 +60,7 @@ class TestInitialSdDelayConfigReader:
 
     def test_sd_client_config_aggregator_reads_initial_find_behavior(self, parser):
         element = _snip("<SD-CLIENT-CONFIG><INITIAL-FIND-BEHAVIOR>%s</INITIAL-FIND-BEHAVIOR></SD-CLIENT-CONFIG>" % FOUR_ATTRIBUTES)
-        config = parser.getSdClientConfig(element, "SD-CLIENT-CONFIG")
+        config = parser.readSdClientConfig(element, SdClientConfig())
         behavior = config.getInitialFindBehavior()
         assert isinstance(behavior, InitialSdDelayConfig)
         assert behavior.getInitialDelayMaxValue().getValue() == 0.1
@@ -69,7 +70,7 @@ class TestInitialSdDelayConfigReader:
 
     def test_sd_server_config_aggregator_reads_initial_offer_behavior(self, parser):
         element = _snip("<SD-SERVER-CONFIG><INITIAL-OFFER-BEHAVIOR>%s</INITIAL-OFFER-BEHAVIOR></SD-SERVER-CONFIG>" % FOUR_ATTRIBUTES)
-        config = parser.getSdServerConfig(element, "SD-SERVER-CONFIG")
+        config = parser.readSdServerConfig(element, SdServerConfig())
         behavior = config.getInitialOfferBehavior()
         assert isinstance(behavior, InitialSdDelayConfig)
         assert behavior.getInitialDelayMaxValue().getValue() == 0.1

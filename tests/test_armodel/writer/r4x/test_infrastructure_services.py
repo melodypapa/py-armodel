@@ -53,7 +53,7 @@ class TestWriteInfrastructureServices:
         services.setTimeSynchronization(sync)
 
         parent = ET.Element("NETWORK-ENDPOINT")
-        writer.setInfrastructureServices(parent, "INFRASTRUCTURE-SERVICES", services)
+        writer.writeInfrastructureServices(parent, services)
         node = parent.find("INFRASTRUCTURE-SERVICES")
         assert node is not None
         assert node.find("DO-IP-ENTITY") is not None
@@ -63,7 +63,7 @@ class TestWriteInfrastructureServices:
         """dhcpServerConfiguration is atp.Status=removed since 4.3.1, absent from Table 6.144 (Rule 0015)."""
         services = InfrastructureServices()
         parent = ET.Element("NETWORK-ENDPOINT")
-        writer.setInfrastructureServices(parent, "INFRASTRUCTURE-SERVICES", services)
+        writer.writeInfrastructureServices(parent, services)
         node = parent.find("INFRASTRUCTURE-SERVICES")
         assert node.find("DHCP-SERVER-CONFIGURATION") is None
 
@@ -81,9 +81,9 @@ class TestInfrastructureServicesRoundTrip:
         services.setTimeSynchronization(TimeSynchronization())
 
         parent = ET.Element("NETWORK-ENDPOINT")
-        writer.setInfrastructureServices(parent, "INFRASTRUCTURE-SERVICES", services)
+        writer.writeInfrastructureServices(parent, services)
         element = _wrap(parent)[0]
-        parsed = parser.getInfrastructureServices(element, "INFRASTRUCTURE-SERVICES")
+        parsed = parser.readInfrastructureServices(element, InfrastructureServices())
 
         assert isinstance(parsed, InfrastructureServices)
         parsed_entity = parsed.getDoIpEntity()
@@ -95,5 +95,5 @@ class TestInfrastructureServicesRoundTrip:
 
     def test_reader_empty_fields(self, parser):
         element = ET.fromstring("<NETWORK-ENDPOINT xmlns='%s'></NETWORK-ENDPOINT>" % NS)
-        parsed = parser.getInfrastructureServices(element, "INFRASTRUCTURE-SERVICES")
+        parsed = parser.readInfrastructureServices(element, InfrastructureServices())
         assert parsed is None

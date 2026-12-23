@@ -138,7 +138,7 @@ def _new_ipv4_config():
 class TestIpv4DhcpServerConfigurationWrite:
     def test_write_all_fields(self, writer):
         parent = ET.Element("PARENT")
-        writer.setIpv4DhcpServerConfiguration(parent, "IPV-4-DHCP-SERVER-CONFIGURATION", _new_ipv4_config())
+        writer.writeIpv4DhcpServerConfiguration(parent, _new_ipv4_config())
         node = parent.find("IPV-4-DHCP-SERVER-CONFIGURATION")
         assert node is not None
         assert node.find("ADDRESS-RANGE-LOWER-BOUND").text == "192.168.0.100"
@@ -153,24 +153,24 @@ class TestIpv4DhcpServerConfigurationWrite:
 
     def test_write_empty_fields_omits_optional_tags(self, writer):
         parent = ET.Element("PARENT")
-        writer.setIpv4DhcpServerConfiguration(parent, "IPV-4-DHCP-SERVER-CONFIGURATION", Ipv4DhcpServerConfiguration())
+        writer.writeIpv4DhcpServerConfiguration(parent, Ipv4DhcpServerConfiguration())
         node = parent.find("IPV-4-DHCP-SERVER-CONFIGURATION")
         assert node is not None
         assert len(list(node)) == 0
 
     def test_write_none_omits_element(self, writer):
         parent = ET.Element("PARENT")
-        writer.setIpv4DhcpServerConfiguration(parent, "IPV-4-DHCP-SERVER-CONFIGURATION", None)
+        writer.writeIpv4DhcpServerConfiguration(parent, None)
         assert parent.find("IPV-4-DHCP-SERVER-CONFIGURATION") is None
 
 
 class TestIpv4DhcpServerConfigurationRoundTrip:
     def test_round_trip_preserves_all_values(self, writer, parser):
         parent = ET.Element("PARENT")
-        writer.setIpv4DhcpServerConfiguration(parent, "IPV-4-DHCP-SERVER-CONFIGURATION", _new_ipv4_config())
+        writer.writeIpv4DhcpServerConfiguration(parent, _new_ipv4_config())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-        parsed = parser.getIpv4DhcpServerConfiguration(root[0], "IPV-4-DHCP-SERVER-CONFIGURATION")
+        parsed = parser.readIpv4DhcpServerConfiguration(root[0], Ipv4DhcpServerConfiguration())
         assert isinstance(parsed, Ipv4DhcpServerConfiguration)
         assert parsed.getAddressRangeLowerBound().getValue() == "192.168.0.100"
         assert parsed.getAddressRangeUpperBound().getValue() == "192.168.0.200"
@@ -187,24 +187,24 @@ class TestIpv4DhcpServerConfigurationRoundTrip:
         config.setChecksum(String().setValue("42"))
         config.setTimestamp(DateTime().setValue("2024-01-01T00:00:00Z"))
         parent = ET.Element("PARENT")
-        writer.setIpv4DhcpServerConfiguration(parent, "IPV-4-DHCP-SERVER-CONFIGURATION", config)
+        writer.writeIpv4DhcpServerConfiguration(parent, config)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
         node = root[0][0]
         assert node.attrib["S"] == "42"
         assert node.attrib["T"] == "2024-01-01T00:00:00Z"
-        parsed = parser.getIpv4DhcpServerConfiguration(root[0], "IPV-4-DHCP-SERVER-CONFIGURATION")
+        parsed = parser.readIpv4DhcpServerConfiguration(root[0], Ipv4DhcpServerConfiguration())
         assert isinstance(parsed, Ipv4DhcpServerConfiguration)
         assert parsed.getChecksum().getValue() == "42"
         assert parsed.getTimestamp().getValue() == "2024-01-01T00:00:00Z"
 
     def test_reader_missing_element_returns_none(self, parser):
         parent = ET.fromstring("<PARENT xmlns='%s'></PARENT>" % NS)
-        assert parser.getIpv4DhcpServerConfiguration(parent, "IPV-4-DHCP-SERVER-CONFIGURATION") is None
+        assert parser.readIpv4DhcpServerConfiguration(parent, Ipv4DhcpServerConfiguration()) is None
 
     def test_reader_empty_fields(self, parser):
         parent = ET.fromstring("<PARENT xmlns='%s'><IPV-4-DHCP-SERVER-CONFIGURATION/></PARENT>" % NS)
-        parsed = parser.getIpv4DhcpServerConfiguration(parent, "IPV-4-DHCP-SERVER-CONFIGURATION")
+        parsed = parser.readIpv4DhcpServerConfiguration(parent, Ipv4DhcpServerConfiguration())
         assert isinstance(parsed, Ipv4DhcpServerConfiguration)
         assert parsed.getAddressRangeLowerBound() is None
         assert parsed.getAddressRangeUpperBound() is None
@@ -229,7 +229,7 @@ def _new_ipv6_config():
 class TestIpv6DhcpServerConfigurationWrite:
     def test_write_all_fields(self, writer):
         parent = ET.Element("PARENT")
-        writer.setIpv6DhcpServerConfiguration(parent, "IPV-6-DHCP-SERVER-CONFIGURATION", _new_ipv6_config())
+        writer.writeIpv6DhcpServerConfiguration(parent, _new_ipv6_config())
         node = parent.find("IPV-6-DHCP-SERVER-CONFIGURATION")
         assert node is not None
         assert node.find("ADDRESS-RANGE-LOWER-BOUND").text == "fe80:0:0:0:0:0:0:100"
@@ -244,24 +244,24 @@ class TestIpv6DhcpServerConfigurationWrite:
 
     def test_write_empty_fields_omits_optional_tags(self, writer):
         parent = ET.Element("PARENT")
-        writer.setIpv6DhcpServerConfiguration(parent, "IPV-6-DHCP-SERVER-CONFIGURATION", Ipv6DhcpServerConfiguration())
+        writer.writeIpv6DhcpServerConfiguration(parent, Ipv6DhcpServerConfiguration())
         node = parent.find("IPV-6-DHCP-SERVER-CONFIGURATION")
         assert node is not None
         assert len(list(node)) == 0
 
     def test_write_none_omits_element(self, writer):
         parent = ET.Element("PARENT")
-        writer.setIpv6DhcpServerConfiguration(parent, "IPV-6-DHCP-SERVER-CONFIGURATION", None)
+        writer.writeIpv6DhcpServerConfiguration(parent, None)
         assert parent.find("IPV-6-DHCP-SERVER-CONFIGURATION") is None
 
 
 class TestIpv6DhcpServerConfigurationRoundTrip:
     def test_round_trip_preserves_all_values(self, writer, parser):
         parent = ET.Element("PARENT")
-        writer.setIpv6DhcpServerConfiguration(parent, "IPV-6-DHCP-SERVER-CONFIGURATION", _new_ipv6_config())
+        writer.writeIpv6DhcpServerConfiguration(parent, _new_ipv6_config())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-        parsed = parser.getIpv6DhcpServerConfiguration(root[0], "IPV-6-DHCP-SERVER-CONFIGURATION")
+        parsed = parser.readIpv6DhcpServerConfiguration(root[0], Ipv6DhcpServerConfiguration())
         assert isinstance(parsed, Ipv6DhcpServerConfiguration)
         assert parsed.getAddressRangeLowerBound().getValue() == "fe80:0:0:0:0:0:0:100"
         assert parsed.getAddressRangeUpperBound().getValue() == "fe80:0:0:0:0:0:0:200"
@@ -278,24 +278,24 @@ class TestIpv6DhcpServerConfigurationRoundTrip:
         config.setChecksum(String().setValue("42"))
         config.setTimestamp(DateTime().setValue("2024-01-01T00:00:00Z"))
         parent = ET.Element("PARENT")
-        writer.setIpv6DhcpServerConfiguration(parent, "IPV-6-DHCP-SERVER-CONFIGURATION", config)
+        writer.writeIpv6DhcpServerConfiguration(parent, config)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
         node = root[0][0]
         assert node.attrib["S"] == "42"
         assert node.attrib["T"] == "2024-01-01T00:00:00Z"
-        parsed = parser.getIpv6DhcpServerConfiguration(root[0], "IPV-6-DHCP-SERVER-CONFIGURATION")
+        parsed = parser.readIpv6DhcpServerConfiguration(root[0], Ipv6DhcpServerConfiguration())
         assert isinstance(parsed, Ipv6DhcpServerConfiguration)
         assert parsed.getChecksum().getValue() == "42"
         assert parsed.getTimestamp().getValue() == "2024-01-01T00:00:00Z"
 
     def test_reader_missing_element_returns_none(self, parser):
         parent = ET.fromstring("<PARENT xmlns='%s'></PARENT>" % NS)
-        assert parser.getIpv6DhcpServerConfiguration(parent, "IPV-6-DHCP-SERVER-CONFIGURATION") is None
+        assert parser.readIpv6DhcpServerConfiguration(parent, Ipv6DhcpServerConfiguration()) is None
 
     def test_reader_empty_fields(self, parser):
         parent = ET.fromstring("<PARENT xmlns='%s'><IPV-6-DHCP-SERVER-CONFIGURATION/></PARENT>" % NS)
-        parsed = parser.getIpv6DhcpServerConfiguration(parent, "IPV-6-DHCP-SERVER-CONFIGURATION")
+        parsed = parser.readIpv6DhcpServerConfiguration(parent, Ipv6DhcpServerConfiguration())
         assert isinstance(parsed, Ipv6DhcpServerConfiguration)
         assert parsed.getAddressRangeLowerBound() is None
         assert parsed.getAddressRangeUpperBound() is None

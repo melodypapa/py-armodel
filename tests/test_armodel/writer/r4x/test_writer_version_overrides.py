@@ -99,7 +99,7 @@ def test_r4_3_1_drops_r23_only_members():
     writer.writeHwPin(parent, pin)
     assert _children(parent, "HW-PIN") == ["PIN-NUMBER"]
 
-    writer.setLinErrorResponse(parent, "LIN-ERROR-RESPONSE", LinErrorResponse().setResponseErrorRef(RefType().setValue("/A/B")))
+    writer.writeLinErrorResponse(parent, LinErrorResponse().setResponseErrorRef(RefType().setValue("/A/B")))
     assert _children(parent, "LIN-ERROR-RESPONSE") == []
 
 

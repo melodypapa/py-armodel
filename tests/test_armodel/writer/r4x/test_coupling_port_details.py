@@ -75,7 +75,7 @@ def _ref(value):
 class TestWriteCouplingPortDetails:
     def test_write_all_fields(self, writer):
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", _new_details())
+        writer.writeCouplingPortDetails(parent, _new_details())
         node = parent.find("COUPLING-PORT-DETAILS")
         assert node is not None
         elements = node.findall("COUPLING-PORT-STRUCTURAL-ELEMENTS/*")
@@ -90,10 +90,10 @@ class TestWriteCouplingPortDetails:
 class TestCouplingPortDetailsRoundTrip:
     def test_round_trip_preserves_all_values(self, writer, parser):
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", _new_details())
+        writer.writeCouplingPortDetails(parent, _new_details())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-        parsed = parser.getCouplingPortDetails(root[0], "COUPLING-PORT-DETAILS")
+        parsed = parser.readCouplingPortDetails(root[0], CouplingPortDetails())
 
         assert isinstance(parsed, CouplingPortDetails)
         elements = parsed.getCouplingPortStructuralElements()
@@ -122,7 +122,7 @@ class TestCouplingPortDetailsRoundTrip:
         details.setTimestamp(timestamp)
 
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", details)
+        writer.writeCouplingPortDetails(parent, details)
         node = parent.find("COUPLING-PORT-DETAILS")
         assert node is not None
         assert node.attrib.get("S") == "abc123"
@@ -130,7 +130,7 @@ class TestCouplingPortDetailsRoundTrip:
 
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-        parsed = parser.getCouplingPortDetails(root[0], "COUPLING-PORT-DETAILS")
+        parsed = parser.readCouplingPortDetails(root[0], CouplingPortDetails())
         assert parsed is not None
         assert parsed.getChecksum() is not None
         assert parsed.getChecksum().getValue() == "abc123"
@@ -139,7 +139,7 @@ class TestCouplingPortDetailsRoundTrip:
 
     def test_reader_empty_fields(self, parser):
         parent = ET.fromstring("<PARENT xmlns='%s'><COUPLING-PORT-DETAILS/></PARENT>" % NS)
-        parsed = parser.getCouplingPortDetails(parent, "COUPLING-PORT-DETAILS")
+        parsed = parser.readCouplingPortDetails(parent, CouplingPortDetails())
         assert isinstance(parsed, CouplingPortDetails)
         assert parsed.getCouplingPortStructuralElements() == []
         assert parsed.getEthernetTrafficClassAssignments() == []
@@ -155,7 +155,7 @@ class TestCouplingPortDetailsElementOrder:
         details.addRatePolicy(rate_policy)
 
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", details)
+        writer.writeCouplingPortDetails(parent, details)
         node = parent.find("COUPLING-PORT-DETAILS")
         # AUTOSAR_00052.xsd group COUPLING-PORT-DETAILS sequence
         assert [child.tag for child in node] == [

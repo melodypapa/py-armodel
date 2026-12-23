@@ -889,7 +889,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 35 | The parser and writer helpers share a prefix family — `read<Cls>` ↔ `write<Cls>` and `get<Cls>` ↔ `set<Cls>`; a cross pair or stray double helper is fixed | 0034 | PAIRING | 5, 6 |
 | 36 | The parser never constructs a `Referrable` child with `AUTOSAR.getInstance()`, `None`, or an empty short name; `createXxx(short_name)` from the enclosing object sets the parent and the real SHORT-NAME | 0035 | PARENT | 5 |
 | 37 | A dispatch loop over tags/types reaches `self.notImplemented(...)` for an unsupported case — no `else: continue` or silent fallthrough | 0036 | DISPATCH | 5, 6 |
-| 38 | Keyed `get<Cls>(element, key)` / `set<Cls>(element, key, value)` helpers are reserved for classes with no SHORT-NAME whose XML tag varies or is caller-selected; short-name children use `createXxx(short_name)` + `readXxx`/`writeXxx`, and single fixed-tag no-SHORT-NAME classes use whole-object `read<Cls>`/`write<Cls>` with the tag hardcoded | 0037 | KEYED | 5, 6 |
+| 38 | Keyed `get<Cls>(element, key)` / `set<Cls>(element, key, value)` helpers are reserved for classes with no SHORT-NAME whose XML tag varies or is caller-selected; short-name children use `createXxx(short_name)` + `readXxx`/`writeXxx`, single fixed-tag no-SHORT-NAME classes use whole-object `read<Cls>`/`write<Cls>` with the tag hardcoded, and a keyed class helper whose `key` is the same literal tag at every call site is a fixed tag in disguise | 0037 | KEYED, KEYCOUNT | 5, 6 |
 | 39 | A SHORT-NAME class emitted under multiple wrapper tags keeps keyed `set<Cls>` and uses `read<Cls>Content` (not `read<Cls>`/`get<Cls>`) to fill the factory-created instance | 0038 | — | 5 |
 
 **Reading the table:**
@@ -3139,9 +3139,9 @@ the key is a constant repeated at every call site and buys nothing.
   `writeAdminData` precedent; section A converted the single-key setters this
   way, and the section-B non-star classes stay `read`/`write`). A keyless
   `get<Cls>(element)` construct-and-return is the legacy form of this case —
-  Rule 0033 warns on it; prefer `read<Cls>`. Pre-existing single-key keyed
-  helpers (`SwTextProps`, `ReceptionComSpecProps`, `BswModeSwitchAckRequest`, …)
-  are legacy and are not a template for new code.
+  Rule 0033 warns on it; prefer `read<Cls>`. A single-literal-key keyed helper
+  (`SwTextProps`, `ReceptionComSpecProps`, `BswModeSwitchAckRequest`, …) is
+  reported by `KEYCOUNT` (FAIL) and converted to whole-object `read`/`write`.
 
 Fixed-tag setters (`setShortName` → `SHORT-NAME`, `setApplicationArrayElement`
 → `ELEMENT`) have no `key` parameter and are exempt; they are not keyed child
@@ -3154,6 +3154,13 @@ emits `KEYED` (WARN while the backlog remains) with file:line when a keyed
 a clean class emits `ok`. Whole-object `read`/`write` on a no-SHORT-NAME class
 is always `ok`. Regression tests:
 `tests/test_scripts/test_audit_class_keyed.py`.
+
+`KEYCOUNT` (FAIL) covers the single-literal-key case: a keyed `get<Cls>` /
+`set<Cls>` helper for a model class whose `key` is the same literal tag at every
+repo-wide call site is a fixed tag in disguise and must drop `key`, hardcode
+the tag and become `read<Cls>` / `write<Cls>`. Genuine multi-tag helpers and
+the polymorphic tag dispatcher `TransportProtocolConfiguration` stay silent.
+Regression tests: `tests/test_scripts/test_audit_class_keycount.py`.
 
 
 ---

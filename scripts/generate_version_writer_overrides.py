@@ -73,7 +73,7 @@ R4_ONLY_MEMBERS: Dict[str, Tuple[str, ...]] = {
 # R4.3.1-only members that the base writer does not emit, so the generator must not
 # duplicate them.
 MANUAL_OVERRIDES: Dict[str, Set[str]] = {
-    "R4.3.1": {"DiagnosticEventNeeds", "SignalServiceTranslationPropsSet"},
+    "R4.3.1": {"DiagnosticEventNeeds", "SignalServiceTranslationPropsSet", "TopicContent"},
     "R23-11": {"EcucConfigurationClassAffection"},
 }
 # Class name -> XSD group holding the members emitted on the class element, for
@@ -227,6 +227,39 @@ def _helper_call(call: ast.Call, class_name: str, container: Optional[str]) -> O
     return None
 
 
+_SHARED_WRITER_HELPERS = frozenset({"writeIdentifiable", "writeReferrable", "writeMultilanguageReferrable", "writeARElement", "writePaginateable", "writeVariationPointCapable"})
+
+
+def _whole_object_writer_call(call: ast.Call, container: Optional[str]) -> Optional[str]:
+    """Return the helper name of a `self.write<Name>(container, obj)` call wrapping a child element."""
+    func = call.func
+    if not isinstance(func, ast.Attribute) or not isinstance(func.value, ast.Name) or func.value.id != "self":
+        return None
+    if not func.attr.startswith("write") or func.attr in _SHARED_WRITER_HELPERS:
+        return None
+    if len(call.args) < 2 or not isinstance(call.args[0], ast.Name) or call.args[0].id != container:
+        return None
+    helper = _base_functions().get(func.attr)
+    if helper is None:
+        return None
+    params = [arg.arg for arg in helper.args.args if arg.arg != "self"]
+    if len(params) < 2:
+        return None
+    for sub in ast.walk(helper):
+        if (
+            isinstance(sub, ast.Call)
+            and isinstance(sub.func, ast.Attribute)
+            and sub.func.attr == "SubElement"
+            and len(sub.args) >= 2
+            and isinstance(sub.args[0], ast.Name)
+            and sub.args[0].id == params[0]
+            and isinstance(sub.args[1], ast.Constant)
+            and isinstance(sub.args[1].value, str)
+        ):
+            return func.attr
+    return None
+
+
 def _ast_tags(function: ast.FunctionDef, class_name: str, container: Optional[str], creation_statement: Optional[ast.stmt], depth: int = 0, seen: Optional[Set[str]] = None) -> Set[str]:
     """Direct XML tags emitted on the class element, following same-class helper calls."""
     if seen is None:
@@ -246,7 +279,7 @@ def _ast_tags(function: ast.FunctionDef, class_name: str, container: Optional[st
                 target = _subelement_target(call)
                 if target is not None and target[0] == container:
                     tags.add(target[1])
-                helper = _helper_call(call, class_name, container)
+                helper = _helper_call(call, class_name, container) or _whole_object_writer_call(call, container)
                 if helper is not None:
                     helper_function = _base_functions().get(helper)
                     if helper_function is not None:
@@ -345,14 +378,25 @@ class _NameSubstituter(ast.NodeTransformer):
 def _inline_helper(call: ast.Call, helper_function: ast.FunctionDef) -> List[ast.stmt]:
     parameters = [arg.arg for arg in helper_function.args.args if arg.arg != "self"]
     mapping: Dict[str, ast.expr] = {}
+    prefix: List[ast.stmt] = []
+    used_names = _node_names(call) | _node_names(helper_function)
     for parameter, argument in zip(parameters, call.args):
         if isinstance(argument, (ast.Name, ast.Attribute, ast.Constant)):
             mapping[parameter] = argument
+        else:
+            local_name = "_inline_%s" % parameter
+            suffix = 1
+            while local_name in used_names:
+                local_name = "_inline_%s_%d" % (parameter, suffix)
+                suffix += 1
+            used_names.add(local_name)
+            mapping[parameter] = ast.Name(id=local_name, ctx=ast.Load())
+            prefix.append(ast.Assign(targets=[ast.Name(id=local_name, ctx=ast.Store())], value=copy.deepcopy(argument)))
     body = [copy.deepcopy(statement) for statement in helper_function.body]
     if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant) and isinstance(body[0].value.value, str):
         body = body[1:]
     substituter = _NameSubstituter(mapping)
-    return [substituter.visit(statement) for statement in body]
+    return prefix + [substituter.visit(statement) for statement in body]
 
 
 def _emission_value(call: ast.Call) -> Optional[ast.expr]:
@@ -412,6 +456,11 @@ def _filter_statements(statements: List[ast.stmt], container: Optional[str], dro
         call = _statement_call(statement)
         if call is not None:
             helper = _helper_call(call, class_name, container)
+            helper_value = None
+            if helper is None:
+                helper = _whole_object_writer_call(call, container)
+                if helper is not None and len(call.args) >= 2:
+                    helper_value = call.args[1]
             if helper is not None:
                 helper_function = _base_functions().get(helper)
                 if helper_function is not None:
@@ -424,7 +473,7 @@ def _filter_statements(statements: List[ast.stmt], container: Optional[str], dro
                             inlined = _inline_helper(call, helper_function)
                             result.extend(_filter_statements(inlined, container, drops, removed, class_name, release, inline_depth + 1))
                             continue
-                        result.extend(_removed_warnings(sorted(helper_tags & drops), None, release))
+                        result.extend(_removed_warnings(sorted(helper_tags & drops), helper_value, release))
                         continue
             target = _subelement_target(call)
             if target is not None and target[1] in drops and target[0] == container:

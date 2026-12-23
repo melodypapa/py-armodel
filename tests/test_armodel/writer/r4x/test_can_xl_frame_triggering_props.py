@@ -40,7 +40,7 @@ def test_write_can_xl_frame_triggering_props_all_fields(writer):
     props.setSduType(PositiveInteger().setValue(8))
     props.setVcid(PositiveInteger().setValue(10))
 
-    writer.setCanXlFrameTriggeringProps(parent, "CAN-XL-FRAME-TRIGGERING-PROPS", props)
+    writer.writeCanXlFrameTriggeringProps(parent, props)
 
     el = parent.find("CAN-XL-FRAME-TRIGGERING-PROPS")
     assert el is not None
@@ -52,5 +52,5 @@ def test_write_can_xl_frame_triggering_props_all_fields(writer):
 
 def test_write_can_xl_frame_triggering_props_none(writer):
     parent = _parent()
-    writer.setCanXlFrameTriggeringProps(parent, "CAN-XL-FRAME-TRIGGERING-PROPS", None)
+    writer.writeCanXlFrameTriggeringProps(parent, None)
     assert parent.find("CAN-XL-FRAME-TRIGGERING-PROPS") is None

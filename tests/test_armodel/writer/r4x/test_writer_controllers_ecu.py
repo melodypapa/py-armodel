@@ -314,7 +314,7 @@ class TestWriterSetCanControllerFdConfigurationRequirements:
         req.setMinTrcvDelayCompensationOffset(_time(0.0005))
         req.setTxBitRateSwitch(_bool(True))
         parent = _parent()
-        writer.setCanControllerFdConfigurationRequirements(parent, "CAN-CONTROLLER-FD-REQUIREMENTS", req)
+        writer.writeCanControllerFdConfigurationRequirements(parent, req)
         assert parent[0].tag == "CAN-CONTROLLER-FD-REQUIREMENTS"
         assert parent[0].find("MAX-NUMBER-OF-TIME-QUANTA-PER-BIT") is not None
         assert parent[0].find("MAX-SAMPLE-POINT") is not None
@@ -328,7 +328,7 @@ class TestWriterSetCanControllerFdConfigurationRequirements:
 
     def test_none(self, writer):
         parent = _parent()
-        writer.setCanControllerFdConfigurationRequirements(parent, "CAN-CONTROLLER-FD-REQUIREMENTS", None)
+        writer.writeCanControllerFdConfigurationRequirements(parent, None)
         assert len(parent) == 0
 
 
@@ -631,7 +631,7 @@ class TestWriterSetCouplingPortDetails:
         details.createEthernetPriorityRegeneration("r1")
         details.setLastEgressSchedulerRef(_ref("/les", "COUPLING-PORT-SCHEDULER"))
         parent = _parent()
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", details)
+        writer.writeCouplingPortDetails(parent, details)
         assert parent[0].tag == "COUPLING-PORT-DETAILS"
         assert parent[0].find("COUPLING-PORT-STRUCTURAL-ELEMENTS") is not None
         assert parent[0].find("ETHERNET-PRIORITY-REGENERATIONS") is not None
@@ -639,7 +639,7 @@ class TestWriterSetCouplingPortDetails:
 
     def test_none(self, writer):
         parent = _parent()
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", None)
+        writer.writeCouplingPortDetails(parent, None)
         assert len(parent) == 0
 
 

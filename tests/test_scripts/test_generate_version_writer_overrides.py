@@ -1,5 +1,6 @@
 """Tests for the version-specific writer override generator."""
 
+import ast
 from pathlib import Path
 
 import pytest
@@ -34,6 +35,36 @@ def test_base_functions_cover_the_r4x_base_file():
 
 def test_generation_is_deterministic():
     assert generator.build_all() == generator.build_all()
+
+
+def test_inline_helper_evaluates_call_arguments_once():
+    helper = ast.parse("def helper(self, parent, value):\n    if value is not None:\n        parent.append(value)\n").body[0]
+    call = ast.parse("self.helper(parent, port.get_value())").body[0].value
+    body = generator._inline_helper(call, helper)
+    function = ast.FunctionDef(
+        name="inlined",
+        args=ast.arguments(posonlyargs=[], args=[ast.arg(arg="parent"), ast.arg(arg="port")], kwonlyargs=[], kw_defaults=[], defaults=[]),
+        body=body,
+        decorator_list=[],
+    )
+    module = ast.fix_missing_locations(ast.Module(body=[function], type_ignores=[]))
+    namespace = {}
+    exec(compile(module, "<inline-helper-test>", "exec"), namespace)
+
+    class Port:
+        def __init__(self):
+            self.calls = 0
+
+        def get_value(self):
+            self.calls += 1
+            return "value"
+
+    port = Port()
+    parent = []
+    namespace["inlined"](parent, port)
+
+    assert port.calls == 1
+    assert parent == ["value"]
 
 
 def test_drop_lists_equal_the_xsd_difference():

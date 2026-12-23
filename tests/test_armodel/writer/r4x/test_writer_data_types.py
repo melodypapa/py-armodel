@@ -576,7 +576,7 @@ class TestSwCalprmAxisSetWriter:
     def test_set_sw_calprm_axis_set_empty(self, writer):
         ax_set = SwCalprmAxisSet()
         parent = _parent()
-        writer.setSwCalprmAxisSet(parent, "SW-CALPRM-AXIS-SET", ax_set)
+        writer.writeSwCalprmAxisSet(parent, ax_set)
         assert len(parent) == 0
 
     def test_set_sw_calprm_axis_set_with_axes(self, writer):
@@ -589,7 +589,7 @@ class TestSwCalprmAxisSetWriter:
         ax_set.addSwCalprmAxis(axis2)
 
         parent = _parent()
-        writer.setSwCalprmAxisSet(parent, "SW-CALPRM-AXIS-SET", ax_set)
+        writer.writeSwCalprmAxisSet(parent, ax_set)
 
         assert len(parent) == 1
         outer = parent[0]
@@ -603,7 +603,7 @@ class TestSwCalprmAxisSetWriter:
 class TestSwPointerTargetPropsWriter:
     def test_set_sw_pointer_target_props_none(self, writer):
         parent = _parent()
-        writer.setSwPointerTargetProps(parent, "SW-POINTER-TARGET-PROPS", None)
+        writer.writeSwPointerTargetProps(parent, None)
         assert len(parent) == 0
 
     def test_set_sw_pointer_target_props_with_data_def(self, writer):
@@ -616,7 +616,7 @@ class TestSwPointerTargetPropsWriter:
         props.setSwDataDefProps(sub_props)
 
         parent = _parent()
-        writer.setSwPointerTargetProps(parent, "SW-POINTER-TARGET-PROPS", props)
+        writer.writeSwPointerTargetProps(parent, props)
 
         assert len(parent) == 1
         outer = parent[0]

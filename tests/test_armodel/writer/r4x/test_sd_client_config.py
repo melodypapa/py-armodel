@@ -67,7 +67,7 @@ def _new_config():
 class TestWriteSdClientConfig:
     def test_write_all_fields(self, writer):
         parent = ET.Element("PARENT")
-        writer.setSdClientConfig(parent, "SD-CLIENT-CONFIG", _new_config())
+        writer.writeSdClientConfig(parent, _new_config())
 
         node = parent.find("SD-CLIENT-CONFIG")
         assert node is not None
@@ -88,7 +88,7 @@ class TestWriteSdClientConfig:
 
     def test_write_empty_fields_omits_optional_tags(self, writer):
         parent = ET.Element("PARENT")
-        writer.setSdClientConfig(parent, "SD-CLIENT-CONFIG", SdClientConfig())
+        writer.writeSdClientConfig(parent, SdClientConfig())
         node = parent.find("SD-CLIENT-CONFIG")
         assert node is not None
         assert len(list(node)) == 0
@@ -97,10 +97,10 @@ class TestWriteSdClientConfig:
 class TestSdClientConfigRoundTrip:
     def test_round_trip_preserves_all_values(self, writer, parser):
         parent = ET.Element("PARENT")
-        writer.setSdClientConfig(parent, "SD-CLIENT-CONFIG", _new_config())
+        writer.writeSdClientConfig(parent, _new_config())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-        parsed = parser.getSdClientConfig(root[0], "SD-CLIENT-CONFIG")
+        parsed = parser.readSdClientConfig(root[0], SdClientConfig())
 
         assert isinstance(parsed, SdClientConfig)
         records = parsed.getCapabilityRecords()
@@ -114,7 +114,7 @@ class TestSdClientConfigRoundTrip:
 
     def test_reader_empty_fields(self, parser):
         parent = ET.fromstring("<PARENT xmlns='%s'><SD-CLIENT-CONFIG/></PARENT>" % NS)
-        parsed = parser.getSdClientConfig(parent, "SD-CLIENT-CONFIG")
+        parsed = parser.readSdClientConfig(parent, SdClientConfig())
         assert isinstance(parsed, SdClientConfig)
         assert parsed.getCapabilityRecords() == []
         assert parsed.getClientServiceMajorVersion() is None

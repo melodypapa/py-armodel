@@ -1177,7 +1177,7 @@ class TestSwRecordLayoutWriter:
         layout_v.setSwRecordLayoutVIndex(NameTokens().setValue("idx"))
 
         parent = _parent()
-        writer.setSwRecordLayoutV(parent, "SW-RECORD-LAYOUT-V", layout_v)
+        writer.writeSwRecordLayoutV(parent, layout_v)
 
         assert len(parent) == 1
         child = parent[0]
@@ -1204,7 +1204,7 @@ class TestSwRecordLayoutWriter:
 
     def test_set_sw_record_layout_v_none(self, writer):
         parent = _parent()
-        writer.setSwRecordLayoutV(parent, "SW-RECORD-LAYOUT-V", None)
+        writer.writeSwRecordLayoutV(parent, None)
         assert len(parent) == 0
 
     def test_set_child_element_optional_asam_record_layout_semantics(self, writer):
@@ -1233,7 +1233,7 @@ class TestSwRecordLayoutWriter:
         group.swRecordLayoutGroupContentType = SwRecordLayoutGroupContent()
 
         parent = _parent()
-        writer.setSwRecordLayoutGroup(parent, "SW-RECORD-LAYOUT-GROUP", group)
+        writer.writeSwRecordLayoutGroup(parent, group)
 
         assert len(parent) == 1
         child = parent[0]
@@ -1250,7 +1250,7 @@ class TestSwRecordLayoutWriter:
 
     def test_set_sw_record_layout_group_none(self, writer):
         parent = _parent()
-        writer.setSwRecordLayoutGroup(parent, "SW-RECORD-LAYOUT-GROUP", None)
+        writer.writeSwRecordLayoutGroup(parent, None)
         assert len(parent) == 0
 
     def test_write_sw_record_layout_group_content_type(self, writer):

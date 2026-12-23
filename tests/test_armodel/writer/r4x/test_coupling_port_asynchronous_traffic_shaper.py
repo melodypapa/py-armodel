@@ -55,7 +55,7 @@ def _new_details_with_ats_shaper():
 class TestCouplingPortAsynchronousTrafficShaperRoundTrip:
     def test_ats_shaper_fields_round_trip(self, writer, parser):
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", _new_details_with_ats_shaper())
+        writer.writeCouplingPortDetails(parent, _new_details_with_ats_shaper())
         inner = ET.tostring(parent).decode("utf-8")
         assert "<COUPLING-PORT-ASYNCHRONOUS-TRAFFIC-SHAPER>" in inner
         assert "<COMMITTED-BURST-SIZE>12500</COMMITTED-BURST-SIZE>" in inner
@@ -63,7 +63,7 @@ class TestCouplingPortAsynchronousTrafficShaperRoundTrip:
         assert 'DEST="SWITCH-ASYNCHRONOUS-TRAFFIC-SHAPER-GROUP-ENTRY"' in inner
 
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-        parsed = parser.getCouplingPortDetails(root[0], "COUPLING-PORT-DETAILS")
+        parsed = parser.readCouplingPortDetails(root[0], CouplingPortDetails())
         fifo = parsed.getCouplingPortStructuralElements()[0]
         assert isinstance(fifo, CouplingPortFifo)
         shaper = fifo.getShaper()
@@ -81,12 +81,12 @@ class TestCouplingPortAsynchronousTrafficShaperRoundTrip:
         fifo = details.createCouplingPortFifo("Fifo1")
         fifo.createCouplingPortAsynchronousTrafficShaper("EmptyAts")
         parent = ET.Element("PARENT")
-        writer.setCouplingPortDetails(parent, "COUPLING-PORT-DETAILS", details)
+        writer.writeCouplingPortDetails(parent, details)
         inner = ET.tostring(parent).decode("utf-8")
         assert "COMMITTED-BURST-SIZE" not in inner
 
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-        parsed = parser.getCouplingPortDetails(root[0], "COUPLING-PORT-DETAILS")
+        parsed = parser.readCouplingPortDetails(root[0], CouplingPortDetails())
         shaper = parsed.getCouplingPortStructuralElements()[0].getShaper()
         assert isinstance(shaper, CouplingPortAsynchronousTrafficShaper)
         assert shaper.getCommittedBurstSize() is None

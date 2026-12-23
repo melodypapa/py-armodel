@@ -10,7 +10,7 @@ dispatch (getQueuedReceiverComSpec / getNonqueuedReceiverComSpec → readReceive
 Round-trip counterpart: tests/test_armodel/writer/test_reception_com_spec_props.py
 """
 
-from armodel.models import QueuedReceiverComSpec
+from armodel.models import QueuedReceiverComSpec, ReceptionComSpecProps
 from tests.test_armodel.parser._helpers import _snip
 
 
@@ -23,7 +23,7 @@ class TestGetReceptionComSpecProps:
             "<RECEPTION-PROPS>" "<DATA-UPDATE-PERIOD>0.02</DATA-UPDATE-PERIOD>" "<TIMEOUT>2.5</TIMEOUT>" "</RECEPTION-PROPS>",
             root_tag="RECEIVER-COM-SPEC",
         )
-        result = parser.getReceptionComSpecProps(element, "RECEPTION-PROPS")
+        result = parser.readReceptionComSpecProps(element, ReceptionComSpecProps())
         assert result is not None
         assert result.getDataUpdatePeriod() is not None
         assert result.getDataUpdatePeriod().getValue() == 0.02
@@ -36,7 +36,7 @@ class TestGetReceptionComSpecProps:
             "<RECEPTION-PROPS>" "<TIMEOUT>2.5</TIMEOUT>" "</RECEPTION-PROPS>",
             root_tag="RECEIVER-COM-SPEC",
         )
-        result = parser.getReceptionComSpecProps(element, "RECEPTION-PROPS")
+        result = parser.readReceptionComSpecProps(element, ReceptionComSpecProps())
         assert result is not None
         assert result.getDataUpdatePeriod() is None
         assert result.getTimeout() is not None
@@ -48,7 +48,7 @@ class TestGetReceptionComSpecProps:
             "<RECEPTION-PROPS />",
             root_tag="RECEIVER-COM-SPEC",
         )
-        result = parser.getReceptionComSpecProps(element, "RECEPTION-PROPS")
+        result = parser.readReceptionComSpecProps(element, ReceptionComSpecProps())
         assert result is not None
         assert result.getDataUpdatePeriod() is None
         assert result.getTimeout() is None
@@ -56,7 +56,7 @@ class TestGetReceptionComSpecProps:
     def test_absent_props(self, parser):
         """Test that a missing RECEPTION-PROPS element yields None (no instance)."""
         element = _snip("", root_tag="RECEIVER-COM-SPEC")
-        result = parser.getReceptionComSpecProps(element, "RECEPTION-PROPS")
+        result = parser.readReceptionComSpecProps(element, ReceptionComSpecProps())
         assert result is None
 
     def test_read_via_queued_receiver_com_spec(self, parser):

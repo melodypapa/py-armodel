@@ -35,7 +35,7 @@ class MockParent(ARObject):
 class TestSdServerConfigReader:
     def test_reads_all_seven_attributes(self, parser):
         element = _snip("<SD-SERVER-CONFIG>%s</SD-SERVER-CONFIG>" % SEVEN_ATTRIBUTES)
-        config = parser.getSdServerConfig(element, "SD-SERVER-CONFIG")
+        config = parser.readSdServerConfig(element, SdServerConfig())
 
         assert isinstance(config, SdServerConfig)
         records = config.getCapabilityRecords()
@@ -60,11 +60,11 @@ class TestSdServerConfigReader:
 
     def test_absent_element_returns_none(self, parser):
         element = _snip("<OTHER/>")
-        assert parser.getSdServerConfig(element, "SD-SERVER-CONFIG") is None
+        assert parser.readSdServerConfig(element, SdServerConfig()) is None
 
     def test_empty_element_leaves_all_defaults(self, parser):
         element = _snip("<SD-SERVER-CONFIG/>")
-        config = parser.getSdServerConfig(element, "SD-SERVER-CONFIG")
+        config = parser.readSdServerConfig(element, SdServerConfig())
 
         assert isinstance(config, SdServerConfig)
         assert config.getCapabilityRecords() == []

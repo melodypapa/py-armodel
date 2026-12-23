@@ -89,7 +89,7 @@ class TestSetEndToEndDescription:
         """Test that all ten attribute elements are emitted with their values read through the getters."""
         parent = ET.Element("PARENT")
 
-        writer.setEndToEndDescription(parent, "END-TO-END-PROFILE", _filled_description())
+        writer.writeEndToEndDescription(parent, _filled_description())
 
         profile = parent.find("END-TO-END-PROFILE")
         assert profile is not None
@@ -109,7 +109,7 @@ class TestSetEndToEndDescription:
         """Test that the element order follows the XSD group sequenceOffset order."""
         parent = ET.Element("PARENT")
 
-        writer.setEndToEndDescription(parent, "END-TO-END-PROFILE", _filled_description())
+        writer.writeEndToEndDescription(parent, _filled_description())
 
         profile = parent.find("END-TO-END-PROFILE")
         assert [elem.tag for elem in profile] == XSD_ELEMENT_ORDER
@@ -118,7 +118,7 @@ class TestSetEndToEndDescription:
         """Test that a description without fields emits the wrapper only, with no DATA-IDS element."""
         parent = ET.Element("PARENT")
 
-        writer.setEndToEndDescription(parent, "END-TO-END-PROFILE", EndToEndDescription())
+        writer.writeEndToEndDescription(parent, EndToEndDescription())
 
         profile = parent.find("END-TO-END-PROFILE")
         assert profile is not None
@@ -129,7 +129,7 @@ class TestSetEndToEndDescription:
         """Test that a None description emits no wrapper element."""
         parent = ET.Element("PARENT")
 
-        writer.setEndToEndDescription(parent, "END-TO-END-PROFILE", None)
+        writer.writeEndToEndDescription(parent, None)
 
         assert len(parent) == 0
 
@@ -178,7 +178,7 @@ class TestEndToEndDescriptionRoundTrip:
         desc.setTimestamp(timestamp)
 
         parent = ET.Element("PARENT")
-        writer.setEndToEndDescription(parent, "END-TO-END-PROFILE", desc)
+        writer.writeEndToEndDescription(parent, desc)
         profile = parent.find("END-TO-END-PROFILE")
         assert profile.attrib.get("S") is not None
         assert profile.attrib.get("T") is not None

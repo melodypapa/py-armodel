@@ -40,7 +40,7 @@ class TestGetEndToEndDescription:
         """Test that all ten attribute elements are read with their field values."""
         element = _snip(_profile_element(), root_tag="ROOT")
 
-        desc = parser.getEndToEndDescription(element, "END-TO-END-PROFILE")
+        desc = parser.readEndToEndDescription(element, EndToEndDescription())
 
         assert desc is not None
         assert isinstance(desc, EndToEndDescription)
@@ -63,7 +63,7 @@ class TestGetEndToEndDescription:
         """Test that an empty END-TO-END-PROFILE element yields an instance with all fields unset."""
         element = _snip("<END-TO-END-PROFILE></END-TO-END-PROFILE>", root_tag="ROOT")
 
-        desc = parser.getEndToEndDescription(element, "END-TO-END-PROFILE")
+        desc = parser.readEndToEndDescription(element, EndToEndDescription())
 
         assert desc is not None
         assert desc.getCategory() is None
@@ -81,7 +81,7 @@ class TestGetEndToEndDescription:
         """Test that a missing END-TO-END-PROFILE element yields None."""
         element = _snip("<OTHER></OTHER>", root_tag="ROOT")
 
-        assert parser.getEndToEndDescription(element, "END-TO-END-PROFILE") is None
+        assert parser.readEndToEndDescription(element, EndToEndDescription()) is None
 
     def test_ar_object_attributes_read(self, parser):
         """Test that the ARObject base attributes (S checksum, T timestamp) are read."""
@@ -90,7 +90,7 @@ class TestGetEndToEndDescription:
             root_tag="ROOT",
         )
 
-        desc = parser.getEndToEndDescription(element, "END-TO-END-PROFILE")
+        desc = parser.readEndToEndDescription(element, EndToEndDescription())
 
         assert desc is not None
         assert desc.getChecksum() is not None

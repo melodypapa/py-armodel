@@ -11,6 +11,7 @@ once so the inherited S/T attributes round-trip.
 
 import xml.etree.ElementTree as ET
 
+from armodel.models import FlexrayFifoConfiguration
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "http://autosar.org/schema/r4.0"
@@ -39,7 +40,7 @@ EMPTY_WRAPPER_FIFO = "<FLEXRAY-FIFO-CONFIGURATION>" "<FIFO-RANGES>" "</FIFO-RANG
 
 def _read_fifo(xml):
     root = ET.fromstring("<ROOT xmlns='%s'>%s</ROOT>" % (NS, xml))
-    return ARXMLParser().getFlexrayFifoConfiguration(root, "FLEXRAY-FIFO-CONFIGURATION")
+    return ARXMLParser().readFlexrayFifoConfiguration(root[0], FlexrayFifoConfiguration())
 
 
 class TestReadFlexrayFifoRange:

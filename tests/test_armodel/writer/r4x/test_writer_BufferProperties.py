@@ -51,7 +51,7 @@ def _wrap(element: ET.Element) -> ET.Element:
 class TestBufferPropertiesWriter:
     def test_write_buffer_properties_full(self, writer):
         parent = ET.Element("TRANSFORMATION-TECHNOLOGY")
-        writer.setBufferProperties(parent, "BUFFER-PROPERTIES", _full_props())
+        writer.writeBufferProperties(parent, _full_props())
 
         el = parent.find("BUFFER-PROPERTIES")
         assert el is not None
@@ -63,7 +63,7 @@ class TestBufferPropertiesWriter:
 
     def test_write_buffer_properties_empty(self, writer):
         parent = ET.Element("TRANSFORMATION-TECHNOLOGY")
-        writer.setBufferProperties(parent, "BUFFER-PROPERTIES", BufferProperties())
+        writer.writeBufferProperties(parent, BufferProperties())
 
         el = parent.find("BUFFER-PROPERTIES")
         assert el is not None
@@ -71,7 +71,7 @@ class TestBufferPropertiesWriter:
 
     def test_write_buffer_properties_none(self, writer):
         parent = ET.Element("TRANSFORMATION-TECHNOLOGY")
-        writer.setBufferProperties(parent, "BUFFER-PROPERTIES", None)
+        writer.writeBufferProperties(parent, None)
 
         assert parent.find("BUFFER-PROPERTIES") is None
 

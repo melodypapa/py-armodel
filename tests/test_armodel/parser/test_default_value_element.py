@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from armodel.models import AUTOSAR
+from armodel.models import AUTOSAR, TargetIPduRef
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Multiplatform import DefaultValueElement
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -74,7 +74,7 @@ class TestReadDefaultValueElement:
             '<TARGET-I-PDU-REF DEST="PDU-TRIGGERING">/Cluster/PT_Target</TARGET-I-PDU-REF>'
             "</TARGET-I-PDU>"
         )
-        target = ARXMLParser().getTargetIPduRef(root, "TARGET-I-PDU")
+        target = ARXMLParser().readTargetIPduRef(root, TargetIPduRef())
 
         elements = target.getDefaultValue().getDefaultValueElements()
         assert len(elements) == 1

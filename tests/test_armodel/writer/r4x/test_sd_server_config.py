@@ -108,7 +108,7 @@ def _new_config(records=True):
 class TestSdServerConfigWriter:
     def test_writes_all_seven_attributes_in_xsd_order(self, writer):
         parent = ET.Element("PARENT")
-        writer.setSdServerConfig(parent, "SD-SERVER-CONFIG", _new_config())
+        writer.writeSdServerConfig(parent, _new_config())
 
         node = parent.find("SD-SERVER-CONFIG")
         assert node is not None
@@ -130,13 +130,13 @@ class TestSdServerConfigWriter:
 
     def test_none_config_emits_no_element(self, writer):
         parent = ET.Element("PARENT")
-        writer.setSdServerConfig(parent, "SD-SERVER-CONFIG", None)
+        writer.writeSdServerConfig(parent, None)
         assert parent.find("SD-SERVER-CONFIG") is None
         assert len(list(parent)) == 0
 
     def test_empty_config_emits_empty_element(self, writer):
         parent = ET.Element("PARENT")
-        writer.setSdServerConfig(parent, "SD-SERVER-CONFIG", SdServerConfig())
+        writer.writeSdServerConfig(parent, SdServerConfig())
         node = parent.find("SD-SERVER-CONFIG")
         assert node is not None
         assert len(list(node)) == 0
@@ -144,7 +144,7 @@ class TestSdServerConfigWriter:
     def test_empty_capability_records_omits_wrapper(self, writer):
         config = _new_config(records=False)
         parent = ET.Element("PARENT")
-        writer.setSdServerConfig(parent, "SD-SERVER-CONFIG", config)
+        writer.writeSdServerConfig(parent, config)
         node = parent.find("SD-SERVER-CONFIG")
         assert node.find("CAPABILITY-RECORDS") is None
         assert [child.tag for child in node] == EXPECTED_CHILD_ORDER[1:]
@@ -164,10 +164,10 @@ class TestSdServerConfigWriter:
 class TestSdServerConfigRoundTrip:
     def test_round_trip_preserves_all_seven_values(self, writer, parser):
         parent = ET.Element("PARENT")
-        writer.setSdServerConfig(parent, "SD-SERVER-CONFIG", _new_config())
+        writer.writeSdServerConfig(parent, _new_config())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-        parsed = parser.getSdServerConfig(root[0], "SD-SERVER-CONFIG")
+        parsed = parser.readSdServerConfig(root[0], SdServerConfig())
 
         assert isinstance(parsed, SdServerConfig)
         records = parsed.getCapabilityRecords()
@@ -198,14 +198,14 @@ class TestSdServerConfigRoundTrip:
         config.setTimestamp(timestamp)
 
         parent = ET.Element("PARENT")
-        writer.setSdServerConfig(parent, "SD-SERVER-CONFIG", config)
+        writer.writeSdServerConfig(parent, config)
         node = parent.find("SD-SERVER-CONFIG")
         assert node.attrib["S"] == "1234"
         assert node.attrib["T"] == "2026-10-03T00:00:00Z"
 
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-        parsed = parser.getSdServerConfig(root[0], "SD-SERVER-CONFIG")
+        parsed = parser.readSdServerConfig(root[0], SdServerConfig())
 
         assert parsed.getChecksum().getValue() == "1234"
         assert parsed.getTimestamp().getValue() == "2026-10-03T00:00:00Z"
@@ -213,11 +213,11 @@ class TestSdServerConfigRoundTrip:
     def test_round_trip_empty_capability_records_yields_empty_list(self, writer, parser):
         config = _new_config(records=False)
         parent = ET.Element("PARENT")
-        writer.setSdServerConfig(parent, "SD-SERVER-CONFIG", config)
+        writer.writeSdServerConfig(parent, config)
         assert parent.find("SD-SERVER-CONFIG/CAPABILITY-RECORDS") is None
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
-        parsed = parser.getSdServerConfig(root[0], "SD-SERVER-CONFIG")
+        parsed = parser.readSdServerConfig(root[0], SdServerConfig())
 
         assert parsed.getCapabilityRecords() == []
         assert parsed.getTtl().getValue() == 10

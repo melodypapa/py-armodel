@@ -54,7 +54,7 @@ def _configuration_with_ranges():
 
 def _write_fifo(configuration):
     parent = ET.Element("PARENT")
-    ARXMLWriterR4_0_3().setFlexrayFifoConfiguration(parent, "FLEXRAY-FIFO-CONFIGURATION", configuration)
+    ARXMLWriterR4_0_3().writeFlexrayFifoConfiguration(parent, configuration)
     return parent
 
 
@@ -107,7 +107,7 @@ class TestWriteFlexrayFifoRange:
 
     def test_round_trip_through_flexray_fifo_configuration(self):
         parent = _write_fifo(_configuration_with_ranges())
-        reloaded = ARXMLParser().getFlexrayFifoConfiguration(_namespaced_first_child(parent), ".")
+        reloaded = ARXMLParser().readFlexrayFifoConfiguration(_namespaced_first_child(parent), FlexrayFifoConfiguration())
 
         assert [child.tag for child in _fifo(_write_fifo(reloaded))] == ["FIFO-DEPTH", "FIFO-RANGES", "MSG-ID-MASK"]
 

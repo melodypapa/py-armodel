@@ -189,6 +189,12 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
           no-SHORT-NAME class uses whole-object `read<Cls>` / `write<Cls>` with
           the tag hardcoded. Fixed-tag setters without a `key` are exempt.
 
+  KEYCOUNT a keyed class-named `get<Cls>` / `set<Cls>` helper whose `key` is
+           the same literal tag at every repo-wide call site is a fixed tag in
+           disguise: drop `key`, hardcode the tag and use `read<Cls>` /
+           `write<Cls>` (Rule 0037). Genuine multi-tag helpers, dispatchers,
+           and generic `ChildElement*` leaf helpers stay silent.
+
   XSD-REMOVED
            every `atp.Status="removed"` element of the class's XSD group is a
            **legacy member that must be modeled** (Rule 0015/0019): the release
@@ -2375,6 +2381,101 @@ def check_keyed(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, Lis
         rep.ok("KEYED", "no keyed get/set helper on short-name class %s" % cls)
 
 
+POLYMORPHIC_TAG_DISPATCHERS = frozenset({"TransportProtocolConfiguration"})
+
+
+def _literal_key(node: Optional[ast.expr]) -> Optional[str]:
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    return None
+
+
+@lru_cache(maxsize=None)
+def _keycount_hits() -> Dict[str, List[str]]:
+    """Rule 0037 / KEYCOUNT: single-literal-key class helpers, by class name."""
+    shapes = _method_shapes()
+    class_names = set(_model_base_map()) - POLYMORPHIC_TAG_DISPATCHERS
+    keyed: Dict[str, Tuple[str, str, int]] = {}
+    for name, places in shapes.items():
+        mm = re.match(r"^(get|set)([A-Z]\w+)$", name)
+        if not mm or mm.group(2) not in class_names:
+            continue
+        for shape in places:
+            annotations = shape.annotations + ("",) * len(shape.params)
+            if any(_is_tag_key(param, ann) for param, ann in zip(shape.params, annotations)):
+                keyed[name] = (mm.group(1), mm.group(2), shape.params.index("key"))
+                break
+    if not keyed:
+        return {}
+    calls: Dict[str, List[Optional[str]]] = {}
+    for path in _REPO_ROOT.rglob("*.py"):
+        if any(part in (".venv", "build", ".git", "__pycache__") for part in path.parts):
+            continue
+        try:
+            text = read(path)
+        except (OSError, UnicodeError):
+            continue
+        if not any(name + "(" in text for name in keyed):
+            continue
+        try:
+            tree = ast.parse(text)
+        except SyntaxError:
+            continue
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call):
+                continue
+            func = node.func
+            called = func.attr if isinstance(func, ast.Attribute) else (func.id if isinstance(func, ast.Name) else None)
+            if called not in keyed:
+                continue
+            prefix, _, key_pos = keyed[called]
+            required = len(shapes[called][0].params) - 1
+            if len(node.args) < required or key_pos >= len(shapes[called][0].params):
+                continue
+            actual = _literal_key(node.args[key_pos]) if key_pos < len(node.args) else None
+            if actual is None:
+                for kw in node.keywords:
+                    if kw.arg == "key":
+                        actual = _literal_key(kw.value)
+            calls.setdefault(called, []).append(actual)
+    hits: Dict[str, List[str]] = {}
+    for name, (prefix, cls, _) in sorted(keyed.items()):
+        keys = calls.get(name)
+        if not keys or any(tag is None for tag in keys) or len(set(keys)) != 1:
+            continue
+        tag = keys[0]
+        if prefix == "set":
+            hint = '%s (%s) uses the single literal key "%s" at every call site — drop key, hardcode the tag and rename to write%s (Rule 0037)' % (
+                name,
+                _shape_where(shapes[name]),
+                tag,
+                cls,
+            )
+        else:
+            hint = '%s (%s) uses the single literal key "%s" at every call site — drop key, hardcode the tag and rename to read%s(element, %s()) (Rule 0037)' % (
+                name,
+                _shape_where(shapes[name]),
+                tag,
+                cls,
+                cls,
+            )
+        hits.setdefault(cls, []).append(hint)
+    return hits
+
+
+def check_keycount(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, List[str]]] = None) -> None:
+    """Rule 0037 / KEYCOUNT: a single literal key is a fixed tag, not a dispatch key."""
+    if enum:
+        rep.ok("KEYCOUNT", "enum — no keyed helper")
+        return
+    hits = (index if index is not None else _keycount_hits()).get(cls, [])
+    if hits:
+        for hint in hits:
+            rep.fail("KEYCOUNT", hint)
+    else:
+        rep.ok("KEYCOUNT", "no single-literal-key get/set helper on %s" % cls)
+
+
 def check_write_order(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
     """Rule 0001.11: writer XML emission order must follow the XSD group sequence."""
     if enum:
@@ -3337,6 +3438,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_parent(rep, cls, enum)
     check_dispatch(rep, cls, enum)
     check_keyed(rep, cls, enum)
+    check_keycount(rep, cls, enum)
     check_write_order(rep, cls, enum, blk_lines)
     check_xsd_members(rep, cls, enum, blk_lines)
     check_xsd_removed(rep, cls, node, enum, blk_lines)

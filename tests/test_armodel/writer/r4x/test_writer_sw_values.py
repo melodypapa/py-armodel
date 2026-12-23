@@ -49,7 +49,7 @@ def _build_sw_values():
 
 def test_write_sw_values_full(writer):
     parent = _parent()
-    writer.setSwValues(parent, "SW-VALUES-PHYS", _build_sw_values())
+    writer.writeSwValues(parent, _build_sw_values())
 
     tag = parent.find("SW-VALUES-PHYS")
     assert tag is not None
@@ -68,7 +68,7 @@ def test_write_sw_values_full(writer):
 
 def test_write_sw_values_empty(writer):
     parent = _parent()
-    writer.setSwValues(parent, "SW-VALUES-PHYS", SwValues())
+    writer.writeSwValues(parent, SwValues())
 
     tag = parent.find("SW-VALUES-PHYS")
     assert tag is not None
@@ -81,13 +81,13 @@ def test_write_sw_values_empty(writer):
 
 def test_sw_values_round_trip(writer):
     parent = _parent()
-    writer.setSwValues(parent, "SW-VALUES-PHYS", _build_sw_values())
+    writer.writeSwValues(parent, _build_sw_values())
 
     xml_text = ET.tostring(parent, encoding="unicode")
     reparsed = ET.fromstring(xml_text.replace("PARENT", "PARENT xmlns='%s'" % NS, 1))
 
     parser = ARXMLParser()
-    reloaded = parser.getSwValues(reparsed, "SW-VALUES-PHYS")
+    reloaded = parser.readSwValues(reparsed, SwValues())
     assert reloaded is not None
     assert [float(v.getValue()) for v in reloaded.getVs()] == [1.5, 2.5]
     assert [float(vf.getValue()) for vf in reloaded.getVfs()] == [0.25]
@@ -106,13 +106,13 @@ def test_sw_values_round_trip_with_vg(writer):
     vg_contents.addV(Numerical().setValue("9.5"))
     vg.setVgContents(vg_contents)
     sw_values.setVg(vg)
-    writer.setSwValues(parent, "SW-VALUES-PHYS", sw_values)
+    writer.writeSwValues(parent, sw_values)
 
     xml_text = ET.tostring(parent, encoding="unicode")
     reparsed = ET.fromstring(xml_text.replace("PARENT", "PARENT xmlns='%s'" % NS, 1))
 
     parser = ARXMLParser()
-    reloaded = parser.getSwValues(reparsed, "SW-VALUES-PHYS")
+    reloaded = parser.readSwValues(reparsed, SwValues())
     assert reloaded is not None
     assert reloaded.getVg() is not None
     assert reloaded.getVg().getVgContents() is not None

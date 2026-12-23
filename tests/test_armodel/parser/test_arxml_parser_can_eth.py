@@ -20,6 +20,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
+from armodel.models import CanControllerFdConfigurationRequirements, CouplingPortDetails
 from tests.test_armodel.parser._helpers import _autosar_root, _snip
 
 # ==================== CanControllerFdConfiguration ====================
@@ -72,7 +73,7 @@ class TestCanControllerFdConfigurationRequirements:
 
     def test_returns_none_when_child_absent(self, parser):
         element = _snip("<OTHER/>")
-        result = parser.getCanControllerFdConfigurationRequirements(element, "CAN-CONTROLLER-FD-REQUIREMENTS")
+        result = parser.readCanControllerFdConfigurationRequirements(element, CanControllerFdConfigurationRequirements())
         assert result is None
 
     def test_sets_all_fields(self, parser):
@@ -89,7 +90,7 @@ class TestCanControllerFdConfigurationRequirements:
             "<TX-BIT-RATE-SWITCH>true</TX-BIT-RATE-SWITCH>"
             "</CAN-CONTROLLER-FD-REQUIREMENTS>"
         )
-        result = parser.getCanControllerFdConfigurationRequirements(element, "CAN-CONTROLLER-FD-REQUIREMENTS")
+        result = parser.readCanControllerFdConfigurationRequirements(element, CanControllerFdConfigurationRequirements())
         assert result is not None
         assert result.getMaxNumberOfTimeQuantaPerBit().getValue() == 32
         assert result.getMaxSamplePoint().getValue() == 0.8
@@ -422,7 +423,7 @@ class TestGetCouplingPortDetails:
 
     def test_returns_none_when_child_absent(self, parser):
         element = _snip("<OTHER/>")
-        result = parser.getCouplingPortDetails(element, "COUPLING-PORT-DETAILS")
+        result = parser.readCouplingPortDetails(element, CouplingPortDetails())
         assert result is None
 
     def test_reads_full_details(self, parser):
@@ -447,7 +448,7 @@ class TestGetCouplingPortDetails:
             "</LAST-EGRESS-SCHEDULER-REF>"
             "</COUPLING-PORT-DETAILS>"
         )
-        result = parser.getCouplingPortDetails(element, "COUPLING-PORT-DETAILS")
+        result = parser.readCouplingPortDetails(element, CouplingPortDetails())
         assert isinstance(result, CouplingPortDetails)
         assert len(result.getCouplingPortStructuralElements()) == 1
         assert len(result.getEthernetPriorityRegenerations()) == 1

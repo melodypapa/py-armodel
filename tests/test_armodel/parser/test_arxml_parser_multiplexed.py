@@ -16,6 +16,7 @@ by ``conftest.py``; helper functions (``_snip``, ``_autosar_root``) live in
 import logging
 from unittest.mock import MagicMock
 
+from armodel.models import BufferProperties, SecureCommunicationProps, TargetIPduRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ByteOrderEnum
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import SecuredPduHeaderEnum
 from tests.test_armodel.parser._helpers import _autosar_root, _snip
@@ -599,7 +600,7 @@ class TestPduAndSecureCommunication:
             "<MESSAGE-LINK-LENGTH>8</MESSAGE-LINK-LENGTH>"
             "</SECURE-COMMUNICATION-PROPS>"
         )
-        result = parser.getSecureCommunicationProps(element, "SECURE-COMMUNICATION-PROPS")
+        result = parser.readSecureCommunicationProps(element, SecureCommunicationProps())
         assert result is not None
         assert result.getAuthDataFreshnessLength().getValue() == 16
         assert result.getMessageLinkLength().getValue() == 8
@@ -614,7 +615,7 @@ class TestPduAndSecureCommunication:
 class TestBufferProperties:
     def test_getBufferProperties_reads_header_length_and_in_place(self, parser):
         element = _snip("<BUFFER-PROPERTIES>" "<HEADER-LENGTH>8</HEADER-LENGTH>" "<IN-PLACE>true</IN-PLACE>" "</BUFFER-PROPERTIES>")
-        props = parser.getBufferProperties(element, "BUFFER-PROPERTIES")
+        props = parser.readBufferProperties(element, BufferProperties())
 
         assert props.getHeaderLength().getValue() == 8
         assert props.getInPlace().getValue() is True
@@ -631,8 +632,8 @@ class TestBufferProperties:
 
 class TestTargetIPduRef:
     def test_getTargetIPduRef_with_child(self, parser):
-        element = _snip("<TARGET-I-PDU-REF>" '<TARGET-I-PDU-REF DEST="I-PDU">/ipdu</TARGET-I-PDU-REF>' "</TARGET-I-PDU-REF>")
-        result = parser.getTargetIPduRef(element, "TARGET-I-PDU-REF")
+        element = _snip('<TARGET-I-PDU><TARGET-I-PDU-REF DEST="I-PDU">/ipdu</TARGET-I-PDU-REF></TARGET-I-PDU>')
+        result = parser.readTargetIPduRef(element, TargetIPduRef())
         assert result is not None
         assert result.getTargetIPduRef().getValue() == "/ipdu"
 

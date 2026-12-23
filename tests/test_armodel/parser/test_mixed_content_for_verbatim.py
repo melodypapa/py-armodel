@@ -2,19 +2,20 @@
 
 import xml.etree.ElementTree as ET
 
+from armodel.models import MultiLanguageVerbatim
 from armodel.models.M2.MSR.Documentation.TextModel.InlineTextElements import Br, EmphasisText, Tt, Xref
 from armodel.parser.arxml_parser import ARXMLParser
 
 _L5_WITH_CHILDREN = (
     '<ROOT xmlns="http://autosar.org/schema/r4.0">'
-    "<MULTI-LANGUAGE-VERBATIM>"
+    "<VERBATIM>"
     '<L-5 L="EN">verbatim text'
     "<BR/>"
     '<E COLOR="blue">emphasized verbatim</E>'
     "<TT>technical term</TT>"
     "<XREF/>"
     "</L-5>"
-    "</MULTI-LANGUAGE-VERBATIM>"
+    "</VERBATIM>"
     "</ROOT>"
 )
 
@@ -25,7 +26,7 @@ class TestMixedContentForVerbatimParser:
         parser = ARXMLParser()
         element = ET.fromstring(_L5_WITH_CHILDREN)
 
-        verbatim = parser.getMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM")
+        verbatim = parser.readMultiLanguageVerbatim(element, MultiLanguageVerbatim())
 
         assert verbatim is not None
         l5 = verbatim.getL5s()[0]
@@ -38,9 +39,9 @@ class TestMixedContentForVerbatimParser:
 
     def test_read_l5_without_mixed_content_children(self):
         parser = ARXMLParser()
-        element = ET.fromstring('<ROOT xmlns="http://autosar.org/schema/r4.0">' "<MULTI-LANGUAGE-VERBATIM>" '<L-5 L="DE">plain verbatim</L-5>' "</MULTI-LANGUAGE-VERBATIM>" "</ROOT>")
+        element = ET.fromstring('<ROOT xmlns="http://autosar.org/schema/r4.0">' "<VERBATIM>" '<L-5 L="DE">plain verbatim</L-5>' "</VERBATIM>" "</ROOT>")
 
-        verbatim = parser.getMultiLanguageVerbatim(element, "MULTI-LANGUAGE-VERBATIM")
+        verbatim = parser.readMultiLanguageVerbatim(element, MultiLanguageVerbatim())
 
         l5 = verbatim.getL5s()[0]
         assert l5.getValue() == "plain verbatim"
@@ -54,7 +55,7 @@ class TestMixedContentForVerbatimParser:
         parser = ARXMLParser()
         element = ET.fromstring('<ROOT xmlns="http://autosar.org/schema/r4.0">' "<VERBATIM>" '<L-5 L="EN">verbatim text<TT>technical term</TT></L-5>' "</VERBATIM>" "</ROOT>")
 
-        verbatim = parser.getMultiLanguageVerbatim(element, "VERBATIM")
+        verbatim = parser.readMultiLanguageVerbatim(element, MultiLanguageVerbatim())
 
         l5 = verbatim.getL5s()[0]
         assert l5.getTt() is not None

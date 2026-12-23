@@ -76,7 +76,7 @@ def _full_configuration():
 
 def _write_fifo(configuration):
     parent = ET.Element("PARENT")
-    ARXMLWriterR4_0_3().setFlexrayFifoConfiguration(parent, "FLEXRAY-FIFO-CONFIGURATION", configuration)
+    ARXMLWriterR4_0_3().writeFlexrayFifoConfiguration(parent, configuration)
     return parent
 
 
@@ -141,7 +141,7 @@ class TestWriteFlexrayFifoConfiguration:
         assert len(fifo) == 0
 
     def test_round_trip_through_flexray_fifo_configuration(self):
-        reloaded = ARXMLParser().getFlexrayFifoConfiguration(_namespaced_first_child(_write_fifo(_full_configuration())), ".")
+        reloaded = ARXMLParser().readFlexrayFifoConfiguration(_namespaced_first_child(_write_fifo(_full_configuration())), FlexrayFifoConfiguration())
 
         assert [child.tag for child in _fifo(_write_fifo(reloaded))] == XSD_CHILD_ORDER
 

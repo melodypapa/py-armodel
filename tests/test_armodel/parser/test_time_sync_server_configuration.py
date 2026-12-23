@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from armodel.models import AUTOSAR
+from armodel.models import AUTOSAR, TimeSynchronization
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "http://autosar.org/schema/r4.0"
@@ -37,7 +37,7 @@ class TestReadTimeSyncServerConfiguration:
         root = _root(
             "<PRIORITY>7</PRIORITY>" "<SYNC-INTERVAL>1.0</SYNC-INTERVAL>" "<TIME-SYNC-SERVER-IDENTIFIER>srv-1</TIME-SYNC-SERVER-IDENTIFIER>" "<TIME-SYNC-TECHNOLOGY>NTP--RFC-958</TIME-SYNC-TECHNOLOGY>"
         )
-        sync = ARXMLParser().getTimeSynchronization(root, "TIME-SYNCHRONIZATION")
+        sync = ARXMLParser().readTimeSynchronization(root, TimeSynchronization())
         assert sync is not None
         server = sync.getTimeSyncServer()
         assert server is not None
@@ -49,7 +49,7 @@ class TestReadTimeSyncServerConfiguration:
 
     def test_read_empty_server_yields_none_attributes(self):
         root = _root("")
-        sync = ARXMLParser().getTimeSynchronization(root, "TIME-SYNCHRONIZATION")
+        sync = ARXMLParser().readTimeSynchronization(root, TimeSynchronization())
         assert sync is not None
         server = sync.getTimeSyncServer()
         assert server is not None
@@ -65,7 +65,7 @@ class TestReadTimeSynchronization:
         root = _client_root(
             "<ORDERED-MASTER-LIST><ORDERED-MASTER><INDEX>1</INDEX><TIME-SYNC-SERVER-REF>/Pkg/Srv</TIME-SYNC-SERVER-REF></ORDERED-MASTER></ORDERED-MASTER-LIST><TIME-SYNC-TECHNOLOGY>NTP--RFC-958</TIME-SYNC-TECHNOLOGY>"
         )
-        sync = ARXMLParser().getTimeSynchronization(root, "TIME-SYNCHRONIZATION")
+        sync = ARXMLParser().readTimeSynchronization(root, TimeSynchronization())
         assert sync is not None
         client = sync.getTimeSyncClient()
         assert client is not None
@@ -77,7 +77,7 @@ class TestReadTimeSynchronization:
 
     def test_read_empty_client_yields_none_attributes(self):
         root = _client_root("")
-        sync = ARXMLParser().getTimeSynchronization(root, "TIME-SYNCHRONIZATION")
+        sync = ARXMLParser().readTimeSynchronization(root, TimeSynchronization())
         assert sync is not None
         client = sync.getTimeSyncClient()
         assert client is not None
@@ -86,7 +86,7 @@ class TestReadTimeSynchronization:
 
     def test_read_empty_time_synchronization_yields_no_children(self):
         root = ET.fromstring("<PARENT xmlns='%s'><TIME-SYNCHRONIZATION></TIME-SYNCHRONIZATION></PARENT>" % NS)
-        sync = ARXMLParser().getTimeSynchronization(root, "TIME-SYNCHRONIZATION")
+        sync = ARXMLParser().readTimeSynchronization(root, TimeSynchronization())
         assert sync is not None
         assert sync.getTimeSyncClient() is None
         assert sync.getTimeSyncServer() is None

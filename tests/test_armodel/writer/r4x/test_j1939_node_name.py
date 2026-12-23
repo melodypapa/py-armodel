@@ -56,7 +56,7 @@ def _new_node_name():
 class TestWriteJ1939NodeName:
     def test_write_field_values(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setJ1939NodeName(parent, "NODE-NAME", _new_node_name())
+        ARXMLWriterR4_0_3().writeJ1939NodeName(parent, _new_node_name())
         node = parent.find("NODE-NAME")
         assert node is not None
         assert node.find("ARBITRARY-ADDRESS-CAPABLE").text == "true"
@@ -71,22 +71,22 @@ class TestWriteJ1939NodeName:
 
     def test_write_s_t_attributes(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setJ1939NodeName(parent, "NODE-NAME", _new_node_name())
+        ARXMLWriterR4_0_3().writeJ1939NodeName(parent, _new_node_name())
         node = parent.find("NODE-NAME")
         assert node.attrib["S"] == "42"
 
     def test_write_none_emits_nothing(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setJ1939NodeName(parent, "NODE-NAME", None)
+        ARXMLWriterR4_0_3().writeJ1939NodeName(parent, None)
         assert parent.find("NODE-NAME") is None
 
     def test_round_trip_preserves_field_values_and_s_t(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setJ1939NodeName(parent, "NODE-NAME", _new_node_name())
+        ARXMLWriterR4_0_3().writeJ1939NodeName(parent, _new_node_name())
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
 
-        parsed = ARXMLParser().getJ1939NodeName(root[0], "NODE-NAME")
+        parsed = ARXMLParser().readJ1939NodeName(root[0], J1939NodeName())
         assert parsed is not None
         assert parsed.getChecksum().getValue() == "42"
         assert parsed.getArbitraryAddressCapable().getValue() is True

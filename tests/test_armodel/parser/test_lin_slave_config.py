@@ -53,11 +53,11 @@ _ST_IDENT = (
 class TestGetLinSlaveConfig:
     def test_returns_none_when_child_absent(self, parser):
         element = _snip("<OTHER/>")
-        assert parser.getLinSlaveConfig(element, "LIN-SLAVE-CONFIG") is None
+        assert parser.readLinSlaveConfig(element, LinSlaveConfig()) is None
 
     def test_reads_all_fields(self, parser):
         element = _snip(_FULL)
-        config = parser.getLinSlaveConfig(element, "LIN-SLAVE-CONFIG")
+        config = parser.readLinSlaveConfig(element, LinSlaveConfig())
 
         assert isinstance(config, LinSlaveConfig)
         assert config.getConfiguredNad().getValue() == 3
@@ -90,7 +90,7 @@ class TestGetLinSlaveConfig:
 
     def test_empty_wrapper_lists_yield_empty_lists(self, parser):
         element = _snip("<LIN-SLAVE-CONFIG><LIN-CONFIGURABLE-FRAMES/><LIN-ORDERED-CONFIGURABLE-FRAMES/></LIN-SLAVE-CONFIG>")
-        config = parser.getLinSlaveConfig(element, "LIN-SLAVE-CONFIG")
+        config = parser.readLinSlaveConfig(element, LinSlaveConfig())
 
         assert isinstance(config, LinSlaveConfig)
         assert config.getLinConfigurableFrames() == []
@@ -99,21 +99,21 @@ class TestGetLinSlaveConfig:
 
     def test_reads_inherited_checksum_and_timestamp(self, parser):
         element = _snip(_ST_CONFIG)
-        config = parser.getLinSlaveConfig(element, "LIN-SLAVE-CONFIG")
+        config = parser.readLinSlaveConfig(element, LinSlaveConfig())
 
         assert config.getChecksum().getValue() == "chk-1"
         assert config.getTimestamp().getValue() == "2009-07-23T13:38:00Z"
 
     def test_reads_config_without_st_attributes_to_none(self, parser):
         element = _snip(_FULL)
-        config = parser.getLinSlaveConfig(element, "LIN-SLAVE-CONFIG")
+        config = parser.readLinSlaveConfig(element, LinSlaveConfig())
 
         assert config.getChecksum() is None
         assert config.getTimestamp() is None
 
     def test_reads_ident_referrable_payload(self, parser):
         element = _snip(_ST_IDENT)
-        config = parser.getLinSlaveConfig(element, "LIN-SLAVE-CONFIG")
+        config = parser.readLinSlaveConfig(element, LinSlaveConfig())
 
         ident = config.getIdent()
         assert isinstance(ident, LinSlaveConfigIdent)

@@ -178,7 +178,7 @@ class TestSetMemorySectionOptions:
     def test_set_memory_section_options_empty(self, writer):
         section = MemorySection(AUTOSAR.getInstance(), "Sec")
         parent = _parent()
-        writer.setMemorySectionOptions(parent, section.getOptions())
+        writer.writeMemorySectionOptions(parent, section.getOptions())
         assert len(parent) == 0
 
     def test_set_memory_section_options_with_values(self, writer):
@@ -186,7 +186,7 @@ class TestSetMemorySectionOptions:
         section.addOption(Identifier().setValue("OPT1"))
         section.addOption(Identifier().setValue("OPT2"))
         parent = _parent()
-        writer.setMemorySectionOptions(parent, section.getOptions())
+        writer.writeMemorySectionOptions(parent, section.getOptions())
         assert len(parent) == 1
         options_tag = parent[0]
         assert options_tag.tag == "OPTIONS"
@@ -382,7 +382,7 @@ class TestWriteEndToEndDescriptionDataIds:
 class TestSetEndToEndDescription:
     def test_set_e2e_description_none(self, writer):
         parent = _parent()
-        writer.setEndToEndDescription(parent, "KEY", None)
+        writer.writeEndToEndDescription(parent, None)
         assert len(parent) == 0
 
     def test_set_e2e_description_with_value(self, writer):
@@ -395,7 +395,7 @@ class TestSetEndToEndDescription:
         desc.setCrcOffset(_make_positive_int("0"))
         desc.setCounterOffset(_make_positive_int("4"))
         parent = _parent()
-        writer.setEndToEndDescription(parent, "END-TO-END-PROFILE", desc)
+        writer.writeEndToEndDescription(parent, desc)
         assert len(parent) == 1
         profile = parent[0]
         assert profile.tag == "END-TO-END-PROFILE"

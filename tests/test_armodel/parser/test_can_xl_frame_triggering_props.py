@@ -12,14 +12,14 @@ from tests.test_armodel.parser._helpers import _snip
 class TestGetCanXlFrameTriggeringProps:
     def test_returns_none_when_child_absent(self, parser):
         element = _snip("<OTHER/>")
-        result = parser.getCanXlFrameTriggeringProps(element, "CAN-XL-FRAME-TRIGGERING-PROPS")
+        result = parser.readCanXlFrameTriggeringProps(element, CanXlFrameTriggeringProps())
         assert result is None
 
     def test_returns_props_when_child_present(self, parser):
         element = _snip(
             "<CAN-XL-FRAME-TRIGGERING-PROPS>" "<ACCEPTANCE-FIELD>0</ACCEPTANCE-FIELD>" "<PRIORITY-ID>7</PRIORITY-ID>" "<SDU-TYPE>8</SDU-TYPE>" "<VCID>10</VCID>" "</CAN-XL-FRAME-TRIGGERING-PROPS>"
         )
-        result = parser.getCanXlFrameTriggeringProps(element, "CAN-XL-FRAME-TRIGGERING-PROPS")
+        result = parser.readCanXlFrameTriggeringProps(element, CanXlFrameTriggeringProps())
         assert isinstance(result, CanXlFrameTriggeringProps)
         acceptance = result.getAcceptanceField()
         assert isinstance(acceptance, PositiveInteger)

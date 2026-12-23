@@ -1098,7 +1098,7 @@ class TestWriteScheduleTableEntry:
 
     def test_set_application_entry_none(self, writer):
         parent = _parent()
-        writer.setApplicationEntry(parent, "APP-ENTRY", None)
+        writer.writeApplicationEntry(parent, None)
         assert len(parent) == 0
 
     def test_set_application_entry_full(self, writer):
@@ -1106,7 +1106,7 @@ class TestWriteScheduleTableEntry:
         entry.setDelay(_time("0.02"))
         entry.setFrameTriggeringRef(_ref("FRAME-TRIGGERING", "/ft"))
         parent = _parent()
-        writer.setApplicationEntry(parent, "APPLICATION-ENTRY", entry)
+        writer.writeApplicationEntry(parent, entry)
         ae = parent.find("APPLICATION-ENTRY")
         assert ae is not None
         assert ae.find("DELAY").text == "0.02"
@@ -1229,21 +1229,21 @@ class TestWriteNetworkEndPoint:
 
     def test_set_do_ip_entity_none(self, writer):
         parent = _parent()
-        writer.setDoIpEntity(parent, "DO-IP-ENTITY", None)
+        writer.writeDoIpEntity(parent, None)
         assert len(parent) == 0
 
     def test_set_do_ip_entity_full(self, writer):
         entity = DoIpEntity()
         entity.setDoIpEntityRole(_literal("GATEWAY"))
         parent = _parent()
-        writer.setDoIpEntity(parent, "DO-IP-ENTITY", entity)
+        writer.writeDoIpEntity(parent, entity)
         tag = parent.find("DO-IP-ENTITY")
         assert tag is not None
         assert tag.find("DO-IP-ENTITY-ROLE").text == "GATEWAY"
 
     def test_set_infrastructure_services_none(self, writer):
         parent = _parent()
-        writer.setInfrastructureServices(parent, "INFRASTRUCTURE-SERVICES", None)
+        writer.writeInfrastructureServices(parent, None)
         assert len(parent) == 0
 
     def test_set_infrastructure_services_full(self, writer):
@@ -1252,7 +1252,7 @@ class TestWriteNetworkEndPoint:
         entity.setDoIpEntityRole(_literal("NODE"))
         svc.setDoIpEntity(entity)
         parent = _parent()
-        writer.setInfrastructureServices(parent, "INFRASTRUCTURE-SERVICES", svc)
+        writer.writeInfrastructureServices(parent, svc)
         tag = parent.find("INFRASTRUCTURE-SERVICES")
         assert tag is not None
         assert tag.find("DO-IP-ENTITY") is not None
@@ -1265,13 +1265,13 @@ class TestWriteNetworkEndPoint:
         entity.setDoIpEntityRole(_literal("NODE"))
         svc.setDoIpEntity(entity)
         parent = _parent()
-        writer.setInfrastructureServices(parent, "INFRASTRUCTURE-SERVICES", svc)
+        writer.writeInfrastructureServices(parent, svc)
         inner = ET.tostring(parent).decode("utf-8")
         root = ET.fromstring("<ROOT xmlns='http://autosar.org/schema/r4.0'>%s</ROOT>" % inner)
 
         from armodel.parser.arxml_parser import ARXMLParser
 
-        reloaded = ARXMLParser().getInfrastructureServices(root[0], "INFRASTRUCTURE-SERVICES")
+        reloaded = ARXMLParser().readInfrastructureServices(root[0], InfrastructureServices())
         assert reloaded is not None
         assert reloaded.getChecksum().getValue() == "77"
         assert reloaded.getTimestamp().getValue() == "2024-01-01T00:00:00Z"
@@ -1573,7 +1573,7 @@ class TestWriteConsumedEventGroup:
 
     def test_set_request_response_delay_none(self, writer):
         parent = _parent()
-        writer.setRequestResponseDelay(parent, "RRD", None)
+        writer.writeRequestResponseDelay(parent, None)
         assert len(parent) == 0
 
     def test_set_request_response_delay_full(self, writer):
@@ -1581,7 +1581,7 @@ class TestWriteConsumedEventGroup:
         rrd.setMaxValue(_time("1.0"))
         rrd.setMinValue(_time("0.1"))
         parent = _parent()
-        writer.setRequestResponseDelay(parent, "REQUEST-RESPONSE-DELAY", rrd)
+        writer.writeRequestResponseDelay(parent, rrd)
         tag = parent.find("REQUEST-RESPONSE-DELAY")
         assert tag is not None
         assert tag.find("MAX-VALUE").text == "1.0"
@@ -1609,7 +1609,7 @@ class TestWriteConsumedEventGroup:
 
     def test_set_sd_client_config_none(self, writer):
         parent = _parent()
-        writer.setSdClientConfig(parent, "SD-CLIENT-CONFIG", None)
+        writer.writeSdClientConfig(parent, None)
         assert len(parent) == 0
 
     def test_set_sd_client_config_full(self, writer):
@@ -1624,7 +1624,7 @@ class TestWriteConsumedEventGroup:
         cfg.setRequestResponseDelay(rrd)
         cfg.setTtl(_pos_int("100"))
         parent = _parent()
-        writer.setSdClientConfig(parent, "SD-CLIENT-CONFIG", cfg)
+        writer.writeSdClientConfig(parent, cfg)
         tag = parent.find("SD-CLIENT-CONFIG")
         assert tag is not None
         assert tag.find("CLIENT-SERVICE-MAJOR-VERSION").text == "1"
@@ -1737,7 +1737,7 @@ class TestWriteSocketAddressAppEndpointConsumedServiceInstances:
 class TestWriteEventHandler:
     def test_set_sd_server_config_none(self, writer):
         parent = _parent()
-        writer.setSdServerConfig(parent, "SD-SERVER-CONFIG", None)
+        writer.writeSdServerConfig(parent, None)
         assert len(parent) == 0
 
     def test_set_sd_server_config_full(self, writer):
@@ -1753,7 +1753,7 @@ class TestWriteEventHandler:
         cfg.setServerServiceMinorVersion(_pos_int("1"))
         cfg.setTtl(_pos_int("200"))
         parent = _parent()
-        writer.setSdServerConfig(parent, "SD-SERVER-CONFIG", cfg)
+        writer.writeSdServerConfig(parent, cfg)
         tag = parent.find("SD-SERVER-CONFIG")
         assert tag is not None
         assert tag.find("INITIAL-OFFER-BEHAVIOR") is not None
@@ -1956,7 +1956,7 @@ class TestWriteSocketAddress:
 
     def test_write_soad_config_none(self, writer):
         parent = _parent()
-        writer.setSoAdConfig(parent, "SO-AD-CONFIG", None)
+        writer.writeSoAdConfig(parent, None)
         assert len(parent) == 0
 
     def test_write_soad_config_full(self, writer):
@@ -1967,7 +1967,7 @@ class TestWriteSocketAddress:
         addr = SocketAddress(pkg, "Addr")
         cfg.socketAddresses.append(addr)
         parent = _parent()
-        writer.setSoAdConfig(parent, "SO-AD-CONFIG", cfg)
+        writer.writeSoAdConfig(parent, cfg)
         tag = parent.find("SO-AD-CONFIG")
         assert tag is not None
         assert tag.find("CONNECTION-BUNDLES") is not None
@@ -2132,7 +2132,7 @@ class TestWriteCommunicationCluster:
 class TestWriteAbstractCanCluster:
     def test_set_can_cluster_bus_off_recovery_none(self, writer):
         parent = _parent()
-        writer.setCanClusterBusOffRecovery(parent, "BUS-OFF-RECOVERY", None)
+        writer.writeCanClusterBusOffRecovery(parent, None)
         assert len(parent) == 0
 
     def test_set_can_cluster_bus_off_recovery_full(self, writer):
@@ -2141,7 +2141,7 @@ class TestWriteAbstractCanCluster:
         rec.setBorTimeL1(_time("0.1"))
         rec.setBorTimeL2(_time("0.2"))
         parent = _parent()
-        writer.setCanClusterBusOffRecovery(parent, "BUS-OFF-RECOVERY", rec)
+        writer.writeCanClusterBusOffRecovery(parent, rec)
         tag = parent.find("BUS-OFF-RECOVERY")
         assert tag is not None
         assert tag.find("BOR-COUNTER-L-1-TO-L-2").text == "8"
@@ -2318,7 +2318,7 @@ class TestWriteFlexrayFifoRange:
         fifo_range.setRangeMax(_integer("200"))
         fifo_range.setRangeMin(_integer("100"))
         parent = _parent()
-        writer.setFlexrayFifoRange(parent, "FLEXRAY-FIFO-RANGE", fifo_range)
+        writer.writeFlexrayFifoRange(parent, fifo_range)
         range_el = parent.find("FLEXRAY-FIFO-RANGE")
         assert range_el is not None
         assert range_el.find("RANGE-MAX").text == "200"
@@ -2326,7 +2326,7 @@ class TestWriteFlexrayFifoRange:
 
     def test_write_flexray_fifo_range_none(self, writer):
         parent = _parent()
-        writer.setFlexrayFifoRange(parent, "FLEXRAY-FIFO-RANGE", None)
+        writer.writeFlexrayFifoRange(parent, None)
         assert len(parent) == 0
 
 
@@ -2348,7 +2348,7 @@ class TestWriteFlexrayFifoConfiguration:
         config.setMsgIdMask(_integer("16"))
         config.setMsgIdMatch(_integer("32"))
         parent = _parent()
-        writer.setFlexrayFifoConfiguration(parent, "FLEXRAY-FIFO-CONFIGURATION", config)
+        writer.writeFlexrayFifoConfiguration(parent, config)
         el = parent.find("FLEXRAY-FIFO-CONFIGURATION")
         assert el is not None
         assert el.find("ADMIT-WITHOUT-MESSAGE-ID").text == "true"
@@ -2366,7 +2366,7 @@ class TestWriteFlexrayFifoConfiguration:
 
     def test_write_flexray_fifo_configuration_none(self, writer):
         parent = _parent()
-        writer.setFlexrayFifoConfiguration(parent, "FLEXRAY-FIFO-CONFIGURATION", None)
+        writer.writeFlexrayFifoConfiguration(parent, None)
         assert len(parent) == 0
 
 

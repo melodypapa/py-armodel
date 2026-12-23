@@ -108,7 +108,7 @@ class TestWriteDefaultValueElementDispatch:
         target.setDefaultValue(default_value)
 
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setTargetIPduRef(parent, "TARGET-I-PDU", target)
+        ARXMLWriterR4_0_3().writeTargetIPduRef(parent, target)
 
         elements = parent.findall("TARGET-I-PDU/DEFAULT-VALUE/DEFAULT-VALUE-ELEMENTS/DEFAULT-VALUE-ELEMENT")
         assert len(elements) == 1
