@@ -12079,7 +12079,7 @@ class ARXMLParser(AbstractARXMLParser):
         props.setTcpDelayedAckTimeout(self.getChildElementOptionalTimeValue(element, "TCP-DELAYED-ACK-TIMEOUT"))
         props.setTcpFastRecoveryEnabled(self.getChildElementOptionalBooleanValue(element, "TCP-FAST-RECOVERY-ENABLED"))
         props.setTcpFastRetransmitEnabled(self.getChildElementOptionalBooleanValue(element, "TCP-FAST-RETRANSMIT-ENABLED"))
-        props.setTcpFinWait2Timeout(self.getChildElementOptionalTimeValue(element, "TCP-FIN-WAIT2TIMEOUT"))
+        props.setTcpFinWait2Timeout(self.getChildElementOptionalTimeValue(element, "TCP-FIN-WAIT-2-TIMEOUT"))
         props.setTcpKeepAliveEnabled(self.getChildElementOptionalBooleanValue(element, "TCP-KEEP-ALIVE-ENABLED"))
         props.setTcpKeepAliveInterval(self.getChildElementOptionalTimeValue(element, "TCP-KEEP-ALIVE-INTERVAL"))
         props.setTcpKeepAliveProbesMax(self.getChildElementOptionalPositiveInteger(element, "TCP-KEEP-ALIVE-PROBES-MAX"))
@@ -12546,7 +12546,6 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readDiagnosticServiceInstance(self, element: ET.Element, instance: DiagnosticServiceInstance):
         instance.setAccessPermissionRef(self.getChildElementOptionalRefType(element, "ACCESS-PERMISSION-REF"))
-        instance.setServiceClassRef(self.getChildElementOptionalRefType(element, "SERVICE-CLASS-REF"))
 
     def readDiagnosticCustomServiceClass(self, element: ET.Element, service_class: DiagnosticCustomServiceClass):
         self.logger.debug("Read DiagnosticCustomServiceClass <%s>" % service_class.getShortName())
@@ -15442,7 +15441,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readSomeipTpConfigTpConnections(element, config)
 
     def readIEEE1722TpConfigTpConnectionRefs(self, element: ET.Element, config: IEEE1722TpConfig):
-        for ref in self.getChildElementRefTypeList(element, "TP-CONNECTIONS/IEEE-1722-TP-CONNECTION-REF-CONDITIONAL/IEEE-1722-TP-CONNECTION-REF"):
+        for ref in self.getChildElementRefTypeList(element, "TP-CONNECTIONS/IEEE-1722-TP-CONNECTION-REF-CONDITIONAL/IEE-E-1722-TP-CONNECTION-REF"):
             config.addTpConnectionRef(ref)
 
     def readIEEE1722TpConfig(self, element: ET.Element, config: IEEE1722TpConfig):

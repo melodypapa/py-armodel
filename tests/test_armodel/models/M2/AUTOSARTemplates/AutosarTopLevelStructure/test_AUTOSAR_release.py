@@ -2,6 +2,7 @@
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
+from armodel.release import release_from_schema_location
 
 R4_3_1_DOC = """<?xml version="1.0" encoding="UTF-8"?>
 <AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00044.xsd">
@@ -23,6 +24,15 @@ def test_setSchemaLocation_derives_release():
     document.clear()
     document.setSchemaLocation("http://autosar.org/schema/r4.0 AUTOSAR_00052.xsd")
     assert document.getARRelease() == "R23-11"
+
+
+def test_setSchemaLocation_uses_shared_release_lookup():
+    document = AUTOSAR.getInstance()
+    document.clear()
+    location = "http://autosar.org autosar.xsd"
+    document.setSchemaLocation(location)
+    assert document.getARRelease() == release_from_schema_location(location)
+    assert document.getARRelease() == "3.2.3"
 
 
 def test_clear_resets_release():

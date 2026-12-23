@@ -3,7 +3,7 @@ import re
 import sys
 import xml.etree.cElementTree as ET
 from abc import ABC
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 from xml.dom import minidom
 
 from colorama import Fore
@@ -285,12 +285,51 @@ class AbstractARXMLWriter(ABC):
             child_element.text = value.getText()
         return element
 
+    def _unescape_text_entities(self, xml: str) -> str:
+        parts: List[str] = []
+        index = 0
+        length = len(xml)
+        while index < length:
+            if xml.startswith("<!--", index):
+                end = xml.find("-->", index + 4)
+                end = length if end == -1 else end + 3
+                parts.append(xml[index:end])
+                index = end
+            elif xml.startswith("<![CDATA[", index):
+                end = xml.find("]]>", index + 9)
+                end = length if end == -1 else end + 3
+                parts.append(xml[index:end])
+                index = end
+            elif xml[index] == "<":
+                quote = None
+                cursor = index + 1
+                while cursor < length:
+                    character = xml[cursor]
+                    if quote is not None:
+                        if character == quote:
+                            quote = None
+                    elif character in ("'", '"'):
+                        quote = character
+                    elif character == ">":
+                        cursor += 1
+                        break
+                    cursor += 1
+                parts.append(xml[index:cursor])
+                index = cursor
+            else:
+                end = xml.find("<", index)
+                if end == -1:
+                    end = length
+                text = xml[index:end].replace("&quot;", '"').replace("&apos;", "'")
+                parts.append(text)
+                index = end
+        return "".join(parts)
+
     def patch_xml(self, xml: str) -> str:
         xml = re.sub(r"\<([\w-]+)\/\>", r"<\1></\1>", xml)
 
         if self.options.get("unescape_entities", False):
-            xml = xml.replace("&quot;", '"')
-            xml = xml.replace("&apos;", "'")
+            xml = self._unescape_text_entities(xml)
 
         return xml
 

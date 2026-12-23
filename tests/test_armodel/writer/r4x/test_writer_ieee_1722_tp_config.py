@@ -79,7 +79,7 @@ class TestWriteIEEE1722TpConfig:
         writer.writeIEEE1722TpConfig(parent, config)
         child = parent.find("IEEE-1722-TP-CONFIG")
         assert child.find("COMMUNICATION-CLUSTER-REF").text == "/Clusters/EthCh"
-        refs = child.findall("TP-CONNECTIONS/IEEE-1722-TP-CONNECTION-REF-CONDITIONAL/IEEE-1722-TP-CONNECTION-REF")
+        refs = child.findall("TP-CONNECTIONS/IEEE-1722-TP-CONNECTION-REF-CONDITIONAL/IEE-E-1722-TP-CONNECTION-REF")
         assert len(refs) == 2
         assert refs[0].text == "/Pkgs/CrfConn"
         assert refs[0].get("DEST") == "IEEE-1722-TP-CRF-CONNECTION"

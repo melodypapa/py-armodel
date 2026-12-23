@@ -760,7 +760,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `DIAGNOSTIC-SECURITY-EVENT-REPORTING-MODE-MAPPING` | `writeDiagnosticSecurityEventReportingModeMapping()` | `DiagnosticSecurityEventReportingModeMapping` | R23-11 | R20-11 | correct |
 | `DIAGNOSTIC-SECURITY-LEVEL` | `writeDiagnosticSecurityLevel()` | `DiagnosticSecurityLevel` | R23-11 | 4.2.1 | correct |
 | `DIAGNOSTIC-SERVICE-DATA-MAPPING` | `writeDiagnosticServiceDataMapping()` | `DiagnosticServiceDataMapping` | R23-11 | 4.2.1 | correct |
-| `ACCESS-PERMISSION-REF`, `SERVICE-CLASS-REF` | `writeDiagnosticServiceInstance()` | `DiagnosticServiceInstance` | R23-11 | 4.2.1 | correct |
+| `ACCESS-PERMISSION-REF` | `writeDiagnosticServiceInstance()` | `DiagnosticServiceInstance` | R23-11 | 4.2.1 | correct |
 | `DIAGNOSTIC-SERVICE-SW-MAPPING` | `writeDiagnosticServiceSwMapping()` | `DiagnosticServiceSwMapping` | R23-11 | 4.2.1 | correct |
 | `DIAGNOSTIC-SERVICE-TABLE` | `writeDiagnosticServiceTable()` | `DiagnosticServiceTable` | R23-11 | 4.2.1 | correct |
 | `DIAGNOSTIC-CONNECTIONS` | `writeDiagnosticServiceTableDiagnosticConnectionRefs()` | `DiagnosticServiceTable` | — | 4.2.1 | correct |

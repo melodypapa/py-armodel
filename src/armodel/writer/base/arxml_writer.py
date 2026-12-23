@@ -4512,7 +4512,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "TP-CONNECTIONS")
             for ref in refs:
                 conditional_element = ET.SubElement(child_element, "IEEE-1722-TP-CONNECTION-REF-CONDITIONAL")
-                self.setChildElementOptionalRefType(conditional_element, "IEEE-1722-TP-CONNECTION-REF", ref)
+                self.setChildElementOptionalRefType(conditional_element, "IEE-E-1722-TP-CONNECTION-REF", ref)
 
     def writeIEEE1722TpConfig(self, element: ET.Element, config: IEEE1722TpConfig):
         self.logger.debug("Write IEEE1722TpConfig <%s>" % config.getShortName())
@@ -5524,7 +5524,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalTimeValue(child_element, "TCP-DELAYED-ACK-TIMEOUT", props.getTcpDelayedAckTimeout())
             self.setChildElementOptionalBooleanValue(child_element, "TCP-FAST-RECOVERY-ENABLED", props.getTcpFastRecoveryEnabled())
             self.setChildElementOptionalBooleanValue(child_element, "TCP-FAST-RETRANSMIT-ENABLED", props.getTcpFastRetransmitEnabled())
-            self.setChildElementOptionalTimeValue(child_element, "TCP-FIN-WAIT2TIMEOUT", props.getTcpFinWait2Timeout())
+            self.setChildElementOptionalTimeValue(child_element, "TCP-FIN-WAIT-2-TIMEOUT", props.getTcpFinWait2Timeout())
             self.setChildElementOptionalBooleanValue(child_element, "TCP-KEEP-ALIVE-ENABLED", props.getTcpKeepAliveEnabled())
             self.setChildElementOptionalTimeValue(child_element, "TCP-KEEP-ALIVE-INTERVAL", props.getTcpKeepAliveInterval())
             self.setChildElementOptionalPositiveInteger(child_element, "TCP-KEEP-ALIVE-PROBES-MAX", cast(Integer, props.getTcpKeepAliveProbesMax()))
@@ -9692,7 +9692,6 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeDiagnosticServiceInstance(self, element: ET.Element, instance: DiagnosticServiceInstance):
         self.setChildElementOptionalRefType(element, "ACCESS-PERMISSION-REF", instance.getAccessPermissionRef())
-        self.setChildElementOptionalRefType(element, "SERVICE-CLASS-REF", instance.getServiceClassRef())
 
     def writeDiagnosticCustomServiceClass(self, element: ET.Element, service_class: DiagnosticCustomServiceClass):
         self.logger.debug("Write DiagnosticCustomServiceClass %s" % service_class.getShortName())
@@ -14939,7 +14938,11 @@ class ARXMLWriter(AbstractARXMLWriter):
         elif isinstance(ar_element, EcucModuleConfigurationValues):
             self.writeEcucModuleConfigurationValues(element, ar_element)
         elif isinstance(ar_element, ModuleConfiguration):
-            self.writeModuleConfiguration(element, ar_element)
+            handler = getattr(self, "writeModuleConfiguration", None)
+            if handler is not None:
+                handler(element, ar_element)
+            else:
+                self.notImplemented("Unsupported ModuleConfiguration <%s>" % ar_element.getShortName())
         elif isinstance(ar_element, EcucValueCollection):
             self.writeEcucValueCollection(element, ar_element)
         elif isinstance(ar_element, EthIpProps):
