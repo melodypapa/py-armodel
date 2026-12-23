@@ -1,10 +1,10 @@
-"""Tests for release sniffing, factories and the load/save facade."""
+"""Tests for release sniffing and the parser/writer factories."""
 
 import logging
 
 import pytest
 
-from armodel.factory import ARXMLParserFactory, ARXMLWriterFactory, load
+from armodel.factory import ARXMLParserFactory, ARXMLWriterFactory
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.parser.arxml_parser_r4_3_1 import ARXMLParserR4_3_1
@@ -141,13 +141,21 @@ def test_factory_selects_from_the_file(tmp_path):
     assert isinstance(ARXMLParserFactory.create_from_file(path), ARXMLParserR4_3_1)
 
 
-def test_facade_load_records_release_and_writer_matches(tmp_path):
+def test_load_records_release_and_writer_matches(tmp_path):
     path = str(_write(tmp_path, "a.arxml", VALID_R4_3_1))
     document = AUTOSAR.getInstance()
     document.clear()
-    load(path, document)
+    ARXMLParserFactory.load(path, document)
     assert document.getARRelease() == "4.3.1"
     assert isinstance(ARXMLWriterFactory.create_for_document(document), ARXMLWriterR4_3_1)
+
+
+def test_load_uses_the_singleton_when_document_is_omitted(tmp_path):
+    path = str(_write(tmp_path, "a.arxml", VALID_R4_3_1))
+    document = AUTOSAR.getInstance()
+    document.clear()
+    assert ARXMLParserFactory.load(path) is document
+    assert document.getARRelease() == "4.3.1"
 
 
 def test_load_keeps_xsd_validation(tmp_path):
@@ -155,4 +163,13 @@ def test_load_keeps_xsd_validation(tmp_path):
     document = AUTOSAR.getInstance()
     document.clear()
     with pytest.raises(ValueError, match="failed schema validation"):
-        load(path, document)
+        ARXMLParserFactory.load(path, document)
+
+
+def test_save_picks_the_writer_from_the_document_release(tmp_path):
+    document = AUTOSAR.getInstance()
+    document.clear()
+    document.setARRelease("4.3.1")
+    target = tmp_path / "a.arxml"
+    ARXMLWriterFactory.save(str(target), document)
+    assert "AUTOSAR_00044.xsd" in target.read_text(encoding="utf-8")

@@ -251,16 +251,16 @@ same `readXxx` / `writeXxx` method for the members that differ:
 - `armodel.writer.r4x.arxml_writer_r4_3_1.ARXMLWriterR4_3_1`
 
 The release normally comes from the ARXML document's `xsi:schemaLocation` (or `setARRelease()`).
-Use the factory or the facade:
+Use the factories:
 
 ```python
-from armodel.factory import load, save
+from armodel.factory import ARXMLParserFactory, ARXMLWriterFactory
 
-document = load("input.arxml")   # sniffs xsi:schemaLocation, picks the reader
-save("output.arxml", document)   # picks the writer from the document release
+document = ARXMLParserFactory.load("input.arxml")   # sniffs xsi:schemaLocation, picks the reader
+ARXMLWriterFactory.save("output.arxml", document)   # picks the writer from the document release
 ```
 
-`load()` keeps XSD validation: `_validateARXML` still validates the bytes against the
+`ARXMLParserFactory.load()` keeps XSD validation: `_validateARXML` still validates the bytes against the
 schema detected from the file. An unknown or missing release falls back to the base
 (R23-11) parser and, for writing, `ARXMLWriterFactory` falls back by release order:
 at or after R23-11 uses `ARXMLWriterR23_11`, at or after 4.3.1 uses

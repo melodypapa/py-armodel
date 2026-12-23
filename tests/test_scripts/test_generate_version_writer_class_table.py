@@ -5,7 +5,7 @@ from xml.etree import ElementTree as ET
 
 import pytest
 
-from armodel.factory import _WRITERS, ARXMLWriterFactory
+from armodel.factory import ARXMLWriterFactory
 from armodel.release import RELEASES
 from scripts import generate_version_writer_class_table as generator
 
@@ -87,7 +87,7 @@ def test_render_is_deterministic():
 def test_columns_follow_the_writer_factory():
     releases = [release for release, _leaf in generator.VERSION_WRITERS]
     # 3.0.0 is a factory alias for the 3.0.7 schema, not a release of its own.
-    assert set(_WRITERS) - set(releases) == {"3.0.0"}
+    assert set(ARXMLWriterFactory._WRITERS) - set(releases) == {"3.0.0"}
     assert releases == sorted(releases, key=RELEASES.index)
     chains = generator.writer_chains()
     assert list(chains) == releases
