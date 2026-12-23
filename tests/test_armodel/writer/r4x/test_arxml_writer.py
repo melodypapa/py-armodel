@@ -681,7 +681,7 @@ class TestARXMLWriterLanguageSpecificMethods:
         text.setL("EN")
         text.setValue("Plain text")
 
-        writer.setLPlainText(parent, text)
+        writer.setLPlainText(parent, "L-10", text)
 
         assert len(parent) == 1
         child = parent[0]

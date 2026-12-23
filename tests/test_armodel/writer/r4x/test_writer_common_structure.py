@@ -915,13 +915,13 @@ class TestSetAnnotations:
     def test_with_annotations(self, writer):
         parent = _parent()
         ann = Annotation()
-        writer.setAnnotations(parent, [ann])
+        writer.setAnnotations(parent, "ANNOTATIONS", [ann])
         assert parent[0].tag == "ANNOTATIONS"
         assert parent[0][0].tag == "ANNOTATION"
 
     def test_empty(self, writer):
         parent = _parent()
-        writer.setAnnotations(parent, [])
+        writer.setAnnotations(parent, "ANNOTATIONS", [])
         assert len(parent) == 0
 
 

@@ -1,6 +1,6 @@
 # Parser/Writer Naming Conventions
 
-Source of truth: `src/armodel/parser/arxml_parser.py` (1051 methods), `src/armodel/writer/base/arxml_writer.py` (1054 methods), and their abstract bases `parser/abstract_arxml_parser.py` / `writer/abstract_arxml_writer.py`. Statistics and deviations below were derived from a static scan of the current tree.
+Source of truth: `src/armodel/parser/arxml_parser.py` (1966 methods), `src/armodel/writer/base/arxml_writer.py` (1978 methods), their dispatch tables `src/armodel/writer/base/writer_dispatch.py`, and their abstract bases `parser/abstract_arxml_parser.py` / `writer/abstract_arxml_writer.py`. Statistics and deviations below were derived from a static scan of the current tree.
 
 ## 1. Method-Naming Matrix
 
@@ -28,8 +28,8 @@ Source of truth: `src/armodel/parser/arxml_parser.py` (1051 methods), `src/armod
 
 ### 1.3 Composite helpers
 
-- Parser `get<Name>(element, key) -> Optional[Model]`: finds child `key`; if present, constructs the model object (see §2 for the short-name argument) and returns it, otherwise returns `None`. Example: `getInfrastructureServices(element, key)` (parser:6901).
-- Writer `set<Name>(element, key, value)`: if `value is None`, writes nothing; otherwise creates `ET.SubElement(element, key)` and fills it. Example: `setInfrastructureServices(element, key, services)` (writer:7210).
+- Parser `get<Name>(element, key) -> Optional[Model]`: finds child `key`; if present, constructs the model object (see §2 for the short-name argument) and returns it, otherwise returns `None`. Example: `getShortNameFragments(element, key)` (parser:2759).
+- Writer `set<Name>(element, key, value)`: if `value is None`, writes nothing; otherwise creates `ET.SubElement(element, key)` and fills it. Example: `setShortNameFragments(element, key, fragments)` (writer:2342).
 - Naming is mirrored: `getDoIpEntity` ↔ `setDoIpEntity`, `getCouplingPortDetails` ↔ `setCouplingPortDetails`, etc.
 - Keyed helpers are reserved for classes with **no** SHORT-NAME whose XML tag varies or is caller-selected (Rule 0037). A no-SHORT-NAME class emitted under one fixed tag uses the whole-object `read<Cls>` / `write<Cls>` pair with the tag hardcoded in the writer.
 
@@ -140,13 +140,13 @@ Mirror image of the writer: `readC(element, instance)` calls `readIdentifiable` 
 
 ### 3.3 Polymorphic dispatch
 
-- **Writer**: isinstance chains at the container level — `writePPortComSpec` ([writer](../../src/armodel/writer/base/arxml_writer.py)), `writeEcuInstanceCommControllers` ([writer](../../src/armodel/writer/base/arxml_writer.py)), `writeEthernetCommunicationControllerCouplingPorts` ([writer](../../src/armodel/writer/base/arxml_writer.py)), communication-connector ports ([writer](../../src/armodel/writer/base/arxml_writer.py)). Unknown types hit `notImplemented` (warning, not exception).
-- **Parser**: XML tag-name dispatch that mirrors the writer branch-for-branch — `readEcuInstanceCommControllers` ([parser](../../src/armodel/parser/arxml_parser.py)), coupling ports ([parser](../../src/armodel/parser/arxml_parser.py)), communication connectors ([parser](../../src/armodel/parser/arxml_parser.py)). Unknown tags hit `notImplemented`.
-- **Symmetry requirement**: every isinstance branch in a writer must have a tag-name counterpart in the parser, and vice versa.
+- **Writer**: class-to-writer registry tables in [writer_dispatch.py](../../src/armodel/writer/base/writer_dispatch.py) (`AR_PACKAGE_ELEMENT_WRITERS`, `AR_PACKAGE_ELEMENT_REST_WRITERS`, `DIAGNOSTIC_ELEMENT_WRITERS`) map model classes to `write<Cls>` method names. `_dispatchWriter` walks `type(ar_element).__mro__` to find the most-derived registered class and invokes the mapped method; unknown types hit `notImplemented` (warning, not exception). `AbstractARXMLWriter.writeModuleConfiguration` provides a `notImplemented` default for the legacy-only `ModuleConfiguration` entry; `BaseARXMLWriterLegacy.writeModuleConfiguration` replaces it through normal Python method resolution, so no string probes or class-name prefix checks are needed in the dispatcher.
+- **Parser**: XML tag-name dispatch that mirrors the writer branch-for-branch — `readEcuInstanceCommControllers`, coupling ports, communication connectors ([parser](../../src/armodel/parser/arxml_parser.py)), and the `ARPackage` element reader. Unknown tags hit `notImplemented`.
+- **Symmetry requirement**: every registry entry in a writer dispatch table must have a tag-name counterpart in the parser, and vice versa. Adding a `write<Cls>` method for a packageable element without the matching parser tag branch (or removing one side) breaks round-trip parity.
 
-### 3.4 Audit result (2026-08-29)
+### 3.4 Audit result (2026-08-29; dispatch tables refreshed 2026-12-23)
 
-Verified symmetric end-to-end: the CAN controller family, the Ethernet controller family ([writer](../../src/armodel/writer/base/arxml_writer.py) ↔ [parser](../../src/armodel/parser/arxml_parser.py)), the communication-connector family, and the CouplingPort FIFO family. Chain ordering is structurally consistent (intermediate readers such as `readAbstractCanCommunicationController` deliberately skip `readIdentifiable` because the caller has already processed it on the outer element). Deviations found: D9.
+Verified symmetric end-to-end: the CAN controller family, the Ethernet controller family ([writer](../../src/armodel/writer/base/arxml_writer.py) ↔ [parser](../../src/armodel/parser/arxml_parser.py)), the communication-connector family, and the CouplingPort FIFO family. Chain ordering is structurally consistent (intermediate readers such as `readAbstractCanCommunicationController` deliberately skip `readIdentifiable` because the caller has already processed it on the outer element). Deviations found: D9 — now fixed.
 
 ## 4. Deviations Found
 
@@ -191,11 +191,11 @@ The helpers now use those names.
 - Impact: signature asymmetry; callers cannot reuse the helper for a differently-keyed element.
 - Fixed: `setTimeSynchronization(element, key, sync)` now takes the tag as `key`.
 
-### D6 — Short-name-fragment handling is asymmetric
+### D6 — Short-name-fragment handling is asymmetric — FIXED
 
-- Writer: dedicated helpers `setShortNameFragments` ([arxml_writer.py:970](../../src/armodel/writer/base/arxml_writer.py)) / `setShortNameFragment`.
-- Parser: `readReferrable` parses `SHORT-NAME-FRAGMENTS` **inline** — no `getShortNameFragments` helper exists.
-- Impact: the writer/reader mirror (§1.3) is broken for this member; refactors must touch two unrelated places.
+- Writer: `setShortNameFragments(element, key, fragments)` (writer:2342) / `setShortNameFragment` now take the wrapper tag as `key` like every sibling composite helper.
+- Parser: `getShortNameFragments(element, key)` (parser:2759) exists and is called by `readReferrable`, replacing the former inline parsing of `SHORT-NAME-FRAGMENTS`.
+- Impact: the writer/reader mirror (§1.3) is restored for this member.
 
 ### D7 — Minor abstract-base asymmetries — FIXED
 
@@ -216,9 +216,9 @@ The helpers now use those names.
 - Verified by [test_same_short_name_different_type.py](../../tests/integration_tests/test_same_short_name_different_type.py): an ARXML containing an `I-SIGNAL-TRIGGERING` and a `PDU-TRIGGERING` sharing one short name under one `ETHERNET-PHYSICAL-CHANNEL` survives load -> save -> load; same short name with different types coexist and return distinct instances, same type returns the existing instance, side-lists stay singleton. Full unit suite, lint, and black-check pass.
 - **Rule going forward:** every new `create<Name>()` factory method must guard with `IsElementExists(short_name, <ConstructedType>)` and fall back via `getElement(short_name, <ConstructedType>)`; never guard against `self.elements` directly and never wrap `addElement` in a `hasattr(..., "getShortName")` check.
 
-### D9 — Wrong type annotation `ET.SubElement` (writer, §3)
+### D9 — Wrong type annotation `ET.SubElement` (writer, §3) — FIXED
 
-- [writeAbstractCanCommunicationControllerCanControllerAttributes](../../src/armodel/writer/base/arxml_writer.py) annotates its parameter as `element: ET.SubElement`. `ET.SubElement` is a *function* (a factory for elements), not a type — the annotation should be `ET.Element`. Cosmetic (annotation only; runtime unaffected).
+- `writeAbstractCanCommunicationControllerCanControllerAttributes` annotated its parameter as `element: ET.SubElement`. `ET.SubElement` is a *function* (a factory for elements), not a type — corrected to `ET.Element`. Cosmetic (annotation only; runtime unaffected).
 
 ### Related-but-previously-reported
 
@@ -250,7 +250,7 @@ same `readXxx` / `writeXxx` method for the members that differ:
 - `armodel.writer.r4x.arxml_writer_r23_11.ARXMLWriterR23_11`
 - `armodel.writer.r4x.arxml_writer_r4_3_1.ARXMLWriterR4_3_1`
 
-The release always comes from the ARXML document, never from a caller-supplied value.
+The release normally comes from the ARXML document's `xsi:schemaLocation` (or `setARRelease()`).
 Use the factory or the facade:
 
 ```python
@@ -272,6 +272,7 @@ omit optional-in-practice `DEST` attributes. The release/XSD map lives in
 only newer XSDs (no parser/writer override module) is loaded by the base parser and
 written by the release-order fallback writer, i.e. the union model minus that
 release's own overrides.
+At save time, `ARXMLWriter.save()` treats an explicitly set `writer.release` as authoritative: when it differs from the document release, it warns and selects `xsi:schemaLocation` from the writer release so the declared schema matches the writer class's serialization behaviour. Factory-created writers get their release from the document, so normally the two agree.
 Spec corpora are discovered from `autosar/<release>/`
 (`markdown/`, `pdf/`, `xsd/`), and the bundled validation schemas mirror them under
 `src/armodel/validation/schemas/<release>/`.

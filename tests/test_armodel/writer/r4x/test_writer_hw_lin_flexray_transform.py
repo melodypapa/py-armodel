@@ -655,7 +655,7 @@ class TestWriterIPduTiming:
         decl.setTransmissionModeTrueTiming(true_timing)
         timing.setTransmissionModeDeclaration(decl)
         parent = _parent()
-        writer.setISignalIPduIPduTimingSpecification(parent, timing)
+        writer.setISignalIPduIPduTimingSpecification(parent, "I-PDU-TIMING-SPECIFICATIONS", timing)
         assert parent[0].tag == "I-PDU-TIMING-SPECIFICATIONS"
         ipdu_timing = parent[0].find("I-PDU-TIMING")
         assert ipdu_timing.find("MINIMUM-DELAY") is not None
@@ -663,7 +663,7 @@ class TestWriterIPduTiming:
 
     def test_setISignalIPduIPduTimingSpecification_none(self, writer):
         parent = _parent()
-        writer.setISignalIPduIPduTimingSpecification(parent, None)
+        writer.setISignalIPduIPduTimingSpecification(parent, "I-PDU-TIMING-SPECIFICATIONS", None)
         assert len(parent) == 0
 
 

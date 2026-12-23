@@ -1675,7 +1675,7 @@ class TestTimingWriter:
         ]
 
         parent = _parent()
-        writer.setEOCExecutableEntityRefSuccessorRefs(parent, refs)
+        writer.setEOCExecutableEntityRefSuccessorRefs(parent, "SUCCESSOR-REFS", refs)
 
         assert len(parent) == 1
         assert parent[0].tag == "SUCCESSOR-REFS"
@@ -1685,7 +1685,7 @@ class TestTimingWriter:
 
     def test_set_eoc_executable_entity_ref_successor_refs_empty(self, writer):
         parent = _parent()
-        writer.setEOCExecutableEntityRefSuccessorRefs(parent, [])
+        writer.setEOCExecutableEntityRefSuccessorRefs(parent, "SUCCESSOR-REFS", [])
         assert len(parent) == 0
 
     def test_write_eoc_executable_entity_ref(self, writer):

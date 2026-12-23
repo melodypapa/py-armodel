@@ -105,7 +105,8 @@ def test_save_warns_when_writer_and_document_releases_differ(tmp_path, caplog):
     target = tmp_path / "a.arxml"
     with caplog.at_level(logging.WARNING):
         writer.save(str(target), document)
-    assert any("differs from document release" in record.message for record in caplog.records)
+    assert any("differs from document release" in record.message and "using the writer release" in record.message for record in caplog.records)
+    assert "AUTOSAR_00052.xsd" in target.read_text(encoding="utf-8")
 
 
 def test_factory_selects_the_r4_0_3_writer_without_warning(caplog):

@@ -88,10 +88,10 @@ class TestWriteFrameMapping:
     def test_set_frame_mappings_wrapper_and_empty_omission(self):
         writer = ARXMLWriterR4_0_3()
         gateway_element = ET.Element("GATEWAY")
-        writer.setFrameMappings(gateway_element, [])
+        writer.setFrameMappings(gateway_element, "FRAME-MAPPINGS", [])
         assert gateway_element.find("FRAME-MAPPINGS") is None
 
-        writer.setFrameMappings(gateway_element, [_mapping("/C/S", "/C/T")])
+        writer.setFrameMappings(gateway_element, "FRAME-MAPPINGS", [_mapping("/C/S", "/C/T")])
         mappings = gateway_element.findall("FRAME-MAPPINGS/FRAME-MAPPING")
         assert len(mappings) == 1
         assert mappings[0].find("SOURCE-FRAME-REF").text == "/C/S"

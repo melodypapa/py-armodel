@@ -224,7 +224,7 @@ class TestWriterDispatchElseBranches:
         common_attrs = MagicMock()
         common_attrs.getMultiplicityConfigClasses.return_value = [MagicMock(spec=object)]
         element = ET.Element("ECUC-COMMON-ATTRIBUTES")
-        self.writer.writeEcucMultiplicityConfigurationClasses(element, common_attrs.getMultiplicityConfigClasses())
+        self.writer.writeEcucMultiplicityConfigurationClasses(element, "MULTIPLICITY-CONFIG-CLASSES", common_attrs.getMultiplicityConfigClasses())
         assert True
 
     def test_enumeration_literal_def_unsupported_type(self):
