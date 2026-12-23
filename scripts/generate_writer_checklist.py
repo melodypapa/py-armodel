@@ -16,7 +16,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 import analyze_base_arxml_writer_r4x as analyzer  # noqa: E402
 from generate_version_writer_overrides import _subelement_target  # noqa: E402
 
-from armodel.release import RELEASE_XSD_MAPPINGS, RELEASES  # noqa: E402
+from armodel.release import AUTOSARRelease  # noqa: E402
 
 DOC_PATH = REPO_ROOT / "docs/plan/writer/base-arxml-writer-r4x-model-checklist.md"
 BASE_PATH = REPO_ROOT / "src/armodel/writer/r4x/base_arxml_writer_r4x.py"
@@ -34,10 +34,10 @@ CHECKLIST_RELEASE = re.compile(r"\[[x —-]\]\s+writer\s+([A-Za-z0-9.\-]+)\s*$")
 
 def _xsd_path(release: str) -> Optional[Path]:
     directory = SCHEMAS_ROOT / (release if release.startswith("R") else "R" + release)
-    path = directory / RELEASE_XSD_MAPPINGS[release]
+    path = directory / AUTOSARRelease.RELEASE_XSD_MAPPINGS[release]
     if path.exists():
         return path
-    matches = [candidate for candidate in directory.glob("*.xsd") if candidate.name.lower() == RELEASE_XSD_MAPPINGS[release].lower()]
+    matches = [candidate for candidate in directory.glob("*.xsd") if candidate.name.lower() == AUTOSARRelease.RELEASE_XSD_MAPPINGS[release].lower()]
     return matches[0] if matches else None
 
 
@@ -46,7 +46,7 @@ def _xsd_maps() -> Tuple[Dict[str, List[str]], Dict[str, List[str]], Set[str]]:
     groups: Dict[str, List[str]] = {}
     elements: Dict[str, List[str]] = {}
     r403_groups: Set[str] = set()
-    for release in RELEASES:
+    for release in AUTOSARRelease.RELEASES:
         path = _xsd_path(release)
         if path is None:
             continue
@@ -64,18 +64,18 @@ def _xsd_maps() -> Tuple[Dict[str, List[str]], Dict[str, List[str]], Set[str]]:
 
 
 def _canonical_release(token: str) -> str:
-    if token in RELEASES:
+    if token in AUTOSARRelease.RELEASES:
         return token
-    if token.startswith("R") and token[1:] in RELEASES:
+    if token.startswith("R") and token[1:] in AUTOSARRelease.RELEASES:
         return token[1:]
-    if "R" + token in RELEASES:
+    if "R" + token in AUTOSARRelease.RELEASES:
         return "R" + token
     return token
 
 
 def _release_sort_key(token: str) -> Tuple[int, str]:
     canonical = _canonical_release(token)
-    return (RELEASES.index(canonical) if canonical in RELEASES else len(RELEASES), token)
+    return (AUTOSARRelease.RELEASES.index(canonical) if canonical in AUTOSARRelease.RELEASES else len(AUTOSARRelease.RELEASES), token)
 
 
 @functools.lru_cache(maxsize=None)

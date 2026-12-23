@@ -9,7 +9,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.parser.arxml_parser_r4_3_1 import ARXMLParserR4_3_1
 from armodel.parser.arxml_parser_r23_11 import ARXMLParserR23_11
-from armodel.release import release_from_schema_location, schema_location_for_release
+from armodel.release import AUTOSARRelease
 from armodel.writer.legacy.arxml_writer_r2_0 import ARXMLWriterR2_0
 from armodel.writer.legacy.arxml_writer_r2_1_18 import ARXMLWriterR2_1_18
 from armodel.writer.legacy.arxml_writer_r2_1_20 import ARXMLWriterR2_1_20
@@ -127,13 +127,13 @@ def test_factory_selects_legacy_writers_without_warning(caplog):
 
 def test_r3_schema_location_sniffs_as_3_2_3():
     # All 3.x releases share one schema filename, so sniffing resolves to the last of them.
-    location = schema_location_for_release("3.0.1")
-    assert release_from_schema_location(location) == "3.2.3"
+    location = AUTOSARRelease.schema_location_for_release("3.0.1")
+    assert AUTOSARRelease.release_from_schema_location(location) == "3.2.3"
 
 
 def test_schema_location_for_release_round_trips_through_the_sniffer():
     for release in ("3.2.3", "4.3.1", "R19-03", "R23-11", "R26-11"):
-        assert release_from_schema_location(schema_location_for_release(release)) == release
+        assert AUTOSARRelease.release_from_schema_location(AUTOSARRelease.schema_location_for_release(release)) == release
 
 
 def test_factory_selects_from_the_file(tmp_path):

@@ -892,7 +892,7 @@ from armodel.models.M2.MSR.AsamHdo.SpecialData import SdgContents
 from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import SlParagraph
 from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryP2
 from armodel.writer.base.abstract_arxml_writer import AbstractARXMLWriter
-from armodel.release import DEFAULT_RELEASE, release_from_schema_location, schema_location_for_release
+from armodel.release import AUTOSARRelease
 from armodel.writer.base.writer_dispatch import AR_PACKAGE_ELEMENT_REST_WRITERS, AR_PACKAGE_ELEMENT_WRITERS, DIAGNOSTIC_ELEMENT_WRITERS
 from armodel.validation import ARXMLValidator
 from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import ARList, Item, ListEnum
@@ -11039,12 +11039,12 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.info("Saving %s ...", filename)
 
         schema_location = document.schema_location
-        document_release = document.getARRelease() or release_from_schema_location(schema_location)
+        document_release = document.getARRelease() or AUTOSARRelease.release_from_schema_location(schema_location)
         if self.release is not None and document_release is not None and self.release != document_release:
             self.logger.warning("Writer release <%s> differs from document release <%s>; using the writer release", self.release, document_release)
-            schema_location = schema_location_for_release(self.release)
+            schema_location = AUTOSARRelease.schema_location_for_release(self.release)
         elif schema_location is None:
-            schema_location = schema_location_for_release(self.release or DEFAULT_RELEASE)
+            schema_location = AUTOSARRelease.schema_location_for_release(self.release or AUTOSARRelease.DEFAULT_RELEASE)
         ns_uri = schema_location.split(" ")[0]
 
         # Legacy R3.x releases use the pre-R4 namespace http://autosar.org

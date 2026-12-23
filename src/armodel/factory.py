@@ -6,7 +6,7 @@ from typing import Dict, Optional, Type
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.parser import ARXMLParser, ARXMLParserR4_3_1, ARXMLParserR23_11
-from armodel.release import DEFAULT_RELEASE, release_from_schema_location, release_index
+from armodel.release import AUTOSARRelease
 from armodel.writer.base import ARXMLWriter
 from armodel.writer.legacy import (
     ARXMLWriterR2_0,
@@ -51,7 +51,7 @@ class ARXMLParserFactory:
             if local_name != "AUTOSAR":
                 logger.debug("No AUTOSAR root element found in <%s>" % filename)
                 break
-            release = release_from_schema_location(element.get(cls.XSI_SCHEMA_LOCATION))
+            release = AUTOSARRelease.release_from_schema_location(element.get(cls.XSI_SCHEMA_LOCATION))
             if release is None:
                 logger.debug("No known AUTOSAR release declared in <%s>" % filename)
             return release
@@ -61,7 +61,7 @@ class ARXMLParserFactory:
     def create(cls, release: Optional[str], options: Optional[Dict] = None) -> ARXMLParser:
         parser_class = cls._PARSERS.get(release or "", ARXMLParser)
         if release is not None and parser_class is ARXMLParser:
-            logger.warning("No dedicated ARXML parser for release <%s>; using the base parser (%s behaviour)" % (release, DEFAULT_RELEASE))
+            logger.warning("No dedicated ARXML parser for release <%s>; using the base parser (%s behaviour)" % (release, AUTOSARRelease.DEFAULT_RELEASE))
         parser = parser_class(options)
         parser.release = release
         return parser
@@ -113,12 +113,12 @@ class ARXMLWriterFactory:
         if release in cls._WRITERS:
             return cls._WRITERS[release]
         try:
-            order = release_index(release)
+            order = AUTOSARRelease.release_index(release)
         except ValueError:
             return ARXMLWriterR4_0_3
-        if order >= release_index("R23-11"):
+        if order >= AUTOSARRelease.release_index("R23-11"):
             return ARXMLWriterR23_11
-        if order >= release_index("4.3.1"):
+        if order >= AUTOSARRelease.release_index("4.3.1"):
             return ARXMLWriterR4_3_1
         return ARXMLWriterR4_0_3
 
@@ -133,7 +133,7 @@ class ARXMLWriterFactory:
 
     @classmethod
     def create_for_document(cls, document: AUTOSAR, options: Optional[Dict] = None) -> ARXMLWriter:
-        release = document.getARRelease() or release_from_schema_location(document.schema_location)
+        release = document.getARRelease() or AUTOSARRelease.release_from_schema_location(document.schema_location)
         return cls.create(release, options)
 
     @classmethod

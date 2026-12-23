@@ -5,7 +5,7 @@ from typing import Set
 from armodel.factory import ARXMLWriterFactory
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSARDoc
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.release import RELEASE_XSD_MAPPINGS, RELEASES
+from armodel.release import AUTOSARRelease
 from armodel.validation.validator import ARXMLValidator
 
 #: Releases whose schema is not bundled at all.
@@ -17,7 +17,7 @@ KNOWN_UNVALIDATED_RELEASES = frozenset({"4.1.0"})
 
 def _releases_without_validator(tmp_path) -> Set[str]:
     unvalidated = set()
-    for release in RELEASES:
+    for release in AUTOSARRelease.RELEASES:
         document = AUTOSARDoc()
         document.setARRelease(release)
         target = tmp_path / ("%s.arxml" % release)
@@ -28,7 +28,7 @@ def _releases_without_validator(tmp_path) -> Set[str]:
 
 
 def test_every_release_schema_is_registered():
-    unregistered = {release for release, xsd in RELEASE_XSD_MAPPINGS.items() if xsd.lower() not in ARXMLValidator._SCHEMA_PATHS}
+    unregistered = {release for release, xsd in AUTOSARRelease.RELEASE_XSD_MAPPINGS.items() if xsd.lower() not in ARXMLValidator._SCHEMA_PATHS}
     assert unregistered == set(RELEASES_WITHOUT_BUNDLED_SCHEMA)
 
 
@@ -37,7 +37,7 @@ def test_written_documents_of_every_release_are_validated(tmp_path):
 
 
 def test_every_release_document_round_trips_through_parser(tmp_path):
-    for release in RELEASES:
+    for release in AUTOSARRelease.RELEASES:
         document = AUTOSARDoc()
         document.setARRelease(release)
         target = tmp_path / ("%s-roundtrip.arxml" % release)
