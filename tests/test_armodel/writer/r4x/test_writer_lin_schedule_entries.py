@@ -364,7 +364,7 @@ class TestDataDumpEntryRoundTrip:
         entry.addByteValue(_int(9))
 
         parent = _parent()
-        writer.setDataDumpEntry(parent, "DATA-DUMP-ENTRY", entry)
+        writer.writeDataDumpEntry(parent, entry)
 
         entry_element = parent.find("DATA-DUMP-ENTRY")
         assert entry_element is not None
@@ -375,8 +375,8 @@ class TestDataDumpEntryRoundTrip:
 
         xml_str = ET.tostring(parent, encoding="unicode").replace("<PARENT>", "<PARENT xmlns='http://autosar.org/schema/r4.0'>", 1)
         parser = ARXMLParser()
-        reloaded = parser.getDataDumpEntry(ET.fromstring(xml_str)[0])
-        assert reloaded is not None
+        reloaded = DataDumpEntry()
+        parser.readDataDumpEntry(ET.fromstring(xml_str)[0], reloaded)
         assert reloaded.getPositionInTable().getValue() == 4
         assert reloaded.getAssignedControllerRef().getValue() == "/cluster/slave"
         assert [v.getValue() for v in reloaded.getByteValues()] == [8, 9]
@@ -385,7 +385,7 @@ class TestDataDumpEntryRoundTrip:
         entry = DataDumpEntry()
 
         parent = _parent()
-        writer.setDataDumpEntry(parent, "DATA-DUMP-ENTRY", entry)
+        writer.writeDataDumpEntry(parent, entry)
 
         entry_element = parent.find("DATA-DUMP-ENTRY")
         assert entry_element is not None
@@ -393,13 +393,13 @@ class TestDataDumpEntryRoundTrip:
 
         xml_str = ET.tostring(parent, encoding="unicode").replace("<PARENT>", "<PARENT xmlns='http://autosar.org/schema/r4.0'>", 1)
         parser = ARXMLParser()
-        reloaded = parser.getDataDumpEntry(ET.fromstring(xml_str)[0])
-        assert reloaded is not None
+        reloaded = DataDumpEntry()
+        parser.readDataDumpEntry(ET.fromstring(xml_str)[0], reloaded)
         assert reloaded.getByteValues() == []
 
     def test_omits_none_entry(self, writer):
         parent = _parent()
-        writer.setDataDumpEntry(parent, "DATA-DUMP-ENTRY", None)
+        writer.writeDataDumpEntry(parent, None)
         assert parent.find("DATA-DUMP-ENTRY") is None
 
 
@@ -412,7 +412,7 @@ class TestFreeFormatRoundTrip:
         entry.addByteValue(_int(2))
 
         parent = _parent()
-        writer.setFreeFormat(parent, "FREE-FORMAT", entry)
+        writer.writeFreeFormat(parent, entry)
 
         entry_element = parent.find("FREE-FORMAT")
         assert entry_element is not None
@@ -423,8 +423,8 @@ class TestFreeFormatRoundTrip:
 
         xml_str = ET.tostring(parent, encoding="unicode").replace("<PARENT>", "<PARENT xmlns='http://autosar.org/schema/r4.0'>", 1)
         parser = ARXMLParser()
-        reloaded = parser.getFreeFormat(ET.fromstring(xml_str)[0])
-        assert reloaded is not None
+        reloaded = FreeFormat()
+        parser.readFreeFormat(ET.fromstring(xml_str)[0], reloaded)
         assert reloaded.getDelay().getValue() == 0.02
         assert reloaded.getPositionInTable().getValue() == 1
         assert [v.getValue() for v in reloaded.getByteValues()] == [1, 2]
@@ -433,7 +433,7 @@ class TestFreeFormatRoundTrip:
         entry = FreeFormat()
 
         parent = _parent()
-        writer.setFreeFormat(parent, "FREE-FORMAT", entry)
+        writer.writeFreeFormat(parent, entry)
 
         entry_element = parent.find("FREE-FORMAT")
         assert entry_element is not None
@@ -441,13 +441,13 @@ class TestFreeFormatRoundTrip:
 
         xml_str = ET.tostring(parent, encoding="unicode").replace("<PARENT>", "<PARENT xmlns='http://autosar.org/schema/r4.0'>", 1)
         parser = ARXMLParser()
-        reloaded = parser.getFreeFormat(ET.fromstring(xml_str)[0])
-        assert reloaded is not None
+        reloaded = FreeFormat()
+        parser.readFreeFormat(ET.fromstring(xml_str)[0], reloaded)
         assert reloaded.getByteValues() == []
 
     def test_omits_none_entry(self, writer):
         parent = _parent()
-        writer.setFreeFormat(parent, "FREE-FORMAT", None)
+        writer.writeFreeFormat(parent, None)
         assert parent.find("FREE-FORMAT") is None
 
 

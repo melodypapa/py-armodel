@@ -84,10 +84,10 @@ class TestCheckPrefix:
         assert report.failed
         assert any(level == "FAIL" and "rename to readDoIpEntity" in msg for level, msg in _prefix(report))
 
-    def test_self_contained_get_warns_instead_of_failing(self):
+    def test_self_contained_get_fails(self):
         report = _report("Sdg", "def getSdg(self, element):\n    pass\n")
-        assert not report.failed
-        assert any(level == "WARN" and "prefer readSdg" in msg for level, msg in _prefix(report))
+        assert report.failed
+        assert any(level == "FAIL" and "rename to readSdg(element, obj)" in msg for level, msg in _prefix(report))
 
     def test_model_object_key_is_not_a_tag_key(self):
         report = _report("CryptoServiceKey", "def readCryptoServiceKey(self, element, key: CryptoServiceKey):\n    pass\n")

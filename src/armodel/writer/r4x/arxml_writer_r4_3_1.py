@@ -994,7 +994,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         if diagnostic_event_ref is not None:
             self.logger.warning("%s is marked removed in %s; not written", "DIAGNOSTIC-EVENTS", "R4.3.1")
         self.setChildElementOptionalRefType(child_element, "MONITORED-IDENTIFIER-REF", test_result.getMonitoredIdentifierRef())
-        self.setDiagnosticTestIdentifier(child_element, "TEST-IDENTIFIER", test_result.getTestIdentifier())
+        self.writeDiagnosticTestIdentifier(child_element, test_result.getTestIdentifier())
         self.setChildElementOptionalLiteral(child_element, "UPDATE-KIND", test_result.getUpdateKind())
 
     def writeDoIpLogicAddress(self, element: ET.Element, address: DoIpLogicAddress):

@@ -53,7 +53,7 @@ def _build_spec() -> RuleBasedValueSpecification:
 class TestWriteRuleBasedValueSpecification:
     def test_write_element_order_matches_xsd_group(self):
         parent = ET.Element("RULE-BASED-AXIS-CONT")
-        ARXMLWriterR4_0_3().setRuleBasedValueSpecification(parent, "RULE-BASED-VALUES", _build_spec())
+        ARXMLWriterR4_0_3().writeRuleBasedValueSpecification(parent, _build_spec())
 
         child = parent.find("RULE-BASED-VALUES")
         assert child is not None
@@ -67,12 +67,12 @@ class TestWriteRuleBasedValueSpecification:
 
     def test_write_none_no_element(self):
         parent = ET.Element("RULE-BASED-AXIS-CONT")
-        ARXMLWriterR4_0_3().setRuleBasedValueSpecification(parent, "RULE-BASED-VALUES", None)
+        ARXMLWriterR4_0_3().writeRuleBasedValueSpecification(parent, None)
         assert len(parent) == 0
 
     def test_write_empty_arguments_omit_wrapper(self):
         parent = ET.Element("RULE-BASED-AXIS-CONT")
-        ARXMLWriterR4_0_3().setRuleBasedValueSpecification(parent, "RULE-BASED-VALUES", RuleBasedValueSpecification())
+        ARXMLWriterR4_0_3().writeRuleBasedValueSpecification(parent, RuleBasedValueSpecification())
 
         child = parent.find("RULE-BASED-VALUES")
         assert child is not None

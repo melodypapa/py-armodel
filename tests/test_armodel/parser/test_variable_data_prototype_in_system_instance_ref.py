@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import VariableDataPrototypeInSystemInstanceRef
 from armodel.parser.arxml_parser import ARXMLParser
 
 NS = "http://autosar.org/schema/r4.0"
@@ -48,9 +49,9 @@ class TestGetVariableDataPrototypeInSystemInstanceRef:
             "<TARGET-DATA-PROTOTYPE-REF DEST='VARIABLE-DATA-PROTOTYPE'>/vdp</TARGET-DATA-PROTOTYPE-REF>"
             "</SENDER-IREF>"
         )
-        iref = parser.getVariableDataPrototypeInSystemInstanceRef(parser.find(element, "SENDER-IREF"))
+        iref = VariableDataPrototypeInSystemInstanceRef()
+        parser.readVariableDataPrototypeInSystemInstanceRefContent(parser.find(element, "SENDER-IREF"), iref)
 
-        assert iref is not None
         assert iref.getBaseRef().getValue() == "/b"
         assert iref.getBaseRef().getDest() == "COMPOSITION-SW-COMPONENT-TYPE"
         ctx = iref.getContextComponentRefs()
@@ -65,14 +66,11 @@ class TestGetVariableDataPrototypeInSystemInstanceRef:
 
     def test_empty(self, parser):
         element = _snip("<RECEIVER-IREF>" "<TARGET-DATA-PROTOTYPE-REF DEST='VARIABLE-DATA-PROTOTYPE'>/vdp</TARGET-DATA-PROTOTYPE-REF>" "</RECEIVER-IREF>")
-        iref = parser.getVariableDataPrototypeInSystemInstanceRef(parser.find(element, "RECEIVER-IREF"))
+        iref = VariableDataPrototypeInSystemInstanceRef()
+        parser.readVariableDataPrototypeInSystemInstanceRefContent(parser.find(element, "RECEIVER-IREF"), iref)
 
-        assert iref is not None
         assert iref.getBaseRef() is None
         assert iref.getContextComponentRefs() == []
         assert iref.getContextCompositionRef() is None
         assert iref.getContextPortRef() is None
         assert iref.getTargetDataPrototypeRef().getValue() == "/vdp"
-
-    def test_none_element(self, parser):
-        assert parser.getVariableDataPrototypeInSystemInstanceRef(None) is None

@@ -106,7 +106,8 @@ class TestWriteTextTableMapping:
         element = ET.fromstring(f"<TEXT-TABLE-MAPPING xmlns='{NS}'>{inner_children}</TEXT-TABLE-MAPPING>")
 
         parser = ARXMLParser(options={"warning": True})
-        reparsed = parser.getTextTableMapping(element)
+        reparsed = TextTableMapping()
+        parser.readTextTableMappingContent(element, reparsed)
 
         assert reparsed.getBitfieldTextTableMaskFirst().getValue() == 8
         assert reparsed.getIdenticalMapping().getValue() is True

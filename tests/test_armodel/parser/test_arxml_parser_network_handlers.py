@@ -417,8 +417,8 @@ class TestLinClusterHandlers:
             "<BYTE>1</BYTE><ID>2</ID><INVERT>3</INVERT><MASK>4</MASK><NEW-NAD>5</NEW-NAD>",
             root_tag="CONDITIONAL-CHANGE-NAD",
         )
-        entry = parser.getConditionalChangeNad(element)
-        assert entry is not None
+        entry = ConditionalChangeNad()
+        parser.readConditionalChangeNad(element, entry)
         assert isinstance(entry, ConditionalChangeNad)
         assert entry.getPositionInTable().getValue() == 1
         assert entry.getAssignedControllerRef().getValue() == "/cluster/slave"
@@ -429,17 +429,16 @@ class TestLinClusterHandlers:
         assert entry.getNewNad().getValue() == 5
 
     def test_getConditionalChangeNad_absent_elements(self, parser):
+        from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommunication import ConditionalChangeNad
+
         element = _snip("<SHORT-NAME>e</SHORT-NAME>", root_tag="CONDITIONAL-CHANGE-NAD")
-        entry = parser.getConditionalChangeNad(element)
-        assert entry is not None
+        entry = ConditionalChangeNad()
+        parser.readConditionalChangeNad(element, entry)
         assert entry.getByte() is None
         assert entry.getId() is None
         assert entry.getInvert() is None
         assert entry.getMask() is None
         assert entry.getNewNad() is None
-
-    def test_getConditionalChangeNad_none_element_returns_none(self, parser):
-        assert parser.getConditionalChangeNad(None) is None
 
     def test_getSaveConfigurationEntry_reads_inherited_refs(self, parser):
         from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommunication import SaveConfigurationEntry
@@ -450,22 +449,21 @@ class TestLinClusterHandlers:
             "<ASSIGNED-LIN-SLAVE-CONFIG-REF DEST='LIN-SLAVE-CONFIG-IDENT'>/cluster/ident</ASSIGNED-LIN-SLAVE-CONFIG-REF>",
             root_tag="SAVE-CONFIGURATION-ENTRY",
         )
-        entry = parser.getSaveConfigurationEntry(element)
-        assert entry is not None
+        entry = SaveConfigurationEntry()
+        parser.readSaveConfigurationEntry(element, entry)
         assert isinstance(entry, SaveConfigurationEntry)
         assert entry.getPositionInTable().getValue() == 3
         assert entry.getAssignedControllerRef().getValue() == "/cluster/slave"
         assert entry.getAssignedLinSlaveConfigRef().getValue() == "/cluster/ident"
 
     def test_getSaveConfigurationEntry_empty_element(self, parser):
+        from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommunication import SaveConfigurationEntry
+
         element = _snip("<SHORT-NAME>e</SHORT-NAME>", root_tag="SAVE-CONFIGURATION-ENTRY")
-        entry = parser.getSaveConfigurationEntry(element)
-        assert entry is not None
+        entry = SaveConfigurationEntry()
+        parser.readSaveConfigurationEntry(element, entry)
         assert entry.getAssignedControllerRef() is None
         assert entry.getAssignedLinSlaveConfigRef() is None
-
-    def test_getSaveConfigurationEntry_none_element_returns_none(self, parser):
-        assert parser.getSaveConfigurationEntry(None) is None
 
     def test_getDataDumpEntry_reads_byte_values(self, parser):
         from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommunication import DataDumpEntry
@@ -476,21 +474,20 @@ class TestLinClusterHandlers:
             "<BYTE-VALUES><BYTE-VALUE>8</BYTE-VALUE><BYTE-VALUE>9</BYTE-VALUE></BYTE-VALUES>",
             root_tag="DATA-DUMP-ENTRY",
         )
-        entry = parser.getDataDumpEntry(element)
-        assert entry is not None
+        entry = DataDumpEntry()
+        parser.readDataDumpEntry(element, entry)
         assert isinstance(entry, DataDumpEntry)
         assert entry.getPositionInTable().getValue() == 2
         assert entry.getAssignedControllerRef().getValue() == "/cluster/slave"
         assert [v.getValue() for v in entry.getByteValues()] == [8, 9]
 
     def test_getDataDumpEntry_absent_byte_values(self, parser):
-        element = _snip("<SHORT-NAME>e</SHORT-NAME>", root_tag="DATA-DUMP-ENTRY")
-        entry = parser.getDataDumpEntry(element)
-        assert entry is not None
-        assert entry.getByteValues() == []
+        from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommunication import DataDumpEntry
 
-    def test_getDataDumpEntry_none_element_returns_none(self, parser):
-        assert parser.getDataDumpEntry(None) is None
+        element = _snip("<SHORT-NAME>e</SHORT-NAME>", root_tag="DATA-DUMP-ENTRY")
+        entry = DataDumpEntry()
+        parser.readDataDumpEntry(element, entry)
+        assert entry.getByteValues() == []
 
     def test_getFreeFormat_reads_byte_values(self, parser):
         from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommunication import FreeFormat
@@ -499,20 +496,19 @@ class TestLinClusterHandlers:
             "<DELAY>0.02</DELAY>" "<BYTE-VALUES><BYTE-VALUE>1</BYTE-VALUE><BYTE-VALUE>2</BYTE-VALUE></BYTE-VALUES>",
             root_tag="FREE-FORMAT",
         )
-        entry = parser.getFreeFormat(element)
-        assert entry is not None
+        entry = FreeFormat()
+        parser.readFreeFormat(element, entry)
         assert isinstance(entry, FreeFormat)
         assert entry.getDelay().getValue() == 0.02
         assert [v.getValue() for v in entry.getByteValues()] == [1, 2]
 
     def test_getFreeFormat_absent_byte_values(self, parser):
-        element = _snip("<SHORT-NAME>e</SHORT-NAME>", root_tag="FREE-FORMAT")
-        entry = parser.getFreeFormat(element)
-        assert entry is not None
-        assert entry.getByteValues() == []
+        from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommunication import FreeFormat
 
-    def test_getFreeFormat_none_element_returns_none(self, parser):
-        assert parser.getFreeFormat(None) is None
+        element = _snip("<SHORT-NAME>e</SHORT-NAME>", root_tag="FREE-FORMAT")
+        entry = FreeFormat()
+        parser.readFreeFormat(element, entry)
+        assert entry.getByteValues() == []
 
 
 class TestFlexrayClusterHandlers:

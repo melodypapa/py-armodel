@@ -91,8 +91,8 @@ class TestPortInterfaceAndCompuHandlers:
         from armodel.models import CompuConstFormulaContent
 
         element = _snip("<VF>42</VF>", root_tag="PARENT")
-        content = parser.getCompuConstContent(element)
-        assert isinstance(content, CompuConstFormulaContent)
+        content = CompuConstFormulaContent()
+        parser.readCompuConstContent(element, content)
         from armodel.models import Numerical
 
         assert isinstance(content.getVf(), Numerical)
@@ -102,31 +102,34 @@ class TestPortInterfaceAndCompuHandlers:
         from armodel.models import CompuConstNumericContent
 
         element = _snip("<V>42</V>", root_tag="PARENT")
-        content = parser.getCompuConstContent(element)
-        assert isinstance(content, CompuConstNumericContent)
+        content = CompuConstNumericContent()
+        parser.readCompuConstContent(element, content)
         assert content.getV().getValue() == 42
 
     def test_getCompuConstContent_VT_branch(self, parser):
         from armodel.models import CompuConstTextContent
 
         element = _snip("<VT>label</VT>", root_tag="PARENT")
-        content = parser.getCompuConstContent(element)
-        assert isinstance(content, CompuConstTextContent)
+        content = CompuConstTextContent()
+        parser.readCompuConstContent(element, content)
         from armodel.models import VerbatimString
 
         assert isinstance(content.getVt(), VerbatimString)
         assert content.getVt().getValue() == "label"
 
-    def test_getCompuConstContent_unsupported_tag_warns(self, warning_parser, caplog):
-        element = _snip("<BAD-TAG>x</BAD-TAG>", root_tag="PARENT")
+    def test_getCompuConst_unsupported_tag_warns(self, warning_parser, caplog):
+        element = _snip("<CC><BAD-TAG>x</BAD-TAG></CC>", root_tag="PARENT")
         with caplog.at_level(logging.ERROR):
-            content = warning_parser.getCompuConstContent(element)
-        assert content is None
+            compu_const = warning_parser.getCompuConst(element, "CC")
+        assert compu_const is not None
+        assert compu_const.getCompuConstContentType() is None
         assert any("Unsupported CompuConstContent" in r.getMessage() for r in caplog.records)
 
-    def test_getCompuConstContent_empty_returns_None(self, parser):
-        element = _snip("", root_tag="PARENT")
-        assert parser.getCompuConstContent(element) is None
+    def test_getCompuConst_empty_content(self, parser):
+        element = _snip("<CC/>", root_tag="PARENT")
+        compu_const = parser.getCompuConst(element, "CC")
+        assert compu_const is not None
+        assert compu_const.getCompuConstContentType() is None
 
     def test_getCompuConst_wraps_content(self, parser):
         element = _snip("<CC><VT>hello</VT></CC>", root_tag="PARENT")
@@ -468,14 +471,13 @@ class TestAdminDataAndReferrableHandlers:
             "</AUTOSAR-VARIABLE-IREF>",
             root_tag="PARENT",
         )
-        iref = parser.getVariableInAtomicSWCTypeInstanceRef(parser.find(element, "AUTOSAR-VARIABLE-IREF"))
-        assert iref is not None
+        from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements.InstanceRefsUsage import VariableInAtomicSWCTypeInstanceRef
+
+        iref = VariableInAtomicSWCTypeInstanceRef()
+        parser.readVariableInAtomicSWCTypeInstanceRef(parser.find(element, "AUTOSAR-VARIABLE-IREF"), iref)
         assert iref.getPortPrototypeRef().getValue() == "/p1"
         assert iref.getTargetDataPrototypeRef().getValue() == "/td1"
         assert iref.getTargetDataPrototypeRef().getDest() == "VARIABLE-DATA-PROTOTYPE"
-
-    def test_getVariableInAtomicSWCTypeInstanceRef_none_element(self, parser):
-        assert parser.getVariableInAtomicSWCTypeInstanceRef(None) is None
 
     def test_getParameterInAtomicSWCTypeInstanceRef_full(self, parser):
         element = _snip(
@@ -510,8 +512,10 @@ class TestAdminDataAndReferrableHandlers:
             "</COMPONENT-IREF>",
             root_tag="PARENT",
         )
-        iref = parser.getComponentInSystemInstanceRef(parser.find(element, "COMPONENT-IREF"))
-        assert iref is not None
+        from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import ComponentInSystemInstanceRef
+
+        iref = ComponentInSystemInstanceRef()
+        parser.readComponentInSystemInstanceRefContent(parser.find(element, "COMPONENT-IREF"), iref)
         assert iref.getBaseRef().getValue() == "/b"
         assert iref.getContextCompositionRef().getValue() == "/c"
         assert iref.getTargetComponentRef().getValue() == "/t"
@@ -528,8 +532,10 @@ class TestAdminDataAndReferrableHandlers:
             "</OPERATION-IREF>",
             root_tag="PARENT",
         )
-        iref = parser.getOperationInSystemInstanceRef(parser.find(element, "OPERATION-IREF"))
-        assert iref is not None
+        from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import OperationInSystemInstanceRef
+
+        iref = OperationInSystemInstanceRef()
+        parser.readOperationInSystemInstanceRefContent(parser.find(element, "OPERATION-IREF"), iref)
         assert iref.getBaseRef().getValue() == "/b"
         assert iref.getBaseRef().getDest() == "COMPOSITION-SW-COMPONENT-TYPE"
         assert iref.getContextCompositionRef().getValue() == "/comp"
@@ -547,16 +553,15 @@ class TestAdminDataAndReferrableHandlers:
             "<OPERATION-IREF>" "<TARGET-OPERATION-REF DEST='CLIENT-SERVER-OPERATION'>/op</TARGET-OPERATION-REF>" "</OPERATION-IREF>",
             root_tag="PARENT",
         )
-        iref = parser.getOperationInSystemInstanceRef(parser.find(element, "OPERATION-IREF"))
-        assert iref is not None
+        from armodel.models.M2.AUTOSARTemplates.SystemTemplate.InstanceRefs import OperationInSystemInstanceRef
+
+        iref = OperationInSystemInstanceRef()
+        parser.readOperationInSystemInstanceRefContent(parser.find(element, "OPERATION-IREF"), iref)
         assert iref.getBaseRef() is None
         assert iref.getContextCompositionRef() is None
         assert iref.getContextComponentRefs() == []
         assert iref.getContextPortRef() is None
         assert iref.getTargetOperationRef().getValue() == "/op"
-
-    def test_getOperationInSystemInstanceRef_none_element(self, parser):
-        assert parser.getOperationInSystemInstanceRef(None) is None
 
     def test_readClientIdDefinition_full(self, parser):
         from armodel.models.M2.AUTOSARTemplates.SystemTemplate import ClientIdDefinition
@@ -1126,17 +1131,21 @@ class TestRuleBasedValueSpecHandlers:
     readers (getRuleBasedAxisCont, getRuleBasedValueCont,
     getRuleBasedValueSpecification, getRuleArguments, getNumericalOrText)."""
 
-    def test_getNumericalOrText(self, parser):
+    def test_readNumericalOrText(self, parser):
+        from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import NumericalOrText
+
         element = _snip("<VF>1.5</VF><VT>label</VT>", root_tag="VTF")
-        not_text = parser.getNumericalOrText(element)
-        assert not_text is not None
+        not_text = NumericalOrText()
+        parser.readNumericalOrText(element, not_text)
         assert not_text.getVf().getValue() == 1.5
         assert not_text.getVt().getValue() == "label"
 
-    def test_getNumericalOrText_missing_returns_None_fields(self, parser):
+    def test_readNumericalOrText_missing_returns_None_fields(self, parser):
+        from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import NumericalOrText
+
         element = _snip("<VTF/>", root_tag="VTF")
-        not_text = parser.getNumericalOrText(element)
-        assert not_text is not None
+        not_text = NumericalOrText()
+        parser.readNumericalOrText(element, not_text)
         assert not_text.getVf() is None
         assert not_text.getVt() is None
 
@@ -1160,21 +1169,21 @@ class TestRuleBasedValueSpecHandlers:
             "<RULE>FILL_UNTIL_END</RULE>" "<ARGUMENTSS><RULE-ARGUMENTS><V>1</V></RULE-ARGUMENTS></ARGUMENTSS>" "<MAX-SIZE-TO-FILL>8</MAX-SIZE-TO-FILL>",
             root_tag="RULE-BASED-VALUES",
         )
-        value_spec = parser.getRuleBasedValueSpecification(element)
-        assert value_spec is not None
+        from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import RuleBasedValueSpecification
+
+        value_spec = RuleBasedValueSpecification()
+        parser.readRuleBasedValueSpecification(element, value_spec)
         assert value_spec.getRule().getValue() == "FILL_UNTIL_END"
         assert len(value_spec.getArguments()) == 1
         assert value_spec.getMaxSizeToFill() is not None
         assert float(value_spec.getMaxSizeToFill().getValue()) == 8.0
 
-    def test_getRuleBasedValueSpecification_missing_returns_None(self, parser):
-        _element = _snip("<X/>")
-        assert parser.getRuleBasedValueSpecification(None) is None
-
     def test_getRuleBasedValueSpecification_empty_arguments(self, parser):
+        from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import RuleBasedValueSpecification
+
         element = _snip("<RULE>FILL_UNTIL_END</RULE>", root_tag="RULE-BASED-VALUES")
-        value_spec = parser.getRuleBasedValueSpecification(element)
-        assert value_spec is not None
+        value_spec = RuleBasedValueSpecification()
+        parser.readRuleBasedValueSpecification(element, value_spec)
         assert value_spec.getArguments() == []
         assert value_spec.getRule().getValue() == "FILL_UNTIL_END"
 

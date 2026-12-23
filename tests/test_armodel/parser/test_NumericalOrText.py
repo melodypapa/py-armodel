@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import NumericalOrText
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Numerical, String
 from armodel.parser.arxml_parser import ARXMLParser
 
@@ -33,23 +34,23 @@ def _wrap(content: str) -> ET.Element:
 
 
 def test_read_numerical(parser):
-    not_text = parser.getNumericalOrText(_wrap("<VF>3.5</VF>"))
-    assert not_text is not None
+    not_text = NumericalOrText()
+    parser.readNumericalOrText(_wrap("<VF>3.5</VF>"), not_text)
     assert isinstance(not_text.getVf(), Numerical)
     assert float(not_text.getVf().getValue()) == 3.5
     assert not_text.getVt() is None
 
 
 def test_read_text(parser):
-    not_text = parser.getNumericalOrText(_wrap("<VT>label|text</VT>"))
-    assert not_text is not None
+    not_text = NumericalOrText()
+    parser.readNumericalOrText(_wrap("<VT>label|text</VT>"), not_text)
     assert isinstance(not_text.getVt(), String)
     assert not_text.getVt().getValue() == "label|text"
     assert not_text.getVf() is None
 
 
 def test_read_empty(parser):
-    not_text = parser.getNumericalOrText(_wrap(""))
-    assert not_text is not None
+    not_text = NumericalOrText()
+    parser.readNumericalOrText(_wrap(""), not_text)
     assert not_text.getVf() is None
     assert not_text.getVt() is None

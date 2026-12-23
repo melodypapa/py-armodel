@@ -2414,7 +2414,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if value_spec is not None:
             value_spec_tag = ET.SubElement(element, "NUMERICAL-RULE-BASED-VALUE-SPECIFICATION")
             self.writeValueSpecification(value_spec_tag, value_spec)
-            self.setRuleBasedValueSpecification(value_spec_tag, "RULE-BASED-VALUES", value_spec.getRuleBasedValues())
+            self.writeRuleBasedValueSpecification(value_spec_tag, value_spec.getRuleBasedValues())
 
     def writeTransformationComSpecPropss(self, element: ET.Element, props):
         if len(props) > 0:
@@ -2538,12 +2538,12 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalNumericalValue(child_element, "V", arguments.getV())
             self.setChildElementOptionalNumericalValue(child_element, "VF", arguments.getVf())
             self.setChildElementOptionalVerbatimString(child_element, "VT", arguments.getVt())
-            self.setNumericalOrText(child_element, "VTF", arguments.getVtf())
+            self.writeNumericalOrText(child_element, arguments.getVtf())
             self.writeVariationPointCapable(child_element, arguments)
 
-    def setRuleBasedValueSpecification(self, element: ET.Element, key: str, value_spec: Optional[RuleBasedValueSpecification]):
+    def writeRuleBasedValueSpecification(self, element: ET.Element, value_spec: Optional[RuleBasedValueSpecification]):
         if value_spec is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "RULE-BASED-VALUES")
             self.writeARObject(child_element, value_spec)
             self.setChildElementOptionalIdentifier(child_element, "RULE", value_spec.getRule())
             arguments = value_spec.getArguments()
@@ -2561,7 +2561,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalRefType(child_element, "UNIT-REF", cont.getUnitRef())
             self.setValueList(child_element, "SW-ARRAYSIZE", cont.getSwArraysize())
             self.setChildElementOptionalAxisIndexType(child_element, "SW-AXIS-INDEX", cont.getSwAxisIndex())
-            self.setRuleBasedValueSpecification(child_element, "RULE-BASED-VALUES", cont.getRuleBasedValues())
+            self.writeRuleBasedValueSpecification(child_element, cont.getRuleBasedValues())
 
     def writeRuleBasedValueCont(self, element: ET.Element, cont: Optional[RuleBasedValueCont]):
         if cont is not None:
@@ -2569,7 +2569,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeARObject(child_element, cont)
             self.setChildElementOptionalRefType(child_element, "UNIT-REF", cont.getUnitRef())
             self.setValueList(child_element, "SW-ARRAYSIZE", cont.getSwArraysize())
-            self.setRuleBasedValueSpecification(child_element, "RULE-BASED-VALUES", cont.getRuleBasedValues())
+            self.writeRuleBasedValueSpecification(child_element, cont.getRuleBasedValues())
 
     def writeApplicationRuleBasedValueSpecification(self, element: ET.Element, value_spec: ApplicationRuleBasedValueSpecification):
         if value_spec is not None:
@@ -2637,9 +2637,9 @@ class ARXMLWriter(AbstractARXMLWriter):
             for mapping in mappings:
                 self.writePhysicalDimensionMapping(mappings_element, mapping)
 
-    def setPModeInSystemInstanceRef(self, element: ET.Element, key: str, iref: PModeInSystemInstanceRef):
+    def writePModeInSystemInstanceRef(self, element: ET.Element, iref: PModeInSystemInstanceRef):
         if iref is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "MODE-IREF")
             self.writeARObject(child_element, iref)
             self.setChildElementOptionalRefType(child_element, "BASE-REF", iref.getBaseRef())
             self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPOSITION-REF", iref.getContextCompositionRef())
@@ -2762,18 +2762,18 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalRefType(child_element, "SWC-MODE-SWITCH-EVENT-REF", activity.getSwcModeSwitchEventRef())
         self.writeVariationPointCapable(child_element, activity)
 
-    def setRteEventInCompositionInstanceRef(self, element: ET.Element, tag_name: str, ref: Optional[RteEventInCompositionInstanceRef]):
+    def writeRteEventInCompositionInstanceRef(self, element: ET.Element, ref: Optional[RteEventInCompositionInstanceRef]):
         if ref is not None:
-            child_element = ET.SubElement(element, tag_name)
+            child_element = ET.SubElement(element, "RTE-EVENT-IREF")
             self.writeARObject(child_element, ref)
             self.setChildElementOptionalRefType(child_element, "BASE-REF", ref.getBaseRef())
             for component_ref in ref.getContextSwComponentRefs():
                 self.setChildElementOptionalRefType(child_element, "CONTEXT-SW-COMPONENT-REF", component_ref)
             self.setChildElementOptionalRefType(child_element, "TARGET-RTE-EVENT-REF", ref.getTargetRteEventRef())
 
-    def setRteEventInSystemInstanceRef(self, element: ET.Element, tag_name: str, ref: Optional[RteEventInSystemInstanceRef]):
+    def writeRteEventInSystemInstanceRef(self, element: ET.Element, ref: Optional[RteEventInSystemInstanceRef]):
         if ref is not None:
-            child_element = ET.SubElement(element, tag_name)
+            child_element = ET.SubElement(element, "RTE-EVENT-IREF")
             self.writeARObject(child_element, ref)
             self.setChildElementOptionalRefType(child_element, "BASE-REF", ref.getBaseRef())
             self.setChildElementOptionalRefType(child_element, "CONTEXT-ROOT-COMPOSITION-REF", ref.getContextRootCompositionRef())
@@ -2781,9 +2781,9 @@ class ARXMLWriter(AbstractARXMLWriter):
                 self.setChildElementOptionalRefType(child_element, "CONTEXT-SW-COMPONENT-REF", component_ref)
             self.setChildElementOptionalRefType(child_element, "TARGET-RTE-EVENT-REF", ref.getTargetRteEventRef())
 
-    def setTriggerInSystemInstanceRef(self, element: ET.Element, tag_name: str, ref: Optional[TriggerInSystemInstanceRef]):
+    def writeTriggerInSystemInstanceRef(self, element: ET.Element, ref: Optional[TriggerInSystemInstanceRef]):
         if ref is not None:
-            child_element = ET.SubElement(element, tag_name)
+            child_element = ET.SubElement(element, "TRIGGER-IREF")
             self.writeARObject(child_element, ref)
             self.setChildElementOptionalRefType(child_element, "BASE-REF", ref.getBaseRef())
             self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPOSITION-REF", ref.getContextCompositionRef())
@@ -2792,9 +2792,9 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalRefType(child_element, "CONTEXT-PORT-REF", ref.getContextPortRef())
             self.setChildElementOptionalRefType(child_element, "TARGET-TRIGGER-REF", ref.getTargetTriggerRef())
 
-    def setModeDeclarationGroupPrototypeInSystemInstanceRef(self, element: ET.Element, tag_name: str, ref: Optional[ModeDeclarationGroupPrototypeInSystemInstanceRef]):
+    def writeModeDeclarationGroupPrototypeInSystemInstanceRef(self, element: ET.Element, ref: Optional[ModeDeclarationGroupPrototypeInSystemInstanceRef]):
         if ref is not None:
-            child_element = ET.SubElement(element, tag_name)
+            child_element = ET.SubElement(element, "MODE-DECLARATION-GROUP-PROTOTYPE-IREF")
             self.writeARObject(child_element, ref)
             self.setChildElementOptionalRefType(child_element, "BASE-REF", ref.getBaseRef())
             self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPOSITION-REF", ref.getContextCompositionRef())
@@ -2803,9 +2803,9 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalRefType(child_element, "CONTEXT-PORT-REF", ref.getContextPortRef())
             self.setChildElementOptionalRefType(child_element, "TARGET-MODE-DECLARATION-GROUP-PROTOTYPE-REF", ref.getTargetModeDeclarationGroupPrototypeRef())
 
-    def setParameterDataPrototypeInSystemInstanceRef(self, element: ET.Element, tag_name: str, ref: Optional[ParameterDataPrototypeInSystemInstanceRef]):
+    def writeParameterDataPrototypeInSystemInstanceRef(self, element: ET.Element, ref: Optional[ParameterDataPrototypeInSystemInstanceRef]):
         if ref is not None:
-            child_element = ET.SubElement(element, tag_name)
+            child_element = ET.SubElement(element, "PARAMETER-DATA-PROTOTYPE-IREF")
             self.writeARObject(child_element, ref)
             self.setChildElementOptionalRefType(child_element, "BASE-REF", ref.getBaseRef())
             self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPOSITION-REF", ref.getContextCompositionRef())
@@ -7131,7 +7131,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeTriggerToSignalMapping(self, element: ET.Element, mapping: TriggerToSignalMapping):
         child_element = ET.SubElement(element, "TRIGGER-TO-SIGNAL-MAPPING")
         self.writeDataMapping(child_element, mapping)
-        self.setTriggerInSystemInstanceRef(child_element, "TRIGGER-IREF", mapping.getTriggerIRef())
+        self.writeTriggerInSystemInstanceRef(child_element, mapping.getTriggerIRef())
         self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignalRef())
 
     def writeClientServerToSignalMapping(self, element: ET.Element, mapping: ClientServerToSignalMapping):
@@ -7207,7 +7207,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeIdentifiable(child_element, mapping)
         self.setChildElementOptionalPositiveInteger(child_element, "OFFSET", mapping.getOffset())
         self.setChildElementOptionalRefType(child_element, "OS-TASK-PROXY-REF", mapping.getOsTaskProxyRef())
-        self.setRteEventInCompositionInstanceRef(child_element, "RTE-EVENT-IREF", mapping.getRteEventIRef())
+        self.writeRteEventInCompositionInstanceRef(child_element, mapping.getRteEventIRef())
 
     def writeRteEventInCompositionSeparation(self, element: ET.Element, separation: RteEventInCompositionSeparation):
         child_element = ET.SubElement(element, "RTE-EVENT-IN-COMPOSITION-SEPARATION")
@@ -7216,14 +7216,14 @@ class ARXMLWriter(AbstractARXMLWriter):
         if len(irefs) > 0:
             irefs_tag = ET.SubElement(child_element, "RTE-EVENT-IREFS")
             for iref in irefs:
-                self.setRteEventInCompositionInstanceRef(irefs_tag, "RTE-EVENT-IREF", iref)
+                self.writeRteEventInCompositionInstanceRef(irefs_tag, iref)
 
     def writeRteEventInSystemToOsTaskProxyMapping(self, element: ET.Element, mapping: RteEventInSystemToOsTaskProxyMapping):
         child_element = ET.SubElement(element, "RTE-EVENT-IN-SYSTEM-TO-OS-TASK-PROXY-MAPPING")
         self.writeIdentifiable(child_element, mapping)
         self.setChildElementOptionalIntegerValue(child_element, "OFFSET", mapping.getOffset())
         self.setChildElementOptionalRefType(child_element, "OS-TASK-PROXY-REF", mapping.getOsTaskProxyRef())
-        self.setRteEventInSystemInstanceRef(child_element, "RTE-EVENT-IREF", mapping.getRteEventIRef())
+        self.writeRteEventInSystemInstanceRef(child_element, mapping.getRteEventIRef())
 
     def writeRteEventInSystemSeparation(self, element: ET.Element, separation: RteEventInSystemSeparation):
         child_element = ET.SubElement(element, "RTE-EVENT-IN-SYSTEM-SEPARATION")
@@ -7232,7 +7232,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if len(irefs) > 0:
             irefs_tag = ET.SubElement(child_element, "RTE-EVENT-IREFS")
             for iref in irefs:
-                self.setRteEventInSystemInstanceRef(irefs_tag, "RTE-EVENT-IREF", iref)
+                self.writeRteEventInSystemInstanceRef(irefs_tag, iref)
 
     def writeSystemMappingRteEventSeparations(self, element: ET.Element, mapping: SystemMapping):
         separations = mapping.getRteEventSeparations()
@@ -7272,9 +7272,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeIdentifiable(element, mapping)
         self.setOperationInSystemInstanceRef(element, "CLIENT-SERVER-OPERATION-IREF", mapping.getClientServerOperationIRef())
         self.setChildElementOptionalRefType(element, "COMMUNICATION-RESOURCE-REF", mapping.getCommunicationResourceRef())
-        self.setModeDeclarationGroupPrototypeInSystemInstanceRef(element, "MODE-DECLARATION-GROUP-PROTOTYPE-IREF", mapping.getModeDeclarationGroupPrototypeIRef())
-        self.setParameterDataPrototypeInSystemInstanceRef(element, "PARAMETER-DATA-PROTOTYPE-IREF", mapping.getParameterDataPrototypeIRef())
-        self.setTriggerInSystemInstanceRef(element, "TRIGGER-IREF", mapping.getTriggerIRef())
+        self.writeModeDeclarationGroupPrototypeInSystemInstanceRef(element, mapping.getModeDeclarationGroupPrototypeIRef())
+        self.writeParameterDataPrototypeInSystemInstanceRef(element, mapping.getParameterDataPrototypeIRef())
+        self.writeTriggerInSystemInstanceRef(element, mapping.getTriggerIRef())
         self.setVariableDataPrototypeInSystemInstanceRef(element, "VARIABLE-DATA-PROTOTYPE-IREF", mapping.getVariableDataPrototypeIRef())
 
     def writeSystemMappingPortElementToComResourceMappings(self, element: ET.Element, mapping: SystemMapping):
@@ -9835,7 +9835,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeReferrable(child_element, mode_element)
         modeIRef_value = mode_element.getModeIRef()
         if modeIRef_value is not None:
-            self.setPModeInSystemInstanceRef(child_element, "MODE-IREF", cast(PModeInSystemInstanceRef, modeIRef_value))
+            self.writePModeInSystemInstanceRef(child_element, cast(PModeInSystemInstanceRef, modeIRef_value))
 
     def writeDiagnosticEnvBswModeElement(self, element: ET.Element, mode_element: DiagnosticEnvBswModeElement):
         self.logger.debug("Write DiagnosticEnvBswModeElement")
@@ -10111,10 +10111,10 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalPositiveInteger(child_element, "REQUEST-DATA-SIZE", cast(Integer, test_routine_identifier.getRequestDataSize()))
         self.setChildElementOptionalPositiveInteger(child_element, "RESPONSE-DATA-SIZE", cast(Integer, test_routine_identifier.getResponseDataSize()))
 
-    def setDiagnosticTestIdentifier(self, element: ET.Element, key: str, identifier: Optional[DiagnosticTestIdentifier]):
+    def writeDiagnosticTestIdentifier(self, element: ET.Element, identifier: Optional[DiagnosticTestIdentifier]):
         if identifier is None:
             return
-        child_element = ET.SubElement(element, key)
+        child_element = ET.SubElement(element, "TEST-IDENTIFIER")
         self.setChildElementOptionalPositiveInteger(child_element, "ID", cast(Integer, identifier.getId()))
         self.setChildElementOptionalPositiveInteger(child_element, "UAS-ID", cast(Integer, identifier.getUasId()))
 
@@ -10128,7 +10128,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             conditional_tag = ET.SubElement(events_tag, "DIAGNOSTIC-EVENT-REF-CONDITIONAL")
             self.setChildElementOptionalRefType(conditional_tag, "DIAGNOSTIC-EVENT-REF", diagnostic_event_ref)
         self.setChildElementOptionalRefType(child_element, "MONITORED-IDENTIFIER-REF", test_result.getMonitoredIdentifierRef())
-        self.setDiagnosticTestIdentifier(child_element, "TEST-IDENTIFIER", test_result.getTestIdentifier())
+        self.writeDiagnosticTestIdentifier(child_element, test_result.getTestIdentifier())
         self.setChildElementOptionalLiteral(child_element, "UPDATE-KIND", test_result.getUpdateKind())
 
     def writeDiagnosticRequestVehicleInfo(self, element: ET.Element, request_vehicle_info: DiagnosticRequestVehicleInfo):
@@ -11557,9 +11557,9 @@ class ARXMLWriter(AbstractARXMLWriter):
                 else:
                     self.notImplemented("Unsupported ApplicationRecordDataType Element <%s>" % type(record_element))
 
-    def setNumericalOrText(self, element: ET.Element, key: str, not_text: Optional[NumericalOrText]):
+    def writeNumericalOrText(self, element: ET.Element, not_text: Optional[NumericalOrText]):
         if not_text is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "VTF")
             self.writeARObject(child_element, not_text)
             self.setChildElementOptionalNumericalValue(child_element, "VF", not_text.getVf())
             self.setChildElementOptionalString(child_element, "VT", not_text.getVt())
@@ -11647,9 +11647,9 @@ class ARXMLWriter(AbstractARXMLWriter):
                 if isinstance(memory, VariableDataPrototype):
                     self.writeVariableDataPrototype(child_element, memory)
 
-    def setRPortPrototypeInExecutableInstanceRef(self, element: ET.Element, tag_name: str, ref: Optional[RPortPrototypeInExecutableInstanceRef]):
+    def writeRPortPrototypeInExecutableInstanceRef(self, element: ET.Element, ref: Optional[RPortPrototypeInExecutableInstanceRef]):
         if ref is not None:
-            child_element = ET.SubElement(element, tag_name)
+            child_element = ET.SubElement(element, "REQUIRED-SERVICE-PORT-IREF")
             self.writeARObject(child_element, ref)
             self.setChildElementOptionalRefType(child_element, "CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF", ref.getContextRootSwComponentPrototype())
             for component_ref in ref.getContextComponentPrototypes():
@@ -13151,7 +13151,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if design is not None:
             child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT-DESIGN")
             self.writeARElement(child_element, design)
-            self.setRPortPrototypeInExecutableInstanceRef(child_element, "REQUIRED-SERVICE-PORT-IREF", design.getRequiredServicePort())
+            self.writeRPortPrototypeInExecutableInstanceRef(child_element, design.getRequiredServicePort())
 
     def writeCanTpConfigTpAddresses(self, element: ET.Element, config: CanTpConfig):
         addresses = config.getTpAddresses()
@@ -13454,21 +13454,21 @@ class ARXMLWriter(AbstractARXMLWriter):
                 if isinstance(entry, ApplicationEntry):
                     self.setApplicationEntry(child_element, "APPLICATION-ENTRY", entry)
                 elif isinstance(entry, FreeFormat):
-                    self.setFreeFormat(child_element, "FREE-FORMAT", entry)
+                    self.writeFreeFormat(child_element, entry)
                 elif isinstance(entry, AssignFrameIdRange):
-                    self.setAssignFrameIdRange(child_element, "ASSIGN-FRAME-ID-RANGE", entry)
+                    self.writeAssignFrameIdRange(child_element, entry)
                 elif isinstance(entry, AssignFrameId):
-                    self.setAssignFrameId(child_element, "ASSIGN-FRAME-ID", entry)
+                    self.writeAssignFrameId(child_element, entry)
                 elif isinstance(entry, UnassignFrameId):
-                    self.setUnassignFrameId(child_element, "UNASSIGN-FRAME-ID", entry)
+                    self.writeUnassignFrameId(child_element, entry)
                 elif isinstance(entry, AssignNad):
-                    self.setAssignNad(child_element, "ASSIGN-NAD", entry)
+                    self.writeAssignNad(child_element, entry)
                 elif isinstance(entry, ConditionalChangeNad):
-                    self.setConditionalChangeNad(child_element, "CONDITIONAL-CHANGE-NAD", entry)
+                    self.writeConditionalChangeNad(child_element, entry)
                 elif isinstance(entry, SaveConfigurationEntry):
-                    self.setSaveConfigurationEntry(child_element, "SAVE-CONFIGURATION-ENTRY", entry)
+                    self.writeSaveConfigurationEntry(child_element, entry)
                 elif isinstance(entry, DataDumpEntry):
-                    self.setDataDumpEntry(child_element, "DATA-DUMP-ENTRY", entry)
+                    self.writeDataDumpEntry(child_element, entry)
                 else:
                     self.notImplemented("Unsupported Schedule Table <%s>" % type(entry))
 
@@ -15426,9 +15426,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         if compu_const is not None:
             child_element = ET.SubElement(element, key)
             self.writeARObject(child_element, compu_const)
-            self.setCompuConstContent(child_element, compu_const.getCompuConstContentType())
+            self.writeCompuConstContent(child_element, compu_const.getCompuConstContentType())
 
-    def setCompuConstContent(self, element: ET.Element, content: Optional[CompuConstContent]):
+    def writeCompuConstContent(self, element: ET.Element, content: Optional[CompuConstContent]):
         if content is not None:
             if isinstance(content, CompuConstFormulaContent):
                 self.setChildElementOptionalNumericalValue(element, "VF", content.getVf())
@@ -15514,9 +15514,9 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalIntegerValue(child_element, "RANGE-MAX", fifo_range.getRangeMax())
             self.setChildElementOptionalIntegerValue(child_element, "RANGE-MIN", fifo_range.getRangeMin())
 
-    def setFreeFormat(self, element: ET.Element, key: str, entry: FreeFormat):
+    def writeFreeFormat(self, element: ET.Element, entry: FreeFormat):
         if entry is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "FREE-FORMAT")
             self.writeScheduleTableEntry(child_element, entry)
             if len(entry.getByteValues()) > 0:
                 byte_values_element = ET.SubElement(child_element, "BYTE-VALUES")
@@ -18987,7 +18987,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 self.setChildElementOptionalNumericalValue(child_element, "V", v)
             self.setValueGroup(child_element, "VG", sw_values.getVg())
             for vtf in sw_values.getVtfs():
-                self.setNumericalOrText(child_element, "VTF", vtf)
+                self.writeNumericalOrText(child_element, vtf)
 
     def setValueGroup(self, element: ET.Element, key: str, value_group: Optional[ValueGroup]):
         if value_group is not None:
@@ -19006,7 +19006,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 self.setChildElementOptionalNumericalValue(element, "V", v)
             self.setValueGroup(element, "VG", contents.getVg())
             for vtf in contents.getVtfs():
-                self.setNumericalOrText(element, "VTF", vtf)
+                self.writeNumericalOrText(element, vtf)
 
     def setValueList(self, element: ET.Element, key: str, value_list: Optional[ValueList]):
         if value_list is not None:
@@ -20048,9 +20048,12 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def setModeInBswModuleDescriptionInstanceRef(self, element: ET.Element, key: str, iref: ModeInBswModuleDescriptionInstanceRef):
         child_element = ET.SubElement(element, key)
-        self.writeARObject(child_element, iref)
-        self.setChildElementOptionalRefType(child_element, "CONTEXT-MODE-DECLARATION-GROUP-REF", iref.getContextModeDeclarationGroupRef())
-        self.setChildElementOptionalRefType(child_element, "TARGET-MODE-REF", iref.getTargetModeRef())
+        self.writeModeInBswModuleDescriptionInstanceRefContent(child_element, iref)
+
+    def writeModeInBswModuleDescriptionInstanceRefContent(self, element: ET.Element, iref: ModeInBswModuleDescriptionInstanceRef):
+        self.writeARObject(element, iref)
+        self.setChildElementOptionalRefType(element, "CONTEXT-MODE-DECLARATION-GROUP-REF", iref.getContextModeDeclarationGroupRef())
+        self.setChildElementOptionalRefType(element, "TARGET-MODE-REF", iref.getTargetModeRef())
 
     def setPOperationInAtomicSwcInstanceRef(self, element: ET.Element, key: str, iref: Optional[POperationInAtomicSwcInstanceRef]):
         if iref is not None:
@@ -20100,9 +20103,9 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeRTEEvent(child_element, event)
             self.writeRTriggerInAtomicSwcInstanceRef(child_element, event.getTriggerIRef())
 
-    def setVariableInAtomicSWCTypeInstanceRef(self, element: ET.Element, key: str, iref: Optional[VariableInAtomicSWCTypeInstanceRef]):
+    def writeVariableInAtomicSWCTypeInstanceRef(self, element: ET.Element, iref: Optional[VariableInAtomicSWCTypeInstanceRef]):
         if iref is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "AUTOSAR-VARIABLE-IREF")
             self.writeARObject(child_element, iref)
             self.setChildElementOptionalRefType(child_element, "PORT-PROTOTYPE-REF", iref.getPortPrototypeRef())
             self.setChildElementOptionalRefType(child_element, "TARGET-DATA-PROTOTYPE-REF", iref.getTargetDataPrototypeRef())
@@ -20119,39 +20122,48 @@ class ARXMLWriter(AbstractARXMLWriter):
                 for context_ref in implementation_ref.getContextDataPrototypeRefs():
                     self.setChildElementOptionalRefType(implementation_element, "CONTEXT-DATA-PROTOTYPE-REF", context_ref)
                 self.setChildElementOptionalRefType(implementation_element, "TARGET-DATA-PROTOTYPE-REF", implementation_ref.getTargetDataPrototypeRef())
-            self.setVariableInAtomicSWCTypeInstanceRef(child_element, "AUTOSAR-VARIABLE-IREF", ref.getAutosarVariableIRef())
+            self.writeVariableInAtomicSWCTypeInstanceRef(child_element, ref.getAutosarVariableIRef())
             self.setChildElementOptionalRefType(child_element, "LOCAL-VARIABLE-REF", ref.getLocalVariableRef())
 
     def setComponentInSystemInstanceRef(self, element: ET.Element, tag_name: str, ref: Optional[ComponentInSystemInstanceRef]):
         if ref is not None:
             child_element = ET.SubElement(element, tag_name)
-            self.writeARObject(child_element, ref)
-            self.setChildElementOptionalRefType(child_element, "BASE-REF", ref.getBaseRef())
-            self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPOSITION-REF", ref.getContextCompositionRef())
-            for component_ref in ref.getContextComponentRefs():
-                self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPONENT-REF", component_ref)
-            self.setChildElementOptionalRefType(child_element, "TARGET-COMPONENT-REF", ref.getTargetComponentRef())
+            self.writeComponentInSystemInstanceRefContent(child_element, ref)
+
+    def writeComponentInSystemInstanceRefContent(self, element: ET.Element, ref: ComponentInSystemInstanceRef):
+        self.writeARObject(element, ref)
+        self.setChildElementOptionalRefType(element, "BASE-REF", ref.getBaseRef())
+        self.setChildElementOptionalRefType(element, "CONTEXT-COMPOSITION-REF", ref.getContextCompositionRef())
+        for component_ref in ref.getContextComponentRefs():
+            self.setChildElementOptionalRefType(element, "CONTEXT-COMPONENT-REF", component_ref)
+        self.setChildElementOptionalRefType(element, "TARGET-COMPONENT-REF", ref.getTargetComponentRef())
 
     def setOperationInSystemInstanceRef(self, element: ET.Element, tag_name: str, ref: Optional[OperationInSystemInstanceRef]):
         if ref is not None:
             child_element = ET.SubElement(element, tag_name)
-            self.writeARObject(child_element, ref)
-            self.setChildElementOptionalRefType(child_element, "BASE-REF", ref.getBaseRef())
-            self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPOSITION-REF", ref.getContextCompositionRef())
-            for component_ref in ref.getContextComponentRefs():
-                self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPONENT-REF", component_ref)
-            self.setChildElementOptionalRefType(child_element, "CONTEXT-PORT-REF", ref.getContextPortRef())
-            self.setChildElementOptionalRefType(child_element, "TARGET-OPERATION-REF", ref.getTargetOperationRef())
+            self.writeOperationInSystemInstanceRefContent(child_element, ref)
+
+    def writeOperationInSystemInstanceRefContent(self, element: ET.Element, ref: OperationInSystemInstanceRef):
+        self.writeARObject(element, ref)
+        self.setChildElementOptionalRefType(element, "BASE-REF", ref.getBaseRef())
+        self.setChildElementOptionalRefType(element, "CONTEXT-COMPOSITION-REF", ref.getContextCompositionRef())
+        for component_ref in ref.getContextComponentRefs():
+            self.setChildElementOptionalRefType(element, "CONTEXT-COMPONENT-REF", component_ref)
+        self.setChildElementOptionalRefType(element, "CONTEXT-PORT-REF", ref.getContextPortRef())
+        self.setChildElementOptionalRefType(element, "TARGET-OPERATION-REF", ref.getTargetOperationRef())
 
     def setPortGroupInSystemInstanceRef(self, element: ET.Element, tag_name: str, ref: PortGroupInSystemInstanceRef):
         if ref is not None:
             child_element = ET.SubElement(element, tag_name)
-            self.writeARObject(child_element, ref)
-            self.setChildElementOptionalRefType(child_element, "BASE-REF", ref.getBaseRef())
-            self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPOSITION-REF", ref.getContextCompositionRef())
-            for component_ref in ref.getContextComponentRefs():
-                self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPONENT-REF", component_ref)
-            self.setChildElementOptionalRefType(child_element, "TARGET-REF", ref.getTargetRef())
+            self.writePortGroupInSystemInstanceRefContent(child_element, ref)
+
+    def writePortGroupInSystemInstanceRefContent(self, element: ET.Element, ref: PortGroupInSystemInstanceRef):
+        self.writeARObject(element, ref)
+        self.setChildElementOptionalRefType(element, "BASE-REF", ref.getBaseRef())
+        self.setChildElementOptionalRefType(element, "CONTEXT-COMPOSITION-REF", ref.getContextCompositionRef())
+        for component_ref in ref.getContextComponentRefs():
+            self.setChildElementOptionalRefType(element, "CONTEXT-COMPONENT-REF", component_ref)
+        self.setChildElementOptionalRefType(element, "TARGET-REF", ref.getTargetRef())
 
     def writeVariableAccess(self, element: ET.Element, access: VariableAccess):
         child_element = ET.SubElement(element, "VARIABLE-ACCESS")
@@ -20718,13 +20730,16 @@ class ARXMLWriter(AbstractARXMLWriter):
     def setVariableDataPrototypeInSystemInstanceRef(self, element: ET.Element, key: str, instance_ref: Optional[VariableDataPrototypeInSystemInstanceRef]):
         if instance_ref is not None:
             child_element = ET.SubElement(element, key)
-            self.writeARObject(child_element, instance_ref)
-            self.setChildElementOptionalRefType(child_element, "BASE-REF", instance_ref.getBaseRef())
-            for ref in instance_ref.getContextComponentRefs():
-                self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPONENT-REF", ref)
-            self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPOSITION-REF", instance_ref.getContextCompositionRef())
-            self.setChildElementOptionalRefType(child_element, "CONTEXT-PORT-REF", instance_ref.getContextPortRef())
-            self.setChildElementOptionalRefType(child_element, "TARGET-DATA-PROTOTYPE-REF", instance_ref.getTargetDataPrototypeRef())
+            self.writeVariableDataPrototypeInSystemInstanceRefContent(child_element, instance_ref)
+
+    def writeVariableDataPrototypeInSystemInstanceRefContent(self, element: ET.Element, instance_ref: VariableDataPrototypeInSystemInstanceRef):
+        self.writeARObject(element, instance_ref)
+        self.setChildElementOptionalRefType(element, "BASE-REF", instance_ref.getBaseRef())
+        for ref in instance_ref.getContextComponentRefs():
+            self.setChildElementOptionalRefType(element, "CONTEXT-COMPONENT-REF", ref)
+        self.setChildElementOptionalRefType(element, "CONTEXT-COMPOSITION-REF", instance_ref.getContextCompositionRef())
+        self.setChildElementOptionalRefType(element, "CONTEXT-PORT-REF", instance_ref.getContextPortRef())
+        self.setChildElementOptionalRefType(element, "TARGET-DATA-PROTOTYPE-REF", instance_ref.getTargetDataPrototypeRef())
 
     def writeEndToEndProtectionVariablePrototype(self, element: ET.Element, prototype: EndToEndProtectionVariablePrototype):
         if prototype is not None:
@@ -21715,21 +21730,21 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeScheduleTableEntry(child_element, entry)
             self.setChildElementOptionalRefType(child_element, "FRAME-TRIGGERING-REF", entry.getFrameTriggeringRef())
 
-    def setAssignFrameId(self, element: ET.Element, key: str, entry: AssignFrameId):
+    def writeAssignFrameId(self, element: ET.Element, entry: AssignFrameId):
         if entry is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "ASSIGN-FRAME-ID")
             self.writeLinConfigurationEntry(child_element, entry)
             self.setChildElementOptionalRefType(child_element, "ASSIGNED-FRAME-TRIGGERING-REF", entry.getAssignedFrameTriggeringRef())
 
-    def setUnassignFrameId(self, element: ET.Element, key: str, entry: UnassignFrameId):
+    def writeUnassignFrameId(self, element: ET.Element, entry: UnassignFrameId):
         if entry is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "UNASSIGN-FRAME-ID")
             self.writeLinConfigurationEntry(child_element, entry)
             self.setChildElementOptionalRefType(child_element, "UNASSIGNED-FRAME-TRIGGERING-REF", entry.getUnassignedFrameTriggeringRef())
 
-    def setAssignFrameIdRange(self, element: ET.Element, key: str, entry: AssignFrameIdRange):
+    def writeAssignFrameIdRange(self, element: ET.Element, entry: AssignFrameIdRange):
         if entry is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "ASSIGN-FRAME-ID-RANGE")
             self.writeLinConfigurationEntry(child_element, entry)
             frame_pids = entry.getFramePids()
             if len(frame_pids) > 0:
@@ -21740,15 +21755,15 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.setChildElementOptionalPositiveInteger(frame_pid_element, "PID", cast(Integer, frame_pid.getPid()))
             self.setChildElementOptionalIntegerValue(child_element, "START-INDEX", entry.getStartIndex())
 
-    def setAssignNad(self, element: ET.Element, key: str, entry: AssignNad):
+    def writeAssignNad(self, element: ET.Element, entry: AssignNad):
         if entry is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "ASSIGN-NAD")
             self.writeLinConfigurationEntry(child_element, entry)
             self.setChildElementOptionalIntegerValue(child_element, "NEW-NAD", entry.getNewNad())
 
-    def setConditionalChangeNad(self, element: ET.Element, key: str, entry: ConditionalChangeNad):
+    def writeConditionalChangeNad(self, element: ET.Element, entry: ConditionalChangeNad):
         if entry is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "CONDITIONAL-CHANGE-NAD")
             self.writeLinConfigurationEntry(child_element, entry)
             self.setChildElementOptionalIntegerValue(child_element, "BYTE", entry.getByte())
             self.setChildElementOptionalPositiveInteger(child_element, "ID", cast(Integer, entry.getId()))
@@ -21756,14 +21771,14 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalIntegerValue(child_element, "MASK", entry.getMask())
             self.setChildElementOptionalIntegerValue(child_element, "NEW-NAD", entry.getNewNad())
 
-    def setSaveConfigurationEntry(self, element: ET.Element, key: str, entry: SaveConfigurationEntry):
+    def writeSaveConfigurationEntry(self, element: ET.Element, entry: SaveConfigurationEntry):
         if entry is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "SAVE-CONFIGURATION-ENTRY")
             self.writeLinConfigurationEntry(child_element, entry)
 
-    def setDataDumpEntry(self, element: ET.Element, key: str, entry: DataDumpEntry):
+    def writeDataDumpEntry(self, element: ET.Element, entry: DataDumpEntry):
         if entry is not None:
-            child_element = ET.SubElement(element, key)
+            child_element = ET.SubElement(element, "DATA-DUMP-ENTRY")
             self.writeLinConfigurationEntry(child_element, entry)
             if len(entry.getByteValues()) > 0:
                 byte_values_element = ET.SubElement(child_element, "BYTE-VALUES")
@@ -22294,15 +22309,18 @@ class ARXMLWriter(AbstractARXMLWriter):
     def setTextTableMapping(self, element: ET.Element, mapping: Optional[TextTableMapping], key: str = "TEXT-TABLE-MAPPING"):
         if mapping is not None:
             child_element = ET.SubElement(element, key)
-            self.setChildElementOptionalPositiveInteger(child_element, "BITFIELD-TEXT-TABLE-MASK-FIRST", mapping.getBitfieldTextTableMaskFirst())
-            self.setChildElementOptionalPositiveInteger(child_element, "BITFIELD-TEXT-TABLE-MASK-SECOND", mapping.getBitfieldTextTableMaskSecond())
-            self.setChildElementOptionalBooleanValue(child_element, "IDENTICAL-MAPPING", mapping.getIdenticalMapping())
-            self.setChildElementOptionalLiteral(child_element, "MAPPING-DIRECTION", mapping.getMappingDirection())
-            value_pairs = mapping.getValuePairs()
-            if len(value_pairs) > 0:
-                value_pairs_element = ET.SubElement(child_element, "VALUE-PAIRS")
-                for value_pair in value_pairs:
-                    self.writeTextTableValuePair(value_pairs_element, value_pair)
+            self.writeTextTableMappingContent(child_element, mapping)
+
+    def writeTextTableMappingContent(self, element: ET.Element, mapping: TextTableMapping):
+        self.setChildElementOptionalPositiveInteger(element, "BITFIELD-TEXT-TABLE-MASK-FIRST", mapping.getBitfieldTextTableMaskFirst())
+        self.setChildElementOptionalPositiveInteger(element, "BITFIELD-TEXT-TABLE-MASK-SECOND", mapping.getBitfieldTextTableMaskSecond())
+        self.setChildElementOptionalBooleanValue(element, "IDENTICAL-MAPPING", mapping.getIdenticalMapping())
+        self.setChildElementOptionalLiteral(element, "MAPPING-DIRECTION", mapping.getMappingDirection())
+        value_pairs = mapping.getValuePairs()
+        if len(value_pairs) > 0:
+            value_pairs_element = ET.SubElement(element, "VALUE-PAIRS")
+            for value_pair in value_pairs:
+                self.writeTextTableValuePair(value_pairs_element, value_pair)
 
     def writeTextTableValuePair(self, element: ET.Element, value_pair: TextTableValuePair):
         child_element = ET.SubElement(element, "TEXT-TABLE-VALUE-PAIR")

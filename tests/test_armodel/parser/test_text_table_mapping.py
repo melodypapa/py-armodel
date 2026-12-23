@@ -8,18 +8,17 @@ Round-trip counterpart: tests/test_armodel/writer/test_text_table_mapping.py
 
 import xml.etree.ElementTree as ET
 
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import MappingDirectionEnum, TextTableValuePair
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import MappingDirectionEnum, TextTableMapping, TextTableValuePair
 
 NS = "http://autosar.org/schema/r4.0"
 
 
 class TestReadTextTableMapping:
-    """Test TextTableMapping population via getTextTableMapping (Table 4.36)."""
+    """Test TextTableMapping population via readTextTableMappingContent (Table 4.36)."""
 
     def test_read_field_values(self, parser):
         """All four scalar attributes plus two VALUE-PAIRS children populate."""
-        element = ET.fromstring(
-            f"""<TEXT-TABLE-MAPPING xmlns='{NS}'>
+        element = ET.fromstring(f"""<TEXT-TABLE-MAPPING xmlns='{NS}'>
                 <BITFIELD-TEXT-TABLE-MASK-FIRST>8</BITFIELD-TEXT-TABLE-MASK-FIRST>
                 <BITFIELD-TEXT-TABLE-MASK-SECOND>16</BITFIELD-TEXT-TABLE-MASK-SECOND>
                 <IDENTICAL-MAPPING>true</IDENTICAL-MAPPING>
@@ -33,10 +32,10 @@ class TestReadTextTableMapping:
                         <FIRST-VALUE>3</FIRST-VALUE>
                     </TEXT-TABLE-VALUE-PAIR>
                 </VALUE-PAIRS>
-            </TEXT-TABLE-MAPPING>"""
-        )
+            </TEXT-TABLE-MAPPING>""")
 
-        mapping = parser.getTextTableMapping(element)
+        mapping = TextTableMapping()
+        parser.readTextTableMappingContent(element, mapping)
 
         assert mapping.getBitfieldTextTableMaskFirst().getValue() == 8
         assert mapping.getBitfieldTextTableMaskSecond().getValue() == 16
@@ -53,26 +52,24 @@ class TestReadTextTableMapping:
 
     def test_read_absent_value_pairs(self, parser):
         """A TEXT-TABLE-MAPPING without VALUE-PAIRS leaves valuePairs empty."""
-        element = ET.fromstring(
-            f"""<TEXT-TABLE-MAPPING xmlns='{NS}'>
+        element = ET.fromstring(f"""<TEXT-TABLE-MAPPING xmlns='{NS}'>
                 <IDENTICAL-MAPPING>true</IDENTICAL-MAPPING>
-            </TEXT-TABLE-MAPPING>"""
-        )
+            </TEXT-TABLE-MAPPING>""")
 
-        mapping = parser.getTextTableMapping(element)
+        mapping = TextTableMapping()
+        parser.readTextTableMappingContent(element, mapping)
 
         assert mapping.getValuePairs() == []
         assert mapping.getMappingDirection() is None
 
     def test_read_empty_value_pairs_wrapper(self, parser):
         """An empty VALUE-PAIRS wrapper leaves valuePairs empty (empty-wrapper case)."""
-        element = ET.fromstring(
-            f"""<TEXT-TABLE-MAPPING xmlns='{NS}'>
+        element = ET.fromstring(f"""<TEXT-TABLE-MAPPING xmlns='{NS}'>
                 <VALUE-PAIRS/>
-            </TEXT-TABLE-MAPPING>"""
-        )
+            </TEXT-TABLE-MAPPING>""")
 
-        mapping = parser.getTextTableMapping(element)
+        mapping = TextTableMapping()
+        parser.readTextTableMappingContent(element, mapping)
 
         assert mapping.getValuePairs() == []
 

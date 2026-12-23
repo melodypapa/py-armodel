@@ -187,7 +187,10 @@ class TestVariationPointCapableARObjectReaders:
     def test_numerical_or_text(self, parser):
         element = _snip(VP_SNIPPET, root_tag="NUMERICAL-OR-TEXT")
 
-        not_text = parser.getNumericalOrText(element)
+        from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import NumericalOrText
+
+        not_text = NumericalOrText()
+        parser.readNumericalOrText(element, not_text)
 
         _assert_variation_point(not_text)
 

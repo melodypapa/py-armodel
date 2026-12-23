@@ -1372,11 +1372,16 @@ fixed by renaming to the common name, never by documenting the mismatch:
 
 | Layer | Reader side | Writer side | Example |
 |---|---|---|---|
-| Model field accessor | `setXxx(value)` | `getXxx()` | `setValue` / `getValue` |
+| Model field accessor | `setXxx(value)` / `addXxx(item)` | `getXxx()` | `setValue` / `getValue` |
 | Shared base structure | `readXxx(element, obj)` | `writeXxx(element, obj)` | `readEcucParameterValue` / `writeEcucParameterValue` |
 | Concrete ARXML element | `readXxx(element, obj)` — populates the passed instance | `writeXxx(element, obj)` — emits + populates | `readEcucNumericalParamValue` / `writeEcucNumericalParamValue` |
 | XML leaf / primitive type | `getChildElementOptional<T>(element, key)` | `setChildElementOptional<T>(element, key, value)` | `<T>` = `Numerical`, `VerbatimString`, `RevisionLabelString`, … |
 
+- **Model classes (`src/armodel/models/**`) use only `getXxx` / `setXxx` / `addXxx` for
+  field accessors** (plus `createXxx(short_name)` factories for `Referrable` children,
+  Rule 0001.6). Never rename a model accessor to `readXxx` / `writeXxx`: those prefixes
+  belong to the parser/writer helper layers (Rule 0033) and a `setXxx` → `writeXxx`
+  sweep must never touch `models/`.
 - This applies to **every** type, not just primitives: when a sync adds, retypes, or renames
   an attribute, **both sides of every affected layer** take the same suffix name in the same
   pass (model accessor, leaf helper, and the `readXxx`/`writeXxx` or `getXxx`/`setXxx`
@@ -2940,10 +2945,12 @@ callers. Commit `f8b188792` (PR #1134) fixed 29 such methods: class writers name
   must be `get<Name>`.
 - A `get<Name>` with no `key` that **fills a passed instance** is a class reader
   and must be `read<Name>`. A self-contained `get<Name>(element)` that constructs
-  and returns the object is a legacy but working pattern — Rule 0025 names
-  `getTpPort`/`getDoIpEntity` reader helpers of this kind. Renaming it changes
-  construct-and-return into fill-a-passed-instance, so `audit_class.py` reports a
-  `WARN` and the rename is a 9b call, never a silent `ok`.
+  and returns the object is a legacy reader and must be reworked to
+  `read<Name>(element, obj)`, moving the construction to the caller (prefer the
+  enclosing object's `create<Name>(short_name)` factory when the class has a
+  SHORT-NAME); `audit_class.py` reports it as `PREFIX` FAIL. A tag dispatcher
+  `get<Name>(element, tag_name)` that selects a concrete subclass by XML tag stays
+  exempt (see Rule 0034).
 - Rule 0025's "naming is not uniform" (`readXxx` *or* `getXxx`, `writeXxx` *or*
   `setXxx`) is about **which ancestor's base helper is called**, not a licence for
   a keyed helper to use the class-level prefix or the other way round.
