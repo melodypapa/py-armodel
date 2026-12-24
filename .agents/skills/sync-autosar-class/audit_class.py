@@ -181,6 +181,17 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
           `notImplemented` anywhere in the loop body counts. Warns while the
           backlog remains.
 
+  ABS     a class accessor (`write<Cls>`/`set<Cls>`, `read<Cls>`/`get<Cls>`)
+          whose parent-ladder body is a whole-body `notImplemented` stub (or a
+          bare `pass`) and that is overridden below is a declared contract:
+          the parent must carry `@abstractmethod` **with** the raising body,
+          and a non-abstract satisfaction point must exist below it — else
+          leaves cannot instantiate (Rule 0041). `@abstractmethod` over a bare
+          body, or with no satisfaction point, FAILs. A real union body with a
+          release-leaf override is a refinement: the parent stays concrete
+          (case B). Stub/bare-without-decorator warns while the
+          `writeModuleConfiguration` backlog remains.
+
   KEYED    keyed `get<Cls>(element, key)` / `set<Cls>(element, key, value)`
           helpers in the parser/writer are only for classes with no SHORT-NAME
           whose XML tag varies across call sites (Rule 0037). A `Referrable`
@@ -242,6 +253,7 @@ PARSER = Path("src/armodel/parser/arxml_parser.py")
 ABSTRACT_PARSER = Path("src/armodel/parser/abstract_arxml_parser.py")
 WRITER = Path("src/armodel/writer/base/arxml_writer.py")
 BASE_WRITER_R4X = Path("src/armodel/writer/r4x/base_arxml_writer_r4x.py")
+BASE_WRITER_LEGACY = Path("src/armodel/writer/legacy/base_arxml_writer_legacy.py")
 WRITER_FILES = (WRITER, BASE_WRITER_R4X)
 # The shared base helpers (`readARObject` / `writeARObject` and friends) live on
 # the abstract classes, so helper *existence* has to consider both modules —
@@ -2309,6 +2321,140 @@ def check_dispatch(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, 
         rep.ok("DISPATCH", "no silent-skip dispatch helper for %s" % cls)
 
 
+class _AbsDef(NamedTuple):
+    """One class-level accessor definition in the parser/writer ladder (Rule 0041)."""
+
+    name: str
+    side: str  # "writer" | "parser"
+    rank: int  # ladder depth: 0 = abstract base, 1 = shared base, 2 = era base / release leaf, 3 = release leaf
+    file: str
+    lineno: int
+    decorated: bool
+    body: str  # "stub" (whole-body notImplemented) | "bare" (pass/docstring only) | "real"
+
+
+def _abs_body_kind(fn) -> str:
+    body = list(fn.body)
+    if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant) and isinstance(body[0].value.value, str):
+        body = body[1:]  # strip the docstring
+    if not body or (len(body) == 1 and isinstance(body[0], ast.Pass)):
+        return "bare"
+    if len(body) == 1 and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Call):
+        func = body[0].value.func
+        if isinstance(func, ast.Attribute) and func.attr == "notImplemented":
+            return "stub"
+    return "real"
+
+
+def _abs_is_decorated(fn) -> bool:
+    for dec in fn.decorator_list:
+        if isinstance(dec, ast.Name) and dec.id == "abstractmethod":
+            return True
+        if isinstance(dec, ast.Attribute) and dec.attr == "abstractmethod":
+            return True
+    return False
+
+
+def _abs_defs_in(source: str, filename: str, side: str, rank: int, model_classes: FrozenSet[str]) -> Dict[str, List[_AbsDef]]:
+    """Index class-level accessors per Rule 0041: the accessor prefix must be
+    followed by an uppercase suffix naming a model class (`setChildElementOptional*`
+    primitives and non-class helpers are out of scope)."""
+    out: Dict[str, List[_AbsDef]] = {}
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return out
+    for fn in ast.walk(tree):
+        if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        suffix = None
+        for prefix in ("read", "write", "get", "set"):
+            if fn.name.startswith(prefix):
+                tail = fn.name[len(prefix):]
+                if tail[:1].isupper() and tail in model_classes:
+                    suffix = tail
+                    break
+        if suffix is None:
+            continue
+        out.setdefault(suffix, []).append(_AbsDef(fn.name, side, rank, filename, fn.lineno, _abs_is_decorated(fn), _abs_body_kind(fn)))
+    return out
+
+
+@lru_cache(maxsize=None)
+def _abs_index() -> Dict[str, List[_AbsDef]]:
+    """Accessor definitions across the whole parser/writer ladder (Rule 0041)."""
+    model_classes = frozenset(_model_base_map())
+    out: Dict[str, List[_AbsDef]] = {}
+    files: List[Tuple[Path, int, str]] = [
+        (ABSTRACT_WRITER, 0, "writer"),
+        (WRITER, 1, "writer"),
+        (BASE_WRITER_LEGACY, 2, "writer"),
+        (BASE_WRITER_R4X, 2, "writer"),
+        (ABSTRACT_PARSER, 0, "parser"),
+        (PARSER, 1, "parser"),
+    ]
+    files += [(p, 3, "writer") for p in sorted(Path("src/armodel/writer/legacy").glob("arxml_writer_*.py"))]
+    files += [(p, 3, "writer") for p in sorted(Path("src/armodel/writer/r4x").glob("arxml_writer_*.py"))]
+    files += [(p, 2, "parser") for p in sorted(Path("src/armodel/parser").glob("arxml_parser_r*.py"))]
+    for path, rank, side in files:
+        if path.is_file():
+            for suffix, defs in _abs_defs_in(read(path), path.name, side, rank, model_classes).items():
+                out.setdefault(suffix, []).extend(defs)
+    return out
+
+
+def check_abs(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, List[_AbsDef]]] = None) -> None:
+    """Rule 0041: a stub/bare parent accessor overridden below must be an
+    @abstractmethod WITH the raising body, satisfied below; a union-body parent
+    with a release override is a refinement and stays concrete."""
+    if enum:
+        rep.ok("ABS", "enum — no reader/writer accessor contract")
+        return
+    defs = (index if index is not None else _abs_index()).get(cls, [])
+    if not defs:
+        rep.ok("ABS", "no class accessor contract for %s" % cls)
+        return
+    by_method: Dict[str, List[_AbsDef]] = {}
+    for d in defs:
+        by_method.setdefault(d.name, []).append(d)
+    soft: List[str] = []
+    hard: List[str] = []
+    for name in sorted(by_method):
+        ds = sorted(by_method[name], key=lambda d: d.rank)
+        base, subs = ds[0], ds[1:]
+        where = "%s:%d" % (base.file, base.lineno)
+        if base.decorated:
+            if base.body != "stub":
+                hard.append("@abstractmethod on %s carries a %s body at %s; keep only the raising notImplemented body (Rule 0041)" % (name, base.body, where))
+            if not any(not d.decorated for d in subs):
+                hard.append("@abstractmethod on %s at %s has no satisfaction point below — leaves cannot instantiate (Rule 0041)" % (name, where))
+        elif base.body == "stub":
+            if subs:
+                soft.append("%s is a whole-body notImplemented stub without @abstractmethod at %s; decorate it and keep the raising body, with a satisfaction point below (Rule 0041)" % (name, where))
+        elif base.body == "bare":
+            if subs:
+                soft.append("%s has a bare body at %s but is overridden below; declare @abstractmethod with the raising notImplemented body (Rule 0041)" % (name, where))
+    if soft or hard:
+        for msg in soft:
+            rep.warn("ABS", msg)
+        for msg in hard:
+            rep.fail("ABS", msg)
+        return
+    for name in sorted(by_method):
+        ds = sorted(by_method[name], key=lambda d: d.rank)
+        base, subs = ds[0], ds[1:]
+        where = "%s:%d" % (base.file, base.lineno)
+        if base.decorated:
+            sat = min((d for d in subs if not d.decorated), key=lambda d: d.rank)
+            rep.ok("ABS", "contract accessor %s: @abstractmethod + raising body at %s, satisfied at %s:%d" % (name, where, sat.file, sat.lineno))
+        elif base.body == "stub":
+            rep.ok("ABS", "%s stub without children — runtime marker only (Rule 0041)" % name)
+        elif base.body == "bare":
+            rep.ok("ABS", "%s bare body, no overriding children — shared helper (Rule 0041)" % name)
+        else:
+            rep.ok("ABS", "refinement accessor %s at %s — parent keeps the union body (Rule 0041 case B)" % (name, where))
+
+
 def _keyed_in(source: str, filename: str) -> Dict[str, List[str]]:
     """Index keyed get/set helpers whose class has a SHORT-NAME in this source."""
     hits: Dict[str, List[str]] = {}
@@ -3441,6 +3587,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_pairing(rep, cls, enum)
     check_parent(rep, cls, enum)
     check_dispatch(rep, cls, enum)
+    check_abs(rep, cls, enum)
     check_keyed(rep, cls, enum)
     check_keycount(rep, cls, enum)
     check_write_order(rep, cls, enum, blk_lines)
