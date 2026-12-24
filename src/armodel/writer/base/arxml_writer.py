@@ -1,5 +1,5 @@
 import xml.etree.ElementTree as ET
-from typing import Any, Dict, List, Optional, cast
+from typing import Any, List, Optional, cast
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR, FileInfoComment
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SoftwareDistribution import SoftwareClusterDoipDiagnosticAddress
@@ -884,7 +884,6 @@ from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import SlPa
 from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryP2
 from armodel.writer.base.abstract_arxml_writer import AbstractARXMLWriter
 from armodel.release import AUTOSARRelease
-from armodel.writer.base.writer_dispatch import AR_PACKAGE_ELEMENT_REST_WRITERS, AR_PACKAGE_ELEMENT_WRITERS, DIAGNOSTIC_ELEMENT_WRITERS
 from armodel.validation import ARXMLValidator
 from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import ARList, Item, ListEnum
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Can.CanTopology import (
@@ -1447,6 +1446,35 @@ from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import (
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultiLanguageOverviewParagraph, MultiLanguagePlainText, MultiLanguageVerbatim
 
 from armodel.models.M2.MSR.Documentation.TextModel.SingleLanguageData import SingleLanguageLongName
+
+
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import ConstantSpecificationMappingSet
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.FlatMap import AliasNameSet
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.BlueprintMapping import BlueprintMappingSet
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingExtensions import BswModuleTiming
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingExtensions import EcuTiming
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingExtensions import SwcTiming
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingExtensions import SystemTiming
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingExtensions import VfbTiming
+from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import ModuleConfiguration
+from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate.HwElementCategory import HwType
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import CalibrationParameterValueSet
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import PostBuildVariantCriterionValueSet
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import PostBuildVariantCriterion
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import ApplicationSwComponentType
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import ComplexDeviceDriverSwComponentType
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import EcuAbstractionSwComponentType
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import SensorActuatorSwComponentType
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import ServiceProxySwComponentType
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import ServiceSwComponentType
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.Datatypes import ApplicationArrayDataType
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.MeasurementAndCalibration.InterpolationRoutineMappingSet import InterpolationRoutineMappingSet
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import ParameterInterface
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommunication import LinEventTriggeredFrame
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommunication import LinSporadicFrame
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommunication import LinUnconditionalFrame
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.FibexCore.CoreCommunication import ISignalIPduGroup
+from armodel.models.M2.MSR.DataDictionary.SystemConstant import SwSystemconst
 
 
 class ARXMLWriter(AbstractARXMLWriter):
@@ -14213,27 +14241,921 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(spec_tag, "I-PDU-TIMING")
             self.writeIPduTiming(child_element, timing)
 
-    def _dispatchWriter(self, element: ET.Element, ar_element: Referrable, writers: Dict) -> bool:
-        for ar_type in type(ar_element).__mro__:
-            method_name = writers.get(ar_type)
-            if method_name is not None:
-                getattr(self, method_name)(element, ar_element)
-                return True
-        return False
-
     def writeARPackageElement(self, element: ET.Element, ar_element: Referrable):
-        if not self._dispatchWriter(element, ar_element, AR_PACKAGE_ELEMENT_WRITERS):
+        if isinstance(ar_element, AliasNameSet):
+            self.writeAliasNameSet(element, ar_element)
+        elif isinstance(ar_element, ApplicationInterface):
+            self.writeApplicationInterface(element, ar_element)
+        elif isinstance(ar_element, ApplicationPartition):
+            self.writeApplicationPartition(element, ar_element)
+        elif isinstance(ar_element, BuildActionManifest):
+            self.writeBuildActionManifest(element, ar_element)
+        elif isinstance(ar_element, CalibrationParameterValueSet):
+            self.writeCalibrationParameterValueSet(element, ar_element)
+        elif isinstance(ar_element, Collection):
+            self.writeCollection(element, ar_element)
+        elif isinstance(ar_element, AclPermission):
+            self.writeAclPermission(element, ar_element)
+        elif isinstance(ar_element, AclObjectSet):
+            self.writeAclObjectSet(element, ar_element)
+        elif isinstance(ar_element, AclOperation):
+            self.writeAclOperation(element, ar_element)
+        elif isinstance(ar_element, AclRole):
+            self.writeAclRole(element, ar_element)
+        elif isinstance(ar_element, LifeCycleStateDefinitionGroup):
+            self.writeLifeCycleStateDefinitionGroup(element, ar_element)
+        elif isinstance(ar_element, ViewMapSet):
+            self.writeViewMapSet(element, ar_element)
+        elif isinstance(ar_element, RapidPrototypingScenario):
+            self.writeRapidPrototypingScenario(element, ar_element)
+        elif isinstance(ar_element, ComplexDeviceDriverSwComponentType):
+            self.writeComplexDeviceDriverSwComponentType(element, ar_element)
+        elif isinstance(ar_element, SwcImplementation):
+            self.writeSwcImplementation(element, ar_element)
+        elif isinstance(ar_element, TcpOptionFilterSet):
+            self.writeTcpOptionFilterSet(element, ar_element)
+        elif isinstance(ar_element, DdsCpConfig):
+            self.writeDdsCpConfig(element, ar_element)
+        elif isinstance(ar_element, IPv6ExtHeaderFilterSet):
+            self.writeIPv6ExtHeaderFilterSet(element, ar_element)
+        elif isinstance(ar_element, CompositionSwComponentType):
+            self.writeCompositionSwComponentType(element, ar_element)
+        elif isinstance(ar_element, ParameterSwComponentType):
+            self.writeParameterSwComponentType(element, ar_element)
+        elif isinstance(ar_element, ApplicationDeferredDataType):
+            self.writeApplicationDeferredDataType(element, ar_element)
+        elif isinstance(ar_element, ApplicationPrimitiveDataType):
+            self.writeApplicationPrimitiveDataType(element, ar_element)
+        elif isinstance(ar_element, ApplicationRecordDataType):
+            self.writeApplicationRecordDataType(element, ar_element)
+        elif isinstance(ar_element, SwBaseType):
+            self.writeSwBaseType(element, ar_element)
+        elif isinstance(ar_element, CompuMethod):
+            self.writeCompuMethod(element, ar_element)
+        elif isinstance(ar_element, ConstantSpecification):
+            self.writeConstantSpecification(element, ar_element)
+        elif isinstance(ar_element, DataConstr):
+            self.writeDataConstr(element, ar_element)
+        elif isinstance(ar_element, EndToEndProtectionSet):
+            self.writeEndToEndProtectionSet(element, ar_element)
+        elif isinstance(ar_element, SenderReceiverInterface):
+            self.writeSenderReceiverInterface(element, ar_element)
+        elif isinstance(ar_element, Unit):
+            self.writeUnit(element, ar_element)
+        elif isinstance(ar_element, UnitGroup):
+            self.writeUnitGroup(element, ar_element)
+        elif isinstance(ar_element, BswModuleDescription):
+            self.writeBswModuleDescription(element, ar_element)
+        elif isinstance(ar_element, BswModuleEntry):
+            self.writeBswModuleEntry(element, ar_element)
+        elif isinstance(ar_element, BswEntryRelationshipSet):
+            self.writeBswEntryRelationshipSet(element, ar_element)
+        elif isinstance(ar_element, SwcBswMapping):
+            self.writeSwcBswMapping(element, ar_element)
+        elif isinstance(ar_element, BswImplementation):
+            self.writeBswImplementation(element, ar_element)
+        elif isinstance(ar_element, ImplementationDataType):
+            self.writeImplementationDataType(element, ar_element)
+        elif isinstance(ar_element, ClientServerInterface):
+            self.writeClientServerInterface(element, ar_element)
+        elif isinstance(ar_element, ApplicationSwComponentType):
+            self.writeApplicationSwComponentType(element, ar_element)
+        elif isinstance(ar_element, EcuAbstractionSwComponentType):
+            self.writeEcuAbstractionSwComponentType(element, ar_element)
+        elif isinstance(ar_element, ApplicationArrayDataType):
+            self.writeApplicationArrayDataType(element, ar_element)
+        elif isinstance(ar_element, SwRecordLayout):
+            self.writeSwRecordLayout(element, ar_element)
+        elif isinstance(ar_element, SwAddrMethod):
+            self.writeSwAddrMethod(element, ar_element)
+        elif isinstance(ar_element, TriggerInterface):
+            self.writeTriggerInterface(element, ar_element)
+        elif isinstance(ar_element, ServiceSwComponentType):
+            self.writeServiceSwComponentType(element, ar_element)
+        elif isinstance(ar_element, SensorActuatorSwComponentType):
+            self.writeSensorActuatorSwComponentType(element, ar_element)
+        elif isinstance(ar_element, NvBlockSwComponentType):
+            self.writeNvBlockSwComponentType(element, ar_element)
+        elif isinstance(ar_element, ServiceProxySwComponentType):
+            self.writeServiceProxySwComponentType(element, ar_element)
+        elif isinstance(ar_element, DataTypeMappingSet):
+            self.writeDataTypeMappingSet(element, ar_element)
+        elif isinstance(ar_element, ModeDeclarationGroup):
+            self.writeModeDeclarationGroup(element, ar_element)
+        elif isinstance(ar_element, ModeSwitchInterface):
+            self.writeModeSwitchInterface(element, ar_element)
+        elif isinstance(ar_element, SwcTiming):
+            self.writeSwcTiming(element, ar_element)
+        elif isinstance(ar_element, IdsmProperties):
+            self.writeIdsmProperties(element, ar_element)
+        elif isinstance(ar_element, PostBuildVariantCriterionValueSet):
+            self.writePostBuildVariantCriterionValueSet(element, ar_element)
+        elif isinstance(ar_element, LogAndTraceMessageCollectionSet):
+            self.writeLogAndTraceMessageCollectionSet(element, ar_element)
+        elif isinstance(ar_element, DataExchangePoint):
+            self.writeDataExchangePoint(element, ar_element)
+        elif isinstance(ar_element, IdsDesign):
+            self.writeIdsDesign(element, ar_element)
+        elif isinstance(ar_element, SecurityEventContextMappingBswModule):
+            self.writeSecurityEventContextMappingBswModule(element, ar_element)
+        elif isinstance(ar_element, SecurityEventContextMappingFunctionalCluster):
+            self.writeSecurityEventContextMappingFunctionalCluster(element, ar_element)
+        elif isinstance(ar_element, SecurityEventContextMappingCommConnector):
+            self.writeSecurityEventContextMappingCommConnector(element, ar_element)
+        elif isinstance(ar_element, SecurityEventContextMappingApplication):
+            self.writeSecurityEventContextMappingApplication(element, ar_element)
+        elif isinstance(ar_element, SecurityEventDefinition):
+            self.writeSecurityEventDefinition(element, ar_element)
+        elif isinstance(ar_element, SecurityEventFilterChain):
+            self.writeSecurityEventFilterChain(element, ar_element)
+        elif isinstance(ar_element, IdsmInstance):
+            self.writeIdsmInstance(element, ar_element)
+        elif isinstance(ar_element, VfbTiming):
+            self.writeVfbTiming(element, ar_element)
+        elif isinstance(ar_element, FMFeature):
+            self.writeFMFeature(element, ar_element)
+        elif isinstance(ar_element, FMFeatureModel):
+            self.writeFMFeatureModel(element, ar_element)
+        elif isinstance(ar_element, FMFeatureSelectionSet):
+            self.writeFMFeatureSelectionSet(element, ar_element)
+        elif isinstance(ar_element, FMFeatureMap):
+            self.writeFMFeatureMap(element, ar_element)
+        elif isinstance(ar_element, SystemTiming):
+            self.writeSystemTiming(element, ar_element)
+        elif isinstance(ar_element, BswModuleTiming):
+            self.writeBswModuleTiming(element, ar_element)
+        elif isinstance(ar_element, BswCompositionTiming):
+            self.writeBswCompositionTiming(element, ar_element)
+        elif isinstance(ar_element, EcuTiming):
+            self.writeEcuTiming(element, ar_element)
+        elif isinstance(ar_element, TDCpSoftwareClusterMappingSet):
+            self.writeTDCpSoftwareClusterMappingSet(element, ar_element)
+        elif isinstance(ar_element, LinUnconditionalFrame):
+            self.writeLinUnconditionalFrame(element, ar_element)
+        elif isinstance(ar_element, LinSporadicFrame):
+            self.writeLinSporadicFrame(element, ar_element)
+        elif isinstance(ar_element, LinEventTriggeredFrame):
+            self.writeLinEventTriggeredFrame(element, ar_element)
+        elif isinstance(ar_element, NmConfig):
+            self.writeNmConfig(element, ar_element)
+        elif isinstance(ar_element, NmPdu):
+            self.writeNmPdu(element, ar_element)
+        elif isinstance(ar_element, NPdu):
+            self.writeNPdu(element, ar_element)
+        elif isinstance(ar_element, ComFindServiceGrant):
+            self.writeComFindServiceGrant(element, ar_element)
+        elif isinstance(ar_element, ComFindServiceGrantDesign):
+            self.writeComFindServiceGrantDesign(element, ar_element)
+        elif isinstance(ar_element, XcpPdu):
+            self.writeXcpPdu(element, ar_element)
+        elif isinstance(ar_element, SerializationTechnology):
+            self.writeSerializationTechnology(element, ar_element)
+        elif isinstance(ar_element, DcmIPdu):
+            self.writeDcmIPdu(element, ar_element)
+        elif isinstance(ar_element, J1939DcmIPdu):
+            self.writeJ1939DcmIPdu(element, ar_element)
+        elif isinstance(ar_element, SecuredIPdu):
+            self.writeSecuredIPdu(element, ar_element)
+        elif isinstance(ar_element, ContainerIPdu):
+            self.writeContainerIPdu(element, ar_element)
+        elif isinstance(ar_element, CanTpConfig):
+            self.writeCanTpConfig(element, ar_element)
+        elif isinstance(ar_element, LinTpConfig):
+            self.writeLinTpConfig(element, ar_element)
+        elif isinstance(ar_element, FlexrayTpConfig):
+            self.writeFlexrayTpConfig(element, ar_element)
+        elif isinstance(ar_element, FlexrayArTpConfig):
+            self.writeFlexrayArTpConfig(element, ar_element)
+        elif isinstance(ar_element, EthTpConfig):
+            self.writeEthTpConfig(element, ar_element)
+        elif isinstance(ar_element, SomeipTpConfig):
+            self.writeSomeipTpConfig(element, ar_element)
+        elif isinstance(ar_element, J1939TpConfig):
+            self.writeJ1939TpConfig(element, ar_element)
+        elif isinstance(ar_element, IEEE1722TpCrfConnection):
+            self.writeIEEE1722TpCrfConnection(element, ar_element)
+        elif isinstance(ar_element, IEEE1722TpAafConnection):
+            self.writeIEEE1722TpAafConnection(element, ar_element)
+        elif isinstance(ar_element, IEEE1722TpIidcConnection):
+            self.writeIEEE1722TpIidcConnection(element, ar_element)
+        elif isinstance(ar_element, IEEE1722TpRvfConnection):
+            self.writeIEEE1722TpRvfConnection(element, ar_element)
+        elif isinstance(ar_element, IEEE1722TpAcfConnection):
+            self.writeIEEE1722TpAcfConnection(element, ar_element)
+        elif isinstance(ar_element, IEEE1722TpConfig):
+            self.writeIEEE1722TpConfig(element, ar_element)
+        elif isinstance(ar_element, LinCluster):
+            self.writeLinCluster(element, ar_element)
+        elif isinstance(ar_element, CanCluster):
+            self.writeCanCluster(element, ar_element)
+        elif isinstance(ar_element, TtcanCluster):
+            self.writeTtcanCluster(element, ar_element)
+        elif isinstance(ar_element, J1939Cluster):
+            self.writeJ1939Cluster(element, ar_element)
+        elif isinstance(ar_element, J1939ControllerApplication):
+            self.writeJ1939ControllerApplication(element, ar_element)
+        elif isinstance(ar_element, UserDefinedCluster):
+            self.writeUserDefinedCluster(element, ar_element)
+        elif isinstance(ar_element, CanFrame):
+            self.writeCanFrame(element, ar_element)
+        elif isinstance(ar_element, Gateway):
+            self.writeGateway(element, ar_element)
+        elif isinstance(ar_element, ISignal):
+            self.writeISignal(element, ar_element)
+        elif isinstance(ar_element, ClientIdDefinitionSet):
+            self.writeClientIdDefinitionSet(element, ar_element)
+        elif isinstance(ar_element, CpSoftwareCluster):
+            self.writeCpSoftwareCluster(element, ar_element)
+        elif isinstance(ar_element, CpSoftwareClusterMappingSet):
+            self.writeCpSoftwareClusterMappingSet(element, ar_element)
+        elif isinstance(ar_element, InterpolationRoutineMappingSet):
+            self.writeInterpolationRoutineMappingSet(element, ar_element)
+        elif isinstance(ar_element, System):
+            self.writeSystem(element, ar_element)
+        elif isinstance(ar_element, EcuInstance):
+            self.writeEcuInstance(element, ar_element)
+        elif isinstance(ar_element, ConsumedProvidedServiceInstanceGroup):
+            self.writeConsumedProvidedServiceInstanceGroup(element, ar_element)
+        elif isinstance(ar_element, ISignalIPdu):
+            self.writeISignalIPdu(element, ar_element)
+        elif isinstance(ar_element, SystemSignal):
+            self.writeSystemSignal(element, ar_element)
+        elif isinstance(ar_element, SignalServiceTranslationPropsSet):
+            self.writeSignalServiceTranslationPropsSet(element, ar_element)
+        elif isinstance(ar_element, TransformationPropsSet):
+            self.writeTransformationPropsSet(element, ar_element)
+        elif isinstance(ar_element, GlobalTimeDomain):
+            self.writeGlobalTimeDomain(element, ar_element)
+        elif isinstance(ar_element, CpSoftwareClusterResourcePool):
+            self.writeCpSoftwareClusterResourcePool(element, ar_element)
+        elif isinstance(ar_element, CpSoftwareClusterBinaryManifestDescriptor):
+            self.writeCpSoftwareClusterBinaryManifestDescriptor(element, ar_element)
+        elif isinstance(ar_element, ParameterInterface):
+            self.writeParameterInterface(element, ar_element)
+        elif isinstance(ar_element, NvDataInterface):
+            self.writeNvDataInterface(element, ar_element)
+        elif isinstance(ar_element, GenericEthernetFrame):
+            self.writeGenericEthernetFrame(element, ar_element)
+        elif isinstance(ar_element, UserDefinedEthernetFrame):
+            self.writeUserDefinedEthernetFrame(element, ar_element)
+        elif isinstance(ar_element, Ieee1722TpEthernetFrame):
+            self.writeIeee1722TpEthernetFrame(element, ar_element)
+        elif isinstance(ar_element, LifeCycleInfoSet):
+            self.writeLifeCycleInfoSet(element, ar_element)
+        elif isinstance(ar_element, PhysicalDimension):
+            self.writePhysicalDimension(element, ar_element)
+        elif isinstance(ar_element, PhysicalDimensionMappingSet):
+            self.writePhysicalDimensionMappingSet(element, ar_element)
+        elif isinstance(ar_element, FlatMap):
+            self.writeFlatMap(element, ar_element)
+        elif isinstance(ar_element, PortInterfaceMappingSet):
+            self.writePortInterfaceMappingSet(element, ar_element)
+        elif isinstance(ar_element, CouplingElement):
+            self.writeCouplingElement(element, ar_element)
+        elif isinstance(ar_element, EthernetCluster):
+            self.writeEthernetCluster(element, ar_element)
+        elif isinstance(ar_element, EthernetWakeupSleepOnDatalineConfigSet):
+            self.writeEthernetWakeupSleepOnDatalineConfigSet(element, ar_element)
+        elif isinstance(ar_element, MacSecGlobalKayProps):
+            self.writeMacSecGlobalKayProps(element, ar_element)
+        elif isinstance(ar_element, MacSecParticipantSet):
+            self.writeMacSecParticipantSet(element, ar_element)
+        elif isinstance(ar_element, ISignalIPduGroup):
+            self.writeISignalIPduGroup(element, ar_element)
+        elif isinstance(ar_element, PdurIPduGroup):
+            self.writePdurIPduGroup(element, ar_element)
+        elif isinstance(ar_element, DiagnosticConnection):
+            self.writeDiagnosticConnection(element, ar_element)
+        elif isinstance(ar_element, DiagnosticContributionSet):
+            self.writeDiagnosticContributionSet(element, ar_element)
+        elif isinstance(ar_element, DiagnosticCustomServiceClass):
+            self.writeDiagnosticCustomServiceClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticCustomServiceInstance):
+            self.writeDiagnosticCustomServiceInstance(element, ar_element)
+        elif isinstance(ar_element, DiagnosticOperationCycle):
+            self.writeDiagnosticOperationCycle(element, ar_element)
+        elif isinstance(ar_element, DiagnosticProtocol):
+            self.writeDiagnosticProtocol(element, ar_element)
+        elif isinstance(ar_element, DiagnosticServiceTable):
+            self.writeDiagnosticServiceTable(element, ar_element)
+        elif isinstance(ar_element, DiagnosticDataIdentifier):
+            self.writeDiagnosticDataIdentifier(element, ar_element)
+        elif isinstance(ar_element, DiagnosticDataIdentifierSet):
+            self.writeDiagnosticDataIdentifierSet(element, ar_element)
+        elif isinstance(ar_element, DiagnosticDynamicDataIdentifier):
+            self.writeDiagnosticDynamicDataIdentifier(element, ar_element)
+        elif isinstance(ar_element, DiagnosticDynamicallyDefineDataIdentifier):
+            self.writeDiagnosticDynamicallyDefineDataIdentifier(element, ar_element)
+        elif isinstance(ar_element, DiagnosticDynamicallyDefineDataIdentifierClass):
+            self.writeDiagnosticDynamicallyDefineDataIdentifierClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticEcuInstanceProps):
+            self.writeDiagnosticEcuInstanceProps(element, ar_element)
+        elif isinstance(ar_element, DiagnosticSession):
+            self.writeDiagnosticSession(element, ar_element)
+        elif isinstance(ar_element, DiagnosticSessionControl):
+            self.writeDiagnosticSessionControl(element, ar_element)
+        elif isinstance(ar_element, DiagnosticSessionControlClass):
+            self.writeDiagnosticSessionControlClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticSecurityAccessClass):
+            self.writeDiagnosticSecurityAccessClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticSecurityAccess):
+            self.writeDiagnosticSecurityAccess(element, ar_element)
+        elif isinstance(ar_element, DiagnosticSecurityLevel):
+            self.writeDiagnosticSecurityLevel(element, ar_element)
+        elif isinstance(ar_element, DiagnosticEnvironmentalCondition):
+            self.writeDiagnosticEnvironmentalCondition(element, ar_element)
+        else:
             self.writeARPackageElementRest(element, ar_element)
 
     def writeARPackageElementRest(self, element: ET.Element, ar_element: Referrable):
-        if self._dispatchWriter(element, ar_element, AR_PACKAGE_ELEMENT_REST_WRITERS):
-            return
-        if self._dispatchWriter(element, ar_element, DIAGNOSTIC_ELEMENT_WRITERS):
-            return
-        self.notImplemented("Unsupported Elements of ARPackage <%s>" % type(ar_element))
+        if isinstance(ar_element, DiagnosticAccessPermission):
+            self.writeDiagnosticAccessPermission(element, ar_element)
+        elif isinstance(ar_element, DiagnosticAging):
+            self.writeDiagnosticAging(element, ar_element)
+        elif isinstance(ar_element, DiagnosticAuthRole):
+            self.writeDiagnosticAuthRole(element, ar_element)
+        elif isinstance(ar_element, DiagnosticAuthenticationClass):
+            self.writeDiagnosticAuthenticationClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticAuthenticationConfiguration):
+            self.writeDiagnosticAuthenticationConfiguration(element, ar_element)
+        elif isinstance(ar_element, DiagnosticAuthTransmitCertificate):
+            self.writeDiagnosticAuthTransmitCertificate(element, ar_element)
+        elif isinstance(ar_element, DiagnosticDeAuthentication):
+            self.writeDiagnosticDeAuthentication(element, ar_element)
+        elif isinstance(ar_element, DiagnosticClearDiagnosticInformation):
+            self.writeDiagnosticClearDiagnosticInformation(element, ar_element)
+        elif isinstance(ar_element, DiagnosticClearDiagnosticInformationClass):
+            self.writeDiagnosticClearDiagnosticInformationClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticClearResetEmissionRelatedInfoClass):
+            self.writeDiagnosticClearResetEmissionRelatedInfoClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticComControl):
+            self.writeDiagnosticComControl(element, ar_element)
+        elif isinstance(ar_element, DiagnosticComControlClass):
+            self.writeDiagnosticComControlClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticControlDTCSetting):
+            self.writeDiagnosticControlDTCSetting(element, ar_element)
+        elif isinstance(ar_element, DiagnosticControlDTCSettingClass):
+            self.writeDiagnosticControlDTCSettingClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticEcuReset):
+            self.writeDiagnosticEcuReset(element, ar_element)
+        elif isinstance(ar_element, DiagnosticEcuResetClass):
+            self.writeDiagnosticEcuResetClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticEnableCondition):
+            self.writeDiagnosticEnableCondition(element, ar_element)
+        elif isinstance(ar_element, DiagnosticEnableConditionGroup):
+            self.writeDiagnosticEnableConditionGroup(element, ar_element)
+        elif isinstance(ar_element, DiagnosticEvent):
+            self.writeDiagnosticEvent(element, ar_element)
+        elif isinstance(ar_element, DiagnosticExtendedDataRecord):
+            self.writeDiagnosticExtendedDataRecord(element, ar_element)
+        elif isinstance(ar_element, DiagnosticFreezeFrame):
+            self.writeDiagnosticFreezeFrame(element, ar_element)
+        elif isinstance(ar_element, DiagnosticFunctionIdentifier):
+            self.writeDiagnosticFunctionIdentifier(element, ar_element)
+        elif isinstance(ar_element, DiagnosticIndicator):
+            self.writeDiagnosticIndicator(element, ar_element)
+        elif isinstance(ar_element, DiagnosticIOControl):
+            self.writeDiagnosticIOControl(element, ar_element)
+        elif isinstance(ar_element, DiagnosticIoControlClass):
+            self.writeDiagnosticIoControlClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticIumpr):
+            self.writeDiagnosticIumpr(element, ar_element)
+        elif isinstance(ar_element, DiagnosticIumprDenominatorGroup):
+            self.writeDiagnosticIumprDenominatorGroup(element, ar_element)
+        elif isinstance(ar_element, DiagnosticIumprGroup):
+            self.writeDiagnosticIumprGroup(element, ar_element)
+        elif isinstance(ar_element, DiagnosticMeasurementIdentifier):
+            self.writeDiagnosticMeasurementIdentifier(element, ar_element)
+        elif isinstance(ar_element, DiagnosticMemoryDestinationPrimary):
+            self.writeDiagnosticMemoryDestinationPrimary(element, ar_element)
+        elif isinstance(ar_element, DiagnosticReadDataByIdentifierClass):
+            self.writeDiagnosticReadDataByIdentifierClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticWriteDataByIdentifierClass):
+            self.writeDiagnosticWriteDataByIdentifierClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticWriteMemoryByAddressClass):
+            self.writeDiagnosticWriteMemoryByAddressClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticReadScalingDataByIdentifierClass):
+            self.writeDiagnosticReadScalingDataByIdentifierClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticReadDTCInformation):
+            self.writeDiagnosticReadDTCInformation(element, ar_element)
+        elif isinstance(ar_element, DiagnosticReadDTCInformationClass):
+            self.writeDiagnosticReadDTCInformationClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticReadMemoryByAddressClass):
+            self.writeDiagnosticReadMemoryByAddressClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticTransferExitClass):
+            self.writeDiagnosticTransferExitClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticDataTransferClass):
+            self.writeDiagnosticDataTransferClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticRequestControlOfOnBoardDeviceClass):
+            self.writeDiagnosticRequestControlOfOnBoardDeviceClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticRequestCurrentPowertrainDataClass):
+            self.writeDiagnosticRequestCurrentPowertrainDataClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticRequestDownloadClass):
+            self.writeDiagnosticRequestDownloadClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticRequestEmissionRelatedDTCPermanentStatusClass):
+            self.writeDiagnosticRequestEmissionRelatedDTCPermanentStatusClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticRequestEmissionRelatedDTCClass):
+            self.writeDiagnosticRequestEmissionRelatedDTCClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticRequestUploadClass):
+            self.writeDiagnosticRequestUploadClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticRequestVehicleInfoClass):
+            self.writeDiagnosticRequestVehicleInfoClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticRequestFileTransferClass):
+            self.writeDiagnosticRequestFileTransferClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticRequestOnBoardMonitoringTestResultsClass):
+            self.writeDiagnosticRequestOnBoardMonitoringTestResultsClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticRequestPowertrainFreezeFrameDataClass):
+            self.writeDiagnosticRequestPowertrainFreezeFrameDataClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticResponseOnEvent):
+            self.writeDiagnosticResponseOnEvent(element, ar_element)
+        elif isinstance(ar_element, DiagnosticResponseOnEventClass):
+            self.writeDiagnosticResponseOnEventClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticRoutine):
+            self.writeDiagnosticRoutine(element, ar_element)
+        elif isinstance(ar_element, DiagnosticRoutineControl):
+            self.writeDiagnosticRoutineControl(element, ar_element)
+        elif isinstance(ar_element, DiagnosticRoutineControlClass):
+            self.writeDiagnosticRoutineControlClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticStorageCondition):
+            self.writeDiagnosticStorageCondition(element, ar_element)
+        elif isinstance(ar_element, DiagnosticStorageConditionGroup):
+            self.writeDiagnosticStorageConditionGroup(element, ar_element)
+        elif isinstance(ar_element, DiagnosticTroubleCodeJ1939):
+            self.writeDiagnosticTroubleCodeJ1939(element, ar_element)
+        elif isinstance(ar_element, DiagnosticTroubleCodeGroup):
+            self.writeDiagnosticTroubleCodeGroup(element, ar_element)
+        elif isinstance(ar_element, DiagnosticProofOfOwnership):
+            self.writeDiagnosticProofOfOwnership(element, ar_element)
+        elif isinstance(ar_element, DiagnosticReadDataByIdentifier):
+            self.writeDiagnosticReadDataByIdentifier(element, ar_element)
+        elif isinstance(ar_element, DiagnosticReadDataByPeriodicID):
+            self.writeDiagnosticReadDataByPeriodicID(element, ar_element)
+        elif isinstance(ar_element, DiagnosticReadDataByPeriodicIDClass):
+            self.writeDiagnosticReadDataByPeriodicIDClass(element, ar_element)
+        elif isinstance(ar_element, DiagnosticWriteDataByIdentifier):
+            self.writeDiagnosticWriteDataByIdentifier(element, ar_element)
+        elif isinstance(ar_element, DiagnosticReadScalingDataByIdentifier):
+            self.writeDiagnosticReadScalingDataByIdentifier(element, ar_element)
+        elif isinstance(ar_element, DiagnosticVerifyCertificateBidirectional):
+            self.writeDiagnosticVerifyCertificateBidirectional(element, ar_element)
+        elif isinstance(ar_element, DiagnosticVerifyCertificateUnidirectional):
+            self.writeDiagnosticVerifyCertificateUnidirectional(element, ar_element)
+        elif ar_element.__class__.__name__.startswith("Diagnostic"):
+            if not self.writeDiagnosticElement(element, ar_element):
+                self.notImplemented("Unsupported Elements of ARPackage <%s>" % type(ar_element))
+        elif isinstance(ar_element, CpSwClusterToDiagEventMapping):
+            self.writeCpSwClusterToDiagEventMapping(element, ar_element)
+        elif isinstance(ar_element, CpSwClusterResourceToDiagDataElemMapping):
+            self.writeCpSwClusterResourceToDiagDataElemMapping(element, ar_element)
+        elif isinstance(ar_element, CpSwClusterToDiagRoutineSubfunctionMapping):
+            self.writeCpSwClusterToDiagRoutineSubfunctionMapping(element, ar_element)
+        elif isinstance(ar_element, CpSwClusterResourceToDiagFunctionIdMapping):
+            self.writeCpSwClusterResourceToDiagFunctionIdMapping(element, ar_element)
+        elif isinstance(ar_element, DltContext):
+            self.writeDltContext(element, ar_element)
+        elif isinstance(ar_element, DltEcu):
+            self.writeDltEcu(element, ar_element)
+        elif isinstance(ar_element, Documentation):
+            self.writeDocumentation(element, ar_element)
+        elif isinstance(ar_element, MultiplexedIPdu):
+            self.writeMultiplexedIPdu(element, ar_element)
+        elif isinstance(ar_element, UserDefinedIPdu):
+            self.writeUserDefinedIPdu(element, ar_element)
+        elif isinstance(ar_element, UserDefinedPdu):
+            self.writeUserDefinedPdu(element, ar_element)
+        elif isinstance(ar_element, GeneralPurposePdu):
+            self.writeGeneralPurposePdu(element, ar_element)
+        elif isinstance(ar_element, GeneralPurposeIPdu):
+            self.writeGeneralPurposeIPdu(element, ar_element)
+        elif isinstance(ar_element, SecureCommunicationPropsSet):
+            self.writeSecureCommunicationPropsSet(element, ar_element)
+        elif isinstance(ar_element, CryptoEllipticCurveProps):
+            self.writeCryptoEllipticCurveProps(element, ar_element)
+        elif isinstance(ar_element, CryptoSignatureScheme):
+            self.writeCryptoSignatureScheme(element, ar_element)
+        elif isinstance(ar_element, CryptoServiceCertificate):
+            self.writeCryptoServiceCertificate(element, ar_element)
+        elif isinstance(ar_element, IPSecConfigProps):
+            self.writeIPSecConfigProps(element, ar_element)
+        elif isinstance(ar_element, CryptoServicePrimitive):
+            self.writeCryptoServicePrimitive(element, ar_element)
+        elif isinstance(ar_element, CryptoServiceKey):
+            self.writeCryptoServiceKey(element, ar_element)
+        elif isinstance(ar_element, CryptoServiceQueue):
+            self.writeCryptoServiceQueue(element, ar_element)
+        elif isinstance(ar_element, GeneralPurposeConnection):
+            self.writeGeneralPurposeConnection(element, ar_element)
+        elif isinstance(ar_element, SoAdRoutingGroup):
+            self.writeSoAdRoutingGroup(element, ar_element)
+        elif isinstance(ar_element, CanXlProps):
+            self.writeCanXlProps(element, ar_element)
+        elif isinstance(ar_element, SomeipSdServerServiceInstanceConfig):
+            self.writeSomeipSdServerServiceInstanceConfig(element, ar_element)
+        elif isinstance(ar_element, ServiceInstanceCollectionSet):
+            self.writeServiceInstanceCollectionSet(element, ar_element)
+        elif isinstance(ar_element, SocketConnectionIpduIdentifierSet):
+            self.writeSocketConnectionIpduIdentifierSet(element, ar_element)
+        elif isinstance(ar_element, SomeipSdClientServiceInstanceConfig):
+            self.writeSomeipSdClientServiceInstanceConfig(element, ar_element)
+        elif isinstance(ar_element, SomeipSdClientEventGroupTimingConfig):
+            self.writeSomeipSdClientEventGroupTimingConfig(element, ar_element)
+        elif isinstance(ar_element, SomeipSdServerEventGroupTimingConfig):
+            self.writeSomeipSdServerEventGroupTimingConfig(element, ar_element)
+        elif isinstance(ar_element, DoIpTpConfig):
+            self.writeDoIpTpConfig(element, ar_element)
+        elif isinstance(ar_element, HwElement):
+            self.writeHwElement(element, ar_element)
+        elif isinstance(ar_element, HwCategory):
+            self.writeHwCategory(element, ar_element)
+        elif isinstance(ar_element, HwType):
+            self.writeHwType(element, ar_element)
+        elif isinstance(ar_element, DataTransformationSet):
+            self.writeDataTransformationSet(element, ar_element)
+        elif isinstance(ar_element, E2EProfileCompatibilityProps):
+            self.writeE2EProfileCompatibilityProps(element, ar_element)
+        elif isinstance(ar_element, SwAxisType):
+            self.writeSwAxisType(element, ar_element)
+        elif isinstance(ar_element, TlvDataIdDefinitionSet):
+            self.writeTlvDataIdDefinitionSet(element, ar_element)
+        elif isinstance(ar_element, FlexrayFrame):
+            self.writeFlexrayFrame(element, ar_element)
+        elif isinstance(ar_element, ISignalGroup):
+            self.writeISignalGroup(element, ar_element)
+        elif isinstance(ar_element, SystemSignalGroup):
+            self.writeSystemSignalGroup(element, ar_element)
+        elif isinstance(ar_element, FlexrayCluster):
+            self.writeFlexrayCluster(element, ar_element)
+        elif isinstance(ar_element, KeywordSet):
+            self.writeKeywordSet(element, ar_element)
+        elif isinstance(ar_element, PortPrototypeBlueprint):
+            self.writePortPrototypeBlueprint(element, ar_element)
+        elif isinstance(ar_element, ModeDeclarationMappingSet):
+            self.writeModeDeclarationMappingSet(element, ar_element)
+        elif isinstance(ar_element, EcucModuleDef):
+            self.writeEcucModuleDef(element, ar_element)
+        elif isinstance(ar_element, EcucDefinitionCollection):
+            self.writeEcucDefinitionCollection(element, ar_element)
+        elif isinstance(ar_element, EcucDestinationUriDefSet):
+            self.writeEcucDestinationUriDefSet(element, ar_element)
+        elif isinstance(ar_element, EcucModuleConfigurationValues):
+            self.writeEcucModuleConfigurationValues(element, ar_element)
+        elif isinstance(ar_element, ModuleConfiguration):
+            self.writeModuleConfiguration(element, ar_element)
+        elif isinstance(ar_element, EcucValueCollection):
+            self.writeEcucValueCollection(element, ar_element)
+        elif isinstance(ar_element, EthIpProps):
+            self.writeEthIpProps(element, ar_element)
+        elif isinstance(ar_element, EthTcpIpProps):
+            self.writeEthTcpIpProps(element, ar_element)
+        elif isinstance(ar_element, EthTcpIpIcmpProps):
+            self.writeEthTcpIpIcmpProps(element, ar_element)
+        elif isinstance(ar_element, OsTaskProxy):
+            self.writeOsTaskProxy(element, ar_element)
+        elif isinstance(ar_element, SwSystemconst):
+            self.writeSwSystemconst(element, ar_element)
+        elif isinstance(ar_element, SwSystemconstantValueSet):
+            self.writeSwSystemconstantValueSet(element, ar_element)
+        elif isinstance(ar_element, PredefinedVariant):
+            self.writePredefinedVariant(element, ar_element)
+        elif isinstance(ar_element, EvaluatedVariantSet):
+            self.writeEvaluatedVariantSet(element, ar_element)
+        elif isinstance(ar_element, SdgDef):
+            self.writeSdgDef(element, ar_element)
+        elif isinstance(ar_element, PostBuildVariantCriterion):
+            self.writePostBuildVariantCriterion(element, ar_element)
+        elif isinstance(ar_element, McFunction):
+            self.writeMcFunction(element, ar_element)
+        elif isinstance(ar_element, McGroup):
+            self.writeMcGroup(element, ar_element)
+        elif isinstance(ar_element, DataPrototypeGroup):
+            self.writeDataPrototypeGroup(element, ar_element)
+        elif isinstance(ar_element, RunnableEntityGroup):
+            self.writeRunnableEntityGroup(element, ar_element)
+        elif isinstance(ar_element, BusMirrorChannelMappingCan):
+            self.writeBusMirrorChannelMappingCan(element, ar_element)
+        elif isinstance(ar_element, BusMirrorChannelMappingFlexray):
+            self.writeBusMirrorChannelMappingFlexray(element, ar_element)
+        elif isinstance(ar_element, BusMirrorChannelMappingIp):
+            self.writeBusMirrorChannelMappingIp(element, ar_element)
+        elif isinstance(ar_element, BusMirrorChannelMappingUserDefined):
+            self.writeBusMirrorChannelMappingUserDefined(element, ar_element)
+        elif isinstance(ar_element, FirewallRule):
+            self.writeFirewallRule(element, ar_element)
+        elif isinstance(ar_element, BlueprintMappingSet):
+            self.writeBlueprintMappingSet(element, ar_element)
+        elif isinstance(ar_element, ConstantSpecificationMappingSet):
+            self.writeConstantSpecificationMappingSet(element, ar_element)
+        elif isinstance(ar_element, StateDependentFirewall):
+            self.writeStateDependentFirewall(element, ar_element)
+        elif isinstance(ar_element, PlatformModuleEthernetEndpointConfiguration):
+            self.writePlatformModuleEthernetEndpointConfiguration(element, ar_element)
+        elif isinstance(ar_element, ConsistencyNeeds):
+            self.writeConsistencyNeeds(element, ar_element)
+        else:
+            self.notImplemented("Unsupported Elements of ARPackage <%s>" % type(ar_element))
 
     def writeDiagnosticElement(self, element: ET.Element, ar_element: Referrable) -> bool:
-        return self._dispatchWriter(element, ar_element, DIAGNOSTIC_ELEMENT_WRITERS)
+        if isinstance(ar_element, DiagnosticConnection):
+            self.writeDiagnosticConnection(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticFimEventGroup):
+            self.writeDiagnosticFimEventGroup(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticJ1939ExpandedFreezeFrame):
+            self.writeDiagnosticJ1939ExpandedFreezeFrame(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticJ1939FreezeFrame):
+            self.writeDiagnosticJ1939FreezeFrame(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticJ1939Spn):
+            self.writeDiagnosticJ1939Spn(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticTroubleCodeJ1939):
+            self.writeDiagnosticTroubleCodeJ1939(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticTroubleCodeGroup):
+            self.writeDiagnosticTroubleCodeGroup(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticServiceDataMapping):
+            self.writeDiagnosticServiceDataMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticServiceSwMapping):
+            self.writeDiagnosticServiceSwMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticEvent):
+            self.writeDiagnosticEvent(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticEventPortMapping):
+            self.writeDiagnosticEventPortMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticExtendedDataRecord):
+            self.writeDiagnosticExtendedDataRecord(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticFreezeFrame):
+            self.writeDiagnosticFreezeFrame(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticFunctionIdentifier):
+            self.writeDiagnosticFunctionIdentifier(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticIndicator):
+            self.writeDiagnosticIndicator(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticIumpr):
+            self.writeDiagnosticIumpr(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticIumprDenominatorGroup):
+            self.writeDiagnosticIumprDenominatorGroup(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticIumprGroup):
+            self.writeDiagnosticIumprGroup(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticOperationCycle):
+            self.writeDiagnosticOperationCycle(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticOperationCyclePortMapping):
+            self.writeDiagnosticOperationCyclePortMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticMeasurementIdentifier):
+            self.writeDiagnosticMeasurementIdentifier(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticMemoryDestinationPrimary):
+            self.writeDiagnosticMemoryDestinationPrimary(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticMemoryIdentifier):
+            self.writeDiagnosticMemoryIdentifier(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticReadMemoryByAddress):
+            self.writeDiagnosticReadMemoryByAddress(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticTransferExit):
+            self.writeDiagnosticTransferExit(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticDataTransfer):
+            self.writeDiagnosticDataTransfer(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticRequestDownload):
+            self.writeDiagnosticRequestDownload(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticRequestUpload):
+            self.writeDiagnosticRequestUpload(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticRequestFileTransfer):
+            self.writeDiagnosticRequestFileTransfer(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticParameterIdentifier):
+            self.writeDiagnosticParameterIdentifier(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticRequestCurrentPowertrainData):
+            self.writeDiagnosticRequestCurrentPowertrainData(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticRequestPowertrainFreezeFrameData):
+            self.writeDiagnosticRequestPowertrainFreezeFrameData(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticPowertrainFreezeFrame):
+            self.writeDiagnosticPowertrainFreezeFrame(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticRequestEmissionRelatedDTC):
+            self.writeDiagnosticRequestEmissionRelatedDTC(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticRequestEmissionRelatedDTCPermanentStatus):
+            self.writeDiagnosticRequestEmissionRelatedDTCPermanentStatus(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticClearResetEmissionRelatedInfo):
+            self.writeDiagnosticClearResetEmissionRelatedInfo(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticRequestOnBoardMonitoringTestResults):
+            self.writeDiagnosticRequestOnBoardMonitoringTestResults(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticRequestControlOfOnBoardDevice):
+            self.writeDiagnosticRequestControlOfOnBoardDevice(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticTestRoutineIdentifier):
+            self.writeDiagnosticTestRoutineIdentifier(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticTestResult):
+            self.writeDiagnosticTestResult(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticRequestVehicleInfo):
+            self.writeDiagnosticRequestVehicleInfo(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticInfoType):
+            self.writeDiagnosticInfoType(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticWriteMemoryByAddress):
+            self.writeDiagnosticWriteMemoryByAddress(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticEnableConditionPortMapping):
+            self.writeDiagnosticEnableConditionPortMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticStorageConditionPortMapping):
+            self.writeDiagnosticStorageConditionPortMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticAuthTransmitCertificateMapping):
+            self.writeDiagnosticAuthTransmitCertificateMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticSecurityEventReportingModeMapping):
+            self.writeDiagnosticSecurityEventReportingModeMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticDemProvidedDataMapping):
+            self.writeDiagnosticDemProvidedDataMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticMasterToSlaveEventMapping):
+            self.writeDiagnosticMasterToSlaveEventMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticEventToSecurityEventMapping):
+            self.writeDiagnosticEventToSecurityEventMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticInhibitSourceEventMapping):
+            self.writeDiagnosticInhibitSourceEventMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticFimAliasEvent):
+            self.writeDiagnosticFimAliasEvent(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticFimAliasEventMapping):
+            self.writeDiagnosticFimAliasEventMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticFimAliasEventGroup):
+            self.writeDiagnosticFimAliasEventGroup(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticFimAliasEventGroupMapping):
+            self.writeDiagnosticFimAliasEventGroupMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticEventToTroubleCodeJ1939Mapping):
+            self.writeDiagnosticEventToTroubleCodeJ1939Mapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticTroubleCodeUdsToTroubleCodeObdMapping):
+            self.writeDiagnosticTroubleCodeUdsToTroubleCodeObdMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticIumprToFunctionIdentifierMapping):
+            self.writeDiagnosticIumprToFunctionIdentifierMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticJ1939SpnMapping):
+            self.writeDiagnosticJ1939SpnMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticJ1939Node):
+            self.writeDiagnosticJ1939Node(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticJ1939SwMapping):
+            self.writeDiagnosticJ1939SwMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticFimFunctionMapping):
+            self.writeDiagnosticFimFunctionMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticEventToDebounceAlgorithmMapping):
+            self.writeDiagnosticEventToDebounceAlgorithmMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticEventToEnableConditionGroupMapping):
+            self.writeDiagnosticEventToEnableConditionGroupMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticEventToOperationCycleMapping):
+            self.writeDiagnosticEventToOperationCycleMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticEventToStorageConditionGroupMapping):
+            self.writeDiagnosticEventToStorageConditionGroupMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticEventToTroubleCodeUdsMapping):
+            self.writeDiagnosticEventToTroubleCodeUdsMapping(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticContributionSet):
+            self.writeDiagnosticContributionSet(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticCustomServiceClass):
+            self.writeDiagnosticCustomServiceClass(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticCustomServiceInstance):
+            self.writeDiagnosticCustomServiceInstance(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticProtocol):
+            self.writeDiagnosticProtocol(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticServiceTable):
+            self.writeDiagnosticServiceTable(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticDataIdentifier):
+            self.writeDiagnosticDataIdentifier(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticDataIdentifierSet):
+            self.writeDiagnosticDataIdentifierSet(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticDynamicDataIdentifier):
+            self.writeDiagnosticDynamicDataIdentifier(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticSession):
+            self.writeDiagnosticSession(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticSessionControl):
+            self.writeDiagnosticSessionControl(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticSessionControlClass):
+            self.writeDiagnosticSessionControlClass(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticSecurityAccessClass):
+            self.writeDiagnosticSecurityAccessClass(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticSecurityAccess):
+            self.writeDiagnosticSecurityAccess(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticSecurityLevel):
+            self.writeDiagnosticSecurityLevel(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticEnvironmentalCondition):
+            self.writeDiagnosticEnvironmentalCondition(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticAccessPermission):
+            self.writeDiagnosticAccessPermission(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticAging):
+            self.writeDiagnosticAging(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticAuthRole):
+            self.writeDiagnosticAuthRole(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticAuthenticationClass):
+            self.writeDiagnosticAuthenticationClass(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticAuthenticationConfiguration):
+            self.writeDiagnosticAuthenticationConfiguration(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticAuthTransmitCertificate):
+            self.writeDiagnosticAuthTransmitCertificate(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticDeAuthentication):
+            self.writeDiagnosticDeAuthentication(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticComControl):
+            self.writeDiagnosticComControl(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticEcuInstanceProps):
+            self.writeDiagnosticEcuInstanceProps(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticEcuReset):
+            self.writeDiagnosticEcuReset(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticEcuResetClass):
+            self.writeDiagnosticEcuResetClass(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticEnableCondition):
+            self.writeDiagnosticEnableCondition(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticEnableConditionGroup):
+            self.writeDiagnosticEnableConditionGroup(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticProofOfOwnership):
+            self.writeDiagnosticProofOfOwnership(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticStorageCondition):
+            self.writeDiagnosticStorageCondition(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticStorageConditionGroup):
+            self.writeDiagnosticStorageConditionGroup(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticVerifyCertificateBidirectional):
+            self.writeDiagnosticVerifyCertificateBidirectional(element, ar_element)
+            return True
+        if isinstance(ar_element, DiagnosticVerifyCertificateUnidirectional):
+            self.writeDiagnosticVerifyCertificateUnidirectional(element, ar_element)
+            return True
+        return False
 
     def writeReferenceBases(self, element: ET.Element, bases: List[ReferenceBase]):
         self.logger.debug("Write ReferenceBases")
