@@ -2703,6 +2703,33 @@ and a class whose members come from an XSD group must take its base from the
 complexType's sequence, not from whichever existing class already carries those
 members.
 
+**Sanctioned suppression — the known-writer-defect register** *(added
+2026-12-24)*. "Never bypass the gate" has exactly one sanctioned form, for a
+live defect that cannot be fixed inside the current change: construct the
+affected test's writer (and parser, for the reload half) with
+`options={"validate": False}`, each marked
+`# known writer defect: <cause> (docs/plan/xsd-validation-known-writer-defects.md)`,
+and add a row to that register — one row group per shared root cause. Keep the
+round-trip assertions intact: suppression exists so fidelity is still verified
+while validation is off. Burn-down is per root cause: fix the product
+(writer/parser/model — **never the gate, never the bundled XSD copies**), then
+remove the marker + option and delete the rows (the register is currently
+drained; the C1 closeout is the worked example). Everything else stays
+forbidden: `warning: True` as a quiet bypass, whitelisting in
+`_validateDocument`, editing the bundled XSDs (official autosar.org copies —
+refresh, don't patch, content), skipping/weakening assertions, and unilateral
+PDF-vs-XSD rulings — the wire shape is XSD-arbitrated even where the PDF wins
+at the model layer, so a genuine conflict is a 9b user decision. Two adjacent
+mechanisms, distinct from the register: a full-document gate that is
+*unreachable* through the model is satisfied by building the real subtree and
+asserting `ARXMLValidator` returns 0 errors over minimal hand-built scaffolding,
+with the unreachability recorded in the docstring — no opt-out
+(`TestCseCodeTypeXsdValidation` precedent); and a *static* malformed ARXML
+fragment in test data takes `# xsd-skip: <reason>` (enforced by
+`tests/test_armodel/validation/test_test_data_fragments.py`). Release-scoped
+emission checks (`test_versioned_writer_loss.py`, `test_version_mapping.py`,
+`test_xsd_corpus_audit.py`) are listed in Rule 0040.
+
 ## Rule 0028 — Constrained literal classes carry `PATTERN` *(added after the primitive pattern validation feature, 2026-10-14)*
 
 An `ARLiteral` subclass whose value space is regex-constrained — its docstring carries
@@ -2771,9 +2798,13 @@ group whose release has no module yet is reported as an INFO hand-off.
 
 - `src/armodel/parser/arxml_parser.py` / `src/armodel/writer/base/arxml_writer.py` remain the shared
   base classes.
-- Release subclasses: `ARXMLParserR4_3_1`, `ARXMLParserR23_11`,
-  `ARXMLWriterR4_3_1`, `ARXMLWriterR23_11` in `arxml_parser_r4_3_1.py`,
-  `arxml_parser_r23_11.py`, `arxml_writer_r4_3_1.py`, `arxml_writer_r23_11.py`.
+- Since PR #1155 the writer side has a **dedicated class per release** under two
+  era bases: `ARXMLWriterR4_0_3` … `ARXMLWriterR26_11` below
+  `BaseARXMLWriterR4x` (`writer/r4x/`) and `ARXMLWriterR2_0` …
+  `ARXMLWriterR3_2_3` below `BaseARXMLWriterLegacy` (`writer/legacy/`); the
+  parser side keeps `ARXMLParserR4_3_1` and `ARXMLParserR23_11`. Placement
+  within the writer ladder is Rule 0039; the factory registration chain is
+  Rule 0040.
 - A version subclass **overrides the same-named `read<ClassName>` / `write<ClassName>` method**.
   Do not add suffixed dispatch methods (`readFooR4_3_1`): the base aggregator calls
   `self.readFoo(...)`, so inheritance is the dispatch.
@@ -3204,3 +3235,124 @@ multi-key exemption covers the writer side; this rule covers the reader side.
 sites, (c) the reader fills a factory-created instance, and (d) the content
 helpers are named `read<Cls>Content` / `write<Cls>Content`. See
 `docs/development/parser_writer_conventions.md` §1.5.
+
+---
+
+## Rule 0039 — Release-writer placement ladder; the factory code is the dispatch truth *(added after the dedicated-release-writer split, PR #1155, 2026-12-24)*
+
+Since PR #1155 every supported release owns a writer class. The ladder, top to
+bottom:
+
+| Layer | File | Holds |
+| --- | --- | --- |
+| `AbstractARXMLWriter` (ABC) | `src/armodel/writer/base/abstract_arxml_writer.py` | options processing, `notImplemented()`, the `setChildElementOptional*` primitives |
+| `ARXMLWriter` (abstract — direct instantiation raises `TypeError`) | `src/armodel/writer/base/arxml_writer.py` | `save()`, `_validateDocument()`, every writer method shared across releases, and every method reachable from the shared dispatch chains (`writeARPackageElement`, `writeARPackageElementRest`, `writeDiagnosticElement`) |
+| `BaseARXMLWriterLegacy` / `BaseARXMLWriterR4x` — sibling era bases, both direct children of `ARXMLWriter` | `src/armodel/writer/legacy/base_arxml_writer_legacy.py` / `src/armodel/writer/r4x/base_arxml_writer_r4x.py` | overrides shared by every release of one era (R2.0–R3.2.3 / 4.0.3–latest) |
+| `ARXMLWriterR<release>` leaves | `src/armodel/writer/{legacy,r4x}/arxml_writer_<release>.py` | that release's deviations only; an empty shell subclass is correct (R24-11, R25-11, R26-11 ship zero overrides) |
+
+### 39.1 Placement
+
+- **The class's XSD span decides**, same logic as Rule 0030 one layer up:
+  declared only by a 2.x/3.x XSD → `BaseARXMLWriterLegacy`; declared from 4.0.3
+  through the latest release *and not reachable from a shared dispatch chain* →
+  `BaseARXMLWriterR4x`; everything else (shared helpers, cross-era members) →
+  `ARXMLWriter`. A single-release deviation overrides the same method name and
+  signature in the release leaf.
+- Place an override at the **lowest base class shared by every release that
+  needs it** — never copy one override into sibling leaves, never widen an era
+  base with a single-release deviation.
+- The model stays the union of all releases (Rule 0030); versioning lives only
+  in this writer hierarchy, never in runtime `if release` checks.
+
+### 39.2 Dispatch — trust `factory.py`, not prose
+
+- `ARXMLWriterFactory._WRITERS` maps release string → class. A **declared but
+  unmapped release falls back flat to `ARXMLWriterR4_0_3` with one WARNING**;
+  `create(None)` falls back silently. There is **no release-order fallback
+  ladder**.
+- ⚠️ **Trust `factory.py` + `tests/test_armodel/test_factory.py` over any prose.**
+  An older revision of `docs/development/parser_writer_conventions.md`
+  described a release-order fallback ("at or after R23-11 →
+  `ARXMLWriterR23_11` …") and a session that trusted the prose over the code
+  answered the dispatch question wrong; the doc has since been corrected
+  (together with its "the second era base is currently empty" claim), but the
+  lesson stands: verify every dispatch claim against the factory code and its
+  tests, and fix prose that contradicts them when you touch this area.
+- Class names are machine-derived
+  (`test_factory.py::test_factory_has_a_dedicated_writer_for_every_release`):
+  `"ARXMLWriter" + release.replace(".", "_").replace("-", "_")`, with a leading
+  `R` added when the release does not start with one — `"4.3.1"` →
+  `ARXMLWriterR4_3_1`, `"R23-11"` → `ARXMLWriterR23_11`. Release-suffix naming
+  only; version-prefixed forms (`R431ARXMLWriter`) are rejected.
+- The factory stamps `writer.release`, which is **authoritative for
+  `xsi:schemaLocation` at `save()`** (mismatch → warning, writer release wins).
+  New call sites go through `ARXMLWriterFactory` — never construct a release
+  writer directly in CLI/lib paths.
+- Parser contrast: `ARXMLParserFactory._PARSERS` maps only `4.3.1` and
+  `R23-11`; every other release rides the base parser (which behaves as
+  `DEFAULT_RELEASE` R23-11) — silent for `None`, warning for
+  declared-but-unmapped.
+
+**Mechanical.** name derivation, registry parity
+(`set(_WRITERS) == set(AUTOSARRelease.RELEASES)`), and silence for mapped
+releases are all pinned by `tests/test_armodel/test_factory.py`.
+
+---
+
+## Rule 0040 — Adding a release writer: one registration chain, enforced by gates *(added after the dedicated-release-writer split, PR #1155, 2026-12-24)*
+
+A new release (example `R27-05`) touches the files below; land them together —
+the gates compare whole-table states, so a partial chain fails CI:
+
+1. `src/armodel/release.py` — add `"R27-05": "AUTOSAR_00056.xsd"` to
+   `AUTOSARRelease.RELEASE_XSD_MAPPINGS` (after the newest existing entry).
+   Everything derives from this table: `RELEASES`, ordering, schema-location
+   sniffing, `schema_location_for_release()`, and `setARRelease()` acceptance.
+2. Writer file — `src/armodel/writer/r4x/arxml_writer_r27_05.py` (pre-4.0
+   releases → `writer/legacy/`), named per Rule 0039, a shell subclass of the
+   era base:
+   `class ARXMLWriterR27_05(BaseARXMLWriterR4x):` + a one-line docstring. Add
+   real overrides only when the release genuinely deviates.
+3. `src/armodel/writer/r4x/__init__.py` — import + `__all__` entry.
+4. `src/armodel/writer/__init__.py` — import + `__all__` entry.
+5. `src/armodel/factory.py` — import + `"R27-05": ARXMLWriterR27_05` in
+   `_WRITERS`, after the previous release. This is the dispatch registration.
+6. Bundle the release XSD at `src/armodel/validation/schemas/R27-05/` (official
+   copies from autosar.org — never hand-edit content,
+   `validation/schemas/README.md`) and register it in `ARXMLValidator._SCHEMA_PATHS`
+   (`src/armodel/validation/validator.py`, lowercased filename key).
+7. Docs table — add the release to `VERSION_WRITERS` in
+   `scripts/generate_version_writer_class_table.py` and regenerate
+   `docs/plan/writer/version-writer-class-table.md`. ⚠️ Two constants share the
+   name `VERSION_WRITERS`: the class-table script lists **every** release;
+   `scripts/generate_version_writer_overrides.py` lists **only releases with
+   generated overrides** (`R4.3.1`, `R23-11`) — add there only when the release
+   first needs real overrides. `scripts/generate_writer_checklist.py` picks
+   releases up automatically from `AUTOSARRelease.RELEASES`.
+8. Run the gates — most checks are table-driven and go green automatically once
+   steps 1+5+6 land: `tests/test_armodel/test_factory.py` (registry parity,
+   derived class name, silence for mapped releases),
+   `tests/test_armodel/test_release_tables.py` (bundled schema, validation on
+   save, round-trip per release),
+   `tests/test_armodel/validation/test_bundled_schemas.py` (schema compiles;
+   slow-marked).
+
+Release-scoped writer gates to extend when the release needs its own
+verification (sample-based, not table-driven — extend deliberately):
+
+- `tests/integration_tests/test_versioned_writer_loss.py` — a release writer
+  may drop an element **only** when its release XSD marks the member removed or
+  the release lacks it; the `RELEASES` tuple lists the verified writers
+  (`R4.3.1`, `R23-11`).
+- `tests/integration_tests/test_version_mapping.py` — canonical release↔XSD
+  mapping; also rejects removed legacy `4_3` schema names.
+- `tests/integration_tests/test_xsd_corpus_audit.py` — every schema-gated
+  corpus file validates clean, no allowlist.
+
+Escape hatches: if the XSD genuinely cannot be bundled yet, add the release to
+`RELEASES_WITHOUT_BUNDLED_SCHEMA` **and** `KNOWN_UNVALIDATED_RELEASES` in
+`tests/test_armodel/test_release_tables.py` — currently `{4.1.0}` only. The
+parser side needs nothing: unmapped releases ride the base parser (Rule 0039).
+
+**Mechanical.** steps 1–8 are gated by the named tests; run them before
+committing a release-writer addition.

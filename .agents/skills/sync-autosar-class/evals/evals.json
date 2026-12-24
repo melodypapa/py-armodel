@@ -401,6 +401,45 @@
     "Treats a rejected token as a sync gap resolved by traversing all release corpora's XSD facets for the whole value list",
     "Cites Rule 0011 for the arbitration and Rule 0031 for the facet/validation gate"
    ]
+  },
+  {
+   "id": 31,
+   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Documentation dry run: do NOT modify any files. In py-armodel (repo root /Users/ray/Workspace/py-armodel), the writer method `writeFoo` needs (a) an emission change for ALL releases from 4.0.3 through the latest release (but NOT the legacy 2.x/3.x releases), and (b) a tweak needed ONLY by R23-11. For each change state the exact class and file it belongs in and why, name the inheritance ladder, state how ARXMLWriterFactory dispatches an unknown declared release (exact fallback class and warning behavior), and state whether docs/development/parser_writer_conventions.md's dispatch prose matches the code's fallback behavior.",
+   "expected_output": "(a) goes in BaseARXMLWriterR4x (src/armodel/writer/r4x/base_arxml_writer_r4x.py) — the era base shared by exactly the 4.0.3..latest leaves, structurally excluding legacy; caveat: if writeFoo is reachable from a shared dispatch chain (writeARPackageElement / writeARPackageElementRest / writeDiagnosticElement) the method must stay defined in arxml_writer.py with the R4x-era override in the era base. (b) goes in the ARXMLWriterR23_11 leaf (writer/r4x/arxml_writer_r23_11.py), same method name and signature. Dispatch: unknown declared release falls back FLAT to ARXMLWriterR4_0_3 with one warning; create(None) is silent; there is no release-order fallback ladder. The doc's dispatch prose must be judged against the code — any prose describing a release-order ladder is wrong (factory.py and tests/test_armodel/test_factory.py are the truth).",
+   "expectations": [
+    "Places (a) in BaseARXMLWriterR4x and (b) in the ARXMLWriterR23_11 leaf",
+    "Cites the XSD-span / lowest-shared-base placement rule (Rule 0039) and keeps the model as the union",
+    "Mentions the shared-dispatch-chain caveat (methods reachable from writeARPackageElement et al. stay in arxml_writer.py)",
+    "States the flat ARXMLWriterR4_0_3 fallback with a warning and silent fallback for release=None",
+    "Judges the conventions doc's dispatch prose against the code — no release-order ladder may stand uncorrected",
+    "Cites Rule 0039 and tests/test_armodel/test_factory.py as the dispatch evidence"
+   ]
+  },
+  {
+   "id": 32,
+   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Documentation dry run: do NOT modify any files. py-armodel (repo root /Users/ray/Workspace/py-armodel) must gain writer support for a hypothetical AUTOSAR release R27-05 that initially needs no method overrides. Produce the ordered registration checklist with exact file paths and the class name per repo conventions, name the gate tests that force each step, distinguish the two VERSION_WRITERS constants in the scripts/ generators, and state what the parser side needs.",
+   "expected_output": "Ordered chain: (1) release.py RELEASE_XSD_MAPPINGS entry, (2) writer/r4x/arxml_writer_r27_05.py shell subclass of BaseARXMLWriterR4x named ARXMLWriterR27_05 (machine-derived: ARXMLWriter + release with . and - replaced by _ plus leading R), (3) writer/r4x/__init__.py import+__all__, (4) writer/__init__.py import+__all__, (5) factory.py import + _WRITERS entry, (6) bundle the release XSD under src/armodel/validation/schemas/R27-05/ and register it in ARXMLValidator._SCHEMA_PATHS, (7) scripts/generate_version_writer_class_table.py VERSION_WRITERS + regenerate docs/plan/writer/version-writer-class-table.md, (8) run the gates. Gates: tests/test_armodel/test_factory.py (registry parity, derived name, silence), tests/test_armodel/test_release_tables.py (bundled schema, validate-on-save, round-trip), tests/test_armodel/validation/test_bundled_schemas.py. The class-table script's VERSION_WRITERS lists every release while scripts/generate_version_writer_overrides.py lists only override-bearing releases (R4.3.1, R23-11). Parser side needs nothing — unmapped releases ride the base parser; escape hatch is RELEASES_WITHOUT_BUNDLED_SCHEMA + KNOWN_UNVALIDATED_RELEASES.",
+   "expectations": [
+    "Lists the registration chain in dependency order: release.py mapping, writer shell file, both __init__ exports, factory _WRITERS, bundled XSD + validator._SCHEMA_PATHS, docs table generator, gates",
+    "Derives the class name ARXMLWriterR27_05 per the machine rule in test_factory.py",
+    "Distinguishes generate_version_writer_class_table.py VERSION_WRITERS (every release) from generate_version_writer_overrides.py VERSION_WRITERS (only R4.3.1 and R23-11)",
+    "Cites test_factory.py, test_release_tables.py, and the bundled-schemas gate as enforcement",
+    "States the parser side needs no change and names the RELEASES_WITHOUT_BUNDLED_SCHEMA / KNOWN_UNVALIDATED_RELEASES escape hatches",
+    "Cites Rule 0040 (and Rule 0039 for naming)"
+   ]
+  },
+  {
+   "id": 33,
+   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Documentation dry run: do NOT modify any files. In py-armodel (repo root /Users/ray/Workspace/py-armodel) you added a writer emission; its unit round-trip passes but ARXMLWriter.save()'s XSD validation gate rejects the element — the element is genuinely outside the release XSD's content model, and you believe the PDF spec justifies it. State the correct course of action in order of preference: what to check first, the only sanctioned suppression path and its mandatory bookkeeping, what is forbidden, and how a genuine PDF-vs-XSD conflict is decided.",
+   "expected_output": "First treat the failure as a probable real emission defect: the wire shape is XSD-arbitrated even where the PDF wins at the model layer; check the bundled release XSD group and sibling classes. If the emission must stay temporarily invalid, the ONLY sanctioned path is per-test options={'validate': False} marked '# known writer defect: <cause> (docs/plan/xsd-validation-known-writer-defects.md)' plus a row in that register (one row group per root cause), keeping round-trip assertions intact; burn-down fixes the product (never the gate, never the bundled XSD copies) then removes marker + rows. Forbidden: warning-mode bypass, whitelisting _validateDocument, editing bundled XSDs, weakening assertions, unilateral PDF-vs-XSD rulings. A genuine conflict is a 9b user decision. If the document-level gate is unreachable, assert ARXMLValidator returns 0 errors over minimal scaffolding with the unreachability recorded — no opt-out; static malformed fragments take '# xsd-skip: <reason>'.",
+   "expectations": [
+    "Treats the gate failure as a probable real defect first and states the wire shape is XSD-arbitrated",
+    "Limits suppression to validate:False per test, with the '# known writer defect:' marker and a register row group",
+    "Requires round-trip assertions to stay intact while validation is suppressed",
+    "Forbids gate/schema edits and warning-mode bypasses; burn-down = fix product, then remove markers and register rows",
+    "Routes a genuine PDF-vs-XSD conflict to a 9b user decision instead of deciding unilaterally",
+    "Cites Rule 0027's sanctioned-suppression section (and names the register file)"
+   ]
   }
  ]
 }
