@@ -29,7 +29,27 @@ from armodel.writer.legacy import (
     ARXMLWriterR3_2_2,
     ARXMLWriterR3_2_3,
 )
-from armodel.writer.r4x import ARXMLWriterR4_0_3, ARXMLWriterR4_3_1, ARXMLWriterR23_11
+from armodel.writer.r4x import (
+    ARXMLWriterR4_0_3,
+    ARXMLWriterR4_1_0,
+    ARXMLWriterR4_1_1,
+    ARXMLWriterR4_1_2,
+    ARXMLWriterR4_1_3,
+    ARXMLWriterR4_2_1,
+    ARXMLWriterR4_2_2,
+    ARXMLWriterR4_3_0,
+    ARXMLWriterR4_3_1,
+    ARXMLWriterR4_4_0,
+    ARXMLWriterR19_03,
+    ARXMLWriterR19_11,
+    ARXMLWriterR20_11,
+    ARXMLWriterR21_11,
+    ARXMLWriterR22_11,
+    ARXMLWriterR23_11,
+    ARXMLWriterR24_11,
+    ARXMLWriterR25_11,
+    ARXMLWriterR26_11,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -79,7 +99,7 @@ class ARXMLParserFactory:
 
 
 class ARXMLWriterFactory:
-    """Simple factory: document release -> writer class, falling back by release order."""
+    """Simple factory: document release -> writer class, base class as fallback."""
 
     _WRITERS: Dict[str, Type[ARXMLWriter]] = {
         "2.0": ARXMLWriterR2_0,
@@ -102,29 +122,29 @@ class ARXMLWriterFactory:
         "3.2.2": ARXMLWriterR3_2_2,
         "3.2.3": ARXMLWriterR3_2_3,
         "4.0.3": ARXMLWriterR4_0_3,
+        "4.1.0": ARXMLWriterR4_1_0,
+        "4.1.1": ARXMLWriterR4_1_1,
+        "4.1.2": ARXMLWriterR4_1_2,
+        "4.1.3": ARXMLWriterR4_1_3,
+        "4.2.1": ARXMLWriterR4_2_1,
+        "4.2.2": ARXMLWriterR4_2_2,
+        "4.3.0": ARXMLWriterR4_3_0,
         "4.3.1": ARXMLWriterR4_3_1,
+        "4.4.0": ARXMLWriterR4_4_0,
+        "R19-03": ARXMLWriterR19_03,
+        "R19-11": ARXMLWriterR19_11,
+        "R20-11": ARXMLWriterR20_11,
+        "R21-11": ARXMLWriterR21_11,
+        "R22-11": ARXMLWriterR22_11,
         "R23-11": ARXMLWriterR23_11,
+        "R24-11": ARXMLWriterR24_11,
+        "R25-11": ARXMLWriterR25_11,
+        "R26-11": ARXMLWriterR26_11,
     }
 
     @classmethod
-    def _writer_class(cls, release: Optional[str]) -> Type[ARXMLWriter]:
-        if release is None:
-            return ARXMLWriterR4_0_3
-        if release in cls._WRITERS:
-            return cls._WRITERS[release]
-        try:
-            order = AUTOSARRelease.release_index(release)
-        except ValueError:
-            return ARXMLWriterR4_0_3
-        if order >= AUTOSARRelease.release_index("R23-11"):
-            return ARXMLWriterR23_11
-        if order >= AUTOSARRelease.release_index("4.3.1"):
-            return ARXMLWriterR4_3_1
-        return ARXMLWriterR4_0_3
-
-    @classmethod
     def create(cls, release: Optional[str], options: Optional[Dict] = None) -> ARXMLWriter:
-        writer_class = cls._writer_class(release)
+        writer_class = cls._WRITERS.get(release, ARXMLWriterR4_0_3)
         if release is not None and release not in cls._WRITERS:
             logger.warning("No dedicated ARXML writer for release <%s>; using %s" % (release, writer_class.__name__))
         writer = writer_class(options)

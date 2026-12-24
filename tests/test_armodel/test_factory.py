@@ -17,7 +17,6 @@ from armodel.writer.legacy.arxml_writer_r3_0_1 import ARXMLWriterR3_0_1
 from armodel.writer.legacy.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 from armodel.writer.r4x.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
-from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
 
 VALID_R4_3_1 = """<?xml version="1.0" encoding="UTF-8"?>
 <AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00044.xsd">
@@ -63,11 +62,11 @@ def test_factory_records_the_release_on_the_instance():
 def test_factory_warns_when_a_declared_release_has_no_dedicated_class(caplog):
     with caplog.at_level(logging.WARNING, logger="armodel.factory"):
         assert type(ARXMLParserFactory.create("4.2.2")) is ARXMLParser
-        assert type(ARXMLWriterFactory.create("4.2.2")) is ARXMLWriterR4_0_3
+        assert type(ARXMLWriterFactory.create("4.2.2")).__name__ == "ARXMLWriterR4_2_2"
     parser_warnings = [r for r in caplog.records if "parser" in r.message and "4.2.2" in r.message]
     writer_warnings = [r for r in caplog.records if "writer" in r.message and "4.2.2" in r.message]
     assert len(parser_warnings) == 1
-    assert len(writer_warnings) == 1
+    assert writer_warnings == []
 
 
 def test_factory_is_silent_for_mapped_and_undeclared_releases(caplog):
@@ -79,13 +78,22 @@ def test_factory_is_silent_for_mapped_and_undeclared_releases(caplog):
     assert caplog.records == []
 
 
-def test_factory_falls_back_by_release_order(caplog):
+def test_factory_has_a_dedicated_writer_for_every_release(caplog):
+    assert set(ARXMLWriterFactory._WRITERS) == set(AUTOSARRelease.RELEASES)
     with caplog.at_level(logging.WARNING, logger="armodel.factory"):
-        assert type(ARXMLWriterFactory.create("4.2.2")) is ARXMLWriterR4_0_3
-        assert type(ARXMLWriterFactory.create("4.4.0")) is ARXMLWriterR4_3_1
-        assert type(ARXMLWriterFactory.create("R25-11")) is ARXMLWriterR23_11
-    assert any("ARXMLWriterR4_3_1" in record.message for record in caplog.records)
-    assert any("ARXMLWriterR23_11" in record.message for record in caplog.records)
+        for release in AUTOSARRelease.RELEASES:
+            writer = ARXMLWriterFactory.create(release)
+            assert writer.release == release
+            token = release.replace(".", "_").replace("-", "_")
+            expected = "ARXMLWriter" + (token if release.startswith("R") else "R" + token)
+            assert type(writer).__name__ == expected
+    assert caplog.records == []
+
+
+def test_factory_falls_back_for_an_unknown_release(caplog):
+    with caplog.at_level(logging.WARNING, logger="armodel.factory"):
+        assert type(ARXMLWriterFactory.create("R99-99")) is ARXMLWriterR4_0_3
+    assert any("ARXMLWriterR4_0_3" in record.message for record in caplog.records)
 
 
 def test_save_uses_writer_release_when_document_has_none(tmp_path):

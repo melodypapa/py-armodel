@@ -246,9 +246,7 @@ same `readXxx` / `writeXxx` method for the members that differ:
 - `armodel.parser.arxml_parser_r23_11.ARXMLParserR23_11`
 - `armodel.parser.arxml_parser_r4_3_1.ARXMLParserR4_3_1`
 - `armodel.writer.legacy.arxml_writer_r2_0.ARXMLWriterR2_0` … `armodel.writer.legacy.arxml_writer_r3_2_3.ARXMLWriterR3_2_3`
-- `armodel.writer.r4x.arxml_writer_r4_0_3.ARXMLWriterR4_0_3`
-- `armodel.writer.r4x.arxml_writer_r23_11.ARXMLWriterR23_11`
-- `armodel.writer.r4x.arxml_writer_r4_3_1.ARXMLWriterR4_3_1`
+- `armodel.writer.r4x.arxml_writer_r4_0_3.ARXMLWriterR4_0_3` … `armodel.writer.r4x.arxml_writer_r26_11.ARXMLWriterR26_11` (one per release; only `ARXMLWriterR4_3_1` and `ARXMLWriterR23_11` currently override methods)
 
 The release normally comes from the ARXML document's `xsi:schemaLocation` (or `setARRelease()`).
 Use the factories:
