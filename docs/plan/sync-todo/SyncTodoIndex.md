@@ -449,7 +449,7 @@ Status: **29/32** completed
 
 ## Group8
 
-Status: **41/47** completed
+Status: **42/47** completed
 
 | Class Name                               | Standard / XSD    | Status          | Commit ID  |
 | ---------------------------------------- | ----------------- | --------------- | ---------- |
@@ -495,7 +495,7 @@ Status: **41/47** completed
 | `PositiveIntegerValueVariationPoint`     | R23-11            | [x] Done        | d5c96fd954 |
 | `TimeValueValueVariationPoint`           | R23-11            | [x] Done        | d5c96fd954 |
 | `UnlimitedIntegerValueVariationPoint`    | R23-11            | [x] Done        | d5c96fd954 |
-| `BlueprintFormula`                       | R23-11            | [ ] Implemented | 6d8ace0288 |
+| `BlueprintFormula`                       | R23-11            | [x] Done        | 6d8ace0288 |
 | `FMConditionByFeaturesAndAttributes`     | R23-11            | [x] Done        | d69232bdf4 |
 | `FMConditionByFeaturesAndSwSystemconsts` | R23-11            | [x] Done        | d69232bdf4 |
 | `FMFormulaByFeaturesAndAttributes`       | R23-11            | [x] Done        | d69232bdf4 |
