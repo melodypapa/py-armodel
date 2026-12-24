@@ -86,6 +86,8 @@ uv.lock
 .workbuddy
 # pdf_page.py per-PDF table cache
 .pdf_table_cache.json
+# audit_class.py persistent corpus-index cache
+.audit_class_cache.json
 .zcodeignore
 .zcode
 .venv
