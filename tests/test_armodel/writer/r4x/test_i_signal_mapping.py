@@ -88,10 +88,10 @@ class TestWriteISignalMapping:
     def test_set_i_signal_mappings_wrapper_and_empty_omission(self):
         writer = ARXMLWriterR4_0_3()
         gateway_element = ET.Element("GATEWAY")
-        writer.setISignalMappings(gateway_element, [])
+        writer.setISignalMappings(gateway_element, "SIGNAL-MAPPINGS", [])
         assert gateway_element.find("SIGNAL-MAPPINGS") is None
 
-        writer.setISignalMappings(gateway_element, [_mapping("/C/S", "/C/T")])
+        writer.setISignalMappings(gateway_element, "SIGNAL-MAPPINGS", [_mapping("/C/S", "/C/T")])
         mappings = gateway_element.findall("SIGNAL-MAPPINGS/I-SIGNAL-MAPPING")
         assert len(mappings) == 1
         assert mappings[0].find("SOURCE-SIGNAL-REF").text == "/C/S"

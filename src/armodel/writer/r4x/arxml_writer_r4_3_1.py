@@ -947,7 +947,7 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
         self.writeEOCExecutableEntityRefAbstract(child_element, group)
         self.setChildElementOptionalIntegerValue(child_element, "MAX-CYCLES", group.getMaxCycles())
         self.setChildElementOptionalIntegerValue(child_element, "MAX-SLOTS", group.getMaxSlots())
-        self.setEOCExecutableEntityRefSuccessorRefs(child_element, group.getSuccessorRefs())
+        self.setEOCExecutableEntityRefSuccessorRefs(child_element, "SUCCESSOR-REFS", group.getSuccessorRefs())
         self.setChildElementOptionalRefType(child_element, "TRIGGERING-EVENT-REF", group.getTriggeringEventRef())
 
     def writeEcuInstance(self, element: ET.Element, instance: EcuInstance):
@@ -1069,12 +1069,12 @@ class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
     def writeEcucAbstractReferenceValue(self, element: ET.Element, value: EcucAbstractReferenceValue):
         self.writeEcucIndexableValue(element, value)
         self.setChildElementOptionalRefType(element, "DEFINITION-REF", value.getDefinitionRef())
-        self.setAnnotations(element, value.getAnnotations())
+        self.setAnnotations(element, "ANNOTATIONS", value.getAnnotations())
 
     def writeEcucContainerDef(self, element: ET.Element, container_def: EcucContainerDef):
         self.writeEcucDefinitionElement(element, container_def)
-        self.setEcucDestinationUriRefs(element, container_def.getDestinationUriRefs())
-        self.writeEcucMultiplicityConfigurationClasses(element, container_def.getMultiplicityConfigClasses())
+        self.setEcucDestinationUriRefs(element, "DESTINATION-URI-REFS", container_def.getDestinationUriRefs())
+        self.writeEcucMultiplicityConfigurationClasses(element, "MULTIPLICITY-CONFIG-CLASSES", container_def.getMultiplicityConfigClasses())
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY", container_def.getPostBuildVariantMultiplicity())
         self.setChildElementOptionalBooleanValue(element, "REQUIRES-INDEX", container_def.getRequiresIndex())
 

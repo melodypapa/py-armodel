@@ -5,8 +5,8 @@ from xml.etree import ElementTree as ET
 
 import pytest
 
-from armodel.factory import _WRITERS, ARXMLWriterFactory
-from armodel.release import RELEASES
+from armodel.factory import ARXMLWriterFactory
+from armodel.release import AUTOSARRelease
 from scripts import generate_version_writer_class_table as generator
 
 XSD_NS = "http://www.w3.org/2001/XMLSchema"
@@ -87,8 +87,8 @@ def test_render_is_deterministic():
 def test_columns_follow_the_writer_factory():
     releases = [release for release, _leaf in generator.VERSION_WRITERS]
     # 3.0.0 is a factory alias for the 3.0.7 schema, not a release of its own.
-    assert set(_WRITERS) - set(releases) == {"3.0.0"}
-    assert releases == sorted(releases, key=RELEASES.index)
+    assert set(ARXMLWriterFactory._WRITERS) - set(releases) == {"3.0.0"}
+    assert releases == sorted(releases, key=AUTOSARRelease.RELEASES.index)
     chains = generator.writer_chains()
     assert list(chains) == releases
     for release, chain in chains.items():
@@ -118,7 +118,7 @@ def test_every_release_folder_is_read_once_oldest_first(schemas, releases):
     assert sorted(folder for item in schemas for folder in item.folders) == folders
     assert releases == sorted(releases, key=generator._release_order)
     assert releases[: len(CLASSIC_RELEASES)] == CLASSIC_RELEASES
-    assert [release for release in releases if release in RELEASES] == [release for release in RELEASES if release not in ("4.1.0", "3.0.0")]
+    assert [release for release in releases if release in AUTOSARRelease.RELEASES] == [release for release in AUTOSARRelease.RELEASES if release not in ("4.1.0", "3.0.0")]
 
 
 def test_release_is_read_from_every_header_wording():

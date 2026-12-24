@@ -64,7 +64,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticContribution
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.EnvironmentalCondition import DiagnosticEnvironmentalCondition
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Fim import DiagnosticFimEventGroup
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.J1939 import DiagnosticJ1939FreezeFrame, DiagnosticJ1939Spn
-from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import EcucModuleConfigurationValues, EcucValueCollection
+from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import EcucModuleConfigurationValues, EcucValueCollection, ModuleConfiguration
 from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import EcucDefinitionCollection, EcucDestinationUriDefSet, EcucModuleDef
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwElement
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate.HwElementCategory import HwCategory, HwType
@@ -603,6 +603,7 @@ AR_PACKAGE_ELEMENT_REST_WRITERS = {
     McFunction: "writeMcFunction",
     McGroup: "writeMcGroup",
     ModeDeclarationMappingSet: "writeModeDeclarationMappingSet",
+    ModuleConfiguration: "writeModuleConfiguration",
     MultiplexedIPdu: "writeMultiplexedIPdu",
     OsTaskProxy: "writeOsTaskProxy",
     PlatformModuleEthernetEndpointConfiguration: "writePlatformModuleEthernetEndpointConfiguration",

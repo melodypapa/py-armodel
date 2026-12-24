@@ -1,15 +1,15 @@
-"""Tests for release sniffing, factories and the load/save facade."""
+"""Tests for release sniffing and the parser/writer factories."""
 
 import logging
 
 import pytest
 
-from armodel.factory import ARXMLParserFactory, ARXMLWriterFactory, load
+from armodel.factory import ARXMLParserFactory, ARXMLWriterFactory
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.parser.arxml_parser_r4_3_1 import ARXMLParserR4_3_1
 from armodel.parser.arxml_parser_r23_11 import ARXMLParserR23_11
-from armodel.release import release_from_schema_location, schema_location_for_release
+from armodel.release import AUTOSARRelease
 from armodel.writer.legacy.arxml_writer_r2_0 import ARXMLWriterR2_0
 from armodel.writer.legacy.arxml_writer_r2_1_18 import ARXMLWriterR2_1_18
 from armodel.writer.legacy.arxml_writer_r2_1_20 import ARXMLWriterR2_1_20
@@ -105,7 +105,8 @@ def test_save_warns_when_writer_and_document_releases_differ(tmp_path, caplog):
     target = tmp_path / "a.arxml"
     with caplog.at_level(logging.WARNING):
         writer.save(str(target), document)
-    assert any("differs from document release" in record.message for record in caplog.records)
+    assert any("differs from document release" in record.message and "using the writer release" in record.message for record in caplog.records)
+    assert "AUTOSAR_00052.xsd" in target.read_text(encoding="utf-8")
 
 
 def test_factory_selects_the_r4_0_3_writer_without_warning(caplog):
@@ -126,13 +127,13 @@ def test_factory_selects_legacy_writers_without_warning(caplog):
 
 def test_r3_schema_location_sniffs_as_3_2_3():
     # All 3.x releases share one schema filename, so sniffing resolves to the last of them.
-    location = schema_location_for_release("3.0.1")
-    assert release_from_schema_location(location) == "3.2.3"
+    location = AUTOSARRelease.schema_location_for_release("3.0.1")
+    assert AUTOSARRelease.release_from_schema_location(location) == "3.2.3"
 
 
 def test_schema_location_for_release_round_trips_through_the_sniffer():
     for release in ("3.2.3", "4.3.1", "R19-03", "R23-11", "R26-11"):
-        assert release_from_schema_location(schema_location_for_release(release)) == release
+        assert AUTOSARRelease.release_from_schema_location(AUTOSARRelease.schema_location_for_release(release)) == release
 
 
 def test_factory_selects_from_the_file(tmp_path):
@@ -140,13 +141,21 @@ def test_factory_selects_from_the_file(tmp_path):
     assert isinstance(ARXMLParserFactory.create_from_file(path), ARXMLParserR4_3_1)
 
 
-def test_facade_load_records_release_and_writer_matches(tmp_path):
+def test_load_records_release_and_writer_matches(tmp_path):
     path = str(_write(tmp_path, "a.arxml", VALID_R4_3_1))
     document = AUTOSAR.getInstance()
     document.clear()
-    load(path, document)
+    ARXMLParserFactory.load(path, document)
     assert document.getARRelease() == "4.3.1"
     assert isinstance(ARXMLWriterFactory.create_for_document(document), ARXMLWriterR4_3_1)
+
+
+def test_load_uses_the_singleton_when_document_is_omitted(tmp_path):
+    path = str(_write(tmp_path, "a.arxml", VALID_R4_3_1))
+    document = AUTOSAR.getInstance()
+    document.clear()
+    assert ARXMLParserFactory.load(path) is document
+    assert document.getARRelease() == "4.3.1"
 
 
 def test_load_keeps_xsd_validation(tmp_path):
@@ -154,4 +163,13 @@ def test_load_keeps_xsd_validation(tmp_path):
     document = AUTOSAR.getInstance()
     document.clear()
     with pytest.raises(ValueError, match="failed schema validation"):
-        load(path, document)
+        ARXMLParserFactory.load(path, document)
+
+
+def test_save_picks_the_writer_from_the_document_release(tmp_path):
+    document = AUTOSAR.getInstance()
+    document.clear()
+    document.setARRelease("4.3.1")
+    target = tmp_path / "a.arxml"
+    ARXMLWriterFactory.save(str(target), document)
+    assert "AUTOSAR_00044.xsd" in target.read_text(encoding="utf-8")

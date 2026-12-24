@@ -5,6 +5,7 @@ from abc import ABC
 from typing import Any, Dict, List, Optional
 from xml.dom import minidom
 
+from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import ModuleConfiguration
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Address,
@@ -95,6 +96,9 @@ class AbstractARXMLWriter(ABC):
         else:
             raise NotImplementedError(error_msg)
 
+    def writeModuleConfiguration(self, element: ET.Element, module_configuration: ModuleConfiguration):
+        self.notImplemented("Unsupported ModuleConfiguration <%s>" % module_configuration.getShortName())
+
     def writeARObject(self, element: ET.Element, ar_obj: ARObject):
         checksum = ar_obj.getChecksum()
         if checksum is not None:
@@ -135,10 +139,7 @@ class AbstractARXMLWriter(ABC):
             short_label = numerical.getShortLabel()
             if short_label is not None:
                 child_element.attrib["SHORT-LABEL"] = short_label
-            if numerical._text is not None:
-                child_element.text = numerical._text
-            elif numerical._value is not None:
-                child_element.text = str(numerical._value)
+            child_element.text = numerical.getText()
 
     def setChildElementOptionalIntegerValue(self, element: ET.Element, key: str, value: Optional[Numerical]):
         self.setChildElementOptionalNumericalValue(element, key, value)

@@ -1831,7 +1831,7 @@ class TestWriterEcucDestinationUriRefs:
         refs[1].setValue("/Mod/UriDef2")
         refs[1].setDest("ECUC-DESTINATION-URI-DEF")
         parent = _parent()
-        writer.setEcucDestinationUriRefs(parent, refs)
+        writer.setEcucDestinationUriRefs(parent, "DESTINATION-URI-REFS", refs)
         wrapper = parent.find("DESTINATION-URI-REFS")
         assert wrapper is not None
         children = wrapper.findall("DESTINATION-URI-REF")
@@ -1845,7 +1845,7 @@ class TestWriterEcucDestinationUriRefs:
 
     def test_omits_when_empty(self, writer):
         parent = _parent()
-        writer.setEcucDestinationUriRefs(parent, [])
+        writer.setEcucDestinationUriRefs(parent, "DESTINATION-URI-REFS", [])
         assert len(parent) == 0
 
     def test_emit_checksum_and_timestamp(self, writer):
@@ -1855,7 +1855,7 @@ class TestWriterEcucDestinationUriRefs:
         uri_ref.setChecksum(String().setValue("ABCD"))
         uri_ref.setTimestamp(DateTime().setValue("2026-10-05T00:00:00Z"))
         parent = _parent()
-        writer.setEcucDestinationUriRefs(parent, [uri_ref])
+        writer.setEcucDestinationUriRefs(parent, "DESTINATION-URI-REFS", [uri_ref])
         child = parent.find("DESTINATION-URI-REFS").find("DESTINATION-URI-REF")
         assert child.attrib["S"] == "ABCD"
         assert child.attrib["T"] == "2026-10-05T00:00:00Z"

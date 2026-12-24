@@ -11,7 +11,7 @@ except ImportError:
     yaml = None
 
 from armodel.models import AUTOSAR
-from armodel.release import RELEASE_XSD_MAPPINGS
+from armodel.release import AUTOSARRelease
 
 
 def get_test_files_dir() -> Path:
@@ -145,7 +145,7 @@ def xsd_to_version_mapping() -> Dict[str, str]:
     Returns:
         Dict mapping XSD filename to ARRelease version string
     """
-    mapping = {xsd: release for release, xsd in RELEASE_XSD_MAPPINGS.items()}
+    mapping = {xsd: release for release, xsd in AUTOSARRelease.RELEASE_XSD_MAPPINGS.items()}
     mapping.update(
         {
             "AUTOSAR_00054.xsd": "R25-11",

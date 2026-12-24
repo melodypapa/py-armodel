@@ -229,8 +229,8 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
 
     def writeEcucContainerDef(self, element: ET.Element, container_def: EcucContainerDef):
         self.writeEcucDefinitionElement(element, container_def)
-        self.setEcucDestinationUriRefs(element, container_def.getDestinationUriRefs())
-        self.writeEcucMultiplicityConfigurationClasses(element, container_def.getMultiplicityConfigClasses())
+        self.setEcucDestinationUriRefs(element, "DESTINATION-URI-REFS", container_def.getDestinationUriRefs())
+        self.writeEcucMultiplicityConfigurationClasses(element, "MULTIPLICITY-CONFIG-CLASSES", container_def.getMultiplicityConfigClasses())
         self.setChildElementOptionalString(element, "ORIGIN", container_def.getOrigin())
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY", container_def.getPostBuildVariantMultiplicity())
         self.setChildElementOptionalBooleanValue(element, "REQUIRES-INDEX", container_def.getRequiresIndex())
@@ -284,7 +284,7 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
         self.logger.debug("ISignalIPdu %s", ipdu.getShortName())
         child_element = ET.SubElement(element, "I-SIGNAL-I-PDU")
         self.writeIPdu(child_element, ipdu)
-        self.setISignalIPduIPduTimingSpecification(child_element, ipdu.getIPduTimingSpecification())
+        self.setISignalIPduIPduTimingSpecification(child_element, "I-PDU-TIMING-SPECIFICATIONS", ipdu.getIPduTimingSpecification())
         self.writeISignalToPduMappings(child_element, ipdu)
         self.setChildElementOptionalIntegerValue(child_element, "UNUSED-BIT-PATTERN", ipdu.getUnusedBitPattern())
 

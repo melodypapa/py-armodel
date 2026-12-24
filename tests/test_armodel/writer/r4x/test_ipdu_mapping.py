@@ -71,7 +71,7 @@ def _paragraph():
 class TestWriteIPduMapping:
     def test_write_content_in_xsd_order(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setIPduMappings(parent, [_new_mapping()])
+        ARXMLWriterR4_0_3().setIPduMappings(parent, "I-PDU-MAPPINGS", [_new_mapping()])
         mappings_tag = parent.find("I-PDU-MAPPINGS")
         assert mappings_tag is not None
         node = mappings_tag.find("I-PDU-MAPPING")
@@ -86,13 +86,13 @@ class TestWriteIPduMapping:
 
     def test_write_empty_omits_optional_tags(self):
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setIPduMappings(parent, [])
+        ARXMLWriterR4_0_3().setIPduMappings(parent, "I-PDU-MAPPINGS", [])
         assert len(list(parent)) == 0
 
     def test_round_trip_preserves_all_values(self):
         mapping = _new_mapping()
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().setIPduMappings(parent, [mapping])
+        ARXMLWriterR4_0_3().setIPduMappings(parent, "I-PDU-MAPPINGS", [mapping])
         reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
         mappings = ARXMLParser().getIPduMappings(reparsed)
 

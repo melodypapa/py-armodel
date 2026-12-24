@@ -1151,7 +1151,7 @@ class TestWriterPortInterfaceMappingSet:
 class TestWriterSetISignalMappings:
     def test_empty(self, writer):
         parent = _parent()
-        writer.setISignalMappings(parent, [])
+        writer.setISignalMappings(parent, "SIGNAL-MAPPINGS", [])
         assert len(parent) == 0
 
     def test_with_mappings(self, writer):
@@ -1161,7 +1161,7 @@ class TestWriterSetISignalMappings:
         m2 = ISignalMapping()
         m2.setSourceSignalRef(_ref("/s2", "I-SIGNAL"))
         parent = _parent()
-        writer.setISignalMappings(parent, [m1, m2])
+        writer.setISignalMappings(parent, "SIGNAL-MAPPINGS", [m1, m2])
         assert parent[0].tag == "SIGNAL-MAPPINGS"
         ms = parent[0].findall("I-SIGNAL-MAPPING")
         assert len(ms) == 2
@@ -1187,7 +1187,7 @@ class TestWriterSetTargetIPduRef:
 class TestWriterSetIPduMappings:
     def test_empty(self, writer):
         parent = _parent()
-        writer.setIPduMappings(parent, [])
+        writer.setIPduMappings(parent, "I-PDU-MAPPINGS", [])
         assert len(parent) == 0
 
     def test_with_mappings(self, writer):
@@ -1199,7 +1199,7 @@ class TestWriterSetIPduMappings:
         m2 = IPduMapping()
         m2.setSourceIPduRef(_ref("/s2", "I-SIGNAL-I-PDU"))
         parent = _parent()
-        writer.setIPduMappings(parent, [m1, m2])
+        writer.setIPduMappings(parent, "I-PDU-MAPPINGS", [m1, m2])
         assert parent[0].tag == "I-PDU-MAPPINGS"
         ms = parent[0].findall("I-PDU-MAPPING")
         assert len(ms) == 2

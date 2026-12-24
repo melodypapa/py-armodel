@@ -16,7 +16,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 import analyze_base_arxml_writer_r4x as analyzer  # noqa: E402
 from generate_version_writer_overrides import _subelement_target  # noqa: E402
 
-from armodel.release import RELEASE_XSD_MAPPINGS, RELEASES  # noqa: E402
+from armodel.release import AUTOSARRelease  # noqa: E402
 
 DOC_PATH = REPO_ROOT / "docs/plan/writer/base-arxml-writer-r4x-model-checklist.md"
 BASE_PATH = REPO_ROOT / "src/armodel/writer/r4x/base_arxml_writer_r4x.py"
@@ -34,10 +34,10 @@ CHECKLIST_RELEASE = re.compile(r"\[[x —-]\]\s+writer\s+([A-Za-z0-9.\-]+)\s*$")
 
 def _xsd_path(release: str) -> Optional[Path]:
     directory = SCHEMAS_ROOT / (release if release.startswith("R") else "R" + release)
-    path = directory / RELEASE_XSD_MAPPINGS[release]
+    path = directory / AUTOSARRelease.RELEASE_XSD_MAPPINGS[release]
     if path.exists():
         return path
-    matches = [candidate for candidate in directory.glob("*.xsd") if candidate.name.lower() == RELEASE_XSD_MAPPINGS[release].lower()]
+    matches = [candidate for candidate in directory.glob("*.xsd") if candidate.name.lower() == AUTOSARRelease.RELEASE_XSD_MAPPINGS[release].lower()]
     return matches[0] if matches else None
 
 
@@ -46,7 +46,7 @@ def _xsd_maps() -> Tuple[Dict[str, List[str]], Dict[str, List[str]], Set[str]]:
     groups: Dict[str, List[str]] = {}
     elements: Dict[str, List[str]] = {}
     r403_groups: Set[str] = set()
-    for release in RELEASES:
+    for release in AUTOSARRelease.RELEASES:
         path = _xsd_path(release)
         if path is None:
             continue
@@ -64,18 +64,18 @@ def _xsd_maps() -> Tuple[Dict[str, List[str]], Dict[str, List[str]], Set[str]]:
 
 
 def _canonical_release(token: str) -> str:
-    if token in RELEASES:
+    if token in AUTOSARRelease.RELEASES:
         return token
-    if token.startswith("R") and token[1:] in RELEASES:
+    if token.startswith("R") and token[1:] in AUTOSARRelease.RELEASES:
         return token[1:]
-    if "R" + token in RELEASES:
+    if "R" + token in AUTOSARRelease.RELEASES:
         return "R" + token
     return token
 
 
 def _release_sort_key(token: str) -> Tuple[int, str]:
     canonical = _canonical_release(token)
-    return (RELEASES.index(canonical) if canonical in RELEASES else len(RELEASES), token)
+    return (AUTOSARRelease.RELEASES.index(canonical) if canonical in AUTOSARRelease.RELEASES else len(AUTOSARRelease.RELEASES), token)
 
 
 @functools.lru_cache(maxsize=None)
@@ -126,6 +126,35 @@ def _writer_methods(path: Path, class_name: str) -> Dict[str, ast.FunctionDef]:
     return {node.name: node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name.startswith(("write", "set"))}
 
 
+def _fixed_tag_keys(targets: Dict[str, int]) -> Dict[str, str]:
+    """Recover tags for keyed helpers whose `key` is one literal at every call site."""
+    literal: Dict[str, Set[str]] = {name: set() for name in targets}
+    dynamic: Set[str] = set()
+    for path in REPO_ROOT.rglob("*.py"):
+        if any(part in (".venv", "build", ".git", "__pycache__") for part in path.parts):
+            continue
+        try:
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, SyntaxError):
+            continue
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call):
+                continue
+            func = node.func
+            called = func.attr if isinstance(func, ast.Attribute) else (func.id if isinstance(func, ast.Name) else None)
+            if called not in targets:
+                continue
+            pos = targets[called]
+            value = node.args[pos] if pos < len(node.args) else None
+            if value is None:
+                value = next((kw.value for kw in node.keywords if kw.arg == "key"), None)
+            if isinstance(value, ast.Constant) and isinstance(value.value, str):
+                literal[called].add(value.value)
+            else:
+                dynamic.add(called)
+    return {name: next(iter(tags)) for name, tags in literal.items() if name not in dynamic and len(tags) == 1}
+
+
 def build_rows() -> List[Tuple[str, str, str, str, str, str]]:
     groups, elements, r403_groups = _xsd_maps()
     normalized = {group.replace("-", "").upper(): group for group in r403_groups}
@@ -133,13 +162,18 @@ def build_rows() -> List[Tuple[str, str, str, str, str, str]]:
     base_methods = _writer_methods(BASE_PATH, "BaseARXMLWriterR4x")
     r3_methods = _writer_methods(LEGACY_PATH, "BaseARXMLWriterLegacy")
     old_methods = _writer_methods(OLD_PATH, "ARXMLWriter")
+    all_methods = {**old_methods, **r3_methods, **base_methods}
+    keyed_targets = {
+        name: [arg.arg for arg in node.args.args if arg.arg != "self"].index("key") for name, node in all_methods.items() if "key" in [arg.arg for arg in node.args.args if arg.arg != "self"]
+    }
+    fixed_tags = _fixed_tag_keys(keyed_targets)
 
     rows: List[Tuple[str, str, str, str, str, str]] = []
-    for name in sorted(set(base_methods) | set(r3_methods) | set(old_methods)):
-        node = base_methods.get(name) or r3_methods.get(name) or old_methods[name]
+    for name in sorted(all_methods):
+        node = all_methods[name]
         params = [arg.arg for arg in node.args.args if arg.arg != "self"]
         container = params[0] if params else None
-        tags: Set[str] = set()
+        tags: Set[str] = {fixed_tags[name]} if name in fixed_tags else set()
         for sub in ast.walk(node):
             if isinstance(sub, ast.Call):
                 target = _subelement_target(sub)
