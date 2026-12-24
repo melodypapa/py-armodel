@@ -290,12 +290,22 @@ writer method shared across releases. `BaseARXMLWriterLegacy` and
 `BaseARXMLWriterR4x` are siblings below it: the first holds the 13 writer methods
 for the legacy classes that exist only in AUTOSAR 2.0–3.2.3 (the ECUC value and
 container family, `ModuleConfiguration` and `ConfigReferenceValue`), the second
-currently holds no methods of its own. The concrete writers inherit one of the two bases; `ARXMLWriterR4_3_1` and
+holds 361 writer methods for classes whose XSD span is 4.0.3 → R26-11 and that are
+not on a shared call path. The concrete writers inherit one of the two bases; `ARXMLWriterR4_3_1` and
 `ARXMLWriterR23_11` add only overrides that drop members removed by their XSD.
 
-A new writer method for a class declared only by a 2.x/3.x XSD goes into
-`src/armodel/writer/legacy/base_arxml_writer_legacy.py`. Every shared or later-release
-method goes into `src/armodel/writer/base/arxml_writer.py`. Writer tests construct
+Placement of a new writer method follows the class's XSD span:
+
+- declared only by a 2.x/3.x XSD → `src/armodel/writer/legacy/base_arxml_writer_legacy.py`;
+- declared from 4.0.3 through the latest 4.x release (R26-11), absent from 2.x/3.x,
+  and not reachable from `ARXMLWriter` or `BaseARXMLWriterLegacy` →
+  `src/armodel/writer/r4x/base_arxml_writer_r4x.py`;
+- everything else, including shared helpers and classes introduced after 4.0.3 →
+  `src/armodel/writer/base/arxml_writer.py`.
+
+Because `ARXMLWriter` is the parent of both sibling bases, a method that `ARXMLWriter`
+or `BaseARXMLWriterLegacy` calls (directly or through the dispatch tables in
+`writer_dispatch.py`) must stay in `arxml_writer.py`. Writer tests construct
 `ARXMLWriterR4_0_3()` or, for a legacy method, an `ARXMLWriterR2_*` or `ARXMLWriterR3_*` leaf.
 
 All 2.x and 3.x releases are registered in `ARXMLWriterFactory`, but their schemas

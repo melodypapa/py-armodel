@@ -1,6 +1,7 @@
 """Tests for the R4.x writer hierarchy before any methods are moved."""
 
 import ast
+import re
 from pathlib import Path
 
 import pytest
@@ -80,3 +81,21 @@ def test_every_base_writer_method_has_a_test_reference():
     tests = "\n".join(path.read_text(encoding="utf-8") for path in (repo_root / "tests").rglob("*.py"))
     missing = sorted(name for name in methods if name not in tests)
     assert not missing
+
+
+def test_base_r4x_methods_match_xsd_span_rule():
+    repo_root = Path(__file__).resolve().parents[4]
+    table = (repo_root / "docs/plan/writer/version-writer-class-table.md").read_text(encoding="utf-8")
+    allowed = set()
+    for line in table.splitlines():
+        if not line.startswith("| G"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) > 7 and cells[5] == "4.0.3" and cells[6] == "R26-11":
+            allowed.update(re.findall(r"`(\w+)\(\)`", cells[7]))
+    base = repo_root / "src/armodel/writer/r4x/base_arxml_writer_r4x.py"
+    tree = ast.parse(base.read_text(encoding="utf-8"))
+    cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "BaseARXMLWriterR4x")
+    methods = {node.name for node in cls.body if isinstance(node, ast.FunctionDef)} - {"__init__"}
+    assert methods
+    assert methods <= allowed

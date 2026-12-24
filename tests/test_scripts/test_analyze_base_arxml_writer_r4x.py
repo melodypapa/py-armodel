@@ -109,9 +109,10 @@ def test_real_tree_has_disjoint_non_empty_lists():
     assert len(move) + len(stay) == len(writer)
     base = analyzer._methods(analyzer.BASE_PATH.read_text(encoding="utf-8"), "BaseARXMLWriterR4x")
     assert len(writer) > 900
-    # After the R3x work, shared helpers were moved back into ARXMLWriter and
-    # BaseARXMLWriterR4x keeps only its abstract-construction guard.
-    assert set(base) == {"__init__"}
+    # The 4.0.3→R26-11 class writers now live in BaseARXMLWriterR4x; no method
+    # is defined in both ARXMLWriter and BaseARXMLWriterR4x.
+    assert "__init__" in base
+    assert len(base) > 1
     assert not ((set(writer) & set(base)) - {"__init__"})
 
 

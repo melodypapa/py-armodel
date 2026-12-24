@@ -109,8 +109,7 @@ def test_cells_name_the_defining_writer_class_or_a_state(rows):
     owners = {name for cell in cells for name in cell.split(" / ")} - set(generator.SPECIAL_CELLS)
     assert owners <= {name for chain in chains.values() for name in chain}
     assert "BaseARXMLWriterLegacy" in owners
-    # BaseARXMLWriterR4x is an empty base: no cell names it after the move.
-    assert "BaseARXMLWriterR4x" not in owners
+    assert "BaseARXMLWriterR4x" in owners
 
 
 def test_every_release_folder_is_read_once_oldest_first(schemas, releases):
@@ -242,7 +241,7 @@ def test_support_lifecycle_examples(by_name, releases):
     assert by_name["HwPin"].support == _ticks(releases, TICK=["2.0:R26-11"])
     assert by_name["DateTime"].support == ("",) * len(releases)
     nm_cluster = by_name["NmCluster"]
-    assert (nm_cluster.xsd_kind, nm_cluster.first, nm_cluster.cells) == ("abstract", "4.0.3", ("—",) * 18 + ("ARXMLWriter", "ARXMLWriterR4_3_1", "ARXMLWriterR23_11"))
+    assert (nm_cluster.xsd_kind, nm_cluster.first, nm_cluster.cells) == ("abstract", "4.0.3", ("—",) * 18 + ("BaseARXMLWriterR4x", "ARXMLWriterR4_3_1", "ARXMLWriterR23_11"))
 
 
 def test_xsd_lifecycle_examples(by_name, releases):
@@ -325,7 +324,7 @@ def test_a_class_is_removed_only_when_its_own_declaration_says_so(schemas, relea
         for key, (_name, removed) in item.declarations["complexType"].items():
             if key in item.declarations["group"]:
                 assert item.declarations["group"][key][1] == removed
-    assert by_name["EcucCommonAttributes"].cells == ("—",) * 18 + ("ARXMLWriter",) * 3
+    assert by_name["EcucCommonAttributes"].cells == ("—",) * 18 + ("BaseARXMLWriterR4x",) * 3
     assert by_name["EcucCommonAttributes"].support == _ticks(releases, TICK=["4.0.3:R26-11"])
 
 
@@ -357,7 +356,7 @@ def test_method_names_are_matched_like_the_xsd_names(by_name):
     assert by_name["ECUMapping"].methods == "`writeEcuMapping()`"
     any_instance_ref = by_name["AnyInstanceRef"]
     assert any_instance_ref.methods == "`setAnyInstanceRef()`"
-    assert any_instance_ref.cells == ("—",) * 18 + ("ARXMLWriter",) * 3
+    assert any_instance_ref.cells == ("—",) * 18 + ("BaseARXMLWriterR4x",) * 3
     # The two classes exclusive to 3.x are written by the new sibling base.
     for name in ("ConfigReferenceValue", "ModuleConfiguration"):
         assert by_name[name].cells == ("BaseARXMLWriterLegacy",) * 18 + ("—",) * 3
