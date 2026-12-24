@@ -240,7 +240,9 @@ declares every member from every release and is never split into version subclas
 `ARXMLWriter` is abstract: it holds `save()`, `_validateDocument()` and the writer
 methods shared across releases. `BaseARXMLWriterLegacy` and `BaseARXMLWriterR4x`
 are siblings, both inheriting `ARXMLWriter` directly; the 2.x/3.x legacy writers
-live in the first, and the second is currently empty. Release-specific classes override the
+live in the first, and the second holds the writer methods whose XSD span is
+4.0.3 → the latest release (unless they sit on a shared dispatch chain, which
+keeps them in `ARXMLWriter`). Release-specific classes override the
 same `readXxx` / `writeXxx` method for the members that differ:
 
 - `armodel.parser.arxml_parser_r23_11.ARXMLParserR23_11`
@@ -260,16 +262,17 @@ ARXMLWriterFactory.save("output.arxml", document)   # picks the writer from the 
 
 `ARXMLParserFactory.load()` keeps XSD validation: `_validateARXML` still validates the bytes against the
 schema detected from the file. An unknown or missing release falls back to the base
-(R23-11) parser and, for writing, `ARXMLWriterFactory` falls back by release order:
-at or after R23-11 uses `ARXMLWriterR23_11`, at or after 4.3.1 uses
-`ARXMLWriterR4_3_1`, and older releases use `ARXMLWriterR4_0_3`. Legacy 2.x/3.x
+(R23-11) parser and, for writing, `ARXMLWriterFactory` falls back flat to
+`ARXMLWriterR4_0_3` — one warning for a declared-but-unmapped release, silent
+when no release is known. Legacy 2.x/3.x
 documents are validated against the bundled R3.2.3 schema with their namespace
 rewritten; schema mismatch errors are reported as warnings because legacy files may
 omit optional-in-practice `DEST` attributes. The release/XSD map lives in
-`src/armodel/release.py` and covers every release through R26-11; a release that ships
-only newer XSDs (no parser/writer override module) is loaded by the base parser and
-written by the release-order fallback writer, i.e. the union model minus that
-release's own overrides.
+`src/armodel/release.py` and covers every release through R26-11; every release
+registered there has a dedicated writer class (the `ARXMLWriterR…` shells below
+`BaseARXMLWriterR4x` / `BaseARXMLWriterLegacy`), so the fallback writer only
+serves a release that is declared but not registered, or documents with no
+release at all.
 At save time, `ARXMLWriter.save()` treats an explicitly set `writer.release` as authoritative: when it differs from the document release, it warns and selects `xsi:schemaLocation` from the writer release so the declared schema matches the writer class's serialization behaviour. Factory-created writers get their release from the document, so normally the two agree.
 Spec corpora are discovered from `autosar/<release>/`
 (`markdown/`, `pdf/`, `xsd/`), and the bundled validation schemas mirror them under

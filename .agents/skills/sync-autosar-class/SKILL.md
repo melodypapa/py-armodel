@@ -1,11 +1,11 @@
 ---
 name: sync-autosar-class
-description: Use when syncing or extending an AUTOSAR model class in py-armodel against its PDF/XSD spec — e.g. the user says sync a class, implement a class to spec, add reader or writer coverage, update the class checklist, sync docstrings to the PDF, resume an interrupted sync, confirm a batch of synced classes (batch 9b), or works on any class under src/armodel/models/M2/AUTOSARTemplates. Do not use for non-AUTOSAR code or refactors with no spec change.
+description: Use when syncing or extending an AUTOSAR model class in py-armodel against its PDF/XSD spec — e.g. the user says sync a class, implement a class to spec, add reader or writer coverage, update the class checklist, sync docstrings to the PDF, resume an interrupted sync, confirm a batch of synced classes (batch 9b), or works on any class under src/armodel/models/M2/AUTOSARTemplates. Also use when adding or maintaining a per-AUTOSAR-release writer or parser (new release support, writer override placement, factory registration) or resolving an XSD validation gate failure. Do not use for non-AUTOSAR code or refactors with no spec change.
 author: melodypapa
 repository: https://github.com/melodypapa/py-armodel
 license: MIT
 metadata:
-  version: "1.14.0"
+  version: "1.15.0"
   keywords:
     - AUTOSAR
     - model-class
@@ -14,6 +14,8 @@ metadata:
     - checklist
     - reader
     - writer
+    - release-writer
+    - XSD-gate
     - py-armodel
 ---
 
@@ -67,10 +69,14 @@ the detail — do not re-derive it here.
 ## When to use / NOT to use
 
 **Use** when syncing, implementing, or extending a model class under
-`src/armodel/models/M2/AUTOSARTemplates/` against its PDF spec table.
+`src/armodel/models/M2/AUTOSARTemplates/` against its PDF spec table; and for
+release-writer plumbing — adding or maintaining a per-release writer/parser,
+placing a writer override, registering a release, or resolving an XSD
+validation gate failure (Rules 0027, 0030, 0036, 0039, 0040).
 
-**Not for:** non-AUTOSAR classes; reader/writer-only refactors with no spec change;
-trivial edits that don't touch the class's spec contract.
+**Not for:** non-AUTOSAR classes; reader/writer-only refactors with no spec
+change and no release/validation scope; trivial edits that don't touch the
+class's spec contract.
 
 ## Phase 0 — Discovery & Class Closure (Rule 0016)
 
@@ -264,7 +270,7 @@ as each step finishes (*Rule 0018*).
 | **3** | **Implement the model class** | 0001 (§§1.6, 1.8, 1.10), 0003, 0004, 0005, 0008, 0009, 0010, 0011, 0020, 0021, 0022, 0028 | **Green** |
 | 4 | Sync descriptions/comments — **wipe all old docstrings**, rewrite from markdown; add per-literal enum release provenance | 0011, 0012 (§§2–4; the tails rule 0012.2.5.3 keeps a `Tags:` tail verbatim) | — |
 | **5** | **Write the reader/writer round-trip test** | 0006, 0025 | **Red** |
-| **6** | **Update the parser (reader) & writer** | 0001 (§1.7), 0013, 0025, 0027, 0029, 0030, 0031, 0032, 0033, 0034, 0035, 0036, 0037, 0038 | **Green** |
+| **6** | **Update the parser (reader) & writer** | 0001 (§1.7), 0013, 0025, 0027, 0029, 0030, 0031, 0032, 0033, 0034, 0035, 0036, 0037, 0038, 0039, 0040 | **Green** |
 | 7 | Update checklist comment (`# Spec:` + rows; **marker deferred to 9b**) | 0002, 0023, 0024 | — |
 | 8 | Deviations ⇒ no `# Spec verified:` stamp | 0001 (§1.9), 0012 (§1), 0014 | — |
 | 9 | Verify (9a) + confirm (9b) ⇒ **write `# Spec verified:`** | 0006, 0022, 0026 (batch/deferred 9b) | — |
