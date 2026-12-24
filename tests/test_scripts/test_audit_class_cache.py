@@ -31,7 +31,7 @@ def corpus_root(tmp_path, monkeypatch):
         path.parent.mkdir(parents=True)
         path.write_text(text, encoding="utf-8")
     monkeypatch.setattr(MODULE, "_REPO_ROOT", tmp_path)
-    monkeypatch.setattr(MODULE, "AUDIT_CACHE_FILE", tmp_path / ".audit_class_cache.json")
+    monkeypatch.setattr(MODULE, "AUDIT_CACHE_FILE", tmp_path / ".cache" / "audit_class_cache.json")
     monkeypatch.setattr(MODULE, "_corpora", lambda: ("R23-11", "R4.3.1"))
     MODULE._corpus_fingerprint.cache_clear()
     MODULE._source_fingerprint.cache_clear()
@@ -76,10 +76,12 @@ class TestCacheMechanics:
         assert MODULE._cache_read("corpus") is None
 
     def test_rejects_wrong_version(self, corpus_root):
-        MODULE.AUDIT_CACHE_FILE.write_text(json.dumps({"version": 999, "corpus_fingerprint": MODULE._corpus_fingerprint(), "data": {"x": 1}}), encoding="utf-8")
+        MODULE.AUDIT_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        MODULE.AUDIT_CACHE_FILE.write_text(json.dumps({"version": 999, "fingerprints": {"corpus": MODULE._corpus_fingerprint()}, "data": {"corpus": {"x": 1}}}), encoding="utf-8")
         assert MODULE._cache_read("corpus") is None
 
     def test_survives_corrupt_file_and_heals(self, corpus_root):
+        MODULE.AUDIT_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
         MODULE.AUDIT_CACHE_FILE.write_text("{not json", encoding="utf-8")
         assert MODULE._cache_read("corpus") is None
         MODULE._cache_merge("corpus", "spec_tables", {"R23-11": {}})
@@ -88,8 +90,15 @@ class TestCacheMechanics:
     def test_write_is_atomic(self, corpus_root):
         MODULE._cache_merge("corpus", "spec_tables", {"R23-11": {}})
         assert MODULE._cache_read("corpus") is not None
-        leftovers = [p.name for p in corpus_root.iterdir() if p.name.endswith(".tmp")]
+        cache_dir = corpus_root / ".cache"
+        leftovers = [p.name for p in cache_dir.iterdir() if p.name.endswith(".tmp")]
         assert leftovers == []
+
+    def test_write_creates_missing_cache_dir(self, corpus_root):
+        cache_dir = corpus_root / ".cache"
+        assert not cache_dir.exists()
+        MODULE._cache_merge("corpus", "spec_tables", {"R23-11": {}})
+        assert (cache_dir / "audit_class_cache.json").is_file()
 
     def test_disabled_cache_reads_nothing(self, corpus_root, monkeypatch):
         MODULE._cache_merge("corpus", "spec_tables", {"R23-11": {}})

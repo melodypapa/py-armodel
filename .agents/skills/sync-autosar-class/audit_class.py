@@ -275,10 +275,11 @@ XSD_NS = "{http://www.w3.org/2001/XMLSchema}"
 # persistent corpus-index cache. The spec-table builders otherwise re-read every
 # markdown corpus file per process (~1.4 GB across releases); the cache persists
 # their indexes in `.audit_class_cache.json` (gitignored, sibling of the
-# `.pdf_table_cache.json` precedent) keyed by a cheap mtime+size fingerprint.
+# `.cache/` sibling of the pdf_page.py index) keyed by a cheap mtime+size
+# fingerprint.
 # --------------------------------------------------------------------------- #
 
-AUDIT_CACHE_FILE = _REPO_ROOT / ".audit_class_cache.json"
+AUDIT_CACHE_FILE = _REPO_ROOT / ".cache" / "audit_class_cache.json"
 _CACHE_VERSION = 2
 _cache_enabled = True
 _INDEXES: Dict[str, object] = {}
@@ -347,6 +348,7 @@ def _cache_merge(domain: str, kind: str, payload: object) -> None:
     raw["data"] = data
     tmp = AUDIT_CACHE_FILE.with_name(AUDIT_CACHE_FILE.name + ".tmp")
     try:
+        tmp.parent.mkdir(parents=True, exist_ok=True)
         tmp.write_text(json.dumps(raw), encoding="utf-8")
         os.replace(tmp, AUDIT_CACHE_FILE)
     except OSError:
