@@ -87,7 +87,11 @@ def test_base_writer_method_with_empty_input(method, args):
 
 
 def _make_instance(class_name):
-    klass = getattr(importlib.import_module("armodel.writer.base.arxml_writer"), class_name)
+    klass = None
+    for module_name in ("armodel.writer.base.arxml_writer", "armodel.writer.r4x.base_arxml_writer_r4x"):
+        klass = getattr(importlib.import_module(module_name), class_name, None)
+        if klass is not None:
+            break
     sig = inspect.signature(klass.__init__)
     args = []
     for param in list(sig.parameters.values())[1:]:
@@ -129,6 +133,19 @@ def _make_instance(class_name):
         ("writeChapterOrMsrQuery", "ChapterOrMsrQuery", 0),
         ("writeClientServerAnnotation", "ClientServerAnnotation", 0),
         ("setConditionByFormula", "ConditionByFormula", 1),
+        ("setSubElementRef", "ApplicationCompositeDataTypeSubElementRef", 0),
+        ("writeAliasNameAssignment", "AliasNameAssignment", 0),
+        ("writeAssignNad", "AssignNad", 0),
+        ("writeEcucParameterDerivationFormula", "EcucParameterDerivationFormula", 0),
+        ("writeLinConfigurationEntry", "AssignNad", 0),
+        ("writeMcDataInstance", "McDataInstance", 0),
+        ("writeMcParameterElementGroup", "McParameterElementGroup", 0),
+        ("writeMcSwEmulationMethodSupport", "McSwEmulationMethodSupport", 0),
+        ("writeRVariableInAtomicSwcInstanceRef", "RVariableInAtomicSwcInstanceRef", 0),
+        ("writeTDEventModeDeclaration", "TDEventModeDeclaration", 0),
+        ("writeTDEventOperation", "TDEventOperation", 0),
+        ("writeTDEventSwcInternalBehavior", "TDEventSwcInternalBehavior", 0),
+        ("writeTDEventVariableDataPrototype", "TDEventVariableDataPrototype", 0),
         ("writeDependencyOnArtifact", "DependencyOnArtifact", 0),
         ("writeDocumentationContext", "DocumentationContext", 0),
         ("writeEcuPartition", "EcuPartition", 0),

@@ -31,8 +31,9 @@ ROOT = Path(__file__).resolve().parent.parent
 MODELS_DIR = ROOT / "src" / "armodel" / "models"
 PARSER_PATH = ROOT / "src" / "armodel" / "parser" / "arxml_parser.py"
 WRITER_PATHS = (
-    ROOT / "src" / "armodel" / "writer" / "arxml_writer.py",
-    ROOT / "src" / "armodel" / "writer" / "base_arxml_writer_r4x.py",
+    ROOT / "src" / "armodel" / "writer" / "base" / "arxml_writer.py",
+    ROOT / "src" / "armodel" / "writer" / "legacy" / "base_arxml_writer_legacy.py",
+    ROOT / "src" / "armodel" / "writer" / "r4x" / "base_arxml_writer_r4x.py",
 )
 CORPORA = [
     ("R23-11", ROOT / "autosar" / "R23-11" / "markdown"),

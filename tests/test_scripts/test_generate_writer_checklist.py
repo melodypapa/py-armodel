@@ -1,6 +1,7 @@
 """Tests for the generated ARXML writer model checklist."""
 
 import ast
+import re
 from pathlib import Path
 
 from scripts import generate_writer_checklist as generator
@@ -59,11 +60,17 @@ def test_model_class_uses_annotation_and_preserves_reference_types():
     assert any(row[2] == "`RefType`" for row in rows)
 
 
-def test_base_holds_only_4_0_3_xsd_content():
+def test_base_holds_only_4_0_3_to_latest_class_writers():
     base = generator._writer_methods(generator.BASE_PATH, "BaseARXMLWriterR4x")
-    for row in generator.build_rows():
-        if row[1].strip("`()") in base:
-            assert row[4] == "4.0.3"
+    table = (REPO_ROOT / "docs/plan/writer/version-writer-class-table.md").read_text(encoding="utf-8")
+    allowed = set()
+    for line in table.splitlines():
+        if not line.startswith("| G"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) > 7 and cells[5] == "4.0.3" and cells[6] == "R26-11":
+            allowed.update(re.findall(r"`(\w+)\(\)`", cells[7]))
+    assert set(base) <= allowed
 
 
 def test_validate_detects_a_stale_status(tmp_path):

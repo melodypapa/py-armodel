@@ -225,7 +225,7 @@ Four tools open `arxml_writer.py` by path and would otherwise see only half of t
 
 Not part of this work; proposed for the skill's own process:
 
-- A new writer method for a class the 4.0.3 XSD defines goes into `base_arxml_writer_r4x.py`; any other goes into `arxml_writer.py`.
+- A new writer method for a class declared from 4.0.3 through the latest 4.x release (R26-11), absent from 2.x/3.x and not on a shared call path, goes into `base_arxml_writer_r4x.py`; 2.x/3.x-only methods go into `legacy/base_arxml_writer_legacy.py`, and everything else goes into `arxml_writer.py`.
 - Writer tests construct `ARXMLWriterR4_0_3()`.
 
 ## Delivery

@@ -58,6 +58,18 @@ def _ticks(releases, **spans):
     return tuple(result)
 
 
+def _cells(**spans):
+    """One cell per writer column; every keyword names a cell value and the inclusive ``first:last`` ranges that carry it."""
+    result = [generator.NONE] * len(generator.VERSION_WRITERS)
+    writer_releases = [release for release, _leaf in generator.VERSION_WRITERS]
+    for value, ranges in spans.items():
+        for item in ranges:
+            first, last = item.split(":")
+            for index in range(writer_releases.index(first), writer_releases.index(last) + 1):
+                result[index] = value
+    return tuple(result)
+
+
 def _declared(path):
     names = set()
     for node in ET.parse(str(path)).getroot():
@@ -86,8 +98,8 @@ def test_render_is_deterministic():
 
 def test_columns_follow_the_writer_factory():
     releases = [release for release, _leaf in generator.VERSION_WRITERS]
-    # 3.0.0 is a factory alias for the 3.0.7 schema, not a release of its own.
-    assert set(ARXMLWriterFactory._WRITERS) - set(releases) == {"3.0.0"}
+    # 3.0.0 and 4.1.0 have factory writers but no bundled XSD of their own.
+    assert set(ARXMLWriterFactory._WRITERS) - set(releases) == {"3.0.0", "4.1.0"}
     assert releases == sorted(releases, key=AUTOSARRelease.RELEASES.index)
     chains = generator.writer_chains()
     assert list(chains) == releases
@@ -109,8 +121,7 @@ def test_cells_name_the_defining_writer_class_or_a_state(rows):
     owners = {name for cell in cells for name in cell.split(" / ")} - set(generator.SPECIAL_CELLS)
     assert owners <= {name for chain in chains.values() for name in chain}
     assert "BaseARXMLWriterLegacy" in owners
-    # BaseARXMLWriterR4x is an empty base: no cell names it after the move.
-    assert "BaseARXMLWriterR4x" not in owners
+    assert "BaseARXMLWriterR4x" in owners
 
 
 def test_every_release_folder_is_read_once_oldest_first(schemas, releases):
@@ -242,14 +253,18 @@ def test_support_lifecycle_examples(by_name, releases):
     assert by_name["HwPin"].support == _ticks(releases, TICK=["2.0:R26-11"])
     assert by_name["DateTime"].support == ("",) * len(releases)
     nm_cluster = by_name["NmCluster"]
-    assert (nm_cluster.xsd_kind, nm_cluster.first, nm_cluster.cells) == ("abstract", "4.0.3", ("—",) * 18 + ("ARXMLWriter", "ARXMLWriterR4_3_1", "ARXMLWriterR23_11"))
+    assert (nm_cluster.xsd_kind, nm_cluster.first, nm_cluster.cells) == (
+        "abstract",
+        "4.0.3",
+        _cells(BaseARXMLWriterR4x=("4.0.3:4.3.0", "4.4.0:R26-11"), ARXMLWriterR4_3_1=("4.3.1:4.3.1",), ARXMLWriterR23_11=("R23-11:R23-11",)),
+    )
 
 
 def test_xsd_lifecycle_examples(by_name, releases):
     can_cluster = by_name["CanCluster"]
     assert (can_cluster.xsd_name, can_cluster.xsd_kind, can_cluster.model_kind, can_cluster.first, can_cluster.last) == ("`CAN-CLUSTER`", "class", "class", "3.0.1", "R26-11")
     xcp_pdu = by_name["XcpPdu"]
-    assert (xcp_pdu.first, xcp_pdu.last, xcp_pdu.cells) == ("4.0.3", "4.1.3", ("—",) * 18 + ("ARXMLWriter", "removed", "removed"))
+    assert (xcp_pdu.first, xcp_pdu.last, xcp_pdu.cells) == ("4.0.3", "4.1.3", _cells(ARXMLWriter=("4.0.3:4.1.3",), removed=("4.2.1:R26-11",)))
     ar_object = by_name["ARObject"]
     assert (ar_object.xsd_kind, ar_object.first, ar_object.cells) == (
         "abstract",
@@ -257,7 +272,7 @@ def test_xsd_lifecycle_examples(by_name, releases):
         tuple("AbstractARXMLWriter" if ar_object.support[releases.index(release)] == generator.TICK else "—" for release, _leaf in generator.VERSION_WRITERS),
     )
     feature = by_name["SwcSupportedFeature"]
-    assert (feature.first, feature.cells) == ("4.3.0", ("—",) * 19 + ("no writer method", "no writer method"))
+    assert (feature.first, feature.cells) == ("4.3.0", _cells(**{"no writer method": ("4.3.0:R26-11",)}))
 
 
 def test_supported_classes_by_version_summarize_the_support_table(document, releases, rows):
@@ -325,7 +340,7 @@ def test_a_class_is_removed_only_when_its_own_declaration_says_so(schemas, relea
         for key, (_name, removed) in item.declarations["complexType"].items():
             if key in item.declarations["group"]:
                 assert item.declarations["group"][key][1] == removed
-    assert by_name["EcucCommonAttributes"].cells == ("—",) * 18 + ("ARXMLWriter",) * 3
+    assert by_name["EcucCommonAttributes"].cells == _cells(BaseARXMLWriterR4x=("4.0.3:R26-11",))
     assert by_name["EcucCommonAttributes"].support == _ticks(releases, TICK=["4.0.3:R26-11"])
 
 
@@ -346,7 +361,7 @@ def test_classes_no_xsd_declares(by_name, releases):
 def test_non_contiguous_presence_is_listed(by_name, document):
     gaps = {name: (first, missing) for name, first, missing in generator.non_contiguous_rows()}
     assert gaps["LinSlaveConfig"] == ("3.2.2", "`4.0.3` (absent)")
-    assert by_name["LinSlaveConfig"].cells == ("—",) * 16 + ("ARXMLWriter", "ARXMLWriter", "—", "ARXMLWriterR4_3_1", "ARXMLWriter")
+    assert by_name["LinSlaveConfig"].cells == _cells(ARXMLWriter=("3.2.2:3.2.3", "4.1.1:4.3.0", "4.4.0:R26-11"), ARXMLWriterR4_3_1=("4.3.1:4.3.1",))
     assert gaps["ARObject"][0] == "3.0.4"
     assert "`3.0.5` (absent)" in gaps["ARObject"][1] and "`3.1.2` (absent)" not in gaps["ARObject"][1]
     assert len(_table(document, "### Non-contiguous XSD presence")) == len(gaps) + 1
@@ -357,10 +372,10 @@ def test_method_names_are_matched_like_the_xsd_names(by_name):
     assert by_name["ECUMapping"].methods == "`writeEcuMapping()`"
     any_instance_ref = by_name["AnyInstanceRef"]
     assert any_instance_ref.methods == "`setAnyInstanceRef()`"
-    assert any_instance_ref.cells == ("—",) * 18 + ("ARXMLWriter",) * 3
+    assert any_instance_ref.cells == _cells(BaseARXMLWriterR4x=("4.0.3:R26-11",))
     # The two classes exclusive to 3.x are written by the new sibling base.
     for name in ("ConfigReferenceValue", "ModuleConfiguration"):
-        assert by_name[name].cells == ("BaseARXMLWriterLegacy",) * 18 + ("—",) * 3
+        assert by_name[name].cells == _cells(BaseARXMLWriterLegacy=("2.0:3.2.3",))
 
 
 def test_model_kind_comes_from_the_model_bases(by_name):
@@ -374,8 +389,8 @@ def test_validate_detects_a_stale_cell(tmp_path):
     path = tmp_path / "table.md"
     path.write_text(generator.render_document(), encoding="utf-8")
     assert generator.validate(path)[0]
-    live = "| AbstractARXMLWriter | AbstractARXMLWriter | AbstractARXMLWriter |"
-    stale = "| ARXMLWriter | AbstractARXMLWriter | AbstractARXMLWriter |"
+    live = "| AbstractARXMLWriter | — | — | — | — | AbstractARXMLWriter |"
+    stale = "| ARXMLWriter | — | — | — | — | AbstractARXMLWriter |"
     assert path.read_text(encoding="utf-8").count(live) == 1
     path.write_text(path.read_text(encoding="utf-8").replace(live, stale, 1), encoding="utf-8")
     ok, message = generator.validate(path)

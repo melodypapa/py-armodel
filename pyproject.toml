@@ -116,6 +116,7 @@ ignore = ["E501"]
 # The ARXML writer imports model types in a deliberate order to match the parser's
 # expectations, so import sorting (I001) and E402 checks are disabled.
 "src/armodel/writer/base/arxml_writer.py" = ["I001", "E402"]
+"src/armodel/writer/r4x/base_arxml_writer_r4x.py" = ["I001", "E402"]
 # The ARXML parser similarly uses deliberate import ordering.
 "src/armodel/parser/arxml_parser.py" = ["I001", "E402"]
 
@@ -133,7 +134,7 @@ replace-imports-with-any = ["lxml.**"]
 redundant-cast = "warn"
 
 [[tool.ty.overrides]]
-include = ["src/armodel/writer/base/arxml_writer.py"]
+include = ["src/armodel/writer/base/arxml_writer.py", "src/armodel/writer/r4x/base_arxml_writer_r4x.py"]
 
 [tool.ty.overrides.rules]
 missing-attribute = "ignore"

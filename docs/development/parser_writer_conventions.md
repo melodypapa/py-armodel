@@ -1,6 +1,6 @@
 # Parser/Writer Naming Conventions
 
-Source of truth: `src/armodel/parser/arxml_parser.py` (1966 methods), `src/armodel/writer/base/arxml_writer.py` (1978 methods), their dispatch tables `src/armodel/writer/base/writer_dispatch.py`, and their abstract bases `parser/abstract_arxml_parser.py` / `writer/abstract_arxml_writer.py`. Statistics and deviations below were derived from a static scan of the current tree.
+Source of truth: `src/armodel/parser/arxml_parser.py` (1966 methods), `src/armodel/writer/base/arxml_writer.py` (1978 methods), and their abstract bases `parser/abstract_arxml_parser.py` / `writer/abstract_arxml_writer.py`. Statistics and deviations below were derived from a static scan of the current tree.
 
 ## 1. Method-Naming Matrix
 
@@ -140,9 +140,9 @@ Mirror image of the writer: `readC(element, instance)` calls `readIdentifiable` 
 
 ### 3.3 Polymorphic dispatch
 
-- **Writer**: class-to-writer registry tables in [writer_dispatch.py](../../src/armodel/writer/base/writer_dispatch.py) (`AR_PACKAGE_ELEMENT_WRITERS`, `AR_PACKAGE_ELEMENT_REST_WRITERS`, `DIAGNOSTIC_ELEMENT_WRITERS`) map model classes to `write<Cls>` method names. `_dispatchWriter` walks `type(ar_element).__mro__` to find the most-derived registered class and invokes the mapped method; unknown types hit `notImplemented` (warning, not exception). `AbstractARXMLWriter.writeModuleConfiguration` provides a `notImplemented` default for the legacy-only `ModuleConfiguration` entry; `BaseARXMLWriterLegacy.writeModuleConfiguration` replaces it through normal Python method resolution, so no string probes or class-name prefix checks are needed in the dispatcher.
+- **Writer**: `writeARPackageElement`, `writeARPackageElementRest` and `writeDiagnosticElement` in [arxml_writer.py](../../src/armodel/writer/base/arxml_writer.py) dispatch through `isinstance` branches that call `self.write<Cls>(element, ar_element)` directly; unknown types hit `notImplemented` (warning, not exception). `AbstractARXMLWriter.writeModuleConfiguration` provides a `notImplemented` default for the legacy-only `ModuleConfiguration` entry; `BaseARXMLWriterLegacy.writeModuleConfiguration` replaces it through normal Python method resolution.
 - **Parser**: XML tag-name dispatch that mirrors the writer branch-for-branch — `readEcuInstanceCommControllers`, coupling ports, communication connectors ([parser](../../src/armodel/parser/arxml_parser.py)), and the `ARPackage` element reader. Unknown tags hit `notImplemented`.
-- **Symmetry requirement**: every registry entry in a writer dispatch table must have a tag-name counterpart in the parser, and vice versa. Adding a `write<Cls>` method for a packageable element without the matching parser tag branch (or removing one side) breaks round-trip parity.
+- **Symmetry requirement**: every `isinstance` branch in a writer dispatcher must have a tag-name counterpart in the parser, and vice versa. Adding a `write<Cls>` method for a packageable element without the matching parser tag branch (or removing one side) breaks round-trip parity.
 
 ### 3.4 Audit result (2026-08-29; dispatch tables refreshed 2026-12-23)
 
@@ -246,9 +246,7 @@ same `readXxx` / `writeXxx` method for the members that differ:
 - `armodel.parser.arxml_parser_r23_11.ARXMLParserR23_11`
 - `armodel.parser.arxml_parser_r4_3_1.ARXMLParserR4_3_1`
 - `armodel.writer.legacy.arxml_writer_r2_0.ARXMLWriterR2_0` … `armodel.writer.legacy.arxml_writer_r3_2_3.ARXMLWriterR3_2_3`
-- `armodel.writer.r4x.arxml_writer_r4_0_3.ARXMLWriterR4_0_3`
-- `armodel.writer.r4x.arxml_writer_r23_11.ARXMLWriterR23_11`
-- `armodel.writer.r4x.arxml_writer_r4_3_1.ARXMLWriterR4_3_1`
+- `armodel.writer.r4x.arxml_writer_r4_0_3.ARXMLWriterR4_0_3` … `armodel.writer.r4x.arxml_writer_r26_11.ARXMLWriterR26_11` (one per release; only `ARXMLWriterR4_3_1` and `ARXMLWriterR23_11` currently override methods)
 
 The release normally comes from the ARXML document's `xsi:schemaLocation` (or `setARRelease()`).
 Use the factories:
@@ -290,12 +288,23 @@ writer method shared across releases. `BaseARXMLWriterLegacy` and
 `BaseARXMLWriterR4x` are siblings below it: the first holds the 13 writer methods
 for the legacy classes that exist only in AUTOSAR 2.0–3.2.3 (the ECUC value and
 container family, `ModuleConfiguration` and `ConfigReferenceValue`), the second
-currently holds no methods of its own. The concrete writers inherit one of the two bases; `ARXMLWriterR4_3_1` and
+holds 361 writer methods for classes whose XSD span is 4.0.3 → R26-11 and that are
+not on a shared call path. The concrete writers inherit one of the two bases; `ARXMLWriterR4_3_1` and
 `ARXMLWriterR23_11` add only overrides that drop members removed by their XSD.
 
-A new writer method for a class declared only by a 2.x/3.x XSD goes into
-`src/armodel/writer/legacy/base_arxml_writer_legacy.py`. Every shared or later-release
-method goes into `src/armodel/writer/base/arxml_writer.py`. Writer tests construct
+Placement of a new writer method follows the class's XSD span:
+
+- declared only by a 2.x/3.x XSD → `src/armodel/writer/legacy/base_arxml_writer_legacy.py`;
+- declared from 4.0.3 through the latest 4.x release (R26-11), absent from 2.x/3.x,
+  and not reachable from `ARXMLWriter` or `BaseARXMLWriterLegacy` →
+  `src/armodel/writer/r4x/base_arxml_writer_r4x.py`;
+- everything else, including shared helpers and classes introduced after 4.0.3 →
+  `src/armodel/writer/base/arxml_writer.py`.
+
+Because `ARXMLWriter` is the parent of both sibling bases, a method that `ARXMLWriter`
+or `BaseARXMLWriterLegacy` calls (directly or through the `isinstance` dispatch
+chains in `writeARPackageElement`, `writeARPackageElementRest` and
+`writeDiagnosticElement`) must stay in `arxml_writer.py`. Writer tests construct
 `ARXMLWriterR4_0_3()` or, for a legacy method, an `ARXMLWriterR2_*` or `ARXMLWriterR3_*` leaf.
 
 All 2.x and 3.x releases are registered in `ARXMLWriterFactory`, but their schemas
