@@ -16,6 +16,9 @@ def _reset_caches() -> None:
     for value in vars(MODULE).values():
         if callable(value) and hasattr(value, "cache_clear"):
             value.cache_clear()
+    # the registry (and its disk persistence) is not an lru_cache — synthetic
+    # MODELS_DIR trees must not be served stale real-tree indexes
+    MODULE._INDEXES.clear()
 
 
 def _count_parses(monkeypatch) -> List[str]:
@@ -44,6 +47,7 @@ class TestAbstractClassIndex:
     def test_concrete_subtypes_of_the_hierarchy_root_parse_the_tree_a_bounded_number_of_times(self, tmp_path, monkeypatch):
         count = 12
         monkeypatch.setattr(MODULE, "MODELS_DIR", _subclass_tree(tmp_path, count))
+        monkeypatch.setattr(MODULE, "AUDIT_CACHE_FILE", tmp_path / "no-cache.json")
         parses = _count_parses(monkeypatch)
         _reset_caches()
         concrete = MODULE._concrete_subtypes("ARObject", MODULE._model_base_map())
@@ -78,6 +82,7 @@ class TestAbstractClassIndex:
             encoding="utf-8",
         )
         monkeypatch.setattr(MODULE, "MODELS_DIR", package)
+        monkeypatch.setattr(MODULE, "AUDIT_CACHE_FILE", tmp_path / "no-cache.json")
         _reset_caches()
         base_map = MODULE._model_base_map()
         verdicts: List[Tuple[str, bool]] = [(name, MODULE._is_abstract_class(name, base_map)) for name in ("Guarded", "Marked", "Plain", "NotInTree")]

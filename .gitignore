@@ -84,8 +84,8 @@ coverage_*.xml
 uv.lock
 .codebuddy
 .workbuddy
-# pdf_page.py per-PDF table cache
-.pdf_table_cache.json
+# local tool caches (pdf_page.py per-PDF table index, audit_class.py corpus index)
+.cache/
 .zcodeignore
 .zcode
 .venv

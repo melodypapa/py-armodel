@@ -29,7 +29,7 @@ import re
 import sys
 
 _REPO_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")
-CACHE_FILE = os.path.join(_REPO_ROOT, ".pdf_table_cache.json")
+CACHE_FILE = os.path.join(_REPO_ROOT, ".cache", "pdf_table_cache.json")
 AUTOSAR_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "autosar")
 
 # pypdf extracts typographic ligatures from the PDFs (e.g. "ConﬁgurationVariant"
@@ -85,6 +85,7 @@ def load_cached_index():
 
 def save_cached_index(index):
     try:
+        os.makedirs(os.path.dirname(CACHE_FILE), exist_ok=True)
         json.dump(index, open(CACHE_FILE, "w", encoding="utf-8"), indent=1)
     except OSError:
         pass
