@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 912 | 46.2% |
+| [x] Done | 913 | 46.2% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 935 | 47.3% |
-| [ ] Implemented | 86 | 4.4% |
+| [ ] Implemented | 85 | 4.3% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 26 | 1.3% |
 
@@ -149,7 +149,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BinaryManifestResourceDefinition`                      | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `BindingTimeEnum`                                       | R23-11               | [x] Done    | 53bf180881                               | Group8           |
 | `BlockState`                                            | R23-11               | [ ] Deferred| N/A                                      | Group36          |
-| `BlueprintFormula`                                      | R23-11               | [ ] Implemented| 6d8ace0288                               | Group8           |
+| `BlueprintFormula`                                      | R23-11               | [x] Done    | 6d8ace0288                               | Group8           |
 | `BlueprintGenerator`                                    | R23-11               | [x] Done    | 246fc98452                               | Group8           |
 | `BlueprintMapping`                                      | R23-11               | [x] Done    | a6fa7b8c18                               | Group8           |
 | `BlueprintMappingSet`                                   | R23-11               | [x] Done    | aec046b9cc                               | Group1           |
