@@ -1,11 +1,11 @@
 ---
 name: sync-autosar-class
-description: Use when syncing or extending an AUTOSAR model class in py-armodel against its PDF/XSD spec — e.g. the user says sync a class, implement a class to spec, add reader or writer coverage, update the class checklist, sync docstrings to the PDF, resume an interrupted sync, confirm a batch of synced classes (batch 9b), or works on any class under src/armodel/models/M2/AUTOSARTemplates. Also use when adding or maintaining a per-AUTOSAR-release writer or parser (new release support, writer override placement, factory registration) or resolving an XSD validation gate failure. Do not use for non-AUTOSAR code or refactors with no spec change.
+description: Use when syncing or extending an AUTOSAR model class in py-armodel against its PDF/XSD spec — e.g. the user says sync a class, implement a class to spec, add reader or writer coverage, update the class checklist, sync docstrings to the PDF, resume an interrupted sync, confirm a batch of synced classes (batch 9b), or works on any class under src/armodel/models/M2/AUTOSARTemplates. Also use when adding or maintaining a per-AUTOSAR-release writer or parser (new release support, writer override placement, factory registration, accessor-override abstractness), or resolving an XSD validation gate failure. Do not use for non-AUTOSAR code or refactors with no spec change.
 author: melodypapa
 repository: https://github.com/melodypapa/py-armodel
 license: MIT
 metadata:
-  version: "1.15.0"
+  version: "1.16.0"
   keywords:
     - AUTOSAR
     - model-class
@@ -253,7 +253,7 @@ round-trip) certifies a class as reviewed.
 | page-number script | `python .agents/skills/sync-autosar-class/pdf_page.py <ClassName>` — **the only way to get `p.NN`**; scans all `autosar/<release>/pdf/*.pdf` and prints `<release>/<pdf> \| Table N.M: <ClassName> \| p.<page>`. Flags (`--pdf`, `--root DIR` repeatable for external PDF corpora, `--table`, `--refresh`) and the cached index are documented in `--help`. Use it in Steps 1/4 whenever the `# Spec:` line needs `p.NN`. It normalizes PDF ligatures (U+FB00–U+FB06) in extracted captions; if it still reports no hit, do a direct pypdf caption scan before citing a markdown line (Rule 0002 — a markdown-line citation is valid only when the PDF caption is genuinely absent) |
 | deviation records | `docs/examples/method_deviation_by_class.md` (format in *Rule 0014*) |
 | XSD ground truth | the synced release's bundled schema: `src/armodel/validation/schemas/<release>/*.xsd` (all bundled releases are listed in `src/armodel/release.py`; e.g. R23-11 → `AUTOSAR_00052.xsd`, R26-11 → `AUTOSAR_00055.xsd`) |
-| **pre-stamp audit script** | `python .agents/skills/sync-autosar-class/audit_class.py <ClassName> [<ClassName> ...]` — the mechanical 9a gate: it runs 28 checks (BLOCK, ROWS, BASE, MEMBER, CREATE, TREF, NAME, TYPE-COMMENT, DOC, DOCTAIL, SPACING, SPECLINE, CITATION, SPEC-BASE, XSD-BASE, LOCATION, STAMP, PREFIX, PAIRING, PARENT, DISPATCH, KEYED, KEYCOUNT, WRITE-ORDER, XSD-MEMBERS, XSD-REMOVED, VERSION, PATTERN) plus the status codes `PARSE`/`FIND`. `--help` prints every check with its rule; the Rule 0006.1 table maps each check to the step a failure sends you back to. `--all` sweeps the tree, `--file` narrows the search, `--json` is machine-readable. Exits 1 on any `FAIL`. `WARN` and `INFO` lines never fail the run, but every audit `WARN` line and every `INFO` hand-off (it carries "by hand" or "9b eye check") must be answered in the 9b ask (*Rule 0006.1*); an `INFO` that is not a hand-off is a state note and needs nothing. **Run it at Step 7 and again at 9a; for a batch or deferred 9b it is one part of the class-scoped battery re-run over every row before the ask** (*Rules 0024–0026*) |
+| **pre-stamp audit script** | `python .agents/skills/sync-autosar-class/audit_class.py <ClassName> [<ClassName> ...]` — the mechanical 9a gate: it runs 29 checks (BLOCK, ROWS, BASE, MEMBER, CREATE, TREF, NAME, TYPE-COMMENT, DOC, DOCTAIL, SPACING, SPECLINE, CITATION, SPEC-BASE, XSD-BASE, LOCATION, STAMP, PREFIX, PAIRING, PARENT, DISPATCH, ABS, KEYED, KEYCOUNT, WRITE-ORDER, XSD-MEMBERS, XSD-REMOVED, VERSION, PATTERN) plus the status codes `PARSE`/`FIND`. `--help` prints every check with its rule; the Rule 0006.1 table maps each check to the step a failure sends you back to. `--all` sweeps the tree, `--file` narrows the search, `--json` is machine-readable. Exits 1 on any `FAIL`. `WARN` and `INFO` lines never fail the run, but every audit `WARN` line and every `INFO` hand-off (it carries "by hand" or "9b eye check") must be answered in the 9b ask (*Rule 0006.1*); an `INFO` that is not a hand-off is a state note and needs nothing. **Run it at Step 7 and again at 9a; for a batch or deferred 9b it is one part of the class-scoped battery re-run over every row before the ask** (*Rules 0024–0026*) |
 
 ### The 9-step workflow (TDD, per class)
 
@@ -270,7 +270,7 @@ as each step finishes (*Rule 0018*).
 | **3** | **Implement the model class** | 0001 (§§1.6, 1.8, 1.10), 0003, 0004, 0005, 0008, 0009, 0010, 0011, 0020, 0021, 0022, 0028 | **Green** |
 | 4 | Sync descriptions/comments — **wipe all old docstrings**, rewrite from markdown; add per-literal enum release provenance | 0011, 0012 (§§2–4; the tails rule 0012.2.5.3 keeps a `Tags:` tail verbatim) | — |
 | **5** | **Write the reader/writer round-trip test** | 0006, 0025 | **Red** |
-| **6** | **Update the parser (reader) & writer** | 0001 (§1.7), 0013, 0025, 0027, 0029, 0030, 0031, 0032, 0033, 0034, 0035, 0036, 0037, 0038, 0039, 0040 | **Green** |
+| **6** | **Update the parser (reader) & writer** | 0001 (§1.7), 0013, 0025, 0027, 0029, 0030, 0031, 0032, 0033, 0034, 0035, 0036, 0037, 0038, 0039, 0040, 0041 | **Green** |
 | 7 | Update checklist comment (`# Spec:` + rows; **marker deferred to 9b**) | 0002, 0023, 0024 | — |
 | 8 | Deviations ⇒ no `# Spec verified:` stamp | 0001 (§1.9), 0012 (§1), 0014 | — |
 | 9 | Verify (9a) + confirm (9b) ⇒ **write `# Spec verified:`** | 0006, 0022, 0026 (batch/deferred 9b) | — |

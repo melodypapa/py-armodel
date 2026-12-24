@@ -891,6 +891,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 37 | A dispatch loop over tags/types reaches `self.notImplemented(...)` for an unsupported case — no `else: continue` or silent fallthrough | 0036 | DISPATCH | 5, 6 |
 | 38 | Keyed `get<Cls>(element, key)` / `set<Cls>(element, key, value)` helpers are reserved for classes with no SHORT-NAME whose XML tag varies or is caller-selected; short-name children use `createXxx(short_name)` + `readXxx`/`writeXxx`, single fixed-tag no-SHORT-NAME classes use whole-object `read<Cls>`/`write<Cls>` with the tag hardcoded, and a keyed class helper whose `key` is the same literal tag at every call site is a fixed tag in disguise | 0037 | KEYED, KEYCOUNT | 5, 6 |
 | 39 | A SHORT-NAME class emitted under multiple wrapper tags keeps keyed `set<Cls>` and uses `read<Cls>Content` (not `read<Cls>`/`get<Cls>`) to fill the factory-created instance | 0038 | — | 5 |
+| 40 | An accessor overridden below a stub/bare parent is a declared contract: the parent carries `@abstractmethod` **with** the raising `notImplemented` body and a satisfaction point exists below it; a union-body parent with a release-leaf override stays concrete (case B) | 0041 | ABS | 6 |
 
 **Reading the table:**
 
@@ -3356,3 +3357,95 @@ parser side needs nothing: unmapped releases ride the base parser (Rule 0039).
 
 **Mechanical.** steps 1–8 are gated by the named tests; run them before
 committing a release-writer addition.
+
+---
+
+## Rule 0041 — Overridden accessors: the parent declares the contract and raises, children implement *(added 2026-12-25, after the accessor-contract design review)*
+
+Scope: class-level accessors only — `write<Cls>`/`set<Cls>` on the writer side
+and `read<Cls>`/`get<Cls>` on the parser side. Out of scope: `__init__` and the
+`type(self) is X` direct-instantiation guards, `save`/`load`, the
+`setChildElementOptional*` primitive helpers, and the whole `models/` layer
+(its guard idiom is a separate convention).
+
+### 41.1 Two accessor shapes; only one makes the parent abstract
+
+The decision is one question: does the parent have a real cross-release body?
+
+- **Contract accessor — the parent body is, or would be, a whole-body
+  `notImplemented` stub.** The parent has no serialization of its own; the
+  children own the work. The parent declares the accessor `@abstractmethod`
+  **and keeps the raising body** (`self.notImplemented("Unsupported <Cls>
+  <%s>" % ...)`). Two mechanisms, two moments: `ABCMeta` freezes
+  `__abstractmethods__` and blocks *instantiation* of any subclass that does
+  not define the name — inheriting the abstract function object does **not**
+  satisfy the contract, so a conversion must place a satisfaction point below
+  the parent (Rule 0039 ladder: an accessor reachable from a shared dispatch
+  chain is satisfied in `ARXMLWriter`; an era-only accessor in its era base;
+  a supporting era implements it for real —
+  `BaseARXMLWriterLegacy.writeModuleConfiguration` is the precedent). And
+  because `@abstractmethod` never fires at call time, the body is what raises
+  on a `super().writeXxx(...)` hand-up or a class-qualified call
+  (`AbstractARXMLWriter.writeXxx(inst, ...)`): strict mode raises
+  `NotImplementedError`, warning mode logs — the Rule 0036 two-mode
+  contract. `@abstractmethod` over a bare `pass`/docstring body violates this
+  rule. Worked example: `AbstractARXMLWriter.writeModuleConfiguration`
+  (`abstract_arxml_writer.py:99`) is this rule's shape minus the decorator;
+  its real implementation is `BaseARXMLWriterLegacy` (:34), dispatched from
+  the shared chain (`arxml_writer.py:14803`).
+- **Refinement accessor — the parent carries the union body; a release leaf
+  narrows it.** The parent body **stays**; no abstractness. Rule 0030
+  version-deviation overrides are refinements, not contracts — e.g.
+  `writeSwRecordLayoutV`: `ARXMLWriter` emits `CATEGORY` (:15723) and the
+  R23-11 leaf re-implements the method without it. Declaring such a parent
+  abstract would force a re-implementation into every sibling release and
+  strand the other era (each of its leaves would need a stance for an
+  element its releases never contain), while `test_factory.py` reports the
+  damage only as a wave of instantiation `TypeError`s. Case-B overrides keep
+  the Rule 0030.2 full-body shape — no `super()` hand-up, the dropped member
+  sits mid-sequence.
+
+### 41.2 Decision procedure (at accessor creation or next class sync)
+
+1. Parent has real cross-release behavior → concrete parent; Rule 0030
+   overrides refine it (case B).
+2. Parent would be a stub → `@abstractmethod` + raising body; implementations
+   in the era base(s)/leaves that support the concept; a non-supporting era
+   defines its stance explicitly at its Rule 0039 level so its leaves
+   instantiate (case A).
+3. Never: a stub without the decorator (an unenforced contract — a
+   half-implemented leaf fails only at write time); the decorator without a
+   raising body; a leaf with no reachable implementation (the machine gate is
+   `test_factory.py::test_factory_has_a_dedicated_writer_for_every_release`).
+4. `pass`-body parent accessors with **no** overriding children
+   (`writeDiagnosticConditionGroup`, `readDiagnosticConditionGroup`,
+   `readJ1939NmEcu`) are shared internal helpers, not contracts — outside
+   this rule's trigger.
+
+Parser side: the same two shapes govern `read<Cls>`/`get<Cls>`; the raiser is
+the parser's `self.notImplemented` (`abstract_arxml_parser.py:92`). The
+parser release shells (`ARXMLParserR4_3_1`, `ARXMLParserR23_11`) currently
+override nothing, so the rule is prospective there.
+
+**Mechanical.** `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`
+emits `ABS`: a whole-body `notImplemented` stub (or bare body) accessor
+overridden below without `@abstractmethod` **warns** — while the
+`writeModuleConfiguration` backlog remains; `@abstractmethod` without a
+raising body, or with no satisfaction point below it in the ladder, **fails**;
+a union-body parent with a release-leaf override is `ok` (case B).
+Regression tests: `tests/test_scripts/test_audit_class_abs.py`. A conversion
+additionally adds an abstractness assertion beside the
+existing tests in
+`tests/test_armodel/writer/r4x/test_abstract_arxml_writer.py`
+(`assert "writeModuleConfiguration" in AbstractARXMLWriter.__abstractmethods__`),
+updates the `ConcreteARXMLWriter` test helper (it must define the converted
+name or it cannot instantiate), and adjusts the guard-message test —
+`ABCMeta` raises before `__init__` runs, so the
+`"AbstractARXMLWriter is an abstract class."` match becomes the ABCMeta
+message (wording varies across 3.8–3.13; match loosely). Enforcement is
+forward-looking: apply when creating the accessor or when next touching the
+class; existing Rule 0030 override pairs are grandfathered until their class
+syncs — no retroactive sweep.
+`docs/development/parser_writer_conventions.md` (the "Writer" dispatch
+paragraph) documents today's `writeModuleConfiguration` design; update it
+when a conversion changes the shape.
