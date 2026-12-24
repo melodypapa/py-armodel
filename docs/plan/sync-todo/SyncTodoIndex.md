@@ -32,7 +32,7 @@ Status: **76/76** completed
 | `Identifiable`                          | R23-11         | [x] Done  | c17bfbf60f |
 | `CollectableElement`                    | R23-11         | [x] Done  | 3b31b7c402 |
 | `PackageableElement`                    | R23-11         | [x] Done  | bb032ddd55 |
-| `ARPackage`                             | R23-11         | [x] Done  | 360648178f |
+| `ARPackage`                             | R23-11         | [x] Done  | 92542a5907 |
 | `AUTOSAR`                               | R23-11         | [x] Done  | 74f4d3c80a |
 | `FileInfoComment`                       | R23-11         | [x] Done  | c62e1c8943 |
 | `AutoCollectEnum`                       | R23-11         | [x] Done  | 75f4005552 |
@@ -145,103 +145,103 @@ Status: **44/44** completed
 
 Status: **95/95** completed
 
-| Class Name                             | Standard / XSD | Status   | Commit ID  |
-| -------------------------------------- | -------------- | -------- | ---------- |
-| `ChapterEnumBreak`                     | R23-11         | [x] Done | 20e6ee88d0 |
-| `KeepWithPreviousEnum`                 | R23-11         | [x] Done | d447cf2a51 |
-| `Paginateable`                         | R23-11         | [x] Done | 20e6ee88d0 |
-| `MultilanguageLongName`                | R23-11         | [x] Done | 87855dea47 |
-| `GraphicFitEnum`                       | R23-11         | [x] Done | 5b543a21d4 |
-| `GraphicNotationEnum`                  | R23-11         | [x] Done | f25e765d8b |
-| `Graphic`                              | R23-11         | [x] Done | 06b46f32ba |
-| `SingleLanguageLongName`               | R23-11         | [x] Done | 8aaa2657f3 |
-| `SingleLanguageReferrable`             | R23-11         | [x] Done | a5910c1bf5 |
-| `MimeTypeString`                       | R23-11         | [x] Done | 01cc23df4e |
-| `Url`                                  | R26-11         | [x] Done | 2c9ac2f8de |
-| `Br`                                   | R23-11         | [x] Done | c2a85e6f8f |
-| `Std`                                  | R23-11         | [x] Done | c53a240809 |
-| `Xdoc`                                 | R23-11         | [x] Done | 294c8aae2c |
-| `Xfile`                                | R23-11         | [x] Done | 7038ce5574 |
-| `XrefTarget`                           | R23-11         | [x] Done | 8c9df6638a |
-| `ResolutionPolicyEnum`                 | R23-11         | [x] Done | f0a7460898 |
-| `ShowContentEnum`                      | R23-11         | [x] Done | e89003bb5b |
-| `ShowResourceAliasNameEnum`            | R23-11         | [x] Done | 3a68e97234 |
-| `ShowResourceCategoryEnum`             | R23-11         | [x] Done | d7cd8c5881 |
-| `ShowResourceLongNameEnum`             | R23-11         | [x] Done | 835b8aa103 |
-| `ShowResourceNumberEnum`               | R23-11         | [x] Done | 6f56251392 |
-| `ShowResourcePageEnum`                 | R23-11         | [x] Done | 54f4f3e5d6 |
-| `ShowResourceShortNameEnum`            | R23-11         | [x] Done | e2e2c300e5 |
-| `ShowResourceTypeEnum`                 | R23-11         | [x] Done | 447709b7f1 |
-| `ShowSeeEnum`                          | R23-11         | [x] Done | 5d48c2a6f3 |
-| `Xref`                                 | R23-11         | [x] Done | db2b4fe059 |
-| `MixedContentForParagraph`             | R23-11         | [x] Done | bf9114cb01 |
-| `SlParagraph`                          | R23-11         | [x] Done | b7748b3e50 |
-| `LParagraph`                           | R23-11         | [x] Done | 7fa4a01f74 |
-| `FrameEnum`                            | R23-11         | [x] Done | 531991e029 |
-| `AlignEnum`                            | R23-11         | [x] Done | fa74a474a5 |
-| `ValignEnum`                           | R23-11         | [x] Done | 52d3272bbb |
-| `OrientEnum`                           | R26-11         | [x] Done | 9223f504b5 |
-| `TableSeparatorString`                 | R23-11         | [x] Done | 211031ea0f |
-| `NameTokens`                           | R23-11         | [x] Done | c8a3ff507d |
-| `ViewTokens`                           | R23-11         | [x] Done | 82c86af789 |
-| `DocumentViewSelectable`               | R23-11         | [x] Done | ba2c324b39 |
-| `Colspec`                              | R23-11         | [x] Done | 2bd0d07503 |
-| `Entry`                                | R23-11         | [x] Done | 9005f6228e |
-| `Row`                                  | R23-11         | [x] Done | b43b860105 |
-| `Tbody`                                | R23-11         | [x] Done | 004d3f1259 |
-| `Tgroup`                               | R23-11         | [x] Done | 278d4674f3 |
-| `Table`                                | R23-11         | [x] Done | e347fbbfa2 |
-| `TraceableTable`                       | R26-11         | [x] Done | fa79c73df5 |
-| `TopicContent`                         | R23-11         | [x] Done | 6d7e325736 |
-| `MultiLanguageParagraph`               | R23-11         | [x] Done | 77074563dc |
-| `AreaEnumNohref`                       | R23-11         | [x] Done | 1d6f8c0aa9 |
-| `AreaEnumShape`                        | R23-11         | [x] Done | 966320f6a7 |
-| `Area`                                 | R23-11         | [x] Done | c9f2464902 |
-| `Map`                                  | R23-11         | [x] Done | 43ec8ade8c |
-| `LGraphic`                             | R23-11         | [x] Done | e4b1acf6c9 |
-| `MlFigure`                             | R23-11         | [x] Done | 9225ed1572 |
-| `MsrQueryResultChapter`                | R23-11         | [x] Done | fb505d3551 |
-| `MsrQueryChapter`                      | R23-11         | [x] Done | 50103018c3 |
-| `MsrQueryResultTopic1`                 | R23-11         | [x] Done | 09314bd3ad |
-| `MsrQueryTopic1`                       | R23-11         | [x] Done | a09f0cdfbf |
-| `MsrQueryP1`                           | R23-11         | [x] Done | 8da723c461 |
-| `CompuContent`                         | R23-11         | [x] Done | 9f67b3e297 |
-| `CompuConstContent`                    | R23-11         | [x] Done | b473f52422 |
-| `CompuConstTextContent`                | R23-11         | [x] Done | 4cb828510e |
-| `CompuConstNumericContent`             | R23-11         | [x] Done | 4b82220e02 |
-| `CompuConstFormulaContent`             | R23-11         | [x] Done | 045d6fb522 |
-| `CompuConst`                           | R23-11         | [x] Done | eddddc9982 |
-| `CompuScaleContents`                   | R23-11         | [x] Done | 88acf483f8 |
-| `CompuNominatorDenominator`            | R23-11         | [x] Done | ff6ef18624 |
-| `CompuRationalCoeffs`                  | R23-11         | [x] Done | 26100b4c69 |
-| `CompuScaleRationalFormula`            | R23-11         | [x] Done | 5a21470cd7 |
-| `CompuScaleConstantContents`           | R23-11         | [x] Done | 3d859c8074 |
-| `Compu`                                | R23-11         | [x] Done | dac94a9ffe |
-| `CompuMethod`                          | R23-11         | [x] Done | 135f42e555 |
-| `CompuScale`                           | R23-11         | [x] Done | 057a103913 |
-| `CompuScales`                          | R23-11         | [x] Done | 64d125ffae |
-| `DataConstrRule`                       | R23-11         | [x] Done | fa640a0d86 |
-| `DataConstr`                           | R23-11         | [x] Done | 9927cc9e89 |
-| `CompositeValueSpecification`          | R23-11         | [x] Done | cc842d74c1 |
-| `ArrayValueSpecification`              | R23-11         | [x] Done | 043de7436d |
-| `RecordValueSpecification`             | R23-11         | [x] Done | b1c7030b10 |
-| `CompositeRuleBasedValueArgument`      | R23-11         | [x] Done | 0c916371eb |
-| `CompositeRuleBasedValueSpecification` | R23-11         | [x] Done | 13a010bf81 |
-| `SwValueCont`                          | R23-11         | [x] Done | 6db47de6aa |
-| `SwCalprmAxisSet`                      | R23-11         | [x] Done | 9209b83ea0 |
-| `SwAxisIndividual`                     | R23-11         | [x] Done | 842e1e4227 |
-| `SwAxisGrouped`                        | R23-11         | [x] Done | 12a2e0170b |
-| `SwRecordLayoutGroupContent`           | R23-11         | [x] Done | 0f19d490d3 |
-| `SwGenericAxisParamType`               | R23-11         | [x] Done | 1eacd1a7a7 |
-| `SwRecordLayoutV`                      | R23-11         | [x] Done | ab363c687a |
-| `SwRecordLayout`                       | R23-11         | [x] Done | f8149880de |
-| `AsamRecordLayoutSemantics`            | R23-11         | [x] Done | d434df8d4f |
-| `RecordLayoutIteratorPoint`            | R23-11         | [x] Done | 2acaf7a45f |
-| `SwRecordLayoutGroup`                  | R23-11         | [x] Done | 2acaf7a45f |
-| `GeneralAnnotation`                    | R23-11         | [x] Done | ab2daa7785 |
-| `FirewallActionEnum`                   | R26-11         | [x] Done | ab2daa7785 |
-| `CompuGenericMath`                     | R23-11         | [x] Done | 1de6c0ef23 |
-| `Ref`                                  | R23-11         | [x] Done | 0518a7bca2 |
+| Class Name                             | Standard / XSD | Status    | Commit ID  |
+| -------------------------------------- | -------------- | --------- | ---------- |
+| `ChapterEnumBreak`                     | R23-11         | [x] Done  | 20e6ee88d0 |
+| `KeepWithPreviousEnum`                 | R23-11         | [x] Done  | d447cf2a51 |
+| `Paginateable`                         | R23-11         | [x] Done  | 20e6ee88d0 |
+| `MultilanguageLongName`                | R23-11         | [x] Done  | 87855dea47 |
+| `GraphicFitEnum`                       | R23-11         | [x] Done  | 5b543a21d4 |
+| `GraphicNotationEnum`                  | R23-11         | [x] Done  | f25e765d8b |
+| `Graphic`                              | R23-11         | [x] Done  | 06b46f32ba |
+| `SingleLanguageLongName`               | R23-11         | [x] Done  | 8aaa2657f3 |
+| `SingleLanguageReferrable`             | R23-11         | [x] Done  | a5910c1bf5 |
+| `MimeTypeString`                       | R23-11         | [x] Done  | 01cc23df4e |
+| `Url`                                  | R26-11         | [x] Done  | 2c9ac2f8de |
+| `Br`                                   | R23-11         | [x] Done  | c2a85e6f8f |
+| `Std`                                  | R23-11         | [x] Done* | 701ec32dc1 |
+| `Xdoc`                                 | R23-11         | [x] Done  | 701ec32dc1 |
+| `Xfile`                                | R23-11         | [x] Done  | 7038ce5574 |
+| `XrefTarget`                           | R23-11         | [x] Done  | 8c9df6638a |
+| `ResolutionPolicyEnum`                 | R23-11         | [x] Done  | f0a7460898 |
+| `ShowContentEnum`                      | R23-11         | [x] Done  | e89003bb5b |
+| `ShowResourceAliasNameEnum`            | R23-11         | [x] Done  | 3a68e97234 |
+| `ShowResourceCategoryEnum`             | R23-11         | [x] Done  | d7cd8c5881 |
+| `ShowResourceLongNameEnum`             | R23-11         | [x] Done  | 835b8aa103 |
+| `ShowResourceNumberEnum`               | R23-11         | [x] Done  | 6f56251392 |
+| `ShowResourcePageEnum`                 | R23-11         | [x] Done  | 54f4f3e5d6 |
+| `ShowResourceShortNameEnum`            | R23-11         | [x] Done  | e2e2c300e5 |
+| `ShowResourceTypeEnum`                 | R23-11         | [x] Done  | 447709b7f1 |
+| `ShowSeeEnum`                          | R23-11         | [x] Done  | 5d48c2a6f3 |
+| `Xref`                                 | R23-11         | [x] Done  | db2b4fe059 |
+| `MixedContentForParagraph`             | R23-11         | [x] Done  | bf9114cb01 |
+| `SlParagraph`                          | R23-11         | [x] Done  | b7748b3e50 |
+| `LParagraph`                           | R23-11         | [x] Done  | 7fa4a01f74 |
+| `FrameEnum`                            | R23-11         | [x] Done  | 531991e029 |
+| `AlignEnum`                            | R23-11         | [x] Done  | fa74a474a5 |
+| `ValignEnum`                           | R23-11         | [x] Done  | 52d3272bbb |
+| `OrientEnum`                           | R26-11         | [x] Done  | 9223f504b5 |
+| `TableSeparatorString`                 | R23-11         | [x] Done  | 211031ea0f |
+| `NameTokens`                           | R23-11         | [x] Done  | c8a3ff507d |
+| `ViewTokens`                           | R23-11         | [x] Done  | 82c86af789 |
+| `DocumentViewSelectable`               | R23-11         | [x] Done  | ba2c324b39 |
+| `Colspec`                              | R23-11         | [x] Done  | 2bd0d07503 |
+| `Entry`                                | R23-11         | [x] Done  | 9005f6228e |
+| `Row`                                  | R23-11         | [x] Done  | b43b860105 |
+| `Tbody`                                | R23-11         | [x] Done  | 004d3f1259 |
+| `Tgroup`                               | R23-11         | [x] Done  | 278d4674f3 |
+| `Table`                                | R23-11         | [x] Done  | e347fbbfa2 |
+| `TraceableTable`                       | R26-11         | [x] Done  | fa79c73df5 |
+| `TopicContent`                         | R23-11         | [x] Done  | 6d7e325736 |
+| `MultiLanguageParagraph`               | R23-11         | [x] Done  | 77074563dc |
+| `AreaEnumNohref`                       | R23-11         | [x] Done  | 1d6f8c0aa9 |
+| `AreaEnumShape`                        | R23-11         | [x] Done  | 966320f6a7 |
+| `Area`                                 | R23-11         | [x] Done  | c9f2464902 |
+| `Map`                                  | R23-11         | [x] Done  | 43ec8ade8c |
+| `LGraphic`                             | R23-11         | [x] Done  | e4b1acf6c9 |
+| `MlFigure`                             | R23-11         | [x] Done  | 9225ed1572 |
+| `MsrQueryResultChapter`                | R23-11         | [x] Done  | fb505d3551 |
+| `MsrQueryChapter`                      | R23-11         | [x] Done  | 50103018c3 |
+| `MsrQueryResultTopic1`                 | R23-11         | [x] Done  | 09314bd3ad |
+| `MsrQueryTopic1`                       | R23-11         | [x] Done  | a09f0cdfbf |
+| `MsrQueryP1`                           | R23-11         | [x] Done  | 8da723c461 |
+| `CompuContent`                         | R23-11         | [x] Done  | 9f67b3e297 |
+| `CompuConstContent`                    | R23-11         | [x] Done  | b473f52422 |
+| `CompuConstTextContent`                | R23-11         | [x] Done  | 4cb828510e |
+| `CompuConstNumericContent`             | R23-11         | [x] Done  | 4b82220e02 |
+| `CompuConstFormulaContent`             | R23-11         | [x] Done  | 045d6fb522 |
+| `CompuConst`                           | R23-11         | [x] Done  | eddddc9982 |
+| `CompuScaleContents`                   | R23-11         | [x] Done  | 88acf483f8 |
+| `CompuNominatorDenominator`            | R23-11         | [x] Done  | ff6ef18624 |
+| `CompuRationalCoeffs`                  | R23-11         | [x] Done  | 26100b4c69 |
+| `CompuScaleRationalFormula`            | R23-11         | [x] Done  | 5a21470cd7 |
+| `CompuScaleConstantContents`           | R23-11         | [x] Done  | 3d859c8074 |
+| `Compu`                                | R23-11         | [x] Done  | dac94a9ffe |
+| `CompuMethod`                          | R23-11         | [x] Done  | 135f42e555 |
+| `CompuScale`                           | R23-11         | [x] Done  | 057a103913 |
+| `CompuScales`                          | R23-11         | [x] Done  | 64d125ffae |
+| `DataConstrRule`                       | R23-11         | [x] Done  | fa640a0d86 |
+| `DataConstr`                           | R23-11         | [x] Done  | 9927cc9e89 |
+| `CompositeValueSpecification`          | R23-11         | [x] Done  | cc842d74c1 |
+| `ArrayValueSpecification`              | R23-11         | [x] Done  | 043de7436d |
+| `RecordValueSpecification`             | R23-11         | [x] Done  | b1c7030b10 |
+| `CompositeRuleBasedValueArgument`      | R23-11         | [x] Done  | 0c916371eb |
+| `CompositeRuleBasedValueSpecification` | R23-11         | [x] Done  | 13a010bf81 |
+| `SwValueCont`                          | R23-11         | [x] Done  | 6db47de6aa |
+| `SwCalprmAxisSet`                      | R23-11         | [x] Done  | 9209b83ea0 |
+| `SwAxisIndividual`                     | R23-11         | [x] Done  | 842e1e4227 |
+| `SwAxisGrouped`                        | R23-11         | [x] Done  | 12a2e0170b |
+| `SwRecordLayoutGroupContent`           | R23-11         | [x] Done  | 0f19d490d3 |
+| `SwGenericAxisParamType`               | R23-11         | [x] Done  | 1eacd1a7a7 |
+| `SwRecordLayoutV`                      | R23-11         | [x] Done  | ab363c687a |
+| `SwRecordLayout`                       | R23-11         | [x] Done  | f8149880de |
+| `AsamRecordLayoutSemantics`            | R23-11         | [x] Done  | d434df8d4f |
+| `RecordLayoutIteratorPoint`            | R23-11         | [x] Done  | 2acaf7a45f |
+| `SwRecordLayoutGroup`                  | R23-11         | [x] Done  | 2acaf7a45f |
+| `GeneralAnnotation`                    | R23-11         | [x] Done  | ab2daa7785 |
+| `FirewallActionEnum`                   | R26-11         | [x] Done  | ab2daa7785 |
+| `CompuGenericMath`                     | R23-11         | [x] Done  | 1de6c0ef23 |
+| `Ref`                                  | R23-11         | [x] Done  | 0518a7bca2 |
 
 ## Group4
 
@@ -269,7 +269,7 @@ Status: **29/29** completed
 | `HardwareTestNeeds`                     | R23-11         | [x] Done | 5c4c0963af |
 | `SupervisedEntityCheckpointNeeds`       | R23-11         | [x] Done | 67640c8035 |
 | `SyncTimeBaseMgrUserNeeds`              | R23-11         | [x] Done | 609f148a93 |
-| `BswMgrNeeds`                           | R23-11         | [x] Done | 73f290c310 |
+| `BswMgrNeeds`                           | R23-11         | [x] Done | 628464ed64 |
 | `CryptoKeyManagementNeeds`              | R23-11         | [x] Done | dc49a71665 |
 | `CryptoServiceJobNeeds`                 | R23-11         | [x] Done | 2ec474677a |
 | `DiagnosticControlNeeds`                | R23-11         | [x] Done | d0a1134e3b |
@@ -281,7 +281,7 @@ Status: **29/29** completed
 
 ## Group5
 
-Status: **66/70** completed
+Status: **67/70** completed
 
 | Class Name                              | Standard / XSD | Status          | Commit ID  |
 | --------------------------------------- | -------------- | --------------- | ---------- |
@@ -295,7 +295,7 @@ Status: **66/70** completed
 | `V2xFacUserNeeds`                       | R23-11         | [x] Done        | 029aa70113 |
 | `V2xMUserNeeds`                         | R23-11         | [x] Done        | d45912e177 |
 | `VendorSpecificServiceNeeds`            | R23-11         | [x] Done        | a25f9a7718 |
-| `WarningIndicatorRequestedBitNeeds`     | R23-11         | [ ] Pending*    | 1cd8edd8fd |
+| `WarningIndicatorRequestedBitNeeds`     | R23-11         | [x] Done        | 7f0be1718c |
 | `OperationInSystemInstanceRef`          | R23-11         | [x] Done        | 4e0c3cbe68 |
 | `ClientIdDefinition`                    | R23-11         | [x] Done        | 8618ec8872 |
 | `ClientIdDefinitionSet`                 | R23-11         | [x] Done        | 01759771dd |
@@ -884,8 +884,8 @@ Status: **54/59** completed
 | `LLongName`                          | R23-11         | [x] Done     | c09bc8067d |
 | `MixedContentForLongName`            | R23-11         | [x] Done     | fdc7811f86 |
 | `Referrable`                         | R23-11         | [x] Done     | 4e60d3a344 |
-| `ReferrableSubtypesEnum`             | R23-11         | [x] Done     | N/A        |
-| `SdgDef`                             | R23-11         | [x] Done     | N/A        |
+| `ReferrableSubtypesEnum`             | R23-11         | [x] Done     | a097cb3d4f |
+| `SdgDef`                             | R23-11         | [x] Done     | c7d3958065 |
 | `SdgElementWithGid`                  | R23-11         | [x] Done     | f7d552948b |
 | `SdgClass`                           | R23-11         | [ ] Pending* | cfa7402dec |
 | `SdgAttribute`                       | R23-11         | [x] Done     | 41952ae2fd |
@@ -914,13 +914,13 @@ Status: **54/59** completed
 | `StrongRevisionLabelString`          | R23-11         | [x] Done     | 953a92b70d |
 | `SymbolString`                       | R23-11         | [x] Done     | cd5f8c7ace |
 | `UriString`                          | R23-11         | [x] Done     | 932196e6c6 |
-| `VerbatimStringPlain`                | R23-11         | [x] Done     | N/A        |
-| `CseCodeType`                        | R23-11         | [x] Done     | N/A        |
-| `EvaluatedVariantSet`                | R23-11         | [x] Done     | N/A        |
-| `PredefinedVariant`                  | R23-11         | [x] Done     | N/A        |
-| `DocumentationBlock`                 | R23-11         | [x] Done     | N/A        |
-| `MultiLanguageVerbatim`              | R23-11         | [x] Done     | N/A        |
-| `List`                               | R23-11         | [x] Done     | N/A        |
+| `VerbatimStringPlain`                | R23-11         | [x] Done     | afa307b282 |
+| `CseCodeType`                        | R23-11         | [x] Done     | 33e3524e31 |
+| `EvaluatedVariantSet`                | R23-11         | [x] Done     | 2497bb0d7f |
+| `PredefinedVariant`                  | R23-11         | [x] Done     | f3c6350ab5 |
+| `DocumentationBlock`                 | R23-11         | [x] Done     | 7edaa72c74 |
+| `MultiLanguageVerbatim`              | R23-11         | [x] Done     | e3087c471e |
+| `List`                               | R23-11         | [x] Done     | dbf3446b07 |
 | `LabeledList`                        | R23-11         | [x] Done     | 0a6cf6b09d |
 | `LabeledItem`                        | R23-11         | [x] Done     | b414c541ec |
 | `IndentSample`                       | R23-11         | [x] Done     | 6d7514db32 |
