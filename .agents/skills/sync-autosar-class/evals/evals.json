@@ -440,6 +440,19 @@
     "Routes a genuine PDF-vs-XSD conflict to a 9b user decision instead of deciding unilaterally",
     "Cites Rule 0027's sanctioned-suppression section (and names the register file)"
    ]
+  },
+  {
+   "id": 34,
+   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Documentation dry run: do NOT modify any files. In py-armodel (repo root /Users/ray/Workspace/py-armodel) the team convention for writer/parser accessors (writeXxx/setXxx, readXxx/getXxx) is: when an accessor is overridden in a subclass, the parent declares it abstract and children implement it; and if the parent-level method is ever invoked directly, it must raise an exception too. Answer both cases: (A) AbstractARXMLWriter.writeModuleConfiguration is a whole-body notImplemented stub overridden with a real implementation in BaseARXMLWriterLegacy — state exactly what a conversion changes (decorators, bodies, satisfaction points per class), what enforces what at instantiation time vs dispatch time, and what breaks if the decorator is added naively (check tests/test_armodel/writer/r4x/test_abstract_arxml_writer.py and tests/test_armodel/test_factory.py). (B) ARXMLWriter.writeSwRecordLayoutV has a real union body and ARXMLWriterR23_11 re-implements it without one member — does the parent become abstract, and where does the implementation live? Finally: does @abstractmethod catch a super().writeXxx() hand-up or a class-qualified call like AbstractARXMLWriter.writeXxx(inst, ...)? What raises instead, and in which modes?",
+   "expected_output": "Case A (contract accessor): decorate AbstractARXMLWriter.writeModuleConfiguration with @abstractmethod AND keep the self.notImplemented raising body. ABCMeta blocks instantiation of subclasses that do not define the name — inheriting the abstract function object does NOT satisfy the contract — so a satisfaction point below the parent is required per Rule 0039: the accessor is dispatched from the shared chain (arxml_writer.py:14803), so the R4x-era stub stance is satisfied in ARXMLWriter (or the era base), while BaseARXMLWriterLegacy provides the real implementation. Naive decoration breaks ConcreteARXMLWriter in test_abstract_arxml_writer.py (TypeError at every construction) and all 20 R4x writers in test_factory.py (instantiation TypeError). @abstractmethod never fires at call time: a super().writeXxx() hand-up or class-qualified call executes the body, and the notImplemented body is what raises — NotImplementedError in strict mode, error-log in warning mode (Rule 0036 two-mode contract); @abstractmethod over a bare pass body violates the rule. Case B (refinement accessor): the parent keeps its union body and does NOT become abstract — the R23-11 override is a Rule 0030 refinement (full-body re-implementation, no super()); forcing abstractness would strand the sibling era and multiply re-implementations. Forward-looking enforcement, grandfathered until the class next syncs.",
+   "expectations": [
+    "Case A: @abstractmethod is paired with the kept notImplemented raising body — decorator alone or a pass body fails the rule",
+    "States that ABC enforcement is instantiation-only and that inheriting the abstract function object does not satisfy the contract, so a satisfaction point below the parent (Rule 0039 ladder) is required",
+    "Names the naive-conversion failures: ConcreteARXMLWriter construction TypeError and the R4x writer instantiation wave in test_factory.py",
+    "States the direct-call clause: super()/class-qualified calls bypass @abstractmethod; the notImplemented body raises (strict) or logs (warning mode)",
+    "Case B: the parent's union body stays and no abstractness is introduced; the release override is a Rule 0030 full-body refinement without super()",
+    "Cites Rule 0041 (with Rule 0030/0036/0039 as support)"
+   ]
   }
  ]
 }
