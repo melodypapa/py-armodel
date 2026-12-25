@@ -896,7 +896,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 39 | A SHORT-NAME class emitted under multiple wrapper tags keeps keyed `set<Cls>` and uses `read<Cls>Content` (not `read<Cls>`/`get<Cls>`) to fill the factory-created instance | 0038 | — | 5 |
 | 40 | An accessor overridden below a stub/bare parent is a declared contract: the parent carries `@abstractmethod` **with** the raising `notImplemented` body and a satisfaction point exists below it; a union-body parent with a release-leaf or sibling-era override stays concrete (case B) | 0041 | ABS | 6 |
 | 41 | Every supported release writer's effective `write<Cls>` emits only that release's active XSD group members (no `atp.Status="removed"` member; no absent member) | 0030.5 | VERSION-ALL | 6 |
-| 42 | Every `write<Cls>` / `set<Cls>` definition in a writer module opens with a multiline `"""Writer for AUTOSAR versions:\n- <release>\n..."""` listing every effective release that resolves to that definition | 0030.6 | VERSION-DOC | 6 |
+| 42 | Every `write<Cls>` / `set<Cls>` definition in a writer module opens with a leading-newline docstring `"""\nWriter for AUTOSAR versions:\n  - <release>, <release>, ...\n"""` listing every effective release on one 2-space-indented `- ` line | 0030.6 | VERSION-DOC | 6 |
 
 **Reading the table:**
 
@@ -2898,21 +2898,21 @@ Regression tests: `tests/test_scripts/test_audit_class_version_override.py::Test
 ### 30.6 Writer-method release docstring (`VERSION-DOC`)
 
 Every `write<ClassName>` / `set<ClassName>` definition in `src/armodel/writer/` opens with a
-multiline docstring listing **every** AUTOSAR release whose effective writer resolves to that
-definition, one bullet per line in canonical release order (`AUTOSARRelease.RELEASE_XSD_MAPPINGS`),
-using the exact release IDs (`2.0`, `2.1.20`, `3.2.3`, `4.0.3`, `4.2.2`, `R4.3.1`, `R23-11`, …):
+leading-newline (PEP 257) docstring listing **every** AUTOSAR release whose effective writer
+resolves to that definition on a single comma-separated line indented by two spaces before `-`,
+in canonical release order (`AUTOSARRelease.RELEASE_XSD_MAPPINGS`), using the exact release IDs
+(`2.0`, `2.1.20`, `3.2.3`, `4.0.3`, `4.2.2`, `R4.3.1`, `R23-11`, …):
 
 ```python
     def writeClientServerToSignalGroupMapping(self, element, mapping):
-        """Writer for AUTOSAR versions:
-        - 4.0.3
-        - 4.1.0
-        - 4.1.1
-        - 4.1.2
-        - 4.1.3
-        - 4.2.1
+        """
+        Writer for AUTOSAR versions:
+          - 4.0.3, 4.1.0, 4.1.1, 4.1.2, 4.1.3, 4.2.1
         """
 ```
+
+The opening newline is required: Black normalizes inline-opening multi-line docstrings and
+strips the 2-space indent before `-`, while a leading-newline docstring keeps it.
 
 Never abbreviate the list as `2.x/3.x` or `4.x`: a base writer can serve many discrete releases
 and a reader must see all of them. The effective releases are resolved through
@@ -2920,13 +2920,13 @@ and a reader must see all of them. The effective releases are resolved through
 its own single release, while a shared base lists every release that inherits that method.
 
 `scripts/generate_version_writer_overrides.py` preserves a base method's docstring and rewrites
-its release list to the generated leaf's releases (`Writer for AUTOSAR versions:\n- <release>`);
+its release list to the generated leaf's releases (`\nWriter for AUTOSAR versions:\n  - <release>`);
 only methods whose base defines a docstring are touched.
 
 `audit_class.py` reports `VERSION-DOC`: for every `write<Cls>` / `set<Cls>` definition in any
-writer module, the docstring must equal `Writer for AUTOSAR versions:` followed by one
-`- <release>` line per effective release. A missing or mismatched docstring is a `FAIL`; no
-definition or an enum is `INFO`.
+writer module, the raw docstring (base indentation stripped, 2-space `- ` indent preserved) must
+equal `\nWriter for AUTOSAR versions:\n  - ` followed by the comma-separated effective releases.
+A missing or mismatched docstring is a `FAIL`; no definition or an enum is `INFO`.
 
 Regression tests: `tests/test_scripts/test_audit_class_version_override.py::TestWriterReleaseDoc`.
 

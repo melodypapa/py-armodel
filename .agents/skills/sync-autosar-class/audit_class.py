@@ -3325,18 +3325,32 @@ def _writer_method_release_map() -> Dict[Tuple[str, str], Tuple[str, ...]]:
 
 
 def _writer_release_docstring(releases: Sequence[str]) -> str:
-    """Canonical multiline release docstring for a writer method."""
-    return "Writer for AUTOSAR versions:\n" + "\n".join("- %s" % release for release in releases)
+    """Canonical release docstring for a writer method (leading newline keeps the 2-space indent Black-clean)."""
+    return "\nWriter for AUTOSAR versions:\n  - " + ", ".join(releases)
 
 
 def _writer_method_docstring(path: Path, method: str) -> Optional[str]:
     try:
-        tree = ast.parse(read(path))
+        text = read(path)
+        tree = ast.parse(text)
     except SyntaxError:
         return None
     for node in ast.walk(tree):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == method:
-            return ast.get_docstring(node) or ""
+            stmt = node.body[0] if node.body else None
+            if not (isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Constant) and isinstance(stmt.value.value, str)):
+                return ""
+            lines = text.splitlines()[stmt.lineno - 1 : stmt.end_lineno]
+            indent = stmt.col_offset
+            first = lines[0].lstrip()
+            quote = first[:3]
+            if len(lines) == 1:
+                return first[3:-3]
+            body = [first[3:]]
+            body += [line[indent:] if line.startswith(" " * indent) else line.lstrip() for line in lines[1:-1]]
+            last = lines[-1].lstrip()
+            body.append(last[:-3] if last.endswith(quote) else last)
+            return "\n".join(body).rstrip()
     return None
 
 

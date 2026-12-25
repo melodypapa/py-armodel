@@ -224,8 +224,8 @@ class TestWriterReleaseDoc:
         return [(lvl, code, msg) for lvl, code, msg in report.rows]
 
     def test_release_docstring_format(self):
-        assert MODULE._writer_release_docstring(["2.0", "2.1.18"]) == "Writer for AUTOSAR versions:\n- 2.0\n- 2.1.18"
-        assert MODULE._writer_release_docstring(["R23-11"]) == "Writer for AUTOSAR versions:\n- R23-11"
+        assert MODULE._writer_release_docstring(["2.0", "2.1.18"]) == "\nWriter for AUTOSAR versions:\n  - 2.0, 2.1.18"
+        assert MODULE._writer_release_docstring(["R23-11"]) == "\nWriter for AUTOSAR versions:\n  - R23-11"
 
     def test_matching_release_docstrings_pass(self, monkeypatch):
         release_map = {
@@ -254,7 +254,7 @@ class TestWriterReleaseDoc:
 
     def test_incomplete_release_list_fails(self, monkeypatch):
         release_map = {("base.py", "writeFoo"): ("2.1.20", "3.2.3")}
-        docs = {("base.py", "writeFoo"): "Writer for AUTOSAR versions:\n- 2.x/3.x"}
+        docs = {("base.py", "writeFoo"): "\nWriter for AUTOSAR versions:\n  - 2.x/3.x"}
         rows = self._run(monkeypatch, release_map, docs)
         assert any(lvl == "FAIL" and "3.2.3" in msg for lvl, code, msg in rows if code == "VERSION-DOC")
 
@@ -265,10 +265,10 @@ class TestWriterReleaseDoc:
     def test_docstring_extraction_reads_first_statement(self, tmp_path):
         path = tmp_path / "writer.py"
         path.write_text(
-            'class W:\n    def writeFoo(self, element, obj):\n        """Writer for AUTOSAR versions:\n        - 4.0.3\n        - 4.2.1\n        """\n        pass\n',
+            'class W:\n    def writeFoo(self, element, obj):\n        """\n        Writer for AUTOSAR versions:\n          - 4.0.3, 4.2.1\n        """\n        pass\n',
             encoding="utf-8",
         )
-        assert MODULE._writer_method_docstring(path, "writeFoo") == "Writer for AUTOSAR versions:\n- 4.0.3\n- 4.2.1"
+        assert MODULE._writer_method_docstring(path, "writeFoo") == "\nWriter for AUTOSAR versions:\n  - 4.0.3, 4.2.1"
         assert MODULE._writer_method_docstring(path, "writeBar") is None
         path.write_text("class W:\n    def writeFoo(self, element, obj):\n        pass\n", encoding="utf-8")
         assert MODULE._writer_method_docstring(path, "writeFoo") == ""

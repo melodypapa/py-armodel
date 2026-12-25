@@ -616,7 +616,7 @@ def generate_method(class_name: str, method_name: str, class_tag: str, drops: Li
     if function.body and isinstance(function.body[0], ast.Expr) and isinstance(function.body[0].value, ast.Constant) and isinstance(function.body[0].value.value, str):
         leaf = VERSION_WRITERS[release].relative_to(REPO_ROOT).as_posix()
         releases = audit._writer_method_release_map().get((leaf, method_name), (release,))
-        function.body[0].value = ast.Constant(value=audit._writer_release_docstring(releases))
+        function.body[0].value = ast.Constant(value=audit._writer_release_docstring(releases) + "\n")
     if not function.body:
         function.body = [ast.Pass()]
     module = ast.Module(body=[function], type_ignores=[])

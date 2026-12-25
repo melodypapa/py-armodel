@@ -343,8 +343,8 @@ Rules that apply outside a single step:
     (*Rule 0030*). `audit_class.py` also checks `VERSION-ALL` (Rule 0030.5): every
     release writer's effective `write<Cls>` must not emit an `atp.Status="removed"`
     member of its own release XSD group, and `VERSION-DOC` (Rule 0030.6): every
-    `write<Cls>` / `set<Cls>` definition opens with a multiline docstring listing every
-    AUTOSAR release whose effective writer resolves to that definition, one bullet per line.
+    `write<Cls>` / `set<Cls>` definition opens with a docstring listing every AUTOSAR
+    release whose effective writer resolves to that definition on one indented `- ` line.
 - **7** — One row per method, source order, all `[x]`, 6-column format below (the last
   column is the per-row `release`). The rows live in **one contiguous block above
   `__init__`** — never as comments inside the constructor, where a `[x]`-everywhere file

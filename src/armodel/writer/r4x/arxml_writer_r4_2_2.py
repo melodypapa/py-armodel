@@ -10,8 +10,9 @@ class ARXMLWriterR4_2_2(BaseARXMLWriterR4x):
     """Writer for AUTOSAR 4.2.2."""
 
     def writeClientServerToSignalGroupMapping(self, element: ET.Element, mapping: ClientServerToSignalGroupMapping):
-        """Writer for AUTOSAR versions:
-        - 4.2.2
+        """
+        Writer for AUTOSAR versions:
+          - 4.2.2
         """
         if mapping is not None:
             child_element = ET.SubElement(element, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING")
