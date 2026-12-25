@@ -23,7 +23,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a green (commit 4e35ab33e); 9b deferred to batch confirmation (user instruction)
 
-- [ ] `FMFeatureModel` — ARElement — R23-11 FO_TPS_FeatureModelExchangeFormat Table 4.1, p.22
+- [ ] `FMFeatureModel` — ARElement — R26-11 FO_TPS_FeatureModelExchangeFormat Table 4.1, p.20
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -33,6 +33,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
+  - Step 8 note (2026-12-25 batch-9b re-check): caught 3 drifts behind the deferred row — `writeFMFeatureModel` lacked the Rule 0030.6 release docstring, checklist lacked `# Releases:` (Rule 0042), and verbatim `Tags:`/`Stereotypes:` tails were dropped from the class docstring and `feature` comment/accessors (Rule 0012.2.5.3); all repaired. Re-synced from R26-11 (newest corpus carrying Table 4.1, p.20): `root` gains `Tags: atp.Splitkey=root`, `feature` (XSD + §4.1.1 prose; omitted from R26-11's rendered table) drops the R23-11 `atpSplitable` stereotype per the R26-11 XSD; all checklist rows now cite R26-11. `writeFMFeatureModel` moved out of the shared `ARXMLWriter` into `BaseARXMLWriterR4x` with static `notImplemented` suppressions in `BaseARXMLWriterLegacy` and `ARXMLWriterR4_0_3` (XSD span R4.1.1-R26-11; 4.1.0 has no bundled schema).
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a green (commit 98c1a86f9); 9b deferred to batch confirmation (user instruction)
 
 - [ ] `FMFeature` — ARElement — R23-11 FO_TPS_FeatureModelExchangeFormat Table 4.2, p.24

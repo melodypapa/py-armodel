@@ -7,6 +7,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_1_1 import ARXMLWriterR4_1_1
 
 
 class TestWriteFMFeatureModel:
@@ -26,7 +27,7 @@ class TestWriteFMFeatureModel:
         feature_model = self._build_full()
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriterR4_0_3().writeFMFeatureModel(container, feature_model)
+        ARXMLWriterR4_1_1().writeFMFeatureModel(container, feature_model)
         element = container.find("FM-FEATURE-MODEL")
 
         assert element.find("SHORT-NAME").text == "FeatureModel"
@@ -41,7 +42,7 @@ class TestWriteFMFeatureModel:
         feature_model = FMFeatureModel(self._parent(), "FeatureModel")
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriterR4_0_3().writeFMFeatureModel(container, feature_model)
+        ARXMLWriterR4_1_1().writeFMFeatureModel(container, feature_model)
         element = container.find("FM-FEATURE-MODEL")
 
         assert element.find("FEATURE-REFS") is None
@@ -51,7 +52,7 @@ class TestWriteFMFeatureModel:
         feature_model = self._build_full()
 
         container = ET.Element("ELEMENTS")
-        ARXMLWriterR4_0_3().writeFMFeatureModel(container, feature_model)
+        ARXMLWriterR4_1_1().writeFMFeatureModel(container, feature_model)
         element = container.find("FM-FEATURE-MODEL")
 
         xml_str = ET.tostring(element).decode()
@@ -63,3 +64,11 @@ class TestWriteFMFeatureModel:
         parsed = ARXMLParser().readFMFeatureModel(parsed_element, parsed_parent.createFMFeatureModel("FeatureModel"))
         assert parsed.getFeatureRefs()[0].getValue() == "/Pkg/Feature"
         assert parsed.getRootRef().getValue() == "/Pkg/Root"
+
+    def test_inactive_releases_refuse_activation(self):
+        import pytest
+
+        feature_model = self._build_full()
+        for writer_class in (ARXMLWriterR4_0_3,):
+            with pytest.raises(NotImplementedError, match="Unsupported FMFeatureModel"):
+                writer_class().writeFMFeatureModel(ET.Element("ELEMENTS"), feature_model)

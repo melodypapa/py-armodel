@@ -61,16 +61,25 @@ def test_model_class_uses_annotation_and_preserves_reference_types():
 
 
 def test_base_holds_only_4_0_3_to_latest_class_writers():
+    from armodel.release import AUTOSARRelease
+
     base = generator._writer_methods(generator.BASE_PATH, "BaseARXMLWriterR4x")
     table = (REPO_ROOT / "docs/plan/writer/version-writer-class-table.md").read_text(encoding="utf-8")
+    releases = AUTOSARRelease.RELEASES
     allowed = set()
+    needs_suppression = set()
     for line in table.splitlines():
         if not line.startswith("| G"):
             continue
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if len(cells) > 7 and cells[5] == "4.0.3" and cells[6] == "R26-11":
-            allowed.update(re.findall(r"`(\w+)\(\)`", cells[7]))
+        if len(cells) > 7 and cells[6] == "R26-11" and cells[5] in releases:
+            names = set(re.findall(r"`(\w+)\(\)`", cells[7]))
+            allowed.update(names)
+            if releases.index(cells[5]) > releases.index("4.0.3"):
+                needs_suppression.update(names)
     assert set(base) <= allowed
+    r4_0_3 = generator._writer_methods(REPO_ROOT / "src/armodel/writer/r4x/arxml_writer_r4_0_3.py", "ARXMLWriterR4_0_3")
+    assert (set(base) & needs_suppression) <= set(r4_0_3)
 
 
 def test_validate_detects_a_stale_status(tmp_path):

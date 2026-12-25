@@ -159,7 +159,7 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
     def writeClientServerToSignalGroupMapping(self, element: ET.Element, mapping: ClientServerToSignalGroupMapping):
         """
         Writer for AUTOSAR versions:
-          - 2.0, 2.1.18, 2.1.20, 3.0.0, 3.0.1, 3.0.2, 3.0.3, 3.0.4, 3.0.5, 3.0.6, 3.0.7, 3.1.1, 3.1.2, 3.1.3, 3.1.4, 3.1.5, 3.2.1, 3.2.2, 3.2.3
+          - R2.1.20, R3.0.0, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3
         """
         if mapping is not None:
             child_element = ET.SubElement(element, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING")
@@ -198,10 +198,14 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
             if sequence_counter is not None:
                 self.writeSequenceCounterMapping(child_element, sequence_counter)
 
+    def writeFMFeatureModel(self, element, feature_model):
+        message = "Unsupported FMFeatureModel in legacy releases"
+        self.notImplemented(message)
+
     def writeApplicationErrorMapping(self, element: ET.Element, mapping: ApplicationErrorMapping):
         """
         Writer for AUTOSAR versions:
-          - 2.0, 2.1.18, 2.1.20, 3.0.0, 3.0.1, 3.0.2, 3.0.3, 3.0.4, 3.0.5, 3.0.6, 3.0.7, 3.1.1, 3.1.2, 3.1.3, 3.1.4, 3.1.5, 3.2.1, 3.2.2, 3.2.3
+          - R2.1.20, R3.0.0, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3
         """
         if mapping is not None:
             wrapper = ET.SubElement(element, "APPLICATION-ERRORS")

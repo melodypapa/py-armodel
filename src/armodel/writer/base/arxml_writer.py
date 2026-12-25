@@ -2170,17 +2170,6 @@ class ARXMLWriter(AbstractARXMLWriter):
                 for restriction in restrictions:
                     self.writeFMFeatureRestriction(restrictions_tag, restriction)
 
-    def writeFMFeatureModel(self, element: ET.Element, feature_model: FMFeatureModel):
-        if feature_model is not None:
-            child_element = ET.SubElement(element, "FM-FEATURE-MODEL")
-            self.writeIdentifiable(child_element, feature_model)
-            refs = feature_model.getFeatureRefs()
-            if len(refs) > 0:
-                refs_tag = ET.SubElement(child_element, "FEATURE-REFS")
-                for ref in refs:
-                    self.setChildElementOptionalRefType(refs_tag, "FEATURE-REF", ref)
-            self.setChildElementOptionalRefType(child_element, "ROOT-REF", feature_model.getRootRef())
-
     def writeFMFeatureSelectionSet(self, element: ET.Element, selection_set: FMFeatureSelectionSet):
         if selection_set is not None:
             child_element = ET.SubElement(element, "FM-FEATURE-SELECTION-SET")
@@ -15845,7 +15834,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeApplicationErrorMapping(self, element: ET.Element, mapping: ApplicationErrorMapping):
         """
         Writer for AUTOSAR versions:
-          - 4.0.3, 4.1.0, 4.1.1, 4.1.2, 4.1.3, 4.2.1, 4.2.2, 4.3.0, 4.3.1, 4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
         """
         if mapping is not None:
             child_element = ET.SubElement(element, "APPLICATION-ERROR")
@@ -16126,7 +16115,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeClientServerToSignalGroupMapping(self, element: ET.Element, mapping: ClientServerToSignalGroupMapping):
         """
         Writer for AUTOSAR versions:
-          - 4.0.3, 4.1.0, 4.1.1, 4.1.2, 4.1.3, 4.2.1
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1
         """
         if mapping is not None:
             child_element = ET.SubElement(element, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING")

@@ -82,9 +82,10 @@ Rule 0016 use).
 - Rule 0036 — Unsupported dispatch must be reported
 - Rule 0037 — Keyed get/set reserved for no-SHORT-NAME classes whose tag varies
 - Rule 0038 — Multi-tag SHORT-NAME classes: keyed writer + read<Cls>Content
-- Rule 0039 — Release-writer placement ladder; factory code is dispatch truth: 39.1, 39.2
+- Rule 0039 — Release-writer placement ladder; factory code is dispatch truth: 39.1, 39.2, 39.3
 - Rule 0040 — Adding a release writer: one registration chain, enforced by gates
 - Rule 0041 — Overridden accessors declare the contract and raise: 41.1, 41.2
+- Rule 0042 — The class checklist records the class's AUTOSAR release span: 42.1, 42.2
 
 ---
 
@@ -896,8 +897,9 @@ exactly these rows, and the ask reports each one with what was compared.
 | 39 | A SHORT-NAME class emitted under multiple wrapper tags keeps keyed `set<Cls>` and uses `read<Cls>Content` (not `read<Cls>`/`get<Cls>`) to fill the factory-created instance | 0038 | — | 5 |
 | 40 | An accessor overridden below a stub/bare parent is a declared contract: the parent carries `@abstractmethod` **with** the raising `notImplemented` body and a satisfaction point exists below it; a union-body parent with a release-leaf or sibling-era override stays concrete (case B) | 0041 | ABS | 6 |
 | 41 | Every supported release writer's effective `write<Cls>` emits only that release's active XSD group members (no `atp.Status="removed"` member; no absent member) | 0030.5 | VERSION-ALL | 6 |
-| 42 | Every `write<Cls>` / `set<Cls>` definition in a writer module opens with a leading-newline docstring `"""\nWriter for AUTOSAR versions:\n  - <release>, <release>, ...\n"""` listing every effective release on one 2-space-indented `- ` line | 0030.6 | VERSION-DOC | 6 |
+| 42 | Every `write<Cls>` / `set<Cls>` definition in a writer module opens with a leading-newline docstring `"""\nWriter for AUTOSAR versions:\n  - <release>, <release>, ...\n"""` listing every effective release whose XSD declares the class on one 2-space-indented `- ` line | 0030.6 | VERSION-DOC | 6 |
 | 43 | The `# Releases:` checklist line states the releases whose schema declares the class (XSD presence span, FIRST-LAST runs over the release-table spellings) and SPAN verifies it against the schemas | 0042 | SPAN | 7 |
+| 44 | The effective `write<Cls>` is active exactly on the releases whose XSD declares the class — inactive releases resolve to no definition or a static `notImplemented` suppression | 0039.3 | ACTIVATION | 6 |
 
 **Reading the table:**
 
@@ -2900,9 +2902,13 @@ Regression tests: `tests/test_scripts/test_audit_class_version_override.py::Test
 
 Every `write<ClassName>` / `set<ClassName>` definition in `src/armodel/writer/` opens with a
 leading-newline (PEP 257) docstring listing **every** AUTOSAR release whose effective writer
-resolves to that definition on a single comma-separated line indented by two spaces before `-`,
-in canonical release order (`AUTOSARRelease.RELEASE_XSD_MAPPINGS`), using the exact release IDs
-(`2.0`, `2.1.20`, `3.2.3`, `4.0.3`, `4.2.2`, `R4.3.1`, `R23-11`, …):
+resolves to that definition **and whose XSD declares the class** (the writer is XSD-activated;
+a release whose schema lacks the class gets no emission — enforced statically by the
+Rule 0039 writer hierarchy and the Rule 0027 validation gate, never by a runtime judgment)
+on a single comma-separated line indented by two spaces before `-`, in canonical release order
+(`AUTOSARRelease.RELEASE_XSD_MAPPINGS`), using the canonical `R`-prefixed release IDs
+of Rule 0042 (`R2.0`, `R2.1.20`, `R3.2.3`, `R4.0.3`, `R4.2.2`, `R4.3.1`, `R23-11`, …)
+so the docstring spells the same releases as the class's `# Releases:` line:
 
 ```python
     def writeClientServerToSignalGroupMapping(self, element, mapping):
@@ -2917,8 +2923,10 @@ strips the 2-space indent before `-`, while a leading-newline docstring keeps it
 
 Never abbreviate the list as `2.x/3.x` or `4.x`: a base writer can serve many discrete releases
 and a reader must see all of them. The effective releases are resolved through
-`ARXMLWriterFactory._WRITERS` (the same MRO chain `VERSION-ALL` uses), so a release leaf lists
-its own single release, while a shared base lists every release that inherits that method.
+`ARXMLWriterFactory._WRITERS` (the same MRO chain `VERSION-ALL` uses) and intersected with
+the class's XSD declaration span (Rule 0042), so a release leaf lists its own single release
+when the schema declares the class, while a shared base lists only the XSD-active releases
+that inherit that method.
 
 `scripts/generate_version_writer_overrides.py` preserves a base method's docstring and rewrites
 its release list to the generated leaf's releases (`\nWriter for AUTOSAR versions:\n  - <release>`);
@@ -3398,9 +3406,25 @@ bottom:
   `DEFAULT_RELEASE` R23-11) — silent for `None`, warning for
   declared-but-unmapped.
 
-**Mechanical.** name derivation, registry parity
-(`set(_WRITERS) == set(AUTOSARRelease.RELEASES)`), and silence for mapped
-releases are all pinned by `tests/test_armodel/test_factory.py`.
+### 39.3 XSD-gated writer activation (`ACTIVATION`)
+
+The class's XSD declaration span (Rule 0042) — **not** Python inheritance —
+decides where `write<ClassName>` may live and which releases may activate it.
+A release whose XSD does not declare the UPPER-SNAKE name must resolve to
+**no** `write<ClassName>` definition or to a static `notImplemented`
+suppression in that release's writer layer; a release whose XSD declares it
+must resolve to a real implementation. Consequently a 4.x-only class must
+never be left in the shared `ARXMLWriter` (inherited by legacy writers), and a
+class starting after 4.0.3 placed in `BaseARXMLWriterR4x` needs an explicit
+suppression in `ARXMLWriterR4_0_3` plus one in `BaseARXMLWriterLegacy`.
+No runtime `if release` or per-call XSD scan is used — placement and
+suppression are static in the writer hierarchy.
+
+**Mechanical.** `audit_class.py ACTIVATION` resolves the effective writer
+method along each release's MRO and compares it with `_release_span_index()`;
+`test_base_r4x_methods_match_xsd_span_rule` enforces the R4x placement and
+suppression invariant. Backlog classes still in the shared base are exposed
+as `ACTIVATION` FAILs when audited and are fixed by the same static move.
 
 ---
 
