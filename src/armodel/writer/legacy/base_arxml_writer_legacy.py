@@ -159,7 +159,7 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
     def writeClientServerToSignalGroupMapping(self, element: ET.Element, mapping: ClientServerToSignalGroupMapping):
         """
         Writer for AUTOSAR versions:
-          - 2.0, 2.1.18, 2.1.20, 3.0.0, 3.0.1, 3.0.2, 3.0.3, 3.0.4, 3.0.5, 3.0.6, 3.0.7, 3.1.1, 3.1.2, 3.1.3, 3.1.4, 3.1.5, 3.2.1, 3.2.2, 3.2.3
+          - 2.1.20, 3.0.0, 3.0.1, 3.0.2, 3.0.3, 3.0.4, 3.0.5, 3.0.6, 3.0.7, 3.1.1, 3.1.2, 3.1.3, 3.1.4, 3.1.5, 3.2.1, 3.2.2, 3.2.3
         """
         if mapping is not None:
             child_element = ET.SubElement(element, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING")
@@ -201,7 +201,7 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
     def writeApplicationErrorMapping(self, element: ET.Element, mapping: ApplicationErrorMapping):
         """
         Writer for AUTOSAR versions:
-          - 2.0, 2.1.18, 2.1.20, 3.0.0, 3.0.1, 3.0.2, 3.0.3, 3.0.4, 3.0.5, 3.0.6, 3.0.7, 3.1.1, 3.1.2, 3.1.3, 3.1.4, 3.1.5, 3.2.1, 3.2.2, 3.2.3
+          - 2.1.20, 3.0.0, 3.0.1, 3.0.2, 3.0.3, 3.0.4, 3.0.5, 3.0.6, 3.0.7, 3.1.1, 3.1.2, 3.1.3, 3.1.4, 3.1.5, 3.2.1, 3.2.2, 3.2.3
         """
         if mapping is not None:
             wrapper = ET.SubElement(element, "APPLICATION-ERRORS")

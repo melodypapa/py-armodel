@@ -141,7 +141,7 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            Rule 0030.6: every ``write<Cls>``/``set<Cls>`` definition in a writer
            module must open with a multiline docstring listing, one bullet per
            line, every AUTOSAR release whose effective writer resolves to that
-           definition.
+           definition and whose XSD declares the class.
 
   WRITE-ORDER
            the writer emits the class's schema elements in its XSD group's
@@ -3457,7 +3457,20 @@ def _writer_method_release_map() -> Dict[Tuple[str, str], Tuple[str, ...]]:
             if not rel.startswith("src/armodel/writer/"):
                 continue
             out.setdefault((rel, name), []).append(release)
-    return {key: tuple(value) for key, value in out.items()}
+    spans = _release_span_index()
+    raw_by_canonical = {r if r.startswith("R") else "R" + r: r for r in AUTOSARRelease.RELEASE_XSD_MAPPINGS}
+    gated: Dict[Tuple[str, str], Tuple[str, ...]] = {}
+    for (rel, name), releases in out.items():
+        for prefix in ("write", "set"):
+            if name.startswith(prefix) and len(name) > len(prefix):
+                cls = name[len(prefix) :]
+                if cls in spans:
+                    active = {raw_by_canonical.get(c, c) for c in spans[cls]}
+                    releases = [r for r in releases if r in active]
+                break
+        if releases:
+            gated[(rel, name)] = tuple(releases)
+    return gated
 
 
 def _writer_release_docstring(releases: Sequence[str]) -> str:
