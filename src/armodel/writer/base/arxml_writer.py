@@ -15843,10 +15843,34 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalIntegerValue(child_element, "ERROR-CODE", error.getErrorCode())
 
     def writeApplicationErrorMapping(self, element: ET.Element, mapping: ApplicationErrorMapping):
+        """Writer for AUTOSAR versions:
+        - 4.0.3
+        - 4.1.0
+        - 4.1.1
+        - 4.1.2
+        - 4.1.3
+        - 4.2.1
+        - 4.2.2
+        - 4.3.0
+        - 4.3.1
+        - 4.4.0
+        - R19-03
+        - R19-11
+        - R20-11
+        - R21-11
+        - R22-11
+        - R23-11
+        - R24-11
+        - R25-11
+        - R26-11
+        """
         if mapping is not None:
             child_element = ET.SubElement(element, "APPLICATION-ERROR")
-            self.writeARObject(child_element, mapping)
-            self.setChildElementOptionalRefType(child_element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
+            self.writeApplicationErrorMappingContent(child_element, mapping)
+
+    def writeApplicationErrorMappingContent(self, element: ET.Element, mapping: ApplicationErrorMapping):
+        self.writeARObject(element, mapping)
+        self.setChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF", mapping.getSystemSignal())
 
     def writeAsynchronousServerCallReturnsEvent(self, element: ET.Element, event: AsynchronousServerCallReturnsEvent):
         if event is not None:

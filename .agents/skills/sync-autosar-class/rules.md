@@ -3305,6 +3305,18 @@ Concrete examples: `readCaptionContent` (key = FIGURE-/TABLE-/FORMULA-CAPTION),
 `readSwServiceArgContent` (key = SW-SERVICE-ARG / RETURN-TYPE). Rule 0037's
 multi-key exemption covers the writer side; this rule covers the reader side.
 
+**Cross-era wrapper differences follow the same pattern.** When an era or release
+wraps the same model class under a different tag (e.g. legacy `APPLICATION-ERRORS` /
+`APPLICATION-ERROR-MAPPING` vs R4.0.3+ `APPLICATION-ERROR`, both carrying
+`ApplicationErrorMapping`), override the **member class's** `write<Cls>` in the
+era base (Rules 0030 / 0039.1) and factor the shared content into
+`write<Cls>Content` / `read<Cls>Content`. The enclosing `write<Parent>` /
+`read<Parent>` calls the member helper once — never duplicate `writeARObject` /
+the member's element statements inside the aggregator. `audit_class.py`'s `MEMBER`
+check now inspects `BaseARXMLWriterLegacy` as well as `ARXMLWriter` and
+`BaseARXMLWriterR4x`, so a legacy override cannot hide a missing helper call;
+`BASE` accepts a direct `read<Cls>` → `read<Cls>Content` → `readARObject` chain.
+
 **Verification.** No mechanical check enforces the suffix; confirm at 9b that
 (a) the class has a SHORT-NAME, (b) the writer key genuinely varies across call
 sites, (c) the reader fills a factory-created instance, and (d) the content

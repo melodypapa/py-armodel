@@ -19105,6 +19105,10 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readApplicationErrorMapping(self, element: ET.Element) -> ApplicationErrorMapping:
         mapping = ApplicationErrorMapping()
+        self.readApplicationErrorMappingContent(element, mapping)
+        return mapping
+
+    def readApplicationErrorMappingContent(self, element: ET.Element, mapping: ApplicationErrorMapping) -> ApplicationErrorMapping:
         self.readARObject(element, mapping)
         mapping.setSystemSignal(self.getChildElementOptionalRefType(element, "SYSTEM-SIGNAL-REF"))
         return mapping
@@ -19141,7 +19145,7 @@ class ARXMLParser(AbstractARXMLParser):
             if legacy_wrapper is not None:
                 legacy_error = self.find(legacy_wrapper, "APPLICATION-ERROR-MAPPING")
                 if legacy_error is not None:
-                    mapping.setApplicationError(self.readApplicationErrorMapping(legacy_error))
+                    mapping.setApplicationError(self.readApplicationErrorMappingContent(legacy_error, ApplicationErrorMapping()))
         client_id_element = self.find(element, "CLIENT-ID")
         if client_id_element is not None:
             mapping.setClientID(self.readClientIdMapping(client_id_element))
