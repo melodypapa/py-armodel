@@ -894,7 +894,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 37 | A dispatch loop over tags/types reaches `self.notImplemented(...)` for an unsupported case — no `else: continue` or silent fallthrough | 0036 | DISPATCH | 5, 6 |
 | 38 | Keyed `get<Cls>(element, key)` / `set<Cls>(element, key, value)` helpers are reserved for classes with no SHORT-NAME whose XML tag varies or is caller-selected; short-name children use `createXxx(short_name)` + `readXxx`/`writeXxx`, single fixed-tag no-SHORT-NAME classes use whole-object `read<Cls>`/`write<Cls>` with the tag hardcoded, and a keyed class helper whose `key` is the same literal tag at every call site is a fixed tag in disguise | 0037 | KEYED, KEYCOUNT | 5, 6 |
 | 39 | A SHORT-NAME class emitted under multiple wrapper tags keeps keyed `set<Cls>` and uses `read<Cls>Content` (not `read<Cls>`/`get<Cls>`) to fill the factory-created instance | 0038 | — | 5 |
-| 40 | An accessor overridden below a stub/bare parent is a declared contract: the parent carries `@abstractmethod` **with** the raising `notImplemented` body and a satisfaction point exists below it; a union-body parent with a release-leaf override stays concrete (case B) | 0041 | ABS | 6 |
+| 40 | An accessor overridden below a stub/bare parent is a declared contract: the parent carries `@abstractmethod` **with** the raising `notImplemented` body and a satisfaction point exists below it; a union-body parent with a release-leaf or sibling-era override stays concrete (case B) | 0041 | ABS | 6 |
 | 41 | Every supported release writer's effective `write<Cls>` emits only that release's active XSD group members (no `atp.Status="removed"` member; no absent member) | 0030.5 | VERSION-ALL | 6 |
 | 42 | Every `write<Cls>` / `set<Cls>` definition in a writer module opens with a multiline `"""Writer for AUTOSAR versions:\n- <release>\n..."""` listing every effective release that resolves to that definition | 0030.6 | VERSION-DOC | 6 |
 
@@ -3336,6 +3336,23 @@ bottom:
 - Place an override at the **lowest base class shared by every release that
   needs it** — never copy one override into sibling leaves, never widen an era
   base with a single-release deviation.
+- **Hard architectural invariants** (enforced by
+  `tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py`):
+  - `ARXMLWriter` and `BaseARXMLWriterR4x` define **disjoint** method names
+    (`test_no_method_is_defined_in_both_writer_classes`). A method cannot be
+    declared in `ARXMLWriter` and implemented in `BaseARXMLWriterR4x`.
+  - `BaseARXMLWriterR4x` holds only methods spanning `4.0.3`–`R26-11`
+    (`test_base_r4x_methods_match_xsd_span_rule`); a class removed before
+    `R26-11` cannot move there even if its body only serves early 4.x releases.
+  - `ARXMLWriter` carries no `@abstractmethod`: `test_base_writer_is_abstract`
+    pins the direct-instantiation `TypeError` message, which `ABCMeta` would
+    pre-empt.
+  Consequently, a cross-era accessor whose `ARXMLWriter` body is fully
+  overridden by `BaseARXMLWriterLegacy` (e.g.
+  `writeClientServerToSignalGroupMapping`, used only by `4.0.3`–`4.2.1`) stays
+  a **concrete union body in `ARXMLWriter`** — Rule 0041 case B — not an
+  abstract contract. `VERSION-DOC` on that body lists its exact effective
+  releases so the single-era usage is explicit.
 - The model stays the union of all releases (Rule 0030); versioning lives only
   in this writer hierarchy, never in runtime `if release` checks.
 
@@ -3457,8 +3474,12 @@ The decision is one question: does the parent have a real cross-release body?
   the parent (Rule 0039 ladder: an accessor reachable from a shared dispatch
   chain is satisfied in `ARXMLWriter`; an era-only accessor in its era base;
   a supporting era implements it for real —
-  `BaseARXMLWriterLegacy.writeModuleConfiguration` is the precedent). And
-  because `@abstractmethod` never fires at call time, the body is what raises
+  `BaseARXMLWriterLegacy.writeModuleConfiguration` is the precedent). A
+  contract declared on `ARXMLWriter` or `AbstractARXMLWriter` **cannot** be
+  satisfied by `BaseARXMLWriterR4x`: Rule 0039.1's disjoint-name invariant
+  forbids the same method in both `ARXMLWriter` and `BaseARXMLWriterR4x`, so
+  such contracts are satisfied in `BaseARXMLWriterLegacy` or in the R4x release
+  leaves. Because `@abstractmethod` never fires at call time, the body is what raises
   on a `super().writeXxx(...)` hand-up or a class-qualified call
   (`AbstractARXMLWriter.writeXxx(inst, ...)`): strict mode raises
   `NotImplementedError`, warning mode logs — the Rule 0036 two-mode
@@ -3477,7 +3498,14 @@ The decision is one question: does the parent have a real cross-release body?
   element its releases never contain), while `test_factory.py` reports the
   damage only as a wave of instantiation `TypeError`s. Case-B overrides keep
   the Rule 0030.2 full-body shape — no `super()` hand-up, the dropped member
-  sits mid-sequence.
+  sits mid-sequence. Even when one era fully overrides the parent (so the
+  parent body in practice serves only the other era), the body stays concrete:
+  `writeClientServerToSignalGroupMapping` (`arxml_writer.py:16119`) is
+  overridden by `BaseARXMLWriterLegacy` for 2.0–3.2.3 with no `super()` call,
+  leaving `ARXMLWriter`'s union body for `4.0.3`–`4.2.1` only; `VERSION-DOC`
+  lists those six releases explicitly. Moving it to an `@abstractmethod` in
+  `ARXMLWriter` plus a body in `BaseARXMLWriterR4x` violates all three
+  invariants in Rule 0039.1.
 
 ### 41.2 Decision procedure (at accessor creation or next class sync)
 
