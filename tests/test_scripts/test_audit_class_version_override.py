@@ -158,3 +158,47 @@ class TestCheckVersionOverride:
         report = _run(monkeypatch, {"R4.3.1": ["ALPHA"], "R23-11": ["BETA"]}, [], set(), {}, {}, enum=True)
         assert not report.failed
         assert any(lvl == "INFO" and "enum" in msg for lvl, msg in _rows(report))
+
+
+class TestReleaseWriterGroups:
+    def _run(self, monkeypatch, members, bodies, emitted_by_method):
+        monkeypatch.setattr(MODULE, "_all_release_group_members", lambda: members)
+        monkeypatch.setattr(MODULE, "_release_method_body", lambda release, method: bodies.get((release, method), ()))
+        monkeypatch.setattr(MODULE, "_emitted_tags", lambda method, cls, **kwargs: emitted_by_method.get(method, []))
+        report = Report()
+        MODULE.check_release_writer_groups(report, "Foo", False)
+        return [(lvl, code, msg) for lvl, code, msg in report.rows]
+
+    def test_removed_member_emission_fails(self, monkeypatch):
+        rows = self._run(
+            monkeypatch,
+            {"R23-11": {"FOO": (("ALPHA",), ())}, "R26-11": {"FOO": (("ALPHA",), ("BETA",))}},
+            {("R23-11", "writeFoo"): ("def writeFoo",), ("R26-11", "writeFoo"): ("def writeFoo",)},
+            {"writeFoo": ["ALPHA", "BETA"]},
+        )
+        assert any(lvl == "FAIL" and "R26-11" in msg and "BETA" in msg for lvl, code, msg in rows if code == "VERSION-ALL")
+
+    def test_absent_member_emission_warns(self, monkeypatch):
+        rows = self._run(
+            monkeypatch,
+            {"R23-11": {"FOO": (("ALPHA", "BETA"), ())}, "R26-11": {"FOO": (("ALPHA",), ())}},
+            {("R23-11", "writeFoo"): ("def writeFoo",), ("R26-11", "writeFoo"): ("def writeFoo",)},
+            {"writeFoo": ["ALPHA", "BETA"]},
+        )
+        assert not any(lvl == "FAIL" for lvl, _, _ in rows)
+        assert any(lvl == "WARN" and "R26-11" in msg and "BETA" in msg for lvl, code, msg in rows if code == "VERSION-ALL")
+
+    def test_all_active_passes(self, monkeypatch):
+        rows = self._run(
+            monkeypatch,
+            {"R23-11": {"FOO": (("ALPHA", "BETA"), ())}, "R26-11": {"FOO": (("ALPHA",), ("BETA",))}},
+            {("R23-11", "writeFoo"): ("def writeFoo",), ("R26-11", "writeFoo"): ("def writeFoo",)},
+            {"writeFoo": ["ALPHA"]},
+        )
+        assert any(lvl == "ok" for lvl, _, _ in rows)
+        assert not any(lvl in ("FAIL", "WARN") for lvl, _, _ in rows)
+
+    def test_child_object_tags_follows_whole_object_writer(self):
+        body = ["    self.writeGeneralParameter(child_element, param)", "    self.writeIdentifiable(child_element, obj)"]
+        helper = ["    def writeGeneralParameter(self, parent, param):", '        child = ET.SubElement(parent, "PRM")']
+        assert MODULE._child_object_tags(body, "child_element", lambda _name: helper) == ["PRM"]

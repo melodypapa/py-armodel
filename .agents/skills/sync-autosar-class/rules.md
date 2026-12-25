@@ -2856,6 +2856,40 @@ release (`R4.3.1` when the class is base-release-synced, else the base release):
 
 Regression tests: `tests/test_scripts/test_audit_class_version_override.py`.
 
+### 30.5 All-release per-class writer gate (`VERSION-ALL`)
+
+`check_version_override` (§30.4) only compares the class's synced release with the
+base release / R4.3.1 and only knows the two `VERSION_WRITERS` modules. That
+misses `atp.Status="removed"` children on the other release leaves — the
+`ClientServerToSignalGroupMapping` fix (2026-12-25) needed 11 hand-added
+overrides that no gate had flagged.
+
+`audit_class.py` therefore also runs `check_release_writer_groups` for every
+class, reporting `VERSION-ALL`:
+
+1. Read every bundled release XSD through `_all_release_group_members()`, keeping
+   the class's own `xsd:group` direct `xsd:sequence` elements split into active
+   and `atp.Status="removed"` sets; take the union of both across all releases.
+2. For each release with a dedicated writer leaf (Rule 0039), resolve the
+   effective `write<Cls>` / `set<Cls>` along that release's MRO
+   (`_release_method_body`) and collect literal tags emitted directly on the
+   class element plus tags created by whole-object `self.write<Other>(container,
+   obj)` calls (`_emitted_tags(..., include_children=True)`).
+3. Filter collected tags to the cross-release union (so inherited base helpers
+   such as `writeDataMapping` / `writeIdentifiable` are not misread as members of
+   this class's group). Any tag marked `atp.Status="removed"` in that release's
+   group is a **FAIL**; any tag absent from that release's group is a **WARN**
+   (the 2.x/3.x legacy absent-tag backlog is tracked separately, not generated).
+
+This check is per-class and read-only: it finds every `write<Cls>` release
+deviation for the class being synced, including releases that have no generated
+override section. Do not add release leaves to
+`scripts/generate_version_writer_overrides.py` just to satisfy `VERSION-ALL` —
+implement the class's overrides in the release writers per Rule 0030.2 and
+re-run `audit_class.py <ClassName>` until `VERSION-ALL` is green.
+
+Regression tests: `tests/test_scripts/test_audit_class_version_override.py::TestReleaseWriterGroups`.
+
 
 ## Rule 0031 — Enum values are XSD tokens; validation lives in the `AREnum.value` setter *(updated 2026-12-06)*
 

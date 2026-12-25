@@ -350,7 +350,9 @@ Rules that apply outside a single step:
   - The writer emits the class's elements in its XSD group's `xsd:sequence` order
     (*Rule 0029*), and a class whose XSD group differs between its synced release and
     the parser/writer base release gets the release-specific parser/writer override
-    (*Rule 0030*).
+    (*Rule 0030*). `audit_class.py` also checks `VERSION-ALL` (Rule 0030.5): every
+    release writer's effective `write<Cls>` must not emit an `atp.Status="removed"`
+    member of its own release XSD group.
 - **7** — One row per method, source order, all `[x]`, 6-column format below (the last
   column is the per-row `release`). The rows live in **one contiguous block above
   `__init__`** — never as comments inside the constructor, where a `[x]`-everywhere file
