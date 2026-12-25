@@ -130,6 +130,19 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            a release-only modeled member the base reader cannot read requires a
            parser override.
 
+  VERSION-ALL
+           Rule 0030.5: resolves the effective ``write<Cls>``/``set<Cls>`` for
+           every supported release (following that release writer's MRO) and
+           compares emitted tags with that release's XSD group. Emitting an
+           ``atp.Status="removed"`` member is a FAIL; emitting a member absent
+           from that release's group is a WARN (legacy backlog).
+
+  VERSION-DOC
+           Rule 0030.6: every ``write<Cls>``/``set<Cls>`` definition in a writer
+           module must open with a multiline docstring listing, one bullet per
+           line, every AUTOSAR release whose effective writer resolves to that
+           definition.
+
   WRITE-ORDER
            the writer emits the class's schema elements in its XSD group's
            `xsd:sequence` order (Rule 0029), following same-class helper calls
@@ -2123,7 +2136,33 @@ def _class_element_var(body: List[str]) -> Optional[str]:
     return None
 
 
-def _emitted_tags(method: str, cls: str, depth: int = 0, seen: Optional[Set[str]] = None, container: Optional[str] = None, lookup: Optional[Callable[[str], List[str]]] = None) -> List[str]:
+_SHARED_WRITER_HELPERS = frozenset(
+    {"writeARObject", "writeIdentifiable", "writeReferrable", "writeMultilanguageReferrable", "writeMultiLanguageReferrable", "writeARElement", "writeVariationPointCapable", "writePaginateable"}
+)
+
+
+def _child_object_tags(body: Sequence[str], container: Optional[str], lookup: Callable[[str], List[str]]) -> List[str]:
+    """Literal class tags emitted by whole-object ``self.write<Other>(container, obj)`` calls."""
+    out: List[str] = []
+    for line in body:
+        m = re.search(r"self\.(\w+)\(\s*(\w+)\s*,", line)
+        if not m or m.group(1) in _SHARED_WRITER_HELPERS or (container is not None and m.group(2) != container):
+            continue
+        helper = lookup(m.group(1))
+        if not helper:
+            continue
+        sig = re.match(r"\s*def \w+\(\s*self\s*,\s*(\w+)", helper[0])
+        if sig is None:
+            continue
+        tag = re.search(r'ET\.SubElement\(\s*%s\s*,\s*"([A-Z][A-Z0-9-]*)"' % re.escape(sig.group(1)), "\n".join(helper))
+        if tag:
+            out.append(tag.group(1))
+    return out
+
+
+def _emitted_tags(
+    method: str, cls: str, depth: int = 0, seen: Optional[Set[str]] = None, container: Optional[str] = None, lookup: Optional[Callable[[str], List[str]]] = None, include_children: bool = False
+) -> List[str]:
     """Literal XML tag names emitted directly on the class element, in source order.
 
     Tags emitted inside nested wrappers (a parent variable other than the class
@@ -2164,7 +2203,9 @@ def _emitted_tags(method: str, cls: str, depth: int = 0, seen: Optional[Set[str]
         m = re.search(r"self\.(\w+)\(\s*(\w+)", line)
         if m and (m.group(1).startswith("write" + cls) or m.group(1).startswith("set" + cls)):
             if container is None or m.group(2) == container:
-                out.extend(_emitted_tags(m.group(1), cls, depth + 1, seen, lookup=lookup))
+                out.extend(_emitted_tags(m.group(1), cls, depth + 1, seen, container, lookup, include_children))
+    if include_children:
+        out.extend(_child_object_tags(body, container, lookup or _writer_method_body))
     return out
 
 
@@ -2203,7 +2244,13 @@ def _method_shapes_encode(index: Dict[str, Tuple[_MethodShape, ...]]) -> Dict[st
 
 
 def _method_shapes_decode(raw: Dict[str, List[Dict[str, object]]]) -> Dict[str, Tuple[_MethodShape, ...]]:
-    return {name: tuple(_MethodShape(**shape) for shape in shapes) for name, shapes in raw.items()}
+    return {
+        name: tuple(
+            _MethodShape(str(shape["path"]), int(shape["line"]), tuple(shape["params"]), tuple(shape["tags"]), tuple(shape["annotations"]))
+            for shape in shapes
+        )
+        for name, shapes in raw.items()
+    }
 
 
 @_cached("method_shapes", domain="source", encode=_method_shapes_encode, decode=_method_shapes_decode)
@@ -2259,7 +2306,7 @@ def check_prefix(rep: Report, cls: str, enum: bool, shapes: Optional[Dict[str, T
             name = prefix + cls
             for shape in index.get(name, ()):
                 where = "%s:%d" % (shape.path, shape.line)
-                annotations = shape.annotations + ("",) * (len(shape.params) - len(shape.annotations))
+                annotations = list(shape.annotations) + [""] * (len(shape.params) - len(shape.annotations))
                 has_key = any(_is_tag_key(param, ann) for param, ann in zip(shape.params, annotations))
                 if side == "writer" and prefix == "set" and not has_key and shape.tags and _tag_to_class(shape.tags[0]) == cls:
                     rep.fail("PREFIX", "%s (%s) writes a class-named child without a key — rename to write%s (Rule 0033; f8b188792)" % (name, where, cls))
@@ -3138,6 +3185,184 @@ def check_version_override(rep: Report, cls: str, enum: bool, blk_lines: Sequenc
         rep.ok("VERSION", "version-specific overrides present and schema-valid for the differing groups")
 
 
+@lru_cache(maxsize=None)
+def _all_release_group_members() -> Dict[str, Dict[str, Tuple[Tuple[str, ...], Tuple[str, ...]]]]:
+    """Release -> XSD group -> (active direct elements, ``atp.Status="removed"`` elements)."""
+    result: Dict[str, Dict[str, Tuple[Tuple[str, ...], Tuple[str, ...]]]] = {}
+    for release in _release_order():
+        suffix = release[1:] if release.startswith("R") else release
+        era = "legacy" if suffix.startswith(("2.", "3.")) else "r4x"
+        leaf = _REPO_ROOT / "src/armodel/writer" / era / ("arxml_writer_r" + suffix.replace(".", "_").replace("-", "_") + ".py")
+        if not leaf.exists():
+            continue
+        path = _xsd_path(release)
+        if path is None or not (_REPO_ROOT / path).exists():
+            continue
+        try:
+            root = ET.parse(str(_REPO_ROOT / path)).getroot()
+        except ET.ParseError:
+            continue
+        groups: Dict[str, Tuple[Tuple[str, ...], Tuple[str, ...]]] = {}
+        for group in root.iter(XSD_NS + "group"):
+            name = group.get("name")
+            seq = group.find(XSD_NS + "sequence")
+            if not name or seq is None:
+                continue
+            active: List[str] = []
+            removed: List[str] = []
+            for element in seq.findall(XSD_NS + "element"):
+                tag = element.get("name")
+                if not tag:
+                    continue
+                if any('atp.Status="removed"' in (appinfo.text or "") for appinfo in element.findall(XSD_NS + "annotation/" + XSD_NS + "appinfo")):
+                    removed.append(tag)
+                else:
+                    active.append(tag)
+            if active or removed:
+                groups[name] = (tuple(active), tuple(removed))
+        result[release] = groups
+    return result
+
+
+@lru_cache(maxsize=None)
+def _release_writer_lines(release: str) -> Tuple[Tuple[str, ...], ...]:
+    """Method-bearing source lines along the release writer's MRO, base first."""
+    suffix = release[1:] if release.startswith("R") else release
+    era = "legacy" if suffix.startswith(("2.", "3.")) else "r4x"
+    leaf = _REPO_ROOT / "src/armodel/writer" / era / ("arxml_writer_r" + suffix.replace(".", "_").replace("-", "_") + ".py")
+    era_base = BASE_WRITER_LEGACY if era == "legacy" else BASE_WRITER_R4X
+    paths = [p for p in (WRITER, era_base, leaf) if p.exists()]
+    return tuple(tuple(read(_REPO_ROOT / p).splitlines()) for p in paths)
+
+
+@lru_cache(maxsize=None)
+def _release_method_body(release: str, method: str) -> Tuple[str, ...]:
+    """Effective method body lines in the release writer's MRO (leaf wins)."""
+    body: List[str] = []
+    for lines in _release_writer_lines(release):
+        found = _method_body_in(lines, method)
+        if found:
+            body = found
+    return tuple(body)
+
+
+def check_release_writer_groups(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
+    """Rule 0030.5: check every release writer's ``write<Cls>`` against its XSD group.
+
+    Unlike ``check_version_override`` (which compares only the synced release with
+    the base release / R4.3.1), this walks every supported release in
+    ``src/armodel/validation/schemas`` and resolves the effective writer method
+    along that release's MRO.  An emission of an ``atp.Status="removed"`` member
+    is a FAIL; an emission of a member absent from that release's group is a WARN
+    (pre-existing legacy backlog).
+    """
+    if enum:
+        return
+    group = _upper_group_name(cls)
+    all_releases = _all_release_group_members()
+    union: Set[str] = set()
+    for groups in all_releases.values():
+        active, removed = groups.get(group, ((), ()))
+        union.update(active)
+        union.update(removed)
+    if not union:
+        rep.info("VERSION-ALL", "XSD group %s absent from all bundled releases" % group)
+        return
+    findings = 0
+    for release in sorted(all_releases, key=_release_sort_key):
+        if group not in all_releases[release]:
+            continue
+        active, removed = all_releases[release][group]
+        method = next((name for name in ("write" + cls, "set" + cls) if _release_method_body(release, name)), None)
+        if method is None:
+            continue
+        emitted = set(_emitted_tags(method, cls, lookup=lambda name, rel=release: list(_release_method_body(rel, name)), include_children=True)) & union
+        bad_removed = sorted(emitted & set(removed))
+        if bad_removed:
+            rep.fail("VERSION-ALL", '%s %s emits atp.Status="removed" member(s) of %s: %s' % (release, method, group, ", ".join(bad_removed)))
+            findings += 1
+            continue
+        bad_absent = sorted(emitted - set(active))
+        if bad_absent:
+            rep.warn("VERSION-ALL", "%s %s emits tag(s) absent from %s: %s" % (release, method, group, ", ".join(bad_absent)))
+            findings += 1
+    if not findings:
+        rep.ok("VERSION-ALL", "every release writer emits only active %s members" % group)
+
+
+@lru_cache(maxsize=None)
+def _writer_method_release_map() -> Dict[Tuple[str, str], Tuple[str, ...]]:
+    """(relative writer path, method name) -> releases resolving to that definition."""
+    src = str(_REPO_ROOT / "src")
+    if src not in sys.path:
+        sys.path.insert(0, src)
+    from armodel.factory import ARXMLWriterFactory
+    from armodel.release import AUTOSARRelease
+
+    out: Dict[Tuple[str, str], List[str]] = {}
+    for release in sorted(AUTOSARRelease.RELEASE_XSD_MAPPINGS, key=_release_sort_key):
+        writer_cls = ARXMLWriterFactory._WRITERS.get(release)
+        if writer_cls is None:
+            continue
+        for name in dir(writer_cls):
+            if not name.startswith(("write", "set")):
+                continue
+            code = getattr(getattr(writer_cls, name, None), "__code__", None)
+            if code is None:
+                continue
+            try:
+                rel = Path(code.co_filename).relative_to(_REPO_ROOT).as_posix()
+            except ValueError:
+                continue
+            if not rel.startswith("src/armodel/writer/"):
+                continue
+            out.setdefault((rel, name), []).append(release)
+    return {key: tuple(value) for key, value in out.items()}
+
+
+def _writer_release_docstring(releases: Sequence[str]) -> str:
+    """Canonical multiline release docstring for a writer method."""
+    return "Writer for AUTOSAR versions:\n" + "\n".join("- %s" % release for release in releases)
+
+
+def _writer_method_docstring(path: Path, method: str) -> Optional[str]:
+    try:
+        tree = ast.parse(read(path))
+    except SyntaxError:
+        return None
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == method:
+            return ast.get_docstring(node) or ""
+    return None
+
+
+def check_writer_release_doc(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
+    """Rule 0030.6: every ``write<Cls>`` lists every AUTOSAR release it serves."""
+    if enum:
+        rep.info("VERSION-DOC", "enum — no writeXxx release docstring required")
+        return
+    release_map = _writer_method_release_map()
+    found = 0
+    problems: List[str] = []
+    for (path_str, name), releases in sorted(release_map.items()):
+        if name not in ("write" + cls, "set" + cls):
+            continue
+        doc = _writer_method_docstring(Path(path_str), name)
+        if doc is None:
+            continue
+        found += 1
+        want = _writer_release_docstring(releases)
+        if doc != want:
+            problems.append("%s %s: %r (expected %r)" % (path_str, name, doc, want))
+    if not found:
+        rep.info("VERSION-DOC", "no write%s in any writer module" % cls)
+        return
+    if problems:
+        rep.fail("VERSION-DOC", "write%s release docstring mismatch(es): %s" % (cls, "; ".join(problems[:4])))
+    else:
+        rep.ok("VERSION-DOC", "all %d write%s definition(s) document their AUTOSAR releases" % (found, cls))
+
+
 @_cached("model_class_stored")
 def _model_class_stored() -> Dict[str, Tuple[Tuple[str, str], ...]]:
     """(member type, attribute cap) pairs from class-level annotated defaults.
@@ -3765,6 +3990,8 @@ def audit_one(cls: str, path: Path) -> Report:
     check_xsd_members(rep, cls, enum, blk_lines)
     check_xsd_removed(rep, cls, node, enum, blk_lines)
     check_version_override(rep, cls, enum, blk_lines)
+    check_release_writer_groups(rep, cls, enum, blk_lines)
+    check_writer_release_doc(rep, cls, enum, blk_lines)
     check_members(rep, cls, node, enum)
     check_name(rep, cls, node, blk_lines)
     check_tref(rep, node, text)

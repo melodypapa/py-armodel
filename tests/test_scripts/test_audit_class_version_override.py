@@ -158,3 +158,125 @@ class TestCheckVersionOverride:
         report = _run(monkeypatch, {"R4.3.1": ["ALPHA"], "R23-11": ["BETA"]}, [], set(), {}, {}, enum=True)
         assert not report.failed
         assert any(lvl == "INFO" and "enum" in msg for lvl, msg in _rows(report))
+
+
+class TestReleaseWriterGroups:
+    def _run(self, monkeypatch, members, bodies, emitted_by_method):
+        monkeypatch.setattr(MODULE, "_all_release_group_members", lambda: members)
+        monkeypatch.setattr(MODULE, "_release_method_body", lambda release, method: bodies.get((release, method), ()))
+        monkeypatch.setattr(MODULE, "_emitted_tags", lambda method, cls, **kwargs: emitted_by_method.get(method, []))
+        report = Report()
+        MODULE.check_release_writer_groups(report, "Foo", False)
+        return [(lvl, code, msg) for lvl, code, msg in report.rows]
+
+    def test_removed_member_emission_fails(self, monkeypatch):
+        rows = self._run(
+            monkeypatch,
+            {"R23-11": {"FOO": (("ALPHA",), ())}, "R26-11": {"FOO": (("ALPHA",), ("BETA",))}},
+            {("R23-11", "writeFoo"): ("def writeFoo",), ("R26-11", "writeFoo"): ("def writeFoo",)},
+            {"writeFoo": ["ALPHA", "BETA"]},
+        )
+        assert any(lvl == "FAIL" and "R26-11" in msg and "BETA" in msg for lvl, code, msg in rows if code == "VERSION-ALL")
+
+    def test_absent_member_emission_warns(self, monkeypatch):
+        rows = self._run(
+            monkeypatch,
+            {"R23-11": {"FOO": (("ALPHA", "BETA"), ())}, "R26-11": {"FOO": (("ALPHA",), ())}},
+            {("R23-11", "writeFoo"): ("def writeFoo",), ("R26-11", "writeFoo"): ("def writeFoo",)},
+            {"writeFoo": ["ALPHA", "BETA"]},
+        )
+        assert not any(lvl == "FAIL" for lvl, _, _ in rows)
+        assert any(lvl == "WARN" and "R26-11" in msg and "BETA" in msg for lvl, code, msg in rows if code == "VERSION-ALL")
+
+    def test_all_active_passes(self, monkeypatch):
+        rows = self._run(
+            monkeypatch,
+            {"R23-11": {"FOO": (("ALPHA", "BETA"), ())}, "R26-11": {"FOO": (("ALPHA",), ("BETA",))}},
+            {("R23-11", "writeFoo"): ("def writeFoo",), ("R26-11", "writeFoo"): ("def writeFoo",)},
+            {"writeFoo": ["ALPHA"]},
+        )
+        assert any(lvl == "ok" for lvl, _, _ in rows)
+        assert not any(lvl in ("FAIL", "WARN") for lvl, _, _ in rows)
+
+    def test_child_object_tags_follows_whole_object_writer(self):
+        body = ["    self.writeGeneralParameter(child_element, param)", "    self.writeIdentifiable(child_element, obj)"]
+        helper = ["    def writeGeneralParameter(self, parent, param):", '        child = ET.SubElement(parent, "PRM")']
+        assert MODULE._child_object_tags(body, "child_element", lambda _name: helper) == ["PRM"]
+
+    def test_group_absent_in_release_is_skipped(self, monkeypatch):
+        monkeypatch.setattr(MODULE, "_release_sort_key", lambda name: name)
+        rows = self._run(
+            monkeypatch,
+            {"R2.0": {}, "R4.3.1": {"FOO": (("ALPHA",), ())}},
+            {("R4.3.1", "writeFoo"): ("def writeFoo",)},
+            {"writeFoo": ["ALPHA"]},
+        )
+        assert len(rows) == 1
+        assert rows[0][0] == "ok"
+
+
+class TestWriterReleaseDoc:
+    def _run(self, monkeypatch, release_map, docs, enum=False):
+        monkeypatch.setattr(MODULE, "_writer_method_release_map", lambda: release_map)
+        monkeypatch.setattr(MODULE, "_writer_method_docstring", lambda path, method: docs.get((str(path), method)))
+        report = Report()
+        MODULE.check_writer_release_doc(report, "Foo", enum)
+        return [(lvl, code, msg) for lvl, code, msg in report.rows]
+
+    def test_release_docstring_format(self):
+        assert MODULE._writer_release_docstring(["2.0", "2.1.18"]) == "Writer for AUTOSAR versions:\n- 2.0\n- 2.1.18"
+        assert MODULE._writer_release_docstring(["R23-11"]) == "Writer for AUTOSAR versions:\n- R23-11"
+
+    def test_matching_release_docstrings_pass(self, monkeypatch):
+        release_map = {
+            ("base.py", "writeFoo"): ("4.0.3", "4.1.0", "4.1.1", "4.1.2", "4.1.3", "4.2.1"),
+            ("r4_2_2.py", "writeFoo"): ("4.2.2",),
+        }
+        docs = {
+            ("base.py", "writeFoo"): MODULE._writer_release_docstring(release_map[("base.py", "writeFoo")]),
+            ("r4_2_2.py", "writeFoo"): MODULE._writer_release_docstring(release_map[("r4_2_2.py", "writeFoo")]),
+        }
+        rows = self._run(monkeypatch, release_map, docs)
+        assert any(lvl == "ok" and "2" in msg for lvl, code, msg in rows if code == "VERSION-DOC")
+        assert not any(lvl == "FAIL" for lvl, _, _ in rows)
+
+    def test_missing_release_docstring_fails(self, monkeypatch):
+        release_map = {("base.py", "writeFoo"): ("R23-11",), ("r4_2_2.py", "writeFoo"): ("4.2.2",)}
+        docs = {("base.py", "writeFoo"): MODULE._writer_release_docstring(("R23-11",)), ("r4_2_2.py", "writeFoo"): ""}
+        rows = self._run(monkeypatch, release_map, docs)
+        assert any(lvl == "FAIL" and "r4_2_2.py" in msg for lvl, code, msg in rows if code == "VERSION-DOC")
+
+    def test_wrong_release_docstring_fails(self, monkeypatch):
+        release_map = {("r4_2_2.py", "writeFoo"): ("4.2.2",)}
+        docs = {("r4_2_2.py", "writeFoo"): "Writer for AUTOSAR R23-11."}
+        rows = self._run(monkeypatch, release_map, docs)
+        assert any(lvl == "FAIL" and "4.2.2" in msg for lvl, code, msg in rows if code == "VERSION-DOC")
+
+    def test_incomplete_release_list_fails(self, monkeypatch):
+        release_map = {("base.py", "writeFoo"): ("2.1.20", "3.2.3")}
+        docs = {("base.py", "writeFoo"): "Writer for AUTOSAR versions:\n- 2.x/3.x"}
+        rows = self._run(monkeypatch, release_map, docs)
+        assert any(lvl == "FAIL" and "3.2.3" in msg for lvl, code, msg in rows if code == "VERSION-DOC")
+
+    def test_enum_is_info(self, monkeypatch):
+        rows = self._run(monkeypatch, {}, {}, enum=True)
+        assert any(lvl == "INFO" and "enum" in msg for lvl, code, msg in rows if code == "VERSION-DOC")
+
+    def test_docstring_extraction_reads_first_statement(self, tmp_path):
+        path = tmp_path / "writer.py"
+        path.write_text(
+            'class W:\n    def writeFoo(self, element, obj):\n        """Writer for AUTOSAR versions:\n        - 4.0.3\n        - 4.2.1\n        """\n        pass\n',
+            encoding="utf-8",
+        )
+        assert MODULE._writer_method_docstring(path, "writeFoo") == "Writer for AUTOSAR versions:\n- 4.0.3\n- 4.2.1"
+        assert MODULE._writer_method_docstring(path, "writeBar") is None
+        path.write_text("class W:\n    def writeFoo(self, element, obj):\n        pass\n", encoding="utf-8")
+        assert MODULE._writer_method_docstring(path, "writeFoo") == ""
+
+    def test_effective_release_map_resolves_mro(self):
+        release_map = MODULE._writer_method_release_map()
+        assert release_map[("src/armodel/writer/legacy/base_arxml_writer_legacy.py", "writeClientServerToSignalGroupMapping")] == tuple(
+            "2.0 2.1.18 2.1.20 3.0.0 3.0.1 3.0.2 3.0.3 3.0.4 3.0.5 3.0.6 3.0.7 3.1.1 3.1.2 3.1.3 3.1.4 3.1.5 3.2.1 3.2.2 3.2.3".split()
+        )
+        assert release_map[("src/armodel/writer/base/arxml_writer.py", "writeClientServerToSignalGroupMapping")] == tuple("4.0.3 4.1.0 4.1.1 4.1.2 4.1.3 4.2.1".split())
+        assert release_map[("src/armodel/writer/r4x/arxml_writer_r23_11.py", "writeClientServerToSignalGroupMapping")] == ("R23-11",)

@@ -19136,6 +19136,12 @@ class ARXMLParser(AbstractARXMLParser):
         application_error_element = self.find(element, "APPLICATION-ERROR")
         if application_error_element is not None:
             mapping.setApplicationError(self.readApplicationErrorMapping(application_error_element))
+        else:
+            legacy_wrapper = self.find(element, "APPLICATION-ERRORS")
+            if legacy_wrapper is not None:
+                legacy_error = self.find(legacy_wrapper, "APPLICATION-ERROR-MAPPING")
+                if legacy_error is not None:
+                    mapping.setApplicationError(self.readApplicationErrorMapping(legacy_error))
         client_id_element = self.find(element, "CLIENT-ID")
         if client_id_element is not None:
             mapping.setClientID(self.readClientIdMapping(client_id_element))

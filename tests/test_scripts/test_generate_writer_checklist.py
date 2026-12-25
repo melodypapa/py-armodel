@@ -37,7 +37,7 @@ def test_status_values_are_limited_and_correct():
     assert statuses <= {"correct", "incorrect", "other"}
     counts = {status: sum(1 for row in generator.build_rows() if row[5] == status) for status in statuses}
     assert counts.get("incorrect", 0) == 0
-    assert counts.get("other") == 4
+    assert counts.get("other") == len(generator.REVIEWED)
 
 
 def test_versions_come_from_model_checklists_and_can_list_several():

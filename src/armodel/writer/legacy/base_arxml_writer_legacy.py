@@ -17,6 +17,11 @@ from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import (
     ReferenceValue,
     StringValue,
 )
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
+    ClientServerArrayTypeMapping,
+    ClientServerRecordTypeMapping,
+    ClientServerToSignalGroupMapping,
+)
 from armodel.writer.base.arxml_writer import ARXMLWriter
 
 
@@ -149,3 +154,65 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
                 wrapper_element = ET.SubElement(child_element, "SUB-CONTAINERS")
                 for sub_container in sub_containers:
                     self.writeContainer(wrapper_element, sub_container)
+
+    def writeClientServerToSignalGroupMapping(self, element: ET.Element, mapping: ClientServerToSignalGroupMapping):
+        """Writer for AUTOSAR versions:
+        - 2.0
+        - 2.1.18
+        - 2.1.20
+        - 3.0.0
+        - 3.0.1
+        - 3.0.2
+        - 3.0.3
+        - 3.0.4
+        - 3.0.5
+        - 3.0.6
+        - 3.0.7
+        - 3.1.1
+        - 3.1.2
+        - 3.1.3
+        - 3.1.4
+        - 3.1.5
+        - 3.2.1
+        - 3.2.2
+        - 3.2.3
+        """
+        if mapping is not None:
+            child_element = ET.SubElement(element, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING")
+            self.writeDataMapping(child_element, mapping)
+            application_error = mapping.getApplicationError()
+            if application_error is not None:
+                wrapper = ET.SubElement(child_element, "APPLICATION-ERRORS")
+                error_element = ET.SubElement(wrapper, "APPLICATION-ERROR-MAPPING")
+                self.writeARObject(error_element, application_error)
+                self.setChildElementOptionalRefType(error_element, "SYSTEM-SIGNAL-REF", application_error.getSystemSignal())
+            client_id = mapping.getClientID()
+            if client_id is not None:
+                self.writeClientIdMapping(child_element, client_id)
+            composite_mappings = mapping.getCompositeTypeMappings()
+            if len(composite_mappings) > 0:
+                wrapper = ET.SubElement(child_element, "COMPOSITE-TYPE-MAPPINGS")
+                for type_mapping in composite_mappings:
+                    if isinstance(type_mapping, ClientServerArrayTypeMapping):
+                        self.writeClientServerArrayTypeMapping(wrapper, type_mapping)
+                    elif isinstance(type_mapping, ClientServerRecordTypeMapping):
+                        self.writeClientServerRecordTypeMapping(wrapper, type_mapping)
+                    else:
+                        self.notImplemented("Unsupported CompositeTypeMapping %s" % type(type_mapping))
+            empty_signal = mapping.getEmptySignal()
+            if empty_signal is not None:
+                self.writeEmptySignalMapping(child_element, empty_signal)
+            mapped_operation = mapping.getMappedOperationIRef()
+            if mapped_operation is not None:
+                operation_element = ET.SubElement(child_element, "MAPPED-OPERATION-IREF")
+                self.writeOperationInSystemInstanceRefContent(operation_element, mapped_operation)
+            primitive_mappings = mapping.getPrimitiveTypeMappings()
+            if len(primitive_mappings) > 0:
+                wrapper = ET.SubElement(child_element, "PRIMITIVE-TYPE-MAPPINGS")
+                for primitive_mapping in primitive_mappings:
+                    self.writeClientServerPrimitiveTypeMapping(wrapper, primitive_mapping)
+            self.setChildElementOptionalRefType(child_element, "REQUEST-GROUP-REF", mapping.getRequestGroupRef())
+            self.setChildElementOptionalRefType(child_element, "RESPONSE-GROUP-REF", mapping.getResponseGroupRef())
+            sequence_counter = mapping.getSequenceCounter()
+            if sequence_counter is not None:
+                self.writeSequenceCounterMapping(child_element, sequence_counter)
