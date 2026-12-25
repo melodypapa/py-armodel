@@ -897,6 +897,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 40 | An accessor overridden below a stub/bare parent is a declared contract: the parent carries `@abstractmethod` **with** the raising `notImplemented` body and a satisfaction point exists below it; a union-body parent with a release-leaf or sibling-era override stays concrete (case B) | 0041 | ABS | 6 |
 | 41 | Every supported release writer's effective `write<Cls>` emits only that release's active XSD group members (no `atp.Status="removed"` member; no absent member) | 0030.5 | VERSION-ALL | 6 |
 | 42 | Every `write<Cls>` / `set<Cls>` definition in a writer module opens with a leading-newline docstring `"""\nWriter for AUTOSAR versions:\n  - <release>, <release>, ...\n"""` listing every effective release on one 2-space-indented `- ` line | 0030.6 | VERSION-DOC | 6 |
+| 43 | The `# Releases:` checklist line states the releases whose schema declares the class (XSD presence span, FIRST-LAST runs over the release-table spellings) and SPAN verifies it against the schemas | 0042 | SPAN | 7 |
 
 **Reading the table:**
 
@@ -3563,3 +3564,62 @@ syncs — no retroactive sweep.
 `docs/development/parser_writer_conventions.md` (the "Writer" dispatch
 paragraph) documents today's `writeModuleConfiguration` design; update it
 when a conversion changes the shape.
+
+---
+
+## Rule 0042 — The class checklist records the class's AUTOSAR release span (`# Releases:`) *(added 2026-12-25, after the release-span design review)*
+
+The `# Spec:` lines and the `# Spec verified:` stamp record which **corpus the
+class's text came from**; neither says which AUTOSAR releases the class
+itself exists in — the question every release-writer decision (Rules
+0039/0040) starts from. The checklist therefore carries one more header line,
+placed between the stamp and the `# Columns:` line:
+
+```
+# Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.2, p.54
+# Spec verified: R23-11
+# Releases: R2.1.20-R4.0.3, R4.1.1-R4.2.2, R4.3.1-R26-11
+# Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+```
+
+### 42.1 Meaning and format
+
+- **The span is XSD presence**: a release belongs to the span when its schema
+  declares the class's UPPER-SNAKE name (`_upper_group_name`) as a `group`,
+  `complexType`, `element` **or** `simpleType` — legacy schemas declare
+  classes as `<xsd:element>` rather than groups, so all four kinds count.
+- The line is exactly `# Releases: <run>(, <run>)*` — nothing else on the
+  line. A run is `FIRST`, `LAST`, a single release, or `A-B` over the
+  release-table spellings (`src/armodel/release.py` `RELEASE_XSD_MAPPINGS`
+  keys, `R`-prefixed, oldest→newest); alias directory spellings (`R4.3`,
+  `R2.1`) never appear. Disjoint spans are comma-separated runs. `FIRST` /
+  `LAST` anchor to the oldest / newest release.
+- **Unreadable-schema releases are not asserted**: the span is verified only
+  over releases whose schema the audit can actually read (34/39 today; e.g.
+  `R4.1.0` ships no bundled schema). A run *across* such a release is fine;
+  the derived span's runs therefore break at unreadable releases (the real
+  `SwRecordLayoutV` span above breaks at `R4.1.0` and `R4.3.0`). A
+  *standalone* release the audit cannot read warns as unverifiable.
+
+### 42.2 Workflow
+
+- Written at **Step 7** with the rest of the checklist. Derive it, don't
+  guess: the audit prints the derived span in its missing-line warning, or
+  scan the bundled schemas for the class's group name before writing.
+- The `SPAN` audit check verifies at 9a: missing line on a class whose span
+  **WARNs** (backlog — existing classes pick the line up at their next sync,
+  no retroactive sweep); a line that contradicts the schema-derived span
+  **FAILs**; a standalone unverifiable release **WARNs**; a class with no
+  schema declaration at all (`IPsecSaProps` today) is an **INFO** hand-off —
+  no line required, verify by hand at 9b.
+- The stamp and the span are independent: a class stamped `R23-11` may have
+  span `R2.1.20-LAST` (verified against the R23-11 corpus, present since
+  R2.1.20).
+
+**Mechanical.** `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`
+emits `SPAN`. Regression tests:
+`tests/test_scripts/test_audit_class_span.py` — run-notation expansion
+(hyphenated names, FIRST/LAST, disjoint runs, single release), the
+verifiable/unverifiable distinction, backlog WARN, mismatch FAIL, INFO
+hand-off, and real-tree pins (`SwRecordLayoutV` present through `R26-11` and
+absent from `R2.0`; `ModuleConfiguration` legacy-only through `R3.2.3`).
