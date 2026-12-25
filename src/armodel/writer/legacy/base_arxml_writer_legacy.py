@@ -18,6 +18,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import (
     StringValue,
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
+    ApplicationErrorMapping,
     ClientServerArrayTypeMapping,
     ClientServerRecordTypeMapping,
     ClientServerToSignalGroupMapping,
@@ -156,36 +157,16 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
                     self.writeContainer(wrapper_element, sub_container)
 
     def writeClientServerToSignalGroupMapping(self, element: ET.Element, mapping: ClientServerToSignalGroupMapping):
-        """Writer for AUTOSAR versions:
-        - 2.0
-        - 2.1.18
-        - 2.1.20
-        - 3.0.0
-        - 3.0.1
-        - 3.0.2
-        - 3.0.3
-        - 3.0.4
-        - 3.0.5
-        - 3.0.6
-        - 3.0.7
-        - 3.1.1
-        - 3.1.2
-        - 3.1.3
-        - 3.1.4
-        - 3.1.5
-        - 3.2.1
-        - 3.2.2
-        - 3.2.3
+        """
+        Writer for AUTOSAR versions:
+          - 2.0, 2.1.18, 2.1.20, 3.0.0, 3.0.1, 3.0.2, 3.0.3, 3.0.4, 3.0.5, 3.0.6, 3.0.7, 3.1.1, 3.1.2, 3.1.3, 3.1.4, 3.1.5, 3.2.1, 3.2.2, 3.2.3
         """
         if mapping is not None:
             child_element = ET.SubElement(element, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING")
             self.writeDataMapping(child_element, mapping)
             application_error = mapping.getApplicationError()
             if application_error is not None:
-                wrapper = ET.SubElement(child_element, "APPLICATION-ERRORS")
-                error_element = ET.SubElement(wrapper, "APPLICATION-ERROR-MAPPING")
-                self.writeARObject(error_element, application_error)
-                self.setChildElementOptionalRefType(error_element, "SYSTEM-SIGNAL-REF", application_error.getSystemSignal())
+                self.writeApplicationErrorMapping(child_element, application_error)
             client_id = mapping.getClientID()
             if client_id is not None:
                 self.writeClientIdMapping(child_element, client_id)
@@ -216,3 +197,13 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
             sequence_counter = mapping.getSequenceCounter()
             if sequence_counter is not None:
                 self.writeSequenceCounterMapping(child_element, sequence_counter)
+
+    def writeApplicationErrorMapping(self, element: ET.Element, mapping: ApplicationErrorMapping):
+        """
+        Writer for AUTOSAR versions:
+          - 2.0, 2.1.18, 2.1.20, 3.0.0, 3.0.1, 3.0.2, 3.0.3, 3.0.4, 3.0.5, 3.0.6, 3.0.7, 3.1.1, 3.1.2, 3.1.3, 3.1.4, 3.1.5, 3.2.1, 3.2.2, 3.2.3
+        """
+        if mapping is not None:
+            wrapper = ET.SubElement(element, "APPLICATION-ERRORS")
+            error_element = ET.SubElement(wrapper, "APPLICATION-ERROR-MAPPING")
+            self.writeApplicationErrorMappingContent(error_element, mapping)

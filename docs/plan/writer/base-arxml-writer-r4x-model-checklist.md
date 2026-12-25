@@ -28,10 +28,10 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 
 | Item | Count |
 |---|---:|
-| Writer methods checked | 1986 |
+| Writer methods checked | 1987 |
 | `correct` | 1981 |
 | `incorrect` | 0 |
-| `other` | 5 |
+| `other` | 6 |
 
 ## Model checklist
 
@@ -158,7 +158,8 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `APPLICATION-DEFERRED-DATA-TYPE` | `writeApplicationDeferredDataType()` | `ApplicationDeferredDataType` | R23-11 | R20-11 | correct |
 | `APPLICATION-ENTRY` | `writeApplicationEntry()` | `ApplicationEntry` | R23-11 | 4.0.3 | correct |
 | `APPLICATION-ERROR` | `writeApplicationError()` | `ApplicationError` | R23-11 | 2.0 | correct |
-| `APPLICATION-ERROR` | `writeApplicationErrorMapping()` | `ApplicationErrorMapping` | R4.1.3 | 2.0 | correct |
+| `APPLICATION-ERRORS` | `writeApplicationErrorMapping()` | `ApplicationErrorMapping` | R4.1.3 | 2.1.20 | other |
+| `SYSTEM-SIGNAL-REF` | `writeApplicationErrorMappingContent()` | `ApplicationErrorMapping` | — | 2.0 | correct |
 | `APPLICATION-INTERFACE` | `writeApplicationInterface()` | `ApplicationInterface` | R23-11 | R21-11 | correct |
 | `APPLICATION-PARTITION` | `writeApplicationPartition()` | `ApplicationPartition` | R23-11 | 4.3.1 | correct |
 | `APPLICATION-PARTITION-TO-ECU-PARTITION-MAPPING` | `writeApplicationPartitionToEcuPartitionMapping()` | `ApplicationPartitionToEcuPartitionMapping` | R23-11 | 4.3.1 | correct |

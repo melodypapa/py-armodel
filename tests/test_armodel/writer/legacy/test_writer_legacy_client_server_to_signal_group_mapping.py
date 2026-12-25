@@ -69,6 +69,29 @@ def test_legacy_writer_emits_application_errors_wrapper(release):
     assert round_tripped.getApplicationError().getSystemSignal().getValue() == "/AUTOSAR/System/S/AppErr"
 
 
+@pytest.mark.parametrize("release", _legacy_releases())
+def test_legacy_write_application_error_mapping_override(release):
+    parent = ET.Element("PARENT", {"xmlns": NS})
+    ARXMLWriterFactory.create(release).writeApplicationErrorMapping(parent, _mapping().getApplicationError())
+    assert parent.find("APPLICATION-ERRORS/APPLICATION-ERROR-MAPPING/SYSTEM-SIGNAL-REF") is not None
+    assert parent.find("APPLICATION-ERROR") is None
+
+
+def test_legacy_writer_reuses_application_error_mapping_helper():
+    import ast
+
+    path = Path("src/armodel/writer/legacy/base_arxml_writer_legacy.py")
+    cls = next(n for n in ast.parse(path.read_text(encoding="utf-8")).body if isinstance(n, ast.ClassDef) and n.name == "BaseARXMLWriterLegacy")
+    methods = {n.name: n for n in cls.body if isinstance(n, ast.FunctionDef)}
+    text = path.read_text(encoding="utf-8")
+    error_helper = ast.get_source_segment(text, methods["writeApplicationErrorMapping"])
+    aggregator = ast.get_source_segment(text, methods["writeClientServerToSignalGroupMapping"])
+    assert "self.writeApplicationErrorMappingContent(" in error_helper
+    assert "self.writeApplicationErrorMapping(" in aggregator
+    assert "self.writeARObject(" not in error_helper
+    assert "APPLICATION-ERROR-MAPPING" not in aggregator
+
+
 def test_r4_0_3_writer_keeps_direct_application_error():
     parent = ET.Element("PARENT", {"xmlns": NS})
     ARXMLWriterFactory.create("4.0.3").writeClientServerToSignalGroupMapping(parent, _mapping())

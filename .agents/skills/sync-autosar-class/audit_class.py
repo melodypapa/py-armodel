@@ -1838,6 +1838,10 @@ def check_base(rep: Report, cls: str, node: ast.ClassDef, enum: bool) -> None:
         return
     want_r = {"read" + b for b in bases}
     want_w = {"write" + b for b in bases}
+    content_r = "read" + cls + "Content"
+    content_w = "write" + cls + "Content"
+    direct_r = want_r | ({content_r} if want_r & pcalls.get(content_r, set()) else set())
+    direct_w = want_w | ({content_w} if want_w & wcalls.get(content_w, set()) else set())
     if "ARType" in bases:
         # ARLiteral-family primitives carry no XML element of their own; their
         # value (and the T timestamp) is read/written through the typed leaf
@@ -1872,7 +1876,7 @@ def check_base(rep: Report, cls: str, node: ast.ClassDef, enum: bool) -> None:
 
     hit = _reaches_any("parser", confirmed_r or r_pts, want_r)
     if hit:
-        if want_r & pcalls[hit]:
+        if direct_r & pcalls[hit]:
             rep.ok("BASE", "reader entry point %s directly calls %s" % (hit, ", ".join(sorted(want_r))))
         else:
             # Say what was actually verified. This walk proves the call exists in the
@@ -1902,7 +1906,7 @@ def check_base(rep: Report, cls: str, node: ast.ClassDef, enum: bool) -> None:
 
     hit = _reaches_any("writer", confirmed_w or w_pts, want_w)
     if hit:
-        if want_w & wcalls[hit]:
+        if direct_w & wcalls[hit]:
             rep.ok("BASE", "writer entry point %s directly calls %s" % (hit, ", ".join(sorted(want_w))))
         else:
             rep.warn("BASE", "writer entry point %s reaches %s within %d calls, but indirectly — confirm the base helper is applied to THIS instance" % (hit, "/".join(sorted(want_w)), _REACH_DEPTH))
@@ -3321,18 +3325,32 @@ def _writer_method_release_map() -> Dict[Tuple[str, str], Tuple[str, ...]]:
 
 
 def _writer_release_docstring(releases: Sequence[str]) -> str:
-    """Canonical multiline release docstring for a writer method."""
-    return "Writer for AUTOSAR versions:\n" + "\n".join("- %s" % release for release in releases)
+    """Canonical release docstring for a writer method (leading newline keeps the 2-space indent Black-clean)."""
+    return "\nWriter for AUTOSAR versions:\n  - " + ", ".join(releases)
 
 
 def _writer_method_docstring(path: Path, method: str) -> Optional[str]:
     try:
-        tree = ast.parse(read(path))
+        text = read(path)
+        tree = ast.parse(text)
     except SyntaxError:
         return None
     for node in ast.walk(tree):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == method:
-            return ast.get_docstring(node) or ""
+            stmt = node.body[0] if node.body else None
+            if not (isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Constant) and isinstance(stmt.value.value, str)):
+                return ""
+            lines = text.splitlines()[stmt.lineno - 1 : stmt.end_lineno]
+            indent = stmt.col_offset
+            first = lines[0].lstrip()
+            quote = first[:3]
+            if len(lines) == 1:
+                return first[3:-3]
+            body = [first[3:]]
+            body += [line[indent:] if line.startswith(" " * indent) else line.lstrip() for line in lines[1:-1]]
+            last = lines[-1].lstrip()
+            body.append(last[:-3] if last.endswith(quote) else last)
+            return "\n".join(body).rstrip()
     return None
 
 
@@ -3647,12 +3665,12 @@ def check_members(rep: Report, cls: str, node: ast.ClassDef, enum: bool) -> None
         return
     _check_create_shape(rep, members, base_map)
     pcalls = collect_calls(PARSER)
-    wcalls = collect_calls(WRITER) | collect_calls(BASE_WRITER_R4X)
+    wcalls = collect_calls(WRITER) | collect_calls(BASE_WRITER_R4X) | collect_calls(BASE_WRITER_LEGACY)
     if not pcalls or not wcalls:
         rep.warn("MEMBER", "parser/writer source not found — skipped")
         return
     known_r = known_helper_names(PARSER, ABSTRACT_PARSER)
-    known_w = known_helper_names(WRITER, BASE_WRITER_R4X, ABSTRACT_WRITER)
+    known_w = known_helper_names(WRITER, BASE_WRITER_R4X, BASE_WRITER_LEGACY, ABSTRACT_WRITER)
     confirmed_r = [f for f in ("read" + cls, "get" + cls) if f in pcalls]
     confirmed_w = [f for f in ("write" + cls, "set" + cls) if f in wcalls]
     r_pts = confirmed_r or _entry_points(pcalls, ("read" + cls, "get" + cls), (cls, "create" + cls, "get" + cls), cls)
