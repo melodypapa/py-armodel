@@ -3258,14 +3258,16 @@ def check_release_writer_groups(rep: Report, cls: str, enum: bool, blk_lines: Se
         return
     findings = 0
     for release in sorted(all_releases, key=_release_sort_key):
-        active, removed = all_releases[release].get(group, ((), ()))
+        if group not in all_releases[release]:
+            continue
+        active, removed = all_releases[release][group]
         method = next((name for name in ("write" + cls, "set" + cls) if _release_method_body(release, name)), None)
         if method is None:
             continue
         emitted = set(_emitted_tags(method, cls, lookup=lambda name, rel=release: list(_release_method_body(rel, name)), include_children=True)) & union
         bad_removed = sorted(emitted & set(removed))
         if bad_removed:
-            rep.fail("VERSION-ALL", "%s %s emits atp.Status=\"removed\" member(s) of %s: %s" % (release, method, group, ", ".join(bad_removed)))
+            rep.fail("VERSION-ALL", '%s %s emits atp.Status="removed" member(s) of %s: %s' % (release, method, group, ", ".join(bad_removed)))
             findings += 1
             continue
         bad_absent = sorted(emitted - set(active))

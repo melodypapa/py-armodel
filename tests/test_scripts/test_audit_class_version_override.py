@@ -202,3 +202,14 @@ class TestReleaseWriterGroups:
         body = ["    self.writeGeneralParameter(child_element, param)", "    self.writeIdentifiable(child_element, obj)"]
         helper = ["    def writeGeneralParameter(self, parent, param):", '        child = ET.SubElement(parent, "PRM")']
         assert MODULE._child_object_tags(body, "child_element", lambda _name: helper) == ["PRM"]
+
+    def test_group_absent_in_release_is_skipped(self, monkeypatch):
+        monkeypatch.setattr(MODULE, "_release_sort_key", lambda name: name)
+        rows = self._run(
+            monkeypatch,
+            {"R2.0": {}, "R4.3.1": {"FOO": (("ALPHA",), ())}},
+            {("R4.3.1", "writeFoo"): ("def writeFoo",)},
+            {"writeFoo": ["ALPHA"]},
+        )
+        assert len(rows) == 1
+        assert rows[0][0] == "ok"
