@@ -896,7 +896,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 39 | A SHORT-NAME class emitted under multiple wrapper tags keeps keyed `set<Cls>` and uses `read<Cls>Content` (not `read<Cls>`/`get<Cls>`) to fill the factory-created instance | 0038 | — | 5 |
 | 40 | An accessor overridden below a stub/bare parent is a declared contract: the parent carries `@abstractmethod` **with** the raising `notImplemented` body and a satisfaction point exists below it; a union-body parent with a release-leaf override stays concrete (case B) | 0041 | ABS | 6 |
 | 41 | Every supported release writer's effective `write<Cls>` emits only that release's active XSD group members (no `atp.Status="removed"` member; no absent member) | 0030.5 | VERSION-ALL | 6 |
-| 42 | Every `write<Cls>` / `set<Cls>` definition in a writer module opens with `"""Writer for AUTOSAR <release>."""` matching that writer class's docstring label (or the shared-base era) | 0030.6 | VERSION-DOC | 6 |
+| 42 | Every `write<Cls>` / `set<Cls>` definition in a writer module opens with a multiline `"""Writer for AUTOSAR versions:\n- <release>\n..."""` listing every effective release that resolves to that definition | 0030.6 | VERSION-DOC | 6 |
 
 **Reading the table:**
 
@@ -2898,29 +2898,35 @@ Regression tests: `tests/test_scripts/test_audit_class_version_override.py::Test
 ### 30.6 Writer-method release docstring (`VERSION-DOC`)
 
 Every `write<ClassName>` / `set<ClassName>` definition in `src/armodel/writer/` opens with a
-one-line docstring in the same style as its writer class docstring, naming the AUTOSAR release
-(or era for a shared base) whose serialization the method implements:
+multiline docstring listing **every** AUTOSAR release whose effective writer resolves to that
+definition, one bullet per line in canonical release order (`AUTOSARRelease.RELEASE_XSD_MAPPINGS`),
+using the exact release IDs (`2.0`, `2.1.20`, `3.2.3`, `4.0.3`, `4.2.2`, `R4.3.1`, `R23-11`, …):
 
 ```python
-class ARXMLWriterR4_2_2(BaseARXMLWriterR4x):
-    """Writer for AUTOSAR 4.2.2."""
-
     def writeClientServerToSignalGroupMapping(self, element, mapping):
-        """Writer for AUTOSAR 4.2.2."""
+        """Writer for AUTOSAR versions:
+        - 4.0.3
+        - 4.1.0
+        - 4.1.1
+        - 4.1.2
+        - 4.1.3
+        - 4.2.1
+        """
 ```
 
-The expected label is the **first line of that writer class's own docstring** (`4.2.2`,
-`R4.3.1`, `R23-11`, `2.1.20`, …), so a reader can tell at a glance which AUTOSAR version a
-`writeXxx` body targets without tracing the MRO. Shared base writers use `R23-11` for
-`arxml_writer.py`, `2.x/3.x` for `BaseARXMLWriterLegacy`, and `4.x` for `BaseARXMLWriterR4x`.
+Never abbreviate the list as `2.x/3.x` or `4.x`: a base writer can serve many discrete releases
+and a reader must see all of them. The effective releases are resolved through
+`ARXMLWriterFactory._WRITERS` (the same MRO chain `VERSION-ALL` uses), so a release leaf lists
+its own single release, while a shared base lists every release that inherits that method.
 
 `scripts/generate_version_writer_overrides.py` preserves a base method's docstring and rewrites
-its release label to the target release (`Writer for AUTOSAR <release>.`); only methods whose
-base defines a docstring are touched.
+its release list to the generated leaf's releases (`Writer for AUTOSAR versions:\n- <release>`);
+only methods whose base defines a docstring are touched.
 
 `audit_class.py` reports `VERSION-DOC`: for every `write<Cls>` / `set<Cls>` definition in any
-writer module, the docstring must equal `Writer for AUTOSAR <label>.` for that module's expected
-label. A missing or mismatched docstring is a `FAIL`; no definition or an enum is `INFO`.
+writer module, the docstring must equal `Writer for AUTOSAR versions:` followed by one
+`- <release>` line per effective release. A missing or mismatched docstring is a `FAIL`; no
+definition or an enum is `INFO`.
 
 Regression tests: `tests/test_scripts/test_audit_class_version_override.py::TestWriterReleaseDoc`.
 

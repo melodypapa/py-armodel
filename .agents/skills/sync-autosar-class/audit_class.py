@@ -139,9 +139,9 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
 
   VERSION-DOC
            Rule 0030.6: every ``write<Cls>``/``set<Cls>`` definition in a writer
-           module must open with a one-line docstring ``Writer for AUTOSAR
-           <release>.`` (the writer-class docstring style), naming the release
-           (or era for a base writer) whose serialization it implements.
+           module must open with a multiline docstring listing, one bullet per
+           line, every AUTOSAR release whose effective writer resolves to that
+           definition.
 
   WRITE-ORDER
            the writer emits the class's schema elements in its XSD group's
@@ -2244,7 +2244,13 @@ def _method_shapes_encode(index: Dict[str, Tuple[_MethodShape, ...]]) -> Dict[st
 
 
 def _method_shapes_decode(raw: Dict[str, List[Dict[str, object]]]) -> Dict[str, Tuple[_MethodShape, ...]]:
-    return {name: tuple(_MethodShape(**shape) for shape in shapes) for name, shapes in raw.items()}
+    return {
+        name: tuple(
+            _MethodShape(str(shape["path"]), int(shape["line"]), tuple(shape["params"]), tuple(shape["tags"]), tuple(shape["annotations"]))
+            for shape in shapes
+        )
+        for name, shapes in raw.items()
+    }
 
 
 @_cached("method_shapes", domain="source", encode=_method_shapes_encode, decode=_method_shapes_decode)
@@ -3284,41 +3290,39 @@ def check_release_writer_groups(rep: Report, cls: str, enum: bool, blk_lines: Se
         rep.ok("VERSION-ALL", "every release writer emits only active %s members" % group)
 
 
-def _writer_class_release_label(path: Path) -> Optional[str]:
-    """The AUTOSAR release/era named by a writer class's own docstring first line."""
-    try:
-        tree = ast.parse(read(path))
-    except SyntaxError:
-        return None
-    for node in tree.body:
-        if isinstance(node, ast.ClassDef):
-            doc = ast.get_docstring(node)
-            if doc:
-                match = re.match(r"Writer for AUTOSAR (.+)\.$", doc.splitlines()[0])
-                if match:
-                    return match.group(1)
-    return None
-
-
 @lru_cache(maxsize=None)
-def _writer_release_doc_targets() -> Tuple[Tuple[str, str], ...]:
-    """(expected AUTOSAR release/era, writer path) for every writer module."""
-    targets: List[Tuple[str, str]] = []
-    leaves: Set[str] = set()
-    for release in _release_order():
-        suffix = release[1:] if release.startswith("R") else release
-        era = "legacy" if suffix.startswith(("2.", "3.")) else "r4x"
-        leaf = "src/armodel/writer/%s/arxml_writer_r%s.py" % (era, suffix.replace(".", "_").replace("-", "_"))
-        if leaf in leaves or not (_REPO_ROOT / leaf).exists():
+def _writer_method_release_map() -> Dict[Tuple[str, str], Tuple[str, ...]]:
+    """(relative writer path, method name) -> releases resolving to that definition."""
+    src = str(_REPO_ROOT / "src")
+    if src not in sys.path:
+        sys.path.insert(0, src)
+    from armodel.factory import ARXMLWriterFactory
+    from armodel.release import AUTOSARRelease
+
+    out: Dict[Tuple[str, str], List[str]] = {}
+    for release in sorted(AUTOSARRelease.RELEASE_XSD_MAPPINGS, key=_release_sort_key):
+        writer_cls = ARXMLWriterFactory._WRITERS.get(release)
+        if writer_cls is None:
             continue
-        leaves.add(leaf)
-        label = _writer_class_release_label(_REPO_ROOT / leaf)
-        if label:
-            targets.append((label, leaf))
-    for label, path in ((BASE_RELEASE, WRITER), ("2.x/3.x", BASE_WRITER_LEGACY), ("4.x", BASE_WRITER_R4X)):
-        if (_REPO_ROOT / path).exists():
-            targets.append((label, str(path)))
-    return tuple(targets)
+        for name in dir(writer_cls):
+            if not name.startswith(("write", "set")):
+                continue
+            code = getattr(getattr(writer_cls, name, None), "__code__", None)
+            if code is None:
+                continue
+            try:
+                rel = Path(code.co_filename).relative_to(_REPO_ROOT).as_posix()
+            except ValueError:
+                continue
+            if not rel.startswith("src/armodel/writer/"):
+                continue
+            out.setdefault((rel, name), []).append(release)
+    return {key: tuple(value) for key, value in out.items()}
+
+
+def _writer_release_docstring(releases: Sequence[str]) -> str:
+    """Canonical multiline release docstring for a writer method."""
+    return "Writer for AUTOSAR versions:\n" + "\n".join("- %s" % release for release in releases)
 
 
 def _writer_method_docstring(path: Path, method: str) -> Optional[str]:
@@ -3333,29 +3337,30 @@ def _writer_method_docstring(path: Path, method: str) -> Optional[str]:
 
 
 def check_writer_release_doc(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
-    """Rule 0030.6: every ``write<Cls>`` documents the AUTOSAR release it writes for."""
+    """Rule 0030.6: every ``write<Cls>`` lists every AUTOSAR release it serves."""
     if enum:
         rep.info("VERSION-DOC", "enum — no writeXxx release docstring required")
         return
+    release_map = _writer_method_release_map()
     found = 0
     problems: List[str] = []
-    for expected, path_str in _writer_release_doc_targets():
-        path = Path(path_str)
-        for method in ("write" + cls, "set" + cls):
-            doc = _writer_method_docstring(path, method)
-            if doc is None:
-                continue
-            found += 1
-            want = "Writer for AUTOSAR %s." % expected
-            if doc != want:
-                problems.append("%s %s: %r (expected %r)" % (path_str, method, doc, want))
+    for (path_str, name), releases in sorted(release_map.items()):
+        if name not in ("write" + cls, "set" + cls):
+            continue
+        doc = _writer_method_docstring(Path(path_str), name)
+        if doc is None:
+            continue
+        found += 1
+        want = _writer_release_docstring(releases)
+        if doc != want:
+            problems.append("%s %s: %r (expected %r)" % (path_str, name, doc, want))
     if not found:
         rep.info("VERSION-DOC", "no write%s in any writer module" % cls)
         return
     if problems:
         rep.fail("VERSION-DOC", "write%s release docstring mismatch(es): %s" % (cls, "; ".join(problems[:4])))
     else:
-        rep.ok("VERSION-DOC", "all %d write%s definition(s) document their AUTOSAR release" % (found, cls))
+        rep.ok("VERSION-DOC", "all %d write%s definition(s) document their AUTOSAR releases" % (found, cls))
 
 
 @_cached("model_class_stored")
