@@ -60,7 +60,7 @@ document = AUTOSAR.getInstance()
 document.setARRelease('R23-11')  # DEFAULT_RELEASE; use the synced release when newer
 ```
 
-Detailed rules live in **`rules.md`** (*Rule 0001*–*Rule 0041*); this skill is self-contained (no external rules document). Each step below points into `rules.md` for the detail — do not re-derive it here.
+Detailed rules live in **`rules.md`** (*Rule 0001*–*Rule 0042*); this skill is self-contained (no external rules document). Each step below points into `rules.md` for the detail — do not re-derive it here.
 
 ## When to use / NOT to use
 
@@ -243,7 +243,7 @@ round-trip) certifies a class as reviewed.
 | page-number script | `python .agents/skills/sync-autosar-class/pdf_page.py <ClassName>` — **the only way to get `p.NN`**; scans all `autosar/<release>/pdf/*.pdf` and prints `<release>/<pdf> \| Table N.M: <ClassName> \| p.<page>`. Flags (`--pdf`, `--root DIR` repeatable for external PDF corpora, `--table`, `--refresh`) and the cached index are documented in `--help`. Use it in Steps 1/4 whenever the `# Spec:` line needs `p.NN`. It normalizes PDF ligatures (U+FB00–U+FB06) in extracted captions; if it still reports no hit, do a direct pypdf caption scan before citing a markdown line (Rule 0002 — a markdown-line citation is valid only when the PDF caption is genuinely absent) |
 | deviation records | `docs/examples/method_deviation_by_class.md` (format in *Rule 0014*) |
 | XSD ground truth | the synced release's bundled schema: `src/armodel/validation/schemas/<release>/*.xsd` (all bundled releases are listed in `src/armodel/release.py`; e.g. R23-11 → `AUTOSAR_00052.xsd`, R26-11 → `AUTOSAR_00055.xsd`) |
-| **pre-stamp audit script** | `python .agents/skills/sync-autosar-class/audit_class.py <ClassName> [<ClassName> ...]` — the mechanical 9a gate: it runs 32 checks (BLOCK, ROWS, SPAN, BASE, MEMBER, CREATE, TREF, NAME, TYPE-COMMENT, DOC, DOCTAIL, SPACING, SPECLINE, CITATION, SPEC-BASE, XSD-BASE, LOCATION, STAMP, PREFIX, PAIRING, PARENT, DISPATCH, ABS, KEYED, KEYCOUNT, WRITE-ORDER, XSD-MEMBERS, XSD-REMOVED, VERSION, VERSION-ALL, VERSION-DOC, PATTERN) plus the status codes `PARSE`/`FIND`. `--help` prints every check with its rule; the Rule 0006.1 table maps each check to the step a failure sends you back to. `--all` sweeps the tree, `--file` narrows the search, `--json` is machine-readable. Exits 1 on any `FAIL`. `WARN` and `INFO` lines never fail the run, but every audit `WARN` line and every `INFO` hand-off (it carries "by hand" or "9b eye check") must be answered in the 9b ask (*Rule 0006.1*); an `INFO` that is not a hand-off is a state note and needs nothing. **Run it at Step 7 and again at 9a; for a batch or deferred 9b it is one part of the class-scoped battery re-run over every row before the ask** (*Rules 0024–0026*) |
+| **pre-stamp audit script** | `python .agents/skills/sync-autosar-class/audit_class.py <ClassName> [<ClassName> ...]` — the mechanical 9a gate: it runs 33 checks (BLOCK, ROWS, SPAN, BASE, MEMBER, CREATE, TREF, NAME, TYPE-COMMENT, DOC, DOCTAIL, SPACING, SPECLINE, CITATION, SPEC-BASE, XSD-BASE, LOCATION, STAMP, PREFIX, PAIRING, PARENT, DISPATCH, ABS, KEYED, KEYCOUNT, WRITE-ORDER, XSD-MEMBERS, XSD-REMOVED, VERSION, VERSION-ALL, VERSION-DOC, ACTIVATION, PATTERN) plus the status codes `PARSE`/`FIND`. `--help` prints every check with its rule; the Rule 0006.1 table maps each check to the step a failure sends you back to. `--all` sweeps the tree, `--file` narrows the search, `--json` is machine-readable. Exits 1 on any `FAIL`. `WARN` and `INFO` lines never fail the run, but every audit `WARN` line and every `INFO` hand-off (it carries "by hand" or "9b eye check") must be answered in the 9b ask (*Rule 0006.1*); an `INFO` that is not a hand-off is a state note and needs nothing. **Run it at Step 7 and again at 9a; for a batch or deferred 9b it is one part of the class-scoped battery re-run over every row before the ask** (*Rules 0024–0026*) |
 
 ### The 9-step workflow (TDD, per class)
 
@@ -483,7 +483,7 @@ mutator/getter row convention. Full detail: *Rule 0002*.
 
 ## References
 
-- **Rules (self-contained):** `rules.md` in this skill folder — *Rule 0001*–*Rule 0041*;
+- **Rules (self-contained):** `rules.md` in this skill folder — *Rule 0001*–*Rule 0042*;
   its table of contents lists every rule and sub-rule.
 - **Checklist examples:** `checklist-examples.md` in this skill folder.
 - **Audit script help:** `python .agents/skills/sync-autosar-class/audit_class.py --help`

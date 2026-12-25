@@ -995,7 +995,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `FM-FEATURE-MAP-ASSERTION` | `writeFMFeatureMapAssertion()` | `FMFeatureMapAssertion` | R23-11 | 4.1.1 | correct |
 | `FM-FEATURE-MAP-CONDITION` | `writeFMFeatureMapCondition()` | `FMFeatureMapCondition` | R23-11 | 4.1.1 | correct |
 | `FM-FEATURE-MAP-ELEMENT` | `writeFMFeatureMapElement()` | `FMFeatureMapElement` | R23-11 | 4.1.1 | correct |
-| `FM-FEATURE-MODEL` | `writeFMFeatureModel()` | `FMFeatureModel` | R23-11 | 4.1.1 | correct |
+| `FM-FEATURE-MODEL` | `writeFMFeatureModel()` | `FMFeatureModel` | R26-11 | 4.1.1 | correct |
 | `FM-FEATURE-RELATION` | `writeFMFeatureRelation()` | `FMFeatureRelation` | R23-11 | 4.1.1 | correct |
 | `FM-FEATURE-RESTRICTION` | `writeFMFeatureRestriction()` | `FMFeatureRestriction` | R23-11 | 4.1.1 | correct |
 | `FM-FEATURE-SELECTION` | `writeFMFeatureSelection()` | `FMFeatureSelection` | R23-11 | 4.1.1 | correct |

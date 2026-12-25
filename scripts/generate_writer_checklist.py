@@ -126,6 +126,13 @@ def _writer_methods(path: Path, class_name: str) -> Dict[str, ast.FunctionDef]:
     return {node.name: node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name.startswith(("write", "set"))}
 
 
+def _is_suppression(node: ast.FunctionDef) -> bool:
+    calls = [n for n in ast.walk(node) if isinstance(n, ast.Call)]
+    if not any(isinstance(c.func, ast.Attribute) and c.func.attr == "notImplemented" for c in calls):
+        return False
+    return not any(isinstance(c.func, ast.Attribute) and (c.func.attr == "SubElement" or c.func.attr.startswith(("setChildElement", "write"))) for c in calls)
+
+
 def _fixed_tag_keys(targets: Dict[str, int]) -> Dict[str, str]:
     """Recover tags for keyed helpers whose `key` is one literal at every call site."""
     literal: Dict[str, Set[str]] = {name: set() for name in targets}
@@ -190,7 +197,7 @@ def build_rows() -> List[Tuple[str, str, str, str, str, str]]:
             xsd_releases |= set(elements.get(tag, []))
         min_xsd = sorted(xsd_releases, key=_release_sort_key)[0] if xsd_releases else "—"
 
-        locations = sum(name in methods for methods in (base_methods, r3_methods, old_methods))
+        locations = sum(name in methods and not _is_suppression(methods[name]) for methods in (base_methods, r3_methods, old_methods))
         if name in REVIEWED:
             status = "other"
         elif locations == 1:

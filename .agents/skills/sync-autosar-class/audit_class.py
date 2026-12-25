@@ -143,6 +143,12 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            line, every AUTOSAR release whose effective writer resolves to that
            definition and whose XSD declares the class.
 
+  ACTIVATION
+           Rule 0039.3: a release writer's effective ``write<Cls>`` must be
+           active exactly on the releases whose XSD declares the class; an
+           inactive release must have no definition or a static
+           ``notImplemented`` suppression.
+
   WRITE-ORDER
            the writer emits the class's schema elements in its XSD group's
            `xsd:sequence` order (Rule 0029), following same-class helper calls
@@ -3531,6 +3537,72 @@ def check_writer_release_doc(rep: Report, cls: str, enum: bool, blk_lines: Seque
         rep.ok("VERSION-DOC", "all %d write%s definition(s) document their AUTOSAR releases" % (found, cls))
 
 
+def _is_writer_suppression(lines: Sequence[str]) -> bool:
+    code = [line for line in lines if line.strip() and not line.strip().startswith("#")]
+    if not any("notImplemented(" in line for line in code):
+        return False
+    return not any("SubElement(" in line or "setChildElement" in line or re.search(r"self\.write\w+\(", line) for line in code)
+
+
+@lru_cache(maxsize=None)
+def _effective_writer_definition(release: str, method: str):
+    src = str(_REPO_ROOT / "src")
+    if src not in sys.path:
+        sys.path.insert(0, src)
+    from armodel.factory import ARXMLWriterFactory
+
+    writer_cls = ARXMLWriterFactory._WRITERS.get(release)
+    if writer_cls is None:
+        return None
+    for klass in writer_cls.__mro__:
+        fn = klass.__dict__.get(method)
+        if fn is None:
+            continue
+        code = getattr(fn, "__code__", None)
+        path = Path(code.co_filename) if code is not None else None
+        if path is None or not path.exists():
+            continue
+        try:
+            rel = path.relative_to(_REPO_ROOT).as_posix()
+        except ValueError:
+            continue
+        return rel, tuple(_method_body_in(read(path).splitlines(), method))
+    return None
+
+
+def check_xsd_activation(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
+    """Rule 0039.3: writer activation follows the release XSD declaration span."""
+    if enum:
+        rep.ok("ACTIVATION", "enum — no writer activation to check")
+        return
+    spans = _release_span_index()
+    if cls not in spans:
+        rep.info("ACTIVATION", "no XSD declaration for %s — activation unconstrained" % cls)
+        return
+    from armodel.release import AUTOSARRelease
+
+    active = spans[cls]
+    raw_by_canonical = {r if r.startswith("R") else "R" + r: r for r in AUTOSARRelease.RELEASE_XSD_MAPPINGS}
+    method = "write" + cls
+    inactive_active, active_missing = [], []
+    for release in _span_canonical_releases():
+        if _xsd_path(release) is None:
+            continue
+        definition = _effective_writer_definition(raw_by_canonical.get(release, release), method)
+        suppressed = definition is None or _is_writer_suppression(definition[1])
+        if release in active:
+            if suppressed:
+                active_missing.append("%s (%s)" % (release, definition[0] if definition else "absent"))
+        elif not suppressed:
+            inactive_active.append("%s (%s)" % (release, definition[0]))
+    if inactive_active:
+        rep.fail("ACTIVATION", "%s writer active without XSD declaration in: %s" % (cls, ", ".join(inactive_active[:6])))
+    if active_missing:
+        rep.fail("ACTIVATION", "%s writer inactive despite XSD declaration in: %s" % (cls, ", ".join(active_missing[:6])))
+    if not inactive_active and not active_missing:
+        rep.ok("ACTIVATION", "%s writer activated exactly on its XSD declaration span" % cls)
+
+
 @_cached("model_class_stored")
 def _model_class_stored() -> Dict[str, Tuple[Tuple[str, str], ...]]:
     """(member type, attribute cap) pairs from class-level annotated defaults.
@@ -4161,6 +4233,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_version_override(rep, cls, enum, blk_lines)
     check_release_writer_groups(rep, cls, enum, blk_lines)
     check_writer_release_doc(rep, cls, enum, blk_lines)
+    check_xsd_activation(rep, cls, enum, blk_lines)
     check_members(rep, cls, node, enum)
     check_name(rep, cls, node, blk_lines)
     check_tref(rep, node, text)
