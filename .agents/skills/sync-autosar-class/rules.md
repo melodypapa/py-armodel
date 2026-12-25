@@ -73,7 +73,7 @@ Rule 0016 use).
 - Rule 0027 — The emitted XML must satisfy the XSD
 - Rule 0028 — Constrained literal classes carry `PATTERN`
 - Rule 0029 — Writer XML emission order must follow the XSD group sequence
-- Rule 0030 — Version-deviation classes override the parser/writer: 30.1, 30.2, 30.3, 30.4
+- Rule 0030 — Version-deviation classes override the parser/writer: 30.1, 30.2, 30.3, 30.4, 30.5, 30.6
 - Rule 0031 — Enum values are XSD tokens
 - Rule 0032 — XSD member coverage (read + write)
 - Rule 0033 — Reader/writer entry-point prefix matches its parameter shape
@@ -82,6 +82,9 @@ Rule 0016 use).
 - Rule 0036 — Unsupported dispatch must be reported
 - Rule 0037 — Keyed get/set reserved for no-SHORT-NAME classes whose tag varies
 - Rule 0038 — Multi-tag SHORT-NAME classes: keyed writer + read<Cls>Content
+- Rule 0039 — Release-writer placement ladder; factory code is dispatch truth: 39.1, 39.2
+- Rule 0040 — Adding a release writer: one registration chain, enforced by gates
+- Rule 0041 — Overridden accessors declare the contract and raise: 41.1, 41.2
 
 ---
 
@@ -892,6 +895,8 @@ exactly these rows, and the ask reports each one with what was compared.
 | 38 | Keyed `get<Cls>(element, key)` / `set<Cls>(element, key, value)` helpers are reserved for classes with no SHORT-NAME whose XML tag varies or is caller-selected; short-name children use `createXxx(short_name)` + `readXxx`/`writeXxx`, single fixed-tag no-SHORT-NAME classes use whole-object `read<Cls>`/`write<Cls>` with the tag hardcoded, and a keyed class helper whose `key` is the same literal tag at every call site is a fixed tag in disguise | 0037 | KEYED, KEYCOUNT | 5, 6 |
 | 39 | A SHORT-NAME class emitted under multiple wrapper tags keeps keyed `set<Cls>` and uses `read<Cls>Content` (not `read<Cls>`/`get<Cls>`) to fill the factory-created instance | 0038 | — | 5 |
 | 40 | An accessor overridden below a stub/bare parent is a declared contract: the parent carries `@abstractmethod` **with** the raising `notImplemented` body and a satisfaction point exists below it; a union-body parent with a release-leaf override stays concrete (case B) | 0041 | ABS | 6 |
+| 41 | Every supported release writer's effective `write<Cls>` emits only that release's active XSD group members (no `atp.Status="removed"` member; no absent member) | 0030.5 | VERSION-ALL | 6 |
+| 42 | Every `write<Cls>` / `set<Cls>` definition in a writer module opens with `"""Writer for AUTOSAR <release>."""` matching that writer class's docstring label (or the shared-base era) | 0030.6 | VERSION-DOC | 6 |
 
 **Reading the table:**
 
@@ -2889,6 +2894,35 @@ implement the class's overrides in the release writers per Rule 0030.2 and
 re-run `audit_class.py <ClassName>` until `VERSION-ALL` is green.
 
 Regression tests: `tests/test_scripts/test_audit_class_version_override.py::TestReleaseWriterGroups`.
+
+### 30.6 Writer-method release docstring (`VERSION-DOC`)
+
+Every `write<ClassName>` / `set<ClassName>` definition in `src/armodel/writer/` opens with a
+one-line docstring in the same style as its writer class docstring, naming the AUTOSAR release
+(or era for a shared base) whose serialization the method implements:
+
+```python
+class ARXMLWriterR4_2_2(BaseARXMLWriterR4x):
+    """Writer for AUTOSAR 4.2.2."""
+
+    def writeClientServerToSignalGroupMapping(self, element, mapping):
+        """Writer for AUTOSAR 4.2.2."""
+```
+
+The expected label is the **first line of that writer class's own docstring** (`4.2.2`,
+`R4.3.1`, `R23-11`, `2.1.20`, …), so a reader can tell at a glance which AUTOSAR version a
+`writeXxx` body targets without tracing the MRO. Shared base writers use `R23-11` for
+`arxml_writer.py`, `2.x/3.x` for `BaseARXMLWriterLegacy`, and `4.x` for `BaseARXMLWriterR4x`.
+
+`scripts/generate_version_writer_overrides.py` preserves a base method's docstring and rewrites
+its release label to the target release (`Writer for AUTOSAR <release>.`); only methods whose
+base defines a docstring are touched.
+
+`audit_class.py` reports `VERSION-DOC`: for every `write<Cls>` / `set<Cls>` definition in any
+writer module, the docstring must equal `Writer for AUTOSAR <label>.` for that module's expected
+label. A missing or mismatched docstring is a `FAIL`; no definition or an enum is `INFO`.
+
+Regression tests: `tests/test_scripts/test_audit_class_version_override.py::TestWriterReleaseDoc`.
 
 
 ## Rule 0031 — Enum values are XSD tokens; validation lives in the `AREnum.value` setter *(updated 2026-12-06)*

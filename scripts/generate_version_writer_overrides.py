@@ -613,6 +613,8 @@ def generate_method(class_name: str, method_name: str, class_tag: str, drops: Li
     removed: Set[str] = set()
     function.body = _filter_statements(function.body, container, set(drops), removed, class_name, release)
     function.body = _drop_unused_assignments(function.body, container)
+    if function.body and isinstance(function.body[0], ast.Expr) and isinstance(function.body[0].value, ast.Constant) and isinstance(function.body[0].value.value, str):
+        function.body[0].value = ast.Constant(value="Writer for AUTOSAR %s." % release)
     if not function.body:
         function.body = [ast.Pass()]
     module = ast.Module(body=[function], type_ignores=[])

@@ -137,6 +137,12 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            ``atp.Status="removed"`` member is a FAIL; emitting a member absent
            from that release's group is a WARN (legacy backlog).
 
+  VERSION-DOC
+           Rule 0030.6: every ``write<Cls>``/``set<Cls>`` definition in a writer
+           module must open with a one-line docstring ``Writer for AUTOSAR
+           <release>.`` (the writer-class docstring style), naming the release
+           (or era for a base writer) whose serialization it implements.
+
   WRITE-ORDER
            the writer emits the class's schema elements in its XSD group's
            `xsd:sequence` order (Rule 0029), following same-class helper calls
@@ -3278,6 +3284,80 @@ def check_release_writer_groups(rep: Report, cls: str, enum: bool, blk_lines: Se
         rep.ok("VERSION-ALL", "every release writer emits only active %s members" % group)
 
 
+def _writer_class_release_label(path: Path) -> Optional[str]:
+    """The AUTOSAR release/era named by a writer class's own docstring first line."""
+    try:
+        tree = ast.parse(read(path))
+    except SyntaxError:
+        return None
+    for node in tree.body:
+        if isinstance(node, ast.ClassDef):
+            doc = ast.get_docstring(node)
+            if doc:
+                match = re.match(r"Writer for AUTOSAR (.+)\.$", doc.splitlines()[0])
+                if match:
+                    return match.group(1)
+    return None
+
+
+@lru_cache(maxsize=None)
+def _writer_release_doc_targets() -> Tuple[Tuple[str, str], ...]:
+    """(expected AUTOSAR release/era, writer path) for every writer module."""
+    targets: List[Tuple[str, str]] = []
+    leaves: Set[str] = set()
+    for release in _release_order():
+        suffix = release[1:] if release.startswith("R") else release
+        era = "legacy" if suffix.startswith(("2.", "3.")) else "r4x"
+        leaf = "src/armodel/writer/%s/arxml_writer_r%s.py" % (era, suffix.replace(".", "_").replace("-", "_"))
+        if leaf in leaves or not (_REPO_ROOT / leaf).exists():
+            continue
+        leaves.add(leaf)
+        label = _writer_class_release_label(_REPO_ROOT / leaf)
+        if label:
+            targets.append((label, leaf))
+    for label, path in ((BASE_RELEASE, WRITER), ("2.x/3.x", BASE_WRITER_LEGACY), ("4.x", BASE_WRITER_R4X)):
+        if (_REPO_ROOT / path).exists():
+            targets.append((label, str(path)))
+    return tuple(targets)
+
+
+def _writer_method_docstring(path: Path, method: str) -> Optional[str]:
+    try:
+        tree = ast.parse(read(path))
+    except SyntaxError:
+        return None
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == method:
+            return ast.get_docstring(node) or ""
+    return None
+
+
+def check_writer_release_doc(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
+    """Rule 0030.6: every ``write<Cls>`` documents the AUTOSAR release it writes for."""
+    if enum:
+        rep.info("VERSION-DOC", "enum — no writeXxx release docstring required")
+        return
+    found = 0
+    problems: List[str] = []
+    for expected, path_str in _writer_release_doc_targets():
+        path = Path(path_str)
+        for method in ("write" + cls, "set" + cls):
+            doc = _writer_method_docstring(path, method)
+            if doc is None:
+                continue
+            found += 1
+            want = "Writer for AUTOSAR %s." % expected
+            if doc != want:
+                problems.append("%s %s: %r (expected %r)" % (path_str, method, doc, want))
+    if not found:
+        rep.info("VERSION-DOC", "no write%s in any writer module" % cls)
+        return
+    if problems:
+        rep.fail("VERSION-DOC", "write%s release docstring mismatch(es): %s" % (cls, "; ".join(problems[:4])))
+    else:
+        rep.ok("VERSION-DOC", "all %d write%s definition(s) document their AUTOSAR release" % (found, cls))
+
+
 @_cached("model_class_stored")
 def _model_class_stored() -> Dict[str, Tuple[Tuple[str, str], ...]]:
     """(member type, attribute cap) pairs from class-level annotated defaults.
@@ -3906,6 +3986,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_xsd_removed(rep, cls, node, enum, blk_lines)
     check_version_override(rep, cls, enum, blk_lines)
     check_release_writer_groups(rep, cls, enum, blk_lines)
+    check_writer_release_doc(rep, cls, enum, blk_lines)
     check_members(rep, cls, node, enum)
     check_name(rep, cls, node, blk_lines)
     check_tref(rep, node, text)

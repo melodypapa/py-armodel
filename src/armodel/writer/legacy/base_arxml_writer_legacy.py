@@ -156,7 +156,7 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
                     self.writeContainer(wrapper_element, sub_container)
 
     def writeClientServerToSignalGroupMapping(self, element: ET.Element, mapping: ClientServerToSignalGroupMapping):
-        """Write the legacy 2.x/3.x shape: APPLICATION-ERRORS wraps APPLICATION-ERROR-MAPPING."""
+        """Writer for AUTOSAR 2.x/3.x."""
         if mapping is not None:
             child_element = ET.SubElement(element, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING")
             self.writeDataMapping(child_element, mapping)

@@ -213,3 +213,49 @@ class TestReleaseWriterGroups:
         )
         assert len(rows) == 1
         assert rows[0][0] == "ok"
+
+
+class TestWriterReleaseDoc:
+    def _run(self, monkeypatch, targets, docs, enum=False):
+        monkeypatch.setattr(MODULE, "_writer_release_doc_targets", lambda: targets)
+        monkeypatch.setattr(MODULE, "_writer_method_docstring", lambda path, method: docs.get((str(path), method)))
+        report = Report()
+        MODULE.check_writer_release_doc(report, "Foo", enum)
+        return [(lvl, code, msg) for lvl, code, msg in report.rows]
+
+    def test_matching_release_docstrings_pass(self, monkeypatch):
+        targets = [("R23-11", "base.py"), ("4.2.2", "r4_2_2.py")]
+        docs = {
+            ("base.py", "writeFoo"): "Writer for AUTOSAR R23-11.",
+            ("r4_2_2.py", "writeFoo"): "Writer for AUTOSAR 4.2.2.",
+        }
+        rows = self._run(monkeypatch, targets, docs)
+        assert any(lvl == "ok" and "2" in msg for lvl, code, msg in rows if code == "VERSION-DOC")
+        assert not any(lvl == "FAIL" for lvl, _, _ in rows)
+
+    def test_missing_release_docstring_fails(self, monkeypatch):
+        targets = [("R23-11", "base.py"), ("4.2.2", "r4_2_2.py")]
+        docs = {("base.py", "writeFoo"): "Writer for AUTOSAR R23-11.", ("r4_2_2.py", "writeFoo"): ""}
+        rows = self._run(monkeypatch, targets, docs)
+        assert any(lvl == "FAIL" and "r4_2_2.py" in msg for lvl, code, msg in rows if code == "VERSION-DOC")
+
+    def test_wrong_release_docstring_fails(self, monkeypatch):
+        targets = [("4.2.2", "r4_2_2.py")]
+        docs = {("r4_2_2.py", "writeFoo"): "Writer for AUTOSAR R23-11."}
+        rows = self._run(monkeypatch, targets, docs)
+        assert any(lvl == "FAIL" and "4.2.2" in msg for lvl, code, msg in rows if code == "VERSION-DOC")
+
+    def test_enum_is_info(self, monkeypatch):
+        rows = self._run(monkeypatch, [], {}, enum=True)
+        assert any(lvl == "INFO" and "enum" in msg for lvl, code, msg in rows if code == "VERSION-DOC")
+
+    def test_docstring_extraction_reads_first_statement(self, tmp_path):
+        path = tmp_path / "writer.py"
+        path.write_text(
+            'class W:\n    def writeFoo(self, element, obj):\n        """Writer for AUTOSAR 4.2.2."""\n        pass\n',
+            encoding="utf-8",
+        )
+        assert MODULE._writer_method_docstring(path, "writeFoo") == "Writer for AUTOSAR 4.2.2."
+        assert MODULE._writer_method_docstring(path, "writeBar") is None
+        path.write_text("class W:\n    def writeFoo(self, element, obj):\n        pass\n", encoding="utf-8")
+        assert MODULE._writer_method_docstring(path, "writeFoo") == ""

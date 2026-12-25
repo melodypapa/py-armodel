@@ -29,9 +29,9 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | Item | Count |
 |---|---:|
 | Writer methods checked | 1986 |
-| `correct` | 1982 |
+| `correct` | 1981 |
 | `incorrect` | 0 |
-| `other` | 4 |
+| `other` | 5 |
 
 ## Model checklist
 
@@ -399,7 +399,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `CLIENT-SERVER-PRIMITIVE-TYPE-MAPPING` | `writeClientServerPrimitiveTypeMapping()` | `ClientServerPrimitiveTypeMapping` | R4.1.3 | 2.1.20 | correct |
 | `CLIENT-SERVER-RECORD-ELEMENT-MAPPING` | `writeClientServerRecordElementMapping()` | `ClientServerRecordElementMapping` | R4.1.3 | 2.1.20 | correct |
 | `CLIENT-SERVER-RECORD-TYPE-MAPPING` | `writeClientServerRecordTypeMapping()` | `ClientServerRecordTypeMapping` | R4.1.3 | 2.1.20 | correct |
-| `CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING` | `writeClientServerToSignalGroupMapping()` | `ClientServerToSignalGroupMapping` | R4.1.3 | 2.1.20 | correct |
+| `CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING` | `writeClientServerToSignalGroupMapping()` | `ClientServerToSignalGroupMapping` | R4.1.3 | 2.1.20 | other |
 | `CLIENT-SERVER-TO-SIGNAL-MAPPING` | `writeClientServerToSignalMapping()` | `ClientServerToSignalMapping` | R23-11 | 4.1.1 | correct |
 | `CODE` | `writeCode()` | `Code` | R23-11 | 2.0 | correct |
 | `CALLBACK-HEADER-REFS` | `writeCodeCallbackHeaderRefs()` | `Code` | — | 4.2.2 | correct |

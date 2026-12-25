@@ -383,6 +383,9 @@ INFO_NOTES = (
     ("BASE", "no ancestor owns a `read<Name>` helper"),
     ("VERSION", "enum — no version-specific parser/writer override required"),
     ("VERSION", "XSD group absent from"),
+    ("VERSION-ALL", "XSD group %s absent from all bundled releases"),
+    ("VERSION-DOC", "enum — no writeXxx release docstring required"),
+    ("VERSION-DOC", "no write%s in any writer module"),
 )
 
 
