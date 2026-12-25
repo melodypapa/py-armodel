@@ -1027,6 +1027,154 @@ enums → ARObject/Identifiable leaf members → members with their own member t
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
 
+### FirewallRule R26-11 relied member classes (added 2026-12-25)
+
+**FirewallRule R26-11 check:** `AUTOSAR_AP_TPS_ManifestSpecification.pdf` Table 12.101, p.715 (markdown `autosar/R26-11/markdown/AUTOSAR_AP_TPS_ManifestSpecification.md` l.23023-23040; identical attribute table in `AUTOSAR_CP_TPS_SystemTemplate.pdf` Table 6.230, p.682). Attribute set unchanged (10): `bucketSize`, `dataLinkLayerRule`, `ddsRule`, `doIpRule`, `networkLayerRule`, `payloadBytePatternRule`, `refillAmount`, `someipRule`, `someipSdRule`, `transportLayerRule`; the Note loses the `atp.Status=candidate` tail and member Notes now carry `atp.Splitkey=<attr>` tails. The existing `FirewallRule` row above is still unstamped — re-sync it against Table 12.101 after the relied member classes below land.
+
+R26-11 now carries **Class tables** for every member-rule type that `FirewallRule` relies on (the R23-11 sync skipped them as "no Class table in either corpus": 13 are stamped `# XSD verified: AUTOSAR_00052.xsd` and `DdsRule` is unstamped). Queue dependency-first:
+
+- [x] `NetworkLayerRule` (relied by `FirewallRule.networkLayerRule` · R26-11 markdown · AUTOSAR_AP_TPS_ManifestSpecification · Table 12.105, p.718 · prior XSD-sync commit: 68f8744c75 · abstract, Subclasses `Ipv4Rule`, `Ipv6Rule`, no own attributes) — `# Spec verified: R26-11` — commit: e0c9903b0
+  - Step 1 note: R26-11 Table 12.105 (p.718, `pdf_page.py` verified; identical body in CP_TPS_SystemTemplate Table 6.234 p.684) — `Class NetworkLayerRule (abstract)`, `Note "Configuration of filter rules on the Network layer"`, `Base ARObject`, `Attribute` row `-` (no own attributes), `Subclasses Ipv4Rule, Ipv6Rule`, `Aggregated by FirewallRule.networkLayerRule`. Re-sync from XSD-only provenance (`# XSD verified: AUTOSAR_00052.xsd`) to the R26-11 PDF Class table (Rules 0012.3/0015/0016.3); R23-11 XSD's `Tags: atp.Status=candidate` tail absent from R26-11.
+  - [x] Step 1 — Sync members & description from spec
+  - [x] Step 2 — Write model class unit test (Red) — `test_NetworkLayerRule.py` verbatim R26-11 Note assert failed on stale `Tags: atp.Status=candidate` tail (1 failed / 3 passed), plus `test_no_own_attributes`
+  - [x] Step 3 — Implement model class (Green) — class body unchanged; base `ARObject` and `__init__` only
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class docstring rewritten verbatim from R26-11 Table 12.105 Note; `__init__` has no docstring
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — N/A: empty XSD group `<xsd:sequence/>`, no own XML element; dispatch covered by `FirewallRule` parser/writer suites (`test_network_layer_rule.py`, `test_ipv4_rule.py`, `test_ipv6_rule.py`)
+  - [x] Step 6 — Update parser & writer (Green) — N/A: same reason; `<NETWORK-LAYER-RULE>` wrapper emitted/read by `readFirewallRule`/`writeFirewallRule` with IPV-4-RULE/IPV-6-RULE subtype dispatch
+  - [x] Step 7 — Update checklist comment — canonical `# Spec:` line + `# Spec verified: R26-11` and `# Releases: R22-11 - R26-11` (spaced-hyphen range separator, Rule 0042); 6-col `__init__` row release R26-11
+  - [x] Step 8 — Deviations — none; abstract aggregation placeholder stays instantiable per Rule 0001.10; Rule 0039.3 `ACTIVATION` hand-off (empty XSD group → aggregator subtype dispatch) mechanized in `audit_class.py`
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: model test 4 passed (Red first), scoped parser/writer + model + skill docs 76 passed, Rule 0022 gate 3 passed, coverage snippet PASS, `audit_class.py NetworkLayerRule` PASS (0 failures, 0 warnings; STAMP ok with `# Spec verified: R26-11`, SPAN ok `R22-11 - R26-11`), `npm run lint` (flake8+ruff+ty) clean, `npm run black-check` clean on class/test files, integration round-trip 56 passed, full suite 27487 passed / 3 skipped. 9b user-confirmed: verbatim Note, base ARObject, no own attributes, reader/writer N/A via subtype dispatch, package location (`mmt.packagePath`), no deviations, `# Spec verified: R26-11` stamp (replacing XSD-only marker)
+- [ ] `IcmpRule` (relied by `Ipv4Rule.icmpRule` + `Ipv6Rule.icmpRule` · R26-11 markdown · AUTOSAR_AP_TPS_ManifestSpecification · Table 12.108, p.720 · prior XSD-sync commit: c839e30e0e · 3 attrs: checksumVerification, code, type · currently `# XSD verified: AUTOSAR_00052.xsd`) — re-sync to R26-11 Class table
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+- [ ] `Ipv4Rule` (relied by `FirewallRule.networkLayerRule` via `NetworkLayerRule` subtype · base `NetworkLayerRule` · R26-11 markdown · AUTOSAR_AP_TPS_ManifestSpecification · Table 12.106, p.719 · prior XSD-sync commit: 817cf1a5de · 14 attrs incl. `icmpRule` aggr `IcmpRule` · currently `# XSD verified: AUTOSAR_00052.xsd`) — re-sync to R26-11 Class table
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+- [ ] `Ipv6Rule` (relied by `FirewallRule.networkLayerRule` via `NetworkLayerRule` subtype · base `NetworkLayerRule` · R26-11 markdown · AUTOSAR_AP_TPS_ManifestSpecification · Table 12.107, p.719 · prior XSD-sync commit: 38bc83357c · 9 attrs incl. `icmpRule` aggr `IcmpRule` · currently `# XSD verified: AUTOSAR_00052.xsd`) — re-sync to R26-11 Class table
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+- [ ] `TransportLayerRule` (relied by `FirewallRule.transportLayerRule` · R26-11 markdown · AUTOSAR_AP_TPS_ManifestSpecification · Table 12.109, p.720 · prior XSD-sync commit: 39d8f23c1d · abstract, Subclasses `TcpRule`, `UdpRule`, 5 attrs: checksumVerification, maxDestinationPortNumber, maxSourcePortNumber, minDestinationPortNumber, minSourcePortNumber · currently `# XSD verified: AUTOSAR_00052.xsd`) — re-sync to R26-11 Class table
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+- [ ] `TcpRule` (relied by `FirewallRule.transportLayerRule` via `TransportLayerRule` subtype · base `TransportLayerRule` · R26-11 markdown · AUTOSAR_AP_TPS_ManifestSpecification · Table 12.111, p.721 · prior XSD-sync commit: 06d3147f65 · 3 attrs: numberOfParallelTcpSessions, stateManagementBasedOnTcpFlags, timeoutCheck · currently `# XSD verified: AUTOSAR_00052.xsd`) — re-sync to R26-11 Class table
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+- [ ] `UdpRule` (relied by `FirewallRule.transportLayerRule` via `TransportLayerRule` subtype · base `TransportLayerRule` · R26-11 markdown · AUTOSAR_AP_TPS_ManifestSpecification · Table 12.110, p.721 · prior XSD-sync commit: c871945ce1 · no own attributes · currently `# XSD verified: AUTOSAR_00052.xsd`) — re-sync to R26-11 Class table
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+- [ ] `DataLinkLayerRule` (relied by `FirewallRule.dataLinkLayerRule` · R26-11 markdown · AUTOSAR_AP_TPS_ManifestSpecification · Table 12.104, p.717 · prior XSD-sync commit: e65b8c621c · 7 attrs: destinationMacAddress, destinationMacAddressMask, etherType, sourceMacAddress, sourceMacAddressMask, vlanId, vlanPriority · currently `# XSD verified: AUTOSAR_00052.xsd`) — re-sync to R26-11 Class table
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+- [ ] `PayloadBytePatternRulePart` (relied by `PayloadBytePatternRule.payloadBytePatternRulePart` · R26-11 markdown · AUTOSAR_AP_TPS_ManifestSpecification · Table 12.113, p.722 · prior XSD-sync commit: 0cc195ce8e · 2 attrs: offset, value · currently `# XSD verified: AUTOSAR_00052.xsd`) — re-sync to R26-11 Class table
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+- [ ] `PayloadBytePatternRule` (relied by `FirewallRule.payloadBytePatternRule` · R26-11 markdown · AUTOSAR_AP_TPS_ManifestSpecification · Table 12.112, p.721 · prior XSD-sync commit: d77a6727fc · 1 attr: payloadBytePatternRulePart * aggr `PayloadBytePatternRulePart` · currently `# XSD verified: AUTOSAR_00052.xsd`) — re-sync to R26-11 Class table
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+- [ ] `SomeipProtocolRule` (relied by `FirewallRule.someipRule` · R26-11 markdown · AUTOSAR_AP_TPS_ManifestSpecification · Table 12.114, p.723 · prior XSD-sync commit: ebb82db445 · 8 attrs: clientId, lengthVerification, majorVersion, messageType, methodId, protocolVersion, returnCode, serviceInterfaceId · currently `# XSD verified: AUTOSAR_00052.xsd`) — re-sync to R26-11 Class table
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+- [ ] `SomeipSdRule` (relied by `FirewallRule.someipSdRule` · R26-11 markdown · AUTOSAR_AP_TPS_ManifestSpecification · Table 12.115, p.723 · prior XSD-sync commit: 16c6ec4955 · 8 attrs: entryType, eventGroupId, maxMajorVersion, maxMinorVersion, minMajorVersion, minMinorVersion, serviceInstanceId, serviceInterfaceId · currently `# XSD verified: AUTOSAR_00052.xsd`) — re-sync to R26-11 Class table
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+- [ ] `DoIpRule` (relied by `FirewallRule.doIpRule` · R26-11 markdown · AUTOSAR_AP_TPS_ManifestSpecification · Table 12.116, p.724 · prior XSD-sync commit: e1ebf1c4c5 · 9 attrs: destinationMaxAddress, destinationMinAddress, inverseProtocolVersion, payloadLength, payloadType, protocolVersion, sourceMaxAddress, sourceMinAddress, udsService · currently `# XSD verified: AUTOSAR_00052.xsd`) — re-sync to R26-11 Class table
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+- [ ] `DdsRule` (relied by `FirewallRule.ddsRule` · R26-11 markdown · AUTOSAR_AP_TPS_ManifestSpecification · Table 12.117, p.726 · 10 attrs: appId, hostId, instanceId, majorProtocolVersion, minorProtocolVersion, productId, readerEntityId, submessageType, vendorId, writerEntityId · documented in R26-11 · currently **unstamped**) — full 9-step sync against the R26-11 Class table
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+
 ## Next-level candidates (level-2 — queue at the owning row's Step 1)
 
 Member types of the rows added above. Each is un-stamped or absent from `src/`, so each

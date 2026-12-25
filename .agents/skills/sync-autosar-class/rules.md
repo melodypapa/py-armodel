@@ -3418,7 +3418,10 @@ never be left in the shared `ARXMLWriter` (inherited by legacy writers), and a
 class starting after 4.0.3 placed in `BaseARXMLWriterR4x` needs an explicit
 suppression in `ARXMLWriterR4_0_3` plus one in `BaseARXMLWriterLegacy`.
 No runtime `if release` or per-call XSD scan is used — placement and
-suppression are static in the writer hierarchy.
+suppression are static in the writer hierarchy. An abstract class whose own
+XSD group is an empty `<xsd:sequence/>` owns no element writer; its wrapper
+element is emitted by the aggregator with subtype dispatch, so `ACTIVATION`
+reports an INFO hand-off rather than requiring a `write<Cls>` definition.
 
 **Mechanical.** `audit_class.py ACTIVATION` resolves the effective writer
 method along each release's MRO and compares it with `_release_span_index()`;
@@ -3613,11 +3616,14 @@ placed between the stamp and the `# Columns:` line:
   `complexType`, `element` **or** `simpleType` — legacy schemas declare
   classes as `<xsd:element>` rather than groups, so all four kinds count.
 - The line is exactly `# Releases: <run>(, <run>)*` — nothing else on the
-  line. A run is `FIRST`, `LAST`, a single release, or `A-B` over the
+  line. A run is `FIRST`, `LAST`, a single release, or `A - B` over the
   release-table spellings (`src/armodel/release.py` `RELEASE_XSD_MAPPINGS`
   keys, `R`-prefixed, oldest→newest); alias directory spellings (`R4.3`,
-  `R2.1`) never appear. Disjoint spans are comma-separated runs. `FIRST` /
-  `LAST` anchor to the oldest / newest release.
+  `R2.1`) never appear. **` - ` (spaced hyphen) is the range separator** —
+  never an unspaced `-`, because release IDs themselves contain `-`
+  (`R22-11-R26-11` is ambiguous, whereas `R22-11 - R26-11` is unambiguous).
+  Disjoint spans are comma-separated runs. `FIRST` / `LAST` anchor to the
+  oldest / newest release.
 - **Unreadable-schema releases are not asserted**: the span is verified only
   over releases whose schema the audit can actually read (34/39 today; e.g.
   `R4.1.0` ships no bundled schema). A run *across* such a release is fine;

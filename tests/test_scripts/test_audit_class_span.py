@@ -17,7 +17,7 @@ SPEC.loader.exec_module(MODULE)
 BLOCK = [
     "# Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.2, p.54",
     "# Spec verified: R23-11",
-    "# Releases: R19-03-LAST",
+    "# Releases: R19-03 - LAST",
     "# Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)",
 ]
 
@@ -42,33 +42,43 @@ class TestCheckSpan:
 
     def test_wrong_span_fails(self):
         index = {"SwRecordLayoutV": {"R19-03", "R23-11", "R26-11"}}
-        blk = [line.replace("R19-03-LAST", "R4.0.3-LAST") for line in BLOCK]
+        blk = [line.replace("R19-03 - LAST", "R4.0.3 - LAST") for line in BLOCK]
         rows = _rows(blk, index)
         assert len(rows) == 1 and rows[0][0] == "FAIL"
 
     def test_run_notation_expands_to_set(self):
         index = {"SwRecordLayoutV": {"R4.0.3", "R4.1.1", "R4.1.2"}}
-        blk = ["# Releases: R4.0.3-R4.1.2", "# Columns: impl / docstring / test / reader / writer / release"]
+        blk = ["# Releases: R4.0.3 - R4.1.2", "# Columns: impl / docstring / test / reader / writer / release"]
         rows = _rows(blk, index)
         assert rows == []
 
     def test_last_keyword_expands_to_newest(self):
         index = {"SwRecordLayoutV": {"R23-11", "R24-11", "R25-11", "R26-11"}}
-        blk = ["# Releases: R23-11-LAST", "# Columns: impl / docstring / test / reader / writer / release"]
+        blk = ["# Releases: R23-11 - LAST", "# Columns: impl / docstring / test / reader / writer / release"]
         assert _rows(blk, index) == []
 
     def test_disjoint_runs_are_comma_separated(self):
         legacy = {"R2.0"}
         modern = {"R23-11", "R24-11", "R25-11", "R26-11"}
         index = {"SwRecordLayoutV": legacy | modern}
-        blk = ["# Releases: R2.0, R23-11-LAST", "# Columns: impl / docstring / test / reader / writer / release"]
+        blk = ["# Releases: R2.0, R23-11 - LAST", "# Columns: impl / docstring / test / reader / writer / release"]
         assert _rows(blk, index) == []
 
     def test_range_over_uncheckable_release_is_ok(self):
         # R4.1.0 has no bundled schema; a run claim across it must not warn
         order = MODULE._span_canonical_releases()
         index = {"SwRecordLayoutV": {r for r in order if order.index("R4.0.3") <= order.index(r) <= order.index("R26-11") and r != "R4.1.0"}}
-        blk = ["# Releases: R4.0.3-LAST", "# Columns: impl / docstring / test / reader / writer / release"]
+        blk = ["# Releases: R4.0.3 - LAST", "# Columns: impl / docstring / test / reader / writer / release"]
+        assert _rows(blk, index) == []
+
+    def test_legacy_double_dot_range_still_parses(self):
+        index = {"SwRecordLayoutV": {"R4.0.3", "R4.1.1", "R4.1.2"}}
+        blk = ["# Releases: R4.0.3..R4.1.2", "# Columns: impl / docstring / test / reader / writer / release"]
+        assert _rows(blk, index) == []
+
+    def test_legacy_unspaced_hyphen_range_still_parses(self):
+        index = {"SwRecordLayoutV": {"R4.0.3", "R4.1.1", "R4.1.2"}}
+        blk = ["# Releases: R4.0.3-R4.1.2", "# Columns: impl / docstring / test / reader / writer / release"]
         assert _rows(blk, index) == []
 
     def test_single_release_span(self):
@@ -84,7 +94,7 @@ class TestCheckSpan:
 
     def test_run_claiming_more_than_derived_fails(self):
         index = {"SwRecordLayoutV": {"R2.1.18", "R2.1.20", "R3.2.3", "R23-11", "R26-11"}}
-        blk = ["# Releases: R2.1.18-R3.2.3, R23-11-LAST", "# Columns: impl / docstring / test / reader / writer / release"]
+        blk = ["# Releases: R2.1.18 - R3.2.3, R23-11 - LAST", "# Columns: impl / docstring / test / reader / writer / release"]
         rows = _rows(blk, index)
         assert len(rows) == 1 and rows[0][0] == "FAIL"
 

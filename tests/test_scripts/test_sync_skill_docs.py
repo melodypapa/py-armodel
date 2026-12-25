@@ -387,6 +387,7 @@ INFO_NOTES = (
     ("VERSION-DOC", "enum — no writeXxx release docstring required"),
     ("ACTIVATION", "enum — no writer activation to check"),
     ("ACTIVATION", "no XSD declaration for"),
+    ("ACTIVATION", "%s owns no XSD group elements"),
     ("SPAN", "no schema declaration found for"),
     ("VERSION-DOC", "no write%s in any writer module"),
 )

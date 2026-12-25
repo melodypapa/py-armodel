@@ -829,6 +829,19 @@ def _span_checked_releases() -> Tuple[str, ...]:
 
 
 @lru_cache(maxsize=None)
+def _xsd_group_has_members(group: str) -> bool:
+    """Does the class's UPPER-SNAKE XSD group declare any child element?"""
+    for rel in _span_checked_releases():
+        path = _xsd_path(rel)
+        if path is None:
+            continue
+        m = re.search(r'<xsd:group name="%s">(.*?)</xsd:group>' % re.escape(group), read(path), re.S)
+        if m and re.search(r"<xsd:element\b", m.group(1)):
+            return True
+    return False
+
+
+@lru_cache(maxsize=None)
 def _release_span_index() -> Dict[str, Set[str]]:
     """{model class: set of releases whose schema declares the class's
     UPPER-SNAKE name as a group, complexType, element or simpleType}.
@@ -850,10 +863,11 @@ _SPAN_LINE_RE = re.compile(r"^# Releases:\s*(.+)$")
 
 
 def _parse_release_runs(value: str, checked: Optional[Set[str]] = None) -> Tuple[Set[str], Set[str]]:
-    """`R2.1.18-R3.2.3, R23-11-LAST` -> (release names, unverifiable claims).
+    """`R2.1.18 - R3.2.3, R23-11 - LAST` -> (release names, unverifiable claims).
 
-    Release names themselves contain hyphens (`R19-03`), so the run boundary is
-    found by trying every hyphen position. A resolved run is a range claim:
+    ` - ` (spaced hyphen) is the range separator because release names
+    themselves contain unspaced hyphens (`R19-03`); legacy `-` and `..` ranges
+    are still accepted for existing checklists. A resolved run is a range claim:
     names the schemas cannot check are excluded from the result but not
     flagged; a STANDALONE release outside `checked` is reported as
     unverifiable, and a token that resolves to nothing stays in the result for
@@ -873,16 +887,25 @@ def _parse_release_runs(value: str, checked: Optional[Set[str]] = None) -> Tuple
             if checked is not None:
                 unverifiable.update(names - checked)
             continue
+        bounds = None
+        if " - " in run:
+            bounds = run.split(" - ", 1)
+        elif ".." in run:
+            bounds = run.split("..", 1)
+        else:
+            for i, ch in enumerate(run):
+                if ch == "-":
+                    lo, hi = run[:i], run[i + 1:]
+                    if lo in index or lo == "FIRST" or hi in index or hi == "LAST":
+                        bounds = (lo, hi)
+                        break
         resolved = None
-        for i, ch in enumerate(run):
-            if ch != "-":
-                continue
-            lo, hi = run[:i], run[i + 1:]
+        if bounds is not None:
+            lo, hi = bounds
             lo_i = index.get(lo, 0 if lo == "FIRST" else None)
             hi_i = index.get(hi, newest if hi == "LAST" else None)
             if lo_i is not None and hi_i is not None:
                 resolved = order[min(lo_i, hi_i):max(lo_i, hi_i) + 1]
-                break
         if resolved is None:
             out.add(run)
         else:
@@ -901,10 +924,10 @@ def _format_release_runs(present: Set[str]) -> str:
             prev = name
             continue
         if start is not None:
-            runs.append(start if start == prev else "%s-%s" % (start, prev))
+            runs.append(start if start == prev else "%s - %s" % (start, prev))
         start = prev = name
     if start is not None:
-        runs.append(start if start == prev else "%s-%s" % (start, prev))
+        runs.append(start if start == prev else "%s - %s" % (start, prev))
     return ", ".join(runs)
 
 
@@ -3578,6 +3601,9 @@ def check_xsd_activation(rep: Report, cls: str, enum: bool, blk_lines: Sequence[
     spans = _release_span_index()
     if cls not in spans:
         rep.info("ACTIVATION", "no XSD declaration for %s — activation unconstrained" % cls)
+        return
+    if not _xsd_group_has_members(_upper_group_name(cls)):
+        rep.info("ACTIVATION", "%s owns no XSD group elements — activation is handled by subtype dispatch" % cls)
         return
     from armodel.release import AUTOSARRelease
 

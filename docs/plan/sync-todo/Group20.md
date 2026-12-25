@@ -256,7 +256,9 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     was removed with the CryptoObjectTypeEnum commit (Rule 0014).
   - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: 0b871a8e8. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `DataLinkLayerRule` — ARObject — source TBC (locate table at Step 1)
+### Superseded — `DataLinkLayerRule` (moved to Group1.md for R26-11 re-sync, 2026-12-25)
+
+- `DataLinkLayerRule` — ARObject — source TBC (locate table at Step 1)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment/Firewall/__init__.py
   - note: deviation-tracked in method_deviation_by_class.md — review entries at Step 1
   - note (Step 1): XSD-only — no `Class` table in R23-11 markdown, none in R4.3.1
@@ -303,7 +305,9 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     (S/T checksum/timestamp attributes round-trip).
   - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: e65b8c621. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `NetworkLayerRule` — ARObject — source TBC (locate table at Step 1)
+### Superseded — `NetworkLayerRule` (moved to Group1.md for R26-11 re-sync, 2026-12-25)
+
+- `NetworkLayerRule` — ARObject — source TBC (locate table at Step 1)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment/Firewall/__init__.py
   - note (Step 1): XSD-only — no `Class` table in R23-11 markdown, none in R4.3.1
     markdown, pdf_page.py finds no PDF table (Rule 0016.3 fallback exhausted).
@@ -351,7 +355,9 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     readARObject/writeARObject (S/T checksum/timestamp attributes round-trip).
   - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: 68f8744c7. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `TransportLayerRule` — ARObject — source TBC (locate table at Step 1)
+### Superseded — `TransportLayerRule` (moved to Group1.md for R26-11 re-sync, 2026-12-25)
+
+- `TransportLayerRule` — ARObject — source TBC (locate table at Step 1)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment/Firewall/__init__.py
   - note (Step 1): XSD-only — no `Class` table in R23-11 markdown, none in R4.3.1
     markdown, pdf_page.py finds no PDF table (Rule 0016.3 fallback exhausted).
@@ -405,7 +411,9 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     "subtypes not yet implemented" checklist comment rewritten.
   - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: 39d8f23c1. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `PayloadBytePatternRule` — ARObject — source TBC (locate table at Step 1)
+### Superseded — `PayloadBytePatternRule` (moved to Group1.md for R26-11 re-sync, 2026-12-25)
+
+- `PayloadBytePatternRule` — ARObject — source TBC (locate table at Step 1)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment/Firewall/__init__.py
   - note: deviation-tracked in method_deviation_by_class.md — review entries at Step 1
   - note (Step 1): XSD-only — no `Class` table in R23-11 markdown (only the FirewallRule
@@ -443,7 +451,9 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     (S/T checksum/timestamp attributes round-trip).
   - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: d77a6727f. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `SomeipProtocolRule` — ARObject — source TBC (locate table at Step 1)
+### Superseded — `SomeipProtocolRule` (moved to Group1.md for R26-11 re-sync, 2026-12-25)
+
+- `SomeipProtocolRule` — ARObject — source TBC (locate table at Step 1)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment/Firewall/__init__.py
   - note: deviation-tracked in method_deviation_by_class.md — review entries at Step 1
   - note (Step 1): XSD-only — no `Class` table in R23-11 markdown (only the FirewallRule
@@ -477,7 +487,9 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     (S/T checksum/timestamp attributes round-trip).
   - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: ebb82db44. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `SomeipSdRule` — ARObject — source TBC (locate table at Step 1)
+### Superseded — `SomeipSdRule` (moved to Group1.md for R26-11 re-sync, 2026-12-25)
+
+- `SomeipSdRule` — ARObject — source TBC (locate table at Step 1)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment/Firewall/__init__.py
   - note: deviation-tracked in method_deviation_by_class.md — review entries at Step 1
   - note (Step 1): XSD-only — no `Class` table in R23-11 markdown (only the FirewallRule
@@ -509,7 +521,9 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     (S/T checksum/timestamp attributes round-trip).
   - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: 16c6ec495. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `DoIpRule` — ARObject — source TBC (locate table at Step 1)
+### Superseded — `DoIpRule` (moved to Group1.md for R26-11 re-sync, 2026-12-25)
+
+- `DoIpRule` — ARObject — source TBC (locate table at Step 1)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment/Firewall/__init__.py
   - note: deviation-tracked in method_deviation_by_class.md — review entries at Step 1
   - note (Step 1): XSD-only — no `Class` table in R23-11 markdown (only the FirewallRule
@@ -1025,7 +1039,9 @@ tracker rows they motivated (`networkLayerRule | Ipv4Rule | missing`,
   - note (Steps 5/6 re-run 2026-10-07, batch-9b fix pass): Rule 0025 reader gap — the nine MacAddressString reader sites copied only the literal value (`getChildElementOptionalLiteral` -> `setValue`) and never called `readARType`, so an element's `T` attribute was dropped while the writer kept emitting it (asymmetric round-trip). Added the typed leaf helpers `getChildElementOptionalMacAddressString` / `setChildElementOptionalMacAddressString` and routed every reader/writer MAC site through them; parser `test_read_mac_address_timestamp` + writer `test_write_and_reparse_preserves_mac_address_timestamp` pin the round-trip. Also patched `audit_class.py` BASE to accept the ARType typed leaf-helper pattern (it false-FAILed every ARLiteral) — commit 29d3b0be5. Class fix commit 6a001e1ab.
   - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 8b633b6dd. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `PayloadBytePatternRulePart` — ARObject — XSD-only (00052 complexType L88508)
+### Superseded — `PayloadBytePatternRulePart` (moved to Group1.md for R26-11 re-sync, 2026-12-25)
+
+- `PayloadBytePatternRulePart` — ARObject — XSD-only (00052 complexType L88508)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment/Firewall/__init__.py
   - note: aggregated member of PayloadBytePatternRule (payloadBytePatternRulePart 0..*) —
     implemented fully (offset/value PositiveInteger) + reader/writer + tests in 8f863fe9d
@@ -1054,7 +1070,9 @@ tracker rows they motivated (`networkLayerRule | Ipv4Rule | missing`,
     (S/T checksum/timestamp attributes round-trip).
   - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: 0cc195ce8. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `TcpRule` — TransportLayerRule — XSD-only (00052 complexType L120644)
+### Superseded — `TcpRule` (moved to Group1.md for R26-11 re-sync, 2026-12-25)
+
+- `TcpRule` — TransportLayerRule — XSD-only (00052 complexType L120644)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment/Firewall/__init__.py
   - note: member type of FirewallRule.transportLayerRule (00052 L59090-59097 choice
     TCP-RULE|UDP-RULE; PDF Table 6.236 type column) — missing class reported per Rule
@@ -1087,7 +1105,9 @@ tracker rows they motivated (`networkLayerRule | Ipv4Rule | missing`,
     round-trip/order tests.
   - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: 06d3147f6. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `IcmpRule` — ARObject — XSD-only (00052 complexType L67721)
+### Superseded — `IcmpRule` (moved to Group1.md for R26-11 re-sync, 2026-12-25)
+
+- `IcmpRule` — ARObject — XSD-only (00052 complexType L67721)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment/Firewall/__init__.py
   - note: queued 2026-09-27 per Rule 0001.10 — member type of Ipv4Rule.icmpRule/Ipv6Rule.icmpRule;
     XSD-only 00052 complexType L67721; supersedes the earlier "not queued" decision
@@ -1115,7 +1135,9 @@ tracker rows they motivated (`networkLayerRule | Ipv4Rule | missing`,
     (S/T checksum/timestamp attributes round-trip).
   - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: c839e30e0. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `Ipv4Rule` — NetworkLayerRule — XSD-only (00052 complexType L74485)
+### Superseded — `Ipv4Rule` (moved to Group1.md for R26-11 re-sync, 2026-12-25)
+
+- `Ipv4Rule` — NetworkLayerRule — XSD-only (00052 complexType L74485)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment/Firewall/__init__.py
   - note: source premise corrected 2026-09-27 — the earlier NON-STANDARD claim was WRONG:
     the class IS XSD-defined as the dashed spelling IPV-4-RULE (00052 group L74389,
@@ -1152,7 +1174,9 @@ tracker rows they motivated (`networkLayerRule | Ipv4Rule | missing`,
     (S/T checksum/timestamp attributes round-trip).
   - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: 817cf1a5d. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `Ipv6Rule` — NetworkLayerRule — XSD-only (00052 complexType L75007)
+### Superseded — `Ipv6Rule` (moved to Group1.md for R26-11 re-sync, 2026-12-25)
+
+- `Ipv6Rule` — NetworkLayerRule — XSD-only (00052 complexType L75007)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment/Firewall/__init__.py
   - note: source premise corrected 2026-09-27 — the earlier NON-STANDARD claim was WRONG:
     the class IS XSD-defined as the dashed spelling IPV-6-RULE (00052 group L74941,
@@ -1188,7 +1212,9 @@ tracker rows they motivated (`networkLayerRule | Ipv4Rule | missing`,
     (S/T checksum/timestamp attributes round-trip).
   - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: 38bc83357. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `UdpRule` — TransportLayerRule — XSD-only (00052 complexType L127875)
+### Superseded — `UdpRule` (moved to Group1.md for R26-11 re-sync, 2026-12-25)
+
+- `UdpRule` — TransportLayerRule — XSD-only (00052 complexType L127875)
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment/Firewall/__init__.py
   - note: member type of FirewallRule.transportLayerRule (same TCP-RULE|UDP-RULE choice) —
     missing class reported per Rule 0001.10 in this batch

@@ -203,19 +203,20 @@ class DoIpRule(ARObject):
 
 class NetworkLayerRule(ARObject):
     """
-    Configuration of filter rules on the Network layer Tags: atp.Status=candidate
+    Configuration of filter rules on the Network layer
     """
 
     # NetworkLayerRule method parity checklist:
-    # Spec: AUTOSAR_AP_TPS_PlatformModuleDeployment (AdaptivePlatform), class NetworkLayerRule, AUTOSAR_00052.xsd line 84252 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.105, p.718
+    # Spec verified: R26-11
+    # Releases: R22-11 - R26-11
     # (abstract class: the NETWORK-LAYER-RULE group is an empty sequence with no
     #  complexType; the FirewallRule.networkLayerRule element carries a choice of
     #  the concrete subtypes Ipv4Rule/Ipv6Rule (both synced, IPV-4-RULE/IPV-6-RULE
     #  dispatch) — the class stays instantiable as the aggregation placeholder per
     #  Rule 0001.10 and dispatch is per concrete subtype)
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
