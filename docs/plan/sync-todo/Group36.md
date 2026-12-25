@@ -33,6 +33,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
+  - Step 8 note (2026-12-25 batch-9b re-check): caught 3 drifts behind the deferred row — `writeFMFeatureModel` lacked the Rule 0030.6 release docstring, checklist lacked `# Releases:` (Rule 0042), and verbatim `Tags:`/`Stereotypes:` tails were dropped from the class docstring and `feature` comment/accessors (Rule 0012.2.5.3); all repaired, audit PASS.
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a green (commit 98c1a86f9); 9b deferred to batch confirmation (user instruction)
 
 - [ ] `FMFeature` — ARElement — R23-11 FO_TPS_FeatureModelExchangeFormat Table 4.2, p.24

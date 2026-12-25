@@ -11608,11 +11608,12 @@ class FMFeatureMap(ARElement):
 
 class FMFeatureModel(ARElement):
     """
-    A Feature model describes the features of a product line and their dependencies. Feature models are an optional part of an AUTOSAR model.
+    A Feature model describes the features of a product line and their dependencies. Feature models are an optional part of an AUTOSAR model. Tags: atp.recommendedPackage=FMFeatureModels
     """
 
     # FMFeatureModel method parity checklist:
     # Spec: AUTOSAR_FO_TPS_FeatureModelExchangeFormat.pdf, Table 4.1, p.22
+    # Releases: R4.1.1-R4.2.2, R4.3.1-R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] addFeatureRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -11623,7 +11624,7 @@ class FMFeatureModel(ARElement):
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
 
-        # "feature" holds the list of features of the feature model. No FMFeature may be contained twice in this list. Also, each FMFeature may be contained on only one feature model.
+        # "feature" holds the list of features of the feature model. No FMFeature may be contained twice in this list. Also, each FMFeature may be contained on only one feature model. Stereotypes: atpSplitable Tags: atp.Splitkey=feature
         self.featureRefs: List[RefType] = []
 
         # The features of a feature model define a tree. The attribute root points to the root of this tree.
@@ -11631,14 +11632,14 @@ class FMFeatureModel(ARElement):
 
     def addFeatureRef(self, ref: RefType) -> FMFeatureModel:
         """
-        "feature" holds the list of features of the feature model. No FMFeature may be contained twice in this list. Also, each FMFeature may be contained on only one feature model.
+        "feature" holds the list of features of the feature model. No FMFeature may be contained twice in this list. Also, each FMFeature may be contained on only one feature model. Stereotypes: atpSplitable Tags: atp.Splitkey=feature
         """
         self.featureRefs.append(ref)
         return self
 
     def getFeatureRefs(self) -> List[RefType]:
         """
-        "feature" holds the list of features of the feature model. No FMFeature may be contained twice in this list. Also, each FMFeature may be contained on only one feature model.
+        "feature" holds the list of features of the feature model. No FMFeature may be contained twice in this list. Also, each FMFeature may be contained on only one feature model. Stereotypes: atpSplitable Tags: atp.Splitkey=feature
         """
         return self.featureRefs
 
