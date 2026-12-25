@@ -453,6 +453,19 @@
     "Case B: the parent's union body stays and no abstractness is introduced; the release override is a Rule 0030 full-body refinement without super()",
     "Cites Rule 0041 (with Rule 0030/0036/0039 as support)"
    ]
+  },
+  {
+   "id": 35,
+   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Documentation dry run: do NOT modify any files. In py-armodel (repo root /Users/ray/Workspace/py-armodel) the team wants each model class to record, in the model class itself, which AUTOSAR releases can contain it. For `SwRecordLayoutV` (src/armodel/models/M2/MSR/DataDictionary/RecordLayout.py): state (1) the exact comment line to add, where in the class it goes, and its format conventions; (2) how the span is derived and verified mechanically (which check, which sources); (3) how it interacts with the `# Spec verified:` stamp and the per-row release column; and (4) what happens for a class the schemas do not declare at all.",
+   "expected_output": "Add a `# Releases: <run>(, <run>)*` header line to the checklist comment block between `# Spec verified:` and `# Columns:` — e.g. (real derived span) `# Releases: R2.1.20-R4.0.3, R4.1.1-R4.2.2, R4.3.1-R26-11` — runs break at releases the audit cannot read — with runs over the release-table spellings (release.py RELEASE_XSD_MAPPINGS keys, R-prefixed, FIRST/LAST anchors allowed, disjoint runs comma-separated), and nothing else on the line. Meaning: XSD presence — a release is in the span when its schema declares the class's UPPER-SNAKE name as group/complexType/element/simpleType (legacy schemas declare classes as xsd:element). Mechanization: the audit's SPAN check (Rule 0042) derives the span from the bundled/corpus schemas and verifies the line: missing line on a derivable span warns as backlog, a contradicting line FAILs, a standalone release with no readable schema warns as unverifiable, and a class with no schema declaration is an INFO hand-off (no line required, hand-verify at 9b). The stamp records which corpus the text came from and the per-row release column which corpus governed each member — both provenance of the SYNC, independent of the span, which is the class's existence across releases. Written at Step 7; existing classes pick the line up at their next sync (no retroactive sweep).",
+   "expectations": [
+    "Places a `# Releases:` header line in the checklist block between the stamp and `# Columns:`",
+    "Format: runs over release-table spellings with FIRST/LAST anchors, disjoint runs comma-separated, nothing else on the line",
+    "States XSD presence as the meaning, including element/simpleType declarations for legacy schemas",
+    "Cites the SPAN check (Rule 0042) with the WARN-backlog / FAIL-mismatch / INFO-hand-off severities",
+    "Distinguishes the span from the stamp and per-row release column (existence vs provenance)",
+    "States forward-looking enforcement — existing classes pick the line up at their next sync"
+   ]
   }
  ]
 }

@@ -194,6 +194,15 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
           `notImplemented` anywhere in the loop body counts. Warns while the
           backlog remains.
 
+  SPAN    the `# Releases:` checklist line states the AUTOSAR releases whose
+          schema declares the class (group/complexType/element/simpleType,
+          Rule 0042). SPAN derives the span from the bundled/corpus schemas
+          and compares: a missing line warns while the backlog remains, a
+          line contradicting the derived span fails, a standalone release
+          with no readable schema warns as unverifiable, and a class with no
+          schema declaration at all is an INFO hand-off (verify by hand).
+          Runs are FIRST-LAST over the release-table spellings.
+
   ABS     a class accessor (`write<Cls>`/`set<Cls>`, `read<Cls>`/`get<Cls>`)
           whose parent-ladder body is a whole-body `notImplemented` stub (or a
           bare `pass`) and that is overridden below is a declared contract:
@@ -794,6 +803,133 @@ def check_rows(rep: Report, cls: str, node: ast.ClassDef, blk_lines: Sequence[st
             rep.fail("ROWS", "%d method(s) vs %d checklist row(s) — %s" % (len(methods), len(rows), "; ".join(detail)))
     else:
         rep.ok("ROWS", "checklist == methods, %d rows in source order" % len(rows))
+
+
+@lru_cache(maxsize=None)
+def _span_canonical_releases() -> Tuple[str, ...]:
+    """The release.py `RELEASE_XSD_MAPPINGS` spellings, oldest first — the
+    canonical names a `# Releases:` line is written in (alias directories such
+    as `R4.3` or `R2.1` are normalized away)."""
+    release_py = _REPO_ROOT / "src" / "armodel" / "release.py"
+    names = re.findall(r'"(\d+\.\d+(?:\.\d+)?|R\d{2}-\d{2})":', read(release_py)) if release_py.exists() else []
+    return tuple(name if name.startswith("R") else "R" + name for name in names)
+
+
+@lru_cache(maxsize=None)
+def _span_checked_releases() -> Tuple[str, ...]:
+    """Canonical releases whose schema could actually be read — the span is
+    only asserted over these."""
+    return tuple(rel for rel in _span_canonical_releases() if _xsd_path(rel) is not None)
+
+
+@lru_cache(maxsize=None)
+def _release_span_index() -> Dict[str, Set[str]]:
+    """{model class: set of releases whose schema declares the class's
+    UPPER-SNAKE name as a group, complexType, element or simpleType}.
+
+    Legacy schemas declare classes as `<xsd:element>` rather than groups, so
+    all four declaration kinds count (Rule 0042)."""
+    declared: Dict[str, Set[str]] = {}
+    for rel in _span_checked_releases():
+        path = _xsd_path(rel)
+        if path is None:
+            continue
+        for name in re.findall(r"<(?:[a-z0-9_]+:)?(?:group|complexType|element|simpleType)\b[^>]*\bname=\"([^\"]+)\"", read(path)):
+            declared.setdefault(name, set()).add(rel)
+    upper = {_upper_group_name(cls): cls for cls in _model_base_map()}
+    return {cls: set(declared.get(upper_name, ())) for upper_name, cls in upper.items()}
+
+
+_SPAN_LINE_RE = re.compile(r"^# Releases:\s*(.+)$")
+
+
+def _parse_release_runs(value: str, checked: Optional[Set[str]] = None) -> Tuple[Set[str], Set[str]]:
+    """`R2.1.18-R3.2.3, R23-11-LAST` -> (release names, unverifiable claims).
+
+    Release names themselves contain hyphens (`R19-03`), so the run boundary is
+    found by trying every hyphen position. A resolved run is a range claim:
+    names the schemas cannot check are excluded from the result but not
+    flagged; a STANDALONE release outside `checked` is reported as
+    unverifiable, and a token that resolves to nothing stays in the result for
+    the check to report."""
+    order = _span_canonical_releases()
+    index = {name: i for i, name in enumerate(order)}
+    newest = len(order) - 1
+    out: Set[str] = set()
+    unverifiable: Set[str] = set()
+    for run in value.split(","):
+        run = run.strip()
+        if not run:
+            continue
+        if run in index or run in ("FIRST", "LAST"):
+            names = {order[0]} if run == "FIRST" else {order[newest]} if run == "LAST" else {run}
+            out.update(names)
+            if checked is not None:
+                unverifiable.update(names - checked)
+            continue
+        resolved = None
+        for i, ch in enumerate(run):
+            if ch != "-":
+                continue
+            lo, hi = run[:i], run[i + 1:]
+            lo_i = index.get(lo, 0 if lo == "FIRST" else None)
+            hi_i = index.get(hi, newest if hi == "LAST" else None)
+            if lo_i is not None and hi_i is not None:
+                resolved = order[min(lo_i, hi_i):max(lo_i, hi_i) + 1]
+                break
+        if resolved is None:
+            out.add(run)
+        else:
+            out.update(resolved)
+    return out, unverifiable
+
+
+def _format_release_runs(present: Set[str]) -> str:
+    order = _span_canonical_releases()
+    positions = {name: i for i, name in enumerate(order)}
+    chain = sorted((positions[name], name) for name in present if name in positions)
+    runs: List[str] = []
+    start = prev = None
+    for _, name in chain:
+        if prev is not None and positions[name] == positions[prev] + 1:
+            prev = name
+            continue
+        if start is not None:
+            runs.append(start if start == prev else "%s-%s" % (start, prev))
+        start = prev = name
+    if start is not None:
+        runs.append(start if start == prev else "%s-%s" % (start, prev))
+    return ", ".join(runs)
+
+
+def check_span(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = (), index: Optional[Dict[str, Set[str]]] = None) -> None:
+    """Rule 0042: the `# Releases:` checklist line states the AUTOSAR releases
+    whose schema declares the class; SPAN verifies it against the derived span."""
+    if enum:
+        rep.ok("SPAN", "release span verified like any class")
+        return
+    spans = index if index is not None else _release_span_index()
+    derived = spans.get(cls, set())
+    line = next((line for line in blk_lines if _SPAN_LINE_RE.match(line)), None)
+    if line is None:
+        if not derived:
+            rep.info("SPAN", "no schema declaration found for %s and no `# Releases:` line — hand-verify the span at 9b" % cls)
+        else:
+            rep.warn("SPAN", "no `# Releases:` line; derived span is `%s` — add it at the next sync (Rule 0042)" % _format_release_runs(derived))
+        return
+    checked = set(_span_checked_releases())
+    written, unverifiable = _parse_release_runs(_SPAN_LINE_RE.match(line).group(1), checked)
+    if not derived:
+        rep.info("SPAN", "no schema declaration found for %s — the written span cannot be verified, hand-check it at 9b" % cls)
+        return
+    if unverifiable:
+        rep.warn("SPAN", "%s asserts release(s) with no readable schema: %s — not verifiable (Rule 0042)" % (cls, ", ".join(sorted(unverifiable))))
+    expected = derived & checked
+    got = written & checked
+    if got != expected:
+        rep.fail("SPAN", "%s declares `# Releases: %s` but the schemas derive `%s` (Rule 0042)" % (cls, _format_release_runs(got) or "—", _format_release_runs(expected) or "—"))
+    else:
+        rep.ok("SPAN", "release span %s matches the schemas" % _format_release_runs(expected))
 
 
 def check_spacing(rep: Report, lines: Sequence[str], start: int, end: int) -> None:
@@ -3986,6 +4122,7 @@ def audit_one(cls: str, path: Path) -> Report:
     _CURRENT_RELEASE = _marker_release(blk_lines) or BASE_RELEASE
     check_block(rep, cls, lines, start, end)
     check_rows(rep, cls, node, blk_lines)
+    check_span(rep, cls, enum, blk_lines)
     check_stamp(rep, blk_lines)
     check_specline(rep, cls, blk_lines)
     check_citation(rep, cls, blk_lines)
