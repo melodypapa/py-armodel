@@ -2904,8 +2904,9 @@ resolves to that definition **and whose XSD declares the class** (the writer is 
 a release whose schema lacks the class gets no emission — enforced statically by the
 Rule 0039 writer hierarchy and the Rule 0027 validation gate, never by a runtime judgment)
 on a single comma-separated line indented by two spaces before `-`, in canonical release order
-(`AUTOSARRelease.RELEASE_XSD_MAPPINGS`), using the exact release IDs
-(`2.0`, `2.1.20`, `3.2.3`, `4.0.3`, `4.2.2`, `R4.3.1`, `R23-11`, …):
+(`AUTOSARRelease.RELEASE_XSD_MAPPINGS`), using the canonical `R`-prefixed release IDs
+of Rule 0042 (`R2.0`, `R2.1.20`, `R3.2.3`, `R4.0.3`, `R4.2.2`, `R4.3.1`, `R23-11`, …)
+so the docstring spells the same releases as the class's `# Releases:` line:
 
 ```python
     def writeClientServerToSignalGroupMapping(self, element, mapping):

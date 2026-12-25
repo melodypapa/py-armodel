@@ -3458,18 +3458,19 @@ def _writer_method_release_map() -> Dict[Tuple[str, str], Tuple[str, ...]]:
                 continue
             out.setdefault((rel, name), []).append(release)
     spans = _release_span_index()
-    raw_by_canonical = {r if r.startswith("R") else "R" + r: r for r in AUTOSARRelease.RELEASE_XSD_MAPPINGS}
+    canonical_by_raw = {r: (r if r.startswith("R") else "R" + r) for r in AUTOSARRelease.RELEASE_XSD_MAPPINGS}
     gated: Dict[Tuple[str, str], Tuple[str, ...]] = {}
     for (rel, name), releases in out.items():
+        canonical = [canonical_by_raw[r] for r in releases]
         for prefix in ("write", "set"):
             if name.startswith(prefix) and len(name) > len(prefix):
                 cls = name[len(prefix) :]
                 if cls in spans:
-                    active = {raw_by_canonical.get(c, c) for c in spans[cls]}
-                    releases = [r for r in releases if r in active]
+                    active = spans[cls]
+                    canonical = [r for r in canonical if r in active]
                 break
-        if releases:
-            gated[(rel, name)] = tuple(releases)
+        if canonical:
+            gated[(rel, name)] = tuple(canonical)
     return gated
 
 

@@ -185,7 +185,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import (
     SyncTimeBaseMgrUserNeeds,
 )
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingExtensions import BswModuleTiming, EcuTiming, SwcTiming, SystemTiming, VfbTiming
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import CalibrationParameterValueSet, PostBuildVariantCriterionValueSet
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import CalibrationParameterValueSet, FMFeatureModel, PostBuildVariantCriterionValueSet
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import (
     CanNmCluster,
     CanNmClusterCoupling,
@@ -510,6 +510,21 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         if type(self) is BaseARXMLWriterR4x:
             raise TypeError("BaseARXMLWriterR4x is an abstract class.")
         super().__init__(options)
+
+    def writeFMFeatureModel(self, element: ET.Element, feature_model: FMFeatureModel):
+        """
+        Writer for AUTOSAR versions:
+          - R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        if feature_model is not None:
+            child_element = ET.SubElement(element, "FM-FEATURE-MODEL")
+            self.writeIdentifiable(child_element, feature_model)
+            refs = feature_model.getFeatureRefs()
+            if len(refs) > 0:
+                refs_tag = ET.SubElement(child_element, "FEATURE-REFS")
+                for ref in refs:
+                    self.setChildElementOptionalRefType(refs_tag, "FEATURE-REF", ref)
+            self.setChildElementOptionalRefType(child_element, "ROOT-REF", feature_model.getRootRef())
 
     def writeEcucContainerValue(self, element: ET.Element, container_value: EcucContainerValue):
         self.logger.debug("EcucContainerValue %s", container_value.getShortName())

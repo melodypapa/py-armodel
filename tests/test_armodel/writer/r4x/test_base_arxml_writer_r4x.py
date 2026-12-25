@@ -84,18 +84,29 @@ def test_every_base_writer_method_has_a_test_reference():
 
 
 def test_base_r4x_methods_match_xsd_span_rule():
+    from armodel.release import AUTOSARRelease
+
     repo_root = Path(__file__).resolve().parents[4]
     table = (repo_root / "docs/plan/writer/version-writer-class-table.md").read_text(encoding="utf-8")
+    releases = AUTOSARRelease.RELEASES
     allowed = set()
+    needs_suppression = set()
     for line in table.splitlines():
         if not line.startswith("| G"):
             continue
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if len(cells) > 7 and cells[5] == "4.0.3" and cells[6] == "R26-11":
-            allowed.update(re.findall(r"`(\w+)\(\)`", cells[7]))
+        if len(cells) > 7 and cells[6] == "R26-11" and cells[5] in releases:
+            names = set(re.findall(r"`(\w+)\(\)`", cells[7]))
+            allowed.update(names)
+            if releases.index(cells[5]) > releases.index("4.0.3"):
+                needs_suppression.update(names)
     base = repo_root / "src/armodel/writer/r4x/base_arxml_writer_r4x.py"
     tree = ast.parse(base.read_text(encoding="utf-8"))
     cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "BaseARXMLWriterR4x")
     methods = {node.name for node in cls.body if isinstance(node, ast.FunctionDef)} - {"__init__"}
     assert methods
     assert methods <= allowed
+    r4_0_3 = ast.parse((repo_root / "src/armodel/writer/r4x/arxml_writer_r4_0_3.py").read_text(encoding="utf-8"))
+    leaf = next(node for node in r4_0_3.body if isinstance(node, ast.ClassDef) and node.name == "ARXMLWriterR4_0_3")
+    suppressed = {node.name for node in leaf.body if isinstance(node, ast.FunctionDef)}
+    assert (methods & needs_suppression) <= suppressed

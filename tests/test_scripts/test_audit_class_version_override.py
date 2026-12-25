@@ -276,11 +276,11 @@ class TestWriterReleaseDoc:
     def test_effective_release_map_is_xsd_gated(self):
         release_map = MODULE._writer_method_release_map()
         assert release_map[("src/armodel/writer/legacy/base_arxml_writer_legacy.py", "writeClientServerToSignalGroupMapping")] == tuple(
-            "2.1.20 3.0.0 3.0.1 3.0.2 3.0.3 3.0.4 3.0.5 3.0.6 3.0.7 3.1.1 3.1.2 3.1.3 3.1.4 3.1.5 3.2.1 3.2.2 3.2.3".split()
+            "R2.1.20 R3.0.0 R3.0.1 R3.0.2 R3.0.3 R3.0.4 R3.0.5 R3.0.6 R3.0.7 R3.1.1 R3.1.2 R3.1.3 R3.1.4 R3.1.5 R3.2.1 R3.2.2 R3.2.3".split()
         )
-        assert "2.0" not in release_map[("src/armodel/writer/legacy/base_arxml_writer_legacy.py", "writeClientServerToSignalGroupMapping")]
+        assert "R2.0" not in release_map[("src/armodel/writer/legacy/base_arxml_writer_legacy.py", "writeClientServerToSignalGroupMapping")]
         fm_releases = release_map[("src/armodel/writer/base/arxml_writer.py", "writeFMFeatureModel")]
-        assert "4.0.3" not in fm_releases
+        assert "R4.0.3" not in fm_releases
         assert "R23-11" in fm_releases and "R26-11" in fm_releases
-        assert release_map[("src/armodel/writer/base/arxml_writer.py", "writeClientServerToSignalGroupMapping")] == tuple("4.0.3 4.1.1 4.1.2 4.1.3 4.2.1".split())
+        assert release_map[("src/armodel/writer/base/arxml_writer.py", "writeClientServerToSignalGroupMapping")] == tuple("R4.0.3 R4.1.1 R4.1.2 R4.1.3 R4.2.1".split())
         assert release_map[("src/armodel/writer/r4x/arxml_writer_r23_11.py", "writeClientServerToSignalGroupMapping")] == ("R23-11",)
