@@ -2259,7 +2259,7 @@ def check_prefix(rep: Report, cls: str, enum: bool, shapes: Optional[Dict[str, T
             name = prefix + cls
             for shape in index.get(name, ()):
                 where = "%s:%d" % (shape.path, shape.line)
-                annotations = shape.annotations + ("",) * (len(shape.params) - len(shape.annotations))
+                annotations = list(shape.annotations) + [""] * (len(shape.params) - len(shape.annotations))
                 has_key = any(_is_tag_key(param, ann) for param, ann in zip(shape.params, annotations))
                 if side == "writer" and prefix == "set" and not has_key and shape.tags and _tag_to_class(shape.tags[0]) == cls:
                     rep.fail("PREFIX", "%s (%s) writes a class-named child without a key — rename to write%s (Rule 0033; f8b188792)" % (name, where, cls))
