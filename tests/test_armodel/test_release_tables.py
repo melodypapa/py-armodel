@@ -9,10 +9,10 @@ from armodel.release import AUTOSARRelease
 from armodel.validation.validator import ARXMLValidator
 
 #: Releases whose schema is not bundled at all.
-RELEASES_WITHOUT_BUNDLED_SCHEMA = frozenset({"4.1.0"})
+RELEASES_WITHOUT_BUNDLED_SCHEMA = frozenset()
 
 #: Releases whose written documents have no bundled validator.
-KNOWN_UNVALIDATED_RELEASES = frozenset({"4.1.0"})
+KNOWN_UNVALIDATED_RELEASES = frozenset()
 
 
 def _releases_without_validator(tmp_path) -> Set[str]:

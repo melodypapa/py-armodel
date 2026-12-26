@@ -303,7 +303,7 @@ class TestWriterReleaseDoc:
     def test_effective_release_map_is_xsd_gated(self):
         release_map = MODULE._writer_method_release_map()
         assert release_map[("src/armodel/writer/legacy/base_arxml_writer_legacy.py", "writeClientServerToSignalGroupMapping")] == tuple(
-            "R2.1.20 R3.0.0 R3.0.1 R3.0.2 R3.0.3 R3.0.4 R3.0.5 R3.0.6 R3.0.7 R3.1.1 R3.1.2 R3.1.3 R3.1.4 R3.1.5 R3.2.1 R3.2.2 R3.2.3".split()
+            "R2.1.18 R2.1.20 R3.0.1 R3.0.2 R3.0.3 R3.0.4 R3.0.5 R3.0.6 R3.0.7 R3.1.1 R3.1.2 R3.1.3 R3.1.4 R3.1.5 R3.2.1 R3.2.2 R3.2.3".split()
         )
         assert "R2.0" not in release_map[("src/armodel/writer/legacy/base_arxml_writer_legacy.py", "writeClientServerToSignalGroupMapping")]
         fm_releases = release_map[("src/armodel/writer/r4x/base_arxml_writer_r4x.py", "writeFMFeatureModel")]

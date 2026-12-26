@@ -86,7 +86,9 @@ class TestCheckSpan:
         blk = ["# Releases: R23-11", "# Columns: impl / docstring / test / reader / writer / release"]
         assert _rows(blk, index) == []
 
-    def test_standalone_release_without_schema_warns(self):
+    def test_standalone_release_without_schema_warns(self, monkeypatch):
+        order = list(MODULE._span_canonical_releases())
+        monkeypatch.setattr(MODULE, "_span_canonical_releases", lambda: tuple(order[: order.index("R4.1.1")] + ["R4.1.0"] + order[order.index("R4.1.1") :]))
         index = {"SwRecordLayoutV": {"R23-11"}}
         blk = ["# Releases: R23-11, R4.1.0", "# Columns: impl / docstring / test / reader / writer / release"]
         rows = _rows(blk, index)

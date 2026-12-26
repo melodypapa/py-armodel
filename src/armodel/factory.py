@@ -12,7 +12,6 @@ from armodel.writer.legacy import (
     ARXMLWriterR2_0,
     ARXMLWriterR2_1_18,
     ARXMLWriterR2_1_20,
-    ARXMLWriterR3_0_0,
     ARXMLWriterR3_0_1,
     ARXMLWriterR3_0_2,
     ARXMLWriterR3_0_3,
@@ -31,7 +30,6 @@ from armodel.writer.legacy import (
 )
 from armodel.writer.r4x import (
     ARXMLWriterR4_0_3,
-    ARXMLWriterR4_1_0,
     ARXMLWriterR4_1_1,
     ARXMLWriterR4_1_2,
     ARXMLWriterR4_1_3,
@@ -105,7 +103,6 @@ class ARXMLWriterFactory:
         "2.0": ARXMLWriterR2_0,
         "2.1.18": ARXMLWriterR2_1_18,
         "2.1.20": ARXMLWriterR2_1_20,
-        "3.0.0": ARXMLWriterR3_0_0,
         "3.0.1": ARXMLWriterR3_0_1,
         "3.0.2": ARXMLWriterR3_0_2,
         "3.0.3": ARXMLWriterR3_0_3,
@@ -122,7 +119,6 @@ class ARXMLWriterFactory:
         "3.2.2": ARXMLWriterR3_2_2,
         "3.2.3": ARXMLWriterR3_2_3,
         "4.0.3": ARXMLWriterR4_0_3,
-        "4.1.0": ARXMLWriterR4_1_0,
         "4.1.1": ARXMLWriterR4_1_1,
         "4.1.2": ARXMLWriterR4_1_2,
         "4.1.3": ARXMLWriterR4_1_3,

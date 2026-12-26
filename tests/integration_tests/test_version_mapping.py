@@ -9,7 +9,6 @@ from tests.integration_tests.test_roundtrip import detect_autosar_version
 CANONICAL_RELEASE_XSD_MAPPING = {
     "3.2.3": "AUTOSAR.xsd",
     "4.0.3": "AUTOSAR_4-0-3.xsd",
-    "4.1.0": "AUTOSAR_4-1-0.xsd",
     "4.1.1": "AUTOSAR_4-1-1.xsd",
     "4.1.2": "AUTOSAR_4-1-2.xsd",
     "4.1.3": "AUTOSAR_4-1-3.xsd",

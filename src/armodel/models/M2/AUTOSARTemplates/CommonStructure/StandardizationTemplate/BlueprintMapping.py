@@ -81,7 +81,7 @@ class BlueprintMappingSet(ARElement):
     # BlueprintMappingSet method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 3.1, p.48
     # Spec verified: R23-11
-    # Releases: R4.0.3, R4.1.1 - R4.2.2, R4.3.1 - R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] addBlueprintMap      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11

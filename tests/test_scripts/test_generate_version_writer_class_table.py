@@ -98,8 +98,7 @@ def test_render_is_deterministic():
 
 def test_columns_follow_the_writer_factory():
     releases = [release for release, _leaf in generator.VERSION_WRITERS]
-    # 3.0.0 and 4.1.0 have factory writers but no bundled XSD of their own.
-    assert set(ARXMLWriterFactory._WRITERS) - set(releases) == {"3.0.0", "4.1.0"}
+    assert set(ARXMLWriterFactory._WRITERS) - set(releases) == set()
     assert releases == sorted(releases, key=AUTOSARRelease.RELEASES.index)
     chains = generator.writer_chains()
     assert list(chains) == releases
@@ -129,7 +128,7 @@ def test_every_release_folder_is_read_once_oldest_first(schemas, releases):
     assert sorted(folder for item in schemas for folder in item.folders) == folders
     assert releases == sorted(releases, key=generator._release_order)
     assert releases[: len(CLASSIC_RELEASES)] == CLASSIC_RELEASES
-    assert [release for release in releases if release in AUTOSARRelease.RELEASES] == [release for release in AUTOSARRelease.RELEASES if release not in ("4.1.0", "3.0.0")]
+    assert [release for release in releases if release in AUTOSARRelease.RELEASES] == list(AUTOSARRelease.RELEASES)
 
 
 def test_release_is_read_from_every_header_wording():
