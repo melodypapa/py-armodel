@@ -174,24 +174,6 @@ def test_folders_of_one_release_hold_the_same_schema(schemas):
         assert len({(generator.SCHEMAS_ROOT / folder / item.schema).read_bytes() for folder in item.folders}) == 1
 
 
-def test_differing_schemas_of_one_release_are_refused(tmp_path, monkeypatch):
-    header = "<!--\nPart of Release: 9.0\nRevision: 0001\n-->\n"
-    for folder in ("R9.0.0", "R9.0.1"):
-        (tmp_path / folder).mkdir()
-        (tmp_path / folder / "AUTOSAR.xsd").write_text('<xsd:schema xmlns:xsd="%s">%s<xsd:complexType name="A"/></xsd:schema>' % (XSD_NS, header), encoding="utf-8")
-    monkeypatch.setattr(generator, "SCHEMAS_ROOT", tmp_path)
-    generator.xsd_releases.cache_clear()
-    try:
-        item = generator.xsd_releases()[0]
-        assert (item.release, item.folders, item.header) == ("9.0.1", ("R9.0.0", "R9.0.1"), ("Part of Release: 9.0", "Revision: 0001"))
-        (tmp_path / "R9.0.1" / "AUTOSAR.xsd").write_text('<xsd:schema xmlns:xsd="%s">%s<xsd:complexType name="B"/></xsd:schema>' % (XSD_NS, header), encoding="utf-8")
-        generator.xsd_releases.cache_clear()
-        with pytest.raises(ValueError, match="9.0.1 is held in differing versions by R9.0.0, R9.0.1"):
-            generator.xsd_releases()
-    finally:
-        generator.xsd_releases.cache_clear()
-
-
 def test_variants_declare_no_class_beyond_the_plain_schema():
     variants = [path for path in generator.SCHEMAS_ROOT.rglob("*.xsd") if path.stem.endswith(generator.VARIANT_SUFFIXES)]
     assert variants
@@ -415,3 +397,21 @@ def test_write_regenerates_the_document(tmp_path):
     path = tmp_path / "nested" / "table.md"
     assert generator.main(["generate_version_writer_class_table.py", "--write", "--path", str(path)]) == 0
     assert path.read_text(encoding="utf-8") == generator.render_document()
+
+
+def test_differing_schemas_of_one_release_are_refused(tmp_path, monkeypatch):
+    header = "<!--\nPart of Release: 9.0\nRevision: 0001\n-->\n"
+    for folder in ("R9.0.0", "R9.0.1"):
+        (tmp_path / folder).mkdir()
+        (tmp_path / folder / "AUTOSAR.xsd").write_text('<xsd:schema xmlns:xsd="%s">%s<xsd:complexType name="A"/></xsd:schema>' % (XSD_NS, header), encoding="utf-8")
+    monkeypatch.setattr(generator, "SCHEMAS_ROOT", tmp_path)
+    generator.xsd_releases.cache_clear()
+    try:
+        item = generator.xsd_releases()[0]
+        assert (item.release, item.folders, item.header) == ("9.0.1", ("R9.0.0", "R9.0.1"), ("Part of Release: 9.0", "Revision: 0001"))
+        (tmp_path / "R9.0.1" / "AUTOSAR.xsd").write_text('<xsd:schema xmlns:xsd="%s">%s<xsd:complexType name="B"/></xsd:schema>' % (XSD_NS, header), encoding="utf-8")
+        generator.xsd_releases.cache_clear()
+        with pytest.raises(ValueError, match="9.0.1 is held in differing versions by R9.0.0, R9.0.1"):
+            generator.xsd_releases()
+    finally:
+        generator.xsd_releases.cache_clear()
