@@ -12,9 +12,15 @@ from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 
 def test_mro_order():
-    for writer_class in (ARXMLWriterR2_0, ARXMLWriterR3_2_3):
-        names = [cls.__name__ for cls in writer_class.__mro__[:4]]
-        assert names == [writer_class.__name__, "BaseARXMLWriterLegacy", "ARXMLWriter", "AbstractARXMLWriter"]
+    from armodel.writer.legacy.arxml_writer_r3_2_2 import ARXMLWriterR3_2_2
+
+    names = [cls.__name__ for cls in ARXMLWriterR2_0.__mro__[:4]]
+    assert names == ["ARXMLWriterR2_0", "BaseARXMLWriterLegacy", "ARXMLWriter", "AbstractARXMLWriter"]
+    assert ARXMLWriterR3_2_3.__bases__ == (ARXMLWriterR3_2_2,)
+    mro_names = [cls.__name__ for cls in ARXMLWriterR3_2_3.__mro__]
+    assert "BaseARXMLWriterLegacy" in mro_names
+    assert "ARXMLWriter" in mro_names
+    assert "AbstractARXMLWriter" in mro_names
 
 
 def test_r4x_base_is_a_sibling_not_a_child():

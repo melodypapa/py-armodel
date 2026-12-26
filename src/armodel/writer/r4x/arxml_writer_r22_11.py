@@ -5,10 +5,10 @@ from typing import Optional
 
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.Firewall import IcmpRule, Ipv4Rule, Ipv6Rule
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerToSignalGroupMapping
-from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
+from armodel.writer.r4x.arxml_writer_r21_11 import ARXMLWriterR21_11
 
 
-class ARXMLWriterR22_11(BaseARXMLWriterR4x):
+class ARXMLWriterR22_11(ARXMLWriterR21_11):
     """Writer for AUTOSAR R22-11."""
 
     def writeClientServerToSignalGroupMapping(self, element: ET.Element, mapping: ClientServerToSignalGroupMapping):
@@ -26,7 +26,7 @@ class ARXMLWriterR22_11(BaseARXMLWriterR4x):
     def writeIcmpRule(self, element: ET.Element, rule: Optional[IcmpRule]):
         """
         Writer for AUTOSAR versions:
-          - R22-11
+          - R22-11, R23-11, R24-11, R25-11, R26-11
         """
         if rule is not None:
             self.writeARObject(element, rule)
@@ -37,7 +37,7 @@ class ARXMLWriterR22_11(BaseARXMLWriterR4x):
     def writeIpv4Rule(self, element: ET.Element, rule: Optional[Ipv4Rule]):
         """
         Writer for AUTOSAR versions:
-          - R22-11
+          - R22-11, R23-11, R24-11, R25-11, R26-11
         """
         if rule is not None:
             self.writeARObject(element, rule)
@@ -62,7 +62,7 @@ class ARXMLWriterR22_11(BaseARXMLWriterR4x):
     def writeIpv6Rule(self, element: ET.Element, rule: Optional[Ipv6Rule]):
         """
         Writer for AUTOSAR versions:
-          - R22-11
+          - R22-11, R23-11, R24-11, R25-11, R26-11
         """
         if rule is not None:
             self.writeARObject(element, rule)

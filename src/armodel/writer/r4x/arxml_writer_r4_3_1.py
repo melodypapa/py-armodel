@@ -197,10 +197,10 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import DoIpLogicAddress, LinTpNode, SomeipTpConfig, SomeipTpConnection
 from armodel.models.M2.MSR.AsamHdo.ComputationMethod import CompuScale
 from armodel.models.M2.MSR.Documentation.Chapters import TopicContent, TopicContentOrMsrQuery
-from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
+from armodel.writer.r4x.arxml_writer_r4_3_0 import ARXMLWriterR4_3_0
 
 
-class ARXMLWriterR4_3_1(BaseARXMLWriterR4x):
+class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
     """Writer for AUTOSAR R4.3.1."""
 
     def writeDiagnosticEventNeeds(self, element: ET.Element, needs: DiagnosticEventNeeds):

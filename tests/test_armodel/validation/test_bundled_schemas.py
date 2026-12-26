@@ -13,7 +13,6 @@ BUNDLED_SCHEMAS = [
     ("R26-11", "AUTOSAR_00055.xsd"),
     ("R3.2.3", "AUTOSAR.xsd"),
     ("R2.0", "autosar.xsd"),
-    ("R2.1", "autosar.xsd"),
     ("R2.1.19", "autosar.xsd"),
     ("R2.1.20", "autosar.xsd"),
     ("R3.0.2", "AUTOSAR.xsd"),

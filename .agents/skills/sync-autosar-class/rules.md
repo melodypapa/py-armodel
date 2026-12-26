@@ -900,7 +900,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 42 | Every `write<Cls>` / `set<Cls>` definition in a writer module opens with a leading-newline docstring `"""\nWriter for AUTOSAR versions:\n  - <release>, <release>, ...\n"""` listing every effective release whose XSD declares the class on one 2-space-indented `- ` line | 0030.6 | VERSION-DOC | 6 |
 | 43 | The `# Releases:` checklist line states the releases whose schema declares the class (XSD presence span, FIRST-LAST runs over the release-table spellings) and SPAN verifies it against the schemas | 0042 | SPAN | 7 |
 | 44 | The effective `write<Cls>` is active exactly on the releases whose XSD declares the class — inactive releases resolve to no definition or a static `notImplemented` suppression | 0039.3 | ACTIVATION | 6 |
-| 45 | Writer activation is **additive (opt-in)**: the unsupported base declares `write<Cls>` as a raising `notImplemented` contract stub (no `@abstractmethod`), and **only** the XSD-active release leaves provide the real `write<Cls>` body — never implement in a base and override with suppression stubs in unsupported subclasses | 0039.3 | ADDITIVE | 6 |
+| 45 | Writer activation is **additive (opt-in)** on the linear release chain: the unsupported base declares `write<Cls>` as a raising `notImplemented` contract stub (no `@abstractmethod`), and **one** real `write<Cls>` body lives in the earliest XSD-active release leaf, inherited by later active leaves (later leaves override only for genuine XSD deviations; no duplicate bodies on unchanged groups) — never implement in a base and override with suppression stubs in unsupported subclasses | 0039.3 | ADDITIVE | 6 |
 
 **Reading the table:**
 
@@ -3345,7 +3345,7 @@ bottom:
 | `AbstractARXMLWriter` (ABC) | `src/armodel/writer/base/abstract_arxml_writer.py` | options processing, `notImplemented()`, the `setChildElementOptional*` primitives |
 | `ARXMLWriter` (abstract — direct instantiation raises `TypeError`) | `src/armodel/writer/base/arxml_writer.py` | `save()`, `_validateDocument()`, every writer method shared across releases, and every method reachable from the shared dispatch chains (`writeARPackageElement`, `writeARPackageElementRest`, `writeDiagnosticElement`) |
 | `BaseARXMLWriterLegacy` / `BaseARXMLWriterR4x` — sibling era bases, both direct children of `ARXMLWriter` | `src/armodel/writer/legacy/base_arxml_writer_legacy.py` / `src/armodel/writer/r4x/base_arxml_writer_r4x.py` | overrides shared by every release of one era (R2.0–R3.2.3 / 4.0.3–latest) |
-| `ARXMLWriterR<release>` leaves | `src/armodel/writer/{legacy,r4x}/arxml_writer_<release>.py` | that release's deviations only; an empty shell subclass is correct (R24-11, R25-11, R26-11 ship zero overrides) |
+| `ARXMLWriterR<release>` leaves | `src/armodel/writer/{legacy,r4x}/arxml_writer_<release>.py` | a **linear inheritance chain** (each release subclass inherits the previous release's leaf: `ARXMLWriterR4_0_3(BaseARXMLWriterR4x)`, `ARXMLWriterR4_1_0(BaseARXMLWriterR4x)`, `ARXMLWriterR4_1_1(ARXMLWriterR4_1_0)`, … `ARXMLWriterR26_11(ARXMLWriterR25_11)`; legacy `ARXMLWriterR2_0(BaseARXMLWriterLegacy)` → … → `ARXMLWriterR3_2_3`), so a real override lives in the earliest release that needs it and later releases inherit it; an empty shell subclass is correct (R24-11, R25-11, R26-11 ship zero overrides) |
 
 ### 39.1 Placement
 
@@ -3357,7 +3357,11 @@ bottom:
   signature in the release leaf.
 - Place an override at the **lowest base class shared by every release that
   needs it** — never copy one override into sibling leaves, never widen an era
-  base with a single-release deviation.
+  base with a single-release deviation. Because the release leaves form a linear
+  chain, a real body declared in the **earliest** release that needs it is
+  inherited by every later release; a later leaf overrides it **only** when that
+  release's XSD group genuinely deviates (removed/changed members). A duplicate
+  identical body in a later active leaf is a redundant copy and fails `ADDITIVE`.
 - **Hard architectural invariants** (enforced by
   `tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py`):
   - `ARXMLWriter` and `BaseARXMLWriterR4x` define **disjoint** method names
@@ -3427,9 +3431,13 @@ reports an INFO hand-off rather than requiring a `write<Cls>` definition.
 **Placement is additive (opt-in), never subtractive.** For a class active on
 only some releases, put the **raising contract stub** in the highest shared
 base that covers the inactive releases (e.g. `ARXMLWriter` for a class starting
-at R22-11), and put the real `write<ClassName>` body **only in the release
-leaves whose XSD declares the class** (R22-11, R23-11, … R26-11). The stub is
-an ordinary
+at R22-11), and put **one** real `write<ClassName>` body in the **earliest
+XSD-active release leaf** (e.g. `ARXMLWriterR22_11`); because the release
+leaves form a linear chain, the later active leaves (R23-11 … R26-11) inherit
+that body with zero overrides. A later active leaf declares its own real body
+**only** when that release's XSD group genuinely deviates (removed/changed
+members); an identical duplicate body in a later active leaf is a redundant
+copy and fails `ADDITIVE`. The stub is an ordinary
 `def write<ClassName>(self, element, obj): self.notImplemented("Unsupported <ClassName> ...")`
 — with **no** `@abstractmethod` decorator, so every unsupported release leaf stays
 instantiable with zero overrides and `ARXMLWriterFactory` can still create it.
@@ -3437,16 +3445,25 @@ Never implement the real body in a base and scatter `notImplemented`
 suppression overrides across the unsupported subclasses: the subtractive
 shape hides which releases actually support the class and forces a reader to
 check each leaf. `ADDITIVE` enforces the opt-in shape: a real body in a base
-with suppression stubs below it is a FAIL. (Existing subtractive classes such
-as `FMFeatureModel` are grandfathered until their own re-sync.)
+with suppression stubs below it, or a duplicate real body on an unchanged XSD
+group, is a FAIL. (Existing subtractive classes such as `FMFeatureModel` are
+grandfathered until their own re-sync.)
+
+`VERSION-DOC` (Rule 0030.6) is what ties the single body to the span it serves:
+its docstring lists **every** release whose effective writer resolves to that
+definition (e.g. `- R22-11, R23-11, R24-11, R25-11, R26-11`), so a reader sees
+at the one definition which releases activate it.
 
 **Mechanical.** `audit_class.py ACTIVATION` resolves the effective writer
 method along each release's MRO and compares it with `_release_span_index()`;
 `ADDITIVE` walks each writer layer's `write<ClassName>` definitions and
-forbids a real body above a suppression stub (the subtractive shape), while
-allowing a raising stub above real leaf bodies (the additive shape).
-`test_base_r4x_methods_match_xsd_span_rule` enforces the R4x placement and
-suppression invariant. Backlog classes still in the shared base are exposed
+forbids a real body above a suppression stub (the subtractive shape) as well as
+redundant duplicate real bodies on an unchanged XSD group, while allowing a
+raising stub above one real leaf body inherited down the chain (the additive
+shape). `_release_writer_paths` follows the release writer's MRO so
+`VERSION-ALL` checks the effective (inherited) body against each release's XSD
+group. `test_base_r4x_methods_match_xsd_span_rule` enforces the R4x placement
+and suppression invariant. Backlog classes still in the shared base are exposed
 as `ACTIVATION` FAILs when audited and are fixed by the same static move.
 
 ---
@@ -3585,11 +3602,12 @@ The decision is one question: does the parent have a real cross-release body?
    this rule's trigger.
 
 **Exception — additive opt-in activation stub (Rule 0039.3).** When a base
-declares `write<Cls>` as a raising `notImplemented` contract stub and **only**
-the XSD-active release leaves provide the real body, the decorator is
-deliberately omitted: `@abstractmethod` would make the inactive release leaves
-abstract and un-instantiable, breaking `ARXMLWriterFactory`. Such a stub is a
-third, legitimate shape — an *opt-in contract* — and `ABS` does not warn on it
+declares `write<Cls>` as a raising `notImplemented` contract stub and **one**
+real body lives in the earliest XSD-active release leaf (inherited by later
+active leaves down the linear chain), the decorator is deliberately omitted:
+`@abstractmethod` would make the inactive release leaves abstract and
+un-instantiable, breaking `ARXMLWriterFactory`. Such a stub is a third,
+legitimate shape — an *opt-in contract* — and `ABS` does not warn on it
 (`ADDITIVE` validates the shape instead). See Rule 0039.3.
 
 Parser side: the same two shapes govern `read<Cls>`/`get<Cls>`; the raiser is
@@ -3601,8 +3619,8 @@ override nothing, so the rule is prospective there.
 emits `ABS`: a whole-body `notImplemented` stub (or bare body) accessor
 overridden below without `@abstractmethod` **warns** — while the
 `writeModuleConfiguration` backlog remains — unless the definitions form the
-Rule 0039.3 additive opt-in shape (one raising stub in a base, real bodies only
-in release leaves); `@abstractmethod` without a
+Rule 0039.3 additive opt-in shape (one raising stub in a base, one real body in
+the earliest active release leaf); `@abstractmethod` without a
 raising body, or with no satisfaction point below it in the ladder, **fails**;
 a union-body parent with a release-leaf override is `ok` (case B).
 Regression tests: `tests/test_scripts/test_audit_class_abs.py`. A conversion
@@ -3649,7 +3667,7 @@ placed between the stamp and the `# Columns:` line:
   line. A run is `FIRST`, `LAST`, a single release, or `A - B` over the
   release-table spellings (`src/armodel/release.py` `RELEASE_XSD_MAPPINGS`
   keys, `R`-prefixed, oldest→newest); alias directory spellings (`R4.3`,
-  `R2.1`) never appear. **` - ` (spaced hyphen) is the range separator** —
+  `R3.1`) never appear. **` - ` (spaced hyphen) is the range separator** —
   never an unspaced `-`, because release IDs themselves contain `-`
   (`R22-11-R26-11` is ambiguous, whereas `R22-11 - R26-11` is unambiguous).
   Disjoint spans are comma-separated runs. `FIRST` / `LAST` anchor to the

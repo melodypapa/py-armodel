@@ -3,10 +3,10 @@
 import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerToSignalGroupMapping
-from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
+from armodel.writer.r4x.arxml_writer_r4_2_2 import ARXMLWriterR4_2_2
 
 
-class ARXMLWriterR4_3_0(BaseARXMLWriterR4x):
+class ARXMLWriterR4_3_0(ARXMLWriterR4_2_2):
     """Writer for AUTOSAR 4.3.0."""
 
     def writeClientServerToSignalGroupMapping(self, element: ET.Element, mapping: ClientServerToSignalGroupMapping):

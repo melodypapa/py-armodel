@@ -345,6 +345,8 @@ Rules that apply outside a single step:
     member of its own release XSD group, and `VERSION-DOC` (Rule 0030.6): every
     `write<Cls>` / `set<Cls>` definition opens with a docstring listing every AUTOSAR
     release whose effective writer resolves to that definition on one indented `- ` line.
+    Additive opt-in (*Rule 0039.3*, `ADDITIVE`): one raising stub in the base covering
+    inactive releases, one real body in the earliest active leaf inherited down the chain.
 - **7** — One row per method, source order, all `[x]`, 6-column format below (the last
   column is the per-row `release`). The rows live in **one contiguous block above
   `__init__`** — never as comments inside the constructor, where a `[x]`-everywhere file

@@ -150,12 +150,15 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            ``notImplemented`` suppression.
 
   ADDITIVE
-           Rule 0039.3: writer activation is additive (opt-in) — the unsupported
-           base declares ``write<Cls>`` as a raising ``notImplemented`` contract
-           stub (no ``@abstractmethod``), and only the XSD-active release leaves
-           carry the real body. A real body in a base that inactive releases
-           inherit and suppress (the subtractive shape) is a FAIL; ``ABS`` does
-           not warn on the opt-in stub.
+           Rule 0039.3: writer activation is additive (opt-in) on the linear
+           release chain — the unsupported base declares ``write<Cls>`` as a
+           raising ``notImplemented`` contract stub (no ``@abstractmethod``),
+           and one real body lives in the earliest XSD-active release leaf,
+           inherited by later active leaves (a later leaf overrides only for a
+           genuine XSD deviation). A real body in a base that inactive releases
+           inherit and suppress (the subtractive shape), or a duplicate real
+           body on an unchanged XSD group, is a FAIL; ``ABS`` does not warn on
+           the opt-in stub.
 
   WRITE-ORDER
            the writer emits the class's schema elements in its XSD group's
@@ -1130,7 +1133,7 @@ def _xsd_schema(release: Optional[str]) -> Dict[str, object]:
 def _span_canonical_releases() -> Tuple[str, ...]:
     """The release.py `RELEASE_XSD_MAPPINGS` spellings, oldest first — the
     canonical names a `# Releases:` line is written in (alias directories such
-    as `R4.3` or `R2.1` are normalized away)."""
+    as `R4.3` or `R3.1` are normalized away)."""
     release_py = _REPO_ROOT / "src" / "armodel" / "release.py"
     names = re.findall(r'"(\d+\.\d+(?:\.\d+)?|R\d{2}-\d{2})":', read(release_py)) if release_py.exists() else []
     return tuple(name if name.startswith("R") else "R" + name for name in names)
@@ -3897,12 +3900,47 @@ def _all_release_group_members() -> Dict[str, Dict[str, Tuple[Tuple[str, ...], T
     return result
 
 
+@_cached_arg("release_writer_paths")
 def _release_writer_paths(release: str) -> Tuple[Path, ...]:
-    """The release writer's modules, base first — the order in which a later
-    definition overrides an earlier one."""
-    suffix = release[1:] if release.startswith("R") else release
-    era_base = BASE_WRITER_LEGACY if suffix.startswith(("2.", "3.")) else BASE_WRITER_R4X
-    return tuple(path for path in (WRITER, era_base, _release_writer_leaf(release)) if (_REPO_ROOT / path).is_file())
+    """The release writer's modules along its MRO, base first — under the linear
+    release chain a body declared in the earliest active leaf resolves for every
+    later release, so VERSION-ALL checks the effective (inherited) body."""
+    from armodel.factory import ARXMLWriterFactory
+
+    raw = _raw_release_key(release)
+    writer_cls = ARXMLWriterFactory._WRITERS.get(raw)
+    if writer_cls is None:
+        suffix = release[1:] if release.startswith("R") else release
+        era_base = BASE_WRITER_LEGACY if suffix.startswith(("2.", "3.")) else BASE_WRITER_R4X
+        return tuple(path for path in (WRITER, era_base, _release_writer_leaf(release)) if (_REPO_ROOT / path).is_file())
+    paths: List[Path] = []
+    for klass in reversed(writer_cls.__mro__):
+        code = None
+        for fn in klass.__dict__.values():
+            candidate = getattr(fn, "__code__", None)
+            if candidate is not None:
+                code = candidate
+                break
+        if code is None:
+            continue
+        try:
+            path = Path(code.co_filename).relative_to(_REPO_ROOT)
+        except ValueError:
+            continue
+        if path.as_posix().startswith("src/armodel/writer/") and (_REPO_ROOT / path).is_file():
+            paths.append(path)
+    if not paths:
+        suffix = release[1:] if release.startswith("R") else release
+        era_base = BASE_WRITER_LEGACY if suffix.startswith(("2.", "3.")) else BASE_WRITER_R4X
+        return tuple(path for path in (WRITER, era_base, _release_writer_leaf(release)) if (_REPO_ROOT / path).is_file())
+    return tuple(paths)
+
+
+def _raw_release_key(release: str) -> str:
+    """Canonical `R4.3.1` / `R26-11` -> the `ARXMLWriterFactory._WRITERS` key."""
+    if release.startswith("R") and "." in release:
+        return release[1:]
+    return release
 
 
 @_cached_arg("release_method_body")
@@ -4224,7 +4262,35 @@ def check_additive(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
         )
         return
     if stub_paths:
-        rep.ok("ADDITIVE", "%s writer is additive opt-in: raising stub in %s, real body only in active release leaves" % (cls, ", ".join(sorted(stub_paths))))
+        # Linear-chain additive placement: the real body lives in the earliest
+        # active release leaf and later active leaves inherit it. An active leaf
+        # may only re-declare the body when its XSD group genuinely differs (a
+        # version deviation); an identical duplicate is redundant.
+        group = _upper_group_name(cls)
+        group_members = _all_release_group_members()
+        inherited: Dict[Tuple[Tuple[str, ...], Tuple[str, ...]], Tuple[str, str]] = {}
+        duplicates: List[str] = []
+        for release in _release_order():
+            if release not in active or _xsd_path(release) is None:
+                continue
+            defs = _writer_mro_definitions(raw_by_canonical.get(release, release), method)
+            real = [p for p, b in defs if not _is_writer_suppression(b)]
+            if not real:
+                continue
+            signature = group_members.get(release, {}).get(group, ((), ()))
+            owner = real[0]
+            if signature in inherited and inherited[signature][0] != owner:
+                duplicates.append("%s (duplicates %s's body from %s)" % (release, inherited[signature][1], owner))
+            else:
+                inherited[signature] = (owner, release)
+        if duplicates:
+            rep.fail(
+                "ADDITIVE",
+                "%s has redundant duplicate real bodies on identical XSD groups: %s; declare one real body in the earliest active release leaf and let later active leaves inherit it down the linear chain, overriding only for genuine XSD deviations (Rule 0039.3)"
+                % (cls, "; ".join(duplicates[:6])),
+            )
+            return
+        rep.ok("ADDITIVE", "%s writer is additive opt-in: raising stub in %s, one real body in the earliest active release leaf inherited down the chain" % (cls, ", ".join(sorted(stub_paths))))
     else:
         rep.ok("ADDITIVE", "%s writer has no suppression stubs — activation is inherited uniformly" % cls)
 
