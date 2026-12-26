@@ -126,6 +126,7 @@ class ARElement(PackageableElement, ABC):
     # ARElement method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.3, p.55
     # Spec verified: R23-11
+    # Releases: R3.0.4, R3.1.2, R4.0.3, R4.1.1 - R4.2.2, R4.3.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
