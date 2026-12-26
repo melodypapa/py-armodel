@@ -1223,7 +1223,7 @@ def _parse_release_runs(value: str, checked: Optional[Set[str]] = None) -> Tuple
         else:
             for i, ch in enumerate(run):
                 if ch == "-":
-                    lo, hi = run[:i], run[i + 1:]
+                    lo, hi = run[:i], run[i + 1 :]
                     if lo in index or lo == "FIRST" or hi in index or hi == "LAST":
                         bounds = (lo, hi)
                         break
@@ -1233,7 +1233,7 @@ def _parse_release_runs(value: str, checked: Optional[Set[str]] = None) -> Tuple
             lo_i = index.get(lo, 0 if lo == "FIRST" else None)
             hi_i = index.get(hi, newest if hi == "LAST" else None)
             if lo_i is not None and hi_i is not None:
-                resolved = order[min(lo_i, hi_i):max(lo_i, hi_i) + 1]
+                resolved = order[min(lo_i, hi_i) : max(lo_i, hi_i) + 1]
         if resolved is None:
             out.add(run)
         else:
@@ -3249,7 +3249,7 @@ def _abs_defs_in(source: str, filename: str, side: str, rank: int, model_classes
         suffix = None
         for prefix in ("read", "write", "get", "set"):
             if fn.name.startswith(prefix):
-                tail = fn.name[len(prefix):]
+                tail = fn.name[len(prefix) :]
                 if tail[:1].isupper() and (model_classes is None or tail in model_classes):
                     suffix = tail
                     break
@@ -3769,8 +3769,8 @@ def _version_group_sequence(release: str, cls: str) -> List[str]:
 
 @_cached_arg("version_groups")
 def _version_groups(release: str) -> Dict[str, Tuple[str, ...]]:
-    """Release XSD group -> its active (not `atp.Status="removed"`) direct elements."""
-    return {name: tuple(entry["active"]) for name, entry in _xsd_schema(release)["groups"].items()}
+    """Release XSD group -> its writable direct elements (active plus atp.Status="obsolete"; removed excluded)."""
+    return {name: tuple(entry["active"]) + tuple(item[0] for item in entry["obsolete"]) for name, entry in _xsd_schema(release)["groups"].items()}
 
 
 def _base_writer_tags(cls: str) -> List[str]:
@@ -4025,8 +4025,7 @@ def check_release_writer_groups(rep: Report, cls: str, enum: bool, blk_lines: Se
         if bad_absent:
             rep.fail(
                 "VERSION-ALL",
-                "%s %s emits tag(s) absent from %s's %s XSD group: %s; add a release-specific override or remove the emission (Rule 0030.5)"
-                % (release, method, release, group, ", ".join(bad_absent)),
+                "%s %s emits tag(s) absent from %s's %s XSD group: %s; add a release-specific override or remove the emission (Rule 0030.5)" % (release, method, release, group, ", ".join(bad_absent)),
             )
             findings += 1
     if not findings:
@@ -4083,7 +4082,7 @@ def _writer_method_release_map() -> Dict[Tuple[str, str], Tuple[str, ...]]:
     for (rel, name), releases in _writer_method_release_pairs().items():
         for prefix in ("write", "set"):
             if name.startswith(prefix) and len(name) > len(prefix):
-                cls = name[len(prefix):]
+                cls = name[len(prefix) :]
                 if cls in spans:
                     releases = tuple(r for r in releases if r in spans[cls])
                 break
@@ -5065,8 +5064,7 @@ def check_scope(rep: Report, cls: str, path: Path) -> None:
     if offenders:
         rep.fail(
             "SCOPE",
-            "uncommitted change(s) in %s touch other class block(s): %s — revert those hunks; one class sync edits only %s's block (Rule 0045)"
-            % (rel, ", ".join(offenders[:8]), cls),
+            "uncommitted change(s) in %s touch other class block(s): %s — revert those hunks; one class sync edits only %s's block (Rule 0045)" % (rel, ", ".join(offenders[:8]), cls),
         )
     else:
         rep.ok("SCOPE", "working-tree diff stays within %s's class block" % cls)
