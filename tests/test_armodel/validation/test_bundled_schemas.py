@@ -21,13 +21,11 @@ BUNDLED_SCHEMAS = [
     ("R3.0.5", "AUTOSAR.xsd"),
     ("R3.0.6", "AUTOSAR.xsd"),
     ("R3.0.7", "AUTOSAR.xsd"),
-    ("R3.1", "AUTOSAR.xsd"),
     ("R3.1.1", "autosar.xsd"),
     ("R3.1.2", "autosar.xsd"),
     ("R3.1.3", "autosar.xsd"),
     ("R3.1.4", "autosar.xsd"),
     ("R3.1.5", "AUTOSAR.xsd"),
-    ("R3.2", "AUTOSAR.xsd"),
     ("R3.2.1", "AUTOSAR.xsd"),
     ("R3.2.2", "AUTOSAR.xsd"),
 ]
