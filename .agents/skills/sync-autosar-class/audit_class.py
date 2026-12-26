@@ -137,7 +137,14 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            ``atp.Status="removed"`` member is a FAIL (Rule 0044 requires raising
            on a non-empty value with the release in the message instead);
            ``atp.Status="obsolete"`` members are written with a warning; emitting
-           a member absent from that release's group is a WARN (legacy backlog).
+           a member absent from that release's group is a FAIL (Rule 0030.5:
+           the release writer must not emit members its schema lacks).
+
+  SCOPE    Rule 0045: the target class's uncommitted model-source diff touches
+           only the target class block. Any changed or deleted line inside
+           another class's block in the same file (a file-wide citation or
+           checklist rewrite) FAILs: one class sync = one class block. If git
+           diff is unavailable the scope stays a 9b eye check.
 
   VERSION-DOC
            Rule 0030.6: every ``write<Cls>``/``set<Cls>`` definition in a writer
@@ -269,7 +276,8 @@ Status codes (the audit could not run — not checks):
   PARSE    the source file does not parse.
   FIND     the class is not defined in the resolved file.
 
-Exit code 0 when no FAIL, 1 otherwise. INFO/WARN never fail the run.
+Exit code 0 when no FAIL, 1 otherwise. `--strict` also treats any WARN as a
+failure (exit 1) and is required for batch/writer-resync commits; INFO never fails.
 """
 
 from __future__ import annotations
@@ -279,6 +287,7 @@ import ast
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Callable, Dict, FrozenSet, List, NamedTuple, Optional, Sequence, Set, Tuple
@@ -3973,8 +3982,9 @@ def check_release_writer_groups(rep: Report, cls: str, enum: bool, blk_lines: Se
     ``src/armodel/validation/schemas`` and resolves the effective writer method
     along that release's MRO.  An emission of an ``atp.Status="removed"`` member
     is a FAIL (Rule 0044 requires raising on a non-empty value instead); an
-    emission of a member absent from that release's group is a WARN (pre-existing
-    legacy backlog). ``atp.Status="obsolete"`` members are written with a warning.
+    emission of a member absent from that release's group is a FAIL (Rule
+    0030.5: that release's schema does not declare it). ``atp.Status="obsolete"``
+    members are written with a warning.
     """
     if enum:
         return
@@ -4012,7 +4022,11 @@ def check_release_writer_groups(rep: Report, cls: str, enum: bool, blk_lines: Se
             continue
         bad_absent = sorted(emitted - set(active) - set(obsolete))
         if bad_absent:
-            rep.warn("VERSION-ALL", "%s %s emits tag(s) absent from %s: %s" % (release, method, group, ", ".join(bad_absent)))
+            rep.fail(
+                "VERSION-ALL",
+                "%s %s emits tag(s) absent from %s's %s XSD group: %s; add a release-specific override or remove the emission (Rule 0030.5)"
+                % (release, method, release, group, ", ".join(bad_absent)),
+            )
             findings += 1
     if not findings:
         rep.ok("VERSION-ALL", "every release writer emits only active %s members" % group)
@@ -4954,6 +4968,91 @@ def check_tref(rep: Report, node: ast.ClassDef, text: str) -> None:
                 inspect(stmt.name[3:4].lower() + stmt.name[4:], stmt.args.args[1].annotation, stmt.name)
 
 
+def _top_level_class_spans(source: str) -> List[Tuple[str, int, int]]:
+    if not source.strip():
+        return []
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return []
+    return [(n.name, n.lineno, n.end_lineno or n.lineno) for n in tree.body if isinstance(n, ast.ClassDef)]
+
+
+def _span_owner(spans: Sequence[Tuple[str, int, int]], line: int) -> Optional[str]:
+    for name, start, end in spans:
+        if start <= line <= end:
+            return name
+    return None
+
+
+_SCOPE_HUNK_RE = re.compile(r"^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@")
+
+
+def _scope_violations(cls: str, diff_text: str, old_source: str, new_source: str) -> List[str]:
+    """Other top-level classes touched in a model file's uncommitted diff.
+
+    Added lines are mapped through the current file's AST spans; removed lines
+    through the HEAD version's spans, so a file-wide citation rewrite cannot
+    hide behind line shifts.
+    """
+    old_spans = _top_level_class_spans(old_source)
+    new_spans = _top_level_class_spans(new_source)
+    offenders: List[str] = []
+    old_line = new_line = 0
+    for raw in diff_text.splitlines():
+        hunk = _SCOPE_HUNK_RE.match(raw)
+        if hunk:
+            old_line, new_line = int(hunk.group(1)), int(hunk.group(2))
+            continue
+        if raw.startswith(("+++", "---", "diff ", "index ", "\\")):
+            continue
+        if raw.startswith("+"):
+            owner = _span_owner(new_spans, new_line)
+            if owner is not None and owner != cls:
+                offenders.append("%s (new line %d)" % (owner, new_line))
+            new_line += 1
+        elif raw.startswith("-"):
+            owner = _span_owner(old_spans, old_line)
+            if owner is not None and owner != cls:
+                offenders.append("%s (old line %d)" % (owner, old_line))
+            old_line += 1
+        elif raw.startswith(" "):
+            old_line += 1
+            new_line += 1
+    return list(dict.fromkeys(offenders))
+
+
+def check_scope(rep: Report, cls: str, path: Path) -> None:
+    """Rule 0045: the target class's uncommitted model diff stays in its own block."""
+    try:
+        rel = path.resolve().relative_to(_REPO_ROOT.resolve()).as_posix()
+    except ValueError:
+        rep.ok("SCOPE", "source file is outside the repository — diff scope not applicable")
+        return
+    proc = subprocess.run(
+        ["git", "-C", str(_REPO_ROOT), "diff", "--no-color", "--unified=0", "HEAD", "--", rel],
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        rep.info("SCOPE", "git diff unavailable — verify commit scope by hand (9b eye check)")
+        return
+    if not proc.stdout.strip():
+        rep.ok("SCOPE", "no uncommitted changes in shared model file")
+        return
+    old = subprocess.run(["git", "-C", str(_REPO_ROOT), "show", "HEAD:" + rel], capture_output=True, text=True)
+    new = path.read_text(encoding="utf-8")
+    offenders = _scope_violations(cls, proc.stdout, old.stdout if old.returncode == 0 else "", new)
+    if offenders:
+        rep.fail(
+            "SCOPE",
+            "uncommitted change(s) in %s touch other class block(s): %s — revert those hunks; one class sync edits only %s's block (Rule 0045)"
+            % (rel, ", ".join(offenders[:8]), cls),
+        )
+    else:
+        rep.ok("SCOPE", "working-tree diff stays within %s's class block" % cls)
+
+
 def audit_one(cls: str, path: Path) -> Report:
     rep = Report()
     try:
@@ -4975,6 +5074,7 @@ def audit_one(cls: str, path: Path) -> Report:
     _, _, blk_lines = blk
     global _CURRENT_RELEASE
     _CURRENT_RELEASE = _marker_release(blk_lines) or BASE_RELEASE
+    check_scope(rep, cls, path)
     check_block(rep, cls, lines, start, end)
     check_rows(rep, cls, node, blk_lines)
     check_span(rep, cls, enum, blk_lines)
@@ -5039,6 +5139,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--file", type=Path, help="restrict the source search to one file")
     ap.add_argument("--all", action="store_true", help="audit every class in the models tree")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
+    ap.add_argument("--strict", action="store_true", help="treat any WARN as a failure (exit 1; required for batch/writer-resync commits)")
     ap.add_argument("--refresh", action="store_true", help="delete the persistent index cache (.cache/audit_class_cache.json) and rebuild it during this run")
     args = ap.parse_args(argv)
 
@@ -5062,7 +5163,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     for cls, p in targets:
         rep = audit_one(cls, p)
         results[cls] = rep.as_dict()
-        if rep.failed:
+        has_warnings = any(lvl == "WARN" for lvl, _, _ in rep.rows)
+        if rep.failed or (args.strict and has_warnings):
             failed += 1
         if not args.json:
             print(render(cls, p, rep))
@@ -5070,7 +5172,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if args.json:
         print(json.dumps(results, indent=2))
     else:
-        print("audited %d class(es); %d with failures" % (len(targets), failed))
+        print("audited %d class(es); %d with failures%s" % (len(targets), failed, " (--strict)" if args.strict else ""))
     return 1 if failed else 0
 
 

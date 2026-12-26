@@ -190,15 +190,15 @@ class TestReleaseWriterGroups:
         assert not any(lvl in ("FAIL", "WARN") for lvl, _, _ in rows)
         assert any(lvl == "ok" for lvl, _, _ in rows)
 
-    def test_absent_member_emission_warns(self, monkeypatch):
+    def test_absent_member_emission_fails(self, monkeypatch):
         rows = self._run(
             monkeypatch,
             {"R23-11": {"FOO": (("ALPHA", "BETA"), ())}, "R26-11": {"FOO": (("ALPHA",), ())}},
             {("R23-11", "writeFoo"): ("def writeFoo",), ("R26-11", "writeFoo"): ("def writeFoo",)},
             {"writeFoo": ["ALPHA", "BETA"]},
         )
-        assert not any(lvl == "FAIL" for lvl, _, _ in rows)
-        assert any(lvl == "WARN" and "R26-11" in msg and "BETA" in msg for lvl, code, msg in rows if code == "VERSION-ALL")
+        messages = [msg for lvl, code, msg in rows if code == "VERSION-ALL" and lvl == "FAIL"]
+        assert any("R26-11" in msg and "BETA" in msg and "Rule 0030.5" in msg for msg in messages)
 
     def test_all_active_passes(self, monkeypatch):
         rows = self._run(

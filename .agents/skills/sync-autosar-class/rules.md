@@ -87,6 +87,7 @@ Rule 0016 use).
 - Rule 0041 — Overridden accessors declare the contract and raise: 41.1, 41.2
 - Rule 0042 — The class checklist records the class's AUTOSAR release span: 42.1, 42.2
 - Rule 0044 — XSD member status policy (`obsolete`, `removed`)
+- Rule 0045 — Class-sync diff scope and strict writer-resync audit gate
 
 ---
 
@@ -907,13 +908,16 @@ exactly these rows, and the ask reports each one with what was compared.
 | 44 | The effective `write<Cls>` is active exactly on the releases whose XSD declares the class — inactive releases resolve to no definition or a static `notImplemented` suppression | 0039.3 | ACTIVATION | 6 |
 | 45 | Writer activation is **additive (opt-in)** on the linear release chain: the unsupported base declares `write<Cls>` as a raising `notImplemented` contract stub (no `@abstractmethod`), and **one** real `write<Cls>` body lives in the earliest XSD-active release leaf, inherited by later active leaves (later leaves override only for genuine XSD deviations; no duplicate bodies on unchanged groups) — never implement in a base and override with suppression stubs in unsupported subclasses | 0039.3 | ADDITIVE | 6 |
 | 46 | XSD member status (`atp.Status="obsolete"`/`"removed"`, read from the target release XSD, never hand-coded) follows Rule 0044: obsolete → write + one deduped warning per (class, tag) per save naming the AUTOSAR release; removed non-empty → raise naming the release (`options={"warning": True}` downgrades to a release-bearing warning); removed unset → write nothing. `XSD-REMOVED` lists both statuses for 9b review | 0044 | XSD-REMOVED, VERSION-ALL | 6 |
+| 47 | The target class's uncommitted model-source diff touches only the target class block — no unrelated class's checklist, citation or body line is rewritten in the same pass; a file-wide mechanical fix is reverted and redone per class | 0045 | SCOPE | 7 |
 
 **Reading the table:**
 
 - A `FAIL` sends you to the "Redo step" column; fix and re-run 9a. A batch session
   routes every failing row the same way (Rule 0026).
 - An audit `WARN` line is never noise, whatever check emits it: fix it, or answer
-  it at 9b. An audit `INFO` line is one of two kinds, and the wording tells them
+  it at 9b. For a writer resync or an autonomous/batch commit, run the audit with
+  `--strict`: any remaining `WARN` exits 1 and blocks the commit (Rule 0045). An
+  audit `INFO` line is one of two kinds, and the wording tells them
   apart: a **hand-off** carries `by hand` or `9b eye check` (`… confirm the module
   by hand (Rule 0007)`, `… base verified by 9b eye check`) and is a 9b item for its
   row — answer it in the ask with your finding; a **state note** (`no marker,
@@ -2895,8 +2899,12 @@ class, reporting `VERSION-ALL`:
    group is a **FAIL** (Rule 0044 requires raising on a non-empty value with the
    release in the message rather than emitting it); an `atp.Status="obsolete"` tag
    is written with a deduped release-bearing warning; any tag absent from that
-   release's group is a **WARN** (the 2.x/3.x legacy absent-tag backlog is tracked
-   separately, not generated).
+   release's group is a **FAIL** — that release's schema does not declare the
+   element, so the writer must add a release-specific override or remove the
+   emission. The old 2.x/3.x absent-tag WARN let a class report `PASS` while
+   still emitting schema-invalid XML (e.g. `HwPin` R4.0.3–R4.2.2 writing
+   `FUNCTION-NAMES`/`PACKAGING-PIN-NAME`), so the sync gate treats it as a
+   defect, not backlog.
 
 This check is per-class and read-only: it finds every `write<Cls>` release
 deviation for the class being synced, including releases that have no generated
@@ -3737,5 +3745,56 @@ emits `XSD-REMOVED`, which **lists** every `atp.Status="obsolete"` and
 `atp.Status="removed"` group element of the target release for the 9b status review,
 each with the release version and required behavior in the message; it does not FAIL
 an unmodeled `removed` member. `VERSION-ALL` enforces non-emission of `removed`
-members. Regression tests: `tests/test_scripts/test_audit_class_xsd_removed.py` and
+members and of members absent from any release's active/obsolete group. Regression tests: `tests/test_scripts/test_audit_class_xsd_removed.py` and
+`tests/test_scripts/test_audit_class_version_override.py`.
+
+---
+
+## Rule 0045 — Class-sync diff scope and strict writer-resync audit gate *(added 2026-12-26, after the mechanical writer-resync review)*
+
+Two review failures passed `audit_class.py` and shipped in per-class commits:
+
+1. **File-wide checklist rewrites.** A mechanical citation fixer removed the bare
+   `(R23-11)` suffix from every `# Spec:` line in a shared model file, silently
+   editing `AssemblySwConnector`, `DelegationSwConnector`,
+   `CompositionSwComponentType`, `BlueprintMapping`, `AutoCollectEnum`,
+   `CollectableElement` and `Identifiable.py` neighbours inside the commits for
+   other classes. The audit only loaded the target class, so the other blocks
+   were invisible.
+2. **`PASS` with real writer defects.** `VERSION-ALL` reported absent-tag
+   emissions as `WARN` ("legacy backlog"), `audit_class.py` exited 0 on
+   `PASS, N warning(s)`, and the batch driver committed docstring-only
+   "resyncs" while `writeHwPin`/`writeHwElement`/`writeIdentifiable`/
+   `writeCollection`/`writeModeDeclarationGroupPrototype` still emitted tags
+   their release XSDs do not declare.
+
+**Rules:**
+
+- **One class edit = one class block.** In a shared model file, a class sync or
+  writer resync changes only the target class's own AST span (docstring,
+  checklist block, fields, methods). Another class's citation, checklist row or
+  body line is never touched in the same pass; fix it in that class's own pass
+  so history keeps one class per commit. Mechanical helpers must scope their
+  regex/edit to the target class's block, never the file.
+- **SCOPE validation.** `audit_class.py <ClassName>` emits `SCOPE`: it reads
+  `git diff --no-color --unified=0 HEAD -- <target-model-file>` and maps every
+  added/deleted line through the current/HEAD top-level class spans. Any change
+  inside another class's span is a **FAIL** naming the classes and lines; no
+  diff, a diff confined to the target class, or a single-class file passes. A
+  non-git checkout is an `INFO` hand-off ("verify commit scope by hand (9b eye
+  check)"). The check runs on uncommitted changes, so run it at 9a before
+  committing.
+- **Strict audit for writer resync and batch/autonomous commits.** Run
+  `audit_class.py --strict <ClassName>` in the 9a battery for any writer resync
+  or autonomous/batch class commit. `--strict` changes any `WARN` to a failure
+  (exit 1), closing the gap where `PASS, N warning(s)` was accepted. A clean
+  9a for these modes therefore requires zero `FAIL` **and** zero `WARN`; do not
+  suppress a warning with a code comment or a note — fix the underlying check
+  (for `VERSION-ALL` absent tags: add the release-specific writer override per
+  Rule 0030; for `SPAN`/`SPECLINE`: fix the target class header; for
+  `XSD-REMOVED`: implement/review Rule 0044 behavior).
+
+**Mechanical.** `SCOPE` check and `--strict` flag in
+`.agents/skills/sync-autosar-class/audit_class.py`; regression tests:
+`tests/test_scripts/test_audit_class_scope.py` and the `VERSION-ALL` tests in
 `tests/test_scripts/test_audit_class_version_override.py`.
