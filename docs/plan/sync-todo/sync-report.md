@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 915 | 46.3% |
+| [x] Done | 916 | 46.3% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 935 | 47.3% |
-| [ ] Implemented | 84 | 4.2% |
+| [ ] Implemented | 83 | 4.2% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 26 | 1.3% |
 
@@ -1187,7 +1187,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `Ipv4DhcpServerConfiguration`                           | R23-11               | [ ] Deferred| 920dc732db                               | Group30          |
 | `Ipv4FragmentationProps`                                | R23-11               | [ ] Deferred| e16eb379e5                               | Group30          |
 | `Ipv4Props`                                             | R23-11               | [ ] Deferred| 614927b0c4                               | Group30          |
-| `Ipv4Rule`                                              | AUTOSAR_00052.xsd    | [ ] Implemented| 817cf1a5de                               | Group1           |
+| `Ipv4Rule`                                              | R26-11               | [x] Done    | 817cf1a5de                               | Group1           |
 | `Ipv6AddressSourceEnum`                                 | R23-11               | [x] Done    | a8fad12113                               | Group16          |
 | `Ipv6Configuration`                                     | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `Ipv6DhcpServerConfiguration`                           | R23-11               | [ ] Deferred| 49ad95dd43                               | Group30          |
