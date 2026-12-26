@@ -7,6 +7,8 @@ Round-trip counterpart: tests/test_armodel/parser/test_ar_package_reference_base
 import logging
 import xml.etree.ElementTree as ET
 
+import pytest
+
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import (
     ReferenceBase,
 )
@@ -16,12 +18,16 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     ReferrableSubtypesEnum,
     RefType,
 )
+from armodel.writer.base.abstract_arxml_writer import RemovedMemberError
 from armodel.writer.base.arxml_writer import ARXMLWriter
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_1_1 import ARXMLWriterR4_1_1
+from armodel.writer.r4x.arxml_writer_r22_11 import ARXMLWriterR22_11
+from armodel.writer.r4x.arxml_writer_r25_11 import ARXMLWriterR25_11
 
 
-def _make_writer() -> ARXMLWriter:
-    writer = ARXMLWriterR4_0_3.__new__(ARXMLWriterR4_0_3)
+def _make_writer(writer_cls=ARXMLWriterR4_0_3) -> ARXMLWriter:
+    writer = writer_cls.__new__(writer_cls)
     writer.logger = logging.getLogger("test.writer")
     return writer
 
@@ -76,7 +82,7 @@ class TestWriteReferenceBases:
         Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.14, p.72
         XSD sequence: SHORT-LABEL, IS-DEFAULT, GLOBAL-IN-PACKAGE-REFS, GLOBAL-ELEMENTS, PACKAGE-REF
         """
-        writer = _make_writer()
+        writer = _make_writer(ARXMLWriterR4_1_1)
         element = ET.Element("AR-PACKAGE")
 
         base = ReferenceBase()
@@ -102,3 +108,69 @@ class TestWriteReferenceBases:
         assert len(elements) == 2
         assert elements[0].text == "TRACEABLE"
         assert elements[1].text == "CHAPTER"
+
+    def test_r4_0_3_omits_global_in_package_refs(self):
+        writer = _make_writer()
+        element = ET.Element("AR-PACKAGE")
+        base = ReferenceBase()
+        base.setShortLabel(Identifier().setValue("globals"))
+        base.addGlobalInPackageRef(RefType().setValue("/AUTOSAR/TestPackage").setDest("AR-PACKAGE"))
+
+        writer.writeReferenceBases(element, [base])
+
+        base_tag = element.find("REFERENCE-BASES").find("REFERENCE-BASE")
+        assert base_tag.find("GLOBAL-IN-PACKAGE-REFS") is None
+
+    def test_r22_r24_obsolete_default_warns_once_and_writes(self, caplog):
+        writer = _make_writer(ARXMLWriterR22_11)
+        element = ET.Element("AR-PACKAGE")
+        base = ReferenceBase()
+        base.setShortLabel(Identifier().setValue("legacy"))
+        base.setIsDefault(Boolean().setValue(True))
+        with caplog.at_level(logging.WARNING):
+            writer.writeReferenceBases(element, [base, base])
+
+        base_tag = element.find("REFERENCE-BASES").find("REFERENCE-BASE")
+        assert base_tag.find("IS-DEFAULT").text == "true"
+        warnings = [record.getMessage() for record in caplog.records]
+        assert len(warnings) == 1
+        assert "R22-11" in warnings[0]
+        assert 'atp.Status="obsolete"' in warnings[0]
+
+    @pytest.mark.parametrize(
+        "writer_cls,release,tag,setter",
+        [
+            (ARXMLWriterR22_11, "R22-11", "IS-GLOBAL", "setIsGlobal"),
+            (ARXMLWriterR22_11, "R22-11", "BASE-IS-THIS-PACKAGE", "setBaseIsThisPackage"),
+            (ARXMLWriterR25_11, "R25-11", "IS-DEFAULT", "setIsDefault"),
+        ],
+    )
+    def test_removed_member_raises_with_release(self, writer_cls, release, tag, setter):
+        writer = _make_writer(writer_cls)
+        element = ET.Element("AR-PACKAGE")
+        base = ReferenceBase()
+        base.setShortLabel(Identifier().setValue("legacy"))
+        getattr(base, setter)(Boolean().setValue(True))
+
+        with pytest.raises(RemovedMemberError) as exc_info:
+            writer.writeReferenceBases(element, [base])
+
+        message = str(exc_info.value)
+        assert release in message
+        assert 'atp.Status="removed"' in message
+        assert tag in message
+
+    def test_removed_member_warning_mode_skips_write(self, caplog):
+        writer = _make_writer(ARXMLWriterR22_11)
+        writer.options = {"warning": True}
+        element = ET.Element("AR-PACKAGE")
+        base = ReferenceBase()
+        base.setShortLabel(Identifier().setValue("legacy"))
+        base.setIsGlobal(Boolean().setValue(True))
+
+        with caplog.at_level(logging.WARNING):
+            writer.writeReferenceBases(element, [base])
+
+        base_tag = element.find("REFERENCE-BASES").find("REFERENCE-BASE")
+        assert base_tag.find("IS-GLOBAL") is None
+        assert any("R22-11" in record.getMessage() and 'atp.Status="removed"' in record.getMessage() for record in caplog.records)

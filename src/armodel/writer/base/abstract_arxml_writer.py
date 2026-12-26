@@ -2,7 +2,7 @@ import logging
 import re
 import xml.etree.ElementTree as ET
 from abc import ABC
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Set, Tuple
 from xml.dom import minidom
 
 from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import ModuleConfiguration
@@ -42,6 +42,10 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import AsamRecordLayoutSemantics, AxisIndexType
 
 
+class RemovedMemberError(ValueError):
+    pass
+
+
 class AbstractARXMLWriter(ABC):
     """
     Abstract base class for ARXML writers providing common XML
@@ -64,6 +68,7 @@ class AbstractARXMLWriter(ABC):
         self.options["validate"] = True
         self.release: Optional[str] = None
         self.logger = logging.getLogger(__name__)
+        self._status_warning_keys: Set[Tuple[str, str]] = set()
 
         self._processOptions(options=options)
 
@@ -95,6 +100,44 @@ class AbstractARXMLWriter(ABC):
             self.logger.error(error_msg)
         else:
             raise NotImplementedError(error_msg)
+
+    def _release_label(self) -> str:
+        release = getattr(self, "release", None)
+        if release:
+            return release
+        name = type(self).__name__
+        if name.startswith("ARXMLWriterR"):
+            parts = name[len("ARXMLWriterR") :].split("_")
+            if len(parts) == 3:
+                return ".".join(parts)
+            if len(parts) == 2 and len(parts[0]) == 1:
+                return ".".join(parts)
+            if len(parts) == 2:
+                return "R%s-%s" % (parts[0], parts[1])
+        return "unknown"
+
+    def _warn_obsolete_member(self, class_name: str, tag: str) -> None:
+        key = (class_name, tag)
+        keys = getattr(self, "_status_warning_keys", None)
+        if keys is None:
+            keys = set()
+            self._status_warning_keys = keys
+        if key in keys:
+            return
+        keys.add(key)
+        release = self._release_label()
+        logger = getattr(self, "logger", logging.getLogger(__name__))
+        logger.warning('%s %s has atp.Status="obsolete" in AUTOSAR release %s; writing it', class_name, tag, release)
+
+    def _handle_removed_member(self, class_name: str, tag: str) -> None:
+        release = self._release_label()
+        message = '%s %s has atp.Status="removed" in AUTOSAR release %s; it cannot be written' % (class_name, tag, release)
+        options = getattr(self, "options", {})
+        if options.get("warning") is True:
+            logger = getattr(self, "logger", logging.getLogger(__name__))
+            logger.warning(message)
+        else:
+            raise RemovedMemberError(message)
 
     def writeModuleConfiguration(self, element: ET.Element, module_configuration: ModuleConfiguration):
         self.notImplemented("Unsupported ModuleConfiguration <%s>" % module_configuration.getShortName())

@@ -10874,6 +10874,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def save(self, filename, document: AUTOSAR):
         """Serializes document; an explicitly set writer release is authoritative for schemaLocation."""
         self.logger.info("Saving %s ...", filename)
+        self._status_warning_keys = set()
 
         schema_location = document.schema_location
         document_release = document.getARRelease() or AUTOSARRelease.release_from_schema_location(schema_location)
@@ -15112,27 +15113,15 @@ class ARXMLWriter(AbstractARXMLWriter):
             return True
         return False
 
+    def writeReferenceBase(self, element: ET.Element, base: ReferenceBase):
+        self.notImplemented("Unsupported ReferenceBase in release <%s>" % self._release_label())
+
     def writeReferenceBases(self, element: ET.Element, bases: List[ReferenceBase]):
         self.logger.debug("Write ReferenceBases")
         if len(bases) > 0:
             bases_tag = ET.SubElement(element, "REFERENCE-BASES")
             for base in bases:
-                child_element = ET.SubElement(bases_tag, "REFERENCE-BASE")
-                self.setChildElementOptionalLiteral(child_element, "SHORT-LABEL", base.getShortLabel())
-                self.setChildElementOptionalBooleanValue(child_element, "IS-DEFAULT", base.getIsDefault())
-                self.setChildElementOptionalBooleanValue(child_element, "IS-GLOBAL", base.getIsGlobal())
-                self.setChildElementOptionalBooleanValue(child_element, "BASE-IS-THIS-PACKAGE", base.getBaseIsThisPackage())
-                global_in_package_refs = base.getGlobalInPackageRefs()
-                if len(global_in_package_refs) > 0:
-                    refs_tag = ET.SubElement(child_element, "GLOBAL-IN-PACKAGE-REFS")
-                    for ref in global_in_package_refs:
-                        self.setChildElementOptionalRefType(refs_tag, "GLOBAL-IN-PACKAGE-REF", ref)
-                global_elements = base.getGlobalElements()
-                if len(global_elements) > 0:
-                    elements_tag = ET.SubElement(child_element, "GLOBAL-ELEMENTS")
-                    for global_element in global_elements:
-                        self.setChildElementOptionalLiteral(elements_tag, "GLOBAL-ELEMENT", global_element)
-                self.setChildElementOptionalRefType(child_element, "PACKAGE-REF", base.getPackageRef())
+                self.writeReferenceBase(bases_tag, base)
 
     def writeCollectionElementRefs(self, element: ET.Element, collection: Collection):
         refs = collection.getElementRefs()
