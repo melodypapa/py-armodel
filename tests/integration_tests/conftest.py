@@ -146,9 +146,9 @@ def xsd_to_version_mapping() -> Dict[str, str]:
         Dict mapping XSD filename to ARRelease version string
     """
     mapping = {xsd: release for release, xsd in AUTOSARRelease.RELEASE_XSD_MAPPINGS.items()}
+    mapping.update(AUTOSARRelease.LEGACY_XSD_ALIASES)
     mapping.update(
         {
-            "AUTOSAR_00054.xsd": "R25-11",
             "AUTOSAR_00054_PRIMITIVE_TEST.xsd": "R25-11",
             "AUTOSAR_00054_STRICT.xsd": "R25-11",
             "AUTOSAR_00054_STRICT_COMPACT.xsd": "R25-11",

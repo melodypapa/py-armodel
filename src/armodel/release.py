@@ -17,9 +17,9 @@ class AUTOSARRelease:
     DEFAULT_RELEASE = "R23-11"
 
     RELEASE_XSD_MAPPINGS: Dict[str, str] = {
-        "2.0": "AUTOSAR.xsd",
-        "2.1.18": "AUTOSAR.xsd",
-        "2.1.20": "AUTOSAR.xsd",
+        "2.0": "autosar.xsd",
+        "2.1.18": "autosar.xsd",
+        "2.1.20": "autosar.xsd",
         "3.0.0": "AUTOSAR.xsd",
         "3.0.1": "AUTOSAR.xsd",
         "3.0.2": "AUTOSAR.xsd",
@@ -28,14 +28,14 @@ class AUTOSARRelease:
         "3.0.5": "AUTOSAR.xsd",
         "3.0.6": "AUTOSAR.xsd",
         "3.0.7": "AUTOSAR.xsd",
-        "3.1.1": "AUTOSAR.xsd",
-        "3.1.2": "AUTOSAR.xsd",
-        "3.1.3": "AUTOSAR.xsd",
-        "3.1.4": "AUTOSAR.xsd",
+        "3.1.1": "autosar.xsd",
+        "3.1.2": "autosar.xsd",
+        "3.1.3": "autosar.xsd",
+        "3.1.4": "autosar.xsd",
         "3.1.5": "AUTOSAR.xsd",
         "3.2.1": "AUTOSAR.xsd",
         "3.2.2": "AUTOSAR.xsd",
-        "3.2.3": "autosar.xsd",
+        "3.2.3": "AUTOSAR.xsd",
         "4.0.3": "AUTOSAR_4-0-3.xsd",
         "4.1.0": "AUTOSAR_4-1-0.xsd",
         "4.1.1": "AUTOSAR_4-1-1.xsd",
@@ -43,7 +43,7 @@ class AUTOSARRelease:
         "4.1.3": "AUTOSAR_4-1-3.xsd",
         "4.2.1": "AUTOSAR_4-2-1.xsd",
         "4.2.2": "AUTOSAR_4-2-2.xsd",
-        "4.3.0": "AUTOSAR_00043.xsd",
+        "4.3.0": "AUTOSAR_4-3-0.xsd",
         "4.3.1": "AUTOSAR_00044.xsd",
         "4.4.0": "AUTOSAR_00046.xsd",
         "R19-03": "AUTOSAR_00047.xsd",
@@ -53,13 +53,18 @@ class AUTOSARRelease:
         "R22-11": "AUTOSAR_00051.xsd",
         "R23-11": "AUTOSAR_00052.xsd",
         "R24-11": "AUTOSAR_00053.xsd",
-        "R25-11": "AUTOSAR_00054_COMPACT.xsd",
+        "R25-11": "AUTOSAR_00054.xsd",
         "R26-11": "AUTOSAR_00055.xsd",
+    }
+
+    LEGACY_XSD_ALIASES: Dict[str, str] = {
+        "AUTOSAR_00043.xsd": "4.3.0",
     }
 
     RELEASES: Tuple[str, ...] = tuple(RELEASE_XSD_MAPPINGS.keys())
     _RELEASE_INDEX: Dict[str, int] = {release: index for index, release in enumerate(RELEASES)}
     _XSD_TO_RELEASE: Dict[str, str] = {xsd.lower(): release for release, xsd in RELEASE_XSD_MAPPINGS.items()}
+    _XSD_TO_RELEASE.update({xsd.lower(): release for xsd, release in LEGACY_XSD_ALIASES.items()})
 
     @classmethod
     def release_index(cls, release: str) -> int:
