@@ -297,19 +297,25 @@ VERSION_PARSERS = {
 }
 
 # --------------------------------------------------------------------------- #
-# one registry, three tiers — every memo in the audit goes through it:
+# one registry, four tiers — every memo in the audit goes through it:
 #
-#   _INDEXES  kind -> payload          global indexes (`@_cached`); persisted
-#                                     through the cache file when they name a domain
-#   _MEMOS    kind -> {args: result}   argument-keyed helpers (`@_cached_arg`),
-#                                     in-process only
-#   _CACHE_DOC                        the parsed cache file, read once per process
+#   _INDEXES    kind -> payload        global indexes (`@_cached`); persisted
+#                                      through the cache file when they name a domain
+#   _MEMOS      kind -> {args: value}  argument-keyed helpers (`@_cached_arg`),
+#                                      in-process only
+#   files       per-file partials (`_file_index`): a domain index folded from one
+#              partial per input file, each reused while its own mtime+size (and
+#              the audit script's) are unchanged — an edit re-derives one file,
+#              not the tree
+#   _CACHE_DOC                          the parsed cache file, read once per process
 #
 # `.cache/audit_class_cache.json` (gitignored, beside the pdf_page.py index) is
 # keyed by a cheap mtime+size fingerprint per input domain: `corpus` (the
 # local-only markdown), `source` (the Python under src/armodel) and `schema`
-# (every XSD the audit may read). A domain invalidates on its own, so a commit
-# during sync work keeps the expensive corpus indexes and vice versa.
+# (every XSD the audit may read) — each plus the audit script's own stamp, so
+# an extraction-logic change invalidates everything it feeds. A domain
+# invalidates on its own, so a commit during sync work keeps the expensive
+# corpus indexes and vice versa.
 # --------------------------------------------------------------------------- #
 
 AUDIT_CACHE_FILE = _REPO_ROOT / ".cache" / "audit_class_cache.json"
@@ -359,16 +365,24 @@ def _fingerprint_tree(base: Path, pattern: str) -> str:
     return hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()
 
 
+@_cached_arg("script_stamp")
+def _script_stamp() -> str:
+    """The audit script's own mtime+size — folded into every fingerprint and
+    per-file stamp, so changing the extraction logic invalidates what it feeds."""
+    stat = Path(__file__).stat()
+    return "%d:%d" % (stat.st_mtime_ns, stat.st_size)
+
+
 @_cached_arg("corpus_fingerprint")
 def _corpus_fingerprint() -> str:
     """mtime+size proxy for the local-only markdown corpora (102 files, ~1.4 GB)."""
-    return _fingerprint_tree(_REPO_ROOT / "autosar", "*.md")
+    return _fingerprint_tree(_REPO_ROOT / "autosar", "*.md") + "|" + _script_stamp()
 
 
 @_cached_arg("source_fingerprint")
 def _source_fingerprint() -> str:
     """mtime+size proxy for the audit's Python inputs (model/parser/writer sources)."""
-    return _fingerprint_tree(_REPO_ROOT / "src" / "armodel", "*.py")
+    return _fingerprint_tree(_REPO_ROOT / "src" / "armodel", "*.py") + "|" + _script_stamp()
 
 
 @_cached_arg("schema_fingerprint")
@@ -378,7 +392,7 @@ def _schema_fingerprint() -> str:
     autosar = _REPO_ROOT / "autosar"
     if autosar.is_dir():
         parts += ["%s:%s" % (xsd.parent.name, _fingerprint_tree(xsd, "*.xsd")) for xsd in sorted(autosar.glob("*/xsd")) if xsd.is_dir()]
-    return "|".join(parts)
+    return "|".join(parts) + "|" + _script_stamp()
 
 
 #: domain -> fingerprint of everything that domain's persisted indexes derive from
@@ -429,7 +443,7 @@ def _cache_merge(domain: str, kind: str, payload: object) -> None:
     fingerprint = _DOMAINS[domain]()
     raw = _cache_load()
     if raw.get("version") != _CACHE_VERSION:
-        raw = {"version": _CACHE_VERSION, "fingerprints": {}, "data": {}}
+        raw = {"version": _CACHE_VERSION, "fingerprints": {}, "data": {}, "files": {}}
     fingerprints = dict(raw["fingerprints"]) if isinstance(raw.get("fingerprints"), dict) else {}
     data = dict(raw["data"]) if isinstance(raw.get("data"), dict) else {}
     section = dict(data.get(domain)) if isinstance(data.get(domain), dict) else {}
@@ -451,6 +465,118 @@ def _cache_merge(domain: str, kind: str, payload: object) -> None:
         _CACHE_DOC_STAMP = (str(AUDIT_CACHE_FILE), stat.st_mtime_ns, stat.st_size)
     except OSError:
         pass  # a read-only or vanished cache location must never fail the audit
+
+
+def _files_section(domain: str, kind: str) -> Dict[str, list]:
+    """Stored per-file partials of one index: {relpath: [stamp, partial]}.
+
+    Per-file indexes bypass the domain fingerprints — each partial carries its
+    own file's stamp, so an edit re-derives that file alone."""
+    raw = _cache_load()
+    if raw.get("version") != _CACHE_VERSION:
+        return {}
+    files = raw.get("files")
+    stored = files.get(domain, {}).get(kind) if isinstance(files, dict) else None
+    return stored if isinstance(stored, dict) else {}
+
+
+def _files_merge(domain: str, kind: str, partials: Dict[str, list]) -> None:
+    if not _cache_enabled:
+        return
+    global _CACHE_DOC, _CACHE_DOC_STAMP
+    raw = _cache_load()
+    if raw.get("version") != _CACHE_VERSION:
+        raw = {"version": _CACHE_VERSION, "fingerprints": {}, "data": {}, "files": {}}
+    files = dict(raw.get("files")) if isinstance(raw.get("files"), dict) else {}
+    stored = dict(files.get(domain)) if isinstance(files.get(domain), dict) else {}
+    stored[kind] = partials
+    files[domain] = stored
+    fresh = dict(raw)
+    fresh["files"] = files
+    tmp = AUDIT_CACHE_FILE.with_name(AUDIT_CACHE_FILE.name + ".tmp")
+    _CACHE_DOC, _CACHE_DOC_STAMP = fresh, None
+    try:
+        tmp.parent.mkdir(parents=True, exist_ok=True)
+        tmp.write_text(json.dumps(fresh), encoding="utf-8")
+        os.replace(tmp, AUDIT_CACHE_FILE)
+        stat = AUDIT_CACHE_FILE.stat()
+        _CACHE_DOC_STAMP = (str(AUDIT_CACHE_FILE), stat.st_mtime_ns, stat.st_size)
+    except OSError:
+        pass
+
+
+def _file_stamp(path: Path) -> str:
+    """A file's mtime+size plus the audit script's own stamp."""
+    stat = (_REPO_ROOT / path).stat()
+    return "%d:%d|%s" % (stat.st_mtime_ns, stat.st_size, _script_stamp())
+
+
+def _file_index(domain: str, kind: str, paths: Sequence[Path], build_partial, flatten):
+    """Fold per-file partials into one index, reusing the stored partial of every
+    unchanged file (checked against its own stamp) — an edit re-derives one file,
+    not the tree. `build_partial(path)` returns a JSON-native payload;
+    `flatten([(relpath, payload), ...])` builds the index in the given path
+    order, matching the whole-tree folds this replaces. Nothing is written when
+    every partial was reused."""
+    stored = _files_section(domain, kind)
+    partials: Dict[str, list] = {}
+    ordered: List[Tuple[str, object]] = []
+    changed = False
+    for path in paths:
+        rel = Path(path).as_posix()
+        stamp = _file_stamp(path)
+        old = stored.get(rel)
+        if isinstance(old, list) and len(old) == 2 and old[0] == stamp:
+            payload = old[1]
+        else:
+            payload = build_partial(path)
+            changed = True
+        partials[rel] = [stamp, payload]
+        ordered.append((rel, payload))
+    if changed:
+        _files_merge(domain, kind, partials)
+    return flatten(ordered)
+
+
+def _relative_rglob(base: Path, pattern: str = "*.py") -> List[Path]:
+    """`base.rglob(pattern)` as repo-relative paths — absolute when the tree sits
+    outside the repo (synthetic test trees), independent of the cwd."""
+    root = _REPO_ROOT / base
+    if not root.is_dir():
+        return []
+    try:
+        root.relative_to(_REPO_ROOT)
+    except ValueError:
+        return sorted(root.rglob(pattern))
+    return sorted(path.relative_to(_REPO_ROOT) for path in root.rglob(pattern))
+
+
+@_cached_arg("ast_tree")
+def _ast_tree(path: Path, stamp: str) -> Optional[ast.AST]:
+    """The parsed module at an absolute path, shared by every index builder that
+    walks it — each used to parse the same file itself. The `_file_stamp` keys
+    the memo, so an edit re-parses even mid-process. None when it does not parse."""
+    try:
+        return ast.parse(read(path))
+    except SyntaxError:
+        return None
+
+
+def _first_map(parts: Sequence[Tuple[str, dict]]) -> dict:
+    """Merge per-file dicts; the first definition of a name wins (path order)."""
+    out: dict = {}
+    for _, payload in parts:
+        for key, value in payload.items():
+            out.setdefault(key, value)
+    return out
+
+
+def _extend_map(parts: Sequence[Tuple[str, dict]]) -> Dict[str, List[str]]:
+    out: Dict[str, List[str]] = {}
+    for _, payload in parts:
+        for key, places in payload.items():
+            out.setdefault(key, []).extend(places)
+    return out
 
 
 def _index(kind: str, builder, domain: Optional[str] = None, encode=None, decode=None):
@@ -511,20 +637,13 @@ def _cache_rows_encode(rows: Dict[Tuple[str, str, str], object]) -> List:
     return [[k[0], k[1], k[2], v] for k, v in sorted(rows.items())]
 
 
-def _pair_map_encode(mapping: Dict[str, Tuple[Tuple[str, str], ...]]) -> Dict[str, List[List[str]]]:
-    return {name: [list(pair) for pair in pairs] for name, pairs in mapping.items()}
-
-
-def _pair_map_decode(raw: Dict[str, List[List[str]]]) -> Dict[str, Tuple[Tuple[str, str], ...]]:
-    return {name: tuple(tuple(pair) for pair in pairs) for name, pairs in raw.items()}
-
-
 def _cache_rows_decode(pairs: List, tuple_values: bool) -> Dict[Tuple[str, str, str], object]:
     out: Dict[Tuple[str, str, str], object] = {}
     for p in pairs:
         v = p[3]
         out[(p[0], p[1], p[2])] = tuple(v) if tuple_values and v is not None else v
     return out
+
 
 #: Release whose behaviour the base parser/writer implement (``DEFAULT_RELEASE`` in
 #: ``src/armodel/release.py``). It is the *fallback* corpus, not the only one: every
@@ -963,24 +1082,32 @@ def _xsd_index_in(text: str) -> Dict[str, object]:
     return {"groups": groups, "types": types, "declared": sorted(declared)}
 
 
-@_cached("xsd_index", domain="schema")
+def _xsd_index_partial(path: Path) -> Dict[str, object]:
+    return _xsd_index_in(read(_REPO_ROOT / path))
+
+
+def _xsd_index_flatten(parts: Sequence[Tuple[str, dict]]) -> Dict[str, object]:
+    releases: Dict[str, str] = {}
+    for release in _release_order():
+        path = _xsd_path(release)
+        if path is not None:
+            releases[release] = path.as_posix()
+    return {"schemas": dict(parts), "releases": releases}
+
+
+@_cached("xsd_index")
 def _xsd_index() -> Dict[str, object]:
-    """Every release schema, indexed once:
+    """Every release schema, indexed once per file:
     `{"schemas": {repo-relative path: _xsd_index_in(...)}, "releases": {release: path}}`.
 
     Four helpers used to parse a whole schema per call — per class for two of
     them. Alias directories share a schema file, so each file is parsed once."""
-    schemas: Dict[str, object] = {}
-    releases: Dict[str, str] = {}
+    paths: List[Path] = []
     for release in _release_order():
         path = _xsd_path(release)
-        if path is None:
-            continue
-        key = path.as_posix()
-        if key not in schemas:
-            schemas[key] = _xsd_index_in(read(_REPO_ROOT / path))
-        releases[release] = key
-    return {"schemas": schemas, "releases": releases}
+        if path is not None and path not in paths:
+            paths.append(path)
+    return _file_index("schema", "xsd_index", paths, _xsd_index_partial, _xsd_index_flatten)
 
 
 def _xsd_schema(release: Optional[str]) -> Dict[str, object]:
@@ -1673,34 +1800,36 @@ def _expected_spec_member(spec_name: str, mult: str, kind: str) -> Optional[str]
     return None  # unknown Kind — not mechanically judgeable
 
 
-@_cached("late_binds", domain="source")
+def _late_binds_partial(path: Path) -> Dict[str, List[str]]:
+    tree = _ast_tree(_REPO_ROOT / path, _file_stamp(path))
+    if tree is None:
+        return {}
+    out: Dict[str, List[str]] = {}
+    for n in ast.walk(tree):
+        if not isinstance(n, ast.Assign) or len(n.targets) != 1:
+            continue
+        target = n.targets[0]
+        if not (isinstance(target, ast.Attribute) and target.attr == "__bases__" and isinstance(target.value, ast.Name)):
+            continue
+        value = n.value
+        names = []
+        if isinstance(value, ast.Tuple):
+            names = [e.id for e in value.elts if isinstance(e, ast.Name)]
+        elif isinstance(value, ast.Name):
+            names = [value.id]
+        if names:
+            out.setdefault(target.value.id, names)
+    return out
+
+
+@_cached("late_binds")
 def _late_binds() -> Dict[str, List[str]]:
     """Classes rebased at import time via `ClassName.__bases__ = (...)`.
 
     The ARElement late-bind (ARPackage.py) gives classes like AclPermission their
     real base only at runtime — invisible to a pure AST base walk, which makes an
     under-derived verdict a false positive for every late-bound class."""
-    out: Dict[str, List[str]] = {}
-    for p in MODELS_DIR.rglob("*.py"):
-        try:
-            t = ast.parse(read(p))
-        except SyntaxError:
-            continue
-        for n in ast.walk(t):
-            if not isinstance(n, ast.Assign) or len(n.targets) != 1:
-                continue
-            target = n.targets[0]
-            if not (isinstance(target, ast.Attribute) and target.attr == "__bases__" and isinstance(target.value, ast.Name)):
-                continue
-            value = n.value
-            names = []
-            if isinstance(value, ast.Tuple):
-                names = [e.id for e in value.elts if isinstance(e, ast.Name)]
-            elif isinstance(value, ast.Name):
-                names = [value.id]
-            if names:
-                out.setdefault(target.value.id, names)
-    return out
+    return _file_index("source", "late_binds", _relative_rglob(MODELS_DIR), _late_binds_partial, _first_map)
 
 
 def _ancestor_closure(cls: str, base_map: Dict[str, List[str]]) -> Set[str]:
@@ -1716,9 +1845,12 @@ def _ancestor_closure(cls: str, base_map: Dict[str, List[str]]) -> Set[str]:
 
 
 def _most_derived(candidates: Set[str], base_map: Dict[str, List[str]]) -> Optional[str]:
-    """The candidate that has all the others as ancestors, or None when ambiguous."""
+    """The candidate that has all the others as ancestors, or None when ambiguous.
+
+    Iterating in sorted order keeps the tie-break deterministic — candidates is
+    a set, and set order varies with the per-process hash seed."""
     best: Optional[str] = None
-    for c in candidates:
+    for c in sorted(candidates):
         others = candidates - {c}
         if others <= _ancestor_closure(c, base_map):
             return c
@@ -2014,21 +2146,23 @@ def _calls_in(source: str) -> Dict[str, Set[str]]:
     return out
 
 
-@_cached("call_graph", domain="source")
+def _call_graph_partial(path: Path) -> Optional[Dict[str, List[str]]]:
+    try:
+        calls = _calls_in(read(_REPO_ROOT / path))
+    except (OSError, SyntaxError):
+        return None
+    return {name: sorted(called) for name, called in calls.items()}
+
+
+@_cached("call_graph")
 def _call_graph() -> Dict[str, Dict[str, List[str]]]:
     """`_calls_in` of every reader/writer module, keyed by repo-relative posix path.
 
     `collect_calls` and `known_helper_names` each AST-parsed the 20k-line
     parser and writer per process. A module that does not parse is left out, so
     a lookup on it still parses on the fly and raises exactly as before."""
-    out: Dict[str, Dict[str, List[str]]] = {}
-    for path in (PARSER, ABSTRACT_PARSER, WRITER, BASE_WRITER_R4X, BASE_WRITER_LEGACY, ABSTRACT_WRITER):
-        try:
-            calls = _calls_in(read(_REPO_ROOT / path))
-        except (OSError, SyntaxError):
-            continue
-        out[path.as_posix()] = {name: sorted(called) for name, called in calls.items()}
-    return out
+    paths = [path for path in (PARSER, ABSTRACT_PARSER, WRITER, BASE_WRITER_R4X, BASE_WRITER_LEGACY, ABSTRACT_WRITER) if (_REPO_ROOT / path).is_file()]
+    return _file_index("source", "call_graph", paths, _call_graph_partial, lambda parts: {rel: payload for rel, payload in parts if payload})
 
 
 def collect_calls(path: Path) -> Dict[str, Set[str]]:
@@ -2045,18 +2179,21 @@ def collect_calls(path: Path) -> Dict[str, Set[str]]:
     return _calls_in(read(path))
 
 
-@_cached("model_base_map", domain="source")
-def _model_base_map() -> Dict[str, List[str]]:
+def _model_base_map_partial(path: Path) -> Dict[str, List[str]]:
+    tree = _ast_tree(_REPO_ROOT / path, _file_stamp(path))
+    if tree is None:
+        return {}
     out: Dict[str, List[str]] = {}
-    for p in MODELS_DIR.rglob("*.py"):
-        try:
-            t = ast.parse(read(p))
-        except SyntaxError:
-            continue
-        for n in ast.walk(t):
-            if isinstance(n, ast.ClassDef):
-                out.setdefault(n.name, base_names(n))
+    for n in ast.walk(tree):
+        if isinstance(n, ast.ClassDef):
+            out.setdefault(n.name, base_names(n))
     return out
+
+
+@_cached("model_base_map")
+def _model_base_map() -> Dict[str, List[str]]:
+    """Class -> direct base names, folded per file (first definition wins)."""
+    return _file_index("source", "model_base_map", _relative_rglob(MODELS_DIR), _model_base_map_partial, _first_map)
 
 
 def known_helper_names(*paths: Path) -> Set[str]:
@@ -2419,20 +2556,18 @@ def _method_spans_in(lines: Sequence[str]) -> Dict[str, Tuple[int, int]]:
     return spans
 
 
-@_cached("method_spans", domain="source")
+def _method_spans_partial(path: Path) -> Dict[str, List[int]]:
+    return {name: [start, end] for name, (start, end) in _method_spans_in(read(_REPO_ROOT / path).splitlines()).items()}
+
+
+@_cached("method_spans")
 def _method_spans() -> Dict[str, Dict[str, List[int]]]:
     """`def` line spans of every reader/writer module, keyed by repo-relative posix path.
 
     `_release_method_body` used to scan the module lines for every (release,
     method) pair — the regex re-escaped per line — the largest single cost of
     an audit."""
-    out: Dict[str, Dict[str, List[int]]] = {}
-    for base in (_REPO_ROOT / "src/armodel/writer", _REPO_ROOT / "src/armodel/parser"):
-        if not base.is_dir():
-            continue
-        for path in sorted(base.rglob("*.py")):
-            out[path.relative_to(_REPO_ROOT).as_posix()] = _method_spans_in(read(path).splitlines())
-    return out
+    return _file_index("source", "method_spans", _relative_rglob(Path("src/armodel/writer")) + _relative_rglob(Path("src/armodel/parser")), _method_spans_partial, dict)
 
 
 @_cached_arg("file_lines")
@@ -2669,21 +2804,40 @@ def _tag_to_class(tag: str) -> str:
     return "".join(part.capitalize() for part in tag.split("-"))
 
 
-def _method_shapes_encode(index: Dict[str, Tuple[_MethodShape, ...]]) -> Dict[str, List[Dict[str, object]]]:
-    return {name: [shape._asdict() for shape in shapes] for name, shapes in index.items()}
+def _method_shapes_partial(path: Path) -> Dict[str, List[list]]:
+    tree = _ast_tree(_REPO_ROOT / path, _file_stamp(path))
+    if tree is None:
+        return {}
+    out: Dict[str, List[list]] = {}
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.FunctionDef):
+            continue
+        params = tuple(a.arg for a in node.args.args[1:])
+        annotations = tuple(_annotation_text(a.annotation) for a in node.args.args[1:])
+        tags: List[str] = []
+        for sub in ast.walk(node):
+            if (
+                isinstance(sub, ast.Call)
+                and isinstance(sub.func, ast.Attribute)
+                and sub.func.attr == "SubElement"
+                and len(sub.args) >= 2
+                and isinstance(sub.args[1], ast.Constant)
+                and isinstance(sub.args[1].value, str)
+            ):
+                tags.append(sub.args[1].value)
+        out.setdefault(node.name, []).append([str(path), node.lineno, list(params), tags, list(annotations)])
+    return out
 
 
-def _method_shapes_decode(raw: Dict[str, List[Dict[str, object]]]) -> Dict[str, Tuple[_MethodShape, ...]]:
-    return {
-        name: tuple(
-            _MethodShape(str(shape["path"]), int(shape["line"]), tuple(shape["params"]), tuple(shape["tags"]), tuple(shape["annotations"]))
-            for shape in shapes
-        )
-        for name, shapes in raw.items()
-    }
+def _method_shapes_flatten(parts: Sequence[Tuple[str, dict]]) -> Dict[str, Tuple[_MethodShape, ...]]:
+    index: Dict[str, List[list]] = {}
+    for _, payload in parts:
+        for name, shapes in payload.items():
+            index.setdefault(name, []).extend(shapes)
+    return {name: tuple(_MethodShape(str(s[0]), int(s[1]), tuple(s[2]), tuple(s[3]), tuple(s[4])) for s in shapes) for name, shapes in index.items()}
 
 
-@_cached("method_shapes", domain="source", encode=_method_shapes_encode, decode=_method_shapes_decode)
+@_cached("method_shapes")
 def _method_shapes() -> Dict[str, Tuple[_MethodShape, ...]]:
     """Prefix/parameter-shape index of every parser and writer method, by name."""
     paths: List[Path] = [PARSER, ABSTRACT_PARSER, WRITER, BASE_WRITER_R4X, ABSTRACT_WRITER]
@@ -2691,32 +2845,8 @@ def _method_shapes() -> Dict[str, Tuple[_MethodShape, ...]]:
     legacy = Path("src/armodel/writer/legacy")
     paths.append(legacy / "base_arxml_writer_legacy.py")
     paths += sorted(p for p in legacy.glob("arxml_writer_r*.py") if p.is_file())
-    index: Dict[str, List[_MethodShape]] = {}
-    for path in paths:
-        if not path.is_file():
-            continue
-        try:
-            tree = ast.parse(read(path))
-        except SyntaxError:
-            continue
-        for node in ast.walk(tree):
-            if not isinstance(node, ast.FunctionDef):
-                continue
-            params = tuple(a.arg for a in node.args.args[1:])
-            annotations = tuple(_annotation_text(a.annotation) for a in node.args.args[1:])
-            tags: List[str] = []
-            for sub in ast.walk(node):
-                if (
-                    isinstance(sub, ast.Call)
-                    and isinstance(sub.func, ast.Attribute)
-                    and sub.func.attr == "SubElement"
-                    and len(sub.args) >= 2
-                    and isinstance(sub.args[1], ast.Constant)
-                    and isinstance(sub.args[1].value, str)
-                ):
-                    tags.append(sub.args[1].value)
-            index.setdefault(node.name, []).append(_MethodShape(str(path), node.lineno, params, tuple(tags), annotations))
-    return {name: tuple(items) for name, items in index.items()}
+    paths = [path for path in paths if (_REPO_ROOT / path).is_file()]
+    return _file_index("source", "method_shapes", paths, _method_shapes_partial, _method_shapes_flatten)
 
 
 def check_prefix(rep: Report, cls: str, enum: bool, shapes: Optional[Dict[str, Tuple[_MethodShape, ...]]] = None) -> None:
@@ -2851,14 +2981,14 @@ def _child_constructions_in(source: str, filename: str) -> Dict[str, List[str]]:
     return hits
 
 
-@_cached("parser_child_constructions", domain="source")
+def _parser_child_constructions_partial(path: Path) -> Dict[str, List[str]]:
+    return _child_constructions_in(read(_REPO_ROOT / path), path.name)
+
+
+@_cached("parser_child_constructions")
 def _parser_child_constructions() -> Dict[str, List[str]]:
-    hits: Dict[str, List[str]] = {}
-    for path in (PARSER, ABSTRACT_PARSER):
-        if path.is_file():
-            for cls, places in _child_constructions_in(read(path), path.name).items():
-                hits.setdefault(cls, []).extend(places)
-    return hits
+    paths = [path for path in (PARSER, ABSTRACT_PARSER) if (_REPO_ROOT / path).is_file()]
+    return _file_index("source", "parser_child_constructions", paths, _parser_child_constructions_partial, _extend_map)
 
 
 def check_parent(rep: Report, cls: str, enum: bool, hits_index: Optional[Dict[str, List[str]]] = None) -> None:
@@ -2949,14 +3079,14 @@ def _dispatch_silent_skips_in(source: str, filename: str) -> Dict[str, List[str]
     return hits
 
 
-@_cached("parser_dispatch_silent_skips", domain="source")
+def _parser_dispatch_partial(path: Path) -> Dict[str, List[str]]:
+    return _dispatch_silent_skips_in(read(_REPO_ROOT / path), path.name)
+
+
+@_cached("parser_dispatch_silent_skips")
 def _parser_dispatch_silent_skips() -> Dict[str, List[str]]:
-    hits: Dict[str, List[str]] = {}
-    for path in (PARSER, WRITER, BASE_WRITER_R4X, ABSTRACT_PARSER):
-        if path.is_file():
-            for name, places in _dispatch_silent_skips_in(read(path), path.name).items():
-                hits.setdefault(name, []).extend(places)
-    return hits
+    paths = [path for path in (PARSER, WRITER, BASE_WRITER_R4X, ABSTRACT_PARSER) if (_REPO_ROOT / path).is_file()]
+    return _file_index("source", "parser_dispatch_silent_skips", paths, _parser_dispatch_partial, _extend_map)
 
 
 def check_dispatch(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, List[str]]] = None) -> None:
@@ -3011,10 +3141,11 @@ def _abs_is_decorated(fn) -> bool:
     return False
 
 
-def _abs_defs_in(source: str, filename: str, side: str, rank: int, model_classes: FrozenSet[str]) -> Dict[str, List[_AbsDef]]:
+def _abs_defs_in(source: str, filename: str, side: str, rank: int, model_classes: Optional[FrozenSet[str]] = None) -> Dict[str, List[_AbsDef]]:
     """Index class-level accessors per Rule 0041: the accessor prefix must be
     followed by an uppercase suffix naming a model class (`setChildElementOptional*`
-    primitives and non-class helpers are out of scope)."""
+    primitives and non-class helpers are out of scope). `model_classes=None`
+    skips that filter — the per-file partial stores unfiltered defs."""
     out: Dict[str, List[_AbsDef]] = {}
     try:
         tree = ast.parse(source)
@@ -3027,7 +3158,7 @@ def _abs_defs_in(source: str, filename: str, side: str, rank: int, model_classes
         for prefix in ("read", "write", "get", "set"):
             if fn.name.startswith(prefix):
                 tail = fn.name[len(prefix):]
-                if tail[:1].isupper() and tail in model_classes:
+                if tail[:1].isupper() and (model_classes is None or tail in model_classes):
                     suffix = tail
                     break
         if suffix is None:
@@ -3036,19 +3167,19 @@ def _abs_defs_in(source: str, filename: str, side: str, rank: int, model_classes
     return out
 
 
-def _abs_encode(index: Dict[str, List[_AbsDef]]) -> Dict[str, List[Dict[str, object]]]:
-    return {k: [d._asdict() for d in v] for k, v in index.items()}
-
-
-def _abs_decode(raw: Dict[str, List[Dict[str, object]]]) -> Dict[str, List[_AbsDef]]:
-    return {k: [_AbsDef(**d) for d in v] for k, v in raw.items()}
-
-
-@_cached("abs_index", domain="source", encode=_abs_encode, decode=_abs_decode)
-def _abs_index() -> Dict[str, List[_AbsDef]]:
-    """Accessor definitions across the whole parser/writer ladder (Rule 0041)."""
+def _abs_index_flatten(parts: Sequence[Tuple[str, dict]]) -> Dict[str, List[_AbsDef]]:
     model_classes = frozenset(_model_base_map())
     out: Dict[str, List[_AbsDef]] = {}
+    for _, payload in parts:
+        for suffix, defs in payload.items():
+            if suffix in model_classes:
+                out.setdefault(suffix, []).extend(_AbsDef(*d) for d in defs)
+    return out
+
+
+@_cached("abs_index")
+def _abs_index() -> Dict[str, List[_AbsDef]]:
+    """Accessor definitions across the whole parser/writer ladder (Rule 0041)."""
     files: List[Tuple[Path, int, str]] = [
         (ABSTRACT_WRITER, 0, "writer"),
         (WRITER, 1, "writer"),
@@ -3060,11 +3191,13 @@ def _abs_index() -> Dict[str, List[_AbsDef]]:
     files += [(p, 3, "writer") for p in sorted(Path("src/armodel/writer/legacy").glob("arxml_writer_*.py"))]
     files += [(p, 3, "writer") for p in sorted(Path("src/armodel/writer/r4x").glob("arxml_writer_*.py"))]
     files += [(p, 2, "parser") for p in sorted(Path("src/armodel/parser").glob("arxml_parser_r*.py"))]
-    for path, rank, side in files:
-        if path.is_file():
-            for suffix, defs in _abs_defs_in(read(path), path.name, side, rank, model_classes).items():
-                out.setdefault(suffix, []).extend(defs)
-    return out
+    roles = {path.as_posix(): (side, rank) for path, rank, side in files if (_REPO_ROOT / path).is_file()}
+
+    def build_partial(path: Path) -> Dict[str, List[list]]:
+        side, rank = roles[path.as_posix()]
+        return {suffix: [list(d) for d in defs] for suffix, defs in _abs_defs_in(read(_REPO_ROOT / path), path.name, side, rank).items()}
+
+    return _file_index("source", "abs_index", [Path(rel) for rel in roles], build_partial, _abs_index_flatten)
 
 
 def check_abs(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, List[_AbsDef]]] = None) -> None:
@@ -3163,16 +3296,23 @@ def _key_literals_in(source: str) -> Dict[str, Set[str]]:
     return keys
 
 
-@_cached("key_literals", domain="source")
-def _key_literal_index() -> Dict[str, List[str]]:
-    """`_key_literals_in` of the four modules keyed helpers are called from."""
+def _key_literals_partial(path: Path) -> Dict[str, List[str]]:
+    return {name: sorted(literals) for name, literals in _key_literals_in(read(_REPO_ROOT / path)).items()}
+
+
+def _key_literals_flatten(parts: Sequence[Tuple[str, dict]]) -> Dict[str, List[str]]:
     keys: Dict[str, Set[str]] = {}
-    for path in (PARSER, WRITER, BASE_WRITER_R4X, ABSTRACT_PARSER):
-        if not (_REPO_ROOT / path).is_file():
-            continue
-        for name, literals in _key_literals_in(read(_REPO_ROOT / path)).items():
+    for _, payload in parts:
+        for name, literals in payload.items():
             keys.setdefault(name, set()).update(literals)
     return {name: sorted(literals) for name, literals in keys.items()}
+
+
+@_cached("key_literals")
+def _key_literal_index() -> Dict[str, List[str]]:
+    """`_key_literals_in` of the four modules keyed helpers are called from."""
+    paths = [path for path in (PARSER, WRITER, BASE_WRITER_R4X, ABSTRACT_PARSER) if (_REPO_ROOT / path).is_file()]
+    return _file_index("source", "key_literals", paths, _key_literals_partial, _key_literals_flatten)
 
 
 def _key_literals_for(method: str) -> Set[str]:
@@ -3180,7 +3320,11 @@ def _key_literals_for(method: str) -> Set[str]:
     return set(_key_literal_index().get(method, ()))
 
 
-@_cached("keyed_short_name_helpers", domain="source")
+def _keyed_partial(path: Path) -> Dict[str, List[str]]:
+    return _keyed_in(read(_REPO_ROOT / path), path.name)
+
+
+@_cached("keyed_short_name_helpers")
 def _keyed_short_name_helpers() -> Dict[str, List[str]]:
     """Rule 0037: keyed get<Cls>/set<Cls> helpers are only for classes without a SHORT-NAME.
 
@@ -3189,19 +3333,23 @@ def _keyed_short_name_helpers() -> Dict[str, List[str]]:
     Fixed-tag setters (`setShortName`, `setApplicationArrayElement`) have no
     `key` parameter and are not keyed children. A helper whose `key` varies
     across call sites is a genuine multi-tag writer/reader (Rule 0033) and is
-    exempt — e.g. `setCaption` emits FIGURE-/TABLE-/FORMULA-CAPTION.
-    """
-    hits: Dict[str, List[str]] = {}
-    for path in (PARSER, WRITER, BASE_WRITER_R4X, ABSTRACT_PARSER):
-        if not path.is_file():
-            continue
-        for cls_name, places in _keyed_in(read(path), path.name).items():
-            for place in places:
-                method = re.search(r"\((\w+)\)$", place)
-                if method and len(_key_literals_for(method.group(1))) >= 2:
-                    continue
-                hits.setdefault(cls_name, []).append(place)
-    return hits
+    exempt — e.g. `setCaption` emits FIGURE-/TABLE-/FORMULA-CAPTION. The
+    multi-key exemption needs the call-site literals of all four modules, so it
+    is applied at flatten time, not per file."""
+
+    def flatten(parts: Sequence[Tuple[str, dict]]) -> Dict[str, List[str]]:
+        hits: Dict[str, List[str]] = {}
+        for _, payload in parts:
+            for cls_name, places in payload.items():
+                for place in places:
+                    method = re.search(r"\((\w+)\)$", place)
+                    if method and len(_key_literals_for(method.group(1))) >= 2:
+                        continue
+                    hits.setdefault(cls_name, []).append(place)
+        return hits
+
+    paths = [path for path in (PARSER, WRITER, BASE_WRITER_R4X, ABSTRACT_PARSER) if (_REPO_ROOT / path).is_file()]
+    return _file_index("source", "keyed_short_name_helpers", paths, _keyed_partial, flatten)
 
 
 def check_keyed(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, List[str]]] = None) -> None:
@@ -3230,7 +3378,41 @@ def _literal_key(node: Optional[ast.expr]) -> Optional[str]:
     return None
 
 
-@_cached("keycount_hits", domain="source")
+_KEYCOUNT_CALL_RE = re.compile(r"^(get|set)[A-Z]")
+_KEYCOUNT_ANY_CALL_RE = re.compile(r"\b[gs]et[A-Z]\w*\(")
+
+
+def _keycount_partial(path: Path) -> Dict[str, List[list]]:
+    """Call sites of get/set-prefixed helpers, per file: name -> [n_args,
+    [index, literal] pairs for positional str arguments, the `key=` literal].
+    The static prefix filter keeps the partial valid when the model set
+    changes; `keyed` membership and the shape lookup are applied at flatten
+    time."""
+    try:
+        text = read(_REPO_ROOT / path)
+    except OSError:
+        return {}
+    if not _KEYCOUNT_ANY_CALL_RE.search(text):
+        return {}
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return {}
+    out: Dict[str, List[list]] = {}
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        func = node.func
+        called = func.attr if isinstance(func, ast.Attribute) else (func.id if isinstance(func, ast.Name) else None)
+        if called is None or not _KEYCOUNT_CALL_RE.match(called):
+            continue
+        positional = [[i, _literal_key(a)] for i, a in enumerate(node.args) if _literal_key(a) is not None]
+        kw = next((_literal_key(kw.value) for kw in node.keywords if kw.arg == "key"), None)
+        out.setdefault(called, []).append([len(node.args), positional, kw])
+    return out
+
+
+@_cached("keycount_hits")
 def _keycount_hits() -> Dict[str, List[str]]:
     """Rule 0037 / KEYCOUNT: single-literal-key class helpers, by class name."""
     shapes = _method_shapes()
@@ -3248,36 +3430,27 @@ def _keycount_hits() -> Dict[str, List[str]]:
     if not keyed:
         return {}
     calls: Dict[str, List[Optional[str]]] = {}
-    for path in _REPO_ROOT.rglob("*.py"):
-        if any(part in (".venv", "build", ".git", "__pycache__") for part in path.parts):
-            continue
-        try:
-            text = read(path)
-        except (OSError, UnicodeError):
-            continue
-        if not any(name + "(" in text for name in keyed):
-            continue
-        try:
-            tree = ast.parse(text)
-        except SyntaxError:
-            continue
-        for node in ast.walk(tree):
-            if not isinstance(node, ast.Call):
-                continue
-            func = node.func
-            called = func.attr if isinstance(func, ast.Attribute) else (func.id if isinstance(func, ast.Name) else None)
-            if called not in keyed:
-                continue
-            prefix, _, key_pos = keyed[called]
-            required = len(shapes[called][0].params) - 1
-            if len(node.args) < required or key_pos >= len(shapes[called][0].params):
-                continue
-            actual = _literal_key(node.args[key_pos]) if key_pos < len(node.args) else None
-            if actual is None:
-                for kw in node.keywords:
-                    if kw.arg == "key":
-                        actual = _literal_key(kw.value)
-            calls.setdefault(called, []).append(actual)
+
+    def flatten(parts: Sequence[Tuple[str, dict]]) -> Dict[str, List[str]]:
+        for _, payload in parts:
+            for called, call_sites in payload.items():
+                if called not in keyed:
+                    continue
+                prefix, _, key_pos = keyed[called]
+                required = len(shapes[called][0].params) - 1
+                if key_pos >= len(shapes[called][0].params):
+                    continue
+                for n_args, positional, kw in call_sites:
+                    if n_args < required:
+                        continue
+                    actual = next((lit for i, lit in positional if i == key_pos), None)
+                    if actual is None:
+                        actual = kw
+                    calls.setdefault(called, []).append(actual)
+        return {}
+
+    paths = [path for path in _REPO_ROOT.rglob("*.py") if not any(part in (".venv", "build", ".git", "__pycache__") for part in path.parts)]
+    _file_index("source", "keycount_hits", paths, _keycount_partial, flatten)
     hits: Dict[str, List[str]] = {}
     for name, (prefix, cls, _) in sorted(keyed.items()):
         keys = calls.get(name)
@@ -3692,15 +3865,28 @@ def check_release_writer_groups(rep: Report, cls: str, enum: bool, blk_lines: Se
         rep.ok("VERSION-ALL", "every release writer emits only active %s members" % group)
 
 
-@_cached("writer_method_release_map")
-def _writer_method_release_map() -> Dict[Tuple[str, str], Tuple[str, ...]]:
-    """(relative writer path, method name) -> releases resolving to that definition."""
+def _release_pairs_encode(pairs: Dict[Tuple[str, str], Tuple[str, ...]]) -> List:
+    return [[rel, name, list(releases)] for (rel, name), releases in sorted(pairs.items())]
+
+
+def _release_pairs_decode(raw: List) -> Dict[Tuple[str, str], Tuple[str, ...]]:
+    return {(rel, name): tuple(releases) for rel, name, releases in raw}
+
+
+@_cached("writer_method_release_pairs", domain="source", encode=_release_pairs_encode, decode=_release_pairs_decode)
+def _writer_method_release_pairs() -> Dict[Tuple[str, str], Tuple[str, ...]]:
+    """(relative writer path, method name) -> canonical releases resolving to that
+    definition, before the XSD-span gate. Importing the writer classes is the
+    expensive part and tracks the source domain; the gate is applied per call
+    from the schema-derived span index, so an XSD change re-gates without
+    re-importing."""
     src = str(_REPO_ROOT / "src")
     if src not in sys.path:
         sys.path.insert(0, src)
     from armodel.factory import ARXMLWriterFactory
     from armodel.release import AUTOSARRelease
 
+    canonical_by_raw = {r: (r if r.startswith("R") else "R" + r) for r in AUTOSARRelease.RELEASE_XSD_MAPPINGS}
     out: Dict[Tuple[str, str], List[str]] = {}
     for release in sorted(AUTOSARRelease.RELEASE_XSD_MAPPINGS, key=_release_sort_key):
         writer_cls = ARXMLWriterFactory._WRITERS.get(release)
@@ -3718,21 +3904,23 @@ def _writer_method_release_map() -> Dict[Tuple[str, str], Tuple[str, ...]]:
                 continue
             if not rel.startswith("src/armodel/writer/"):
                 continue
-            out.setdefault((rel, name), []).append(release)
+            out.setdefault((rel, name), []).append(canonical_by_raw[release])
+    return {key: tuple(releases) for key, releases in out.items()}
+
+
+def _writer_method_release_map() -> Dict[Tuple[str, str], Tuple[str, ...]]:
+    """(relative writer path, method name) -> releases resolving to that definition."""
     spans = _release_span_index()
-    canonical_by_raw = {r: (r if r.startswith("R") else "R" + r) for r in AUTOSARRelease.RELEASE_XSD_MAPPINGS}
     gated: Dict[Tuple[str, str], Tuple[str, ...]] = {}
-    for (rel, name), releases in out.items():
-        canonical = [canonical_by_raw[r] for r in releases]
+    for (rel, name), releases in _writer_method_release_pairs().items():
         for prefix in ("write", "set"):
             if name.startswith(prefix) and len(name) > len(prefix):
-                cls = name[len(prefix) :]
+                cls = name[len(prefix):]
                 if cls in spans:
-                    active = spans[cls]
-                    canonical = [r for r in canonical if r in active]
+                    releases = tuple(r for r in releases if r in spans[cls])
                 break
-        if canonical:
-            gated[(rel, name)] = tuple(canonical)
+        if releases:
+            gated[(rel, name)] = releases
     return gated
 
 
@@ -3775,16 +3963,17 @@ def _docstrings_in(text: str) -> Dict[str, str]:
     return out
 
 
-@_cached("writer_docstrings", domain="source")
+def _writer_docstrings_partial(path: Path) -> Dict[str, str]:
+    return _docstrings_in(read(_REPO_ROOT / path))
+
+
+@_cached("writer_docstrings")
 def _writer_docstrings() -> Dict[str, Dict[str, str]]:
     """`_docstrings_in` of every writer module, keyed by repo-relative posix path.
 
     `check_writer_release_doc` used to `ast.parse` the 19k-line base writer for
     every definition it looked at."""
-    out: Dict[str, Dict[str, str]] = {}
-    for path in sorted((_REPO_ROOT / "src/armodel/writer").rglob("*.py")):
-        out[path.relative_to(_REPO_ROOT).as_posix()] = _docstrings_in(read(path))
-    return out
+    return _file_index("source", "writer_docstrings", _relative_rglob(Path("src/armodel/writer")), _writer_docstrings_partial, dict)
 
 
 def _writer_method_docstring(path: Path, method: str) -> Optional[str]:
@@ -3890,7 +4079,34 @@ def check_xsd_activation(rep: Report, cls: str, enum: bool, blk_lines: Sequence[
         rep.ok("ACTIVATION", "%s writer activated exactly on its XSD declaration span" % cls)
 
 
-@_cached("model_class_stored", domain="source", encode=_pair_map_encode, decode=_pair_map_decode)
+def _model_class_stored_partial(path: Path) -> Dict[str, List[List[str]]]:
+    tree = _ast_tree(_REPO_ROOT / path, _file_stamp(path))
+    if tree is None:
+        return {}
+    out: Dict[str, List[List[str]]] = {}
+    for n in ast.walk(tree):
+        if not isinstance(n, ast.ClassDef):
+            continue
+        pairs: List[List[str]] = []
+        for item in n.body:
+            if isinstance(item, ast.AnnAssign):
+                target = item.target.id if isinstance(item.target, ast.Name) else None
+                cap = (target[0].upper() + target[1:]) if target else None
+                for tn in _annotation_type_names(item.annotation):
+                    pairs.append([tn, cap or tn])
+        out.setdefault(n.name, pairs)
+    return out
+
+
+def _pair_map_flatten(parts: Sequence[Tuple[str, dict]]) -> Dict[str, Tuple[Tuple[str, str], ...]]:
+    out: Dict[str, Tuple[Tuple[str, str], ...]] = {}
+    for _, payload in parts:
+        for name, pairs in payload.items():
+            out.setdefault(name, tuple(tuple(pair) for pair in pairs))
+    return out
+
+
+@_cached("model_class_stored")
 def _model_class_stored() -> Dict[str, Tuple[Tuple[str, str], ...]]:
     """(member type, attribute cap) pairs from class-level annotated defaults.
 
@@ -3900,26 +4116,32 @@ def _model_class_stored() -> Dict[str, Tuple[Tuple[str, str], ...]]:
     capability is invisible to the member check, and the exact shape that silently
     dropped VARIATION-POINT on `BswVariableAccess` passes unnoticed. Storage — not
     lookup getters — defines membership."""
-    out: Dict[str, Tuple[Tuple[str, str], ...]] = {}
-    for p in MODELS_DIR.rglob("*.py"):
-        try:
-            t = ast.parse(read(p))
-        except SyntaxError:
+    return _file_index("source", "model_class_stored", _relative_rglob(MODELS_DIR), _model_class_stored_partial, _pair_map_flatten)
+
+
+def _model_class_accessors_partial(path: Path) -> Dict[str, List[List[str]]]:
+    tree = _ast_tree(_REPO_ROOT / path, _file_stamp(path))
+    if tree is None:
+        return {}
+    out: Dict[str, List[List[str]]] = {}
+    for n in ast.walk(tree):
+        if not isinstance(n, ast.ClassDef):
             continue
-        for n in ast.walk(t):
-            if isinstance(n, ast.ClassDef):
-                pairs: List[Tuple[str, str]] = []
-                for item in n.body:
-                    if isinstance(item, ast.AnnAssign):
-                        target = item.target.id if isinstance(item.target, ast.Name) else None
-                        cap = (target[0].upper() + target[1:]) if target else None
-                        for tn in _annotation_type_names(item.annotation):
-                            pairs.append((tn, cap or tn))
-                out.setdefault(n.name, tuple(pairs))
+        pairs: List[List[str]] = []
+        for fn in n.body:
+            if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                continue
+            if fn.name.startswith(("get", "create")) and fn.returns is not None:
+                for tn in _annotation_type_names(fn.returns):
+                    pairs.append([tn, fn.name])
+            elif fn.name.startswith(("set", "add")) and len(fn.args.args) > 1 and fn.args.args[1].annotation is not None:
+                for tn in _annotation_type_names(fn.args.args[1].annotation):
+                    pairs.append([tn, fn.name])
+        out.setdefault(n.name, pairs)
     return out
 
 
-@_cached("model_class_accessors", domain="source", encode=_pair_map_encode, decode=_pair_map_decode)
+@_cached("model_class_accessors")
 def _model_class_accessors() -> Dict[str, Tuple[Tuple[str, str], ...]]:
     """(member type, accessor name) pairs from accessor method annotations.
 
@@ -3927,26 +4149,7 @@ def _model_class_accessors() -> Dict[str, Tuple[Tuple[str, str], ...]]:
     exact call the parser/writer makes — however the attribute is spelled
     (`self.data_constr_rule` is read through `getDataConstrRules`). These refine
     the dispatch evidence for stored members; they never create members."""
-    out: Dict[str, Tuple[Tuple[str, str], ...]] = {}
-    for p in MODELS_DIR.rglob("*.py"):
-        try:
-            t = ast.parse(read(p))
-        except SyntaxError:
-            continue
-        for n in ast.walk(t):
-            if isinstance(n, ast.ClassDef):
-                pairs: List[Tuple[str, str]] = []
-                for fn in n.body:
-                    if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                        continue
-                    if fn.name.startswith(("get", "create")) and fn.returns is not None:
-                        for tn in _annotation_type_names(fn.returns):
-                            pairs.append((tn, fn.name))
-                    elif fn.name.startswith(("set", "add")) and len(fn.args.args) > 1 and fn.args.args[1].annotation is not None:
-                        for tn in _annotation_type_names(fn.args.args[1].annotation):
-                            pairs.append((tn, fn.name))
-                out.setdefault(n.name, tuple(pairs))
-    return out
+    return _file_index("source", "model_class_accessors", _relative_rglob(MODELS_DIR), _model_class_accessors_partial, _pair_map_flatten)
 
 
 def _annotation_type_names(ann: Optional[ast.expr]) -> List[str]:
@@ -4060,7 +4263,23 @@ def _has_short_name(cls: str, base_map: Dict[str, List[str]]) -> bool:
     return cls == "Referrable" or "Referrable" in _all_bases(cls, base_map)
 
 
-@_cached("guarded_abstract_classes", domain="source", encode=sorted, decode=frozenset)
+def _guarded_abstract_partial(path: Path) -> List[str]:
+    tree = _ast_tree(_REPO_ROOT / path, _file_stamp(path))
+    if tree is None:
+        return []
+    lines = read(_REPO_ROOT / path).splitlines()
+    out: List[str] = []
+    for n in ast.walk(tree):
+        if not isinstance(n, ast.ClassDef):
+            continue
+        for fn in n.body:
+            if isinstance(fn, ast.FunctionDef) and fn.name == "__init__":
+                if "type(self) is %s" % n.name in "\n".join(lines[fn.lineno - 1 : fn.end_lineno]):
+                    out.append(n.name)
+    return out
+
+
+@_cached("guarded_abstract_classes")
 def _guarded_abstract_classes() -> FrozenSet[str]:
     """Every class that declares itself abstract through the `if type(self) is X:
     raise TypeError` guard in `__init__`, gathered in one pass over the tree.
@@ -4068,22 +4287,13 @@ def _guarded_abstract_classes() -> FrozenSet[str]:
     The lookup runs once per subclass of every aggregated member type, so a
     per-class rescan of the tree is quadratic: 1,683 subclasses x 237 files for a
     root-typed member."""
-    out: Set[str] = set()
-    for p in sorted(MODELS_DIR.rglob("*.py")):
-        text = read(p)
-        try:
-            tree = ast.parse(text)
-        except SyntaxError:
-            continue
-        lines = text.splitlines()
-        for n in ast.walk(tree):
-            if not isinstance(n, ast.ClassDef):
-                continue
-            for fn in n.body:
-                if isinstance(fn, ast.FunctionDef) and fn.name == "__init__":
-                    if "type(self) is %s" % n.name in "\n".join(lines[fn.lineno - 1 : fn.end_lineno]):
-                        out.add(n.name)
-    return frozenset(out)
+    return _file_index(
+        "source",
+        "guarded_abstract_classes",
+        _relative_rglob(MODELS_DIR),
+        _guarded_abstract_partial,
+        lambda parts: frozenset(name for _, payload in parts for name in payload),
+    )
 
 
 def _is_abstract_class(cls: str, base_map: Dict[str, List[str]]) -> bool:

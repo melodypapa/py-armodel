@@ -225,9 +225,9 @@ class TestXsdIndexOnSyntheticSchemas:
         assert MODULE._group_declares("R23-11", "SwRecordLayoutV", "LONG-NAME") == "lacks"
         assert MODULE._group_declares("R23-11", "NoSuchClass", "CATEGORY") == "unmapped"
 
-    def test_the_index_is_persisted_under_the_schema_domain(self, sandbox):
+    def test_the_index_is_persisted_per_schema_file(self, sandbox):
         MODULE._xsd_index()
-        assert "xsd_index" in MODULE._cache_read("schema")
+        assert MODULE._files_section("schema", "xsd_index")
         MODULE.reset_caches()
         assert MODULE._xsd_schema("R23-11")["groups"]["SW-RECORD-LAYOUT-V"]["active"] == ["SHORT-LABEL"]
 
@@ -384,7 +384,7 @@ class TestWriterDocstrings:
     def test_the_real_index_matches_the_extraction_it_replaced(self):
         docstrings = MODULE._writer_docstrings()
         assert len(docstrings) == len(list((MODULE._REPO_ROOT / "src/armodel/writer").rglob("*.py")))
-        assert "writer_docstrings" in MODULE._cache_read("source")
+        assert MODULE._files_section("source", "writer_docstrings")
         for rel in ("src/armodel/writer/base/arxml_writer.py", "src/armodel/writer/r4x/arxml_writer_r23_11.py", "src/armodel/writer/legacy/base_arxml_writer_legacy.py"):
             assert docstrings[rel] == _reference_docstrings(MODULE.read(MODULE._REPO_ROOT / rel))
 
@@ -403,16 +403,57 @@ class TestSpecAttrRows:
 
 
 class TestModelTreeIndexesArePersisted:
-    def test_the_three_model_tree_indexes_are_persisted(self):
+    def test_the_model_tree_indexes_persist_per_file(self):
         MODULE._guarded_abstract_classes()
         MODULE._model_class_stored()
         MODULE._model_class_accessors()
-        section = MODULE._cache_read("source")
-        assert {"guarded_abstract_classes", "model_class_stored", "model_class_accessors"} <= set(section)
+        files = MODULE._cache_load().get("files", {}).get("source", {})
+        assert {"guarded_abstract_classes", "model_class_stored", "model_class_accessors"} <= set(files)
         MODULE.reset_caches()
         assert isinstance(MODULE._guarded_abstract_classes(), frozenset)
         stored = MODULE._model_class_stored()
         assert stored and all(isinstance(pairs, tuple) and all(isinstance(pair, tuple) for pair in pairs) for pairs in stored.values())
+        accessors = MODULE._model_class_accessors()
+        assert accessors and all(isinstance(pairs, tuple) for pairs in accessors.values())
+
+
+class TestPerFileIndexes:
+    def test_an_edit_rederives_only_that_file(self, sandbox, monkeypatch):
+        for name in ("Alpha", "Beta"):
+            path = sandbox / "src/armodel/models" / ("%s.py" % name)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("class %s(ARObject):\n    pass\n" % name, encoding="utf-8")
+        MODULE._model_base_map()
+        builds = []
+        real = MODULE._model_base_map_partial
+
+        def counting(path):
+            builds.append(Path(path).as_posix())
+            return real(path)
+
+        monkeypatch.setattr(MODULE, "_model_base_map_partial", counting)
+        MODULE._INDEXES.clear()
+        alpha = sandbox / "src/armodel/models/Alpha.py"
+        stat = alpha.stat()
+        os.utime(alpha, (stat.st_atime, stat.st_mtime + 10))
+        assert MODULE._model_base_map() == {"Alpha": ["ARObject"], "Beta": ["ARObject"]}
+        assert [Path(p).name for p in builds] == ["Alpha.py"]
+
+    def test_an_unchanged_tree_writes_nothing(self, sandbox, monkeypatch):
+        MODULE._model_base_map()
+        merges = []
+        monkeypatch.setattr(MODULE, "_files_merge", lambda *args: merges.append(args))
+        MODULE._INDEXES.clear()
+        MODULE._model_base_map()
+        assert merges == []
+
+    def test_the_partial_survives_a_process_restart(self, sandbox):
+        path = sandbox / "src/armodel/models/Alpha.py"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("class Alpha(ARObject):\n    pass\n", encoding="utf-8")
+        MODULE._model_base_map()
+        MODULE.reset_caches()
+        assert MODULE._files_section("source", "model_base_map")
 
 
 class TestOneCachingMechanism:
