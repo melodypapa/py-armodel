@@ -3,11 +3,21 @@
 import importlib.util
 from pathlib import Path
 
+import pytest
+
 SCRIPT_PATH = Path(__file__).parents[2] / ".agents" / "skills" / "sync-autosar-class" / "audit_class.py"
 SPEC = importlib.util.spec_from_file_location("audit_class_package_rows", SCRIPT_PATH)
 MODULE = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
 SPEC.loader.exec_module(MODULE)
+
+
+@pytest.fixture(autouse=True)
+def _private_cache(monkeypatch, tmp_path):
+    monkeypatch.setattr(MODULE, "AUDIT_CACHE_FILE", tmp_path / "audit_class_cache.json")
+    MODULE.reset_caches()
+    yield
+    MODULE.reset_caches()
 
 
 def test_package_row_after_image_attributes_to_nearest_caption(monkeypatch, tmp_path):

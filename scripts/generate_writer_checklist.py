@@ -183,6 +183,7 @@ def _fixed_tag_keys(targets: Dict[str, int]) -> Dict[str, str]:
     return {name: next(iter(tags)) for name, tags in literal.items() if name not in dynamic and len(tags) == 1}
 
 
+@functools.lru_cache(maxsize=1)
 def build_rows() -> List[Tuple[str, str, str, str, str, str]]:
     groups, elements, r403_groups = _xsd_maps()
     normalized = {group.replace("-", "").upper(): group for group in r403_groups}
