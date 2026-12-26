@@ -106,6 +106,7 @@ class HwPin(HwDescriptionEntity, Identifiable, VariationPointCapable):
     # HwPin method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.7, p.20
     # Spec verified: R23-11
+    # Releases: R2.0, R2.1.20 - R4.0.3, R4.1.1 - R4.2.2, R4.3.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] addFunctionName      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -229,6 +230,7 @@ class HwPinGroup(HwDescriptionEntity, Identifiable, VariationPointCapable):
     # HwPinGroup method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.5, p.19
     # Spec verified: R23-11
+    # Releases: R4.0.3, R4.1.1 - R4.2.2, R4.3.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getHwPinGroupContent    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -441,6 +443,7 @@ class HwElement(HwDescriptionEntity, ARElement):
     # HwElement method parity checklist:
     # Spec: AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.4, p.18
     # Spec verified: R23-11
+    # Releases: R2.0, R2.1.20 - R4.0.3, R4.1.1 - R4.2.2, R4.3.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getHwElementConnections [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11

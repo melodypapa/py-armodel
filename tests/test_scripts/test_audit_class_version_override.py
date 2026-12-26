@@ -161,8 +161,9 @@ class TestCheckVersionOverride:
 
 
 class TestReleaseWriterGroups:
-    def _run(self, monkeypatch, members, bodies, emitted_by_method):
+    def _run(self, monkeypatch, members, bodies, emitted_by_method, obsolete=None):
         monkeypatch.setattr(MODULE, "_all_release_group_members", lambda: members)
+        monkeypatch.setattr(MODULE, "_all_release_obsolete_tags", lambda: obsolete or {})
         monkeypatch.setattr(MODULE, "_release_method_body", lambda release, method: bodies.get((release, method), ()))
         monkeypatch.setattr(MODULE, "_emitted_tags", lambda method, cls, **kwargs: emitted_by_method.get(method, []))
         report = Report()
@@ -176,17 +177,28 @@ class TestReleaseWriterGroups:
             {("R23-11", "writeFoo"): ("def writeFoo",), ("R26-11", "writeFoo"): ("def writeFoo",)},
             {"writeFoo": ["ALPHA", "BETA"]},
         )
-        assert any(lvl == "FAIL" and "R26-11" in msg and "BETA" in msg for lvl, code, msg in rows if code == "VERSION-ALL")
+        assert any(lvl == "FAIL" and "R26-11" in msg and "BETA" in msg and "Rule 0044" in msg for lvl, code, msg in rows if code == "VERSION-ALL")
 
-    def test_absent_member_emission_warns(self, monkeypatch):
+    def test_obsolete_member_emission_is_not_flagged_as_absent(self, monkeypatch):
+        rows = self._run(
+            monkeypatch,
+            {"R26-11": {"FOO": (("ALPHA",), ())}},
+            {("R26-11", "writeFoo"): ("def writeFoo",)},
+            {"writeFoo": ["ALPHA", "BETA"]},
+            obsolete={"R26-11": {"FOO": ("BETA",)}},
+        )
+        assert not any(lvl in ("FAIL", "WARN") for lvl, _, _ in rows)
+        assert any(lvl == "ok" for lvl, _, _ in rows)
+
+    def test_absent_member_emission_fails(self, monkeypatch):
         rows = self._run(
             monkeypatch,
             {"R23-11": {"FOO": (("ALPHA", "BETA"), ())}, "R26-11": {"FOO": (("ALPHA",), ())}},
             {("R23-11", "writeFoo"): ("def writeFoo",), ("R26-11", "writeFoo"): ("def writeFoo",)},
             {"writeFoo": ["ALPHA", "BETA"]},
         )
-        assert not any(lvl == "FAIL" for lvl, _, _ in rows)
-        assert any(lvl == "WARN" and "R26-11" in msg and "BETA" in msg for lvl, code, msg in rows if code == "VERSION-ALL")
+        messages = [msg for lvl, code, msg in rows if code == "VERSION-ALL" and lvl == "FAIL"]
+        assert any("R26-11" in msg and "BETA" in msg and "Rule 0030.5" in msg for msg in messages)
 
     def test_all_active_passes(self, monkeypatch):
         rows = self._run(

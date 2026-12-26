@@ -131,11 +131,20 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            parser override.
 
   VERSION-ALL
-           Rule 0030.5: resolves the effective ``write<Cls>``/``set<Cls>`` for
-           every supported release (following that release writer's MRO) and
+           Rule 0030.5 / 0044: resolves the effective ``write<Cls>``/``set<Cls>``
+           for every supported release (following that release writer's MRO) and
            compares emitted tags with that release's XSD group. Emitting an
-           ``atp.Status="removed"`` member is a FAIL; emitting a member absent
-           from that release's group is a WARN (legacy backlog).
+           ``atp.Status="removed"`` member is a FAIL (Rule 0044 requires raising
+           on a non-empty value with the release in the message instead);
+           ``atp.Status="obsolete"`` members are written with a warning; emitting
+           a member absent from that release's group is a FAIL (Rule 0030.5:
+           the release writer must not emit members its schema lacks).
+
+  SCOPE    Rule 0045: the target class's uncommitted model-source diff touches
+           only the target class block. Any changed or deleted line inside
+           another class's block in the same file (a file-wide citation or
+           checklist rewrite) FAILs: one class sync = one class block. If git
+           diff is unavailable the scope stays a 9b eye check.
 
   VERSION-DOC
            Rule 0030.6: every ``write<Cls>``/``set<Cls>`` definition in a writer
@@ -150,12 +159,15 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            ``notImplemented`` suppression.
 
   ADDITIVE
-           Rule 0039.3: writer activation is additive (opt-in) — the unsupported
-           base declares ``write<Cls>`` as a raising ``notImplemented`` contract
-           stub (no ``@abstractmethod``), and only the XSD-active release leaves
-           carry the real body. A real body in a base that inactive releases
-           inherit and suppress (the subtractive shape) is a FAIL; ``ABS`` does
-           not warn on the opt-in stub.
+           Rule 0039.3: writer activation is additive (opt-in) on the linear
+           release chain — the unsupported base declares ``write<Cls>`` as a
+           raising ``notImplemented`` contract stub (no ``@abstractmethod``),
+           and one real body lives in the earliest XSD-active release leaf,
+           inherited by later active leaves (a later leaf overrides only for a
+           genuine XSD deviation). A real body in a base that inactive releases
+           inherit and suppress (the subtractive shape), or a duplicate real
+           body on an unchanged XSD group, is a FAIL; ``ABS`` does not warn on
+           the opt-in stub.
 
   WRITE-ORDER
            the writer emits the class's schema elements in its XSD group's
@@ -174,9 +186,9 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            round-trip); missing on both sides, no XSD group sequence, or a
            missing entry point warns/INFOs instead — a tag built from a
            variable (`for tag, … in (...)`) cannot be traced statically.
-           Elements carrying `atp.Status="removed"` are part of the required set
-           too (they still ship in the release XSD, so a document carrying them
-           must round-trip) and are additionally reported by XSD-REMOVED.
+           Elements carrying `atp.Status="removed"` or `atp.Status="obsolete"`
+           are part of the required set too and are additionally listed by
+           XSD-REMOVED for the 9b status review (Rule 0044).
 
   PREFIX  the class's reader/writer entry points carry the prefix their shape
           requires: `write<Cls>(element, obj)` and `set<Cls>(element, key, value)`
@@ -246,18 +258,14 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            `FIXED_TAG_KEYED_HELPERS` and exempt.
 
   XSD-REMOVED
-           every `atp.Status="removed"` element of the class's XSD group is a
-           **legacy member that must be modeled** (Rule 0015/0019): the release
-           XSD still declares the element, so an ARXML carrying it passes schema
-           validation and must survive parse → write. The definition (type, kind,
-           multiplicity, description) is extracted from the last release where
-           the member was live (older `autosar/<release>` XSD + PDF tables).
-           Modeled + recorded in `docs/examples/method_deviation_by_class.md` as
-           a `legacy (…); removed in <TARGET>, kept because …` row → `ok`;
-           modeled but unrecorded → `WARN` (add the provenance row); not modeled
-           → `FAIL` (extract it from the older standard, then add
-           field/accessor + reader/writer + tests). No removed group element is
-           silently skipped.
+           Rule 0044: lists every `atp.Status="removed"` and
+           `atp.Status="obsolete"` element of the target release's XSD group for
+           the 9b review, each with the AUTOSAR release version in the message.
+           `removed` → raise on a non-empty value (with the release in the
+           message), downgraded to a release-bearing warning under
+           `options={"warning": True}`; unset writes nothing. `obsolete` → write
+           it and emit one warning per (class, tag) per save with the release in
+           the message. Status is read from the XSD, never hand-coded.
 
   PATTERN  a constrained literal class (docstring `xml.xsd.pattern`) declares a
            `PATTERN` from the XSD facet (Rule 0028). Warns only: an inherited
@@ -268,7 +276,8 @@ Status codes (the audit could not run — not checks):
   PARSE    the source file does not parse.
   FIND     the class is not defined in the resolved file.
 
-Exit code 0 when no FAIL, 1 otherwise. INFO/WARN never fail the run.
+Exit code 0 when no FAIL, 1 otherwise. `--strict` also treats any WARN as a
+failure (exit 1) and is required for batch/writer-resync commits; INFO never fails.
 """
 
 from __future__ import annotations
@@ -278,6 +287,7 @@ import ast
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Callable, Dict, FrozenSet, List, NamedTuple, Optional, Sequence, Set, Tuple
@@ -1028,20 +1038,22 @@ def check_rows(rep: Report, cls: str, node: ast.ClassDef, blk_lines: Sequence[st
 
 _DECLARED_NAME_RE = re.compile(r"<(?:[a-z0-9_]+:)?(?:group|complexType|element|simpleType)\b[^>]*\bname=\"([^\"]+)\"")
 _REMOVED_MARK = 'atp.Status="removed"'
+_OBSOLETE_MARK = 'atp.Status="obsolete"'
 _QUALIFIED_NAME_RE = re.compile(r'mmt\.qualifiedName="[^"]*\.([A-Za-z0-9_]+)"')
 
 
 def _xsd_index_in(text: str) -> Dict[str, object]:
     """One schema in a single pass: `{groups, types, declared}`.
 
-    `groups[GROUP] = {"active": [tag, ...], "removed": [[tag, member, line], ...]}`
-    for the group's direct sequence elements (the first declaration of a name
-    wins, as in the parsers this replaces); `types[TYPE]` is `{"base": B}` for a
-    complexContent/extension, `{"refs": [...]}` for the direct `x:group` refs of
-    the type's sequence, or None when the type has neither; `declared` lists
-    every name a group/complexType/element/simpleType declares. Elements are
-    walked with `//*` — `.iter()` also yields comment nodes, whose tag is not a
-    string. An unparseable schema keeps only the regex-readable declared names.
+    `groups[GROUP] = {"active": [tag, ...], "removed": [[tag, member, line], ...],
+    "obsolete": [[tag, member, line], ...]}` for the group's direct sequence
+    elements (the first declaration of a name wins, as in the parsers this
+    replaces); `types[TYPE]` is `{"base": B}` for a complexContent/extension,
+    `{"refs": [...]}` for the direct `x:group` refs of the type's sequence, or
+    None when the type has neither; `declared` lists every name a
+    group/complexType/element/simpleType declares. Elements are walked with
+    `//*` — `.iter()` also yields comment nodes, whose tag is not a string. An
+    unparseable schema keeps only the regex-readable declared names.
     """
     try:
         from lxml import etree
@@ -1058,6 +1070,7 @@ def _xsd_index_in(text: str) -> Dict[str, object]:
             continue
         active: List[str] = []
         removed: List[List[object]] = []
+        obsolete: List[List[object]] = []
         seq = group.find("x:sequence", ns)
         if seq is not None:
             for element in seq.findall("x:element", ns):
@@ -1065,17 +1078,18 @@ def _xsd_index_in(text: str) -> Dict[str, object]:
                 if not tag:
                     continue
                 infos = [appinfo.text or "" for appinfo in element.findall("x:annotation/x:appinfo", ns)]
-                if any(_REMOVED_MARK in info for info in infos):
+                status = "removed" if any(_REMOVED_MARK in info for info in infos) else "obsolete" if any(_OBSOLETE_MARK in info for info in infos) else None
+                if status:
                     member = ""
                     for info in infos:
                         match = _QUALIFIED_NAME_RE.search(info)
                         if match:
                             member = match.group(1)
                             break
-                    removed.append([tag, member, element.sourceline or 0])
+                    (removed if status == "removed" else obsolete).append([tag, member, element.sourceline or 0])
                 else:
                     active.append(tag)
-        groups[name] = {"active": active, "removed": removed}
+        groups[name] = {"active": active, "removed": removed, "obsolete": obsolete}
     types: Dict[str, object] = {}
     for ctype in root.xpath("//x:complexType[@name]", namespaces=ns):
         name = str(ctype.get("name"))
@@ -1130,7 +1144,7 @@ def _xsd_schema(release: Optional[str]) -> Dict[str, object]:
 def _span_canonical_releases() -> Tuple[str, ...]:
     """The release.py `RELEASE_XSD_MAPPINGS` spellings, oldest first — the
     canonical names a `# Releases:` line is written in (alias directories such
-    as `R4.3` or `R2.1` are normalized away)."""
+    as `R4.3` or `R3.1` are normalized away)."""
     release_py = _REPO_ROOT / "src" / "armodel" / "release.py"
     names = re.findall(r'"(\d+\.\d+(?:\.\d+)?|R\d{2}-\d{2})":', read(release_py)) if release_py.exists() else []
     return tuple(name if name.startswith("R") else "R" + name for name in names)
@@ -2667,8 +2681,9 @@ def _xsd_group_sequence(cls: str, include_removed: bool = False) -> List[str]:
         for element in seq.findall("x:element", ns):
             if not element.get("name"):
                 continue
-            removed = any('atp.Status="removed"' in (appinfo.text or "") for appinfo in element.findall("x:annotation/x:appinfo", ns))
-            if not removed or include_removed:
+            infos = [appinfo.text or "" for appinfo in element.findall("x:annotation/x:appinfo", ns)]
+            status = any(_REMOVED_MARK in info or _OBSOLETE_MARK in info for info in infos)
+            if not status or include_removed:
                 names.append(element.get("name") or "")
         return names
     except Exception:
@@ -3616,7 +3631,7 @@ def check_write_order(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str
 
 
 def check_xsd_members(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
-    """Rule 0032: every XSD group element is emitted by the writer and looked up by the reader."""
+    """Rule 0032 / 0044: every XSD group element is emitted by the writer and looked up by the reader."""
     if enum:
         rep.ok("XSD-MEMBERS", "enum — serialized as an attribute value, no group members")
         return
@@ -3660,46 +3675,28 @@ def check_xsd_members(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str
         rep.warn("XSD-MEMBERS", "%s — dynamic tag construction hides the literal, verify by hand" % text)
     else:
         hidden = "dynamic tag construction hides the literal" if (dynamic_w or dynamic_r) else "no literal trace on either side"
-        rep.warn("XSD-MEMBERS", "%s — %s, verify by hand against the PDF table (an XSD-only element stays unmodeled, Rule 0015)" % (text, hidden))
+        rep.warn("XSD-MEMBERS", "%s — %s, verify by hand against the PDF table (an XSD-only element stays unmodeled, Rule 0015; obsolete/removed status is governed by Rule 0044)" % (text, hidden))
 
 
 def check_xsd_removed(rep: Report, cls: str, node: ast.ClassDef, enum: bool, blk_lines: Sequence[str] = ()) -> None:
-    """Rule 0014/0015/0019/0032: `atp.Status="removed"` members still ship in the XSD, so they are modeled."""
+    """Rule 0044: list each `atp.Status="obsolete"`/`"removed"` group element of
+    the target release for the 9b review, with the required raise/warn behavior
+    and the AUTOSAR release version in the message."""
     if enum:
         rep.ok("XSD-REMOVED", "enum — no group members")
         return
-    removed = _xsd_group_removed(cls)
-    if not removed:
-        rep.ok("XSD-REMOVED", 'no atp.Status="removed" group element(s)')
+    status_members = _xsd_group_status_members(cls)
+    if not status_members:
+        rep.ok("XSD-REMOVED", 'no atp.Status="obsolete"/"removed" group element(s)')
         return
-    modeled = _class_attr_names(node)
-    section = _deviation_section(cls)
-    for tag, member, line in removed:
-        where = "%s (xsd line %d)" % (tag, line) if line else tag
-        candidates: Tuple[str, ...] = ()
-        if member:
-            # Rule 0001.5: a `ref`/`iref`/`tref` member carries the Kind suffix.
-            candidates = (member, member + "s", member + "es")
-            candidates += tuple(member + suffix + plural for suffix in ("Ref", "IRef", "TRef") for plural in ("", "s"))
-        modeled_name = next((name for name in candidates if name in modeled), None)
-        if modeled_name:
-            if section and modeled_name in section:
-                rep.ok(
-                    "XSD-REMOVED",
-                    "%s maps to `%s` — modeled and recorded as a legacy member; the release XSD still declares it, so documents carrying it round-trip (Rule 0019)" % (where, modeled_name),
-                )
-            else:
-                rep.warn(
-                    "XSD-REMOVED",
-                    "%s maps to `%s` — modeled; record its provenance in docs/examples/method_deviation_by_class.md as `legacy (<OLDER> Table N.M, pp.X-Y); removed in <TARGET>, kept because the <TARGET> XSD still declares it` (Rule 0014/0019)"
-                    % (where, modeled_name),
-                )
+    release = _resolved_xsd_release() or "<release>"
+    for status, tag, member, line in status_members:
+        where = "%s (%s, xsd line %d)" % (tag, member or "<unresolved>", line) if line else "%s (%s)" % (tag, member or "<unresolved>")
+        if status == "removed":
+            policy = 'raise `atp.Status="removed"` with %s in the message when a value is set; `warning=True` downgrades to a warning with %s in the message; unset writes nothing' % (release, release)
         else:
-            rep.fail(
-                "XSD-REMOVED",
-                "%s maps to `%s` — not modeled, but the release XSD still declares it, so a document carrying it must round-trip; extract the definition from the last release where it was live (older `autosar/<release>` XSD + PDF) and add field/accessor + reader/writer + tests (Rule 0015/0019)"
-                % (where, member or "<unresolved>"),
-            )
+            policy = 'write and emit one warning per (class, tag) per save with %s and `atp.Status="obsolete"` in the message' % release
+        rep.warn("XSD-REMOVED", "%s %s member %s — %s; list for 9b review (Rule 0044)" % (release, status, where, policy))
 
 
 def _xsd_group_removed(cls: str) -> Tuple[Tuple[str, str, int], ...]:
@@ -3711,6 +3708,21 @@ def _xsd_group_removed(cls: str) -> Tuple[Tuple[str, str, int], ...]:
 def _removed_group_elements(release: Optional[str], cls: str) -> Tuple[Tuple[str, str, int], ...]:
     entry = _xsd_schema(release)["groups"].get(_upper_group_name(cls))
     return tuple((tag, member, line) for tag, member, line in entry["removed"]) if entry else ()
+
+
+@_cached_arg("obsolete_group_elements")
+def _obsolete_group_elements(release: Optional[str], cls: str) -> Tuple[Tuple[str, str, int], ...]:
+    entry = _xsd_schema(release)["groups"].get(_upper_group_name(cls))
+    return tuple((tag, member, line) for tag, member, line in entry["obsolete"]) if entry else ()
+
+
+def _xsd_group_status_members(cls: str) -> Tuple[Tuple[str, str, str, int], ...]:
+    """(status, tag, spec member name, xsd line) for obsolete/removed group elements."""
+    release = _resolved_xsd_release()
+    removed = [(("removed",) + item) for item in _removed_group_elements(release, cls)]
+    obsolete = [(("obsolete",) + item) for item in _obsolete_group_elements(release, cls)]
+    order = {tag: index for index, tag in enumerate(_xsd_group_sequence(cls, include_removed=True))}
+    return tuple(sorted(removed + obsolete, key=lambda item: order.get(item[1], len(order))))
 
 
 def _class_attr_names(node: ast.ClassDef) -> Set[str]:
@@ -3897,12 +3909,47 @@ def _all_release_group_members() -> Dict[str, Dict[str, Tuple[Tuple[str, ...], T
     return result
 
 
+@_cached_arg("release_writer_paths")
 def _release_writer_paths(release: str) -> Tuple[Path, ...]:
-    """The release writer's modules, base first — the order in which a later
-    definition overrides an earlier one."""
-    suffix = release[1:] if release.startswith("R") else release
-    era_base = BASE_WRITER_LEGACY if suffix.startswith(("2.", "3.")) else BASE_WRITER_R4X
-    return tuple(path for path in (WRITER, era_base, _release_writer_leaf(release)) if (_REPO_ROOT / path).is_file())
+    """The release writer's modules along its MRO, base first — under the linear
+    release chain a body declared in the earliest active leaf resolves for every
+    later release, so VERSION-ALL checks the effective (inherited) body."""
+    from armodel.factory import ARXMLWriterFactory
+
+    raw = _raw_release_key(release)
+    writer_cls = ARXMLWriterFactory._WRITERS.get(raw)
+    if writer_cls is None:
+        suffix = release[1:] if release.startswith("R") else release
+        era_base = BASE_WRITER_LEGACY if suffix.startswith(("2.", "3.")) else BASE_WRITER_R4X
+        return tuple(path for path in (WRITER, era_base, _release_writer_leaf(release)) if (_REPO_ROOT / path).is_file())
+    paths: List[Path] = []
+    for klass in reversed(writer_cls.__mro__):
+        code = None
+        for fn in klass.__dict__.values():
+            candidate = getattr(fn, "__code__", None)
+            if candidate is not None:
+                code = candidate
+                break
+        if code is None:
+            continue
+        try:
+            path = Path(code.co_filename).relative_to(_REPO_ROOT)
+        except ValueError:
+            continue
+        if path.as_posix().startswith("src/armodel/writer/") and (_REPO_ROOT / path).is_file():
+            paths.append(path)
+    if not paths:
+        suffix = release[1:] if release.startswith("R") else release
+        era_base = BASE_WRITER_LEGACY if suffix.startswith(("2.", "3.")) else BASE_WRITER_R4X
+        return tuple(path for path in (WRITER, era_base, _release_writer_leaf(release)) if (_REPO_ROOT / path).is_file())
+    return tuple(paths)
+
+
+def _raw_release_key(release: str) -> str:
+    """Canonical `R4.3.1` / `R26-11` -> the `ARXMLWriterFactory._WRITERS` key."""
+    if release.startswith("R") and "." in release:
+        return release[1:]
+    return release
 
 
 @_cached_arg("release_method_body")
@@ -3916,25 +3963,41 @@ def _release_method_body(release: str, method: str) -> Tuple[str, ...]:
     return body
 
 
+@_cached("all_release_obsolete_tags")
+def _all_release_obsolete_tags() -> Dict[str, Dict[str, Tuple[str, ...]]]:
+    """Release -> XSD group -> atp.Status="obsolete" tags, from the schema index."""
+    result: Dict[str, Dict[str, Tuple[str, ...]]] = {}
+    for release in _release_order():
+        if _xsd_path(release) is None or not (_REPO_ROOT / _release_writer_leaf(release)).exists():
+            continue
+        result[release] = {name: tuple(item[0] for item in entry["obsolete"]) for name, entry in _xsd_schema(release)["groups"].items() if entry["obsolete"]}
+    return result
+
+
 def check_release_writer_groups(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
-    """Rule 0030.5: check every release writer's ``write<Cls>`` against its XSD group.
+    """Rule 0030.5 / 0044: check every release writer's ``write<Cls>`` against its XSD group.
 
     Unlike ``check_version_override`` (which compares only the synced release with
     the base release / R4.3.1), this walks every supported release in
     ``src/armodel/validation/schemas`` and resolves the effective writer method
     along that release's MRO.  An emission of an ``atp.Status="removed"`` member
-    is a FAIL; an emission of a member absent from that release's group is a WARN
-    (pre-existing legacy backlog).
+    is a FAIL (Rule 0044 requires raising on a non-empty value instead); an
+    emission of a member absent from that release's group is a FAIL (Rule
+    0030.5: that release's schema does not declare it). ``atp.Status="obsolete"``
+    members are written with a warning.
     """
     if enum:
         return
     group = _upper_group_name(cls)
     all_releases = _all_release_group_members()
+    all_obsolete = _all_release_obsolete_tags()
     union: Set[str] = set()
     for groups in all_releases.values():
         active, removed = groups.get(group, ((), ()))
         union.update(active)
         union.update(removed)
+    for groups in all_obsolete.values():
+        union.update(groups.get(group, ()))
     if not union:
         rep.info("VERSION-ALL", "XSD group %s absent from all bundled releases" % group)
         return
@@ -3943,18 +4006,27 @@ def check_release_writer_groups(rep: Report, cls: str, enum: bool, blk_lines: Se
         if group not in all_releases[release]:
             continue
         active, removed = all_releases[release][group]
+        obsolete = all_obsolete.get(release, {}).get(group, ())
         method = next((name for name in ("write" + cls, "set" + cls) if _release_method_body(release, name)), None)
         if method is None:
             continue
         emitted = set(_emitted_tags(method, cls, lookup=lambda name, rel=release: list(_release_method_body(rel, name)), include_children=True)) & union
         bad_removed = sorted(emitted & set(removed))
         if bad_removed:
-            rep.fail("VERSION-ALL", '%s %s emits atp.Status="removed" member(s) of %s: %s' % (release, method, group, ", ".join(bad_removed)))
+            rep.fail(
+                "VERSION-ALL",
+                '%s %s emits atp.Status="removed" member(s) of %s (%s): %s; raise on a non-empty value with %s in the message instead (Rule 0044)'
+                % (release, method, group, release, ", ".join(bad_removed), release),
+            )
             findings += 1
             continue
-        bad_absent = sorted(emitted - set(active))
+        bad_absent = sorted(emitted - set(active) - set(obsolete))
         if bad_absent:
-            rep.warn("VERSION-ALL", "%s %s emits tag(s) absent from %s: %s" % (release, method, group, ", ".join(bad_absent)))
+            rep.fail(
+                "VERSION-ALL",
+                "%s %s emits tag(s) absent from %s's %s XSD group: %s; add a release-specific override or remove the emission (Rule 0030.5)"
+                % (release, method, release, group, ", ".join(bad_absent)),
+            )
             findings += 1
     if not findings:
         rep.ok("VERSION-ALL", "every release writer emits only active %s members" % group)
@@ -4224,7 +4296,35 @@ def check_additive(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
         )
         return
     if stub_paths:
-        rep.ok("ADDITIVE", "%s writer is additive opt-in: raising stub in %s, real body only in active release leaves" % (cls, ", ".join(sorted(stub_paths))))
+        # Linear-chain additive placement: the real body lives in the earliest
+        # active release leaf and later active leaves inherit it. An active leaf
+        # may only re-declare the body when its XSD group genuinely differs (a
+        # version deviation); an identical duplicate is redundant.
+        group = _upper_group_name(cls)
+        group_members = _all_release_group_members()
+        inherited: Dict[Tuple[Tuple[str, ...], Tuple[str, ...]], Tuple[str, str]] = {}
+        duplicates: List[str] = []
+        for release in _release_order():
+            if release not in active or _xsd_path(release) is None:
+                continue
+            defs = _writer_mro_definitions(raw_by_canonical.get(release, release), method)
+            real = [p for p, b in defs if not _is_writer_suppression(b)]
+            if not real:
+                continue
+            signature = group_members.get(release, {}).get(group, ((), ()))
+            owner = real[0]
+            if signature in inherited and inherited[signature][0] != owner:
+                duplicates.append("%s (duplicates %s's body from %s)" % (release, inherited[signature][1], owner))
+            else:
+                inherited[signature] = (owner, release)
+        if duplicates:
+            rep.fail(
+                "ADDITIVE",
+                "%s has redundant duplicate real bodies on identical XSD groups: %s; declare one real body in the earliest active release leaf and let later active leaves inherit it down the linear chain, overriding only for genuine XSD deviations (Rule 0039.3)"
+                % (cls, "; ".join(duplicates[:6])),
+            )
+            return
+        rep.ok("ADDITIVE", "%s writer is additive opt-in: raising stub in %s, one real body in the earliest active release leaf inherited down the chain" % (cls, ", ".join(sorted(stub_paths))))
     else:
         rep.ok("ADDITIVE", "%s writer has no suppression stubs — activation is inherited uniformly" % cls)
 
@@ -4868,6 +4968,91 @@ def check_tref(rep: Report, node: ast.ClassDef, text: str) -> None:
                 inspect(stmt.name[3:4].lower() + stmt.name[4:], stmt.args.args[1].annotation, stmt.name)
 
 
+def _top_level_class_spans(source: str) -> List[Tuple[str, int, int]]:
+    if not source.strip():
+        return []
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return []
+    return [(n.name, n.lineno, n.end_lineno or n.lineno) for n in tree.body if isinstance(n, ast.ClassDef)]
+
+
+def _span_owner(spans: Sequence[Tuple[str, int, int]], line: int) -> Optional[str]:
+    for name, start, end in spans:
+        if start <= line <= end:
+            return name
+    return None
+
+
+_SCOPE_HUNK_RE = re.compile(r"^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@")
+
+
+def _scope_violations(cls: str, diff_text: str, old_source: str, new_source: str) -> List[str]:
+    """Other top-level classes touched in a model file's uncommitted diff.
+
+    Added lines are mapped through the current file's AST spans; removed lines
+    through the HEAD version's spans, so a file-wide citation rewrite cannot
+    hide behind line shifts.
+    """
+    old_spans = _top_level_class_spans(old_source)
+    new_spans = _top_level_class_spans(new_source)
+    offenders: List[str] = []
+    old_line = new_line = 0
+    for raw in diff_text.splitlines():
+        hunk = _SCOPE_HUNK_RE.match(raw)
+        if hunk:
+            old_line, new_line = int(hunk.group(1)), int(hunk.group(2))
+            continue
+        if raw.startswith(("+++", "---", "diff ", "index ", "\\")):
+            continue
+        if raw.startswith("+"):
+            owner = _span_owner(new_spans, new_line)
+            if owner is not None and owner != cls:
+                offenders.append("%s (new line %d)" % (owner, new_line))
+            new_line += 1
+        elif raw.startswith("-"):
+            owner = _span_owner(old_spans, old_line)
+            if owner is not None and owner != cls:
+                offenders.append("%s (old line %d)" % (owner, old_line))
+            old_line += 1
+        elif raw.startswith(" "):
+            old_line += 1
+            new_line += 1
+    return list(dict.fromkeys(offenders))
+
+
+def check_scope(rep: Report, cls: str, path: Path) -> None:
+    """Rule 0045: the target class's uncommitted model diff stays in its own block."""
+    try:
+        rel = path.resolve().relative_to(_REPO_ROOT.resolve()).as_posix()
+    except ValueError:
+        rep.ok("SCOPE", "source file is outside the repository — diff scope not applicable")
+        return
+    proc = subprocess.run(
+        ["git", "-C", str(_REPO_ROOT), "diff", "--no-color", "--unified=0", "HEAD", "--", rel],
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        rep.info("SCOPE", "git diff unavailable — verify commit scope by hand (9b eye check)")
+        return
+    if not proc.stdout.strip():
+        rep.ok("SCOPE", "no uncommitted changes in shared model file")
+        return
+    old = subprocess.run(["git", "-C", str(_REPO_ROOT), "show", "HEAD:" + rel], capture_output=True, text=True)
+    new = path.read_text(encoding="utf-8")
+    offenders = _scope_violations(cls, proc.stdout, old.stdout if old.returncode == 0 else "", new)
+    if offenders:
+        rep.fail(
+            "SCOPE",
+            "uncommitted change(s) in %s touch other class block(s): %s — revert those hunks; one class sync edits only %s's block (Rule 0045)"
+            % (rel, ", ".join(offenders[:8]), cls),
+        )
+    else:
+        rep.ok("SCOPE", "working-tree diff stays within %s's class block" % cls)
+
+
 def audit_one(cls: str, path: Path) -> Report:
     rep = Report()
     try:
@@ -4889,6 +5074,7 @@ def audit_one(cls: str, path: Path) -> Report:
     _, _, blk_lines = blk
     global _CURRENT_RELEASE
     _CURRENT_RELEASE = _marker_release(blk_lines) or BASE_RELEASE
+    check_scope(rep, cls, path)
     check_block(rep, cls, lines, start, end)
     check_rows(rep, cls, node, blk_lines)
     check_span(rep, cls, enum, blk_lines)
@@ -4953,6 +5139,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--file", type=Path, help="restrict the source search to one file")
     ap.add_argument("--all", action="store_true", help="audit every class in the models tree")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
+    ap.add_argument("--strict", action="store_true", help="treat any WARN as a failure (exit 1; required for batch/writer-resync commits)")
     ap.add_argument("--refresh", action="store_true", help="delete the persistent index cache (.cache/audit_class_cache.json) and rebuild it during this run")
     args = ap.parse_args(argv)
 
@@ -4976,7 +5163,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     for cls, p in targets:
         rep = audit_one(cls, p)
         results[cls] = rep.as_dict()
-        if rep.failed:
+        has_warnings = any(lvl == "WARN" for lvl, _, _ in rep.rows)
+        if rep.failed or (args.strict and has_warnings):
             failed += 1
         if not args.json:
             print(render(cls, p, rep))
@@ -4984,7 +5172,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if args.json:
         print(json.dumps(results, indent=2))
     else:
-        print("audited %d class(es); %d with failures" % (len(targets), failed))
+        print("audited %d class(es); %d with failures%s" % (len(targets), failed, " (--strict)" if args.strict else ""))
     return 1 if failed else 0
 
 

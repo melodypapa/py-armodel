@@ -789,6 +789,7 @@ class RootSwCompositionPrototype(AtpPrototype, VariationPointCapable):
     # RootSwCompositionPrototype method parity checklist:
     # Spec: AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 4.1, p.186
     # Spec verified: R23-11
+    # Releases: R4.0.3, R4.1.1 - R4.2.2, R4.3.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getCalibrationParameterValueSetRefs [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11

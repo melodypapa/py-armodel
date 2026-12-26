@@ -1281,6 +1281,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writeSwComponentTypeUnitGroups(element, sw_component)
 
     def writeSwComponentPrototype(self, element: ET.Element, prototype: SwComponentPrototype):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         prototype_tag = ET.SubElement(element, "SW-COMPONENT-PROTOTYPE")
         self.writeIdentifiable(prototype_tag, prototype)
         self.setChildElementOptionalRefType(prototype_tag, "TYPE-TREF", prototype.getTypeTRef())
@@ -3314,6 +3318,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.setChildElementOptionalBooleanValue(child_element, "EXEC-IN-USER-MODE", partition.getExecInUserMode())
 
     def writeRootSwCompositionPrototype(self, element: ET.Element, system: System):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         prototype = system.getRootSoftwareComposition()
         if prototype is not None:
             self.logger.debug("Write RootSwCompositionPrototype <%s>", prototype.getShortName())
@@ -3624,6 +3632,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writeHwDescriptionEntityHwAttributeValues(element, entity)
 
     def writeHwPinGroup(self, element: ET.Element, pin_group: HwPinGroup):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         if pin_group is not None:
             child_element = ET.SubElement(element, "HW-PIN-GROUP")
             # VARIATION-POINT is held back here and emitted last: XSD group HW-PIN-GROUP
@@ -3707,6 +3719,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writeHwCategoryHwAttributeDef(child_element, hw_category)
 
     def writeHwType(self, element: ET.Element, type: HwType):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         self.logger.debug("Write HwType <%s>", type.getShortName())
         child_element = ET.SubElement(element, "HW-TYPE")
         # Matched pair of readHwType: emit the HwDescriptionEntity aggregations too.
@@ -3759,6 +3775,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
                 self.writeAliasNameAssignment(assignment_element, assignment)
 
     def writeBlueprintMappingSet(self, element: ET.Element, blueprint_mapping_set: BlueprintMappingSet):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         self.logger.debug("Write BlueprintMappingSet %s", blueprint_mapping_set.getShortName())
         blueprint_mapping_set_tag = ET.SubElement(element, "BLUEPRINT-MAPPING-SET")
         self.writeIdentifiable(blueprint_mapping_set_tag, blueprint_mapping_set)
@@ -3777,6 +3797,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
                     self.writeBlueprintMapping(blueprint_map_tag, cast(BlueprintMapping, blueprint_map))
 
     def writeConstantSpecificationMappingSet(self, element: ET.Element, constant_specification_mapping_set: ConstantSpecificationMappingSet):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         self.logger.debug("Write ConstantSpecificationMappingSet %s", constant_specification_mapping_set.getShortName())
         constant_specification_mapping_set_tag = ET.SubElement(element, "CONSTANT-SPECIFICATION-MAPPING-SET")
         self.writeIdentifiable(constant_specification_mapping_set_tag, constant_specification_mapping_set)
@@ -3795,6 +3819,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.setChildElementOptionalRefType(element, "DERIVED-OBJECT-REF", blueprint_map.getDerivedObjectRef())
 
     def writeCollection(self, element: ET.Element, collection: Collection):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2
+        """
         if collection is not None:
             child_element = ET.SubElement(element, "COLLECTION")
             self.writeIdentifiable(child_element, collection)
