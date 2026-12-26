@@ -8,7 +8,8 @@ Status values:
 
 - `correct` — the method is defined in exactly one writer file: shared, all-version and
   later-4.x writers in `ARXMLWriter`, 2.x/3.x-only writers in `BaseARXMLWriterLegacy`, and
-  4.0.3→R26-11 writers in `BaseARXMLWriterR4x`.
+  4.0.3→R26-11 writers in `BaseARXMLWriterR4x`; or it is additive opt-in, with a raising
+  contract stub in the unsupported base and real bodies only in XSD-active release leaves.
 - `incorrect` — the method is missing or defined in more than one writer file.
 - `other` — a reviewed exception moved to the base by request.
 
@@ -1144,7 +1145,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `I-SIGNAL-TO-PDU-MAPPINGS` | `writeISignalToPduMappings()` | `ISignalIPdu` | — | 4.0.3 | correct |
 | `TRANSFORMATION-I-SIGNAL-PROPSS` | `writeISignalTransformationISignalProps()` | `ISignal` | — | 4.2.1 | correct |
 | `I-SIGNAL-TRIGGERING` | `writeISignalTriggering()` | `ISignalTriggering` | R23-11 | 3.0.0 | correct |
-| `CHECKSUM-VERIFICATION`, `CODE`, `TYPE` | `writeIcmpRule()` | `IcmpRule` | R23-11 | 2.0 | correct |
+| `CHECKSUM-VERIFICATION`, `CODE`, `TYPE` | `writeIcmpRule()` | `IcmpRule` | R26-11 | 2.0 | correct |
 | `IDENTIFIABLE` (group) | `writeIdentifiable()` | `Identifiable` | R23-11 | 2.0 | correct |
 | `ANNOTATIONS`, `CATEGORY`, `DESC`, `INTRODUCTION` | `writeIdentifiableLevel()` | `Identifiable` | — | 2.0 | correct |
 | `IDS-DESIGN` | `writeIdsDesign()` | `IdsDesign` | R23-11 | R20-11 | correct |

@@ -149,6 +149,14 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            inactive release must have no definition or a static
            ``notImplemented`` suppression.
 
+  ADDITIVE
+           Rule 0039.3: writer activation is additive (opt-in) — the unsupported
+           base declares ``write<Cls>`` as a raising ``notImplemented`` contract
+           stub (no ``@abstractmethod``), and only the XSD-active release leaves
+           carry the real body. A real body in a base that inactive releases
+           inherit and suppress (the subtractive shape) is a FAIL; ``ABS`` does
+           not warn on the opt-in stub.
+
   WRITE-ORDER
            the writer emits the class's schema elements in its XSD group's
            `xsd:sequence` order (Rule 0029), following same-class helper calls
@@ -1961,7 +1969,7 @@ def _reaches(side: str, fn: str, targets: frozenset, depth: int = _REACH_DEPTH) 
     """
     if fn in targets:
         return True
-    graph = collect_calls(PARSER) if side == "parser" else collect_calls(WRITER) | collect_calls(BASE_WRITER_R4X)
+    graph = collect_calls(PARSER) if side == "parser" else _writer_calls()
     seen = {fn}
     frontier = [(fn, 0)]
     while frontier:
@@ -1992,7 +2000,7 @@ def check_base(rep: Report, cls: str, node: ast.ClassDef, enum: bool) -> None:
         return
     base_map = _model_base_map()
     pcalls = collect_calls(PARSER)
-    wcalls = collect_calls(WRITER) | collect_calls(BASE_WRITER_R4X)
+    wcalls = _writer_calls()
     if not pcalls or not wcalls:
         rep.warn("BASE", "parser/writer source not found — skipped")
         return
@@ -2152,12 +2160,34 @@ def _xsd_group_declares(cls: str, element: str) -> str:
     return "declares" if element in text[m.end() : end] else "lacks"
 
 
-@_cached("writer_lines")
-def _writer_lines() -> Tuple[str, ...]:
-    lines = tuple(read(WRITER).splitlines())
-    if BASE_WRITER_R4X.exists():
-        lines += tuple(read(BASE_WRITER_R4X).splitlines())
-    return lines
+@lru_cache(maxsize=None)
+def _writer_source_paths() -> Tuple[Path, ...]:
+    """Writer files across the whole ladder, shared bases plus every release leaf."""
+    paths = [WRITER, BASE_WRITER_R4X, BASE_WRITER_LEGACY]
+    paths += sorted(Path("src/armodel/writer/legacy").glob("arxml_writer_*.py"))
+    paths += sorted(Path("src/armodel/writer/r4x").glob("arxml_writer_*.py"))
+    return tuple(p for p in paths if p.is_file())
+
+
+@lru_cache(maxsize=None)
+def _writer_calls() -> Dict[str, Set[str]]:
+    """Union of function-call graphs across the writer ladder (release leaves included)."""
+    out: Dict[str, Set[str]] = {}
+    for path in _writer_source_paths():
+        for name, calls in collect_calls(path).items():
+            out.setdefault(name, set()).update(calls)
+    return out
+
+
+@lru_cache(maxsize=None)
+def _writer_method_bodies(name: str) -> Tuple[Tuple[str, ...], ...]:
+    """All definitions of `name` along the writer ladder, shared bases first."""
+    out: List[Tuple[str, ...]] = []
+    for path in _writer_source_paths():
+        body = _method_body_in(read(path).splitlines(), name)
+        if body:
+            out.append(tuple(body))
+    return tuple(out)
 
 
 @_cached("parser_lines")
@@ -2186,7 +2216,11 @@ def _method_body_in(lines: Sequence[str], name: str) -> List[str]:
 
 
 def _writer_method_body(name: str) -> List[str]:
-    return _method_body_in(_writer_lines(), name)
+    bodies = _writer_method_bodies(name)
+    for body in bodies:
+        if not _is_writer_suppression(body):
+            return list(body)
+    return list(bodies[0]) if bodies else []
 
 
 def _xsd_group_sequence(cls: str, include_removed: bool = False) -> List[str]:
@@ -2790,6 +2824,22 @@ def _abs_index() -> Dict[str, List[_AbsDef]]:
     return out
 
 
+def _is_additive_opt_in_contract(cls: str, name: str, base: _AbsDef, subs: Sequence[_AbsDef]) -> bool:
+    """Rule 0039.3 / 0041: a raising stub in a shared base with real bodies only
+    in XSD-active release leaves is an opt-in contract, intentionally undecorated
+    (so inactive leaves stay instantiable)."""
+    if name != "write" + cls or base.decorated or base.body != "stub" or base.rank > 2 or not subs:
+        return False
+    if any(d.body != "real" or d.rank != 3 or not re.match(r"arxml_writer_r[^/]+\.py$", d.file) for d in subs):
+        return False
+    spans = _release_span_index()
+    if cls not in spans:
+        return False
+    checked = set(_span_checked_releases())
+    active = spans[cls] & checked
+    return bool(active) and len(active) < len(checked)
+
+
 def check_abs(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, List[_AbsDef]]] = None) -> None:
     """Rule 0041: a stub/bare parent accessor overridden below must be an
     @abstractmethod WITH the raising body, satisfied below; a union-body parent
@@ -2816,7 +2866,7 @@ def check_abs(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, List[
             if not any(not d.decorated for d in subs):
                 hard.append("@abstractmethod on %s at %s has no satisfaction point below — leaves cannot instantiate (Rule 0041)" % (name, where))
         elif base.body == "stub":
-            if subs:
+            if subs and not _is_additive_opt_in_contract(cls, name, base, subs):
                 soft.append("%s is a whole-body notImplemented stub without @abstractmethod at %s; decorate it and keep the raising body, with a satisfaction point below (Rule 0041)" % (name, where))
         elif base.body == "bare":
             if subs:
@@ -2835,7 +2885,10 @@ def check_abs(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, List[
             sat = min((d for d in subs if not d.decorated), key=lambda d: d.rank)
             rep.ok("ABS", "contract accessor %s: @abstractmethod + raising body at %s, satisfied at %s:%d" % (name, where, sat.file, sat.lineno))
         elif base.body == "stub":
-            rep.ok("ABS", "%s stub without children — runtime marker only (Rule 0041)" % name)
+            if subs and _is_additive_opt_in_contract(cls, name, base, subs):
+                rep.ok("ABS", "%s additive opt-in contract stub at %s — raising base, real bodies only in active release leaves (Rule 0039.3 / 0041)" % (name, where))
+            else:
+                rep.ok("ABS", "%s stub without children — runtime marker only (Rule 0041)" % name)
         elif base.body == "bare":
             rep.ok("ABS", "%s bare body, no overriding children — shared helper (Rule 0041)" % name)
         else:
@@ -3593,6 +3646,94 @@ def _effective_writer_definition(release: str, method: str):
     return None
 
 
+_LEAF_WRITER_RE = re.compile(r"src/armodel/writer/(?:legacy|r4x)/arxml_writer_r[^/]+\.py$")
+_ADDITIVE_SUBTRACTIVE_BACKLOG = frozenset({"FMFeatureModel"})
+
+
+@lru_cache(maxsize=None)
+def _writer_mro_definitions(release: str, method: str):
+    """[(relative path, body lines)] for `method` along the release writer's MRO, most-derived first."""
+    src = str(_REPO_ROOT / "src")
+    if src not in sys.path:
+        sys.path.insert(0, src)
+    from armodel.factory import ARXMLWriterFactory
+
+    writer_cls = ARXMLWriterFactory._WRITERS.get(release)
+    if writer_cls is None:
+        return ()
+    out: List[Tuple[str, Tuple[str, ...]]] = []
+    for klass in writer_cls.__mro__:
+        fn = klass.__dict__.get(method)
+        if fn is None:
+            continue
+        code = getattr(fn, "__code__", None)
+        path = Path(code.co_filename) if code is not None else None
+        if path is None or not path.exists():
+            continue
+        try:
+            rel = path.relative_to(_REPO_ROOT).as_posix()
+        except ValueError:
+            continue
+        out.append((rel, tuple(_method_body_in(read(path).splitlines(), method))))
+    return tuple(out)
+
+
+def check_additive(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
+    """Rule 0039.3: writer activation is additive (opt-in), not subtractive."""
+    if enum:
+        rep.ok("ADDITIVE", "enum — no writer activation to check")
+        return
+    spans = _release_span_index()
+    if cls not in spans:
+        rep.ok("ADDITIVE", "no XSD declaration for %s — additive shape unconstrained" % cls)
+        return
+    if not _xsd_group_has_members(_upper_group_name(cls)):
+        rep.ok("ADDITIVE", "%s owns no XSD group elements — activation is handled by subtype dispatch" % cls)
+        return
+    active = spans[cls]
+    if cls in _ADDITIVE_SUBTRACTIVE_BACKLOG:
+        rep.ok("ADDITIVE", "%s writer uses the grandfathered subtractive shape — convert to additive opt-in at its next re-sync (Rule 0039.3)" % cls)
+        return
+    from armodel.release import AUTOSARRelease
+
+    raw_by_canonical = {r if r.startswith("R") else "R" + r: r for r in AUTOSARRelease.RELEASE_XSD_MAPPINGS}
+    method = "write" + cls
+    subtractive: List[str] = []
+    stub_paths: Set[str] = set()
+    for release in _span_canonical_releases():
+        if _xsd_path(release) is None:
+            continue
+        defs = _writer_mro_definitions(raw_by_canonical.get(release, release), method)
+        real_defs = [(p, b) for p, b in defs if not _is_writer_suppression(b)]
+        stub_defs = [(p, b) for p, b in defs if _is_writer_suppression(b)]
+        for p, _ in stub_defs:
+            stub_paths.add(p)
+        if release in active:
+            if not real_defs:
+                subtractive.append("%s (active but only stub)" % release)
+        elif real_defs:
+            subtractive.append("%s (inherits real body from %s)" % (release, real_defs[0][0]))
+    if subtractive:
+        rep.fail(
+            "ADDITIVE",
+            "%s writer uses the subtractive shape (real body in a base suppressed in inactive releases): %s; put one raising contract stub in the unsupported base and the real body only in the XSD-active release leaves (Rule 0039.3)"
+            % (cls, ", ".join(subtractive[:6])),
+        )
+        return
+    leaf_stubs = [p for p in stub_paths if _LEAF_WRITER_RE.match(p)]
+    if leaf_stubs:
+        rep.fail(
+            "ADDITIVE",
+            "%s suppression stub(s) sit in inactive release leaf writer(s) %s; declare one raising contract stub in the unsupported base instead (Rule 0039.3)"
+            % (cls, ", ".join(sorted(leaf_stubs)[:6])),
+        )
+        return
+    if stub_paths:
+        rep.ok("ADDITIVE", "%s writer is additive opt-in: raising stub in %s, real body only in active release leaves" % (cls, ", ".join(sorted(stub_paths))))
+    else:
+        rep.ok("ADDITIVE", "%s writer has no suppression stubs — activation is inherited uniformly" % cls)
+
+
 def check_xsd_activation(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
     """Rule 0039.3: writer activation follows the release XSD declaration span."""
     if enum:
@@ -3913,7 +4054,7 @@ def check_members(rep: Report, cls: str, node: ast.ClassDef, enum: bool) -> None
         return
     _check_create_shape(rep, members, base_map)
     pcalls = collect_calls(PARSER)
-    wcalls = collect_calls(WRITER) | collect_calls(BASE_WRITER_R4X) | collect_calls(BASE_WRITER_LEGACY)
+    wcalls = _writer_calls()
     if not pcalls or not wcalls:
         rep.warn("MEMBER", "parser/writer source not found — skipped")
         return
@@ -3994,7 +4135,7 @@ def check_members(rep: Report, cls: str, node: ast.ClassDef, enum: bool) -> None
                     dormant.append(m)
                 else:
                     missing.append(m)
-            elif frozen & (collect_calls(PARSER) if side == "parser" else (collect_calls(WRITER) | collect_calls(BASE_WRITER_R4X)))[hit_fn]:
+            elif frozen & (collect_calls(PARSER) if side == "parser" else _writer_calls())[hit_fn]:
                 reached_direct.append(m)
             else:
                 reached_indirect.append(m)
@@ -4260,6 +4401,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_release_writer_groups(rep, cls, enum, blk_lines)
     check_writer_release_doc(rep, cls, enum, blk_lines)
     check_xsd_activation(rep, cls, enum, blk_lines)
+    check_additive(rep, cls, enum, blk_lines)
     check_members(rep, cls, node, enum)
     check_name(rep, cls, node, blk_lines)
     check_tref(rep, node, text)

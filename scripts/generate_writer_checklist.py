@@ -126,6 +126,27 @@ def _writer_methods(path: Path, class_name: str) -> Dict[str, ast.FunctionDef]:
     return {node.name: node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name.startswith(("write", "set"))}
 
 
+def _leaf_writer_paths() -> List[Path]:
+    paths: List[Path] = []
+    for directory in ("legacy", "r4x"):
+        paths += sorted((REPO_ROOT / "src/armodel/writer" / directory).glob("arxml_writer_*.py"))
+    return paths
+
+
+def _leaf_method_definitions(name: str) -> List[ast.FunctionDef]:
+    """Real (non-suppression) definitions of `name` in release leaf writers."""
+    found: List[ast.FunctionDef] = []
+    for path in _leaf_writer_paths():
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for cls in tree.body:
+            if not isinstance(cls, ast.ClassDef):
+                continue
+            for node in cls.body:
+                if isinstance(node, ast.FunctionDef) and node.name == name and not _is_suppression(node):
+                    found.append(node)
+    return found
+
+
 def _is_suppression(node: ast.FunctionDef) -> bool:
     calls = [n for n in ast.walk(node) if isinstance(n, ast.Call)]
     if not any(isinstance(c.func, ast.Attribute) and c.func.attr == "notImplemented" for c in calls):
@@ -177,7 +198,10 @@ def build_rows() -> List[Tuple[str, str, str, str, str, str]]:
 
     rows: List[Tuple[str, str, str, str, str, str]] = []
     for name in sorted(all_methods):
-        node = all_methods[name]
+        base_node = all_methods[name]
+        shared_real = [methods[name] for methods in (base_methods, r3_methods, old_methods) if name in methods and not _is_suppression(methods[name])]
+        leaf_real = _leaf_method_definitions(name)
+        node = shared_real[0] if shared_real else (leaf_real[0] if leaf_real else base_node)
         params = [arg.arg for arg in node.args.args if arg.arg != "self"]
         container = params[0] if params else None
         tags: Set[str] = {fixed_tags[name]} if name in fixed_tags else set()
@@ -197,10 +221,11 @@ def build_rows() -> List[Tuple[str, str, str, str, str, str]]:
             xsd_releases |= set(elements.get(tag, []))
         min_xsd = sorted(xsd_releases, key=_release_sort_key)[0] if xsd_releases else "—"
 
-        locations = sum(name in methods and not _is_suppression(methods[name]) for methods in (base_methods, r3_methods, old_methods))
+        locations = len(shared_real)
+        additive_opt_in = locations == 0 and bool(leaf_real) and _is_suppression(base_node)
         if name in REVIEWED:
             status = "other"
-        elif locations == 1:
+        elif locations == 1 or additive_opt_in:
             status = "correct"
         else:
             status = "incorrect"
@@ -234,7 +259,8 @@ def render_document() -> str:
         "",
         "- `correct` — the method is defined in exactly one writer file: shared, all-version and",
         "  later-4.x writers in `ARXMLWriter`, 2.x/3.x-only writers in `BaseARXMLWriterLegacy`, and",
-        "  4.0.3→R26-11 writers in `BaseARXMLWriterR4x`.",
+        "  4.0.3→R26-11 writers in `BaseARXMLWriterR4x`; or it is additive opt-in, with a raising",
+        "  contract stub in the unsupported base and real bodies only in XSD-active release leaves.",
         "- `incorrect` — the method is missing or defined in more than one writer file.",
         "- `other` — a reviewed exception moved to the base by request.",
         "",
