@@ -8,7 +8,8 @@ Status values:
 
 - `correct` — the method is defined in exactly one writer file: shared, all-version and
   later-4.x writers in `ARXMLWriter`, 2.x/3.x-only writers in `BaseARXMLWriterLegacy`, and
-  4.0.3→R26-11 writers in `BaseARXMLWriterR4x`.
+  4.0.3→R26-11 writers in `BaseARXMLWriterR4x`; or it is additive opt-in, with a raising
+  contract stub in the unsupported base and real bodies only in XSD-active release leaves.
 - `incorrect` — the method is missing or defined in more than one writer file.
 - `other` — a reviewed exception moved to the base by request.
 
@@ -1144,7 +1145,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `I-SIGNAL-TO-PDU-MAPPINGS` | `writeISignalToPduMappings()` | `ISignalIPdu` | — | 4.0.3 | correct |
 | `TRANSFORMATION-I-SIGNAL-PROPSS` | `writeISignalTransformationISignalProps()` | `ISignal` | — | 4.2.1 | correct |
 | `I-SIGNAL-TRIGGERING` | `writeISignalTriggering()` | `ISignalTriggering` | R23-11 | 3.0.0 | correct |
-| `CHECKSUM-VERIFICATION`, `CODE`, `TYPE` | `writeIcmpRule()` | `IcmpRule` | R23-11 | 2.0 | correct |
+| `CHECKSUM-VERIFICATION`, `CODE`, `TYPE` | `writeIcmpRule()` | `IcmpRule` | R26-11 | 2.0 | correct |
 | `IDENTIFIABLE` (group) | `writeIdentifiable()` | `Identifiable` | R23-11 | 2.0 | correct |
 | `ANNOTATIONS`, `CATEGORY`, `DESC`, `INTRODUCTION` | `writeIdentifiableLevel()` | `Identifiable` | — | 2.0 | correct |
 | `IDS-DESIGN` | `writeIdsDesign()` | `IdsDesign` | R23-11 | R20-11 | correct |
@@ -1202,13 +1203,13 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `IPV-4-DHCP-SERVER-CONFIGURATION` | `writeIpv4DhcpServerConfiguration()` | `Ipv4DhcpServerConfiguration` | R23-11 | 4.1.1 | correct |
 | `FRAGMENTATION-PROPS` | `writeIpv4FragmentationProps()` | `Ipv4FragmentationProps` | R23-11 | R20-11 | correct |
 | `IPV-4-PROPS` | `writeIpv4Props()` | `Ipv4Props` | R23-11 | R20-11 | correct |
-| `CHECKSUM-VERIFICATION`, `DESTINATION-IP-ADDRESS`, `DESTINATION-NETWORK-MASK`, `DIFFERENTIATED-SERVICE-CODE-POINT`, `DO-NOT-FRAGMENT`, `EXPLICIT-CONGESTION-NOTIFICATION`, `ICMP-RULE`, `INTERNET-HEADER-LENGTH`, `MORE-FRAGMENTS`, `PROTOCOL`, `SOURCE-IP-ADDRESS`, `SOURCE-NETWORK-MASK`, `TTL-MAX`, `TTL-MIN` | `writeIpv4Rule()` | `Ipv4Rule` | R23-11 | 4.1.1 | correct |
+| `CHECKSUM-VERIFICATION`, `DESTINATION-IP-ADDRESS`, `DESTINATION-NETWORK-MASK`, `DIFFERENTIATED-SERVICE-CODE-POINT`, `DO-NOT-FRAGMENT`, `EXPLICIT-CONGESTION-NOTIFICATION`, `ICMP-RULE`, `INTERNET-HEADER-LENGTH`, `MORE-FRAGMENTS`, `PROTOCOL`, `SOURCE-IP-ADDRESS`, `SOURCE-NETWORK-MASK`, `TTL-MAX`, `TTL-MIN` | `writeIpv4Rule()` | `Ipv4Rule` | R26-11 | 4.1.1 | correct |
 | `IPV-6-CONFIGURATION` | `writeIpv6Configuration()` | `Ipv6Configuration` | R23-11 | 4.1.1 | correct |
 | `IPV-6-DHCP-SERVER-CONFIGURATION` | `writeIpv6DhcpServerConfiguration()` | `Ipv6DhcpServerConfiguration` | R23-11 | 4.1.1 | correct |
 | `FRAGMENTATION-PROPS` | `writeIpv6FragmentationProps()` | `Ipv6FragmentationProps` | R23-11 | R20-11 | correct |
 | `NDP-PROPS` | `writeIpv6NdpProps()` | `Ipv6NdpProps` | R23-11 | R20-11 | correct |
 | `IPV-6-PROPS` | `writeIpv6Props()` | `Ipv6Props` | R23-11 | R20-11 | correct |
-| `DESTINATION-IP-ADDRESS`, `DESTINATION-NETWORK-MASK`, `FLOW-LABEL`, `HOP-LIMIT`, `ICMP-RULE`, `NEXT-HEADER`, `SOURCE-IP-ADDRESS`, `SOURCE-NETWORK-MASK`, `TRAFFIC-CLASS` | `writeIpv6Rule()` | `Ipv6Rule` | R23-11 | 4.2.1 | correct |
+| `DESTINATION-IP-ADDRESS`, `DESTINATION-NETWORK-MASK`, `FLOW-LABEL`, `HOP-LIMIT`, `ICMP-RULE`, `NEXT-HEADER`, `SOURCE-IP-ADDRESS`, `SOURCE-NETWORK-MASK`, `TRAFFIC-CLASS` | `writeIpv6Rule()` | `Ipv6Rule` | R26-11 | 4.2.1 | correct |
 | `J-1939-CLUSTER` | `writeJ1939Cluster()` | `J1939Cluster` | R23-11 | 4.1.1 | correct |
 | `J-1939-CONTROLLER-APPLICATION` | `writeJ1939ControllerApplication()` | `J1939ControllerApplication` | R23-11 | 4.3.1 | correct |
 | `J-1939-CONTROLLER-APPLICATION-TO-J-1939-NM-NODE-MAPPING` | `writeJ1939ControllerApplicationToJ1939NmNodeMapping()` | `J1939ControllerApplicationToJ1939NmNodeMapping` | R23-11 | 4.3.1 | correct |

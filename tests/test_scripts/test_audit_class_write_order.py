@@ -170,3 +170,21 @@ class TestCheckWriteOrder:
         report = _run(monkeypatch, "Foo", ["ALPHA", "BETA"], bodies)
         assert report.failed
         assert any(lvl == "FAIL" and "position 1" in msg for lvl, msg in _rows(report))
+
+    def test_caller_created_element_with_nested_subelement_still_checks_order(self, monkeypatch):
+        bodies = {
+            "writeFoo": [
+                '        ET.SubElement(element, "ALPHA")',
+                '        child = ET.SubElement(element, "CHILD")',
+                '        ET.SubElement(child, "CODE")',
+                '        ET.SubElement(element, "BETA")',
+            ]
+        }
+        report = _run(monkeypatch, "Foo", ["ALPHA", "CHILD", "BETA"], bodies)
+        assert not report.failed
+        assert any(lvl == "ok" and "XSD group order" in msg for lvl, msg in _rows(report))
+
+    def test_ipv4_and_ipv6_xsd_group_names(self):
+        assert MODULE._upper_group_name("Ipv4Rule") == "IPV-4-RULE"
+        assert MODULE._upper_group_name("Ipv6Rule") == "IPV-6-RULE"
+        assert MODULE._upper_group_name("IcmpRule") == "ICMP-RULE"

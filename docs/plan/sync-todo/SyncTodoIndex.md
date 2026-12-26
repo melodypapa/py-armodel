@@ -9,86 +9,100 @@ Column `Standard / XSD` = the AUTOSAR standard version (e.g. `R23-11`) to synchr
 
 ## Group1
 
-Status: **76/76** completed
+Status: **80/90** completed
 
-| Class Name                              | Standard / XSD | Status    | Commit ID  |
-| --------------------------------------- | -------------- | --------- | ---------- |
-| `ARObject`                              | R23-11         | [x] Done  | 78ae363c75 |
-| `ARElement`                             | R23-11         | [x] Done  | 61c85fa794 |
-| `ReferenceBase`                         | R23-11         | [x] Done  | 192dfd9467 |
-| `MultilanguageReferrable`               | R23-11         | [x] Done  | 7c7157a02b |
-| `HwPin`                                 | R23-11         | [x] Done  | ff5b0e0865 |
-| `HwPinGroup`                            | R23-11         | [x] Done  | 13ea807cbe |
-| `HwType`                                | R23-11         | [x] Done  | 80b2b9dd8a |
-| `HwElement`                             | R23-11         | [x] Done  | a5a77d03fb |
-| `FirewallRule`                          | R23-11         | [x] Done* | 00d011d4ad |
-| `PortInterfaceBlueprintMapping`         | R4.1.3         | [x] Done  | aec046b9cc |
-| `PortPrototypeBlueprintMapping`         | R4.1.3         | [x] Done  | f87babf31b |
-| `BlueprintMappingSet`                   | R23-11         | [x] Done  | aec046b9cc |
-| `ConstantSpecificationMappingSet`       | R23-11         | [x] Done  | 8e5acbb2b1 |
-| `StandardNameEnum`                      | R23-11         | [x] Done  | 9a9ffdae8d |
-| `StructuredReq`                         | R23-11         | [x] Done  | d311fc7ce0 |
-| `TraceableText`                         | R23-11         | [x] Done  | 9e80479bda |
-| `Identifiable`                          | R23-11         | [x] Done  | c17bfbf60f |
-| `CollectableElement`                    | R23-11         | [x] Done  | 3b31b7c402 |
-| `PackageableElement`                    | R23-11         | [x] Done  | bb032ddd55 |
-| `ARPackage`                             | R23-11         | [x] Done  | 92542a5907 |
-| `AUTOSAR`                               | R23-11         | [x] Done  | 74f4d3c80a |
-| `FileInfoComment`                       | R23-11         | [x] Done  | c62e1c8943 |
-| `AutoCollectEnum`                       | R23-11         | [x] Done  | 75f4005552 |
-| `Collection`                            | R23-11         | [x] Done  | 75f4005552 |
-| `AtpType`                               | R23-11         | [x] Done  | 451ad38330 |
-| `AtpPrototype`                          | R23-11         | [x] Done  | eb4c4bf308 |
-| `PortPrototype`                         | R23-11         | [x] Done  | 74e4c8242f |
-| `DataPrototype`                         | R23-11         | [x] Done  | 9175595d88 |
-| `ModeDeclarationGroupPrototype`         | R23-11         | [x] Done  | 51f2e1155f |
-| `RootSwCompositionPrototype`            | R23-11         | [x] Done  | 671dfc3835 |
-| `SwComponentPrototype`                  | R23-11         | [x] Done  | ff993a74c8 |
-| `AtpStructureElement`                   | R23-11         | [x] Done  | 5eff088fa5 |
-| `AtpDefinition`                         | R23-11         | [x] Done  | 38eb1e817c |
-| `BlueprintPolicy`                       | R23-11         | [x] Done  | f5f5084e36 |
-| `AtpBlueprint`                          | R23-11         | [x] Done  | 043de7436d |
-| `AtpBlueprintable`                      | R23-11         | [x] Done  | b7cf03094f |
-| `AtpBlueprintMapping`                   | R23-11         | [x] Done  | 493e272da6 |
-| `ApplicationDeferredDataType`           | R23-11         | [x] Done  | abdfbf1d96 |
-| `PortInterfaceMapping`                  | R23-11         | [x] Done  | ca6a372382 |
-| `AutosarDataType`                       | R23-11         | [x] Done  | a5f99df464 |
-| `AbstractImplementationDataType`        | R23-11         | [x] Done  | 9b5379d3e3 |
-| `AbstractImplementationDataTypeElement` | R23-11         | [x] Done  | cabd5469e9 |
-| `DataInterface`                         | R23-11         | [x] Done  | d838fd43f4 |
-| `ParameterInterface`                    | R23-11         | [x] Done  | 6bf99879eb |
-| `NvDataInterface`                       | R23-11         | [x] Done  | 1d666bc11b |
-| `HandleInvalidEnum`                     | R23-11         | [x] Done  | 18271ddd84 |
-| `InvalidationPolicy`                    | R23-11         | [x] Done  | 1000053d88 |
-| `SenderReceiverInterface`               | R23-11         | [x] Done  | e4e4770fb7 |
-| `Trigger`                               | R23-11         | [x] Done  | 131473204c |
-| `TriggerInterface`                      | R23-11         | [x] Done  | cf9c6ac4cc |
-| `TriggerMapping`                        | R23-11         | [x] Done  | 905c48d323 |
-| `TriggerInterfaceMapping`               | R23-11         | [x] Done  | 49f19e8feb |
-| `IdentCaption`                          | R23-11         | [x] Done  | 2dd2f91845 |
-| `ModeAccessPointIdent`                  | R23-11         | [x] Done  | 918013a6ce |
-| `ModeDeclarationMappingSet`             | R23-11         | [x] Done  | eeec29b637 |
-| `SubElementRef`                         | R23-11         | [x] Done  | 47b3052188 |
-| `TextTableMapping`                      | R23-11         | [x] Done  | be79d7993b |
-| `SubElementMapping`                     | R23-11         | [x] Done  | 5eadca7853 |
-| `FlatInstanceDescriptor`                | R23-11         | [x] Done  | 9db34796eb |
-| `FlatMap`                               | R23-11         | [x] Done  | b66ac23aca |
-| `ProgramminglanguageEnum`               | R23-11         | [x] Done  | be79d7993b |
-| `Compiler`                              | R23-11         | [x] Done  | 3fce597322 |
-| `Linker`                                | R23-11         | [x] Done  | 20003dc3cc |
-| `Code`                                  | R23-11         | [x] Done  | 9f470606b5 |
-| `DependencyOnArtifact`                  | R23-11         | [x] Done  | 25211e56ca |
-| `ResourceConsumption`                   | R23-11         | [x] Done  | 0404020952 |
-| `SwcBswMapping`                         | R23-11         | [x] Done  | 58b2c68a57 |
-| `BuildActionInvocator`                  | R23-11         | [x] Done  | 7008d5e857 |
-| `BuildActionEntity`                     | R23-11         | [x] Done  | d7717e736a |
-| `BuildEngineeringObject`                | R23-11         | [x] Done  | 96d176ed20 |
-| `GenericModelReference`                 | R23-11         | [x] Done  | 1f04a2941b |
-| `BuildActionIoElement`                  | R23-11         | [x] Done  | fea6866859 |
-| `BuildActionEnvironment`                | R23-11         | [x] Done  | 92fc56496f |
-| `BuildAction`                           | R23-11         | [x] Done  | 6c9ef66b40 |
-| `BuildActionManifest`                   | R23-11         | [x] Done  | 2a19a39e4e |
-| `Implementation`                        | R23-11         | [x] Done  | e7dfb875d9 |
+| Class Name                              | Standard / XSD    | Status          | Commit ID  |
+| --------------------------------------- | ----------------- | --------------- | ---------- |
+| `ARObject`                              | R23-11            | [x] Done        | 78ae363c75 |
+| `ARElement`                             | R23-11            | [x] Done        | 61c85fa794 |
+| `ReferenceBase`                         | R23-11            | [x] Done        | 192dfd9467 |
+| `MultilanguageReferrable`               | R23-11            | [x] Done        | 7c7157a02b |
+| `HwPin`                                 | R23-11            | [x] Done        | ff5b0e0865 |
+| `HwPinGroup`                            | R23-11            | [x] Done        | 13ea807cbe |
+| `HwType`                                | R23-11            | [x] Done        | 80b2b9dd8a |
+| `HwElement`                             | R23-11            | [x] Done        | a5a77d03fb |
+| `FirewallRule`                          | R23-11            | [x] Done*       | 00d011d4ad |
+| `PortInterfaceBlueprintMapping`         | R4.1.3            | [x] Done        | aec046b9cc |
+| `PortPrototypeBlueprintMapping`         | R4.1.3            | [x] Done        | f87babf31b |
+| `BlueprintMappingSet`                   | R23-11            | [x] Done        | aec046b9cc |
+| `ConstantSpecificationMappingSet`       | R23-11            | [x] Done        | 8e5acbb2b1 |
+| `StandardNameEnum`                      | R23-11            | [x] Done        | 9a9ffdae8d |
+| `StructuredReq`                         | R23-11            | [x] Done        | d311fc7ce0 |
+| `TraceableText`                         | R23-11            | [x] Done        | 9e80479bda |
+| `Identifiable`                          | R23-11            | [x] Done        | c17bfbf60f |
+| `CollectableElement`                    | R23-11            | [x] Done        | 3b31b7c402 |
+| `PackageableElement`                    | R23-11            | [x] Done        | bb032ddd55 |
+| `ARPackage`                             | R23-11            | [x] Done        | 92542a5907 |
+| `AUTOSAR`                               | R23-11            | [x] Done        | 74f4d3c80a |
+| `FileInfoComment`                       | R23-11            | [x] Done        | c62e1c8943 |
+| `AutoCollectEnum`                       | R23-11            | [x] Done        | 75f4005552 |
+| `Collection`                            | R23-11            | [x] Done        | 75f4005552 |
+| `AtpType`                               | R23-11            | [x] Done        | 451ad38330 |
+| `AtpPrototype`                          | R23-11            | [x] Done        | eb4c4bf308 |
+| `PortPrototype`                         | R23-11            | [x] Done        | 74e4c8242f |
+| `DataPrototype`                         | R23-11            | [x] Done        | 9175595d88 |
+| `ModeDeclarationGroupPrototype`         | R23-11            | [x] Done        | 51f2e1155f |
+| `RootSwCompositionPrototype`            | R23-11            | [x] Done        | 671dfc3835 |
+| `SwComponentPrototype`                  | R23-11            | [x] Done        | ff993a74c8 |
+| `AtpStructureElement`                   | R23-11            | [x] Done        | 5eff088fa5 |
+| `AtpDefinition`                         | R23-11            | [x] Done        | 38eb1e817c |
+| `BlueprintPolicy`                       | R23-11            | [x] Done        | f5f5084e36 |
+| `AtpBlueprint`                          | R23-11            | [x] Done        | 043de7436d |
+| `AtpBlueprintable`                      | R23-11            | [x] Done        | b7cf03094f |
+| `AtpBlueprintMapping`                   | R23-11            | [x] Done        | 493e272da6 |
+| `ApplicationDeferredDataType`           | R23-11            | [x] Done        | abdfbf1d96 |
+| `PortInterfaceMapping`                  | R23-11            | [x] Done        | ca6a372382 |
+| `AutosarDataType`                       | R23-11            | [x] Done        | a5f99df464 |
+| `AbstractImplementationDataType`        | R23-11            | [x] Done        | 9b5379d3e3 |
+| `AbstractImplementationDataTypeElement` | R23-11            | [x] Done        | cabd5469e9 |
+| `DataInterface`                         | R23-11            | [x] Done        | d838fd43f4 |
+| `ParameterInterface`                    | R23-11            | [x] Done        | 6bf99879eb |
+| `NvDataInterface`                       | R23-11            | [x] Done        | 1d666bc11b |
+| `HandleInvalidEnum`                     | R23-11            | [x] Done        | 18271ddd84 |
+| `InvalidationPolicy`                    | R23-11            | [x] Done        | 1000053d88 |
+| `SenderReceiverInterface`               | R23-11            | [x] Done        | e4e4770fb7 |
+| `Trigger`                               | R23-11            | [x] Done        | 131473204c |
+| `TriggerInterface`                      | R23-11            | [x] Done        | cf9c6ac4cc |
+| `TriggerMapping`                        | R23-11            | [x] Done        | 905c48d323 |
+| `TriggerInterfaceMapping`               | R23-11            | [x] Done        | 49f19e8feb |
+| `IdentCaption`                          | R23-11            | [x] Done        | 2dd2f91845 |
+| `ModeAccessPointIdent`                  | R23-11            | [x] Done        | 918013a6ce |
+| `ModeDeclarationMappingSet`             | R23-11            | [x] Done        | eeec29b637 |
+| `SubElementRef`                         | R23-11            | [x] Done        | 47b3052188 |
+| `TextTableMapping`                      | R23-11            | [x] Done        | be79d7993b |
+| `SubElementMapping`                     | R23-11            | [x] Done        | 5eadca7853 |
+| `FlatInstanceDescriptor`                | R23-11            | [x] Done        | 9db34796eb |
+| `FlatMap`                               | R23-11            | [x] Done        | b66ac23aca |
+| `ProgramminglanguageEnum`               | R23-11            | [x] Done        | be79d7993b |
+| `Compiler`                              | R23-11            | [x] Done        | 3fce597322 |
+| `Linker`                                | R23-11            | [x] Done        | 20003dc3cc |
+| `Code`                                  | R23-11            | [x] Done        | 9f470606b5 |
+| `DependencyOnArtifact`                  | R23-11            | [x] Done        | 25211e56ca |
+| `ResourceConsumption`                   | R23-11            | [x] Done        | 0404020952 |
+| `SwcBswMapping`                         | R23-11            | [x] Done        | 58b2c68a57 |
+| `BuildActionInvocator`                  | R23-11            | [x] Done        | 7008d5e857 |
+| `BuildActionEntity`                     | R23-11            | [x] Done        | d7717e736a |
+| `BuildEngineeringObject`                | R23-11            | [x] Done        | 96d176ed20 |
+| `GenericModelReference`                 | R23-11            | [x] Done        | 1f04a2941b |
+| `BuildActionIoElement`                  | R23-11            | [x] Done        | fea6866859 |
+| `BuildActionEnvironment`                | R23-11            | [x] Done        | 92fc56496f |
+| `BuildAction`                           | R23-11            | [x] Done        | 6c9ef66b40 |
+| `BuildActionManifest`                   | R23-11            | [x] Done        | 2a19a39e4e |
+| `Implementation`                        | R23-11            | [x] Done        | e7dfb875d9 |
+| `NetworkLayerRule`                      | R26-11            | [x] Done        | 68f8744c75 |
+| `IcmpRule`                              | R26-11            | [x] Done        | c839e30e0e |
+| `Ipv4Rule`                              | R26-11            | [x] Done        | 817cf1a5de |
+| `Ipv6Rule`                              | R26-11            | [x] Done        | 38bc83357c |
+| `TransportLayerRule`                    | AUTOSAR_00052.xsd | [ ] Implemented | 39d8f23c1d |
+| `TcpRule`                               | AUTOSAR_00052.xsd | [ ] Implemented | 06d3147f65 |
+| `UdpRule`                               | AUTOSAR_00052.xsd | [ ] Implemented | c871945ce1 |
+| `DataLinkLayerRule`                     | AUTOSAR_00052.xsd | [ ] Implemented | e65b8c621c |
+| `PayloadBytePatternRulePart`            | AUTOSAR_00052.xsd | [ ] Implemented | 0cc195ce8e |
+| `PayloadBytePatternRule`                | AUTOSAR_00052.xsd | [ ] Implemented | d77a6727fc |
+| `SomeipProtocolRule`                    | AUTOSAR_00052.xsd | [ ] Implemented | ebb82db445 |
+| `SomeipSdRule`                          | AUTOSAR_00052.xsd | [ ] Implemented | 16c6ec4955 |
+| `DoIpRule`                              | AUTOSAR_00052.xsd | [ ] Implemented | e1ebf1c4c5 |
+| `DdsRule`                               | R26-11            | [ ] Implemented | N/A        |
 
 ## Group2
 
@@ -840,7 +854,7 @@ Status: **16/17** completed
 
 ## Group20
 
-Status: **12/29** completed
+Status: **12/16** completed
 
 | Class Name                         | Standard / XSD    | Status          | Commit ID  |
 | ---------------------------------- | ----------------- | --------------- | ---------- |
@@ -850,13 +864,6 @@ Status: **12/29** completed
 | `CryptoObjectTypeEnum`             | AUTOSAR_00052.xsd | [ ] Implemented | 4ee3d9b33c |
 | `CryptoKeySlotAllowedModification` | AUTOSAR_00052.xsd | [ ] Implemented | 1b9c5d5f92 |
 | `CryptoKeySlotContentAllowedUsage` | AUTOSAR_00052.xsd | [ ] Implemented | 0b871a8e8c |
-| `DataLinkLayerRule`                | AUTOSAR_00052.xsd | [ ] Implemented | e65b8c621c |
-| `NetworkLayerRule`                 | AUTOSAR_00052.xsd | [ ] Implemented | 68f8744c75 |
-| `TransportLayerRule`               | AUTOSAR_00052.xsd | [ ] Implemented | 39d8f23c1d |
-| `PayloadBytePatternRule`           | AUTOSAR_00052.xsd | [ ] Implemented | d77a6727fc |
-| `SomeipProtocolRule`               | AUTOSAR_00052.xsd | [ ] Implemented | ebb82db445 |
-| `SomeipSdRule`                     | AUTOSAR_00052.xsd | [ ] Implemented | 16c6ec4955 |
-| `DoIpRule`                         | AUTOSAR_00052.xsd | [ ] Implemented | e1ebf1c4c5 |
 | `MemorySection`                    | R23-11            | [x] Done        | 6d92ecd979 |
 | `SectionNamePrefix`                | R23-11            | [x] Done        | bc26545b98 |
 | `HardwareConfiguration`            | R23-11            | [x] Done        | 3f0dca5050 |
@@ -867,12 +874,6 @@ Status: **12/29** completed
 | `RoughEstimateStackUsage`          | R23-11            | [x] Done        | 575bb536fe |
 | `WorstCaseStackUsage`              | R23-11            | [x] Done        | 5692e873a3 |
 | `MacAddressString`                 | R23-11            | [x] Done        | 8b633b6dd3 |
-| `PayloadBytePatternRulePart`       | AUTOSAR_00052.xsd | [ ] Implemented | 0cc195ce8e |
-| `TcpRule`                          | AUTOSAR_00052.xsd | [ ] Implemented | 06d3147f65 |
-| `IcmpRule`                         | AUTOSAR_00052.xsd | [ ] Implemented | c839e30e0e |
-| `Ipv4Rule`                         | AUTOSAR_00052.xsd | [ ] Implemented | 817cf1a5de |
-| `Ipv6Rule`                         | AUTOSAR_00052.xsd | [ ] Implemented | 38bc83357c |
-| `UdpRule`                          | AUTOSAR_00052.xsd | [ ] Implemented | c871945ce1 |
 
 ## Group21
 

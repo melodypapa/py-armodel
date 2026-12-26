@@ -11,4 +11,8 @@ class TestNetworkLayerRule:
         assert NetworkLayerRule.__init__.__doc__ is None
 
     def test_class_docstring_is_spec_note_verbatim(self):
-        assert NetworkLayerRule.__doc__.strip() == "Configuration of filter rules on the Network layer Tags: atp.Status=candidate"
+        assert NetworkLayerRule.__doc__.strip() == "Configuration of filter rules on the Network layer"
+
+    def test_no_own_attributes(self):
+        assert set(NetworkLayerRule.__dict__) >= {"__init__", "__doc__", "__module__"}
+        assert not [name for name in NetworkLayerRule.__dict__ if name.startswith(("get", "set", "add", "create"))]

@@ -1,6 +1,6 @@
 """
-Reader tests for the IcmpRule nested child of Ipv4Rule/Ipv6Rule (AUTOSAR_AP_TPS_PlatformModuleDeployment,
-class IcmpRule, AUTOSAR_00052.xsd line 67721 — XSD-only, no own table in repo corpus).
+Reader tests for the IcmpRule nested child of Ipv4Rule/Ipv6Rule (R26-11
+AUTOSAR_AP_TPS_ManifestSpecification Table 12.108, p.720).
 
 The ICMP-RULE element never appears standalone: it is a child of IPV-4-RULE / IPV-6-RULE
 (00052 L74433 / L74973), which wrap the FirewallRule.networkLayerRule choice. Until the

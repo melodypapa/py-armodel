@@ -12,14 +12,14 @@ DESTINATION_NETWORK_MASK_NOTE = "Filter to match packets with the destination IP
 DIFFERENTIATED_SERVICE_CODE_POINT_NOTE = "Filter to match packets with a DSCP value."
 DO_NOT_FRAGMENT_NOTE = "Filter to match packets that have the doNotFragment bit in the Header set."
 EXPLICIT_CONGESTION_NOTIFICATION_NOTE = "Filter to match packets with a ECN code point."
-ICMP_RULE_NOTE = "Configuration of filter rules for ICMP (Internet Control Message Protocol)."
+ICMP_RULE_NOTE = "Configuration of filter rules for ICMP (Internet Control Message Protocol). Tags: atp.Splitkey=icmpRule"
 INTERNET_HEADER_LENGTH_NOTE = "Filter to match packets with a minimum ipv4 header length."
 MORE_FRAGMENTS_NOTE = "Filter to match packets that have the moreFragments flag in the Header set."
 PROTOCOL_NOTE = "Filter to match packets with a IP protocol number ."
 SOURCE_IP_ADDRESS_NOTE = "Filter to match packets with the source IPv4 address."
 SOURCE_NETWORK_MASK_NOTE = "Filter to match packets with the source IPv4 address range. The sourceIpAddress with the sourceNetworkMask defines the IP address range."
-TTL_MAX_NOTE = "Filter to match packets with a maximum ttl value (TimeToLive defines the lifetime of data on the network)."
-TTL_MIN_NOTE = "Filter to match packets with a minimum ttl value (TimeToLive defines the lifetime of data on the network)."
+TTL_MAX_NOTE = "Filter to match packets with a maximum ttl value (TimeTo Live defines the lifetime of data on the network)."
+TTL_MIN_NOTE = "Filter to match packets with a minimum ttl value (TimeTo Live defines the lifetime of data on the network)."
 
 
 def _pos_int(value):
@@ -61,7 +61,7 @@ class TestIpv4Rule:
         assert obj.getTtlMin() is None
 
     def test_class_docstring_is_spec_note_verbatim(self):
-        assert Ipv4Rule.__doc__.strip() == "Configuration of filter rules on IPv4 level. Tags: atp.Status=candidate"
+        assert Ipv4Rule.__doc__.strip() == "Configuration of filter rules on IPv4 level."
 
     def test_docstrings_are_spec_note_verbatim(self):
         assert inspect.cleandoc(Ipv4Rule.getChecksumVerification.__doc__) == CHECKSUM_VERIFICATION_NOTE

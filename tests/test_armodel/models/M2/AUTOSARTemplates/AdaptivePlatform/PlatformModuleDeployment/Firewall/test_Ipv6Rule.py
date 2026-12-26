@@ -7,13 +7,13 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Ip6AddressString, PositiveInteger
 
 DESTINATION_IP_ADDRESS_NOTE = "Filter to match packets with the destination IPv6 address."
-DESTINATION_NETWORK_MASK_NOTE = "Filter to match packets with the destination IPv6 address range. The destinationIpAddress with the destinationNetworkMask defines the MAC address range."
+DESTINATION_NETWORK_MASK_NOTE = "Filter to match packets with the destination IPv6 address range. The destinationIpAddress with the destination NetworkMask defines the MAC address range."
 FLOW_LABEL_NOTE = "Filter to match packets with a defined flow label."
 HOP_LIMIT_NOTE = "Filter to match packets with a minimum hop limit."
-ICMP_RULE_NOTE = "Configuration of filter rules for ICMP (Internet Control Message Protocol)."
+ICMP_RULE_NOTE = "Configuration of filter rules for ICMP (Internet Control Message Protocol). Tags: atp.Splitkey=icmpRule"
 NEXT_HEADER_NOTE = "Filter to match packets with a defined type of an extension header."
 SOURCE_IP_ADDRESS_NOTE = "Filter to match packets with the source IPv6 address."
-SOURCE_NETWORK_MASK_NOTE = "Filter to match packets with the source IPv6 address range. The sourceIpAddress with the sourceNetworkMask defines the IP address range."
+SOURCE_NETWORK_MASK_NOTE = "Filter to match packets with the source IPv6 address range. The sourceIpAddress with the sourceNetwork Mask defines the IP address range."
 TRAFFIC_CLASS_NOTE = "Filter to match packets with a defined traffic class or priority."
 
 
@@ -45,7 +45,7 @@ class TestIpv6Rule:
         assert obj.getTrafficClass() is None
 
     def test_class_docstring_is_spec_note_verbatim(self):
-        assert Ipv6Rule.__doc__.strip() == "Configuration of filter rules on IPv6 level. Tags: atp.Status=candidate"
+        assert Ipv6Rule.__doc__.strip() == "Configuration of filter rules on IPv6 level."
 
     def test_docstrings_are_spec_note_verbatim(self):
         assert inspect.cleandoc(Ipv6Rule.getDestinationIpAddress.__doc__) == DESTINATION_IP_ADDRESS_NOTE

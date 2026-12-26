@@ -32,7 +32,7 @@ class TestIcmpRule:
         assert obj.getType() is None
 
     def test_class_docstring_is_spec_note_verbatim(self):
-        assert IcmpRule.__doc__.strip() == "Configuration of filter rules for ICMP (Internet Control Message Protocol). Tags: atp.Status=candidate"
+        assert IcmpRule.__doc__.strip() == "Configuration of filter rules for ICMP (Internet Control Message Protocol)."
 
     def test_docstrings_are_spec_note_verbatim(self):
         assert inspect.cleandoc(IcmpRule.getChecksumVerification.__doc__) == CHECKSUM_VERIFICATION_NOTE

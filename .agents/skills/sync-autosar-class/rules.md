@@ -900,6 +900,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 42 | Every `write<Cls>` / `set<Cls>` definition in a writer module opens with a leading-newline docstring `"""\nWriter for AUTOSAR versions:\n  - <release>, <release>, ...\n"""` listing every effective release whose XSD declares the class on one 2-space-indented `- ` line | 0030.6 | VERSION-DOC | 6 |
 | 43 | The `# Releases:` checklist line states the releases whose schema declares the class (XSD presence span, FIRST-LAST runs over the release-table spellings) and SPAN verifies it against the schemas | 0042 | SPAN | 7 |
 | 44 | The effective `write<Cls>` is active exactly on the releases whose XSD declares the class — inactive releases resolve to no definition or a static `notImplemented` suppression | 0039.3 | ACTIVATION | 6 |
+| 45 | Writer activation is **additive (opt-in)**: the unsupported base declares `write<Cls>` as a raising `notImplemented` contract stub (no `@abstractmethod`), and **only** the XSD-active release leaves provide the real `write<Cls>` body — never implement in a base and override with suppression stubs in unsupported subclasses | 0039.3 | ADDITIVE | 6 |
 
 **Reading the table:**
 
@@ -3406,7 +3407,7 @@ bottom:
   `DEFAULT_RELEASE` R23-11) — silent for `None`, warning for
   declared-but-unmapped.
 
-### 39.3 XSD-gated writer activation (`ACTIVATION`)
+### 39.3 XSD-gated writer activation (`ACTIVATION`, `ADDITIVE`)
 
 The class's XSD declaration span (Rule 0042) — **not** Python inheritance —
 decides where `write<ClassName>` may live and which releases may activate it.
@@ -3418,10 +3419,32 @@ never be left in the shared `ARXMLWriter` (inherited by legacy writers), and a
 class starting after 4.0.3 placed in `BaseARXMLWriterR4x` needs an explicit
 suppression in `ARXMLWriterR4_0_3` plus one in `BaseARXMLWriterLegacy`.
 No runtime `if release` or per-call XSD scan is used — placement and
-suppression are static in the writer hierarchy.
+suppression are static in the writer hierarchy. An abstract class whose own
+XSD group is an empty `<xsd:sequence/>` owns no element writer; its wrapper
+element is emitted by the aggregator with subtype dispatch, so `ACTIVATION`
+reports an INFO hand-off rather than requiring a `write<Cls>` definition.
+
+**Placement is additive (opt-in), never subtractive.** For a class active on
+only some releases, put the **raising contract stub** in the highest shared
+base that covers the inactive releases (e.g. `ARXMLWriter` for a class starting
+at R22-11), and put the real `write<ClassName>` body **only in the release
+leaves whose XSD declares the class** (R22-11, R23-11, … R26-11). The stub is
+an ordinary
+`def write<ClassName>(self, element, obj): self.notImplemented("Unsupported <ClassName> ...")`
+— with **no** `@abstractmethod` decorator, so every unsupported release leaf stays
+instantiable with zero overrides and `ARXMLWriterFactory` can still create it.
+Never implement the real body in a base and scatter `notImplemented`
+suppression overrides across the unsupported subclasses: the subtractive
+shape hides which releases actually support the class and forces a reader to
+check each leaf. `ADDITIVE` enforces the opt-in shape: a real body in a base
+with suppression stubs below it is a FAIL. (Existing subtractive classes such
+as `FMFeatureModel` are grandfathered until their own re-sync.)
 
 **Mechanical.** `audit_class.py ACTIVATION` resolves the effective writer
 method along each release's MRO and compares it with `_release_span_index()`;
+`ADDITIVE` walks each writer layer's `write<ClassName>` definitions and
+forbids a real body above a suppression stub (the subtractive shape), while
+allowing a raising stub above real leaf bodies (the additive shape).
 `test_base_r4x_methods_match_xsd_span_rule` enforces the R4x placement and
 suppression invariant. Backlog classes still in the shared base are exposed
 as `ACTIVATION` FAILs when audited and are fixed by the same static move.
@@ -3561,6 +3584,14 @@ The decision is one question: does the parent have a real cross-release body?
    `readJ1939NmEcu`) are shared internal helpers, not contracts — outside
    this rule's trigger.
 
+**Exception — additive opt-in activation stub (Rule 0039.3).** When a base
+declares `write<Cls>` as a raising `notImplemented` contract stub and **only**
+the XSD-active release leaves provide the real body, the decorator is
+deliberately omitted: `@abstractmethod` would make the inactive release leaves
+abstract and un-instantiable, breaking `ARXMLWriterFactory`. Such a stub is a
+third, legitimate shape — an *opt-in contract* — and `ABS` does not warn on it
+(`ADDITIVE` validates the shape instead). See Rule 0039.3.
+
 Parser side: the same two shapes govern `read<Cls>`/`get<Cls>`; the raiser is
 the parser's `self.notImplemented` (`abstract_arxml_parser.py:92`). The
 parser release shells (`ARXMLParserR4_3_1`, `ARXMLParserR23_11`) currently
@@ -3569,7 +3600,9 @@ override nothing, so the rule is prospective there.
 **Mechanical.** `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`
 emits `ABS`: a whole-body `notImplemented` stub (or bare body) accessor
 overridden below without `@abstractmethod` **warns** — while the
-`writeModuleConfiguration` backlog remains; `@abstractmethod` without a
+`writeModuleConfiguration` backlog remains — unless the definitions form the
+Rule 0039.3 additive opt-in shape (one raising stub in a base, real bodies only
+in release leaves); `@abstractmethod` without a
 raising body, or with no satisfaction point below it in the ladder, **fails**;
 a union-body parent with a release-leaf override is `ok` (case B).
 Regression tests: `tests/test_scripts/test_audit_class_abs.py`. A conversion
@@ -3613,11 +3646,14 @@ placed between the stamp and the `# Columns:` line:
   `complexType`, `element` **or** `simpleType` — legacy schemas declare
   classes as `<xsd:element>` rather than groups, so all four kinds count.
 - The line is exactly `# Releases: <run>(, <run>)*` — nothing else on the
-  line. A run is `FIRST`, `LAST`, a single release, or `A-B` over the
+  line. A run is `FIRST`, `LAST`, a single release, or `A - B` over the
   release-table spellings (`src/armodel/release.py` `RELEASE_XSD_MAPPINGS`
   keys, `R`-prefixed, oldest→newest); alias directory spellings (`R4.3`,
-  `R2.1`) never appear. Disjoint spans are comma-separated runs. `FIRST` /
-  `LAST` anchor to the oldest / newest release.
+  `R2.1`) never appear. **` - ` (spaced hyphen) is the range separator** —
+  never an unspaced `-`, because release IDs themselves contain `-`
+  (`R22-11-R26-11` is ambiguous, whereas `R22-11 - R26-11` is unambiguous).
+  Disjoint spans are comma-separated runs. `FIRST` / `LAST` anchor to the
+  oldest / newest release.
 - **Unreadable-schema releases are not asserted**: the span is verified only
   over releases whose schema the audit can actually read (34/39 today; e.g.
   `R4.1.0` ships no bundled schema). A run *across* such a release is fine;
