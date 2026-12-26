@@ -50,7 +50,7 @@ class ValidationError(object):
 class ARXMLValidator(object):
     _SCHEMA_PATHS: Dict[str, str] = {
         "autosar.xsd": os.path.join(SCHEMA_DIR, "R3.2.3", "AUTOSAR.xsd"),
-        "autosar_00043.xsd": os.path.join(SCHEMA_DIR, "R4.3", "AUTOSAR_4-3-0.xsd"),
+        "autosar_00043.xsd": os.path.join(SCHEMA_DIR, "R4.3.0", "AUTOSAR_4-3-0.xsd"),
         "autosar_00044.xsd": os.path.join(SCHEMA_DIR, "R4.3.1", "AUTOSAR_00044.xsd"),
         "autosar_00046.xsd": os.path.join(SCHEMA_DIR, "R4.4.0", "AUTOSAR_00046.xsd"),
         "autosar_00047.xsd": os.path.join(SCHEMA_DIR, "R19-03", "AUTOSAR_00047.xsd"),
@@ -78,7 +78,7 @@ class ARXMLValidator(object):
         "autosar_4-1-3.xsd": os.path.join(SCHEMA_DIR, "R4.1.3", "AUTOSAR_4-1-3.xsd"),
         "autosar_4-2-1.xsd": os.path.join(SCHEMA_DIR, "R4.2.1", "AUTOSAR_4-2-1.xsd"),
         "autosar_4-2-2.xsd": os.path.join(SCHEMA_DIR, "R4.2.2", "AUTOSAR_4-2-2.xsd"),
-        "autosar_4-3-0.xsd": os.path.join(SCHEMA_DIR, "R4.3", "AUTOSAR_4-3-0.xsd"),
+        "autosar_4-3-0.xsd": os.path.join(SCHEMA_DIR, "R4.3.0", "AUTOSAR_4-3-0.xsd"),
     }
     _SCHEMA_CACHE: Dict[str, etree.XMLSchema] = {}
     _SCHEMA_NS_CACHE: Dict[str, Optional[str]] = {}

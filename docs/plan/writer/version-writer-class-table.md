@@ -8,7 +8,7 @@ name with hyphens and underscores removed and upper-cased (`CanCluster` matches 
 
 Releases read (36): `2.0`, `2.1.18`, `2.1.20`, `3.0.1`, `3.0.2`, `3.0.3`, `3.0.4`, `3.0.5`, `3.0.6`, `3.0.7`, `3.1.1`, `3.1.2`, `3.1.3`, `3.1.4`, `3.1.5`, `3.2.1`, `3.2.2`, `3.2.3`, `4.0.3`, `4.1.1`, `4.1.2`, `4.1.3`, `4.2.1`, `4.2.2`, `4.3.0`, `4.3.1`, `4.4.0`, `R19-03`, `R19-11`, `R20-11`, `R21-11`, `R22-11`, `R23-11`, `R24-11`, `R25-11`, `R26-11`.
 
-The release of a schema is the one its own header states: `Part of Release` together with `Revision` (`4.2` and `2` make `4.2.2`), or the `Part of ... Release` line of the newer schemas (`CP 4.4.0, AP 18-10` is `4.4.0`, `19-03` is `R19-03`). A schema whose header states no release is named by its folder: `2.0`. Folders whose name differs from the release of the schema they hold: `R2.1.19` holds the `2.1.18` schema, `R3.0.0` holds the `3.0.7` schema, `R3.1` holds the `3.1.5` schema, `R3.2` holds the `3.2.3` schema, `R4.2` holds the `4.2.2` schema, `R4.3` holds the `4.3.0` schema.
+The release of a schema is the one its own header states: `Part of Release` together with `Revision` (`4.2` and `2` make `4.2.2`), or the `Part of ... Release` line of the newer schemas (`CP 4.4.0, AP 18-10` is `4.4.0`, `19-03` is `R19-03`). A schema whose header states no release is named by its folder: `2.0`. Folders whose name differs from the release of the schema they hold: none.
 
 Every release folder of `src/armodel/validation/schemas` is read through its schema without a variant suffix; the
 `_COMPACT`, `_STRICT` and `_PRIMITIVE_TEST` variants declare no class beyond it. `xml.xsd` is the W3C schema of the XML namespace.
@@ -101,7 +101,7 @@ Counts over the support table; the last two columns compare a release with the r
 | Release | Folder | Schema header | Schema | `complexType` | `group` | `simpleType` |
 |---|---|---|---|---:|---:|---:|
 | `2.0` | `R2.0` | — | `autosar.xsd` | 453 | 420 | 88 |
-| `2.1.18` | `R2.1.19` | `Document Version: 2.1.4`, `Part of Release: 2.1`, `Revision: 0018` | `autosar.xsd` | 515 | 454 | 181 |
+| `2.1.18` | `R2.1.18` | `Document Version: 2.1.4`, `Part of Release: 2.1`, `Revision: 0018` | `autosar.xsd` | 515 | 454 | 181 |
 | `2.1.20` | `R2.1.20` | `Document Version: 2.1.5`, `Part of Release: 2.1`, `Revision: 0020` | `autosar.xsd` | 517 | 456 | 181 |
 | `3.0.1` | `R3.0.1` | `Document Version: 3.0.0`, `Part of Release: 3.0`, `Revision: 0001` | `AUTOSAR.xsd` | 527 | 462 | 200 |
 | `3.0.2` | `R3.0.2` | `Document Version: 3.0.1`, `Part of Release: 3.0`, `Revision: 0002` | `AUTOSAR.xsd` | 527 | 462 | 201 |
@@ -109,22 +109,22 @@ Counts over the support table; the last two columns compare a release with the r
 | `3.0.4` | `R3.0.4` | `Document Version: 3.1.0`, `Part of Release: 3.0`, `Revision: 0004` | `AUTOSAR.xsd` | 528 | 614 | 202 |
 | `3.0.5` | `R3.0.5` | `Document Version: 3.1.1`, `Part of Release: 3.0`, `Revision: 0005` | `AUTOSAR.xsd` | 528 | 464 | 202 |
 | `3.0.6` | `R3.0.6` | `Document Version: 3.2.0`, `Part of Release: 3.0`, `Revision: 0006` | `AUTOSAR.xsd` | 536 | 471 | 205 |
-| `3.0.7` | `R3.0.0`, `R3.0.7` | `Document Version: 3.3.0`, `Part of Release: 3.0`, `Revision: 0007` | `AUTOSAR.xsd` | 531 | 466 | 201 |
+| `3.0.7` | `R3.0.7` | `Document Version: 3.3.0`, `Part of Release: 3.0`, `Revision: 0007` | `AUTOSAR.xsd` | 531 | 466 | 201 |
 | `3.1.1` | `R3.1.1` | `Document Version: 3.1.0`, `Part of Release: 3.1`, `Revision: 0001` | `autosar.xsd` | 537 | 473 | 204 |
 | `3.1.2` | `R3.1.2` | `Document Version: 3.2.0`, `Part of Release: 3.1`, `Revision: 0002` | `autosar.xsd` | 538 | 624 | 205 |
 | `3.1.3` | `R3.1.3` | `Document Version: 3.2.1`, `Part of Release: 3.1`, `Revision: 0003` | `autosar.xsd` | 538 | 474 | 205 |
 | `3.1.4` | `R3.1.4` | `Document Version: 3.3.0`, `Part of Release: 3.1`, `Revision: 0004` | `autosar.xsd` | 546 | 481 | 208 |
-| `3.1.5` | `R3.1`, `R3.1.5` | `Document Version: 3.4.0`, `Part of Release: 3.1`, `Revision: 0005` | `AUTOSAR.xsd` | 541 | 476 | 204 |
+| `3.1.5` | `R3.1.5` | `Document Version: 3.4.0`, `Part of Release: 3.1`, `Revision: 0005` | `AUTOSAR.xsd` | 541 | 476 | 204 |
 | `3.2.1` | `R3.2.1` | `Document Version: 3.5.0`, `Part of Release: 3.2`, `Revision: 1` | `AUTOSAR.xsd` | 561 | 502 | 216 |
 | `3.2.2` | `R3.2.2` | `Document Version: 3.6.0`, `Part of Release: 3.2`, `Revision: 0002` | `AUTOSAR.xsd` | 575 | 515 | 221 |
-| `3.2.3` | `R3.2`, `R3.2.3` | `Document Version: 3.7.0`, `Part of Release: 3.2`, `Revision: 0003` | `AUTOSAR.xsd` | 575 | 515 | 220 |
+| `3.2.3` | `R3.2.3` | `Document Version: 3.7.0`, `Part of Release: 3.2`, `Revision: 0003` | `AUTOSAR.xsd` | 575 | 515 | 220 |
 | `4.0.3` | `R4.0.3` | `Document Version: 4.2.1`, `Part of Release: 4.0 (Thu Jan 19 00:00:00 CET 2012)`, `Revision: 3` | `AUTOSAR_4-0-3.xsd` | 855 | 866 | 317 |
 | `4.1.1` | `R4.1.1` | `Document Version: 4.3.0`, `Part of Release: 4.1 (Wed Aug 01 00:00:00 CEST 2012)`, `Revision: 1` | `AUTOSAR_4-1-1.xsd` | 1041 | 1050 | 382 |
 | `4.1.2` | `R4.1.2` | `Document Version: 4.4.0`, `Part of Release: 4.1 (Thu Oct 31 00:00:00 CET 2013)`, `Revision: 2` | `AUTOSAR_4-1-2.xsd` | 1058 | 1059 | 389 |
 | `4.1.3` | `R4.1.3` | `Document Version: 4.5.0`, `Part of Release: 4.1 (Mon Mar 31 00:00:00 CEST 2014)`, `Revision: 3` | `AUTOSAR_4-1-3.xsd` | 1057 | 1057 | 390 |
 | `4.2.1` | `R4.2.1` | `Document Version: 4.6.0`, `Part of Release: 4.2 (Fri Oct 31 00:00:00 CET 2014)`, `Revision: 1` | `AUTOSAR_4-2-1.xsd` | 1285 | 1264 | 507 |
-| `4.2.2` | `R4.2`, `R4.2.2` | `Document Version: 4.6.0`, `Part of Release: 4.2 (Fri Oct 31 00:00:00 CET 2014)`, `Revision: 2` | `AUTOSAR_4-2-2.xsd` | 1297 | 1271 | 516 |
-| `4.3.0` | `R4.3` | `Part of AUTOSAR Release: 4.3.0` | `AUTOSAR_4-3-0.xsd` | 1500 | 1470 | 606 |
+| `4.2.2` | `R4.2.2` | `Document Version: 4.6.0`, `Part of Release: 4.2 (Fri Oct 31 00:00:00 CET 2014)`, `Revision: 2` | `AUTOSAR_4-2-2.xsd` | 1297 | 1271 | 516 |
+| `4.3.0` | `R4.3.0` | `Part of AUTOSAR Release: 4.3.0` | `AUTOSAR_4-3-0.xsd` | 1500 | 1470 | 606 |
 | `4.3.1` | `R4.3.1` | `Part of AUTOSAR Release: 4.3.1` | `AUTOSAR_00044.xsd` | 1697 | 1668 | 682 |
 | `4.4.0` | `R4.4.0` | `Part of AUTOSAR Release: CP 4.4.0, AP 18-10` | `AUTOSAR_00046.xsd` | 1807 | 1774 | 730 |
 | `R19-03` | `R19-03` | `Part of AUTOSAR Release: 19-03` | `AUTOSAR_00047.xsd` | 1860 | 1831 | 742 |

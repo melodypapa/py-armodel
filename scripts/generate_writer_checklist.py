@@ -38,7 +38,10 @@ def _xsd_path(release: str) -> Optional[Path]:
     if path.exists():
         return path
     matches = [candidate for candidate in directory.glob("*.xsd") if candidate.name.lower() == AUTOSARRelease.RELEASE_XSD_MAPPINGS[release].lower()]
-    return matches[0] if matches else None
+    if matches:
+        return matches[0]
+    plain = [candidate for candidate in sorted(directory.glob("*.xsd")) if not candidate.stem.upper().endswith(("_COMPACT", "_STRICT", "_STRICT_COMPACT", "_PRIMITIVE_TEST"))]
+    return plain[0] if len(plain) == 1 else None
 
 
 @functools.lru_cache(maxsize=None)

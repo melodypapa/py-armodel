@@ -12,7 +12,7 @@ from scripts import generate_version_writer_class_table as generator
 XSD_NS = "http://www.w3.org/2001/XMLSchema"
 CLASSIC_RELEASES = ["2.0", "2.1.18", "2.1.20"] + ["3.0.%d" % index for index in range(1, 8)] + ["3.1.%d" % index for index in range(1, 6)] + ["3.2.1", "3.2.2", "3.2.3"]
 #: Folder -> release of the schema it holds, for every folder whose name differs from that release.
-RENAMED = {"R2.1.19": "2.1.18", "R3.0.0": "3.0.7", "R3.1": "3.1.5", "R3.2": "3.2.3", "R4.2": "4.2.2", "R4.3": "4.3.0"}
+RENAMED = {}
 
 
 @pytest.fixture(scope="module")
@@ -165,8 +165,7 @@ def test_a_folder_named_after_another_release_does_not_make_a_release(schemas, r
     assert sorted(held) == sorted(path.name for path in generator.SCHEMAS_ROOT.iterdir() if path.is_dir())
     assert not {folder[1:] for folder in RENAMED} & set(releases)
     assert [item.header for item in schemas if item.release == "2.1.18"] == [("Document Version: 2.1.4", "Part of Release: 2.1", "Revision: 0018")]
-    assert "`R2.1.19` holds the `2.1.18` schema" in document
-    assert "`R3.0.0` holds the `3.0.7` schema" in document
+    assert "Folders whose name differs from the release of the schema they hold: none." in document
 
 
 def test_folders_of_one_release_hold_the_same_schema(schemas):
