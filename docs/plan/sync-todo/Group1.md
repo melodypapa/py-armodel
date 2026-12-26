@@ -28,6 +28,7 @@ Input: `Group 1 — Framework & core, PortInterface basics` of `docs/examples/sy
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
+  - Drift pass 2026-12-26 (commit `003125e17`): `# Releases: R2.0 - LAST` + `writeARObject` docstring `R2.0 - LAST`; `getTagName` checklist row added in source order; `audit_class.py` counts `attributeGroup` declarations in the span (Rule 0042.1) and accepts canonical range runs in `VERSION-DOC` (Rule 0030.6). 9b confirmed by user.
 - [x] `ARElement` (tracker input · R23-11 markdown · AUTOSAR_FO_TPS_GenericStructureTemplate · Table 4.3) — `# Spec verified: R23-11` — commit: 61c85fa7
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
