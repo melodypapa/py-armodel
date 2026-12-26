@@ -138,8 +138,11 @@ class TestBuilderIntegration:
         MODULE._INDEXES.clear()
         assert MODULE._spec_package_rows() == rows
 
-    def test_registry_memoizes_within_process(self, corpus_root):
+    def test_registry_memoizes_within_process(self, corpus_root, monkeypatch):
         first = MODULE._spec_tables()
         assert MODULE._spec_tables() is first
+        merges = []
+        monkeypatch.setattr(MODULE, "_cache_merge", lambda *args: merges.append(args))
         MODULE._INDEXES.clear()
-        assert MODULE._spec_tables() is not first
+        assert MODULE._spec_tables() == first
+        assert merges == []  # served from the cache file, not rebuilt
