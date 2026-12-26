@@ -25,7 +25,7 @@ from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeploymen
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, Ip4AddressString, PositiveInteger
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.base.arxml_writer import ARXMLWriter
-from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r26_11 import ARXMLWriterR26_11
 
 QNS = "http://autosar.org/schema/r4.0"
 
@@ -38,7 +38,7 @@ def reset_autosar():
 
 
 def _make_writer() -> ARXMLWriter:
-    writer = ARXMLWriterR4_0_3.__new__(ARXMLWriterR4_0_3)
+    writer = ARXMLWriterR26_11.__new__(ARXMLWriterR26_11)
     writer.logger = logging.getLogger("test.writer")
     return writer
 

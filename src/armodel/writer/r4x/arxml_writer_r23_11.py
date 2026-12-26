@@ -5,6 +5,7 @@ from typing import Optional, cast
 
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.Firewall import IcmpRule
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SignalBasedCommunication import SignalBasedMethodToISignalTriggeringMapping
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.InternalBehavior import ExecutableEntity
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import (
@@ -120,6 +121,17 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
             self.setOperationInSystemInstanceRef(child_element, "MAPPED-OPERATION-IREF", mapping.getMappedOperationIRef())
             self.setChildElementOptionalRefType(child_element, "REQUEST-GROUP-REF", mapping.getRequestGroupRef())
             self.setChildElementOptionalRefType(child_element, "RESPONSE-GROUP-REF", mapping.getResponseGroupRef())
+
+    def writeIcmpRule(self, element: ET.Element, rule: Optional[IcmpRule]):
+        """
+        Writer for AUTOSAR versions:
+          - R23-11
+        """
+        if rule is not None:
+            self.writeARObject(element, rule)
+            self.setChildElementOptionalBooleanValue(element, "CHECKSUM-VERIFICATION", rule.getChecksumVerification())
+            self.setChildElementOptionalPositiveInteger(element, "CODE", rule.getCode())
+            self.setChildElementOptionalPositiveInteger(element, "TYPE", rule.getType())
 
     # BEGIN GENERATED VERSION OVERRIDES
     def writeCanNmNode(self, element: ET.Element, nm_node: CanNmNode):

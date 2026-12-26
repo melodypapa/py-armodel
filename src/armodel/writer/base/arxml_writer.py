@@ -14,7 +14,6 @@ from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeploymen
     DoIpRule,
     FirewallRule,
     FirewallRuleProps,
-    IcmpRule,
     Ipv4Rule,
     Ipv6Rule,
     PayloadBytePatternRule,
@@ -10481,12 +10480,8 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeUdpRule(self, element: ET.Element, rule: UdpRule):
         self.writeTransportLayerRule(element, rule)
 
-    def writeIcmpRule(self, element: ET.Element, rule: Optional[IcmpRule]):
-        if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalBooleanValue(element, "CHECKSUM-VERIFICATION", rule.getChecksumVerification())
-            self.setChildElementOptionalPositiveInteger(element, "CODE", rule.getCode())
-            self.setChildElementOptionalPositiveInteger(element, "TYPE", rule.getType())
+    def writeIcmpRule(self, element: ET.Element, rule):
+        self.notImplemented("Unsupported IcmpRule in releases before R22-11")
 
     def writeIpv4Rule(self, element: ET.Element, rule: Ipv4Rule):
         self.writeARObject(element, rule)

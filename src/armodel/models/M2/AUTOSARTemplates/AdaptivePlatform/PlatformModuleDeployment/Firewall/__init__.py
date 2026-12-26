@@ -223,19 +223,20 @@ class NetworkLayerRule(ARObject):
 
 
 class IcmpRule(ARObject):
-    """Configuration of filter rules for ICMP (Internet Control Message Protocol). Tags: atp.Status=candidate"""
+    """Configuration of filter rules for ICMP (Internet Control Message Protocol)."""
 
     # IcmpRule method parity checklist:
-    # Spec: AUTOSAR_AP_TPS_PlatformModuleDeployment (AdaptivePlatform), class IcmpRule, AUTOSAR_00052.xsd line 67721 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.108, p.720
+    # Spec verified: R26-11
+    # Releases: R22-11 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getChecksumVerification  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setChecksumVerification  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getCode                  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setCode                  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getType                  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setType                  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getChecksumVerification  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setChecksumVerification  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getCode                  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setCode                  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getType                  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setType                  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
