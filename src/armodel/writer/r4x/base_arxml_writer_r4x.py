@@ -3711,6 +3711,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writeHwCategoryHwAttributeDef(child_element, hw_category)
 
     def writeHwType(self, element: ET.Element, type: HwType):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         self.logger.debug("Write HwType <%s>", type.getShortName())
         child_element = ET.SubElement(element, "HW-TYPE")
         # Matched pair of readHwType: emit the HwDescriptionEntity aggregations too.
