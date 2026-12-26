@@ -241,7 +241,7 @@ class TestWriterReleaseDoc:
 
     def test_matching_release_docstrings_pass(self, monkeypatch):
         release_map = {
-            ("base.py", "writeFoo"): ("4.0.3", "4.1.0", "4.1.1", "4.1.2", "4.1.3", "4.2.1"),
+            ("base.py", "writeFoo"): ("4.0.3", "4.1.1", "4.1.2", "4.1.3", "4.2.1"),
             ("r4_2_2.py", "writeFoo"): ("4.2.2",),
         }
         docs = {

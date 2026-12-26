@@ -2931,7 +2931,7 @@ so the docstring spells the same releases as the class's `# Releases:` line:
     def writeClientServerToSignalGroupMapping(self, element, mapping):
         """
         Writer for AUTOSAR versions:
-          - 4.0.3, 4.1.0, 4.1.1, 4.1.2, 4.1.3, 4.2.1
+          - 4.0.3, 4.1.1, 4.1.2, 4.1.3, 4.2.1
         """
 ```
 
@@ -3356,7 +3356,7 @@ bottom:
 | `AbstractARXMLWriter` (ABC) | `src/armodel/writer/base/abstract_arxml_writer.py` | options processing, `notImplemented()`, the `setChildElementOptional*` primitives |
 | `ARXMLWriter` (abstract — direct instantiation raises `TypeError`) | `src/armodel/writer/base/arxml_writer.py` | `save()`, `_validateDocument()`, every writer method shared across releases, and every method reachable from the shared dispatch chains (`writeARPackageElement`, `writeARPackageElementRest`, `writeDiagnosticElement`) |
 | `BaseARXMLWriterLegacy` / `BaseARXMLWriterR4x` — sibling era bases, both direct children of `ARXMLWriter` | `src/armodel/writer/legacy/base_arxml_writer_legacy.py` / `src/armodel/writer/r4x/base_arxml_writer_r4x.py` | overrides shared by every release of one era (R2.0–R3.2.3 / 4.0.3–latest) |
-| `ARXMLWriterR<release>` leaves | `src/armodel/writer/{legacy,r4x}/arxml_writer_<release>.py` | a **linear inheritance chain** (each release subclass inherits the previous release's leaf: `ARXMLWriterR4_0_3(BaseARXMLWriterR4x)`, `ARXMLWriterR4_1_0(BaseARXMLWriterR4x)`, `ARXMLWriterR4_1_1(ARXMLWriterR4_1_0)`, … `ARXMLWriterR26_11(ARXMLWriterR25_11)`; legacy `ARXMLWriterR2_0(BaseARXMLWriterLegacy)` → … → `ARXMLWriterR3_2_3`), so a real override lives in the earliest release that needs it and later releases inherit it; an empty shell subclass is correct (R24-11, R25-11, R26-11 ship zero overrides) |
+| `ARXMLWriterR<release>` leaves | `src/armodel/writer/{legacy,r4x}/arxml_writer_<release>.py` | a **linear inheritance chain** (each release subclass inherits the previous release's leaf: `ARXMLWriterR4_0_3(BaseARXMLWriterR4x)`, `ARXMLWriterR4_1_1(BaseARXMLWriterR4x)`, `ARXMLWriterR4_1_2(ARXMLWriterR4_1_1)`, … `ARXMLWriterR26_11(ARXMLWriterR25_11)`; legacy `ARXMLWriterR2_0(BaseARXMLWriterLegacy)` → … → `ARXMLWriterR3_2_3`), so a real override lives in the earliest release that needs it and later releases inherit it; an empty shell subclass is correct (R24-11, R25-11, R26-11 ship zero overrides) |
 
 ### 39.1 Placement
 
@@ -3531,7 +3531,8 @@ verification (sample-based, not table-driven — extend deliberately):
 
 Escape hatches: if the XSD genuinely cannot be bundled yet, add the release to
 `RELEASES_WITHOUT_BUNDLED_SCHEMA` **and** `KNOWN_UNVALIDATED_RELEASES` in
-`tests/test_armodel/test_release_tables.py` — currently `{4.1.0}` only. The
+`tests/test_armodel/test_release_tables.py` — currently empty (`frozenset()`), since
+the removed `4.1.0` release is no longer in `RELEASES`. The
 parser side needs nothing: unmapped releases ride the base parser (Rule 0039).
 
 **Mechanical.** steps 1–8 are gated by the named tests; run them before
@@ -3686,11 +3687,11 @@ placed between the stamp and the `# Columns:` line:
   Disjoint spans are comma-separated runs. `FIRST` / `LAST` anchor to the
   oldest / newest release.
 - **Unreadable-schema releases are not asserted**: the span is verified only
-  over releases whose schema the audit can actually read (34/39 today; e.g.
-  `R4.1.0` ships no bundled schema). A run *across* such a release is fine;
-  the derived span's runs therefore break at unreadable releases (the real
-  `SwRecordLayoutV` span above breaks at `R4.1.0` and `R4.3.0`). A
-  *standalone* release the audit cannot read warns as unverifiable.
+  over releases whose schema the audit can actually read (all 36 releases in
+  `RELEASES` have a bundled schema today). A run *across* any unreadable
+  release is fine; the derived span's runs therefore break at unreadable
+  releases when any are present. A *standalone* release the audit cannot read
+  warns as unverifiable.
 
 ### 42.2 Workflow
 

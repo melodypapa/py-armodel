@@ -15,14 +15,12 @@ from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 
 def test_mro_order():
-    from armodel.writer.r4x.arxml_writer_r4_1_0 import ARXMLWriterR4_1_0
     from armodel.writer.r4x.arxml_writer_r4_1_1 import ARXMLWriterR4_1_1
     from armodel.writer.r4x.arxml_writer_r4_3_0 import ARXMLWriterR4_3_0
     from armodel.writer.r4x.arxml_writer_r22_11 import ARXMLWriterR22_11
 
     assert ARXMLWriterR4_0_3.__mro__[:4] == (ARXMLWriterR4_0_3, BaseARXMLWriterR4x, ARXMLWriter, AbstractARXMLWriter)
-    assert ARXMLWriterR4_1_0.__bases__ == (BaseARXMLWriterR4x,)
-    assert ARXMLWriterR4_1_1.__bases__ == (ARXMLWriterR4_1_0,)
+    assert ARXMLWriterR4_1_1.__bases__ == (BaseARXMLWriterR4x,)
     assert ARXMLWriterR4_3_1.__bases__ == (ARXMLWriterR4_3_0,)
     assert ARXMLWriterR23_11.__bases__ == (ARXMLWriterR22_11,)
     for release_writer in (ARXMLWriterR4_3_1, ARXMLWriterR23_11):
