@@ -60,7 +60,7 @@ document = AUTOSAR.getInstance()
 document.setARRelease('R23-11')  # DEFAULT_RELEASE; use the synced release when newer
 ```
 
-Detailed rules live in **`rules.md`** (*Rule 0001*–*Rule 0042*); this skill is self-contained (no external rules document). Each step below points into `rules.md` for the detail — do not re-derive it here.
+Detailed rules live in **`rules.md`** (*Rule 0001*–*Rule 0044*); this skill is self-contained (no external rules document). Each step below points into `rules.md` for the detail — do not re-derive it here.
 
 ## When to use / NOT to use
 
@@ -260,7 +260,7 @@ as each step finishes (*Rule 0018*).
 | **3** | **Implement the model class** | 0001 (§§1.6, 1.8, 1.10), 0003, 0004, 0005, 0008, 0009, 0010, 0011, 0020, 0021, 0022, 0028 | **Green** |
 | 4 | Sync descriptions/comments — **wipe all old docstrings**, rewrite from markdown; add per-literal enum release provenance | 0011, 0012 (§§2–4; the tails rule 0012.2.5.3 keeps a `Tags:` tail verbatim) | — |
 | **5** | **Write the reader/writer round-trip test** | 0006, 0025 | **Red** |
-| **6** | **Update the parser (reader) & writer** | 0001 (§1.7), 0013, 0025, 0027, 0029, 0030, 0031, 0032, 0033, 0034, 0035, 0036, 0037, 0038, 0039, 0040, 0041 | **Green** |
+| **6** | **Update the parser (reader) & writer** | 0001 (§1.7), 0013, 0025, 0027, 0029, 0030, 0031, 0032, 0033, 0034, 0035, 0036, 0037, 0038, 0039, 0040, 0041, 0044 | **Green** |
 | 7 | Update checklist comment (`# Spec:` + `# Releases:` span + rows; **marker deferred to 9b**) | 0002, 0023, 0024, 0042 | — |
 | 8 | Deviations ⇒ no `# Spec verified:` stamp | 0001 (§1.9), 0012 (§1), 0014 | — |
 | 9 | Verify (9a) + confirm (9b) ⇒ **write `# Spec verified:`** | 0006, 0022, 0026 (batch/deferred 9b) | — |
@@ -340,13 +340,9 @@ Rules that apply outside a single step:
   - The writer emits the class's elements in its XSD group's `xsd:sequence` order
     (*Rule 0029*), and a class whose XSD group differs between its synced release and
     the parser/writer base release gets the release-specific parser/writer override
-    (*Rule 0030*). `audit_class.py` also checks `VERSION-ALL` (Rule 0030.5): every
-    release writer's effective `write<Cls>` must not emit an `atp.Status="removed"`
-    member of its own release XSD group, and `VERSION-DOC` (Rule 0030.6): every
-    `write<Cls>` / `set<Cls>` definition opens with a docstring listing every AUTOSAR
-    release whose effective writer resolves to that definition on one indented `- ` line.
-    Additive opt-in (*Rule 0039.3*, `ADDITIVE`): one raising stub in the base covering
-    inactive releases, one real body in the earliest active leaf inherited down the chain.
+    (*Rule 0030*). `audit_class.py` checks `VERSION-ALL` (Rule 0030.5): no release writer emits an `atp.Status="removed"` member; `VERSION-DOC` (Rule 0030.6): every `write<Cls>`/`set<Cls>` docstring lists every AUTOSAR release resolving to it.
+    Additive opt-in (*Rule 0039.3*, `ADDITIVE`): one raising stub in the base covering inactive releases, one real body in the earliest active leaf inherited down the chain.
+    XSD status (*Rule 0044*, `XSD-REMOVED`): `obsolete` → write + one deduped release-bearing warning; `removed` non-empty → raise naming the release (`warning=True` → release-bearing warning); unset writes nothing.
 - **7** — One row per method, source order, all `[x]`, 6-column format below (the last
   column is the per-row `release`). The rows live in **one contiguous block above
   `__init__`** — never as comments inside the constructor, where a `[x]`-everywhere file
@@ -485,7 +481,7 @@ mutator/getter row convention. Full detail: *Rule 0002*.
 
 ## References
 
-- **Rules (self-contained):** `rules.md` in this skill folder — *Rule 0001*–*Rule 0042*;
+- **Rules (self-contained):** `rules.md` in this skill folder — *Rule 0001*–*Rule 0044*;
   its table of contents lists every rule and sub-rule.
 - **Checklist examples:** `checklist-examples.md` in this skill folder.
 - **Audit script help:** `python .agents/skills/sync-autosar-class/audit_class.py --help`
