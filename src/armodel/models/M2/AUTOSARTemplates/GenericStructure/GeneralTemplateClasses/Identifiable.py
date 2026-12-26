@@ -379,8 +379,9 @@ class Identifiable(MultilanguageReferrable, ABC):
     """
 
     # Identifiable method parity checklist:
-    # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.4, p.61 (R23-11)
+    # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.4, p.61
     # Spec verified: R23-11
+    # Releases: R2.0, R2.1.20 - R4.0.3, R4.1.1 - R4.2.2, R4.3.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getAdminData       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -1452,7 +1453,7 @@ class CpSoftwareClusterServiceResource(CpSoftwareClusterResource):
     """Represents a single resource required or provided by a CP Software Cluster which relates to the BSW."""
 
     # CpSoftwareClusterServiceResource method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 11.14, p.904 (R23-11)
+    # Spec: R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 11.14, p.904
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] addResourceNeedsRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -3145,7 +3146,7 @@ class BinaryManifestItemDefinition(Identifiable):
     """
 
     # BinaryManifestItemDefinition method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 11.23, p.920 (R23-11)
+    # Spec: R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 11.23, p.920
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] createAuxiliaryFieldDefinition [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -3310,7 +3311,7 @@ class BinaryManifestItem(BinaryManifestAddressableObject):
     """
 
     # BinaryManifestItem method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 11.22, p.919 (R23-11)
+    # Spec: R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 11.22, p.919
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] createAuxiliaryField  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -3573,7 +3574,7 @@ class BinaryManifestProvideResource(BinaryManifestResource):
     """
 
     # BinaryManifestProvideResource method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 11.18, p.914 (R23-11)
+    # Spec: R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 11.18, p.914
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getNumberOfNotifierSets           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -3642,7 +3643,7 @@ class BinaryManifestRequireResource(BinaryManifestResource):
     """
 
     # BinaryManifestRequireResource method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 11.20, p.916 (R23-11)
+    # Spec: R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 11.20, p.916
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getConnectionIsMandatory  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -3690,7 +3691,7 @@ class BinaryManifestResourceDefinition(Identifiable):
     """
 
     # BinaryManifestResourceDefinition method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 11.21, p.917 (R23-11)
+    # Spec: R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 11.21, p.917
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] createItemDefinition  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -3742,7 +3743,7 @@ class CpSoftwareClusterToResourceMapping(Identifiable):
     """
 
     # CpSoftwareClusterToResourceMapping method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 11.16, p.907 (R23-11)
+    # Spec: R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 11.16, p.907
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__               [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getProviderRef         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -5020,7 +5021,7 @@ class PortElementToCommunicationResourceMapping(Identifiable):
     """
 
     # PortElementToCommunicationResourceMapping method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 11.15, p.905 (R23-11)
+    # Spec: R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 11.15, p.905
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getClientServerOperationIRef        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
