@@ -23,8 +23,9 @@ class SwComponentPrototype(AtpPrototype, VariationPointCapable):
     """
 
     # SwComponentPrototype method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.11, p.77 (R23-11)
+    # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.11, p.77
     # Spec verified: R23-11
+    # Releases: R4.0.3, R4.1.1 - R4.2.2, R4.3.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getTypeTRef       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -102,7 +103,7 @@ class AssemblySwConnector(SwConnector):
     """
 
     # AssemblySwConnector method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.13, p.80 (R23-11)
+    # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.13, p.80
     # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
@@ -175,7 +176,7 @@ class DelegationSwConnector(SwConnector):
     """
 
     # DelegationSwConnector method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.14, p.81 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.14, p.81
     # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
@@ -375,7 +376,7 @@ class CompositionSwComponentType(SwComponentType):
     """
 
     # CompositionSwComponentType method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.10, p.77 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.10, p.77
     # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
