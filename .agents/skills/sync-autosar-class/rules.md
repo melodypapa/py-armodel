@@ -903,7 +903,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 39 | A SHORT-NAME class emitted under multiple wrapper tags keeps keyed `set<Cls>` and uses `read<Cls>Content` (not `read<Cls>`/`get<Cls>`) to fill the factory-created instance | 0038 | — | 5 |
 | 40 | An accessor overridden below a stub/bare parent is a declared contract: the parent carries `@abstractmethod` **with** the raising `notImplemented` body and a satisfaction point exists below it; a union-body parent with a release-leaf or sibling-era override stays concrete (case B) | 0041 | ABS | 6 |
 | 41 | Every supported release writer's effective `write<Cls>` emits only that release's active or `atp.Status="obsolete"` XSD group members (an `atp.Status="removed"` member must raise on a non-empty value with the release in the message, never be emitted; no absent member) | 0030.5, 0044 | VERSION-ALL | 6 |
-| 42 | Every `write<Cls>` / `set<Cls>` definition in a writer module opens with a leading-newline docstring `"""\nWriter for AUTOSAR versions:\n  - <release>, <release>, ...\n"""` listing every effective release whose XSD declares the class on one 2-space-indented `- ` line | 0030.6 | VERSION-DOC | 6 |
+| 42 | Every `write<Cls>` / `set<Cls>` definition in a writer module opens with a leading-newline docstring `"""\nWriter for AUTOSAR versions:\n  - <release>, <release>, ...\n"""` listing every effective release whose XSD declares the class on one 2-space-indented `- ` line (or a canonical Rule 0042 range run covering the same releases) | 0030.6 | VERSION-DOC | 6 |
 | 43 | The `# Releases:` checklist line states the releases whose schema declares the class (XSD presence span, FIRST-LAST runs over the release-table spellings) and SPAN verifies it against the schemas | 0042 | SPAN | 7 |
 | 44 | The effective `write<Cls>` is active exactly on the releases whose XSD declares the class — inactive releases resolve to no definition or a static `notImplemented` suppression | 0039.3 | ACTIVATION | 6 |
 | 45 | Writer activation is **additive (opt-in)** on the linear release chain: the unsupported base declares `write<Cls>` as a raising `notImplemented` contract stub (no `@abstractmethod`), and **one** real `write<Cls>` body lives in the earliest XSD-active release leaf, inherited by later active leaves (later leaves override only for genuine XSD deviations; no duplicate bodies on unchanged groups) — never implement in a base and override with suppression stubs in unsupported subclasses | 0039.3 | ADDITIVE | 6 |
@@ -2938,8 +2938,10 @@ so the docstring spells the same releases as the class's `# Releases:` line:
 The opening newline is required: Black normalizes inline-opening multi-line docstrings and
 strips the 2-space indent before `-`, while a leading-newline docstring keeps it.
 
-Never abbreviate the list as `2.x/3.x` or `4.x`: a base writer can serve many discrete releases
-and a reader must see all of them. The effective releases are resolved through
+Never abbreviate the list with vague family names such as `2.x/3.x` or `4.x`: a base writer can
+serve many discrete releases and a reader must see all of them. A class present in **every**
+release (`ARObject`) may instead spell the canonical Rule 0042 range run (`R2.0 - LAST`), which
+resolves to the same release set. The effective releases are resolved through
 `ARXMLWriterFactory._WRITERS` (the same MRO chain `VERSION-ALL` uses) and intersected with
 the class's XSD declaration span (Rule 0042), so a release leaf lists its own single release
 when the schema declares the class, while a shared base lists only the XSD-active releases
@@ -2951,7 +2953,8 @@ only methods whose base defines a docstring are touched.
 
 `audit_class.py` reports `VERSION-DOC`: for every `write<Cls>` / `set<Cls>` definition in any
 writer module, the raw docstring (base indentation stripped, 2-space `- ` indent preserved) must
-equal `\nWriter for AUTOSAR versions:\n  - ` followed by the comma-separated effective releases.
+equal `\nWriter for AUTOSAR versions:\n  - ` followed by the comma-separated effective releases,
+or a canonical Rule 0042 range run resolving to that same release set.
 A missing or mismatched docstring is a `FAIL`; no definition or an enum is `INFO`.
 
 Regression tests: `tests/test_scripts/test_audit_class_version_override.py::TestWriterReleaseDoc`.
@@ -3669,8 +3672,10 @@ placed between the stamp and the `# Columns:` line:
 
 - **The span is XSD presence**: a release belongs to the span when its schema
   declares the class's UPPER-SNAKE name (`_upper_group_name`) as a `group`,
-  `complexType`, `element` **or** `simpleType` — legacy schemas declare
-  classes as `<xsd:element>` rather than groups, so all four kinds count.
+  `complexType`, `element`, `simpleType` **or** `attributeGroup` — legacy
+  schemas declare classes as `<xsd:element>` rather than groups, and
+  attribute-only classes (`ARObject`) live in an `<xsd:attributeGroup>` from
+  R2.0 onward, so all five kinds count.
 - The line is exactly `# Releases: <run>(, <run>)*` — nothing else on the
   line. A run is `FIRST`, `LAST`, a single release, or `A - B` over the
   release-table spellings (`src/armodel/release.py` `RELEASE_XSD_MAPPINGS`

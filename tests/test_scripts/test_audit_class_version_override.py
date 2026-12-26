@@ -270,6 +270,21 @@ class TestWriterReleaseDoc:
         rows = self._run(monkeypatch, release_map, docs)
         assert any(lvl == "FAIL" and "3.2.3" in msg for lvl, code, msg in rows if code == "VERSION-DOC")
 
+    def test_range_release_docstring_passes(self, monkeypatch):
+        releases = tuple(MODULE._span_checked_releases())
+        release_map = {("base.py", "writeFoo"): releases}
+        docs = {("base.py", "writeFoo"): "\nWriter for AUTOSAR versions:\n  - R2.0 - LAST"}
+        rows = self._run(monkeypatch, release_map, docs)
+        assert not any(lvl == "FAIL" for lvl, _, _ in rows)
+        assert any(lvl == "ok" for lvl, code, _ in rows if code == "VERSION-DOC")
+
+    def test_partial_range_release_docstring_fails(self, monkeypatch):
+        releases = tuple(MODULE._span_checked_releases())
+        release_map = {("base.py", "writeFoo"): releases}
+        docs = {("base.py", "writeFoo"): "\nWriter for AUTOSAR versions:\n  - R23-11 - LAST"}
+        rows = self._run(monkeypatch, release_map, docs)
+        assert any(lvl == "FAIL" for lvl, code, _ in rows if code == "VERSION-DOC")
+
     def test_enum_is_info(self, monkeypatch):
         rows = self._run(monkeypatch, {}, {}, enum=True)
         assert any(lvl == "INFO" and "enum" in msg for lvl, code, msg in rows if code == "VERSION-DOC")

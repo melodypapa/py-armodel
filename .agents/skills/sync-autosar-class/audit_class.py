@@ -1036,7 +1036,7 @@ def check_rows(rep: Report, cls: str, node: ast.ClassDef, blk_lines: Sequence[st
         rep.ok("ROWS", "checklist == methods, %d rows in source order" % len(rows))
 
 
-_DECLARED_NAME_RE = re.compile(r"<(?:[a-z0-9_]+:)?(?:group|complexType|element|simpleType)\b[^>]*\bname=\"([^\"]+)\"")
+_DECLARED_NAME_RE = re.compile(r"<(?:[a-z0-9_]+:)?(?:group|complexType|element|simpleType|attributeGroup)\b[^>]*\bname=\"([^\"]+)\"")
 _REMOVED_MARK = 'atp.Status="removed"'
 _OBSOLETE_MARK = 'atp.Status="obsolete"'
 _QUALIFIED_NAME_RE = re.compile(r'mmt\.qualifiedName="[^"]*\.([A-Za-z0-9_]+)"')
@@ -1051,7 +1051,7 @@ def _xsd_index_in(text: str) -> Dict[str, object]:
     replaces); `types[TYPE]` is `{"base": B}` for a complexContent/extension,
     `{"refs": [...]}` for the direct `x:group` refs of the type's sequence, or
     None when the type has neither; `declared` lists every name a
-    group/complexType/element/simpleType declares. Elements are walked with
+    group/complexType/element/simpleType/attributeGroup declares. Elements are walked with
     `//*` — `.iter()` also yields comment nodes, whose tag is not a string. An
     unparseable schema keeps only the regex-readable declared names.
     """
@@ -1062,7 +1062,7 @@ def _xsd_index_in(text: str) -> Dict[str, object]:
     except Exception:
         return {"groups": {}, "types": {}, "declared": sorted(set(_DECLARED_NAME_RE.findall(text)))}
     ns = {"x": "http://www.w3.org/2001/XMLSchema"}
-    declared = {el.get("name") for el in root.xpath("//*") if etree.QName(el).localname in ("group", "complexType", "element", "simpleType") and el.get("name")}
+    declared = {el.get("name") for el in root.xpath("//*") if etree.QName(el).localname in ("group", "complexType", "element", "simpleType", "attributeGroup") and el.get("name")}
     groups: Dict[str, object] = {}
     for group in root.xpath("//x:group[@name]", namespaces=ns):
         name = str(group.get("name"))
@@ -1173,10 +1173,11 @@ def _xsd_group_has_members(group: str) -> bool:
 @_cached("release_span_index")
 def _release_span_index() -> Dict[str, Set[str]]:
     """{model class: set of releases whose schema declares the class's
-    UPPER-SNAKE name as a group, complexType, element or simpleType}.
+    UPPER-SNAKE name as a group, complexType, element, simpleType or attributeGroup}.
 
-    Legacy schemas declare classes as `<xsd:element>` rather than groups, so
-    all four declaration kinds count (Rule 0042). Read from the persisted
+    Legacy schemas declare classes as `<xsd:element>` rather than groups, and
+    attribute-only classes such as ARObject live in an `<xsd:attributeGroup>`,
+    so all five declaration kinds count (Rule 0042). Read from the persisted
     schema index, so the regex scan of every bundled schema runs once."""
     declared: Dict[str, Set[str]] = {}
     for rel in _span_checked_releases():
@@ -4096,6 +4097,24 @@ def _writer_release_docstring(releases: Sequence[str]) -> str:
     return "\nWriter for AUTOSAR versions:\n  - " + ", ".join(releases)
 
 
+_WRITER_RELEASE_DOC_RE = re.compile(r"^\nWriter for AUTOSAR versions:\n  - (.+)$")
+
+
+def _writer_docstring_release_set(doc: Optional[str]) -> Optional[Set[str]]:
+    """Releases asserted by a writer docstring, accepting compact `FIRST - LAST`
+    range runs (Rule 0030.6 / 0042.1) in addition to the explicit list."""
+    if doc is None:
+        return None
+    m = _WRITER_RELEASE_DOC_RE.match(doc)
+    if not m:
+        return None
+    checked = set(_span_checked_releases())
+    got, unverifiable = _parse_release_runs(m.group(1), checked)
+    if unverifiable or got - set(_span_canonical_releases()):
+        return None
+    return got & checked
+
+
 def _leading_docstring(text: str, node: ast.AST) -> str:
     """A function's leading docstring with the statement's indent removed; ""
     when its body opens with something else."""
@@ -4169,7 +4188,7 @@ def check_writer_release_doc(rep: Report, cls: str, enum: bool, blk_lines: Seque
             continue
         found += 1
         want = _writer_release_docstring(releases)
-        if doc != want:
+        if doc != want and _writer_docstring_release_set(doc) != set(releases):
             problems.append("%s %s: %r (expected %r)" % (path_str, name, doc, want))
     if not found:
         rep.info("VERSION-DOC", "no write%s in any writer module" % cls)
