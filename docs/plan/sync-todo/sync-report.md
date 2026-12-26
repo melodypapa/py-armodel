@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 916 | 46.3% |
+| [x] Done | 917 | 46.4% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 935 | 47.3% |
-| [ ] Implemented | 83 | 4.2% |
+| [ ] Implemented | 82 | 4.1% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 26 | 1.3% |
 
@@ -1194,7 +1194,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `Ipv6FragmentationProps`                                | R23-11               | [ ] Deferred| 772f5b9b2b                               | Group30          |
 | `Ipv6NdpProps`                                          | R23-11               | [ ] Deferred| f3c622bd64                               | Group30          |
 | `Ipv6Props`                                             | R23-11               | [ ] Deferred| 05891c9038                               | Group30          |
-| `Ipv6Rule`                                              | AUTOSAR_00052.xsd    | [ ] Implemented| 38bc83357c                               | Group1           |
+| `Ipv6Rule`                                              | R26-11               | [x] Done    | 38bc83357c                               | Group1           |
 | `Item`                                                  | R23-11               | [x] Done    | cf8b43c369                               | Group9           |
 | `ItemLabelPosEnum`                                      | R23-11               | [x] Done    | b207c8f910                               | Group21          |
 | `J1939Cluster`                                          | R23-11               | [x] Done    | 44a70c3256                               | Group5           |
