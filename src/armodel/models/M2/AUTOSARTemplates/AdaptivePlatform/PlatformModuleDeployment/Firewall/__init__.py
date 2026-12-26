@@ -557,31 +557,32 @@ class Ipv4Rule(NetworkLayerRule):
 
 
 class Ipv6Rule(NetworkLayerRule):
-    """Configuration of filter rules on IPv6 level. Tags: atp.Status=candidate"""
+    """Configuration of filter rules on IPv6 level."""
 
     # Ipv6Rule method parity checklist:
-    # Spec: AUTOSAR_AP_TPS_PlatformModuleDeployment (AdaptivePlatform), class Ipv6Rule, AUTOSAR_00052.xsd line 75007 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.107, p.719
+    # Spec verified: R26-11
+    # Releases: R22-11 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getDestinationIpAddress  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDestinationIpAddress  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDestinationNetworkMask  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDestinationNetworkMask  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getFlowLabel             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setFlowLabel             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getHopLimit              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setHopLimit              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getIcmpRule              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setIcmpRule              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getNextHeader            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setNextHeader            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSourceIpAddress       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSourceIpAddress       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSourceNetworkMask     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSourceNetworkMask     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getTrafficClass          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setTrafficClass          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getDestinationIpAddress  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDestinationIpAddress  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDestinationNetworkMask  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDestinationNetworkMask  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getFlowLabel             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setFlowLabel             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getHopLimit              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setHopLimit              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getIcmpRule              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setIcmpRule              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getNextHeader            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setNextHeader            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSourceIpAddress       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSourceIpAddress       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSourceNetworkMask     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSourceNetworkMask     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getTrafficClass          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setTrafficClass          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
@@ -589,7 +590,7 @@ class Ipv6Rule(NetworkLayerRule):
         # Filter to match packets with the destination IPv6 address.
         self.destinationIpAddress: Optional[Ip6AddressString] = None
 
-        # Filter to match packets with the destination IPv6 address range. The destinationIpAddress with the destinationNetworkMask defines the MAC address range.
+        # Filter to match packets with the destination IPv6 address range. The destinationIpAddress with the destination NetworkMask defines the MAC address range.
         self.destinationNetworkMask: Optional[Ip6AddressString] = None
 
         # Filter to match packets with a defined flow label.
@@ -598,7 +599,7 @@ class Ipv6Rule(NetworkLayerRule):
         # Filter to match packets with a minimum hop limit.
         self.hopLimit: Optional[PositiveInteger] = None
 
-        # Configuration of filter rules for ICMP (Internet Control Message Protocol).
+        # Configuration of filter rules for ICMP (Internet Control Message Protocol). Tags: atp.Splitkey=icmpRule
         self.icmpRule: Optional[IcmpRule] = None
 
         # Filter to match packets with a defined type of an extension header.
@@ -607,7 +608,7 @@ class Ipv6Rule(NetworkLayerRule):
         # Filter to match packets with the source IPv6 address.
         self.sourceIpAddress: Optional[Ip6AddressString] = None
 
-        # Filter to match packets with the source IPv6 address range. The sourceIpAddress with the sourceNetworkMask defines the IP address range.
+        # Filter to match packets with the source IPv6 address range. The sourceIpAddress with the sourceNetwork Mask defines the IP address range.
         self.sourceNetworkMask: Optional[Ip6AddressString] = None
 
         # Filter to match packets with a defined traffic class or priority.
@@ -627,12 +628,12 @@ class Ipv6Rule(NetworkLayerRule):
         return self
 
     def getDestinationNetworkMask(self) -> Optional[Ip6AddressString]:
-        """Filter to match packets with the destination IPv6 address range. The destinationIpAddress with the destinationNetworkMask defines the MAC address range."""
+        """Filter to match packets with the destination IPv6 address range. The destinationIpAddress with the destination NetworkMask defines the MAC address range."""
         return self.destinationNetworkMask
 
     def setDestinationNetworkMask(self, value: Optional[Ip6AddressString]) -> "Ipv6Rule":
         """
-        Filter to match packets with the destination IPv6 address range. The destinationIpAddress with the destinationNetworkMask defines the MAC address range.
+        Filter to match packets with the destination IPv6 address range. The destinationIpAddress with the destination NetworkMask defines the MAC address range.
         A None value is a no-op and does not overwrite an existing destinationNetworkMask.
         """
         if value is not None:
@@ -666,12 +667,12 @@ class Ipv6Rule(NetworkLayerRule):
         return self
 
     def getIcmpRule(self) -> Optional[IcmpRule]:
-        """Configuration of filter rules for ICMP (Internet Control Message Protocol)."""
+        """Configuration of filter rules for ICMP (Internet Control Message Protocol). Tags: atp.Splitkey=icmpRule"""
         return self.icmpRule
 
     def setIcmpRule(self, value: Optional[IcmpRule]) -> "Ipv6Rule":
         """
-        Configuration of filter rules for ICMP (Internet Control Message Protocol).
+        Configuration of filter rules for ICMP (Internet Control Message Protocol). Tags: atp.Splitkey=icmpRule
         A None value is a no-op and does not overwrite an existing icmpRule.
         """
         if value is not None:
@@ -705,12 +706,12 @@ class Ipv6Rule(NetworkLayerRule):
         return self
 
     def getSourceNetworkMask(self) -> Optional[Ip6AddressString]:
-        """Filter to match packets with the source IPv6 address range. The sourceIpAddress with the sourceNetworkMask defines the IP address range."""
+        """Filter to match packets with the source IPv6 address range. The sourceIpAddress with the sourceNetwork Mask defines the IP address range."""
         return self.sourceNetworkMask
 
     def setSourceNetworkMask(self, value: Optional[Ip6AddressString]) -> "Ipv6Rule":
         """
-        Filter to match packets with the source IPv6 address range. The sourceIpAddress with the sourceNetworkMask defines the IP address range.
+        Filter to match packets with the source IPv6 address range. The sourceIpAddress with the sourceNetwork Mask defines the IP address range.
         A None value is a no-op and does not overwrite an existing sourceNetworkMask.
         """
         if value is not None:

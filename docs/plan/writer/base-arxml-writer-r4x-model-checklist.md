@@ -1209,7 +1209,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `FRAGMENTATION-PROPS` | `writeIpv6FragmentationProps()` | `Ipv6FragmentationProps` | R23-11 | R20-11 | correct |
 | `NDP-PROPS` | `writeIpv6NdpProps()` | `Ipv6NdpProps` | R23-11 | R20-11 | correct |
 | `IPV-6-PROPS` | `writeIpv6Props()` | `Ipv6Props` | R23-11 | R20-11 | correct |
-| `DESTINATION-IP-ADDRESS`, `DESTINATION-NETWORK-MASK`, `FLOW-LABEL`, `HOP-LIMIT`, `ICMP-RULE`, `NEXT-HEADER`, `SOURCE-IP-ADDRESS`, `SOURCE-NETWORK-MASK`, `TRAFFIC-CLASS` | `writeIpv6Rule()` | `Ipv6Rule` | R23-11 | 4.2.1 | correct |
+| `DESTINATION-IP-ADDRESS`, `DESTINATION-NETWORK-MASK`, `FLOW-LABEL`, `HOP-LIMIT`, `ICMP-RULE`, `NEXT-HEADER`, `SOURCE-IP-ADDRESS`, `SOURCE-NETWORK-MASK`, `TRAFFIC-CLASS` | `writeIpv6Rule()` | `Ipv6Rule` | R26-11 | 4.2.1 | correct |
 | `J-1939-CLUSTER` | `writeJ1939Cluster()` | `J1939Cluster` | R23-11 | 4.1.1 | correct |
 | `J-1939-CONTROLLER-APPLICATION` | `writeJ1939ControllerApplication()` | `J1939ControllerApplication` | R23-11 | 4.3.1 | correct |
 | `J-1939-CONTROLLER-APPLICATION-TO-J-1939-NM-NODE-MAPPING` | `writeJ1939ControllerApplicationToJ1939NmNodeMapping()` | `J1939ControllerApplicationToJ1939NmNodeMapping` | R23-11 | 4.3.1 | correct |

@@ -1,8 +1,8 @@
 """
-Reader tests for the Ipv6Rule child of FirewallRule (AUTOSAR_AP_TPS_PlatformModuleDeployment,
-class Ipv6Rule, AUTOSAR_00052.xsd line 75007 — XSD-only, no own table in repo corpus).
+Reader tests for the Ipv6Rule child of FirewallRule (R26-11
+AUTOSAR_AP_TPS_ManifestSpecification Table 12.107, p.719).
 
-Covers the FirewallRule.networkLayerRule choice (00052 L59047-59060): the
+Covers the FirewallRule.networkLayerRule choice: the
 NETWORK-LAYER-RULE element wraps a single IPV-6-RULE child carrying the Ipv6Rule members
 DESTINATION-IP-ADDRESS / DESTINATION-NETWORK-MASK / FLOW-LABEL / HOP-LIMIT / ICMP-RULE /
 NEXT-HEADER / SOURCE-IP-ADDRESS / SOURCE-NETWORK-MASK / TRAFFIC-CLASS in XSD order (the
