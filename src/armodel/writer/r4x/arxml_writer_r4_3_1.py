@@ -1265,6 +1265,10 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         self.setChildElementOptionalTimeValue(element, "TIME-LEAP-PAST-THRESHOLD", slave.getTimeLeapPastThreshold())
 
     def writeHwPin(self, parent: ET.Element, hw_pin: HwPin):
+        """
+        Writer for AUTOSAR versions:
+          - R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         if hw_pin is not None:
             child_element = ET.SubElement(parent, "HW-PIN")
             self.writeHwDescriptionEntity(child_element, hw_pin, write_variation_point=False)

@@ -16790,6 +16790,10 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeHwElementHwElementConnections(child_element, hw_element)
 
     def writeHwPin(self, parent: ET.Element, hw_pin: HwPin):
+        """
+        Writer for AUTOSAR versions:
+          - R2.0, R2.1.20, R3.0.0, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3, R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2
+        """
         if hw_pin is not None:
             child_element = ET.SubElement(parent, "HW-PIN")
             # VARIATION-POINT is held back here and emitted last: XSD group HW-PIN
