@@ -1203,7 +1203,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `IPV-4-DHCP-SERVER-CONFIGURATION` | `writeIpv4DhcpServerConfiguration()` | `Ipv4DhcpServerConfiguration` | R23-11 | 4.1.1 | correct |
 | `FRAGMENTATION-PROPS` | `writeIpv4FragmentationProps()` | `Ipv4FragmentationProps` | R23-11 | R20-11 | correct |
 | `IPV-4-PROPS` | `writeIpv4Props()` | `Ipv4Props` | R23-11 | R20-11 | correct |
-| `CHECKSUM-VERIFICATION`, `DESTINATION-IP-ADDRESS`, `DESTINATION-NETWORK-MASK`, `DIFFERENTIATED-SERVICE-CODE-POINT`, `DO-NOT-FRAGMENT`, `EXPLICIT-CONGESTION-NOTIFICATION`, `ICMP-RULE`, `INTERNET-HEADER-LENGTH`, `MORE-FRAGMENTS`, `PROTOCOL`, `SOURCE-IP-ADDRESS`, `SOURCE-NETWORK-MASK`, `TTL-MAX`, `TTL-MIN` | `writeIpv4Rule()` | `Ipv4Rule` | R23-11 | 4.1.1 | correct |
+| `CHECKSUM-VERIFICATION`, `DESTINATION-IP-ADDRESS`, `DESTINATION-NETWORK-MASK`, `DIFFERENTIATED-SERVICE-CODE-POINT`, `DO-NOT-FRAGMENT`, `EXPLICIT-CONGESTION-NOTIFICATION`, `ICMP-RULE`, `INTERNET-HEADER-LENGTH`, `MORE-FRAGMENTS`, `PROTOCOL`, `SOURCE-IP-ADDRESS`, `SOURCE-NETWORK-MASK`, `TTL-MAX`, `TTL-MIN` | `writeIpv4Rule()` | `Ipv4Rule` | R26-11 | 4.1.1 | correct |
 | `IPV-6-CONFIGURATION` | `writeIpv6Configuration()` | `Ipv6Configuration` | R23-11 | 4.1.1 | correct |
 | `IPV-6-DHCP-SERVER-CONFIGURATION` | `writeIpv6DhcpServerConfiguration()` | `Ipv6DhcpServerConfiguration` | R23-11 | 4.1.1 | correct |
 | `FRAGMENTATION-PROPS` | `writeIpv6FragmentationProps()` | `Ipv6FragmentationProps` | R23-11 | R20-11 | correct |

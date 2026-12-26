@@ -1,6 +1,6 @@
 """
-Writer tests for the Ipv4Rule child of FirewallRule (AUTOSAR_AP_TPS_PlatformModuleDeployment,
-class Ipv4Rule, AUTOSAR_00052.xsd line 74485 — XSD-only, no own table in repo corpus).
+Writer tests for the Ipv4Rule child of FirewallRule (R26-11
+AUTOSAR_AP_TPS_ManifestSpecification Table 12.106, p.719).
 
 Checks the FirewallRule.networkLayerRule choice: an Ipv4Rule instance emits
 NETWORK-LAYER-RULE/IPV-4-RULE with its members in XSD order
@@ -9,8 +9,8 @@ DIFFERENTIATED-SERVICE-CODE-POINT → DO-NOT-FRAGMENT → EXPLICIT-CONGESTION-NO
 ICMP-RULE → INTERNET-HEADER-LENGTH → MORE-FRAGMENTS → PROTOCOL → SOURCE-IP-ADDRESS →
 SOURCE-NETWORK-MASK → TTL-MAX → TTL-MIN, the nested ICMP-RULE child carrying
 CHECKSUM-VERIFICATION → CODE → TYPE), a plain abstract NetworkLayerRule keeps the bare
-identity element (fallback), and the write→parse round-trip recovers the Ipv4Rule field
-values.
+identity element (fallback), the write→parse round-trip recovers the Ipv4Rule field
+values, and inactive releases refuse activation (Rule 0039.3).
 
 Round-trip counterpart: tests/test_armodel/parser/test_ipv4_rule.py
 """
@@ -25,6 +25,9 @@ from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeploymen
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, Ip4AddressString, PositiveInteger
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.base.arxml_writer import ARXMLWriter
+from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_2_2 import ARXMLWriterR4_2_2
+from armodel.writer.r4x.arxml_writer_r21_11 import ARXMLWriterR21_11
 from armodel.writer.r4x.arxml_writer_r26_11 import ARXMLWriterR26_11
 
 QNS = "http://autosar.org/schema/r4.0"
@@ -217,3 +220,10 @@ class TestWriteFirewallRuleIpv4Rule:
         assert network_rule.getSourceNetworkMask().getValue() == "255.0.0.0"
         assert network_rule.getTtlMax().getValue() == 64
         assert network_rule.getTtlMin().getValue() == 1
+
+    def test_inactive_releases_refuse_activation(self):
+        ipv4_rule = Ipv4Rule()
+        ipv4_rule.setTtlMax(_pos_int(64))
+        for writer_class in (ARXMLWriterR4_0_3, ARXMLWriterR4_2_2, ARXMLWriterR21_11):
+            with pytest.raises(NotImplementedError, match="Unsupported Ipv4Rule"):
+                writer_class().writeIpv4Rule(ET.Element("IPV-4-RULE"), ipv4_rule)

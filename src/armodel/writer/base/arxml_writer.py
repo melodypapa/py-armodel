@@ -10483,25 +10483,8 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeIcmpRule(self, element: ET.Element, rule):
         self.notImplemented("Unsupported IcmpRule in releases before R22-11")
 
-    def writeIpv4Rule(self, element: ET.Element, rule: Ipv4Rule):
-        self.writeARObject(element, rule)
-        self.setChildElementOptionalBooleanValue(element, "CHECKSUM-VERIFICATION", rule.getChecksumVerification())
-        self.setChildElementOptionalLiteral(element, "DESTINATION-IP-ADDRESS", rule.getDestinationIpAddress())
-        self.setChildElementOptionalLiteral(element, "DESTINATION-NETWORK-MASK", rule.getDestinationNetworkMask())
-        self.setChildElementOptionalPositiveInteger(element, "DIFFERENTIATED-SERVICE-CODE-POINT", cast(Integer, rule.getDifferentiatedServiceCodePoint()))
-        self.setChildElementOptionalBooleanValue(element, "DO-NOT-FRAGMENT", rule.getDoNotFragment())
-        self.setChildElementOptionalPositiveInteger(element, "EXPLICIT-CONGESTION-NOTIFICATION", rule.getExplicitCongestionNotification())
-        icmpRule_value = rule.getIcmpRule()
-        if icmpRule_value is not None:
-            icmp_rule_tag = ET.SubElement(element, "ICMP-RULE")
-            self.writeIcmpRule(icmp_rule_tag, icmpRule_value)
-        self.setChildElementOptionalPositiveInteger(element, "INTERNET-HEADER-LENGTH", rule.getInternetHeaderLength())
-        self.setChildElementOptionalBooleanValue(element, "MORE-FRAGMENTS", rule.getMoreFragments())
-        self.setChildElementOptionalPositiveInteger(element, "PROTOCOL", cast(Integer, rule.getProtocol()))
-        self.setChildElementOptionalLiteral(element, "SOURCE-IP-ADDRESS", rule.getSourceIpAddress())
-        self.setChildElementOptionalLiteral(element, "SOURCE-NETWORK-MASK", rule.getSourceNetworkMask())
-        self.setChildElementOptionalPositiveInteger(element, "TTL-MAX", cast(Integer, rule.getTtlMax()))
-        self.setChildElementOptionalPositiveInteger(element, "TTL-MIN", cast(Integer, rule.getTtlMin()))
+    def writeIpv4Rule(self, element: ET.Element, rule):
+        self.notImplemented("Unsupported Ipv4Rule in releases before R22-11")
 
     def writeIpv6Rule(self, element: ET.Element, rule: Ipv6Rule):
         self.writeARObject(element, rule)

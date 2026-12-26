@@ -1,8 +1,8 @@
 """
-Reader tests for the Ipv4Rule child of FirewallRule (AUTOSAR_AP_TPS_PlatformModuleDeployment,
-class Ipv4Rule, AUTOSAR_00052.xsd line 74485 — XSD-only, no own table in repo corpus).
+Reader tests for the Ipv4Rule child of FirewallRule (R26-11
+AUTOSAR_AP_TPS_ManifestSpecification Table 12.106, p.719).
 
-Covers the FirewallRule.networkLayerRule choice (00052 L59047-59060): the
+Covers the FirewallRule.networkLayerRule choice: the
 NETWORK-LAYER-RULE element wraps a single IPV-4-RULE child carrying the Ipv4Rule members
 CHECKSUM-VERIFICATION / DESTINATION-IP-ADDRESS / DESTINATION-NETWORK-MASK /
 DIFFERENTIATED-SERVICE-CODE-POINT / DO-NOT-FRAGMENT / EXPLICIT-CONGESTION-NOTIFICATION /

@@ -291,41 +291,42 @@ class IcmpRule(ARObject):
 
 
 class Ipv4Rule(NetworkLayerRule):
-    """Configuration of filter rules on IPv4 level. Tags: atp.Status=candidate"""
+    """Configuration of filter rules on IPv4 level."""
 
     # Ipv4Rule method parity checklist:
-    # Spec: AUTOSAR_AP_TPS_PlatformModuleDeployment (AdaptivePlatform), class Ipv4Rule, AUTOSAR_00052.xsd line 74485 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.106, p.719
+    # Spec verified: R26-11
+    # Releases: R22-11 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getChecksumVerification        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setChecksumVerification        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDestinationIpAddress        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDestinationIpAddress        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDestinationNetworkMask      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDestinationNetworkMask      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDifferentiatedServiceCodePoint [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDifferentiatedServiceCodePoint [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDoNotFragment               [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDoNotFragment               [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getExplicitCongestionNotification [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setExplicitCongestionNotification [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getIcmpRule                    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setIcmpRule                    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getInternetHeaderLength        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setInternetHeaderLength        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMoreFragments               [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setMoreFragments               [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getProtocol                    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setProtocol                    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSourceIpAddress             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSourceIpAddress             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSourceNetworkMask           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSourceNetworkMask           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getTtlMax                      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setTtlMax                      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getTtlMin                      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setTtlMin                      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getChecksumVerification        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setChecksumVerification        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDestinationIpAddress        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDestinationIpAddress        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDestinationNetworkMask      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDestinationNetworkMask      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDifferentiatedServiceCodePoint [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDifferentiatedServiceCodePoint [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDoNotFragment               [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDoNotFragment               [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getExplicitCongestionNotification [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setExplicitCongestionNotification [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getIcmpRule                    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setIcmpRule                    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getInternetHeaderLength        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setInternetHeaderLength        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMoreFragments               [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setMoreFragments               [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getProtocol                    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setProtocol                    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSourceIpAddress             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSourceIpAddress             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSourceNetworkMask           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSourceNetworkMask           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getTtlMax                      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setTtlMax                      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getTtlMin                      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setTtlMin                      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
@@ -348,7 +349,7 @@ class Ipv4Rule(NetworkLayerRule):
         # Filter to match packets with a ECN code point.
         self.explicitCongestionNotification: Optional[PositiveInteger] = None
 
-        # Configuration of filter rules for ICMP (Internet Control Message Protocol).
+        # Configuration of filter rules for ICMP (Internet Control Message Protocol). Tags: atp.Splitkey=icmpRule
         self.icmpRule: Optional[IcmpRule] = None
 
         # Filter to match packets with a minimum ipv4 header length.
@@ -366,10 +367,10 @@ class Ipv4Rule(NetworkLayerRule):
         # Filter to match packets with the source IPv4 address range. The sourceIpAddress with the sourceNetworkMask defines the IP address range.
         self.sourceNetworkMask: Optional[Ip4AddressString] = None
 
-        # Filter to match packets with a maximum ttl value (TimeToLive defines the lifetime of data on the network).
+        # Filter to match packets with a maximum ttl value (TimeTo Live defines the lifetime of data on the network).
         self.ttlMax: Optional[PositiveInteger] = None
 
-        # Filter to match packets with a minimum ttl value (TimeToLive defines the lifetime of data on the network).
+        # Filter to match packets with a minimum ttl value (TimeTo Live defines the lifetime of data on the network).
         self.ttlMin: Optional[PositiveInteger] = None
 
     def getChecksumVerification(self) -> Optional[Boolean]:
@@ -451,12 +452,12 @@ class Ipv4Rule(NetworkLayerRule):
         return self
 
     def getIcmpRule(self) -> Optional[IcmpRule]:
-        """Configuration of filter rules for ICMP (Internet Control Message Protocol)."""
+        """Configuration of filter rules for ICMP (Internet Control Message Protocol). Tags: atp.Splitkey=icmpRule"""
         return self.icmpRule
 
     def setIcmpRule(self, value: Optional[IcmpRule]) -> "Ipv4Rule":
         """
-        Configuration of filter rules for ICMP (Internet Control Message Protocol).
+        Configuration of filter rules for ICMP (Internet Control Message Protocol). Tags: atp.Splitkey=icmpRule
         A None value is a no-op and does not overwrite an existing icmpRule.
         """
         if value is not None:
@@ -529,12 +530,12 @@ class Ipv4Rule(NetworkLayerRule):
         return self
 
     def getTtlMax(self) -> Optional[PositiveInteger]:
-        """Filter to match packets with a maximum ttl value (TimeToLive defines the lifetime of data on the network)."""
+        """Filter to match packets with a maximum ttl value (TimeTo Live defines the lifetime of data on the network)."""
         return self.ttlMax
 
     def setTtlMax(self, value: Optional[PositiveInteger]) -> "Ipv4Rule":
         """
-        Filter to match packets with a maximum ttl value (TimeToLive defines the lifetime of data on the network).
+        Filter to match packets with a maximum ttl value (TimeTo Live defines the lifetime of data on the network).
         A None value is a no-op and does not overwrite an existing ttlMax.
         """
         if value is not None:
@@ -542,12 +543,12 @@ class Ipv4Rule(NetworkLayerRule):
         return self
 
     def getTtlMin(self) -> Optional[PositiveInteger]:
-        """Filter to match packets with a minimum ttl value (TimeToLive defines the lifetime of data on the network)."""
+        """Filter to match packets with a minimum ttl value (TimeTo Live defines the lifetime of data on the network)."""
         return self.ttlMin
 
     def setTtlMin(self, value: Optional[PositiveInteger]) -> "Ipv4Rule":
         """
-        Filter to match packets with a minimum ttl value (TimeToLive defines the lifetime of data on the network).
+        Filter to match packets with a minimum ttl value (TimeTo Live defines the lifetime of data on the network).
         A None value is a no-op and does not overwrite an existing ttlMin.
         """
         if value is not None:
