@@ -15,7 +15,9 @@ def test_committed_checklist_matches_current_state():
 
 
 def test_build_rows_is_deterministic():
-    assert generator.build_rows() == generator.build_rows()
+    cached = generator.build_rows()
+    generator.build_rows.cache_clear()
+    assert cached == generator.build_rows()
 
 
 def test_every_writer_method_has_a_row():

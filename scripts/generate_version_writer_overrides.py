@@ -882,6 +882,7 @@ def _merge_imports(text: str, needed: Set[str], path: Path) -> str:
     return "\n".join(lines[:merge_at] + replacement + lines[end + 1 :]) + "\n"
 
 
+@functools.lru_cache(maxsize=1)
 def build_all() -> Dict[str, str]:
     overrides = compute_overrides()
     audit = _audit_module()

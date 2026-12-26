@@ -34,7 +34,9 @@ def test_base_functions_cover_the_r4x_base_file():
 
 
 def test_generation_is_deterministic():
-    assert generator.build_all() == generator.build_all()
+    cached = generator.build_all()
+    generator.build_all.cache_clear()
+    assert cached == generator.build_all()
 
 
 def test_inline_helper_evaluates_call_arguments_once():
