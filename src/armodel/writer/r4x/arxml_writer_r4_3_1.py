@@ -499,6 +499,10 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
             self.setChildElementOptionalRefType(child_element, "RESPONSE-GROUP-REF", mapping.getResponseGroupRef())
 
     def writeCollection(self, element: ET.Element, collection: Collection):
+        """
+        Writer for AUTOSAR versions:
+          - R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         if collection is not None:
             child_element = ET.SubElement(element, "COLLECTION")
             self.writeIdentifiable(child_element, collection)

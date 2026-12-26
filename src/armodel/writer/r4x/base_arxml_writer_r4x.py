@@ -3811,6 +3811,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.setChildElementOptionalRefType(element, "DERIVED-OBJECT-REF", blueprint_map.getDerivedObjectRef())
 
     def writeCollection(self, element: ET.Element, collection: Collection):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2
+        """
         if collection is not None:
             child_element = ET.SubElement(element, "COLLECTION")
             self.writeIdentifiable(child_element, collection)
