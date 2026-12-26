@@ -2,7 +2,6 @@ from armodel.writer.base.arxml_writer import ARXMLWriter
 from armodel.writer.legacy.arxml_writer_r2_0 import ARXMLWriterR2_0
 from armodel.writer.legacy.arxml_writer_r2_1_18 import ARXMLWriterR2_1_18
 from armodel.writer.legacy.arxml_writer_r2_1_20 import ARXMLWriterR2_1_20
-from armodel.writer.legacy.arxml_writer_r3_0_0 import ARXMLWriterR3_0_0
 from armodel.writer.legacy.arxml_writer_r3_0_1 import ARXMLWriterR3_0_1
 from armodel.writer.legacy.arxml_writer_r3_0_2 import ARXMLWriterR3_0_2
 from armodel.writer.legacy.arxml_writer_r3_0_3 import ARXMLWriterR3_0_3
@@ -42,7 +41,6 @@ __all__ = [
     "ARXMLWriterR2_0",
     "ARXMLWriterR2_1_18",
     "ARXMLWriterR2_1_20",
-    "ARXMLWriterR3_0_0",
     "ARXMLWriterR3_0_1",
     "ARXMLWriterR3_0_2",
     "ARXMLWriterR3_0_3",
