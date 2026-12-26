@@ -9,7 +9,7 @@ Column `Standard / XSD` = the AUTOSAR standard version (e.g. `R23-11`) to synchr
 
 ## Group1
 
-Status: **77/90** completed
+Status: **78/90** completed
 
 | Class Name                              | Standard / XSD    | Status          | Commit ID  |
 | --------------------------------------- | ----------------- | --------------- | ---------- |
@@ -90,7 +90,7 @@ Status: **77/90** completed
 | `BuildActionManifest`                   | R23-11            | [x] Done        | 2a19a39e4e |
 | `Implementation`                        | R23-11            | [x] Done        | e7dfb875d9 |
 | `NetworkLayerRule`                      | R26-11            | [x] Done        | 68f8744c75 |
-| `IcmpRule`                              | AUTOSAR_00052.xsd | [ ] Implemented | c839e30e0e |
+| `IcmpRule`                              | R26-11            | [x] Done        | c839e30e0e |
 | `Ipv4Rule`                              | AUTOSAR_00052.xsd | [ ] Implemented | 817cf1a5de |
 | `Ipv6Rule`                              | AUTOSAR_00052.xsd | [ ] Implemented | 38bc83357c |
 | `TransportLayerRule`                    | AUTOSAR_00052.xsd | [ ] Implemented | 39d8f23c1d |

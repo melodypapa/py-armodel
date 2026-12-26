@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 914 | 46.2% |
+| [x] Done | 915 | 46.3% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 935 | 47.3% |
-| [ ] Implemented | 85 | 4.3% |
+| [ ] Implemented | 84 | 4.2% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 26 | 1.3% |
 
@@ -1124,7 +1124,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ISignalToIPduMapping`                                  | R23-11               | [x] Deferred| 036440b90e                               | Group31          |
 | `ISignalTriggering`                                     | R23-11               | [x] Deferred| 96695d8a34                               | Group31          |
 | `ISignalTypeEnum`                                       | R23-11               | [x] Deferred| 3bf0b50440                               | Group31          |
-| `IcmpRule`                                              | AUTOSAR_00052.xsd    | [ ] Implemented| c839e30e0e                               | Group1           |
+| `IcmpRule`                                              | R26-11               | [x] Done    | c839e30e0e                               | Group1           |
 | `IdentCaption`                                          | R23-11               | [x] Done    | 2dd2f91845                               | Group1           |
 | `Identifiable`                                          | R23-11               | [x] Done    | c17bfbf60f                               | Group1           |
 | `Identifier`                                            | R23-11               | [x] Done    | 6336d00e15                               | Group21          |
