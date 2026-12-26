@@ -2133,8 +2133,13 @@ def _xsd_text(release: Optional[str] = None) -> str:
     return read(_REPO_ROOT / path) if path is not None and (_REPO_ROOT / path).exists() else ""
 
 
+_XSD_GROUP_OVERRIDES = {"Ipv4Rule": "IPV-4-RULE", "Ipv6Rule": "IPV-6-RULE"}
+
+
 def _upper_group_name(cls: str) -> str:
     """UPPER-SNAKE XSD group name for a class name (`DiagnosticJ1939Spn` → `DIAGNOSTIC-J-1939-SPN`)."""
+    if cls in _XSD_GROUP_OVERRIDES:
+        return _XSD_GROUP_OVERRIDES[cls]
     name = re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "-", cls)
     name = re.sub(r"(?<=[A-Z])(?=[0-9])", "-", name)
     return name.upper()
@@ -2364,7 +2369,14 @@ def _child_object_tags(body: Sequence[str], container: Optional[str], lookup: Ca
 
 
 def _emitted_tags(
-    method: str, cls: str, depth: int = 0, seen: Optional[Set[str]] = None, container: Optional[str] = None, lookup: Optional[Callable[[str], List[str]]] = None, include_children: bool = False
+    method: str,
+    cls: str,
+    depth: int = 0,
+    seen: Optional[Set[str]] = None,
+    container: Optional[str] = None,
+    lookup: Optional[Callable[[str], List[str]]] = None,
+    include_children: bool = False,
+    force_unscoped: bool = False,
 ) -> List[str]:
     """Literal XML tag names emitted directly on the class element, in source order.
 
@@ -2380,7 +2392,7 @@ def _emitted_tags(
     body = (lookup or _writer_method_body)(method)
     if not body:
         return []
-    if container is None:
+    if container is None and not force_unscoped:
         if depth == 0:
             container = _class_element_var(body)
         else:
@@ -2389,7 +2401,10 @@ def _emitted_tags(
     out: List[str] = []
     creation_index = -1
     if depth == 0:
-        creation_index = next((i for i, line in enumerate(body) if re.match(r"\s*\w+\s*=\s*ET\.SubElement\(", line)), -1)
+        creation_index = next(
+            (i for i, line in enumerate(body) if (m := re.match(r"\s*(\w+)\s*=\s*ET\.SubElement\(", line)) and (container is None or m.group(1) == container)),
+            -1,
+        )
     for i, line in enumerate(body):
         if i == creation_index or line.lstrip().startswith("#"):
             continue
@@ -2409,6 +2424,10 @@ def _emitted_tags(
                 out.extend(_emitted_tags(m.group(1), cls, depth + 1, seen, container, lookup, include_children))
     if include_children:
         out.extend(_child_object_tags(body, container, lookup or _writer_method_body))
+    if depth == 0 and len(out) < 2 and container is not None:
+        # A caller-created class element with a nested ET.SubElement assignment
+        # can make _class_element_var pick the child's variable; retry unscoped.
+        return _emitted_tags(method, cls, depth, set(), None, lookup, include_children, force_unscoped=True)
     return out
 
 
