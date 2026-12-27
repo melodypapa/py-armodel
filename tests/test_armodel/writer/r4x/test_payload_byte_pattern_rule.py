@@ -156,3 +156,9 @@ class TestWriteFirewallRulePayloadBytePatternRule:
         for writer_class in (ARXMLWriterR4_0_3, ARXMLWriterR4_2_2, ARXMLWriterR21_11):
             with pytest.raises(NotImplementedError, match="Unsupported PayloadBytePatternRulePart"):
                 writer_class().writePayloadBytePatternRulePart(ET.Element("PAYLOAD-BYTE-PATTERN-RULE-PART"), part)
+
+    def test_inactive_releases_refuse_activation_for_payload_rule(self):
+        payload_rule = PayloadBytePatternRule()
+        for writer_class in (ARXMLWriterR4_0_3, ARXMLWriterR4_2_2, ARXMLWriterR21_11):
+            with pytest.raises(NotImplementedError, match="Unsupported PayloadBytePatternRule in releases"):
+                writer_class().writePayloadBytePatternRule(ET.Element("PAYLOAD-BYTE-PATTERN-RULE"), payload_rule)

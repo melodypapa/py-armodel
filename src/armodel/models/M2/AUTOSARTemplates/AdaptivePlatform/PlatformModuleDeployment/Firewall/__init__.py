@@ -783,25 +783,26 @@ class PayloadBytePatternRulePart(ARObject):
 
 
 class PayloadBytePatternRule(ARObject):
-    """Configuration of a generic firewall rule that defines the individual bytes of a message that shall match. Tags: atp.Status=candidate"""
+    """Configuration of a generic firewall rule that defines the individual bytes of a message that shall match."""
 
     # PayloadBytePatternRule method parity checklist:
-    # Spec: AUTOSAR_AP_TPS_PlatformModuleDeployment (AdaptivePlatform), class PayloadBytePatternRule, AUTOSAR_00052.xsd line 88473 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.112, p.721
+    # Spec verified: R26-11
+    # Releases: R22-11 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addPayloadBytePatternRulePart  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getPayloadBytePatternRuleParts [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] __init__                       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] addPayloadBytePatternRulePart  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getPayloadBytePatternRuleParts [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # Configuration of bytes in the message,
+        # Configuration of bytes in the message, Tags: atp.Splitkey=payloadBytePatternRulePart
         self.payloadBytePatternRuleParts: List[PayloadBytePatternRulePart] = []
 
     def addPayloadBytePatternRulePart(self, value: Optional[PayloadBytePatternRulePart]) -> "PayloadBytePatternRule":
         """
-        Configuration of bytes in the message,
+        Configuration of bytes in the message, Tags: atp.Splitkey=payloadBytePatternRulePart
         A None value is a no-op and does not overwrite an existing payloadBytePatternRulePart.
         """
         if value is not None:
@@ -809,7 +810,7 @@ class PayloadBytePatternRule(ARObject):
         return self
 
     def getPayloadBytePatternRuleParts(self) -> List[PayloadBytePatternRulePart]:
-        """Configuration of bytes in the message,"""
+        """Configuration of bytes in the message, Tags: atp.Splitkey=payloadBytePatternRulePart"""
         return self.payloadBytePatternRuleParts
 
 

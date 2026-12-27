@@ -8,6 +8,7 @@ from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeploymen
     IcmpRule,
     Ipv4Rule,
     Ipv6Rule,
+    PayloadBytePatternRule,
     PayloadBytePatternRulePart,
     TcpRule,
     TransportLayerRule,
@@ -164,6 +165,20 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
             self.setChildElementOptionalMacAddressString(element, "SOURCE-MAC-ADDRESS-MASK", rule.getSourceMacAddressMask())
             self.setChildElementOptionalPositiveInteger(element, "VLAN-ID", rule.getVlanId())
             self.setChildElementOptionalPositiveInteger(element, "VLAN-PRIORITY", rule.getVlanPriority())
+
+    def writePayloadBytePatternRule(self, element: ET.Element, payload_rule: Optional[PayloadBytePatternRule]):
+        """
+        Writer for AUTOSAR versions:
+          - R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        if payload_rule is not None:
+            self.writeARObject(element, payload_rule)
+            parts = payload_rule.getPayloadBytePatternRuleParts()
+            if len(parts) > 0:
+                parts_tag = ET.SubElement(element, "PAYLOAD-BYTE-PATTERN-RULE-PARTS")
+                for part in parts:
+                    part_tag = ET.SubElement(parts_tag, "PAYLOAD-BYTE-PATTERN-RULE-PART")
+                    self.writePayloadBytePatternRulePart(part_tag, part)
 
     def writePayloadBytePatternRulePart(self, element: ET.Element, part: Optional[PayloadBytePatternRulePart]):
         """

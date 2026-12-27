@@ -10405,13 +10405,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.notImplemented("Unsupported DataLinkLayerRule in releases before R22-11")
 
     def writePayloadBytePatternRule(self, element: ET.Element, payload_rule: PayloadBytePatternRule):
-        self.writeARObject(element, payload_rule)
-        parts = payload_rule.getPayloadBytePatternRuleParts()
-        if len(parts) > 0:
-            parts_tag = ET.SubElement(element, "PAYLOAD-BYTE-PATTERN-RULE-PARTS")
-            for part in parts:
-                part_tag = ET.SubElement(parts_tag, "PAYLOAD-BYTE-PATTERN-RULE-PART")
-                self.writePayloadBytePatternRulePart(part_tag, part)
+        self.notImplemented("Unsupported PayloadBytePatternRule in releases before R22-11")
 
     def writePayloadBytePatternRulePart(self, element: ET.Element, part: PayloadBytePatternRulePart):
         self.notImplemented("Unsupported PayloadBytePatternRulePart in releases before R22-11")

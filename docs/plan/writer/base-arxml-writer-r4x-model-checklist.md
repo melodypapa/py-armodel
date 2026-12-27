@@ -1434,7 +1434,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `INSTANTIATION-DATA-DEF-PROPSS` | `writeParameterSwComponentTypeInstantiationDataDefProps()` | `ParameterSwComponentType` | — | 4.0.3 | correct |
 | `DEFINITION-REF` | `writeParameterValue()` | `ParameterValue` | R3.2.3 | 2.0 | correct |
 | `PASS-THROUGH-SW-CONNECTOR` | `writePassThroughSwConnector()` | `PassThroughSwConnector` | R23-11 | 4.1.1 | correct |
-| `PAYLOAD-BYTE-PATTERN-RULE-PARTS` | `writePayloadBytePatternRule()` | `PayloadBytePatternRule` | R23-11 | R22-11 | correct |
+| `PAYLOAD-BYTE-PATTERN-RULE-PARTS` | `writePayloadBytePatternRule()` | `PayloadBytePatternRule` | R26-11 | R22-11 | correct |
 | `OFFSET`, `VALUE` | `writePayloadBytePatternRulePart()` | `PayloadBytePatternRulePart` | R26-11 | 2.0 | correct |
 | `HAS-DYNAMIC-LENGTH`, `LENGTH` | `writePdu()` | `Pdu` | R23-11 | 3.0.1 | correct |
 | `PDU-ACTIVATION-ROUTING-GROUP` | `writePduActivationRoutingGroup()` | `PduActivationRoutingGroup` | R23-11 | R19-11 | correct |
