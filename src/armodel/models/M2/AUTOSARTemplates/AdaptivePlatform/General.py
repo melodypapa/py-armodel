@@ -1,7 +1,7 @@
 """SomethingInExecutableInstanceRef package classes (AdaptivePlatform General).
 
-XSD-only concrete instance refs. Kept in a separate module to avoid the ARPackage
-import cycle; re-exported from ARPackage's lazy bottom-import block.
+Kept in a separate module to avoid the ARPackage import cycle; re-exported from
+ARPackage's lazy bottom-import block.
 """
 
 from __future__ import annotations
@@ -14,73 +14,75 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 
 class RPortPrototypeInExecutableInstanceRef(AtpInstanceRef):
     """
-    This instanceRef identifies the RPortPrototype on which the service shall be found.
+    This Class is only used by the AUTOSAR Adaptive Platform.
     """
 
     # RPortPrototypeInExecutableInstanceRef method parity checklist:
-    # Spec: AUTOSAR_00052.xsd, complexType R-PORT-PROTOTYPE-IN-EXECUTABLE-INSTANCE-REF line 95350 (XSD-only; last live release R22-11)
+    # Spec: AUTOSAR_AP_TPS_ManifestSpecification.pdf (R26-11), Table D.12, p.1036
+    # Spec verified: R26-11
+    # Releases: R4.3.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R22-11
-    # [x] getContextRootSwComponentPrototype [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R22-11
-    # [x] setContextRootSwComponentPrototype [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R22-11
-    # [x] addContextComponentPrototype      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R22-11
-    # [x] getContextComponentPrototypes     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R22-11
-    # [x] getTargetRPortPrototype           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R22-11
-    # [x] setTargetRPortPrototype           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R22-11
+    # [x] __init__                          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getContextComponentPrototypeRefs  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addContextComponentPrototypeRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getContextRootSwComponentPrototypeRef [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setContextRootSwComponentPrototypeRef [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getTargetRPortPrototypeRef        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setTargetRPortPrototypeRef        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # This instanceRef identifies the RPortPrototype on which the service shall be found.
-        self.contextRootSwComponentPrototype: Optional[RefType] = None
+        # Stereotypes: atpUriDef Tags: xml.sequenceOffset=20
+        self.contextComponentPrototypeRefs: List[RefType] = []
 
-        # This instanceRef identifies the RPortPrototype on which the service shall be found.
-        self.contextComponentPrototypes: List[RefType] = []
+        # Stereotypes: atpUriDef Tags: xml.sequenceOffset=10
+        self.contextRootSwComponentPrototypeRef: Optional[RefType] = None
 
-        # This instanceRef identifies the RPortPrototype on which the service shall be found.
-        self.targetRPortPrototype: Optional[RefType] = None
+        # Stereotypes: atpUriDef Tags: xml.sequenceOffset=30
+        self.targetRPortPrototypeRef: Optional[RefType] = None
 
-    def getContextRootSwComponentPrototype(self) -> Optional[RefType]:
+    def getContextComponentPrototypeRefs(self) -> List[RefType]:
         """
-        This instanceRef identifies the RPortPrototype on which the service shall be found.
+        Stereotypes: atpUriDef Tags: xml.sequenceOffset=20
         """
-        return self.contextRootSwComponentPrototype
+        return self.contextComponentPrototypeRefs
 
-    def setContextRootSwComponentPrototype(self, value: Optional[RefType]) -> RPortPrototypeInExecutableInstanceRef:
+    def addContextComponentPrototypeRef(self, value: Optional[RefType]) -> RPortPrototypeInExecutableInstanceRef:
         """
-        This instanceRef identifies the RPortPrototype on which the service shall be found.
-        A None value is a no-op and does not overwrite an existing contextRootSwComponentPrototype.
-        """
-        if value is not None:
-            self.contextRootSwComponentPrototype = value
-        return self
-
-    def addContextComponentPrototype(self, value: Optional[RefType]) -> RPortPrototypeInExecutableInstanceRef:
-        """
-        This instanceRef identifies the RPortPrototype on which the service shall be found.
+        Stereotypes: atpUriDef Tags: xml.sequenceOffset=20
         A None value is a no-op and does not append anything.
         """
         if value is not None:
-            self.contextComponentPrototypes.append(value)
+            self.contextComponentPrototypeRefs.append(value)
         return self
 
-    def getContextComponentPrototypes(self) -> List[RefType]:
+    def getContextRootSwComponentPrototypeRef(self) -> Optional[RefType]:
         """
-        This instanceRef identifies the RPortPrototype on which the service shall be found.
+        Stereotypes: atpUriDef Tags: xml.sequenceOffset=10
         """
-        return self.contextComponentPrototypes
+        return self.contextRootSwComponentPrototypeRef
 
-    def getTargetRPortPrototype(self) -> Optional[RefType]:
+    def setContextRootSwComponentPrototypeRef(self, value: Optional[RefType]) -> RPortPrototypeInExecutableInstanceRef:
         """
-        This instanceRef identifies the RPortPrototype on which the service shall be found.
-        """
-        return self.targetRPortPrototype
-
-    def setTargetRPortPrototype(self, value: Optional[RefType]) -> RPortPrototypeInExecutableInstanceRef:
-        """
-        This instanceRef identifies the RPortPrototype on which the service shall be found.
-        A None value is a no-op and does not overwrite an existing targetRPortPrototype.
+        Stereotypes: atpUriDef Tags: xml.sequenceOffset=10
+        A None value is a no-op and does not overwrite an existing contextRootSwComponentPrototypeRef.
         """
         if value is not None:
-            self.targetRPortPrototype = value
+            self.contextRootSwComponentPrototypeRef = value
+        return self
+
+    def getTargetRPortPrototypeRef(self) -> Optional[RefType]:
+        """
+        Stereotypes: atpUriDef Tags: xml.sequenceOffset=30
+        """
+        return self.targetRPortPrototypeRef
+
+    def setTargetRPortPrototypeRef(self, value: Optional[RefType]) -> RPortPrototypeInExecutableInstanceRef:
+        """
+        Stereotypes: atpUriDef Tags: xml.sequenceOffset=30
+        A None value is a no-op and does not overwrite an existing targetRPortPrototypeRef.
+        """
+        if value is not None:
+            self.targetRPortPrototypeRef = value
         return self

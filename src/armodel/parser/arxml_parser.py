@@ -3165,10 +3165,10 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readRPortPrototypeInExecutableInstanceRef(self, element: ET.Element, instance_ref: RPortPrototypeInExecutableInstanceRef):
         self.readARObject(element, instance_ref)
-        instance_ref.setContextRootSwComponentPrototype(self.getChildElementOptionalRefType(element, "CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF"))
+        instance_ref.setContextRootSwComponentPrototypeRef(self.getChildElementOptionalRefType(element, "CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF"))
         for ref in self.getChildElementRefTypeList(element, "CONTEXT-COMPONENT-PROTOTYPE-REF"):
-            instance_ref.addContextComponentPrototype(ref)
-        instance_ref.setTargetRPortPrototype(self.getChildElementOptionalRefType(element, "TARGET-R-PORT-PROTOTYPE-REF"))
+            instance_ref.addContextComponentPrototypeRef(ref)
+        instance_ref.setTargetRPortPrototypeRef(self.getChildElementOptionalRefType(element, "TARGET-R-PORT-PROTOTYPE-REF"))
 
     def readTriggerInSystemInstanceRef(self, element: ET.Element, instance_ref: TriggerInSystemInstanceRef):
         self.readARObject(element, instance_ref)

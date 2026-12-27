@@ -1499,7 +1499,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `R-PORT-COM-SPEC` (group) | `writeRPortComSpec()` | `RPortComSpec` | R23-11 | 3.0.4 | correct |
 | `CONTEXT-COMPONENT-REF`, `TARGET-R-PORT-REF` | `writeRPortInCompositionInstanceRef()` | `RPortInCompositionInstanceRef` | R23-11 | 4.0.3 | correct |
 | `R-PORT-PROTOTYPE` | `writeRPortPrototype()` | `RPortPrototype` | R23-11 | 2.0 | correct |
-| `REQUIRED-SERVICE-PORT-IREF` | `writeRPortPrototypeInExecutableInstanceRef()` | `RPortPrototypeInExecutableInstanceRef` | R22-11 | R19-03 | correct |
+| `REQUIRED-SERVICE-PORT-IREF` | `writeRPortPrototypeInExecutableInstanceRef()` | `RPortPrototypeInExecutableInstanceRef` | R26-11 | R19-03 | correct |
 | `DISABLED-MODE-IREFS`, `START-ON-EVENT-REF` | `writeRTEEvent()` | `RTEEvent` | R23-11 | 2.0 | correct |
 | `TRIGGER-IREF` | `writeRTriggerInAtomicSwcInstanceRef()` | `RTriggerInAtomicSwcInstanceRef` | R23-11 | 4.0.3 | correct |
 | `DATA-IREF` | `writeRVariableInAtomicSwcInstanceRef()` | `RVariableInAtomicSwcInstanceRef` | R23-11 | 2.0 | correct |

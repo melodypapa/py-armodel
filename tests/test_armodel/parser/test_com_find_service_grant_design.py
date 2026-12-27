@@ -18,9 +18,9 @@ class TestReadRPortPrototypeInExecutableInstanceRef:
 
         ref = RPortPrototypeInExecutableInstanceRef()
         parser.readRPortPrototypeInExecutableInstanceRef(_snip(inner, root_tag="REQUIRED-SERVICE-PORT-IREF"), ref)
-        assert ref.getContextRootSwComponentPrototype().getValue() == "/A/Root"
-        assert ref.getContextComponentPrototypes()[0].getValue() == "/A/Comp"
-        assert ref.getTargetRPortPrototype().getValue() == "/A/Port"
+        assert ref.getContextRootSwComponentPrototypeRef().getValue() == "/A/Root"
+        assert ref.getContextComponentPrototypeRefs()[0].getValue() == "/A/Comp"
+        assert ref.getTargetRPortPrototypeRef().getValue() == "/A/Port"
 
 
 class TestReadComFindServiceGrantDesign:
@@ -41,7 +41,7 @@ class TestReadComFindServiceGrantDesign:
         design = ComFindServiceGrantDesign(root, "Design")
         parser.readComFindServiceGrantDesign(_snip(inner, root_tag="COM-FIND-SERVICE-GRANT-DESIGN"), design)
         assert design.getRequiredServicePortIRef() is not None
-        assert design.getRequiredServicePortIRef().getTargetRPortPrototype().getValue() == "/A/Port"
+        assert design.getRequiredServicePortIRef().getTargetRPortPrototypeRef().getValue() == "/A/Port"
 
     def test_empty_leaves_unset(self, parser):
 

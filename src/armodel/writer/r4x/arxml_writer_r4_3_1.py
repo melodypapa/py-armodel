@@ -3,6 +3,7 @@
 import xml.etree.ElementTree as ET
 from typing import Optional, cast
 
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.CryptoDeployment import CryptoKeySlot
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SignalBasedCommunication import SignalBasedMethodToISignalTriggeringMapping
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import BswDataSendPolicy, BswInternalBehavior, BswTriggerDirectImplementation
@@ -2336,6 +2337,19 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         self.setChildElementOptionalRefType(child_element, "COMPONENT-REF", timing.getComponentRef())
 
     # END GENERATED VERSION OVERRIDES
+    def writeRPortPrototypeInExecutableInstanceRef(self, element: ET.Element, ref: Optional[RPortPrototypeInExecutableInstanceRef]):
+        """
+        Writer for AUTOSAR versions:
+          - R4.3.1 - R26-11
+        """
+        if ref is not None:
+            child_element = ET.SubElement(element, "REQUIRED-SERVICE-PORT-IREF")
+            self.writeARObject(child_element, ref)
+            self.setChildElementOptionalRefType(child_element, "CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF", ref.getContextRootSwComponentPrototypeRef())
+            for component_ref in ref.getContextComponentPrototypeRefs():
+                self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPONENT-PROTOTYPE-REF", component_ref)
+            self.setChildElementOptionalRefType(child_element, "TARGET-R-PORT-PROTOTYPE-REF", ref.getTargetRPortPrototypeRef())
+
     def writeTopicContent(self, element: ET.Element, topic_content: Optional[TopicContent]):
         if topic_content is not None:
             self.writeDocumentationBlockContent(element, topic_content.getBlockLevelContent(), write_ar_object=False)

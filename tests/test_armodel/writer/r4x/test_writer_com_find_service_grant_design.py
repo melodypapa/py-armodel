@@ -51,9 +51,9 @@ def _make_design() -> ComFindServiceGrantDesign:
     root = d.createARPackage("AUTOSAR")
     design = root.createComFindServiceGrantDesign("Design")
     port = RPortPrototypeInExecutableInstanceRef()
-    port.setContextRootSwComponentPrototype(_ref("/A/Root"))
-    port.addContextComponentPrototype(_ref("/A/Comp"))
-    port.setTargetRPortPrototype(_ref("/A/Port"))
+    port.setContextRootSwComponentPrototypeRef(_ref("/A/Root"))
+    port.addContextComponentPrototypeRef(_ref("/A/Comp"))
+    port.setTargetRPortPrototypeRef(_ref("/A/Port"))
     design.setRequiredServicePortIRef(port)
     return design
 
@@ -111,9 +111,9 @@ class TestWriteComFindServiceGrantDesign:
 
         port = result.getRequiredServicePortIRef()
         assert port is not None
-        assert port.getContextRootSwComponentPrototype().getValue() == "/A/Root"
-        assert port.getContextComponentPrototypes()[0].getValue() == "/A/Comp"
-        assert port.getTargetRPortPrototype().getValue() == "/A/Port"
+        assert port.getContextRootSwComponentPrototypeRef().getValue() == "/A/Root"
+        assert port.getContextComponentPrototypeRefs()[0].getValue() == "/A/Comp"
+        assert port.getTargetRPortPrototypeRef().getValue() == "/A/Port"
 
     @pytest.mark.parametrize("writer_cls", REMOVED_WRITERS, ids=REMOVED_IDS)
     def test_removed_member_is_skipped_silently(self, writer_cls):

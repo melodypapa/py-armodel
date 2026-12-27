@@ -11429,13 +11429,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.writeVariableDataPrototype(child_element, memory)
 
     def writeRPortPrototypeInExecutableInstanceRef(self, element: ET.Element, ref: Optional[RPortPrototypeInExecutableInstanceRef]):
-        if ref is not None:
-            child_element = ET.SubElement(element, "REQUIRED-SERVICE-PORT-IREF")
-            self.writeARObject(child_element, ref)
-            self.setChildElementOptionalRefType(child_element, "CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF", ref.getContextRootSwComponentPrototype())
-            for component_ref in ref.getContextComponentPrototypes():
-                self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPONENT-PROTOTYPE-REF", component_ref)
-            self.setChildElementOptionalRefType(child_element, "TARGET-R-PORT-PROTOTYPE-REF", ref.getTargetRPortPrototype())
+        self.notImplemented("Unsupported RPortPrototypeInExecutableInstanceRef in release <%s>" % self._release_label())
 
     def writeRunnableEntityParameterAccesses(self, element: ET.Element, entity: RunnableEntity):
         parameter_accesses = entity.getParameterAccesses()
