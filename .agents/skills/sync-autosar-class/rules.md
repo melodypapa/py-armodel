@@ -2865,10 +2865,13 @@ release (`R4.3.1` when the class is base-release-synced, else the base release):
    as a typed parameter; tags read by every `self.<helper>()` reachable from those entries are
    included (depth 2). Nested-wrapper child tags are ignored: writer tags are filtered to the
    union of both releases' group sequences.
-3. For each release: if the base writer emits a tag outside the group, the release writer must
-   define `write<Cls>`/`set<Cls>` and every tag it emits must be in the group (`FAIL`
-   otherwise). If a group-only member the base writer emits is not read by the base reader, the
-   release parser must define the same-named `read<Cls>`/`get<Cls>` entry (`FAIL` otherwise).
+3. For each release: if the base writer emits a tag outside the group, the release writer module
+   **itself** must define `write<Cls>`/`set<Cls>` and every tag it emits must be in the group
+   (`FAIL` otherwise). This is a per-module check: an inherited body from an earlier leaf does
+   not satisfy `VERSION`, so a generated or hand-written release-module override required here
+   must stay even when its body is identical to an earlier leaf's body. If a group-only member
+   the base writer emits is not read by the base reader, the release parser must define the
+   same-named `read<Cls>`/`get<Cls>` entry (`FAIL` otherwise).
 4. No finding is `ok`; a group missing from either release is `INFO`.
 
 Regression tests: `tests/test_scripts/test_audit_class_version_override.py`.
@@ -3370,9 +3373,29 @@ bottom:
   needs it** — never copy one override into sibling leaves, never widen an era
   base with a single-release deviation. Because the release leaves form a linear
   chain, a real body declared in the **earliest** release that needs it is
-  inherited by every later release; a later leaf overrides it **only** when that
-  release's XSD group genuinely deviates (removed/changed members). A duplicate
-  identical body in a later active leaf is a redundant copy and fails `ADDITIVE`.
+  inherited by every later release; a later leaf overrides it when its XSD group
+  differs from the base/union group. For additive opt-in classes (a suppression
+  stub exists), an identical duplicate real body in a later active leaf on an
+  unchanged group signature is a redundant copy and fails `ADDITIVE`; an
+  unstubbed class skips that duplicate check, and a release-module override
+  required by Rule 0030.4 (`VERSION`) or Rule 30.3 generation stays even when its
+  body matches an earlier leaf's body. When a group shrinks and later regains
+  members (e.g. `HwPin`: reduced `R4.0.3`–`R4.3.0` shape, then `FUNCTION-NAMES`
+  /`PACKAGING-PIN-NAME` restored at `R23-11`), the leaf that regains the members
+  declares a manual override because the earlier leaf's reduced body shadows
+  `ARXMLWriter`.
+- **Cross-era placement is span-driven, not effective-release-driven.** A class
+  declared on both sides of the era split keeps its union body in `ARXMLWriter`
+  even when every R4 leaf overrides it and `VERSION-DOC` lists only one side; do
+  not move that body into an era base merely because that era is its only
+  remaining inheritor (precedent: `writeClientServerToSignalGroupMapping`). Use
+  `BaseARXMLWriterLegacy` / `BaseARXMLWriterR4x` only for an era-shared override
+  when that era's XSD genuinely needs a different serialization. Keep the
+  `ARXMLWriter` body as the **union** emission of all active group members:
+  `XSD-MEMBERS` traces that shared body statically (not leaf overrides), so
+  shrinking it to a sub-span subset produces a strict-audit `WARN` that the
+  missing tags are never emitted. Put a sub-span shape in the earliest release
+  leaf that needs it, inherited forward.
 - **Hard architectural invariants** (enforced by
   `tests/test_armodel/writer/r4x/test_base_arxml_writer_r4x.py`):
   - `ARXMLWriter` and `BaseARXMLWriterR4x` define **disjoint** method names
@@ -3446,9 +3469,13 @@ at R22-11), and put **one** real `write<ClassName>` body in the **earliest
 XSD-active release leaf** (e.g. `ARXMLWriterR22_11`); because the release
 leaves form a linear chain, the later active leaves (R23-11 … R26-11) inherit
 that body with zero overrides. A later active leaf declares its own real body
-**only** when that release's XSD group genuinely deviates (removed/changed
-members); an identical duplicate body in a later active leaf is a redundant
-copy and fails `ADDITIVE`. The stub is an ordinary
+when its XSD group deviates from the group the inherited body was written for;
+for additive opt-in classes (stub present), an identical duplicate body in a
+later active leaf on an unchanged group signature is a redundant copy and fails
+`ADDITIVE`. That duplicate check runs only when a suppression stub exists, and
+a release-module override required by Rule 0030.4 stays even if its body matches
+an earlier leaf's body. A group that shrinks and regains members needs a manual
+override at the leaf where the members return. The stub is an ordinary
 `def write<ClassName>(self, element, obj): self.notImplemented("Unsupported <ClassName> ...")`
 — with **no** `@abstractmethod` decorator, so every unsupported release leaf stays
 instantiable with zero overrides and `ARXMLWriterFactory` can still create it.
