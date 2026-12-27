@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 from typing import Optional
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ReferenceBase
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import MultilanguageReferrable
 from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 
@@ -12,6 +13,16 @@ class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
 
     def writeFMFeatureModel(self, element, feature_model):
         self.notImplemented("Unsupported FMFeatureModel in release <4.0.3>")
+
+    def writeMultilanguageReferrable(self, element: ET.Element, referrable: MultilanguageReferrable):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R26-11
+        """
+        self.writeReferrable(element, referrable)
+        long_name_value = referrable.getLongName()
+        if long_name_value is not None:
+            self.setMultilanguageLongName(element, "LONG-NAME", long_name_value)
 
     def writeReferenceBase(self, element: ET.Element, base: Optional[ReferenceBase]):
         """

@@ -29,10 +29,10 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 
 | Item | Count |
 |---|---:|
-| Writer methods checked | 1987 |
-| `correct` | 1981 |
+| Writer methods checked | 1988 |
+| `correct` | 1980 |
 | `incorrect` | 0 |
-| `other` | 6 |
+| `other` | 8 |
 
 ## Model checklist
 
@@ -1146,7 +1146,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `TRANSFORMATION-I-SIGNAL-PROPSS` | `writeISignalTransformationISignalProps()` | `ISignal` | — | 4.2.1 | correct |
 | `I-SIGNAL-TRIGGERING` | `writeISignalTriggering()` | `ISignalTriggering` | R23-11 | 3.0.1 | correct |
 | `CHECKSUM-VERIFICATION`, `CODE`, `TYPE` | `writeIcmpRule()` | `IcmpRule` | R26-11 | 2.0 | correct |
-| `IDENTIFIABLE` (group) | `writeIdentifiable()` | `Identifiable` | R23-11 | 2.0 | correct |
+| `LONG-NAME`, `SHORT-NAME-FRAGMENTS` | `writeIdentifiable()` | `Identifiable` | R23-11 | 2.0 | other |
 | `ANNOTATIONS`, `CATEGORY`, `DESC`, `INTRODUCTION` | `writeIdentifiableLevel()` | `Identifiable` | — | 2.0 | correct |
 | `IDS-DESIGN` | `writeIdsDesign()` | `IdsDesign` | R23-11 | R20-11 | correct |
 | `IDS-MGR-CUSTOM-TIMESTAMP-NEEDS` | `writeIdsMgrCustomTimestampNeeds()` | `IdsMgrCustomTimestampNeeds` | R23-11 | R20-11 | correct |
@@ -1506,6 +1506,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `COMPOSITE-NETWORK-REPRESENTATIONS`, `DATA-ELEMENT-REF`, `HANDLE-OUT-OF-RANGE`, `HANDLE-OUT-OF-RANGE-STATUS`, `MAX-DELTA-COUNTER-INIT`, `MAX-NO-NEW-OR-REPEATED-DATA`, `NETWORK-REPRESENTATION`, `REPLACE-WITH`, `SYNC-COUNTER-INIT`, `USES-END-TO-END-PROTECTION` | `writeReceiverComSpec()` | `ReceiverComSpec` | R23-11 | 2.0 | correct |
 | `RECEPTION-PROPS` | `writeReceptionComSpecProps()` | `ReceptionComSpecProps` | R23-11 | R20-11 | correct |
 | `RECORD-VALUE-SPECIFICATION` | `writeRecordValueSpecification()` | `RecordValueSpecification` | R23-11 | 4.0.3 | correct |
+| `REFERENCE-BASE` | `writeReferenceBase()` | `ReferenceBase` | R4.3.1, R23-11 | 4.0.3 | correct |
 | `REFERENCE-BASES` | `writeReferenceBases()` | `ReferenceBase` | — | 4.0.3 | correct |
 | `REFERENCE-CONDITION` | `writeReferenceCondition()` | `ReferenceCondition` | R23-11 | 4.3.0 | correct |
 | `REFERENCE-TAILORING` | `writeReferenceTailoring()` | `ReferenceTailoring` | R23-11 | 4.3.0 | correct |
@@ -1585,7 +1586,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `SDF` | `writeSdfs()` | `SdgContents` | — | 4.2.1 | correct |
 | `SDG` | `writeSdg()` | `Sdg` | R23-11 | 2.0 | correct |
 | `SDG-AGGREGATION-WITH-VARIATION` | `writeSdgAggregationWithVariation()` | `SdgAggregationWithVariation` | R23-11 | 4.3.0 | correct |
-| `SDG-CAPTION` | `writeSdgCaption()` | `Sdg` | R23-11 | 2.0 | correct |
+| `SDG-CAPTION` | `writeSdgCaption()` | `Sdg` | R23-11 | 2.0 | other |
 | `SDG-CLASS` | `writeSdgClass()` | `SdgClass` | R23-11 | 4.3.0 | correct |
 | `ATTRIBUTES` | `writeSdgClassAttributes()` | `SdgClass` | — | 4.3.0 | correct |
 | `SDG-CONSTRAINT-REFS` | `writeSdgClassSdgConstraintRefs()` | `SdgClass` | — | 4.3.0 | correct |

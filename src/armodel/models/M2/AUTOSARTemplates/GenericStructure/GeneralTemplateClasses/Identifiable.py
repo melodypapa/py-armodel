@@ -300,6 +300,7 @@ class MultilanguageReferrable(Referrable, ABC):
     # MultilanguageReferrable method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.11, p.64
     # Spec verified: R23-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getLongName   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11

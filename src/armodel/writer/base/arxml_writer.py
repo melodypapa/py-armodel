@@ -16872,7 +16872,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeIdentifiable(self, element: ET.Element, identifiable: Identifiable, write_variation_point: bool = True):
         """
         Writer for AUTOSAR versions:
-          - R2.0, R2.1.18, R2.1.20, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3, R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+          - R4.0.3 - R26-11
         """
         self.writeMultilanguageReferrable(element, identifiable)
         self.writeIdentifiableLevel(element, identifiable, write_variation_point=write_variation_point)
@@ -17123,10 +17123,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setShortNameFragments(element, "SHORT-NAME-FRAGMENTS", referrable.getShortNameFragments())
 
     def writeMultilanguageReferrable(self, element: ET.Element, referrable: MultilanguageReferrable):
-        self.writeReferrable(element, referrable)
-        longName_value = referrable.getLongName()
-        if longName_value is not None:
-            self.setMultilanguageLongName(element, "LONG-NAME", longName_value)
+        self.notImplemented("Unsupported MultilanguageReferrable in release <%s>" % self._release_label())
 
     def writeMultiplexedIPdu(self, element: ET.Element, ipdu: MultiplexedIPdu):
         self.logger.debug("Write MultiplexedIPdu <%s>", ipdu.getShortName())
@@ -17599,6 +17596,10 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeRunnableEntityWrittenLocalVariables(child_element, entity)
 
     def writeSdgCaption(self, element: ET.Element, sdg: Sdg):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R26-11
+        """
         caption = sdg.getSdgCaption()
         if caption is not None:
             child_element = ET.SubElement(element, "SDG-CAPTION")

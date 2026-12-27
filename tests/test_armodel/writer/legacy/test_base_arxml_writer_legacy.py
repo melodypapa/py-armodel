@@ -43,6 +43,74 @@ def test_r3_2_3_writer_saves_a_small_document(tmp_path):
     assert target.exists()
 
 
+def test_legacy_write_identifiable_emits_short_and_long_name():
+    import xml.etree.ElementTree as ET
+
+    from armodel.models import AUTOSAR
+    from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LLongName
+    from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName
+
+    document = AUTOSAR.getInstance()
+    document.clear()
+    document.setARRelease("3.2.3")
+    package = document.createARPackage("LegacyPkg")
+    long_name = MultilanguageLongName()
+    l4 = LLongName()
+    l4.l = "en"
+    l4.value = "Legacy Package"
+    long_name.addL4(l4)
+    package.setLongName(long_name)
+    element = ET.Element("PARENT")
+
+    ARXMLWriterR3_2_3(options={"validate": False}).writeIdentifiable(element, package)
+
+    assert element.find("SHORT-NAME").text == "LegacyPkg"
+    assert element.find("LONG-NAME") is not None
+
+
+def test_legacy_write_sdg_caption_emits_short_and_long_name():
+    import xml.etree.ElementTree as ET
+
+    from armodel.models import AUTOSAR
+    from armodel.models.M2.MSR.AsamHdo.SpecialData import Sdg
+    from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LLongName
+    from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName
+
+    document = AUTOSAR.getInstance()
+    document.clear()
+    document.setARRelease("3.2.3")
+    sdg = Sdg()
+    caption = sdg.createSdgCaption("Cap")
+    long_name = MultilanguageLongName()
+    l4 = LLongName()
+    l4.l = "en"
+    l4.value = "Caption"
+    long_name.addL4(l4)
+    caption.setLongName(long_name)
+    parent = ET.Element("PARENT")
+
+    ARXMLWriterR3_2_3(options={"validate": False}).writeSdgCaption(parent, sdg)
+
+    caption_element = parent.find("SDG-CAPTION")
+    assert caption_element.find("SHORT-NAME").text == "Cap"
+    assert caption_element.find("LONG-NAME") is not None
+
+
+def test_legacy_writer_rejects_multilanguage_referrable():
+    import xml.etree.ElementTree as ET
+
+    from armodel.models import AUTOSAR
+
+    document = AUTOSAR.getInstance()
+    document.clear()
+    document.setARRelease("3.2.3")
+    package = document.createARPackage("LegacyPkg")
+    writer = ARXMLWriterR3_2_3(options={"validate": False})
+
+    with pytest.raises(NotImplementedError, match="Unsupported MultilanguageReferrable in release <3.2.3>"):
+        writer.writeMultilanguageReferrable(ET.Element("PARENT"), package)
+
+
 def test_no_method_is_defined_in_both_writer_classes():
     repo_root = Path(__file__).resolve().parents[4]
 
@@ -53,5 +121,5 @@ def test_no_method_is_defined_in_both_writer_classes():
 
     writer = repo_root / "src/armodel/writer/base/arxml_writer.py"
     base = repo_root / "src/armodel/writer/legacy/base_arxml_writer_legacy.py"
-    intentional_deviations = {"writeClientServerToSignalGroupMapping", "writeApplicationErrorMapping"}
+    intentional_deviations = {"writeClientServerToSignalGroupMapping", "writeApplicationErrorMapping", "writeIdentifiable", "writeSdgCaption"}
     assert not (method_names(writer) & (method_names(base) - intentional_deviations))
