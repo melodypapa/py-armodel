@@ -486,7 +486,7 @@ def _cache_merge(domain: str, kind: str, payload: object) -> None:
     _CACHE_DOC, _CACHE_DOC_STAMP = fresh, None
     try:
         tmp.parent.mkdir(parents=True, exist_ok=True)
-        tmp.write_text(json.dumps(fresh), encoding="utf-8")
+        tmp.write_text(json.dumps(fresh, separators=(",", ":")), encoding="utf-8")
         os.replace(tmp, AUDIT_CACHE_FILE)
         stat = AUDIT_CACHE_FILE.stat()
         _CACHE_DOC_STAMP = (str(AUDIT_CACHE_FILE), stat.st_mtime_ns, stat.st_size)
@@ -524,7 +524,7 @@ def _files_merge(domain: str, kind: str, partials: Dict[str, list]) -> None:
     _CACHE_DOC, _CACHE_DOC_STAMP = fresh, None
     try:
         tmp.parent.mkdir(parents=True, exist_ok=True)
-        tmp.write_text(json.dumps(fresh), encoding="utf-8")
+        tmp.write_text(json.dumps(fresh, separators=(",", ":")), encoding="utf-8")
         os.replace(tmp, AUDIT_CACHE_FILE)
         stat = AUDIT_CACHE_FILE.stat()
         _CACHE_DOC_STAMP = (str(AUDIT_CACHE_FILE), stat.st_mtime_ns, stat.st_size)
@@ -1055,10 +1055,11 @@ def _xsd_index_in(text: str) -> Dict[str, object]:
     """One schema in a single pass: `{groups, types, declared}`.
 
     `groups[GROUP] = {"active": [tag, ...], "removed": [[tag, member, line], ...],
-    "obsolete": [[tag, member, line], ...]}` for the group's direct sequence
-    elements (the first declaration of a name wins, as in the parsers this
-    replaces); `types[TYPE]` is `{"base": B}` for a complexContent/extension,
-    `{"refs": [...]}` for the direct `x:group` refs of the type's sequence, or
+    "obsolete": [[tag, member, line], ...], "order": [tag, ...], "status": str,
+    "has_element": bool}` for the group's direct sequence elements (the first
+    declaration of a name wins, as in the parsers this replaces); `types[TYPE]`
+    is `{"base": B}` for a complexContent/extension, `{"refs": [...]}` for the
+    direct `x:group` refs of the type's sequence, or
     None when the type has neither; `declared` lists every name a
     group/complexType/element/simpleType/attributeGroup declares. Elements are walked with
     `//*` — `.iter()` also yields comment nodes, whose tag is not a string. An
@@ -1080,12 +1081,14 @@ def _xsd_index_in(text: str) -> Dict[str, object]:
         active: List[str] = []
         removed: List[List[object]] = []
         obsolete: List[List[object]] = []
+        order: List[str] = []
         seq = group.find("x:sequence", ns)
         if seq is not None:
             for element in seq.findall("x:element", ns):
                 tag = element.get("name")
                 if not tag:
                     continue
+                order.append(tag)
                 infos = [appinfo.text or "" for appinfo in element.findall("x:annotation/x:appinfo", ns)]
                 status = "removed" if any(_REMOVED_MARK in info for info in infos) else "obsolete" if any(_OBSOLETE_MARK in info for info in infos) else None
                 if status:
@@ -1100,7 +1103,8 @@ def _xsd_index_in(text: str) -> Dict[str, object]:
                     active.append(tag)
         group_infos = [appinfo.text or "" for appinfo in group.findall("x:annotation/x:appinfo", ns)]
         group_status = "removed" if any(_REMOVED_MARK in info for info in group_infos) else "obsolete" if any(_OBSOLETE_MARK in info for info in group_infos) else ""
-        groups[name] = {"active": active, "removed": removed, "obsolete": obsolete, "status": group_status}
+        has_element = bool(order) or bool(group.findall(".//x:element", ns))
+        groups[name] = {"active": active, "removed": removed, "obsolete": obsolete, "order": order, "status": group_status, "has_element": has_element}
     types: Dict[str, object] = {}
     for ctype in root.xpath("//x:complexType[@name]", namespaces=ns):
         name = str(ctype.get("name"))
@@ -1172,11 +1176,8 @@ def _span_checked_releases() -> Tuple[str, ...]:
 def _xsd_group_has_members(group: str) -> bool:
     """Does the class's UPPER-SNAKE XSD group declare any child element?"""
     for rel in _span_checked_releases():
-        path = _xsd_path(rel)
-        if path is None:
-            continue
-        m = re.search(r'<xsd:group name="%s">(.*?)</xsd:group>' % re.escape(group), read(path), re.S)
-        if m and re.search(r"<xsd:element\b", m.group(1)):
+        entry = (_xsd_schema(rel)["groups"] or {}).get(group)
+        if isinstance(entry, dict) and entry.get("has_element"):
             return True
     return False
 
@@ -1190,12 +1191,13 @@ def _release_span_index() -> Dict[str, Set[str]]:
     attribute-only classes such as ARObject live in an `<xsd:attributeGroup>`,
     so all five declaration kinds count (Rule 0042). Read from the persisted
     schema index, so the regex scan of every bundled schema runs once."""
+    upper = {_upper_group_name(cls): cls for cls in _model_base_map()}
     declared: Dict[str, Set[str]] = {}
     for rel in _span_checked_releases():
         for name in _xsd_schema(rel)["declared"]:
-            declared.setdefault(name, set()).add(rel)
-    upper = {_upper_group_name(cls): cls for cls in _model_base_map()}
-    return {cls: set(declared.get(upper_name, ())) for upper_name, cls in upper.items()}
+            if name in upper:
+                declared.setdefault(name, set()).add(rel)
+    return {cls: declared.get(upper_name, set()) for upper_name, cls in upper.items()}
 
 
 _SPAN_LINE_RE = re.compile(r"^# Releases:\s*(.+)$")
@@ -1429,10 +1431,16 @@ def _spec_tables() -> Dict[str, Dict[str, List[str]]]:
     return out
 
 
+_CAPTION_TAG_RE = re.compile(r"<<[^>]*>>")
+_CAPTION_ABSTRACT_RE = re.compile(r"\(abstract\)", re.I)
+_CAPTION_SPACE_RE = re.compile(r"\s+")
+
+
+@_cached_arg("norm_caption")
 def _norm_caption(name: str) -> str:
-    name = re.sub(r"<<[^>]*>>", "", name)
-    name = re.sub(r"\(abstract\)", "", name, flags=re.I)
-    return re.sub(r"\s+", "", name).strip().lower()
+    name = _CAPTION_TAG_RE.sub("", name)
+    name = _CAPTION_ABSTRACT_RE.sub("", name)
+    return _CAPTION_SPACE_RE.sub("", name).strip().lower()
 
 
 @_cached("spec_package_rows", domain="corpus", encode=_cache_rows_encode, decode=lambda v: _cache_rows_decode(v, tuple_values=False))
@@ -2560,6 +2568,7 @@ def _xsd_text_for(release: Optional[str]) -> str:
 _XSD_GROUP_OVERRIDES = {"Ipv4Rule": "IPV-4-RULE", "Ipv6Rule": "IPV-6-RULE"}
 
 
+@_cached_arg("upper_group_name")
 def _upper_group_name(cls: str) -> str:
     """UPPER-SNAKE XSD group name for a class name (`DiagnosticJ1939Spn` → `DIAGNOSTIC-J-1939-SPN`)."""
     if cls in _XSD_GROUP_OVERRIDES:
@@ -2622,28 +2631,23 @@ def _writer_method_bodies(name: str) -> Tuple[Tuple[str, ...], ...]:
     """All definitions of `name` along the writer ladder, shared bases first."""
     out: List[Tuple[str, ...]] = []
     for path in _writer_source_paths():
-        body = _method_body_in(read(path).splitlines(), name)
+        body = _file_method_body(path, name)
         if body:
             out.append(tuple(body))
     return tuple(out)
-
-
-@_cached("parser_lines")
-def _parser_lines() -> Tuple[str, ...]:
-    return tuple(read(PARSER).splitlines())
-
-
-@_cached("abstract_parser_lines")
-def _abstract_parser_lines() -> Tuple[str, ...]:
-    return tuple(read(ABSTRACT_PARSER).splitlines())
 
 
 _ANY_DEF_RE = re.compile(r"\s*def ")
 _NAMED_DEF_RE = re.compile(r"\s*def (\w+)\(")
 
 
+@_cached_arg("def_pattern")
+def _def_pattern(name: str) -> "re.Pattern":
+    return re.compile(r"\s*def %s\(" % re.escape(name))
+
+
 def _method_body_in(lines: Sequence[str], name: str) -> List[str]:
-    pattern = re.compile(r"\s*def %s\(" % re.escape(name))
+    pattern = _def_pattern(name)
     for i, line in enumerate(lines):
         if pattern.match(line):
             indent = len(line) - len(line.lstrip())
@@ -2712,36 +2716,21 @@ def _writer_method_body(name: str) -> List[str]:
 
 
 def _xsd_group_sequence(cls: str, include_removed: bool = False) -> List[str]:
-    text = _xsd_text()
-    if not text:
+    groups = _xsd_schema(_resolved_xsd_release()).get("groups") or {}
+    entry = groups.get(_upper_group_name(cls))
+    if not isinstance(entry, dict):
         return []
-    upper = _upper_group_name(cls)
-    try:
-        from lxml import etree
-
-        root = etree.fromstring(text.encode("utf-8"))
-        ns = {"x": "http://www.w3.org/2001/XMLSchema"}
-        groups = root.xpath('//x:group[@name="%s"]' % upper, namespaces=ns)
-        if not groups:
-            return []
-        seq = groups[0].find("x:sequence", ns)
-        if seq is None:
-            return []
-        names: List[str] = []
-        for element in seq.findall("x:element", ns):
-            if not element.get("name"):
-                continue
-            infos = [appinfo.text or "" for appinfo in element.findall("x:annotation/x:appinfo", ns)]
-            status = any(_REMOVED_MARK in info or _OBSOLETE_MARK in info for info in infos)
-            if not status or include_removed:
-                names.append(element.get("name") or "")
-        return names
-    except Exception:
-        return []
+    order = entry.get("order")
+    if order is None:
+        order = list(entry.get("active") or []) + [item[0] for item in (entry.get("removed") or [])] + [item[0] for item in (entry.get("obsolete") or [])]
+    if include_removed:
+        return list(order)
+    skip = {item[0] for item in (entry.get("removed") or [])} | {item[0] for item in (entry.get("obsolete") or [])}
+    return [tag for tag in order if tag not in skip]
 
 
 def _parser_method_body(name: str) -> List[str]:
-    return _method_body_in(_parser_lines(), name) or _method_body_in(_abstract_parser_lines(), name)
+    return _file_method_body(PARSER, name) or _file_method_body(ABSTRACT_PARSER, name)
 
 
 _READ_CALL_RE = re.compile(r"self\.(\w+)\(([^()]*)\)")
@@ -4316,7 +4305,7 @@ def _writer_mro_definitions(release: str, method: str):
             rel = path.relative_to(_REPO_ROOT).as_posix()
         except ValueError:
             continue
-        out.append((rel, tuple(_method_body_in(read(path).splitlines(), method))))
+        out.append((rel, tuple(_file_method_body(Path(rel), method))))
     return tuple(out)
 
 
@@ -5171,12 +5160,26 @@ def _scope_violations(cls: str, diff_text: str, old_source: str, new_source: str
     return list(dict.fromkeys(offenders))
 
 
+@_cached_arg("changed_head_files")
+def _changed_head_files() -> Optional[FrozenSet[str]]:
+    """Repo-relative paths with uncommitted changes vs HEAD; None when git fails."""
+    proc = subprocess.run(["git", "-C", str(_REPO_ROOT), "diff", "--name-only", "HEAD"], capture_output=True, text=True)
+    return frozenset(proc.stdout.splitlines()) if proc.returncode == 0 else None
+
+
 def check_scope(rep: Report, cls: str, path: Path) -> None:
     """Rule 0045: the target class's uncommitted model diff stays in its own block."""
     try:
         rel = path.resolve().relative_to(_REPO_ROOT.resolve()).as_posix()
     except ValueError:
         rep.ok("SCOPE", "source file is outside the repository — diff scope not applicable")
+        return
+    changed = _changed_head_files()
+    if changed is None:
+        rep.info("SCOPE", "git diff unavailable — verify commit scope by hand (9b eye check)")
+        return
+    if rel not in changed:
+        rep.ok("SCOPE", "no uncommitted changes in shared model file")
         return
     proc = subprocess.run(
         ["git", "-C", str(_REPO_ROOT), "diff", "--no-color", "--unified=0", "HEAD", "--", rel],
