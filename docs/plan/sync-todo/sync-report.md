@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 924 | 46.7% |
+| [x] Done | 925 | 46.8% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 935 | 47.3% |
-| [ ] Implemented | 75 | 3.8% |
+| [ ] Implemented | 74 | 3.7% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 26 | 1.3% |
 
@@ -1693,7 +1693,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SoftwareContext`                                       | R23-11               | [x] Done    | 45cf952f36                               | Group20          |
 | `SomeipProtocolRule`                                    | R26-11               | [x] Done    | ebb82db445                               | Group1           |
 | `SomeipSdClientEventGroupTimingConfig`                  | R23-11               | [ ] Deferred| N/A                                      | Group32          |
-| `SomeipSdRule`                                          | AUTOSAR_00052.xsd    | [ ] Implemented| 16c6ec4955                               | Group1           |
+| `SomeipSdRule`                                          | R26-11               | [x] Done    | 16c6ec4955                               | Group1           |
 | `SomeipSdServerEventGroupTimingConfig`                  | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `SomeipSdServerServiceInstanceConfig`                   | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `SomeipTpChannel`                                       | R23-11               | [ ] Deferred| N/A                                      | Group33          |
