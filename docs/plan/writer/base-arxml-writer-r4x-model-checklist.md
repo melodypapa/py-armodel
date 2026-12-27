@@ -814,7 +814,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `DO-IP-ROUTING-ACTIVATION` | `writeDoIpRoutingActivation()` | `DoIpRoutingActivation` | R23-11 | R20-11 | correct |
 | `DO-IP-ROUTING-ACTIVATION-AUTHENTICATION-NEEDS` | `writeDoIpRoutingActivationAuthenticationNeeds()` | `DoIpRoutingActivationAuthenticationNeeds` | R23-11 | 4.1.1 | correct |
 | `DO-IP-ROUTING-ACTIVATION-CONFIRMATION-NEEDS` | `writeDoIpRoutingActivationConfirmationNeeds()` | `DoIpRoutingActivationConfirmationNeeds` | R23-11 | 4.1.1 | correct |
-| `DESTINATION-MAX-ADDRESS`, `DESTINATION-MIN-ADDRESS`, `INVERSE-PROTOCOL-VERSION`, `PAYLOAD-LENGTH`, `PAYLOAD-TYPE`, `PROTOCOL-VERSION`, `SOURCE-MAX-ADDRESS`, `SOURCE-MIN-ADDRESS`, `UDS-SERVICE` | `writeDoIpRule()` | `DoIpRule` | R23-11 | 2.0 | correct |
+| `DESTINATION-MAX-ADDRESS`, `DESTINATION-MIN-ADDRESS`, `INVERSE-PROTOCOL-VERSION`, `PAYLOAD-LENGTH`, `PAYLOAD-TYPE`, `PROTOCOL-VERSION`, `SOURCE-MAX-ADDRESS`, `SOURCE-MIN-ADDRESS`, `UDS-SERVICE` | `writeDoIpRule()` | `DoIpRule` | R26-11 | 2.0 | correct |
 | `DO-IP-TP-CONFIG` | `writeDoIpTpConfig()` | `DoIpTpConfig` | R23-11 | 4.2.2 | correct |
 | `DO-IP-LOGIC-ADDRESSS` | `writeDoIpTpConfigDoIpLogicAddresses()` | `DoIpTpConfig` | — | 4.2.2 | correct |
 | `TP-CONNECTIONS` | `writeDoIpTpConfigTpConnections()` | `DoIpTpConfig` | — | 3.0.1 | correct |

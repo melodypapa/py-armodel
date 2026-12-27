@@ -8,10 +8,10 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 
 DESTINATION_MAX_ADDRESS_NOTE = "Filter to match DoIP messages in which the destinationAddress is smaller or equal than destinationMaxAddress."
 DESTINATION_MIN_ADDRESS_NOTE = "Filter to match DoIP messages in which the destinationAddress is greater or equal than destinationMinAddress."
-INVERSE_PROTOCOL_VERSION_NOTE = "Filter to match DoIP messages  in which the inverseprotocolVersion in the DoIP header matches."
-PAYLOAD_LENGTH_NOTE = "Filter to match DoIP messages  in which the payloadLength in the DoIP header matches."
-PAYLOAD_TYPE_NOTE = "Filter to match DoIP messages  in which the payloadType in the DoIP header matches."
-PROTOCOL_VERSION_NOTE = "Filter to match DoIP messages  in which the protocolVersion in the DoIP header matches."
+INVERSE_PROTOCOL_VERSION_NOTE = "Filter to match DoIP messages in which the inverseprotocolVersion in the DoIP header matches."
+PAYLOAD_LENGTH_NOTE = "Filter to match DoIP messages in which the payloadLength in the DoIP header matches."
+PAYLOAD_TYPE_NOTE = "Filter to match DoIP messages in which the payloadType in the DoIP header matches."
+PROTOCOL_VERSION_NOTE = "Filter to match DoIP messages in which the protocolVersion in the DoIP header matches."
 SOURCE_MAX_ADDRESS_NOTE = "Filter to match DoIP messages in which the sourceAddress is smaller or equal than sourceMaxAddress."
 SOURCE_MIN_ADDRESS_NOTE = "Filter to match DoIP messages in which the sourceAddress is greater or equal than sourceMinAddress.."
 UDS_SERVICE_NOTE = "Filter to match DoIP messages that contain the udsService."
@@ -38,7 +38,10 @@ class TestDoIpRule:
         assert obj.getUdsService() is None
 
     def test_class_docstring_is_spec_note_verbatim(self):
-        assert DoIpRule.__doc__.strip() == "Configuration of a generic firewall rule Tags: atp.Status=candidate"
+        assert DoIpRule.__doc__.strip() == "Configuration of a generic firewall rule"
+
+    def test_init_has_no_docstring(self):
+        assert DoIpRule.__init__.__doc__ is None
 
     def test_docstrings_are_spec_note_verbatim(self):
         assert inspect.cleandoc(DoIpRule.getDestinationMaxAddress.__doc__) == DESTINATION_MAX_ADDRESS_NOTE

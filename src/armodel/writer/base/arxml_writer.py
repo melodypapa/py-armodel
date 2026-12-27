@@ -10417,17 +10417,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.notImplemented("Unsupported SomeipSdRule in releases before R22-11")
 
     def writeDoIpRule(self, element: ET.Element, rule: Optional[DoIpRule]):
-        if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalPositiveInteger(element, "DESTINATION-MAX-ADDRESS", rule.getDestinationMaxAddress())
-            self.setChildElementOptionalPositiveInteger(element, "DESTINATION-MIN-ADDRESS", rule.getDestinationMinAddress())
-            self.setChildElementOptionalPositiveInteger(element, "INVERSE-PROTOCOL-VERSION", rule.getInverseProtocolVersion())
-            self.setChildElementOptionalPositiveInteger(element, "PAYLOAD-LENGTH", rule.getPayloadLength())
-            self.setChildElementOptionalPositiveInteger(element, "PAYLOAD-TYPE", rule.getPayloadType())
-            self.setChildElementOptionalPositiveInteger(element, "PROTOCOL-VERSION", rule.getProtocolVersion())
-            self.setChildElementOptionalPositiveInteger(element, "SOURCE-MAX-ADDRESS", rule.getSourceMaxAddress())
-            self.setChildElementOptionalPositiveInteger(element, "SOURCE-MIN-ADDRESS", rule.getSourceMinAddress())
-            self.setChildElementOptionalPositiveInteger(element, "UDS-SERVICE", rule.getUdsService())
+        self.notImplemented("Unsupported DoIpRule in releases before R22-11")
 
     def writeTransportLayerRule(self, element: ET.Element, rule: TransportLayerRule):
         self.notImplemented("Unsupported TransportLayerRule in releases before R22-11")
