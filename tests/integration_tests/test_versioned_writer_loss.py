@@ -94,7 +94,7 @@ def test_release_writer_drops_only_inactive_elements(release, writer_class, xsd_
         ARXMLWriterR4_0_3(options={"validate": False}).save(str(reference), _load(relabelled))
 
         output = tmp_path / ("release" + source.name)
-        writer_class().save(str(output), _load(relabelled))
+        writer_class(options={"warning": True}).save(str(output), _load(relabelled))
 
         reference_tags = _tags(reference)
         output_tags = _tags(output)
