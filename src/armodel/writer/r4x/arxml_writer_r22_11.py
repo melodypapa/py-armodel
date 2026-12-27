@@ -3,7 +3,7 @@
 import xml.etree.ElementTree as ET
 from typing import Optional
 
-from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.Firewall import IcmpRule, Ipv4Rule, Ipv6Rule, TransportLayerRule
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.Firewall import IcmpRule, Ipv4Rule, Ipv6Rule, TcpRule, TransportLayerRule
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ReferenceBase
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerToSignalGroupMapping
 from armodel.writer.r4x.arxml_writer_r21_11 import ARXMLWriterR21_11
@@ -121,3 +121,14 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
             self.setChildElementOptionalPositiveInteger(element, "MAX-SOURCE-PORT-NUMBER", rule.getMaxSourcePortNumber())
             self.setChildElementOptionalPositiveInteger(element, "MIN-DESTINATION-PORT-NUMBER", rule.getMinDestinationPortNumber())
             self.setChildElementOptionalPositiveInteger(element, "MIN-SOURCE-PORT-NUMBER", rule.getMinSourcePortNumber())
+
+    def writeTcpRule(self, element: ET.Element, rule: Optional[TcpRule]):
+        """
+        Writer for AUTOSAR versions:
+          - R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        if rule is not None:
+            self.writeTransportLayerRule(element, rule)
+            self.setChildElementOptionalPositiveInteger(element, "NUMBER-OF-PARALLEL-TCP-SESSIONS", rule.getNumberOfParallelTcpSessions())
+            self.setChildElementOptionalBooleanValue(element, "STATE-MANAGEMENT-BASED-ON-TCP-FLAGS", rule.getStateManagementBasedOnTcpFlags())
+            self.setChildElementOptionalPositiveInteger(element, "TIMEOUT-CHECK", rule.getTimeoutCheck())

@@ -1891,7 +1891,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `TCP-OPTION-FILTER-LIST` | `writeTcpOptionFilterList()` | `TcpOptionFilterList` | R23-11 | 4.3.0 | correct |
 | `TCP-OPTION-FILTER-SET` | `writeTcpOptionFilterSet()` | `TcpOptionFilterSet` | R23-11 | 4.3.0 | correct |
 | `TCP-PROPS` | `writeTcpProps()` | `TcpProps` | R23-11 | R20-11 | correct |
-| `NUMBER-OF-PARALLEL-TCP-SESSIONS`, `STATE-MANAGEMENT-BASED-ON-TCP-FLAGS`, `TIMEOUT-CHECK` | `writeTcpRule()` | `TcpRule` | R23-11 | R22-11 | correct |
+| `NUMBER-OF-PARALLEL-TCP-SESSIONS`, `STATE-MANAGEMENT-BASED-ON-TCP-FLAGS`, `TIMEOUT-CHECK` | `writeTcpRule()` | `TcpRule` | R26-11 | R22-11 | correct |
 | `TCP-TP` | `writeTcpTp()` | `TcpTp` | R23-11 | 4.1.1 | correct |
 | `KEEP-ALIVE-INTERVAL`, `KEEP-ALIVE-PROBES-MAX`, `KEEP-ALIVE-TIME`, `KEEP-ALIVES`, `NAGLES-ALGORITHM`, `RECEIVE-WINDOW-MIN`, `TCP-RETRANSMISSION-TIMEOUT`, `TCP-TP-PORT` | `writeTcpTpContent()` | `TcpTp` | — | 4.1.1 | correct |
 | `BITFIELD-TEXT-TABLE-MASK-FIRST`, `BITFIELD-TEXT-TABLE-MASK-SECOND`, `IDENTICAL-MAPPING`, `MAPPING-DIRECTION`, `VALUE-PAIRS` | `writeTextTableMappingContent()` | `TextTableMapping` | — | 4.0.3 | correct |

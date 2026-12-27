@@ -1235,19 +1235,20 @@ class TransportLayerRule(ARObject):
 
 
 class TcpRule(TransportLayerRule):
-    """Configuration of TCP filter rules. Tags: atp.Status=candidate"""
+    """Configuration of TCP filter rules."""
 
     # TcpRule method parity checklist:
-    # Spec: AUTOSAR_AP_TPS_PlatformModuleDeployment (AdaptivePlatform), class TcpRule, AUTOSAR_00052.xsd line 120644 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.111, p.721
+    # Spec verified: R26-11
+    # Releases: R22-11 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getNumberOfParallelTcpSessions    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setNumberOfParallelTcpSessions    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getStateManagementBasedOnTcpFlags [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setStateManagementBasedOnTcpFlags [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getTimeoutCheck                   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setTimeoutCheck                   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getNumberOfParallelTcpSessions    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setNumberOfParallelTcpSessions    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getStateManagementBasedOnTcpFlags [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setStateManagementBasedOnTcpFlags [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getTimeoutCheck                   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setTimeoutCheck                   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
@@ -1262,9 +1263,7 @@ class TcpRule(TransportLayerRule):
         self.timeoutCheck: Optional[PositiveInteger] = None
 
     def getNumberOfParallelTcpSessions(self) -> Optional[PositiveInteger]:
-        """
-        This attribute defines the maximal number of TCP Sessions that are allowed to be established.
-        """
+        """This attribute defines the maximal number of TCP Sessions that are allowed to be established."""
         return self.numberOfParallelTcpSessions
 
     def setNumberOfParallelTcpSessions(self, value: Optional[PositiveInteger]) -> "TcpRule":
@@ -1277,9 +1276,7 @@ class TcpRule(TransportLayerRule):
         return self
 
     def getStateManagementBasedOnTcpFlags(self) -> Optional[Boolean]:
-        """
-        This attribute defines whether the StateManagement is based on TCP flags or not.
-        """
+        """This attribute defines whether the StateManagement is based on TCP flags or not."""
         return self.stateManagementBasedOnTcpFlags
 
     def setStateManagementBasedOnTcpFlags(self, value: Optional[Boolean]) -> "TcpRule":
@@ -1292,9 +1289,7 @@ class TcpRule(TransportLayerRule):
         return self
 
     def getTimeoutCheck(self) -> Optional[PositiveInteger]:
-        """
-        This attribute defines the TCP Session timeout in seconds
-        """
+        """This attribute defines the TCP Session timeout in seconds"""
         return self.timeoutCheck
 
     def setTimeoutCheck(self, value: Optional[PositiveInteger]) -> "TcpRule":

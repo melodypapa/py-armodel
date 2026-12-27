@@ -10467,10 +10467,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.notImplemented("Unsupported TransportLayerRule in releases before R22-11")
 
     def writeTcpRule(self, element: ET.Element, rule: TcpRule):
-        self.writeTransportLayerRule(element, rule)
-        self.setChildElementOptionalPositiveInteger(element, "NUMBER-OF-PARALLEL-TCP-SESSIONS", cast(Integer, rule.getNumberOfParallelTcpSessions()))
-        self.setChildElementOptionalBooleanValue(element, "STATE-MANAGEMENT-BASED-ON-TCP-FLAGS", rule.getStateManagementBasedOnTcpFlags())
-        self.setChildElementOptionalPositiveInteger(element, "TIMEOUT-CHECK", cast(Integer, rule.getTimeoutCheck()))
+        self.notImplemented("Unsupported TcpRule in releases before R22-11")
 
     def writeUdpRule(self, element: ET.Element, rule: UdpRule):
         self.writeTransportLayerRule(element, rule)

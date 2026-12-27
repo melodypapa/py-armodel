@@ -1,14 +1,14 @@
 """
-Reader tests for the TcpRule child of FirewallRule (AUTOSAR_AP_TPS_PlatformModuleDeployment,
-class TcpRule, AUTOSAR_00052.xsd line 120644 — XSD-only, no own table in repo corpus).
+Reader tests for the TcpRule child of FirewallRule (R26-11
+AUTOSAR_AP_TPS_ManifestSpecification Table 12.111, p.721).
 
-Covers the FirewallRule.transportLayerRule choice (00052 L59088-59098): the
-TRANSPORT-LAYER-RULE element wraps a single TCP-RULE child carrying the TcpRule members
-NUMBER-OF-PARALLEL-TCP-SESSIONS / STATE-MANAGEMENT-BASED-ON-TCP-FLAGS / TIMEOUT-CHECK in
-XSD order, plus the absent/childless cases (childless falls back to the abstract
+Covers the FirewallRule.transportLayerRule choice: the TRANSPORT-LAYER-RULE element wraps a
+single TCP-RULE child carrying the 3 TcpRule members (NUMBER-OF-PARALLEL-TCP-SESSIONS /
+STATE-MANAGEMENT-BASED-ON-TCP-FLAGS / TIMEOUT-CHECK) plus the inherited TransportLayerRule
+members in XSD order, and the absent/childless cases (childless falls back to the abstract
 TransportLayerRule placeholder).
 
-Round-trip counterpart: tests/test_armodel/writer/test_tcp_rule.py
+Round-trip counterpart: tests/test_armodel/writer/r4x/test_tcp_rule.py
 """
 
 import xml.etree.ElementTree as ET
