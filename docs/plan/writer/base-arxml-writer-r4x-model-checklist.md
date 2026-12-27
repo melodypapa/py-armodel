@@ -529,7 +529,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `DATA-EXCHANGE-POINT` | `writeDataExchangePoint()` | `DataExchangePoint` | R23-11 | 4.3.0 | correct |
 | `DATA-FORMAT-TAILORING` | `writeDataFormatTailoring()` | `DataFormatTailoring` | R23-11 | 4.3.0 | correct |
 | `DATA-INTERFACE` (group) | `writeDataInterface()` | `DataInterface` | R23-11 | 4.0.3 | correct |
-| `DESTINATION-MAC-ADDRESS`, `DESTINATION-MAC-ADDRESS-MASK`, `ETHER-TYPE`, `SOURCE-MAC-ADDRESS`, `SOURCE-MAC-ADDRESS-MASK`, `VLAN-ID`, `VLAN-PRIORITY` | `writeDataLinkLayerRule()` | `DataLinkLayerRule` | R23-11 | 4.3.0 | correct |
+| `DESTINATION-MAC-ADDRESS`, `DESTINATION-MAC-ADDRESS-MASK`, `ETHER-TYPE`, `SOURCE-MAC-ADDRESS`, `SOURCE-MAC-ADDRESS-MASK`, `VLAN-ID`, `VLAN-PRIORITY` | `writeDataLinkLayerRule()` | `DataLinkLayerRule` | R26-11 | 4.3.0 | correct |
 | `COMMUNICATION-DIRECTION`, `EVENT-GROUP-REFS`, `EVENT-HANDLER-REFS`, `INTRODUCTION`, `SERVICE-INSTANCE-REFS` | `writeDataMapping()` | `DataMapping` | R4.3.1, R23-11 | 3.0.1 | correct |
 | `SW-DATA-DEF-PROPS` | `writeDataPrototype()` | `DataPrototype` | R23-11 | 2.0 | correct |
 | `DATA-PROTOTYPE-GROUP` | `writeDataPrototypeGroup()` | `DataPrototypeGroup` | R23-11 | 4.1.1 | correct |

@@ -10401,16 +10401,8 @@ class ARXMLWriter(AbstractARXMLWriter):
                 for indication in indications:
                     self.writeVariableDataPrototype(indications_tag, indication)
 
-    def writeDataLinkLayerRule(self, element: ET.Element, rule: Optional[DataLinkLayerRule]):
-        if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalMacAddressString(element, "DESTINATION-MAC-ADDRESS", rule.getDestinationMacAddress())
-            self.setChildElementOptionalMacAddressString(element, "DESTINATION-MAC-ADDRESS-MASK", rule.getDestinationMacAddressMask())
-            self.setChildElementOptionalPositiveInteger(element, "ETHER-TYPE", rule.getEtherType())
-            self.setChildElementOptionalMacAddressString(element, "SOURCE-MAC-ADDRESS", rule.getSourceMacAddress())
-            self.setChildElementOptionalMacAddressString(element, "SOURCE-MAC-ADDRESS-MASK", rule.getSourceMacAddressMask())
-            self.setChildElementOptionalPositiveInteger(element, "VLAN-ID", rule.getVlanId())
-            self.setChildElementOptionalPositiveInteger(element, "VLAN-PRIORITY", rule.getVlanPriority())
+    def writeDataLinkLayerRule(self, element: ET.Element, rule: DataLinkLayerRule):
+        self.notImplemented("Unsupported DataLinkLayerRule in releases before R22-11")
 
     def writePayloadBytePatternRule(self, element: ET.Element, payload_rule: PayloadBytePatternRule):
         self.writeARObject(element, payload_rule)

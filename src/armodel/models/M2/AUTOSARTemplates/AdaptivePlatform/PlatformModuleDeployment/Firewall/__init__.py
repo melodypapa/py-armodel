@@ -1320,29 +1320,28 @@ class UdpRule(TransportLayerRule):
 
 
 class DataLinkLayerRule(ARObject):
-    """
-    Configuration of filter rules on the DataLink layer Tags: atp.Status=candidate
-    """
+    """Configuration of filter rules on the DataLink layer"""
 
     # DataLinkLayerRule method parity checklist:
-    # Spec: AUTOSAR_AP_TPS_PlatformModuleDeployment (AdaptivePlatform), class DataLinkLayerRule, AUTOSAR_00052.xsd line 27236 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.104, p.717
+    # Spec verified: R26-11
+    # Releases: R22-11 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getDestinationMacAddress        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDestinationMacAddress        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDestinationMacAddressMask    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDestinationMacAddressMask    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getEtherType                    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setEtherType                    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSourceMacAddress             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSourceMacAddress             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSourceMacAddressMask         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSourceMacAddressMask         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getVlanId                       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setVlanId                       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getVlanPriority                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setVlanPriority                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getDestinationMacAddress        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDestinationMacAddress        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDestinationMacAddressMask    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDestinationMacAddressMask    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getEtherType                    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setEtherType                    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSourceMacAddress             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSourceMacAddress             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSourceMacAddressMask         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSourceMacAddressMask         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getVlanId                       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setVlanId                       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getVlanPriority                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setVlanPriority                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
