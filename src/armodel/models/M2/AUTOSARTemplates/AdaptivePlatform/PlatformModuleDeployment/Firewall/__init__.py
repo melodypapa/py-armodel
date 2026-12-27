@@ -973,29 +973,30 @@ class SomeipProtocolRule(ARObject):
 
 
 class SomeipSdRule(ARObject):
-    """Configuration of SOME/IP Service Discovery firewall rules Tags: atp.Status=candidate"""
+    """Configuration of SOME/IP Service Discovery firewall rules"""
 
     # SomeipSdRule method parity checklist:
-    # Spec: AUTOSAR_AP_TPS_PlatformModuleDeployment (AdaptivePlatform), class SomeipSdRule, AUTOSAR_00052.xsd line 110652 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.115, p.723
+    # Spec verified: R26-11
+    # Releases: R22-11 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getEntryType             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setEntryType             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getEventGroupId          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setEventGroupId          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMaxMajorVersion       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setMaxMajorVersion       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMaxMinorVersion       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setMaxMinorVersion       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMinMajorVersion       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setMinMajorVersion       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMinMinorVersion       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setMinMinorVersion       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getServiceInstanceId     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setServiceInstanceId     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getServiceInterfaceId    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setServiceInterfaceId    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getEntryType             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setEntryType             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getEventGroupId          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setEventGroupId          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMaxMajorVersion       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setMaxMajorVersion       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMaxMinorVersion       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setMaxMinorVersion       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMinMajorVersion       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setMinMajorVersion       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMinMinorVersion       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setMinMinorVersion       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getServiceInstanceId     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setServiceInstanceId     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getServiceInterfaceId    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setServiceInterfaceId    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()

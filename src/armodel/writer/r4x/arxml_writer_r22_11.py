@@ -11,6 +11,7 @@ from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeploymen
     PayloadBytePatternRule,
     PayloadBytePatternRulePart,
     SomeipProtocolRule,
+    SomeipSdRule,
     TcpRule,
     TransportLayerRule,
     UdpRule,
@@ -205,4 +206,20 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
             self.setChildElementOptionalPositiveInteger(element, "METHOD-ID", rule.getMethodId())
             self.setChildElementOptionalPositiveInteger(element, "PROTOCOL-VERSION", rule.getProtocolVersion())
             self.setChildElementOptionalPositiveInteger(element, "RETURN-CODE", rule.getReturnCode())
+            self.setChildElementOptionalPositiveInteger(element, "SERVICE-INTERFACE-ID", rule.getServiceInterfaceId())
+
+    def writeSomeipSdRule(self, element: ET.Element, rule: Optional[SomeipSdRule]):
+        """
+        Writer for AUTOSAR versions:
+          - R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        if rule is not None:
+            self.writeARObject(element, rule)
+            self.setChildElementOptionalPositiveInteger(element, "ENTRY-TYPE", rule.getEntryType())
+            self.setChildElementOptionalPositiveInteger(element, "EVENT-GROUP-ID", rule.getEventGroupId())
+            self.setChildElementOptionalPositiveInteger(element, "MAX-MAJOR-VERSION", rule.getMaxMajorVersion())
+            self.setChildElementOptionalPositiveInteger(element, "MAX-MINOR-VERSION", rule.getMaxMinorVersion())
+            self.setChildElementOptionalPositiveInteger(element, "MIN-MAJOR-VERSION", rule.getMinMajorVersion())
+            self.setChildElementOptionalPositiveInteger(element, "MIN-MINOR-VERSION", rule.getMinMinorVersion())
+            self.setChildElementOptionalPositiveInteger(element, "SERVICE-INSTANCE-ID", rule.getServiceInstanceId())
             self.setChildElementOptionalPositiveInteger(element, "SERVICE-INTERFACE-ID", rule.getServiceInterfaceId())

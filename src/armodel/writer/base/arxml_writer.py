@@ -10414,16 +10414,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.notImplemented("Unsupported SomeipProtocolRule in releases before R22-11")
 
     def writeSomeipSdRule(self, element: ET.Element, rule: Optional[SomeipSdRule]):
-        if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalPositiveInteger(element, "ENTRY-TYPE", rule.getEntryType())
-            self.setChildElementOptionalPositiveInteger(element, "EVENT-GROUP-ID", rule.getEventGroupId())
-            self.setChildElementOptionalPositiveInteger(element, "MAX-MAJOR-VERSION", rule.getMaxMajorVersion())
-            self.setChildElementOptionalPositiveInteger(element, "MAX-MINOR-VERSION", rule.getMaxMinorVersion())
-            self.setChildElementOptionalPositiveInteger(element, "MIN-MAJOR-VERSION", rule.getMinMajorVersion())
-            self.setChildElementOptionalPositiveInteger(element, "MIN-MINOR-VERSION", rule.getMinMinorVersion())
-            self.setChildElementOptionalPositiveInteger(element, "SERVICE-INSTANCE-ID", rule.getServiceInstanceId())
-            self.setChildElementOptionalPositiveInteger(element, "SERVICE-INTERFACE-ID", rule.getServiceInterfaceId())
+        self.notImplemented("Unsupported SomeipSdRule in releases before R22-11")
 
     def writeDoIpRule(self, element: ET.Element, rule: Optional[DoIpRule]):
         if rule is not None:
