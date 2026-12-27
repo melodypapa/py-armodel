@@ -191,6 +191,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import 
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.PncMapping import PncMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
     DataPrototypeTransformationProps,
+    DataPrototypeWithApplicationDataTypeInSystemRef,
     EndToEndTransformationComSpecProps,
     EndToEndTransformationDescription,
     SOMEIPTransformationProps,
@@ -724,7 +725,7 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         if dp_in_system_ref is not None:
             ref_element = ET.SubElement(child_element, "DATA-PROTOTYPE-REF")
             dp_element = ET.SubElement(ref_element, "DATA-PROTOTYPE-WITH-APPLICATION-DATA-TYPE-IN-SYSTEM-REF")
-            self.writeDataPrototypeWithApplicationDataTypeInSystemRef(dp_element, dp_in_system_ref)
+            self.writeDataPrototypeWithApplicationDataTypeInSystemRef(dp_element, cast(DataPrototypeWithApplicationDataTypeInSystemRef, dp_in_system_ref))
         self.setSwDataDefProps(child_element, "NETWORK-REPRESENTATION-PROPS", props.getNetworkRepresentationProps())
         self.setChildElementOptionalRefType(child_element, "TRANSFORMATION-PROPS-REF", props.getTransformationPropsRef())
 

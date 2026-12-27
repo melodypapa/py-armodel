@@ -1459,7 +1459,7 @@ class DataPrototypeTransformationProps(ARObject):
         self.dataPrototypeInPortInterfaceRef: Optional[DataPrototypeReference] = None
 
         # Reference to a DataPrototype that is transported in the serialized ISignal.
-        self.dataPrototypeRef: Optional[DataPrototypeWithApplicationDataTypeInSystemRef] = None
+        self.dataPrototypeRef: Optional[DataPrototypeInSystemRef] = None
 
         # Specification of the actual network representation for the referenced primitive DataPrototype. If a network representation is provided then the baseType shall be used by the Transformer as input for the serialization/deserilaization. Stereotypes: atpSplitable Tags: atp.Splitkey=networkRepresentationProps
         self.networkRepresentationProps: Optional[SwDataDefProps] = None
@@ -1482,13 +1482,13 @@ class DataPrototypeTransformationProps(ARObject):
             self.dataPrototypeInPortInterfaceRef = value
         return self
 
-    def getDataPrototypeRef(self) -> Optional[DataPrototypeWithApplicationDataTypeInSystemRef]:
+    def getDataPrototypeRef(self) -> Optional[DataPrototypeInSystemRef]:
         """
         Reference to a DataPrototype that is transported in the serialized ISignal.
         """
         return self.dataPrototypeRef
 
-    def setDataPrototypeRef(self, value: Optional[DataPrototypeWithApplicationDataTypeInSystemRef]) -> DataPrototypeTransformationProps:
+    def setDataPrototypeRef(self, value: Optional[DataPrototypeInSystemRef]) -> DataPrototypeTransformationProps:
         """
         Reference to a DataPrototype that is transported in the serialized ISignal.
         A None value is a no-op and does not overwrite an existing dataPrototypeRef.
