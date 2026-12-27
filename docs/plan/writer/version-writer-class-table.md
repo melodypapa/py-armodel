@@ -144,8 +144,9 @@ Counts over the support table; the last two columns compare a release with the r
 | `ARXMLWriterR2_1_18` | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `ARXMLWriterR4_0_3` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 3 | 3 | 3 | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | `ARXMLWriterR4_1_1` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 1 |
-| `ARXMLWriterR4_3_0` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `ARXMLWriterR4_3_1` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 147 | 146 | 146 | 147 | 147 | 147 | 147 | 135 | 135 | 134 | 134 |
+| `ARXMLWriterR4_3_0` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `ARXMLWriterR4_3_1` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 148 | 146 | 146 | 147 | 147 | 147 | 147 | 135 | 135 | 134 | 134 |
+| `ARXMLWriterR4_4_0` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `ARXMLWriterR19_03` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
 | `ARXMLWriterR19_11` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | `ARXMLWriterR22_11` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | 14 | 14 | 13 | 13 |
@@ -155,7 +156,7 @@ Counts over the support table; the last two columns compare a release with the r
 | `ARXMLWriter` | 93 | 140 | 140 | 199 | 199 | 200 | 217 | 201 | 208 | 208 | 205 | 222 | 206 | 213 | 213 | 231 | 243 | 243 | 327 | 477 | 486 | 487 | 634 | 640 | 782 | 693 | 738 | 737 | 767 | 852 | 877 | 898 | 952 | 950 | 906 | 890 |
 | `AbstractARXMLWriter` | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | `BaseARXMLWriterR4x` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 360 | 360 | 360 | 360 | 360 | 360 | 360 | 317 | 317 | 317 | 317 | 317 | 317 | 317 | 311 | 311 | 311 | 311 |
-| `no writer method` | 27 | 40 | 40 | 68 | 68 | 68 | 73 | 69 | 71 | 71 | 68 | 73 | 69 | 71 | 71 | 75 | 77 | 77 | 212 | 250 | 259 | 260 | 324 | 330 | 395 | 396 | 408 | 409 | 417 | 432 | 427 | 437 | 460 | 460 | 437 | 422 |
+| `no writer method` | 27 | 40 | 40 | 68 | 68 | 68 | 73 | 69 | 71 | 71 | 68 | 73 | 69 | 71 | 71 | 75 | 77 | 77 | 212 | 250 | 259 | 260 | 324 | 330 | 394 | 395 | 407 | 408 | 417 | 432 | 427 | 437 | 460 | 460 | 437 | 422 |
 | `removed` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 21 | 21 | 32 | 32 | 35 | 35 | 40 | 45 | 60 | 62 | 67 | 67 | 135 | 164 |
 | `—` | 1855 | 1793 | 1793 | 1706 | 1706 | 1705 | 1682 | 1703 | 1694 | 1694 | 1700 | 1677 | 1698 | 1689 | 1689 | 1667 | 1653 | 1653 | 1074 | 885 | 867 | 865 | 634 | 622 | 401 | 386 | 327 | 325 | 283 | 178 | 143 | 97 | 9 | 11 | 11 | 14 |
 
@@ -200,8 +201,6 @@ Counts over the support table; the last two columns compare a release with the r
 `ARXMLWriterR4_2_1` defines no writer method itself, so its column names the classes it inherits from.
 
 `ARXMLWriterR4_2_2` defines no writer method itself, so its column names the classes it inherits from.
-
-`ARXMLWriterR4_4_0` defines no writer method itself, so its column names the classes it inherits from.
 
 `ARXMLWriterR20_11` defines no writer method itself, so its column names the classes it inherits from.
 
@@ -4251,7 +4250,7 @@ Classes that are absent or removed in a release between their first and last XSD
 | G37 | `EnvironmentCaptureToReportingEnum` | `ENVIRONMENT-CAPTURE-TO-REPORTING-ENUM` | class | — | 4.2.1 | R21-11 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | removed | removed | removed | removed | removed |
 | G37 | `EthernetFrame` | `ETHERNET-FRAME` | class | — | 4.0.3 | 4.2.2 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed |
 | G37 | `IkeAuthenticationMethodEnum` | `IKE-AUTHENTICATION-METHOD-ENUM` | class | — | 4.4.0 | R20-11 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | removed | removed | removed | removed | removed | removed |
-| G37 | `ImplementationDataTypeElementInSystemRef` | `IMPLEMENTATION-DATA-TYPE-ELEMENT-IN-SYSTEM-REF` | class | — | 4.3.0 | R19-03 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | removed | removed | removed | removed | removed | removed | removed | removed |
+| G37 | `ImplementationDataTypeElementInSystemRef` | `IMPLEMENTATION-DATA-TYPE-ELEMENT-IN-SYSTEM-REF` | class | class | 4.3.0 | R19-03 | `writeImplementationDataTypeElementInSystemRef()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriterR4_3_0 | ARXMLWriterR4_3_1 | ARXMLWriterR4_4_0 | ARXMLWriterR4_4_0 | removed | removed | removed | removed | removed | removed | removed | removed |
 | G37 | `KeyUsageRestrictionEnum` | `KEY-USAGE-RESTRICTION-ENUM` | class | — | 4.2.1 | 4.2.2 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed |
 | G37 | `LinNmCluster` | `LIN-NM-CLUSTER` | class | — | 4.3.0 | R19-03 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | removed | removed | removed | removed | removed | removed | removed | removed |
 | G37 | `LogicAddress` | `LOGIC-ADDRESS` | class | — | 4.0.3 | 4.2.2 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed |

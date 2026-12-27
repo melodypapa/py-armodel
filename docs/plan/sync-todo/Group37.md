@@ -514,16 +514,17 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `ImplementationDataTypeElementInSystemRef` — ARObject — legacy: R23-11 XSD `IMPLEMENTATION-DATA-TYPE-ELEMENT-IN-SYSTEM-REF` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 7.21, p.474)
-  - module: M2/AUTOSARTemplates/SystemTemplate/Transformer.py (new file)
+  - module: M2/AUTOSARTemplates/SystemTemplate/Transformer/__init__.py
   - spec package: `AUTOSAR Templates::SystemTemplate::Transformer::ImplementationDataTypeElementInSystemRef`
-  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 7.21, p.474 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
+  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 7.21, p.474 (no R23-11 table) + the R23-11 XSD documentation
+  - Step 1 note: Table 7.21 body lines 11054–11063 rendered above caption 11067, continuation lines 11069–11072 — concrete Class, Package `M2::AUTOSARTemplates::SystemTemplate::Transformer` (`Transformer` is non-leaf ⇒ `__init__.py`, not the generated `Transformer.py` hint), Note "This class represents the ability to reference an ImplementationDataTypeElement in the context of a System.", Base `ARObject, DataPrototypeInSystemRef` (most-derived modeled base `DataPrototypeInSystemRef`, stamped R4.3.1), 6 `ref` Attribute rows in displayed order: `base` (`Optional[RefType] baseRef`, `atp.Status=obsolete` R4.3.1, `removed` R4.4.0+), `contextImplementationDataElement` (`List[RefType] contextImplementationDataElementRefs`, `*`, wrapper `CONTEXT-IMPLEMENTATION-DATA-ELEMENT-REFS`), `contextPortPrototype` (`Optional[RefType] contextPortPrototypeRef`), `contextSwcPrototype` (`List[RefType] contextSwcPrototypeRefs`, `*`, wrapper `CONTEXT-SWC-PROTOTYPE-REFS`), `rootDataPrototype` (`Optional[RefType] rootDataPrototypeRef`), `targetImplementationDataTypeElement` (`Optional[RefType] targetImplementationDataTypeElementRef`). Class group active R4.3.0–R19-03, `atp.Status="removed"` R19-11–R26-11 ⇒ `# Releases: R4.3.0 - R26-11`. Parent combine `DataPrototypeTransformationProps.dataPrototypeRef` stays `Optional[DataPrototypeWithApplicationDataTypeInSystemRef]` with `writeDataPrototypeTransformationProps` still calling `writeDataPrototypeWithApplicationDataTypeInSystemRef` (user decision; widening reverted in `dba04ed98`).
+  - [x] Step 2 — Write model class unit test (Red)
+  - [x] Step 3 — Implement model class (Green)
+  - [x] Step 4 — Sync docstrings (wipe + rewrite)
+  - [x] Step 5 — Write reader/writer round-trip test (Red)
+  - [x] Step 6 — Update parser & writer (Green)
+  - [x] Step 7 — Update checklist comment
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
 - [ ] `KeyUsageRestrictionEnum` — ARObject — legacy: R23-11 XSD `KEY-USAGE-RESTRICTION-ENUM` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)

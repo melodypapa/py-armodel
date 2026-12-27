@@ -3,7 +3,7 @@
 import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerToSignalGroupMapping
-from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import DataPrototypeInSystemRef, DataPrototypeWithApplicationDataTypeInSystemRef
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import DataPrototypeInSystemRef, DataPrototypeWithApplicationDataTypeInSystemRef, ImplementationDataTypeElementInSystemRef
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer.InstanceRef import ApplicationDataPrototypeInSystemInstanceRef
 from armodel.release import AUTOSARRelease
 from armodel.writer.r4x.arxml_writer_r4_2_2 import ARXMLWriterR4_2_2
@@ -41,6 +41,28 @@ class ARXMLWriterR4_3_0(ARXMLWriterR4_2_2):
                 for ref in data_prototype.getContextDataPrototypeRefs():
                     self.setChildElementOptionalRefType(child_element, "CONTEXT-DATA-PROTOTYPE-REF", ref)
                 self.setChildElementOptionalRefType(child_element, "TARGET-DATA-PROTOTYPE-REF", data_prototype.getTargetDataPrototypeRef())
+
+    def writeImplementationDataTypeElementInSystemRef(self, element: ET.Element, iref: ImplementationDataTypeElementInSystemRef):
+        """
+        Writer for AUTOSAR versions:
+          - R4.3.0
+        """
+        if iref is not None:
+            self.writeDataPrototypeInSystemRef(element, iref)
+            self.setChildElementOptionalRefType(element, "BASE-REF", iref.getBaseRef())
+            swc_refs = iref.getContextSwcPrototypeRefs()
+            if len(swc_refs) > 0:
+                swcs_element = ET.SubElement(element, "CONTEXT-SWC-PROTOTYPE-REFS")
+                for ref in swc_refs:
+                    self.setChildElementOptionalRefType(swcs_element, "CONTEXT-SWC-PROTOTYPE-REF", ref)
+            self.setChildElementOptionalRefType(element, "CONTEXT-PORT-PROTOTYPE-REF", iref.getContextPortPrototypeRef())
+            self.setChildElementOptionalRefType(element, "ROOT-DATA-PROTOTYPE-REF", iref.getRootDataPrototypeRef())
+            impl_refs = iref.getContextImplementationDataElementRefs()
+            if len(impl_refs) > 0:
+                impls_element = ET.SubElement(element, "CONTEXT-IMPLEMENTATION-DATA-ELEMENT-REFS")
+                for ref in impl_refs:
+                    self.setChildElementOptionalRefType(impls_element, "CONTEXT-IMPLEMENTATION-DATA-ELEMENT-REF", ref)
+            self.setChildElementOptionalRefType(element, "TARGET-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF", iref.getTargetImplementationDataTypeElementRef())
 
     def writeApplicationDataPrototypeInSystemInstanceRef(self, element: ET.Element, iref: ApplicationDataPrototypeInSystemInstanceRef):
         """

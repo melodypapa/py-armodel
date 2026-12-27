@@ -1098,7 +1098,9 @@ def _xsd_index_in(text: str) -> Dict[str, object]:
                     (removed if status == "removed" else obsolete).append([tag, member, element.sourceline or 0])
                 else:
                     active.append(tag)
-        groups[name] = {"active": active, "removed": removed, "obsolete": obsolete}
+        group_infos = [appinfo.text or "" for appinfo in group.findall("x:annotation/x:appinfo", ns)]
+        group_status = "removed" if any(_REMOVED_MARK in info for info in group_infos) else "obsolete" if any(_OBSOLETE_MARK in info for info in group_infos) else ""
+        groups[name] = {"active": active, "removed": removed, "obsolete": obsolete, "status": group_status}
     types: Dict[str, object] = {}
     for ctype in root.xpath("//x:complexType[@name]", namespaces=ns):
         name = str(ctype.get("name"))
@@ -2591,12 +2593,17 @@ def _group_declares(release: Optional[str], cls: str, element: str) -> str:
     return "declares" if element in text[m.end() : end] else "lacks"
 
 
+def _writer_leaf_release_key(path: Path) -> Tuple[int, int, int]:
+    match = re.match(r"arxml_writer_r(\d+(?:_\d+)*)", path.stem)
+    return _release_sort_key(match.group(1).replace("_", ".")) if match else (0, 0, 0)
+
+
 @_cached_arg("writer_source_paths")
 def _writer_source_paths() -> Tuple[Path, ...]:
     """Writer files across the whole ladder, shared bases plus every release leaf."""
     paths = [WRITER, BASE_WRITER_R4X, BASE_WRITER_LEGACY]
-    paths += sorted(Path("src/armodel/writer/legacy").glob("arxml_writer_*.py"))
-    paths += sorted(Path("src/armodel/writer/r4x").glob("arxml_writer_*.py"))
+    paths += sorted(Path("src/armodel/writer/legacy").glob("arxml_writer_*.py"), key=_writer_leaf_release_key)
+    paths += sorted(Path("src/armodel/writer/r4x").glob("arxml_writer_*.py"), key=_writer_leaf_release_key)
     return tuple(p for p in paths if p.is_file())
 
 
@@ -4246,6 +4253,15 @@ def _is_writer_suppression(lines: Sequence[str]) -> bool:
     return not any("SubElement(" in line or "setChildElement" in line or re.search(r"self\.write\w+\(", line) for line in code)
 
 
+@_cached_arg("xsd_group_status")
+def _xsd_group_status(release: str, group: str) -> str:
+    path = _xsd_path(release)
+    if path is None or not (_REPO_ROOT / path).exists():
+        return ""
+    entry = (_xsd_schema(release)["groups"] or {}).get(group)
+    return str(entry.get("status") or "") if isinstance(entry, dict) else ""
+
+
 @_cached_arg("effective_writer_definition")
 def _effective_writer_definition(release: str, method: str):
     src = str(_REPO_ROOT / "src")
@@ -4373,9 +4389,11 @@ def check_additive(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
             signature = group_members.get(release, {}).get(group, ((), ()))
             owner = real[0]
             family = "legacy" if release.startswith(("R2.", "R3.")) else "r4x"
-            key = (family, signature)
+            key = (family, signature, _xsd_group_status(release, group))
             if key in inherited and inherited[key][0] != owner:
-                duplicates.append("%s (duplicates %s's body from %s)" % (release, inherited[key][1], owner))
+                both_removed = _xsd_group_status(release, group) == "removed" and _xsd_group_status(inherited[key][1], group) == "removed"
+                if not both_removed:
+                    duplicates.append("%s (duplicates %s's body from %s)" % (release, inherited[key][1], owner))
             else:
                 inherited[key] = (owner, release)
         if duplicates:

@@ -1734,6 +1734,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
     DataTransformation,
     DataTransformationKindEnum,
     ImplementationDataTypeElementInPortInterfaceRef,
+    ImplementationDataTypeElementInSystemRef,
     DataTransformationSet,
     E2EProfileCompatibilityProps,
     EndToEndProfileBehaviorEnum,
@@ -18704,6 +18705,21 @@ class ARXMLParser(AbstractARXMLParser):
         dp_element = self.find(element, "DATA-PROTOTYPE-IREF")
         if dp_element is not None:
             iref.setDataPrototypeIRef(self.readApplicationDataPrototypeInSystemInstanceRef(dp_element))
+
+    def readImplementationDataTypeElementInSystemRef(self, element: ET.Element, iref: ImplementationDataTypeElementInSystemRef):
+        self.readDataPrototypeInSystemRef(element, iref)
+        iref.setBaseRef(self.getChildElementOptionalRefType(element, "BASE-REF"))
+        swc_element = self.find(element, "CONTEXT-SWC-PROTOTYPE-REFS")
+        if swc_element is not None:
+            for ref in self.getChildElementRefTypeList(swc_element, "CONTEXT-SWC-PROTOTYPE-REF"):
+                iref.addContextSwcPrototypeRef(ref)
+        iref.setContextPortPrototypeRef(self.getChildElementOptionalRefType(element, "CONTEXT-PORT-PROTOTYPE-REF"))
+        iref.setRootDataPrototypeRef(self.getChildElementOptionalRefType(element, "ROOT-DATA-PROTOTYPE-REF"))
+        impl_element = self.find(element, "CONTEXT-IMPLEMENTATION-DATA-ELEMENT-REFS")
+        if impl_element is not None:
+            for ref in self.getChildElementRefTypeList(impl_element, "CONTEXT-IMPLEMENTATION-DATA-ELEMENT-REF"):
+                iref.addContextImplementationDataElementRef(ref)
+        iref.setTargetImplementationDataTypeElementRef(self.getChildElementOptionalRefType(element, "TARGET-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF"))
 
     def readDataPrototypeInPortInterfaceRef(self, element: ET.Element, ref: DataPrototypeInPortInterfaceRef):
         self.readDataPrototypeReference(element, ref)
