@@ -120,6 +120,34 @@ class TestReadSenderReceiverInterfaceMetaDataItemSets:
         assert sets[1].getDataElementRefs() == []
         assert sets[1].getMetaDataItems() == []
 
+    def test_read_checksum_and_timestamp(self, parser):
+        """
+        Test that S/T attributes on META-DATA-ITEM-SET are read onto the set itself.
+        """
+        sr_interface = _sr_interface()
+        element = ET.fromstring(
+            f"""<SENDER-RECEIVER-INTERFACE xmlns='{NS}'>
+                <META-DATA-ITEM-SETS>
+                    <META-DATA-ITEM-SET S='chk-set' T='2023-11-01T10:00:00Z'>
+                        <META-DATA-ITEMS>
+                            <META-DATA-ITEM S='chk-item' T='2023-11-01T11:00:00Z'>
+                                <LENGTH>8</LENGTH>
+                            </META-DATA-ITEM>
+                        </META-DATA-ITEMS>
+                    </META-DATA-ITEM-SET>
+                </META-DATA-ITEM-SETS>
+            </SENDER-RECEIVER-INTERFACE>"""
+        )
+
+        parser.readSenderReceiverInterfaceMetaDataItemSets(element, sr_interface)
+
+        mapping_set = sr_interface.getMetaDataItemSets()[0]
+        assert mapping_set.getChecksum().getValue() == "chk-set"
+        assert mapping_set.getTimestamp().getValue() == "2023-11-01T10:00:00Z"
+        item = mapping_set.getMetaDataItems()[0]
+        assert item.getChecksum().getValue() == "chk-item"
+        assert item.getTimestamp().getValue() == "2023-11-01T11:00:00Z"
+
     def test_read_empty_wrapper_list(self, parser):
         """
         Test that a SENDER-RECEIVER-INTERFACE without META-DATA-ITEM-SETS

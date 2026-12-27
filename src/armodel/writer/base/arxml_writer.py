@@ -3507,13 +3507,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 self.writeMetaDataItemSet(sets_tag, mapping_set)
 
     def writeMetaDataItemSet(self, element: ET.Element, mapping_set: MetaDataItemSet):
-        child_element = ET.SubElement(element, "META-DATA-ITEM-SET")
-        self.setChildElementOptionalRefTypeList(child_element, "DATA-ELEMENT-REF", mapping_set.getDataElementRefs())
-        items = mapping_set.getMetaDataItems()
-        if len(items) > 0:
-            items_tag = ET.SubElement(child_element, "META-DATA-ITEMS")
-            for item in items:
-                self.writeMetaDataItem(items_tag, item)
+        self.notImplemented("Unsupported MetaDataItemSet in releases before R19-11")
 
     def writeMetaDataItem(self, element: ET.Element, item: MetaDataItem):
         self.notImplemented("Unsupported MetaDataItem in releases before R19-11")
