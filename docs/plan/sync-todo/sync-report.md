@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 922 | 46.6% |
+| [x] Done | 923 | 46.7% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 935 | 47.3% |
-| [ ] Implemented | 77 | 3.9% |
+| [ ] Implemented | 76 | 3.8% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 26 | 1.3% |
 
@@ -1435,7 +1435,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ParameterRequireComSpec`                               | R23-11               | [x] Done    | 6cf8476adb                               | Group10          |
 | `ParameterSwComponentType`                              | R23-11               | [ ] Deferred| e82f0ed83e                               | Group27          |
 | `PassThroughSwConnector`                                | R23-11               | [ ] Deferred| 1c0ee7d639                               | Group27          |
-| `PayloadBytePatternRule`                                | AUTOSAR_00052.xsd    | [ ] Implemented| d77a6727fc                               | Group1           |
+| `PayloadBytePatternRule`                                | R26-11               | [x] Done    | d77a6727fc                               | Group1           |
 | `PayloadBytePatternRulePart`                            | R26-11               | [x] Done    | 0cc195ce8e                               | Group1           |
 | `Pdu`                                                   | R23-11               | [ ] Implemented| b51f649ba4                               | Group31          |
 | `PduActivationRoutingGroup`                             | R23-11               | [ ] Deferred| 5cb5ddacc2                               | Group32          |
