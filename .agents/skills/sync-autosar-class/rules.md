@@ -59,7 +59,7 @@ Rule 0016 use).
 - Rule 0013 — Reader / Writer Source Style: 0013.1, 0013.2
 - Rule 0014 — Deviation Tracking
 - Rule 0015 — XSD vs PDF/markdown attribute authority
-- Rule 0016 — Class Closure & Spec Availability Discovery: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.7
+- Rule 0016 — Class Closure & Spec Availability Discovery: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.7, 16.8
 - Rule 0017 — Per-class session loop, commit & completion: 17.1, 17.2, 17.3, 17.4, 17.5
 - Rule 0018 — Step-level session todos: 18.1, 18.2, 18.3, 18.4
 - Rule 0019 — Cross-release legacy attribute merge
@@ -878,6 +878,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 6 | `setXxx` (`0..1`) / `addXxx` (`*`) only for children with no short name; one `createXxx<Subtype>` per concrete subtype of an abstract child | 0001.6 | — | 3 |
 | 7 | Every kept attribute has **both** a reader element and a writer element, and the names form matched pairs at every layer (0013.2) — a cross pair (`setX1` ↔ `getX2`) fails | 0001.7 | — | 5, 6 |
 | 8 | The reader and the writer entry points reach the helper of every aggregated class | 0001.7 | MEMBER | 5, 6 |
+| 8a | Every modeled member-type dependency class carries a provenance marker (`# Spec verified:` / `# XSD verified:`), or the user explicitly deferred it at 9b — an existing unstamped member class is an unsynced stub blocker | 0016.8 | DEP-STAMP | 1 |
 | 9 | Fields, accessor groups and checklist rows follow the displayed PDF row order | 0001.11 | — | 1, 3, 7 |
 | 10 | Class docstring, then every member's inline comment, getter docstring and setter docstring — each diffed individually against its spec `Note` **verbatim from the markdown** (walk the 0012.2 loop; diff, no spot-checks); every docstring was written fresh in this pass after the 0012.2.3 wipe | 0012.2 | — | 4 |
 | 11 | `__init__` carries no docstring | 0012.2 | DOC | 4 |
@@ -1834,6 +1835,29 @@ appended to the row itself:
   section elsewhere in the file — see Rule 0017.4.
 
 ---
+
+### 16.8 Dependency-stamp gate — unstamped member-type blockers *(added after the ComFindServiceGrantDesign → RPortPrototypeInExecutableInstanceRef incident, 2026-12-27)*
+
+"Exists in the codebase" is not a sync guarantee (16.5): a member-type class that
+already has a model class and a parity checklist but no `# Spec verified:` /
+`# XSD verified:` marker is still an **unsynced stub dependency**. A class MUST NOT
+reach 9b while any modeled member-type dependency (the classes referenced by its
+stored members and accessor annotations, excluding primitives and checklist-less
+helpers) lacks a provenance marker.
+
+- `audit_class.py` emits `DEP-STAMP` for this gate: a `WARN` naming each unstamped
+  dependency class, its module and the consuming accessor (`ok` when every modeled
+  dependency is stamped or none exists). Every `DEP-STAMP` WARN is a 9b blocker, not
+  a hand-off to waive silently.
+- At **Step 1** of every class — especially a row coming from a re-queued backlog —
+  run `audit_class.py <Class>` (or at latest at Step 7 / 9a). When `DEP-STAMP` warns,
+  insert the unstamped dependency class(es) into the sync queue **dependency-first**
+  and sync them before returning to the dependent class. If the user explicitly
+  defers a dependency at 9b, record the deferral in the 9b ask and in the class's
+  Step 8 deviation note; a later session must still treat it as open queue work.
+- Only modeled classes with a parity checklist containing a `# Spec:` line are
+  checked; primitives such as `RefType` / `Boolean` and checklist-less helpers are
+  ignored.
 
 ## Rule 0017 — Per-class session loop, commit & completion
 

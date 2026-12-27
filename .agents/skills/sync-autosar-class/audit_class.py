@@ -36,6 +36,16 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            is silently dropped on round-trip. Members with no helper of their
            own (inline emission per Rule 0025) only warn.
 
+  DEP-STAMP
+           Rule 0016.8: every modeled member-type dependency of the class that
+           carries a method parity checklist must itself carry a provenance
+           marker (`# Spec verified:` / `# XSD verified:`). An existing but
+           unstamped member class is a stub dependency — not a synced one — and
+           blocks 9b until it is queued dependency-first and synced, or
+           explicitly deferred by the user. Warns with the missing dependency
+           class, its file, and the consuming accessor; primitives and
+           checklist-less helper types are ignored.
+
   CREATE   an aggregated child class that carries a short name (`Referrable` in
            its model MRO, directly or through `Identifiable` /
            `MultilanguageReferrable` / `ARElement`) must be created through
@@ -4834,6 +4844,76 @@ def check_members(rep: Report, cls: str, node: ast.ClassDef, enum: bool) -> None
 _PATTERN_EXEMPT_CLASSES = frozenset({"Limit"})
 
 
+_CLASS_CHECKLIST_INDEX: Optional[Dict[str, Tuple[str, str]]] = None
+
+
+def _class_checklist_index() -> Dict[str, Tuple[str, str]]:
+    """Map every model class with a parity checklist to (file, provenance marker)."""
+    global _CLASS_CHECKLIST_INDEX
+    if _CLASS_CHECKLIST_INDEX is not None:
+        return _CLASS_CHECKLIST_INDEX
+    out: Dict[str, Tuple[str, str]] = {}
+    for path in sorted(MODELS_DIR.rglob("*.py")):
+        try:
+            rel = str(path.resolve().relative_to(_REPO_ROOT.resolve()))
+        except ValueError:
+            rel = str(path)
+        cur: Optional[str] = None
+        has_checklist = False
+        has_spec = False
+        marker = ""
+        for line in read(path).splitlines():
+            found = re.match(r"^class\s+(\w+)\b", line)
+            if found:
+                if cur is not None and has_checklist and has_spec:
+                    out.setdefault(cur, (rel, marker))
+                cur = found.group(1)
+                has_checklist = False
+                has_spec = False
+                marker = ""
+                continue
+            if cur is None:
+                continue
+            if "method parity checklist" in line:
+                has_checklist = True
+            stripped = line.strip()
+            if stripped.startswith("# Spec:"):
+                has_spec = True
+            if stripped.startswith(("# Spec verified:", "# XSD verified:")):
+                marker = stripped
+        if cur is not None and has_checklist and has_spec:
+            out.setdefault(cur, (rel, marker))
+    _CLASS_CHECKLIST_INDEX = out
+    return out
+
+
+def check_dep_stamp(rep: Report, cls: str, enum: bool) -> None:
+    if enum:
+        rep.ok("DEP-STAMP", "enum — no member-type dependencies")
+        return
+    index = _class_checklist_index()
+    deps: Dict[str, List[str]] = {}
+    for pairs in (_model_class_stored().get(cls, ()), _model_class_accessors().get(cls, ())):
+        for member_type, label in pairs:
+            if member_type == cls or member_type not in index:
+                continue
+            deps.setdefault(member_type, [])
+            if label not in deps[member_type]:
+                deps[member_type].append(label)
+    if not deps:
+        rep.ok("DEP-STAMP", "no modeled checklist member-type dependencies")
+        return
+    missing = sorted(name for name in deps if not index[name][1])
+    if missing:
+        desc = ", ".join("%s (%s; used by %s)" % (name, index[name][0], "/".join(deps[name][:2])) for name in missing)
+        rep.warn(
+            "DEP-STAMP",
+            "member-type dependency class(es) have no provenance marker: %s — queue dependency-first and sync before 9b, or record an explicit user deferral (Rule 0016.8)" % desc,
+        )
+        return
+    rep.ok("DEP-STAMP", "member-type dependencies stamped (%s)" % ", ".join(sorted(deps)))
+
+
 def check_pattern(rep: Report, node: ast.ClassDef) -> None:
     """Rule 0028, mechanical: an `ARLiteral` subclass whose docstring carries
     `xml.xsd.pattern=` must declare a `PATTERN` class attribute — a declared
@@ -5153,6 +5233,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_xsd_activation(rep, cls, enum, blk_lines)
     check_additive(rep, cls, enum, blk_lines)
     check_members(rep, cls, node, enum)
+    check_dep_stamp(rep, cls, enum)
     check_name(rep, cls, node, blk_lines)
     check_tref(rep, node, text)
     check_pattern(rep, node)

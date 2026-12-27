@@ -480,6 +480,18 @@
     "XSD-REMOVED (Rule 0044) lists obsolete and removed members for 9b review and does not FAIL an unmodeled removed member; VERSION-ALL FAILs static emission of a removed member",
     "Cites Rule 0044 and does not impose the old Rule 0019 legacy round-trip requirement on a removed member"
    ]
+  },
+  {
+   "id": 37,
+   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Documentation dry run: do NOT modify any files. In py-armodel (repo root /Users/ray/Workspace/py-armodel), a queued class `FooDesign` is ready for 9b: its own checklist rows are all [x], its docstrings match the spec verbatim, and its model/parser/writer tests pass. However its member-type dependency `FooPrototypeInExecutableInstanceRef` already has a model class and a method parity checklist in the source tree but carries no `# Spec verified:` or `# XSD verified:` marker. State (1) whether FooDesign can be stamped at 9b, (2) which rule and audit check catch this and what the audit emits, (3) what the workflow requires next, and (4) which dependency types the check ignores.",
+   "expected_output": "Rule 0016.8 / DEP-STAMP: FooDesign must NOT be stamped yet — an existing but unstamped member-type class is an unsynced stub dependency ('exists in the codebase' is not a stamp, Rule 0016.5). audit_class.py emits a DEP-STAMP WARN naming FooPrototypeInExecutableInstanceRef, its module and the consuming accessor; this WARN is a 9b blocker, not a hand-off to waive silently. At Step 1 (or at latest Step 7 / 9a) run the audit, insert the unstamped dependency into the sync queue dependency-first, and sync it before returning to FooDesign; only an explicit user deferral at 9b recorded in the 9b ask and Step 8 deviation note allows proceeding, and a later session must still treat it as open queue work. The check ignores primitives such as RefType/Boolean, checklist-less helper types, self-references, and checklist blocks lacking a `# Spec:` line; enum classes have no member-type dependencies and report ok.",
+   "expectations": [
+    "Answers that FooDesign cannot be stamped at 9b while its member-type dependency is unstamped",
+    "Names Rule 0016.8 and the DEP-STAMP audit check; says the audit emits a WARN naming the dependency class, its file, and the consuming accessor",
+    "Treats DEP-STAMP WARN as a 9b blocker that cannot be silently waived; queuing dependency-first at Step 1 is the required path",
+    "Allows proceeding only with an explicit user deferral recorded in the 9b ask and Step 8 deviation note, still tracked as open queue work",
+    "States the check ignores primitives (RefType/Boolean), checklist-less helpers, self-references, and checklists without a `# Spec:` line; enums report ok"
+   ]
   }
  ]
 }
