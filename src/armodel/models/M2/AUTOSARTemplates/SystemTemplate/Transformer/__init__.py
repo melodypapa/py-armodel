@@ -1306,6 +1306,42 @@ class DataPrototypeInSystemRef(ARObject, ABC):
         super().__init__()
 
 
+class DataPrototypeWithApplicationDataTypeInSystemRef(DataPrototypeInSystemRef):
+    """
+    This class represents a DataPrototype that is typed by an ApplicationDataType and may be aggregated within a composite application data type (record or array).
+    """
+
+    # DataPrototypeWithApplicationDataTypeInSystemRef method parity checklist:
+    # Spec: AUTOSAR_TPS_SystemTemplate.pdf (R4.3.1), Table 7.20, p.473
+    # Spec verified: R4.3.1
+    # Releases: R4.3.0 - R26-11
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1
+    # [x] getDataPrototypeIRef [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
+    # [x] setDataPrototypeIRef [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+
+    def __init__(self):
+        super().__init__()
+
+        # This represents the referenced ApplicationCompositeDataPrototype.
+        self.dataPrototypeIRef: Optional[ApplicationDataPrototypeInSystemInstanceRef] = None
+
+    def getDataPrototypeIRef(self) -> Optional[ApplicationDataPrototypeInSystemInstanceRef]:
+        """
+        This represents the referenced ApplicationCompositeDataPrototype.
+        """
+        return self.dataPrototypeIRef
+
+    def setDataPrototypeIRef(self, value: Optional[ApplicationDataPrototypeInSystemInstanceRef]) -> DataPrototypeWithApplicationDataTypeInSystemRef:
+        """
+        This represents the referenced ApplicationCompositeDataPrototype.
+        A None value is a no-op and does not overwrite an existing dataPrototypeIRef.
+        """
+        if value is not None:
+            self.dataPrototypeIRef = value
+        return self
+
+
 class DataPrototypeReference(ARObject, ABC):
     """
     This meta-class provides the ability to reference a DataPrototype.

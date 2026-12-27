@@ -1729,6 +1729,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
     DataPrototypeInSenderReceiverInterfaceInstanceRef,
     DataPrototypeInSystemRef,
     DataPrototypeReference,
+    DataPrototypeWithApplicationDataTypeInSystemRef,
     DataPrototypeTransformationProps,
     DataTransformation,
     DataTransformationKindEnum,
@@ -18697,6 +18698,12 @@ class ARXMLParser(AbstractARXMLParser):
     def readDataPrototypeInSystemRef(self, element: ET.Element, iref: DataPrototypeInSystemRef):
         self.readARObject(element, iref)
         # TAG-ID is atp.Status="removed" in every release declaring this group; skip it silently (Rule 0044).
+
+    def readDataPrototypeWithApplicationDataTypeInSystemRef(self, element: ET.Element, iref: DataPrototypeWithApplicationDataTypeInSystemRef):
+        self.readDataPrototypeInSystemRef(element, iref)
+        dp_element = self.find(element, "DATA-PROTOTYPE-IREF")
+        if dp_element is not None:
+            iref.setDataPrototypeIRef(self.readApplicationDataPrototypeInSystemInstanceRef(dp_element))
 
     def readDataPrototypeInPortInterfaceRef(self, element: ET.Element, ref: DataPrototypeInPortInterfaceRef):
         self.readDataPrototypeReference(element, ref)

@@ -29,8 +29,8 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 
 | Item | Count |
 |---|---:|
-| Writer methods checked | 1989 |
-| `correct` | 1981 |
+| Writer methods checked | 1991 |
+| `correct` | 1983 |
 | `incorrect` | 0 |
 | `other` | 8 |
 
@@ -539,9 +539,11 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `DATA-PROTOTYPE-IN-PORT-INTERFACE-REF` | `writeDataPrototypeInPortInterfaceRef()` | `DataPrototypeInPortInterfaceRef` | R23-11 | 4.4.0 | correct |
 | `DATA-PROTOTYPE-IN-SENDER-RECEIVER-INTERFACE-IREF` | `writeDataPrototypeInSenderReceiverInterfaceInstanceRef()` | `DataPrototypeInSenderReceiverInterfaceInstanceRef` | R23-11 | R21-11 | correct |
 | `DATA-PROTOTYPE-IREF` | `writeDataPrototypeInSystemInstanceRef()` | `DataPrototypeInSystemInstanceRef` | R23-11 | 2.1.18 | correct |
+| — | `writeDataPrototypeInSystemRef()` | `DataPrototypeInSystemRef` | R4.3.1 | — | correct |
 | `DATA-PROTOTYPE-MAPPING` | `writeDataPrototypeMapping()` | `DataPrototypeMapping` | R23-11 | 4.0.3 | correct |
 | `TAG-ID` | `writeDataPrototypeReference()` | `DataPrototypeReference` | R23-11 | 4.3.1 | correct |
-| `DATA-PROTOTYPE-TRANSFORMATION-PROPS` | `writeDataPrototypeTransformationProps()` | `DataPrototypeTransformationProps` | R23-11 | 4.3.0 | correct |
+| `DATA-PROTOTYPE-TRANSFORMATION-PROPS` | `writeDataPrototypeTransformationProps()` | `DataPrototypeTransformationProps` | R4.3.1, R23-11 | 4.3.0 | correct |
+| `DATA-PROTOTYPE-IREF` | `writeDataPrototypeWithApplicationDataTypeInSystemRef()` | `DataPrototypeWithApplicationDataTypeInSystemRef` | R4.3.1 | 2.1.18 | correct |
 | `DATA-RECEIVE-ERROR-EVENT` | `writeDataReceiveErrorEvent()` | `DataReceiveErrorEvent` | R23-11 | 2.0 | correct |
 | `DATA-RECEIVED-EVENT` | `writeDataReceivedEvent()` | `DataReceivedEvent` | R23-11 | 2.0 | correct |
 | `DATA-SEND-COMPLETED-EVENT` | `writeDataSendCompletedEvent()` | `DataSendCompletedEvent` | R23-11 | 2.0 | correct |

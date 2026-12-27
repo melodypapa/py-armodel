@@ -77,8 +77,8 @@ R4_ONLY_MEMBERS: Dict[str, Tuple[str, ...]] = {
 # R4.3.1-only members that the base writer does not emit, so the generator must not
 # duplicate them.
 MANUAL_OVERRIDES: Dict[str, Set[str]] = {
-    "R4.3.1": {"DiagnosticEventNeeds", "SignalServiceTranslationPropsSet", "TopicContent"},
-    "R23-11": {"EcucConfigurationClassAffection", "ClientServerToSignalGroupMapping", "HwPin"},
+    "R4.3.1": {"DataPrototypeWithApplicationDataTypeInSystemRef", "DiagnosticEventNeeds", "SignalServiceTranslationPropsSet", "TopicContent"},
+    "R23-11": {"DataPrototypeTransformationProps", "DataPrototypeWithApplicationDataTypeInSystemRef", "EcucConfigurationClassAffection", "ClientServerToSignalGroupMapping", "HwPin"},
 }
 # Class name -> XSD group holding the members emitted on the class element, for
 # classes whose content group is NOT the group sharing the class name (e.g. the

@@ -831,6 +831,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
     DataPrototypeInSenderReceiverInterfaceInstanceRef,
     DataPrototypeReference,
     DataPrototypeTransformationProps,
+    DataPrototypeWithApplicationDataTypeInSystemRef,
     DataTransformation,
     DataTransformationSet,
     ImplementationDataTypeElementInPortInterfaceRef,
@@ -2546,6 +2547,9 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeDataPrototypeInSystemRef(self, element: ET.Element, iref: DataPrototypeInSystemRef):
         self.notImplemented("Unsupported DataPrototypeInSystemRef in release <%s>" % self._release_label())
+
+    def writeDataPrototypeWithApplicationDataTypeInSystemRef(self, element: ET.Element, iref: DataPrototypeWithApplicationDataTypeInSystemRef):
+        self.notImplemented("Unsupported DataPrototypeWithApplicationDataTypeInSystemRef in release <%s>" % self._release_label())
 
     def writeAbstractEvent(self, element: ET.Element, event: AbstractEvent):
         self.writeIdentifiable(element, event)

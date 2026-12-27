@@ -85,7 +85,7 @@ def test_drop_lists_equal_the_xsd_difference():
     assert overrides["R4.3.1"] or overrides["R23-11"]
     for release, entries in overrides.items():
         for class_name, group, method, drops in entries:
-            function = generator._base_functions()[method]
+            function = generator._writer_function(method)
             container, creation_statement = generator._class_element_source(function, group)
             emitted = generator._ast_tags(function, class_name, container, creation_statement)
             expected = sorted(emitted - set(definitions[release][group]))
