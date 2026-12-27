@@ -4552,6 +4552,12 @@ def _writer_method_release_map() -> Dict[Tuple[str, str], Tuple[str, ...]]:
     return gated
 
 
+def _writer_activation_method(cls: str) -> str:
+    """Effective writer entry point: ``write<Cls>`` or the keyed ``set<Cls>`` helper (Rule 0030.6 / 0039.3)."""
+    names = {name for _, name in _writer_method_release_pairs()}
+    return "write" + cls if "write" + cls in names else "set" + cls
+
+
 def _writer_release_docstring(releases: Sequence[str]) -> str:
     """Canonical release docstring for a writer method (leading newline keeps the 2-space indent Black-clean)."""
     return "\nWriter for AUTOSAR versions:\n  - " + ", ".join(releases)
@@ -4754,7 +4760,7 @@ def check_additive(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
     from armodel.release import AUTOSARRelease
 
     raw_by_canonical = {r if r.startswith("R") else "R" + r: r for r in AUTOSARRelease.RELEASE_XSD_MAPPINGS}
-    method = "write" + cls
+    method = _writer_activation_method(cls)
     subtractive: List[str] = []
     stub_paths: Set[str] = set()
     for release in _span_canonical_releases():
@@ -4842,7 +4848,7 @@ def check_xsd_activation(rep: Report, cls: str, enum: bool, blk_lines: Sequence[
 
     active = spans[cls]
     raw_by_canonical = {r if r.startswith("R") else "R" + r: r for r in AUTOSARRelease.RELEASE_XSD_MAPPINGS}
-    method = "write" + cls
+    method = _writer_activation_method(cls)
     inactive_active, active_missing = [], []
     for release in _span_canonical_releases():
         if _xsd_path(release) is None:

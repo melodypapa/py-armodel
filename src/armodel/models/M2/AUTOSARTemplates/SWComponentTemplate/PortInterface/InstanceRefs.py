@@ -13,8 +13,9 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure impor
 class ApplicationCompositeElementInPortInterfaceInstanceRef(AtpInstanceRef):
 
     # ApplicationCompositeElementInPortInterfaceInstanceRef method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table D.17, p.953 (R23-11)
+    # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table D.17, p.953
     # Spec verified: R23-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getBaseRef                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11

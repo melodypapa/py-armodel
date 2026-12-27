@@ -2,6 +2,7 @@
 
 import importlib.util
 from pathlib import Path
+from typing import Dict, Sequence, Tuple
 
 SCRIPT_PATH = Path(__file__).resolve().parents[1] / "audit_class.py"
 SPEC = importlib.util.spec_from_file_location("audit_class_additive", SCRIPT_PATH)
@@ -23,6 +24,12 @@ RELEASES = ("R4.0.3", "R4.2.2", "R21-11", "R23-11", "R26-11")
 RAW_BY_CANONICAL = {r if r.startswith("R") else "R" + r: r for r in AUTOSARRelease.RELEASE_XSD_MAPPINGS}
 CANON_BY_RAW = {v: k for k, v in RAW_BY_CANONICAL.items()}
 SPAN = {"SdgOptIn": {"R23-11", "R26-11"}, "FMFeatureModel": {"R23-11", "R26-11"}}
+WriterDefinition = Tuple[str, Tuple[str, ...]]
+WriterDefinitions = Dict[str, Tuple[WriterDefinition, ...]]
+
+
+def _base_defs(releases: Sequence[str], lines: Sequence[str]) -> WriterDefinitions:
+    return {release: ((BASE, tuple(lines)),) for release in releases}
 
 
 def _stub_defs(cls, monkeypatch, defs_by_release, spans=None, releases=None):
@@ -45,7 +52,7 @@ def _by_raw(defs_by_canonical):
 
 
 def _additive_defs():
-    defs = {r: ((BASE, tuple(STUB)),) for r in RELEASES}
+    defs = _base_defs(RELEASES, STUB)
     for r in ("R23-11", "R26-11"):
         defs[r] = ((LEAF_ACTIVE, tuple(REAL)), (BASE, tuple(STUB)))
     return defs
@@ -58,13 +65,13 @@ class TestCheckAdditive:
         assert "additive opt-in" in rows[0][1]
 
     def test_real_body_in_inherited_base_fails(self, monkeypatch):
-        defs = {r: ((BASE, tuple(REAL)),) for r in RELEASES}
+        defs = _base_defs(RELEASES, REAL)
         rows = _stub_defs("SdgOptIn", monkeypatch, _by_raw(defs))
         assert len(rows) == 1 and rows[0][0] == "FAIL"
         assert "subtractive" in rows[0][1]
 
     def test_suppression_stub_in_inactive_leaf_fails(self, monkeypatch):
-        defs = {r: ((BASE, tuple(STUB)),) for r in RELEASES}
+        defs = _base_defs(RELEASES, STUB)
         for r in ("R23-11", "R26-11"):
             defs[r] = ((LEAF_ACTIVE, tuple(REAL)), (BASE, tuple(STUB)))
         defs["R4.0.3"] = ((LEAF_INACTIVE, tuple(STUB)), (BASE, tuple(STUB)))
@@ -73,7 +80,7 @@ class TestCheckAdditive:
         assert "inactive release leaf" in rows[0][1]
 
     def test_grandfathered_subtractive_backlog_is_ok(self, monkeypatch):
-        defs = {r: ((BASE, tuple(REAL)),) for r in RELEASES}
+        defs = _base_defs(RELEASES, REAL)
         rows = _stub_defs("FMFeatureModel", monkeypatch, _by_raw(defs))
         assert len(rows) == 1 and rows[0][0] == "ok"
         assert "grandfathered" in rows[0][1]
@@ -87,14 +94,14 @@ class TestCheckAdditive:
         assert "earliest active release leaf" in rows[0][1]
 
     def test_one_body_in_earliest_active_leaf_inherited_is_ok(self, monkeypatch):
-        defs = {r: ((BASE, tuple(STUB)),) for r in RELEASES}
+        defs = _base_defs(RELEASES, STUB)
         for r in ("R23-11", "R24-11", "R25-11", "R26-11"):
             defs[r] = ((LEAF_ACTIVE, tuple(REAL)), (BASE, tuple(STUB)))
         rows = _stub_defs("SdgOptIn", monkeypatch, _by_raw(defs))
         assert len(rows) == 1 and rows[0][0] == "ok"
 
     def test_redundant_duplicate_body_in_later_active_leaf_fails(self, monkeypatch):
-        defs = {r: ((BASE, tuple(STUB)),) for r in RELEASES}
+        defs = _base_defs(RELEASES, STUB)
         defs["R23-11"] = ((LEAF_ACTIVE, tuple(REAL)), (BASE, tuple(STUB)))
         defs["R26-11"] = (("src/armodel/writer/r4x/arxml_writer_r26_11.py", tuple(REAL)), (BASE, tuple(STUB)))
         rows = _stub_defs("SdgOptIn", monkeypatch, _by_raw(defs))
@@ -106,7 +113,7 @@ class TestCheckAdditive:
         releases = legacy_releases + RELEASES
         spans = {"SdgOptIn": set(releases)}
         leaf_legacy = "src/armodel/writer/legacy/arxml_writer_r2_1_18.py"
-        defs = {r: ((BASE, tuple(STUB)),) for r in releases}
+        defs = _base_defs(releases, STUB)
         for r in releases:
             leaf = leaf_legacy if r in legacy_releases else LEAF_ACTIVE
             defs[r] = ((leaf, tuple(REAL)), (BASE, tuple(STUB)))
@@ -119,7 +126,7 @@ class TestCheckAdditive:
         spans = {"SdgOptIn": set(releases)}
         leaf_legacy = "src/armodel/writer/legacy/arxml_writer_r2_1_18.py"
         leaf_dup = "src/armodel/writer/legacy/arxml_writer_r3_2_3.py"
-        defs = {r: ((BASE, tuple(STUB)),) for r in releases}
+        defs = _base_defs(releases, STUB)
         defs["R2.1.18"] = ((leaf_legacy, tuple(REAL)), (BASE, tuple(STUB)))
         defs["R3.2.3"] = ((leaf_dup, tuple(REAL)), (BASE, tuple(STUB)))
         rows = _stub_defs("SdgOptIn", monkeypatch, _by_raw(defs), spans=spans, releases=releases)
@@ -137,7 +144,7 @@ class TestCheckAdditive:
         leaf304 = "src/armodel/writer/legacy/arxml_writer_r3_0_4.py"
         leaf312 = "src/armodel/writer/legacy/arxml_writer_r3_1_2.py"
         leaf403 = "src/armodel/writer/r4x/arxml_writer_r4_0_3.py"
-        defs = {r: ((BASE, tuple(STUB)),) for r in releases}
+        defs = _base_defs(releases, STUB)
         for r in ("R3.0.4", "R3.0.5"):
             defs[r] = ((leaf304, tuple(REAL)), (BASE, tuple(STUB)))
         for r in ("R3.1.2", "R4.0.3", "R23-11", "R26-11"):
@@ -173,7 +180,7 @@ class TestCheckAdditive:
         groups = {r: {"SDG-OPT-IN": (("A",), ())} for r in releases}
         leaf304 = "src/armodel/writer/legacy/arxml_writer_r3_0_4.py"
         leaf403 = "src/armodel/writer/r4x/arxml_writer_r4_0_3.py"
-        defs = {r: ((BASE, tuple(STUB)),) for r in releases}
+        defs = _base_defs(releases, STUB)
         for r in ("R3.0.4", "R3.0.5"):
             defs[r] = ((leaf304, tuple(REAL)), (BASE, tuple(STUB)))
         for r in ("R4.0.3", "R23-11"):
@@ -242,6 +249,10 @@ class TestAbsAdditiveExemption:
         rows = self._run_abs(monkeypatch, subs)
         assert len(rows) == 1 and rows[0][0] == "WARN"
         assert "without @abstractmethod" in rows[0][1]
+
+    def test_keyed_set_helper_activation_method(self):
+        assert MODULE._writer_activation_method("ApplicationCompositeElementInPortInterfaceInstanceRef") == "setApplicationCompositeElementInPortInterfaceInstanceRef"
+        assert MODULE._writer_activation_method("IcmpRule") == "writeIcmpRule"
 
     def test_real_icmp_rule_abs_is_additive_ok(self):
         report = Report()
