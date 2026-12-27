@@ -8,7 +8,6 @@ from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.base.abstract_arxml_writer import RemovedMemberError
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 from armodel.writer.r4x.arxml_writer_r19_03 import ARXMLWriterR19_03
 from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
@@ -56,12 +55,14 @@ class TestWriteComFindServiceGrant:
         assert result.getDesignRef().getValue() == "/AUTOSAR/Platform/Design/GrantDesign"
         assert result.getServiceInstanceRef().getValue() == "/AUTOSAR/Platform/Services/Instance"
 
-    def test_r23_11_removed_members_raise_with_release(self):
+    def test_r23_11_removed_members_are_skipped(self):
         parent = ET.Element("PARENT")
         grant = ComFindServiceGrant(AUTOSAR.getInstance(), "Grant1")
         grant.setDesignRef(_ref("COM-FIND-SERVICE-GRANT-DESIGN", "/AUTOSAR/Platform/Design/GrantDesign"))
-        with pytest.raises(RemovedMemberError, match='atp.Status="removed".*R23-11'):
-            ARXMLWriterR23_11().writeComFindServiceGrant(parent, grant)
+        grant.setServiceInstanceRef(_ref("ADAPTIVE-PLATFORM-SERVICE-INSTANCE", "/AUTOSAR/Platform/Services/Instance"))
+        ARXMLWriterR23_11().writeComFindServiceGrant(parent, grant)
+        tags = [child.tag for child in parent.find("COM-FIND-SERVICE-GRANT")]
+        assert "DESIGN-REF" not in tags and "SERVICE-INSTANCE-REF" not in tags
 
     def test_r23_11_unset_members_write_only_identifiable(self):
         parent = ET.Element("PARENT")

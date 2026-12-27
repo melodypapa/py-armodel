@@ -55,7 +55,6 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import 
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import CanTpChannel
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import SwRecordLayoutV
-from armodel.writer.base.abstract_arxml_writer import RemovedMemberError
 from armodel.writer.r4x.arxml_writer_r22_11 import ARXMLWriterR22_11
 
 
@@ -115,14 +114,6 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
         if grant is not None:
             child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT")
             self.writeIdentifiable(child_element, grant)
-            for tag, value in (("DESIGN-REF", grant.getDesignRef()), ("SERVICE-INSTANCE-REF", grant.getServiceInstanceRef())):
-                if value is None:
-                    continue
-                message = 'ComFindServiceGrant %s has atp.Status="removed" in AUTOSAR release %s; it cannot be written' % (tag, self._release_label())
-                if self.options.get("warning") is True:
-                    self.logger.warning(message)
-                else:
-                    raise RemovedMemberError(message)
 
     def writeComFindServiceGrantDesign(self, element: ET.Element, design: ComFindServiceGrantDesign):
         if design is not None:
