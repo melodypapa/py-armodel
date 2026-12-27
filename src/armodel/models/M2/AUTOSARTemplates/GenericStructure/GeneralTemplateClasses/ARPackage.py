@@ -5422,7 +5422,7 @@ class ARPackage(AtpBlueprintable, CollectableElement, VariationPointCapable):
 # from this module only needs ARElement/PackageableElement, which are defined above,
 # so partial-module initialization resolves the cycle without lazy machinery.
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.AdaptiveModuleImplementation import PlatformModuleEthernetEndpointConfiguration  # noqa: E402
-from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign  # noqa: E402
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign.ComGrant import ComFindServiceGrantDesign  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant  # noqa: E402
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.Firewall import FirewallRule, StateDependentFirewall  # noqa: E402

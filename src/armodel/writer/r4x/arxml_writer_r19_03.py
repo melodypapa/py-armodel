@@ -2,6 +2,7 @@
 
 import xml.etree.ElementTree as ET
 
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign.ComGrant import ComFindServiceGrantDesign
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerToSignalGroupMapping
 from armodel.writer.r4x.arxml_writer_r4_4_0 import ARXMLWriterR4_4_0
@@ -20,6 +21,16 @@ class ARXMLWriterR19_03(ARXMLWriterR4_4_0):
             self.writeIdentifiable(child_element, grant)
             self.setChildElementOptionalRefType(child_element, "DESIGN-REF", grant.getDesignRef())
             self.setChildElementOptionalRefType(child_element, "SERVICE-INSTANCE-REF", grant.getServiceInstanceRef())
+
+    def writeComFindServiceGrantDesign(self, element: ET.Element, design: ComFindServiceGrantDesign):
+        """
+        Writer for AUTOSAR versions:
+          - R19-03 - R22-11
+        """
+        if design is not None:
+            child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT-DESIGN")
+            self.writeARElement(child_element, design)
+            self.writeRPortPrototypeInExecutableInstanceRef(child_element, design.getRequiredServicePortIRef())
 
     def writeClientServerToSignalGroupMapping(self, element: ET.Element, mapping: ClientServerToSignalGroupMapping):
         """

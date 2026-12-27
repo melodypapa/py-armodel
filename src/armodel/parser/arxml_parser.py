@@ -5,7 +5,7 @@ from typing import Any, List, Optional, Type, TypeVar, Union, cast
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR, FileInfoComment
 from armodel.release import AUTOSARRelease
 from armodel.validation import ARXMLValidator, warning_mode
-from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign.ComGrant import ComFindServiceGrantDesign
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SoftwareDistribution import SoftwareClusterDoipDiagnosticAddress
@@ -14578,7 +14578,7 @@ class ARXMLParser(AbstractARXMLParser):
         if required_service_port_iref_element is not None:
             r_port_prototype_in_executable_instance_ref = RPortPrototypeInExecutableInstanceRef()
             self.readRPortPrototypeInExecutableInstanceRef(required_service_port_iref_element, r_port_prototype_in_executable_instance_ref)
-            design.setRequiredServicePort(r_port_prototype_in_executable_instance_ref)
+            design.setRequiredServicePortIRef(r_port_prototype_in_executable_instance_ref)
 
     def readSoftwareClusterDoipDiagnosticAddress(self, element: ET.Element, address: SoftwareClusterDoipDiagnosticAddress):
         self.readARObject(element, address)

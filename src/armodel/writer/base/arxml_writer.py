@@ -1079,7 +1079,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     SenderReceiverToSignalMapping,
 )
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
-from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign.ComGrant import ComFindServiceGrantDesign
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SignalPaths import CommonSignalPath, ForbiddenSignalPath, PermissibleSignalPath, SeparateSignalPath
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Implementation import Compiler, DependencyOnArtifact, Linker
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SWmapping import ComponentClustering, ComponentSeparation, EcuPartition, EcuResourceEstimation, SwcToEcuMappingConstraint, SwcToImplMapping
@@ -12925,10 +12925,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.notImplemented("Unsupported ComFindServiceGrant in release <%s>" % self._release_label())
 
     def writeComFindServiceGrantDesign(self, element: ET.Element, design: ComFindServiceGrantDesign):
-        if design is not None:
-            child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT-DESIGN")
-            self.writeARElement(child_element, design)
-            self.writeRPortPrototypeInExecutableInstanceRef(child_element, design.getRequiredServicePort())
+        self.notImplemented("Unsupported ComFindServiceGrantDesign in release <%s>" % self._release_label())
 
     def writeCanTpConfigTpAddresses(self, element: ET.Element, config: CanTpConfig):
         addresses = config.getTpAddresses()

@@ -3,7 +3,7 @@
 import xml.etree.ElementTree as ET
 from typing import Optional, cast
 
-from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign.ComGrant import ComFindServiceGrantDesign
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SignalBasedCommunication import SignalBasedMethodToISignalTriggeringMapping
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.InternalBehavior import ExecutableEntity
@@ -116,6 +116,10 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
             self.writeIdentifiable(child_element, grant)
 
     def writeComFindServiceGrantDesign(self, element: ET.Element, design: ComFindServiceGrantDesign):
+        """
+        Writer for AUTOSAR versions:
+          - R23-11 - R26-11
+        """
         if design is not None:
             child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT-DESIGN")
             self.writeARElement(child_element, design)

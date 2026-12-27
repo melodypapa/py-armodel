@@ -6070,6 +6070,21 @@ No deviations — all four Table 4.2 `Attribute` rows modeled 1:1 in displayed o
 **Note:** Synced 2026-12-19 from R4.2.1 Table 6.153 (p.296 confirmed with `pdf_page.py`), the newest corpus carrying the class table. Class header `Class`; Base `ARObject` (XSD complexType sequence AR-OBJECT → own group agrees). Class Note and both member Notes copied verbatim from the R4.2.1 PDF (programmatic diff 4/4 VERBATIM MATCH). Reader/writer entry points call `readARObject`/`writeARObject` exactly once; aggregated by `ApplicationEndpoint`, so parent dispatch covers the round-trip. Marker withheld pending explicit 9b confirmation.
 
 
+## `ComFindServiceGrantDesign`
+- **PDF:** `AUTOSAR_TPS_ManifestSpecification.pdf` (R22-11)  | **page:** 236 (Table 3.175)
+- **Package:** `M2::AUTOSARTemplates::AdaptivePlatform::ApplicationDesign::GrantDesign::ComGrant`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/AdaptivePlatform/ApplicationDesign/GrantDesign/ComGrant.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `ComFindServiceGrantDesign` (class) | `ARElement` | `ComFindServiceGrantDesign` | `ARElement` | class | `legacy (R22-11 Table 3.175, p.236); removed in R23-11, kept because the R23-11 XSD still declares the class` — R22-11 `atp.Status="candidate"`, R23-11 group `atp.Status="removed"` (`AUTOSAR_00052.xsd` L19405); synced from the newest corpus carrying the Class table (R22-11 markdown `AUTOSAR_TPS_ManifestSpecification.md`; R26-11 markdown carries only requirement-trace rows). Module moved per Rule 0007 from `ApplicationDesign/GrantDesign.py` to `ApplicationDesign/GrantDesign/ComGrant.py` (PDF Package row tail `::ComGrant`). |
+| `requiredServicePortIRef` | `Optional[RPortPrototypeInExecutableInstanceRef]` | `requiredServicePort` | `RPortPrototypeInExecutableInstanceRef` (`RPortPrototype`, `iref`) | iref `0..1` | `legacy (R22-11 Table 3.175, p.236); removed in R23-11` — XSD `REQUIRED-SERVICE-PORT-IREF` (`AUTOSAR_00052.xsd` L19411, `atp.Status="removed"`); PDF wrap `requiredService Port` → `requiredServicePort` per XSD `mmt.qualifiedName`; concrete IRef per table's "InstanceRef implemented by: RPortPrototypeInExecutableInstanceRef"; `IRef` Kind suffix per Rule 0001.5. R19-03–R22-11 writer emits it; R23-11–R26-11 writer skips silently when set (Rule 0044). |
+| — *(spec source)* | — | — | — | class | Initial unstamped commit `9056adc39` treated the class as XSD-only; R22-11 Table 3.175 carries the PDF Class table, so the citation is now `AUTOSAR_TPS_ManifestSpecification.pdf (R22-11), Table 3.175, p.236` with marker `# Spec verified: R22-11`. |
+| — *(base)* | — | — | — | class | Base row `ARElement, ARObject, CollectableElement, GrantDesign, Identifiable, MultilanguageReferrable, PackageableElement, Referrable`; most-derived modeled base = `ARElement`; `GrantDesign` / parent XSD group `GRANT-DESIGN` is unmodeled (audit `XSD-BASE` INFO hand-off answered). |
+| — *(constraints)* | — | — | — | class | `[constr_10156] {DRAFT}` multiplicity reference constraint on `requiredServicePort` is not modeled (constraint, not an Attribute row). `Tags:` tail (`atp.Status=candidate atp.recommendedPackage=GrantDesigns` and the member's `InstanceRef implemented by:` suffix) kept verbatim per Rule 0012.2.5.3. |
+
+**Note:** Synced 2026-12-27 from R22-11 Table 3.175 (p.236 confirmed with `pdf_page.py`), the newest corpus carrying the table. Class header `Class`; one Attribute row (`requiredServicePort`) modeled in displayed order; Base chain's most-derived modeled class `ARElement`. Writer restructured as additive opt-in: raising stub in `arxml_writer.py`, real body in `ARXMLWriterR19_03` (`R19-03 - R22-11`), removed-member skip override in `ARXMLWriterR23_11` (`R23-11 - R26-11`). Reader/writer entry points call `readARElement`/`writeARElement` once each. Marker withheld pending explicit 9b confirmation.
+
 ## `NameTokenValueVariationPoint`
 - **PDF:** `AUTOSAR_TPS_GenericStructureTemplate.pdf` (R19-11, external PDF-only corpus)  | **page:** 232 (Table 7.22)
 - **Package:** `M2::AUTOSARTemplates::GenericStructure::VariantHandling::AttributeValueVariationPoints`
