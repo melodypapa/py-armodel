@@ -1,13 +1,13 @@
 """
-Reader tests for the TransportLayerRule child of FirewallRule (AUTOSAR_AP_TPS_PlatformModuleDeployment,
-class TransportLayerRule, AUTOSAR_00052.xsd line 126190 — XSD-only, no own table in repo corpus).
+Reader tests for the TransportLayerRule child of FirewallRule (R26-11
+AUTOSAR_AP_TPS_ManifestSpecification Table 12.109, p.720).
 
 The abstract class owns the 5 TRANSPORT-LAYER-RULE group members (checksumVerification and the
 four port-number filters), which the concrete subtypes TcpRule/UdpRule inherit per the XSD group
 composition; the bare TRANSPORT-LAYER-RULE element (no subtype child) reads as the instantiable
 placeholder carrying those members.
 
-Round-trip counterpart: tests/test_armodel/writer/test_transport_layer_rule.py
+Round-trip counterpart: tests/test_armodel/writer/r4x/test_transport_layer_rule.py
 """
 
 import xml.etree.ElementTree as ET

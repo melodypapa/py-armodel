@@ -3,7 +3,7 @@
 import xml.etree.ElementTree as ET
 from typing import Optional
 
-from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.Firewall import IcmpRule, Ipv4Rule, Ipv6Rule
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.Firewall import IcmpRule, Ipv4Rule, Ipv6Rule, TransportLayerRule
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ReferenceBase
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerToSignalGroupMapping
 from armodel.writer.r4x.arxml_writer_r21_11 import ARXMLWriterR21_11
@@ -108,3 +108,16 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
             self.setChildElementOptionalLiteral(element, "SOURCE-IP-ADDRESS", rule.getSourceIpAddress())
             self.setChildElementOptionalLiteral(element, "SOURCE-NETWORK-MASK", rule.getSourceNetworkMask())
             self.setChildElementOptionalPositiveInteger(element, "TRAFFIC-CLASS", rule.getTrafficClass())
+
+    def writeTransportLayerRule(self, element: ET.Element, rule: Optional[TransportLayerRule]):
+        """
+        Writer for AUTOSAR versions:
+          - R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        if rule is not None:
+            self.writeARObject(element, rule)
+            self.setChildElementOptionalBooleanValue(element, "CHECKSUM-VERIFICATION", rule.getChecksumVerification())
+            self.setChildElementOptionalPositiveInteger(element, "MAX-DESTINATION-PORT-NUMBER", rule.getMaxDestinationPortNumber())
+            self.setChildElementOptionalPositiveInteger(element, "MAX-SOURCE-PORT-NUMBER", rule.getMaxSourcePortNumber())
+            self.setChildElementOptionalPositiveInteger(element, "MIN-DESTINATION-PORT-NUMBER", rule.getMinDestinationPortNumber())
+            self.setChildElementOptionalPositiveInteger(element, "MIN-SOURCE-PORT-NUMBER", rule.getMinSourcePortNumber())

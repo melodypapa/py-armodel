@@ -7,10 +7,10 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, PositiveInteger
 
 CHECKSUM_VERIFICATION_NOTE = "Defines whether checksum verification is performed or not."
-MAX_DESTINATION_PORT_NUMBER_NOTE = "Filter to match packets with the maximum destination UDP/TCP port  number."
-MAX_SOURCE_PORT_NUMBER_NOTE = "Filter to match packets with the maximum source UDP/TCP port  number."
-MIN_DESTINATION_PORT_NUMBER_NOTE = "Filter to match packets with the minimum destination UDP/TCP port  number."
-MIN_SOURCE_PORT_NUMBER_NOTE = "Filter to match packets with the minimum source UDP/TCP port  number."
+MAX_DESTINATION_PORT_NUMBER_NOTE = "Filter to match packets with the maximum destination UDP/TCP port number."
+MAX_SOURCE_PORT_NUMBER_NOTE = "Filter to match packets with the maximum source UDP/ TCP port number."
+MIN_DESTINATION_PORT_NUMBER_NOTE = "Filter to match packets with the minimum destination UDP/TCP port number."
+MIN_SOURCE_PORT_NUMBER_NOTE = "Filter to match packets with the minimum source UDP/ TCP port number."
 
 
 def _pos_int(value):
@@ -34,7 +34,7 @@ class TestTransportLayerRule:
         assert TransportLayerRule.__init__.__doc__ is None
 
     def test_class_docstring_is_spec_note_verbatim(self):
-        assert TransportLayerRule.__doc__.strip() == "Configuration of filter rules on Transport Layer level. Tags: atp.Status=candidate"
+        assert TransportLayerRule.__doc__.strip() == "Configuration of filter rules on Transport Layer level."
 
     def test_defaults_in_spec_displayed_order(self):
         obj = TransportLayerRule()

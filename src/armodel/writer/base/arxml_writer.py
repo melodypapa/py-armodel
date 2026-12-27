@@ -10464,12 +10464,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalPositiveInteger(element, "UDS-SERVICE", rule.getUdsService())
 
     def writeTransportLayerRule(self, element: ET.Element, rule: TransportLayerRule):
-        self.writeARObject(element, rule)
-        self.setChildElementOptionalBooleanValue(element, "CHECKSUM-VERIFICATION", rule.getChecksumVerification())
-        self.setChildElementOptionalPositiveInteger(element, "MAX-DESTINATION-PORT-NUMBER", cast(Integer, rule.getMaxDestinationPortNumber()))
-        self.setChildElementOptionalPositiveInteger(element, "MAX-SOURCE-PORT-NUMBER", cast(Integer, rule.getMaxSourcePortNumber()))
-        self.setChildElementOptionalPositiveInteger(element, "MIN-DESTINATION-PORT-NUMBER", cast(Integer, rule.getMinDestinationPortNumber()))
-        self.setChildElementOptionalPositiveInteger(element, "MIN-SOURCE-PORT-NUMBER", cast(Integer, rule.getMinSourcePortNumber()))
+        self.notImplemented("Unsupported TransportLayerRule in releases before R22-11")
 
     def writeTcpRule(self, element: ET.Element, rule: TcpRule):
         self.writeTransportLayerRule(element, rule)

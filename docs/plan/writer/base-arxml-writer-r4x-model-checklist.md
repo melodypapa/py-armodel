@@ -1948,7 +1948,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `TRANSMISSION-ACKNOWLEDGE` | `writeTransmissionAcknowledgementRequest()` | `TransmissionAcknowledgementRequest` | R23-11 | 2.1.18 | correct |
 | `TRANSMISSION-PROPS` | `writeTransmissionComSpecProps()` | `TransmissionComSpecProps` | R23-11 | R20-11 | correct |
 | `TRANSMISSION-MODE-DECLARATION` | `writeTransmissionModeDeclaration()` | `TransmissionModeDeclaration` | R23-11 | 3.0.1 | correct |
-| `CHECKSUM-VERIFICATION`, `MAX-DESTINATION-PORT-NUMBER`, `MAX-SOURCE-PORT-NUMBER`, `MIN-DESTINATION-PORT-NUMBER`, `MIN-SOURCE-PORT-NUMBER` | `writeTransportLayerRule()` | `TransportLayerRule` | R23-11 | R22-11 | correct |
+| `CHECKSUM-VERIFICATION`, `MAX-DESTINATION-PORT-NUMBER`, `MAX-SOURCE-PORT-NUMBER`, `MIN-DESTINATION-PORT-NUMBER`, `MIN-SOURCE-PORT-NUMBER` | `writeTransportLayerRule()` | `TransportLayerRule` | R26-11 | R22-11 | correct |
 | `TRIGGER` | `writeTrigger()` | `Trigger` | R23-11 | 4.0.3 | correct |
 | `TRIGGER-I-PDU-SEND-CONDITION` | `writeTriggerIPduSendCondition()` | `TriggerIPduSendCondition` | R23-11 | 4.2.2 | correct |
 | `TRIGGER-IREF` | `writeTriggerInSystemInstanceRef()` | `TriggerInSystemInstanceRef` | R23-11 | 4.0.3 | correct |
