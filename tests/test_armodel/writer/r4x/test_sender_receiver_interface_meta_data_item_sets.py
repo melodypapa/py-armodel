@@ -14,8 +14,10 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import (
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     ARLiteral,
+    DateTime,
     PositiveInteger,
     RefType,
+    String,
 )
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import (
     MetaDataItem,
@@ -85,6 +87,8 @@ class TestWriteSenderReceiverInterfaceMetaDataItemSets:
         """
         sr_interface = _sr_interface()
         mapping_set = MetaDataItemSet()
+        mapping_set.setChecksum(String().setValue("chk-set"))
+        mapping_set.setTimestamp(DateTime().setValue("2023-11-01T10:00:00Z"))
         mapping_set.addDataElementRef(_ref("/AUTOSAR/sr_iface/de1"))
         mapping_set.addDataElementRef(_ref("/AUTOSAR/sr_iface/de2"))
 
@@ -109,6 +113,8 @@ class TestWriteSenderReceiverInterfaceMetaDataItemSets:
 
         set_tag = wrapper.find("META-DATA-ITEM-SET")
         assert set_tag is not None
+        assert set_tag.attrib["S"] == "chk-set"
+        assert set_tag.attrib["T"] == "2023-11-01T10:00:00Z"
 
         refs_tag = set_tag.find("DATA-ELEMENT-REFS")
         assert refs_tag is not None
@@ -141,5 +147,8 @@ class TestWriteSenderReceiverInterfaceMetaDataItemSets:
 
     def test_inactive_releases_refuse_activation(self):
         item = MetaDataItem()
-        with pytest.raises(NotImplementedError, match="Unsupported MetaDataItem"):
+        with pytest.raises(NotImplementedError, match="Unsupported MetaDataItem in releases before R19-11"):
             ARXMLWriterR4_0_3().writeMetaDataItem(ET.Element("META-DATA-ITEMS"), item)
+        mapping_set = MetaDataItemSet()
+        with pytest.raises(NotImplementedError, match="Unsupported MetaDataItemSet in releases before R19-11"):
+            ARXMLWriterR4_0_3().writeMetaDataItemSet(ET.Element("META-DATA-ITEM-SETS"), mapping_set)

@@ -9782,7 +9782,8 @@ class ARXMLParser(AbstractARXMLParser):
             sr_interface.addMetaDataItemSet(mapping_set)
 
     def readMetaDataItemSet(self, element: ET.Element, mapping_set: MetaDataItemSet):
-        for ref in self.getChildElementOptionalRefTypeList(element, "DATA-ELEMENT-REF"):
+        self.readARObject(element, mapping_set)
+        for ref in self.getChildElementRefTypeList(element, "DATA-ELEMENT-REFS/DATA-ELEMENT-REF"):
             mapping_set.addDataElementRef(ref)
         for child_element in self.findall(element, "META-DATA-ITEMS/META-DATA-ITEM"):
             item = MetaDataItem()
