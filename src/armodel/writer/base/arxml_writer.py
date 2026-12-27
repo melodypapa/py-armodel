@@ -11,6 +11,7 @@ from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeploymen
 )
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.Firewall import (
     DataLinkLayerRule,
+    DdsRule,
     DoIpRule,
     FirewallRule,
     FirewallRuleProps,
@@ -10404,6 +10405,9 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeDataLinkLayerRule(self, element: ET.Element, rule: DataLinkLayerRule):
         self.notImplemented("Unsupported DataLinkLayerRule in releases before R22-11")
 
+    def writeDdsRule(self, element: ET.Element, rule: Optional[DdsRule]):
+        self.notImplemented("Unsupported DdsRule in releases before R22-11")
+
     def writePayloadBytePatternRule(self, element: ET.Element, payload_rule: PayloadBytePatternRule):
         self.notImplemented("Unsupported PayloadBytePatternRule in releases before R22-11")
 
@@ -10446,8 +10450,10 @@ class ARXMLWriter(AbstractARXMLWriter):
         if dataLinkLayerRule_value is not None:
             data_link_layer_rule_tag = ET.SubElement(rule_tag, "DATA-LINK-LAYER-RULE")
             self.writeDataLinkLayerRule(data_link_layer_rule_tag, dataLinkLayerRule_value)
-        if rule.getDdsRule() is not None:
-            ET.SubElement(rule_tag, "DDS-RULE")
+        ddsRule_value = rule.getDdsRule()
+        if ddsRule_value is not None:
+            dds_rule_tag = ET.SubElement(rule_tag, "DDS-RULE")
+            self.writeDdsRule(dds_rule_tag, ddsRule_value)
         doIpRule_value = rule.getDoIpRule()
         if doIpRule_value is not None:
             do_ip_rule_tag = ET.SubElement(rule_tag, "DO-IP-RULE")

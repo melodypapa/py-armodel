@@ -5,6 +5,7 @@ from typing import Optional
 
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.Firewall import (
     DataLinkLayerRule,
+    DdsRule,
     DoIpRule,
     IcmpRule,
     Ipv4Rule,
@@ -241,3 +242,21 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
             self.setChildElementOptionalPositiveInteger(element, "SOURCE-MAX-ADDRESS", rule.getSourceMaxAddress())
             self.setChildElementOptionalPositiveInteger(element, "SOURCE-MIN-ADDRESS", rule.getSourceMinAddress())
             self.setChildElementOptionalPositiveInteger(element, "UDS-SERVICE", rule.getUdsService())
+
+    def writeDdsRule(self, element: ET.Element, rule: Optional[DdsRule]):
+        """
+        Writer for AUTOSAR versions:
+          - R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        if rule is not None:
+            self.writeARObject(element, rule)
+            self.setChildElementOptionalPositiveInteger(element, "APP-ID", rule.getAppId())
+            self.setChildElementOptionalPositiveInteger(element, "HOST-ID", rule.getHostId())
+            self.setChildElementOptionalPositiveInteger(element, "INSTANCE-ID", rule.getInstanceId())
+            self.setChildElementOptionalPositiveInteger(element, "MAJOR-PROTOCOL-VERSION", rule.getMajorProtocolVersion())
+            self.setChildElementOptionalPositiveInteger(element, "MINOR-PROTOCOL-VERSION", rule.getMinorProtocolVersion())
+            self.setChildElementOptionalPositiveInteger(element, "PRODUCT-ID", rule.getProductId())
+            self.setChildElementOptionalPositiveInteger(element, "READER-ENTITY-ID", rule.getReaderEntityId())
+            self.setChildElementOptionalPositiveInteger(element, "SUBMESSAGE-TYPE", rule.getSubmessageType())
+            self.setChildElementOptionalPositiveInteger(element, "VENDOR-ID", rule.getVendorId())
+            self.setChildElementOptionalPositiveInteger(element, "WRITER-ENTITY-ID", rule.getWriterEntityId())

@@ -29,8 +29,8 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 
 | Item | Count |
 |---|---:|
-| Writer methods checked | 1988 |
-| `correct` | 1980 |
+| Writer methods checked | 1989 |
+| `correct` | 1981 |
 | `incorrect` | 0 |
 | `other` | 8 |
 
@@ -578,6 +578,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `OWNERSHIP-STRENGTH` | `writeDdsOwnershipStrength()` | `DdsOwnershipStrength` | R23-11 | R23-11 | correct |
 | `RELIABILITY` | `writeDdsReliability()` | `DdsReliability` | R23-11 | 2.1.18 | correct |
 | `RESOURCE-LIMITS` | `writeDdsResourceLimits()` | `DdsResourceLimits` | R23-11 | R23-11 | correct |
+| `APP-ID`, `HOST-ID`, `INSTANCE-ID`, `MAJOR-PROTOCOL-VERSION`, `MINOR-PROTOCOL-VERSION`, `PRODUCT-ID`, `READER-ENTITY-ID`, `SUBMESSAGE-TYPE`, `VENDOR-ID`, `WRITER-ENTITY-ID` | `writeDdsRule()` | `DdsRule` | R26-11 | 2.0 | correct |
 | `TOPIC-DATA` | `writeDdsTopicData()` | `DdsTopicData` | R23-11 | R23-11 | correct |
 | `TRANSPORT-PRIORITY` | `writeDdsTransportPriority()` | `DdsTransportPriority` | R23-11 | R23-11 | correct |
 | `DEF-ITEM` | `writeDefItem()` | `DefItem` | R23-11 | 4.0.3 | correct |
