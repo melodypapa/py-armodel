@@ -20,6 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate.HwElementCategory im
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer, Numerical, RefType
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
 
 
 def make_ref(value: str, dest: str) -> RefType:
@@ -43,7 +44,7 @@ def _save_and_reload(element: HwElement) -> HwElement:
     ar_root.addReferrableElement(element)
     file_path = tempfile.mktemp(suffix=".arxml")
     try:
-        ARXMLWriterR4_0_3().save(file_path, document)
+        ARXMLWriterR23_11().save(file_path, document)
         document_2 = AUTOSAR.getInstance()
         document_2.clear()
         ARXMLParser().load(file_path, document_2)
@@ -116,7 +117,7 @@ class TestHwPinGroupContentReadWrite:
         self._make_pin(pin_group, "Pin1", "CLK")
 
         parent = ET.Element("PARENT")
-        ARXMLWriterR4_0_3().writeHwElement(parent, element)
+        ARXMLWriterR23_11().writeHwElement(parent, element)
         hw_element = parent.find("HW-ELEMENT")
         pin_groups_element = hw_element.find("HW-PIN-GROUPS")
         pin_group_element = pin_groups_element.find("HW-PIN-GROUP")

@@ -3,6 +3,7 @@
 import xml.etree.ElementTree as ET
 from typing import Optional
 
+from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwPin
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ReferenceBase
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import MultilanguageReferrable
 from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
@@ -13,6 +14,17 @@ class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
 
     def writeFMFeatureModel(self, element, feature_model):
         self.notImplemented("Unsupported FMFeatureModel in release <4.0.3>")
+
+    def writeHwPin(self, parent: ET.Element, hw_pin: HwPin):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0
+        """
+        if hw_pin is not None:
+            child_element = ET.SubElement(parent, "HW-PIN")
+            self.writeHwDescriptionEntity(child_element, hw_pin, write_variation_point=False)
+            self.setChildElementOptionalIntegerValue(child_element, "PIN-NUMBER", hw_pin.getPinNumber())
+            self.writeVariationPoint(child_element, hw_pin.getVariationPoint())
 
     def writeMultilanguageReferrable(self, element: ET.Element, referrable: MultilanguageReferrable):
         """

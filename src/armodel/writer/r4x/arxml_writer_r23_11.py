@@ -19,6 +19,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucContainerDef,
     EcucParamConfContainerDef,
 )
+from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwPin
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import EthGlobalTimeDomainProps
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
     GlobalTimeEthMaster,
@@ -63,6 +64,27 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
     The base class implements the union of all releases. The generated overrides
     remove the members that R23-11 marks as removed.
     """
+
+    def writeHwPin(self, parent: ET.Element, hw_pin: HwPin):
+        """
+        Writer for AUTOSAR versions:
+          - R23-11, R24-11, R25-11, R26-11
+        """
+        if hw_pin is not None:
+            child_element = ET.SubElement(parent, "HW-PIN")
+            self.writeHwDescriptionEntity(child_element, hw_pin, write_variation_point=False)
+            function_names = hw_pin.getFunctionNames()
+            if len(function_names) > 0:
+                function_names_element = ET.SubElement(child_element, "FUNCTION-NAMES")
+                for function_name in function_names:
+                    function_name_element = ET.SubElement(function_names_element, "FUNCTION-NAME")
+                    function_name_element.text = str(function_name)
+            packaging_pin_name = hw_pin.getPackagingPinName()
+            if packaging_pin_name is not None:
+                packaging_pin_name_element = ET.SubElement(child_element, "PACKAGING-PIN-NAME")
+                packaging_pin_name_element.text = str(packaging_pin_name)
+            self.setChildElementOptionalIntegerValue(child_element, "PIN-NUMBER", hw_pin.getPinNumber())
+            self.writeVariationPoint(child_element, hw_pin.getVariationPoint())
 
     def writeEcucConfigurationClassAffection(self, element: ET.Element, affection: Optional[EcucConfigurationClassAffection]):
         if affection is None:
