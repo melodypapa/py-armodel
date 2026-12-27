@@ -15,12 +15,12 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 
 class ComFindServiceGrant(ARElement):
     """
-    This meta-class represents the ability to grant the finding a service.
+    This meta-class represents the ability to grant the finding a service. Tags: atp.Status=candidate atp.recommendedPackage=Grants
     """
 
     # ComFindServiceGrant method parity checklist:
-    # Spec: AUTOSAR_00052.xsd, group COM-FIND-SERVICE-GRANT line 19344 / complexType line 19381 (XSD-only; last live release R22-11 AUTOSAR_00051.xsd L18973)
-    # XSD verified: AUTOSAR_00051.xsd
+    # Spec: AUTOSAR_TPS_ManifestSpecification.pdf (R22-11), Table 10.80, p.480
+    # Spec verified: R22-11
     # Releases: R19-03 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R22-11
@@ -32,21 +32,21 @@ class ComFindServiceGrant(ARElement):
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
 
-        # This reference identifies the ComFindServiceGrantDesign that the enclosing ComFindServiceGrant was created from.
+        # This reference identifies the ComFindServiceGrantDesign that the enclosing ComFindServiceGrant was created from. Stereotypes: atpUriDef Tags: atp.Status=candidate
         self.designRef: Optional[RefType] = None
 
-        # This reference identifies the AdaptivePlatformServiceInstances for which the grant applies.
+        # This reference identifies the AdaptivePlatformServiceInstances for which the grant applies. Tags: atp.Status=candidate
         self.serviceInstanceRef: Optional[RefType] = None
 
     def getDesignRef(self) -> Optional[RefType]:
         """
-        This reference identifies the ComFindServiceGrantDesign that the enclosing ComFindServiceGrant was created from.
+        This reference identifies the ComFindServiceGrantDesign that the enclosing ComFindServiceGrant was created from. Stereotypes: atpUriDef Tags: atp.Status=candidate
         """
         return self.designRef
 
     def setDesignRef(self, value: Optional[RefType]) -> ComFindServiceGrant:
         """
-        This reference identifies the ComFindServiceGrantDesign that the enclosing ComFindServiceGrant was created from.
+        This reference identifies the ComFindServiceGrantDesign that the enclosing ComFindServiceGrant was created from. Stereotypes: atpUriDef Tags: atp.Status=candidate
         A None value is a no-op and does not overwrite an existing designRef.
         """
         if value is not None:
@@ -55,13 +55,13 @@ class ComFindServiceGrant(ARElement):
 
     def getServiceInstanceRef(self) -> Optional[RefType]:
         """
-        This reference identifies the AdaptivePlatformServiceInstances for which the grant applies.
+        This reference identifies the AdaptivePlatformServiceInstances for which the grant applies. Tags: atp.Status=candidate
         """
         return self.serviceInstanceRef
 
     def setServiceInstanceRef(self, value: Optional[RefType]) -> ComFindServiceGrant:
         """
-        This reference identifies the AdaptivePlatformServiceInstances for which the grant applies.
+        This reference identifies the AdaptivePlatformServiceInstances for which the grant applies. Tags: atp.Status=candidate
         A None value is a no-op and does not overwrite an existing serviceInstanceRef.
         """
         if value is not None:
