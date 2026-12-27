@@ -12,13 +12,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 930 | 47.0% |
+| [x] Done | 931 | 47.1% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 935 | 47.3% |
 | [ ] Implemented | 70 | 3.5% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 26 | 1.3% |
+| [ ] Pending | 25 | 1.3% |
 
 | Class Name                                              | Standard / XSD       | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -445,7 +445,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DataPrototypeInClientServerInterfaceInstanceRef`       | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `DataPrototypeInPortInterfaceRef`                       | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `DataPrototypeInSenderReceiverInterfaceInstanceRef`     | R23-11               | [ ] Deferred| N/A                                      | Group34          |
-| `DataPrototypeInSystemRef`                              | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
+| `DataPrototypeInSystemRef`                              | R4.3.1               | [x] Done    | 06c1c190ed                               | Group37          |
 | `DataPrototypeMapping`                                  | R23-11               | [ ] Deferred| 2b08d90f5a                               | Group27          |
 | `DataPrototypeReference`                                | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `DataPrototypeTransformationProps`                      | R23-11               | [ ] Implemented| ba255a82cc                               | Group6           |
