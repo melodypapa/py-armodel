@@ -24,15 +24,25 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import
 )
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 from armodel.writer.r4x.arxml_writer_r19_11 import ARXMLWriterR19_11
+from armodel.writer.r4x.arxml_writer_r20_11 import ARXMLWriterR20_11
+from armodel.writer.r4x.arxml_writer_r21_11 import ARXMLWriterR21_11
+from armodel.writer.r4x.arxml_writer_r22_11 import ARXMLWriterR22_11
 from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
+from armodel.writer.r4x.arxml_writer_r24_11 import ARXMLWriterR24_11
+from armodel.writer.r4x.arxml_writer_r25_11 import ARXMLWriterR25_11
 from armodel.writer.r4x.arxml_writer_r26_11 import ARXMLWriterR26_11
 
 SUPPORTED_WRITER_CLASSES = (
     ARXMLWriterR19_11,
+    ARXMLWriterR20_11,
+    ARXMLWriterR21_11,
+    ARXMLWriterR22_11,
     ARXMLWriterR23_11,
+    ARXMLWriterR24_11,
+    ARXMLWriterR25_11,
     ARXMLWriterR26_11,
 )
-SUPPORTED_RELEASE_IDS = ["R19-11", "R23-11", "R26-11"]
+SUPPORTED_RELEASE_IDS = ["R19-11", "R20-11", "R21-11", "R22-11", "R23-11", "R24-11", "R25-11", "R26-11"]
 
 
 @pytest.fixture(autouse=True)
