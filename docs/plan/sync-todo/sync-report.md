@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 917 | 46.4% |
+| [x] Done | 918 | 46.4% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 935 | 47.3% |
-| [ ] Implemented | 82 | 4.1% |
+| [ ] Implemented | 81 | 4.1% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 26 | 1.3% |
 
@@ -1915,7 +1915,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `TransmissionModeDeclaration`                           | R23-11               | [x] Done    | f4ffa771cf                               | Group15          |
 | `TransmissionModeDefinitionEnum`                        | R23-11               | [ ] Deferred| f13828d9d5                               | Group27          |
 | `TransmissionModeTiming`                                | R23-11               | [x] Done    | f4ffa771cf                               | Group15          |
-| `TransportLayerRule`                                    | AUTOSAR_00052.xsd    | [ ] Implemented| 39d8f23c1d                               | Group1           |
+| `TransportLayerRule`                                    | R26-11               | [x] Done    | 39d8f23c1d                               | Group1           |
 | `TransportProtocolConfiguration`                        | R23-11               | [x] Done    | 0014960828                               | Group6           |
 | `Trigger`                                               | R23-11               | [x] Done    | 131473204c                               | Group1           |
 | `TriggerIPduSendCondition`                              | R23-11               | [x] Done    | d2dbe59bf6                               | Group15          |
