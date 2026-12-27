@@ -15,7 +15,7 @@ SPEC.loader.exec_module(MODULE)
 @pytest.fixture(autouse=True)
 def _private_cache(monkeypatch, tmp_path):
     monkeypatch.setattr(MODULE, "AUDIT_CACHE_FILE", tmp_path / "audit_class_cache.json")
-    monkeypatch.setattr(MODULE, "_release_order", lambda: ("R4.1.3", "R22-11", "R23-11", "R26-11"))
+    monkeypatch.setattr(MODULE, "_release_order", lambda: ("R26-11", "R23-11", "R22-11", "R4.1.3"))
     MODULE.reset_caches()
     yield
     MODULE.reset_caches()

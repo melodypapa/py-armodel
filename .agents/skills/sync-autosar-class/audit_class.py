@@ -1524,9 +1524,10 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
         return
     line = specs[0]
     discovered = _class_table_corpora(cls)
+    order = _release_order()
     if "xsd" in line:  # XSD-only class: no PDF table by definition
         if discovered:
-            corpus, doc, tid = max(discovered, key=lambda item: _release_order().index(item[0]) if item[0] in _release_order() else -1)
+            corpus, doc, tid = min(discovered, key=lambda item: order.index(item[0]) if item[0] in order else len(order))
             rep.fail(
                 "CITATION",
                 "`# Spec:` claims XSD-only provenance, but %s/%s Table %s defines %s — re-sync from that corpus table and replace the `# XSD verified:` marker with `# Spec verified: %s` (Rule 0016.3)"
@@ -1537,10 +1538,9 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
         return
     stamp = next((x for x in blk_lines if x.startswith("# Spec verified:")), "")
     stamped_release = stamp.split(":", 1)[1].strip() if stamp else ""
-    order = _release_order()
     if stamped_release and discovered and stamped_release in order:
-        newest = max((item for item in discovered if item[0] in order), key=lambda item: order.index(item[0]), default=None)
-        if newest and order.index(newest[0]) > order.index(stamped_release):
+        newest = min((item for item in discovered if item[0] in order), key=lambda item: order.index(item[0]), default=None)
+        if newest and order.index(newest[0]) < order.index(stamped_release):
             rep.fail(
                 "CITATION",
                 "`%s` is stamped `%s`, but the newer %s corpus (%s Table %s) defines %s — re-sync from the newest corpus carrying the table (Rule 0016.3)"
