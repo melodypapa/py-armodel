@@ -1,12 +1,12 @@
 """
-Reader tests for the SomeipProtocolRule child of FirewallRule (AUTOSAR_AP_TPS_PlatformModuleDeployment,
-class SomeipProtocolRule, AUTOSAR_00052.xsd line 110084 — XSD-only, no own table in repo corpus).
+Reader tests for the SomeipProtocolRule child of FirewallRule (R26-11
+AUTOSAR_AP_TPS_ManifestSpecification Table 12.114, p.723).
 
 Covers the eight filter attributes behind the SOMEIP-RULE element (CLIENT-ID …
 SERVICE-INTERFACE-ID, with the AR:BOOLEAN LENGTH-VERIFICATION), the absent-element
 case and the empty-element case.
 
-Round-trip counterpart: tests/test_armodel/writer/test_someip_protocol_rule.py
+Round-trip counterpart: tests/test_armodel/writer/r4x/test_someip_protocol_rule.py
 """
 
 import xml.etree.ElementTree as ET

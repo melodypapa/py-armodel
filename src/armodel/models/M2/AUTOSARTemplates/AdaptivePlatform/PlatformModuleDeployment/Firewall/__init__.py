@@ -27,31 +27,32 @@ __all__ = [
 
 
 class DoIpRule(ARObject):
-    """Configuration of a generic firewall rule Tags: atp.Status=candidate"""
+    """Configuration of a generic firewall rule"""
 
     # DoIpRule method parity checklist:
-    # Spec: AUTOSAR_AP_TPS_PlatformModuleDeployment (AdaptivePlatform), class DoIpRule, AUTOSAR_00052.xsd line 49327 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.116, p.724
+    # Spec verified: R26-11
+    # Releases: R22-11 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getDestinationMaxAddress     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDestinationMaxAddress     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDestinationMinAddress     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDestinationMinAddress     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getInverseProtocolVersion    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setInverseProtocolVersion    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getPayloadLength             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setPayloadLength             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getPayloadType               [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setPayloadType               [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getProtocolVersion           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setProtocolVersion           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSourceMaxAddress          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSourceMaxAddress          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSourceMinAddress          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSourceMinAddress          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getUdsService                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setUdsService                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getDestinationMaxAddress     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDestinationMaxAddress     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDestinationMinAddress     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDestinationMinAddress     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getInverseProtocolVersion    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setInverseProtocolVersion    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getPayloadLength             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setPayloadLength             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getPayloadType               [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setPayloadType               [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getProtocolVersion           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setProtocolVersion           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSourceMaxAddress          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSourceMaxAddress          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSourceMinAddress          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSourceMinAddress          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getUdsService                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setUdsService                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
@@ -62,16 +63,16 @@ class DoIpRule(ARObject):
         # Filter to match DoIP messages in which the destinationAddress is greater or equal than destinationMinAddress.
         self.destinationMinAddress: Optional[PositiveInteger] = None
 
-        # Filter to match DoIP messages  in which the inverseprotocolVersion in the DoIP header matches.
+        # Filter to match DoIP messages in which the inverseprotocolVersion in the DoIP header matches.
         self.inverseProtocolVersion: Optional[PositiveInteger] = None
 
-        # Filter to match DoIP messages  in which the payloadLength in the DoIP header matches.
+        # Filter to match DoIP messages in which the payloadLength in the DoIP header matches.
         self.payloadLength: Optional[PositiveInteger] = None
 
-        # Filter to match DoIP messages  in which the payloadType in the DoIP header matches.
+        # Filter to match DoIP messages in which the payloadType in the DoIP header matches.
         self.payloadType: Optional[PositiveInteger] = None
 
-        # Filter to match DoIP messages  in which the protocolVersion in the DoIP header matches.
+        # Filter to match DoIP messages in which the protocolVersion in the DoIP header matches.
         self.protocolVersion: Optional[PositiveInteger] = None
 
         # Filter to match DoIP messages in which the sourceAddress is smaller or equal than sourceMaxAddress.
@@ -110,12 +111,12 @@ class DoIpRule(ARObject):
         return self
 
     def getInverseProtocolVersion(self) -> Optional[PositiveInteger]:
-        """Filter to match DoIP messages  in which the inverseprotocolVersion in the DoIP header matches."""
+        """Filter to match DoIP messages in which the inverseprotocolVersion in the DoIP header matches."""
         return self.inverseProtocolVersion
 
     def setInverseProtocolVersion(self, value: Optional[PositiveInteger]) -> "DoIpRule":
         """
-        Filter to match DoIP messages  in which the inverseprotocolVersion in the DoIP header matches.
+        Filter to match DoIP messages in which the inverseprotocolVersion in the DoIP header matches.
         A None value is a no-op and does not overwrite an existing inverseProtocolVersion.
         """
         if value is not None:
@@ -123,12 +124,12 @@ class DoIpRule(ARObject):
         return self
 
     def getPayloadLength(self) -> Optional[PositiveInteger]:
-        """Filter to match DoIP messages  in which the payloadLength in the DoIP header matches."""
+        """Filter to match DoIP messages in which the payloadLength in the DoIP header matches."""
         return self.payloadLength
 
     def setPayloadLength(self, value: Optional[PositiveInteger]) -> "DoIpRule":
         """
-        Filter to match DoIP messages  in which the payloadLength in the DoIP header matches.
+        Filter to match DoIP messages in which the payloadLength in the DoIP header matches.
         A None value is a no-op and does not overwrite an existing payloadLength.
         """
         if value is not None:
@@ -136,12 +137,12 @@ class DoIpRule(ARObject):
         return self
 
     def getPayloadType(self) -> Optional[PositiveInteger]:
-        """Filter to match DoIP messages  in which the payloadType in the DoIP header matches."""
+        """Filter to match DoIP messages in which the payloadType in the DoIP header matches."""
         return self.payloadType
 
     def setPayloadType(self, value: Optional[PositiveInteger]) -> "DoIpRule":
         """
-        Filter to match DoIP messages  in which the payloadType in the DoIP header matches.
+        Filter to match DoIP messages in which the payloadType in the DoIP header matches.
         A None value is a no-op and does not overwrite an existing payloadType.
         """
         if value is not None:
@@ -149,12 +150,12 @@ class DoIpRule(ARObject):
         return self
 
     def getProtocolVersion(self) -> Optional[PositiveInteger]:
-        """Filter to match DoIP messages  in which the protocolVersion in the DoIP header matches."""
+        """Filter to match DoIP messages in which the protocolVersion in the DoIP header matches."""
         return self.protocolVersion
 
     def setProtocolVersion(self, value: Optional[PositiveInteger]) -> "DoIpRule":
         """
-        Filter to match DoIP messages  in which the protocolVersion in the DoIP header matches.
+        Filter to match DoIP messages in which the protocolVersion in the DoIP header matches.
         A None value is a no-op and does not overwrite an existing protocolVersion.
         """
         if value is not None:
@@ -815,29 +816,30 @@ class PayloadBytePatternRule(ARObject):
 
 
 class SomeipProtocolRule(ARObject):
-    """Configuration of SOME/IP firewall rules Tags: atp.Status=candidate"""
+    """Configuration of SOME/IP firewall rules"""
 
     # SomeipProtocolRule method parity checklist:
-    # Spec: AUTOSAR_AP_TPS_PlatformModuleDeployment (AdaptivePlatform), class SomeipProtocolRule, AUTOSAR_00052.xsd line 110084 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.114, p.723
+    # Spec verified: R26-11
+    # Releases: R22-11 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getClientId             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setClientId             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getLengthVerification   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setLengthVerification   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMajorVersion         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setMajorVersion         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMessageType          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setMessageType          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMethodId             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setMethodId             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getProtocolVersion      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setProtocolVersion      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getReturnCode           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setReturnCode           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getServiceInterfaceId   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setServiceInterfaceId   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getClientId             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setClientId             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getLengthVerification   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setLengthVerification   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMajorVersion         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setMajorVersion         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMessageType          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setMessageType          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMethodId             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setMethodId             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getProtocolVersion      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setProtocolVersion      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getReturnCode           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setReturnCode           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getServiceInterfaceId   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setServiceInterfaceId   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
@@ -848,7 +850,7 @@ class SomeipProtocolRule(ARObject):
         # Defines whether length verification is performed or not.
         self.lengthVerification: Optional[Boolean] = None
 
-        # Filter for SOME/IP messages in which the majorVersion  in the SOME/IP header matches.
+        # Filter for SOME/IP messages in which the majorVersion in the SOME/IP header matches.
         self.majorVersion: Optional[PositiveInteger] = None
 
         # Filter for SOME/IP messages in which the messageType in the SOME/IP header matches.
@@ -857,10 +859,10 @@ class SomeipProtocolRule(ARObject):
         # Filter for SOME/IP messages in which the methodId in the SOME/IP header matches.
         self.methodId: Optional[PositiveInteger] = None
 
-        # Filter for SOME/IP messages in which the protocolVersion  in the SOME/IP header matches.
+        # Filter for SOME/IP messages in which the protocolVersion in the SOME/IP header matches.
         self.protocolVersion: Optional[PositiveInteger] = None
 
-        # Filter for SOME/IP messages in which the returnCode  in the SOME/IP header matches.
+        # Filter for SOME/IP messages in which the returnCode in the SOME/IP header matches.
         self.returnCode: Optional[PositiveInteger] = None
 
         # Filter for SOME/IP messages in which the serviceInterfaceId in the SOME/IP header matches.
@@ -893,12 +895,12 @@ class SomeipProtocolRule(ARObject):
         return self
 
     def getMajorVersion(self) -> Optional[PositiveInteger]:
-        """Filter for SOME/IP messages in which the majorVersion  in the SOME/IP header matches."""
+        """Filter for SOME/IP messages in which the majorVersion in the SOME/IP header matches."""
         return self.majorVersion
 
     def setMajorVersion(self, value: Optional[PositiveInteger]) -> "SomeipProtocolRule":
         """
-        Filter for SOME/IP messages in which the majorVersion  in the SOME/IP header matches.
+        Filter for SOME/IP messages in which the majorVersion in the SOME/IP header matches.
         A None value is a no-op and does not overwrite an existing majorVersion.
         """
         if value is not None:
@@ -932,12 +934,12 @@ class SomeipProtocolRule(ARObject):
         return self
 
     def getProtocolVersion(self) -> Optional[PositiveInteger]:
-        """Filter for SOME/IP messages in which the protocolVersion  in the SOME/IP header matches."""
+        """Filter for SOME/IP messages in which the protocolVersion in the SOME/IP header matches."""
         return self.protocolVersion
 
     def setProtocolVersion(self, value: Optional[PositiveInteger]) -> "SomeipProtocolRule":
         """
-        Filter for SOME/IP messages in which the protocolVersion  in the SOME/IP header matches.
+        Filter for SOME/IP messages in which the protocolVersion in the SOME/IP header matches.
         A None value is a no-op and does not overwrite an existing protocolVersion.
         """
         if value is not None:
@@ -945,12 +947,12 @@ class SomeipProtocolRule(ARObject):
         return self
 
     def getReturnCode(self) -> Optional[PositiveInteger]:
-        """Filter for SOME/IP messages in which the returnCode  in the SOME/IP header matches."""
+        """Filter for SOME/IP messages in which the returnCode in the SOME/IP header matches."""
         return self.returnCode
 
     def setReturnCode(self, value: Optional[PositiveInteger]) -> "SomeipProtocolRule":
         """
-        Filter for SOME/IP messages in which the returnCode  in the SOME/IP header matches.
+        Filter for SOME/IP messages in which the returnCode in the SOME/IP header matches.
         A None value is a no-op and does not overwrite an existing returnCode.
         """
         if value is not None:
@@ -972,29 +974,30 @@ class SomeipProtocolRule(ARObject):
 
 
 class SomeipSdRule(ARObject):
-    """Configuration of SOME/IP Service Discovery firewall rules Tags: atp.Status=candidate"""
+    """Configuration of SOME/IP Service Discovery firewall rules"""
 
     # SomeipSdRule method parity checklist:
-    # Spec: AUTOSAR_AP_TPS_PlatformModuleDeployment (AdaptivePlatform), class SomeipSdRule, AUTOSAR_00052.xsd line 110652 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.115, p.723
+    # Spec verified: R26-11
+    # Releases: R22-11 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getEntryType             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setEntryType             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getEventGroupId          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setEventGroupId          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMaxMajorVersion       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setMaxMajorVersion       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMaxMinorVersion       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setMaxMinorVersion       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMinMajorVersion       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setMinMajorVersion       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMinMinorVersion       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setMinMinorVersion       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getServiceInstanceId     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setServiceInstanceId     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getServiceInterfaceId    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setServiceInterfaceId    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getEntryType             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setEntryType             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getEventGroupId          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setEventGroupId          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMaxMajorVersion       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setMaxMajorVersion       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMaxMinorVersion       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setMaxMinorVersion       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMinMajorVersion       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setMinMajorVersion       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMinMinorVersion       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setMinMinorVersion       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getServiceInstanceId     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setServiceInstanceId     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getServiceInterfaceId    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setServiceInterfaceId    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
@@ -1465,207 +1468,193 @@ class DdsRule(ARObject):
     """Configuration of a DDS firewall rule"""
 
     # DdsRule method parity checklist:
+    # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.117, p.726
+    # Spec verified: R26-11
+    # Releases: R22-11 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # (markdown-minimal sync: members modeled from the R23-11 SystemTemplate markdown
-    #  BSW-parameter-mapping section — attribute names + Notes only; types and
-    #  cardinality not specified by the markdown are deviations (Optional[str]);
-    #  no `# Spec verified:` / `# XSD verified:` stamp)
-    # [ ] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] getAppId                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] setAppId                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] getHostId                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] setHostId                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] getInstanceId                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] setInstanceId                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] getMajorProtocolVersion      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] setMajorProtocolVersion      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] getMinorProtocolVersion      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] setMinorProtocolVersion      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] getProductId                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] setProductId                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] getReaderEntityId            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] setReaderEntityId            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] getSubmessageType            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] setSubmessageType            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] getVendorId                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] setVendorId                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] getWriterEntityId            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [ ] setWriterEntityId            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getAppId                     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setAppId                     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getHostId                    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setHostId                    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getInstanceId                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setInstanceId                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMajorProtocolVersion      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setMajorProtocolVersion      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMinorProtocolVersion      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setMinorProtocolVersion      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getProductId                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setProductId                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getReaderEntityId            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setReaderEntityId            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSubmessageType            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSubmessageType            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getVendorId                  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setVendorId                  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getWriterEntityId            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setWriterEntityId            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
-        """
-        Initializes the DdsRule with default (None) values.
-        """
         super().__init__()
-        self.appId: Optional[str] = None
-        self.hostId: Optional[str] = None
-        self.instanceId: Optional[str] = None
-        self.majorProtocolVersion: Optional[str] = None
-        self.minorProtocolVersion: Optional[str] = None
-        self.productId: Optional[str] = None
-        self.readerEntityId: Optional[str] = None
-        self.submessageType: Optional[str] = None
-        self.vendorId: Optional[str] = None
-        self.writerEntityId: Optional[str] = None
 
-    def getAppId(self) -> Optional[str]:
-        """
-        Filter for DDSI-RTPS messages in which the appId in the DDSI-RTPS header and the INFO_DST (0x0E) submessage matches.
-        """
+        # Filter for DDSI-RTPS messages in which the appId in the DDSI-RTPS header and the INFO_DST (0x0E) submessage matches.
+        self.appId: Optional[PositiveInteger] = None
+
+        # Filter for DDSI-RTPS messages in which the hostId in the DDSI-RTPS header and the INFO_DST (0x0E) submessage matches.
+        self.hostId: Optional[PositiveInteger] = None
+
+        # Filter for DDSI-RTPS messages in which the instanceId in the DDSI-RTPS header and the INFO_DST (0x0E) submessage matches.
+        self.instanceId: Optional[PositiveInteger] = None
+
+        # Filter for DDSI-RTPS messages in which the majorProtocolVersion in the DDSI-RTPS header matches.
+        self.majorProtocolVersion: Optional[PositiveInteger] = None
+
+        # Filter for DDSI-RTPS messages in which the minorProtocolVersion in the DDSI-RTPS header matches.
+        self.minorProtocolVersion: Optional[PositiveInteger] = None
+
+        # Filter for DDSI-RTPS messages in which the productId in the DDSI-RTPS header matches.
+        self.productId: Optional[PositiveInteger] = None
+
+        # Filter for DDSI-RTPS messages in which the readerEntityID in a DDSI-RTPS submessage matches
+        self.readerEntityId: Optional[PositiveInteger] = None
+
+        # Defines the allowed submessage type in the DDSI-RTPS message
+        self.submessageType: Optional[PositiveInteger] = None
+
+        # Filter for DDSI-RTPS messages in which the vendorId in the DDSI-RTPS header matches.
+        self.vendorId: Optional[PositiveInteger] = None
+
+        # Filter for DDSI-RTPS messages in which the writerEntityID in a DDSI-RTPS submessage matches
+        self.writerEntityId: Optional[PositiveInteger] = None
+
+    def getAppId(self) -> Optional[PositiveInteger]:
+        """Filter for DDSI-RTPS messages in which the appId in the DDSI-RTPS header and the INFO_DST (0x0E) submessage matches."""
         return self.appId
 
-    def setAppId(self, value: Optional[str]):
+    def setAppId(self, value: Optional[PositiveInteger]) -> "DdsRule":
         """
-        Sets the appId filter value.
-
-        Returns:
-            self for method chaining
+        Filter for DDSI-RTPS messages in which the appId in the DDSI-RTPS header and the INFO_DST (0x0E) submessage matches.
+        A None value is a no-op and does not overwrite an existing appId.
         """
-        self.appId = value
+        if value is not None:
+            self.appId = value
         return self
 
-    def getHostId(self) -> Optional[str]:
-        """
-        Filter for DDSI-RTPS messages in which the hostId in the DDSI-RTPS header and the INFO_DST (0x0E) submessage matches.
-        """
+    def getHostId(self) -> Optional[PositiveInteger]:
+        """Filter for DDSI-RTPS messages in which the hostId in the DDSI-RTPS header and the INFO_DST (0x0E) submessage matches."""
         return self.hostId
 
-    def setHostId(self, value: Optional[str]):
+    def setHostId(self, value: Optional[PositiveInteger]) -> "DdsRule":
         """
-        Sets the hostId filter value.
-
-        Returns:
-            self for method chaining
+        Filter for DDSI-RTPS messages in which the hostId in the DDSI-RTPS header and the INFO_DST (0x0E) submessage matches.
+        A None value is a no-op and does not overwrite an existing hostId.
         """
-        self.hostId = value
+        if value is not None:
+            self.hostId = value
         return self
 
-    def getInstanceId(self) -> Optional[str]:
-        """
-        Filter for DDSI-RTPS messages in which the instanceId in the DDSI-RTPS header and the INFO_DST (0x0E) submessage matches.
-        """
+    def getInstanceId(self) -> Optional[PositiveInteger]:
+        """Filter for DDSI-RTPS messages in which the instanceId in the DDSI-RTPS header and the INFO_DST (0x0E) submessage matches."""
         return self.instanceId
 
-    def setInstanceId(self, value: Optional[str]):
+    def setInstanceId(self, value: Optional[PositiveInteger]) -> "DdsRule":
         """
-        Sets the instanceId filter value.
-
-        Returns:
-            self for method chaining
+        Filter for DDSI-RTPS messages in which the instanceId in the DDSI-RTPS header and the INFO_DST (0x0E) submessage matches.
+        A None value is a no-op and does not overwrite an existing instanceId.
         """
-        self.instanceId = value
+        if value is not None:
+            self.instanceId = value
         return self
 
-    def getMajorProtocolVersion(self) -> Optional[str]:
-        """
-        Filter for DDSI-RTPS messages in which the majorProtocolVersion in the DDSI-RTPS header matches.
-        """
+    def getMajorProtocolVersion(self) -> Optional[PositiveInteger]:
+        """Filter for DDSI-RTPS messages in which the majorProtocolVersion in the DDSI-RTPS header matches."""
         return self.majorProtocolVersion
 
-    def setMajorProtocolVersion(self, value: Optional[str]):
+    def setMajorProtocolVersion(self, value: Optional[PositiveInteger]) -> "DdsRule":
         """
-        Sets the majorProtocolVersion filter value.
-
-        Returns:
-            self for method chaining
+        Filter for DDSI-RTPS messages in which the majorProtocolVersion in the DDSI-RTPS header matches.
+        A None value is a no-op and does not overwrite an existing majorProtocolVersion.
         """
-        self.majorProtocolVersion = value
+        if value is not None:
+            self.majorProtocolVersion = value
         return self
 
-    def getMinorProtocolVersion(self) -> Optional[str]:
-        """
-        Filter for DDSI-RTPS messages in which the minorProtocolVersion in the DDSI-RTPS header matches.
-        """
+    def getMinorProtocolVersion(self) -> Optional[PositiveInteger]:
+        """Filter for DDSI-RTPS messages in which the minorProtocolVersion in the DDSI-RTPS header matches."""
         return self.minorProtocolVersion
 
-    def setMinorProtocolVersion(self, value: Optional[str]):
+    def setMinorProtocolVersion(self, value: Optional[PositiveInteger]) -> "DdsRule":
         """
-        Sets the minorProtocolVersion filter value.
-
-        Returns:
-            self for method chaining
+        Filter for DDSI-RTPS messages in which the minorProtocolVersion in the DDSI-RTPS header matches.
+        A None value is a no-op and does not overwrite an existing minorProtocolVersion.
         """
-        self.minorProtocolVersion = value
+        if value is not None:
+            self.minorProtocolVersion = value
         return self
 
-    def getProductId(self) -> Optional[str]:
-        """
-        Filter for DDSI-RTPS messages in which the productId in the DDSI-RTPS header matches.
-        """
+    def getProductId(self) -> Optional[PositiveInteger]:
+        """Filter for DDSI-RTPS messages in which the productId in the DDSI-RTPS header matches."""
         return self.productId
 
-    def setProductId(self, value: Optional[str]):
+    def setProductId(self, value: Optional[PositiveInteger]) -> "DdsRule":
         """
-        Sets the productId filter value.
-
-        Returns:
-            self for method chaining
+        Filter for DDSI-RTPS messages in which the productId in the DDSI-RTPS header matches.
+        A None value is a no-op and does not overwrite an existing productId.
         """
-        self.productId = value
+        if value is not None:
+            self.productId = value
         return self
 
-    def getReaderEntityId(self) -> Optional[str]:
-        """
-        Filter for DDSI-RTPS messages in which the readerEntityID in a DDSI-RTPS submessage matches
-        """
+    def getReaderEntityId(self) -> Optional[PositiveInteger]:
+        """Filter for DDSI-RTPS messages in which the readerEntityID in a DDSI-RTPS submessage matches"""
         return self.readerEntityId
 
-    def setReaderEntityId(self, value: Optional[str]):
+    def setReaderEntityId(self, value: Optional[PositiveInteger]) -> "DdsRule":
         """
-        Sets the readerEntityId filter value.
-
-        Returns:
-            self for method chaining
+        Filter for DDSI-RTPS messages in which the readerEntityID in a DDSI-RTPS submessage matches
+        A None value is a no-op and does not overwrite an existing readerEntityId.
         """
-        self.readerEntityId = value
+        if value is not None:
+            self.readerEntityId = value
         return self
 
-    def getSubmessageType(self) -> Optional[str]:
-        """
-        Defines the allowed submessage type in the DDSI-RTPS message
-        """
+    def getSubmessageType(self) -> Optional[PositiveInteger]:
+        """Defines the allowed submessage type in the DDSI-RTPS message"""
         return self.submessageType
 
-    def setSubmessageType(self, value: Optional[str]):
+    def setSubmessageType(self, value: Optional[PositiveInteger]) -> "DdsRule":
         """
-        Sets the submessageType filter value.
-
-        Returns:
-            self for method chaining
+        Defines the allowed submessage type in the DDSI-RTPS message
+        A None value is a no-op and does not overwrite an existing submessageType.
         """
-        self.submessageType = value
+        if value is not None:
+            self.submessageType = value
         return self
 
-    def getVendorId(self) -> Optional[str]:
-        """
-        Filter for DDSI-RTPS messages in which the vendorId in the DDSI-RTPS header matches.
-        """
+    def getVendorId(self) -> Optional[PositiveInteger]:
+        """Filter for DDSI-RTPS messages in which the vendorId in the DDSI-RTPS header matches."""
         return self.vendorId
 
-    def setVendorId(self, value: Optional[str]):
+    def setVendorId(self, value: Optional[PositiveInteger]) -> "DdsRule":
         """
-        Sets the vendorId filter value.
-
-        Returns:
-            self for method chaining
+        Filter for DDSI-RTPS messages in which the vendorId in the DDSI-RTPS header matches.
+        A None value is a no-op and does not overwrite an existing vendorId.
         """
-        self.vendorId = value
+        if value is not None:
+            self.vendorId = value
         return self
 
-    def getWriterEntityId(self) -> Optional[str]:
-        """
-        Filter for DDSI-RTPS messages in which the writerEntityID in a DDSI-RTPS submessage matches
-        """
+    def getWriterEntityId(self) -> Optional[PositiveInteger]:
+        """Filter for DDSI-RTPS messages in which the writerEntityID in a DDSI-RTPS submessage matches"""
         return self.writerEntityId
 
-    def setWriterEntityId(self, value: Optional[str]):
+    def setWriterEntityId(self, value: Optional[PositiveInteger]) -> "DdsRule":
         """
-        Sets the writerEntityId filter value.
-
-        Returns:
-            self for method chaining
+        Filter for DDSI-RTPS messages in which the writerEntityID in a DDSI-RTPS submessage matches
+        A None value is a no-op and does not overwrite an existing writerEntityId.
         """
-        self.writerEntityId = value
+        if value is not None:
+            self.writerEntityId = value
         return self
 
 

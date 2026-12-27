@@ -5,11 +5,15 @@ from typing import Optional
 
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.Firewall import (
     DataLinkLayerRule,
+    DdsRule,
+    DoIpRule,
     IcmpRule,
     Ipv4Rule,
     Ipv6Rule,
     PayloadBytePatternRule,
     PayloadBytePatternRulePart,
+    SomeipProtocolRule,
+    SomeipSdRule,
     TcpRule,
     TransportLayerRule,
     UdpRule,
@@ -189,3 +193,70 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
             self.writeARObject(element, part)
             self.setChildElementOptionalPositiveInteger(element, "OFFSET", part.getOffset())
             self.setChildElementOptionalPositiveInteger(element, "VALUE", part.getValue())
+
+    def writeSomeipProtocolRule(self, element: ET.Element, rule: Optional[SomeipProtocolRule]):
+        """
+        Writer for AUTOSAR versions:
+          - R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        if rule is not None:
+            self.writeARObject(element, rule)
+            self.setChildElementOptionalPositiveInteger(element, "CLIENT-ID", rule.getClientId())
+            self.setChildElementOptionalBooleanValue(element, "LENGTH-VERIFICATION", rule.getLengthVerification())
+            self.setChildElementOptionalPositiveInteger(element, "MAJOR-VERSION", rule.getMajorVersion())
+            self.setChildElementOptionalPositiveInteger(element, "MESSAGE-TYPE", rule.getMessageType())
+            self.setChildElementOptionalPositiveInteger(element, "METHOD-ID", rule.getMethodId())
+            self.setChildElementOptionalPositiveInteger(element, "PROTOCOL-VERSION", rule.getProtocolVersion())
+            self.setChildElementOptionalPositiveInteger(element, "RETURN-CODE", rule.getReturnCode())
+            self.setChildElementOptionalPositiveInteger(element, "SERVICE-INTERFACE-ID", rule.getServiceInterfaceId())
+
+    def writeSomeipSdRule(self, element: ET.Element, rule: Optional[SomeipSdRule]):
+        """
+        Writer for AUTOSAR versions:
+          - R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        if rule is not None:
+            self.writeARObject(element, rule)
+            self.setChildElementOptionalPositiveInteger(element, "ENTRY-TYPE", rule.getEntryType())
+            self.setChildElementOptionalPositiveInteger(element, "EVENT-GROUP-ID", rule.getEventGroupId())
+            self.setChildElementOptionalPositiveInteger(element, "MAX-MAJOR-VERSION", rule.getMaxMajorVersion())
+            self.setChildElementOptionalPositiveInteger(element, "MAX-MINOR-VERSION", rule.getMaxMinorVersion())
+            self.setChildElementOptionalPositiveInteger(element, "MIN-MAJOR-VERSION", rule.getMinMajorVersion())
+            self.setChildElementOptionalPositiveInteger(element, "MIN-MINOR-VERSION", rule.getMinMinorVersion())
+            self.setChildElementOptionalPositiveInteger(element, "SERVICE-INSTANCE-ID", rule.getServiceInstanceId())
+            self.setChildElementOptionalPositiveInteger(element, "SERVICE-INTERFACE-ID", rule.getServiceInterfaceId())
+
+    def writeDoIpRule(self, element: ET.Element, rule: Optional[DoIpRule]):
+        """
+        Writer for AUTOSAR versions:
+          - R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        if rule is not None:
+            self.writeARObject(element, rule)
+            self.setChildElementOptionalPositiveInteger(element, "DESTINATION-MAX-ADDRESS", rule.getDestinationMaxAddress())
+            self.setChildElementOptionalPositiveInteger(element, "DESTINATION-MIN-ADDRESS", rule.getDestinationMinAddress())
+            self.setChildElementOptionalPositiveInteger(element, "INVERSE-PROTOCOL-VERSION", rule.getInverseProtocolVersion())
+            self.setChildElementOptionalPositiveInteger(element, "PAYLOAD-LENGTH", rule.getPayloadLength())
+            self.setChildElementOptionalPositiveInteger(element, "PAYLOAD-TYPE", rule.getPayloadType())
+            self.setChildElementOptionalPositiveInteger(element, "PROTOCOL-VERSION", rule.getProtocolVersion())
+            self.setChildElementOptionalPositiveInteger(element, "SOURCE-MAX-ADDRESS", rule.getSourceMaxAddress())
+            self.setChildElementOptionalPositiveInteger(element, "SOURCE-MIN-ADDRESS", rule.getSourceMinAddress())
+            self.setChildElementOptionalPositiveInteger(element, "UDS-SERVICE", rule.getUdsService())
+
+    def writeDdsRule(self, element: ET.Element, rule: Optional[DdsRule]):
+        """
+        Writer for AUTOSAR versions:
+          - R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        if rule is not None:
+            self.writeARObject(element, rule)
+            self.setChildElementOptionalPositiveInteger(element, "APP-ID", rule.getAppId())
+            self.setChildElementOptionalPositiveInteger(element, "HOST-ID", rule.getHostId())
+            self.setChildElementOptionalPositiveInteger(element, "INSTANCE-ID", rule.getInstanceId())
+            self.setChildElementOptionalPositiveInteger(element, "MAJOR-PROTOCOL-VERSION", rule.getMajorProtocolVersion())
+            self.setChildElementOptionalPositiveInteger(element, "MINOR-PROTOCOL-VERSION", rule.getMinorProtocolVersion())
+            self.setChildElementOptionalPositiveInteger(element, "PRODUCT-ID", rule.getProductId())
+            self.setChildElementOptionalPositiveInteger(element, "READER-ENTITY-ID", rule.getReaderEntityId())
+            self.setChildElementOptionalPositiveInteger(element, "SUBMESSAGE-TYPE", rule.getSubmessageType())
+            self.setChildElementOptionalPositiveInteger(element, "VENDOR-ID", rule.getVendorId())
+            self.setChildElementOptionalPositiveInteger(element, "WRITER-ENTITY-ID", rule.getWriterEntityId())

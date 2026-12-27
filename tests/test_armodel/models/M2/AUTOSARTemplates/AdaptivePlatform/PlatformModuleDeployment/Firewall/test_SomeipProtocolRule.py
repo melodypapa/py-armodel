@@ -8,11 +8,11 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 
 CLIENT_ID_NOTE = "Filter for SOME/IP messages in which the clientId in the SOME/IP header matches."
 LENGTH_VERIFICATION_NOTE = "Defines whether length verification is performed or not."
-MAJOR_VERSION_NOTE = "Filter for SOME/IP messages in which the majorVersion  in the SOME/IP header matches."
+MAJOR_VERSION_NOTE = "Filter for SOME/IP messages in which the majorVersion in the SOME/IP header matches."
 MESSAGE_TYPE_NOTE = "Filter for SOME/IP messages in which the messageType in the SOME/IP header matches."
 METHOD_ID_NOTE = "Filter for SOME/IP messages in which the methodId in the SOME/IP header matches."
-PROTOCOL_VERSION_NOTE = "Filter for SOME/IP messages in which the protocolVersion  in the SOME/IP header matches."
-RETURN_CODE_NOTE = "Filter for SOME/IP messages in which the returnCode  in the SOME/IP header matches."
+PROTOCOL_VERSION_NOTE = "Filter for SOME/IP messages in which the protocolVersion in the SOME/IP header matches."
+RETURN_CODE_NOTE = "Filter for SOME/IP messages in which the returnCode in the SOME/IP header matches."
 SERVICE_INTERFACE_ID_NOTE = "Filter for SOME/IP messages in which the serviceInterfaceId in the SOME/IP header matches."
 
 
@@ -42,7 +42,10 @@ class TestSomeipProtocolRule:
         assert obj.getServiceInterfaceId() is None
 
     def test_class_docstring_is_spec_note_verbatim(self):
-        assert SomeipProtocolRule.__doc__.strip() == "Configuration of SOME/IP firewall rules Tags: atp.Status=candidate"
+        assert SomeipProtocolRule.__doc__.strip() == "Configuration of SOME/IP firewall rules"
+
+    def test_init_has_no_docstring(self):
+        assert SomeipProtocolRule.__init__.__doc__ is None
 
     def test_docstrings_are_spec_note_verbatim(self):
         assert inspect.cleandoc(SomeipProtocolRule.getClientId.__doc__) == CLIENT_ID_NOTE

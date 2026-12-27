@@ -29,8 +29,8 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 
 | Item | Count |
 |---|---:|
-| Writer methods checked | 1988 |
-| `correct` | 1980 |
+| Writer methods checked | 1989 |
+| `correct` | 1981 |
 | `incorrect` | 0 |
 | `other` | 8 |
 
@@ -578,6 +578,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `OWNERSHIP-STRENGTH` | `writeDdsOwnershipStrength()` | `DdsOwnershipStrength` | R23-11 | R23-11 | correct |
 | `RELIABILITY` | `writeDdsReliability()` | `DdsReliability` | R23-11 | 2.1.18 | correct |
 | `RESOURCE-LIMITS` | `writeDdsResourceLimits()` | `DdsResourceLimits` | R23-11 | R23-11 | correct |
+| `APP-ID`, `HOST-ID`, `INSTANCE-ID`, `MAJOR-PROTOCOL-VERSION`, `MINOR-PROTOCOL-VERSION`, `PRODUCT-ID`, `READER-ENTITY-ID`, `SUBMESSAGE-TYPE`, `VENDOR-ID`, `WRITER-ENTITY-ID` | `writeDdsRule()` | `DdsRule` | R26-11 | 2.0 | correct |
 | `TOPIC-DATA` | `writeDdsTopicData()` | `DdsTopicData` | R23-11 | R23-11 | correct |
 | `TRANSPORT-PRIORITY` | `writeDdsTransportPriority()` | `DdsTransportPriority` | R23-11 | R23-11 | correct |
 | `DEF-ITEM` | `writeDefItem()` | `DefItem` | R23-11 | 4.0.3 | correct |
@@ -814,7 +815,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `DO-IP-ROUTING-ACTIVATION` | `writeDoIpRoutingActivation()` | `DoIpRoutingActivation` | R23-11 | R20-11 | correct |
 | `DO-IP-ROUTING-ACTIVATION-AUTHENTICATION-NEEDS` | `writeDoIpRoutingActivationAuthenticationNeeds()` | `DoIpRoutingActivationAuthenticationNeeds` | R23-11 | 4.1.1 | correct |
 | `DO-IP-ROUTING-ACTIVATION-CONFIRMATION-NEEDS` | `writeDoIpRoutingActivationConfirmationNeeds()` | `DoIpRoutingActivationConfirmationNeeds` | R23-11 | 4.1.1 | correct |
-| `DESTINATION-MAX-ADDRESS`, `DESTINATION-MIN-ADDRESS`, `INVERSE-PROTOCOL-VERSION`, `PAYLOAD-LENGTH`, `PAYLOAD-TYPE`, `PROTOCOL-VERSION`, `SOURCE-MAX-ADDRESS`, `SOURCE-MIN-ADDRESS`, `UDS-SERVICE` | `writeDoIpRule()` | `DoIpRule` | R23-11 | 2.0 | correct |
+| `DESTINATION-MAX-ADDRESS`, `DESTINATION-MIN-ADDRESS`, `INVERSE-PROTOCOL-VERSION`, `PAYLOAD-LENGTH`, `PAYLOAD-TYPE`, `PROTOCOL-VERSION`, `SOURCE-MAX-ADDRESS`, `SOURCE-MIN-ADDRESS`, `UDS-SERVICE` | `writeDoIpRule()` | `DoIpRule` | R26-11 | 2.0 | correct |
 | `DO-IP-TP-CONFIG` | `writeDoIpTpConfig()` | `DoIpTpConfig` | R23-11 | 4.2.2 | correct |
 | `DO-IP-LOGIC-ADDRESSS` | `writeDoIpTpConfigDoIpLogicAddresses()` | `DoIpTpConfig` | — | 4.2.2 | correct |
 | `TP-CONNECTIONS` | `writeDoIpTpConfigTpConnections()` | `DoIpTpConfig` | — | 3.0.1 | correct |
@@ -1687,10 +1688,10 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `SOCKET-CONNECTION-IPDU-IDENTIFIER-SET` | `writeSocketConnectionIpduIdentifierSet()` | `SocketConnectionIpduIdentifierSet` | R23-11 | R19-11 | correct |
 | `SOFTWARE-CLUSTER-DOIP-DIAGNOSTIC-ADDRESS` | `writeSoftwareClusterDoipDiagnosticAddress()` | `SoftwareClusterDoipDiagnosticAddress` | R22-11 | 4.3.1 | correct |
 | `SOFTWARE-CONTEXT` | `writeSoftwareContext()` | `SoftwareContext` | R23-11 | 2.0 | correct |
-| `CLIENT-ID`, `LENGTH-VERIFICATION`, `MAJOR-VERSION`, `MESSAGE-TYPE`, `METHOD-ID`, `PROTOCOL-VERSION`, `RETURN-CODE`, `SERVICE-INTERFACE-ID` | `writeSomeipProtocolRule()` | `SomeipProtocolRule` | R23-11 | 2.0 | correct |
+| `CLIENT-ID`, `LENGTH-VERIFICATION`, `MAJOR-VERSION`, `MESSAGE-TYPE`, `METHOD-ID`, `PROTOCOL-VERSION`, `RETURN-CODE`, `SERVICE-INTERFACE-ID` | `writeSomeipProtocolRule()` | `SomeipProtocolRule` | R26-11 | 2.0 | correct |
 | `SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG` | `writeSomeipSdClientEventGroupTimingConfig()` | `SomeipSdClientEventGroupTimingConfig` | R23-11 | 4.3.1 | correct |
 | `SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG` | `writeSomeipSdClientServiceInstanceConfig()` | `SomeipSdClientServiceInstanceConfig` | R23-11 | 4.3.1 | correct |
-| `ENTRY-TYPE`, `EVENT-GROUP-ID`, `MAX-MAJOR-VERSION`, `MAX-MINOR-VERSION`, `MIN-MAJOR-VERSION`, `MIN-MINOR-VERSION`, `SERVICE-INSTANCE-ID`, `SERVICE-INTERFACE-ID` | `writeSomeipSdRule()` | `SomeipSdRule` | R23-11 | 4.3.1 | correct |
+| `ENTRY-TYPE`, `EVENT-GROUP-ID`, `MAX-MAJOR-VERSION`, `MAX-MINOR-VERSION`, `MIN-MAJOR-VERSION`, `MIN-MINOR-VERSION`, `SERVICE-INSTANCE-ID`, `SERVICE-INTERFACE-ID` | `writeSomeipSdRule()` | `SomeipSdRule` | R26-11 | 4.3.1 | correct |
 | `SOMEIP-SD-SERVER-EVENT-GROUP-TIMING-CONFIG` | `writeSomeipSdServerEventGroupTimingConfig()` | `SomeipSdServerEventGroupTimingConfig` | R23-11 | 4.4.0 | correct |
 | `SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG` | `writeSomeipSdServerServiceInstanceConfig()` | `SomeipSdServerServiceInstanceConfig` | R23-11 | 4.3.1 | correct |
 | `SOMEIP-TP-CHANNEL` | `writeSomeipTpChannel()` | `SomeipTpChannel` | R23-11 | 4.4.0 | correct |

@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 923 | 46.7% |
+| [x] Done | 928 | 46.9% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 935 | 47.3% |
-| [ ] Implemented | 76 | 3.8% |
+| [ ] Implemented | 71 | 3.6% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 26 | 1.3% |
 
@@ -493,7 +493,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DdsReliability`                                        | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `DdsReliabilityKindEnum`                                | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `DdsResourceLimits`                                     | R23-11               | [ ] Deferred| N/A                                      | Group32          |
-| `DdsRule`                                               | R26-11               | [ ] Implemented| N/A                                      | Group1           |
+| `DdsRule`                                               | R26-11               | [x] Done    | 86699dd257                               | Group1           |
 | `DdsTopicData`                                          | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `DdsTransportPriority`                                  | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `DefItem`                                               | R23-11               | [ ] Deferred| 6305ab39b4                               | Group21          |
@@ -804,7 +804,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DoIpRoutingActivation`                                 | R23-11               | [x] Done    | c53a7febdc                               | Group5           |
 | `DoIpRoutingActivationAuthenticationNeeds`              | R23-11               | [ ] Deferred| ee01eb9e60                               | Group29          |
 | `DoIpRoutingActivationConfirmationNeeds`                | R23-11               | [ ] Deferred| ca6b7d152b                               | Group29          |
-| `DoIpRule`                                              | AUTOSAR_00052.xsd    | [ ] Implemented| e1ebf1c4c5                               | Group1           |
+| `DoIpRule`                                              | R26-11               | [x] Done    | e1ebf1c4c5                               | Group1           |
 | `DoIpServiceNeeds`                                      | R23-11               | [x] Done    | ed19e28c58                               | Group23          |
 | `DoIpTpConfig`                                          | R23-11               | [x] Done    | ac63e581b9                               | Group7           |
 | `DoIpTpConnection`                                      | R23-11               | [x] Done    | b71da200f5                               | Group20          |
@@ -1435,7 +1435,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ParameterRequireComSpec`                               | R23-11               | [x] Done    | 6cf8476adb                               | Group10          |
 | `ParameterSwComponentType`                              | R23-11               | [ ] Deferred| e82f0ed83e                               | Group27          |
 | `PassThroughSwConnector`                                | R23-11               | [ ] Deferred| 1c0ee7d639                               | Group27          |
-| `PayloadBytePatternRule`                                | R26-11               | [ ] Implemented| d77a6727fc                               | Group1           |
+| `PayloadBytePatternRule`                                | R26-11               | [x] Done    | d77a6727fc                               | Group1           |
 | `PayloadBytePatternRulePart`                            | R26-11               | [x] Done    | 0cc195ce8e                               | Group1           |
 | `Pdu`                                                   | R23-11               | [ ] Implemented| b51f649ba4                               | Group31          |
 | `PduActivationRoutingGroup`                             | R23-11               | [ ] Deferred| 5cb5ddacc2                               | Group32          |
@@ -1691,9 +1691,9 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SocketConnectionIpduIdentifierSet`                     | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `SoftwareClusterDoipDiagnosticAddress`                  | R22-11               | [x] Done    | 4704967b69                               | Group37          |
 | `SoftwareContext`                                       | R23-11               | [x] Done    | 45cf952f36                               | Group20          |
-| `SomeipProtocolRule`                                    | AUTOSAR_00052.xsd    | [ ] Implemented| ebb82db445                               | Group1           |
+| `SomeipProtocolRule`                                    | R26-11               | [x] Done    | ebb82db445                               | Group1           |
 | `SomeipSdClientEventGroupTimingConfig`                  | R23-11               | [ ] Deferred| N/A                                      | Group32          |
-| `SomeipSdRule`                                          | AUTOSAR_00052.xsd    | [ ] Implemented| 16c6ec4955                               | Group1           |
+| `SomeipSdRule`                                          | R26-11               | [x] Done    | 16c6ec4955                               | Group1           |
 | `SomeipSdServerEventGroupTimingConfig`                  | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `SomeipSdServerServiceInstanceConfig`                   | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `SomeipTpChannel`                                       | R23-11               | [ ] Deferred| N/A                                      | Group33          |

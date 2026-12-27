@@ -1,11 +1,11 @@
 """
-Reader tests for the DoIpRule child of FirewallRule (AUTOSAR_AP_TPS_PlatformModuleDeployment,
-class DoIpRule, AUTOSAR_00052.xsd line 49327 — XSD-only, no own table in repo corpus).
+Reader tests for the DoIpRule child of FirewallRule (R26-11
+AUTOSAR_AP_TPS_ManifestSpecification Table 12.116, p.724).
 
 Covers the nine filter attributes behind the DO-IP-RULE element (DESTINATION-MAX-ADDRESS …
 UDS-SERVICE), the absent-element case and the empty-element case.
 
-Round-trip counterpart: tests/test_armodel/writer/test_do_ip_rule.py
+Round-trip counterpart: tests/test_armodel/writer/r4x/test_do_ip_rule.py
 """
 
 import xml.etree.ElementTree as ET
