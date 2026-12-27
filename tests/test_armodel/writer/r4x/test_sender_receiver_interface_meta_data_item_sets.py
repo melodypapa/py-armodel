@@ -23,6 +23,16 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import
     SenderReceiverInterface,
 )
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r19_11 import ARXMLWriterR19_11
+from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
+from armodel.writer.r4x.arxml_writer_r26_11 import ARXMLWriterR26_11
+
+SUPPORTED_WRITER_CLASSES = (
+    ARXMLWriterR19_11,
+    ARXMLWriterR23_11,
+    ARXMLWriterR26_11,
+)
+SUPPORTED_RELEASE_IDS = ["R19-11", "R23-11", "R26-11"]
 
 
 @pytest.fixture(autouse=True)
@@ -33,11 +43,11 @@ def reset_autosar():
     AUTOSAR.getInstance().new()
 
 
-@pytest.fixture
-def writer():
-    """Create ARXML writer instance."""
+@pytest.fixture(params=SUPPORTED_WRITER_CLASSES, ids=SUPPORTED_RELEASE_IDS)
+def writer(request):
+    """Create ARXML writer instance for an XSD-active release."""
     AUTOSAR.getInstance().new()
-    return ARXMLWriterR4_0_3()
+    return request.param(options={"validate": False})
 
 
 def _ref(value: str, dest: str = "VARIABLE-DATA-PROTOTYPE") -> RefType:
@@ -118,3 +128,8 @@ class TestWriteSenderReceiverInterfaceMetaDataItemSets:
         writer.writeSenderReceiverInterfaceMetaDataItemSets(element, sr_interface)
 
         assert element.find("META-DATA-ITEM-SETS") is None
+
+    def test_inactive_releases_refuse_activation(self):
+        item = MetaDataItem()
+        with pytest.raises(NotImplementedError, match="Unsupported MetaDataItem"):
+            ARXMLWriterR4_0_3().writeMetaDataItem(ET.Element("META-DATA-ITEMS"), item)

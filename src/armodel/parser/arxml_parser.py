@@ -9790,6 +9790,7 @@ class ARXMLParser(AbstractARXMLParser):
             mapping_set.addMetaDataItem(item)
 
     def readMetaDataItem(self, element: ET.Element, item: MetaDataItem):
+        self.readARObject(element, item)
         item.setLength(self.getChildElementOptionalPositiveInteger(element, "LENGTH"))
         type_element = self.find(element, "META-DATA-ITEM-TYPE")
         if type_element is not None:

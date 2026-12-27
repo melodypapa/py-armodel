@@ -1,7 +1,10 @@
 """AUTOSAR R19-11 writer."""
 
 import xml.etree.ElementTree as ET
+from typing import cast
 
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import MetaDataItem
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerToSignalGroupMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import DataPrototypeTransformationProps
 from armodel.writer.r4x.arxml_writer_r19_03 import ARXMLWriterR19_03
@@ -32,3 +35,17 @@ class ARXMLWriterR19_11(ARXMLWriterR19_03):
             self.setOperationInSystemInstanceRef(child_element, "MAPPED-OPERATION-IREF", mapping.getMappedOperationIRef())
             self.setChildElementOptionalRefType(child_element, "REQUEST-GROUP-REF", mapping.getRequestGroupRef())
             self.setChildElementOptionalRefType(child_element, "RESPONSE-GROUP-REF", mapping.getResponseGroupRef())
+
+    def writeMetaDataItem(self, element: ET.Element, item: MetaDataItem):
+        """
+        Writer for AUTOSAR versions:
+          - R19-11 - R26-11
+        """
+        child_element = ET.SubElement(element, "META-DATA-ITEM")
+        self.writeARObject(child_element, item)
+        self.setChildElementOptionalPositiveInteger(child_element, "LENGTH", cast(Integer, item.getLength()))
+        value_spec = item.getMetaDataItemType()
+        if value_spec is not None:
+            type_element = ET.SubElement(child_element, "META-DATA-ITEM-TYPE")
+            self.writeValueSpecification(type_element, value_spec)
+            self.setChildElementOptionalLiteral(type_element, "VALUE", value_spec.getValue())
