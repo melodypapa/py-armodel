@@ -27,6 +27,7 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-14 (audit PASS — BLOCK/ROWS/LOCATION/BASE/WRITE-ORDER/XSD-MEMBERS/XSD-BASE/CITATION clean, 1 SPEC-BASE WARN answered as page-split Base-row extraction false positive; class model test 9 passed + parser test file 2 passed + writer test file 4 passed + Rule 0022 gate 3 passed + coverage snippet PASS; npm run lint incl. ty clean; black-check clean; integration round-trip 50 passed); 9b user-confirmed 2026-12-14 (approve & finish): stamp `# Spec verified: R4.3.1` written (stamp commit: 9743bd628).
+  - Writer activation follow-up (2026-12-27): additive opt-in writer activation on R4.3.0 - R26-11 (Rule 0039.3 — raising stub in `arxml_writer.py`, one real body in `ARXMLWriterR4_3_0`, 12 active + 2 inactive release tests); `# Releases: R4.3.0 - R26-11` added; 9a strict audit + 27836 tests + lint/ty + touched-file black clean; 9b user-confirmed (commit: fd68063bf).
 
 - [x] `ApplicationErrorMapping` — ARObject — legacy: R23-11 XSD `APPLICATION-ERROR-MAPPING` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.1.3 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 5.24) — stamped R4.1.3 2026-12-14 (user 9b confirmation; stamp commit: 9fb6d8b27)
   - module: M2/AUTOSARTemplates/SystemTemplate/DataMapping.py
