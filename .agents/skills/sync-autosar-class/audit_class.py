@@ -4361,7 +4361,7 @@ def check_additive(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
         # version deviation); an identical duplicate is redundant.
         group = _upper_group_name(cls)
         group_members = _all_release_group_members()
-        inherited: Dict[Tuple[Tuple[str, ...], Tuple[str, ...]], Tuple[str, str]] = {}
+        inherited: Dict[Tuple[str, Tuple[Tuple[str, ...], Tuple[str, ...]]], Tuple[str, str]] = {}
         duplicates: List[str] = []
         for release in _release_order():
             if release not in active or _xsd_path(release) is None:
@@ -4372,10 +4372,12 @@ def check_additive(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
                 continue
             signature = group_members.get(release, {}).get(group, ((), ()))
             owner = real[0]
-            if signature in inherited and inherited[signature][0] != owner:
-                duplicates.append("%s (duplicates %s's body from %s)" % (release, inherited[signature][1], owner))
+            family = "legacy" if release.startswith(("R2.", "R3.")) else "r4x"
+            key = (family, signature)
+            if key in inherited and inherited[key][0] != owner:
+                duplicates.append("%s (duplicates %s's body from %s)" % (release, inherited[key][1], owner))
             else:
-                inherited[signature] = (owner, release)
+                inherited[key] = (owner, release)
         if duplicates:
             rep.fail(
                 "ADDITIVE",
