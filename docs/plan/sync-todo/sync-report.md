@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 920 | 46.5% |
+| [x] Done | 921 | 46.6% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 935 | 47.3% |
-| [ ] Implemented | 79 | 4.0% |
+| [ ] Implemented | 78 | 3.9% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 26 | 1.3% |
 
@@ -438,7 +438,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DataIdModeEnum`                                        | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `DataInterface`                                         | R23-11               | [x] Done    | d838fd43f4                               | Group1           |
 | `DataLimitKindEnum`                                     | R23-11               | [ ] Deferred| 87507e7bed                               | Group27          |
-| `DataLinkLayerRule`                                     | AUTOSAR_00052.xsd    | [ ] Implemented| e65b8c621c                               | Group1           |
+| `DataLinkLayerRule`                                     | R26-11               | [x] Done    | e65b8c621c                               | Group1           |
 | `DataMapping`                                           | R23-11               | [x] Done    | dc0553786f                               | Group17          |
 | `DataPrototype`                                         | R23-11               | [x] Done    | 9175595d88                               | Group1           |
 | `DataPrototypeGroup`                                    | R23-11               | [ ] Deferred| N/A                                      | Group28          |
