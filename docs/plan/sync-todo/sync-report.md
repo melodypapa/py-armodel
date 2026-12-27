@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 926 | 46.8% |
+| [x] Done | 927 | 46.9% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 935 | 47.3% |
-| [ ] Implemented | 73 | 3.7% |
+| [ ] Implemented | 72 | 3.6% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 26 | 1.3% |
 
@@ -493,7 +493,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DdsReliability`                                        | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `DdsReliabilityKindEnum`                                | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `DdsResourceLimits`                                     | R23-11               | [ ] Deferred| N/A                                      | Group32          |
-| `DdsRule`                                               | R26-11               | [ ] Implemented| N/A                                      | Group1           |
+| `DdsRule`                                               | R26-11               | [x] Done    | 86699dd257                               | Group1           |
 | `DdsTopicData`                                          | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `DdsTransportPriority`                                  | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `DefItem`                                               | R23-11               | [ ] Deferred| 6305ab39b4                               | Group21          |
