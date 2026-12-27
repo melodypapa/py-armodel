@@ -3441,6 +3441,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
             self.writeVariationPointCapable(child_element, mapping)
 
     def writePortInterfaceMappingSet(self, element: ET.Element, mapping_set: PortInterfaceMappingSet):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R26-11
+        """
         self.logger.debug("Set PortInterfaceMappingSet %s", mapping_set.getShortName())
         child_element = ET.SubElement(element, "PORT-INTERFACE-MAPPING-SET")
         self.writeARElement(child_element, mapping_set)
