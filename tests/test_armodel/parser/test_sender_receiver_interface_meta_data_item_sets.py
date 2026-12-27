@@ -18,24 +18,30 @@ from armodel.parser.arxml_parser import ARXMLParser
 NS = "http://autosar.org/schema/r4.0"
 
 
+def _document() -> AUTOSAR:
+    document = AUTOSAR.getInstance()
+    assert document is not None
+    return document
+
+
 @pytest.fixture(autouse=True)
 def reset_autosar():
     """Reset AUTOSAR singleton before each test."""
-    AUTOSAR.getInstance().new()
+    _document().new()
     yield
-    AUTOSAR.getInstance().new()
+    _document().new()
 
 
 @pytest.fixture
 def parser():
     """Create ARXML parser instance."""
-    AUTOSAR.getInstance().new()
+    _document().new()
     return ARXMLParser()
 
 
 def _sr_interface() -> SenderReceiverInterface:
-    AUTOSAR.getInstance().new()
-    ar_root = AUTOSAR.getInstance().createARPackage("AUTOSAR")
+    _document().new()
+    ar_root = _document().createARPackage("AUTOSAR")
     return SenderReceiverInterface(ar_root, "sr_iface")
 
 
@@ -89,9 +95,17 @@ class TestReadSenderReceiverInterfaceMetaDataItemSets:
 
         items = mapping_set.getMetaDataItems()
         assert len(items) == 2
-        assert items[0].getLength().getValue() == 8
-        assert items[0].getMetaDataItemType().getValue().getValue() == "uint8"
-        assert items[1].getLength().getValue() == 4
+        first_length = items[0].getLength()
+        assert first_length is not None
+        assert first_length.getValue() == 8
+        item_type = items[0].getMetaDataItemType()
+        assert item_type is not None
+        item_value = item_type.getValue()
+        assert item_value is not None
+        assert item_value.getValue() == "uint8"
+        second_length = items[1].getLength()
+        assert second_length is not None
+        assert second_length.getValue() == 4
         assert items[1].getMetaDataItemType() is None
 
     def test_read_multiple_sets(self, parser):
@@ -142,11 +156,19 @@ class TestReadSenderReceiverInterfaceMetaDataItemSets:
         parser.readSenderReceiverInterfaceMetaDataItemSets(element, sr_interface)
 
         mapping_set = sr_interface.getMetaDataItemSets()[0]
-        assert mapping_set.getChecksum().getValue() == "chk-set"
-        assert mapping_set.getTimestamp().getValue() == "2023-11-01T10:00:00Z"
+        checksum = mapping_set.getChecksum()
+        assert checksum is not None
+        assert checksum.getValue() == "chk-set"
+        timestamp = mapping_set.getTimestamp()
+        assert timestamp is not None
+        assert timestamp.getValue() == "2023-11-01T10:00:00Z"
         item = mapping_set.getMetaDataItems()[0]
-        assert item.getChecksum().getValue() == "chk-item"
-        assert item.getTimestamp().getValue() == "2023-11-01T11:00:00Z"
+        item_checksum = item.getChecksum()
+        assert item_checksum is not None
+        assert item_checksum.getValue() == "chk-item"
+        item_timestamp = item.getTimestamp()
+        assert item_timestamp is not None
+        assert item_timestamp.getValue() == "2023-11-01T11:00:00Z"
 
     def test_read_empty_wrapper_list(self, parser):
         """

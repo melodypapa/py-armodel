@@ -5,6 +5,7 @@ Round-trip counterpart: tests/test_armodel/parser/test_sender_receiver_interface
 """
 
 import xml.etree.ElementTree as ET
+from typing import cast
 
 import pytest
 
@@ -13,7 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import (
     TextValueSpecification,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
-    ARLiteral,
+    VerbatimString,
     DateTime,
     PositiveInteger,
     RefType,
@@ -24,6 +25,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import
     MetaDataItemSet,
     SenderReceiverInterface,
 )
+from armodel.writer.base.arxml_writer import ARXMLWriter
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 from armodel.writer.r4x.arxml_writer_r19_11 import ARXMLWriterR19_11
 from armodel.writer.r4x.arxml_writer_r20_11 import ARXMLWriterR20_11
@@ -47,18 +49,24 @@ SUPPORTED_WRITER_CLASSES = (
 SUPPORTED_RELEASE_IDS = ["R19-11", "R20-11", "R21-11", "R22-11", "R23-11", "R24-11", "R25-11", "R26-11"]
 
 
+def _document() -> AUTOSAR:
+    document = AUTOSAR.getInstance()
+    assert document is not None
+    return document
+
+
 @pytest.fixture(autouse=True)
 def reset_autosar():
     """Reset AUTOSAR singleton before each test."""
-    AUTOSAR.getInstance().new()
+    _document().new()
     yield
-    AUTOSAR.getInstance().new()
+    _document().new()
 
 
 @pytest.fixture(params=SUPPORTED_WRITER_CLASSES, ids=SUPPORTED_RELEASE_IDS)
 def writer(request):
     """Create ARXML writer instance for an XSD-active release."""
-    AUTOSAR.getInstance().new()
+    _document().new()
     return request.param(options={"validate": False})
 
 
@@ -70,8 +78,8 @@ def _ref(value: str, dest: str = "VARIABLE-DATA-PROTOTYPE") -> RefType:
 
 
 def _sr_interface() -> SenderReceiverInterface:
-    AUTOSAR.getInstance().new()
-    ar_root = AUTOSAR.getInstance().createARPackage("AUTOSAR")
+    _document().new()
+    ar_root = _document().createARPackage("AUTOSAR")
     return SenderReceiverInterface(ar_root, "sr_iface")
 
 
@@ -95,7 +103,7 @@ class TestWriteSenderReceiverInterfaceMetaDataItemSets:
         item1 = MetaDataItem()
         item1.setLength(PositiveInteger().setValue(8))
         value_spec = TextValueSpecification()
-        value_spec.setValue(ARLiteral().setValue("uint8"))
+        value_spec.setValue(VerbatimString().setValue("uint8"))
         item1.setMetaDataItemType(value_spec)
 
         item2 = MetaDataItem()
@@ -128,9 +136,15 @@ class TestWriteSenderReceiverInterfaceMetaDataItemSets:
         assert items_tag is not None
         items = items_tag.findall("META-DATA-ITEM")
         assert len(items) == 2
-        assert items[0].find("LENGTH").text == "8"
-        assert items[0].find("META-DATA-ITEM-TYPE/VALUE").text == "uint8"
-        assert items[1].find("LENGTH").text == "4"
+        first_length = items[0].find("LENGTH")
+        assert first_length is not None
+        assert first_length.text == "8"
+        item_value = items[0].find("META-DATA-ITEM-TYPE/VALUE")
+        assert item_value is not None
+        assert item_value.text == "uint8"
+        second_length = items[1].find("LENGTH")
+        assert second_length is not None
+        assert second_length.text == "4"
         assert items[1].find("META-DATA-ITEM-TYPE") is None
 
     def test_write_empty(self, writer):
@@ -147,8 +161,9 @@ class TestWriteSenderReceiverInterfaceMetaDataItemSets:
 
     def test_inactive_releases_refuse_activation(self):
         item = MetaDataItem()
+        writer = cast(ARXMLWriter, ARXMLWriterR4_0_3())
         with pytest.raises(NotImplementedError, match="Unsupported MetaDataItem in releases before R19-11"):
-            ARXMLWriterR4_0_3().writeMetaDataItem(ET.Element("META-DATA-ITEMS"), item)
+            writer.writeMetaDataItem(ET.Element("META-DATA-ITEMS"), item)
         mapping_set = MetaDataItemSet()
         with pytest.raises(NotImplementedError, match="Unsupported MetaDataItemSet in releases before R19-11"):
-            ARXMLWriterR4_0_3().writeMetaDataItemSet(ET.Element("META-DATA-ITEM-SETS"), mapping_set)
+            writer.writeMetaDataItemSet(ET.Element("META-DATA-ITEM-SETS"), mapping_set)
