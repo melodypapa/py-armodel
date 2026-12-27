@@ -3,7 +3,16 @@
 import xml.etree.ElementTree as ET
 from typing import Optional
 
-from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.Firewall import DataLinkLayerRule, IcmpRule, Ipv4Rule, Ipv6Rule, TcpRule, TransportLayerRule, UdpRule
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.Firewall import (
+    DataLinkLayerRule,
+    IcmpRule,
+    Ipv4Rule,
+    Ipv6Rule,
+    PayloadBytePatternRulePart,
+    TcpRule,
+    TransportLayerRule,
+    UdpRule,
+)
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ReferenceBase
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerToSignalGroupMapping
 from armodel.writer.r4x.arxml_writer_r21_11 import ARXMLWriterR21_11
@@ -155,3 +164,13 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
             self.setChildElementOptionalMacAddressString(element, "SOURCE-MAC-ADDRESS-MASK", rule.getSourceMacAddressMask())
             self.setChildElementOptionalPositiveInteger(element, "VLAN-ID", rule.getVlanId())
             self.setChildElementOptionalPositiveInteger(element, "VLAN-PRIORITY", rule.getVlanPriority())
+
+    def writePayloadBytePatternRulePart(self, element: ET.Element, part: Optional[PayloadBytePatternRulePart]):
+        """
+        Writer for AUTOSAR versions:
+          - R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        if part is not None:
+            self.writeARObject(element, part)
+            self.setChildElementOptionalPositiveInteger(element, "OFFSET", part.getOffset())
+            self.setChildElementOptionalPositiveInteger(element, "VALUE", part.getValue())

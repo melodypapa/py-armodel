@@ -10414,9 +10414,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 self.writePayloadBytePatternRulePart(part_tag, part)
 
     def writePayloadBytePatternRulePart(self, element: ET.Element, part: PayloadBytePatternRulePart):
-        self.writeARObject(element, part)
-        self.setChildElementOptionalPositiveInteger(element, "OFFSET", cast(Integer, part.getOffset()))
-        self.setChildElementOptionalPositiveInteger(element, "VALUE", cast(Integer, part.getValue()))
+        self.notImplemented("Unsupported PayloadBytePatternRulePart in releases before R22-11")
 
     def writeSomeipProtocolRule(self, element: ET.Element, rule: Optional[SomeipProtocolRule]):
         if rule is not None:

@@ -733,17 +733,18 @@ class Ipv6Rule(NetworkLayerRule):
 
 
 class PayloadBytePatternRulePart(ARObject):
-    """Configuration of one byte in the datagram, Tags: atp.Status=candidate"""
+    """Configuration of one byte in the datagram,"""
 
     # PayloadBytePatternRulePart method parity checklist:
-    # Spec: AUTOSAR_AP_TPS_PlatformModuleDeployment (AdaptivePlatform), class PayloadBytePatternRulePart, AUTOSAR_00052.xsd line 88508 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.113, p.722
+    # Spec verified: R26-11
+    # Releases: R22-11 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getOffset  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setOffset  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getValue   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setValue   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getOffset  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setOffset  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getValue   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setValue   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
