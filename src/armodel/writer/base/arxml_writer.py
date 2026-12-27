@@ -12944,11 +12944,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.notImplemented("Unsupported ISignalToIPduMapping <%s>" % type(mapping))
 
     def writeComFindServiceGrant(self, element: ET.Element, grant: ComFindServiceGrant):
-        if grant is not None:
-            child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT")
-            self.writeIdentifiable(child_element, grant)
-            self.setChildElementOptionalRefType(child_element, "DESIGN-REF", grant.getDesignRef())
-            self.setChildElementOptionalRefType(child_element, "SERVICE-INSTANCE-REF", grant.getServiceInstanceRef())
+        self.notImplemented("Unsupported ComFindServiceGrant in release <%s>" % self._release_label())
 
     def writeComFindServiceGrantDesign(self, element: ET.Element, design: ComFindServiceGrantDesign):
         if design is not None:

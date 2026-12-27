@@ -19,50 +19,51 @@ class ComFindServiceGrant(ARElement):
     """
 
     # ComFindServiceGrant method parity checklist:
-    # Spec: AUTOSAR_00052.xsd, complexType COM-FIND-SERVICE-GRANT line 19381 (XSD-only; last live release R22-11)
+    # Spec: AUTOSAR_00052.xsd, group COM-FIND-SERVICE-GRANT line 19344 / complexType line 19381 (XSD-only; last live release R22-11 AUTOSAR_00051.xsd L18973)
     # XSD verified: AUTOSAR_00051.xsd
+    # Releases: R19-03 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R22-11
-    # [x] getDesign             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R22-11
-    # [x] setDesign             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R22-11
-    # [x] getServiceInstance    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R22-11
-    # [x] setServiceInstance    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R22-11
+    # [x] __init__                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R22-11
+    # [x] getDesignRef             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R22-11
+    # [x] setDesignRef             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R22-11
+    # [x] getServiceInstanceRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R22-11
+    # [x] setServiceInstanceRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R22-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
 
         # This reference identifies the ComFindServiceGrantDesign that the enclosing ComFindServiceGrant was created from.
-        self.design: Optional[RefType] = None
+        self.designRef: Optional[RefType] = None
 
         # This reference identifies the AdaptivePlatformServiceInstances for which the grant applies.
-        self.serviceInstance: Optional[RefType] = None
+        self.serviceInstanceRef: Optional[RefType] = None
 
-    def getDesign(self) -> Optional[RefType]:
+    def getDesignRef(self) -> Optional[RefType]:
         """
         This reference identifies the ComFindServiceGrantDesign that the enclosing ComFindServiceGrant was created from.
         """
-        return self.design
+        return self.designRef
 
-    def setDesign(self, value: Optional[RefType]) -> ComFindServiceGrant:
+    def setDesignRef(self, value: Optional[RefType]) -> ComFindServiceGrant:
         """
         This reference identifies the ComFindServiceGrantDesign that the enclosing ComFindServiceGrant was created from.
-        A None value is a no-op and does not overwrite an existing design.
+        A None value is a no-op and does not overwrite an existing designRef.
         """
         if value is not None:
-            self.design = value
+            self.designRef = value
         return self
 
-    def getServiceInstance(self) -> Optional[RefType]:
+    def getServiceInstanceRef(self) -> Optional[RefType]:
         """
         This reference identifies the AdaptivePlatformServiceInstances for which the grant applies.
         """
-        return self.serviceInstance
+        return self.serviceInstanceRef
 
-    def setServiceInstance(self, value: Optional[RefType]) -> ComFindServiceGrant:
+    def setServiceInstanceRef(self, value: Optional[RefType]) -> ComFindServiceGrant:
         """
         This reference identifies the AdaptivePlatformServiceInstances for which the grant applies.
-        A None value is a no-op and does not overwrite an existing serviceInstance.
+        A None value is a no-op and does not overwrite an existing serviceInstanceRef.
         """
         if value is not None:
-            self.serviceInstance = value
+            self.serviceInstanceRef = value
         return self

@@ -107,9 +107,17 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
                     ref_element.text = affected_ref.value
 
     def writeComFindServiceGrant(self, element: ET.Element, grant: ComFindServiceGrant):
+        """
+        Writer for AUTOSAR versions:
+          - R23-11 - R26-11
+        """
         if grant is not None:
             child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT")
             self.writeIdentifiable(child_element, grant)
+            if grant.getDesignRef() is not None:
+                self._handle_removed_member("ComFindServiceGrant", "DESIGN-REF")
+            if grant.getServiceInstanceRef() is not None:
+                self._handle_removed_member("ComFindServiceGrant", "SERVICE-INSTANCE-REF")
 
     def writeComFindServiceGrantDesign(self, element: ET.Element, design: ComFindServiceGrantDesign):
         if design is not None:

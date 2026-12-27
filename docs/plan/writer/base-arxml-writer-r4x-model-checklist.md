@@ -410,7 +410,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `ELEMENT-REFS` | `writeCollectionElementRefs()` | `Collection` | — | 4.0.3 | correct |
 | `SOURCE-ELEMENT-REFS` | `writeCollectionSourceElementRefs()` | `Collection` | — | 4.1.1 | correct |
 | `COLSPEC` (group) | `writeColspec()` | `Colspec` | R23-11 | 4.0.3 | correct |
-| `COM-FIND-SERVICE-GRANT` | `writeComFindServiceGrant()` | `ComFindServiceGrant` | R22-11, R23-11 | R19-03 | correct |
+| `COM-FIND-SERVICE-GRANT` | `writeComFindServiceGrant()` | `ComFindServiceGrant` | R22-11 | R19-03 | correct |
 | `COM-FIND-SERVICE-GRANT-DESIGN` | `writeComFindServiceGrantDesign()` | `ComFindServiceGrantDesign` | R22-11 | R19-03 | correct |
 | `COM-MANAGEMENT-GROUP-REFS`, `COM-MANAGEMENT-PORT-GROUP-IREFS`, `PHYSICAL-CHANNEL-REFS` | `writeComManagementMapping()` | `ComManagementMapping` | R23-11 | 3.0.1 | correct |
 | `COM-MGR-USER-NEEDS` | `writeComMgrUserNeeds()` | `ComMgrUserNeeds` | R23-11 | 3.0.1 | correct |
