@@ -11,6 +11,7 @@ from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeploymen
 )
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.Firewall import (
     DataLinkLayerRule,
+    DdsRule,
     DoIpRule,
     FirewallRule,
     FirewallRuleProps,
@@ -10401,84 +10402,35 @@ class ARXMLWriter(AbstractARXMLWriter):
                 for indication in indications:
                     self.writeVariableDataPrototype(indications_tag, indication)
 
-    def writeDataLinkLayerRule(self, element: ET.Element, rule: Optional[DataLinkLayerRule]):
-        if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalMacAddressString(element, "DESTINATION-MAC-ADDRESS", rule.getDestinationMacAddress())
-            self.setChildElementOptionalMacAddressString(element, "DESTINATION-MAC-ADDRESS-MASK", rule.getDestinationMacAddressMask())
-            self.setChildElementOptionalPositiveInteger(element, "ETHER-TYPE", rule.getEtherType())
-            self.setChildElementOptionalMacAddressString(element, "SOURCE-MAC-ADDRESS", rule.getSourceMacAddress())
-            self.setChildElementOptionalMacAddressString(element, "SOURCE-MAC-ADDRESS-MASK", rule.getSourceMacAddressMask())
-            self.setChildElementOptionalPositiveInteger(element, "VLAN-ID", rule.getVlanId())
-            self.setChildElementOptionalPositiveInteger(element, "VLAN-PRIORITY", rule.getVlanPriority())
+    def writeDataLinkLayerRule(self, element: ET.Element, rule: DataLinkLayerRule):
+        self.notImplemented("Unsupported DataLinkLayerRule in releases before R22-11")
+
+    def writeDdsRule(self, element: ET.Element, rule: Optional[DdsRule]):
+        self.notImplemented("Unsupported DdsRule in releases before R22-11")
 
     def writePayloadBytePatternRule(self, element: ET.Element, payload_rule: PayloadBytePatternRule):
-        self.writeARObject(element, payload_rule)
-        parts = payload_rule.getPayloadBytePatternRuleParts()
-        if len(parts) > 0:
-            parts_tag = ET.SubElement(element, "PAYLOAD-BYTE-PATTERN-RULE-PARTS")
-            for part in parts:
-                part_tag = ET.SubElement(parts_tag, "PAYLOAD-BYTE-PATTERN-RULE-PART")
-                self.writePayloadBytePatternRulePart(part_tag, part)
+        self.notImplemented("Unsupported PayloadBytePatternRule in releases before R22-11")
 
     def writePayloadBytePatternRulePart(self, element: ET.Element, part: PayloadBytePatternRulePart):
-        self.writeARObject(element, part)
-        self.setChildElementOptionalPositiveInteger(element, "OFFSET", cast(Integer, part.getOffset()))
-        self.setChildElementOptionalPositiveInteger(element, "VALUE", cast(Integer, part.getValue()))
+        self.notImplemented("Unsupported PayloadBytePatternRulePart in releases before R22-11")
 
     def writeSomeipProtocolRule(self, element: ET.Element, rule: Optional[SomeipProtocolRule]):
-        if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalPositiveInteger(element, "CLIENT-ID", rule.getClientId())
-            self.setChildElementOptionalBooleanValue(element, "LENGTH-VERIFICATION", rule.getLengthVerification())
-            self.setChildElementOptionalPositiveInteger(element, "MAJOR-VERSION", rule.getMajorVersion())
-            self.setChildElementOptionalPositiveInteger(element, "MESSAGE-TYPE", rule.getMessageType())
-            self.setChildElementOptionalPositiveInteger(element, "METHOD-ID", rule.getMethodId())
-            self.setChildElementOptionalPositiveInteger(element, "PROTOCOL-VERSION", rule.getProtocolVersion())
-            self.setChildElementOptionalPositiveInteger(element, "RETURN-CODE", rule.getReturnCode())
-            self.setChildElementOptionalPositiveInteger(element, "SERVICE-INTERFACE-ID", rule.getServiceInterfaceId())
+        self.notImplemented("Unsupported SomeipProtocolRule in releases before R22-11")
 
     def writeSomeipSdRule(self, element: ET.Element, rule: Optional[SomeipSdRule]):
-        if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalPositiveInteger(element, "ENTRY-TYPE", rule.getEntryType())
-            self.setChildElementOptionalPositiveInteger(element, "EVENT-GROUP-ID", rule.getEventGroupId())
-            self.setChildElementOptionalPositiveInteger(element, "MAX-MAJOR-VERSION", rule.getMaxMajorVersion())
-            self.setChildElementOptionalPositiveInteger(element, "MAX-MINOR-VERSION", rule.getMaxMinorVersion())
-            self.setChildElementOptionalPositiveInteger(element, "MIN-MAJOR-VERSION", rule.getMinMajorVersion())
-            self.setChildElementOptionalPositiveInteger(element, "MIN-MINOR-VERSION", rule.getMinMinorVersion())
-            self.setChildElementOptionalPositiveInteger(element, "SERVICE-INSTANCE-ID", rule.getServiceInstanceId())
-            self.setChildElementOptionalPositiveInteger(element, "SERVICE-INTERFACE-ID", rule.getServiceInterfaceId())
+        self.notImplemented("Unsupported SomeipSdRule in releases before R22-11")
 
     def writeDoIpRule(self, element: ET.Element, rule: Optional[DoIpRule]):
-        if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalPositiveInteger(element, "DESTINATION-MAX-ADDRESS", rule.getDestinationMaxAddress())
-            self.setChildElementOptionalPositiveInteger(element, "DESTINATION-MIN-ADDRESS", rule.getDestinationMinAddress())
-            self.setChildElementOptionalPositiveInteger(element, "INVERSE-PROTOCOL-VERSION", rule.getInverseProtocolVersion())
-            self.setChildElementOptionalPositiveInteger(element, "PAYLOAD-LENGTH", rule.getPayloadLength())
-            self.setChildElementOptionalPositiveInteger(element, "PAYLOAD-TYPE", rule.getPayloadType())
-            self.setChildElementOptionalPositiveInteger(element, "PROTOCOL-VERSION", rule.getProtocolVersion())
-            self.setChildElementOptionalPositiveInteger(element, "SOURCE-MAX-ADDRESS", rule.getSourceMaxAddress())
-            self.setChildElementOptionalPositiveInteger(element, "SOURCE-MIN-ADDRESS", rule.getSourceMinAddress())
-            self.setChildElementOptionalPositiveInteger(element, "UDS-SERVICE", rule.getUdsService())
+        self.notImplemented("Unsupported DoIpRule in releases before R22-11")
 
     def writeTransportLayerRule(self, element: ET.Element, rule: TransportLayerRule):
-        self.writeARObject(element, rule)
-        self.setChildElementOptionalBooleanValue(element, "CHECKSUM-VERIFICATION", rule.getChecksumVerification())
-        self.setChildElementOptionalPositiveInteger(element, "MAX-DESTINATION-PORT-NUMBER", cast(Integer, rule.getMaxDestinationPortNumber()))
-        self.setChildElementOptionalPositiveInteger(element, "MAX-SOURCE-PORT-NUMBER", cast(Integer, rule.getMaxSourcePortNumber()))
-        self.setChildElementOptionalPositiveInteger(element, "MIN-DESTINATION-PORT-NUMBER", cast(Integer, rule.getMinDestinationPortNumber()))
-        self.setChildElementOptionalPositiveInteger(element, "MIN-SOURCE-PORT-NUMBER", cast(Integer, rule.getMinSourcePortNumber()))
+        self.notImplemented("Unsupported TransportLayerRule in releases before R22-11")
 
     def writeTcpRule(self, element: ET.Element, rule: TcpRule):
-        self.writeTransportLayerRule(element, rule)
-        self.setChildElementOptionalPositiveInteger(element, "NUMBER-OF-PARALLEL-TCP-SESSIONS", cast(Integer, rule.getNumberOfParallelTcpSessions()))
-        self.setChildElementOptionalBooleanValue(element, "STATE-MANAGEMENT-BASED-ON-TCP-FLAGS", rule.getStateManagementBasedOnTcpFlags())
-        self.setChildElementOptionalPositiveInteger(element, "TIMEOUT-CHECK", cast(Integer, rule.getTimeoutCheck()))
+        self.notImplemented("Unsupported TcpRule in releases before R22-11")
 
     def writeUdpRule(self, element: ET.Element, rule: UdpRule):
-        self.writeTransportLayerRule(element, rule)
+        self.notImplemented("Unsupported UdpRule in releases before R22-11")
 
     def writeIcmpRule(self, element: ET.Element, rule):
         self.notImplemented("Unsupported IcmpRule in releases before R22-11")
@@ -10498,8 +10450,10 @@ class ARXMLWriter(AbstractARXMLWriter):
         if dataLinkLayerRule_value is not None:
             data_link_layer_rule_tag = ET.SubElement(rule_tag, "DATA-LINK-LAYER-RULE")
             self.writeDataLinkLayerRule(data_link_layer_rule_tag, dataLinkLayerRule_value)
-        if rule.getDdsRule() is not None:
-            ET.SubElement(rule_tag, "DDS-RULE")
+        ddsRule_value = rule.getDdsRule()
+        if ddsRule_value is not None:
+            dds_rule_tag = ET.SubElement(rule_tag, "DDS-RULE")
+            self.writeDdsRule(dds_rule_tag, ddsRule_value)
         doIpRule_value = rule.getDoIpRule()
         if doIpRule_value is not None:
             do_ip_rule_tag = ET.SubElement(rule_tag, "DO-IP-RULE")

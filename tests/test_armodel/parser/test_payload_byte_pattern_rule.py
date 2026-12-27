@@ -1,12 +1,12 @@
 """
-Reader tests for the PayloadBytePatternRule child of FirewallRule (AUTOSAR_AP_TPS_PlatformModuleDeployment,
-class PayloadBytePatternRule, AUTOSAR_00052.xsd line 88473 — XSD-only, no own table in repo corpus).
+Reader tests for the PayloadBytePatternRule child of FirewallRule (R26-11
+AUTOSAR_AP_TPS_ManifestSpecification Table 12.112 / Table 12.113, p.721–722).
 
 Covers the FirewallRule.payloadBytePatternRule aggregation behind the PAYLOAD-BYTE-PATTERN-RULES
 wrapper (PAYLOAD-BYTE-PATTERN-RULE items) and the nested PAYLOAD-BYTE-PATTERN-RULE-PARTS wrapper
 (PAYLOAD-BYTE-PATTERN-RULE-PART items with OFFSET / VALUE), plus the absent/empty cases.
 
-Round-trip counterpart: tests/test_armodel/writer/test_payload_byte_pattern_rule.py
+Round-trip counterpart: tests/test_armodel/writer/r4x/test_payload_byte_pattern_rule.py
 """
 
 import xml.etree.ElementTree as ET

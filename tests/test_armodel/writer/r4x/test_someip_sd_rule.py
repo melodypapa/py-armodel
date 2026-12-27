@@ -1,16 +1,16 @@
 """
-Writer tests for the SomeipSdRule child of FirewallRule (AUTOSAR_AP_TPS_PlatformModuleDeployment,
-class SomeipSdRule, AUTOSAR_00052.xsd line 110652 — XSD-only, no own table in repo corpus).
+Writer tests for the SomeipSdRule child of FirewallRule (R26-11
+AUTOSAR_AP_TPS_ManifestSpecification Table 12.115, p.723).
 
 Checks the child element values and the XSD sequence order (ENTRY-TYPE, EVENT-GROUP-ID,
 MAX-MAJOR-VERSION, MAX-MINOR-VERSION, MIN-MAJOR-VERSION, MIN-MINOR-VERSION,
 SERVICE-INSTANCE-ID, SERVICE-INTERFACE-ID), the absent-element case and the write→parse
-round-trip.
+round-trip. Each writer test runs on every supported release writer (R22-11–R26-11);
+inactive releases refuse activation (Rule 0039.3).
 
 Round-trip counterpart: tests/test_armodel/parser/test_someip_sd_rule.py
 """
 
-import logging
 import xml.etree.ElementTree as ET
 
 import pytest
@@ -21,8 +21,23 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.base.arxml_writer import ARXMLWriter
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_2_2 import ARXMLWriterR4_2_2
+from armodel.writer.r4x.arxml_writer_r21_11 import ARXMLWriterR21_11
+from armodel.writer.r4x.arxml_writer_r22_11 import ARXMLWriterR22_11
+from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
+from armodel.writer.r4x.arxml_writer_r24_11 import ARXMLWriterR24_11
+from armodel.writer.r4x.arxml_writer_r25_11 import ARXMLWriterR25_11
+from armodel.writer.r4x.arxml_writer_r26_11 import ARXMLWriterR26_11
 
 QNS = "http://autosar.org/schema/r4.0"
+SUPPORTED_WRITER_CLASSES = (
+    ARXMLWriterR22_11,
+    ARXMLWriterR23_11,
+    ARXMLWriterR24_11,
+    ARXMLWriterR25_11,
+    ARXMLWriterR26_11,
+)
+SUPPORTED_RELEASE_IDS = ["R22-11", "R23-11", "R24-11", "R25-11", "R26-11"]
 
 
 @pytest.fixture(autouse=True)
@@ -32,10 +47,9 @@ def reset_autosar():
     AUTOSAR.getInstance().new()
 
 
-def _make_writer() -> ARXMLWriter:
-    writer = ARXMLWriterR4_0_3.__new__(ARXMLWriterR4_0_3)
-    writer.logger = logging.getLogger("test.writer")
-    return writer
+@pytest.fixture(params=SUPPORTED_WRITER_CLASSES, ids=SUPPORTED_RELEASE_IDS)
+def writer(request) -> ARXMLWriter:
+    return request.param(options={"validate": False})
 
 
 def _pos_int(value):
@@ -60,8 +74,7 @@ def _full_rule() -> FirewallRule:
 
 
 class TestWriteFirewallRuleSomeipSdRule:
-    def test_write_all_attributes_in_xsd_order(self):
-        writer = _make_writer()
+    def test_write_all_attributes_in_xsd_order(self, writer):
         root = ET.Element("AR-PACKAGE")
         writer.writeFirewallRule(root, _full_rule())
 
@@ -86,8 +99,7 @@ class TestWriteFirewallRuleSomeipSdRule:
         assert ssd_el.find("SERVICE-INSTANCE-ID").text == "7"
         assert ssd_el.find("SERVICE-INTERFACE-ID").text == "8"
 
-    def test_write_partial_rule_omits_absent_elements(self):
-        writer = _make_writer()
+    def test_write_partial_rule_omits_absent_elements(self, writer):
         rule = FirewallRule(AUTOSAR.getInstance().createARPackage("AUTOSAR"), "Rule1")
         ssd = SomeipSdRule()
         ssd.setEventGroupId(_pos_int(2))
@@ -101,16 +113,14 @@ class TestWriteFirewallRuleSomeipSdRule:
         assert [child.tag for child in ssd_el] == ["EVENT-GROUP-ID"]
         assert ssd_el.find("EVENT-GROUP-ID").text == "2"
 
-    def test_write_no_rule_omits_element(self):
-        writer = _make_writer()
+    def test_write_no_rule_omits_element(self, writer):
         rule = FirewallRule(AUTOSAR.getInstance().createARPackage("AUTOSAR"), "Rule1")
         root = ET.Element("AR-PACKAGE")
         writer.writeFirewallRule(root, rule)
 
         assert root.find("FIREWALL-RULE/SOMEIP-SD-RULE") is None
 
-    def test_write_and_reparse_round_trip(self):
-        writer = _make_writer()
+    def test_write_and_reparse_round_trip(self, writer):
         root = ET.Element("AR-PACKAGE")
         writer.writeFirewallRule(root, _full_rule())
 
@@ -130,3 +140,9 @@ class TestWriteFirewallRuleSomeipSdRule:
         assert ssd.getMinMinorVersion().getValue() == 6
         assert ssd.getServiceInstanceId().getValue() == 7
         assert ssd.getServiceInterfaceId().getValue() == 8
+
+    def test_inactive_releases_refuse_activation(self):
+        ssd = SomeipSdRule()
+        for writer_class in (ARXMLWriterR4_0_3, ARXMLWriterR4_2_2, ARXMLWriterR21_11):
+            with pytest.raises(NotImplementedError, match="Unsupported SomeipSdRule in releases"):
+                writer_class().writeSomeipSdRule(ET.Element("SOMEIP-SD-RULE"), ssd)

@@ -21955,6 +21955,19 @@ class ARXMLParser(AbstractARXMLParser):
         rule.setVlanId(self.getChildElementOptionalPositiveInteger(element, "VLAN-ID"))
         rule.setVlanPriority(self.getChildElementOptionalPositiveInteger(element, "VLAN-PRIORITY"))
 
+    def readDdsRule(self, element: ET.Element, rule: DdsRule):
+        self.readARObject(element, rule)
+        rule.setAppId(self.getChildElementOptionalPositiveInteger(element, "APP-ID"))
+        rule.setHostId(self.getChildElementOptionalPositiveInteger(element, "HOST-ID"))
+        rule.setInstanceId(self.getChildElementOptionalPositiveInteger(element, "INSTANCE-ID"))
+        rule.setMajorProtocolVersion(self.getChildElementOptionalPositiveInteger(element, "MAJOR-PROTOCOL-VERSION"))
+        rule.setMinorProtocolVersion(self.getChildElementOptionalPositiveInteger(element, "MINOR-PROTOCOL-VERSION"))
+        rule.setProductId(self.getChildElementOptionalPositiveInteger(element, "PRODUCT-ID"))
+        rule.setReaderEntityId(self.getChildElementOptionalPositiveInteger(element, "READER-ENTITY-ID"))
+        rule.setSubmessageType(self.getChildElementOptionalPositiveInteger(element, "SUBMESSAGE-TYPE"))
+        rule.setVendorId(self.getChildElementOptionalPositiveInteger(element, "VENDOR-ID"))
+        rule.setWriterEntityId(self.getChildElementOptionalPositiveInteger(element, "WRITER-ENTITY-ID"))
+
     def readPayloadBytePatternRule(self, element: ET.Element, payload_rule: PayloadBytePatternRule):
         self.readARObject(element, payload_rule)
         parts = self.find(element, "PAYLOAD-BYTE-PATTERN-RULE-PARTS")
@@ -22073,7 +22086,9 @@ class ARXMLParser(AbstractARXMLParser):
             rule.setDataLinkLayerRule(data_link_layer_rule)
         child = self.find(element, "DDS-RULE")
         if child is not None:
-            rule.setDdsRule(DdsRule())
+            dds_rule = DdsRule()
+            self.readDdsRule(child, dds_rule)
+            rule.setDdsRule(dds_rule)
         child = self.find(element, "DO-IP-RULE")
         if child is not None:
             do_ip_rule = DoIpRule()

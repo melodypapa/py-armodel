@@ -21,7 +21,7 @@ class TestPayloadBytePatternRulePart:
         assert obj.getValue() is None
 
     def test_class_docstring_is_spec_note_verbatim(self):
-        assert PayloadBytePatternRulePart.__doc__.strip() == "Configuration of one byte in the datagram, Tags: atp.Status=candidate"
+        assert PayloadBytePatternRulePart.__doc__.strip() == "Configuration of one byte in the datagram,"
 
     def test_get_set_round_trip_and_none_noop(self):
         obj = PayloadBytePatternRulePart()

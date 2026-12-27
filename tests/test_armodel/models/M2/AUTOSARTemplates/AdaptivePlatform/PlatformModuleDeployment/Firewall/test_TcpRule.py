@@ -32,8 +32,11 @@ class TestTcpRule:
         assert obj.getStateManagementBasedOnTcpFlags() is None
         assert obj.getTimeoutCheck() is None
 
+    def test_init_has_no_docstring(self):
+        assert TcpRule.__init__.__doc__ is None
+
     def test_class_docstring_is_spec_note_verbatim(self):
-        assert TcpRule.__doc__.strip() == "Configuration of TCP filter rules. Tags: atp.Status=candidate"
+        assert TcpRule.__doc__.strip() == "Configuration of TCP filter rules."
 
     def test_docstrings_are_spec_note_verbatim(self):
         assert inspect.cleandoc(TcpRule.getNumberOfParallelTcpSessions.__doc__) == NUMBER_OF_PARALLEL_TCP_SESSIONS_NOTE

@@ -1,13 +1,13 @@
 """
-Reader tests for the UdpRule child of FirewallRule (AUTOSAR_AP_TPS_PlatformModuleDeployment,
-class UdpRule, AUTOSAR_00052.xsd line 127875 — XSD-only, no own table in repo corpus).
+Reader tests for the UdpRule child of FirewallRule (R26-11
+AUTOSAR_AP_TPS_ManifestSpecification Table 12.110, p.721).
 
-Covers the FirewallRule.transportLayerRule choice (00052 L59088-59098): the
-TRANSPORT-LAYER-RULE element wraps a single identity-only UDP-RULE child (the UDP-RULE
-group is an empty sequence — no own members), plus the absent/childless cases (childless
-falls back to the abstract TransportLayerRule placeholder).
+Covers the FirewallRule.transportLayerRule choice: the TRANSPORT-LAYER-RULE element wraps a
+single UDP-RULE child that owns no attributes of its own (the UDP-RULE group is an empty
+sequence; the members it carries are inherited from TransportLayerRule), plus the
+absent/childless cases (childless falls back to the abstract TransportLayerRule placeholder).
 
-Round-trip counterpart: tests/test_armodel/writer/test_udp_rule.py
+Round-trip counterpart: tests/test_armodel/writer/r4x/test_udp_rule.py
 """
 
 import xml.etree.ElementTree as ET

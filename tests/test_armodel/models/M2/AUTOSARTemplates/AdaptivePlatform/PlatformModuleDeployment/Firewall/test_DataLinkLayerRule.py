@@ -82,7 +82,7 @@ class TestDataLinkLayerRule:
         assert DataLinkLayerRule.__init__.__doc__ is None
 
     def test_class_docstring_is_spec_note_verbatim(self):
-        assert DataLinkLayerRule.__doc__.strip() == "Configuration of filter rules on the DataLink layer Tags: atp.Status=candidate"
+        assert DataLinkLayerRule.__doc__.strip() == "Configuration of filter rules on the DataLink layer"
 
     def test_docstrings_are_spec_note_verbatim(self):
         dest_note = "Filter to match packets with the destination MAC address."

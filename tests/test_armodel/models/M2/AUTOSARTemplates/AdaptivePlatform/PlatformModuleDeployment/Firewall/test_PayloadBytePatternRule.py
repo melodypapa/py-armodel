@@ -1,3 +1,4 @@
+import inspect
 import typing
 from typing import Optional
 
@@ -27,7 +28,15 @@ class TestPayloadBytePatternRule:
         assert obj.getPayloadBytePatternRuleParts() == []
 
     def test_class_docstring_is_spec_note_verbatim(self):
-        assert PayloadBytePatternRule.__doc__.strip() == "Configuration of a generic firewall rule that defines the individual bytes of a message that shall match. Tags: atp.Status=candidate"
+        assert PayloadBytePatternRule.__doc__.strip() == "Configuration of a generic firewall rule that defines the individual bytes of a message that shall match."
+
+    def test_init_has_no_docstring(self):
+        assert PayloadBytePatternRule.__init__.__doc__ is None
+
+    def test_docstrings_are_spec_note_verbatim(self):
+        part_note = "Configuration of bytes in the message, Tags: atp.Splitkey=payloadBytePatternRulePart"
+        assert inspect.cleandoc(PayloadBytePatternRule.getPayloadBytePatternRuleParts.__doc__) == part_note
+        assert inspect.cleandoc(PayloadBytePatternRule.addPayloadBytePatternRulePart.__doc__) == part_note + "\nA None value is a no-op and does not overwrite an existing payloadBytePatternRulePart."
 
     def test_add_part_round_trip_and_none_noop(self):
         obj = PayloadBytePatternRule()

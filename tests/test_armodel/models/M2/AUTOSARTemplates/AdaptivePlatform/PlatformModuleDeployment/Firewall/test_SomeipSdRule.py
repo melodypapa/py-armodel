@@ -36,7 +36,10 @@ class TestSomeipSdRule:
         assert obj.getServiceInterfaceId() is None
 
     def test_class_docstring_is_spec_note_verbatim(self):
-        assert SomeipSdRule.__doc__.strip() == "Configuration of SOME/IP Service Discovery firewall rules Tags: atp.Status=candidate"
+        assert SomeipSdRule.__doc__.strip() == "Configuration of SOME/IP Service Discovery firewall rules"
+
+    def test_init_has_no_docstring(self):
+        assert SomeipSdRule.__init__.__doc__ is None
 
     def test_docstrings_are_spec_note_verbatim(self):
         assert inspect.cleandoc(SomeipSdRule.getEntryType.__doc__) == ENTRY_TYPE_NOTE

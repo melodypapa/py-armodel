@@ -12,4 +12,4 @@ class TestUdpRule:
         assert UdpRule.__init__.__doc__ is None
 
     def test_class_docstring_is_spec_note_verbatim(self):
-        assert UdpRule.__doc__.strip() == "Configuration of UDP filter rules. Tags: atp.Status=candidate"
+        assert UdpRule.__doc__.strip() == "Configuration of UDP filter rules."

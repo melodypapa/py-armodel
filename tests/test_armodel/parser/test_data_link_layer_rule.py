@@ -1,11 +1,11 @@
 """
-Reader tests for the DataLinkLayerRule child of FirewallRule (AUTOSAR_AP_TPS_PlatformModuleDeployment,
-class DataLinkLayerRule, AUTOSAR_00052.xsd line 27236 — XSD-only, no own table in repo corpus).
+Reader tests for the DataLinkLayerRule child of FirewallRule (R26-11
+AUTOSAR_AP_TPS_ManifestSpecification Table 12.104, p.717).
 
 Covers the seven filter attributes behind the DATA-LINK-LAYER-RULE element, the absent-element
 case and the empty-element case.
 
-Round-trip counterpart: tests/test_armodel/writer/test_data_link_layer_rule.py
+Round-trip counterpart: tests/test_armodel/writer/r4x/test_data_link_layer_rule.py
 """
 
 import xml.etree.ElementTree as ET
