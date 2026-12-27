@@ -3516,13 +3516,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 self.writeMetaDataItem(items_tag, item)
 
     def writeMetaDataItem(self, element: ET.Element, item: MetaDataItem):
-        child_element = ET.SubElement(element, "META-DATA-ITEM")
-        self.setChildElementOptionalPositiveInteger(child_element, "LENGTH", item.getLength())
-        value_spec = item.getMetaDataItemType()
-        if value_spec is not None:
-            type_element = ET.SubElement(child_element, "META-DATA-ITEM-TYPE")
-            self.writeValueSpecification(type_element, value_spec)
-            self.setChildElementOptionalLiteral(type_element, "VALUE", value_spec.getValue())
+        self.notImplemented("Unsupported MetaDataItem in releases before R19-11")
 
     def writeActivationReasons(self, element: ET.Element, entity: ExecutableEntity):
         reasons = entity.getActivationReasons()
