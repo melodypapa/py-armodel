@@ -98,7 +98,7 @@ Status: **85/90** completed
 | `UdpRule`                               | R26-11            | [x] Done        | c871945ce1 |
 | `DataLinkLayerRule`                     | R26-11            | [x] Done        | e65b8c621c |
 | `PayloadBytePatternRulePart`            | R26-11            | [x] Done        | 0cc195ce8e |
-| `PayloadBytePatternRule`                | AUTOSAR_00052.xsd | [ ] Implemented | d77a6727fc |
+| `PayloadBytePatternRule`                | R26-11            | [ ] Implemented | d77a6727fc |
 | `SomeipProtocolRule`                    | AUTOSAR_00052.xsd | [ ] Implemented | ebb82db445 |
 | `SomeipSdRule`                          | AUTOSAR_00052.xsd | [ ] Implemented | 16c6ec4955 |
 | `DoIpRule`                              | AUTOSAR_00052.xsd | [ ] Implemented | e1ebf1c4c5 |
@@ -2196,7 +2196,7 @@ Status: **31/59** completed
 | `ClientServerRecordElementMapping`                     | R4.1.3            | [x] Done        | 68ae87bd2c |
 | `ClientServerRecordTypeMapping`                        | R4.1.3            | [x] Done        | 68ae87bd2c |
 | `ClientServerToSignalGroupMapping`                     | R4.1.3            | [x] Done        | 4e623c2775 |
-| `ComFindServiceGrant`                                  | AUTOSAR_00051.xsd | [ ] Implemented | e64f43713a |
+| `ComFindServiceGrant`                                  | AUTOSAR_00051.xsd | [ ] Implemented | be013c6fd6 |
 | `ComFindServiceGrantDesign`                            | R22-11            | [ ] Implemented | N/A        |
 | `DataPrototypeInSystemRef`                             | R4.3.1            | [ ] Pending     | N/A        |
 | `DataPrototypeWithApplicationDataTypeInSystemRef`      | R4.3.1            | [ ] Pending     | N/A        |

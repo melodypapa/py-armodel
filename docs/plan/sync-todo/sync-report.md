@@ -306,7 +306,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `CollectableElement`                                    | R23-11               | [x] Done    | 3b31b7c402                               | Group1           |
 | `Collection`                                            | R23-11               | [x] Done    | 75f4005552                               | Group1           |
 | `Colspec`                                               | R23-11               | [x] Done    | 2bd0d07503                               | Group3           |
-| `ComFindServiceGrant`                                   | AUTOSAR_00051.xsd    | [ ] Implemented| e64f43713a                               | Group37          |
+| `ComFindServiceGrant`                                   | AUTOSAR_00051.xsd    | [ ] Implemented| be013c6fd6                               | Group37          |
 | `ComFindServiceGrantDesign`                             | R22-11               | [ ] Implemented| N/A                                      | Group37          |
 | `ComManagementMapping`                                  | R23-11               | [x] Done    | 19c327cca6                               | Group5           |
 | `ComMgrUserNeeds`                                       | R23-11               | [x] Done    | 97bc6fa076                               | Group23          |
@@ -1435,7 +1435,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ParameterRequireComSpec`                               | R23-11               | [x] Done    | 6cf8476adb                               | Group10          |
 | `ParameterSwComponentType`                              | R23-11               | [ ] Deferred| e82f0ed83e                               | Group27          |
 | `PassThroughSwConnector`                                | R23-11               | [ ] Deferred| 1c0ee7d639                               | Group27          |
-| `PayloadBytePatternRule`                                | AUTOSAR_00052.xsd    | [ ] Implemented| d77a6727fc                               | Group1           |
+| `PayloadBytePatternRule`                                | R26-11               | [ ] Implemented| d77a6727fc                               | Group1           |
 | `PayloadBytePatternRulePart`                            | R26-11               | [x] Done    | 0cc195ce8e                               | Group1           |
 | `Pdu`                                                   | R23-11               | [ ] Implemented| b51f649ba4                               | Group31          |
 | `PduActivationRoutingGroup`                             | R23-11               | [ ] Deferred| 5cb5ddacc2                               | Group32          |
