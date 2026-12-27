@@ -513,7 +513,7 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `ImplementationDataTypeElementInSystemRef` — ARObject — legacy: R23-11 XSD `IMPLEMENTATION-DATA-TYPE-ELEMENT-IN-SYSTEM-REF` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 7.21, p.474)
+- [x] `ImplementationDataTypeElementInSystemRef` — ARObject — legacy: R23-11 XSD `IMPLEMENTATION-DATA-TYPE-ELEMENT-IN-SYSTEM-REF` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 7.21, p.474)
   - module: M2/AUTOSARTemplates/SystemTemplate/Transformer/__init__.py
   - spec package: `AUTOSAR Templates::SystemTemplate::Transformer::ImplementationDataTypeElementInSystemRef`
   - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 7.21, p.474 (no R23-11 table) + the R23-11 XSD documentation
@@ -525,7 +525,7 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [x] Step 6 — Update parser & writer (Green)
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 9 — Verify (9a) + confirm (9b) — `# Spec verified: R4.3.1`; 9a passed 2026-12-28 (90 targeted tests, coverage snippet, `audit_class.py` PASS/1 `XSD-REMOVED` WARN on `BASE-REF` answered by 9b, `npm run lint` incl. ty, touched-file black, generator `--check`, generated writer docs regenerated, integration 55 passed, full suite 28342 passed / 1 skipped); 9b confirmed including `BASE-REF` obsolete-warning R4.3.1 / silent-skip R4.4.0+ behavior and unchanged `DataPrototypeTransformationProps` parent combine; commit `d18505e2d`
 
 - [ ] `KeyUsageRestrictionEnum` — ARObject — legacy: R23-11 XSD `KEY-USAGE-RESTRICTION-ENUM` declares it with `atp.Status="removed"` (no R23-11/R4.3.1 table)
   - module: resolve at Step 3 (the XSD carries no spec-package comment for this declaration)

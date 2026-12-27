@@ -12,13 +12,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 932 | 47.1% |
+| [x] Done | 933 | 47.2% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 935 | 47.3% |
 | [ ] Implemented | 70 | 3.5% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 24 | 1.2% |
+| [ ] Pending | 23 | 1.2% |
 
 | Class Name                                              | Standard / XSD       | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -1148,7 +1148,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ImplementationDataType`                                | R23-11               | [ ] Deferred| N/A                                      | Group28          |
 | `ImplementationDataTypeElement`                         | R23-11               | [x] Done    | 8e9b2db86b                               | Group10          |
 | `ImplementationDataTypeElementInPortInterfaceRef`       | R23-11               | [ ] Deferred| N/A                                      | Group34          |
-| `ImplementationDataTypeElementInSystemRef`              | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
+| `ImplementationDataTypeElementInSystemRef`              | R4.3.1               | [x] Done    | N/A                                      | Group37          |
 | `ImplementationDataTypeSubElementRef`                   | R23-11               | [ ] Deferred| 048dfdbb1f                               | Group27          |
 | `ImplementationElementInParameterInstanceRef`           | R23-11               | [x] Done    | 4e4c0b8ca6                               | Group23          |
 | `ImplementationProps`                                   | R23-11               | [x] Done    | 3166f6e5d0                               | Group10          |

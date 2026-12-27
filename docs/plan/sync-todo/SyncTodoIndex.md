@@ -2179,7 +2179,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **36/60** completed
+Status: **37/60** completed
 
 | Class Name                                             | Standard / XSD | Status      | Commit ID  |
 | ------------------------------------------------------ | -------------- | ----------- | ---------- |
@@ -2221,7 +2221,7 @@ Status: **36/60** completed
 | `EnvironmentCaptureToReportingEnum`                    | R23-11         | [ ] Pending | N/A        |
 | `EthernetFrame`                                        | R4.1.3         | [ ] Pending | N/A        |
 | `IkeAuthenticationMethodEnum`                          | R23-11         | [ ] Pending | N/A        |
-| `ImplementationDataTypeElementInSystemRef`             | R4.3.1         | [ ] Pending | N/A        |
+| `ImplementationDataTypeElementInSystemRef`             | R4.3.1         | [x] Done    | N/A        |
 | `KeyUsageRestrictionEnum`                              | R23-11         | [ ] Pending | N/A        |
 | `LinNmCluster`                                         | R4.3.1         | [ ] Pending | N/A        |
 | `LogicAddress`                                         | R4.1.3         | [ ] Pending | N/A        |
