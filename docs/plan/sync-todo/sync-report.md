@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 919 | 46.5% |
+| [x] Done | 920 | 46.5% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 935 | 47.3% |
-| [ ] Implemented | 80 | 4.0% |
+| [ ] Implemented | 79 | 4.0% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 26 | 1.3% |
 
@@ -1939,7 +1939,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `UdpNmEcu`                                              | R23-11               | [ ] Implemented| 9c8e10b37f                               | Group6           |
 | `UdpNmNode`                                             | R23-11               | [x] Done    | f933ce83ac                               | Group18          |
 | `UdpProps`                                              | R23-11               | [x] Done    | ecb15e901f                               | Group5           |
-| `UdpRule`                                               | AUTOSAR_00052.xsd    | [ ] Implemented| c871945ce1                               | Group1           |
+| `UdpRule`                                               | R26-11               | [x] Done    | c871945ce1                               | Group1           |
 | `UdpTp`                                                 | R23-11               | [x] Done    | 5336dd0eae                               | Group16          |
 | `UnassignFrameId`                                       | R23-11               | [ ] Deferred| e36b881da1                               | Group31          |
 | `Unit`                                                  | R23-11               | [ ] Deferred| f801a63d13                               | Group28          |
