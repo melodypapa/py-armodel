@@ -12,13 +12,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 931 | 47.1% |
+| [x] Done | 932 | 47.1% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 935 | 47.3% |
 | [ ] Implemented | 70 | 3.5% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 25 | 1.3% |
+| [ ] Pending | 24 | 1.2% |
 
 | Class Name                                              | Standard / XSD       | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -449,7 +449,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DataPrototypeMapping`                                  | R23-11               | [ ] Deferred| 2b08d90f5a                               | Group27          |
 | `DataPrototypeReference`                                | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `DataPrototypeTransformationProps`                      | R23-11               | [ ] Implemented| ba255a82cc                               | Group6           |
-| `DataPrototypeWithApplicationDataTypeInSystemRef`       | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
+| `DataPrototypeWithApplicationDataTypeInSystemRef`       | R4.3.1               | [x] Done    | 5f5f2b9e35                               | Group37          |
 | `DataReceiveErrorEvent`                                 | R23-11               | [x] Done    | b5ead83e20                               | Group12          |
 | `DataReceivedEvent`                                     | R23-11               | [x] Done    | 5d23170856                               | Group12          |
 | `DataSendCompletedEvent`                                | R23-11               | [x] Done    | 57e1abeea2                               | Group12          |

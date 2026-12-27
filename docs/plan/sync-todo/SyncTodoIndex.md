@@ -2179,7 +2179,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **35/60** completed
+Status: **36/60** completed
 
 | Class Name                                             | Standard / XSD | Status      | Commit ID  |
 | ------------------------------------------------------ | -------------- | ----------- | ---------- |
@@ -2200,7 +2200,7 @@ Status: **35/60** completed
 | `ComFindServiceGrantDesign`                            | R22-11         | [x] Done    | 8465fbebdb |
 | `RPortPrototypeInExecutableInstanceRef`                | R26-11         | [x] Done    | 81a75c7d38 |
 | `DataPrototypeInSystemRef`                             | R4.3.1         | [x] Done    | 06c1c190ed |
-| `DataPrototypeWithApplicationDataTypeInSystemRef`      | R4.3.1         | [ ] Pending | N/A        |
+| `DataPrototypeWithApplicationDataTypeInSystemRef`      | R4.3.1         | [x] Done    | 5f5f2b9e35 |
 | `DiagnosticAccessPermissionValidityEnum`               | R4.3.1         | [ ] Pending | N/A        |
 | `DiagnosticClearEventBehaviorEnum`                     | R4.3.1         | [ ] Pending | N/A        |
 | `DiagnosticDataCaptureEnum`                            | R4.3.1         | [ ] Pending | N/A        |
