@@ -18749,6 +18749,17 @@ class ARXMLParser(AbstractARXMLParser):
                     dp_ref = DataPrototypeInPortInterfaceRef()
                     self.readDataPrototypeInPortInterfaceRef(dp_element, dp_ref)
                     props.setDataPrototypeInPortInterfaceRef(dp_ref)
+        data_prototype_ref_element = self.find(element, "DATA-PROTOTYPE-REF")
+        if data_prototype_ref_element is not None:
+            dp_element = self.find(data_prototype_ref_element, "DATA-PROTOTYPE-WITH-APPLICATION-DATA-TYPE-IN-SYSTEM-REF")
+            if dp_element is not None:
+                dp_iref = DataPrototypeWithApplicationDataTypeInSystemRef()
+                self.readDataPrototypeWithApplicationDataTypeInSystemRef(dp_element, dp_iref)
+                props.setDataPrototypeRef(dp_iref)
+            else:
+                impl_element = self.find(data_prototype_ref_element, "IMPLEMENTATION-DATA-TYPE-ELEMENT-IN-SYSTEM-REF")
+                if impl_element is not None:
+                    self.notImplemented("Unsupported DATA-PROTOTYPE-REF choice IMPLEMENTATION-DATA-TYPE-ELEMENT-IN-SYSTEM-REF")
         props.setNetworkRepresentationProps(self.getSwDataDefProps(element, "NETWORK-REPRESENTATION-PROPS"))
         props.setTransformationPropsRef(self.getChildElementOptionalRefType(element, "TRANSFORMATION-PROPS-REF"))
 

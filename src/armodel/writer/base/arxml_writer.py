@@ -7849,6 +7849,11 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeDataPrototypeTransformationProps(self, element: ET.Element, props: DataPrototypeTransformationProps):
         child_element = ET.SubElement(element, "DATA-PROTOTYPE-TRANSFORMATION-PROPS")
         self.writeARObject(child_element, props)
+        dp_in_system_ref = props.getDataPrototypeRef()
+        if dp_in_system_ref is not None:
+            ref_element = ET.SubElement(child_element, "DATA-PROTOTYPE-REF")
+            dp_element = ET.SubElement(ref_element, "DATA-PROTOTYPE-WITH-APPLICATION-DATA-TYPE-IN-SYSTEM-REF")
+            self.writeDataPrototypeWithApplicationDataTypeInSystemRef(dp_element, dp_in_system_ref)
         dp_ref = props.getDataPrototypeInPortInterfaceRef()
         if dp_ref is not None:
             outer_element = ET.SubElement(child_element, "DATA-PROTOTYPE-IN-PORT-INTERFACE-REF")

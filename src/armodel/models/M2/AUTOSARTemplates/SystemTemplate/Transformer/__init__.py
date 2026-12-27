@@ -1403,21 +1403,27 @@ class DataPrototypeTransformationProps(ARObject):
 
     # DataPrototypeTransformationProps method parity checklist:
     # Spec: AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 7.17, p.787
+    # Spec: R4.3.1/AUTOSAR_TPS_SystemTemplate.pdf, Table 7.18, p.473 (R4.3.1 legacy combine member)
     # Spec verified: R23-11
-    # Columns: impl / docstring / test / reader / writer   ([—] = no XML element)
-    # [x] __init__                          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer
-    # [x] getDataPrototypeInPortInterfaceRef [x] impl  [x] docstring  [x] test  [x] reader  [x] writer
-    # [x] setDataPrototypeInPortInterfaceRef [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
-    # [x] getNetworkRepresentationProps     [x] impl  [x] docstring  [x] test  [x] reader  [x] writer
-    # [x] setNetworkRepresentationProps     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
-    # [x] getTransformationPropsRef         [x] impl  [x] docstring  [x] test  [x] reader  [x] writer
-    # [x] setTransformationPropsRef         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__                           [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] getDataPrototypeInPortInterfaceRef [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
+    # [x] setDataPrototypeInPortInterfaceRef [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getDataPrototypeRef                [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
+    # [x] setDataPrototypeRef                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+    # [x] getNetworkRepresentationProps      [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
+    # [x] setNetworkRepresentationProps      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getTransformationPropsRef          [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
+    # [x] setTransformationPropsRef          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 
     def __init__(self):
         super().__init__()
 
         # Reference to a DataPrototype that is transported in the serialized ISignal.
         self.dataPrototypeInPortInterfaceRef: Optional[DataPrototypeReference] = None
+
+        # Reference to a DataPrototype that is transported in the serialized ISignal.
+        self.dataPrototypeRef: Optional[DataPrototypeWithApplicationDataTypeInSystemRef] = None
 
         # Specification of the actual network representation for the referenced primitive DataPrototype. If a network representation is provided then the baseType shall be used by the Transformer as input for the serialization/deserilaization. Stereotypes: atpSplitable Tags: atp.Splitkey=networkRepresentationProps
         self.networkRepresentationProps: Optional[SwDataDefProps] = None
@@ -1438,6 +1444,21 @@ class DataPrototypeTransformationProps(ARObject):
         """
         if value is not None:
             self.dataPrototypeInPortInterfaceRef = value
+        return self
+
+    def getDataPrototypeRef(self) -> Optional[DataPrototypeWithApplicationDataTypeInSystemRef]:
+        """
+        Reference to a DataPrototype that is transported in the serialized ISignal.
+        """
+        return self.dataPrototypeRef
+
+    def setDataPrototypeRef(self, value: Optional[DataPrototypeWithApplicationDataTypeInSystemRef]) -> DataPrototypeTransformationProps:
+        """
+        Reference to a DataPrototype that is transported in the serialized ISignal.
+        A None value is a no-op and does not overwrite an existing dataPrototypeRef.
+        """
+        if value is not None:
+            self.dataPrototypeRef = value
         return self
 
     def getNetworkRepresentationProps(self) -> Optional[SwDataDefProps]:
