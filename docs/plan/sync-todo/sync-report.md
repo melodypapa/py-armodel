@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 922 | 46.6% |
+| [x] Done | 923 | 46.7% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 935 | 47.3% |
-| [ ] Implemented | 77 | 3.9% |
+| [ ] Implemented | 76 | 3.8% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 26 | 1.3% |
 
@@ -306,7 +306,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `CollectableElement`                                    | R23-11               | [x] Done    | 3b31b7c402                               | Group1           |
 | `Collection`                                            | R23-11               | [x] Done    | 75f4005552                               | Group1           |
 | `Colspec`                                               | R23-11               | [x] Done    | 2bd0d07503                               | Group3           |
-| `ComFindServiceGrant`                                   | AUTOSAR_00051.xsd    | [ ] Implemented| be013c6fd6                               | Group37          |
+| `ComFindServiceGrant`                                   | R22-11               | [x] Done    | f14c29b68f                               | Group37          |
 | `ComFindServiceGrantDesign`                             | R22-11               | [ ] Implemented| N/A                                      | Group37          |
 | `ComManagementMapping`                                  | R23-11               | [x] Done    | 19c327cca6                               | Group5           |
 | `ComMgrUserNeeds`                                       | R23-11               | [x] Done    | 97bc6fa076                               | Group23          |
