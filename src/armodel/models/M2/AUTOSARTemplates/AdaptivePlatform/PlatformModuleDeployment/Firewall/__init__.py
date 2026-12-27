@@ -1303,13 +1303,17 @@ class TcpRule(TransportLayerRule):
 
 
 class UdpRule(TransportLayerRule):
-    """Configuration of UDP filter rules. Tags: atp.Status=candidate"""
+    """Configuration of UDP filter rules."""
 
     # UdpRule method parity checklist:
-    # Spec: AUTOSAR_AP_TPS_PlatformModuleDeployment (AdaptivePlatform), class UdpRule, AUTOSAR_00052.xsd line 127875 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.110, p.721
+    # Spec verified: R26-11
+    # Releases: R22-11 - R26-11
+    # (class owns no own attributes — the UDP-RULE group is an empty sequence; the
+    #  5 TRANSPORT-LAYER-RULE members are inherited from TransportLayerRule and
+    #  carry no rows here, their reader/writer lives in the base helpers)
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()

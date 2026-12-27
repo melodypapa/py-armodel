@@ -1971,7 +1971,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `UDP-NM-ECU` | `writeUdpNmEcu()` | `UdpNmEcu` | R23-11 | 4.0.3 | other |
 | `UDP-NM-NODE` | `writeUdpNmNode()` | `UdpNmNode` | R23-11 | 4.0.3 | correct |
 | `UDP-PROPS` | `writeUdpProps()` | `UdpProps` | R23-11 | R20-11 | correct |
-| — | `writeUdpRule()` | `UdpRule` | R23-11 | — | correct |
+| — | `writeUdpRule()` | `UdpRule` | R26-11 | — | correct |
 | `UDP-TP` | `writeUdpTp()` | `UdpTp` | R23-11 | 4.1.1 | correct |
 | `UNASSIGN-FRAME-ID` | `writeUnassignFrameId()` | `UnassignFrameId` | R23-11 | 4.0.3 | correct |
 | `UNIT` | `writeUnit()` | `Unit` | R23-11 | 2.0 | correct |

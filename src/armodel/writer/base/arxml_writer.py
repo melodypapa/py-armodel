@@ -10470,7 +10470,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.notImplemented("Unsupported TcpRule in releases before R22-11")
 
     def writeUdpRule(self, element: ET.Element, rule: UdpRule):
-        self.writeTransportLayerRule(element, rule)
+        self.notImplemented("Unsupported UdpRule in releases before R22-11")
 
     def writeIcmpRule(self, element: ET.Element, rule):
         self.notImplemented("Unsupported IcmpRule in releases before R22-11")
