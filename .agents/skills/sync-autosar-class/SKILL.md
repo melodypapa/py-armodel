@@ -226,7 +226,11 @@ round-trip) certifies a class as reviewed.
   when the class's information is XSD-exclusive; if a PDF/markdown table exists, use
   `# Spec verified: <RELEASE>` (PDF authoritative, Rule 0015). It is *not*
   "unreviewed" — confirm the exception before treating a marker-less class as
-  sync-from-scratch.
+  sync-from-scratch. **XSD-only provenance is provisional:** re-scan every
+  `autosar/<release>/markdown` caption at each 9a, because a newly added corpus
+  can supply a table for a previously XSD-only class (Rule 0016.3 step 7);
+  `audit_class.py CITATION` FAILs a stale `# XSD verified:` or a stamp older than
+  the newest corpus carrying the table.
 
 ## Input
 

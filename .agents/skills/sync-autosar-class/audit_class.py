@@ -1501,6 +1501,18 @@ def _spec_package_rows() -> Dict[Tuple[str, str, str], str]:
 _CITATION_RE = re.compile(r"AUTOSAR_(?:(CP|FO|AP)_TPS_|TPS_)?(\w+)\.pdf.*?Table\s+([0-9A-Z]+\.[0-9]+)")
 
 
+def _class_table_corpora(cls: str) -> List[Tuple[str, str, str]]:
+    """(corpus, document, table id) for every corpus whose spec tables caption `cls`."""
+    target = _norm_caption(cls)
+    return [
+        (corpus, doc, tid)
+        for corpus in _corpora()
+        for doc, tables in (_spec_tables().get(corpus) or {}).items()
+        for tid, captions in tables.items()
+        if any(_norm_caption(caption) == target for caption in captions)
+    ]
+
+
 def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
     """Rule 0002: the `# Spec:` citation must name a table that really defines this class.
 
@@ -1512,9 +1524,30 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
     if not specs:
         return
     line = specs[0]
+    discovered = _class_table_corpora(cls)
     if "xsd" in line:  # XSD-only class: no PDF table by definition
+        if discovered:
+            corpus, doc, tid = max(discovered, key=lambda item: _release_order().index(item[0]) if item[0] in _release_order() else -1)
+            rep.fail(
+                "CITATION",
+                "`# Spec:` claims XSD-only provenance, but %s/%s Table %s defines %s — re-sync from that corpus table and replace the `# XSD verified:` marker with `# Spec verified: %s` (Rule 0016.3)"
+                % (corpus, doc, tid, cls, corpus),
+            )
+            return
         rep.ok("CITATION", "XSD-only class — provenance is the schema, not a PDF table")
         return
+    stamp = next((x for x in blk_lines if x.startswith("# Spec verified:")), "")
+    stamped_release = stamp.split(":", 1)[1].strip() if stamp else ""
+    order = _release_order()
+    if stamped_release and discovered and stamped_release in order:
+        newest = max((item for item in discovered if item[0] in order), key=lambda item: order.index(item[0]), default=None)
+        if newest and order.index(newest[0]) > order.index(stamped_release):
+            rep.fail(
+                "CITATION",
+                "`%s` is stamped `%s`, but the newer %s corpus (%s Table %s) defines %s — re-sync from the newest corpus carrying the table (Rule 0016.3)"
+                % (cls, stamped_release, newest[0], newest[1], newest[2], cls),
+            )
+            return
     m = _CITATION_RE.search(line)
     if not m:
         rep.info("CITATION", "`# Spec:` line not in the `<pdf>, Table N.M` form — confirm the citation by hand")

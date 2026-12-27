@@ -556,7 +556,15 @@ next sync/drift pass (Rule 0012.3), which adds it.
   `# XSD verified:` is used **only** when there is **no** PDF/markdown table in any
   corpus on disk (repo markdown corpora **or** external PDF-only roots); if a table
   exists, you MUST use `# Spec verified: <RELEASE>` (the PDF is authoritative,
-  Rule 0015). Before stamping
+  Rule 0015). **XSD-only provenance is provisional:** newly added corpora can
+  supply a previously missing Class/Enumeration table, so at every 9a (and before
+  stamping `# XSD verified:`) re-scan every `autosar/<release>/markdown/*.md`
+  caption; `audit_class.py CITATION` FAILs a stale XSD-only claim or a
+  `# Spec verified:` release older than the newest corpus carrying the table (Rule 0016.3).
+  Worked case: `ComFindServiceGrant` was synced XSD-only on 2026-12-16; the R22-11
+  adaptive corpus added on 2026-12-19 supplied `AUTOSAR_TPS_ManifestSpecification.pdf`
+  Table 10.80 (p.480), so the marker had to be corrected to `# Spec verified: R22-11`
+  with the PDF's verbatim `Tags:`/`Stereotypes:` tails. Before stamping
   `# XSD verified:`, **cross-check every attribute against the XSD first** — if any
   attribute cannot be resolved from the XSD, or conflicts with a PDF table, it is a
   deviation and the `XSD verified` marker is **withheld** (Rule 0001.9). `XSD verified`
@@ -881,7 +889,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 17 | The defining module matches the cited table's `Package` row; that row outranks XSD `mmt.packagePath` (Rule 0007) | 0007 | LOCATION | 1 |
 | 18 | What `LOCATION` hands off (file shape, tail naming, an `X.py` + `X/` shadowing pair), the runtime import chain (explicit imports, `armodel.<ClassName>` resolves), and membership in neither `INTENTIONALLY_UNEXPORTED_MODULES` nor `KNOWN_NAME_COLLISION_CLASSES` | 0007 | — | 1, 3 |
 | 19 | The `# Spec:` line is in Rule 0002 form (single corpus, older-corpus fallback, or a dual-line Rule 0019 combine) | 0002, 0019 | SPECLINE | 7 |
-| 20 | The cited table id exists in the cited document and is captioned for this class | 0002 | CITATION | 1, 7 |
+| 20 | The cited table id exists in the cited document and is captioned for this class; XSD-only provenance is not contradicted by any corpus table and the stamp matches the newest corpus carrying the table | 0002, 0016.3 | CITATION | 1, 7 |
 | 21 | The checklist is one contiguous block above `__init__` | 0024 | BLOCK | 7 |
 | 22 | Block rows equal the class's methods in source order; a legacy 4- or 5-column block is a full re-sync (0023) | 0002, 0023 | ROWS | 1 (legacy block), else 7 |
 | 23 | Exactly one marker, present iff every row is `[x]`, immediately after the last `# Spec:` line | 0012.1 | STAMP | 8 |
@@ -1613,8 +1621,17 @@ For each class K in the closure:
    Worked case: `SoAdProtocolType` has no table in any `autosar/*/markdown` corpus,
    but R4.0.3 `AUTOSAR_TPS_SystemTemplate.pdf` Table 5.87, p.198 (external corpus)
    is an `Enumeration` table — syncing from it, not from the R23-11 XSD tag, is
-   correct.
-7. Not found in any corpus on disk → record `source = missing`.
+   required.
+7. **XSD-only is provisional — re-check at every 9a.** A corpus added after the
+   initial sync can supply a Class/Enumeration table that was absent when the
+   XSD-only stamp was written (e.g. R22-11 adaptive added 2026-12-19 supplied
+   `ComFindServiceGrant` Table 10.80, p.480). Re-scan all
+   `autosar/<release>/markdown/*.md` captions: on a hit, sync end-to-end from the
+   **newest** corpus carrying the table, replace `# XSD verified:` with
+   `# Spec verified: <RELEASE>`, and restore the PDF `Note` verbatim including
+   `Tags:`/`Stereotypes:` tails (Rule 0012.2.5.3). `audit_class.py CITATION`
+   enforces both the stale XSD-only and the older-stamp cases as FAIL.
+8. Not found in any corpus on disk → record `source = missing`.
 
 > **Class-scoped only.** The fallback switches the *whole class* to the older release.
 > If the class **has** a newest-release table but individual attributes exist only in
