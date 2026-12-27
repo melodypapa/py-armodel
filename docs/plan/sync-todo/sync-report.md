@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 918 | 46.4% |
+| [x] Done | 919 | 46.5% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 935 | 47.3% |
-| [ ] Implemented | 81 | 4.1% |
+| [ ] Implemented | 80 | 4.0% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 26 | 1.3% |
 
@@ -1858,7 +1858,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `TcpOptionFilterList`                                   | R23-11               | [x] Done    | fd11862858                               | Group16          |
 | `TcpOptionFilterSet`                                    | R23-11               | [x] Done    | 4b1494b6d2                               | Group16          |
 | `TcpProps`                                              | R23-11               | [x] Done    | d2d5c40a16                               | Group5           |
-| `TcpRule`                                               | AUTOSAR_00052.xsd    | [ ] Implemented| 06d3147f65                               | Group1           |
+| `TcpRule`                                               | R26-11               | [x] Done    | 06d3147f65                               | Group1           |
 | `TcpTp`                                                 | R23-11               | [x] Done    | c59e3404da                               | Group16          |
 | `TcpUdpConfig`                                          | R23-11               | [x] Done    | 757aea1d17                               | Group6           |
 | `TextTableMapping`                                      | R23-11               | [x] Done    | be79d7993b                               | Group1           |
