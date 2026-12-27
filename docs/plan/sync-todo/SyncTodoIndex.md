@@ -9,7 +9,7 @@ Column `Standard / XSD` = the AUTOSAR standard version (e.g. `R23-11`) to synchr
 
 ## Group1
 
-Status: **84/90** completed
+Status: **85/90** completed
 
 | Class Name                              | Standard / XSD    | Status          | Commit ID  |
 | --------------------------------------- | ----------------- | --------------- | ---------- |
@@ -97,7 +97,7 @@ Status: **84/90** completed
 | `TcpRule`                               | R26-11            | [x] Done        | 06d3147f65 |
 | `UdpRule`                               | R26-11            | [x] Done        | c871945ce1 |
 | `DataLinkLayerRule`                     | R26-11            | [x] Done        | e65b8c621c |
-| `PayloadBytePatternRulePart`            | AUTOSAR_00052.xsd | [ ] Implemented | 0cc195ce8e |
+| `PayloadBytePatternRulePart`            | R26-11            | [x] Done        | 0cc195ce8e |
 | `PayloadBytePatternRule`                | AUTOSAR_00052.xsd | [ ] Implemented | d77a6727fc |
 | `SomeipProtocolRule`                    | AUTOSAR_00052.xsd | [ ] Implemented | ebb82db445 |
 | `SomeipSdRule`                          | AUTOSAR_00052.xsd | [ ] Implemented | 16c6ec4955 |
