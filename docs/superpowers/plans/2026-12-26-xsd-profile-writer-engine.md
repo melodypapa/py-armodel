@@ -33,7 +33,7 @@ document ──> ProfileARXMLWriter(RELEASE) ──> WriterEngine(profile, handl
 |---|----------|--------|
 | 1 | Engine + profile parsed in-process from the bundled XSD (R23-11 XSD parses in 0.33 s, cached per process). No generated code, no checked-in JSON. | proposed, not confirmed by the user |
 | 2 | Model attribute not declared at all in the target release -> raise `UndeclaredMemberError`. | proposed, not confirmed |
-| 3 | `obsolete` member -> write + warning (deduped per save); `removed` member or class -> raise. Raises are not downgraded by `options={"warning": True}`. | user ruling ("obsoleted warning, removed raise") |
+| 3 | `obsolete` member -> write + warning (deduped per save); `removed` member or class -> skip (never emitted, no raise, no warning). | user ruling ("obsoleted warning, removed skip" — revised 2026-12-27) |
 | 4 | Two chains (4.x, legacy 2.x/3.x) that do not cross 3.2.3 -> 4.0.3 (different namespace and root content model). Only exceptions are inherited. | user ruling (both chains) |
 | 5 | Releases without a bundled XSD (`2.1.18`, `4.1.0`) get no writer class; the factory falls back with a warning (`2.1.18 -> 2.0`, `4.1.0 -> 4.0.3`). | fallback targets are my proposal |
 | 6 | A hand-written `writeXxx` exists only as a registered exception (`@hand_written("reason")`) in the earliest release whose XSD needs it. | design |
@@ -69,7 +69,7 @@ Member kinds, decided purely by the XSD shape:
 | multilanguage complexType | multilanguage | container + `L-4`/`L-2`/`L-10` items |
 | inline complexType with a compositor | wrapper | alternatives, each with shape value / ref / class |
 | other named complexType | child | nested object element(s) |
-| member typed by a removed class | removed | raise when a value is set |
+| member typed by a removed class | removed | skip when a value is set (never emitted) |
 
 Status: own `atp.Status`; an unmarked member of an obsolete class is obsolete; a removed class or group makes its members removed.
 
@@ -88,7 +88,7 @@ Infrastructure attributes (`parent`, `checksum`, `timestamp`, `uuid`, `referrabl
 writes attributes (fixed values verbatim; a required unset `xml:space` becomes `preserve`), then members in XSD order,
 then the reverse check for undeclared attributes. `write_alternative` handles value shapes, ref shapes, class shapes via
 the MRO, the single-class fallback (`RModeInAtomicSwcInstanceRef` under `MODE-IREF` in 4.0.3) and ref carriers (decision 8).
-Errors derive from `ValueError`: `UnknownClassError`, `RemovedMemberError`, `UndeclaredMemberError`.
+Errors derive from `ValueError`: `UnknownClassError`, `UndeclaredMemberError`.
 
 ### Thin chain
 
@@ -153,7 +153,7 @@ scripts/rewrite_writer_tests.py                    one-shot codemod, deleted aft
 
 ### B3: Policy
 **File:** `tests/test_armodel/writer/engine/test_policy.py`
-- `removed` member with a value -> `RemovedMemberError`, also with `{"warning": True}`; empty -> written nothing, no error.
+- `removed` member with a value -> skipped silently (never emitted, no error, no warning, also with `{"warning": True}`); empty -> written nothing, no error.
 - `obsolete` member with a value -> written, one warning per (class, tag) per save.
 - attribute that no rule binds and that is not infrastructure -> `UndeclaredMemberError`; empty attributes are ignored.
 - object of a class the release does not declare -> `UnknownClassError`.
@@ -242,7 +242,7 @@ scripts/rewrite_writer_tests.py                    one-shot codemod, deleted aft
 - Add: (1) a `writeXxx` under `src/armodel/writer/r4x` or `legacy` without `@hand_written` fails; (2) every public instance attribute of the synced class must resolve to a tag of that class in the target release profile or be infrastructure, otherwise fail with "rename to the convention or add ALIASES"; (3) `validate_fragment` of the class in the target release must pass; (4) members whose profile status is `obsolete` or `removed` are listed for the 9b review.
 
 ### E4: `evals/evals.json`
-- Replace the ladder evals (lines 408, 410, 413, 414, 421, 424, 447, 450) by: `typeTRef` against `TYPE-TREF` passes without alias; a non-conventional attribute name fails with the alias hint; obsolete member written with a warning; removed member with a value raises; an undecorated `writeXxx` in a release leaf fails; the ref carrier case.
+- Replace the ladder evals (lines 408, 410, 413, 414, 421, 424, 447, 450) by: `typeTRef` against `TYPE-TREF` passes without alias; a non-conventional attribute name fails with the alias hint; obsolete member written with a warning; removed member with a value is skipped silently; an undecorated `writeXxx` in a release leaf fails; the ref carrier case.
 
 **Run:** `npm run lint`, then `uv run python .agents/skills/sync-autosar-class/audit_class.py --all` and the skill evals
 

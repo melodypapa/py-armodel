@@ -1315,6 +1315,20 @@ removed upstream between 4.4.0 and R23-11, so it is treated like an
 
 **Note (2026-12-15 XSD-BASE re-sync):** reopened by commit `af5b8ff90` for the new `XSD-BASE` gate; schema parent `ATP-BLUEPRINTABLE` (→ `AtpBlueprintable`) now leads the diamond base while `CollectableElement` stays direct — `audit_class.py XSD-BASE` + `SPEC-BASE` both ok, no member relocation, reader/writer unchanged (shared ancestor helpers), new `test_heritage_schema_parent_leads` asserts the MRO. Only the pre-existing, user-waived `ROWS` / coverage gap for the factory hub remains.
 
+## `ReferenceBase`
+
+- **PDF:** `AUTOSAR_FO_TPS_GenericStructureTemplate.pdf`  | **page:** 72  | **table:** Table 4.14
+- **Package:** `M2::AUTOSARTemplates::GenericStructure::GeneralTemplateClasses::ARPackage`
+- **Source:** `src/armodel/models/M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ARPackage.py`
+
+| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
+|---|---|---|---|---|---|
+| `isGlobal` | `Optional[Boolean]` | `isGlobal` | `Boolean` | attr | legacy (R4.3.1 Table 4.5, p.55); removed since R22-11 (`AUTOSAR_00051.xsd` group `REFERENCE-BASE` L91233, `atp.Status="removed"`; R23-11 `AUTOSAR_00052.xsd` L96390); kept as optional legacy attribute (Rule 0019 combine case, 19 integration fixtures); R22-11–R26-11 writer skips it silently when set (accepted deviation from Rule 0044's raise-on-non-empty, user decision 2026-12-27 — the member does not exist in these releases) |
+| `baseIsThisPackage` | `Optional[Boolean]` | `baseIsThisPackage` | `Boolean` | attr | legacy (R4.3.1 Table 4.5, p.55); removed since R22-11 (`AUTOSAR_00051.xsd` group `REFERENCE-BASE` L91243, `atp.Status="removed"`; R23-11 `AUTOSAR_00052.xsd` L96400); kept as optional legacy attribute (Rule 0019 combine case); R22-11–R26-11 writer skips it silently when set (accepted deviation from Rule 0044's raise-on-non-empty, user decision 2026-12-27 — the member does not exist in these releases) |
+| `isDefault` | `Optional[Boolean]` | `isDefault` | `Boolean` | attr | obsolete in R22-11–R24-11 (`AUTOSAR_00051.xsd` L91227 / `AUTOSAR_00052.xsd` L96384 / `AUTOSAR_00053.xsd`, `atp.Status="obsolete"`): writer warns once (`_warn_obsolete_member`) and still writes `IS-DEFAULT`; removed in R25-11–R26-11 (`AUTOSAR_00054.xsd` L105464 / `AUTOSAR_00055.xsd` L106343, `atp.Status="removed"`): writer skips it silently when set (accepted deviation from Rule 0044's raise-on-non-empty, user decision 2026-12-27) |
+
+**Note (2026-12-27, user decision):** `writeReferenceBase` in `ARXMLWriterR22_11` (`R22-11 - R24-11`) and `ARXMLWriterR25_11` (`R25-11 - R26-11`) skip `atp.Status="removed"` members — members absent from the release are never emitted (no raise, no warning), matching the ComFindServiceGrant policy; the `_handle_removed_member` helper and `RemovedMemberError` were deleted from `abstract_arxml_writer.py`, and Rule 0044 + the writer-engine plan now specify skip semantics; `VERSION-ALL` stays green because none of the removed tags are emitted.
+
 ## `AUTOSAR`
 - **PDF:** `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf`  | **page:** 301
 - **Package:** `M2::AUTOSARTemplates::AutosarTopLevelStructure`

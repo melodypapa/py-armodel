@@ -42,10 +42,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import AsamRecordLayoutSemantics, AxisIndexType
 
 
-class RemovedMemberError(ValueError):
-    pass
-
-
 class AbstractARXMLWriter(ABC):
     """
     Abstract base class for ARXML writers providing common XML
@@ -128,16 +124,6 @@ class AbstractARXMLWriter(ABC):
         release = self._release_label()
         logger = getattr(self, "logger", logging.getLogger(__name__))
         logger.warning('%s %s has atp.Status="obsolete" in AUTOSAR release %s; writing it', class_name, tag, release)
-
-    def _handle_removed_member(self, class_name: str, tag: str) -> None:
-        release = self._release_label()
-        message = '%s %s has atp.Status="removed" in AUTOSAR release %s; it cannot be written' % (class_name, tag, release)
-        options = getattr(self, "options", {})
-        if options.get("warning") is True:
-            logger = getattr(self, "logger", logging.getLogger(__name__))
-            logger.warning(message)
-        else:
-            raise RemovedMemberError(message)
 
     def writeModuleConfiguration(self, element: ET.Element, module_configuration: ModuleConfiguration):
         self.notImplemented("Unsupported ModuleConfiguration <%s>" % module_configuration.getShortName())

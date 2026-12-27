@@ -20,12 +20,6 @@ class ARXMLWriterR25_11(ARXMLWriterR24_11):
             child_element = ET.SubElement(element, "REFERENCE-BASE")
             self.writeARObject(child_element, base)
             self.setChildElementOptionalLiteral(child_element, "SHORT-LABEL", base.getShortLabel())
-            if base.getIsDefault() is not None:
-                self._handle_removed_member("ReferenceBase", "IS-DEFAULT")
-            if base.getIsGlobal() is not None:
-                self._handle_removed_member("ReferenceBase", "IS-GLOBAL")
-            if base.getBaseIsThisPackage() is not None:
-                self._handle_removed_member("ReferenceBase", "BASE-IS-THIS-PACKAGE")
             global_in_package_refs = base.getGlobalInPackageRefs()
             if len(global_in_package_refs) > 0:
                 refs_tag = ET.SubElement(child_element, "GLOBAL-IN-PACKAGE-REFS")

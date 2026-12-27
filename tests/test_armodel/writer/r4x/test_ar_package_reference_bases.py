@@ -18,7 +18,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     ReferrableSubtypesEnum,
     RefType,
 )
-from armodel.writer.base.abstract_arxml_writer import RemovedMemberError
 from armodel.writer.base.arxml_writer import ARXMLWriter
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 from armodel.writer.r4x.arxml_writer_r4_1_1 import ARXMLWriterR4_1_1
@@ -138,39 +137,26 @@ class TestWriteReferenceBases:
         assert 'atp.Status="obsolete"' in warnings[0]
 
     @pytest.mark.parametrize(
-        "writer_cls,release,tag,setter",
+        "writer_cls,tag,setter",
         [
-            (ARXMLWriterR22_11, "R22-11", "IS-GLOBAL", "setIsGlobal"),
-            (ARXMLWriterR22_11, "R22-11", "BASE-IS-THIS-PACKAGE", "setBaseIsThisPackage"),
-            (ARXMLWriterR25_11, "R25-11", "IS-DEFAULT", "setIsDefault"),
+            (ARXMLWriterR22_11, "IS-GLOBAL", "setIsGlobal"),
+            (ARXMLWriterR22_11, "BASE-IS-THIS-PACKAGE", "setBaseIsThisPackage"),
+            (ARXMLWriterR25_11, "IS-DEFAULT", "setIsDefault"),
+            (ARXMLWriterR25_11, "IS-GLOBAL", "setIsGlobal"),
+            (ARXMLWriterR25_11, "BASE-IS-THIS-PACKAGE", "setBaseIsThisPackage"),
         ],
     )
-    def test_removed_member_raises_with_release(self, writer_cls, release, tag, setter):
+    def test_removed_members_are_skipped(self, writer_cls, tag, setter):
         writer = _make_writer(writer_cls)
         element = ET.Element("AR-PACKAGE")
         base = ReferenceBase()
         base.setShortLabel(Identifier().setValue("legacy"))
+        base.setPackageRef(RefType().setValue("/AUTOSAR/TestPackage"))
         getattr(base, setter)(Boolean().setValue(True))
 
-        with pytest.raises(RemovedMemberError) as exc_info:
-            writer.writeReferenceBases(element, [base])
-
-        message = str(exc_info.value)
-        assert release in message
-        assert 'atp.Status="removed"' in message
-        assert tag in message
-
-    def test_removed_member_warning_mode_skips_write(self, caplog):
-        writer = _make_writer(ARXMLWriterR22_11)
-        writer.options = {"warning": True}
-        element = ET.Element("AR-PACKAGE")
-        base = ReferenceBase()
-        base.setShortLabel(Identifier().setValue("legacy"))
-        base.setIsGlobal(Boolean().setValue(True))
-
-        with caplog.at_level(logging.WARNING):
-            writer.writeReferenceBases(element, [base])
+        writer.writeReferenceBases(element, [base])
 
         base_tag = element.find("REFERENCE-BASES").find("REFERENCE-BASE")
-        assert base_tag.find("IS-GLOBAL") is None
-        assert any("R22-11" in record.getMessage() and 'atp.Status="removed"' in record.getMessage() for record in caplog.records)
+        assert base_tag.find("SHORT-LABEL").text == "legacy"
+        assert base_tag.find("PACKAGE-REF").text == "/AUTOSAR/TestPackage"
+        assert base_tag.find(tag) is None

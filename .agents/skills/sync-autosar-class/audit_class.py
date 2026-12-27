@@ -261,9 +261,8 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            Rule 0044: lists every `atp.Status="removed"` and
            `atp.Status="obsolete"` element of the target release's XSD group for
            the 9b review, each with the AUTOSAR release version in the message.
-           `removed` → raise on a non-empty value (with the release in the
-           message), downgraded to a release-bearing warning under
-           `options={"warning": True}`; unset writes nothing. `obsolete` → write
+           `removed` → skip on a non-empty value (never emitted, no raise, no
+           warning); unset writes nothing. `obsolete` → write
            it and emit one warning per (class, tag) per save with the release in
            the message. Status is read from the XSD, never hand-coded.
 
@@ -3714,7 +3713,7 @@ def check_xsd_members(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str
 
 def check_xsd_removed(rep: Report, cls: str, node: ast.ClassDef, enum: bool, blk_lines: Sequence[str] = ()) -> None:
     """Rule 0044: list each `atp.Status="obsolete"`/`"removed"` group element of
-    the target release for the 9b review, with the required raise/warn behavior
+    the target release for the 9b review, with the required skip/warn behavior
     and the AUTOSAR release version in the message."""
     if enum:
         rep.ok("XSD-REMOVED", "enum — no group members")
@@ -3727,7 +3726,7 @@ def check_xsd_removed(rep: Report, cls: str, node: ast.ClassDef, enum: bool, blk
     for status, tag, member, line in status_members:
         where = "%s (%s, xsd line %d)" % (tag, member or "<unresolved>", line) if line else "%s (%s)" % (tag, member or "<unresolved>")
         if status == "removed":
-            policy = 'raise `atp.Status="removed"` with %s in the message when a value is set; `warning=True` downgrades to a warning with %s in the message; unset writes nothing' % (release, release)
+            policy = 'skip it (`atp.Status="removed"`) when a value is set (never emit, no raise, no warning); unset writes nothing'
         else:
             policy = 'write and emit one warning per (class, tag) per save with %s and `atp.Status="obsolete"` in the message' % release
         rep.warn("XSD-REMOVED", "%s %s member %s — %s; list for 9b review (Rule 0044)" % (release, status, where, policy))
@@ -4049,8 +4048,7 @@ def check_release_writer_groups(rep: Report, cls: str, enum: bool, blk_lines: Se
         if bad_removed:
             rep.fail(
                 "VERSION-ALL",
-                '%s %s emits atp.Status="removed" member(s) of %s (%s): %s; raise on a non-empty value with %s in the message instead (Rule 0044)'
-                % (release, method, group, release, ", ".join(bad_removed), release),
+                '%s %s emits atp.Status="removed" member(s) of %s (%s): %s; skip it (never emit) instead (Rule 0044)' % (release, method, group, release, ", ".join(bad_removed)),
             )
             findings += 1
             continue

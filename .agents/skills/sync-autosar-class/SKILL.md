@@ -346,7 +346,7 @@ Rules that apply outside a single step:
     the parser/writer base release gets the release-specific parser/writer override
     (*Rule 0030*). `audit_class.py` checks `VERSION-ALL` (Rule 0030.5): no release writer emits an `atp.Status="removed"` member; `VERSION-DOC` (Rule 0030.6): every `write<Cls>`/`set<Cls>` docstring lists every AUTOSAR release resolving to it.
     Additive opt-in (*Rule 0039.3*, `ADDITIVE`): one raising stub in the base covering inactive releases, one real body in the earliest active leaf inherited down the chain.
-    XSD status (*Rule 0044*, `XSD-REMOVED`): `obsolete` → write + one deduped release-bearing warning; `removed` non-empty → raise naming the release (`warning=True` → release-bearing warning); unset writes nothing.
+    XSD status (*Rule 0044*, `XSD-REMOVED`): `obsolete` → write + one deduped release-bearing warning; `removed` → skip silently even when a value is set (never emit, no raise, no warning); unset writes nothing.
 - **7** — One row per method, source order, all `[x]`, 6-column format below (the last
   column is the per-row `release`). The rows live in **one contiguous block above
   `__init__`** — never as comments inside the constructor, where a `[x]`-everywhere file
