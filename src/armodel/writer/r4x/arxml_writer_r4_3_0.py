@@ -3,12 +3,22 @@
 import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerToSignalGroupMapping
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import DataPrototypeInSystemRef
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer.InstanceRef import ApplicationDataPrototypeInSystemInstanceRef
 from armodel.writer.r4x.arxml_writer_r4_2_2 import ARXMLWriterR4_2_2
 
 
 class ARXMLWriterR4_3_0(ARXMLWriterR4_2_2):
     """Writer for AUTOSAR 4.3.0."""
+
+    def writeDataPrototypeInSystemRef(self, element: ET.Element, iref: DataPrototypeInSystemRef):
+        """
+        Writer for AUTOSAR versions:
+          - R4.3.0 - R26-11
+        """
+        if iref is not None:
+            self.writeARObject(element, iref)
+            # TAG-ID is atp.Status="removed" in every release declaring this group; skip it silently (Rule 0044).
 
     def writeApplicationDataPrototypeInSystemInstanceRef(self, element: ET.Element, iref: ApplicationDataPrototypeInSystemInstanceRef):
         """

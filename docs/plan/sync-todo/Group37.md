@@ -234,17 +234,18 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-27 (model 6 + parser 2 + writer 35 tests; combined targeted suite 77 passed incl. ComFindServiceGrantDesign + member-annotations + model-import gates; integration round-trip 55 passed; coverage snippet OK; `audit_class.py --strict RPortPrototypeInExecutableInstanceRef` PASS — STAMP marker `Spec verified: R26-11` with all 7 rows `[x]`, 0 failures/0 WARN, INFO hand-offs LOCATION + XSD-BASE answered; `ComFindServiceGrantDesign` audit still PASS; `npm run lint` incl. ty clean; black-check 11 files unchanged; writer docs regenerated; audit CITATION newest-corpus fix committed separately as 8871bcfab); 9b user-confirmed 2026-12-27 (stamp `# Spec verified: R26-11`; sync commit: 81a75c7d3)
 
 - [ ] `DataPrototypeInSystemRef` — ARObject — legacy: R23-11 XSD `DATA-PROTOTYPE-IN-SYSTEM-REF` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 7.19, p.473)
-  - module: M2/AUTOSARTemplates/SystemTemplate/Transformer.py (new file)
+  - module: M2/AUTOSARTemplates/SystemTemplate/Transformer/__init__.py (non-leaf package; generated `Transformer.py` hint wrong)
   - spec package: `AUTOSAR Templates::SystemTemplate::Transformer::DataPrototypeInSystemRef`
-  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 7.19, p.473 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_SystemTemplate.pdf Table 7.19, p.473 (no R23-11 table) + the R23-11 XSD documentation
+  - Step 1 note: Table 7.19 (body lines 11034–11040 rendered above caption 11042) — abstract Class, Package `M2::AUTOSARTemplates::SystemTemplate::Transformer`, Note "This meta-class provides the ability to reference a DataPrototype.", Base `ARObject`, no Attribute rows. XSD `DATA-PROTOTYPE-IN-SYSTEM-REF` TAG-ID is `atp.Status="removed";atp.StatusRevisionBegin="4.3.1"` in every release declaring it ⇒ never model. Group active R4.3.0–R19-03, `atp.Status="removed"` R19-11–R26-11 ⇒ `# Releases: R4.3.0 - R26-11`. No own XML elements; abstract base of the two pending classes DataPrototypeWithApplicationDataTypeInSystemRef and ImplementationDataTypeElementInSystemRef.
+  - [x] Step 2 — Write model class unit test (Red) — test_DataPrototypeInSystemRef.py (4 tests), ImportError before implementation
+  - [x] Step 3 — Implement model class (Green) — `class DataPrototypeInSystemRef(ARObject, ABC)` inserted before DataPrototypeReference in Transformer/__init__.py; abstract constructor guard, no own members (Table 7.19 has no Attribute rows; TAG-ID removed in every release XSD); 4 passed
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class docstring verbatim from R4.3.1 Table 7.19 Note; `__init__` has no docstring; no member docstrings
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — test_data_prototype_in_system_ref.py (15 tests: 12 active writers R4.3.0–R26-11 write→read ARObject S/T + TAG-ID skip, 2 inactive writers refuse activation, validation ON); abstract class has no own XML element, so the test covers its reusable readDataPrototypeInSystemRef/writeDataPrototypeInSystemRef helper pair
+  - [x] Step 6 — Update parser & writer (Green) — additive opt-in writer (Rule 0039.3): raising stub in `arxml_writer.py`, real body in `ARXMLWriterR4_3_0` (R4.3.0–R26-11, calls `writeARObject`, skips removed TAG-ID per Rule 0044); parser `readDataPrototypeInSystemRef` calls `readARObject` once and skips removed TAG-ID; matched prefix family
+  - [x] Step 7 — Update checklist comment — 1 row (`__init__`), `# Spec: AUTOSAR_TPS_SystemTemplate.pdf (R4.3.1), Table 7.19, p.473`, `# Releases: R4.3.0 - R26-11`, marker withheld (9b); audit PASS (0 FAIL; 2 WARN on removed TAG-ID answered in 8/9b)
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it) — `## \`DataPrototypeInSystemRef\`` section in `docs/examples/method_deviation_by_class.md`: R4.3.1 Table 7.19 class row, removed in R19-11 (kept because R23-11 XSD still declares group), non-leaf module correction, no own members + removed TAG-ID (audit XSD-MEMBERS/XSD-REMOVED WARNs), XSD-BASE hand-off; no to-fix deviation, no combine members on existing parents
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-27 (11876 model/parser/writer tests + 3 Rule 0022 gate + coverage snippet PASS; `audit_class.py DataPrototypeInSystemRef` PASS with 0 FAIL, 2 WARN on removed TAG-ID answered in 8/9b, 5 INFO hand-offs answered; `npm run lint` incl. ty clean; touched-file `black --check` clean — 41 unrelated HEAD baseline files untouched; integration round-trip 55 passed); 9b user-confirmed 2026-12-27 (approve & finish for #1183): stamp `# Spec verified: R4.3.1` written
 
 - [ ] `DataPrototypeWithApplicationDataTypeInSystemRef` — ARObject — legacy: R23-11 XSD `DATA-PROTOTYPE-WITH-APPLICATION-DATA-TYPE-IN-SYSTEM-REF` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_SystemTemplate.pdf` (Table 7.20, p.473)
   - module: M2/AUTOSARTemplates/SystemTemplate/Transformer.py (new file)

@@ -1288,6 +1288,24 @@ class TransformationISignalProps(Describable, ABC):
         return self
 
 
+class DataPrototypeInSystemRef(ARObject, ABC):
+    """
+    This meta-class provides the ability to reference a DataPrototype.
+    """
+
+    # DataPrototypeInSystemRef method parity checklist:
+    # Spec: AUTOSAR_TPS_SystemTemplate.pdf (R4.3.1), Table 7.19, p.473
+    # Spec verified: R4.3.1
+    # Releases: R4.3.0 - R26-11
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1
+
+    def __init__(self):
+        if type(self) is DataPrototypeInSystemRef:
+            raise TypeError("DataPrototypeInSystemRef is an abstract class.")
+        super().__init__()
+
+
 class DataPrototypeReference(ARObject, ABC):
     """
     This meta-class provides the ability to reference a DataPrototype.

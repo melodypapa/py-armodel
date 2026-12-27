@@ -825,6 +825,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SWmapping import (
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
     BufferProperties,
+    DataPrototypeInSystemRef,
     DataPrototypeInPortInterfaceRef,
     DataPrototypeInClientServerInterfaceInstanceRef,
     DataPrototypeInSenderReceiverInterfaceInstanceRef,
@@ -2542,6 +2543,9 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeApplicationDataPrototypeInSystemInstanceRef(self, element: ET.Element, iref: ApplicationDataPrototypeInSystemInstanceRef):
         self.notImplemented("Unsupported ApplicationDataPrototypeInSystemInstanceRef in release <%s>" % self._release_label())
+
+    def writeDataPrototypeInSystemRef(self, element: ET.Element, iref: DataPrototypeInSystemRef):
+        self.notImplemented("Unsupported DataPrototypeInSystemRef in release <%s>" % self._release_label())
 
     def writeAbstractEvent(self, element: ET.Element, event: AbstractEvent):
         self.writeIdentifiable(element, event)
