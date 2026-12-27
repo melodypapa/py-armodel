@@ -8,11 +8,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 ## Summary
 
-**1977 classes total**
+**1978 classes total**
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 929 | 47.0% |
+| [x] Done | 930 | 47.0% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 935 | 47.3% |
@@ -1503,6 +1503,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `RPortComSpec`                                          | R23-11               | [ ] Deferred| N/A                                      | Group27          |
 | `RPortInCompositionInstanceRef`                         | R23-11               | [x] Done    | 6056133191                               | Group11          |
 | `RPortPrototype`                                        | R23-11               | [x] Done    | 2cd6f3c46e                               | Group2           |
+| `RPortPrototypeInExecutableInstanceRef`                 | R26-11               | [x] Done    | 81a75c7d38                               | Group37          |
 | `RTEEvent`                                              | R23-11               | [x] Done    | f0483d5732                               | Group2           |
 | `RVariableInAtomicSwcInstanceRef`                       | R23-11               | [x] Done    | 2014bb1a51                               | Group11          |
 | `RamBlockStatusControlEnum`                             | R23-11               | [x] Done    | 343d2af672                               | Group10          |

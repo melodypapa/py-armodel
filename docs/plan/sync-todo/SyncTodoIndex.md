@@ -2179,7 +2179,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **33/59** completed
+Status: **34/60** completed
 
 | Class Name                                             | Standard / XSD | Status      | Commit ID  |
 | ------------------------------------------------------ | -------------- | ----------- | ---------- |
@@ -2198,6 +2198,7 @@ Status: **33/59** completed
 | `ClientServerToSignalGroupMapping`                     | R4.1.3         | [x] Done    | 4e623c2775 |
 | `ComFindServiceGrant`                                  | R22-11         | [x] Done    | f14c29b68f |
 | `ComFindServiceGrantDesign`                            | R22-11         | [x] Done    | 8465fbebdb |
+| `RPortPrototypeInExecutableInstanceRef`                | R26-11         | [x] Done    | 81a75c7d38 |
 | `DataPrototypeInSystemRef`                             | R4.3.1         | [ ] Pending | N/A        |
 | `DataPrototypeWithApplicationDataTypeInSystemRef`      | R4.3.1         | [ ] Pending | N/A        |
 | `DiagnosticAccessPermissionValidityEnum`               | R4.3.1         | [ ] Pending | N/A        |
