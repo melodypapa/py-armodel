@@ -12,11 +12,11 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 925 | 46.8% |
+| [x] Done | 926 | 46.8% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 935 | 47.3% |
-| [ ] Implemented | 74 | 3.7% |
+| [ ] Implemented | 73 | 3.7% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 26 | 1.3% |
 
@@ -804,7 +804,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DoIpRoutingActivation`                                 | R23-11               | [x] Done    | c53a7febdc                               | Group5           |
 | `DoIpRoutingActivationAuthenticationNeeds`              | R23-11               | [ ] Deferred| ee01eb9e60                               | Group29          |
 | `DoIpRoutingActivationConfirmationNeeds`                | R23-11               | [ ] Deferred| ca6b7d152b                               | Group29          |
-| `DoIpRule`                                              | AUTOSAR_00052.xsd    | [ ] Implemented| e1ebf1c4c5                               | Group1           |
+| `DoIpRule`                                              | R26-11               | [x] Done    | e1ebf1c4c5                               | Group1           |
 | `DoIpServiceNeeds`                                      | R23-11               | [x] Done    | ed19e28c58                               | Group23          |
 | `DoIpTpConfig`                                          | R23-11               | [x] Done    | ac63e581b9                               | Group7           |
 | `DoIpTpConnection`                                      | R23-11               | [x] Done    | b71da200f5                               | Group20          |
