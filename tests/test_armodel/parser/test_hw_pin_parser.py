@@ -4,7 +4,7 @@ from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwPin
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
 
 
 class TestHwPinParserWriter:
@@ -57,7 +57,7 @@ class TestHwPinParserWriter:
         hw_pin.setPackagingPinName("A03")
         hw_pin.setPinNumber(Integer().setValue("42"))
 
-        writer = ARXMLWriterR4_0_3()
+        writer = ARXMLWriterR23_11()
         root = ET.Element("ROOT")
         writer.writeHwPin(root, hw_pin)
 

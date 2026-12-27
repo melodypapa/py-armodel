@@ -10874,6 +10874,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def save(self, filename, document: AUTOSAR):
         """Serializes document; an explicitly set writer release is authoritative for schemaLocation."""
         self.logger.info("Saving %s ...", filename)
+        self._status_warning_keys = set()
 
         schema_location = document.schema_location
         document_release = document.getARRelease() or AUTOSARRelease.release_from_schema_location(schema_location)
@@ -15112,27 +15113,15 @@ class ARXMLWriter(AbstractARXMLWriter):
             return True
         return False
 
+    def writeReferenceBase(self, element: ET.Element, base: ReferenceBase):
+        self.notImplemented("Unsupported ReferenceBase in release <%s>" % self._release_label())
+
     def writeReferenceBases(self, element: ET.Element, bases: List[ReferenceBase]):
         self.logger.debug("Write ReferenceBases")
         if len(bases) > 0:
             bases_tag = ET.SubElement(element, "REFERENCE-BASES")
             for base in bases:
-                child_element = ET.SubElement(bases_tag, "REFERENCE-BASE")
-                self.setChildElementOptionalLiteral(child_element, "SHORT-LABEL", base.getShortLabel())
-                self.setChildElementOptionalBooleanValue(child_element, "IS-DEFAULT", base.getIsDefault())
-                self.setChildElementOptionalBooleanValue(child_element, "IS-GLOBAL", base.getIsGlobal())
-                self.setChildElementOptionalBooleanValue(child_element, "BASE-IS-THIS-PACKAGE", base.getBaseIsThisPackage())
-                global_in_package_refs = base.getGlobalInPackageRefs()
-                if len(global_in_package_refs) > 0:
-                    refs_tag = ET.SubElement(child_element, "GLOBAL-IN-PACKAGE-REFS")
-                    for ref in global_in_package_refs:
-                        self.setChildElementOptionalRefType(refs_tag, "GLOBAL-IN-PACKAGE-REF", ref)
-                global_elements = base.getGlobalElements()
-                if len(global_elements) > 0:
-                    elements_tag = ET.SubElement(child_element, "GLOBAL-ELEMENTS")
-                    for global_element in global_elements:
-                        self.setChildElementOptionalLiteral(elements_tag, "GLOBAL-ELEMENT", global_element)
-                self.setChildElementOptionalRefType(child_element, "PACKAGE-REF", base.getPackageRef())
+                self.writeReferenceBase(bases_tag, base)
 
     def writeCollectionElementRefs(self, element: ET.Element, collection: Collection):
         refs = collection.getElementRefs()
@@ -16779,6 +16768,10 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeVariationPoint(element, usage.getVariationPoint())
 
     def writeHwElement(self, element: ET.Element, hw_element: HwElement):
+        """
+        Writer for AUTOSAR versions:
+          - R2.0, R2.1.18, R2.1.20, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3, R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         if hw_element is not None:
             self.logger.debug("Write HwElement <%s>", hw_element.getShortName())
             child_element = ET.SubElement(element, "HW-ELEMENT")
@@ -16790,11 +16783,12 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeHwElementHwElementConnections(child_element, hw_element)
 
     def writeHwPin(self, parent: ET.Element, hw_pin: HwPin):
+        """
+        Writer for AUTOSAR versions:
+          - R2.0, R2.1.18, R2.1.20, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3
+        """
         if hw_pin is not None:
             child_element = ET.SubElement(parent, "HW-PIN")
-            # VARIATION-POINT is held back here and emitted last: XSD group HW-PIN
-            # (AUTOSAR_00052.xsd L66029) declares FUNCTION-NAMES -> PACKAGING-PIN-NAME ->
-            # PIN-NUMBER first and VARIATION-POINT at sequenceOffset=10000.
             self.writeHwDescriptionEntity(child_element, hw_pin, write_variation_point=False)
             function_names = hw_pin.getFunctionNames()
             if len(function_names) > 0:
@@ -16873,6 +16867,10 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeVariationPointCapable(child_element, triggering)
 
     def writeIdentifiable(self, element: ET.Element, identifiable: Identifiable, write_variation_point: bool = True):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R26-11
+        """
         self.writeMultilanguageReferrable(element, identifiable)
         self.writeIdentifiableLevel(element, identifiable, write_variation_point=write_variation_point)
 
@@ -17088,6 +17086,10 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalPositiveInteger(child_element, "ON-TRANSITION-VALUE", cast(Integer, group.getOnTransitionValue()))
 
     def writeModeDeclarationGroupPrototype(self, element: ET.Element, prototype: ModeDeclarationGroupPrototype):
+        """
+        Writer for AUTOSAR versions:
+          - R2.0, R2.1.18, R2.1.20, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3, R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         child_element = ET.SubElement(element, "MODE-DECLARATION-GROUP-PROTOTYPE")
         self.writeIdentifiable(child_element, prototype)
         self.setChildElementOptionalEnumValue(child_element, "SW-CALIBRATION-ACCESS", prototype.getSwCalibrationAccess())
@@ -17118,10 +17120,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setShortNameFragments(element, "SHORT-NAME-FRAGMENTS", referrable.getShortNameFragments())
 
     def writeMultilanguageReferrable(self, element: ET.Element, referrable: MultilanguageReferrable):
-        self.writeReferrable(element, referrable)
-        longName_value = referrable.getLongName()
-        if longName_value is not None:
-            self.setMultilanguageLongName(element, "LONG-NAME", longName_value)
+        self.notImplemented("Unsupported MultilanguageReferrable in release <%s>" % self._release_label())
 
     def writeMultiplexedIPdu(self, element: ET.Element, ipdu: MultiplexedIPdu):
         self.logger.debug("Write MultiplexedIPdu <%s>", ipdu.getShortName())
@@ -17594,6 +17593,10 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeRunnableEntityWrittenLocalVariables(child_element, entity)
 
     def writeSdgCaption(self, element: ET.Element, sdg: Sdg):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R26-11
+        """
         caption = sdg.getSdgCaption()
         if caption is not None:
             child_element = ET.SubElement(element, "SDG-CAPTION")
@@ -18332,6 +18335,10 @@ class ARXMLWriter(AbstractARXMLWriter):
                 self.setLPlainText(child_element, "L-10", l10)
 
     def writeARElement(self, parent: ET.Element, ar_element: ARElement):
+        """
+        Writer for AUTOSAR versions:
+          - R3.0.4, R3.1.2, R4.0.3 - R26-11
+        """
         self.writeIdentifiable(parent, ar_element)
 
     def writePPortComSpec(self, com_specs_tag: ET.Element, com_spec: PPortComSpec):

@@ -60,7 +60,7 @@ document = AUTOSAR.getInstance()
 document.setARRelease('R23-11')  # DEFAULT_RELEASE; use the synced release when newer
 ```
 
-Detailed rules live in **`rules.md`** (*Rule 0001*–*Rule 0042*); this skill is self-contained (no external rules document). Each step below points into `rules.md` for the detail — do not re-derive it here.
+Detailed rules live in **`rules.md`** (*Rule 0001*–*Rule 0045*); this skill is self-contained (no external rules document). Each step below points into `rules.md` for the detail — do not re-derive it here.
 
 ## When to use / NOT to use
 
@@ -243,7 +243,7 @@ round-trip) certifies a class as reviewed.
 | page-number script | `python .agents/skills/sync-autosar-class/pdf_page.py <ClassName>` — **the only way to get `p.NN`**; scans all `autosar/<release>/pdf/*.pdf` and prints `<release>/<pdf> \| Table N.M: <ClassName> \| p.<page>`. Flags (`--pdf`, `--root DIR` repeatable for external PDF corpora, `--table`, `--refresh`) and the cached index are documented in `--help`. Use it in Steps 1/4 whenever the `# Spec:` line needs `p.NN`. It normalizes PDF ligatures (U+FB00–U+FB06) in extracted captions; if it still reports no hit, do a direct pypdf caption scan before citing a markdown line (Rule 0002 — a markdown-line citation is valid only when the PDF caption is genuinely absent) |
 | deviation records | `docs/examples/method_deviation_by_class.md` (format in *Rule 0014*) |
 | XSD ground truth | the synced release's bundled schema: `src/armodel/validation/schemas/<release>/*.xsd` (all bundled releases are listed in `src/armodel/release.py`; e.g. R23-11 → `AUTOSAR_00052.xsd`, R26-11 → `AUTOSAR_00055.xsd`) |
-| **pre-stamp audit script** | `python .agents/skills/sync-autosar-class/audit_class.py <ClassName> [<ClassName> ...]` — the mechanical 9a gate: it runs 34 checks (BLOCK, ROWS, SPAN, BASE, MEMBER, CREATE, TREF, NAME, TYPE-COMMENT, DOC, DOCTAIL, SPACING, SPECLINE, CITATION, SPEC-BASE, XSD-BASE, LOCATION, STAMP, PREFIX, PAIRING, PARENT, DISPATCH, ABS, KEYED, KEYCOUNT, WRITE-ORDER, XSD-MEMBERS, XSD-REMOVED, VERSION, VERSION-ALL, VERSION-DOC, ACTIVATION, ADDITIVE, PATTERN) plus the status codes `PARSE`/`FIND`. `--help` prints every check with its rule; the Rule 0006.1 table maps each check to the step a failure sends you back to. `--all` sweeps the tree, `--file` narrows the search, `--json` is machine-readable. Exits 1 on any `FAIL`. `WARN` and `INFO` lines never fail the run, but every audit `WARN` line and every `INFO` hand-off (it carries "by hand" or "9b eye check") must be answered in the 9b ask (*Rule 0006.1*); an `INFO` that is not a hand-off is a state note and needs nothing. **Run it at Step 7 and again at 9a; for a batch or deferred 9b it is one part of the class-scoped battery re-run over every row before the ask** (*Rules 0024–0026*) |
+| **pre-stamp audit script** | `python .agents/skills/sync-autosar-class/audit_class.py <ClassName> [<ClassName> ...]` — the mechanical 9a gate: it runs 35 checks (BLOCK, ROWS, SPAN, SCOPE, BASE, MEMBER, CREATE, TREF, NAME, TYPE-COMMENT, DOC, DOCTAIL, SPACING, SPECLINE, CITATION, SPEC-BASE, XSD-BASE, LOCATION, STAMP, PREFIX, PAIRING, PARENT, DISPATCH, ABS, KEYED, KEYCOUNT, WRITE-ORDER, XSD-MEMBERS, XSD-REMOVED, VERSION, VERSION-ALL, VERSION-DOC, ACTIVATION, ADDITIVE, PATTERN) plus the status codes `PARSE`/`FIND`. `--help` prints every check with its rule; the Rule 0006.1 table maps each check to the step a failure sends you back to. `--all` sweeps the tree, `--file` narrows the search, `--json` is machine-readable. Exits 1 on any `FAIL`; `--strict` also exits 1 on any `WARN` and is mandatory for writer resync / batch / autonomous commits (Rule 0045). Without `--strict`, `WARN` and `INFO` lines do not fail the run, but every audit `WARN` line and every `INFO` hand-off (it carries "by hand" or "9b eye check") must be answered in the 9b ask (*Rule 0006.1*); an `INFO` that is not a hand-off is a state note and needs nothing. **Run it at Step 7 and again at 9a; for a batch or deferred 9b it is one part of the class-scoped battery re-run over every row before the ask** (*Rules 0024–0026*) |
 
 ### The 9-step workflow (TDD, per class)
 
@@ -260,8 +260,8 @@ as each step finishes (*Rule 0018*).
 | **3** | **Implement the model class** | 0001 (§§1.6, 1.8, 1.10), 0003, 0004, 0005, 0008, 0009, 0010, 0011, 0020, 0021, 0022, 0028 | **Green** |
 | 4 | Sync descriptions/comments — **wipe all old docstrings**, rewrite from markdown; add per-literal enum release provenance | 0011, 0012 (§§2–4; the tails rule 0012.2.5.3 keeps a `Tags:` tail verbatim) | — |
 | **5** | **Write the reader/writer round-trip test** | 0006, 0025 | **Red** |
-| **6** | **Update the parser (reader) & writer** | 0001 (§1.7), 0013, 0025, 0027, 0029, 0030, 0031, 0032, 0033, 0034, 0035, 0036, 0037, 0038, 0039, 0040, 0041 | **Green** |
-| 7 | Update checklist comment (`# Spec:` + `# Releases:` span + rows; **marker deferred to 9b**) | 0002, 0023, 0024, 0042 | — |
+| **6** | **Update the parser (reader) & writer** | 0001 (§1.7), 0013, 0025, 0027, 0029, 0030, 0031, 0032, 0033, 0034, 0035, 0036, 0037, 0038, 0039, 0040, 0041, 0044 | **Green** |
+| 7 | Update checklist comment (`# Spec:` + `# Releases:` span + rows; **marker deferred to 9b**); uncommitted diff stays in the target class block | 0002, 0023, 0024, 0042, 0045 | — |
 | 8 | Deviations ⇒ no `# Spec verified:` stamp | 0001 (§1.9), 0012 (§1), 0014 | — |
 | 9 | Verify (9a) + confirm (9b) ⇒ **write `# Spec verified:`** | 0006, 0022, 0026 (batch/deferred 9b) | — |
 
@@ -340,11 +340,9 @@ Rules that apply outside a single step:
   - The writer emits the class's elements in its XSD group's `xsd:sequence` order
     (*Rule 0029*), and a class whose XSD group differs between its synced release and
     the parser/writer base release gets the release-specific parser/writer override
-    (*Rule 0030*). `audit_class.py` also checks `VERSION-ALL` (Rule 0030.5): every
-    release writer's effective `write<Cls>` must not emit an `atp.Status="removed"`
-    member of its own release XSD group, and `VERSION-DOC` (Rule 0030.6): every
-    `write<Cls>` / `set<Cls>` definition opens with a docstring listing every AUTOSAR
-    release whose effective writer resolves to that definition on one indented `- ` line.
+    (*Rule 0030*). `audit_class.py` checks `VERSION-ALL` (Rule 0030.5): no release writer emits an `atp.Status="removed"` member; `VERSION-DOC` (Rule 0030.6): every `write<Cls>`/`set<Cls>` docstring lists every AUTOSAR release resolving to it.
+    Additive opt-in (*Rule 0039.3*, `ADDITIVE`): one raising stub in the base covering inactive releases, one real body in the earliest active leaf inherited down the chain.
+    XSD status (*Rule 0044*, `XSD-REMOVED`): `obsolete` → write + one deduped release-bearing warning; `removed` non-empty → raise naming the release (`warning=True` → release-bearing warning); unset writes nothing.
 - **7** — One row per method, source order, all `[x]`, 6-column format below (the last
   column is the per-row `release`). The rows live in **one contiguous block above
   `__init__`** — never as comments inside the constructor, where a `[x]`-everywhere file
@@ -354,7 +352,7 @@ Rules that apply outside a single step:
     `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`;
     `BLOCK`/`ROWS` must be clean.
 - **8** — Record deviations; the `# Spec verified:` marker (added in 9b) is **withheld** while any placeholder/deviation remains; report the Step-3 referenced classes here.
-- **9** — **(9a automated)** run the Rule 0006 battery and **stop on any failure**: the class's model test, its parser/writer test files, the *0022* gate test, the Rule 0006 test-coverage snippet, `audit_class.py <ClassName>`, `npm run lint` — which includes `npm run ty` (`uv run ty check src/armodel`; the type checker is part of the gate, "CI runs it anyway" is not a reason to skip it) — `npm run black-check`, and the lossless integration round-trip.
+- **9** — **(9a automated)** run the Rule 0006 battery and **stop on any failure**: the class's model test, its parser/writer test files, the *0022* gate test, the Rule 0006 test-coverage snippet, `audit_class.py --strict <ClassName>` for writer resyncs/batch/autonomous commits (else `audit_class.py <ClassName>`), `npm run lint` — which includes `npm run ty` (`uv run ty check src/armodel`; the type checker is part of the gate, "CI runs it anyway" is not a reason to skip it) — `npm run black-check`, and the lossless integration round-trip.
   **(9b confirm — gate)** then present the pre-stamp checklist: **the audit-less rows of the Rule 0006.1 table**, one line each, each with what you compared. A row with an audit check is proven by this session's `ok` line — quote it, do not re-check it by eye — and every audit `WARN` line and every `INFO` hand-off ("by hand" / "9b eye check") is answered in the ask:
   - element kind + every spec attribute modeled (*0001.1*)
   - no fabrication or flattening; types exactly as the PDF names them (*0001.3*)
@@ -483,7 +481,7 @@ mutator/getter row convention. Full detail: *Rule 0002*.
 
 ## References
 
-- **Rules (self-contained):** `rules.md` in this skill folder — *Rule 0001*–*Rule 0042*;
+- **Rules (self-contained):** `rules.md` in this skill folder — *Rule 0001*–*Rule 0045*;
   its table of contents lists every rule and sub-rule.
 - **Checklist examples:** `checklist-examples.md` in this skill folder.
 - **Audit script help:** `python .agents/skills/sync-autosar-class/audit_class.py --help`

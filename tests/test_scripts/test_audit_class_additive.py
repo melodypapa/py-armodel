@@ -28,6 +28,9 @@ def _stub_defs(cls, monkeypatch, defs_by_release, spans=None):
     monkeypatch.setattr(MODULE, "_release_span_index", lambda: spans or SPAN)
     monkeypatch.setattr(MODULE, "_xsd_group_has_members", lambda group: True)
     monkeypatch.setattr(MODULE, "_span_canonical_releases", lambda: RELEASES)
+    monkeypatch.setattr(MODULE, "_release_order", lambda: RELEASES)
+    monkeypatch.setattr(MODULE, "_all_release_group_members", lambda: {r: {"SDG-OPT-IN": (("A",), ())} for r in RELEASES})
+    monkeypatch.setattr(MODULE, "_xsd_path", lambda release: Path("x.xsd"))
     monkeypatch.setattr(MODULE, "_writer_mro_definitions", lambda release, method: defs_by_release.get(release, ()))
     report = Report()
     MODULE.check_additive(report, cls, False)
@@ -78,6 +81,40 @@ class TestCheckAdditive:
         rows = [(level, msg) for level, code, msg in report.rows if code == "ADDITIVE"]
         assert len(rows) == 1 and rows[0][0] == "ok"
         assert "additive opt-in" in rows[0][1]
+        assert "earliest active release leaf" in rows[0][1]
+
+    def test_one_body_in_earliest_active_leaf_inherited_is_ok(self, monkeypatch):
+        defs = {r: ((BASE, tuple(STUB)),) for r in RELEASES}
+        for r in ("R23-11", "R24-11", "R25-11", "R26-11"):
+            defs[r] = ((LEAF_ACTIVE, tuple(REAL)), (BASE, tuple(STUB)))
+        rows = _stub_defs("SdgOptIn", monkeypatch, _by_raw(defs))
+        assert len(rows) == 1 and rows[0][0] == "ok"
+
+    def test_redundant_duplicate_body_in_later_active_leaf_fails(self, monkeypatch):
+        defs = {r: ((BASE, tuple(STUB)),) for r in RELEASES}
+        defs["R23-11"] = ((LEAF_ACTIVE, tuple(REAL)), (BASE, tuple(STUB)))
+        defs["R26-11"] = (("src/armodel/writer/r4x/arxml_writer_r26_11.py", tuple(REAL)), (BASE, tuple(STUB)))
+        rows = _stub_defs("SdgOptIn", monkeypatch, _by_raw(defs))
+        assert len(rows) == 1 and rows[0][0] == "FAIL"
+        assert "redundant duplicate" in rows[0][1]
+
+
+class TestLinearChainPaths:
+    def test_release_writer_paths_follows_linear_chain(self):
+        r22 = MODULE._release_writer_paths("R22-11")
+        r26 = MODULE._release_writer_paths("R26-11")
+        assert r22[-1].name == "arxml_writer_r22_11.py"
+        assert r26[-1].name == "arxml_writer_r26_11.py"
+        assert r22[0].name == "abstract_arxml_writer.py"
+        assert any(p.name == "arxml_writer.py" for p in r22)
+        assert all(a == b for a, b in zip(r22, r26))
+        for name in ("arxml_writer_r23_11.py", "arxml_writer_r24_11.py", "arxml_writer_r25_11.py", "arxml_writer_r26_11.py"):
+            assert any(p.name == name for p in r26)
+
+    def test_release_method_body_resolves_inherited_body(self):
+        body_r22 = MODULE._release_method_body("R22-11", "writeIpv6Rule")
+        for release in ("R23-11", "R24-11", "R25-11", "R26-11"):
+            assert MODULE._release_method_body(release, "writeIpv6Rule") == body_r22, release
 
 
 class TestAbsAdditiveExemption:

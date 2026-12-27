@@ -12,7 +12,7 @@ from scripts import generate_version_writer_class_table as generator
 XSD_NS = "http://www.w3.org/2001/XMLSchema"
 CLASSIC_RELEASES = ["2.0", "2.1.18", "2.1.20"] + ["3.0.%d" % index for index in range(1, 8)] + ["3.1.%d" % index for index in range(1, 6)] + ["3.2.1", "3.2.2", "3.2.3"]
 #: Folder -> release of the schema it holds, for every folder whose name differs from that release.
-RENAMED = {"R2.1": "2.1.20", "R2.1.19": "2.1.18", "R3.0.0": "3.0.7", "R3.1": "3.1.5", "R3.2": "3.2.3", "R4.1": "4.1.3", "R4.2": "4.2.2", "R4.3": "4.3.0"}
+RENAMED = {}
 
 
 @pytest.fixture(scope="module")
@@ -98,8 +98,7 @@ def test_render_is_deterministic():
 
 def test_columns_follow_the_writer_factory():
     releases = [release for release, _leaf in generator.VERSION_WRITERS]
-    # 3.0.0 and 4.1.0 have factory writers but no bundled XSD of their own.
-    assert set(ARXMLWriterFactory._WRITERS) - set(releases) == {"3.0.0", "4.1.0"}
+    assert set(ARXMLWriterFactory._WRITERS) - set(releases) == set()
     assert releases == sorted(releases, key=AUTOSARRelease.RELEASES.index)
     chains = generator.writer_chains()
     assert list(chains) == releases
@@ -129,7 +128,7 @@ def test_every_release_folder_is_read_once_oldest_first(schemas, releases):
     assert sorted(folder for item in schemas for folder in item.folders) == folders
     assert releases == sorted(releases, key=generator._release_order)
     assert releases[: len(CLASSIC_RELEASES)] == CLASSIC_RELEASES
-    assert [release for release in releases if release in AUTOSARRelease.RELEASES] == [release for release in AUTOSARRelease.RELEASES if release not in ("4.1.0", "3.0.0")]
+    assert [release for release in releases if release in AUTOSARRelease.RELEASES] == list(AUTOSARRelease.RELEASES)
 
 
 def test_release_is_read_from_every_header_wording():
@@ -165,8 +164,7 @@ def test_a_folder_named_after_another_release_does_not_make_a_release(schemas, r
     assert sorted(held) == sorted(path.name for path in generator.SCHEMAS_ROOT.iterdir() if path.is_dir())
     assert not {folder[1:] for folder in RENAMED} & set(releases)
     assert [item.header for item in schemas if item.release == "2.1.18"] == [("Document Version: 2.1.4", "Part of Release: 2.1", "Revision: 0018")]
-    assert "`R2.1.19` holds the `2.1.18` schema" in document
-    assert "`R3.0.0` holds the `3.0.7` schema" in document
+    assert "Folders whose name differs from the release of the schema they hold: none." in document
 
 
 def test_folders_of_one_release_hold_the_same_schema(schemas):
@@ -238,7 +236,7 @@ def test_support_lifecycle_examples(by_name, releases):
     assert (nm_cluster.xsd_kind, nm_cluster.first, nm_cluster.cells) == (
         "abstract",
         "4.0.3",
-        _cells(BaseARXMLWriterR4x=("4.0.3:4.3.0", "4.4.0:R26-11"), ARXMLWriterR4_3_1=("4.3.1:4.3.1",), ARXMLWriterR23_11=("R23-11:R23-11",)),
+        _cells(BaseARXMLWriterR4x=("4.0.3:4.3.0",), ARXMLWriterR4_3_1=("4.3.1:R22-11",), ARXMLWriterR23_11=("R23-11:R26-11",)),
     )
 
 
@@ -343,7 +341,7 @@ def test_classes_no_xsd_declares(by_name, releases):
 def test_non_contiguous_presence_is_listed(by_name, document):
     gaps = {name: (first, missing) for name, first, missing in generator.non_contiguous_rows()}
     assert gaps["LinSlaveConfig"] == ("3.2.2", "`4.0.3` (absent)")
-    assert by_name["LinSlaveConfig"].cells == _cells(ARXMLWriter=("3.2.2:3.2.3", "4.1.1:4.3.0", "4.4.0:R26-11"), ARXMLWriterR4_3_1=("4.3.1:4.3.1",))
+    assert by_name["LinSlaveConfig"].cells == _cells(ARXMLWriter=("3.2.2:3.2.3", "4.1.1:4.3.0"), ARXMLWriterR4_3_1=("4.3.1:R26-11",))
     assert gaps["ARObject"][0] == "3.0.4"
     assert "`3.0.5` (absent)" in gaps["ARObject"][1] and "`3.1.2` (absent)" not in gaps["ARObject"][1]
     assert len(_table(document, "### Non-contiguous XSD presence")) == len(gaps) + 1

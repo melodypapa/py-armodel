@@ -5,7 +5,6 @@ from typing import Optional, cast
 
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
-from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.Firewall import IcmpRule, Ipv4Rule, Ipv6Rule
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SignalBasedCommunication import SignalBasedMethodToISignalTriggeringMapping
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.InternalBehavior import ExecutableEntity
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import (
@@ -20,6 +19,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucContainerDef,
     EcucParamConfContainerDef,
 )
+from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwPin
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import EthGlobalTimeDomainProps
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
     GlobalTimeEthMaster,
@@ -55,15 +55,36 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import 
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import CanTpChannel
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import SwRecordLayoutV
-from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
+from armodel.writer.r4x.arxml_writer_r22_11 import ARXMLWriterR22_11
 
 
-class ARXMLWriterR23_11(BaseARXMLWriterR4x):
+class ARXMLWriterR23_11(ARXMLWriterR22_11):
     """Writer for AUTOSAR R23-11.
 
     The base class implements the union of all releases. The generated overrides
     remove the members that R23-11 marks as removed.
     """
+
+    def writeHwPin(self, parent: ET.Element, hw_pin: HwPin):
+        """
+        Writer for AUTOSAR versions:
+          - R23-11, R24-11, R25-11, R26-11
+        """
+        if hw_pin is not None:
+            child_element = ET.SubElement(parent, "HW-PIN")
+            self.writeHwDescriptionEntity(child_element, hw_pin, write_variation_point=False)
+            function_names = hw_pin.getFunctionNames()
+            if len(function_names) > 0:
+                function_names_element = ET.SubElement(child_element, "FUNCTION-NAMES")
+                for function_name in function_names:
+                    function_name_element = ET.SubElement(function_names_element, "FUNCTION-NAME")
+                    function_name_element.text = str(function_name)
+            packaging_pin_name = hw_pin.getPackagingPinName()
+            if packaging_pin_name is not None:
+                packaging_pin_name_element = ET.SubElement(child_element, "PACKAGING-PIN-NAME")
+                packaging_pin_name_element.text = str(packaging_pin_name)
+            self.setChildElementOptionalIntegerValue(child_element, "PIN-NUMBER", hw_pin.getPinNumber())
+            self.writeVariationPoint(child_element, hw_pin.getVariationPoint())
 
     def writeEcucConfigurationClassAffection(self, element: ET.Element, affection: Optional[EcucConfigurationClassAffection]):
         if affection is None:
@@ -121,62 +142,6 @@ class ARXMLWriterR23_11(BaseARXMLWriterR4x):
             self.setOperationInSystemInstanceRef(child_element, "MAPPED-OPERATION-IREF", mapping.getMappedOperationIRef())
             self.setChildElementOptionalRefType(child_element, "REQUEST-GROUP-REF", mapping.getRequestGroupRef())
             self.setChildElementOptionalRefType(child_element, "RESPONSE-GROUP-REF", mapping.getResponseGroupRef())
-
-    def writeIcmpRule(self, element: ET.Element, rule: Optional[IcmpRule]):
-        """
-        Writer for AUTOSAR versions:
-          - R23-11
-        """
-        if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalBooleanValue(element, "CHECKSUM-VERIFICATION", rule.getChecksumVerification())
-            self.setChildElementOptionalPositiveInteger(element, "CODE", rule.getCode())
-            self.setChildElementOptionalPositiveInteger(element, "TYPE", rule.getType())
-
-    def writeIpv4Rule(self, element: ET.Element, rule: Optional[Ipv4Rule]):
-        """
-        Writer for AUTOSAR versions:
-          - R23-11
-        """
-        if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalBooleanValue(element, "CHECKSUM-VERIFICATION", rule.getChecksumVerification())
-            self.setChildElementOptionalLiteral(element, "DESTINATION-IP-ADDRESS", rule.getDestinationIpAddress())
-            self.setChildElementOptionalLiteral(element, "DESTINATION-NETWORK-MASK", rule.getDestinationNetworkMask())
-            self.setChildElementOptionalPositiveInteger(element, "DIFFERENTIATED-SERVICE-CODE-POINT", rule.getDifferentiatedServiceCodePoint())
-            self.setChildElementOptionalBooleanValue(element, "DO-NOT-FRAGMENT", rule.getDoNotFragment())
-            self.setChildElementOptionalPositiveInteger(element, "EXPLICIT-CONGESTION-NOTIFICATION", rule.getExplicitCongestionNotification())
-            icmpRule_value = rule.getIcmpRule()
-            if icmpRule_value is not None:
-                icmp_rule_tag = ET.SubElement(element, "ICMP-RULE")
-                self.writeIcmpRule(icmp_rule_tag, icmpRule_value)
-            self.setChildElementOptionalPositiveInteger(element, "INTERNET-HEADER-LENGTH", rule.getInternetHeaderLength())
-            self.setChildElementOptionalBooleanValue(element, "MORE-FRAGMENTS", rule.getMoreFragments())
-            self.setChildElementOptionalPositiveInteger(element, "PROTOCOL", rule.getProtocol())
-            self.setChildElementOptionalLiteral(element, "SOURCE-IP-ADDRESS", rule.getSourceIpAddress())
-            self.setChildElementOptionalLiteral(element, "SOURCE-NETWORK-MASK", rule.getSourceNetworkMask())
-            self.setChildElementOptionalPositiveInteger(element, "TTL-MAX", rule.getTtlMax())
-            self.setChildElementOptionalPositiveInteger(element, "TTL-MIN", rule.getTtlMin())
-
-    def writeIpv6Rule(self, element: ET.Element, rule: Optional[Ipv6Rule]):
-        """
-        Writer for AUTOSAR versions:
-          - R23-11
-        """
-        if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalLiteral(element, "DESTINATION-IP-ADDRESS", rule.getDestinationIpAddress())
-            self.setChildElementOptionalLiteral(element, "DESTINATION-NETWORK-MASK", rule.getDestinationNetworkMask())
-            self.setChildElementOptionalPositiveInteger(element, "FLOW-LABEL", rule.getFlowLabel())
-            self.setChildElementOptionalPositiveInteger(element, "HOP-LIMIT", rule.getHopLimit())
-            icmpRule_value = rule.getIcmpRule()
-            if icmpRule_value is not None:
-                icmp_rule_tag = ET.SubElement(element, "ICMP-RULE")
-                self.writeIcmpRule(icmp_rule_tag, icmpRule_value)
-            self.setChildElementOptionalPositiveInteger(element, "NEXT-HEADER", rule.getNextHeader())
-            self.setChildElementOptionalLiteral(element, "SOURCE-IP-ADDRESS", rule.getSourceIpAddress())
-            self.setChildElementOptionalLiteral(element, "SOURCE-NETWORK-MASK", rule.getSourceNetworkMask())
-            self.setChildElementOptionalPositiveInteger(element, "TRAFFIC-CLASS", rule.getTrafficClass())
 
     # BEGIN GENERATED VERSION OVERRIDES
     def writeCanNmNode(self, element: ET.Element, nm_node: CanNmNode):

@@ -126,6 +126,7 @@ class ARElement(PackageableElement, ABC):
     # ARElement method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.3, p.55
     # Spec verified: R23-11
+    # Releases: R3.0.4, R3.1.2, R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -509,6 +510,7 @@ class ReferenceBase(ARObject):
     # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.14, p.72 (R23-11)
     # Spec: R4.3.1/AUTOSAR_TPS_GenericStructureTemplate.pdf, Table 4.5, pp.54-55 (R4.3.1)
     # Spec verified: R23-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__               [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getGlobalElements      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -11613,7 +11615,7 @@ class FMFeatureModel(ARElement):
 
     # FMFeatureModel method parity checklist:
     # Spec: AUTOSAR_FO_TPS_FeatureModelExchangeFormat.pdf, Table 4.1, p.20
-    # Releases: R4.1.1 - R4.2.2, R4.3.1 - R26-11
+    # Releases: R4.1.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
     # [x] addFeatureRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11

@@ -64,10 +64,9 @@ class TestCheckSpan:
         blk = ["# Releases: R2.0, R23-11 - LAST", "# Columns: impl / docstring / test / reader / writer / release"]
         assert _rows(blk, index) == []
 
-    def test_range_over_uncheckable_release_is_ok(self):
-        # R4.1.0 has no bundled schema; a run claim across it must not warn
+    def test_range_over_release_span_is_ok(self):
         order = MODULE._span_canonical_releases()
-        index = {"SwRecordLayoutV": {r for r in order if order.index("R4.0.3") <= order.index(r) <= order.index("R26-11") and r != "R4.1.0"}}
+        index = {"SwRecordLayoutV": {r for r in order if order.index("R4.0.3") <= order.index(r) <= order.index("R26-11")}}
         blk = ["# Releases: R4.0.3 - LAST", "# Columns: impl / docstring / test / reader / writer / release"]
         assert _rows(blk, index) == []
 
@@ -86,11 +85,13 @@ class TestCheckSpan:
         blk = ["# Releases: R23-11", "# Columns: impl / docstring / test / reader / writer / release"]
         assert _rows(blk, index) == []
 
-    def test_standalone_release_without_schema_warns(self):
+    def test_standalone_release_without_schema_warns(self, monkeypatch):
+        order = list(MODULE._span_canonical_releases())
+        monkeypatch.setattr(MODULE, "_span_canonical_releases", lambda: tuple(order[: order.index("R4.1.1")] + ["R27-11"] + order[order.index("R4.1.1") :]))
         index = {"SwRecordLayoutV": {"R23-11"}}
-        blk = ["# Releases: R23-11, R4.1.0", "# Columns: impl / docstring / test / reader / writer / release"]
+        blk = ["# Releases: R23-11, R27-11", "# Columns: impl / docstring / test / reader / writer / release"]
         rows = _rows(blk, index)
-        assert any(level == "WARN" and "R4.1.0" in msg for level, msg in rows)
+        assert any(level == "WARN" and "R27-11" in msg for level, msg in rows)
 
     def test_run_claiming_more_than_derived_fails(self):
         index = {"SwRecordLayoutV": {"R2.1.18", "R2.1.20", "R3.2.3", "R23-11", "R26-11"}}

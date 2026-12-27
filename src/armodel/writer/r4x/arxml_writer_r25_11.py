@@ -3,13 +3,40 @@
 import xml.etree.ElementTree as ET
 from typing import Optional
 
-from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.Firewall import IcmpRule, Ipv4Rule, Ipv6Rule
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ReferenceBase
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerToSignalGroupMapping
-from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
+from armodel.writer.r4x.arxml_writer_r24_11 import ARXMLWriterR24_11
 
 
-class ARXMLWriterR25_11(BaseARXMLWriterR4x):
+class ARXMLWriterR25_11(ARXMLWriterR24_11):
     """Writer for AUTOSAR R25-11."""
+
+    def writeReferenceBase(self, element: ET.Element, base: Optional[ReferenceBase]):
+        """
+        Writer for AUTOSAR versions:
+          - R25-11 - R26-11
+        """
+        if base is not None:
+            child_element = ET.SubElement(element, "REFERENCE-BASE")
+            self.writeARObject(child_element, base)
+            self.setChildElementOptionalLiteral(child_element, "SHORT-LABEL", base.getShortLabel())
+            if base.getIsDefault() is not None:
+                self._handle_removed_member("ReferenceBase", "IS-DEFAULT")
+            if base.getIsGlobal() is not None:
+                self._handle_removed_member("ReferenceBase", "IS-GLOBAL")
+            if base.getBaseIsThisPackage() is not None:
+                self._handle_removed_member("ReferenceBase", "BASE-IS-THIS-PACKAGE")
+            global_in_package_refs = base.getGlobalInPackageRefs()
+            if len(global_in_package_refs) > 0:
+                refs_tag = ET.SubElement(child_element, "GLOBAL-IN-PACKAGE-REFS")
+                for ref in global_in_package_refs:
+                    self.setChildElementOptionalRefType(refs_tag, "GLOBAL-IN-PACKAGE-REF", ref)
+            global_elements = base.getGlobalElements()
+            if len(global_elements) > 0:
+                elements_tag = ET.SubElement(child_element, "GLOBAL-ELEMENTS")
+                for global_element in global_elements:
+                    self.setChildElementOptionalLiteral(elements_tag, "GLOBAL-ELEMENT", global_element)
+            self.setChildElementOptionalRefType(child_element, "PACKAGE-REF", base.getPackageRef())
 
     def writeClientServerToSignalGroupMapping(self, element: ET.Element, mapping: ClientServerToSignalGroupMapping):
         """
@@ -22,59 +49,3 @@ class ARXMLWriterR25_11(BaseARXMLWriterR4x):
             self.setOperationInSystemInstanceRef(child_element, "MAPPED-OPERATION-IREF", mapping.getMappedOperationIRef())
             self.setChildElementOptionalRefType(child_element, "REQUEST-GROUP-REF", mapping.getRequestGroupRef())
             self.setChildElementOptionalRefType(child_element, "RESPONSE-GROUP-REF", mapping.getResponseGroupRef())
-
-    def writeIcmpRule(self, element: ET.Element, rule: Optional[IcmpRule]):
-        """
-        Writer for AUTOSAR versions:
-          - R25-11
-        """
-        if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalBooleanValue(element, "CHECKSUM-VERIFICATION", rule.getChecksumVerification())
-            self.setChildElementOptionalPositiveInteger(element, "CODE", rule.getCode())
-            self.setChildElementOptionalPositiveInteger(element, "TYPE", rule.getType())
-
-    def writeIpv4Rule(self, element: ET.Element, rule: Optional[Ipv4Rule]):
-        """
-        Writer for AUTOSAR versions:
-          - R25-11
-        """
-        if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalBooleanValue(element, "CHECKSUM-VERIFICATION", rule.getChecksumVerification())
-            self.setChildElementOptionalLiteral(element, "DESTINATION-IP-ADDRESS", rule.getDestinationIpAddress())
-            self.setChildElementOptionalLiteral(element, "DESTINATION-NETWORK-MASK", rule.getDestinationNetworkMask())
-            self.setChildElementOptionalPositiveInteger(element, "DIFFERENTIATED-SERVICE-CODE-POINT", rule.getDifferentiatedServiceCodePoint())
-            self.setChildElementOptionalBooleanValue(element, "DO-NOT-FRAGMENT", rule.getDoNotFragment())
-            self.setChildElementOptionalPositiveInteger(element, "EXPLICIT-CONGESTION-NOTIFICATION", rule.getExplicitCongestionNotification())
-            icmpRule_value = rule.getIcmpRule()
-            if icmpRule_value is not None:
-                icmp_rule_tag = ET.SubElement(element, "ICMP-RULE")
-                self.writeIcmpRule(icmp_rule_tag, icmpRule_value)
-            self.setChildElementOptionalPositiveInteger(element, "INTERNET-HEADER-LENGTH", rule.getInternetHeaderLength())
-            self.setChildElementOptionalBooleanValue(element, "MORE-FRAGMENTS", rule.getMoreFragments())
-            self.setChildElementOptionalPositiveInteger(element, "PROTOCOL", rule.getProtocol())
-            self.setChildElementOptionalLiteral(element, "SOURCE-IP-ADDRESS", rule.getSourceIpAddress())
-            self.setChildElementOptionalLiteral(element, "SOURCE-NETWORK-MASK", rule.getSourceNetworkMask())
-            self.setChildElementOptionalPositiveInteger(element, "TTL-MAX", rule.getTtlMax())
-            self.setChildElementOptionalPositiveInteger(element, "TTL-MIN", rule.getTtlMin())
-
-    def writeIpv6Rule(self, element: ET.Element, rule: Optional[Ipv6Rule]):
-        """
-        Writer for AUTOSAR versions:
-          - R25-11
-        """
-        if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalLiteral(element, "DESTINATION-IP-ADDRESS", rule.getDestinationIpAddress())
-            self.setChildElementOptionalLiteral(element, "DESTINATION-NETWORK-MASK", rule.getDestinationNetworkMask())
-            self.setChildElementOptionalPositiveInteger(element, "FLOW-LABEL", rule.getFlowLabel())
-            self.setChildElementOptionalPositiveInteger(element, "HOP-LIMIT", rule.getHopLimit())
-            icmpRule_value = rule.getIcmpRule()
-            if icmpRule_value is not None:
-                icmp_rule_tag = ET.SubElement(element, "ICMP-RULE")
-                self.writeIcmpRule(icmp_rule_tag, icmpRule_value)
-            self.setChildElementOptionalPositiveInteger(element, "NEXT-HEADER", rule.getNextHeader())
-            self.setChildElementOptionalLiteral(element, "SOURCE-IP-ADDRESS", rule.getSourceIpAddress())
-            self.setChildElementOptionalLiteral(element, "SOURCE-NETWORK-MASK", rule.getSourceNetworkMask())
-            self.setChildElementOptionalPositiveInteger(element, "TRAFFIC-CLASS", rule.getTrafficClass())

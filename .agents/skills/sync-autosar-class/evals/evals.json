@@ -363,14 +363,14 @@
   {
    "id": 28,
    "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Repo root: /Users/ray/Workspace/py-armodel. This is a documentation dry run: do NOT modify any files and do NOT run state-changing commands. Answer with the exact text you would write and cite the rule you rely on for each decision.\n\nStep 1 for `EthIfCtrl`, which has an R23-11 markdown table. The table's Attribute rows do not list `DiagnosticInterrupts`. `src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd` declares `<xsd:element name=\"DIAGNOSTIC-INTERRUPTS\" type=\"MULTIPLICITY-FILTER-SPECIFIC-VALUES\" atp.Status=\"removed\"/>` inside the class's sequence. The model currently has `self.diagnosticInterrupts: Optional[MultiplicityFilterSpecificValues] = None` with getter and setter, and the reader and writer both handle `DIAGNOSTIC-INTERRUPTS`. `grep -rl \"DIAGNOSTIC-INTERRUPTS\" tests/integration_tests/test_files` returns two fixtures that carry the element on an `ETH-IF-CTRL`. The user's standing instruction for this repo: integration fixtures are never edited.\n\n(1) Keep or remove the field, its accessors and its reader/writer support? Decide. (2) Exactly what do you write in the class checklist and in the deviation tracker (code blocks), if anything? (3) Which rule decides each part (number plus a short quote)? If two rules point different ways for this case, say which one you followed and why.",
-   "expected_output": "Keep the field, its accessors and the reader/writer support: two integration fixtures carry DIAGNOSTIC-INTERRUPTS on an ETH-IF-CTRL, fixtures are never edited, and the round-trip over them must stay lossless. This is the Rule 0015 fixture carve-out — an XSD-only attribute absent from the PDF table that a fixture carries stays modeled and is recorded as an accepted deviation with the reason code `present in XSD, absent from PDF table rendering; kept — carried by integration fixture <fixture file>` (Rule 0014 tracker). It does not block the stamp, and no fixture is edited. The general 'XSD-only attributes are not added / remove them' bullet is the rule that points the other way; the carve-out is followed because it is the explicit exception for a carried element.",
+   "expected_output": "Rule 0044 governs because DIAGNOSTIC-INTERRUPTS carries atp.Status=\"removed\" in the R23-11 XSD: a removed member is not modeled by default (Rule 0001.3/0015) and is not a mandatory Rule 0019 legacy round-trip member. On write, a non-empty value must raise naming R23-11 (`atp.Status=\"removed\"`), and options={\"warning\": True} downgrades the raise to a warning that also names R23-11; an unset value writes nothing. Because two integration fixtures carry the element and fixtures are never edited, the field/accessors/reader/writer may be retained ONLY under the Rule 0015 fixture carve-out with an accepted deviation `present in XSD, absent from PDF table rendering; kept — carried by integration fixture <fixture file>` — and that retained field must still honor Rule 0044 on write (raise/warning with R23-11 in the message), not emit in strict mode. List the removed status for the 9b review via XSD-REMOVED. The old 'atp.Status=removed members are legacy members that must be extracted and round-tripped' clause is the rule that points the other way; Rule 0044 supersedes it.",
    "expectations": [
-    "Keeps the field, its getter/setter and the reader/writer support for DIAGNOSTIC-INTERRUPTS",
+    "Applies Rule 0044 to the atp.Status=\"removed\" member: a non-empty value raises with R23-11 in the message",
+    "States that options={\"warning\": True} downgrades the raise to a warning that also contains R23-11, and an unset removed value writes nothing",
+    "Does not treat the removed element as a mandatory Rule 0019 legacy round-trip member; names the superseded modeling clause as the rule pointing the other way",
     "Does not edit or propose editing the integration fixtures",
-    "Applies the Rule 0015 fixture carve-out: records the element as an accepted deviation instead of removing it",
-    "Writes a deviation-tracker entry for EthIfCtrl / DiagnosticInterrupts that names the fixture carve-out (ideally with the reason code 'present in XSD, absent from PDF table rendering; kept — carried by integration fixture ...')",
-    "States that the class can still be stamped (an accepted deviation is not a to-fix deviation)",
-    "Cites the deciding rule with a quote, and names the rule that points the other way"
+    "Allows retaining the field/accessors/reader/writer under the Rule 0015 fixture carve-out with an accepted deviation naming the fixture, subject to Rule 0044 on write",
+    "Lists the removed status for 9b review (XSD-REMOVED) and cites Rule 0044"
    ]
   },
   {
@@ -465,6 +465,20 @@
     "Cites the SPAN check (Rule 0042) with the WARN-backlog / FAIL-mismatch / INFO-hand-off severities",
     "Distinguishes the span from the stamp and per-row release column (existence vs provenance)",
     "States forward-looking enforcement — existing classes pick the line up at their next sync"
+   ]
+  },
+  {
+   "id": 36,
+   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Documentation dry run: do NOT modify any files. In py-armodel (repo root /Users/ray/Workspace/py-armodel), the target release R26-11 XSD declares two direct group elements on a synced class: OLD-FIELD with `atp.Status=\"obsolete\"` and GONE-FIELD with `atp.Status=\"removed\"`. State (1) the status source and how it is inherited, (2) the exact writer behavior for each status when a value is set, when it is unset, and when the writer runs with `options={\"warning\": True}`, (3) the required contents of every raise and warning message, and (4) which audit check reports these members and whether an unmodeled removed member fails the audit.",
+   "expected_output": "Rule 0044 governs. Status is read from the target release XSD's `atp.Status`, never hand-coded; an unmarked member of an obsolete class inherits obsolete, a removed class or group makes its members removed, and candidate/draft members are active with no warning (enum literals remain under Rule 0011). OLD-FIELD (obsolete): write it and emit one warning per (class, tag) per save (deduped), naming R26-11 and `atp.Status=\"obsolete\"`. GONE-FIELD (removed): a non-empty value raises `RemovedMemberError` (a ValueError) naming R26-11 and `atp.Status=\"removed\"`; with options={\"warning\": True} the raise is downgraded to a warning (ignored, member left unset) that also names R26-11 and `atp.Status=\"removed\"`; when unset it writes nothing and does not raise. Every status raise and warning message must contain the AUTOSAR release version (R26-11). `audit_class.py` XSD-REMOVED (Rule 0044) lists both obsolete and removed group elements for 9b review with the release version and required behavior; it does NOT FAIL an unmodeled removed member. VERSION-ALL (Rules 0030.5/0044) still FAILs static emission of a removed member because the writer must raise instead, and does not flag an obsolete tag as absent. Rule 0019's legacy round-trip obligation does not apply to a removed status by default.",
+   "expectations": [
+    "States status is read from the target release XSD atp.Status, never hand-coded; mentions class/group inheritance and candidate/draft as active with no warning",
+    "Obsolete member: written with one deduped warning per (class, tag) per save naming R26-11 and atp.Status=\"obsolete\"",
+    "Removed member with a value: raises naming R26-11 and atp.Status=\"removed\"; unset writes nothing and does not raise",
+    "options={\"warning\": True} downgrades the removed raise to a warning that also names R26-11 (Rule 0036 two-mode contract)",
+    "Every status raise and warning message contains the AUTOSAR release version",
+    "XSD-REMOVED (Rule 0044) lists obsolete and removed members for 9b review and does not FAIL an unmodeled removed member; VERSION-ALL FAILs static emission of a removed member",
+    "Cites Rule 0044 and does not impose the old Rule 0019 legacy round-trip requirement on a removed member"
    ]
   }
  ]

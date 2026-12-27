@@ -17,12 +17,14 @@ from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import (
     ReferenceValue,
     StringValue,
 )
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     ApplicationErrorMapping,
     ClientServerArrayTypeMapping,
     ClientServerRecordTypeMapping,
     ClientServerToSignalGroupMapping,
 )
+from armodel.models.M2.MSR.AsamHdo.SpecialData import Sdg
 from armodel.writer.base.arxml_writer import ARXMLWriter
 
 
@@ -31,6 +33,34 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
         if type(self) is BaseARXMLWriterLegacy:
             raise TypeError("BaseARXMLWriterLegacy is an abstract class.")
         super().__init__(options)
+
+    def writeIdentifiable(self, element: ET.Element, identifiable: Identifiable, write_variation_point: bool = True):
+        """
+        Writer for AUTOSAR versions:
+          - R2.0, R2.1.18, R2.1.20, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3
+        """
+        self.writeARObject(element, identifiable)
+        self.setShortName(element, identifiable.getShortName())
+        self.setShortNameFragments(element, "SHORT-NAME-FRAGMENTS", identifiable.getShortNameFragments())
+        long_name_value = identifiable.getLongName()
+        if long_name_value is not None:
+            self.setMultilanguageLongName(element, "LONG-NAME", long_name_value)
+        self.writeIdentifiableLevel(element, identifiable, write_variation_point=write_variation_point)
+
+    def writeSdgCaption(self, element: ET.Element, sdg: Sdg):
+        """
+        Writer for AUTOSAR versions:
+          - R2.0, R2.1.18, R2.1.20, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3
+        """
+        caption = sdg.getSdgCaption()
+        if caption is not None:
+            child_element = ET.SubElement(element, "SDG-CAPTION")
+            self.writeARObject(child_element, caption)
+            self.setShortName(child_element, caption.getShortName())
+            self.setShortNameFragments(child_element, "SHORT-NAME-FRAGMENTS", caption.getShortNameFragments())
+            long_name_value = caption.getLongName()
+            if long_name_value is not None:
+                self.setMultilanguageLongName(child_element, "LONG-NAME", long_name_value)
 
     def writeConfigReferenceValue(self, element: ET.Element, config_reference_value: ConfigReferenceValue):
         """Write the R3.2.3 abstract ConfigReferenceValue members (S/T, DEFINITION-REF without a forced DEST attribute)."""
@@ -159,7 +189,7 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
     def writeClientServerToSignalGroupMapping(self, element: ET.Element, mapping: ClientServerToSignalGroupMapping):
         """
         Writer for AUTOSAR versions:
-          - R2.1.20, R3.0.0, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3
+          - R2.1.18, R2.1.20, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3
         """
         if mapping is not None:
             child_element = ET.SubElement(element, "CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING")
@@ -205,7 +235,7 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
     def writeApplicationErrorMapping(self, element: ET.Element, mapping: ApplicationErrorMapping):
         """
         Writer for AUTOSAR versions:
-          - R2.1.20, R3.0.0, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3
+          - R2.1.18, R2.1.20, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3
         """
         if mapping is not None:
             wrapper = ET.SubElement(element, "APPLICATION-ERRORS")

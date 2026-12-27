@@ -208,7 +208,10 @@ class TestXsdIndexOnSyntheticSchemas:
         index = MODULE._xsd_index()
         assert set(index["releases"]) == {"R23-11", "R4.3.1"}
         entry = index["schemas"]["src/armodel/validation/schemas/R23-11/AUTOSAR.xsd"]
-        assert entry["groups"] == {"AR-OBJECT": {"active": [], "removed": []}, "SW-RECORD-LAYOUT-V": {"active": ["SHORT-LABEL"], "removed": [["CATEGORY", "category", 8]]}}
+        assert entry["groups"] == {
+            "AR-OBJECT": {"active": [], "removed": [], "obsolete": []},
+            "SW-RECORD-LAYOUT-V": {"active": ["SHORT-LABEL"], "removed": [["CATEGORY", "category", 8]], "obsolete": []},
+        }
         assert entry["types"] == {"SW-RECORD-LAYOUT-V": {"refs": ["AR-OBJECT", "SW-RECORD-LAYOUT-V"]}}
         assert entry["declared"] == ["AR-OBJECT", "CATEGORY", "ECUC-CONTAINER-VALUE", "SHORT-LABEL", "SW-RECORD-LAYOUT-V"]
 
@@ -224,6 +227,27 @@ class TestXsdIndexOnSyntheticSchemas:
         assert MODULE._group_declares("R23-11", "SwRecordLayoutV", "CATEGORY") == "declares"  # a removed member is still declared
         assert MODULE._group_declares("R23-11", "SwRecordLayoutV", "LONG-NAME") == "lacks"
         assert MODULE._group_declares("R23-11", "NoSuchClass", "CATEGORY") == "unmapped"
+
+    def test_obsolete_and_removed_elements_are_split_from_active(self):
+        text = (
+            '<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">\n'
+            '<xsd:group name="FOO"><xsd:sequence>\n'
+            '<xsd:element name="ACTIVE" type="xsd:string"/>\n'
+            '<xsd:element name="OLD" type="xsd:string"><xsd:annotation>\n'
+            '<xsd:appinfo>atp.Status="obsolete"</xsd:appinfo>\n'
+            '<xsd:appinfo>mmt.qualifiedName="Foo.old"</xsd:appinfo>\n'
+            "</xsd:annotation></xsd:element>\n"
+            '<xsd:element name="GONE" type="xsd:string"><xsd:annotation>\n'
+            '<xsd:appinfo>atp.Status="removed"</xsd:appinfo>\n'
+            '<xsd:appinfo>mmt.qualifiedName="Foo.gone"</xsd:appinfo>\n'
+            "</xsd:annotation></xsd:element>\n"
+            "</xsd:sequence></xsd:group>\n"
+            "</xsd:schema>\n"
+        )
+        group = MODULE._xsd_index_in(text)["groups"]["FOO"]
+        assert group["active"] == ["ACTIVE"]
+        assert [(item[0], item[1]) for item in group["obsolete"]] == [("OLD", "old")]
+        assert [(item[0], item[1]) for item in group["removed"]] == [("GONE", "gone")]
 
     def test_the_index_is_persisted_per_schema_file(self, sandbox):
         MODULE._xsd_index()
