@@ -10,6 +10,7 @@ from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeploymen
     Ipv6Rule,
     PayloadBytePatternRule,
     PayloadBytePatternRulePart,
+    SomeipProtocolRule,
     TcpRule,
     TransportLayerRule,
     UdpRule,
@@ -189,3 +190,19 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
             self.writeARObject(element, part)
             self.setChildElementOptionalPositiveInteger(element, "OFFSET", part.getOffset())
             self.setChildElementOptionalPositiveInteger(element, "VALUE", part.getValue())
+
+    def writeSomeipProtocolRule(self, element: ET.Element, rule: Optional[SomeipProtocolRule]):
+        """
+        Writer for AUTOSAR versions:
+          - R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        if rule is not None:
+            self.writeARObject(element, rule)
+            self.setChildElementOptionalPositiveInteger(element, "CLIENT-ID", rule.getClientId())
+            self.setChildElementOptionalBooleanValue(element, "LENGTH-VERIFICATION", rule.getLengthVerification())
+            self.setChildElementOptionalPositiveInteger(element, "MAJOR-VERSION", rule.getMajorVersion())
+            self.setChildElementOptionalPositiveInteger(element, "MESSAGE-TYPE", rule.getMessageType())
+            self.setChildElementOptionalPositiveInteger(element, "METHOD-ID", rule.getMethodId())
+            self.setChildElementOptionalPositiveInteger(element, "PROTOCOL-VERSION", rule.getProtocolVersion())
+            self.setChildElementOptionalPositiveInteger(element, "RETURN-CODE", rule.getReturnCode())
+            self.setChildElementOptionalPositiveInteger(element, "SERVICE-INTERFACE-ID", rule.getServiceInterfaceId())

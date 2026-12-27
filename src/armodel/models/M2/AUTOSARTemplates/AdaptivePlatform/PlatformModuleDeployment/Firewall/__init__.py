@@ -815,29 +815,30 @@ class PayloadBytePatternRule(ARObject):
 
 
 class SomeipProtocolRule(ARObject):
-    """Configuration of SOME/IP firewall rules Tags: atp.Status=candidate"""
+    """Configuration of SOME/IP firewall rules"""
 
     # SomeipProtocolRule method parity checklist:
-    # Spec: AUTOSAR_AP_TPS_PlatformModuleDeployment (AdaptivePlatform), class SomeipProtocolRule, AUTOSAR_00052.xsd line 110084 (XSD-only; no own table in repo corpus)
-    # XSD verified: AUTOSAR_00052.xsd
+    # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.114, p.723
+    # Spec verified: R26-11
+    # Releases: R22-11 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getClientId             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setClientId             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getLengthVerification   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setLengthVerification   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMajorVersion         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setMajorVersion         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMessageType          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setMessageType          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMethodId             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setMethodId             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getProtocolVersion      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setProtocolVersion      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getReturnCode           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setReturnCode           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getServiceInterfaceId   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setServiceInterfaceId   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getClientId             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setClientId             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getLengthVerification   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setLengthVerification   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMajorVersion         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setMajorVersion         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMessageType          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setMessageType          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMethodId             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setMethodId             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getProtocolVersion      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setProtocolVersion      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getReturnCode           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setReturnCode           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getServiceInterfaceId   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setServiceInterfaceId   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
@@ -848,7 +849,7 @@ class SomeipProtocolRule(ARObject):
         # Defines whether length verification is performed or not.
         self.lengthVerification: Optional[Boolean] = None
 
-        # Filter for SOME/IP messages in which the majorVersion  in the SOME/IP header matches.
+        # Filter for SOME/IP messages in which the majorVersion in the SOME/IP header matches.
         self.majorVersion: Optional[PositiveInteger] = None
 
         # Filter for SOME/IP messages in which the messageType in the SOME/IP header matches.
@@ -857,10 +858,10 @@ class SomeipProtocolRule(ARObject):
         # Filter for SOME/IP messages in which the methodId in the SOME/IP header matches.
         self.methodId: Optional[PositiveInteger] = None
 
-        # Filter for SOME/IP messages in which the protocolVersion  in the SOME/IP header matches.
+        # Filter for SOME/IP messages in which the protocolVersion in the SOME/IP header matches.
         self.protocolVersion: Optional[PositiveInteger] = None
 
-        # Filter for SOME/IP messages in which the returnCode  in the SOME/IP header matches.
+        # Filter for SOME/IP messages in which the returnCode in the SOME/IP header matches.
         self.returnCode: Optional[PositiveInteger] = None
 
         # Filter for SOME/IP messages in which the serviceInterfaceId in the SOME/IP header matches.
@@ -893,12 +894,12 @@ class SomeipProtocolRule(ARObject):
         return self
 
     def getMajorVersion(self) -> Optional[PositiveInteger]:
-        """Filter for SOME/IP messages in which the majorVersion  in the SOME/IP header matches."""
+        """Filter for SOME/IP messages in which the majorVersion in the SOME/IP header matches."""
         return self.majorVersion
 
     def setMajorVersion(self, value: Optional[PositiveInteger]) -> "SomeipProtocolRule":
         """
-        Filter for SOME/IP messages in which the majorVersion  in the SOME/IP header matches.
+        Filter for SOME/IP messages in which the majorVersion in the SOME/IP header matches.
         A None value is a no-op and does not overwrite an existing majorVersion.
         """
         if value is not None:
@@ -932,12 +933,12 @@ class SomeipProtocolRule(ARObject):
         return self
 
     def getProtocolVersion(self) -> Optional[PositiveInteger]:
-        """Filter for SOME/IP messages in which the protocolVersion  in the SOME/IP header matches."""
+        """Filter for SOME/IP messages in which the protocolVersion in the SOME/IP header matches."""
         return self.protocolVersion
 
     def setProtocolVersion(self, value: Optional[PositiveInteger]) -> "SomeipProtocolRule":
         """
-        Filter for SOME/IP messages in which the protocolVersion  in the SOME/IP header matches.
+        Filter for SOME/IP messages in which the protocolVersion in the SOME/IP header matches.
         A None value is a no-op and does not overwrite an existing protocolVersion.
         """
         if value is not None:
@@ -945,12 +946,12 @@ class SomeipProtocolRule(ARObject):
         return self
 
     def getReturnCode(self) -> Optional[PositiveInteger]:
-        """Filter for SOME/IP messages in which the returnCode  in the SOME/IP header matches."""
+        """Filter for SOME/IP messages in which the returnCode in the SOME/IP header matches."""
         return self.returnCode
 
     def setReturnCode(self, value: Optional[PositiveInteger]) -> "SomeipProtocolRule":
         """
-        Filter for SOME/IP messages in which the returnCode  in the SOME/IP header matches.
+        Filter for SOME/IP messages in which the returnCode in the SOME/IP header matches.
         A None value is a no-op and does not overwrite an existing returnCode.
         """
         if value is not None:

@@ -10411,16 +10411,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.notImplemented("Unsupported PayloadBytePatternRulePart in releases before R22-11")
 
     def writeSomeipProtocolRule(self, element: ET.Element, rule: Optional[SomeipProtocolRule]):
-        if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalPositiveInteger(element, "CLIENT-ID", rule.getClientId())
-            self.setChildElementOptionalBooleanValue(element, "LENGTH-VERIFICATION", rule.getLengthVerification())
-            self.setChildElementOptionalPositiveInteger(element, "MAJOR-VERSION", rule.getMajorVersion())
-            self.setChildElementOptionalPositiveInteger(element, "MESSAGE-TYPE", rule.getMessageType())
-            self.setChildElementOptionalPositiveInteger(element, "METHOD-ID", rule.getMethodId())
-            self.setChildElementOptionalPositiveInteger(element, "PROTOCOL-VERSION", rule.getProtocolVersion())
-            self.setChildElementOptionalPositiveInteger(element, "RETURN-CODE", rule.getReturnCode())
-            self.setChildElementOptionalPositiveInteger(element, "SERVICE-INTERFACE-ID", rule.getServiceInterfaceId())
+        self.notImplemented("Unsupported SomeipProtocolRule in releases before R22-11")
 
     def writeSomeipSdRule(self, element: ET.Element, rule: Optional[SomeipSdRule]):
         if rule is not None:

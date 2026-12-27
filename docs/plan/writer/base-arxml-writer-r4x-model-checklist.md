@@ -1687,7 +1687,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `SOCKET-CONNECTION-IPDU-IDENTIFIER-SET` | `writeSocketConnectionIpduIdentifierSet()` | `SocketConnectionIpduIdentifierSet` | R23-11 | R19-11 | correct |
 | `SOFTWARE-CLUSTER-DOIP-DIAGNOSTIC-ADDRESS` | `writeSoftwareClusterDoipDiagnosticAddress()` | `SoftwareClusterDoipDiagnosticAddress` | R22-11 | 4.3.1 | correct |
 | `SOFTWARE-CONTEXT` | `writeSoftwareContext()` | `SoftwareContext` | R23-11 | 2.0 | correct |
-| `CLIENT-ID`, `LENGTH-VERIFICATION`, `MAJOR-VERSION`, `MESSAGE-TYPE`, `METHOD-ID`, `PROTOCOL-VERSION`, `RETURN-CODE`, `SERVICE-INTERFACE-ID` | `writeSomeipProtocolRule()` | `SomeipProtocolRule` | R23-11 | 2.0 | correct |
+| `CLIENT-ID`, `LENGTH-VERIFICATION`, `MAJOR-VERSION`, `MESSAGE-TYPE`, `METHOD-ID`, `PROTOCOL-VERSION`, `RETURN-CODE`, `SERVICE-INTERFACE-ID` | `writeSomeipProtocolRule()` | `SomeipProtocolRule` | R26-11 | 2.0 | correct |
 | `SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG` | `writeSomeipSdClientEventGroupTimingConfig()` | `SomeipSdClientEventGroupTimingConfig` | R23-11 | 4.3.1 | correct |
 | `SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG` | `writeSomeipSdClientServiceInstanceConfig()` | `SomeipSdClientServiceInstanceConfig` | R23-11 | 4.3.1 | correct |
 | `ENTRY-TYPE`, `EVENT-GROUP-ID`, `MAX-MAJOR-VERSION`, `MAX-MINOR-VERSION`, `MIN-MAJOR-VERSION`, `MIN-MINOR-VERSION`, `SERVICE-INSTANCE-ID`, `SERVICE-INTERFACE-ID` | `writeSomeipSdRule()` | `SomeipSdRule` | R23-11 | 4.3.1 | correct |
