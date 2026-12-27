@@ -271,6 +271,7 @@ class ApplicationDataPrototypeInSystemInstanceRef(AtpInstanceRef):
     # ApplicationDataPrototypeInSystemInstanceRef method parity checklist:
     # Spec: R4.3.1/AUTOSAR_TPS_SystemTemplate.pdf, Table B.6, p.613 (R4.3.1)
     # Spec verified: R4.3.1
+    # Releases: R4.3.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1
     # [x] getBaseRef                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1

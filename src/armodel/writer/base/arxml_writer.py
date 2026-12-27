@@ -2541,17 +2541,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalRefType(child_element, "TARGET-SWC-SERVICE-DEPENDENCY-REF", iref.getTargetSwcServiceDependencyRef())
 
     def writeApplicationDataPrototypeInSystemInstanceRef(self, element: ET.Element, iref: ApplicationDataPrototypeInSystemInstanceRef):
-        if iref is not None:
-            child_element = ET.SubElement(element, "APPLICATION-DATA-PROTOTYPE-IREF")
-            self.writeARObject(child_element, iref)
-            self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPOSITION-REF", iref.getContextCompositionRef())
-            for ref in iref.getContextComponentRefs():
-                self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPONENT-REF", ref)
-            self.setChildElementOptionalRefType(child_element, "CONTEXT-PORT-REF", iref.getContextPortRef())
-            self.setChildElementOptionalRefType(child_element, "ROOT-DATA-PROTOTYPE-REF", iref.getRootDataPrototypeRef())
-            for ref in iref.getContextDataPrototypeRefs():
-                self.setChildElementOptionalRefType(child_element, "CONTEXT-DATA-PROTOTYPE-REF", ref)
-            self.setChildElementOptionalRefType(child_element, "TARGET-DATA-PROTOTYPE-REF", iref.getTargetDataPrototypeRef())
+        self.notImplemented("Unsupported ApplicationDataPrototypeInSystemInstanceRef in release <%s>" % self._release_label())
 
     def writeAbstractEvent(self, element: ET.Element, event: AbstractEvent):
         self.writeIdentifiable(element, event)
