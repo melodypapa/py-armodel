@@ -14368,6 +14368,7 @@ class ARXMLParser(AbstractARXMLParser):
             pin_group.setHwPinGroupContent(content)
 
     def readHwPinGroupContent(self, element: ET.Element, content: HwPinGroupContent):
+        self.readARObject(element, content)
         for child_element in self.findall(element, "*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "HW-PIN":
