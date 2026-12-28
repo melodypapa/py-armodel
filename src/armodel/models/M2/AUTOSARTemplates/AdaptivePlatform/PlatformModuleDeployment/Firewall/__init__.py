@@ -1659,236 +1659,193 @@ class DdsRule(ARObject):
 
 
 class FirewallRule(ARElement):
-    """Firewall Rule that defines the control information in individual packets."""
+    """Firewall Rule that defines the control information in individual packets. Tags: atp.recommendedPackage=FirewallRules"""
 
     # FirewallRule method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 6.236, p.585 (R23-11)
+    # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.101, p.715
+    # Spec verified: R26-11
+    # Releases: R22-11 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # (markdown-minimal deviation: the 8 rule member classes carry no Class table in the
-    #  PDF/markdown corpus — DataLinkLayerRule/DdsRule synced markdown-minimal,
-    #  PayloadBytePatternRule (incl. its PayloadBytePatternRulePart part type),
-    #  SomeipProtocolRule, SomeipSdRule and DoIpRule synced XSD-only, the other 2
-    #  (NetworkLayerRule/TransportLayerRule) remain abstract aggregation placeholders;
-    #  full member attribute defs remain a deviation)
-    # [x] __init__                     [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
-    # [x] getBucketSize                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setBucketSize                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDataLinkLayerRule         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDataLinkLayerRule         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDdsRule                   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDdsRule                   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDoIpRule                  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDoIpRule                  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getNetworkLayerRule          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setNetworkLayerRule          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] addPayloadBytePatternRule    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getPayloadBytePatternRules   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getRefillAmount              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setRefillAmount              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSomeipRule                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSomeipRule                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSomeipSdRule              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSomeipSdRule              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getTransportLayerRule        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setTransportLayerRule        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getBucketSize                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setBucketSize                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDataLinkLayerRule         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDataLinkLayerRule         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDdsRule                   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDdsRule                   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDoIpRule                  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDoIpRule                  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getNetworkLayerRule          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setNetworkLayerRule          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] addPayloadBytePatternRule    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getPayloadBytePatternRules   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] getRefillAmount              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setRefillAmount              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSomeipRule                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSomeipRule                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSomeipSdRule              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSomeipSdRule              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getTransportLayerRule        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setTransportLayerRule        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self, parent, short_name: str):
         super().__init__(parent, short_name)
 
-        # This attribute defines the capacity of the queue for rate limitation (leaky-bucket Algorithm). Tags: atp.Status=candidate
+        # This attribute defines the capacity of the queue for rate limitation (leaky-bucket Algorithm).
         self.bucketSize: Optional[PositiveInteger] = None
 
-        # Configuration of rules on the Data Link Layer Tags: atp.Status=candidate
+        # Configuration of rules on the Data Link Layer Tags: atp.Splitkey=dataLinkLayerRule
         self.dataLinkLayerRule: Optional[DataLinkLayerRule] = None
 
-        # Configuration of firewall rules for DDS. Tags: atp.Status=candidate
+        # Configuration of firewall rules for DDS. Tags: atp.Splitkey=ddsRule
         self.ddsRule: Optional[DdsRule] = None
 
-        # Configuration of firewall rules for DoIP messages Tags: atp.Status=candidate
+        # Configuration of firewall rules for DoIP messages Tags: atp.Splitkey=doIpRule
         self.doIpRule: Optional[DoIpRule] = None
 
-        # Configuration of rules on the Network Layer Tags: atp.Status=candidate
+        # Configuration of rules on the Network Layer Tags: atp.Splitkey=networkLayerRule
         self.networkLayerRule: Optional[NetworkLayerRule] = None
 
-        # Configuration of generic firewall rules Tags: atp.Status=candidate
+        # Configuration of generic firewall rules Tags: atp.Splitkey=payloadBytePatternRule
         self.payloadBytePatternRules: List[PayloadBytePatternRule] = []
 
-        # This attribute defines the output rate that describes how many packets leave the queue per second (leaky-bucket Algorithm). Tags: atp.Status=candidate
+        # This attribute defines the output rate that describes how many packets leave the queue per second (leaky-bucket Algorithm).
         self.refillAmount: Optional[PositiveInteger] = None
 
-        # Configuration of firewall rules for SOME/IP messages Tags: atp.Status=candidate
+        # Configuration of firewall rules for SOME/IP messages Tags: atp.Splitkey=someipRule
         self.someipRule: Optional[SomeipProtocolRule] = None
 
-        # Configuration of firewall rules for SOME/IP Service Discovery messages Tags: atp.Status=candidate
+        # Configuration of firewall rules for SOME/IP Service Discovery messages Tags: atp.Splitkey=someipSdRule
         self.someipSdRule: Optional[SomeipSdRule] = None
 
-        # Configuration of rules on the Transport Layer Tags: atp.Status=candidate
+        # Configuration of rules on the Transport Layer Tags: atp.Splitkey=transportLayerRule
         self.transportLayerRule: Optional[TransportLayerRule] = None
 
     def getBucketSize(self) -> Optional[PositiveInteger]:
-        """
-        This attribute defines the capacity of the queue for rate limitation (leaky-bucket Algorithm).
-        """
+        """This attribute defines the capacity of the queue for rate limitation (leaky-bucket Algorithm)."""
         return self.bucketSize
 
-    def setBucketSize(self, value: Optional[PositiveInteger]):
+    def setBucketSize(self, value: Optional[PositiveInteger]) -> "FirewallRule":
         """
-        Sets the bucketSize value.
-
-        Returns:
-            self for method chaining
+        This attribute defines the capacity of the queue for rate limitation (leaky-bucket Algorithm).
+        A None value is a no-op and does not overwrite an existing bucketSize.
         """
         if value is not None:
             self.bucketSize = value
         return self
 
     def getDataLinkLayerRule(self) -> Optional[DataLinkLayerRule]:
-        """
-        Configuration of rules on the Data Link Layer
-        """
+        """Configuration of rules on the Data Link Layer Tags: atp.Splitkey=dataLinkLayerRule"""
         return self.dataLinkLayerRule
 
-    def setDataLinkLayerRule(self, value: Optional[DataLinkLayerRule]):
+    def setDataLinkLayerRule(self, value: Optional[DataLinkLayerRule]) -> "FirewallRule":
         """
-        Sets the dataLinkLayerRule aggregation.
-
-        Returns:
-            self for method chaining
+        Configuration of rules on the Data Link Layer Tags: atp.Splitkey=dataLinkLayerRule
+        A None value is a no-op and does not overwrite an existing dataLinkLayerRule.
         """
         if value is not None:
             self.dataLinkLayerRule = value
         return self
 
     def getDdsRule(self) -> Optional[DdsRule]:
-        """
-        Configuration of firewall rules for DDS.
-        """
+        """Configuration of firewall rules for DDS. Tags: atp.Splitkey=ddsRule"""
         return self.ddsRule
 
-    def setDdsRule(self, value: Optional[DdsRule]):
+    def setDdsRule(self, value: Optional[DdsRule]) -> "FirewallRule":
         """
-        Sets the ddsRule aggregation.
-
-        Returns:
-            self for method chaining
+        Configuration of firewall rules for DDS. Tags: atp.Splitkey=ddsRule
+        A None value is a no-op and does not overwrite an existing ddsRule.
         """
         if value is not None:
             self.ddsRule = value
         return self
 
     def getDoIpRule(self) -> Optional[DoIpRule]:
-        """
-        Configuration of firewall rules for DoIP messages
-        """
+        """Configuration of firewall rules for DoIP messages Tags: atp.Splitkey=doIpRule"""
         return self.doIpRule
 
-    def setDoIpRule(self, value: Optional[DoIpRule]):
+    def setDoIpRule(self, value: Optional[DoIpRule]) -> "FirewallRule":
         """
-        Sets the doIpRule aggregation.
-
-        Returns:
-            self for method chaining
+        Configuration of firewall rules for DoIP messages Tags: atp.Splitkey=doIpRule
+        A None value is a no-op and does not overwrite an existing doIpRule.
         """
         if value is not None:
             self.doIpRule = value
         return self
 
     def getNetworkLayerRule(self) -> Optional[NetworkLayerRule]:
-        """
-        Configuration of rules on the Network Layer
-        """
+        """Configuration of rules on the Network Layer Tags: atp.Splitkey=networkLayerRule"""
         return self.networkLayerRule
 
-    def setNetworkLayerRule(self, value: Optional[NetworkLayerRule]):
+    def setNetworkLayerRule(self, value: Optional[NetworkLayerRule]) -> "FirewallRule":
         """
-        Sets the networkLayerRule aggregation.
-
-        Returns:
-            self for method chaining
+        Configuration of rules on the Network Layer Tags: atp.Splitkey=networkLayerRule
+        A None value is a no-op and does not overwrite an existing networkLayerRule.
         """
         if value is not None:
             self.networkLayerRule = value
         return self
 
-    def addPayloadBytePatternRule(self, value: PayloadBytePatternRule):
+    def addPayloadBytePatternRule(self, value: Optional[PayloadBytePatternRule]) -> "FirewallRule":
         """
-        Configuration of generic firewall rules
-
-        Returns:
-            self for method chaining
+        Configuration of generic firewall rules Tags: atp.Splitkey=payloadBytePatternRule
+        A None value is a no-op and does not overwrite an existing payloadBytePatternRule.
         """
-        self.payloadBytePatternRules.append(value)
+        if value is not None:
+            self.payloadBytePatternRules.append(value)
         return self
 
     def getPayloadBytePatternRules(self) -> List[PayloadBytePatternRule]:
-        """
-        Configuration of generic firewall rules
-        """
+        """Configuration of generic firewall rules Tags: atp.Splitkey=payloadBytePatternRule"""
         return self.payloadBytePatternRules
 
     def getRefillAmount(self) -> Optional[PositiveInteger]:
-        """
-        This attribute defines the output rate that describes how many packets leave the queue per second (leaky-bucket Algorithm).
-        """
+        """This attribute defines the output rate that describes how many packets leave the queue per second (leaky-bucket Algorithm)."""
         return self.refillAmount
 
-    def setRefillAmount(self, value: Optional[PositiveInteger]):
+    def setRefillAmount(self, value: Optional[PositiveInteger]) -> "FirewallRule":
         """
-        Sets the refillAmount value.
-
-        Returns:
-            self for method chaining
+        This attribute defines the output rate that describes how many packets leave the queue per second (leaky-bucket Algorithm).
+        A None value is a no-op and does not overwrite an existing refillAmount.
         """
         if value is not None:
             self.refillAmount = value
         return self
 
     def getSomeipRule(self) -> Optional[SomeipProtocolRule]:
-        """
-        Configuration of firewall rules for SOME/IP messages
-        """
+        """Configuration of firewall rules for SOME/IP messages Tags: atp.Splitkey=someipRule"""
         return self.someipRule
 
-    def setSomeipRule(self, value: Optional[SomeipProtocolRule]):
+    def setSomeipRule(self, value: Optional[SomeipProtocolRule]) -> "FirewallRule":
         """
-        Sets the someipRule aggregation.
-
-        Returns:
-            self for method chaining
+        Configuration of firewall rules for SOME/IP messages Tags: atp.Splitkey=someipRule
+        A None value is a no-op and does not overwrite an existing someipRule.
         """
         if value is not None:
             self.someipRule = value
         return self
 
     def getSomeipSdRule(self) -> Optional[SomeipSdRule]:
-        """
-        Configuration of firewall rules for SOME/IP Service Discovery messages
-        """
+        """Configuration of firewall rules for SOME/IP Service Discovery messages Tags: atp.Splitkey=someipSdRule"""
         return self.someipSdRule
 
-    def setSomeipSdRule(self, value: Optional[SomeipSdRule]):
+    def setSomeipSdRule(self, value: Optional[SomeipSdRule]) -> "FirewallRule":
         """
-        Sets the someipSdRule aggregation.
-
-        Returns:
-            self for method chaining
+        Configuration of firewall rules for SOME/IP Service Discovery messages Tags: atp.Splitkey=someipSdRule
+        A None value is a no-op and does not overwrite an existing someipSdRule.
         """
         if value is not None:
             self.someipSdRule = value
         return self
 
     def getTransportLayerRule(self) -> Optional[TransportLayerRule]:
-        """
-        Configuration of rules on the Transport Layer
-        """
+        """Configuration of rules on the Transport Layer Tags: atp.Splitkey=transportLayerRule"""
         return self.transportLayerRule
 
-    def setTransportLayerRule(self, value: Optional[TransportLayerRule]):
+    def setTransportLayerRule(self, value: Optional[TransportLayerRule]) -> "FirewallRule":
         """
-        Sets the transportLayerRule aggregation.
-
-        Returns:
-            self for method chaining
+        Configuration of rules on the Transport Layer Tags: atp.Splitkey=transportLayerRule
+        A None value is a no-op and does not overwrite an existing transportLayerRule.
         """
         if value is not None:
             self.transportLayerRule = value

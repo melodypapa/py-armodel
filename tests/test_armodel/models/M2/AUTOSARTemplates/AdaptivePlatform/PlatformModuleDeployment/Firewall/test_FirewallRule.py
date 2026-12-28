@@ -114,7 +114,23 @@ class TestFirewallRule:
         assert obj.getPayloadBytePatternRules() == [rule1, rule2]
 
     def test_class_docstring_is_spec_note_verbatim(self):
-        assert FirewallRule.__doc__ == "Firewall Rule that defines the control information in individual packets."
+        assert FirewallRule.__doc__ == "Firewall Rule that defines the control information in individual packets. Tags: atp.recommendedPackage=FirewallRules"
+
+    def test_member_docstrings_carry_spec_tags_verbatim(self):
+        expected = {
+            "getBucketSize": "This attribute defines the capacity of the queue for rate limitation (leaky-bucket Algorithm).",
+            "getDataLinkLayerRule": "Configuration of rules on the Data Link Layer Tags: atp.Splitkey=dataLinkLayerRule",
+            "getDdsRule": "Configuration of firewall rules for DDS. Tags: atp.Splitkey=ddsRule",
+            "getDoIpRule": "Configuration of firewall rules for DoIP messages Tags: atp.Splitkey=doIpRule",
+            "getNetworkLayerRule": "Configuration of rules on the Network Layer Tags: atp.Splitkey=networkLayerRule",
+            "getPayloadBytePatternRules": "Configuration of generic firewall rules Tags: atp.Splitkey=payloadBytePatternRule",
+            "getRefillAmount": "This attribute defines the output rate that describes how many packets leave the queue per second (leaky-bucket Algorithm).",
+            "getSomeipRule": "Configuration of firewall rules for SOME/IP messages Tags: atp.Splitkey=someipRule",
+            "getSomeipSdRule": "Configuration of firewall rules for SOME/IP Service Discovery messages Tags: atp.Splitkey=someipSdRule",
+            "getTransportLayerRule": "Configuration of rules on the Transport Layer Tags: atp.Splitkey=transportLayerRule",
+        }
+        for name, note in expected.items():
+            assert getattr(FirewallRule, name).__doc__.strip() == note
 
 
 class TestFirewallRuleReadWrite:
