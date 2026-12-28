@@ -18,7 +18,7 @@ Status: **90/90** completed
 | `ReferenceBase`                         | R23-11         | [x] Done  | 192dfd9467 |
 | `MultilanguageReferrable`               | R23-11         | [x] Done  | 7c7157a02b |
 | `HwPin`                                 | R23-11         | [x] Done  | ff5b0e0865 |
-| `HwPinGroup`                            | R23-11         | [x] Done  | 13ea807cbe |
+| `HwPinGroup`                            | R26-11         | [x] Done  | 13ea807cbe |
 | `HwType`                                | R23-11         | [x] Done  | 80b2b9dd8a |
 | `HwElement`                             | R23-11         | [x] Done  | a5a77d03fb |
 | `FirewallRule`                          | R23-11         | [x] Done* | 00d011d4ad |
@@ -32,7 +32,7 @@ Status: **90/90** completed
 | `Identifiable`                          | R23-11         | [x] Done  | c17bfbf60f |
 | `CollectableElement`                    | R23-11         | [x] Done  | 3b31b7c402 |
 | `PackageableElement`                    | R23-11         | [x] Done  | bb032ddd55 |
-| `ARPackage`                             | R23-11         | [x] Done  | 360648178f |
+| `ARPackage`                             | R23-11         | [x] Done  | 92542a5907 |
 | `AUTOSAR`                               | R23-11         | [x] Done  | 74f4d3c80a |
 | `FileInfoComment`                       | R23-11         | [x] Done  | c62e1c8943 |
 | `AutoCollectEnum`                       | R23-11         | [x] Done  | 75f4005552 |
@@ -173,8 +173,8 @@ Status: **95/95** completed
 | `MimeTypeString`                       | R23-11         | [x] Done  | 01cc23df4e |
 | `Url`                                  | R26-11         | [x] Done  | 2c9ac2f8de |
 | `Br`                                   | R23-11         | [x] Done  | c2a85e6f8f |
-| `Std`                                  | R23-11         | [x] Done* | c53a240809 |
-| `Xdoc`                                 | R23-11         | [x] Done  | 294c8aae2c |
+| `Std`                                  | R23-11         | [x] Done* | 701ec32dc1 |
+| `Xdoc`                                 | R23-11         | [x] Done  | 701ec32dc1 |
 | `Xfile`                                | R23-11         | [x] Done  | 7038ce5574 |
 | `XrefTarget`                           | R23-11         | [x] Done  | 8c9df6638a |
 | `ResolutionPolicyEnum`                 | R23-11         | [x] Done  | f0a7460898 |
@@ -283,7 +283,7 @@ Status: **29/29** completed
 | `HardwareTestNeeds`                     | R23-11         | [x] Done | 5c4c0963af |
 | `SupervisedEntityCheckpointNeeds`       | R23-11         | [x] Done | 67640c8035 |
 | `SyncTimeBaseMgrUserNeeds`              | R23-11         | [x] Done | 609f148a93 |
-| `BswMgrNeeds`                           | R23-11         | [x] Done | 73f290c310 |
+| `BswMgrNeeds`                           | R23-11         | [x] Done | 628464ed64 |
 | `CryptoKeyManagementNeeds`              | R23-11         | [x] Done | dc49a71665 |
 | `CryptoServiceJobNeeds`                 | R23-11         | [x] Done | 2ec474677a |
 | `DiagnosticControlNeeds`                | R23-11         | [x] Done | d0a1134e3b |
@@ -885,8 +885,8 @@ Status: **54/59** completed
 | `LLongName`                          | R23-11         | [x] Done     | c09bc8067d |
 | `MixedContentForLongName`            | R23-11         | [x] Done     | fdc7811f86 |
 | `Referrable`                         | R23-11         | [x] Done     | 4e60d3a344 |
-| `ReferrableSubtypesEnum`             | R23-11         | [x] Done     | N/A        |
-| `SdgDef`                             | R23-11         | [x] Done     | N/A        |
+| `ReferrableSubtypesEnum`             | R23-11         | [x] Done     | a097cb3d4f |
+| `SdgDef`                             | R23-11         | [x] Done     | c7d3958065 |
 | `SdgElementWithGid`                  | R23-11         | [x] Done     | f7d552948b |
 | `SdgClass`                           | R23-11         | [ ] Pending* | cfa7402dec |
 | `SdgAttribute`                       | R23-11         | [x] Done     | 41952ae2fd |
@@ -915,13 +915,13 @@ Status: **54/59** completed
 | `StrongRevisionLabelString`          | R23-11         | [x] Done     | 953a92b70d |
 | `SymbolString`                       | R23-11         | [x] Done     | cd5f8c7ace |
 | `UriString`                          | R23-11         | [x] Done     | 932196e6c6 |
-| `VerbatimStringPlain`                | R23-11         | [x] Done     | N/A        |
-| `CseCodeType`                        | R23-11         | [x] Done     | N/A        |
-| `EvaluatedVariantSet`                | R23-11         | [x] Done     | N/A        |
-| `PredefinedVariant`                  | R23-11         | [x] Done     | N/A        |
-| `DocumentationBlock`                 | R23-11         | [x] Done     | N/A        |
-| `MultiLanguageVerbatim`              | R23-11         | [x] Done     | N/A        |
-| `List`                               | R23-11         | [x] Done     | N/A        |
+| `VerbatimStringPlain`                | R23-11         | [x] Done     | afa307b282 |
+| `CseCodeType`                        | R23-11         | [x] Done     | 33e3524e31 |
+| `EvaluatedVariantSet`                | R23-11         | [x] Done     | 2497bb0d7f |
+| `PredefinedVariant`                  | R23-11         | [x] Done     | f3c6350ab5 |
+| `DocumentationBlock`                 | R23-11         | [x] Done     | 7edaa72c74 |
+| `MultiLanguageVerbatim`              | R23-11         | [x] Done     | e3087c471e |
+| `List`                               | R23-11         | [x] Done     | dbf3446b07 |
 | `LabeledList`                        | R23-11         | [x] Done     | 0a6cf6b09d |
 | `LabeledItem`                        | R23-11         | [x] Done     | b414c541ec |
 | `IndentSample`                       | R23-11         | [x] Done     | 6d7514db32 |
@@ -1355,7 +1355,7 @@ Status: **21/78** completed
 
 ## Group27
 
-Status: **2/75** completed
+Status: **3/75** completed
 
 | Class Name                                  | Standard / XSD | Status          | Commit ID  |
 | ------------------------------------------- | -------------- | --------------- | ---------- |
@@ -1372,7 +1372,7 @@ Status: **2/75** completed
 | `EcucReferenceValue`                        | R23-11         | [ ] Pending*    | 5986011aa6 |
 | `EcucInstanceReferenceValue`                | R23-11         | [ ] Pending*    | 9d34a15176 |
 | `HwDescriptionEntity`                       | R23-11         | [ ] Pending*    | 8a55380861 |
-| `HwPinGroupContent`                         | R23-11         | [ ] Pending*    | cb322b20cb |
+| `HwPinGroupContent`                         | R26-11         | [x] Done        | cb322b20cb |
 | `HwElementConnector`                        | R23-11         | [ ] Pending*    | f48bef4731 |
 | `HwPinGroupConnector`                       | R23-11         | [ ] Pending*    | acdd47866a |
 | `HwPinConnector`                            | R23-11         | [ ] Pending*    | 2bf0929ad2 |
