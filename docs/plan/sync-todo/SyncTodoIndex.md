@@ -32,7 +32,7 @@ Status: **90/90** completed
 | `Identifiable`                          | R23-11         | [x] Done  | c17bfbf60f |
 | `CollectableElement`                    | R23-11         | [x] Done  | 3b31b7c402 |
 | `PackageableElement`                    | R23-11         | [x] Done  | bb032ddd55 |
-| `ARPackage`                             | R23-11         | [x] Done  | 92542a5907 |
+| `ARPackage`                             | R23-11         | [x] Done  | 360648178f |
 | `AUTOSAR`                               | R23-11         | [x] Done  | 74f4d3c80a |
 | `FileInfoComment`                       | R23-11         | [x] Done  | c62e1c8943 |
 | `AutoCollectEnum`                       | R23-11         | [x] Done  | 75f4005552 |
@@ -173,8 +173,8 @@ Status: **95/95** completed
 | `MimeTypeString`                       | R23-11         | [x] Done  | 01cc23df4e |
 | `Url`                                  | R26-11         | [x] Done  | 2c9ac2f8de |
 | `Br`                                   | R23-11         | [x] Done  | c2a85e6f8f |
-| `Std`                                  | R23-11         | [x] Done* | 701ec32dc1 |
-| `Xdoc`                                 | R23-11         | [x] Done  | 701ec32dc1 |
+| `Std`                                  | R23-11         | [x] Done* | c53a240809 |
+| `Xdoc`                                 | R23-11         | [x] Done  | 294c8aae2c |
 | `Xfile`                                | R23-11         | [x] Done  | 7038ce5574 |
 | `XrefTarget`                           | R23-11         | [x] Done  | 8c9df6638a |
 | `ResolutionPolicyEnum`                 | R23-11         | [x] Done  | f0a7460898 |
@@ -283,7 +283,7 @@ Status: **29/29** completed
 | `HardwareTestNeeds`                     | R23-11         | [x] Done | 5c4c0963af |
 | `SupervisedEntityCheckpointNeeds`       | R23-11         | [x] Done | 67640c8035 |
 | `SyncTimeBaseMgrUserNeeds`              | R23-11         | [x] Done | 609f148a93 |
-| `BswMgrNeeds`                           | R23-11         | [x] Done | 628464ed64 |
+| `BswMgrNeeds`                           | R23-11         | [x] Done | 73f290c310 |
 | `CryptoKeyManagementNeeds`              | R23-11         | [x] Done | dc49a71665 |
 | `CryptoServiceJobNeeds`                 | R23-11         | [x] Done | 2ec474677a |
 | `DiagnosticControlNeeds`                | R23-11         | [x] Done | d0a1134e3b |
@@ -885,8 +885,8 @@ Status: **54/59** completed
 | `LLongName`                          | R23-11         | [x] Done     | c09bc8067d |
 | `MixedContentForLongName`            | R23-11         | [x] Done     | fdc7811f86 |
 | `Referrable`                         | R23-11         | [x] Done     | 4e60d3a344 |
-| `ReferrableSubtypesEnum`             | R23-11         | [x] Done     | a097cb3d4f |
-| `SdgDef`                             | R23-11         | [x] Done     | c7d3958065 |
+| `ReferrableSubtypesEnum`             | R23-11         | [x] Done     | N/A        |
+| `SdgDef`                             | R23-11         | [x] Done     | N/A        |
 | `SdgElementWithGid`                  | R23-11         | [x] Done     | f7d552948b |
 | `SdgClass`                           | R23-11         | [ ] Pending* | cfa7402dec |
 | `SdgAttribute`                       | R23-11         | [x] Done     | 41952ae2fd |
@@ -915,13 +915,13 @@ Status: **54/59** completed
 | `StrongRevisionLabelString`          | R23-11         | [x] Done     | 953a92b70d |
 | `SymbolString`                       | R23-11         | [x] Done     | cd5f8c7ace |
 | `UriString`                          | R23-11         | [x] Done     | 932196e6c6 |
-| `VerbatimStringPlain`                | R23-11         | [x] Done     | afa307b282 |
-| `CseCodeType`                        | R23-11         | [x] Done     | 33e3524e31 |
-| `EvaluatedVariantSet`                | R23-11         | [x] Done     | 2497bb0d7f |
-| `PredefinedVariant`                  | R23-11         | [x] Done     | f3c6350ab5 |
-| `DocumentationBlock`                 | R23-11         | [x] Done     | 7edaa72c74 |
-| `MultiLanguageVerbatim`              | R23-11         | [x] Done     | e3087c471e |
-| `List`                               | R23-11         | [x] Done     | dbf3446b07 |
+| `VerbatimStringPlain`                | R23-11         | [x] Done     | N/A        |
+| `CseCodeType`                        | R23-11         | [x] Done     | N/A        |
+| `EvaluatedVariantSet`                | R23-11         | [x] Done     | N/A        |
+| `PredefinedVariant`                  | R23-11         | [x] Done     | N/A        |
+| `DocumentationBlock`                 | R23-11         | [x] Done     | N/A        |
+| `MultiLanguageVerbatim`              | R23-11         | [x] Done     | N/A        |
+| `List`                               | R23-11         | [x] Done     | N/A        |
 | `LabeledList`                        | R23-11         | [x] Done     | 0a6cf6b09d |
 | `LabeledItem`                        | R23-11         | [x] Done     | b414c541ec |
 | `IndentSample`                       | R23-11         | [x] Done     | 6d7514db32 |
@@ -2179,66 +2179,67 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **31/59** completed
+Status: **40/60** completed
 
-| Class Name                                             | Standard / XSD    | Status          | Commit ID  |
-| ------------------------------------------------------ | ----------------- | --------------- | ---------- |
-| `ApplicationDataPrototypeInSystemInstanceRef`          | R4.3.1            | [x] Done        | 9743bd6287 |
-| `ApplicationErrorMapping`                              | R4.1.3            | [x] Done        | 9fb6d8b27d |
-| `BswDebugInfo`                                         | R4.1.3            | [x] Done        | 0949c1468b |
-| `CanNmRangeConfig`                                     | R4.1.3            | [x] Done        | 4c00292328 |
-| `CanTpChannelModeType`                                 | R4.3.1            | [x] Done        | e756200e96 |
-| `ClientIdMapping`                                      | R4.1.3            | [x] Done        | d26d125221 |
-| `ClientServerArrayElementMapping`                      | R4.1.3            | [x] Done        | 68ae87bd2c |
-| `ClientServerArrayTypeMapping`                         | R4.1.3            | [x] Done        | 68ae87bd2c |
-| `ClientServerCompositeTypeMapping`                     | R4.1.3            | [x] Done        | 68ae87bd2c |
-| `ClientServerPrimitiveTypeMapping`                     | R4.1.3            | [x] Done        | 6477d66faf |
-| `ClientServerRecordElementMapping`                     | R4.1.3            | [x] Done        | 68ae87bd2c |
-| `ClientServerRecordTypeMapping`                        | R4.1.3            | [x] Done        | 68ae87bd2c |
-| `ClientServerToSignalGroupMapping`                     | R4.1.3            | [x] Done        | 4e623c2775 |
-| `ComFindServiceGrant`                                  | AUTOSAR_00051.xsd | [ ] Implemented | e64f43713a |
-| `ComFindServiceGrantDesign`                            | R22-11            | [ ] Implemented | N/A        |
-| `DataPrototypeInSystemRef`                             | R4.3.1            | [ ] Pending     | N/A        |
-| `DataPrototypeWithApplicationDataTypeInSystemRef`      | R4.3.1            | [ ] Pending     | N/A        |
-| `DiagnosticAccessPermissionValidityEnum`               | R4.3.1            | [ ] Pending     | N/A        |
-| `DiagnosticClearEventBehaviorEnum`                     | R4.3.1            | [ ] Pending     | N/A        |
-| `DiagnosticDataCaptureEnum`                            | R4.3.1            | [ ] Pending     | N/A        |
-| `DiagnosticDataChangeTrigger`                          | R4.3.1            | [ ] Pending     | N/A        |
-| `DiagnosticDtcChangeTrigger`                           | R4.3.1            | [ ] Pending     | N/A        |
-| `DiagnosticEcuProps`                                   | R4.3.1            | [ ] Pending     | N/A        |
-| `DiagnosticInitialEventStatusEnum`                     | R4.3.1            | [ ] Pending     | N/A        |
-| `DiagnosticMasterToSlaveEventMappingSet`               | R23-11            | [ ] Pending     | N/A        |
-| `DiagnosticMemoryDestinationMirror`                    | R4.3.1            | [ ] Pending     | N/A        |
-| `DiagnosticResponseOnEventNeeds`                       | R4.3.1            | [ ] Pending     | N/A        |
-| `DiagnosticResponseOnEventTrigger`                     | R4.3.1            | [ ] Pending     | N/A        |
-| `DiagnosticStoreEventSupportEnum`                      | R23-11            | [ ] Pending     | N/A        |
-| `DiscoveryTechnology`                                  | R4.1.3            | [ ] Pending     | N/A        |
-| `DiscoveryTechnologyEnum`                              | R4.1.3            | [ ] Pending     | N/A        |
-| `DltMessageCollectionSet`                              | R23-11            | [ ] Pending     | N/A        |
-| `EcuInstanceProps`                                     | R23-11            | [ ] Pending     | N/A        |
-| `EmptySignalMapping`                                   | R4.1.3            | [x] Done        | 4e623c2775 |
-| `EnvironmentCaptureToReportingEnum`                    | R23-11            | [ ] Pending     | N/A        |
-| `EthernetFrame`                                        | R4.1.3            | [ ] Pending     | N/A        |
-| `IkeAuthenticationMethodEnum`                          | R23-11            | [ ] Pending     | N/A        |
-| `ImplementationDataTypeElementInSystemRef`             | R4.3.1            | [ ] Pending     | N/A        |
-| `KeyUsageRestrictionEnum`                              | R23-11            | [ ] Pending     | N/A        |
-| `LinNmCluster`                                         | R4.3.1            | [ ] Pending     | N/A        |
-| `LogicAddress`                                         | R4.1.3            | [ ] Pending     | N/A        |
-| `ModeDeclarationGroupPrototypeInExecutableInstanceRef` | R22-11            | [ ] Pending     | N/A        |
-| `NameTokenValueVariationPoint`                         | R19-11            | [x] Done        | d9f28902af |
-| `RemotingTechnology`                                   | R4.2.1            | [x] Done        | d6479f2387 |
-| `RemotingTechnologyEnum`                               | R4.2.1            | [x] Done        | 791b99810f |
-| `ReportBehaviorEnum`                                   | R4.3.1            | [x] Done        | b9737a7285 |
-| `SequenceCounterMapping`                               | R4.1.3            | [x] Done        | 4e623c2775 |
-| `SerializationTechnology`                              | R4.2.1            | [x] Done        | dd00f3dc28 |
-| `SignalBasedMethodToISignalTriggeringMapping`          | R22-11            | [x] Done        | d53292f510 |
-| `SignalIPduCounter`                                    | R4.3.1            | [x] Done        | 395f8f8ffb |
-| `SignalIPduReplication`                                | R4.3.1            | [x] Done        | 0d90b5a95c |
-| `SoAdConnectorType`                                    | R4.0.3            | [x] Done        | 7a6988e197 |
-| `SoAdProtocolType`                                     | R4.0.3            | [x] Done        | c0af49ef6c |
-| `SoftwareClusterDoipDiagnosticAddress`                 | R22-11            | [x] Done        | 4704967b69 |
-| `SOMEIPTransformerSessionHandlingEnum`                 | R22-11            | [x] Done        | 13c93371be |
-| `SwcServiceDependencyInCompositionInstanceRef`         | R4.2.1            | [x] Done        | 51be1ba297 |
-| `SwcToEcuMappingConstraint`                            | R4.2.1            | [x] Done        | 13dce50f8b |
-| `SwcToEcuMappingConstraintType`                        | R4.1.3            | [x] Done        | 0a88bb0253 |
-| `XcpPdu`                                               | R4.1.3            | [x] Done        | e6a21251e2 |
+| Class Name                                             | Standard / XSD | Status      | Commit ID  |
+| ------------------------------------------------------ | -------------- | ----------- | ---------- |
+| `ApplicationDataPrototypeInSystemInstanceRef`          | R4.3.1         | [x] Done    | 9743bd6287 |
+| `ApplicationErrorMapping`                              | R4.1.3         | [x] Done    | 9fb6d8b27d |
+| `BswDebugInfo`                                         | R4.1.3         | [x] Done    | 0949c1468b |
+| `CanNmRangeConfig`                                     | R4.1.3         | [x] Done    | 4c00292328 |
+| `CanTpChannelModeType`                                 | R4.3.1         | [x] Done    | e756200e96 |
+| `ClientIdMapping`                                      | R4.1.3         | [x] Done    | d26d125221 |
+| `ClientServerArrayElementMapping`                      | R4.1.3         | [x] Done    | 68ae87bd2c |
+| `ClientServerArrayTypeMapping`                         | R4.1.3         | [x] Done    | 68ae87bd2c |
+| `ClientServerCompositeTypeMapping`                     | R4.1.3         | [x] Done    | 68ae87bd2c |
+| `ClientServerPrimitiveTypeMapping`                     | R4.1.3         | [x] Done    | 6477d66faf |
+| `ClientServerRecordElementMapping`                     | R4.1.3         | [x] Done    | 68ae87bd2c |
+| `ClientServerRecordTypeMapping`                        | R4.1.3         | [x] Done    | 68ae87bd2c |
+| `ClientServerToSignalGroupMapping`                     | R4.1.3         | [x] Done    | 4e623c2775 |
+| `ComFindServiceGrant`                                  | R22-11         | [x] Done    | f14c29b68f |
+| `ComFindServiceGrantDesign`                            | R22-11         | [x] Done    | 8465fbebdb |
+| `RPortPrototypeInExecutableInstanceRef`                | R26-11         | [x] Done    | 81a75c7d38 |
+| `DataPrototypeInSystemRef`                             | R4.3.1         | [x] Done    | 06c1c190ed |
+| `DataPrototypeWithApplicationDataTypeInSystemRef`      | R4.3.1         | [x] Done    | 5f5f2b9e35 |
+| `DiagnosticAccessPermissionValidityEnum`               | R4.3.1         | [ ] Pending | N/A        |
+| `DiagnosticClearEventBehaviorEnum`                     | R4.3.1         | [ ] Pending | N/A        |
+| `DiagnosticDataCaptureEnum`                            | R4.3.1         | [ ] Pending | N/A        |
+| `DiagnosticDataChangeTrigger`                          | R4.3.1         | [x] Done    | 260f073db4 |
+| `DiagnosticDtcChangeTrigger`                           | R4.3.1         | [ ] Pending | N/A        |
+| `DiagnosticEcuProps`                                   | R4.3.1         | [ ] Pending | N/A        |
+| `DiagnosticInitialEventStatusEnum`                     | R4.3.1         | [x] Done    | 390e64a02e |
+| `DiagnosticMasterToSlaveEventMappingSet`               | R23-11         | [ ] Pending | N/A        |
+| `DiagnosticMemoryDestinationMirror`                    | R4.3.1         | [ ] Pending | N/A        |
+| `DiagnosticResponseOnEventNeeds`                       | R4.3.1         | [ ] Pending | N/A        |
+| `DiagnosticResponseOnEventTrigger`                     | R4.3.1         | [x] Done    | 390e64a02e |
+| `DiagnosticStoreEventSupportEnum`                      | R23-11         | [ ] Pending | N/A        |
+| `DiscoveryTechnology`                                  | R4.1.3         | [ ] Pending | N/A        |
+| `DiscoveryTechnologyEnum`                              | R4.1.3         | [ ] Pending | N/A        |
+| `DltMessageCollectionSet`                              | R23-11         | [ ] Pending | N/A        |
+| `EcuInstanceProps`                                     | R23-11         | [ ] Pending | N/A        |
+| `EmptySignalMapping`                                   | R4.1.3         | [x] Done    | 4e623c2775 |
+| `EnvironmentCaptureToReportingEnum`                    | R23-11         | [ ] Pending | N/A        |
+| `EthernetFrame`                                        | R4.1.3         | [ ] Pending | N/A        |
+| `IkeAuthenticationMethodEnum`                          | R23-11         | [ ] Pending | N/A        |
+| `ImplementationDataTypeElementInSystemRef`             | R4.3.1         | [x] Done    | N/A        |
+| `KeyUsageRestrictionEnum`                              | R23-11         | [ ] Pending | N/A        |
+| `LinNmCluster`                                         | R4.3.1         | [ ] Pending | N/A        |
+| `LogicAddress`                                         | R4.1.3         | [ ] Pending | N/A        |
+| `ModeDeclarationGroupPrototypeInExecutableInstanceRef` | R22-11         | [ ] Pending | N/A        |
+| `NameTokenValueVariationPoint`                         | R19-11         | [x] Done    | d9f28902af |
+| `RemotingTechnology`                                   | R4.2.1         | [x] Done    | d6479f2387 |
+| `RemotingTechnologyEnum`                               | R4.2.1         | [x] Done    | 791b99810f |
+| `ReportBehaviorEnum`                                   | R4.3.1         | [x] Done    | b9737a7285 |
+| `SequenceCounterMapping`                               | R4.1.3         | [x] Done    | 4e623c2775 |
+| `SerializationTechnology`                              | R4.2.1         | [x] Done    | dd00f3dc28 |
+| `SignalBasedMethodToISignalTriggeringMapping`          | R22-11         | [x] Done    | d53292f510 |
+| `SignalIPduCounter`                                    | R4.3.1         | [x] Done    | 395f8f8ffb |
+| `SignalIPduReplication`                                | R4.3.1         | [x] Done    | 0d90b5a95c |
+| `SoAdConnectorType`                                    | R4.0.3         | [x] Done    | 7a6988e197 |
+| `SoAdProtocolType`                                     | R4.0.3         | [x] Done    | c0af49ef6c |
+| `SoftwareClusterDoipDiagnosticAddress`                 | R22-11         | [x] Done    | 4704967b69 |
+| `SOMEIPTransformerSessionHandlingEnum`                 | R22-11         | [x] Done    | 13c93371be |
+| `SwcServiceDependencyInCompositionInstanceRef`         | R4.2.1         | [x] Done    | 51be1ba297 |
+| `SwcToEcuMappingConstraint`                            | R4.2.1         | [x] Done    | 13dce50f8b |
+| `SwcToEcuMappingConstraintType`                        | R4.1.3         | [x] Done    | 0a88bb0253 |
+| `XcpPdu`                                               | R4.1.3         | [x] Done    | e6a21251e2 |

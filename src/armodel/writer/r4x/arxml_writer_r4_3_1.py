@@ -3,6 +3,7 @@
 import xml.etree.ElementTree as ET
 from typing import Optional, cast
 
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.CryptoDeployment import CryptoKeySlot
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SignalBasedCommunication import SignalBasedMethodToISignalTriggeringMapping
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import BswDataSendPolicy, BswInternalBehavior, BswTriggerDirectImplementation
@@ -192,6 +193,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
     DataPrototypeTransformationProps,
     EndToEndTransformationComSpecProps,
     EndToEndTransformationDescription,
+    ImplementationDataTypeElementInSystemRef,
     SOMEIPTransformationProps,
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import DoIpLogicAddress, LinTpNode, SomeipTpConfig, SomeipTpConnection
@@ -224,6 +226,31 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
 
     def writeSignalServiceTranslationPropsSet(self, element: ET.Element, props_set: SignalServiceTranslationPropsSet):
         self.logger.warning("Skipping SignalServiceTranslationPropsSet <%s>: not defined in AUTOSAR R4.3.1", props_set.getShortName())
+
+    def writeImplementationDataTypeElementInSystemRef(self, element: ET.Element, iref: ImplementationDataTypeElementInSystemRef):
+        """
+        Writer for AUTOSAR versions:
+          - R4.3.1
+        """
+        if iref is not None:
+            self.writeDataPrototypeInSystemRef(element, iref)
+            base_ref = iref.getBaseRef()
+            if base_ref is not None:
+                self._warn_obsolete_member("ImplementationDataTypeElementInSystemRef", "BASE-REF")
+                self.setChildElementOptionalRefType(element, "BASE-REF", base_ref)
+            swc_refs = iref.getContextSwcPrototypeRefs()
+            if len(swc_refs) > 0:
+                swcs_element = ET.SubElement(element, "CONTEXT-SWC-PROTOTYPE-REFS")
+                for ref in swc_refs:
+                    self.setChildElementOptionalRefType(swcs_element, "CONTEXT-SWC-PROTOTYPE-REF", ref)
+            self.setChildElementOptionalRefType(element, "CONTEXT-PORT-PROTOTYPE-REF", iref.getContextPortPrototypeRef())
+            self.setChildElementOptionalRefType(element, "ROOT-DATA-PROTOTYPE-REF", iref.getRootDataPrototypeRef())
+            impl_refs = iref.getContextImplementationDataElementRefs()
+            if len(impl_refs) > 0:
+                impls_element = ET.SubElement(element, "CONTEXT-IMPLEMENTATION-DATA-ELEMENT-REFS")
+                for ref in impl_refs:
+                    self.setChildElementOptionalRefType(impls_element, "CONTEXT-IMPLEMENTATION-DATA-ELEMENT-REF", ref)
+            self.setChildElementOptionalRefType(element, "TARGET-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF", iref.getTargetImplementationDataTypeElementRef())
 
     # BEGIN GENERATED VERSION OVERRIDES
     def writeAbstractAccessPoint(self, element: ET.Element, obj: AbstractAccessPoint):
@@ -719,6 +746,11 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
     def writeDataPrototypeTransformationProps(self, element: ET.Element, props: DataPrototypeTransformationProps):
         child_element = ET.SubElement(element, "DATA-PROTOTYPE-TRANSFORMATION-PROPS")
         self.writeARObject(child_element, props)
+        dp_in_system_ref = props.getDataPrototypeRef()
+        if dp_in_system_ref is not None:
+            ref_element = ET.SubElement(child_element, "DATA-PROTOTYPE-REF")
+            dp_element = ET.SubElement(ref_element, "DATA-PROTOTYPE-WITH-APPLICATION-DATA-TYPE-IN-SYSTEM-REF")
+            self.writeDataPrototypeWithApplicationDataTypeInSystemRef(dp_element, dp_in_system_ref)
         self.setSwDataDefProps(child_element, "NETWORK-REPRESENTATION-PROPS", props.getNetworkRepresentationProps())
         self.setChildElementOptionalRefType(child_element, "TRANSFORMATION-PROPS-REF", props.getTransformationPropsRef())
 
@@ -2336,6 +2368,19 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         self.setChildElementOptionalRefType(child_element, "COMPONENT-REF", timing.getComponentRef())
 
     # END GENERATED VERSION OVERRIDES
+    def writeRPortPrototypeInExecutableInstanceRef(self, element: ET.Element, ref: Optional[RPortPrototypeInExecutableInstanceRef]):
+        """
+        Writer for AUTOSAR versions:
+          - R4.3.1 - R26-11
+        """
+        if ref is not None:
+            child_element = ET.SubElement(element, "REQUIRED-SERVICE-PORT-IREF")
+            self.writeARObject(child_element, ref)
+            self.setChildElementOptionalRefType(child_element, "CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF", ref.getContextRootSwComponentPrototypeRef())
+            for component_ref in ref.getContextComponentPrototypeRefs():
+                self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPONENT-PROTOTYPE-REF", component_ref)
+            self.setChildElementOptionalRefType(child_element, "TARGET-R-PORT-PROTOTYPE-REF", ref.getTargetRPortPrototypeRef())
+
     def writeTopicContent(self, element: ET.Element, topic_content: Optional[TopicContent]):
         if topic_content is not None:
             self.writeDocumentationBlockContent(element, topic_content.getBlockLevelContent(), write_ar_object=False)

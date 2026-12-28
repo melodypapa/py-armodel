@@ -3,11 +3,23 @@
 import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerToSignalGroupMapping
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import DataPrototypeTransformationProps
 from armodel.writer.r4x.arxml_writer_r19_03 import ARXMLWriterR19_03
 
 
 class ARXMLWriterR19_11(ARXMLWriterR19_03):
     """Writer for AUTOSAR R19-11."""
+
+    def writeDataPrototypeTransformationProps(self, element: ET.Element, props: DataPrototypeTransformationProps):
+        """
+        Writer for AUTOSAR versions:
+          - R19-11 - R26-11
+        """
+        child_element = ET.SubElement(element, "DATA-PROTOTYPE-TRANSFORMATION-PROPS")
+        self.writeARObject(child_element, props)
+        # DATA-PROTOTYPE-REF is atp.Status="removed" in R19-11 - R26-11; skip it silently (Rule 0044).
+        self.setSwDataDefProps(child_element, "NETWORK-REPRESENTATION-PROPS", props.getNetworkRepresentationProps())
+        self.setChildElementOptionalRefType(child_element, "TRANSFORMATION-PROPS-REF", props.getTransformationPropsRef())
 
     def writeClientServerToSignalGroupMapping(self, element: ET.Element, mapping: ClientServerToSignalGroupMapping):
         """

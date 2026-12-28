@@ -29,8 +29,8 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 
 | Item | Count |
 |---|---:|
-| Writer methods checked | 1989 |
-| `correct` | 1981 |
+| Writer methods checked | 1992 |
+| `correct` | 1984 |
 | `incorrect` | 0 |
 | `other` | 8 |
 
@@ -410,7 +410,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `ELEMENT-REFS` | `writeCollectionElementRefs()` | `Collection` | — | 4.0.3 | correct |
 | `SOURCE-ELEMENT-REFS` | `writeCollectionSourceElementRefs()` | `Collection` | — | 4.1.1 | correct |
 | `COLSPEC` (group) | `writeColspec()` | `Colspec` | R23-11 | 4.0.3 | correct |
-| `COM-FIND-SERVICE-GRANT` | `writeComFindServiceGrant()` | `ComFindServiceGrant` | R22-11, R23-11 | R19-03 | correct |
+| `COM-FIND-SERVICE-GRANT` | `writeComFindServiceGrant()` | `ComFindServiceGrant` | R22-11 | R19-03 | correct |
 | `COM-FIND-SERVICE-GRANT-DESIGN` | `writeComFindServiceGrantDesign()` | `ComFindServiceGrantDesign` | R22-11 | R19-03 | correct |
 | `COM-MANAGEMENT-GROUP-REFS`, `COM-MANAGEMENT-PORT-GROUP-IREFS`, `PHYSICAL-CHANNEL-REFS` | `writeComManagementMapping()` | `ComManagementMapping` | R23-11 | 3.0.1 | correct |
 | `COM-MGR-USER-NEEDS` | `writeComMgrUserNeeds()` | `ComMgrUserNeeds` | R23-11 | 3.0.1 | correct |
@@ -539,9 +539,11 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `DATA-PROTOTYPE-IN-PORT-INTERFACE-REF` | `writeDataPrototypeInPortInterfaceRef()` | `DataPrototypeInPortInterfaceRef` | R23-11 | 4.4.0 | correct |
 | `DATA-PROTOTYPE-IN-SENDER-RECEIVER-INTERFACE-IREF` | `writeDataPrototypeInSenderReceiverInterfaceInstanceRef()` | `DataPrototypeInSenderReceiverInterfaceInstanceRef` | R23-11 | R21-11 | correct |
 | `DATA-PROTOTYPE-IREF` | `writeDataPrototypeInSystemInstanceRef()` | `DataPrototypeInSystemInstanceRef` | R23-11 | 2.1.18 | correct |
+| — | `writeDataPrototypeInSystemRef()` | `DataPrototypeInSystemRef` | R4.3.1 | — | correct |
 | `DATA-PROTOTYPE-MAPPING` | `writeDataPrototypeMapping()` | `DataPrototypeMapping` | R23-11 | 4.0.3 | correct |
 | `TAG-ID` | `writeDataPrototypeReference()` | `DataPrototypeReference` | R23-11 | 4.3.1 | correct |
-| `DATA-PROTOTYPE-TRANSFORMATION-PROPS` | `writeDataPrototypeTransformationProps()` | `DataPrototypeTransformationProps` | R23-11 | 4.3.0 | correct |
+| `DATA-PROTOTYPE-TRANSFORMATION-PROPS` | `writeDataPrototypeTransformationProps()` | `DataPrototypeTransformationProps` | R4.3.1, R23-11 | 4.3.0 | correct |
+| `DATA-PROTOTYPE-IREF` | `writeDataPrototypeWithApplicationDataTypeInSystemRef()` | `DataPrototypeWithApplicationDataTypeInSystemRef` | R4.3.1 | 2.1.18 | correct |
 | `DATA-RECEIVE-ERROR-EVENT` | `writeDataReceiveErrorEvent()` | `DataReceiveErrorEvent` | R23-11 | 2.0 | correct |
 | `DATA-RECEIVED-EVENT` | `writeDataReceivedEvent()` | `DataReceivedEvent` | R23-11 | 2.0 | correct |
 | `DATA-SEND-COMPLETED-EVENT` | `writeDataSendCompletedEvent()` | `DataSendCompletedEvent` | R23-11 | 2.0 | correct |
@@ -1167,6 +1169,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `IMPLEMENTATION-DATA-TYPE` | `writeImplementationDataType()` | `ImplementationDataType` | R23-11 | 4.0.3 | correct |
 | `IMPLEMENTATION-DATA-TYPE-ELEMENT` | `writeImplementationDataTypeElement()` | `ImplementationDataTypeElement` | R23-11 | 4.0.3 | correct |
 | `IMPLEMENTATION-DATA-TYPE-ELEMENT-IN-PORT-INTERFACE-REF` | `writeImplementationDataTypeElementInPortInterfaceRef()` | `ImplementationDataTypeElementInPortInterfaceRef` | R23-11 | R19-11 | correct |
+| — | `writeImplementationDataTypeElementInSystemRef()` | `ImplementationDataTypeElementInSystemRef` | R4.3.1 | — | correct |
 | `SUB-ELEMENTS` | `writeImplementationDataTypeElementSubElements()` | `ImplementationDataTypeElement` | — | 4.0.3 | correct |
 | `SUB-ELEMENTS` | `writeImplementationDataTypeSubElements()` | `ImplementationDataType` | — | 4.0.3 | correct |
 | — | `writeImplementationDataTypeSymbolProps()` | `ImplementationDataType` | — | — | correct |
@@ -1499,7 +1502,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `R-PORT-COM-SPEC` (group) | `writeRPortComSpec()` | `RPortComSpec` | R23-11 | 3.0.4 | correct |
 | `CONTEXT-COMPONENT-REF`, `TARGET-R-PORT-REF` | `writeRPortInCompositionInstanceRef()` | `RPortInCompositionInstanceRef` | R23-11 | 4.0.3 | correct |
 | `R-PORT-PROTOTYPE` | `writeRPortPrototype()` | `RPortPrototype` | R23-11 | 2.0 | correct |
-| `REQUIRED-SERVICE-PORT-IREF` | `writeRPortPrototypeInExecutableInstanceRef()` | `RPortPrototypeInExecutableInstanceRef` | R22-11 | R19-03 | correct |
+| `REQUIRED-SERVICE-PORT-IREF` | `writeRPortPrototypeInExecutableInstanceRef()` | `RPortPrototypeInExecutableInstanceRef` | R26-11 | R19-03 | correct |
 | `DISABLED-MODE-IREFS`, `START-ON-EVENT-REF` | `writeRTEEvent()` | `RTEEvent` | R23-11 | 2.0 | correct |
 | `TRIGGER-IREF` | `writeRTriggerInAtomicSwcInstanceRef()` | `RTriggerInAtomicSwcInstanceRef` | R23-11 | 4.0.3 | correct |
 | `DATA-IREF` | `writeRVariableInAtomicSwcInstanceRef()` | `RVariableInAtomicSwcInstanceRef` | R23-11 | 2.0 | correct |

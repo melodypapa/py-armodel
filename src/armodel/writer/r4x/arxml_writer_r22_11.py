@@ -39,10 +39,6 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
             if is_default is not None:
                 self._warn_obsolete_member("ReferenceBase", "IS-DEFAULT")
                 self.setChildElementOptionalBooleanValue(child_element, "IS-DEFAULT", is_default)
-            if base.getIsGlobal() is not None:
-                self._handle_removed_member("ReferenceBase", "IS-GLOBAL")
-            if base.getBaseIsThisPackage() is not None:
-                self._handle_removed_member("ReferenceBase", "BASE-IS-THIS-PACKAGE")
             global_in_package_refs = base.getGlobalInPackageRefs()
             if len(global_in_package_refs) > 0:
                 refs_tag = ET.SubElement(child_element, "GLOBAL-IN-PACKAGE-REFS")

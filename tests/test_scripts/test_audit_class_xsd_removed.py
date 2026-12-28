@@ -40,15 +40,17 @@ class TestCheckXsdRemoved:
         assert not report.failed
         assert any(lvl == "ok" and "no atp.Status" in msg for lvl, msg in _rows(report))
 
-    def test_removed_member_is_listed_with_release_and_raise_policy(self, monkeypatch):
+    def test_removed_member_is_listed_with_release_and_skip_policy(self, monkeypatch):
         report = _run(monkeypatch, [("removed", "OLD-THING", "oldThing", 42)])
         assert not report.failed
         message = next(msg for lvl, msg in _rows(report) if lvl == "WARN")
         assert "R26-11" in message
         assert 'atp.Status="removed"' in message
         assert "OLD-THING" in message
-        assert "raise" in message
-        assert "warning=True" in message
+        assert "skip" in message
+        assert "never emit" in message
+        assert "no raise" in message
+        assert "warning=True" not in message
         assert "9b review" in message
         assert "Rule 0044" in message
 
@@ -66,7 +68,7 @@ class TestCheckXsdRemoved:
         assert not report.failed
         message = next(msg for lvl, msg in _rows(report) if lvl == "WARN")
         assert message.startswith("4.3.1 removed member")
-        assert "raise" in message and "4.3.1 in the message" in message
+        assert "skip" in message
 
     def test_unmodeled_removed_member_does_not_fail(self, monkeypatch):
         report = _run(monkeypatch, [("removed", "OLD-THING", "oldThing", 42)], node=ast.parse("class Foo:\n    pass\n").body[0])

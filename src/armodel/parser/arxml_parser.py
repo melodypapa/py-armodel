@@ -5,7 +5,7 @@ from typing import Any, List, Optional, Type, TypeVar, Union, cast
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR, FileInfoComment
 from armodel.release import AUTOSARRelease
 from armodel.validation import ARXMLValidator, warning_mode
-from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign.ComGrant import ComFindServiceGrantDesign
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SoftwareDistribution import SoftwareClusterDoipDiagnosticAddress
@@ -713,6 +713,11 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics impo
     DiagnosticParameterIdent,
 )
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CustomServiceInstance import DiagnosticCustomServiceInstance
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.ResponseOnEvent import (
+    DiagnosticDataChangeTrigger,
+    DiagnosticInitialEventStatusEnum,
+    DiagnosticResponseOnEventTrigger,
+)
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.SessionControl import DiagnosticSessionControl
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import DiagnosticMapping
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import (
@@ -1727,11 +1732,14 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
     DataPrototypeInClientServerInterfaceInstanceRef,
     DataPrototypeInPortInterfaceRef,
     DataPrototypeInSenderReceiverInterfaceInstanceRef,
+    DataPrototypeInSystemRef,
     DataPrototypeReference,
+    DataPrototypeWithApplicationDataTypeInSystemRef,
     DataPrototypeTransformationProps,
     DataTransformation,
     DataTransformationKindEnum,
     ImplementationDataTypeElementInPortInterfaceRef,
+    ImplementationDataTypeElementInSystemRef,
     DataTransformationSet,
     E2EProfileCompatibilityProps,
     EndToEndProfileBehaviorEnum,
@@ -3165,10 +3173,10 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readRPortPrototypeInExecutableInstanceRef(self, element: ET.Element, instance_ref: RPortPrototypeInExecutableInstanceRef):
         self.readARObject(element, instance_ref)
-        instance_ref.setContextRootSwComponentPrototype(self.getChildElementOptionalRefType(element, "CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF"))
+        instance_ref.setContextRootSwComponentPrototypeRef(self.getChildElementOptionalRefType(element, "CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF"))
         for ref in self.getChildElementRefTypeList(element, "CONTEXT-COMPONENT-PROTOTYPE-REF"):
-            instance_ref.addContextComponentPrototype(ref)
-        instance_ref.setTargetRPortPrototype(self.getChildElementOptionalRefType(element, "TARGET-R-PORT-PROTOTYPE-REF"))
+            instance_ref.addContextComponentPrototypeRef(ref)
+        instance_ref.setTargetRPortPrototypeRef(self.getChildElementOptionalRefType(element, "TARGET-R-PORT-PROTOTYPE-REF"))
 
     def readTriggerInSystemInstanceRef(self, element: ET.Element, instance_ref: TriggerInSystemInstanceRef):
         self.readARObject(element, instance_ref)
@@ -13630,6 +13638,14 @@ class ARXMLParser(AbstractARXMLParser):
         self.logger.debug("Read DiagnosticReadDTCInformationClass <%s>" % read_dtc_information_class.getShortName())
         self.readIdentifiable(element, read_dtc_information_class)
 
+    def readDiagnosticResponseOnEventTrigger(self, element: ET.Element, trigger: DiagnosticResponseOnEventTrigger):
+        self.readARObject(element, trigger)
+        trigger.setInitialEventStatus(self.getChildElementOptionalEnumValue(element, "INITIAL-EVENT-STATUS", DiagnosticInitialEventStatusEnum))
+
+    def readDiagnosticDataChangeTrigger(self, element: ET.Element, trigger: DiagnosticDataChangeTrigger):
+        self.readDiagnosticResponseOnEventTrigger(element, trigger)
+        trigger.setDataIdentifierRef(self.getChildElementOptionalRefType(element, "DATA-IDENTIFIER-REF"))
+
     def readDiagnosticResponseOnEvent(self, element: ET.Element, response_on_event: DiagnosticResponseOnEvent):
         self.logger.debug("Read DiagnosticResponseOnEvent <%s>" % response_on_event.getShortName())
         self.readIdentifiable(element, response_on_event)
@@ -14578,7 +14594,7 @@ class ARXMLParser(AbstractARXMLParser):
         if required_service_port_iref_element is not None:
             r_port_prototype_in_executable_instance_ref = RPortPrototypeInExecutableInstanceRef()
             self.readRPortPrototypeInExecutableInstanceRef(required_service_port_iref_element, r_port_prototype_in_executable_instance_ref)
-            design.setRequiredServicePort(r_port_prototype_in_executable_instance_ref)
+            design.setRequiredServicePortIRef(r_port_prototype_in_executable_instance_ref)
 
     def readSoftwareClusterDoipDiagnosticAddress(self, element: ET.Element, address: SoftwareClusterDoipDiagnosticAddress):
         self.readARObject(element, address)
@@ -18693,6 +18709,31 @@ class ARXMLParser(AbstractARXMLParser):
         self.readARObject(element, ref)
         ref.setTagId(self.getChildElementOptionalPositiveInteger(element, "TAG-ID"))
 
+    def readDataPrototypeInSystemRef(self, element: ET.Element, iref: DataPrototypeInSystemRef):
+        self.readARObject(element, iref)
+        # TAG-ID is atp.Status="removed" in every release declaring this group; skip it silently (Rule 0044).
+
+    def readDataPrototypeWithApplicationDataTypeInSystemRef(self, element: ET.Element, iref: DataPrototypeWithApplicationDataTypeInSystemRef):
+        self.readDataPrototypeInSystemRef(element, iref)
+        dp_element = self.find(element, "DATA-PROTOTYPE-IREF")
+        if dp_element is not None:
+            iref.setDataPrototypeIRef(self.readApplicationDataPrototypeInSystemInstanceRef(dp_element))
+
+    def readImplementationDataTypeElementInSystemRef(self, element: ET.Element, iref: ImplementationDataTypeElementInSystemRef):
+        self.readDataPrototypeInSystemRef(element, iref)
+        iref.setBaseRef(self.getChildElementOptionalRefType(element, "BASE-REF"))
+        swc_element = self.find(element, "CONTEXT-SWC-PROTOTYPE-REFS")
+        if swc_element is not None:
+            for ref in self.getChildElementRefTypeList(swc_element, "CONTEXT-SWC-PROTOTYPE-REF"):
+                iref.addContextSwcPrototypeRef(ref)
+        iref.setContextPortPrototypeRef(self.getChildElementOptionalRefType(element, "CONTEXT-PORT-PROTOTYPE-REF"))
+        iref.setRootDataPrototypeRef(self.getChildElementOptionalRefType(element, "ROOT-DATA-PROTOTYPE-REF"))
+        impl_element = self.find(element, "CONTEXT-IMPLEMENTATION-DATA-ELEMENT-REFS")
+        if impl_element is not None:
+            for ref in self.getChildElementRefTypeList(impl_element, "CONTEXT-IMPLEMENTATION-DATA-ELEMENT-REF"):
+                iref.addContextImplementationDataElementRef(ref)
+        iref.setTargetImplementationDataTypeElementRef(self.getChildElementOptionalRefType(element, "TARGET-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF"))
+
     def readDataPrototypeInPortInterfaceRef(self, element: ET.Element, ref: DataPrototypeInPortInterfaceRef):
         self.readDataPrototypeReference(element, ref)
         child_element = self.find(element, "DATA-PROTOTYPE-IN-CLIENT-SERVER-INTERFACE-IREF")
@@ -18744,6 +18785,17 @@ class ARXMLParser(AbstractARXMLParser):
                     dp_ref = DataPrototypeInPortInterfaceRef()
                     self.readDataPrototypeInPortInterfaceRef(dp_element, dp_ref)
                     props.setDataPrototypeInPortInterfaceRef(dp_ref)
+        data_prototype_ref_element = self.find(element, "DATA-PROTOTYPE-REF")
+        if data_prototype_ref_element is not None:
+            dp_element = self.find(data_prototype_ref_element, "DATA-PROTOTYPE-WITH-APPLICATION-DATA-TYPE-IN-SYSTEM-REF")
+            if dp_element is not None:
+                dp_iref = DataPrototypeWithApplicationDataTypeInSystemRef()
+                self.readDataPrototypeWithApplicationDataTypeInSystemRef(dp_element, dp_iref)
+                props.setDataPrototypeRef(dp_iref)
+            else:
+                impl_element = self.find(data_prototype_ref_element, "IMPLEMENTATION-DATA-TYPE-ELEMENT-IN-SYSTEM-REF")
+                if impl_element is not None:
+                    self.notImplemented("Unsupported DATA-PROTOTYPE-REF choice IMPLEMENTATION-DATA-TYPE-ELEMENT-IN-SYSTEM-REF")
         props.setNetworkRepresentationProps(self.getSwDataDefProps(element, "NETWORK-REPRESENTATION-PROPS"))
         props.setTransformationPropsRef(self.getChildElementOptionalRefType(element, "TRANSFORMATION-PROPS-REF"))
 

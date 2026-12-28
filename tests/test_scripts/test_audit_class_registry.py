@@ -209,8 +209,8 @@ class TestXsdIndexOnSyntheticSchemas:
         assert set(index["releases"]) == {"R23-11", "R4.3.1"}
         entry = index["schemas"]["src/armodel/validation/schemas/R23-11/AUTOSAR.xsd"]
         assert entry["groups"] == {
-            "AR-OBJECT": {"active": [], "removed": [], "obsolete": []},
-            "SW-RECORD-LAYOUT-V": {"active": ["SHORT-LABEL"], "removed": [["CATEGORY", "category", 8]], "obsolete": []},
+            "AR-OBJECT": {"active": [], "removed": [], "obsolete": [], "order": [], "status": "", "has_element": False},
+            "SW-RECORD-LAYOUT-V": {"active": ["SHORT-LABEL"], "removed": [["CATEGORY", "category", 8]], "obsolete": [], "order": ["SHORT-LABEL", "CATEGORY"], "status": "", "has_element": True},
         }
         assert entry["types"] == {"SW-RECORD-LAYOUT-V": {"refs": ["AR-OBJECT", "SW-RECORD-LAYOUT-V"]}}
         assert entry["declared"] == ["AR-OBJECT", "CATEGORY", "ECUC-CONTAINER-VALUE", "SHORT-LABEL", "SW-RECORD-LAYOUT-V"]

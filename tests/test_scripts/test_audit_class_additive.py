@@ -24,11 +24,12 @@ RAW_BY_CANONICAL = {r if r.startswith("R") else "R" + r: r for r in AUTOSARRelea
 SPAN = {"SdgOptIn": {"R23-11", "R26-11"}, "FMFeatureModel": {"R23-11", "R26-11"}}
 
 
-def _stub_defs(cls, monkeypatch, defs_by_release, spans=None):
+def _stub_defs(cls, monkeypatch, defs_by_release, spans=None, releases=None):
+    releases = releases or RELEASES
     monkeypatch.setattr(MODULE, "_release_span_index", lambda: spans or SPAN)
     monkeypatch.setattr(MODULE, "_xsd_group_has_members", lambda group: True)
-    monkeypatch.setattr(MODULE, "_span_canonical_releases", lambda: RELEASES)
-    monkeypatch.setattr(MODULE, "_release_order", lambda: RELEASES)
+    monkeypatch.setattr(MODULE, "_span_canonical_releases", lambda: releases)
+    monkeypatch.setattr(MODULE, "_release_order", lambda: releases)
     monkeypatch.setattr(MODULE, "_all_release_group_members", lambda: {r: {"SDG-OPT-IN": (("A",), ())} for r in RELEASES})
     monkeypatch.setattr(MODULE, "_xsd_path", lambda release: Path("x.xsd"))
     monkeypatch.setattr(MODULE, "_writer_mro_definitions", lambda release, method: defs_by_release.get(release, ()))
@@ -95,6 +96,31 @@ class TestCheckAdditive:
         defs["R23-11"] = ((LEAF_ACTIVE, tuple(REAL)), (BASE, tuple(STUB)))
         defs["R26-11"] = (("src/armodel/writer/r4x/arxml_writer_r26_11.py", tuple(REAL)), (BASE, tuple(STUB)))
         rows = _stub_defs("SdgOptIn", monkeypatch, _by_raw(defs))
+        assert len(rows) == 1 and rows[0][0] == "FAIL"
+        assert "redundant duplicate" in rows[0][1]
+
+    def test_one_real_body_per_writer_family_is_ok(self, monkeypatch):
+        legacy_releases = ("R2.1.18", "R3.2.3")
+        releases = legacy_releases + RELEASES
+        spans = {"SdgOptIn": set(releases)}
+        leaf_legacy = "src/armodel/writer/legacy/arxml_writer_r2_1_18.py"
+        defs = {r: ((BASE, tuple(STUB)),) for r in releases}
+        for r in releases:
+            leaf = leaf_legacy if r in legacy_releases else LEAF_ACTIVE
+            defs[r] = ((leaf, tuple(REAL)), (BASE, tuple(STUB)))
+        rows = _stub_defs("SdgOptIn", monkeypatch, _by_raw(defs), spans=spans, releases=releases)
+        assert len(rows) == 1 and rows[0][0] == "ok"
+        assert "additive opt-in" in rows[0][1]
+
+    def test_redundant_duplicate_body_within_one_family_fails(self, monkeypatch):
+        releases = ("R2.1.18", "R3.2.3")
+        spans = {"SdgOptIn": set(releases)}
+        leaf_legacy = "src/armodel/writer/legacy/arxml_writer_r2_1_18.py"
+        leaf_dup = "src/armodel/writer/legacy/arxml_writer_r3_2_3.py"
+        defs = {r: ((BASE, tuple(STUB)),) for r in releases}
+        defs["R2.1.18"] = ((leaf_legacy, tuple(REAL)), (BASE, tuple(STUB)))
+        defs["R3.2.3"] = ((leaf_dup, tuple(REAL)), (BASE, tuple(STUB)))
+        rows = _stub_defs("SdgOptIn", monkeypatch, _by_raw(defs), spans=spans, releases=releases)
         assert len(rows) == 1 and rows[0][0] == "FAIL"
         assert "redundant duplicate" in rows[0][1]
 

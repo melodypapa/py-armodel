@@ -34,6 +34,10 @@ except ImportError:  # Python 3.8
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BASE_WRITER = REPO_ROOT / "src/armodel/writer/base/arxml_writer.py"
 BASE_WRITER_R4X = REPO_ROOT / "src/armodel/writer/r4x/base_arxml_writer_r4x.py"
+LEAF_WRITER_GLOBS = (
+    REPO_ROOT / "src/armodel/writer/r4x/arxml_writer_*.py",
+    REPO_ROOT / "src/armodel/writer/legacy/arxml_writer_*.py",
+)
 VERSION_WRITERS: Dict[str, Path] = {
     "R4.3.1": REPO_ROOT / "src/armodel/writer/r4x/arxml_writer_r4_3_1.py",
     "R23-11": REPO_ROOT / "src/armodel/writer/r4x/arxml_writer_r23_11.py",
@@ -73,8 +77,15 @@ R4_ONLY_MEMBERS: Dict[str, Tuple[str, ...]] = {
 # R4.3.1-only members that the base writer does not emit, so the generator must not
 # duplicate them.
 MANUAL_OVERRIDES: Dict[str, Set[str]] = {
-    "R4.3.1": {"DiagnosticEventNeeds", "SignalServiceTranslationPropsSet", "TopicContent"},
-    "R23-11": {"EcucConfigurationClassAffection", "ClientServerToSignalGroupMapping", "HwPin"},
+    "R4.3.1": {"DataPrototypeWithApplicationDataTypeInSystemRef", "ImplementationDataTypeElementInSystemRef", "DiagnosticEventNeeds", "SignalServiceTranslationPropsSet", "TopicContent"},
+    "R23-11": {
+        "DataPrototypeTransformationProps",
+        "DataPrototypeWithApplicationDataTypeInSystemRef",
+        "ImplementationDataTypeElementInSystemRef",
+        "EcucConfigurationClassAffection",
+        "ClientServerToSignalGroupMapping",
+        "HwPin",
+    },
 }
 # Class name -> XSD group holding the members emitted on the class element, for
 # classes whose content group is NOT the group sharing the class name (e.g. the
@@ -244,6 +255,45 @@ def _base_functions() -> Dict[str, ast.FunctionDef]:
     return _BASE_FUNCTIONS
 
 
+_LEAF_FUNCTIONS: Optional[Dict[str, ast.FunctionDef]] = None
+
+
+def _is_suppression_def(function: ast.FunctionDef) -> bool:
+    """A raising contract stub (Rule 0039.3) — emits nothing and delegates no tags."""
+    return (
+        len(function.body) == 1
+        and isinstance(function.body[0], ast.Expr)
+        and isinstance(function.body[0].value, ast.Call)
+        and isinstance(function.body[0].value.func, ast.Attribute)
+        and function.body[0].value.func.attr == "notImplemented"
+    )
+
+
+def _leaf_functions() -> Dict[str, ast.FunctionDef]:
+    global _LEAF_FUNCTIONS
+    if _LEAF_FUNCTIONS is None:
+        functions: Dict[str, ast.FunctionDef] = {}
+        for pattern in LEAF_WRITER_GLOBS:
+            for path in sorted(REPO_ROOT.glob(str(pattern.relative_to(REPO_ROOT)))):
+                for node in ast.walk(ast.parse(path.read_text())):
+                    if isinstance(node, ast.FunctionDef) and (node.name not in functions or _is_suppression_def(functions[node.name])):
+                        functions[node.name] = node
+        _LEAF_FUNCTIONS = functions
+    return _LEAF_FUNCTIONS
+
+
+def _writer_function(name: str) -> Optional[ast.FunctionDef]:
+    """The method definition whose emission set represents the class: the base body when it
+    is a real body, else the release leaves' real body (additive single-body placement)."""
+    function = _base_functions().get(name)
+    if function is not None and not _is_suppression_def(function):
+        return function
+    leaf = _leaf_functions().get(name)
+    if leaf is not None and not _is_suppression_def(leaf):
+        return leaf
+    return function
+
+
 def _statement_call(statement: ast.stmt) -> Optional[ast.Call]:
     if isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Call):
         return statement.value
@@ -278,7 +328,7 @@ def _writes_header(function: ast.FunctionDef, seen: Optional[Set[str]] = None) -
             attr = node.func.attr
             if attr in HEADER_CALLS or attr == "setShortName":
                 return True
-            helper = _base_functions().get(attr)
+            helper = _writer_function(attr)
             if helper is not None and attr not in seen and _writes_header(helper, seen | {attr}):
                 return True
     return False
@@ -293,7 +343,7 @@ def _helper_call(call: ast.Call, class_name: str, container: Optional[str], allo
     if func.attr.startswith("write" + class_name) or func.attr.startswith("set" + class_name):
         return func.attr
     if allow_content:
-        helper = _base_functions().get(func.attr)
+        helper = _writer_function(func.attr)
         if helper is not None and _writes_directly_on_container(helper):
             return func.attr
     return None
@@ -311,7 +361,7 @@ def _whole_object_writer_call(call: ast.Call, container: Optional[str]) -> Optio
         return None
     if len(call.args) < 2 or not isinstance(call.args[0], ast.Name) or call.args[0].id != container:
         return None
-    helper = _base_functions().get(func.attr)
+    helper = _writer_function(func.attr)
     if helper is None:
         return None
     params = [arg.arg for arg in helper.args.args if arg.arg != "self"]
@@ -353,7 +403,7 @@ def _ast_tags(function: ast.FunctionDef, class_name: str, container: Optional[st
                     tags.add(target[1])
                 helper = _helper_call(call, class_name, container) or _whole_object_writer_call(call, container)
                 if helper is not None:
-                    helper_function = _base_functions().get(helper)
+                    helper_function = _writer_function(helper)
                     if helper_function is not None:
                         helper_parameters = [arg.arg for arg in helper_function.args.args if arg.arg != "self"]
                         tags |= _ast_tags(helper_function, class_name, helper_parameters[0], None, depth + 1, seen)
@@ -372,7 +422,7 @@ def _ast_tags(function: ast.FunctionDef, class_name: str, container: Optional[st
 
 
 def _class_emitted_tags(method: str, class_name: str, class_tag: str, audit) -> Set[str]:
-    function = _base_functions().get(method)
+    function = _writer_function(method)
     if function is None:
         return set()
     container, creation_statement = _class_element_source(function, class_tag)
@@ -529,7 +579,7 @@ def _filter_statements(statements: List[ast.stmt], container: Optional[str], dro
             if helper is None:
                 helper = _whole_object_writer_call(call, container)
             if helper is not None:
-                helper_function = _base_functions().get(helper)
+                helper_function = _writer_function(helper)
                 if helper_function is not None:
                     helper_parameters = [arg.arg for arg in helper_function.args.args if arg.arg != "self"]
                     helper_tags = _ast_tags(helper_function, class_name, helper_parameters[0], None)

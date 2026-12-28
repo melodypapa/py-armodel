@@ -195,6 +195,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import (
     DiagnosticWriteMemoryByAddressClass,
 )
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CommonService import DiagnosticCustomServiceClass
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.ResponseOnEvent import DiagnosticDataChangeTrigger, DiagnosticResponseOnEventTrigger
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.SessionControl import DiagnosticSessionControl
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm import DiagnosticAccessPermission, DiagnosticAuthRole, DiagnosticAuthRoleProxy, DiagnosticSecurityLevel, DiagnosticSession
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.DiagnosticCommonProps import DiagnosticCommonProps
@@ -825,14 +826,17 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SWmapping import (
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
     BufferProperties,
+    DataPrototypeInSystemRef,
     DataPrototypeInPortInterfaceRef,
     DataPrototypeInClientServerInterfaceInstanceRef,
     DataPrototypeInSenderReceiverInterfaceInstanceRef,
     DataPrototypeReference,
     DataPrototypeTransformationProps,
+    DataPrototypeWithApplicationDataTypeInSystemRef,
     DataTransformation,
     DataTransformationSet,
     ImplementationDataTypeElementInPortInterfaceRef,
+    ImplementationDataTypeElementInSystemRef,
     E2EProfileCompatibilityProps,
     EndToEndTransformationComSpecProps,
     EndToEndTransformationDescription,
@@ -1079,7 +1083,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     SenderReceiverToSignalMapping,
 )
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
-from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign.ComGrant import ComFindServiceGrantDesign
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SignalPaths import CommonSignalPath, ForbiddenSignalPath, PermissibleSignalPath, SeparateSignalPath
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Implementation import Compiler, DependencyOnArtifact, Linker
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.SWmapping import ComponentClustering, ComponentSeparation, EcuPartition, EcuResourceEstimation, SwcToEcuMappingConstraint, SwcToImplMapping
@@ -2541,17 +2545,22 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalRefType(child_element, "TARGET-SWC-SERVICE-DEPENDENCY-REF", iref.getTargetSwcServiceDependencyRef())
 
     def writeApplicationDataPrototypeInSystemInstanceRef(self, element: ET.Element, iref: ApplicationDataPrototypeInSystemInstanceRef):
-        if iref is not None:
-            child_element = ET.SubElement(element, "APPLICATION-DATA-PROTOTYPE-IREF")
-            self.writeARObject(child_element, iref)
-            self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPOSITION-REF", iref.getContextCompositionRef())
-            for ref in iref.getContextComponentRefs():
-                self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPONENT-REF", ref)
-            self.setChildElementOptionalRefType(child_element, "CONTEXT-PORT-REF", iref.getContextPortRef())
-            self.setChildElementOptionalRefType(child_element, "ROOT-DATA-PROTOTYPE-REF", iref.getRootDataPrototypeRef())
-            for ref in iref.getContextDataPrototypeRefs():
-                self.setChildElementOptionalRefType(child_element, "CONTEXT-DATA-PROTOTYPE-REF", ref)
-            self.setChildElementOptionalRefType(child_element, "TARGET-DATA-PROTOTYPE-REF", iref.getTargetDataPrototypeRef())
+        self.notImplemented("Unsupported ApplicationDataPrototypeInSystemInstanceRef in release <%s>" % self._release_label())
+
+    def writeDataPrototypeInSystemRef(self, element: ET.Element, iref: DataPrototypeInSystemRef):
+        self.notImplemented("Unsupported DataPrototypeInSystemRef in release <%s>" % self._release_label())
+
+    def writeDataPrototypeWithApplicationDataTypeInSystemRef(self, element: ET.Element, iref: DataPrototypeWithApplicationDataTypeInSystemRef):
+        self.notImplemented("Unsupported DataPrototypeWithApplicationDataTypeInSystemRef in release <%s>" % self._release_label())
+
+    def writeImplementationDataTypeElementInSystemRef(self, element: ET.Element, iref: ImplementationDataTypeElementInSystemRef):
+        self.notImplemented("Unsupported ImplementationDataTypeElementInSystemRef in release <%s>" % self._release_label())
+
+    def writeDiagnosticResponseOnEventTrigger(self, element: ET.Element, trigger: DiagnosticResponseOnEventTrigger):
+        self.notImplemented("Unsupported DiagnosticResponseOnEventTrigger in release <%s>" % self._release_label())
+
+    def writeDiagnosticDataChangeTrigger(self, element: ET.Element, trigger: DiagnosticDataChangeTrigger):
+        self.notImplemented("Unsupported DiagnosticDataChangeTrigger in release <%s>" % self._release_label())
 
     def writeAbstractEvent(self, element: ET.Element, event: AbstractEvent):
         self.writeIdentifiable(element, event)
@@ -7855,6 +7864,11 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeDataPrototypeTransformationProps(self, element: ET.Element, props: DataPrototypeTransformationProps):
         child_element = ET.SubElement(element, "DATA-PROTOTYPE-TRANSFORMATION-PROPS")
         self.writeARObject(child_element, props)
+        dp_in_system_ref = props.getDataPrototypeRef()
+        if dp_in_system_ref is not None:
+            ref_element = ET.SubElement(child_element, "DATA-PROTOTYPE-REF")
+            dp_element = ET.SubElement(ref_element, "DATA-PROTOTYPE-WITH-APPLICATION-DATA-TYPE-IN-SYSTEM-REF")
+            self.writeDataPrototypeWithApplicationDataTypeInSystemRef(dp_element, dp_in_system_ref)
         dp_ref = props.getDataPrototypeInPortInterfaceRef()
         if dp_ref is not None:
             outer_element = ET.SubElement(child_element, "DATA-PROTOTYPE-IN-PORT-INTERFACE-REF")
@@ -11429,13 +11443,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.writeVariableDataPrototype(child_element, memory)
 
     def writeRPortPrototypeInExecutableInstanceRef(self, element: ET.Element, ref: Optional[RPortPrototypeInExecutableInstanceRef]):
-        if ref is not None:
-            child_element = ET.SubElement(element, "REQUIRED-SERVICE-PORT-IREF")
-            self.writeARObject(child_element, ref)
-            self.setChildElementOptionalRefType(child_element, "CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF", ref.getContextRootSwComponentPrototype())
-            for component_ref in ref.getContextComponentPrototypes():
-                self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPONENT-PROTOTYPE-REF", component_ref)
-            self.setChildElementOptionalRefType(child_element, "TARGET-R-PORT-PROTOTYPE-REF", ref.getTargetRPortPrototype())
+        self.notImplemented("Unsupported RPortPrototypeInExecutableInstanceRef in release <%s>" % self._release_label())
 
     def writeRunnableEntityParameterAccesses(self, element: ET.Element, entity: RunnableEntity):
         parameter_accesses = entity.getParameterAccesses()
@@ -12922,17 +12930,10 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.notImplemented("Unsupported ISignalToIPduMapping <%s>" % type(mapping))
 
     def writeComFindServiceGrant(self, element: ET.Element, grant: ComFindServiceGrant):
-        if grant is not None:
-            child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT")
-            self.writeIdentifiable(child_element, grant)
-            self.setChildElementOptionalRefType(child_element, "DESIGN-REF", grant.getDesignRef())
-            self.setChildElementOptionalRefType(child_element, "SERVICE-INSTANCE-REF", grant.getServiceInstanceRef())
+        self.notImplemented("Unsupported ComFindServiceGrant in release <%s>" % self._release_label())
 
     def writeComFindServiceGrantDesign(self, element: ET.Element, design: ComFindServiceGrantDesign):
-        if design is not None:
-            child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT-DESIGN")
-            self.writeARElement(child_element, design)
-            self.writeRPortPrototypeInExecutableInstanceRef(child_element, design.getRequiredServicePort())
+        self.notImplemented("Unsupported ComFindServiceGrantDesign in release <%s>" % self._release_label())
 
     def writeCanTpConfigTpAddresses(self, element: ET.Element, config: CanTpConfig):
         addresses = config.getTpAddresses()
@@ -15741,13 +15742,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalIntegerValue(child_element, "ERROR-CODE", error.getErrorCode())
 
     def writeApplicationErrorMapping(self, element: ET.Element, mapping: ApplicationErrorMapping):
-        """
-        Writer for AUTOSAR versions:
-          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
-        """
-        if mapping is not None:
-            child_element = ET.SubElement(element, "APPLICATION-ERROR")
-            self.writeApplicationErrorMappingContent(child_element, mapping)
+        self.notImplemented("Unsupported ApplicationErrorMapping in release <%s>" % self._release_label())
 
     def writeApplicationErrorMappingContent(self, element: ET.Element, mapping: ApplicationErrorMapping):
         self.writeARObject(element, mapping)

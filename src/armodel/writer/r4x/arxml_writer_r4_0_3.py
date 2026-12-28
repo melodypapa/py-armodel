@@ -6,6 +6,7 @@ from typing import Optional
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwPin
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ReferenceBase
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import MultilanguageReferrable
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ApplicationErrorMapping
 from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 
@@ -14,6 +15,15 @@ class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
 
     def writeFMFeatureModel(self, element, feature_model):
         self.notImplemented("Unsupported FMFeatureModel in release <4.0.3>")
+
+    def writeApplicationErrorMapping(self, element: ET.Element, mapping: ApplicationErrorMapping):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        if mapping is not None:
+            child_element = ET.SubElement(element, "APPLICATION-ERROR")
+            self.writeApplicationErrorMappingContent(child_element, mapping)
 
     def writeHwPin(self, parent: ET.Element, hw_pin: HwPin):
         """

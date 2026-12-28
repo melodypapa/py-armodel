@@ -1,5 +1,6 @@
 """Parser tests for ComFindServiceGrantDesign and its RPortPrototype IRef
-(XSD-only legacy; last live release R22-11, removed in R23-11).
+(R22-11 AUTOSAR_TPS_ManifestSpecification Table 3.175, p.236; removed in R23-11
+via the COM-FIND-SERVICE-GRANT-DESIGN group atp.Status="removed").
 """
 
 from armodel import AUTOSAR
@@ -17,9 +18,9 @@ class TestReadRPortPrototypeInExecutableInstanceRef:
 
         ref = RPortPrototypeInExecutableInstanceRef()
         parser.readRPortPrototypeInExecutableInstanceRef(_snip(inner, root_tag="REQUIRED-SERVICE-PORT-IREF"), ref)
-        assert ref.getContextRootSwComponentPrototype().getValue() == "/A/Root"
-        assert ref.getContextComponentPrototypes()[0].getValue() == "/A/Comp"
-        assert ref.getTargetRPortPrototype().getValue() == "/A/Port"
+        assert ref.getContextRootSwComponentPrototypeRef().getValue() == "/A/Root"
+        assert ref.getContextComponentPrototypeRefs()[0].getValue() == "/A/Comp"
+        assert ref.getTargetRPortPrototypeRef().getValue() == "/A/Port"
 
 
 class TestReadComFindServiceGrantDesign:
@@ -27,7 +28,7 @@ class TestReadComFindServiceGrantDesign:
 
         d = AUTOSAR.getInstance()
         d.clear()
-        d.setARRelease("R23-11")
+        d.setARRelease("R22-11")
         root = d.createARPackage("AUTOSAR")
         inner = (
             "<SHORT-NAME>Design</SHORT-NAME>"
@@ -35,21 +36,21 @@ class TestReadComFindServiceGrantDesign:
             '<TARGET-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/A/Port</TARGET-R-PORT-PROTOTYPE-REF>'
             "</REQUIRED-SERVICE-PORT-IREF>"
         )
-        from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
+        from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign.ComGrant import ComFindServiceGrantDesign
 
         design = ComFindServiceGrantDesign(root, "Design")
         parser.readComFindServiceGrantDesign(_snip(inner, root_tag="COM-FIND-SERVICE-GRANT-DESIGN"), design)
-        assert design.getRequiredServicePort() is not None
-        assert design.getRequiredServicePort().getTargetRPortPrototype().getValue() == "/A/Port"
+        assert design.getRequiredServicePortIRef() is not None
+        assert design.getRequiredServicePortIRef().getTargetRPortPrototypeRef().getValue() == "/A/Port"
 
     def test_empty_leaves_unset(self, parser):
 
         d = AUTOSAR.getInstance()
         d.clear()
-        d.setARRelease("R23-11")
+        d.setARRelease("R22-11")
         root = d.createARPackage("AUTOSAR")
-        from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
+        from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign.ComGrant import ComFindServiceGrantDesign
 
         design = ComFindServiceGrantDesign(root, "Design")
         parser.readComFindServiceGrantDesign(_snip("", root_tag="COM-FIND-SERVICE-GRANT-DESIGN"), design)
-        assert design.getRequiredServicePort() is None
+        assert design.getRequiredServicePortIRef() is None

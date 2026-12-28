@@ -1288,6 +1288,196 @@ class TransformationISignalProps(Describable, ABC):
         return self
 
 
+class DataPrototypeInSystemRef(ARObject, ABC):
+    """
+    This meta-class provides the ability to reference a DataPrototype.
+    """
+
+    # DataPrototypeInSystemRef method parity checklist:
+    # Spec: AUTOSAR_TPS_SystemTemplate.pdf (R4.3.1), Table 7.19, p.473
+    # Spec verified: R4.3.1
+    # Releases: R4.3.0 - R26-11
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1
+
+    def __init__(self):
+        if type(self) is DataPrototypeInSystemRef:
+            raise TypeError("DataPrototypeInSystemRef is an abstract class.")
+        super().__init__()
+
+
+class DataPrototypeWithApplicationDataTypeInSystemRef(DataPrototypeInSystemRef):
+    """
+    This class represents a DataPrototype that is typed by an ApplicationDataType and may be aggregated within a composite application data type (record or array).
+    """
+
+    # DataPrototypeWithApplicationDataTypeInSystemRef method parity checklist:
+    # Spec: AUTOSAR_TPS_SystemTemplate.pdf (R4.3.1), Table 7.20, p.473
+    # Spec verified: R4.3.1
+    # Releases: R4.3.0 - R26-11
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1
+    # [x] getDataPrototypeIRef [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
+    # [x] setDataPrototypeIRef [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+
+    def __init__(self):
+        super().__init__()
+
+        # This represents the referenced ApplicationCompositeDataPrototype.
+        self.dataPrototypeIRef: Optional[ApplicationDataPrototypeInSystemInstanceRef] = None
+
+    def getDataPrototypeIRef(self) -> Optional[ApplicationDataPrototypeInSystemInstanceRef]:
+        """
+        This represents the referenced ApplicationCompositeDataPrototype.
+        """
+        return self.dataPrototypeIRef
+
+    def setDataPrototypeIRef(self, value: Optional[ApplicationDataPrototypeInSystemInstanceRef]) -> DataPrototypeWithApplicationDataTypeInSystemRef:
+        """
+        This represents the referenced ApplicationCompositeDataPrototype.
+        A None value is a no-op and does not overwrite an existing dataPrototypeIRef.
+        """
+        if value is not None:
+            self.dataPrototypeIRef = value
+        return self
+
+
+class ImplementationDataTypeElementInSystemRef(DataPrototypeInSystemRef):
+    """
+    This class represents the ability to reference an ImplementationDataTypeElement in the context of a System.
+    """
+
+    # ImplementationDataTypeElementInSystemRef method parity checklist:
+    # Spec: AUTOSAR_TPS_SystemTemplate.pdf (R4.3.1), Table 7.21, p.474
+    # Spec verified: R4.3.1
+    # Releases: R4.3.0 - R26-11
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__                                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1
+    # [x] getBaseRef                                   [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
+    # [x] setBaseRef                                   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+    # [x] getContextImplementationDataElementRefs      [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
+    # [x] addContextImplementationDataElementRef       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+    # [x] getContextPortPrototypeRef                   [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
+    # [x] setContextPortPrototypeRef                   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+    # [x] getContextSwcPrototypeRefs                   [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
+    # [x] addContextSwcPrototypeRef                    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+    # [x] getRootDataPrototypeRef                      [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
+    # [x] setRootDataPrototypeRef                      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+    # [x] getTargetImplementationDataTypeElementRef    [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
+    # [x] setTargetImplementationDataTypeElementRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+
+    def __init__(self):
+        super().__init__()
+
+        # System that defines the context in which the ImplementationDataTypeElement is defined. Tags: atp.Status=obsolete
+        self.baseRef: Optional[RefType] = None
+
+        # This is a context in case there are subelements with explicit types. The reference has to be ordered to properly reflect the nested structure. Tags: xml.sequenceOffset=40
+        self.contextImplementationDataElementRefs: List[RefType] = []
+
+        # This is the port providing/receiving the referenced DataPrototype. Tags: xml.sequenceOffset=20
+        self.contextPortPrototypeRef: Optional[RefType] = None
+
+        # This is the Software Component Prototype providing/receiving the referenced DataPrototype. Tags: xml.sequenceOffset=10
+        self.contextSwcPrototypeRefs: List[RefType] = []
+
+        # This refers to the AutosarDataPrototype which is typed by the implementationDatatype that may be: • the target of the ImplementationCompositeDataTypeSubElementInSwcRef in case that no targetImplementationDataTypeElement is used. • the context of the ImplementationCompositeDataTypeSubElementInSwcRef in which the target can be found in case that the targetImplementationDataTypeElement is used.
+        self.rootDataPrototypeRef: Optional[RefType] = None
+
+        # Tags: xml.sequenceOffset=30 This is a target ImplementationDataTypeElement in case that the rootDataPrototype is composite and the target of ImplementationCompositeDataTypeSubElementInSwcRef is a subElement of the rootDataPrototype. Tags: xml.sequenceOffset=50
+        self.targetImplementationDataTypeElementRef: Optional[RefType] = None
+
+    def getBaseRef(self) -> Optional[RefType]:
+        """
+        System that defines the context in which the ImplementationDataTypeElement is defined. Tags: atp.Status=obsolete
+        """
+        return self.baseRef
+
+    def setBaseRef(self, value: Optional[RefType]) -> ImplementationDataTypeElementInSystemRef:
+        """
+        System that defines the context in which the ImplementationDataTypeElement is defined. Tags: atp.Status=obsolete
+        A None value is a no-op and does not overwrite an existing baseRef.
+        """
+        if value is not None:
+            self.baseRef = value
+        return self
+
+    def getContextImplementationDataElementRefs(self) -> List[RefType]:
+        """
+        This is a context in case there are subelements with explicit types. The reference has to be ordered to properly reflect the nested structure. Tags: xml.sequenceOffset=40
+        """
+        return self.contextImplementationDataElementRefs
+
+    def addContextImplementationDataElementRef(self, value: Optional[RefType]) -> ImplementationDataTypeElementInSystemRef:
+        """
+        This is a context in case there are subelements with explicit types. The reference has to be ordered to properly reflect the nested structure. Tags: xml.sequenceOffset=40
+        A None value is a no-op and does not append anything.
+        """
+        if value is not None:
+            self.contextImplementationDataElementRefs.append(value)
+        return self
+
+    def getContextPortPrototypeRef(self) -> Optional[RefType]:
+        """
+        This is the port providing/receiving the referenced DataPrototype. Tags: xml.sequenceOffset=20
+        """
+        return self.contextPortPrototypeRef
+
+    def setContextPortPrototypeRef(self, value: Optional[RefType]) -> ImplementationDataTypeElementInSystemRef:
+        """
+        This is the port providing/receiving the referenced DataPrototype. Tags: xml.sequenceOffset=20
+        A None value is a no-op and does not overwrite an existing contextPortPrototypeRef.
+        """
+        if value is not None:
+            self.contextPortPrototypeRef = value
+        return self
+
+    def getContextSwcPrototypeRefs(self) -> List[RefType]:
+        """
+        This is the Software Component Prototype providing/receiving the referenced DataPrototype. Tags: xml.sequenceOffset=10
+        """
+        return self.contextSwcPrototypeRefs
+
+    def addContextSwcPrototypeRef(self, value: Optional[RefType]) -> ImplementationDataTypeElementInSystemRef:
+        """
+        This is the Software Component Prototype providing/receiving the referenced DataPrototype. Tags: xml.sequenceOffset=10
+        A None value is a no-op and does not append anything.
+        """
+        if value is not None:
+            self.contextSwcPrototypeRefs.append(value)
+        return self
+
+    def getRootDataPrototypeRef(self) -> Optional[RefType]:
+        """
+        This refers to the AutosarDataPrototype which is typed by the implementationDatatype that may be: • the target of the ImplementationCompositeDataTypeSubElementInSwcRef in case that no targetImplementationDataTypeElement is used. • the context of the ImplementationCompositeDataTypeSubElementInSwcRef in which the target can be found in case that the targetImplementationDataTypeElement is used.
+        """
+        return self.rootDataPrototypeRef
+
+    def setRootDataPrototypeRef(self, value: Optional[RefType]) -> ImplementationDataTypeElementInSystemRef:
+        """
+        This refers to the AutosarDataPrototype which is typed by the implementationDatatype that may be: • the target of the ImplementationCompositeDataTypeSubElementInSwcRef in case that no targetImplementationDataTypeElement is used. • the context of the ImplementationCompositeDataTypeSubElementInSwcRef in which the target can be found in case that the targetImplementationDataTypeElement is used.
+        A None value is a no-op and does not overwrite an existing rootDataPrototypeRef.
+        """
+        if value is not None:
+            self.rootDataPrototypeRef = value
+        return self
+
+    def getTargetImplementationDataTypeElementRef(self) -> Optional[RefType]:
+        """
+        Tags: xml.sequenceOffset=30 This is a target ImplementationDataTypeElement in case that the rootDataPrototype is composite and the target of ImplementationCompositeDataTypeSubElementInSwcRef is a subElement of the rootDataPrototype. Tags: xml.sequenceOffset=50
+        """
+        return self.targetImplementationDataTypeElementRef
+
+    def setTargetImplementationDataTypeElementRef(self, value: Optional[RefType]) -> ImplementationDataTypeElementInSystemRef:
+        """
+        Tags: xml.sequenceOffset=30 This is a target ImplementationDataTypeElement in case that the rootDataPrototype is composite and the target of ImplementationCompositeDataTypeSubElementInSwcRef is a subElement of the rootDataPrototype. Tags: xml.sequenceOffset=50
+        A None value is a no-op and does not overwrite an existing targetImplementationDataTypeElementRef.
+        """
+        if value is not None:
+            self.targetImplementationDataTypeElementRef = value
+        return self
+
+
 class DataPrototypeReference(ARObject, ABC):
     """
     This meta-class provides the ability to reference a DataPrototype.
@@ -1385,21 +1575,27 @@ class DataPrototypeTransformationProps(ARObject):
 
     # DataPrototypeTransformationProps method parity checklist:
     # Spec: AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 7.17, p.787
+    # Spec: R4.3.1/AUTOSAR_TPS_SystemTemplate.pdf, Table 7.18, p.473 (R4.3.1 legacy combine member)
     # Spec verified: R23-11
-    # Columns: impl / docstring / test / reader / writer   ([—] = no XML element)
-    # [x] __init__                          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer
-    # [x] getDataPrototypeInPortInterfaceRef [x] impl  [x] docstring  [x] test  [x] reader  [x] writer
-    # [x] setDataPrototypeInPortInterfaceRef [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
-    # [x] getNetworkRepresentationProps     [x] impl  [x] docstring  [x] test  [x] reader  [x] writer
-    # [x] setNetworkRepresentationProps     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
-    # [x] getTransformationPropsRef         [x] impl  [x] docstring  [x] test  [x] reader  [x] writer
-    # [x] setTransformationPropsRef         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__                           [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] getDataPrototypeInPortInterfaceRef [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
+    # [x] setDataPrototypeInPortInterfaceRef [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getDataPrototypeRef                [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
+    # [x] setDataPrototypeRef                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+    # [x] getNetworkRepresentationProps      [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
+    # [x] setNetworkRepresentationProps      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] getTransformationPropsRef          [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
+    # [x] setTransformationPropsRef          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 
     def __init__(self):
         super().__init__()
 
         # Reference to a DataPrototype that is transported in the serialized ISignal.
         self.dataPrototypeInPortInterfaceRef: Optional[DataPrototypeReference] = None
+
+        # Reference to a DataPrototype that is transported in the serialized ISignal.
+        self.dataPrototypeRef: Optional[DataPrototypeWithApplicationDataTypeInSystemRef] = None
 
         # Specification of the actual network representation for the referenced primitive DataPrototype. If a network representation is provided then the baseType shall be used by the Transformer as input for the serialization/deserilaization. Stereotypes: atpSplitable Tags: atp.Splitkey=networkRepresentationProps
         self.networkRepresentationProps: Optional[SwDataDefProps] = None
@@ -1420,6 +1616,21 @@ class DataPrototypeTransformationProps(ARObject):
         """
         if value is not None:
             self.dataPrototypeInPortInterfaceRef = value
+        return self
+
+    def getDataPrototypeRef(self) -> Optional[DataPrototypeWithApplicationDataTypeInSystemRef]:
+        """
+        Reference to a DataPrototype that is transported in the serialized ISignal.
+        """
+        return self.dataPrototypeRef
+
+    def setDataPrototypeRef(self, value: Optional[DataPrototypeWithApplicationDataTypeInSystemRef]) -> DataPrototypeTransformationProps:
+        """
+        Reference to a DataPrototype that is transported in the serialized ISignal.
+        A None value is a no-op and does not overwrite an existing dataPrototypeRef.
+        """
+        if value is not None:
+            self.dataPrototypeRef = value
         return self
 
     def getNetworkRepresentationProps(self) -> Optional[SwDataDefProps]:

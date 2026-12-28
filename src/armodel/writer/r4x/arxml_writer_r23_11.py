@@ -3,7 +3,7 @@
 import xml.etree.ElementTree as ET
 from typing import Optional, cast
 
-from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign import ComFindServiceGrantDesign
+from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.ApplicationDesign.GrantDesign.ComGrant import ComFindServiceGrantDesign
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment import ComFindServiceGrant
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SignalBasedCommunication import SignalBasedMethodToISignalTriggeringMapping
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.InternalBehavior import ExecutableEntity
@@ -53,6 +53,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.NetworkManagement import 
     NmCluster,
     UdpNmEcu,
 )
+from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import ImplementationDataTypeElementInSystemRef
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import CanTpChannel
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import SwRecordLayoutV
 from armodel.writer.r4x.arxml_writer_r22_11 import ARXMLWriterR22_11
@@ -107,11 +108,19 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
                     ref_element.text = affected_ref.value
 
     def writeComFindServiceGrant(self, element: ET.Element, grant: ComFindServiceGrant):
+        """
+        Writer for AUTOSAR versions:
+          - R23-11 - R26-11
+        """
         if grant is not None:
             child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT")
             self.writeIdentifiable(child_element, grant)
 
     def writeComFindServiceGrantDesign(self, element: ET.Element, design: ComFindServiceGrantDesign):
+        """
+        Writer for AUTOSAR versions:
+          - R23-11 - R26-11
+        """
         if design is not None:
             child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT-DESIGN")
             self.writeARElement(child_element, design)
@@ -142,6 +151,15 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
             self.setOperationInSystemInstanceRef(child_element, "MAPPED-OPERATION-IREF", mapping.getMappedOperationIRef())
             self.setChildElementOptionalRefType(child_element, "REQUEST-GROUP-REF", mapping.getRequestGroupRef())
             self.setChildElementOptionalRefType(child_element, "RESPONSE-GROUP-REF", mapping.getResponseGroupRef())
+
+    def writeImplementationDataTypeElementInSystemRef(self, element: ET.Element, iref: ImplementationDataTypeElementInSystemRef):
+        """
+        Writer for AUTOSAR versions:
+          - R23-11 - R26-11
+        """
+        if iref is not None:
+            self.writeDataPrototypeInSystemRef(element, iref)
+            # IMPLEMENTATION-DATA-TYPE-ELEMENT-IN-SYSTEM-REF is atp.Status="removed"; skip all members silently (Rule 0044).
 
     # BEGIN GENERATED VERSION OVERRIDES
     def writeCanNmNode(self, element: ET.Element, nm_node: CanNmNode):

@@ -59,7 +59,7 @@ Rule 0016 use).
 - Rule 0013 — Reader / Writer Source Style: 0013.1, 0013.2
 - Rule 0014 — Deviation Tracking
 - Rule 0015 — XSD vs PDF/markdown attribute authority
-- Rule 0016 — Class Closure & Spec Availability Discovery: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.7
+- Rule 0016 — Class Closure & Spec Availability Discovery: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.7, 16.8
 - Rule 0017 — Per-class session loop, commit & completion: 17.1, 17.2, 17.3, 17.4, 17.5
 - Rule 0018 — Step-level session todos: 18.1, 18.2, 18.3, 18.4
 - Rule 0019 — Cross-release legacy attribute merge
@@ -145,10 +145,10 @@ The class must reflect the AUTOSAR PDF specification for its attributes.
   **own** typed list field (Rule 0004); the getter reads the field, not a
   `list(filter(isinstance, elements))` view of the registry.
 - **XSD status `atp.Status="removed"` or `"obsolete"`** is governed by Rule 0044:
-  a `removed` attribute is **not modeled** by default (a non-empty value raises with
-  the AUTOSAR release in the message; `warning=True` downgrades to a release-bearing
-  warning), and an `obsolete` attribute is written with a deduped release-bearing
-  warning. Do **not** record `"deprecated (atp.Status=removed), not implemented"` as a
+  a `removed` attribute is **not modeled** by default (a non-empty value is skipped
+  silently — never emitted, no raise, no warning), and an `obsolete` attribute is
+  written with a deduped release-bearing warning. Do **not** record
+  `"deprecated (atp.Status=removed), not implemented"` as a
   blanket deviation.
 - **The PDF is the source of truth for the attribute type.** When the parser/writer use
   a looser type than the PDF, upgrade them to the spec-typed helper (e.g.
@@ -556,7 +556,15 @@ next sync/drift pass (Rule 0012.3), which adds it.
   `# XSD verified:` is used **only** when there is **no** PDF/markdown table in any
   corpus on disk (repo markdown corpora **or** external PDF-only roots); if a table
   exists, you MUST use `# Spec verified: <RELEASE>` (the PDF is authoritative,
-  Rule 0015). Before stamping
+  Rule 0015). **XSD-only provenance is provisional:** newly added corpora can
+  supply a previously missing Class/Enumeration table, so at every 9a (and before
+  stamping `# XSD verified:`) re-scan every `autosar/<release>/markdown/*.md`
+  caption; `audit_class.py CITATION` FAILs a stale XSD-only claim or a
+  `# Spec verified:` release older than the newest corpus carrying the table (Rule 0016.3).
+  Worked case: `ComFindServiceGrant` was synced XSD-only on 2026-12-16; the R22-11
+  adaptive corpus added on 2026-12-19 supplied `AUTOSAR_TPS_ManifestSpecification.pdf`
+  Table 10.80 (p.480), so the marker had to be corrected to `# Spec verified: R22-11`
+  with the PDF's verbatim `Tags:`/`Stereotypes:` tails. Before stamping
   `# XSD verified:`, **cross-check every attribute against the XSD first** — if any
   attribute cannot be resolved from the XSD, or conflicts with a PDF table, it is a
   deviation and the `XSD verified` marker is **withheld** (Rule 0001.9). `XSD verified`
@@ -813,7 +821,7 @@ python -m pytest tests/integration_tests/ -q
   checks for ordering, not for presence. `XSD-REMOVED` (Rule 0044) **lists** every
   `atp.Status="obsolete"` and `atp.Status="removed"` group element of the target
   release for the 9b status review, with the AUTOSAR release version and required
-  raise/warn behavior in the message; it does not require modeling a `removed` member.
+  skip/warn behavior in the message; it does not require modeling a `removed` member.
 - `npm run lint` is the flake8 syntax pass + `ruff check src tests scripts` + `npm run
   ty` (`uv run ty check src/armodel` — about a second). **The type checker is part of
   the battery**: `ty check src/armodel` must stay green on new code, so "CI runs it
@@ -870,6 +878,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 6 | `setXxx` (`0..1`) / `addXxx` (`*`) only for children with no short name; one `createXxx<Subtype>` per concrete subtype of an abstract child | 0001.6 | — | 3 |
 | 7 | Every kept attribute has **both** a reader element and a writer element, and the names form matched pairs at every layer (0013.2) — a cross pair (`setX1` ↔ `getX2`) fails | 0001.7 | — | 5, 6 |
 | 8 | The reader and the writer entry points reach the helper of every aggregated class | 0001.7 | MEMBER | 5, 6 |
+| 8a | Every modeled member-type dependency class carries a provenance marker (`# Spec verified:` / `# XSD verified:`), or the user explicitly deferred it at 9b — an existing unstamped member class is an unsynced stub blocker | 0016.8 | DEP-STAMP | 1 |
 | 9 | Fields, accessor groups and checklist rows follow the displayed PDF row order | 0001.11 | — | 1, 3, 7 |
 | 10 | Class docstring, then every member's inline comment, getter docstring and setter docstring — each diffed individually against its spec `Note` **verbatim from the markdown** (walk the 0012.2 loop; diff, no spot-checks); every docstring was written fresh in this pass after the 0012.2.3 wipe | 0012.2 | — | 4 |
 | 11 | `__init__` carries no docstring | 0012.2 | DOC | 4 |
@@ -881,7 +890,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 17 | The defining module matches the cited table's `Package` row; that row outranks XSD `mmt.packagePath` (Rule 0007) | 0007 | LOCATION | 1 |
 | 18 | What `LOCATION` hands off (file shape, tail naming, an `X.py` + `X/` shadowing pair), the runtime import chain (explicit imports, `armodel.<ClassName>` resolves), and membership in neither `INTENTIONALLY_UNEXPORTED_MODULES` nor `KNOWN_NAME_COLLISION_CLASSES` | 0007 | — | 1, 3 |
 | 19 | The `# Spec:` line is in Rule 0002 form (single corpus, older-corpus fallback, or a dual-line Rule 0019 combine) | 0002, 0019 | SPECLINE | 7 |
-| 20 | The cited table id exists in the cited document and is captioned for this class | 0002 | CITATION | 1, 7 |
+| 20 | The cited table id exists in the cited document and is captioned for this class; XSD-only provenance is not contradicted by any corpus table and the stamp matches the newest corpus carrying the table | 0002, 0016.3 | CITATION | 1, 7 |
 | 21 | The checklist is one contiguous block above `__init__` | 0024 | BLOCK | 7 |
 | 22 | Block rows equal the class's methods in source order; a legacy 4- or 5-column block is a full re-sync (0023) | 0002, 0023 | ROWS | 1 (legacy block), else 7 |
 | 23 | Exactly one marker, present iff every row is `[x]`, immediately after the last `# Spec:` line | 0012.1 | STAMP | 8 |
@@ -902,12 +911,12 @@ exactly these rows, and the ask reports each one with what was compared.
 | 38 | Keyed `get<Cls>(element, key)` / `set<Cls>(element, key, value)` helpers are reserved for classes with no SHORT-NAME whose XML tag varies or is caller-selected; short-name children use `createXxx(short_name)` + `readXxx`/`writeXxx`, single fixed-tag no-SHORT-NAME classes use whole-object `read<Cls>`/`write<Cls>` with the tag hardcoded, and a keyed class helper whose `key` is the same literal tag at every call site is a fixed tag in disguise | 0037 | KEYED, KEYCOUNT | 5, 6 |
 | 39 | A SHORT-NAME class emitted under multiple wrapper tags keeps keyed `set<Cls>` and uses `read<Cls>Content` (not `read<Cls>`/`get<Cls>`) to fill the factory-created instance | 0038 | — | 5 |
 | 40 | An accessor overridden below a stub/bare parent is a declared contract: the parent carries `@abstractmethod` **with** the raising `notImplemented` body and a satisfaction point exists below it; a union-body parent with a release-leaf or sibling-era override stays concrete (case B) | 0041 | ABS | 6 |
-| 41 | Every supported release writer's effective `write<Cls>` emits only that release's active or `atp.Status="obsolete"` XSD group members (an `atp.Status="removed"` member must raise on a non-empty value with the release in the message, never be emitted; no absent member) | 0030.5, 0044 | VERSION-ALL | 6 |
+| 41 | Every supported release writer's effective `write<Cls>` emits only that release's active or `atp.Status="obsolete"` XSD group members (an `atp.Status="removed"` member is never emitted, even when a value is set; no absent member) | 0030.5, 0044 | VERSION-ALL | 6 |
 | 42 | Every `write<Cls>` / `set<Cls>` definition in a writer module opens with a leading-newline docstring `"""\nWriter for AUTOSAR versions:\n  - <release>, <release>, ...\n"""` listing every effective release whose XSD declares the class on one 2-space-indented `- ` line (or a canonical Rule 0042 range run covering the same releases) | 0030.6 | VERSION-DOC | 6 |
 | 43 | The `# Releases:` checklist line states the releases whose schema declares the class (XSD presence span, FIRST-LAST runs over the release-table spellings) and SPAN verifies it against the schemas | 0042 | SPAN | 7 |
 | 44 | The effective `write<Cls>` is active exactly on the releases whose XSD declares the class — inactive releases resolve to no definition or a static `notImplemented` suppression | 0039.3 | ACTIVATION | 6 |
 | 45 | Writer activation is **additive (opt-in)** on the linear release chain: the unsupported base declares `write<Cls>` as a raising `notImplemented` contract stub (no `@abstractmethod`), and **one** real `write<Cls>` body lives in the earliest XSD-active release leaf, inherited by later active leaves (later leaves override only for genuine XSD deviations; no duplicate bodies on unchanged groups) — never implement in a base and override with suppression stubs in unsupported subclasses | 0039.3 | ADDITIVE | 6 |
-| 46 | XSD member status (`atp.Status="obsolete"`/`"removed"`, read from the target release XSD, never hand-coded) follows Rule 0044: obsolete → write + one deduped warning per (class, tag) per save naming the AUTOSAR release; removed non-empty → raise naming the release (`options={"warning": True}` downgrades to a release-bearing warning); removed unset → write nothing. `XSD-REMOVED` lists both statuses for 9b review | 0044 | XSD-REMOVED, VERSION-ALL | 6 |
+| 46 | XSD member status (`atp.Status="obsolete"`/`"removed"`, read from the target release XSD, never hand-coded) follows Rule 0044: obsolete → write + one deduped warning per (class, tag) per save naming the AUTOSAR release; removed non-empty → skip silently (never emit, no raise, no warning); removed unset → write nothing. `XSD-REMOVED` lists both statuses for 9b review | 0044 | XSD-REMOVED, VERSION-ALL | 6 |
 | 47 | The target class's uncommitted model-source diff touches only the target class block — no unrelated class's checklist, citation or body line is rewritten in the same pass; a file-wide mechanical fix is reverted and redone per class | 0045 | SCOPE | 7 |
 
 **Reading the table:**
@@ -1613,8 +1622,17 @@ For each class K in the closure:
    Worked case: `SoAdProtocolType` has no table in any `autosar/*/markdown` corpus,
    but R4.0.3 `AUTOSAR_TPS_SystemTemplate.pdf` Table 5.87, p.198 (external corpus)
    is an `Enumeration` table — syncing from it, not from the R23-11 XSD tag, is
-   correct.
-7. Not found in any corpus on disk → record `source = missing`.
+   required.
+7. **XSD-only is provisional — re-check at every 9a.** A corpus added after the
+   initial sync can supply a Class/Enumeration table that was absent when the
+   XSD-only stamp was written (e.g. R22-11 adaptive added 2026-12-19 supplied
+   `ComFindServiceGrant` Table 10.80, p.480). Re-scan all
+   `autosar/<release>/markdown/*.md` captions: on a hit, sync end-to-end from the
+   **newest** corpus carrying the table, replace `# XSD verified:` with
+   `# Spec verified: <RELEASE>`, and restore the PDF `Note` verbatim including
+   `Tags:`/`Stereotypes:` tails (Rule 0012.2.5.3). `audit_class.py CITATION`
+   enforces both the stale XSD-only and the older-stamp cases as FAIL.
+8. Not found in any corpus on disk → record `source = missing`.
 
 > **Class-scoped only.** The fallback switches the *whole class* to the older release.
 > If the class **has** a newest-release table but individual attributes exist only in
@@ -1817,6 +1835,29 @@ appended to the row itself:
   section elsewhere in the file — see Rule 0017.4.
 
 ---
+
+### 16.8 Dependency-stamp gate — unstamped member-type blockers *(added after the ComFindServiceGrantDesign → RPortPrototypeInExecutableInstanceRef incident, 2026-12-27)*
+
+"Exists in the codebase" is not a sync guarantee (16.5): a member-type class that
+already has a model class and a parity checklist but no `# Spec verified:` /
+`# XSD verified:` marker is still an **unsynced stub dependency**. A class MUST NOT
+reach 9b while any modeled member-type dependency (the classes referenced by its
+stored members and accessor annotations, excluding primitives and checklist-less
+helpers) lacks a provenance marker.
+
+- `audit_class.py` emits `DEP-STAMP` for this gate: a `WARN` naming each unstamped
+  dependency class, its module and the consuming accessor (`ok` when every modeled
+  dependency is stamped or none exists). Every `DEP-STAMP` WARN is a 9b blocker, not
+  a hand-off to waive silently.
+- At **Step 1** of every class — especially a row coming from a re-queued backlog —
+  run `audit_class.py <Class>` (or at latest at Step 7 / 9a). When `DEP-STAMP` warns,
+  insert the unstamped dependency class(es) into the sync queue **dependency-first**
+  and sync them before returning to the dependent class. If the user explicitly
+  defers a dependency at 9b, record the deferral in the 9b ask and in the class's
+  Step 8 deviation note; a later session must still treat it as open queue work.
+- Only modeled classes with a parity checklist containing a `# Spec:` line are
+  checked; primitives such as `RefType` / `Boolean` and checklist-less helpers are
+  ignored.
 
 ## Rule 0017 — Per-class session loop, commit & completion
 
@@ -2133,8 +2174,7 @@ of its legacy attributes are absent from that table while being documented — w
 1. The attribute is absent from the target release's PDF/markdown table (its PDF
    `Attribute` column, Rule 0001.3) — typically the XSD still carries it with
    `atp.Status="removed"` or `"obsolete"`. A `removed` status on the **target** release
-   puts the member under **Rule 0044** (raise on a non-empty value, `warning=True`
-   downgrades to a release-bearing warning), not this merge path; Rule 0019 applies only
+   puts the member under **Rule 0044** (skipped silently when non-empty — never emitted, no raise, no warning), not this merge path; Rule 0019 applies only
    where an integration fixture carries the element and the user confirms a legacy merge
    at 9b.
 2. The attribute **is** documented in an older verified corpus (e.g. the last release
@@ -3040,8 +3080,8 @@ validate. `audit_class.py` enforces the coverage mechanically with the `XSD-MEMB
      required behavior (Rule 0044), and the 9b review requirement;
    - no status group element, an enum, or no XSD group → `ok`/`INFO`.
    A `removed` member is **not** required to be modeled; if a legacy field remains, its
-   writer path must raise on a non-empty value with the release in the message (downgraded
-   to a release-bearing warning under `options={"warning": True}`).
+   writer path skips it silently on a non-empty value (never emitted, no raise, no
+   warning).
    Regression tests: `tests/test_scripts/test_audit_class_xsd_removed.py`.
 
 ---
@@ -3759,18 +3799,18 @@ active tuple slot; only `removed` leaves it).
 | Member status | Value set | Message requirement |
 |---|---|---|
 | `obsolete` | Write it and emit **one warning per (class, tag) per save** (deduped) | warning names the AUTOSAR release and `atp.Status="obsolete"` |
-| `removed` (member, class or group) | **Raise** `RemovedMemberError` (a `ValueError`); unset/empty writes nothing and does not raise | raise message names the AUTOSAR release and `atp.Status="removed"` |
-| `removed` + `options={"warning": True}` | Raise is **downgraded to a warning** (ignored, member left unset) — Rule 0036 two-mode contract | warning names the AUTOSAR release and `atp.Status="removed"` |
+| `removed` (member, class or group) | **Skip** it — never emit, and raise/warn nothing (the member does not exist in that release); unset/empty writes nothing | no message (silent skip) |
 
-Every status raise and warning message **must contain the AUTOSAR release version**
+Every obsolete-member warning message **must contain the AUTOSAR release version**
 (e.g. `R26-11`, `4.3.1`) so the offending standard is visible without a stack trace.
+Removed members are skipped silently regardless of `options={"warning": True}`.
 
 **Interaction with other rules:** `atp.Status="removed"` does **not** create the
 Rule 0019 legacy round-trip obligation; a `removed` member is not modeled by default
 (Rules 0001.3, 0015), and a retained legacy field (fixture carve-out, Rule 0015, or
-user-confirmed Rule 0019 merge) must honor this status policy on write. `VERSION-ALL`
-(Rule 0030.5) FAILs static emission of a `removed` member because the writer must
-raise instead; an `obsolete` tag is written with the deduped warning and is not flagged
+user-confirmed Rule 0019 merge) must honor this status policy on write (a non-empty
+legacy value is skipped, not emitted). `VERSION-ALL`
+(Rule 0030.5) FAILs static emission of a `removed` member; an `obsolete` tag is written with the deduped warning and is not flagged
 as absent.
 
 **Mechanical.** `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`

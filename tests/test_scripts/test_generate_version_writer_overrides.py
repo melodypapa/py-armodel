@@ -33,6 +33,16 @@ def test_base_functions_cover_the_r4x_base_file():
     assert all(name in base for name in r4x_names)
 
 
+def test_writer_function_falls_back_to_the_release_leaf_real_body():
+    base = generator._base_functions()
+    assert generator._is_suppression_def(base["writeApplicationErrorMapping"])
+    resolved = generator._writer_function("writeApplicationErrorMapping")
+    assert resolved is not None and not generator._is_suppression_def(resolved)
+    audit = generator._audit_module()
+    tags = generator._class_emitted_tags("writeApplicationErrorMapping", "ApplicationErrorMapping", "APPLICATION-ERROR-MAPPING", audit)
+    assert "APPLICATION-ERROR" in tags
+
+
 def test_generation_is_deterministic():
     cached = generator.build_all()
     generator.build_all.cache_clear()
@@ -75,7 +85,7 @@ def test_drop_lists_equal_the_xsd_difference():
     assert overrides["R4.3.1"] or overrides["R23-11"]
     for release, entries in overrides.items():
         for class_name, group, method, drops in entries:
-            function = generator._base_functions()[method]
+            function = generator._writer_function(method)
             container, creation_statement = generator._class_element_source(function, group)
             emitted = generator._ast_tags(function, class_name, container, creation_statement)
             expected = sorted(emitted - set(definitions[release][group]))

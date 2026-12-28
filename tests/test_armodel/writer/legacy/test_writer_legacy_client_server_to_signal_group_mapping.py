@@ -80,12 +80,18 @@ def test_legacy_write_application_error_mapping_override(release):
 def test_legacy_writer_reuses_application_error_mapping_helper():
     import ast
 
-    path = Path("src/armodel/writer/legacy/base_arxml_writer_legacy.py")
-    cls = next(n for n in ast.parse(path.read_text(encoding="utf-8")).body if isinstance(n, ast.ClassDef) and n.name == "BaseARXMLWriterLegacy")
-    methods = {n.name: n for n in cls.body if isinstance(n, ast.FunctionDef)}
-    text = path.read_text(encoding="utf-8")
-    error_helper = ast.get_source_segment(text, methods["writeApplicationErrorMapping"])
-    aggregator = ast.get_source_segment(text, methods["writeClientServerToSignalGroupMapping"])
+    base_path = Path("src/armodel/writer/legacy/base_arxml_writer_legacy.py")
+    leaf_path = Path("src/armodel/writer/legacy/arxml_writer_r2_1_18.py")
+    base = next(n for n in ast.parse(base_path.read_text(encoding="utf-8")).body if isinstance(n, ast.ClassDef) and n.name == "BaseARXMLWriterLegacy")
+    leaf = next(n for n in ast.parse(leaf_path.read_text(encoding="utf-8")).body if isinstance(n, ast.ClassDef) and n.name == "ARXMLWriterR2_1_18")
+    base_methods = {n.name: n for n in base.body if isinstance(n, ast.FunctionDef)}
+    leaf_methods = {n.name: n for n in leaf.body if isinstance(n, ast.FunctionDef)}
+    base_text = base_path.read_text(encoding="utf-8")
+    leaf_text = leaf_path.read_text(encoding="utf-8")
+    stub = ast.get_source_segment(base_text, base_methods["writeApplicationErrorMapping"])
+    error_helper = ast.get_source_segment(leaf_text, leaf_methods["writeApplicationErrorMapping"])
+    aggregator = ast.get_source_segment(base_text, base_methods["writeClientServerToSignalGroupMapping"])
+    assert "notImplemented(" in stub
     assert "self.writeApplicationErrorMappingContent(" in error_helper
     assert "self.writeApplicationErrorMapping(" in aggregator
     assert "self.writeARObject(" not in error_helper

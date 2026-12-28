@@ -45,9 +45,9 @@ Columns of the writer table:
 
 | Item | Count |
 |---|---:|
-| Classes in the sync-todo index | 1977 |
-| Supported by at least one bundled XSD | 1971 |
-| Declared by at least one bundled XSD | 1971 |
+| Classes in the sync-todo index | 1978 |
+| Supported by at least one bundled XSD | 1972 |
+| Declared by at least one bundled XSD | 1972 |
 | Declared by no bundled XSD | 6 |
 | Supported by every release read | 120 |
 
@@ -59,42 +59,42 @@ Counts over the support table; the last two columns compare a release with the r
 
 | Release | Supported | Removed | Not declared | Newly supported | No longer supported |
 |---|---:|---:|---:|---:|---:|
-| `2.0` | 123 | 0 | 1854 | 123 | 0 |
-| `2.1.18` | 185 | 0 | 1792 | 62 | 0 |
-| `2.1.20` | 185 | 0 | 1792 | 0 | 0 |
-| `3.0.1` | 272 | 0 | 1705 | 91 | 4 |
-| `3.0.2` | 272 | 0 | 1705 | 0 | 0 |
-| `3.0.3` | 273 | 0 | 1704 | 1 | 0 |
-| `3.0.4` | 296 | 0 | 1681 | 23 | 0 |
-| `3.0.5` | 275 | 0 | 1702 | 0 | 21 |
-| `3.0.6` | 284 | 0 | 1693 | 9 | 0 |
-| `3.0.7` | 284 | 0 | 1693 | 0 | 0 |
-| `3.1.1` | 278 | 0 | 1699 | 5 | 11 |
-| `3.1.2` | 301 | 0 | 1676 | 23 | 0 |
-| `3.1.3` | 280 | 0 | 1697 | 0 | 21 |
-| `3.1.4` | 289 | 0 | 1688 | 9 | 0 |
-| `3.1.5` | 289 | 0 | 1688 | 0 | 0 |
-| `3.2.1` | 311 | 0 | 1666 | 22 | 0 |
-| `3.2.2` | 325 | 0 | 1652 | 14 | 0 |
-| `3.2.3` | 325 | 0 | 1652 | 0 | 0 |
-| `4.0.3` | 904 | 0 | 1073 | 584 | 5 |
-| `4.1.1` | 1093 | 0 | 884 | 189 | 0 |
-| `4.1.2` | 1111 | 0 | 866 | 18 | 0 |
-| `4.1.3` | 1113 | 0 | 864 | 2 | 0 |
-| `4.2.1` | 1323 | 21 | 633 | 231 | 21 |
-| `4.2.2` | 1335 | 21 | 621 | 12 | 0 |
-| `4.3.0` | 1545 | 32 | 400 | 221 | 11 |
-| `4.3.1` | 1559 | 32 | 386 | 14 | 0 |
-| `4.4.0` | 1615 | 35 | 327 | 60 | 4 |
-| `R19-03` | 1617 | 35 | 325 | 3 | 1 |
-| `R19-11` | 1654 | 40 | 283 | 42 | 5 |
-| `R20-11` | 1754 | 45 | 178 | 105 | 5 |
-| `R21-11` | 1774 | 60 | 143 | 35 | 15 |
-| `R22-11` | 1818 | 62 | 97 | 46 | 2 |
-| `R23-11` | 1901 | 67 | 9 | 89 | 6 |
-| `R24-11` | 1899 | 67 | 11 | 0 | 2 |
-| `R25-11` | 1831 | 135 | 11 | 0 | 68 |
-| `R26-11` | 1799 | 164 | 14 | 0 | 32 |
+| `2.0` | 123 | 0 | 1855 | 123 | 0 |
+| `2.1.18` | 185 | 0 | 1793 | 62 | 0 |
+| `2.1.20` | 185 | 0 | 1793 | 0 | 0 |
+| `3.0.1` | 272 | 0 | 1706 | 91 | 4 |
+| `3.0.2` | 272 | 0 | 1706 | 0 | 0 |
+| `3.0.3` | 273 | 0 | 1705 | 1 | 0 |
+| `3.0.4` | 296 | 0 | 1682 | 23 | 0 |
+| `3.0.5` | 275 | 0 | 1703 | 0 | 21 |
+| `3.0.6` | 284 | 0 | 1694 | 9 | 0 |
+| `3.0.7` | 284 | 0 | 1694 | 0 | 0 |
+| `3.1.1` | 278 | 0 | 1700 | 5 | 11 |
+| `3.1.2` | 301 | 0 | 1677 | 23 | 0 |
+| `3.1.3` | 280 | 0 | 1698 | 0 | 21 |
+| `3.1.4` | 289 | 0 | 1689 | 9 | 0 |
+| `3.1.5` | 289 | 0 | 1689 | 0 | 0 |
+| `3.2.1` | 311 | 0 | 1667 | 22 | 0 |
+| `3.2.2` | 325 | 0 | 1653 | 14 | 0 |
+| `3.2.3` | 325 | 0 | 1653 | 0 | 0 |
+| `4.0.3` | 904 | 0 | 1074 | 584 | 5 |
+| `4.1.1` | 1093 | 0 | 885 | 189 | 0 |
+| `4.1.2` | 1111 | 0 | 867 | 18 | 0 |
+| `4.1.3` | 1113 | 0 | 865 | 2 | 0 |
+| `4.2.1` | 1323 | 21 | 634 | 231 | 21 |
+| `4.2.2` | 1335 | 21 | 622 | 12 | 0 |
+| `4.3.0` | 1545 | 32 | 401 | 221 | 11 |
+| `4.3.1` | 1560 | 32 | 386 | 15 | 0 |
+| `4.4.0` | 1616 | 35 | 327 | 60 | 4 |
+| `R19-03` | 1618 | 35 | 325 | 3 | 1 |
+| `R19-11` | 1655 | 40 | 283 | 42 | 5 |
+| `R20-11` | 1755 | 45 | 178 | 105 | 5 |
+| `R21-11` | 1775 | 60 | 143 | 35 | 15 |
+| `R22-11` | 1819 | 62 | 97 | 46 | 2 |
+| `R23-11` | 1902 | 67 | 9 | 89 | 6 |
+| `R24-11` | 1900 | 67 | 11 | 0 | 2 |
+| `R25-11` | 1832 | 135 | 11 | 0 | 68 |
+| `R26-11` | 1800 | 164 | 14 | 0 | 32 |
 
 ### Schemas read
 
@@ -141,23 +141,26 @@ Counts over the support table; the last two columns compare a release with the r
 
 | Cell | 2.0 | 2.1.18 | 2.1.20 | 3.0.1 | 3.0.2 | 3.0.3 | 3.0.4 | 3.0.5 | 3.0.6 | 3.0.7 | 3.1.1 | 3.1.2 | 3.1.3 | 3.1.4 | 3.1.5 | 3.2.1 | 3.2.2 | 3.2.3 | 4.0.3 | 4.1.1 | 4.1.2 | 4.1.3 | 4.2.1 | 4.2.2 | 4.3.0 | 4.3.1 | 4.4.0 | R19-03 | R19-11 | R20-11 | R21-11 | R22-11 | R23-11 | R24-11 | R25-11 | R26-11 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `ARXMLWriterR4_0_3` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| `ARXMLWriterR2_1_18` | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `ARXMLWriterR4_0_3` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 3 | 3 | 3 | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | `ARXMLWriterR4_1_1` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 1 |
-| `ARXMLWriterR4_3_1` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 146 | 145 | 145 | 147 | 147 | 147 | 147 | 135 | 135 | 134 | 134 |
+| `ARXMLWriterR4_3_0` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `ARXMLWriterR4_3_1` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 148 | 146 | 146 | 147 | 147 | 147 | 147 | 135 | 135 | 134 | 134 |
+| `ARXMLWriterR4_4_0` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `ARXMLWriterR19_03` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
+| `ARXMLWriterR19_11` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | `ARXMLWriterR22_11` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | 14 | 14 | 13 | 13 |
 | `ARXMLWriterR23_11` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | 26 | 26 | 25 |
 | `ARXMLWriterR25_11` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
-| `BaseARXMLWriterLegacy` | 3 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `ARXMLWriter` | 93 | 140 | 140 | 199 | 199 | 200 | 217 | 201 | 208 | 208 | 205 | 222 | 206 | 213 | 213 | 231 | 243 | 243 | 328 | 478 | 487 | 488 | 634 | 640 | 783 | 694 | 739 | 740 | 769 | 854 | 879 | 900 | 952 | 950 | 906 | 890 |
+| `BaseARXMLWriterLegacy` | 3 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `ARXMLWriter` | 93 | 140 | 140 | 199 | 199 | 200 | 217 | 201 | 208 | 208 | 205 | 222 | 206 | 213 | 213 | 231 | 243 | 243 | 327 | 477 | 486 | 487 | 634 | 640 | 782 | 693 | 738 | 737 | 767 | 852 | 877 | 898 | 952 | 950 | 906 | 890 |
 | `AbstractARXMLWriter` | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | `BaseARXMLWriterR4x` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 360 | 360 | 360 | 360 | 360 | 360 | 360 | 317 | 317 | 317 | 317 | 317 | 317 | 317 | 311 | 311 | 311 | 311 |
-| `no writer method` | 27 | 40 | 40 | 68 | 68 | 68 | 73 | 69 | 71 | 71 | 68 | 73 | 69 | 71 | 71 | 75 | 77 | 77 | 212 | 250 | 259 | 260 | 324 | 330 | 397 | 398 | 410 | 411 | 417 | 432 | 427 | 437 | 460 | 460 | 437 | 422 |
+| `no writer method` | 27 | 40 | 40 | 68 | 68 | 68 | 73 | 69 | 71 | 71 | 68 | 73 | 69 | 71 | 71 | 75 | 77 | 77 | 212 | 250 | 259 | 260 | 324 | 330 | 394 | 395 | 407 | 408 | 417 | 432 | 427 | 437 | 460 | 460 | 437 | 422 |
 | `removed` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 21 | 21 | 32 | 32 | 35 | 35 | 40 | 45 | 60 | 62 | 67 | 67 | 135 | 164 |
-| `—` | 1854 | 1792 | 1792 | 1705 | 1705 | 1704 | 1681 | 1702 | 1693 | 1693 | 1699 | 1676 | 1697 | 1688 | 1688 | 1666 | 1652 | 1652 | 1073 | 884 | 866 | 864 | 633 | 621 | 400 | 386 | 327 | 325 | 283 | 178 | 143 | 97 | 9 | 11 | 11 | 14 |
+| `—` | 1855 | 1793 | 1793 | 1706 | 1706 | 1705 | 1682 | 1703 | 1694 | 1694 | 1700 | 1677 | 1698 | 1689 | 1689 | 1667 | 1653 | 1653 | 1074 | 885 | 867 | 865 | 634 | 622 | 401 | 386 | 327 | 325 | 283 | 178 | 143 | 97 | 9 | 11 | 11 | 14 |
 
 `ARXMLWriterR2_0` defines no writer method itself, so its column names the classes it inherits from.
-
-`ARXMLWriterR2_1_18` defines no writer method itself, so its column names the classes it inherits from.
 
 `ARXMLWriterR2_1_20` defines no writer method itself, so its column names the classes it inherits from.
 
@@ -199,14 +202,6 @@ Counts over the support table; the last two columns compare a release with the r
 
 `ARXMLWriterR4_2_2` defines no writer method itself, so its column names the classes it inherits from.
 
-`ARXMLWriterR4_3_0` defines no writer method itself, so its column names the classes it inherits from.
-
-`ARXMLWriterR4_4_0` defines no writer method itself, so its column names the classes it inherits from.
-
-`ARXMLWriterR19_03` defines no writer method itself, so its column names the classes it inherits from.
-
-`ARXMLWriterR19_11` defines no writer method itself, so its column names the classes it inherits from.
-
 `ARXMLWriterR20_11` defines no writer method itself, so its column names the classes it inherits from.
 
 `ARXMLWriterR21_11` defines no writer method itself, so its column names the classes it inherits from.
@@ -235,7 +230,7 @@ Counts over the support table; the last two columns compare a release with the r
 | `4.2.1` | 231 |
 | `4.2.2` | 12 |
 | `4.3.0` | 220 |
-| `4.3.1` | 14 |
+| `4.3.1` | 15 |
 | `4.4.0` | 60 |
 | `R19-03` | 3 |
 | `R19-11` | 40 |
@@ -261,7 +256,7 @@ Counts over the support table; the last two columns compare a release with the r
 | `R23-11` | 2 |
 | `R24-11` | 68 |
 | `R25-11` | 32 |
-| `R26-11` | 1799 |
+| `R26-11` | 1800 |
 | — (declared by no XSD) | 6 |
 
 ### Non-contiguous XSD presence
@@ -2249,6 +2244,7 @@ Classes that are absent or removed in a release between their first and last XSD
 | G37 | `ClientServerToSignalGroupMapping` |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
 | G37 | `ComFindServiceGrant` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ |
 | G37 | `ComFindServiceGrantDesign` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ |
+| G37 | `RPortPrototypeInExecutableInstanceRef` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G37 | `DataPrototypeInSystemRef` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
 | G37 | `DataPrototypeWithApplicationDataTypeInSystemRef` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
 | G37 | `DiagnosticAccessPermissionValidityEnum` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
@@ -2650,7 +2646,7 @@ Classes that are absent or removed in a release between their first and last XSD
 | G6 | `TlsCryptoCipherSuite` | `TLS-CRYPTO-CIPHER-SUITE` | class | class | 4.4.0 | R26-11 | `writeTlsCryptoCipherSuite()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter |
 | G6 | `TlsCryptoServiceMapping` | `TLS-CRYPTO-SERVICE-MAPPING` | class | class | 4.4.0 | R26-11 | `writeTlsCryptoServiceMapping()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter |
 | G6 | `DataTransformationSet` | `DATA-TRANSFORMATION-SET` | class | class | 4.2.1 | R26-11 | `writeDataTransformationSet()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter |
-| G6 | `DataPrototypeTransformationProps` | `DATA-PROTOTYPE-TRANSFORMATION-PROPS` | class | class | 4.3.0 | R26-11 | `writeDataPrototypeTransformationProps()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriter | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 |
+| G6 | `DataPrototypeTransformationProps` | `DATA-PROTOTYPE-TRANSFORMATION-PROPS` | class | class | 4.3.0 | R26-11 | `writeDataPrototypeTransformationProps()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriter | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR19_11 | ARXMLWriterR19_11 | ARXMLWriterR19_11 | ARXMLWriterR19_11 | ARXMLWriterR19_11 | ARXMLWriterR19_11 | ARXMLWriterR19_11 | ARXMLWriterR19_11 |
 | G6 | `TransformationISignalProps` | `TRANSFORMATION-I-SIGNAL-PROPS` | abstract | class | 4.2.1 | R26-11 | `writeTransformationISignalProps()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter |
 | G6 | `SOMEIPMessageTypeEnum` | `SOMEIP-MESSAGE-TYPE-ENUM` | class | enum | 4.2.2 | R26-11 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method |
 | G6 | `TlvDataIdDefinition` | `TLV-DATA-ID-DEFINITION` | class | class | 4.4.0 | R26-11 | `writeTlvDataIdDefinition()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter |
@@ -4216,8 +4212,8 @@ Classes that are absent or removed in a release between their first and last XSD
 | G36 | `SecurityEventContextData` | `SECURITY-EVENT-CONTEXT-DATA` | class | class | R20-11 | R23-11 | `writeSecurityEventContextData()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | removed | removed | removed |
 | G36 | `FunctionGroupStateInFunctionGroupSetInstanceRef` | `FUNCTION-GROUP-STATE-IN-FUNCTION-GROUP-SET-INSTANCE-REF` | class | class | R20-11 | R26-11 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method |
 | G36 | `DataFormatTailoring` | `DATA-FORMAT-TAILORING` | class | class | 4.3.0 | R24-11 | `writeDataFormatTailoring()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | removed | removed |
-| G37 | `ApplicationDataPrototypeInSystemInstanceRef` | `APPLICATION-DATA-PROTOTYPE-IN-SYSTEM-INSTANCE-REF` | class | class | 4.3.0 | R19-03 | `writeApplicationDataPrototypeInSystemInstanceRef()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | removed | removed | removed | removed | removed | removed | removed | removed |
-| G37 | `ApplicationErrorMapping` | `APPLICATION-ERROR-MAPPING` | class | class | 2.1.18 | 4.1.3 | `writeApplicationErrorMapping()` | — | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed |
+| G37 | `ApplicationDataPrototypeInSystemInstanceRef` | `APPLICATION-DATA-PROTOTYPE-IN-SYSTEM-INSTANCE-REF` | class | class | 4.3.0 | R19-03 | `writeApplicationDataPrototypeInSystemInstanceRef()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriterR4_3_0 | ARXMLWriterR4_3_0 | ARXMLWriterR4_3_0 | ARXMLWriterR4_3_0 | removed | removed | removed | removed | removed | removed | removed | removed |
+| G37 | `ApplicationErrorMapping` | `APPLICATION-ERROR-MAPPING` | class | class | 2.1.18 | 4.1.3 | `writeApplicationErrorMapping()` | — | ARXMLWriterR2_1_18 | ARXMLWriterR2_1_18 | ARXMLWriterR2_1_18 | ARXMLWriterR2_1_18 | ARXMLWriterR2_1_18 | ARXMLWriterR2_1_18 | ARXMLWriterR2_1_18 | ARXMLWriterR2_1_18 | ARXMLWriterR2_1_18 | ARXMLWriterR2_1_18 | ARXMLWriterR2_1_18 | ARXMLWriterR2_1_18 | ARXMLWriterR2_1_18 | ARXMLWriterR2_1_18 | ARXMLWriterR2_1_18 | ARXMLWriterR2_1_18 | ARXMLWriterR2_1_18 | ARXMLWriterR4_0_3 | ARXMLWriterR4_0_3 | ARXMLWriterR4_0_3 | ARXMLWriterR4_0_3 | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed |
 | G37 | `BswDebugInfo` | `BSW-DEBUG-INFO` | class | class | 4.0.3 | 4.2.2 | `writeBswDebugInfo()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed |
 | G37 | `CanNmRangeConfig` | `CAN-NM-RANGE-CONFIG` | class | class | 4.0.3 | 4.1.3 | `writeCanNmRangeConfig()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed |
 | G37 | `CanTpChannelModeType` | `CAN-TP-CHANNEL-MODE-TYPE` | class | enum | 3.2.1 | 4.3.1 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed |
@@ -4229,10 +4225,11 @@ Classes that are absent or removed in a release between their first and last XSD
 | G37 | `ClientServerRecordElementMapping` | `CLIENT-SERVER-RECORD-ELEMENT-MAPPING` | class | class | 2.1.18 | 4.1.3 | `writeClientServerRecordElementMapping()` | — | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed |
 | G37 | `ClientServerRecordTypeMapping` | `CLIENT-SERVER-RECORD-TYPE-MAPPING` | class | class | 2.1.18 | 4.1.3 | `writeClientServerRecordTypeMapping()` | — | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed |
 | G37 | `ClientServerToSignalGroupMapping` | `CLIENT-SERVER-TO-SIGNAL-GROUP-MAPPING` | class | class | 2.1.18 | 4.1.3 | `writeClientServerToSignalGroupMapping()` | — | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | BaseARXMLWriterLegacy | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed |
-| G37 | `ComFindServiceGrant` | `COM-FIND-SERVICE-GRANT` | class | class | R19-03 | R22-11 | `writeComFindServiceGrant()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | removed | removed | removed | removed |
-| G37 | `ComFindServiceGrantDesign` | `COM-FIND-SERVICE-GRANT-DESIGN` | class | class | R19-03 | R22-11 | `writeComFindServiceGrantDesign()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | ARXMLWriter | removed | removed | removed | removed |
-| G37 | `DataPrototypeInSystemRef` | `DATA-PROTOTYPE-IN-SYSTEM-REF` | abstract | — | 4.3.0 | R19-03 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | removed | removed | removed | removed | removed | removed | removed | removed |
-| G37 | `DataPrototypeWithApplicationDataTypeInSystemRef` | `DATA-PROTOTYPE-WITH-APPLICATION-DATA-TYPE-IN-SYSTEM-REF` | class | — | 4.3.0 | R19-03 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | removed | removed | removed | removed | removed | removed | removed | removed |
+| G37 | `ComFindServiceGrant` | `COM-FIND-SERVICE-GRANT` | class | class | R19-03 | R22-11 | `writeComFindServiceGrant()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriterR19_03 | ARXMLWriterR19_03 | ARXMLWriterR19_03 | ARXMLWriterR19_03 | ARXMLWriterR19_03 | removed | removed | removed | removed |
+| G37 | `ComFindServiceGrantDesign` | `COM-FIND-SERVICE-GRANT-DESIGN` | class | class | R19-03 | R22-11 | `writeComFindServiceGrantDesign()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriterR19_03 | ARXMLWriterR19_03 | ARXMLWriterR19_03 | ARXMLWriterR19_03 | ARXMLWriterR19_03 | removed | removed | removed | removed |
+| G37 | `RPortPrototypeInExecutableInstanceRef` | `R-PORT-PROTOTYPE-IN-EXECUTABLE-INSTANCE-REF` | class | class | 4.3.1 | R26-11 | `writeRPortPrototypeInExecutableInstanceRef()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 | ARXMLWriterR4_3_1 |
+| G37 | `DataPrototypeInSystemRef` | `DATA-PROTOTYPE-IN-SYSTEM-REF` | abstract | class | 4.3.0 | R19-03 | `writeDataPrototypeInSystemRef()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriterR4_3_0 | ARXMLWriterR4_3_0 | ARXMLWriterR4_3_0 | ARXMLWriterR4_3_0 | removed | removed | removed | removed | removed | removed | removed | removed |
+| G37 | `DataPrototypeWithApplicationDataTypeInSystemRef` | `DATA-PROTOTYPE-WITH-APPLICATION-DATA-TYPE-IN-SYSTEM-REF` | class | class | 4.3.0 | R19-03 | `writeDataPrototypeWithApplicationDataTypeInSystemRef()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriterR4_3_0 | ARXMLWriterR4_3_0 | ARXMLWriterR4_3_0 | ARXMLWriterR4_3_0 | removed | removed | removed | removed | removed | removed | removed | removed |
 | G37 | `DiagnosticAccessPermissionValidityEnum` | `DIAGNOSTIC-ACCESS-PERMISSION-VALIDITY-ENUM` | class | — | 4.2.1 | R19-11 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | removed | removed | removed | removed | removed | removed | removed |
 | G37 | `DiagnosticClearEventBehaviorEnum` | `DIAGNOSTIC-CLEAR-EVENT-BEHAVIOR-ENUM` | class | — | 4.2.1 | R19-11 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | removed | removed | removed | removed | removed | removed | removed |
 | G37 | `DiagnosticDataCaptureEnum` | `DIAGNOSTIC-DATA-CAPTURE-ENUM` | class | — | 4.2.1 | R20-11 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | removed | removed | removed | removed | removed | removed |
@@ -4253,7 +4250,7 @@ Classes that are absent or removed in a release between their first and last XSD
 | G37 | `EnvironmentCaptureToReportingEnum` | `ENVIRONMENT-CAPTURE-TO-REPORTING-ENUM` | class | — | 4.2.1 | R21-11 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | removed | removed | removed | removed | removed |
 | G37 | `EthernetFrame` | `ETHERNET-FRAME` | class | — | 4.0.3 | 4.2.2 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed |
 | G37 | `IkeAuthenticationMethodEnum` | `IKE-AUTHENTICATION-METHOD-ENUM` | class | — | 4.4.0 | R20-11 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | removed | removed | removed | removed | removed | removed |
-| G37 | `ImplementationDataTypeElementInSystemRef` | `IMPLEMENTATION-DATA-TYPE-ELEMENT-IN-SYSTEM-REF` | class | — | 4.3.0 | R19-03 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | removed | removed | removed | removed | removed | removed | removed | removed |
+| G37 | `ImplementationDataTypeElementInSystemRef` | `IMPLEMENTATION-DATA-TYPE-ELEMENT-IN-SYSTEM-REF` | class | class | 4.3.0 | R19-03 | `writeImplementationDataTypeElementInSystemRef()` | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ARXMLWriterR4_3_0 | ARXMLWriterR4_3_1 | ARXMLWriterR4_4_0 | ARXMLWriterR4_4_0 | removed | removed | removed | removed | removed | removed | removed | removed |
 | G37 | `KeyUsageRestrictionEnum` | `KEY-USAGE-RESTRICTION-ENUM` | class | — | 4.2.1 | 4.2.2 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed |
 | G37 | `LinNmCluster` | `LIN-NM-CLUSTER` | class | — | 4.3.0 | R19-03 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | removed | removed | removed | removed | removed | removed | removed | removed |
 | G37 | `LogicAddress` | `LOGIC-ADDRESS` | class | — | 4.0.3 | 4.2.2 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | no writer method | no writer method | no writer method | no writer method | no writer method | no writer method | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed | removed |
