@@ -714,6 +714,7 @@ from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics impo
 )
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.CustomServiceInstance import DiagnosticCustomServiceInstance
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.ResponseOnEvent import (
+    DiagnosticDataChangeTrigger,
     DiagnosticInitialEventStatusEnum,
     DiagnosticResponseOnEventTrigger,
 )
@@ -13640,6 +13641,10 @@ class ARXMLParser(AbstractARXMLParser):
     def readDiagnosticResponseOnEventTrigger(self, element: ET.Element, trigger: DiagnosticResponseOnEventTrigger):
         self.readARObject(element, trigger)
         trigger.setInitialEventStatus(self.getChildElementOptionalEnumValue(element, "INITIAL-EVENT-STATUS", DiagnosticInitialEventStatusEnum))
+
+    def readDiagnosticDataChangeTrigger(self, element: ET.Element, trigger: DiagnosticDataChangeTrigger):
+        self.readDiagnosticResponseOnEventTrigger(element, trigger)
+        trigger.setDataIdentifierRef(self.getChildElementOptionalRefType(element, "DATA-IDENTIFIER-REF"))
 
     def readDiagnosticResponseOnEvent(self, element: ET.Element, response_on_event: DiagnosticResponseOnEvent):
         self.logger.debug("Read DiagnosticResponseOnEvent <%s>" % response_on_event.getShortName())

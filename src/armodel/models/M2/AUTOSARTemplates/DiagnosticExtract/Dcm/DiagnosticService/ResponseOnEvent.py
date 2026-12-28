@@ -2,9 +2,9 @@ from abc import ABC
 from typing import Optional
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import AREnum
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import AREnum, RefType
 
-__all__ = ["DiagnosticInitialEventStatusEnum", "DiagnosticResponseOnEventTrigger"]
+__all__ = ["DiagnosticDataChangeTrigger", "DiagnosticInitialEventStatusEnum", "DiagnosticResponseOnEventTrigger"]
 
 
 class DiagnosticInitialEventStatusEnum(AREnum):
@@ -69,4 +69,39 @@ class DiagnosticResponseOnEventTrigger(ARObject, ABC):
         """
         if value is not None:
             self.initialEventStatus = value
+        return self
+
+
+class DiagnosticDataChangeTrigger(DiagnosticResponseOnEventTrigger):
+    """This represents the ability to define a trigger based on the change of a given DiagnosticDataIdentifier."""
+
+    # DiagnosticDataChangeTrigger method parity checklist:
+    # Spec: AUTOSAR_TPS_DiagnosticExtractTemplate.pdf (R4.3.1), Table 5.68, p.128
+    # Spec verified: R4.3.1
+    # Releases: R4.2.1 - R26-11
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1
+    # [x] getDataIdentifierRef [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.3.1
+    # [x] setDataIdentifierRef [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
+
+    def __init__(self):
+        super().__init__()
+
+        # This represents the corresponding DiagnosticDataIdentifier.
+        self.dataIdentifierRef: Optional[RefType] = None
+
+    def getDataIdentifierRef(self) -> Optional[RefType]:
+        """
+        This represents the corresponding DiagnosticDataIdentifier.
+        """
+        return self.dataIdentifierRef
+
+    def setDataIdentifierRef(self, value: Optional[RefType]):
+        """
+        This represents the corresponding DiagnosticDataIdentifier.
+
+        A None value is a no-op and does not overwrite an existing dataIdentifierRef.
+        """
+        if value is not None:
+            self.dataIdentifierRef = value
         return self

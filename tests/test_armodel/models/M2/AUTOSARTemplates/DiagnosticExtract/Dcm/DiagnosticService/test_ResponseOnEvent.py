@@ -3,10 +3,12 @@
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.ResponseOnEvent import (
+    DiagnosticDataChangeTrigger,
     DiagnosticInitialEventStatusEnum,
     DiagnosticResponseOnEventTrigger,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
 
 CLASS_NOTE = "This represents the ability to further specify the events that are associated with the execution of the diagnostic service."
 MEMBER_NOTE = "This represents the initial status of the enclosing DiagnosticResponseOnEventTrigger."
@@ -83,3 +85,47 @@ class TestDiagnosticInitialEventStatusEnum:
         enum = DiagnosticInitialEventStatusEnum()
         assert enum.validateEnumValue("RETURN-ON-EVENT-CLEARED") is True
         assert enum.validateEnumValue("RETURN-ON-EVENT-STOPPED") is True
+
+
+class TestDiagnosticDataChangeTrigger:
+    CLASS_NOTE = "This represents the ability to define a trigger based on the change of a given DiagnosticDataIdentifier."
+    MEMBER_NOTE = "This represents the corresponding DiagnosticDataIdentifier."
+
+    def test_defaults_and_inheritance(self):
+        obj = DiagnosticDataChangeTrigger()
+        assert isinstance(obj, DiagnosticResponseOnEventTrigger)
+        assert isinstance(obj, ARObject)
+        assert obj.getDataIdentifierRef() is None
+        assert obj.getInitialEventStatus() is None
+        assert obj.getChecksum() is None
+
+    def test_class_docstring_is_spec_note_verbatim(self):
+        assert DiagnosticDataChangeTrigger.__doc__.strip() == self.CLASS_NOTE
+
+    def test_init_has_no_docstring(self):
+        assert DiagnosticDataChangeTrigger.__init__.__doc__ is None
+
+    def test_get_set_data_identifier_ref(self):
+        obj = DiagnosticDataChangeTrigger()
+        ref = RefType().setValue("DiagnosticDataIdentifiers/MyDid").setDest("DIAGNOSTIC-DATA-IDENTIFIER")
+        assert obj.setDataIdentifierRef(ref) is obj
+        assert obj.getDataIdentifierRef() == ref
+
+    def test_set_data_identifier_ref_none_is_noop(self):
+        obj = DiagnosticDataChangeTrigger()
+        ref = RefType().setValue("DiagnosticDataIdentifiers/MyDid")
+        obj.setDataIdentifierRef(ref)
+        assert obj.setDataIdentifierRef(None) is obj
+        assert obj.getDataIdentifierRef() == ref
+
+    def test_getter_docstring_is_spec_note_verbatim(self):
+        assert DiagnosticDataChangeTrigger.getDataIdentifierRef.__doc__.strip() == self.MEMBER_NOTE
+
+    def test_setter_docstring_is_spec_note_plus_none_noop(self):
+        doc = DiagnosticDataChangeTrigger.setDataIdentifierRef.__doc__
+        assert self.MEMBER_NOTE in doc
+        assert "A None value is a no-op" in doc
+
+    def test_member_default_is_none(self):
+        obj = DiagnosticDataChangeTrigger()
+        assert obj.__dict__["dataIdentifierRef"] is None
