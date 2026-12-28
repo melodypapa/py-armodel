@@ -297,18 +297,18 @@ reads it verbatim. The remaining classes take Step 1's text from the **last live
   - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
   - [ ] Step 9 — Verify (9a) + confirm (9b)
 
-- [ ] `DiagnosticDataChangeTrigger` — ARObject — legacy: R23-11 XSD `DIAGNOSTIC-DATA-CHANGE-TRIGGER` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_DiagnosticExtractTemplate.pdf` (Table 5.68, p.128)
-  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm.py (new file)
+- [x] `DiagnosticDataChangeTrigger` — ARObject — legacy: R23-11 XSD `DIAGNOSTIC-DATA-CHANGE-TRIGGER` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_DiagnosticExtractTemplate.pdf` (Table 5.68, p.128) — stamped `# Spec verified: R4.3.1` 2026-12-28 (user 9b confirmation for issue #1183; sync commit: 260f073db)
+  - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm/DiagnosticService/ResponseOnEvent.py (resolved from the spec Package row; Rule 0007, not the generated `Dcm.py` hint)
   - spec package: `AUTOSAR Templates::DiagnosticExtract::Dcm::DiagnosticService::ResponseOnEvent::DiagnosticDataChangeTrigger`
-  - [ ] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_DiagnosticExtractTemplate.pdf Table 5.68, p.128 (no R23-11 table) + the R23-11 XSD documentation
-  - [ ] Step 2 — Write model class unit test (Red)
-  - [ ] Step 3 — Implement model class (Green)
-  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
-  - [ ] Step 5 — Write reader/writer round-trip test (Red)
-  - [ ] Step 6 — Update parser & writer (Green)
-  - [ ] Step 7 — Update checklist comment
-  - [ ] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it)
-  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - [x] Step 1 — Sync members & description from R4.3.1 AUTOSAR_TPS_DiagnosticExtractTemplate.pdf Table 5.68, p.128 (no R23-11 table) + the R23-11 XSD documentation — Note verbatim; Base `DiagnosticResponseOnEventTrigger`; 1 ref attribute `dataIdentifier` → `dataIdentifierRef: Optional[RefType]` (`DATA-IDENTIFIER-REF`, minOccurs=0, removed R21-11+); Package `...::DiagnosticService::ResponseOnEvent` → `ResponseOnEvent.py` (Rule 0007 overrides stale `Dcm.py` hint); XSD sequence `AR-OBJECT` → `DIAGNOSTIC-RESPONSE-ON-EVENT-TRIGGER` → `DIAGNOSTIC-DATA-CHANGE-TRIGGER`; `# Releases: R4.2.1 - R26-11`
+  - [x] Step 2 — Write model class unit test (Red) — test_ResponseOnEvent.py (8 new tests), ImportError before implementation
+  - [x] Step 3 — Implement model class (Green) — `DiagnosticExtract/Dcm/DiagnosticService/ResponseOnEvent.py` with `class DiagnosticDataChangeTrigger(DiagnosticResponseOnEventTrigger)`, PEP 526 `self.dataIdentifierRef: Optional[RefType] = None`, get/set pair; explicit export in `models/__init__.py`; 23 model tests + import parity test passed
+  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class Note + member Note verbatim from R4.3.1 Table 5.68 into class docstring, inline `__init__` comment, getter/setter docstrings + None-no-op line; programmatic diff VERBATIM MATCH 4/4; `__init__.__doc__` None
+  - [x] Step 5 — Write reader/writer round-trip test (Red) — parser test_diagnostic_data_change_trigger.py (3 tests: all members, empty wrapper, validation ON) + writer/r4x test_diagnostic_data_change_trigger.py (35 tests: active/removed/inactive spans, unset/None, validation ON, docstring spans); 33 failed / 2 passed before wiring
+  - [x] Step 6 — Update parser & writer (Green) — `readDiagnosticDataChangeTrigger` calls `readDiagnosticResponseOnEventTrigger` once + `DATA-IDENTIFIER-REF`; additive opt-in writeDiagnosticDataChangeTrigger stub in `arxml_writer.py`, real body in `ARXMLWriterR4_2_1` (`R4.2.1 - R20-11`, calls parent helper once, emits `DATA-IDENTIFIER-REF`), removed-status override in `ARXMLWriterR21_11` (`R21-11 - R26-11`, emits element and skips removed members silently per Rule 0044); 35 reader/writer tests passed; audit PASS
+  - [x] Step 7 — Update checklist comment — 3-row 6-column block above `__init__`, `# Spec: AUTOSAR_TPS_DiagnosticExtractTemplate.pdf (R4.3.1), Table 5.68, p.128`, `# Releases: R4.2.1 - R26-11`, marker written in 9b; audit PASS (0 FAIL, 1 WARN on removed DATA-IDENTIFIER-REF answered in 8/9b)
+  - [x] Step 8 — Deviations (Rule 0019 legacy row: last live release + the release that dropped it) — class-level `legacy (R4.3.1 Table 5.68, p.128); removed in R21-11, kept because the R23-11 XSD still declares it` row + ref-suffix/multiplicity/module/base/parent-combine rows in method_deviation_by_class.md; no to-fix deviation
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-12-28 (57 targeted + 12003 parser/writer + 3 Rule 0022 gate + coverage snippet PASS; audit_class.py PASS — 0 FAIL, 1 WARN on removed DATA-IDENTIFIER-REF and WRITE-ORDER/VERSION INFO hand-offs answered in 9b; npm run lint incl. ty clean; touched-file black clean; integration round-trip 54 passed / 1 pre-existing baseline failure in Bswmd_BswM.arxml unrelated to these tags, 0 occurrences of DIAGNOSTIC-DATA-CHANGE-TRIGGER / DATA-IDENTIFIER-REF in that fixture); 9b user-confirmed 2026-12-28: stamp `# Spec verified: R4.3.1` written, sync commit `260f073db`
 
 - [ ] `DiagnosticDtcChangeTrigger` — ARObject — legacy: R23-11 XSD `DIAGNOSTIC-DTC-CHANGE-TRIGGER` declares it with `atp.Status="removed"`; no R23-11 table, documented in R4.3.1 `AUTOSAR_TPS_DiagnosticExtractTemplate.pdf` (Table 5.69, p.128)
   - module: M2/AUTOSARTemplates/DiagnosticExtract/Dcm.py (new file)
