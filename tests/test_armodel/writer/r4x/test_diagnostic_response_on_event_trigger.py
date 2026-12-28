@@ -11,7 +11,10 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.ResponseOnEvent import DiagnosticResponseOnEventTrigger
+from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.ResponseOnEvent import (
+    DiagnosticInitialEventStatusEnum,
+    DiagnosticResponseOnEventTrigger,
+)
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, String
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 from armodel.writer.r4x.arxml_writer_r4_1_3 import ARXMLWriterR4_1_3
@@ -58,7 +61,7 @@ def _populated_trigger() -> ConcreteDiagnosticResponseOnEventTrigger:
     obj = ConcreteDiagnosticResponseOnEventTrigger()
     obj.setChecksum(String().setValue("12345"))
     obj.setTimestamp(DateTime().setValue("2026-12-28T12:00:00Z"))
-    obj.setInitialEventStatus("RETURN-ON-EVENT-CLEARED")
+    obj.setInitialEventStatus(DiagnosticInitialEventStatusEnum().setValue(DiagnosticInitialEventStatusEnum.ENUM_RETURN_ON_EVENT_CLEARED))
     return obj
 
 

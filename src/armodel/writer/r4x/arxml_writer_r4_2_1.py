@@ -16,4 +16,4 @@ class ARXMLWriterR4_2_1(ARXMLWriterR4_1_3):
         """
         if trigger is not None:
             self.writeARObject(element, trigger)
-            self.setChildElementOptionalStringValue(element, "INITIAL-EVENT-STATUS", trigger.getInitialEventStatus())
+            self.setChildElementOptionalEnumValue(element, "INITIAL-EVENT-STATUS", trigger.getInitialEventStatus())

@@ -2,8 +2,37 @@ from abc import ABC
 from typing import Optional
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import AREnum
 
-__all__ = ["DiagnosticResponseOnEventTrigger"]
+__all__ = ["DiagnosticInitialEventStatusEnum", "DiagnosticResponseOnEventTrigger"]
+
+
+class DiagnosticInitialEventStatusEnum(AREnum):
+    """This represents the ability to define an initial status for the ROE service."""
+
+    # DiagnosticInitialEventStatusEnum method parity checklist:
+    # Spec: R4.3.1/AUTOSAR_TPS_DiagnosticExtractTemplate.pdf, Table 5.70, p.129 (R4.3.1)
+    # Spec verified: R4.3.1
+    # Releases: R4.2.1 - R26-11
+    # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+    # (no methods) — enum value form serialized on DiagnosticResponseOnEventTrigger.initialEventStatus
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1
+
+    # This means that the ResponseOnEvent is initially cleared. Tags: atp.EnumerationValue=0
+    # Active PDF literal (R4.2.1 Table 5.53, R4.3.1 Table 5.70); atp.Status=removed in R21-11–R26-11 XSD (since R21-11)
+    ENUM_RETURN_ON_EVENT_CLEARED = "RETURN-ON-EVENT-CLEARED"
+
+    # This means that the ResponseOnEvent is initially stopped. Tags: atp.EnumerationValue=1
+    # Active PDF literal (R4.2.1 Table 5.53, R4.3.1 Table 5.70); atp.Status=removed in R21-11–R26-11 XSD (since R21-11)
+    ENUM_RETURN_ON_EVENT_STOPPED = "RETURN-ON-EVENT-STOPPED"
+
+    def __init__(self):
+        super().__init__(
+            [
+                DiagnosticInitialEventStatusEnum.ENUM_RETURN_ON_EVENT_CLEARED,
+                DiagnosticInitialEventStatusEnum.ENUM_RETURN_ON_EVENT_STOPPED,
+            ]
+        )
 
 
 class DiagnosticResponseOnEventTrigger(ARObject, ABC):
@@ -11,13 +40,12 @@ class DiagnosticResponseOnEventTrigger(ARObject, ABC):
 
     # DiagnosticResponseOnEventTrigger method parity checklist:
     # Spec: AUTOSAR_TPS_DiagnosticExtractTemplate.pdf (R4.3.1), Table 5.67, p.128
+    # Spec verified: R4.3.1
     # Releases: R4.2.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__               [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.3.1
-    # [ ] getInitialEventStatus  [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
-    # [ ] setInitialEventStatus  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
-
-    # Placeholder str type for DiagnosticInitialEventStatusEnum (Rule 0001.10); rows stay open until the enum is synced.
+    # [x] getInitialEventStatus  [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R4.3.1
+    # [x] setInitialEventStatus  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.3.1
 
     def __init__(self):
         if type(self) is DiagnosticResponseOnEventTrigger:
@@ -25,15 +53,15 @@ class DiagnosticResponseOnEventTrigger(ARObject, ABC):
         super().__init__()
 
         # This represents the initial status of the enclosing DiagnosticResponseOnEventTrigger.
-        self.initialEventStatus: Optional[str] = None
+        self.initialEventStatus: Optional[DiagnosticInitialEventStatusEnum] = None
 
-    def getInitialEventStatus(self) -> Optional[str]:
+    def getInitialEventStatus(self) -> Optional[DiagnosticInitialEventStatusEnum]:
         """
         This represents the initial status of the enclosing DiagnosticResponseOnEventTrigger.
         """
         return self.initialEventStatus
 
-    def setInitialEventStatus(self, value: Optional[str]):
+    def setInitialEventStatus(self, value: Optional[DiagnosticInitialEventStatusEnum]):
         """
         This represents the initial status of the enclosing DiagnosticResponseOnEventTrigger.
 
