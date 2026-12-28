@@ -2179,7 +2179,7 @@ Status: **0/81** completed
 
 ## Group37
 
-Status: **39/60** completed
+Status: **40/60** completed
 
 | Class Name                                             | Standard / XSD | Status      | Commit ID  |
 | ------------------------------------------------------ | -------------- | ----------- | ---------- |
@@ -2204,7 +2204,7 @@ Status: **39/60** completed
 | `DiagnosticAccessPermissionValidityEnum`               | R4.3.1         | [ ] Pending | N/A        |
 | `DiagnosticClearEventBehaviorEnum`                     | R4.3.1         | [ ] Pending | N/A        |
 | `DiagnosticDataCaptureEnum`                            | R4.3.1         | [ ] Pending | N/A        |
-| `DiagnosticDataChangeTrigger`                          | R4.3.1         | [ ] Pending | N/A        |
+| `DiagnosticDataChangeTrigger`                          | R4.3.1         | [x] Done    | 260f073db4 |
 | `DiagnosticDtcChangeTrigger`                           | R4.3.1         | [ ] Pending | N/A        |
 | `DiagnosticEcuProps`                                   | R4.3.1         | [ ] Pending | N/A        |
 | `DiagnosticInitialEventStatusEnum`                     | R4.3.1         | [x] Done    | 390e64a02e |

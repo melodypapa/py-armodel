@@ -12,13 +12,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 935 | 47.3% |
+| [x] Done | 936 | 47.3% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 935 | 47.3% |
 | [ ] Implemented | 70 | 3.5% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 21 | 1.1% |
+| [ ] Pending | 20 | 1.0% |
 
 | Class Name                                              | Standard / XSD       | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -560,7 +560,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticCustomServiceInstance`                       | R23-11               | [x] Done    | eaaa35969b                               | Group23          |
 | `DiagnosticDataByIdentifier`                            | R23-11               | [ ] Deferred| 06afa0fffc                               | Group24          |
 | `DiagnosticDataCaptureEnum`                             | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
-| `DiagnosticDataChangeTrigger`                           | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
+| `DiagnosticDataChangeTrigger`                           | R4.3.1               | [x] Done    | 260f073db4                               | Group37          |
 | `DiagnosticDataElement`                                 | R23-11               | [ ] Deferred| 38af8d9723                               | Group23          |
 | `DiagnosticDataIdentifier`                              | R23-11               | [x] Done    | c2b240c786                               | Group23          |
 | `DiagnosticDataIdentifierSet`                           | R23-11               | [ ] Deferred| 303f7cf31d                               | Group25          |
