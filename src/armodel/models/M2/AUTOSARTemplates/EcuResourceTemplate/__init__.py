@@ -167,32 +167,30 @@ class HwPin(HwDescriptionEntity, Identifiable, VariationPointCapable):
 
 
 class HwPinGroupContent(ARObject):
-    """
-    This meta-class specifies a mixture of hwPins and hwPinGroups.
-    """
+    """This meta-class specifies a mixture of hwPins and hwPinGroups."""
 
     # HwPinGroupContent method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.6, p.20
+    # Spec: R26-11/AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.6, p.20
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__           [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] createHwPin        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getHwPin           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] createHwPinGroup   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getHwPinGroup      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] __init__           [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] createHwPin        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getHwPin           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] createHwPinGroup   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getHwPinGroup      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # This aggregation represents a hardware pin in a hardware pin group.
+        # This aggregation represents a hardware pin in a hardware pin group. Stereotypes: atpVariation Tags: vh.latestBindingTime=systemDesignTime xml.roleWrapperElement=false
         self.hwPin: Optional[HwPin] = None
 
-        # This aggregation represents a nested hardware pin group.
+        # This aggregation represents a nested hardware pin group. Stereotypes: atpVariation Tags: vh.latestBindingTime=systemDesignTime xml.roleWrapperElement=false
         self.hwPinGroup: Optional[HwPinGroup] = None
 
     def createHwPin(self, short_name: str) -> HwPin:
-        """
-        This aggregation represents a hardware pin in a hardware pin group.
-        """
+        """This aggregation represents a hardware pin in a hardware pin group. Stereotypes: atpVariation Tags: vh.latestBindingTime=systemDesignTime xml.roleWrapperElement=false"""
         if self.hwPin is not None and self.hwPin.getShortName() == short_name:
             return self.hwPin
         pin = HwPin(self, short_name)
@@ -200,15 +198,11 @@ class HwPinGroupContent(ARObject):
         return pin
 
     def getHwPin(self) -> Optional[HwPin]:
-        """
-        This aggregation represents a hardware pin in a hardware pin group.
-        """
+        """This aggregation represents a hardware pin in a hardware pin group. Stereotypes: atpVariation Tags: vh.latestBindingTime=systemDesignTime xml.roleWrapperElement=false"""
         return self.hwPin
 
     def createHwPinGroup(self, short_name: str) -> HwPinGroup:
-        """
-        This aggregation represents a nested hardware pin group.
-        """
+        """This aggregation represents a nested hardware pin group. Stereotypes: atpVariation Tags: vh.latestBindingTime=systemDesignTime xml.roleWrapperElement=false"""
         if self.hwPinGroup is not None and self.hwPinGroup.getShortName() == short_name:
             return self.hwPinGroup
         pin_group = HwPinGroup(self, short_name)
@@ -216,9 +210,7 @@ class HwPinGroupContent(ARObject):
         return pin_group
 
     def getHwPinGroup(self) -> Optional[HwPinGroup]:
-        """
-        This aggregation represents a nested hardware pin group.
-        """
+        """This aggregation represents a nested hardware pin group. Stereotypes: atpVariation Tags: vh.latestBindingTime=systemDesignTime xml.roleWrapperElement=false"""
         return self.hwPinGroup
 
 

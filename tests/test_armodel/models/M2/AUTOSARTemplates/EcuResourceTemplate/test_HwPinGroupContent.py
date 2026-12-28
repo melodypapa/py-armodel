@@ -51,15 +51,15 @@ class TestHwPinGroupContent:
         assert content.getHwPinGroup() is group
 
     def test_member_docstrings_verbatim(self):
-        """Member docstrings must carry the Table 2.6 Notes verbatim (Rule 0001.4/0012)."""
+        """Member docstrings must carry the R26-11 Table 2.6 Notes verbatim (Rule 0001.4/0012)."""
         assert HwPinGroupContent.__doc__ is not None, "Class docstring must contain spec Note"
         assert "This meta-class specifies a mixture of hwPins and hwPinGroups." in HwPinGroupContent.__doc__, "Class docstring must contain spec Note verbatim"
 
         notes = {
-            "getHwPin": "This aggregation represents a hardware pin in a hardware pin group.",
-            "createHwPin": "This aggregation represents a hardware pin in a hardware pin group.",
-            "getHwPinGroup": "This aggregation represents a nested hardware pin group.",
-            "createHwPinGroup": "This aggregation represents a nested hardware pin group.",
+            "getHwPin": "This aggregation represents a hardware pin in a hardware pin group. Stereotypes: atpVariation Tags: vh.latestBindingTime=systemDesignTime xml.roleWrapperElement=false",
+            "createHwPin": "This aggregation represents a hardware pin in a hardware pin group. Stereotypes: atpVariation Tags: vh.latestBindingTime=systemDesignTime xml.roleWrapperElement=false",
+            "getHwPinGroup": "This aggregation represents a nested hardware pin group. Stereotypes: atpVariation Tags: vh.latestBindingTime=systemDesignTime xml.roleWrapperElement=false",
+            "createHwPinGroup": "This aggregation represents a nested hardware pin group. Stereotypes: atpVariation Tags: vh.latestBindingTime=systemDesignTime xml.roleWrapperElement=false",
         }
         for method_name, note in notes.items():
             method = getattr(HwPinGroupContent, method_name)
