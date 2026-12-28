@@ -12,10 +12,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 937 | 47.4% |
+| [x] Done | 938 | 47.4% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 935 | 47.3% |
+| [ ] Deferred | 934 | 47.2% |
 | [ ] Implemented | 70 | 3.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 20 | 1.0% |
@@ -1070,9 +1070,9 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `HwElementConnector`                                    | R23-11               | [ ] Deferred| f48bef4731                               | Group27          |
 | `HwPin`                                                 | R23-11               | [x] Done    | ff5b0e0865                               | Group1           |
 | `HwPinConnector`                                        | R23-11               | [ ] Deferred| 2bf0929ad2                               | Group27          |
-| `HwPinGroup`                                            | R23-11               | [x] Done    | 13ea807cbe                               | Group1           |
+| `HwPinGroup`                                            | R26-11               | [x] Done    | 13ea807cbe                               | Group1           |
 | `HwPinGroupConnector`                                   | R23-11               | [ ] Deferred| acdd47866a                               | Group27          |
-| `HwPinGroupContent`                                     | R23-11               | [ ] Deferred| cb322b20cb                               | Group27          |
+| `HwPinGroupContent`                                     | R26-11               | [x] Done    | cb322b20cb                               | Group27          |
 | `HwPortMapping`                                         | R23-11               | [x] Done    | 7d94510497                               | Group7           |
 | `HwType`                                                | R26-11               | [x] Done    | 80b2b9dd8a                               | Group1           |
 | `IEEE1722TpAafAes3DataTypeEnum`                         | R23-11               | [ ] Deferred| N/A                                      | Group33          |

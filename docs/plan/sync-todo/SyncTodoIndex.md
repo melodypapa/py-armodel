@@ -18,8 +18,8 @@ Status: **90/90** completed
 | `ReferenceBase`                         | R23-11         | [x] Done | 192dfd9467 |
 | `MultilanguageReferrable`               | R23-11         | [x] Done | 7c7157a02b |
 | `HwPin`                                 | R23-11         | [x] Done | ff5b0e0865 |
-| `HwPinGroup`                            | R23-11         | [x] Done | 13ea807cbe |
-| `HwType`                                | R23-11         | [x] Done | 80b2b9dd8a |
+| `HwPinGroup`                            | R26-11         | [x] Done | 13ea807cbe |
+| `HwType`                                | R26-11         | [x] Done | 80b2b9dd8a |
 | `HwElement`                             | R23-11         | [x] Done | a5a77d03fb |
 | `FirewallRule`                          | R26-11         | [x] Done | 9c0a9860a8 |
 | `PortInterfaceBlueprintMapping`         | R4.1.3         | [x] Done | aec046b9cc |
@@ -1355,7 +1355,7 @@ Status: **21/78** completed
 
 ## Group27
 
-Status: **2/75** completed
+Status: **3/75** completed
 
 | Class Name                                  | Standard / XSD | Status          | Commit ID  |
 | ------------------------------------------- | -------------- | --------------- | ---------- |
@@ -1372,7 +1372,7 @@ Status: **2/75** completed
 | `EcucReferenceValue`                        | R23-11         | [ ] Pending*    | 5986011aa6 |
 | `EcucInstanceReferenceValue`                | R23-11         | [ ] Pending*    | 9d34a15176 |
 | `HwDescriptionEntity`                       | R23-11         | [ ] Pending*    | 8a55380861 |
-| `HwPinGroupContent`                         | R23-11         | [ ] Pending*    | cb322b20cb |
+| `HwPinGroupContent`                         | R26-11         | [x] Done        | cb322b20cb |
 | `HwElementConnector`                        | R23-11         | [ ] Pending*    | f48bef4731 |
 | `HwPinGroupConnector`                       | R23-11         | [ ] Pending*    | acdd47866a |
 | `HwPinConnector`                            | R23-11         | [ ] Pending*    | 2bf0929ad2 |
