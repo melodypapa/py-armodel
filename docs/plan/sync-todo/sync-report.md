@@ -12,13 +12,13 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 933 | 47.2% |
+| [x] Done | 935 | 47.3% |
 | [x] Deferred | 17 | 0.9% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 936 | 47.3% |
+| [ ] Deferred | 935 | 47.3% |
 | [ ] Implemented | 70 | 3.5% |
 | [ ] Created | 0 | 0.0% |
-| [ ] Pending | 22 | 1.1% |
+| [ ] Pending | 21 | 1.1% |
 
 | Class Name                                              | Standard / XSD       | Status      | Commit ID                                | Groups           |
 | ------------------------------------------------------- | -------------------- | ------------| ---------------------------------------- | ---------------- |
@@ -631,7 +631,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticInfoType`                                    | R23-11               | [ ] Deferred| 87a45b092d                               | Group25          |
 | `DiagnosticInhibitSourceEventMapping`                   | R23-11               | [ ] Deferred| d488a5e4a8                               | Group26          |
 | `DiagnosticInhibitionMaskEnum`                          | R23-11               | [x] Done    | a626eec5da                               | Group26          |
-| `DiagnosticInitialEventStatusEnum`                      | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
+| `DiagnosticInitialEventStatusEnum`                      | R4.3.1               | [x] Done    | 390e64a02e                               | Group37          |
 | `DiagnosticIoControlClass`                              | R23-11               | [ ] Deferred| a6a5ff87e4                               | Group24          |
 | `DiagnosticIoControlNeeds`                              | R23-11               | [ ] Implemented| 21bb1840e1                               | Group23          |
 | `DiagnosticIumpr`                                       | R23-11               | [ ] Deferred| 3dce1b74b0                               | Group25          |
@@ -716,7 +716,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DiagnosticResponseOnEventActionEnum`                   | R23-11               | [ ] Deferred| 96ca415327                               | Group24          |
 | `DiagnosticResponseOnEventClass`                        | R23-11               | [ ] Deferred| e39a10b0d8                               | Group24          |
 | `DiagnosticResponseOnEventNeeds`                        | R4.3.1               | [ ] Pending | N/A                                      | Group37          |
-| `DiagnosticResponseOnEventTrigger`                      | R4.3.1               | [ ] Deferred| 28679c8d5c                               | Group37          |
+| `DiagnosticResponseOnEventTrigger`                      | R4.3.1               | [x] Done    | 390e64a02e                               | Group37          |
 | `DiagnosticResponseToEcuResetEnum`                      | R23-11               | [ ] Deferred| 4c37389432                               | Group24          |
 | `DiagnosticRoutine`                                     | R23-11               | [ ] Deferred| 5f356c335d                               | Group24          |
 | `DiagnosticRoutineControl`                              | R23-11               | [ ] Deferred| b7485f7941                               | Group24          |
