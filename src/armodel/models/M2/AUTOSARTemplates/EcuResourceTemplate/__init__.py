@@ -220,29 +220,29 @@ class HwPinGroup(HwDescriptionEntity, Identifiable, VariationPointCapable):
     """
 
     # HwPinGroup method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.5, p.19
-    # Spec verified: R23-11
+    # Spec: R26-11/AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.5, p.19
+    # Spec verified: R26-11
     # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getHwPinGroupContent    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setHwPinGroupContent    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getHwPinGroupContent    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setHwPinGroupContent    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self, parent, short_name: str):
         super().__init__(parent, short_name)
 
-        # This aggregation describes the contained pins/pin groups.
+        # This aggregation describes the contained pins/pin groups. Tags: atp.Splitkey=hwPinGroupContent
         self.hwPinGroupContent: Optional[HwPinGroupContent] = None
 
     def getHwPinGroupContent(self) -> Optional[HwPinGroupContent]:
         """
-        This aggregation describes the contained pins/pin groups.
+        This aggregation describes the contained pins/pin groups. Tags: atp.Splitkey=hwPinGroupContent
         """
         return self.hwPinGroupContent
 
     def setHwPinGroupContent(self, value: HwPinGroupContent):
         """
-        This aggregation describes the contained pins/pin groups.
+        This aggregation describes the contained pins/pin groups. Tags: atp.Splitkey=hwPinGroupContent
         A None value is a no-op and does not overwrite an existing hwPinGroupContent.
 
         Returns:
