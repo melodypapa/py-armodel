@@ -25,15 +25,15 @@ from armodel.models.M2.MSR.Documentation.Annotation import Annotation
 
 class HwType(HwDescriptionEntity, ARElement):
     """
-    This represents the ability to describe Hardware types on an abstract level. The particular types of hardware are distinguished by the category. This category determines the applicable attributes. The possible categories and attributes are defined in HwCategory.
+    This represents the ability to describe Hardware types on an abstract level. The particular types of hardware are distinguished by the category. This category determines the applicable attributes. The possible categories and attributes are defined in HwCategory. Tags: atp.recommendedPackage=HwTypes
     """
 
     # HwType method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.3, p.17
-    # Spec verified: R23-11
+    # Spec: R26-11/AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.3, p.17
+    # Spec verified: R26-11
     # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     def __init__(self, parent, short_name: str):
         super().__init__(parent, short_name)

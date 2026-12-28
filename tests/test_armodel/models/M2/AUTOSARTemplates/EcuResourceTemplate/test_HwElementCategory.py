@@ -60,6 +60,12 @@ def test_hw_type_is_concrete():
     assert isinstance(hw_type, HwType)
 
 
+def test_hw_type_docstring_verbatim():
+    """R26-11 Table 2.3 Note + Tags tail copied verbatim to the class docstring."""
+    note = "This represents the ability to describe Hardware types on an abstract level. The particular types of hardware are distinguished by the category. This category determines the applicable attributes. The possible categories and attributes are defined in HwCategory. Tags: atp.recommendedPackage=HwTypes"
+    assert HwType.__doc__.strip() == note
+
+
 def test_hw_type_heritage_diamond_matches_spec_base():
     """Table 2.3 Base is a diamond: HwDescriptionEntity (schema parent group) + ARElement."""
     assert HwType.__bases__ == (HwDescriptionEntity, ARElement)

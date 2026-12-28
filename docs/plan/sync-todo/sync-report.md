@@ -1074,7 +1074,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `HwPinGroupConnector`                                   | R23-11               | [ ] Deferred| acdd47866a                               | Group27          |
 | `HwPinGroupContent`                                     | R23-11               | [ ] Deferred| cb322b20cb                               | Group27          |
 | `HwPortMapping`                                         | R23-11               | [x] Done    | 7d94510497                               | Group7           |
-| `HwType`                                                | R23-11               | [x] Done    | 80b2b9dd8a                               | Group1           |
+| `HwType`                                                | R26-11               | [x] Done    | 80b2b9dd8a                               | Group1           |
 | `IEEE1722TpAafAes3DataTypeEnum`                         | R23-11               | [ ] Deferred| N/A                                      | Group33          |
 | `IEEE1722TpAafConnection`                               | R23-11               | [ ] Deferred| N/A                                      | Group33          |
 | `IEEE1722TpAafFormatEnum`                               | R23-11               | [ ] Deferred| N/A                                      | Group33          |
