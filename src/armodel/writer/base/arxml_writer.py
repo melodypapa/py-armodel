@@ -15,8 +15,6 @@ from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeploymen
     DoIpRule,
     FirewallRule,
     FirewallRuleProps,
-    Ipv4Rule,
-    Ipv6Rule,
     PayloadBytePatternRule,
     PayloadBytePatternRulePart,
     SomeipProtocolRule,
@@ -10456,65 +10454,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.notImplemented("Unsupported Ipv6Rule in releases before R22-11")
 
     def writeFirewallRule(self, element: ET.Element, rule: FirewallRule):
-        self.logger.debug("Write FirewallRule %s", rule.getShortName())
-        rule_tag = ET.SubElement(element, "FIREWALL-RULE")
-        self.writeIdentifiable(rule_tag, rule)
-        self.setChildElementOptionalPositiveInteger(rule_tag, "BUCKET-SIZE", rule.getBucketSize())
-        dataLinkLayerRule_value = rule.getDataLinkLayerRule()
-        if dataLinkLayerRule_value is not None:
-            data_link_layer_rule_tag = ET.SubElement(rule_tag, "DATA-LINK-LAYER-RULE")
-            self.writeDataLinkLayerRule(data_link_layer_rule_tag, dataLinkLayerRule_value)
-        ddsRule_value = rule.getDdsRule()
-        if ddsRule_value is not None:
-            dds_rule_tag = ET.SubElement(rule_tag, "DDS-RULE")
-            self.writeDdsRule(dds_rule_tag, ddsRule_value)
-        doIpRule_value = rule.getDoIpRule()
-        if doIpRule_value is not None:
-            do_ip_rule_tag = ET.SubElement(rule_tag, "DO-IP-RULE")
-            self.writeDoIpRule(do_ip_rule_tag, doIpRule_value)
-        networkLayerRule_value = rule.getNetworkLayerRule()
-        if networkLayerRule_value is not None:
-            network_layer_rule = networkLayerRule_value
-            if isinstance(network_layer_rule, Ipv4Rule):
-                network_layer_rule_tag = ET.SubElement(rule_tag, "NETWORK-LAYER-RULE")
-                ipv4_rule_tag = ET.SubElement(network_layer_rule_tag, "IPV-4-RULE")
-                self.writeIpv4Rule(ipv4_rule_tag, network_layer_rule)
-            elif isinstance(network_layer_rule, Ipv6Rule):
-                network_layer_rule_tag = ET.SubElement(rule_tag, "NETWORK-LAYER-RULE")
-                ipv6_rule_tag = ET.SubElement(network_layer_rule_tag, "IPV-6-RULE")
-                self.writeIpv6Rule(ipv6_rule_tag, network_layer_rule)
-            else:
-                network_layer_rule_tag = ET.SubElement(rule_tag, "NETWORK-LAYER-RULE")
-                self.writeARObject(network_layer_rule_tag, network_layer_rule)
-        payload_rules = rule.getPayloadBytePatternRules()
-        if len(payload_rules) > 0:
-            rules_tag = ET.SubElement(rule_tag, "PAYLOAD-BYTE-PATTERN-RULES")
-            for payload_rule in payload_rules:
-                payload_rule_tag = ET.SubElement(rules_tag, "PAYLOAD-BYTE-PATTERN-RULE")
-                self.writePayloadBytePatternRule(payload_rule_tag, payload_rule)
-        self.setChildElementOptionalPositiveInteger(rule_tag, "REFILL-AMOUNT", rule.getRefillAmount())
-        someipRule_value = rule.getSomeipRule()
-        if someipRule_value is not None:
-            someip_rule_tag = ET.SubElement(rule_tag, "SOMEIP-RULE")
-            self.writeSomeipProtocolRule(someip_rule_tag, someipRule_value)
-        someipSdRule_value = rule.getSomeipSdRule()
-        if someipSdRule_value is not None:
-            someip_sd_rule_tag = ET.SubElement(rule_tag, "SOMEIP-SD-RULE")
-            self.writeSomeipSdRule(someip_sd_rule_tag, someipSdRule_value)
-        transportLayerRule_value = rule.getTransportLayerRule()
-        if transportLayerRule_value is not None:
-            transport_rule = transportLayerRule_value
-            if isinstance(transport_rule, TcpRule):
-                transport_layer_rule_tag = ET.SubElement(rule_tag, "TRANSPORT-LAYER-RULE")
-                tcp_rule_tag = ET.SubElement(transport_layer_rule_tag, "TCP-RULE")
-                self.writeTcpRule(tcp_rule_tag, transport_rule)
-            elif isinstance(transport_rule, UdpRule):
-                transport_layer_rule_tag = ET.SubElement(rule_tag, "TRANSPORT-LAYER-RULE")
-                udp_rule_tag = ET.SubElement(transport_layer_rule_tag, "UDP-RULE")
-                self.writeUdpRule(udp_rule_tag, transport_rule)
-            else:
-                transport_layer_rule_tag = ET.SubElement(rule_tag, "TRANSPORT-LAYER-RULE")
-                self.writeTransportLayerRule(transport_layer_rule_tag, transport_rule)
+        self.notImplemented("Unsupported FirewallRule in releases before R22-11")
 
     def writeStateDependentFirewall(self, element: ET.Element, firewall: StateDependentFirewall):
         self.logger.debug("Write StateDependentFirewall %s", firewall.getShortName())
