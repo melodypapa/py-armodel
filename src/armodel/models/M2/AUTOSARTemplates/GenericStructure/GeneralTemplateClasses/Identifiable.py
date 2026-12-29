@@ -4497,7 +4497,7 @@ class GlobalTimeGateway(Identifiable, VariationPointCapable):
     # (stereotype-inherent). VARIATION-POINT is the last element of the XSD GLOBAL-TIME-GATEWAY group
     # (AUTOSAR_00052.xsd l.64849, xml.sequenceOffset=10000, "Applicable for: GlobalTimeDomain.gateway"):
     # the reader reads it inside readIdentifiable, the writer emits it as the tail after the class's
-    # own elements (writeIdentifiable is called with write_variation_point=False). Aggregator dispatch
+    # own elements (writeVariationPointCapable is called at the tail). Aggregator dispatch
     # (GlobalTimeDomain.gateway) is pending — GlobalTimeDomain is a later-wave class.
 
     def __init__(self, parent: ARObject, short_name: str):
@@ -4586,7 +4586,7 @@ class GlobalTimeMaster(Identifiable, VariationPointCapable, ABC):
     # (AUTOSAR_00052.xsd l.64923, xml.sequenceOffset=10000, "Applicable for:
     # GlobalTimeDomain.globalTimeMaster"): the reader reads it inside readIdentifiable, the writer
     # emits it as the tail after the class's own elements (writeIdentifiable is called with
-    # write_variation_point=False). Abstract XML-bearing base: the reusable readGlobalTimeMaster /
+    # tail via writeVariationPointCapable). Abstract XML-bearing base: the reusable readGlobalTimeMaster /
     # writeGlobalTimeMaster helpers own the five group elements and are called by the concrete
     # master subclasses. Aggregator dispatch (GlobalTimeDomain.globalTimeMaster) is pending —
     # GlobalTimeDomain is a later-wave class.
@@ -4719,7 +4719,7 @@ class GlobalTimeSlave(Identifiable, VariationPointCapable, ABC):
     # (stereotype-inherent). VARIATION-POINT is the last element of the XSD GLOBAL-TIME-SLAVE group
     # (AUTOSAR_00052.xsd l.64988, xml.sequenceOffset=10000, "Applicable for: GlobalTimeDomain.slave"):
     # the reader reads it inside readIdentifiable, the writer emits it as the tail after the class's
-    # own elements (writeIdentifiable is called with write_variation_point=False). Aggregator dispatch
+    # own elements (writeVariationPointCapable is called at the tail). Aggregator dispatch
     # (GlobalTimeDomain.slave) is pending — GlobalTimeDomain is a later-wave class.
 
     def __init__(self, parent: ARObject, short_name: str):

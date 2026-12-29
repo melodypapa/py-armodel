@@ -323,3 +323,4 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
                 else:
                     transport_layer_rule_tag = ET.SubElement(rule_tag, "TRANSPORT-LAYER-RULE")
                     self.writeTransportLayerRule(transport_layer_rule_tag, transport_rule)
+            self.writeVariationPointCapable(rule_tag, rule)

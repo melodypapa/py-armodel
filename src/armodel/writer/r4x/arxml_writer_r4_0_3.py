@@ -32,7 +32,7 @@ class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
         """
         if hw_pin is not None:
             child_element = ET.SubElement(parent, "HW-PIN")
-            self.writeHwDescriptionEntity(child_element, hw_pin, write_variation_point=False)
+            self.writeHwDescriptionEntity(child_element, hw_pin)
             self.setChildElementOptionalIntegerValue(child_element, "PIN-NUMBER", hw_pin.getPinNumber())
             self.writeVariationPoint(child_element, hw_pin.getVariationPoint())
 
