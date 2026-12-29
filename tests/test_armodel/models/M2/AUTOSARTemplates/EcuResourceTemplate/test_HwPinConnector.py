@@ -71,3 +71,10 @@ class TestHwPinConnector:
         assert hints["value"] == typing.Optional[RefType]
         assert hints["return"] is HwPinConnector
         assert typing.get_type_hints(HwPinConnector.getHwPinRefs)["return"] == typing.List[RefType]
+
+
+def test_hw_pin_connector_docstrings_verbatim_r26_11():
+    """R26-11 Table 2.10 Notes + Tags tail copied verbatim."""
+    note = "This association connects two hardware pins. Tags: atp.Splitkey=hwPin"
+    assert HwPinConnector.addHwPinRef.__doc__.strip().splitlines()[0] == note
+    assert HwPinConnector.getHwPinRefs.__doc__.strip().splitlines()[0] == note

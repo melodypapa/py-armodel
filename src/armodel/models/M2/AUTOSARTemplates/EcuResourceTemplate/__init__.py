@@ -261,21 +261,23 @@ class HwPinConnector(Describable):
     """
 
     # HwPinConnector method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.10, p.22
+    # Spec: R26-11/AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.10, p.22
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addHwPinRef           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getHwPinRefs          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] __init__              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] addHwPinRef           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getHwPinRefs          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # This association connects two hardware pins.
+        # This association connects two hardware pins. Tags: atp.Splitkey=hwPin
         self.hwPinRefs: List[RefType] = []
 
     def addHwPinRef(self, value: Optional[RefType]) -> HwPinConnector:
         """
-        This association connects two hardware pins.
+        This association connects two hardware pins. Tags: atp.Splitkey=hwPin
 
         A None value is a no-op and does not add an hwPinRef.
         """
@@ -285,7 +287,7 @@ class HwPinConnector(Describable):
 
     def getHwPinRefs(self) -> List[RefType]:
         """
-        This association connects two hardware pins.
+        This association connects two hardware pins. Tags: atp.Splitkey=hwPin
         """
         return self.hwPinRefs
 
