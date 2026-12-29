@@ -94,3 +94,18 @@ class TestHwPinGroupConnector:
         assert hints["value"] == typing.Optional[RefType]
         assert hints["return"] is HwPinGroupConnector
         assert typing.get_type_hints(HwPinGroupConnector.getHwPinGroupRefs)["return"] == typing.List[RefType]
+
+
+def test_hw_pin_group_connector_docstrings_verbatim_r26_11():
+    """R26-11 Table 2.9 Notes + Tags/Stereotypes tails copied verbatim."""
+    pin_note = (
+        "This represents one particular connection between two hardware pins. "
+        "The connected pins shall match the connection provided by the parent hwPinGroup Connection. "
+        "Stereotypes: atpVariation Tags: atp.Splitkey=hwPinConnection, "
+        "hwPin Connection.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime"
+    )
+    group_note = "This association connects two hardware pin groups. Tags: atp.Splitkey=hwPinGroup"
+    for method in (HwPinGroupConnector.addHwPinConnection, HwPinGroupConnector.getHwPinConnections):
+        assert method.__doc__.strip().splitlines()[0] == pin_note
+    for method in (HwPinGroupConnector.addHwPinGroupRef, HwPinGroupConnector.getHwPinGroupRefs):
+        assert method.__doc__.strip().splitlines()[0] == group_note

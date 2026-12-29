@@ -300,26 +300,28 @@ class HwPinGroupConnector(Describable):
     """
 
     # HwPinGroupConnector method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.9, p.22
+    # Spec: R26-11/AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.9, p.22
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addHwPinConnection        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getHwPinConnections       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addHwPinGroupRef          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getHwPinGroupRefs         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] addHwPinConnection        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getHwPinConnections       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addHwPinGroupRef          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getHwPinGroupRefs         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # This represents one particular connection between two hardware pins. The connected pins shall match the connection provided by the parent hwPinGroup Connection.
+        # This represents one particular connection between two hardware pins. The connected pins shall match the connection provided by the parent hwPinGroup Connection. Stereotypes: atpVariation Tags: atp.Splitkey=hwPinConnection, hwPin Connection.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime
         self.hwPinConnections: List[HwPinConnector] = []
 
-        # This association connects two hardware pin groups.
+        # This association connects two hardware pin groups. Tags: atp.Splitkey=hwPinGroup
         self.hwPinGroupRefs: List[RefType] = []
 
     def addHwPinConnection(self, value: Optional[HwPinConnector]) -> HwPinGroupConnector:
         """
-        This represents one particular connection between two hardware pins. The connected pins shall match the connection provided by the parent hwPinGroup Connection.
+        This represents one particular connection between two hardware pins. The connected pins shall match the connection provided by the parent hwPinGroup Connection. Stereotypes: atpVariation Tags: atp.Splitkey=hwPinConnection, hwPin Connection.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime
 
         A None value is a no-op and does not add an hwPinConnection.
         """
@@ -329,13 +331,13 @@ class HwPinGroupConnector(Describable):
 
     def getHwPinConnections(self) -> List[HwPinConnector]:
         """
-        This represents one particular connection between two hardware pins. The connected pins shall match the connection provided by the parent hwPinGroup Connection.
+        This represents one particular connection between two hardware pins. The connected pins shall match the connection provided by the parent hwPinGroup Connection. Stereotypes: atpVariation Tags: atp.Splitkey=hwPinConnection, hwPin Connection.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime
         """
         return self.hwPinConnections
 
     def addHwPinGroupRef(self, value: Optional[RefType]) -> HwPinGroupConnector:
         """
-        This association connects two hardware pin groups.
+        This association connects two hardware pin groups. Tags: atp.Splitkey=hwPinGroup
 
         A None value is a no-op and does not add an hwPinGroupRef.
         """
@@ -345,7 +347,7 @@ class HwPinGroupConnector(Describable):
 
     def getHwPinGroupRefs(self) -> List[RefType]:
         """
-        This association connects two hardware pin groups.
+        This association connects two hardware pin groups. Tags: atp.Splitkey=hwPinGroup
         """
         return self.hwPinGroupRefs
 

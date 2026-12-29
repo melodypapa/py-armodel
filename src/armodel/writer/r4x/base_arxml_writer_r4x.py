@@ -3783,6 +3783,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
                 self.setChildElementOptionalRefType(refs_element, "HW-PIN-REF", ref)
 
     def writeHwPinGroupConnector(self, parent: ET.Element, group: HwPinGroupConnector):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         child_element = ET.SubElement(parent, "HW-PIN-GROUP-CONNECTOR")
         self.writeDescribable(child_element, group)
         connections = group.getHwPinConnections()
