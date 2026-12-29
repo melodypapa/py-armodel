@@ -360,31 +360,33 @@ class HwElementConnector(Describable):
     """
 
     # HwElementConnector method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.8, p.21
+    # Spec: R26-11/AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.8, p.21
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addHwElementRef             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getHwElementRefs            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addHwPinConnection          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getHwPinConnections         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addHwPinGroupConnection     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getHwPinGroupConnections    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] __init__                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] addHwElementRef             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getHwElementRefs            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addHwPinConnection          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getHwPinConnections         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addHwPinGroupConnection     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getHwPinGroupConnections    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # This association connects two hardware elements.
+        # This association connects two hardware elements. Tags: atp.Splitkey=hwElement
         self.hwElementRefs: List[RefType] = []
 
-        # This represents one particular connection between two hardware pins. This connection shall be used if pin-to-pin-connection is to be described but no description of the connection between the hierarchical composition of HwPinGroups (using HwPinGroupConnector) is required.
+        # This represents one particular connection between two hardware pins. This connection shall be used if pin-to-pin-connection is to be described but no description of the connection between the hierarchical composition of HwPinGroups (using HwPinGroupConnector) is required. Stereotypes: atpVariation Tags: atp.Splitkey=hwPinConnection, hwPin Connection.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=60
         self.hwPinConnections: List[HwPinConnector] = []
 
-        # This represents one particular connection between two hardware pin groups.
+        # This represents one particular connection between two hardware pin groups. Stereotypes: atpVariation Tags: atp.Splitkey=hwPinGroupConnection, hwPinGroup Connection.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=50
         self.hwPinGroupConnections: List[HwPinGroupConnector] = []
 
     def addHwElementRef(self, value: Optional[RefType]) -> HwElementConnector:
         """
-        This association connects two hardware elements.
+        This association connects two hardware elements. Tags: atp.Splitkey=hwElement
 
         A None value is a no-op and does not add an hwElementRef.
         """
@@ -394,13 +396,13 @@ class HwElementConnector(Describable):
 
     def getHwElementRefs(self) -> List[RefType]:
         """
-        This association connects two hardware elements.
+        This association connects two hardware elements. Tags: atp.Splitkey=hwElement
         """
         return self.hwElementRefs
 
     def addHwPinConnection(self, value: Optional[HwPinConnector]) -> HwElementConnector:
         """
-        This represents one particular connection between two hardware pins. This connection shall be used if pin-to-pin-connection is to be described but no description of the connection between the hierarchical composition of HwPinGroups (using HwPinGroupConnector) is required.
+        This represents one particular connection between two hardware pins. This connection shall be used if pin-to-pin-connection is to be described but no description of the connection between the hierarchical composition of HwPinGroups (using HwPinGroupConnector) is required. Stereotypes: atpVariation Tags: atp.Splitkey=hwPinConnection, hwPin Connection.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=60
 
         A None value is a no-op and does not add an hwPinConnection.
         """
@@ -410,13 +412,13 @@ class HwElementConnector(Describable):
 
     def getHwPinConnections(self) -> List[HwPinConnector]:
         """
-        This represents one particular connection between two hardware pins. This connection shall be used if pin-to-pin-connection is to be described but no description of the connection between the hierarchical composition of HwPinGroups (using HwPinGroupConnector) is required.
+        This represents one particular connection between two hardware pins. This connection shall be used if pin-to-pin-connection is to be described but no description of the connection between the hierarchical composition of HwPinGroups (using HwPinGroupConnector) is required. Stereotypes: atpVariation Tags: atp.Splitkey=hwPinConnection, hwPin Connection.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=60
         """
         return self.hwPinConnections
 
     def addHwPinGroupConnection(self, value: Optional[HwPinGroupConnector]) -> HwElementConnector:
         """
-        This represents one particular connection between two hardware pin groups.
+        This represents one particular connection between two hardware pin groups. Stereotypes: atpVariation Tags: atp.Splitkey=hwPinGroupConnection, hwPinGroup Connection.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=50
 
         A None value is a no-op and does not add an hwPinGroupConnection.
         """
@@ -426,44 +428,44 @@ class HwElementConnector(Describable):
 
     def getHwPinGroupConnections(self) -> List[HwPinGroupConnector]:
         """
-        This represents one particular connection between two hardware pin groups.
+        This represents one particular connection between two hardware pin groups. Stereotypes: atpVariation Tags: atp.Splitkey=hwPinGroupConnection, hwPinGroup Connection.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=50
         """
         return self.hwPinGroupConnections
 
 
 class HwElement(HwDescriptionEntity, ARElement):
     """
-    This represents the ability to describe Hardware Elements on an instance level. The particular types of hardware are distinguished by the category. This category determines the applicable attributes. The possible categories and attributes are defined in HwCategory.
+    This represents the ability to describe Hardware Elements on an instance level. The particular types of hardware are distinguished by the category. This category determines the applicable attributes. The possible categories and attributes are defined in HwCategory. Tags: atp.recommendedPackage=HwElements
     """
 
     # HwElement method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.4, p.18
-    # Spec verified: R23-11
+    # Spec: R26-11/AUTOSAR_CP_TPS_ECUResourceTemplate.pdf, Table 2.4, p.18
+    # Spec verified: R26-11
     # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getHwElementConnections [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addHwElementConnection  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getHwPinGroups          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] createHwPinGroup        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getNestedElementRefs    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addNestedElementRef     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getHwElementConnections [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addHwElementConnection  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getHwPinGroups          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] createHwPinGroup        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getNestedElementRefs    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addNestedElementRef     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self, parent, short_name: str):
         super().__init__(parent, short_name)
 
-        # This represents one particular connection between two hardware elements.
+        # This represents one particular connection between two hardware elements. Stereotypes: atpVariation Tags: atp.Splitkey=hwElementConnection, hwElement Connection.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=110
         self.hwElementConnections: List[HwElementConnector] = []
 
-        # This aggregation is used to describe the connection facilities of a hardware element. Note that hardware element has no pins but only pingroups.
+        # This aggregation is used to describe the connection facilities of a hardware element. Note that hardware element has no pins but only pingroups. Stereotypes: atpVariation Tags: atp.Splitkey=hwPinGroup, hwPinGroup.shortName, hw PinGroup.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=90
         self.hwPinGroups: List[HwPinGroup] = []
 
-        # This association is used to establish hierarchies of hw elements. Note that one particular HwElement can be target of this association only once. I.e. multiple instantiation of the same HwElement is not supported (at any hierarchy level).
+        # This association is used to establish hierarchies of hw elements. Note that one particular HwElement can be target of this association only once. I.e. multiple instantiation of the same HwElement is not supported (at any hierarchy level). Stereotypes: atpVariation Tags: atp.Splitkey=nestedElement, nestedElement.hwElement, nestedElement.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=70
         self.nestedElementRefs: List[RefType] = []
 
     def getHwElementConnections(self) -> List[HwElementConnector]:
         """
-        This represents one particular connection between two hardware elements.
+        This represents one particular connection between two hardware elements. Stereotypes: atpVariation Tags: atp.Splitkey=hwElementConnection, hwElement Connection.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=110
 
         Returns:
             The list of hwElementConnections, or an empty list if none are set
