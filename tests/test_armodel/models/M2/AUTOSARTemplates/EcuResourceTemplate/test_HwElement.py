@@ -75,3 +75,45 @@ def test_get_set_nested_element_refs_none_noop():
     hw_element = HwElement(AUTOSAR.getInstance(), "TestHwElement")
     hw_element.addNestedElementRef(None)
     assert hw_element.getNestedElementRefs() == []
+
+
+def test_hw_element_docstrings_verbatim_r26_11():
+    """R26-11 Table 2.4 Notes + Tags/Stereotypes tails copied verbatim into class and accessor docstrings."""
+    class_note = (
+        "This represents the ability to describe Hardware Elements on an instance level. "
+        "The particular types of hardware are distinguished by the category. "
+        "This category determines the applicable attributes. "
+        "The possible categories and attributes are defined in HwCategory. "
+        "Tags: atp.recommendedPackage=HwElements"
+    )
+    assert HwElement.__doc__.strip() == class_note
+
+    notes = [
+        (
+            HwElement.getHwElementConnections,
+            HwElement.addHwElementConnection,
+            "This represents one particular connection between two hardware elements. "
+            "Stereotypes: atpVariation Tags: atp.Splitkey=hwElementConnection, "
+            "hwElement Connection.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=110",
+        ),
+        (
+            HwElement.getHwPinGroups,
+            HwElement.createHwPinGroup,
+            "This aggregation is used to describe the connection facilities of a hardware element. "
+            "Note that hardware element has no pins but only pingroups. "
+            "Stereotypes: atpVariation Tags: atp.Splitkey=hwPinGroup, hwPinGroup.shortName, "
+            "hw PinGroup.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=90",
+        ),
+        (
+            HwElement.getNestedElementRefs,
+            HwElement.addNestedElementRef,
+            "This association is used to establish hierarchies of hw elements. "
+            "Note that one particular HwElement can be target of this association only once. "
+            "I.e. multiple instantiation of the same HwElement is not supported (at any hierarchy level). "
+            "Stereotypes: atpVariation Tags: atp.Splitkey=nestedElement, nestedElement.hwElement, "
+            "nestedElement.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=70",
+        ),
+    ]
+    for getter, mutator, note in notes:
+        assert getter.__doc__.strip().splitlines()[0] == note
+        assert mutator.__doc__.strip().splitlines()[0] == note

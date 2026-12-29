@@ -8,13 +8,16 @@ IDENTIFIABLE / HwDescriptionEntity values or any of the three own aggregations o
 schema-validated write -> re-parse cycle.
 """
 
+import inspect
 import os
 import tempfile
 
+from armodel.factory import ARXMLWriterFactory
 from armodel.models import AUTOSAR, HwElement
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwElementConnector, HwPinGroupContent
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType, String
 from armodel.parser.arxml_parser import ARXMLParser
+from armodel.writer.legacy.base_arxml_writer_legacy import BaseARXMLWriterLegacy
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
@@ -74,3 +77,18 @@ class TestWriteHwElement:
         finally:
             if os.path.exists(file_path):
                 os.remove(file_path)
+
+
+class TestWriteHwElementActivation:
+    def test_release_family_bodies_match_xsd_groups(self):
+        """R2.0-R3.2.3 HW-ELEMENT has a disjoint legacy group; R4.0.3+ emits the R26-11 group."""
+        legacy = inspect.getsource(BaseARXMLWriterLegacy.writeHwElement)
+        assert "HW-ELEMENT" in legacy
+        assert "NESTED-ELEMENTS" not in legacy
+        assert "HW-PIN-GROUPS" not in legacy
+        assert "HW-ELEMENT-CONNECTIONS" not in legacy
+        base_class = next(k for k in BaseARXMLWriterLegacy.__mro__ if k.__name__ == "ARXMLWriter")
+        r4x = inspect.getsource(base_class.writeHwElement)
+        assert "NESTED-ELEMENTS" in r4x and "HW-PIN-GROUPS" in r4x and "HW-ELEMENT-CONNECTIONS" in r4x
+        assert ARXMLWriterFactory._WRITERS["2.0"].writeHwElement is BaseARXMLWriterLegacy.writeHwElement
+        assert ARXMLWriterFactory._WRITERS["4.0.3"].writeHwElement is base_class.writeHwElement

@@ -474,7 +474,7 @@ class HwElement(HwDescriptionEntity, ARElement):
 
     def addHwElementConnection(self, value: HwElementConnector):
         """
-        This represents one particular connection between two hardware elements.
+        This represents one particular connection between two hardware elements. Stereotypes: atpVariation Tags: atp.Splitkey=hwElementConnection, hwElement Connection.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=110
 
         A None value is a no-op and does not add an hwElementConnection.
 
@@ -487,7 +487,7 @@ class HwElement(HwDescriptionEntity, ARElement):
 
     def getHwPinGroups(self) -> List[HwPinGroup]:
         """
-        This aggregation is used to describe the connection facilities of a hardware element. Note that hardware element has no pins but only pingroups.
+        This aggregation is used to describe the connection facilities of a hardware element. Note that hardware element has no pins but only pingroups. Stereotypes: atpVariation Tags: atp.Splitkey=hwPinGroup, hwPinGroup.shortName, hw PinGroup.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=90
 
         Returns:
             The list of hwPinGroups, or an empty list if none are set
@@ -496,7 +496,7 @@ class HwElement(HwDescriptionEntity, ARElement):
 
     def createHwPinGroup(self, short_name: str) -> HwPinGroup:
         """
-        This aggregation is used to describe the connection facilities of a hardware element. Note that hardware element has no pins but only pingroups.
+        This aggregation is used to describe the connection facilities of a hardware element. Note that hardware element has no pins but only pingroups. Stereotypes: atpVariation Tags: atp.Splitkey=hwPinGroup, hwPinGroup.shortName, hw PinGroup.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=90
 
         If a HwPinGroup with the given short name already exists, it is returned instead of creating a duplicate.
 
@@ -513,7 +513,7 @@ class HwElement(HwDescriptionEntity, ARElement):
 
     def getNestedElementRefs(self) -> List[RefType]:
         """
-        This association is used to establish hierarchies of hw elements. Note that one particular HwElement can be target of this association only once. I.e. multiple instantiation of the same HwElement is not supported (at any hierarchy level).
+        This association is used to establish hierarchies of hw elements. Note that one particular HwElement can be target of this association only once. I.e. multiple instantiation of the same HwElement is not supported (at any hierarchy level). Stereotypes: atpVariation Tags: atp.Splitkey=nestedElement, nestedElement.hwElement, nestedElement.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=70
 
         Returns:
             The list of nestedElementRefs, or an empty list if none are set
@@ -522,7 +522,7 @@ class HwElement(HwDescriptionEntity, ARElement):
 
     def addNestedElementRef(self, value: RefType):
         """
-        This association is used to establish hierarchies of hw elements. Note that one particular HwElement can be target of this association only once. I.e. multiple instantiation of the same HwElement is not supported (at any hierarchy level).
+        This association is used to establish hierarchies of hw elements. Note that one particular HwElement can be target of this association only once. I.e. multiple instantiation of the same HwElement is not supported (at any hierarchy level). Stereotypes: atpVariation Tags: atp.Splitkey=nestedElement, nestedElement.hwElement, nestedElement.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=70
 
         A None value is a no-op and does not add a nestedElementRef.
 

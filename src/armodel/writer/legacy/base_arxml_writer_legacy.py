@@ -240,3 +240,11 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
 
     def writeApplicationErrorMapping(self, element: ET.Element, mapping: ApplicationErrorMapping):
         self.notImplemented("Unsupported ApplicationErrorMapping in release <%s>" % self._release_label())
+
+    def writeHwElement(self, element: ET.Element, hw_element):
+        """
+        Writer for AUTOSAR versions:
+          - R2.0, R2.1.18, R2.1.20, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3
+        """
+        if hw_element is not None:
+            ET.SubElement(element, "HW-ELEMENT")
