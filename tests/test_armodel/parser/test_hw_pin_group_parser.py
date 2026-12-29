@@ -65,3 +65,15 @@ class TestReadHwPinGroupContent:
         group = HwPinGroup(AUTOSAR.getInstance(), "Group1")
         parser.readHwPinGroup(element, group)
         assert group.getHwPinGroupContent() is None
+
+    def test_read_content_ar_object_s_t(self):
+        parser = ARXMLParser(options={"warning": True})
+        element = _snip('<SHORT-NAME>Group1</SHORT-NAME><HW-PIN-GROUP-CONTENT S="chk" T="2023-11-01"><HW-PIN><SHORT-NAME>P1</SHORT-NAME></HW-PIN></HW-PIN-GROUP-CONTENT>')
+        group = HwPinGroup(AUTOSAR.getInstance(), "Group1")
+        parser.readHwPinGroup(element, group)
+
+        content = group.getHwPinGroupContent()
+        assert content.getChecksum() is not None
+        assert content.getChecksum().getValue() == "chk"
+        assert content.getTimestamp() is not None
+        assert content.getTimestamp().getValue() == "2023-11-01"

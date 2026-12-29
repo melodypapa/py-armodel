@@ -58,6 +58,14 @@ class TestHwPinGroup:
     def test_heritage_diamond_matches_spec_base(self):
         """Table 2.5 Base is a diamond: HwDescriptionEntity (schema parent group) + Identifiable."""
         assert HwPinGroup.__bases__ == (HwDescriptionEntity, Identifiable, VariationPointCapable)
+
+    def test_docstrings_are_r26_11_spec_notes_verbatim(self):
+        """R26-11 Table 2.5 Note + Tags tail copied verbatim to class and member accessors."""
+        note = "This meta-class represents the ability to describe groups of pins which are used to connect hardware elements. This group acts as a bundle of pins. Thereby they allow to describe high level connections. Pin groups can even be nested."
+        member_note = "This aggregation describes the contained pins/pin groups. Tags: atp.Splitkey=hwPinGroupContent"
+        assert HwPinGroup.__doc__.strip() == note
+        assert HwPinGroup.getHwPinGroupContent.__doc__.strip() == member_note
+        assert HwPinGroup.setHwPinGroupContent.__doc__.strip().startswith(member_note + "\n")
         mro = HwPinGroup.__mro__
         assert mro[:6] == (HwPinGroup, HwDescriptionEntity, Identifiable, MultilanguageReferrable, Referrable, ARObject)
         assert len(mro) == len(set(mro))

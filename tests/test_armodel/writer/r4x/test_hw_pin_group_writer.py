@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 
 from armodel.models import AUTOSAR, HwPinGroup
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwElement, HwPinGroupContent
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, Identifier, String
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.base.arxml_writer import ARXMLWriter
@@ -101,6 +101,22 @@ class TestWriteHwPinGroupContent:
         assert reparsed_content.getHwPin() is not None
         assert reparsed_content.getHwPin().getShortName() == "P1"
         assert "CLK" in reparsed_content.getHwPin().getFunctionNames()
+
+    def test_write_content_emits_ar_object_s_t(self):
+        group = HwPinGroup(AUTOSAR.getInstance(), "Group1")
+        content = HwPinGroupContent()
+        content.setChecksum(String().setValue("chk"))
+        content.setTimestamp(DateTime().setValue("2023-11-01"))
+        content.createHwPin("P1")
+        group.setHwPinGroupContent(content)
+
+        root = ET.Element("AR-PACKAGE")
+        _make_writer().writeHwPinGroup(root, group)
+
+        content_el = root.find("HW-PIN-GROUP/HW-PIN-GROUP-CONTENT")
+        assert content_el is not None
+        assert content_el.get("S") == "chk"
+        assert content_el.get("T") == "2023-11-01"
 
 
 class TestWriteHwPinGroupVariationPoint:
