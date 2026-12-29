@@ -61,11 +61,11 @@ class TestWriteCommunicationController:
         assert controller_tag is not None
         assert controller_tag.find("LIN-MASTER-VARIANTS/LIN-MASTER-CONDITIONAL/WAKE-UP-BY-CONTROLLER-SUPPORTED").text == "true"
 
-    def test_write_variation_point_before_content(self):
+    def test_write_variation_point_after_content(self):
         parent = _write_instance(_new_instance_with_controller(with_variation_point=True))
         controller_tag = parent.find("COMM-CONTROLLERS/LIN-MASTER")
         children = [child.tag for child in controller_tag]
-        assert children.index("VARIATION-POINT") < children.index("LIN-MASTER-VARIANTS")
+        assert children.index("VARIATION-POINT") > children.index("LIN-MASTER-VARIANTS")
         assert controller_tag.find("VARIATION-POINT/SHORT-LABEL").text == "vp1"
 
     def test_write_empty_controller_omits_base_elements(self):

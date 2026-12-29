@@ -319,8 +319,9 @@ class TestWriteBlueprintGenerator:
         port.setVariationPoint(vp)
 
         writer = ARXMLWriterR4_0_3()
-        element = ET.Element("PR-PORT-PROTOTYPE")
-        writer.writeIdentifiable(element, port)
+        parent = ET.Element("PORTS")
+        writer.writePRPortPrototype(parent, port)
+        element = parent.find("PR-PORT-PROTOTYPE")
 
         vp_element = element.find("VARIATION-POINT")
         assert vp_element is not None

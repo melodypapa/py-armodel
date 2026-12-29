@@ -21,6 +21,7 @@ class ARXMLWriterR19_03(ARXMLWriterR4_4_0):
             self.writeIdentifiable(child_element, grant)
             self.setChildElementOptionalRefType(child_element, "DESIGN-REF", grant.getDesignRef())
             self.setChildElementOptionalRefType(child_element, "SERVICE-INSTANCE-REF", grant.getServiceInstanceRef())
+            self.writeVariationPointCapable(child_element, grant)
 
     def writeComFindServiceGrantDesign(self, element: ET.Element, design: ComFindServiceGrantDesign):
         """

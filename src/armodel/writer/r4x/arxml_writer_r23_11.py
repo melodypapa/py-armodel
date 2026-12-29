@@ -73,7 +73,7 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
         """
         if hw_pin is not None:
             child_element = ET.SubElement(parent, "HW-PIN")
-            self.writeHwDescriptionEntity(child_element, hw_pin, write_variation_point=False)
+            self.writeHwDescriptionEntity(child_element, hw_pin)
             function_names = hw_pin.getFunctionNames()
             if len(function_names) > 0:
                 function_names_element = ET.SubElement(child_element, "FUNCTION-NAMES")
@@ -115,6 +115,7 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
         if grant is not None:
             child_element = ET.SubElement(element, "COM-FIND-SERVICE-GRANT")
             self.writeIdentifiable(child_element, grant)
+            self.writeVariationPointCapable(child_element, grant)
 
     def writeComFindServiceGrantDesign(self, element: ET.Element, design: ComFindServiceGrantDesign):
         """
@@ -161,6 +162,15 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
             self.writeDataPrototypeInSystemRef(element, iref)
             # IMPLEMENTATION-DATA-TYPE-ELEMENT-IN-SYSTEM-REF is atp.Status="removed"; skip all members silently (Rule 0044).
 
+    def writeUserDefinedCommunicationController(self, element: ET.Element, controller: UserDefinedCommunicationController):
+        if controller is not None:
+            self.logger.debug("Write UserDefinedCommunicationController %s", controller.getShortName())
+            controller_element = ET.SubElement(element, "USER-DEFINED-COMMUNICATION-CONTROLLER")
+            self.writeIdentifiable(controller_element, controller)
+            self.writeVariationPointCapable(controller_element, controller)
+            ET.SubElement(controller_element, "USER-DEFINED-COMMUNICATION-CONTROLLER-VARIANTS")
+
+
     # BEGIN GENERATED VERSION OVERRIDES
     def writeCanNmNode(self, element: ET.Element, nm_node: CanNmNode):
         self.logger.debug("write CanNmNode %s", nm_node.getShortName())
@@ -178,6 +188,7 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
             child_element = ET.SubElement(element, "CAN-TP-CHANNEL")
             self.writeIdentifiable(child_element, channel)
             self.setChildElementOptionalPositiveInteger(child_element, "CHANNEL-ID", cast(Integer, channel.getChannelId()))
+            self.writeVariationPointCapable(child_element, channel)
 
     def writeClientServerToSignalMapping(self, element: ET.Element, mapping: ClientServerToSignalMapping):
         child_element = ET.SubElement(element, "CLIENT-SERVER-TO-SIGNAL-MAPPING")
@@ -190,7 +201,7 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
 
     def writeCouplingPort(self, element: ET.Element, port: CouplingPort):
         child_element = ET.SubElement(element, "COUPLING-PORT")
-        self.writeIdentifiable(child_element, port, write_variation_point=False)
+        self.writeIdentifiable(child_element, port)
         self.setChildElementOptionalLiteral(child_element, "CONNECTION-NEGOTIATION-BEHAVIOR", port.getConnectionNegotiationBehavior())
         self.writeCouplingPortDetails(child_element, port.getCouplingPortDetails())
         self.setChildElementOptionalLiteral(child_element, "COUPLING-PORT-ROLE", port.getCouplingPortRole())
@@ -331,10 +342,11 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
         self.setISignalIPduIPduTimingSpecification(child_element, "I-PDU-TIMING-SPECIFICATIONS", ipdu.getIPduTimingSpecification())
         self.writeISignalToPduMappings(child_element, ipdu)
         self.setChildElementOptionalIntegerValue(child_element, "UNUSED-BIT-PATTERN", ipdu.getUnusedBitPattern())
+        self.writeVariationPointCapable(child_element, ipdu)
 
     def writeNmCluster(self, element: ET.Element, cluster: NmCluster):
         self.logger.debug("Write NmCluster <%s>", cluster.getShortName())
-        self.writeIdentifiable(element, cluster, write_variation_point=False)
+        self.writeIdentifiable(element, cluster)
         self.setChildElementOptionalRefType(element, "COMMUNICATION-CLUSTER-REF", cluster.getCommunicationClusterRef())
         self.setChildElementOptionalBooleanValue(element, "NM-CHANNEL-SLEEP-MASTER", cluster.getNmChannelSleepMaster())
         self.writeNmClusterNmNodes(element, cluster)
@@ -442,6 +454,7 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
         self.setSwcInternalBehaviorParameterDataPrototypes(child_element, "SHARED-PARAMETERS", behavior.getSharedParameters())
         self.setChildElementOptionalBooleanValue(child_element, "SUPPORTS-MULTIPLE-INSTANTIATION", behavior.getSupportsMultipleInstantiation())
         self.writeSwcInternalBehaviorVariationPointProxies(child_element, behavior)
+        self.writeVariationPointCapable(child_element, behavior)
 
     def writeTriggerToSignalMapping(self, element: ET.Element, mapping: TriggerToSignalMapping):
         child_element = ET.SubElement(element, "TRIGGER-TO-SIGNAL-MAPPING")
@@ -454,12 +467,5 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
     def writeUdpNmEcu(self, element: ET.Element, ecu: UdpNmEcu):
         if ecu is not None:
             ET.SubElement(element, "UDP-NM-ECU")
-
-    def writeUserDefinedCommunicationController(self, element: ET.Element, controller: UserDefinedCommunicationController):
-        if controller is not None:
-            self.logger.debug("Write UserDefinedCommunicationController %s", controller.getShortName())
-            child_element = ET.SubElement(element, "USER-DEFINED-COMMUNICATION-CONTROLLER")
-            self.writeIdentifiable(child_element, controller)
-            child_element = ET.SubElement(child_element, "USER-DEFINED-COMMUNICATION-CONTROLLER-VARIANTS")
 
     # END GENERATED VERSION OVERRIDES

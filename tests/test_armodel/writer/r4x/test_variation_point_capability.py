@@ -2,8 +2,8 @@
 
 The XSD declares VARIATION-POINT once per anchor class (e.g. the PORT-PROTOTYPE
 group); concrete subclasses inherit the slot via group refs. The writer must
-mirror this: writeIdentifiable emits VARIATION-POINT only when the object is
-VariationPointCapable ([TPS_GST_00200], constr_2638).
+mirror this: concrete writers emit VARIATION-POINT only when the object is
+VariationPointCapable ([TPS_GST_00200], constr_2638), at the XSD group position.
 """
 
 import xml.etree.ElementTree as ET
@@ -39,8 +39,9 @@ class TestVariationPointWriterGate:
         port.setVariationPoint(VariationPoint().setShortLabel(Identifier().setValue("VP_Port")))
 
         writer = ARXMLWriterR4_0_3()
-        element = ET.Element("PR-PORT-PROTOTYPE")
-        writer.writeIdentifiable(element, port)
+        parent = ET.Element("PORTS")
+        writer.writePRPortPrototype(parent, port)
+        element = parent.find("PR-PORT-PROTOTYPE")
 
         vp_element = element.find("VARIATION-POINT")
         assert vp_element is not None
