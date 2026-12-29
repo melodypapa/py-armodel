@@ -37,7 +37,7 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
     def writeIdentifiable(self, element: ET.Element, identifiable: Identifiable):
         """
         Writer for AUTOSAR versions:
-          - R2.0, R2.1.18, R2.1.20, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3
+          - R2.0, R2.1.18, R2.1.20, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5
         """
         self.writeARObject(element, identifiable)
         self.setShortName(element, identifiable.getShortName())
@@ -45,7 +45,12 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
         long_name_value = identifiable.getLongName()
         if long_name_value is not None:
             self.setMultilanguageLongName(element, "LONG-NAME", long_name_value)
-        self.writeIdentifiableLevel(element, identifiable)
+        uuid_value = identifiable.getUuid()
+        if uuid_value is not None:
+            element.attrib["UUID"] = uuid_value.getValue()
+        self.setMultiLanguageOverviewParagraph(element, "DESC", identifiable.getDesc())
+        self.setChildElementOptionalCategoryString(element, "CATEGORY", identifiable.getCategory())
+        self.writeAdminData(element, identifiable.getAdminData())
 
     def writeSdgCaption(self, element: ET.Element, sdg: Sdg):
         """

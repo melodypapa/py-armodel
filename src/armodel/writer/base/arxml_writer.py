@@ -11195,18 +11195,6 @@ class ARXMLWriter(AbstractARXMLWriter):
                 else:
                     self.notImplemented("Unsupported DocRevision <%s>" % type(revision))
 
-    def writeIdentifiableLevel(self, element: ET.Element, identifiable: Identifiable):
-        # Emitted after the S/T attributes (written by writeARObject at the
-        # bottom of the chain) to keep the historical attribute order S, T, UUID.
-        uuid_value = identifiable.getUuid()
-        if uuid_value is not None:
-            element.attrib["UUID"] = uuid_value.getValue()
-        self.setMultiLanguageOverviewParagraph(element, "DESC", identifiable.getDesc())
-        self.setChildElementOptionalCategoryString(element, "CATEGORY", identifiable.getCategory())
-        self.writeAdminData(element, identifiable.getAdminData())
-        self.setDocumentationBlock(element, "INTRODUCTION", identifiable.getIntroduction())
-        self.setAnnotations(element, "ANNOTATIONS", identifiable.getAnnotations())
-
     def writeServerComSpecTransformationComSpecProps(self, element: ET.Element, com_spec: ServerComSpec):
         self.writeTransformationComSpecPropss(element, com_spec.getTransformationComSpecProps())
 
@@ -17061,7 +17049,14 @@ class ARXMLWriter(AbstractARXMLWriter):
           - R4.0.3 - R26-11
         """
         self.writeMultilanguageReferrable(element, identifiable)
-        self.writeIdentifiableLevel(element, identifiable)
+        uuid_value = identifiable.getUuid()
+        if uuid_value is not None:
+            element.attrib["UUID"] = uuid_value.getValue()
+        self.setMultiLanguageOverviewParagraph(element, "DESC", identifiable.getDesc())
+        self.setChildElementOptionalCategoryString(element, "CATEGORY", identifiable.getCategory())
+        self.writeAdminData(element, identifiable.getAdminData())
+        self.setDocumentationBlock(element, "INTRODUCTION", identifiable.getIntroduction())
+        self.setAnnotations(element, "ANNOTATIONS", identifiable.getAnnotations())
 
     def writeImplementation(self, element: ET.Element, impl: Implementation):
         self.writeIdentifiable(element, impl)
