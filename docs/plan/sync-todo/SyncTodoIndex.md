@@ -20,7 +20,7 @@ Status: **90/90** completed
 | `HwPin`                                 | R23-11         | [x] Done | ff5b0e0865 |
 | `HwPinGroup`                            | R26-11         | [x] Done | 13ea807cbe |
 | `HwType`                                | R26-11         | [x] Done | 80b2b9dd8a |
-| `HwElement`                             | R23-11         | [x] Done | a5a77d03fb |
+| `HwElement`                             | R26-11         | [x] Done | a5a77d03fb |
 | `FirewallRule`                          | R26-11         | [x] Done | 9c0a9860a8 |
 | `PortInterfaceBlueprintMapping`         | R4.1.3         | [x] Done | aec046b9cc |
 | `PortPrototypeBlueprintMapping`         | R4.1.3         | [x] Done | f87babf31b |
@@ -1355,7 +1355,7 @@ Status: **21/78** completed
 
 ## Group27
 
-Status: **3/75** completed
+Status: **6/75** completed
 
 | Class Name                                  | Standard / XSD | Status          | Commit ID  |
 | ------------------------------------------- | -------------- | --------------- | ---------- |
@@ -1373,9 +1373,9 @@ Status: **3/75** completed
 | `EcucInstanceReferenceValue`                | R23-11         | [ ] Pending*    | 9d34a15176 |
 | `HwDescriptionEntity`                       | R23-11         | [ ] Pending*    | 8a55380861 |
 | `HwPinGroupContent`                         | R26-11         | [x] Done        | cb322b20cb |
-| `HwElementConnector`                        | R23-11         | [ ] Pending*    | f48bef4731 |
-| `HwPinGroupConnector`                       | R23-11         | [ ] Pending*    | acdd47866a |
-| `HwPinConnector`                            | R23-11         | [ ] Pending*    | 2bf0929ad2 |
+| `HwElementConnector`                        | R26-11         | [x] Done        | f48bef4731 |
+| `HwPinGroupConnector`                       | R26-11         | [x] Done        | acdd47866a |
+| `HwPinConnector`                            | R26-11         | [x] Done        | 2bf0929ad2 |
 | `CommunicationController`                   | R23-11         | [ ] Pending*    | f3e797c458 |
 | `ParameterSwComponentType`                  | R23-11         | [ ] Pending*    | e82f0ed83e |
 | `SwComponentType`                           | R23-11         | [ ] Pending*    | 9e3500a78f |

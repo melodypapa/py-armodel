@@ -12,10 +12,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 938 | 47.4% |
+| [x] Done | 941 | 47.6% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 934 | 47.2% |
+| [ ] Deferred | 931 | 47.1% |
 | [ ] Implemented | 70 | 3.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 20 | 1.0% |
@@ -1066,12 +1066,12 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `HwAttributeValue`                                      | R23-11               | [x] Done    | 269d34d90f                               | Group7           |
 | `HwCategory`                                            | R23-11               | [ ] Deferred| b7e2199ac8                               | Group7           |
 | `HwDescriptionEntity`                                   | R23-11               | [ ] Deferred| 8a55380861                               | Group27          |
-| `HwElement`                                             | R23-11               | [x] Done    | a5a77d03fb                               | Group1           |
-| `HwElementConnector`                                    | R23-11               | [ ] Deferred| f48bef4731                               | Group27          |
+| `HwElement`                                             | R26-11               | [x] Done    | a5a77d03fb                               | Group1           |
+| `HwElementConnector`                                    | R26-11               | [x] Done    | f48bef4731                               | Group27          |
 | `HwPin`                                                 | R23-11               | [x] Done    | ff5b0e0865                               | Group1           |
-| `HwPinConnector`                                        | R23-11               | [ ] Deferred| 2bf0929ad2                               | Group27          |
+| `HwPinConnector`                                        | R26-11               | [x] Done    | 2bf0929ad2                               | Group27          |
 | `HwPinGroup`                                            | R26-11               | [x] Done    | 13ea807cbe                               | Group1           |
-| `HwPinGroupConnector`                                   | R23-11               | [ ] Deferred| acdd47866a                               | Group27          |
+| `HwPinGroupConnector`                                   | R26-11               | [x] Done    | acdd47866a                               | Group27          |
 | `HwPinGroupContent`                                     | R26-11               | [x] Done    | cb322b20cb                               | Group27          |
 | `HwPortMapping`                                         | R23-11               | [x] Done    | 7d94510497                               | Group7           |
 | `HwType`                                                | R26-11               | [x] Done    | 80b2b9dd8a                               | Group1           |
