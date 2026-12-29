@@ -19522,10 +19522,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeVariationPointCapable(child_element, frame)
 
     def writePortInterfaceBlueprintMapping(self, element: ET.Element, blueprint_map: PortInterfaceBlueprintMapping):
-        child_element = ET.SubElement(element, "PORT-INTERFACE-BLUEPRINT-MAPPING")
-        self.writeAtpBlueprintMapping(child_element, blueprint_map)
-        self.setChildElementOptionalRefType(child_element, "PORT-INTERFACE-BLUEPRINT-REF", blueprint_map.getPortInterfaceBlueprintRef())
-        self.setChildElementOptionalRefType(child_element, "DERIVED-PORT-INTERFACE-REF", blueprint_map.getDerivedPortInterfaceRef())
+        self.notImplemented("Unsupported PortInterfaceBlueprintMapping in releases before 4.0.3")
 
     def writePortPrototypeBlueprintMapping(self, element: ET.Element, blueprint_map: PortPrototypeBlueprintMapping):
         child_element = ET.SubElement(element, "PORT-PROTOTYPE-BLUEPRINT-MAPPING")

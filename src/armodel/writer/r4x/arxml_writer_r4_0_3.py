@@ -6,6 +6,9 @@ from typing import Optional
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwPin
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ReferenceBase
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import MultilanguageReferrable
+from armodel.models.M2.AUTOSARTemplates.StandardizationTemplate.BlueprintDedicated.PortInterfaceBlueprint import (
+    PortInterfaceBlueprintMapping,
+)
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ApplicationErrorMapping
 from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
@@ -24,6 +27,16 @@ class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
         if mapping is not None:
             child_element = ET.SubElement(element, "APPLICATION-ERROR")
             self.writeApplicationErrorMappingContent(child_element, mapping)
+
+    def writePortInterfaceBlueprintMapping(self, element: ET.Element, blueprint_map: PortInterfaceBlueprintMapping):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        child_element = ET.SubElement(element, "PORT-INTERFACE-BLUEPRINT-MAPPING")
+        self.writeAtpBlueprintMapping(child_element, blueprint_map)
+        self.setChildElementOptionalRefType(child_element, "PORT-INTERFACE-BLUEPRINT-REF", blueprint_map.getPortInterfaceBlueprintRef())
+        self.setChildElementOptionalRefType(child_element, "DERIVED-PORT-INTERFACE-REF", blueprint_map.getDerivedPortInterfaceRef())
 
     def writeHwPin(self, parent: ET.Element, hw_pin: HwPin):
         """
