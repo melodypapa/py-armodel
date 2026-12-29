@@ -62,8 +62,10 @@ def _mapping(source=None, target=None, with_introduction=False):
 
 class TestWriteISignalMapping:
     def test_write_content_in_xsd_order(self):
-        element = ET.Element("I-SIGNAL-MAPPING")
-        ARXMLWriterR4_0_3().writeISignalMapping(element, _mapping("/CanCluster/SignalTriggering_A", "/CanCluster/SignalTriggering_B", with_introduction=True))
+        parent = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeISignalMapping(parent, _mapping("/CanCluster/SignalTriggering_A", "/CanCluster/SignalTriggering_B", with_introduction=True))
+        element = parent.find("I-SIGNAL-MAPPING")
+        assert element is not None
 
         children = [child.tag for child in element]
         assert children == ["INTRODUCTION", "SOURCE-SIGNAL-REF", "TARGET-SIGNAL-REF"]
@@ -72,14 +74,18 @@ class TestWriteISignalMapping:
         assert element.find("TARGET-SIGNAL-REF").text == "/CanCluster/SignalTriggering_B"
 
     def test_write_omits_absent_elements(self):
-        element = ET.Element("I-SIGNAL-MAPPING")
-        ARXMLWriterR4_0_3().writeISignalMapping(element, _mapping())
+        parent_2 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeISignalMapping(parent_2, _mapping())
+        element = parent_2.find("I-SIGNAL-MAPPING")
+        assert element is not None
 
         assert len(list(element)) == 0
 
     def test_write_partial_element(self):
-        element = ET.Element("I-SIGNAL-MAPPING")
-        ARXMLWriterR4_0_3().writeISignalMapping(element, _mapping(target="/Cluster/T"))
+        parent_3 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeISignalMapping(parent_3, _mapping(target="/Cluster/T"))
+        element = parent_3.find("I-SIGNAL-MAPPING")
+        assert element is not None
 
         assert element.find("INTRODUCTION") is None
         assert element.find("SOURCE-SIGNAL-REF") is None
@@ -115,7 +121,9 @@ class TestWriteISignalMapping:
     def test_round_trip_preserves_all_values(self):
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeISignalMapping(parent, _mapping("/C/S", "/C/T", with_introduction=True))
-        reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
+        element = parent.find("I-SIGNAL-MAPPING")
+        assert element is not None
+        reparsed = ET.fromstring(ET.tostring(element).decode("utf-8").replace("<I-SIGNAL-MAPPING>", "<I-SIGNAL-MAPPING xmlns='" + NS + "'>", 1))
 
         parser = ARXMLParser()
         mapping = ISignalMapping()
@@ -139,7 +147,9 @@ class TestWriteISignalMapping:
 
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeISignalMapping(parent, mapping)
-        reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
+        element = parent.find("I-SIGNAL-MAPPING")
+        assert element is not None
+        reparsed = ET.fromstring(ET.tostring(element).decode("utf-8").replace("<I-SIGNAL-MAPPING>", "<I-SIGNAL-MAPPING xmlns='" + NS + "'>", 1))
 
         parsed = ISignalMapping()
         ARXMLParser().readISignalMapping(reparsed, parsed)

@@ -48,8 +48,10 @@ class TestWriteTimingCondition:
         formula.setTimingEventRef(RefType().setValue("/Pkg/Event").setDest("TIMING-DESCRIPTION-EVENT"))
         condition.setTimingConditionFormula(formula)
 
-        element = ET.Element("TIMING-CONDITION")
-        ARXMLWriterR4_0_3().writeTimingCondition(element, condition)
+        parent_2 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTimingCondition(parent_2, condition)
+        element = parent_2.find("TIMING-CONDITION")
+        assert element is not None
         assert element.find("SHORT-NAME").text == "Cond1"
         assert element.find("TIMING-CONDITION-FORMULA") is not None
 
@@ -66,8 +68,10 @@ class TestWriteTimingCondition:
         parent = self._parent()
         condition = TimingCondition(parent, "Cond1")
 
-        element = ET.Element("TIMING-CONDITION")
-        ARXMLWriterR4_0_3().writeTimingCondition(element, condition)
+        parent_3 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTimingCondition(parent_3, condition)
+        element = parent_3.find("TIMING-CONDITION")
+        assert element is not None
         assert element.find("SHORT-NAME").text == "Cond1"
         assert element.find("TIMING-CONDITION-FORMULA") is None
 
@@ -90,8 +94,10 @@ class TestWriteConfidenceInterval:
         interval.setPropability(Float().setValue("0.95"))
         interval.setUpperBound(self._mdt("0", "100"))
 
-        element = ET.Element("CONFIDENCE-INTERVAL")
-        ARXMLWriterR4_0_3().writeConfidenceInterval(element, interval)
+        parent_4 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeConfidenceInterval(parent_4, interval)
+        element = parent_4.find("CONFIDENCE-INTERVAL")
+        assert element is not None
         assert element.find("LOWER-BOUND") is not None
         assert element.find("PROPABILITY") is not None
         assert element.find("UPPER-BOUND") is not None
@@ -110,8 +116,10 @@ class TestWriteConfidenceInterval:
     def test_write_confidence_interval_empty(self):
         interval = ConfidenceInterval()
 
-        element = ET.Element("CONFIDENCE-INTERVAL")
-        ARXMLWriterR4_0_3().writeConfidenceInterval(element, interval)
+        parent_5 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeConfidenceInterval(parent_5, interval)
+        element = parent_5.find("CONFIDENCE-INTERVAL")
+        assert element is not None
         assert len(element.findall("*")) == 0
 
         reloaded = ConfidenceInterval()

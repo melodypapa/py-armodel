@@ -60,8 +60,10 @@ class TestWriteGlobalTimeFrSlave:
         its VARIATION-POINT) and then the two own group elements in the XSD sequenceOffset
         order (CRC-VALIDATED, SEQUENCE-COUNTER-JUMP-WIDTH; AUTOSAR_00052.xsd l.64809).
         """
-        element = ET.Element("GLOBAL-TIME-FR-SLAVE")
-        writer.writeGlobalTimeFrSlave(element, _new_slave())
+        parent = ET.Element("PARENT")
+        writer.writeGlobalTimeFrSlave(parent, _new_slave())
+        element = parent.find("GLOBAL-TIME-FR-SLAVE")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags[0] == "SHORT-NAME"
@@ -81,8 +83,10 @@ class TestWriteGlobalTimeFrSlave:
         """
         An unset slave emits no group content beyond the SHORT-NAME and no VARIATION-POINT.
         """
-        element = ET.Element("GLOBAL-TIME-FR-SLAVE")
-        writer.writeGlobalTimeFrSlave(element, GlobalTimeFrSlave(AUTOSAR.getInstance(), "frSlave"))
+        parent_2 = ET.Element("PARENT")
+        writer.writeGlobalTimeFrSlave(parent_2, GlobalTimeFrSlave(AUTOSAR.getInstance(), "frSlave"))
+        element = parent_2.find("GLOBAL-TIME-FR-SLAVE")
+        assert element is not None
 
         assert [child.tag for child in element] == ["SHORT-NAME"]
         assert element.find("CRC-VALIDATED") is None
@@ -95,8 +99,10 @@ class TestGlobalTimeFrSlaveRoundTrip:
         """
         Write -> serialize -> parse keeps every field value including the inherited base group.
         """
-        element = ET.Element("GLOBAL-TIME-FR-SLAVE")
-        writer.writeGlobalTimeFrSlave(element, _new_slave())
+        parent_3 = ET.Element("PARENT")
+        writer.writeGlobalTimeFrSlave(parent_3, _new_slave())
+        element = parent_3.find("GLOBAL-TIME-FR-SLAVE")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]

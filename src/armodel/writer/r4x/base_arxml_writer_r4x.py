@@ -568,10 +568,11 @@ class BaseARXMLWriterR4x(ARXMLWriter):
             self.notImplemented("Unsupported SubElementRef <%s>" % type(sub_element_ref).__name__)
 
     def writeAliasNameAssignment(self, element: ET.Element, assignment: AliasNameAssignment):
-        self.setChildElementOptionalString(element, "SHORT-LABEL", assignment.getShortLabel())
-        self.setMultilanguageLongName(element, "LABEL", assignment.getLabel())
-        self.setChildElementOptionalRefType(element, "IDENTIFIABLE-REF", assignment.getIdentifiableRef())
-        self.setChildElementOptionalRefType(element, "FLAT-INSTANCE-REF", assignment.getFlatInstanceRef())
+        child_element = ET.SubElement(element, "ALIAS-NAME-ASSIGNMENT")
+        self.setChildElementOptionalString(child_element, "SHORT-LABEL", assignment.getShortLabel())
+        self.setMultilanguageLongName(child_element, "LABEL", assignment.getLabel())
+        self.setChildElementOptionalRefType(child_element, "IDENTIFIABLE-REF", assignment.getIdentifiableRef())
+        self.setChildElementOptionalRefType(child_element, "FLAT-INSTANCE-REF", assignment.getFlatInstanceRef())
 
     def writeApplicationCompositeElementDataPrototype(self, element: ET.Element, prototype: ApplicationCompositeElementDataPrototype):
         self.writeDataPrototype(element, prototype)
@@ -652,48 +653,50 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.setChildElementOptionalBooleanValue(element, "IS-AUTO-VALUE", param_value.getIsAutoValue())
 
     def writeEntry(self, element: ET.Element, entry: Entry):
-        self.writeARObject(element, entry)
+        child_element = ET.SubElement(element, "ENTRY")
+        self.writeARObject(child_element, entry)
         align_value = entry.getAlign()
         if align_value is not None:
-            element.attrib["ALIGN"] = align_value.getValue()
+            child_element.attrib["ALIGN"] = align_value.getValue()
         bgcolor_value = entry.getBgcolor()
         if bgcolor_value is not None:
-            element.attrib["BGCOLOR"] = bgcolor_value.getValue()
+            child_element.attrib["BGCOLOR"] = bgcolor_value.getValue()
         colname_value = entry.getColname()
         if colname_value is not None:
-            element.attrib["COLNAME"] = colname_value.getValue()
+            child_element.attrib["COLNAME"] = colname_value.getValue()
         colsep_value = entry.getColsep()
         if colsep_value is not None:
-            element.attrib["COLSEP"] = colsep_value.getValue()
-        self.setDocumentationBlock(element, "DOCUMENTATION-BLOCK", entry.getEntryContents())
+            child_element.attrib["COLSEP"] = colsep_value.getValue()
+        self.setDocumentationBlock(child_element, "DOCUMENTATION-BLOCK", entry.getEntryContents())
         morerows_value = entry.getMorerows()
         if morerows_value is not None:
-            element.attrib["MOREROWS"] = morerows_value.getValue()
+            child_element.attrib["MOREROWS"] = morerows_value.getValue()
         nameend_value = entry.getNameend()
         if nameend_value is not None:
-            element.attrib["NAMEEND"] = nameend_value.getValue()
+            child_element.attrib["NAMEEND"] = nameend_value.getValue()
         namest_value = entry.getNamest()
         if namest_value is not None:
-            element.attrib["NAMEST"] = namest_value.getValue()
+            child_element.attrib["NAMEST"] = namest_value.getValue()
         rotate_value = entry.getRotate()
         if rotate_value is not None:
-            element.attrib["ROTATE"] = rotate_value.getValue()
+            child_element.attrib["ROTATE"] = rotate_value.getValue()
         rowsep_value = entry.getRowsep()
         if rowsep_value is not None:
-            element.attrib["ROWSEP"] = rowsep_value.getValue()
+            child_element.attrib["ROWSEP"] = rowsep_value.getValue()
         spanname_value = entry.getSpanname()
         if spanname_value is not None:
-            element.attrib["SPANNAME"] = spanname_value.getValue()
+            child_element.attrib["SPANNAME"] = spanname_value.getValue()
         valign_value = entry.getValign()
         if valign_value is not None:
-            element.attrib["VALIGN"] = valign_value.getValue()
+            child_element.attrib["VALIGN"] = valign_value.getValue()
 
     def writeISignalMapping(self, element: ET.Element, mapping: ISignalMapping):
-        self.writeARObject(element, mapping)
-        self.setDocumentationBlock(element, "INTRODUCTION", mapping.getIntroduction())
-        self.setChildElementOptionalRefType(element, "SOURCE-SIGNAL-REF", mapping.getSourceSignalRef())
-        self.setChildElementOptionalRefType(element, "TARGET-SIGNAL-REF", mapping.getTargetSignalRef())
-        self.writeVariationPoint(element, mapping.getVariationPoint())
+        child_element = ET.SubElement(element, "I-SIGNAL-MAPPING")
+        self.writeARObject(child_element, mapping)
+        self.setDocumentationBlock(child_element, "INTRODUCTION", mapping.getIntroduction())
+        self.setChildElementOptionalRefType(child_element, "SOURCE-SIGNAL-REF", mapping.getSourceSignalRef())
+        self.setChildElementOptionalRefType(child_element, "TARGET-SIGNAL-REF", mapping.getTargetSignalRef())
+        self.writeVariationPoint(child_element, mapping.getVariationPoint())
 
     def writeLinConfigurationEntry(self, element: ET.Element, entry: LinConfigurationEntry):
         self.writeScheduleTableEntry(element, entry)
@@ -701,56 +704,59 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.setChildElementOptionalRefType(element, "ASSIGNED-LIN-SLAVE-CONFIG-REF", entry.getAssignedLinSlaveConfigRef())
 
     def writeMcDataInstance(self, element: ET.Element, instance: McDataInstance):
-        self.writeIdentifiable(element, instance)
-        self.setChildElementOptionalPositiveInteger(element, "ARRAY-SIZE", cast(Integer, instance.getArraySize()))
-        self.setChildElementOptionalMcdIdentifier(element, "DISPLAY-IDENTIFIER", instance.getDisplayIdentifier())
-        self.setChildElementOptionalRefType(element, "FLAT-MAP-ENTRY-REF", instance.getFlatMapEntryRef())
+        child_element = ET.SubElement(element, "MC-DATA-INSTANCE")
+        self.writeIdentifiable(child_element, instance)
+        self.setChildElementOptionalPositiveInteger(child_element, "ARRAY-SIZE", cast(Integer, instance.getArraySize()))
+        self.setChildElementOptionalMcdIdentifier(child_element, "DISPLAY-IDENTIFIER", instance.getDisplayIdentifier())
+        self.setChildElementOptionalRefType(child_element, "FLAT-MAP-ENTRY-REF", instance.getFlatMapEntryRef())
         instance_in_memory = instance.getInstanceInMemory()
         if instance_in_memory is not None:
-            instance_in_memory_element = ET.SubElement(element, "INSTANCE-IN-MEMORY")
+            instance_in_memory_element = ET.SubElement(child_element, "INSTANCE-IN-MEMORY")
             self.setChildElementOptionalRefType(instance_in_memory_element, "CONTEXT-REF", instance_in_memory.getContextRef())
             self.setChildElementOptionalRefType(instance_in_memory_element, "TARGET-REF", instance_in_memory.getTargetRef())
         mcDataAccessDetails_value = instance.getMcDataAccessDetails()
         if mcDataAccessDetails_value is not None:
-            self.writeMcDataAccessDetails(ET.SubElement(element, "MC-DATA-ACCESS-DETAILS"), mcDataAccessDetails_value)
+            self.writeMcDataAccessDetails(child_element, mcDataAccessDetails_value)
         mc_data_assignments = instance.getMcDataAssignments()
         if len(mc_data_assignments) > 0:
-            assignments_element = ET.SubElement(element, "MC-DATA-ASSIGNMENTS")
+            assignments_element = ET.SubElement(child_element, "MC-DATA-ASSIGNMENTS")
             for assignment in mc_data_assignments:
-                self.writeRoleBasedMcDataAssignment(ET.SubElement(assignments_element, "ROLE-BASED-MC-DATA-ASSIGNMENT"), assignment)
+                self.writeRoleBasedMcDataAssignment(assignments_element, assignment)
         if instance.getResultingProperties() is not None:
-            ET.SubElement(element, "RESULTING-PROPERTIES")
+            ET.SubElement(child_element, "RESULTING-PROPERTIES")
         resultingRptSwPrototypingAccess_value = instance.getResultingRptSwPrototypingAccess()
         if resultingRptSwPrototypingAccess_value is not None:
-            self.writeRptSwPrototypingAccess(ET.SubElement(element, "RESULTING-RPT-SW-PROTOTYPING-ACCESS"), resultingRptSwPrototypingAccess_value)
-        self.setChildElementOptionalLiteral(element, "ROLE", instance.getRole())
+            self.writeRptSwPrototypingAccess(ET.SubElement(child_element, "RESULTING-RPT-SW-PROTOTYPING-ACCESS"), resultingRptSwPrototypingAccess_value)
+        self.setChildElementOptionalLiteral(child_element, "ROLE", instance.getRole())
         rptImplPolicy_value = instance.getRptImplPolicy()
         if rptImplPolicy_value is not None:
-            self.writeRptImplPolicy(ET.SubElement(element, "RPT-IMPL-POLICY"), rptImplPolicy_value)
+            self.writeRptImplPolicy(ET.SubElement(child_element, "RPT-IMPL-POLICY"), rptImplPolicy_value)
         sub_elements = instance.getSubElements()
         if len(sub_elements) > 0:
-            sub_elements_element = ET.SubElement(element, "SUB-ELEMENTS")
+            sub_elements_element = ET.SubElement(child_element, "SUB-ELEMENTS")
             for sub_element in sub_elements:
-                self.writeMcDataInstance(ET.SubElement(sub_elements_element, "MC-DATA-INSTANCE"), sub_element)
-        self.setChildElementOptionalSymbolString(element, "SYMBOL", instance.getSymbol())
-        self.writeVariationPointCapable(element, instance)
+                self.writeMcDataInstance(sub_elements_element, sub_element)
+        self.setChildElementOptionalSymbolString(child_element, "SYMBOL", instance.getSymbol())
+        self.writeVariationPointCapable(child_element, instance)
 
     def writeMcParameterElementGroup(self, element: ET.Element, group: McParameterElementGroup):
-        self.setChildElementOptionalLiteral(element, "SHORT-LABEL", group.getShortLabel())
-        self.setChildElementOptionalRefType(element, "RAM-LOCATION-REF", group.getRamLocationRef())
-        self.setChildElementOptionalRefType(element, "ROM-LOCATION-REF", group.getRomLocationRef())
+        child_element = ET.SubElement(element, "MC-PARAMETER-ELEMENT-GROUP")
+        self.setChildElementOptionalLiteral(child_element, "SHORT-LABEL", group.getShortLabel())
+        self.setChildElementOptionalRefType(child_element, "RAM-LOCATION-REF", group.getRamLocationRef())
+        self.setChildElementOptionalRefType(child_element, "ROM-LOCATION-REF", group.getRomLocationRef())
 
     def writeMcSwEmulationMethodSupport(self, element: ET.Element, support: McSwEmulationMethodSupport):
-        self.setChildElementOptionalLiteral(element, "SHORT-LABEL", support.getShortLabel())
-        self.setChildElementOptionalLiteral(element, "CATEGORY", support.getCategory())
-        self.setChildElementOptionalRefType(element, "BASE-REFERENCE-REF", support.getBaseReferenceRef())
+        child_element = ET.SubElement(element, "MC-SW-EMULATION-METHOD-SUPPORT")
+        self.setChildElementOptionalLiteral(child_element, "SHORT-LABEL", support.getShortLabel())
+        self.setChildElementOptionalLiteral(child_element, "CATEGORY", support.getCategory())
+        self.setChildElementOptionalRefType(child_element, "BASE-REFERENCE-REF", support.getBaseReferenceRef())
         element_groups = support.getElementGroups()
         if len(element_groups) > 0:
-            groups_element = ET.SubElement(element, "ELEMENT-GROUPS")
+            groups_element = ET.SubElement(child_element, "ELEMENT-GROUPS")
             for group in element_groups:
-                self.writeMcParameterElementGroup(ET.SubElement(groups_element, "MC-PARAMETER-ELEMENT-GROUP"), group)
-        self.setChildElementOptionalRefType(element, "REFERENCE-TABLE-REF", support.getReferenceTableRef())
-        self.writeVariationPointCapable(element, support)
+                self.writeMcParameterElementGroup(groups_element, group)
+        self.setChildElementOptionalRefType(child_element, "REFERENCE-TABLE-REF", support.getReferenceTableRef())
+        self.writeVariationPointCapable(child_element, support)
 
     def writeNmCluster(self, element: ET.Element, cluster: NmCluster):
         self.logger.debug("Write NmCluster <%s>", cluster.getShortName())
@@ -816,14 +822,15 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writeVariationPointCapable(element, constraint)
 
     def writeTDEventBswModeDeclaration(self, element: ET.Element, event: TDEventBswModeDeclaration):
-        self.writeTDEventBsw(element, event)
-        self.setChildElementOptionalRefType(element, "ENTRY-MODE-DECLARATION-REF", event.getEntryModeDeclarationRef())
-        self.setChildElementOptionalRefType(element, "EXIT-MODE-DECLARATION-REF", event.getExitModeDeclarationRef())
-        self.setChildElementOptionalRefType(element, "MODE-DECLARATION-REF", event.getModeDeclarationRef())
+        child_element = ET.SubElement(element, "TD-EVENT-BSW-MODE-DECLARATION")
+        self.writeTDEventBsw(child_element, event)
+        self.setChildElementOptionalRefType(child_element, "ENTRY-MODE-DECLARATION-REF", event.getEntryModeDeclarationRef())
+        self.setChildElementOptionalRefType(child_element, "EXIT-MODE-DECLARATION-REF", event.getExitModeDeclarationRef())
+        self.setChildElementOptionalRefType(child_element, "MODE-DECLARATION-REF", event.getModeDeclarationRef())
         enum = event.getTdEventBswModeDeclarationType()
         if enum is not None:
-            self.setChildElementOptionalLiteral(element, "TD-EVENT-BSW-MODE-DECLARATION-TYPE", enum)
-        self.writeVariationPointCapable(element, event)
+            self.setChildElementOptionalLiteral(child_element, "TD-EVENT-BSW-MODE-DECLARATION-TYPE", enum)
+        self.writeVariationPointCapable(child_element, event)
 
     def writeTDEventCom(self, element: ET.Element, event: "TDEventCom"):
         self.writeTimingDescriptionEvent(element, event)
@@ -834,38 +841,42 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.setChildElementOptionalIntegerValue(element, "CYCLE-REPETITION", event.getCycleRepetition())
 
     def writeTDEventFrame(self, element: ET.Element, event: "TDEventFrame"):
-        self.writeTDEventCom(element, event)
-        self.setChildElementOptionalRefType(element, "FRAME-REF", event.getFrameRef())
-        self.setChildElementOptionalRefType(element, "PHYSICAL-CHANNEL-REF", event.getPhysicalChannelRef())
+        child_element = ET.SubElement(element, "TD-EVENT-FRAME")
+        self.writeTDEventCom(child_element, event)
+        self.setChildElementOptionalRefType(child_element, "FRAME-REF", event.getFrameRef())
+        self.setChildElementOptionalRefType(child_element, "PHYSICAL-CHANNEL-REF", event.getPhysicalChannelRef())
         enum = event.getTdEventType()
         if enum is not None:
-            self.setChildElementOptionalLiteral(element, "TD-EVENT-TYPE", enum)
+            self.setChildElementOptionalLiteral(child_element, "TD-EVENT-TYPE", enum)
 
     def writeTDEventIPdu(self, element: ET.Element, event: "TDEventIPdu"):
-        self.writeTDEventCom(element, event)
-        self.setChildElementOptionalRefType(element, "I-PDU-REF", event.getIPduRef())
-        self.setChildElementOptionalRefType(element, "PHYSICAL-CHANNEL-REF", event.getPhysicalChannelRef())
+        child_element = ET.SubElement(element, "TD-EVENT-I-PDU")
+        self.writeTDEventCom(child_element, event)
+        self.setChildElementOptionalRefType(child_element, "I-PDU-REF", event.getIPduRef())
+        self.setChildElementOptionalRefType(child_element, "PHYSICAL-CHANNEL-REF", event.getPhysicalChannelRef())
         enum = event.getTdEventType()
         if enum is not None:
-            self.setChildElementOptionalLiteral(element, "TD-EVENT-TYPE", enum)
+            self.setChildElementOptionalLiteral(child_element, "TD-EVENT-TYPE", enum)
 
     def writeTDEventISignal(self, element: ET.Element, event: "TDEventISignal"):
-        self.writeTDEventCom(element, event)
-        self.setChildElementOptionalRefType(element, "I-SIGNAL-REF", event.getISignalRef())
-        self.setChildElementOptionalRefType(element, "PHYSICAL-CHANNEL-REF", event.getPhysicalChannelRef())
+        child_element = ET.SubElement(element, "TD-EVENT-I-SIGNAL")
+        self.writeTDEventCom(child_element, event)
+        self.setChildElementOptionalRefType(child_element, "I-SIGNAL-REF", event.getISignalRef())
+        self.setChildElementOptionalRefType(child_element, "PHYSICAL-CHANNEL-REF", event.getPhysicalChannelRef())
         enum = event.getTdEventType()
         if enum is not None:
-            self.setChildElementOptionalLiteral(element, "TD-EVENT-TYPE", enum)
+            self.setChildElementOptionalLiteral(child_element, "TD-EVENT-TYPE", enum)
 
     def writeTDEventModeDeclaration(self, element: ET.Element, event: TDEventModeDeclaration):
-        self.writeTDEventVfbPort(element, event)
-        self.setChildElementOptionalRefType(element, "ENTRY-MODE-DECLARATION-REF", event.getEntryModeDeclarationRef())
-        self.setChildElementOptionalRefType(element, "EXIT-MODE-DECLARATION-REF", event.getExitModeDeclarationRef())
-        self.setChildElementOptionalRefType(element, "MODE-DECLARATION-REF", event.getModeDeclarationRef())
+        child_element = ET.SubElement(element, "TD-EVENT-MODE-DECLARATION")
+        self.writeTDEventVfbPort(child_element, event)
+        self.setChildElementOptionalRefType(child_element, "ENTRY-MODE-DECLARATION-REF", event.getEntryModeDeclarationRef())
+        self.setChildElementOptionalRefType(child_element, "EXIT-MODE-DECLARATION-REF", event.getExitModeDeclarationRef())
+        self.setChildElementOptionalRefType(child_element, "MODE-DECLARATION-REF", event.getModeDeclarationRef())
         enum = event.getTdEventModeDeclarationType()
         if enum is not None:
-            self.setChildElementOptionalLiteral(element, "TD-EVENT-MODE-DECLARATION-TYPE", enum)
-        self.writeVariationPointCapable(element, event)
+            self.setChildElementOptionalLiteral(child_element, "TD-EVENT-MODE-DECLARATION-TYPE", enum)
+        self.writeVariationPointCapable(child_element, event)
 
     def writeTDEventOccurrenceExpression(self, element: ET.Element, expression: TDEventOccurrenceExpression):
         self.writeARObject(element, expression)
@@ -873,8 +884,7 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         if len(arguments) > 0:
             arguments_tag = ET.SubElement(element, "ARGUMENTS")
             for argument in arguments:
-                argument_tag = ET.SubElement(arguments_tag, "AUTOSAR-OPERATION-ARGUMENT-INSTANCE")
-                self.writeAutosarOperationArgumentInstance(argument_tag, argument)
+                self.writeAutosarOperationArgumentInstance(arguments_tag, argument)
         formula = expression.getFormula()
         if formula is not None:
             self.writeTDEventOccurrenceExpressionFormula(ET.SubElement(element, "FORMULA"), formula)
@@ -882,14 +892,12 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         if len(modes) > 0:
             modes_tag = ET.SubElement(element, "MODES")
             for mode in modes:
-                mode_tag = ET.SubElement(modes_tag, "TIMING-MODE-INSTANCE")
-                self.writeTimingModeInstance(mode_tag, mode)
+                self.writeTimingModeInstance(modes_tag, mode)
         variables = expression.getVariables()
         if len(variables) > 0:
             variables_tag = ET.SubElement(element, "VARIABLES")
             for variable in variables:
-                variable_tag = ET.SubElement(variables_tag, "AUTOSAR-VARIABLE-INSTANCE")
-                self.writeAutosarVariableInstance(variable_tag, variable)
+                self.writeAutosarVariableInstance(variables_tag, variable)
 
     def writeTDEventOccurrenceExpressionFormula(self, element: ET.Element, formula: TDEventOccurrenceExpressionFormula):
         self.writeARObject(element, formula)
@@ -902,29 +910,32 @@ class BaseARXMLWriterR4x(ARXMLWriter):
             element.text = text
 
     def writeTDEventOperation(self, element: ET.Element, event: TDEventOperation):
-        self.writeTDEventVfbPort(element, event)
-        self.setChildElementOptionalRefType(element, "OPERATION-REF", event.getOperationRef())
+        child_element = ET.SubElement(element, "TD-EVENT-OPERATION")
+        self.writeTDEventVfbPort(child_element, event)
+        self.setChildElementOptionalRefType(child_element, "OPERATION-REF", event.getOperationRef())
         enum = event.getTdEventOperationType()
         if enum is not None:
-            self.setChildElementOptionalLiteral(element, "TD-EVENT-OPERATION-TYPE", enum)
-        self.writeVariationPointCapable(element, event)
+            self.setChildElementOptionalLiteral(child_element, "TD-EVENT-OPERATION-TYPE", enum)
+        self.writeVariationPointCapable(child_element, event)
 
     def writeTDEventSwcInternalBehavior(self, element: ET.Element, event: TDEventSwcInternalBehavior):
-        self.writeTDEventSwc(element, event)
-        self.setChildElementOptionalRefType(element, "RUNNABLE-REF", event.getRunnableRef())
+        child_element = ET.SubElement(element, "TD-EVENT-SWC-INTERNAL-BEHAVIOR")
+        self.writeTDEventSwc(child_element, event)
+        self.setChildElementOptionalRefType(child_element, "RUNNABLE-REF", event.getRunnableRef())
         enum = event.getTdEventSwcInternalBehaviorType()
         if enum is not None:
-            self.setChildElementOptionalLiteral(element, "TD-EVENT-SWC-INTERNAL-BEHAVIOR-TYPE", enum)
-        self.setChildElementOptionalRefType(element, "VARIABLE-ACCESS-REF", event.getVariableAccessRef())
-        self.writeVariationPointCapable(element, event)
+            self.setChildElementOptionalLiteral(child_element, "TD-EVENT-SWC-INTERNAL-BEHAVIOR-TYPE", enum)
+        self.setChildElementOptionalRefType(child_element, "VARIABLE-ACCESS-REF", event.getVariableAccessRef())
+        self.writeVariationPointCapable(child_element, event)
 
     def writeTDEventVariableDataPrototype(self, element: ET.Element, event: TDEventVariableDataPrototype):
-        self.writeTDEventVfbPort(element, event)
-        self.setChildElementOptionalRefType(element, "DATA-ELEMENT-REF", event.getDataElementRef())
+        child_element = ET.SubElement(element, "TD-EVENT-VARIABLE-DATA-PROTOTYPE")
+        self.writeTDEventVfbPort(child_element, event)
+        self.setChildElementOptionalRefType(child_element, "DATA-ELEMENT-REF", event.getDataElementRef())
         enum = event.getTdEventVariableDataPrototypeType()
         if enum is not None:
-            self.setChildElementOptionalLiteral(element, "TD-EVENT-VARIABLE-DATA-PROTOTYPE-TYPE", enum)
-        self.writeVariationPointCapable(element, event)
+            self.setChildElementOptionalLiteral(child_element, "TD-EVENT-VARIABLE-DATA-PROTOTYPE-TYPE", enum)
+        self.writeVariationPointCapable(child_element, event)
 
     def writePostBuildVariantCriterionValueSet(self, element: ET.Element, value_set: PostBuildVariantCriterionValueSet):
         if value_set is not None:
@@ -1150,11 +1161,12 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         return predefined
 
     def writeDocumentationContext(self, element: ET.Element, context: DocumentationContext):
-        self.writeMultilanguageReferrable(element, context)
+        child_element = ET.SubElement(element, "DOCUMENTATION-CONTEXT")
+        self.writeMultilanguageReferrable(child_element, context)
         feature_iref = context.getFeatureIRef()
         if feature_iref is not None:
-            self.setAnyInstanceRef(element, "FEATURE-IREF", feature_iref)
-        self.setChildElementOptionalRefType(element, "IDENTIFIABLE-REF", context.getIdentifiableRef())
+            self.setAnyInstanceRef(child_element, "FEATURE-IREF", feature_iref)
+        self.setChildElementOptionalRefType(child_element, "IDENTIFIABLE-REF", context.getIdentifiableRef())
 
     def writeChapterContent(self, element: ET.Element, chapter_content: ChapterContent):
         # The CHAPTER-CONTENT XSD group is inlined into CHAPTER / PREDEFINED-CHAPTER:
@@ -1218,8 +1230,7 @@ class BaseARXMLWriterR4x(ARXMLWriter):
             self.writeDocumentationBlockContent(element, topic_content.getBlockLevelContent(), write_ar_object=False)
             table_value = topic_content.getTable()
             if table_value is not None:
-                table_element = ET.SubElement(element, "TABLE")
-                self.writeTable(table_element, table_value)
+                self.writeTable(element, table_value)
             traceableTable_value = topic_content.getTraceableTable()
             if traceableTable_value is not None:
                 self.writeTraceableTable(element, traceableTable_value)
@@ -1353,109 +1364,109 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writeVariationPointCapable(child_element, sw_component)
 
     def writeColspec(self, element: ET.Element, colspec: Colspec):
-        self.writeARObject(element, colspec)
+        child_element = ET.SubElement(element, "COLSPEC")
+        self.writeARObject(child_element, colspec)
         align_value = colspec.getAlign()
         if align_value is not None:
-            element.attrib["ALIGN"] = align_value.getValue()
+            child_element.attrib["ALIGN"] = align_value.getValue()
         colname_value = colspec.getColname()
         if colname_value is not None:
-            element.attrib["COLNAME"] = colname_value.getValue()
+            child_element.attrib["COLNAME"] = colname_value.getValue()
         colnum_value = colspec.getColnum()
         if colnum_value is not None:
-            element.attrib["COLNUM"] = colnum_value.getValue()
+            child_element.attrib["COLNUM"] = colnum_value.getValue()
         colsep_value = colspec.getColsep()
         if colsep_value is not None:
-            element.attrib["COLSEP"] = colsep_value.getValue()
+            child_element.attrib["COLSEP"] = colsep_value.getValue()
         colwidth_value = colspec.getColwidth()
         if colwidth_value is not None:
-            element.attrib["COLWIDTH"] = colwidth_value.getValue()
+            child_element.attrib["COLWIDTH"] = colwidth_value.getValue()
         rowsep_value = colspec.getRowsep()
         if rowsep_value is not None:
-            element.attrib["ROWSEP"] = rowsep_value.getValue()
+            child_element.attrib["ROWSEP"] = rowsep_value.getValue()
 
     def writeRow(self, element: ET.Element, row: Row):
-        self.writePaginateable(element, row)
+        child_element = ET.SubElement(element, "ROW")
+        self.writePaginateable(child_element, row)
         for entry in row.getEntries():
-            child_element = ET.SubElement(element, "ENTRY")
             self.writeEntry(child_element, entry)
         rowsep_value = row.getRowsep()
         if rowsep_value is not None:
-            element.attrib["ROWSEP"] = rowsep_value.getValue()
+            child_element.attrib["ROWSEP"] = rowsep_value.getValue()
         valign_value = row.getValign()
         if valign_value is not None:
-            element.attrib["VALIGN"] = valign_value.getValue()
+            child_element.attrib["VALIGN"] = valign_value.getValue()
 
     def writeTbody(self, element: ET.Element, tbody: Optional[Tbody]):
         if tbody is not None:
             self.writeARObject(element, tbody)
             for row in tbody.getRows():
-                child_element = ET.SubElement(element, "ROW")
-                self.writeRow(child_element, row)
+                self.writeRow(element, row)
             valign_value = tbody.getValign()
             if valign_value is not None:
                 element.attrib["VALIGN"] = valign_value.getValue()
 
     def writeTgroup(self, element: ET.Element, tgroup: Tgroup):
-        self.writeARObject(element, tgroup)
+        class_element = ET.SubElement(element, "TGROUP")
+        self.writeARObject(class_element, tgroup)
         for colspec in tgroup.getColspecs():
-            child_element = ET.SubElement(element, "COLSPEC")
-            self.writeColspec(child_element, colspec)
+            self.writeColspec(class_element, colspec)
         thead_value = tgroup.getThead()
         if thead_value is not None:
-            child_element = ET.SubElement(element, "THEAD")
+            child_element = ET.SubElement(class_element, "THEAD")
             self.writeTbody(child_element, thead_value)
         tfoot_value = tgroup.getTfoot()
         if tfoot_value is not None:
-            child_element = ET.SubElement(element, "TFOOT")
+            child_element = ET.SubElement(class_element, "TFOOT")
             self.writeTbody(child_element, tfoot_value)
         tbody_value = tgroup.getTbody()
         if tbody_value is not None:
-            child_element = ET.SubElement(element, "TBODY")
+            child_element = ET.SubElement(class_element, "TBODY")
             self.writeTbody(child_element, tbody_value)
         align_value = tgroup.getAlign()
         if align_value is not None:
-            element.attrib["ALIGN"] = align_value.getValue()
+            class_element.attrib["ALIGN"] = align_value.getValue()
         cols_value = tgroup.getCols()
         if cols_value is not None:
-            element.attrib["COLS"] = str(cols_value.getValue())
+            class_element.attrib["COLS"] = str(cols_value.getValue())
         colsep_value = tgroup.getColsep()
         if colsep_value is not None:
-            element.attrib["COLSEP"] = colsep_value.getValue()
+            class_element.attrib["COLSEP"] = colsep_value.getValue()
         rowsep_value = tgroup.getRowsep()
         if rowsep_value is not None:
-            element.attrib["ROWSEP"] = rowsep_value.getValue()
+            class_element.attrib["ROWSEP"] = rowsep_value.getValue()
 
     def writeTable(self, element: ET.Element, table: Optional[Table]):
         if table is not None:
-            self.writePaginateable(element, table)
-            self.setCaption(element, "TABLE-CAPTION", table.getTableCaption())
+            child_element = ET.SubElement(element, "TABLE")
+            self.writePaginateable(child_element, table)
+            self.setCaption(child_element, "TABLE-CAPTION", table.getTableCaption())
             for tgroup in table.getTgroups():
-                child_element = ET.SubElement(element, "TGROUP")
                 self.writeTgroup(child_element, tgroup)
             colsep_value = table.getColsep()
             if colsep_value is not None:
-                element.attrib["COLSEP"] = colsep_value.getValue()
+                child_element.attrib["COLSEP"] = colsep_value.getValue()
             float_value = table.getFloat()
             if float_value is not None:
-                element.attrib["FLOAT"] = float_value.getValue()
+                child_element.attrib["FLOAT"] = float_value.getValue()
             frame_value = table.getFrame()
             if frame_value is not None:
-                element.attrib["FRAME"] = frame_value.getValue()
+                child_element.attrib["FRAME"] = frame_value.getValue()
             helpEntry_value = table.getHelpEntry()
             if helpEntry_value is not None:
-                element.attrib["HELP-ENTRY"] = helpEntry_value.getValue()
+                child_element.attrib["HELP-ENTRY"] = helpEntry_value.getValue()
             orient_value = table.getOrient()
             if orient_value is not None:
-                element.attrib["ORIENT"] = orient_value.getValue()
+                child_element.attrib["ORIENT"] = orient_value.getValue()
             pgwide_value = table.getPgwide()
             if pgwide_value is not None:
-                element.attrib["PGWIDE"] = pgwide_value.getValue()
+                child_element.attrib["PGWIDE"] = pgwide_value.getValue()
             rowsep_value = table.getRowsep()
             if rowsep_value is not None:
-                element.attrib["ROWSEP"] = rowsep_value.getValue()
+                child_element.attrib["ROWSEP"] = rowsep_value.getValue()
             tabstyle_value = table.getTabstyle()
             if tabstyle_value is not None:
-                element.attrib["TABSTYLE"] = tabstyle_value.getValue()
+                child_element.attrib["TABSTYLE"] = tabstyle_value.getValue()
 
     def writeSwPointerTargetProps(self, element: ET.Element, props: Optional[SwPointerTargetProps]):
         if props is not None:
@@ -1801,58 +1812,65 @@ class BaseARXMLWriterR4x(ARXMLWriter):
             self.writeSwSystemconstDependentFormula(element, avp)
 
     def writeTimingDescriptionEventChain(self, element: ET.Element, chain: TimingDescriptionEventChain):
-        self.writeIdentifiable(element, chain)
-        self.setChildElementOptionalBooleanValue(element, "IS-PIPELINING-PERMITTED", chain.getIsPipeliningPermitted())
-        self.setChildElementOptionalRefType(element, "STIMULUS-REF", chain.getStimulusRef())
-        self.setChildElementOptionalRefType(element, "RESPONSE-REF", chain.getResponseRef())
+        child_element = ET.SubElement(element, "TIMING-DESCRIPTION-EVENT-CHAIN")
+        self.writeIdentifiable(child_element, chain)
+        self.setChildElementOptionalBooleanValue(child_element, "IS-PIPELINING-PERMITTED", chain.getIsPipeliningPermitted())
+        self.setChildElementOptionalRefType(child_element, "STIMULUS-REF", chain.getStimulusRef())
+        self.setChildElementOptionalRefType(child_element, "RESPONSE-REF", chain.getResponseRef())
         segments = chain.getSegmentRefs()
         if len(segments) > 0:
-            segments_tag = ET.SubElement(element, "SEGMENT-REFS")
+            segments_tag = ET.SubElement(child_element, "SEGMENT-REFS")
             for segment in segments:
                 self.setChildElementOptionalRefType(segments_tag, "SEGMENT-REF", segment)
-        self.writeVariationPointCapable(element, chain)
+        self.writeVariationPointCapable(child_element, chain)
 
     def writeTDEventFrClusterCycleStart(self, element: ET.Element, event: "TDEventFrClusterCycleStart"):
-        self.writeTDEventCycleStart(element, event)
-        self.setChildElementOptionalRefType(element, "FR-CLUSTER-REF", event.getFrClusterRef())
+        child_element = ET.SubElement(element, "TD-EVENT-FR-CLUSTER-CYCLE-START")
+        self.writeTDEventCycleStart(child_element, event)
+        self.setChildElementOptionalRefType(child_element, "FR-CLUSTER-REF", event.getFrClusterRef())
 
     def writeTDEventVfb(self, element: ET.Element, event: TDEventVfb):
         self.writeTimingDescriptionEvent(element, event)
         self.writeEOCComponentIRef(element, event.getComponentIRef())
 
     def writeTDEventBswInternalBehavior(self, element: ET.Element, event: TDEventBswInternalBehavior):
-        self.writeTimingDescriptionEvent(element, event)
-        self.setChildElementOptionalRefType(element, "BSW-MODULE-ENTITY-REF", event.getBswModuleEntityRef())
+        child_element = ET.SubElement(element, "TD-EVENT-BSW-INTERNAL-BEHAVIOR")
+        self.writeTimingDescriptionEvent(child_element, event)
+        self.setChildElementOptionalRefType(child_element, "BSW-MODULE-ENTITY-REF", event.getBswModuleEntityRef())
         enum = event.getTdEventBswInternalBehaviorType()
         if enum is not None:
-            self.setChildElementOptionalLiteral(element, "TD-EVENT-BSW-INTERNAL-BEHAVIOR-TYPE", enum)
-        self.writeVariationPointCapable(element, event)
+            self.setChildElementOptionalLiteral(child_element, "TD-EVENT-BSW-INTERNAL-BEHAVIOR-TYPE", enum)
+        self.writeVariationPointCapable(child_element, event)
 
     def writeTDEventBswModule(self, element: ET.Element, event: TDEventBswModule):
-        self.writeTDEventBsw(element, event)
-        self.setChildElementOptionalRefType(element, "BSW-MODULE-ENTRY-REF", event.getBswModuleEntryRef())
+        child_element = ET.SubElement(element, "TD-EVENT-BSW-MODULE")
+        self.writeTDEventBsw(child_element, event)
+        self.setChildElementOptionalRefType(child_element, "BSW-MODULE-ENTRY-REF", event.getBswModuleEntryRef())
         enum = event.getTdEventBswModuleType()
         if enum is not None:
-            self.setChildElementOptionalLiteral(element, "TD-EVENT-BSW-MODULE-TYPE", enum)
-        self.writeVariationPointCapable(element, event)
+            self.setChildElementOptionalLiteral(child_element, "TD-EVENT-BSW-MODULE-TYPE", enum)
+        self.writeVariationPointCapable(child_element, event)
 
     def writeTDEventComplex(self, element: ET.Element, event: TDEventComplex):
-        self.writeTimingDescriptionEvent(element, event)
-        self.writeVariationPointCapable(element, event)
+        child_element = ET.SubElement(element, "TD-EVENT-COMPLEX")
+        self.writeTimingDescriptionEvent(child_element, event)
+        self.writeVariationPointCapable(child_element, event)
 
     def writeConfidenceInterval(self, element: ET.Element, interval: ConfidenceInterval):
-        self.writeARObject(element, interval)
-        self.setMultidimensionalTime(element, "LOWER-BOUND", interval.getLowerBound())
-        self.setChildElementOptionalFloatValue(element, "PROPABILITY", interval.getPropability())
-        self.setMultidimensionalTime(element, "UPPER-BOUND", interval.getUpperBound())
+        child_element = ET.SubElement(element, "CONFIDENCE-INTERVAL")
+        self.writeARObject(child_element, interval)
+        self.setMultidimensionalTime(child_element, "LOWER-BOUND", interval.getLowerBound())
+        self.setChildElementOptionalFloatValue(child_element, "PROPABILITY", interval.getPropability())
+        self.setMultidimensionalTime(child_element, "UPPER-BOUND", interval.getUpperBound())
 
     def writeAutosarOperationArgumentInstance(self, element: ET.Element, instance: AutosarOperationArgumentInstance):
-        self.writeIdentifiable(element, instance)
+        child_element = ET.SubElement(element, "AUTOSAR-OPERATION-ARGUMENT-INSTANCE")
+        self.writeIdentifiable(child_element, instance)
         iref = instance.getOperationArgumentInstanceIRef()
         if iref is not None:
-            iref_tag = ET.SubElement(element, "OPERATION-ARGUMENT-INSTANCE-IREF")
+            iref_tag = ET.SubElement(child_element, "OPERATION-ARGUMENT-INSTANCE-IREF")
             self.writeOperationArgumentInComponentInstanceRef(iref_tag, iref)
-        self.writeVariationPointCapable(element, instance)
+        self.writeVariationPointCapable(child_element, instance)
 
     def writeComponentInCompositionInstanceRef(self, element: ET.Element, iref: ComponentInCompositionInstanceRef):
         self.writeARObject(element, iref)
@@ -1862,12 +1880,13 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.setChildElementOptionalRefType(element, "TARGET-COMPONENT-REF", iref.getTargetComponentRef())
 
     def writeAutosarVariableInstance(self, element: ET.Element, instance: AutosarVariableInstance):
-        self.writeIdentifiable(element, instance)
+        child_element = ET.SubElement(element, "AUTOSAR-VARIABLE-INSTANCE")
+        self.writeIdentifiable(child_element, instance)
         iref = instance.getVariableInstanceIRef()
         if iref is not None:
-            iref_tag = ET.SubElement(element, "VARIABLE-INSTANCE-IREF")
+            iref_tag = ET.SubElement(child_element, "VARIABLE-INSTANCE-IREF")
             self.writeVariableInComponentInstanceRef(iref_tag, iref)
-        self.writeVariationPointCapable(element, instance)
+        self.writeVariationPointCapable(child_element, instance)
 
     def writeLatencyTimingConstraint(self, element: ET.Element, constraint: LatencyTimingConstraint):
         self.logger.debug("writeLatencyTimingConstraint %s", constraint.getShortName())
@@ -1942,7 +1961,7 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         if len(confidence_intervals) > 0:
             confidence_intervals_tag = ET.SubElement(element, "CONFIDENCE-INTERVALS")
             for interval in confidence_intervals:
-                self.writeConfidenceInterval(ET.SubElement(confidence_intervals_tag, "CONFIDENCE-INTERVAL"), interval)
+                self.writeConfidenceInterval(confidence_intervals_tag, interval)
         self.writeVariationPointCapable(element, constraint)
 
     def writeEOCExecutableEntityRef(self, element: ET.Element, entity_ref: EOCExecutableEntityRef):
@@ -2166,17 +2185,17 @@ class BaseARXMLWriterR4x(ARXMLWriter):
             if len(emulation_supports) > 0:
                 supports_element = ET.SubElement(child_element, "EMULATION-SUPPORTS")
                 for emulation_support in emulation_supports:
-                    self.writeMcSwEmulationMethodSupport(ET.SubElement(supports_element, "MC-SW-EMULATION-METHOD-SUPPORT"), emulation_support)
+                    self.writeMcSwEmulationMethodSupport(supports_element, emulation_support)
             mc_parameter_instances = support.getMcParameterInstances()
             if len(mc_parameter_instances) > 0:
                 instances_element = ET.SubElement(child_element, "MC-PARAMETER-INSTANCES")
                 for instance in mc_parameter_instances:
-                    self.writeMcDataInstance(ET.SubElement(instances_element, "MC-DATA-INSTANCE"), instance)
+                    self.writeMcDataInstance(instances_element, instance)
             mc_variable_instances = support.getMcVariableInstances()
             if len(mc_variable_instances) > 0:
                 instances_element = ET.SubElement(child_element, "MC-VARIABLE-INSTANCES")
                 for instance in mc_variable_instances:
-                    self.writeMcDataInstance(ET.SubElement(instances_element, "MC-DATA-INSTANCE"), instance)
+                    self.writeMcDataInstance(instances_element, instance)
             measurable_system_constant_values_refs = support.getMeasurableSystemConstantValuesRefs()
             if len(measurable_system_constant_values_refs) > 0:
                 refs_element = ET.SubElement(child_element, "MEASURABLE-SYSTEM-CONSTANT-VALUES-REFS")
@@ -2331,8 +2350,9 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writeBswInternalBehaviorDistinguishedPartitions(child_element, behavior)
 
     def writeBswSchedulerNamePrefix(self, element: ET.Element, prefix: BswSchedulerNamePrefix):
-        self.writeImplementationProps(element, prefix)
-        self.writeVariationPointCapable(element, prefix)
+        child_element = ET.SubElement(element, "BSW-SCHEDULER-NAME-PREFIX")
+        self.writeImplementationProps(child_element, prefix)
+        self.writeVariationPointCapable(child_element, prefix)
 
     def writeTrigger(self, element: ET.Element, trigger: Trigger):
         child_element = ET.SubElement(element, "TRIGGER")
@@ -3139,8 +3159,7 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         if len(queries) > 0:
             queries_element = ET.SubElement(child_element, "ECUC-QUERYS")
             for query in queries:
-                query_element = ET.SubElement(queries_element, "ECUC-QUERY")
-                self.writeEcucQuery(query_element, query)
+                self.writeEcucQuery(queries_element, query)
         self.setMlFormula(child_element, "INFORMAL-FORMULA", derivation.getInformalFormula())
 
     def setEcucConditionFormula(self, element: ET.Element, key: str, formula: Optional[EcucConditionFormula]):
@@ -3158,15 +3177,15 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         if len(queries) > 0:
             queries_element = ET.SubElement(child_element, "ECUC-QUERYS")
             for query in queries:
-                query_element = ET.SubElement(queries_element, "ECUC-QUERY")
-                self.writeEcucQuery(query_element, query)
+                self.writeEcucQuery(queries_element, query)
         self.setMlFormula(child_element, "INFORMAL-FORMULA", cond.getInformalFormula())
 
     def writeEcucQuery(self, element: ET.Element, query: EcucQuery):
-        self.writeIdentifiable(element, query)
+        child_element = ET.SubElement(element, "ECUC-QUERY")
+        self.writeIdentifiable(child_element, query)
         expr = query.getEcucQueryExpression()
         if expr is not None:
-            expr_element = ET.SubElement(element, "ECUC-QUERY-EXPRESSION")
+            expr_element = ET.SubElement(child_element, "ECUC-QUERY-EXPRESSION")
             self.writeARObject(expr_element, expr)
             self.setChildElementOptionalRefType(expr_element, "CONFIG-ELEMENT-DEF-GLOBAL-REF", expr.getConfigElementDefGlobalRef())
             self.setChildElementOptionalRefType(expr_element, "CONFIG-ELEMENT-DEF-LOCAL-REF", expr.getConfigElementDefLocalRef())
@@ -3357,31 +3376,33 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writeVariationPointCapable(child_element, controller)
 
     def writeEthernetCommunicationConnector(self, element: ET.Element, connector: EthernetCommunicationConnector):
+        child_element = ET.SubElement(element, "ETHERNET-COMMUNICATION-CONNECTOR")
         self.logger.debug("Write EthernetCommunicationConnector %s", connector.getShortName())
-        self.writeCommunicationConnector(element, connector)
-        self.setChildElementOptionalRefType(element, "ETH-IP-PROPS-REF", connector.getEthIpPropsRef())
-        self.setChildElementOptionalPositiveInteger(element, "MAXIMUM-TRANSMISSION-UNIT", cast(Integer, connector.getMaximumTransmissionUnit()))
-        self.setChildElementOptionalPositiveInteger(element, "NEIGHBOR-CACHE-SIZE", cast(Integer, connector.getNeighborCacheSize()))
-        self.setChildElementOptionalBooleanValue(element, "PATH-MTU-ENABLED", connector.getPathMtuEnabled())
-        self.setChildElementOptionalTimeValue(element, "PATH-MTU-TIMEOUT", connector.getPathMtuTimeout())
-        self.writeVariationPointCapable(element, connector)
+        self.writeCommunicationConnector(child_element, connector)
+        self.setChildElementOptionalRefType(child_element, "ETH-IP-PROPS-REF", connector.getEthIpPropsRef())
+        self.setChildElementOptionalPositiveInteger(child_element, "MAXIMUM-TRANSMISSION-UNIT", cast(Integer, connector.getMaximumTransmissionUnit()))
+        self.setChildElementOptionalPositiveInteger(child_element, "NEIGHBOR-CACHE-SIZE", cast(Integer, connector.getNeighborCacheSize()))
+        self.setChildElementOptionalBooleanValue(child_element, "PATH-MTU-ENABLED", connector.getPathMtuEnabled())
+        self.setChildElementOptionalTimeValue(child_element, "PATH-MTU-TIMEOUT", connector.getPathMtuTimeout())
+        self.writeVariationPointCapable(child_element, connector)
 
     def writeLinCommunicationConnector(self, element: ET.Element, connector: LinCommunicationConnector):
+        child_element = ET.SubElement(element, "LIN-COMMUNICATION-CONNECTOR")
         self.logger.debug("Write LinCommunicationConnector %s", connector.getShortName())
-        self.writeCommunicationConnector(element, connector)
-        self.setChildElementOptionalIntegerValue(element, "INITIAL-NAD", connector.getInitialNad())
+        self.writeCommunicationConnector(child_element, connector)
+        self.setChildElementOptionalIntegerValue(child_element, "INITIAL-NAD", connector.getInitialNad())
         frames = connector.getLinConfigurableFrames()
         if len(frames) > 0:
-            frames_tag = ET.SubElement(element, "LIN-CONFIGURABLE-FRAMES")
+            frames_tag = ET.SubElement(child_element, "LIN-CONFIGURABLE-FRAMES")
             for frame in frames:
                 self.writeLinConfigurableFrame(frames_tag, frame)
         ordered_frames = connector.getLinOrderedConfigurableFrames()
         if len(ordered_frames) > 0:
-            ordered_tag = ET.SubElement(element, "LIN-ORDERED-CONFIGURABLE-FRAMES")
+            ordered_tag = ET.SubElement(child_element, "LIN-ORDERED-CONFIGURABLE-FRAMES")
             for ordered_frame in ordered_frames:
                 self.writeLinOrderedConfigurableFrame(ordered_tag, ordered_frame)
-        self.setChildElementOptionalBooleanValue(element, "SCHEDULE-CHANGE-NEXT-TIME-BASE", connector.getScheduleChangeNextTimeBase())
-        self.writeVariationPointCapable(element, connector)
+        self.setChildElementOptionalBooleanValue(child_element, "SCHEDULE-CHANGE-NEXT-TIME-BASE", connector.getScheduleChangeNextTimeBase())
+        self.writeVariationPointCapable(child_element, connector)
 
     def writeEcuPartition(self, element: ET.Element, partition: EcuPartition):
         child_element = ET.SubElement(element, "ECU-PARTITION")
@@ -3525,8 +3546,9 @@ class BaseARXMLWriterR4x(ARXMLWriter):
             self.writeVariationPointCapable(child_element, mapping)
 
     def writeTriggerMapping(self, element: ET.Element, trigger_mapping: TriggerMapping):
-        self.setChildElementOptionalRefType(element, "FIRST-TRIGGER-REF", trigger_mapping.getFirstTriggerRef())
-        self.setChildElementOptionalRefType(element, "SECOND-TRIGGER-REF", trigger_mapping.getSecondTriggerRef())
+        child_element = ET.SubElement(element, "TRIGGER-MAPPING")
+        self.setChildElementOptionalRefType(child_element, "FIRST-TRIGGER-REF", trigger_mapping.getFirstTriggerRef())
+        self.setChildElementOptionalRefType(child_element, "SECOND-TRIGGER-REF", trigger_mapping.getSecondTriggerRef())
 
     def writeTriggerInterfaceMapping(self, element: ET.Element, mapping: TriggerInterfaceMapping):
         if mapping is not None:
@@ -3863,8 +3885,7 @@ class BaseARXMLWriterR4x(ARXMLWriter):
             # assignments under the set are schema-invalid.
             names_element = ET.SubElement(child_element, "ALIAS-NAMES")
             for assignment in alias_set.getAliasNames():
-                assignment_element = ET.SubElement(names_element, "ALIAS-NAME-ASSIGNMENT")
-                self.writeAliasNameAssignment(assignment_element, assignment)
+                self.writeAliasNameAssignment(names_element, assignment)
             self.writeVariationPointCapable(child_element, alias_set)
 
     def writeBlueprintMappingSet(self, element: ET.Element, blueprint_mapping_set: BlueprintMappingSet):
@@ -3880,14 +3901,11 @@ class BaseARXMLWriterR4x(ARXMLWriter):
             blueprint_maps_tag = ET.SubElement(blueprint_mapping_set_tag, "BLUEPRINT-MAPS")
             for blueprint_map in blueprint_maps:
                 if isinstance(blueprint_map, PortInterfaceBlueprintMapping):
-                    blueprint_map_tag = ET.SubElement(blueprint_maps_tag, "PORT-INTERFACE-BLUEPRINT-MAPPING")
-                    self.writePortInterfaceBlueprintMapping(blueprint_map_tag, blueprint_map)
+                    self.writePortInterfaceBlueprintMapping(blueprint_maps_tag, blueprint_map)
                 elif isinstance(blueprint_map, PortPrototypeBlueprintMapping):
-                    blueprint_map_tag = ET.SubElement(blueprint_maps_tag, "PORT-PROTOTYPE-BLUEPRINT-MAPPING")
-                    self.writePortPrototypeBlueprintMapping(blueprint_map_tag, blueprint_map)
+                    self.writePortPrototypeBlueprintMapping(blueprint_maps_tag, blueprint_map)
                 else:
-                    blueprint_map_tag = ET.SubElement(blueprint_maps_tag, "BLUEPRINT-MAPPING")
-                    self.writeBlueprintMapping(blueprint_map_tag, cast(BlueprintMapping, blueprint_map))
+                    self.writeBlueprintMapping(blueprint_maps_tag, cast(BlueprintMapping, blueprint_map))
         self.writeVariationPointCapable(blueprint_mapping_set_tag, blueprint_mapping_set)
 
     def writeConstantSpecificationMappingSet(self, element: ET.Element, constant_specification_mapping_set: ConstantSpecificationMappingSet):
@@ -3909,9 +3927,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writeARObject(element, blueprint_map)
 
     def writeBlueprintMapping(self, element: ET.Element, blueprint_map: BlueprintMapping):
-        self.writeAtpBlueprintMapping(element, blueprint_map)
-        self.setChildElementOptionalRefType(element, "BLUEPRINT-REF", blueprint_map.getBlueprintRef())
-        self.setChildElementOptionalRefType(element, "DERIVED-OBJECT-REF", blueprint_map.getDerivedObjectRef())
+        child_element = ET.SubElement(element, "BLUEPRINT-MAPPING")
+        self.writeAtpBlueprintMapping(child_element, blueprint_map)
+        self.setChildElementOptionalRefType(child_element, "BLUEPRINT-REF", blueprint_map.getBlueprintRef())
+        self.setChildElementOptionalRefType(child_element, "DERIVED-OBJECT-REF", blueprint_map.getDerivedObjectRef())
 
     def writeCollection(self, element: ET.Element, collection: Collection):
         """

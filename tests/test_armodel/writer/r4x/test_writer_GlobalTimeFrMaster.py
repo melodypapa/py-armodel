@@ -58,8 +58,10 @@ class TestWriteGlobalTimeFrMaster:
         its VARIATION-POINT) and then the single own group element CRC-SECURED (XSD
         GLOBAL-TIME-FR-MASTER, AUTOSAR_00052.xsd l.64775).
         """
-        element = ET.Element("GLOBAL-TIME-FR-MASTER")
-        writer.writeGlobalTimeFrMaster(element, _new_master())
+        parent = ET.Element("PARENT")
+        writer.writeGlobalTimeFrMaster(parent, _new_master())
+        element = parent.find("GLOBAL-TIME-FR-MASTER")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags[0] == "SHORT-NAME"
@@ -77,8 +79,10 @@ class TestWriteGlobalTimeFrMaster:
         """
         An unset master emits no group content beyond the SHORT-NAME and no VARIATION-POINT.
         """
-        element = ET.Element("GLOBAL-TIME-FR-MASTER")
-        writer.writeGlobalTimeFrMaster(element, GlobalTimeFrMaster(AUTOSAR.getInstance(), "frMaster"))
+        parent_2 = ET.Element("PARENT")
+        writer.writeGlobalTimeFrMaster(parent_2, GlobalTimeFrMaster(AUTOSAR.getInstance(), "frMaster"))
+        element = parent_2.find("GLOBAL-TIME-FR-MASTER")
+        assert element is not None
 
         assert [child.tag for child in element] == ["SHORT-NAME"]
         assert element.find("CRC-SECURED") is None
@@ -90,8 +94,10 @@ class TestGlobalTimeFrMasterRoundTrip:
         """
         Write -> serialize -> parse keeps every field value including the inherited base group.
         """
-        element = ET.Element("GLOBAL-TIME-FR-MASTER")
-        writer.writeGlobalTimeFrMaster(element, _new_master())
+        parent_3 = ET.Element("PARENT")
+        writer.writeGlobalTimeFrMaster(parent_3, _new_master())
+        element = parent_3.find("GLOBAL-TIME-FR-MASTER")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]

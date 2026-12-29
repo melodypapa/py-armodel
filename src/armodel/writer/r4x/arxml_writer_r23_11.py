@@ -20,10 +20,6 @@ from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucParamConfContainerDef,
 )
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwPin
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import EthGlobalTimeDomainProps
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
-    GlobalTimeEthMaster,
-)
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior import SwcInternalBehavior
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
@@ -298,26 +294,6 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
             self.writeEcucContainerDefReferences(child_element, container_def)
             self.writeEcucContainerDefSubContainers(child_element, container_def)
 
-    def writeEthGlobalTimeDomainProps(self, element: ET.Element, props: EthGlobalTimeDomainProps):
-        self.writeAbstractGlobalTimeDomainProps(element, props)
-        crc_flags = props.getCrcFlags()
-        if crc_flags is not None:
-            crc_flags_element = ET.SubElement(element, "CRC-FLAGS")
-            self.writeARObject(crc_flags_element, crc_flags)
-        self.setChildElementOptionalMacAddressString(element, "DESTINATION-PHYSICAL-ADDRESS", props.getDestinationPhysicalAddress())
-        fup_data_id_lists = props.getFupDataIDLists()
-        if len(fup_data_id_lists) > 0:
-            wrapper = ET.SubElement(element, "FUP-DATA-ID-LISTS")
-            for value in fup_data_id_lists:
-                self.setChildElementOptionalPositiveInteger(wrapper, "FUP-DATA-ID-LIST", cast(Integer, value))
-        managed_coupling_ports = props.getManagedCouplingPorts()
-        if len(managed_coupling_ports) > 0:
-            wrapper = ET.SubElement(element, "MANAGED-COUPLING-PORTS")
-            for port in managed_coupling_ports:
-                self.writeEthGlobalTimeManagedCouplingPort(wrapper, port)
-        self.setChildElementOptionalLiteral(element, "MESSAGE-COMPLIANCE", props.getMessageCompliance())
-        self.setChildElementOptionalPositiveInteger(element, "VLAN-PRIORITY", cast(Integer, props.getVlanPriority()))
-
     def writeExecutableEntity(self, element: ET.Element, entity: ExecutableEntity):
         self.writeIdentifiable(element, entity)
         self.writeActivationReasons(element, entity)
@@ -325,15 +301,6 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
         self.setChildElementOptionalTimeValue(element, "MINIMUM-START-INTERVAL", entity.getMinimumStartInterval())
         self.setChildElementOptionalLiteral(element, "REENTRANCY-LEVEL", entity.getReentrancyLevel())
         self.setChildElementOptionalRefType(element, "SW-ADDR-METHOD-REF", entity.getSwAddrMethodRef())
-
-    def writeGlobalTimeEthMaster(self, element: ET.Element, master: GlobalTimeEthMaster):
-        self.writeGlobalTimeMaster(element, master)
-        self.setChildElementOptionalLiteral(element, "CRC-SECURED", master.getCrcSecured())
-        self.setChildElementOptionalTimeValue(element, "HOLD-OVER-TIME", master.getHoldOverTime())
-        sub_tlv_config = master.getSubTlvConfig()
-        if sub_tlv_config is not None:
-            sub_tlv_config_element = ET.SubElement(element, "SUB-TLV-CONFIG")
-            self.writeARObject(sub_tlv_config_element, sub_tlv_config)
 
     def writeISignalIPdu(self, element: ET.Element, ipdu: ISignalIPdu):
         self.logger.debug("ISignalIPdu %s", ipdu.getShortName())

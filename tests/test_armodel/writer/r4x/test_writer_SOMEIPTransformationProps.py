@@ -48,8 +48,10 @@ class TestWriteSOMEIPTransformationProps:
         The helper writes the Identifiable level and the five group elements in the XSD
         sequenceOffset order.
         """
-        element = ET.Element("SOMEIP-TRANSFORMATION-PROPS")
-        writer.writeSOMEIPTransformationProps(element, _new_props())
+        parent = ET.Element("PARENT")
+        writer.writeSOMEIPTransformationProps(parent, _new_props())
+        element = parent.find("SOMEIP-TRANSFORMATION-PROPS")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags == [
@@ -72,8 +74,10 @@ class TestWriteSOMEIPTransformationProps:
         """
         An unset instance emits no group content beyond the SHORT-NAME.
         """
-        element = ET.Element("SOMEIP-TRANSFORMATION-PROPS")
-        writer.writeSOMEIPTransformationProps(element, SOMEIPTransformationProps(AUTOSAR.getInstance(), "someipProps"))
+        parent_2 = ET.Element("PARENT")
+        writer.writeSOMEIPTransformationProps(parent_2, SOMEIPTransformationProps(AUTOSAR.getInstance(), "someipProps"))
+        element = parent_2.find("SOMEIP-TRANSFORMATION-PROPS")
+        assert element is not None
 
         assert [child.tag for child in element] == ["SHORT-NAME"]
         assert element.find("ALIGNMENT") is None
@@ -85,8 +89,10 @@ class TestSOMEIPTransformationPropsRoundTrip:
         """
         Write -> serialize -> parse keeps every field value.
         """
-        element = ET.Element("SOMEIP-TRANSFORMATION-PROPS")
-        writer.writeSOMEIPTransformationProps(element, _new_props())
+        parent_3 = ET.Element("PARENT")
+        writer.writeSOMEIPTransformationProps(parent_3, _new_props())
+        element = parent_3.find("SOMEIP-TRANSFORMATION-PROPS")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]

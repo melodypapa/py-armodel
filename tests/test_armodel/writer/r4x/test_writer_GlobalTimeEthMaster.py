@@ -65,8 +65,10 @@ class TestWriteGlobalTimeEthMaster:
         its VARIATION-POINT) and then the three own group elements in the XSD sequenceOffset
         order (CRC-SECURED, HOLD-OVER-TIME, SUB-TLV-CONFIG; AUTOSAR_00052.xsd l.64689).
         """
-        element = ET.Element("GLOBAL-TIME-ETH-MASTER")
-        writer.writeGlobalTimeEthMaster(element, _new_master())
+        parent = ET.Element("PARENT")
+        writer.writeGlobalTimeEthMaster(parent, _new_master())
+        element = parent.find("GLOBAL-TIME-ETH-MASTER")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags[0] == "SHORT-NAME"
@@ -89,8 +91,10 @@ class TestWriteGlobalTimeEthMaster:
         """
         An unset master emits no group content beyond the SHORT-NAME and no VARIATION-POINT.
         """
-        element = ET.Element("GLOBAL-TIME-ETH-MASTER")
-        writer.writeGlobalTimeEthMaster(element, GlobalTimeEthMaster(AUTOSAR.getInstance(), "ethMaster"))
+        parent_2 = ET.Element("PARENT")
+        writer.writeGlobalTimeEthMaster(parent_2, GlobalTimeEthMaster(AUTOSAR.getInstance(), "ethMaster"))
+        element = parent_2.find("GLOBAL-TIME-ETH-MASTER")
+        assert element is not None
 
         assert [child.tag for child in element] == ["SHORT-NAME"]
         assert element.find("CRC-SECURED") is None
@@ -105,8 +109,10 @@ class TestGlobalTimeEthMasterRoundTrip:
         Write -> serialize -> parse keeps every field value including the inherited base group
         and the aggregated EthTSynSubTlvConfig.
         """
-        element = ET.Element("GLOBAL-TIME-ETH-MASTER")
-        writer.writeGlobalTimeEthMaster(element, _new_master())
+        parent_3 = ET.Element("PARENT")
+        writer.writeGlobalTimeEthMaster(parent_3, _new_master())
+        element = parent_3.find("GLOBAL-TIME-ETH-MASTER")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
@@ -128,8 +134,10 @@ class TestGlobalTimeEthMasterRoundTrip:
         An empty wrapper case: unset optional group elements serialize to nothing and re-parse
         to None fields (no empty SUB-TLV-CONFIG element is emitted).
         """
-        element = ET.Element("GLOBAL-TIME-ETH-MASTER")
-        writer.writeGlobalTimeEthMaster(element, GlobalTimeEthMaster(AUTOSAR.getInstance(), "ethMaster"))
+        parent_4 = ET.Element("PARENT")
+        writer.writeGlobalTimeEthMaster(parent_4, GlobalTimeEthMaster(AUTOSAR.getInstance(), "ethMaster"))
+        element = parent_4.find("GLOBAL-TIME-ETH-MASTER")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         assert "SUB-TLV-CONFIG" not in xml

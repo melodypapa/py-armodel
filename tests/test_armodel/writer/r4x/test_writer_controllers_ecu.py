@@ -839,7 +839,7 @@ class TestWriterCanCommunicationConnector:
         connector.setCommControllerRef(_ref("/ctrl", "CAN-COMMUNICATION-CONTROLLER"))
         parent = _parent()
         writer.writeCanCommunicationConnector(parent, connector)
-        assert parent.find("COMM-CONTROLLER-REF") is not None
+        assert parent.find("CAN-COMMUNICATION-CONNECTOR/COMM-CONTROLLER-REF") is not None
 
 
 class TestWriterEthernetCommunicationConnector:
@@ -851,9 +851,9 @@ class TestWriterEthernetCommunicationConnector:
         connector.setNeighborCacheSize(_posint(50))
         parent = _parent()
         writer.writeEthernetCommunicationConnector(parent, connector)
-        assert parent.find("COMM-CONTROLLER-REF") is not None
-        assert parent.find("MAXIMUM-TRANSMISSION-UNIT") is not None
-        assert parent.find("NEIGHBOR-CACHE-SIZE") is not None
+        assert parent.find("ETHERNET-COMMUNICATION-CONNECTOR/COMM-CONTROLLER-REF") is not None
+        assert parent.find("ETHERNET-COMMUNICATION-CONNECTOR/MAXIMUM-TRANSMISSION-UNIT") is not None
+        assert parent.find("ETHERNET-COMMUNICATION-CONNECTOR/NEIGHBOR-CACHE-SIZE") is not None
 
 
 class TestWriterLinCommunicationConnector:
@@ -863,7 +863,7 @@ class TestWriterLinCommunicationConnector:
         connector.setCommControllerRef(_ref("/ctrl", "LIN-MASTER"))
         parent = _parent()
         writer.writeLinCommunicationConnector(parent, connector)
-        assert parent.find("COMM-CONTROLLER-REF") is not None
+        assert parent.find("LIN-COMMUNICATION-CONNECTOR/COMM-CONTROLLER-REF") is not None
 
 
 class TestWriterFlexrayCommunicationConnector:
@@ -873,7 +873,7 @@ class TestWriterFlexrayCommunicationConnector:
         connector.setCommControllerRef(_ref("/ctrl", "FLEXRAY-COMMUNICATION-CONTROLLER"))
         parent = _parent()
         writer.writeFlexrayCommunicationConnector(parent, connector)
-        assert parent.find("COMM-CONTROLLER-REF") is not None
+        assert parent.find("FLEXRAY-COMMUNICATION-CONNECTOR/COMM-CONTROLLER-REF") is not None
 
 
 class TestWriterEcuInstanceConnectors:

@@ -68,8 +68,10 @@ class TestWriteCpSoftwareClusterCommunicationResource:
         wrapper with the inner DATA-COM-PROPS choice element (AUTOSAR_00052.xsd l.24239);
         the atp.Status=removed COM-PROPS element is not written.
         """
-        element = ET.Element("CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE")
-        writer.writeCpSoftwareClusterCommunicationResource(element, _new_resource_with_data_com_props())
+        parent = ET.Element("PARENT")
+        writer.writeCpSoftwareClusterCommunicationResource(parent, _new_resource_with_data_com_props())
+        element = parent.find("CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags[0] == "SHORT-NAME"
@@ -87,8 +89,10 @@ class TestWriteCpSoftwareClusterCommunicationResource:
         The wrapper's inner choice names CLIENT-SERVER-OPERATION-COM-PROPS for the
         ClientServerOperationComProps value.
         """
-        element = ET.Element("CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE")
-        writer.writeCpSoftwareClusterCommunicationResource(element, _new_resource_with_client_server_operation_com_props())
+        parent_2 = ET.Element("PARENT")
+        writer.writeCpSoftwareClusterCommunicationResource(parent_2, _new_resource_with_client_server_operation_com_props())
+        element = parent_2.find("CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE")
+        assert element is not None
 
         props_element = element.find("COMMUNICATION-RESOURCE-PROPS")
         assert props_element.find("CLIENT-SERVER-OPERATION-COM-PROPS").find("QUEUE-LENGTH").text == "8"
@@ -98,8 +102,10 @@ class TestWriteCpSoftwareClusterCommunicationResource:
         """
         An unset resource emits no COMMUNICATION-RESOURCE-PROPS wrapper.
         """
-        element = ET.Element("CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE")
-        writer.writeCpSoftwareClusterCommunicationResource(element, CpSoftwareClusterCommunicationResource(AUTOSAR.getInstance(), "commResource"))
+        parent_3 = ET.Element("PARENT")
+        writer.writeCpSoftwareClusterCommunicationResource(parent_3, CpSoftwareClusterCommunicationResource(AUTOSAR.getInstance(), "commResource"))
+        element = parent_3.find("CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE")
+        assert element is not None
 
         assert element.find("COMMUNICATION-RESOURCE-PROPS") is None
 
@@ -110,8 +116,10 @@ class TestCpSoftwareClusterCommunicationResourceRoundTrip:
         Write -> serialize -> parse keeps every field value including the aggregated
         DataComProps behind the inner-choice wrapper.
         """
-        element = ET.Element("CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE")
-        writer.writeCpSoftwareClusterCommunicationResource(element, _new_resource_with_data_com_props())
+        parent_4 = ET.Element("PARENT")
+        writer.writeCpSoftwareClusterCommunicationResource(parent_4, _new_resource_with_data_com_props())
+        element = parent_4.find("CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
@@ -131,8 +139,10 @@ class TestCpSoftwareClusterCommunicationResourceRoundTrip:
         An empty wrapper case: unset optional group elements serialize to nothing and
         re-parse to None fields.
         """
-        element = ET.Element("CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE")
-        writer.writeCpSoftwareClusterCommunicationResource(element, CpSoftwareClusterCommunicationResource(AUTOSAR.getInstance(), "commResource"))
+        parent_5 = ET.Element("PARENT")
+        writer.writeCpSoftwareClusterCommunicationResource(parent_5, CpSoftwareClusterCommunicationResource(AUTOSAR.getInstance(), "commResource"))
+        element = parent_5.find("CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]

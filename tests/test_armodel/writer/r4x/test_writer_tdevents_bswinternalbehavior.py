@@ -27,8 +27,10 @@ class TestWriteTDEventBswInternalBehavior:
         parent = self._parent()
         event = TDEventBswInternalBehavior(parent, "Bsw1")
         event.setBswModuleEntityRef(RefType().setValue("/AUTOSAR/BswModuleEntity1").setDest("BSW-MODULE-ENTITY"))
-        element = ET.Element("TD-EVENT-BSW-INTERNAL-BEHAVIOR")
-        ARXMLWriterR4_0_3().writeTDEventBswInternalBehavior(element, event)
+        parent_2 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTDEventBswInternalBehavior(parent_2, event)
+        element = parent_2.find("TD-EVENT-BSW-INTERNAL-BEHAVIOR")
+        assert element is not None
         ref = element.find("BSW-MODULE-ENTITY-REF")
         assert ref is not None
         assert ref.text == "/AUTOSAR/BswModuleEntity1"
@@ -40,8 +42,10 @@ class TestWriteTDEventBswInternalBehavior:
         enum = TDEventBswInternalBehaviorTypeEnum()
         enum.setValue(TDEventBswInternalBehaviorTypeEnum.BSW_MODULE_ENTITY_TERMINATED)
         event.setTdEventBswInternalBehaviorType(enum)
-        element = ET.Element("TD-EVENT-BSW-INTERNAL-BEHAVIOR")
-        ARXMLWriterR4_0_3().writeTDEventBswInternalBehavior(element, event)
+        parent_3 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTDEventBswInternalBehavior(parent_3, event)
+        element = parent_3.find("TD-EVENT-BSW-INTERNAL-BEHAVIOR")
+        assert element is not None
         type_el = element.find("TD-EVENT-BSW-INTERNAL-BEHAVIOR-TYPE")
         assert type_el is not None
         assert type_el.text == "BSW-MODULE-ENTITY-TERMINATED"
@@ -53,8 +57,11 @@ class TestWriteTDEventBswInternalBehavior:
         enum = TDEventBswInternalBehaviorTypeEnum()
         enum.setValue(TDEventBswInternalBehaviorTypeEnum.BSW_MODULE_ENTITY_STARTED)
         event.setTdEventBswInternalBehaviorType(enum)
-        element = ET.Element("TD-EVENT-BSW-INTERNAL-BEHAVIOR", {"xmlns": NS})
-        ARXMLWriterR4_0_3().writeTDEventBswInternalBehavior(element, event)
+        parent_4 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTDEventBswInternalBehavior(parent_4, event)
+        element = parent_4.find("TD-EVENT-BSW-INTERNAL-BEHAVIOR")
+        assert element is not None
+        element.set("xmlns", NS)
         reparsed_el = ET.fromstring(ET.tostring(element))
         reparsed = TDEventBswInternalBehavior(parent, "Bsw1")
         ARXMLParser().readTDEventBswInternalBehavior(reparsed_el, reparsed)
@@ -65,7 +72,9 @@ class TestWriteTDEventBswInternalBehavior:
     def test_write_empty(self):
         parent = self._parent()
         event = TDEventBswInternalBehavior(parent, "Bsw1")
-        element = ET.Element("TD-EVENT-BSW-INTERNAL-BEHAVIOR")
-        ARXMLWriterR4_0_3().writeTDEventBswInternalBehavior(element, event)
+        parent_5 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTDEventBswInternalBehavior(parent_5, event)
+        element = parent_5.find("TD-EVENT-BSW-INTERNAL-BEHAVIOR")
+        assert element is not None
         assert element.find("BSW-MODULE-ENTITY-REF") is None
         assert element.find("TD-EVENT-BSW-INTERNAL-BEHAVIOR-TYPE") is None

@@ -280,6 +280,14 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            `PATTERN` from the XSD facet (Rule 0028). Warns only: an inherited
            pattern satisfies the rule, so the warning asks for a hand check.
 
+  ELEMENT-OWNER
+           Rule 0046: a concrete `write<Cls>(element, obj)` whose callers create
+           its canonical class-named `ET.SubElement(parent, "<TAG>")` must own
+           that creation itself (callers pass the parent); neither a hoisted tag
+           nor a double creation (caller and callee both emit `<TAG>`) is
+           allowed. Helpers used with multiple tags or on already-created
+           elements are content-level helpers (Rule 0038) and stay silent.
+
 Status codes (the audit could not run — not checks):
 
   PARSE    the source file does not parse.
@@ -3638,6 +3646,135 @@ def check_keycount(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, 
         rep.ok("KEYCOUNT", "no single-literal-key get/set helper on %s" % cls)
 
 
+def _camel_to_xml_tag(name: str) -> str:
+    """`TDEventVfbReference` -> `TD-EVENT-VFB-REFERENCE`, `Ipv4Rule` -> `IPV-4-RULE`."""
+    return "-".join(part.upper() for part in re.findall(r"[A-Z]+(?=[A-Z][a-z])|[A-Z][a-z]*|[0-9]+", name))
+
+
+def _element_owner_subelement_events(fn: ast.FunctionDef) -> List[Tuple[int, str, str, str]]:
+    """Literal `ET.SubElement(parent, "TAG")` assignments in source order: (line, var, parent, tag)."""
+    events: List[Tuple[int, str, str, str]] = []
+    for node in ast.walk(fn):
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Call):
+            call = node.value
+            if (
+                isinstance(call.func, ast.Attribute)
+                and call.func.attr == "SubElement"
+                and isinstance(call.func.value, ast.Name)
+                and call.func.value.id == "ET"
+                and len(call.args) > 1
+                and isinstance(call.args[1], ast.Constant)
+                and isinstance(call.args[1].value, str)
+            ):
+                parent = ast.unparse(call.args[0])
+                tag = call.args[1].value
+                for target in node.targets:
+                    if isinstance(target, ast.Name):
+                        events.append((node.lineno, target.id, parent, tag))
+    return sorted(events)
+
+
+def _element_owner_own_tags(fn: ast.FunctionDef) -> Set[str]:
+    """Literal tags the writer creates on its own first XML parameter (after `self`)."""
+    if len(fn.args.args) < 2:
+        return set()
+    param0 = fn.args.args[1].arg
+    tags: Set[str] = set()
+    for _line, _var, parent, tag in _element_owner_subelement_events(fn):
+        if parent == param0:
+            tags.add(tag)
+    return tags
+
+
+def _element_owner_arg0_creation(fn: ast.FunctionDef, line: int, arg0: ast.expr) -> Optional[Tuple[str, str]]:
+    """If `arg0` is a freshly created literal-tag element, return (parent_expr, tag)."""
+    if isinstance(arg0, ast.Call) and isinstance(arg0.func, ast.Attribute) and arg0.func.attr == "SubElement":
+        call = arg0
+        if (
+            isinstance(call.func.value, ast.Name)
+            and call.func.value.id == "ET"
+            and len(call.args) > 1
+            and isinstance(call.args[1], ast.Constant)
+            and isinstance(call.args[1].value, str)
+        ):
+            return ast.unparse(call.args[0]), call.args[1].value
+    if isinstance(arg0, ast.Name):
+        prior = [e for e in _element_owner_subelement_events(fn) if e[0] < line and e[1] == arg0.id]
+        if prior:
+            return prior[-1][2], prior[-1][3]
+    return None
+
+
+@_cached("element_owner_hits")
+def _element_owner_hits() -> Dict[str, List[str]]:
+    """Rule 0046 / ELEMENT-OWNER: hoisted or double-created class tags, by class name."""
+    defs: Dict[str, List[Tuple[str, ast.FunctionDef]]] = {}
+    calls: List[Tuple[str, int, str, str, ast.FunctionDef, ast.expr]] = []
+    for path in sorted((_REPO_ROOT / "src/armodel/writer").rglob("*.py")):
+        rel = path.relative_to(_REPO_ROOT).as_posix()
+        try:
+            tree = ast.parse(read(path))
+        except SyntaxError:
+            continue
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ClassDef):
+                for fn in node.body:
+                    if not isinstance(fn, ast.FunctionDef):
+                        continue
+                    if fn.name.startswith("write"):
+                        defs.setdefault(fn.name, []).append((rel, fn))
+                    for call in ast.walk(fn):
+                        if (
+                            isinstance(call, ast.Call)
+                            and isinstance(call.func, ast.Attribute)
+                            and isinstance(call.func.value, ast.Name)
+                            and call.func.value.id == "self"
+                            and call.func.attr.startswith("write")
+                            and call.args
+                        ):
+                            calls.append((rel, call.lineno, fn.name, call.func.attr, fn, call.args[0]))
+    own_tags: Dict[str, Set[str]] = {}
+    for name, places in defs.items():
+        tags: Set[str] = set()
+        for p, fn in places:
+            if not _is_writer_suppression("\n".join(_file_lines(Path(p))[fn.lineno - 1 : fn.end_lineno])):
+                tags |= _element_owner_own_tags(fn)
+        own_tags[name] = tags
+    hoisted: Dict[str, List[Tuple[str, int, str, str]]] = {}
+    polymorphic: Set[str] = set()
+    for rel, line, caller, callee, fn, arg0 in calls:
+        canonical = _camel_to_xml_tag(callee[len("write"):])
+        creation = _element_owner_arg0_creation(fn, line, arg0)
+        if creation is None or creation[1] != canonical:
+            polymorphic.add(callee)
+            continue
+        hoisted.setdefault(callee, []).append((rel, line, caller, canonical))
+    hits: Dict[str, List[str]] = {}
+    for callee, sites in hoisted.items():
+        if callee in polymorphic:
+            continue
+        for rel, line, caller, tag in sites:
+            double = tag in own_tags.get(callee, set())
+            kind = "both caller and %s create <%s>" % (callee, tag) if double else "caller creates <%s> but %s does not" % (tag, callee)
+            hits.setdefault(callee[len("write"):], []).append(
+                "%s:%d (%s) — %s; %s must own its class-named ET.SubElement (Rule 0046)" % (rel, line, caller, kind, callee)
+            )
+    return hits
+
+
+def check_element_owner(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, List[str]]] = None) -> None:
+    """Rule 0046 / ELEMENT-OWNER: `write<Cls>` must own its class-named `ET.SubElement`."""
+    if enum:
+        rep.ok("ELEMENT-OWNER", "enum — no writer element")
+        return
+    hits = (index if index is not None else _element_owner_hits()).get(cls, [])
+    if hits:
+        for hint in hits:
+            rep.fail("ELEMENT-OWNER", hint)
+    else:
+        rep.ok("ELEMENT-OWNER", "no hoisted or double-created <%s> in writer call sites" % _camel_to_xml_tag(cls))
+
+
 def check_write_order(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
     """Rule 0001.11: writer XML emission order must follow the XSD group sequence."""
     if enum:
@@ -5247,6 +5384,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_abs(rep, cls, enum)
     check_keyed(rep, cls, enum)
     check_keycount(rep, cls, enum)
+    check_element_owner(rep, cls, enum)
     check_write_order(rep, cls, enum, blk_lines)
     check_xsd_members(rep, cls, enum, blk_lines)
     check_xsd_removed(rep, cls, node, enum, blk_lines)

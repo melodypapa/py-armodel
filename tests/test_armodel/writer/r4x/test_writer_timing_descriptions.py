@@ -293,8 +293,10 @@ class TestWriteTimingDescriptionEventChain:
         parent = self._parent()
         chain = self._build_full(parent)
 
-        element = ET.Element("TIMING-DESCRIPTION-EVENT-CHAIN")
-        ARXMLWriterR4_0_3().writeTimingDescriptionEventChain(element, chain)
+        parent_2 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTimingDescriptionEventChain(parent_2, chain)
+        element = parent_2.find("TIMING-DESCRIPTION-EVENT-CHAIN")
+        assert element is not None
 
         assert element.find("SHORT-NAME").text == "Chain1"
         assert element.find("IS-PIPELINING-PERMITTED").text == "true"
@@ -309,8 +311,10 @@ class TestWriteTimingDescriptionEventChain:
         parent = self._parent()
         chain = self._build_full(parent)
 
-        element = ET.Element("TIMING-DESCRIPTION-EVENT-CHAIN")
-        ARXMLWriterR4_0_3().writeTimingDescriptionEventChain(element, chain)
+        parent_3 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTimingDescriptionEventChain(parent_3, chain)
+        element = parent_3.find("TIMING-DESCRIPTION-EVENT-CHAIN")
+        assert element is not None
 
         xml_str = ET.tostring(element).decode()
         idx = xml_str.find(">")

@@ -44,8 +44,10 @@ class TestWriteBinaryManifestItemNumericalValue:
         The helper writes the ARObject S attribute (via the base helper) and the Table 11.26 VALUE
         element in the XSD BINARY-MANIFEST-ITEM-NUMERICAL-VALUE group order.
         """
-        element = ET.Element("BINARY-MANIFEST-ITEM-NUMERICAL-VALUE")
-        writer.writeBinaryManifestItemNumericalValue(element, _new_value())
+        parent = ET.Element("PARENT")
+        writer.writeBinaryManifestItemNumericalValue(parent, _new_value())
+        element = parent.find("BINARY-MANIFEST-ITEM-NUMERICAL-VALUE")
+        assert element is not None
 
         assert element.attrib["S"] == "31"
         assert [child.tag for child in element] == ["VALUE"]
@@ -55,8 +57,10 @@ class TestWriteBinaryManifestItemNumericalValue:
         """
         With no attribute content, no child elements and no S attribute are emitted.
         """
-        element = ET.Element("BINARY-MANIFEST-ITEM-NUMERICAL-VALUE")
-        writer.writeBinaryManifestItemNumericalValue(element, BinaryManifestItemNumericalValue())
+        parent_2 = ET.Element("PARENT")
+        writer.writeBinaryManifestItemNumericalValue(parent_2, BinaryManifestItemNumericalValue())
+        element = parent_2.find("BINARY-MANIFEST-ITEM-NUMERICAL-VALUE")
+        assert element is not None
 
         assert len(element) == 0
         assert "S" not in element.attrib
@@ -67,8 +71,10 @@ class TestBinaryManifestItemNumericalValueRoundTrip:
         """
         Write -> serialize -> parse keeps the checksum and the numerical value.
         """
-        element = ET.Element("BINARY-MANIFEST-ITEM-NUMERICAL-VALUE")
-        writer.writeBinaryManifestItemNumericalValue(element, _new_value())
+        parent_3 = ET.Element("PARENT")
+        writer.writeBinaryManifestItemNumericalValue(parent_3, _new_value())
+        element = parent_3.find("BINARY-MANIFEST-ITEM-NUMERICAL-VALUE")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
@@ -81,8 +87,10 @@ class TestBinaryManifestItemNumericalValueRoundTrip:
         """
         A numerical value without content round-trips unset (no VALUE tag emitted).
         """
-        element = ET.Element("BINARY-MANIFEST-ITEM-NUMERICAL-VALUE")
-        writer.writeBinaryManifestItemNumericalValue(element, BinaryManifestItemNumericalValue())
+        parent_4 = ET.Element("PARENT")
+        writer.writeBinaryManifestItemNumericalValue(parent_4, BinaryManifestItemNumericalValue())
+        element = parent_4.find("BINARY-MANIFEST-ITEM-NUMERICAL-VALUE")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         assert "<VALUE>" not in xml

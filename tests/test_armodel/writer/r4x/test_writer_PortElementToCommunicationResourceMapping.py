@@ -126,8 +126,10 @@ class TestWritePortElementToCommunicationResourceMapping:
         Identifiable base group, then the six Table 11.15 rows in the XSD group order
         (AUTOSAR_00052.xsd l.92033).
         """
-        element = ET.Element("PORT-ELEMENT-TO-COMMUNICATION-RESOURCE-MAPPING")
-        writer.writePortElementToCommunicationResourceMapping(element, _new_mapping())
+        parent = ET.Element("PARENT")
+        writer.writePortElementToCommunicationResourceMapping(parent, _new_mapping())
+        element = parent.find("PORT-ELEMENT-TO-COMMUNICATION-RESOURCE-MAPPING")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags[0] == "SHORT-NAME"
@@ -151,8 +153,10 @@ class TestWritePortElementToCommunicationResourceMapping:
         """
         A mapping without members emits no reference/instance-ref elements.
         """
-        element = ET.Element("PORT-ELEMENT-TO-COMMUNICATION-RESOURCE-MAPPING")
-        writer.writePortElementToCommunicationResourceMapping(element, PortElementToCommunicationResourceMapping(AUTOSAR.getInstance(), "mapping2"))
+        parent_2 = ET.Element("PARENT")
+        writer.writePortElementToCommunicationResourceMapping(parent_2, PortElementToCommunicationResourceMapping(AUTOSAR.getInstance(), "mapping2"))
+        element = parent_2.find("PORT-ELEMENT-TO-COMMUNICATION-RESOURCE-MAPPING")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags == ["SHORT-NAME"]
@@ -233,8 +237,10 @@ class TestPortElementToCommunicationResourceMappingRoundTrip:
         parser.readCpSoftwareClusterMappingSet(root[0], reloaded)
         assert reloaded.getPortElementToComResourceMappings() == []
 
-        element = ET.Element("PORT-ELEMENT-TO-COMMUNICATION-RESOURCE-MAPPING")
-        writer.writePortElementToCommunicationResourceMapping(element, PortElementToCommunicationResourceMapping(AUTOSAR.getInstance(), "mapping2"))
+        parent_3 = ET.Element("PARENT")
+        writer.writePortElementToCommunicationResourceMapping(parent_3, PortElementToCommunicationResourceMapping(AUTOSAR.getInstance(), "mapping2"))
+        element = parent_3.find("PORT-ELEMENT-TO-COMMUNICATION-RESOURCE-MAPPING")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]

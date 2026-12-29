@@ -27,8 +27,10 @@ class TestWriteTDEventBswModule:
         parent = self._parent()
         event = TDEventBswModule(parent, "BswModule1")
         event.setBswModuleEntryRef(RefType().setValue("/AUTOSAR/BswModuleEntry1").setDest("BSW-MODULE-ENTRY"))
-        element = ET.Element("TD-EVENT-BSW-MODULE")
-        ARXMLWriterR4_0_3().writeTDEventBswModule(element, event)
+        parent_2 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTDEventBswModule(parent_2, event)
+        element = parent_2.find("TD-EVENT-BSW-MODULE")
+        assert element is not None
         ref = element.find("BSW-MODULE-ENTRY-REF")
         assert ref is not None
         assert ref.text == "/AUTOSAR/BswModuleEntry1"
@@ -40,8 +42,10 @@ class TestWriteTDEventBswModule:
         enum = TDEventBswModuleTypeEnum()
         enum.setValue(TDEventBswModuleTypeEnum.BSW_M_ENTRY_CALL_RETURNED)
         event.setTdEventBswModuleType(enum)
-        element = ET.Element("TD-EVENT-BSW-MODULE")
-        ARXMLWriterR4_0_3().writeTDEventBswModule(element, event)
+        parent_3 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTDEventBswModule(parent_3, event)
+        element = parent_3.find("TD-EVENT-BSW-MODULE")
+        assert element is not None
         type_el = element.find("TD-EVENT-BSW-MODULE-TYPE")
         assert type_el is not None
         assert type_el.text == "BSW-M-ENTRY-CALL-RETURNED"
@@ -49,8 +53,10 @@ class TestWriteTDEventBswModule:
     def test_write_empty(self):
         parent = self._parent()
         event = TDEventBswModule(parent, "BswModule1")
-        element = ET.Element("TD-EVENT-BSW-MODULE")
-        ARXMLWriterR4_0_3().writeTDEventBswModule(element, event)
+        parent_4 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTDEventBswModule(parent_4, event)
+        element = parent_4.find("TD-EVENT-BSW-MODULE")
+        assert element is not None
         assert element.find("BSW-MODULE-ENTRY-REF") is None
         assert element.find("TD-EVENT-BSW-MODULE-TYPE") is None
 
@@ -61,8 +67,11 @@ class TestWriteTDEventBswModule:
         enum = TDEventBswModuleTypeEnum()
         enum.setValue(TDEventBswModuleTypeEnum.BSW_M_ENTRY_CALLED)
         event.setTdEventBswModuleType(enum)
-        element = ET.Element("TD-EVENT-BSW-MODULE", {"xmlns": NS})
-        ARXMLWriterR4_0_3().writeTDEventBswModule(element, event)
+        parent_5 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTDEventBswModule(parent_5, event)
+        element = parent_5.find("TD-EVENT-BSW-MODULE")
+        assert element is not None
+        element.set("xmlns", NS)
         reparsed_el = ET.fromstring(ET.tostring(element))
         reparsed = TDEventBswModule(parent, "BswModule1")
         ARXMLParser().readTDEventBswModule(reparsed_el, reparsed)

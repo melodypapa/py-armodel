@@ -71,8 +71,10 @@ class TestWriteCpSoftwareClusterToResourceMapping:
         (AUTOSAR_00052.xsd l.24782), with the unbounded REQUESTER-REF choice inside a
         REQUESTER-REFS wrapper emitted only when non-empty.
         """
-        element = ET.Element("CP-SOFTWARE-CLUSTER-TO-RESOURCE-MAPPING")
-        writer.writeCpSoftwareClusterToResourceMapping(element, _new_mapping())
+        parent = ET.Element("PARENT")
+        writer.writeCpSoftwareClusterToResourceMapping(parent, _new_mapping())
+        element = parent.find("CP-SOFTWARE-CLUSTER-TO-RESOURCE-MAPPING")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags[0] == "SHORT-NAME"
@@ -92,8 +94,10 @@ class TestWriteCpSoftwareClusterToResourceMapping:
         """
         A mapping without members emits no reference elements and no REQUESTER-REFS wrapper.
         """
-        element = ET.Element("CP-SOFTWARE-CLUSTER-TO-RESOURCE-MAPPING")
-        writer.writeCpSoftwareClusterToResourceMapping(element, CpSoftwareClusterToResourceMapping(AUTOSAR.getInstance(), "mapping2"))
+        parent_2 = ET.Element("PARENT")
+        writer.writeCpSoftwareClusterToResourceMapping(parent_2, CpSoftwareClusterToResourceMapping(AUTOSAR.getInstance(), "mapping2"))
+        element = parent_2.find("CP-SOFTWARE-CLUSTER-TO-RESOURCE-MAPPING")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags == ["SHORT-NAME"]
@@ -170,8 +174,10 @@ class TestCpSoftwareClusterToResourceMappingRoundTrip:
         parser.readCpSoftwareClusterMappingSet(root[0], reloaded)
         assert reloaded.getSoftwareClusterToResourceMappings() == []
 
-        element = ET.Element("CP-SOFTWARE-CLUSTER-TO-RESOURCE-MAPPING")
-        writer.writeCpSoftwareClusterToResourceMapping(element, CpSoftwareClusterToResourceMapping(AUTOSAR.getInstance(), "mapping2"))
+        parent_3 = ET.Element("PARENT")
+        writer.writeCpSoftwareClusterToResourceMapping(parent_3, CpSoftwareClusterToResourceMapping(AUTOSAR.getInstance(), "mapping2"))
+        element = parent_3.find("CP-SOFTWARE-CLUSTER-TO-RESOURCE-MAPPING")
+        assert element is not None
         xml = ET.tostring(element).decode("utf-8").replace("<CP-SOFTWARE-CLUSTER-TO-RESOURCE-MAPPING>", "<CP-SOFTWARE-CLUSTER-TO-RESOURCE-MAPPING xmlns='%s'>" % NS, 1)
         parsed_element = ET.fromstring(xml)
         mapping = parser.readCpSoftwareClusterToResourceMapping(parsed_element, CpSoftwareClusterToResourceMapping(AUTOSAR.getInstance(), "mapping2"))

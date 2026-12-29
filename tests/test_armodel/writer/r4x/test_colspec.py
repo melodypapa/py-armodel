@@ -14,8 +14,10 @@ def test_write_colspec_attributes():
     colspec.setColsep(TableSeparatorString().setValue("1"))
     colspec.setColwidth(String().setValue("2*"))
     colspec.setRowsep(TableSeparatorString().setValue("0"))
-    element = ET.Element("COLSPEC")
+    parent = ET.Element("PARENT")
 
-    ARXMLWriterR4_0_3().writeColspec(element, colspec)
+    ARXMLWriterR4_0_3().writeColspec(parent, colspec)
+    element = parent.find("COLSPEC")
+    assert element is not None
 
     assert element.attrib == {"ALIGN": "CENTER", "COLNAME": "name", "COLNUM": "1", "COLSEP": "1", "COLWIDTH": "2*", "ROWSEP": "0"}

@@ -27,9 +27,11 @@ class TestTable:
         table.setTabstyle(NameToken().setValue("style"))
         table.createTableCaption("cap")
         table.addTgroup(Tgroup().setCols(Integer().setValue(1)).setTbody(Tbody().addRow(Row())))
-        element = ET.Element("TABLE")
+        parent = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().writeTable(element, table)
+        ARXMLWriterR4_0_3().writeTable(parent, table)
+        element = parent.find("TABLE")
+        assert element is not None
 
         assert element.attrib["S"] == "checksum"
         assert element.attrib["T"] == "timestamp"
@@ -45,9 +47,11 @@ class TestTable:
         assert element.find("TABLE-CAPTION/SHORT-NAME").text == "cap"
 
     def test_write_table_without_optional_content(self):
-        element = ET.Element("TABLE")
+        parent_2 = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().writeTable(element, Table())
+        ARXMLWriterR4_0_3().writeTable(parent_2, Table())
+        element = parent_2.find("TABLE")
+        assert element is not None
 
         assert element.attrib == {}
         assert list(element) == []
@@ -60,8 +64,10 @@ class TestTable:
         table.setOrient(OrientEnum().setValue(OrientEnum.PORT))
         table.createTableCaption("cap")
         table.addTgroup(Tgroup().setCols(Integer().setValue(2)).setTbody(Tbody().addRow(Row())))
-        element = ET.Element("TABLE")
-        ARXMLWriterR4_0_3().writeTable(element, table)
+        parent_3 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTable(parent_3, table)
+        element = parent_3.find("TABLE")
+        assert element is not None
 
         wrapped = '<ROOT xmlns="http://autosar.org/schema/r4.0">' + ET.tostring(element, encoding="unicode") + "</ROOT>"
         reparsed_element = ET.fromstring(wrapped).find("{http://autosar.org/schema/r4.0}TABLE")

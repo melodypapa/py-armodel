@@ -39,8 +39,10 @@ def _build_event():
 class TestWriteTDEventFrameEthernet:
     def test_write_full(self):
         event = _build_event()
-        element = ET.Element("TD-EVENT-FRAME-ETHERNET", xmlns=NS)
-        ARXMLWriterR4_0_3().writeTDEventFrameEthernet(element, event)
+        parent = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTDEventFrameEthernet(parent, event)
+        element = parent.find("TD-EVENT-FRAME-ETHERNET")
+        assert element is not None
         out = ET.tostring(element, encoding="unicode")
         assert "STATIC-SOCKET-CONNECTION-REF" in out
         assert "TD-EVENT-TYPE" in out
@@ -51,8 +53,11 @@ class TestWriteTDEventFrameEthernet:
 
     def test_round_trip(self):
         event = _build_event()
-        element = ET.Element("TD-EVENT-FRAME-ETHERNET", xmlns=NS)
-        ARXMLWriterR4_0_3().writeTDEventFrameEthernet(element, event)
+        parent_2 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTDEventFrameEthernet(parent_2, event)
+        element = parent_2.find("TD-EVENT-FRAME-ETHERNET")
+        assert element is not None
+        element.set("xmlns", NS)
         reparsed = ET.fromstring(ET.tostring(element, encoding="unicode"))
         read_back = TDEventFrameEthernet(AUTOSAR.getInstance().createARPackage("AUTOSAR"), "tmp")
         ARXMLParser().readTDEventFrameEthernet(reparsed, read_back)
@@ -69,8 +74,10 @@ class TestWriteTDEventFrameEthernet:
         AUTOSAR.getInstance().setARRelease("R23-11")
         parent = AUTOSAR.getInstance().createARPackage("AUTOSAR")
         event = TDEventFrameEthernet(parent, "Eth1")
-        element = ET.Element("TD-EVENT-FRAME-ETHERNET", xmlns=NS)
-        ARXMLWriterR4_0_3().writeTDEventFrameEthernet(element, event)
+        parent_3 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTDEventFrameEthernet(parent_3, event)
+        element = parent_3.find("TD-EVENT-FRAME-ETHERNET")
+        assert element is not None
         out = ET.tostring(element, encoding="unicode")
         assert "STATIC-SOCKET-CONNECTION-REF" not in out
         assert "TD-HEADER-ID-FILTERS" not in out

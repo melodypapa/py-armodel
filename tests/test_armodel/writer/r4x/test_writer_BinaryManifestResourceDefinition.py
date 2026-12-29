@@ -65,8 +65,10 @@ class TestWriteBinaryManifestResourceDefinition:
         unbounded BINARY-MANIFEST-ITEM-DEFINITION aggregation in the XSD group order
         (AUTOSAR_00052.xsd l.8947), dispatched through writeBinaryManifestItemDefinition.
         """
-        element = ET.Element("BINARY-MANIFEST-RESOURCE-DEFINITION")
-        writer.writeBinaryManifestResourceDefinition(element, _new_resource_definition())
+        parent = ET.Element("PARENT")
+        writer.writeBinaryManifestResourceDefinition(parent, _new_resource_definition())
+        element = parent.find("BINARY-MANIFEST-RESOURCE-DEFINITION")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags == ["SHORT-NAME", "ITEM-DEFINITIONS"]
@@ -83,8 +85,10 @@ class TestWriteBinaryManifestResourceDefinition:
         A resource definition without members emits only the SHORT-NAME: no ITEM-DEFINITIONS
         wrapper.
         """
-        element = ET.Element("BINARY-MANIFEST-RESOURCE-DEFINITION")
-        writer.writeBinaryManifestResourceDefinition(element, BinaryManifestResourceDefinition(AUTOSAR.getInstance(), "ResDef2"))
+        parent_2 = ET.Element("PARENT")
+        writer.writeBinaryManifestResourceDefinition(parent_2, BinaryManifestResourceDefinition(AUTOSAR.getInstance(), "ResDef2"))
+        element = parent_2.find("BINARY-MANIFEST-RESOURCE-DEFINITION")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags == ["SHORT-NAME"]
@@ -100,8 +104,7 @@ class TestBinaryManifestResourceDefinitionRoundTrip:
         resource_definition = _new_resource_definition()
 
         parent = ET.Element("PARENT")
-        resource_definition_element = ET.SubElement(parent, "BINARY-MANIFEST-RESOURCE-DEFINITION")
-        writer.writeBinaryManifestResourceDefinition(resource_definition_element, resource_definition)
+        writer.writeBinaryManifestResourceDefinition(parent, resource_definition)
         xml = ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1)
         root = ET.fromstring(xml)
 
@@ -116,8 +119,10 @@ class TestBinaryManifestResourceDefinitionRoundTrip:
         ITEM-DEFINITIONS wrapper, and an element without members re-parses to unset state and
         an empty list.
         """
-        element = ET.Element("BINARY-MANIFEST-RESOURCE-DEFINITION")
-        writer.writeBinaryManifestResourceDefinition(element, BinaryManifestResourceDefinition(AUTOSAR.getInstance(), "ResDef2"))
+        parent_3 = ET.Element("PARENT")
+        writer.writeBinaryManifestResourceDefinition(parent_3, BinaryManifestResourceDefinition(AUTOSAR.getInstance(), "ResDef2"))
+        element = parent_3.find("BINARY-MANIFEST-RESOURCE-DEFINITION")
+        assert element is not None
         assert element.find("ITEM-DEFINITIONS") is None
         xml = ET.tostring(element).decode("utf-8").replace("<BINARY-MANIFEST-RESOURCE-DEFINITION>", "<BINARY-MANIFEST-RESOURCE-DEFINITION xmlns='%s'>" % NS, 1)
         parsed_element = ET.fromstring(xml)

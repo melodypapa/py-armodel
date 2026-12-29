@@ -71,8 +71,10 @@ def _full_config() -> EthernetWakeupSleepOnDatalineConfig:
 
 
 def _write(config):
-    element = ET.Element("ETHERNET-WAKEUP-SLEEP-ON-DATALINE-CONFIG")
-    ARXMLWriterR4_0_3().writeEthernetWakeupSleepOnDatalineConfig(element, config)
+    parent = ET.Element("PARENT")
+    ARXMLWriterR4_0_3().writeEthernetWakeupSleepOnDatalineConfig(parent, config)
+    element = parent.find("ETHERNET-WAKEUP-SLEEP-ON-DATALINE-CONFIG")
+    assert element is not None
     return element
 
 

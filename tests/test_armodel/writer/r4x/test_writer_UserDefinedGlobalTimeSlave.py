@@ -57,8 +57,10 @@ class TestWriteUserDefinedGlobalTimeSlave:
         sequence, so the helper owns only the base level reached through
         writeGlobalTimeSlave.
         """
-        element = ET.Element("USER-DEFINED-GLOBAL-TIME-SLAVE")
-        writer.writeUserDefinedGlobalTimeSlave(element, _new_slave())
+        parent = ET.Element("PARENT")
+        writer.writeUserDefinedGlobalTimeSlave(parent, _new_slave())
+        element = parent.find("USER-DEFINED-GLOBAL-TIME-SLAVE")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags[0] == "SHORT-NAME"
@@ -72,8 +74,10 @@ class TestWriteUserDefinedGlobalTimeSlave:
         """
         An unset slave emits no group content beyond the SHORT-NAME and no VARIATION-POINT.
         """
-        element = ET.Element("USER-DEFINED-GLOBAL-TIME-SLAVE")
-        writer.writeUserDefinedGlobalTimeSlave(element, UserDefinedGlobalTimeSlave(AUTOSAR.getInstance(), "userDefinedSlave"))
+        parent_2 = ET.Element("PARENT")
+        writer.writeUserDefinedGlobalTimeSlave(parent_2, UserDefinedGlobalTimeSlave(AUTOSAR.getInstance(), "userDefinedSlave"))
+        element = parent_2.find("USER-DEFINED-GLOBAL-TIME-SLAVE")
+        assert element is not None
 
         assert [child.tag for child in element] == ["SHORT-NAME"]
         assert element.find("VARIATION-POINT") is None
@@ -84,8 +88,10 @@ class TestUserDefinedGlobalTimeSlaveRoundTrip:
         """
         Write -> serialize -> parse keeps every inherited base group field value.
         """
-        element = ET.Element("USER-DEFINED-GLOBAL-TIME-SLAVE")
-        writer.writeUserDefinedGlobalTimeSlave(element, _new_slave())
+        parent_3 = ET.Element("PARENT")
+        writer.writeUserDefinedGlobalTimeSlave(parent_3, _new_slave())
+        element = parent_3.find("USER-DEFINED-GLOBAL-TIME-SLAVE")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]

@@ -95,8 +95,10 @@ class TestWriteBinaryManifestItem:
         BINARY-MANIFEST-ITEM-POINTER-VALUE choice child and the AUXILIARY-FIELDS wrapper
         emitted only when non-empty.
         """
-        element = ET.Element("BINARY-MANIFEST-ITEM")
-        writer.writeBinaryManifestItem(element, _new_item())
+        parent = ET.Element("PARENT")
+        writer.writeBinaryManifestItem(parent, _new_item())
+        element = parent.find("BINARY-MANIFEST-ITEM")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags == [
@@ -125,8 +127,10 @@ class TestWriteBinaryManifestItem:
         An item without members emits only the SHORT-NAME: no IS-UNUSED, no VALUE /
         DEFAULT-VALUE wrappers and no AUXILIARY-FIELDS wrapper.
         """
-        element = ET.Element("BINARY-MANIFEST-ITEM")
-        writer.writeBinaryManifestItem(element, BinaryManifestItem(AUTOSAR.getInstance(), "Handle2"))
+        parent_2 = ET.Element("PARENT")
+        writer.writeBinaryManifestItem(parent_2, BinaryManifestItem(AUTOSAR.getInstance(), "Handle2"))
+        element = parent_2.find("BINARY-MANIFEST-ITEM")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags == ["SHORT-NAME"]
@@ -172,8 +176,7 @@ class TestBinaryManifestItemRoundTrip:
         item = _new_item("Handle1")
 
         parent = ET.Element("PARENT")
-        item_element = ET.SubElement(parent, "BINARY-MANIFEST-ITEM")
-        writer.writeBinaryManifestItem(item_element, item)
+        writer.writeBinaryManifestItem(parent, item)
         xml = ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1)
         root = ET.fromstring(xml)
 
@@ -197,8 +200,10 @@ class TestBinaryManifestItemRoundTrip:
         parser.readBinaryManifestResource(root[0], reloaded)
         assert reloaded.getItems() == []
 
-        element = ET.Element("BINARY-MANIFEST-ITEM")
-        writer.writeBinaryManifestItem(element, BinaryManifestItem(AUTOSAR.getInstance(), "Handle2"))
+        parent_3 = ET.Element("PARENT")
+        writer.writeBinaryManifestItem(parent_3, BinaryManifestItem(AUTOSAR.getInstance(), "Handle2"))
+        element = parent_3.find("BINARY-MANIFEST-ITEM")
+        assert element is not None
         xml = ET.tostring(element).decode("utf-8").replace("<BINARY-MANIFEST-ITEM>", "<BINARY-MANIFEST-ITEM xmlns='%s'>" % NS, 1)
         parsed_element = ET.fromstring(xml)
         item = parser.readBinaryManifestItem(parsed_element, BinaryManifestItem(AUTOSAR.getInstance(), "Handle2"))

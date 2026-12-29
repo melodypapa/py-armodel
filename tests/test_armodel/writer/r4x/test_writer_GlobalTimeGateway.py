@@ -58,8 +58,10 @@ class TestWriteGlobalTimeGateway:
         The helper writes the Identifiable level, the three group elements in the XSD
         sequenceOffset order and the VARIATION-POINT tail last.
         """
-        element = ET.Element("GLOBAL-TIME-GATEWAY")
-        writer.writeGlobalTimeGateway(element, _new_gateway())
+        parent = ET.Element("PARENT")
+        writer.writeGlobalTimeGateway(parent, _new_gateway())
+        element = parent.find("GLOBAL-TIME-GATEWAY")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags[0] == "SHORT-NAME"
@@ -83,8 +85,10 @@ class TestWriteGlobalTimeGateway:
         """
         An unset gateway emits no group content beyond the SHORT-NAME and no VARIATION-POINT.
         """
-        element = ET.Element("GLOBAL-TIME-GATEWAY")
-        writer.writeGlobalTimeGateway(element, GlobalTimeGateway(AUTOSAR.getInstance(), "gateway2"))
+        parent_2 = ET.Element("PARENT")
+        writer.writeGlobalTimeGateway(parent_2, GlobalTimeGateway(AUTOSAR.getInstance(), "gateway2"))
+        element = parent_2.find("GLOBAL-TIME-GATEWAY")
+        assert element is not None
 
         assert [child.tag for child in element] == ["SHORT-NAME"]
         assert element.find("VARIATION-POINT") is None
@@ -95,8 +99,10 @@ class TestGlobalTimeGatewayRoundTrip:
         """
         Write -> serialize -> parse keeps every field value including the variation point.
         """
-        element = ET.Element("GLOBAL-TIME-GATEWAY")
-        writer.writeGlobalTimeGateway(element, _new_gateway())
+        parent_3 = ET.Element("PARENT")
+        writer.writeGlobalTimeGateway(parent_3, _new_gateway())
+        element = parent_3.find("GLOBAL-TIME-GATEWAY")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]

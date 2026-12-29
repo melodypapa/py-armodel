@@ -52,12 +52,15 @@ class TestWriteTDEventSLLETPort:
         ref.setDest("PORT-PROTOTYPE")
         ref.setValue("/Path/To/Port")
         event.setPortRef(ref)
-        element = ET.Element("TD-EVENT-SLLET-PORT", {"xmlns": NS})
-        ARXMLWriterR4_0_3().writeTDEventSLLETPort(element, event)
+        parent_2 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTDEventSLLETPort(parent_2, event)
+        element = parent_2.find("TD-EVENT-SLLET-PORT")
+        assert element is not None
         port_ref_el = element.find("PORT-REF")
         assert port_ref_el is not None
         assert port_ref_el.text == "/Path/To/Port"
         assert port_ref_el.get("DEST") == "PORT-PROTOTYPE"
+        element.set("xmlns", NS)
         reparsed_el = ET.fromstring(ET.tostring(element))
         reparsed = TDEventSLLETPort(parent, "SLLETPort1")
         ARXMLParser().readTDEventSLLETPort(reparsed_el, reparsed)
@@ -69,8 +72,10 @@ class TestWriteTDEventSLLETPort:
     def test_write_empty(self):
         parent = self._parent()
         event = TDEventSLLETPort(parent, "SLLETPort1")
-        element = ET.Element("TD-EVENT-SLLET-PORT", {"xmlns": NS})
-        ARXMLWriterR4_0_3().writeTDEventSLLETPort(element, event)
+        parent_3 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTDEventSLLETPort(parent_3, event)
+        element = parent_3.find("TD-EVENT-SLLET-PORT")
+        assert element is not None
         assert element.find("PORT-REF") is None
         reparsed_el = ET.fromstring(ET.tostring(element))
         reparsed = TDEventSLLETPort(parent, "SLLETPort1")

@@ -27,11 +27,12 @@ class ARXMLWriterR4_3_0(ARXMLWriterR4_2_2):
           - R4.3.0 - R26-11
         """
         if iref is not None:
-            self.writeDataPrototypeInSystemRef(element, iref)
+            class_element = ET.SubElement(element, "DATA-PROTOTYPE-WITH-APPLICATION-DATA-TYPE-IN-SYSTEM-REF")
+            self.writeDataPrototypeInSystemRef(class_element, iref)
             data_prototype = iref.getDataPrototypeIRef()
             # DATA-PROTOTYPE-IREF is atp.Status="removed" from R19-11 onward; skip it silently (Rule 0044).
             if data_prototype is not None and AUTOSARRelease.release_index(self._release_label()) <= AUTOSARRelease.release_index("R19-03"):
-                child_element = ET.SubElement(element, "DATA-PROTOTYPE-IREF")
+                child_element = ET.SubElement(class_element, "DATA-PROTOTYPE-IREF")
                 self.writeARObject(child_element, data_prototype)
                 self.setChildElementOptionalRefType(child_element, "CONTEXT-COMPOSITION-REF", data_prototype.getContextCompositionRef())
                 for ref in data_prototype.getContextComponentRefs():

@@ -1083,8 +1083,10 @@ class TestWriteTimingDescriptionEventChain:
         parent = self._parent()
         chain = self._chain(parent)
 
-        element = ET.Element("TIMING-DESCRIPTION-EVENT-CHAIN")
-        ARXMLWriterR4_0_3().writeTimingDescriptionEventChain(element, chain)
+        parent_2 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTimingDescriptionEventChain(parent_2, chain)
+        element = parent_2.find("TIMING-DESCRIPTION-EVENT-CHAIN")
+        assert element is not None
         children = [child.tag for child in element if child.tag != "SHORT-NAME"]
         assert children.index("IS-PIPELINING-PERMITTED") < children.index("STIMULUS-REF")
         assert children.index("STIMULUS-REF") < children.index("RESPONSE-REF")
@@ -1115,8 +1117,10 @@ class TestWriteTimingDescriptionEventChain:
         parent = self._parent()
         chain = TimingDescriptionEventChain(parent, "Chain1")
 
-        element = ET.Element("TIMING-DESCRIPTION-EVENT-CHAIN")
-        ARXMLWriterR4_0_3().writeTimingDescriptionEventChain(element, chain)
+        parent_3 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTimingDescriptionEventChain(parent_3, chain)
+        element = parent_3.find("TIMING-DESCRIPTION-EVENT-CHAIN")
+        assert element is not None
         assert element.find("IS-PIPELINING-PERMITTED") is None
         assert element.find("STIMULUS-REF") is None
         assert element.find("RESPONSE-REF") is None

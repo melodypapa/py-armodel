@@ -198,7 +198,7 @@ from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import (
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.TransportProtocols import DoIpLogicAddress, LinTpNode, SomeipTpConfig, SomeipTpConnection
 from armodel.models.M2.MSR.AsamHdo.ComputationMethod import CompuScale
-from armodel.models.M2.MSR.Documentation.Chapters import TopicContent, TopicContentOrMsrQuery
+from armodel.models.M2.MSR.Documentation.Chapters import TopicContent
 from armodel.writer.r4x.arxml_writer_r4_3_0 import ARXMLWriterR4_3_0
 
 
@@ -270,11 +270,12 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         self.writeVariationPointCapable(child_element, port)
 
     def writeGlobalTimeGateway(self, element: ET.Element, gateway: GlobalTimeGateway):
-        self.writeIdentifiable(element, gateway)
-        self.setChildElementOptionalRefType(element, "HOST-REF", gateway.getHostRef())
-        self.setChildElementOptionalRefType(element, "MASTER-REF", gateway.getMasterRef())
-        self.setChildElementOptionalRefType(element, "SLAVE-REF", gateway.getSlaveRef())
-        self.writeVariationPointCapable(element, gateway)
+        child_element = ET.SubElement(element, "GLOBAL-TIME-GATEWAY")
+        self.writeIdentifiable(child_element, gateway)
+        self.setChildElementOptionalRefType(child_element, "HOST-REF", gateway.getHostRef())
+        self.setChildElementOptionalRefType(child_element, "MASTER-REF", gateway.getMasterRef())
+        self.setChildElementOptionalRefType(child_element, "SLAVE-REF", gateway.getSlaveRef())
+        self.writeVariationPointCapable(child_element, gateway)
 
     def writeUserDefinedCommunicationController(self, element: ET.Element, controller: UserDefinedCommunicationController):
         if controller is not None:
@@ -379,69 +380,49 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         if len(conditions) > 0:
             conditions_tag = ET.SubElement(child_element, "TIMING-CONDITIONS")
             for condition in conditions:
-                condition_tag = ET.SubElement(conditions_tag, "TIMING-CONDITION")
-                self.writeTimingCondition(condition_tag, condition)
+                self.writeTimingCondition(conditions_tag, condition)
         descriptions = timing.getTimingDescriptions()
         if len(descriptions) > 0:
             descriptions_tag = ET.SubElement(child_element, "TIMING-DESCRIPTIONS")
             for description in descriptions:
                 if isinstance(description, TDEventVfbReference):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VFB-REFERENCE")
-                    self.writeTDEventVfbReference(description_tag, description)
+                    self.writeTDEventVfbReference(descriptions_tag, description)
                 elif isinstance(description, TDEventVariableDataPrototype):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VARIABLE-DATA-PROTOTYPE")
-                    self.writeTDEventVariableDataPrototype(description_tag, description)
+                    self.writeTDEventVariableDataPrototype(descriptions_tag, description)
                 elif isinstance(description, TDEventOperation):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-OPERATION")
-                    self.writeTDEventOperation(description_tag, description)
+                    self.writeTDEventOperation(descriptions_tag, description)
                 elif isinstance(description, TDEventModeDeclaration):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-MODE-DECLARATION")
-                    self.writeTDEventModeDeclaration(description_tag, description)
+                    self.writeTDEventModeDeclaration(descriptions_tag, description)
                 elif isinstance(description, TDEventTrigger):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-TRIGGER")
-                    self.writeTDEventTrigger(description_tag, description)
+                    self.writeTDEventTrigger(descriptions_tag, description)
                 elif isinstance(description, TDEventSwcInternalBehavior):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-SWC-INTERNAL-BEHAVIOR")
-                    self.writeTDEventSwcInternalBehavior(description_tag, description)
+                    self.writeTDEventSwcInternalBehavior(descriptions_tag, description)
                 elif isinstance(description, TDEventSwcInternalBehaviorReference):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-SWC-INTERNAL-BEHAVIOR-REFERENCE")
-                    self.writeTDEventSwcInternalBehaviorReference(description_tag, description)
+                    self.writeTDEventSwcInternalBehaviorReference(descriptions_tag, description)
                 elif isinstance(description, TDEventBswInternalBehavior):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-BSW-INTERNAL-BEHAVIOR")
-                    self.writeTDEventBswInternalBehavior(description_tag, description)
+                    self.writeTDEventBswInternalBehavior(descriptions_tag, description)
                 elif isinstance(description, TDEventBswModule):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-BSW-MODULE")
-                    self.writeTDEventBswModule(description_tag, description)
+                    self.writeTDEventBswModule(descriptions_tag, description)
                 elif isinstance(description, TDEventBswModeDeclaration):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-BSW-MODE-DECLARATION")
-                    self.writeTDEventBswModeDeclaration(description_tag, description)
+                    self.writeTDEventBswModeDeclaration(descriptions_tag, description)
                 elif isinstance(description, TDEventComplex):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-COMPLEX")
-                    self.writeTDEventComplex(description_tag, description)
+                    self.writeTDEventComplex(descriptions_tag, description)
                 elif isinstance(description, TDEventISignal):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-I-SIGNAL")
-                    self.writeTDEventISignal(description_tag, description)
+                    self.writeTDEventISignal(descriptions_tag, description)
                 elif isinstance(description, TDEventIPdu):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-I-PDU")
-                    self.writeTDEventIPdu(description_tag, description)
+                    self.writeTDEventIPdu(descriptions_tag, description)
                 elif isinstance(description, TDEventFrame):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-FRAME")
-                    self.writeTDEventFrame(description_tag, description)
+                    self.writeTDEventFrame(descriptions_tag, description)
                 elif isinstance(description, TDEventFrameEthernet):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-FRAME-ETHERNET")
-                    self.writeTDEventFrameEthernet(description_tag, description)
+                    self.writeTDEventFrameEthernet(descriptions_tag, description)
                 elif isinstance(description, TDEventFrClusterCycleStart):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-FR-CLUSTER-CYCLE-START")
-                    self.writeTDEventFrClusterCycleStart(description_tag, description)
+                    self.writeTDEventFrClusterCycleStart(descriptions_tag, description)
                 elif isinstance(description, TDEventTTCanCycleStart):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-TT-CAN-CYCLE-START")
-                    self.writeTDEventTTCanCycleStart(description_tag, description)
+                    self.writeTDEventTTCanCycleStart(descriptions_tag, description)
                 elif isinstance(description, TDEventSLLETPort):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-SLLET-PORT")
-                    self.writeTDEventSLLETPort(description_tag, description)
+                    self.writeTDEventSLLETPort(descriptions_tag, description)
                 elif isinstance(description, TimingDescriptionEventChain):
-                    description_tag = ET.SubElement(descriptions_tag, "TIMING-DESCRIPTION-EVENT-CHAIN")
-                    self.writeTimingDescriptionEventChain(description_tag, description)
+                    self.writeTimingDescriptionEventChain(descriptions_tag, description)
                 elif isinstance(description, TDEventVfb):
                     description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VFB")
                     self.writeTDEventVfb(description_tag, description)
@@ -472,17 +453,18 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         self.writeVariationPointCapable(child_element, implementation)
 
     def writeCanCommunicationConnector(self, element: ET.Element, connector: CanCommunicationConnector):
+        child_element = ET.SubElement(element, "CAN-COMMUNICATION-CONNECTOR")
         self.logger.debug("Write CanCommunicationConnector %s", connector.getShortName())
-        self.writeIdentifiable(element, connector)
-        self.setChildElementOptionalRefType(element, "COMM-CONTROLLER-REF", connector.getCommControllerRef())
-        self.writeCommunicationConnectorEcuCommPortInstances(element, connector)
-        self.setChildElementOptionalLiteral(element, "PNC-GATEWAY-TYPE", connector.getPncGatewayType())
-        self.setChildElementOptionalPositiveInteger(element, "PNC-WAKEUP-CAN-ID", cast(Integer, connector.getPncWakeupCanId()))
-        self.setChildElementOptionalBooleanValue(element, "PNC-WAKEUP-CAN-ID-EXTENDED", connector.getPncWakeupCanIdExtended())
-        self.setChildElementOptionalPositiveInteger(element, "PNC-WAKEUP-CAN-ID-MASK", cast(Integer, connector.getPncWakeupCanIdMask()))
-        self.setChildElementOptionalPositiveUnlimitedInteger(element, "PNC-WAKEUP-DATA-MASK", connector.getPncWakeupDataMask())
-        self.setChildElementOptionalPositiveInteger(element, "PNC-WAKEUP-DLC", cast(Integer, connector.getPncWakeupDlc()))
-        self.writeVariationPointCapable(element, connector)
+        self.writeIdentifiable(child_element, connector)
+        self.setChildElementOptionalRefType(child_element, "COMM-CONTROLLER-REF", connector.getCommControllerRef())
+        self.writeCommunicationConnectorEcuCommPortInstances(child_element, connector)
+        self.setChildElementOptionalLiteral(child_element, "PNC-GATEWAY-TYPE", connector.getPncGatewayType())
+        self.setChildElementOptionalPositiveInteger(child_element, "PNC-WAKEUP-CAN-ID", cast(Integer, connector.getPncWakeupCanId()))
+        self.setChildElementOptionalBooleanValue(child_element, "PNC-WAKEUP-CAN-ID-EXTENDED", connector.getPncWakeupCanIdExtended())
+        self.setChildElementOptionalPositiveInteger(child_element, "PNC-WAKEUP-CAN-ID-MASK", cast(Integer, connector.getPncWakeupCanIdMask()))
+        self.setChildElementOptionalPositiveUnlimitedInteger(child_element, "PNC-WAKEUP-DATA-MASK", connector.getPncWakeupDataMask())
+        self.setChildElementOptionalPositiveInteger(child_element, "PNC-WAKEUP-DLC", cast(Integer, connector.getPncWakeupDlc()))
+        self.writeVariationPointCapable(child_element, connector)
 
     def setCanControllerFdConfiguration(self, element: ET.Element, key: str, configuration: Optional[CanControllerFdConfiguration]):
         if configuration is not None:
@@ -777,8 +759,7 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         dp_in_system_ref = props.getDataPrototypeRef()
         if dp_in_system_ref is not None:
             ref_element = ET.SubElement(child_element, "DATA-PROTOTYPE-REF")
-            dp_element = ET.SubElement(ref_element, "DATA-PROTOTYPE-WITH-APPLICATION-DATA-TYPE-IN-SYSTEM-REF")
-            self.writeDataPrototypeWithApplicationDataTypeInSystemRef(dp_element, dp_in_system_ref)
+            self.writeDataPrototypeWithApplicationDataTypeInSystemRef(ref_element, dp_in_system_ref)
         self.setSwDataDefProps(child_element, "NETWORK-REPRESENTATION-PROPS", props.getNetworkRepresentationProps())
         self.setChildElementOptionalRefType(child_element, "TRANSFORMATION-PROPS-REF", props.getTransformationPropsRef())
 
@@ -1065,69 +1046,49 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         if len(conditions) > 0:
             conditions_tag = ET.SubElement(child_element, "TIMING-CONDITIONS")
             for condition in conditions:
-                condition_tag = ET.SubElement(conditions_tag, "TIMING-CONDITION")
-                self.writeTimingCondition(condition_tag, condition)
+                self.writeTimingCondition(conditions_tag, condition)
         descriptions = timing.getTimingDescriptions()
         if len(descriptions) > 0:
             descriptions_tag = ET.SubElement(child_element, "TIMING-DESCRIPTIONS")
             for description in descriptions:
                 if isinstance(description, TDEventVfbReference):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VFB-REFERENCE")
-                    self.writeTDEventVfbReference(description_tag, description)
+                    self.writeTDEventVfbReference(descriptions_tag, description)
                 elif isinstance(description, TDEventVariableDataPrototype):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VARIABLE-DATA-PROTOTYPE")
-                    self.writeTDEventVariableDataPrototype(description_tag, description)
+                    self.writeTDEventVariableDataPrototype(descriptions_tag, description)
                 elif isinstance(description, TDEventOperation):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-OPERATION")
-                    self.writeTDEventOperation(description_tag, description)
+                    self.writeTDEventOperation(descriptions_tag, description)
                 elif isinstance(description, TDEventModeDeclaration):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-MODE-DECLARATION")
-                    self.writeTDEventModeDeclaration(description_tag, description)
+                    self.writeTDEventModeDeclaration(descriptions_tag, description)
                 elif isinstance(description, TDEventTrigger):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-TRIGGER")
-                    self.writeTDEventTrigger(description_tag, description)
+                    self.writeTDEventTrigger(descriptions_tag, description)
                 elif isinstance(description, TDEventSwcInternalBehavior):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-SWC-INTERNAL-BEHAVIOR")
-                    self.writeTDEventSwcInternalBehavior(description_tag, description)
+                    self.writeTDEventSwcInternalBehavior(descriptions_tag, description)
                 elif isinstance(description, TDEventSwcInternalBehaviorReference):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-SWC-INTERNAL-BEHAVIOR-REFERENCE")
-                    self.writeTDEventSwcInternalBehaviorReference(description_tag, description)
+                    self.writeTDEventSwcInternalBehaviorReference(descriptions_tag, description)
                 elif isinstance(description, TDEventBswInternalBehavior):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-BSW-INTERNAL-BEHAVIOR")
-                    self.writeTDEventBswInternalBehavior(description_tag, description)
+                    self.writeTDEventBswInternalBehavior(descriptions_tag, description)
                 elif isinstance(description, TDEventBswModule):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-BSW-MODULE")
-                    self.writeTDEventBswModule(description_tag, description)
+                    self.writeTDEventBswModule(descriptions_tag, description)
                 elif isinstance(description, TDEventBswModeDeclaration):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-BSW-MODE-DECLARATION")
-                    self.writeTDEventBswModeDeclaration(description_tag, description)
+                    self.writeTDEventBswModeDeclaration(descriptions_tag, description)
                 elif isinstance(description, TDEventComplex):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-COMPLEX")
-                    self.writeTDEventComplex(description_tag, description)
+                    self.writeTDEventComplex(descriptions_tag, description)
                 elif isinstance(description, TDEventISignal):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-I-SIGNAL")
-                    self.writeTDEventISignal(description_tag, description)
+                    self.writeTDEventISignal(descriptions_tag, description)
                 elif isinstance(description, TDEventIPdu):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-I-PDU")
-                    self.writeTDEventIPdu(description_tag, description)
+                    self.writeTDEventIPdu(descriptions_tag, description)
                 elif isinstance(description, TDEventFrame):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-FRAME")
-                    self.writeTDEventFrame(description_tag, description)
+                    self.writeTDEventFrame(descriptions_tag, description)
                 elif isinstance(description, TDEventFrameEthernet):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-FRAME-ETHERNET")
-                    self.writeTDEventFrameEthernet(description_tag, description)
+                    self.writeTDEventFrameEthernet(descriptions_tag, description)
                 elif isinstance(description, TDEventFrClusterCycleStart):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-FR-CLUSTER-CYCLE-START")
-                    self.writeTDEventFrClusterCycleStart(description_tag, description)
+                    self.writeTDEventFrClusterCycleStart(descriptions_tag, description)
                 elif isinstance(description, TDEventTTCanCycleStart):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-TT-CAN-CYCLE-START")
-                    self.writeTDEventTTCanCycleStart(description_tag, description)
+                    self.writeTDEventTTCanCycleStart(descriptions_tag, description)
                 elif isinstance(description, TDEventSLLETPort):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-SLLET-PORT")
-                    self.writeTDEventSLLETPort(description_tag, description)
+                    self.writeTDEventSLLETPort(descriptions_tag, description)
                 elif isinstance(description, TimingDescriptionEventChain):
-                    description_tag = ET.SubElement(descriptions_tag, "TIMING-DESCRIPTION-EVENT-CHAIN")
-                    self.writeTimingDescriptionEventChain(description_tag, description)
+                    self.writeTimingDescriptionEventChain(descriptions_tag, description)
                 elif isinstance(description, TDEventVfb):
                     description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VFB")
                     self.writeTDEventVfb(description_tag, description)
@@ -1222,24 +1183,20 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
             self.setChildElementOptionalPositiveInteger(child_element, "UPPER-HEADER-BITS-TO-SHIFT", cast(Integer, desc.getUpperHeaderBitsToShift()))
 
     def writeEthGlobalTimeDomainProps(self, element: ET.Element, props: EthGlobalTimeDomainProps):
-        self.writeAbstractGlobalTimeDomainProps(element, props)
-        crc_flags = props.getCrcFlags()
-        if crc_flags is not None:
-            crc_flags_element = ET.SubElement(element, "CRC-FLAGS")
-            self.writeARObject(crc_flags_element, crc_flags)
-        self.setChildElementOptionalMacAddressString(element, "DESTINATION-PHYSICAL-ADDRESS", props.getDestinationPhysicalAddress())
+        child_element = ET.SubElement(element, "ETH-GLOBAL-TIME-DOMAIN-PROPS")
+        self.writeAbstractGlobalTimeDomainProps(child_element, props)
         fup_data_id_lists = props.getFupDataIDLists()
         if len(fup_data_id_lists) > 0:
-            wrapper = ET.SubElement(element, "FUP-DATA-ID-LISTS")
+            wrapper = ET.SubElement(child_element, "FUP-DATA-ID-LISTS")
             for value in fup_data_id_lists:
                 self.setChildElementOptionalPositiveInteger(wrapper, "FUP-DATA-ID-LIST", cast(Integer, value))
         managed_coupling_ports = props.getManagedCouplingPorts()
         if len(managed_coupling_ports) > 0:
-            wrapper = ET.SubElement(element, "MANAGED-COUPLING-PORTS")
+            wrapper = ET.SubElement(child_element, "MANAGED-COUPLING-PORTS")
             for port in managed_coupling_ports:
                 self.writeEthGlobalTimeManagedCouplingPort(wrapper, port)
-        self.setChildElementOptionalLiteral(element, "MESSAGE-COMPLIANCE", props.getMessageCompliance())
-        self.setChildElementOptionalPositiveInteger(element, "VLAN-PRIORITY", cast(Integer, props.getVlanPriority()))
+        self.setChildElementOptionalLiteral(child_element, "MESSAGE-COMPLIANCE", props.getMessageCompliance())
+        self.setChildElementOptionalPositiveInteger(child_element, "VLAN-PRIORITY", cast(Integer, props.getVlanPriority()))
 
     def writeEthGlobalTimeManagedCouplingPort(self, element: ET.Element, port: EthGlobalTimeManagedCouplingPort):
         child_element = ET.SubElement(element, "ETH-GLOBAL-TIME-MANAGED-COUPLING-PORT")
@@ -1249,16 +1206,17 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         self.setChildElementOptionalBooleanValue(child_element, "PDELAY-RESPONSE-ENABLED", port.getPdelayResponseEnabled())
 
     def writeEthernetCommunicationConnector(self, element: ET.Element, connector: EthernetCommunicationConnector):
+        child_element = ET.SubElement(element, "ETHERNET-COMMUNICATION-CONNECTOR")
         self.logger.debug("Write EthernetCommunicationConnector %s", connector.getShortName())
-        self.writeIdentifiable(element, connector)
-        self.setChildElementOptionalRefType(element, "COMM-CONTROLLER-REF", connector.getCommControllerRef())
-        self.writeCommunicationConnectorEcuCommPortInstances(element, connector)
-        self.setChildElementOptionalLiteral(element, "PNC-GATEWAY-TYPE", connector.getPncGatewayType())
-        self.setChildElementOptionalPositiveInteger(element, "MAXIMUM-TRANSMISSION-UNIT", cast(Integer, connector.getMaximumTransmissionUnit()))
-        self.setChildElementOptionalPositiveInteger(element, "NEIGHBOR-CACHE-SIZE", cast(Integer, connector.getNeighborCacheSize()))
-        self.setChildElementOptionalBooleanValue(element, "PATH-MTU-ENABLED", connector.getPathMtuEnabled())
-        self.setChildElementOptionalTimeValue(element, "PATH-MTU-TIMEOUT", connector.getPathMtuTimeout())
-        self.writeVariationPointCapable(element, connector)
+        self.writeIdentifiable(child_element, connector)
+        self.setChildElementOptionalRefType(child_element, "COMM-CONTROLLER-REF", connector.getCommControllerRef())
+        self.writeCommunicationConnectorEcuCommPortInstances(child_element, connector)
+        self.setChildElementOptionalLiteral(child_element, "PNC-GATEWAY-TYPE", connector.getPncGatewayType())
+        self.setChildElementOptionalPositiveInteger(child_element, "MAXIMUM-TRANSMISSION-UNIT", cast(Integer, connector.getMaximumTransmissionUnit()))
+        self.setChildElementOptionalPositiveInteger(child_element, "NEIGHBOR-CACHE-SIZE", cast(Integer, connector.getNeighborCacheSize()))
+        self.setChildElementOptionalBooleanValue(child_element, "PATH-MTU-ENABLED", connector.getPathMtuEnabled())
+        self.setChildElementOptionalTimeValue(child_element, "PATH-MTU-TIMEOUT", connector.getPathMtuTimeout())
+        self.writeVariationPointCapable(child_element, connector)
 
     def writeEventHandler(self, element: ET.Element, handler: EventHandler):
         if handler is not None:
@@ -1300,14 +1258,15 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         self.writeVariationPointCapable(child_element, desc)
 
     def writeFlexrayCommunicationConnector(self, element: ET.Element, connector: FlexrayCommunicationConnector):
+        child_element = ET.SubElement(element, "FLEXRAY-COMMUNICATION-CONNECTOR")
         self.logger.debug("Write FlexrayCommunicationConnector %s", connector.getShortName())
-        self.writeIdentifiable(element, connector)
-        self.setChildElementOptionalRefType(element, "COMM-CONTROLLER-REF", connector.getCommControllerRef())
-        self.writeCommunicationConnectorEcuCommPortInstances(element, connector)
-        self.setChildElementOptionalLiteral(element, "PNC-GATEWAY-TYPE", connector.getPncGatewayType())
-        self.setChildElementOptionalFloatValue(element, "NM-READY-SLEEP-TIME", connector.getNmReadySleepTime())
-        self.setChildElementOptionalBooleanValue(element, "WAKE-UP-CHANNEL", connector.getWakeUpChannel())
-        self.writeVariationPointCapable(element, connector)
+        self.writeIdentifiable(child_element, connector)
+        self.setChildElementOptionalRefType(child_element, "COMM-CONTROLLER-REF", connector.getCommControllerRef())
+        self.writeCommunicationConnectorEcuCommPortInstances(child_element, connector)
+        self.setChildElementOptionalLiteral(child_element, "PNC-GATEWAY-TYPE", connector.getPncGatewayType())
+        self.setChildElementOptionalFloatValue(child_element, "NM-READY-SLEEP-TIME", connector.getNmReadySleepTime())
+        self.setChildElementOptionalBooleanValue(child_element, "WAKE-UP-CHANNEL", connector.getWakeUpChannel())
+        self.writeVariationPointCapable(child_element, connector)
 
     def writeGlobalTimeDomain(self, element: ET.Element, domain: GlobalTimeDomain):
         self.logger.debug("GlobalTimeDomain %s", domain.getShortName())
@@ -1319,19 +1278,15 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         if len(gateways) > 0:
             wrapper_element = ET.SubElement(child_element, "GATEWAYS")
             for gateway in gateways:
-                self.writeGlobalTimeGateway(ET.SubElement(wrapper_element, "GLOBAL-TIME-GATEWAY"), gateway)
+                self.writeGlobalTimeGateway(wrapper_element, gateway)
         self.setChildElementOptionalRefType(child_element, "OFFSET-TIME-DOMAIN-REF", domain.getOffsetTimeDomainRef())
         self.setChildElementOptionalTimeValue(child_element, "SYNC-LOSS-TIMEOUT", domain.getSyncLossTimeout())
         self.writeVariationPointCapable(child_element, domain)
 
     def writeGlobalTimeEthMaster(self, element: ET.Element, master: GlobalTimeEthMaster):
-        self.writeGlobalTimeMaster(element, master)
-        self.setChildElementOptionalLiteral(element, "CRC-SECURED", master.getCrcSecured())
-        self.setChildElementOptionalTimeValue(element, "HOLD-OVER-TIME", master.getHoldOverTime())
-        sub_tlv_config = master.getSubTlvConfig()
-        if sub_tlv_config is not None:
-            sub_tlv_config_element = ET.SubElement(element, "SUB-TLV-CONFIG")
-            self.writeARObject(sub_tlv_config_element, sub_tlv_config)
+        child_element = ET.SubElement(element, "GLOBAL-TIME-ETH-MASTER")
+        self.writeGlobalTimeMaster(child_element, master)
+        self.setChildElementOptionalLiteral(child_element, "CRC-SECURED", master.getCrcSecured())
 
     def writeGlobalTimeMaster(self, element: ET.Element, master: GlobalTimeMaster):
         self.writeIdentifiable(element, master)
@@ -1401,23 +1356,24 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         self.writeVariationPointCapable(child_element, nm_node)
 
     def writeLinCommunicationConnector(self, element: ET.Element, connector: LinCommunicationConnector):
+        child_element = ET.SubElement(element, "LIN-COMMUNICATION-CONNECTOR")
         self.logger.debug("Write LinCommunicationConnector %s", connector.getShortName())
-        self.writeIdentifiable(element, connector)
-        self.setChildElementOptionalRefType(element, "COMM-CONTROLLER-REF", connector.getCommControllerRef())
-        self.writeCommunicationConnectorEcuCommPortInstances(element, connector)
-        self.setChildElementOptionalLiteral(element, "PNC-GATEWAY-TYPE", connector.getPncGatewayType())
-        self.setChildElementOptionalIntegerValue(element, "INITIAL-NAD", connector.getInitialNad())
+        self.writeIdentifiable(child_element, connector)
+        self.setChildElementOptionalRefType(child_element, "COMM-CONTROLLER-REF", connector.getCommControllerRef())
+        self.writeCommunicationConnectorEcuCommPortInstances(child_element, connector)
+        self.setChildElementOptionalLiteral(child_element, "PNC-GATEWAY-TYPE", connector.getPncGatewayType())
+        self.setChildElementOptionalIntegerValue(child_element, "INITIAL-NAD", connector.getInitialNad())
         frames = connector.getLinConfigurableFrames()
         if len(frames) > 0:
-            frames_tag = ET.SubElement(element, "LIN-CONFIGURABLE-FRAMES")
+            frames_tag = ET.SubElement(child_element, "LIN-CONFIGURABLE-FRAMES")
             for frame in frames:
                 self.writeLinConfigurableFrame(frames_tag, frame)
         ordered_frames = connector.getLinOrderedConfigurableFrames()
         if len(ordered_frames) > 0:
-            ordered_tag = ET.SubElement(element, "LIN-ORDERED-CONFIGURABLE-FRAMES")
+            ordered_tag = ET.SubElement(child_element, "LIN-ORDERED-CONFIGURABLE-FRAMES")
             for ordered_frame in ordered_frames:
                 self.writeLinOrderedConfigurableFrame(ordered_tag, ordered_frame)
-        self.writeVariationPointCapable(element, connector)
+        self.writeVariationPointCapable(child_element, connector)
 
     def writeLinErrorResponse(self, element: ET.Element, response: Optional[LinErrorResponse]):
         if response is not None:
@@ -1764,11 +1720,12 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         self.setChildElementOptionalBooleanValue(element, "USES-END-TO-END-PROTECTION", com_spec.getUsesEndToEndProtection())
 
     def writeSOMEIPTransformationProps(self, element: ET.Element, props: SOMEIPTransformationProps):
-        self.writeTransformationProps(element, props)
-        self.setChildElementOptionalPositiveInteger(element, "ALIGNMENT", cast(Integer, props.getAlignment()))
-        self.setChildElementOptionalPositiveInteger(element, "SIZE-OF-ARRAY-LENGTH-FIELD", cast(Integer, props.getSizeOfArrayLengthField()))
-        self.setChildElementOptionalPositiveInteger(element, "SIZE-OF-STRUCT-LENGTH-FIELD", cast(Integer, props.getSizeOfStructLengthField()))
-        self.setChildElementOptionalPositiveInteger(element, "SIZE-OF-UNION-LENGTH-FIELD", cast(Integer, props.getSizeOfUnionLengthField()))
+        child_element = ET.SubElement(element, "SOMEIP-TRANSFORMATION-PROPS")
+        self.writeTransformationProps(child_element, props)
+        self.setChildElementOptionalPositiveInteger(child_element, "ALIGNMENT", cast(Integer, props.getAlignment()))
+        self.setChildElementOptionalPositiveInteger(child_element, "SIZE-OF-ARRAY-LENGTH-FIELD", cast(Integer, props.getSizeOfArrayLengthField()))
+        self.setChildElementOptionalPositiveInteger(child_element, "SIZE-OF-STRUCT-LENGTH-FIELD", cast(Integer, props.getSizeOfStructLengthField()))
+        self.setChildElementOptionalPositiveInteger(child_element, "SIZE-OF-UNION-LENGTH-FIELD", cast(Integer, props.getSizeOfUnionLengthField()))
 
     def writeSdgForeignReference(self, element: ET.Element, attribute: SdgForeignReference):
         child_element = ET.SubElement(element, "SDG-FOREIGN-REFERENCE")
@@ -1901,69 +1858,49 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         if len(conditions) > 0:
             conditions_tag = ET.SubElement(child_element, "TIMING-CONDITIONS")
             for condition in conditions:
-                condition_tag = ET.SubElement(conditions_tag, "TIMING-CONDITION")
-                self.writeTimingCondition(condition_tag, condition)
+                self.writeTimingCondition(conditions_tag, condition)
         descriptions = timing.getTimingDescriptions()
         if len(descriptions) > 0:
             descriptions_tag = ET.SubElement(child_element, "TIMING-DESCRIPTIONS")
             for description in descriptions:
                 if isinstance(description, TDEventVfbReference):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VFB-REFERENCE")
-                    self.writeTDEventVfbReference(description_tag, description)
+                    self.writeTDEventVfbReference(descriptions_tag, description)
                 elif isinstance(description, TDEventVariableDataPrototype):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VARIABLE-DATA-PROTOTYPE")
-                    self.writeTDEventVariableDataPrototype(description_tag, description)
+                    self.writeTDEventVariableDataPrototype(descriptions_tag, description)
                 elif isinstance(description, TDEventOperation):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-OPERATION")
-                    self.writeTDEventOperation(description_tag, description)
+                    self.writeTDEventOperation(descriptions_tag, description)
                 elif isinstance(description, TDEventModeDeclaration):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-MODE-DECLARATION")
-                    self.writeTDEventModeDeclaration(description_tag, description)
+                    self.writeTDEventModeDeclaration(descriptions_tag, description)
                 elif isinstance(description, TDEventTrigger):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-TRIGGER")
-                    self.writeTDEventTrigger(description_tag, description)
+                    self.writeTDEventTrigger(descriptions_tag, description)
                 elif isinstance(description, TDEventSwcInternalBehavior):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-SWC-INTERNAL-BEHAVIOR")
-                    self.writeTDEventSwcInternalBehavior(description_tag, description)
+                    self.writeTDEventSwcInternalBehavior(descriptions_tag, description)
                 elif isinstance(description, TDEventSwcInternalBehaviorReference):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-SWC-INTERNAL-BEHAVIOR-REFERENCE")
-                    self.writeTDEventSwcInternalBehaviorReference(description_tag, description)
+                    self.writeTDEventSwcInternalBehaviorReference(descriptions_tag, description)
                 elif isinstance(description, TDEventBswInternalBehavior):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-BSW-INTERNAL-BEHAVIOR")
-                    self.writeTDEventBswInternalBehavior(description_tag, description)
+                    self.writeTDEventBswInternalBehavior(descriptions_tag, description)
                 elif isinstance(description, TDEventBswModule):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-BSW-MODULE")
-                    self.writeTDEventBswModule(description_tag, description)
+                    self.writeTDEventBswModule(descriptions_tag, description)
                 elif isinstance(description, TDEventBswModeDeclaration):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-BSW-MODE-DECLARATION")
-                    self.writeTDEventBswModeDeclaration(description_tag, description)
+                    self.writeTDEventBswModeDeclaration(descriptions_tag, description)
                 elif isinstance(description, TDEventComplex):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-COMPLEX")
-                    self.writeTDEventComplex(description_tag, description)
+                    self.writeTDEventComplex(descriptions_tag, description)
                 elif isinstance(description, TDEventISignal):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-I-SIGNAL")
-                    self.writeTDEventISignal(description_tag, description)
+                    self.writeTDEventISignal(descriptions_tag, description)
                 elif isinstance(description, TDEventIPdu):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-I-PDU")
-                    self.writeTDEventIPdu(description_tag, description)
+                    self.writeTDEventIPdu(descriptions_tag, description)
                 elif isinstance(description, TDEventFrame):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-FRAME")
-                    self.writeTDEventFrame(description_tag, description)
+                    self.writeTDEventFrame(descriptions_tag, description)
                 elif isinstance(description, TDEventFrameEthernet):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-FRAME-ETHERNET")
-                    self.writeTDEventFrameEthernet(description_tag, description)
+                    self.writeTDEventFrameEthernet(descriptions_tag, description)
                 elif isinstance(description, TDEventFrClusterCycleStart):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-FR-CLUSTER-CYCLE-START")
-                    self.writeTDEventFrClusterCycleStart(description_tag, description)
+                    self.writeTDEventFrClusterCycleStart(descriptions_tag, description)
                 elif isinstance(description, TDEventTTCanCycleStart):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-TT-CAN-CYCLE-START")
-                    self.writeTDEventTTCanCycleStart(description_tag, description)
+                    self.writeTDEventTTCanCycleStart(descriptions_tag, description)
                 elif isinstance(description, TDEventSLLETPort):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-SLLET-PORT")
-                    self.writeTDEventSLLETPort(description_tag, description)
+                    self.writeTDEventSLLETPort(descriptions_tag, description)
                 elif isinstance(description, TimingDescriptionEventChain):
-                    description_tag = ET.SubElement(descriptions_tag, "TIMING-DESCRIPTION-EVENT-CHAIN")
-                    self.writeTimingDescriptionEventChain(description_tag, description)
+                    self.writeTimingDescriptionEventChain(descriptions_tag, description)
                 elif isinstance(description, TDEventVfb):
                     description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VFB")
                     self.writeTDEventVfb(description_tag, description)
@@ -2027,69 +1964,49 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         if len(conditions) > 0:
             conditions_tag = ET.SubElement(child_element, "TIMING-CONDITIONS")
             for condition in conditions:
-                condition_tag = ET.SubElement(conditions_tag, "TIMING-CONDITION")
-                self.writeTimingCondition(condition_tag, condition)
+                self.writeTimingCondition(conditions_tag, condition)
         descriptions = timing.getTimingDescriptions()
         if len(descriptions) > 0:
             descriptions_tag = ET.SubElement(child_element, "TIMING-DESCRIPTIONS")
             for description in descriptions:
                 if isinstance(description, TDEventVfbReference):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VFB-REFERENCE")
-                    self.writeTDEventVfbReference(description_tag, description)
+                    self.writeTDEventVfbReference(descriptions_tag, description)
                 elif isinstance(description, TDEventVariableDataPrototype):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VARIABLE-DATA-PROTOTYPE")
-                    self.writeTDEventVariableDataPrototype(description_tag, description)
+                    self.writeTDEventVariableDataPrototype(descriptions_tag, description)
                 elif isinstance(description, TDEventOperation):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-OPERATION")
-                    self.writeTDEventOperation(description_tag, description)
+                    self.writeTDEventOperation(descriptions_tag, description)
                 elif isinstance(description, TDEventModeDeclaration):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-MODE-DECLARATION")
-                    self.writeTDEventModeDeclaration(description_tag, description)
+                    self.writeTDEventModeDeclaration(descriptions_tag, description)
                 elif isinstance(description, TDEventTrigger):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-TRIGGER")
-                    self.writeTDEventTrigger(description_tag, description)
+                    self.writeTDEventTrigger(descriptions_tag, description)
                 elif isinstance(description, TDEventSwcInternalBehavior):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-SWC-INTERNAL-BEHAVIOR")
-                    self.writeTDEventSwcInternalBehavior(description_tag, description)
+                    self.writeTDEventSwcInternalBehavior(descriptions_tag, description)
                 elif isinstance(description, TDEventSwcInternalBehaviorReference):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-SWC-INTERNAL-BEHAVIOR-REFERENCE")
-                    self.writeTDEventSwcInternalBehaviorReference(description_tag, description)
+                    self.writeTDEventSwcInternalBehaviorReference(descriptions_tag, description)
                 elif isinstance(description, TDEventBswInternalBehavior):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-BSW-INTERNAL-BEHAVIOR")
-                    self.writeTDEventBswInternalBehavior(description_tag, description)
+                    self.writeTDEventBswInternalBehavior(descriptions_tag, description)
                 elif isinstance(description, TDEventBswModule):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-BSW-MODULE")
-                    self.writeTDEventBswModule(description_tag, description)
+                    self.writeTDEventBswModule(descriptions_tag, description)
                 elif isinstance(description, TDEventBswModeDeclaration):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-BSW-MODE-DECLARATION")
-                    self.writeTDEventBswModeDeclaration(description_tag, description)
+                    self.writeTDEventBswModeDeclaration(descriptions_tag, description)
                 elif isinstance(description, TDEventComplex):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-COMPLEX")
-                    self.writeTDEventComplex(description_tag, description)
+                    self.writeTDEventComplex(descriptions_tag, description)
                 elif isinstance(description, TDEventISignal):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-I-SIGNAL")
-                    self.writeTDEventISignal(description_tag, description)
+                    self.writeTDEventISignal(descriptions_tag, description)
                 elif isinstance(description, TDEventIPdu):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-I-PDU")
-                    self.writeTDEventIPdu(description_tag, description)
+                    self.writeTDEventIPdu(descriptions_tag, description)
                 elif isinstance(description, TDEventFrame):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-FRAME")
-                    self.writeTDEventFrame(description_tag, description)
+                    self.writeTDEventFrame(descriptions_tag, description)
                 elif isinstance(description, TDEventFrameEthernet):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-FRAME-ETHERNET")
-                    self.writeTDEventFrameEthernet(description_tag, description)
+                    self.writeTDEventFrameEthernet(descriptions_tag, description)
                 elif isinstance(description, TDEventFrClusterCycleStart):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-FR-CLUSTER-CYCLE-START")
-                    self.writeTDEventFrClusterCycleStart(description_tag, description)
+                    self.writeTDEventFrClusterCycleStart(descriptions_tag, description)
                 elif isinstance(description, TDEventTTCanCycleStart):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-TT-CAN-CYCLE-START")
-                    self.writeTDEventTTCanCycleStart(description_tag, description)
+                    self.writeTDEventTTCanCycleStart(descriptions_tag, description)
                 elif isinstance(description, TDEventSLLETPort):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-SLLET-PORT")
-                    self.writeTDEventSLLETPort(description_tag, description)
+                    self.writeTDEventSLLETPort(descriptions_tag, description)
                 elif isinstance(description, TimingDescriptionEventChain):
-                    description_tag = ET.SubElement(descriptions_tag, "TIMING-DESCRIPTION-EVENT-CHAIN")
-                    self.writeTimingDescriptionEventChain(description_tag, description)
+                    self.writeTimingDescriptionEventChain(descriptions_tag, description)
                 elif isinstance(description, TDEventVfb):
                     description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VFB")
                     self.writeTDEventVfb(description_tag, description)
@@ -2113,37 +2030,39 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         self.writeVariationPointCapable(child_element, timing)
 
     def writeTDEventBswInternalBehavior(self, element: ET.Element, event: TDEventBswInternalBehavior):
-        self.writeIdentifiable(element, event)
+        child_element = ET.SubElement(element, "TD-EVENT-BSW-INTERNAL-BEHAVIOR")
+        self.writeIdentifiable(child_element, event)
         expression = event.getOccurrenceExpression()
         if expression is not None:
-            self.writeTDEventOccurrenceExpression(ET.SubElement(element, "OCCURRENCE-EXPRESSION"), expression)
-        self.setChildElementOptionalRefType(element, "BSW-MODULE-ENTITY-REF", event.getBswModuleEntityRef())
+            self.writeTDEventOccurrenceExpression(ET.SubElement(child_element, "OCCURRENCE-EXPRESSION"), expression)
+        self.setChildElementOptionalRefType(child_element, "BSW-MODULE-ENTITY-REF", event.getBswModuleEntityRef())
         enum = event.getTdEventBswInternalBehaviorType()
         if enum is not None:
-            self.setChildElementOptionalLiteral(element, "TD-EVENT-BSW-INTERNAL-BEHAVIOR-TYPE", enum)
-        self.writeVariationPointCapable(element, event)
+            self.setChildElementOptionalLiteral(child_element, "TD-EVENT-BSW-INTERNAL-BEHAVIOR-TYPE", enum)
+        self.writeVariationPointCapable(child_element, event)
 
     def writeTDEventComplex(self, element: ET.Element, event: TDEventComplex):
-        self.writeIdentifiable(element, event)
+        child_element = ET.SubElement(element, "TD-EVENT-COMPLEX")
+        self.writeIdentifiable(child_element, event)
         expression = event.getOccurrenceExpression()
         if expression is not None:
-            self.writeTDEventOccurrenceExpression(ET.SubElement(element, "OCCURRENCE-EXPRESSION"), expression)
-        self.writeVariationPointCapable(element, event)
+            self.writeTDEventOccurrenceExpression(ET.SubElement(child_element, "OCCURRENCE-EXPRESSION"), expression)
+        self.writeVariationPointCapable(child_element, event)
 
     def writeTDEventFrameEthernet(self, element: ET.Element, event: "TDEventFrameEthernet"):
-        self.writeTDEventCom(element, event)
+        child_element = ET.SubElement(element, "TD-EVENT-FRAME-ETHERNET")
+        self.writeTDEventCom(child_element, event)
         enum = event.getTdEventType()
         if enum is not None:
-            self.setChildElementOptionalLiteral(element, "TD-EVENT-TYPE", enum)
+            self.setChildElementOptionalLiteral(child_element, "TD-EVENT-TYPE", enum)
         ranges = event.getTdHeaderIdFilter()
         if len(ranges) > 0:
-            filters_element = ET.SubElement(element, "TD-HEADER-ID-FILTERS")
+            filters_element = ET.SubElement(child_element, "TD-HEADER-ID-FILTERS")
             for header_id_range in ranges:
-                range_tag = ET.SubElement(filters_element, "TD-HEADER-ID-RANGE")
-                self.writeTDHeaderIdRange(range_tag, header_id_range)
+                self.writeTDHeaderIdRange(filters_element, header_id_range)
         refs = event.getTdPduTriggeringFilterRefs()
         if len(refs) > 0:
-            refs_element = ET.SubElement(element, "TD-PDU-TRIGGERING-FILTER-REFS")
+            refs_element = ET.SubElement(child_element, "TD-PDU-TRIGGERING-FILTER-REFS")
             for ref in refs:
                 self.setChildElementOptionalRefType(refs_element, "TD-PDU-TRIGGERING-FILTER-REF", ref)
 
@@ -2172,15 +2091,16 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
             self.writeTDEventOccurrenceExpression(ET.SubElement(element, "OCCURRENCE-EXPRESSION"), expression)
 
     def writeTimingDescriptionEventChain(self, element: ET.Element, chain: TimingDescriptionEventChain):
-        self.writeIdentifiable(element, chain)
-        self.setChildElementOptionalRefType(element, "STIMULUS-REF", chain.getStimulusRef())
-        self.setChildElementOptionalRefType(element, "RESPONSE-REF", chain.getResponseRef())
+        child_element = ET.SubElement(element, "TIMING-DESCRIPTION-EVENT-CHAIN")
+        self.writeIdentifiable(child_element, chain)
+        self.setChildElementOptionalRefType(child_element, "STIMULUS-REF", chain.getStimulusRef())
+        self.setChildElementOptionalRefType(child_element, "RESPONSE-REF", chain.getResponseRef())
         segments = chain.getSegmentRefs()
         if len(segments) > 0:
-            segments_tag = ET.SubElement(element, "SEGMENT-REFS")
+            segments_tag = ET.SubElement(child_element, "SEGMENT-REFS")
             for segment in segments:
                 self.setChildElementOptionalRefType(segments_tag, "SEGMENT-REF", segment)
-        self.writeVariationPointCapable(element, chain)
+        self.writeVariationPointCapable(child_element, chain)
 
     def writeTimingEvent(self, element: ET.Element, event: TimingEvent):
         if event is not None:
@@ -2194,69 +2114,49 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         if len(conditions) > 0:
             conditions_tag = ET.SubElement(element, "TIMING-CONDITIONS")
             for condition in conditions:
-                condition_tag = ET.SubElement(conditions_tag, "TIMING-CONDITION")
-                self.writeTimingCondition(condition_tag, condition)
+                self.writeTimingCondition(conditions_tag, condition)
         descriptions = extension.getTimingDescriptions()
         if len(descriptions) > 0:
             descriptions_tag = ET.SubElement(element, "TIMING-DESCRIPTIONS")
             for description in descriptions:
                 if isinstance(description, TDEventVfbReference):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VFB-REFERENCE")
-                    self.writeTDEventVfbReference(description_tag, description)
+                    self.writeTDEventVfbReference(descriptions_tag, description)
                 elif isinstance(description, TDEventVariableDataPrototype):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VARIABLE-DATA-PROTOTYPE")
-                    self.writeTDEventVariableDataPrototype(description_tag, description)
+                    self.writeTDEventVariableDataPrototype(descriptions_tag, description)
                 elif isinstance(description, TDEventOperation):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-OPERATION")
-                    self.writeTDEventOperation(description_tag, description)
+                    self.writeTDEventOperation(descriptions_tag, description)
                 elif isinstance(description, TDEventModeDeclaration):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-MODE-DECLARATION")
-                    self.writeTDEventModeDeclaration(description_tag, description)
+                    self.writeTDEventModeDeclaration(descriptions_tag, description)
                 elif isinstance(description, TDEventTrigger):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-TRIGGER")
-                    self.writeTDEventTrigger(description_tag, description)
+                    self.writeTDEventTrigger(descriptions_tag, description)
                 elif isinstance(description, TDEventSwcInternalBehavior):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-SWC-INTERNAL-BEHAVIOR")
-                    self.writeTDEventSwcInternalBehavior(description_tag, description)
+                    self.writeTDEventSwcInternalBehavior(descriptions_tag, description)
                 elif isinstance(description, TDEventSwcInternalBehaviorReference):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-SWC-INTERNAL-BEHAVIOR-REFERENCE")
-                    self.writeTDEventSwcInternalBehaviorReference(description_tag, description)
+                    self.writeTDEventSwcInternalBehaviorReference(descriptions_tag, description)
                 elif isinstance(description, TDEventBswInternalBehavior):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-BSW-INTERNAL-BEHAVIOR")
-                    self.writeTDEventBswInternalBehavior(description_tag, description)
+                    self.writeTDEventBswInternalBehavior(descriptions_tag, description)
                 elif isinstance(description, TDEventBswModule):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-BSW-MODULE")
-                    self.writeTDEventBswModule(description_tag, description)
+                    self.writeTDEventBswModule(descriptions_tag, description)
                 elif isinstance(description, TDEventBswModeDeclaration):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-BSW-MODE-DECLARATION")
-                    self.writeTDEventBswModeDeclaration(description_tag, description)
+                    self.writeTDEventBswModeDeclaration(descriptions_tag, description)
                 elif isinstance(description, TDEventComplex):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-COMPLEX")
-                    self.writeTDEventComplex(description_tag, description)
+                    self.writeTDEventComplex(descriptions_tag, description)
                 elif isinstance(description, TDEventISignal):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-I-SIGNAL")
-                    self.writeTDEventISignal(description_tag, description)
+                    self.writeTDEventISignal(descriptions_tag, description)
                 elif isinstance(description, TDEventIPdu):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-I-PDU")
-                    self.writeTDEventIPdu(description_tag, description)
+                    self.writeTDEventIPdu(descriptions_tag, description)
                 elif isinstance(description, TDEventFrame):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-FRAME")
-                    self.writeTDEventFrame(description_tag, description)
+                    self.writeTDEventFrame(descriptions_tag, description)
                 elif isinstance(description, TDEventFrameEthernet):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-FRAME-ETHERNET")
-                    self.writeTDEventFrameEthernet(description_tag, description)
+                    self.writeTDEventFrameEthernet(descriptions_tag, description)
                 elif isinstance(description, TDEventFrClusterCycleStart):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-FR-CLUSTER-CYCLE-START")
-                    self.writeTDEventFrClusterCycleStart(description_tag, description)
+                    self.writeTDEventFrClusterCycleStart(descriptions_tag, description)
                 elif isinstance(description, TDEventTTCanCycleStart):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-TT-CAN-CYCLE-START")
-                    self.writeTDEventTTCanCycleStart(description_tag, description)
+                    self.writeTDEventTTCanCycleStart(descriptions_tag, description)
                 elif isinstance(description, TDEventSLLETPort):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-SLLET-PORT")
-                    self.writeTDEventSLLETPort(description_tag, description)
+                    self.writeTDEventSLLETPort(descriptions_tag, description)
                 elif isinstance(description, TimingDescriptionEventChain):
-                    description_tag = ET.SubElement(descriptions_tag, "TIMING-DESCRIPTION-EVENT-CHAIN")
-                    self.writeTimingDescriptionEventChain(description_tag, description)
+                    self.writeTimingDescriptionEventChain(descriptions_tag, description)
                 elif isinstance(description, TDEventVfb):
                     description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VFB")
                     self.writeTDEventVfb(description_tag, description)
@@ -2277,21 +2177,6 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
             resource_tag = ET.SubElement(element, "TIMING-RESOURCE")
             self.writeTimingExtensionResource(resource_tag, resource)
 
-    def writeTopicContentOrMsrQuery(self, element: ET.Element, topic_content_or_msr_query: Optional[TopicContentOrMsrQuery]):
-        if topic_content_or_msr_query is None:
-            return
-        msrQueryP1_value = topic_content_or_msr_query.getMsrQueryP1()
-        if msrQueryP1_value is not None:
-            self.writeMsrQueryP1(element, msrQueryP1_value)
-        topicContent_value = topic_content_or_msr_query.getTopicContent()
-        if topicContent_value is not None:
-            if topicContent_value is not None:
-                self.writeDocumentationBlockContent(element, topicContent_value.getBlockLevelContent(), write_ar_object=False)
-                table_value = topicContent_value.getTable()
-                if table_value is not None:
-                    table_element = ET.SubElement(element, "TABLE")
-                    self.writeTable(table_element, table_value)
-
     def writeTransformerHardErrorEvent(self, element: ET.Element, event: TransformerHardErrorEvent):
         if event is not None:
             child_element = ET.SubElement(element, "TRANSFORMER-HARD-ERROR-EVENT")
@@ -2300,12 +2185,13 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
             self.writeVariationPointCapable(child_element, event)
 
     def writeTtcanCommunicationConnector(self, element: ET.Element, connector: TtcanCommunicationConnector):
+        child_element = ET.SubElement(element, "TTCAN-COMMUNICATION-CONNECTOR")
         self.logger.debug("Write TtcanCommunicationConnector %s", connector.getShortName())
-        self.writeIdentifiable(element, connector)
-        self.setChildElementOptionalRefType(element, "COMM-CONTROLLER-REF", connector.getCommControllerRef())
-        self.writeCommunicationConnectorEcuCommPortInstances(element, connector)
-        self.setChildElementOptionalLiteral(element, "PNC-GATEWAY-TYPE", connector.getPncGatewayType())
-        self.writeVariationPointCapable(element, connector)
+        self.writeIdentifiable(child_element, connector)
+        self.setChildElementOptionalRefType(child_element, "COMM-CONTROLLER-REF", connector.getCommControllerRef())
+        self.writeCommunicationConnectorEcuCommPortInstances(child_element, connector)
+        self.setChildElementOptionalLiteral(child_element, "PNC-GATEWAY-TYPE", connector.getPncGatewayType())
+        self.writeVariationPointCapable(child_element, connector)
 
     def writeUdpNmNode(self, element: ET.Element, nm_node: UdpNmNode):
         self.logger.debug("write UdpNmNode %s", nm_node.getShortName())
@@ -2315,12 +2201,13 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         self.writeVariationPointCapable(child_element, nm_node)
 
     def writeUserDefinedCommunicationConnector(self, element: ET.Element, connector: UserDefinedCommunicationConnector):
+        child_element = ET.SubElement(element, "USER-DEFINED-COMMUNICATION-CONNECTOR")
         self.logger.debug("Write UserDefinedCommunicationConnector %s", connector.getShortName())
-        self.writeIdentifiable(element, connector)
-        self.setChildElementOptionalRefType(element, "COMM-CONTROLLER-REF", connector.getCommControllerRef())
-        self.writeCommunicationConnectorEcuCommPortInstances(element, connector)
-        self.setChildElementOptionalLiteral(element, "PNC-GATEWAY-TYPE", connector.getPncGatewayType())
-        self.writeVariationPointCapable(element, connector)
+        self.writeIdentifiable(child_element, connector)
+        self.setChildElementOptionalRefType(child_element, "COMM-CONTROLLER-REF", connector.getCommControllerRef())
+        self.writeCommunicationConnectorEcuCommPortInstances(child_element, connector)
+        self.setChildElementOptionalLiteral(child_element, "PNC-GATEWAY-TYPE", connector.getPncGatewayType())
+        self.writeVariationPointCapable(child_element, connector)
 
     def writeVariationPoint(self, element: ET.Element, variation_point: Optional[VariationPoint]):
         if variation_point is not None:
@@ -2348,69 +2235,49 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         if len(conditions) > 0:
             conditions_tag = ET.SubElement(child_element, "TIMING-CONDITIONS")
             for condition in conditions:
-                condition_tag = ET.SubElement(conditions_tag, "TIMING-CONDITION")
-                self.writeTimingCondition(condition_tag, condition)
+                self.writeTimingCondition(conditions_tag, condition)
         descriptions = timing.getTimingDescriptions()
         if len(descriptions) > 0:
             descriptions_tag = ET.SubElement(child_element, "TIMING-DESCRIPTIONS")
             for description in descriptions:
                 if isinstance(description, TDEventVfbReference):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VFB-REFERENCE")
-                    self.writeTDEventVfbReference(description_tag, description)
+                    self.writeTDEventVfbReference(descriptions_tag, description)
                 elif isinstance(description, TDEventVariableDataPrototype):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VARIABLE-DATA-PROTOTYPE")
-                    self.writeTDEventVariableDataPrototype(description_tag, description)
+                    self.writeTDEventVariableDataPrototype(descriptions_tag, description)
                 elif isinstance(description, TDEventOperation):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-OPERATION")
-                    self.writeTDEventOperation(description_tag, description)
+                    self.writeTDEventOperation(descriptions_tag, description)
                 elif isinstance(description, TDEventModeDeclaration):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-MODE-DECLARATION")
-                    self.writeTDEventModeDeclaration(description_tag, description)
+                    self.writeTDEventModeDeclaration(descriptions_tag, description)
                 elif isinstance(description, TDEventTrigger):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-TRIGGER")
-                    self.writeTDEventTrigger(description_tag, description)
+                    self.writeTDEventTrigger(descriptions_tag, description)
                 elif isinstance(description, TDEventSwcInternalBehavior):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-SWC-INTERNAL-BEHAVIOR")
-                    self.writeTDEventSwcInternalBehavior(description_tag, description)
+                    self.writeTDEventSwcInternalBehavior(descriptions_tag, description)
                 elif isinstance(description, TDEventSwcInternalBehaviorReference):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-SWC-INTERNAL-BEHAVIOR-REFERENCE")
-                    self.writeTDEventSwcInternalBehaviorReference(description_tag, description)
+                    self.writeTDEventSwcInternalBehaviorReference(descriptions_tag, description)
                 elif isinstance(description, TDEventBswInternalBehavior):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-BSW-INTERNAL-BEHAVIOR")
-                    self.writeTDEventBswInternalBehavior(description_tag, description)
+                    self.writeTDEventBswInternalBehavior(descriptions_tag, description)
                 elif isinstance(description, TDEventBswModule):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-BSW-MODULE")
-                    self.writeTDEventBswModule(description_tag, description)
+                    self.writeTDEventBswModule(descriptions_tag, description)
                 elif isinstance(description, TDEventBswModeDeclaration):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-BSW-MODE-DECLARATION")
-                    self.writeTDEventBswModeDeclaration(description_tag, description)
+                    self.writeTDEventBswModeDeclaration(descriptions_tag, description)
                 elif isinstance(description, TDEventComplex):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-COMPLEX")
-                    self.writeTDEventComplex(description_tag, description)
+                    self.writeTDEventComplex(descriptions_tag, description)
                 elif isinstance(description, TDEventISignal):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-I-SIGNAL")
-                    self.writeTDEventISignal(description_tag, description)
+                    self.writeTDEventISignal(descriptions_tag, description)
                 elif isinstance(description, TDEventIPdu):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-I-PDU")
-                    self.writeTDEventIPdu(description_tag, description)
+                    self.writeTDEventIPdu(descriptions_tag, description)
                 elif isinstance(description, TDEventFrame):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-FRAME")
-                    self.writeTDEventFrame(description_tag, description)
+                    self.writeTDEventFrame(descriptions_tag, description)
                 elif isinstance(description, TDEventFrameEthernet):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-FRAME-ETHERNET")
-                    self.writeTDEventFrameEthernet(description_tag, description)
+                    self.writeTDEventFrameEthernet(descriptions_tag, description)
                 elif isinstance(description, TDEventFrClusterCycleStart):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-FR-CLUSTER-CYCLE-START")
-                    self.writeTDEventFrClusterCycleStart(description_tag, description)
+                    self.writeTDEventFrClusterCycleStart(descriptions_tag, description)
                 elif isinstance(description, TDEventTTCanCycleStart):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-TT-CAN-CYCLE-START")
-                    self.writeTDEventTTCanCycleStart(description_tag, description)
+                    self.writeTDEventTTCanCycleStart(descriptions_tag, description)
                 elif isinstance(description, TDEventSLLETPort):
-                    description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-SLLET-PORT")
-                    self.writeTDEventSLLETPort(description_tag, description)
+                    self.writeTDEventSLLETPort(descriptions_tag, description)
                 elif isinstance(description, TimingDescriptionEventChain):
-                    description_tag = ET.SubElement(descriptions_tag, "TIMING-DESCRIPTION-EVENT-CHAIN")
-                    self.writeTimingDescriptionEventChain(description_tag, description)
+                    self.writeTimingDescriptionEventChain(descriptions_tag, description)
                 elif isinstance(description, TDEventVfb):
                     description_tag = ET.SubElement(descriptions_tag, "TD-EVENT-VFB")
                     self.writeTDEventVfb(description_tag, description)
@@ -2452,5 +2319,4 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
             self.writeDocumentationBlockContent(element, topic_content.getBlockLevelContent(), write_ar_object=False)
             table_value = topic_content.getTable()
             if table_value is not None:
-                table_element = ET.SubElement(element, "TABLE")
-                self.writeTable(table_element, table_value)
+                self.writeTable(element, table_value)

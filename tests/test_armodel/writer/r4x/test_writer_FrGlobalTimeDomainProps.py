@@ -49,8 +49,10 @@ class TestWriteFrGlobalTimeDomainProps:
         The helper writes the VARIATION-POINT (inherited abstract group) first and then the two
         <...-DATA-ID-LISTS> wrappers, each emitted only when non-empty.
         """
-        element = ET.Element("FR-GLOBAL-TIME-DOMAIN-PROPS")
-        writer.writeFrGlobalTimeDomainProps(element, _new_props())
+        parent = ET.Element("PARENT")
+        writer.writeFrGlobalTimeDomainProps(parent, _new_props())
+        element = parent.find("FR-GLOBAL-TIME-DOMAIN-PROPS")
+        assert element is not None
 
         assert element.attrib["S"] == "13"
         assert [child.tag for child in element] == [
@@ -66,8 +68,10 @@ class TestWriteFrGlobalTimeDomainProps:
         """
         With no DataIDLists and no variation point, no wrapper elements are emitted.
         """
-        element = ET.Element("FR-GLOBAL-TIME-DOMAIN-PROPS")
-        writer.writeFrGlobalTimeDomainProps(element, FrGlobalTimeDomainProps())
+        parent_2 = ET.Element("PARENT")
+        writer.writeFrGlobalTimeDomainProps(parent_2, FrGlobalTimeDomainProps())
+        element = parent_2.find("FR-GLOBAL-TIME-DOMAIN-PROPS")
+        assert element is not None
 
         assert len(element) == 0
 
@@ -77,8 +81,10 @@ class TestFrGlobalTimeDomainPropsRoundTrip:
         """
         Write -> serialize -> parse keeps the variation point and every DataIDList value.
         """
-        element = ET.Element("FR-GLOBAL-TIME-DOMAIN-PROPS")
-        writer.writeFrGlobalTimeDomainProps(element, _new_props())
+        parent_3 = ET.Element("PARENT")
+        writer.writeFrGlobalTimeDomainProps(parent_3, _new_props())
+        element = parent_3.find("FR-GLOBAL-TIME-DOMAIN-PROPS")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
@@ -97,8 +103,10 @@ class TestFrGlobalTimeDomainPropsRoundTrip:
         """
         A props object without DataIDLists round-trips to empty lists (no wrapper tags emitted).
         """
-        element = ET.Element("FR-GLOBAL-TIME-DOMAIN-PROPS")
-        writer.writeFrGlobalTimeDomainProps(element, FrGlobalTimeDomainProps())
+        parent_4 = ET.Element("PARENT")
+        writer.writeFrGlobalTimeDomainProps(parent_4, FrGlobalTimeDomainProps())
+        element = parent_4.find("FR-GLOBAL-TIME-DOMAIN-PROPS")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         assert "DATA-ID-LISTS" not in xml

@@ -45,8 +45,10 @@ class TestWriteBinaryManifestItemPointerValue:
         The helper writes the ARObject S attribute (via the base helper) and the Table 11.27
         elements in the XSD BINARY-MANIFEST-ITEM-POINTER-VALUE group order (ADDRESS, SYMBOL).
         """
-        element = ET.Element("BINARY-MANIFEST-ITEM-POINTER-VALUE")
-        writer.writeBinaryManifestItemPointerValue(element, _new_value())
+        parent = ET.Element("PARENT")
+        writer.writeBinaryManifestItemPointerValue(parent, _new_value())
+        element = parent.find("BINARY-MANIFEST-ITEM-POINTER-VALUE")
+        assert element is not None
 
         assert element.attrib["S"] == "7"
         assert [child.tag for child in element] == ["ADDRESS", "SYMBOL"]
@@ -57,8 +59,10 @@ class TestWriteBinaryManifestItemPointerValue:
         """
         With no attribute content, no child elements and no S attribute are emitted.
         """
-        element = ET.Element("BINARY-MANIFEST-ITEM-POINTER-VALUE")
-        writer.writeBinaryManifestItemPointerValue(element, BinaryManifestItemPointerValue())
+        parent_2 = ET.Element("PARENT")
+        writer.writeBinaryManifestItemPointerValue(parent_2, BinaryManifestItemPointerValue())
+        element = parent_2.find("BINARY-MANIFEST-ITEM-POINTER-VALUE")
+        assert element is not None
 
         assert len(element) == 0
         assert "S" not in element.attrib
@@ -69,8 +73,10 @@ class TestBinaryManifestItemPointerValueRoundTrip:
         """
         Write -> serialize -> parse keeps the checksum and both Table 11.27 values.
         """
-        element = ET.Element("BINARY-MANIFEST-ITEM-POINTER-VALUE")
-        writer.writeBinaryManifestItemPointerValue(element, _new_value())
+        parent_3 = ET.Element("PARENT")
+        writer.writeBinaryManifestItemPointerValue(parent_3, _new_value())
+        element = parent_3.find("BINARY-MANIFEST-ITEM-POINTER-VALUE")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
@@ -84,8 +90,10 @@ class TestBinaryManifestItemPointerValueRoundTrip:
         """
         A pointer value without content round-trips unset (no ADDRESS/SYMBOL tags emitted).
         """
-        element = ET.Element("BINARY-MANIFEST-ITEM-POINTER-VALUE")
-        writer.writeBinaryManifestItemPointerValue(element, BinaryManifestItemPointerValue())
+        parent_4 = ET.Element("PARENT")
+        writer.writeBinaryManifestItemPointerValue(parent_4, BinaryManifestItemPointerValue())
+        element = parent_4.find("BINARY-MANIFEST-ITEM-POINTER-VALUE")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         assert "<ADDRESS>" not in xml

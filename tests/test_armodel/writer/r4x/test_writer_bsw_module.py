@@ -672,16 +672,20 @@ class TestWriterBswEntryRelationshipRoundTrip:
         relationship.setBswEntryRelationshipType(BswEntryRelationshipEnum().setValue(BswEntryRelationshipEnum.DERIVED_FROM))
         parent = _parent()
         writer.writeBswEntryRelationship(parent, relationship)
-        assert [child.tag for child in parent] == ["FROM-REF", "TO-REF", "BSW-ENTRY-RELATIONSHIP-TYPE"]
-        assert parent.find("FROM-REF").text == "/mod/abstract"
-        assert parent.find("TO-REF").text == "/mod/concrete"
-        assert parent.find("BSW-ENTRY-RELATIONSHIP-TYPE").text == "DERIVED-FROM"
+        element = parent.find("BSW-ENTRY-RELATIONSHIP")
+        assert element is not None
+        assert [child.tag for child in element] == ["FROM-REF", "TO-REF", "BSW-ENTRY-RELATIONSHIP-TYPE"]
+        assert element.find("FROM-REF").text == "/mod/abstract"
+        assert element.find("TO-REF").text == "/mod/concrete"
+        assert element.find("BSW-ENTRY-RELATIONSHIP-TYPE").text == "DERIVED-FROM"
 
     def test_write_bsw_entry_relationship_unset_omits_elements(self, writer):
         relationship = BswEntryRelationship()
         parent = _parent()
         writer.writeBswEntryRelationship(parent, relationship)
-        assert len(parent) == 0
+        element = parent.find("BSW-ENTRY-RELATIONSHIP")
+        assert element is not None
+        assert len(element) == 0
 
     def test_round_trip_bsw_entry_relationship(self, writer):
         from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswInterfaces import BswEntryRelationshipEnum
@@ -692,7 +696,9 @@ class TestWriterBswEntryRelationshipRoundTrip:
         relationship.setBswEntryRelationshipType(BswEntryRelationshipEnum().setValue(BswEntryRelationshipEnum.DERIVED_FROM))
         parent = _parent()
         writer.writeBswEntryRelationship(parent, relationship)
-        xml_text = "".join(ET.tostring(child, encoding="unicode") for child in parent)
+        element = parent.find("BSW-ENTRY-RELATIONSHIP")
+        assert element is not None
+        xml_text = "".join(ET.tostring(child, encoding="unicode") for child in element)
         reloaded = ET.fromstring("<ROOT xmlns='http://autosar.org/schema/r4.0'>%s</ROOT>" % xml_text)
         parsed = BswEntryRelationship()
         ARXMLParser().readBswEntryRelationship(reloaded, parsed)

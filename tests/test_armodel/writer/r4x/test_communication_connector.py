@@ -93,8 +93,7 @@ def _bare_connector():
 
 def _write_connector(connector):
     parent = ET.Element("PARENT")
-    connector_tag = ET.SubElement(parent, "CAN-COMMUNICATION-CONNECTOR")
-    ARXMLWriterR4_0_3().writeCanCommunicationConnector(connector_tag, connector)
+    ARXMLWriterR4_0_3().writeCanCommunicationConnector(parent, connector)
     return parent
 
 

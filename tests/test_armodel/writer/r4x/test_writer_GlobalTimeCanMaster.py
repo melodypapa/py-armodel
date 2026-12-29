@@ -58,8 +58,10 @@ class TestWriteGlobalTimeCanMaster:
         The helper writes the Table 9.4 base group first (via writeGlobalTimeMaster, ending in
         its VARIATION-POINT) and then the two own group elements in the XSD sequenceOffset order.
         """
-        element = ET.Element("GLOBAL-TIME-CAN-MASTER")
-        writer.writeGlobalTimeCanMaster(element, _new_master())
+        parent = ET.Element("PARENT")
+        writer.writeGlobalTimeCanMaster(parent, _new_master())
+        element = parent.find("GLOBAL-TIME-CAN-MASTER")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags[0] == "SHORT-NAME"
@@ -79,8 +81,10 @@ class TestWriteGlobalTimeCanMaster:
         """
         An unset master emits no group content beyond the SHORT-NAME and no VARIATION-POINT.
         """
-        element = ET.Element("GLOBAL-TIME-CAN-MASTER")
-        writer.writeGlobalTimeCanMaster(element, GlobalTimeCanMaster(AUTOSAR.getInstance(), "canMaster"))
+        parent_2 = ET.Element("PARENT")
+        writer.writeGlobalTimeCanMaster(parent_2, GlobalTimeCanMaster(AUTOSAR.getInstance(), "canMaster"))
+        element = parent_2.find("GLOBAL-TIME-CAN-MASTER")
+        assert element is not None
 
         assert [child.tag for child in element] == ["SHORT-NAME"]
         assert element.find("CRC-SECURED") is None
@@ -92,8 +96,10 @@ class TestGlobalTimeCanMasterRoundTrip:
         """
         Write -> serialize -> parse keeps every field value including the inherited base group.
         """
-        element = ET.Element("GLOBAL-TIME-CAN-MASTER")
-        writer.writeGlobalTimeCanMaster(element, _new_master())
+        parent_3 = ET.Element("PARENT")
+        writer.writeGlobalTimeCanMaster(parent_3, _new_master())
+        element = parent_3.find("GLOBAL-TIME-CAN-MASTER")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]

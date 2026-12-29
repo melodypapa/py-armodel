@@ -91,10 +91,12 @@ class TestDataPrototypeWithApplicationDataTypeInSystemRef:
     def test_write_field_values_in_xsd_order(self, writer_cls):
         parent = ET.Element("PARENT")
         writer_cls().writeDataPrototypeWithApplicationDataTypeInSystemRef(parent, _populated_iref())
-        assert parent.attrib["S"] == "12345"
-        assert parent.attrib["T"] == "2026-12-27T12:00:00Z"
-        assert parent.find("TAG-ID") is None
-        dp_el = parent.find("DATA-PROTOTYPE-IREF")
+        element = parent.find("DATA-PROTOTYPE-WITH-APPLICATION-DATA-TYPE-IN-SYSTEM-REF")
+        assert element is not None
+        assert element.attrib["S"] == "12345"
+        assert element.attrib["T"] == "2026-12-27T12:00:00Z"
+        assert element.find("TAG-ID") is None
+        dp_el = element.find("DATA-PROTOTYPE-IREF")
         assert dp_el is not None
         assert [child.tag for child in dp_el] == [
             "CONTEXT-COMPOSITION-REF",
@@ -117,8 +119,10 @@ class TestDataPrototypeWithApplicationDataTypeInSystemRef:
     def test_write_unset_member_omits_tag(self, writer_cls):
         parent = ET.Element("PARENT")
         writer_cls().writeDataPrototypeWithApplicationDataTypeInSystemRef(parent, DataPrototypeWithApplicationDataTypeInSystemRef())
-        assert parent.find("DATA-PROTOTYPE-IREF") is None
-        assert parent.find("TAG-ID") is None
+        element = parent.find("DATA-PROTOTYPE-WITH-APPLICATION-DATA-TYPE-IN-SYSTEM-REF")
+        assert element is not None
+        assert element.find("DATA-PROTOTYPE-IREF") is None
+        assert element.find("TAG-ID") is None
 
     @pytest.mark.parametrize("writer_cls", ACTIVE_MEMBER_WRITERS)
     def test_write_then_read_preserves_field_values(self, writer_cls):
@@ -127,7 +131,7 @@ class TestDataPrototypeWithApplicationDataTypeInSystemRef:
         writer_cls().writeDataPrototypeWithApplicationDataTypeInSystemRef(parent, _populated_iref())
         reparsed = ET.fromstring(ET.tostring(parent, encoding="unicode"))
         iref = DataPrototypeWithApplicationDataTypeInSystemRef()
-        ARXMLParser().readDataPrototypeWithApplicationDataTypeInSystemRef(reparsed, iref)
+        ARXMLParser().readDataPrototypeWithApplicationDataTypeInSystemRef(reparsed.find("{%s}%s" % (ns, "DATA-PROTOTYPE-WITH-APPLICATION-DATA-TYPE-IN-SYSTEM-REF")), iref)
         assert iref.getChecksum().getValue() == "12345"
         assert iref.getTimestamp().getValue() == "2026-12-27T12:00:00Z"
         inner = iref.getDataPrototypeIRef()
@@ -143,10 +147,12 @@ class TestDataPrototypeWithApplicationDataTypeInSystemRef:
     def test_removed_member_skipped_silently(self, writer_cls):
         parent = ET.Element("PARENT")
         writer_cls().writeDataPrototypeWithApplicationDataTypeInSystemRef(parent, _populated_iref())
-        assert parent.attrib["S"] == "12345"
-        assert parent.attrib["T"] == "2026-12-27T12:00:00Z"
-        assert parent.find("DATA-PROTOTYPE-IREF") is None
-        assert parent.find("TAG-ID") is None
+        element = parent.find("DATA-PROTOTYPE-WITH-APPLICATION-DATA-TYPE-IN-SYSTEM-REF")
+        assert element is not None
+        assert element.attrib["S"] == "12345"
+        assert element.attrib["T"] == "2026-12-27T12:00:00Z"
+        assert element.find("DATA-PROTOTYPE-IREF") is None
+        assert element.find("TAG-ID") is None
 
     @pytest.mark.parametrize("writer_cls", INACTIVE_WRITERS)
     def test_inactive_releases_refuse_activation(self, writer_cls):

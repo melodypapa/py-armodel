@@ -65,8 +65,10 @@ class TestWriteBinaryManifestItemDefinition:
         l.8647): the AUXILIARY-FIELD-DEFINITIONS wrapper (emitted only when non-empty) carrying
         the BINARY-MANIFEST-ITEM-DEFINITION self-aggregation, IS-OPTIONAL and SIZE.
         """
-        element = ET.Element("BINARY-MANIFEST-ITEM-DEFINITION")
-        writer.writeBinaryManifestItemDefinition(element, _new_item_definition())
+        parent = ET.Element("PARENT")
+        writer.writeBinaryManifestItemDefinition(parent, _new_item_definition())
+        element = parent.find("BINARY-MANIFEST-ITEM-DEFINITION")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags == [
@@ -86,8 +88,10 @@ class TestWriteBinaryManifestItemDefinition:
         An item definition without members emits only the SHORT-NAME: no
         AUXILIARY-FIELD-DEFINITIONS wrapper, no IS-OPTIONAL and no SIZE.
         """
-        element = ET.Element("BINARY-MANIFEST-ITEM-DEFINITION")
-        writer.writeBinaryManifestItemDefinition(element, BinaryManifestItemDefinition(AUTOSAR.getInstance(), "Def2"))
+        parent_2 = ET.Element("PARENT")
+        writer.writeBinaryManifestItemDefinition(parent_2, BinaryManifestItemDefinition(AUTOSAR.getInstance(), "Def2"))
+        element = parent_2.find("BINARY-MANIFEST-ITEM-DEFINITION")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags == ["SHORT-NAME"]
@@ -103,8 +107,7 @@ class TestBinaryManifestItemDefinitionRoundTrip:
         item_definition = _new_item_definition()
 
         parent = ET.Element("PARENT")
-        item_definition_element = ET.SubElement(parent, "BINARY-MANIFEST-ITEM-DEFINITION")
-        writer.writeBinaryManifestItemDefinition(item_definition_element, item_definition)
+        writer.writeBinaryManifestItemDefinition(parent, item_definition)
         xml = ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1)
         root = ET.fromstring(xml)
 
@@ -119,8 +122,10 @@ class TestBinaryManifestItemDefinitionRoundTrip:
         AUXILIARY-FIELD-DEFINITIONS wrapper, and an element without members re-parses to unset
         fields and an empty list.
         """
-        element = ET.Element("BINARY-MANIFEST-ITEM-DEFINITION")
-        writer.writeBinaryManifestItemDefinition(element, BinaryManifestItemDefinition(AUTOSAR.getInstance(), "Def2"))
+        parent_3 = ET.Element("PARENT")
+        writer.writeBinaryManifestItemDefinition(parent_3, BinaryManifestItemDefinition(AUTOSAR.getInstance(), "Def2"))
+        element = parent_3.find("BINARY-MANIFEST-ITEM-DEFINITION")
+        assert element is not None
         assert element.find("AUXILIARY-FIELD-DEFINITIONS") is None
         xml = ET.tostring(element).decode("utf-8").replace("<BINARY-MANIFEST-ITEM-DEFINITION>", "<BINARY-MANIFEST-ITEM-DEFINITION xmlns='%s'>" % NS, 1)
         parsed_element = ET.fromstring(xml)

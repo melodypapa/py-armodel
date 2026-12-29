@@ -59,8 +59,10 @@ class TestWriteTimingInstanceRefs:
     def test_round_trip_mode_in_bsw_instance_ref(self):
         iref = self._build_bsw_iref()
 
-        element = ET.Element("MODE-IN-BSW-INSTANCE-REF")
-        ARXMLWriterR4_0_3().writeModeInBswInstanceRef(element, iref)
+        parent = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeModeInBswInstanceRef(parent, iref)
+        element = parent.find("MODE-IN-BSW-INSTANCE-REF")
+        assert element is not None
         assert element.find("CONTEXT-BSW-IMPLEMENTATION-REF") is not None
 
         reloaded = ARXMLParser().readModeInBswInstanceRef(_round_trip(element))
@@ -75,8 +77,10 @@ class TestWriteTimingInstanceRefs:
     def test_round_trip_mode_in_swc_instance_ref(self):
         iref = self._build_swc_iref()
 
-        element = ET.Element("MODE-IN-SWC-INSTANCE-REF")
-        ARXMLWriterR4_0_3().writeModeInSwcInstanceRef(element, iref)
+        parent_2 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeModeInSwcInstanceRef(parent_2, iref)
+        element = parent_2.find("MODE-IN-SWC-INSTANCE-REF")
+        assert element is not None
 
         component_refs = element.findall("CONTEXT-COMPONENT-REF")
         assert len(component_refs) == 2
@@ -100,16 +104,20 @@ class TestWriteTimingInstanceRefs:
     def test_write_mode_in_swc_base_ref_has_no_xml_element(self):
         iref = self._build_swc_iref()
 
-        element = ET.Element("MODE-IN-SWC-INSTANCE-REF")
-        ARXMLWriterR4_0_3().writeModeInSwcInstanceRef(element, iref)
+        parent_3 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeModeInSwcInstanceRef(parent_3, iref)
+        element = parent_3.find("MODE-IN-SWC-INSTANCE-REF")
+        assert element is not None
         assert len(element.findall("*")) == 5
         assert element.find("BASE-REF") is None
 
     def test_write_mode_in_swc_xsd_element_order(self):
         iref = self._build_swc_iref()
 
-        element = ET.Element("MODE-IN-SWC-INSTANCE-REF")
-        ARXMLWriterR4_0_3().writeModeInSwcInstanceRef(element, iref)
+        parent_4 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeModeInSwcInstanceRef(parent_4, iref)
+        element = parent_4.find("MODE-IN-SWC-INSTANCE-REF")
+        assert element is not None
         assert [child.tag for child in element] == [
             "CONTEXT-COMPONENT-REF",
             "CONTEXT-COMPONENT-REF",
@@ -127,8 +135,10 @@ class TestWriteTimingInstanceRefs:
     def test_write_mode_in_swc_empty(self):
         iref = ModeInSwcInstanceRef()
 
-        element = ET.Element("MODE-IN-SWC-INSTANCE-REF")
-        ARXMLWriterR4_0_3().writeModeInSwcInstanceRef(element, iref)
+        parent_5 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeModeInSwcInstanceRef(parent_5, iref)
+        element = parent_5.find("MODE-IN-SWC-INSTANCE-REF")
+        assert element is not None
         assert len(element.findall("*")) == 0
         assert element.find("BASE-REF") is None
 
@@ -146,8 +156,10 @@ class TestWriteTimingInstanceRefs:
         swc_iref = self._build_swc_iref()
         instance.setModeInstance(swc_iref)
 
-        element = ET.Element("TIMING-MODE-INSTANCE")
-        ARXMLWriterR4_0_3().writeTimingModeInstance(element, instance)
+        parent_6 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTimingModeInstance(parent_6, instance)
+        element = parent_6.find("TIMING-MODE-INSTANCE")
+        assert element is not None
         mode_instance_tag = element.find("MODE-INSTANCE")
         assert mode_instance_tag is not None
         assert mode_instance_tag.find("MODE-IN-SWC-INSTANCE-REF") is not None
@@ -167,8 +179,10 @@ class TestWriteTimingInstanceRefs:
         bsw_iref = self._build_bsw_iref()
         instance.setModeInstance(bsw_iref)
 
-        element = ET.Element("TIMING-MODE-INSTANCE")
-        ARXMLWriterR4_0_3().writeTimingModeInstance(element, instance)
+        parent_7 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTimingModeInstance(parent_7, instance)
+        element = parent_7.find("TIMING-MODE-INSTANCE")
+        assert element is not None
         mode_instance_tag = element.find("MODE-INSTANCE")
         assert mode_instance_tag is not None
         assert mode_instance_tag.find("MODE-IN-BSW-INSTANCE-REF") is not None
@@ -186,8 +200,10 @@ class TestWriteTimingInstanceRefs:
         parent = self._parent()
         instance = TimingModeInstance(parent, "ModeInstance1")
 
-        element = ET.Element("TIMING-MODE-INSTANCE")
-        ARXMLWriterR4_0_3().writeTimingModeInstance(element, instance)
+        parent_8 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTimingModeInstance(parent_8, instance)
+        element = parent_8.find("TIMING-MODE-INSTANCE")
+        assert element is not None
         assert element.find("MODE-INSTANCE") is None
         assert element.find("SHORT-NAME").text == "ModeInstance1"
 
@@ -291,8 +307,10 @@ class TestWriteAutosarOperationArgumentInstance:
         iref.setTargetDataPrototypeRef(RefType().setValue("/Pkg/DP").setDest("DATA-PROTOTYPE"))
         instance.setOperationArgumentInstanceIRef(iref)
 
-        element = ET.Element("AUTOSAR-OPERATION-ARGUMENT-INSTANCE")
-        ARXMLWriterR4_0_3().writeAutosarOperationArgumentInstance(element, instance)
+        parent_9 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeAutosarOperationArgumentInstance(parent_9, instance)
+        element = parent_9.find("AUTOSAR-OPERATION-ARGUMENT-INSTANCE")
+        assert element is not None
         iref_tag = element.find("OPERATION-ARGUMENT-INSTANCE-IREF")
         assert iref_tag is not None
         assert iref_tag.find("CONTEXT-COMPONENT-REF").text == "/Pkg/SwcProto"
@@ -314,8 +332,10 @@ class TestWriteAutosarOperationArgumentInstance:
         parent = self._parent()
         instance = AutosarOperationArgumentInstance(parent, "Arg1")
 
-        element = ET.Element("AUTOSAR-OPERATION-ARGUMENT-INSTANCE")
-        ARXMLWriterR4_0_3().writeAutosarOperationArgumentInstance(element, instance)
+        parent_10 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeAutosarOperationArgumentInstance(parent_10, instance)
+        element = parent_10.find("AUTOSAR-OPERATION-ARGUMENT-INSTANCE")
+        assert element is not None
         assert element.find("OPERATION-ARGUMENT-INSTANCE-IREF") is None
 
 
@@ -335,8 +355,10 @@ class TestWriteAutosarVariableInstance:
         iref.setTargetDataPrototypeRef(RefType().setValue("/Pkg/DP").setDest("DATA-PROTOTYPE"))
         instance.setVariableInstanceIRef(iref)
 
-        element = ET.Element("AUTOSAR-VARIABLE-INSTANCE")
-        ARXMLWriterR4_0_3().writeAutosarVariableInstance(element, instance)
+        parent_11 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeAutosarVariableInstance(parent_11, instance)
+        element = parent_11.find("AUTOSAR-VARIABLE-INSTANCE")
+        assert element is not None
         iref_tag = element.find("VARIABLE-INSTANCE-IREF")
         assert iref_tag is not None
         assert iref_tag.find("CONTEXT-COMPONENT-REF").text == "/Pkg/SwcProto"
@@ -358,8 +380,10 @@ class TestWriteAutosarVariableInstance:
         parent = self._parent()
         instance = AutosarVariableInstance(parent, "Var1")
 
-        element = ET.Element("AUTOSAR-VARIABLE-INSTANCE")
-        ARXMLWriterR4_0_3().writeAutosarVariableInstance(element, instance)
+        parent_12 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeAutosarVariableInstance(parent_12, instance)
+        element = parent_12.find("AUTOSAR-VARIABLE-INSTANCE")
+        assert element is not None
         assert element.find("VARIABLE-INSTANCE-IREF") is None
 
 

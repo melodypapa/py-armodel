@@ -290,8 +290,10 @@ class TestWriteBuildActionIoElement:
         obj.setModelObjectReference(model_reference)
         obj.addSdg(Sdg())
 
-        element = ET.Element("BUILD-ACTION-IO-ELEMENT")
-        writer.writeBuildActionIoElement(element, obj)
+        parent = ET.Element("PARENT")
+        writer.writeBuildActionIoElement(parent, obj)
+        element = parent.find("BUILD-ACTION-IO-ELEMENT")
+        assert element is not None
 
         children = [child.tag for child in element]
         assert children == ["CATEGORY", "SDGS", "ECUC-DEFINITION-REF", "ENGINEERING-OBJECT", "MODEL-OBJECT-REFERENCE", "ROLE"]
@@ -306,8 +308,10 @@ class TestWriteBuildActionIoElement:
 
     def test_write_empty_element(self):
         writer = ARXMLWriterR4_0_3()
-        element = ET.Element("BUILD-ACTION-IO-ELEMENT")
-        writer.writeBuildActionIoElement(element, BuildActionIoElement())
+        parent_2 = ET.Element("PARENT")
+        writer.writeBuildActionIoElement(parent_2, BuildActionIoElement())
+        element = parent_2.find("BUILD-ACTION-IO-ELEMENT")
+        assert element is not None
 
         assert list(element) == []
 
@@ -337,8 +341,10 @@ class TestBuildActionIoElementRoundTrip:
         obj.setChecksum(String().setValue("checksum"))
         obj.addSdg(_sdg("FIRST", "ROLE", "PROCESSOR"))
 
-        element = ET.Element("BUILD-ACTION-IO-ELEMENT")
-        writer.writeBuildActionIoElement(element, obj)
+        parent_3 = ET.Element("PARENT")
+        writer.writeBuildActionIoElement(parent_3, obj)
+        element = parent_3.find("BUILD-ACTION-IO-ELEMENT")
+        assert element is not None
 
         reloaded_element = _namespaced_wrap(element)
         AUTOSAR.getInstance().new()
@@ -365,8 +371,10 @@ class TestBuildActionIoElementRoundTrip:
     def test_round_trip_empty_element_omits_wrappers(self):
         writer = ARXMLWriterR4_0_3()
         parser = ARXMLParser(options={"warning": True})
-        element = ET.Element("BUILD-ACTION-IO-ELEMENT")
-        writer.writeBuildActionIoElement(element, BuildActionIoElement())
+        parent_4 = ET.Element("PARENT")
+        writer.writeBuildActionIoElement(parent_4, BuildActionIoElement())
+        element = parent_4.find("BUILD-ACTION-IO-ELEMENT")
+        assert element is not None
         serialized = ET.tostring(element, encoding="unicode")
 
         assert "SDGS" not in serialized
@@ -486,8 +494,10 @@ class TestWriteBuildActionEnvironment:
         environment.addSdg(_sdg("FIRST", "ROLE", "PROCESSOR"))
         environment.addSdg(_sdg("SECOND", "ROLE", "LINKER"))
 
-        element = ET.Element("BUILD-ACTION-ENVIRONMENT")
-        writer.writeBuildActionEnvironment(element, environment)
+        parent_5 = ET.Element("PARENT")
+        writer.writeBuildActionEnvironment(parent_5, environment)
+        element = parent_5.find("BUILD-ACTION-ENVIRONMENT")
+        assert element is not None
 
         assert element.find("SHORT-NAME").text == "Environment"
         assert element.find("CATEGORY").text == "BUILD"
@@ -505,8 +515,10 @@ class TestWriteBuildActionEnvironment:
         variation_point.setShortLabel(Identifier().setValue("VP_ENV"))
         environment.setVariationPoint(variation_point)
 
-        element = ET.Element("BUILD-ACTION-ENVIRONMENT")
-        writer.writeBuildActionEnvironment(element, environment)
+        parent_6 = ET.Element("PARENT")
+        writer.writeBuildActionEnvironment(parent_6, environment)
+        element = parent_6.find("BUILD-ACTION-ENVIRONMENT")
+        assert element is not None
 
         children = [child.tag for child in element]
         assert children.index("SDGS") < children.index("VARIATION-POINT")
@@ -516,8 +528,10 @@ class TestWriteBuildActionEnvironment:
         writer = ARXMLWriterR4_0_3()
         environment = BuildActionEnvironment(AUTOSAR.getInstance(), "Environment")
 
-        element = ET.Element("BUILD-ACTION-ENVIRONMENT")
-        writer.writeBuildActionEnvironment(element, environment)
+        parent_7 = ET.Element("PARENT")
+        writer.writeBuildActionEnvironment(parent_7, environment)
+        element = parent_7.find("BUILD-ACTION-ENVIRONMENT")
+        assert element is not None
 
         assert element.find("SDGS") is None
 
@@ -535,8 +549,10 @@ class TestBuildActionEnvironmentRoundTrip:
         environment.setUuid(uuid)
         environment.addSdg(_sdg("FIRST", "ROLE", "PROCESSOR"))
 
-        element = ET.Element("BUILD-ACTION-ENVIRONMENT")
-        writer.writeBuildActionEnvironment(element, environment)
+        parent_8 = ET.Element("PARENT")
+        writer.writeBuildActionEnvironment(parent_8, environment)
+        element = parent_8.find("BUILD-ACTION-ENVIRONMENT")
+        assert element is not None
 
         reloaded_element = _namespaced_wrap(element)
         AUTOSAR.getInstance().new()
@@ -559,8 +575,10 @@ class TestBuildActionEnvironmentRoundTrip:
         variation_point.setShortLabel(Identifier().setValue("VP_ENV"))
         environment.setVariationPoint(variation_point)
 
-        element = ET.Element("BUILD-ACTION-ENVIRONMENT")
-        writer.writeBuildActionEnvironment(element, environment)
+        parent_9 = ET.Element("PARENT")
+        writer.writeBuildActionEnvironment(parent_9, environment)
+        element = parent_9.find("BUILD-ACTION-ENVIRONMENT")
+        assert element is not None
 
         AUTOSAR.getInstance().new()
         reloaded = BuildActionEnvironment(AUTOSAR.getInstance(), "Environment")
@@ -574,8 +592,10 @@ class TestBuildActionEnvironmentRoundTrip:
         parser = ARXMLParser(options={"warning": True})
         environment = BuildActionEnvironment(AUTOSAR.getInstance(), "Environment")
 
-        element = ET.Element("BUILD-ACTION-ENVIRONMENT")
-        writer.writeBuildActionEnvironment(element, environment)
+        parent_10 = ET.Element("PARENT")
+        writer.writeBuildActionEnvironment(parent_10, environment)
+        element = parent_10.find("BUILD-ACTION-ENVIRONMENT")
+        assert element is not None
         serialized = ET.tostring(element, encoding="unicode")
 
         assert "SDGS" not in serialized
@@ -615,8 +635,10 @@ class TestWriteBuildAction:
         action.addModifiedData(_io_element("modified_one"))
         action.setRequiredEnvironmentRef(_ref("/Environment"))
 
-        element = ET.Element("BUILD-ACTION")
-        writer.writeBuildAction(element, action)
+        parent_11 = ET.Element("PARENT")
+        writer.writeBuildAction(parent_11, action)
+        element = parent_11.find("BUILD-ACTION")
+        assert element is not None
 
         predecessors = element.findall("PREDECESSOR-ACTION-REFS/PREDECESSOR-ACTION-REF")
         assert [ref.text for ref in predecessors] == ["/first", "/second"]
@@ -634,8 +656,10 @@ class TestWriteBuildAction:
         writer = ARXMLWriterR4_0_3()
         action = BuildAction(AUTOSAR.getInstance(), "Action")
 
-        element = ET.Element("BUILD-ACTION")
-        writer.writeBuildAction(element, action)
+        parent_12 = ET.Element("PARENT")
+        writer.writeBuildAction(parent_12, action)
+        element = parent_12.find("BUILD-ACTION")
+        assert element is not None
         serialized = ET.tostring(element, encoding="unicode")
 
         assert "PREDECESSOR-ACTION-REFS" not in serialized
@@ -660,8 +684,10 @@ class TestBuildActionRoundTrip:
         action.addModifiedData(_io_element("modified_one"))
         action.setRequiredEnvironmentRef(_ref("/Environment"))
 
-        element = ET.Element("BUILD-ACTION")
-        writer.writeBuildAction(element, action)
+        parent_13 = ET.Element("PARENT")
+        writer.writeBuildAction(parent_13, action)
+        element = parent_13.find("BUILD-ACTION")
+        assert element is not None
 
         reloaded_element = _namespaced_wrap(element)
         AUTOSAR.getInstance().new()
@@ -680,8 +706,10 @@ class TestBuildActionRoundTrip:
         parser = ARXMLParser(options={"warning": True})
         action = BuildAction(AUTOSAR.getInstance(), "Action")
 
-        element = ET.Element("BUILD-ACTION")
-        writer.writeBuildAction(element, action)
+        parent_14 = ET.Element("PARENT")
+        writer.writeBuildAction(parent_14, action)
+        element = parent_14.find("BUILD-ACTION")
+        assert element is not None
         serialized = ET.tostring(element, encoding="unicode")
 
         assert "PREDECESSOR-ACTION-REFS" not in serialized

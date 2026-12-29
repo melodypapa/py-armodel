@@ -93,8 +93,10 @@ def _full_connector():
 
 
 def _write_connector(connector):
-    element = ET.Element("USER-DEFINED-COMMUNICATION-CONNECTOR")
-    ARXMLWriterR4_0_3().writeUserDefinedCommunicationConnector(element, connector)
+    parent = ET.Element("PARENT")
+    ARXMLWriterR4_0_3().writeUserDefinedCommunicationConnector(parent, connector)
+    element = parent.find("USER-DEFINED-COMMUNICATION-CONNECTOR")
+    assert element is not None
     return element
 
 
