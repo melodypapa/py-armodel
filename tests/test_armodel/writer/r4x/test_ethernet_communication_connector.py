@@ -76,31 +76,37 @@ class TestWriteEthernetCommunicationConnector:
     def test_write_all_fields(self, writer):
         parent = ET.Element("PARENT")
         writer.writeEthernetCommunicationConnector(parent, _full_connector())
+        element = parent.find("ETHERNET-COMMUNICATION-CONNECTOR")
+        assert element is not None
 
-        assert parent.find("ETH-IP-PROPS-REF").text == "/Ecu/EthIpProps/IP1"
-        assert parent.find("MAXIMUM-TRANSMISSION-UNIT").text == "1500"
-        assert parent.find("NEIGHBOR-CACHE-SIZE").text == "50"
-        assert parent.find("PATH-MTU-ENABLED").text == "true"
-        assert float(parent.find("PATH-MTU-TIMEOUT").text) == 30.0
+        assert element.find("ETH-IP-PROPS-REF").text == "/Ecu/EthIpProps/IP1"
+        assert element.find("MAXIMUM-TRANSMISSION-UNIT").text == "1500"
+        assert element.find("NEIGHBOR-CACHE-SIZE").text == "50"
+        assert element.find("PATH-MTU-ENABLED").text == "true"
+        assert float(element.find("PATH-MTU-TIMEOUT").text) == 30.0
 
     def test_write_empty_fields_omits_optional_tags(self, writer):
         parent = ET.Element("PARENT")
         writer.writeEthernetCommunicationConnector(parent, EthernetCommunicationConnector(MockParent(), "Empty"))
-        assert parent.find("ETH-IP-PROPS-REF") is None
-        assert parent.find("MAXIMUM-TRANSMISSION-UNIT") is None
-        assert parent.find("NEIGHBOR-CACHE-SIZE") is None
-        assert parent.find("PATH-MTU-ENABLED") is None
-        assert parent.find("PATH-MTU-TIMEOUT") is None
+        element = parent.find("ETHERNET-COMMUNICATION-CONNECTOR")
+        assert element is not None
+        assert element.find("ETH-IP-PROPS-REF") is None
+        assert element.find("MAXIMUM-TRANSMISSION-UNIT") is None
+        assert element.find("NEIGHBOR-CACHE-SIZE") is None
+        assert element.find("PATH-MTU-ENABLED") is None
+        assert element.find("PATH-MTU-TIMEOUT") is None
 
 
 class TestEthernetCommunicationConnectorRoundTrip:
     def test_round_trip_preserves_all_values(self, writer, parser, tmp_path):
         parent = ET.Element("PARENT")
         writer.writeEthernetCommunicationConnector(parent, _full_connector())
+        element = parent.find("ETHERNET-COMMUNICATION-CONNECTOR")
+        assert element is not None
 
         out_file = str(tmp_path / "ecc_conn.arxml")
         with open(out_file, "w", encoding="utf-8") as f:
-            inner = ET.tostring(parent).decode("utf-8")
+            inner = ET.tostring(element).decode("utf-8")
             f.write("<AUTOSAR xmlns='%s'>%s</AUTOSAR>" % (NS, inner))
 
         tree = ET.parse(out_file)

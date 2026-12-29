@@ -64,8 +64,10 @@ class TestWriteBinaryManifestProvideResource:
         BINARY-MANIFEST-PROVIDE-RESOURCE group order (AUTOSAR_00052.xsd l.8812:
         NUMBER-OF-NOTIFIER-SETS, SUPPORTS-MULTIPLE-NOTIFIER-SETS).
         """
-        element = ET.Element("BINARY-MANIFEST-PROVIDE-RESOURCE")
-        writer.writeBinaryManifestProvideResource(element, _new_provide_resource())
+        parent = ET.Element("PARENT")
+        writer.writeBinaryManifestProvideResource(parent, _new_provide_resource())
+        element = parent.find("BINARY-MANIFEST-PROVIDE-RESOURCE")
+        assert element is not None
 
         assert [child.tag for child in element] == [
             "SHORT-NAME",
@@ -86,8 +88,10 @@ class TestWriteBinaryManifestProvideResource:
         A provide resource without members emits only the SHORT-NAME: no ITEMS wrapper and no
         optional attribute elements.
         """
-        element = ET.Element("BINARY-MANIFEST-PROVIDE-RESOURCE")
-        writer.writeBinaryManifestProvideResource(element, BinaryManifestProvideResource(AUTOSAR.getInstance(), "ProvideRes2"))
+        parent_2 = ET.Element("PARENT")
+        writer.writeBinaryManifestProvideResource(parent_2, BinaryManifestProvideResource(AUTOSAR.getInstance(), "ProvideRes2"))
+        element = parent_2.find("BINARY-MANIFEST-PROVIDE-RESOURCE")
+        assert element is not None
 
         assert [child.tag for child in element] == ["SHORT-NAME"]
 
@@ -102,8 +106,7 @@ class TestBinaryManifestProvideResourceRoundTrip:
         provide_resource = _new_provide_resource()
 
         parent = ET.Element("PARENT")
-        provide_resource_element = ET.SubElement(parent, "BINARY-MANIFEST-PROVIDE-RESOURCE")
-        writer.writeBinaryManifestProvideResource(provide_resource_element, provide_resource)
+        writer.writeBinaryManifestProvideResource(parent, provide_resource)
         xml = ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1)
         root = ET.fromstring(xml)
 
@@ -116,8 +119,10 @@ class TestBinaryManifestProvideResourceRoundTrip:
         An empty wrapper case: a provide resource without items emits no ITEMS wrapper, and an
         element without members re-parses to unset state and an empty list.
         """
-        element = ET.Element("BINARY-MANIFEST-PROVIDE-RESOURCE")
-        writer.writeBinaryManifestProvideResource(element, BinaryManifestProvideResource(AUTOSAR.getInstance(), "ProvideRes2"))
+        parent_3 = ET.Element("PARENT")
+        writer.writeBinaryManifestProvideResource(parent_3, BinaryManifestProvideResource(AUTOSAR.getInstance(), "ProvideRes2"))
+        element = parent_3.find("BINARY-MANIFEST-PROVIDE-RESOURCE")
+        assert element is not None
         assert element.find("ITEMS") is None
         xml = ET.tostring(element).decode("utf-8").replace("<BINARY-MANIFEST-PROVIDE-RESOURCE>", "<BINARY-MANIFEST-PROVIDE-RESOURCE xmlns='%s'>" % NS, 1)
         parsed_element = ET.fromstring(xml)

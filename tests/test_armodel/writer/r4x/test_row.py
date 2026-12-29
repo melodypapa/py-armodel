@@ -17,9 +17,11 @@ class TestRow:
         row.setRowsep(TableSeparatorString().setValue("1"))
         row.setValign(ValignEnum().setValue(ValignEnum.MIDDLE))
         row.addEntry(Entry()).addEntry(Entry())
-        element = ET.Element("ROW")
+        parent = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().writeRow(element, row)
+        ARXMLWriterR4_0_3().writeRow(parent, row)
+        element = parent.find("ROW")
+        assert element is not None
 
         assert element.attrib["S"] == "checksum"
         assert element.attrib["T"] == "timestamp"
@@ -30,9 +32,11 @@ class TestRow:
         assert [child.tag for child in element] == ["ENTRY", "ENTRY"]
 
     def test_write_row_without_optional_content(self):
-        element = ET.Element("ROW")
+        parent_2 = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().writeRow(element, Row())
+        ARXMLWriterR4_0_3().writeRow(parent_2, Row())
+        element = parent_2.find("ROW")
+        assert element is not None
 
         assert element.attrib == {}
         assert list(element) == []

@@ -46,9 +46,10 @@ class TestWriteBlueprintMapping:
         derived_ref.setValue("/Pkg/Derived")
         mapping.setDerivedObjectRef(derived_ref)
 
-        mapping_tag = ET.SubElement(element, "BLUEPRINT-MAPPING")
-        writer.writeBlueprintMapping(mapping_tag, mapping)
+        writer.writeBlueprintMapping(element, mapping)
 
+        mapping_tag = element.find("BLUEPRINT-MAPPING")
+        assert mapping_tag is not None
         assert [child.tag for child in mapping_tag] == ["BLUEPRINT-REF", "DERIVED-OBJECT-REF"]
         blueprint_tag = mapping_tag.find("BLUEPRINT-REF")
         assert blueprint_tag.attrib["DEST"] == "ECUC-MODULE-DEF"
@@ -62,9 +63,10 @@ class TestWriteBlueprintMapping:
         writer = _make_writer()
         element = ET.Element("BLUEPRINT-MAPS")
 
-        mapping_tag = ET.SubElement(element, "BLUEPRINT-MAPPING")
-        writer.writeBlueprintMapping(mapping_tag, BlueprintMapping())
+        writer.writeBlueprintMapping(element, BlueprintMapping())
 
+        mapping_tag = element.find("BLUEPRINT-MAPPING")
+        assert mapping_tag is not None
         assert list(mapping_tag) == []
 
     def test_round_trip_with_refs(self):

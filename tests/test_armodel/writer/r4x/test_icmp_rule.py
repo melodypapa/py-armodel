@@ -72,8 +72,10 @@ class TestWriteIcmpRule:
         icmp_rule.setCode(_pos_int(3))
         icmp_rule.setType(_pos_int(8))
 
-        element = ET.Element("ICMP-RULE")
-        writer.writeIcmpRule(element, icmp_rule)
+        parent = ET.Element("PARENT")
+        writer.writeIcmpRule(parent, icmp_rule)
+        element = parent.find("ICMP-RULE")
+        assert element is not None
 
         assert [child.tag for child in element] == ["CHECKSUM-VERIFICATION", "CODE", "TYPE"]
         assert element.find("CHECKSUM-VERIFICATION").text == "true"
@@ -84,8 +86,10 @@ class TestWriteIcmpRule:
         icmp_rule = IcmpRule()
         icmp_rule.setCode(_pos_int(0))
 
-        element = ET.Element("ICMP-RULE")
-        writer.writeIcmpRule(element, icmp_rule)
+        parent_2 = ET.Element("PARENT")
+        writer.writeIcmpRule(parent_2, icmp_rule)
+        element = parent_2.find("ICMP-RULE")
+        assert element is not None
 
         assert [child.tag for child in element] == ["CODE"]
         assert element.find("CODE").text == "0"
@@ -96,8 +100,10 @@ class TestWriteIcmpRule:
         icmp_rule.setCode(_pos_int(3))
         icmp_rule.setType(_pos_int(8))
 
-        element = ET.Element("ICMP-RULE")
-        writer.writeIcmpRule(element, icmp_rule)
+        parent_3 = ET.Element("PARENT")
+        writer.writeIcmpRule(parent_3, icmp_rule)
+        element = parent_3.find("ICMP-RULE")
+        assert element is not None
 
         inner = ET.tostring(element).decode("utf-8")
         parsed = ET.fromstring(f"<WRAP xmlns='{QNS}'>{inner}</WRAP>")[0]

@@ -44,8 +44,10 @@ def _full_port_range() -> StreamFilterPortRange:
 
 
 def _write(port_range):
-    element = ET.Element("STREAM-FILTER-PORT-RANGE")
-    ARXMLWriterR4_0_3().writeStreamFilterPortRange(element, port_range)
+    parent = ET.Element("PARENT")
+    ARXMLWriterR4_0_3().writeStreamFilterPortRange(parent, port_range)
+    element = parent.find("STREAM-FILTER-PORT-RANGE")
+    assert element is not None
     return element
 
 

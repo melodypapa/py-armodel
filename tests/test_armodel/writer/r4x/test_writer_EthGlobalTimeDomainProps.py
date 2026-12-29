@@ -77,8 +77,10 @@ class TestWriteEthGlobalTimeDomainProps:
         Table 9.14 elements in the XSD ETH-GLOBAL-TIME-DOMAIN-PROPS group order; the two wrapper
         elements are emitted only when non-empty.
         """
-        element = ET.Element("ETH-GLOBAL-TIME-DOMAIN-PROPS")
-        writer.writeEthGlobalTimeDomainProps(element, _new_props())
+        parent = ET.Element("PARENT")
+        writer.writeEthGlobalTimeDomainProps(parent, _new_props())
+        element = parent.find("ETH-GLOBAL-TIME-DOMAIN-PROPS")
+        assert element is not None
 
         assert element.attrib["S"] == "11"
         assert [child.tag for child in element] == [
@@ -104,8 +106,10 @@ class TestWriteEthGlobalTimeDomainProps:
         """
         With no attribute content, no wrapper elements are emitted.
         """
-        element = ET.Element("ETH-GLOBAL-TIME-DOMAIN-PROPS")
-        writer.writeEthGlobalTimeDomainProps(element, EthGlobalTimeDomainProps())
+        parent_2 = ET.Element("PARENT")
+        writer.writeEthGlobalTimeDomainProps(parent_2, EthGlobalTimeDomainProps())
+        element = parent_2.find("ETH-GLOBAL-TIME-DOMAIN-PROPS")
+        assert element is not None
 
         assert len(element) == 0
 
@@ -116,8 +120,10 @@ class TestEthGlobalTimeDomainPropsRoundTrip:
         Write -> serialize -> parse keeps the variation point and every Table 9.14 field value,
         including the aggregated CRC flags and managed coupling port one level down.
         """
-        element = ET.Element("ETH-GLOBAL-TIME-DOMAIN-PROPS")
-        writer.writeEthGlobalTimeDomainProps(element, _new_props())
+        parent_3 = ET.Element("PARENT")
+        writer.writeEthGlobalTimeDomainProps(parent_3, _new_props())
+        element = parent_3.find("ETH-GLOBAL-TIME-DOMAIN-PROPS")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
@@ -149,8 +155,10 @@ class TestEthGlobalTimeDomainPropsRoundTrip:
         props = EthGlobalTimeDomainProps()
         props.setMessageCompliance(EthGlobalTimeMessageFormatEnum().setValue(EthGlobalTimeMessageFormatEnum.IEEE802_1AS_AUTOSAR))
 
-        element = ET.Element("ETH-GLOBAL-TIME-DOMAIN-PROPS")
-        writer.writeEthGlobalTimeDomainProps(element, props)
+        parent_4 = ET.Element("PARENT")
+        writer.writeEthGlobalTimeDomainProps(parent_4, props)
+        element = parent_4.find("ETH-GLOBAL-TIME-DOMAIN-PROPS")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         assert "DATA-ID-LISTS" not in xml

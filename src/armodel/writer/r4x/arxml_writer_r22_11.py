@@ -70,10 +70,11 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
           - R22-11, R23-11, R24-11, R25-11, R26-11
         """
         if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalBooleanValue(element, "CHECKSUM-VERIFICATION", rule.getChecksumVerification())
-            self.setChildElementOptionalPositiveInteger(element, "CODE", rule.getCode())
-            self.setChildElementOptionalPositiveInteger(element, "TYPE", rule.getType())
+            child_element = ET.SubElement(element, "ICMP-RULE")
+            self.writeARObject(child_element, rule)
+            self.setChildElementOptionalBooleanValue(child_element, "CHECKSUM-VERIFICATION", rule.getChecksumVerification())
+            self.setChildElementOptionalPositiveInteger(child_element, "CODE", rule.getCode())
+            self.setChildElementOptionalPositiveInteger(child_element, "TYPE", rule.getType())
 
     def writeIpv4Rule(self, element: ET.Element, rule: Optional[Ipv4Rule]):
         """
@@ -81,24 +82,24 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
           - R22-11, R23-11, R24-11, R25-11, R26-11
         """
         if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalBooleanValue(element, "CHECKSUM-VERIFICATION", rule.getChecksumVerification())
-            self.setChildElementOptionalLiteral(element, "DESTINATION-IP-ADDRESS", rule.getDestinationIpAddress())
-            self.setChildElementOptionalLiteral(element, "DESTINATION-NETWORK-MASK", rule.getDestinationNetworkMask())
-            self.setChildElementOptionalPositiveInteger(element, "DIFFERENTIATED-SERVICE-CODE-POINT", rule.getDifferentiatedServiceCodePoint())
-            self.setChildElementOptionalBooleanValue(element, "DO-NOT-FRAGMENT", rule.getDoNotFragment())
-            self.setChildElementOptionalPositiveInteger(element, "EXPLICIT-CONGESTION-NOTIFICATION", rule.getExplicitCongestionNotification())
+            child_element = ET.SubElement(element, "IPV-4-RULE")
+            self.writeARObject(child_element, rule)
+            self.setChildElementOptionalBooleanValue(child_element, "CHECKSUM-VERIFICATION", rule.getChecksumVerification())
+            self.setChildElementOptionalLiteral(child_element, "DESTINATION-IP-ADDRESS", rule.getDestinationIpAddress())
+            self.setChildElementOptionalLiteral(child_element, "DESTINATION-NETWORK-MASK", rule.getDestinationNetworkMask())
+            self.setChildElementOptionalPositiveInteger(child_element, "DIFFERENTIATED-SERVICE-CODE-POINT", rule.getDifferentiatedServiceCodePoint())
+            self.setChildElementOptionalBooleanValue(child_element, "DO-NOT-FRAGMENT", rule.getDoNotFragment())
+            self.setChildElementOptionalPositiveInteger(child_element, "EXPLICIT-CONGESTION-NOTIFICATION", rule.getExplicitCongestionNotification())
             icmpRule_value = rule.getIcmpRule()
             if icmpRule_value is not None:
-                icmp_rule_tag = ET.SubElement(element, "ICMP-RULE")
-                self.writeIcmpRule(icmp_rule_tag, icmpRule_value)
-            self.setChildElementOptionalPositiveInteger(element, "INTERNET-HEADER-LENGTH", rule.getInternetHeaderLength())
-            self.setChildElementOptionalBooleanValue(element, "MORE-FRAGMENTS", rule.getMoreFragments())
-            self.setChildElementOptionalPositiveInteger(element, "PROTOCOL", rule.getProtocol())
-            self.setChildElementOptionalLiteral(element, "SOURCE-IP-ADDRESS", rule.getSourceIpAddress())
-            self.setChildElementOptionalLiteral(element, "SOURCE-NETWORK-MASK", rule.getSourceNetworkMask())
-            self.setChildElementOptionalPositiveInteger(element, "TTL-MAX", rule.getTtlMax())
-            self.setChildElementOptionalPositiveInteger(element, "TTL-MIN", rule.getTtlMin())
+                self.writeIcmpRule(child_element, icmpRule_value)
+            self.setChildElementOptionalPositiveInteger(child_element, "INTERNET-HEADER-LENGTH", rule.getInternetHeaderLength())
+            self.setChildElementOptionalBooleanValue(child_element, "MORE-FRAGMENTS", rule.getMoreFragments())
+            self.setChildElementOptionalPositiveInteger(child_element, "PROTOCOL", rule.getProtocol())
+            self.setChildElementOptionalLiteral(child_element, "SOURCE-IP-ADDRESS", rule.getSourceIpAddress())
+            self.setChildElementOptionalLiteral(child_element, "SOURCE-NETWORK-MASK", rule.getSourceNetworkMask())
+            self.setChildElementOptionalPositiveInteger(child_element, "TTL-MAX", rule.getTtlMax())
+            self.setChildElementOptionalPositiveInteger(child_element, "TTL-MIN", rule.getTtlMin())
 
     def writeIpv6Rule(self, element: ET.Element, rule: Optional[Ipv6Rule]):
         """
@@ -106,19 +107,19 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
           - R22-11, R23-11, R24-11, R25-11, R26-11
         """
         if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalLiteral(element, "DESTINATION-IP-ADDRESS", rule.getDestinationIpAddress())
-            self.setChildElementOptionalLiteral(element, "DESTINATION-NETWORK-MASK", rule.getDestinationNetworkMask())
-            self.setChildElementOptionalPositiveInteger(element, "FLOW-LABEL", rule.getFlowLabel())
-            self.setChildElementOptionalPositiveInteger(element, "HOP-LIMIT", rule.getHopLimit())
+            child_element = ET.SubElement(element, "IPV-6-RULE")
+            self.writeARObject(child_element, rule)
+            self.setChildElementOptionalLiteral(child_element, "DESTINATION-IP-ADDRESS", rule.getDestinationIpAddress())
+            self.setChildElementOptionalLiteral(child_element, "DESTINATION-NETWORK-MASK", rule.getDestinationNetworkMask())
+            self.setChildElementOptionalPositiveInteger(child_element, "FLOW-LABEL", rule.getFlowLabel())
+            self.setChildElementOptionalPositiveInteger(child_element, "HOP-LIMIT", rule.getHopLimit())
             icmpRule_value = rule.getIcmpRule()
             if icmpRule_value is not None:
-                icmp_rule_tag = ET.SubElement(element, "ICMP-RULE")
-                self.writeIcmpRule(icmp_rule_tag, icmpRule_value)
-            self.setChildElementOptionalPositiveInteger(element, "NEXT-HEADER", rule.getNextHeader())
-            self.setChildElementOptionalLiteral(element, "SOURCE-IP-ADDRESS", rule.getSourceIpAddress())
-            self.setChildElementOptionalLiteral(element, "SOURCE-NETWORK-MASK", rule.getSourceNetworkMask())
-            self.setChildElementOptionalPositiveInteger(element, "TRAFFIC-CLASS", rule.getTrafficClass())
+                self.writeIcmpRule(child_element, icmpRule_value)
+            self.setChildElementOptionalPositiveInteger(child_element, "NEXT-HEADER", rule.getNextHeader())
+            self.setChildElementOptionalLiteral(child_element, "SOURCE-IP-ADDRESS", rule.getSourceIpAddress())
+            self.setChildElementOptionalLiteral(child_element, "SOURCE-NETWORK-MASK", rule.getSourceNetworkMask())
+            self.setChildElementOptionalPositiveInteger(child_element, "TRAFFIC-CLASS", rule.getTrafficClass())
 
     def writeTransportLayerRule(self, element: ET.Element, rule: Optional[TransportLayerRule]):
         """
@@ -139,10 +140,11 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
           - R22-11, R23-11, R24-11, R25-11, R26-11
         """
         if rule is not None:
-            self.writeTransportLayerRule(element, rule)
-            self.setChildElementOptionalPositiveInteger(element, "NUMBER-OF-PARALLEL-TCP-SESSIONS", rule.getNumberOfParallelTcpSessions())
-            self.setChildElementOptionalBooleanValue(element, "STATE-MANAGEMENT-BASED-ON-TCP-FLAGS", rule.getStateManagementBasedOnTcpFlags())
-            self.setChildElementOptionalPositiveInteger(element, "TIMEOUT-CHECK", rule.getTimeoutCheck())
+            child_element = ET.SubElement(element, "TCP-RULE")
+            self.writeTransportLayerRule(child_element, rule)
+            self.setChildElementOptionalPositiveInteger(child_element, "NUMBER-OF-PARALLEL-TCP-SESSIONS", rule.getNumberOfParallelTcpSessions())
+            self.setChildElementOptionalBooleanValue(child_element, "STATE-MANAGEMENT-BASED-ON-TCP-FLAGS", rule.getStateManagementBasedOnTcpFlags())
+            self.setChildElementOptionalPositiveInteger(child_element, "TIMEOUT-CHECK", rule.getTimeoutCheck())
 
     def writeUdpRule(self, element: ET.Element, rule: Optional[UdpRule]):
         """
@@ -150,7 +152,8 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
           - R22-11, R23-11, R24-11, R25-11, R26-11
         """
         if rule is not None:
-            self.writeTransportLayerRule(element, rule)
+            child_element = ET.SubElement(element, "UDP-RULE")
+            self.writeTransportLayerRule(child_element, rule)
 
     def writeDataLinkLayerRule(self, element: ET.Element, rule: Optional[DataLinkLayerRule]):
         """
@@ -158,14 +161,15 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
           - R22-11, R23-11, R24-11, R25-11, R26-11
         """
         if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalMacAddressString(element, "DESTINATION-MAC-ADDRESS", rule.getDestinationMacAddress())
-            self.setChildElementOptionalMacAddressString(element, "DESTINATION-MAC-ADDRESS-MASK", rule.getDestinationMacAddressMask())
-            self.setChildElementOptionalPositiveInteger(element, "ETHER-TYPE", rule.getEtherType())
-            self.setChildElementOptionalMacAddressString(element, "SOURCE-MAC-ADDRESS", rule.getSourceMacAddress())
-            self.setChildElementOptionalMacAddressString(element, "SOURCE-MAC-ADDRESS-MASK", rule.getSourceMacAddressMask())
-            self.setChildElementOptionalPositiveInteger(element, "VLAN-ID", rule.getVlanId())
-            self.setChildElementOptionalPositiveInteger(element, "VLAN-PRIORITY", rule.getVlanPriority())
+            child_element = ET.SubElement(element, "DATA-LINK-LAYER-RULE")
+            self.writeARObject(child_element, rule)
+            self.setChildElementOptionalMacAddressString(child_element, "DESTINATION-MAC-ADDRESS", rule.getDestinationMacAddress())
+            self.setChildElementOptionalMacAddressString(child_element, "DESTINATION-MAC-ADDRESS-MASK", rule.getDestinationMacAddressMask())
+            self.setChildElementOptionalPositiveInteger(child_element, "ETHER-TYPE", rule.getEtherType())
+            self.setChildElementOptionalMacAddressString(child_element, "SOURCE-MAC-ADDRESS", rule.getSourceMacAddress())
+            self.setChildElementOptionalMacAddressString(child_element, "SOURCE-MAC-ADDRESS-MASK", rule.getSourceMacAddressMask())
+            self.setChildElementOptionalPositiveInteger(child_element, "VLAN-ID", rule.getVlanId())
+            self.setChildElementOptionalPositiveInteger(child_element, "VLAN-PRIORITY", rule.getVlanPriority())
 
     def writePayloadBytePatternRule(self, element: ET.Element, payload_rule: Optional[PayloadBytePatternRule]):
         """
@@ -173,13 +177,13 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
           - R22-11, R23-11, R24-11, R25-11, R26-11
         """
         if payload_rule is not None:
-            self.writeARObject(element, payload_rule)
+            child_element = ET.SubElement(element, "PAYLOAD-BYTE-PATTERN-RULE")
+            self.writeARObject(child_element, payload_rule)
             parts = payload_rule.getPayloadBytePatternRuleParts()
             if len(parts) > 0:
-                parts_tag = ET.SubElement(element, "PAYLOAD-BYTE-PATTERN-RULE-PARTS")
+                parts_tag = ET.SubElement(child_element, "PAYLOAD-BYTE-PATTERN-RULE-PARTS")
                 for part in parts:
-                    part_tag = ET.SubElement(parts_tag, "PAYLOAD-BYTE-PATTERN-RULE-PART")
-                    self.writePayloadBytePatternRulePart(part_tag, part)
+                    self.writePayloadBytePatternRulePart(parts_tag, part)
 
     def writePayloadBytePatternRulePart(self, element: ET.Element, part: Optional[PayloadBytePatternRulePart]):
         """
@@ -187,9 +191,10 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
           - R22-11, R23-11, R24-11, R25-11, R26-11
         """
         if part is not None:
-            self.writeARObject(element, part)
-            self.setChildElementOptionalPositiveInteger(element, "OFFSET", part.getOffset())
-            self.setChildElementOptionalPositiveInteger(element, "VALUE", part.getValue())
+            child_element = ET.SubElement(element, "PAYLOAD-BYTE-PATTERN-RULE-PART")
+            self.writeARObject(child_element, part)
+            self.setChildElementOptionalPositiveInteger(child_element, "OFFSET", part.getOffset())
+            self.setChildElementOptionalPositiveInteger(child_element, "VALUE", part.getValue())
 
     def writeSomeipProtocolRule(self, element: ET.Element, rule: Optional[SomeipProtocolRule]):
         """
@@ -213,15 +218,16 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
           - R22-11, R23-11, R24-11, R25-11, R26-11
         """
         if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalPositiveInteger(element, "ENTRY-TYPE", rule.getEntryType())
-            self.setChildElementOptionalPositiveInteger(element, "EVENT-GROUP-ID", rule.getEventGroupId())
-            self.setChildElementOptionalPositiveInteger(element, "MAX-MAJOR-VERSION", rule.getMaxMajorVersion())
-            self.setChildElementOptionalPositiveInteger(element, "MAX-MINOR-VERSION", rule.getMaxMinorVersion())
-            self.setChildElementOptionalPositiveInteger(element, "MIN-MAJOR-VERSION", rule.getMinMajorVersion())
-            self.setChildElementOptionalPositiveInteger(element, "MIN-MINOR-VERSION", rule.getMinMinorVersion())
-            self.setChildElementOptionalPositiveInteger(element, "SERVICE-INSTANCE-ID", rule.getServiceInstanceId())
-            self.setChildElementOptionalPositiveInteger(element, "SERVICE-INTERFACE-ID", rule.getServiceInterfaceId())
+            child_element = ET.SubElement(element, "SOMEIP-SD-RULE")
+            self.writeARObject(child_element, rule)
+            self.setChildElementOptionalPositiveInteger(child_element, "ENTRY-TYPE", rule.getEntryType())
+            self.setChildElementOptionalPositiveInteger(child_element, "EVENT-GROUP-ID", rule.getEventGroupId())
+            self.setChildElementOptionalPositiveInteger(child_element, "MAX-MAJOR-VERSION", rule.getMaxMajorVersion())
+            self.setChildElementOptionalPositiveInteger(child_element, "MAX-MINOR-VERSION", rule.getMaxMinorVersion())
+            self.setChildElementOptionalPositiveInteger(child_element, "MIN-MAJOR-VERSION", rule.getMinMajorVersion())
+            self.setChildElementOptionalPositiveInteger(child_element, "MIN-MINOR-VERSION", rule.getMinMinorVersion())
+            self.setChildElementOptionalPositiveInteger(child_element, "SERVICE-INSTANCE-ID", rule.getServiceInstanceId())
+            self.setChildElementOptionalPositiveInteger(child_element, "SERVICE-INTERFACE-ID", rule.getServiceInterfaceId())
 
     def writeDoIpRule(self, element: ET.Element, rule: Optional[DoIpRule]):
         """
@@ -229,16 +235,17 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
           - R22-11, R23-11, R24-11, R25-11, R26-11
         """
         if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalPositiveInteger(element, "DESTINATION-MAX-ADDRESS", rule.getDestinationMaxAddress())
-            self.setChildElementOptionalPositiveInteger(element, "DESTINATION-MIN-ADDRESS", rule.getDestinationMinAddress())
-            self.setChildElementOptionalPositiveInteger(element, "INVERSE-PROTOCOL-VERSION", rule.getInverseProtocolVersion())
-            self.setChildElementOptionalPositiveInteger(element, "PAYLOAD-LENGTH", rule.getPayloadLength())
-            self.setChildElementOptionalPositiveInteger(element, "PAYLOAD-TYPE", rule.getPayloadType())
-            self.setChildElementOptionalPositiveInteger(element, "PROTOCOL-VERSION", rule.getProtocolVersion())
-            self.setChildElementOptionalPositiveInteger(element, "SOURCE-MAX-ADDRESS", rule.getSourceMaxAddress())
-            self.setChildElementOptionalPositiveInteger(element, "SOURCE-MIN-ADDRESS", rule.getSourceMinAddress())
-            self.setChildElementOptionalPositiveInteger(element, "UDS-SERVICE", rule.getUdsService())
+            child_element = ET.SubElement(element, "DO-IP-RULE")
+            self.writeARObject(child_element, rule)
+            self.setChildElementOptionalPositiveInteger(child_element, "DESTINATION-MAX-ADDRESS", rule.getDestinationMaxAddress())
+            self.setChildElementOptionalPositiveInteger(child_element, "DESTINATION-MIN-ADDRESS", rule.getDestinationMinAddress())
+            self.setChildElementOptionalPositiveInteger(child_element, "INVERSE-PROTOCOL-VERSION", rule.getInverseProtocolVersion())
+            self.setChildElementOptionalPositiveInteger(child_element, "PAYLOAD-LENGTH", rule.getPayloadLength())
+            self.setChildElementOptionalPositiveInteger(child_element, "PAYLOAD-TYPE", rule.getPayloadType())
+            self.setChildElementOptionalPositiveInteger(child_element, "PROTOCOL-VERSION", rule.getProtocolVersion())
+            self.setChildElementOptionalPositiveInteger(child_element, "SOURCE-MAX-ADDRESS", rule.getSourceMaxAddress())
+            self.setChildElementOptionalPositiveInteger(child_element, "SOURCE-MIN-ADDRESS", rule.getSourceMinAddress())
+            self.setChildElementOptionalPositiveInteger(child_element, "UDS-SERVICE", rule.getUdsService())
 
     def writeDdsRule(self, element: ET.Element, rule: Optional[DdsRule]):
         """
@@ -246,17 +253,18 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
           - R22-11, R23-11, R24-11, R25-11, R26-11
         """
         if rule is not None:
-            self.writeARObject(element, rule)
-            self.setChildElementOptionalPositiveInteger(element, "APP-ID", rule.getAppId())
-            self.setChildElementOptionalPositiveInteger(element, "HOST-ID", rule.getHostId())
-            self.setChildElementOptionalPositiveInteger(element, "INSTANCE-ID", rule.getInstanceId())
-            self.setChildElementOptionalPositiveInteger(element, "MAJOR-PROTOCOL-VERSION", rule.getMajorProtocolVersion())
-            self.setChildElementOptionalPositiveInteger(element, "MINOR-PROTOCOL-VERSION", rule.getMinorProtocolVersion())
-            self.setChildElementOptionalPositiveInteger(element, "PRODUCT-ID", rule.getProductId())
-            self.setChildElementOptionalPositiveInteger(element, "READER-ENTITY-ID", rule.getReaderEntityId())
-            self.setChildElementOptionalPositiveInteger(element, "SUBMESSAGE-TYPE", rule.getSubmessageType())
-            self.setChildElementOptionalPositiveInteger(element, "VENDOR-ID", rule.getVendorId())
-            self.setChildElementOptionalPositiveInteger(element, "WRITER-ENTITY-ID", rule.getWriterEntityId())
+            child_element = ET.SubElement(element, "DDS-RULE")
+            self.writeARObject(child_element, rule)
+            self.setChildElementOptionalPositiveInteger(child_element, "APP-ID", rule.getAppId())
+            self.setChildElementOptionalPositiveInteger(child_element, "HOST-ID", rule.getHostId())
+            self.setChildElementOptionalPositiveInteger(child_element, "INSTANCE-ID", rule.getInstanceId())
+            self.setChildElementOptionalPositiveInteger(child_element, "MAJOR-PROTOCOL-VERSION", rule.getMajorProtocolVersion())
+            self.setChildElementOptionalPositiveInteger(child_element, "MINOR-PROTOCOL-VERSION", rule.getMinorProtocolVersion())
+            self.setChildElementOptionalPositiveInteger(child_element, "PRODUCT-ID", rule.getProductId())
+            self.setChildElementOptionalPositiveInteger(child_element, "READER-ENTITY-ID", rule.getReaderEntityId())
+            self.setChildElementOptionalPositiveInteger(child_element, "SUBMESSAGE-TYPE", rule.getSubmessageType())
+            self.setChildElementOptionalPositiveInteger(child_element, "VENDOR-ID", rule.getVendorId())
+            self.setChildElementOptionalPositiveInteger(child_element, "WRITER-ENTITY-ID", rule.getWriterEntityId())
 
     def writeFirewallRule(self, element: ET.Element, rule: FirewallRule):
         """
@@ -270,27 +278,22 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
             self.setChildElementOptionalPositiveInteger(rule_tag, "BUCKET-SIZE", rule.getBucketSize())
             dataLinkLayerRule_value = rule.getDataLinkLayerRule()
             if dataLinkLayerRule_value is not None:
-                data_link_layer_rule_tag = ET.SubElement(rule_tag, "DATA-LINK-LAYER-RULE")
-                self.writeDataLinkLayerRule(data_link_layer_rule_tag, dataLinkLayerRule_value)
+                self.writeDataLinkLayerRule(rule_tag, dataLinkLayerRule_value)
             ddsRule_value = rule.getDdsRule()
             if ddsRule_value is not None:
-                dds_rule_tag = ET.SubElement(rule_tag, "DDS-RULE")
-                self.writeDdsRule(dds_rule_tag, ddsRule_value)
+                self.writeDdsRule(rule_tag, ddsRule_value)
             doIpRule_value = rule.getDoIpRule()
             if doIpRule_value is not None:
-                do_ip_rule_tag = ET.SubElement(rule_tag, "DO-IP-RULE")
-                self.writeDoIpRule(do_ip_rule_tag, doIpRule_value)
+                self.writeDoIpRule(rule_tag, doIpRule_value)
             networkLayerRule_value = rule.getNetworkLayerRule()
             if networkLayerRule_value is not None:
                 network_layer_rule = networkLayerRule_value
                 if isinstance(network_layer_rule, Ipv4Rule):
                     network_layer_rule_tag = ET.SubElement(rule_tag, "NETWORK-LAYER-RULE")
-                    ipv4_rule_tag = ET.SubElement(network_layer_rule_tag, "IPV-4-RULE")
-                    self.writeIpv4Rule(ipv4_rule_tag, network_layer_rule)
+                    self.writeIpv4Rule(network_layer_rule_tag, network_layer_rule)
                 elif isinstance(network_layer_rule, Ipv6Rule):
                     network_layer_rule_tag = ET.SubElement(rule_tag, "NETWORK-LAYER-RULE")
-                    ipv6_rule_tag = ET.SubElement(network_layer_rule_tag, "IPV-6-RULE")
-                    self.writeIpv6Rule(ipv6_rule_tag, network_layer_rule)
+                    self.writeIpv6Rule(network_layer_rule_tag, network_layer_rule)
                 else:
                     network_layer_rule_tag = ET.SubElement(rule_tag, "NETWORK-LAYER-RULE")
                     self.writeARObject(network_layer_rule_tag, network_layer_rule)
@@ -298,8 +301,7 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
             if len(payload_rules) > 0:
                 rules_tag = ET.SubElement(rule_tag, "PAYLOAD-BYTE-PATTERN-RULES")
                 for payload_rule in payload_rules:
-                    payload_rule_tag = ET.SubElement(rules_tag, "PAYLOAD-BYTE-PATTERN-RULE")
-                    self.writePayloadBytePatternRule(payload_rule_tag, payload_rule)
+                    self.writePayloadBytePatternRule(rules_tag, payload_rule)
             self.setChildElementOptionalPositiveInteger(rule_tag, "REFILL-AMOUNT", rule.getRefillAmount())
             someipRule_value = rule.getSomeipRule()
             if someipRule_value is not None:
@@ -307,19 +309,16 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
                 self.writeSomeipProtocolRule(someip_rule_tag, someipRule_value)
             someipSdRule_value = rule.getSomeipSdRule()
             if someipSdRule_value is not None:
-                someip_sd_rule_tag = ET.SubElement(rule_tag, "SOMEIP-SD-RULE")
-                self.writeSomeipSdRule(someip_sd_rule_tag, someipSdRule_value)
+                self.writeSomeipSdRule(rule_tag, someipSdRule_value)
             transportLayerRule_value = rule.getTransportLayerRule()
             if transportLayerRule_value is not None:
                 transport_rule = transportLayerRule_value
                 if isinstance(transport_rule, TcpRule):
                     transport_layer_rule_tag = ET.SubElement(rule_tag, "TRANSPORT-LAYER-RULE")
-                    tcp_rule_tag = ET.SubElement(transport_layer_rule_tag, "TCP-RULE")
-                    self.writeTcpRule(tcp_rule_tag, transport_rule)
+                    self.writeTcpRule(transport_layer_rule_tag, transport_rule)
                 elif isinstance(transport_rule, UdpRule):
                     transport_layer_rule_tag = ET.SubElement(rule_tag, "TRANSPORT-LAYER-RULE")
-                    udp_rule_tag = ET.SubElement(transport_layer_rule_tag, "UDP-RULE")
-                    self.writeUdpRule(udp_rule_tag, transport_rule)
+                    self.writeUdpRule(transport_layer_rule_tag, transport_rule)
                 else:
                     transport_layer_rule_tag = ET.SubElement(rule_tag, "TRANSPORT-LAYER-RULE")
                     self.writeTransportLayerRule(transport_layer_rule_tag, transport_rule)

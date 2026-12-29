@@ -68,7 +68,9 @@ class TestTimingConditionFormulaSTAttributes:
         assert parsed.getChecksum().getValue() == "CHECKSUM-1"
         assert parsed.getTimestamp() is not None
 
-        out = ET.Element("TIMING-CONDITION-FORMULA")
-        ARXMLWriterR4_0_3().writeTimingConditionFormula(out, parsed)
+        parent = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTimingConditionFormula(parent, parsed)
+        out = parent.find("TIMING-CONDITION-FORMULA")
+        assert out is not None
         assert out.attrib["S"] == "CHECKSUM-1"
         assert out.attrib["T"] == "2026-10-08T12:00:00+01:00"

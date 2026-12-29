@@ -103,8 +103,10 @@ class TestWriteTimingClocks:
         clock.setAccuracyExt(self._mdt("0", "30"))
         clock.setAccuracyInt(self._mdt("0", "50"))
 
-        element = ET.Element("TDLET-ZONE-CLOCK")
-        ARXMLWriterR4_0_3().writeTDLETZoneClock(element, clock)
+        parent_2 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTDLETZoneClock(parent_2, clock)
+        element = parent_2.find("TDLET-ZONE-CLOCK")
+        assert element is not None
         assert element.find("SHORT-NAME").text == "Zone1"
         platform_time_bases = element.find("PLATFORM-TIME-BASES")
         assert platform_time_bases is not None
@@ -132,8 +134,10 @@ class TestWriteTimingClocks:
         parent = self._parent()
         clock = TDLETZoneClock(parent, "Zone1")
 
-        element = ET.Element("TDLET-ZONE-CLOCK")
-        ARXMLWriterR4_0_3().writeTDLETZoneClock(element, clock)
+        parent_3 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTDLETZoneClock(parent_3, clock)
+        element = parent_3.find("TDLET-ZONE-CLOCK")
+        assert element is not None
         assert element.find("SHORT-NAME").text == "Zone1"
         assert element.find("PLATFORM-TIME-BASES") is None
         assert element.find("ACCURACY-EXT") is None
@@ -153,8 +157,10 @@ class TestWriteTimingClocks:
         accuracy.setLowerRef(RefType().setValue("/AUTOSAR/TargetClock").setDest("TDLET-ZONE-CLOCK"))
         accuracy.setUpperRef(RefType().setValue("/AUTOSAR/SourceClock").setDest("TDLET-ZONE-CLOCK"))
 
-        element = ET.Element("TIMING-CLOCK-SYNC-ACCURACY")
-        ARXMLWriterR4_0_3().writeTimingClockSyncAccuracy(element, accuracy)
+        parent_4 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTimingClockSyncAccuracy(parent_4, accuracy)
+        element = parent_4.find("TIMING-CLOCK-SYNC-ACCURACY")
+        assert element is not None
         assert element.find("SHORT-NAME").text == "Sync1"
         accuracy_tag = element.find("ACCURACY")
         assert accuracy_tag is not None
@@ -178,8 +184,10 @@ class TestWriteTimingClocks:
         parent = self._parent()
         accuracy = TimingClockSyncAccuracy(parent, "Sync1")
 
-        element = ET.Element("TIMING-CLOCK-SYNC-ACCURACY")
-        ARXMLWriterR4_0_3().writeTimingClockSyncAccuracy(element, accuracy)
+        parent_5 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTimingClockSyncAccuracy(parent_5, accuracy)
+        element = parent_5.find("TIMING-CLOCK-SYNC-ACCURACY")
+        assert element is not None
         assert element.find("SHORT-NAME").text == "Sync1"
         assert element.find("ACCURACY") is None
         assert element.find("LOWER-REF") is None

@@ -54,8 +54,10 @@ class TestWriteCpSoftwareClusterServiceResource:
         CpSoftwareClusterResource base group, then the 0..1 RESOURCE-NEEDS-REFS wrapper
         (Table 11.14 resourceNeeds) emitted only when non-empty.
         """
-        element = ET.Element("CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE")
-        writer.writeCpSoftwareClusterServiceResource(element, _new_service_resource())
+        parent = ET.Element("PARENT")
+        writer.writeCpSoftwareClusterServiceResource(parent, _new_service_resource())
+        element = parent.find("CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags[0] == "SHORT-NAME"
@@ -75,8 +77,10 @@ class TestWriteCpSoftwareClusterServiceResource:
         """
         A resource without members emits no reference wrapper.
         """
-        element = ET.Element("CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE")
-        writer.writeCpSoftwareClusterServiceResource(element, CpSoftwareClusterServiceResource(AUTOSAR.getInstance(), "service2"))
+        parent_2 = ET.Element("PARENT")
+        writer.writeCpSoftwareClusterServiceResource(parent_2, CpSoftwareClusterServiceResource(AUTOSAR.getInstance(), "service2"))
+        element = parent_2.find("CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE")
+        assert element is not None
 
         assert element.find("RESOURCE-NEEDS-REFS") is None
 
@@ -87,8 +91,10 @@ class TestCpSoftwareClusterServiceResourceRoundTrip:
         Write -> serialize -> parse keeps every field value including the base
         CpSoftwareClusterResource level populated through the base helper.
         """
-        element = ET.Element("CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE")
-        writer.writeCpSoftwareClusterServiceResource(element, _new_service_resource())
+        parent_3 = ET.Element("PARENT")
+        writer.writeCpSoftwareClusterServiceResource(parent_3, _new_service_resource())
+        element = parent_3.find("CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
@@ -109,8 +115,10 @@ class TestCpSoftwareClusterServiceResourceRoundTrip:
         An empty wrapper case: unset optional group elements serialize to nothing and
         re-parse to empty/None fields.
         """
-        element = ET.Element("CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE")
-        writer.writeCpSoftwareClusterServiceResource(element, CpSoftwareClusterServiceResource(AUTOSAR.getInstance(), "service2"))
+        parent_4 = ET.Element("PARENT")
+        writer.writeCpSoftwareClusterServiceResource(parent_4, CpSoftwareClusterServiceResource(AUTOSAR.getInstance(), "service2"))
+        element = parent_4.find("CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]

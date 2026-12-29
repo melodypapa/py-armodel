@@ -51,8 +51,10 @@ class TestWriteCanGlobalTimeDomainProps:
         The helper writes the VARIATION-POINT (inherited abstract group) first and then the four
         <...-DATA-ID-LISTS> wrappers, each emitted only when non-empty.
         """
-        element = ET.Element("CAN-GLOBAL-TIME-DOMAIN-PROPS")
-        writer.writeCanGlobalTimeDomainProps(element, _new_props())
+        parent = ET.Element("PARENT")
+        writer.writeCanGlobalTimeDomainProps(parent, _new_props())
+        element = parent.find("CAN-GLOBAL-TIME-DOMAIN-PROPS")
+        assert element is not None
 
         assert element.attrib["S"] == "11"
         assert [child.tag for child in element] == [
@@ -73,8 +75,10 @@ class TestWriteCanGlobalTimeDomainProps:
         """
         With no DataIDLists and no variation point, no wrapper elements are emitted.
         """
-        element = ET.Element("CAN-GLOBAL-TIME-DOMAIN-PROPS")
-        writer.writeCanGlobalTimeDomainProps(element, CanGlobalTimeDomainProps())
+        parent_2 = ET.Element("PARENT")
+        writer.writeCanGlobalTimeDomainProps(parent_2, CanGlobalTimeDomainProps())
+        element = parent_2.find("CAN-GLOBAL-TIME-DOMAIN-PROPS")
+        assert element is not None
 
         assert len(element) == 0
 
@@ -84,8 +88,10 @@ class TestCanGlobalTimeDomainPropsRoundTrip:
         """
         Write -> serialize -> parse keeps the variation point and every DataIDList value.
         """
-        element = ET.Element("CAN-GLOBAL-TIME-DOMAIN-PROPS")
-        writer.writeCanGlobalTimeDomainProps(element, _new_props())
+        parent_3 = ET.Element("PARENT")
+        writer.writeCanGlobalTimeDomainProps(parent_3, _new_props())
+        element = parent_3.find("CAN-GLOBAL-TIME-DOMAIN-PROPS")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
@@ -106,8 +112,10 @@ class TestCanGlobalTimeDomainPropsRoundTrip:
         """
         A props object without DataIDLists round-trips to empty lists (no wrapper tags emitted).
         """
-        element = ET.Element("CAN-GLOBAL-TIME-DOMAIN-PROPS")
-        writer.writeCanGlobalTimeDomainProps(element, CanGlobalTimeDomainProps())
+        parent_4 = ET.Element("PARENT")
+        writer.writeCanGlobalTimeDomainProps(parent_4, CanGlobalTimeDomainProps())
+        element = parent_4.find("CAN-GLOBAL-TIME-DOMAIN-PROPS")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         assert "DATA-ID-LISTS" not in xml

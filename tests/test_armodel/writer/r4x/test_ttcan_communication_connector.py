@@ -95,8 +95,7 @@ class TestWriteTtcanCommunicationConnector:
         connector = _new_instance_with_connector(full=True).getConnectors()[0]
 
         parent = ET.Element("PARENT")
-        child_element = ET.SubElement(parent, "TTCAN-COMMUNICATION-CONNECTOR")
-        ARXMLWriterR4_0_3().writeTtcanCommunicationConnector(child_element, connector)
+        ARXMLWriterR4_0_3().writeTtcanCommunicationConnector(parent, connector)
         connector_tag = parent.find("TTCAN-COMMUNICATION-CONNECTOR")
 
         assert connector_tag is not None
@@ -106,8 +105,7 @@ class TestWriteTtcanCommunicationConnector:
         connector = _new_instance_with_connector(full=True).getConnectors()[0]
 
         parent = ET.Element("PARENT")
-        child_element = ET.SubElement(parent, "TTCAN-COMMUNICATION-CONNECTOR")
-        ARXMLWriterR4_0_3().writeTtcanCommunicationConnector(child_element, connector)
+        ARXMLWriterR4_0_3().writeTtcanCommunicationConnector(parent, connector)
         connector_tag = parent.find("TTCAN-COMMUNICATION-CONNECTOR")
 
         ref = connector_tag.find("COMM-CONTROLLER-REF")
@@ -124,8 +122,7 @@ class TestWriteTtcanCommunicationConnector:
         connector = _new_instance_with_connector(full=False).getConnectors()[0]
 
         parent = ET.Element("PARENT")
-        child_element = ET.SubElement(parent, "TTCAN-COMMUNICATION-CONNECTOR")
-        ARXMLWriterR4_0_3().writeTtcanCommunicationConnector(child_element, connector)
+        ARXMLWriterR4_0_3().writeTtcanCommunicationConnector(parent, connector)
         connector_tag = parent.find("TTCAN-COMMUNICATION-CONNECTOR")
 
         assert connector_tag is not None

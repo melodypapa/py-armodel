@@ -62,8 +62,10 @@ def _mapping(source=None, target=None, with_introduction=False):
 
 class TestWriteFrameMapping:
     def test_write_content_in_xsd_order(self):
-        element = ET.Element("FRAME-MAPPING")
-        ARXMLWriterR4_0_3().writeFrameMapping(element, _mapping("/CanCluster/FrameTriggering_A", "/CanCluster/FrameTriggering_B", with_introduction=True))
+        parent = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeFrameMapping(parent, _mapping("/CanCluster/FrameTriggering_A", "/CanCluster/FrameTriggering_B", with_introduction=True))
+        element = parent.find("FRAME-MAPPING")
+        assert element is not None
 
         children = [child.tag for child in element]
         assert children == ["INTRODUCTION", "SOURCE-FRAME-REF", "TARGET-FRAME-REF"]
@@ -72,14 +74,18 @@ class TestWriteFrameMapping:
         assert element.find("TARGET-FRAME-REF").text == "/CanCluster/FrameTriggering_B"
 
     def test_write_omits_absent_elements(self):
-        element = ET.Element("FRAME-MAPPING")
-        ARXMLWriterR4_0_3().writeFrameMapping(element, _mapping())
+        parent_2 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeFrameMapping(parent_2, _mapping())
+        element = parent_2.find("FRAME-MAPPING")
+        assert element is not None
 
         assert len(list(element)) == 0
 
     def test_write_partial_element(self):
-        element = ET.Element("FRAME-MAPPING")
-        ARXMLWriterR4_0_3().writeFrameMapping(element, _mapping(target="/Cluster/T"))
+        parent_3 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeFrameMapping(parent_3, _mapping(target="/Cluster/T"))
+        element = parent_3.find("FRAME-MAPPING")
+        assert element is not None
 
         assert element.find("INTRODUCTION") is None
         assert element.find("SOURCE-FRAME-REF") is None
@@ -117,7 +123,9 @@ class TestWriteFrameMapping:
     def test_round_trip_preserves_all_values(self):
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeFrameMapping(parent, _mapping("/C/S", "/C/T", with_introduction=True))
-        reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
+        element = parent.find("FRAME-MAPPING")
+        assert element is not None
+        reparsed = ET.fromstring(ET.tostring(element).decode("utf-8").replace("<FRAME-MAPPING>", "<FRAME-MAPPING xmlns='" + NS + "'>", 1))
 
         parser = ARXMLParser()
         mapping = FrameMapping()
@@ -140,7 +148,9 @@ class TestWriteFrameMapping:
 
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().writeFrameMapping(parent, mapping)
-        reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
+        element = parent.find("FRAME-MAPPING")
+        assert element is not None
+        reparsed = ET.fromstring(ET.tostring(element).decode("utf-8").replace("<FRAME-MAPPING>", "<FRAME-MAPPING xmlns='" + NS + "'>", 1))
 
         parsed = FrameMapping()
         ARXMLParser().readFrameMapping(reparsed, parsed)

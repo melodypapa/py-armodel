@@ -57,8 +57,10 @@ class TestWriteUserDefinedGlobalTimeMaster:
         sequence, so the helper owns only the base level reached through
         writeGlobalTimeMaster.
         """
-        element = ET.Element("USER-DEFINED-GLOBAL-TIME-MASTER")
-        writer.writeUserDefinedGlobalTimeMaster(element, _new_master())
+        parent = ET.Element("PARENT")
+        writer.writeUserDefinedGlobalTimeMaster(parent, _new_master())
+        element = parent.find("USER-DEFINED-GLOBAL-TIME-MASTER")
+        assert element is not None
 
         tags = [child.tag for child in element]
         assert tags[0] == "SHORT-NAME"
@@ -72,8 +74,10 @@ class TestWriteUserDefinedGlobalTimeMaster:
         """
         An unset master emits no group content beyond the SHORT-NAME and no VARIATION-POINT.
         """
-        element = ET.Element("USER-DEFINED-GLOBAL-TIME-MASTER")
-        writer.writeUserDefinedGlobalTimeMaster(element, UserDefinedGlobalTimeMaster(AUTOSAR.getInstance(), "userDefinedMaster"))
+        parent_2 = ET.Element("PARENT")
+        writer.writeUserDefinedGlobalTimeMaster(parent_2, UserDefinedGlobalTimeMaster(AUTOSAR.getInstance(), "userDefinedMaster"))
+        element = parent_2.find("USER-DEFINED-GLOBAL-TIME-MASTER")
+        assert element is not None
 
         assert [child.tag for child in element] == ["SHORT-NAME"]
         assert element.find("VARIATION-POINT") is None
@@ -84,8 +88,10 @@ class TestUserDefinedGlobalTimeMasterRoundTrip:
         """
         Write -> serialize -> parse keeps every inherited base group field value.
         """
-        element = ET.Element("USER-DEFINED-GLOBAL-TIME-MASTER")
-        writer.writeUserDefinedGlobalTimeMaster(element, _new_master())
+        parent_3 = ET.Element("PARENT")
+        writer.writeUserDefinedGlobalTimeMaster(parent_3, _new_master())
+        element = parent_3.find("USER-DEFINED-GLOBAL-TIME-MASTER")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]

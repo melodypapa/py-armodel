@@ -44,8 +44,10 @@ class TestWriteUserDefinedTransformationProps:
         the USER-DEFINED-TRANSFORMATION-PROPS element passed by the caller; the class owns no
         further elements.
         """
-        element = ET.Element("USER-DEFINED-TRANSFORMATION-PROPS")
-        writer.writeUserDefinedTransformationProps(element, _new_props())
+        parent = ET.Element("PARENT")
+        writer.writeUserDefinedTransformationProps(parent, _new_props())
+        element = parent.find("USER-DEFINED-TRANSFORMATION-PROPS")
+        assert element is not None
 
         assert element.attrib["UUID"] == "2b3c4d5e-6f7a-4899-baab-1d2e3f4a5b6c"
         assert element.find("SHORT-NAME").text == "userDefinedProps"
@@ -56,8 +58,10 @@ class TestWriteUserDefinedTransformationProps:
         """
         An unset instance emits no content beyond the SHORT-NAME.
         """
-        element = ET.Element("USER-DEFINED-TRANSFORMATION-PROPS")
-        writer.writeUserDefinedTransformationProps(element, UserDefinedTransformationProps(AUTOSAR.getInstance(), "userDefinedProps"))
+        parent_2 = ET.Element("PARENT")
+        writer.writeUserDefinedTransformationProps(parent_2, UserDefinedTransformationProps(AUTOSAR.getInstance(), "userDefinedProps"))
+        element = parent_2.find("USER-DEFINED-TRANSFORMATION-PROPS")
+        assert element is not None
 
         assert [child.tag for child in element] == ["SHORT-NAME"]
         assert element.find("CATEGORY") is None
@@ -69,8 +73,10 @@ class TestUserDefinedTransformationPropsRoundTrip:
         """
         Write -> serialize -> parse keeps the Identifiable-level content.
         """
-        element = ET.Element("USER-DEFINED-TRANSFORMATION-PROPS")
-        writer.writeUserDefinedTransformationProps(element, _new_props())
+        parent_3 = ET.Element("PARENT")
+        writer.writeUserDefinedTransformationProps(parent_3, _new_props())
+        element = parent_3.find("USER-DEFINED-TRANSFORMATION-PROPS")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]

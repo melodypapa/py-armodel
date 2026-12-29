@@ -28,9 +28,11 @@ def _populated_entry():
 
 def test_write_entry_all_attributes():
     entry = _populated_entry()
-    element = ET.Element("ENTRY")
+    parent = ET.Element("PARENT")
 
-    ARXMLWriterR4_0_3().writeEntry(element, entry)
+    ARXMLWriterR4_0_3().writeEntry(parent, entry)
+    element = parent.find("ENTRY")
+    assert element is not None
 
     assert element.attrib == {
         "ALIGN": "CENTER",
@@ -51,9 +53,11 @@ def test_write_entry_all_attributes():
 def test_write_entry_minimal():
     entry = Entry()
     entry.setEntryContents(DocumentationBlock())
-    element = ET.Element("ENTRY")
+    parent_2 = ET.Element("PARENT")
 
-    ARXMLWriterR4_0_3().writeEntry(element, entry)
+    ARXMLWriterR4_0_3().writeEntry(parent_2, entry)
+    element = parent_2.find("ENTRY")
+    assert element is not None
 
     assert element.attrib == {}
     assert element.find("DOCUMENTATION-BLOCK") is not None
@@ -61,8 +65,10 @@ def test_write_entry_minimal():
 
 def test_entry_roundtrip():
     entry = _populated_entry()
-    element = ET.Element("ENTRY")
-    ARXMLWriterR4_0_3().writeEntry(element, entry)
+    parent_3 = ET.Element("PARENT")
+    ARXMLWriterR4_0_3().writeEntry(parent_3, entry)
+    element = parent_3.find("ENTRY")
+    assert element is not None
 
     written = ET.tostring(element, encoding="unicode").replace("<ENTRY", '<ENTRY xmlns="{ns}"'.format(ns=NS), 1)
     reparsed_element = ET.fromstring(written)

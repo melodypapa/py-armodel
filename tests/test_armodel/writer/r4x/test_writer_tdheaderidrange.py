@@ -24,8 +24,10 @@ def _build_range():
 class TestWriteTDHeaderIdRange:
     def test_write_full(self):
         rng = _build_range()
-        element = ET.Element("TD-HEADER-ID-RANGE", xmlns=NS)
-        ARXMLWriterR4_0_3().writeTDHeaderIdRange(element, rng)
+        parent = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTDHeaderIdRange(parent, rng)
+        element = parent.find("TD-HEADER-ID-RANGE")
+        assert element is not None
         out = ET.tostring(element, encoding="unicode")
         assert "MAX-HEADER-ID" in out
         assert "MIN-HEADER-ID" in out
@@ -34,8 +36,11 @@ class TestWriteTDHeaderIdRange:
 
     def test_round_trip(self):
         rng = _build_range()
-        element = ET.Element("TD-HEADER-ID-RANGE", xmlns=NS)
-        ARXMLWriterR4_0_3().writeTDHeaderIdRange(element, rng)
+        parent_2 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTDHeaderIdRange(parent_2, rng)
+        element = parent_2.find("TD-HEADER-ID-RANGE")
+        assert element is not None
+        element.set("xmlns", NS)
         reparsed = ET.fromstring(ET.tostring(element, encoding="unicode"))
         read_back = TDHeaderIdRange()
         ARXMLParser().readTDHeaderIdRange(reparsed, read_back)
@@ -44,8 +49,10 @@ class TestWriteTDHeaderIdRange:
 
     def test_write_minimal(self):
         rng = TDHeaderIdRange()
-        element = ET.Element("TD-HEADER-ID-RANGE", xmlns=NS)
-        ARXMLWriterR4_0_3().writeTDHeaderIdRange(element, rng)
+        parent_3 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTDHeaderIdRange(parent_3, rng)
+        element = parent_3.find("TD-HEADER-ID-RANGE")
+        assert element is not None
         out = ET.tostring(element, encoding="unicode")
         assert "MAX-HEADER-ID" not in out
         assert "MIN-HEADER-ID" not in out

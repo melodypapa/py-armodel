@@ -22,8 +22,10 @@ class TestWriteTDEventComplex:
     def test_write_roundtrip(self):
         parent = self._parent()
         event = TDEventComplex(parent, "Complex1")
-        element = ET.Element("TD-EVENT-COMPLEX", {"xmlns": NS})
-        ARXMLWriterR4_0_3().writeTDEventComplex(element, event)
+        parent_2 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTDEventComplex(parent_2, event)
+        element = parent_2.find("TD-EVENT-COMPLEX")
+        assert element is not None
         reparsed_el = ET.fromstring(ET.tostring(element))
         reparsed = TDEventComplex(parent, "Complex1")
         ARXMLParser().readTDEventComplex(reparsed_el, reparsed)

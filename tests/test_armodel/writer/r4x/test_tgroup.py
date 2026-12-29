@@ -19,9 +19,11 @@ class TestTgroup:
         tgroup.setThead(Tbody().addRow(Row()))
         tgroup.setTfoot(Tbody().addRow(Row()))
         tgroup.setTbody(Tbody().addRow(Row()))
-        element = ET.Element("TGROUP")
+        parent = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().writeTgroup(element, tgroup)
+        ARXMLWriterR4_0_3().writeTgroup(parent, tgroup)
+        element = parent.find("TGROUP")
+        assert element is not None
 
         assert element.attrib["S"] == "checksum"
         assert element.attrib["T"] == "timestamp"
@@ -30,9 +32,11 @@ class TestTgroup:
         assert [child.tag for child in element] == ["COLSPEC", "THEAD", "TFOOT", "TBODY"]
 
     def test_write_tgroup_without_optional_content(self):
-        element = ET.Element("TGROUP")
+        parent_2 = ET.Element("PARENT")
 
-        ARXMLWriterR4_0_3().writeTgroup(element, Tgroup())
+        ARXMLWriterR4_0_3().writeTgroup(parent_2, Tgroup())
+        element = parent_2.find("TGROUP")
+        assert element is not None
 
         assert element.attrib == {}
         assert list(element) == []

@@ -30,8 +30,10 @@ class TestWriteTimingConditionFormula:
         parent = self._parent()
         tcf = self._build_full(parent)
 
-        element = ET.Element("TIMING-CONDITION-FORMULA")
-        ARXMLWriterR4_0_3().writeTimingConditionFormula(element, tcf)
+        parent_2 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTimingConditionFormula(parent_2, tcf)
+        element = parent_2.find("TIMING-CONDITION-FORMULA")
+        assert element is not None
 
         assert element.text == "modeActive && eventFired"
         arg_ref = element.find("TIMING-ARGUMENT-REF")
@@ -50,8 +52,10 @@ class TestWriteTimingConditionFormula:
     def test_write_minimal(self):
         tcf = TimingConditionFormula()
 
-        element = ET.Element("TIMING-CONDITION-FORMULA")
-        ARXMLWriterR4_0_3().writeTimingConditionFormula(element, tcf)
+        parent_3 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTimingConditionFormula(parent_3, tcf)
+        element = parent_3.find("TIMING-CONDITION-FORMULA")
+        assert element is not None
 
         assert element.text is None
         assert element.find("TIMING-ARGUMENT-REF") is None
@@ -64,8 +68,10 @@ class TestWriteTimingConditionFormula:
         parent = self._parent()
         tcf = self._build_full(parent)
 
-        element = ET.Element("TIMING-CONDITION-FORMULA")
-        ARXMLWriterR4_0_3().writeTimingConditionFormula(element, tcf)
+        parent_4 = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writeTimingConditionFormula(parent_4, tcf)
+        element = parent_4.find("TIMING-CONDITION-FORMULA")
+        assert element is not None
 
         xml_str = ET.tostring(element).decode()
         idx = xml_str.find(">")

@@ -59,8 +59,7 @@ class TestEcucValidationConditionRoundTrip:
         validation_condition.setValidationFormula(formula)
 
         parent = ET.Element("ECUC-PARAM-CONF-CONTAINER-DEF")
-        vc_element = ET.SubElement(parent, "ECUC-VALIDATION-CONDITION")
-        writer.writeEcucValidationCondition(vc_element, validation_condition)
+        writer.writeEcucValidationCondition(parent, validation_condition)
         inner = ET.tostring(parent).decode("utf-8")
         assert "<ECUC-VALIDATION-CONDITION>" in inner
         assert "<SHORT-NAME>VC1</SHORT-NAME>" in inner

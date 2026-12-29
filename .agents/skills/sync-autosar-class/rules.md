@@ -88,6 +88,7 @@ Rule 0016 use).
 - Rule 0042 — The class checklist records the class's AUTOSAR release span: 42.1, 42.2
 - Rule 0044 — XSD member status policy (`obsolete`, `removed`)
 - Rule 0045 — Class-sync diff scope and strict writer-resync audit gate
+- Rule 0046 — Element-level `write<Cls>` owns its class-named `ET.SubElement`
 
 ---
 
@@ -918,6 +919,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 45 | Writer activation is **additive (opt-in)** on the linear release chain: the unsupported base declares `write<Cls>` as a raising `notImplemented` contract stub (no `@abstractmethod`), and **one** real `write<Cls>` body lives in the earliest XSD-active release leaf, inherited by later active leaves (later leaves override only for genuine XSD deviations; no duplicate bodies on unchanged groups) — never implement in a base and override with suppression stubs in unsupported subclasses | 0039.3 | ADDITIVE | 6 |
 | 46 | XSD member status (`atp.Status="obsolete"`/`"removed"`, read from the target release XSD, never hand-coded) follows Rule 0044: obsolete → write + one deduped warning per (class, tag) per save naming the AUTOSAR release; removed non-empty → skip silently (never emit, no raise, no warning); removed unset → write nothing. `XSD-REMOVED` lists both statuses for 9b review | 0044 | XSD-REMOVED, VERSION-ALL | 6 |
 | 47 | The target class's uncommitted model-source diff touches only the target class block — no unrelated class's checklist, citation or body line is rewritten in the same pass; a file-wide mechanical fix is reverted and redone per class | 0045 | SCOPE | 7 |
+| 48 | Every concrete `write<Cls>` whose callers create its canonical class-named `ET.SubElement(parent, "<TAG>")` owns that creation itself (callers pass the parent): no hoisted tag, no double creation | 0046 | ELEMENT-OWNER | 6 |
 
 **Reading the table:**
 
@@ -3871,3 +3873,53 @@ Two review failures passed `audit_class.py` and shipped in per-class commits:
 `.agents/skills/sync-autosar-class/audit_class.py`; regression tests:
 `tests/test_scripts/test_audit_class_scope.py` and the `VERSION-ALL` tests in
 `tests/test_scripts/test_audit_class_version_override.py`.
+
+---
+
+## Rule 0046 — Element-level `write<Cls>` owns its class-named `ET.SubElement` *(added after the hoisted-element sweep, 2026-12-29)*
+
+Rule 0034's whole-object family says `write<Name>(element, obj)` "creates its own
+child tag", and Rule 0038 reserves content-level helpers for multi-tag classes.
+Between those two rules a third shape slipped in: a concrete `write<Cls>` whose
+caller creates the class's canonical tag and passes that freshly created element
+as `element`, while the `write<Cls>` body fills `element` directly. Both sides
+work and the round-trip stays lossless, so no pairing or member-coverage check
+catches it — but the writer method does not own its element, contrary to the
+element-level convention (§1.2 and §3.1 of `parser_writer_conventions.md`).
+
+The defect is the caller/callee pair, not the bare absence of `ET.SubElement`:
+
+```python
+# defect — caller hoists the class tag
+blueprint_map_tag = ET.SubElement(blueprint_maps_tag, "PORT-INTERFACE-BLUEPRINT-MAPPING")
+self.writePortInterfaceBlueprintMapping(blueprint_map_tag, blueprint_map)
+
+# fix — caller passes the parent; write<Cls> creates its own child
+self.writePortInterfaceBlueprintMapping(blueprint_maps_tag, blueprint_map)
+
+def writePortInterfaceBlueprintMapping(self, element: ET.Element, blueprint_map: PortInterfaceBlueprintMapping):
+    child_element = ET.SubElement(element, "PORT-INTERFACE-BLUEPRINT-MAPPING")
+    self.writeAtpBlueprintMapping(child_element, blueprint_map)
+    ...
+```
+
+The mirror defect is **double creation**: both caller and callee emit the same
+class tag, producing nested duplicates (`<TAG><TAG>…</TAG></TAG>`).
+
+- A `write<Cls>` used on more than one caller-chosen tag, or called on an
+  already-created element from a subclass/base helper, is a **content-level
+  helper** (Rule 0038) and stays content-level: name it `write<Cls>Content`, or
+  use a keyed `set<Cls>(element, key, value)` when the tag varies. Examples:
+  `writeTbody` (`THEAD`/`TFOOT`/`TBODY`), `writeTDEventVfb` (also a base helper
+  for `TD-EVENT-VFB-REFERENCE`), `writeTransportLayerRule` (`TCP-RULE`,
+  `UDP-RULE`, `TRANSPORT-LAYER-RULE`).
+- Primitive leaf emission stays in `setChildElementOptional*` helpers (Rule
+  0013.2 / Rule 0033); this rule only governs class-named elements created by a
+  caller immediately before `self.write<Cls>(...)`.
+
+**Mechanical.** `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`
+emits `ELEMENT-OWNER` (FAIL) with file:line on every hoisted or double-created
+call site of `write<Cls>`; a clean class emits `ok`. The check derives the
+canonical tag from `Cls` (`TDEventVfbReference` → `TD-EVENT-VFB-REFERENCE`,
+`Ipv4Rule` → `IPV-4-RULE`) and stays silent for tag-polymorphic content-level
+helpers. Regression tests: `tests/test_scripts/test_audit_class_element_owner.py`.

@@ -48,8 +48,10 @@ class TestWriteDataComProps:
         The helper writes the ARObject S attribute (via the inherited base helper) and the two
         Table 11.10 enum elements in the XSD DATA-COM-PROPS group order.
         """
-        element = ET.Element("DATA-COM-PROPS")
-        writer.writeDataComProps(element, _new_props())
+        parent = ET.Element("PARENT")
+        writer.writeDataComProps(parent, _new_props())
+        element = parent.find("DATA-COM-PROPS")
+        assert element is not None
 
         assert element.attrib["S"] == "31"
         assert [child.tag for child in element] == [
@@ -63,8 +65,10 @@ class TestWriteDataComProps:
         """
         With no attribute content, no child elements and no S attribute are emitted.
         """
-        element = ET.Element("DATA-COM-PROPS")
-        writer.writeDataComProps(element, DataComProps())
+        parent_2 = ET.Element("PARENT")
+        writer.writeDataComProps(parent_2, DataComProps())
+        element = parent_2.find("DATA-COM-PROPS")
+        assert element is not None
 
         assert len(element) == 0
         assert "S" not in element.attrib
@@ -75,8 +79,10 @@ class TestDataComPropsRoundTrip:
         """
         Write -> serialize -> parse keeps the checksum and both enum values.
         """
-        element = ET.Element("DATA-COM-PROPS")
-        writer.writeDataComProps(element, _new_props())
+        parent_3 = ET.Element("PARENT")
+        writer.writeDataComProps(parent_3, _new_props())
+        element = parent_3.find("DATA-COM-PROPS")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         parsed_element = ET.fromstring("<WRAP xmlns='%s'>%s</WRAP>" % (NS, xml))[0]
@@ -91,8 +97,10 @@ class TestDataComPropsRoundTrip:
         """
         A props object without enum values round-trips unset (no enum tags emitted).
         """
-        element = ET.Element("DATA-COM-PROPS")
-        writer.writeDataComProps(element, DataComProps())
+        parent_4 = ET.Element("PARENT")
+        writer.writeDataComProps(parent_4, DataComProps())
+        element = parent_4.find("DATA-COM-PROPS")
+        assert element is not None
         xml = ET.tostring(element, encoding="unicode")
 
         assert "DATA-CONSISTENCY-POLICY" not in xml

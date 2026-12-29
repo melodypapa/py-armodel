@@ -62,8 +62,10 @@ class TestWriteBinaryManifestRequireResource:
         BINARY-MANIFEST-REQUIRE-RESOURCE group order (AUTOSAR_00052.xsd l.8852:
         CONNECTION-IS-MANDATORY).
         """
-        element = ET.Element("BINARY-MANIFEST-REQUIRE-RESOURCE")
-        writer.writeBinaryManifestRequireResource(element, _new_require_resource())
+        parent = ET.Element("PARENT")
+        writer.writeBinaryManifestRequireResource(parent, _new_require_resource())
+        element = parent.find("BINARY-MANIFEST-REQUIRE-RESOURCE")
+        assert element is not None
 
         assert [child.tag for child in element] == [
             "SHORT-NAME",
@@ -82,8 +84,10 @@ class TestWriteBinaryManifestRequireResource:
         A require resource without members emits only the SHORT-NAME: no ITEMS wrapper and no
         optional attribute element.
         """
-        element = ET.Element("BINARY-MANIFEST-REQUIRE-RESOURCE")
-        writer.writeBinaryManifestRequireResource(element, BinaryManifestRequireResource(AUTOSAR.getInstance(), "RequireRes2"))
+        parent_2 = ET.Element("PARENT")
+        writer.writeBinaryManifestRequireResource(parent_2, BinaryManifestRequireResource(AUTOSAR.getInstance(), "RequireRes2"))
+        element = parent_2.find("BINARY-MANIFEST-REQUIRE-RESOURCE")
+        assert element is not None
 
         assert [child.tag for child in element] == ["SHORT-NAME"]
 
@@ -98,8 +102,7 @@ class TestBinaryManifestRequireResourceRoundTrip:
         require_resource = _new_require_resource()
 
         parent = ET.Element("PARENT")
-        require_resource_element = ET.SubElement(parent, "BINARY-MANIFEST-REQUIRE-RESOURCE")
-        writer.writeBinaryManifestRequireResource(require_resource_element, require_resource)
+        writer.writeBinaryManifestRequireResource(parent, require_resource)
         xml = ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1)
         root = ET.fromstring(xml)
 
@@ -112,8 +115,10 @@ class TestBinaryManifestRequireResourceRoundTrip:
         An empty wrapper case: a require resource without items emits no ITEMS wrapper, and an
         element without members re-parses to unset state and an empty list.
         """
-        element = ET.Element("BINARY-MANIFEST-REQUIRE-RESOURCE")
-        writer.writeBinaryManifestRequireResource(element, BinaryManifestRequireResource(AUTOSAR.getInstance(), "RequireRes2"))
+        parent_3 = ET.Element("PARENT")
+        writer.writeBinaryManifestRequireResource(parent_3, BinaryManifestRequireResource(AUTOSAR.getInstance(), "RequireRes2"))
+        element = parent_3.find("BINARY-MANIFEST-REQUIRE-RESOURCE")
+        assert element is not None
         assert element.find("ITEMS") is None
         xml = ET.tostring(element).decode("utf-8").replace("<BINARY-MANIFEST-REQUIRE-RESOURCE>", "<BINARY-MANIFEST-REQUIRE-RESOURCE xmlns='%s'>" % NS, 1)
         parsed_element = ET.fromstring(xml)
