@@ -41,3 +41,17 @@ class TestConstantSpecificationMappingSet:
         obj = ConstantSpecificationMappingSet(AUTOSAR.getInstance(), "ConstantSpecificationMappingSet")
         returned = obj.addMapping(ConstantSpecificationMapping())
         assert returned is obj
+
+    def test_docstrings_verbatim_r26_11(self):
+        """R26-11 Table 5.120 Notes + Tags tails copied verbatim into class and accessor docstrings."""
+        class_note = (
+            "This meta-class represents the ability to map two ConstantSpecifications to each others. "
+            "One Constant Specification is supposed to be described in the application domain and the other "
+            "should be described in the implementation domain. "
+            "Tags: atp.recommendedPackage=ConstantSpecificationMappingSets"
+        )
+        assert ConstantSpecificationMappingSet.__doc__.strip() == class_note
+
+        note = "ConstantSpecificationMappings owned by the Constant SpecificationMappingSet. Tags: atp.Splitkey=mapping"
+        assert ConstantSpecificationMappingSet.getMappings.__doc__.strip().splitlines()[0] == note
+        assert ConstantSpecificationMappingSet.addMapping.__doc__.strip().splitlines()[0] == note

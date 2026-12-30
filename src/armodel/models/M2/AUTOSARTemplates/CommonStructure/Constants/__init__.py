@@ -650,31 +650,31 @@ class ConstantSpecificationMapping(ARObject):
 
 class ConstantSpecificationMappingSet(ARElement):
     """
-    This meta-class represents the ability to map two ConstantSpecifications to each others. One Constant Specification is supposed to be described in the application domain and the other should be described in the implementation domain.
+    This meta-class represents the ability to map two ConstantSpecifications to each others. One Constant Specification is supposed to be described in the application domain and the other should be described in the implementation domain. Tags: atp.recommendedPackage=ConstantSpecificationMappingSets
     """
 
     # ConstantSpecificationMappingSet method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.119, p.445
-    # Spec verified: R23-11
+    # Spec: R26-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.120, p.462
+    # Spec verified: R26-11
     # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addMapping   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMappings  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] addMapping   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMappings  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
 
-        # ConstantSpecificationMappings owned by the ConstantSpecificationMappingSet.
+        # ConstantSpecificationMappings owned by the Constant SpecificationMappingSet. Tags: atp.Splitkey=mapping
         self.mappings: List[ConstantSpecificationMapping] = []
 
     def addMapping(self, mapping: Optional[ConstantSpecificationMapping]) -> ConstantSpecificationMappingSet:
         """
-        ConstantSpecificationMappings owned by the ConstantSpecificationMappingSet.
+        ConstantSpecificationMappings owned by the Constant SpecificationMappingSet. Tags: atp.Splitkey=mapping
         A None value is a no-op and does not append anything.
 
         Args:
-            mapping: ConstantSpecificationMappings owned by the ConstantSpecificationMappingSet. to set
+            mapping: ConstantSpecificationMappings owned by the Constant SpecificationMappingSet. Tags: atp.Splitkey=mapping to set
 
         Returns:
             ConstantSpecificationMappingSet: self for method chaining
@@ -685,10 +685,10 @@ class ConstantSpecificationMappingSet(ARElement):
 
     def getMappings(self) -> List[ConstantSpecificationMapping]:
         """
-        ConstantSpecificationMappings owned by the ConstantSpecificationMappingSet.
+        ConstantSpecificationMappings owned by the Constant SpecificationMappingSet. Tags: atp.Splitkey=mapping
 
         Returns:
-            List[ConstantSpecificationMapping]: ConstantSpecificationMappings owned by the ConstantSpecificationMappingSet.
+            List[ConstantSpecificationMapping]: ConstantSpecificationMappings owned by the Constant SpecificationMappingSet. Tags: atp.Splitkey=mapping
         """
         return self.mappings
 
