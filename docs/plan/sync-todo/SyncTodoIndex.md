@@ -26,7 +26,7 @@ Status: **90/90** completed
 | `PortPrototypeBlueprintMapping`         | R4.1.3         | [x] Done | f87babf31b |
 | `BlueprintMappingSet`                   | R26-11         | [x] Done | aec046b9cc |
 | `ConstantSpecificationMappingSet`       | R26-11         | [x] Done | 8e5acbb2b1 |
-| `StandardNameEnum`                      | R23-11         | [x] Done | 9a9ffdae8d |
+| `StandardNameEnum`                      | R26-11         | [x] Done | 9a9ffdae8d |
 | `StructuredReq`                         | R23-11         | [x] Done | d311fc7ce0 |
 | `TraceableText`                         | R23-11         | [x] Done | 9e80479bda |
 | `Identifiable`                          | R23-11         | [x] Done | c17bfbf60f |

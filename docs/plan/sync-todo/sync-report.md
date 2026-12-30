@@ -1706,7 +1706,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SpecificationScope`                                    | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `SporadicEventTriggering`                               | R23-11               | [ ] Deferred| N/A                                      | Group35          |
 | `StackUsage`                                            | R23-11               | [x] Done    | 85a243308b                               | Group20          |
-| `StandardNameEnum`                                      | R23-11               | [x] Done    | 9a9ffdae8d                               | Group1           |
+| `StandardNameEnum`                                      | R26-11               | [x] Done    | 9a9ffdae8d                               | Group1           |
 | `StateDependentFirewall`                                | R23-11               | [ ] Deferred| N/A                                      | Group33          |
 | `StaticPart`                                            | R23-11               | [x] Done    | 206cf29517                               | Group5           |
 | `StaticSocketConnection`                                | R23-11               | [ ] Deferred| N/A                                      | Group32          |

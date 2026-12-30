@@ -16,25 +16,36 @@ class StandardNameEnum(AREnum):
     """
 
     # StandardNameEnum method parity checklist:
-    # Spec: AUTOSAR_FO_TPS_StandardizationTemplate.pdf, Table 2.1, p.35
-    # Spec verified: R23-11
+    # Spec: R26-11/AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.157, p.172
+    # Spec verified: R26-11
+    # Releases: R4.3.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # (no methods) — enum value form serialized on StructuredReq.appliesTo
-    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # (no methods) — enum value form serialized on StructuredReq.appliesTo / AppliedStandard.appliesTo
+    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] validateEnumValue    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
+    # AUTOSAR releases: R22-11, R23-11, R26-11 (active PDF literal); R4.3.0-R26-11 XSD (active).
     # This values represents the Adaptive Platform. Tags: atp.EnumerationLiteralIndex=0
     AP = "AP"
+    # AUTOSAR releases: R22-11, R23-11, R26-11 (active PDF literal); R4.3.0-R26-11 XSD (active).
     # This Value represents the Classic Platform. Tags: atp.EnumerationLiteralIndex=1
     CP = "CP"
+    # AUTOSAR releases: R22-11, R23-11, R26-11 (active PDF literal); R4.3.0-R26-11 XSD (active).
     # This values represents the Foundation. Tags: atp.EnumerationLiteralIndex=2
     FO = "FO"
+    # AUTOSAR releases: R22-11, R23-11 (active PDF literal); R4.3.0-R23-11 XSD (active), R24-11-R26-11 XSD (atp.Status=removed; compatibility path).
     # This Values represents the Testing of the Adaptive Platform. Tags: atp.EnumerationLiteralIndex=3
     TA = "TA"
+    # AUTOSAR releases: R22-11, R23-11 (active PDF literal); R4.3.0-R23-11 XSD (active), R24-11-R26-11 XSD (atp.Status=removed; compatibility path).
     # This values represents the Testing of the Classic Platform. Tags: atp.EnumerationLiteralIndex=4
     TC = "TC"
 
     def __init__(self):
-        super().__init__((StandardNameEnum.AP, StandardNameEnum.CP, StandardNameEnum.FO, StandardNameEnum.TA, StandardNameEnum.TC))
+        super().__init__((StandardNameEnum.AP, StandardNameEnum.CP, StandardNameEnum.FO))
+
+    def validateEnumValue(self, value: str) -> bool:
+        """Accept active literals and removed R24-11-R26-11 XSD tokens for R23-11 round-trip compatibility."""
+        return super().validateEnumValue(value) or value in (StandardNameEnum.TA, StandardNameEnum.TC)
 
 
 class Documentation(ARElement):

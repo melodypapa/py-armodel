@@ -4,7 +4,9 @@ Each enum class is compared with the XSD ``*--SIMPLE`` simpleType of the same
 name (case-insensitive, dashes and underscores removed) in both directions and
 for both releases. The model is the union of R4.3.1 and R23-11, so a literal
 may be active in one release only; every active literal of a release must still
-be representable by the model.
+be representable by the model — either in ``getEnumValues()`` or as a declared
+class constant accepted by ``validateEnumValue()`` (the compatibility path for
+literals removed in a newer release).
 """
 
 import importlib
@@ -171,7 +173,10 @@ def test_r23_11_only_allowlist_is_exact(release_types, enum_classes):
 def test_enum_literals_match_each_release(release_types, enum_classes):
     for cls in enum_classes:
         name = cls.__name__
-        model = set(cls().getEnumValues())
+        instance = cls()
+        model = set(instance.getEnumValues())
+        compatibility = {value for attr, value in vars(cls).items() if not attr.startswith("_") and isinstance(value, str) and instance.validateEnumValue(value)}
+        representable = model | compatibility
         active_union: Set[str] = set()
         for release in RELEASE_XSDS:
             literals = release_types[release].get(_xsd_key(name))
@@ -179,7 +184,7 @@ def test_enum_literals_match_each_release(release_types, enum_classes):
                 continue
             active = {value for value, removed in literals.items() if not removed}
             active_union |= active
-            missing = active - model
+            missing = active - representable
             assert not missing, (release, name, "missing from the model", sorted(missing))
         not_active = model - active_union
         assert not not_active, (name, "not active in either release", sorted(not_active))
