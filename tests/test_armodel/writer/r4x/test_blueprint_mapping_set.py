@@ -132,6 +132,14 @@ class TestWriteBlueprintMappingSet:
         assert derived_tag.attrib["DEST"] == "P-PORT-PROTOTYPE"
         assert derived_tag.text == "/Pkg/Swc/DerivedPort"
 
+    def test_release_docstring_covers_r4_3_0(self):
+        """VERSION-DOC: R4.3.0 declares BLUEPRINT-MAPPING-SET and must appear in the writer docstring."""
+        doc = ARXMLWriterR4_0_3.writeBlueprintMappingSet.__doc__
+        assert doc is not None
+        assert "R4.3.0" in doc
+        assert "R4.0.3" in doc
+        assert "R26-11" in doc
+
     def test_round_trip(self):
         """Build a model, write it, reparse, and assert the blueprintMap survives."""
         AUTOSAR.getInstance().setARRelease("R23-11")

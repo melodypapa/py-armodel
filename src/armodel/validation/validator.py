@@ -1,3 +1,4 @@
+import io
 import os
 import threading
 import xml.etree.ElementTree as ET
@@ -130,8 +131,10 @@ class ARXMLValidator(object):
     @classmethod
     def detect_schema_info(cls, data: bytes) -> Tuple[Optional[str], Optional[str]]:
         try:
-            root = ET.fromstring(data)
-        except ET.ParseError:
+            # Only the root start tag carries xsi:schemaLocation and the namespace;
+            # iterparse avoids building the whole element tree for large ARXML files.
+            _, root = next(ET.iterparse(io.BytesIO(data), events=("start",)))
+        except (ET.ParseError, StopIteration):
             return None, None
         schema_location = root.attrib.get(XSI_SCHEMA_LOCATION)
         if not schema_location:

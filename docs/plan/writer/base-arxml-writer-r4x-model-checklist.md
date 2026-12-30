@@ -30,8 +30,8 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | Item | Count |
 |---|---:|
 | Writer methods checked | 1993 |
-| `correct` | 1985 |
-| `incorrect` | 0 |
+| `correct` | 1984 |
+| `incorrect` | 1 |
 | `other` | 8 |
 
 ## Model checklist
@@ -1100,15 +1100,15 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `HW-TYPE-REF` | `writeHwDescriptionEntity()` | `HwDescriptionEntity` | R23-11 | 4.0.3 | correct |
 | `HW-ATTRIBUTE-VALUES` | `writeHwDescriptionEntityHwAttributeValues()` | `HwDescriptionEntity` | — | 4.0.3 | correct |
 | `HW-CATEGORY-REFS` | `writeHwDescriptionEntityHwCategoryRefs()` | `HwDescriptionEntity` | — | 4.0.3 | correct |
-| `HW-ELEMENT` | `writeHwElement()` | `HwElement` | R23-11 | 2.0 | correct |
-| `HW-ELEMENT-CONNECTOR` | `writeHwElementConnector()` | `HwElementConnector` | R23-11 | 4.0.3 | correct |
+| `HW-ELEMENT` | `writeHwElement()` | `HwElement` | R26-11 | 2.0 | incorrect |
+| `HW-ELEMENT-CONNECTOR` | `writeHwElementConnector()` | `HwElementConnector` | R26-11 | 4.0.3 | correct |
 | `HW-ELEMENT-CONNECTIONS` | `writeHwElementHwElementConnections()` | `HwElement` | — | 4.0.3 | correct |
 | `NESTED-ELEMENTS` | `writeHwElementHwNestedElementRefs()` | `HwElement` | — | 4.0.3 | correct |
 | `HW-PIN-GROUPS` | `writeHwElementHwPinGroups()` | `HwElement` | — | 4.0.3 | correct |
 | `HW-PIN` | `writeHwPin()` | `HwPin` | R23-11 | 2.0 | correct |
-| `HW-PIN-CONNECTOR` | `writeHwPinConnector()` | `HwPinConnector` | R23-11 | 4.0.3 | correct |
+| `HW-PIN-CONNECTOR` | `writeHwPinConnector()` | `HwPinConnector` | R26-11 | 4.0.3 | correct |
 | `HW-PIN-GROUP` | `writeHwPinGroup()` | `HwPinGroup` | R26-11 | 4.0.3 | correct |
-| `HW-PIN-GROUP-CONNECTOR` | `writeHwPinGroupConnector()` | `HwPinGroupConnector` | R23-11 | 4.0.3 | correct |
+| `HW-PIN-GROUP-CONNECTOR` | `writeHwPinGroupConnector()` | `HwPinGroupConnector` | R26-11 | 4.0.3 | correct |
 | `HW-PIN-GROUP-CONTENT` | `writeHwPinGroupContent()` | `HwPinGroupContent` | R26-11 | 4.0.3 | correct |
 | `HW-PORT-MAPPING` | `writeHwPortMapping()` | `HwPortMapping` | R23-11 | 3.0.1 | correct |
 | `HW-TYPE` | `writeHwType()` | `HwType` | R26-11 | 4.0.3 | correct |

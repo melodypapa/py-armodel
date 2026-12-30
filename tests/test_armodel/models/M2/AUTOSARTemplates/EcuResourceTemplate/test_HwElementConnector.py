@@ -104,3 +104,27 @@ def test_member_annotations():
     assert hints["value"] == typing.Optional[HwPinGroupConnector]
     assert hints["return"] is HwElementConnector
     assert typing.get_type_hints(HwElementConnector.getHwPinGroupConnections)["return"] == typing.List[HwPinGroupConnector]
+
+
+def test_hw_element_connector_docstrings_verbatim_r26_11():
+    """R26-11 Table 2.8 Notes + Tags/Stereotypes tails copied verbatim."""
+    element_note = "This association connects two hardware elements. Tags: atp.Splitkey=hwElement"
+    pin_note = (
+        "This represents one particular connection between two hardware pins. "
+        "This connection shall be used if pin-to-pin-connection is to be described "
+        "but no description of the connection between the hierarchical composition of HwPinGroups "
+        "(using HwPinGroupConnector) is required. "
+        "Stereotypes: atpVariation Tags: atp.Splitkey=hwPinConnection, "
+        "hwPin Connection.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=60"
+    )
+    group_note = (
+        "This represents one particular connection between two hardware pin groups. "
+        "Stereotypes: atpVariation Tags: atp.Splitkey=hwPinGroupConnection, "
+        "hwPinGroup Connection.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=50"
+    )
+    for method in (HwElementConnector.addHwElementRef, HwElementConnector.getHwElementRefs):
+        assert method.__doc__.strip().splitlines()[0] == element_note
+    for method in (HwElementConnector.addHwPinConnection, HwElementConnector.getHwPinConnections):
+        assert method.__doc__.strip().splitlines()[0] == pin_note
+    for method in (HwElementConnector.addHwPinGroupConnection, HwElementConnector.getHwPinGroupConnections):
+        assert method.__doc__.strip().splitlines()[0] == group_note

@@ -16971,7 +16971,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeHwElement(self, element: ET.Element, hw_element: HwElement):
         """
         Writer for AUTOSAR versions:
-          - R2.0, R2.1.18, R2.1.20, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3, R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
         """
         if hw_element is not None:
             self.logger.debug("Write HwElement <%s>", hw_element.getShortName())
@@ -19522,16 +19522,10 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeVariationPointCapable(child_element, frame)
 
     def writePortInterfaceBlueprintMapping(self, element: ET.Element, blueprint_map: PortInterfaceBlueprintMapping):
-        child_element = ET.SubElement(element, "PORT-INTERFACE-BLUEPRINT-MAPPING")
-        self.writeAtpBlueprintMapping(child_element, blueprint_map)
-        self.setChildElementOptionalRefType(child_element, "PORT-INTERFACE-BLUEPRINT-REF", blueprint_map.getPortInterfaceBlueprintRef())
-        self.setChildElementOptionalRefType(child_element, "DERIVED-PORT-INTERFACE-REF", blueprint_map.getDerivedPortInterfaceRef())
+        self.notImplemented("Unsupported PortInterfaceBlueprintMapping in releases before 4.0.3")
 
     def writePortPrototypeBlueprintMapping(self, element: ET.Element, blueprint_map: PortPrototypeBlueprintMapping):
-        child_element = ET.SubElement(element, "PORT-PROTOTYPE-BLUEPRINT-MAPPING")
-        self.writeAtpBlueprintMapping(child_element, blueprint_map)
-        self.setChildElementOptionalRefType(child_element, "PORT-PROTOTYPE-BLUEPRINT-REF", blueprint_map.getPortPrototypeBlueprintRef())
-        self.setChildElementOptionalRefType(child_element, "DERIVED-PORT-PROTOTYPE-REF", blueprint_map.getDerivedPortPrototypeRef())
+        self.notImplemented("Unsupported PortPrototypeBlueprintMapping in releases before 4.0.3")
 
     def writeSignalIPduCounter(self, element: ET.Element, counter: SignalIPduCounter):
         self.logger.debug("Write SignalIPduCounter")
