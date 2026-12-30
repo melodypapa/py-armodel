@@ -356,15 +356,21 @@ class TestRefTypeGetters:
 
 
 class TestUtilityMethods:
-    def test_readElementOptionalAttrib_present(self, parser):
+    def test_getElementOptionalAttrib_present(self, parser):
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
+
         root = _snip('<X T="t1" UUID="u1"/>')
         element = parser.find(root, "X")
-        assert parser.readElementOptionalAttrib(element, "T") == "t1"
-        assert parser.readElementOptionalAttrib(element, "UUID") == "u1"
+        t_value = parser.getElementOptionalAttrib(element, "T")
+        uuid_value = parser.getElementOptionalAttrib(element, "UUID")
+        assert isinstance(t_value, String)
+        assert isinstance(uuid_value, String)
+        assert t_value.getValue() == "t1"
+        assert uuid_value.getValue() == "u1"
 
-    def test_readElementOptionalAttrib_absent_returns_None(self, parser):
+    def test_getElementOptionalAttrib_absent_returns_None(self, parser):
         element = _snip("<X/>")
-        assert parser.readElementOptionalAttrib(element, "MISSING") is None
+        assert parser.getElementOptionalAttrib(element, "MISSING") is None
 
     def test_getPureTagName_strips_namespace(self, parser):
         assert parser.getPureTagName(f"{{{NS}}}SHORT-NAME") == "SHORT-NAME"
@@ -533,12 +539,12 @@ class TestAdditionalBranchCoverage:
         result = parser.getChildElementRefTypeList(element, "ITEMS/R")
         assert result == []
 
-    def test_readElementOptionalAttrib_multiple_attrs(self, parser):
+    def test_getElementOptionalAttrib_multiple_attrs(self, parser):
         root = _snip('<X T="t1" UUID="u1" OTHER="val"/>')
         element = parser.find(root, "X")
-        assert parser.readElementOptionalAttrib(element, "T") == "t1"
-        assert parser.readElementOptionalAttrib(element, "UUID") == "u1"
-        assert parser.readElementOptionalAttrib(element, "OTHER") == "val"
+        assert parser.getElementOptionalAttrib(element, "T").getValue() == "t1"
+        assert parser.getElementOptionalAttrib(element, "UUID").getValue() == "u1"
+        assert parser.getElementOptionalAttrib(element, "OTHER").getValue() == "val"
 
     def test_convert_find_key_complex_path(self, parser):
         key = parser.convert_find_key("AR-PACKAGES/AR-PACKAGE/ELEMENTS/ELEMENT")

@@ -16365,9 +16365,7 @@ class ARXMLWriter(AbstractARXMLWriter):
           - R4.0.3 - R26-11
         """
         self.writeMultilanguageReferrable(element, identifiable)
-        uuid_value = identifiable.getUuid()
-        if uuid_value is not None:
-            element.attrib["UUID"] = uuid_value.getValue()
+        self.setElementOptionalAttrib(element, "UUID", identifiable.getUuid())
         self.setMultiLanguageOverviewParagraph(element, "DESC", identifiable.getDesc())
         self.setChildElementOptionalCategoryString(element, "CATEGORY", identifiable.getCategory())
         self.writeAdminData(element, identifiable.getAdminData())

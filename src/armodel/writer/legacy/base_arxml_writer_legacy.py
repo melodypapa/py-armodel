@@ -45,9 +45,7 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
         long_name_value = identifiable.getLongName()
         if long_name_value is not None:
             self.setMultilanguageLongName(element, "LONG-NAME", long_name_value)
-        uuid_value = identifiable.getUuid()
-        if uuid_value is not None:
-            element.attrib["UUID"] = uuid_value.getValue()
+        self.setElementOptionalAttrib(element, "UUID", identifiable.getUuid())
         self.setMultiLanguageOverviewParagraph(element, "DESC", identifiable.getDesc())
         self.setChildElementOptionalCategoryString(element, "CATEGORY", identifiable.getCategory())
         self.writeAdminData(element, identifiable.getAdminData())

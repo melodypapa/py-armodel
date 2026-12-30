@@ -77,3 +77,31 @@ class TestWriteARObjectAttributes:
 
         assert element.attrib["T"] == "2009-07-23"
         assert "S" not in element.attrib
+
+
+class TestSetElementOptionalAttrib:
+    def test_sets_attribute_when_value_present(self):
+        writer = _make_writer()
+        element = ET.Element("SHORT-NAME")
+        value = String()
+        value.setValue("checksum-1")
+
+        writer.setElementOptionalAttrib(element, "S", value)
+
+        assert element.attrib["S"] == "checksum-1"
+
+    def test_ignores_none_value(self):
+        writer = _make_writer()
+        element = ET.Element("SHORT-NAME")
+
+        writer.setElementOptionalAttrib(element, "S", None)
+
+        assert "S" not in element.attrib
+
+    def test_ignores_literal_without_value(self):
+        writer = _make_writer()
+        element = ET.Element("SHORT-NAME")
+
+        writer.setElementOptionalAttrib(element, "S", String())
+
+        assert "S" not in element.attrib

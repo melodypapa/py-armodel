@@ -133,16 +133,8 @@ class AbstractARXMLWriter(ABC):
         Writer for AUTOSAR versions:
           - R2.0 - LAST
         """
-        checksum = ar_obj.getChecksum()
-        if checksum is not None:
-            value = checksum.getValue()
-            if value is not None:
-                element.attrib["S"] = value
-        timestamp = ar_obj.getTimestamp()
-        if timestamp is not None:
-            value = timestamp.getValue()
-            if value is not None:
-                element.attrib["T"] = value
+        self.setElementOptionalAttrib(element, "S", ar_obj.getChecksum())
+        self.setElementOptionalAttrib(element, "T", ar_obj.getTimestamp())
         # The uuid attribute (Table 4.4) is owned by Identifiable (see
         # Identifiable.py) and is emitted by writeIdentifiable.
 
@@ -154,6 +146,12 @@ class AbstractARXMLWriter(ABC):
         # docs/plan/sync-todo/Group1.md).
         if ar_type.timestamp is not None:
             element.attrib["T"] = ar_type.timestamp
+
+    def setElementOptionalAttrib(self, element: ET.Element, key: str, value: Optional[ARLiteral]):
+        if value is not None:
+            value_text = value.getValue()
+            if value_text:
+                element.attrib[key] = value_text
 
     def setChildElementOptionalValue(self, element: ET.Element, key: str, value: str):
         if value is not None:

@@ -2816,11 +2816,9 @@ class ARXMLParser(AbstractARXMLParser):
         # registered with the UUID manager via addARObject() (the registration moved
         # here from readARObject with the uuid move — see the ordering trap
         # in docs/plan/sync-todo/Group1.md "uuid move work order" step 3).
-        uuid_value = self.readElementOptionalAttrib(element, "UUID")
+        uuid_value = self.getElementOptionalAttrib(element, "UUID")
         if uuid_value is not None:
-            uuid = String()
-            uuid.setValue(uuid_value)
-            identifiable.setUuid(uuid)
+            identifiable.setUuid(uuid_value)
         AUTOSAR.getInstance().addARObject(identifiable)
 
     def readIdentifiable(self, element: ET.Element, identifiable: Identifiable):
@@ -6643,12 +6641,12 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readGenericModelReference(self, element: ET.Element, model_reference: GenericModelReference) -> GenericModelReference:
         self.readARObject(element, model_reference)
-        base = self.readElementOptionalAttrib(element, "BASE")
+        base = self.getElementOptionalAttrib(element, "BASE")
         if base is not None:
-            model_reference.setBase(NameToken().setValue(base))
-        dest = self.readElementOptionalAttrib(element, "DEST")
+            model_reference.setBase(NameToken().setValue(base.getValue()))
+        dest = self.getElementOptionalAttrib(element, "DEST")
         if dest is not None:
-            model_reference.setDest(NameToken().setValue(dest))
+            model_reference.setDest(NameToken().setValue(dest.getValue()))
         ref_element = self.find(element, "REF")
         if ref_element is not None:
             model_reference.setRef(Ref().setValue(ref_element.text if ref_element.text is not None else ""))

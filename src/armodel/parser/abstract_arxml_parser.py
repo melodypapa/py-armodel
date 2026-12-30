@@ -667,21 +667,21 @@ class AbstractARXMLParser(ABC):
             return []
         return self.getChildElementRefTypeList(wrapper, key)
 
-    def readElementOptionalAttrib(self, element: ET.Element, key: str) -> Optional[str]:
+    def getElementOptionalAttrib(self, element: ET.Element, key: str) -> Optional[String]:
         if key in element.attrib:
-            return element.attrib[key]
+            value = String()
+            value.setValue(element.attrib[key])
+            return value
         return None
 
     def readARObject(self, element: ET.Element, ar_object: ARObject):
-        checksum = self.readElementOptionalAttrib(element, "S")  # read the checksum
+        checksum = self.getElementOptionalAttrib(element, "S")
         if checksum is not None:
-            checksum_value = String()
-            checksum_value.setValue(checksum)
-            ar_object.setChecksum(checksum_value)
-        timestamp = self.readElementOptionalAttrib(element, "T")  # read the timestamp
+            ar_object.setChecksum(checksum)
+        timestamp = self.getElementOptionalAttrib(element, "T")
         if timestamp is not None:
             timestamp_value = DateTime()
-            timestamp_value.setValue(timestamp)
+            timestamp_value.setValue(timestamp.getValue())
             ar_object.setTimestamp(timestamp_value)
 
     def readARType(self, element: ET.Element, ar_type: ARType):
@@ -690,7 +690,8 @@ class AbstractARXMLParser(ABC):
         # primitives carry only S/T — the uuid attribute lives in the IDENTIFIABLE
         # attributeGroup and is read by readIdentifiable (see the uuid move in
         # docs/plan/sync-todo/Group1.md).
-        ar_type.timestamp = self.readElementOptionalAttrib(element, "T")
+        timestamp = self.getElementOptionalAttrib(element, "T")
+        ar_type.timestamp = timestamp.getValue() if timestamp is not None else None
 
     def getAUTOSARInfo(self, element: ET.Element, document: AUTOSAR):
         key = "{http://www.w3.org/2001/XMLSchema-instance}schemaLocation"
