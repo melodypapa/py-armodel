@@ -29,7 +29,7 @@ Status: **90/90** completed
 | `StandardNameEnum`                      | R26-11         | [x] Done  | 9a9ffdae8d |
 | `StructuredReq`                         | R26-11         | [x] Done  | ebea0451f3 |
 | `TraceableText`                         | R26-11         | [x] Done  | 1adb8c6da6 |
-| `Identifiable`                          | R23-11         | [x] Done* | c17bfbf60f |
+| `Identifiable`                          | R26-11         | [x] Done  | c17bfbf60f |
 | `CollectableElement`                    | R23-11         | [x] Done* | 3b31b7c402 |
 | `PackageableElement`                    | R23-11         | [x] Done* | bb032ddd55 |
 | `ARPackage`                             | R23-11         | [x] Done* | 92542a5907 |

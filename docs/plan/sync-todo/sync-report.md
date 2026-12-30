@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 878 | 44.4% |
-| [x] Deferred | 80 | 4.0% |
+| [x] Done | 879 | 44.4% |
+| [x] Deferred | 79 | 4.0% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 930 | 47.0% |
 | [ ] Implemented | 70 | 3.5% |
@@ -1126,7 +1126,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ISignalTypeEnum`                                       | R23-11               | [x] Deferred| 3bf0b50440                               | Group31          |
 | `IcmpRule`                                              | R23-11               | [x] Deferred| c839e30e0e                               | Group1           |
 | `IdentCaption`                                          | R23-11               | [x] Deferred| 2dd2f91845                               | Group1           |
-| `Identifiable`                                          | R23-11               | [x] Deferred| c17bfbf60f                               | Group1           |
+| `Identifiable`                                          | R26-11               | [x] Done    | c17bfbf60f                               | Group1           |
 | `Identifier`                                            | R23-11               | [x] Done    | 6336d00e15                               | Group21          |
 | `IdsCommonElement`                                      | R23-11               | [ ] Deferred| ecb37c71eb                               | Group36          |
 | `IdsDesign`                                             | R23-11               | [ ] Deferred| N/A                                      | Group36          |
