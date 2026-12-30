@@ -211,6 +211,7 @@ class PortPrototypeBlueprintMapping(AtpBlueprintMapping):
     # PortPrototypeBlueprintMapping method parity checklist:
     # Spec: AUTOSAR_TPS_StandardizationTemplate.pdf (R4.1.3), Table C.49, p.120
     # Spec verified: R4.1.3
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R4.1.3
     # [x] getDerivedPortPrototypeRef      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3

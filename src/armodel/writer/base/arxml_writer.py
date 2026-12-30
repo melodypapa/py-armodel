@@ -19525,10 +19525,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.notImplemented("Unsupported PortInterfaceBlueprintMapping in releases before 4.0.3")
 
     def writePortPrototypeBlueprintMapping(self, element: ET.Element, blueprint_map: PortPrototypeBlueprintMapping):
-        child_element = ET.SubElement(element, "PORT-PROTOTYPE-BLUEPRINT-MAPPING")
-        self.writeAtpBlueprintMapping(child_element, blueprint_map)
-        self.setChildElementOptionalRefType(child_element, "PORT-PROTOTYPE-BLUEPRINT-REF", blueprint_map.getPortPrototypeBlueprintRef())
-        self.setChildElementOptionalRefType(child_element, "DERIVED-PORT-PROTOTYPE-REF", blueprint_map.getDerivedPortPrototypeRef())
+        self.notImplemented("Unsupported PortPrototypeBlueprintMapping in releases before 4.0.3")
 
     def writeSignalIPduCounter(self, element: ET.Element, counter: SignalIPduCounter):
         self.logger.debug("Write SignalIPduCounter")
