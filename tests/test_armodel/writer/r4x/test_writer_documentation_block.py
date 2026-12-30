@@ -316,6 +316,7 @@ class TestSetNote:
 
         # The XSD still declares TA/TC as enumeration facets (atp.Status=removed is only an appinfo tag),
         # so both R23-11 and R26-11 schema validation accept them while rejecting bogus tokens.
+        # xsd-skip: template contains %s placeholders substituted with valid/removed tokens at runtime
         doc_template = (
             '<?xml version="1.0" encoding="UTF-8"?>'
             '<AUTOSAR xmlns="http://autosar.org/schema/r4.0" '
