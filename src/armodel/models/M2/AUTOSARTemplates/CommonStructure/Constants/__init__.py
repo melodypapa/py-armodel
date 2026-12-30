@@ -598,32 +598,34 @@ class ConstantSpecificationMapping(ARObject):
     """
 
     # ConstantSpecificationMapping method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.118, p.443
+    # Spec: R26-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.119, p.461
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getApplConstantRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setApplConstantRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getImplConstantRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setImplConstantRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getApplConstantRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setApplConstantRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getImplConstantRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setImplConstantRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # A ConstantSpecification defined in the application domain.
+        # A ConstantSpecification defined in the application domain. Tags: atp.Splitkey=applConstant
         self.applConstantRef: Optional[RefType] = None
 
-        # A ConstantSpecification defined in the implementation domain.
+        # A ConstantSpecification defined in the implementation domain. Tags: atp.Splitkey=implConstant
         self.implConstantRef: Optional[RefType] = None
 
     def getApplConstantRef(self) -> Optional[RefType]:
         """
-        A ConstantSpecification defined in the application domain.
+        A ConstantSpecification defined in the application domain. Tags: atp.Splitkey=applConstant
         """
         return self.applConstantRef
 
     def setApplConstantRef(self, value: Optional[RefType]) -> ConstantSpecificationMapping:
         """
-        A ConstantSpecification defined in the application domain.
+        A ConstantSpecification defined in the application domain. Tags: atp.Splitkey=applConstant
         A None value is a no-op and does not overwrite an existing applConstantRef.
         """
         if value is not None:
@@ -632,13 +634,13 @@ class ConstantSpecificationMapping(ARObject):
 
     def getImplConstantRef(self) -> Optional[RefType]:
         """
-        A ConstantSpecification defined in the implementation domain.
+        A ConstantSpecification defined in the implementation domain. Tags: atp.Splitkey=implConstant
         """
         return self.implConstantRef
 
     def setImplConstantRef(self, value: Optional[RefType]) -> ConstantSpecificationMapping:
         """
-        A ConstantSpecification defined in the implementation domain.
+        A ConstantSpecification defined in the implementation domain. Tags: atp.Splitkey=implConstant
         A None value is a no-op and does not overwrite an existing implConstantRef.
         """
         if value is not None:

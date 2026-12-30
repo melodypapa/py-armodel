@@ -1076,6 +1076,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
             self.setChildElementOptionalRefType(value_spec_tag, "REFERENCE-VALUE-REF", value_spec.getReferenceValueRef())
 
     def writeConstantSpecificationMapping(self, element: ET.Element, mapping: ConstantSpecificationMapping):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         if mapping is not None:
             mapping_tag = ET.SubElement(element, "CONSTANT-SPECIFICATION-MAPPING")
             self.writeARObject(mapping_tag, mapping)
