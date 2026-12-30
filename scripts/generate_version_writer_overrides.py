@@ -372,12 +372,12 @@ def _whole_object_writer_call(call: ast.Call, container: Optional[str]) -> Optio
         if (
             isinstance(sub, ast.Call)
             and isinstance(sub.func, ast.Attribute)
-            and sub.func.attr == "SubElement"
             and len(sub.args) >= 2
             and isinstance(sub.args[0], ast.Name)
             and sub.args[0].id == params[0]
             and isinstance(sub.args[1], ast.Constant)
             and isinstance(sub.args[1].value, str)
+            and (sub.func.attr == "SubElement" or sub.func.attr == "setChildElementOptionalRefTypeList")
         ):
             return func.attr
     return None
@@ -481,7 +481,10 @@ def _subelement_target(call: ast.AST) -> Optional[Tuple[str, str]]:
         return None
     if isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name) and func.value.id == "self":
         if len(call.args) >= 2 and isinstance(call.args[0], ast.Name) and isinstance(call.args[1], ast.Constant) and isinstance(call.args[1].value, str):
-            return call.args[0].id, call.args[1].value
+            tag = call.args[1].value
+            if func.attr == "setChildElementOptionalRefTypeList" and tag.endswith("-REF"):
+                tag += "S"
+            return call.args[0].id, tag
     return None
 
 

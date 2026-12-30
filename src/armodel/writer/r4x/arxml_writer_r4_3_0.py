@@ -82,18 +82,10 @@ class ARXMLWriterR4_3_0(ARXMLWriterR4_2_2):
         if iref is not None:
             self.writeDataPrototypeInSystemRef(element, iref)
             self.setChildElementOptionalRefType(element, "BASE-REF", iref.getBaseRef())
-            swc_refs = iref.getContextSwcPrototypeRefs()
-            if len(swc_refs) > 0:
-                swcs_element = ET.SubElement(element, "CONTEXT-SWC-PROTOTYPE-REFS")
-                for ref in swc_refs:
-                    self.setChildElementOptionalRefType(swcs_element, "CONTEXT-SWC-PROTOTYPE-REF", ref)
+            self.setChildElementOptionalRefTypeList(element, "CONTEXT-SWC-PROTOTYPE-REF", iref.getContextSwcPrototypeRefs())
             self.setChildElementOptionalRefType(element, "CONTEXT-PORT-PROTOTYPE-REF", iref.getContextPortPrototypeRef())
             self.setChildElementOptionalRefType(element, "ROOT-DATA-PROTOTYPE-REF", iref.getRootDataPrototypeRef())
-            impl_refs = iref.getContextImplementationDataElementRefs()
-            if len(impl_refs) > 0:
-                impls_element = ET.SubElement(element, "CONTEXT-IMPLEMENTATION-DATA-ELEMENT-REFS")
-                for ref in impl_refs:
-                    self.setChildElementOptionalRefType(impls_element, "CONTEXT-IMPLEMENTATION-DATA-ELEMENT-REF", ref)
+            self.setChildElementOptionalRefTypeList(element, "CONTEXT-IMPLEMENTATION-DATA-ELEMENT-REF", iref.getContextImplementationDataElementRefs())
             self.setChildElementOptionalRefType(element, "TARGET-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF", iref.getTargetImplementationDataTypeElementRef())
 
     def writeApplicationDataPrototypeInSystemInstanceRef(self, element: ET.Element, iref: ApplicationDataPrototypeInSystemInstanceRef):

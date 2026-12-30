@@ -85,9 +85,12 @@ class TestReadMemorySections:
         source = inspect.getsource(ARXMLParser.readMemorySections)
         xsd_order = ["ALIGNMENT", "EXECUTABLE-ENTITY-REFS", "MEM-CLASS-SYMBOL", "PREFIX-REF", "SIZE", "SW-ADDRMETHOD-REF", "SYMBOL"]
         tokens = []
-        for raw in re.findall(r'"([A-Z][A-Z0-9-/]+)"', source):
-            tokens.extend(raw.split("/"))
-        seen = [t for t in dict.fromkeys(tokens) if t in xsd_order]
+        for match in re.finditer(r'"([A-Z][A-Z0-9-/]+)"', source):
+            tokens.extend((match.start(), raw) for raw in match.group(1).split("/"))
+        for match in re.finditer(r'getChildElementOptionalRefTypeList\([^,]+,\s*"([A-Z][A-Z0-9-]+)"\)', source):
+            tokens.append((match.start(), match.group(1) + "S"))
+        seen = [t for _, t in sorted(tokens) if t in xsd_order]
+        seen = list(dict.fromkeys(seen))
         assert seen == xsd_order
         assert source.index('"MEM-CLASS-SYMBOL"') < source.index("self.readMemorySectionOptions") < source.index('"PREFIX-REF"')
 

@@ -203,11 +203,7 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
         self.setChildElementOptionalLiteral(child_element, "COUPLING-PORT-ROLE", port.getCouplingPortRole())
         self.setChildElementOptionalRefType(child_element, "DEFAULT-VLAN-REF", port.getDefaultVlanRef())
         self.setChildElementOptionalLiteral(child_element, "MAC-LAYER-TYPE", port.getMacLayerType())
-        refs = port.getMacMulticastAddressRefs()
-        if len(refs) > 0:
-            refs_element = ET.SubElement(child_element, "MAC-MULTICAST-ADDRESS-REFS")
-            for ref in refs:
-                self.setChildElementOptionalRefType(refs_element, "MAC-MULTICAST-ADDRESS-REF", ref)
+        self.setChildElementOptionalRefTypeList(child_element, "MAC-MULTICAST-ADDRESS-REF", port.getMacMulticastAddressRefs())
         props_list = port.getMacSecProps()
         if len(props_list) > 0:
             props_element = ET.SubElement(child_element, "MAC-SEC-PROPSS")
@@ -218,11 +214,7 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
         if _inline_props is not None:
             child_element = ET.SubElement(child_element, "PLCA-PROPS")
             self.writeARObject(child_element, _inline_props)
-        refs = port.getPncMappingRefs()
-        if len(refs) > 0:
-            refs_element = ET.SubElement(child_element, "PNC-MAPPING-REFS")
-            for ref in refs:
-                self.setChildElementOptionalRefType(refs_element, "PNC-MAPPING-REF", ref)
+        self.setChildElementOptionalRefTypeList(child_element, "PNC-MAPPING-REF", port.getPncMappingRefs())
         self.setChildElementOptionalLiteral(child_element, "RECEIVE-ACTIVITY", port.getReceiveActivity())
         self.writeCouplingPortVlanMemberships(child_element, port)
         self.setChildElementOptionalRefType(child_element, "VLAN-MODIFIER-REF", port.getVlanModifierRef())
@@ -243,18 +235,10 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
     def writeDiagnosticEventNeeds(self, element: ET.Element, needs: DiagnosticEventNeeds):
         child_element = ET.SubElement(element, "DIAGNOSTIC-EVENT-NEEDS")
         self.writeDiagnosticCapabilityElement(child_element, needs)
-        refs = needs.getDeferringFidRefs()
-        if len(refs) > 0:
-            wrapper = ET.SubElement(child_element, "DEFERRING-FID-REFS")
-            for ref in refs:
-                self.setChildElementOptionalRefType(wrapper, "DEFERRING-FID-REF", ref)
+        self.setChildElementOptionalRefTypeList(child_element, "DEFERRING-FID-REF", needs.getDeferringFidRefs())
         self.writeDiagEventDebounceAlgorithm(child_element, needs)
         self.setChildElementOptionalRefType(child_element, "INHIBITING-FID-REF", needs.getInhibitingFidRef())
-        refs = needs.getInhibitingSecondaryFidRefs()
-        if len(refs) > 0:
-            wrapper = ET.SubElement(child_element, "INHIBITING-SECONDARY-FID-REFS")
-            for ref in refs:
-                self.setChildElementOptionalRefType(wrapper, "INHIBITING-SECONDARY-FID-REF", ref)
+        self.setChildElementOptionalRefTypeList(child_element, "INHIBITING-SECONDARY-FID-REF", needs.getInhibitingSecondaryFidRefs())
         self.setChildElementOptionalBooleanValue(child_element, "PRESTORED-FREEZEFRAME-STORED-IN-NVM", needs.getPrestoredFreezeframeStoredInNvm())
         self.setChildElementOptionalBooleanValue(child_element, "USES-MONITOR-DATA", needs.getUsesMonitorData())
 
