@@ -61,39 +61,33 @@ class Traceable(MultilanguageReferrable, ABC):
 
 class TraceableText(Traceable, Identifiable, VariationPointCapable):
     """
-    This meta-class represents the ability to denote a traceable text item such as requirements etc. The following approach applies: shortName represents the tag for tracing, longName represents the head line, category represents the kind of the tagged text (see [constr_2540])
+    Represents a paragraph level text which can be referenced in order to establish tracing. It supports specific tracing of document items as specified in [TPS_STDT_00098]. The following approach applies: • shortName : represents the tag for tracing • longName : represents the headline • category : represents the kind of the tagged text
     """
 
     # TraceableText method parity checklist:
-    # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.30, p.313
+    # Spec: R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.30, p.334
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getText          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setText          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getTraceRefs     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11  (inherited from Traceable, Table 9.29)
-    # [x] addTraceRef      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11  (inherited from Traceable, Table 9.29)
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getText   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setText   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self, parent, short_name: str):
         super().__init__(parent, short_name)
 
-        # This represents the text to which the tag applies.
+        # This represents the text to which the tag applies. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.sequenceOffset=30 xml.typeElement=false xml.typeWrapperElement=false
         self.text: Optional[DocumentationBlock] = None
 
     def getText(self) -> Optional[DocumentationBlock]:
         """
-        This represents the text to which the tag applies.
-
-        Returns:
-            The text to which the tag applies
+        This represents the text to which the tag applies. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.sequenceOffset=30 xml.typeElement=false xml.typeWrapperElement=false
         """
         return self.text
 
     def setText(self, value: Optional[DocumentationBlock]) -> TraceableText:
         """
-        This represents the text to which the tag applies. A None value is a no-op and is not set.
-
-        Returns:
-            self for method chaining
+        This represents the text to which the tag applies. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.sequenceOffset=30 xml.typeElement=false xml.typeWrapperElement=false A None value is a no-op and does not overwrite an existing text.
         """
         if value is not None:
             self.text = value

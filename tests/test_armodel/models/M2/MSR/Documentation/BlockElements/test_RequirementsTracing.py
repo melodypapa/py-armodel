@@ -16,12 +16,38 @@ from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing impor
 class TestTraceableText:
     """Test class for TraceableText class."""
 
-    def test_traceable_text_matches_table_note(self):
+    def test_traceable_text_matches_r26_11_spec_note(self):
         assert TraceableText.__doc__.strip() == (
-            "This meta-class represents the ability to denote a traceable text item such as requirements etc. "
-            "The following approach applies: shortName represents the tag for tracing, longName represents the head line, "
-            "category represents the kind of the tagged text (see [constr_2540])"
+            "Represents a paragraph level text which can be referenced in order to establish tracing. "
+            "It supports specific tracing of document items as specified in [TPS_STDT_00098]. "
+            "The following approach applies: • shortName : represents the tag for tracing • longName : represents the headline "
+            "• category : represents the kind of the tagged text"
         )
+        assert TraceableText.__init__.__doc__ is None
+
+    def test_traceable_text_member_docstrings_verbatim_r26_11(self):
+        """R26-11 Table 9.30 text Note + Tags tail verbatim on inline comment and accessors (Rule 0012.2.5.3)."""
+        note = "This represents the text to which the tag applies. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.sequenceOffset=30 xml.typeElement=false xml.typeWrapperElement=false"
+        assert " ".join(TraceableText.getText.__doc__.split()).startswith(note)
+        assert " ".join(TraceableText.setText.__doc__.split()).startswith(note)
+        from pathlib import Path
+
+        source_path = Path(__import__("armodel").__file__).resolve().parent.joinpath("models/M2/MSR/Documentation/BlockElements/RequirementsTracing.py")
+        lines = source_path.read_text(encoding="utf-8").splitlines()
+        start = next(i for i, line in enumerate(lines) if line.startswith("class TraceableText("))
+        init_line = next(i for i in range(start, len(lines)) if lines[i].strip().startswith("def __init__"))
+        end = next(i for i in range(init_line + 1, len(lines)) if re.match(r"^\s{4}def\s", lines[i]))
+        found = None
+        for i in range(start, end):
+            m = re.match(r"^\s+self\.(\w+)\s*[:=]", lines[i])
+            if m and m.group(1) == "text":
+                comment = ""
+                j = i - 1
+                while j > start and lines[j].strip().startswith("#"):
+                    comment = lines[j].strip().lstrip("#").strip() + " " + comment
+                    j -= 1
+                found = comment.strip()
+        assert found == note
 
     def test_traceable_text_initialization(self):
         """Test that a TraceableText object can be initialized with default values."""

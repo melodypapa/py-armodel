@@ -18234,15 +18234,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeVariationPointCapable(child_element, note)
 
     def writeTraceableText(self, element: ET.Element, traceable_text: Optional[TraceableText]):
-        if traceable_text is not None:
-            child_element = ET.SubElement(element, "TRACE")
-            # XSD group TRACEABLE-TEXT (AUTOSAR_00052.xsd): the class is a full
-            # Identifiable (writeIdentifiable called explicitly below) and the
-            # DOCUMENTATION-BLOCK content follows INLINE — the TEXT wrapper is a
-            # fabrication, and the block's S/T have no attribute home here.
-            self.writeIdentifiable(child_element, traceable_text)
-            self.writeTraceableLevel(child_element, traceable_text)
-            self.writeDocumentationBlockContent(child_element, traceable_text.getText(), write_ar_object=False)
+        self.notImplemented("Unsupported TraceableText in release <%s>" % self._release_label())
 
     def writeStructuredReq(self, element: ET.Element, structured_req: Optional[StructuredReq]):
         self.notImplemented("Unsupported StructuredReq in release <%s>" % self._release_label())

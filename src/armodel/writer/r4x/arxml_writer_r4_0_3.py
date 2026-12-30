@@ -13,7 +13,7 @@ from armodel.models.M2.AUTOSARTemplates.StandardizationTemplate.BlueprintDedicat
     PortInterfaceBlueprintMapping,
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ApplicationErrorMapping
-from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import StructuredReq
+from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import StructuredReq, TraceableText
 from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 
@@ -84,6 +84,17 @@ class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
             self.setDocumentationBlock(child_element, "SUPPORTING-MATERIAL", structured_req.getSupportingMaterial())
             self.setDocumentationBlock(child_element, "REMARK", structured_req.getRemark())
             self.writeVariationPoint(child_element, structured_req.getVariationPoint())
+
+    def writeTraceableText(self, element: ET.Element, traceable_text: Optional[TraceableText]):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R26-11
+        """
+        if traceable_text is not None:
+            child_element = ET.SubElement(element, "TRACE")
+            self.writeIdentifiable(child_element, traceable_text)
+            self.writeTraceableLevel(child_element, traceable_text)
+            self.writeDocumentationBlockContent(child_element, traceable_text.getText(), write_ar_object=False)
 
     def writeMultilanguageReferrable(self, element: ET.Element, referrable: MultilanguageReferrable):
         """
